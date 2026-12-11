@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991354;
-	b=1o//TQ9wyl8SHC6WJ4GyUsWPnJigQ1PLruYJ6GH1M9/BHH9CgPwbiSYWRnbt3CUqQpQU
-	 uBu9BAHZAnduXHnrshtorCoacCR9Ne/3xesvJRpFgL40Y73sAL6H/FhrCqg0ivxXj9ydn
-	 /2s3wq7E0JNkFh3/y+mY9v5H1u1H6iKK5RtjhkH4bp0hoyG4lq5ZYlGD5HsghjwvuEeJw
-	 lb9GbGxMUvJl8XC8VxFWNiUwcE4IufC5Qq2Uiggh1yr/iAqxjtQ5glnJR8Sl2Tf3bJQVj
-	 zSUATp5YwhfNHbYBqgnt/h6+pD0pGVeBOx5kcdbzvzVAwa/4Zwnj/BeEeFIPR9pZLaA==
+	t=1796991362;
+	b=2FQ4IkQ/CqZvI7Jpfv4rO+7GKws6nNRIGK9ScDh25AbC+9WZ8kN7i7P+X028rrMH/lBh
+	 jRVI7q4V/Ywt8uciV6wyIwXiNeekkTwHCOIZueElaOLpodYf5JlPeFhzT2UKHT2LobPKN
+	 s16HFyMlCW8N7kKjL6g+TRDlwD4fm1psGhM/gtFaV4NZrIp+ct9mH2+3PaF89SqPAAG64
+	 6Yx8vsT8yomow9QJEE2W2EKzp7Nx/1LVQubwWHUK/4+yDFKTH+P7nZCK9+goUbA1V+Hw8
+	 em++7C3Cm8bq91roGA8OU0nUxOR/gc0UNLA2HZxqB0rZ3iYXl7CepH+bm7jrFlx2y/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991362;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EWciBZHV3rUbU1xQ+G+3yXsGjWOOd2UsIsa+5wr9+sc=;
-	b=lxVJvXDarJtrz90AvlPuYm/fbNnrp3mV7Cg0dZjE52Q8+fEO6yCCi0EIvKYlG6Kaqnic
-	 VXg8MMhdG41wLaHgSEO6urMpRlCTkT0pnWdJWseQC/k1G/ixv8roVgD5YmktPSFpLZeV6
-	 yW6/V3zg1HuOiblyVliVBR+ijiD7FtzXd+Hz959biYed+JxBsVnSqmOHVWc0gjZS44n7u
-	 FddTfsJNCP9eMgUGMWBsO3rKtonZ0DCz4KbmY1FCqeHJkvinwvd9bNK6PRHCXzxK4hDOU
-	 6VBYW3G03f2NLIw+wcZxisZvIl3Q2WvOmlARX+aFD1J4QFZD+bgqV3g1t4LGpgjzg0w==
+	bh=HnD2lFK4y88oNaQiB8mGXURX5GJXyExbjhTe2SKFJt0=;
+	b=kwQkY30dMtZSqYWotREH2sel3tE2fiCeoOtxCg7G2DUQCoVaAQjIs2InsIKbUKvDLTIu
+	 DYdCH+8Ep9DBaodUylCsjD+SbKxSbhSHsDNgBp77ABXWsPiA1logY8SZ+Chw8Pr1CqO2I
+	 JtqT8KKu1JBbGAKO4rox0OLVEmAB8WjVGdF+TVTD/Cigt76ej2b5P4ZLeXNUXHaqcWUbQ
+	 Dm98dcjxdV14RrfVsiTxF91UpN+2ZPG5fdiGNzsJpubpXr5UK3SsXr9zIT2q4Fqe3Oi3E
+	 WUk+7SmgmxD42k2F+jcGdqtrkILLp+Pr6eKQoktdKqe0oTCEY/B7CqcoSPNs4K3JMkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmaFuCmo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV2ulK68;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ABD606A32E;
-	Fri, 11 Dec 2026 12:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55318606A331;
+	Fri, 11 Dec 2026 12:16:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmaFuCmo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F281F00A06;
-	Fri, 11 Dec 2026 12:15:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV2ulK68
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E8D1F00A07;
+	Fri, 11 Dec 2026 12:15:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991354;
-	bh=EWciBZHV3rUbU1xQ+G+3yXsGjWOOd2UsIsa+5wr9+sc=;
+	s=k20260515; t=1796991361;
+	bh=HnD2lFK4y88oNaQiB8mGXURX5GJXyExbjhTe2SKFJt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SmaFuCmoCuNW9rLQaJxvMTCRuubipfAkDCqIxoHp8dqrWtiIOHfpQwEwacFddpqlR
-	 TAg5cyBdUeYr9rQJ3ujfGL3k13JojHo+EDCVG363ezLCFwkgUzwxBsH0+I9DmZBfgU
-	 ZhsNps8VG952FIvFCVbId6W0DeIJP09wfLJlLbn4GjlqRAHTUDtrfDIc4XqBC09BZ6
-	 ODGNKE3QLIONH7oIB8wUjWRTXd/ZjJKZWVkNt6BZz8+1wdcP4S8xnQgQsb2XkoaeZ9
-	 E2e88/h5m3dwjBZGSApfdGubx4wxnYDTMeTd6ERpnsVO1e/T6AOWo6YKtm1ZQwSjHF
-	 EYOGWbwKnuswQ==
+	b=hV2ulK68jq6W9LWiq2mkXz4lp7JY73upirQw5Xs0xPvHQtLttcBDcXrsiwWlfg5rY
+	 2B48Fd8kzwSvUReN2mogxBL5WB+QkIzJlbcfKRzc0GBUv+CzXIJIcBb6137Akj4hp3
+	 +YK1bspxABL+wUogyci81Y9uBuKnHB0HZQmrk/P0fNgu2WgRz2KFZU+TivJb/kQR1o
+	 Qs5epyHHobUk0G+mRMC5DgzS0IL0vuAVFOdn5onb1k6eqxCYkv1qvETTckM1iV0JQh
+	 J1BAJ7VJj7E6nu9asrvlOjDNd1/wYA2T6krBstkN0uUqhk7zzBNQIRVn1zZK/FT+pz
+	 AWrNXgL5CzMjQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	David Heidelberg <david@ixit.cz>,
@@ -48,17 +48,15 @@ To: lee@kernel.org,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Yun Zhou <yun.zhou@windriver.com>,
 	Ilan Elias <ilane@ti.com>,
-	Christophe Ricard <christophe.ricard@gmail.com>,
-	Samuel Ortiz <sameo@linux.intel.com>,
+	"John W. Linville" <linville@tuxdriver.com>,
 	oe-linux-nfc@lists.linux.dev,
 	netdev@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/10] nfc: nci: Validate skb length in nci_core_conn_create_rsp_packet()
-Date: Fri, 11 Dec 2026 12:13:32 +0000
-Message-ID: <20261211121434.3632213-10-lee@kernel.org>
+Subject: [PATCH 10/10] nfc: nci: Reject zero max_pkt_payload_len in nci_queue_tx_data_frags()
+Date: Fri, 11 Dec 2026 12:13:33 +0000
+Message-ID: <20261211121434.3632213-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
 References: <20261211121434.3632213-1-lee@kernel.org>
@@ -73,53 +71,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nci_core_conn_create_rsp_packet() reads skb->data[0] and casts
-skb->data to struct nci_core_conn_create_rsp without checking
-skb_headlen(skb).  Truncated control responses from a device can
-therefore cause out-of-bounds reads.
+If an NFC controller reports a zero maximum packet payload length for a
+connection, nci_queue_tx_data_frags() computes frag_len as 0 and loops
+indefinitely while allocating GFP_ATOMIC skbs until memory is
+exhausted.
 
-Verify that skb_headlen(skb) is at least 1 byte before reading the
-status byte, and at least sizeof(*rsp) when the status is
-NCI_STATUS_OK, returning NCI_STATUS_SYNTAX_ERROR otherwise.
+Snapshot conn_info->max_pkt_payload_len with READ_ONCE() before
+entering the fragmentation loop, fail with -EPROTO if it is zero, and
+reuse the local value across iterations so a concurrent notification
+cannot zero it mid-loop.
 
-Fixes: 736bb9577407 ("NFC: nci: Support logical connections management")
-Closes: https://sashiko.dev/#/bug/linux-191ff0c4-6168-4b42-87cc-4dd6eee7a616
+Fixes: 6a2968aaf50c ("NFC: basic NCI protocol implementation")
+Closes: https://sashiko.dev/#/bug/linux-3ed34400-2574-46fd-8d7f-2380cb951749
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/nfc/nci/rsp.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ net/nfc/nci/data.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
-index 02024c94237f..682818d0ee76 100644
---- a/net/nfc/nci/rsp.c
-+++ b/net/nfc/nci/rsp.c
-@@ -304,13 +304,24 @@ static void nci_nfcee_mode_set_rsp_packet(struct nci_dev *ndev,
- static void nci_core_conn_create_rsp_packet(struct nci_dev *ndev,
- 					    const struct sk_buff *skb)
- {
--	__u8 status = skb->data[0];
-+	__u8 status;
- 	struct nci_conn_info *conn_info = NULL;
- 	const struct nci_core_conn_create_rsp *rsp;
+diff --git a/net/nfc/nci/data.c b/net/nfc/nci/data.c
+index 4253edea5c8d..369fd133f6a3 100644
+--- a/net/nfc/nci/data.c
++++ b/net/nfc/nci/data.c
+@@ -105,6 +105,7 @@ static int nci_queue_tx_data_frags(struct nci_dev *ndev,
+ 	struct sk_buff *skb_frag;
+ 	int frag_len;
+ 	int rc = 0;
++	u8 max_pkt_payload_len;
  
-+	if (skb_headlen(skb) < 1) {
-+		status = NCI_STATUS_SYNTAX_ERROR;
+ 	pr_debug("conn_id 0x%x, total_len %d\n", conn_id, total_len);
+ 
+@@ -114,11 +115,16 @@ static int nci_queue_tx_data_frags(struct nci_dev *ndev,
+ 		goto exit;
+ 	}
+ 
++	max_pkt_payload_len = READ_ONCE(conn_info->max_pkt_payload_len);
++	if (!max_pkt_payload_len) {
++		rc = -EPROTO;
 +		goto exit;
 +	}
 +
-+	status = skb->data[0];
- 	pr_debug("status 0x%x\n", status);
+ 	__skb_queue_head_init(&frags_q);
  
- 	if (status == NCI_STATUS_OK) {
-+		if (skb_headlen(skb) < sizeof(*rsp)) {
-+			status = NCI_STATUS_SYNTAX_ERROR;
-+			goto exit;
-+		}
-+
- 		rsp = (struct nci_core_conn_create_rsp *)skb->data;
+ 	while (total_len) {
+-		frag_len =
+-			min_t(int, total_len, conn_info->max_pkt_payload_len);
++		frag_len = min_t(int, total_len, max_pkt_payload_len);
  
- 		conn_info = devm_kzalloc_obj(&ndev->nfc_dev->dev, *conn_info);
+ 		skb_frag = nci_skb_alloc(ndev,
+ 					 (NCI_DATA_HDR_SIZE + frag_len),
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
