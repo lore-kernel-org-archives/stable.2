@@ -1,63 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008519;
-	b=QSdJNNtiYjHyw1nDicfrjDVIjjGdwqHZU4fKUikXi4pUNvew9bu2C4RThQb24M7bXzVB
-	 3t+CzelOATeZWvBD0Bp9lMQPp0dDQBLAIew609jmRcwDrtEcHO6UrMe6kXNwhiy3v8Tlx
-	 Dnl3Uhm2tBFUPVKXhkvUCd4orMHqawPosu/XoWJ/3A8EfHc4O0QLFcJcnSTiW+HebWBbJ
-	 yaqYZRyqyyRb5nQ2wYj+QbABszWHUT4UsB2fmiVgSNE6F6wFs35IxfO4IkNFrCsRPyAcH
-	 8wtsBivPpXbJpSPrxLGqLq2qsr9Fr5A1br1yqzpnXce9VrRdj3+uF/LAJJ+r2or7VYQ==
+	t=1797008602;
+	b=au7z63TQPGq6r7W+bUs8YOpSPIRN7UyVQunBgmX0pWVxqYJEdIw4qfNwO6PwToFi4f2T
+	 axpmuCyyUABgeDn6ocEHXkgrh+JiJ7RmexuxbOVPZLBQdsT/wjvoVyIBNx8yHKMjuf/Dd
+	 ptgWIFfw2cWHsHZQJAeinwUCtKDCW1XUigzKw1oKFep+rVJrKLs3VEsQAkKcPof1EmsUH
+	 AkQxy05zAFISG/67yBIiTbfjMzPS7yKwdipYqox4bjeRvn2SmBhIvsj9cz6THmTfYV8Qo
+	 k8fp2HCuEh7LsqBq4kBvLRztekVBS+kvhkRU0PLh9vM+ZySTjdgmJzLaavkOK43ZXOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008519;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ka0E6R3ZJX3WrdUjMR5H1DQshoV+YFDxBHuyLS/NpCc=;
-	b=zCVEwhFyh60A7dRjRBKx3JTFwVOI8w/dChSONC6PJNqyqLi6OPIb6rCHd4H3xqSgwjEh
-	 JjidFtYek06XfjUVecXOygHoMjlOLd6oMOLlNWb8/Ie69LT2gdnfVUcYL6kYwQsSAz82c
-	 irMrKPkpro9r2BE94W3GQV1kWKcPeBJWlNy9Bx46YDizlNa3mmWt0cid7v5YZtfMuvP/v
-	 ZVGIs50sizeYHWEbmYUaQiXKpMHULcypo4FYvwWp6DBI+Drr0QTT9Nj4TtzucA/D+q0mV
-	 GiwPwgKq1t6QfVbNw7iQdH+s2RWCtXnW0UL8hKjeYn902JaYeBGkJ6cIZ50OvOtvARw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008602;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
+	b=5sZ2uJjJNEPxhd3P9qBC/7r2jOiiGHMnblWWOyqOZZYqi5Q6I+1J33Zn3I6mDOAhk90y
+	 ARMi+RjLdpQteQVkydekG25LNEWF+UNklWScVAdcDWmsX2D0sPioORZkHmHV6DVl6c/t9
+	 oZCGGZi5xhVwynDj0yllS04BE93cRjycD7+MCP97QIfWV9QQJS0xMDjPtokKgS5YGn+XN
+	 q5aCciqqzQ+6C2GU/p75zuriWqwvskafQaObeVZtZaXIJFyb3apVjlC+b+ZE6vjSx+sNT
+	 NyAYPewfNeEd30kEcY/xMRjb2M1KXCLaNY4bfvlAtXE6dqHhlRgmsAHp15Lub/+aRQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUYDH8j6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5sMnxAa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF7F606A31A;
-	Fri, 11 Dec 2026 17:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A74606A31A;
+	Fri, 11 Dec 2026 17:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUYDH8j6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E676D1F01562;
-	Fri, 11 Dec 2026 17:01:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5sMnxAa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4DD1F01562;
+	Fri, 11 Dec 2026 17:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008518;
-	bh=Ka0E6R3ZJX3WrdUjMR5H1DQshoV+YFDxBHuyLS/NpCc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hUYDH8j66csbAa8xifETxM6nEd43ESjtDC51KH7INRgc1yYW2ruzDs3H7IR+qLBOH
-	 E0P1yOn8FvnarUlEFkzqZInb1TdLpjlEY9mUd290wBScefrlJMyMzXUbqSAGtCq1qs
-	 LHWbbrtpx4f6Q77Co85bUyvhfIjvvuDXiScfKbS67aFHB3/fbI882AgYanpqxSQRJz
-	 TGS2P5QuZtk5nBH79vzHu63m+tPekrJViz8i9ynTO/vch4XXwFLPX3QsQHioqnF4/H
-	 PjRaKRr3nDDZFAtcLsAxg/oL+4fjypC/lj0wfEPJ/VNfOKYDQWeIw92++5qwAQ1Yr5
-	 75usVRHErFqdw==
-Date: Fri, 11 Dec 2026 17:01:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Eduardo Valentin <edubezval@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] thermal/drivers/qcom/tsens: Bound sensor
- initialisation by num_sensors
-Message-ID: <20261211170152.GJ49569@kernel.org>
-References: <20261203195529.3063246-1-lee@kernel.org>
- <20261203195529.3063246-6-lee@kernel.org>
- <axqA5yT2ik7M4qk-@mai.linaro.org>
+	s=k20260515; t=1797008601;
+	bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
+	h=From:Date:Subject:To:Cc;
+	b=S5sMnxAaAb/sdBW72WDOJ9dkpnWoRDVH7+K0uiY/qJUXds+oGWITb2LnhDLXJuodh
+	 nmL4u+smWYPCiZtWZSJO8IBiqa1Y23xAhTjT00fWjjizdG0ZuhELRjDD0U6E/sb52C
+	 QD8u2wYxgKYrdHeAXj0NRE5whUg7c5WOxDKout918P21TYIl29sZnos8tjYo41VquZ
+	 MzEMM+6SKGJQ0+mfC1ohoPaJR5qhNybylRbI6d/mtekDKRsOtyx3oGEOCJxjDHLmG2
+	 PFj16UllzcY1gTzJPpu826zggK36chsi/4fgapLkmcoX4UbRbYqY2h1goDIvJRMq74
+	 ha1NVH/Tsdx5Q==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Fri, 11 Dec 2026 17:03:17 +0000
+Subject: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,56 +52,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axqA5yT2ik7M4qk-@mai.linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+X-B4-Tracking: v=1; b=H4sIANQsHGsC/y2NzQ6CMBCEX4Xs2ZLuBip48j0MB6xbqPzUtEA0h
+ He3oMdvMvPNCoG95QCXZAXPiw3WjRHolIBu67FhYR+RgSQpJETRea773mlh7FuYDE1mqJRaGoi
+ Tl+cYH7pb9eMw35+sp92xN1obJuc/x9+Ce++vlogqp1ylSIU6lygywZ0xM0kpy+LaDLXtU+0Gq
+ LZt+wJcHe12twAAAA==
+X-Change-ID: 20261211-krealloc-fix-f41f4f290c0f
+To: kernel-team@meta.com
+Cc: Sang-Heon Jeon <ekffu200098@gmail.com>, stable@vger.kernel.org, 
+ "Harry Yoo (Meta)" <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
+ Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Thu, 10 Dec 2026, Daniel Lezcano wrote:
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-> On Thu, Dec 03, 2026 at 07:54:16PM +0000, Lee Jones wrote:
-> > tsens_probe() allocates priv->sensor[] with priv->num_sensors entries,
-> > which may be smaller than the SoC default when #qcom,sensors is set in
-> > Device Tree.  The per-SoC init helpers for 8226, 8909, 8939, 9607,
-> > 8952, and 8956 index priv->sensor[] with hardcoded constants up to the
-> > SoC maximum, writing past the end of the heap allocation when fewer
-> > sensors are configured.
-> > 
-> > Replace the hardcoded assignments with static lookup tables and bound
-> > each loop by priv->num_sensors.
-> > 
-> > Fixes: 6d7c70d1cd65 ("thermal: qcom: tsens: Allow number of sensors to come from DT")
-> > Closes: https://sashiko.dev/#/bug/linux-f4750172-f8d0-40d4-94de-1c800cb4cc51
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/thermal/qcom/tsens-v0_1.c | 67 ++++++++++++-------------------
-> >  drivers/thermal/qcom/tsens-v1.c   | 49 +++++++---------------
-> >  2 files changed, 41 insertions(+), 75 deletions(-)
-> > 
-> > diff --git a/drivers/thermal/qcom/tsens-v0_1.c b/drivers/thermal/qcom/tsens-v0_1.c
-> > index 32d2d3e33287..468da9e513e2 100644
-> > --- a/drivers/thermal/qcom/tsens-v0_1.c
-> > +++ b/drivers/thermal/qcom/tsens-v0_1.c
-> > @@ -209,69 +209,54 @@ static int calibrate_8974(struct tsens_priv *priv)
-> >  
-> >  static int __init init_8226(struct tsens_priv *priv)
-> >  {
-> > -	priv->sensor[0].slope = 2901;
-> > -	priv->sensor[1].slope = 2846;
-> > -	priv->sensor[2].slope = 3038;
-> > -	priv->sensor[3].slope = 2955;
-> > -	priv->sensor[4].slope = 2901;
-> > -	priv->sensor[5].slope = 2846;
-> > +	static const u32 slopes[] = { 2901, 2846, 3038, 2955, 2901, 2846 };
-> 
-> Why static ?
+If SLAB_STORE_USER is enabled, the requested size is tracked and
+kzalloc() zeroes only the requested size.
 
-To keep the lookup tables in .rodata rather than placing them on the
-stack on each call.
+But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+the requested size up to ksize(p), which might be non-zero even if
+__GFP_ZERO is set.
 
-That said, since all six init_*() helpers are marked __init, marking the
-tables __initconst as well (so they are discarded after init) would be
-better.  Happy to respin with __initconst, or drop static if you prefer.
+So copy only the requested size instead, like krealloc() already does.
 
--- 
-Lee Jones
+Cc: stable@vger.kernel.org
+Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+[ harry: use page_size() instead of ksize() for large kmalloc. ]
+Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+---
+Changes in v2:
+- use page_size() instead of ksize() for large kmalloc.
+- Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu200098@gmail.com
+
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+To: Sang-Heon Jeon <ekffu200098@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Hao Li <hao.li@linux.dev>
+To: Christoph Lameter <cl@gentwo.org>
+To: David Rientjes <rientjes@google.com>
+To: Roman Gushchin <roman.gushchin@linux.dev>
+To: Michal Hocko <mhocko@suse.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: kernel-team@meta.com
+Cc: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org
+---
+ mm/slub.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/mm/slub.c b/mm/slub.c
+index d4a5985e8356..e27a3f00a295 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+ 		if (!n)
+ 			return NULL;
+ 
+-		if (p) {
++		if (!ZERO_OR_NULL_PTR(p)) {
++			struct page *page = virt_to_page(p);
++			struct slab *slab = virt_to_slab(p);
++			size_t old_size;
++
++			if (!slab)
++				old_size = page_size(page);
++			else
++				old_size = get_orig_size(slab->slab_cache, (void *)p);
++
+ 			/* We already know that `p` is not a vmalloc address. */
+ 			kasan_disable_current();
+-			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
++			memcpy(n, kasan_reset_tag(p), min(size, old_size));
+ 			kasan_enable_current();
+ 
+ 			kfree(p);
+
+---
+base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
+change-id: 20261211-krealloc-fix-f41f4f290c0f
+
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
+
