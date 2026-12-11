@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953778;
-	b=u4mQ7ixHXOFuWZukvEDydCJEb4iHsL2LZjvrXpZ8SR08bp3fbxs+8zIi9w1jXchERHVt
-	 9E9YdGmc54oEdY6xariyC1U3JHmsno0p/Ys7hEsdas6deE/dv207pe9zRfiIYTukS6eft
-	 uQpEypiMw+EpdrWeMLTxd0HSDiRDGpQNfbEBdFP2f0p9vxj3ap5m+QsCWW8oJowZIfNiG
-	 l/EwJGcdpoFqmsCow/fcR1SQvNCy9Luz2iPr83s6ELUz92waHhNqhiByzyLcLF9icbYYE
-	 BRj74eQpzNdurFLKlBAYeD8lOqNrXLAMpyatiw0BenMesDJRFdCTqhc0t7uaimtpX1A==
+	t=1796953786;
+	b=0WPqvB8qBf/j/cnMoh/EWT8o7aczTnjunIhWmmn/EvDSwNodJKRGPbwsGMKWpfR7hkj2
+	 2VH7ORMMGzLIAv0Tv+22QJ99VIxAzwF11Trf5GdBfYBFrS3zvXBo+PBeykhh9H6L6USXE
+	 xDooxd06VSVIXVzjBLIHOU/dF761W6fNZfpsIuk0+r597voDdrREeF8UFItKDUJJUN9TY
+	 GTDXuG9YNlQ8Y2Ox66cOJlC7qNIQcCBfYz6a/c8ifGvN6v8NARz9QOU1x1yvsuLizhnPG
+	 ISETSr+L7g9meB21pS5xObSwj208ygaNtx7itCPwN2V6E60N/yQpGeP1qnFL4dgOWGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZFWQzUFaegbDC9DXH6IcOjJ7YLvFiXcoLixKl7bOnKU=;
-	b=5oDT8dFO1bT/TZsKZwiBpPVH8PKdRacmxYXp7pr5Myxv7OGOWkAFWX0goxSaHdThQZ+7
-	 vaacfYOsSBjf+s7+aKBa8MaIjlFUQxACNb0jrVkOxha4kciTbdSIyRvvtWJRQ/uhako7u
-	 apah42z3YredvU6dZ6rYLX2XfqsLcowd1/JUaU4booUJ+xawrmBaZRT2CXpIPh4e/ev4a
-	 xobmB4T1JXjllwuG9xGLOM3CoIFRvsjSQj0A8trNS/QZts/ZIk96ziNFe2ZS0MHcn2w27
-	 JsFCnxwg3tvP19WT8sgO4cueJMcGqEYBPUafHpgwIRwqZhr6Fgefd+PHpd1GdKEN0xg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FRYjzvLDzKbHqUYjKubP3LIgKmG1p7zhBzcjIEpPDrY=;
+	b=1stySf2NO5LATqOZVvcy3hl9/S4Sj0R3NF5fw/MJQwYMsmTmpYzl6oix/V6br7CRCxGL
+	 WHFkAA6sWdA5eLU22K3yPZbD5HkEzE0L00XWp2uEm5nY8+AJvLcc8T+5lE3s49hBCrohw
+	 j0o5lXBDsEGfVByYXQcre57DSTaAHcg67Hdp1+PWz1HAZX8uNBDodOzzVupomUnjrGsLv
+	 XL05LpdPI3pDke8959+PSZAi2vzVz+q7TuxtumXPPMpg47AOijAczM9KPggiqaZ+ak71h
+	 jfoNk9G0IvzyqOygyLDVnxwYg6QZXOAmQtILDVJ66qAMAo+fqOpQQEqTr5t0jrUUA4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDuzMAI8;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKXmioMz;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E909606A325
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E909606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB27606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB27606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDuzMAI8
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1027627c88.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:49:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKXmioMz
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so1042009c88.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:49:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953777; x=1797558577; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZFWQzUFaegbDC9DXH6IcOjJ7YLvFiXcoLixKl7bOnKU=;
-        b=tDuzMAI8k42ILp4SCRE/dI0jr3kBVNtCQj/1L2uONTqQzTUOrDjuq/7TNiYLnthvx6
-         mNoTJRYcjIuZKeMCF0fqj4k5UKyfU2tk/nqdBka9xfUY4l/Ilwm2th5APlp2pvhRAUbG
-         AbmeVE1NAQPsPCK1aWVlbEhRUOXDuLiQLbi3g+4BsQrc1E9WaaDWcwWofKd+zSi8UsgN
-         GEH93urCjaIQzsuICNnH4nV/C/IjWADTTWOhZhOIy4SzAZ/NnBTcfLv1NWArRGsOJIFi
-         j3tuU0HJHoTNRvM+jThbljVCK3tl1K9qmcIe0BTQpIE5kJwqToofF69jwYXZlyI1raP0
-         YaMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953777; x=1797558577;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796953785; x=1797558585; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZFWQzUFaegbDC9DXH6IcOjJ7YLvFiXcoLixKl7bOnKU=;
-        b=M2w1xkQPRumIBP+lHW6Z/gHNxNz9wPBGI3eIlLeQ4NBkZ4XWMfmVRKiZLDLo7ldeYi
-         IQoLnuUu5tDTXs2hjGQASgIUNriU3/K8iezqtyvcAd0IyBDiXKz/AU8c41EnD7pJxLga
-         YhSH9Zbb8GJNK7PejBG6eWWbq8M8ze9kNtCNOKW9n4dDgRznZneAMCdW2mYCbDq3aAdv
-         j4cW3nUs7D2vrRG300L7hQOGqyHt1D5l+se6SCo56kGQO/ZDU4tKsGhGjRBK0p/+a7HI
-         BfYJCUZEbsVHwCrukjguKBLmegfUyfiuGj+YgLtbhw75IEeMtdggIKBcbwRdKo5jUh+i
-         pUSA==
-X-Forwarded-Encrypted: i=1; AL+hErFJuynIj46aX0eDSzupKfc5NV7cvloEjhs1xZcRaVwtLIVMkb0Yi2+qBasW+L//C9bFmiCAK/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGOOwIijtLkh3iVr68I6ZVTphVVYxWz+89aDs3LdWDEJASBuN/
-	Kx0OkRaicdlP0yDd3KUggehogkf++p3IW5ZuWLJ/VlHMV0QCrNuHuCMhQsGIEb79
-X-Gm-Gg: AZFdTZe/T9HetIvZpwXhcwDG0ZoxtxbE3lHKqopvuv+cLJZhYfR5Iow0m3eEPjK8gtQ
-	o5C+uTD438AAhWJVS9BRasLvSBOiZmPfYDjVzq8Jc7oZSQJ3+IkPK1Fwpc8r9z5dfaGhF9kuThK
-	ExGN+3jLerSvFCimIvXeCb0cpFxys26YLk6GfSDrU0GSoPEAbsCC9yuQ8Wh6R/Qb49eT5pqYKCf
-	F3Hdlts4kdSQMOal37BYKJCcexmwpZOEV83GuXA7mVfHK+kzxtIPgaaM+aO1k/iQTpCdf8lGZab
-	UfojUB0yR+qxaIUX48nDpUXuKNUenHkq5cK/RFMBw+CcHWZKraQx+IJJyxAvsIHhsO9b90w/EF/
-	aehKakcgICDLlFv1SNpHDFC8brpx6aUMZou8HohzsHdR/UBG1cDFUUgX72l1za/ue3vhuga6CgQ
-	7yfafUymc7R8aWo4hNEEsNVGcs/vogsNeqI1lHTZbGAdEuqYi3o52QfgbEhAp1fIcjUsJXO4dbc
-	qROB1kJIyzNkSdkmwfRP58bVUx6Q2tLyaLz1ucphAfvIgUtKeCGviY4lLbUyJeV9q43vE/D4FxW
-	6w5mlO+ND+pvBMC1laMpMsYNOV3zdxdYvgewTyzjpBa3mA1DOC1k3R6gMh8=
-X-Received: by 2002:a05:7300:1894:b0:386:b826:3f9 with SMTP id 5a478bee46e88-389e35bba23mr986590eec.7.1796953777482;
-        Thu, 10 Dec 2026 17:49:37 -0800 (PST)
+        bh=FRYjzvLDzKbHqUYjKubP3LIgKmG1p7zhBzcjIEpPDrY=;
+        b=XKXmioMzXH8gaRam0FqQB9HbmSUqLRuXe0CWqPH32wx40MZw9A2L4Z9XFrSom/1Moi
+         IKdKnukSuXm7NqoZnnvlMi2vtJqWLIsOP3AMUIUmGWufr9WehHwHjOzt5cF/c3+kj9GL
+         zHzWPOax4nX/9/+VckbAmedQC+naIlg8UwapxoIJeVWPQYhnQlsSxUG+ueEI/YV1e8Xr
+         vSjdwv5dzAA2lWl0rfvKkiujF4TO7XGo8t73zGl6F0MrgUWXTa67PMCsMfHd0tcWP5a0
+         78Hnyon4SBLgK3UJ69lNgx2tmdYA3OveOJWfNECAXKnbqq/tb4F912auS2YPfAk0TjT3
+         VMxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796953785; x=1797558585;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FRYjzvLDzKbHqUYjKubP3LIgKmG1p7zhBzcjIEpPDrY=;
+        b=YBNiVCY/ZlYXMb7KVU7syu0QbHWubp1O304XDVAEio44+laOy+HNvgeIbrr5IY5aKm
+         URsouYvsp1PuS/Wvslx8qXONyO+NehSMFt78ovG9bCRX70a2c17josAfSOouRwy4h1mJ
+         2WTE+MJZrMFIKl9BtRZZfGGCFnfc53uenIJnwU2NLYB90D83em2fm8J+fNU0SEGH5owx
+         4aa2Uem/N1ZSAlFv29L+kx4KAPnVsijfVYU8/qXHHW7VfDHh+qLf6z+8YxU5mgSRrjnT
+         H3g3t2DcBay3w3ydljk6/oaiQD2HJXYZsVQJc0dVqKyKIEnyn+QiPQLvezN7Op1xs00M
+         3Pyg==
+X-Forwarded-Encrypted: i=1; AL+hErEXnscXMzD0n3vm2Xqut54mWJ1VSXzXOELwDswzZ7LcE9I5+hOW+BcblL56l3hZCqzmwk6qs8o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1z47R7TrAISP2eBJYlwEsRiHaOD21EK9/AqvPa0fU9wu/h6Wr
+	Xlndn1SR3IgTNyOezYBL6rJM/4zpPIYgsELc9mH1EiMRVg31j1Qt/Wf3
+X-Gm-Gg: AZFdTZe54mQ6yuU9h6LVet+0Q7xBuiqXF5plYhdFDtBFLHz10S8xoKIz9ENQUizdtGS
+	SdDy74gofEXh3WQHAyexBO9RMOkZhd6nJCK/XYFdfmdBsvCmPs2tkva9YrsxIwcoYWMsrs13G8R
+	wyMLyhQQwGD/hXfxZ1D+eCLGImHr39+gXJqpJwdSAXakaplUSQ+p5Br4KLDh5Y4iQyxOKozJxbf
+	YUcO5IEOcb04a+RTn3wmsq/67qYtHwX2y3aBZn1TVrN3wD039+QogRf6KPmKk0n46ViT2sFfcsR
+	mH9eVcdTNISBEcVCDF2FNYZvoYNcSvX+2CguRbZLEVf1NBlB4YYqCwMN7ds0R3LTt6upimtE+ld
+	nbxRxS0RUhBXc1sL8kfd2QT07OuYjkaSVMUlU4SUev7tC8ciYWrPSXNnx6cDW3KP3Jw6+/2JIyZ
+	kcQm1GctXEIi8HWbb1vzA5tM9iERU6j2WvDRPf+2xjdUh1Ri3lkwyIrLZOU8+dQ2GPrHSNu+L7z
+	1qx70F30Gg/7ZkaSEkTzmvPiAs8bRQxadfJvTmBwAc06tn/FMQQ1GNxxqc2nrx+xeCR57/vRira
+	/578h4/WI93sU53ZQtL/AaIcyFd/vw6B4ce17w==
+X-Received: by 2002:a05:701a:cc9a:10b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b614f32638mr1055252c88.39.1796953784851;
+        Thu, 10 Dec 2026 17:49:44 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77b9345sm421822eec.24.2026.12.10.17.49.35
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef6fcsm428363c88.5.2026.12.10.17.49.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:49:37 -0800 (PST)
+        Thu, 10 Dec 2026 17:49:44 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -86,10 +87,12 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: mt76: skip WED RRO queues in generic DMA RX cleanup
-Date: Thu, 10 Dec 2026 17:49:32 -0800
-Message-ID: <20261211014932.2958132-1-yyh94306@gmail.com>
+Subject: [PATCH wireless 1/2] wifi: mt76: mt7996: finish partial TX free batches
+Date: Thu, 10 Dec 2026 17:49:36 -0800
+Message-ID: <20261211014937.2958293-2-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211014937.2958293-1-yyh94306@gmail.com>
+References: <20261211014937.2958293-1-yyh94306@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,54 +104,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shayne Chen <shayne.chen@mediatek.com>
+When mt7996_mac_tx_free() encounters a truncated TXFREE notification
+after releasing one or more tokens, it returns immediately and skips
+mt7996_mac_sta_poll(), mt76_set_tx_blocked(false), scheduling tx_worker,
+and consuming skbs queued on free_list. That leaks the already-completed
+skbs and can leave TX blocked.
 
-mt76_dma_rx_cleanup() previously skipped RRO data and MSDU-page queues
-only when WED or NPU offload was active, falling through to
-mt76_put_page_pool_buf() when neither offload was enabled. Even without
-WED or NPU, RRO data buffers are tracked via rx_token (and freed by
-mt76_free_pending_rxwi()), RRO MSDU-page buffers are registered via
-rx_rro_add_msdu_page() (and freed by the MT7996 RRO teardown path), and
-RRO IND / RXDMAD_C queues do not hold page-pool buffers. Freeing them
-again in mt76_dma_rx_cleanup() causes double-free warnings on rmmod.
+In addition, mt7996_mac_tx_free() dereferences tx_free[0..1] without
+checking the 8-byte fixed header length and only checks the start of
+cur_info (and cur_info + 1 for v7 lookahead) rather than the full 4-byte
+word. In mt7996_queue_rx_skb(), passing skb->data and skb->len directly
+can read past skb_headlen(skb) on a fragmented TXFREE skb, while ignoring
+a failed pskb_may_pull() and truncating to skb_headlen() would discard
+completions in non-linear fragments and strand their TX tokens.
 
-Skip all MT_QFLAG_WED_RRO queues unconditionally in
-mt76_dma_rx_cleanup(), which also subsumes the separate WED/NPU RRO
-guards.
+Validate the fixed header and every 4-byte word (including the v7
+lookahead word), break out of the loop on truncation so the cleanup and
+wakeup epilogue still runs, and keep the linear fast path when
+pskb_may_pull(skb, skb->len) succeeds while falling back to
+allocation-free skb_header_pointer() word reads on fragmented skbs if
+linearization fails.
 
-Fixes: b1e58e137b61 ("wifi: mt76: mt7996: Introduce RRO MSDU callbacks")
+Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shayne Chen <shayne.chen@mediatek.com>
-[Yanghan Ye: consolidate the now-redundant WED/NPU RRO continue guards]
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/dma.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ mt7996/mac.c | 75 +++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 57 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/dma.c b/drivers/net/wireless/mediatek/mt76/dma.c
-index f5203f3..14cec48 100644
---- a/drivers/net/wireless/mediatek/mt76/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/dma.c
-@@ -908,17 +908,10 @@ mt76_dma_rx_cleanup(struct mt76_dev *dev, struct mt76_queue *q)
- 		if (!buf)
- 			break;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+index 73e76e07..2e855a90 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+@@ -1385,10 +1385,35 @@ out:
+ 	mt76_put_txwi(mdev, t);
+ }
  
--		if (mtk_wed_device_active(&dev->mmio.wed) &&
--		    mt76_queue_is_wed_rro(q))
-+		if (mt76_queue_is_wed_rro(q))
++static bool
++mt7996_mac_tx_free_word(const void *data, int len, const struct sk_buff *skb,
++			unsigned int off, u32 *val)
++{
++	__le32 word;
++
++	if (len < 0 || off > (unsigned int)len ||
++	    (unsigned int)len - off < sizeof(word))
++		return false;
++
++	if (skb) {
++		const __le32 *ptr;
++
++		ptr = skb_header_pointer(skb, off, sizeof(word), &word);
++		if (!ptr)
++			return false;
++		*val = le32_to_cpu(*ptr);
++	} else {
++		memcpy(&word, (const u8 *)data + off, sizeof(word));
++		*val = le32_to_cpu(word);
++	}
++
++	return true;
++}
++
+ static void
+-mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)
++mt7996_mac_tx_free(struct mt7996_dev *dev, const void *data, int len,
++		   const struct sk_buff *skb)
+ {
+-	__le32 *tx_free = (__le32 *)data, *cur_info;
+ 	struct mt76_dev *mdev = &dev->mt76;
+ 	struct mt76_phy *phy2 = mdev->phys[MT_BAND1];
+ 	struct mt76_phy *phy3 = mdev->phys[MT_BAND2];
+@@ -1396,12 +1421,17 @@ mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)
+ 	struct mt76_txwi_cache *txwi;
+ 	struct mt76_wcid *wcid = NULL;
+ 	LIST_HEAD(free_list);
+-	struct sk_buff *skb, *tmp;
+-	void *end = data + len;
++	struct sk_buff *free_skb, *tmp;
++	unsigned int off;
++	u32 hdr0, hdr1;
+ 	bool wake = false;
+ 	u16 total, count = 0;
+ 	u8 ver;
+ 
++	if (!mt7996_mac_tx_free_word(data, len, skb, 0, &hdr0) ||
++	    !mt7996_mac_tx_free_word(data, len, skb, sizeof(__le32), &hdr1))
++		return;
++
+ 	/* clean DMA queues and unmap buffers first */
+ 	mt76_queue_tx_cleanup(dev, dev->mphy.q_tx[MT_TXQ_PSD], false);
+ 	mt76_queue_tx_cleanup(dev, dev->mphy.q_tx[MT_TXQ_BE], false);
+@@ -1414,21 +1444,21 @@ mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)
+ 		mt76_queue_tx_cleanup(dev, phy3->q_tx[MT_TXQ_BE], false);
+ 	}
+ 
+-	ver = le32_get_bits(tx_free[1], MT_TXFREE1_VER);
++	ver = FIELD_GET(MT_TXFREE1_VER, hdr1);
+ 	if (WARN_ON_ONCE(ver < 5))
+ 		return;
+ 
+-	total = le32_get_bits(tx_free[0], MT_TXFREE0_MSDU_CNT);
+-	for (cur_info = &tx_free[2]; count < total; cur_info++) {
++	total = FIELD_GET(MT_TXFREE0_MSDU_CNT, hdr0);
++	for (off = 2 * sizeof(__le32); count < total; off += sizeof(__le32)) {
+ 		u32 msdu, info;
+ 		u8 i;
+ 
+-		if (WARN_ON_ONCE((void *)cur_info >= end))
+-			return;
++		if (WARN_ON_ONCE(!mt7996_mac_tx_free_word(data, len, skb,
++							  off, &info)))
++			break;
+ 		/* 1'b1: new wcid pair.
+ 		 * 1'b0: msdu_id with the same 'wcid pair' as above.
+ 		 */
+-		info = le32_to_cpu(*cur_info);
+ 		if (info & MT_TXFREE_INFO_PAIR) {
+ 			struct ieee80211_sta *sta;
+ 			unsigned long valid_links;
+@@ -1465,9 +1495,15 @@ mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)
+ 			}
+ next:
+ 			/* ver 7 has a new DW with pair = 1, skip it */
+-			if (ver == 7 && ((void *)(cur_info + 1) < end) &&
+-			    (le32_to_cpu(*(cur_info + 1)) & MT_TXFREE_INFO_PAIR))
+-				cur_info++;
++			if (ver == 7) {
++				u32 next_info;
++
++				if (mt7996_mac_tx_free_word(data, len, skb,
++							    off + sizeof(__le32),
++							    &next_info) &&
++				    (next_info & MT_TXFREE_INFO_PAIR))
++					off += sizeof(__le32);
++			}
  			continue;
+ 		} else if (info & MT_TXFREE_INFO_HEADER) {
+ 			u32 tx_retries = 0, tx_failed = 0, count;
+@@ -1507,9 +1543,9 @@ next:
  
--		if (mt76_npu_device_active(dev) &&
--		    mt76_queue_is_wed_rro(q))
--			continue;
--
--		if (!mt76_queue_is_wed_rro_rxdmad_c(q) &&
--		    !mt76_queue_is_wed_rro_ind(q))
--			mt76_put_page_pool_buf(buf, false);
-+		mt76_put_page_pool_buf(buf, false);
- 	} while (1);
+ 	mt76_worker_schedule(&dev->mt76.tx_worker);
  
- 	spin_lock_bh(&q->lock);
+-	list_for_each_entry_safe(skb, tmp, &free_list, list) {
+-		skb_list_del_init(skb);
+-		napi_consume_skb(skb, 1);
++	list_for_each_entry_safe(free_skb, tmp, &free_list, list) {
++		skb_list_del_init(free_skb);
++		napi_consume_skb(free_skb, 1);
+ 	}
+ }
+ 
+@@ -1715,7 +1751,7 @@ bool mt7996_rx_check(struct mt76_dev *mdev, void *data, int len)
+ 
+ 	switch (type) {
+ 	case PKT_TYPE_TXRX_NOTIFY:
+-		mt7996_mac_tx_free(dev, data, len);
++		mt7996_mac_tx_free(dev, data, len, NULL);
+ 		return false;
+ 	case PKT_TYPE_TXS:
+ 		for (rxd += MT_TXS_HDR_SIZE; rxd + MT_TXS_SIZE <= end; rxd += MT_TXS_SIZE)
+@@ -1754,7 +1790,10 @@ void mt7996_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
+ 			break;
+ 		}
+ 
+-		mt7996_mac_tx_free(dev, skb->data, skb->len);
++		if (pskb_may_pull(skb, skb->len))
++			mt7996_mac_tx_free(dev, skb->data, skb->len, NULL);
++		else
++			mt7996_mac_tx_free(dev, NULL, skb->len, skb);
+ 		napi_consume_skb(skb, 1);
+ 		break;
+ 	case PKT_TYPE_RX_EVENT:
 -- 
 2.43.0
 
