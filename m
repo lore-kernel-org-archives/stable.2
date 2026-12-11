@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001869;
-	b=Z0vXPNkp1mvuJuU//ew+BGLDEYNVC+xufhY76QstHErbH/cvaetxWewm9DD/vHADC8Lu
-	 r+48wsBbd59Dx2b+U3kJJpMj+PKeuaYwOX9RNjJ/Be8wn7foC6TNnokqbxMoO2UkpoUpU
-	 hDyZrzO4U9CtLKkFlnnVPxaz/ppip+uh3Xx6+lDIFsVAosYL/4k1ZV1TYzPi1gfWvVr5B
-	 Xq43Ae1Qt8Rn9NUx/Rycrw9TRgDiafLFVh2DmILbzto8itw8ieB696gZwOcUS/NtTfs36
-	 e/QYa0H6I+ZtTrcmJlTP6NIg7KmWe3NUC38W/Rl59uJcn6D/Gd8Bb/woBxIPw5ImIyQ==
+	t=1797002111;
+	b=u1Ip92FXVSJOJAxcJApF2vacTcyhwYI99DwjWkp/ek6N/jqADKzf0wbmrcnsKSWmuY24
+	 Zxqmpl39lrYfoN6G/Gti3PdXlFZfPbO/4ZdEMuwVrSYqq+VEEJgnw8VUTkzn34876wtuU
+	 EHh2Q5R2TvNHIJmP2hqd5r4mWb9xGgnfHOiLoTRr9VMGRRcziwdc80/Lb6upVsxJYLhxM
+	 wl195G8MRwxzYdv/gJwC20vQd90hpgM3swyGFCwl2zRMD36oHFxKRUGa0yjJd9XKeLZt7
+	 GVu29J1HD6LZqvnjVRy9HMJ7lQZfzEGoctZQyr/Lyv2faCph5M1pYV9mBCMoB8bhc0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001869;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
-	b=LSdg6NJZC5GJF//Ptrss+KZkLRRxFVCQkNAd14ccNHmJ4+Vah8ULanU+if1PRyNGg21D
-	 eB+R8KYxzfsaVPJMe9Nevx+3KowSYlBpMLs4853ZWhRdaZAT930bckjMi+/ll3LXg25SE
-	 e4ottpBIQ/DyLTazPTKx8i02EUiQYg8AYIZalSduOe2OvSes9ilIWdHiGXmY9XZSbq+rH
-	 fZLWVCHpv1VrKgllxmtqyJJmGPl++jeh2Lb6Dd2PYzO8uOj2ptNjqbizaLcURgchFfijZ
-	 ovdWMZwbWu+4k9e3eiVgMD/kQ2bMLKoYG8Zv6GtnevtzG05jTq7RJy2vCSzyUlepgXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002111;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
+	b=TRuBE8ouTqzF1Rlx3xym7/lpvh9lynDJ+ZOdybUr0GdlnP09MseHuA8fRpIWtqNHd/wf
+	 qhppgbc9vMW9fh5hDjhO1TvkZKmZzZcCrdJ4U3hLgYM0Mj8GHAENRI8wvOxICnEqD8mq8
+	 1rAM2EqUf/qO5F3pG5zV143BwMwb/F1cU6EXvIGE3tlr3SE7P44zat3usL53+Ci7cnX3r
+	 pbjLjxm7w76JEoA+XTR4ws9IDxKgv9+P6LP4pdhUad9ghE0S175t+eX/HeARR/ihtUeEZ
+	 xWa9+uY8FAUlzmBfScqrip3UkYZvkSIR9KLkTIkUREAfpZXDB69K/XRtLXhNOvR8S2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=luWGets4;
-	arc=none smtp.remote-ip=91.218.175.217
-Received: from mta0.migadu.com (out-217.mta0.migadu.com [91.218.175.217])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D74606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9D74606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64A7606A327;
+	Fri, 11 Dec 2026 15:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=luWGets4
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797001864; v=1; x=1797606664;
- b=luWGets4HEToMRO/VzL2J06za6ti8zARso6UhOQnTqXJVUbQHoOfdbNLlgv2Af9wYnre8IAq
- m+FLiavT08cVRYu5ZI9FXrUDK55Uq2Q2Gk9pW9nkCl6WnpqiV2k4ME7wWqrP6/jRsE1qsdgX4et
- ZTCn9K+rJEO1I+irFSssZRco=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5061be68a8a5890a;
-	Fri, 11 Dec 2026 15:11:04 +0000
-X-Mizu-Trace-ID: 5061be68a8a5890a
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso10781e87.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 07:11:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFh9DM3zbe02i3xzp04S7TBzimCWoBgocpoJf4MrORxNFnvtbUi1DJyqh+C0rLbXnQer1iCmAs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMTClqzBkJDZa8DqTXsF4KxmnhWN+KIuRh4zYd6jdEzhEVYTHR
-	FjxVCvrSBsFmlPHPqhCQzIuRNyODP+lV1PIh5WRWJhrN/5zXkfFrevVD/APKPyrI6IcnJVj+bcV
-	d7DtX4v5urqFvh0Gztdfu8ULiBvHDEr8p7xRXLQE7
-X-Received: by 2002:a05:6512:2313:b0:5c0:7c6e:4559 with SMTP id
- 2adb3069b0e04-5c50dbc1e74mr48601e87.9.1797001859440; Fri, 11 Dec 2026
- 07:10:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925281F01562;
+	Fri, 11 Dec 2026 15:15:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797002111;
+	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=x1T5SivIITF+3wviomKIeayLKkBtxMWig+bX/4tGsxmOZVq/UpruvuaIpTZNIyNRk
+	 XvAD8O1iLm6fu0i3uSunNdqdxNmt9lInRsgiSMaI8IAA5eftRWhdfPxC4vqstGutX3
+	 9NglD3xuMEhNLjAMtZdf4f9uI0yljr6lL//iLX1Q=
+Date: Fri, 11 Dec 2026 16:15:08 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Poil Zero <poilandgginchi@gmail.com>
+Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
+Message-ID: <2026121102-deserve-employer-210f@gregkh>
+References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
+ <2026121152-glamour-hunger-82ae@gregkh>
+ <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,53 +76,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Fri, 11 Dec 2026 15:10:23 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
-X-Gm-Features: Aa3M54rysfK5cTNT3aUslPSMGGWtO9F5ds5IxqJ7c17kq1NUFfFLgCey4p2-YnQ
-Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
-Subject: Re: [PATCH v4 0/3] KVM: arm64: Require RAS support and fix guest
- RAS/MTE state
-To: sesame_h@qq.com
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Cornelia Huck <cohuck@redhat.com>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
-	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	kvmarm@lists.linux.dev, stable@vger.kernel.org, 
-	Minhang Zhang <zhangminhang@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
 
-Hi Minhang,
 
-On Fri, 11 Dec 2026 at 06:32, Minhang Zhang via B4 Relay
-<devnull+sesame_h.qq.com@kernel.org> wrote:
->
-> This revision retains Marc Zyngier's Kconfig replacement for the two
-> RAS patches from v3, and adds a separate guest-only VDISR_EL2 discard
-> fix. Marc's authorship and original commit message are preserved in
-> patch 1.
->
-> Patch 2 discards deferred error state when FEAT_RAS is hidden from the
-> VM: it skips saving VDISR_EL2 on exit and explicitly writes zero on the
-> next entry. The condition is limited to guest contexts because nVHE
-> uses the same helpers for the host. The userspace register interface
-> and vSError injection are unchanged.
->
-> Patch 3 is the existing MTE_frac fix, unchanged, with Fuad Tabba's
-> Reviewed-by retained. The three patches address separate changes.
+A: http://en.wikipedia.org/wiki/Top_post
+Q: Were do I find info about this thing called top-posting?
+A: Because it messes up the order in which people normally read text.
+Q: Why is top-posting such a bad thing?
+A: Top-posting.
+Q: What is the most annoying thing in e-mail?
 
-Tested on QEMU VHE, nVHE and pKVM, with a test that reads DISR_EL1
-back after an exit, on FVP with MTE but without asynchronous tag
-faults, by restoring ID_AA64PFR1_EL1 on a VM without MTE , and by
-disabling ARM64_RAS_EXTN in a config with KVM enabled.
+A: No.
+Q: Should I include quotations after my reply?
 
-For the series:
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Cheers,
-/fuad
+http://daringfireball.net/2007/07/on_top
+
+On Fri, Dec 11, 2026 at 10:44:56PM +0800, Poil Zero wrote:
+> Hi Greg,
+> 
+> Thank you for your feedback. We are sorry for the confusing submission
+> and the extra work it has caused you and the other reviewers.
+> 
+> We're a university research team studying Linux kernel drivers written
+> in Rust. Our research builds on the work that has gone into Rust for
+> Linux, especially the reusable kernel abstractions that make it
+> practical to write drivers in Rust.
+> 
+> Rust Binder has been particularly valuable to us. It shows how Rust's
+> memory-safety guarantees can benefit a driver that handles much of
+> Android's interprocess communication while preserving the existing
+> userspace interface. Thank you for helping bring the driver into
+> mainline and for taking the time to give us feedback.
+> 
+> We have limited experience contributing kernel patches, and our patch
+> management and submission were poorly organized. We will read the
+> submission guidelines and b4 documentation, organize the patches into a
+> single series, and resubmit as you requested.
+
+
+Please take the time to read our documentation and get some experience
+submitting "simple" patches before attempting to do real stuff with lots
+of different commits.  Otherwise you will just make everyone grumpy and
+have them ignore your future contributions, much like you would do if
+you were in our situation.
+
+thanks,
+
+greg "drowning in llm-generated patches" k-h
