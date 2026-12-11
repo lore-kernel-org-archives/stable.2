@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981676;
-	b=ngt7n1PwSPdlci6G3OwJqQ6eN1pTkjnvy75nLRK6+uO6PIycnAwKWc/yI/9XGtXz6UZv
-	 xJhr9kEUO8IQP8QOtjlpZnwz0H/CaRw20pHd47E/4x3fzg+ZgFOJzWmPF0lLzfMxp/iOL
-	 zg32KsCbVRz7b07RxfxrP4LMYb+TmiM7I4qTvpssWuv/qoCR8dFKYjnikWlNqdEP782aL
-	 NWbaUuJNLaYuCRQL5tHwdDuedjS2g4eOBAW36YqvTTicdlGTLksVqiEOKr6d5onEg24i3
-	 IFh/t5ouqZcbkGerm1eac9twMvTYsHZsLbRJF6XRKPLmA291YcH0ZV8bZnOhKT9fUsw==
+	t=1796981709;
+	b=DM7NbzuFQfDPpIoSma6QfbCxyjssxWBzV261yWVxWf9EMbnQgVaXughsp/0XV9Ki9NcT
+	 mMTgKmqX20M86+qvCeNOxTYyYIkn/9rv6nO1qJwj+5ntUkeyyZZhZMLa+krZGGITDzQ51
+	 GM0R/QfDdnx0+M59EcPFRRjmYuI+NJ2sYgNvpWSyV4fidGrE4O9j6CUNov8QJXssmFre1
+	 pJOdgbkmEQMhk/3nPwZkM70ywGbbdFvczBwR10q/7OJb0iBdCwBACHZ/4cidedGSt65ZT
+	 5g/KBmpqr7u1YHcW1ReK9NU1xoqqMyEzE+5HwGSzBNUfPVAaE9/+BfiQgrfyDRg5bcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981709;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
-	b=WHt+C6h7+EMBINMsk1A+ZBP+Oxh8BP1AnAjllRlltohpVNDUNC6yxEZ6FrILfehGfolm
-	 91bb0zIVonnRKWku8xsXBu+Ghya1Ak0J1Nuj+65CvA06mIkeRfuOEz5QaWh0Nt6VSiRcO
-	 lFiqVOCyGJH85b4GhZN2ahHTscnVDRYy63Tg77C7TbdnE1ppVAIAmwtV2EVfyHKiWrrO9
-	 go7RR7Y9AZKP3F0HgRioTO/FhIgfD/8R468sF66SGsJ8emLW2PrfHBMbXZLAGdH35SebD
-	 3EKPGPSbgeTofjnk53sH039Eq9V6XJPl1dOOt4I8KtYIZu9KZGivu1iF+SvrRDI0Owg==
+	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
+	b=ovvOjTqL20es513Bjkk07FeN2odle/4qzaZa88CKDsIQ3gDaplRLKTJ7rZ8P9HxoZsjh
+	 YsJE+zEuc9t7MMGo5Mxnlu1thbA4FIRhCpOVDuVZqns2H/mq/ZeQ03LZkc80XJnFjbrDu
+	 QY+L7qZhvZbFaqoRzfnH+47soyWQXcDmSnPRDYi8md4YZlIXxqSf7x1JT2Worz445Bwtp
+	 g5JQSGr/EQmWQx0lvNmoEUFA/pV/DK/utn0u/4yfGuBSNuLd0/TDAizsaOgJKOCXCwl4H
+	 070ngI2MCucv1sz60vJdt578bmpGldHEfzFKwBFYLFr1lsoFMcKIoELc5ZxTQFedINg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A363606A31A;
-	Fri, 11 Dec 2026 09:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A363606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD11606A33B;
+	Fri, 11 Dec 2026 09:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AD11606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=U7NhzwTE
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096fd334;
-	Fri, 11 Dec 2026 17:34:32 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709704ab6;
+	Fri, 11 Dec 2026 17:35:05 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+To: Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] e100: create the command block pool before register_netdev()
-Date: Fri, 11 Dec 2026 17:34:30 +0800
-Message-ID: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: sun8i-di: init m2m device before video_register_device
+Date: Fri, 11 Dec 2026 17:34:58 +0800
+Message-ID: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,105 +60,110 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26474488003a1kunm08ba54fdd1777
+X-HM-Tid: 0aa26474ca8603a1kunm9f3ccf37d18fc
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxkeVh1LQk0dSUsYTUwYQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVkMdS0tDGh1PGE1DH1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=U7NhzwTE4tm5NjeknweLkM+nMTTtfR8y7aHe5yGXU2SvT5MJaP3vnO9PE5+dfr27OuJ1LAFZLrKYX44L4PGlO/DTy0vqrs51RHPPhaP07lfDbn+LE9md537GXDQ6C3VTojpy8ISHzxdqTZ+4YtJh1cDQUhMB97SlFrPPOyO78Dw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=s155imQXPK9jLKvdrTJPpYV8h15tomzRyTXS8gbWuTE=;
+	b=aR0kEE30llYVjWqNq7KBX9T8fJHQ/2b8GSBrncuHmIVfQdnjeGDFmuJdluaUEpnTlYujmqe1woVRN5jJc0SoLUWMfVLfjVLpQlmSSLY8xH1IIVQCmZq40/fhvmB4ALk578Hg/U2ijygrdmisKKjxeoQX5EuJ+PYEfqX9ftJxaSM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
 	h=date:mime-version:subject:message-id:from;
 
-e100_probe() registers the net device and creates nic->cbs_pool with
-dma_pool_create() afterwards.  register_netdev() publishes the device in
-sysfs and releases RTNL before it returns, so the interface can be brought
-up while probe() is still between those two calls.
+deinterlace_probe() registers the video device with
+video_register_device() before calling v4l2_m2m_init().  The character
+device is created inside video_register_device(), so /dev/videoN is
+openable while dev->m2m_dev is still NULL.
 
-e100_open() then runs e100_up() -> e100_alloc_cbs(), which passes the
-still-NULL nic->cbs_pool to dma_pool_zalloc().  dma_pool_alloc() takes
-pool->lock without checking the pointer, so enabling the interface in that
-window dereferences a NULL pointer.
+deinterlace_open() stores that NULL pointer in the m2m context, and the
+matching close() goes through v4l2_m2m_ctx_release() into
+v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
+check.  A plain open() and close() issued while the probe is between
+the two calls therefore dereferences the NULL m2m device.
 
-Found by a static analysis of probe() ordering in network drivers.
+Move v4l2_m2m_init() ahead of video_register_device() and release the
+m2m device if the video device registration fails.
 
-Create the pool before registering the device.  If registration fails,
-destroy the pool instead of unregistering a device that was never
-registered.
-
-The crash seen when the device is brought up during the window:
+The crash seen when the device is opened and closed during the window:
 
  Oops: general protection fault, probably for non-canonical address
- 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
- KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
+ 0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
  RIP: 0010:kasan_byte_accessible+0x15/0x30
  Call Trace:
   <TASK>
-  dma_pool_alloc+0x66/0x400
-  e100_alloc_cbs+0xe6/0x260
-  e100_up.part.0+0x17/0x1e0
-  e100_open+0x50/0x90
-  __dev_open+0x231/0x460
-  __dev_change_flags+0x2e9/0x390
-  flags_store+0x11e/0x150
+  v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
+  v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
+  deinterlace_release+0x78/0xa0 [sun8i_di]
+  v4l2_release+0x130/0x1b0
+  __fput+0x1f6/0x4b0
+  __x64_sys_close+0x55/0x90
   </TASK>
 
-Fixes: 98468efddb10 ("e100: Use pci pool to work around GFP_ATOMIC order 5 memory allocation failure")
+Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP enabled) with QEMU's
-i82557b NIC: rebinding the device while the register_netdev() return path is
-delayed with kprobe_widen and then writing IFF_UP through the sysfs flags file
-produced "Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000005" and "KASAN: null-ptr-deref in range
-[0x0000000000000028-0x000000000000002f]" with dma_pool_alloc, e100_alloc_cbs,
-e100_up and e100_open in the call trace, in 3/3 runs.  The report is raised by
-the KASAN check on spin_lock(&pool->lock) at RIP kasan_byte_accessible.
-e100 is built into that kernel, so the patched module could not be loaded to
-rerun the trigger; the changed file builds with W=1 and default flags without
-new warnings and checkpatch --strict is clean.
- drivers/net/ethernet/intel/e100.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/e100.c b/drivers/net/ethernet/intel/e100.c
-index 29960762e64a..27232358e65e 100644
---- a/drivers/net/ethernet/intel/e100.c
-+++ b/drivers/net/ethernet/intel/e100.c
-@@ -2945,10 +2945,6 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	pci_pme_active(pdev, false);
+Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
+the unmodified driver built from the same tree.  A kprobe widened the
+return of __video_register_device() by one second, and a plain open()
+and close() of the appearing /dev/video0 was issued from the other CPU.
+Before the patch, 3/3 runs hit a general protection fault / KASAN
+null-ptr-deref in v4l2_m2m_cancel_job, reached from
+deinterlace_release(); with the patch, the same open() and close()
+succeeded and no splat was reported (1/1).  The patch applies to
+v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=1 and
+default builds add no new warnings.
+
+diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+index e00be61ba324..b4e09f1d71a8 100644
+--- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
++++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+@@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device *pdev)
+ 		 deinterlace_video_device.name);
+ 	video_set_drvdata(vfd, dev);
  
- 	strcpy(netdev->name, "eth%d");
--	if ((err = register_netdev(netdev))) {
--		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
--		goto err_out_free;
--	}
- 	nic->cbs_pool = dma_pool_create(netdev->name,
- 			   &nic->pdev->dev,
- 			   nic->params.cbs.max * sizeof(struct cb),
-@@ -2957,6 +2953,11 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (!nic->cbs_pool) {
- 		netif_err(nic, probe, nic->netdev, "Cannot create DMA pool, aborting\n");
- 		err = -ENOMEM;
-+		goto err_out_free;
++	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
++	if (IS_ERR(dev->m2m_dev)) {
++		v4l2_err(&dev->v4l2_dev,
++			 "Failed to initialize V4L2 M2M device\n");
++		ret = PTR_ERR(dev->m2m_dev);
++
++		goto err_v4l2;
 +	}
-+	err = register_netdev(netdev);
-+	if (err) {
-+		netif_err(nic, probe, nic->netdev, "Cannot register net device, aborting\n");
- 		goto err_out_pool;
++
+ 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
++		v4l2_m2m_release(dev->m2m_dev);
+ 
+ 		goto err_v4l2;
  	}
- 	netif_info(nic, probe, nic->netdev,
-@@ -2967,7 +2968,8 @@ static int e100_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device *pdev)
+ 	v4l2_info(&dev->v4l2_dev,
+ 		  "Device registered as /dev/video%d\n", vfd->num);
+ 
+-	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
+-	if (IS_ERR(dev->m2m_dev)) {
+-		v4l2_err(&dev->v4l2_dev,
+-			 "Failed to initialize V4L2 M2M device\n");
+-		ret = PTR_ERR(dev->m2m_dev);
+-
+-		goto err_video;
+-	}
+-
+ 	platform_set_drvdata(pdev, dev);
+ 
+ 	pm_runtime_enable(dev->dev);
+ 
  	return 0;
  
- err_out_pool:
--	unregister_netdev(netdev);
-+	dma_pool_destroy(nic->cbs_pool);
-+	nic->cbs_pool = NULL;
- err_out_free:
- 	e100_free(nic);
- err_out_iounmap:
--- 
-2.43.0
-
+-err_video:
+-	video_unregister_device(&dev->vfd);
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ 
