@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001634;
-	b=ZppwQQD2kWPQqm+ny4ObnxN5rKTUcZdj2eKWoymz5/4ftjtY34ruudb1aYi9egnNxAwE
-	 BpuyBuND5MkrrSHzJXlZkk0mAACT2lTr/BjZBL6XdeYWG/BRFluUAepFzz0Jk6UH1vKI5
-	 h76eHKx0Hn3yccPmNoIY2eML3qvNi+QDB18+1FxGZb23Q8tZQcS+ezKjgI/40+fMeLawx
-	 /mxx+i18I5DzXmCknPXNfhIiCQt/rwDrosF28YZyxkWZyEYFAafzxSS8Qn0EKMlPcW6HS
-	 bjW0McAL5qc5Y3cFI5jZuZ5J+FgJqUExm+WOLITIfOhHyGHCoCx7tG0OqramLisKmpA==
+	t=1797001649;
+	b=IJ1ZVTABD7FYf7J4qbrdovJgn89no6qIouHd6NSH83VBte3ClFyJYocQueADBLg4nAn3
+	 R8jpjTdUkCc1I+ZpPJoPOn6heQi2l85pHxfDDYIysHmDjPlNXD0FaXmfPWEFC4YQoOhpL
+	 JvGkD/JZuCAfowuWa3mNwFpX3Z/+9RqfK0kR4WtjL4RlAOfTLg966F+cJ/fflZf7c0GHg
+	 lDib6PwQ76iVpCwQoYO/pNUzpgW1VS16x+N0fvXqxg4NZnWEFMtO6nCDqb2GA8ooE/Xkv
+	 x213LmzDrwow/OK5iuV2BgSdZp9ubz95vl0rqfNbpUck3NlPYmAR7mVfVzQeKlqew2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001634;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6MVV3DESvjG3c+KeFn5BYaGuYQbatEzxEB54xr8DrdE=;
-	b=4vRXwCFCSMGSEvFlH128xGRmkRqTLjTbB8I900ItuNaAxH+rVUTlYvkTLYsASWOPAsK/
-	 GN0o9orSJIayP//xMamLq8bJlFnMCVJGO+FkrTEXPa7lX1PS07ns53IlNJ5ikkpqIDM/y
-	 1lTt48ZIGhT/iQjbGlEI7JlRRbc6T4ZWSYtTWzhzuNRTtlPsK1eTxoNGHGKrcbPFNnUjW
-	 995BbMVHX57P1yf1+Iz6d4bESbLZPvkz7c0F45dRQ0gw9zarvlk7UP3bZlo9JgVvDphBY
-	 JeOR7UgxqhTAqoh1IL0qT7DZmBMNlR4M+zZDRoXND92kdmEEHfmz+Fmkfd95sHlXQ8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001649;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7xCBkHYqO6kJKJ1t+g7cyuZj56umEFSKQuEuo6up9d4=;
+	b=frHuyZ5UJiI9h6AVbMnw/0oCvRd9B+5yoGIq9tGfJ8ODUVMDYz9jXjBr9QwCq0jxH4ze
+	 FM74aeawf+kNkTgXjhctb4EXT/kWQi6/Tqn9G8VyYAUE9xApvzYzYOemw0aqC4oKMvgov
+	 Vtw3VX82TolUqFq7NkCQNyx/MNvJsf+N8fsWK9LtbCJPWYkGoT6xCV6noQiYPHWitv62S
+	 6+1o3VACaGOMjxbA04DNMaJUJBBOorhD7ljRpoGXRcaIRt3BYilCqVhcDogMIDtY/jrCM
+	 Z9Revmcj+Tz6R4GaY9cp3zbv+dKnzOuR9lBrRwC38tWmxe6tNyO3WfrxERviYBK4BQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUvzCPV;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mxupE4Qy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HoIsjqRm;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368C3606A682
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368C3606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D963C606A327
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D963C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUvzCPV
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so2276778c88.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 07:07:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mxupE4Qy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HoIsjqRm
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvX61897100
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:07:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7xCBkHYqO6kJKJ1t+g7cyuZj56umEFSKQuEuo6up9d4=; b=mxupE4QyNUZNLn1U
+	P6hwCpbA+thoDdMyLSK86vSw9B/YASPBgIpZiVdqYjwOgbHwKlTcoN9g+/fBwHcc
+	xZZYwVyhT39H6cZum6L2puG505/8K8Xf7x66WvsE1sZptKDm+wDUL3uPCz2uT+YX
+	GEvhZKybfFtyzVDafGAw895pj6jdGc7I/Jfh5JvAKozJXT6lSn+aWxAOpIc6BFJu
+	6YGz6is3VXBcrfBdWzZMSoYDuZGZRLqb+WJH/kF5W8kpTpVtz/JjKANEEMK1wwnp
+	fDyID3AxpdjlMF8MyjrSeT/FLg7CyVybb8uGbQfitBXHNyAL6crxB2IPaHNk7Eok
+	nf8p/g==
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91tbm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:07:26 +0000 (GMT)
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57e5918fb57so57521b6e.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 07:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001633; x=1797606433; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6MVV3DESvjG3c+KeFn5BYaGuYQbatEzxEB54xr8DrdE=;
-        b=IrUvzCPVYHl2b6mmUKcs0SQCGmO5HuUNviu7Dxf3g7Wm8SLqQYf/HMpeqegVT1jnQU
-         62/UhIhyd5dsCNxL/hWYoN4BFmBd6/EzAGmx+G21veZw7jqWKt95kH2JgpOsiDdWtusT
-         i1WBaQLLfhC4jwTOLVL89eSHrE1CxQqqysMMGRH4ClkmQS4ca6XQRfIMcOK0rwHBggxF
-         XAtqB19hF01pSduXQIc8wqiYGZz8ejSwwgL4uE7aZSno2TRbZsHjYrYD6l4E9m1UGPxw
-         vdGIeYwJYVI5mtzU+3Pr+wWu2msDUp1MmEMu/utGPRMAf5Dae2Gj2mxLtlQRF69xWyJq
-         dWrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001633; x=1797606433;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797001646; x=1797606446; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6MVV3DESvjG3c+KeFn5BYaGuYQbatEzxEB54xr8DrdE=;
-        b=aUuFjcmZruypvsKgTZkV6Uq7vEGlKkwQyKi3kUmR5vSoASHLRDaraKtyW15xfeSME8
-         0L/rGwC1BSOYAlt0PbQ3Wto9avelBSZ3sfq3HPlttoz7dbXjI11IsN05RG93OsBhURfL
-         Ho2Wx700R4Xh1Mq3qLBdoJ/GhG3ZsFrRhw6+BajOfVgXqUT7H2n3UhzUvhZcdMKEGyMZ
-         elfdbLLJCpNq8FqAZ+OCsqhWT0RFYLrrxGBJdMn7BX+5Ex6ktLADaWl40NwlAosdQRdB
-         F2SARcZdGX7PYbr5fxFaClGHpobc5jAN/OwGPp0T7lkH6LrtGcIXrpba8uR9n1EAVqdd
-         jP2A==
-X-Forwarded-Encrypted: i=1; AL+hErFklLQJIzmptENnLL3DqLe2agzwBe2PL1ETcTiTxmYpCDGm2AaiYjR86ohdmFFdA7nZba8BkyQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0byvKnuW5ievqdz7sHFYH5CZxBS97a6L6Qt+b7r/HIv+7FWIh
-	CYV8kmjfX8xCAoGyKQY0bSEhP5SsNIbrBwF9aZFl6rRt70+aefX9Jq6P
-X-Gm-Gg: AZFdTZfCBwN9gaBHPoJLdPZdHCDBDrv1DiKHji4UwjKhLu7TRnuggd9bTirkqeQc8Il
-	mrMaukuUFyBg+myQtfkZa5rY5VbtZ/csE+A4xcE7WkcR3B6e4Ia5XEIHwAFLd1xbIVQOCCIfnZH
-	3e2TNI7NQeZMgZuDgQGJygwdG8SQ9NlpyO26oMyc1Z7gYPe4r8PZlx0SNU2JjCTgY1nh+S2REsl
-	W8X2zsSdAbmasZa3AikwZd3G3O+lMaa9Ke/FRRSTo8mg0e/VB7txYvS9M6Q2ObGgV83FNL57oYn
-	xLemwP4WQuf0C9eZP+D6+HKYgo/KpUrkVotHkQnvFZMiVar9xdnJd8Nt74k4ttIsmRn6TrBwRoi
-	aTU2D4LDvM9IQWnBTzagX8GqPBSyghjJK+9x6h0Tl55Zwa4lDO2QP/AJxOaoaZWMaaXOjTvRLx7
-	qwae7xx82mEB3O8n/86QpnjXOEpR+86tY80l+8bI/C1D1AVwDldAxl45QkYxYFT7aOMEeFGzcIU
-	ODr9wIPIcIF8lUGl15yFgs1mV0pZ19Ts48qqwIdSB7MXZeCxl5J8Llxo2hzeA64PfKb8sIY3JUc
-	KirwPsz7QcL7y+o1bETi7P0=
-X-Received: by 2002:a05:701a:cbdf:20b0:1b6:1ed4:a11 with SMTP id a92af1059eb24-1b61ed40b0emr70463c88.28.1797001633191;
-        Fri, 11 Dec 2026 07:07:13 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm6821264c88.1.2026.12.11.07.07.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:07:12 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Huang Wei <huangwei@kylinos.cn>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on remove
-Date: Fri, 11 Dec 2026 12:07:05 -0300
-Message-ID: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211150705.2915536-1-ivanrwcm25@gmail.com>
-References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
- <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+        bh=7xCBkHYqO6kJKJ1t+g7cyuZj56umEFSKQuEuo6up9d4=;
+        b=HoIsjqRmn1sQe0PZ7HrIlCrPxtlkFFcgmH7yLUDLO2wC/kAz6GJMNrdiWLOygBLBFw
+         9bX2bckWV1am/mIY2dk5le7d0i5ulpzvaKwfyMe6oV7Py0/usg0cSCgIKH1pGhBPNoDz
+         6LE3hdwfwWj0uvCg6Vrke//5nnY3Dt8aes4HNp0z2wS09CnV/n/O7/Ur8o7cw9MfxUZI
+         PDGjCO5Tl9ihKGIYMurucWJ579FX4zmR0d09OPj3JkTW1vN9owMopHYT974rvshJc9+k
+         ijW2qtzz5NxXuS003736mB+i14vvOJWU/Gau1a4ArHbOlqUtkXZNtrdBVHUki7e75Esb
+         jB5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797001646; x=1797606446;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7xCBkHYqO6kJKJ1t+g7cyuZj56umEFSKQuEuo6up9d4=;
+        b=I8uEC9M6KYER2KrZ9ZzX4pFQ2Y5jEcLVwHpYLxwjkLKSFABJsfc0toLQsoVRzsMFBW
+         IqWsBoUguWOculekwLhA/EIDxgnyvqlZbtr490IuU6/gq5FWLpxIrinksMQcT+O35Y67
+         L2fhJeFk0wxF8ScqGkuXkwGTPM2r7INkpQ9ipBvwn6U5u6HIwgYWzAbx2KU8RDil+br2
+         wbFAPsjsJjcTVatqm0GtT910Iw5S25FtRoxloKo89BiS6hsEVliehQW/LPapCxuDnagD
+         IAnao24a1iFSHPfy8UPUzX9IT8R7XJ+E6JUKf9qZ7h4efR44bYh2k5o7H1UV2NhG6XGW
+         JJhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBXC+Dju3lssDiAT07444v7F4kMMSL7Opl7g3np+LdPRmyfw+RPL/EQcZ7q0xKD2idaNyqG48=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CYNPvPUNBkt2V9GTUtdNDneTdHvEGc8p5+dSuvHlky1kvBNTr
+	m/Kc6Fa9aYxLcAIk7pPkOCisINLT6HL9KSt5O5GHXA0lT+NPKVnanr/V21UwGlspVWngNVN3244
+	vpM54eemGTEnQTKagA/nrtBw5dp6Pd8IAE2fOSrUsyHZBU28GiVVNiYH2BUqA02QxfiU=
+X-Gm-Gg: AZFdTZdFTa+gWmEMmMGODMW8qzOGVgnZ8Sl33rCsA6H5UUEi5enmxL7KwVjQzohIqYk
+	KdPXVRb+MRrdyRiiyB2EyWamMRC0NcKEvh7+uexkwDcKg3OWuhpdzWxbba9lgh8GJTc+E0yq6Pv
+	AoKCZUTYRJoJZ8QUV82yf895+6SIqByaELpFl3J+aKd+6SeHAd1sUwAGbCtru3A+gYwy/LrjM6Y
+	M2as1WOzbCZjgyq4ZqJ584cH1NE4ZP3vR5Qbzm/cTmC7C2VCZGmepi3zwtwRRe4r9tJx9qKCIVF
+	4CvbTXssNgdQKMlcCW1wvbNUXzRlBwS0/U2sVLCWGhuV6Yd3Y2K5sKAInEXAcTkndDOnW5/RaHB
+	IwqFPkMeFowlLsEQ6f6AxKXhCuq+FOgfIR3VVRPZQM00nyVQ1iL5Uc/bdJ9syKTtVKs3cGlA=
+X-Received: by 2002:a05:6808:3d87:b0:572:f9ab:c2c5 with SMTP id 5614622812f47-57fc624658amr4030507b6e.4.1797001646051;
+        Fri, 11 Dec 2026 07:07:26 -0800 (PST)
+X-Received: by 2002:a05:6808:3d87:b0:572:f9ab:c2c5 with SMTP id 5614622812f47-57fc624658amr4030450b6e.4.1797001645464;
+        Fri, 11 Dec 2026 07:07:25 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0995022sm90535666b.31.2026.12.11.07.07.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 07:07:24 -0800 (PST)
+Message-ID: <5a3b9e77-6597-43dc-8e89-4d039333149b@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 16:07:22 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,117 +115,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] remoteproc: qcom: pas: Request stop before tearing
+ down GLINK and SMD
+To: Jure Rebernik <jure.rebernik@luxonis.com>, andersson@kernel.org,
+        mathieu.poirier@linaro.org
+Cc: mukesh.ojha@oss.qualcomm.com, val@packett.cool,
+        linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261126124207.2665762-1-jure.rebernik@luxonis.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261126124207.2665762-1-jure.rebernik@luxonis.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MCBTYWx0ZWRfX+ahVWEY2nTHB
+ GbDiEE4LdENQdDATbk6BddYSmvLGtV0rC4sWQ942NNqrbAfDBd/JqZn0MCDO4OOgCr3//AMc9bg
+ G+/uygGQTnohGcTmc+UPJr4Ht4sLiZw=
+X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1c11ae cx=c_pps
+ a=4ztaESFFfuz8Af0l9swBwA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=AJ81uizOjVZtwfvo78EA:9 a=QEXdDO2ut3YA:10
+ a=TPnrazJqx2CeVZ-ItzZ-:22
+X-Proofpoint-GUID: C3ujR8DuJ6MqDQEPmKRllhbVZERZfSSd
+X-Proofpoint-ORIG-GUID: C3ujR8DuJ6MqDQEPmKRllhbVZERZfSSd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MCBTYWx0ZWRfXwpiHkYKXYDjT
+ LZu4Ofy1CddZXC/KfDvWY7JGPDg03BcXnyzYEPX5zHM67jvXOVbD9HvL8POJ0I7+lFUJaEY17/M
+ nYdNL74/7txzZceuZdCyhLGLXd6uBwj8NymjO5V15cY9c2oCYGxDeJOZqfGUHbeE/plCC7neefx
+ CmTud7Ylb3C6qEPdBLsf7Y/d07rfvpg4J3t8Rp895JXlkzI1B6VGQ937BfLFWPes7tmyTK5Q4AP
+ tlMcGOq8XUoNzPKod36THEW38JCQToE4D7c6n2Ga+xfITFpisr589WRkjdmVXjxrPeBmE3LHf3r
+ DR1Lhy3LFmSC6EMpE/3up7MNTTiYMQV6SPIqtPcTgpGOarXCFezNLyc5gA2hn3E6lP7BBCPJiBC
+ de0PqGVsOdfwhCdLQMlPe2JFsHO7soe5sPDAC67Qe96BRWZ1L7PgcYrrIL+NnojccciZrgeCOGk
+ iroCaTvbGjSsgR2EUPQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
+ priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110060
 
-ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
-handler is gone, so a late notify uses freed memory. Removing the
-handler first does not work: ucsi_unregister() waits for command
-completions that only the handler signals.
+On 11/26/26 1:42 PM, Jure Rebernik wrote:
+> On QCS8550, a crash of the ADSP that the host reports, for example
+> through the remoteproc debugfs crash file, can reset the whole SoC
+> instead of restarting the ADSP. On two QCS8550-based boards, crashing
+> the ADSP about 4.5 seconds after it had started reset the SoC in 19 of
+> 42 tries. The system stopped right after the recovery started, nothing
+> more was logged, and the SoC was reset 6 to 7 seconds later.
 
-ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
-via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
-before the wait returns, so a cleared connector-change bit comes
-back. quiescing is private to this driver. init does not write it.
+I believe this is correct.. and a number of my agents believe so
+as well..
 
-remove() sets the flag under notify_lock and drops the lock before
-ucsi_unregister(). The handler stays up: completions still run, and
-the connector number is masked off so ucsi_connector_change() is not
-reached. The handler is removed next, which flushes kacpi_notify_wq,
-and only then is the instance destroyed.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-notify_lock publishes the flag to a handler already running. Holding
-it across ucsi_unregister() deadlocks: that wait is completed by the
-handler.
-
-Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
-Cc: stable@vger.kernel.org
-Reported-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
----
-Changes in v5:
-  - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
-    f56de278e8ec kept it.
-
-v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
-
- drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 9c14f93a9340..9529613d1389 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -10,6 +10,7 @@
- #include <linux/module.h>
- #include <linux/acpi.h>
- #include <linux/dmi.h>
-+#include <linux/mutex.h>
- 
- #include "ucsi.h"
- 
-@@ -24,6 +25,14 @@ struct ucsi_acpi {
- 	bool check_bogus_event;
- 	guid_t guid;
- 	u64 cmd;
-+	/*
-+	 * notify_lock publishes @quiescing to a handler already in progress.
-+	 * Do not hold it across ucsi_unregister(): that waits for completions
-+	 * this handler signals. @quiescing itself has to stay set afterwards:
-+	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
-+	 */
-+	struct mutex notify_lock;
-+	bool quiescing;
- };
- 
- static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
-@@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
- 	u32 cci;
- 	int ret;
- 
-+	guard(mutex)(&ua->notify_lock);
-+
- 	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
- 	if (ret)
- 		return;
- 
-+	/*
-+	 * Keep command completions. Drop the connector number so
-+	 * ucsi_connector_change() is not reached.
-+	 */
-+	if (ua->quiescing)
-+		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
-+		       UCSI_CCI_COMMAND_COMPLETE;
-+
- 	ucsi_notify_common(ua->ucsi, cci);
- }
- 
-@@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	ua->dev = &pdev->dev;
-+	mutex_init(&ua->notify_lock);
- 
- 	id = dmi_first_match(ucsi_acpi_quirks);
- 	if (id)
-@@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
- {
- 	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
- 
--	ucsi_unregister(ua->ucsi);
--	ucsi_destroy(ua->ucsi);
-+	/* Leave the handler installed: unregister waits for its completions. */
-+	scoped_guard(mutex, &ua->notify_lock)
-+		ua->quiescing = true;
- 
-+	ucsi_unregister(ua->ucsi);
- 	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
- 				   ucsi_acpi_notify);
-+	ucsi_destroy(ua->ucsi);
- }
- 
- static int ucsi_acpi_suspend(struct device *dev)
--- 
-2.43.0
-
+Konrad
