@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956321;
-	b=w8HknfSJiXRT8i7HudZJsSImcbq/1Y2rnB6LG0YUEFym2i+7bxI1wX2XVxl3Q5p1mfJJ
-	 j6+jmW03uK3sGhJusjKTquS2QumqFBd6oBRCsAS1GVXl31bRGniXTh07/wSTrk8EoHcBW
-	 8Dfl5th7uB6DKwk+rKPPsjQHIsKvxrHx9qKSHqJOO4XTQ0pxgwjzQ9O3nPl3CdzcXqYQ1
-	 /3ayn5A6d+YfxaqCCLY3JGRnRZOMKpiQW28C3ldB2BziSPDUQ3kVQKgPvOafXv1YCX+cq
-	 0jsAgchpzXKDih/P5LQXu+3IO9EkGHRE3qa7DrAjyOcgJRp0SUfwq15POnoNzQ52GPw==
+	t=1796956524;
+	b=ARxNd4o+OYjTwnE4x1B/7wtBYpkd/BBEyxRCZ8Rc1kLpq4RChnl8AicGTkkUAPaPFxaA
+	 hquK+/9tTYUxGX6lCOYc5wpmYgS3hw5K5qAH3svO80qjKlaKDziHf4xlrAVTYAlUSAQmc
+	 YFDOXh5IQtf0Neti4hkKVuVRZFnDqkgM1yhcZQD8yk/whX1QAA/79YeWOMIQKcZ9133dJ
+	 AC86x5hs6qJ9bqkuTLTT3eJHkQ8FLtuTJ8vUZdZdTqrJTm2pwh3VKhI2yhkrdpNrEJaV0
+	 g4Ea0LLI11vIVo/BGdC02NhAPIR8QMrRfiNN1WUELCjTtWv379geAcIPmdKZvtPUpjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956524;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=y3fOvnRcLg6VfWNGmxdtQ0KwAKLo6AssKb36YfzPhjc=;
-	b=pUEAKj8qS51SWFKsfx7rdVpCfUAovS5aogYmZDDhscP3OOy8zwUSZmQypOgZ7ADeCLMp
-	 8FQ/9iLGEYWNc8caqit7HWNhdrrwhmkSYsx3u6rzOj5ayv7QxYg9+sIknDq6hwWOdrx0s
-	 eUPEkn52oKpzPuMBUBiZRVvrmsnQyobepPWcPGtsaL0ZZUJ4DoWvn9uy/kEAIyWl8aFRg
-	 T/JzNtCkq0H4OSwAyvm92hJyUF0Q+55kaQt1aE99xAeoDnb2ffHc5D/skRwSegQ1BvaZU
-	 T2oGYhjxVHua50CIxKIzl79dsIPUKWl2Gs69QQMTd5KHsk1iIr7PwQBM6xp3TnH4nzw==
+	bh=ucLnEQRPfddLJ2Trr/zL1xEbp8oXLeF9qX0EikNb9l4=;
+	b=47OeR2MDi8Q2DSUAIL6RVlhIbg0fQg3ks4JRupTt+G0FcaF9icUEo36sc16KZm+zHeNZ
+	 yZbiuXGtKC9xJgh/gduqsmd4cWFrIaDzX/aVVXSbgjT5PCuA8IF4RsQ860OJC5UXqoQAK
+	 UJQ5SsxIsKtjmGjcxAx4ihdCYx7p2XcdNlqMhl0PUX9n/ygZqD+EO3iHEz9YqwGJX/UTH
+	 p3ZBf/FoSHGyKutYaH7XXIKrARGf1Iw1GXv0u74nTdA7tlBbibzAFt8hdoaDJ9BclooTn
+	 EKz2C19aenqTtt5sBV+S5y4ZfnS41h/roSBwmZpFy13MP+tBk4Wwn4W+7Axtz/8emGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW;
-	arc=none smtp.remote-ip=91.218.175.113
-Received: from mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k17E+TSb;
+	arc=none smtp.remote-ip=91.218.175.138
+Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7782F606A325
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7782F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35BD606A327
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35BD606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k17E+TSb
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=r+45GIBMm3o4fGwjfGu/Pt7SYU6zSTUQfvoKPoPn2z4=;
+DKIM-Signature: a=rsa-sha256; bh=w/ryasNNOpfC6+nemAVYKlvoa/ERBGv2YBi8YnY3nFU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956318; v=1; x=1797561118;
- b=l7ezF3OWcNzkH3giiGWl/PH01RUTJ83+6g21CvfOjVcofO0/7oHZxy842k6eY96MeGlVmrED
- mwP3YjzTxlrabpjqdbT+BVaUA9wdMDeFf5enbOi70xX/LESCfm9hn4iZW7mwqwYOUpEqwdfN9Xg
- 8Ndmz7EbgpD8i/C4pphpkUYQ=
+ t=1796956522; v=1; x=1797561322;
+ b=k17E+TSbMvR4rYzBeyqac3BSspRuCeSzm3BnIXDmjqSVLdoYMWw8HsA7BYR1obXRzWzG23yC
+ UgWrs49YO8HfNkpbYpGvzi0fiNN27PpER9GwsOuUaNyKR8idHzFdLqCCR+1eX/IQE1RxxiHwjR/
+ +zitp9Sqbqlf04NnUiLaEW9M=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 21140e69e76ce613;
-	Fri, 11 Dec 2026 02:31:58 +0000
-X-Mizu-Trace-ID: 21140e69e76ce613
+Received: by smtp.migadu.com with ESMTPS id fd51420720467999;
+	Fri, 11 Dec 2026 02:35:19 +0000
+X-Mizu-Trace-ID: fd51420720467999
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,76 +58,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
+Subject: Re: [PATCH v3] mm/hugetlb: charge hugetlb cgroup and memcg in
+ alloc_hugetlb_folio_reserve()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-Date: Fri, 11 Dec 2026 10:31:39 +0800
+In-Reply-To: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
+Date: Fri, 11 Dec 2026 10:35:01 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
- Hui Zhu <hui.zhu@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- cgroups@vger.kernel.org,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
  linux-mm@kvack.org,
- Hui Zhu <zhuhui@kylinos.cn>,
+ linux-kernel@vger.kernel.org,
+ Ackerley Tng <ackerleytng@google.com>,
+ Gregory Price <gourry@gourry.net>,
+ Daehyeon Ko <4ncienth@gmail.com>,
+ Hongfu Li <lihongfu@kylinos.cn>,
  stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
- <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <D11A5477-E831-4119-AF24-C896BE3A3E3D@linux.dev>
+References: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
+To: Hongfu Li <hongfu.li@linux.dev>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 11, 2026, at 03:39, Andrew Morton <akpm@linux-foundation.org> wrote:
-> 
-> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
-> 
->> From: Hui Zhu <zhuhui@kylinos.cn>
->> 
->> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
->> 
->> [LLM-generated eye-glazing wall-of-words]
->> 
-> 
-> argh.
-> 
-> Please have that empathy thing.  Understand that your recipients are
-> humans who are buried in this llm-generated-etc.
-> 
-> The first thing we humans ask is "why should I care".  So tell us! 
-> Right there in the first paragraph in three lines or less!
-> 
-> Fortunately we recipients have LLMs too.  With some prodding, mine
-> produced this changelog:
-> 
-> : A memcg stat update which races with removal of that memcg can be lost
-> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
-> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
-> : 
-> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> : 
-> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
-> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
-> : check and the stat update.  The grace period which the css kill path
-> : waits for ends, reparent_state_local() moves the memcg's local stats to
-> : the parent and the update lands in the dead memcg.
-> : 
-> : Disabling preemption across the check and the update also fixes this,
-> : but it measured 0.5% slower than the revert.
-> 
-> What do we think of that replacement?
+> On Nov 12, 2026, at 10:15, Hongfu Li <hongfu.li@linux.dev> wrote:
+>=20
+> From: Hongfu Li <lihongfu@kylinos.cn>
+>=20
+> alloc_hugetlb_folio_reserve() hands out a folio from the hugetlb pool =
+and
+> consumes a global reservation, but unlike the fault path it never =
+charged
+> the folio to the hugetlb cgroup or to the memcg.  Folios allocated for
+> memfd_pin_folios() through memfd_alloc_folio() were therefore silently
+> bypassing the accounting: they are never charged to the hugetlb cgroup
+> usage counter (hugetlb.<size>.current or =
+hugetlb.<size>.usage_in_bytes),
+> so the limits (hugetlb.<size>.max or hugetlb.<size>.limit_in_bytes) =
+are
+> bypassed.  In cgroup v2, with memory_hugetlb_accounting enabled, these
+> folios are also not accounted in memory.current and are not bounded by
+> memory.max.
+>=20
+> Charge the folios to both the hugetlb cgroup and the memcg, just like
+> hugetlb_alloc_folio() does.
+>=20
+> Test with a process that creates a hugetlb memfd and pins pages =
+through
+> UDMABUF_CREATE. The counters were read while the folio was still =
+pinned:
+>=20
+> Before this patch:
+> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
+> $ ./memfd-alloc-folio 1 &
+> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
+> 0
+> $ cat /sys/fs/cgroup/test/memory.current
+> 1351680
+> $
+>=20
+> After this patch:
+> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
+> $ ./memfd-alloc-folio 1 &
+> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
+> 2097152
+> $ cat /sys/fs/cgroup/test/memory.current
+> 3313664
+> $
+>=20
+> memfd_pin_folios() can now fail because the memcg charge fails. Two
+> tasks allocating concurrently against the same memory.max may see a
+> spurious failure. That failure frees the folio, returns the global
+> reservation, and undoes the hugetlb cgroup charge, so no accounting is
+> left behind.
+>=20
+> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning =
+memfd folios")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Great. Ever since AI came along, people's commit messages seem to carry way
-more information, making them really hard to read.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> 
-> All the words you sent are potentially useful to reviewers so please put
-> such material below the "---".  It is still accessible to interested
-> people who follow the patch's Link:
-> 
-> 
+Thanks.
 
