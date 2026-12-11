@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989235;
-	b=P0Zk/t3XFsQ8aHuduuFaeRtML11I5knqukfVJe+YJMTlRDPo1rXSGuWjLBg2JJeD5UE7
-	 n95KcKDqCF4f8DTAhv0svUL1u+ySjAHTBg7yqSA5weToUHJoCDF9+9QOTNSpfpqwUmTWs
-	 JP/s4fCjitVfeVu3RXQhC612OwlZCrmLnQQCJO3NvvOSCVaRtVYP3kowf/Lg1RIYFDa5i
-	 4EgAnhgTnaNkmor/7OHPos1szeLna0Bd09SEYc3eY5+WSurgJcgQ8dryRSWTNhQUW0KR7
-	 vXZMclJUrcffsLYfMmCZu7e4nhQ6pExx98N9nGiIkQ0YYfDVCqjmx04/EofDb8SOlzg==
+	t=1796989242;
+	b=0LsiwmcZaNkpkzzsnMY1E3g7YMUDG8kwVW9/UGF8iMGSUt+PSSWo6UAjEDXF3mTRVdN6
+	 KHfDsA6c+tx9VdQ+QCTEQARRgT6Lj56xEfVrr4DFAYloD7ocV17yO6s5DASTFiyyc5nxg
+	 gps1FbpOaSEhQRs7BsjBib6EtveoULoS2hfBM2t6LI3KJxzAOk4K4j84U+VpJ62jYXTtW
+	 5uNHOaInxcn3WSpP5y2hrphB83tq7qJMAvdfKMIijNyAyT0ntuNzKJX0yPYh+ulwzuL60
+	 ga7f3DcfI5O1r+O8qlTaU4iE/ig7rP97lHyHsXWiGNuWCdR290QNlrgFw/LLg6XKOeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6YJ6PbTEDDQ+DpLVBMqQJopaoF44Fojd8gjq7JSky64=;
-	b=GfkO3/ayavKVfWedO+vors3EFFJsl/LYHbxvETRg8sJEAVPeZlqpxHZLwfYnTTHCooRK
-	 atPosOCJ+EtMXshWCnpDEfACoUlPLJNk03Ni7Ily9soiewfGDHabmj5CQmhN8Kokxo3vh
-	 /lOyIluL5bYrs7rh0V0iFE7oLw9sjCpCPfAlfvu1iFE7VRgV1RzZzl5fSDvrapc6210mk
-	 re5qTA78eivR/b/8nboPy2z6EOMjCizW9uSlJA3dx4G02irbgh2sge9v3cXmvur6tIZRf
-	 uNL/c1LRCS8oxFuxWcv70dN08h20uI+ur/eAAB7s951BXrjhhA4JuH9W1M8HWSbWh8A==
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
+	b=VOO8igK21FaiBdgSOcdo5YKHbR2ZcM9/ekAIAB/FsLslOoc7nbyYeW57cH6uQWuX/0ly
+	 3cixlPo2JSYhBOAOvmn8vulR1j4BoPaageQRwnTuWvqZewXWaydQjP0WGhgzuhiXISBgq
+	 WueQCKYq/nhxPd3d4EKRdPrMGtBxOUXSHkLlcJ44rM6pCOqYOQzei0GDmHdI09cqNS5aD
+	 DdQ/M7AQa6HEk57nqEVBoYrWRYYERdoErYfxjPJnmKitv5QPjCsY5AkEyjWIo9XVikfur
+	 D7sEgj5tdv3FHZzMLrQvWICIi3P86XCbq+y+as0/kQ8wcPn6Hv5/Pq+71y38TtKZFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHTFti2A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BnO/KrXA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2EE606A334;
-	Fri, 11 Dec 2026 11:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2323D606A329;
+	Fri, 11 Dec 2026 11:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHTFti2A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D014E1F00A17;
-	Fri, 11 Dec 2026 11:40:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnO/KrXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0651F00A04;
+	Fri, 11 Dec 2026 11:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989234;
-	bh=6YJ6PbTEDDQ+DpLVBMqQJopaoF44Fojd8gjq7JSky64=;
+	s=k20260515; t=1796989242;
+	bh=zUkvyn3tEAG9Zc7jqZpQ0ZomVtIQuePjMyzQWceVxFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UHTFti2An02pOti2lBukPqArTQAWdR7gDgAURxhWf0MOFWmMHBNmHZYsVbnHwKR2J
-	 Rz/0FO3OqNTYbjQdsVVtq8EIIkfvfHN3HzLQ/OZ+nK3pUZZAm+M9Trz8Y2I9lu0NcA
-	 FjxB40IOUaXdNp5gqtppTPJ7xW0Xz6apKst0KeHVqp/JgIY2szLoeJC6eZUwvaEkrc
-	 xL+v1SCGsTzKRzw7amqiz8w6+xU8pGDzRQmkcAyjXsVsUi9Mieg1+3OUHz3utaBYgU
-	 B16FJNYadokhHMGuTa/O+Zn719M1AUqhWe/Mxylgd5FTYYI2PKg7jxSFYbGw+byapo
-	 hlvpWeYOsF1mg==
+	b=BnO/KrXAawBcbFRb/MOmgR1oF2llsFLeZum50mkBp/qnQCdZZrQgAXY/sTVZe7is1
+	 wd+eGEILdcMFF5aTkoHas+cqc6J2FHiitPFlpqKiAkZ5sOVe+VnSRWFMUYOVThHOvV
+	 WPIbsBD6MpJVGPg3EjSmI3m/zdYmelxtiimk1Xb1hgyoMMn08cA2G+ktBXc+yKLA7I
+	 hg50RYEeqvskx6u8EzwUePGKda72RAP2wpWoG2mHlMyj/crJsP+Wz0zSLPQo9tgS5k
+	 ATWuamhBO5RNBkLD9IOeRhBDKc+ju6QaOs4tPQoO22I+CaO2X4qGWnVWRBc7OvliHZ
+	 IVw8ggZ6ZQBhA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
-	Mark Miesfeld <mmiesfeld@amcc.com>,
-	Stefan Roese <sr@denx.de>,
+	Francesco Virlinzi <francesco.virlinzi@st.com>,
+	Alexandre Torgue <alexandre.torgue@st.com>,
 	Tejun Heo <tj@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 4/9] ata: sata_dwc_460ex: Do not call phy_exit() when phy_init() fails
-Date: Fri, 11 Dec 2026 11:40:15 +0000
-Message-ID: <20261211114020.3542807-5-lee@kernel.org>
+Subject: [PATCH 8/9] ata: ahci_st: Resume host if asserting power-down fails during suspend
+Date: Fri, 11 Dec 2026 11:40:19 +0000
+Message-ID: <20261211114020.3542807-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -67,41 +68,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If phy_init() fails during sata_dwc_probe(), jumping to error_out
-unconditionally calls phy_exit(), underflowing phy->init_count.
+In st_ahci_suspend(), if st_ahci_assert_pwrdwn() fails after
+ahci_platform_suspend_host() has succeeded, the error is returned
+without resuming the host.  The PM core then aborts suspend without
+calling st_ahci_resume(), leaving the AHCI host stranded in a suspended
+state.
 
-Jump directly to error_dma_exit on phy_init() failure so phy_exit() is
-only called when phy_init() succeeded.
+Call ahci_platform_resume_host() before returning the error.
 
-Fixes: 0f48debdb906 ("ata: sata_dwc_460ex: add phy support")
-Closes: https://sashiko.dev/#/bug/linux-f1ab9d9a-d931-4f17-9273-77c53b4970f8
+Fixes: 761a8c2765df ("ahci: st: Invoke AHCI Platform Suspend/Resume")
+Closes: https://sashiko.dev/#/bug/linux-15a09df7-d72d-4398-bee6-995947513768
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
-Cc: Mark Miesfeld <mmiesfeld@amcc.com>
-Cc: Stefan Roese <sr@denx.de>
+Cc: Francesco Virlinzi <francesco.virlinzi@st.com>
+Cc: Alexandre Torgue <alexandre.torgue@st.com>
 Cc: Tejun Heo <tj@kernel.org>
-Cc: Mans Rullgard <mans@mansr.com>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/sata_dwc_460ex.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ata/ahci_st.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ata/sata_dwc_460ex.c b/drivers/ata/sata_dwc_460ex.c
-index 9658b296fe1f..f5911f98cc46 100644
---- a/drivers/ata/sata_dwc_460ex.c
-+++ b/drivers/ata/sata_dwc_460ex.c
-@@ -1180,7 +1180,7 @@ static int sata_dwc_probe(struct platform_device *ofdev)
+diff --git a/drivers/ata/ahci_st.c b/drivers/ata/ahci_st.c
+index 7192769311f4..2b585f81c4d7 100644
+--- a/drivers/ata/ahci_st.c
++++ b/drivers/ata/ahci_st.c
+@@ -198,8 +198,10 @@ static int st_ahci_suspend(struct device *dev)
+ 		return err;
  
- 	err = phy_init(hsdev->phy);
- 	if (err)
--		goto error_out;
-+		goto error_dma_exit;
+ 	err = st_ahci_assert_pwrdwn(hpriv, dev);
+-	if (err)
++	if (err) {
++		ahci_platform_resume_host(dev);
+ 		return err;
++	}
  
- 	/*
- 	 * Now, register with libATA core, this will also initiate the
+ 	ahci_platform_disable_resources(hpriv);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
