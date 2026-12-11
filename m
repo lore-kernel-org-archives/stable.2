@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971516;
-	b=dVuJccy4oj9mo1hcQ/8N2/vwobGnpP9AS2MQRQZwqsOjucshXaJsHrXEZq8t8vxS6sx9
-	 CGYguBi6FlCSt98Z9QAKneEUHh53oJ6QeK6+rIOYHtPpyvjgK1Bw6DSosEfTS674DUfhY
-	 KEFWF0HH4ehDHFfUaPqhsAc/XoT47XDyj/OTqLtdk7nP81WrnBdB2WG+iVuIwDLBIQBk+
-	 BZdXAtG5b0EjmMQOiP7VOOK0VIceJIP/bxXQFFPvhKYEIfFGJ4dluWJH3JMl2gFz8HnsT
-	 oeO28KFUCZrLsKmxkFZO0i5+1JpLHbc7dwk8roexxh2f0nAG1P6G7dIYf6mr6sahAhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971516;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	b=OVr6oRburCnqlzGUqnSrS94bIOtvDot5cFto4TIIRMnHrE0+RFMTQP+w6QxT9Q6zQrTG
-	 cy3mVGB0LXp81aDjAZvFlb3sLWDJSQLReInfd1U9MF2CUPWllZPEcJ3M/Jjw4x8N7tCZq
-	 ay0z/vfZ6fPW9d17CVXTbDrLixrix+JK6kz8hhBnRb4rnh4Eil05CNe8Zxdp6FB8fxSdw
-	 os+FeR4pbODRBchIFiumIWpOzfL8ynRwXneqaWvGD865JRJT4p86OX3jXEAKikJvxtpzV
-	 LtdsKJOSM6X/kZjDqWtNv2KlE3JV42l6zdkJvpIO4bC5FjTdzI+gHIIv19U3t9PTvzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796971857;
+	b=iSrwWhHvfmA3u3fpv+Uu1oR5TIU9MC9l7Gm3auPxITHs2IgWgYLo1XUWd8piWMPFTXEr
+	 8gbLgevYwxVEoroM1qIzOrMW8ieSRzzjGHV6FKpGWoBYey0ZWiK9bv/rysqnby2iTaDEG
+	 SS1+qDv7BDCMe+6aNIw1nsLEme9eCrgyMUV4iOVWM7Shp4QeSUJu+ln+VLuMkBy3k3voI
+	 ZbEvN8Sv7Db5tosV6MhLmW/Tvql6xSyzB5reX5yKDLQ6LaTh3qaOr01+PhZSWuSvzvGP/
+	 TY0aCf0CpmG9JGM4kfnbLDwaCbADaBLdkMsWkgbIdJM2bGKArDEovZJ2J7/iDVROu3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971857;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ad4zbhMM/v+aW9PTCMjboHs2EQw9CgTB03mLLvYFOrQ=;
+	b=aqFiyAFWGYuA17LxnpSE19w0KEHpi+wm8nRnpV8IizhnVv6a0VwleeVbbE1CWoyLm4Jh
+	 2CgkNP9C3CRvnrRX46Ndrlxqvgq6+az00wslTpR066WdkMK/ZREVUVZ4yOr9pNaNRuNPV
+	 DE1TSLnD4uoX8F/j7b5Esr9XuB+GBQ55Kmd1H41kf67TE3XEmeycWfl72ZvDTmvRU2Dxu
+	 +0mk7qOyQpqG5W3P8w2S+4PdtlTneskM73VuFZHrjKBJhR33AlvjLzRGEmnf9x2L+lzBg
+	 4XodsuTgSc6QGyVQEWAnWUZ9qnnqTYj5AfbgcoVHgbQ4HXl48Q5Fl8yAdC2iN/+R+/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XSB16RpN;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7522606A31A;
-	Fri, 11 Dec 2026 06:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D746606A6B5
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D746606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnpM+wZD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796971516;
-	b=A5n1Z0aPtM74UaRGwqqh0DTN6GHGcnXU/tLVPMOkQXhWwS7pAhTVkKbUbpMZrtc/suDV
-	 FlYFzp00mZjIzykT4p/YCdcyV61yhQK58VA/RjxTQ4j15gVBb+vD7vImGYHRsaj9LarHL
-	 Rffl1IlbTD1likEAW213RSV6tTaudUpVwrpViCJ+YGpsFQztpRuuADMdIOe/npocv/7T2
-	 y6qfdnxucmktbs9DEueqORuu7hB3AMHMMi37K4U40fiAga2Aa/nfohG42y+tg6qxFiT9O
-	 6lhPddQ85FKRNOWzdP5S3hqW7YHkNvf23N9Qa4Sri81xkvF9dzjuN9eaHghTeEX0v6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796971516;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	b=YcrNlQV0Ivhoy4BcbE6kPPkW5Rw75KBv8dtZ17sRXeOtemwYobdiTmsJKURWI2xGshQU
-	 zwgLNbifCVH+g6i7pXMbNL3iAHlcYiL41aBN+J4ESyl2o5OalewZdkisy6kRq3ooDziDV
-	 XHqRfqfHOW8Y/rneLKvBQaEDdW7DEYWpaxa7bljkzRiRa3LGVCapuEUNm7vs/ZZAAS+T+
-	 MqK1aEOVIuFdhkLyfJeT5cRQq87QqZ/SP1hLs6rvKfZamdlLJqca867gdS4wNHMVI1wmF
-	 Js6e4QTrdt9Nz7cQ8FGE8QIuIaj0y+TiQ2wipIqRKUUxx67fWReUqV6wczfvRlEEKIw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF0BA1F00A07;
-	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971516;
-	bh=B0w4+hcCb/GSVVCcWoSvdJLjsjHqatDr8nCjZStbQaQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fnpM+wZD/feh4sveno1jcwrQ0UhPajuCCGpjIyF+gM2vkbvaNtplsGCgBbxyHYKIH
-	 mq6JuBoa2ZxEBbM835tvU0rS48YvkQIW0pMhC14QZixiPvshkYBlSE/S2dlNwmZS7i
-	 eKn6BYvQAm1BFMs+aV+u2IE6wdiOQO9OZtrht7dEij4Aub69dTuuCGuoeMSIzLDe1u
-	 9nPmr/kKzXdHLSaPjaITGkGKR2dw6sbXUgL/H+cpqeZAB6akQP7mBo6ys5+iRR1sJo
-	 RHhl6BePLoXz0yalrEADmIg0ZXuz9LLecHUxAeB3BPna3FTbsQDWorzB27MRdCvJYn
-	 RNuXEfJMsFPrg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7310652584;
-	Fri, 11 Dec 2026 06:45:15 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 06:43:09 +0000
-Subject: [PATCH 6.1.y 1/2] xprtrdma: Fix ep kref imbalance on ADDR_CHANGE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XSB16RpN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796971858; x=1828507858;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Ad4zbhMM/v+aW9PTCMjboHs2EQw9CgTB03mLLvYFOrQ=;
+  b=XSB16RpNGCIoG22oWFnffAMbIPUH05r78q5hj54BNJSidf727UlbEaqd
+   OmG4+0XS2e6FRg1O/Kj0yxIRgemzUzY6aARR2bw0DfDmPoA/oPKx27KiG
+   jM6ssMRJtb/kfF1KpOSyHoeIzc5QbD/+NsBebenvKOWlBPNh0ux/AhqMM
+   FCHGK6V3/Exvq6cXt3juDJRFFH05ORaBQrKAtwuchTX51DswG2D7GzNfw
+   hi2AWdxFh2lF1WFKfOveEHA96P1THBJRq1Hahh5oxQayoFE2zbunmEjDi
+   C3ygq6MwlCHxzQHNmwQsB7KvvKY/U0jac9EsxltpCqFoxIguCUp+hPreg
+   A==;
+X-CSE-ConnectionGUID: g3lmToziSfypT1KKXuzmcQ==
+X-CSE-MsgGUID: NRO5FzqoTFuQAIZfE25EFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912824"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5912824"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:53 -0800
+X-CSE-ConnectionGUID: o1jBgvhfS2qtW4VrBb1HWw==
+X-CSE-MsgGUID: acgzQwnuTSqQPEwAjVQdVg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="16347264"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:53 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v8 20/29] drm/xe: Don't DMA map tt pages after device unplug
+Date: Thu, 10 Dec 2026 22:50:33 -0800
+Message-Id: <20261211065042.961733-21-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
+References: <20261211065042.961733-1-matthew.brost@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,115 +82,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-rdma-bond-61-v1-1-8ef750bfa8b9@certik.com>
-References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
-In-Reply-To: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com>
-To: stable@vger.kernel.org
-Cc: Chris Mason <clm@meta.com>, Chuck Lever <chuck.lever@oracle.com>, 
- Anna Schumaker <anna.schumaker@hammerspace.com>, linux-nfs@vger.kernel.org, 
- linux-rdma@vger.kernel.org, Eric Dumazet <edumazet@google.com>, 
- Jakub Kicinski <kuba@kernel.org>, Jay Vosburgh <jv@jvosburgh.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org, 
- linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
- linux-wpan@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971388; l=3459;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=CKkXO8DUab79YT1Fhrs51LBDVVFAb9UHRJlMZPff69c=;
- b=X6qIjSI+Cl9I0b/xwgbc8jb2YSFgR/Mclva8mwq/IvyADeKsxozeR3VEIoFzo5jh3ZaGORUFj
- Om3JAjmqtXzBBYGxEAJyOpJgxF1EecLfIglfwmDJHD1bu82kDlpx7Pq
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <clm@meta.com>
+xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
+non-exported bos are purged and exported dma-bufs are moved out to
+system. However, nothing prevents an exported dma-buf from being moved
+back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
+xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
+re-establishes a DMA mapping for a device that is going away. Once the
+pci device has been removed from its IOMMU group, unmapping that tt on
+dma-buf release dereferences a NULL iommu group.
 
-commit af9b65b29af341932625c4283dc7a23cdb62688a upstream.
+Refuse non-eviction moves to TT once the device is unplugged.
+drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
+under their dma-resv lock and the move runs under the same lock, so a
+mapping created before the unplug is evicted, and any later move to TT
+sees the unplugged device. Evictions stay allowed:
+xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
+SYSTEM, where the copy out of VRAM needs the TT mapping and the final
+TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
+migration failures, leaving CPU access in the system placement.
 
-rpcrdma_cm_event_handler() falls through to the disconnected: label
-on RDMA_CM_EVENT_ADDR_CHANGE and calls rpcrdma_ep_put() with no
-matching get when the event arrives before RDMA_CM_EVENT_ESTABLISHED.
-The kref then underflows during connect teardown and
-rpcrdma_xprt_disconnect() operates on a freed ep.
+v6:
+ - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
+   needs them to move exported dma-bufs out of VRAM (Sashiko)
+v8:
+ - Don't reject the temporary TT hop of a VRAM -> SYSTEM eviction
+   (Sashiko)
 
-Reference counts across a normal connection lifecycle:
-
-    rpcrdma_ep_create()             kref_init     ->1
-    rpcrdma_xprt_connect()          ep_get        ->2  (before post_recvs)
-    RDMA_CM_EVENT_ESTABLISHED       ep_get        ->3
-    RDMA_CM_EVENT_DISCONNECTED      ep_put        ->2
-    rpcrdma_xprt_drain()            ep_put        ->1
-    rpcrdma_xprt_disconnect() tail  ep_put        ->0  (ep_destroy)
-
-The connect-time get in rpcrdma_xprt_connect(), taken just before
-rpcrdma_post_recvs() "while there are outstanding Receives," is
-balanced by rpcrdma_xprt_drain. ADDR_CHANGE before ESTABLISHED has
-no get to consume, so its put drops the count to 1 and the drain
-put then frees the ep while rpcrdma_xprt_disconnect() still holds a
-pointer to it.
-
-Fix by dispatching on the prior re_connect_status via xchg(): for
-prev == 0 (pre-ESTABLISHED) wake the connect waiter and return with
-no put; for prev == 1 call rpcrdma_force_disconnect() and return.
-The case-1 arm relies on the subsequent RDMA_CM_EVENT_DISCONNECTED
-event -- reliably delivered when rdma_disconnect() is called on a
-still-connected cm_id -- to balance the ESTABLISHED get;
-rpcrdma_xprt_drain() continues to balance only that connect-time
-get. Any other prior value means teardown is already in flight.
-
-Fixes: 2acc5cae2923 ("xprtrdma: Prevent dereferencing r_xprt->rx_ep after it is freed")
-Assisted-by: kres:claude-opus-4-7
-Signed-off-by: Chris Mason <clm@meta.com>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ adapted to 6.1.y: retain DEVICE_REMOVAL's disconnect label ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
-6.1.y still needs the disconnected: label for its DEVICE_REMOVAL
-case, so it stays; the ADDR_CHANGE handling is the upstream one.
+ drivers/gpu/drm/xe/xe_bo.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Tested on v6.1.194: x86_64 W=1 build of net/sunrpc/xprtrdma/verbs.o,
-base vs patched, no new warnings; base and patched kernels boot under
-QEMU/KVM. A live ADDR_CHANGE event was not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- net/sunrpc/xprtrdma/verbs.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index 650798c02c1e..056c3c7f6efe 100644
---- a/net/sunrpc/xprtrdma/verbs.c
-+++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -256,8 +256,17 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id, struct rdma_cm_event *event)
- 		}
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 0a8352eb098a..2505d40cdd4c 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1840,6 +1840,25 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
  		return 0;
- 	case RDMA_CM_EVENT_ADDR_CHANGE:
--		ep->re_connect_status = -ENODEV;
--		goto disconnected;
-+		switch (xchg(&ep->re_connect_status, -ENODEV)) {
-+		case 0:
-+			goto wake_connect_worker;
-+		case 1:
-+			/* The later DISCONNECTED event balances the
-+			 * ESTABLISHED get; do not put here.
-+			 */
-+			rpcrdma_force_disconnect(ep);
-+			return 0;
-+		}
-+		return 0;
- 	case RDMA_CM_EVENT_ESTABLISHED:
- 		rpcrdma_ep_get(ep);
- 		ep->re_connect_status = 1;
-
+ 	}
+ 
++	/*
++	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
++	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
++	 * create new ones, e.g. when an exported dma-buf moved out to system
++	 * is migrated back to TT by begin_cpu_access(): such a mapping would
++	 * outlive the device's IOMMU group and crash on unmap. Evictions are
++	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
++	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
++	 * the final TT -> SYSTEM pass drops it again. So is the temporary hop
++	 * through TT when such an eviction goes VRAM -> SYSTEM because TT is
++	 * over its limit, which TTM does not flag as an eviction.
++	 */
++	if (ttm_bo->type != ttm_bo_type_sg && new_mem->mem_type == XE_PL_TT &&
++	    !evict &&
++	    !(mem_type_is_vram(old_mem_type) &&
++	      (new_mem->placement & TTM_PL_FLAG_TEMPORARY)) &&
++	    drm_dev_is_unplugged(&xe->drm))
++		return -ENODEV;
++
+ 	/* Bo creation path, moving to system or TT. */
+ 	if ((!old_mem && ttm) && !handle_system_ccs) {
+ 		if (new_mem->mem_type == XE_PL_TT)
 -- 
-2.43.0
-
+2.34.1
 
