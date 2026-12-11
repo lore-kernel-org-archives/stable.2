@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011555;
-	b=BAK7nfJdJekNciCutE3WQnEDF22fuy1TzHBR3nC03qyX2ihWWsC+i13fCOHhSk4i6ppS
-	 8yjXw6MVHugBPsPAB264eR6i8prhtI+pIXPIAKSi46Tq7UCriBNH3mLYGVV0tJu/XUMh1
-	 p4m1TDEfJ20NjnnPJ0oN0qKCVJwao8yRDYQ7dQMB5LKkfm7jCSS4a+0lC6SX2dylAWGX8
-	 glRDXiVCL0Ly4mWOOQZgTvveo7GK8q5E/Kgjs2zl3lTuoNvhJ3B0JfHNqfZ0TPSKyLTMH
-	 JSeWwGVZ1s95RPaV8EQoo1UmTZKaLk0YImytMiCNfv0nf3J4Kp8ei1ShLspCJc2cESA==
+	t=1797011556;
+	b=JMaTTnW8EL7bp3aGxnFk8D5hnPdlr1YkbexUkMYFG6HL5jtCcgbzj9/HYwe3wddA4jUO
+	 vxSarZNDxTMUN78Mo98+4fON/e/s+O5DsIWY8ZV0YO/pA25JXZ/BwtJsVl9AH0BmbGGX2
+	 RGNVnTjS3F8XvCedXsD+ltWNd6ZaPv1GbOFh2/AcJACquXGT6fHMPahc7c9euycUx4shG
+	 9HD0hm5Rn4BuT/MDJj/Gl3tms6HKazjI1CI0Y6bPJ2XK3ml83UDfPUmlTr4erGsSt25/x
+	 cgSJZgQLOTbfxtg/r7mh0fC6f4WvtY7MQgUW6K4prYPzsOdu0HGkIT8WYmHpFbf+pbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011555;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
-	b=5PNE1Th5sU025oCVyVDCOg8TvA+QlqEiM3evXS3n7SwTsIpvtLrdaMV3eLkTiaRDIqgR
-	 4E+jMLjG7fcdw4Js5PUrOzMbwlywukWcqM7SpJpX4t9AHv5pb+A3Lt6GE3FKCJCU1LgTS
-	 WHHvuuBzkzEKRHHvwKl6FW+kbz4UcpaxHGXD8n41uf8kDtn+KbIuWi/TCpdbnA5BqSbkW
-	 /LIWcSNTXE8k/pFVP/324iobiI0+1Yomnw57TeEil+4Bb8Uv/jK9Y5ZIj+H/WHa67qKz2
-	 dMsljkfjuUcoZ398aSfUQaaNoR9GR1p3KWRzOd9DKgLuBAr7JIs6SyAAMcNNciWLdzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011556;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PcmCh+0DYb6qO7CoT5XOIXO05o24Ube+gax2wyOUW28=;
+	b=jak3QHZ4vGMZqHUyp0dS/hGZh494MgIUIl707uuDr8XOf2Mg3nqr81WJ4ZHlGtPBSFY+
+	 0HE5YtlQtILPqem6/TDf70gsdr8qB8B/vJwsyqhPtDxfvTok2YZ0HeCzs3uWxi6yHxfj8
+	 ep5xDboDIAdcaxR05UN+2AAT+rITwZQewSJaS7QlDPnaBuWtgi6SvyCcCXCxIs+FiN7kp
+	 0CJb0meNSZOHgrn/9Ck6/qhP5/+K5SNxgpT2ySH8nFM99iX0kLG+IX4BPD4dAvmnQM6L/
+	 ntrfjd32wRJDiJxGlXRsZWLyQ5ZvXeGjQTLW9DQDdcD2ahWpzNhaDeMirWTeaB3mQTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwtWhJ4X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHqnUdlA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D84606A692;
-	Fri, 11 Dec 2026 17:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C416606A692;
+	Fri, 11 Dec 2026 17:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwtWhJ4X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHqnUdlA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797011555;
-	b=Y6EL+RM10wLalaHG+zJ5bwPkgiTBRd2OOOyNF1qX3PrfA2D8XVaYzBglFtxpjpjfAghF
-	 unbeAjIPn4HYTS+9ft1vE0/1c/f3OkIn5/IR3SkAKIx8v17ZvlN3yA+QzmQ94gHgMrBEJ
-	 r8hU3SzCx1hlnlBM+Ie9PqQOo+XTZ2M6WkdGQ5Rxp4kN2SLQm1ToWNarWvkb3smUxgAz8
-	 osHXDS3yXe30qb9duxth51OLhrhKl/yL2D4T1LqCjRnf2RCSCorRV32DgfnnFZM3+OJJO
-	 ZjaPBAUwCnj8zY9/VnfQ+ViPfYlkg3Hf9YASw0RzSLeBcsKq6XAzkYky5ycK3+vTA5w==
+	t=1797011556;
+	b=nJ0szRl9hAduOkYsHN7Y4kRUBcVghNYfPRNmtm7qDxbBvg/us5UgiSg1qK7YdlSh6XJ8
+	 H/BviZbi3bVepFT/CVpFNqaPIjNOmGviLbTQaTUrGRyynUpCx9oj9X/6+SJxx6ldojWtj
+	 jwmjyWQ5dSd6rJeBmnUdH+EZ1/I2B/ZMd6hmzNQmgQhekjiM137ExiwvL2Tg0ypyyJGMZ
+	 jbPIpY60wXt4MDMEjRb2muHePJbGcW4c/LVZn3tML4Ff0thvuScQMZoWkz7SGbe9MOuna
+	 q5svunfU3j13u+zdLbVn6OuHkF7OfxY9aRQfLMXmEJt9lAONreAGDdjcJDs0xrmVuQw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797011555;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
-	b=tzsUwI/ToTU3LcY5aboeNserHWi7BwqTc6n7W8X5dmwTnv4fAWAVSJBG6dviOkrdGxgy
-	 ldDZpoei5rKiMOc2SN2wAaDFTFXpVsjfEYKOxZMU5eEGXgDLG/kxgKPCRdNzZOTB1/WE6
-	 6EypnztPkhhVtQzIT4CToAdN6u7Mxx9l+efuZrxlRDcfiOPgf3Oq37XG/b+JUW3EOqiji
-	 X5oWeLATnkICdMAUay3yrrNzDk510ZV4zYqDJ5frZDbgRxTMGmD4cxHCvxGvy2Qp0D0Zo
-	 1Q0NXTXk9fyg/18wxo1oWgD/x73Wy2+C3hcFZNwFT3bu4Qsu3wgdPVvUlMfMm3nOriQ==
+	c=relaxed/relaxed; t=1797011556;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PcmCh+0DYb6qO7CoT5XOIXO05o24Ube+gax2wyOUW28=;
+	b=V7wyy1AeewC9/PHdOyRs3byE4PbSxO4fRPtgJ4F99OE9x9pABebXcc0LQdtJWrCn4Rk+
+	 jr0qsEPntt6hts3+ZNtnAJVRXg1ADNqy0W4C+A1T+o6bRV2uYBD6VTy9klLlEZwO+R3rp
+	 Hjb3K8bOr+m58Ry6+CQkIfUsbXwYBJ41tMTm9DTBq6gNkzsOw5Rg9rV4w4JWl//I533Tf
+	 Y8EH752SjFu4CPU9sDZ+OTd+l4MyORB095JLvOECORroBP2q9ilWPvqKDKSzrMGFMiSOP
+	 MdoMFwrUJP6bUufcVIsdj3qU8wjSf0HX/P0juJSLxRdCA/dQ2jqsEh5D+/NMYubRfJw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE11A1F01562;
-	Fri, 11 Dec 2026 17:52:34 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6EEE31F01564;
+	Fri, 11 Dec 2026 17:52:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797011555;
-	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=UwtWhJ4X52a2o4moKI94OiYuzc/pmBryheVg+MA798u2TKFmwBzTbx2OkDlI3I5x1
-	 w3zeguKc4raxAONQx71F+WXrjovshQsnGS5kaNxEyVF8AAfFQXTfumBPAYJm6dWzt7
-	 SQu8o/vU8PJ/a6ENd1UIfwoADZY4DkkncyIHhHmmJ//Lw6t57+Qt/FFw9RlciwmOCp
-	 dixySgwFIBH5FX3Pw/RwvG/d6dZV5jW2fXH3VnbGZgN8F5bJNn7EUueDmHn0bbuAv1
-	 STt6NsPxt5yXsMenb3a7+nD+Yv9BcXztwoAm5uVp+lMirQxKpcjZDNoVhz0GaiDRD9
-	 ivWJNRh4rCgVw==
+	bh=PcmCh+0DYb6qO7CoT5XOIXO05o24Ube+gax2wyOUW28=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XHqnUdlA2Lb33Vq7qhUk1OzcBnMYWhW+2hpsS5MdL29A0E7qPGLgKjaM8THYvWZLI
+	 DctBy3osMg6r1/DuKOSLFPoaY5P5q1/Nxl9VA7jJdn56y14+AXbJCuxWjMs76JyR8D
+	 Q/YYz2WN7R/NLZxChmrleINCzU0rf6vdca5NyVv7r5OB+fX3Olt+Pmse/QIFGJMds2
+	 KZ+hRB+izTNhnknrSBgG6B/eazES7PsFBVecekRNR/XqNkrVGdp2SLIyK/l0YRH7nL
+	 +gH1E95I/EbuZzOKBdyBYhE8JPMDKy1DC+VieNryzK3OvWK51+EscIuiMsbiTkF61n
+	 CEAx7R7JiiYyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F5AD52966;
+	by lkml.kernel.org (Postfix) with ESMTP id EF7E95296A;
 	Fri, 11 Dec 2026 17:52:34 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Subject: [PATCH v2 0/6] ntfs: compressed write fixes
-Date: Fri, 11 Dec 2026 18:52:31 +0100
-Message-Id: <20261211-b4-ntfs-compress-fix-v2-0-58a968045aa7@proton.me>
+Date: Fri, 11 Dec 2026 18:52:33 +0100
+Subject: [PATCH v2 2/6] ntfs: allow index root resizes in compressed
+ directories
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,107 +84,95 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OQQ6DIBBFr2JYd1pAo7Gr3qNxAThWmgiGocbGe
- PeCbrv8f/68vI0RBovE7sXGAi6WrHcpyEvBzKjcC8H2KTPJZS2EFKArcHEgMH6aAxLBYFeQWA+
- iacqKy4al13RJ9YF9dmemj36jiZmVF1oRgg7KmTFXGXk7uA7XmAejpejD9xBbRAadDlLw/w6LA
- A5YNabWLVdt2T/m4KN31wlZt+/7D/YNa/XrAAAA
-X-Change-ID: 20261121-b4-ntfs-compress-fix-2e6f17734027
+Message-Id: <20261211-b4-ntfs-compress-fix-v2-2-58a968045aa7@proton.me>
+References: <20261211-b4-ntfs-compress-fix-v2-0-58a968045aa7@proton.me>
+In-Reply-To: <20261211-b4-ntfs-compress-fix-v2-0-58a968045aa7@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
  Baolin Liu <liubaolin12138@163.com>
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
  Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3957;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2760;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=NjTF1dX6l4y98/rqxU2FpJr8cuotcuJOB3HSR9P4E2E=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmwZi4Q/QhmXwlfzTg4IZmM4tkroEK/2pTUGF2oVFsg8D
- 2vdfd6po5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABMResHIsPTErnPq09/kvzxz
- UfjxlTkW7RsC9fz67j/1/nzmjUnr7zCG/4W1U2eVnAnU/7Wt+fV7l3OzHK+umL8mIHbd+985bD+
- mlrICAA==
+ bh=56WQKelEcLcRgpqLu0Pzcfa2nz0vu2z2W8RypTpRQOQ=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmwZiwTpuUI3p22Y7vvVufvYbo1Neod0726/45eXHW8Xx
+ Tzhe9vijlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEzk212G/2WbHP4Lae8P922y
+ +TTvSs2rkNDJeowe/TOz6vbv0YmJNGL471qe4f3xVd1tPe1EwyuqnwSYRQwfX/z47CRz7gvFu6L
+ NvAA=
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
  with auth_id=1589
 X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
 Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-Writing to a compressed file on a volume whose free space is fragmented
-overwrote other files, directory index blocks and MFT records.
-ntfs_write_cb() asked for one contiguous run, got a shorter one, and
-still wrote the whole compression block there (patch 1). Testing
-patch 1 found two more bugs. Files could not be created in a compressed
-directory (patch 2), and an extending write read the pages past
-the initialized size out of the compressed data and failed with -EIO
-(patch 3).
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-Patches 4 to 6 fix the accounting and the error paths of ntfs_write_cb()
-and of hole punches. Compressed writes allocated as if they consumed
-a delayed allocation reservation, which dropped other files'
-reservations and let their writeback fail with -ENOSPC. A failure after
-the old compression block was punched lost the block. A hole punch whose
-mapping pairs could not be written left the hole in the in-memory
-runlist only, so the range read as zeroes until the inode was read from
-disk again. This hit fallocate(FALLOC_FL_PUNCH_HOLE) and compressed
-writes of zeroes alike.
+A directory marked compressed has ATTR_IS_COMPRESSED set
+on its $INDEX_ROOT, which on NTFS only means that new files
+in the directory should be compressed. ntfs_read_locked_inode() turns
+it into NInoCompressed() on the directory inode, whose attribute is that
+$INDEX_ROOT, and ntfs_attr_truncate_i_locked() refuses to resize any
+attribute of a compressed inode. Adding or removing an index entry
+resizes the index root, so creating a file in such a directory fails
+with -EOPNOTSUPP and logs:
 
-The reproducers are in https://github.com/xerrni/linux-ntfs:
-tests/ntfs_compressed_frag_write.sh, tests/ntfs_compressed_dir.sh,
-tests/ntfs_compressed_stages.sh, tests/ntfs_compressed_write_errors.sh
-and tests/ntfs_punch_hole_errors.sh.
+  ntfs: Failed to truncate compressed attribute
+  ntfs: (device loop0): ntfs_ir_truncate(): Failed to truncate INDEX_ROOT
 
-They fail on ntfs-next. With this series all five pass on a kernel with
-KASAN, lockdep and UBSAN, with 512-byte and 4 KiB clusters, and the hole
-punch also with 16 KiB and 64 KiB clusters. They cover
-the fragmented-volume write (kernel driver alone, and appending
-to a file ntfs-3g created), operations in a compressed directory,
-a buffered write that holds the free space next to a compressed write,
-and allocation failures injected with fail-nth at every fault site
-of a compressed overwrite, a compressed write of zeroes and a hole
-punch. The files read back intact in ntfs, ntfs-3g and ntfs3, and ntfsck
--n reports no errors.
+Windows, ntfs-3g and ntfs3 allow it.
 
+Refuse the resize only for a compressed $DATA attribute. With only that
+change, ntfs_resident_attr_resize() stores the new size
+in attr_ni->itype.compressed.size for the compressed directory inode.
+For a directory itype holds the index geometry instead, so that store
+overwrites the index block size, and the next lookup
+in the directory fails:
+
+  ntfs_index_block_inconsistent(): Corrupt index block : s64 (0) of
+  inode 64 has a size (4096) differing from the index specified size (528)
+
+Update the compressed size only for $DATA as well. New files
+in the directory are created uncompressed for now.
+
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
-Changes in v2:
-- Patch 3: check the sizes before the two GFP_NOFS allocations and
-  return zeroes when a read is entirely past the initialized size,
-  so that path cannot fail with -ENOMEM.
-- Patch 4: unchanged. Baolin Liu's large folio series has the same
-  change, and he will drop it from his v2.
-- Patch 5: the replacement is now a helper,
-  ntfs_attr_replace_clusters(), which punches with a new variant
-  of ntfs_rl_punch_hole() that keeps the old runlist intact
-  for the caller, so the runlist is no longer copied. It passes
-  ni->runlist.count instead of counting the runs (Hyunchul Lee).
-  It returns -EIO, as before, if the runlist is missing or the first vcn
-  of the range is not in it.
-- New patch 6: ntfs_non_resident_attr_punch_hole() uses the same helper
-  (Hyunchul Lee). New reproducer: tests/ntfs_punch_hole_errors.sh.
-- Not tested: the error path where the old mapping pairs cannot
-  be written back either.
-- Link to v1: https://patch.msgid.link/20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me
+ fs/ntfs/attrib.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-Ernest Borowski (6):
-      ntfs: allocate and write a compression block run by run
-      ntfs: allow index root resizes in compressed directories
-      ntfs: read pages past the initialized size of a compressed file as zeroes
-      ntfs: do not consume delalloc reservations for compressed writes
-      ntfs: keep the old compression block until the new one is in place
-      ntfs: restore the runlist when a hole punch cannot be written
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 33ce9b81ffc..607caca193a 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -5082,7 +5082,9 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+ 			/* Update attribute size everywhere. */
+ 			attr_ni->data_size = attr_ni->initialized_size = newsize;
+ 			attr_ni->allocated_size = (newsize + 7) & ~7;
+-			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
++			/* itype holds the index geometry of a directory. */
++			if (attr_ni->type == AT_DATA &&
++			    (NInoCompressed(attr_ni) || NInoSparse(attr_ni)))
+ 				attr_ni->itype.compressed.size = attr_ni->allocated_size;
+ 			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
+ 				NInoSetFileNameDirty(attr_ni);
+@@ -5455,7 +5457,11 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
+ 		return -EACCES;
+ 	}
+ 
+-	if (NInoCompressed(ni)) {
++	/*
++	 * On a directory the compression flag of $INDEX_ROOT only marks new
++	 * files for compression; the index itself is not compressed.
++	 */
++	if (NInoCompressed(ni) && ni->type == AT_DATA) {
+ 		pr_err("Failed to truncate compressed attribute\n");
+ 		return -EOPNOTSUPP;
+ 	}
 
- fs/ntfs/attrib.c   | 145 +++++++++++++++++++++++++++++------------
- fs/ntfs/attrib.h   |   2 +
- fs/ntfs/compress.c | 184 ++++++++++++++++++++++++++++++++++-------------------
- fs/ntfs/runlist.c  |  22 +++++--
- fs/ntfs/runlist.h  |   6 +-
- 5 files changed, 245 insertions(+), 114 deletions(-)
----
-base-commit: 188f19c76d418eae9e2f6064ec24f91fbf9aa786
-change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
-
-Best regards,
---  
-Ernest Borowski <ernest.borowski.git@proton.me>
+-- 
+2.56.1
 
 
