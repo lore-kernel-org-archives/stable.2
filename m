@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998972;
-	b=485cZgfvU0AHXGxieKIpar98n2posiwnXfDo2gesPJUNtgaqpcOvAoSmBiE6jHqFaObm
-	 xINQNCPjIjD9K9ltoHGZm5a1rECwvWJpsxReq/1UH6ZkeKV2uer4+sLfTXHhOpUWVgPvU
-	 W1beCWXR7l1ksDCDD8yc5TI2CyBPmKMvVZyJ4jryfM8fjb57ln5PpWK5VrFKtu+IvnJkA
-	 XS8vg5lcA2kmeL7h58Zedj2kzzzffOfz69GZzyb5EPVWxBEOlZ98uCkUNp1gkqqcU14ei
-	 8IWHAI6bbXtmlZ/k277xg/Ddb+HWeFinQCN3nOmL///YegIesnfsc0n2Sk9Lzq45ZQA==
+	t=1796998978;
+	b=r50EATqrP37NqFiUXcus2ZYUSCTh6jP9HWDDBPQ58niPvYU5d8y0iqbRYB6hlYEzWRDS
+	 lbKZ1rzIV7Fe9H+DfAKft4xwHYaSEDJOt6V+r49d0sTITnKt/rhizpbMdTNZ69Gj7UBb3
+	 XyUn6uZ2MIpr0vKbeF9mds899pq5bZzKZFa/aTczoXATdNw2VhBCPSvqW0Y5Ny3slMTxo
+	 kTJtrL5bhsDLJNbjIzDpXJ9N06bdP8CYlQk/JN6/bNbck/jkQ/oNghdlX1lrAtk5wOFqt
+	 aw2txKOcsReTwUQqsdTaSN77aqe7mHWj06MvtRVFd1qPphfTZX2C5txOS7BvCU7cGoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998972;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QE1P1IZgeqB6vq8z/yr1EBfW9qZoFSPi5a+jJLU5xrE=;
-	b=HHHknOTu5mqxDMvWMv2yvgUlUJ/vuI0wl8Kqd7v+jtprBhroFKD84ex+UEr3f0xSr/TC
-	 RFi3uEqbSdpGBpwmD7XPMeYyUR59OKq+Z8x5SvQmJwYIeIpxCyXyk6MzxiwDf9rd+flLH
-	 WjuE4fIq5CqKM/L0eLsc2MCVQcZ+SpeE1jswHD5afj1GSMMrS7nuD1JDco0dFNGYB1RGD
-	 X4PeaOXhzIfZUqJSeAROXwRDS9VL3B+nQG0A2hWI2P/y1SwHrTGwwKnAJdjED3rol5xu8
-	 /1KdnjpMSR2rTwU3OWUGSJ/Hfbksn3E02o7NG6Ijom7QQMwEyjRnUMer+0Biw7QjTyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998978;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=5grWYGGB565T2JctvGOY0dx7h3OXv3hMDSdXF5AmBFg=;
+	b=ENd2Xq7UoGTD63idtt9FYHtOy8U5h4Ecw8mZH9Pqjg5PNLczM80sePHbxhhzc9Vrh027
+	 EJSBtjrXDtlpUFewyUQC2fTQbe2vRkIqcDYtnqbJ88w4dacQ9oLNbBGzSIdFggYfRWbRF
+	 6Ho5z9QmTxh/zFzDGxeWe8o7v4qvXYq3D/RtxGEdT2oEPZTpJ/7E1zOCNaxCAMrWnmalu
+	 ez7UUdBrZP1fPoEzCzYAxE0XhYtQCRnPwDQHSEHeJR71yuxoRqrraZwZDU9OGEWEByTXP
+	 XjToDrPD22cSiH17Y4HsoduLCrol0ccP6WPb1cNM6gfWeL9gGbYVLWrSh5jyeNGuKIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwsQmom;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkM7abIX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AE7606A32E;
-	Fri, 11 Dec 2026 14:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F5606A329;
+	Fri, 11 Dec 2026 14:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwsQmom
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD691F0093B;
-	Fri, 11 Dec 2026 14:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkM7abIX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1B81F00A1C;
+	Fri, 11 Dec 2026 14:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998972;
-	bh=QE1P1IZgeqB6vq8z/yr1EBfW9qZoFSPi5a+jJLU5xrE=;
-	h=From:Subject:Date:To:Cc;
-	b=NXwsQmomeLw8za9eB4X6G3FbXGfX6jOiQ6rT0GyqZ0GHe+f7SY2dsP5IzJqGZKMov
-	 aAVRrsLU09x92vtE/60YKGWRG5D7WYflvDsOEVDrTnhyZQMDdrlfkOrtp4UxoVDiAF
-	 cbpetAAY60RzgfIJXYYliXf0A5Jurze34Y/56o4wP52YZH25/6z8PaMit5xdS++eq0
-	 4kD4hU3i5uZWaadzAC2YvWeOxsNRcgrlsz2EWPVBtlNXv7+LdBgyXJemrL73XN+P/T
-	 EdCoCsDEw6JIPe24Vx5xlX1IWzXSW2rrL4nsIfsIEKyWv5nYBi9X64D2vdBZHkikIn
-	 ajSWqdS+cTC+Q==
+	s=k20260515; t=1796998978;
+	bh=5grWYGGB565T2JctvGOY0dx7h3OXv3hMDSdXF5AmBFg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=kkM7abIXxh9LRlSIcB3PD6Wn7wys0mcMTWepyDFDI6VGXg0G0n7ne5j1O5P4QBnYO
+	 ZQU8kQPwBFr62DgsmNuttRl0cnyyPuqmFqoWR9reyXa1FFXuB67oJS5ZKaaNBpjoSP
+	 wdzbAIfDFOk51F0OHoC1fRP2a23I2DcqM1CuHJQ3SaPLqsCO9ykbUtsudeJF501itt
+	 JZM0vYnYPHRTXbdBdTGu7sip1oMqclbCEbqgJb8AjnxvnJK0jR6hw8WmMlpkwelH8F
+	 EwtI8keYPUQNgQOWX0mV/f3J1E19/fZEUcHZgqn4VCNmKsh4l4oeIK4Id0WKa7iGLP
+	 IdMgoeXocpneg==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/5] namespace: treat invalidated names like removed ones
-Date: Fri, 11 Dec 2026 15:22:16 +0100
-Message-Id: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
+Date: Fri, 11 Dec 2026 15:22:19 +0100
+Subject: [PATCH 3/5] namespace: treat an invalidated name like a removed
+ one
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,93 +55,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6DMAxF0a0gj2tEIuhvK6iDJJjifhIUh7QSY
- u8FOrxPT2cGocgkcC1miJRZOPg11KEANxh/J+RubdCVPiqtFH5CfOI7TD5himZE9tm8uDOJ8NI
- oVzdnV9uqgxUYI/X83fH29m+Z7INc2sTtYY0Q2mi8G7Yp94Knsil3HpblBzewAm6eAAAA
-X-Change-ID: 20261211-work-mount-trap-invalidate-951c458c4b0d
+Message-Id: <20261211-work-mount-trap-invalidate-v1-3-09daaefa03f1@kernel.org>
+References: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
+In-Reply-To: <20261211-work-mount-trap-invalidate-v1-0-09daaefa03f1@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: linux-btrfs@vger.kernel.org, fuse-devel@lists.linux.dev, 
  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3321; i=brauner@kernel.org;
- h=from:subject:message-id; bh=SMJTmDSMeUD6l9F9i48V9Xy90blMZk+KCI8hgNNGIRI=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAcu943D+neopvoF3yHBAkv8isnSCagnPPAYJ
- rNP8xSodBeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHLgAKCRCOsFbVPuyx
- LdScD/416Qq+WkugNUE5KiQ3hr5oQ3JTagJzFu/zRCIkglHxaPs6nF1O19ddcK+pno0poOzvhgH
- NFTZ10diGxj7CkGbALrot+H+LiR45T/4F2d745UMYuIf9XSZ6vm/wx6z0/aTbrsWAYgxXGyi/fu
- wKH2FOHL9mRt6ekmQrAVW9Tv2QkGhKadk2KxCBkXQwOmLp2XzrA249J4uo/vg1cbnGqTKeee9Q3
- 4zP8oMN7c2uX8oIe/FMrkgJAdWkFviKC8qJfr2CvMN3sjIjIkVVxvyAVi53f/UqhTiY9MySucq/
- 4nFQcNhUYt5xvlwJnAyikch1XA2TcfA19ZLgQB+z63p7cHVVzy4yV1YEQiVEgbiJ8BVjUU1xCUN
- +kcTaXYFp/aADUMRoDnCigguAAFGIaL49VfQqWSl8ShpDzPITuV7s5xmPiRi0wOhmqcxp6jocPX
- V8Ib71INqaem6/OxCvUz9K5B/4A9HrL1cMiLWEbXikf/g/TdsORJc3xsn54ViCgWNikOxMhrE4a
- AxEZez8EzPofO+OtyqYiVTy6yCKf3BlTZmTA4rCkfpfTXfUazu4JpfJSG1bAy0RDlnr5ONAlDRP
- S43ZkFqfULqfIymAbgw1mPECi1uxYas9FCPvg8oEPP4KnsolcTQmRBToaGppYCjr0TV/nnH0pZG
- +Jf12Ym2UxNCIqQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6646; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Y1w1n9hxBKhc9qdulcKhUhg5X1VHfHvMsQWUrk6Gk0w=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrHAczJgksTCkejXqmizwVAWzK4RKXn/I05Cmbo
+ PV+gBgRBGCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxwHMwAKCRCOsFbVPuyx
+ LV9EEADQrNnxUgk5+JOIeHUmYE99IR1xKvJBmMod2i2MbtxkzkDWmYq8PVp0oDM314kTYzNetUc
+ PrLWM6Ow3VRAoOltt+QFS+s+5te2DNAjW0ugpBUyes9eT6CaEdt3JV5m7Cm0xTs5gPbpIScyM6a
+ bE+EleSWiTkC3xRpHX3tZzGB+f/YEPW5vd+QmemqbWdlxP0qvZk84glzDluY+7qS04bTYnLyqd1
+ 5+y8q5Cjn7UsI54wz4aPhH+i50mLZ/vtp/WINM9VgKSgIxEzN2l8nIAWnf0Z1Wzu91/Q3lwAz75
+ /a17shAJtM6oJRJpGAkWT9VoaZh0ofsJ8Po7N6iPb7CAtVSMDepS8nTebUsjBp9idGTt23BGRhE
+ e/UeukDNgYKQE63ykaM4Zyj1oLS64E52nVeApmaNG6YmscGTEWt79AqE73dL9tpSf+Ai80ot6jp
+ F3r2tN3U6WN+7so0KnJpKD4yoX8gSqM+T0O/mzZ1xNiSuzHrSYtFMphFTnyXX6Yh+XH0CBCnSYG
+ AfBE6OkGRM7e5n1jKZlEL16rwGHXx+Rl3YqXr7/0S5+kcrfoAdU3tT74RUOXLFCdtPJzztZm//j
+ LMWSDpJ6ElTs3E38sldTCNq+mbDUySZGmho//28PdirTv8f4S+sOrITuN6a3joor4SRzi1Ortun
+ xKw1lwac5MpUh8Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-DCACHE_UNCOVERED is only raised for a name if dont_mount() was called on
-it before __detach_mounts() ran. But d_invalidate() gets to the name
-first in a lot of cases: a failed ->d_revalidate() on a network
-filesystem, FUSE_NOTIFY_DELETE, btrfs subvolume deletion, and debugfs,
-tracefs and binfmt_misc removing their own files. Then a walk that found
-the name before steps onto what the mounts covered. And a bind-mount of
-the name shows what was mounted on its root for as long as it exists.
+Currently, __detach_mounts() only marks a name with DCACHE_UNCOVERED and
+leaves the mounts on the root of their parent alone if dont_mount() was
+called before. But d_invalidate() gets rid of mounts as well and in a
+lot of cases it gets to the name first:
 
-d_invalidate() can't tell a removed name from a stale one so I stopped
-asking. Every name that is unhashed in __detach_mounts() is marked and
-the mounts on the root of their parent stay. For a stale name we retry a
-racing walk with LOOKUP_REVAL and a mount on the root of a bind-mount of
-it stays now. Everything reached through the name goes as before.
+- a ->d_revalidate() that fails because the name is already gone on the
+  server
+- FUSE_NOTIFY_DELETE
+- btrfs subvolume deletion and the kernel removing its own files through
+  __simple_recursive_removal()
+- a d_invalidate() that looked at cant_mount() before dont_mount() was
+  called
 
-I looked at a few other ways to do this:
+Then nothing is marked and all mounts on the name go. A walk that found
+the name before steps onto what the mounts covered. And the mount on the
+root of a bind-mount of the name goes away too and the bind-mount shows
+what it covered for as long as it exists. That doesn't even need a race.
 
-(1) Mark every name but still get rid of everything on a stale one.
-    That fixes the walks but the bind-mounts still show what was
-    mounted on their root.
+d_invalidate() can't tell a removed name from a stale one. So stop
+asking. Mark every name that is unhashed in __detach_mounts() and leave
+the mounts on the root of their parent alone no matter who calls it.
 
-(2) Make filesystems call dont_mount() before d_invalidate() when they
-    remove a name. That doesn't help when the server removed it and we
-    only notice in ->d_revalidate(). And every new caller would have to
-    remember to do it.
+For a stale name a walk that races with d_invalidate() now gets -ESTALE
+and we retry it with LOOKUP_REVAL which finds whatever the name is now.
+And a mount on the root of a bind-mount of the stale object stays. The
+mounts reached through the name go as before.
 
-(3) Don't unmount anything in d_invalidate() at all. That changes what
-    users of every network filesystem see when a mounted-on name goes
-    stale and leaves mounts behind nobody can reach anymore. That's a
-    lot bigger than this.
+find_submount() now skips marked names instead of cant_mount() ones as
+whatever is left on them is mounted on the root of a parent. A marked
+name only gets a new mount through it once it is hashed again and
+mnt_set_mountpoint() clears the mark then so the next d_invalidate()
+takes it.
 
-Two filesystem patches come first. fuse would otherwise fail
-FUSE_NOTIFY_DELETE with -EBUSY for an entry that is the root of a
-bind-mount with a mount on top. And btrfs lets a task with its current
-working directory in a deleted subvolume look up the names below it
-again. No mark helps with fresh lookups so btrfs refuses them now.
-
+Fixes: 8ed936b5671b ("vfs: Lazily remove mounts on unlinked files and directories.")
+Cc: stable@vger.kernel.org # v7.3+
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (5):
-      btrfs: refuse lookups in a deleted subvolume
-      fuse: drop the mountpoint check from FUSE_NOTIFY_DELETE
-      namespace: treat an invalidated name like a removed one
-      selftests/filesystems: test walks racing d_invalidate()
-      selftests/filesystems: test mounts on names that a filesystem removes
+ fs/dcache.c            |  4 ++--
+ fs/namei.c             |  4 ++--
+ fs/namespace.c         | 25 ++++++++++++++++++-------
+ include/linux/dcache.h |  2 +-
+ 4 files changed, 23 insertions(+), 12 deletions(-)
 
- fs/btrfs/inode.c                                   |  12 +-
- fs/dcache.c                                        |   4 +-
- fs/fuse/dir.c                                      |   4 -
- fs/namei.c                                         |   4 +-
- fs/namespace.c                                     |  25 +-
- include/linux/dcache.h                             |   2 +-
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   2 +
- .../filesystems/fuse/invalidate_reval_test.c       | 690 +++++++++++++++++++++
- .../selftests/filesystems/mount_cycle/.gitignore   |   1 +
- .../selftests/filesystems/mount_cycle/Makefile     |   2 +-
- .../selftests/filesystems/mount_cycle/config       |   1 +
- .../filesystems/mount_cycle/fs_removal_test.c      | 479 ++++++++++++++
- 13 files changed, 1209 insertions(+), 18 deletions(-)
----
-base-commit: a0c7ec6d5a6c1543b624612592aa43e0fc5ad03d
-change-id: 20261211-work-mount-trap-invalidate-951c458c4b0d
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 976d3a48aa31..b2a2c0156213 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1884,8 +1884,8 @@ void shrink_dcache_for_umount(struct super_block *sb)
+ static enum d_walk_ret find_submount(void *_data, struct dentry *dentry)
+ {
+ 	struct dentry **victim = _data;
+-	/* Skip mounted and removed but still mounted dentries. */
+-	if (d_mountpoint(dentry) && !cant_mount(dentry)) {
++	/* what is left on an uncovered name sits on the root of its parent */
++	if (d_mountpoint(dentry) && !(dentry->d_flags & DCACHE_UNCOVERED)) {
+ 		*victim = dget_dlock(dentry);
+ 		return D_WALK_QUIT;
+ 	}
+diff --git a/fs/namei.c b/fs/namei.c
+index a30c63d1fd48..41873bb39c33 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -1580,7 +1580,7 @@ enum walk_flags {
+ };
+ 
+ /* see __detach_mounts() */
+-static inline bool mountpoint_removed(const struct path *path)
++static inline bool mountpoint_uncovered(const struct path *path)
+ {
+ 	return unlikely(READ_ONCE(path->dentry->d_flags) & DCACHE_UNCOVERED) &&
+ 	       d_unhashed(path->dentry) && !path_mounted(path);
+@@ -1633,7 +1633,7 @@ static int __traverse_mounts(struct path *path, unsigned flags, bool *jumped,
+ 			}
+ 		}
+ 
+-		if (!(walk_flags & WALK_HELD) && mountpoint_removed(path)) {
++		if (!(walk_flags & WALK_HELD) && mountpoint_uncovered(path)) {
+ 			ret = -ESTALE;
+ 			break;
+ 		}
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 0d7447db40f7..078b1e8a52d3 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1110,10 +1110,19 @@ void mnt_set_mountpoint(struct mount *mnt,
+ 			struct mountpoint *mp,
+ 			struct mount *child_mnt)
+ {
+-	child_mnt->mnt_mountpoint = mp->m_dentry;
++	struct dentry *dentry = mp->m_dentry;
++
++	child_mnt->mnt_mountpoint = dentry;
+ 	child_mnt->mnt_parent = mnt;
+ 	child_mnt->mnt_mp = mp;
+ 	hlist_add_head(&child_mnt->mnt_mp_list, &mp->m_list);
++	/* mounted on through the name again, see find_submount() */
++	if (unlikely(READ_ONCE(dentry->d_flags) & DCACHE_UNCOVERED) &&
++	    reached_by_name(child_mnt)) {
++		spin_lock(&dentry->d_lock);
++		dentry->d_flags &= ~DCACHE_UNCOVERED;
++		spin_unlock(&dentry->d_lock);
++	}
+ }
+ 
+ static void make_visible(struct mount *mnt)
+@@ -2127,12 +2136,15 @@ static int do_umount(struct mount *mnt, int flags)
+  * A cover on the root of its parent dies with the parent like an fd
+  * would for regular mounts.
+  *
++ * Only the mounts reached through the name go. The ones on the root of
++ * their parent and their covers stay with the parent, whether the name
++ * was removed or d_invalidate() took it.
++ *
+  * The caller may hold dentry->d_inode->i_rwsem.
+  */
+ void __detach_mounts(struct dentry *dentry)
+ {
+ 	struct pinned_mountpoint mp = {};
+-	bool removed = cant_mount(dentry);
+ 	struct hlist_node *node, *n;
+ 	struct mnt_cover *cover;
+ 	struct mount *mnt;
+@@ -2145,20 +2157,19 @@ void __detach_mounts(struct dentry *dentry)
+ 
+ 	/*
+ 	 * The name goes first, what covered it goes second. A walk that
+-	 * found a removed name before won't find the mounts anymore and
++	 * found the name before won't find the mounts anymore and
+ 	 * DCACHE_UNCOVERED makes it fail instead of stepping onto what
+ 	 * they covered.
+ 	 */
+ 	spin_lock(&dentry->d_lock);
+-	if (removed)
+-		dentry->d_flags |= DCACHE_UNCOVERED;
++	dentry->d_flags |= DCACHE_UNCOVERED;
+ 	__d_drop(dentry);
+ 	spin_unlock(&dentry->d_lock);
+ 	event++;
+ 	/* the mounts after the pin still need a look */
+ 	while ((node = mp.node.next)) {
+ 		mnt = hlist_entry(node, struct mount, mnt_mp_list);
+-		if (removed && !reached_by_name(mnt)) {
++		if (!reached_by_name(mnt)) {
+ 			/* it stays, move the pin past it */
+ 			hlist_del(&mp.node);
+ 			hlist_add_behind(&mp.node, node);
+@@ -2169,7 +2180,7 @@ void __detach_mounts(struct dentry *dentry)
+ 	}
+ 	hlist_for_each_entry_safe(cover, n, &mp.mp->m_covers, pin) {
+ 		/* same rule as for the mounts above */
+-		if (removed && cover->root)
++		if (cover->root)
+ 			continue;
+ 		drop_cover(cover, &ex_mountpoints);
+ 	}
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index 8d2cd58de947..933cef70af26 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -239,7 +239,7 @@ enum dentry_flags {
+ 	DCACHE_DENTRY_CURSOR		= BIT(25),
+ 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
+ 	DCACHE_PERSISTENT		= BIT(27),
+-	DCACHE_UNCOVERED		= BIT(28),	/* Removed name that lost its mounts */
++	DCACHE_UNCOVERED		= BIT(28),	/* Name that lost its mounts */
+ /* 29, 30 free */
+ 	DCACHE_PRIVATE			= BIT(31)	/* fs-specific flag */
+ };
+
+-- 
+2.53.0
 
