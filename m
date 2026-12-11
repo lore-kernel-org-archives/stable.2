@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991861;
-	b=qYkpD7LqtfsHsITLQ1qgnwHy8BGfgm46JB+XS9a9OAeIp/bQ2Ga38PSgkuR+zICo2m81
-	 UOfyOMsMKorRmx/40K1tYTbcqAsRCAJI4T4zD/Se9rpJQ2OMRYzXiqs2SL87Ecfm42tq0
-	 g78YMPA927rqpxbb1v0SMw2JmsyWjTdDmWB+yPO4416/GUAq0LZK2cftFudcse2pk7l/r
-	 +vh9AF/uZYmi5o8inrbyg97cwMS4YOSi9FfzeqgBo9LPfJT43KfWkcy1wuIhZlAmb7Xeh
-	 fAAQZokqJSiin71UdeTIeES2CmEtqyvh9yeVMqwumLR9dADcmBmJAOkHm4FcbyQaIjg==
+	t=1796991889;
+	b=oxelZ5YDaKUIjev/hE9su3xA3NfC00uUp5XXLMhcOvsMg6e6q/EzrObArVkkNcnjRO7C
+	 GyjbUcW7aKHmey7qmbfiRbwXvw7wj3ZxRB/qgA7WrtNDfuekaVT/yvOwNhgKa8SySfO5h
+	 hCd2Y0/MZOw8hWdledHgsr10CX0f0OMTOvIJfzEmZ+91tKgYs3V1gLQqyS5p++0cZeRW0
+	 NXc7XyvbG4z7nc+Z2Ipj1wV8QlYFEHJNfX9/4vOHaDZjG0tjGVrweAmLjUkyvi4iFkUXF
+	 3imdEMTB2pCry+MBuAahHqeDYcu59foF7/SGi62mhKMRDp5KWh+4g+uPCmBvxCyFYQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991861;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+DOnsZznwH7nsXfTafOZlGt/tnFl6C28iJIjdzvyljU=;
-	b=ZOZeBfrIABtpaCe4shd8v0rh5Ts/Di+j5dJ5q37k39ZDhL53FpybqGGd36X6iKI6LC7M
-	 a7LU0JduwbGlVq8x9DIo+UOwlYHoMjotRuyHUpUxw9AnrqrdVKJZBXfekQuzL6D7GUVkD
-	 ZF2G0rfdSbSNPyg2OQoZU3+48mdJUev3UaOTzcM30rbrypP9jj0t06kt4Wj1YhieINlrj
-	 RnplEp9y0IeFk1b6yQy25NJ4wKR3CcAREVyPPSiUirKcHu70bw692HcFOB0GTkTfZ3yC2
-	 YrHNe2zSiez3HUEKCzuD5Um5Gdyq+f6WY+Mvs+RtDSNuQg1nKeKPmwYPEtWIdZ19Mbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991889;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	b=ptjclOmhlQzGgWy6547gAVw6ivUop2rKSzqDIt07lq6LyE6s7WpCo93Y/HlrbKWTHY2n
+	 mLeOjNHbU5M95AY3Txq99/qorfFqSydHr2LHPB6VfQCt3jK7TzAkGPnRqBDIjIA9IR2fe
+	 sayaSNo+akHcWBoq+HfATUB85DNZWbQT5F3TB/yv1i99v1V4DdMQjFZ8NuFZHYKRpQapg
+	 k4MD9XSK182g1sVdPSgRDwMDj73TBtCgvQ1AaHAIeAnOrsWwsMLp1JaAAQ4fT/Qyj+i2r
+	 9ECV6vM4ZY7aKWu/FMKY36+sS5Ap1kWCV9TE3ZdI+ktwlVwSF2NeYTCGzo/+i245b5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=cycEr3l6;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9A1606A31A;
-	Fri, 11 Dec 2026 12:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15CA606A31D;
+	Fri, 11 Dec 2026 12:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15CA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=cycEr3l6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=+DOnsZznwH7nsXfTafOZlGt/tnFl6C28iJIjdzvyljU=; 
-	b=cycEr3l68KpEn4PhKT13IZY0XKRaC1zz7u6CgxB4N3bSF+M/gOMpyEpHHKXez6aQ+6wdRQrnGeU
-	VkSpAZoXMUkro9jUhoZwvF20GJy6yWLgHgTHyp8mGNZdAT2PZvbW1t9+jQ9m0TMsAVZwDIRaIy/2y
-	+hhXQRkLj72q2dhRFU2H+ezK9b2RLjRTaLyJnC17tBxzW4pfKvmrg5SemWi09h46WhBukQgOiyJMh
-	m88339GqSiBxzKd0Q5zeXUOKkaOhl0MOdqyJ4IHjSqNjF0v9Euk5QG58KZAXhn4SEVT8NENIlZdMZ
-	ltec4AqpIPzVB6CGVpZBMUEbJjlrgFVC8w2w==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzfd-000000082uI-2Nzv;
-	Fri, 11 Dec 2026 20:24:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:24:17 +0800
-Date: Fri, 11 Dec 2026 20:24:17 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Bruno Meneguele <bmeneg@redhat.com>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	davem@davemloft.net, ebiggers@google.com, stable@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v2] crypto: algapi - add REQ_VIRT to shash/scomp type
- check
-Message-ID: <axvrcaN5Lzljw9M_@gondor.apana.org.au>
-References: <20261203223149.71733-1-bmeneg@redhat.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GGnSTXNX
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bbcd82;
+	Fri, 11 Dec 2026 20:24:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: linux-watchdog@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
+Date: Fri, 11 Dec 2026 20:24:39 +0800
+Message-ID: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-263037@kernel.org>
+References: <sashiko-outbox-263037@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,46 +60,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203223149.71733-1-bmeneg@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26510155203a1kunm8cd104dfdbca7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkwfVhlMHRhNSU1CGE9KHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=GGnSTXNXJLhMTP9eROV4SvDmyHrAmutyspx1E7u29oYv5ASHjYjqsHObHcJ3ewErBkrEF0M+tKGtIUBlxwnTtOF/NL6JJfpbwFQsDTwFiJldjl7KkB888nkvsXBHz/kS/MTeFz5zwFhwSvbG2xEUKUCq9XV6uaIwvyahOpxobvc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=niSr6agE/UF5tVgVV27hD/P3ke+WBAehnLU7SUQNty4=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 03, 2026 at 07:31:49PM -0300, Bruno Meneguele wrote:
-> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
-> crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
-> the CRYPTO_ALG_REQ_VIRT flag in both type and mask.
-> 
-> However, templates like cmac, xcbc and cbcmac validates the request with:
-> 
->   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
-> 
-> which compares the whole flag word, including the previously set
-> CRYPTO_ALG_REQ_VIRT flag, and fails with -EINVAL in the current code because
-> REQ_VIRT flag is missing from 'type' during comparison.
-> 
-> The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
-> runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
-> Tegra:
-> 
->   alg: hash: failed to allocate transform for tegra-se-cmac: -22
->   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
-> 
-> Considering shash and scomp algorithms always carry CRYPTO_ALG_REQ_VIRT, add the
-> flag to the type for those two directly, so the check validates every template.
-> 
-> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Eric Biggers <ebiggers@kernel.org>
-> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
-> ---
-> v2: moved fix into crypto_check_attr_type() instead of each shash template
-> v1: https://lore.kernel.org/all/20261203210119.42352-1-bmeneg@redhat.com/
-> 
->  crypto/algapi.c | 4 ++++
->  1 file changed, 4 insertions(+)
+imx2_wdt_probe() requests the pretimeout interrupt before
+clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
+interrupt left pending by the bootloader is delivered as soon as
+devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
+while the peripheral clock is still gated.  Registering the IRQ before
+the devres clock action also makes teardown disable the clock before
+freeing the IRQ on probe failure or unbind, leaving the handler able
+to run with the clock off.
 
-Patch applied.  Thanks.
+Move the IRQ request after clk_prepare_enable(), the devres clock
+action and watchdog_set_drvdata().
+
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/watchdog/imx2_wdt.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+V1 -> V2: Move the IRQ request after clk_prepare_enable(), the devres
+    clock action and watchdog_set_drvdata() instead of only moving the
+    drvdata assignment, so the handler can neither run with the clock
+    gated nor outlive the devres clock action.  Suggested by the sashiko
+    review of v1.
+
+Link: https://lore.kernel.org/r/20261211091851.556369-1-yuanfuxie@stu.pku.edu.cn
+
+The v2 module was rebuilt out of tree against the v7.3 forensic
+source; default and W=1 builds report no compiler warnings (the three
+modpost warnings are watchdog-core symbols that the test shim provides
+at runtime).  With the same fake imx2-wdt platform device, the same
+3 s window after request_threaded_irq() and a pretimeout injection
+every 20 ms, the handler ran more than ten times inside and after the
+window without any KASAN report or Oops, and the guest powered off
+cleanly.  Reproducer available on request.
+
+diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
+index 4240732b2c34..f3655f2a391c 100644
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -305,12 +305,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 
+ 	wdev->data = of_device_get_match_data(dev);
+ 
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	ret = clk_prepare_enable(wdev->clk);
+ 	if (ret)
+ 		return ret;
+@@ -342,6 +336,13 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
++
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
++
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.43.0
+
