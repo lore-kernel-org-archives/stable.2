@@ -1,88 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958985;
-	b=FaPxJwz2Mn86ZBVHHd4Tr2UGT/yNpDY+nhAS76njdMGDkxpxs/mDh0C2h28uwjFwiqzg
-	 jSu3/4HqvoHx6OS+jKB15wRpmSCB6d4RjQrOXXsy7E9i74rP7UNQTjYhE4IxpRkpTg+ur
-	 B3h0kNve/klSPvhVuXoyPGXDVvJfxh3p06Lc2dNj0YznDJHj/bazqg6yteuapQKRyM/YM
-	 7C4i/FMCilTiyKMDYmXe0zfKLD7zCQ56wpTF7U6paPHrqC+BQyIl2kilPqnSzXVUGL0Es
-	 c/Ql0dOBEZKiJaym6vcZbb80xxNxDaFzychS2WsKKW4ZCWFuF2WK87zLouJwIf/w4Fg==
+	t=1796959054;
+	b=i37QpwAPHHGJqUmBsPKtWvinWwwyG4kdJ7tkeWUI2WXPzYMKvWnpvpC9qqZmhcnSCjsf
+	 LcHbw5mAGRv3sFMkCMVmKa2gspiELWbBUD5h4aFn1upBlSZRh776xLliyCuEoGkk7ny66
+	 96SRcD5rT6TfQHbtT70CFSVd8WnhnQpJELKwpoM2ICozAKaUklI258mmiD6gn9hSQm24b
+	 pe1uq0RHmJEYg4xRmeQ57GJe7nUo6nSbvUEY2za2S491mZiwaD0HAl7OFYddLYPZQQu6K
+	 TH8IyO+Q/Z3gERenwRoYGlI+TbK5m50nwyapvTL+2WSf4bFjD2DQdbrt1yI6iSL4Cww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KeqwbXtroDf36nJzTIYwBP0jKhqp77la5UWM4oR9XVE=;
-	b=jiT5i/IaC/rAlCRfyjXf2qw9v824+aKefDaLo9ot3Mtjr8AZsmuVHK1we4JbLlQTUPM8
-	 vSxW9orLZWAlsN8rXEyrhMxMErnYrBsAIdzo7eF446ZLuqVq8z+HBd+4PPDhj/QiTrs7J
-	 BhTr+Zbs8RnoND4+k/HXw/Q91xTTnfzdc1VY5RVjD+RNQ0+rD2oVzFx2uP2eR/kCn1J4h
-	 xXC0x8AQ2eDdyqKgyLuAaMdhB0JGNpntcWeSyh8FyDXAKoLAz75M/8EcqzrTxE749tYUX
-	 ur004tUAXJH2LRcnVozHKgl/GGXieCT2z8h3MmWyHT0DQwRTwU15czVJizlTzjrIPKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959054;
+	h=DMARC-Filter:DKIM-Signature:Cc:Subject:Mime-Version:Content-Type:To:
+	 From:Date:User-Agent:Reply-To:References:In-Reply-To:Message-Id:
+	 Content-Transfer-Encoding:X-Original-From:Received:X-Lms-Return-Path;
+	bh=jc6l/Xqa71pBJPrMGivw+pAcWovuBnPJ/5etZy0zDys=;
+	b=D1CVnebS0iV0mV925ozk4vUFwjVjssQym/fXdBNUOLmf7P0y2DPGcM0v42T/q5vAVald
+	 TR8P4Xx9Nu4fDu6SESqi8q+aQ5R2Z9OZ/EHRuQR9q04Q/c7vXBWxAzm3YipjctGkshPNx
+	 1Bp5BSU8ft3zDAdZ1B1d6LA+mO9u860qVoKMQKLhRms5sifhyGqHOYVNanCCG77UfLKMe
+	 ous4ajJFb5rlMLdpxlp6Yay2Do+zl1o5TeFpyoZMkxHQeFruQp5y6MjoKzYxImdeMqt20
+	 Qvwfc7VcKIltFupRVyp4EkvnDsi9+A9V3u/2cX9rkL4/BW92OQqTuw3VUCUdcq72l+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0D9h1xW3;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=sL2CQMMK;
+	arc=none smtp.remote-ip=209.127.231.46
+Received: from va-2-46.ptr.blmpb.com (va-2-46.ptr.blmpb.com [209.127.231.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E026E606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E026E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599EF606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0D9h1xW3
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so128230b3a.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:16:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796958984; x=1797563784; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KeqwbXtroDf36nJzTIYwBP0jKhqp77la5UWM4oR9XVE=;
-        b=0D9h1xW37o5hwRWngcqZCmj/+znoCy+Yvpkxk++F83bG7c1AkX5Mo97jQku6uHZ2+Q
-         EM+XtmJ/X9M8ofgPZVn3JokQO/rWOLRF6VJvl/uokIz2nrmti3VybfzwnStvxi1ZZyqn
-         8nx5NJfziiSvT/eSN9+xDV6nyvk8bD9S2A5N6xZ+hpf0vlAvhV0AYbQKp90KoopUzWFB
-         L+2bx/r/hBnEbcmasu49RCcPCFtEYoLG9mwD2bSXcOy7bxjBhUNSb0Wv+ir2kaWk61cT
-         Za1duuVa8L3AWlSe/jFVIK2pNQ9KNZdVSwAoI3dkiyPFlYvKPd7wEnMmQutZZcejvQdZ
-         OMow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796958984; x=1797563784;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KeqwbXtroDf36nJzTIYwBP0jKhqp77la5UWM4oR9XVE=;
-        b=1ALo2F97X8ZLIcTKqKyFkcDJZEBwNt1So0mMuwksehxERSYMkxguhECUeCAL5XQadb
-         I+fS98K+tWZ6gm60HGocWERGCUNHi6/8PyfLaWBGKAmLjgb8jNfm72qnctjKNyX+FKXY
-         SZxavo3y8Z1NrtjXFEOlI9vFDYGhg3N7o4omY6x2HbodnvGfoM9CsaExANnSi/Mz6XMB
-         Nr2LWCje3TgfzQgQkupWlO8IAGos6sPwCkdu/O+Tv7V1OXrPRETDrBCEmzvCVRvS35ap
-         DYoxptZeyTGdwFWg8+xV7OabetNJ3VAjNJR5RLbVCVPmDOQ7NZ4ec/J6uCjBBX0NLrjD
-         qgFQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZY8ZVLSz2syD7DhFvGHRmVQCkjZ0ncJUikdDRotkEIUTt1Y/87OnG9MxOViapA5Aq4uBNHYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHY8WZBll38T841zNw2bt4TeYeo9E8yAoQ9PzGmhmpDH1l9Z3H
-	HcIsSomG5a93HcORXQ2hxeQrQEqb1BLmbO7CnUGX3iLZsadxHLBCDdUP
-X-Gm-Gg: AZFdTZcL5wz/f7X/dzH2RMmaXZx/RKKBfJYbd+a3BGwm5ahxnOLIT0/3U7xPB/JotkI
-	eJZT4zTvHW/s0vLRAoOCg8/CjalfqTBwiMAggfxdvNmEneje8vYBoq2pHq94/IAYZx6njW6jza0
-	zpeistI7VfPvadoVDmw9jTu0Mz8XcPNaiSw//jLu6sSgpAlJBi7JQ0uxcBC4AicNzNFik9zhxox
-	lCAdqlezqLFA9N9B+kGfe5Yl7lJDemYNOZ7Z/KJ2yox2Cdu9nU2ZizOzdTXwj4lSWSOiwfVvTFl
-	qMl1d2uhjhkOKvkSCRb+FzrPYXP4sh9TFN2UR310oTAbqLu1R8l+nXeec6scrjv0nC2SrX35lhM
-	svAU8oUBlDLnLUVg69Oqg28/5gTdTd7Peffy2N5PuBYGFTYDtMqbH86jd+HbQMulGyZ4OoIcBNd
-	0kWfsbI5AMjBzKt4DerY0Q+Qa9wW74IoeuQ6BUkKiKfwkjANMbJ8456lv1KHahG3Pa4qU8p95Dy
-	/Rt4YGZUUMiV70F3hzlOC+4gIljasBKdah/NtFlHjhdTuFwjhL054LGFbSW1G5IhPe8aUnNPqW5
-	dVO1CH7Gk+v3dWttHrU5xV00TdKGJsE0Bd7TAtCWXuTJwFkNVJc=
-X-Received: by 2002:a05:6a00:2194:b0:8e3:c869:71a4 with SMTP id d2e1a72fcca58-8e7c876d66cmr1412064b3a.50.1796958984082;
-        Thu, 10 Dec 2026 19:16:24 -0800 (PST)
-Received: from [10.222.0.150] ([59.20.222.201])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f2a35b3esm563310b3a.55.2026.12.10.19.16.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 19:16:23 -0800 (PST)
-Message-ID: <4f84a0a4-0ac3-49d5-92fd-dd07c6c49c83@gmail.com>
-Date: Fri, 11 Dec 2026 12:16:17 +0900
+	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=sL2CQMMK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=lark2612080907; d=fygo.io; t=1796959043; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=jc6l/Xqa71pBJPrMGivw+pAcWovuBnPJ/5etZy0zDys=;
+ b=sL2CQMMKO4SjD4SNxh6gdIIDf3j72C5W8WU18ok4TxRVq0xt4THwGGc7BHzsPV6+ZPYFJ1
+ jYungpkLjWyb169umMLzJBBVFf1dLmTeNSgj1qTe8jZBOS3/526wWXXmQBrNXKl3ROLP0I
+ PVEwc+NCyFT6GZDuQg4KoYHOW1CzIAG+7otKMYjAX1komf62Ra7KbzYZwsfSsRnI7iHDYK
+ 77kMUGGAj8EWhJ7xdADvkSOI/kA/PcBPAPVrE0KxAbbepKEBx5iWv2TwhAU8nq2b2Qpi9e
+ POcNUrWdcjiBa3SmkTGFAnBJs9Pf+k6+4mJCjZKbBkleD7iQf4IUzpfDz4iy/g==
+Cc: <stable@vger.kernel.org>
+Subject: Re: [PATCH] md/raid1: keep write-intent bitmap dirty until write-behind, copy completes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,71 +53,201 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/588] 6.18.68-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134031.977578958@linuxfoundation.org>
-Content-Language: en-US
-From: Joungmin Lee <leejm516@gmail.com>
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+To: "Nigel Croxon" <ncroxon@redhat.com>, <song@kernel.org>, 
+	<yukuai@kernel.org>, <linux-raid@vger.kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+Date: Fri, 11 Dec 2026 11:17:17 +0800
+User-Agent: Mozilla Thunderbird
+Reply-To: yukuai@fygo.io
+References: <3b82697c-06de-4854-a2be-0832435f7e83@redhat.com>
+In-Reply-To: <3b82697c-06de-4854-a2be-0832435f7e83@redhat.com>
+Message-Id: <1bd0451a-4611-4636-9e54-6c95d5fc224e@fygo.io>
+Content-Transfer-Encoding: quoted-printable
+X-Original-From: yu kuai <yukuai@fygo.io>
+Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 03:17:21 +0000
+X-Lms-Return-Path: <lba+26b1b6b42+868e7d+vger.kernel.org+yukuai@fygo.io>
 
-On 12/10/26 22:31, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 588 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 12 Dec 2026 13:39:23 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Hi,
 
-Same build failure with LLVM as others reported.
+=E5=9C=A8 2026/12/1 21:08, Nigel Croxon =E5=86=99=E9=81=93:
+> When a write-intent bitmap is used together with --write-behind on a
+> --write-mostly member, the on-disk bitmap dirty bit (and Events Cleared)
+> can be cleared before the deferred write to the write-mostly member has
+> actually reached the disk. If a crash or I/O error happens in that=20
+> window,
+> a later bitmap-based resync (e.g. --re-add) skips chunks that were never
+> written to the write-mostly device, silently corrupting data while the
+> array reports itself clean and in sync.
+>
+> Commit cd5fc653381811 ("md/md-bitmap: move bitmap_{start, end}write to md
+> upper layer") moved the bitmap chunk start/end accounting into the md=20
+> upper
+> layer: md_clone_bio() starts it and md_end_clone_io() ends it when the
+> master bio completes. For write-behind, raid1_end_write_request() ends=20
+> the
+> master bio early via call_bio_endio() as soon as the non-write-mostly
+> mirrors are done (behind_remaining >=3D remaining - 1), while the
+> write-mostly bio is still in flight. That early completion runs
+> md_end_clone_io() -> md_bitmap_end() and clears the chunk too soon.=20
+> Before
+> that commit, raid1 ended the bitmap chunk in close_write(), which runs=20
+> only
+> once r1_bio->remaining =3D=3D 0, i.e. after every member including the
+> write-behind copy has completed.
+>
+> Restore that ordering for the write-behind case. Add
+> md_io_clone->no_bitmap_end so a personality can tell the md upper=20
+> layer not
+> to end the bitmap chunk in md_end_clone_io(). raid1 sets it when arming
+> behind I/O and ends the chunk itself in close_write(), using
+> r1_bio->sector/sectors (raid1 has no ->bitmap_sector hook and
+> md_account_bio() runs after the request is split, so they match the=20
+> clone's
+> offset/sectors).
+>
+> Fixes: cd5fc653381811 ("md/md-bitmap: move bitmap_{start, end}write to=20
+> md upper layer")
+>
+> Reported-by: Yuki Inoguchi <yuinoguc@redhat.com>
+> Signed-off-by: Nigel Croxon <ncroxon@redhat.com>
+> ---
+> =C2=A0drivers/md/md.c=C2=A0 =C2=A0 |=C2=A0 3 ++-
+> =C2=A0drivers/md/md.h=C2=A0 =C2=A0 |=C2=A0 6 ++++++
+> =C2=A0drivers/md/raid1.c | 31 ++++++++++++++++++++++++++++---
+> =C2=A03 files changed, 36 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/md/md.c b/drivers/md/md.c
+> index 03e35386a802..61ecb21c2781 100644
+> --- a/drivers/md/md.c
+> +++ b/drivers/md/md.c
+> @@ -9495,7 +9495,7 @@ static void md_end_clone_io(struct bio *bio)
+> =C2=A0 =C2=A0 =C2=A0struct completion *reshape_completion =3D bio->bi_pri=
+vate;
+>
+> =C2=A0 =C2=A0 =C2=A0if (bio_data_dir(orig_bio) =3D=3D WRITE && md_io_clon=
+e->sectors &&
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 md_bitmap_enabled(mddev, false))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 !md_io_clone->no_bitmap_end && md_bitmap_ena=
+bled(mddev, false))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0md_bitmap_end(mddev, md_io_clone);
+>
+> =C2=A0 =C2=A0 =C2=A0if (bio->bi_status && !orig_bio->bi_status)
+> @@ -9523,6 +9523,7 @@ static void md_clone_bio(struct mddev *mddev,=20
+> struct bio **bio)
+> =C2=A0 =C2=A0 =C2=A0md_io_clone->orig_bio =3D *bio;
+> =C2=A0 =C2=A0 =C2=A0md_io_clone->mddev =3D mddev;
+> =C2=A0 =C2=A0 =C2=A0md_io_clone->sectors =3D 0;
+> +=C2=A0 =C2=A0 md_io_clone->no_bitmap_end =3D false;
+> =C2=A0 =C2=A0 =C2=A0if (blk_queue_io_stat(bdev->bd_disk->queue))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0md_io_clone->start_time =3D bio_start_i=
+o_acct(*bio);
+> =C2=A0 =C2=A0 =C2=A0else
+> diff --git a/drivers/md/md.h b/drivers/md/md.h
+> index 6440da292105..b338368c0307 100644
+> --- a/drivers/md/md.h
+> +++ b/drivers/md/md.h
+> @@ -885,6 +885,12 @@ struct md_io_clone {
+> =C2=A0 =C2=A0 =C2=A0sector_t=C2=A0 =C2=A0 offset;
+> =C2=A0 =C2=A0 =C2=A0unsigned long=C2=A0 =C2=A0 sectors;
+> =C2=A0 =C2=A0 =C2=A0enum stat_group=C2=A0 =C2=A0 rw;
+> +=C2=A0 =C2=A0 /*
+> +=C2=A0 =C2=A0 =C2=A0* When set, md_end_clone_io() will NOT end the write=
+-intent bitmap
+> +=C2=A0 =C2=A0 =C2=A0* chunk for this clone; the personality (e.g. raid1=
+=20
+> write-behind) ends
+> +=C2=A0 =C2=A0 =C2=A0* it itself once all member writes have completed.
+> +=C2=A0 =C2=A0 =C2=A0*/
+> +=C2=A0 =C2=A0 bool=C2=A0 =C2=A0 =C2=A0 =C2=A0 no_bitmap_end;
+> =C2=A0 =C2=A0 =C2=A0struct bio=C2=A0 =C2=A0 bio_clone;
+> =C2=A0};
+>
+> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+> index 894efb50c6d5..0cfb9c91aa31 100644
+> --- a/drivers/md/raid1.c
+> +++ b/drivers/md/raid1.c
+> @@ -445,8 +445,21 @@ static void close_write(struct r1bio *r1_bio)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0r1_bio->behind_master_bio =3D NULL;
+> =C2=A0 =C2=A0 =C2=A0}
+>
+> -=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state))
+> +=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state)) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* The write-intent bitmap chunk endwri=
+te was deferred for this
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write-behind request (md_io_clone->n=
+o_bitmap_end) so the=20
+> dirty
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* bit stays set until the slow write-m=
+ostly copy is on=20
+> disk.=C2=A0 All
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* members have now completed (r1_bio->=
+remaining =3D=3D 0), so=20
+> end the
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* chunk here -- the pre-regression end=
+ point.=C2=A0 Otherwise the=20
+> early
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* behind-write ACK would clear the bit=
+ while the write-mostly
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write was still in flight, silently =
+losing data on --re-add.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (md_bitmap_enabled(mddev, false))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->end_write(m=
+ddev, r1_bio->sector,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0r1_bio->sectors);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0mddev->bitmap_ops->end_behind_write(mdd=
+ev);
+> +=C2=A0 =C2=A0 }
+> =C2=A0 =C2=A0 =C2=A0md_write_end(mddev);
+> =C2=A0}
+>
+> @@ -1453,9 +1466,21 @@ static void raid1_start_write_behind(struct=20
+> mddev *mddev, struct r1bio *r1_bio,
+> =C2=A0 =C2=A0 =C2=A0if (!stats.behind_wait && stats.behind_writes < max_w=
+rite_behind)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0alloc_behind_master_bio(r1_bio, bio);
+>
+> -=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state))
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->start_behind_write(mddev)=
+;
+> +=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state)) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Defer the bitmap chunk endwrite to c=
+lose_write() for this
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write-behind request.=C2=A0 Otherwis=
+e the md upper layer would end
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* it from md_end_clone_io() on the ear=
+ly behind-write ACK,=20
+> while
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* the write-mostly copy is still in fl=
+ight.=C2=A0 See close_write()
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* and md_io_clone->no_bitmap_end.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct md_io_clone *md_io_clone =3D
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 container_of(r1_bio->master_bi=
+o, struct md_io_clone,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0bio_clone);
+>
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 md_io_clone->no_bitmap_end =3D true;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->start_behind_write(mddev)=
+;
+> +=C2=A0 =C2=A0 }
+> =C2=A0}
+>
+> =C2=A0static bool raid1_write_request(struct mddev *mddev, struct bio *bi=
+o,
 
-  CC      fs/nfs/nfs4proc.o
-  CC      drivers/pnp/manager.o
-  CC      fs/nfs/nfs4xdr.o
-  AR      net/ethtool/built-in.a
-  CC      fs/nfs/nfs4state.o
-  CC      fs/nfs/nfs4renewd.o
-  CC      net/ipv4/tcp_output.o
-  CC      net/ipv6/mcast.o
-  CC      net/ipv6/reassembly.o
-  CC      drivers/pnp/support.o
-  CC      net/netfilter/nf_conntrack_proto_icmpv6.o
-  CC      net/sunrpc/svcauth.o
-fs/nfs/nfs4proc.c:7333:30: error: variable has incomplete type 'struct cb_notify_lock_args'
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^
-fs/nfs/nfs4proc.c:7333:10: note: forward declaration of 'struct cb_notify_lock_args'
- 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                        ^
-fs/nfs/nfs4proc.c:7337:19: error: no member named 'cl_lock_waitq' in 'struct nfs_client'
- 7337 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
-      |                            ~~~  ^
-2 errors generated.
-make[4]: *** [scripts/Makefile.build:287: fs/nfs/nfs4proc.o] Error 1
-make[1]: *** [/home/user1/kernel/linux-6.18.y-rc/Makefile:2051: .] Error 2
-make: *** [Makefile:248: __sub-make] Error 2
+There are problems for patch format and it's unappliable. Changes looks fin=
+e but you need to resend the patch
+with normal tabs and unwrapped diff.(looks like this patch is not generated=
+ by git format-patch)
 
-
-Best,
-Joungmin
+--=20
+Thanks,
+Kuai
