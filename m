@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796970753;
-	b=GxoU03IR0cTSIHgt02YTCftelTOJDH1XH+O0K4EMh4ZIQVLOlkZsH68KXTFLozOWEkfp
-	 /3Ueb67+ZrDf3bjfpBGEv211yAyH/FS1B6m3oaT3dzq+HEvH12YFXfmY8cIxJNvboV9iE
-	 i1jnCfHOGSN1isQjiS/VGRL823hX1IiGTYoWFqkACqLXk2YEYY+rBybN4aIxc4B1fI0uM
-	 uu6u4aum0lOfzMg7Z6FcaAmomIH5VwNolAAflxpzSWRaehwHIzNc+XnGzc3c8NYxs+7YR
-	 p08SczhFgFw5XDsUI9zqdldzIMffJpOd2+iSIBdSc85sJgL4tD8Ok0XxqEsS5KOO6xA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970753;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
-	b=YQ0r3U9eGNnyFUYKcp6bomuRi4cHHVfRFN6VVV5LtavIPh+y/7ytN0jdknSO8yKbhJpw
-	 akNM9237pwm8l4QmhS4HcgnrIXnn1rd42438NxQusFZdECYChvypuRT3gaARNnEKVBird
-	 z5do78gTVs3UfChbuFP31+RUZzTFbodNw9sUzUDS3hkZI6i2YkSsiZ7Aepny2J69/n1tJ
-	 0kBkatu4YF7U2uyjMcPeUAAp1zhoNcjKgmpFeOVZAATVeJiOP2/L9UFqjWaKmA/jc7HDw
-	 eB4lbjCu0SroxK+uBKcf2uXbgleArWKxRGOhDOhGQyUWGtTIobwSavMLuVXCP7Qk8hg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcWHyNGp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A22606A325;
-	Fri, 11 Dec 2026 06:32:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcWHyNGp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796970753;
-	b=BBTokgXWqay8hosgzjUF+WTJc+Q+QolI9W5Ze0r6boh8fSPdmqS6v9Tro8xO5Fq8fQxK
-	 FEFkHuOY9k9gNzVrP2ybM7OsbzKGeteinr1f4CmlR6VcQj1OT4PiP4tHQgOR/HVWjuIH6
-	 MnhKhPZmXc4UoUp7Pnb63VH5tJKVNY3IEOmtg0sZlsb/m2VpdVTIHvaXmEeHg0e3lnmSr
-	 /YqebUhBP62YMzSdJZVsvkCSrsb3hccC8o8twEj9uoRkng8RMGbzzqFLqb0da+nYj9ZDd
-	 s97N1lIfV8RrN4dADxGjT3RSyQW7w+IRZhqiKObTTjBWnCPKw5pzitDz9VpLfcljmGA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796970753;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
-	b=q/82cD3AX3v3zpfu4/1agBAXhKYLsNdRQeMFv9Gj4JdO+JEGFIG2xOEkoUjuGkRLk7P3
-	 f2018Ti9tIfocTBZvfB3V37YCCtaSDeHHOP4lOqTevZHYvjw5z5QBMTwQ8obCOrVRB5Wm
-	 IIcEzAcR2SH/i8kxMimX4IzpIWG+llZ79NXLEnvr8mDq94I6PSjtJc59LNk6/99uakTVP
-	 fLn24nIPOKdT3ViwlU42AXOdUY/Q+/KtZRfhuEdyOBBLORe4kLCMWAu8HcjJ8fBK3dlxA
-	 gzYlBfQFplLjLqoUCGqgKZ7tPsOWk5DpHIDMMv1V6G+PC9GI/ftblnSRIcfLAqKuINQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796971106;
+	b=zpgKE7XZVGZTu/nCQHlFyciH/7aE1NV2nzTeuepyxKs/0Pxi1QY3Wu12M5wRclA9ELWh
+	 PbVURhpnw9BuUk1CwXw/LDY6NVl9hR7tDVfU/rabQj9GoQO3H9NpeUDI3G8SXrqcF9t1K
+	 +sIo4rZOcNGkC5TA/oSWpe/jmpLC3ab+x38fUoBLtnrWSdPev+f3HBg+fpuB18HeqORK1
+	 ZWZcdI0zNd+omJCTHhMqHJ39iV0hjdxO/Yy1tJied8o+bZ5IECKwgwd+378m60RUPqgx5
+	 yULo3CNYYDbwDBThBW13qS6aIQ2ZbcYbpUlbGPbbyaMu2AWdBgObtfgE54plx8Vk59Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TFcUJfIMH8E4AyTlehM5AjrohMw4Gc2stedU9kDtVeM=;
+	b=Cg6g5Zm0TLzt7FnPibw9TDMlUVFWPtmNG/v/y6jSsW9bwQdCwoiFY3dpFzz3wele8dVg
+	 0QmyUxRJUeTHAuK1KhWYh4oODrNqFKxOEiCpsFpooWNwKOs1/LKVHgsbXhxG9cFjP/n1n
+	 /JeoP6jZiJT8xoHscuxcLlIevd0RzoBHjcHXutyxtrk1k7q18gDAaMvXuCgUObn38TUpA
+	 d5YiwdK1UwP1PFwaAAYymE3TLErwoVo23wMnixNoEPLuFtSzUG+5TOSrcNHl7OfE6C2+N
+	 hiRdcdPoPRaDpHcHPFggZnDPkTfSmV0dIf4LpdlUM320HS2GtjsWmHcldwq2K+XRJhQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4GpPm1Z;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0304A1F00A07;
-	Fri, 11 Dec 2026 06:32:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796970753;
-	bh=RSvksaTyMjLChRrisFLm2sE07uEoMlwEo4VRW4+rpYI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KcWHyNGpG4pnXN62gsO1m85rtE4n2GagRkkKeCW8lMVR9NPwLRK42Xm5sssQ6sQO3
-	 4EQmuZjvU4SnMvxMPW47Z5rWRSm6NcdnCk6Ph16m9VFL/EdZlOIZD122Jf30YlPZHd
-	 Vbp86WCcLsSU1rLIcRCd8wJgz61oTgJjR8lhUrPOsEhk7uryrptVQMOHuQtKa5pW+D
-	 fnZ1YjpBwG93O6hR79Zi6G/KYJD8oeFLw8YiK5d7o6J+S7O7rUSHc+bgBRC3RkA02Q
-	 WR5tnTfR/ZOS3BWac6jCgCQMJK1iNm10KUVC3D9gpajTUQM3ncYL45DO4EyJoEfIDS
-	 16fKgNo6BGklw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80B765257C;
-	Fri, 11 Dec 2026 06:32:31 +0000 (UTC)
-From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
-Date: Fri, 11 Dec 2026 14:32:29 +0800
-Subject: [PATCH v4 3/3] KVM: arm64: Only clamp MTE_frac when the VM has MTE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE36606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE36606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4GpPm1Z
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so166766a91.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 22:38:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796971106; x=1797575906; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TFcUJfIMH8E4AyTlehM5AjrohMw4Gc2stedU9kDtVeM=;
+        b=y4GpPm1ZvX2+EiiRq8Yj747Wk49pxoAoeXuJbU3+DbSPT22V4alMvobrD99GlBgz6w
+         vdjYmr9WwQRXtcgifK+rTf9Tp/Eu6S1VEWs1E5LlUoLTHZD4nesqFmqIngqjjc9xXne7
+         9AwpeZhMKZq8CIh1Qq8ULsiFfwzbnotnuOFSxZtn46ilZ3EMYtQgkt4p8FwnR9R7bHvj
+         qQRYp6YivFdiZhQyM+iD2WyhgroBepoHaBEyYbCY6VQGL8p2O4bYxBDVkkGR7O6t/6WX
+         9GI6e0Knxf95fsyKly+NOhtHPEOWwtHUhUHXTQLXaguW6ovdAyTeSpJVklV0FBMXu0gP
+         CDnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796971106; x=1797575906;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TFcUJfIMH8E4AyTlehM5AjrohMw4Gc2stedU9kDtVeM=;
+        b=VqnFzzCwQTeL2tuDNBwd2RZr41Frteb4f6p/Ld4T51ARgTXEDpXmwqNz/U+PFWCyWz
+         yN4NfM5wr3WoB4Pq/4qGGrYgNehj3nz4OOZFNvjZ0cdUr0lCXpfdf4gl/kBUP54luD2l
+         9dQPoPV2eWss+2s5re5/UouXJj6G18+BHOLViKpWjs981CUYuE6KhK91RDEquNVPkqxO
+         Iq8c/QtWvGq90AKQfUKSHg6+SIFsYzMGTgj8rhSGBV+1keei1Oa3zU9V0nrWuR/6deeU
+         +d68Ou7dZgDDYCpgbxFbs1rBVaMeau6p3SUpqgVB1lK4y3IVUZ7gQmyU7x+8dITkyEAv
+         l9qA==
+X-Forwarded-Encrypted: i=1; AL+hErFZStswvLqtoHv1yCvRURpn1D8ce4NKx9l9qYniZv1dxLTnaIRygH+a+76cZHYFbGoO0SF9jXY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMYm/VPKFUZiBkxCqLBR4+2/aNSCBFc0bbSxgipGlDaHDg8gAM
+	8WRZAIpNKlb3KWLgrD2J/8FaMfTGU26tr7Mr9leatZ7a2FqqEFgaaebG
+X-Gm-Gg: AZFdTZeULXl/5PvrzUaeK7+di9GjFu3gSFiLJhzEgaOpleoKeD3JMLI9cgv4FcWMQy2
+	vtsmx4j9mWxKErm72NeXpzzy0TPSpBowh6Juz8GvV+lSWDpo5rJXZ0i5QRTj3J6yL1ehsf+SAHZ
+	6faN2pYgKweaiMY57HoyQ7E7T8uc/b82WdIPoe6zpF941MMHLw7iFbwV0cJrucilpJ36dpn9mcR
+	mH/fFwmpZdK7tzRB2CM8I4eeW7rBjDmSRqQCGohzKyNLfZd7JjgATW6DQhiAC+tYrSA1DCoJEFg
+	5/2VchdoTKu8zJ2tY085Z6bKw/M2EavTubtx5dfqU6zUr8eA926uFE+YtmpBQSQPwxXxuQAGDq6
+	oMNgBCEcHfLMV+Twsal7MJPXgfl4RMMafzzniUzHDiVQPaGxSprpCGSkBs7WWV0GBHYtGOyA4lJ
+	VZMM0qc0ll0akIM8LPdhE3l7Jb4tldOsJ7WuOAjv9D94+wqkC+LMnNN++d+oJXJH10cwiviEMt6
+	vzG1v7hHjUOqCZBdm+BV4pt5qSLgF3RH8Xpd1WSKXMhfXZ0tb7rxkZ6MXBMBfgCcsUbLAAfXxEi
+	fcFTxIoXTN3Jt3piyuDhcFTJNeQfL746r8iSSNdrHLHKAkctrpcrDGQVBf09//R6R5BOK8vQn3Q
+	WQ6s7
+X-Received: by 2002:a17:90b:2e46:b0:3ab:7031:d962 with SMTP id 98e67ed59e1d1-3b8ba82bf30mr1397649a91.41.1796971105609;
+        Thu, 10 Dec 2026 22:38:25 -0800 (PST)
+Received: from [172.19.1.42] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b927fbd8sm1558972a91.1.2026.12.10.22.38.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 22:38:25 -0800 (PST)
+Message-ID: <fc6c2b92-4389-4342-accf-f9a50acd5ae9@gmail.com>
+Date: Fri, 11 Dec 2026 14:38:22 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,87 +93,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] iio: trigger: Initialize pollfunc IRQ to zero
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, dlechner@baylibre.com,
+ nuno.sa@analog.com, benato.denis96@gmail.com, linux-iio@vger.kernel.org,
+ cwweng@nuvoton.com, stable@vger.kernel.org
+References: <20261211000816.2455201-1-cwweng.linux@gmail.com>
+ <179697023644.4241.1093094121794209048.b4-review@b4>
+Content-Language: en-US
+From: Chi-Wen Weng <cwweng.linux@gmail.com>
+In-Reply-To: <179697023644.4241.1093094121794209048.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-kvmarm-resend-v2-20261208-v4-3-a0e7d79a6ac0@qq.com>
-References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Cornelia Huck <cohuck@redhat.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
- Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
- kvmarm@lists.linux.dev, stable@vger.kernel.org, 
- Minhang Zhang <zhangminhang@kylinos.cn>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796970749; l=2327;
- i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
- bh=qWYuHN4Jl3010whSOngPZ5UxQRN7qq1lIwHq6bwdSTk=;
- b=zwvL42BPXShRmdKyR3zZpIdMa6ngjoGmAYosUYXuSTNM0q9qGJ5wvRS9TUVAPxkRyBhB91vYf
- 7/N5lbHBSpJBR5F7n6+Fgz7ZUD+mxyRO6yj7DMO8zUSWFfp68fhbHLR
-X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
- pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
-X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
- with auth_id=1795
-X-Original-From: Minhang Zhang <sesame_h@qq.com>
-Reply-To: sesame_h@qq.com
 
-From: Minhang Zhang <zhangminhang@kylinos.cn>
 
-On a host with ID_AA64PFR1_EL1.MTE == 2 and MTE_frac == 0xf,
-set_id_aa64pfr1_el1() rewrites a userspace MTE_frac value of 0 to 0xf.
-This preserves compatibility with older KVM versions that hid MTE_frac,
-without advertising asynchronous tag check faults that the host does
-not support.
 
-The rewrite also applies to VMs without MTE. For these VMs,
-sanitise_id_aa64pfr1_el1() clears both MTE and MTE_frac, so userspace
-reads MTE_frac == 0. Writing that value back changes it to 0xf, which
-does not match the sanitised value of this non-writable field.
+On Fri, Dec 11, 2026, Siratul Islam wrote:
+ > Following the lifecycle of pf->irq, I found another instance if it where
+ > it does not clear its value to 0 in "iio_trigger_attach_poll_func" after
+ > attach failure. But I won't ask you to change it in this patch. I'll
+ > send another.
 
-When restoring the register to a VM whose ID registers have not yet
-been finalised, this causes arm64_check_features() to return -E2BIG,
-which set_id_reg() translates to -EINVAL for KVM_SET_ONE_REG. This can
-prevent userspace from restoring a VM even though MTE is disabled.
+Thanks for the review!
 
-Checking the VM's MTE capability alone is insufficient: nested
-virtualisation also hides MTE and MTE_frac, even when that capability
-is enabled.
+I noticed that issue too. I originally planned to fix both in the
+same patch.
 
-Use the MTE field from KVM's sanitised ID register, which includes both
-the VM's MTE capability and the nested virtualisation restrictions.
-Only apply the compatibility rewrite when that field reports MTE2,
-leaving MTE_frac at zero for VMs where KVM hides MTE.
+However, the triggered-event path ignores the return value of
+iio_trigger_attach_poll_func(). Clearing pf->irq on attach failure
+could therefore cause a subsequent detach to pass IRQ 0 to
+iio_trigger_put_irq().
 
-Fixes: fe21ff5d4b46 ("KVM: arm64: Make MTE_frac masking conditional on MTE capability")
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/sys_regs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I think we need to fix the triggered-event error handling first.
+That's why I left the attach error path out of this patch.
 
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5555e17a7710..72340b64efab 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -2364,8 +2364,9 @@ static int set_id_aa64pfr1_el1(struct kvm_vcpu *vcpu,
- 			       const struct sys_reg_desc *rd, u64 user_val)
- {
- 	u64 hw_val = read_sanitised_ftr_reg(SYS_ID_AA64PFR1_EL1);
-+	u64 vm_val = kvm_read_sanitised_id_reg(vcpu, rd);
- 	u64 mpam_mask = ID_AA64PFR1_EL1_MPAM_frac_MASK;
--	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, hw_val);
-+	u8 mte = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE, vm_val);
- 	u8 user_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, user_val);
- 	u8 hw_mte_frac = SYS_FIELD_GET(ID_AA64PFR1_EL1, MTE_frac, hw_val);
- 
-
--- 
-2.25.1
-
+Thanks,
+Chi-Wen
 
