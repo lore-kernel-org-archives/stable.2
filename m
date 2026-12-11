@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001020;
-	b=1KIE1ncqNTcCEuU8UXxyybEurCunH+85D9eF/ArMP6W9zYjToWghXf/GoW83oon2s1rJ
-	 /Ksbg01YHR8wKlrCq8BdbIigkeMFeOZgo9x1tyf3Nd0uGDjPC+n5a9s4N5n+sJM1b6/NE
-	 +R9NOvdG4n8bBKa/ToOYjqIgFE6Nj7gx/D+xFxwOrDyfO6GMh1xHY/7I0lQG+5sp2j8nH
-	 sh4ioPcYRfglEGDAp2hr4RrpeXsS8Ga4wsMj3ji2ghvv/GwY0+2JFOQH+iB1HrRDNpx0R
-	 5ocZZFbYslHCO1vCyFvDkvuuKDAZNeR6L97MOXjgGtR+U810Op4SCCnpdrwKSzeYtQw==
+	t=1797001022;
+	b=yHv9x9VuXrj5E1fjP4bFjd33TY2gLxXTrGEomNXySsQtbG1n/hWvwLnl0oNtvb947+cp
+	 da7ro9mpe0U6atFv56mqLICGPtm4F1uczjORZRzgKdKF6Uf2LdKYhqkXHPhKjzBL3eJoy
+	 DC8bkdleDyKqNnzkyfDkiSS089Ft7IqT3MY98zS7UQeIMRai80SRu3zimDcA2o2lGFdOC
+	 veqyAgtE9PLWVYySpq9KlU52k+I5AUtX9nX0+faNJvNtzfllqdekiKW3KkJbTLg6bkmTi
+	 z9sM34/YnU/NvfR5HKMI11mpm14PHDXS2myNsscWmTQl249ST9wCLB3vLRKe4ODZd8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001020;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=3iElj4ZI6jX7sfPr1gr2lNmmm96Ni2jWJbqiVr9dLhI=;
-	b=RP4yJKycDu/wtPAyW9RqxLFLBuYxq4RpdRchSWgCBrIDgYbzLhRDBIuzPcEx2DOGO4zv
-	 KjqYebJVb/K/5th11wklGHvxC6btXK/3Gg4z65qiJQmgzUSm9yo6eeRt69xce+9w/Gafh
-	 ZwqOzpgMKPcGcHFho+gmRp2GH3JEhFIChokJwLrLb5l3A7qRWoSe+x9BEB6bC+ztKu2So
-	 QT3njH8/GK+tkp7D0L7KHl15mJc3eTpF/lTwoAERR1zEs2S3XO+52D9l18gsOitu8D0Td
-	 ocDkb9vEbNl4Nr7p/MUO9tIZmTi3zFsA6YIRiObU2bd5UbMLRy7Niq9ApaZ+ZBDTj7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001022;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ogX4WkSrWmbmt3RRFDcq6bAacLvqZbJ/fQQ28QmSr0M=;
+	b=5Kq2nWqovv6qMTWq8iZe7HjOkW3nhQ3zxGHn+r3V3IKOwXkWxFWKBCcro9+IwvxczPou
+	 7mkO8/7RKTvgZKx3/I2X3E3RGLf+DlyO20Zeowyf7Va9vvLMPXk/frT9sxxUqA3TeyYQx
+	 B+RYaZkcn1tsh9nwsD/8TO+ru0Le+5S/fJ9nTGS+RcYWz2lUMHCZj16iMySmqJ2F9Ex2W
+	 NS7YKr8CAyVPZgnMWfaBSHI7+MHjbvjAKL+aNYguXR6yjLSH2OQx9V01f2JuEuL9TXtoZ
+	 VUVCu4He7gqizdP8jv5PGl1h89Wf7l+2Mhv5i3vKuyT4YdpIbdlFjgxasMrG1HnHfzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Q9aTnQMw;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6afa9O5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EC54606A31A;
-	Fri, 11 Dec 2026 14:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EC54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C220606A68A;
+	Fri, 11 Dec 2026 14:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Q9aTnQMw
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709ea30b8;
-	Fri, 11 Dec 2026 22:56:53 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Richard Cochran <richardcochran@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6afa9O5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A706F1F01562;
+	Fri, 11 Dec 2026 14:57:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797001022;
+	bh=ogX4WkSrWmbmt3RRFDcq6bAacLvqZbJ/fQQ28QmSr0M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Z6afa9O5z1fcb4bE80VTXUt1a61PoMqbxUXFaVCyX8L/6/4roe74EzLdn3PKJKehf
+	 WZgAD328anraNW+HHNsGWXntL5TZki1RjwSCfGa6sOqCBpE6R4F78Zel5imbb/Yuof
+	 KPnxW+w/iC39uSJ002LFz3g3SwrG9MspwwDym2gPMg4ruNFcVg2wa+4Ja3Fb5AjpSp
+	 exVqgW+XGJJ0eAqPyNWuGRVpkGJ9rCHWRtC0Cbp2Wtqg9S0yAWIQ8Nm3hwzZKNOwMw
+	 KWJbv+OqPFVDPu2dbdQXunE6+SajM1qfsoSe+0k6P9AtJ7k6G3UetPhNhksszh+ffK
+	 CTFRESRdpcyrA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Maxim Krasnyansky <maxk@qualcomm.com>,
+	Johan Hedberg <johan.hedberg@intel.com>,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] ptp: pch: init register_lock before registering the clock
-Date: Fri, 11 Dec 2026 22:56:49 +0800
-Message-ID: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH 8/9] Bluetooth: SMP: Serialise identity_resolving_keys writers with irks_lock
+Date: Fri, 11 Dec 2026 14:54:08 +0000
+Message-ID: <20261211145535.4008466-9-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211145535.4008466-1-lee@kernel.org>
+References: <20261211145535.4008466-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,102 +64,159 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2659b6a9e03a1kunmb00c4d72e2d0c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQkIZVkoYSk9IS0oYHUgZGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Q9aTnQMwGaMLvyTpPftXqoFoDwOn6TQ4+hQn+8DSBMSvjnNkUpcao0CdgRJbnARCJAgIIHQ+HpY278Q5358HUM4vJXnBZg4ftsbfV6BViDIwdJ71n7LpTWnjZLtN2DQIONcfDyqzPIISMEVd7SzgFZZ74CT/ztIeHqagO4XklnU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=3iElj4ZI6jX7sfPr1gr2lNmmm96Ni2jWJbqiVr9dLhI=;
-	h=date:mime-version:subject:message-id:from;
 
-pch_probe() publishes the PHC device with ptp_clock_register() at
-drivers/ptp/ptp_pch.c:475 and initializes chip->register_lock only
-afterwards, at :479.  chip comes from devm_kzalloc_obj() (:455), so the
-lock is all zero when the device becomes visible to user space:
-ptp_clock_register() returns only after posix_clock_register() ->
-cdev_device_add() has added the character device, so user space can open
-the new clock as soon as its device node appears, and nothing serializes
-that against the PTP chardev.
+smp_cmd_ident_addr_info() and smp_chan_destroy() run from the L2CAP RX
+and teardown paths without hdev->lock (which cannot be taken after the
+L2CAP channel lock), yet they mutate hdev->identity_resolving_keys via
+hci_add_irk() and list_del_rcu().  This races with concurrent
+hci_remove_irk(), hci_smp_irks_clear(), and Load Identity Resolving
+Keys, causing list corruption and use-after-free.
 
-A clock_gettime() on FD_TO_CLOCKID() of a descriptor opened on the new
-device inside that window reaches ptp_pch_gettime(), which calls
-spin_lock_irqsave() on the zeroed lock (:376).  With CONFIG_PROVE_LOCKING
-lockdep cannot use the key and shuts itself down:
+Following the link_keys_lock pattern, add hdev->irks_lock to serialise
+all writers of hdev->identity_resolving_keys and provide hci_del_irk()
+for safe deletion by pointer in smp_chan_destroy().
 
- INFO: trying to register non-static key.
- The code is fine but needs lockdep annotation, or maybe
- you didn't initialize this object before use?
- turning off the locking correctness validator.
- CPU: 1 UID: 0 PID: 325 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  dump_stack_lvl+0x68/0xa0
-  register_lock_class+0x6ae/0x7a0
-  __lock_acquire+0xa1/0x1c40
-  lock_acquire+0x187/0x2f0
-  _raw_spin_lock_irqsave+0x40/0x60
-  ptp_pch_gettime+0x3f/0xa0 [ptp_pch]
-  pc_clock_gettime+0x99/0xf0
-  __x64_sys_clock_gettime+0xda/0x160
-  do_syscall_64+0x116/0x5f0
-  </TASK>
-
-On a kernel built without CONFIG_PROVE_LOCKING and CONFIG_DEBUG_SPINLOCK
-the same call completes without a report: the zeroed raw lock reads as
-unlocked, so while the window is open the lock excludes nothing.
-
-Move spin_lock_init() before ptp_clock_register() so the lock exists
-before the device is published.  ptp_clock_register() does not touch the
-lock, and the new position depends only on chip, allocated earlier; the
-error path is unchanged.
-
-Found by a static analysis of probe() ordering in PTP drivers.
-
-Fixes: 863d08ece9bf ("supports eg20t ptp clock")
+Fixes: adae20cb2d20 ("Bluetooth: Convert IRK list to RCU")
+Closes: https://sashiko.dev/#/bug/linux-28f50f0a-19d0-4724-8ce3-2e6c216a9ac4
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/ptp/ptp_pch.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/net/bluetooth/hci_core.h |  3 +++
+ net/bluetooth/hci_core.c         | 35 ++++++++++++++++++++++++++++++--
+ net/bluetooth/smp.c              |  6 ++----
+ 3 files changed, 38 insertions(+), 6 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-the unmodified ptp_pch module built out of tree and bound to an emulated
-vmxnet3 PCI device with driver_override (the guest has no EG20T).  A
-kprobe module held ptp_clock_register() for 3 s, and on the second CPU a
-program opened the new ptp device as soon as it appeared and called
-clock_gettime(FD_TO_CLOCKID(fd)): the report above appeared in 3/3 runs
-with the unmodified module.  With this patch applied the same test
-reached the same window and made the same call, and gave no lockdep
-report in 1/1 run.  No ptp selftest was run, since the guest has no
-hardware clock of this type; the gettime path itself was exercised by
-the trigger above.  Both module builds are warning-free at W=1 and with
-default options, and checkpatch --strict is clean.  The order is the
-same on master 07aa4b02beee, where the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/ptp/ptp_pch.c b/drivers/ptp/ptp_pch.c
-index 68dfc48ad43b..9e1c795efde9 100644
---- a/drivers/ptp/ptp_pch.c
-+++ b/drivers/ptp/ptp_pch.c
-@@ -472,12 +472,12 @@ pch_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index a5a759e8f257..025e4e0c4bd3 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -579,6 +579,8 @@ struct hci_dev {
+ 	struct mutex		link_keys_lock;
+ 	struct list_head	long_term_keys;
+ 	struct list_head	identity_resolving_keys;
++	/* Serialises the writers of identity_resolving_keys */
++	struct mutex		irks_lock;
+ 	struct mutex		remote_oob_lock;
+ 	struct list_head	remote_oob_data;
+ 	struct list_head	le_accept_list;
+@@ -1990,6 +1992,7 @@ struct smp_irk *hci_find_irk_by_addr(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 			    u8 addr_type, u8 val[16], bdaddr_t *rpa);
+ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type);
++void hci_del_irk(struct hci_dev *hdev, struct smp_irk *irk);
+ bool hci_is_blocked_key(struct hci_dev *hdev, u8 type, u8 val[16]);
+ void hci_blocked_keys_clear(struct hci_dev *hdev);
+ void hci_smp_irks_clear(struct hci_dev *hdev);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 024960e9af66..a69530c66ad7 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1136,10 +1136,14 @@ void hci_smp_irks_clear(struct hci_dev *hdev)
+ {
+ 	struct smp_irk *k, *tmp;
+ 
++	mutex_lock(&hdev->irks_lock);
++
+ 	list_for_each_entry_safe(k, tmp, &hdev->identity_resolving_keys, list) {
+ 		list_del_rcu(&k->list);
+ 		kfree_rcu(k, rcu);
+ 	}
++
++	mutex_unlock(&hdev->irks_lock);
+ }
+ 
+ void hci_blocked_keys_clear(struct hci_dev *hdev)
+@@ -1444,16 +1448,19 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ {
+ 	struct smp_irk *irk, *old_irk;
+ 
++	mutex_lock(&hdev->irks_lock);
++
+ 	old_irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
+ 	irk = old_irk;
+ 	if (!irk) {
+ 		irk = kzalloc_obj(*irk);
+-		if (!irk)
++		if (!irk) {
++			mutex_unlock(&hdev->irks_lock);
+ 			return NULL;
++		}
+ 
+ 		bacpy(&irk->bdaddr, bdaddr);
+ 		irk->addr_type = addr_type;
+-
  	}
  
- 	chip->caps = ptp_pch_caps;
-+	spin_lock_init(&chip->register_lock);
-+
- 	chip->ptp_clock = ptp_clock_register(&chip->caps, &pdev->dev);
- 	if (IS_ERR(chip->ptp_clock))
- 		return PTR_ERR(chip->ptp_clock);
+ 	memcpy(irk->val, val, 16);
+@@ -1462,6 +1469,8 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 	if (!old_irk)
+ 		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
  
--	spin_lock_init(&chip->register_lock);
--
- 	ret = request_irq(pdev->irq, &isr, IRQF_SHARED, KBUILD_MODNAME, chip);
- 	if (ret != 0) {
- 		dev_err(&pdev->dev, "failed to get irq %d\n", pdev->irq);
++	mutex_unlock(&hdev->irks_lock);
++
+ 	return irk;
+ }
+ 
+@@ -1530,6 +1539,8 @@ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type)
+ {
+ 	struct smp_irk *k, *tmp;
+ 
++	mutex_lock(&hdev->irks_lock);
++
+ 	list_for_each_entry_safe(k, tmp, &hdev->identity_resolving_keys, list) {
+ 		if (bacmp(bdaddr, &k->bdaddr) || k->addr_type != addr_type)
+ 			continue;
+@@ -1539,6 +1550,25 @@ void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type)
+ 		list_del_rcu(&k->list);
+ 		kfree_rcu(k, rcu);
+ 	}
++
++	mutex_unlock(&hdev->irks_lock);
++}
++
++void hci_del_irk(struct hci_dev *hdev, struct smp_irk *irk)
++{
++	struct smp_irk *k;
++
++	mutex_lock(&hdev->irks_lock);
++
++	list_for_each_entry(k, &hdev->identity_resolving_keys, list) {
++		if (k == irk) {
++			list_del_rcu(&irk->list);
++			kfree_rcu(irk, rcu);
++			break;
++		}
++	}
++
++	mutex_unlock(&hdev->irks_lock);
+ }
+ 
+ bool hci_bdaddr_is_paired(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 type)
+@@ -2673,6 +2703,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
+ 
+ 	mutex_init(&hdev->lock);
+ 	mutex_init(&hdev->link_keys_lock);
++	mutex_init(&hdev->irks_lock);
+ 	mutex_init(&hdev->req_lock);
+ 	mutex_init(&hdev->mgmt_pending_lock);
+ 	mutex_init(&hdev->remote_oob_lock);
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 3656b4270610..ce40a6afde14 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -764,10 +764,8 @@ static void smp_chan_destroy(struct l2cap_conn *conn)
+ 			kfree_rcu(smp->responder_ltk, rcu);
+ 		}
+ 
+-		if (smp->remote_irk) {
+-			list_del_rcu(&smp->remote_irk->list);
+-			kfree_rcu(smp->remote_irk, rcu);
+-		}
++		if (smp->remote_irk)
++			hci_del_irk(hcon->hdev, smp->remote_irk);
+ 	}
+ 
+ 	chan->data = NULL;
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 
