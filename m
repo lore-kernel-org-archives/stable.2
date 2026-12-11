@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015412;
-	b=bwcohaJ1l36S13srHFk2ghNCA+sta8cxqcS8O7Lj9mUitJO4SdLX67wrG+eYB9O46Kao
-	 ZCiOX22OIk5V+PaloHK3AnBZGiRxZAxzJbBtulZwkHo8XXFdM8GbOcsz4FBhAy2kHe00D
-	 MdH2DH2PwipvkBsDqkjCKjOKaoo8P27k8RWvHCgT4CFaHJktS9/bBOHJuM5wGqre+/E6n
-	 apj5i8oWPG1n2kNXNUKCCiedLKGCytwPxhIFcWm+J8DE1wwnbQAUNJr0WNTMqPLfIb6lz
-	 jsDvF0Ff0qc5UhxSHDJaJyM+pGAnKwoPolD0J74+wd9geS6LUtww8YGXix4xbQf2ZnA==
+	t=1797015413;
+	b=T8CNskZa5T2xG1zMqJu6ZPQ71EhD70Fuem8maGZ4uf5/mUrzcqPVAbNNsWLJgxdYZUv9
+	 orDwcuwHG7wXCdx7OrljM0w1G4gli2y1bjm91NFuqrKR9GP5I4wOyXuJxGnVkdYqqXKTg
+	 8v/dZoZgAZfKKGVYv0j3Uzv0ms3GHxKv/SWmqx1wkCVUJgiLiHbt1He4aF+4LCWX6NoLJ
+	 RA+x9y9iCmS/PrMN3bzt6tTaIV4T60hXXfhBv7G5anEOAsFqKg+9eNNEUX7/KvOpvoKUM
+	 Thcneyaq7jPlvkdf8jF+3J4j196vMJ1EkabmDjc/GqZHZl7kPic4+qDuJd7cVRoc+vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SY4i6s01+avk3KAf3rc0S5aSMJ3aW1JWXbB2Oi8Ptpg=;
-	b=up9UxxL0ElDyMnqiJmgCZ0m+rykH2qnUd1TnqDEaYu/i+bmyhqodYH9m+OXe26i1B+Pg
-	 QLicXYbLjdcyUogi8EyIfrn2eFNM+g5db3HLaJnOV4UjDXW4qPj8VLuB6t3pSwSvjOTaq
-	 7sLs+muAbfUZjJBhT83z2gfvrirLwaABjRpKUNk3yE38ZMnOv8aEbMuCosXieEhrxGryH
-	 Q536eL6Vs8QzfMYfJ+qiXKKFG4h+fJodxzCnHln/xWkci6QLWjU27G7Ju8mo2nQ0PrN7M
-	 vLgQwIXEwxu/3u6qqT+Ur3YFdIsMj8HCzsFmwP7MGrIHt0/3ni0fIrFzS1Gu7h6rD8w==
+	bh=Iot88giSi+F7MMCUWzwBJMTvpPsqE6TuBV3C7/pNLKE=;
+	b=UUJBeuArTmhKyI8WN93b3AQ/HuafHHVhiDJtCXIQPUn5fjqEm+xmFSiBnZXLRiWc/l8/
+	 N0hqnsKfxCeY11yY5v5t4YMHInR/MCy4aGKlWHnhQFzV7DPkGLFJkGrkEufvlbEnsOtVv
+	 07YWFSLCCS2b5OvWMHByBVfdcov4R/8eC8AEipD2fuJfuR/PmR64nphfILUxpMfEL29Bt
+	 g7xinAKwbXj4B9AUN5MtjW7pDDxu3Vkt7hUvnbTJTcik0F5tJF7Ui5nGzYavV3RKOJ9XE
+	 y1im3hBR9XH+xgop8IhlNhZYdq6VcW6vpubnWtrSPpzOcK7vT+YvRQY3hiVexNM8NMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwFKSCkL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuV6m2vR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03FE606A68C;
-	Fri, 11 Dec 2026 18:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3F9606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 18:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwFKSCkL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8951F01579;
-	Fri, 11 Dec 2026 18:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuV6m2vR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD281F01569;
+	Fri, 11 Dec 2026 18:56:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015412;
-	bh=SY4i6s01+avk3KAf3rc0S5aSMJ3aW1JWXbB2Oi8Ptpg=;
+	s=k20260515; t=1797015413;
+	bh=Iot88giSi+F7MMCUWzwBJMTvpPsqE6TuBV3C7/pNLKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XwFKSCkL/b+SqGi5Aj6y0OLkizERJ2ucucU/EARIIJHH8PY9Ulp01VYQ40jP+ubPf
-	 NTtUpEDggaKlOqMBUpiPTH+43VOhr1TJtgAZ7rD+UWQI/AH1cqvh042Lx56tlpvlUJ
-	 TZFXmIsuQcwFRS71zs1PvT21s0Kw5A8pOoJVr9WE4pAvh9dwhipEMpiePS+lyJoFSG
-	 2mi1RCA8bF/Cq0lOOgCVnhMbyXvUgkL5ohfThXKALLdjtwJf+QLnPJb9CCKb6BUOCW
-	 NKHAUEz0cu5p2gAUBOxDDh8XF48CtGNITxZUUvqmoSjwr/a9/zJQUAjK8s/wduK1AR
-	 zRaXu/6R+HFHQ==
+	b=JuV6m2vRIvTip6NCNZML9xJCiOkiOtfw8M2whJrqyZe1BdRUN/0u32pNNxEzpoH6b
+	 SeZCPuLO8ZmUpBqNHU+b7BbTv8cwsyeXaVRjv132YzZ7AHL3JpMR5P6892MLCQqSL4
+	 TaWZUJx1SvOlwOGKpIeJoH+vwU4CcLzirUBrOU893MPz6/9efHdW6SFWEyfDg3SDxD
+	 tN/4vPSiQYvsQB6QZk2Nhoo5rNcXoovgtCJqw497EI/8TZJiRBxT0uaA/w/gbeuIro
+	 W9H5N9tv1ST9pt19FCPhVlh2J7G2qtd6BOS2FSdgZS3YX9vmdULpaGkcB1mmaoodZw
+	 Q/h1UchKWcXtA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	Melbin K Mathew <mlbnkm1@gmail.com>,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y 0/3] fbdev mode sysfs fixes for 6.12.y
-Date: Fri, 11 Dec 2026 13:56:23 -0500
-Message-ID: <2026-12-11-1-daily-reply-0009@kernel.org>
+	dongchenchen2@huawei.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	tpluszz77@gmail.com,
+	Xu Chunxiao <xuchunxiao3@huawei.com>,
+	Ravineet Singh <ravineet.a.singh@est.tech>
+Subject: Re: [PATCH 6.6.y] xfrm: Fix dev use-after-free in xfrm async resumption
+Date: Fri, 11 Dec 2026 13:56:24 -0500
+Message-ID: <2026-12-11-1-daily-reply-0010@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
-References: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
+In-Reply-To: <3a508884681e018137bc277d576ffac8634531cf.1796826646.git.ravineet.a.singh@est.tech>
+References: <3a508884681e018137bc277d576ffac8634531cf.1796826646.git.ravineet.a.singh@est.tech>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,10 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Three fbdev fixes for CVE-2026-80580 and CVE-2026-80579, in upstream
-> order.
+> [PATCH 6.6.y] xfrm: Fix dev use-after-free in xfrm async resumption
+>
+> [ Upstream commit 8045c0df98d4f14c54e5cb875f1c9c0ce89fe4ff ]
 
-Queued the series for 6.12, thanks.
+Queued for 6.6, thanks.
 
 -- 
 Thanks,
