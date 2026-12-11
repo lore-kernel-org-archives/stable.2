@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796983085;
-	b=Di1eTFobC6CSFuMeUkL38tTOP/E6+3MU0f1ggFA541K4PN+N/73t3gFUCfp8l6UHIKi6
-	 t/U73S11sJZCfnOx1ZAa4UPkDUqqFcMi2UKInm887xugDUD7waedK3gMhz6x+3lJ6MS1J
-	 wGpu5cYiJZFO4676svzPYTZsUEDNojhzBhU/ws2s271FLZVbtfEuNCTfMgcpzp1f6NwJR
-	 /53WX6H5k36ZK+z3xnblBYW7jCBExtnD020rngWhzJ1KWj8jUBcZp7ZQD3XrROX43wauC
-	 MuyydTAmvdEPs+w0EsPAveZacf8EbZcr6p8/zt3BFpzBl4/JFFWZ6ayLVGSfY727AJg==
+	b=YFm2sh9g8YLbyGtWtoVGzNYw9aBZjiT9Yo7XXdqga6WnBCRQL2LAWjComu1NtiKbgVuC
+	 WXg7Ufr1LxkwzhY86UJJ/QByX3zHm96zQ3YxMyhSsT52dA9736thNYu8oIkGF3sONKmm0
+	 E7AhJDdYWIkEVXzgkSF4EDa+V3MI1QElsOzBy57wa5nwFO/ct4qX0WZ9K6JGsUT5jf24H
+	 4NGPeL9Iug7zGTMEDeFotut31cBcYFhYF5T94mgcB69YfKtC1j2Bz8col+krTGquJEaMe
+	 +ZnNkDEqS9k5x0k7MRHgIz5VNIa3s2eU3Gjup25EesrY1EC+UsPt6yqa2Bf5K8tDw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796983085;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BI4Tzec+aFY9fB9TbeohkfdijfEmm8/6LCyePkJ1kcc=;
-	b=EM21nYAl7BhOkDLUx2BC/BWDJhsJxj47KJFwgG/jknRv9RyWDxSCgSldBNjvaGIXfITI
-	 n11aXxD5ArN0GKxXJnojIIAr+eksrdv1QSs9Jim9fxZv13xGwRArtcVSH9nYhSYGYsopN
-	 hSsXxspl/9W/7iP0plMwzQLo5YTcFofgu7KL3FhwpY7/uEKs6jRMbkKmAkFEtgl7Lprt+
-	 KFA5ZbovdJx4/lD4NEdNwieKBbdXtjcEx6sgozULsndh6Zf+wJmJVpjUfJIrH652SqEb4
-	 uEoAYcJOuO7CTfVWiS9sWQ2FVqVlBbH81f0S15qq/7OIJQTkdoZz2L9O/HJonLtx7Fg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JTFZfR34z1O1BCxcoLbJ3c06mEaS9uaYnaiOEDUzswA=;
+	b=pVPDfjdK/9bb4+A7725u4aB2b9fgQoYqVk8PEDIatsZOXGeE7bP1I859U7SvZFRDU6Pk
+	 4W/QoAG8wcFl4g/K3AuevmJFaKBuJsQ+9PEIi1uH+ELCTAJxLStaCk0zrcOIHk16O0ABW
+	 1Zz0nqmbKqD1B7zz3wPqTEGADsLuC/BFb5nrCQtwmC0x+zf7ql3VwwOpP4sPSjSjNJ2LP
+	 E/2tqmlGhGKOKRuYTCKEhMV/942D3GLfo79IB5ZMQPhD4bZMckJBSDQRaXZBOWa75njXr
+	 xCD/MKEBiqMyccPT5G8tbpyCW5WQ5Roq2I3eunM//Co0Oc8GYjbNeX4lktPY2NTuHIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+NxOzrT;
-	arc=none smtp.remote-ip=95.215.58.94
-Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh62Hl4Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FFF606A339
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FFF606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6022B606A327;
+	Fri, 11 Dec 2026 09:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I+NxOzrT
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tAHe2Ef93SFYZsan3SUK8V349sfPoH7Vg9T+3lXN+So=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796983082; v=1; x=1797587882;
- b=I+NxOzrT0sneU7A8LG4Uz668gU2YOJc8LYmeifMpo0W6tehKW7GGie7LYe3MOHy2ue8q2Zd0
- cN9DgsVKTJjKYhWTmVhxNb+Rp+9C4oSMoO5JA3ItZoQlvzdnYJIvGv49uHkb5YSEIHB4p4FrxHd
- 52zD3HaHBjF18WvOzip6Q1Ag=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 80f4d76dcbc15323;
-	Fri, 11 Dec 2026 09:58:02 +0000
-X-Mizu-Trace-ID: 80f4d76dcbc15323
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <53d8126c-5609-4e77-9162-ed13ca81f9df@linux.dev>
-Date: Fri, 11 Dec 2026 09:58:01 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh62Hl4Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9871F0093B;
+	Fri, 11 Dec 2026 09:58:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983085;
+	bh=JTFZfR34z1O1BCxcoLbJ3c06mEaS9uaYnaiOEDUzswA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jh62Hl4YsmujTovYWFsbQKuj6UmjKnj5CEqgVgO4qKfO67a4PAr+eZRZZl8/x1zE9
+	 PHWhjl9ehim0te4WGVPNCf60f+8CSREs4dMVs/RYGZxWdUVquRIvtidn7hCnQe6CKf
+	 DzJ931M8Zr5CFL9jxK0AMugEQ/jUL7XDO8DzIT56hytMzIaDC1nBxJK80y9PTbOEnX
+	 mBA7tHzDyg2tHIF8IffPTHYtzSQWlPSxQ2CYxDQH3eflq5HKfgLB4ivCjOhOfBQMOr
+	 7A0ONRyhRGUMDyX86LEJ0+objPCVxl3Dk40P+FvDQRWZUQN5tyUkTI1E0PzUSER2So
+	 oreMA1mHvwpAQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kristian Hoegsberg <krh@bitplanet.net>,
+	Stefan Richter <stefanr@s5r6.in-berlin.de>,
+	=?UTF-8?q?Kristian=20H=C3=B8gsberg?= <krh@redhat.com>,
+	linux1394-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 08/10] firewire: ohci: Serialise ohci_cancel_packet() and at_context_flush()
+Date: Fri, 11 Dec 2026 09:55:41 +0000
+Message-ID: <20261211095650.3293141-9-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211095650.3293141-1-lee@kernel.org>
+References: <20261211095650.3293141-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,161 +63,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] igb: initialize PTP before publishing the clock
- device
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- Richard Cochran <richardcochran@gmail.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/12/2026 09:20, Yuanfu Xie wrote:
-> igb_probe() registers the netdev before igb_ptp_init() runs, and
-> igb_ptp_init() registers the PTP clock before initializing tmreg_lock,
-> ptp_tx_work and the timecounter.  The PTP character device is created
-> inside ptp_clock_register() (posix_clock_register() ->
-> cdev_device_add()), so /dev/ptpN is openable before the function
-> returns.
-> 
-> Userspace can reach the callbacks while the state behind them is still
-> zero: a PTP_SYS_OFFSET ioctl on /dev/ptpN goes to
-> igb_ptp_gettimex_82576(), which takes tmreg_lock and calls
-> timecounter_cyc2time(), and a transmitting socket with hardware
-> timestamping goes to igb_xmit_frame_ring() and calls schedule_work()
-> on ptp_tx_work.  On a lockdep build the first is reported as
-> "trying to register non-static key" for tmreg_lock, followed by a
-> KASAN null-ptr-deref in igb_ptp_gettimex_82576 when the uninitialized
-> timecounter is used (tc->cc is NULL).
-> 
-> Move igb_ptp_init() before register_netdev(), and perform all of the
-> PTP setup - lock, work items, timestamping config and
-> igb_ptp_reset() - before ptp_clock_register().  igb_ptp_reset() then
-> runs before the clock is registered, so cancel the overflow work if
-> registration fails, preserving the intent of commit b888c510f7b3
-> ("igb: Avoid starting unnecessary workqueues").  Stop the PTP
-> clock when register_netdev() fails.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> The crash seen when a PTP clock read is issued during the window:
-> 
->   BUG: KASAN: null-ptr-deref in igb_ptp_gettimex_82576+0xe0/0x200 [igb]
->   Read of size 8 at addr 0000000000000008 by task trigger_ptp/618
->   Call Trace:
->    <TASK>
->    igb_ptp_gettimex_82576+0xe0/0x200 [igb]
->    ptp_ioctl+0x18d/0xef0
->    posix_clock_ioctl+0x82/0xd0
->    __x64_sys_ioctl+0xc6/0x110
->    do_syscall_64+0x116/0x5f0
->    </TASK>
-> 
-> Fixes: b888c510f7b3 ("igb: Avoid starting unnecessary workqueues")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->   drivers/net/ethernet/intel/igb/igb_main.c |  7 +++---
->   drivers/net/ethernet/intel/igb/igb_ptp.c  | 26 ++++++++++++-----------
->   2 files changed, 18 insertions(+), 15 deletions(-)
-> 
-> Tested on v7.3 (c03c1a14507d) with KASAN and lockdep, using QEMU's
-> e1000_82576 device model and the unmodified driver built from that tree.
-> A kprobe widened the ptp_clock_register() return by one second while a
-> PTP_SYS_OFFSET ioctl was issued on the appearing /dev/ptpN from the other
-> CPU.  Before the patch, 3/3 runs hit "trying to register non-static key"
-> followed by a KASAN null-ptr-deref in igb_ptp_gettimex_82576; with the
-> patch, the same ioctl returned 0 and no splat was reported (1/1).
-> The patch applies to v7.4-rc6 (292ac9b693fa) and checkpatch --strict is
-> clean; W=1 and default builds add no new warnings.
-> 
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 131df3e09ba1..4302aeb38380 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -3535,6 +3535,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	 */
->   	igb_get_hw_control(adapter);
->   
-> +	/* do hw tstamp init after resetting */
-> +	igb_ptp_init(adapter);
-> +
->   	strcpy(netdev->name, "eth%d");
->   	err = register_netdev(netdev);
->   	if (err)
-> @@ -3582,9 +3585,6 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	if (hw->dev_spec._82575.mas_capable)
->   		igb_init_mas(adapter);
->   
-> -	/* do hw tstamp init after resetting */
-> -	igb_ptp_init(adapter);
-> -
->   	dev_info(&pdev->dev, "Intel(R) Gigabit Ethernet Network Connection\n");
->   	/* print bus type/speed/width info, not applicable to i354 */
->   	if (hw->mac.type != e1000_i354) {
-> @@ -3656,6 +3656,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->   	return 0;
->   
->   err_register:
-> +	igb_ptp_stop(adapter);
->   	igb_release_hw_control(adapter);
->   	memset(&adapter->i2c_adap, 0, sizeof(adapter->i2c_adap));
->   err_eeprom:
-> diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
-> index 638d8242b66b..85b0df5b71d6 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_ptp.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
-> @@ -1378,27 +1378,29 @@ void igb_ptp_init(struct igb_adapter *adapter)
->   		return;
->   	}
->   
-> +	spin_lock_init(&adapter->tmreg_lock);
-> +	INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
-> +
-> +	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> +		INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
-> +				  igb_ptp_overflow_check);
-> +
-> +	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
-> +	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
-> +
-> +	igb_ptp_reset(adapter);
-> +
->   	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
->   						&adapter->pdev->dev);
->   	if (IS_ERR(adapter->ptp_clock)) {
->   		adapter->ptp_clock = NULL;
->   		dev_err(&adapter->pdev->dev, "ptp_clock_register failed\n");
-> +		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> +			cancel_delayed_work_sync(&adapter->ptp_overflow_work);
->   	} else if (adapter->ptp_clock) {
->   		dev_info(&adapter->pdev->dev, "added PHC on %s\n",
->   			 adapter->netdev->name);
->   		adapter->ptp_flags |= IGB_PTP_ENABLED;
-> -
-> -		spin_lock_init(&adapter->tmreg_lock);
-> -		INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
-> -
-> -		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
-> -			INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
-> -					  igb_ptp_overflow_check);
-> -
-> -		adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
-> -		adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
-> -
-> -		igb_ptp_reset(adapter);
->   	}
->   }
->   
+disable_work_sync() uses a reference-counted disable depth rather than
+providing mutual exclusion.  Concurrent calls to ohci_cancel_packet(),
+or ohci_cancel_packet() racing with at_context_flush(), can inspect and
+mutate packet->driver_data and packet->payload_mapped at the same time,
+causing double dma_unmap_single(), list corruption on local->list, and
+duplicate packet callbacks.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Add a mutex to struct at_context to serialise at_context_flush() and
+ohci_cancel_packet(), clear packet->payload_mapped and
+packet->driver_data and set packet->ack before releasing the mutex, and
+check current_work() == &ctx->work before disabling local->work.
+
+Fixes: f319b6a02f12 ("firewire: Move async transmit to use the general context code.")
+Fixes: 1d1dc5e83f32 ("firewire: fw-ohci: fix IOMMU resource exhaustion")
+Closes: https://sashiko.dev/#/bug/linux-494a4f3e-a4b3-4ab2-b05c-931bd4628f0b
+Closes: https://sashiko.dev/#/bug/linux-cbc7be77-e152-4ab6-952d-14d8f13b8bce
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/firewire/ohci.c | 79 +++++++++++++++++++++++------------------
+ 1 file changed, 45 insertions(+), 34 deletions(-)
+
+diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+index 2b4452b3ac70..ddbdcfe20904 100644
+--- a/drivers/firewire/ohci.c
++++ b/drivers/firewire/ohci.c
+@@ -162,6 +162,7 @@ struct context {
+ struct at_context {
+ 	struct context context;
+ 	struct work_struct work;
++	struct mutex mutex;	/* Serialises packet cancellation and flush. */
+ };
+ 
+ // The local-to-local transaction is handled by the work item in the following structure.
+@@ -1353,6 +1354,8 @@ static void at_context_flush(struct at_context *ctx)
+ 	if (WARN_ON_ONCE(current_work() == &ctx->work))
+ 		return;
+ 
++	guard(mutex)(&ctx->mutex);
++
+ 	disable_work_sync(&ctx->work);
+ 
+ 	ohci_at_context_work(&ctx->work);
+@@ -2668,49 +2671,55 @@ static int ohci_cancel_packet(struct fw_card *card, struct fw_packet *packet)
+ 	struct at_local *local = &ohci->at_request_local;
+ 	int ret = -ENOENT;
+ 
++	// Avoid dead lock due to programming mistake.
++	if (WARN_ON_ONCE(current_work() == &ctx->work))
++		return 0;
++
+ 	// handle_at_request_local_packet() can reach here by calling fw_core_handle_response().
+ 	if (current_work() != &local->work)
+ 		disable_work_sync(&local->work);
+ 
+-	// Avoid dead lock due to programming mistake.
+-	if (WARN_ON_ONCE(current_work() == &ctx->work))
+-		return 0;
+-	disable_work_sync(&ctx->work);
+-
+-	bool use_local_work = false;
+-
+-	if (!packet->ack) {
+-		// NOTE: This function relies on this value, thus it is not thread-safe.
+-		struct driver_data *driver_data = packet->driver_data;
+-
+-		if (driver_data) {
+-			if (packet->payload_mapped) {
+-				dma_unmap_single(ohci->card.device, packet->payload_bus,
+-						 packet->payload_length, DMA_TO_DEVICE);
+-			}
+-
+-			// Invalidate the packet queued in AT request context.
+-			driver_data->packet = NULL;
+-
+-			scoped_guard(spinlock_irqsave, &local->lock)
+-				list_add_tail(&packet->link_for_local, &local->list);
+-			use_local_work = true;
+-		} else {
+-			scoped_guard(spinlock_irqsave, &local->lock) {
+-				if (!list_empty(&packet->link_for_local))
+-					use_local_work = true;
++	scoped_guard(mutex, &ctx->mutex) {
++		bool use_local_work = false;
++
++		disable_work_sync(&ctx->work);
++
++		if (!packet->ack) {
++			struct driver_data *driver_data = packet->driver_data;
++
++			if (driver_data) {
++				if (packet->payload_mapped) {
++					dma_unmap_single(ohci->card.device,
++							 packet->payload_bus,
++							 packet->payload_length,
++							 DMA_TO_DEVICE);
++					packet->payload_mapped = false;
++				}
++
++				// Invalidate the packet queued in AT request context.
++				driver_data->packet = NULL;
++				packet->driver_data = NULL;
++
++				scoped_guard(spinlock_irqsave, &local->lock)
++					list_add_tail(&packet->link_for_local, &local->list);
++				use_local_work = true;
++			} else {
++				scoped_guard(spinlock_irqsave, &local->lock) {
++					if (!list_empty(&packet->link_for_local))
++						use_local_work = true;
++				}
+ 			}
+ 		}
+-	}
+ 
+-	enable_and_queue_work(card->async_wq, &ctx->work);
++		if (use_local_work) {
++			// Timestamping on behalf of the hardware.
++			packet->timestamp = cycle_time_to_ohci_tstamp(get_cycle_time(ohci));
++			packet->ack = RCODE_CANCELLED;
+ 
+-	if (use_local_work) {
+-		// Timestamping on behalf of the hardware.
+-		packet->timestamp = cycle_time_to_ohci_tstamp(get_cycle_time(ohci));
+-		packet->ack = RCODE_CANCELLED;
++			ret = 0;
++		}
+ 
+-		ret = 0;
++		enable_and_queue_work(card->async_wq, &ctx->work);
+ 	}
+ 
+ 	if (current_work() != &local->work)
+@@ -3782,12 +3791,14 @@ static int pci_probe(struct pci_dev *dev,
+ 	if (err < 0)
+ 		return err;
+ 	INIT_WORK(&ohci->at_request_ctx.work, ohci_at_context_work);
++	mutex_init(&ohci->at_request_ctx.mutex);
+ 
+ 	err = context_init(&ohci->at_response_ctx.context, ohci,
+ 			   OHCI1394_AsRspTrContextControlSet, handle_at_packet);
+ 	if (err < 0)
+ 		return err;
+ 	INIT_WORK(&ohci->at_response_ctx.work, ohci_at_context_work);
++	mutex_init(&ohci->at_response_ctx.mutex);
+ 
+ 	at_local_init(&ohci->at_request_local, at_request_local_work);
+ 	at_local_init(&ohci->at_response_local, at_response_local_work);
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
