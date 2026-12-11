@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991895;
-	b=egSmjCYyBzYSzL0y+Fm3ETxgo8jEoil5iZp3zD821EK6jgbiE0FJ/ThWYuTvHZB0Pijj
-	 zcmycONFKQ4FIWOmw2ywK5Ef62SBeCHyh5mWaTOwXUWUs6DVjt68/0IlOrsoop9X7p2BL
-	 76/2JvyeQ3wj9RpDrw+C1OMaujWUa5GKhXGkK2mfPWknlfUIsRfhwzB9FqL5gerHWW3Lx
-	 ipc4udhWqYJp7uPbdo1/RDj06dufeSUzExw+/R29B0UxY903VMxBd4afzspasndo8gi3R
-	 pL9+2U/Pc7P/kwgYZ89WBFH65RM4N8gRvYiByNtX+d3Mjm8v456ZXAic6J4lcI+zyxQ==
+	t=1796991938;
+	b=ZGvoQDWK5pgG6rcRG4vMjTzFAl1WWWVOM6PYsJcNFdeodufJVNlmnD3CAj/3aO6A0r9W
+	 Tb2g5TpMWqZSOydE9Y9EjQSxqh+dzOEN1wOCmFQ8B1cwsjhuyFFQuHcj3gMsVP6nIj5Mo
+	 rSla68zJR5yJbnrCi2SEe8I6RnA3rJw9Jm8Bns7a0LGmGXQ+kw0cbVTbziX4HvT+gO20I
+	 DmVkQGqW+KDfW+Un7Rbl55/3MD8OoHRPwUtSuhem3N8XXif171UWFsK+WQBlY3yXLgr/C
+	 zhQ1CyuOETihpNEXI3+IRbc/iJlisC/7R7Z0a8+IFp9huRGZhaj0AWzbo0nOt4YQ9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991895;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cVPYe2z/zUW/Tt7HA9fjoniFqQI/QM8VomHGThMr59U=;
-	b=UGlE+HFZywrjp3v83n9hyHyerg1kPtPO2lLBLBgZrn1c1uWUbvN3Y6opYC3Q2TU5wQKk
-	 RbhBYz2ELXurSpAD7OCJkyju6/lLLGrTLKwV7cnUCWMHPAvp6LxPTAOtt18jNtZ2Xskl6
-	 HzRjDO5yPdxxoA7SiymyLw+RxTnJMiZVDY+PA2wUsJoAODehxruUcEcFoeZAEvUVC2fbY
-	 6BPBku5ioc8fypKqYccgxg5RcVckN+PJNb+m8KT+oWeZrQB1T8ZW6AXmo6Hf57wXbQMwE
-	 xV0kqKKpC29FYKEY9ExWwQ0oBJnbKJ/nD6SbnZhmFJzhXDXcZ8+an/VgrXJk0tZm7Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991938;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=ImZcpng6QEzZXERXrggQOrpZjNUqUweBLuxIfkjWtcs=;
+	b=F+gQJUbGDVaNJTMfwF1OH402v5GXjkIEU9jRKhQoEs/Xgpdg+zTlTELQlNVgkhm0dvgI
+	 XOs0xz6m/2n67fuVoz6Kpcb+hRfvmjkTR/x+XrLgzO3Kmd3tKphdRtfqdPiNqZxkXqi4q
+	 pr4oQAAMdM1z8+ytpZFFE670q7GS0sjIOmv1xPsXt38R8PuPRr9P+GsnYg1YSXNl99xuu
+	 FqoKpysMnKTjgkOusczOEHtgmSDrs++yOo/DcyBi+PRoUQ46YmKdSdNcWnz7iT5RhrEP3
+	 RLO7nT7SKQ/F6MIek4mLcSJFsArZ0FcXF1kDSHDAs7yPp2hqq7CRMdcfonX10c/8dwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VPh0ra77;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hSEr3Eix;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B496606A31D;
-	Fri, 11 Dec 2026 12:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B496606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD9A606A31A;
+	Fri, 11 Dec 2026 12:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VPh0ra77
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=cVPYe2z/zUW/Tt7HA9fjoniFqQI/QM8VomHGThMr59U=; 
-	b=VPh0ra77GVJ+kojpqNVYJ638hDD7ok3JPMW+iwOinm6Sc9ZKRt1CUr83KOZHrtDrzeBviqUc2Na
-	ouucma2h33agGGj1dq5qG/6fGRiBtPxgFEpJg6+0VsJJYipdpKkw14sbR3UQMERXFXnKpIi7Iuk0o
-	IbpSNrSwk+vIq2hT8w7WGynzKa4klws9zdi613cb9WdPY92LBxV4jOwvKPnjBgRW+rVlnxkwG0L8h
-	uDrGuwDNN4Xa8cDo3xilV9XHJc3uafe8FpjnEv4LU6oHHj0Kz9KLIADhnHVcgMf9TYvE022/NMNz0
-	GyorYkOvqsB5kYuDq7SmCzRjsWKp1HsgmZ3Q==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzgC-000000082wk-0zCb;
-	Fri, 11 Dec 2026 20:24:53 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:24:52 +0800
-Date: Fri, 11 Dec 2026 20:24:52 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Bruno Meneguele <bmeneg@redhat.com>
-Cc: linux-crypto@vger.kernel.org, linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhilrajeev@nvidia.com,
-	thierry.reding@kernel.org, jonathanh@nvidia.com, thuth@redhat.com,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hSEr3Eix
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bc1fa5;
+	Fri, 11 Dec 2026 20:25:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Melissa Wen <mwen@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: tegra - Fix empty message check on cmac final()
-Message-ID: <axvrlG60sieWlpOA@gondor.apana.org.au>
-References: <20261204022632.462133-1-bmeneg@redhat.com>
+Subject: [PATCH v2] drm/v3d: initialize the core count before the IRQs are armed
+Date: Fri, 11 Dec 2026 20:25:26 +0800
+Message-ID: <20261211122527.1170941-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-263053@kernel.org>
+References: <sashiko-outbox-263053@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,45 +62,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204022632.462133-1-bmeneg@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26510d08a03a1kunm63f64abadbd70
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUNJVkgdSUtIHkxDTEtIGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=hSEr3EixQuIXNn0hZUSmL6/9OhL5PM2WL53vKWXaB4LKgFMvhUyWtLT8lXxTomvfoHMkC4X2RFhDkQsouFt5Qd9TzQlQZ1BV4F1szNUgEMJerdUQ7GiW2aEpAav6uu2vCj9ZBwVo+ul2HOSbtS85/Uhh3PlyjQRFSiSnDX+bPJM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ImZcpng6QEzZXERXrggQOrpZjNUqUweBLuxIfkjWtcs=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, Dec 03, 2026 at 11:26:32PM -0300, Bruno Meneguele wrote:
-> The fallback tfm is being called on tegra_cmac_do_final() with the assumption
-> that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
-> always keeps the last block of the message, full or partial, in the residue
-> buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
-> crypto_ahash_final(), meaning we have a request with nbytes == 0 but
-> residue.size > 0.
-> 
-> Checked on a NVIDIA Orin IGX system during its self-test:
-> 
->   alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
->        cfg="init+update+final aligned buffer"
->   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
-> 
-> And no self-tests failures after the patch applied. From /proc/crypto:
-> 
->   driver       : tegra-se-cmac
->   module       : tegra_se
->   ...
->   selftest     : passed
-> 
-> This commit changes the check to use the residue size instead of req->nbytes and
-> also free the residue buffer on the fallback path, which was being skipped,
-> leaking it on every CMAC of an empty message.
-> 
-> Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Thomas Huth <thuth@redhat.com>
-> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
-> ---
->  drivers/crypto/tegra/tegra-se-aes.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
+v3d_platform_drm_probe() registers the interrupt handlers before the
+device is powered, so a shared interrupt delivered while the GPU is
+still off runs the handler on unpowered hardware.  Moving the request
+after pm_runtime_resume_and_get() is not enough: the first
+v3d_irq_enable(), executed from v3d_power_resume(), runs with
+v3d->cores still zero because the field is only assigned from
+V3D_HUB_IDENT1 later in the probe.  Core interrupts are therefore
+neither cleared nor enabled, and a latched core interrupt can reach
+v3d_irq() and dereference queue->active_job once the handler is
+registered.  Under CONFIG_PM=n the error paths also leave the
+manually resumed GPU powered while the MMU page tables are freed.
 
-Patch applied.  Thanks.
+The crash seen when the interrupt arrives during the window:
+
+ BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
+ Read of size 8 at addr 0000000000000128 by task insmod/79
+ Call Trace:
+  <IRQ>
+  v3d_irq+0x22e/0x670 [v3d]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+
+Read the identification registers before arming the IRQs, run
+v3d_irq_enable() again with the real core count, and suspend the GPU
+on the error path when runtime PM is disabled.
+
+Fixes: ffd7371ed417 ("drm/v3d: Allocate all resources before enabling the clock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/gpu/drm/v3d/v3d_drv.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+V1 -> V2: Read V3D_HUB_IDENT1 and set v3d->cores before the IRQs are
+    armed, run v3d_irq_enable() again so the core interrupts are cleared
+    and enabled with the real core count, suspend the GPU on the error
+    path when CONFIG_PM is disabled, and point Fixes: at the commit
+    that moved v3d_irq_init() in front of the power-up.  Suggested by
+    the sashiko review of v1.
+
+Link: https://lore.kernel.org/r/20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn
+
+The v2 module was built out of tree against 7.4.0-rc6
+(292ac9b693fa) with the DRM scheduler module from that tree and a
+tree-out drm_exec module; the only modpost warnings are the four
+drm_exec symbols resolved by that module, and a W=1 build is otherwise
+clean.  The same forged v3d platform device was re-used: core0 INT_STS
+is pre-seeded with V3D_INT_FLDONE, v3d_irq_enable() clears the modeled
+status, and one interrupt is injected after v3d_irq_init() returns
+(window held for 1 s).  With this patch the injection reads
+intsts=00000000, the handler returns IRQ_NONE, the driver reports
+"Initialized v3d 1.0.0", and the guest powers off cleanly with no
+warning.  Reproducer available on request.
+
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
+index 8d914dbc3315..728414ad5f23 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.c
++++ b/drivers/gpu/drm/v3d/v3d_drv.c
+@@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(v3d->clk))
+ 		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
+ 
+-	ret = v3d_irq_init(v3d);
+-	if (ret)
+-		return ret;
+-
+ 	v3d_perfmon_init(v3d);
+ 
+ 	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
+@@ -436,6 +432,12 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	ident3 = V3D_READ(V3D_HUB_IDENT3);
+ 	v3d->rev = V3D_GET_FIELD(ident3, V3D_HUB_IDENT3_IPREV);
+ 
++	v3d_irq_enable(v3d);
++
++	ret = v3d_irq_init(v3d);
++	if (ret)
++		goto runtime_pm_put;
++
+ 	pm_runtime_set_autosuspend_delay(dev, 50);
+ 	pm_runtime_use_autosuspend(dev);
+ 
+@@ -456,6 +458,8 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
+ 	drm_dev_unregister(drm);
+ runtime_pm_put:
+ 	pm_runtime_put_sync_suspend(dev);
++	if (!IS_ENABLED(CONFIG_PM))
++		v3d_power_suspend(dev);
+ gem_destroy:
+ 	v3d_gem_destroy(drm);
+ dma_free:
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.43.0
+
