@@ -1,101 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797018150;
-	b=l2S/JxE2G8CMZEDjBaOg8sHqsGsqgAHWZKNAs70McOVcjSYXYmV6bnvsUEFv/a7CvSnt
-	 WcDJJJP/blzYWHYABjviFA+8moUqxte4MUITL5gbJJOxtylx39mTrmls3dDcubk902EPV
-	 p5rNDLO/KBkLloxX998UF9TVa7O5lzyQPIefoCJJuOQjOivx2fsZuGa1ievGn1ECnNa+P
-	 Gvm6qwNjcsxfq3A1p0MYH/VPAf9dNkYbKsOfZ2ILeKEFaogLpl4PHm0uGa7NZoBqAsMPT
-	 fvS0frPKX4tqXoJfEJ6tA5Uh5U/ehu2FDWxOGD7E+QO4JnciNdo/HI/ubOM8LbJ7i7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
-	b=XuDrYviRYfaByxI9e0UhoeMKpf4JFnQKaXZTFmQXLyYdRmy7ek6CXjjBVnSnnP7ekRc/
-	 6JivqZyql8FYl3X4MVchhX3slAfeuZIpRN9bHlEaBB2LiQmWdUaSWJJygjgjd7NINpOmt
-	 HkdcLIrKmLoQwYb4HeexX8Dc6TqsFz6bHQystrBmcbUzlI7u+AeiOQEx9BRm0zLgktQ5+
-	 mX+XgAFv4NL1pGX3B6JqOytC40ALDMqhscvSp5bM7JjU38AnimgK75udrilZ9ua3PXsuG
-	 jDDqA1fTTq2A1FE0UIUQ9b2h3LhPFbREfqMJHYRxuoHo0or0dxQC3x1eUCBLuWxxR8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P10TWkot;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797018313;
+	b=TEe6vKGBkl3eD+7K6gZTIe5xkz6+NWCukTIDoOfQmKldGa4wqQyETx92b7KVgPlFkaix
+	 7I3kH+RFTuHv5LuG1mPH7P8cd+F6mRQWslT91P3ct6sFPbWPesM/cUtn4AmDZM3qe2wFU
+	 3T+j4UhLHtRJka7ymjHB0jtZA1aqWskmMagZ/nNA77YBktAHs8vdVv/Km6bsx6DQ/fdiK
+	 Xtx9xfENofVyJ0NLyyv9jdwMB4PFNMVBFXNVQTG4u5HfUubAKkDXluP4tNu9KYZ0+Uv3g
+	 +oAK3XmWTa7smfeG0QQuick7HZXm6SymeqNuctliyQey3HEUTRgMbp/3+mSF2f4kxbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018313;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/e2C0Xqc3SMIN+MMA0PISqkplFmL8nshJ+Z3j70sYZc=;
+	b=J5YjVA2PgvFeKbCTPZ63NVYGZdC/8iKqN+eEi/AuIT1SMN9gMES45xz5Wgc+73ihO0Eo
+	 jXJXAMJ6+b8/VroJnqw1Ajb8ywxSxIlsurwmTz6btd1I+MGn2BAMJ0hW0vz4CCI42bGp4
+	 qXr7db48U128d/Xcwxb3P8hETZx3M59gRImwSXCO+F2beHvW7+R4m2olHH3zV6V+OQ6SL
+	 i2qC3Pb0hY1muOaor46zUEWAS0Jf3UMcPV/XYyK5g22n7Qxl5yhyJ54dT2lc5KPdCMJea
+	 BpTU7Wj7z/KygKxeKA64RrEEypbsHC9yr8wV9sjFdnLJzdCnXuTB1tL+dt6+8ZX39QA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="futaw/q5";
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1779606A696
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1779606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18976606A31A;
+	Fri, 11 Dec 2026 19:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18976606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P10TWkot
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so8794831fa.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:42:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797018147; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lmMRGoBcqQdOQL21/ZeREtA8FL8i6HPzrE3RQyX0xeA1V1/bQvHH+PNECwTVe/tt2x
-         tOTPTRn6Fu00BJkIv6HR5seTO0C181vMvYjMDv760wgEKooYhKRfqRQ9GdOcdO1FN6AG
-         EEluekohjp/4BaW71UC6r783oMHQxDgPOxD3Y1+49KeIP6PnBO6wxux5CiVcxMGqYmPm
-         PwSqOJZjJMna6OAboT7jKTOeOIyLXYD0AkDVJ9bvsFyOyLjDtcMto96fLzJMOvJg2A5w
-         CO4UN4yqMqsSVGE7p1GpvrM1z/uX0nD5NMgV06M4pJD7Nkv0/TT5FxXoPXW7jWJ06ChW
-         MeVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
-        fh=lKVeMkq76tki+BN5nxKAr4Yrd5EzmLHeOGgcIlm1+2s=;
-        b=EbnLXCiRCkVi219NGK5oGTkoSMrmCM0zdqMcY51ZauscaJZKHeJaGrOl+7mb1shhdF
-         yqzSQhuXxVtodR8EO3UWhKlAi8QZkq9PTqbn6sEXKSUf7PMuQtzAnUlmp9afJyeRzC+B
-         GPt6DbiT/cF0VigecGLR0cBudfPCdPTTsd42f/pf87sO8Zch6Dcazq28g194MHy94J39
-         BJ9Eif06p44iqdEwdG0s9yns+GTknUhkYOc87V4xV0cLMts/+DpYyFubtzFudHr2H8+D
-         3ywP5/lrGyOH3sSKl6m1IRLJeSTIq/7QMABWTSB/l8zNk2BL+wQO8luyGiOoShRP4I9+
-         nTNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797018147; x=1797622947; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
-        b=P10TWkotffMEmPNc8Sy3mgq84Y7g0aceT590k6YyzE7GPEz8RmdA8a0aNxpCqZX0Q4
-         +hivBEtac52RPOiRujrjbF6+rPadfkevgZX8Pm5i0U7a1cUYK1rtNMXTxnPEaoEH6B9x
-         3gJpNySevJFbzJIV38zcpWdOAScjj5ZGuzN/5c/NXPHUNjgAfm1YJbTdu5eK++WQsngb
-         93G1NZzQV/6ab3pzQMn1lVrDS7+nz6QAzWF0JDEWq62ptQ2YjpDzibsXmkhqmLhbxcDT
-         JPCZLuIm5/EJWtVk5ArKMurZv1oUJEhOAx/qllUAU9BT9knh0/ZoL/97Jbi9K0AKzy+q
-         KdVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018147; x=1797622947;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
-        b=pC2dsedj5DjZq6U7nzqzujexF2I98OuFX7VXD917XiFdHu+lOMYAmnhOTrb/9EV3d3
-         jibPivPczWM7L9du+y3b+md6+4T78yECYSL/X3O/ExVQdVBedoGN3MRAm15QKyFd4SdQ
-         wgnCCQRAyNyI84Hrl8QrU8p6O48CfYO1U+g9L88liaZ3WJYW8mgq4o6M+gRPAM7UE83z
-         H0kqCaBNlGpb6aR+uC5p3DEPaUxk/qXYxMhm6h4mTif9LCQf/Z5mit9PKZdI0oWZ80BN
-         wm7d9W6tRwxaDs35wSzzJrbt2BCUwQCS+mxRs2H7boJLfdnhBcxDguwugqqDP/MdLAdv
-         Rleg==
-X-Forwarded-Encrypted: i=1; AL+hErEhwZC5LS3vLeWd96hLvO8J1EEvQ6LlQ051Jje+J6CIsPZ8uax8HaJbS7Cr69gf8+lAliik+FE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm2ePvdDtNZym0JqEGN34KrzKP8xvXJ9ZNXDpFdEu4r7/xm0Ap
-	TJncRW02s2D1D+fomfZgrlSOrAVZluKKri0XMvJD2LmCcPWfmwC1CTAw4WieXyj38kXjHKWGPX3
-	dZX1efWgiOQPdwFrXjvlE0bKmnvIW7H3n3B0T7vPi
-X-Gm-Gg: AZFdTZc0q8zLbI27ij4YAq8CL8g9kZgsF0uWDEHtKCKF+R5LftjSlIglrkiSC4R5tLI
-	vR7PN2jZe9waKayeRrtyJVtP23AgUZONTcSduo9J4teQisEj2lbji+39ZydNFlyQ+rjM/uF+kOI
-	ifOFJUty7EnM8kx64JHo9WoQGVhVQDM+I1GO1N84tN3UcFSNC0mWWqSH8CpLyh+1bWyr5ZtyC89
-	rm2o8rFN5ZOVZPL6zXxHAHuJfqg/RG3iQ0S3gi4BL18F7kjNbWJWP4Lv5F2Q5T0Cki8PzKejg1X
-	Ow6d7Pbi/th4LuKJNp6jRHl61+5TtKorhWuVTOhGU0ZOiS8IRnmn+S1clw2qlpTQRDc6tytRis5
-	cEhsG8ePlA2Qyku4UJpSj96CJ9RHAbC3Fr835RpNI/LAiGWeOZPkbcNSflK5uOib5HJ8YISsaDs
-	n9fQ5W1AwZkqZe4TIxc/A31ImtytpK4fXuNdWJLubWGCGu
-X-Received: by 2002:a2e:a903:0:b0:3ae:25c8:dce3 with SMTP id
- 38308e7fff4ca-3b4115bed06mr587911fa.0.1797018146708; Fri, 11 Dec 2026
- 11:42:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=futaw/q5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797018313; x=1828554313;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=/e2C0Xqc3SMIN+MMA0PISqkplFmL8nshJ+Z3j70sYZc=;
+  b=futaw/q5/UXqAE/PVM9Y1LV44mWxqxy0TxrVHrouCBST+1CqWGTO5xYC
+   WeM393h6i2frVHpIAEXMXBL/Y9SssdpY4M6a0teMG7dPZ2dfYZfTN7Gl2
+   GqoCPy1fLiEKaiYnW7KB9S/75yufnjNaF2SAx1Sf0wMgb6rIvooIu6TLe
+   LYimXlCGVp8W6uK9fpVOeVhKNKjSSaetSC0z7S4pnR+qqFxnDUu5QlL5S
+   Fv8N8Kmo2XvMxx07sbtfSa52jtN9VDNNFPwm0S68ORUfmEUgqSBkKnhJ8
+   2vKxjeJePIcWKsO7zdT0NBTKKNPbOVUHhWU5VB3VLL17pSL+A4V+IVXky
+   g==;
+X-CSE-ConnectionGUID: lT99C6LHTJqN7mVhx/hETg==
+X-CSE-MsgGUID: 0IkB6jAoRJK6bBuYgK6YFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="456810"
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="456810"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 11:45:12 -0800
+X-CSE-ConnectionGUID: HiJEPB6kR8yslXQS29PNmg==
+X-CSE-MsgGUID: hNfpVI0RQdaeizb3QPKcjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
+   d="scan'208";a="15731914"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.120]) ([10.125.109.120])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 11:45:11 -0800
+Message-ID: <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
+Date: Fri, 11 Dec 2026 11:45:10 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,100 +73,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211002150.826553-1-nilayvaish@google.com> <axw2cp8WM4Pohou_@arm.com>
-In-Reply-To: <axw2cp8WM4Pohou_@arm.com>
-From: Nilay Vaish <nilayvaish@google.com>
-Date: Fri, 11 Dec 2026 11:41:50 -0800
-X-Gm-Features: Aa3M54rauu1VckkLERUdyzxT08waRmlc9hrxmf5N3zWbZZjvqMMor1UGOtoordE
-Message-ID: <CAJm2bjo+bvSHqb-+JJxMbPiGfD=vRNqng5ojfGjG-CyWMB9utA@mail.gmail.com>
-Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a
- hugetlb folio
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: will@kernel.org, mark.rutland@arm.com, david@kernel.org, 
-	yang@os.amperecomputing.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+To: =?UTF-8?Q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>,
+ Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
+ Arnd Bergmann <arnd@arndb.de>, Michael Kelley <mhkelley58@gmail.com>,
+ linux-kernel@vger.kernel.org
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+ <179701735704.6.3040549551865701971.1853860078@8alias.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ xsFNBE6HMP0BEADIMA3XYkQfF3dwHlj58Yjsc4E5y5G67cfbt8dvaUq2fx1lR0K9h1bOI6fC
+ oAiUXvGAOxPDsB/P6UEOISPpLl5IuYsSwAeZGkdQ5g6m1xq7AlDJQZddhr/1DC/nMVa/2BoY
+ 2UnKuZuSBu7lgOE193+7Uks3416N2hTkyKUSNkduyoZ9F5twiBhxPJwPtn/wnch6n5RsoXsb
+ ygOEDxLEsSk/7eyFycjE+btUtAWZtx+HseyaGfqkZK0Z9bT1lsaHecmB203xShwCPT49Blxz
+ VOab8668QpaEOdLGhtvrVYVK7x4skyT3nGWcgDCl5/Vp3TWA4K+IofwvXzX2ON/Mj7aQwf5W
+ iC+3nWC7q0uxKwwsddJ0Nu+dpA/UORQWa1NiAftEoSpk5+nUUi0WE+5DRm0H+TXKBWMGNCFn
+ c6+EKg5zQaa8KqymHcOrSXNPmzJuXvDQ8uj2J8XuzCZfK4uy1+YdIr0yyEMI7mdh4KX50LO1
+ pmowEqDh7dLShTOif/7UtQYrzYq9cPnjU2ZW4qd5Qz2joSGTG9eCXLz5PRe5SqHxv6ljk8mb
+ ApNuY7bOXO/A7T2j5RwXIlcmssqIjBcxsRRoIbpCwWWGjkYjzYCjgsNFL6rt4OL11OUF37wL
+ QcTl7fbCGv53KfKPdYD5hcbguLKi/aCccJK18ZwNjFhqr4MliQARAQABzUVEYXZpZCBDaHJp
+ c3RvcGhlciBIYW5zZW4gKEludGVsIFdvcmsgQWRkcmVzcykgPGRhdmUuaGFuc2VuQGludGVs
+ LmNvbT7CwXgEEwECACIFAlQ+9J0CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEGg1
+ lTBwyZKwLZUP/0dnbhDc229u2u6WtK1s1cSd9WsflGXGagkR6liJ4um3XCfYWDHvIdkHYC1t
+ MNcVHFBwmQkawxsYvgO8kXT3SaFZe4ISfB4K4CL2qp4JO+nJdlFUbZI7cz/Td9z8nHjMcWYF
+ IQuTsWOLs/LBMTs+ANumibtw6UkiGVD3dfHJAOPNApjVr+M0P/lVmTeP8w0uVcd2syiaU5jB
+ aht9CYATn+ytFGWZnBEEQFnqcibIaOrmoBLu2b3fKJEd8Jp7NHDSIdrvrMjYynmc6sZKUqH2
+ I1qOevaa8jUg7wlLJAWGfIqnu85kkqrVOkbNbk4TPub7VOqA6qG5GCNEIv6ZY7HLYd/vAkVY
+ E8Plzq/NwLAuOWxvGrOl7OPuwVeR4hBDfcrNb990MFPpjGgACzAZyjdmYoMu8j3/MAEW4P0z
+ F5+EYJAOZ+z212y1pchNNauehORXgjrNKsZwxwKpPY9qb84E3O9KYpwfATsqOoQ6tTgr+1BR
+ CCwP712H+E9U5HJ0iibN/CDZFVPL1bRerHziuwuQuvE0qWg0+0SChFe9oq0KAwEkVs6ZDMB2
+ P16MieEEQ6StQRlvy2YBv80L1TMl3T90Bo1UUn6ARXEpcbFE0/aORH/jEXcRteb+vuik5UGY
+ 5TsyLYdPur3TXm7XDBdmmyQVJjnJKYK9AQxj95KlXLVO38lczsFNBFRjzmoBEACyAxbvUEhd
+ GDGNg0JhDdezyTdN8C9BFsdxyTLnSH31NRiyp1QtuxvcqGZjb2trDVuCbIzRrgMZLVgo3upr
+ MIOx1CXEgmn23Zhh0EpdVHM8IKx9Z7V0r+rrpRWFE8/wQZngKYVi49PGoZj50ZEifEJ5qn/H
+ Nsp2+Y+bTUjDdgWMATg9DiFMyv8fvoqgNsNyrrZTnSgoLzdxr89FGHZCoSoAK8gfgFHuO54B
+ lI8QOfPDG9WDPJ66HCodjTlBEr/Cwq6GruxS5i2Y33YVqxvFvDa1tUtl+iJ2SWKS9kCai2DR
+ 3BwVONJEYSDQaven/EHMlY1q8Vln3lGPsS11vSUK3QcNJjmrgYxH5KsVsf6PNRj9mp8Z1kIG
+ qjRx08+nnyStWC0gZH6NrYyS9rpqH3j+hA2WcI7De51L4Rv9pFwzp161mvtc6eC/GxaiUGuH
+ BNAVP0PY0fqvIC68p3rLIAW3f97uv4ce2RSQ7LbsPsimOeCo/5vgS6YQsj83E+AipPr09Caj
+ 0hloj+hFoqiticNpmsxdWKoOsV0PftcQvBCCYuhKbZV9s5hjt9qn8CE86A5g5KqDf83Fxqm/
+ vXKgHNFHE5zgXGZnrmaf6resQzbvJHO0Fb0CcIohzrpPaL3YepcLDoCCgElGMGQjdCcSQ+Ci
+ FCRl0Bvyj1YZUql+ZkptgGjikQARAQABwsFfBBgBAgAJBQJUY85qAhsMAAoJEGg1lTBwyZKw
+ l4IQAIKHs/9po4spZDFyfDjunimEhVHqlUt7ggR1Hsl/tkvTSze8pI1P6dGp2XW6AnH1iayn
+ yRcoyT0ZJ+Zmm4xAH1zqKjWplzqdb/dO28qk0bPso8+1oPO8oDhLm1+tY+cOvufXkBTm+whm
+ +AyNTjaCRt6aSMnA/QHVGSJ8grrTJCoACVNhnXg/R0g90g8iV8Q+IBZyDkG0tBThaDdw1B2l
+ asInUTeb9EiVfL/Zjdg5VWiF9LL7iS+9hTeVdR09vThQ/DhVbCNxVk+DtyBHsjOKifrVsYep
+ WpRGBIAu3bK8eXtyvrw1igWTNs2wazJ71+0z2jMzbclKAyRHKU9JdN6Hkkgr2nPb561yjcB8
+ sIq1pFXKyO+nKy6SZYxOvHxCcjk2fkw6UmPU6/j/nQlj2lfOAgNVKuDLothIxzi8pndB8Jju
+ KktE5HJqUUMXePkAYIxEQ0mMc8Po7tuXdejgPMwgP7x65xtfEqI0RuzbUioFltsp1jUaRwQZ
+ MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
+ hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
+ vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
+In-Reply-To: <179701735704.6.3040549551865701971.1853860078@8alias.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 9:44=E2=80=AFAM Catalin Marinas <catalin.marinas@ar=
-m.com> wrote:
->
-> On Thu, Dec 10, 2026 at 04:21:50PM -0800, Nilay Vaish wrote:
-> > hugetlb keeps its MTE state in the folio flags only:
-> > folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-> > leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
-> > every page of a tagged hugetlb folio fall through to page_mte_tagged(),
-> > which tests the per-page flag. That is false for every tail page, so
-> > only the tags of the head page are saved and the tags of the rest of th=
-e
-> > folio are lost across hibernation. page_mte_tagged() also warns when it
-> > is called on a hugetlb page.
-> >
-> > Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
-> > use page_mte_tagged() only for other pages.
-> >
-> > Tested with QEMU (virt,mte=3Don) by hibernating to disk and resuming wi=
-th
-> > a tagged 2 MiB hugetlb page mapped: before the change the warning fires
-> > and 511 of the 512 pages come back without their tags; after it all 512
-> > keep their tags and there is no warning.
-> >
-> > Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Nilay Vaish <nilayvaish@google.com>
-> > ---
-> >
-> > Notes:
-> >     This patch was written with the help of an AI coding assistant (Gem=
-ini).
-> >
-> >  arch/arm64/kernel/hibernate.c | 10 +++++-----
-> >  1 file changed, 5 insertions(+), 5 deletions(-)
-> >
-> > diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernat=
-e.c
-> > index 8c39863d2d63..763ea1497ec1 100644
-> > --- a/arch/arm64/kernel/hibernate.c
-> > +++ b/arch/arm64/kernel/hibernate.c
-> > @@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
-> >                               continue;
-> >                       folio =3D page_folio(page);
-> >
-> > -                     if (folio_test_hugetlb(folio) &&
-> > -                         !folio_test_hugetlb_mte_tagged(folio))
-> > -                             continue;
-> > -
-> > -                     if (!page_mte_tagged(page))
-> > +                     if (folio_test_hugetlb(folio)) {
-> > +                             if (!folio_test_hugetlb_mte_tagged(folio)=
-)
-> > +                                     continue;
-> > +                     } else if (!page_mte_tagged(page)) {
-> >                               continue;
-> > +                     }
->
-> Thanks Nilay. The hibernation fix looks right. The bug goes a couple of
-> years back, so I think we can leave it for 7.5.
->
-> Reviewed-by: Catalin Marinas catalin.marinas@arm.com
+On 12/11/26 11:29, Radek Marciňa wrote:
+>> This looks like a purely theoretical problem that can only be
+>> triggered in _highly_ contrived environments. I don't want to ack it
+>> because then I'm on the hook if it regresses something _real_.
+> Incus VMs hit this and won't boot correctly with a standard 32-bit
+> Debian image and 4GB of RAM. That's how I found the problem in the
+> first place.
 
-Thanks for the review. 7.5 sounds fine to me.
+Why on earth would you be running a 32-bit kernel with 4GB on RAM on
+64-bit hardware? Is this even consistent with the current Debian advice
+for running their remaining 32-bit builds?
 
->
-> While at it, could you also have a look at mte_dump_tag_range()? It
-> seems to have the same problem. It saves the tags for the head page but
-> skips the tail pages.
->
-> There's a similar check on the !write side of
-> kvm_vm_ioctl_mte_copy_tags(). It gets the tags right for a tagged
-> hugetlb folio but for an untagged one it falls through to
-> page_mte_tagged() which warns. That's just a warning in this case, no
-> tag loss.
 
-I will send two patches to fix the two functions you mentioned.  I
-also went through the other callers of page_mte_tagged()
-(memcmp_pages(), __access_remote_tags(), copy_highpage() and
-arch_prepare_to_swap()) and did not find another place where a hugetlb
-page reaches it.
-
-Thanks!
