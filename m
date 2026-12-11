@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981566;
-	b=igSArUTx+7oxyQtyMiNYWKwoikYxzLyyJA5ERVAnC2cyQvibif/kdzGtDiDiXOYPDfRj
-	 U1+TQjgBAxSmVSVOsnWjxqnoSMKJseTCBR0lZcPW5EV1zbBSjIkHDi+wwwQw6zQgLrqvW
-	 w0i7b1ggslImHLbBByJwBFy6E95hKlGwlIPxUohI0UNztOduDUj3rumTzqh+oe1Oo14hS
-	 sPHmHpiRfBrvNwJFop1Qx4X8TiJ/9HExjBOAjxX0F7DiWSlcPow/p1Zcam4FmPOiCKz05
-	 N7aSRuVMFZplmkBEsLQxIAZoxcR6JJTHFFNUgyf88QjDVIzxaJe3/fA7wzfVY/BTDmA==
+	t=1796981614;
+	b=GBmUWaeJ+c0z3mKtfufQrNfYWd1mpIvv0fnm1JHDEK4DxspCzEMaCtq7N8gZoJVo7sXS
+	 K6xuZ30HaPUjUi7TGiIsNaHYFB2OlVzblGqfbaNWV/1M3E78EKSC+jLfit43spB1Ifm5r
+	 uqlYdOYAMBtXzuemJtKuG/dfIoVRexhl7cMyoaCYf7HtDPVmWNrrsxnP/IIOYUMYxj+IK
+	 8XpSVFszHd9mdgoc2qY6eMUG5QV8czDXuk+3RUErIytJmx0p/a6aKRJC9+pTJRJRF+mle
+	 m/i31ogSriifFOdHLaBdAMnWLZgRjNC13cmEfWpm595fx+lbLlDjO3pGhhuxKH2ISsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981614;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
-	b=BhF0M2DR4DidFob3iT07+Pq7z+2nbuMiOnzWrxfUS+SQZ0cgpOBPtoPFNhpnKNNarMQV
-	 8riw0j0CYX8rbrm4r86maEbeG1L3uC7Xo62oHW1bykx1JtnO5LP5pRheF27vUpU662ZLX
-	 rJ0bYMfbcrEOqGwe47N6XzyXllwQDZ1DX5gQoKY333tyKEYHMQopxcusJXr37YvfVfCPd
-	 pgTNzWTSbbytbcgDUIIFJgU+x5aIu4FiQGZScTs3z03bcWBRJfBbr6ThvfqHx7LU0fuVN
-	 LVjuiJP+nxNPQhVVAOo7Wkx/piy+qDyD1SYgfMDp1oiY1IRd3MsV63zjqJGT0yLBrEQ==
+	bh=gs0jAU+vnvPupG33OJiKLsbCw8pM3i5a9SLw5/UTBKQ=;
+	b=WHc6jOZFrFcX+kn85ujUlryZDmKEYXmkjD2bDe77uzDdcsIVNJE/vChUfp2olLoZMmZ+
+	 5MV9EsPJN/lTondBsxugIbnnPKFQrthOxnFozwTYA7hsAm7t8l1GNnD2lSm/th1Tq9oTU
+	 sDNULDHhZYnOWvYqWpMRwDDQkK5SRDlhPNgD0d/eF5e/IayIrD5JKrGdojFk5JohdCewn
+	 wTb8jCQGPqpZv48DxOfTv9Im4VAYuEO9QuGWEYwahNqGn+xr4HZ0hwtbVNESJXLQ7qTxH
+	 jOUKIKiE14wVYGKAJOYNPKUs52o2vXWv7oid6gIZm39js8+i34dkN3jAWuH1UaiERzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TR8yrKW5;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605EF606A329;
-	Fri, 11 Dec 2026 09:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605EF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4BB606A338;
+	Fri, 11 Dec 2026 09:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4BB606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TR8yrKW5
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e9b76;
-	Fri, 11 Dec 2026 17:32:42 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096f1f4f;
+	Fri, 11 Dec 2026 17:33:28 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-acpi@vger.kernel.org
-Cc: Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Len Brown <lenb@kernel.org>,
+To: Antoine Tenart <atenart@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ACPI: APEI: EINJ: create error injection files after resource setup
-Date: Fri, 11 Dec 2026 17:32:40 +0800
-Message-ID: <20261211093240.596219-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] crypto: inside-secure - init ring work and locks before the IRQ
+Date: Fri, 11 Dec 2026 17:33:26 +0800
+Message-ID: <20261211093327.599174-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,90 +57,107 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa264729b2503a1kunmd9b09fe5d0f59
+X-HM-Tid: 0aa26473509103a1kunmfdef6090d13cf
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkoaVhhKGExCTxlPHUwfGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQkwdVh9JTkNOS0kaTB9KTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=A1v4qdZv3eE6vjv3/ggj9Z7iX7VFi/ombiLSs04zhddCVjtGGTAgS9kPgoyQy9+v5yTo8Mlq/DFHJCWZPPo3Hz878N3/9HiXCWeMpOkhQrrW8KFkM89VP644t4oikzj600VuR1R8O4DT0A+863sugVpwg+0y48Fh5HruKJ2WNMQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
+	b=TR8yrKW5DD2PKfKnNBzSGjCNx/uQSZFkV20s8c9qwPLYJOSkkh0ZeLyFM+Y6bZdsqiwdfShJSXHOqGdgPrFou9lPQR6V68DTlavBSGf61xAAtAGdszHfBwJQ8x7hOi2w9dOxp914wwTJgYqm0Btbl3/PTYIHtFmmp2swnPVC5pc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gs0jAU+vnvPupG33OJiKLsbCw8pM3i5a9SLw5/UTBKQ=;
 	h=date:mime-version:subject:message-id:from;
 
-einj_probe() publishes the error_type and error_inject debugfs files
-before einj_resources is initialized and before the EINJ parameter
-block is mapped. The files are usable immediately, so a task that
-writes error_inject while probe() is still running reaches
-__einj_error_trigger(), which calls apei_resources_sub() with the
-zeroed einj_resources lists. apei_res_sub() treats the NULL list head
-as a list entry and dereferences it, oopsing the writing task.
+safexcel_probe_generic() registers each ring's threaded interrupt with
+devm_request_threaded_irq() before it initializes priv->ring[i].workqueue,
+INIT_WORK(&priv->ring[i].work_data.work, ...), crypto_init_queue() and the
+ring spinlocks.  The device clocks are already enabled and the ring
+interrupts are only masked later in safexcel_hw_init(), so an interrupt
+that arrives once the handler is registered runs
+safexcel_irq_ring_thread() against the zeroed ring:
+safexcel_handle_result_descriptor() takes the uninitialized
+priv->ring[ring].lock and queue_work() is called with a NULL workqueue.
 
-Create the two callback files together with the remaining debugfs
-entries, after apei_resources_init() and einj_get_parameter_address().
-available_error_type only exposes a read-only bitmap that is already
-valid at that point, so it stays where it is.
+Move the per-ring initialization ahead of the interrupt registration so
+that everything the handler uses is ready before the handler can run.
 
-The crash seen when error injection is triggered during the window:
+The crash seen when an interrupt arrives during the window:
 
- BUG: KASAN: null-ptr-deref in apei_res_sub+0xb1/0x2b0 [apei_einj]
- Read of size 8 at addr 0000000000000018 by task sh/80
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task irq/26-crypto-s/82
  Call Trace:
   <TASK>
-  apei_res_sub+0xb1/0x2b0 [apei_einj]
-  __einj_error_trigger+0x2dc/0x5d0 [apei_einj]
-  __einj_error_inject+0x5c8/0x6a0 [apei_einj]
-  einj_error_inject+0xb9/0x1b0 [apei_einj]
-  debugfs_attr_write+0x55/0x80
-  vfs_write+0x1b1/0x7d0
-  ksys_write+0xc9/0x160
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  safexcel_irq_ring_thread+0x37b/0x450 [crypto_safexcel]
+  irq_thread_fn+0x45/0xb0
+  irq_thread+0x275/0x470
+  kthread+0x1dc/0x220
   </TASK>
 
-Fixes: e40213450b53 ("ACPI, APEI, EINJ support")
+Fixes: 1b44c5a60c13 ("crypto: inside-secure - add SafeXcel EIP197 crypto engine driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ drivers/crypto/inside-secure/safexcel.c | 29 +++++++++++++------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-The window was reproduced on v7.3 with KASAN and lockdep: an emulated
-EINJ table was loaded through QEMU, a kretprobe delay was placed after
-debugfs_create_file_unsafe(), and a writer on the other CPU stored "1"
-into error_inject while probe() was still running. The unmodified
-driver produced "BUG: KASAN: null-ptr-deref in apei_res_sub" (Read of
-size 8 at addr 0x18) in 3 of 3 runs. With this patch on the same setup
-the write returns 0 and no splat is logged. The same ordering is on
-v7.4-rc6 (292ac9b693fa) and master (b3b75d4f18c4); this patch applies
-to both. Builds with W=1 and default options add no warnings;
-checkpatch.pl --strict is clean. The reproducer can be provided
-privately.
+Tested on v7.3 (x86_64, KASAN + LOCKDEP) with an EIP97 platform-device stub:
+injecting one ring interrupt right after devm_request_threaded_irq() returns
+gives "INFO: trying to register non-static key" in
+safexcel_handle_result_descriptor() followed by a KASAN null-ptr-deref in
+__queue_work() from safexcel_irq_ring_thread() on the unpatched driver (3/3
+runs); with this patch applied the same trigger produces no warning and no
+crash (1/1).  Build tested with the same config before and after, both with
+default flags and W=1: no new warnings; checkpatch.pl --strict is clean.
 
- drivers/acpi/apei/einj-core.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
-index 1f3fa2278584..19d989108001 100644
---- a/drivers/acpi/apei/einj-core.c
-+++ b/drivers/acpi/apei/einj-core.c
-@@ -1074,10 +1074,6 @@ static int __init einj_probe(struct faux_device *fdev)
+diff --git a/drivers/crypto/inside-secure/safexcel.c b/drivers/crypto/inside-secure/safexcel.c
+index c8b559bf084f..88f8448da29f 100644
+--- a/drivers/crypto/inside-secure/safexcel.c
++++ b/drivers/crypto/inside-secure/safexcel.c
+@@ -1643,20 +1643,6 @@ static int safexcel_probe_generic(void *pdev,
+ 		ring_irq->priv = priv;
+ 		ring_irq->ring = i;
  
- 	debugfs_create_file("available_error_type", S_IRUSR, einj_debug_dir,
- 			    NULL, &available_error_type_fops);
--	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
--				   NULL, &error_type_fops);
--	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
--				   NULL, &error_inject_fops);
+-		irq = safexcel_request_ring_irq(pdev,
+-						EIP197_IRQ_NUMBER(i, is_pci_dev),
+-						is_pci_dev,
+-						i,
+-						safexcel_irq_ring,
+-						safexcel_irq_ring_thread,
+-						ring_irq);
+-		if (irq < 0) {
+-			dev_err(dev, "Failed to get IRQ ID for ring %d\n", i);
+-			ret = irq;
+-			goto err_cleanup_rings;
+-		}
+-
+-		priv->ring[i].irq = irq;
+ 		priv->ring[i].work_data.priv = priv;
+ 		priv->ring[i].work_data.ring = i;
+ 		INIT_WORK(&priv->ring[i].work_data.work,
+@@ -1678,6 +1664,21 @@ static int safexcel_probe_generic(void *pdev,
  
- 	apei_resources_init(&einj_resources);
- 	einj_exec_ctx_init(&ctx);
-@@ -1100,6 +1096,12 @@ static int __init einj_probe(struct faux_device *fdev)
+ 		spin_lock_init(&priv->ring[i].lock);
+ 		spin_lock_init(&priv->ring[i].queue_lock);
++
++		irq = safexcel_request_ring_irq(pdev,
++						EIP197_IRQ_NUMBER(i, is_pci_dev),
++						is_pci_dev,
++						i,
++						safexcel_irq_ring,
++						safexcel_irq_ring_thread,
++						ring_irq);
++		if (irq < 0) {
++			dev_err(dev, "Failed to get IRQ ID for ring %d\n", i);
++			ret = irq;
++			goto err_cleanup_rings;
++		}
++
++		priv->ring[i].irq = irq;
  	}
  
- 	einj_param = einj_get_parameter_address();
-+
-+	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
-+				   NULL, &error_type_fops);
-+	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
-+				   NULL, &error_inject_fops);
-+
- 	if ((param_extension || acpi5) && einj_param) {
- 		debugfs_create_x32("flags", S_IRUSR | S_IWUSR, einj_debug_dir,
- 				   &error_flags);
+ 	atomic_set(&priv->ring_used, 0);
+-- 
+2.43.0
+
