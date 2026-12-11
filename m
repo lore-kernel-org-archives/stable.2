@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999490;
-	b=FiKDWhabux34rGev2tbo/SKR7+DMMEwDutHmX/gUdJzFoc0zpB4fyrB9jyKiGL/bBEJt
-	 xkvAiuWTxVxUp+nFPvPM2dQRKdfubr1spHeWL310IH668htxsZZy8E3gYQ8hBP1yjp3uK
-	 r1FMGbB73NVPH2hWaK9rM8IDpiIQ1rRWGzeTBlwrTF4foWsxfnMnno8lRB20u7+uRlaK3
-	 oMYbSPv728j6BIPvCrq7zWHutBuxA/5VoKuJJRUYQmU7ZC9rxyxOdTZjNjksd23p4qDOZ
-	 iR/Mw1yy8HjOhorpivFNJZzZznKhsP4ieFVWtFn9UOTd5HD6Vjs6qBdyR+qouIum3rg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999490;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type:X-CMS-MailID:X-Msg-Generator:X-RootMTR:
-	 X-EPHeader:X-CMS-RootMailID:References;
-	bh=0R9Nlg/5JaDaQ9IDnCgC16Y86xJtrI1UpOtLUNTfYao=;
-	b=K9m8A9PGS9Ry8FzX4CTWz5KFDMZVeiUIlzirq3UkzNP12Rwf3jZmrISItlhDnUsmUr1g
-	 7TypH4zeXEseLK+pHzWTQygtW0ogDycfku6qJsRIye8LR/UKuPAvDwLWlI8ZOVF1FDL95
-	 aK9I0RFULBMzy/prV+487BQ4Wa/LyBB9RORr3Ol6JpHy5gRrYWZRa4dFGseBaCs7Nsp60
-	 4oS5RxpGfVoSI7WueujldVJpmGjrQvlxC2yV1sriIG8X3rw+mWLyG5GqM+9YVrNTrj/QB
-	 0Bl8svFV33AVwjL0/OkopTodGe7FNEkX28blr5Tsi5/0hx7LMMT9YVj5tRcujzSWNlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W6PpHHGs;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796999499;
+	b=PYJSuxvp+yZfSn1d2i20MZRrA1Qc8kLrqeesgTXVEepyG4o3bhIMOObgkYidk/ZWI2CX
+	 lhd3uiiRIeWVz27UljqqIEE9WbhcPt0SFYIzu7WmUqRbswTcAWNNSCgLqjsaoCbmuPk+n
+	 r5yuXFiCMFeO2ZjBfNW6evQitFHVhswqxVgEMVJJmTyAFIuwHpdReoVCjgy7BDCSR986s
+	 La5XlnmUU/IfvxAqpP81Yn27wLoq6LONsQg5YZWMpSgPjxHieRPcOnE7Ahh7gl11mFNWh
+	 MVzjqJ2rALKwNcOh6baB7OxztIcqf0J8Ae/Z4cCcqnC1+wZIHQIFdczQ009vjjG2saA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BD9C+d1toiHwVHFWNk3EQpQ1zwZ06ZgA2g4gMbflP7c=;
+	b=OXg4PkR5yllxBqLeM948zOgftVCxNkmWv/Vbgqgq3T3Fm+EOi7opn8lyDDU1Ine1RCcn
+	 gC+3u9LFVZzuSZrwqgUbU0Yr3/PMZF7tkm63CFhA/+i4s/vjD0LJcSFfTN7rH1LTFMEgg
+	 F1xNMxmrf1VoThhF4i+8BF13e6xvKm/Pz13qxljPcYg/Rfw/ageTflpF9BQp70HWh54YX
+	 50dOTUeStjTRt9IZnMc2rzbXl2mYkDFECxaUpaOyarzJ4w3VAhIanQ4NLnQT/gGkg0BPv
+	 S5i4z8WzUo0stxKoaekEfKKmRRd+GQk9vElsT/+ZjPPppPYPMt6UOrmGVLNHOAMkKVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y2Dyrkib;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F8B606A331;
-	Fri, 11 Dec 2026 14:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F8B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BC5606A32D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BC5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W6PpHHGs
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261211143127euoutp0265e36b554d6b14e68c6fef428688723b~wOYNJrVwr0641306413euoutp021;
-	Fri, 11 Dec 2026 14:31:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261211143127euoutp0265e36b554d6b14e68c6fef428688723b~wOYNJrVwr0641306413euoutp021
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796999487;
-	bh=0R9Nlg/5JaDaQ9IDnCgC16Y86xJtrI1UpOtLUNTfYao=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
-	b=W6PpHHGsKE0nyFzqwATuPl/YS15mD76nyPemqhxn/pGVeY2j8T2hCFrbHCKazCD1d
-	 fAx9KSUeddR4Jdc5XeMn3+HOVytlZLVK9vQCzpDXDGY3IbkgMyvLe1IG9xUKYTTGCx
-	 sOKMjwHaVYiShrzOBdSO9MJv92ramtUyDeKXxQkw=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd~wOYMXnQK62529925299eucas1p1V;
-	Fri, 11 Dec 2026 14:31:26 +0000 (GMT)
-Received: from localhost (unknown [106.120.51.111]) by eusmtip2.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261211143126eusmtip265870693c00ebef4813d7b685c3c4576~wOYMURS5B0705907059eusmtip22;
-	Fri, 11 Dec 2026 14:31:26 +0000 (GMT)
-From: Lukasz Stelmach <l.stelmach@samsung.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-media@vger.kernel.org,  linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,  stable@vger.kernel.org
-Subject: Re: [PATCH] media: samsung: s5p-g2d: set drvdata before
- video_register_device()
-In-Reply-To: <8C96B5ED-AAF9-4711-972B-D041CA6CC522@stu.pku.edu.cn> (Yuanfu
-	Xie's message of "Tue, 8 Dec 2026 20:31:25 +0800")
-Date: Fri, 11 Dec 2026 15:31:21 +0100
-Message-ID: <oypijdo6arkhxi.fsf%l.stelmach@samsung.com>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y2Dyrkib
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db35e7953so901098d50.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:31:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796999498; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hiY2748Tps3cgpPS4S+uBolVCEG4u/GiMlS3PuL3+pD13sh30tuQqhUxg97mQ6WvyJ
+         2L/8grIaa34iuswor477U1NDxy6C2HsIZn0L2YWup1LsIIw2I2xiJqcoWrhBwCHfxQvX
+         EUXN9mVPVZYX6Cl3EBSpMXbb+gZWud1EYELj4HDkGvi0FHjaeYrBzlfsY/sfwTO0Eqhd
+         gev/n7v36hH8dkszSIMiQ10e50jTESywrtQJa8HbC/mEfSfoyFfdehs8r74wn0m3aHoG
+         Z5jLIbG5u3xXn7AmRzAImy9e80fPL1eaym8Xi663SxdMDn3bt8qv92CvLZBwKg29fQoG
+         jZ0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BD9C+d1toiHwVHFWNk3EQpQ1zwZ06ZgA2g4gMbflP7c=;
+        fh=g2mUBunRZxMnlKXKlFbMVweT9wOmg8qGiCM8bDOUFWw=;
+        b=Qx3Lj2CZhdt7iQdi4YlsFM1kSOT97bSqzkEi/EALLF6JtoR0IIE0PK9rkB3A0vCBrv
+         S6XYiok1TnBc1r4ztr/SMODCT9sIH37vS8oObEMW/SZ6LWskD3oD3esr71KJLBNpOZ3m
+         /r1ystljBQgYA9GPfKRpbhEjmnyvWxWtm1qLSFlJhrLLyMOhqGIjrmL3Wf2FjL8wDao2
+         uD/8AyUj0Rdf3aECbKWgMjhorSoiVVwUxAWvuAPj2xGTDLqRpi8HJwReBCLyygb44oyT
+         7O06heTCMOZM33IBLBm8izZaKHJLVFxl95X5rbE8ZcI8hH//Jra1sdu0MqSaP2WAfPyy
+         N8TQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796999498; x=1797604298; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BD9C+d1toiHwVHFWNk3EQpQ1zwZ06ZgA2g4gMbflP7c=;
+        b=Y2DyrkiboXPgCX+f7jMFP26blo6M5kqUTepaG10KZQ8hjqiw6aofGYlAjZ3TYR2Oln
+         ZuFU85lL4YVpeZZ7oYJJj5Ir/U/86LUE33CcVZeo6NWxz7iYcLgaX+Iodve6NA6Hf8sH
+         1qmT+qrzcnd6pdYgvYrMeXpBZ09iHxtrOu7CuVtijpSAt9iKwV281pi0+rXreU/pjC+3
+         A+3W+SWcoNST/bMBEg1hzY7qGCGNpdmVVVLD1yIqWmNmCvpEtJpFQn8qc7XuAYgwojpG
+         iFdqUu7Htd11vxNs3QSnGMQD/TwjrWqNCJHrIfgI4JRNIx7Weysuu872yn+9MmHXRHQ2
+         dEng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999498; x=1797604298;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BD9C+d1toiHwVHFWNk3EQpQ1zwZ06ZgA2g4gMbflP7c=;
+        b=X2RtqQzYH618mdGY57YVLmT+A7UCpnlxrsaMQKPc+LqkKMwkDmay+dv+rslvfgc+o1
+         wZe0zcXK23NeHOP/OIqdbuU491PaN7SW85ZS1VqvbwgdRN8eDyPTkKM6is0cAbTxuxpq
+         klOc2WIOHlFx7/4afAUaKSu68VsE2E4QBK1ZjTmhMKjiUfVNQaaP3VD5B+O9WJL286p1
+         TG3ch2nzJj26e7DgimmRGWyxbhLMC6Jk9TnfcnI8Vcbh++29XMmcBeFT49w3FLxlo0qi
+         pbP9LGX/a5mUZyPHtSjxm+ZsHLMAPO9lvMDoU77ejX5WeKyxXhUBXRTY2/Ko8K9xg5HY
+         /Mjw==
+X-Forwarded-Encrypted: i=1; AL+hErGZH5o8a356Gw49lhpc412SoL3HjRVcNsXuXBDx3eM/7NJuLNJnVkt8w8b6a3zF/6oRO3d6Mug=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgA3RVnjD2MEOTu8DhaVwTMVYtOHYkOwHb9/oCmuUoLCBljNeH
+	Y6/JUtJDHuTBFVWFyI54dDOKIxStgMphljjRgLvVcbKRTDMEMaTN57Qk3j51xGri8hwkTHs0XeV
+	FHshXLkGfiyln+aYOBB+WljLuiZRB2Fs=
+X-Gm-Gg: AZFdTZdi4IBsboRnv7Y4JKYYCT3FMI7ptr6XslkAxx2CZYlrDaO4GpNFkTm2+JpmJgL
+	ilSOi7rnB510Oi+UGciritGmKSmQvu83X0KCpJXuS6s6AAwCe5Te4psiw4Kt43ir/qKGWXoEG7M
+	6mXMpNxbMhcuaYgLCWnEQLdrn7GVa+86uSUuRvs5qNtmnihNMw84AUf7xgbMefbg2hc+SFFJB3V
+	iSjMBD/UI7bAZkUYIGjnlhusi9Fdj4HhV5d+Mk/8dxdh+MRz0w+M/h9Uac9Oct4PqKLAe6z6WeE
+	U9d9K33dyfmZIHBQefl+8Z4O5kZAVkRTbRq4GSmlBlUeIBeLfpWbgXlUrRLwEa90JfkkM/32SqT
+	wMmRnsyMohk0/BQaXoOHV4rkpN+JhNulFF8oVchi5kb6CN8DTL1ZmZ0BTy3ZNBFvkXnjJkmO+Rb
+	o0JIqU7gS2zGx9pp3ooCRt9Co/Iml+lwP+jEMth1FoTi2sV2gZTqpZ9w/+hPkJ32E2bBkGHHaOH
+	9Oct2p6CFcx+whYQIsGZKR/U8F63JFdDyFp/46yTDZ/fSrl6LEc+8zZb5EJOQ==
+X-Received: by 2002:a05:690e:14c4:b0:679:c29f:5989 with SMTP id
+ 956f58d0204a3-6805009f744mr1616586d50.35.1796999498019; Fri, 11 Dec 2026
+ 06:31:38 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,144 +106,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
-	protocol="application/pgp-signature"
-X-CMS-MailID: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-X-Msg-Generator: CA
-X-RootMTR: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-X-EPHeader: CA
-X-CMS-RootMailID: 20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd
-References: <8C96B5ED-AAF9-4711-972B-D041CA6CC522@stu.pku.edu.cn>
-	<CGME20261211143126eucas1p1033ef1986b8287edb12eb7974ec852fd@eucas1p1.samsung.com>
-
---=-=-=
-Content-Type: text/plain; charset="utf-8"
+References: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
+In-Reply-To: <20261211-upboard-pinctrl-add-intc1057-intc105e-support-v6-0-fbc3c9808073@gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Fri, 11 Dec 2026 16:31:01 +0200
+X-Gm-Features: Aa3M54q1vRrE0JjLE0RNv09a6fQMcVmzUlaRjSViJ2UvUqdrS0H75py_025_wxU
+Message-ID: <CAHp75Ve6qnEaXewR4ax8s=6dwZXYoo4zASmwXbcAEhsfCwxL4A@mail.gmail.com>
+Subject: Re: [PATCH v6 0/3] upboard pinctrl support for device id INTC1055 &
+ INTC1057 & INTC105E
+To: Gary Wang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+	Thomas Richard <thomas.richard@bootlin.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
+	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-It was 2026-12-08 wto 20:31, when Yuanfu Xie wrote:
-> g2d_probe() registers the video device before it stores the driver data:
-> video_register_device() is at
-> drivers/media/platform/samsung/s5p-g2d/g2d.c:709, video_set_drvdata() at
-> :714 and dev->vfd =3D vfd at :715 (master 292ac9b693fa).
+On Fri, Dec 11, 2026 at 2:55=E2=80=AFPM Gary Wang <is0124@gmail.com> wrote:
 >
-> Once video_register_device() has returned, /dev/video0 can be opened and
-> g2d_open() runs with video_drvdata(file) still NULL.  It stores that
-> NULL in ctx->dev (:243) and the first dereference is
-> mutex_lock_interruptible(&dev->mutex) (:248), which takes the lock
-> address from the NULL pointer.
+> Add support for "UP Xtreme ARL","UP Xtreme i14","UP Squared Pro 7000",
+> "UP Squared i12","UP 7000" and missing groups and functions data for
+> INTC1055 & INTC1057 & INTC105E.
 >
-> Trace from a v7.3 KASAN test kernel with an unmodified s5p_g2d module.
-> The open() came from a second CPU while the probe thread was held for 3
-> s right after __video_register_device() by a kretprobe test module:
+> Fix pinmux-select set CPLD GPIO OUT not function mode for I2C pins
+> on the AANT0F04.
 >
->  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->  Read of size 8 at addr 0000000000000120 by task cat/85
->  CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 P=
-REEMPT(lazy)
->  Call Trace:
->   <TASK>
->   __mutex_lock+0x109/0x1500
->   g2d_open+0x154/0x360 [s5p_g2d]
->   v4l2_open+0x11a/0x250
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_file_open+0x17c/0x2a0
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000120
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> There are no compile-time dependencies for each file, all pin groups
+> functions data will forward to set default when pinctrl upboard probe.
+> It shows an error when run-time dependencies are not mapping to right
+> groups and functions.
 >
-> The lock is dev->mutex, the mutex mutex_init() sets up in g2d_probe()
-> (drivers/media/platform/samsung/s5p-g2d/g2d.c:630) that vfd->lock points
-> at as well (:688).  dev is NULL, so the lock address is 0xc8,
-> offsetof(struct g2d_dev, mutex)
-> (drivers/media/platform/samsung/s5p-g2d/g2d.h:17-30): what gets locked
-> is the zero page, memory that was never initialized as a mutex.  On the
-> test kernel CONFIG_DEBUG_MUTEXES makes __mutex_lock() first read
-> lock->magic (kernel/locking/mutex.c:625), 0x58 bytes into struct mutex
-> on that kernel: 0xc8 + 0x58 =3D 0x120, the faulting address.  Without
-> CONFIG_DEBUG_MUTEXES the check is not compiled in
-> (kernel/locking/mutex.c:43) and the same call faults on lock->owner at
-> 0xc8; either way the opening task is killed by the NULL pointer
-> dereference.
->
-> Store the driver data before the video device is registered, so that an
-> open() always finds the set up g2d_dev.  video_set_drvdata() and
-> dev->vfd =3D vfd only depend on vfd
-> (drivers/media/platform/samsung/s5p-g2d/g2d.c:680) and dev (:625), both
-> allocated earlier in the probe.  No error-path changes are needed: a
-> video_register_device() failure still releases the m2m device and the
-> video device (:721-724), and the probe then returns the error with dev
-> freed by devm.
->
-> Fixes: 918847341af0 ("[media] v4l: add G2D driver for s5p device family")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/media/platform/samsung/s5p-g2d/g2d.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> CONFIG_VIDEO_SAMSUNG_S5P_G2D=3Dm enabled and the s5p_g2d module built from
-> unmodified v7.3 source: an open() of /dev/video0 from a second CPU while
-> the probe thread was held for 3 s right after __video_register_device()
-> by a kretprobe test module produced the report above in 3/3 runs.  With
-> this patch applied the same test gave no KASAN report or Oops in 1/1 run
-> and the device registered normally once the probe continued.  checkpatch
-> --strict is clean; the probe order is the same on master 292ac9b693fa,
-> where the patch applies.
->
-> A reproducer is available privately on request.
->
+> The pinctrl-upboard is provide additional driving power and pin mux
+> function through native SOC pins->FPGA/CPLD->hat pins for flexible board
+> level applications. it's probe from ACPI device id AANT0F01 & AANT0F04.
 
-Reviewed-by: Lukasz Stelmach <l.stelmach@samsung.com>
+Now all three look perfect to me,
+Reviewed-by: Andy Shevchenko <andy@kernel.org>
 
-> diff --git a/drivers/media/platform/samsung/s5p-g2d/g2d.c b/drivers/media=
-/platform/samsung/s5p-g2d/g2d.c
-> index a18b13db19d5..2a213eb51475 100644
-> --- a/drivers/media/platform/samsung/s5p-g2d/g2d.c
-> +++ b/drivers/media/platform/samsung/s5p-g2d/g2d.c
-> @@ -706,13 +706,14 @@ static int g2d_probe(struct platform_device *pdev)
->  	}
->  	dev->variant =3D (struct g2d_variant *)of_id->data;
->=20=20
-> +	video_set_drvdata(vfd, dev);
-> +	dev->vfd =3D vfd;
-> +
->  	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
->  	if (ret) {
->  		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
->  		goto free_m2m;
->  	}
-> -	video_set_drvdata(vfd, dev);
-> -	dev->vfd =3D vfd;
->  	v4l2_info(&dev->v4l2_dev, "device registered as /dev/video%d\n",
->  		  vfd->num);
->=20=20
->
->
->
-
-=2D-=20
-=C5=81ukasz Stelmach
-Samsung R&D Institute Poland
-Samsung Electronics
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmscCTkACgkQsK4enJil
-gBBdUgf/ci+TSliFHjvKucpERbKrhgPdtCnrqq2JHpHKG9CDNo8d5cjXmPFDhn6N
-fLHqRt1q8liPUmqjPre9DOZ03lHNXWlKsXZwycf2DX6B+w+FqjiLCGFDlTMOZLcM
-wcTkBdg/SvkEViqgkyHkdiYCIseK+Rr6yVxB6jCGX2ahND7AmsyNfV2Jq46kmlzU
-ExUfOYdrkhEqLgoY/UbCgp10SgIayx0OODCeng/oCVMRSA/qpSpTFbgDAjNTe3xr
-9/wmK3oFYSzn73vUmENMy2PwEQxZSajuVi+Tl9GyQ+EPbeyb5u7VQ4veFh9oUvjG
-2okA9fLkCAv8xIQbheuOk4JRHNBRQA==
-=BHvs
------END PGP SIGNATURE-----
---=-=-=--
+--=20
+With Best Regards,
+Andy Shevchenko
