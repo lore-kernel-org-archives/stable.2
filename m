@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989597;
-	b=F6b5EDoMxtdUr4qfjq5Dn3uHPn6nGv+KKRmRrpVcjcokgkjCPH+C6lgM6ftsiNiAvqWr
-	 GExT6sTiLClTbPqZcngmbva1eLAZOiXhqTKEeH9/bGKo/9ebaTwflf9QBWxD8tp5xEmP1
-	 8QigYdwZbOmW/C5Otug/L/0qJ/05ZUqnug88SEVHgKBZnOHk+CxUo9qt6zjLwqwSHeZGF
-	 FozJGoRc0peQLlotlgw9Tg1seg9OtNiDMJXQYXmJeLlOpfWyr4XpC9XNeMvvK0Ye2dwrf
-	 FxIZDr48iVkHctD/RD4Kc1o4NolkuJNBWIJs7IpqXtIWy0zhAJCMiNlcYPG0fr+tELw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-	b=kmRkNT4h/gJ5v95OVycVoi9eu4wx7qxyCmHP+3ALsRLtIaByTFBVos4G7VhuCZnLvi1t
-	 lrzLlZcuhhROwugYJj27/4VkucXjaoE38if57DvibjN1r/DuJnT1+u0D2cmPVOdSuncTG
-	 vtDMeIsOO2Ke+l5fC5fQPbIyNUP6PmwDTVZpQeZuvFpNqsv9yjjhL0kj/dv7K8R3lWxrG
-	 arbxvI5NIIRsCWC+WoWSQjb6JEumcP9OLe66HcHBuUVP+GFXrD9eGM3fOs/xlbBuEHcPT
-	 ljk88rJGSmimciPXrfPBkl52punBXo3yAph/6NqYKGijBpTWtszZQVQWrbK3YUMhzkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=futuring-girl.com;
-	spf=pass smtp.mailfrom=futuring-girl.com;
-	dkim=pass header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=KQbF9kyh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796989765;
+	b=gnzhII66tw+yiC1LIuboClxLy3WdLitgK2+yC+svW7Slm7Mbol9t5NL5rnCjl3F73ziw
+	 uZcVezVejKTM9JTqzICqvqNLshUYMYEOMrmry5Ny+OzOi6ag8SShQQfrfZ9Dy8MDly//z
+	 OEwRw1Q+LYvj69AMuQxFl8mfztW0b96hfpmrf5mJkO/UbdCPg9Iews/bG8NzrN/raJ+Be
+	 9uPRzCJmwepyqTVo+W+RNSQlIkj2M0j0FmBvhLmdSyaeZfwjLDgR35VshQZW3Zt2sWK6a
+	 NawKIuJOhO3io65Qi9zDF7fr1Ry5ApLDkYMDCYEp7BwIGlm8m/yNCP6QG42/gcrv3ag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989765;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=anJsL4I6i5wNt9APX/dRcH03F1pdJq0hspWDX5uXf2Q=;
+	b=E4XExfGLFZsuL6mAaNM8HlC+GJ6voqKb5iqDdcTpdjHK1aSz2+PO+B6Ux0ukKSuehHqM
+	 5IUCKsVtC2G+IzB/cTSona3QDGGbRCUtFXX2VRsb9XKlMlljtK08KXU+N5y9ar1v3MnQB
+	 DHAuAe48nAvegeTIJcJrGoRnw/+Uo9jGEydzzNjudn1bPDO1+k7GU3CQgJHPyrjOeLryL
+	 rZYdY8BT1WY0iZ0bAH9FZpBI0okJTS0EBMM5T++IU/SSjgM+iMEXGD+cfcz0ojQxryPdB
+	 Gt+gTgvUFjzMGM6ssNXGioFg2lKntOrQ168STVuPa45FW4gr9cMycmvIhz3bPPmxRTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdaxA+AG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5AD606A32F
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC5AD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=futuring-girl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=futuring-girl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652B9606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=futuring-girl.com header.i=@futuring-girl.com header.a=rsa-sha256 header.s=google header.b=KQbF9kyh
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c521de65d01so138644666b.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:46:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796989595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oDIknN0vjowjrujvgaZb+vMw8gWaI7bVMmR2f4RYDGOI5dVmn8LhRX2SvXmYQqXD+X
-         qq1m2q26W5ToF5kbDeykiH9dH/dnp7/m1quSxZc1JKgTI/SPdgISTHZ72Ax5ZitgX7OF
-         XNLDtcLcww14b4s7asqxOtOD/m7cPLBPVLnTPkcryTuCaG9wKsDtr0g7ttwyIAuGdsp1
-         iwEDwsoKOsoPfn+6qoxUYTs8gH07k14BjatCnn1Xx3/CbnGT6m91qF1dTe9IhyZNLbbU
-         bzSMj6bhUbHRw4L7Jf9cne0hsKPKGPSzu3QW6FMirvLm4IqDio37hSW4URoXBxej5LaR
-         4R6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        fh=Wz8J5UEBOCqQDV8EGy7SaS7auVxYFAJQ5oaobiGaD9E=;
-        b=Mmy8EkJoX7TLGDp5eqHmz/miEggOokxNcvbBXHFRFpkS46WtwyN+rU56PQqkyiv7OS
-         awfVYaeoRTrsn49f73l5FaXA+fWlPjxAmvO/+wy9bM5aEZ5K6V6elEmghoZ1xMuLzRlN
-         4pfDEw0Jeaj7bSkPWrUjTfcuyR4eu2MaGYUkmbmjLuh+uQJ8zVEXwLrIQehi9VxNRoYp
-         Nj1/v2PIzMtZNmhCqw5eyOTix1Amcdub7f7C4sGsYqZvVPDOvfJ82eFbaVNkA5YhKqgX
-         faE/paAD52XUl5NA6lVAAORYSXT4Th3iXTw0CB6fbj8SJzDswjOH8SiGIc1ee2uhNa1y
-         39vQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=futuring-girl.com; s=google; t=1796989595; x=1797594395; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        b=KQbF9kyhF5lG4TPUnpB9M+GGB8Ot7FuDT7q9vB2W+4v0t+bfCTiis3ITsGCMBgocQd
-         xoTG1LjdjXzQrYlHBP460Zbl1MP16VbNeNIE4IEuEDufGy5m84qL0WQtL3wmknzjDVzh
-         TTIhYKt1LCPa/QQwBteJI0mPxVNi/sqHuP4YIr0Slwdl3UeyPChgQTPbAiF8HWXq/Oce
-         IlbnkMLpJ5U6pQgzfCMkjIEDOmtU5LZTVCpWqY55znfcR1mCNHCeXV7wDpX6pEwbhZBs
-         ZQ8oTd6XikT/2u2bY6JZwWVyGH2HERqHzRpdDTr8W8Mcu+t7tEe8ndzD3SmN9L8eWRjc
-         P8wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989595; x=1797594395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rUOwBIWqQu5p9d632fCuEalzP7QdbmXtsL5CUN3yeFA=;
-        b=IEhlK2OoJEmN/nT6sfx3L8qV6U2pYO1EmW4oqjXBJ1RP5NXKG0xKcoIsP2C9A44x79
-         jTiyfgtuwzly5SZQlTAEUAUVjWFlCcZAL11Jh2rBkdi8dSnRDrxLzYwL/Vaw3+toElSU
-         8tYY/LtjvUeW67qFfh5GEggoYoNbhNnXMCa76bYWlPyH9ZvEHSaBWIfjxsULbJUk5Svx
-         m28zjr3MNDbu/JDlB+IldjAjjgJMFcKv2hYGwQ0n2Xaq4X8Rnw23y3sMK1vW0q5zIvTa
-         WJt/pkzGG5znaiSePodO9mAUaStEgJ+Lj0CiStAzI1iRH2eYFM8yLxbUq/ZNLchc3f1g
-         Znig==
-X-Gm-Message-State: AB4q+uFkQw3fQ9lGxMqKeyxyxs4JBNg/s0yPUVUYguG4ELAlHfUt+bms
-	GINjLUV2RGKp46PV4SQCCm99fBZ8Cf6ObwQFurJ3BZt+/sShzh7cJtDZ0/F11RRWV+xdDMMoeU8
-	fy5SN1KylhpXlOHMjXC0oDSb0IhVK53wRk4rKXM1Vrg==
-X-Gm-Gg: AZFdTZeCeZn+jprSgvYXbRFFycR+3Kvs5KzcIDe17R4bMWVttB/tYfnyESzhXKi8ujc
-	RNr6W0ypUk4kHZw97SOdzwpSQndewJGuDgxVY1Y7d+rN68moWrTBuITS362dIiDZbgRNUVi/LSb
-	jPC4ftrC1p2xtxrl9nSFA0duKvIeyMn58j6ucvZhClL9auyjs80VOmGI6eynW5faoEIrufwhWso
-	CVVdMMI3LObxePtUmTWqGipUNu3ODFpkYZgecLVbOtenRy+9RmVh8pFl/e3vFYZI0jvIYr2pX9k
-	PMqjz9DMHuoLwo7jYEF9X5TscXyr7LS5tBofY7Nbxd0b++jKdkNiPKQ+SCTu0aJHq/A4F+OjyvR
-	VSSVkCdRkO1jVZ4UEOQqUPUneMSubm5be85mv
-X-Received: by 2002:a17:907:cd0d:b0:c55:7261:595f with SMTP id
- a640c23a62f3a-c55d150c6b1mr151767166b.41.1796989594810; Fri, 11 Dec 2026
- 03:46:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdaxA+AG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429101F00A10
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796989765;
+	bh=anJsL4I6i5wNt9APX/dRcH03F1pdJq0hspWDX5uXf2Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=AdaxA+AGE85jfldqW2jlnhAC+9qo75FKD+v9Kby0rAd5WQGQgcZWe0qccFwGwjtCH
+	 XMFCRWfpzHH6ZTS+hHSNZGW/ezpTKMP1XACrKs78cZyzUCMVvdeLucU/Fv4KHJH2iy
+	 fJW7L/Gmi07w6WomIU4yfX8RCbk6hISh0LSlJwmH2M5WNhPdqIAAqkWedNAESq+ns7
+	 zRN53O/PVsxgXkSul9Q92I9qr0301q3U5YOcmC9gVYzGpHAxFooRttYqUdu47B7KrW
+	 3t3Ib6ojhN1Gam2cQAT3Z0pm2CG4oYOy4ipa66KkckmarApirkNAJctOZAFmreM423
+	 +H/7B9WQnW1uA==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ceef2408so127306166b.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:49:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFN1hQ8teVnglQJ3vMEkYB0+7z23Zk05J8TbhOuPSLBcdpzwWa19E1GsKL9tnRwQWxRiMtGzo0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSEWNZucjEVL7qdo5Z8qxbxIb72txlBLAtGja75IddhcSi2C0p
+	6IZRls9Cg813ByP7jl81YqSeeIisasfIyfSE3RPPx063zJGNnEuadBmJ1yJZs5L4B9dU4PoJav1
+	LdRwXux0lPGrh/6Mth7QHpQUxOsK0ct4=
+X-Received: by 2002:a17:907:d1f:b0:c55:a843:44f8 with SMTP id
+ a640c23a62f3a-c55d1111249mr165318566b.11.1796989763790; Fri, 11 Dec 2026
+ 03:49:23 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,62 +59,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210134023.226654407@linuxfoundation.org>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-From: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
-Date: Fri, 11 Dec 2026 20:46:17 +0900
-X-Gm-Features: Aa3M54qVOraRAvpi34tALJ7YZH82ddo5k9iLV398F8aaN5l1Rq4rgN57VFDSnFM
-Message-ID: <CAKL4bV7OJ1TuQuAhiY1LxJpqgWaEDEEDnvioFAC7vFppnagh0w@mail.gmail.com>
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-	patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-	jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-	rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-	achill@achill.org, sr@sladewatkins.com
+References: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
+In-Reply-To: <20261211-b4-ntfs-sparse-cu-fix-v1-1-67ffcc84a73b@proton.me>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Fri, 11 Dec 2026 20:49:09 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9JNHPP=5Q1Tq2xOz-K0_+Z==RiWH=qy7TpMhMvmcD5mg@mail.gmail.com>
+X-Gm-Features: Aa3M54pbTk_2_JmKEJBhHHvpbS9mbXOfXGHlvySG9ugBuJxI3AYkJJLl5ZzO1Uw
+Message-ID: <CAKYAXd9JNHPP=5Q1Tq2xOz-K0_+Z==RiWH=qy7TpMhMvmcD5mg@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: reject invalid compression units in attribute inodes
+To: ernest.borowski.git@proton.me
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Greg
-
-On Thu, Dec 10, 2026 at 10:42=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
+On Fri, Dec 11, 2026 at 9:49=E2=80=AFAM Ernest Borowski via B4 Relay
+<devnull+ernest.borowski.git.proton.me@kernel.org> wrote:
 >
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
 >
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
+> ntfs_read_locked_inode() accepts only 0, the volume's sparse unit
+> or the standard compression unit (4) as the compression unit
+> of a sparse, uncompressed unnamed $DATA attribute.
+> ntfs_read_locked_attr_inode(), which sets up named streams and the other
+> attribute inodes, does not check the value of a sparse attribute at all
+> before using it as a shift count:
 >
-> The whole patch series can be found in one patch at:
->         https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-=
-7.3.9-rc1.gz
-> or in the git tree and branch at:
->         git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable=
--rc.git linux-7.3.y
-> and the diffstat can be found below.
+>         ni->itype.compressed.block_size =3D 1U <<
+>                         (a->data.non_resident.compression_unit +
+>                          vol->cluster_size_bits);
+>         ...
+>         ni->itype.compressed.block_clusters =3D 1U <<
+>                         a->data.non_resident.compression_unit;
 >
-> thanks,
+> A corrupted or crafted image with a sparse named stream whose
+> compression unit is, for example, 20 on a volume with 4 KiB clusters,
+> or 200 on any volume, makes these shifts exceed the width of the type.
+> On ntfs-next, with 20 and then 200:
 >
-> greg k-h
+>   UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1561:42
+>   shift exponent 32 is too large for 32-bit type 'unsigned int'
 >
-
-Linux version 7.3.9-rc1 tested.
-
-Build successfully completed.
-Boot successfully completed.
-No dmesg regressions.
-Video output normal.
-Sound output normal.
-
-Lenovo ThinkPad X1 Carbon Gen10(Intel i7-1260P(x86_64) arch linux)
-
-[    0.000000] [      T0] Linux version 7.3.9-rc1rv-g3bb2a594139b
-(takeshi@ThinkPadX1Gen10J0764) (gcc (GCC) 16.2.1 20260810, GNU ld (GNU
-Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Fri Dec 11 19:24:54 JST 2026
-
-Tested-by: Takeshi Ogasawara <takeshi.ogasawara@futuring-girl.com>
+>   UBSAN: shift-out-of-bounds in fs/ntfs/inode.c:1566:46
+>   shift exponent 200 is too large for 32-bit type 'unsigned int'
+>
+> Without UBSAN the shifts are undefined behaviour and leave meaningless
+> compression block sizes in the inode. The same value in the unnamed
+> stream of the same file is refused with "Found non-standard compression
+> unit", so the outcome depends only on which stream carries it.
+> Reproduced with crafted images that store compression units from 0 to 4,
+> 20, 31 and 200 in a named and in an unnamed sparse stream.
+>
+> Move the sparse check into a helper and use it for attribute inodes too.
+> The values found on valid volumes (4 from Windows and ntfs-3g, 0 from
+> ntfs3 and this driver, the volume's sparse unit) are still accepted.
+>
+> Unlike ntfs_read_locked_inode() and ntfs_read_locked_index_inode(),
+> ntfs_read_locked_attr_inode() logs -EOPNOTSUPP as a corrupt inode and
+> calls NVolSetErrors() for it. That keeps the volume marked dirty and
+> blocks a read-write remount, but only when the refusal hits an attribute
+> inode such as a named stream. Treat -EOPNOTSUPP there like the other two
+> do. Besides the new check, only the compressed-attribute check right
+> above it returns -EOPNOTSUPP.
+>
+> The hunk in ntfs_read_locked_inode() changes the check that
+> commit 87a548005f7a ("ntfs: accept standard sparse compression unit")
+> extended, so a backport needs that commit first.
+>
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Cc: stable@vger.kernel.org # 7.3.x: 87a548005f7a: ntfs: accept standard s=
+parse compression unit
+> Cc: stable@vger.kernel.org # 7.3.x
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Applied it to #ntfs-next.
+Thanks!
