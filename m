@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994602;
-	b=pYr6rks+Im5mZZR729Er/EA4pk+YMjO+LadCmbrJpooHzH7QCg5WYhdQS93gDEk9WcTD
-	 L5kXPlvi5iaMQR3pnAm7Kn84P6uddGAQ4mxgDoOYJyBeKxE5PBoDV3yJF6AXdQdVcJLMg
-	 vjjA/W5mPxZFcI/jyrIwf6cQulxnX37CJetPyN7PdoofKGRvReGWMhTFOvRHy7tJwvhL3
-	 RT8fn/qP6mA18epkOZjzCwvYH8ERgkYPAlU1fvjp/N5L0UA5FI+0ie2a5MLW5sxbLLXKl
-	 cU/1cfKy/6+RaPTfVSbNwQS/mOrJTHXJm6QVgobNjO2d9/IuOKHOg1OzXKaYKxDnijw==
+	t=1796994609;
+	b=iKleUNZrFwHJ4BgQ2imfzf2FpOip44tJtN2xn+RqtmpYdIOy3v/EFfYiGtcm8jsHfZQE
+	 qo0lMYaRePea7BWb7yuahSGmN3apr3MOw331jRQuX2JXNWe1g6yYSbizJQ0jkRcj+ZSHb
+	 1AwdUdSZL8fcmO3SGEkQpgJYaBDWh41/xMJLFBvYQA5B8ilbgbn6LeKVb2gDY12mJbaZC
+	 yKdsmF8EZTQcIc7IDwawfl2HEYXp9PsFmWRqLCJZSwp9bVSQxmMAyFkEIqe4aRt2y+xdv
+	 n5lYba+jXCg4MHmfVEUCgjza+6PGnG1xtaa4SXCMc1De37QzZ1fAM9ucUwjBmMMdIDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=02D4/7jDXy7DzZiBHxq3HUEBhvG48ElXexBnZwgpzUk=;
-	b=4opKxMjRCnRLu8jgTVyVDrA7Z9nH11fh9A2UkwQ2jbTuxWM4JBsHeoWSt80ZDPgeNlC/
-	 qD3lDI9+DlTXEzQ3twtJzoMxHU+tMMKvPcor+uHBrCfxSzuTf+TsknQzjH08/iviv5HIo
-	 ZaFCX2SIqqO/R9agGbG4XCq9Czlq08XAQW54aSXhouN+PSpJdt1NB4n5PflaxUWLmKbGr
-	 kKJMOWP3GGqcq4Nj6aBVBFbR7wIA1NBypzzR58Ery8mNRbl6TpimoGguJnLSCSmJ0jMv3
-	 DM7zGFGIMJDOc2gVv0Ldr154Ujzz3lUQPMHWaqHA5tHbL3QdtrND4oikWRV6YNTxFzQ==
+	bh=NQxBkzBcjKEN8StOZ4ZOK0nQTyqxo60YpuV9NUyLCjg=;
+	b=37L/q17VL0pRmZLlb7NJ+6NBjVlCt3jYZNL8swU04f15RsitLKqxiRsPjhams5oXjjRT
+	 HHVUOccSzUxm4hBfgssVDI33Vh4OpTSgRTrJtVN8TCaVeySJR6ZdEhAAB3h7svORvIk69
+	 4dtjcjx0vng0A7BKWDukLKCqbAXBoD/Jn7qX9Mt89FE9TIUppo+Olie4m3xWtvWBPHDEy
+	 6SNHUDMzWND253fAN/C09cH3lnMTLerh1QmI53OM/ML5QN+dMjWslsWTmfyUtJWggLX6L
+	 uGraDvtokuXV5Dbs82E5IifwNJSpzTvvOgAGKGa6Xwo5D2d/fw5LYNzknD0N7vIjUNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I//hExm3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qhz+8MdW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E195606A31D;
-	Fri, 11 Dec 2026 13:10:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4C2606A31A;
+	Fri, 11 Dec 2026 13:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I//hExm3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1455F1F00A1A;
-	Fri, 11 Dec 2026 13:10:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qhz+8MdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1621F0092B;
+	Fri, 11 Dec 2026 13:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994602;
-	bh=02D4/7jDXy7DzZiBHxq3HUEBhvG48ElXexBnZwgpzUk=;
+	s=k20260515; t=1796994608;
+	bh=NQxBkzBcjKEN8StOZ4ZOK0nQTyqxo60YpuV9NUyLCjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I//hExm3eCvgcdYBkxnAfPRR5+oyhqL5uUv+rKyfH8pxwGeq9cW33bDQYadxyadwS
-	 h6gZwNwPuZVOsRiIzND8VIErUbpP8kxl54td3z2V0Q1kYSOb1ejqy88fczj3GZ2aIL
-	 wl/aJLN7JscNrjrNQj8CEVbQeSzCkpcDs2v6wSjiB4OpGwfRXO8HEEGQeq3KdQpsNK
-	 sVuesbm5E/+2z82FHtSh+ZjYjx9MCHSJlmOB37jZ67a3uCf0NLbCWaiPjgq2crzcY9
-	 GwtfEo6jpFwI7dx8ccelT1KymA2hd9oHZU23dqiqhY5448LDinORpU2DJyNSouxipl
-	 xVyFrU/fEQTmQ==
+	b=Qhz+8MdWd6RCFEADigPAbKC1c/mjeaO3BMPkQfOwEE54cn+RQmlZl2P5a5RrZWIVI
+	 oOQ6iI2/Ha6LE3k73s1t25A2SXyTmlbU+iSw1qadm1j9PjIln5TwNgr1iUK+hNqzZ9
+	 wAn4o/nihYv0dw4WjLxTmRoFKa9LPI2Guk1Cf6t29YMd0yrIdARxYgVaQCceDx/UD1
+	 7hqQf6FrD1mkVEWuH8WuORMWy4sxm6e01YV+KWinX8XEs/6MhXe/b+irjcXhue9u48
+	 FEynjRnq/PLUDOz9ZMRsDQ/8vNEyeQb5uBnV+JRQFiavWle6Err+7N10Qm/8lU0EEd
+	 uxvH0PEPeV97w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Daniel Mack <zonque@gmail.com>,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	Ricard Wanderlof <ricard.wanderlof@axis.com>,
+	William Light <wrl@illest.net>,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/11] ALSA: usb-audio: Account for tx_length_quirk headers in playback URB bounds
-Date: Fri, 11 Dec 2026 13:07:18 +0000
-Message-ID: <20261211130835.3757133-10-lee@kernel.org>
+Subject: [PATCH 10/11] ALSA: caiaq: Publish cdev->input_dev only after input_register_device() succeeds
+Date: Fri, 11 Dec 2026 13:07:19 +0000
+Message-ID: <20261211130835.3757133-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
 References: <20261211130835.3757133-1-lee@kernel.org>
@@ -64,82 +65,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When tx_length_quirk is active, copy_to_urb_quirk() prepends a 4-byte
-__le32 length descriptor to every isochronous packet in the URB.
-However, prepare_playback_urb() checks only (frames + counts) * stride
-against ctx->buffer_size, and snd_usb_endpoint_set_params() computes
-ep->maxframesize and ep->curframesize without subtracting sizeof(__le32)
-from the packet size.  This can overflow urb->transfer_buffer.
+snd_usb_caiaq_input_init() assigns cdev->input_dev before calling
+input_register_device().  Because the EP1 interrupt URB is already
+active, an incoming packet can invoke snd_usb_caiaq_input_dispatch()
+concurrently with input_register_device() failing and calling
+input_free_device(input), causing a use-after-free.
 
-Include the per-packet sizeof(__le32) overhead in prepare_playback_urb()'s
-buffer_size check and subtract sizeof(__le32) when deriving
-maxframesize and curframesize for tx_length_quirk output endpoints.
+Publish cdev->input_dev with smp_store_release() only after
+input_register_device() succeeds, and read it with smp_load_acquire()
+in snd_usb_caiaq_input_dispatch() and
+snd_usb_caiaq_ep4_reply_dispatch().
 
-Fixes: e05704467736 ("ALSA: USB-audio: Add quirk for Zoom R16/24 playback")
-Closes: https://sashiko.dev/#/bug/linux-60ca13f3-f542-4896-9868-e58da10da191
+Fixes: 3d37fbe44112 ("ALSA: snd-usb-caiaq: Fix NULL dereference in input.c")
+Closes: https://sashiko.dev/#/bug/linux-9ea966da-c5b4-4baf-be8e-40c67f5eb818
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/usb/endpoint.c | 14 ++++++++++++--
- sound/usb/pcm.c      |  6 ++++--
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ sound/usb/caiaq/input.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 02f0049cacf3..4e92c4db9c48 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -1421,8 +1421,18 @@ int snd_usb_endpoint_set_params(struct snd_usb_audio *chip,
- 		return err;
+diff --git a/sound/usb/caiaq/input.c b/sound/usb/caiaq/input.c
+index 5a415d1acca4..5a658903a6fa 100644
+--- a/sound/usb/caiaq/input.c
++++ b/sound/usb/caiaq/input.c
+@@ -528,6 +528,10 @@ static void snd_usb_caiaq_ep4_reply_dispatch(struct urb *urb)
+ 	if (urb->status || !cdev || urb != cdev->ep4_in_urb)
+ 		return;
  
- 	/* some unit conversions in runtime */
--	ep->maxframesize = ep->maxpacksize / ep->cur_frame_bytes;
--	ep->curframesize = ep->curpacksize / ep->cur_frame_bytes;
-+	if (has_tx_length_quirk(chip) && usb_pipeout(ep->pipe)) {
-+		unsigned int maxpack = ep->maxpacksize > sizeof(__le32) ?
-+			ep->maxpacksize - sizeof(__le32) : 0;
-+		unsigned int curpack = ep->curpacksize > sizeof(__le32) ?
-+			ep->curpacksize - sizeof(__le32) : 0;
++	/* Pairs with smp_store_release() in snd_usb_caiaq_input_init(). */
++	if (!smp_load_acquire(&cdev->input_dev))
++		goto requeue;
 +
-+		ep->maxframesize = maxpack / ep->cur_frame_bytes;
-+		ep->curframesize = curpack / ep->cur_frame_bytes;
-+	} else {
-+		ep->maxframesize = ep->maxpacksize / ep->cur_frame_bytes;
-+		ep->curframesize = ep->curpacksize / ep->cur_frame_bytes;
-+	}
+ 	switch (cdev->chip.usb_id) {
+ 	case USB_ID(USB_VID_NATIVEINSTRUMENTS, USB_PID_TRAKTORKONTROLX1):
+ 		if (urb->actual_length < 24)
+@@ -599,7 +603,8 @@ void snd_usb_caiaq_input_dispatch(struct snd_usb_caiaqdev *cdev,
+ 				  char *buf,
+ 				  unsigned int len)
+ {
+-	if (!cdev->input_dev || len < 1)
++	/* Pairs with smp_store_release() in snd_usb_caiaq_input_init(). */
++	if (!smp_load_acquire(&cdev->input_dev) || len < 1)
+ 		return;
  
- 	ep->packsize[0] = min(ep->packsize[0], ep->maxframesize);
- 	ep->packsize[1] = min(ep->packsize[1], ep->maxframesize);
-diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 4d35c3e4211e..d4db7ac8bcf0 100644
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -1548,6 +1548,7 @@ static int prepare_playback_urb(struct snd_usb_substream *subs,
- 	unsigned int frames, bytes;
- 	int counts;
- 	unsigned int transfer_done, frame_limit, avail = 0;
-+	unsigned int extra = subs->tx_length_quirk ? sizeof(__le32) : 0;
- 	int i, stride, period_elapsed = 0;
+ 	switch (buf[0]) {
+@@ -854,19 +859,19 @@ int snd_usb_caiaq_input_init(struct snd_usb_caiaqdev *cdev)
+ 	for (i = 0; i < input->keycodemax; i++)
+ 		__set_bit(cdev->keycode[i], input->keybit);
  
- 	stride = ep->stride;
-@@ -1580,7 +1581,7 @@ static int prepare_playback_urb(struct snd_usb_substream *subs,
- 			 * never carry more than the whole buffer.
- 			 */
- 			if (counts < 0 ||
--			    (frames + counts) * stride > ctx->buffer_size ||
-+			    (frames + counts) * stride + (i + 1) * extra > ctx->buffer_size ||
- 			    (frames + counts) * stride > subs->buffer_bytes)
- 				break;
- 			/* set up descriptor */
-@@ -1605,7 +1606,8 @@ static int prepare_playback_urb(struct snd_usb_substream *subs,
- 						transfer_done = 0;
- 					}
- 					i++;
--					if (i < ctx->packets) {
-+					if (i < ctx->packets &&
-+					    frames * stride + (i + 1) * extra <= ctx->buffer_size) {
- 						/* add a transfer delimiter */
- 						urb->iso_frame_desc[i].offset =
- 							frames * stride;
+-	cdev->input_dev = input;
+-
+ 	ret = input_register_device(input);
+ 	if (ret < 0)
+ 		goto exit_free_idev;
+ 
++	/* Pair with smp_load_acquire() in input dispatch handlers. */
++	smp_store_release(&cdev->input_dev, input);
++
+ 	return 0;
+ 
+ exit_free_idev:
+ 	usb_free_urb(cdev->ep4_in_urb);
+ 	cdev->ep4_in_urb = NULL;
+ 	input_free_device(input);
+-	cdev->input_dev = NULL;
+ 	return ret;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
