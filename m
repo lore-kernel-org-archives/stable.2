@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032175;
-	b=bAWUU3ODSgN+YmcjdYMVeo3jMPbeTCRwHJWo0KOj9aR8+p5zmfEavEMcBR5xGPulJCEN
-	 yUm5x8XVfqwcBn/7XGeZIz8WtTI6tb72bdu25F6nWXmt+n6ep+Nc/7cB+zZNd5lOTK81T
-	 y4AtFu7/x5xmx47qTuXgA6dZm9BD5Rh/ZKacIJSrg6lPf0HEhTCjA5/LYJ3yCnt3Ul6v6
-	 G9LV/ZL3+lr2EW98snVhD+38vn15Bl0KhYPYI4/h4HG2TPWptD7YxChYgrTeO8ZiJTTwS
-	 a0lzHOnNv1G9bHI5K5ZWEMlXt4JWLcuIQQcIRUBbBQkM5EJ8VZXot2r+SlctLoun05Q==
+	t=1797032222;
+	b=MI00jByBIX+A2RjrR85BZZrf2F8eTEyVQLk6suWPWwG8SlN7yZUxIDxmkBli3ThogpMe
+	 kzzQhPgw91fMvKSi1TztXhXohXpAQx+ViMt8tf2wVJUoz5CWJjmJtzEQdbbcRTrF5tQ9G
+	 ij2S2NArhvqNKaFMUQdVTIzJDzscr80JH0ZnEwrZ43qrDd7F1DukL7XpiLXgXYJF7nkzD
+	 CEk9AhFbMcWAW/MiYSUwoJJsB9syP+hEyEgh4New8G0LeF5wHN0SsXPl3Qbyv+fFafB8Q
+	 CXgsLCMywASNIm7CqaRBH0UDMM2Uwgp4W4rcNsJzPvHW2lwJADC4ULj1f/u5hzSuLcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032222;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PETHIdnALeKk2P7zH6AIQKV7BEiJDKbIQzKlszG/iBg=;
-	b=TKha053z3OfnI3jK0RmQEVbYtkNO9MVbRUfKWzbgzk6B9sbxvx+nR38jxF6hJOu+15cm
-	 e2NtpJYNBq2W6uYbHr0ch6BfyZekTLnrx7vLxadF4RmQ2qoBp9Gs7DxztbYT1CRlWPdBQ
-	 z4HJ7XrG4VJDRmuPNVlARPwpsezQ8N4c14WSPdfN/kzwBnklXPfSMUk1j1VPdiSkatoU2
-	 8ZTW/ChVBZmQTv9nidOCfOdRLWRtOdy5hW5g/Vc45S6cBift8YlnffyYq4OARCIM0rS8V
-	 GTk2UhRIhu5ZMmDGMn/CaQKnhkoei2+FhkAn3LhkjaeqZ9UgNkIKZuUXFKWqg6Cf8mQ==
+	bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
+	b=ePoiULFD075yIHgpTcTcj/cfzwOaQy0VyintqcKOFlGbF7dlhz/UIqv1+4vNxzx2JOBZ
+	 5wan4tP1uAUOkjv2DX0IP5ksLy7HM2uoWjwMzKSYxT8yot9pEzV6mFQkqZJ38OhsUDfMn
+	 z+r7UuRyKRUKNpmJu+WIpHC/UT9gpHwdpPoafYxcHZwh3xdaQ4FcN2R6CDTe7KzNymwzs
+	 +Xp0Tas7Ur67La8jo82/xymLp7cPWFPHwwvem214mGKsouVsvxEtjFM8NF/KQpBFRTz53
+	 GgnIVD+u/JtZs6czxAiCxLNlqmVQ4Sev+2UTfZZbM59yBm4QX6ZUrMwW0jmETXM1+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LhyQtXt0;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FA3606A31A;
-	Fri, 11 Dec 2026 23:36:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85FA3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC04606A31A;
+	Fri, 11 Dec 2026 23:37:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC04606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LhyQtXt0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797032175; x=1828568175;
+  t=1797032222; x=1828568222;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=PETHIdnALeKk2P7zH6AIQKV7BEiJDKbIQzKlszG/iBg=;
-  b=LhyQtXt0br7uvX5gdrZoFTntF9PpEOSMFdtKgOeKP0nT3z5QmkJ3tWV3
-   L1H3ViGpvzdSO40AXPYH8teJO0vBV9wkaBzuFyN/uuY9IyC2GxGkGSHRc
-   D2Fd0/0nKE7zoG28x2TMogglpBp7aLTbGW5DLkgaCj8mqs1T7fT9mv3hQ
-   T/uP2j4OCeJa5HOBF4pkf9aD9D9tF2ZmOXztgNQqUlX8Qs0c7onPjH+sV
-   p9WsUTDK3DYV4FSU1+jRFBnU/GO+hKgKhrE9mB+3lV6pa/9hPBSO5QpZn
-   YVQBiWpxvixDs78FSXr8ehx8DD1dGW1sZGQpOIP0yRhmGUB+gVilV+HYg
-   g==;
-X-CSE-ConnectionGUID: C+g5T3h9TB+DUZ6OqBFIQA==
-X-CSE-MsgGUID: eNhonvt8SVOdQAp0AtTcNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6080314"
+  bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
+  b=IeqfxZPoz/JNJJk+RwFenpmsGQhkkV5H9y12X6mo5fbGxk9tBNmTv4ka
+   hgL/BZ5cSYLMZ4QaLfoSQmHAed6j0/ymTorods8fg5u4mftHB+Oqpf9IN
+   LJvlePZ+i2D+ZWSoRdVlSv6viiTW1fhrgwQ3PO8uVK0Acq23EPBGRPIVw
+   UMTTp7/o5eIvoWmKCZ4gJloY6yYGsZFNopKLrxe4tBPRwGnv5E2SJtB2R
+   mDmYr+SywAVevWIMgo+Dcj4b5XcI9wUrIh+u8Xz/eYQGFyor/NEWZQtUd
+   HpDcAGZv6nDDocIQ/AD98QvXmlhzvnUMKTJPaZKsQAWbiv7FqIuAei+Mg
+   Q==;
+X-CSE-ConnectionGUID: wAv+ItrNTnaPsudxExJRGA==
+X-CSE-MsgGUID: Atugj20LRZiYG+VmxxXRjQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6074856"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6080314"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:36:11 -0800
-X-CSE-ConnectionGUID: SJiY0OlTRZOIoln4h9PDYA==
-X-CSE-MsgGUID: Fv04oKoZTrW+trBAU1H8kQ==
+   d="scan'208";a="6074856"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
+X-CSE-ConnectionGUID: soxLKoXvQ1yjA5jmYgMTMQ==
+X-CSE-MsgGUID: s42d5TVyTAOwgcFcUnHSjw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16192934"
+   d="scan'208";a="17636490"
 Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:36:11 -0800
-Message-ID: <b6b1f8d1-50b5-4f2b-8394-8868e5967c8a@intel.com>
-Date: Fri, 11 Dec 2026 16:36:09 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
+Message-ID: <0e3d8ab5-9eac-4d87-95e0-bf785359ca4f@intel.com>
+Date: Fri, 11 Dec 2026 16:36:59 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,8 +73,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 05/10] dmaengine: idxd: take an mm_users reference for
- the completion record copy
+Subject: Re: [PATCH v3 06/10] dmaengine: idxd: read GENCFG before clearing the
+ event log enable
 To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
  dmaengine@vger.kernel.org
 Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
@@ -82,112 +82,54 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org,
  Frank Li <Frank.Li@nxp.com>
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-6-daniel1.byrne@intel.com>
+ <20261211152113.597556-7-daniel1.byrne@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261211152113.597556-6-daniel1.byrne@intel.com>
+In-Reply-To: <20261211152113.597556-7-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> The user context records the opener's mm without a users reference. On
-> exit, exit_mm() runs before the files are closed, so the context's
-> release, which removes it from the work queue's PASID xarray, runs after
-> the address space is torn down, and the drain the release issues
-> completes the context's in-flight descriptors. A completion record write
-> of one of them faults, and the event log fault work finds the context in
-> the xarray and calls kthread_use_mm() on an mm whose users count is zero
-> to copy the record into it. The mm_struct itself is kept by the SVA
-> binding, but an address space in that state must not be used. The copy
-> normally fails, and when it races with exit_mmap() it can install page
-> table entries that free_pgtables() abandons.
+> idxd_device_evl_free() clears the event log enable in a GENCFG value it
+> never read. The other 31 bits it writes back are whatever the stack
+> held, whereas the setup path and the GENCTRL update three lines below
+> read the register first. Every unbind of the device driver, and both of
+> its probe error paths, therefore program an arbitrary read buffer limit
+> and arbitrary reserved bits. The limit is rewritten on the next enable
+> only when one was configured, so with the default of none the arbitrary
+> one stays in effect until the next device reset. The read was dropped
+> with the evl_en test on the remove path when the log's memory leak was
+> fixed.
 > 
-> Take a users reference for the copy with mmget_not_zero(), and skip the
-> copy when the address space is gone, which counts as a failed copy.
-> Drop the reference with mmput_async(). The copy runs under the queue's
-> uc_lock and on its fault workqueue, and the last reference would tear
-> the whole address space down there.
+> Read the register before changing the bit.
 > 
-> Remove the context from the xarray before unbinding the SVA handle, so
-> that the mm_struct is alive whenever the fault work can find the
-> context.
-> 
-> Fixes: b022f59725f0 ("dmaengine: idxd: add idxd_copy_cr() to copy user completion record during page fault handling")
-> Cc: stable@vger.kernel.org # 6.4+
+> Fixes: ee66bc295783 ("dmaengine: idxd: Fix leaking event log memory")
+> Cc: stable@vger.kernel.org # 7.0+
 > Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+
 > ---
-> v3: the reference is dropped with mmput_async() and no longer with
-> mmput(), after a local sashiko review of v3. With mmput() the last
-> reference tore the address space down under uc_lock. Frank's Reviewed-by
-> is from v2, before this change, and is kept. Nothing else changed.
+> v3: Reviewed-by from Frank Li added. No other change.
 > 
 > New in v2.
 > 
->  drivers/dma/idxd/cdev.c | 22 +++++++++++++++++++++-
->  1 file changed, 21 insertions(+), 1 deletion(-)
+>  drivers/dma/idxd/device.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
-> index 50cd2e3f342d..6c47dc2c6543 100644
-> --- a/drivers/dma/idxd/cdev.c
-> +++ b/drivers/dma/idxd/cdev.c
-> @@ -6,6 +6,7 @@
->  #include <linux/pci.h>
->  #include <linux/device.h>
->  #include <linux/sched/task.h>
-> +#include <linux/sched/mm.h>
->  #include <linux/io-64-nonatomic-lo-hi.h>
->  #include <linux/cdev.h>
->  #include <linux/fs.h>
-> @@ -140,8 +141,13 @@ static void idxd_file_dev_release(struct device *dev)
+> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+> index 131138483b87..83665f7d8d6f 100644
+> --- a/drivers/dma/idxd/device.c
+> +++ b/drivers/dma/idxd/device.c
+> @@ -835,6 +835,7 @@ static void idxd_device_evl_free(struct idxd_device *idxd)
+>  		return;
 >  
->  	if (ctx->sva) {
->  		idxd_cdev_evl_drain_pasid(wq, ctx->pasid);
-> -		iommu_sva_unbind_device(ctx->sva);
-> +		/*
-> +		 * Once the context is no longer in the xarray no fault work
-> +		 * can find it. The SVA binding keeps its mm_struct alive
-> +		 * until then.
-> +		 */
->  		idxd_xa_pasid_remove(ctx);
-> +		iommu_sva_unbind_device(ctx->sva);
-
-This chunk feels like a different fix and should be a different patch?
-
-DJ
-
->  	}
->  	kfree(ctx);
->  	mutex_lock(&wq->wq_lock);
-> @@ -774,7 +780,16 @@ int idxd_copy_cr(struct idxd_wq *wq, ioasid_t pasid, unsigned long addr,
->  		goto out;
->  	}
+>  	mutex_lock(&evl->lock);
+> +	gencfg.bits = ioread32(idxd->reg_base + IDXD_GENCFG_OFFSET);
+>  	gencfg.evl_en = 0;
+>  	iowrite32(gencfg.bits, idxd->reg_base + IDXD_GENCFG_OFFSET);
 >  
-> +	/*
-> +	 * The context records the opener's mm without a users reference of
-> +	 * its own. The file's release, which removes the context from the
-> +	 * xarray, runs after exit_mm() when the opener exits. Take one for
-> +	 * the copy, and skip it if the address space is already gone.
-> +	 */
->  	mm = ctx->mm;
-> +	if (!mmget_not_zero(mm))
-> +		goto out;
-> +
->  	/*
->  	 * The completion record fault handling work is running in kernel
->  	 * thread context. It temporarily switches to the mm to copy cr
-> @@ -805,6 +820,11 @@ int idxd_copy_cr(struct idxd_wq *wq, ioasid_t pasid, unsigned long addr,
->  		left += status_size;
->  	}
->  	kthread_unuse_mm(mm);
-> +	/*
-> +	 * Not mmput(). The last reference would tear the address space
-> +	 * down here, under uc_lock and on the queue's fault workqueue.
-> +	 */
-> +	mmput_async(mm);
->  
->  out:
->  	mutex_unlock(&wq->uc_lock);
 
