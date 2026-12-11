@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991295;
-	b=4PcfhA4AHZUTCC2lm668QV//EM1IeDzC67QOYmPAgIO8l6Atu8P+puAuxJJyahNA5GWw
-	 pzuSoOKjBCHIQkbnHKvcKAlaxCoTnxHFl3XsUADszzW6GU8DU8YnnV6wAdxWGII7Q/Qgz
-	 Dqd4wFOCay0+Xwja7LH/K4WnE50DmCo67yBhAkQUOk3/vur6UYZMaU+5cAInfFiX9MzKc
-	 g44ysWe5b6n1CZxVF0ggTLW9+zJ07BzQxbF0+sswNNjO5vx5HYfdyd/O6LiI5+Y5yF7cd
-	 UZ3ydSArEsRqzbHoXOQ2ntszSMzILeue0f4O7tIKwZ+G9hikdvT5AUG++ln1vAO6G7g==
+	t=1796991312;
+	b=yQNy8XdwN/Z/C8t5dC+j2nQb5NH0IzvnwEBgQQ9QqEdGTnyFEOfJK0WXAWVleWTZV1Kv
+	 SwD4H0D024N0vjezeIqA39uIb8tCG8i7O4URclIpTrSNo91J/21fYBaGzhfd1/vjrHxpo
+	 DJWXY3fE8UsRtji0mQAfxyXkRXZowC0ya5UaLwQ5XixEhMHcGTlEnIEr5Ryy1cMs6W7yb
+	 ElnUuH+E9WyPnRoWAt93sHCCJOa21KbftOwaX3l2f89Le4NLRvC8VzIT/xlXrtIkokQV4
+	 dIZ+imHfwUMEjnWe65OeuJC+47KnZNeWtmdRuE/WpitxOz5QoF1p4uT1oZOw+3MlSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991312;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=J0UB/1ycmdGQx9AZgDdW8ghRCFIAl/D7m6lj5dNm62o=;
-	b=B5eeJJLKmTXCutbdWW2x7bWIaagIy4EN01ICnhUrZjU7vwnp/gBOiLIWC4o7Wbss5p0K
-	 6yh+wXD+ZEnFbdobWQnyxO3ewwpZbCGVEEVajRTNZDMRLJjR13sOm9ZUjvah5KhxHf2H5
-	 MhBpnOJcmdy8f1nrgEe5N8j6ALqMg1qDC13DxuOyWMdPmvHR1SnE86KeQ8BfBnBUa6c4I
-	 Enoq6hivC0WqSALNtn9mA2zDux4udFf7Cuc+dv7TQz28iFHnM/GBdhdyCl8WUorAKb8EU
-	 ObPZ4vrmZwv4ki+IMqMBkKiZRB9p9Xkvt57gHsMPfcGmflK0EQxPHRXIKDdwPcyPr1Q==
+	bh=MDJHHtvP64YN+Aosmbnq9vfnaCzf15xYaXlFE6sX0u4=;
+	b=ZzsdRZNmDrqx6Q+ohtYLdFirzIq5H/YQyqwForKEic73TEgU41JxNSrLMBJ6rGnoIw2G
+	 oKH1YiBWNpNRUr67Go3GiA9LeqbX6b4YEuQ8LpbmzkrxgJlct2pAJ4izo5QKylGnonW/T
+	 hiiQXmSgRBIvz59rZnBjeb18w7kU39m1RKgs018ehID33hIWM7svZttiI+RAr/IzzQV+s
+	 rAZaaHtZHZfN8OHwgJQjTgvrlpyW27KLev57Qh7ZlCXhptc+oXebn3jb7n2Gh7uNKAOKT
+	 /XHTOfSrGti9cmR6cNEI0w2WGVv+qCurDlLyvNm0hFHvVOBzP1COvHQ87qEZ6L3NpAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXEDW1cx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGobpXss;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52AD3606A338;
-	Fri, 11 Dec 2026 12:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6A7606A31A;
+	Fri, 11 Dec 2026 12:15:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXEDW1cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1FA1F00A06;
-	Fri, 11 Dec 2026 12:14:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGobpXss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31401F00A04;
+	Fri, 11 Dec 2026 12:15:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991294;
-	bh=J0UB/1ycmdGQx9AZgDdW8ghRCFIAl/D7m6lj5dNm62o=;
+	s=k20260515; t=1796991312;
+	bh=MDJHHtvP64YN+Aosmbnq9vfnaCzf15xYaXlFE6sX0u4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GXEDW1cxKfblzI5KRsQD7xLFmGYDKhmZSdF2majgx8+owLKwT9GXX06voRNnWE7pP
-	 yM50wKtW2PcaJ3ytN9RoSWXKE5ClyekeOosgks69x+pevxo+uC4pKeE1BfZj+1dN05
-	 cP2ll3wSVwNJbBCy4GheGBARgGhuhLV2py+Q7WYCBO4nW+QM7Bdfew+H8Hfp08X6RO
-	 j6eyWP9Bv8ZIV96hfUVSNGEmv/FCIDdFK9J3QrLVTlKHxtG53na/gZGZEEkGeCSsZv
-	 ph4QTaEOEU9ywMWsCl5jGOxAs1K158c82+E73c8LId6fCBQLnKFcI+cyqQ08tiEHvv
-	 xajikoH8Ch6RA==
+	b=TGobpXssKM316w2+CU9WhMWoTSZQjN3MwRSTQEok/0qJsyBwz3DkF66jbS+LL3Ja5
+	 sU20Uur22+v/4uwxBFFYv7l0G2yni9bi0d6ci6h5S3viaw8fXG8olqMHqee/jZE+O8
+	 0r+O1FfH5lBNhfBMSlZrYR3BWUvm+ubA1cdt3fV+ipQ5pYAAto53eRB9KqzRR/oDvo
+	 CtSndCBVJ1GrGvKRKFuozCVdztAPsEz0YsN0qcEtgOsLXlWFSbDcmXm7/mb34/cInD
+	 KcJmsjLJuV/JgHQCaENYQmyNnejGMoP2WuXU2jmHcs3QXmi4Qn2yIlxDua5J1FyqTc
+	 gRxx7d312jo9g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	David Heidelberg <david@ixit.cz>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
+	Shikha Singh <shikha.singh@st.com>,
 	Samuel Ortiz <sameo@linux.intel.com>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org
+	oe-linux-nfc@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/10] nfc: llcp: Clone received skb before queueing to socket
-Date: Fri, 11 Dec 2026 12:13:25 +0000
-Message-ID: <20261211121434.3632213-3-lee@kernel.org>
+Subject: [PATCH 03/10] nfc: st95hf: Bounds-check response buffer in st95hf_spi_recv_response()
+Date: Fri, 11 Dec 2026 12:13:26 +0000
+Message-ID: <20261211121434.3632213-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
 References: <20261211121434.3632213-1-lee@kernel.org>
@@ -70,93 +64,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Both nfc_llcp_recv_ui() and nfc_llcp_recv_hdlc() queue the caller-owned
-skb directly via sock_queue_rcv_skb() and then call skb_get(skb).  This
-causes two use-after-free bugs:
+st95hf_spi_recv_response() computes the response length from the first
+two header bytes returned by the device (up to 1025 bytes) and reads
+the remaining bytes into receivebuff without checking the buffer size.
+Callers pass either a 2-byte stack buffer or a 280-byte skb, allowing a
+stack or heap buffer overflow on malformed or unexpected responses.
 
-  1. A concurrent reader can dequeue and free the skb from the socket
-     receive queue before skb_get(skb) runs.
-  2. The caller retains a second reference to the socket-owned skb
-     until after nfc_llcp_sock_put(), allowing the socket to be
-     destroyed while skb->destructor still references it.
+Pass the buffer length to st95hf_spi_recv_response(), reject buffers
+smaller than the 2-byte response header with -EINVAL, and reject
+responses that exceed buf_len with -EMSGSIZE after releasing chip
+select.
 
-Clone the skb with skb_clone() before passing the clone to
-sock_queue_rcv_skb(), freeing the clone if queueing fails and leaving
-the caller's original skb unattached to the socket.
-
-Fixes: 968272bf0087 ("NFC: Handle LLCP UI frames")
-Fixes: 1727cf937401 ("NFC: llcp: Fix Rx memory leak")
-Closes: https://sashiko.dev/#/bug/linux-58c6b138-9554-42fa-9067-c5d9f965cd7e
-Closes: https://sashiko.dev/#/bug/linux-a94fd20d-3346-488f-a2cc-a714a51b127d
+Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
+Closes: https://sashiko.dev/#/bug/linux-9a3f65d8-6c32-4ef3-8dda-8dded4126185
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/nfc/llcp_core.c | 31 +++++++++++++++----------------
- 1 file changed, 15 insertions(+), 16 deletions(-)
+ drivers/nfc/st95hf/core.c |  6 ++++--
+ drivers/nfc/st95hf/spi.c  | 18 ++++++++++++++++--
+ drivers/nfc/st95hf/spi.h  |  2 +-
+ 3 files changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/net/nfc/llcp_core.c b/net/nfc/llcp_core.c
-index 0f65595e94f3..45660f3767ce 100644
---- a/net/nfc/llcp_core.c
-+++ b/net/nfc/llcp_core.c
-@@ -912,6 +912,7 @@ static void nfc_llcp_recv_ui(struct nfc_llcp_local *local,
+diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
+index dcc9e53815ca..95201fa876c9 100644
+--- a/drivers/nfc/st95hf/core.c
++++ b/drivers/nfc/st95hf/core.c
+@@ -283,7 +283,8 @@ static int st95hf_send_recv_cmd(struct st95hf_context *st95context,
+ 		unsigned char st95hf_response_arr[2];
+ 
+ 		ret = st95hf_spi_recv_response(&st95context->spicontext,
+-					       st95hf_response_arr);
++					       st95hf_response_arr,
++					       sizeof(st95hf_response_arr));
+ 		if (ret < 0) {
+ 			dev_err(dev, "spi error from st95hf_spi_recv_response(), err = 0x%x\n",
+ 				ret);
+@@ -800,7 +801,8 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 
+ 	mutex_lock(&stcontext->rm_lock);
+ 	res_len = st95hf_spi_recv_response(&stcontext->spicontext,
+-					   skb_resp->data);
++					   skb_resp->data,
++					   skb_tailroom(skb_resp));
+ 	if (res_len < 0) {
+ 		dev_err(spidevice, "TISR spi response err = 0x%x\n", res_len);
+ 		result = res_len;
+diff --git a/drivers/nfc/st95hf/spi.c b/drivers/nfc/st95hf/spi.c
+index ffaf2789c406..c997e09036a6 100644
+--- a/drivers/nfc/st95hf/spi.c
++++ b/drivers/nfc/st95hf/spi.c
+@@ -66,7 +66,7 @@ EXPORT_SYMBOL_GPL(st95hf_spi_send);
+ 
+ /* Function to Receive command Response */
+ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
+-			     unsigned char *receivebuff)
++			     unsigned char *receivebuff, size_t buf_len)
  {
- 	struct nfc_llcp_sock *llcp_sock;
- 	struct nfc_llcp_ui_cb *ui_cb;
-+	struct sk_buff *cskb;
- 	u8 dsap, ssap;
+ 	int len = 0;
+ 	struct spi_transfer tx_takedata;
+@@ -77,9 +77,11 @@ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
+ 		{.tx_buf = &readdata_cmd, .len = 1,},
+ 		{.rx_buf = receivebuff, .len = 2, .cs_change = 1,},
+ 	};
+-
+ 	int ret = 0;
  
- 	dsap = nfc_llcp_dsap(skb);
-@@ -930,14 +931,12 @@ static void nfc_llcp_recv_ui(struct nfc_llcp_local *local,
- 
- 	/* There is no sequence with UI frames */
- 	skb_pull(skb, LLCP_HEADER_SIZE);
--	if (!sock_queue_rcv_skb(&llcp_sock->sk, skb)) {
--		/*
--		 * UI frames will be freed from the socket layer, so we
--		 * need to keep them alive until someone receives them.
--		 */
--		skb_get(skb);
--	} else {
--		pr_err("Receive queue is full\n");
-+	cskb = skb_clone(skb, GFP_KERNEL);
-+	if (cskb) {
-+		if (sock_queue_rcv_skb(&llcp_sock->sk, cskb)) {
-+			pr_err("Receive queue is full\n");
-+			kfree_skb(cskb);
-+		}
- 	}
- 
- 	nfc_llcp_sock_put(llcp_sock);
-@@ -1136,6 +1135,8 @@ static void nfc_llcp_recv_hdlc(struct nfc_llcp_local *local,
- 
- 	/* Pass the payload upstream */
- 	if (ptype == LLCP_PDU_I) {
-+		struct sk_buff *cskb;
++	if (buf_len < 2)
++		return -EINVAL;
 +
- 		pr_debug("I frame, queueing on %p\n", &llcp_sock->sk);
+ 	memset(&tx_takedata, 0x0, sizeof(struct spi_transfer));
  
- 		if (ns == llcp_sock->recv_n)
-@@ -1144,14 +1145,12 @@ static void nfc_llcp_recv_hdlc(struct nfc_llcp_local *local,
- 			pr_err("Received out of sequence I PDU\n");
+ 	mutex_lock(&spicontext->spi_lock);
+@@ -106,6 +108,18 @@ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
+ 	else
+ 		len += receivebuff[1];
  
- 		skb_pull(skb, LLCP_HEADER_SIZE + LLCP_SEQUENCE_SIZE);
--		if (!sock_queue_rcv_skb(&llcp_sock->sk, skb)) {
--			/*
--			 * I frames will be freed from the socket layer, so we
--			 * need to keep them alive until someone receives them.
--			 */
--			skb_get(skb);
--		} else {
--			pr_err("Receive queue is full\n");
-+		cskb = skb_clone(skb, GFP_KERNEL);
-+		if (cskb) {
-+			if (sock_queue_rcv_skb(&llcp_sock->sk, cskb)) {
-+				pr_err("Receive queue is full\n");
-+				kfree_skb(cskb);
-+			}
- 		}
- 	}
++	if (len > buf_len) {
++		dev_err(&spidev->dev,
++			"spi_recv_resp, data length %d exceeds buffer %zu\n",
++			len, buf_len);
++		/* De-assert CS left active by the header transfer */
++		spi_message_init(&m);
++		spi_message_add_tail(&tx_takedata, &m);
++		spi_sync(spidev, &m);
++		mutex_unlock(&spicontext->spi_lock);
++		return -EMSGSIZE;
++	}
++
+ 	/* Now make a transfer to read only relevant bytes */
+ 	tx_takedata.rx_buf = &receivebuff[2];
+ 	tx_takedata.len = len - 2;
+diff --git a/drivers/nfc/st95hf/spi.h b/drivers/nfc/st95hf/spi.h
+index 3ab678734c17..32e939a6ea4c 100644
+--- a/drivers/nfc/st95hf/spi.h
++++ b/drivers/nfc/st95hf/spi.h
+@@ -45,7 +45,7 @@ int st95hf_spi_send(struct st95hf_spi_context *spicontext,
+ 		    enum req_type reqtype);
  
+ int st95hf_spi_recv_response(struct st95hf_spi_context *spicontext,
+-			     unsigned char *receivebuff);
++			     unsigned char *receivebuff, size_t buf_len);
+ 
+ int st95hf_spi_recv_echo_res(struct st95hf_spi_context *spicontext,
+ 			     unsigned char *receivebuff);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
