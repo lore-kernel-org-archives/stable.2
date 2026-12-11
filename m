@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021067;
-	b=POMv/trr8O4uRnjR3T2Ew9I839m9AdhxPRf9anizXjNLLUYGEuLuJl9L45ka28SSmat4
-	 ecMgD46P/D35pagF8dVm7HIUjYypOnVzzR+2UC5sUWd4IV9AyBPeyz2QHFboB7UctEN5T
-	 grhRik//LPXa063tMQCHge2AuIM1eVdOxBVDCvKOxgGabiwFjchiWqwPg2B2aauRNU7Ai
-	 j25BkAYyh+YncZQ7YgbWt5dQJcw8UJbrCSFmnI6/6hRsNfxyIrD+El9Eq4ILRUHhr/uxl
-	 FGi4PWu0CHTn7bbd9+NyIZKuv5nkH/Ypy0N4HDx83YEDdtJloXyUpbrYVbI6jgyjrog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-	b=wXi/MOVYnlSrs2rRh5AryGrlaNrJmOausHrueuZ1AQYtT4asK8/gj6gCaroY9ndzMCOQ
-	 IViigG6lo6jGevgTUNeAc/+rCJsStCW5rzFEjfrWIW6R85VuIOm2rv2Jvv9PzjKOWsRFK
-	 Nfl/2qMOpyiMVC6bEG5hXy0aLMEgqAFnZ/XH3dnUH9UX0m2epGt6kRB85uqm9ZM+SSPEh
-	 UInp1X7uaD+5xTCoCsNRedC9UxLXiyFq4hKwqyTS3bwiAmVNZubYvwci5o0eBSdEx9f1W
-	 w/nSijG93llsVgRqVFw4o1GKs9jYm8AK9yrGM/THsOacz3KjpiU1GvNDmnT7dCFtUaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pyyGH/A+";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797021086;
+	b=zPIyRc4N55aXF8xe+CSe1PmPw2+pbmvOqv6BAbeTawhN4Heh/OHUYHfwGTKkb3Cul1TI
+	 ZdGq/2cnXT69HCBMb7hHGoaBSWLoB9rclrzx9Nb3USo5tn+GtFEUC1/GgMTcMREBNqyvB
+	 DL1eX+g/ZmWBK78RG/1JBe9Cb5GYoiqrgqjxcszTGaaLu7kz8B1N+syFDliY212ZK2bJ+
+	 upXkKkfF0CiFAWKzQGZ7MNLicJ+JPkCI+NbrIao1+MQuIH5kCD/Z1RurxxBdMD8hbp8bd
+	 P2/wVLdvHeRc8BaS4u0W8wAbfVt13Y5/W9Ma7s9pzfT53jgXlNoiL8sxope/G22uOpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021086;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	b=gk9vf3GxCMjdae5kZTsvT5Nuqh26PlmXh52VhNl4ZVdo031qx2qa5zE5thk44+s7zcmI
+	 JU9S2RazvNb05u0sTGsnfYpFR6eqXB1nZwYQPqDHWCLwHSVjg2Bu/vkSlqUCVfaB4r3Kd
+	 BMjFMZbjLjIIv+1KnqyCsSOU4FOpb9X6S2miaHADTp+dT32BK5xJQK1f0ir8HMcmQqKW9
+	 qaTJ0Pg21wjj5FPn8NdRN+Qsad2y2q3/8/aAe3Ph1Z8Sf3l26mAWJ5IoIniDw9rFm4ywF
+	 SWnKgkX/FyEEw4sT6z18kHsF61otrOgtCe/wQTqale0U9usJKn+NZE1xHE4dTDksUYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvB2kYYM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB1E606A32F;
+	Fri, 11 Dec 2026 20:31:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvB2kYYM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797021086;
+	b=YZcgHiMpo1U9UHFCzt/VXKepGm0M/0rK2NlkBHg+LRw4JJ9/UHMBCe1du2vI3d3HI1ZJ
+	 Ma7btUR5Cby5YUbcKpxYf8G/e9XeSfroipA9U48R/qaUD5ffgGTjoaJxTTl/6zZs0LBzu
+	 MTirM8VpHvoMjQIG/IBNeSca0Gu5dgZzNgumOwT72Yf4qwumxAe9ZcMREE1CaLaMz+niy
+	 fS6Goc5gukBwWdvgaYnd/gaJRKdMXkTdbZlBSE1pKq4FoKxlWy/wa0RWjJ66/kBDcxECs
+	 NCEquP7NLR/BIWwbRQ/AYau/32WnCTY3+rGpilK6xYREDsnu6LzV5sNtE90EXOWZuGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797021086;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	b=qO1osRf/rZsRihPaKLwAr8YOdin1sl2pk+RNOGvYxNr11YGKkQawM750u8x88Sv8kdkX
+	 gNP/mhlMSj3f2Eu7R4XCMuCJpuUrj1NSVHji32dMLb9FN4O6DmO1lddzvX7IpMNwwaKbr
+	 f836F+cnd0ISwD4oq0YhknHrHUBW7l7yUAuMcmHBb7jXIcBOPb+s4ra2S7wYTPObfnYZS
+	 1w0bJ55k75sZk7UZNYUqLtgiq3Hb7SrAkbUCI4g8K8rJDK7nL6o35aHXy1+3K411LkWWU
+	 JbXHbYdz1Xq4REWd1rRgDhIOX0GPSyx1FA2z3WYnpYtRpwcUBmkmvd8uRbQffxVH+gg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C76606A32F
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 20:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C76606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pyyGH/A+
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso14224985e9.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 12:31:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797021066; x=1797625866; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-        b=pyyGH/A+O+3kuoJD5W9nUTfgO60I8YgLVYXcXK9Z18Loz3c7KTEendAdiJqT61D5VA
-         QnGNCg1U0UNyJ6FxO5bjtFgHMAkbHF0P30T+eLWFs7H+XJ4y0KfW8pFH3xm2MLgVmfFe
-         RO2z1gjs9Nv+z0iEt2pjmLCOl+Js6NocIcOwgyUxgGyMrFQp6tC7Tkp5ZgxbkOjPmhtE
-         dncs73WNaTbDr6Q0KFcdgp6RGWmoheaVrdFj1iWLUEW0yg6T3m9HaNW+i0uw9xbPTcHj
-         p2STIwXyL1ouil83oIPqhtTnLAvkOUvHJRJ5TgAtrGBhei1u62tsHcp30mYCuiVEuA0D
-         9w8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021066; x=1797625866;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YNPdrBknPjP1WwAxlEWqH6le0CFazCWgcbc8+TnZruQ=;
-        b=VKhjIsHZ7t1cDTumpdd1nwasLyORoUH7FxqK9f7ntsIi2hzARYZowyJ+/0tjFQ2vk9
-         JRmYZLb3e9EeQV/qyS4vSNXXlFkp2HSEw6TcFlqlB9/qy8oDzTZHuRcqCY+HUz82N5ij
-         VcW4hwlRXeOZLTFmKdxPT99bbVgS4Xj6F/5B/pi3Y7PLg+FWEgCVqQaISFbn5E+5XBlw
-         /Fer0nGOHu9qG0K3HMi90UgpPwK67YfdSInB5Q/KofB0jToezImbdcq2bsiN2ZB1JeSh
-         x1JyuQzS0HDeT2grKFiElXhum7QTi+MMV/tAPefDKeIMtb5elSKHiN/cNtlDwvQ5cfL5
-         nEbw==
-X-Forwarded-Encrypted: i=1; AL+hErF8BKhONgPg1DAffTKYT8PsLS2fgiUKOEty/H3cbIh6hYM+RH8gvakwwgvi9FDjBYQ8V+1rs4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QkVOUQjZDiFjsDZAXNFlzSDtDTNYD2STiS372o0pG7Mq4M4qZ
-	7FBpiTQ+PU8ipdQgXDBB1B9yHRoaoaPX4lzdo9nepDWr5qMEj3xsYrQf
-X-Gm-Gg: AZFdTZc7Tg+zT4tp7dna38CBH5Ex0gEexjGQQOKa3HgqnAXTqu6196VIFk2DhbM2MdV
-	iYk6G3mAb/VJt+TcWNc45F+mDlDq0vOk2uimVVtBDpkJaZRe7y7KvWNbilzp44QRRP/NAwnfQ2H
-	pCKnQbeOqNjfNDdrZhJzTnLqrrzNzOaIOKedzMLQkKXIls9mjD1CmwjkgzDF2N/TxUM5b2IoJRM
-	qWmLVuE3dt6q3yeupo13JGZmN+JtbZgmY8U4w1CSxHJRWcfTTegLp21qMvc1MCDT6duDDbooskh
-	Xa+Va4Zk4iUD1mV+lNRlOX34xgZeoQaXKwygssXp7P0VIp9Wp/VVI59xz4cch1xXU/RZFlKXISm
-	+UZwHJ9ZyLoHDLGX/NugyP+nc9YACyXT9xKrtUhuWW43XDiKAZMQ4czoDDcClx2avq4atHvEJt+
-	RIRsSBJZTZVpfQ7fLtW/1CFFWEl1++lDX8URsTfIM/fep3EuFpK8jxXRVM8bJx7DjOyFTAOBVnJ
-	/SlJcVK247rYLULvG1jtJ6vhSSMqcjjV5ySaxDl+hXX4PUHtBuUYydXXLEdN2JCjL6npL5RqoTy
-	BMpc4Spy+siWyan1oJsIt4u6xBH5kR4xeeLiYX1tyI1kRiEOvpv9o01+m7I=
-X-Received: by 2002:a05:600c:4e01:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bc290e4118mr74572385e9.33.1797021065733;
-        Fri, 11 Dec 2026 12:31:05 -0800 (PST)
-Received: from foxbook (bfi64.neoplus.adsl.tpnet.pl. [83.28.46.64])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm36867915e9.0.2026.12.11.12.31.03
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 11 Dec 2026 12:31:05 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:31:14 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Philipp Plocke <philipp.plocke@delta4.net>
-Cc: Mario Limonciello <superm1@kernel.org>, mathias.nyman@intel.com,
- gregkh@linuxfoundation.org, linux-usb@vger.kernel.org,
- rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261211213114.749d5c95.michal.pecio@gmail.com>
-In-Reply-To: <274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
-References: <323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net>
-	<20261210204623.0092a2a2.michal.pecio@gmail.com>
-	<291bb21a-3a96-4587-a04d-56051da98343@kernel.org>
-	<274036b0-4913-4082-a548-da9d9289ef1a@delta4.net>
+	by smtp.kernel.org (Postfix) with ESMTPS id 70DF61F01567;
+	Fri, 11 Dec 2026 20:31:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797021086;
+	bh=lxxzHrjPXFrrMFlprul461fJbUxDmNWPmrL1C1HVDK4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GvB2kYYMWkaXLfO/XZ9rznZEi0uZNbszgpuVaEIQHSim1xD/dt5e0BfCJOs8ClQK8
+	 x7P6whscqkqmWKdaZpErktI2EGMAh0x7Os1c5XccLsh+KDaTVKCqqPI0iyuzrA8r4U
+	 h79uRLS/wYsBjBtUq73A/fo0fiCXj2LPSg4Xk8RjXT5V+v6HnWK+Fz5tlHjaq6CVBT
+	 1p7SC66bzZ201QZI2Vp+Dmgb5fRl+tFQk4dr8yY8qD4A2l7xJY5p0yAkWx4Luv8e5K
+	 2H0IcH5JfiITy4fCWKWSnlYR8lniDuE3zExxWrzw/FLVkg7oyW6qTcrG1A3RdsTAVL
+	 SgH/Z7JaUdqbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F0D0C52A2F;
+	Fri, 11 Dec 2026 20:31:24 +0000 (UTC)
+From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
+Date: Sat, 12 Dec 2026 00:31:24 +0400
+Subject: [PATCH net 1/9] net: wwan: t7xx: Skip TX release when no DRB is
+ done
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,90 +83,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-t7xx-fm350-s1-v1-1-733ff4626976@proton.me>
+References: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+In-Reply-To: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
+ Liu Haijun <haijun.liu@mediatek.com>, 
+ Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797021083; l=3368;
+ i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
+ bh=A/+ZJZp2ycN18khZcfzFAzd7wojtGDq+MUz6XYu7n9c=;
+ b=fcT0rjb4K8cNuxMe7ABuSnegEZjvFoC39C2zlssngaqUQuV1g36nDrZinnRfFH6XONtAhByGl
+ TBLgEqbnG5CAXIRgsIxqgcI7WXbZIZTp+Ano3DwFBa8CGvVbcrXn4VO
+X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
+ pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
+X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
+ auth_id=1847
+X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
+Reply-To: cyeteam@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 18:39:50 +0100, Philipp Plocke wrote:
-> I have now run these variants.=C2=A0 Test basis is v7.4-rc6 (not
-> 6.12.121): a plain v7.4-rc6 build ("7.4.0-rc6-d4main") and v7.4-rc6
-> plus your patch ("7.4.0-rc6-d4patch").=C2=A0 All VMs stopped, my local
-> unbind workaround disabled, netconsole plus a 1 Hz ping monitor on
-> another host for every run.=C2=A0 All runs shut down cleanly -- the
-> netconsole log always ends with "systemd-shutdown[1]: Powering off.",
-> no panic, no hang.
->=20
->  =C2=A0 Run=C2=A0 Kernel=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 Measure=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 Result
->  =C2=A0 ---=C2=A0 -----------------=C2=A0 ---------------------------- --=
---------------
->  =C2=A0 B0=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 none (reference)=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
- warm start ~30 s
->  =C2=A0 A1=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 unbind 0000:01:00.0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 NO warm start
->  =C2=A0 A2=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 unbind 0000:06:00.3/4=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 B=C2=A0=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 wakeup disabled =
-on all three=C2=A0 warm start ~30 s
->  =C2=A0 C1=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 none (your patch)=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 warm start =
-~30 s
->  =C2=A0 C2=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 none (your patch, 2nd run)=
-=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 D1=C2=A0=C2=A0 7.4.0-rc6-d4main=C2=A0=C2=A0 runtime PM off for 01=
-:00.0=C2=A0=C2=A0=C2=A0 warm start ~30 s
->  =C2=A0 D2=C2=A0=C2=A0 7.4.0-rc6-d4patch=C2=A0 runtime PM off for 01:00.0=
-=C2=A0=C2=A0=C2=A0 warm start ~30 s
->=20
-> The three controllers are 0000:01:00.0 (AMD 500 Series Chipset USB 3.1
-> xHCI) and 0000:06:00.3/0000:06:00.4 (AMD Renoir/Cezanne USB 3.1 xHCI).
->=20
-> So unbinding only the chipset controller 0000:01:00.0 is enough to
-> get a clean, persistent power-off, while unbinding the APU controllers
-> or disabling wakeup via sysfs changes nothing.=C2=A0 This points to the
-> chipset controller, and the regular power/wakeup flag does not
-> prevent the warm start.
+From: Maksim Kukuruza <cyeteam@proton.me>
 
-Right, 01:00.0 must be the culprit. Still not sure why unbinding it
-makes a difference. I thought that this was having a side effect od
-disabling wakeup, but it seems to be something else.
+t7xx_dpmaif_tx_release() counts the DRBs the hardware has read since the
+last release and then calls
 
-> A udev rule on this machine sets power/control=3Dauto for all three xHCI
-> controllers.=C2=A0 Setting 0000:01:00.0 to power/control=3Don (runtime PM
-> off, controller active) for D1/D2 did not change the outcome.
->=20
->  > Also, if reverting 555040535119 or its backports helps, I suppose we
->  > could try clearing the OS_OWNED bit in xhci_shutdown() - see below. =20
->=20
-> Reverting the stable backport 1ea683080998 on top of 6.12.120 gave a
-> clean power-off in two independent runs.=C2=A0 With your patch on top of
-> v7.4-rc6 (C1/C2, and D2) the warm start still happens.=C2=A0 In all patch=
-ed
-> runs it printed USBLEGSUP only for the two APU controllers:
->=20
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.4: USBLEGSUP 01000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.4: USBLEGSUP 00000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.3: USBLEGSUP 01000401
->  =C2=A0=C2=A0=C2=A0 xhci_hcd 0000:06:00.3: USBLEGSUP 00000401
->=20
-> The chipset controller 0000:01:00.0 printed nothing, also in D2 where
-> it was kept active.=C2=A0 I cannot tell whether 0000:01:00.0 has no USB
-> legacy capability or whether xhci_shutdown() is not reached for it
+	real_rel_cnt = min_not_zero(budget, rel_cnt);
 
-I suspect that netconsole stops working due to the NIC receiving its
-own shutdown call after 06:00.x but before 01:00.0. You could patch its
-driver to do nothing on shutdown, or use a serial cable instead.
+When the read index hasn't moved, rel_cnt is 0 and min_not_zero()
+returns the budget. t7xx_dpmaif_tx_done() passes drb_size_cnt (6144), so
+t7xx_dpmaif_release_tx_buffer() runs 6144 iterations from the release
+index although the hardware has read nothing new. It unmaps and frees
+the buffers of packets the device hasn't fetched yet. Then it unmaps
+again slots that were released earlier, whose DRBs still look like
+payload descriptors. At the first of those that ends a packet it finds
+no skb and logs "DRB check fail, invalid skb". That error path doesn't
+advance the index, so the remaining iterations stay on that slot and log
+the error again each time.
 
-This xHCI chip must have legacy support capability, because otherwise
-it wouldn't be affected by 555040535119. My patch seems to be working
-as expected, so it likely works on 01:00.0 as well, but for whatever
-reason clearing that bit at that time seems insufficient.
+Return early when there is nothing to release.
 
-There is one quirk which puts the controller into D3hot on shutdown,
-supposedly to fix spurious wakeups on some Intel systems. Does it make
-a difference if you boot with xhci_hcd.quirks=3D0x40000 ?
+This was observed on a machine in real use. With the stock driver, TX on
+my FM350-GL stopped five times in about seven hours. Each time the
+journal kept 44 to 254 "DRB check fail, invalid skb" errors within 1-3
+s, along with iommu_dma_unmap_phys() warnings from
+t7xx_dpmaif_tx_done(), and journald reported 150,000 to 310,000 missed
+kernel messages. Twice there were AMD-Vi IO_PAGE_FAULT events as well. I
+found the cause by reading the code with an AI assistant, Claude. Such
+empty passes are common. A debug counter in my out-of-tree build hit 886
+of them in three days of normal use, counting every entry with rel_cnt
+== 0 without checking whether unfetched packets were in flight at the
+time.
 
-Regards,
-Michal
+Claude Opus 5.5, running in Claude Code, wrote this patch and this
+message.
+
+Tested on an ASUS VivoBook S14 M433IA (Ryzen 5 4500U) with a Fibocom
+FM350-GL (14c3:4d75, subsystem 1cf8:3502, firmware 29.23.30) that is the
+5G uplink of a home router. The same check has run there out of tree
+since 2026-11-25, on a 7.2 kernel and since 2026-12-02 on Debian's
+6.12.118 and 6.12.121. Outside of fault injection tests the error hasn't
+appeared since. Since 2026-12-02 that build also checks the hardware
+read index before using it. That check isn't part of this series, and
+outside of fault injection tests it has never fired. This exact patch
+was only build-tested on net, and no kernel selftests cover this driver.
+
+Fixes: d642b012df70 ("net: wwan: t7xx: Add data path interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
+---
+ drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+index 236d632cf591..63a828a78d0a 100644
+--- a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
++++ b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+@@ -142,10 +142,11 @@ static int t7xx_dpmaif_tx_release(struct dpmaif_ctrl *dpmaif_ctrl,
+ 
+ 	rel_cnt = t7xx_ring_buf_rd_wr_count(txq->drb_size_cnt, txq->drb_release_rd_idx,
+ 					    txq->drb_rd_idx, DPMAIF_READ);
++	if (!rel_cnt)
++		return 0;
+ 
+ 	real_rel_cnt = min_not_zero(budget, rel_cnt);
+-	if (real_rel_cnt)
+-		real_rel_cnt = t7xx_dpmaif_release_tx_buffer(dpmaif_ctrl, q_num, real_rel_cnt);
++	real_rel_cnt = t7xx_dpmaif_release_tx_buffer(dpmaif_ctrl, q_num, real_rel_cnt);
+ 
+ 	return real_rel_cnt < rel_cnt ? -EAGAIN : 0;
+ }
+
+-- 
+2.56.1
+
+
