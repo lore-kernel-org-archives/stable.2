@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796971858;
-	b=XImPlaX7VjFEf19bhr5TnbS2zKTfhvQ4EMLB7X+0M4jE+j4Of5if3P6i0C4z6KA273go
-	 BqFs78HkTuwxISyrLEjAhrzcWFLYkgWlAgbBkuGPExIjBtezcvrGhvDby4mCnY24JG8y9
-	 RMk2VhRVZvwlgjnrTAXLHKi3oi9D8SUwFF1SScy/yjTBoLkqvvbaQkMZxvIdkAVwYhpTv
-	 IIsvCyrkbDoDrHj/RGtkYAIpsxo9aP1ap4h0A683Jg7HE7mMbRKotU+yaCrXxLU9NhDZr
-	 N+c999VGagglb0dN+kEOst3JMB9bcbypa0Rg4jerYaOGahY6BFtZ1h/lun5mL7cubiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971858;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OaeXX71dLyd7d0zvN03c71VmOe+Z/YrHyvhAo1/EkqE=;
-	b=F35lPlSx6LGnSDT9kP2tiojEa3LsgbInV/b/h1eCrBZg/ernU19EA4mcxX7ncgdy3kAh
-	 VSdYis5r2VSig26zeR0DNBCP6GuokiH9evxxEbalKcKVIYjXj8ZxSYuUy4IuoNr0IvpHv
-	 C1wGZZPEUs5bAaNDK6mp9xtTKG4I3fHC+Uu0BCjIufd6benEkSJ0opPRIoB1tJC5+1NX3
-	 TxjwaeoksdjyEk6C4M8/VXefT4l5hSAfwsnHaTowbn5PKziXb6fuWg4hd51OkCiSblKa1
-	 C+NRom8QgYOu+NC52Ok+w2Mpn3ha4ExamaxGfNNdSYrJ6R6434QTcrnX3r/PrdccotA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QlUGWTOe;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796971953;
+	b=0BN7zCU0MwyI/P3jP3pysxuIVgCNkfycPiiatbTSUQm7BWkJHr3bIHjsngYA25Nwq0wy
+	 va1WDgtTfqK7Zf7h+LwKdF1i0QV64qswKHfiVlZfoIsB+h/dx5p8U3xPQHTV3ypqjmv2Y
+	 uARDyeTJ82YCyG5z+9epGlmfd4r3sbNPbPSDDUJlltFOxtCU89sao3smLi/aoT6us3fsM
+	 XL7FDizgGOtrqqjrPshzfwoSGU3qfEH2Ss0/cxZDJrrSSy/rkZlgDNo4+Mngx/SogMVU9
+	 eeDfjynzpz0m1n+2hxDyaPCCZMCKdYV97bdM6tY/+Z221LYWJntXXy7j5H5hDeSGn+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971953;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=YrQeWZOzOw0jn+t5sh0QRC8ZEdTIQisfGlK0cH2A0Z8=;
+	b=IF+w4Q7Q2Dd/dYReWARrUSlgKvOlWnGkM3Hb9KJrKuj3gWc7WsiMp1igd/k1WrMaV8dg
+	 AbM0UCf+puKoMYE0KS7veoE81nrrS8ekIIAIbQIKhDEkosyqCx/gxs51LiX61lAolJLG7
+	 gekojHv8Sp4zY8gsHql+t0YzROQucgbehZj+fLfe8Rlvn0EOwjetfQ8Y8EdG/KpONuMGI
+	 YSubcz+KpRyBs+7Rg1Q1t6ogLmlI+OvWhedsBcZf8kcOLaR77Dm3uPfII6nor/uXfLjY5
+	 xRE3pkXam1AYC9tJV/bZsj8ga0AJmBdpWopwwhdyI792iekdiXh01tLXmZ/2Mc+zguQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/ckn9yz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CFE60A2602
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CFE60A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C91606A325;
+	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QlUGWTOe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796971858; x=1828507858;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=OaeXX71dLyd7d0zvN03c71VmOe+Z/YrHyvhAo1/EkqE=;
-  b=QlUGWTOeF5cLg7LEAYcSQbs3lGA6ika5+2JLecTkrKhtK1DGsHGcwU3y
-   8gK6UF9VyDQd8DZrUQkvzS6oRAGKHBMQ7Y7yQBxij6kEI8qE5Hyabaj/3
-   qlwFABk1UmJmaQVuQaCQJoLP/uZVE96JvCNMiytyRvQQKDOT/C0ePqfIG
-   QYfv9sdcRJ2ExRqbl/ooTVmcCQXxfXJv5wDfVOOtpgovaMDYeODC+QrUf
-   Myy+xmMrV8S7h1fSAIMHj+vd+Sog0B/S46rNCIJgTcECesPCOgB1p03iP
-   EuZukkwN9emWMvXE6NLzejCkQvaFGXliVqTAW1zowWzyT9EQMOyZ5X69U
-   g==;
-X-CSE-ConnectionGUID: iLFsZUScTdKKa7MatdeDNg==
-X-CSE-MsgGUID: p2yHH4g+S6yYIpYS/vCUdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5912835"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5912835"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:54 -0800
-X-CSE-ConnectionGUID: 6l+3GURBQLaOsSudmxNjkA==
-X-CSE-MsgGUID: mdW0FzZiQjq+/NPC9L2gMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16347267"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 22:50:53 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v8 21/29] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Thu, 10 Dec 2026 22:50:34 -0800
-Message-Id: <20261211065042.961733-22-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211065042.961733-1-matthew.brost@intel.com>
-References: <20261211065042.961733-1-matthew.brost@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/ckn9yz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796971952;
+	b=iQ2uuGtevBd5tPdIx0nsEpioB4X/43Dz2TN+YrUERZBbMc2/oG2WIMSsM/omLXgECNfA
+	 6RZr8IXrQxMuVsONNDC1eQJziaTUCaCZP0dwTydglop0/vi/em63eIZ5C1R1BaQAXX4jW
+	 fR7Rn36OOk46gqWisKzuYuIx6R9v3/Sun7awZUo4M4WUvpG0vLM/neP7vIKAkXd4aJ0zV
+	 +EkvdE5+5Ineq/SH/IXuv1FRlIUiW8UWLd2iLiwEsSzZKOaiZOyLZiSXjVXvRMBw+deVw
+	 s990OEWn7Wf1JNY4le1NwAsy1iMjtoYKFAT+diNTTHBeyJH76GwrQjFetrK338IHkeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796971952;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YrQeWZOzOw0jn+t5sh0QRC8ZEdTIQisfGlK0cH2A0Z8=;
+	b=gDCr6iTn8pKHpJklSwas8I90TaPKvUhc+O8txH7QrxKCf1LeBYNbAsatZn8d5Naxurrx
+	 usVe5vRg7cik5fcO2ooi1UMpAyq1ffR12ecaB4wxVkP/6TuSqKUUMjXLLT0NonQ5z6kpw
+	 WPqRFvYxwoEoAEyh317eF0C86c2OdrReTcs1Yw17MWMzHtNs34NtqcuxBLgdsQsxafBgc
+	 B0BcYhKDci/HyyeeCjlVvhqmKJ5E1spXEQMM9Mcgov72dgiaQTXFjjdM7crNmn6t09l/n
+	 LoE35fmv88wuBAmzTNi50rViGom4wYz8ufidfxXaIBS5unkeZ0AvLfxCOVubyTPHlMw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 164081F0092B;
+	Fri, 11 Dec 2026 06:52:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796971952;
+	bh=YrQeWZOzOw0jn+t5sh0QRC8ZEdTIQisfGlK0cH2A0Z8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z/ckn9yz5lFbVAtNHJKy7oIHx+6njg1n2TKvIIKEUifME+2Cpl32675yfGEELc2gZ
+	 KLEA26dLj5ih0qBtUj5Sbk9xdTWd7XSDEohmnAJWaXpDxKxDHxPoHB27qNsuo+S14n
+	 br0DNCH/66aW1HFYIWjq7dhSlHotA7ohwWylAU6JpWpM1aCNd1NvMtAAbsZYP5eDuJ
+	 D2lYoHM6axKkGBgTY9C5TfYuSzvJug6w0muMTNW5LOJKLyQBKb/+7qG+Q7xrYKlJd/
+	 4JujkEdH6a0rwx88j8QR/fVuerQ9e3+pjo3h3KYo3Tsxds2Mg3i5XPPnD5vhab5vO/
+	 1T2DA0dVWPIfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9C168525A0;
+	Fri, 11 Dec 2026 06:52:31 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.12.y 0/3] fbdev mode sysfs fixes for 6.12.y
+Date: Fri, 11 Dec 2026 06:49:03 +0000
+Message-Id: <20261211-fbdev-612-v1-0-b2142570a17f@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,59 +83,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN+cG2sC/z2NwQrCMBBEf6Xs2a1N1BT8leIhyW5tRBLJ1qKU/
+ ruJgreZx2NmBeEcWODcrJB5CRJSLEXtGvCTjVfGQKWD7rRRWikcHfGCJaPp9ZFP1B/Id1D8R+Y
+ xvL5bA5hW6fYNlx+Xp7uxn+tQNZ0VRpdt9FNFwpHmlO5Y+f5/ANv2AbPAPhGfAAAA
+X-Change-ID: 20261211-fbdev-612-6724e5d73dc0
+To: stable@vger.kernel.org
+Cc: Helge Deller <deller@gmx.de>, Melbin K Mathew <mlbnkm1@gmail.com>, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971743; l=1254;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=7FagwaAw3ADLBw4gNhOjN/4fAg1r2Fe0B6YMdXrEHSs=;
+ b=8/9lNwYLleXaqfjoleT9RddTAKrE1mvvdDh+3cgUHJqPs4RlvzsgbsN49NhuYYWAMgOW+gKiX
+ EUKFoBeg5b3ACsnRaEq8wrF5lhGkbIgcke7vB58hI33KCP75t6d6fHw
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+Three fbdev fixes for CVE-2026-80580 and CVE-2026-80579, in upstream
+order. Upstream tagged them for v7.1+, but 6.18.y already carries all
+three (0991aaea7fe5, 383c62676dde, 1e907f2cfa87) and the same mode
+sysfs code is in 6.12.y.
 
-Take the bo lock around the unmap.
+1. fbdev: bound mode sysfs output to the sysfs buffer (clean pick)
+2. fbdev: clear fb_info->mode before deleting a videomode (clean pick)
+3. fbdev: serialize mode sysfs access with lock_fb_info(), context
+   adapted for 6.12.y's FB_SYSFS_FLAG_ATTR.
 
-Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: stable@vger.kernel.org # v6.16+
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Tested on v6.12.121, details in each patch.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+
 ---
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Melbin K Mathew (3):
+      fbdev: bound mode sysfs output to the sysfs buffer
+      fbdev: clear fb_info->mode before deleting a videomode
+      fbdev: serialize mode sysfs access with lock_fb_info()
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 2505d40cdd4c..29d24727e57b 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2689,8 +2689,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
- 
-+	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
-+	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
-@@ -2705,6 +2712,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
- 	}
-+	xe_bo_unlock(bo);
- 
- 	return 0;
- }
--- 
-2.34.1
+ drivers/video/fbdev/core/fbmem.c   |  5 +++-
+ drivers/video/fbdev/core/fbsysfs.c | 59 ++++++++++++++++++++++++++++++--------
+ 2 files changed, 51 insertions(+), 13 deletions(-)
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261211-fbdev-612-6724e5d73dc0
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
