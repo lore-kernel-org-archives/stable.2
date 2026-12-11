@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985754;
-	b=Hb/Q3qk5kEzqzmtMXvjY3aqja2Uhfash3MfKPdFk0I6uxKHOeH5xgwwzor5mGqnU1rLJ
-	 tZW4T5TgA9NZIHacPEuj/WJa+Zk5Apq9tpQZsMrStnHFePyVsGnzvmFmOYxTy9CQ7rSS6
-	 b2MFYK9XPno6lx7TPZymotgi2EK5e5HR8ulOTwu9NXN5KKVZ9uhp5Uk8h6VLM2o//Bk49
-	 BJ8kNY/tgUOnyytIb9lTu7p1BD81D1+s7dz9CAT8T2/y6dK5dMXB0MUmkhPjn+0hqc1eI
-	 VVn2ZInmSfObI6b/z+veekpkYYnGJ/pjqsDLZspkaiS7uJXaAmNRpw4SO6Ov8BawHKQ==
+	t=1796985761;
+	b=ERiR643tWcpdVT8/DvAT+SOnvYHYmnr0sQPhP0D47OKsiQYBD2wfpwsIgLe0cYbFmV0j
+	 gc2fBwsO32fHulEfE9mTByHZXQ4LyapH0j56zVTytJG9FULMhaCSiM3J5JfIF5ou/o0E7
+	 yaAipwY/vvpFTySBMZmN4LvpQ0kKFDfSp7bLypwVxI6srODb0ksWEXh9xWnrHrDy1nbn/
+	 1awnEF3uRweIqPqeD8ucIQfVKsJ5FRhyDS8GPzUcCIt5gN9ovvZfbE+3wZ1yvsnSDWLr1
+	 AAGACKOYjVM7a0ZXFcXJ+2RVyh66c2yeKZSYcYr96241F5KiU6xD8R9y3Pbrec3bFRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985761;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HzD0KDVvoXscuLS9fpyIEyBkjhP5WyZEMYkTtlib/pE=;
-	b=TpCAuWjWgLAWnGBY3UC0GkgLeIaawdRvIKG4W3CsDGDZZfx0B/wnakbzv2EgFQ/gPMnT
-	 8XJGWftveKCxdA0HAsUn4u5gyFpqsnRzlGEPR6af7+Vfa4Fsymh9hoyddSXmhq8NY9pMq
-	 ulkt2wnOmJ56WATqdRrcQ9hg6D7jmjSK0ZD4WKKDSfxJqLo0D0g/3m6Np2nXMeaQQ+8Fl
-	 1SBdqNqgW01pxKR7rIIbHBnthinTtuJnTNK0VhedGiSvQFJ126dw89vE6dIaGabXAY11C
-	 xLWoseFp9BugK34iwDkrraDtCQXyzNcZbvtqlU2H3+uEXVHHcqAiPtgUcjlCDDbVtDA==
+	bh=AFup84CKXk2XSe18wEvu1Eo2Ca+rDFaya+DZUrLnlnw=;
+	b=hQ98xSA3UBbGK9tQ+EFK6iacSIyGEB+KfueiuMoqUowyfYzVECsr4h5FjOCjziAPf9/s
+	 gLGDlbm5cXjsYqGj1tjxowWsvWHyBYCHf2G2+tScGvdnR6EH6QNPnTAzmeob8rsfWB/k/
+	 M2oiCpvjJcRkEPrurP1rMng4O/B06/S/Z+cXkpzvNywW5iIjN7F3JI6nLIAhv/CSXCQqj
+	 i2foTtN6kIh886GJiHOG9GuerjUaqGJWOEDt+Qg5ZINPcXM675DoqIBbkECYxnDKVYumZ
+	 ayP82lLwC+yU60EP2giyDwgHZ0c4i0aAcP9MfRThT5bdKh5TjG31OrLjHlM3Buv7Hig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ6mZt4h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E99C606A32E;
-	Fri, 11 Dec 2026 10:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CED606A31D;
+	Fri, 11 Dec 2026 10:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzFDK2+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA291F0093B;
-	Fri, 11 Dec 2026 10:42:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQ6mZt4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439B01F00A04;
+	Fri, 11 Dec 2026 10:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985754;
-	bh=HzD0KDVvoXscuLS9fpyIEyBkjhP5WyZEMYkTtlib/pE=;
+	s=k20260515; t=1796985761;
+	bh=AFup84CKXk2XSe18wEvu1Eo2Ca+rDFaya+DZUrLnlnw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WzFDK2+8Trn237Jg12tyB4laNEb2wJmhN7MhXBBs94YIMGimsUPkK6oa7fokBY5MB
-	 1ZPyTKv/GKcOuVbAbyELtvgCCS/1DPwTZEsw3sniGnO4wjzO5ESesLq6Qk52zFKnN9
-	 V7VHPrh0cRQewzC9hK3I18zK1lqoen3vA586VT8hYHKElHYz+kES8MtB34Ved/8WhL
-	 ll4BMlLqeZfLEmdIMmmxpuJPHF6gL9Fmq+ikRXwrUX+S1KB+0IKqye+5w+cfCTeqWV
-	 IeLutnQuG2H342opZwnv9BH38Hlp+cSAdYw/JaNp6aW+QIuKJVBNfuJjFsR2G3l6jV
-	 jEHNE2ROgPKqA==
+	b=VQ6mZt4hjKmAeLW7GV5M0mAXGRc2FVR8bufyppz5OFiRzwSC/DwLd6M6D3Ij97tX5
+	 meZgMuFpc4v8k9QFqAdxvZ/Z+JvTNRfSYRjOWnOOfoPAUsM/5yOG9mnZ6wSIWwWJAR
+	 hnWeg6RY54H6wzjp06VGRD33h9UwMJUfZjsqPIddMVU/vLa5ix72tdbFENpbAioKlj
+	 o6D+1E7SjGWgzyR3Y2jgm1k0xt0SKKk8Jxiylu9KHe2HQi16DVAfNqtw6nKRr4cxD2
+	 A+gdVJZ9clTdq+0GfQUU9j969zeLakxYRMzVaKfTZj6IAcm/QhBkY/KalCiybEnPk8
+	 MIit31CyAkKSA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
@@ -48,9 +48,9 @@ To: lee@kernel.org,
 	op-tee@lists.trustedfirmware.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] tee: qcomtee: Defer tee_device_register() until probe initialisation completes
-Date: Fri, 11 Dec 2026 10:40:33 +0000
-Message-ID: <20261211104200.3403178-5-lee@kernel.org>
+Subject: [PATCH 05/10] tee: qcomtee: Release callback input object references on early invoke validation errors
+Date: Fri, 11 Dec 2026 10:40:34 +0000
+Message-ID: <20261211104200.3403178-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211104200.3403178-1-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
@@ -65,58 +65,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-qcomtee_probe() registers qcomtee->teedev before allocating
-qcomtee->wq, opening qcomtee->ctx, initialising
-qcomtee->xa_local_objects, and querying the QTEE version.  If user
-space opens the device during that window, ioctls can dereference the
-uninitialised workqueue or xarray.
+Callers such as qcomtee_object_invoke() transfer ownership of QTEE
+input object references in u to qcomtee_object_do_invoke(), relying on
+it to release them via qcomtee_qtee_objects_put().  The three early
+-EINVAL checks in qcomtee_object_do_invoke() return without calling
+qcomtee_qtee_objects_put(u), leaking those references.
 
-Register qcomtee->teedev only after all driver state is initialised,
-and close qcomtee->ctx on the registration error path.
+Call qcomtee_qtee_objects_put(u) on the early validation error paths
+before returning -EINVAL.
 
 Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Closes: https://sashiko.dev/#/bug/linux-3f8363f0-a31c-45d7-93bd-4688fa9eb7f1
+Closes: https://sashiko.dev/#/bug/linux-37b1a606-d2f0-411f-bc35-04267b8f4624
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tee/qcomtee/call.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/tee/qcomtee/core.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tee/qcomtee/call.c b/drivers/tee/qcomtee/call.c
-index c891226fb626..bc8c8aa02bda 100644
---- a/drivers/tee/qcomtee/call.c
-+++ b/drivers/tee/qcomtee/call.c
-@@ -726,10 +726,6 @@ static int qcomtee_probe(struct platform_device *pdev)
+diff --git a/drivers/tee/qcomtee/core.c b/drivers/tee/qcomtee/core.c
+index 8567d2954a31..373cb4a3ba32 100644
+--- a/drivers/tee/qcomtee/core.c
++++ b/drivers/tee/qcomtee/core.c
+@@ -891,19 +891,23 @@ int qcomtee_object_do_invoke(struct qcomtee_object_invoke_ctx *oic,
+ {
+ 	/* User can not set bits used by transport. */
+ 	if (op & ~QCOMTEE_MSG_OBJECT_OP_MASK)
+-		return -EINVAL;
++		goto err_put;
  
- 	qcomtee->teedev = teedev;
- 	qcomtee->pool = pool;
--	err = tee_device_register(qcomtee->teedev);
--	if (err)
--		goto err_unreg_teedev;
--
- 	platform_set_drvdata(pdev, qcomtee);
- 	/* Start async wq. */
- 	async_wq = alloc_ordered_workqueue("qcomtee_wq", 0);
-@@ -757,6 +753,10 @@ static int qcomtee_probe(struct platform_device *pdev)
- 				      QCOMTEE_FEATURE_VER_OP_GET_QTEE_ID,
- 				      &qcomtee->qtee_version);
+ 	/* User can only invoke QTEE hosted objects. */
+ 	if (typeof_qcomtee_object(object) != QCOMTEE_OBJECT_TYPE_TEE &&
+ 	    typeof_qcomtee_object(object) != QCOMTEE_OBJECT_TYPE_ROOT)
+-		return -EINVAL;
++		goto err_put;
  
-+	err = tee_device_register(qcomtee->teedev);
-+	if (err)
-+		goto err_close_ctx;
+ 	/* User cannot directly issue these operations to QTEE. */
+ 	if (op == QCOMTEE_MSG_OBJECT_OP_RELEASE ||
+ 	    op == QCOMTEE_MSG_OBJECT_OP_RETAIN)
+-		return -EINVAL;
++		goto err_put;
+ 
+ 	return qcomtee_object_do_invoke_internal(oic, object, op, u, result);
 +
- 	pr_info("QTEE version %u.%u.%u\n",
- 		QTEE_VERSION_GET_MAJOR(qcomtee->qtee_version),
- 		QTEE_VERSION_GET_MINOR(qcomtee->qtee_version),
-@@ -764,6 +764,8 @@ static int qcomtee_probe(struct platform_device *pdev)
++err_put:
++	qcomtee_qtee_objects_put(u);
++	return -EINVAL;
+ }
  
- 	return 0;
- 
-+err_close_ctx:
-+	teedev_close_context(qcomtee->ctx);
- err_dest_wq:
- 	destroy_workqueue(qcomtee->wq);
- err_unreg_teedev:
+ /**
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
