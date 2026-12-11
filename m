@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953817;
-	b=xkzdQg24eE4eccWUzOVgN2TmdGOugxsEInfOTlQTleXpLNywmWgmlmIRkY2wZjwkbo5Q
-	 mnXvop2/N1F3IhklH5fxP7RIolDJYNPkHbhySOJrbEAh674sB3ILw/pVSFowRucl9zzbY
-	 SGShytTNp563uSP3BtGKptnCel1ZVnRd/SCA878onKJ1PPcmVLfrfzZCW60iteJiAIGep
-	 beZVDdoDQJD8lK8bex2SooOLu/LHbO/dBHzKcP3uOgwT58DWZnsOj2j/wgnCGjiGQbkXa
-	 bXUnpZ68+FxuUwqf9QLvehKUtn/AI6/rxVo4S86Udqm9ttde0LkHa5WrMdkRXbeVfWQ==
+	t=1796954261;
+	b=wohPzvyHcfotEUNl5aFhr8ngzpWXNt/0lZxTZjMLexsIjrhRMQK2Q9ZYHKg8DMzqsqE6
+	 6yTWZlPW+M9nipTzjfPIk9skbY4HKtA+UK5QCkU7JbO6ZM7rcrwCjZHWsKFqdqwMnsRsA
+	 ZZraa1BVI3xcABHzOn+MgT8eX6/f9HG6ahY++aNo9FlPwx6YRRuihcWwIJ+ZqHOlrgBo6
+	 xBhmSj/WJQqnbkCWo28klo0kMOW9qc/dLBFR3Ax+WtF2fg2sWbOgn3mIJqj3NEf/QvlTe
+	 wnB1x+H2IwnGOPwaBAOKXlZe1BVxvdPJKi9FaCM9DBdHInc3kfPSRjNbpIWxY7Oet3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-	b=eetYRVQZaUIf2bIlGw+DZl94ztQ/DVjyCg7wyKCZxbR562FQ6QoVzxMzTDTsB5krwbcu
-	 jaZE9xVE3wzmRSVjOv6GgzVVS7TQ74F5TzN0V1KPvTkxIYZNj7t97XidZDR5iuS4H9xd8
-	 nHk8vpm0OiQb0M/EKloUfgjIp0t2lsD0eXmDUg30zbkLWBoqKct/KDhzlFuMiibU5agVJ
-	 1dY/mfdnSzcuyqzjR9/Az9p3INyckyEV6HwAurMSk16Xbr0WP86M6+IXmbfY4AqhxoWcc
-	 b1yNp6mwDskNqnAWiQm7bXAszxc4KejEWbOXBGYObnr8kRZ5vbuwMCkDsaFRJmZdvvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954261;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+H4eRItwmA+mu/FGEp7M1oNrlIq3OUW5rvd9XsM0l/8=;
+	b=C10PIL8z5MhGsoTr6qIkaHXCqMvMPWCHW8FtFb5uRQvnYD6rzFt+HHItSYEhd8sGyXYb
+	 rQfz6yl+KUOgMzs4qMEazaKdefPHmNkfI2u3eT+dBnB27dv+CqMy2vw5MpzWActomHbS/
+	 z2tjTPypx62dg/cHBPq2Zosl2pu10L368LL8Q9vXXqBqnCfzjC7GGnzB9K24qBaGnSw+F
+	 CMdFt9GB47z+ZZ8RGBh8d9Q0jk9r62Vw4DkWDiL3jlbKubvml8q1GugsX0vXkXNlhx6Kx
+	 F9NNv4/FBBttX8s3F8FkV78WgAGWi6SIGqcE2TrS0z4FvQ0L7/EvzfdT0m0XdAOQ6JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRvXvp3w;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CbVOG2SN;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D2F606A32E
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D2F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F9B606A695
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 01:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F9B606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRvXvp3w
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso278602eec.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 17:50:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CbVOG2SN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953816; x=1797558616; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-        b=MRvXvp3wHro2dNYVfMlznfMRP0hqSLSfWwvMikcU+/jw60o1yZpM5T9m7OTSOTGYYr
-         3GVt3QRu0pmZpoSP90qMhZcr7f7OtaZPyrz5VINQ9cV1SEJSgshqSxmDYqz/xg44+gAh
-         /aOIrpbSTGC6nVJcx639x3PK9K4jf+XA8PXGcYYZhqSIXCwnqG2MPm4h0dfTy2ciX2Om
-         ilw6SwElJgrg82xbtIYyC/pUNR9uzhhBcbsc0uWV082849QMsiAvt4+AKb3x5LCxiM/o
-         cGDw1qR+gqRilsZKpl4lgi61dnvZHqOPsw+7sgN7jxDU6tCmLQpOgyYUcWgfZO9s0LrJ
-         CIrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953816; x=1797558616;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-        b=qO8NbDZqTu4P0m6cA+Pa8Ng+11NV0zfROk6ldwtlwZsoSliHRI/IcXDFVT6vmCNLPM
-         tCIPt4Dc+hgkaUaasCibBCHriSx5/zikZ4KQjolJbPIVyNPeLlOpf911R+c4zGOpcMjf
-         RsMlI74+lcOtqIV4oNMcFqMhknWyO6YAvRUJkdK25445s1IrmylcUmsvTZP049AhIzUE
-         BdHpd7TtTfiyelBVE2hCNH3HseiMYFgiaJowkOaws7DmDgC7043QLPF2WgHnD5Ed3LTd
-         +qP09+gKDNYMiqj3PBn4izTop3Q9P1RdKjZka3HoYomLjBYrYk4DQXzO8iKnOg54MghZ
-         fAjA==
-X-Forwarded-Encrypted: i=1; AL+hErErC41CHmp7u0GX7D2Yxyd5WpjYeg5ckQTx4ykIRU1p7XxqbgQ4Rl1aHbpmZMuOQRLpnb+PeOU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6/DlIgwDgqHFEq3SBQRkb+bWjio5h9TQiBsU7N8qqWOohGprM
-	hww1ZG3cudf8Fvqz5FumNFF/09tSCrm+6L2Z32lxchgWwX7tflvAWebbcOaEaQ==
-X-Gm-Gg: AZFdTZcSqsrvfPrlNcFYhmpTEyLbBX3hXdl7tjFHSULm+lnFZ2d90yGwY8JyTv3PYUY
-	683m4xD2tkeNj/3CzQQ/VxZmq+0UaJnbeFiiZcbgiNO7d8wrSwU/eNa3Y7DT/69xXB5egnOi5Yo
-	bRItHghb54trPY0vUXkFcvWK8dvdqDkwN7Ivgoyj3BL1gEaRRfC/xdauTcqSehZD5Bm1zPS8xfD
-	a4rPWEjIPVOHC7/x7ZrLhu4ieva414vHfn4atvE/WrHb9bblwl2ut6dbNYlQb3O/ozWLkBp9jBO
-	7+F6tnvMFI3DgDYTgzHmhrC4xhgpqpmf1skUNCXPVcfhVgrVsC32kffACHcxMYE2kqnR/1in/gi
-	yal2rtSKOBM/zMPgzWxiaed5fY0RP73A4DyVZ4OnhCkZoEpBfRhGVR1JBqbbdba7yEnMN56av/1
-	tiAsFDJg4V5e0FqolIdr2O13V0VVDrtGrxE0/z2BfgX+yLLIlgYDHlgb9c1omIr2xuTLi4/pBDe
-	lqqgkS2TZwDF8p1Bl1xve7GFFdmVelvdepedW9Evw2BetwaXocx6vglTrN0qVxxbplNacM5rMCB
-	zAQmIULUyXd81cqPee7g2Mpc4a0chGIuQ4w9
-X-Received: by 2002:a05:7300:4306:b0:386:319b:fb0f with SMTP id 5a478bee46e88-389e36af8aemr1095704eec.38.1796953816176;
-        Thu, 10 Dec 2026 17:50:16 -0800 (PST)
-Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f1be4sm389445eec.27.2026.12.10.17.50.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:50:15 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796954261; x=1828490261;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=+H4eRItwmA+mu/FGEp7M1oNrlIq3OUW5rvd9XsM0l/8=;
+  b=CbVOG2SNeX+lSr3giyqUPr0NNh03eFkoJNgXw6FdPudiS431m9uT5nT4
+   tPcENrkGYeV4w4R9FiC1j4DtlZiV76imtDzx+Grh8/KqhzC1SL5L7yC1n
+   qj5PzJ5NkyVzqktr2j7B78BS/X8SHp1/ZoCfzzDf/pv9QUX4Gu1+uUnrz
+   VknWgA6k93AgHWr2/BRKn6/pOYBcHyc/S9m08W7P6MTyIDg6Wen+CPE9C
+   ZoHepkIhB3uNcXya4M8LGmxYwiqgDr7ijO0XZk99yR1zWRg+z5ruj8S4O
+   WngsSpSJUOe83RF/ySPmS8RLezNvjTEaMrqROtB9dZp7zMjyldjfQg0Aw
+   w==;
+X-CSE-ConnectionGUID: JvYuEUSFS6mHSp96Ji/bPQ==
+X-CSE-MsgGUID: nT+zwVNSTc6FupK/BlLIRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5958262"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5958262"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:37 -0800
+X-CSE-ConnectionGUID: ms7bBT3dQCyD+K0PAeuH1w==
+X-CSE-MsgGUID: 4FErxtVeQbCacrvajWhcCg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="7228855"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:57:35 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: mt76: mt7996: bound short firmware log events before parsing
-Date: Thu, 10 Dec 2026 17:50:11 -0800
-Message-ID: <20261211015011.2959371-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v7 21/30] drm/xe: Don't DMA map tt pages after device unplug
+Date: Thu, 10 Dec 2026 17:57:19 -0800
+Message-Id: <20261211015728.724000-22-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211015728.724000-1-matthew.brost@intel.com>
+References: <20261211015728.724000-1-matthew.brost@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,73 +82,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mt7996_mcu_rx_log_message() only validates sizeof(*rxd) + 4 + sizeof(*tlv)
-for unified firmware log events, then advances four more bytes past the
-TLV header when computing data and len. A truncated event between those
-two lengths yields a negative len passed to %.*s and
-mt7996_debugfs_rx_log(). Likewise, mt7996_debugfs_rx_log() reads a 4-byte
-magic without checking len >= sizeof(u32), and fragmented skbs can leave
-header or log bytes outside the linear area.
+xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
+non-exported bos are purged and exported dma-bufs are moved out to
+system. However, nothing prevents an exported dma-buf from being moved
+back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
+xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
+re-establishes a DMA mapping for a device that is going away. Once the
+pci device has been removed from its IOMMU group, unmapping that tt on
+dma-buf release dereferences a NULL iommu group.
 
-Linearize the log event skb once with skb_linearize(), validate the full
-4-byte post-TLV offset, and check len < (int)sizeof(u32) before reading
-FW_BIN_LOG_MAGIC.
+Refuse non-eviction moves to TT once the device is unplugged.
+drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
+under their dma-resv lock and the move runs under the same lock, so a
+mapping created before the unplug is evicted, and any later move to TT
+sees the unplugged device. Evictions stay allowed:
+xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
+SYSTEM, where the copy out of VRAM needs the TT mapping and the final
+TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
+migration failures, leaving CPU access in the system placement.
 
-Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+v6:
+ - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
+   needs them to move exported dma-bufs out of VRAM (Sashiko)
+
+Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c | 2 +-
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c     | 8 ++++++--
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c b/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-index a39ceba..3019726 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-@@ -1036,7 +1036,7 @@ void mt7996_debugfs_rx_fw_monitor(struct mt7996_dev *dev, const void *data, int
- 
- bool mt7996_debugfs_rx_log(struct mt7996_dev *dev, const void *data, int len)
- {
--	if (get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
-+	if (len < (int)sizeof(u32) || get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
- 		return false;
- 
- 	if (dev->relay_fwlog)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 73d107d..a934428 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -682,21 +682,25 @@ static void
- mt7996_mcu_rx_log_message(struct mt7996_dev *dev, struct sk_buff *skb)
- {
- #define UNI_EVENT_FW_LOG_FORMAT 0
--	struct mt7996_mcu_rxd *rxd = (struct mt7996_mcu_rxd *)skb->data;
-+	struct mt7996_mcu_rxd *rxd;
- 	const char *data, *type;
- 	struct tlv *tlv;
- 	int len;
- 
-+	if (skb_linearize(skb))
-+		return;
-+
- 	if (skb->len < sizeof(*rxd))
- 		return;
- 
-+	rxd = (struct mt7996_mcu_rxd *)skb->data;
- 	if (!(rxd->option & MCU_UNI_CMD_EVENT)) {
- 		data = (char *)&rxd[1];
- 		len = skb->len - sizeof(*rxd);
- 		goto out;
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 216d6c8fad1f..5b7bb9f2c3fe 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1815,6 +1815,20 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		return 0;
  	}
  
--	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv))
-+	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv) + 4)
- 		return;
- 
- 	tlv = (struct tlv *)((char *)&rxd[1] + 4);
++	/*
++	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
++	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
++	 * create new ones, e.g. when an exported dma-buf moved out to system
++	 * is migrated back to TT by begin_cpu_access(): such a mapping would
++	 * outlive the device's IOMMU group and crash on unmap. Evictions are
++	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
++	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
++	 * the final TT -> SYSTEM pass drops it again.
++	 */
++	if (ttm_bo->type != ttm_bo_type_sg && new_mem->mem_type == XE_PL_TT &&
++	    !evict && drm_dev_is_unplugged(&xe->drm))
++		return -ENODEV;
++
+ 	/* Bo creation path, moving to system or TT. */
+ 	if ((!old_mem && ttm) && !handle_system_ccs) {
+ 		if (new_mem->mem_type == XE_PL_TT)
 -- 
-2.43.0
+2.34.1
 
