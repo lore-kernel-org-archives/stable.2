@@ -1,72 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002111;
-	b=u1Ip92FXVSJOJAxcJApF2vacTcyhwYI99DwjWkp/ek6N/jqADKzf0wbmrcnsKSWmuY24
-	 Zxqmpl39lrYfoN6G/Gti3PdXlFZfPbO/4ZdEMuwVrSYqq+VEEJgnw8VUTkzn34876wtuU
-	 EHh2Q5R2TvNHIJmP2hqd5r4mWb9xGgnfHOiLoTRr9VMGRRcziwdc80/Lb6upVsxJYLhxM
-	 wl195G8MRwxzYdv/gJwC20vQd90hpgM3swyGFCwl2zRMD36oHFxKRUGa0yjJd9XKeLZt7
-	 GVu29J1HD6LZqvnjVRy9HMJ7lQZfzEGoctZQyr/Lyv2faCph5M1pYV9mBCMoB8bhc0A==
+	t=1797002417;
+	b=nYVaHPcSPX11m2YfWj8SgInAHWY/jfrDzblaII7p4qDIHOxnSSGwxJ1n5d7j8/6fdRKH
+	 uni19eSwIQYyHGBEWG33g6Z9ks9t0bSMi/kDOjxbWzo/Uq8vRlt8ssBbKNGVX7pCytyWW
+	 2wqYS5AQPz79rGX8Ix0kWLSLiwS5j+N8TP/lKloStNF142qDN9+BWlBTHOWSG6oJN3Azy
+	 yIqCjiPuqSiJNyH9qLceypEGXG59/YNDsBrLHT8eSZ/4yIm79kYv8H+oU6gcN5utCSsXQ
+	 TvKM3Sz4CQ4KowvgR/mkuXwJ1ZZv09INyEZ2XqlysvnpXYMIWGjMv2VvIqJaCj4P3Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002111;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
-	b=TRuBE8ouTqzF1Rlx3xym7/lpvh9lynDJ+ZOdybUr0GdlnP09MseHuA8fRpIWtqNHd/wf
-	 qhppgbc9vMW9fh5hDjhO1TvkZKmZzZcCrdJ4U3hLgYM0Mj8GHAENRI8wvOxICnEqD8mq8
-	 1rAM2EqUf/qO5F3pG5zV143BwMwb/F1cU6EXvIGE3tlr3SE7P44zat3usL53+Ci7cnX3r
-	 pbjLjxm7w76JEoA+XTR4ws9IDxKgv9+P6LP4pdhUad9ghE0S175t+eX/HeARR/ihtUeEZ
-	 xWa9+uY8FAUlzmBfScqrip3UkYZvkSIR9KLkTIkUREAfpZXDB69K/XRtLXhNOvR8S2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002417;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
+	b=IKjGIbLxj9uIAQKKQvDKMRt1EZCpy1g4yfT625JwVKbYnrMr/jfqrKJMTR/D1fjx9Rca
+	 VoKAKsnNMPY63c6niUJ5esT//koQoP+es5fVCBoyMtntWCRqSjIWLAr/juCapvjgDg5C2
+	 EW/GLOj9XpGIQe6RSFOLbq7tKWUB8Z86ojUj4kN0GLt5oeROWDOy4Eu2DZE3hdOgc+u8I
+	 UorEfeE1crW04/k/Z9uRUHtL3Pb8XQ5jVvBjT5NJsz3RoNSm7QEVnQbXaxxSncYIksTX5
+	 eLy/inYPVn6PTm4HqXMAAuAV3eQE8pFGrPIbVMR5HnAqWfLcgBY4lPYX+7LHnBQOrDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64A7606A327;
-	Fri, 11 Dec 2026 15:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816EF606A33E;
+	Fri, 11 Dec 2026 15:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816EF606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x1T5SivI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925281F01562;
-	Fri, 11 Dec 2026 15:15:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797002111;
-	bh=5lfLIur7dfT226ckubOwqMfoqo8N5A6Ab2MCz9eGe2w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=x1T5SivIITF+3wviomKIeayLKkBtxMWig+bX/4tGsxmOZVq/UpruvuaIpTZNIyNRk
-	 XvAD8O1iLm6fu0i3uSunNdqdxNmt9lInRsgiSMaI8IAA5eftRWhdfPxC4vqstGutX3
-	 9NglD3xuMEhNLjAMtZdf4f9uI0yljr6lL//iLX1Q=
-Date: Fri, 11 Dec 2026 16:15:08 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Poil Zero <poilandgginchi@gmail.com>
-Cc: Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Message-ID: <2026121102-deserve-employer-210f@gregkh>
-References: <20261211-binder-review-13-v1-1-46874d536171@gmail.com>
- <2026121152-glamour-hunger-82ae@gregkh>
- <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AUv6Bbhs
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f12adf;
+	Fri, 11 Dec 2026 23:20:10 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] misc: apds9802als: init mutex before publishing sysfs attrs
+Date: Fri, 11 Dec 2026 23:20:06 +0800
+Message-ID: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,53 +54,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGdLfDcP8H4T=RYLyHWfJHCyLccAPrT5G2=0Tp8iKduvkE=PEw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b0b88003a1kunmbed87cb0e3b9c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTR9DVkgdHhpCTEhLGk4aTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=AUv6Bbhs9LNBR6PLGuKm0aML3bu2BKLFmtPBnp3clQwlyih7U37WqWplFWffjLaKoSl/o93aU1+6+GjLu8nqD7N7hyb8+4y3zDcmP73CEzvnNhxbXBZM1wyeh+W30aK8yjF1Ojlkhn8Cd1Gi1iUHfYx0kO/kI6Q5iaOpp2L8dzQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=ue+9gVRnUzZM8RGiyEArxcqi4dkYAbASa/wB1QNHvRk=;
+	h=date:mime-version:subject:message-id:from;
 
+apds9802als_probe() calls sysfs_create_group() to publish the
+lux0_input and lux0_sensor_range attributes before it runs
+mutex_init(&data->mutex).  data comes from kzalloc_obj(), so until
+mutex_init() runs, data->mutex is all zero.  The attributes are
+visible in sysfs as soon as sysfs_create_group() creates the kernfs
+files, so a reader of lux0_input (or a writer of lux0_sensor_range)
+can reach als_lux0_input_data_show() / als_sensing_range_store() and
+call mutex_lock() on the uninitialized mutex while probe() is still
+inside als_set_default_config().
 
-A: http://en.wikipedia.org/wiki/Top_post
-Q: Were do I find info about this thing called top-posting?
-A: Because it messes up the order in which people normally read text.
-Q: Why is top-posting such a bad thing?
-A: Top-posting.
-Q: What is the most annoying thing in e-mail?
+Trace (excerpt; the tail of the trace, including the userspace
+register rows, is omitted) from a v7.3 test kernel with
+CONFIG_DEBUG_MUTEXES=y, with the unmodified apds9802als driver built
+out-of-tree and bound to an i2c-stub device; the reader (cat) read
+lux0_input while probe() was inside als_set_default_config():
 
-A: No.
-Q: Should I include quotations after my reply?
+ ------------[ cut here ]------------
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/82
+ CPU: 1 UID: 0 PID: 82 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ RIP: 0010:__mutex_lock+0xa49/0x1500
+ Call Trace:
+  <TASK>
+  als_lux0_input_data_show+0x3f/0x110 [apds9802als]
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  copy_splice_read+0x2e5/0x590
+  do_sendfile+0x5a2/0x670
+  __x64_sys_sendfile64+0x142/0x160
+  </TASK>
 
+On kernels with CONFIG_DEBUG_MUTEXES this hits the
+MUTEX_WARN_ON(lock->magic != lock) check early in __mutex_lock() and
+raises a DEBUG_LOCKS_WARN_ON warning; the read races with the
+still-running probe.  On non-debug kernels the zeroed mutex happens
+to look like an unlocked mutex, so the lock silently "works" until
+mutex_init() reinitializes it while a holder may exist.
 
-http://daringfireball.net/2007/07/on_top
+Move mutex_init(&data->mutex) up next to i2c_set_clientdata(), before
+sysfs_create_group().  mutex_init() only needs the data pointer, which
+is already allocated at that point; the probe error paths are
+unchanged (nothing before sysfs_create_group() can fail after the
+allocation, and the original code never calls mutex_destroy()).
 
-On Fri, Dec 11, 2026 at 10:44:56PM +0800, Poil Zero wrote:
-> Hi Greg,
-> 
-> Thank you for your feedback. We are sorry for the confusing submission
-> and the extra work it has caused you and the other reviewers.
-> 
-> We're a university research team studying Linux kernel drivers written
-> in Rust. Our research builds on the work that has gone into Rust for
-> Linux, especially the reusable kernel abstractions that make it
-> practical to write drivers in Rust.
-> 
-> Rust Binder has been particularly valuable to us. It shows how Rust's
-> memory-safety guarantees can benefit a driver that handles much of
-> Android's interprocess communication while preserving the existing
-> userspace interface. Thank you for helping bring the driver into
-> mainline and for taking the time to give us feedback.
-> 
-> We have limited experience contributing kernel patches, and our patch
-> management and submission were poorly organized. We will read the
-> submission guidelines and b4 documentation, organize the patches into a
-> single series, and resubmit as you requested.
+Fixes: 22d96aa59cf1 ("drivers/misc/apds9802als.c: ALS drivers for the apds9802als")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/misc/apds9802als.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
+CONFIG_DEBUG_MUTEXES=y, with the apds9802als module built from an
+unmodified v7.3 source and bound to an i2c-stub device via new_device.
+The probe window was widened with a test kretprobe module hooked on
+als_wait_for_data_ready() (the data-ready poll inside
+als_set_default_config()): its return handler busy-waits 2 s on the
+probe CPU.  Reading lux0_input inside that widened window produced the
+DEBUG_LOCKS_WARN_ON above in 2/2 runs; a third unpatched run, from an
+earlier variant of the guest script with a shorter delay before the
+read, triggered in the natural blocking window (the ~330 ms data-ready
+poll, before the kretprobe widened it) and warned as well, 3/3 in
+total.  With this patch applied, the same test (window still widened
+and entered, attributes created, chip init completed) produced no
+warning in 1/1 run.  The patched driver builds with W=1 with no new
+warnings.  On master b3b75d4f18c4 the probe order is unchanged and the
+patch applies; on master I only ran checkpatch --strict (clean apart
+from the missing Signed-off-by, which comes with sending) and verified
+the ordering by inspection.
 
-Please take the time to read our documentation and get some experience
-submitting "simple" patches before attempting to do real stuff with lots
-of different commits.  Otherwise you will just make everyone grumpy and
-have them ignore your future contributions, much like you would do if
-you were in our situation.
+A reproducer is available privately on request.
 
-thanks,
+diff --git a/drivers/misc/apds9802als.c b/drivers/misc/apds9802als.c
+index 1488e28819b7..f5f47c5cab32 100644
+--- a/drivers/misc/apds9802als.c
++++ b/drivers/misc/apds9802als.c
+@@ -223,6 +223,7 @@ static int apds9802als_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+ 	}
+ 	i2c_set_clientdata(client, data);
++	mutex_init(&data->mutex);
+ 	res = sysfs_create_group(&client->dev.kobj, &m_als_gr);
+ 	if (res) {
+ 		dev_err(&client->dev, "device create file failed\n");
+@@ -230,7 +231,6 @@ static int apds9802als_probe(struct i2c_client *client)
+ 	}
+ 	dev_info(&client->dev, "ALS chip found\n");
+ 	als_set_default_config(client);
+-	mutex_init(&data->mutex);
+ 
+ 	pm_runtime_set_active(&client->dev);
+ 	pm_runtime_enable(&client->dev);
+-- 
+2.43.0
 
-greg "drowning in llm-generated patches" k-h
