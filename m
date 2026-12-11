@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796955755;
-	b=KZPTFsdsWzPXrHXEIAoS1tnZDP8d1ZsneOWAVnahQ0F/twilrj2s2nfMPpOVo8SFkC8R
-	 t9charV/CzFqrFISLm3UGpQjB/nsJ2zDrD8ApOIN0kmEOGObEALaDtbRgDqgUw+zrt4fb
-	 WEoOP8yuEcd5Nm6roShcyzvDKidKGpuhBDaGD6QzoUypCj/JJf88JomZiSGIzMzuaYQRe
-	 wuC5/IQnGgWmn/USmuaVFWDZhY5dZj1C4+3+IBp3kyLwCcKq2XuYE9PQUjoQHEeQhLNfB
-	 rwPX7RWGh2FqUNgTXO58AFaXqRgO7VIXrzU/9IjIZVrsIkFjyVmtsCVeXJcMOvPY4yw==
+	t=1796956321;
+	b=w8HknfSJiXRT8i7HudZJsSImcbq/1Y2rnB6LG0YUEFym2i+7bxI1wX2XVxl3Q5p1mfJJ
+	 j6+jmW03uK3sGhJusjKTquS2QumqFBd6oBRCsAS1GVXl31bRGniXTh07/wSTrk8EoHcBW
+	 8Dfl5th7uB6DKwk+rKPPsjQHIsKvxrHx9qKSHqJOO4XTQ0pxgwjzQ9O3nPl3CdzcXqYQ1
+	 /3ayn5A6d+YfxaqCCLY3JGRnRZOMKpiQW28C3ldB2BziSPDUQ3kVQKgPvOafXv1YCX+cq
+	 0jsAgchpzXKDih/P5LQXu+3IO9EkGHRE3qa7DrAjyOcgJRp0SUfwq15POnoNzQ52GPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796955755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=BDmM0XxCTUnzAOmkfIQK0ngOJ8NM3P9v1mUmgV9XdJ8=;
-	b=xGEZnWNLc+zKHpxXM6psVCN967ysMZEI/k46XK7QLWJP+Uw4gqFwAciXtgYJ3Y9Rgrq+
-	 9N/J4qt2GndI7fGCFXvys9wUr24WmVkeEDNyDBqyCTLVO01VSYUMqQQqNbE0RV9DuVLHd
-	 78kIE1OJsHob3gw+hJYcjGWkElKGozOzQ4kXgiLtyUWGlBZkXaUj69q2TD8iTw5g7PCot
-	 BdS+OXc9rX14elEagfSj+KPachD7hKxhlvd6wH5Bzjg40YuAu1VJU/SP/x63/kV3Fy8IX
-	 pNZDJH8r2+zbkIDmNnmy3PDOUJlk8i7Xfn4KJbVAXYabbxIrPYkJ6gls386z7ficp/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956321;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=y3fOvnRcLg6VfWNGmxdtQ0KwAKLo6AssKb36YfzPhjc=;
+	b=pUEAKj8qS51SWFKsfx7rdVpCfUAovS5aogYmZDDhscP3OOy8zwUSZmQypOgZ7ADeCLMp
+	 8FQ/9iLGEYWNc8caqit7HWNhdrrwhmkSYsx3u6rzOj5ayv7QxYg9+sIknDq6hwWOdrx0s
+	 eUPEkn52oKpzPuMBUBiZRVvrmsnQyobepPWcPGtsaL0ZZUJ4DoWvn9uy/kEAIyWl8aFRg
+	 T/JzNtCkq0H4OSwAyvm92hJyUF0Q+55kaQt1aE99xAeoDnb2ffHc5D/skRwSegQ1BvaZU
+	 T2oGYhjxVHua50CIxKIzl79dsIPUKWl2Gs69QQMTd5KHsk1iIr7PwQBM6xp3TnH4nzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LnckncD;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW;
+	arc=none smtp.remote-ip=91.218.175.113
+Received: from mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6C6606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6C6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7782F606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7782F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LnckncD
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso231945a12.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 18:22:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796955754; x=1797560554; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BDmM0XxCTUnzAOmkfIQK0ngOJ8NM3P9v1mUmgV9XdJ8=;
-        b=0LnckncDPtzizmpYyu1UQd/MhEjyz1A/KXe2zA493dZYBlMVtULxI8FxwKg98LdpHS
-         K6rKZt1/nWVgn9WJyYimEngZJlgRbsxeNvdpJfjvurlz/J4FXfdeMZKSBKwDvBvyPfjf
-         daEA5YOKtTLoXmtYm3q/QZ5aGHASOxEz1eiRlKDpBN9XwnvR30agEzl0J7hN7+grcH6/
-         q4Fs8zVNDIgwuEQHvCpxaqa6H+mfO7P5Q3r0wI6H6x0Pj9A6LysU851uH+u+lFs/x2kJ
-         8rzfHUynUaZZqMS0cE8h9wZUhA4qaF0sTtRn8NXyufyozrY1bnU9nGbRAeZ+zDgOKxbL
-         aaKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955754; x=1797560554;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BDmM0XxCTUnzAOmkfIQK0ngOJ8NM3P9v1mUmgV9XdJ8=;
-        b=0uVqIwH96x6tkh19ffvUhyDHatxXwcgNxuU9yBODwPTLRUNrUhtsDmANQqDY2bpRis
-         hVJJAGIU2LyKnUtR7+nShjyXNb9GVxcfn25ochnF5Ys8aKqldm17zyMSmzUVO/PVprsQ
-         KfAME00OuY7hFZagF4HWaChG7Vynofccx3ITFemBLqDPceYzqF38DSkyTGa5/Nn9slli
-         1DE0/+cYKNvKR01fWRDubB4NEQNYnFUKpX7rK9Zcf/uE1VD26zsMknzD4UCbkAh6YWJ1
-         17OjjsSZ0stAESbNVY0uPbA4vooouE7kGCc+9VKRJDloL4BxhLe6LJI3M6m0h1WQqxrZ
-         b+Yw==
-X-Forwarded-Encrypted: i=1; AL+hErGgX/bRRWu836ZsSvPrhkccM6PoJfJcp/Ef3F9i6JFzXr3ejLyje6fw8nj8prTktMJ2bPYJ/zg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/kSmE558HTEtAoWRdIbhjpsmMBBjNdAKhJybI2SousVUEYrcNz
-	gGA+FzrIuN3YFJ4f3iX6oAdveSYb2IiyXTeB9cg3O9QMhGWJoc/6qYG7
-X-Gm-Gg: AZFdTZdy/JC1kcxh2CZsvIMb20ULpdJL7PFtwBvbJGTYEfb3OowxAAjcDglpbbFlkd1
-	39X+D9sVm+a03z6eVi0soNBiuYLat5ZxB0HG2clImyNt1szGNYjwcbLJW3VEbXv/gbYGLXUetq1
-	Fw6ohKeLmTZAtHo5G0dICjmK0+QgTkd2sQj32xZegjV9F4dHYgTcw/FgH093SFANEcOnlHU9L2c
-	MLMUfRK8vUaVuNoFCNwSTkeZRhE9tJ9RJXN4IYdqzW+s9Ob1o8gjgp4FK/mxRV7CksdTKJcUKr9
-	KIyT/AeEh2ZRjEjUKQ1HOIMLaZRQIb2gtUUOlJD4Ii9UBL6E4/U3Si04LmYz6TJ3XsOayrhU3gt
-	RmerF+s+Mb69WRr5GNr5WkP/SNPcAqft0qrfpSaFV/EUkbCt05OBsuL1b+6QOYY3euXz7qXspQd
-	ilYKHXOknXATLL2So+VKB89NdcKIHi8BX8U12V5SudTFRO+sqpt9z6d0rGFv8UnOVVA5sGKFs/q
-	nF7MiV/Qvm9j81dku7AheXYURmBg56PL1clVGHE9C0jloBMDmW8c3Kyi+s+dvHwdi3JVhYK9S37
-	LEL3oufRZw+lWvAUkEzcOkhnqTdNtm6hp7l06BQTPaw9Jg5ec6Hc7lo=
-X-Received: by 2002:a05:6a21:b97:b0:41e:7b04:bbb3 with SMTP id adf61e73a8af0-41f3218cf7amr1054476637.48.1796955754152;
-        Thu, 10 Dec 2026 18:22:34 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c772bfsm436789a12.16.2026.12.10.18.22.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:22:33 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:22:31 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: ernest.borowski.git@proton.me
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Baolin Liu <liubaolin12138@163.com>, ntfs@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] ntfs: zero the old end-of-file folio before the
- file grows
-Message-ID: <axteZ9aPo7utdxHL@hyunchul-PC02>
-References: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=r+45GIBMm3o4fGwjfGu/Pt7SYU6zSTUQfvoKPoPn2z4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796956318; v=1; x=1797561118;
+ b=l7ezF3OWcNzkH3giiGWl/PH01RUTJ83+6g21CvfOjVcofO0/7oHZxy842k6eY96MeGlVmrED
+ mwP3YjzTxlrabpjqdbT+BVaUA9wdMDeFf5enbOi70xX/LESCfm9hn4iZW7mwqwYOUpEqwdfN9Xg
+ 8Ndmz7EbgpD8i/C4pphpkUYQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 21140e69e76ce613;
+	Fri, 11 Dec 2026 02:31:58 +0000
+X-Mizu-Trace-ID: 21140e69e76ce613
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,15 +57,77 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-ntfs-write-pagecache-extend-v2-0-3d196ecae3a0@proton.me>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+Date: Fri, 11 Dec 2026 10:31:39 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Hui Zhu <hui.zhu@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-This series looks good to me.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
- 
--- 
-Thanks,
-Hyunchul
+
+> On Dec 11, 2026, at 03:39, Andrew Morton <akpm@linux-foundation.org> wrote:
+> 
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+>> From: Hui Zhu <zhuhui@kylinos.cn>
+>> 
+>> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+>> 
+>> [LLM-generated eye-glazing wall-of-words]
+>> 
+> 
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
+> 
+> : A memcg stat update which races with removal of that memcg can be lost
+> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
+> : 
+> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> : 
+> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
+> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
+> : check and the stat update.  The grace period which the css kill path
+> : waits for ends, reparent_state_local() moves the memcg's local stats to
+> : the parent and the update lands in the dead memcg.
+> : 
+> : Disabling preemption across the check and the update also fixes this,
+> : but it measured 0.5% slower than the revert.
+> 
+> What do we think of that replacement?
+
+Great. Ever since AI came along, people's commit messages seem to carry way
+more information, making them really hard to read.
+
+> 
+> All the words you sent are potentially useful to reviewers so please put
+> such material below the "---".  It is still accessible to interested
+> people who follow the patch's Link:
+> 
+> 
+
