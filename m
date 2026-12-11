@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008628;
-	b=YyiZzBN724Ag7d2YsLSD/RwylJ1vQ+YDkoEWMrWWqvqBELjHPDvbVXyQSHdqSRTCyL0a
-	 9+eRSNryp57x1bPgLfshErPeRGkyHE3oFRGMhuvf/0FyUSK3RitGAk8+9GROhU2gNBoSo
-	 xzILklKffjxz0ur6O7C4ealYsFcpFH9Z2j9mCsHaDrk/NcSFaZcgmLoRlehB95D+fREyX
-	 TYqqnRAX8UlUUTvzJpQHfMHCQsesgkjQ0ZgevcjIcoQJ/27CP8gDQDk+zhlb6gTvQDVJj
-	 ocqYGrxWSNhNA3TY/Ay93j6MLDZvGrrsiQWwFRO8zd072NdcaUdQ3hT91vjaY5O1/Jw==
+	t=1797009101;
+	b=GfI74F48/9Bo27f/rIez5r75hICZufXCq6YkVkgLReauzLT2UyEhtmXz3bPqV9nQXeTH
+	 XbjIsaf2qOkMOG+J7S1Omeo56k8fdnpzePAIs21nn2AENTDnbe8heNaQ0hnsocn1etXz7
+	 PXloJhVqRqXF6phSgE5q2mikdf+tMLqb5dLv1Bt2xatZYrYPYxysF2rCBo8Z5XWHT8j7q
+	 EhyVo/ul1+LNYvlcVKAsnJ0NWZ0JO8Iixsr70NIxYXWwDHoX7StA5vwOU+spPVR5OL6KM
+	 DZ5LAdx3q2/lByhoySoPJM4kUa/zGdcXefvYIkmoq36KQcvxY9/ij83x2zJdGvhsJcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008628;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
-	b=Hph3Tj86HnZwagRv+n3GjMqrNeyf77s14LD21PVMBryCPU1sOomE+44+ieVuEBvEudpY
-	 cqjPYH2j2FK6TGw7+rlsMnWW658bqotfbV1mCAgYT9cQaGqLhFfwgfTXykGtwSUUzh9Rj
-	 DuQvZnPYYzCow+9DlAFOntsD9rGpNhdSP0lsJaAYBk91LmCJqVxpmLnqWVM3xL/Nl9ATI
-	 jfELDEIcnViQ4gnyiYn5ifvh3hifr5q5kQRiMBtR0QFqhToTkwMUdt+lEWx4YOPNrceP5
-	 Ct7WMOlPOTRUZxUVIQljttM6WqTWVQ1icdPvu7XyqLxb5eEqn7gePUhB1ARGWzbkgvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009101;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JB/2Or5BUAhGE8JGm5XS+mz/6lCrOyAozDT9SFqxXhA=;
+	b=lOdcDATdAPSINVV5msKmyL9fV8dmBFw8bhLxkyVu/FGNCkb+4YS/Dzk3lCO5BHJXzbnC
+	 9mmqczHUYkvtksCAX9hjnZYl6HJxAjdtFr5zwxJvixdu+7QNpusbFwS4KfSZI+xu8xfgH
+	 ovVE1XTBMLAarLAJSTJwqAnkbY6WIMbZsRxZki7C3FSyoSxUYSuquaQmBPLZWNHjqyobh
+	 JzWe5/ATSvCNyc6BZf2kpBxfZT+/Ko87mByrHtB2Ypi/LAIhfQu2qmM+E8CT26iHkXoR8
+	 HfOd/9BHxqTcUmPzwGc0jXh5hKZsnlDYbVOii/IPnvRPnmmGCCAYvdUAHNQwGL/e3mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGlctCSJ;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g14Hdl1P;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BB2606A68E
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 17:03:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BB2606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83221606A32F;
+	Fri, 11 Dec 2026 17:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83221606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cGlctCSJ
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso12201305e9.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:03:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g14Hdl1P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797008626; x=1797613426; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
-        b=cGlctCSJe8R/Fbb9LJPr54N6ApHTGT9IDHiTPQjrD2lbcAZ+RuvfQVdxrdGbele/Um
-         u/QpezutrTx9L3uloadt8RZWDoDFhVJX6mWQho0f88ow/k1MCAmZK5CcLkrkOMYsnZ7a
-         lcTbyNQ+mrsV4BWf6pfJm/rr8iuZpVNGQPJrg1XW9m3BFNUlzDAjdKjE9QsRXbdYBEXB
-         4HiRV7qa0PDTf1g1L7cVybbpLDVUfCae2onPAH+7fL8+F9BmAcuaNxhwuyw4ceNVX5S5
-         LROexU6gqGe/SZ/Gzw7yyiJDA6HuWlGBvyvY1lndK/9sfV7a71HXjqIzaqs8vQ+7ltJt
-         gAIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008626; x=1797613426;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c0NPdsy2qh4ozCvA4DYMACBmlwmxzqZEt4SoQfDLxvM=;
-        b=Sll4co10KjlvDn1crFS2E+EyktwH+A1DMBPU/IDi07O4z+3FtAS/Dwcu3LTu4EK9zk
-         7zEzfDJSHOEcyaEZqaiBrRq5wYLmIAcT8gX/TZh8ibr8SUHEu6dNrP4FiDKK28QYI/1k
-         egQ/PBDZPQfidZ2MM5AziMhsB9cJr8Fvs7EJNbHtB3o3t2voe/AqcHajEPpw/V7GGTYK
-         +eQBZhIrVoLLgKc6UroOwRNJ+MBLCg/pr4LMGCIADIbeSUCTxhz9po1A+Qap7iJm2k/0
-         JNpVObPnM/7hsxj++Da0gDM2X4N9lsur3NWZ2arbQCaMFmK/E1MQXg73XIsk3g+u1Vdh
-         FxUQ==
-X-Forwarded-Encrypted: i=1; AL+hErE89wtbQAe75o5oMIsBP9J9JC0ZzWhnH6iyjIYJOGKMU+fbYBfy/1Rue93klFb6BX49PUN5tU8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84FcWmG1ORT42PuK/GIoG3IlAd/jEaeMR5tGtYffkixJbmW/zU
-	mq0ldqDQ5LvBBY6mzZJJAtYa8oGOJAIKIk9BWiFrz6nfIuT6wpnHbHmW
-X-Gm-Gg: AZFdTZfKmwhBTkUl6U3GCURth6n9x/I9blZOyD6I4lLylzfQ7mPCFOb9xIIUzUMEypW
-	iaLi973pgr4g8mQr8q1ustB9D+k57B30+ZCjZAvCln6kmaXjUWpFbXpioh2GXXlnLBq3jiyhj2b
-	t2XukhQrLmtWHSrAONoG/e6MNAVf1wyPdqeb6i/hJAyxqzRUtdi2aK7juCjIshYXnHGUwMjW8ks
-	y7dCDnCFGc8r0SHbOz7HFAeGx2rGA6A462vrVltGvmezrKHPx0vnuupnZPpDMQQFl6DClspxDPU
-	ZboyE6xJWcTH6cQECe/fFz+XiuM//nBfZdzgjwe9V5maxfYW22HPlKp/J5m7MQiVh0bI8/pcOPD
-	JVUr3yF/oNPznw8ABO26phC2OeAPN7rgUN0Ty1caVYQjsZh/VPcLaFbmmqKdGCIhjZkMId1CHBw
-	TIPyVMfT6aEOTytBAf87aq1TFR/pJuwRj7d+Flv/MYv3HCCkJDt8Cz1lWopzmvx0g1XTJT7mFbi
-	BjQbVXb1GQ4F+HmIJ2AEx9ofN3Tq6P1txLJvNq9h0C3A1oKJMj/NkcSni1I0r5iQcn942UAG1bX
-	6S+EQR1YXLAF3w4H1TyDHtkvPkuHbRSCL6la5VVNkDhOGwrWUCgZbRH0z4wmbTNNOHJ9N4Ci4MK
-	I+vIN4pIiDmI=
-X-Received: by 2002:a05:600c:870e:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bc28255814mr61925615e9.8.1797008625929;
-        Fri, 11 Dec 2026 09:03:45 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cad9sm6195431f8f.38.2026.12.11.09.03.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:03:45 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:03:44 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Hans Lin <tsehanlin@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
- <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
-Message-ID: <20261211170344.192f0297@pumpkin>
-In-Reply-To: <20261211035632.2181390-2-tsehanlin@google.com>
-References: <20261211035632.2181390-1-tsehanlin@google.com>
-	<20261211035632.2181390-2-tsehanlin@google.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797009101; x=1828545101;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=JB/2Or5BUAhGE8JGm5XS+mz/6lCrOyAozDT9SFqxXhA=;
+  b=g14Hdl1P7LzqyFwciCafvJCF6g5r3gtA8bA5CblzxiNP7AygtvdrPiU0
+   wOz53pSOpbdZ74Yu1ZSAVur0emSrI3TPVwMVodEcjnmaPolMw3bMmP+GO
+   PrT5LdyF0/CriFaqsWuVHaRK/zCwycf3cvi0Wn4IbbyueeKQPdHFJGbg2
+   nPZhcb+6LuXXxCKDEv9Xii+QI0TsKQmjfcS2v+o/I+BZuzTkdHkF0Mfvr
+   vjkInaIwB9F4TwbwlNZCbvdiLvcO+iadiXmpypmd3cd24EBst6B7R5An8
+   bQBd3k2qsZE0CE1dcekVsbwi3e2CUbCpRt5XMwQJdHvZgw4mVWdli7H5e
+   w==;
+X-CSE-ConnectionGUID: /LBehm4qTGOwIA9XL6XLMw==
+X-CSE-MsgGUID: GiJNjycQRva+/WPssQoDcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5943365"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5943365"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:11:39 -0800
+X-CSE-ConnectionGUID: lAbt2GcGSOyo3gLz+dpQ8Q==
+X-CSE-MsgGUID: RaXVa7N+SLi5yTG8Vz5m+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16327272"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO mnyman-desk.home) ([10.245.244.213])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:11:37 -0800
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+To: <gregkh@linuxfoundation.org>
+Cc: <linux-usb@vger.kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Matthew Boyle <mcboyle1865@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 05/12] xhci: dbc: advance transfer ring dequeue pointer
+Date: Fri, 11 Dec 2026 19:11:22 +0200
+Message-ID: <20261211171122.1099419-1-mathias.nyman@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026121110-clubbed-vintage-78a4@gregkh>
+References: <2026121110-clubbed-vintage-78a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,95 +82,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 03:56:30 +0000
-Hans Lin <tsehanlin@google.com> wrote:
+Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
+tracking") removed ring->num_trbs_free and switched
+xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
+free space from ring->enqueue and ring->dequeue.
 
-> In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
-> unvalidated to rb_alloc(), which currently accepts a signed long
-> watermark and forwards it to ring_buffer_init().
-> 
-> On 32-bit kernels, any wakeup_watermark >= 0x80000000 converts to a
-> negative long. ring_buffer_init() then computes min(max_size, watermark)
-> as a signed comparison, storing a negative value in rb->watermark
-> instead of clamping it to max_size.
-> 
-> Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
-> max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
-> to LONG_MAX as well. This keeps the clamping unsigned and ensures
-> rb->watermark is always non-negative (<= min(max_size, LONG_MAX)) on
-> both 32-bit and 64-bit kernels.
-> 
-> Analysis and this changelog were prepared with assistance from an AI
-> coding assistant (Google Gemini).
-> 
-> Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc() do everything needed")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hans Lin <tsehanlin@google.com>
-> ---
->  kernel/events/internal.h    |  2 +-
->  kernel/events/ring_buffer.c | 13 ++++++++-----
->  2 files changed, 9 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/events/internal.h b/kernel/events/internal.h
-> index c03c4f2eea57..e9bddd0fea11 100644
-> --- a/kernel/events/internal.h
-> +++ b/kernel/events/internal.h
-> @@ -80,7 +80,7 @@ static inline void rb_toggle_paused(struct perf_buffer *rb, bool pause)
->  }
->  
->  extern struct perf_buffer *
-> -rb_alloc(int nr_pages, long watermark, int cpu, int flags);
-> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
->  extern void perf_event_wakeup(struct perf_event *event);
->  extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
->  			pgoff_t pgoff, int nr_pages, long watermark, int flags);
-> diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-> index 95f4fbdfd276..39448cdf758c 100644
-> --- a/kernel/events/ring_buffer.c
-> +++ b/kernel/events/ring_buffer.c
-> @@ -311,12 +311,13 @@ void perf_output_end(struct perf_output_handle *handle)
->  }
->  
->  static void
-> -ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
-> +ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int flags)
->  {
-> -	long max_size = perf_data_size(rb);
-> +	unsigned long max_size = perf_data_size(rb);
->  
->  	if (watermark)
-> -		rb->watermark = min(max_size, watermark);
-> +		rb->watermark = min3(max_size, watermark,
-> +				     (unsigned long)LONG_MAX);
+However, DbC transfer rings never updated ring->dequeue on transfer
+completion; previously only ring->num_trbs_free was incremented in
+dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
+the start of the single-segment ring while ring->enqueue advances.
+After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
+with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
+xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
+fails permanently with -EBUSY ("failed to queue trbs").
 
-I don't think you need the cast.
+Set the ring dequeue pointer on every transfer event where the event
+trb pointer matches a transfer request.
 
-David
+Issue was originally reported and solved by Matthew Boyle by incrementing
+the dequeue pointer on transfer events, just like xhci core does.
+This patch is based on his work, but chose to set the dequeue directly
+based on the trb pointer in the transfer event.
 
->  
->  	if (!rb->watermark)
->  		rb->watermark = max_size / 2;
-> @@ -827,7 +828,8 @@ static void perf_mmap_free_page(void *addr)
->  	__free_page(page);
->  }
->  
-> -struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
-> +struct perf_buffer *
-> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
->  {
->  	struct perf_buffer *rb;
->  	unsigned long size;
-> @@ -909,7 +911,8 @@ void rb_free(struct perf_buffer *rb)
->  	schedule_work(&rb->work);
->  }
->  
-> -struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
-> +struct perf_buffer *
-> +rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
->  {
->  	struct perf_buffer *rb;
->  	unsigned long size;
+Reported-by: Matthew Boyle <mcboyle1865@gmail.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222348
+Fixes: 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free' tracking")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+---
+
+v2: rebase on usb-testing branch
+
+drivers/usb/host/xhci-dbgcap.c | 1 +
+ drivers/usb/host/xhci-ring.c   | 6 +++---
+ drivers/usb/host/xhci.h        | 2 ++
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
+index 48ee6a4f9e1c..60ab1cb9a182 100644
+--- a/drivers/usb/host/xhci-dbgcap.c
++++ b/drivers/usb/host/xhci-dbgcap.c
+@@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
+ 	/* Match the pending request: */
+ 	list_for_each_entry(r, &dep->list_pending, list_pending) {
+ 		if (r->trb_dma == event->trans_event.buffer) {
++			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, &ring->deq_seg);
+ 			req = r;
+ 			break;
+ 		}
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 53e1e9a59f14..ca06fcd5cfcc 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -85,9 +85,9 @@ dma_addr_t xhci_trb_virt_to_dma(struct xhci_segment *seg,
+ 	return seg->dma + (segment_offset * sizeof(*trb));
+ }
+ 
+-static union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
+-				       dma_addr_t dma,
+-				       struct xhci_segment **match_seg)
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
++				dma_addr_t dma,
++				struct xhci_segment **match_seg)
+ {
+ 	struct xhci_segment *seg;
+ 
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index a1bb86bed147..1b7942f86157 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1968,6 +1968,8 @@ unsigned int count_trbs(u64 addr, u64 len);
+ unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
+ int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
+ 			    int suspend, gfp_t gfp_flags);
++union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg, dma_addr_t dma,
++				struct xhci_segment **match_seg);
+ void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
+ void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
+ 			      struct xhci_interrupter *ir,
+-- 
+2.43.0
 
