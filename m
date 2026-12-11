@@ -1,52 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.232.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002468;
-	b=kev0l6Jy/dVqB4g7g8+IFly+/l8Re2TFCyl20ajn1cb2azlYLCV9iS5AsSh8GHKOOUKL
-	 tkK+houtp9roZJeMMms734FhEJRHxLKdakTUBE9dqCX2mBGfDk7OI4XnM40k3SgjDRkU0
-	 cD2dzAMX3TsZgv7vNQuBGoqvgusv8mXrDpJFwffZ99EOmips+fakF+oClPF1tH3KXO1Fp
-	 JkOIJq3j6wXqh/psTdeeaS1K7cPV0KTIduqZo2jyMbSZqk8zhlBYMunUv0pusp6KDtFsw
-	 zoJQaXF/t2Y5wb/9vN8mOznJgD9J2dr8qXRvUIuQggYkkfIgQ6PE50zq7K/YwDW2Chg==
+	t=1797002489;
+	b=yh+tZwR2GVEqihhi/MoBLk28SUx1M1LWVo8lXXGfLv7YFMu+GBPohW37Zw+1IsNOmeni
+	 VQg3lsOgBL1JTbkzssyS669GLJowI70XezcDuaBdJbb5qxEHJfHhFjEaEDDWIsWTQL4nL
+	 C2nq+UK3IT5JAHX0pQkIFNzKkjcgf0+D0KPFsGAgN7VbOnOVAhM0tbVZ1T8TtozQZq6su
+	 7L02mf/7gFehJNFS/a7QqtVWNuvGR6YO2kQwQCrVDlilu1u6FzYKnRwe0Yehz0CtQG99g
+	 BI/tzYUFrlPvelC+tty+OZXHZs4mDKKFN/Rxs1xXt1+iMFz0go7affVsIrvu4/Zap4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002468;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=dbMIKztep4qs8PYv02VN+Yd49sliI93bLssRE/eKDXc=;
-	b=KtumIBMnxaW2m05W30hZuzMs1prle+j7U6BL2SZs0I86B03dvqKfo7lCX7b1L5IW7b9I
-	 fI7gr+Gi6eweajJfCxUGTd+aNNCXqPITCHbdjLb4y4Mq5QvBvoseYtyzHDBO3pP8TUR9L
-	 MDzBcDs6pQFf9qjbxph1CHpYRf/ApixslvnbHtL00H8w5OpFeLpfjWPxzCpqUKnPNfbnV
-	 3t4Iutch8W09+LI/6sHDTHRNhEYptNTIcwBPrL6SiZ69lFiNy4ecq0sOaAKDeh+KE7tYm
-	 Kn5FJpISlOdYvTd+aJr9ENTLnh/Vk0nMAzaGOtV2cvA7OUbi5xbvNQi3CyUvPM39TLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002489;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:
+	 X-Enigmail-Draft-Status:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
+	b=Sz6SVS8AT7RoOn6sjW+Lph3W+c+hMPbXBRkD9CvRSCe38TOP3MgKp94xFFziK+w7k/bT
+	 +/MxOpK4+7lzX59opeFp82g34z0uQ/DTxHSsU8EyVelovTl/rs2XrnuPJLKHvDFHOG+vd
+	 HVg2ZqzkztttKcq8L1q6cyS0/5vMHQb7MpqOWnv17lTj0Q0++kgL+noyJlaYzpWSfrNQw
+	 wG5Ob34zmyhdmL99UXvvmWpgDF22qaqoBAveWIabrGkq0vwi7RMo5cqp/bMPvh31W+MdC
+	 MbNNDvPQKXMSEUm1b1yN85UjqEJS8RmoWAoOdblOTrzyLSO4gi6MEjUEml9VVoswB6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dZcKdOkE;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=enpas.org;
+	spf=pass smtp.mailfrom=enpas.org;
+	dkim=pass header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz;
+	arc=none smtp.remote-ip=46.38.232.102
+Received: from mail.enpas.org (lighthouse.enpas.org [46.38.232.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB80606A31A;
-	Fri, 11 Dec 2026 15:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFB80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C8F606A31A;
+	Fri, 11 Dec 2026 15:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C8F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enpas.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enpas.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dZcKdOkE
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f14c89;
-	Fri, 11 Dec 2026 23:20:57 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Yang Li <yang.li@amlogic.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	"Ye He stable @ vger . kernel . org" <ye.he@amlogic.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: hci_aml: initialize aml_dev_data earlier in probe
-Date: Fri, 11 Dec 2026 23:20:54 +0800
-Message-ID: <20261211152056.1711456-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enpas.org; s=mail;
+	t=1797002479; bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=V1YCqRQzFk9nn/ko7HfZjjILO8xGMjCCiH7oxUyHr3ZUWmdv4EIVS206TRSHupGKM
+	 Hd8WYnRqGGI99KnUfRhUQljgmje2fwJFCaC7lNQ9t6+DLlnOgwCUZkzTvT4lbc7pC5
+	 dc64BSbnWFdv48aHeIzSZEC1/fj8iYohv/+MRQYT21ZnvpYy88XxcuQg4wKXHhrprC
+	 s4eLmzdVxrtsLwQlgErA9+zHSu8HQPilgg6ql4wvx4Tljyl7xpJVAH8bdl19krIvVJ
+	 w4evC8r5wskQRmsY5MnINv0AFdUCvg66nsXi+j4dJnMOxV2y8ogHPXR/Z0DNa9+CQO
+	 x+3RvCLB9sJ4A==
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by mail.enpas.org (Postfix) with ESMTPSA id 6E9F61052FC;
+	Fri, 11 Dec 2026 15:21:16 +0000 (UTC)
+Message-ID: <90ce383a-1d59-4423-8f23-7d7b0ca1773c@enpas.org>
+Date: Sat, 12 Dec 2026 00:21:13 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,87 +57,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b171d403a1kunme920e647e3c15
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTR4aVh9LSE0dS05KHUJMTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=dZcKdOkE2gzJ/igobwn1tou3TSjH9C0Pn60syxjc3P8ervaVeXvEHzc4FwpyJylZ758PQnjwxGJShvbdOMFtbwVn6kLxrUR042Qu3EAsrSTLY743QNPby78i9DTliDcMxNMZ4rPoPjLS7j25mh0wt8xZPYlx+dUU+hgquBDXHrc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=dbMIKztep4qs8PYv02VN+Yd49sliI93bLssRE/eKDXc=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
+ RTR frames
+Content-Language: en-US
+To: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oliver Hartkopp <socketcan@hartkopp.net>,
+ "N. van Kempen" <waltje@uwalt.nl.mugnet.org>, linux-can@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211134857.3855305-1-lee@kernel.org>
+ <20261211134857.3855305-3-lee@kernel.org>
+From: Max Staudt <max@enpas.org>
+X-Enigmail-Draft-Status: N11222
+Autocrypt: addr=max@enpas.org; keydata=
+ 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
+ 1Nk4wgjdif6n69chAwuDQyOfWdz/dQ==
+In-Reply-To: <20261211134857.3855305-3-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-aml_serdev_probe() publishes the HCI device with hci_uart_register_device()
-before assigning amldev->aml_dev_data.  hci_uart_register_device() calls
-hci_register_dev(), which queues the power_on work before returning, so
-aml_setup() can run on the req_workqueue while the probe thread is still
-inside hci_uart_register_device() and aml_dev_data is still NULL.
+Thank you for this great find and fix, and for teaching me about 
+can_cc_dlc2len(). Well done on correctly skipping the payload read on 
+RTR frames, which is a protocol quirk that's not well documented in the 
+code's comments (I should add more comments already).
 
-aml_setup() reaches aml_download_firmware(), which dereferences
-amldev->aml_dev_data->iccm_offset with no NULL check once
-request_firmware() has succeeded and the firmware passes the minimum
-header size check (sizeof(struct aml_fw_len)), and crashes.  Trace
-from an unmodified v7.3 kernel with KASAN and lockdep, triggered by
-binding the driver to a stub serdev device:
 
-  BUG: KASAN: null-ptr-deref in aml_setup+0x37f/0xa80 [hci_uart]
-  Read of size 4 at addr 0000000000000000 by task kworker/u9:0/82
+Reviewed, but not compiled or tested.
 
-  Workqueue: hci0 hci_power_on [bluetooth]
-  Call Trace:
-   aml_setup+0x37f/0xa80 [hci_uart]
-   hci_dev_open_sync+0x23b/0xf60 [bluetooth]
-   hci_power_on+0xb6/0x390 [bluetooth]
-   process_one_work+0x59e/0xd00
+Reviewed-by: Max Staudt <max@enpas.org>
 
-Move the device_get_match_data() assignment ahead of
-hci_uart_register_device().  It only depends on the serdev device, which is
-already set up at that point, and the error path after
-hci_uart_register_device() is unchanged.
 
-Fixes: 37bac77e4649 ("Bluetooth: hci_uart: Add support for Amlogic HCI UART")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/bluetooth/hci_aml.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested with an out-of-tree hci_uart build against a stub serdev device
-that presents the amlogic,w155s2-bt compatible, on a v7.3 forensic
-kernel with KASAN and lockdep; a test kretprobe module busy-waited
-10 s in the return path of hci_register_dev() to hold the race window
-open (naturally it is microseconds wide; the unaided window was not
-tried).  On the unmodified driver the NULL dereference above was hit
-in 4/4 runs.  With this change applied, the same run showed no crash
-and the serdev device bound; the minimal 16-byte test firmware was
-then rejected by aml_download_firmware()'s length checks, so the full
-bring-up was not exercised (1/1 run).  On torvalds/master b83b037f934e
-only git am and checkpatch.pl were run.
+PS: I've dropped this recipient, since it's NXDOMAIN:
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
-index 6ee7b653eb74..5370991f4206 100644
---- a/drivers/bluetooth/hci_aml.c
-+++ b/drivers/bluetooth/hci_aml.c
-@@ -704,13 +704,13 @@ static int aml_serdev_probe(struct serdev_device *serdev)
- 	amldev->dev = &serdev->dev;
- 	serdev_device_set_drvdata(serdev, amldev);
- 
-+	amldev->aml_dev_data = device_get_match_data(&serdev->dev);
-+
- 	err = hci_uart_register_device(&amldev->serdev_hu, &aml_hci_proto);
- 	if (err)
- 		return dev_err_probe(amldev->dev, err,
- 			      "Failed to register hci uart device");
- 
--	amldev->aml_dev_data = device_get_match_data(&serdev->dev);
--
- 	return 0;
- }
- 
--- 
-2.43.0
+   Laurence Culhane <loz@holmes.demon.co.uk>
 
