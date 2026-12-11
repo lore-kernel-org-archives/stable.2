@@ -1,54 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017256;
-	b=nNzsiIWwnUp/VokEzDs2mRjfJ3ws5gxuIFeqpQSMSgypjgUg5B5ZXpFK1rCYKDulSo1o
-	 Kfa2YfseYzKuq+fTr/DmzioDIAbnG36ZQ75rOGnRfu7v2H1KwDdAOX3VaE5+pm2Q1OTCA
-	 1I/mLx0cDklsQhBujLIhBA2z1H/pjd19xAHJ/LSd07tUJjsSRM5yZv2Fs+MC1cBHtlx5P
-	 +MsKlVTvwOW0auYiSCrFZ0bsxVr95uMRpWi1JiuVS004OBpUbcKhqsA302y6BY9qlYRXd
-	 eqSsq8ml4PgFSnzOd69eYGEmlFNVQD+1fx2MnYIkeJnTcEmEuV0erAT0WS5VOoL8xIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017256;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=crOBeu2sQ+fjoKO4/ZtL4QWvqZxTwT31TJzXVDPcFAs=;
-	b=H/AqTX4cD8jaQrSPiQO+rgoJUPolhRcH+PKsFpxN/EXphvrNuEcN37Jv/9j8sZfugNSO
-	 4dS/qC0w+R0QSdu5u55SJS4YJa0a7pjM0XPJAmcXZ6K0WexAk+3RhSLNAUO+bydjqMiW5
-	 mybwd2IKL4/s03e7HAfNYKbLgeB/cs5Rz1NuJzigQqF5U33swiGahPW2ZWKF6eIaq+KCG
-	 0sIepw1IMt1b1q3XbVtxCA9uyXm+45j7EgHzGypUJqfQvN78UNJMEBmtzKbkkX0wu+SnR
-	 f+6pY36+7Lipm28O2OBaIAOP4qK/KtflWQ/K3yOC9TpU/fux2WU3NEvKnshDOeGWepQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DrkMotBu;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797017295;
+	b=SoPlvga+WVHdYo6dkrg191pwRgowfcZLxMt8jnFddwL8AcPPBGLfDy5GECtMJFvytsrg
+	 RmeBA0HfckdL5tVHmTwxcOF7YVFEptA7R1jpF4fXmUMzQ0NJRweHof0C/P7yikjqUocn2
+	 SjmmPzF0PIrOmqz8XZxrLubHTr3YC3GCGAE6uE/duydj6+/ivaWpTs1gNxnDzLuRB1Tgj
+	 fn67ZaC88dFTv+dq/fXI7DON6TA1arT+tkMJdlmHHV/WFhA1nD5c39I6D54uSu3oqIdY3
+	 elJg3QcP1mTfIuRHqkILE4q9x22MG9fknDgbMroLTHXjv8Trs9ghFJ88+7j2CCtLOAw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017295;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
+	b=fRqAzNpVjM0ze5Y+i88T6bBlnqfr7paRLS+kVEnIzAx90sFREvsfO5Y/dVhQT78BUBsg
+	 XxLRRMmuKUxfcAfWMAu+nXrKx9oqnNpXW8260D8Tbx5Vd8ud01ceyTVRDtHP7cbHjHA1i
+	 G3FCICLdNU14PAgMZrqumn1n/ZnyDe4xsPUZRCn80YsV+z4f4m8pkrsAm+vniiTXWF2t0
+	 uEiV6h9/JmPQMEeiJaRvbGs/e9RTRFoZeod+Nnb7D5YMgokr0VtIaGlTf+RP5L0WKN9L7
+	 +d2rTtdlbk/BcMN0JIlSgTvptJgHY2WSr1d8MogiIzbQrK0uEehDJ5VFqE9wyy0iS0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ix5u+dYx;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rm0nKyeE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4585C606A31D;
-	Fri, 11 Dec 2026 19:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4585C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB72606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB72606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DrkMotBu
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d6bd0;
-	Sat, 12 Dec 2026 03:27:30 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Pan Chuang <panchuang@vivo.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: light: opt4060: init completion before IRQ request
-Date: Sat, 12 Dec 2026 03:27:28 +0800
-Message-ID: <20261211192729.2254076-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ix5u+dYx;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rm0nKyeE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797017294;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
+	b=ix5u+dYxIHX0mEUOLyvjTWw5402vybHgYlTUJ3jHgKOBwoKQpZYf2onz6HbrtnnfQYvdkJ
+	U/rC3vkODUylwQMZ6Y3Px7ezIcB2HcKBDpeVUiBkIG7QAHVHiGf5LLaoW4KThMihd68X5K
+	OTk9rXIFQdaRSs8k750NtagoUqmpMYg=
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
+ [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-584-ND4ZWtTmM9Stes9eE0z5sw-1; Fri, 11 Dec 2026 19:28:12 +0000
+X-MC-Unique: ND4ZWtTmM9Stes9eE0z5sw-1
+X-Mimecast-MFC-AGG-ID: ND4ZWtTmM9Stes9eE0z5sw_1797017291
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67dad09be07so1020514d50.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:28:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797017291; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mJc7v0Wa/bkKKpleiGG1SnfIr6OY3ldKX+Yggymp/MsdimDJ4EQSnF+zVjNYeum7Q5
+         aNXIF/htCYgqpZTL/NgIL6Eb6ccCxDEoJSHVivJNC3q4EAzfpf1V6iZfliqXzaaotmx7
+         iayc86dmnYb0QbtEbxlJ26J8VMsIdOtUAR8HhGuef7386f/ixcQtnWvsucXDtOjxbEeW
+         OkO6NZnzabpZ+VpSPEuVbF8OZuejoQMvF5G4bnziYAb4l/BGujsFDsPxhxHh1YirTmOe
+         P3oLlT9fSieGyUCHND/ujk0fYMibeU4PUXgfqHnmtW2Zer6/ljZqItNGX0g1wN5C5V1J
+         f0Fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
+        fh=kGOVdsyMISs1NM/LQBCc5bP/9KTMlEhm0ka3sB2s9k8=;
+        b=XAWCSawVh6xzPJR2t9wO33zgOOBokpmI7Py8bDOgNwapXQHomIxJhTiayKQZvHmmlg
+         P53w4JfseWqu+UaN89GIH1/g0AXFddRh4DowNphgzak40ugmWWzGq4qmfaFXecIi8qQk
+         46vfrW43IEDQbntJQg6moibVmTb0UAB+Sl516X0krgBufMRA5tD8XbfMYVX+u5OxjpFY
+         YcdzN3eL5dXcMM37M8N5JYkxlW801q3YVkWf91I//SGj9ec0Rm1AvSnxo4RutTE2Jb/T
+         BObm0r3+mlpepFclMBIXJY9VqxZr/POCOev+qihGvDj13jNU5DnYusOEPBC2EzwQZgbS
+         jj1g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797017291; x=1797622091; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
+        b=Rm0nKyeEqpOYo/ilIYqkCIMMqGWfXsGTj/dLKGYN+ADTC845qd9Sy65mTFA/u5PRQY
+         NTvpYAJLdiB9cRBIJRyV2FcVgubQzm5Rq+6CuuMxWzNDjPF3LG9R7O4OTS6hp8pIIO13
+         9R4Wh2o+1s2rn/C9Zx+qGF8mxPFUG+I6fCYuCzwoOvHMEznjWAVYJ/bsnauXb72qGHlv
+         F1e5TZBhGHJRr8b8PWFfN2WJlNRWa6UikjhO+v6EmYIU3wt8xokMkxyHiWriqV+14MWp
+         03YpxdTXRBPYq+eqOtHYr8tvK93g5X4M/dDZKWbvybTXLvz8iIGBXJpo2qZptgJjr8zz
+         12JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797017291; x=1797622091;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pV6aYt9AMi02jE3nhWIdmMdaqwddXN5CGoMXow0/ar8=;
+        b=1W4/hP9Yc+HrsNFl3xgIeiVObpCbjsGokQeylVblLl5u1+ld805kwdzM6xsp4fMR/+
+         sjefurmzDYNg0edtbzHzEm0nLH0WeIl8cGSMRKZY3wJULAWpBxZZb3w0VoBr3EVfzv/O
+         I3yhAyNNs6yBxn50Zo5+w3bCX9EId1sQlZkNiG5jVFGi52frDZRb71lVmh7vkPX9LJ/0
+         NxaY6v6bXWdi/cKkeOZjIFx743VHFxDXLtW33AArE79wPwBmvnRQGg8lb+e+d+UqQFX3
+         6EOYtXaMKXvYoTfwWC/Mpewj3b7F4jMnvaxqWRSEyVP22JGFY5MavtdH1gb7pTmGAhTV
+         fxSQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiBGxHWkhQKDLxHtw7fwl6iQRY8h5pUw8cJiiiOmnEjTi4+5SV2X5RBvzTAOkwLfO+FB+vGNc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMrW7m5bzcsU3CNiwas1uSzCF0PEUOxL5VoMspldOvMUa0GpEs
+	3vnTPeLrUowgcVKZ/j2pPEIe3w/JASd5OsMwySrDCMtrme7Zl65+I86W3JpRwNvDpxcSO1Gp/VR
+	0R0VTFjk4BywzHhNqlJB+WtLRHTB+pMbFjNjpd6SGa9KFK2Mq5ayAYAuNG0Ob8pdbDLchaMOdOk
+	LcGPCPr/OwqbsFI0Pqro1ldbiG4P4hHZiA
+X-Gm-Gg: AZFdTZezvVzg3DvmyU0WQecx051yncCOdqx1vYW5EL73chzcCyxViEQ/Y2qgLtTKoiP
+	qB5HpwrONW9JVhXsZsMR+w44eqk44cTLp45zoPzWOxQ6HNc/cyijaEe6qw1yrITbk7Ve0w72Nt2
+	2A3HejRqf+p4gKBolcHVFTpp/EWb7XQMxfu3tOveCfIcMX66cSKm1gt3c4
+X-Received: by 2002:a05:690e:4814:b0:67d:c700:5481 with SMTP id 956f58d0204a3-6805018d261mr1646403d50.77.1797017291217;
+        Fri, 11 Dec 2026 11:28:11 -0800 (PST)
+X-Received: by 2002:a05:690e:4814:b0:67d:c700:5481 with SMTP id
+ 956f58d0204a3-6805018d261mr1646391d50.77.1797017290799; Fri, 11 Dec 2026
+ 11:28:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,85 +124,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa266932c2f03a1kunmce68c3b4ecb2c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0hKVh9ITxlMS0pMQx1LH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DrkMotBuDCnbO1txuGlgf75PDYvTkbfLKmuQFIDqDl180NBtp+lJcrhyX/KhDH1j/LnTXYldDh+zjK+84k2wxW/qCvdivfbeQeTpWYoDSSSzOeYL/z678F7CdLVWStT0LXiHm/bxGhsOfirF6z4J5xH0jQL6dsd9UKY3proqntg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=crOBeu2sQ+fjoKO4/ZtL4QWvqZxTwT31TJzXVDPcFAs=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+From: Alexander Aring <aahringo@redhat.com>
+Date: Fri, 11 Dec 2026 14:27:55 -0500
+X-Gm-Features: Aa3M54ogTdtJMP-1KY2htykXGzQ-ezwIcMjUkxxQcMFNhg5_AZUjzifsgMAFacM
+Message-ID: <CAK-6q+j5_sHc=YYJ1rHWZXZHp4kt=dKXwf1ZhbCb3Po0buHP=Q@mail.gmail.com>
+Subject: Re: [PATCH v3] dlm: fix out-of-bounds read triggered by short rcom messages
+To: xuehaolin@uniontech.com
+Cc: teigland@redhat.com, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-opt4060_setup_trigger() registers the threaded interrupt handler with
-devm_request_threaded_irq() at drivers/iio/light/opt4060.c:1204 and only
-then calls init_completion(&chip->completion) at :1210.  The handler can
-run before devm_request_threaded_irq() returns: __setup_irq() links it
-into desc->action (kernel/irq/manage.c:1796, v7.3 :1789) and starts the
-line (:1773, v7.3 :1766) while the request call is still in progress.
+Hi,
 
-opt4060_irq_thread() reads the interrupt status register and, when the
-CONV_READY bit is set, calls complete(&chip->completion) at :1154
-unconditionally.  chip lives in the iio_dev allocated by
-devm_iio_device_alloc(), i.e. zeroed memory, so the completion is still
-all zeroes at that point: wait.task_list is {NULL, NULL} and the wait
-lock has never been initialized.  complete() locks x->wait.lock and
-swake_up_locked() (kernel/sched/swait.c:26-30) sees list_empty() false on
-{NULL, NULL}, so list_first_entry() produces an entry at NULL minus the
-task_list offset and the following read of curr->task loads
-0xfffffffffffffff8.
+On Sun, Dec 6, 2026 at 9:10=E2=80=AFPM <xuehaolin@uniontech.com> wrote:
+>
+> From: xuehaolin <xuehaolin@uniontech.com>
+>
+> The dlm_validate_incoming_buffer() in midcomms.c only checks that
+> received messages are at least sizeof(struct dlm_header) (16 bytes).
+> It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
+> (48 bytes) minimum.  A malicious cluster member can send a DLM_RCOM_LOOKU=
+P
+> or DLM_RCOM_NAMES message with h_length set to 16, causing the payload
+> length calculation in receive_rcom_lookup() / receive_rcom_names():
+>
+>   len =3D le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom=
+);
+>
+> to produce a negative value (16 - 48 =3D -32).  In the LOOKUP path, the
+> negative len is passed to dlm_master_lookup() -> _dlm_master_lookup(),
+> where the signed comparison "len > DLM_RESNAME_MAXLEN" (-32 > 64)
+> evaluates to false, allowing the negative length to reach
+> jhash(name, len, 0); promoted to unsigned for jhash it becomes
+> approximately 4 GB, triggering an out-of-bounds read and kernel
+> oops/panic (CWE-125, remote DoS).  In the NAMES path, the negative
+> inlen reaches dlm_copy_master_names(), where the signed "inlen > 1"
+> check misroutes it =E2=80=94 a logic bug rather than an out-of-bounds acc=
+ess.
+>
+> Fix this by restoring the sizeof(struct dlm_rcom) length check in
+> dlm_midcomms_receive_buffer_3_1() and adding it to the DLM_RCOM case of
+> dlm_midcomms_receive_buffer_3_2() before the rcom type is read: the
+> DLM_MSG case validates its message size, but the DLM_RCOM cases lost
+> this check when the midcomms receive path was restructured, leaving
+> only a stale "length already checked" comment.  Without it, short rcom
+> messages reach dlm_receive_buffer() and the recovery layer, where
+> fields beyond the validated header are read and, in the lockspace
+> not-ready path, echoed back to the peer.  Additionally, guard the
+> entry of dlm_receive_rcom() with the same check as defense-in-depth
+> covering all rcom entry paths, using a rejection log that references
+> only the validated header fields, and harden _dlm_master_lookup() in
+> lock.c by adding a "len < 0" guard to the existing bounds check, in
+> case other call paths bypass the rcom dispatch validation.
+>
+> Found by an internal automated security research pipeline (static
+> analysis scan with automated triage and audit).  The fix was drafted
+> within the same pipeline and is submitted after review by the human
+> signer.  Reproduction was confirmed on a test VM with a kernel module
+> demonstrating the out-of-bounds read.
+>
+> Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
+> Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+> ---
+> Resent to gfs2@lists.linux.dev (previous submissions were not delivered
+> due to not being subscribed).
+>
+>  fs/dlm/lock.c     |  2 +-
+>  fs/dlm/midcomms.c | 15 ++++++++++++---
+>  fs/dlm/rcom.c     |  6 ++++++
+>  3 files changed, 19 insertions(+), 4 deletions(-)
+>
+> Changes in v3:
+>  - also restore the sizeof(struct dlm_rcom) check in the DLM_RCOM case
+>    of dlm_midcomms_receive_buffer_3_2(): 63e711b08160 dropped the check
+>    for both protocol versions, and a short 3.2 rcom message reaches the
+>    same stale-commented rc_type read; it can also reach the lockspace
+>    not-ready path in dlm_send_ls_not_ready(), which reads rc_id/rc_seq
+>    past the packet and echoes them back to the peer
+>  - drop the stale "length already checked" comment it replaced
+>
+> Changes in v2:
+>  - restore the sizeof(struct dlm_rcom) length check in
+>    dlm_midcomms_receive_buffer_3_1(); the DLM_MSG case kept its check
+>    when the midcomms receive path was restructured, the DLM_RCOM case
+>    lost it, leaving a stale "length already checked" comment
+>  - stop dereferencing rc->rc_type in the short-message rejection path
+>    of dlm_receive_rcom(); the guard now logs the validated h_length
+>    only, since rc_type sits beyond the 16 bytes that
+>    dlm_validate_incoming_buffer() guarantees
+>  - point Fixes at 63e711b08160, the commit that dropped the midcomms
+>    length check, instead of the original DLM import
+>
+> diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+> index c715e171bab7..56ec68e28f93 100644
+> --- a/fs/dlm/lock.c
+> +++ b/fs/dlm/lock.c
+> @@ -1270,7 +1270,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, in=
+t from_nodeid, const char *na
+>         int our_nodeid =3D dlm_our_nodeid();
+>         int dir_nodeid, error;
+>
+> -       if (len > DLM_RESNAME_MAXLEN)
+> +       if (len < 0 || len > DLM_RESNAME_MAXLEN)
+>                 return -EINVAL;
+>
 
-A CONV_READY interrupt delivered in that window reaches the completion
-before it is initialized; the fault happens in the IRQ thread, which then
-exits.
+make the len to unsigned int instead.
 
-Move init_completion() before devm_request_threaded_irq() so the handler
-always finds the completion initialized.  The failure path is
-unchanged: init_completion() cannot fail, and a failed request still
-just returns.
-
-Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/iio/light/opt4060.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-opt4060 module built from the unmodified v7.3 source and probed through a
-virtual I2C adapter whose client IRQ is an irq_sim line.  A kretprobe held
-probe 3 s at the return of devm_request_threaded_irq() while a kernel
-thread raised CONV_READY every 10 ms: the unmodified module reported "BUG:
-KASAN: out-of-bounds in complete+0x5f/0xe0", Read of size 8 at
-fffffffffffffff8, with opt4060_irq_thread+0x1ea/0x2e0 [opt4060] in the
-stack, in four consecutive runs with the final stimulus script.  With this
-patch applied the same test produced no report in 2/2 runs and the
-interrupt counter kept rising across the window.  checkpatch --strict is
-clean.  The two mutexes initialized at :1212 and :1216 are not reached from
-the handler on this path, so they are left where they are.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-index 8253a6a8bee4..09cc95c0349c 100644
---- a/drivers/iio/light/opt4060.c
-+++ b/drivers/iio/light/opt4060.c
-@@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger()
- 	if (!name)
- 		return -ENOMEM;
- 
-+	init_completion(&chip->completion);
-+
- 	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
- 					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
- 					name, idev);
- 	if (ret)
- 		return ret;
- 
--	init_completion(&chip->completion);
--
- 	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
- 	if (ret)
- 		return ret;
+- Alex
