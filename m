@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797001042;
-	b=QbqR+7vKsp0XQgAdb3BmpOzTdcLvrQz01mptPFWYiNg0IKmcuDdAzXdx15fzTN0kED5K
-	 ImW/7kpqZk+Rl06uftm1YiQnAE8S5eFwYQLvGjWIO/7cpfUfdxCJ2leR/phgE323D6PWS
-	 WBH7P6mN4VYpuZ/lIS+clHiiEdv2F2uk8J3GGErO/HpqwcJXMlW2UL5wI90xZrGCRekP7
-	 EIN+Znm1TgdSJ9E9zpP84EM5usWrSZwZ3zAU2W4VH4pNHayhB4w8kKaZW2L9bLVuuLoOw
-	 KtgrcloxrKjvgamzGAiPytki1lnb+UQrLEmhuA6T+7Y5AmuyYptoxOh+knLbZaVYELw==
+	b=T+hFIXX6G4dl4opNtPm8JxkjJqu2Goqm8qlCeZX0VDa6n0IooeqkZhNrL/xM7H/B/w6a
+	 hQhbSUfk0AuScsendH8L+04YiCKeRiIt1Y1LchLt1wdtzLYgHpcXsHbSsSisagReKllbw
+	 0U2fTSRQy27uf+FY2E6m7hiWmZQz6FmwDS/gMGqeLmWa9BJQqH5xD8n3KlNn5sTla9mE7
+	 +ALpI/pI6wuvZaNpNzrpOEHJ0OYiJMA53bRZdPfqABxVMDZPYMm+I5J56IgXY34MOEUkx
+	 pcRe7bSCgOhdIh1k+NSwRQe+ao7/mDhgYjsyd9iPubtycd9t7clZMhDKAEHtQZzON/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797001042;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D75SQiEVxxdlFMPik70dawHus46EFf8NWX/WvqQue2Q=;
-	b=B53q4Pn1xPBqyw7qDyaqYxrV1V2wKfj93+YTC26ht/fMVW3sEA5mM8S+4wP/SouDKEYa
-	 EHRAXDbTiqnnWMhtNktLf+R3WUrDjum4tWedrpWIkh/Hg9YQXT+9s4S0hhr1/Mv9gHqvn
-	 snauhek2gUTuJAhbJcwPAXAQc35VZDLoUfVykxaWgTVmPf9pUmUM7SGzaM8foCFa894At
-	 4mzsteWHP/0/VQ1hW/gGV/T5R56wws169vxmZshftgLN0uI78lPTuaC1ZZ28CzVRGJ7BK
-	 XBnUHGmvbaysibeMQtOwQ09NCHLyUoJhmO1f8/vpi1rJTV6JVc8bbhSsIu4dow1eSPA==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GqCa6QZMkXMQi0NiLzuAzTI4CO0wmwsB+Vew1d1vCBw=;
+	b=SL/UAL+mY0i+LClPXY0In97NmBLp/MSRhgDUHxcaSaZot+c9kkvxG96I3UPGrfliY+Z8
+	 gmuPI3Lbyi0n1IgooHU+pgf8Jwk0qhQYdhDK99UxzIh1DjDL1wtF+yDG7/MBRb6rI8lQQ
+	 IK7hWXrsNcbCLOvYN6aiRgMD49On6DpiYSNVHXy5kQxJLMWgECNFZb7wSp2o7pXNNksK3
+	 phrQTctwlGf1ubGKDHgiROtPp/wu8BRvZWnPPd/jl8Qq18fZa1JDlRVkytILxlkj3SbH4
+	 JhhcfK0t5HxiIjjKFpW6GiDBQ/jKJx8cMKzv2+EhxOmaF4w36WshLwHIPuy91Oi+mIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KibJaEL9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bpl6v9KW;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02DD606A335;
-	Fri, 11 Dec 2026 14:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CE5606A325;
+	Fri, 11 Dec 2026 14:57:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CE5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KibJaEL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DC41F01562;
-	Fri, 11 Dec 2026 14:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797001042;
-	bh=D75SQiEVxxdlFMPik70dawHus46EFf8NWX/WvqQue2Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KibJaEL90er0h3hSrPW7GMntoXOLmgsOl+ZBoPCOku0otU9ZEYE3I9jBx4o5gDc8G
-	 VKXAi3aeLl5zOte4HGNhGh30PTKpSCnib9I9MYC/PVYNz3oy7nPlm99OXH8aOSe5Dz
-	 wvnaXCEwfVAOkKHbJBcp3Qp0JmrRXrysRp+2sNs9pegS69VW15fV7oUg+rXPVMDJGl
-	 HlIsa0hHm5zDs8VeDb0OGzsKC4DkX+pi3PqAhWVBHsBCKKhq2Pyocp6Ws+oVbJZuYc
-	 vG0Dk+pwlcikLAn8avjBNpp0ih4p7LjwJcQwyon5KORVhUPwbMgok/p1MT+JTwFQJw
-	 GHaEyDH9NLjyA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Maxim Krasnyansky <maxk@qualcomm.com>,
-	Johan Hedberg <johan.hedberg@intel.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bpl6v9KW
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709ea4f25;
+	Fri, 11 Dec 2026 22:57:17 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Cc: Alexandre Bounine <alexandre.bounine@idt.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 9/9] Bluetooth: SMP: Serialise long_term_keys writers with ltks_lock
-Date: Fri, 11 Dec 2026 14:54:09 +0000
-Message-ID: <20261211145535.4008466-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261211145535.4008466-1-lee@kernel.org>
-References: <20261211145535.4008466-1-lee@kernel.org>
+Subject: [PATCH net] rionet: initialize per-net state before register_netdev
+Date: Fri, 11 Dec 2026 22:57:14 +0800
+Message-ID: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,266 +61,116 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2659bc4b803a1kunmf51c7e27e2d3f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThgaVk5LS0oYT0IYGkJKGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bpl6v9KWYVSqIY2QEClWGECnosgMd5RPBGLWQZ7/YXA5ZwTzmaSkCr3eCNBSJijpj3afevi/ZaGeUSJCVX+r4+rmhhELnDx2i+BCvu6ajMf1U76e5GTQHhjEdWZBZl96kuEAJXYtbMbytvNNIt7ESEela0jfWqdnVSksQh9XK1w=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=GqCa6QZMkXMQi0NiLzuAzTI4CO0wmwsB+Vew1d1vCBw=;
+	h=date:mime-version:subject:message-id:from;
 
-hci_add_ltk() and smp_chan_destroy() mutate hdev->long_term_keys
-without locking against concurrent hci_remove_ltk(),
-hci_smp_ltks_clear(), or Load Long Term Keys.  In addition,
-smp_chan_destroy() dereferences smp->ltk->type and calls list_del_rcu()
-and kfree_rcu() directly on smp->ltk and smp->responder_ltk even if
-they were already removed concurrently, causing double-free and
-use-after-free.
+rionet_add_dev() registers the net_device before it initializes the
+per-net state that rionet_open() depends on: register_netdev() happens
+inside rionet_setup_netdev() (drivers/net/rionet.c:527), while
+INIT_LIST_HEAD(&nets[netid].peers), spin_lock_init(&nets[netid].lock)
+and the nact/ndev assignments run only afterwards, at
+drivers/net/rionet.c:590-593.  nets[] is zero-initialized at boot, so
+in the window between registration and those four lines
+nets[netid].peers.next is NULL and nets[netid].lock is an unstructured
+zeroed spinlock.
 
-Following the link_keys_lock pattern, add hdev->ltks_lock to serialise
-all writers of hdev->long_term_keys, and add hci_del_ltk() and
-hci_del_debug_ltk() so smp_chan_destroy() only removes entries that are
-still present on the list.
+register_netdev() releases RTNL before it returns and the device is
+visible to userspace at that point, so a concurrent dev_open() reaches
+rionet_open() in that window.  rionet_open() takes
+nets[netid].lock with spin_lock_irqsave() and walks nets[netid].peers
+with list_for_each_entry() (drivers/net/rionet.c:354-358): with
+CONFIG_DEBUG_SPINLOCK the zeroed lock makes the first
+spin_lock_irqsave() a bad-magic BUG, and the NULL peers.next makes the
+loop read peer->rdev at address 0x10, a kernel oops on any kernel.
 
-Fixes: 759331d7cc66 ("Bluetooth: Fix clearing SMP keys if pairing fails")
-Closes: https://sashiko.dev/#/bug/linux-3394eae1-8363-452b-a31f-f1fba565b95b
+Found by a static analysis of probe() ordering in network drivers.
+
+From a v7.3 KASAN + lockdep test kernel with the unmodified rionet
+module and a test module that holds register_netdev() for 1500 ms and
+runs dev_open() in that window:
+
+ BUG: spinlock bad magic on CPU#1, repro/78
+  lock: nets+0x18/0x360 [rionet], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+  rionet_open+0x1db/0x2c0 [rionet]
+  __dev_open+0x231/0x460
+  netif_open+0xba/0x110
+  dev_open+0x5c/0x100
+  trigger_thread+0xf3/0x180 [rio_stub]
+ BUG: KASAN: null-ptr-deref in rionet_open+0x20a/0x2c0 [rionet]
+ Read of size 8 at addr 0000000000000010 by task repro/78
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+Move the four initializations before rionet_setup_netdev() so the
+net_device is never registered against partially initialized state,
+and clear nets[netid].ndev on the setup failure path so no dangling
+net_device pointer is left behind.
+
+Fixes: 2fb717ec3ec7 ("rapidio/rionet: rework to support multiple RIO master ports")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- include/net/bluetooth/hci_core.h |  4 +++
- net/bluetooth/hci_core.c         | 57 ++++++++++++++++++++++++++++++--
- net/bluetooth/hci_event.c        | 16 ++++++---
- net/bluetooth/smp.c              | 28 ++++++----------
- 4 files changed, 79 insertions(+), 26 deletions(-)
+ drivers/net/rionet.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 025e4e0c4bd3..81088f3db77e 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -578,6 +578,8 @@ struct hci_dev {
- 	/* Serializes the writers of link_keys, see hci_add_link_key() */
- 	struct mutex		link_keys_lock;
- 	struct list_head	long_term_keys;
-+	/* Serialises the writers of long_term_keys */
-+	struct mutex		ltks_lock;
- 	struct list_head	identity_resolving_keys;
- 	/* Serialises the writers of identity_resolving_keys */
- 	struct mutex		irks_lock;
-@@ -1983,6 +1985,8 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- struct smp_ltk *hci_find_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 			     u8 addr_type, u8 role);
- int hci_remove_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 bdaddr_type);
-+void hci_del_ltk(struct hci_dev *hdev, struct smp_ltk *ltk);
-+void hci_del_debug_ltk(struct hci_dev *hdev, struct smp_ltk *ltk);
- void hci_smp_ltks_clear(struct hci_dev *hdev);
- int hci_remove_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr);
+Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel with an
+unmodified rionet module built out of tree together with the rapidio
+core (the guest has no RapidIO hardware).  A test module registers a
+fake rio_mport and rio_dev, which reaches rionet_add_dev(), and holds
+register_netdev() for 1500 ms with a kretprobe while another thread
+runs dev_open() on the already registered net_device: the spinlock
+bad-magic BUG, the KASAN null-ptr-deref in rionet_open() and the Oops
+above appeared in 5/5 runs without the patch; with this patch applied
+the same test gave no report in 2/2 runs and dev_open() returned 0.
+The window in the unmodified code is only the version printk between
+register_netdev() and the four lines, so without the kretprobe hold
+the trigger was not attempted; the report above needs
+CONFIG_DEBUG_SPINLOCK for the bad-magic BUG, the NULL deref and Oops
+do not.  No rionet selftests exist, so none were run.  Both module
+builds are warning-free at W=1 apart from two toolchain/pahole
+environment messages.  The order is the same on master
+b83b037f934ea2bc, where the patch applies; checkpatch --strict is
+clean.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/net/rionet.c b/drivers/net/rionet.c
+index 64b5d0a8ae4a..4da4bb69c83d 100644
+--- a/drivers/net/rionet.c
++++ b/drivers/net/rionet.c
+@@ -579,18 +579,19 @@ static int rionet_add_dev(struct device *dev, struct subsys_interface *sif)
+ 			goto out;
+ 		}
  
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index a69530c66ad7..077b59e124c7 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -1126,10 +1126,14 @@ void hci_smp_ltks_clear(struct hci_dev *hdev)
- {
- 	struct smp_ltk *k, *tmp;
- 
-+	mutex_lock(&hdev->ltks_lock);
++		INIT_LIST_HEAD(&nets[netid].peers);
++		spin_lock_init(&nets[netid].lock);
++		nets[netid].nact = 0;
++		nets[netid].ndev = ndev;
 +
- 	list_for_each_entry_safe(k, tmp, &hdev->long_term_keys, list) {
- 		list_del_rcu(&k->list);
- 		kfree_rcu(k, rcu);
- 	}
-+
-+	mutex_unlock(&hdev->ltks_lock);
- }
- 
- void hci_smp_irks_clear(struct hci_dev *hdev)
-@@ -1419,13 +1423,17 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 	struct smp_ltk *key, *old_key;
- 	u8 role = ltk_role(type);
- 
-+	mutex_lock(&hdev->ltks_lock);
-+
- 	old_key = hci_find_ltk(hdev, bdaddr, addr_type, role);
--	if (old_key)
-+	if (old_key) {
- 		key = old_key;
--	else {
-+	} else {
- 		key = kzalloc_obj(*key);
--		if (!key)
-+		if (!key) {
-+			mutex_unlock(&hdev->ltks_lock);
- 			return NULL;
-+		}
- 	}
- 
- 	bacpy(&key->bdaddr, bdaddr);
-@@ -1440,6 +1448,8 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 	if (!old_key)
- 		list_add_rcu(&key->list, &hdev->long_term_keys);
- 
-+	mutex_unlock(&hdev->ltks_lock);
-+
- 	return key;
- }
- 
-@@ -1521,6 +1531,8 @@ int hci_remove_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 bdaddr_type)
- 	struct smp_ltk *k, *tmp;
- 	int removed = 0;
- 
-+	mutex_lock(&hdev->ltks_lock);
-+
- 	list_for_each_entry_safe(k, tmp, &hdev->long_term_keys, list) {
- 		if (bacmp(bdaddr, &k->bdaddr) || k->bdaddr_type != bdaddr_type)
- 			continue;
-@@ -1532,9 +1544,47 @@ int hci_remove_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 bdaddr_type)
- 		removed++;
- 	}
- 
-+	mutex_unlock(&hdev->ltks_lock);
-+
- 	return removed ? 0 : -ENOENT;
- }
- 
-+void hci_del_ltk(struct hci_dev *hdev, struct smp_ltk *ltk)
-+{
-+	struct smp_ltk *k;
-+
-+	mutex_lock(&hdev->ltks_lock);
-+
-+	list_for_each_entry(k, &hdev->long_term_keys, list) {
-+		if (k == ltk) {
-+			list_del_rcu(&ltk->list);
-+			kfree_rcu(ltk, rcu);
-+			break;
-+		}
-+	}
-+
-+	mutex_unlock(&hdev->ltks_lock);
-+}
-+
-+void hci_del_debug_ltk(struct hci_dev *hdev, struct smp_ltk *ltk)
-+{
-+	struct smp_ltk *k;
-+
-+	mutex_lock(&hdev->ltks_lock);
-+
-+	list_for_each_entry(k, &hdev->long_term_keys, list) {
-+		if (k == ltk) {
-+			if (k->type == SMP_LTK_P256_DEBUG) {
-+				list_del_rcu(&ltk->list);
-+				kfree_rcu(ltk, rcu);
-+			}
-+			break;
-+		}
-+	}
-+
-+	mutex_unlock(&hdev->ltks_lock);
-+}
-+
- void hci_remove_irk(struct hci_dev *hdev, bdaddr_t *bdaddr, u8 addr_type)
- {
- 	struct smp_irk *k, *tmp;
-@@ -2703,6 +2753,7 @@ struct hci_dev *hci_alloc_dev_priv(int sizeof_priv)
- 
- 	mutex_init(&hdev->lock);
- 	mutex_init(&hdev->link_keys_lock);
-+	mutex_init(&hdev->ltks_lock);
- 	mutex_init(&hdev->irks_lock);
- 	mutex_init(&hdev->req_lock);
- 	mutex_init(&hdev->mgmt_pending_lock);
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 22567718b3e1..79d6747ae61c 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -7551,18 +7551,20 @@ static void hci_le_ltk_request_evt(struct hci_dev *hdev, void *data,
- 	if (conn == NULL)
- 		goto not_found;
- 
-+	mutex_lock(&hdev->ltks_lock);
-+
- 	ltk = hci_find_ltk(hdev, &conn->dst, conn->dst_type, conn->role);
- 	if (!ltk)
--		goto not_found;
-+		goto not_found_unlock;
- 
- 	if (smp_ltk_is_sc(ltk)) {
- 		/* With SC both EDiv and Rand are set to zero */
- 		if (ev->ediv || ev->rand)
--			goto not_found;
-+			goto not_found_unlock;
- 	} else {
- 		/* For non-SC keys check that EDiv and Rand match */
- 		if (ev->ediv != ltk->ediv || ev->rand != ltk->rand)
--			goto not_found;
-+			goto not_found_unlock;
- 	}
- 
- 	memcpy(cp.ltk, ltk->val, ltk->enc_size);
-@@ -7573,8 +7575,6 @@ static void hci_le_ltk_request_evt(struct hci_dev *hdev, void *data,
- 
- 	conn->enc_key_size = ltk->enc_size;
- 
--	hci_send_cmd(hdev, HCI_OP_LE_LTK_REPLY, sizeof(cp), &cp);
+ 		rc = rionet_setup_netdev(rdev->net->hport, ndev);
+ 		if (rc) {
+ 			printk(KERN_ERR "%s: failed to setup netdev (rc=%d)\n",
+ 			       DRV_NAME, rc);
+ 			free_netdev(ndev);
++			nets[netid].ndev = NULL;
+ 			goto out;
+ 		}
 -
- 	/* Ref. Bluetooth Core SPEC pages 1975 and 2004. STK is a
- 	 * temporary key used to encrypt a connection following
- 	 * pairing. It is used during the Encrypted Session Setup to
-@@ -7589,10 +7589,16 @@ static void hci_le_ltk_request_evt(struct hci_dev *hdev, void *data,
- 		clear_bit(HCI_CONN_STK_ENCRYPT, conn->flags);
+-		INIT_LIST_HEAD(&nets[netid].peers);
+-		spin_lock_init(&nets[netid].lock);
+-		nets[netid].nact = 0;
+-		nets[netid].ndev = ndev;
  	}
  
-+	mutex_unlock(&hdev->ltks_lock);
-+
-+	hci_send_cmd(hdev, HCI_OP_LE_LTK_REPLY, sizeof(cp), &cp);
-+
- 	hci_dev_unlock(hdev);
- 
- 	return;
- 
-+not_found_unlock:
-+	mutex_unlock(&hdev->ltks_lock);
- not_found:
- 	neg.handle = ev->handle;
- 	hci_send_cmd(hdev, HCI_OP_LE_LTK_NEG_REPLY, sizeof(neg), &neg);
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index ce40a6afde14..f55e459c19d3 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -742,30 +742,22 @@ static void smp_chan_destroy(struct l2cap_conn *conn)
- 
- 	crypto_free_kpp(smp->tfm_ecdh);
- 
--	/* Ensure that we don't leave any debug key around if debug key
--	 * support hasn't been explicitly enabled.
-+	/* If pairing failed clean up any keys we might have; otherwise ensure
-+	 * that we don't leave any debug key around if debug key support hasn't
-+	 * been explicitly enabled.
- 	 */
--	if (smp->ltk && smp->ltk->type == SMP_LTK_P256_DEBUG &&
--	    !hci_dev_test_flag(hcon->hdev, HCI_KEEP_DEBUG_KEYS)) {
--		list_del_rcu(&smp->ltk->list);
--		kfree_rcu(smp->ltk, rcu);
--		smp->ltk = NULL;
--	}
--
--	/* If pairing failed clean up any keys we might have */
- 	if (!complete) {
--		if (smp->ltk) {
--			list_del_rcu(&smp->ltk->list);
--			kfree_rcu(smp->ltk, rcu);
--		}
-+		if (smp->ltk)
-+			hci_del_ltk(hcon->hdev, smp->ltk);
- 
--		if (smp->responder_ltk) {
--			list_del_rcu(&smp->responder_ltk->list);
--			kfree_rcu(smp->responder_ltk, rcu);
--		}
-+		if (smp->responder_ltk)
-+			hci_del_ltk(hcon->hdev, smp->responder_ltk);
- 
- 		if (smp->remote_irk)
- 			hci_del_irk(hcon->hdev, smp->remote_irk);
-+	} else if (smp->ltk &&
-+		   !hci_dev_test_flag(hcon->hdev, HCI_KEEP_DEBUG_KEYS)) {
-+		hci_del_debug_ltk(hcon->hdev, smp->ltk);
- 	}
- 
- 	chan->data = NULL;
+ 	/*
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
