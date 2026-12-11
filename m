@@ -1,78 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001832;
-	b=SyVYOGOOy/Xak9QlpQUC/Tmp2lZw1EftVMzUanwVxD8FSgLbT9/kRKEZHP1hHBA0n53o
-	 NulKoOI7pAx61+xi8ZpJlJQVKyJ/F4QImOq2jPLZWwF8pbiZhUfe8ZG8OcF6rSkz2oJAo
-	 XaWUnqUUYO2DXf4abFRNLrgkD/UU5QYwS2ZI1Rj+wrZLelGqOummLhnzReGKCZTaUA6mC
-	 ARsXHdloa1uJSuSX6k0xTgMNPr5358jtiy4kzw1DYSOsOFnyjyvoiyzu6ry8qTAyMjTOj
-	 phYGQD1csiBoWTM/52wbW04ilqAuWksDvDm1js6ybiCxeJE5ETrv1CvMkXX16uDB0CA==
+	t=1797001869;
+	b=Z0vXPNkp1mvuJuU//ew+BGLDEYNVC+xufhY76QstHErbH/cvaetxWewm9DD/vHADC8Lu
+	 r+48wsBbd59Dx2b+U3kJJpMj+PKeuaYwOX9RNjJ/Be8wn7foC6TNnokqbxMoO2UkpoUpU
+	 hDyZrzO4U9CtLKkFlnnVPxaz/ppip+uh3Xx6+lDIFsVAosYL/4k1ZV1TYzPi1gfWvVr5B
+	 Xq43Ae1Qt8Rn9NUx/Rycrw9TRgDiafLFVh2DmILbzto8itw8ieB696gZwOcUS/NtTfs36
+	 e/QYa0H6I+ZtTrcmJlTP6NIg7KmWe3NUC38W/Rl59uJcn6D/Gd8Bb/woBxIPw5ImIyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001832;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=KU2tvZP0mvb9RoLwmvZSUSRdosQcBb/PzF5Rbru+eHc=;
-	b=QaOytT2lmq1N6ICaqLxocvs5wQ/Srz+s91MCcdwmul5ALWqgY6HihW+lTvr+HMzR1edg
-	 FwKIaW+H2oKR1XQLTz0r9NO/Z53JZzX6V6VWdRYKMkcgvd2ZGtUzkCLKBezbAIpUBPZtq
-	 RBxevxM0S4HIHN7lPx4uOF8+P3zDcARjIxnRI7GEiIxgeACYoY4TrCWy9j2tPDWSloyqn
-	 34YJtTavJS/wkGV90sRmI71rE8tpbu9rm9qHlJAhsVLwpneZMndVIvJJ5jpxntYk+eJxJ
-	 orR7li9xVoSlwt48HhUQCygvt7qMOVy4Y1PwKUHQRbWe2mronjUak0p9DQYaDBoCkJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001869;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
+	b=LSdg6NJZC5GJF//Ptrss+KZkLRRxFVCQkNAd14ccNHmJ4+Vah8ULanU+if1PRyNGg21D
+	 eB+R8KYxzfsaVPJMe9Nevx+3KowSYlBpMLs4853ZWhRdaZAT930bckjMi+/ll3LXg25SE
+	 e4ottpBIQ/DyLTazPTKx8i02EUiQYg8AYIZalSduOe2OvSes9ilIWdHiGXmY9XZSbq+rH
+	 fZLWVCHpv1VrKgllxmtqyJJmGPl++jeh2Lb6Dd2PYzO8uOj2ptNjqbizaLcURgchFfijZ
+	 ovdWMZwbWu+4k9e3eiVgMD/kQ2bMLKoYG8Zv6GtnevtzG05jTq7RJy2vCSzyUlepgXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZhEBTYvQ;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=luWGets4;
+	arc=none smtp.remote-ip=91.218.175.217
+Received: from mta0.migadu.com (out-217.mta0.migadu.com [91.218.175.217])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D76606A325;
-	Fri, 11 Dec 2026 15:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D76606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D74606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9D74606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZhEBTYvQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797001833; x=1828537833;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KU2tvZP0mvb9RoLwmvZSUSRdosQcBb/PzF5Rbru+eHc=;
-  b=ZhEBTYvQMreOu5MSy6kGjvETzgOhC0Whl7b98Vlbwb2C7qAElAfIVWom
-   w6qtevo3Mmb77Ww0S6yf+aDs8HU9RMW4Dx5V2OmsLFM7WBLcOXmteuIQD
-   ZZIyjVXlkyrfZWVfRGCc0qekKhYjDy0tBL4QuJc+90BCeUcgXVGjhfHpE
-   7eV0jr2Q6t/5K4I5G8vjSLhvjDGokC+uE7viQJw60PVS4j2gNBslJjySP
-   /bKvVyn+1e1zcTDVimeMN1rCPTN5L4HcLxdBJ0AAcQ7/Z2gdcuVZDiDwm
-   FPcztpJO8cyekdcLYNTdYWBPfWrgOU7avwRyQettmQV1Z7LaRH36MIr9Q
-   w==;
-X-CSE-ConnectionGUID: 2o4yxmZATB2OF5K3T272ng==
-X-CSE-MsgGUID: Gp9NdN8ZRtK7BiDm8qd7RA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5929858"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5929858"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:09:25 -0800
-X-CSE-ConnectionGUID: rvfXpjQUSP6npH5+xZuYgQ==
-X-CSE-MsgGUID: 56C+1GkYQKqCms/LZSKE+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16091622"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:09:21 -0800
-Date: Fri, 11 Dec 2026 17:09:19 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com,
-	linux-serial@vger.kernel.org, kees+treewide@kernel.org,
-	soren.brinkmann@xilinx.com, jakub.turek@elsta.tech,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
- setup
-Message-ID: <axwSH60KdyuG7ahe@ashevche-desk.local>
-References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=luWGets4
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8F2+gLe9zy+QebINUwuQy//TQFPJqYp3vnd5V6eJFGY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797001864; v=1; x=1797606664;
+ b=luWGets4HEToMRO/VzL2J06za6ti8zARso6UhOQnTqXJVUbQHoOfdbNLlgv2Af9wYnre8IAq
+ m+FLiavT08cVRYu5ZI9FXrUDK55Uq2Q2Gk9pW9nkCl6WnpqiV2k4ME7wWqrP6/jRsE1qsdgX4et
+ ZTCn9K+rJEO1I+irFSssZRco=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5061be68a8a5890a;
+	Fri, 11 Dec 2026 15:11:04 +0000
+X-Mizu-Trace-ID: 5061be68a8a5890a
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso10781e87.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 07:11:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFh9DM3zbe02i3xzp04S7TBzimCWoBgocpoJf4MrORxNFnvtbUi1DJyqh+C0rLbXnQer1iCmAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMTClqzBkJDZa8DqTXsF4KxmnhWN+KIuRh4zYd6jdEzhEVYTHR
+	FjxVCvrSBsFmlPHPqhCQzIuRNyODP+lV1PIh5WRWJhrN/5zXkfFrevVD/APKPyrI6IcnJVj+bcV
+	d7DtX4v5urqFvh0Gztdfu8ULiBvHDEr8p7xRXLQE7
+X-Received: by 2002:a05:6512:2313:b0:5c0:7c6e:4559 with SMTP id
+ 2adb3069b0e04-5c50dbc1e74mr48601e87.9.1797001859440; Fri, 11 Dec 2026
+ 07:10:59 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,73 +66,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Fri, 11 Dec 2026 15:10:23 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
+X-Gm-Features: Aa3M54rysfK5cTNT3aUslPSMGGWtO9F5ds5IxqJ7c17kq1NUFfFLgCey4p2-YnQ
+Message-ID: <CA+EHjTycw=0y6vkOCpDVJe94DgH866MBBp13TmHcFn=VzDoKfA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] KVM: arm64: Require RAS support and fix guest
+ RAS/MTE state
+To: sesame_h@qq.com
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Cornelia Huck <cohuck@redhat.com>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
+	Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, stable@vger.kernel.org, 
+	Minhang Zhang <zhangminhang@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 11, 2026 at 10:53:42PM +0800, Yuanfu Xie wrote:
-> cdns_uart_probe() publishes the clock rate-change callback before the
-> port pointer it uses exists: clk_notifier_register() is called at
-> drivers/tty/serial/xilinx_uartps.c:1754, while
-> 	cdns_uart_data->port = port;
-> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-> driver data with to_cdns_uart(nb) and dereferences the port at once, so
-> a rate change on uartclk delivered in that window runs with
-> cdns_uart->port == NULL.
-> 
-> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-> event; that load faults as a NULL pointer dereference at offset 0x1c4
-> (offsetof(struct uart_port, suspended)) and kills the task running the
-> notifier chain.
-> 
-> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-> stub clock whose rate is changed in that window:
-> 
->  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->  Read of size 1 at addr 00000000000001c4 by task repro/83
->  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->   notifier_call_chain+0x5d/0x1e0
->   __clk_notify+0xe4/0x140
->   clk_propagate_rate_change+0xf9/0x110
->   clk_set_rate+0x48/0xa0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000001c4
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Hi Minhang,
 
-The Submitting Patches is clear what to do with backtraces in the commit
-message. Please, read it and act accordingly.
+On Fri, 11 Dec 2026 at 06:32, Minhang Zhang via B4 Relay
+<devnull+sesame_h.qq.com@kernel.org> wrote:
+>
+> This revision retains Marc Zyngier's Kconfig replacement for the two
+> RAS patches from v3, and adds a separate guest-only VDISR_EL2 discard
+> fix. Marc's authorship and original commit message are preserved in
+> patch 1.
+>
+> Patch 2 discards deferred error state when FEAT_RAS is hidden from the
+> VM: it skips saving VDISR_EL2 on exit and explicitly writes zero on the
+> next entry. The condition is limited to guest contexts because nVHE
+> uses the same helpers for the host. The userspace register interface
+> and vSError injection are unchanged.
+>
+> Patch 3 is the existing MTE_frac fix, unchanged, with Fuad Tabba's
+> Reviewed-by retained. The three patches address separate changes.
 
-> Move the clk_notifier_register() call after uart_add_one_port() has
-> succeeded, so the callback cannot run before cdns_uart->port is set.
-> The registration only warns and continues on failure, so no later
-> failure path needs to unregister; the err_out_clk_notifier label and
-> its clk_notifier_unregister() are removed, and the two failure exits
-> that previously jumped there now go straight to err_out_clk_disable.
+Tested on QEMU VHE, nVHE and pKVM, with a test that reads DISR_EL1
+back after an exit, on FVP with MTE but without asynchronous tag
+faults, by restoring ID_AA64PFR1_EL1 on a VM without MTE , and by
+disabling ARM64_RAS_EXTN in a config with KVM enabled.
 
-Rewrite the commit message by yourself, drop this AI slop.
+For the series:
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-...
-
-> +#ifdef CONFIG_COMMON_CLK
-> +	cdns_uart_data->clk_rate_change_nb.notifier_call =
-> +			cdns_uart_clk_notifier_cb;
-
-Keep it a single, but slightly longer, line.
-
-> +	if (clk_notifier_register(cdns_uart_data->uartclk,
-> +				&cdns_uart_data->clk_rate_change_nb))
-> +		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-> +#endif
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Cheers,
+/fuad
