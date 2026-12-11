@@ -1,50 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959054;
-	b=i37QpwAPHHGJqUmBsPKtWvinWwwyG4kdJ7tkeWUI2WXPzYMKvWnpvpC9qqZmhcnSCjsf
-	 LcHbw5mAGRv3sFMkCMVmKa2gspiELWbBUD5h4aFn1upBlSZRh776xLliyCuEoGkk7ny66
-	 96SRcD5rT6TfQHbtT70CFSVd8WnhnQpJELKwpoM2ICozAKaUklI258mmiD6gn9hSQm24b
-	 pe1uq0RHmJEYg4xRmeQ57GJe7nUo6nSbvUEY2za2S491mZiwaD0HAl7OFYddLYPZQQu6K
-	 TH8IyO+Q/Z3gERenwRoYGlI+TbK5m50nwyapvTL+2WSf4bFjD2DQdbrt1yI6iSL4Cww==
+	t=1796959080;
+	b=tjtZNxbI3KMQD1itZ1zqIL61+JTUG7YVALbV93xR7M+OD0d4t5IbrpYQTf9tNh2lFlJZ
+	 YSOFENFMqzqjlYY1rrtVxm2uyxaiaZJ3RieEyaMGGBuWG6Gex89Wab9h+xLUvntI3CjTf
+	 mDPgX8bMIqAXaDC2a0b1B+BytX8N1TrNIL2OsVcSfXntI860An2k7ymMbfKevfi6Mh58w
+	 JxaKcmvVMV+8Y70eh6kAgXy5aHNaarC9y9fzom8c4bJHs6HZpz5teO4ePY4oYBM/H2AoE
+	 7kUIqtdZ7ZA0jOWxaQnFknEZLXeG4Rlcb88IBWbLBOzeegmU1n0QXYCZq+Rn/Ek6zfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959054;
-	h=DMARC-Filter:DKIM-Signature:Cc:Subject:Mime-Version:Content-Type:To:
-	 From:Date:User-Agent:Reply-To:References:In-Reply-To:Message-Id:
-	 Content-Transfer-Encoding:X-Original-From:Received:X-Lms-Return-Path;
-	bh=jc6l/Xqa71pBJPrMGivw+pAcWovuBnPJ/5etZy0zDys=;
-	b=D1CVnebS0iV0mV925ozk4vUFwjVjssQym/fXdBNUOLmf7P0y2DPGcM0v42T/q5vAVald
-	 TR8P4Xx9Nu4fDu6SESqi8q+aQ5R2Z9OZ/EHRuQR9q04Q/c7vXBWxAzm3YipjctGkshPNx
-	 1Bp5BSU8ft3zDAdZ1B1d6LA+mO9u860qVoKMQKLhRms5sifhyGqHOYVNanCCG77UfLKMe
-	 ous4ajJFb5rlMLdpxlp6Yay2Do+zl1o5TeFpyoZMkxHQeFruQp5y6MjoKzYxImdeMqt20
-	 Qvwfc7VcKIltFupRVyp4EkvnDsi9+A9V3u/2cX9rkL4/BW92OQqTuw3VUCUdcq72l+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dSwvO0xtIKBcT10EUPa3aUujtNZVGtYJGRq552GUoMQ=;
+	b=L9qVT/9xY5kch7zUD/HYDgut01VcrPs8QU/cqrITz/Un9HxQAOcV8sGZ5InCvOkLuyQU
+	 lewZrBtz/Cq5AxOgfNuWQGYsazisghJbswpXhaBiKGttLmrlkw6T021twMcvRrviR5iWi
+	 6yo7c9GmOhLjp5+kyJs5+JqXGehnoBld0//mWo7d1CUuuxmRw8JI+uCCotafS/HPex8U2
+	 ajZ2MBVUwj66h2OZeQJvb9Or2hRTNmU0kzc7PdmsINny+A5H/45Q8qIha4sL7VVyBL+5Q
+	 FSyVnaOFVjeUSPtv6hnlGO0tMnYaEoMjvVIbL1KTvhArsRnq4h2/vmAblbyDZSs1ljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=sL2CQMMK;
-	arc=none smtp.remote-ip=209.127.231.46
-Received: from va-2-46.ptr.blmpb.com (va-2-46.ptr.blmpb.com [209.127.231.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=yDmMMLAe;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599EF606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599EF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816E1606A31A;
+	Fri, 11 Dec 2026 03:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816E1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=sL2CQMMK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1796959043; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=jc6l/Xqa71pBJPrMGivw+pAcWovuBnPJ/5etZy0zDys=;
- b=sL2CQMMKO4SjD4SNxh6gdIIDf3j72C5W8WU18ok4TxRVq0xt4THwGGc7BHzsPV6+ZPYFJ1
- jYungpkLjWyb169umMLzJBBVFf1dLmTeNSgj1qTe8jZBOS3/526wWXXmQBrNXKl3ROLP0I
- PVEwc+NCyFT6GZDuQg4KoYHOW1CzIAG+7otKMYjAX1komf62Ra7KbzYZwsfSsRnI7iHDYK
- 77kMUGGAj8EWhJ7xdADvkSOI/kA/PcBPAPVrE0KxAbbepKEBx5iWv2TwhAU8nq2b2Qpi9e
- POcNUrWdcjiBa3SmkTGFAnBJs9Pf+k6+4mJCjZKbBkleD7iQf4IUzpfDz4iy/g==
-Cc: <stable@vger.kernel.org>
-Subject: Re: [PATCH] md/raid1: keep write-intent bitmap dirty until write-behind, copy completes
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=yDmMMLAe
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jlvsL6l4Nz1XMfrb;
+	Fri, 11 Dec 2026 03:17:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:x-mailer:message-id:date
+	:date:subject:subject:from:from:received:received; s=mr01; t=
+	1796959075; x=1799551076; bh=dSwvO0xtIKBcT10EUPa3aUujtNZVGtYJGRq
+	552GUoMQ=; b=yDmMMLAefbrUL1n3+K0ZuobyaBZ11FBKm/V3PdHE45T149Xz0z2
+	79hm7kZFnQSlb7IsB+RKYgQWnMlKwcRk4wPcYptQRt1mHTqHxkgnLnIac8BrH0nN
+	Z5laPZadZCTtQAkqfaEeX8yTn0PiNb9i4YWlc+X1egUAtaCGSafWpYRCBTVrQPOL
+	IZFCPe0euN+nsbzmnbJusinw4ELrZmEyPuTrLn97EvNPWQFLSfnFn9lkXmgEpNki
+	d1xE8IrI7I8npYcYruQAPWIY/eCVFvssb7spjWn17S5xiVGlcKDWggCbeYFpP5Rc
+	5angxXbJ5KuGwCcZEltamqgfODfMwTC27zg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id IkCWEecUS4sm; Fri, 11 Dec 2026 03:17:55 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jlvsG4cJlz1XMfrZ;
+	Fri, 11 Dec 2026 03:17:54 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	linux-hwmon@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	Bart Van Assche <bvanassche@acm.org>,
+	stable@vger.kernel.org,
+	Bart Van Assche <bvanassche@google.com>
+Subject: [PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+Date: Thu, 10 Dec 2026 19:17:44 -0800
+Message-ID: <20261211031744.1496331-1-bvanassche@acm.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,201 +83,71 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-To: "Nigel Croxon" <ncroxon@redhat.com>, <song@kernel.org>, 
-	<yukuai@kernel.org>, <linux-raid@vger.kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
-Date: Fri, 11 Dec 2026 11:17:17 +0800
-User-Agent: Mozilla Thunderbird
-Reply-To: yukuai@fygo.io
-References: <3b82697c-06de-4854-a2be-0832435f7e83@redhat.com>
-In-Reply-To: <3b82697c-06de-4854-a2be-0832435f7e83@redhat.com>
-Message-Id: <1bd0451a-4611-4636-9e54-6c95d5fc224e@fygo.io>
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Original-From: yu kuai <yukuai@fygo.io>
-Received: from [192.168.1.104] ([39.182.0.158]) by smtp.larksuite.com with ESMTPS; Fri, 11 Dec 2026 03:17:21 +0000
-X-Lms-Return-Path: <lba+26b1b6b42+868e7d+vger.kernel.org+yukuai@fygo.io>
 
-Hi,
+npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
+formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
+module loop, and passes that pointer to devm_request_irq(). Because
+request_irq() stores the `devname` pointer directly in `irqaction->name`
+without copying the string, every loop iteration overwrites the buffer
+and returning from npcm7xx_pwm_fan_probe() leaves all eight
+`irqaction->name` pointers dangling on reused stack memory.
 
-=E5=9C=A8 2026/12/1 21:08, Nigel Croxon =E5=86=99=E9=81=93:
-> When a write-intent bitmap is used together with --write-behind on a
-> --write-mostly member, the on-disk bitmap dirty bit (and Events Cleared)
-> can be cleared before the deferred write to the write-mostly member has
-> actually reached the disk. If a crash or I/O error happens in that=20
-> window,
-> a later bitmap-based resync (e.g. --re-add) skips chunks that were never
-> written to the write-mostly device, silently corrupting data while the
-> array reports itself clean and in sync.
->
-> Commit cd5fc653381811 ("md/md-bitmap: move bitmap_{start, end}write to md
-> upper layer") moved the bitmap chunk start/end accounting into the md=20
-> upper
-> layer: md_clone_bio() starts it and md_end_clone_io() ends it when the
-> master bio completes. For write-behind, raid1_end_write_request() ends=20
-> the
-> master bio early via call_bio_endio() as soon as the non-write-mostly
-> mirrors are done (behind_remaining >=3D remaining - 1), while the
-> write-mostly bio is still in flight. That early completion runs
-> md_end_clone_io() -> md_bitmap_end() and clears the chunk too soon.=20
-> Before
-> that commit, raid1 ended the bitmap chunk in close_write(), which runs=20
-> only
-> once r1_bio->remaining =3D=3D 0, i.e. after every member including the
-> write-behind copy has completed.
->
-> Restore that ordering for the write-behind case. Add
-> md_io_clone->no_bitmap_end so a personality can tell the md upper=20
-> layer not
-> to end the bitmap chunk in md_end_clone_io(). raid1 sets it when arming
-> behind I/O and ends the chunk itself in close_write(), using
-> r1_bio->sector/sectors (raid1 has no ->bitmap_sector hook and
-> md_account_bio() runs after the request is split, so they match the=20
-> clone's
-> offset/sectors).
->
-> Fixes: cd5fc653381811 ("md/md-bitmap: move bitmap_{start, end}write to=20
-> md upper layer")
->
-> Reported-by: Yuki Inoguchi <yuinoguc@redhat.com>
-> Signed-off-by: Nigel Croxon <ncroxon@redhat.com>
-> ---
-> =C2=A0drivers/md/md.c=C2=A0 =C2=A0 |=C2=A0 3 ++-
-> =C2=A0drivers/md/md.h=C2=A0 =C2=A0 |=C2=A0 6 ++++++
-> =C2=A0drivers/md/raid1.c | 31 ++++++++++++++++++++++++++++---
-> =C2=A03 files changed, 36 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/md/md.c b/drivers/md/md.c
-> index 03e35386a802..61ecb21c2781 100644
-> --- a/drivers/md/md.c
-> +++ b/drivers/md/md.c
-> @@ -9495,7 +9495,7 @@ static void md_end_clone_io(struct bio *bio)
-> =C2=A0 =C2=A0 =C2=A0struct completion *reshape_completion =3D bio->bi_pri=
-vate;
->
-> =C2=A0 =C2=A0 =C2=A0if (bio_data_dir(orig_bio) =3D=3D WRITE && md_io_clon=
-e->sectors &&
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 md_bitmap_enabled(mddev, false))
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 !md_io_clone->no_bitmap_end && md_bitmap_ena=
-bled(mddev, false))
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0md_bitmap_end(mddev, md_io_clone);
->
-> =C2=A0 =C2=A0 =C2=A0if (bio->bi_status && !orig_bio->bi_status)
-> @@ -9523,6 +9523,7 @@ static void md_clone_bio(struct mddev *mddev,=20
-> struct bio **bio)
-> =C2=A0 =C2=A0 =C2=A0md_io_clone->orig_bio =3D *bio;
-> =C2=A0 =C2=A0 =C2=A0md_io_clone->mddev =3D mddev;
-> =C2=A0 =C2=A0 =C2=A0md_io_clone->sectors =3D 0;
-> +=C2=A0 =C2=A0 md_io_clone->no_bitmap_end =3D false;
-> =C2=A0 =C2=A0 =C2=A0if (blk_queue_io_stat(bdev->bd_disk->queue))
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0md_io_clone->start_time =3D bio_start_i=
-o_acct(*bio);
-> =C2=A0 =C2=A0 =C2=A0else
-> diff --git a/drivers/md/md.h b/drivers/md/md.h
-> index 6440da292105..b338368c0307 100644
-> --- a/drivers/md/md.h
-> +++ b/drivers/md/md.h
-> @@ -885,6 +885,12 @@ struct md_io_clone {
-> =C2=A0 =C2=A0 =C2=A0sector_t=C2=A0 =C2=A0 offset;
-> =C2=A0 =C2=A0 =C2=A0unsigned long=C2=A0 =C2=A0 sectors;
-> =C2=A0 =C2=A0 =C2=A0enum stat_group=C2=A0 =C2=A0 rw;
-> +=C2=A0 =C2=A0 /*
-> +=C2=A0 =C2=A0 =C2=A0* When set, md_end_clone_io() will NOT end the write=
--intent bitmap
-> +=C2=A0 =C2=A0 =C2=A0* chunk for this clone; the personality (e.g. raid1=
+Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
+dereferences those dangling stack pointers and exposes corrupted stack
+bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+
+Remove the stack buffer and allocate a persistent per-IRQ string with
+devm_kasprintf() inside the loop, returning -ENOMEM on allocation
+failure. Because devres releases resources in reverse registration
+order, devm_request_irq() frees each IRQ before devres frees the
+corresponding devm_kasprintf() string on probe failure or device detach.
+
+Developed and verified using Jetski (KUnit KASAN/PROVE_LOCKING tests
+on x86_64 QEMU, plus arm64, arm, and x86_64 builds with W=3D1,
+KCFLAGS=3D-W, sparse, smatch, and arm64 checkstack).
+
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Cc: stable@vger.kernel.org
+Change-Id: I5f234f7ffe0ec9cf924ef1d691f0fcafee4c0edf
+Signed-off-by: Bart Van Assche <bvanassche@google.com>
+---
+ drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
+fan.c
+index f41fe7587f81..c8686bbd10f2 100644
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -937,7 +937,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_devi=
+ce *pdev)
+ 	struct npcm7xx_pwm_fan_data *data;
+ 	struct resource *res;
+ 	struct device *hwmon;
+-	char name[20];
+ 	u32 output_freq;
+ 	int ret;
+ 	u32 i;
+@@ -998,13 +997,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_de=
+vice *pdev)
+ 	}
 =20
-> write-behind) ends
-> +=C2=A0 =C2=A0 =C2=A0* it itself once all member writes have completed.
-> +=C2=A0 =C2=A0 =C2=A0*/
-> +=C2=A0 =C2=A0 bool=C2=A0 =C2=A0 =C2=A0 =C2=A0 no_bitmap_end;
-> =C2=A0 =C2=A0 =C2=A0struct bio=C2=A0 =C2=A0 bio_clone;
-> =C2=A0};
->
-> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-> index 894efb50c6d5..0cfb9c91aa31 100644
-> --- a/drivers/md/raid1.c
-> +++ b/drivers/md/raid1.c
-> @@ -445,8 +445,21 @@ static void close_write(struct r1bio *r1_bio)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0r1_bio->behind_master_bio =3D NULL;
-> =C2=A0 =C2=A0 =C2=A0}
->
-> -=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state))
-> +=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state)) {
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* The write-intent bitmap chunk endwri=
-te was deferred for this
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write-behind request (md_io_clone->n=
-o_bitmap_end) so the=20
-> dirty
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* bit stays set until the slow write-m=
-ostly copy is on=20
-> disk.=C2=A0 All
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* members have now completed (r1_bio->=
-remaining =3D=3D 0), so=20
-> end the
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* chunk here -- the pre-regression end=
- point.=C2=A0 Otherwise the=20
-> early
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* behind-write ACK would clear the bit=
- while the write-mostly
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write was still in flight, silently =
-losing data on --re-add.
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (md_bitmap_enabled(mddev, false))
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->end_write(m=
-ddev, r1_bio->sector,
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0r1_bio->sectors);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0mddev->bitmap_ops->end_behind_write(mdd=
-ev);
-> +=C2=A0 =C2=A0 }
-> =C2=A0 =C2=A0 =C2=A0md_write_end(mddev);
-> =C2=A0}
->
-> @@ -1453,9 +1466,21 @@ static void raid1_start_write_behind(struct=20
-> mddev *mddev, struct r1bio *r1_bio,
-> =C2=A0 =C2=A0 =C2=A0if (!stats.behind_wait && stats.behind_writes < max_w=
-rite_behind)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0alloc_behind_master_bio(r1_bio, bio);
->
-> -=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state))
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->start_behind_write(mddev)=
-;
-> +=C2=A0 =C2=A0 if (test_bit(R1BIO_BehindIO, &r1_bio->state)) {
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 /*
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Defer the bitmap chunk endwrite to c=
-lose_write() for this
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* write-behind request.=C2=A0 Otherwis=
-e the md upper layer would end
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* it from md_end_clone_io() on the ear=
-ly behind-write ACK,=20
-> while
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* the write-mostly copy is still in fl=
-ight.=C2=A0 See close_write()
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* and md_io_clone->no_bitmap_end.
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 struct md_io_clone *md_io_clone =3D
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 container_of(r1_bio->master_bi=
-o, struct md_io_clone,
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0bio_clone);
->
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 md_io_clone->no_bitmap_end =3D true;
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 mddev->bitmap_ops->start_behind_write(mddev)=
-;
-> +=C2=A0 =C2=A0 }
-> =C2=A0}
->
-> =C2=A0static bool raid1_write_request(struct mddev *mddev, struct bio *bi=
-o,
-
-There are problems for patch format and it's unappliable. Changes looks fin=
-e but you need to resend the patch
-with normal tabs and unwrapped diff.(looks like this patch is not generated=
- by git format-patch)
-
---=20
-Thanks,
-Kuai
+ 	for (i =3D 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
++		const char *name;
++
+ 		spin_lock_init(&data->fan_lock[i]);
+=20
+ 		data->fan_irq[i] =3D platform_get_irq(pdev, i);
+ 		if (data->fan_irq[i] < 0)
+ 			return data->fan_irq[i];
+=20
+-		sprintf(name, "NPCM7XX-FAN-MD%d", i);
++		name =3D devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
++		if (!name)
++			return -ENOMEM;
++
+ 		ret =3D devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
+ 				       0, name, (void *)data);
+ 		if (ret)
