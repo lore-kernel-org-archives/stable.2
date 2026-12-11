@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989238;
-	b=zto6FN0EDxd54s/6e1mGcgLKRejsbAmdZhf6a4vRF6NPewK1+W6KkBAvdPdCuTgIjlEV
-	 m9ZwUwiAIDmL2A1fr1PH5/BEhTWakg0xkUyUSvOEBwBU3DfOnN/V5YIesZ7cI/f6xu5EO
-	 GZ2KQs6HBLvHo8OyJLjfJGhpUKQaMMIaLOiF0i12RcyZoP2l5jxjp4W0pId96L4OOhp7y
-	 Up1dIhgIXiLu75vmiPdcyoA/kpxafwTkLioygrHsQnoOxdPEaW5TDHCp1bUQ/cj4ipSpU
-	 42DlnVCrzK41KdmDvbWLKe82rSznzivdvPeqOIV0lBDIDNbVKRiUAW8NmE7q1okET/A==
+	t=1796989240;
+	b=Dtu2rIGAt61o7UkL+Wl3gFQQtVx3Zc+sM5YdwnLcrH0mvdjdoWsrjvjKU5sROs+1JtoP
+	 W5FnHqtZXwpzURepi5ed/QxCnmXgW8l0GaLq7okVmBcjxqbm/J+Sy+3uR7+xpyIRiTHgo
+	 K6lRJvhdmHRSJp2J6Paw8+OaUh0xc18x9Z4T10pNijd2L4iQwNh8OwqhDLeeqSfTAmwsA
+	 7nfh0UIyp0KNR2IbS15cyN4F+BW99tRelR4Fhz5VklSGzZniYKDT5rCduKDr+nsUzpCh7
+	 o9CDiYI4efmb9BaKdtGoYACii1YrMf4PfU9HY71ShuQ0JCLs5YvvYA+gqV/qVG0PXkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
-	b=5i3FGM90xts07W8ZpkOoWOb35jRMzu/D9vJfA6dvNN16tv3sdDuZK72CgOkIxqy6KI29
-	 o4GE0dfU9ABR7P9tWfgUlGa81VBDYfMkK8beyr6ode4uD+AM/NToiIgRhe7D3bV89O1Ic
-	 rfX77CDiWXFMBK7dbFTdoVfaPalODoE0OFyIk5vfDFe3Op4STLFBfvdE60m/Fd87Xmrfa
-	 GHozl19qsINuhaX00ZLu3Oy1kyHWsbfUEQMiZIPX3P8T/4FCjKhr1eggHtKFUeXSPjDrD
-	 19OGq/WqS43UvjWFHQP9mgynoJVQ8Qhw01GxFoEM6OPaQTuDpTGeo7lHDGP58yINRgw==
+	bh=Ce3uLX7dOS9FOnom/ul2UUIFL8K7wTrMLGhkk6MhOWc=;
+	b=pKTFmf7xHwO6PLMiboLiT4lM/FeGcBgSiL7zOs5gTVdbyeSjssL0iD3eUqUBRTGn/W4j
+	 3wtk4NSdnoE08UA37DyG8CaNxtvGB+Sj+DNB1y89O7WNvlXFq7l/uPWhtz2/RLCco2+U0
+	 jSDizVKROD7Sw71PQcWfvfR7HfqrzM1PDTHBI5PlpoM4yumpO2yqx7u/+dadBYyNmvEd2
+	 vfKVEju9nZHAsd4Ri3mtiHY8ec7+pQPsCpdi6q22Z4vzwogokFAsNizUUglo8jPetpsEu
+	 P/shNw13DE8TY196nRgaH01jXv8QZLEKt9R4tyWvpl0eh2Nota9ivlTAhPfdTDSaRHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGIKaxVZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EF3606A330;
-	Fri, 11 Dec 2026 11:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB220606A325;
+	Fri, 11 Dec 2026 11:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7TEMPyi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D47C1F00A10;
-	Fri, 11 Dec 2026 11:40:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGIKaxVZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237511F00A1F;
+	Fri, 11 Dec 2026 11:40:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989237;
-	bh=oFDRMM/f/4BUkN0vWEfttkiBqZNtfZ3dLd9CfFFDi30=;
+	s=k20260515; t=1796989239;
+	bh=Ce3uLX7dOS9FOnom/ul2UUIFL8K7wTrMLGhkk6MhOWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K7TEMPyi4QgjimoqN5E5J0zf+Akr3nn89CBQmLiMufHuA6brNaJvX39ZGDk6nopFu
-	 EJUImeFQTKOrcmjQyo+a9FWUD8EjRFuDpYEfGb6xCa1Oq/hO0blrmQu5SdA0x0ITv3
-	 /yp+6fsebnJq1Y1Skj8MjIfErO3WXY79JR6q+CyULC5N1ybHc2q/t7Hi+OOu9bsVtA
-	 6kBLzZqBtwDuG/egjWhmkDnIGrOOKnvKprM5VAP/vAd21nPttQwZsvcRW9j9NahdhL
-	 5MNmPqgvtCXMsfxqLU7baQIp+fku7saMw2GLwTdRlZolDj2J/Egt4dzAPlB70m8710
-	 HpHN6YXCgmBGQ==
+	b=OGIKaxVZgKopKxbDT5WlIzR1hzoBx9dU7d2i1zjm6qxe5qEH+SA14DuK42fAB6Pzj
+	 B9auWinBBVt4jEkYiW8blHowYxgzl97MbsWwR9wP/lKAiAxxg1bpoVOH0af/n/ePFK
+	 b6qPZV1dmZzKVwZEXNw/PrZF6QL/0y4AtVBQMxIMQaFuQ79TJUvcACZ8Q+vAVOTfwB
+	 YmEgWDjQBLnAyNMi4n2fW7Q+wUoZoN8nLpzVu76MEeE9muatUJWiVeUYOtITND1ti0
+	 z2GcZ0bssllT5x/O98Neerv5i1tQiIWfBp1OyusURMqrC6uV5Ze3mdXqQdpW0b0DX7
+	 XOF9eMxuB5eTw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
-	ATI Inc <hyu@ati.com>,
-	Jeff Garzik <jeff@garzik.org>,
+	"Grant R. Guenther" <grant@torque.net>,
+	Hannes Reinecke <hare@suse.de>,
+	Jens Axboe <axboe@kernel.dk>,
+	Ondrej Zary <linux@zary.sk>,
 	linux-ide@vger.kernel.org
-Subject: [PATCH 6/9] ata: pata_atiixp: Compare PIO mode index against wanted_pio
-Date: Fri, 11 Dec 2026 11:40:17 +0000
-Message-ID: <20261211114020.3542807-7-lee@kernel.org>
+Subject: [PATCH 7/9] ata: pata_parport: Suppress sysfs bind and unbind attributes
+Date: Fri, 11 Dec 2026 11:40:18 +0000
+Message-ID: <20261211114020.3542807-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
 References: <20261211114020.3542807-1-lee@kernel.org>
@@ -65,41 +67,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In atiixp_set_dmamode(), wanted_pio is a raw PIO mode index (0, 3, or
-4), whereas adev->pio_mode stores an XFER_PIO_* constant offset by
-XFER_PIO_0.  Comparing them directly is always true and needlessly
-reprograms PIO timings on every DMA setup.
+pata_parport manually binds devices on a bus without probe or remove
+callbacks.  Because protocol drivers do not set suppress_bind_attrs,
+writing to sysfs unbind triggers device_unbind_cleanup(), clearing
+dev->driver_data and causing a NULL pointer dereference when the device
+or port is later removed.
 
-Subtract XFER_PIO_0 from adev->pio_mode before comparing with
-wanted_pio, matching atiixp_set_piomode().
+Set pr->driver.suppress_bind_attrs = true before registering protocol
+drivers.
 
-Fixes: 669a5db411d8 ("[libata] Add a bunch of PATA drivers.")
-Closes: https://sashiko.dev/#/bug/linux-a0c20819-a4f9-42af-a06f-e7d4e643779b
+Fixes: 246a1c4c6b7f ("ata: pata_parport: add driver (PARIDE replacement)")
+Closes: https://sashiko.dev/#/bug/linux-29f8f6f1-5df3-4867-9a00-d0348703225d
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 Cc: Damien Le Moal <dlemoal@kernel.org>
 Cc: Niklas Cassel <cassel@kernel.org>
-Cc: ATI Inc <hyu@ati.com>
-Cc: Jeff Garzik <jeff@garzik.org>
+Cc: "Grant R. Guenther" <grant@torque.net>
+Cc: Hannes Reinecke <hare@suse.de>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Ondrej Zary <linux@zary.sk>
 Cc: linux-ide@vger.kernel.org
 
- drivers/ata/pata_atiixp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ata/pata_parport/pata_parport.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/ata/pata_atiixp.c b/drivers/ata/pata_atiixp.c
-index 4c612f9543f6..a9eda86aa3e6 100644
---- a/drivers/ata/pata_atiixp.c
-+++ b/drivers/ata/pata_atiixp.c
-@@ -193,7 +193,7 @@ static void atiixp_set_dmamode(struct ata_port *ap, struct ata_device *adev)
- 		wanted_pio = 0;
- 	else BUG();
+diff --git a/drivers/ata/pata_parport/pata_parport.c b/drivers/ata/pata_parport/pata_parport.c
+index b5703f33c66d..09e1e5522e15 100644
+--- a/drivers/ata/pata_parport/pata_parport.c
++++ b/drivers/ata/pata_parport/pata_parport.c
+@@ -586,6 +586,7 @@ int pata_parport_register_driver(struct pi_protocol *pr)
  
--	if (adev->pio_mode != wanted_pio)
-+	if (adev->pio_mode - XFER_PIO_0 != wanted_pio)
- 		atiixp_set_pio_timing(ap, adev, wanted_pio);
- 	spin_unlock_irqrestore(&atiixp_lock, flags);
- }
+ 	pr->driver.bus = &pata_parport_bus_type;
+ 	pr->driver.name = pr->name;
++	pr->driver.suppress_bind_attrs = true;
+ 	error = driver_register(&pr->driver);
+ 	if (error)
+ 		return error;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
