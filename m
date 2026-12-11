@@ -1,50 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796977801;
-	b=VpfOW4AmmAVjHHcbatMUqGY+addw1CU0upuNwevBMhWudRCFOn4y31JTB3c+RMG+/O0c
-	 RIzYiCtrz/mR5zRTHvU4xXhPlaeYzWjZC64P4NJtXyKID/DD2Dg1HR5zaVjslajiW/FgT
-	 1U0uYcjHroJYubWAYqWsZzlsNy8MsAD8MRJmcPXv808wLsGAVbZpD72Bd9fDhTbEqP6jq
-	 hgQ8ssEy1wO+dKS6FRNybspD0Xu1ef9Yk7MEYXR210tjPG//knATnSbvG+vtKyBFgPvXQ
-	 8LVCebyOWrpEo6VlMYj7ZDQLy4+bRoG2lMHZZmRSDyBgcSdSbzRgASpZo7y+PiDObKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977801;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=qZjaEIh2JIm4wIk1XpzNV/qcvptRbMKlxAlnwR6aB2Y=;
-	b=gcbsWk6bq/pFrpdtG4uE7fh84o872Cst+MJQ1ViHtwiNz/torr9zSMe9Wc+eYkng4gm1
-	 QcmZy+PYtnl53Wy2H7lDWdonIR7DAm0zm15biFoQk9pwvmz2FeE4hRdoParSTfj0x49N1
-	 xqwHwCTSnDLrwOaiMJtfhYlDZnBUYLrCEBlibHI0bovbLKTe4MQeTFFxbaRRHzCRygGyp
-	 HGDbW3NJOavDJ5Ub0T1qLmWmYBzCcNK6FfgJuVIDw2zIG3zLao49AkVvbyMNjDcBbEfTG
-	 c7pzZ0v8KB+mCNVShQPdPn3s9EihtXKHz7aRzJENW0bttacssDs6Rq/HbsWOfivxo+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PSVP4Pyx;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796977805;
+	b=2ukSAnZaC3GlYZAAmd4zUSfWMobA/xRxt+tWHAx4p6buDAqnFC1SkOGGHKQfmLySJqSB
+	 pDevAWcVLVvbvaG9G9nDpwjxGn3ZJW4+QIvpphYuIoWQALRlQmJdRFpmNa4feFmgcBmZG
+	 ixRcd02muUDhb0jPgHkTbhzo+rfFd1YY0Umcae5+1DqUVwCGXlg2K9gLxiiGWUY3bJ82E
+	 rLFtjHWpdLelCRpMXkIXVEjWMD0C/kNB0FYH2OipysSiVhAHoqKWk1PcAarW+jVDCCv54
+	 X+Rwl7eVQi3r9PkzdznDQnedLN0GEZbOMETvUOvnZhBmN/JmOWLhVoQX1FyyldLNCVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977805;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	b=wBgvi5z+UGMPf/Lmsw/RUKiFRLBPVpRDXm6Wy6UH/sOh5iW52AQjbfl89xijj4gRBXrn
+	 dP4OvMc5n5hKnCOrHXti35Jf8hGmFM4MR+3CVFonl4GqIixMQXRbmM1epVuFDX8bXc921
+	 KPWSFqoMQ16UHGJPNItHuDOx90bhaFVKBVqVwMaEmHCnzedVTmoCAYYRW35G+b5J08jS0
+	 ldl1aMotTuVrkH+EB4NHFjbdnMycygrne/fZsxENJXqKdIMR6NHpx63It7rvwsnTrhjxH
+	 kcuTJOaQg7RfscYztAoyHEiP09K2j9IKfmJFwrodLICOqoi2bQLteKsgZgLFuzClYcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4791D606A327;
+	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKgXaS0o
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796977804;
+	b=aSmnqAgPPAQ+gQzyjMfd0xdx0QPtnDHJpvrR3ontXJbA5uxCdCcJnQNvcEN1GBzXU3Wr
+	 h6Oq7WQJFo8whKEPAAiUf2zxCVTQ3WE6eGgFmssp4kKUZQpEeQA2ux2GerdbOJdPMNR7E
+	 hsjzV1Q/7ZlSwNeH9+5SDjJCGq/V/8/n0WiASluohn/ZRRij4HzlQf6479sbSECkD4IkB
+	 Bzxa1wMYkCDiiHq+3F8hGb4ISVuYMkSIE9ZHJwCJIYqUAn59JVbq02IhXlRa+Gbevq+91
+	 qiuB1MrM2aDMfbUUsP8eb/HD/8FQAlH3Xn2v6hQ6kTsMEU58YpXXOjI19k0N5AU0sng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796977804;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	b=qr58py+1K67guw8wt6iY18hBqEZxzO1T7IJSXvkpm74uuIpUEX3q5H6CNCikwhwccL0O
+	 PGCM4bKBG+5Hv8GfJR0fxKmOAPyRx0aWwn+NYBMG2coAp3SDeEUMROxjhuID4i2Uywl/P
+	 fpI4RFVGD2f21wu3yIPRxfwB8az6+BG4WgamajLT8o08AJQukD+L/WhIXIKUWseb7ljhS
+	 54sJcLCs7L1il0elKcoJ1a40MyoVDvdPWpn1y3WqDiIVRky+MrE5qfZ4k0odPjG4MEXTY
+	 ogzViBiXAspvJtphtqEM2a4s7Mz64MWOUIZVnU/gpjIsmDR1lHIH8U9abhEVWvqv4Nw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124E9606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PSVP4Pyx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=qZjaEIh2JIm4wIk1XpzNV/qcvptRbMKlxAlnwR6aB2Y=;
-	b=PSVP4Pyx0Pga2dbyOz40PfoP92FG3PO/nmLUHdSxn8fY6ripOYOFwqweDAXoIR
-	+ZwrCcz0I0anZ7eQues1zEKsI9fompOI+DxzXaRClaZn34Iwqo8npWgpPa4VkuzH
-	EAdNKrWXgTYfJX9zqz4lyQaPYpPNn9nwlme//ksIn4c3M=
-Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3dxVrtBtrC58OOA--.11995S2;
-	Fri, 11 Dec 2026 16:29:33 +0800 (CST)
-Message-ID: <b04a6152-28ed-4e9b-8166-bc3b704ca1a5@163.com>
-Date: Fri, 11 Dec 2026 16:29:31 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 072721F0092B;
+	Fri, 11 Dec 2026 08:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796977804;
+	bh=8lIPxHlSZ6/gT1gjEaeXrwKEJYyhe/bHKLhO8oFdQQM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IKgXaS0onLLVN9hw75Rtspy43SthHKfnAW9sEiKEQSc7NDDx8H6Wrfcig+CZ7k/cz
+	 xZII3wZEUL+Up7fpoox/aADNQ131UYi97wkf8LQQmJu5nsozaQQhiPoHe+qlyrq93n
+	 MWAbjcQMGBJRWJSr4id12fOi/jbpBNvGHn6Po2dSkPzFDSrfpr3hCcFinKfY8jWFec
+	 raJ5sjCBxffMa0XwrMPFe+WUUQeYmsI2K+n8c9Y8ErEWKHnV7vQHkKG3Hx+TE9tUy5
+	 ERNkJjVTdfa6XyoD8U0pxNqOoberr1bDArWYg+MnvrDdgDy+lx+0yq85qxpvMqh89q
+	 SVEG75hCPh45Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D1B2526B7;
+	Fri, 11 Dec 2026 08:30:03 +0000 (UTC)
+From: Timur Mirzoev via B4 Relay <devnull+timurholcim.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 12:30:04 +0400
+Subject: [PATCH] pinctrl: intel: Mask and clear interrupts before
+ requesting the IRQ
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,242 +83,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/5] ntfs: keep the old compression block until the new
- one is in place
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
-References: <20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me>
- <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261210-b4-ntfs-compress-fix-v1-5-e47c6b90a93d@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3dxVrtBtrC58OOA--.11995S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3WrWrWFWxJF15Wry3Ww15Jwb_yoW3ur1fp3
-	9Iqr9xKw4kX3sFqwn3Jw4qgF13uw1rJryUCw17K3sxJan0qw4ftFyDKFs5uF4YyrZ7Jws0
-	qr4Uu3y7CFZ0yrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g3ptGsbtG3wQAAA3j
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQRGzAq4iLJJ3a0ZrWmVSE0
+ rub6vJ/PL4VlIRJ4dysIPRm5SnXsIcG0hDyjZC72uCMa62zFmfOqciInAuN+Az6wEj9JPUoL+x
+ a74M3/mjcCaoxC/X8+fmX6791iXdKZUf3RwxKGCXkNOxTBQsJbNsXDo6uqJoAAAA=
+X-Change-ID: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org, stable@vger.kernel.org, 
+ Timur Mirzoev <timurholcim@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796977803; l=3628;
+ i=timurholcim@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=ziXE7iIVnFMw0bHG/latckWA6oq9k9lGml7YUfTPpUU=;
+ b=P5bJw263CVtytWhjTni1n1fttDZ2z00APHCj+P3RrpQxWAV891g94goZihxhehupruknwkA3m
+ 7UuB8y3OLTAB49DHap6bjZKDZfmxTMIu8HxNxjlSv4+Rvgr9sKeUKLP
+X-Developer-Key: i=timurholcim@gmail.com; a=ed25519;
+ pk=gwN1Rn+GF0XWqIwkjtdnWS5YIroip4aJECAxsgTNQhU=
+X-Endpoint-Received: by B4 Relay for timurholcim@gmail.com/20261211 with
+ auth_id=1833
+X-Original-From: Timur Mirzoev <timurholcim@gmail.com>
+Reply-To: timurholcim@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Timur Mirzoev <timurholcim@gmail.com>
 
+intel_gpio_probe() requests the parent interrupt before it registers
+the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
+are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
+is registered. If firmware leaves a pad interrupt enabled and pending,
+the parent interrupt fires in this window and intel_gpio_irq() calls
+generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
+is then resolved in the default (x86 vector) domain and the interrupt
+is delivered to an unrelated Linux IRQ with the same number, while the
+pad stays pending.
 
-在 2026/12/11 04:58, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> Commit eb67671cd814 ("ntfs: write compressed data before replacing old
-> clusters") moved the write of a compression block to new clusters ahead
-> of the replacement of the old ones, but ntfs_write_cb() still calls
-> ntfs_non_resident_attr_punch_hole(), which frees the clusters of the old
-> block and writes the mapping pairs with a hole there, and only
-> afterwards merges the new runs into the runlist and writes the mapping
-> pairs again. When the merge fails (-ENOMEM), the new clusters are freed
-> as well and the compression block reads back as zeroes: the write fails
-> and the data that was there before is lost. When the second mapping
-> pairs update fails, the mapping pairs on disk keep the hole,
-> so the block is lost once the inode is read again. Between punching
-> the hole and merging the new runs the runlist lock is not held,
-> so a concurrent read can also see the hole.
-> 
-> Reproducer (fault injection): overwrite 64 KiB of a compressed file with
-> /proc/thread-self/fail-nth set to 1, 2, 3, ... and read it back after
-> dropping the page cache. With 4 KiB clusters one of the 30 fault sites
-> leaves the compression block reading as zeroes. With 512-byte clusters
-> (8 KiB blocks) 8 of 69 do, one per block, and ntfsck then reports
-> an inconsistent bitmap.
-> 
-> Replace the runs under one hold of the runlist lock: punch the block
-> in the in-memory runlist without freeing anything, merge the new runs,
-> write the mapping pairs, and free the clusters of the old block only
-> after that succeeds. On failure, restore the saved runlist, rewrite
-> its mapping pairs if writing the new ones failed, and let the caller
-> free the new clusters. If even the old mapping pairs cannot be written
-> back, the MFT records may still point to the new clusters, so mark
-> the volume with errors and leave the new clusters allocated.
-> 
-> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
->   fs/ntfs/compress.c | 122 +++++++++++++++++++++++++++++++++++++++++++----------
->   1 file changed, 100 insertions(+), 22 deletions(-)
-> 
-> diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index e8000b4f2c4..0effaf9e984 100644
-> --- a/fs/ntfs/compress.c
-> +++ b/fs/ntfs/compress.c
-> @@ -1396,6 +1396,102 @@ static struct runlist_element *ntfs_cb_cluster_alloc(struct ntfs_volume *vol,
->   	return rlc;
->   }
->   
-> +/*
-> + * ntfs_cb_replace - put a newly written compression block in place
-> + * @ni:		ntfs inode of the compressed attribute
-> + * @vcn:	first vcn of the compression block
-> + * @len:	number of clusters of the compression block
-> + * @rlc:	runlist of the clusters holding the new block
-> + * @keep_new:	set on error when the clusters of @rlc must stay allocated
-> + *
-> + * Replace the runs of the compression block at @vcn by @rlc in the runlist
-> + * and in the mapping pairs, and only then free the clusters of the old block.
-> + * On error the runlist and the mapping pairs describe the old block again,
-> + * its clusters are untouched, and the clusters of @rlc are the caller's to
-> + * free, unless *@keep_new is set: the old mapping pairs could not be written
-> + * back, so the MFT records may still point to @rlc, and its clusters must
-> + * stay allocated.  @rlc is neither modified nor freed.
-> + */
-> +static int ntfs_cb_replace(struct ntfs_inode *ni, s64 vcn, s64 len,
-> +			   struct runlist_element *rlc, bool *keep_new)
-> +{
-> +	struct ntfs_volume *vol = ni->vol;
-> +	struct runlist_element *old_rl, *punch_rl = NULL, *rl;
-> +	size_t old_count, new_count;
-> +	bool mp_changed = false;
-> +	int err, cnt;
-> +
-> +	*keep_new = false;
-> +	down_write(&ni->runlist.lock);
-> +	err = ntfs_attr_map_whole_runlist(ni);
-> +	if (err)
-> +		goto unlock;
-> +	if (!ni->runlist.rl) {
-> +		err = -EIO;
-> +		goto unlock;
-> +	}
-> +
-> +	old_count = ni->runlist.count;
-> +	old_rl = kvmemdup(ni->runlist.rl, old_count * sizeof(*old_rl),
-> +			  GFP_NOFS);
-> +	if (!old_rl) {
-> +		err = -ENOMEM;
-> +		goto unlock;
-> +	}
-> +
-> +	for (cnt = 0; ni->runlist.rl[cnt].length; cnt++)
-> +		;
-> +	rl = ntfs_rl_punch_hole(ni->runlist.rl, cnt + 1, vcn, len, &punch_rl,
-> +				&new_count);
-> +	if (IS_ERR(rl)) {
-> +		err = PTR_ERR(rl);
-> +		kvfree(old_rl);
-> +		goto unlock;
-> +	}
-> +	ni->runlist.rl = rl;
-> +	ni->runlist.count = new_count;
-> +
-> +	rl = ntfs_runlists_merge_keep_src(&ni->runlist, rlc, 0, &new_count);
-> +	if (IS_ERR(rl)) {
-> +		ntfs_error(vol->sb, "Failed to merge runlists");
-> +		err = PTR_ERR(rl);
-> +		goto restore;
-> +	}
-> +	ni->runlist.rl = rl;
-> +	ni->runlist.count = new_count;
-> +
-> +	mp_changed = true;
-> +	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-> +	if (err)
-> +		goto restore;
-> +	up_write(&ni->runlist.lock);
-> +	kvfree(old_rl);
-> +
-> +	if (ntfs_cluster_free_from_rl(vol, punch_rl)) {
-> +		ntfs_error(vol->sb,
-> +			   "Failed to free the clusters of the old compression block");
-> +		NVolSetErrors(vol);
-> +	}
-> +	kvfree(punch_rl);
-> +	return 0;
-> +
-> +restore:
-> +	kvfree(ni->runlist.rl);
-> +	ni->runlist.rl = old_rl;
-> +	ni->runlist.count = old_count;
-> +	/* The mapping pairs may be half written: write the old ones again. */
-> +	if (mp_changed && ntfs_attr_update_mapping_pairs_locked(ni, 0, ni)) {
-> +		ntfs_error(vol->sb,
-> +			   "Failed to restore the mapping pairs of a compression block");
-> +		NVolSetErrors(vol);
-> +		*keep_new = true;
-> +	}
-> +	kvfree(punch_rl);
-> +unlock:
-> +	up_write(&ni->runlist.lock);
-> +	return err;
-> +}
-> +
->   static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
->   		int pages_per_cb, unsigned int page_offset,
->   		struct compress_context *ctx, struct ntfs_compress_workspace *ws)
-> @@ -1406,7 +1502,7 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
->   	u32 rounded, bio_size;
->   	int sz;
->   	unsigned int bsz;
-> -	bool fail = false, allzeroes;
-> +	bool fail = false, allzeroes, keep_new;
->   	/* a single compressed zero */
->   	static char onezero[] = {0x01, 0xb0, 0x00, 0x00};
->   	/* a couple of compressed zeroes */
-> @@ -1418,7 +1514,6 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
->   	u32 done;
->   	int err;
->   	u32 cb_clusters = ni->itype.compressed.block_clusters;
-> -	size_t new_rl_count;
->   	struct bio *bio = NULL;
->   	loff_t cb_pos, new_length;
->   	s64 new_vcn;
-> @@ -1531,27 +1626,10 @@ static int ntfs_write_cb(struct ntfs_inode *ni, loff_t pos, struct page **pages,
->   	}
->   
->   	/* Do not discard the old compression block until the new one is safe. */
-> -	err = ntfs_non_resident_attr_punch_hole(ni, new_vcn, cb_clusters);
-> -	if (err)
-> +	err = ntfs_cb_replace(ni, new_vcn, cb_clusters, rlc, &keep_new);
-> +	if (err && !keep_new)
->   		goto free_rlc;
+This happens on an ASUS Vivobook Pro 15 OLED N6506MJ (Meteor Lake-H,
+INTC1083, BIOS N6506MJ.313) after a warm reboot: the touchpad pad
+(hwirq 130) is left enabled and pending and gets delivered to IRQ 130,
+an NVMe queue vector. nvme_irq() returns IRQ_NONE, IRQ 14 fires about
+220,000 times in 38 s, the kernel reports "irq 130: nobody cared" and
+the CPU servicing IRQ 14 hits a soft lockup. With pinctrl_meteorlake
+built as a module, 3 of 4 warm reboots after heavy dGPU load hung.
 
-Hi Ernest,
-     This only covers the paths that allocate new clusters.
-The all-zero case above still goes through 
-ntfs_non_resident_attr_punch_hole().
-If the mapping pairs update fails there, the in-memory runlist already
-has the hole and nothing puts it back, so the block reads back as zeroes
-even though write() returned an error.
-    Fail-nth hits this on this series: the overwrite with zeroes fails
-with -ENOMEM and the block then reads back as zeroes until a remount,
-while the same test overwriting with data always keeps the old block.
+Mask and clear all pad interrupts before requesting the parent IRQ.
+Commit e986f0e602f1 ("pinctrl: intel: fix unexpected interrupt") added
+this clearing for a similar firmware issue, but from ->init_hw(), which
+runs only after the interrupt has been requested.
 
-    My suggestion would be to let ntfs_cb_replace() take NULL for rlc and
-skip the merge, so that this case goes through it as well. The change
-itself is small, and it would keep the three paths consistent.
-    What do you think? Looking forward to your opinion.
+This was tested only on the Meteor Lake machine above. It should be
+safe for the other platforms using this driver:
+intel_gpio_irq_init() already runs on all of them a few lines later
+in the same probe (from ->init_hw()) and on every resume (from
+intel_pinctrl_resume_noirq()). It only writes the GPI_IE and GPI_IS
+registers of this controller's own communities, which are already
+mapped at this point. The GPIO chip is not registered yet, so no
+consumer can have set up a GPIO interrupt that would be lost. Other
+controllers sharing the parent interrupt are not touched.
 
-Thanks,
-Baolin.
+Tested with a boot-time kprobe on generic_handle_domain_irq():
+- without this patch, every boot had 19-95 calls with a NULL domain
+  (hwirq 130) during pinctrl probe;
+- with this patch there were none, in 1 idle reboot and 2 warm
+  reboots after 10 minutes of dGPU load, and there were no hangs.
 
-> -
-> -	down_write(&ni->runlist.lock);
-> -	rl = ntfs_runlists_merge(&ni->runlist, rlc, 0, &new_rl_count);
-> -	if (IS_ERR(rl)) {
-> -		up_write(&ni->runlist.lock);
-> -		ntfs_error(vol->sb, "Failed to merge runlists");
-> -		err = PTR_ERR(rl);
-> -		goto free_rlc;
-> -	}
-> -
-> -	ni->runlist.count = new_rl_count;
-> -	ni->runlist.rl = rl;
-> -	rlc = NULL;
-> -
-> -	err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-> -	up_write(&ni->runlist.lock);
-> -	if (err)
-> -		err = -EIO;
-> +	kvfree(rlc);
->   	goto out;
->   
->   free_rlc:
-> 
+Fixes: 193b40c8258f ("pinctrl: intel: Add support for multiple GPIO chips sharing the interrupt")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
+Signed-off-by: Timur Mirzoev <timurholcim@gmail.com>
+---
+ drivers/pinctrl/intel/pinctrl-intel.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/intel/pinctrl-intel.c
+index 51a86975909c..28aea8722dda 100644
+--- a/drivers/pinctrl/intel/pinctrl-intel.c
++++ b/drivers/pinctrl/intel/pinctrl-intel.c
+@@ -1406,6 +1406,14 @@ static int intel_gpio_probe(struct intel_pinctrl *pctrl, int irq)
+ 	pctrl->chip.add_pin_ranges = intel_gpio_add_pin_ranges;
+ 	pctrl->irq = irq;
+ 
++	/*
++	 * Firmware may leave GPIO interrupts enabled and pending, e.g. across
++	 * a warm reboot. Mask and clear them before requesting the interrupt:
++	 * the IRQ domain does not exist until the GPIO chip is registered, so
++	 * the handler cannot dispatch them to the right IRQ yet.
++	 */
++	intel_gpio_irq_init(pctrl);
++
+ 	/*
+ 	 * On some platforms several GPIO controllers share the same interrupt
+ 	 * line.
+
+---
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+change-id: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+
+Best regards,
+--  
+Timur Mirzoev <timurholcim@gmail.com>
+
 
