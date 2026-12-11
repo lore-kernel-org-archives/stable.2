@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999205;
-	b=V96w4+oaOaFi1coUsjQNyDwhfSQxij0JricfcEYRx/n/NTxHgPd+8MVe+qMO+3HjrG9+
-	 ssy8kH85a4KseOwpbp9kbuj051xbep9QjqgqNoldwao4Cbj5RDsw+9J/V8vLK3C5aPn+P
-	 giRr5yaqT5ICWOa839sJF/EvO2RCUu4wHj5iu1reSyCD5l2OjXfL6R2O7OWW7JSL+WM73
-	 2tJDcwu00xr4q1TfqA+rCQAYnJ/7l0LxpBGxE0LSoGTymXkyXHKQoNSeHX9CPMfLjKeEk
-	 RiwvqTA/XzpIBKaDU7Q7K6+kFpKqsqAal192XI7KSxANLT0e8dCXcShVuw+tZAEzZnQ==
+	t=1796999373;
+	b=Euj39YqFzwa9vVYlJYWHQtM2nTvBeivemyIsF4Nt8ai9wqy9t53MXasFAGxLbTSfME63
+	 Ukxg3WdSvzZ87TOKuy1gNLx/at16qOLLpEbhoekSQY8XO+zmpUMSJrc2Qvd6p+5N0eVnC
+	 464jpPjdFG02jymT9ogezgJSFzHAVYMZi8J5cOXgs/o2EeXCZ1bStpDx8UcYF59ViFU7o
+	 9TSPjOlAK0+YShwNFLjrfFw78jsWfZGnPlGPCOISjcopDDQbp4grKT9xQmggdU6B7NaiL
+	 z9awgn6d6m8LAXkhX3kSfLVhMAn+jaGHjv7qdJMbCF9hciojLwv8EBAb5v9/yqoDPPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999205;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3Cb5SlKiWf6ieAx4SdunCtdGW7p916N/21L5kUxqoHc=;
-	b=OltFa3b7tTmtS8xoy5QXvPEWzYG70QGi+NGMeTaJwroICQnZH6ErglsuGT2z78NLfNOT
-	 tzoECqpkLTS3m45eyfpxbrWHmyL1g/GClyAwQa4LKhrUd7cSHYvFzVPMV0v1r0k2Rc4Bw
-	 8kXUvHz6G4dTyZecChttC6nQjshEjKHoVKKSFW1oKc7Zi+6ab6QKok935QS11eaeTgNNw
-	 v2cVPhB5ejFP6fWn0bCP9Dt88nrzs7B0L/JYKmS4ppe+A9UVbDA9FQD+mITXO7AGLIJ2d
-	 eo7w7JJDeAVfGyTd07zW3KwBHNUk9L+ywwEEqttdLRNp3w8q95zaJKLcQEEIXkyOpYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999373;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XEYrTi7q24NEhE+XHMYLzOwlaN7Wr+sD3sYexHjvpaI=;
+	b=KgwFQy0nmx5zsXMUZwkX7buW0WE8T2maZoqXcl5RxyymjKGjSb20qOa+KnMyEoXA784+
+	 JXQP4ialpbzlJcW5nwWXzChMpWzul33Xx/5/kMAagJnzgCN+KPHlM5jGEdgVVFj0DGaGq
+	 TJJmMOuYygs+RDHxokRc/6CJDjyLLolbrE2+gbNq4ouQkxVqU7+SjPPEE+YSNHW4diYNq
+	 M2sbDYzO965HDGe3hKk5zSEy/iLC/rcShv50XjfTEVX4FbSWFfNSDdp2ENpL3gvPxGfWa
+	 jjgW5NjVMABPFAs6bts8VaTH55dOkuYJMEwFsf73NDSQ4jNxjOqyNud+4BgNCE0/49w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=tRrTxINE;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h3uI/+B9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB50606A331;
-	Fri, 11 Dec 2026 14:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CB50606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B817A606A680;
+	Fri, 11 Dec 2026 14:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=tRrTxINE
-Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
-	by mail11.truemail.it (Postfix) with ESMTPA id 5819C1FAA3;
-	Fri, 11 Dec 2026 15:26:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796999196;
-	bh=3Cb5SlKiWf6ieAx4SdunCtdGW7p916N/21L5kUxqoHc=; h=From:To:Subject;
-	b=tRrTxINEXRJspsnMvzhOpMR5mLVwMlvn3Lnzj4L/TdH3axOBZJzbQyvqArOl5Nw7H
-	 A9RWAzZZyOnww4RKO/nCJySqkcVmga8o3OP2FPZ1F9yy0lEGSnSkK2KZNeGgoQX2vJ
-	 4V34aYWlDOXko9CYljwb8AAVq+PdhYUhp64Q1padHkv5E1lABINzyQoCeqk4aHekUl
-	 ukXMsEG5rt0fQBydRKSAMdBPyuYsmkHlD9LiUvVksfavQ4gG2B3t6KhuMXqR8NghXT
-	 4NdFZ+yHqBErc7cjt53XFmLfFii+I6cFvIHlefhmAu46qu1l2mr4OKUGZB2iJueqWT
-	 FpAOQxiqqetUA==
-Date: Fri, 11 Dec 2026 15:26:31 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Message-ID: <20261211142631.GA160938@francesco-nb>
-References: <20261211105211.123655142@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uI/+B9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D292A1F01563;
+	Fri, 11 Dec 2026 14:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999373;
+	bh=XEYrTi7q24NEhE+XHMYLzOwlaN7Wr+sD3sYexHjvpaI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=h3uI/+B9PWzoeoY6OGN4NWF60v0loU9kjiOCuM5shkYf6QUxGaucYTQNf+S9tiWaT
+	 Wafa5SquslLcV0gWQBTnT1NfA7q15zQStq8HWVI224xJCbLjG6SUzAkFNy6HOXDKT5
+	 mEv3lZyNh6HviuLq9qoJInXzewIyitxxMhcBLiFzfiY9PsLfbHniqMSxG2YGfGIB/m
+	 HkjQWe94kKiMDYjPYRWRB1JMldcpP1Wg1BPN16v6zFbRzTyt6IrCQ/pjl3oCNn4mOk
+	 0EE4qXB9oVKJ018ordPh+PSpxKF9vbqMKMtr1GDcGosf5zRSVNM8qurfDn+zeBajFY
+	 SgGueLoZC797w==
+Subject: Re: [PATCH net 1/4] ovpn: drop TCP packets instead of deadlocking on
+ nested socket locks
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
+ pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
+ andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org,
+ antonio@openvpn.net
+Date: Fri, 11 Dec 2026 14:29:32 +0000
+Message-ID: <179699937236.3148.4497164345661815183@kernel.org>
+In-Reply-To: <20261210141027.1691668-2-antonio@mandelbit.com>
+References: <20261210141027.1691668-2-antonio@mandelbit.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,15 +64,241 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
 
-On Fri, Dec 11, 2026 at 12:06:14PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The deadlock this patch is meant to fix can still happen when a
+  qdisc is attached to the ovpn device.
+- [Medium] ovpn_tcp_send_skb() (drivers/net/ovpn/tcp.c:369-374) uses
+  spin_trylock() to avoid a lock-recursion/ordering problem and drops…
+- [Medium] ovpn: TLS ULP bypasses ovpn_tcp_skb_from_transport() and
+  deadlocks
+- [Low] ovpn_tcp_skb_from_transport() (drivers/net/ovpn/tcp.c:354) adds a
+  lockless reader, READ_ONCE(skb->sk->sk_prot), on the socket that sent…
+
+--
+
+ovpn: drop TCP packets instead of deadlocking on nested socket locks
+
+When the skb was generated by an ovpn TCP transport socket, this patch
+makes ovpn_tcp_send_skb() use spin_trylock() on the target transport
+socket's slock and drop the packet if the lock is busy. All other packets
+still use spin_lock_nested(). The goal is to avoid self-deadlock or AB-BA
+deadlock when an outer transport packet is routed back into an ovpn
+interface.
+
+Closes: https://lore.kernel.org/openvpn-devel/auJj5Ld6uMjPb2eS@fliwatuet.svr02.mucip.net/
+
+> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+> index 8fe8a8e750a40..c2931e370486b 100644
+> --- a/drivers/net/ovpn/tcp.c
+> +++ b/drivers/net/ovpn/tcp.c
+> @@ -343,6 +343,18 @@ static void ovpn_tcp_send_sock_skb(struct ovpn_peer *peer, struct sock *sk,
+>  	ovpn_tcp_send_sock(peer, sk);
+>  }
+>  
+> +/* true if skb was generated by an ovpn TCP transport socket */
+> +static bool ovpn_tcp_skb_from_transport(const struct sk_buff *skb)
+> +{
+> +	const struct proto *prot;
+> +
+> +	if (!skb->sk)
+> +		return false;
+> +
+> +	prot = READ_ONCE(skb->sk->sk_prot);
+
+[Severity: Low]
+This adds a lockless read of sk_prot on a socket the caller does not lock.
+In the nested case that is another peer's transport socket. The stores
+that swap sk_prot are still plain stores:
+
+drivers/net/ovpn/tcp.c:ovpn_tcp_socket_attach() {
+    ...
+		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
+    ...
+		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
+    ...
+}
+
+drivers/net/ovpn/tcp.c:ovpn_tcp_socket_detach() {
+    ...
+	sk->sk_prot = peer->tcp.sk_cb.prot;
+    ...
+}
+
+Suppose the inner peer is detached while its segments are still passing
+through ovpn_tcp_send_skb() of the outer device. That would be a data race
+between the marked read and the unmarked write.
+
+Should these stores use WRITE_ONCE() to pair with the new READ_ONCE()?
+Sockmap and ULPs use WRITE_ONCE() when they change sk_prot at runtime.
+
+> +	return prot == &ovpn_tcp_prot || prot == &ovpn_tcp6_prot;
+> +}
+> +
+
+[Severity: Medium]
+Does this still recognise the transport socket once a ULP has been
+attached to it?
+
+ovpn_tcp_build_protos() copies tcp_prot wholesale, so ovpn_tcp_prot
+keeps tcp_setsockopt(). Nothing rejects TCP_ULP on an attached
+transport socket. The process that passed the fd to OVPN_CMD_PEER_NEW
+still owns it and can call setsockopt(fd, SOL_TCP, TCP_ULP, "tls")
+afterwards. That needs no capability when tls is built in or already
+loaded.
+
+icsk_ulp_ops is NULL and the socket is established, so tls_init()
+succeeds. update_sk_prot() then overwrites sk->sk_prot with
+&tls_prots[ip_ver][TLS_BASE][TLS_BASE]. sendmsg_locked is left alone,
+so the ovpn transmit path keeps working.
+
+>From that point on, an outer segment of this transport that is routed
+back into ovpn still carries skb->sk == sk. However, sk_prot is now
+neither &ovpn_tcp_prot nor &ovpn_tcp6_prot.
+ovpn_tcp_skb_from_transport() returns false, and ovpn_tcp_send_skb()
+takes the spin_lock_nested() branch on the slock this CPU already
+holds. That is the same self-deadlock this patch is meant to fix.
+
+Should ovpn refuse TCP_ULP, and other runtime sk_prot overrides, on
+attached transport sockets? Or should the transport be identified in a
+way that survives an sk_prot swap, for example through the ovpn_socket
+reachable from sk_user_data instead of the proto pointer?
+
+[ ... ]
+
+> @@ -350,7 +362,19 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct sock *sk,
+>  
+>  	*(__be16 *)__skb_push(skb, sizeof(u16)) = htons(len);
+>  
+> -	spin_lock_nested(&sk->sk_lock.slock, OVPN_TCP_DEPTH_NESTING);
+> +	/* the outer packet of a transport socket may be routed back into
+> +	 * ovpn while that socket's lock is held: never spin in this case,
+> +	 * as it may be this same lock or one in a lock cycle
+> +	 */
+> +	if (ovpn_tcp_skb_from_transport(skb)) {
+> +		if (!spin_trylock(&sk->sk_lock.slock)) {
+> +			ovpn_dev_dstats_tx_dropped(peer->ovpn->dev);
+> +			kfree_skb(skb);
+> +			return;
+> +		}
+
+[Severity: Medium]
+Are packets also dropped here under ordinary lock contention?
+
+spin_trylock() fails when the current context already holds the lock. It
+also fails when another CPU holds it briefly for an unrelated reason. Some
+examples:
+
+  bh_lock_sock() in tcp_v4_rcv() for each incoming segment or ACK on the
+  outer socket
+  lock_sock()/release_sock() in ovpn_tcp_tx_work() and ovpn_tcp_sendmsg()
+  TCP timers
+  the TSQ tasklet
+
+In a legitimate nested ovpn-over-ovpn TCP setup, any inner transport
+packet that arrives during one of these windows is dropped, even though
+spinning would have been safe. Before this patch, these packets went
+through spin_lock_nested() with OVPN_TCP_DEPTH_NESTING. On PREEMPT_RT the
+lock holder can be preempted, so the window gets longer.
+
+The networking driver guidelines say that trylock with a fallback that
+skips the work entirely is almost always a sign of a locking design
+problem. The commit message also acknowledges the loss: "Legitimate nested
+TCP tunnels may lose packets, and throughput, when the outer socket lock
+is busy".
+
+Could the skb be deferred instead of dropped? For example, it could go on
+a separately locked or lockless per-peer list that tcp_tx_work flushes.
+tcp_tx_work already runs under lock_sock():
+
+drivers/net/ovpn/tcp.c:ovpn_tcp_tx_work() {
+    ...
+	lock_sock(sock->sk);
+	if (sock->peer)
+		ovpn_tcp_send_sock(sock->peer, sock->sk);
+	release_sock(sock->sk);
+}
+
+> +	} else {
+> +		spin_lock_nested(&sk->sk_lock.slock, OVPN_TCP_DEPTH_NESTING);
+> +	}
+
+[Severity: High]
+Can this still deadlock when a qdisc is attached to the ovpn device?
+
+ovpn_tcp_skb_from_transport() looks at the skb being sent. The real hazard
+is whether the current CPU already holds sk->sk_lock.slock. With a qdisc
+between the transport and ovpn, those two things can differ.
+
+Suppose CPU B holds sk1->sk_lock.slock. It could have taken it in any of
+these ways:
+
+  tcp_v4_rcv()->bh_lock_sock_nested() while sending an ACK
+  a TCP timer
+  release_sock()->ovpn_tcp_release()
+  ovpn_tcp_send_skb()->ovpn_tcp_send_sock_skb()->skb_send_sock_locked()
+
+An outer segment of sk1 is routed into ovpn0, which is the loop the commit
+message describes. ovpn0 has a root qdisc such as fq_codel or cake. The
+IFF_NO_QUEUE flag set in ovpn_setup() only selects the default qdisc; it
+does not prevent attaching one.
+
+In __dev_xmit_skb(), the CPU that queued the first skb on q->defer_list
+processes the whole list:
+
+net/core/dev.c:__dev_xmit_skb() {
+    ...
+	/* If defer_list was not empty, we know the cpu which queued
+	 * the first skb will process the whole list for us.
+	 */
+	if (first_n)
+		return NET_XMIT_SUCCESS;
+    ...
+}
+
+So CPU B can end up transmitting an application packet P that another CPU
+submitted, where P->sk is an ordinary TCP or UDP socket:
+
+__dev_xmit_skb()
+  qdisc_run()
+    __qdisc_run()
+      sch_direct_xmit()
+        ovpn_net_xmit(P)
+          ovpn_send()
+            ovpn_encrypt_post()
+              ovpn_tcp_send_skb(peer, sk1, P)
+                spin_lock_nested(&sk1->sk_lock.slock, ...)
+
+In P2P mode the single peer's transport is sk1.
+ovpn_tcp_skb_from_transport(P) returns false, so this takes the else
+branch. Wouldn't CPU B then spin with BH disabled on a lock it already
+holds? Two transports routed through each other's qdisc'd ovpn devices
+would form the same AB-BA cycle.
+
+P never carried the transport socket. The caveat in the commit message
+about packets that "no longer carry the originating transport socket"
+does not seem to cover this case.
+
+Also, skb_share_check() in ovpn_net_xmit() clones a shared skb. The clone
+has sk == NULL, which hides the transport socket from this check as well.
+
+Would it be more robust to never spin on the transport slock from a nested
+transmit context? Two options would be to always defer to tcp_tx_work, or
+to detect re-entry from the calling context rather than from the packet.
+
+>  	if (sock_owned_by_user(sk)) {
+>  		if (skb_queue_len(&peer->tcp.out_queue) >=
+>  		    READ_ONCE(net_hotdata.max_backlog)) {
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210141027.1691668-2-antonio%40mandelbit.com
