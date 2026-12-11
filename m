@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011062;
-	b=Gq846CSEyME3kKRo46kkRvGGFCPenwaKunLvfLMpbeyKgsqSuZZ8HdMvjy95GmTbWxsN
-	 A2pTc/PQ/XWgt+6tWH7zB84csc3qnTk8k06RaWcf4PvgZQKomP6L94Y7bcy8Us6/veHNP
-	 Hk4f9mZTlGCC6V8bKvZ/ndWIUR5UfOXNuZs7GDr1duCGO7QfuBS1xcx/JXIghJQrxNiMv
-	 TLAlebp2kAFVDMFI1IXbJ98uc5nhwhuEXPbLFxIeK0rkXAkCTzAWNmn1jTV1GC80lyuy6
-	 Wmr6Px8E5G/GPIAOIJFzbfhnjR76eyGGYWfl7hR5UXibI2nAZW5/k+qkE6tsFrCGy9g==
+	t=1797011074;
+	b=hIweUj1JOXCI96JPf9RTxQyG+Usmn21GwrnvOVbwsSdVYsINtIWpRxhRBmIqyQ8m+z8B
+	 T817J2bbJ3sJsrYMenEMiFWkjsL9t0cU0f86wv4oDiNF5MVT+jt+nGatBhIr9EM/fWieB
+	 fy41Q7fRE6JoqcA4M9FO9dxeosLhyVxvzO1wXzTF7HtnK9fz2Cn37JaBCW8KOEwD3jfr/
+	 OhtHn2mtKe/j+Nb3JZ2mvW7xJ0n5r4chE31Gj/J8wZOVoJBwFP3mgche2wU9jdtQsONGf
+	 r5khmjurFOuYQdDtRA6yHif7ilo1RAP8gQhaBSOUr0N+zoHq10qkrCCg54onwfJcykg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011062;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=6A08eUAPct9Sljn4tFv/DPxpfIedQPkFAoGtUfn2mnI=;
-	b=QrAC6BLjX0+GLWbNyY7Ctb2601Rx5/qJqR5ol9OaeKhXv7XlzJ79CQPt+qL4FJOv5ZbG
-	 +EkOxj1yTHmUxung4SfRjRlVBsPJ3TeWz9cl3DTOphXBOXU59jKlz0SKfyvx73l4JMpP6
-	 yqQWKABBfGXQM+pWfzU41iX9ub8BaD2eSedj/1EKBjOR/z0Ut/CM6Y/GPo7anuSGPYLqJ
-	 qIUXLUUoZ5OdwLe/kog9Bh0c+uWpxK+8vmgfU/n+BOwjtz7rpXZxXc0Zm4Qb2eS4JxPb2
-	 /pfEiKZYPhJTlG1JQU44KvDTUEMOnMElnbqVzR8Cb64MCyBfL2MdVGBG0hizwL7/T4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011074;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cd1l10HvgA/7fPK2PHsfNe3SQxioY+HPGDSrd3aH+x4=;
+	b=zYf4oqygc2WVgai0wRz/i3NBlpHrK6Q6b2WKSBmfYGBRssHxZW6q0re1poPswKBgndjT
+	 dOQDPXCOULXYbEhJSg2amPiag3v++9w6Z9RBVsVZqwdMGiqEE+nzRtMRWXqctJTrL74I3
+	 8s2vwbIkxO2Be3v90rCMv2beK5Igb2JiWE0hA+fZlWswAX76DvpbENpkoyYARlp7J6vA0
+	 tMXhKOCr4QYOMtI7dlhVhO1/yPnwniNNsiyQE+iftCO/9/1uhHQKfaNh2skTHaJ/fZjIE
+	 JqacVF+jKAshBgJaGIalbrp/7dAwiJxTe/TCxSGzeIxK3qetETdTn6KRhPoQmZNkCGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kFGKDLyD;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A53606A31A;
-	Fri, 11 Dec 2026 17:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A53606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RYGRDW96;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AE38606A31A;
+	Fri, 11 Dec 2026 17:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kFGKDLyD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797011062; x=1828547062;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=6A08eUAPct9Sljn4tFv/DPxpfIedQPkFAoGtUfn2mnI=;
-  b=kFGKDLyD27y2pnXz7DhZHsHGCK3BnVdHHz8iDsHUiiy1LbqJ7kXxbxdi
-   byMptCVhrv+YJ3zGSQPWjblnN0SGczC+d6wdLI03pnPCV6MZdNXLCgwP5
-   jrndaaxvsOCtbJE8Qm6/Rf6OuCGOALgYI8CrxwPUdvbw9xGFCE0Yv+xwx
-   RQqa371TEGtbJr2oa0L88+gJoVLJnCXTNpWCTVQJtmobYFVrDCA8jt09p
-   UgOi4TTT6wII27GQUuVd+Xf9rUL1nJ8kM7zFBC6CalB/1mFUy/Yoo/MAi
-   DK+fcpV/RlglwWMTAymq/ZKZFdiXmrROWLQVl5mC8NOnidKpopHYUDOUt
-   Q==;
-X-CSE-ConnectionGUID: B+ha7Tk3RzSeXUNLPhJZmA==
-X-CSE-MsgGUID: mH3ZgNXoTPe1l+NIw8qoHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6063877"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6063877"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:44:21 -0800
-X-CSE-ConnectionGUID: oitF9qzMTvOCYx/xSSanLg==
-X-CSE-MsgGUID: sVi0PynGQd2KGqeDxMTonw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15931718"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 09:44:20 -0800
-Received: from black.igk.intel.com (localhost [IPv6:::1])
-	by black.igk.intel.com (Postfix) with ESMTP id BE3AF94;
-	Fri, 11 Dec 2026 18:44:18 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Timur Mirzoev <timurholcim@gmail.com>
-Cc: linux-gpio@vger.kernel.org, 
- Andy Shevchenko <andriy.shevchenko@intel.com>, 
- Mika Westerberg <westeri@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com>
-References: <20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com>
-Subject: Re: [PATCH v3] pinctrl: intel: Mask and clear interrupts before
- requesting the IRQ
-Message-Id: <179701105876.1610305.17282842200805611520.b4-ty@b4>
-Date: Fri, 11 Dec 2026 18:44:18 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RYGRDW96
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 480A21476;
+	Fri, 11 Dec 2026 09:44:20 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C12043F7B4;
+	Fri, 11 Dec 2026 09:44:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797011063; bh=Wqm6L55hK2rkino26n/Ab1IH1f7slkpk4JLqWN19UMs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=RYGRDW96T2mD9eWNRaW2HPaOS3yJr0YhmDZTxskrbng2wy5cvtOW4bQ/asymDeI3U
+	 nl5nas+wTN/pFRwzgc1RLHcAijpU5/jh+x3pfm65OCFEHNfW3M5KZKzFLiqLkSZ/lx
+	 b1pL9Tc6WU6hKOdXYtZqr+IMekAtGPHmstamHNkw=
+Date: Fri, 11 Dec 2026 17:44:18 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Nilay Vaish <nilayvaish@google.com>
+Cc: will@kernel.org, mark.rutland@arm.com, david@kernel.org,
+	yang@os.amperecomputing.com, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a
+ hugetlb folio
+Message-ID: <axw2cp8WM4Pohou_@arm.com>
+References: <20261211002150.826553-1-nilayvaish@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,34 +61,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
 
-
-On Fri, 11 Dec 2026 20:26:43 +0400, Timur Mirzoev wrote:
-> intel_gpio_probe() requests the parent interrupt before it registers
-> the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
-> are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
-> is registered. If firmware leaves a pad interrupt enabled and pending,
-> the parent interrupt fires in this window and intel_gpio_irq() calls
-> generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
-> is then resolved in the default (x86 vector) domain and the interrupt
-> is delivered to an unrelated Linux IRQ with the same number, while the
-> pad stays pending.
+On Thu, Dec 10, 2026 at 04:21:50PM -0800, Nilay Vaish wrote:
+> hugetlb keeps its MTE state in the folio flags only:
+> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> which tests the per-page flag. That is false for every tail page, so
+> only the tags of the head page are saved and the tags of the rest of the
+> folio are lost across hibernation. page_mte_tagged() also warns when it
+> is called on a hugetlb page.
 > 
-> [...]
+> Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+> use page_mte_tagged() only for other pages.
+> 
+> Tested with QEMU (virt,mte=on) by hibernating to disk and resuming with
+> a tagged 2 MiB hugetlb page mapped: before the change the warning fires
+> and 511 of the 512 pages come back without their tags; after it all 512
+> keep their tags and there is no warning.
+> 
+> Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+> ---
+> 
+> Notes:
+>     This patch was written with the help of an AI coding assistant (Gemini).
+> 
+>  arch/arm64/kernel/hibernate.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
+> index 8c39863d2d63..763ea1497ec1 100644
+> --- a/arch/arm64/kernel/hibernate.c
+> +++ b/arch/arm64/kernel/hibernate.c
+> @@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
+>  				continue;
+>  			folio = page_folio(page);
+>  
+> -			if (folio_test_hugetlb(folio) &&
+> -			    !folio_test_hugetlb_mte_tagged(folio))
+> -				continue;
+> -
+> -			if (!page_mte_tagged(page))
+> +			if (folio_test_hugetlb(folio)) {
+> +				if (!folio_test_hugetlb_mte_tagged(folio))
+> +					continue;
+> +			} else if (!page_mte_tagged(page)) {
+>  				continue;
+> +			}
 
-Applied, thanks!
+Thanks Nilay. The hibernation fix looks right. The bug goes a couple of
+years back, so I think we can leave it for 7.5.
 
-[1/1] pinctrl: intel: Mask and clear interrupts before requesting the IRQ
-      commit: 8e5ea87931e7d98626186d6ab6fed3bfa650d825
+Reviewed-by: Catalin Marinas catalin.marinas@arm.com
 
-Best regards,
+While at it, could you also have a look at mte_dump_tag_range()? It
+seems to have the same problem. It saves the tags for the head page but
+skips the tail pages.
+
+There's a similar check on the !write side of
+kvm_vm_ioctl_mte_copy_tags(). It gets the tags right for a tagged
+hugetlb folio but for an untagged one it falls through to
+page_mte_tagged() which warns. That's just a warning in this case, no
+tag loss.
+
+Thanks.
+
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
-
-
+Catalin
