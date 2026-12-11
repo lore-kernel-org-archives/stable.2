@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017174;
-	b=GsDJbJWfpbKDjT4jS/RdPnLh5aC7mYe6yFuPVJD0uiESh6RvGHF0FSojL/9hWVWFFwST
-	 EU+qF8yujylwPaIifzAWMw6vVvoKd2aaEtYfKMsRfzapkEjmiwwLAytDuftZB0z2vMbQP
-	 A85xH4ZbYABgTtw9hf2afBnnYBH+4FCyiOrNK2LLPuCZuO75T7xPEOm9v6GVh50MT7Owy
-	 lHvtaeiUwjE8Nbsh8ToxD7XKo+Y1M/Z2NGORmXYFZedErc8wEftaLtZZ4Z5gTvCx/f9hB
-	 KTNxmlKVjAp+PZdZ+HlFWIqSfZ7QFE4r5ur34LDXMOy2+GVURKg57dvrRrMQ/nWodgw==
+	t=1797017216;
+	b=4RuX4qhkGwQ8pLdiMCkxKDFdqosKO1u5beIfN4fXmB/2WKgUnMsm/YCmdkXebtm+EoCl
+	 nJpIu6UEeQpySN1ZVZvwMTVCdh8j9678RvodNBQR0GsFL2XMhsYb3JahdTKVZoWWs8xs1
+	 W543bTl0gtOluO/pNhnnAOKaz2lWi2jYhyGTKl+xxRJPRBEn20ATbo1VBnG7YKpzdt0rH
+	 MoWuD3VAucZW5PPthrfnnuXR1xwfqxI3GqSgUNmTRH06hNj7mc7Xt78D27CrWwKNxEoru
+	 O6/JvOfrODSHU/SFYoy2D1SYPaV3vtyq2zsILgwnyApLdkuai8oMYYEqiAYFTAi6yNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017216;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=;
-	b=41k6xmaxhH3KkJqzQxmBunNuReCXwweIm+3Z0WoU+kWGNLIM4Km9kcrBZm+/vKB0kbEl
-	 WoV2PCF5LwjwcZu/YmAB+nldCsZAc1Lzl/02B3UDbugATl4iTUDuA7S3q4XHRKF0mp5Ew
-	 qVSZpkTXdMuUHaDVFJXXy/kEUs+BxIpamwYMKp+PEKzlcFZVRB31ZnfdOhc4/rYhxeB3q
-	 Oiz/9+MShuLLLdBkqNkBSqHoq9+ptPJoaupxmebC3aue/KGOtS7gi7967z2cTbTo6WUAB
-	 tJmpaxoVpB6mVgZRkdUosjfYEtAkSByx4j+ERKCqdoWKFb0Erwca0szMc0VOPYsX07g==
+	bh=7QplKlJCKmYeqOx6/HlrAj2N1k0J5YqIKoRIMMRyY7k=;
+	b=uhSpWq7SGOTbGuXmmbi6IXw5JhZzFaooe7fYQDgN8geRczc5+NMZxQ/bMLCyDmStMsme
+	 zsxr7hup1/YBmNvR40MNF+nW4szZXnBwsj/KAXX3VdaRIJwV2mJkzVRAoxUJo7JkbbC0F
+	 lT8sNHQ3wFc+bgDLX61t5ykD932RDnAJwK1Te2mSR7O/gtoGpG6ltIYpj3gR8wTEkurSs
+	 Yre5lirC8aBh/l0ZbWna12WlRhGuMBEjm9uP3WE8EwwABIqCQlgz4jPZnOEuFNsGsE5ov
+	 d+uYHCGJXl+Q8gYdrcrBDdiqndcqpzvedd/EkKQ170phCfMB9ZrlTVoFLq3cHQBKTrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UU2LjSlS;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MPM2y6zq;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C32606A31A;
-	Fri, 11 Dec 2026 19:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C32606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9699606A68A;
+	Fri, 11 Dec 2026 19:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9699606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UU2LjSlS
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MPM2y6zq
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d33db;
-	Sat, 12 Dec 2026 03:26:08 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d5078;
+	Sat, 12 Dec 2026 03:26:51 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jassi Brar <jassisinghbrar@gmail.com>,
-	linux-kernel@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Dmitry Osipenko <digetx@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-media@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] mailbox: bcm2835: fix NULL deref in IRQ handler during probe
-Date: Sat, 12 Dec 2026 03:26:05 +0800
-Message-ID: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: tegra-vde: init completion before requesting IRQ
+Date: Sat, 12 Dec 2026 03:26:47 +0800
+Message-ID: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,116 +58,94 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26691e9e703a1kunm14a3a567eca7e
+X-HM-Tid: 0aa26692925403a1kunm015b41f9ecae1
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0gYVh8dHh0aS0xCQxpOQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkNLVkhIS0JDHhkdS0wZGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=UU2LjSlSscQbC7leEbPiis/lzwbNhkJ83l3G3eqwvWz0aHHiZiewtSoBn5RvY6FigHnYMth8wlVI+rY2GtI8J1OuumZJDp4y0V9qxld5Wys9vX/wuN9CZ9CEGgv+sULju0/HRpdVpduX+6+tX7Hm5zIs5wlHfC/GGE9nWmSxa4k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=enptkCBbgaYuQGBeCz4kHur9aTPUhPKoRsmfxI4zJY0=;
+	b=MPM2y6zqY8POT+iBLdO+h0slRQPPdWF2dfT3jUcSgqtSHjw0jLz8oOci4XD7xsVpmgtHl0DD2qEdZBTysOzXP+LyfYm2TqRD8kVNwPqy2YA2gOc8BdJZ1pEZYjfKVghapyqEN3SvJCep3p/ip+cwRdwypHM7h06keRyGB7cVCsg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=7QplKlJCKmYeqOx6/HlrAj2N1k0J5YqIKoRIMMRyY7k=;
 	h=date:mime-version:subject:message-id:from;
 
-bcm2835_mbox_probe() calls devm_request_irq() at
-drivers/mailbox/bcm2835-mailbox.c:159 and allocates
-mbox->controller.chans at :170 (master b3b75d4f18c4).  The request passes
-IRQF_NO_SUSPEND but not IRQF_NO_AUTOEN, so __setup_irq()
-(kernel/irq/manage.c:1771) starts the line before devm_request_irq()
-returns and the handler can run while probe is still between the two
-statements.
+tegra_vde_probe() calls devm_request_irq() for the sync-token interrupt
+at drivers/media/platform/nvidia/tegra-vde/vde.c:307 and only calls
+init_completion(&vde->decode_completion) at :337, with the OPP table and
+the IRAM pool allocation in between.  vde comes from devm_kzalloc_obj(),
+so until :337 decode_completion is all zero: done is 0, and wait.lock
+and wait.task_list are uninitialized.
 
-bcm2835_mbox_irq() takes &mbox->controller.chans[0] (:70) and hands it
-to mbox_chan_received_data() (:75), which dereferences chan->cl
-(drivers/mailbox/mailbox.c:152).  chans is NULL in that window, so the
-first access is a read of struct mbox_chan.cl at offset 16 of a NULL
-pointer:
+devm_request_irq() passes flags 0, so __setup_irq() auto-enables the
+line before returning, and tegra_vde_isr() can run on another CPU in
+that window.  The handler's only guard is completion_done(); it returns
+false while done is 0, so the handler proceeds to complete(), which
+takes the zeroed wait.lock and calls swake_up_locked().  On a zeroed
+swait_queue_head list_empty() is false and list_first_entry() yields
+NULL - offsetof(struct swait_queue, task_list), so the handler reads and
+dereferences a near-NULL address.  The offset is 8 on the x86_64 test
+guest and 4 on the 32-bit Tegra SoCs:
 
- BUG: KASAN: null-ptr-deref in mbox_chan_received_data+0x1c/0x50
- Read of size 8 at addr 0000000000000010 by task repro/85
+ INFO: trying to register non-static key.
+ BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+ Read of size 8 at addr fffffffffffffff8 by task kworker/1:0/27
  Call Trace:
   <TASK>
-  mbox_chan_received_data+0x1c/0x50
-  bcm2835_mbox_irq+0x8b/0xe0 [bcm2835_mailbox]
+  complete+0x5f/0xe0
+  tegra_vde_isr+0x77/0x90 [tegra_vde]
   __handle_irq_event_percpu+0x115/0x430
   handle_irq_event+0x59/0xc0
-  handle_level_irq+0x120/0x250
-  handle_irq_desc+0x60/0x80
-  ...
+  handle_simple_irq+0xdf/0x100
   </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-The interrupt is level-triggered and probe neither clears the pending
-message nor the receive enable bit, so the window is reached when the
-firmware or a previous kernel (kexec) leaves MAIL0_CNF bit0 set and a
-message in the FIFO before the driver binds.  Nothing on the path checks
-chans, the controller registration or chan->cl; the MAIL0_STA
-FIFO-not-empty test (:72) is the condition that lets the handler
-proceed, not a guard, and probe and the handler share no lock.  A driver
-binding is required, so an unprivileged user cannot reach this.
+Move init_completion() to just before the interrupt is requested.  It
+only touches vde, which is already allocated, and the statements in
+between do not touch decode_completion, so the completion is fully
+initialized whenever the handler can run.  It acquires no resource, so
+no failure path needs to undo it.
 
-Moving the allocation earlier is not enough on its own: chan->cl is set
-only by __mbox_bind_client() (drivers/mailbox/mailbox.c:367), and no
-client can bind before devm_mbox_controller_register() at :174, so cl is
-NULL for the whole window wherever chans is allocated.  Clear MAIL0_CNF,
-which gates the receive interrupt, before the handler is installed - the
-write bcm2835_shutdown() already does at :106 - and move the chans
-allocation and the rest of the controller setup ahead of
-devm_request_irq().  bcm2835_startup() (:97) enables the interrupt again
-once a client is bound, and by then cl is set.
-
-Fixes: 0bae6af6d704 ("mailbox: Enable BCM2835 mailbox support")
+Fixes: cd6c56feb591 ("media: staging: media: Introduce NVIDIA Tegra video decoder driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/mailbox/bcm2835-mailbox.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/media/platform/nvidia/tegra-vde/vde.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-bcm2835-mailbox module built out of tree from an unmodified v7.3 source
-and bound to a stub platform device.  A kretprobe held the probe for 3 s
-right after request_threaded_irq(); inside that window a stub kernel
-thread called generic_handle_irq() on the line, the same path into the
-driver as a hard interrupt (handle_level_irq -> handle_irq_event ->
-__handle_irq_event_percpu -> action->handler).  The report above appeared
-in 4/4 runs.  With this patch the same test gave no report in 2/2 runs
-(the stub observed MAIL0_CNF cleared by the driver and did not deliver).
-The two failure returns left in probe (the chans allocation and
-devm_request_irq) both unwind through devm; no new resource needs to be
-released by hand.  checkpatch --strict reports 0 errors, 0 warnings and
-1 check (the alignment of the moved devm_request_irq() continuation
-line), the same check checkpatch reports on the unmodified file.  The
-order is the same on master b3b75d4f18c4, where the patch applies.
+Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep, with
+the tegra-vde module built out of tree from the unmodified 7.4-rc6
+sources.  A kprobe test module held probe() for 1.5 s right after
+request_threaded_irq(), and a second module raised the sync-token
+interrupt from another CPU inside that window.  With the unmodified
+module the run reported the trace above in 3/3 runs; with this patch
+applied the same test produced no report in 1/1 run.  The natural width
+of the OPP/IRAM interval was not measured.  The module builds at W=1
+with no new warnings, and checkpatch --strict reports nothing except
+the missing signature.  The order and the surrounding code are the same
+on master b3b75d4f18c4, where this patch applies.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/mailbox/bcm2835-mailbox.c b/drivers/mailbox/bcm2835-mailbox.c
-index 0ca75c378a60..8098371e1545 100644
---- a/drivers/mailbox/bcm2835-mailbox.c
-+++ b/drivers/mailbox/bcm2835-mailbox.c
-@@ -155,11 +155,7 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
+diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.c b/drivers/media/platform/nvidia/tegra-vde/vde.c
+index 878a5b37846c..aa20d8aac526 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/vde.c
++++ b/drivers/media/platform/nvidia/tegra-vde/vde.c
+@@ -300,6 +300,8 @@ static int tegra_vde_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(vde->pmc),
+ 				     "failed to get PMC\n");
  
- 	spin_lock_init(&mbox->lock);
- 	mbox->regs = regs;
--
--	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
--			IRQF_NO_SUSPEND, dev_name(dev), mbox);
--	if (ret)
--		return ret;
-+	writel(0, mbox->regs + MAIL0_CNF);
- 
- 	mbox->controller.txdone_poll = true;
- 	mbox->controller.txpoll_period = 5;
-@@ -172,6 +168,11 @@ static int bcm2835_mbox_probe(struct platform_device *pdev)
- 	if (!mbox->controller.chans)
- 		return -ENOMEM;
- 
-+	ret = devm_request_irq(dev, irq, bcm2835_mbox_irq,
-+			IRQF_NO_SUSPEND, dev_name(dev), mbox);
-+	if (ret)
-+		return ret;
++	init_completion(&vde->decode_completion);
 +
- 	return devm_mbox_controller_register(dev, &mbox->controller);
- }
+ 	irq = platform_get_irq_byname(pdev, "sync-token");
+ 	if (irq < 0)
+ 		return irq;
+@@ -334,7 +336,6 @@ static int tegra_vde_probe(struct platform_device *pdev)
+ 	INIT_LIST_HEAD(&vde->map_list);
+ 	mutex_init(&vde->map_lock);
+ 	mutex_init(&vde->lock);
+-	init_completion(&vde->decode_completion);
  
+ 	err = tegra_vde_iommu_init(vde);
+ 	if (err) {
+-- 
+2.43.0
+
