@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797021086;
-	b=TO5DedzNdU6cJ/X1bxeuumSCNrVFGweAHByI46g29mKPBE6Ml3ltKMxSkb1vno8Z1fPI
-	 DTqhjOfkmoLa6Va6iXMEqHTPzfFSaT56gMbWTAG8sXkK8ZjyEnsZ4vfeV2n5xp8cM+q7R
-	 qcR9wtdGbXoHsJjfZhw0tC/2eOIcJQ+Tank1FmmUHL2dfBLXaoZTV0vi7WEE24roJ9IIC
-	 Ni/ehr6FP1FBXC9YcLyApgImIpFSrPz3WTUOBJ+BCrp/ne4hwfSqdMsuEBECZxzpOByQ+
-	 8Ygv03u16aArfSjNFruAL8TsRfM8LwgxqL1kDDDi3hspi3d9W2nbhupKNtdFNlbWGYA==
+	t=1797021087;
+	b=0QgpZaPIsobw1MkHSZ8I85MouyIsgsgCRtuk0uhRt7903wOJxP2HbkpQraIn/g/ZR/oD
+	 g19dl/zDY2psKHICYbGbsnwEZglQ4OhuNAWYo80Y+WMPm9ql0/SziEMWWxZx215BLUXg1
+	 +CQ1+bYSdTX30+u5FxZWqWSW+Tdr6hN6lD4UOk3jYY8Xnbk3MiHosyxTlU9CxRPqspZSe
+	 l2afTf+fRwyf0xdzqlpkx+dFehHMCXAgpfZ411we2+X5fQF+sXRwN4dZFwbqhC3abQX4N
+	 5dA1/cJtKSp2O80VOCmsZ3JB7GgXqcpiISfA387tnr8Qx+kXOv/kgiR8g4Hkrr2bpwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021086;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=gC6kW0GxCbN9h8LPUPOp1buBnc4UIxKBZ9xfnc5MX3Q=;
-	b=UG2jT43YuIeEY8KvkIFVs78JNrbzGuZu6JPqfh2XttvomeXj0flR88VlgJTGYqgRdULB
-	 imtB2iaixBnMtkONwyu6rnCRYrQY9ElJF2oZI514S8wXKiAh5VOyZdrwlCVX/Qo0C7rHF
-	 4ekwjntGS6YH6dk7b/VfdqG0ti6bE/8dfZXwCpRMZiYgHX+xi4mWetB70BRczeQZqRjCK
-	 Rtq4foxBFM9ssr5YyQxvdanQWFkAeKwOTO8SxulJ3rmXxKrKBIgtPFY3qMXK0DZtpuX/7
-	 X8jvdZirwbQ/sigZYkxmi33Xcn6Isnn+I+QkuqwMi0P34pSpErpQQpLo9ucKde/AkUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021087;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yF5F7N7P7ZhEKykZkiq/0cyBkvfFBr/EGzQTsVlU+64=;
+	b=VVddFhMj1UJKtvKZ8/XsId+j9RHD2OtllgU3fVniaSf4pcURh9O4ieaNzaXRTJqOhOY+
+	 OyuI2DDzZw8PRGSKINYTlxe+TMdfglMA2zFCFWDQj0JNBycEzfMVdIGOEzhXkNPh7n6VJ
+	 kudj1lqxOrd8tOsHGrJjy6LbTnaZE8wgsV8t28P1rxzxYgbq9F7qYjE5kZ7Uq+Zy7zo6+
+	 BnPsg5FTIyGF4NjDV4tkJh0mDGWUzssf1aTjivbWbrYDUYzN97wo/SWMufLk1gl+vW93Q
+	 vNUpaPrGGdewlV+M4EznxM8FWek/L3b/kttTtliQhTbsKSWktCmZC8wq2YR/J/EthHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYKOXENa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgxB4tnY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC131606A33A;
-	Fri, 11 Dec 2026 20:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA50606A686;
+	Fri, 11 Dec 2026 20:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYKOXENa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgxB4tnY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797021086;
-	b=C8Mbx5XZ3MjiuRdchGNwJ95d96uyx7LGWTeaHEslpFj7m0YLzIz+DAJbM+n011JogdDO
-	 iERKNErRdGkpuN/BqaZMg1I1lARK2y5j5gusV2yyQ5ab68JSMUCV+E5GY7bb4xFvxo1gq
-	 VJmdENw9XB5UlhoBRS1nFHrUi23wEgNSeHTEVYEwuXeOq1S2NgMcIxYnKs04NKTXDN7NB
-	 uf3rqryTTIpHp3TLfRP3mFJcnqaf67DLl3FQ0Rgat4CUBwnHMGly9GUjjUNx69STfkdIn
-	 j8PYpwzlkcmKAGETYgr6/bxtUlzjEjH9WfMczuGeUULCqkGYYgnBGpLAu82qvIt11OQ==
+	t=1797021087;
+	b=YFqaUaAAjPIQUP0LcxDzLYajui4GLUikf79nAkgMcKtBJokMgo3Wese4yQs8Mv8eY4Ra
+	 fYD69nVd294WjRaBoJXg/kJr6417lsLlFhQ+Anutd/ej8JlGvT/r9+kWdhIKd7MhBKXWW
+	 nxThsDhgIPY9/o+dMa7xjkg1rhw36xGRpVJvkMBSOo3P9OtdM0CEBb13QkbrrbqIsgLI3
+	 wE9B9NuA8PM2vQmb2wfSV5Nw/5Ph8ndMKpoasZilxJsManT+oTcC9CSSEBuHhWh0/i9l+
+	 2vlJSnWvtpIJaNymR4CMq8tgWiE3vNY4P2LSSaM2zjBtyLA3e3PrrSnHtOrQ59iDJfA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797021086;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=gC6kW0GxCbN9h8LPUPOp1buBnc4UIxKBZ9xfnc5MX3Q=;
-	b=nXoK34DIXxdNDUhUh9TUYbuv/XYibd6EFjMB+epfPbfTDOI307jz4U7T40tjZM8cAP/y
-	 VAb+IXWQvMULNH9OxR289Vtwa5XAWkXPxihaPZbP+IjywYar/xCkybd/0E/12lf+Vbhg7
-	 bJv2Ws7WUjXzDkTep6osf8gq7ktq1143cwy6cT7vrNdIP6+Xn6ECTWCOXY+6TTn20akxy
-	 UVA1vJHuVhW2LkanudJgzdBh2TPyobZd6ZCnwiPztg6AxAlvDYUrUcQYedBHlQH+aOkQl
-	 GGuMgxXG6zK01SK+zlUO1FbUiI1UoHJZMSV6rElmhsIJEOUH/n9HC1zVb2SUrgLdggg==
+	c=relaxed/relaxed; t=1797021087;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yF5F7N7P7ZhEKykZkiq/0cyBkvfFBr/EGzQTsVlU+64=;
+	b=n7jCFrpGK4s2aZjcf7qzqVLAPnmbIis082Ng5A+Ji7W5HiDB3THzz6nVxAWs1s5XnIHy
+	 IJFTri//LpFY+rn3BvalJft/ZB6m7ejHWt81s1DjkNcqJgggM4D6gWZppD5VwL48tTPZX
+	 rbb7eKQ1/LvF0xLGFM7MkryM5AoPQKOcCdngo5akhzHYHqDQNUPoyEWMkIfLxYJix0s8+
+	 7Mmu8iGrgQYneS32jThwA+r/STgfqjyRW/CqgC51RJz6M4LD9oMCstM8n6dC+bK8Bu9qX
+	 JIHZMmelrr1dItpq92YYgKA0NIe2X6elKF6SMYPNSK41qfw/kS0FsZLEMs+/Df2acAQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 568731F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id CFB2B1F01562;
 	Fri, 11 Dec 2026 20:31:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021086;
-	bh=gC6kW0GxCbN9h8LPUPOp1buBnc4UIxKBZ9xfnc5MX3Q=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ZYKOXENayuWlok8HIMQ/kI4MwhkIqA6aNpqBeJvCLvUPf2YU5H4GoQ9EkVG2OA0Xu
-	 VEjiiTCPml9O0mbHvjVFD4AvvBgNBOENLklU6Zv212d0uD07ONgOwUgd7O4jIUh8f6
-	 pxfNoCNDYqR8ZId6nZs2yLWoEd8sQb188Q3apXWd+V2os0x/sj7E2p1Trzq8zQIoot
-	 SQkTl1asAb+vXK5vdLLBnZyTT9xSu+5IHaFhapwok650dNASifsXRDVkzTD/rzoNqH
-	 cRBtw06emXnSe1/Z4r2EhMmhdOuf4DdaMPs+8XAoUuGy557UVrioaqGLBZ89r1IiAh
-	 ZtERjNtb+J+yw==
+	s=k20260515; t=1797021087;
+	bh=yF5F7N7P7ZhEKykZkiq/0cyBkvfFBr/EGzQTsVlU+64=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZgxB4tnYl/73zuFVLxsMV5UGby3xQlm7veGaqVWb2tcsNIGO9R5KqYW40XucsEPbj
+	 XdSCHJ/fZdSFCWQB1GN0PPVh0K/TtacHxpINILdJfzUVi33pClHKl/+sH41PUnpsgd
+	 +Lq54uLiAHccrDE3rYRKWBFmUkeY+wR5CHGSgma6XasuaYlhRJQ2p8epAhcose2d+8
+	 RKGVEelF/ZAa204K0lW89Mqdh/pY0iWw8n9Kw47fUxk+HcHTwRZ+uZb/QhLANI4TVh
+	 YdQtBD32TB8XSHC7e4Enit2nO+niSt377zFBVpgI21WfpZc0HmjO+t+UX3zTndNawE
+	 FDyD2r6H49AoA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB3DC52A42;
-	Fri, 11 Dec 2026 20:31:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5C3ED52A4A;
+	Fri, 11 Dec 2026 20:31:25 +0000 (UTC)
 From: Maksim Kukuruza via B4 Relay <devnull+cyeteam.proton.me@kernel.org>
-Subject: [PATCH net 0/9] net: wwan: t7xx: Fix TX stalls and an RX panic
-Date: Sat, 12 Dec 2026 00:31:23 +0400
-Message-Id: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+Date: Sat, 12 Dec 2026 00:31:26 +0400
+Subject: [PATCH net 3/9] net: wwan: t7xx: Don't poll for the UL interrupt
+ unmask
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKz2ib6FfFg4qZdwSjZKIHSv
- xvtcQZmFlDOwgqnboHMH1F5pgZm10GYr2lilFtjoJ5GQ4bQH7DYWjE+9kOPajA6Oo7OW2cDQct
- emaPU//IMiQtcNqlvf+dQfjNY1y95BHs2eQAAAA==
-X-Change-ID: 20261212-b4-t7xx-fm350-s1-f82968b787c2
+Message-Id: <20261212-b4-t7xx-fm350-s1-v1-3-733ff4626976@proton.me>
+References: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+In-Reply-To: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
 To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, 
  Liu Haijun <haijun.liu@mediatek.com>, 
  Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
@@ -101,130 +99,99 @@ To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
 Cc: netdev@vger.kernel.org, Maksim Kukuruza <cyeteam@proton.me>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797021083; l=5695;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797021083; l=3520;
  i=cyeteam@proton.me; s=proton; h=from:subject:message-id;
- bh=QXGWubxUCOsXLhOdZpY332LU1iIKkf+jZUmn0zNnmUc=;
- b=f5pFfIsBW3BzhJxo+j+qrZk9dGjInxDyATaMq6CwD4CZVoUPBQNwRnBaLDaA6ZqIWEBEdhPG5
- CEpACXJ9z21DSADnogcmiPDarw8bfMt/yGe50yKLHbeyAz7dkhSkPmc
+ bh=5NZX3UF1uhPePImFPaRJNQ760y1vtCtui1XEfBq5uN0=;
+ b=ASiiksvj6KIajscS007fJoM4sUMVOMFxzFzTiQ9wCnmKMTvJ6qlcb5MEJpoxYnKIjGjCyKVsp
+ QZN2ss4VnXfA7neC2+y5787LKA9iAhxIGhc3X9tMzcRYecrsnKYpIqE
 X-Developer-Key: i=cyeteam@proton.me; a=ed25519;
  pk=uUJG+WREb5BxI+5gcvuWh+gdI+boUQNjJ4NhBkL1ptI=
 X-Endpoint-Received: by B4 Relay for cyeteam@proton.me/proton with
  auth_id=1847
 X-Original-From: Maksim Kukuruza <cyeteam@proton.me>
 Reply-To: cyeteam@proton.me
+Content-Transfer-Encoding: 7bit
 
-My home router is an ASUS laptop with a Fibocom FM350-GL (MediaTek T700)
-as its 5G uplink, forwarding all of the apartment's LAN traffic to the
-modem. On the stock mtk_t7xx driver TX died five times in about seven
-hours. With these nine fixes in place, the link has stayed up.
+From: Maksim Kukuruza <cyeteam@proton.me>
 
-Most of the series deals with TX stalls:
+t7xx_dpmaif_unmask_ulq_intr() clears the queue's bit in the UL mask
+register and then polls until the bit reads back as clear. The threaded
+IRQ handler masks the same bit again when a UL done interrupt arrives.
+With packets in flight that can happen right after the write, and then
+the poll runs until it times out and prints
 
-- Patches 1 and 2 fix the TX release path, where an empty pass could
-  free buffers the modem hadn't fetched yet and unmap released slots a
-  second time.
-- Patches 3 and 4 fix register polls that spun for about 12 s instead
-  of 10 ms after the v6.5 iopoll change. Patch 4's Fixes tag points at
-  that iopoll commit, since zero-delay polls worked fine while the
-  helpers still read the clock.
-- Patches 5 and 6 fix two ways a sleep-lock timeout leaves TX wedged.
-- Patch 7 linearizes TX skbs that carry an empty frag, so the driver
-  stops emitting zero-byte payload DRBs for them, which most likely
-  froze the UL engine. If someone at MediaTek can confirm whether the
-  UL engine accepts a zero-byte payload DRB, or has other limits on
-  packets with multiple payload DRBs, that would settle patch 7.
+  Could not unmask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0xfffe1
 
-Two other fixes are included. Patch 8 sets the MAC header on RX to stop
-a 6.12 kernel panic under an ingress redirect, and patch 9 fixes the
-private data lookup in tx_timeout.
+Because the IRQ thread masks the bit again whenever the next UL done
+interrupt arrives, a poll timeout cannot distinguish a lost write from a
+normal re-mask.
 
-Other t7xx fixes on the list
+Since commit 7349a69cf312 ("iopoll: Do not use timekeeping in
+read_poll_timeout_atomic()") a poll with no delay counts its timeout
+down by 1 ns per iteration. On my machine the 10 ms timeout took 12.07
+s, about 1.2 us per register read. Because this runs at the end of the
+TX done work, TX completions stop for that long.
 
-Liu Chao posted a fix for the same release loop in October [1]. That
-patch still unmaps a slot with no skb, which patch 2 skips. Tim JH
-Chen's v7 series [2] also touches the DPMAIF TX and RX paths, and both
-series apply on top of each other in either order. Patch 4 leaves the
-zero-delay poll in t7xx_dpmaif_rx_stop() alone because v7 6/6 rewrites
-that function. Wanquan Zhong's series [3] edits
-t7xx_txq_burst_send_skb() right next to patch 6 and applies cleanly in
-either order as well.
+The DL side, t7xx_dpmaif_dlq_unmask_rx_done(), doesn't poll after
+clearing its mask bit. Do the same here, with one read of the mask
+register to flush the posted write.
 
-AI use
+This was observed on a machine in real use. Under normal home traffic
+the message showed up three times on 2026-11-25 and 2026-11-26, each
+time after TX had stalled for about 12 s. A trace of the driver showed
+the IRQ thread masking the queue again 13 us after the unmask write. I
+found the cause with an AI assistant, Claude.
 
-Claude Opus 5.5 (Anthropic), running in Claude Code, did nearly all of
-this work from late November onward. I asked it to figure out why the
-uplink kept stalling, fix the driver on my machine without a rewrite,
-and then prepare the fixes for upstream. It read the logs and traces,
-tracked down the bugs, and wrote the code, the commit messages, and an
-earlier draft of this letter. A separate code audit I ran with Gemini
-(Google) first spotted the ordering bug in patch 6, and Claude verified
-it against the driver. Every commit message notes how its bug was found
-and that Claude wrote it. Before posting, I rebased the series onto
-current net, ran another review pass with Gemini and DeepSeek, and
-reworked this cover letter from the same facts.
+Claude Opus 5.5, running in Claude Code, wrote this patch and this
+message.
 
-Testing
+Tested on an ASUS VivoBook S14 M433IA (Ryzen 5 4500U) with a Fibocom
+FM350-GL (14c3:4d75, subsystem 1cf8:3502, firmware 29.23.30) that is the
+5G uplink of a home router. The same change has run there out of tree
+since 2026-11-26, and the message hasn't appeared since. This exact
+patch was only build-tested on net, and no kernel selftests cover this
+driver.
 
-The hardware is an ASUS VivoBook S14 M433IA (Ryzen 5 4500U) with the
-FM350-GL in its second M.2 slot (14c3:4d75, subsystem 1cf8:3502,
-firmware 81600.0000.00.29.23.30_5000.0002.021.102.002_F32).
-
-The live tests ran on an out-of-tree build carrying earlier versions of
-these fixes, backported to Debian's 6.12 and running since 2026-12-02.
-Changes from patches 1 to 4 and 9 ran before that, starting on
-2026-11-25 and 2026-11-26 on a 7.2 kernel. That build also carries
-debug counters, a fault injector, and three extra changes not in this
-series: a check on the hardware read index, a 100 ms sleep-lock hold,
-and NETIF_F_SG turned off. Any place where the out-of-tree build
-differs from an upstream patch is called out in that commit's message.
-
-With the full set running, the uplink hasn't stalled since 2026-12-04
-(with the caveat in patch 7). Patches 2, 5, and 6 also went through the
-fault injector, with 8000 flood pings after each injected fault. There
-are no kernel selftests for this driver.
-
-This exact upstream series has only been built, not booted. Every patch
-builds on net (base-commit below) with allmodconfig and W=1. The whole
-series also builds under allyesconfig (W=1) and clang (W=1), passes
-sparse and smatch with no new warnings, and is clean under
-checkpatch --strict.
-
-What I couldn't do
-
-I don't have a reproducer on an unmodified kernel for patches 5 and 6,
-and I didn't run the fault injection without the fixes. I can't prove
-empty frags caused the UL stalls in patch 7, since the trace only
-recorded DRB counts. All testing happened on one machine, one modem,
-and one firmware.
-
-[1] https://lore.kernel.org/netdev/20261016041156.2295670-1-liuc63@xiaopeng.com/
-[2] https://lore.kernel.org/netdev/20261120015556.131547-2-tim770802@gmail.com/
-[3] https://lore.kernel.org/netdev/0cfb6f26ef0a027fbfc9e74fb19e7a4e66a5d21b.1796279181.git.zwq2226404116@163.com/
-
+Fixes: 33f78ab5a38a ("net: wwan: t7xx: Data path HW layer")
+Cc: stable@vger.kernel.org
 Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
 ---
-Maksim Kukuruza (9):
-      net: wwan: t7xx: Skip TX release when no DRB is done
-      net: wwan: t7xx: Move on from a TX slot that has no skb
-      net: wwan: t7xx: Don't poll for the UL interrupt unmask
-      net: wwan: t7xx: Add a delay to the atomic polls
-      net: wwan: t7xx: Retry TX done when the sleep lock times out
-      net: wwan: t7xx: Take the sleep lock before writing TX DRBs
-      net: wwan: t7xx: Linearize TX skbs that have an empty frag
-      net: wwan: t7xx: Set the MAC header of RX packets
-      net: wwan: t7xx: Use wwan_netdev_drvpriv() in tx_timeout
+ drivers/net/wwan/t7xx/t7xx_dpmaif.c | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
- drivers/net/wwan/t7xx/t7xx_dpmaif.c        | 73 ++++++++++++++----------------
- drivers/net/wwan/t7xx/t7xx_dpmaif.h        |  1 +
- drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c | 48 ++++++++++++--------
- drivers/net/wwan/t7xx/t7xx_netdev.c        | 25 +++++++++-
- 4 files changed, 88 insertions(+), 59 deletions(-)
----
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
-change-id: 20261212-b4-t7xx-fm350-s1-f82968b787c2
+diff --git a/drivers/net/wwan/t7xx/t7xx_dpmaif.c b/drivers/net/wwan/t7xx/t7xx_dpmaif.c
+index 6d3edadecbec..c275f3c5c4af 100644
+--- a/drivers/net/wwan/t7xx/t7xx_dpmaif.c
++++ b/drivers/net/wwan/t7xx/t7xx_dpmaif.c
+@@ -102,21 +102,17 @@ static void t7xx_dpmaif_mask_ulq_intr(struct dpmaif_hw_info *hw_info, unsigned i
+ void t7xx_dpmaif_unmask_ulq_intr(struct dpmaif_hw_info *hw_info, unsigned int q_num)
+ {
+ 	struct dpmaif_isr_en_mask *isr_en_msk;
+-	u32 value, ul_int_que_done;
+-	int ret;
++	u32 ul_int_que_done;
+ 
+ 	isr_en_msk = &hw_info->isr_en_mask;
+ 	ul_int_que_done = BIT(q_num + DP_UL_INT_DONE_OFFSET) & DP_UL_INT_QDONE_MSK;
+ 	isr_en_msk->ap_ul_l2intr_en_msk |= ul_int_que_done;
+ 	iowrite32(ul_int_que_done, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMCR0);
+ 
+-	ret = ioread32_poll_timeout_atomic(hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
+-					   value, (value & ul_int_que_done) != ul_int_que_done, 0,
+-					   DPMAIF_CHECK_TIMEOUT_US);
+-	if (ret)
+-		dev_err(hw_info->dev,
+-			"Could not unmask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x\n",
+-			value);
++	/* Flush the posted write, but don't wait for the bit to read back as
++	 * clear: a pending UL done interrupt makes the IRQ thread mask it again.
++	 */
++	ioread32(hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0);
+ }
+ 
+ void t7xx_dpmaif_dl_unmask_batcnt_len_err_intr(struct dpmaif_hw_info *hw_info)
 
-Best regards,
---  
-Maksim Kukuruza <cyeteam@proton.me>
+-- 
+2.56.1
 
 
