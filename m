@@ -1,55 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980779;
-	b=rsq3JbsMt+lnkFDwl5CjMR7nf9caWQlGcsCf5A02Djl7l8WmdtB8H0J+8Yj8SavA0bLD
-	 tP0814pUZR3adr7BOatxloIYX6Q82mBwYacOXi59B/SHuQa7v19d/ZacZ0cIqzFoGqVKd
-	 cf3Q78W8e7WIEPaIQeAuHkvX09hGYCTEQkei+5/wTfZVraqhiaTcQ5zdHvRMdZhQk8kVd
-	 i5aSQXw7miQ2Vjg62FXUATw94HMflvgP++9Nj+Hf/YR+PF9D2JyWQDbBsCx62dmdILIyh
-	 QzWQmFBcOwLvvLxgyvw5EOiEexPS1vrLnwkXlERe4JGPodckHpr6J8FtqUvh7mpdXDA==
+	t=1796980806;
+	b=FW6uui0OXxWpgPo1PHiScqk7Px3nPI7HfRPR2ZYoaPU6PSuAPpLrQKPsDPL+i/vhUtbq
+	 OBdpsWx9vJJYY3xTe0JvLti+iiXaTZpsvOUKjrsXL8w8rtnEE+wsdtIp/NJRsYli4xUYM
+	 EkNIwh+xe2gmXmwNaH7iA2M9YshwAiNMa3H4pU8rNuNTffiGBLf6JOEO5qnpxz/YCzXIL
+	 UKEl9iHibvAorXNdZ8WCjUkQPifmcMmi6nRt9Gm/wEo7BmCn+mZTKPTHh/3FshK9f+Zdw
+	 5rrW41Kf8+C+kuWBuBM3kv0GiBwTezYULtpWYSGmOvAyEFgHWyeoPRt56p0vBMDqLTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980806;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=bUWvZKOWI1pIjV6eor+aSWN9c3TzY/7876KqkVzgkAw=;
-	b=qOWoWvxYm0BgIYOHhB1XxeC+DXBkVgVNSh5HEpp+pumBrHQb/I4Fy5vQOfl7oN5hOWdV
-	 ytl7F1vStdiDLCeyPzQFxLJxhjoaOhowWLBff/Y3S1IF585HnVWYAo5FI9e/36EgU6BY/
-	 zpZ9Gq+fnqW3pQSMyG4k1G3ntsNSBiS1TL+MTjVXqnMEE4kf/B6KPqAZ5y2YYTU1+MFV8
-	 BwsTzE+IudWM0GSGeftkW9WrtnfwUiVbYVy3tRBoVYxQZ30MxqF4F5myOe2RPDxKx329r
-	 GJvnGczMNSb5eBEnYZSxMnaOT0dUyYu6tYzMw56Wv8qyrV/fcWG1t5n69mmbSMyuq4Q==
+	bh=TUXY8Llmm/EOT4qxPR9DOs/ED/2YX+IaXh6rxgMiG2o=;
+	b=5MQh9ms4QLBhSYnPX8BF0Cym09PR5dlrVFI17ZUkBMCEJCygd3PyyoalByIggv3LpXH7
+	 nObsV13LQDLEo0PU95d+QlVMf5PKaDs3IxDGN1sfylDgCM7fzfi2tdpHyPc0zfHHlmTBU
+	 nlP4clPMSWIBgXT2DBu4KnluhljdSiBwJA3PaTRHvJhsnBMUWJzFkycae4c/fnqm+x249
+	 oPlMldPo8takG8V1YpVTQUzc6wwFhE91KdPfgG7mKDp3iV8cBLJDZhVZtcaBXsNyzuScj
+	 jTHjGEtyix2ulYrf0tpmLbMZoiCF6Rk4dubIoX9XzD0a8/oT4VJrkwYLVIwVOxnsP8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BjLPQb1G;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YKLUPCce;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F61606A31D;
-	Fri, 11 Dec 2026 09:19:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10F61606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18675606A31A;
+	Fri, 11 Dec 2026 09:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18675606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BjLPQb1G
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YKLUPCce
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7096542ff;
-	Fri, 11 Dec 2026 17:19:34 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709659bd4;
+	Fri, 11 Dec 2026 17:20:02 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Melissa Wen <mwen@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/v3d: request the IRQ after the runtime PM resume
-Date: Fri, 11 Dec 2026 17:19:32 +0800
-Message-ID: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] dm9000: request the wakeup IRQ after mapping the registers
+Date: Fri, 11 Dec 2026 17:19:59 +0800
+Message-ID: <20261211092000.559664-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -61,86 +59,127 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2646696e203a1kunmcdbb3e50cf8d5
+X-HM-Tid: 0aa2646702c903a1kunmab44460acf940
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSENOVh8dHUkfGRhNT04aQlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0NIVksdSxlJGk5OS0oeHlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=BjLPQb1GFsUSMop9L7HwdFFmfoF/Ob7EvTUgjilRXQ3SNe7/BXlU/xZriGPt0A2rOTRcW+I+r1NwA9C7S/5AVesT4Bs85E4w1cYFZlQ7lJeXUwJ77srHHRG/xPgT8ZzJ8yy89kN33yrhnKJquZRhlIF4dBCFOh4ZursNatkE9D8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=bUWvZKOWI1pIjV6eor+aSWN9c3TzY/7876KqkVzgkAw=;
+	b=YKLUPCceroiYqm//BvfeseuHvTNjmFbE6SoPvvw4Aw3tgLN9Mt6cpqeQoEpZVRtLKTRG6oqBY6Dopg/TC4E19Ro6fOGDmWwzCj+LrWv+eqpevjL/oArsWtxyqZir9/ZWogtDTz44K8inehvI4K/ch84sHY7n6/zsSn75whfOCGs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=TUXY8Llmm/EOT4qxPR9DOs/ED/2YX+IaXh6rxgMiG2o=;
 	h=date:mime-version:subject:message-id:from;
 
-v3d_platform_drm_probe() registers the v3d_irq() handler with IRQF_SHARED
-through v3d_irq_init() before devm_pm_runtime_enable() and
-pm_runtime_resume_and_get() have powered the GPU.  A shared interrupt
-delivered in that window runs the handler on unpowered hardware: the
-status register access itself can fault on ARM64, and when the status
-read reports V3D_INT_FLDONE, v3d_irq_signal_fence() dereferences
-queue->active_job == NULL.
+dm9000_probe() requests the shared wakeup interrupt before db->io_addr and
+db->io_data are mapped.  The interrupt is enabled as soon as request_irq()
+returns, so a shared interrupt reaching dm9000_wol_interrupt() in that
+window writes through a NULL io_addr.
 
-Request the interrupt after the runtime PM resume that powers the GPU and
-runs v3d_irq_enable(), so pending interrupts are cleared before the
-handler can be invoked.  Failures after the resume go through
-runtime_pm_put() to undo the pm_runtime_resume_and_get().
+Move the wakeup IRQ lookup and request below the ioremap() calls and
+dm9000_set_io().
 
-The crash seen when the interrupt arrives during the window:
+Found by a static analysis of probe() ordering in network drivers.
 
- BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
- Read of size 8 at addr 0000000000000128 by task insmod/79
+The crash seen when the shared interrupt arrives during the window:
+
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ #PF: supervisor write access in kernel mode
+ RIP: 0010:dm9000_wol_interrupt+0x4d/0x1b0 [dm9000]
  Call Trace:
   <IRQ>
-  v3d_irq+0x22e/0x670 [v3d]
   __handle_irq_event_percpu+0x115/0x430
   handle_irq_event+0x59/0xc0
   handle_simple_irq+0xdf/0x100
-  b244_timer_fn+0x3a/0x50 [b244_forge]
-  __hrtimer_run_queues+0xf0/0x4e0
+  irq_sim_handle_irq+0x165/0x170
+  irq_work_single+0xfb/0x110
+  irq_work_run+0x18/0x30
   </IRQ>
 
-Fixes: 458f2a712ab42b7d3615208862922dc35fe90ef9 ("drm/v3d: Introduce Runtime Power Management")
+Fixes: c029f4440fd3 ("DM9000: Wake on LAN support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/gpu/drm/v3d/v3d_drv.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tested on a Linux 7.3 debug kernel (KASAN and LOCKDEP) with a platform
+device stub and an injected shared interrupt: before the reorder, 3/3 runs
+crashed with "BUG: kernel NULL pointer dereference at 0" and
+RIP dm9000_wol_interrupt; with the same reorder applied to that kernel's
+driver, the same init.sh injects the interrupt inside the widened window and
+probe completes without any report.  The posted patch is that move rebased
+onto master, where this block additionally carries the wakeup IRQ error
+propagation from 75a73afd0b32.  W=1 and default builds show no new warnings;
+checkpatch --strict is clean.
+ drivers/net/ethernet/davicom/dm9000.c | 51 +++++++++++++--------------
+ 1 file changed, 25 insertions(+), 26 deletions(-)
 
-Tested on the v7.3 forensic kernel (c03c1a14507d, KASAN+LOCKDEP) with the
-unmodified v3d driver reached through a stub platform device that models the
-unpowered register state and injects one interrupt right after
-v3d_irq_init() returns: without this patch v3d_irq() dereferences a NULL
-queue->active_job (BUG: KASAN: null-ptr-deref in v3d_irq, 3/3 runs); with
-this patch the same injection reads a cleared status, the handler returns
-IRQ_NONE and the probe completes (1/1).  v3d.o compiles with zero warnings
-in both W=1 and default builds; checkpatch --strict is clean.
-
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
-index 8d914dbc3315..8ca394c2e321 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.c
-+++ b/drivers/gpu/drm/v3d/v3d_drv.c
-@@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
- 	if (IS_ERR(v3d->clk))
- 		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
- 
--	ret = v3d_irq_init(v3d);
--	if (ret)
--		return ret;
--
- 	v3d_perfmon_init(v3d);
- 
- 	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
-@@ -400,6 +396,10 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
- 			goto gem_destroy;
+diff --git a/drivers/net/ethernet/davicom/dm9000.c b/drivers/net/ethernet/davicom/dm9000.c
+index 082bb560334d..113c86a29ef7 100644
+--- a/drivers/net/ethernet/davicom/dm9000.c
++++ b/drivers/net/ethernet/davicom/dm9000.c
+@@ -1510,32 +1510,6 @@ dm9000_probe(struct platform_device *pdev)
+ 		goto out;
  	}
  
-+	ret = v3d_irq_init(v3d);
-+	if (ret)
-+		goto runtime_pm_put;
+-	db->irq_wake = platform_get_irq_optional(pdev, 1);
+-	if (db->irq_wake < 0 && db->irq_wake != -ENXIO) {
+-		ret = db->irq_wake;
+-		goto out;
+-	}
+-	if (db->irq_wake > 0) {
+-		dev_dbg(db->dev, "wakeup irq %d\n", db->irq_wake);
+-
+-		ret = request_irq(db->irq_wake, dm9000_wol_interrupt,
+-				  IRQF_SHARED, dev_name(db->dev), ndev);
+-		if (ret) {
+-			dev_err(db->dev, "cannot get wakeup irq (%d)\n", ret);
+-		} else {
+-
+-			/* test to see if irq is really wakeup capable */
+-			ret = irq_set_irq_wake(db->irq_wake, 1);
+-			if (ret) {
+-				dev_err(db->dev, "irq %d cannot set wakeup (%d)\n",
+-					db->irq_wake, ret);
+-			} else {
+-				irq_set_irq_wake(db->irq_wake, 0);
+-				db->wake_supported = 1;
+-			}
+-		}
+-	}
+-
+ 	iosize = resource_size(db->addr_res);
+ 	db->addr_req = request_mem_region(db->addr_res->start, iosize,
+ 					  pdev->name);
+@@ -1611,6 +1585,31 @@ dm9000_probe(struct platform_device *pdev)
+ 	db->flags |= DM9000_PLATF_SIMPLE_PHY;
+ #endif
+ 
++	db->irq_wake = platform_get_irq_optional(pdev, 1);
++	if (db->irq_wake < 0 && db->irq_wake != -ENXIO) {
++		ret = db->irq_wake;
++		goto out;
++	}
++	if (db->irq_wake > 0) {
++		dev_dbg(db->dev, "wakeup irq %d\n", db->irq_wake);
 +
- 	mmu_debug = V3D_READ(V3D_MMU_DEBUG_INFO);
- 	mask = DMA_BIT_MASK(30 + V3D_GET_FIELD(mmu_debug, V3D_MMU_PA_WIDTH));
- 	ret = dma_set_mask_and_coherent(dev, mask);
++		ret = request_irq(db->irq_wake, dm9000_wol_interrupt,
++				  IRQF_SHARED, dev_name(db->dev), ndev);
++		if (ret) {
++			dev_err(db->dev, "cannot get wakeup irq (%d)\n", ret);
++		} else {
++			/* test to see if irq is really wakeup capable */
++			ret = irq_set_irq_wake(db->irq_wake, 1);
++			if (ret) {
++				dev_err(db->dev, "irq %d cannot set wakeup (%d)\n",
++					db->irq_wake, ret);
++			} else {
++				irq_set_irq_wake(db->irq_wake, 0);
++				db->wake_supported = 1;
++			}
++		}
++	}
++
+ 	dm9000_reset(db);
+ 
+ 	/* try multiple times, DM9000 sometimes gets the read wrong */
 -- 
 2.43.0
 
