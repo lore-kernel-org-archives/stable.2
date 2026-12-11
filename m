@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995549;
-	b=VE9gM0TnuP6RiMPrRicYdZoCtXn4ZsMdPxf8a1uHkHjoWYPtroCfReQviMaKStxcunaO
-	 NH/PWpWhiGeZTMbnYVKPgFS0ZqXO6886r984/FqtytXaHYiJ5PT049EBRgnVgypuR6O08
-	 ieXn4fhJHjojqaEy6EIfXQnQ9R2/DSRPK5/LaiveHo5hph8xtmMPQ3Hr6c8jKaQ919OIe
-	 JTBcTLW1Eq/sPvCZYZKyDlMSGK0CtTqKIA7vF4eZFZuFdPRtwU/OwqZLGiXe9TS0TRIau
-	 Ble+3OPYqHllXEfGfoC1S8GwKFnTAqkGJ0gdeVExFFTx9ASGumFsKjR86eup7g3UX4A==
+	t=1796995578;
+	b=RHervuLYk0rqdIdlzCORwC2swqROKq+pbRWn0Pg0d2kuac2JmeQI1EyMPiNAETh5YxpY
+	 SrBRcu/lLzAV7V9sZEcHuZRSUOLo3GOAMEaSYVirI8QSDsdDNutlTFsZF7jAkoN3feN5O
+	 6re8hJog8g3vDbKCOKUW6721uBcUD6d+y2GFOHzHjiCPa5yjB+i2kkPhz7GYKuavz76sR
+	 M8xZsmIvlnNIMtE1GC++u/2BYENDye67CwsSZtZPX1qPZHaFl/iCmpqcrqURwIMk05Efk
+	 YSbTA8r2oFx/pS+ATnjzoeGoCJvvFPFLNHax+VITX2Z7fR6ri9tiPqEvCpZrrnmuRlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995578;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
-	b=40ucB893E2GPHLC0R1hvWicrA/CMaH+7BauSwMcV0jXQO40Y1lzwSprcaO6KFlw1+kRO
-	 cGCaQQ+pWQDlJ74+caewN5k3tU7eO5Q6KUN8OMkQKPADhVJf9Gowvx0Aci/8iDu3BuP2m
-	 gTq0eb/Tl6EFgGKScnJT5QheKcdcVubwlDvtgUPixQnjzDtLq91xDKnjhBJKvk9OoKwNy
-	 Ri10YQtBVCZqavUSONGQTZiuOEI9HPqQg9R9rOm7gSlulu4kwSjvDK0wC5lbg2swhctfo
-	 ohI3hKTkG2UBavbtPTc33FzTynFmJNXqCjuThSe/Ac2QXmZhdSCpcZ77jtWW7ZcXvpQ==
+	bh=aXXqOhukkXIVkQhXL071VoA75A4Xhstn1XV1RsVway8=;
+	b=MU2sHFzeK1nwN0j/hMH9DIjWJf/Db5A5XL9E14auSpKgbS6IF4GtjkBsdqbhMdtVbVem
+	 0iDnz76btuEVITKnucu+OyvIEVpazi4J0uzHZC9K802aH5sRs1zXEjiA0QpPpqUe+P9Oi
+	 pYgnyI0y+/DAD51NKa80awLL6TnqJTSB4r+BPldt+DUqRkLjPY8f9z0Uxea7LMvZ7ZHAs
+	 j7K4l/ThxioyWfYUn1st9U2UdtPUuo0t4dWYUw0GnmKmgLsPZgH9uE545YSDo9BcrF1oX
+	 BPZyLiYUsPG7s4jQqLfBn3Tu/O//veL1QjB6bE430IjjDmqXPmjCGXlhv0vvEkHKyeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Jooz8ZR4;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F775606A31A;
-	Fri, 11 Dec 2026 13:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F775606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C1A606A31A;
+	Fri, 11 Dec 2026 13:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C1A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Jooz8ZR4
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709cf7a3f;
-	Fri, 11 Dec 2026 21:25:35 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709cf938c;
+	Fri, 11 Dec 2026 21:26:12 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+To: Sean Wang <sean.wang@mediatek.com>,
 	dmaengine@vger.kernel.org
 Cc: Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: idxd: initialize perfmon before setting up interrupts
-Date: Fri, 11 Dec 2026 21:25:33 +0800
-Message-ID: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] dmaengine: mtk-cqdma: initialize channels before enabling interrupts
+Date: Fri, 11 Dec 2026 21:26:07 +0800
+Message-ID: <20261211132608.1373145-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,87 +61,79 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26547d3f303a1kunm335a7577ded66
+X-HM-Tid: 0aa2654863c203a1kunm23c4115ddedd4
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ05LVkxISUhMH0weTUwfQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSB9PVh0eGBkZTh0eGUtNTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+	JKVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=D3fpvZRhXYl1+b4vUfNvF4sQulVKi+GzDHATCajiTFdPBEY18WhI57FXzkotSxlkYO9mN53uv21ZyG/K/0XDgxqMNhFtdyP1ooK9F9qf1kPQROroTpatJH03L/cKeWxcl6gsEt4liJimUGPIoFOq5N21RiWPG1rSSnaOaAcsFHA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
+	b=Jooz8ZR4f0P0wpSOHiF/Z/uMlJbOfFm3MccMew/D0Apc0dEy0JYEuLL3RagNDm1XtcFREqfVsxt3S4/69CpjGkepxuWE+XPMdIfKAP750lqsmVdZrd577PaFSCuDNEiLV+RH6AJXw4p3vL6DEwPU5O2Op6WTfGYXHtNoXUJSQ+c=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=aXXqOhukkXIVkQhXL071VoA75A4Xhstn1XV1RsVway8=;
 	h=date:mime-version:subject:message-id:from;
 
-idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
-The former registers the MSI-X handler with request_threaded_irq(),
-which enables the interrupt immediately. idxd_misc_thread() calls
-perfmon_counter_overflow() when a performance-monitor overflow
-interrupt is reported, and that function dereferences idxd->idxd_pmu,
-which is only assigned by perfmon_pmu_init(). A pending perfmon
-overflow that survives a device reset, or any overflow reported
-during probe, crashes the kernel with a NULL pointer dereference in
-perfmon_counter_overflow().
+mtk_cqdma_probe() requests the IRQ of each PC inside the channel
+allocation loop. When the first devm_request_irq() returns, the
+remaining PCs have not been allocated yet and the tasklets are only
+set up at the end of the probe. If the interrupt fires in that
+window, mtk_cqdma_irq() dereferences a NULL cqdma->pc[i], or
+schedules a tasklet whose function pointer is still NULL.
 
-Initialize the perfmon PMU before the interrupts are set up, and tear
-it down on the error path after that point.
+Allocate all the PCs and initialize their tasklets first, then request
+the interrupts in a second loop.
 
 The crash seen when the interrupt arrives during the window:
 
- BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
- Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
+ BUG: KASAN: null-ptr-deref in range [0x60-0x67]
  Call Trace:
-  <TASK>
-  perfmon_counter_overflow+0xb1/0x240 [idxd]
-  idxd_misc_thread+0x525/0xac0 [idxd]
-  irq_thread_fn+0x45/0xb0
-  irq_thread+0x275/0x470
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  </TASK>
+  <IRQ>
+  __kasan_check_byte+0x14/0x50
+  lock_acquire+0x106/0x2f0
+  _raw_spin_lock+0x31/0x40
+  mtk_cqdma_irq+0xb0/0x1d0 [mtk_cqdma]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
 
-Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
+Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/dma/idxd/init.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver bound to a QEMU virtio-serial-pci device through a dynamically
-added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
-interrupt right after request_threaded_irq() dereferences the NULL
-idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
-change applied the same injection produces no warning. Both the
+driver bound to a stub platform device (hand-built OF node, virtual
+IRQs, memmap register page). Injecting the interrupt right after the
+first devm_request_irq() dereferences a NULL cqdma->pc[i] in
+mtk_cqdma_irq() (3/3 runs); with this change applied the same
+injection produces no warning and the driver registers. Both the
 unmodified and the patched module build with W=1 without new warnings;
 checkpatch --strict is clean.
 
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index 4b827a329756..ed7727de97f3 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -730,20 +730,21 @@ static int idxd_probe(struct idxd_device *idxd)
- 			goto err_config;
- 	}
+diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+index a7000608ddea..1c96879c0f20 100644
+--- a/drivers/dma/mediatek/mtk-cqdma.c
++++ b/drivers/dma/mediatek/mtk-cqdma.c
+@@ -824,6 +824,10 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
+ 			return err;
+ 		cqdma->pc[i]->irq = err;
  
-+	rc = perfmon_pmu_init(idxd);
-+	if (rc < 0)
-+		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
++		tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
++	}
 +
- 	rc = idxd_setup_interrupts(idxd);
- 	if (rc)
- 		goto err_config;
++	for (i = 0; i < cqdma->dma_channels; ++i) {
+ 		err = devm_request_irq(&pdev->dev, cqdma->pc[i]->irq,
+ 				       mtk_cqdma_irq, 0, dev_name(&pdev->dev),
+ 				       cqdma);
+@@ -868,10 +872,6 @@ static int mtk_cqdma_probe(struct platform_device *pdev)
  
- 	idxd->major = idxd_cdev_get_major(idxd);
+ 	platform_set_drvdata(pdev, cqdma);
  
--	rc = perfmon_pmu_init(idxd);
--	if (rc < 0)
--		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
+-	/* initialize tasklet for each PC */
+-	for (i = 0; i < cqdma->dma_channels; ++i)
+-		tasklet_setup(&cqdma->pc[i]->tasklet, mtk_cqdma_tasklet_cb);
 -
- 	dev_dbg(dev, "IDXD device %d probed successfully\n", idxd->id);
- 	return 0;
+ 	dev_info(&pdev->dev, "MediaTek CQDMA driver registered\n");
  
-  err_config:
-+	perfmon_pmu_remove(idxd);
- 	idxd_cleanup_internals(idxd);
-  err:
- 	if (device_pasid_enabled(idxd))
+ 	return 0;
