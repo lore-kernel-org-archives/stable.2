@@ -1,70 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984879;
-	b=egPokiiirlF7a5ki1iS4z2HTi4DOIlh80HsQtnIEgH9LinigVcRRzt+Jyl3mB++/uoCP
-	 Zu9aW0/SaaSaMiLBIBG7Wcq5sYyUgp83Hyk2dnciYMNNyKlosWJMDRjVCORj5Res82R7K
-	 2QQuu91M0wssUf3XfvPr6C2NglmaDNFmDop9lWyRi6PWWNqoV1m39/8SaYFYX43/4/9Nr
-	 U+7H8uTgWT2E9WWrx2skJ++MNhr/RwQRVg545aWmTntw3Sv2wkPWG/6btk85LJXn+EtSn
-	 xlymvwNb07NYpRcJncJ2b2U6lrX9U+5NxpRCgC49MOdZqj5hvqZW/sf6nHsxcbJciGg==
+	t=1796984960;
+	b=N522YCwIUxueM80OT+/kvaW6D01lov6JfHwMfvY2zHfrPR2vbvGl4lyQHJkksUAR6Oew
+	 xH/P06X+XVN5WT4izWCq9RatPfgp5hvcVPCKH/rplxHFONlPJ5fMXvBPFvqIT+wPu+OA8
+	 woPDBkqrqQ3unG/Y6+EtS0fOYf8wshuYV+BOsZh1fSuuasWpXVTd/3NxPRAn/fIZ0wh4i
+	 ZOkyT9OzBndIZPpArQW8bNGAPF7ITq1tihNk9A9LKMzXEvVo9zsRTh/u/a0tM0WJ4dncm
+	 f1IEilQYghQHiSpwtH2ITKBiagm1Klp5oMTNyqQ27o4hQtpNf7n9+MyBpBCzq8/WS5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984879;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hvFNkHOZTarAZPKwuMQBwdNnE+f2MMrrmSER22l+F68=;
-	b=ajFds77/RQWlRyZPfLCwve064NBKLgn7N4vVzqiCCJOY2KDTi/IjYlFNf6Hp5+40PHRr
-	 XzTnrT1oIGFmf9Uv7oKMxUkhcMt3dYjP8c/2GEpZh14hTwCjnHzRzQoHsh4FppjOeTI22
-	 RiNnzr0I2/SfscbBAsDKkLWNj09+dT2yDYT+h4GqNrvpPY7xbbSY+FgpmWPHJR9epnYGa
-	 RAu9Ltcjxp4SCGLjr8wClh0L3JFkHkvbnZSXdAEwIg6RyrN+ipy+cKQi6LC4MNuXykW/M
-	 HKqqsEs9xjJdQztsrWLwaAB5b2bPaCp88Zkj1YD1IhEIOaxHxHpQqUZaZ6dUBYLuvHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984960;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=VZYkc8czOoLxIzQo7zGPCNZX1zkyjxO8v9ROql4WuZk=;
+	b=NdVGK8fXXhBuD1SpNykE8w13xGGbCr8Q9p/TJcmRG66jVB0P5NVFGHxNk/Nqc+c88bGv
+	 sPrZssayPS4Fnu68Bn/JLcSvnbRCamD3fClQnGAR2E4Z12ICxcTDHPJfStLLVrwlFfpAW
+	 +WUH3Vvmeej3DxesJcuJEBrdMQ5g0GtRI+vZGkRNCwn7avrP5pV+8T3yyBw0LF64+9EJJ
+	 MjCjsDaOvSOu7HACyEhCLVv3SUBOORfMpmZOtqQGPRYX86xv85Jtyl8rY9m9orkGezwDu
+	 +5zroHD4CP16pym7aBYLGlAnbSQ1e8Rf4nKyQJo+P9+L4Q4Wd20Io689PJqwSAJhmOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bfeKBSI8;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B38A606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B38A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=T6Jlscq6;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80B5606A31A;
+	Fri, 11 Dec 2026 10:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B80B5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bfeKBSI8
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D7E981476;
-	Fri, 11 Dec 2026 02:27:55 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C732D3F86F;
-	Fri, 11 Dec 2026 02:27:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796984878; bh=AjL2gePO4PiWYpIc8PHW+/VOVvIzPKpSG1Edn0/sYpk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bfeKBSI8jtO9F2qT+fIO4Kmo+IaHM/gF246GdahzgoKYl6dtzWQUsgGYI1Ie8vJuw
-	 /dLlsbIDxyy1GlnHwrKP+IL+cg+Ig5Sq44Ohv8ATp/pBOv/KG2oCwNl4dsoUx7m465
-	 fJhbvcYUJ4xEpY/xxNnvU7pYZz0uSHO3rntEVSNg=
-Date: Fri, 11 Dec 2026 10:27:53 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] mm: gup: handle fault retries in __mm_populate()
-Message-ID: <axvQKcJZOV6gW5CF@e129823.arm.com>
-References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
- <20261210-infinite_mm_populate-v2-1-e895230d07d5@arm.com>
- <a307c0bf-fb77-4fde-8c8c-c9ce88cd635a@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=T6Jlscq6
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7098eed34;
+	Fri, 11 Dec 2026 18:29:15 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: CL Wang <cl634@andestech.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-rtc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] rtc: atcrtc100: cancel the alarm work on teardown
+Date: Fri, 11 Dec 2026 18:29:08 +0800
+Message-ID: <20261211102909.714942-3-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
+References: <sashiko-outbox-262945@kernel.org>
+ <20261211102909.714942-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,76 +58,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a307c0bf-fb77-4fde-8c8c-c9ce88cd635a@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264a6643c03a1kunm6ca818cfd594d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxofVhkaTUxLTkMaGR8ZHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=T6Jlscq6cH/G1qOkxg5qy37olx5JGGlwFuwVqipUZq9BUwHUNAhNv87aOhFOJg6SLSSvgBl6XAkQvnuWt1lvXHHYkQ0QxAjwDyra+ZiWoGzVgcn6Ye1OY5RBV3yK6xxKopxXf4qHFil3+JmWUZ3wr8dpqwFZ3QHnKfAdIK0KIBs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VZYkc8czOoLxIzQo7zGPCNZX1zkyjxO8v9ROql4WuZk=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 11, 2026 at 10:45:57AM +0100, Jose A. Perez de Azpillaga wrote:
-> On 12/10/26 10:08 AM, Yeoreum Yun wrote:
-> > When populating a file mapping whose reads repeatedly fail,
-> > __mm_populate() can retry the same page indefinitely.
-> 
-> [snip]
-> 
-> >  		/*
-> > -		 * Now fault in a range of pages. populate_vma_page_range()
-> > +		 * Now fault in a range of pages. __populate_vma_page_range()
-> >  		 * double checks the vma flags, so that it won't mlock pages
-> >  		 * if the vma was already munlocked.
-> > +		 *
-> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-> > +		 * the faulting page with FOLL_TRIED, so the fault handler
-> > +		 * reports errors instead of making us retry forever.
-> > +		 *
-> > +		 * The VMA may have changed while mmap_lock was dropped.
-> > +		 * This is acceptable since this function looks it up again
-> > +		 * and populates the mappings currently covering the
-> > +		 * requested range, rather than preserving the original VMA.
-> 
-> these two paragraphs can be a lot shorter, something like:
-> 
-> 	* After VM_FAULT_RETRY, fault the page again with FOLL_TRIED
-> 	* so errors get reported. If the VMA changed meanwhile, we
-> 	* populate whatever maps the range now.
+atcrtc_probe() initializes rtc_work, but nothing cancels it: the driver
+has no remove callback, and probe failures after devm_request_irq() only
+free the IRQ.  An alarm interrupt that queues the work just before the
+device is torn down leaves it running after rtc_device_release() and
+devm_kfree() freed the objects it uses.
 
-Much simpler. Thanks.
-> 
-> >  		 */
-> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
-> > +		populate_end = (retry) ? nstart + PAGE_SIZE : nend;
-> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, retry);
-> > +		retry = !locked;
-> 
-> why not have __get_user_pages() drop FOLL_TRIED after the first page
-> only the first address fired the retry:
-> 
-> 	nr_pages -= page_increm;
-> 	gup_flags &= ~FOLL_TRIED;
-> 
-> and here:
-> 
-> 	ret = __populate_vma_page_range(vma, nstart, nend, &locked, retry);
+Register the work with devm_work_autocancel() so it is cancelled on
+teardown, before the RTC device and the driver data are freed.
 
-My preference was to keep retry handling in the caller, as
-__get_user_pages_locked() already does by retrying a single page
-with FOLL_TRIED.
+Fixes: 7adca706fe16 ("rtc: atcrtc100: Add ATCRTC100 RTC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/rtc/rtc-atcrtc100.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-For __mm_populate(), we also need to re-evaluate the VMA after dropping
-mmap_lock, including the populate-specific checks and the choice of
-FOLL_WRITE versus FOLL_FORCE. __get_user_pages_locked() looks up the VMA
-again, but retains the GUP flags supplied by its caller.
 
-I initially tried adding a corresponding locked populate helper [1], but
-handling VMA changes there made the implementation more complicated.
-Keeping this in the existing __mm_populate() loop seemed simpler.
+Tested on v7.3 (c03c1a14507d, KASAN + lockdep): the window trigger from
+1/2 produces no report with this version (1/1), and the build is
+warning-free with W=1 and default options; checkpatch --strict is
+clean.  The teardown race itself was not reproduced.
+Reproducer available on request.
 
-Therefore, I would prefer to keep this fix local to the populate path,
-without changing how __get_user_pages() handles caller-supplied flags.
-
-Link: [1] https://lore.kernel.org/all/axJ6F_epADx0JFqx@e129823.arm.com/
-
-Thanks.
-
+diff --git a/drivers/rtc/rtc-atcrtc100.c b/drivers/rtc/rtc-atcrtc100.c
+index a91a069c8bb8..5eed906ff15a 100644
+--- a/drivers/rtc/rtc-atcrtc100.c
++++ b/drivers/rtc/rtc-atcrtc100.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/interrupt.h>
+ #include <linux/math64.h>
+ #include <linux/module.h>
+@@ -308,7 +309,11 @@ static int atcrtc_probe(struct platform_device *pdev)
+ 
+ 	set_bit(RTC_FEATURE_ALARM, atcrtc_dev->rtc_dev->features);
+ 	atcrtc_dev->rtc_dev->ops = &rtc_ops;
+-	INIT_WORK(&atcrtc_dev->rtc_work, atcrtc_alarm_clear);
++	ret = devm_work_autocancel(&pdev->dev, &atcrtc_dev->rtc_work,
++				   atcrtc_alarm_clear);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret,
++				     "Failed to initialize alarm work\n");
+ 
+ 	ret = devm_request_irq(&pdev->dev,
+ 			       atcrtc_dev->alarm_irq,
 -- 
-Sincerely,
-Yeoreum Yun
+2.43.0
+
