@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999373;
-	b=Euj39YqFzwa9vVYlJYWHQtM2nTvBeivemyIsF4Nt8ai9wqy9t53MXasFAGxLbTSfME63
-	 Ukxg3WdSvzZ87TOKuy1gNLx/at16qOLLpEbhoekSQY8XO+zmpUMSJrc2Qvd6p+5N0eVnC
-	 464jpPjdFG02jymT9ogezgJSFzHAVYMZi8J5cOXgs/o2EeXCZ1bStpDx8UcYF59ViFU7o
-	 9TSPjOlAK0+YShwNFLjrfFw78jsWfZGnPlGPCOISjcopDDQbp4grKT9xQmggdU6B7NaiL
-	 z9awgn6d6m8LAXkhX3kSfLVhMAn+jaGHjv7qdJMbCF9hciojLwv8EBAb5v9/yqoDPPw==
+	t=1796999375;
+	b=EA8bLJohUUB6E26yVlDQratAQk5lh97SgzerUVZDeF0ELKQ1+nKMgspCUR5Az0tcSLNf
+	 bLH/t2FrBJJRucmgsRL3mbEEvqZjphtTrmMaZfP3+udkTl4RUebGI4PRvSo6eVs86wRG0
+	 P0ZKLpJ5rTGE7SqGHbTuOS/I+otppGe+YihZ4Qj3SaNP6iOIJE+/bhKHEQx2f7zdUljI+
+	 utR8ME7XBzrTETqQRXmIxJaqL1Q76+nJ8zKJ86EPaHXkJHVN+zsAym/ppb+pkwNYLOuRU
+	 HKXFSgVG+if3xDj/vdAVSAXmLw7jhy6nkukLELq9v6zDODbtQ/WWFnDF1Sz7pHVn4aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999375;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XEYrTi7q24NEhE+XHMYLzOwlaN7Wr+sD3sYexHjvpaI=;
-	b=KgwFQy0nmx5zsXMUZwkX7buW0WE8T2maZoqXcl5RxyymjKGjSb20qOa+KnMyEoXA784+
-	 JXQP4ialpbzlJcW5nwWXzChMpWzul33Xx/5/kMAagJnzgCN+KPHlM5jGEdgVVFj0DGaGq
-	 TJJmMOuYygs+RDHxokRc/6CJDjyLLolbrE2+gbNq4ouQkxVqU7+SjPPEE+YSNHW4diYNq
-	 M2sbDYzO965HDGe3hKk5zSEy/iLC/rcShv50XjfTEVX4FbSWFfNSDdp2ENpL3gvPxGfWa
-	 jjgW5NjVMABPFAs6bts8VaTH55dOkuYJMEwFsf73NDSQ4jNxjOqyNud+4BgNCE0/49w==
+	bh=M4XoNVImDacMK/7l+ox5nBjcG4VxAGvR70pa8htU1bs=;
+	b=0iIBC6HLMXnuxDMHmFGi0Lt0CaDLi0mZT1hL+Unw0TPAcvyb3P5dziexfvQvCyi+sqjf
+	 QjYKmQqV05ApXtqIlkshHwnMkCuUdqjx2a+uoKDWNXDFdRbtrjGm3hjVBeFmUyLmSh84k
+	 0TkooqfWmGyJl0iDuYqvK/DxO3aQNCh4pcQ7WOROxjMxWFpWahHj4tEhn76Dz9PzeP46A
+	 5A9S/5pNuoH1/pf+6A7ch9FvgRB+FugJo/nWLbx0slWTcZbDITa/D/ic/E0cTGtfoyadY
+	 VEC/ZETl1xEuTDp/wclq//dEgvMBFm9XW4K0zqB89nVWeAo8/k+KRnGV3TudaKJoAoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h3uI/+B9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpB3PAyj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B817A606A680;
-	Fri, 11 Dec 2026 14:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A67606A327;
+	Fri, 11 Dec 2026 14:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uI/+B9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D292A1F01563;
-	Fri, 11 Dec 2026 14:29:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpB3PAyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF791F01562;
+	Fri, 11 Dec 2026 14:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796999373;
-	bh=XEYrTi7q24NEhE+XHMYLzOwlaN7Wr+sD3sYexHjvpaI=;
+	s=k20260515; t=1796999374;
+	bh=M4XoNVImDacMK/7l+ox5nBjcG4VxAGvR70pa8htU1bs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h3uI/+B9PWzoeoY6OGN4NWF60v0loU9kjiOCuM5shkYf6QUxGaucYTQNf+S9tiWaT
-	 Wafa5SquslLcV0gWQBTnT1NfA7q15zQStq8HWVI224xJCbLjG6SUzAkFNy6HOXDKT5
-	 mEv3lZyNh6HviuLq9qoJInXzewIyitxxMhcBLiFzfiY9PsLfbHniqMSxG2YGfGIB/m
-	 HkjQWe94kKiMDYjPYRWRB1JMldcpP1Wg1BPN16v6zFbRzTyt6IrCQ/pjl3oCNn4mOk
-	 0EE4qXB9oVKJ018ordPh+PSpxKF9vbqMKMtr1GDcGosf5zRSVNM8qurfDn+zeBajFY
-	 SgGueLoZC797w==
-Subject: Re: [PATCH net 1/4] ovpn: drop TCP packets instead of deadlocking on
- nested socket locks
+	b=XpB3PAyjLW8T6Oi9G3yzsR8DCh9aMbAsh8u6FMH9azpYTPbCcFBJxOVSyNsIE6oWt
+	 3eYAfdtqMb3wh4839ygc3J1Y+1t+PYRPjGWGVbwvgaDhtivUQZ7TuHaJFjnvuRbm9p
+	 rNKiX2w1CCzSeADXRDxGGJTWnZ+mMGveDq4ka/kCxo/6oH+47ONU1NMDQrmRjKOJv/
+	 cW1egEgPBUSIFqH8RQBqItHAXWwg98H8aH0giaTcG5yhRMXE72XOLeEfLqchOahWXN
+	 cYEy+8uuxHdg3xoYgsUNGgMP4ysPP3G13PepuitrgYKihevrZkh3hsxzLrxCOda6XI
+	 61UpY7ObjfKWw==
+Subject: Re: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
 From: netdev-bot+sashiko@kernel.org
 To: antonio@mandelbit.com
 Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
  pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
  andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org,
  antonio@openvpn.net
-Date: Fri, 11 Dec 2026 14:29:32 +0000
-Message-ID: <179699937236.3148.4497164345661815183@kernel.org>
-In-Reply-To: <20261210141027.1691668-2-antonio@mandelbit.com>
-References: <20261210141027.1691668-2-antonio@mandelbit.com>
-X-sashiko-severity: High
+Date: Fri, 11 Dec 2026 14:29:33 +0000
+Message-ID: <179699937362.3148.8536187930212102650@kernel.org>
+In-Reply-To: <20261210141027.1691668-5-antonio@mandelbit.com>
+References: <20261210141027.1691668-5-antonio@mandelbit.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,10 +64,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,229 +75,152 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The deadlock this patch is meant to fix can still happen when a
-  qdisc is attached to the ovpn device.
-- [Medium] ovpn_tcp_send_skb() (drivers/net/ovpn/tcp.c:369-374) uses
-  spin_trylock() to avoid a lock-recursion/ordering problem and drops…
-- [Medium] ovpn: TLS ULP bypasses ovpn_tcp_skb_from_transport() and
-  deadlocks
-- [Low] ovpn_tcp_skb_from_transport() (drivers/net/ovpn/tcp.c:354) adds a
-  lockless reader, READ_ONCE(skb->sk->sk_prot), on the socket that sent…
+- [Medium] The commit message names the root cause itself: "ovpn looks up
+  the peer by its peer ID without checking that the packet was received…
+- [Low] The commit message presents the whole change as a fix for the
+  inet6_sk() NULL dereference, which is why it carries Fixes: and Cc:…
 
 --
 
-ovpn: drop TCP packets instead of deadlocking on nested socket locks
+ovpn: recheck UDP socket family before transmit
 
-When the skb was generated by an ovpn TCP transport socket, this patch
-makes ovpn_tcp_send_skb() use spin_trylock() on the target transport
-socket's slock and drop the packet if the lock is busy. All other packets
-still use spin_lock_nested(). The goal is to avoid self-deadlock or AB-BA
-deadlock when an outer transport packet is routed back into an ovpn
-interface.
+This commit makes ovpn_udp_output() recheck the UDP socket family before
+it picks the IPv4 or IPv6 transmit path. On a mismatch the packet is
+dropped with -EAFNOSUPPORT and the peer is deleted with TRANSPORT_ERROR.
+The deletion goes through a new common transport_error_work item, which
+also replaces the TCP-only defer_del_work.
 
-Closes: https://lore.kernel.org/openvpn-devel/auJj5Ld6uMjPb2eS@fliwatuet.svr02.mucip.net/
-
-> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-> index 8fe8a8e750a40..c2931e370486b 100644
-> --- a/drivers/net/ovpn/tcp.c
-> +++ b/drivers/net/ovpn/tcp.c
-> @@ -343,6 +343,18 @@ static void ovpn_tcp_send_sock_skb(struct ovpn_peer *peer, struct sock *sk,
->  	ovpn_tcp_send_sock(peer, sk);
->  }
->  
-> +/* true if skb was generated by an ovpn TCP transport socket */
-> +static bool ovpn_tcp_skb_from_transport(const struct sk_buff *skb)
-> +{
-> +	const struct proto *prot;
-> +
-> +	if (!skb->sk)
-> +		return false;
-> +
-> +	prot = READ_ONCE(skb->sk->sk_prot);
-
-[Severity: Low]
-This adds a lockless read of sk_prot on a socket the caller does not lock.
-In the nested case that is another peer's transport socket. The stores
-that swap sk_prot are still plain stores:
-
-drivers/net/ovpn/tcp.c:ovpn_tcp_socket_attach() {
-    ...
-		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
-    ...
-		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
-    ...
-}
-
-drivers/net/ovpn/tcp.c:ovpn_tcp_socket_detach() {
-    ...
-	sk->sk_prot = peer->tcp.sk_cb.prot;
-    ...
-}
-
-Suppose the inner peer is detached while its segments are still passing
-through ovpn_tcp_send_skb() of the outer device. That would be a data race
-between the marked read and the unmarked write.
-
-Should these stores use WRITE_ONCE() to pair with the new READ_ONCE()?
-Sockmap and ULPs use WRITE_ONCE() when they change sk_prot at runtime.
-
-> +	return prot == &ovpn_tcp_prot || prot == &ovpn_tcp6_prot;
-> +}
-> +
-
-[Severity: Medium]
-Does this still recognise the transport socket once a ULP has been
-attached to it?
-
-ovpn_tcp_build_protos() copies tcp_prot wholesale, so ovpn_tcp_prot
-keeps tcp_setsockopt(). Nothing rejects TCP_ULP on an attached
-transport socket. The process that passed the fd to OVPN_CMD_PEER_NEW
-still owns it and can call setsockopt(fd, SOL_TCP, TCP_ULP, "tls")
-afterwards. That needs no capability when tls is built in or already
-loaded.
-
-icsk_ulp_ops is NULL and the socket is established, so tls_init()
-succeeds. update_sk_prot() then overwrites sk->sk_prot with
-&tls_prots[ip_ver][TLS_BASE][TLS_BASE]. sendmsg_locked is left alone,
-so the ovpn transmit path keeps working.
-
->From that point on, an outer segment of this transport that is routed
-back into ovpn still carries skb->sk == sk. However, sk_prot is now
-neither &ovpn_tcp_prot nor &ovpn_tcp6_prot.
-ovpn_tcp_skb_from_transport() returns false, and ovpn_tcp_send_skb()
-takes the spin_lock_nested() branch on the slock this CPU already
-holds. That is the same self-deadlock this patch is meant to fix.
-
-Should ovpn refuse TCP_ULP, and other runtime sk_prot overrides, on
-attached transport sockets? Or should the transport be identified in a
-way that survives an sk_prot swap, for example through the ovpn_socket
-reachable from sk_user_data instead of the proto pointer?
+> diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
+> index 055cdb1bee13b..b61df89453913 100644
+> --- a/drivers/net/ovpn/udp.c
+> +++ b/drivers/net/ovpn/udp.c
 
 [ ... ]
 
-> @@ -350,7 +362,19 @@ void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct sock *sk,
+> @@ -431,18 +432,39 @@ static int ovpn_udp_output(struct ovpn_peer *peer, struct dst_cache *cache,
+>  		goto out;
+>  	}
 >  
->  	*(__be16 *)__skb_push(skb, sizeof(u16)) = htons(len);
->  
-> -	spin_lock_nested(&sk->sk_lock.slock, OVPN_TCP_DEPTH_NESTING);
-> +	/* the outer packet of a transport socket may be routed back into
-> +	 * ovpn while that socket's lock is held: never spin in this case,
-> +	 * as it may be this same lock or one in a lock cycle
-> +	 */
-> +	if (ovpn_tcp_skb_from_transport(skb)) {
-> +		if (!spin_trylock(&sk->sk_lock.slock)) {
-> +			ovpn_dev_dstats_tx_dropped(peer->ovpn->dev);
-> +			kfree_skb(skb);
-> +			return;
+> +	sock_family = READ_ONCE(sk->sk_family);
+> +	ret = -EAFNOSUPPORT;
+>  	switch (bind->remote.in4.sin_family) {
+>  	case AF_INET:
+> +		/* IPv4 remote on an IPv6-only socket: either IPV6_V6ONLY was
+> +		 * set after attach or the peer floated here via another socket
+> +		 */
+> +		if (unlikely(sock_family == AF_INET6 && ipv6_only_sock(sk))) {
+> +			net_warn_ratelimited("%s: peer %u: IPv4 remote, IPv6-only socket\n",
+> +					     netdev_name(peer->ovpn->dev),
+> +					     peer->id);
+> +			ovpn_peer_del_transport_error(peer);
+> +			break;
+> +		}
+
+[Severity: Low]
+
+The commit message says:
+
+  IPV6_V6ONLY can still be set after the socket was attached, as long as
+  it is not bound yet, which leaves a dual-stack AF_INET6 socket unable
+  to send to an IPv4 remote.
+
+Is that accurate for ovpn's own transmit path? ovpn_udp4_output() doesn't
+go through sendmsg. It does:
+
+ovpn_udp4_output()
+    ip_route_output_flow(sock_net(sk), &fl, sk)
+    udp_tunnel_xmit_skb(rt, sk, skb, ...)
+        iptunnel_xmit()
+
+None of these look at sk_family or ipv6_only_sock(). Before this patch, a
+peer on a V6ONLY AF_INET6 socket with an IPv4 remote kept transmitting
+without crashing.
+
+That makes this branch look like a policy check rather than part of the
+inet6_sk() NULL dereference fix. It matches what ovpn_nl_peer_modify()
+already rejects when the remote is configured:
+
+    (ss.ss_family == AF_INET &&
+     sock->sk->sk_family == AF_INET6 &&
+     ipv6_only_sock(sock->sk))
+
+Take an MP instance with separate AF_INET and V6ONLY AF_INET6 sockets. A
+peer on the V6ONLY socket that floats to IPv4 via the AF_INET socket used
+to keep working. With this patch it is deleted on its first TX.
+
+This is going to stable under the Fixes: tag. Could the commit message
+describe this branch as a behaviour change rather than a send failure?
+
+> +
+>  		ret = ovpn_udp4_output(peer, bind, cache, sk, skb, key);
+>  		break;
+>  #if IS_ENABLED(CONFIG_IPV6)
+>  	case AF_INET6:
+> +		/* IPv6 remote on an AF_INET socket: the peer floated here via
+> +		 * another socket
+> +		 */
+> +		if (unlikely(sock_family != AF_INET6)) {
+> +			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
+> +					     netdev_name(peer->ovpn->dev),
+> +					     peer->id);
+> +			ovpn_peer_del_transport_error(peer);
+> +			break;
 > +		}
 
 [Severity: Medium]
-Are packets also dropped here under ordinary lock contention?
 
-spin_trylock() fails when the current context already holds the lock. It
-also fails when another CPU holds it briefly for an unrelated reason. Some
-examples:
+The commit message names the root cause:
 
-  bh_lock_sock() in tcp_v4_rcv() for each incoming segment or ACK on the
-  outer socket
-  lock_sock()/release_sock() in ovpn_tcp_tx_work() and ovpn_tcp_sendmsg()
-  TCP timers
-  the TSQ tasklet
+  ovpn looks up the peer by its peer ID without checking that the packet
+  was received on the peer's own socket
 
-In a legitimate nested ovpn-over-ovpn TCP setup, any inner transport
-packet that arrives during one of these windows is dropped, even though
-spinning would have been safe. Before this patch, these packets went
-through spin_lock_nested() with OVPN_TCP_DEPTH_NESTING. On PREEMPT_RT the
-lock holder can be preempted, so the window gets longer.
+The patch leaves that lookup unchanged and only reacts later, on TX.
 
-The networking driver guidelines say that trylock with a fallback that
-skips the work entirely is almost always a sign of a locking design
-problem. The commit message also acknowledges the loss: "Legitimate nested
-TCP tunnels may lose packets, and throughput, when the outer socket lock
-is busy".
+In ovpn_udp_encap_recv() the receiving sk is never compared with
+peer->sock->sk:
 
-Could the skb be deferred instead of dropped? For example, it could go on
-a separately locked or lockless per-peer list that tcp_tx_work flushes.
-tcp_tx_work already runs under lock_sock():
+	if (peer_id == OVPN_PEER_ID_UNDEF)
+		peer = ovpn_peer_get_by_transp_addr(ovpn, skb);
+	else
+		peer = ovpn_peer_get_by_id(ovpn, peer_id);
 
-drivers/net/ovpn/tcp.c:ovpn_tcp_tx_work() {
-    ...
-	lock_sock(sock->sk);
-	if (sock->peer)
-		ovpn_tcp_send_sock(sock->peer, sock->sk);
-	release_sock(sock->sk);
-}
+ovpn_decrypt_post() then updates the endpoint based on the peer's own
+socket, not the one the packet arrived on:
 
-> +	} else {
-> +		spin_lock_nested(&sk->sk_lock.slock, OVPN_TCP_DEPTH_NESTING);
-> +	}
+	sock = rcu_dereference(peer->sock);
+	if (sock && sock->sk->sk_protocol == IPPROTO_UDP)
+		ovpn_peer_endpoints_update(peer, skb);
 
-[Severity: High]
-Can this still deadlock when a qdisc is attached to the ovpn device?
+ovpn_peer_endpoints_update() takes the new remote family from
+skb->protocol. ovpn_socket_new() only checks that the socket belongs to
+the same ovpn instance, so the packet can come from any UDP socket
+attached to it.
 
-ovpn_tcp_skb_from_transport() looks at the skb being sent. The real hazard
-is whether the current CPU already holds sk->sk_lock.slock. With a qdisc
-between the transport and ovpn, those two things can differ.
+Suppose an MP instance has UDP sockets of both families attached. Can a
+single authenticated, not-yet-seen DATA_V2 packet delivered on the other
+family's socket now permanently delete the peer here? Such a packet can
+come from a legitimately roaming client. It can also come from an on-path
+party that re-injects a captured packet before the original arrives.
 
-Suppose CPU B holds sk1->sk_lock.slock. It could have taken it in any of
-these ways:
+For peers on an AF_INET socket this replaces a crash. For peers on a
+V6ONLY socket the previous behaviour was a working redirect, so this is a
+new teardown path.
 
-  tcp_v4_rcv()->bh_lock_sock_nested() while sending an ACK
-  a TCP timer
-  release_sock()->ovpn_tcp_release()
-  ovpn_tcp_send_skb()->ovpn_tcp_send_sock_skb()->skb_send_sock_locked()
+Floats across sockets of the same family also go undetected. The remote
+and local address are learned from socket B, while TX keeps using socket
+A's port and binding.
 
-An outer segment of sk1 is routed into ovpn0, which is the loop the commit
-message describes. ovpn0 has a root qdisc such as fq_codel or cake. The
-IFF_NO_QUEUE flag set in ovpn_setup() only selects the default qdisc; it
-does not prevent attaching one.
+Would it help to drop packets in ovpn_udp_encap_recv() whose sk doesn't
+match peer->sock->sk, before ovpn_recv() and ovpn_peer_endpoints_update()
+run? That would remove the trigger for both families. The TX recheck
+would then only need to cover socket state that changes after attach.
 
-In __dev_xmit_skb(), the CPU that queued the first skb on q->defer_list
-processes the whole list:
+> +
+>  		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
+>  		break;
+>  #endif
 
-net/core/dev.c:__dev_xmit_skb() {
-    ...
-	/* If defer_list was not empty, we know the cpu which queued
-	 * the first skb will process the whole list for us.
-	 */
-	if (first_n)
-		return NET_XMIT_SUCCESS;
-    ...
-}
-
-So CPU B can end up transmitting an application packet P that another CPU
-submitted, where P->sk is an ordinary TCP or UDP socket:
-
-__dev_xmit_skb()
-  qdisc_run()
-    __qdisc_run()
-      sch_direct_xmit()
-        ovpn_net_xmit(P)
-          ovpn_send()
-            ovpn_encrypt_post()
-              ovpn_tcp_send_skb(peer, sk1, P)
-                spin_lock_nested(&sk1->sk_lock.slock, ...)
-
-In P2P mode the single peer's transport is sk1.
-ovpn_tcp_skb_from_transport(P) returns false, so this takes the else
-branch. Wouldn't CPU B then spin with BH disabled on a lock it already
-holds? Two transports routed through each other's qdisc'd ovpn devices
-would form the same AB-BA cycle.
-
-P never carried the transport socket. The caveat in the commit message
-about packets that "no longer carry the originating transport socket"
-does not seem to cover this case.
-
-Also, skb_share_check() in ovpn_net_xmit() clones a shared skb. The clone
-has sk == NULL, which hides the transport socket from this check as well.
-
-Would it be more robust to never spin on the transport slock from a nested
-transmit context? Two options would be to always defer to tcp_tx_work, or
-to detect re-entry from the calling context rather than from the packet.
-
->  	if (sock_owned_by_user(sk)) {
->  		if (skb_queue_len(&peer->tcp.out_queue) >=
->  		    READ_ONCE(net_hotdata.max_backlog)) {
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210141027.1691668-2-antonio%40mandelbit.com
