@@ -1,82 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998270;
-	b=GT2eLcFkGY5GbnZPcM4BJca82tl1K0tZvijzqSU3UXH27TkXWsT2uHpyd6ee0nUwE8x9
-	 31yFH5UmpgWhC5fe0NcLvr6ou1r5NxsGIz0eTYnEUjJDlUukeI78NXUWgt64hoogsqkZi
-	 1iG4xdqXkoUDXjPq9UyHbkmTQBMvjSMfvzn51sy7DqgDfDWOwutLwXFkRCey7KQyXBDmO
-	 c9xexS3zDrxAaxh2pEDBVjPiZlJWeXOrzLidBVaCxYCbrj40ABe2mJxmALZkp27gDVZBE
-	 P7eHz0I8rxSR+pZivZ7WI5iSe4uJDadxmEvNmWNjvAp7HP96N+STSIaLx3ixiC4Z9GQ==
+	t=1796998330;
+	b=MOi62ZvylAbDECj4PqyN4WZcdBvz9fnarKKF5tFshJt5ypdxT8q6eE02XDQNNM1lWipX
+	 Dg0w8ukHgF4IZzy3YkgLXh4QJGOJD11hdtQYppTAiqTlu1anzV1UYZ5jTFg+Jzu7gJdOJ
+	 XzMjlpR0+tw3AemfaL8b+j92gf8Mb8ZBNjMpRlmT+op22VtT///MLnrOtnF72n0YgH+cO
+	 OfxSaSByEPPZClb7U9kGr2LbQaE4xmPrje5gwuP7+QX/yoG6wENvJRs+/mAfRMP9KrNaW
+	 AUQPy57bRg+zEUNYgiiXhspte74R3ZEAvV8tVrJrvCmSn157sepWRcoDeC/stFuH9IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998270;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=;
-	b=R/VhcDa8y4+oQyAaM3iwQNkKYFyid/nTr8bTa/XiAYAnTIugHe+n2RWwPvP4+0UJB8RM
-	 aVhNU5ZElCyZAzHMGHSCSFcBK1l5oJYjVqnktfphY59cIBvRvZXEx79DLBiYYqGotu75G
-	 SesTlv0MGJ9iAHaLbwdeJ/cmElKR7XgUEFW1e+6Ara9h40g1ED1De+0PsTtKtuO7Rw/Fp
-	 wRm1TF8EPlcgpbo/kQm1Vj24KNXwEAWam8YyzCwB+XSL0mkkng0woBlUgHWOGTfob3ptm
-	 q+2/QSktNrIaOLbkBxmUmcqooOZ2Ej2wXQI38ak03zvtrzPJxINr+KLwl0pWtJihpKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998330;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
+	b=RlWwpkcZE/x576joRM9zVNGAsezGLvaZC9FFaN8e1cRj0YjjpDDyNkHO8D4jxbmP6t+Z
+	 wgLQY70kPN8L8a1OdCKFAP57YyzoS6uTjmIKwi/hAOTGgBZuaoFawJEFL4aoxsm37fIGy
+	 X2DCOFOshuIMCfuzm4yK7hg3QQYuO4k1qMwlJ22l5PA82F0cGHToMyrUo2IiLRkclWOxU
+	 mvKH/QHL7tnARTBkPYh1HQDjdJv/xDoTh2b4nw+jHEeQGKOu3NGYncw4Y72D3kt+9OT8R
+	 JFgEtLv4WQkIM9MFIdvF/pYHDLEB4Zg25GobrDq12nWJ+zIta1UwUV5IbomFWV75crA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RnnsyCv+;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC1C606A329
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC1C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8743B606A327
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8743B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RdtpLIzz
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id bjN3xwFfwOOJnc1L3xcY5W; Fri, 11 Dec 2026 14:11:09 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c1L1xEcghuGcDc1L1xFi0e; Fri, 11 Dec 2026 14:11:07 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b1c047d
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=0Y1Ws8CkgO-oB3N5obcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=nJPK/xyWi0eVb7xnvUKBcTX/KIyDGTrSlSCRzx5WHVs=; b=RdtpLIzzyAbqyULfxFoaiscHu8
-	IFE1fXpgeAsq+tjMSnyPlTr2CIB08ZKvLopEI36DsPyqrRvqGfmwAIku40uQ6vFdj1Pj7Sniy1/P0
-	vHc2IKs/5K2DZxBrqRC3+G9ApY1lvmXsEn+8SbDd75cc86yoxubsyCb8EmYC7pg3R2kF8Jmvd5lzB
-	52qVw+a6Sr3/j9pHgXULhAX1C3AL6wt4BKHOgLkVNkaGQsg/nj0TZGPStkoyACB3mzmokHHoxmOMw
-	6BZ3CyfXV0NkEsycFLGjH7OmXUXNxlcuti6ilbqdCTIuZiLPFyuQkLQKWTed0xybIx6NXTPMXl+W+
-	fMYp6HEA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42902 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc1L0-00000001LgO-3vLw;
-	Fri, 11 Dec 2026 19:41:07 +0530
-Date: Fri, 11 Dec 2026 06:11:06 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-watchdog@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RnnsyCv+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796998329;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=xAcElnnl1bgnk4bmS/WabBVHmfp2B5LmUXdxMESSK0M=;
+	b=RnnsyCv+mCMlxgcSdTp+27pCp8WQHBS/aQQvb35RaPKEMMTCHVAFUbHxDHqPwJJtpuDvhJ
+	0FmzODmLurs+Mv9IfU/6rcurMiuNUuBnaEAL47+igCJD7274XgsHLh/UYr0zoWUx/Va7A4
+	0Y/MKJmfM9FsQsNjdCpA7tocWn00kPc=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-292-b3ErIDx8MtuNqtnyV7TWcA-1; Fri,
+ 11 Dec 2026 14:12:04 +0000
+X-MC-Unique: b3ErIDx8MtuNqtnyV7TWcA-1
+X-Mimecast-MFC-AGG-ID: b3ErIDx8MtuNqtnyV7TWcA_1796998322
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C50BC1955F6E;
+	Fri, 11 Dec 2026 14:12:01 +0000 (UTC)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 06B1A1800352;
+	Fri, 11 Dec 2026 14:11:58 +0000 (UTC)
+From: Laurence Oberman <loberman@redhat.com>
+To: baolu.lu@linux.intel.com,
+	dwmw2@infradead.org,
+	joro@8bytes.org,
+	will@kernel.org
+Cc: robin.murphy@arm.com,
+	kevin.tian@intel.com,
+	nirmal.patel@linux.intel.com,
+	jonathan.derrick@linux.dev,
+	iommu@lists.linux.dev,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mlombard@redhat.com,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v2] watchdog: imx2_wdt: request the pretimeout IRQ with
- the clock enabled
-Message-ID: <e1841bfc-3dcb-4f9a-9194-8112334fe128@roeck-us.net>
-References: <sashiko-outbox-263037@kernel.org>
- <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA subdevices
+Date: Fri, 11 Dec 2026 09:11:32 -0500
+Message-ID: <20261211141132.635286-1-loberman@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,48 +84,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc1L0-00000001LgO-3vLw
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:42902
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 11
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDo2GVZ5Q8ah6iqLyDXGAcX6jl5MzsO7EZVN/gpYA8dtFsR4gFqzXuK14Z0p3m39TrNOdqKGd2dn75WgpVI9K+SDO8zi/aZRa8SNTsTypFEMddw+q1hF
- KergPTi8U3skZpv8fmbVIw8PGJZbwrXXgmNzcOjC2JFfAeCWI/S6iLHHlOLRyjoT0nQqGdJpLnMPqac33heACTGlzvz2M5WNY8wZf/rO6u7GXXzFtiZAfr+Q
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Fri, Dec 11, 2026 at 08:24:39PM +0800, Yuanfu Xie wrote:
-> imx2_wdt_probe() requests the pretimeout interrupt before
-> clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
-> interrupt left pending by the bootloader is delivered as soon as
-> devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
-> while the peripheral clock is still gated.  Registering the IRQ before
-> the devres clock action also makes teardown disable the clock before
-> freeing the IRQ on probe failure or unbind, leaving the handler able
-> to run with the clock off.
-> 
-> Move the IRQ request after clk_prepare_enable(), the devres clock
-> action and watchdog_set_drvdata().
-> 
-> Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Devices behind Intel VMD are real DMA subdevices: their DMA carries the
+requester ID of the VMD endpoint, so they share the VMD endpoint's
+context entry and domain ID. dmar_domain_attach_device() returns early
+for them, before context and PASID setup. Since commit 041be2717b19
+("iommu/vt-d: Fix missed device TLB cache tag") moved
+cache_tag_assign_domain() after ATS enabling, the assignment also sits
+after that early return, so a subdevice never holds a cache tag
+reference of its own.
 
-Applied.
+device_block_translation() however calls cache_tag_unassign_domain()
+for every device, subdevices included. IOTLB cache tags are matched on
+domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
+is detached, for example on hot-remove where the blocking release domain
+is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
+and drops its only reference. The tag is freed, and from then on
+cache_tag_flush_range() finds no tag for the domain: no IOTLB or
+paging-structure cache invalidation is issued for any unmap in the
+domain shared by every device behind the VMD. Re-adding the device does
+not restore the tag, since attach again returns before assigning one.
 
-Thanks,
-Guenter
+The devices behind the VMD then DMA through stale translations. Reads
+silently return wrong data, and DMA writes land in pages that have been
+unmapped and reused, corrupting host memory. When a stale
+paging-structure entry is hit instead, the result is a remapping fault
+and a failed controller probe:
+
+  DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
+  nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
+  nvme nvme1: Identify Controller failed (-4)
+
+iommu.strict=1 does not help, as there is no tag left to flush.
+iommu=pt avoids the problem.
+
+Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
+NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
+of one drive. After a single cycle, reads from all four drives returned
+wrong data, including the three that were never removed. With the
+intel_iommu tracepoints enabled, the remove shows:
+
+  cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
+
+with no cache_tag_assign at rescan, and cache_tag_flush_range events for
+did 2 drop from 20005 before the unassign to 0 after it.
+
+Skip the unassign for real DMA subdevices, mirroring the attach path.
+With this change the same test passes repeated remove/rescan cycles on
+all four drives, no cache_tag_unassign is traced, and flushes for the
+shared domain continue (44136 over three cycles).
+
+An LLM was used to assist with troubeshooting and patch validation.
+
+Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
+Cc: stable@vger.kernel.org # v6.10+
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
+---
+ drivers/iommu/intel/iommu.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 2e3b3ab216f8..7b6199cfff8b 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -2753,7 +2753,12 @@ void device_block_translation(struct device *dev)
+ 	if (!info->domain_attached)
+ 		return;
+ 
+-	if (info->domain)
++	/*
++	 * Real DMA subdevices take no cache tag of their own on attach (see
++	 * dmar_domain_attach_device()). Unassigning one here would drop the
++	 * real DMA device's IOTLB tag, which the subdevices share.
++	 */
++	if (info->domain && !dev_is_real_dma_subdevice(dev))
+ 		cache_tag_unassign_domain(info->domain, dev, IOMMU_NO_PASID);
+ 
+ 	if (!dev_is_real_dma_subdevice(dev)) {
+
+base-commit: 734bef548a96e8774d6eef5dfa2026c6edc4e80b
+-- 
+2.56.1
+
