@@ -1,75 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015653;
-	b=fFtncvWIaOJr9XMgkocllch2LVjFwbWc4GaKZSdIRstXXJFaAX7Z/QgGvurKIqxe8Awy
-	 OhYrxytKJtcuy86oySFesA61FPaoSdEAFZL/KUSQRBUUlDvH7ULuxDx0z7sWp1zktio0N
-	 mph8W3I1Mpxla3XWdj5Wnkir4iYP61DnUBbBXELn2+DFs9NTnA8/KL3iQH57QZSlC3iPh
-	 j/QWuvnRTZHlSpS0CDm0f/WwrgaS3BGb0O8TwUYyJ5xk11baCCvNVvi7bPXIL/5RmM9YS
-	 1K+4Rt1bP5xLHOaq8bluawqGc7i52iNhy3MynWkN3SKdMV20O9S/gCCxDUz/XT0JMsg==
+	t=1797015736;
+	b=YSnWZDLYojfNdPe87agY8Yxc5npuEuGg29jFiSGzUyXiUBGr+cjQCJHOPR4Bt3vU9R9i
+	 RHfXN7ZRb4in9EEhWHDfCzvrgdUqq7MGx8kx7LEUYe7yqJQDkDVTBsVyGYqH+APKtu9TE
+	 PPnn0OatmWmaoslQDw48D1GPf3o6/Hb7ENiY562DdpCf4QCkrbMZ7b6Zbt8hEtPyXRk15
+	 gjrvpm/jiER01Oey6DhcOnjzFYzeZ3lRTiC6k/85kQtX48dgwO9x3J3jx5RxOgPukNLym
+	 KJhPXbkNNTFbPrfoZ3fQ8rHVy7ZfHllCVfLwtyTNbMFS9ZMnqSHU9T9eepvyHx+g8RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=HFfDKWnuLWWPJHntu1/gRwhtrx23On2fZ8v+YzNg2yY=;
-	b=FIoraYJjt8SMk8xIDP2vRwic8L5RkNPQad4b3ifm3x8wkStuCtDIF0QOEgho5uX7FQkW
-	 tuf6J4TNNZrstRN6Wu0gmO+Pf4C8Hkjx9Hc3q5TfGxqLpEdFb+xXgVSQdfwSgk2YavVJz
-	 XJ74MJWxSvp7glUK9qsgnmJrNxCBEyZEk91v968LcRYh/XZ77UtzRyfk4ynPwQNQb68ri
-	 M5tLVgeAW2QtOy3ZyRgvdKDvaBiEZv+TLIrPBDgg2Fvl7Z2JtLdcd6Due0GL6PVRvSd/Y
-	 +CvY11H4toWsqT0J9Qhnkc2gppB9Mw9g1zTeJ1uAsI3eLec4RVAvk1B39wnA4AfFbRg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+	b=LCP35Nzati+2Gu0G+t2OpWU61h0flUgpuxAvc0o5TABXdOJN1MxiF58Rz8rdMKlyUi2k
+	 5I6roLNAMTvkNe8B0hsWlFksRYcxd5Z8BNtr/NbmcQQUox+xeNXZ9lceS9tdChI1QiF6K
+	 9Xu67QOGpM3shcRzvilCcIe59Z8aYhxL3SiIDMnhj0djpfV8Z+qO5kDxyrpwvgsDGz+FJ
+	 yZBG5BZsjIqz9SuZlpftAYdEKi/gPcxCCJYM3kYL5mbOYViLWqme/X3DPse9YU7PPY8N7
+	 WwOnYy6mwhcWHEFgWuFnxXmTPGrWVUpDbodx0hs2V4L3G20/VP/hAbEoQQgMFI40OFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aiXR3ANw;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VgtqJKN4;
+	arc=none smtp.remote-ip=209.85.218.71
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F979606A32F
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F979606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD63606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD63606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aiXR3ANw
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b56c696405so2603839c88.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:00:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VgtqJKN4
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5585d1fee1so86741666b.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797015651; x=1797620451; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HFfDKWnuLWWPJHntu1/gRwhtrx23On2fZ8v+YzNg2yY=;
-        b=aiXR3ANwW1Sd8g6wSn6Ota8+wxPyKFrKTJd9WONQhuHal6GEJdvX/JLmAnp/l6Krhj
-         LVacWIsKiK9P1ooEU0+XLDv5w1PSLDJ/xz+7JZf9OIRppHO18c1GP8P6+Ro6Mit9YAhc
-         TghpSRLFaVjuCDkTqR/lbC9ybdaiKgZQOpIHds4b3jf8NyG9VPFmj6C1gdLUW0q1ghNR
-         KzaqYc0ZHaLpl9DcQHFMMjpVEklVVjmD43Snej4wZMB/BJL8RZkuQbsYO083BOwo9UPy
-         4qn2G+StKAGHcDk5It/sedwJZbILosxQM+lXXC8ZTKrDQdsgO9Nimm7c6LIrspS+vUla
-         tihA==
+        d=google.com; s=20260707; t=1797015734; x=1797620534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+        b=VgtqJKN4bXj+kpISpK8kfE/YRRda/LaUxezp5kG0X4gMQpfYJEx1jwyA8vMRaHvt3g
+         avCf3iPJs3kUcPsNbGGQbgIed/Z13FP9eOiVknZ0LHyGGLVbwJRZ6DorE1TpVkE2Wa1f
+         YVjBXTBxMZjEivOUNxK06hkNNuOD/nAPW4JPCOhUrbfKT5B7o+WTPoL9S66mWMEQS4Wy
+         o/Kl6Xe4zAJLQv/7wThTppe4eKuu+b/lovnF429vF45IcO7eDA1NuQn93n0ZiTx4hjxf
+         V07F2WYAeeLxs8KNtkI0M0c1w0zRDMbghGGN7Hk4vjlrNdvl90Jx2++q7oJR++qeMxi9
+         ARcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015651; x=1797620451;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HFfDKWnuLWWPJHntu1/gRwhtrx23On2fZ8v+YzNg2yY=;
-        b=LoBEadBb9qmFru/1kglWD2GJaH11g39fyJ1tbFWPI+1VW4ddygXoUhIPYIXpnCgNbw
-         qNrQf7+e9s0uCBHr64usDg/uoHYCrqMGMVwcD2wx85fUbvdjIw+2LWSUltbWYRQSXfNd
-         OkJD9Eh1NcOda5L2cLR2jjxfWgtAhv63s2PJBjlgfSncNCn1bgu43exZbLspmEJTNVV8
-         olyIohxMuSJnN6dC1AGcVx0c5EQnTAqkIl2rEunY0d57Kul6Q1EC0mMtOOYTO310QBbe
-         NxJYsD5jtUL4oPbt1Z25R/TethlXkR/QVmcB85ui8CYlC2mO2GJKWDd7MIuDN4IrQil+
-         dhRg==
-X-Forwarded-Encrypted: i=1; AL+hErEaYeNA87sDKFhPcfJ0njXs2PUYqVVncA3M0RUDJ2F6AmvMrAON/gHj+ceJ/U8Q48zDukJ4Xrc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FZ/c9sSJRP0qENmDFRiLG9SrQYiAj36D2vYr2pJHPm41mudva
-	++LVK+b4Ru1mmVRPbHGV3I+j2aZt4yMMVFN01vbyKaIitnZadQtDMWunSfYcnPXrRBJAgdkeC4Y
-	DeNlDU7t1Fpns8tQrtUMeiNYAsw==
-X-Received: from dlgt4-n2.prod.google.com ([2002:a05:701a:cbc4:20b0:1b5:55a9:d18a])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:cc18:10b0:1b6:1a15:ad69 with SMTP id a92af1059eb24-1b61a15b253mr1387043c88.9.1797015651089;
- Fri, 11 Dec 2026 11:00:51 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:00:47 +0000
-In-Reply-To: <20261211190049.1029532-1-almasrymina@google.com>
+        d=1e100.net; s=20260707; t=1797015734; x=1797620534;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+        b=C9AAoivfcuBnwRDe61mjKTHTdqwxCJ9lJgFAqkV7LIP7Z+T8TJvSOEy3MV14gDkisb
+         PyCqT6yKqQZxHNHYxjHZlqcQry2H0cRwpQ67nZSQExvuJOjfmMrc8KdezrBXgOaiOJDv
+         ph4/NAZw2lYRhlVy9BqNTia1ZmzNcE/l/ofUePrF7lUwfwNTKLjVliOxqAJ2zAG/QJMt
+         SfZoPog3OGu3zPAr9QeHV7j9no8hoOh0UVaWSFPUEjugPMdC3LWpYKO+DgkIIp52YgcL
+         zr6mwUAPy4Twr3ptgZRGg36vp9OjjjGNJ2gcFA1KrvJgiRDDed4cp+s1xzZ9G4Ujc3/p
+         ltag==
+X-Forwarded-Encrypted: i=1; AL+hErFzu8EQnCeIlouhx+yTC/g0Jmi12fhcz5wlA1K4SVlXP5oxzsdYXIpRGVZM81TUAtY16jL4Ljk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUq+DYzSEfyLouzEgFPkUBXK1vlWJ8ArI0u2NkoBIZqk6Km39H
+	lKU0hpW6kVa67VAas9m9/uMnvayv494z2ram0y0zo5lnN2MnjPwv6DlBnzqZ6WcILOnJcO11FRa
+	3GQ==
+X-Received: from ejcdi10.prod.google.com ([2002:a17:906:730a:b0:c55:88b4:9956])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:3f28:b0:c51:8c15:7eba
+ with SMTP id a640c23a62f3a-c55d10f84cemr277241566b.16.1797015734088; Fri, 11
+ Dec 2026 11:02:14 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:01:41 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,101 +78,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211190049.1029532-1-almasrymina@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211190049.1029532-2-almasrymina@google.com>
-Subject: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
-From: Mina Almasry <almasrymina@google.com>
-To: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, David Matlack <dmatlack@google.com>, 
-	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Raghavendra Rao Ananta <rananta@google.com>, Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, 
-	Ankit Agrawal <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+X-B4-Tracking: v=1; b=H4sIAJVIHGsC/x2MQQqAMAzAviI9W9gKivgV8TC3qkWZsoEIY3+3e
+ AwhKZA5CWcYmwKJH8lyRQXbNuB3FzdGCcpAhnpLZsDDZRdxlRefxO48L482LOwNUTC2Aw3vxOr /6TTX+gEYwXHvZAAAAA==
+X-Change-Id: 20261208-kasan-fix-vrealloc-1dbec022d015
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-kasan-fix-vrealloc-v1-0-609635090743@google.com>
+Subject: [PATCH 0/2] kasan: hw_tags: fix shrunk vrealloc() poisoning
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Uladzislau Rezki <urezki@gmail.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
-vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
-passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+(Based on mm-unstable @ commit 6e0881316159)
 
-On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
-this bug because vma->vm_page_prot already has _PAGE_RW set. However,
-when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
-with write=false install a read-only huge entry without calling
-pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
-write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
-vma->vm_ops->huge_fault() to upgrade the entry in place. Because
-vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
-insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
-VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
-and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+This series is a minimal 2-patch refactor + fix for a bug in KASAN_HW_TAGS
+which fails to poison the shrunk part of vmalloc() during vrealloc();
+see the fix for more details.
 
-In practice, this livelock is triggered with userspace soft-dirty
-tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
-pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
-an unprivileged process holding a VFIO device fd writes "4"
-(CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
-VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
-vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
-subsequent huge faults. On architectures with software dirty tracking
-such as arm64 without hardware DBM, passing write=true also avoids an
-extra minor fault on initial write insertion (since pmd_mkdirty() clears
-PTE_RDONLY immediately rather than waiting for a second fault through
-huge_pmd_set_accessed()).
+The issue can be reproduced with existing KUnit tests on an MTE-capable
+platform, with an IS_ENABLED(CONFIG_KASAN_HW_TAGS) kernel booted with
 
-This bug was found by code inspection while auditing huge_fault handlers
-and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
-1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
+    kasan.mode=3Dsync
+    kasan.vmalloc=3Don
+    kunit.filter_glob=3Dkasan.vmalloc_oob
 
-Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
-vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
-dirty and writable.
+Before this series:
 
-Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-Cc: stable@vger.kernel.org
-Cc: Ankit Agrawal <ankita@nvidia.com>
-Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: David Matlack <dmatlack@google.com>
-Reviewed-by: James Houghton <jthoughton@google.com>
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
-v3 -> v4:
-- Rebased onto vfio/next (no code changes).
-- Clarified commit message impact for arm64 without hardware DBM (avoids
-  an extra minor fault rather than livelocking).
-- Collected Reviewed-by from James Houghton.
+  # vmalloc_oob: EXPECTATION FAILED at mm/kasan/kasan_test_c.c:2029
+  not ok 1 vmalloc_oob
+
+After this series:
+
+  ok 1 vmalloc_oob
 
 ---
- drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Pierre-Cl=C3=A9ment Tosi (2):
+      kasan: pass struct vm_struct to kasan_vrealloc()
+      kasan: hw_tags: fix shrunk vrealloc() poisoning
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 511dcb49d2f6..98b9d1f84536 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
- 				   unsigned long pfn,
- 				   unsigned int order)
- {
-+	bool write = vmf->flags & FAULT_FLAG_WRITE;
-+
- 	lockdep_assert_held_read(&vdev->memory_lock);
- 
- 	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
-@@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
- 		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
- 
- 	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
--		return vmf_insert_pfn_pmd(vmf, pfn, false);
-+		return vmf_insert_pfn_pmd(vmf, pfn, write);
- 
- 	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
--		return vmf_insert_pfn_pud(vmf, pfn, false);
-+		return vmf_insert_pfn_pud(vmf, pfn, write);
- 
- 	return VM_FAULT_FALLBACK;
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+ include/linux/kasan.h | 16 ++++++++--------
+ mm/kasan/common.c     | 26 ++++++++++++++++++++++++--
+ mm/vmalloc.c          |  4 ++--
+ 3 files changed, 34 insertions(+), 12 deletions(-)
+---
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+change-id: 20261208-kasan-fix-vrealloc-1dbec022d015
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
