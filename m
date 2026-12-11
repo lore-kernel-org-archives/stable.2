@@ -1,103 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985202;
-	b=pblPQofnb5mbocuQRKRpvUg+DtCfAZK3kG6HgxphxVrkX/SO6WFbFryAtIwb8YY8YRtO
-	 pElxybbZhYznck+yJU4DAyRUyxj7EgSESeQzqZMkVYt+tX8cKw4X91VnVyrgu/rYEz7ln
-	 Hazfxc4LpsrDOIkBDidIGwubO45jIBqQo/WLQE3Z2V28ncbSOwCpUZPoiDmwKNTJE/UZt
-	 edN+z2XBhkftdiObru/h+VrKy7OgEp+n+GQsZrlgyABK1jlG8rOCVUypzXhChmxM90RI0
-	 ovqP84B9kruq87CvSbWsDhRGK4GpwHAp9/vRGS6crSfmZ+OBiHSJsUfPKIzbwVUT9xg==
+	t=1796985286;
+	b=oaBYHq/uaTdK0DnmS4gIudPKBS0njuXy+nehr+5hqsu6fdGczmNmbxa+PhDzb44h86AQ
+	 2XzkrRP3xHsiL6SHsIztrl+DgTFZVwn0IhLuSEKfyQYo3UZgVx/1uZmo+DmAQ8ZNfNj1Q
+	 /7xeksfFQfEPu+MslcV60PDULBHyH8iY4oNlo2X+O9L9uQ8bgyZknxTxDLqyhqZF/ygZl
+	 sCBtpwMNGf4/3YMrQtBO0x7ivxk9MDQbKoiE+cyFosi9EA5NBHSDslTP2+I2fttF9ymv3
+	 KjqwnqGp4z/B7H9HuuhLVuN7nHlGKWoghTkdVEhdzATLSLf1quvkkoMFqGdnx++4SDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NTxc4vcwEzxxZ2Zlm4Bu+kZTVczzA8ibe5BM343/6Fc=;
-	b=njnQuip12L4wFPTzHjkMWbgZJ1SgI1RCY2F7hWI1wKb0f6k5U/mW4DZH98jQRelFpWk5
-	 jSlZiE4a0idcHDm1nI65bOWLY76D/4aZUSDtWCh1W/y7NyOLld93mWlbJVGs25IpN+dFa
-	 ahnGw5w9ax8bRiImV4ifvfsqUOB33aaPCUoyPUE9JL3vqQHOX/9N4uEXp0jDHUmUv55OS
-	 qgcyoodPuAWATMGyfu7KWj6+R18aB4oYGSqkh8mdTp4FX9t7+GX/KtV0S5mmIA+b58s7Z
-	 Cfb9s7AAkdyxBWjDw3NIQKYZxQ5LgTKdBiPTtSvGqf2CKlj/SBMbXXU8yG0OfTMxQLg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=KVmo47HjXYDjV45rIsqIiIagTibvkcg6uIgJElay4ew=;
+	b=pgPX7uZ2Y1R1FJoDOy7sB6zXo8v18WNeZs8hNfMc3ImTyBQhb56Is1iTHllDcy47JZkj
+	 6RQcCqIR6uCdxPFLLFCfcUBUrU2pIP0ODjqYeRfONyAgp6D2RxMCvmlhLPp8my+MzlxNQ
+	 P7iHpO1FAWybFy3aDZgQL390yHJ86psiLbwara4op62j1wNbPDS3YGkonlS3y0Arol5QK
+	 ziANhODaaj452fK+AyeI3VWsgHg7KTi8/ARZBhrqSr3nNAt4GZDNXIq5jijGyXQrTtZXL
+	 MioMBrIpVPMJg6CsiPINOt+43N4PskJ4YMnNdQTELd2ZiOH2l+VXYIiGuBeGKg5FxSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUfxFBRm;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BoD/WvCW";
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3875C606A325
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3875C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DEC606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DEC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUfxFBRm
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so342543e87.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:33:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BoD/WvCW
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso542323e87.2
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:34:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796985200; x=1797590000; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NTxc4vcwEzxxZ2Zlm4Bu+kZTVczzA8ibe5BM343/6Fc=;
-        b=FUfxFBRmIZDNi7w0yO6BHk3yEKN3/7bVGP8cBoIOSFGEklY+3Yx2sAwMzzCjS3+j7U
-         P56KV8LHVMX51POckKZT3Pglyd3dsul6MUXUUPSwxPbisEWU2+9pZ/QY7+6mqf+7moIC
-         RwkPYx2DHahIPbHLcY0VX+aaNgje5HdNwkLi4u3TZ3j2foaEwBQ2+LdLSkKjo4u6tfGy
-         9ZLGGfbGy0angYmAJtrYoThqPECbxYp1HXW0Rk09PaTywxA/CSozJW77O0Lqpu6WKngi
-         tyoAJ2C6VjcWRyk4oHli/gMPutWvQRnNVecdXWoizC7fA/xHjYaYgTKFKDlp9ovDhW8j
-         GL3Q==
+        d=gmail.com; s=20260707; t=1796985284; x=1797590084; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KVmo47HjXYDjV45rIsqIiIagTibvkcg6uIgJElay4ew=;
+        b=BoD/WvCWTTDYR0Fc9RTjSa5yPo454JQZSJ2w84yGAljjkYkwLwauW5my+4TTBKMC79
+         C2TRRXbm1WbPauEJEW213QYhXxjWL7ICiWMuJxLw9tpUiM1cQRKUY+ctEff7JAPPZvKK
+         4yfKShcK2SMfgs1mZE9MCgEdbFCPvTUjfg76Dwk6Iv2tWcsaah9kKtrCyqJwJEEJEIz1
+         EMJDTFmk0aZYPIOsyD2ne4hLe2GWmtscDgHkKrzRn7ddhxzk0UmoL5lP5sP7tqQ91kP2
+         V/R0FfqFG78hVE1Y9m0UsHnhabXN+sYneKbxxDqAj+sSf65Esmtzwh50jLRBx+IFRfIK
+         xY/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985200; x=1797590000;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NTxc4vcwEzxxZ2Zlm4Bu+kZTVczzA8ibe5BM343/6Fc=;
-        b=yvJSkEJfUjtnpAlvUMOYnrDQXGnIPmSMNJr5ypujcju9WG8a87NHdr/RPmcFOE/ARO
-         HR3fuzsDDTeHF84lokUjVCCL7iP1GcFRTtMuq54IqK5E9IZffop+iXlVgO1enG/iC164
-         KFRpTY6d6nQJeupOXvQzOaZoe1jJcklGrrPXlhFaRnSwMoPFVoyQe0s2p4NLJhBJheOf
-         UGQ9ZFs+Bxm4UD3S+bDbSvMzhSwObeBi2sa182opuZhEoDL/D/J451TwuO5cVwG7cPB2
-         sTKexRvL6lkem2h3/0Q++AV6ctUrsG2SpQwYLia9GiAtzebrLTtYrQZLZn697yRTesXD
-         vAkg==
-X-Forwarded-Encrypted: i=1; AL+hErFXvj7VkIqXqKLwAheCjWfEnGhFjbAzAVBkKzFuEzYdBX2pZFxUU1MdoaK4ohOtTpE+x40O3pk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE9TYkCUxiH54Qfcc2FOvU8qwuZHoRy1jTXinIdWl/1zOMGWV3
-	CrUUXjaCFepLJQ64QyLl8RtLWQPQTsaTLlAQvsY9qEMjBiBEFLf1jkWv
-X-Gm-Gg: AZFdTZe0vr/nDrwJJj77kQWBCiRf/dEquCXJu6KHSN7RtF+Azm072/hmDgZUc8XMayR
-	zUQ6YlrBNgr1ifZPu1A9XJ2FVcFO30CkZEvnyPE0VOthM4jiOlBAVKjet6/+VTyKZxWaxAxHHOf
-	57KLnXTLSqLHdDrbnQX7ldHeCKWA+p/gXF5hL5y2Ws2Vtx5x9wVNQ68IxRJ+vSxGrTV81Li3N2a
-	wdJRgG5OC8KnsuuCDCFUNCFP8O7ScEo0/QEVmv72Z7XH2tuPDzgQVHA3qzA7D0H7P2Bo69lTpPE
-	dq/ZJa4AW7xGa4jPi56TXMIsczuDdSMSnZTzSSnDtHxEu5Usfa5McIWhn5dtjaSsOO2SpJqBqDF
-	vaiULm2nTz7MJQyvDzHtGPuRKL7SY84s+wmhVyS/Xl++7f7XsJ045QNiDyEjPKEIjDKk+r4Gti/
-	uxix4hn22AB/z/EbFKDbGDNr9C+iXywpA9nZJdYMuX2By/bYHrwg4vK8kZLOPN1y5ujgo+euFKY
-	l6ZIi1bjfy4P6/Y9leIOquEnFoAcfBM0o0ukDXTHlIWQW1HxOxckNpr/G1xuEDTWvEzyiszgbTT
-	PuNenMW4YabrvV2Ts+P98bZT2vE=
-X-Received: by 2002:ac2:5685:0:b0:5c3:9bc4:366f with SMTP id 2adb3069b0e04-5c5055c7393mr579540e87.57.1796985200297;
-        Fri, 11 Dec 2026 02:33:20 -0800 (PST)
-Received: from fedora ([31.41.93.217])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504754b3csm465566e87.10.2026.12.11.02.33.18
+        d=1e100.net; s=20260707; t=1796985284; x=1797590084;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=KVmo47HjXYDjV45rIsqIiIagTibvkcg6uIgJElay4ew=;
+        b=sU3+p3M40vjPQA4DD3jKWK4uYasPvvgvedxxCU+665ipEc7DlTN6yvpknBakWwGN8p
+         Lc3NATT33/SA/VSuiAoY1qL+bzfwbudxMQPN7tsHht0ubf4cTGNwSKpSogGTYXKMgYC6
+         NVHW2nJxnEW2oosickoxhnirpxKARDKiL9+COfrlcS10puloi1MrKDonSlFYonnSp+25
+         wvkx8WFlViqOntLE4dND81yz3X7Z31hSObsV8eRyCJf8GrS+WGB4+/iUM4i7TmmTbrnE
+         /0G/w1u5yNfz29TzUh2ZjVc/2EzTKdlzbdshtWNyRvhyIyWmykSadUH1s9PwiYC/Mwan
+         w7Dw==
+X-Forwarded-Encrypted: i=1; AL+hErE7E+hTbWwdBOxDBG0JPGmbv1MoPmQbkbj9Ew0yCA/u/41NaDi/t4DvZtPA5Tjl/zCVrtYDwag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBuMMb4HGkXzj8Jop77Z4QtTL9iwWTZieNO8xfImLi+tF6KRAq
+	xkQEeygbGa9OusYV5o/gndbINClL9TAA643MXZLxcz5EjtHl5iE6zOZcpXdBQ+h5
+X-Gm-Gg: AZFdTZd4XENTyjNYEOjeGBE80MZb1uenbt6jad7mtd0PfJ8dz/bcWxkLGFyP5xUvPOI
+	/8ku9VlZTev0hxz3nmo8saIE1IAVEZGZW8+SQvA3Tka062amsgZR+xm9oNhxTVKMkS17D4o4W4f
+	ssK6HYk140nFAYmX3kMKQfnn02Bsei/EbxMGhV+v9SIWWh3RDJaO2b/if5CyYBgC27HFZeaGPkr
+	P2O/ybiXqXUXEY36KCQ/jaMbmk+QRqj3hOcqkEd5S3smn/M0yTapcJNP+QEUA+i9kZJf7oy/LWJ
+	WPX49tvSAE2s6BURFPfOqaKoBY1I9CqcQyCU+dsb2pzW8c6sdlknUxjk4WoPqUwJs/wsHNodd+T
+	y5KAyTxSp1dZYtZFHK6HoIaIUkD6LieCwbiMIQC9PaaYhwyBoj+8tl1kEbKhSnB3vURHsIEZC6w
+	l6vjCcfdt110rBiYHXTrWtJA5F0twBV72l8w6h/4dIZN07zZhGP9TS0Hp9/mMCCVOqeMq/rKaE+
+	oRY/a+CAJpfZVY14DuprZ9e9ai2VS8CFzcpSqlPK94lQPvV5Vy8ExwadB5uYhhmE8JTXt/xtWen
+	U3gL+gqKjQrLrSLN4hOGECJG5bAk2av0GMCSzIgE3A==
+X-Received: by 2002:a05:6512:b8b:b0:5c1:a828:499d with SMTP id 2adb3069b0e04-5c50555ce77mr512817e87.45.1796985283394;
+        Fri, 11 Dec 2026 02:34:43 -0800 (PST)
+Received: from [192.168.110.140] ([31.41.93.217])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a66fdesm430056e87.80.2026.12.11.02.34.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:33:19 -0800 (PST)
+        Fri, 11 Dec 2026 02:34:42 -0800 (PST)
 From: Artem Martus <artemmartus2012@gmail.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Adrian Hunter <adrian.hunter@intel.com>,
-	Kamal Dasu <kamal.dasu@broadcom.com>,
-	Al Cooper <alcooperx@gmail.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mmc: sdhci-brcmstb: wait for forced card detect before power-on on BCM2712
-Date: Fri, 11 Dec 2026 12:33:16 +0200
-Message-ID: <20261211103317.215117-1-artemmartus2012@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <b3c587c9-49d0-4974-a75a-e6216326e719@gmx.net>
-References: <b3c587c9-49d0-4974-a75a-e6216326e719@gmx.net>
+Date: Fri, 11 Dec 2026 12:34:39 +0200
+Subject: [PATCH v2] mmc: sdhci-brcmstb: wait for forced card detect before
+ power-on on BCM2712
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,67 +92,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-bcm2712-emmc-cd-power-v2-1-d0dd19cb157b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOQQ6DIBBFr2JYd1qhKtpV79G4gHFUkgIGjLUx3
+ r3oBZpZveS//2djkYKhyB7ZxgItJhrvEohLxnBUbiAwXWImclFxkdeg0QrJBZC1CNjB5D8U4C5
+ rrSUWumk6ltwpUG/Ws/fVJtYqEuigHI5HW3Jvjtb5iI4mzj58zw8Wfgj/xhYO6Uosq76nimTxH
+ Kwy7yt6y9p933/hH+J01QAAAA==
+X-Change-ID: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, 
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Artem Martus <artemmartus2012@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796985281; l=5193;
+ i=artemmartus2012@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=n76Y9Q75/MuhhWcOW6xets7WhEvuT7hVAnDry9YCv+4=;
+ b=Jz18NcU74V0LN7a4MFQt5ZM39FPCxiI7CGyV7xnrYy6vpK4rrV5Muv8AXANuDhZ8kfJ6pvNty
+ tWbYKBfgFhXBbm1nqZVgl+NNQpFIebIVd6iejSnCCT1kPdgka7m2nAa
+X-Developer-Key: i=artemmartus2012@gmail.com; a=ed25519;
+ pk=/sSmEB5RJcv57mQk2ahLm6x/m5+7VFZOSR4MaZTa06M=
 
-Hi Stefan,
+For non-removable and polled slots, sdhci_brcmstb_cfginit_2712() forces
+card presence through the SDCD test override. If the bootloader left
+the override disabled, as U-Boot releases before v2026.07 do for the
+Compute Module 5 eMMC, card detect still has to debounce after cfginit
+enables it. If SD Bus Power is switched on before card detect reports
+the card, the controller clears the power bit again, and
+sdhci_set_power_noreg(), which caches host->pwr, does not write it a
+second time. Every command then times out until the core power-cycles
+the card, which delays eMMC detection by more than two minutes.
 
-thanks for the review.
+Before powering up a slot whose card presence is forced, wait for
+PRESENT_STATE to report the card present and stable, similar to
+SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE in sdhci-of-arasan. Check the
+override in SDIO_CFG_CTRL rather than the host caps: the core adds
+MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO without an
+interrupt, as on the Raspberry Pi 5 SD slot, where card presence is not
+forced.
 
-On 08.12.26 20:02, Stefan Wahren wrote:
-> Try to make it easier to read for reviewers by dropping unnecessary
-> informations (e.g. timings, magic hex values, downstream stuff, AI note).
+The problem was diagnosed and this patch drafted with the help of an AI
+coding assistant (Claude).
 
-Will do in v2: the commit message keeps only the mechanism and the fix,
-and the test results move below the --- line. I'd like to keep one
-sentence about the AI assistance, though, because
-Documentation/process/generated-content.rst asks for a tool that helped
-find the problem to be noted in the changelog. If Ulf prefers it below
-the --- line, I'll move it.
+Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
+---
+Tested on a Compute Module 5 whose U-Boot leaves the override disabled,
+with the same check and wait on the Raspberry Pi rpi-6.18.y kernel:
+100 of 100 warm reboots found the eMMC in under a second, with no
+request timeouts and no warning from the wait; without the change, 10
+of 10 found it only after 134 s. The tested build differs from this
+patch only in the helper's name and in using dev_warn() rather than
+dev_warn_once(). Mainline has no CM5 device tree yet, so on mainline
+this is build-tested only (arm64 defconfig, W=1).
 
->> +		dev_warn(mmc_dev(host->mmc),
-> Is this safe against a possible log flood?
+Raspberry Pi kernel pull request: https://github.com/raspberrypi/linux/pull/7836
+---
+Changes in v2:
+- Wait only while SDIO_CFG_CTRL shows card presence forced (TEST_EN set,
+  TEST_LEV clear) instead of on every NONREMOVABLE or NEEDS_POLL slot:
+  the core adds MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO
+  without an interrupt (Sashiko AI review).
+- Warn at most once (Stefan Wahren).
+- Shorter commit message, test results moved below the --- line
+  (Stefan Wahren).
+- Link to v1: https://lore.kernel.org/r/20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com
+---
+ drivers/mmc/host/sdhci-brcmstb.c | 42 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 41 insertions(+), 1 deletion(-)
 
-No. It needs card detect to stay unsettled for 50 ms although presence
-is forced, which never happened in 100 test boots, but on a polled slot
-the core retries the power-up on every poll, so it could repeat. v2
-uses dev_warn_once().
+diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
+index 7c17a3cd6a6c..e4171cf8a7ad 100644
+--- a/drivers/mmc/host/sdhci-brcmstb.c
++++ b/drivers/mmc/host/sdhci-brcmstb.c
+@@ -293,6 +293,46 @@ static void sdhci_brcmstb_cfginit_2712(struct sdhci_host *host)
+ 	}
+ }
+ 
++/*
++ * cfginit_2712 forces card presence through the SDCD test override, and card
++ * detect then takes a millisecond or two to report the card. If SD Bus Power
++ * is switched on before that, the controller clears the bit again, and
++ * sdhci_set_power_noreg(), which caches host->pwr, never writes it a second
++ * time: every command then times out until the core power-cycles the card.
++ */
++static void sdhci_brcmstb_wait_cd_2712(struct sdhci_host *host)
++{
++	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
++	struct sdhci_brcmstb_priv *priv = sdhci_pltfm_priv(pltfm_host);
++	u32 forced = SDIO_CFG_CTRL_SDCD_N_TEST_EN | SDIO_CFG_CTRL_SDCD_N_TEST_LEV;
++	u32 want = SDHCI_CARD_PRESENT | SDHCI_CD_STABLE;
++	u32 present;
++
++	/*
++	 * Check the override itself rather than the caps: the core sets
++	 * MMC_CAP_NEEDS_POLL after probe when a card-detect GPIO has no
++	 * interrupt, as on the Raspberry Pi 5 SD slot, which is not forced.
++	 */
++	if ((readl(priv->cfg_regs + SDIO_CFG_CTRL) & forced) !=
++	    SDIO_CFG_CTRL_SDCD_N_TEST_EN)
++		return;
++
++	if (read_poll_timeout(sdhci_readl, present, (present & want) == want,
++			      100, 50000, false, host, SDHCI_PRESENT_STATE))
++		dev_warn_once(mmc_dev(host->mmc),
++			      "forced card detect not settled before power-on (present %08x)\n",
++			      present);
++}
++
++static void sdhci_brcmstb_set_power_2712(struct sdhci_host *host,
++					 unsigned char mode, unsigned short vdd)
++{
++	if (mode != MMC_POWER_OFF && !host->pwr)
++		sdhci_brcmstb_wait_cd_2712(host);
++
++	sdhci_set_power_and_bus_voltage(host, mode, vdd);
++}
++
+ static void sdhci_brcmstb_set_72116_uhs_signaling(struct sdhci_host *host, unsigned int timing)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -342,7 +382,7 @@ static struct sdhci_ops sdhci_brcmstb_ops = {
+ 
+ static struct sdhci_ops sdhci_brcmstb_ops_2712 = {
+ 	.set_clock = sdhci_set_clock,
+-	.set_power = sdhci_set_power_and_bus_voltage,
++	.set_power = sdhci_brcmstb_set_power_2712,
+ 	.set_bus_width = sdhci_set_bus_width,
+ 	.reset = sdhci_reset,
+ 	.set_uhs_signaling = sdhci_set_uhs_signaling,
 
-> This approach looks similar to SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE.
-> Should we move the SDIO_CFG_CTRL_SDCD_N_TEST_LEV handling into a reset
-> callback like sdhci_arasan_reset() ?
-
-The wait is the same idea as that quirk; v2 mentions it in the commit
-message.
-
-For the override itself, I don't think moving it would fix this bug. On
-Arasan the CDTEST bits are in the standard SDHCI_HOST_CONTROL register,
-and sdhci_arasan_reset() sets them again after every reset. On BCM2712
-the override is in the SDIO_CFG block, and a reset-all leaves it alone:
-on the CM5, SDIO_CFG_CTRL reads the same value before and after both
-reset-alls during probe. Card detect starts debouncing when cfginit
-first enables the override, and the first power-on follows within a
-millisecond or two, so the wait would still be needed if the override
-were written from .reset. Because the wait sits in .set_power, it also
-covers a reset that restarts debouncing, as the Arasan commit describes
-for its controller.
-
-Where a .reset hook would help is resume. On 2712, mainline's
-sdhci_brcmstb_resume() neither runs cfginit again nor restores the
-SDIO_CFG registers, so if they lose their state in suspend, the
-override is gone; the Raspberry Pi kernel calls cfginit again on
-resume. I'd rather handle that in a separate patch, with a .reset hook
-or by calling cfginit from resume. Would that work for you?
-
-I tried resume on the CM5 with the Raspberry Pi kernel. It offers no
-sleep states unless the bootloader advertises suspend-to-RAM, which the
-bootloader on my CM5 doesn't, so I removed that check locally. In ten
-pm_test=devices cycles each with and without this patch, card detect
-was already stable when the eMMC was powered up again, and with the
-patch the wait returned at once. pm_test does not power the SoC down,
-though, so this doesn't show whether SDIO_CFG keeps its state over a
-real suspend, and without a mainline device tree for the CM5 I can't
-test mainline.
+---
+base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+change-id: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
 
 Best regards,
-Artem
+-- 
+Artem Martus <artemmartus2012@gmail.com>
+
