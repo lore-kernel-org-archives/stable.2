@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013172;
-	b=HAVuQxF5Is9WKn+KJOCxqhVhExOuVXW2UH+kjyPpF6UQUEzR6V8OxoU1EhOVpQVuMDom
-	 ZeTZw0WL7wveIZeTKtDVmTDryzK81RZGxHGG/V0KwQLsHdl1G9ngrVRnjmVaYsHmElYPP
-	 2kfrjZAy1JpVlei5Iat8m0JiB8vEnK8W8OHsy899XfPueX+pzi124VRzHSS/5dn3VBUZP
-	 1AacqTE7LrLKluBFFEmpuOrJYbuSu8R2z33ejQoWh5D1BUclokuyYLgbxCS29aZlVjPUU
-	 U8wPocUWO887jF5wuRj4gFEGWQN+SIMZECbReF90N4hohQMQzbTN+UACpXGzomhtnHA==
+	t=1797013467;
+	b=NNFViliz4xNOKi5Al3mLPdAv3mff3SnHM+nrLC+q9FHoIi6wicXvbK3qKN8Url7SqOVT
+	 oFhcE7FqYq4S9/dnNfpXaFuPGEQJspUCc+BU/jnmaKi6qmsAe4ewZiSh/a5TVJDc/36xs
+	 VO2NkOrPqnQH3SfWzM9sl6jqGGY4VYpCLgen8ZUbA4Hgkp0v6MHCqssfauvscR7A90FO5
+	 Wwju2aIprpehhHPTSBP1pBi4J5Of93mRipUI3PWnSzRx9+qWPweJiRYzeLEPTcWb20bm0
+	 oUmndgQz5iwZLKA9kIKcaPTRtftUaHNU3Vxj2aBmTG35TUJHrRcMocn94oQ04mJDwXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Pkl+3Pa9Q4kmyjyGwxkRrNl7zicetxAtRFjttpfUnOU=;
-	b=f1DI/EPVMYbRkIa+lvIp3MZDWeUSZKDK1ljgXleKpA+IMfsl/9CwLqVOGr5gqvV/Ll3A
-	 HZgJweDmMbRgLARip4m463hKjSxSL8LY6km4oLZBe/ryADo18agNbBBNaGfI8WN8pa9en
-	 2khN019/PzHvrCs8Aj4si3PoWOfJqGSzoxfOoisXpMrtzLKFl+QIWOqjUjNY6lN7PjjTB
-	 +LmMnncJpYXf6L1GVGw1gh7EqpXhV8gd4pMvU0flU3sy1gdObTPPelYn7PdfoiuaTKZxZ
-	 C69djR/lxYF9TncJh/UNNl4c9Me6KurdtUJjUI7H4GCEDMdlzRlnTAyFbNld0CR1I8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013467;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Vl9cdmiCOrbtRjX6T42XhP74E7tPurtrd2VchsypXeA=;
+	b=y2CPjK9b4wW/sujbr5oEj1+uqV0WVD9iAkZz3yYD+5z21hX+MxfeoZTPlbivjdBuWsOJ
+	 erba0xTz/M0+BKZMy+jDp6KRYXEW3UWz7LmRzp+OackqAR85shUIiLi3XJQ0397zessf7
+	 0JqEHXNUwxCXy2k6i+1i00DbH+h5g5ybiFQHaO01LXaEYy2f89NceyCLBiVL/Btk/1ss/
+	 gce8NlGFs4MUmdND3wxP03V3LOKI7YLbOq8wujfsGNP9ni2WAqTv0VfTmA4H+EB79C97T
+	 ISTk+RLDJIypTcG1OSEZH0Hl9lS/EExW+HtXPQHt9B2hEDFVDD2vAlnH6czltF9lY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0xvVN2m;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RN8Gq0l4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71391606A31D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 18:19:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71391606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54FA606A330;
+	Fri, 11 Dec 2026 18:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0xvVN2m
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55e31e33b00so9511761cf.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 10:19:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797013171; x=1797617971; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pkl+3Pa9Q4kmyjyGwxkRrNl7zicetxAtRFjttpfUnOU=;
-        b=z0xvVN2mO7IZjUPtZA8ZXYoCVjb7peNq1SeIt0Vp4IGFQZJio4r6WpSMcM/h4CDz/X
-         kz+OoldxQCILadAyS7DN7u0ZVNZldQ2Pu6KQCEAN7N9jbH/DCV7L2rlxUVMePuxWIQ4y
-         CRY7enQqcmy7AlJ84iRCXudjObXqkQswjngcuTd4yhWxsijpEy9TPi+LGdnhEMcjE+P6
-         +fFMvlrYcR3Ads3DZhId+sBqezT+SuIuWQcDHvaQCAwYe+qrqDT0MRgobSyfUCKnUNEz
-         Pjghd60T9aHZU/QCA0GVkeC4yNLjWYCgFQaRLbSGHG4H7iKkyKADBTtM9vB90ZlnxSuH
-         kmTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013171; x=1797617971;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pkl+3Pa9Q4kmyjyGwxkRrNl7zicetxAtRFjttpfUnOU=;
-        b=jKjxgah+1ZJA8pdlce5/QZLmMXiKHOZjEz3x2ieZJeotPnf88pwUZQkyP3dLwO5Qh3
-         ydDTBgTU7M43vzRxb6jG1o0C6CmS6nXbjkjNUUQWDW/SEUWSqFf675HaYCSKwlbPN4X9
-         nGwSB1RcytYm/qCrtfYHK1RIemSslu4XIPCD+S1lr5mPvOP4VPkD+JWorr5zrTOQAsSV
-         ykfd+ib+ANR1+kzGQbX2aHAktoeINrwfx5Q2cfVeCSnK2l5keMZTmtbjrfuXCBnDfJPA
-         GAOfZTYXnFFGJGRw/5eOnhJiZG86cXFyPoEIp6/W7xvzDf08/EzbAboq38ZG78826hPw
-         AOtg==
-X-Forwarded-Encrypted: i=1; AL+hErFOl63oEDWoFcWVyYcS4bhOY6l7eFmEe8141FEuQNCdZ2sFe+Gbs7Y4pA0+bxtaEBO/MrnfZEI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0QODYRvk8ZOPqaXjS3DmgOUG4Dw/b0/8rrPNac53xgxVCw3gE
-	Wl/Y1SrGZxmpQHiYvcONqJz26dyf8t+cdRg/S9Zk2HYl57ltHkz4Tid13QCs0Q==
-X-Gm-Gg: AZFdTZeOZec0A0o6pLOHyQe5U8BY7S01p0dOgoRFacKQIOmT/NbZ3aPjLWClIgw0Qlo
-	4/M0FgkM6qu/V0Ar7ftHyAO/0dTjNkznZxzhtIAOyDGtRIfqZvGRRxoGOyhbF4rWCmkA099Wkiu
-	Kh768QPzAtAv5XyIOk1SRygAblL0nAIUc9W16Rc3Z7bc4G/isCX8hYSouevFt1rCYEqtA1hIQlh
-	jI7Il2XTJHPsmAEP9M7AAmhufE+B7M4iImIlcYFmDzDYfv3egb1q3K6dZlA+NtLlCAYya4s+r4Z
-	XZ1/Wo4BGnAvtYMOE3n6F+mIrSE0w5Ng34wpTPENORl2YJTnB0Eh8UbdvvRtR410pDDVvcWffGx
-	5ao04AvE+gbP0wA6+TR5icfdejJWW2Iy11Ey14oWhKO1PF1dDrGx4Upx91HMovoVD3a81mUUWlV
-	AyEEXYTqrHUUXnDk9a2QPYEQRNegPjV+9gkbuvQ6flCJ8qkWbvZ0+9K1Ql+STABixq7k9twe5yr
-	PS1mM0krKhs0rXsPL3brAyZ2qgB1z/8QtkR7Wf+bn2v96p7U90NMlo3LEQtsFaohrJi0yXKOvvU
-	OaymuI4y6ZJ3LB0JXQed5ZyElRNT4V4zNcYvItXhrJNA8zJmMpM4mHuM
-X-Received: by 2002:a05:622a:1ba4:b0:55b:b0a2:248b with SMTP id d75a77b69052e-55e99117b66mr65559511cf.34.1797013171338;
-        Fri, 11 Dec 2026 10:19:31 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ee5613sm26926386d6.30.2026.12.11.10.19.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:19:30 -0800 (PST)
-Message-ID: <6e4c0e15-ebcf-4310-be18-22e23dd573c0@gmail.com>
-Date: Fri, 11 Dec 2026 10:19:27 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RN8Gq0l4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17671F01567;
+	Fri, 11 Dec 2026 18:24:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797013467;
+	bh=Vl9cdmiCOrbtRjX6T42XhP74E7tPurtrd2VchsypXeA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RN8Gq0l4NzeDotGc/nOIsHY3w35qiMX8thDQ6ws2K6VQLZiP6R2jAhIzmCYZ4mJH5
+	 cv/d7nTERmOw7f0gXNIKe+alm2wrkZF8uQrpyU+oMSxffroKcjpfjaJHnD0huNK335
+	 KYu9fQ5R29JieASep02gkK7ZqqmfSlCS8Kc8KJ/fkqOJdpbo1WJ+A7+LWYonPGtEDS
+	 Ua+WzljiMXB3OZntAevV1bDm4cRlQsGod5KoW4kfjoC6piXNJxPVIiwEzuIIoj3qzJ
+	 +UF0byH1AtKfCIjcTDHnzOZaNFEDEUxaCiq1ZxgkxiHwViuxTJwtk2nuHxObyGHvv+
+	 NpE7JnkfsG4AA==
+Date: Fri, 11 Dec 2026 19:24:23 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 00/32] readdir: copy directory entries from a kernel
+ buffer
+Message-ID: <20261211-flehen-jazzfest-saufen-886e2e215ced@brauner>
+References: <20261210-work-readdir-kbuf-eofpos-v1-0-966b75e45e57@kernel.org>
+ <axw7O3XwIyNrGYTs@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,45 +59,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
- hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
- sr@sladewatkins.com
-References: <20261211105151.464985274@linuxfoundation.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axw7O3XwIyNrGYTs@linux.dev>
 
-On 12/11/26 03:05, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 436 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Fri, Dec 11, 2026 at 10:11:38AM -0800, Shakeel Butt wrote:
+> On Thu, Dec 10, 2026 at 03:01:14PM +0100, Christian Brauner wrote:
+> > This is Linus' series from [1] with what we discussed on top: getdents()
+> > and friends fill a kernel buffer with the directory locked and copy it
+> > out once the lock is dropped. So a fault in the caller's buffer no
+> > longer holds up everyone else on that directory (cf. [2]).
+> > 
+> > On top of Linus' patches:
+> > 
+> > - a 32k buffer and a loop instead of truncating to a page, so a 32k read
+> >   is one call again and FUSE sends as many READDIR requests as before
+> > - names are checked while they're copied, no signal check in the actors
+> > - btrfs, kernfs and procfs emit under their locks for actors that don't
+> >   sleep
+> > - a directory read to its end is parked at a fixed position, as ext4 and
+> >   btrfs already do privately (cf. [3]). getdents returns 0 from there
+> >   without allocating, locking or calling into the filesystem.
+> > - one helper for the 32-bit position rule, shared with ext4 and nfs
+> > 
+> > Big directories list 10-29% faster than on mainline, 100 entries 19%.
+> > 
+> > The first patch is a mainline fix: /proc ended before the pids when read
+> > from a position between its entries and its pids. Linus' patches have
+> > two fixes folded in, each noted in the commit.
+> > 
+> > [1]: https://lore.kernel.org/gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org
+> > [2]: https://lore.kernel.org/axmImqkuJWawV-K1@linux.dev
+> > [3]: https://lore.kernel.org/CAHk-=wi3eCbtj=PxL2TMLxVunhx-XiRbd2i3ZLyZ5DPCwWev4w@mail.gmail.com
+> > 
+> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 > 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+> Hi Christian, are you planning 7.5 for this series or later? My work on removing
+> kernfs_rwsem from kernfs readdir need some work and this series touches same
+> area, so I am wondering if I base my work on your series.
 
-On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels, build tested on 
-BMIPS_GENERIC:
-
-Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+Barring any exceptional surprises I was planning on doing that for v7.5.
+So sure do that. It's in vfs-7.5.readdir other kernfs stuff is in
+vfs-7.5.kernfs.
