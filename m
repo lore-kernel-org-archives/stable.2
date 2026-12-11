@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995941;
-	b=hbCE3IxAW/07Efpt8J9NhX/v93y2UeoXiKYta5oH5ebrzAZTDQWZRX9q5Ds1Ulvo8K1f
-	 wC0pdgwGs2Ea5qQEf6iqgf/c0M3p8UoCIBnTowM8Hk+NGC8+p3sAOXuirKDp4twP7SsEK
-	 SUkzQquPgYilzLJkNVFrYBNuKpuvTnPp9syM/GmaN0KBa7hCqAd1+6ofHV8wePGqg9VRl
-	 +MOYdpo9vMHh2LYT+LPfnhP7Vdj1l1ByO7O+xqtLV0XBwt03pv6Hvpt5rle1gcN+h3L/5
-	 epwii9S/zjtyaydQzxOegn+bVXBKp2Y8q/dSBVl03urFnCSJVLHgufRz8MjXMxQHkzQ==
+	t=1796996103;
+	b=QVD5S1jNyj4966Ve6Mil5EoJbrAlKC+XW7ArYt8cUh99ElET0sLFVXeJl7MMxpVX4iet
+	 lguhgU31yUsmjd98edJkqo4tNu1sTql2p9tqx+0EXvZbd3M7Hk/t+qyBPiRCPrEwfQicf
+	 J5ieF2FQND2hOaxskw1FIdccJhaQOVuAe/fpVxxo71XsT//Csoz4bvhA6abEqPPjrjR/D
+	 tOVk/qyy9lXJkS87gdC64PSCuxZ9idlf8+718dJ68KgMawJWKPl0DnSpRWxRwpLu14izA
+	 XaRYRKuvxiq9Tl9J4X3r04t0GZxDmRzJ7hSFS/ZPsi5GBfvHEL0y/ajIKO7GPu4gcIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995941;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=o/3gfxn/DYDzAlVp/dMv9ORHzZj29+cQvBQNTb0T8O8=;
-	b=eDFK0blivv9SHnCeWjklqNa+/KqzF6xs0Hz8goAlAuC7zArevAFv4sPrUTo5/ioa8n1n
-	 UPAWw4cNno1iLEYZWcDAW5JGSGny2Y3NTwVq6htQVjCVjF091SC0DIFAO7EcvXZ5dB62g
-	 EmPOLnLIQ2QfoWLp1wJqdPFfIkpiK+5Gefh+BQG4v+W4NnaFRKKGWqnmEh0jEakL64N9W
-	 jXnrqBVrL7kEI2amVOoT0VXtNUJhHyrDldD0tsh0jZ6T3BNUIyqYVhc2WhS/wYVpqNX3C
-	 iJ3BgWjYi/ocOBpnd++QDbH6ptMdUWMp0l0D3HXLydQKKBUlQflZl+TB2sgjeiv5e+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996103;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=;
+	b=CSeDGX2YdpJQxAtAg+ryx5HiN2TCz3ZVQk/BqZ+TTroA7nu93Ep0Fn+QeJUFTbWKz2NB
+	 FsezGMFO3IOFji2D4pFWZHJxqBC8fK6ucwE5E0u0ocCZE4DKqsj92Q/NWF05UTWR3Tebo
+	 3DGFPPUZpE0dz5tDkg2a1BiWKNvHZq3XUPlsVvyBia2SCJMUWHX3pDOxvo+W8VPK0Qbpb
+	 wWIoZpLoJusTu01fgXar0czYILFOaaOptJgW4yssdE63Dya2hDVY3RDhqxtT8gpANiX1E
+	 E1R+QUbZLvXga3BgTrf4+qwICJn3ao8NjHu/WXQYCHzhpPw2680JVNVZ/I8tHu1M7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zl4ycb6E;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f5GY+fFZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b3CJs0uj;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD0F606A31A;
-	Fri, 11 Dec 2026 13:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD0F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7AB606A32D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7AB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Zl4ycb6E
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=o/3gfxn/DYDzAlVp/dMv9ORHzZj29+cQvBQNTb0T8O8=; t=1796995940; x=2112355940; 
-	b=Zl4ycb6EgiiFgCMwHYQdJDBqDME9HG77aGXfyVV4yU6iToeY+K3puGGYTogB54J+cEjGpUFKz7B
-	fOfLkgr/540FpwtN/IhJVQicJsU4kkeIoiMqxrS57imLzHDIydCTfz7pKT9VQn4PFIAImsPVRQBsb
-	el16OjOFowXM/qCMxn+1a0DXu1kEAHNlIy4WcEJAT/DNUQwY8zSP9KEUnh7mr0TevpJqJ7Lwe7/IS
-	zdq9SkQtnoTpV1ViN7va9lPOqW/sEbvhjbIeJ+I1rEj7O5+AFPft5TIpuV3V14qLvf6d0jdLFwwjD
-	DbWd0BE2WZXYVjuoTEy/K9mfh5WlZEFkgm1Q==;
-Received: from [179.105.94.163] (helo=[192.168.0.4])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xc0jJ-00000004s8d-0wim;
-	Fri, 11 Dec 2026 14:32:09 +0100
-Message-ID: <d593d2fe-e9e8-475f-bc5c-b6943f8077bd@igalia.com>
-Date: Fri, 11 Dec 2026 10:32:04 -0300
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=f5GY+fFZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b3CJs0uj
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 8D5B61D00284
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:35:02 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:35:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796996094;
+	 x=1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=
+	f5GY+fFZ0xwNY14sxQi5oINkPl49UeIEHqcblPLQdwJMx0X9c8JJxYHFLO1AinMu
+	49HovUIdskJ3rb4qgiQdVnGgZnmCnVCTV07YZoRqFOknFITVWWtpLSI2tAKdmOhK
+	6PHBYrl9zvBcDb24VfXSPHsmgJeAiDfdp2BnBX+65G11KqKwRKd6KrHz1cdKIxEi
+	1jFMTkeXCLGReuUPPV4QSuUTkRWicKyQguvqA6jMBIgIqkdTLzrW44IwUGz3XyLH
+	oJf/xx5sWe5hzrxZXlpZbm8cOCFd20SFE2vzyqVHKxuz+2bQLZNqc0Ma+lrahrlZ
+	3ygnlWuQpNMupj0aqQ0GbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796996094; x=
+	1797082494; bh=riu0fmLTECuwUeoLOvITJTb3mfmkKWys0Qun7GYBAb8=; b=b
+	3CJs0ujaoZy00sPxFG+XSc43UBn6KHeSmJRM3YtNLwTY0zHnzGnG1ovuisIGyphd
+	V8BeuGqwN3VYccpfGaaoqIVv6vpv1yGo7TsWo9g5+KZB/nU2bCrG6sZsMO/f6L/v
+	JWgxNTjg8LRQV5IOBN5rCvhZ8MvTiIKHxjm7KgPFYBjUHUm+1bv/ufLamQIL0vZN
+	hQxes42zxcOg5ytQY0pc4rwg+oLWuqWH8N3lnXz/jQqc4DpB5gLwpJJlMRmQb0wQ
+	wP96HMhKow6hYzk92EFx3h3NzAdVExOq3M59TstoB4UF4iiYpfrOXyJRdamrt8bO
+	tHBoGl7D94gzetP5AVdJQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796996094; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:UtvoQxMbrBC2B3obW5kRC4pyedhtOLrt77Pu51r63fR1Eut
+	RXT2Ve+NoBTbbkD3EEalPFaf+kEgGw6Q8JyuGLTR8Ahvy2dciPoO2TLr/k1A9xCZ
+	wEPZ09r8XgeCOFhLtZBldX/QlR/zQ4TG5t1DVgtCwhMTGTtFNUAraUfU8Mtd9EQ7
+	Uutt3MWDO0nuWzpD5PqqGgy5Mk/hhezH120rcbCPGo5BMunYw/3MnGsempe6o32S
+	DdxVi/aRg1hEA2NgM6Uq5TboUEj5YicV1ZtR958xxyh637LmwKWv3gQSIBYlO/Xi
+	C7QA6xBiDpg1on/GsN7C3XLWregB19jYY1oSEBw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:gZRPQS/H9TzGcup5GYNgvw1fQ7QVpX2gVt43sCIVvGY=:mr8qy5QSAx9BzaFyVWXwZO3LG7P/cyP3nZ5frPlXfaU=;
+X-ME-Sender: <xms:-fsba7sm7EPfQygrwGII8ugMtqb2shv5Y2VUUSBpE0-AAVI1xuvZvA>
+    <xme:-fsba3RTS9A7jP43trPywPiuRi5cOGEKeegoeh8vtJ9s2hqrbkVMlq43-QdmfdWIv
+    ewMbn7Dfbj6FtIUkNP-_HDWyH3wTOI7i0ywUu6FN9fpREsi5xdM-0o0Sg>
+X-ME-Proxy-Cause: dmFkZTEX8xHGNNSrF5fyYLQFCtz9JniHsskRfxiZgM7o8996nATqV3HkiFSOnTi8v0RKyG
+    P+LO3nOELMRt7ztilUjbePzsOrCetV6PNDxizR771sNhcjoIoaHWB07vHn1XpDBrGVAS42
+    DyXp1/FPaV7ByxRj0w8qMaJCbGNSYTve7txNix9UnHEqr8tZnUC7VZXJrkJ2iNStqr8nuj
+    uHE0fDf3sjOCzQefiBvlr/pKJeECqWE+2osD2w6x/t2X0/mD1iEXoln8vtV+mJmPL1TTVA
+    uSJyUwoOolrSc8hFWOlQrJYyVhUnx24B3x8L4rktdMjGP2dCLFCOKVHOhJe2pdH6cm6Nm/
+    f8wjBk4/hhy4nzBejeSdFSKLSnqedHrkBH7ZlmzJUxv1Oplq0/U1Ool+8Ea+3M5sAUr+I0
+    LlAZyDUV9gwCFUSRpXmrGP2uyEJ1/l1MJ29SzjxjXdfLCHppaWJTwZa9RGeVXdGx+KXK1N
+    19fFadusGKzaMLwImebyeLM6/P4lj4fTxd6096ryXx72jeJFI2OtfRRUGAoNJM/D9op9Sq
+    +L4+yzGgLC16kEaOy+teLO7wLFwUkjcUY73zYn8G5WJDTO+9r1j78zKRQJkzOC90UHG3NU
+    3pSk0H8HQ1y8sq7wtTzrT0bBjz57hmBiwN8SQ/KAaPI6BHVvCRcJJuEhn+JQ
+X-ME-Proxy: <xmx:-_sba8mOKx-WbaJDXs7-QhAQrNUSuxa2qWi7yr9ud3P8EQW2B5D_cQ>
+    <xmx:-_sba7agPvXAjGOrG8M5iJvaUxHEzN1pokKOVIsTCa0-TneWTaKVfw>
+    <xmx:-_sba--EUY6bhwZCz-xrSIMYLBq1pqTx-9fMdvQbMyLe6NEuk1Il0w>
+    <xmx:-_sba7HTWOWDFEMpA_Iy4GKIcMip5NdElTQT5s0Fsd2SIt0-w4kXFw>
+    <xmx:_vsbazGM3CZ5qfpahMFL8pVVZJ4hEDt5TT85iHtdtCRiUuMlFWiy7y5M>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 0166D32A00A0; Fri, 11 Dec 2026 08:34:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,129 +114,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/v3d: request the IRQ after the runtime PM resume
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Melissa Wen <mwen@igalia.com>,
- dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <20261211091933.557855-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AHaruv5fOK0o
+Date: Fri, 11 Dec 2026 14:34:28 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>,
+ "Chen-Yu Tsai" <wenst@chromium.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "James Clark" <jjc@jclark.com>, "Will Deacon" <will@kernel.org>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
+ stable@vger.kernel.org
+Message-Id: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+In-Reply-To: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+References: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
+ onboard USB hub
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-
-
-On 11/12/26 06:19, Yuanfu Xie wrote:
-> v3d_platform_drm_probe() registers the v3d_irq() handler with IRQF_SHARED
-> through v3d_irq_init() before devm_pm_runtime_enable() and
-> pm_runtime_resume_and_get() have powered the GPU.  A shared interrupt
-> delivered in that window runs the handler on unpowered hardware: the
-> status register access itself can fault on ARM64, and when the status
-> read reports V3D_INT_FLDONE, v3d_irq_signal_fence() dereferences
-> queue->active_job == NULL.
-> 
-> Request the interrupt after the runtime PM resume that powers the GPU and
-> runs v3d_irq_enable(), so pending interrupts are cleared before the
-> handler can be invoked.  Failures after the resume go through
-> runtime_pm_put() to undo the pm_runtime_resume_and_get().
-> 
-> The crash seen when the interrupt arrives during the window:
-> 
->   BUG: KASAN: null-ptr-deref in v3d_irq+0x22e/0x670 [v3d]
->   Read of size 8 at addr 0000000000000128 by task insmod/79
->   Call Trace:
->    <IRQ>
->    v3d_irq+0x22e/0x670 [v3d]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    b244_timer_fn+0x3a/0x50 [b244_forge]
->    __hrtimer_run_queues+0xf0/0x4e0
->    </IRQ>
-> 
-> Fixes: 458f2a712ab42b7d3615208862922dc35fe90ef9 ("drm/v3d: Introduce Runtime Power Management")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
 > ---
->   drivers/gpu/drm/v3d/v3d_drv.c | 8 ++++----
->   1 file changed, 4 insertions(+), 4 deletions(-)
+> FWIW this could work as the alternative to reverting "arm64: enable
+> HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
+> sailed...
+
+Right, I'm about to send the pull request for that, but I agree
+we should fix it properly for the merge window and go back to
+having it enabled unconditionally.
+
+> --- a/drivers/gpio/Kconfig
+> +++ b/drivers/gpio/Kconfig
+> @@ -2224,6 +2224,7 @@ config GPIO_SIM
 > 
-> Tested on the v7.3 forensic kernel (c03c1a14507d, KASAN+LOCKDEP) with the
-> unmodified v3d driver reached through a stub platform device that models the
-> unpowered register state and injects one interrupt right after
-> v3d_irq_init() returns: without this patch v3d_irq() dereferences a NULL
+>  config GPIO_SHARED_PROXY
+>  	tristate "Proxy driver for non-exclusive GPIOs"
+> +	default y if USB_ONBOARD_DEV
+>  	default m
 
-Why are you **injecting** an interrupt to v3d_irq()?
+I see that this only changes the default, but still leaves =m
+as a valid option regardless of GPIO_SHARED_PROXY.
 
-I don't see how this bug would happen in the wild, because a valid GPU
-job wouldn't be able to finish before the GPU even probed.
+What I have not been able to figure out yet is what exactly
+happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
+that end up working through deferred probe?
 
-If you have a valid reproducer on how to reproduce this issue on
-**real** hardware with a valid use-case, you can submit this patch
-again, but so far, this is a no-go for me. This review is also valid for
-your v2.
+If it does, then I think this version would be more reliable:
 
-Best regards,
-- Maíra
+diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
+index 91b62acb537b..ec817a1f7beb 100644
+--- a/drivers/usb/misc/Kconfig
++++ b/drivers/usb/misc/Kconfig
+@@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
+ config USB_ONBOARD_DEV
+ 	tristate "Onboard USB device support"
+ 	depends on OF
++	select GPIO_SHARED_PROXY if GPIO_SHARED
+ 	help
+ 	  Say Y here if you want to support discrete onboard USB devices
+ 	  that don't require an additional control bus for initialization,
 
-> queue->active_job (BUG: KASAN: null-ptr-deref in v3d_irq, 3/3 runs); with
-> this patch the same injection reads a cleared status, the handler returns
-> IRQ_NONE and the probe completes (1/1).  v3d.o compiles with zero warnings
-> in both W=1 and default builds; checkpatch --strict is clean.
-> 
-> diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
-> index 8d914dbc3315..8ca394c2e321 100644
-> --- a/drivers/gpu/drm/v3d/v3d_drv.c
-> +++ b/drivers/gpu/drm/v3d/v3d_drv.c
-> @@ -368,10 +368,6 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
->   	if (IS_ERR(v3d->clk))
->   		return dev_err_probe(dev, PTR_ERR(v3d->clk), "Failed to get V3D clock\n");
->   
-> -	ret = v3d_irq_init(v3d);
-> -	if (ret)
-> -		return ret;
-> -
->   	v3d_perfmon_init(v3d);
->   
->   	v3d->mmu_scratch = dma_alloc_wc(dev, 4096, &v3d->mmu_scratch_paddr,
-> @@ -400,6 +396,10 @@ static int v3d_platform_drm_probe(struct platform_device *pdev)
->   			goto gem_destroy;
->   	}
->   
-> +	ret = v3d_irq_init(v3d);
-> +	if (ret)
-> +		goto runtime_pm_put;
-> +
->   	mmu_debug = V3D_READ(V3D_MMU_DEBUG_INFO);
->   	mask = DMA_BIT_MASK(30 + V3D_GET_FIELD(mmu_debug, V3D_MMU_PA_WIDTH));
->   	ret = dma_set_mask_and_coherent(dev, mask);
+Or for the same effect but avoiding the select: 
 
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index 55e4280029d8..894349fd3286 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -2172,7 +2172,8 @@ config GPIO_SIM
+ 	  driver.
+ 
+ config GPIO_SHARED_PROXY
+-	tristate "Proxy driver for non-exclusive GPIOs"
++	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
++	default y if USB_ONBOARD_DEV=y
+ 	default m
+ 	depends on GPIO_SHARED || COMPILE_TEST
+ 	select AUXILIARY_BUS
+
+     Arnd
