@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796969257;
-	b=LdvUHUBe1QFXCQnaW8u1cHrf52VkBMsDQ3vXYO9iSWLV/qkhc2Af2+yVFmKBWdnBv0Xj
-	 vvRo/s2AIv0qMpTTAiuSetFVn2KPDe6gPunMuHrWc4/lxm1IFIcm0M80EjOaUbE9KsEnq
-	 QdW0jkDRDaSl8PqhOTFdlsYqBiE1upfIjGhQRywQX827aZ7RZbfI+nFE+NmpxLd+eIRcM
-	 XomTnT9/kvX59gogMmqjjEhlyaLQO5cvRjXCvprRIrDPA8oF9LWewaSwuYh7ivdS11BC0
-	 hbK+KHr4H3ToTV6jpdTJCO88YxnP8ufgmsGFg2AAbJ4TFW+tQ4fUyuozLOjNHQlNo5Q==
+	b=kwYQtaBCArIB4lr0zrQ4KB+xTxmd9Lyz571FMaQs+bT0F5HvpgFuTPlY1eHcPrR1pFF5
+	 yZ8hOYVExsaPoeRPU/WRbQCAfTblwBrHtLq5dbw2q8dN8Exh06eXsc2DEqFwsXj9Brlbh
+	 /8OY08YQueOTr0vRNjstCONaaoCBNwyijXff3BA204ZTajaXHNaHkdO2B4MLukbZnmmbO
+	 sigUYGlW1LRi6OqbhqUjC81dAM6qFjWHen1iPRLm4gBSuUeZUaGEBNq6XvESkMPdNFZec
+	 W05SW5EwwvAIPk70589h4WOXpYy19WzctVQrGd990tz4B1u6P1C1kB6PvOvShX2CeYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796969257;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Md9ASbSgEmjvr/lVikU2H+wCjlEfO8Ab3gcNhnvccVo=;
-	b=PgfLtadL7b760nkbX/7qrXB4nxQLFsnt7UIDeEVf03Kw83c1bX+89t7kgysfzL4MtW7B
-	 AQjEfJxHjex0fCgyrYNNraPjD0tcbhikGCWPbIzj4XtZmh+veYMXGczk4Gdir0R5LuWsN
-	 HtEEA8GolOEWNbgQ+osEknt8OoWjHOSIU7J1cMBJpo2CGhMTulRoxombFuygSPcOCWgMO
-	 NA83x+V2xilhadbxKcgfXvtRVmWcRxlCiKatCAZUXv13Pd2spblq7NgCFgHcBr9uqcrou
-	 WsvdheotXmtoMr/Xw/wwpoLvsf7NP2Ev/0NmYd67lVzYQnRWmZEK7p7RRYAr2R94R4Q==
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
+	b=YypgzlCrx5w5YlE4oZuqMk1Hd98MKoXjPqOR0QgW+gM3nUU6//asWlC3o12lsw/iRYro
+	 yEsJ0nPmX1w58gLo/6j9bzDY2cmYDxNu03xbXoQjgrwW8WkDZJNft9DoPRdam802/LExA
+	 UV6ENVokAd6m3VHnUi/iYfMi4i/T0uwJjQn45rk3x8JIlO3V7lS6fHADU7y0E347ueZax
+	 W83ire8YvX9Bu0Rc6VAo9bJiBd1GxdwsewXl6zGScAw+z/l7xj1yJgVePpcORr2znnUmf
+	 XdcSOJ/duFwVk4G5prOOvy6EydFaStVxTIMrtnpcR23IkOCbSwAJ44xMXQvfc1v+K4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2JCkOxj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imqh0EE8;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B233606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E510606A69C;
 	Fri, 11 Dec 2026 06:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2JCkOxj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imqh0EE8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796969257;
-	b=X/ZU+fm1+WDwyw1CYmUlq8Av1fbZ5xjfCRyHMg5V/e9/xuCO/66hi952Pfpc1MwdAsyS
-	 0B9t5jdes5WWNFHNEHjFsAx/hd4bKFtSVVa+p7FQ93GftAJ/P4yqizJmsCxqRBjR5lTmF
-	 rVZIFpu3iR4zojJozEtZdU/7YTOAduu2+8xkaaLUGV38nXsR/uO0xWYXVZ22m7pPW5BLj
-	 rY4Atidx27tY7GV8n9wZ+ef8C3gAZgRWnpjkq/epSCtm+3vNmXQ/Iw3mAnxbtWaOfgIib
-	 spNtx8FjNa9dUVTpqBTKVLoBM6uyZB9nx5nlpfswcxOJc2dnpwloRogCtpkGaWYa7cg==
+	b=Vn8E9Al60Xbb74g3OoVtsKxEOCEhvheFIk7ngxK29yZ22krHhAbXDi451q8BNTpJRo7H
+	 h/bzgdZSOzVM1/Fo1O2k5fLADukz6WbnI5HgRauG1LJi9egZVGeO+RBWV4+WOpeOKeya9
+	 WpnLY/wYg1bK+f2zKwgF/zPDsbBy0fLgfn5judQh3Tk/MpQJ0C6dlNCisW/GK98qZ86bb
+	 8VoHKDtJW21mQ8lyw67EqNiIdaPgkYg789RTsdGUYcfOOWSuG1AgqlMHVrHoAu1vbzsep
+	 X1Hp17pGjWzCPBEwObDFUViby9p5ogfu2WOGBB8xC5sjxd5VY6N/kOy22S+I18PtbDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796969257;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=Md9ASbSgEmjvr/lVikU2H+wCjlEfO8Ab3gcNhnvccVo=;
-	b=IWYy2rYV6UK/J3+WCQZ7JRNs1V3zcL0Kq06Fktsib70Ic1yzh9NF4nxUA22WE+Eq2XiZ
-	 J0ycaGl346Iyi1Tj9vTZEgBJqnMbvsMq1J979+L9LHRJDo9BXcjrNr8fbF5pQ2i9IjJCt
-	 yg7nNV3eotSVwp9yYjw5uDyIyMaDierjLk8BPYG1cSo6uSiBDFPFTLdkKBv00xcjntdfz
-	 SYs8HTF3Mmg6BJ+mUkmPQlwXHF3VUtMYIiof0upupqjc+hPNSo6nlAKCYrLcqviWp79EF
-	 dFOYECSqsSsrHEqpy7f3fVsMgNZBgTdhHQAvkMt5vUtHvXByKVu/Gk/z9QbRl+utEzw==
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
+	b=o4Mh0snIVwTXqQGto6uXaPfh0ovWsJcHLnz2IHptMpmnTBstW8vfnlbxQBeL3+EiveMy
+	 X0w70xAy5YkFivAMlvfIQy7G6nI9feBNzCwIUIhAjZ3fIMOFLhPKfvluqhAVHlM0R2rqW
+	 XIY5uJihgPC5A5N2h/AE//4eZQ3YEt5IxWGQNKspvGm5+o1JquJK384b3FfCglZmp+AS5
+	 6ZWkWwUgxrK7/Yi843utWbWHdNY824YGCkBwqSiWUIfYyUcjgrP1avma3skbUtG6NwL1D
+	 JQBXTYDbamFNGWmy61rt+cAJZ4jzX1jCgE2ItXK1/iYKCaDDlpNzpT3V8828CB9V6pQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 48F731F00A04;
-	Fri, 11 Dec 2026 06:07:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BE571F00A06;
+	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796969257;
-	bh=Md9ASbSgEmjvr/lVikU2H+wCjlEfO8Ab3gcNhnvccVo=;
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I2JCkOxjDHhPyUB8RencVTGK/iU6MAv2XtSEzEBaSFiYqqukMm2Dzn+PoC+4Dc78v
-	 3RGnsZRabLxCE1Trlr/vD6Af9kCawbWy1iI+FxHZ8oRqqdZHwJW4HiLQYPo8taIwbI
-	 wyZDTWSu+9yyYAzvWmUKX4qZ/5F069HQtsnIyTKfyOlO1oXPa5S8ZTwXpsnFxfgFXB
-	 kDUGZtAiU604T+fL8S9ytqjxkgKelwYKgFAMdWY7psDz97IBCxm8SBe0o7XSlyAkuz
-	 /P+z2BTks9bKY+mq0EVziaf7VKsv6qYPBOwvc3X6Qnt6TRs730bEPihgpGpGpL2A8G
-	 Nkwle3OdQFKOA==
+	b=imqh0EE88biPFss8ht8YYYmeYCM+SPTS+avuUmHUUbv+vr4+QAP9Blk9djNINnkui
+	 yjzl0etY/29xpeSnY57tVO0HmW4IDitHXk+EtfZ1PulAUvc7Hn0MVpktrC5DroSOmW
+	 XrU5qGhiddqak4c3B7iqrpTr86oRbTKbfi4vd1TZsnvybWogEXRGeYGHEIgpIepsiZ
+	 zG0NhNmq7F3Fs3+kL/J4OmbJ28ju9rAKzRArA1MFgwz6k1fq66OnCQPu3VjAK9PYCb
+	 aLYI2oezSlo6Pr3imY2D3xqSG+H4WqbFohduPW6aLv+QPxXk3Lp0tPMiqARs+I7EMS
+	 ABY5k4iiPldAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A162E5254A;
+	by lkml.kernel.org (Postfix) with ESMTP id 0565B5253E;
 	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 05:46:08 +0000
-Subject: [PATCH 6.12.y 5/5] netlink: do not free nlk->groups while lockless
- readers can use it
+Date: Fri, 11 Dec 2026 05:46:05 +0000
+Subject: [PATCH 6.12.y 2/5] seg6: ensure packet data is writable before
+ modifying SRH and IPv6 DA
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-net-612-v1-5-e8e468317c58@certik.com>
+Message-Id: <20261211-net-612-v1-2-e8e468317c58@certik.com>
 References: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 In-Reply-To: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 To: stable@vger.kernel.org
@@ -98,11 +98,11 @@ Cc: Alice Mikityanska <alice@isovalent.com>,
  bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, 
  coreteam@netfilter.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=6941;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=11743;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=CIfKIRXm9gDdZA/sVKDCncHtH++A4hMtQbaRgHmgEi4=;
- b=Ty+YSgj7UoyNSewJhRwrvvl5rHHbrA0/79p+M6K8D7oWuSIcctSLWVHMLbKfI1zXWD/RmBcsK
- fWs8ijSkaqkB3ljVoNIfPQ0MbfXDNcmmRhv0uxs9UlDqeHpu9ZumIsA
+ bh=HGAde8ioE43AFhp5bVUCNjtE2TFzbcaZdvl6NaLt1ZQ=;
+ b=gpSw4QGcBZayTfOpAielaKyx1i3aFmKvqqHJAOUKxVbVvNSIDeicEGmdyHVfhIjh54aGegE2a
+ 2gLnbd547iIC5zhX+a7RvLThREXNx8oubQGRmoVghkGdqHyfJGm0Xdz
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -110,188 +110,375 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: Eric Dumazet <edumazet@google.com>
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-commit ceac0de741bfb47ca255eee075257b3bb31f0651 upstream.
+commit 8ae3f4067ba4ae3a15581392f6dac422e3d3def0 upstream.
 
-netlink_realloc_groups() uses krealloc() under netlink_table_grab().
-Whenever NLGRPSZ(groups) lands in a different kmalloc bucket, the old
-bitmap is freed immediately.
+advance_nextseg() modifies the SRH Segments Left field and the IPv6
+destination address without ensuring the packet data is writable.
+seg6_next_csid_advance_arg() has the same problem when it advances the
+NEXT-C-SID argument in the destination address.
 
-Two readers of nlk->groups / nlk->ngroups do not hold the netlink
-table lock:
+The skb may be cloned, for example by an AF_PACKET socket receiving on
+the ingress device. advance_nextseg() and seg6_next_csid_advance_arg()
+then write into the packet data shared with the clone. A read from that
+socket can return the modified packet instead of the received one. The
+simplified path below shows this for advance_nextseg():
 
-1) sk_diag_dump_groups(). Hashed (bound) sockets are dumped from the
-   rhashtable walk in __netlink_diag_dump(), which only holds RCU.
-   Only the mc_list part of the dump takes nl_table_lock.
+__netif_receive_skb_one_core
+  __netif_receive_skb_core
+    deliver_skb               [orig: users=2, cloned=0]
+      packet_rcv
+        skb_clone             clone queued to the AF_PACKET socket
+        consume_skb(orig)     [orig: users=1, cloned=1]
+  ipv6_rcv
+    ip6_rcv_core              skb_share_check: no-op [orig: users=1]
+    [...]
+      input_action_end_core
+        advance_nextseg       writes into the data shared with the clone
 
-2) netlink_native_seq_show() (/proc/net/netlink), whose walk has been
-   lockless since commit 21e4902aea80 ("netlink: Lockless lookup with
-   RCU grace period in socket release").
+Call skb_ensure_writable() in advance_nextseg() and in
+seg6_next_csid_advance_arg() before they modify the packet data.
+skb_ensure_writable() may reallocate skb->head, which invalidates the
+pointers into the packet data taken before the call.
+advance_nextseg() now returns a valid SRH pointer, or NULL if
+skb_ensure_writable() fails.
+seg6_next_csid_advance_arg() takes the pointer to the destination
+address from the skb after skb_ensure_writable().
+On failure, the callers drop the packet with SKB_DROP_REASON_NOMEM.
 
-Both can read a freed buffer, and sk_diag_dump_groups() can also read
-past the end of the old (smaller) buffer if it happens to load the old
-@groups pointer together with the new @ngroups value, copying the
-result into a NETLINK_DIAG_GROUPS attribute.
-
-This is the same class of bug that commit f773608026ee ("netlink:
-access nlk groups safely in netlink bind and getname") fixed for bind()
-and getname(); these two readers were missed. Simply grabbing the table
-lock in sk_diag_dump_groups() is not an option, because it is also
-called with nl_table_lock already held from the mc_list section of the
-dump.
-
-Make the lockless readers safe instead:
-
-- Allocate a new bitmap and free the old one after an RCU grace period,
-  instead of relying on the implicit kfree() done by krealloc().
-
-- Publish @groups before @ngroups, both with release semantics, and have
-  the lockless readers load @ngroups first. A reader can then never pair
-  the new (bigger) size with the old (smaller) buffer, and a reader
-  picking up the new pointer while still seeing the old size is
-  guaranteed to see the initialized bitmap.
-
-netlink_realloc_groups() is called from process context (bind() and
-setsockopt()), so kfree_rcu_mightsleep() can be used, once the table
-has been released.
-
-Fixes: 21e4902aea80 ("netlink: Lockless lookup with RCU grace period in socket release")
-Fixes: ad202074320c ("netlink: Use rhashtable walk interface in diag dump")
-Reported-by: James Burton <jamesburton@meta.com>
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260911160804.917099-1-edumazet@google.com
+Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Fixes: 848f3c0d4769 ("seg6: add NEXT-C-SID support for SRv6 End behavior")
+Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Link: https://patch.msgid.link/20260925133807.32-1-andrea.mayer@uniroma2.it
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-Clean cherry-pick; only the /proc/net/netlink context is older in
-this branch.
+Clean cherry-pick.
 
 Tested on v6.12.121: x86_64 W=1 build, base vs patched, no new
-warnings; under QEMU/KVM the netlink-dumps selftest passes 3/3 on
-both kernels. Concurrent group bitmap growth was not stressed.
+warnings; under QEMU/KVM the three SRv6 selftest suites pass on both
+kernels (16/16, 40/40, 40/40). The cloned-packet and ENOMEM paths
+were checked in the source, not exercised.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- net/netlink/af_netlink.c | 42 ++++++++++++++++++++++++++++++++++--------
- net/netlink/diag.c       | 20 ++++++++++++++++----
- 2 files changed, 50 insertions(+), 12 deletions(-)
+ net/ipv6/seg6_local.c | 140 +++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 117 insertions(+), 23 deletions(-)
 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index 9cc71da6dd96..a59f85ef7067 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -922,9 +922,9 @@ netlink_update_subscriptions(struct sock *sk, unsigned int subscriptions)
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index 5ff02543fa34..11c70187f32c 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -292,13 +292,43 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ 	return true;
+ }
  
- static int netlink_realloc_groups(struct sock *sk)
+-static void advance_nextseg(struct ipv6_sr_hdr *srh, struct in6_addr *daddr)
++/* advance the SRH to the next segment and set the IPv6 DA accordingly.
++ * skb pointers may change: after this call, the caller must evaluate again
++ * any pointer into the packet data.
++ *
++ * This function returns:
++ *  - the SRH on success;
++ *  - NULL when the skb cannot be made writable. In this case, the function
++ *    sets the drop reason to SKB_DROP_REASON_NOMEM.
++ */
++static struct ipv6_sr_hdr *advance_nextseg(struct sk_buff *skb,
++					   struct ipv6_sr_hdr *srh,
++					   enum skb_drop_reason *reason)
  {
-+	unsigned long *new_groups, *old_groups = NULL;
- 	struct netlink_sock *nlk = nlk_sk(sk);
- 	unsigned int groups;
--	unsigned long *new_groups;
- 	int err = 0;
- 
- 	netlink_table_grab();
-@@ -938,18 +938,37 @@ static int netlink_realloc_groups(struct sock *sk)
- 	if (nlk->ngroups >= groups)
- 		goto out_unlock;
- 
--	new_groups = krealloc(nlk->groups, NLGRPSZ(groups), GFP_ATOMIC);
--	if (new_groups == NULL) {
-+	/* Can not use krealloc(), because the old buffer might be freed
-+	 * immediately, while lockless readers (netlink diag dump and
-+	 * /proc/net/netlink) can still be looking at it.
+ 	struct in6_addr *addr;
++	int srhoff;
++	int wlen;
++
++	srhoff = (unsigned char *)srh - skb->data;
++	/* we write only the Segment Left field and the IPv6 DA. The segment
++	 * list is only read, and seg6_get_srh() already pulled it into the
++	 * linear area.
 +	 */
-+	new_groups = kzalloc(NLGRPSZ(groups), GFP_ATOMIC);
-+	if (!new_groups) {
- 		err = -ENOMEM;
- 		goto out_unlock;
- 	}
--	memset((char *)new_groups + NLGRPSZ(nlk->ngroups), 0,
--	       NLGRPSZ(groups) - NLGRPSZ(nlk->ngroups));
-+	old_groups = nlk->groups;
-+	if (old_groups)
-+		memcpy(new_groups, old_groups, NLGRPSZ(nlk->ngroups));
++	wlen = srhoff + sizeof(*srh);
 +
-+	/* Publish the new bitmap and its content: pairs with the address
-+	 * dependency in lockless readers, which can pick up the new pointer
-+	 * while still seeing the old (smaller) nlk->ngroups.
-+	 */
-+	smp_store_release(&nlk->groups, new_groups);
++	if (unlikely(skb_ensure_writable(skb, wlen))) {
++		*reason = SKB_DROP_REASON_NOMEM;
++		return NULL;
++	}
 +
-+	/* Then publish the new size: pairs with smp_load_acquire() from
-+	 * lockless readers, so that they can not read NLGRPSZ(new ngroups)
-+	 * bytes from the old buffer.
-+	 */
-+	smp_store_release(&nlk->ngroups, groups);
++	/* skb_ensure_writable() may change skb pointers; evaluate srh again */
++	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
  
--	nlk->groups = new_groups;
--	nlk->ngroups = groups;
-  out_unlock:
- 	netlink_table_ungrab();
+ 	srh->segments_left--;
+ 	addr = srh->segments + srh->segments_left;
+-	*daddr = *addr;
++	ipv6_hdr(skb)->daddr = *addr;
 +
-+	if (old_groups)
-+		kfree_rcu_mightsleep(old_groups);
++	return srh;
+ }
+ 
+ static int
+@@ -393,12 +423,26 @@ static bool seg6_next_csid_is_arg_zero(const struct in6_addr *addr,
+ 	return true;
+ }
+ 
+-/* assume that DA.Argument length > 0 */
+-static void seg6_next_csid_advance_arg(struct in6_addr *addr,
+-				       const struct seg6_flavors_info *finfo)
++/* assume that DA.Argument length > 0.
++ * skb pointers may change: after this call, the caller must evaluate again
++ * any pointer into the packet data.
++ *
++ * This function returns:
++ *  - SKB_NOT_DROPPED_YET on success;
++ *  - SKB_DROP_REASON_NOMEM when the skb cannot be made writable.
++ */
++static enum skb_drop_reason
++seg6_next_csid_advance_arg(struct sk_buff *skb,
++			   const struct seg6_flavors_info *finfo)
+ {
+ 	__u8 fnc_octects = seg6_flv_lcnode_func_octects(finfo);
+ 	__u8 blk_octects = seg6_flv_lcblock_octects(finfo);
++	struct in6_addr *addr;
 +
++	if (unlikely(skb_ensure_writable(skb, sizeof(struct ipv6hdr))))
++		return SKB_DROP_REASON_NOMEM;
++
++	addr = &ipv6_hdr(skb)->daddr;
+ 
+ 	/* advance DA.Argument */
+ 	memmove(&addr->s6_addr[blk_octects],
+@@ -406,6 +450,8 @@ static void seg6_next_csid_advance_arg(struct in6_addr *addr,
+ 		16 - blk_octects - fnc_octects);
+ 
+ 	memset(&addr->s6_addr[16 - fnc_octects], 0x00, fnc_octects);
++
++	return SKB_NOT_DROPPED_YET;
+ }
+ 
+ static int input_action_end_finish(struct sk_buff *skb,
+@@ -419,31 +465,42 @@ static int input_action_end_finish(struct sk_buff *skb,
+ static int input_action_end_core(struct sk_buff *skb,
+ 				 struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	return input_action_end_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ static int end_next_csid_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
++	enum skb_drop_reason reason;
+ 
+ 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
+ 		return input_action_end_core(skb, slwt);
+ 
+ 	/* update DA */
+-	seg6_next_csid_advance_arg(daddr, finfo);
++	reason = seg6_next_csid_advance_arg(skb, finfo);
++	if (reason) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
+ 
+ 	return input_action_end_finish(skb, slwt);
+ }
+@@ -459,19 +516,25 @@ static int input_action_end_x_finish(struct sk_buff *skb,
+ static int input_action_end_x_core(struct sk_buff *skb,
+ 				   struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	return input_action_end_x_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ static int end_x_next_csid_core(struct sk_buff *skb,
+@@ -479,12 +542,17 @@ static int end_x_next_csid_core(struct sk_buff *skb,
+ {
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
++	enum skb_drop_reason reason;
+ 
+ 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
+ 		return input_action_end_x_core(skb, slwt);
+ 
+ 	/* update DA */
+-	seg6_next_csid_advance_arg(daddr, finfo);
++	reason = seg6_next_csid_advance_arg(skb, finfo);
++	if (reason) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
+ 
+ 	return input_action_end_x_finish(skb, slwt);
+ }
+@@ -771,10 +839,12 @@ static bool seg6_pop_srh(struct sk_buff *skb, int srhoff)
+  */
+ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	enum seg6_local_flv_action action;
+ 	enum seg6_local_pktinfo pinfo;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 	__u32 flvmask;
+ 	int srhoff;
+ 
+@@ -798,10 +868,18 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	switch (action) {
+ 	case SEG6_LOCAL_FLV_ACT_END:
+ 		/* process the packet as the "standard" End behavior */
+-		advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++		srh = advance_nextseg(skb, srh, &reason);
++		if (!srh) {
++			err = -ENOMEM;
++			goto drop;
++		}
+ 		break;
+ 	case SEG6_LOCAL_FLV_ACT_PSP:
+-		advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++		srh = advance_nextseg(skb, srh, &reason);
++		if (!srh) {
++			err = -ENOMEM;
++			goto drop;
++		}
+ 
+ 		if (unlikely(!seg6_pop_srh(skb, srhoff)))
+ 			goto drop;
+@@ -818,8 +896,8 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	return input_action_end_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ /* regular endpoint function */
+@@ -858,21 +936,27 @@ static int input_action_end_x(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 
+ static int input_action_end_t(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	seg6_lookup_nexthop(skb, NULL, slwt->table);
+ 
+ 	return dst_input(skb);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ /* decapsulate and forward inner L2 frame on specified interface */
+@@ -1447,6 +1531,7 @@ static int input_action_end_b6(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 				     struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
+ 	int err = -EINVAL;
+ 
+@@ -1454,7 +1539,11 @@ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	skb_reset_inner_headers(skb);
+ 	skb->encapsulation = 1;
+@@ -1470,7 +1559,7 @@ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 	return dst_input(skb);
+ 
+ drop:
+-	kfree_skb(skb);
++	kfree_skb_reason(skb, reason);
  	return err;
  }
  
-@@ -2712,12 +2731,19 @@ static int netlink_native_seq_show(struct seq_file *seq, void *v)
- 	} else {
- 		struct sock *s = v;
- 		struct netlink_sock *nlk = nlk_sk(s);
-+		const unsigned long *groups;
-+
-+		/* Lockless read : netlink_realloc_groups() can change
-+		 * nlk->groups under us. The old buffer is freed after an
-+		 * RCU grace period, and this walk is RCU protected.
-+		 */
-+		groups = READ_ONCE(nlk->groups);
- 
- 		seq_printf(seq, "%pK %-3d %-10u %08x %-8d %-8d %-5d %-8d %-8u %-8lu\n",
- 			   s,
- 			   s->sk_protocol,
- 			   nlk->portid,
--			   nlk->groups ? (u32)nlk->groups[0] : 0,
-+			   groups ? (u32)groups[0] : 0,
- 			   sk_rmem_alloc_get(s),
- 			   sk_wmem_alloc_get(s),
- 			   READ_ONCE(nlk->cb_running),
-diff --git a/net/netlink/diag.c b/net/netlink/diag.c
-index 61981e01fd6f..a18cdf09ad6b 100644
---- a/net/netlink/diag.c
-+++ b/net/netlink/diag.c
-@@ -12,12 +12,24 @@
- static int sk_diag_dump_groups(struct sock *sk, struct sk_buff *nlskb)
+@@ -1506,6 +1595,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
+ 				struct seg6_local_lwt *slwt)
  {
- 	struct netlink_sock *nlk = nlk_sk(sk);
--
--	if (nlk->groups == NULL)
-+	unsigned long *groups;
-+	unsigned int ngroups;
-+
-+	/* Hashed sockets are dumped from the rhashtable walk, which only
-+	 * holds rcu_read_lock(), while netlink_realloc_groups() can replace
-+	 * nlk->groups and nlk->ngroups at any time.
-+	 *
-+	 * Read nlk->ngroups first : this pairs with smp_store_release()
-+	 * from netlink_realloc_groups(), so that we can not use the new
-+	 * (bigger) size with the old (smaller) buffer. The old buffer is
-+	 * freed after an RCU grace period.
-+	 */
-+	ngroups = smp_load_acquire(&nlk->ngroups);
-+	groups = READ_ONCE(nlk->groups);
-+	if (!groups)
- 		return 0;
+ 	struct seg6_bpf_srh_state *srh_state;
++	enum skb_drop_reason reason;
+ 	struct ipv6_sr_hdr *srh;
+ 	int ret;
  
--	return nla_put(nlskb, NETLINK_DIAG_GROUPS, NLGRPSZ(nlk->ngroups),
--		       nlk->groups);
-+	return nla_put(nlskb, NETLINK_DIAG_GROUPS, NLGRPSZ(ngroups), groups);
- }
+@@ -1514,7 +1604,11 @@ static int input_action_end_bpf(struct sk_buff *skb,
+ 		kfree_skb(skb);
+ 		return -EINVAL;
+ 	}
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
  
- static int sk_diag_put_flags(struct sock *sk, struct sk_buff *skb)
+ 	/* The access to the per-CPU buffer srh_state is protected by running
+ 	 * always in softirq context (with disabled BH). On PREEMPT_RT the
 
 -- 
 2.43.0
