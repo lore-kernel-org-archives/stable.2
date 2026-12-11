@@ -1,89 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008094;
-	b=TlkTw9g16fY8+Jg/C/9ldiKiBDLlPDWQMmL/uArSbeBWgQ3KI83AX86bFOc/iNqnBMv0
-	 6JLktLPsb8Vxsu8Jf4NED4Lnb23U2V4sdGZCSDnWjDtn7KR0d8CChvSQKwy0TKm3KwyMa
-	 JtPSReN+ZPXBJFUFeVslGOznLd/0XQ5wV/00kqI7Bc8X/J1Xpe2lkGhDAJo9rs57ql197
-	 87Bl3cX3Qa4S67/TaQbIDdHsPgvHV8DsCbSw+pHMWy89aazSn8CZUKSMWQttDpa6nSWvt
-	 T0MoRHTAGGMkD4Yovb6HcuC9YyGvJ1iyd0Z490j1Wy8kohp6hq0zhwGl/YMOlqsan4g==
+	t=1797008200;
+	b=jQbehyHoqkmpbDff8lLW7TE+PVdlrcqJZ72nEx4pxdN/k0DGWJKaqB3NI99DhWnxNWbl
+	 ZFSYxkc+H3rqqISqDmkVRAPwno2cfqLHSO28G02WGerPbtRRcqtRUkonVvH9xM/1xxT5v
+	 rtEpLSOnUY/eJ8AamzRMTvNMn37Lm/xhzZBVs9oLBrVcllH5WMzOW6NxyoRFmSLQ7/KiM
+	 1RXuXPA8FTihrNBU7rURJLM0MKyzbbksyl6+vuOzsb9rBsb9x30bVyhAGVRYPo39qQyRI
+	 l6oWJ5aXGwHeis0XVz7b9si9U0v5WiMxTVOMQJ1qZXysTzX0yUODBM/OUC1GdJXvrCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008094;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-	b=kmU0aa8hLiY2H8CCkKbNomzq04TfatwDBX+nJSD43MtWDPC/Ov62i2yMphK8cWcSgpU2
-	 im9lqUVWMk9+zCRHij1X8qULFOCzACE5Pp7Wm04MEUg3G/ys+BGQogoMNSWTyETCl9gl6
-	 L1TR6/FPOwSlk72Q8AvRYPYSohsYSyP2qVlug2Mr9SuDahWMRR7EL84KggPGHmS1iqn6M
-	 XERkbiVDs7I33Ap+yhyAV0AjGgfK4gN87MNKiIzfjGDtekmQ4QOuXYMt279QLhuWdqPCb
-	 ElvxXDHudK5jwC1I2zmBoq03VuJDlfrBFVNUyPDSdQw6qzwLlNBGcGqzOp5U2gUGKzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008200;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=4yBV8jMBr9pbrXqXIn6yqcEWpR82ccam33aVm2fFj+8=;
+	b=Otiz2/t8BhtXi9lT1D7K+vQwSYcEs4v/WoqaVRifGBbtzxLgnzowijb3d7zWvdtMRF62
+	 7zEg4vbHNVhoripnx8CA5V2LgxRjtZx0X6rEzezrj4hOxjgLLHcFuKINELXWdbSFDCl89
+	 w4WdDPi0GdBSw1zb+MQbefFZRYAN6Gq8yjihQ9SeNwt/WAL/82lVBJtElL/1v4tcRUBRl
+	 qIUYQnWuhqZIUog+AK1tbqw0zD3WNLgSi8z7IhKC3uxW/LqqeGScWFSj647h895PPxHZA
+	 dytlLX9XqB7NgpF+i8DxnzXVnKumDfSQT0d8PrqLUsUfTjlXifMNok6niR7EXZ1tZ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=M6qgMmhx;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gSVGIIDz;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9366A606A32D
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9366A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A14606A31A;
+	Fri, 11 Dec 2026 16:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=M6qgMmhx
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so870506f8f.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:54:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797008092; x=1797612892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-        b=M6qgMmhxrWADYpSz1yiud0rTiSNDQA7/X+JPhpkctOUQ1HA9HbKADRfBrWS5e515bq
-         K5tQbJM7CtY4PneJ+WvmvjN7OpJpuXDJmKwonEI8oQGEWROucWSzAozJq0ZwFsIAxrIp
-         fu+5Adcnm6I+2Jyse64ZVWl/sGags0Rwm1B5o8yy8yAQQTTO4nyX9tvy2B8/CfMe0Oh7
-         mwdfQMR1gT8FV7FK1tTmQYa2knUSPPje0yr5SEP1OHyp3Hg8TA+Qz53KNiNkfcLXQczH
-         D6g3bL+QGqMI3Fmf42UuPi1bGTYOpbuCvVi7QiPkMPfe/rBNVc9DaWszALfxCk2T6uLo
-         tUUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008092; x=1797612892;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lTr23pHMxl7Rglc1r5bhYbHWbQKLhyX1V5xW/88lSgc=;
-        b=fBrexJCQ2gzbsw09fU011cVFHJ8uPJZzh4T01tl0GZ1UViVn9rtZTw2syoz5wFTEwL
-         OkonseArXABNy3v11jokpR66PNahw/27Dk5LcbnzVjRGPbZcfdLrez0SE/801pksPRhu
-         6V6vrPtBRFAofYS444XGYo2iOCJSu3edsqUOMgVKeX8BEQ/+Jpm2EPEuYvXeuvjjuvKX
-         boG6BJyGYDL9nJ7v4qterC94xOD2Z4nyVl/CGomjFFa1Y2QeE682OpVXR44XsY3hCIfL
-         14JGpPSlvW4gf8t+0nttamfQPzIFqmY2RTLC+Wz9R7SPZCCs2RwC0a9s1g6Woea/nCvh
-         Oncg==
-X-Forwarded-Encrypted: i=1; AL+hErFsbK3A//q+oJLNq1G8xwrSsY6HypEQW1BvbXlTQRIV7B3xjSp30acAeKyiBfDJchnPa4o0750=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOsYfmY7YVreP5c1YT/gkKf3wppv78Jhfzw6EG81L/WZhS8uhi
-	RByANNA8+S3P93GqU4/08ka27xKUll9hxvB18WBxkD6b35G7LGyX6Gc=
-X-Gm-Gg: AZFdTZc44FyBpGKtY7j2Cb8HutDxIWXB/PwYCAUUg9YPi77tL2PXtWrAMFwvW/lcHzI
-	OwCvg3KqpBjXUgt4vyiHwnjvOsILSRnlM7CfQg6c6B0LCnPVan78IUBV0cwY/3nc0eWj/zA8PmV
-	Qs2Gi41hJwNBFv/S5JAxGA0C1PECma9bZHMtNCq5b19JUm3xDAz517bvnhBpIpmk96r/+dbaqdg
-	ljAnalT3Gi9xry110G3Lj6Cq62NWdsFY/uy5Y1v61h0I+93wnZjS7thePVLFMRrw5zmb9T5jNW3
-	63BVJ4u9365RfEshOHOXVeODP85D6arGyZ0imB1AMl7oh5WHrG6W4O0UZZJyVCtsHOYrWHu98OI
-	tfg/c0rFAjYCVuT/KpbuKu9mJLEEwG0nFB8IjP/gT9+s/nZGXz+Zd2b8mxgdSYGP6qI2B+d3NDk
-	JvxEk1ga5JO7ycfZ10erVhdZImycLxqGYyeSlwedstL9tTtNekxQGcLFHPldOe21tV5WSsI/VFY
-	pkjxfDcff57KYiNiS925uyqLH2tiOrxB6Kwyb+3qrnEujRuPqnQwMIkX0wTHD1wLBPGTZruE+kr
-	UHmqIbBVbPvKxlYoYL8uJxaQrLY3Zak0roxsXsdHn2ClLEqK2i7c8LpOVAOhNt666njvwZIf8ws
-	jXUud
-X-Received: by 2002:a05:6000:984:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4e33f031f82mr6067906f8f.42.1797008091859;
-        Fri, 11 Dec 2026 08:54:51 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342fc23f8sm7198762f8f.51.2026.12.11.08.54.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:54:51 -0800 (PST)
-Message-ID: <ef364fcf-0f0a-43d7-a140-02a19ec73be0@googlemail.com>
-Date: Fri, 11 Dec 2026 17:54:50 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=gSVGIIDz
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a09a03a;
+	Sat, 12 Dec 2026 00:56:32 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: mchehab@kernel.org
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Sangyun Kim <sangyun.kim@snu.ac.kr>,
+	Kyungwook Boo <bookyungwook@gmail.com>
+Subject: [PATCH] media: ngene: initialize locks before requesting the IRQ
+Date: Sat, 12 Dec 2026 00:56:24 +0800
+Message-ID: <20261211165630.1905331-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,43 +56,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.226654407@linuxfoundation.org>
-Content-Language: de-DE
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26608f30803a1kunmfc1680ade758b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTEIdVkoeShoeHk0aSx9PTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	JKVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=gSVGIIDzj0uPLdWSD7rbtm8QDqWHFOfI4aqUwux1+ggVADaUOo8nxM0tFUKVzZuvv63ZSJ+pesM8nre5jluqGWKRkHkGvWfwJsI46NYTBTlmjATZVKmLKop7AjvRMXOp5mUBnRSgJ16pVE/M1cb6Fd+ZGox28Swr6K665zp8bnk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=4yBV8jMBr9pbrXqXIn6yqcEWpR82ccam33aVm2fFj+8=;
+	h=date:mime-version:subject:message-id:from;
 
-Am 10.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+ngene_start() registers irq_handler with request_irq() before it
+initializes dev->cmd_wq, dev->cmd_lock and the per-channel state locks.
+IRQF_SHARED makes __setup_irq() enable the interrupt line before
+request_irq() returns, so on a shared line an interrupt from any device
+can run irq_handler() while those fields are still zero-initialized (the
+ngene struct is vzalloc()ed). With BootFirmware == 0 the handler
+immediately takes spin_lock(&dev->cmd_lock) on that uninitialized lock:
+under lockdep this triggers "INFO: trying to register non-static key",
+under CONFIG_DEBUG_SPINLOCK it triggers "BUG: spinlock bad magic", and
+on production kernels the handler silently operates on an
+uninitialized lock and waitqueue.
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+Trace from a v7.3 lockdep test kernel with an unmodified ngene module
+bound to a QEMU e1000 PCI stub via new_id; a test module raised INTx on
+the shared line while request_irq() was registering the handler:
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+ INFO: trying to register non-static key.
+ CPU: 0 UID: 0 PID: 95 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  register_lock_class+0x6ae/0x7a0
+  __lock_acquire+0xa1/0x1c40
+  lock_acquire+0x187/0x2f0
+  _raw_spin_lock+0x31/0x40
+  irq_handler+0xed/0x360 [ngene]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_fasteoi_irq+0x15f/0x3d0
+  common_interrupt+0x79/0x90
+  </IRQ>
+  <TASK>
+  __setup_irq+0x6f2/0xd60
+  request_threaded_irq+0x152/0x210
 
+The lock at irq_handler+0xed is dev+0x410, offsetof(struct ngene,
+cmd_lock), reached while __setup_irq() was still running, i.e. before
+spin_lock_init() executed.
 
-Beste Grüße,
-Peter Schneider
+Move the waitqueue and spinlock initialization block above
+request_irq() so the locks are valid before the handler can run. The
+request_irq() failure path is unchanged (it still returns before any
+further setup).
 
+Reported-by: Sangyun Kim <sangyun.kim@snu.ac.kr>
+Reported-by: Kyungwook Boo <bookyungwook@gmail.com>
+Link: https://lore.kernel.org/all/20260610111812.669938-1-jjy600901@snu.ac.kr/
+Fixes: dae52d009fc9 ("V4L/DVB: ngene: Initial check-in")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/pci/ngene/ngene-core.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+Tested on the v7.3 shared forensic kernel (commit c03c1a14507d, KASAN +
+lockdep + CONFIG_DEBUG_SPINLOCK), with the ngene module built
+out-of-tree with DVB support: with the unmodified module the interrupt
+hit irq_handler() before spin_lock_init() and produced "INFO: trying to
+register non-static key" in 3/3 runs; with the patched module the same
+setup produced no such report in the negative-control run. No kernel
+code was modified during reproduction. On torvalds/master
+(b83b037f934ea2bc) only git am and checkpatch.pl were run.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/pci/ngene/ngene-core.c b/drivers/media/pci/ngene/ngene-core.c
+index db6796240bce..2a5fb19ffb0d 100644
+--- a/drivers/media/pci/ngene/ngene-core.c
++++ b/drivers/media/pci/ngene/ngene-core.c
+@@ -1314,12 +1314,6 @@ static int ngene_start(struct ngene *dev)
+ 	pci_set_master(dev->pci_dev);
+ 	ngene_init(dev);
+ 
+-	stat = request_irq(dev->pci_dev->irq, irq_handler,
+-			   IRQF_SHARED, "nGene",
+-			   (void *)dev);
+-	if (stat < 0)
+-		return stat;
+-
+ 	init_waitqueue_head(&dev->cmd_wq);
+ 	init_waitqueue_head(&dev->tx_wq);
+ 	init_waitqueue_head(&dev->rx_wq);
+@@ -1330,6 +1324,12 @@ static int ngene_start(struct ngene *dev)
+ 	spin_lock_init(&dev->cmd_lock);
+ 	for (i = 0; i < MAX_STREAM; i++)
+ 		spin_lock_init(&dev->channel[i].state_lock);
++	stat = request_irq(dev->pci_dev->irq, irq_handler,
++			   IRQF_SHARED, "nGene",
++			   (void *)dev);
++	if (stat < 0)
++		return stat;
++
+ 	ngwritel(1, TIMESTAMPS);
+ 
+ 	ngwritel(1, NGENE_INT_ENABLE);
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+2.43.0
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
