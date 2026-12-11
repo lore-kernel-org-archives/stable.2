@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973617;
-	b=O0ymZtkKKCafCzeQ4QbpuzBK9mL8StYnP21VeTu0zT+pJEtiQ4LRHzdkiyFvbgaAJAmw
-	 hlO3MmxHNW6XjEA1fU6NxW5z0P9VY8XGiXtvEW7AJGTeRt9JEuM1+zizd6d67Hsb0SE3P
-	 3uv8jYNj+hE0H2krYxoRS6nokY36g3ZfiDZKzRgJYSVrVvls/A6llMEy0XEUWRQo8qElc
-	 Z+dlR86dMokqgUNnWa6iXwFYL69ZYLwn9ha9BTU68hEXDLz4PEOVu3m6tbxxMR4FZJIWf
-	 PXzLmxnBN5HLg96prgdRnX7ImhUZwFUXE/ktyldlJQdrnyt8FGx7hgyCY6UYy5qPIVg==
+	t=1796973641;
+	b=10yuGGKZ2n7OomuhtKMCdGVkONrhxP/OhQYAqeIn7e/GN+Hm12UUZSQwehfxwaaaj5A2
+	 4SWX6bUAv1l60jm9rJKFlGoc4V+MPwtXPki7s99YLTFdHxTuZWbximK+BZRvTgVhw9QPo
+	 4lCxHODTWCmN3Z86bQpYoyW2LQu39EuHMXBQW5L6+NFEdptQRGpj/TBIjQCi/QymVcayd
+	 O7NZ6vpEyTCQGje/cJ5Z+uAu4VQwyC1V7H4+10LZoEcB8w95YpZgfhKyVcAW56lJso9ut
+	 61kGdAuhndkBtEDEJWuoBxmXo2QUZb91RXDG/KrN324dK9aDos5brbf8AW/n8wazMiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973641;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=D0b9Zc+2L/yi8gaK3gbkINjJGsKHBkKvHzFt4KqZ6BQ=;
-	b=4e/NqmnYz7ULUy3kPiZwV/XWK/vvwmsCaLa0tG7HMrpyGOkJ3G5NRfByj3OEWYmtFI6S
-	 N6nHS8WF+qbVdi3fnijauhpzqrn9HR6dMgjMfghGuWC3tyt/LlBetW0BdRqdo0zGbybmM
-	 Pcrrh2EfvE6dK9qKIfc+7tKrLOYeSg8/M7fdgzL7btDe6OBymeDgUEy9US5I1HohvE2lR
-	 ZFj5Uz4dl53nH3At/xHUdRNmkotuZM47Hz+awsBxqo1Mn+9cMscDp1JMHdPUT683G/7yy
-	 fE907d5YydKXVkhTlQtxZ8pZ0A9ItL1hnS6CeTzA9ioSvUoBHfxWc2bMk+yK1/Zkngg==
+	bh=wx6da51bNDvwUQ4xiGzULKixb2T2tbAy62Z9JOB2yU8=;
+	b=4LMc5XErsKEimF65U1Lii27iGewW1+fqK9ND0vUBeFEBtnZ/GXiGzg8Jzd+XSFfYeH0P
+	 3bxAhuR4mnoBdgoIBLfPIu/INem0qmqt+AT720yN3FGo9qykNMFfqlVlkNV9Xsvnw/zli
+	 SQ953kXKVsfOYdV6/FVFhmHfei8CGfV3O2ThFiGF9AYeEiEVmHAT2Td5n0WM7Ah82k7ns
+	 WmPxFj3cC9dpap9eW8W6ppx1eKtEq7ABxOWd0q0z5UqKdg2Vkh6JsN3jhcjS6hGtyoI59
+	 aHU6DWmI6dU29wDOegIaD8/YiMoJqBKzJ4lAr5Ionwqxl0R+u/95U93jXuudpSkplvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px52FYMH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SLiyKQ/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863AE606A693;
-	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8537C606A698;
+	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px52FYMH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F491F0093B;
-	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLiyKQ/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617801F0093B;
+	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973617;
-	bh=D0b9Zc+2L/yi8gaK3gbkINjJGsKHBkKvHzFt4KqZ6BQ=;
+	s=k20260515; t=1796973641;
+	bh=wx6da51bNDvwUQ4xiGzULKixb2T2tbAy62Z9JOB2yU8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Px52FYMHV+DUQu8BEuCUDc6c4XnDXL5G/j8nW+4pvcuIAQkJgX1QaYnL0hpBWRcRC
-	 3zG1GX5+5+Ybu/FNqb/Md89hw/CWJ2cKdbSA4DiP7mR5B2Faux/SXu0p7SCiPoJPF8
-	 EVsithH5iaA6hS9hm4FUHFFKoPWm+pjBGvk2HiBb1RSrOtQovnr7IntgBJMlm4COzC
-	 +S4UcFcURXC2QKJdty8ZCI/3dfrAA+UuTUqSFNlb5YSLaxcblr4faPzKE50Y6W881x
-	 4c13QiJBTZZKmLNN70TM/SUqH5N2DVNUQQoTg/4fweexr45UIzqmbsF2Iga/+wyW4U
-	 6BmcQAXj6Sv6Q==
+	b=SLiyKQ/QYYjU7rXdYSfggZkO/PRJvScwLglEfHnJmSIvdNMLQaTzjIo4fpx9CjC3K
+	 mki9MVgG2WB7xcy3vPqGx+5uKIsyJiqG7h21NiTn5AtK7ssJMCZIjfUIY/w8hZ15eK
+	 116h7RCuW11u95xrBSZoPKxmn4gS1JrJaF8bpYRJv/jNwfjCAPKjdPBkQdjWA7sAH3
+	 sqP9Iq1GQoFCpwhfILHFaTjsJX1BNRuPNF3JpaSWpcqSr7Axsg7Fxp73nXtHMOhAel
+	 CV7junywhtgffrgKB+CqrJMINaquFZhmYBPEsoNmjHSE7pQ5VEbS+QLBVQh5RLWXFo
+	 zWPEpUOKDVpBg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599FB380044D;
-	Fri, 11 Dec 2026 07:20:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599A7380044D;
+	Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,48 +54,39 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH v2 1/6] f2fs: fix to clear SBI_IS_CLOSE in
- __f2fs_remount()
+Subject: Re: [f2fs-dev] [PATCH] f2fs: log the inline-data inode before
+ dropping
+ its reference
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179697361589.4142832.14036904425904301032.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 07:20:15 +0000
-References: <20261208085814.1779213-7-chao@kernel.org>
-In-Reply-To: <20261208085814.1779213-7-chao@kernel.org>
+ <179697363989.4142832.15654395250273071586.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:39 +0000
+References: <20261207071104.3790955-2-chao@kernel.org>
+In-Reply-To: <20261207071104.3790955-2-chao@kernel.org>
 To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
+Cc: jaegeuk@kernel.org, vulab@iscas.ac.cn, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
-This series was applied to jaegeuk/f2fs.git (dev)
+This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Tue,  8 Dec 2026 08:58:15 +0000 you wrote:
-> From: Chao Yu <chao@kernel.org>
+On Mon,  7 Dec 2026 07:11:05 +0000 you wrote:
+> From: Wentao Liang <vulab@iscas.ac.cn>
 > 
-> If f2fs_sync_fs() failed during remount ro, we need to clear SBI_IS_CLOSE,
-> even filesystem has already shut down.
+> gc_data_segment() calls iput() and then formats inode->i_ino into the
+> error message.  If that was the last reference, the inode has been
+> evicted and the inode number is read from freed memory.
 > 
-> Cc: stable@vger.kernel.org
-> Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
-> Signed-off-by: Chao Yu <chao@kernel.org>
+> Move the message ahead of iput() so it is emitted while the inode is
+> still pinned.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev,v2,1/6] f2fs: fix to clear SBI_IS_CLOSE in __f2fs_remount()
-    https://git.kernel.org/jaegeuk/f2fs/c/b46518f002a9
-  - [f2fs-dev,v2,2/6] f2fs: quota: fix to recheck quota flush after taking node_change in checkpoint
-    https://git.kernel.org/jaegeuk/f2fs/c/a7105252d5c9
-  - [f2fs-dev,v2,3/6] f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache
-    https://git.kernel.org/jaegeuk/f2fs/c/413cd6cf0574
-  - [f2fs-dev,v2,4/6] f2fs: atomic: fix to avoid preallocating blocks in original inode for atomic file
-    https://git.kernel.org/jaegeuk/f2fs/c/5306ed022942
-  - [f2fs-dev,v2,5/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
-    https://git.kernel.org/jaegeuk/f2fs/c/6e152a19aae3
-  - [f2fs-dev,v2,6/6] f2fs: atomic: fix to disallow shrinking atomic file via truncate
-    https://git.kernel.org/jaegeuk/f2fs/c/e3ad390f99b1
+  - [f2fs-dev] f2fs: log the inline-data inode before dropping its reference
+    https://git.kernel.org/jaegeuk/f2fs/c/898434385bb2
 
 You are awesome, thank you!
 -- 
