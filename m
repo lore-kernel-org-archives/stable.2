@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961495;
-	b=MUa2n4kWx/Gf8wT/EUsOXRnbubnuN1PFbK9+03TKsUkdkmTfywWgBzd7iRRFR8v0cvGA
-	 7jspAelOzm780APkGcpULxGlXvto1XIayIKHhtAYTCyncdcdbK5oODGFToSteL7hXKRTR
-	 +WMHqLpsWNNDFLJkkb93Tz+co4982xhHMO8Xsz1rRe1DSIocEtGpXg5k9Fkq2WYf4ypnd
-	 DYR0VTCguNBfwsLkVZr1HYh2CqiCyXr/j7nLtmo3BOwMknouBwvMXMaaeAKJ7gA0xf0jB
-	 iU/GDicGM2NaSyHwUBppk6O6G5c3V2fwfrIc8sRceI1Z2i53/VBAh9PUsGAdQKiljjw==
+	t=1796962779;
+	b=uRjQ8RS0wXPp4pBEcrZMtT2iuFmMvJFvZuQeJbar5X8g7TXP+K7oHMER2l5fzyDxAcjZ
+	 FZiozu20qmUV/QgnRpGMw7Br1M1m2c0YYGIZIzXRWutzMC/aqzHKNihUQ+rPnsoFdePqY
+	 0KMu89/iLW2CXp/meLMi/1r+Mvx9GglWTCs63vowq+QClUHl8HyKFLtI/2dciSNWsnfHi
+	 VEyf5KtS5TtBwX/qZLTBpUIQ7hFXrrZmgo/BLlj3jqyqqfWbSl8mdFS5hrUE4zXiVmtzN
+	 7ydy/GFibnO8dvT6NRads3z9YR49/Zkq7/Fyp7g34eO8QN1/XOQ0ghOOsog2acJBcrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961495;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=SQv2LJSMIYhYLGLYKB7CHFsH4JyVHf4nN/+SnjKin+U=;
-	b=n0uMuWoIUhNYSRQLWtXn1/QRkrAq/KCBW7LJdfQjlDOPswhKKkWtVkHyjIKtx0/zT9lU
-	 zi2snFdcbgSgO/rT/gzoLWs8RE/RAI1MTFA5QquwFpxfRPSKeiUI9KI+JovnlSog1w7+H
-	 lX0GVKQOPM3XHOTbfuEbJ5kLk2j4Ng1ZDNpJbOSsPM9fNcxqJz/ShcHV3wrThXJMC5wTv
-	 iWtspgmgVhbpnZfIPiO/YZLHI7S4ufB+vTjD2TzSGJvoHa57wkOu9sqDWAnhQJqflvE/b
-	 PeNSs38SJFk404lSohdx6embFI3Dx8chEtU1TKXlZV7pdpYqCgF/OLiEJZn7s+d0wCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+	b=qvQAFadh54G6myaA30O24rMNv8f/t2b2ZmPZY+3VUwoYbiCF/TPBawg8AgCG6LmUR0UQ
+	 tJtNR0jh7MDWBYyDcN9tQONaKmJO8WHHufjPjyVgeFM8YWWzrGTXHt6sE7HsSjwZet9kQ
+	 9yKjYor1bCn8KqUgcNFNGfTjemUZC3KHj4VA/k87NnPFwtK4n6A1GRcv0eA6huJ1pVbqK
+	 HzMYpe3YNCQbx4vAyYAEj+rj5jayNBYpKxEx5yyFn9MfkBE52JJCjOCmBRAAIJiPndWTX
+	 GxnxzJKlAMHLgnWJfS7vlJ6H9APnGYHA5W4ZJgVqiBl2CCy87non70CjHdjoOg6Ey7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MUcgdrvg;
-	arc=none smtp.remote-ip=67.231.156.173
-Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB23606A31A;
-	Fri, 11 Dec 2026 03:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE488606A682
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE488606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MUcgdrvg
-Received: from pps.filterd (m0045851.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB30Rjf2067997;
-	Thu, 10 Dec 2026 19:58:01 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=SQv2LJSMIYhYLGLYKB7CHFsH4
-	JyVHf4nN/+SnjKin+U=; b=MUcgdrvg424VhO5sYMgDvwoIk+12xCBDdzSQxOEyN
-	ehJXMAPNLPJchKZe99quywtiurI1jSR/iDQp88oTxG6kQwNZaAVS86DMP2NtsoQq
-	oR8UdZPzg1c+x+rmDD77ndYRmNk4Ozs29lL5h9P03S3XAYoQZ6LDc8DXVUr3Qldv
-	SKDAhQ53+XDlmaFtCrMKfzqcxxsWyFy1aq6k42vzyQyO81ZfBmFoVDDZrPypOWz5
-	L+H+e4u74EUB7kt33Ew0QLqB7QfJrCWJtPY4WWPHS90PL4FPSPbrQjm/HY1aUzJ6
-	CKxOfrIf69qD/lEBBco5j7mtx6qiIoH0OqcW0lvfbFQtg==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jfs6c5755-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 19:58:00 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Thu, 10 Dec 2026 19:57:59 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Thu, 10 Dec 2026 19:57:59 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id 40B0D3F7080;
-	Thu, 10 Dec 2026 19:57:54 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:27:54 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
-CC: Sunil Goutham <sgoutham@marvell.com>,
-        Geetha sowjanya
-	<gakula@marvell.com>,
-        Subbaraya Sundeep <sbhatta@marvell.com>,
-        Bharat Bhushan
-	<bbhushan2@marvell.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S.
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        <netdev@vger.kernel.org>, Suman Ghosh <sumang@marvell.com>,
-        <stable@vger.kernel.org>
-Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
- the CN9K refill
-Message-ID: <axt0wpoYojbHFuS1@rkannoth-OptiPlex-7090>
-References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso241882f8f.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:19:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlemail.com; s=20260707; t=1796962777; x=1797567577; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+        b=tL7FraHMr8/7mUZlKE7vVoa5+w7O2aKv8gGyeCVWuhTPmGBHKOFbV4d2geVig9/lYs
+         gnv0qHqhjpc6lG/i/xWcdIT8OVPZxcMoS0XyiwmtJ1f/KWIQIMFySjKpgbuvmtuzKbJA
+         cnEt/cLCR2wydhsPE+5uNkk9qIboMKLJtFan+aQLTK+uphvTzEpo4Up9cVRT1qjhQ5cm
+         1WgqbyybEecD/87XmuYT+TXfq4SxtgvEE/OUtkVghmbqyXhUsHThr1/WiIHgTu9Cl1dD
+         /JwOtYvJujTEwqhfZ7U8GOBb3G25AnANl04r6CeJ2QojTGijDxsmv6haU9NPWHmJsS4y
+         BpSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796962777; x=1797567577;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
+        b=TOzZmL8W2f13Sm+rNI2rPSR6yHowZsCFZ04rfwacn2+zsyxVz7IPwM4v0s/lz7kuWa
+         4KgOn2LsPjR+6WVm30KC41bTqHo6EHALgdoZpIt6kiwCYTFerokJq9xzc/xWtLLQgU+c
+         065gRDbvq6PBhF9B//hvssE7d/6+WxH3TKh3SEMloSwlPniILo8DPGcUbg6Fz2pZfXtF
+         i8D2Q4vy/vUis01MA95vmSmR5dSLmqiDFtg/iTt0fPIm9mzdqES6xaeHeh0q3nTdqYPf
+         dYmGZ8CpJU9gjHaj+gJ+POoQ3OfqKxq8QDECbtq4ZGX02YdZrtsbpKaPlZ5Q/90eTTCz
+         4c5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHFwergxDtFN4bfBh/kp1EI/A7HuTOFPxpO7V9vCFRyrdYKsLVPBjYFfIH/9Axvr5g5asVtHkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5uwptrHKNl0otGgOJU4bMt4sDvHC41JR/2ShdpfcDYFQclr6M
+	mgrxf4SvwipKQ/aYlCUD4i2JHa+0lRDmw72PUz9Hfa3dUrun9Z7JBS4=
+X-Gm-Gg: AZFdTZd7trGPL0FbbaHMHPwn/ye1LZYttOYTSAnrjSSDEI+Ag6T7rK493PSDshcH9VP
+	FZEjoRhm5HPWWzwbUzf8W5g5RJJfiBBpINalANmXEXWjE4iv9/GTV2tirnIo8SnAphy0Wo8avIc
+	lf34yfl0oVgXA73btVS5gGnOBk0dIjSB8OklabHW05aLTNkJq7AZC9GSisesaoCcvDdqIaq+L6p
+	1OHunfzRq7EzM0kvF5WL+/R5k0VyTaLj7mwIcicI2/TyrBl0tNCckEjI7FK1oc8Aa6OGNRRyZlz
+	HWuAQvZS4Q9cR21UnQ9ej+JgFq62KHAHndut68rkyQgg1ccWEJiBY5Y4WjV10iWOrPHk4vKfVri
+	I7lfwycjOFB/+BSi3B2yP3T6KtrjNKFKzp9QZVZLTsRM4TLwcyLomS4j+1PD4dVonCvfCpsg3pC
+	bgF7GkFqgkUhva7e/PFbwG22eNKBU2dgtESDcYF8tACOqsbZtGsGpHolhyWkbQXl0cYZifh7Khu
+	Wyvq7PuuRHuqAIk/Rhtxo5aThNm2chKN3y9cD2o5ZAx9xf4d0Ir7AL6bS1y1IxOG9sED/IRRzYQ
+	922rPJVbndc/uoLDzYvIAJYiiwTSxeuAKVeroUUBCtlm9NxQ6943Nmy253AsRQywad3gsDsVdVN
+	uM43i/qYnCtfYmejtQKXaAVvA6A==
+X-Received: by 2002:a05:6000:4810:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4e33a13d47emr2001968f8f.4.1796962776967;
+        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm2813512f8f.55.2026.12.10.20.19.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
+Message-ID: <3303abaa-34f0-4045-a835-1f5cb99e7c2d@googlemail.com>
+Date: Fri, 11 Dec 2026 05:19:36 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,76 +92,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX2yJuUNa21P1v
- KinUA8LNDGGzUq6WsGW3g8qHdF73fHNcBz5EQ/JA1pHWVpH0ARaZMlGw4oW1fmSCM1BAJpLEHML
- cQA7phEaoF3wU1gIPf4hJzAR7L0J92k=
-X-Authority-Analysis: v=2.4 cv=WdOZ+EhX c=1 sm=1 tr=0 ts=6b1b74c8 cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=QXcCYyLzdtTjyudCfB6f:22 a=pGLkceISAAAA:8
- a=VwQbUJbxAAAA:8 a=M5GUcnROAAAA:8 a=Vudaku_2C8T0F7af610A:9 a=CjuIK1q_8ugA:10
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: 1OhkPp-aDGX7CsrVnKwbAyw8ozHdn6z-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAxNSBTYWx0ZWRfX9jz6brOsj2uC
- 4wtd4ZSOOa9b0Yx8I6am36fEAw3dOk2Pg3ALfV3u4bQ2YJVga7AgDgzSzkBxjcj8ZFQvlC/hdQ5
- 6/95NSzL4jQmsJ9/hWVfWcYntPbKBibLS/R9GEl14CjntdYHt/CyPvJI/gT+Yn9gUDSuQY/6Yxw
- DAB+AWMAjrfkLNpBKvBYi592H+TZuDKHYndgBZGZUbLPSqEEYxpxEajl2tGwhU8WQYyk28Zd2Br
- QGl1TIUpOIy3c6AITES8Y8smHODCsADLPGjKG91+TUkI5WPREu+bymyBXwte+DMcO1GQ4k01MLk
- 3DiPzWwzfYYmGmlmp4WRY5MRyZIDV6wxsHrE9oZvymDu9lN186iCtq3Y4XNVJiMJTAFhAg85PKe
- no+P32goid1TZkXDBiFrcp4GS17x3+gVQZ0xkQqTzFZ3c6mcUYh3+c+JTqW9jaZ//VEC5utfH5A
- yxQAUWO1Wsopz+UFb+Q==
-X-Proofpoint-ORIG-GUID: 1OhkPp-aDGX7CsrVnKwbAyw8ozHdn6z-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_01,2026-12-09_01,2025-10-01_01
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
+Content-Language: de-DE
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261210134032.263532301@linuxfoundation.org>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-10 at 21:25:01, Pierpaolo Iannelli (pierpaoloiannelli18@gmail.com) wrote:
-> otx2_refill_pool_ptrs() pushes every buffer into the aura as
-> bufptr + OTX2_HEAD_ROOM, but for an xsk pool bufptr is the aligned chunk
-> address returned by otx2_xsk_pool_alloc_buf(), which is also xdp->data.
-> The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data as
-> the start of the packet, so on CN9K every packet received after the first
-> refill is read 128 bytes before the address the hardware wrote to: the
-> program sees stale UMEM content at the front of the packet and data_end
-> cuts off the tail.
->
-> cn10k_refill_pool_ptrs() and otx2_rq_aura_pool_init() already skip the
-> headroom for xsk pools; do the same in otx2_refill_pool_ptrs().
->
-> Not tested on OcteonTX2 hardware: the offset was reproduced with a
-> userspace harness that runs the real refill functions from the tree
-> against a model of the NPA aura, 8/8 packets read at the wrong address on
-> CN9K before the fix and 0/8 after. The CN10K path is unchanged.
->
-> Fixes: efabce290151 ("octeontx2-pf: AF_XDP zero copy receive support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
-> ---
->  drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> index 90af9b9..e0eca3e 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
-> @@ -442,7 +442,9 @@ int otx2_refill_pool_ptrs(void *dev, struct otx2_cq_queue *cq)
->  	while (cq->pool_ptrs) {
->  		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
->  			break;
-> -		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
-> +		otx2_aura_freeptr(pfvf, cq->cq_idx,
-> +				  cq->rbpool->xsk_pool ? bufptr :
-> +				  bufptr + OTX2_HEAD_ROOM);
-Thanks,
+Am 10.12.2026 um 14:31 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 592 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Reviewed-by: Ratheesh Kannoth <rkannoth@marvell.com>
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
->  		cq->pool_ptrs--;
->  	}
->
-> --
-> 2.34.1
->
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+
+
+The same as in 6.6.165-rc1 applies for 6.12.122-rc1, too: 
+I don't see the build error in `fs/nfs/nfs4proc.c` that Brett and Miguel reported, but in my .config I have:
+
+CONFIG_NFS_FS=m
+CONFIG_NFS_V2=m
+CONFIG_NFS_V3=m
+CONFIG_NFS_V3_ACL=y
+CONFIG_NFS_V4=m
+CONFIG_NFS_SWAP=y
+CONFIG_NFS_V4_1=y
+CONFIG_NFS_V4_2=y
+
+which might explain why I'm not seeing this.
+
+
+Beste Grüße,
+Peter Schneider
+
+-- 
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
+
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
