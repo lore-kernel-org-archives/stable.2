@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797026283;
-	b=ulQcBo4FGonzRQgU9m0O6L/scvogtmRjFenjVCqsXrRR+AK5DugOsWLRAy/3lCZqIFfY
-	 jhT/MXfvA6XLtOlyD0EMT0xnfsagmzkXG/d4+huhCOL4dlpDIgQqco+ox1cKR85+2gnzd
-	 A3E2/jCp2DA8rRVTCO9d1qSTsfscPQ2DDtkHwfe5fSXlnpQzeOZuRCd7QEu/wPujg6yUR
-	 pVuwMy5Rs6WG7PplF+diRwS0wSOFtwXCydhybndpbV2/ZyWvUPnxIt5kjdvdlEpdCiWzn
-	 fSskp0/DheYjRIeAxUOVpqeb2jSzwraAajxLYL/a3xtVXnrBiDTxvydVPdUY0aCr2Ow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-	b=wbH1WSnjyjOPSfnpL6glWjBTsULhhu4FBJmdR2hJ7TfI2OtiTZYanBOppHJa7nHY4Z2X
-	 O/e7X4I44VwqYuV7IRW7ZzkQ2bufyQTUZh/ZU4KRJtONCVN5Ga/8MCPFqdEM2KdSB8WMs
-	 hB3pKqT7FSf2mTPSYRUIxlgmKlqMCByrT42DGZgxJrotcfXAuOoeCSA1z3ab5K+1TShWI
-	 PDK7MtJXe670mDlZpooXmjYBOwELdiBbgmu+4YHxO/PeLzBA9hUkVCL9GoGB5QYZH1wyM
-	 X/rxLpyTj5rELVGUchpFleSEZXeZEndAOcVMtw9jKdXu0d6Ff69kInrGcQjYffe7tsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Nq9BH/Hq";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797026567;
+	b=GBOnAHvgZjJdEsX+H7HLCoD5ukuSwUWE+LwO4d/qAVCHBOju1aqt9t11wuLH+m92tXyh
+	 UCnraOSlYJJ7vbI3LeHrNrAQlVmNjRKzfbsW9zDkzSIM0SC6hGVgT8hvkK4sa2gWE+p5j
+	 KwBqkVuaCHBQJAZCHWYHVJJPs7CJQTYezsFyTI9veFq/5XeHxGbli6PSOQn+Edpia+oVY
+	 /WNX2acsn0PiYE7kP/1hjAkEbizGxSnLwHSJNzvxWPic+4za+liK+sPJFu7gh3nT+r+uh
+	 ovuUgMjsc8Bpk9zOQ08EEL5Mlo+vPpRTmOB+2eGZTu6PDHHvm0ic4y3Dgl7S0q4uuDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026567;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nW46OrbfChPKPS3Pu7UZgLPiZ2jb+kljBGEPGMORy/s=;
+	b=eWSqPxmMnuX+7dOncBaCScu6fl7qGUdsoSS3W97IlSrIvQpWxxCBr7NiAT+DQVyVubdv
+	 2tJ3+EY6JnvoF41Oh3o+PHea0YUpcsv3v5ogQSHOwobkEXUSGOZ72EO6prZOOwqW7xcDX
+	 o+f9dKd0NjfTgyaI7vx006NTLp+v3CWzDWG/9gD40v6g8DUOECe+adM/WF7Kkz9QOhOrc
+	 +Lr/rywuAVxkdbPyRMACwpXVmhzVN4NmyhEFTDhq48HXatZ55Tg5T79i9efD4wPtWiJsa
+	 KymdlmsTNui452JUcBA71m14gQaCTG9dvnXWfDFi5RqWUhcqy0rXegrLpo7ho01YKmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHuV2jO3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68805606A334;
+	Fri, 11 Dec 2026 22:02:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHuV2jO3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797026567;
+	b=zWh6ctRXKZ4f5Gj9I4xOXSYF8VVASpc31+Nppva8R7CSWv+EuTWpvJxgJBYvr5ONQ2UF
+	 8a6q7jkIhJH6PQnq+YR98BNURV0enLjSZ3OYkvXRVs76AkyyZDVlu7cMJZ8+pHb5aoOiH
+	 FUJOkfpWCrhJJuamn4OxVRcR5CiYHDrDtCWgac5Ntomw5orlCxARt6tpOmlAwH5tQpEbp
+	 96uI2rxsraJ4aq0kZ/dhZjLqCQR6NluR9ifwPPnEaaAsg3e8q8uYrqy9T4ZPloV/iJ5Ap
+	 ik4PyGwtldv08X/nZie+0nY6LxAeW3L5HFY5ZvFjeh+D8w4pvW0CYRRN5LbAtpqkAVQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797026567;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nW46OrbfChPKPS3Pu7UZgLPiZ2jb+kljBGEPGMORy/s=;
+	b=o+/wubAUxHgTo0m7troa8SQ7lXhTUJE2iUeHvK6JA58CLYFp0szj4xfD/oxLCOAysvLG
+	 sbDqIwK151MmglIM5ccE49X7+Mb7ustgj/RhNhH6Q654Fac6LrTHhGkjjze8JZDvoUok1
+	 AiFGLevzT4c76w70VmenUnm1iKk3g63B6yEWsMabTFTK6izKMvj/uasZjunSBUtcQ1KCJ
+	 13ssldFntYf060MqOcuFbB/ZJ0QqAxPNTGPBK+Nkvekvz7wPZmaA5ASUaoUZ7O/LzpsvE
+	 7FAfq24+5ffppr00/FNLhS0Q6rCmOjXxhVMM/zuRodMXPdPkQ7CXVSaCWyFjSN2Vfew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4E9606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 21:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF4E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nq9BH/Hq
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso12533065e9.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:58:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797026281; x=1797631081; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-        b=Nq9BH/Hq3JH9XvxbsJKkgjXKClaeHjh6/sFfRVjifOcyqPBqkm6CEb+d7iBnkfE4VE
-         UjQ/V87kVaM9tdITd278BAnww6Q7zBSIS+e+mvLetomAbzRWQd+kTOklgb2fMeeb9M4e
-         YtlVQUMjcJ66W9hue6WxwwP8NEZk0urhvfOklS32H2kVdx8DOHdItLQxrvWGKvnuUurq
-         gMqJFzjKSdR4DjJkIhWijPqiC+FQgHy5ykHPpnofEzj8+9605DK7k5o6nZewfQWKXb77
-         QKi8LtOl1InVP/ZYBaJ9MZnxG+JtjawCXjpAWk2zaASs5FTt/2aCCkwh9H311v7p6VMl
-         jStg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797026281; x=1797631081;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5istc6TnZt4w7YbZD7c01zLW/7cgPi+saNRkRITD2Rs=;
-        b=sBxTqzHRE4sYzSZCUaZmDsF0pSGuom6ftYpow4O9TiRygq5Ahi/Dvi7CfTvpGeYUK+
-         t78YaSyisSUpkQBYh1MLaNHlK5gMhZePhRo6dkEb+m9Qj0uV2q/CyE2ALtPbfrbN14WF
-         Swd7ePsHv9zduOnBwWI6YmGyDzxhEusULaeOw7lS5CQh851u31yWpRBfsGEONCJEfgkd
-         ZEjcZt0yYp3Wp6yPYptWNvneO5Tah0CHm5CYw41u68njMVW2Ctry5m93j979uXDe3LPx
-         O9KpeX/ErQD8BwmHJ8Eqx8I+05CS0s2NN3Tds0mhMl50mLzQum0/Y8nk3uSclyPJMirz
-         Yjxw==
-X-Forwarded-Encrypted: i=1; AL+hErHA/k+Qs7+ErSDg5W0wQHnTEZFO+fXPBSUDxkiJlqRaBQaOi5nmJBmvjbhiMbib4VQrIkdHmBw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Hdl8dELpYttu2YikEiFk49APOybbFLP936viCAALMM8jFuDC3
-	dOeGrtTK3oeQZ04fNB4JKu0xWTswAWs1mSAhCXVQEe/g0HisuncMtFhP
-X-Gm-Gg: AZFdTZez4WcV74zn/my2w3XD4cGBboB4jVu1P4RQnX7OAqv7oHiXQLWF1/DS32xQlR4
-	2OLbe7u28+DWbUqfNRv7N8tBpXw1BqLRtA77eGV/aG+FkaRplZ6nPH0vZ39k8MzA8VUWduX6ZWg
-	uxJzfSlbpYvFjK7hGJynycHeAd27XUSssTkbYxv2vuMlC9lNJ7t46Wm4qWuDpQgRPLDEBgva7rd
-	wLt/BoO06bBy5X2YPKS03r8Ut7PoxBhdJr1c6YJyxUaDllaLaIi/DkDx9/v9s5C6hIt/8rUyRXQ
-	KqTgdlGvzD1xk3s1k5//CmH8dY5rjt37jzAEMh8lewVD8Fr69zT6MI+UlnVu5pjjPpICdelQsmb
-	SB0owX26VbBwV6ig4tmC3h7YqHlEYTLVi+mnf06PSdy6gNbDH3ehjTtNkSvjceUvIRinjH2Cw3N
-	JmMWdohoHQGWDGmNbCwJ/HUDiZC2TUiqidVM6fZIRd2pEDb9W2WtsjVguet8Y4wBPfK0nxXizCT
-	ZUHPIgxI9tycEgPlZT/WWpq5NGIYSGweUN7Nw/YEsFiBWCFVYuyIhCnYWRdqgfbprF84dlKxY0L
-	Sr3PWL4BAj/tUYvb0KUfbI1rcdhM2pl9PCRVBZORQ2XcVYXCnKE7CAY=
-X-Received: by 2002:a05:600c:c173:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc27b8fcb2mr85853335e9.20.1797026280927;
-        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
-Received: from vitor-21h1cto1ww ([2001:8a0:c4c6:f00:19ef:241b:a094:3f5e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm57393505e9.10.2026.12.11.13.57.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 13:58:00 -0800 (PST)
-From: Vitor Soares <ivitro@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Vitor Soares <vitor.soares@toradex.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Marek Vasut <marex@nabladev.com>,
-	Adam Ford <aford173@gmail.com>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	stable@vger.kernel.org,
-	Advait Dhamorikar <advaitd@mechasystems.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Alexander Stein <alexander.stein@ew.tq-group.com>
-Subject: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
-Date: Fri, 11 Dec 2026 21:57:50 +0000
-Message-ID: <20261211215751.510915-2-ivitro@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 0157B1F01562;
+	Fri, 11 Dec 2026 22:02:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797026567;
+	bh=nW46OrbfChPKPS3Pu7UZgLPiZ2jb+kljBGEPGMORy/s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hHuV2jO39YHMU0HhvMq5Su92nBE5yYTds+ibI7IqtkUQtoaFACOOtpR3CLAFZp49l
+	 VHR6OxOC+5LB8kvE2YPSctkyDWQEVm8JRwaFVyMvPX24nP+wHrsm83armuISiuK0OR
+	 Hq3OEascypDfvBUxy5C7f2+wPdYUeYWOkIlKv7CErarCUPT4cpQZjKjm4M9oBBIRX5
+	 ldHLAxClFEUOdI0UGUPpPLJsTgEwOfTcymqune405SL+G+IRCiNiffivwrmAg+z4M/
+	 7gYIHQJFnN4h9ou4+D78WdRIKwo34qirThnqImzinw+L3Tw0xitoxVTxz5lUaABsqM
+	 Eh7PC//S5padw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8376752AF2;
+	Fri, 11 Dec 2026 22:02:45 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Fri, 11 Dec 2026 23:02:41 +0100
+Subject: [PATCH v9 02/18] iomap: add a helper to mark a range of a folio
+ dirty
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,168 +83,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-b4-ntfs-delalloc-fixes-v9-2-989a44664d2d@proton.me>
+References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
+In-Reply-To: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3646;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=xYKESISrIsDr+T6PQmYYS5Fd9PUgot+YjhgkHM8bTeI=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyZYsZru9quXGVwP/HIio/bY6cvezdjabFgad3HFa+mC
+ aZtCz7aUcrCIMbFICumyNLx/0aIT8i3T8vitPpg5rAygQxh4OIUgImsyWb4p2P4o0RI/rbbpclV
+ IqsDY2XLvj/h/CLyzrZxv4P81Ln/TRgZtkhO0xAqWGQ+QcnLKHFXJ9tEpk7now/ZItWWntVK+Jb
+ EDAA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-From: Vitor Soares <vitor.soares@toradex.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-The GPC domains behind a blk-ctrl are driven with runtime PM on the
-virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
-disabled in the noirq phase, this is why the ->suspend callback exists:
-it keeps the virtual devices runtime active, so the runtime PM calls in
-imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
-the noirq phase, while the genpd core powers the GPC domains off and on
-through the virtual devices. This requires the virtual devices to resume
-before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
-consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
-registers expecting the bus domain to be on.
+A filesystem that allocates in units larger than a block may need
+writeback to write blocks that a buffered write did not copy into. ntfs
+reserves whole clusters for delayed allocation, and after a short copy
+into a cluster that was a hole, writeback must also write the rest
+of that cluster, or the cluster shows its old contents on the disk
+there. folio_mark_dirty() marks every block of the folio dirty,
+so the delalloc release that follows no longer finds the clean blocks
+of the clusters the write did not reach and keeps them reserved:
+with 1 KiB and 2 KiB clusters, writeback then allocates a cluster that
+holds no data.
 
-Nothing orders the virtual devices in dpm_list: they have no parent and
-no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
-codecs resume before the virtual devices and the CPU hangs in
-genpd_resume_noirq() of 38310000.video-codec. The system never resumes
-from suspend to mem; with a watchdog running, the board is eventually
-reset. The same happens on i.MX8MP with the media blk-ctrl, where the
-CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
-the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
-has probed.
+Add iomap_dirty_folio_range(), which marks the folio and only the blocks
+covering a byte range dirty. It and iomap_dirty_folio() share one
+internal helper; iomap_dirty_folio() keeps passing the mapping
+it is given, as ->dirty_folio may be called without the folio lock.
 
-Add a stateless device link from the blk-ctrl to each virtual device,
-bus domain included, so they are suspended after and resumed before the
-blk-ctrl and its consumers.
-
-Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
 Cc: stable@vger.kernel.org
-Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Closes: https://lore.kernel.org/all/CAAPs2HTo=4+AEw1+vcU6c9vt_O2BfF+gv3FFvx9G3KLLzCOsHw@mail.gmail.com/
-Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf81c8.camel@gmail.com/
-Suggested-by: Lucas Stach <l.stach@pengutronix.de>
-Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/MBa8MPxL
-Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
-Changes in v3:
-- Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
-- Patch 2/2 of v2 was applied for fixes; this is the remaining patch
-- Collect Reviewed-by and Tested-by tags
+ fs/iomap/buffered-io.c | 32 ++++++++++++++++++++++++++------
+ include/linux/iomap.h  |  1 +
+ 2 files changed, 27 insertions(+), 6 deletions(-)
 
-Changes in v2:
-- Link the bus domain virtual device too (Francesco)
-- Add the per-domain links right after attaching, before pm_genpd_init(),
-  so the error paths stay symmetric (Francesco)
-- Rewrite the commit message: v1 described the ordering as a
-  parent/child effect, but the virtual devices have no parent; their
-  dpm_list position relative to the consumers depends on probe order
-- Explain why the ->suspend callback is needed, as asked by Ulf on v1
-- Add the i.MX8MP media blk-ctrl report from Advait
-- Drop Lucas' Reviewed-by, the diff changed
-- Update the ->suspend comment, the order now comes from the device
-  links
-- Rebase on ulfh/linux-pm fixes
-
-v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com/
-v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
----
- drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-index 680a76b49ac4..0b70797e758a 100644
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 					     "failed to attach power domain \"bus\"\n");
- 	}
- 
-+	/*
-+	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
-+	 * they are suspended after and resumed before the blk-ctrl and all
-+	 * its consumers.
-+	 */
-+	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
-+		ret = dev_err_probe(dev, -EINVAL, "failed to link to \"bus\"\n");
-+		goto cleanup_bus;
-+	}
-+
- 	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
- 	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to add power notifier\n");
--		goto cleanup_bus;
-+		goto cleanup_bus_link;
- 	}
- 
- 	if (bc_data->boot_state_readable) {
-@@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 			goto cleanup_pds;
- 		}
- 
-+		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
-+			ret = -EINVAL;
-+			dev_err_probe(dev, ret,
-+				      "failed to link to \"%s\"\n",
-+				      data->gpc_name);
-+			dev_pm_domain_detach(domain->power_dev, true);
-+			goto cleanup_pds;
-+		}
-+
- 		domain->genpd.name = data->name;
- 		domain->genpd.power_on = imx8m_blk_ctrl_power_on;
- 		domain->genpd.power_off = imx8m_blk_ctrl_power_off;
-@@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 			dev_err_probe(dev, ret,
- 				      "failed to init power domain \"%s\"\n",
- 				      data->gpc_name);
-+			device_link_remove(dev, domain->power_dev);
- 			dev_pm_domain_detach(domain->power_dev, true);
- 			goto cleanup_pds;
- 		}
-@@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 	for (i--; i >= 0; i--) {
- 		pm_genpd_remove(&bc->domains[i].genpd);
- 		imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
-+		device_link_remove(dev, bc->domains[i].power_dev);
- 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
- 	}
- 
-@@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_device *pdev)
- 
- cleanup_notifier:
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-+cleanup_bus_link:
-+	device_link_remove(dev, bc->bus_power_dev);
- cleanup_bus:
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
- 
-@@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_device *pdev)
- 
- 		pm_genpd_remove(&domain->genpd);
- 		imx8m_blk_ctrl_put_boot_on(domain);
-+		device_link_remove(&pdev->dev, domain->power_dev);
- 		dev_pm_domain_detach(domain->power_dev, true);
- 	}
- 
- 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- 
-+	device_link_remove(&pdev->dev, bc->bus_power_dev);
- 	dev_pm_domain_detach(bc->bus_power_dev, true);
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index d847b807a4e..9f1472b9696 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -847,15 +847,35 @@ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len)
  }
+ EXPORT_SYMBOL_GPL(iomap_invalidate_folio);
  
-@@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
- 	 * can power down our domains and more importantly power them up again
- 	 * after resume, without tripping over our usage of runtime PM to
- 	 * control the upstream GPC domains. Things happen in the right order
--	 * in the system suspend/resume paths due to the device parent/child
--	 * hierarchy.
-+	 * in the system suspend/resume paths due to the device links to the
-+	 * genpd virtual devices added in probe.
- 	 */
- 	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
- 	if (ret < 0)
+-bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
++static bool __iomap_dirty_folio_range(struct address_space *mapping,
++		struct folio *folio, size_t off, size_t len)
+ {
+-	struct inode *inode = mapping->host;
+-	size_t len = folio_size(folio);
+-
+-	ifs_alloc(inode, folio, 0);
+-	iomap_set_range_dirty(folio, 0, len);
++	ifs_alloc(mapping->host, folio, 0);
++	iomap_set_range_dirty(folio, off, len);
+ 	return filemap_dirty_folio(mapping, folio);
+ }
++
++/**
++ * iomap_dirty_folio_range - mark a range of a folio dirty
++ * @folio: the locked, uptodate folio
++ * @off: byte offset of the range in @folio
++ * @len: length of the range in bytes
++ *
++ * Mark the blocks that cover [@off, @off + @len) and @folio dirty, but none
++ * of the other blocks of @folio, so that writeback writes only those blocks.
++ *
++ * Return: true if @folio was clean before, as filemap_dirty_folio() does.
++ */
++bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len)
++{
++	return __iomap_dirty_folio_range(folio->mapping, folio, off, len);
++}
++EXPORT_SYMBOL_GPL(iomap_dirty_folio_range);
++
++bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio)
++{
++	return __iomap_dirty_folio_range(mapping, folio, 0, folio_size(folio));
++}
+ EXPORT_SYMBOL_GPL(iomap_dirty_folio);
+ 
+ static void
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4..f80da4d8ff9 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -445,6 +445,7 @@ struct folio *iomap_get_folio(struct iomap_iter *iter, loff_t pos, size_t len);
+ bool iomap_release_folio(struct folio *folio, gfp_t gfp_flags);
+ void iomap_invalidate_folio(struct folio *folio, size_t offset, size_t len);
+ bool iomap_dirty_folio(struct address_space *mapping, struct folio *folio);
++bool iomap_dirty_folio_range(struct folio *folio, size_t off, size_t len);
+ void iomap_folio_mark_uptodate(struct folio *folio);
+ int iomap_file_unshare(struct inode *inode, loff_t pos, loff_t len,
+ 		iomap_iter_next_fn next,
 
-base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
 -- 
-2.53.0
+2.56.1
+
 
