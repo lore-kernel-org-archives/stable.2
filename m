@@ -1,66 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011015;
-	b=uG7MGKi8SwugwvteT7/RzTF/rKgl/bsmcBKr4dF8Oj9J7iTA3o2veQrns1ycgpfeMZwj
-	 lMTxQNm5PtCTr5d6yu/7/xV/li1J/TlbbkszwhNBLzBqN2uzsXgeHT23KZPXJ9ZBrMtsq
-	 6dL3wAonNg5Vfy5Vjn7/+HbIbZgVAjYzSoVHXsTfiCC7W/83ECAIiyeHdMeFZXEpd1Huw
-	 9YyUygIHfcboOvWAlgPptHMsiWaKt0taEioR7e8U+Ka8dEQFi60Ti4RyqaEGzWaMF6LMQ
-	 oSf/v2oGMt19vV+KMu/txSpJrwtcrzQZCLXuQrHHJwRK4Mu3PadQpMWCAWBdslo0A3A==
+	t=1797011062;
+	b=Gq846CSEyME3kKRo46kkRvGGFCPenwaKunLvfLMpbeyKgsqSuZZ8HdMvjy95GmTbWxsN
+	 A2pTc/PQ/XWgt+6tWH7zB84csc3qnTk8k06RaWcf4PvgZQKomP6L94Y7bcy8Us6/veHNP
+	 Hk4f9mZTlGCC6V8bKvZ/ndWIUR5UfOXNuZs7GDr1duCGO7QfuBS1xcx/JXIghJQrxNiMv
+	 TLAlebp2kAFVDMFI1IXbJ98uc5nhwhuEXPbLFxIeK0rkXAkCTzAWNmn1jTV1GC80lyuy6
+	 Wmr6Px8E5G/GPIAOIJFzbfhnjR76eyGGYWfl7hR5UXibI2nAZW5/k+qkE6tsFrCGy9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hSEjQ56OjDgglcT4/42mztkcRvRm4WZ3Jkbo0NFF1Dc=;
-	b=F4WylUJRTA2PVmkDiZXPqxKosSue7JLDkcWgn8ImpZwXOHPnRK4i9CrHYHvro9+0TrdH
-	 zBZDHXnwYZbXjefVOA/ZYNFB7lhsKBX12uXxhlmVl/bQdRJbqNfZYttAKbecf+V2AT60H
-	 J9/L5pDahC6jhlkpQLGcyrAr9mW6C+Da0jGfRrTAHKMADd6WntBSZHaVW0QZ0zSEggyxg
-	 qAxJeJWjUszX3d+ZRWSe2qBeMjZ88LAfLtQfLGAEbtoELlMBb2SOkCMvZrPH5kWIUOGr9
-	 /4ZAyQTP1U4KqJaQjIPq0EcUqevs3myacARN5uNfa6GcybSRJ4PhIzrYgI12vCc+TXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011062;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=6A08eUAPct9Sljn4tFv/DPxpfIedQPkFAoGtUfn2mnI=;
+	b=QrAC6BLjX0+GLWbNyY7Ctb2601Rx5/qJqR5ol9OaeKhXv7XlzJ79CQPt+qL4FJOv5ZbG
+	 +EkOxj1yTHmUxung4SfRjRlVBsPJ3TeWz9cl3DTOphXBOXU59jKlz0SKfyvx73l4JMpP6
+	 yqQWKABBfGXQM+pWfzU41iX9ub8BaD2eSedj/1EKBjOR/z0Ut/CM6Y/GPo7anuSGPYLqJ
+	 qIUXLUUoZ5OdwLe/kog9Bh0c+uWpxK+8vmgfU/n+BOwjtz7rpXZxXc0Zm4Qb2eS4JxPb2
+	 /pfEiKZYPhJTlG1JQU44KvDTUEMOnMElnbqVzR8Cb64MCyBfL2MdVGBG0hizwL7/T4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgPiAKmc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kFGKDLyD;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF72606A31D;
-	Fri, 11 Dec 2026 17:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A53606A31A;
+	Fri, 11 Dec 2026 17:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A53606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgPiAKmc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C358B1F01562;
-	Fri, 11 Dec 2026 17:43:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011015;
-	bh=hSEjQ56OjDgglcT4/42mztkcRvRm4WZ3Jkbo0NFF1Dc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GgPiAKmcUv+t4myhCc1riqyZVsLM0+1YD4p4A71rHsyB3QDpdlwcFrbN/6CBKpPmj
-	 eMpVkgTUOdMyG+WWOWoOcq9LCCrjdNEa8io6+/Itz6hfj7K11aiA2MtiC0EaOPmTZW
-	 FRKmLK5eT+cbJJzNNlRlqOfbuK+xRKIvgIeGxkQK7GQ0CG95IXd8m+ME+jxOfeTTSf
-	 FtMGHZsd/1MzDFMWSeKmW6mCei3yfu/oGWtRISaYx4MroAHe9rQtOMOVt2vkSJp2jp
-	 CqXPzFm1332eoZZezsXPyE8mw/GDwfMCrVQp+eUmXyN4pm5gI3jS17SzqC4/IKQMB6
-	 VJhXDr/TT+nMw==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: kernel-team@meta.com,
-	"Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>,
-	stable@vger.kernel.org,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Michal Hocko <mhocko@suse.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
-Date: Fri, 11 Dec 2026 17:43:30 +0000
-Message-ID: <179701100621.2696074.15415822543743473254.b4-ty@b4>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kFGKDLyD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797011062; x=1828547062;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=6A08eUAPct9Sljn4tFv/DPxpfIedQPkFAoGtUfn2mnI=;
+  b=kFGKDLyD27y2pnXz7DhZHsHGCK3BnVdHHz8iDsHUiiy1LbqJ7kXxbxdi
+   byMptCVhrv+YJ3zGSQPWjblnN0SGczC+d6wdLI03pnPCV6MZdNXLCgwP5
+   jrndaaxvsOCtbJE8Qm6/Rf6OuCGOALgYI8CrxwPUdvbw9xGFCE0Yv+xwx
+   RQqa371TEGtbJr2oa0L88+gJoVLJnCXTNpWCTVQJtmobYFVrDCA8jt09p
+   UgOi4TTT6wII27GQUuVd+Xf9rUL1nJ8kM7zFBC6CalB/1mFUy/Yoo/MAi
+   DK+fcpV/RlglwWMTAymq/ZKZFdiXmrROWLQVl5mC8NOnidKpopHYUDOUt
+   Q==;
+X-CSE-ConnectionGUID: B+ha7Tk3RzSeXUNLPhJZmA==
+X-CSE-MsgGUID: mH3ZgNXoTPe1l+NIw8qoHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6063877"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6063877"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:44:21 -0800
+X-CSE-ConnectionGUID: oitF9qzMTvOCYx/xSSanLg==
+X-CSE-MsgGUID: sVi0PynGQd2KGqeDxMTonw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15931718"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa007.jf.intel.com with ESMTP; 11 Dec 2026 09:44:20 -0800
+Received: from black.igk.intel.com (localhost [IPv6:::1])
+	by black.igk.intel.com (Postfix) with ESMTP id BE3AF94;
+	Fri, 11 Dec 2026 18:44:18 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Timur Mirzoev <timurholcim@gmail.com>
+Cc: linux-gpio@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Mika Westerberg <westeri@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com>
+References: <20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com>
+Subject: Re: [PATCH v3] pinctrl: intel: Mask and clear interrupts before
+ requesting the IRQ
+Message-Id: <179701105876.1610305.17282842200805611520.b4-ty@b4>
+Date: Fri, 11 Dec 2026 18:44:18 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,24 +86,33 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Fri, 11 Dec 2026 17:03:17 +0000, Harry Yoo (Meta) wrote:
-> If SLAB_STORE_USER is enabled, the requested size is tracked and
-> kzalloc() zeroes only the requested size.
-> 
-> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> the requested size up to ksize(p), which might be non-zero even if
-> __GFP_ZERO is set.
+
+On Fri, 11 Dec 2026 20:26:43 +0400, Timur Mirzoev wrote:
+> intel_gpio_probe() requests the parent interrupt before it registers
+> the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
+> are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
+> is registered. If firmware leaves a pad interrupt enabled and pending,
+> the parent interrupt fires in this window and intel_gpio_irq() calls
+> generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
+> is then resolved in the default (x86 vector) domain and the interrupt
+> is delivered to an unrelated Linux IRQ with the same number, while the
+> pad stays pending.
 > 
 > [...]
 
-Applied to mm/slab.git slab/for-next, thanks!
+Applied, thanks!
 
-[1/1] mm/slub: copy only the requested size in kvrealloc()
-      commit: d0ec749b1e93afd94b9413f3bd171c1577fcf842
+[1/1] pinctrl: intel: Mask and clear interrupts before requesting the IRQ
+      commit: 8e5ea87931e7d98626186d6ab6fed3bfa650d825
 
+Best regards,
 -- 
-Cheers,
-Harry / Hyeonggon
+With Best Regards,
+Andy Shevchenko
+
+
+
 
