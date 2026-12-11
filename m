@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030409;
-	b=0FjJG8kiC2jlhREOes+paH1SsUiQmH6ddoYjPlsQ3xhmSqFWBJKGlDQro/D5mqNdiShf
-	 cKsL2IwrdO+9h/nyvqAXO38aEQQd96+h3bvcJOvIqCeiiWsfXmt6UemS9A2UrCENyd4cE
-	 Z3m+cYs4FlORckJ11+nzkq5iRcM0Y07fQeg1G0CwPwgqjiYwy9RHRj0eEyPGQY+KIBExa
-	 lIUcG7Y7sE98DNFWxG/y26qjBj9INvkNQPXd33dOVyORHaZdIdoQCjqXKmkl3tr3dxSrm
-	 k9iuhQefHHdWPU96o6tF90+GwYuVBsZ2lfwyrQU4LnZCT84nesJcXezLhPoPI2LC0qg==
+	t=1797031289;
+	b=mC/LNMgJEzghp7g2NQpiHqtWbp3CE/bUveVXvNgJ2hXEonIuBWY/UB6Ty0x4Tunw1Qmf
+	 LmxaUo1rpTnVSstCIzvkQmi8Ptt/JRJzbAglYsbg34mFpz1ePMFbxKmLIpQ0q8D0NoTuc
+	 KKbOyQ8doBVCxq1IovyTELXZQ6qbi2qDGNsl8idJ5KkRbnb5R9a+3vaiX8CL2bO4fe0vV
+	 GlBbqP6fABKnTiWa56MaryVDHABi5edpFrmHc78EcHVwxmuZNXp9gOgB9Yu7tEFFnrr8D
+	 9RI8NJwJpWL7BYbVSSHtw/N1Fytx4ibpmLbOs9nbUlqRvdzWN3B6Eh832PXB5GmyPFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797031289;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cX/GRlNClKgqaBtIDeM1o4gepSxWOZAV6e+uEWEn7PA=;
-	b=4lhdvtroG5g/fbYtMDDau+ZIK5OgJFiXmEYwsOZ1h4W/1907aluODoQVRG2/bA3ZQXWL
-	 kkEBVKwdAxkJNkiCspsu0tkHCXXbyl4SQirr9CUGqCOKlcw8QraBoKpdI3te++UA2Y2nQ
-	 dIorUe5hbAzqNLoSglBbRwBLUWT3rPxrVa1hpVZw8OGnLboqAHAy51nsTMPqyZ53aCeXF
-	 J61u/W3GaAJ9foC1rFVvJSzmYm4f0JHLgrUMqPsnszI8mwgT6QEQoinz5gnn2MU2FlMWn
-	 nGPmlwMM1h1wQ+lYShmAVXLfi1WZ8S9T6nB2GjyG+SEqL52wwBAExc8gaZ2tK+4fX1w==
+	bh=T9SO+aEEAYoRUGbikGhQDgpSTYRj2Iq0Oi7hPlIglVE=;
+	b=u0DON/bON8isi8toMciPFOHN7djth8FD+hhKMq90DXGyOtKT46I9KTSYKzHp8IF4jVAT
+	 YXLl76kceOiD+eltFEpKINAFKJP0Lst8VAVFaCCzXASi4o5HawYZOols0zlzN3EPrz4Gv
+	 bBYIN3ncDI80E4sulsvD6uhRN9pcIopPeklIE+gUjUL4lRIILsCBx9h6FPMju5iuBnZt6
+	 Pc/i5LmFjYpO8OvKNZPcU006cX0kHo/5ef6igc6V95Tkqwwk/Wdqg6B+N83y2ADsIUjow
+	 HhZXaGgiULJBd3JTegHBdWGGq0zjtRx3v9nPDuHsij41g8Hh8lY3+wap+sub/xH5wMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9XCe1+d;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GhA41XGA;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B68A606A31D;
-	Fri, 11 Dec 2026 23:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B68A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 518F4606A31A;
+	Fri, 11 Dec 2026 23:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 518F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W9XCe1+d
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GhA41XGA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797030408; x=1828566408;
+  t=1797031290; x=1828567290;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=cX/GRlNClKgqaBtIDeM1o4gepSxWOZAV6e+uEWEn7PA=;
-  b=W9XCe1+da0yk3PZFfmRur06Yj6zjyewkXe8QKKIvA+cx0GUXm9blN/KN
-   OMl1vaSwz5X8R5vg2/sk4One+tifd4OqNlXg2yWDwegi3Kq6d372AtR0x
-   jOQP0yOOU7EZ+6vmXp0aFppPYJfNJUf3jlX5yMx6+KQXJqbdHFEMg/u9T
-   G3TSXD9Rm9vqqSkCv4GA+Y0iIEVTO5SgFSsHgNGolsBGJ+tz7EYniTlb8
-   EcIYX2wrLV1mlc23MHFAuw+JIeAGf5VEk8Y5cEEL9tufFf/e9vwvTeEwV
-   e2QO2yGS4jnzaPKCMsweqblaPOlIlSEE98L4qBy30lwjKFI7Rp3o/oEyI
-   g==;
-X-CSE-ConnectionGUID: GRXUGZLGThyXAjaAGkmJMw==
-X-CSE-MsgGUID: 2hniUhVYRVCm+1/LHEyDdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5964314"
+  bh=T9SO+aEEAYoRUGbikGhQDgpSTYRj2Iq0Oi7hPlIglVE=;
+  b=GhA41XGAJSJ1hV2KT0iogU/v4QHdR0XSkIM7+f3HVKueF6mTlPK8iBU3
+   kfXAo6DT/N9B4Oop2Dzyr9AE6SlIR7UX+LpOF8mkdYIoBNUynJWZv2BjR
+   WH2g4b4uv0Gi9UCxnvJB+P9/OERVac+GEmT+GtypLv+ur2Av0ohlqOcNO
+   5+rz6C2k+ZCATMFRL88wS6JrenlV1hnYqG9Sgp7aqp4bS/ND1ZI4UXUo0
+   3oqrvDeYlHZOM0/0VMtcNkBCqj8oXeV06PlIVSEpAaRzIcXRwzZ/oIIub
+   CEXmsNv4l02QFrlhAHQ7cGL74Wfy4M742hhVTL3uKwuNUVDx/3jqIrQnt
+   Q==;
+X-CSE-ConnectionGUID: mryTlgsaRUCLEi6ajlbYDw==
+X-CSE-MsgGUID: n+AHBKy5TBiV40dBJvswlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5976096"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="5964314"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:06:47 -0800
-X-CSE-ConnectionGUID: aq2ckEcXSQClMLbj2MPL2g==
-X-CSE-MsgGUID: 8iZ9Iv8KTYa9F5K6leWlwA==
+   d="scan'208";a="5976096"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:21:29 -0800
+X-CSE-ConnectionGUID: jzVEjsUtSLqele+YDJQ9+Q==
+X-CSE-MsgGUID: POMQtSO7SymR/o0KWTrfdQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="15997438"
+   d="scan'208";a="16188958"
 Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:06:46 -0800
-Message-ID: <dd0732e0-55ff-4753-983d-11e08335f4a9@intel.com>
-Date: Fri, 11 Dec 2026 16:06:45 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:21:28 -0800
+Message-ID: <19c0baa8-362e-4676-b078-c01482565a57@intel.com>
+Date: Fri, 11 Dec 2026 16:21:27 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,180 +73,98 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/5] dmaengine: add dmaengine_device_channel_add() and
- _remove()
+Subject: Re: [PATCH v3 01/10] dmaengine: idxd: don't queue EVL fault work for
+ kernel WQs
 To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
  dmaengine@vger.kernel.org
 Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Frank Li <Frank.Li@kernel.org>, Dan Williams <djbw@kernel.org>,
- Ruoyu Wang <ruoyuw560@gmail.com>,
- Zhejun Huang <zhejun_huang@linux.alibaba.com>,
- Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211152138.597608-1-daniel1.byrne@intel.com>
- <20261211152138.597608-3-daniel1.byrne@intel.com>
+ Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Frank Li <Frank.Li@nxp.com>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-2-daniel1.byrne@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261211152138.597608-3-daniel1.byrne@intel.com>
+In-Reply-To: <20261211152113.597556-2-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> A dmaengine device can gain and lose channels while it stays registered.
-> idxd does that for every work queue that is bound to its dmaengine
-> driver or unbound from it. A channel request walks the channel list of
-> every registered device under dma_list_mutex and may hand out any listed
-> channel that has no client. Such a channel therefore has to be linked
-> only once it is registered, and unlinked before it is unregistered, both
-> under that mutex. A driver cannot do either. The mutex is private to the
-> core, and dma_async_device_channel_register() requires its caller to
-> have linked the channel already.
+> The event log fault path queues work on wq->wq, the workqueue that only
+> the user (cdev) driver creates for its work queues. A completion record
+> fault logged for a kernel work queue, a dmaengine or iaa_crypto queue,
+> finds that pointer NULL and queue_work() dereferences it.
 > 
-> Add two helpers for it. dmaengine_device_channel_add() registers a
-> channel and only then links it into its device's list, under
-> dma_list_mutex. dmaengine_device_channel_remove() unlinks the channel
-> under the mutex first and unregisters it afterwards.
+> The fault worker only serves user contexts. It copies the completion
+> record through the PASID xarray that cdev opens populate. On a kernel
+> work queue there is nothing to do, so log the entry rate-limited and
+> drop it. Test the queue's type and not the pointer alone, since a user
+> probe that failed leaves the pointer dangling. The warning names the
+> queue's type, because the same test drops an entry for a queue whose
+> user driver was unbound after the entry was logged, and for a queue
+> retyped to user while disabled.
 > 
-> They are new helpers rather than a change to
-> dma_async_device_channel_register() and
-> dma_async_device_channel_unregister(), whose contract leaves the list to
-> the caller. virt-dma's vchan_init() links the channel for stm32-dma3,
-> the only other caller. That driver has the same window between the link
-> and the registration and is left for a follow-up.
-> 
-> The helpers serve DMA_PRIVATE devices such as idxd's only. The channel
-> list of a public device is also walked under RCU alone, and its channels
-> hold references for the dmaengine_get() users, which the helpers do not
-> take. Unlike the existing pair they do not call dma_channel_rebalance().
-> The channel table holds no channel of a DMA_PRIVATE device, so the call
-> would clear the table and build the same one again.
-> 
-> Nothing calls the helpers yet. The idxd fixes that add and remove a
-> work queue's channel with them are for stable, so this one is too.
-> 
-> Cc: stable@vger.kernel.org # 5.13+
-
-Doesn't this also need a Fixes tag?
-
-DJ
-
+> Fixes: c40bd7d9737b ("dmaengine: idxd: process user page faults for completion record")
+> Cc: stable@vger.kernel.org # 6.4+
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+
 > ---
-> New in v3. It holds the two helpers that patches 2 and 3 of v2 added
-> next to their idxd changes, as Frank Li asked. They are named
-> dmaengine_device_channel_add() and dmaengine_device_channel_remove()
-> now, and were dma_async_device_channel_add() and
-> dma_async_device_channel_remove(). They no longer call
-> dma_channel_rebalance(), after a local sashiko review of v3. They take
-> DMA_PRIVATE devices only, and the channel table holds no channel of such
-> a device. The rest of their code is unchanged.
+> v3: the comment in process_evl_entry() is corrected after a local review
+> of v3. It said that a user queue whose driver is not bound has no user
+> contexts. Files that are open keep theirs. It now says that such a queue
+> has no fault workqueue. The code is unchanged. Frank's Reviewed-by is
+> from v2, before this change, and is kept.
 > 
->  drivers/dma/dmaengine.c | 64 +++++++++++++++++++++++++++++++++++++++++
->  drivers/dma/dmaengine.h |  4 +++
->  2 files changed, 68 insertions(+)
+> v2: the test is unchanged. The warning no longer says "kernel wq" and
+> prints the queue's type, since the same test also drops the record of a
+> user queue whose cdev driver is not bound; the comment says so, and the
+> message adds a queue retyped to user while disabled. The wq declaration
+> moves to the top of the block.
 > 
-> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
-> index b1cb466f376f..b923c0ab82a9 100644
-> --- a/drivers/dma/dmaengine.c
-> +++ b/drivers/dma/dmaengine.c
-> @@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
+>  drivers/dma/idxd/irq.c | 18 ++++++++++++++++--
+>  1 file changed, 16 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+> index 6a25e1fd0e62..7a51b76a6ff0 100644
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ -322,6 +322,7 @@ static void process_evl_entry(struct idxd_device *idxd,
 >  
-> +/**
-> + * dmaengine_device_channel_add - register a channel and make it available
-> + * @device: the dmaengine device, DMA_PRIVATE and registered already
-> + * @chan: the channel, not on @device's channel list
-> + * @name: the channel's name, or NULL for the default one
-> + *
-> + * Channel requests walk the channel list of every registered device under
-> + * dma_list_mutex and may hand out any listed channel that has no client.
-> + * A channel added to a registered device is therefore linked to the list
-> + * only once it is registered, and under that mutex, so that a request
-> + * never finds it half initialized. The driver's own state behind the
-> + * channel must be complete before the call. A channel that fails to
-> + * register is not linked.
-> + *
-> + * Only a DMA_PRIVATE device may add channels this way. The channel list
-> + * of a public device is also walked under RCU alone, and its channels
-> + * hold references for the dmaengine_get() users, which this function
-> + * does not take. The channel table holds no channel of a DMA_PRIVATE
-> + * device, so there is no rebalance.
-> + *
-> + * Return: 0 on success or a negative errno.
-> + */
-> +int dmaengine_device_channel_add(struct dma_device *device,
-> +				 struct dma_chan *chan, const char *name)
-> +{
-> +	int rc;
-> +
-> +	if (WARN_ON_ONCE(!dma_has_cap(DMA_PRIVATE, device->cap_mask)))
-> +		return -EINVAL;
-> +
-> +	rc = __dma_async_device_channel_register(device, chan, name);
-> +	if (rc < 0)
-> +		return rc;
-> +
-> +	mutex_lock(&dma_list_mutex);
-> +	list_add_tail(&chan->device_node, &device->channels);
-> +	mutex_unlock(&dma_list_mutex);
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_add);
-> +
->  static void __dma_async_device_channel_unregister(struct dma_device *device,
->  						  struct dma_chan *chan)
->  {
-> @@ -1190,6 +1231,29 @@ void dma_async_device_channel_unregister(struct dma_device *device,
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
+>  		if (status == DSA_COMP_CRA_XLAT || status == DSA_COMP_DRAIN_EVL ||
+>  		    status == DSA_COMP_BATCH_EVL_ERR) {
+> +			struct idxd_wq *wq = idxd->wqs[entry_head->wq_idx];
+>  			struct idxd_evl_fault *fault;
+>  			int ent_size = evl_ent_size(idxd);
 >  
-> +/**
-> + * dmaengine_device_channel_remove - unlink and unregister a channel
-> + * @device: the channel's device
-> + * @chan: the channel, added with dmaengine_device_channel_add()
-> + *
-> + * The channel is unlinked from the device's list under dma_list_mutex
-> + * before it is unregistered, so that a request that walks the list under
-> + * the mutex cannot hand out a channel whose sysfs device is gone and whose
-> + * memory the driver is about to free, and so that the unlink does not race
-> + * the locked link of another channel. The driver must have quiesced the
-> + * channel. As with dma_async_device_channel_unregister(), a client that
-> + * already holds the channel is not handled here.
-> + */
-> +void dmaengine_device_channel_remove(struct dma_device *device,
-> +				     struct dma_chan *chan)
-> +{
-> +	mutex_lock(&dma_list_mutex);
-> +	list_del(&chan->device_node);
-> +	mutex_unlock(&dma_list_mutex);
-> +	__dma_async_device_channel_unregister(device, chan);
-> +}
-> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_remove);
-> +
->  /**
->   * dma_async_device_register - registers DMA devices found
->   * @device:	pointer to &struct dma_device
-> diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
-> index 42a3cfa7e597..5f36b52b6567 100644
-> --- a/drivers/dma/dmaengine.h
-> +++ b/drivers/dma/dmaengine.h
-> @@ -208,11 +208,15 @@ static inline bool is_slave_direction(enum dma_transfer_direction direction)
->  int dma_async_device_register(struct dma_device *device);
->  int dmaenginem_async_device_register(struct dma_device *device);
->  void dma_async_device_unregister(struct dma_device *device);
-> +int dmaengine_device_channel_add(struct dma_device *device,
-> +				 struct dma_chan *chan, const char *name);
->  int dma_async_device_channel_register(struct dma_device *device,
->  				      struct dma_chan *chan,
->  				      const char *name);
->  void dma_async_device_channel_unregister(struct dma_device *device,
->  					 struct dma_chan *chan);
-> +void dmaengine_device_channel_remove(struct dma_device *device,
-> +				     struct dma_chan *chan);
+> @@ -331,10 +332,23 @@ static void process_evl_entry(struct idxd_device *idxd,
+>  			if (!entry_head->rcr && status == DSA_COMP_DRAIN_EVL)
+>  				return;
 >  
->  #ifdef CONFIG_DEBUG_FS
->  #include <linux/debugfs.h>
+> +			/*
+> +			 * The fault worker only does user-context work,
+> +			 * copying the completion record through the wq's
+> +			 * PASID xarray, which is populated by cdev opens
+> +			 * alone. A kernel WQ, or a user WQ whose cdev driver
+> +			 * is not bound, has no fault workqueue to queue the
+> +			 * work on. Note it and move on.
+> +			 */
+> +			if (!is_idxd_wq_user(wq) || !wq->wq) {
+> +				dev_warn_ratelimited(dev,
+> +						     "EVL fault on wq %d with no user fault workqueue (type %u), status %#x\n",
+> +						     wq->id, wq->type, status);
+> +				return;
+> +			}
+> +
+>  			fault = kmem_cache_alloc(idxd->evl_cache, GFP_ATOMIC);
+>  			if (fault) {
+> -				struct idxd_wq *wq = idxd->wqs[entry_head->wq_idx];
+> -
+>  				fault->wq = wq;
+>  				fault->status = status;
+>  				memcpy(&fault->entry, entry_head, ent_size);
 
