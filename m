@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797003979;
-	b=H0YK/6jeAp0OlKeJtU6DD63FwGJ6lzkyrQV3EnUlmkPwhYC8Mhh6LKxQLOCUaxF8G1UO
-	 fGP7YmQzt80PVTnukf2vOMjW0rL3B9qpoW1YOKmpJB8J2VjVbdP3wNGRkSsM8jxfkVZzr
-	 WGeQ5iKEyQwhag8iE/8Ht6P71MPpLlKiy7vT6zlHNSi5sfoS/OyL1D8SJQnmusaEjGAL7
-	 UwTZoy1MqMDekq8QcOj1YQ5qZTygkP/R64LuXkcV5Ph9SFVRkKEkRNlni4N98RQkSbY+A
-	 VXRamLhJv0NltrMRL0XMGY/8or+jWaSP0lp72C8fz6vvMUcJZOc7TXmvt7v6AadrnUQ==
+	b=2gbiOuWEJTrzI0Fnmlba/98yj5+K+gkZ9lpfDNnRaJa5RsCOsfVyviMQy0SzgxIuS9+o
+	 qp0yKXMvIcUH5fhDeLlWaDtOy1W+Dvwl3QShiP2F5ZMrHyJ9hq6WNR9aiDeU1JbS3GxsY
+	 o0cZkbDYprZyreK7HPpUR1dKLSPlRNeg2IYYeJbD384PlyELzFFzmfORJqx7dPttNgdM9
+	 O4H+jLMt9N6pVXWVijP5rvmYtXT5TGuEPpVGx1D7aAOunGjut2J/X1spcXPWrMXFQ9D1I
+	 jp3Izb5OgqGaLX4L0uQthaYBkcWBEVOoeNRw4q+B5lTSle/MlwV830QgE5R+hGyZSSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797003979;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,54 +13,54 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rJ1K1TCWJWH5Y8fO+g73c26QJsrihvDITLs/iiKyYdw=;
-	b=aZXUy248R6Qe5zs0S+MogWJleKqJvaNX3moFdw79pfcBYLd/CoW8QhPSNSULQ0+ec5Mg
-	 2czPwtf7+RKwabBLgtxBv2jt0JTXfzusHDoq0K+6lswa9UTBaDLd+RKr5fSIBMHnJ1Oxg
-	 VNUD4AmXra0qUPUaxynZaEM02HxAGHuwzdZMr2zJreAavAa7uUbpl5SlcRro9eJE9Khit
-	 2YUBEl0VMbfHlOwtraXqndFX6o/EvMM49DevY+zQTvVAmi9A6HX0JoJclMNoi7ZMhvAPF
-	 CJCuieXRM758ciHGF7tiikjGTB8mQuLIETI0o33ZuytH+8FM1b4KLR3abCSOwOr35jQ==
+	bh=ebnkZFIDsN+fWUG0FC/ESJv9Dvs4r3Ta6JB/C/WT4i4=;
+	b=4HXjgjWojL3mpiWHpVKI+9zgnNfV9VPPuMtTXMFna6OsJOH3/nmXIIMhvGK+S/aEQ52o
+	 eiiGw4HZ2u/qlnIUbp9wFjIB6lp2cX9eXS06NU9pU4Qjm/wfaOPYn2DmUvTB0taMh3Yim
+	 avJzYKyDxBEpfxLd78fdUg5ltR9k1ErU+xAAvtb2jg75XdXIbcuQCByG1NbPWXwxpEETw
+	 W0a1AD3nz0vLMg1My1NkDwtI7WSM0D1jSy8zpcJB6HIQva9v787MK2XdPsgZBo6lgAt2+
+	 +q4Zjn2Lz8I9q39zRe5rpkM50JD429DIqxPTTSLZBmtRFGFqC2DS8aztH8ioAqrcQew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZgOrjjE;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W1A2LEww;
 	arc=none smtp.remote-ip=192.198.163.13
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F66606A69F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5723B606A6A8;
 	Fri, 11 Dec 2026 15:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F66606A69F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5723B606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZgOrjjE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W1A2LEww
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1797003980; x=1828539980;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=rJ1K1TCWJWH5Y8fO+g73c26QJsrihvDITLs/iiKyYdw=;
-  b=PZgOrjjE+l0FdeNkZQaAqw+XhjWj1Cgf4ybO0dXVAdWvCz7BYvOIgVDQ
-   UmGSZJ39wlkisZX6FCdr69eylziO1A8r3Jq2TZRZxXhFVwN4ECyekk0bC
-   8Gbs+Hp8jNY9LlnXvL4PQO94/4VBf2peFQLh2aisGG7Nn/ohcLbMeiIC8
-   POezYt3koOf5w3FjqBIpSlQ8LGLazc0zNu8X37PMKhyE1kOuhIgcI3YZe
-   1+zG3me3BONb/frXM75PAdpURF+W2zFduKQFwoyWCxcU2c49OjFv3txzW
-   0kPeDKTbbhZvuBBVatIHqCBpdDZWjZXMh2gc8Th3Cs4JYdlRz7O21mcra
-   Q==;
-X-CSE-ConnectionGUID: XqEtOk+oRZ+cw8j038599Q==
-X-CSE-MsgGUID: bT9mba2WSjmHjHtUBSg+hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005772"
+  bh=ebnkZFIDsN+fWUG0FC/ESJv9Dvs4r3Ta6JB/C/WT4i4=;
+  b=W1A2LEwwNiXji5HAKKcOOhfvfO4toNNJ+tv4n+UcdmyGBy9QWPXKGWGH
+   How29UVo4GDQXK6QIm3QcS0dlqy6xJIlNSqG7PRAn2oNOdOkD44TCW0JY
+   gAV5haDooR2YLQFInWFKqrulJ5Ju37JspmKNB4DSJdjMZzWL1l1MetRzj
+   X0dHU1kkPqX8PMg8I62/+w5zWf3+nDbV+YLqqbEJZxDXoNqELz2BiK6Dx
+   REfWqSiawZt+d3UIN/QkebUANFBrPYBLPWfCqi/4jCEV9iz1JGelUJ5Mf
+   4gTyi3lhmRmLcjOFqvS2NNUZo4q6DX8U4VN7DiYDsOMM0yFG0htoKwtHf
+   g==;
+X-CSE-ConnectionGUID: Hmxoxh/WQpS71oCdXOFvsg==
+X-CSE-MsgGUID: rUTlmWxTQka1IodW0ZoELA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005774"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6005772"
+   d="scan'208";a="6005774"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
   by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:46:17 -0800
-X-CSE-ConnectionGUID: RICTyKxjTe2s5JHAxwuD3A==
-X-CSE-MsgGUID: 0r5oMM+6QcOwSx2sK/Doeg==
+X-CSE-ConnectionGUID: 4KHGxXvKR8S4W9FnORe1/w==
+X-CSE-MsgGUID: ghyLLqpbTOmlMtjVJi4iQw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16009961"
+   d="scan'208";a="16009963"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa008.fm.intel.com with ESMTP; 11 Dec 2026 07:27:03 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 11 Dec 2026 07:27:04 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	dmaengine@vger.kernel.org
@@ -72,9 +72,9 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Daniel Byrne <daniel1.byrne@intel.com>,
 	stable@vger.kernel.org,
 	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v3 07/10] dmaengine: idxd: don't sleep for a descriptor in the prep callbacks
-Date: Fri, 11 Dec 2026 07:21:10 -0800
-Message-ID: <20261211152113.597556-8-daniel1.byrne@intel.com>
+Subject: [PATCH v3 08/10] dmaengine: idxd: read the event log size under its lock in the setup
+Date: Fri, 11 Dec 2026 07:21:11 -0800
+Message-ID: <20261211152113.597556-9-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211152113.597556-1-daniel1.byrne@intel.com>
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
@@ -89,67 +89,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The dmaengine prep callbacks may be called from atomic context, and
-ntb_transport calls idxd's memcpy prep from its receive tasklet and from
-ndo_start_xmit. Both idxd prep callbacks allocate their descriptor with
-IDXD_OP_BLOCK, which sleeps on the sbitmap wait queue while every slot
-of the work queue is in flight, so a queue pair that outruns the work
-queue schedules in atomic context.
+idxd_device_evl_setup() allocates the event log and its bitmap by
+evl_size(), which it reads before it takes the event log lock, and then
+gives the device evl->size, read again under the lock. event_log_size
+can be written until the device is enabled, which comes after the
+setup, and the store takes no lock. A write between the two reads gives
+the device a log larger than the memory behind it, which it writes past
+once it has logged more entries than the old size holds. A write after
+the setup changes the size by which the log is walked.
 
-Allocate with IDXD_OP_NONBLOCK and return NULL on an exhausted pool, as
-ioat, plx_dma and mv_xor do when their rings are full. ntb_transport
-falls back to a CPU copy. A polled client needs this as well. Only its
-own query frees a polled descriptor's slot, so a prep that slept for a
-slot while that client held the whole pool would wait on itself.
+Take the lock before the size is read and hold it to the end of the
+setup, write the size under the same lock, and refuse the write with
+-EBUSY once there is a log. The log keeps the size it was allocated
+with until idxd_device_evl_free() takes it away.
 
-Clients that can sleep and do not fall back see the change. dmatest
-reports a prep error, sleeps 100 ms and counts a failure when
-threads_per_chan exceeds the queue's descriptor count, which is the size
-of a dedicated queue and the threshold of a shared one. It can also do
-so with exactly as many threads as descriptors, when a thread that its
-callback woke prepares again before the interrupt thread has freed that
-callback's slot. ntb_perf sleeps 10 ms each time it overruns the pool,
-which caps its reported bandwidth at about the pool size times the chunk
-size per 10 ms. iaa_crypto allocates outside the prep callbacks and
-keeps the blocking allocation.
+The recovery from a function-level reset writes the size too, in
+idxd_device_config_restore() and without the lock. A bind that races
+the recovery could set the log up between the two. Give that write the
+same rule. It takes the lock and leaves the size of a log that exists.
 
-Fixes: 8f47d1a5e545 ("dmaengine: idxd: connect idxd to dmaengine subsystem")
-Fixes: 2112b8f4fb5c ("dmaengine: idxd: add missing callback function to support DMA_INTERRUPT")
-Cc: stable@vger.kernel.org # 5.6+
+Fixes: 244da66cda35 ("dmaengine: idxd: setup event log configuration")
+Cc: stable@vger.kernel.org # 6.4+
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 ---
-v3: Reviewed-by from Frank Li added. No other change.
+v3: idxd_device_config_restore() writes the size under the event log
+lock too, and only while there is no log, after a local sashiko review
+of v3. The comment in idxd_device_evl_setup() names that second writer.
+Frank's Reviewed-by is from v2, before this change, and is kept. Nothing
+else changed.
 
-New in v2 (was carried by v1 of the polled-status series).
+New in v2.
 
- drivers/dma/idxd/dma.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/dma/idxd/device.c |  9 ++++++++-
+ drivers/dma/idxd/init.c   | 13 +++++++++++--
+ drivers/dma/idxd/sysfs.c  | 10 ++++++++++
+ 3 files changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
-index c116416e10e5..2f68fdad3f16 100644
---- a/drivers/dma/idxd/dma.c
-+++ b/drivers/dma/idxd/dma.c
-@@ -93,7 +93,8 @@ idxd_dma_prep_interrupt(struct dma_chan *c, unsigned long flags)
- 		return NULL;
+diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+index 83665f7d8d6f..c187ef12a5e9 100644
+--- a/drivers/dma/idxd/device.c
++++ b/drivers/dma/idxd/device.c
+@@ -773,6 +773,13 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
+ 	if (!evl)
+ 		return 0;
  
- 	op_flag_setup(flags, &desc_flags);
--	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
-+	/* Prep may run in atomic context: fail rather than wait for a slot. */
-+	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
- 	if (IS_ERR(desc))
- 		return NULL;
++	/*
++	 * event_log_size_store() and the restore after a function-level
++	 * reset write the size under this lock, and only while there is no
++	 * log. So the size read here is the one the log is allocated by
++	 * and the one the device is given.
++	 */
++	mutex_lock(&evl->lock);
+ 	size = evl_size(idxd);
  
-@@ -120,7 +121,8 @@ idxd_dma_submit_memcpy(struct dma_chan *c, dma_addr_t dma_dest,
- 		return NULL;
+ 	bmap = bitmap_zalloc(size, GFP_KERNEL);
+@@ -791,7 +798,6 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
+ 		goto err_alloc;
+ 	}
  
- 	op_flag_setup(flags, &desc_flags);
--	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
-+	/* Prep may run in atomic context: fail rather than wait for a slot. */
-+	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
- 	if (IS_ERR(desc))
- 		return NULL;
+-	mutex_lock(&evl->lock);
+ 	evl->log = addr;
+ 	evl->dma = dma_addr;
+ 	evl->log_size = size;
+@@ -818,6 +824,7 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
+ err_alloc:
+ 	bitmap_free(bmap);
+ err_bmap:
++	mutex_unlock(&evl->lock);
+ 	return rc;
+ }
  
+diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+index 4b827a329756..592651a96515 100644
+--- a/drivers/dma/idxd/init.c
++++ b/drivers/dma/idxd/init.c
+@@ -947,8 +947,17 @@ static void idxd_device_config_restore(struct idxd_device *idxd,
+ 
+ 	idxd->rdbuf_limit = idxd_saved->saved_idxd.rdbuf_limit;
+ 
+-	if (idxd->evl)
+-		idxd->evl->size = saved_evl->size;
++	if (idxd->evl) {
++		/*
++		 * Write the size as event_log_size_store() does, under the
++		 * lock and only while there is no log. A log that a bind has
++		 * set up meanwhile keeps the size it was allocated by.
++		 */
++		mutex_lock(&idxd->evl->lock);
++		if (!idxd->evl->log)
++			idxd->evl->size = saved_evl->size;
++		mutex_unlock(&idxd->evl->lock);
++	}
+ 
+ 	for (i = 0; i < idxd->max_groups; i++) {
+ 		struct idxd_group *saved_group, *group;
+diff --git a/drivers/dma/idxd/sysfs.c b/drivers/dma/idxd/sysfs.c
+index 6d251095c350..bcd74b1d948e 100644
+--- a/drivers/dma/idxd/sysfs.c
++++ b/drivers/dma/idxd/sysfs.c
+@@ -1708,7 +1708,17 @@ static ssize_t event_log_size_store(struct device *dev,
+ 	    (val * evl_ent_size(idxd) > ULONG_MAX - idxd->evl->dma))
+ 		return -EINVAL;
+ 
++	/*
++	 * idxd_device_evl_setup() reads the size under this lock. Once a
++	 * log is set up it keeps the size it was allocated with.
++	 */
++	mutex_lock(&idxd->evl->lock);
++	if (idxd->evl->log) {
++		mutex_unlock(&idxd->evl->lock);
++		return -EBUSY;
++	}
+ 	idxd->evl->size = val;
++	mutex_unlock(&idxd->evl->lock);
+ 	return count;
+ }
+ static DEVICE_ATTR_RW(event_log_size);
 -- 
 2.43.0
 
