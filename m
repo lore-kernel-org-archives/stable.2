@@ -1,115 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982815;
-	b=oJZ5Mf8EKWubxAWzd5LdM1skgHFAHnxKTpbQnp1sCDk6DBwHHYCMYUag/2WpALvUPyqz
-	 O32MV6iJEXLVlI1Au/LPHGAxezng3vKvZjUH8r47NqwKN93mN0zkEB175IYyZAhe0Gka5
-	 I9WoDWzyM/Rum624qNP32ggAGMofjPBw0HKHeidQawAE3BjJGRwhP0fR06BdIGQgIUt7t
-	 hMz6m7f4IuDAxlez3Kt5yyMj0o1KH4wSJKfhGqvLMvFLvZCFOHtMy1FPDsEdRYT3EQqHq
-	 ODXyLdKfYyWpFkbfVC8YnCjfhWWGT+Z0tvVIHi9O2CccqspXbvCnzRETfWn0OJIIZ8g==
+	t=1796983022;
+	b=SuJN6HhxhOS3kRGcs+7WlTsCJOvGg8h1XDmcYV1UtzRKPtY4or/6aIGIeNyQ/J5WAlbY
+	 YyQ3ad58TPFAFM/wxRGBQR1udzpxgzGVQXtUUupdTWtwe4oc9HimL1gDGkJVdAdFsF6vr
+	 CP1oRBAb9V2eFuyoWqIB2hAk4GE6IEPIc6VdlIRMA76Sp+zWGLYEECm8T90y9u/33oJU4
+	 mcYLPry7eVdNVs5qIDC4xYfHf//24ITmPolC4UoGMRZe24OT7ATE7kYE5zjLpSduYVkjp
+	 x1KWDxV+KqFOFBbXcejSET2SofhQSPNBZrB9cJ7JNI04oTwJmueA+Rv/WH1yavxlAMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982815;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=;
-	b=tH2GY/U6TDIwBTOfu2r3ISDjsuudpeQF0uwvdwhxbMnpIaAMf1xYud3HIpMq0DaldeMh
-	 w/h4RFKxzt8TBk4kPFHvlamBRLQrvNshSQBaaUQkWljxPQ2spwLEQ8BCftiTMVjMEnnWK
-	 mz9K4YrkrMMEYYVlCG9Wrd3d/lnErJoKglRxLZ5hYX/JYCHwE3ujUeW8190/5jugRsYJt
-	 IkyGGGk0BAxo29+EHPOcCgtTxUqv11/crVuLr2WEajepG0v/cRttdYfgmr3eoIBItLzxM
-	 9cjVc/Oo/YtSoJchJGRpx9BetgRBIDLKGnvf9+Nsr+i3feRItSU/UPbYxt62yI6A+dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983022;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ibetwljkOGS9ZzqNAjnvOVwY1Jy7cUKB7gZHOyNgido=;
+	b=JthsfjugsFvQMa413lDNNS9BqrAEOYJySXu03q4r+A4nH5RrTsVZY4cfh1nwAu7PUqpX
+	 R14AA7ibAzUvYLIP2Pkqx/1he9jnvIyopKDRUyvjoEde9X511TKFI4YrDz2bezPftDwHg
+	 M4y8CDc7T8i2mljOhOl1blFYBDEK01Z3/kbb3OEic2gfitnYQ+SM9MfTIR9ysXe0XdabC
+	 c5RZavVAKzKpusNB49eW3gT+64yWuDFktzq8Rq6I+p3dznprzUBROz/OesaOxxp48SMLH
+	 UJSvzeO6q/EeAPmR+xA52f2ztV96Avl6beamzXZAP3brV3A8zkNCTIJKrBMSveBaKvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ey503ZUo;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AoCqShRw;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KS+5tjiy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79477606A682
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79477606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FC7606A33F;
+	Fri, 11 Dec 2026 09:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ey503ZUo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AoCqShRw
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id C47E01D00089
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:53:30 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-02.internal (MEProxy); Fri, 11 Dec 2026 04:53:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796982810;
-	 x=1797069210; bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=; b=
-	ey503ZUoqj4+gDFfrw3nEymi63kZU7r2Hfa/4HHxIeIFmP4jpJf7Mt/PHyieu8Xw
-	E7Pl4Jh+okvjcnSSnNQQFV2CJ8Ek9rkmkAAQg2QHjAUAZ/l882N73Juh99+R/1B2
-	oHRNvwF1Xu7rhb8U+DKPnm1VBKndPkBUH5tZHKcw/LDEV1vISnC+wzQ9j2v4fFf/
-	o+48yV1K4vCXfrXhnn8trBF3ibPHN7y1h07r0HOby8pVZdVjFsIIVv/3gYdHg7Ck
-	ua1fF7HyQjQr5K+U4EZlZ1I4+EqbkjIpCrNuNF+6Vz9pNc9KjFYtXGF09M6C438S
-	aZVgjJ52f2nLy7b8UK8uVA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796982810; x=
-	1797069210; bh=rU7rzbN+mfLFtFPN04fPRP2CdBd8aO+4S++doJLP6LA=; b=A
-	oCqShRwSRELpStiGDqkg3w3skv4xkrIbq2yM7OtS6GM5ToCPAFuI6RkNBwLxNreM
-	Y+vb0gke6Hd9R/ueZwsfcm20wGdI5uwXEnjkc3k+6NxAiV/TSNvpjWmUlwMjwuyw
-	T/v4eqMOwIppYQWVQtqRfox/5IVSv2+Yo14taEG7Z+AoXX4FiB63aOcP6nzH2QE9
-	qTakgySDPWhnWjxfhlOF34PrruUvte+Lwm8SVTpQt36preDNLXsNn99pMjeJNd0x
-	G9jTVclI7rA2X3tccRAhA4GD6ZwYWY+C0Y2kE5CUopic4Wc8vE/1e6URyM6Ddm3V
-	iFi7wGH2/9FDUSgFp7Dxg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796982810; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:mkN6R3VALF/M/vzaffC9uJbWKoxyUGBATclhGLAgoWyUGfl
-	IW1m/kyymotbIWZ9NNmuemUDHXcvaranxOwKt74nDI/mK9e2uKxjidx2wHHYl+Pe
-	uhCqKu5GNkTZE2df2HHWVy23HQj+dbcBzQmYpozeuoy+84U82oOybGsehLKUtQeK
-	PdpHPlyek9o+cgq/IsGA9XTyfSzPjbxTJUHztK44uYp5zsniffEJmSNmKZQP0x6u
-	rm7zOU2XV9El+2M6qcciLdVG++iB/SPgGQ5ImCKObkJsMTE1P6gT7/m4UKucg5Ss
-	Aug8ATCJdbt7arfoNBKLQAylfkEGDGGH0rmMNhA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:PU3nYFbGrigZ6kaX7k2CwpHip/TOj9rLKUBoZ15wkqc=:K9hOF1catZe/719ShHD3cK+XHPP3yjvXnVM1YLu6yJE=;
-X-ME-Sender: <xms:Gcgba8sB1bNqNATkttiphlyf4s8FXWWOSTaPmsiJx6Tzoa1RxIkjtA>
-    <xme:Gcgba3IMhqucZ2pnD0F5PBqqML4dg1PPJRICw1P1gnhPNNaimasYFWhgp9CikblMf
-    fdnIKFUKdfGHE-45rIFIcC0LezOmeCkm9bCf-2Onu_ChAWyBrRa50wx>
-X-ME-Received: <xmr:Gcgba5iizB_jqBqDCiIP4cHAPe9h3xWPETK5huqudta4ymKLqAFjeqzOuM7W1HNCppqjxAwSp3uTFKBtyevWQUv8vuk-gc63>
-X-ME-Proxy-Cause: dmFkZTF1XUZSmW7E9XXgEHrenGyjVgbKG0Mbqc4WJ4m9UiIAIM+DFZvLfFH42FCFWtqV4L
-    zUuqBHeWJKvNv44oB0UijgdPxAhfix5tReD8wCJ2k/20AhXxIWxDBQ6beL7LAWp10TXsPN
-    qD0iJQJJWxrOUq3LdLQgulohYd6J+jc0fSHi4acB9JkSwamzDk+iWWGB8U3/Tl2zYCFkW9
-    Xk1yJ0nEkLKZTcZr9eefUuKGtw5FVlYmRNgbR3jP0rBwYda2DIN+fb1bjOzQ9njN4p6lI2
-    0D7am7g/yIRrfBPB2fcXq3OmFUpuh5SaAwmdlqIbkuEc7cJKEa9PY7KINnhhb4ovmDbVqR
-    y9+DNPm5n7KuxnQpcNlA1kkcbqS+YcMdf2HFZYNBHFhzzxNeooFc4a+r1QMEDjco0vwZQK
-    l9u84vqOIoZxfV6XHZraDWiYrUzVogBZUPLCKw7Fhu9yRL/fQbKhvuMo4qi5T9deenPeTB
-    r8PbZgmse/S9utMA7yItSvk9iO07ETIFRmcc9Y50rz/xfnfJF5MgcQONJKcsQg+bbeu51T
-    Cyi7mgaD1poWQfB5T6EV4RNvXjfez5rKnufL5mIudqye8/I9rK7YnTs/FmAMr3JaUmn+zU
-    2lA5MtAi+Jdlbfg2Md+BYqk+7JCciGZAgLk2f2lqIIx+SE+2zwfYYy/iiPhA
-X-ME-Proxy: <xmx:Gcgba7uDwZNK4_7oLysbGEuvvI8Tin0qmTC9AOASOM9HeFkM_jE_zg>
-    <xmx:GcgbazivfiAfdRxZEMEenSC0tYFZqoaXKdOxm7Tn1XEehhJC_aCH8Q>
-    <xmx:Gcgba2cMx8hZxcCWZEs1uxlBDm6Hp8-9JhZqYJqeIDeyJLQ-D77ZCQ>
-    <xmx:GcgbawmG59xdBisCzzihIWQxhxBXiXcnmuQxG6lYVPnHPbNYvXEC2g>
-    <xmx:Gsgba3J-C7YdlXLGVrwiv7JhAh8ICLCzFzqwQOPjdtbvtkqt-n7sl602>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 04:53:27 -0500 (EST)
-Message-ID: <755d2426-dd60-4924-b6aa-238a19017566@pobox.com>
-Date: Fri, 11 Dec 2026 01:53:26 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KS+5tjiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E4A61F0093B;
+	Fri, 11 Dec 2026 09:57:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983022;
+	bh=ibetwljkOGS9ZzqNAjnvOVwY1Jy7cUKB7gZHOyNgido=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KS+5tjiyspmNIsK9t4SUyzP4+hqGOJxLCM/8vDgSgNG3179+nhE5TKZ/fOUmbslsU
+	 j6riYxmhBTH/wPIHaikd6yKdgbdmgSyUGgwhC/V8gaAzeJtO31yVlBw5eX8xOjyPVy
+	 NeUTf7v319wH+qH9oCEe7Lvnn83EIF9xFcy0JoBAVt1SSom3J6jB18jNm6G79Hobpb
+	 FcZzPytuXPe1AaeHDqs+N1Mi95R8ZSeX6omoAOQ4o7ymCaLJBlN1zv1GoLmpLHoMqD
+	 mkkzCmkf7LqJ0LqqwjrKBLvJ/Ltd96/hHk+ZyWpSG7igYe/Hr9GVIUiWiuYNRbePO2
+	 qxTOtgUWi2Ong==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kristian Hoegsberg <krh@bitplanet.net>,
+	=?UTF-8?q?Kristian=20H=C3=B8gsberg?= <krh@redhat.com>,
+	Stefan Richter <stefanr@s5r6.in-berlin.de>,
+	linux1394-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/10] firewire: core-cdev: Capture resource handle before dropping client->mutex
+Date: Fri, 11 Dec 2026 09:55:34 +0000
+Message-ID: <20261211095650.3293141-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211095650.3293141-1-lee@kernel.org>
+References: <20261211095650.3293141-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,46 +63,190 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134019.829754986@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 5:33 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 443 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+add_client_resource() inserts a resource into client->resource_xa and
+releases client->mutex before callers read r->resource.handle.  A
+concurrent removal or deallocation ioctl guessing the handle can erase
+and free the resource in the meantime, causing a use-after-free read in
+ioctl_add_descriptor(), ioctl_allocate(), and handle_request().
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed. (I somehow did not have the
-build failures that others experienced.)
+Return the assigned handle via an optional output parameter while
+client->mutex is still held, and factor out an internal
+add_client_resource_locked() helper.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+Fixes: 66dea3e5f69a ("firewire: Add ioctls to add and remove config rom descriptors.")
+Closes: https://sashiko.dev/#/bug/linux-545345fd-ab6d-4bc9-b83f-7ceacc7757c7
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/firewire/core-cdev.c | 80 ++++++++++++++++++++++++------------
+ 1 file changed, 53 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
+index 03598f7e5547..0ca174428961 100644
+--- a/drivers/firewire/core-cdev.c
++++ b/drivers/firewire/core-cdev.c
+@@ -550,24 +550,45 @@ static int ioctl_get_info(struct client *client, union ioctl_arg *arg)
+ 	return 0;
+ }
+ 
+-static int add_client_resource(struct client *client, struct client_resource *resource,
+-			       client_resource_release_fn_t release)
++static int add_client_resource_locked(struct client *client,
++				      struct client_resource *resource,
++				      client_resource_release_fn_t release)
+ {
+-	scoped_guard(mutex, &client->mutex) {
+-		u32 index;
+-		int ret;
++	u32 index;
++	int ret;
+ 
+-		if (client->in_shutdown)
+-			return  -ECANCELED;
++	lockdep_assert_held(&client->mutex);
+ 
+-		ret = xa_alloc(&client->resource_xa, &index, resource, xa_limit_32b, GFP_KERNEL);
+-		if (ret < 0)
+-			return ret;
++	if (client->in_shutdown)
++		return -ECANCELED;
+ 
+-		resource->handle = index;
+-		resource->release = release;
+-		client_get(client);
+-	}
++	ret = xa_alloc(&client->resource_xa, &index, resource, xa_limit_32b,
++		       GFP_KERNEL);
++	if (ret < 0)
++		return ret;
++
++	resource->handle = index;
++	resource->release = release;
++	client_get(client);
++
++	return 0;
++}
++
++static int add_client_resource(struct client *client,
++			       struct client_resource *resource,
++			       client_resource_release_fn_t release,
++			       u32 *handle)
++{
++	int ret;
++
++	guard(mutex)(&client->mutex);
++
++	ret = add_client_resource_locked(client, resource, release);
++	if (ret)
++		return ret;
++
++	if (handle)
++		*handle = resource->handle;
+ 
+ 	return 0;
+ }
+@@ -707,7 +728,7 @@ static int init_request(struct client *client,
+ 	if (request->data && copy_from_user(payload, u64_to_uptr(request->data), request->length))
+ 		return -EFAULT;
+ 
+-	int ret = add_client_resource(client, &e->r.resource, release_transaction);
++	int ret = add_client_resource(client, &e->r.resource, release_transaction, NULL);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -787,8 +808,12 @@ static void handle_request(struct fw_card *card, struct fw_request *request,
+ 	r->data    = payload;
+ 	r->length  = length;
+ 
+-	ret = add_client_resource(handler->client, &r->resource, release_request);
+-	if (ret < 0)
++	u32 tstamp = fw_request_get_timestamp(request);
++	u32 handle;
++
++	ret = add_client_resource(handler->client, &r->resource, release_request,
++				  &handle);
++	if (ret)
+ 		goto failed;
+ 
+ 	if (handler->client->version < FW_CDEV_VERSION_EVENT_REQUEST2) {
+@@ -801,7 +826,7 @@ static void handle_request(struct fw_card *card, struct fw_request *request,
+ 		req->tcode	= tcode;
+ 		req->offset	= offset;
+ 		req->length	= length;
+-		req->handle	= r->resource.handle;
++		req->handle	= handle;
+ 		req->closure	= handler->closure;
+ 		event_size0	= sizeof(*req);
+ 	} else if (handler->client->version < FW_CDEV_VERSION_EVENT_ASYNC_TSTAMP) {
+@@ -815,7 +840,7 @@ static void handle_request(struct fw_card *card, struct fw_request *request,
+ 		req->card	= card->index;
+ 		req->generation	= generation;
+ 		req->length	= length;
+-		req->handle	= r->resource.handle;
++		req->handle	= handle;
+ 		req->closure	= handler->closure;
+ 		event_size0	= sizeof(*req);
+ 	} else {
+@@ -829,14 +854,14 @@ static void handle_request(struct fw_card *card, struct fw_request *request,
+ 		req->card	= card->index;
+ 		req->generation	= generation;
+ 		req->length	= length;
+-		req->handle	= r->resource.handle;
++		req->handle	= handle;
+ 		req->closure	= handler->closure;
+-		req->tstamp	= fw_request_get_timestamp(request);
++		req->tstamp	= tstamp;
+ 		event_size0	= sizeof(*req);
+ 	}
+ 
+ 	queue_event(handler->client, &e->event,
+-		    &e->req, event_size0, r->data, length);
++		    &e->req, event_size0, payload, length);
+ 	return;
+ 
+  failed:
+@@ -890,12 +915,12 @@ static int ioctl_allocate(struct client *client, union ioctl_arg *arg)
+ 	}
+ 	a->offset = r->handler.offset;
+ 
+-	ret = add_client_resource(client, &r->resource, release_address_handler);
++	ret = add_client_resource(client, &r->resource, release_address_handler,
++				  &a->handle);
+ 	if (ret < 0) {
+ 		release_address_handler(client, &r->resource);
+ 		return ret;
+ 	}
+-	a->handle = r->resource.handle;
+ 
+ 	return 0;
+ }
+@@ -986,12 +1011,13 @@ static int ioctl_add_descriptor(struct client *client, union ioctl_arg *arg)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = add_client_resource(client, &r->resource, release_descriptor);
++	ret = add_client_resource(client, &r->resource, release_descriptor,
++				  &a->handle);
+ 	if (ret < 0) {
+ 		fw_core_remove_descriptor(&r->descriptor);
+ 		return ret;
+ 	}
+-	a->handle = no_free_ptr(r)->resource.handle;
++	retain_and_null_ptr(r);
+ 
+ 	return 0;
+ }
+@@ -1464,7 +1490,7 @@ static int ioctl_allocate_iso_resource(struct client *client, union ioctl_arg *a
+ 	e2->iso_resource.closure = request->closure;
+ 	e2->iso_resource.type = FW_CDEV_EVENT_ISO_RESOURCE_DEALLOCATED;
+ 
+-	err = add_client_resource(client, &r->resource, release_iso_resource_auto);
++	err = add_client_resource(client, &r->resource, release_iso_resource_auto, NULL);
+ 	if (err < 0)
+ 		return err;
+ 	request->handle = r->resource.handle;
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.56.1.987.g2ec0ab4260-goog
+
