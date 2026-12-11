@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006470;
-	b=NS89d1sPYcmr28MUOGoweUVC9Q2Psl6XyXHNrqNkP4zCYoMwOJBU/vmgsy2pYQclFutL
-	 3Bjxu9S6MAt4uL1k62tbLh0KN1+yxPgrCxprgYVtBlOJew9Abx15ZxDda5Spnml4LgA3v
-	 m4hYiAFXkHXAkDDdS4rogQqR/WkXzETQ51iJXdqgE3ia6XGEyGCAML07gtZCYcCPBKMqe
-	 dAEz3OIz/j7AOZ18NqAikD1k6N+YKty2hEdBhVoZCzpsG0kOdSxW/qJtO8ZAY3xK0JCnM
-	 97TkGfgLhSnOJy1+xoQCcBxRw69wDEtAFYkz6rHm/dUhPx2VlW/tROmyG3cgiceEYwg==
+	t=1797006473;
+	b=UMn1Gj0b2YOxjf8OLSz9TUTvrQhfHnvkbb1GIB3m65tQ5S3HMIt17rLnue4CT9Xwv2v4
+	 j1egLp+E62E/pJB0b4v4gsvjBA/i9wsFvVc+R+mWZWpOqtT/o3o3jkGDzq6Qn6F/Oe73V
+	 z2012Rgk6YtHG/8wycj0Lf+2IjF48Mn+TFMl5M6rHCde5pOoyrTm+8GX4MiSwI7C8mUZ5
+	 Twxr2gUvurWsBWegW+i/1RomImT2yk6sXtDNkXoMISKsTWNNvzrRZiwDFiU9spjclblQb
+	 mmOeWDEmWxAIay/faOdRt+5ZYkovbI8qGaLVvezGkVLNMqS3FQjsOP1K5+alruclPtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006470;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SRuOSVz0Nf5Qlxtulq2oHAzSeg13HKooABR03dC9rBI=;
-	b=aGLGaiOaKgFF1q03AjFEzea+Zt45posJye9a/SP8itWdomTyLMpWKBRO8AlVvs+KEiVM
-	 8Nm6u64WHgfok8ynXopeubdZOnRztQHhhSaQzr4piXPDHVzAhkJR/U3aOEqbM8O3iD/of
-	 Wew+k0JHnLBxsak3F9bYytdkbpIUeaw8c5Ein25quDgQIV0ObjOko9/UjxgzEdAvNZ+nk
-	 Lcw1p/r4xjbj9Zc/LDvi9XNXZtp2S+WVQRGKzXjLijti2c8ODddtC/wpJe6Ie+k7ZnjCg
-	 XaiL71Cs56JXPma8Y7HPjgni/28DBPgn1upX5FLkdQGRRzktnU/wYgFjwLi2R0/S2aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006473;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4BWwVO4BKAAyfw+EB613lZsZGsKENUrd4/owV+9t7ck=;
+	b=sclGq+dIuI4dqH4ZypVZFQtusftE0M1e6mUAzIwqmA9cbsTD8EGkrCVjy5IV3jZe2kQw
+	 /He37z/gox6GAysyUiL9w1LvMNh/e5UJF4uh5XeFBBmbfaUbcqKEzj4zeJqY7qfbUstDK
+	 NdeDk9Y81wo9CsOT6VtTczvSj1l2KCB3kEUTqgSRNmwPYyRD0ETphAfXKOEJ5KgMRHE2A
+	 YRIcFwE+maq9AU3CIzGsTltYAv3CiRgKRF8omk9sBTolmpI0HoXJTen3B8c+FGfPM2LqS
+	 gburrq49YVXU60B4VL3+CZTbQt6J5To/tSZ7NYjm8vqYN4KbqQ7K0v02h8n24Qvi7xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=s9Yx1ORc;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEoAGc6j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAF3606A330;
-	Fri, 11 Dec 2026 16:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAAF3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C985D606A32E;
+	Fri, 11 Dec 2026 16:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=s9Yx1ORc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
-	Content-ID:Content-Description;
-	bh=SRuOSVz0Nf5Qlxtulq2oHAzSeg13HKooABR03dC9rBI=; b=s9Yx1ORcKlho96ULk1y/UzYgqI
-	qwtSYPm/zZpCs07ST4w5LsHtgzu0l+JsbXKKqphB9e+L2RJgEhvR24w9mR2UzjzVb8Z7vFm7fRW9l
-	RBkPCAm0ZMphZh+dLKH0T5ksrKEOOnYN67PjEwmi5fXvZO/8lSb8Pi4M9Vp+TuHNwYztIcthxNvIE
-	h7ZhRXjqmKdmLYbKO3tolh2Sj0gl1xp1xr1d5EgeEik/k83bORL4L4B81RHQiuUX6UFU0MFhjIDzv
-	iVRiiLKr4qz3au/PQ64uasQXGQXQnZ0lH0EPJ6iH3ECXF+Ly0S/ekfIf0I22DApYiO8gy85Za2gyH
-	sVzgW03Q==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xc3TF-00000000GKs-1yfS;
-	Fri, 11 Dec 2026 13:27:45 -0300
-From: Paulo Alcantara <pc@manguebit.org>
-To: linux-cifs@vger.kernel.org,
-	netfs@lists.linux.dev
-Cc: David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Rob Swindell <rob@synchro.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEoAGc6j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16ED91F0157D;
+	Fri, 11 Dec 2026 16:27:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006473;
+	bh=4BWwVO4BKAAyfw+EB613lZsZGsKENUrd4/owV+9t7ck=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nEoAGc6jKdqk/18o2ziGodFaFBBBzg3gDnH2EDtv7eIeMhkVBf3JnLD5aMCkJgGU9
+	 mI3Rw8adRb8TAj/elWnFxeyH+b7hX07glFOXD4LT54Y+Fci4GujJ94OCZ+AwpP5y2w
+	 nZVGzPr1gYy8Vx101j0iw49MH88/YIjQa/0DWykYghSRYuICn+rb4/Iw7yKHG0BiUD
+	 yI04PQy+Jwvc7u15ICLQNKPVv0NDawTM3WnhFqlV1gVXXyif76lB2WHljQzhdGbLiQ
+	 r+o8ddAZFJJ0uza5bRnhfQoMHZKvbBV2UviB8IAjqcJ7ml/j8EnQoT99SaD0pM6KyK
+	 aJ4YXk+jR6Ypg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Koichiro Den <den@valinux.co.jp>,
+	ntb@lists.linux.dev,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 05/10] smb: client: send non-cached strict writes directly to the server
-Date: Fri, 11 Dec 2026 13:27:38 -0300
-Message-ID: <20261211162743.1077989-6-pc@manguebit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211162743.1077989-1-pc@manguebit.org>
-References: <20261211162743.1077989-1-pc@manguebit.org>
+Subject: [PATCH 01/12] PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and bounds-check scratchpad index
+Date: Fri, 11 Dec 2026 16:26:10 +0000
+Message-ID: <20261211162734.32596-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
+References: <20261211162734.32596-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,66 +71,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since the switch to netfslib, cifs_strict_writev() writes through the
-page cache when the inode has no write oplock or lease, although the
-comment above it still says the data must go to the server exactly as
-written.  Writes to different parts of a folio then get merged or force
-a flush of other dirty data, and writeback sends that data through any
-open handle.  With mandatory byte-range locks held through other
-handles, the server rejects those writes, so pwrite() and fsync() fail
-with EIO or EACCES, and the dirty data is lost.
+The vntb scratchpad accessors read spad_offset and spad_count back from
+the host-writable BAR control structure ntb->reg and do not validate
+idx against spad_count.  A malicious or buggy host can corrupt
+spad_offset or spad_count to trigger out-of-bounds MMIO reads and
+writes in the endpoint kernel.
 
-Use netfs_unbuffered_write_iter(), as before the switch, and keep
-syncing O_SYNC and O_DSYNC writes.  When the write must be synced or the
-cache invalidated, issue it on a synchronous copy of the kiocb, so that
-aio and io_uring writes complete first.
+Store spad_offset in kernel-private struct epf_ntb alongside
+spad_count, read both values from ntb instead of ntb->reg, and validate
+idx against ntb->spad_count.
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Reported-by: Rob Swindell <rob@synchro.net>
-Closes: https://lore.kernel.org/linux-cifs/7a4fe014-a4c8-469c-83bf-17f3b8669920@synchro.net/
+Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
+Closes: https://sashiko.dev/#/bug/linux-61194199-b0b2-45ef-945c-7fb07017d4d8
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- fs/smb/client/file.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index e7ed1ad58f37..593c70dd4dc2 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3608,7 +3608,9 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	struct cifsFileInfo *cfile = (struct cifsFileInfo *)
- 						iocb->ki_filp->private_data;
- 	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-+	struct kiocb sync_iocb;
- 	ssize_t written;
-+	bool cache_read;
- 
- 	written = cifs_get_writer(cinode);
- 	if (written)
-@@ -3631,9 +3633,19 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	 * affected pages because it may cause a error with mandatory locks on
- 	 * these pages but not on the region from pos to ppos+len-1.
+diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+index 1c34aae52fdb..5625a48b1a3a 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+@@ -160,6 +160,7 @@ struct epf_ntb {
  	 */
--	written = netfs_file_write_iter(iocb, from);
--	cifs_update_i_blocks_after_write(iocb, written);
--	if (CIFS_CACHE_READ(cinode)) {
-+	cache_read = CIFS_CACHE_READ(cinode);
-+	if (iocb_is_dsync(iocb) || cache_read) {
-+		kiocb_clone(&sync_iocb, iocb, iocb->ki_filp);
-+		written = netfs_unbuffered_write_iter(&sync_iocb, from);
-+		iocb->ki_pos = sync_iocb.ki_pos;
-+	} else {
-+		written = netfs_unbuffered_write_iter(iocb, from);
-+	}
-+	if (written > 0) {
-+		cifs_update_i_blocks_after_write(iocb, written);
-+		written = generic_write_sync(iocb, written);
-+	}
-+	if (cache_read) {
- 		/*
- 		 * We have read level caching and we have just sent a write
- 		 * request to the server thus making data in the cache stale.
+ 	bool msi_doorbell;
+ 	u32 spad_size;
++	u32 spad_offset;
+ 	u32 msix_table_offset;
+ 
+ 	enum pci_barno epf_ntb_bar[VNTB_BAR_NUM];
+@@ -541,6 +542,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 
+ 	ctrl = ntb->reg;
+ 	ctrl->spad_offset = ctrl_size;
++	ntb->spad_offset = ctrl_size;
+ 
+ 	ctrl->spad_count = spad_count;
+ 	ctrl->num_mws = ntb->num_mws;
+@@ -1565,21 +1567,26 @@ static int vntb_epf_link_enable(struct ntb_dev *ntb,
+ static u32 vntb_epf_spad_read(struct ntb_dev *ndev, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	int off = ntb->reg->spad_offset, ct = ntb->reg->spad_count * sizeof(u32);
+-	u32 val;
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
+-	val = readl(base + off + ct + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + ct + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset, ct = ctrl->spad_count * sizeof(u32);
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + ct + idx * sizeof(u32));
+ 	return 0;
+ }
+@@ -1587,22 +1594,24 @@ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ static u32 vntb_epf_peer_spad_read(struct ntb_dev *ndev, int pidx, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+-	u32 val;
+ 
+-	val = readl(base + off + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_peer_spad_write(struct ntb_dev *ndev, int pidx, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + idx * sizeof(u32));
+ 	return 0;
+ }
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
