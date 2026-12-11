@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009243;
-	b=lowBwRHLSWlq6dnZZW12HaxovARiqMqQ/avXRS53kXbVHuXvSOrpFxGUFofOzEHEMFXc
-	 upqMnpQaGjnhaznItqwyqomnxe/mOqxNxI8jk5I5u73Kkvby/3xByZ8L1eO+06TrcEOyu
-	 XmE/e3GZP+8IcMTMZeO0PQrW1N56D2fy4L53IzjZQnomptOeL/41XP49bnsVTTLCc5upI
-	 +Zx2cdVdCjAjDalRjTrhUB48SDJi85rhEpQqIXglzfie+T95kRDSeVmn5seAAU16cIT2G
-	 kPy3FD3Ga7H+Xohmnr4NWlBro2idre8oP13ipFS9nlHUqat2R51i0Ch/Pr51FDAUGFw==
+	t=1797009339;
+	b=mvA43PcySvXflszeRC+AM6LAq3e2SVjlQk3Gm9Hzj2l3N0U/3EdeeCY8cckHjy+zz4rm
+	 ulvf+gW3WkMv+T9WjKvRxinu2b45vRujyPA3h1/TQMnS4U3OrQC7/J6xjkEETG+/2HUcn
+	 8HMXy30okzY9FVRgQdgZLNklqZGdiuP6A36scc5YeEcFowrX7DeE9AjJw5yrdBkDT18gG
+	 L2BcbqajyAiZg6ks6Qdz1Vm1Wca2GLONdRx6rsXFLWi0mT07u5P6JEkQFm0moKvA0HYH7
+	 0wkYVOIhgBHZvWw48agdn/lEddbK4lSdUPKGfDtfNTffn6fatLkrHMesHxRG7iTTiCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009243;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=VnKZl/wZdVqk0yXNZAvWK86OZIvvhXoQZjx0/CQZjHrzGTABHeBUKk6iA5/DAtsXLJZo
-	 nskAFLsNWZN+pGkYoxNIH6uQ1yl0WQMJNlvohnmZ/SDd93WPyEEGL6EcpYqP/PNKlbe/m
-	 SiocUqR/GADznDlMD5XFKP0kPk8gpbEY34ZpN4a92fPMR+EFrToCrqJ3pwXjc8cJH1aJ+
-	 D5FfHqRp/BjtZ/JF8an0kxJFnAhWB7W4yJ4AaFB4eTknWT3e1vBbKanh5AjVS+3L7ldho
-	 6HtrXOBcKm/xa8EOunKOrQ3Crpf0TKTMv3YjHblj4bOCWaOA6hV4RB9fGSotybOVwmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009339;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
+	b=PjozhqbetjlJhhPZ+7kzZqos29EEihnMLQp9ew43jASFYC2daKsZd6uBXth8Ad9ACN9/
+	 mogqMywm31L7M+eecX8elJ+2VX/u4oMSEoIn+otqyAF8jK90UD3XVZjiUaXD+Demzxmow
+	 zHVUawyWytyslg5QpAJyxvRS0A7E6YmKT8YDVamD4EphbWI3A8Bt/5dfPUfMenT96cCCZ
+	 bHM8EXCBunL0vRPZP17XB+iEvwHEv9IfMY3cv11pOZAeVbm1oFbit7h8VesiBkeMQl6Hw
+	 X1yCylNXlgo3OKe10KHU+qXoWDcsLz1JxMNKVeasoNgoc2cBu63AHelp1coXzD1uJkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="PqUe//t0";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DCD606A334;
-	Fri, 11 Dec 2026 17:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70DCD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251BE606A31A;
+	Fri, 11 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=PqUe//t0;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Yhukxnbg;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=R+fdma1y;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=udAGslg8
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 6D19A21C12;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009240; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=PqUe//t0SDGF5yrGR8MgdNloTTuKlQI3a563tygDYysp0nYHe/qI2M62CLjE1JB0x45E08
-	KTtJ4wnXqpeWIuT8pERCyMMrIfT3VgAg0RPzb8fAvzyECBjIhGRJ0k19dTx1jaHxAMqhzx
-	wWEMuf8L8kiZJIyEagcTaEI/+8vPK+E=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009240;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=Yhukxnbg3TNcklY+9qsDPdI3UH3AbbVPQiwq2ik1zNA0tmkRe0Rfx0x7MRYY9PXNFnafqb
-	CyWKeJo6RWx4b0DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797009238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=R+fdma1yqBH+BkhSCahCLCR3X4WwPGluSMUncvk3ReDuI+1gQ/lS/dIj2iCeAcb6MRwK3c
-	kVMkJYGLpVgWileuOHPx+H6FXcags6xPt70gGuE+7SglaUqL/4KD72dhfnm89xZVGRbzC+
-	s3MRlja+WpOnVDH9pVkN7ZLyBQyDoiA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797009238;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sJJTbuPOptdVmjDBQNV2uxhl/4W09pTmQhsbOrNC7Ow=;
-	b=udAGslg8vrSsHJ2IkBh2w7tfpRFy7WaYUKW1zYkWYXiUtqdxybWirzk+K4B+q3YBVEZVuV
-	uwetRDD1Jw+WvWBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0DAD313316;
-	Fri, 11 Dec 2026 17:13:58 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id V8tJNVUvHGujZwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:13:58 +0000
-Date: Fri, 11 Dec 2026 18:13:57 +0100
-Message-ID: <877bhfyc2y.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C563C1F01563;
+	Fri, 11 Dec 2026 17:15:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009338;
+	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YgVrFCbQHC9a+gQcF+QBe7CNrUjJ84lBeNIq+8gB6DCX1o3G8P5Xxg5uxAvLONbz1
+	 9sDqxc2Ky9yXqKDwuPHyDAjs0zkC6m9GpN4ZqPgUKSpoR5YPRmwCNKlV0zySgxDcYm
+	 +Uyye2x6VFvzqDLDiOZImaDiCJgcueyLIljzoM4up7b3qkveQTePuKLrHg+i2QpvAK
+	 hHVga50vlRI2gKfpgAaxfj95Hksd8shOZ7YdO5ffRBypoXKcdeDoSfxVVa137UqBy+
+	 Fj//DrRLKjbOUVOp5a1VXca1KJTIccE6TbXBlJLjuK+It7uDstEIxlUOKeODLaUMjX
+	 +45T/EPPJfjUQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>,
+	linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: korg1212: request the shared IRQ after initializing the MMIO pointers
-In-Reply-To: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211093215.592052-1-yuanfuxie@stu.pku.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+Subject: [PATCH 01/12] crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+Date: Fri, 11 Dec 2026 17:14:08 +0000
+Message-ID: <20261211171522.144882-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
+References: <20261211171522.144882-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,62 +65,41 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Score: -12.30
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,pku.edu.cn:email]
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 10:32:14 +0100,
-Yuanfu Xie wrote:
-> 
-> snd_korg1212_create() requests the shared interrupt before the MMIO
-> register pointers and the shared DMA buffer are set up.  The interrupt is
-> enabled when request_irq() returns, and snd_korg1212_interrupt() reads
-> korg1212->inDoorbellPtr unconditionally; a shared interrupt in that window
-> dereferences NULL.  korg1212->sharedBufferPtr, used by two doorbell
-> commands, is assigned even later.
-> 
-> Move the IRQ request after both initializations.
-> 
-> The crash seen when the interrupt arrives during the window:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor read access in kernel mode
->  RIP: 0010:snd_korg1212_interrupt+0x2a/0x320 [snd_korg1212]
->  Call Trace:
->   <IRQ>
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_fasteoi_irq+0x15f/0x3d0
->   __common_interrupt+0x58/0x120
->   common_interrupt+0x79/0x90
->   </IRQ>
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+rsa_edesc_alloc() calls sg_nents_for_len() for both source and
+destination scatterlists without checking for negative error returns
+(-EINVAL).  A negative count is subsequently passed to for_each_sg()
+and dma_map_sg(), causing out-of-bounds memory access or DMA errors.
 
-Applied to for-next branch.  Thanks.
+Check src_nents < 0 and dst_nents < 0 and return ERR_PTR() on failure.
 
+Fixes: 8c419778ab57 ("crypto: caam - add support for RSA algorithm")
+Closes: https://sashiko.dev/#/bug/linux-e947f182-3e99-495e-964e-2a739858fabc
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/crypto/caam/caampkc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Takashi
+diff --git a/drivers/crypto/caam/caampkc.c b/drivers/crypto/caam/caampkc.c
+index 4f381b5010ab..ac8d4673ac5c 100644
+--- a/drivers/crypto/caam/caampkc.c
++++ b/drivers/crypto/caam/caampkc.c
+@@ -364,7 +364,12 @@ static struct rsa_edesc *rsa_edesc_alloc(struct akcipher_request *req,
+ 
+ 	src_nents = sg_nents_for_len(req_ctx->fixup_src,
+ 				     req_ctx->fixup_src_len);
++	if (src_nents < 0)
++		return ERR_PTR(src_nents);
++
+ 	dst_nents = sg_nents_for_len(req->dst, req->dst_len);
++	if (dst_nents < 0)
++		return ERR_PTR(dst_nents);
+ 
+ 	req_ctx->bounce_buf = NULL;
+ 	req_ctx->fixup_dst = req->dst;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
