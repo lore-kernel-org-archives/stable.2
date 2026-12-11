@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000834;
-	b=KzX2+b4P0dxAO3WbQuwjk4Cl2CflyoK7suEwZIuzvJ+RcnBQ732xPyq2pAA/lknjZKW1
-	 nGXi/zo0546RkGyrJ2Adf7bgh5KJFONusnWrWzJXDAigaqqNcwvu3Rmrnx75wv7l9G0gh
-	 SF+sz1cqO0LiBZ+zLgn10HyQY5x81BxQ9PhLSQVnJkE7yPEfVR51tqN58ldI/b9RdvvpJ
-	 K6EL/5E101AVlKbMss2oRgYhBvo3pciAC9RZganFwdckWdyZbg+Rf83rgw6gULMFT+wzk
-	 Rgw4y2zez+wkLxX0hbZSj95qniUTMaQ7vknCthlfveTO8j6lEBDyTfcdHoX7vmuvLQQ==
+	t=1797000863;
+	b=gYm2bDXZbQLKSWWKuFMlKKLztrvdG3km/6qoJnNWKtScJBvofoTb/8Kshoe/IUXnf3LC
+	 3gNinnpuVrSizKj5cyeHUAJHbkWgNc54uGu+P0as9vpoqgTEaPQG3zldaLyNPdGtvkozk
+	 WXM6VA9Pk9ETox+OHDfbvVZgDAgD4jR1XHRIA4DR6NQfgJc/yXn7bLVn/xxtyA2FFxiFU
+	 V5KG4IUgnNRx7tNZ4GD1aBzDAP/+zx7oeHSV0TViTwPa2qP2h7QRx0VoxMqyq9KgKFYEK
+	 dkaBB+XCN48WjdNgXyLs8awvHfLGIBt/O9sjp3CNphM7SltO20AI0PPPtHue9D6BhxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000834;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
-	b=QnJ0TiP1+5TNCjc40bz1xW8fYgDIjMRodQXzVQPbKIY4Nv8OewkrMbBN1KvWij6ws3mx
-	 JdicBNL/rAR2b6T/RDujtHy+A1FPE6a4N+gUAUaR4ROlADqR+vuhoKWG+lAc8BmNsHbr2
-	 0L/Er5QOPKBm2woR4+Dc59sUXL56vWyVKjCUR8f7b+iyUJEEMW6CUfnvdOtlSGNpbNkIX
-	 9b5QFNjTF1NyxuMmqVNu7K8taWc1+lz35dBo5djdKXEd5JcJrEs0mZmuwOzfr9iUOTWnS
-	 yqUxlA7RHacwU0TE5yrhwqUU0Cz0r2eyuNMqIm2ugJto+19bi96RkRoCHc8qHkf1Yxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000863;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=cEKcwePR2oSlmqF7+KPAgpDvHbofh9P+lKCja0kNVQ0=;
+	b=qghIzYcEEJXatrvjewRIyNOAPGdwAZIBFuSHIjN7Oo3uLgVDB9sMaMaUVgIpkML5jv88
+	 a8hibgq94TUeIANLRSq/NY8hhleGDkgKuVBKwMGDGLI5TRKWv2QQGrfi4jQUX3Z0wMbG6
+	 FyJUvhy2t18Ui4bkmhcTLYthKaiuiZdXjf72VQDOGv2Ji5qKaSYRukahsEzr4sQw5kuxq
+	 yQU/JB3CnN1IyX27v0w3HOlfkhOBUQZIh2t80KBAnIFxXuLYH1yeCDsgb4Q1OtkouI+dn
+	 hwwN9iwcqBzuyIlVrGT71C/jYfHLf3qWjW+qR/SW/H4VayfpgYl5z9CPBUpbIuxroLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=eV+ZFaND;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2AF606A325;
-	Fri, 11 Dec 2026 14:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034EC606A31A;
+	Fri, 11 Dec 2026 14:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e95942;
-	Fri, 11 Dec 2026 22:53:45 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	michal.simek@amd.com,
-	linux-serial@vger.kernel.org
-Cc: kees+treewide@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	soren.brinkmann@xilinx.com,
-	jakub.turek@elsta.tech,
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=eV+ZFaND
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797000753;
+	bh=cEKcwePR2oSlmqF7+KPAgpDvHbofh9P+lKCja0kNVQ0=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=eV+ZFaND8VvtTCbUYALatmN75IHyAB2zxUEJq7RSzslO8nocT/KGtr8j+vtyHAfoF
+	 mNQ82xsQxWfHp7QFppFdVNfRPtw0oOj/h81dJr6Wfx1lVl1EIX44RotL+UU7i92w+q
+	 cXqegSeCwYdzMcf01upEXz83idAbWbG05YJTrKDY=
+X-QQ-mid: esmtpsz10t1797000747t4e36a635
+X-QQ-Originating-IP: 5VxTkQDFq0Rrcf14LZozEAubgKLGorQD1M1A7Oo7+BE=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 11 Dec 2026 22:52:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 12378751792528817737
+EX-QQ-RecipientCnt: 21
+From: Wentao Guan <guanwentao@uniontech.com>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: xilinx_uartps: register clk notifier after port setup
-Date: Fri, 11 Dec 2026 22:53:42 +0800
-Message-ID: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linux@roeck-us.net,
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
+Date: Fri, 11 Dec 2026 22:51:59 +0800
+Message-ID: <EEC4787DD0E2C98C+20261211145200.4011384-1-guanwentao@uniontech.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
+References: <20261211105158.476393655@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,142 +88,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265988c0703a1kunm3cb1f7b0e2b12
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUtDVktKHRgfHktKQ0tMHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=cw4DIGESMhJC2zn4vB3qRdiGgwuO3S0FkWQ5oJDQSqGxn6pEP7X1f5Y6y8PfWo341Yahd71MHGfy6qHfx66/khVUxIZ9lf7y/Yyuq6F3ZoGdzU0CsVk/IMhHQujsuGPHxLrmXAS0zRXDiswPNKztc2Dw+BuQh+VkfkumiVl6DjQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
-	h=date:mime-version:subject:message-id:from;
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: NRN3UPsLzYKVMshG8Hay2blDdTsWTsC3olT4vnQFGGNzDdkkBc84HT4A
+	gHM408Gl8SsA1W3KXqf2fOTWeMl6zTiF64q8X2BpE9+nZ83xUzbuhKpjneA9+GwZ0sBRKe4
+	cvcTJ6q/1QOgIezW4CxfJlDe9nGUAbhNw9uOdPkG17LxZmE26ix9Qb2Fk5dshsAmDXs6h+Z
+	GNoon/z7oC7Dw5VvzQoH07ClgfiyU9ty0Fxe+/J9I1rT/0bJiotXeB1+ZBRxERKw3NrYOlt
+	aROR5VnBFZxO0G0T/roH5xkG5/KkvikXnLD4NB+ikjoUwU7/9WoPstKV1mPiufou4WeqU+1
+	rkQRm6m0eBmn/+mgNgg4mBXwdJYegkbblxw/OvKdu+PYgtD/DvyZIb23taf1+nsJOVZx10h
+	B8GKH7P2p3wfihzpbVRmm/zGh7w7LcTVEAuZ4cImjMHA4TWdKih0VxlwjCXHRo4eTbBAfQD
+	MfodoW3fqe0wHWE3BFZbXS3k9F8wYhsNHD0bU82UKNwqF5xfb0BCWBJSLwPulJAM0P5SF6f
+	m99o0gkDw5Vj69O6urQygz4pLPMj46WunyL2MOxsIsr4a8hplArjgVEXXnxBk8AM+iaoORn
+	9hlLOkfA9vdDQWiSky3qIMbZPVN3NdDZI4nkKyu9J0KEz+RTXFkrwwGzQI4CnlhF6RhP0Ei
+	SUz6JRO1SvVP7se1PE/79pbIOjyGxJr5Q4obfdP1t/Bx4mCc8K5qydKFGl140W7os1RzZuz
+	42UzTH05srWJUpuiN0BDe/ubQKZnFR4GMQsR7p61DwGKYVPI5Jrk7xVQ03eJPJuOFPmNKHr
+	8OnlYhZ5tyddWfOnY/GGglBBd/InQ/owUy9e4T1pbIsOhbO3V3CgSDaAp0qDHi3/9mtnzte
+	s/BpELJFyZR/CNg1cuAyltDRxk65W736Eae+83sAGMgSkRbLMDEjYGe/GFhLfEaFeH877gO
+	pLvLlEwk4GN3Htkm/+wUe46gPhzTafjuusVq4O6gYduZHYYOFqY3ifbwbiE31WD2SAksE1t
+	b1LNTKZg5jTf5i96IiEnA5YUijSDrBGQ5cl992w+tQ2uCwOMaAJyXtDf3BhKyQVTvNMv5XK
+	cSKOxiXt3z2
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-cdns_uart_probe() publishes the clock rate-change callback before the
-port pointer it uses exists: clk_notifier_register() is called at
-drivers/tty/serial/xilinx_uartps.c:1754, while
-	cdns_uart_data->port = port;
-only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-driver data with to_cdns_uart(nb) and dereferences the port at once, so
-a rate change on uartclk delivered in that window runs with
-cdns_uart->port == NULL.
+Hi,
 
-cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-event; that load faults as a NULL pointer dereference at offset 0x1c4
-(offsetof(struct uart_port, suspended)) and kills the task running the
-notifier chain.
+Build tested in our x86,arm64,loongarch,riscv config successfully without error.
 
-Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-stub clock whose rate is changed in that window:
+Tested-by: Wentao Guan <guanwentao@uniontech.com>
 
- BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
- Read of size 1 at addr 00000000000001c4 by task repro/83
- CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
-  notifier_call_chain+0x5d/0x1e0
-  __clk_notify+0xe4/0x140
-  clk_propagate_rate_change+0xf9/0x110
-  clk_set_rate+0x48/0xa0
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000001c4
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Best Regards
+Wentao Guan
 
-Move the clk_notifier_register() call after uart_add_one_port() has
-succeeded, so the callback cannot run before cdns_uart->port is set.
-The registration only warns and continues on failure, so no later
-failure path needs to unregister; the err_out_clk_notifier label and
-its clk_notifier_unregister() are removed, and the two failure exits
-that previously jumped there now go straight to err_out_clk_disable.
-
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-(CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-unmodified source bound to a stub clock and platform device from a
-test module; a kretprobe test module holds the probe thread after
-clk_notifier_register() and the stub module's thread calls
-clk_set_rate() on the stub clock inside that window: the NULL
-dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-with this patch applied, no NULL dereference in 1/1 run (that run
-still hits a separate bug introduced by the same commit, a division
-by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-left for a separate fix).  checkpatch --strict: no errors or
-warnings, one CHECK on the alignment of the moved block, left
-unchanged.  The patch applies to master 07aa4b02beee.
-
-A reproducer is available privately on request.
-
- drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..02fcce551f72 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_clk_disable;
- 	}
- 
--#ifdef CONFIG_COMMON_CLK
--	cdns_uart_data->clk_rate_change_nb.notifier_call =
--			cdns_uart_clk_notifier_cb;
--	if (clk_notifier_register(cdns_uart_data->uartclk,
--				&cdns_uart_data->clk_rate_change_nb))
--		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
--#endif
- 
- 	/* At this point, we've got an empty uart_port struct, initialize it */
- 	spin_lock_init(&port->lock);
-@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 
- 	rc = uart_get_rs485_mode(port);
- 	if (rc)
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 
- 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
- 							    GPIOD_OUT_LOW);
- 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
- 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
- 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 	}
- 
- 	pm_runtime_use_autosuspend(&pdev->dev);
-@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_pm_disable;
- 	}
- 
-+#ifdef CONFIG_COMMON_CLK
-+	cdns_uart_data->clk_rate_change_nb.notifier_call =
-+			cdns_uart_clk_notifier_cb;
-+	if (clk_notifier_register(cdns_uart_data->uartclk,
-+				&cdns_uart_data->clk_rate_change_nb))
-+		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-+#endif
-+
- #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
- 	/* This is not port which is used for console that's why clean it up */
- 	if (console_port == port &&
-@@ -1844,11 +1845,6 @@ err_out_pm_disable:
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
--err_out_clk_notifier:
--#ifdef CONFIG_COMMON_CLK
--	clk_notifier_unregister(cdns_uart_data->uartclk,
--			&cdns_uart_data->clk_rate_change_nb);
--#endif
- err_out_clk_disable:
- 	clk_disable_unprepare(cdns_uart_data->uartclk);
- err_out_clk_dis_pclk:
--- 
-2.43.0
+Log:
+Linux version 6.6.165-rc2-arm64-desktop-hwe-g997361a7a698 (guanwentao@uos-PC) (aarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #2 SMP PREEMPT Fri Dec 11 20:38:11 CST 2026
+Linux version 6.6.165-rc2-loong64-desktop-hwe-g997361a7a698 (guanwentao@uos-PC) (loongarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #3 SMP PREEMPT Fri Dec 11 20:54:50 CST 2026
+Linux version 6.6.165-rc2-riscv64-desktop-hwe+ (guanwentao@uos-PC) (riscv64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #4 SMP Fri Dec 11 21:11:56 CST 2026
+Linux version 6.6.165-rc2-amd64-desktop-hwe-g997361a7a698 (guanwentao@uos-PC) (gcc (Deepin 12.3.0-17deepin18) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #1 SMP PREEMPT_DYNAMIC Fri Dec 11 20:20:09 CST 2026
 
