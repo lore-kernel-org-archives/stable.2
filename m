@@ -1,58 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016681;
-	b=BW4v72usc3EQK4ctwHT087lhKNhT8wYBDoSQRpFGA7b+tLDDe41CyAyG3hkjS4vHH8Pj
-	 86huf1K5RiWJyCN8HtpryaleVg0wJpWYyyOZnftpZdLU48A5UPV9iftDdJyCIM3iyv6fZ
-	 RjJjtHtks15NvSexZ+Nkct9arymiqUKvG8LcnHvURcgTuCaalubNqFD5UhrvBGbHbY6iJ
-	 2W4rQ4S5DiUE+TFDxLYLuStaPG5yct7HT0qqKXnEfqkZ6XX7FwypvMOZeUuuGqf7g0BQl
-	 LF133T6QLkJgJmbU/cnON7shfAGr1wZ2lg37ovUCM/ifVfeC1WjMD6g0TGCm86RuT8Q==
+	t=1797016822;
+	b=5KQv1fyymQetYlEYegI52xTqYJkZLBGHmlf5YclUdoVtKAbkCkYa2ZPQ6SXmiOc9UGsV
+	 WQc7BGzuMtvGof9g2qo1lqPTHUF3CB4Jbyh3uCJYKT/loUsK4v/3d7Sx7TVlW21dcqvCX
+	 Yz5zFYcN/7RhYRe/wa8eG5EO+3ypVklsJLhqPyJcDwlNySrHRF62B1b5k1fAbjqlaFCi3
+	 hoVifzsQ5Z7T78YV0iI316J3XcxWpCg6dl8j4c3pDuKnE4NM6ugGcqKvdQexa7cHQA3kz
+	 gjMq74HG3+s5U6btmD7NhD355ubANqx4yzzN42AsG12OagvU9SJBdKD/qGhxqHs+Eig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016681;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
-	b=i6/XRJgiga25+KBmIZOZcd52nZkBFdghh+0EJq/E3s9upNDPT7SgW+LOYNesDaCb7k9q
-	 /pskoELbbzWsdsJBrP8qqWrQlDVtaxXQeO626+OyMnlgaoC17IU8Wa+agJQOBrFoBLoEQ
-	 BaunZpudqzPQNhd+B9Thg68g/3dRY8qXP9exUyMI0ZmELhevwHDabo0sCyXvTiQWcOk+R
-	 iyIycEpHn8iLuTK5h+QcGA3eVLjB1LscmNRrgqmoOMkY3cnLlCcgUNyXu9twLmjFwPVFj
-	 PnWWtduQd6U1qFGN2cYkRfkYkHB8ojD335GWYn8mwzss5jbm9JrvGfllj6Y7+z07InA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016822;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=PG+pE1FZqLhPCXMoxYsKYuBog1BVyPWQyQzVEsHF69I=;
+	b=inIyiCb0OiXuCiDJwbrvFZnWvnw3R1kkO1cOl/tIydsBsIls0yq53shT+6CnBoiXr2dV
+	 Thg1SoickbG/8ziGfG9wLWGDBDMlbTD+KSI8NqGIduogqLq1NCHI+3hVtvdFLl3o/voyQ
+	 ibQmkrTM64qkJdUQpnsLhdcfDDRYP1jRDKWHtoTdDIImXj7jee9AKv6kHnaNVCI+iliLa
+	 33oJMC+SyLbsuc349fXYN6Xg2nzdeL2kfsqCocrk3JKnHAu1h9bvsyvqOx62Ju75aAiVP
+	 zWxUunPhCDoq1bpj0emeunod3C7T+Ec1NEzEbcAPrchclj34hno98lAmCR6sYnIOF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CUJKtov9;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E921A606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E921A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FDE606A325;
+	Fri, 11 Dec 2026 19:20:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FDE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lgw78Tov
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 369331A1A53;
-	Fri, 11 Dec 2026 19:17:58 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E7B8460223;
-	Fri, 11 Dec 2026 19:17:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DF6A11ED0DEE;
-	Fri, 11 Dec 2026 20:17:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797016673; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Q5KGjzu2wJruwKgeubX4XGpLgH4Yqx7vKNx6Jq2HBjk=;
-	b=lgw78TovCiwu7s+E4r2QT7rQGvmJyO6WxcZkb2TfpgeeT+wW0pj8VdlF2CYbKvZnZKWo1m
-	21n30KHTK02tC2/yC6OSahd2tUgB4t7b3eO26UOuZ9NtueAjgw7W1RZamkI0lQLOHUpjtM
-	caeCF1lnYjKopukwxnT0DUiHpwzXdjn26JvahPmwOACWe7Dg7XrUDsBHpdDsn6AWi/K9m0
-	e0j/1toZfDMaxDSBWiRNYj3TqfdVQ6q2dDCeALlx4rL8NrsCAOFsR2tU4EAOTosBRT/WOh
-	wOOA9xkGmGuYp8JNfkXj7qmcO1tsFVHBCUoT/w3ZoWdFDyRW6Yhmd+iaZ1YY5g==
-Message-ID: <f0be6c87-4afc-4fe6-9fa0-a9264a9fed94@bootlin.com>
-Date: Fri, 11 Dec 2026 20:17:50 +0100
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CUJKtov9
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2bfeb2;
+	Sat, 12 Dec 2026 03:20:17 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>,
+	linux-wireless@vger.kernel.org,
+	ath12k@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: ath12k: init userpd completions before enabling IRQs
+Date: Sat, 12 Dec 2026 03:20:14 +0800
+Message-ID: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,57 +55,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
- support
-To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
- Markus Haberlander <markus.haberlander@rosenberger.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
- <axnkqKsmb_ktFwGj@zenone.zhora.eu>
-Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <axnkqKsmb_ktFwGj@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668c8d7e03a1kunm985640ddec722
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU9DVksaQ01NSxpLSh1JS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CUJKtov9FvvWgsQWZUxSB+NW2rJKkqSuPPrvp0go1XcJzix8JjPuO75REQ9WjUKpyra9jef4sdGODU1fxrP8rJBt4P09DD4NJ27k/IgQGybzGA5bUrNr8SU4GsvvJAREcdv5L4IBzyr9ljUdytS4Ef3fCazC6IqKVJTOCm1Sr8U=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PG+pE1FZqLhPCXMoxYsKYuBog1BVyPWQyQzVEsHF69I=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Andi,
+ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
+interrupts in a loop and initializes ab_ahb->userpd_spawned,
+userpd_ready and userpd_stopped only after the loop. The interrupt is
+enabled from inside devm_request_threaded_irq(), before it returns, and
+ath12k_userpd_irq_handler() calls complete() on these completions. The
+ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
+that window calls complete() on a completion whose wait.lock and
+task_list have not been initialized. That reports a non-static lockdep
+key and then dereferences an invalid list entry through
+swake_up_locked().
 
-On 12/10/26 12:32 AM, Andi Shyti wrote:
-> Hi Thomas,
-> 
->> Lee Jones (1):
->>       i2c: cgbc: Propagate hardware errors when polling read status
->>
->> Markus Haberlander (1):
->>       i2c: cgbc: Fetch the status of a write transfer
->>
->> Thomas Richard (congatec GmbH) (9):
->>       mfd: cgbc: Fix use of negative error code as valid session handle
->>       i2c: cgbc: Use real I2C bus names
->>       mfd: cgbc: Add I2C platform data
->>       i2c: cgbc: Use platform data to get bus ID and adapter name
->>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
->>       i2c: cgbc: Add support for fixed frequency buses
->>       mfd: cgbc: Add virtual I2C bus support
->>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
->>       i2c: cgbc: Register known I2C devices on the bus
-> 
-> as I didn't receive any decision, I took patch 2 and 11 in
-> i2c-fixes. They will be sent for rc7.
-Thanks for taking these patches.
+Move the three init_completion() calls ahead of the request loop so the
+completions are initialized before the handler can run.
 
-@Lee, do you plan to take the remaining patches in your 7.5 PR? If yes
-you'll need to merge rc7 in your tree to avoid conflicts as Andi picked
-PATCH 2 and 11.
+A reproducer is available privately on request.
 
-About new Sashiko's complains, they are legit but can be fixed after
-next rc1.
+Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
-Best Regards,
-Thomas
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
+sources built out of tree. The window was widened with a kretprobe
+that holds each devm_request_threaded_irq() return for one second,
+and the interrupt was injected with generic_handle_irq(): the
+unmodified module then reports a non-static lockdep key and a KASAN
+out-of-bounds read in complete(); with this patch applied, the same
+run shows neither. The changed object builds with no new warnings
+(default and W=1) and checkpatch --strict is clean. On master the
+patch applies and passes checkpatch; it was not built there.
+
+ drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/ahb.c b/drivers/net/wireless/ath/ath12k/ahb.c
+index e5bbfca2b2ac..5c8989825dc6 100644
+--- a/drivers/net/wireless/ath/ath12k/ahb.c
++++ b/drivers/net/wireless/ath/ath12k/ahb.c
+@@ -816,6 +816,10 @@ static int ath12k_ahb_config_rproc_irq(struct ath12k_base *ab)
+ 	int i, ret;
+ 	char *upd_irq_name;
+ 
++	init_completion(&ab_ahb->userpd_spawned);
++	init_completion(&ab_ahb->userpd_ready);
++	init_completion(&ab_ahb->userpd_stopped);
++
+ 	for (i = 0; i < ATH12K_USERPD_MAX_IRQ; i++) {
+ 		ab_ahb->userpd_irq_num[i] = platform_get_irq_byname(ab->pdev,
+ 								    ath12k_userpd_irq[i]);
+@@ -851,9 +855,6 @@ static int ath12k_ahb_config_rproc_irq(struct ath12k_base *ab)
+ 		return dev_err_probe(&ab->pdev->dev, PTR_ERR(ab_ahb->stop_state),
+ 				     "Failed to acquire stop state\n");
+ 
+-	init_completion(&ab_ahb->userpd_spawned);
+-	init_completion(&ab_ahb->userpd_ready);
+-	init_completion(&ab_ahb->userpd_stopped);
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
 
