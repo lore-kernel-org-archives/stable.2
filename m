@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999506;
-	b=BdS5DG7+bb81DgptCO0EJxXLdWZpQ0X9XDTWCLfPvXPYrKtFTBbwtkTF3DWLtP3E+vkf
-	 D5lAGur+aybCipRfHtt9drW4fZmWKwNmzRyzWU8ajFkZ4WYo6tj6w1FVOtx9WRX2/mLxh
-	 Zc3naWQGYZ5vZOudCx2KE7+gZp9pyi8xYiXJOGu7uTgdD+FBQiaw7ndE7j1l1Iv7rqDIJ
-	 JNh3Xu2kD6oNZPzgTjsHt2MuE99JdaGihRPTot1JERmK8ruAu7jvMX4R+TyTzUg1vkgba
-	 wnEUgpna2hJy7hZ1+TjKOALlTXqyivn8euIODRJbIWh/cJgoHD6Auw8Dh/Y7tA2fbPw==
+	t=1796999533;
+	b=oCTGKxX8FAPP6e6DnqscA8hD7JpFytijjdeAbJgrPwVrXCzWlfAIINXKA16bDw8SHdwX
+	 1pBX81/TlzbF8eyVaASl8pSlVXjzybrjOtVioBjo9GCCLCYW137WKHqs8YOkKuAl/EblY
+	 2bUVx01aZuTsx+b0vfoeyIIGsU1BxWNI+D6cdqin/3Qn9mL7z44v1wx+w4teTeFOdq74Y
+	 +IQPYrnZm7/9gqH64raswIeUKiVNiPYxg3EQ8iJ7WuGCv+7svF0aWXJRpQ4N8EF3jdOrw
+	 NGq1KRdUv9Iv/JrB2HiyQzyP5IPtg8S0cRN9SL+NCNJaYDAF1NILPHmq2YafTH7RIOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999506;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=31beIg4OkmLRCPaQe6echI49vbde3gae+I/4GjDbfvU=;
-	b=mIrH/YtOWFgrfjd9w9lkGvNuKfvCBCG6msWUL95HSCE33v0IpIQmJVEVGafba4pVNWBf
-	 d0nPomI/etDV2IeG4OW9b99M1dbCZNrBdWy0cuqpkwHJ+xhZRTe2hBy8El2b6MAWZPpJ4
-	 HSEyl1yYZLGOkHc1QzoYueIH/OTZ0Gp/7m1IDdty+wItI1UPdzSx1VsrRE/H+VYkJQfqO
-	 0v1MSps1QOIsh8VgaOJPP30ubyszEE24XnOuSoPZXK04bSJ/njmIOu1VCnDlAbUFcN1Ct
-	 ijxWAss0CNYSuNeYYoYik02NZwBvG3gd69cXR/EuMWsJ85xF+ZqfYNPu3gZOimGbxbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999533;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=PeddOIwz3Rx/TkxtZjGtWFTziI4nlZZu0yo5lGsqyD8=;
+	b=nKkWkxhJOl2nj4w0375HQtYWDb/D9xm0XruXmc1iLxmtZlDh7xC2jdXxSKUZWn9YDPXn
+	 YjU0E3jE6KWfRaSU9PBWU90/GKVocyu5Xcrv0KMKi0Xi8mwYJqu3uJ2njjvBNxRMjC8h1
+	 sQGEqdQcfInjoJ6+vTfG9puImQUlIUyvH9vxnyn7huewcFlBAiaSHbuA7rhKZMVfidmrw
+	 9S0i4XwjbD7l0iZjs+/MJqm1XL/bRmfCUjq6J4qFIu4EibzIQ/b6H2M5S5F0vHc7clUGg
+	 1a93sdHopa01l49j4BdZ+sVh2XWMMsiA5WB5aE0py2ZdrTnd3ZUIrA5ZhhgknkS7WgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1IgFy2Ox;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hL9LepN4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3ACF606A327
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3ACF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80D2606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=1IgFy2Ox
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id c1QLxXBG6V16Ic1ezxMcnl; Fri, 11 Dec 2026 14:31:45 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c1eyx2bE9hDA5c1ezxXvfl; Fri, 11 Dec 2026 14:31:45 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1c0951
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=KrGXPzT_9_ydQCK5TTIA:9 a=CjuIK1q_8ugA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=31beIg4OkmLRCPaQe6echI49vbde3gae+I/4GjDbfvU=; b=1IgFy2OxzRbWzqadNRqHPGnN1h
-	LOGJvIuHQG8u5tsFG0pBunBGLSH0IFdezG5sI7N92uTUijzExJLu4UNzy7ru2jUc5MBDv9rBMkHed
-	JaK+PsfiWerqFJhm2cbbHpkN7uDTE6C9nNaiQEuEbZdehkIaRTP5vn7whEpZDa4clA093UV7nqgHn
-	B5lD33ipblHk3kqjBRx/XLYXvMfkqX+2ZJo2Q5XU3zHBW0UdB0pfE49VcXfRM+0JT6VJdzVq2kVmm
-	Klx1wioNbBzfu26HSPi1307fFJP7NQEA09siv+9fZ1HAqgilwkpjUqDVdoDTh9QXYP1MQbaZuZF3S
-	jMEYS+Wg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58248 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc1ey-00000001adA-25JC;
-	Fri, 11 Dec 2026 20:01:44 +0530
-Date: Fri, 11 Dec 2026 06:31:43 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Jean Delvare <jdelvare@suse.com>, linux-hwmon@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan
- control attributes
-Message-ID: <cb0e2d63-ac9e-4187-9166-d1fe69953973@roeck-us.net>
-References: <20261211042431.787217-1-rosenp@gmail.com>
- <20261211042431.787217-3-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hL9LepN4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6903D1F01569
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 14:32:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999533;
+	bh=PeddOIwz3Rx/TkxtZjGtWFTziI4nlZZu0yo5lGsqyD8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hL9LepN4wGRmj4zy3Qj1yzQJz4HQ3nrY6wezzu0uK5ktXifzMQxj7T9S1eh07V0p2
+	 Zkb/bGzcNd3pHJ1rKzWEnSFI4zsPJZdKW9QDqgjKicd2F/MeB2rEwuCwmHZ3tCwy+E
+	 kKSE/ubkZSPPihpd1wo608DJ642KtNhpg/pTBZjFnUPKMrbQmPrvUlo3VE8SdZxwSJ
+	 18nfuDK1dreFmEn6m0B3Y2NkLX/2uYhDHuLtgZyUcugnncYUx9ye4UNjqmvnjiInWC
+	 8dzQw4CDguWWvFpxjQb2Bclj24VHaj0XJZQQ3i7AUYXlYVLo02NQGtmZrM8AITnFvU
+	 Y3lte1XEat0mw==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b049886bb1so7857391fa.2
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 06:32:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG764eu9453dihxnsjBzwMEG63pw+MddDe7QyppAsuKvwVhkZ6+PhsG669Gc32UrE62dg4TaRg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwU+mW0+3i1U4boWIVRVAJIO1RD0mQwZ6IycEZB3eONdS7VwWs
+	DnTwnhTtVGG2/DIwfFj3vLbP8IPW7RboKJL1Qy+q6+40y3wdP6CtTifW50RcHt/0aucC7F5hvL2
+	xswTvLKgIjBMey3UH71He0ZPYi0QyASs=
+X-Received: by 2002:a05:6512:10c4:b0:5c3:4a63:c4ab with SMTP id
+ 2adb3069b0e04-5c505571ac5mr639437e87.63.1796999532205; Fri, 11 Dec 2026
+ 06:32:12 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,52 +59,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211042431.787217-3-rosenp@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc1ey-00000001adA-25JC
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58248
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 59
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBZToLfZrxyOfDjrgLu2psyporAfC0h4xrmDAAgyHZiTDvhgA5MBT7yqjt/RjclRFW7tYw2hLtTerAw3tsIZcjwQHm/GR2oQryBkjKsidz5KtxroYx3i
- 4HQuoz5YaalMNDH6mlZDMp4XDbCEYV6yt7S4MNlvLzOyW7cHXlvg2GxGKjGPyFQlQmmAijXpTXM0IoK/fzyy4QlghZeEK9FODXhH4cpOu+oAZr/4O+iwvzCe
+References: <20261211-gpio-get-dir-no-warn-v2-0-6da3cbf3896f@oss.qualcomm.com> <20261211-gpio-get-dir-no-warn-v2-2-6da3cbf3896f@oss.qualcomm.com>
+In-Reply-To: <20261211-gpio-get-dir-no-warn-v2-2-6da3cbf3896f@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 11 Dec 2026 15:31:58 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnRYb8TFEdbNu9GRO+2PstRA+P5eTuUtwGug8X_dOj8dw@mail.gmail.com>
+X-Gm-Features: Aa3M54ovdRpDf0z8NcpZh1jDNxw11nT5vxfZTqyueEVeIXcGalC-uIkMPuQoxGg
+Message-ID: <CAD++jLnRYb8TFEdbNu9GRO+2PstRA+P5eTuUtwGug8X_dOj8dw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] Revert "gpiolib: remove redundant callback check"
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	Kent Gibson <warthog618@gmail.com>, Alexander Shiyan <shc_work@mail.ru>, 
+	Alexandre Courbot <acourbot@nvidia.com>, Andrew Jeffery <andrew@aj.id.au>, 
+	Russell King <rmk+kernel@armlinux.org.uk>, =?UTF-8?B?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Jonathan Cormier <jcormier@criticallink.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, Jerome Neanne <jneanne@baylibre.com>, 
+	William Breathitt Gray <wbg@kernel.org>, Michael Walle <mwalle@kernel.org>, linux-gpio@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 08:24:31PM -0800, Rosen Penev wrote:
-> The automatic fan control attributes of pwm4 to pwm6 have two bugs:
-> 
-> - The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
->   pass channel index 2, so they read and write the trip points of pwm3
->   instead of their own. Writing pwm4_auto_point2_temp changes the fan
->   curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
-> 
-> - pwm4 to pwm6 have no auto_point4_temp attribute, but
->   it87_auto_pwm_is_visible() maps their attributes as if they had one.
->   pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
->   on chips with the newer automatic fan control, so pwm4_auto_start to
->   pwm6_auto_start never show up there.
-> 
-> Use the right channel index, and skip the missing auto_point4_temp
-> slot when mapping the pwm4 to pwm6 attributes.
-> 
-> Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+On Fri, Dec 11, 2026 at 11:14=E2=80=AFAM Bartosz Golaszewski
+<bartosz.golaszewski@oss.qualcomm.com> wrote:
+
+> This reverts commit 471e998c0e31206ff0eac7202b2659698cf9b46e.
+>
+> It's become apparent that we cannot reliably provide the
+> .get_direction() callback for all GPIO providers and external users of
+> gpiod_get_direction() trigger kernel splats due to the WARN_ON() in
+> gpiochip_get_directon().
+>
+> Restore the non-warning check in gpiod_get_direction(). Return -EOPNOTSUP=
+P
+> instead of the -ENOTSUPP used before, as the latter is a kernel-internal
+> error code and can reach user-space via gpio-virtuser or gpio-shared-prox=
+y.
+>
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
+> Reported-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> Closes: https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu=
+.xidian.edu.cn/
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Applied.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Thanks,
-Guenter
+Yours,
+Linus Walleij
