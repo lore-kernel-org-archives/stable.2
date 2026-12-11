@@ -1,50 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960126;
-	b=x4HJHw8bpy+wdFqyi1mvbMO55ZZ0pSslZPPRifIa/i5HIHSPUDJ2wj4yl9ofzRJb2non
-	 c5rW3CYHjMNhQ/5DT2S7KP5ltP/IgMO+9gGo03Qa5yZLL1Vh7oqzKvZB+r9zL6PCNwtZ8
-	 RaSB1RRwwg5PoIRjGeGaTbGXJCGAVDSLlqsI89K/EDFvl6kiaWrzy4x8D8xZ978eg4D/W
-	 1g+mEDixqE5wfylM6GwJIl/RhlLQ0C+V/3bpJgGYFNFBzOJjFNLbWZmiKQQyDv0OH5nr2
-	 DxHdkTTIo/+ON876A+jfHXEM4356W90bRG5/Tx8US/4XWjMwNFD5ZM8hJb7UUfu2gbA==
+	t=1796960306;
+	b=yIBABruAolVilzegxGVViK0ZxbZE8Cc2SxjgfC2Lxb5D4Kr6o8Tq2wzEI7YrwmpOYkPg
+	 RCL3D0E785heqWRiyIMBSAoeRQqtMYYwEZcJxPSVYf6tVvx/q7ZvwzRlsdO2kERaDE3BI
+	 fVLa5d1Nz89FL1Vpd/oLyNAsoYUnd/9It8ztDtCJZCX/sNmijjwhmjp30N46tTaWG0/Pd
+	 t5/394xIh2FSWHUmSb9tsXDgXN1zKXKA+RDEvMnwwdondv2ifZ3mTwzeRU+Kp6n0fc98C
+	 0hZ2xys7LiJPqv4nTqIJt3mJLSMcEKQ/87LqvUXYIP4Irr8hX/wIEhdd5qnoANwIqBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960126;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=g+kIXt7LMa6h3L1G1jOchXCOaWG0hfu/Ip0ejUVMbJU=;
-	b=DvKS9LmHx65rEKcS8d/wedJcRRQQYQ0Bw+sCofxlPFctufGk36i4xE70ozUZ3Zj55X+R
-	 /r2dI4vKypQol9GSOqj/8tWdHv0vGOiwtz8bD+r8BLiSS+sCu3WflKZ+QzhCMOzPhYtqh
-	 cZk2ZTKm3uMJzGxZfSyjh0yvh7t0LkRegJTooQ0wLDwqvqSqeo6JFDpUGjyi9FCKaOuGx
-	 zQipy5aFzTqBNFxwA5z1Qbiq/+GAWuFDgSOysHL7zibclPySwB/tRFEpwkCIqz730kYch
-	 94nZyEG77BL/F1BqLy2rRWgjZ7mgvcbExWqOC/USdUfJQUpbeKKQvEVMpT8iYT3Fttg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960306;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
+	b=x5d3A6C+d3c77wmOHTby17+ExpgdykaQKM4glCkHJFGtSXcLAZINnG0bYCgEvz0QoHOH
+	 NxDAX9OUd5gjSub9OPlIvCTDiKUIG7d6G+wQ0tabk+U03clLcmQQHdlzBzWgtSBOoVrCo
+	 pInDLCH7c38r3Nf3f2e4Ob6AKJUhuNbPDDhmDGPzWG0Lx3yFvYFa/z3tAHuYA7wxD+PeX
+	 5fDamaYFbdFpN4FR4j2BMMGBW5fd/hsNcgLL6/spZCNBavnYxhuS1SUdKkcGHR3VgvAMn
+	 jevlvjoXnEZeOEqQrRxzFJvxPKnT1NMtyJ299+XRy0O6o6cgoL8yc9IDQLMjsDEWETQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QYi49Jiw;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 174AE606A31A;
-	Fri, 11 Dec 2026 03:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 174AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE336606A31A;
+	Fri, 11 Dec 2026 03:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE336606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QYi49Jiw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=g+kIXt7LMa6h3L1G1jOchXCOaWG0hfu/Ip0ejUVMbJU=;
-	b=QYi49JiwsJQHGROiBWZGH6AkaahFx9SMcoLiWsvZ4QiY/2LcgBVYUxxhUaiOcp
-	7gjk2k/42fy0AJ3mVZiV5ko8v7cUxSzsSj6cGyU3ydAa8gFrG4MPRUYeAiB4mEll
-	MEdG6XRfJsruJn3OVR13dUC+g55dsvtRIfNvQ+RhoReWc=
-Received: from [IPV6:2409:8900:1a93:1297:92ec:52c5:fd1f:3323] (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3nzJnbxtrtfLUNw--.15599S2;
-	Fri, 11 Dec 2026 11:35:05 +0800 (CST)
-Message-ID: <bf9d55ea-2527-4546-a9d5-6d0bc33c092d@163.com>
-Date: Fri, 11 Dec 2026 11:35:03 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=i24SGV+1
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796960296; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=8QNT3pujxmlZLAHVSMa/HLGSjwqF73Ktb4Fg0DSuIgU=;
+	b=i24SGV+1WbylB+Y9xBO4dkl5+aw8IGyRKozv7kfWONrZFGyncRCld9S791iv5EW00MMjh2I8mDy96v3GfqYA9bC9pvxER5CJuzUMu5Anw4cktK2TRLgxj4T1R6ehW0LSx5dX7Iq+TuvvUG2K38lKRtZ+7JobKHYBzrsZU83pAtY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=dust.li@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGyOBd-_1796960294;
+Received: from localhost(mailfrom:dust.li@linux.alibaba.com fp:SMTPD_---0XGyOBd-_1796960294 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 11:38:15 +0800
+From: Dust Li <dust.li@linux.alibaba.com>
+To: stable@vger.kernel.org
+Cc: Dong Chenchen <dongchenchen2@huawei.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Harald Welte <laforge@gnumonks.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	osmocom-net-gprs@lists.osmocom.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y] net: iptunnel: fix stale transport header during tunnel decapsulation
+Date: Fri, 11 Dec 2026 11:38:07 +0800
+Message-ID: <20261211033807.4171224-1-dust.li@linux.alibaba.com>
+X-Mailer: git-send-email 2.53.0.apsara
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,85 +69,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: rename the extent inode slab cache
-To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
- Hyunchul Lee <hyc.lee@gmail.com>
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211-b4-ntfs-slab-name-v1-1-046cfbb13253@proton.me>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261211-b4-ntfs-slab-name-v1-1-046cfbb13253@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nzJnbxtrtfLUNw--.15599S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW3ZFyDAryDuF1DJw4Utwb_yoW5AF1rpF
-	Z7Jr9xXw4xWFyakFWvkr4UWFyI939rJrWayr1UGw4xZa9Yqwn2qFW8tw109FySqrWxXFsF
-	vF4UGw1kWF10vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gmXYmsbb2mMLwAA3D
 
+From: Dong Chenchen <dongchenchen2@huawei.com>
 
+commit 28a57fb2c5df4deb42a06e52fd36c14b37aa0034 upstream.
 
-在 2026/12/11 08:49, Ernest Borowski via B4 Relay 写道:
-> From: Ernest Borowski <ernest.borowski.git@proton.me>
-> 
-> ntfs3 has created a slab cache named "ntfs_inode_cache" since
-> it was merged in v5.15. This driver creates a cache with the same name
-> for its extent inodes. Kconfig allows both drivers at the same time
-> (ntfs built in or as a module, ntfs3 as a module). When both are loaded
-> on a kernel with CONFIG_DEBUG_VM, the one that creates its cache second
-> triggers this warning, added by commit 4c39529663b9 ("slab: Warn
-> on duplicate cache names when DEBUG_VM=y"):
-> 
->    kmem_cache of name 'ntfs_inode_cache' already exists
->    WARNING: mm/slab_common.c:111 at __kmem_cache_create_args+0xb0/0x410
-> 
-> The cache is still created, but /proc/slabinfo and slabtop then show two
-> caches with the same name, even without CONFIG_DEBUG_VM. The classic
-> driver used this name too, but the warning came in v6.12, after
-> the driver was removed in v6.9, so it only appears now that the driver
-> is back.
-> 
-> Rename the cache to "ntfs_extent_inode_cache", after what it holds. Only
-> ntfs_alloc_extent_inode() allocates from it, and inodes for the VFS come
-> from ntfs_big_inode_cache. ntfs3's name is left alone because it has
-> been visible to users for years.
-> 
-> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> ---
-> Tested on ntfs-next 4c99144c5e44, debug build with ntfs built in and ntfs3 as a module. On ntfs-next the slab_cache_names reproducer [1] sees the duplicate name in /proc/slabinfo and the warning in dmesg. With this patch it passes, and the other fs/ntfs reproducers in the same repository show no regressions.
-> 
-> [1] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/slab_cache_names.sh
-> ---
->   fs/ntfs/super.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index 39ff56cecf6..c091825e2c7 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
-> @@ -3045,7 +3045,7 @@ static void ntfs_workqueue_destroy(void)
->   static const char ntfs_index_ctx_cache_name[] = "ntfs_index_ctx_cache";
->   static const char ntfs_attr_ctx_cache_name[] = "ntfs_attr_ctx_cache";
->   static const char ntfs_name_cache_name[] = "ntfs_name_cache";
-> -static const char ntfs_inode_cache_name[] = "ntfs_inode_cache";
-> +static const char ntfs_inode_cache_name[] = "ntfs_extent_inode_cache";
->   static const char ntfs_big_inode_cache_name[] = "ntfs_big_inode_cache";
->   
->   static int __init init_ntfs_fs(void)
-> 
-> ---
-> base-commit: 4c99144c5e44ef57c3f620b0e0451f6e61780800
-> change-id: 20261121-b4-ntfs-slab-name-d1bc8d730a82
-> 
-> Best regards,
-> --
-> Ernest Borowski <ernest.borowski.git@proton.me>
+Syzbot reported a crash in qdisc_pkt_len_segs_init() caused by a stale
+transport_header offset after tunnel decapsulation.
 
-Looks good to me,thanks.
+BUG: unable to handle page fault for address: ffffed102091a42e
+Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+CPU: 0 UID: 0 PID: 340 Comm: qdisc_uaf_repro Not tainted 7.2.0-rc4-00061-g248951ddc14d #256 PREEMPT(full)
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:__asan_load2
+<IRQ>
+qdisc_pkt_len_segs_init (net/core/dev.c:4145)
+__dev_queue_xmit (net/core/dev.c:4787)
+br_dev_queue_push_xmit (net/bridge/br_forward.c:53)
+br_handle_frame_finish (net/bridge/br_input.c:229)
+br_handle_frame (net/bridge/br_input.c:315)
+__netif_receive_skb_core.constprop.0 (net/core/dev.c:6099)
+__netif_receive_skb_list_core (net/core/dev.c:6287)
+netif_receive_skb_list_internal (net/core/dev.c:6445)
+napi_complete_done (net/core/dev.c:6813)
+gro_cell_poll (net/core/gro_cells.c:74)
+__napi_poll (net/core/dev.c:7735)
+net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
+handle_softirqs (kernel/softirq.c:622)
+do_softirq (kernel/softirq.c:523  kernel/softirq.c:510 )
+__local_bh_enable_ip (kernel/softirq.c:450)
+tun_get_user (drivers/net/tun.c:1986 (discriminator 1))
+tun_chr_write_iter (drivers/net/tun.c:2032)
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+The issue is completely latent until qdisc read transport header in
+commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()").
+The crash requires four conditions to line up:
+
+1. The incoming packet is encapsulated and carries GSO metadata. The outer
+   transport header offset is stored in skb->transport_header while the
+   packet is still in the outer tunnel context.
+2. The tunnel receiver strips the outer headers. skb->data is advanced to
+   the inner frame, but skb->transport_header is left pointing to the
+   now-removed outer L4 header, so it becomes a negative offset relative to
+   the new data.
+3. The inner frame is not delivered to the local IP stack. Instead, it
+   is forwarded at L2 by a bridge or HSR, so ip_rcv_core() never runs and
+   the transport header is not reset to the inner L4 offset.
+4. The forwarding path calls __dev_queue_xmit(), which enters
+   qdisc_pkt_len_segs_init(). That function computes the GSO header length
+   from skb_transport_offset(skb). Because the offset is negative, the
+   unsigned cast overflows and pskb_may_pull(skb, hdr_len +
+   sizeof(struct tcphdr)) reads past the end of the skb, triggering a
+   KASAN fault or page fault.
+
+The issue specifically requires GSO packets (shinfo->gso_size != 0), which
+are processed/aggregated through gro_cells. Fix this by clearing
+transport_header to the ~0U sentinel in gro_cell for all tunnnel driver.
+GTP does not support GRO/GSO, drop the evil GSO packets in GTP directly.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+83181a31faf9455499c5@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/69de2bee.a00a0220.475f0.0041.GAE@google.com/T/
+Suggested-by: Eric Dumazet <edumazet@google.com>
+Signed-off-by: Dong Chenchen <dongchenchen2@huawei.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20260825123909.1463121-1-dongchenchen2@huawei.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[Dust: 6.6's gtp_rx() has no inner_proto argument; place the GSO check at the equivalent point using the existing 'err' label]
+Signed-off-by: Dust Li <dust.li@linux.alibaba.com>
+---
+ drivers/net/gtp.c      | 5 +++++
+ include/linux/skbuff.h | 5 +++++
+ net/core/gro_cells.c   | 2 ++
+ 3 files changed, 12 insertions(+)
+
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 60c09d3b38ede..df2dc57f6de61 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -207,6 +207,11 @@ static bool gtp_check_ms(struct sk_buff *skb, struct pdp_ctx *pctx,
+ static int gtp_rx(struct pdp_ctx *pctx, struct sk_buff *skb,
+ 			unsigned int hdrlen, unsigned int role)
+ {
++	if (skb_is_gso(skb)) {
++		netdev_dbg(pctx->dev, "GSO is not supported in GTP\n");
++		goto err;
++	}
++
+ 	if (!gtp_check_ms(skb, pctx, hdrlen, role)) {
+ 		netdev_dbg(pctx->dev, "No PDP ctx for this MS\n");
+ 		return 1;
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 8e61f86133c0c..4555fac8bc1b2 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -2890,6 +2890,11 @@ static inline bool skb_transport_header_was_set(const struct sk_buff *skb)
+ 	return skb->transport_header != (typeof(skb->transport_header))~0U;
+ }
+ 
++static inline void skb_unset_transport_header(struct sk_buff *skb)
++{
++	skb->transport_header = (typeof(skb->transport_header))~0U;
++}
++
+ static inline unsigned char *skb_transport_header(const struct sk_buff *skb)
+ {
+ 	DEBUG_NET_WARN_ON_ONCE(!skb_transport_header_was_set(skb));
+diff --git a/net/core/gro_cells.c b/net/core/gro_cells.c
+index ed5ec5de47f67..2c0c5870421ff 100644
+--- a/net/core/gro_cells.c
++++ b/net/core/gro_cells.c
+@@ -19,6 +19,8 @@ int gro_cells_receive(struct gro_cells *gcells, struct sk_buff *skb)
+ 	if (unlikely(!(dev->flags & IFF_UP)))
+ 		goto drop;
+ 
++	skb_unset_transport_header(skb);
++
+ 	if (!gcells->cells || skb_cloned(skb) || netif_elide_gro(dev)) {
+ 		res = netif_rx(skb);
+ 		goto unlock;
+-- 
+2.53.0.apsara
 
