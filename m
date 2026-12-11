@@ -1,71 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964742;
-	b=0ZeV15WLCXpgjY1ExKOvZQNgMSa/Ve6rVGN/tqbbjySWEPLCH7nVC5Z1YlD4n/Wn2yzo
-	 wFoZGR0s2cG+uVn2LipezJekYCPpcg6alInH/Br7Sm/SOKxf6eP5fBad+hbkjkRtwrlgB
-	 RVRbtokBIsUyXJxA2ymy8jDwFsY58JXX4FxTAzYYDNVYFac+0gmz6EIeX+2zHA+YFdYuu
-	 mT1QO6IGxdkHuUWUfn2W+Y99tG9H/YQqIudT7gFIRXDI31WUdK0NNwgiR7lvoV2mM47wM
-	 4cPGQ6lGkLu6rN1v61uP42v4PJsAINPlCWacPNc7KpPHnCVVxTlw7W3YY9wXEbxmtYw==
+	t=1796964998;
+	b=py2EE9P5Xli6t++TI7cTJJpVUX38OGgQTBfwcIm1AEtb1Uq4bojKrVMi2ZADZA/A1vug
+	 DWncbKBUClPZw27E5QE69oJv6yr7+BdKtWG2NBw7QclGjA45l0DJCYw7MURuQk5CAYhav
+	 li4EGGAirxOcRSZF1JeyanBECVuWmULxkrB+CSn/kFZSNn0LRd5qhThxIQIazdWPOkbHn
+	 Ikl0VGUoAwNRRmRrujIuBFS7I0PtIAyom8A32n2Ay1hq03A/FNQVzy/18fujDMN2yeKL4
+	 HV8mvez8I9a/LHYS5599QeUF4kc7OSJoV9n8ZE9PXR2vb/tN7F/JcaaWCEWaZt8Uqxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964742;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
-	b=tCGXhW25Js++EWbPB6DsDpknGttTUPEXPkE6OVih7YhpMUkbr7Jfp/eU+hq8sAgIyAgX
-	 Gqv9CirC8oIjbhdWlUsovjA8PDQ9Xj3Ss0hvrEMlBDyhAdeQf/dLQMr32/dPEmZ5JvDEk
-	 r9bfIww4FNaSq+x3X0/pJCFARepzlGv8QKdfeyoVMbhoAEMtzFAWxMt/SiXn2SiHlgspV
-	 vmKfGE2tlo7GYoxKek5hLlNaiTFwysuPqxCb1umxLWtYxWGi4LWTI6/CyHo2TT8vzmJbw
-	 59NasHt+aUwQjOv4X0hpAWfw/zJq+C1pkB3Gx1cs83zXKorfyjj6BIy332xzyEntLSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964998;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+	b=A3RA1LrdoIKSj4xXNsYIIPQScIGGO0A+ijF6aEhCvGE7KQunT4qsqcqZmZNj3jvmWGvw
+	 Tpji1Og+PtN7EXjZzeOu0FZly4iv7A8CBCSitzvAiUzDoeZplrSSwA7Xg8a4qciLEMNne
+	 ZCaxFTbY2i3RZob4hYFCesl9ckH8Yus/LPf4ZWGMri07OdFCqPFFX3WJF6NkjZIciRKuC
+	 2w+A2MWshOata6znELTGT51M2S6cCRP/WDON0m3sfE/CXUP/Vu9UbZ60G9Cur6r+WpCWH
+	 JZxZhahvzqALTk5u6zxcYOQ6acVOJiG/HyD0ucofnfdhvq2PMSIqd1OBkFi9cIrWLeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IItt14nl;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787B6606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 787B6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73E7606A334
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73E7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=IItt14nl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1796964733;
-	bh=QUQTFYZnc9o0PKVmcytr1F4R6zrTSlTj2dMJhFRgXqw=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=IItt14nl9Tq0s5Kb2uCoboDVbGRowTUFUVTnBcpE4zWg5weN+vWuQQMtcggB2e4xk
-	 mY8Ezb50YFbhAeJmPDW3aGd54vwB1tsrofxSVkq1njXL9ZOhKgIdOwr/5Z+x8x/1F1
-	 gohQM/MSRPfv3zXrgFcMOLvERV8SY4a36eZK9zsc=
-X-QQ-mid: esmtpsz18t1796964729t8fd577d5
-X-QQ-Originating-IP: fTqulPf5pxTcQqLYZJDUC/y3x/9SC5QCLb/s2KgG+4I=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 12:52:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 11983653415504330521
-EX-QQ-RecipientCnt: 12
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	stable@vger.kernel.org,
-	Simona Vetter <simona@ffwll.ch>,
-	nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDJRmxHh
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so3555285ad.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:56:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796964996; x=1797569796; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+        b=XDJRmxHh0lvlNXiLuntA76kNiU+eVtDc/kJ7vIMYI3lhLkcUDLtRHJs51IFFZKmsgv
+         AoViLK09qC0lxsc6qss2z2lQ5DNiW6l1QqzWp9Su5sTuH8DnNxPnprs60KnTBtcH6fv0
+         wEjo/Vxr2Ev7G7Eg/M3r5Dyz081ZLB1scEcektJ3g5hy4cwCHfpJQAjrU2Lk53kmPiJH
+         aLUhWDQHITQsTIyXSPvYfFqd6c8vE5l/ZZBiFi287CFytZ/Dl6Szo2tHb5P9fbrOQ07D
+         DBmybxI+AwvO+acOdfojbmy7007LrPFmgCn+B+YJHNN+sm4jPQXUHQPB+Yxmt1b6ElIm
+         KJWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796964996; x=1797569796;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=06lAF7J31PLPhN9RmjSxkWJ01TKzSmiwg5KXC7hw5Ck=;
+        b=k8EK/djorTFdKTHZue+/qfkpv5IBNYAJ9Rr5jlzn8baWusXs4hqmkdm3pkJz7hkcfD
+         bxKrRSNMEQ7V+nuScIYKe1G57HDq5Jv0rREncgBKwhDx9RSGGvySfUTeNSOPeACrePz1
+         JkpC4mcFvrP+trAd+yXVv3UtfUFiPB+Wv/OhRRHDAMt4r+awzvhw+TCdRlKPIVkvJhez
+         9215sWT/PiPfcRnCZgDZoyC1lfeqLmfBZF7G7hhVB16gtabuqQDnzfiQUHSQtaZgXhrY
+         xaApxIH9WUeRN2Swu2UL/sZQ11Oqrg/UvcZ9i0HlFT3RnWzMLCYvvylXcxB/6/NfwlLz
+         Wg0Q==
+X-Forwarded-Encrypted: i=1; AL+hErFRtSGfQA6WIEH7cXL401VZQZRDAFVU6057Z/2jeugJ0tbZAWnCV/0LqWMH1Cm656fEODQpF5A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/30cUu4Eo7N0gzvKQpI6byrEGe0BlHFVqIt12ZkIVrWo/NhUV6
+	2TdEiXurK7Tw0TudWuRZbP6trDJ2fF/PEQDJ8ZgZCYB4GdSWSq2Nalma
+X-Gm-Gg: AZFdTZcV1lwt8So8e0NW1gSlepxGxThkqjAuJFohloL/F84xgPtUj8fYV7053gQFzPd
+	C08v1ny5ELb9K7hDLaU96qDq0u88jsuEgjV2HvnL8XAoFDU6oQb+ObJvE6tVOAcn0BAhZR1Fas7
+	pVAwzNBoaY3wvu//N+W5pbqxraTBSzvFx2dkTKRIOAW+yJQwC4wDqqRCSRTXCBTUEP34wtqCMEq
+	Dw1TJxBnA4kNTN7WaixSGYDGCUq1d1zqMKXFxT1hzPhaiWB5aG7Lh6BhoW7QcauWB2xdWpriwhI
+	S9HDUBOP0fqkWArgrHih6PgSiVUZmp+Vq2ON285h58WvlyKYwjBMLsI7Ydt+BV5GIOIxekCUvcE
+	mrEEbi9hlcRSVc5lRBFHxmudkwTssC8pzFTbPX0r6YR4TBhYmYKXYn0dIYiayandhDKBsX7aQC4
+	ScXm4vnFqjzU8F9jYY+GN8XaSPea14atWKtocOaTFX0EBCASEGtR/wD7wC8osyQhcqZxUcTXrGN
+	Ygdke8r/KkUakyXds4C3FOlltZph1k0jQIA+MfVkldwFQU4xAjU0nuZw/h0d1uf3nU66h9xWUwW
+	dWklU+lPDLywcY+LodGsQthaLZgN6ocCzj+j12ozRwGqzeEowJPlH1DZoWHO1/SjrRBOLRAy7kR
+	8lZsayLm+mmd1fYksOh0hYeyrtd540kJzEA/n49PG
+X-Received: by 2002:a05:6a20:244a:b0:416:8d42:357b with SMTP id adf61e73a8af0-41f2ba4a7cbmr1662099637.0.1796964996019;
+        Thu, 10 Dec 2026 20:56:36 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5b8casm619627a12.8.2026.12.10.20.56.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:56:35 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Yingjie Wang <x-professor@outlook.com>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>
-Subject: [PATCH] drm/nouveau/uvmm: reject OP_MAP_SPARSE overlapping same-job OP_UNMAP
-Date: Fri, 11 Dec 2026 12:51:37 +0800
-Message-ID: <9AFF213AF8BB1CEC+20261211045137.2865420-1-peiyang_he@smail.nju.edu.cn>
+	Hungyu Lin <dennylin0707@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: configfs: update ext_prop_len on property type change
+Date: Fri, 11 Dec 2026 04:55:58 +0000
+Message-ID: <20261211045558.71072-1-dennylin0707@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -77,169 +100,50 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: NYaClDVrQHFLY8mqBAA4FYAUo9KoB7AACJMPRBCOzeWfk15E9sKed194
-	XFxP+R4nnc2ybw8ovwwi+qQoGyYE17SwER9IccnD7TdTC/Gy7JFzxJ2w58KC98tPxi+Vu0o
-	PFr26u1Hf4ikRxvo0J+rgEJFjV9oL1BWvjcZ1q2gCiRs6wbQVVXWA/M5GPHM+AwgwsPDw8i
-	Vz7peB0ZqCn0ndqUpc8kA7Nr/BxC1hFRgGv4RPhKfnzTaYvqwDge6otRVZlWthvBwCF3DQi
-	n4cyXEb1edPPuFHACJ49JaWDUgqFR2389sO7o6Je1VzUj6pJLBE2vw4obfY/mAK5ybCi5lu
-	1w3ZcNcRVDMoq/l1hE1vNM3ftuRAPlK4FIu+YRhOIzHedSQrkpnW2wlavAcc65h93EmRJoY
-	Pe2pIay2APCwbMqYrIoLKD1MoMTW338pKD3gNcHAoa9sWeXeUQFIDCqP88KmqxuTO/PdOSj
-	/EDL3jlTVA4f83blkIC3A3NVM9JkbR7OxmacnYibExlAfbx3WFnssqYBcJtNxAPkETAcQ3N
-	jqH61uwBNPvhANnnt9ogDj+7b4P90BW4NQm0ITaTt0X63Jp2TqE0lOb2RIi4fE5FcW5MHPQ
-	kbiter2BwOOxewogExst8zhQKCeA8N1LQt9mnY06ezwHd4SE+5t8tEsxxFNFzSV0zYaCG5X
-	p0Tz9jKARqsCWtqnyWfCtBlMF0VKLqEgAD+i31UqvENxM/Or85L71p3K7JXQfTCbGg4mVO6
-	cRF5Tmw7QTuKi8YL1jCU2MVFH754PbY7IXYO5kBlVVPcg6cav9Ijd2nq0NBEOaT3SEQ3r2u
-	701jP+kOEHcFRSkVreXYscaEm/9Nxddx8nvmEMzHcldsKb8Iu82eOQCiLiJNmRdZq2lqJDY
-	CaZc9xypXCToiHi4QFXSlNl/VYGNpKBHETbNs8IuphZFjnZkbgXpJR7HGLCFbxzlUIAJdYu
-	Aq+AbII3ea3lWFp7CNxZrb0RCNYgX0wbFFpA3WsVgPTV6LNzbtPFsN8ImnlE4csA7Nqz0Ka
-	XUe6j3GERWIO0Ud1+Q
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
 
-In nouveau_uvmm_bind_job_submit(), OP_UNMAP removes the target GPUVA
-from drm_gpuvm immediately, while deferring the raw hardware unmap
-nvif_vmm_raw_unmap() to run() and page table teardown
-nvif_vmm_raw_put() to cleanup(). In contrast, OP_MAP_SPARSE
-synchronously marks the range sparse via nouveau_uvmm_vmm_sparse_ref()
-during submit().
+ext_prop_type_store() doubles or halves ext_prop->data_len when a
+property changes between a binary and a Unicode type, but leaves the
+interface total in desc->ext_prop_len as it was.  ext_prop_data_store()
+and ext_prop_drop() later subtract the new data_len, so the total no
+longer matches the properties and can go negative.  len_ext_prop()
+returns it as the dwLength of the extended properties descriptor.
 
-When a single VM_BIND job contains an OP_UNMAP followed by an
-overlapping OP_MAP_SPARSE, drm_gpuvm_interval_empty() already sees an
-empty range, allowing OP_MAP_SPARSE to overwrite a covering PDE with
-NVKM_VMM_PDE_SPARSE (ERR_PTR(-EBUSY)). When run() subsequently executes
-the deferred OP_UNMAP, nvkm_vmm_iter() dereferences that sentinel PDE
-as a struct nvkm_vmm_pt and causes a general protection fault.
+For example, writing type 3, 100 bytes of data, type 1 and then "hello"
+to a new property first leaves dwLength 100 bytes short and then makes
+the host read dwLength 4294967259 for a 63-byte descriptor.
 
-Across separate jobs, bind_validate_map_sparse() already prevents this
-by waiting for any in-flight job with an overlapping OP_UNMAP to
-complete. However, it does not check preceding ops in the *current* job,
-which is not yet on sched->job.list.head and cannot wait on itself.
+Update desc->ext_prop_len around the data_len change, as
+ext_prop_data_store() already does.
 
-Check preceding ops in the same job inside bind_validate_map_sparse()
-and return -EINVAL if an OP_MAP_SPARSE overlaps an earlier OP_UNMAP.
-This mirrors both the VA-range overlap check already used for cross-job
-OP_UNMAP in bind_validate_map_sparse() and the existing handling of
-dirty sparse regions, which waits across jobs in
-bind_validate_map_common() and returns -EINVAL within the same job in
-nouveau_uvmm_bind_job_submit().
-
-Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
-Found during fuzzing with a tool built on top of Syzkaller.
-We mannually wrote PoC and tested the bug is still present
-in the latest nouveau code and confirmed the fix is valid.
+ drivers/usb/gadget/configfs.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-CPU: 0 UID: 0 PID: 9526 Comm: kworker/0:4 Not tainted 7.1.0 #47 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: nouveau_sched_wq_9865 drm_sched_run_job_work
-RIP: 0010:nvkm_vmm_iter+0x7b5/0x21b0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:572
-Code: df e8 3f 1e 38 fc 4c 89 3b eb 0c e8 f5 7a c9 fb eb 0d e8 ee 7a c9 fb 4c 8b b4 24 98 00 00 00 49 8d 5e 20 49 89 df 49 c1 ef 03 <43> 80 3c 2f 00 74 08 48 89 df e8 1c 1d 38 fc 48 8b 84 24 e0 00 00
-RSP: 0018:ffffc9000a82f1e0 EFLAGS: 00010202
-RAX: ffffffff85f8562b RBX: 0000000000000010 RCX: ffff888123d30000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000006
-RBP: ffffc9000a82f428 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffffbfff1f7cc7f R12: ffffc9000a82f324
-R13: dffffc0000000000 R14: fffffffffffffff0 R15: 0000000000000002
-FS:  0000000000000000(0000) GS:ffff88826273e000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f3b78a20d58 CR3: 000000011ccb4000 CR4: 0000000000752ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- nvkm_vmm_ptes_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:710 [inline]
- nvkm_vmm_raw_unmap+0x12b/0x150 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c:1878
- nvkm_uvmm_mthd_raw_unmap drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:444 [inline]
- nvkm_uvmm_mthd_raw drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:483 [inline]
- nvkm_uvmm_mthd+0x2fb9/0x43e0 drivers/gpu/drm/nouveau/nvkm/subdev/mmu/uvmm.c:503
- nvkm_ioctl_path drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:278 [inline]
- nvkm_ioctl+0x341/0x810 drivers/gpu/drm/nouveau/nvkm/core/ioctl.c:300
- nvif_object_ioctl drivers/gpu/drm/nouveau/nvif/object.c:46 [inline]
- nvif_object_mthd+0x2fb/0x420 drivers/gpu/drm/nouveau/nvif/object.c:127
- nvif_vmm_raw_unmap+0xf4/0x130 drivers/gpu/drm/nouveau/nvif/vmm.c:172
- nouveau_uvmm_sm+0x6a6/0x830 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
- nouveau_uvmm_bind_job_run+0xbf/0x130 drivers/gpu/drm/nouveau/nouveau_uvmm.c:-1
- nouveau_job_run drivers/gpu/drm/nouveau/nouveau_sched.c:350 [inline]
- nouveau_sched_run_job+0x67/0xc0 drivers/gpu/drm/nouveau/nouveau_sched.c:364
- drm_sched_run_job_work+0x905/0xd00 drivers/gpu/drm/scheduler/sched_main.c:1268
- process_one_work kernel/workqueue.c:3314 [inline]
- process_scheduled_works+0xa83/0x14c0 kernel/workqueue.c:3397
- worker_thread+0x932/0xe20 kernel/workqueue.c:3478
- kthread+0x38d/0x480 kernel/kthread.c:436
- ret_from_fork+0x4f9/0xb50 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index f3c03586cf1b..8ed43d8bc7f6 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1304,6 +1304,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 	if (desc->opts_mutex)
+ 		mutex_lock(desc->opts_mutex);
+ 
++	desc->ext_prop_len -= ext_prop->data_len;
+ 	if ((ext_prop->type == USB_EXT_PROP_BINARY ||
+ 	    ext_prop->type == USB_EXT_PROP_LE32 ||
+ 	    ext_prop->type == USB_EXT_PROP_BE32) &&
+@@ -1318,6 +1319,7 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 		   type == USB_EXT_PROP_LE32 ||
+ 		   type == USB_EXT_PROP_BE32))
+ 		ext_prop->data_len >>= 1;
++	desc->ext_prop_len += ext_prop->data_len;
+ 	ext_prop->type = type;
+ 
+ 	if (desc->opts_mutex)
 
- drivers/gpu/drm/nouveau/nouveau_uvmm.c | 32 ++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nouveau_uvmm.c b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-index 2026fe6b48c6..760a73bb2ee3 100644
---- a/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_uvmm.c
-@@ -1081,13 +1081,33 @@ bind_validate_op(struct nouveau_job *job,
- 	return nouveau_uvmm_validate_range(uvmm, op->va.addr, op->va.range);
- }
- 
--static void
--bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
-+static int
-+bind_validate_map_sparse(struct nouveau_job *job, struct bind_job_op *cur_op)
- {
-+	struct nouveau_uvmm_bind_job *cur_job = to_uvmm_bind_job(job);
- 	struct nouveau_sched *sched = job->sched;
- 	struct nouveau_job *__job;
- 	struct bind_job_op *op;
--	u64 end = addr + range;
-+	u64 addr = cur_op->va.addr;
-+	u64 end = addr + cur_op->va.range;
-+
-+	/* Reject creating a sparse region overlapping a preceding OP_UNMAP in
-+	 * the same job: OP_UNMAP defers raw page table teardown to run() and
-+	 * cleanup(), while OP_MAP_SPARSE synchronously marks PDEs/PTEs sparse
-+	 * during submit().
-+	 */
-+	list_for_each_op(op, &cur_job->ops) {
-+		if (op == cur_op)
-+			break;
-+
-+		if (op->op == OP_UNMAP) {
-+			u64 op_addr = op->va.addr;
-+			u64 op_end = op_addr + op->va.range;
-+
-+			if (!(end <= op_addr || addr >= op_end))
-+				return -EINVAL;
-+		}
-+	}
- 
- again:
- 	spin_lock(&sched->job.list.lock);
-@@ -1110,6 +1130,8 @@ bind_validate_map_sparse(struct nouveau_job *job, u64 addr, u64 range)
- 		}
- 	}
- 	spin_unlock(&sched->job.list.lock);
-+
-+	return 0;
- }
- 
- static int
-@@ -1171,7 +1193,9 @@ bind_validate_region(struct nouveau_job *job)
- 		switch (op->op) {
- 		case OP_MAP_SPARSE:
- 			sparse = true;
--			bind_validate_map_sparse(job, op_addr, op_range);
-+			ret = bind_validate_map_sparse(job, op);
-+			if (ret)
-+				return ret;
- 			fallthrough;
- 		case OP_MAP:
- 			ret = bind_validate_map_common(job, op_addr, op_range,
+base-commit: d6ed2c3c5bb60dc173b2edf38044695b6aefedd2
 -- 
 2.43.0
-
 
