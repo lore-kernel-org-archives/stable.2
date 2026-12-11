@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002709;
-	b=gS5L2LrGxOtC6SrpBwNuKCaFm5wF1amHgFCN8wz1LzE4vK+Z+KhNQmgdkhTOvEqOw12l
-	 A8nSG+pV6fEKBZWbn0xJ2kBh90VKAnzDI5AEBHNPbzJ+u+pAPkp02vAts+4Ini2JmSHmR
-	 5UYidawEwKo931MUlT1iJ3iGHDWzYNJvuREHoKQFvjJ5C3935NMFbC7qOu1j11JfBmS/u
-	 S0MVLSlQM527LMwc3oAPNF8HUc9aG+18K5HvUcXop0KtIE0V0EZVZPWQAVMRPMKHAefOV
-	 7SWsqaQ53vIp3GSR2/webaf1LBGlEZC5XrvWU6saaxKYtA7MWzFr3fFnBn0T7Pa581A==
+	t=1797002849;
+	b=nv6piM3ndQJe22gmTaB/Mv8kBx0IIjNYIA6tIRNGcxJZn6hSJ6EGGUFeKSxHjFittsKE
+	 a1QW3+QzZhcvxG2LMrPvzzxkvo+V4epRj19QOMEjd8zGbK66qIRstP+sNULydOofmKtzx
+	 LMSqds6w+b0jsnNeiD8R8vbqQM95XcDC1aFkhcPV0EVgWoAcGgnavoRjEtTyTgfLI5cn4
+	 r0nipZ9SmxHFvrxjnVqHUFEkvLxoVgQx4N4Jnap4l7Tukkdm++t+aNnh6k4f3OmAI6Qp2
+	 2L62UDdEMI7LGKWy5SHUjGJRlebWkffx8GQS0ZINyPTWa1RfYnPXXcgMbCWcflFNLaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002709;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=XG+6WQO73zkPwEok96z+YgBO167j14A5phAy5BZbJ8E=;
-	b=nBLpLHrlQtbDnPC5jFB+f5O2Yqy05rb9KN6ah4rqoeO3x9lqydsGXPhUWiIGSqsgYCau
-	 e2C346m3h/s1yoYLAfCR/MN87vsQp1pbxQjTy1CKh/zmAgiYh8SGXGshetKC1HUaaPQ38
-	 o6SsOWPFLCOXJ9dSNBdyXyUpkGAvKPlOItUMGGTw+bOrFHr/G0Sode9bvVJiPE491UexN
-	 n2Y8EMEbrFHJ3YBVXV3+e2ti0Z2e66UvewaabRGzx5sAh+N2J5ygPTtJTqmWytyG0gFTH
-	 ra2lVdGJii5a7C4olScpwhWLQJNvHINcET07bHaBkUI4DWU3jZgAStHrQFaR5tkbT+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002849;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UEb4Qv3JW6F29xXNYDqluazLoiOP+AUgwS679B9HliY=;
+	b=z7NQN1gH7G8RHzyC8XYoSWDv9ftY8LLJgT8cpLo93gtUOCKYhHCpG6qAO2lmVwfD7111
+	 qAXnYktg8lBsFhJV9jnUrKwrhjEsWxz01WUdQ42npJkl6sCoajrTYDn+ubq/sNH/OmnYv
+	 /x26KLhFQ2laEIjowEF/BitQKOvnaHjrRLpqpXUsNWYQ2M2HsWrsLoKnPZUo42I3Qribt
+	 S8hQfC7NiVuInh2YbLwUiUGtGNO4RYlqCyg52YdGVHOa61xBZzXTTJDdJ4jvZcEiNk+V6
+	 U2CzveYa77Xv0ohWM+Cmt5lBzFykb5SBmIWtzRlvbrgRfetwJ4Fki9KDSIvOnxFWlyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cfjh6I9W;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoxhKrNa;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189AA606A31A;
-	Fri, 11 Dec 2026 15:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81597606A329;
+	Fri, 11 Dec 2026 15:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81597606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cfjh6I9W
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f272fd;
-	Fri, 11 Dec 2026 23:25:04 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoxhKrNa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797002849; x=1828538849;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=UEb4Qv3JW6F29xXNYDqluazLoiOP+AUgwS679B9HliY=;
+  b=ZoxhKrNaKJLpiH8gqrk2WI+t0uOZd+ZskLFPJ8VYFLAMNKP4haAF0RSi
+   UAaNrp+f0jCVtdZhssjqBjQ+IGRk/r25kKP7LoU3Hswd/xz3prTPYEccA
+   v00EDMZkmRZLgkpAGu1yXPdnxVaPP7tPM//zr5qvOdF+TWEyWZEZ20YR4
+   BMxxB4NW8OdL/f2+43X7AJQ9rGWd3RXzVDd2Ea9lTcaoEY4Csbdg/xchB
+   EWztLjr7NmHpwZPmfqbqd0PscvMvfkR9ZsLmeYOcKVsoL6qMSCZlAja9H
+   5x0/G/Yezh0UBjuej6zzZE2mLgAoHPysUbK4iE1ohoRc8uv3hXdzY/BeB
+   Q==;
+X-CSE-ConnectionGUID: kP+5gfE+RRKBp9f56pGwTg==
+X-CSE-MsgGUID: FEffFSspQJ+bpjH3cEQQDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5949179"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5949179"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:27:28 -0800
+X-CSE-ConnectionGUID: K5zU6oE2Qhm8CFYdlFJIyQ==
+X-CSE-MsgGUID: hnIaMYEDQ1aI751dhuiKCA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16010661"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 07:27:28 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	Ruoyu Wang <ruoyuw560@gmail.com>,
+	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
+	Changyul Lee <lcy8047@gmail.com>,
 	linux-kernel@vger.kernel.org,
+	Daniel Byrne <daniel1.byrne@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: 7990: initialize devlock before requesting the interrupt
-Date: Fri, 11 Dec 2026 23:25:01 +0800
-Message-ID: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH v3 2/5] dmaengine: add dmaengine_device_channel_add() and _remove()
+Date: Fri, 11 Dec 2026 07:21:35 -0800
+Message-ID: <20261211152138.597608-3-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211152138.597608-1-daniel1.byrne@intel.com>
+References: <20261211152138.597608-1-daniel1.byrne@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,79 +90,157 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b534d503a1kunmdce070dbe3eb4
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGkpKVkxKTUhNGR5CTklLGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=cfjh6I9W/qWi8It+xW7NcmLlcA4k5i/5SXG1+2knzrpYI9orDABYGanYx7oQqwTUk8PuAW2HzizCJM6IZicWzRCwe9HdJ8103cmzgvDtqK8Zx3Oy3oQH+mVOHYmAShMTxmb9os5JrZ2Kij/MBBMqdHYa5sQSyIFVkqCuhMw0n10=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=XG+6WQO73zkPwEok96z+YgBO167j14A5phAy5BZbJ8E=;
-	h=date:mime-version:subject:message-id:from;
 
-lance_open() registers lance_interrupt() as a shared interrupt handler
-and only then initializes lp->devlock, while lance_interrupt() locks
-lp->devlock as its very first action.
+A dmaengine device can gain and lose channels while it stays registered.
+idxd does that for every work queue that is bound to its dmaengine
+driver or unbound from it. A channel request walks the channel list of
+every registered device under dma_list_mutex and may hand out any listed
+channel that has no client. Such a channel therefore has to be linked
+only once it is registered, and unlinked before it is unregistered, both
+under that mutex. A driver cannot do either. The mutex is private to the
+core, and dma_async_device_channel_register() requires its caller to
+have linked the channel already.
 
-A shared interrupt line can deliver an interrupt as soon as
-request_irq() returns.  lockdep then reports "trying to register
-non-static key" for the zero-initialized lock (DEBUG_SPINLOCK reports
-bad magic when lockdep is not enabled); on a production kernel the
-zeroed lock is silently used and can be re-initialized by
-spin_lock_init() while the handler holds it.
+Add two helpers for it. dmaengine_device_channel_add() registers a
+channel and only then links it into its device's list, under
+dma_list_mutex. dmaengine_device_channel_remove() unlinks the channel
+under the mutex first and unregisters it afterwards.
 
-Move spin_lock_init(&lp->devlock) before request_irq().
+They are new helpers rather than a change to
+dma_async_device_channel_register() and
+dma_async_device_channel_unregister(), whose contract leaves the list to
+the caller. virt-dma's vchan_init() links the channel for stm32-dma3,
+the only other caller. That driver has the same window between the link
+and the registration and is left for a follow-up.
 
-Found by a static analysis of initialization order in network drivers.
+The helpers serve DMA_PRIVATE devices such as idxd's only. The channel
+list of a public device is also walked under RCU alone, and its channels
+hold references for the dmaengine_get() users, which the helpers do not
+take. Unlike the existing pair they do not call dma_channel_rebalance().
+The channel table holds no channel of a DMA_PRIVATE device, so the call
+would clear the table and build the same one again.
 
-Trace (v7.3, handler invoked after request_irq() returned):
+Nothing calls the helpers yet. The idxd fixes that add and remove a
+work queue's channel with them are for stable, so this one is too.
 
- INFO: trying to register non-static key.
- The code is fine but needs lockdep annotation, or maybe
- you didn't initialize this object before use?
- Call Trace:
-  <TASK>
-  register_lock_class
-  __lock_acquire
-  lock_acquire
-  _raw_spin_lock
-  lance_interrupt
-  </TASK>
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org # 5.13+
+Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 ---
- drivers/net/ethernet/amd/7990.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_SPINLOCK debug build) with a kick
-module that calls the unmodified lance_open() on a synthetic net_device and
-invokes the registered interrupt handler after request_irq() returned: before
-this change lockdep reports "trying to register non-static key" with
-lance_interrupt in the stack (3/3); after it the same handler call is clean.
-Builds with no new warnings vs the unpatched build; checkpatch is clean.
+New in v3. It holds the two helpers that patches 2 and 3 of v2 added
+next to their idxd changes, as Frank Li asked. They are named
+dmaengine_device_channel_add() and dmaengine_device_channel_remove()
+now, and were dma_async_device_channel_add() and
+dma_async_device_channel_remove(). They no longer call
+dma_channel_rebalance(), after a local sashiko review of v3. They take
+DMA_PRIVATE devices only, and the channel table holds no channel of such
+a device. The rest of their code is unchanged.
 
+ drivers/dma/dmaengine.c | 64 +++++++++++++++++++++++++++++++++++++++++
+ drivers/dma/dmaengine.h |  4 +++
+ 2 files changed, 68 insertions(+)
 
-diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
-index 27792a52b6cf..902e53274334 100644
---- a/drivers/net/ethernet/amd/7990.c
-+++ b/drivers/net/ethernet/amd/7990.c
-@@ -499,12 +499,13 @@ int lance_open(struct net_device *dev)
- 	struct lance_private *lp = netdev_priv(dev);
- 	int res;
+diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+index b1cb466f376f..b923c0ab82a9 100644
+--- a/drivers/dma/dmaengine.c
++++ b/drivers/dma/dmaengine.c
+@@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
+ }
+ EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
  
-+	spin_lock_init(&lp->devlock);
++/**
++ * dmaengine_device_channel_add - register a channel and make it available
++ * @device: the dmaengine device, DMA_PRIVATE and registered already
++ * @chan: the channel, not on @device's channel list
++ * @name: the channel's name, or NULL for the default one
++ *
++ * Channel requests walk the channel list of every registered device under
++ * dma_list_mutex and may hand out any listed channel that has no client.
++ * A channel added to a registered device is therefore linked to the list
++ * only once it is registered, and under that mutex, so that a request
++ * never finds it half initialized. The driver's own state behind the
++ * channel must be complete before the call. A channel that fails to
++ * register is not linked.
++ *
++ * Only a DMA_PRIVATE device may add channels this way. The channel list
++ * of a public device is also walked under RCU alone, and its channels
++ * hold references for the dmaengine_get() users, which this function
++ * does not take. The channel table holds no channel of a DMA_PRIVATE
++ * device, so there is no rebalance.
++ *
++ * Return: 0 on success or a negative errno.
++ */
++int dmaengine_device_channel_add(struct dma_device *device,
++				 struct dma_chan *chan, const char *name)
++{
++	int rc;
 +
- 	/* Install the Interrupt handler. Or we could shunt this out to specific drivers? */
- 	if (request_irq(lp->irq, lance_interrupt, IRQF_SHARED, lp->name, dev))
- 		return -EAGAIN;
++	if (WARN_ON_ONCE(!dma_has_cap(DMA_PRIVATE, device->cap_mask)))
++		return -EINVAL;
++
++	rc = __dma_async_device_channel_register(device, chan, name);
++	if (rc < 0)
++		return rc;
++
++	mutex_lock(&dma_list_mutex);
++	list_add_tail(&chan->device_node, &device->channels);
++	mutex_unlock(&dma_list_mutex);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(dmaengine_device_channel_add);
++
+ static void __dma_async_device_channel_unregister(struct dma_device *device,
+ 						  struct dma_chan *chan)
+ {
+@@ -1190,6 +1231,29 @@ void dma_async_device_channel_unregister(struct dma_device *device,
+ }
+ EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
  
- 	res = lance_reset(dev);
--	spin_lock_init(&lp->devlock);
- 	netif_start_queue(dev);
++/**
++ * dmaengine_device_channel_remove - unlink and unregister a channel
++ * @device: the channel's device
++ * @chan: the channel, added with dmaengine_device_channel_add()
++ *
++ * The channel is unlinked from the device's list under dma_list_mutex
++ * before it is unregistered, so that a request that walks the list under
++ * the mutex cannot hand out a channel whose sysfs device is gone and whose
++ * memory the driver is about to free, and so that the unlink does not race
++ * the locked link of another channel. The driver must have quiesced the
++ * channel. As with dma_async_device_channel_unregister(), a client that
++ * already holds the channel is not handled here.
++ */
++void dmaengine_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan)
++{
++	mutex_lock(&dma_list_mutex);
++	list_del(&chan->device_node);
++	mutex_unlock(&dma_list_mutex);
++	__dma_async_device_channel_unregister(device, chan);
++}
++EXPORT_SYMBOL_GPL(dmaengine_device_channel_remove);
++
+ /**
+  * dma_async_device_register - registers DMA devices found
+  * @device:	pointer to &struct dma_device
+diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
+index 42a3cfa7e597..5f36b52b6567 100644
+--- a/drivers/dma/dmaengine.h
++++ b/drivers/dma/dmaengine.h
+@@ -208,11 +208,15 @@ static inline bool is_slave_direction(enum dma_transfer_direction direction)
+ int dma_async_device_register(struct dma_device *device);
+ int dmaenginem_async_device_register(struct dma_device *device);
+ void dma_async_device_unregister(struct dma_device *device);
++int dmaengine_device_channel_add(struct dma_device *device,
++				 struct dma_chan *chan, const char *name);
+ int dma_async_device_channel_register(struct dma_device *device,
+ 				      struct dma_chan *chan,
+ 				      const char *name);
+ void dma_async_device_channel_unregister(struct dma_device *device,
+ 					 struct dma_chan *chan);
++void dmaengine_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan);
  
- 	return res;
+ #ifdef CONFIG_DEBUG_FS
+ #include <linux/debugfs.h>
 -- 
 2.43.0
 
