@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028812;
-	b=bfTvlVbvDW7v/GkpppsJOMAY40guWskBhbotN5gMVC57BOXYWmf3rHTA6HqdBH/tVODS
-	 7f2YCnUOTj+EsX2pUE0ES4+SwPbSMbE7spnXIDB3Vq4T+k2S3kGjWYGi/UFKQuK3qqJCm
-	 39kYu/C+Bf+VrDvf2KA4Jn/LdZm0xSzdXrr73QhopOxVYt9i7N0R8Ji+PG6qtuMeqsIU2
-	 U0gNdyFpWD35STtZhYQdTQkcLTwkJi2nT708X+ctLjs3lI8gIZa6IIxMxFGF+MmZxFlYr
-	 TVo8ziwetDn2q2x6jsrdkWp+rC7c7blwNVWMB/J8urHpmwJGU+5B0fQsPuustye6voQ==
+	t=1797028815;
+	b=YhXraPRJYzBMahHAR3ttUIV820E90Xqp/vVikj4xnlKOVMe3GNcqUxizI6WgTkkd7TFP
+	 9X5xHv03kCxQRBeOu44P8KuLwhjtwSRZqr2nfz3k6pT1Oe7F0qpVnaewb3NRxmniKL6bu
+	 fXyC9BisGFOa7+sG0sOdsRvBqg05xLJjyIAchImYvzPaMfVuxgGq/vokPbPX9Fv4cbwXl
+	 XaVh0c7Kg6vip2IeeVqNkd17k38z/L1YJhVz/aZkws/4Ni2CxLvLQhuumduBQH3wxLdVP
+	 ZwGDEjHZyZW0x/OUIS/xguFOjyjoe6O/M4qVGifOrXoAztnIdXUc1n4y627reuXNEpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028815;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=xOf+lyNjJnlKUd6bxenKIjhkJk/qiOC1vHKCeKu5sdQ=;
-	b=YQszdSnilM0VVZJI6gpMxxYdG2wz36Nc0MFfOHdhCQutyDqRPqoJobDaCVf6CMCyn6Wo
-	 JsAZBQ19F6xIDEHQ+/Y+T6MRQxsI6+t55rZyLWF+LoSy6RlWdOGDAFNKAOYq3d1sOLncv
-	 0RhLSiBhgRGA0T/cLAXlHXvHquV7nQbjITTyf1Jajif91ThxoCrE2qw4uTIOT7GAskxgT
-	 s8/aW0yGsaCILzd+lT71sOcVbxGWx6vJ66fzPPrX3dtR2PZ4r4fBXXS7tCvVDlMLhXJ1Z
-	 L6iHa9BrCkGOzSOhFHEohXo4aPrg1hUsxuSFqu7WFxHJGbqHyzeb6Y+u6PABYVoxcKA==
+	bh=vMNBQ+koBIF1f4vZg/868u/0EodNo29wzuVvmR+CSG0=;
+	b=LubDXlDAQcp9H6Afbk2ZBQVuKHU9i8Nm8sIDNYHLG0TVDN3Ew4Rb99pCVkj/+My7r843
+	 Rd+dJGtmp1PRCWlp0cAnrcWeiwR5PwkDwu1zAmHJHv1GkEfx3WoVHZ2bhlwYvjRZWj5Wm
+	 Sl7gNlT2PqZBTw2lEjWJVHI2q7fxANPz3P2m6lSqwRBD2wqBlCaTaFSajbg0wpaKpEO0z
+	 WSSjtKW3zWkxgo7N78JT3UAuqFJyDr2U9F0qZBRuW7MdpPwP3lGpFaxWs85JinTYkb8dj
+	 wgxQS6aaZB2elsQkW2u8KFUa4qYQJuDDQj8EeO9xSXTSoWFSj5GOoqsMB1udNXF7TXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVwU8n6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUyf6Nb7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08344606A684;
-	Fri, 11 Dec 2026 22:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C1A606A329;
+	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVwU8n6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEFC1F01562;
-	Fri, 11 Dec 2026 22:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZUyf6Nb7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64B11F01565;
+	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797028811;
-	bh=xOf+lyNjJnlKUd6bxenKIjhkJk/qiOC1vHKCeKu5sdQ=;
+	s=k20260515; t=1797028814;
+	bh=vMNBQ+koBIF1f4vZg/868u/0EodNo29wzuVvmR+CSG0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YvVwU8n6OscFO4dd/klqblZOWnf1nKBZo0hmyowofIOlh4qoYFRP13M6YGpGYQKzc
-	 DYeYKih8QYEipr1gWxoIn5lacP2xaoWyDuUxxAxDc0pTDetOHa+dAU6qpP4015ngIT
-	 pGme6oqdLAa46dueGOJDcHPFsLMBh9ixwpQOqJAhLdMHMjqtunTLpSzeGTR348s9Nk
-	 Blce9K4KxNl+vYZFKSEj6Mc6EIIZ6NgMLaZ4T8apddnLRFizhwkcap/8cbMvW8iscW
-	 eBjRsKKvB6cyjFZxCLMFIXQVHGYYhHRASEDF2Fc+JiW9UDvmRxq7UEcx5Tt1lEnmS2
-	 tU4Q3fSPmJ3PQ==
+	b=ZUyf6Nb72pkph4C+RL4ysYpj/W+dJHcj+yq/T46OuNfkp3S4q5fQ+LCjDb402rsyx
+	 4q74rBI0+O4PAqttyMxwSQ4NLBH/EYNXm4JJFO/h85P45W3bWpfq38y0SFvd1ArjcH
+	 hH51b6ZKjbdwL6Vtab44mLmH1Mt7id4JN7NlMtDaDtrGuTarYyPR0KHvebGrrJcb48
+	 sFaTxHC2bFsr9kytjpRAmJIwCDmxjJoGJuJWjtAnFw3wcIKDsLeaE3gpLxv15gwVbo
+	 Kg1jkJUSVIe0HRL9EREWZLU659Bzyz+IJOVep0pjMccjKcjJGuyKN9hOEFnJGC//vB
+	 zgyTqSQ0o/rWA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B073808236;
-	Fri, 11 Dec 2026 22:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BC03808236;
+	Fri, 11 Dec 2026 22:40:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,18 +54,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] sfc: clear efx->xdp_tx_queues after freeing in
- efx_remove_channels()
+Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
+ mtk_wed_free_rx_buffer
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179702881014.989612.5748131969930700175.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 22:40:10 +0000
-References: <20261208095227.288494-1-0xbeac@gmail.com>
-In-Reply-To: <20261208095227.288494-1-0xbeac@gmail.com>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: alex.austin@amd.com, andy.moreton@amd.com, andrew+netdev@lunn.ch,
+ <179702881315.989612.10854481786496298022.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 22:40:13 +0000
+References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+To: Zhi-Jun You <hujy652@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ecree.xilinx@gmail.com, netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ sujuan.chen@mediatek.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, sashiko-bot@kernel.org,
  stable@vger.kernel.org
 
 Hello:
@@ -73,24 +76,19 @@ Hello:
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 17:52:27 +0800 you wrote:
-> efx_remove_channels() frees efx->xdp_tx_queues without clearing it to
-> NULL, while efx->xdp_tx_queue_count remains num_possible_cpus() and is
-> never cleared.
+On Tue, 08 Dec 2026 21:25:21 +0800 you wrote:
+> mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
+> rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
 > 
-> On EF100, ef100_net_stop() calls efx_remove_channels() on every
-> interface down. After a single up/down cycle, any subsequent
-> ETHTOOL_GSTATS query (ethtool -S, which does not require CAP_NET_ADMIN)
-> enters efx_ethtool_get_stats(), observes efx->xdp_tx_queue_count as
-> non-zero and efx->xdp_tx_queues as non-NULL, and dereferences the freed
-> efx->xdp_tx_queues[xdp]->tx_packets pointers, causing a slab
-> use-after-free.
+> On v3 hardware, this would lead to double free because
+> mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
+> bypassed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] sfc: clear efx->xdp_tx_queues after freeing in efx_remove_channels()
-    https://git.kernel.org/netdev/net-next/c/869f6ef3deff
+  - [net,v3] net: ethernet: mtk_wed: fix double free with mtk_wed_free_rx_buffer
+    https://git.kernel.org/netdev/net-next/c/5d669861e77e
 
 You are awesome, thank you!
 -- 
