@@ -1,51 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000794;
-	b=NeNKCXWRgmCt8ZVf7qqqWpRbVV2pQnUDRYmAe8mmN2Enfg2HynSFXhAd6+Xzilw6FXJ0
-	 kbb9wfRZ6OLkGENjLeS1eCcwp293aikqFz9NVXPtY/KP9PxW1S4GjHeAD2UwglBW0qJwd
-	 8IVX5hPFLDcgCZg6OZLO0HhK9R+MfldGyF4vg7jL4gKrz9ZeQi/vRLH3uNK8W8eVJSqr+
-	 kIWwFwpaJW55P0nwzY7HytzvFWL3mXnkwVEPVPUzu4RCsXRPzN3dIL5uxIwIJdaUGx4jw
-	 ENvHSZ9MGanwoFZIChRXbbvPguZ9pggRsik1bM6/5KsyKOD6DJL7Tzv4Y1bFTKmjahw==
+	t=1797000804;
+	b=Jvxu2Vc4n7EGjWG8OO6oriO8B0aKGkQqDFnrnigkKDklY6fqPYvDQWaQvXhIVDJXceZ6
+	 tef13995rkRymiqFHF4Son3Ycz8uOux6ojO1YKpFtVv9gdyUd6F+gM1D0FkjDGeUL3EqL
+	 l/5a4Yc3eGFr4V0SKhcY8fBa1fm0a8vkK4139AB69OPkAiK/DO3ZDJt17hqmlogUA9Zfp
+	 sY8ckinCkLQfMjHtgDWB1K8hMVe/TgbTg2nGss4ChePNZ4ncVqfMofjemAMkJYQBHW6Ku
+	 TfqiPmvNRIGgpfrAWRMCfF3cO2BZ/bKixbLNYSe/Uk1K8hxS8zFjcL3J6wC8fhgMTaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000794;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
-	b=sli+INV7xjMtZdT+EG+/oku/FROS6yvlyr+pcq8JJnTX8UO3JXyqxoYtIbnSMjhHFMey
-	 uYbb1wwNErwcEJc04cGr1v4p5ddTJ/SciOPsNz+Chvj1wKP+LI91vtQgMwVFv/LRXNT8T
-	 a9BKTTEsSjouda4Ou7YxUYHNdMrYALHUTMgZEOtCI1CRl2puVDmn6PLfkOEDoA6gdmdtX
-	 jBwgRkGtcohyxavZdkliwXWD3jDkv7m37qgzEQr/I/eGax33nHKurnTqfM01JPYH+xAZH
-	 7m2T8IvwwmYFmo0f2ze9qWuXscJeSZmK8z8pq6Prx/RCz6FZovMxptvjtK+oI0EEfpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000804;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
+	b=o9Ms9jpF8AlueNX6tzboeh6rSUzi0dDtNSMBC9We3rZnet1j5DrLQrfm2dAEbNR0Iqsd
+	 jofXRIO270hOsuJLU1EWAMDnFq1F0lfXKaEcqTXAb+drQVkNBBcoynr0V8GHFnMtjisQ+
+	 1lxSKONT9AiR7uwEtdstWvXaKNQsS5UOqDDW2ce/2xbmOnaLVF2AzxhEUh5W0MV/e8b4F
+	 nZhg716PaE9V4Ua3yHJP/TaszsaDQmp8Ux0gQqn7t0uOsA5c9DOsS9KB5ngEOKWb9ExDF
+	 m7azq+U7X5md8fZYTHpedNeAJfwL90K9aLiTNs+1H6IfAxTyp6lRBQVMB1S4IyS3okw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657B7606A680;
-	Fri, 11 Dec 2026 14:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657B7606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94472606A698;
+	Fri, 11 Dec 2026 14:53:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94472606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=G4VBLrR4
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e93c3f;
-	Fri, 11 Dec 2026 22:53:07 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Justin Sanders <justin@coraid.com>
-Cc: linux-block@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] aoe: initialise aoenet before publishing the char device
-Date: Fri, 11 Dec 2026 22:53:05 +0800
-Message-ID: <20261211145306.1635232-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuWTVQ7n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797000804; x=1828536804;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=SV9wUE/uLoWIVomVJkBow4G4NOu/KWU8MIxtNyCswDg=;
+  b=AuWTVQ7npZYCWP7rzE/Ir9Cx50vG+S5DOu+U550LgmzAKAPsaTXovamX
+   LvZpMpAOrTmI3rlYl/C+oGM8GTkyUjdhCZ9LvKQuScN3O7dcn//GzgkdI
+   zgtjs2bkVgwAjLVhiq+OnN7snVRgTqDeHRjEaLVIrrv6sfqGTQ35qt+Po
+   qPCn7YIX23kVmx9pc/cXaaZIt/AnSEZPLFQ/P0I2OUVCvJqrRFv0vmtaH
+   vZ8JWsEJ+CesLnQcKwRnj4ClPaDHdx0evQAtlbOUCr/d3M3x74w1SN6sw
+   3tXohXBiZrzFulz9tP1sSzkhgF+tu07htQO3tqxHhOUV/Elwg0QfkcWMZ
+   Q==;
+X-CSE-ConnectionGUID: l9FDknnCQSGl4XRIMfxskw==
+X-CSE-MsgGUID: s4Y+zbjvSqelGzJHY485qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5946385"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5946385"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:23 -0800
+X-CSE-ConnectionGUID: D2dBDQOsTwivowzn2V3fuA==
+X-CSE-MsgGUID: +AtelXCYQ1W3E5+04EkCAw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16291294"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 06:53:21 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 11 Dec 2026 16:53:16 +0200 (EET)
+To: Praneeth Balasubramanian <praneethb2002@gmail.com>
+cc: Hans de Goede <hansg@kernel.org>, Frank Seidel <frank@f-seidel.de>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
+ axis inversion
+In-Reply-To: <20261204184825.1686301-1-praneethb2002@gmail.com>
+Message-ID: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
+References: <20261204184825.1686301-1-praneethb2002@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,114 +80,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26597f6a503a1kunm17ecc6e9e2ab7
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhpMVhpOT0JPSEtDQhlMGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=G4VBLrR4dlU0lR2gMe419qcSEyHhMbUqJ0aufAngHcV1/px0v9hSFjql/7Q8dZunuTtVWoVOEcoNl/tbQ7CcTK+HnDKVxjZRpF8d1+eZ2PzqN/KfgZujtWhMXbAcox/FPDo+Bmg8sIsqW/b4kxJ6UGavRQvV5qcDEtCqO9va7Q0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=TjQmVUnATPIwU4Qs6a1QKmstdrRz1lz/0Xtf7UC53M0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=US-ASCII
 
-aoe_init() registers the /dev/etherd character device with aoechr_init()
-before aoenet_init() initialises the module-static transmit state in
-drivers/block/aoe/aoenet.c (skbtxq, txwq and txlock are file-scope BSS
-objects, only initialised by aoenet_init()).  register_chrdev()
-(aoechr.c:291, inside aoechr_init()) makes major 152 reachable as soon
-as it returns, so for the rest of aoe_init() a root user writing
-/dev/etherd/discover reaches aoechr_write() -> discover() ->
-aoecmd_cfg() -> aoenet_xmit(), which takes the uninitialised txlock
-(spinlock bad magic) and then calls skb_queue_tail() on the all-zero
-skbtxq: __skb_insert() writes prev->next with
-prev == skbtxq.prev == NULL and the kernel oopses with a NULL pointer
-write in skb_queue_tail().
+On Fri, 4 Dec 2026, Praneeth Balasubramanian wrote:
 
-Trace from a v7.3 KASAN test kernel with an unmodified aoe module; a
-test module held aoe_init() at the end of aoeblk_init(), before
-aoenet_init(), while a shell wrote to /dev/etherd/discover:
+> hdaps_invert_store() sets hdaps_invert and calls hdaps_calibrate()
+> without hdaps_mtx. The comment above hdaps_calibrate() says that callers
+> must hold the mutex, and hdaps_calibrate_store() and
+> hdaps_mousedev_poll() do. hdaps_calibrate() reads the axes with
+> __hdaps_read_pair(), which runs a refresh/read/complete sequence on the
+> embedded controller's I/O ports and then applies hdaps_invert.
+> 
+> A write to the invert attribute can therefore interleave its port
+> accesses with those of the input poller. The poller can also use
+> rest_x/rest_y while they are being recalibrated, or together with an
+> hdaps_invert value they were not measured with. Both lead to wrong
+> position reports.
+> 
+> Take hdaps_mtx around the update, as hdaps_calibrate_store() does.
+> 
+> The missing lock was found by a static check that turns the locking rule
+> in a function's comment into a Clang context-analysis requirement on its
+> callers.
+> 
+> Fixes: 860e1d6b46bd ("[PATCH] updated hdaps driver.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+> ---
+> 
+> Notes:
+>     This was found by a compiler-based check, part of research at UCSB SecLab.
+>     The locking rule stated in the kernel-doc comment of the called function
+>     was turned into a Clang context-analysis requirement (__must_hold) on that
+>     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+>     caller. An LLM was used only to turn the comment into a machine-readable
+>     rule; the report itself comes from the compiler. The patch and changelog
+>     were drafted with Claude Opus 5.5. I reviewed the patch and take
+>     responsibility for it.
+>     
+>     Testing: builds without new warnings with W=1 (x86_64, clang 23,
+>     allmodconfig). Not runtime-tested; I do not have this hardware, and I
+>     have not observed the race myself.
+> 
+>  drivers/platform/x86/hdaps.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/hdaps.c b/drivers/platform/x86/hdaps.c
+> index f11f726d2062..993d9889fbf9 100644
+> --- a/drivers/platform/x86/hdaps.c
+> +++ b/drivers/platform/x86/hdaps.c
+> @@ -435,8 +435,10 @@ static ssize_t hdaps_invert_store(struct device *dev,
+>  	    invert < 0 || invert > HDAPS_BOTH_AXES)
+>  		return -EINVAL;
+>  
+> +	mutex_lock(&hdaps_mtx);
+>  	hdaps_invert = invert;
+>  	hdaps_calibrate();
+> +	mutex_unlock(&hdaps_mtx);
+>  
+>  	return count;
+>  }
+> 
 
- BUG: KASAN: null-ptr-deref in skb_queue_tail+0x58/0x90
- Write of size 8 at addr 0000000000000000 by task sh/76
- CPU: 1 UID: 0 PID: 76 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  skb_queue_tail+0x58/0x90
-  aoenet_xmit+0xad/0x100 [aoe]
-  aoecmd_cfg+0x323/0x420 [aoe]
-  aoechr_write+0x9d/0xd0 [aoe]
-  vfs_write+0x1b1/0x7d0
-  ksys_write+0xc9/0x160
-  do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+Hi,
 
-Move aoenet_init() ahead of aoechr_init() and reorder the failure-path
-labels to unwind in the new order; aoe_exit() already tears aoenet down
-first, so it needs no change.
+Thanks for the patch. I've now applied this to the review-ilpo-next 
+branch.
 
-Fixes: eb086ec59667 ("aoe: use a kernel thread for transmissions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/block/aoe/aoemain.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It would be also useful, in addition to this, add lockdep_assert() calls 
+to functions that explain their context only in a comment, so any other 
+violation can be caught by lockdep.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-aoe module built from the unmodified v7.3 source: with a test module
-holding aoe_init() for 3 s at the end of aoeblk_init(), before
-aoenet_init(), a root shell writing to /dev/etherd/discover produced
-the report above in 3/3 runs; with this patch applied the same test
-gave no report in 1/1 run and the module initialised normally.
-checkpatch --strict is clean.  The aoe_init() order is unchanged on the
-torvalds tree as of 2026-12-10 (aoemain.c checked directly), where the
-patch applies.  Call-trace frames above the faulting function and the
-user-register lines are trimmed from the trace.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/block/aoe/aoemain.c b/drivers/block/aoe/aoemain.c
-index 3b21750038ee..e316631c13ea 100644
---- a/drivers/block/aoe/aoemain.c
-+++ b/drivers/block/aoe/aoemain.c
-@@ -51,15 +51,15 @@ aoe_init(void)
- 	ret = aoedev_init();
- 	if (ret)
- 		goto dev_fail;
-+	ret = aoenet_init();
-+	if (ret)
-+		goto net_fail;
- 	ret = aoechr_init();
- 	if (ret)
- 		goto chr_fail;
- 	ret = aoeblk_init();
- 	if (ret)
- 		goto blk_fail;
--	ret = aoenet_init();
--	if (ret)
--		goto net_fail;
- 	ret = aoecmd_init();
- 	if (ret)
- 		goto cmd_fail;
-@@ -76,12 +76,12 @@ aoe_init(void)
-  blkreg_fail:
- 	aoecmd_exit();
-  cmd_fail:
--	aoenet_exit();
-- net_fail:
- 	aoeblk_exit();
-  blk_fail:
- 	aoechr_exit();
-  chr_fail:
-+	aoenet_exit();
-+ net_fail:
- 	aoedev_exit();
-  dev_fail:
- 	destroy_workqueue(aoe_wq);
 -- 
-2.43.0
+ i.
 
