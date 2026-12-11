@@ -1,68 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006470;
-	b=s0r8bsU4V5SUMCjHveZu+XNPPNNNbiS7A+uGlYh0yWVkw+0VFPmXB++Y+uveFHRozD2S
-	 tabAmjZlOQZZSUCEmX4ushcOzMtn/5m/0dw77CFbqtnpkr4l8IkryKZJyZDs/eU14gtoj
-	 IqhxqUwb5N6ho0Hpei51Ixfdy8KlM1Mm195X5p9OxZos/M7Foy/PbU+EY9YlGimuQtz4d
-	 yqHJtt1Y3RE9yFNVE4R9BdltaGd/xCizAuvV5l1HFUDdQeKvGJiy6KOPCBcSHxTuYKEC1
-	 tga6ZGaWCN5F9sZbGEI8HWjyRqWsoF9TO5z31+7B9ir+ScC6YFiG7msU+fyRNUDSFCQ==
+	t=1797006482;
+	b=SSwYFcfyJsMswcF9yqViHVRwacn6UJDjRWpSl9FPZZ5pNtyfEdB0LLl1pnHWKKys9acI
+	 +ORhllUE7/ZgVwDpyVZ+u9ceVBdHfYhdF3MFr7OYtBg6arjGdj+9JhotAOdqP3rtCB5lK
+	 mYq18jPWp1ZBZ6JilGRpU/syQxa48477EGqtqXURm4i1f2QjEJZfyGSkU/DDHrr1BmeEb
+	 OVV766W58PmOtUTCD+y5mp0z8vwTAkgTtNzdJ8pb2pQ6/cYvCZ6lHK7a6xbDqasDk+qp7
+	 Omu1ENLxNxGwKqyFKuXanf93EZFTkG4yTQ/2Os4kvBiH7Mec+9WSudJDAM+Kpw/bDQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006470;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IWkTNHyc6ENZcJIvkFUbySog0aLMOOYfekEiDINdyJI=;
-	b=nLOxsQp7RIEy19RU6xzSZwaHUGs1zJJAihmKWkdNOc0vkssi+2/rVa1VzXFPxWDUlAdY
-	 BTV1x6BmwxD2OVRgs4zeSoMSXz+b2WuTlXbRYz7z5Uuw7p1jU9wbf3aDOJkYv5lsX5kUD
-	 2V8M1qgFxDHh591C6DiVUzprgF2iBeggN6hVJGEefYVvDetJawcVtJpjADR+hMKwnxjfE
-	 yeYj+ijr8Ua4BlOvgRPrN8yQwYb/bYvg9mgILSAaVraTGg9+MVayfEOVrrSNukUs48SVP
-	 vsIt6iO08kFLKilSUG6nmvazzVQntxBCkFFv4VGZsbCBdI9ZWj9AKs5BB6eFmDHamXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006482;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=DCJVzgRGq2tXKYJomk2VqAWyzKaMy4yqU8+jf8drceA=;
+	b=BOE6vMuQdS+HE2/lUWuBPyBZM+ly7KI7MUq4Yb30qALPk97J7GoAUz+Y8mo+s39fulX4
+	 zB735wNO3JHcwbJ17B//fsFvpLjuJdqT0I8p93JP6TinTfGDElz91vhIyG74drlN/Cfw4
+	 YzIj4DmJLS/jrvtCdoACdQ6DflPIiphSvL1GfH8qMIJLukiOcqVwgWLCMoU2xABcUXh1y
+	 y82pEOx/Ijt4/OVtCMrd1xdIW0CihAKUdh/bd0Sqi5hEc0Ai0Y4aNDRvSwOAhwOeEtn/p
+	 tq+1a1ezAS2a4SFd1xWfntqzwTzchyz1ho7P3ujn10JJUQeYRbis5sMfFHFR9CMDKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=f85xyI6G;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxBIkWJm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB36606A334;
-	Fri, 11 Dec 2026 16:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB36606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A86606A31D;
+	Fri, 11 Dec 2026 16:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=f85xyI6G
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
-	Content-ID:Content-Description;
-	bh=IWkTNHyc6ENZcJIvkFUbySog0aLMOOYfekEiDINdyJI=; b=f85xyI6GbFgwwvCtTp/OlMQ51F
-	cXrzWvTCMbRNOr22/NtFVggugo8J6wFvT3EJQkqsIul6hbNybTlkO+mMWu8ZRbt5hMJ7Vu/di03IN
-	YlkdgWP6WsSQkfIFlUNvlBw733M80mJhyaSYsicohRtu9KLbkTmwf8N62YOje/6tx5CueB0Jz3G0b
-	r0HqcJbz9RCO53L/wp9+Tbuvu2rWfJydMhonw5wPaHOQ8az61cSZrlcBu/4112uHyIwH4mSkENv42
-	Iqpp/lkN/XiVQsfCcd/zlomsfbKGQp0m4ep+fUuBJkTYxyxDrI+xhqS8p776Po7+O/kCDUguMhEFA
-	VafsKeTg==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xc3TG-00000000GM2-25kO;
-	Fri, 11 Dec 2026 13:27:46 -0300
-From: Paulo Alcantara <pc@manguebit.org>
-To: linux-cifs@vger.kernel.org,
-	netfs@lists.linux.dev
-Cc: David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Rob Swindell <rob@synchro.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxBIkWJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCEA1F01563;
+	Fri, 11 Dec 2026 16:27:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006481;
+	bh=DCJVzgRGq2tXKYJomk2VqAWyzKaMy4yqU8+jf8drceA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YxBIkWJmthrTiLwXu5Gz5U/yT3aPZyRXfxxRZKIXknhvFaq6JY/c/UyjQLhBiUOME
+	 Q0NfSAF42i6PEnLSrYNAQDbYqzi6KKlmau+w5pbrYNQdK81/WDSCfn+Chih0eDkWV2
+	 SxPvJ3heJ3LRwo8BsIEOtUsrPQdjnO46hObGEjxucH6NLhEMdTvvD6BN1Glvh4lTPD
+	 Tos1xLCX/ng61/V6lh3A8t0MWIMGjhdMqKYt9fJT855ZU9Ec2TZag+E0Nk2ZrTpUCD
+	 FhnTf1jx9EPJoAN8dtGBeU0QTmFqDfrE95x3yyu5XNutKZPAQ9xC0ft4qowidUWPYH
+	 M7dT2XLVO60zA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Koichiro Den <den@valinux.co.jp>,
+	ntb@lists.linux.dev,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 08/10] smb: client: add byte-range locks to the list before sending them
-Date: Fri, 11 Dec 2026 13:27:41 -0300
-Message-ID: <20261211162743.1077989-9-pc@manguebit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211162743.1077989-1-pc@manguebit.org>
-References: <20261211162743.1077989-1-pc@manguebit.org>
+Subject: [PATCH 02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
+Date: Fri, 11 Dec 2026 16:26:11 +0000
+Message-ID: <20261211162734.32596-3-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
+References: <20261211162734.32596-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,178 +71,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cifs_setlk() adds a lock to the file's list only after the server has
-granted it, so the conflict check of another owner locking through the
-same open file misses it meanwhile.  Both locks then reach the server,
-which lets a shared lock stack on an exclusive lock of the same handle,
-and unlocking that range may release either of them.
+epf_ntb_config_spad_bar_alloc() multiplies spad_count by 2 * sizeof(u32)
+and adds ctrl_size in 32-bit arithmetic without checking for overflow.
+A large configfs spad_count can wrap to a small allocation, causing
+subsequent writes to overflow the allocated BAR buffer.
 
-Add the lock to the list before sending it, marked as pending, and
-remove it if the server refuses it.  A pending lock conflicts with every
-lock request for the same range through the same handle, unless both are
-shared, and is skipped when unlocking, pushing locks to the server and
-checking I/O.  Wake its waiters once the server has answered, so that
-they check again.  Such a request now fails or waits until the server
-has answered, rather than possibly stacking on the pending lock, and
-F_GETLK reports the pending lock meanwhile.
+Use check_mul_overflow() and check_add_overflow() before calling
+pci_epf_alloc_space().
 
-Fixes: 85160e03a79e ("CIFS: Implement caching mechanism for mandatory brlocks")
+Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
+Closes: https://sashiko.dev/#/bug/linux-4dcc4284-e8d4-4cbe-bff2-51af7d50e6b3
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  1 +
- fs/smb/client/file.c     | 44 ++++++++++++++++++++++++++--------------
- fs/smb/client/smb2file.c |  4 +++-
- 3 files changed, 33 insertions(+), 16 deletions(-)
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index b5ef4d7dc189..10a281357910 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1389,6 +1389,7 @@ struct cifsLockInfo {
- 	__u32 pid;
- 	__u16 type;
- 	__u16 flags;
-+	bool pending;
- };
- 
- /*
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index dd787bc82b48..edaaa762b6e6 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -2152,6 +2152,7 @@ cifs_lock_init(__u64 offset, __u64 length, __u8 type, __u16 flags,
- 	lock->pid = current->tgid;
- 	lock->owner = owner;
- 	lock->flags = flags;
-+	lock->pending = false;
- 	INIT_LIST_HEAD(&lock->blist);
- 	init_waitqueue_head(&lock->block_q);
- 	return lock;
-@@ -2194,6 +2195,12 @@ cifs_find_fid_lock_conflict(struct cifs_fid_locks *fdlocks, __u64 offset,
- 		if (offset + length <= li->offset ||
- 		    offset >= li->offset + li->length)
- 			continue;
-+		if (li->pending && rw_check != CIFS_LOCK_OP)
-+			continue;
-+		if (li->pending &&
-+		    (li->offset != offset || li->length != length ||
-+		     !server->ops->compare_fids(cfile, cur_cfile)))
-+			continue;
- 		if (rw_check != CIFS_LOCK_OP && current->tgid == li->pid &&
- 		    server->ops->compare_fids(cfile, cur_cfile)) {
- 			/* shared lock prevents write op through the same fid */
-@@ -2202,11 +2209,12 @@ cifs_find_fid_lock_conflict(struct cifs_fid_locks *fdlocks, __u64 offset,
- 				continue;
- 		}
- 		if ((type & server->vals->shared_lock_type) &&
--		    ((server->ops->compare_fids(cfile, cur_cfile) &&
-+		    ((!li->pending &&
-+		      server->ops->compare_fids(cfile, cur_cfile) &&
- 		      same_lock_owner(li, owner, rw_check)) ||
- 		     type == li->type))
- 			continue;
--		if (rw_check == CIFS_LOCK_OP &&
-+		if (!li->pending && rw_check == CIFS_LOCK_OP &&
- 		    (flags & FL_OFDLCK) && (li->flags & FL_OFDLCK) &&
- 		    li->owner == owner &&
- 		    server->ops->compare_fids(cfile, cur_cfile))
-@@ -2280,13 +2288,20 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
- 	return rc;
- }
- 
--static void
--cifs_lock_add(struct cifsFileInfo *cfile, struct cifsLockInfo *lock)
-+static void cifs_lock_settle(struct cifsFileInfo *cfile,
-+			     struct cifsLockInfo *lock, int rc)
- {
- 	struct cifsInodeInfo *cinode = CIFS_I(d_inode(cfile->dentry));
-+
- 	cifs_down_write(&cinode->lock_sem);
--	list_add_tail(&lock->llist, &cfile->llist->locks);
-+	if (rc)
-+		list_del(&lock->llist);
-+	else
-+		lock->pending = false;
-+	cifs_del_lock_waiters(lock);
- 	up_write(&cinode->lock_sem);
-+	if (rc)
-+		kfree(lock);
- }
- 
- /*
-@@ -2323,11 +2338,13 @@ cifs_lock_add_if(struct cifsFileInfo *cfile, struct cifsLockInfo *lock,
- 		return rc;
+diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+index 5625a48b1a3a..0e07615325f6 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+@@ -513,7 +513,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 	u32 spad_size, ctrl_size;
+ 	struct pci_epf *epf = ntb->epf;
+ 	struct device *dev = &epf->dev;
+-	u32 spad_count;
++	u32 spad_count, total_size;
+ 	void *base;
+ 	int i;
+ 	const struct pci_epc_features *epc_features = pci_epc_get_features(epf->epc,
+@@ -529,9 +529,11 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 			    ntb->db_count * PCI_MSIX_ENTRY_SIZE +
+ 			    BITS_TO_U64(ntb->db_count) * sizeof(u64);
  	}
+-	spad_size = 2 * spad_count * sizeof(u32);
++	if (check_mul_overflow(spad_count, (u32)(2 * sizeof(u32)), &spad_size) ||
++	    check_add_overflow(ctrl_size, spad_size, &total_size))
++		return -EOVERFLOW;
  
--	if (!exist)
-+	if (!exist) {
-+		lock->pending = true;
-+		list_add_tail(&lock->llist, &cfile->llist->locks);
- 		rc = 1;
--	else if (!wait)
-+	} else if (!wait) {
- 		rc = -EACCES;
--	else {
-+	} else {
- 		list_add_tail(&lock->blist, &conf_lock->blist);
- 		up_write(&cinode->lock_sem);
- 		rc = wait_event_interruptible(lock->block_q,
-@@ -2444,7 +2461,7 @@ cifs_push_mandatory_locks(struct cifsFileInfo *cfile)
- 		cur = buf;
- 		num = 0;
- 		list_for_each_entry_safe(li, tmp, &cfile->llist->locks, llist) {
--			if (li->type != types[i])
-+			if (li->type != types[i] || li->pending)
- 				continue;
- 			cur->Pid = cpu_to_le16(li->pid);
- 			cur->LengthLow = cpu_to_le32((u32)li->length);
-@@ -2823,7 +2840,7 @@ cifs_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
- 			    (flock->fl_start + length) <
- 			    (li->offset + li->length))
- 				continue;
--			if (li->owner != flock->c.flc_owner)
-+			if (li->owner != flock->c.flc_owner || li->pending)
- 				continue;
- 			if (types[i] != li->type)
- 				continue;
-@@ -2958,12 +2975,9 @@ cifs_setlk(struct file *file, struct file_lock *flock, __u32 type,
- 
- 		rc = server->ops->mand_lock(xid, cfile, flock->fl_start, length,
- 					    type, 1, 0, wait_flag);
--		if (rc) {
--			kfree(lock);
-+		cifs_lock_settle(cfile, lock, rc);
-+		if (rc)
- 			return rc;
--		}
--
--		cifs_lock_add(cfile, lock);
- 	} else if (unlock)
- 		rc = server->ops->mand_unlock_range(cfile, flock, xid);
- 
-diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
-index 31a327d72d33..12027931c0c8 100644
---- a/fs/smb/client/smb2file.c
-+++ b/fs/smb/client/smb2file.c
-@@ -329,7 +329,7 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
- 		    (flock->fl_start + length) <
- 		    (li->offset + li->length))
- 			continue;
--		if (li->owner != flock->c.flc_owner)
-+		if (li->owner != flock->c.flc_owner || li->pending)
- 			continue;
- 		if (cinode->can_cache_brlcks) {
- 			/*
-@@ -402,6 +402,8 @@ smb2_push_mand_fdlocks(struct cifs_fid_locks *fdlocks, const unsigned int xid,
- 	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
- 
- 	list_for_each_entry(li, &fdlocks->locks, llist) {
-+		if (li->pending)
-+			continue;
- 		cur->Length = cpu_to_le64(li->length);
- 		cur->Offset = cpu_to_le64(li->offset);
- 		cur->Flags = cpu_to_le32(li->type |
+-	base = pci_epf_alloc_space(epf, ctrl_size + spad_size,
++	base = pci_epf_alloc_space(epf, total_size,
+ 				   barno, epc_features, 0);
+ 	if (!base) {
+ 		dev_err(dev, "Config/Status/SPAD alloc region fail\n");
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
