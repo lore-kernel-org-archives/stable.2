@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797006223;
-	b=b5cCNe56lVszQ+NUcnZnUmCB7yEw4tsVFTB0q4sYTHL5s6sGr8wMdhnoqfp/TDXag1BM
-	 9SXbPPkELJ2LvN+dElQ39oKyWS1idy71xUrvzUh9rqHP2lljKd7atJ/75UvYgB9NahJaB
-	 eO3XequjRSu/DyDOEiBfKhy9OTUFvNPvwfdK9iOEOzuqTEvBqkNMiRwDY+58UoQhFBLOQ
-	 OFs3hbms6vNMDn+ObUy8s/DMJhLYZ3Q1m6a/TmboZF7M2JYR2/wcyqtHjsJUR1kaEKf1g
-	 qHH1xIEaP4PUvDqtxh5qJJNBZLKCYzpXgQF1v3BJh7xoZt25PS1oEhGlbMB5N08cxSw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797006404;
+	b=5JHOZz5ttJEIRIUUbUfci+PYITHrJYx10/XiomsRyHUXaOLp3U/i72BCGNrvH2sSSYe4
+	 w+TWwF8QdN7E2yPi9jtBD2LPxztOrrryJLQZi9IAb4j9JFfJfTZ0c81AFBKECWK65hflK
+	 ggRREOfXe0U+byYz/2hKSzESCTXNBRe4I3BRhuwzCKudQhJ0eVaa9O55RX0tmiWfJm41c
+	 5nPKEvYYC2wOh2OfZIATmAcXC0Uel7ySNQj1DnaIVQCy63JkJoOdlkiL4LLa72PFe8Ewt
+	 o/A1+27LD8V+l6MooXp0CNRLWQk82BvpDpsM05qJs3+qX1axtyGvOPmnsSS3MFwxRZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006223;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LxNeoXahhKpUM4XMNpUhz7FHPNwmGMrGhST3HCachzA=;
-	b=EsERHZLCB556FbFYQusolETvHXGF0UF/WXZ+2qRiKOl9vH9Zc450Z6H/vt0iKgI2KSog
-	 lipOdpQQOV+MuzyYh3S6tdQUqKTHO++rX3bFq9863EFc+/FVU+j2bDBdx2xCc4ZwvRtSG
-	 bzuhAzTJ8VwqK8kOCsZrVNwYcKfORWOGC3+0Kn2a+3Yb8oOcfg3OTq+j3z/Vbe44KQfTZ
-	 oB7UqQBE+HK1J+ESRf7DTyGbvSgQK9Gqcy0KDnFbTnStbTwEsjwTr2NQFYAvWUBi4YsB4
-	 bt4CKKNTH+M/qMgcbYCNWKvWUiNbk+A++aDPxt1eeqB3zoYo6Gtny7emG+W/T8YqTQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006404;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y63rRQtxEUsGXlMUQpOw+G1sVx2cvb/U2qKDqggMMrc=;
+	b=v4Kp/zaVNLjC274TM4L+IjpZ7WJEZgGAvs4O6Y5L5a1eNxI0RkSh/CPE3x70wJw8piuX
+	 JZWU1bBJF7k3Ncv6oKg4UuRMWomcVV8PmDwFN3GWcR6b8QYyWhV8qdHhr3g21DJcgtJXt
+	 iQqd6EHVlWpyjihH89di9Xb/a3loX3Z3AlxSJLnxDVgNVR1tBAT3pU5XbJCNmQ2YQsMtB
+	 Jp68YfxovHHGcNauKnwM75zRoexl4vOgAj2bNpMWxbn4ARMCbmVwIFfSumX4KyOkBrzLG
+	 5PJEVhLBUwcvXUeM7q9buB++y6Ao2tujA9c1SGy4ln8Xns93j/qYpMv9O19NwQZ743Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AZC1yqN7;
-	arc=fail smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH+ABjBR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885C0606A31A;
+	Fri, 11 Dec 2026 16:26:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mH+ABjBR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797006404;
+	b=0zyR8ojLlcj/jGoj+FvGyQEe7vLTjVOrBYPcIEFZUea7G1DTRGyE79cXL73lBeloXa9A
+	 2o0HY/BYl3ikGv++07iAgkl2vA1WmvEiPVEG9hxJvHnfbf1fcye6VOQBUDyOnq6CnC7d7
+	 +tfCsA051IcsnN2Gw89DU2QbAfhUx8FkBikm2UxWYwmZW2rwfl8dviPqHPqZMrXqOzy9m
+	 zVGxexW4mOiyF1w4Dsu9oUkZbAG7SsMz+dwySPAzg7pd40ISyWQTpCnEvkItWQWOXNIY1
+	 KIo57Nn4iiHmhwinsvLeKSReIrk5tYyj+13xzCQfrQa0qvKH2UvoM0VMzs7AGnvwz7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797006404;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y63rRQtxEUsGXlMUQpOw+G1sVx2cvb/U2qKDqggMMrc=;
+	b=ZeyW0XZCoDfkDUvnI/OxtIr0Twz42J6+Wn03KYrisZdB44OOWTdnWwY66Sd9d4XdPR5Y
+	 nWtG1V02uyHNx2FIw0jorK/CEXcOT1DNc2teUcAV2NftfVrofBep+dyX9s0e+Gq0iviET
+	 JldUHLIqYeqHlvLp3tkvtlMNbFAVXZHmEmN5hv/SBzTVLd8Mt4ahzwzUui6JQUjyvtvlw
+	 qEaaLL14EHm3n1e4GcgnLZqqX1U/cmEKRt72XMOckN5viy8O/4EidYExWJVHqHvTABr8d
+	 K3MgvxGlHvVtXyDdAQvp4WyuWCt901d2KCrtp0IW+uA0OxcGCs0ZV1lajlMn4YZ1i7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C0F1606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C0F1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AZC1yqN7
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso1432140a12.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:23:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797006222; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jF6FIBFCdfYZTdsKjEfA5jtpVwRjjlV0atVcLXcK+nx2rF/Go7YnXJ8EJ7B5Y1aWzP
-         phbNdRDU+Dj+pW3F1jB4lJHvefxVOKqnRZakiPhlGGdJFULOVj/GyCbwFfUR8tPKlWV/
-         FuEgBeZPNJ7eNOGDB3jxDW2g0KHOBludRD8mKpy9t+PaUdtb6/5pWSW3cg1zw/IUCQb0
-         SYDfPIS2GJeY7ah+eoD2QvtL/+TkngKTIILsh5kVx+Z5GK6351F6NCJO5See10t9JUeE
-         lNWHqIFGuzxvnKjG58+czFXyvz3gIaXVrLSkm8Xd9ciL4XBIkf0nKOpCsGGP0GFtN4Qu
-         kpig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LxNeoXahhKpUM4XMNpUhz7FHPNwmGMrGhST3HCachzA=;
-        fh=E9SrDwJgTwsQCsTCqM9iUJTJoznt0GNXJj+HZ099BbY=;
-        b=XBh0r5eRUu8V5ozvH87HrgkpFpxcA6rcYFTWAwhJi0Kp/uM+4MgjNbtl1JG8iAWOpI
-         UTUwsMqCOo9WH8AIuoUKpMDevOix35ZUs8PFKutpv3vYuyAJfqcmvpYKfVYT/QqoM5q9
-         MTk9HbujOt0hmHsYDQC2cIqyOrBG3pOkpduiYk2xVD/yqtBKyU/RmTo9vm9B28OFCOAJ
-         3UhZaJX5AZvhcPleiRRRFx1xTdQCHlxSYbSDY3cz6FIvbbolDPW3JjOLy8t2OK9RnDf6
-         AWTn4O3qzjMSxXIdsQI9WN5kS4tRHIihNT+yK1QUrJb6YbbPkWwwgbbjwo2NEXWsOBU0
-         gapg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797006222; x=1797611022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LxNeoXahhKpUM4XMNpUhz7FHPNwmGMrGhST3HCachzA=;
-        b=AZC1yqN75kN8PXWJ92/swGloaASQoz9UbrlSeOgVVoNjNw4wxYkoEt4DXnUr5LZRbh
-         Fag27BcN9xy6CIqNskdl962uP6/8HGNfguPexnzATG3NOVzWcbDmBmWRKABSfC8YEGvn
-         qQuqL20jAZ4nqYM7ZdFeTx7xQEgj3aax3FBRkTj2P9J4Qx87ILisEr77JBJnijS8wnd8
-         OAFmHM1MI1ReZlN6HvN4Qaa7oRMbPGAIOtjKH8SC09mQVHxrhgkJUjrW/vof5y03J20P
-         jQdVl51vvusflQ+t8vhL9yS0n+EuIJUkVxodGbKaYOOSFK2293ZYyo6CZwMxbAOnUl4n
-         izFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006222; x=1797611022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LxNeoXahhKpUM4XMNpUhz7FHPNwmGMrGhST3HCachzA=;
-        b=AEczRWH9WWUqaIyKUz6gA0LnNi/akDbj+6rSAWOGAszG1mdNgHa9yt8ovrPvF7oexd
-         Ch46NKXML7se1L559SOrr5M0c1y5tw1BHfriGV+HiDwUh6KHqsliAD1K158M6K78+Hmu
-         XjP7vQk5mRew/2orZA9+ABx6bzeE0bY4A5p6sHciOvwcH8uNn1i/GtQT3QZiXaTTBrGT
-         SHG8E74jX3jW1+iBqIsTB0W0ifyPtUD6jYRXSV7fldbn3Fs/VRPz3sEomolX6kZ5dF7E
-         XpHevkC2BLrQPS490h1tMr6xpl+YPAHg+TbG6M++GflcT5BHKcHv43XaA4laOFtaKAvg
-         z1/g==
-X-Forwarded-Encrypted: i=1; AL+hErE0qNoETzDqpZHxQ8WgiSakpT9ZQ/sIB5V+id5WXUhSNJMswG/5CWTKvUS9p5SmtdAKwdClASQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KXlZ70ID17TEMMH2kUNzBmxV6rBspmGY3RDgIWQMO14m12O8l
-	sHLY73oH1qMludjhWEWOi7EnOjz4choArRlbAH/OMexgEpIdUrBwgDvc6kvlVKjEMnZn33Bgf/S
-	bHyQNVQhDTo+eitqvjs+yypdqBrWs5G5DEQHaMIj+wA==
-X-Gm-Gg: AZFdTZdf7GCx3tdttWmJeTU2Ng48G9WgLBwUH4EPBcvRs1LVlujgapVm4CtoGyaC2QD
-	bYh9JYNrO41E1ExLU4sUQQrax7bfEUT1ItZKHT7R2EmTjPX2VZd+j3fiz+tRmZi+ujnJVB9f5B8
-	ZbOGzXhiy1zOJIPvjgQbY3kDrNeQmjx5+iFhOsJs0tcqD9nSVE3mwrBsGB2e9wsaPy8qSXY9Z99
-	si2EP07KcZ+K7Fgh0OV6bfrwJy7JVqYqnuRpkm3L4yGRsJO/gADfgsRnei+PeoSrnALR+6G6Ofw
-	9gwsW5iDk6BIEtYYcVNX7A068JAzeIc/U+8f/WUFdc6NZfzF7mKpdareOiH0wyOLp6QL5mY5aCy
-	gRqmDLOXWmJhFCtTj7K3W0g7Bji7Tv4/Stwp3SpT5PLsG09EOCTlaxOFhzk8MV2mDpuLEzgCSuB
-	n9cZrF222mm/H1V9E=
-X-Received: by 2002:a17:907:2d28:b0:c55:88ad:b5 with SMTP id
- a640c23a62f3a-c55d7025d31mr202233766b.19.1797006221697; Fri, 11 Dec 2026
- 08:23:41 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 901931F01563;
+	Fri, 11 Dec 2026 16:26:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006404;
+	bh=Y63rRQtxEUsGXlMUQpOw+G1sVx2cvb/U2qKDqggMMrc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mH+ABjBRkum6yB7YW06j/3myLv8pv2+hr/QKN9QxzklSRRWmw9YJ+VKjkg8tpdqbM
+	 9o06TYJNTwMqgSmfWn8SyETJNhEHF6nLe4EJc5O8Rmnaz5gW6thMrwd3VaqLMWC6rH
+	 jKrZlmgOkUEalfGGeI437q5Qc/piif9fA3DCsNaa4gjYiGbWXu+PJh4tXGClDKUopB
+	 v+Jph2Yk159CylwY+w208kpehj1w14UUfpl2dm7Fjj+fzqzgmTqDiAqj5xSrDA/Dvr
+	 Uk4Ax7OCw+MyEKeyxXOImMZo5mo33NqGj9AyWVAU6SC4STNFO3vE3P8rDuxJvMglT1
+	 5z9U+pR9f/HCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E22AB528EE;
+	Fri, 11 Dec 2026 16:26:42 +0000 (UTC)
+From: Timur Mirzoev via B4 Relay <devnull+timurholcim.gmail.com@kernel.org>
+Date: Fri, 11 Dec 2026 20:26:43 +0400
+Subject: [PATCH v3] pinctrl: intel: Mask and clear interrupts before
+ requesting the IRQ
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,88 +83,153 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-pca953x-level-reenable-v3-0-5faa8dccbddb@flipper.net> <axwVjG6b-BKj4qwj@ashevche-desk.local>
-In-Reply-To: <axwVjG6b-BKj4qwj@ashevche-desk.local>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 20:23:30 +0400
-X-Gm-Features: Aa3M54rgaSutCffNVEDoTfT43lGOyLV7OwrKN8_8dOwwkrDLtvrOcUlHsDi3BIs
-Message-ID: <CAKTNdwHJxh+Socb8cx1NTmRCpJ=dXXNiF8ZOUVicgb1tomUS+A@mail.gmail.com>
-Subject: Re: [PATCH v3 0/6] gpio: pca953x: Re-check level-triggered interrupts
- that stay active
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, bui duc phuc <phucduc.bui@gmail.com>, 
-	Potin Lai <potin.lai.pt@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-pinctrl-intel-mask-before-irq-v3-1-5646c7f70ed7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOQW6DMBAF0KsgrzsRNgGHrnqPqgvbDDApmHTso
+ kQRd49NNlm2yz/z9fTvIiATBvFe3AXjSoEWn0L1Vgg3Gj8gUJeyUKVqpJISLuRd5AnIR5xgNuE
+ bLPYLpyL/QNdobXSpq1LVIhkXxp6uu//59czh157RxYzmhjUBwbLxbsynBEbk/BgpxIVv+7JVZ
+ uCvI1YJEqpGVUfd133d2o9hNjQd3DKLPGJV/9JU0rC2DmXTHV17etW2bXsAve5zJEMBAAA=
+X-Change-ID: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
+To: Mika Westerberg <westeri@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
+ Mika Westerberg <westeri@kernel.org>, stable@vger.kernel.org, 
+ Timur Mirzoev <timurholcim@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797006402; l=5422;
+ i=timurholcim@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=uiQ7s8dxy4ze/kZSTc9s9Akl6NHyJNyPcgXMwxjNBPs=;
+ b=kTGh4A6hi6CgJaJIEQie5TVaYrDBhRoTkF9Yed2SP1AiKUyvb3dR+IRoRWeJcH3IBzcZ7dcB1
+ 90o4kulOfIiBt+4oGLuNg+323VfmOmHAY+J8wUoQ5t/Hh3eoMrbAj+4
+X-Developer-Key: i=timurholcim@gmail.com; a=ed25519;
+ pk=gwN1Rn+GF0XWqIwkjtdnWS5YIroip4aJECAxsgTNQhU=
+X-Endpoint-Received: by B4 Relay for timurholcim@gmail.com/20261211 with
+ auth_id=1833
+X-Original-From: Timur Mirzoev <timurholcim@gmail.com>
+Reply-To: timurholcim@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 7:24=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Fri, Dec 11, 2026 at 12:39:31PM +0400, Alexey Charkov wrote:
-> > The pca953x-family expanders only interrupt when an input changes, so
-> > the driver's emulation of level-triggered interrupts misses a level tha=
-t
-> > is still active once its handler has run, or once its consumer enables
-> > it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
-> > USB PD controller goes through a TCA6416, this loses messages in most
-> > USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
-> > thread [1], the driver stops getting interrupts altogether after a burs=
-t
-> > of USB PD messages.
-> >
-> > Patch 1 fixes a deadlock that is already there: suspend calls
-> > disable_irq() with i2c_lock held, which waits for the IRQ thread, which
-> > takes i2c_lock to read the inputs. Sashiko found it in review of v1,
-> > which made it far easier to hit, and the rest of the series relies on
-> > the fix.
-> >
-> > Patch 2 splits the IRQ handler and bus sync into helpers to make the
-> > following fixes more digestible. Patches 3-5 are the fixes themselves, =
-all
-> > candidates for stable as one batch. Patch 6 adds a brief doc paragraph =
-on
-> > what the emulated level-triggered interrupt logic can and cannot do on
-> > these chips.
-> >
-> > Note that the rescan in patch 3 is deliberately uncapped. A consumer th=
-at
-> > returns IRQ_HANDLED with its line still active storms on any
-> > level-sensitive interrupt controller as well, and a cap would drop a le=
-vel
-> > that is still active, with nothing to retry it for an expander nested
-> > behind another one.
-> >
-> > Deliberate limitations worth mentioning:
-> > If an expander resumes while another one sharing its parent interrupt
-> > still keeps it disabled, it handles its active levels once, and leaves
-> > one still active after that to its next interrupt. A level-triggered
-> > wakeup interrupt that its consumer enables only after the expander has
-> > suspended does not abort the suspend, and is re-checked on resume. Of
-> > the boards in linux-next, only TQ's MBLS1028A and MBa8Mx have a
-> > level-triggered interrupt (from an Ethernet PHY) on an expander sharing
-> > its parent interrupt, and a PHY clears its interrupt in its handler.
-> > Only two Facebook BMCs (ventura2 and rainiera6) nest expanders, and
-> > nothing there takes an interrupt from a nested one.
-> >
-> > Tested on a Flipper One with the FUSB302 interrupt going through a
-> > TCA6416: Ping floods from another board at either power role, suspend
-> > to RAM woken by a single Ping and under a Ping flood, and USB PD
-> > negotiation with an iPhone 17 Pro. With a 50ms delay added after each
-> > nested handler to widen the window, v1 hangs in suspend under a Ping
-> > flood, and v2 and v3 do not.
->
-> It still looks much too much of AI slop per patches 2, 3, and 5. Can you
-> rethink the design and try to make the approach cleaner, please?
+From: Timur Mirzoev <timurholcim@gmail.com>
 
-"AI slop" sounds a bit harsh, but I agree that it's now quite a
-snowball of incremental additions. I did indeed react to Sashiko's
-comments by adding stuff to fix gaps it pointed out and not by
-rethinking the whole thing. I will give it another try, thank you for
-bearing with me here.
+intel_gpio_probe() requests the parent interrupt before it registers
+the GPIO chip. The GPIO IRQ domain is created, and the pad interrupts
+are masked and cleared by intel_gpio_irq_init_hw(), only when the chip
+is registered. If firmware leaves a pad interrupt enabled and pending,
+the parent interrupt fires in this window and intel_gpio_irq() calls
+generic_handle_domain_irq() with gc->irq.domain still NULL. The hwirq
+is then resolved in the default (x86 vector) domain and the interrupt
+is delivered to an unrelated Linux IRQ with the same number, while the
+pad stays pending.
+
+This happens on an ASUS Vivobook Pro 15 OLED N6506MJ (Meteor Lake-H,
+INTC1083, BIOS N6506MJ.313) after a warm reboot: the touchpad pad
+(hwirq 130) is left enabled and pending and gets delivered to IRQ 130,
+an NVMe queue vector. nvme_irq() returns IRQ_NONE, IRQ 14 fires about
+220,000 times in 38 s, the kernel reports "irq 130: nobody cared" and
+the CPU servicing IRQ 14 hits a soft lockup. With pinctrl_meteorlake
+built as a module, 3 of 4 warm reboots after heavy dGPU load hung.
+
+Mask and clear all pad interrupts before requesting the parent IRQ.
+Commit e986f0e602f1 ("pinctrl: intel: fix unexpected interrupt") added
+this clearing for a similar firmware issue, but from ->init_hw(), which
+runs only after the interrupt has been requested. With the clearing
+done in probe, the ->init_hw() callback would only repeat it, so drop
+it and say in the comment why it would be too late.
+
+This was tested only on the Meteor Lake machine above. It should be
+safe for the other platforms using this driver:
+intel_gpio_irq_init() already ran on all of them later in the same
+probe (from the ->init_hw() callback removed here) and still runs on
+every resume (from intel_pinctrl_resume_noirq()). It only writes the
+GPI_IE and GPI_IS registers of this controller's own communities,
+which are already mapped at this point. The GPIO chip is not
+registered yet, so no consumer can have set up a GPIO interrupt that
+would be lost. Other controllers sharing the parent interrupt are not
+touched.
+
+Tested with a boot-time kprobe on generic_handle_domain_irq():
+- without this patch, every boot had 19-95 calls with a NULL domain
+  (hwirq 130) during pinctrl probe;
+- with this patch there were none, in 1 idle reboot and 1 warm reboot
+  after 10 minutes of dGPU load, and there were no hangs. The touchpad
+  also works after an s2idle suspend/resume cycle.
+
+Fixes: 193b40c8258f ("pinctrl: intel: Add support for multiple GPIO chips sharing the interrupt")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
+Signed-off-by: Timur Mirzoev <timurholcim@gmail.com>
+---
+Changes in v3:
+- Back to masking and clearing before requesting the IRQ (v1 approach)
+- Drop the now redundant ->init_hw() callback and say in the comment
+  why it would be too late (Andy, Sashiko)
+- Link to v2: https://patch.msgid.link/20261211-pinctrl-intel-mask-before-irq-v2-1-e5bce16d4c98@gmail.com
+
+Changes in v2:
+- Request the IRQ after registering the GPIO chip instead of masking the
+  pad interrupts before requesting it (Andy)
+- Link to v1: https://patch.msgid.link/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
+---
+ drivers/pinctrl/intel/pinctrl-intel.c | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/pinctrl/intel/pinctrl-intel.c b/drivers/pinctrl/intel/pinctrl-intel.c
+index 51a86975909c..ec714682ea41 100644
+--- a/drivers/pinctrl/intel/pinctrl-intel.c
++++ b/drivers/pinctrl/intel/pinctrl-intel.c
+@@ -1336,19 +1336,6 @@ static void intel_gpio_irq_init(struct intel_pinctrl *pctrl)
+ 	}
+ }
+ 
+-static int intel_gpio_irq_init_hw(struct gpio_chip *gc)
+-{
+-	struct intel_pinctrl *pctrl = gpiochip_get_data(gc);
+-
+-	/*
+-	 * Make sure the interrupt lines are in a proper state before
+-	 * further configuration.
+-	 */
+-	intel_gpio_irq_init(pctrl);
+-
+-	return 0;
+-}
+-
+ /**
+  * intel_gpio_add_pin_ranges - add GPIO pin ranges for all groups in all communities
+  * @gc: GPIO chip structure
+@@ -1406,6 +1393,16 @@ static int intel_gpio_probe(struct intel_pinctrl *pctrl, int irq)
+ 	pctrl->chip.add_pin_ranges = intel_gpio_add_pin_ranges;
+ 	pctrl->irq = irq;
+ 
++	/*
++	 * Firmware may leave GPIO interrupts enabled and pending, e.g. across
++	 * a warm reboot. Mask and clear them before requesting the interrupt:
++	 * the IRQ domain does not exist until the GPIO chip is registered, so
++	 * the handler cannot dispatch them to the right IRQ yet. Doing this
++	 * from ->init_hw() would be too late, as it is only called when the
++	 * GPIO chip is registered, after the interrupt has been requested.
++	 */
++	intel_gpio_irq_init(pctrl);
++
+ 	/*
+ 	 * On some platforms several GPIO controllers share the same interrupt
+ 	 * line.
+@@ -1424,7 +1421,6 @@ static int intel_gpio_probe(struct intel_pinctrl *pctrl, int irq)
+ 	girq->num_parents = 0;
+ 	girq->default_type = IRQ_TYPE_NONE;
+ 	girq->handler = handle_bad_irq;
+-	girq->init_hw = intel_gpio_irq_init_hw;
+ 
+ 	ret = devm_gpiochip_add_data(pctrl->dev, &pctrl->chip, pctrl);
+ 	if (ret)
+
+---
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+change-id: 20261211-pinctrl-intel-mask-before-irq-d677a7073025
 
 Best regards,
-Alexey
+--  
+Timur Mirzoev <timurholcim@gmail.com>
+
+
