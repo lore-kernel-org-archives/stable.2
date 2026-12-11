@@ -1,69 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024310;
-	b=zwxgb91Lk0Va75TQ4ML2Os6JP0kMZiEOPGosftBboV9wl6EOMQbFNOluUAZ7Ih0SJDce
-	 07cjNi07+YNo3dBpF+X2nwDJyCxTq1Ci2ca2vDqidXR4Cys6nFIyxtNgUc4Wk5ByS3E6B
-	 AKGDjNuYI46VCedBdsp7BoE3H/Ob5FGvfAUOm6BrDceRO1lzd/jy+3UVsAtsn1Vd5llfH
-	 d01M+yA0IiBblVth4L58FSr0KpVqeff+WNS3sOLQgJyg6UkSKVf5maLghNRk/Blmw4w+Z
-	 l5wKtzycvEc/zCBesXvIsKeXLhZkANIthtW9ymR8v7PDQ+aUHfqoLP16af2hPHqvanA==
+	t=1797024403;
+	b=OHDXFGDsXJIzRa5X9iWJgrQ7JEyvLYJUAfabcGJrTOt//Br5pU6dy0M6oXoI9H5X1NcZ
+	 QjUyqmU2t5lvNICgkPaEfmR4fbOnIPUaAcON7FXP2OpzGq9YWutXuJp2qQZsCjpIBxH8p
+	 0GwPVyxamxHJbZ/fwk6XfZUVOZt4xTfFa6dfW3A1NqwmdsyQPxZhNeQY3+klbPY/1wkSE
+	 C6OPibCBe3PoriHZR9NKr7Pw4wnGHSJ2Go5ptZbNr5QrDZVVylDEb2wBAG1A6DN5Y0RQC
+	 WBzKWeubpU5dGvt09Xr5hxQw9I8gVaFOxp3aFbQ2lB7HYfV4c41B8oRfAhSUpOwXweg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024310;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=i7ijjvFbiQMkhJfzdPrvwpcX0Or7fyzAdQD8C+8x5GA=;
-	b=TOORwDiYNTf/Lhe0OwDNIEI3/6oGMxE6sxB8LnPyiUEA+c/SAw8BZV/jBOfQXWYoHuu2
-	 RjSVhP2sKzf0NRoHV2SJPn8szz4nxb9UWeKVCi9NvZuABehiQ2jOP7jcUqIXwA/wDOrKA
-	 e4T/U1oOqEIMnfcHA5jHY6cAHDHA59sMEjgOqBHfx4oihUljPBYKdYWz0lvN7K8iW8P9H
-	 l6p1yCfffTKo1HuMtPWhv760UwrR+rgWr1gM0rqiNUDuK6hL2ku8ehI1DWOV2UnDe+OM4
-	 IQPrvI3jULlXN/maeEHvX3ULsxwtazOjTAnjWhPc25aPqhRd7wmrC5k4EPMWbK9eGoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
+	b=z6HbTR+lDF0Z00un6uenO5UMIVmyTElOkhfK1N565NTe6oKz7XPT2wyaVempQI8fqdHm
+	 Kf3Asz2N/yrOw+oAaNXSbvJNWqEX9v3iUbwMoOKONy9X1QaihIRfuksZSjoPwI9BYGwig
+	 ki2I35vu0XHp0u9XRoPun08axYCOvFhf1skYOU6br9Zs/DesWUi49JTVYWedtwddivb0C
+	 iEejGA+VpgGa94aNLOvghIja9gdolSqTd2zzRCj8HOcMeZ0HAiapGy7BDZGODl74lIbDQ
+	 DjlyLEwJoqXu6kU9PC255YwiHOGS9Q3FDLyyvP4VOfK/mG2tc2Q6i6ItM9brYhoDkHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="llLLD/TP";
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=hHe0zhnA;
+	arc=none smtp.remote-ip=209.85.210.225
+Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB9D606A31A;
-	Fri, 11 Dec 2026 21:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DB9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C31B606A325
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 21:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C31B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=llLLD/TP
+	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=hHe0zhnA
+Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so536604b3a.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:26:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797024310; x=1828560310;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=i7ijjvFbiQMkhJfzdPrvwpcX0Or7fyzAdQD8C+8x5GA=;
-  b=llLLD/TP6B6n7Sjzcq5Z9Mzxexl1jiLvrGI9Gq4BnZEiUvKtifY5x+Xx
-   L30GKkeJxfXuBXxUu6Nn6bEza12ciAii5N75wMZBO6pM0eR6IV5XlSskJ
-   3861uF/F+Lg2D1YAW+OUzdF0FPILJTDxj1snTfcoIPXtD7E9mgBCd8GQ6
-   8QneVB0WPaPd0tBZdPKpCxWFopN1O5t88q1rZ3Pry04UDxt7z378WgS79
-   nRnGJTx6qcuTmrUOduPGJGP0aX9IRQ1iWmc0FX3deMS91wV2weFfZgt5u
-   JhoGuhzpUwmnAnikhHuijmN7ZA4/z4sLhnn6ArMnfjbygmrpd7hJJbUG4
-   w==;
-X-CSE-ConnectionGUID: h6f5h51+TBiCUjAfPdlVsQ==
-X-CSE-MsgGUID: TimSHLRzTCS5qDOe7ApbvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6066798"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6066798"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:25:09 -0800
-X-CSE-ConnectionGUID: 0FiT8p7GStO4qRxZcHunPw==
-X-CSE-MsgGUID: LtmsA4yeQEups395H/DeHQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16521583"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.120]) ([10.125.109.120])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 13:25:08 -0800
-Message-ID: <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
-Date: Fri, 11 Dec 2026 13:25:07 -0800
+        d=everpuredata.com; s=google; t=1797024401; x=1797629201; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
+        b=hHe0zhnAAFJd41BjttgMwrPr1ZVfS3rahulS1cWbXD5WTBXDNTQa0xoJPq8emZuPQ+
+         Rsyz+8mcmi/XFwQxmNP6JRscsDSwpsluo2gXZA8uZ0ikJ0UYmEX28OvIidw2D+P5cPAE
+         VZsV9ykdqLIx7IxK6dgByaXZkftbdcMSSjWn5MPOuak6CCle4dqgNwGV1uIAVlu3slfZ
+         PktBG5QOz0i8ZSq81/PKFk/r4Z0gh/+bCwGHKczo8/iXA4otznULkrXVKmF1l4amJ5nD
+         tMbrnRU/+lGPsuTL/siFP5nd7GIi52XCtSmvDgNXod2UfBz17kXdGYehEUnD/3Dwr9G3
+         RBAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797024401; x=1797629201;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RKKnebbzNiwzjkQOutojYc91v3dFyGFafFmixHe7C60=;
+        b=eIvb/6iIHHn9jTSzv8+nGa5VIivJjo3Jbg5gGNLV3B3ujZdKNxvKBjA5eDDsZynqoi
+         lcCTAgqgLTj3T4RK1iu5H31I7QqQzdOnOOTqaWHi3Chqfvk6HZnhAwJdCxwIuRoLokUk
+         dNuMmY1FGKctPIlRVHvThf6cJYSeZ1YVxVNiD6xoSFsKCVLKoagq3u60+PcdiFIEO4Fg
+         K6Jc0wrBGsCa2i0Uv1JTo7YyyMTQd3GleC4aXeN2fmZR/ebO4XI049t577teVDK+sj9G
+         Ixq+4HXRdGkZ4kIO2flq8OkwnKLQCJpnn7f0CTt0RYBu5bEdx8AnNTEhiJPqlI7XyWZu
+         Om9w==
+X-Forwarded-Encrypted: i=1; AL+hErEu6W0diY60MBH/NV/taer5VX5o4QXpCDNQmXAf+JAqbuYjBg//wiYkrgOTXH96AqIgfwsFydY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+TMZogMxgQSpvX9WG5TITT3MhRct/aYsmeekvlwduN+DZr1Q3
+	OOBRT+K6vfCibIfigHSzfzFAvh9nZS9FlW80RQw3szSh16S7vCWfGXoigyIYdaFpD9bhN999+0P
+	qaw6CT1Box1dvYhXta6a/FQCwWl3c5/MLR6pa
+X-Gm-Gg: AZFdTZcUnTqQlh1neNj/w+NQYW5IPk/pMylCGXt9mEKelks8xziDke05jnN5bbuWfho
+	T+eJq87p6DfqAOZZLmz/SADjMI2B3MH2D9wwAxM2EG0E2Vywhz4Tq0eRHU6wXhDjDli1ue0I8W+
+	BSb2dykC0XS/uLhd5Hk/lTLkNn0ABEUBqmuekaylk9fIAxCnbjhple4c2So1Zfu5Tp2F3Xd7Wpm
+	ClvtlAXDqfo0H1/gkCdieLz82rcQw1L0by7gMHL8CgWhuFMtN5tn3GD3V4AIxYXj0ohWZ/EKajs
+	K6/kbckDMj+wMmM+6YM72/EXUh/OloBOKXbp425nu8/4gukJnz+2YDYHM65rqQvH4mCIu7FmJZx
+	DMZ7bsUtDBBFUQvlWt3w4otIdXkAmEtxOlKsz+TQ=
+X-Received: by 2002:a17:90b:568d:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b8ba1c73b5mr2751001a91.4.1797024401326;
+        Fri, 11 Dec 2026 13:26:41 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bea51bd9sm1567787a91.0.2026.12.11.13.26.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 13:26:41 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 845373414C5;
+	Fri, 11 Dec 2026 13:26:40 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org,
+	Christoph Hellwig <hch@lst.de>,
+	Eric Badger <ebadger@everpuredata.com>,
+	Jon Curley <jcurley@everpuredata.com>,
+	Shiva Lingappa <slingappa@everpuredata.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] NFS: count write congestion in pages, not folios
+Date: Fri, 11 Dec 2026 21:26:33 +0000
+Message-ID: <20261211212633.859216-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,93 +102,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
- x86-32 PAE
-To: =?UTF-8?Q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>,
- Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
- Arnd Bergmann <arnd@arndb.de>, Michael Kelley <mhkelley58@gmail.com>,
- linux-kernel@vger.kernel.org
-References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
- <2026-12-11-1-daily-reply-0022@kernel.org>
- <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
- <179701735704.6.3040549551865701971.1853860078@8alias.com>
- <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
- <179701966063.7.4608772741601792994.1853951449@8alias.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <179701966063.7.4608772741601792994.1853951449@8alias.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/11/26 12:07, Radek Marciňa wrote:
->> Why on earth would you be running a 32-bit kernel with 4GB on RAM on
->> 64-bit hardware? Is this even consistent with the current Debian
->> advice for running their remaining 32-bit builds?
-> I needed to compile something in a 32-bit environment for testing.
-> Incus was handy for VM setup, but always uses qemu-system-x86_64 to
-> launch it, which explains the 64-bit part. And I bumped the memory to
-> 4GB since I knew x86 supports it, an I wasn't sure how much the
-> compiler needs.
+nfs_folio_set_writeback() and nfs_folio_end_writeback() account
+writeback in folios, but the congestion thresholds are expressed in base
+pages. Since the introduction of large folio support, this undercounts
+the number of pages under writeback, delaying congestion control.
 
-There's _something_ else in that setup causing this whole mess. I have
-run 32-bit kernels under qemu with >=4GB of RAM all the time without issues.
+Account folio_nr_pages() instead of counting each folio as a single
+page.
 
-> Presumably Debian should support that since they ship linux-image-686-
-> pae kernel "for modern PCs", but I didn't immediately find something
-> more explicit.
+Fixes: 49b29a573da8 ("nfs: add support for large folios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+---
+ fs/nfs/write.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-We can nitpick what they mean, but "i386 (32bit) is no longer supported
-as a regular architecture" is a bit telling:
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 0b42d31f7a75..a8d5a657fab4 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -288,16 +288,18 @@ static void nfs_folio_set_writeback(struct folio *folio)
+ 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
+ 
+ 	folio_start_writeback(folio);
+-	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
++	if (atomic_long_add_return(folio_nr_pages(folio), &nfss->writeback) >
++	    NFS_CONGESTION_ON_THRESH)
+ 		nfss->write_congested = 1;
+ }
+ 
+ static void nfs_folio_end_writeback(struct folio *folio)
+ {
+ 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
++	long nr_pages = folio_nr_pages(folio);
+ 
+ 	folio_end_writeback_no_dropbehind(folio);
+-	if (atomic_long_dec_return(&nfss->writeback) <
++	if (atomic_long_sub_return(nr_pages, &nfss->writeback) <
+ 	    NFS_CONGESTION_OFF_THRESH) {
+ 		nfss->write_congested = 0;
+ 		wake_up_all(&nfss->write_congestion_wait);
 
-	https://www.debian.org/ports/i386/index.en.html
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.53.0
 
-There should be nothing stopping you from running 32-bit userspace on a
-64-bit kernel, btw.
