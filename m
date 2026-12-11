@@ -1,132 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796954477;
-	b=VFTwQL1wGMqzqRo4PQ7pc/ZGFSjGxc6dVQdIWlVzwG+PuxEujWMb4OpG7+phvtuLY54O
-	 w1WvH/0LRoNcRy1AhKONEmrDio9nxncTu8Y3Wl+0vNQca562C/57W/g+/pbDHGfzJiecb
-	 kF5V8v1ho4yL14ztJQ+rtB7DFx6yv/1Mkk1rzBvtuOP/nutIwhd5DUpNg7kmCJzPE8q9Q
-	 +vFpVDOwxK9cxh09oQmGgo200y9Z3ryEvWlfI281F5KUExdIXlOdgOoltfU8Cg/xfpGZj
-	 7j359jIbjxufpwm0GDvHsD34k0vSjNLerFcAWrStQNtOf5zQ5l0Z+WIhz3Q1iOpHM/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954477;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=SjUoq8FUx8rYH2YISkH1qUsiV25CjNfWDHLvjWTpEv0=;
-	b=lVq+KRwRHVIKcQPmwHcEwpmofeuHeYEJic3EIm2yhpuJfkFL4P5XCeQUVlgX1adYYxut
-	 IR+g72veqco8Ai3pVAYtiSE68TN11PjCsrGCHK/lSYu9Oihe9aFZumnLdqyOd62/QR9zy
-	 Mk2BfEzmizuUXRFop1A8gokyjmM4wAeEwCOUFWewi6YiAO/UuqucQhHv/Kh4AcrnMMQMg
-	 Wwoow6xJ3UdbDwX6Yoj4sPHbF0T/6TFHacPpqhtTBrsiJVW8vnj70LuZUsxF2e4erkIgP
-	 sxWzK0LsC2+eQm/eHJNE9sAi17pyZKoiilQZg7IaKgunBOEaN1Tf7EjMeKjoMAXMYCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TqzC4vdy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796954706;
+	b=21hf0MTfmyS6Bhso33eV2rwK1LZZIjFYJhxJvYt1Itg2/Ofm1qiIEU5kdy1Y07NGv0+E
+	 q4+aBfayWqqp0oCNgvWtprFeDRGlHnn1X4C7vqDt8ZiRxHvgR+obfs8qsuZjbVsDaSC26
+	 +K54RhGLBp5Qc7MmfYgDg5L80lNGeQ4ydcUWsrRVzvCTxQM8CujasY1+Wt+4mijzFiM6p
+	 phQ1AuwqVwaPy4e+E1oFeaEgC+n0rI942U2TBaxsofA6bEGOwYGNybQxYPyyeQ8fAJQOY
+	 NluXa0W4X+/45HsyJwJCMklEM/KuIRmuNPU8bydljrKrVYZm91SDalp8pRI+dhTxJwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954706;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:Subject:Cc:From:To:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=AgWpUW2G8G8zSWrKauSiz4q0fsdUKUUpDTLoqL09vik=;
+	b=EHDX6vYKyAm6oDFcx7H4psRiJBS1gvs6Fz4J5WWLc91BrF+pb+cRqBUcbU4aTDYWY9wX
+	 wDjNZANih+2aUdw9CtNfVA6vEPYTHbA7Px1b6DMUB+j4WaWMQXbkRNNyd8ysTEtUZISqG
+	 5mHLaxUDhnTIl77pPhaelj5xSJtXk3GNcvJm/ZVIgBADQWestzYuOtbxuTeYLZFTywVjz
+	 VeR9Tts72+C3kxOrhKDNNWBGab/gpyOAcN89Br2x9SUvTCwHnK/vPR/tFYggp9Me+GMut
+	 jvc8QbPGWI50L5tFEK2q2gW7v2+rQCsigLGQDywMpgX9qUGEFCIl7PmFyfAR/AK59IA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UTYa4DUS;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA14606A31A;
-	Fri, 11 Dec 2026 02:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C67606A334
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 02:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25C67606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TqzC4vdy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796954477; x=1828490477;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=SjUoq8FUx8rYH2YISkH1qUsiV25CjNfWDHLvjWTpEv0=;
-  b=TqzC4vdyWDsglk0eu3qEqWlw8H5/zi1dzdy5poFofEx8jAx767/S/jIS
-   oueUefZnakqKJOmSdWldfmOEiXvfrd2NGRMdxkp+R59rxXU3T4tUYKKVd
-   RKYIaKNyFNhKHWrDvyCdoffsxINtoEaAyjLLijAaDwJc5QkMQqgHv3+mC
-   p0WHjpUdYnYCeSewxtsHjGKXwGYPDZ0gbN0H6bgcBzBLSpG8cF4brzLXR
-   dW09S/rRE5lTSqvivZVn69cxbP6JDqUSWcwEbhTifjAyrKJI19o1BG7L1
-   HkGQ1kf4tI9pgTb9YndrKBYgR9ePtnPmcbAZWfD1BwhlObOY0nQRQs7bn
-   A==;
-X-CSE-ConnectionGUID: sTWH92MnSo2SXWmCq0FSEg==
-X-CSE-MsgGUID: 9BgxdR1hRhCd2ZePTQA0aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5899387"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5899387"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:01:17 -0800
-X-CSE-ConnectionGUID: jZRbs9y9St+T8uEIf11Ytw==
-X-CSE-MsgGUID: LNYuBEyQR66Wg6k1wLLk4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15623222"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 18:01:16 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 18:01:15 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 18:01:15 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.58) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 18:01:14 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hpYEk/QWIUbMs4eXI4PfDD3IWLgIr0quyv8RXVVVeDTDv4HjMkYJnjUmnci3UA6LAdvLtfy8LQn+Fhvo+O+AkeN8DaEAh2kDtTLvxgpFk6um0z8iB0g7wfzKckp9LB5I9ppYwdWNIQ7hO4/nCG4hcbmc4WI2toy3WL6f5+KKkNI7+0qk1Sr8yjCbTQfz6/eNGiibEO/rgW6o1SFEJu7cZlZug79ddx1vNoQkYX1q7cnezWJuPQCsYaBHcOVsA1MsJYHjH4XIBEgv7DtM41xmQ53kBNJuCF5t3IH4GpSBdLMz3CQQftzWKLZDpPUWyhx3Jj8BAHGZxiVTbSHYgylLxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SjUoq8FUx8rYH2YISkH1qUsiV25CjNfWDHLvjWTpEv0=;
- b=OiQY06ck+7QBv8zpw90HBy/2OTQECQgNI1aYAS5euIJ0K6vhmqYUYAykaT26nghXes52dnDQF9DNhlXJNIHvcJ7t2Dqt3dCVk4P/cdYHMmqzJrF+sK1MGFx0ylmDlF4s/SbSIhwDwFDsGuWuz2M1fHk64nQnwU4LmKYrBEmNdS3sprEnng81UC3ZY78kJdF6iS0/Z1ZkB9CZjRxrUUg+gAB0RDM7VYb0UCqsF5ilMTwFyGqi1O4dGkdC5937rZz+i1d+UKz9J+geEBBW27FqcVx/1+jM/oDNJ1XFgE9D1wSXcVEg1udxwCI+NILebXRPub/8xw0hssgp2m/VJntweA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by DS6PR11MB934713.namprd11.prod.outlook.com (2603:10b6:8:4f7::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 02:01:07 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 02:01:07 +0000
-Date: Thu, 10 Dec 2026 18:00:58 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Ramon Nogueira <ramon@echophase.com>
-CC: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, "Jan
- Kara" <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Christian
- Brauner" <brauner@kernel.org>, Shiyang Ruan <ruansy.fnst@fujitsu.com>,
-	"Darrick J . Wong" <djwong@kernel.org>, <linux-fsdevel@vger.kernel.org>,
-	<nvdimm@lists.linux.dev>, <linux-xfs@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] fs/dax: do not replace existing shared DAX entry on read
- faults
-Message-ID: <axtZWjI-IGSLfuke@aschofie-mobl2.lan>
-References: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
-X-ClientProxiedBy: MW4PR03CA0009.namprd03.prod.outlook.com
- (2603:10b6:303:8f::14) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UTYa4DUS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796954705;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AgWpUW2G8G8zSWrKauSiz4q0fsdUKUUpDTLoqL09vik=;
+	b=UTYa4DUSD+p7wDa/ohyhpY78jlOWO4yK+CnlowWnWBWgOJQu+cNaE3SZiEB+7iewxGwbub
+	bZmd8rVCejJ14q450JpneHczJZP5WMB0r7xLyhBmHfiMGoCmPpkm+cVMmmXacdmzYcSV3s
+	GTBf4gidl/EsStnQMx9CK1MdoydPD5M=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-563-C_6o5J4bPaK0qU03NiBSbA-1; Fri,
+ 11 Dec 2026 02:05:01 +0000
+X-MC-Unique: C_6o5J4bPaK0qU03NiBSbA-1
+X-Mimecast-MFC-AGG-ID: C_6o5J4bPaK0qU03NiBSbA_1796954699
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1C9F6195608C;
+	Fri, 11 Dec 2026 02:04:59 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4BE2F195608B;
+	Fri, 11 Dec 2026 02:04:58 +0000 (UTC)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -135,90 +67,252 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|DS6PR11MB934713:EE_
-X-MS-Office365-Filtering-Correlation-Id: 73fe3b89-2a22-421d-0595-08df572a9ec7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026121527099003|261021121427099003|11063799006;
-X-Microsoft-Antispam-Message-Info: awnmQbMC9rPimc3sp9LwfKdsO0Ft8A+obVF8mGxLX79iubITmj1iQIKYnzO92k6136dFhWEZqsLmL2/ttbUlpZaNIIlizPbm3cmz9SDdKKAOuf9w/S6I1A4M6kmRmPBCFahWGsctP7q784gLKgVru+wWr03mR1+YowQ9IxS362r4YWEjeawHULn+dMXdcYKX6jOk7W8tE6WTI2f0a5mYvwFW5UEw8AQirlXIKpNr0ydZDUUB4iAWUSA17F4DK7nK6F/9UJXMrJ6Jt6G51E4I1w4885+nqFP3oNLOC4YOaH1XaUEXPQ535OKinW4dUeQZB75Mzp7QuLqU06H+ps8n99Q4E60GiwshD2TDimXJKMUKbLJ4ork8xLc6Qlmm42iq76Sh27tDTNtKTb6eG+sicwGf4vrnIzrEYdEexCCt0K/dFgHPdw7X9YSLOA8l5Kwm7deRRukxBj7zNPIFmY4XR+tB/QRKjkOlT7Dwh+h/OjpfFRbQc8IgoXk96TRHrIjgBDEC2IUBwkWruG8m1dPHQIJqCDsHuT0vdgEKWnitvpYK3DTGXdMMCFBZTaf07hJjHf4alJ2TxALiP+AT0/LqJIAZs5kv4ZhXp1g/7kY5kiHRLU4UL1BHcNYXWgsmq+xkiIbj+W4CTGwyYWXqaKxEdkSuSeAVETgYAf0S27YI80Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ynbh1yGbA4YCDLpD1NMA/SATyk9eC+cVNk6uhRxyTJV2qZz4lbAwDyTmzdZ+?=
- =?us-ascii?Q?b1aI8iIHcu94EuCs754mODEYzW+cfb6MwCBbRAGnoUoj32MzQg5UiHOI45EW?=
- =?us-ascii?Q?Tt8ARwaMZxDICI68zz1HDh8Mtq/1nbAnscepO7i+6Tj45IliMuNntBj3nHWk?=
- =?us-ascii?Q?DK7bghzCs+QogeYSnXIZNUph/RJ8LhDssZDUK1KbZkKK3Yq1YNS1qWKycOd3?=
- =?us-ascii?Q?a1LsAn72I5raQ8LqGzTthWrqMTxUpfSfaXnWqSxviXSz9fDP6rDl2XN6idoj?=
- =?us-ascii?Q?QEqxD14g7ZLgB9MJlwZ4mY7UommC6U74oOL/8BWM39XJqbA1O+Q4FdW/12BH?=
- =?us-ascii?Q?y9pFnWg2rZsBgQsruPFuRurzKXmqK0P/Did7lsuWmdUT5s6ExfdGrfk63WUp?=
- =?us-ascii?Q?k2HFKulfA8J4y8VkVIcJ02lGBcfhGF26ssbSY4Imh9lwKqriiQwS61XCsMle?=
- =?us-ascii?Q?FXCMu/ZWWcGiHKGxMoXC9+YPduac9WUIR/2krXS4cMA23H5i5Gg4AMj69wiF?=
- =?us-ascii?Q?F12IX/16W69ldedItbfO7tara7tJ9wtjDHEPKGMjv3Oe2P/FI1LLS0HemJ87?=
- =?us-ascii?Q?iyVQeqqF2iEopYZzvnBAw3pgdNNvsGtxFGWJG70PWDPiu2idTQZdEOhxyquO?=
- =?us-ascii?Q?MIvpc7tU6Bb++qmiUzcH43uZTTIGIquFmx0Ie7UYI6bVnwC2HoXyto7jPo8/?=
- =?us-ascii?Q?AZfrgjtMKH72h5jws5YSRt04/4W9xkdU4o8LrtlKmR8fJN/XFK0Hr77QvrWV?=
- =?us-ascii?Q?ptkOsNpkwlLiVW8573/B125LUMNbJDyMCohasebzXSyrzc8tEQN3VikGOwaH?=
- =?us-ascii?Q?DT9EIuvXct++WFtjCPwu/bJiAfjewyfPLzBIJ4k2qHWhJhgPR6/P2JT0B54G?=
- =?us-ascii?Q?rIPGwIl+98E/Huvqjj5Mqcwrd9IXOUr2COERjokSAkJAcNzLdFb8qb0QoQ75?=
- =?us-ascii?Q?JbOZ16Th6n9f3xsH6Oy5iDs5ZPXAuAA87TRP1J3dWaTZCt+wYvyNfAza8F+F?=
- =?us-ascii?Q?86L/XPHhcepsYk89FRnJlOtBVMb/S+FnsDR0brv89Bma+nUg8ydpOf3Kmexd?=
- =?us-ascii?Q?sH0jKbk0RCxt/DcPisJ4ujGbMuns8Khz9hf/0aDE4IMLtxHzqZ2ackA6KK3f?=
- =?us-ascii?Q?/lam7jYAJLQZRyQeGW4rxj/DrHcWY4OuDxqiPuZ/WOvm/X+2BNz91iGJiwJe?=
- =?us-ascii?Q?d0aZ58kCANEYV33ud4zMN0m0/mj0oGKDjjvpPTaP6942GyveOi/0fMhUBBOH?=
- =?us-ascii?Q?4x6+tVKRQJhtPBXWJcuYG4Q2dy+qpMqx9+dTQgeEWnmlpnuETiR64LRPQvj2?=
- =?us-ascii?Q?sgp23HXKTYzS3EnMwsAaIpmDL6UZADZXGleU6yV3f5iwW+mB9gMuyXF1sHFc?=
- =?us-ascii?Q?7LNPhEmlZQq1Trej3Kqab3s9CsR/3vRIBjobOo5lM+yr71Y+w4mDHZ0Dzk7e?=
- =?us-ascii?Q?LS8TjcXmfE9ksORHzHK0uzsfq/HnY1f1Sxm0m1tmqlxvn0/yOyqGLNdg52b+?=
- =?us-ascii?Q?HE/45VgxEJHvAo/gldEryDQcCC1NOQTqExdwI1RVwTX55AeVQ6kJlD4Qx7fq?=
- =?us-ascii?Q?H4KlGzF/OPz7PKPI0Exhkuf6cFhMTB2JlHLu/27aRUpSmCoB+tUmASrG24jk?=
- =?us-ascii?Q?1nDLU8hYY7K94UKfhD0bxWiSPrfy7jr/B5pN0p5WdSd5fnE65m8SezHQlJ9i?=
- =?us-ascii?Q?/45bK6tDHyhjk6t5vNnnbPlNTDHQuFzOPZFgd9NOveI2Jsj7bQN093W4IUFO?=
- =?us-ascii?Q?wJZD8fXMXI2lG6IHz701kO406C50HUw=3D?=
-X-Exchange-RoutingPolicyChecked: jy88KLHYEuFhJZ+Y39mdBNZbDpG1g1vgeEHHY3BroPJXKib3M5OtAKBSi062l9aB1qj4frBhDyHtcafcqP5PGDm32vzoxcJaD8QkJ6RRUC7oZU/NcsaUmCxWF5OdH8Ea+peJKhulueMNLJaPewejZVg6VbBlbZA1z2319lFGCCgFSsBDRJEDcnz3Y+Y+8uk2I0C53YWgXRHqbDFDl0fkCGrNAXQy/z//8wGsuQQU746uYiv+ze4bqj5o59wssZPuypTKLM4JpjlXb3klabwjElMoYtg1lTNcTqNEw/rZcnZwYudN2nFmKuv6iGf5o+mY7ZKqdJootq15l6NEkL/nJg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73fe3b89-2a22-421d-0595-08df572a9ec7
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 02:01:07.5705
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7WdodXv+IW5gYygnRmAfwnoE/VmVaz2fzTHUDA7A0eGMKQvNDaF5iYHCYdAk1s4fjNol8CwArxh48M+aPiJGh+9c3wYh6Wjy1hENW1rEwEY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB934713
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Thu, 10 Dec 2026 23:04:56 -0300
+Message-Id: <DNHJ9ZEFT1A4.3OT9VBO2SF8HC@redhat.com>
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Cc: <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <keyrings@vger.kernel.org>, <roberto.sassu@huawei.com>,
+ <dhowells@redhat.com>, <bauerman@linux.ibm.com>, <stable@vger.kernel.org>,
+ <linux-crypto@vger.kernel.org>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Eric Biggers" <ebiggers@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+ <20261209051004.GF2380@sol>
+In-Reply-To: <20261209051004.GF2380@sol>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Fri, Nov 27, 2026 at 08:32:51AM -0800, Ramon Nogueira wrote:
-> Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
-> shared") replaced the write-only cow check in dax_insert_entry() with
-> shared = iter->iomap.flags & IOMAP_F_SHARED so that
-> dax_associate_entry() receives shared=true on read faults of shared
-> extents as well as CoW write faults.
-> 
-> However, unmap_mapping_pages() and XArray entry replacement were also
-> switched from cow to shared. As a result, whenever a filesystem sets
-> IOMAP_F_SHARED on DAX read faults (such as XFS on reflinked extents via
-> xfs_read_iomap_begin()), every read fault on an already-populated entry
-> zaps all mappings of this file for that range and replaces the XArray
-> entry with an identical one.
-> 
-> Two processes (or distinct VMAs) reading the same page of a reflinked
-> DAX file then ping-pong: each read fault unmaps the other VMA's PTE,
-> causing repeated page faults, XArray entry lock contention, and TLB
-> shootdowns. Furthermore, a PTE read fault hitting an existing shared PMD
-> entry unmaps and overwrites the PMD entry with a PTE-flagged entry.
-> 
-> Keep shared for dax_associate_entry(), and restore cow = write && shared
-> to gate unmap_mapping_pages(), entry replacement of existing real
-> entries, and PAGECACHE_TAG_TOWRITE. First read faults on empty or zero
-> entries still enter the insertion branch and pass shared=true to
-> dax_associate_entry(), while subsequent read faults leave the existing
-> PTE or PMD entry and other mappings intact.
-> 
-> Fixes: c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent
-> is shared")
-> Cc: stable@vger.kernel.org # v6.2+
-> Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+--8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
 
-Patch is corrupt. Please fix in v2.
+On Wed Dec 9, 2026 at 2:10 AM -03, Eric Biggers wrote:
+> On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
+>> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+>>
+>> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+>> > When generating an appended module signature with authenticated attrib=
+utes,
+>> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the f=
+ile
+>> > content digest in sig->m and then check it against the messageDigest
+>> > attribute, later on it overwrites sig->m with a copy of the whole
+>> > attributes set, setting sig->m_size to its length and returning it to =
+the
+>> > caller.
+>> >
+>> > As consequence, a caller like IMA always fails on its binary blacklist
+>> > check because it's, possibly, comparing a file digest (blacklisted dig=
+est)
+>> > against the authenticated attributes data (computed and stored at sig-=
+>m).
+>> > On such case, return the messageDigest attribute instead.
+>> >
+>> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever dig=
+estion it wants itself")
+>> > Cc: stable@vger.kernel.org
+>> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>>
+>> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where th=
+e
+>> signature covers a structure containing the hash algorithm and the file =
+data
+>> hash, and IMA includes that hash in the measurement list.  Here the sign=
+ature
+>> covers the authenticated attributes, and messageDigest, with sig->hash_a=
+lgo, is
+>> the file data hash.  It belongs in the d-modsig template field, not only=
+ in the
+>> blacklist check.  More on that in 5/8.
+>>
+>> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also=
+, sign-
+>> file only generates authenticated attributes for ML-DSA with OpenSSL < 4=
+, but
+>> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short word=
+ing
+>> change would avoid confusion.
+>>
+>> This leaves pure ML-DSA, without authenticated attributes.  The signatur=
+e is
+>> over the file data itself, so the PKCS#7 message contains no file data h=
+ash, and
+>> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has=
+ no
+>> digest to return, which IMA needs for both the blacklist check and the d=
+-modsig
+>> template field.
+>>
+>> > ---
+>> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+>> >  1 file changed, 11 insertions(+), 4 deletions(-)
+>> >
+>> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric=
+_keys/pkcs7_verify.c
+>> > index 356570b6d6aa..db3f6d080ccf 100644
+>> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
+>> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+>> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7=
+, const u8 **buf, u32 *len,
+>> >  	ret =3D pkcs7_digest(pkcs7, sinfo);
+>> >  	if (ret)
+>> >  		return ret;
+>> > -	if (!sinfo->sig->m_free) {
+>> > +
+>> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm sign=
+s
+>> > +	 * the data directly.
+>> > +	 */
+>>
+>> This comment is confusing.  When there are authenticated attributes, sig=
+->m no
+>> longer holds the file data hash, but the signed attributes. The file dat=
+a hash
+>> is the messageDigest attribute, which is why it's returned directly.
+>>
+>> Please update the comment.
+>>
+>> > +	if (sinfo->authattrs) {
+>> > +		*buf =3D sinfo->msgdigest;
+>> > +		*len =3D sinfo->msgdigest_len;
+>> > +	} else if (sinfo->sig->m_free) {
+>> > +		*buf =3D sinfo->sig->m;
+>> > +		*len =3D sinfo->sig->m_size;
+>> > +	} else {
+>> >  		pr_notice_once("%s: No digest available\n", __func__);
+>> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+>> >  				 * intermediate digest. */
+>>
+>> Eric, David: could you explain what this TODO is intended to address?
+>>
+>> >  	}
+>> >
+>> > -	*buf =3D sinfo->sig->m;
+>> > -	*len =3D sinfo->sig->m_size;
+>> > -
+>> >  	i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+>> >  			 sinfo->sig->hash_algo);
+>> >  	if (i >=3D 0)
+>>
+>
+> I've been telling people not to implement or use PKCS#7, which is an
+> unnecessary layer of complexity on top of the actual signature
+> verification.  Then it gets done anyway, it causes problems, and the
+> questions/issues go to me.  So it's a little frustrating.  Most of the
+> problems this patchset is fighting are self-inflicted by PKCS#7.
+>
+> Anyway, it looks like the (previously undocumented) function
+> pkcs7_get_digest() is intended to return a digest of the signed content
+> using the digest algorithm the signer used.  Only IMA uses it.
+>
+> But that concept is ill-formed for modern algorithms like pure ML-DSA
+> whose interface simply takes an arbitrary-length message directly.
+>
+> So, that is presumably what that TODO was trying to say and what the
+> -EINVAL was for.  I don't know why it was phrased as a TODO.
+>
+> Can we take a step back and consider why IMA even wants to get these
+> digests in the first place?
+>
+> The first use case seems to be the blacklist check.  That's broken: the
+> algorithm used needs to match the one that the blacklist uses (e.g.
+> SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
+>
+> So for the blacklist, IMA should just hash the stripped data itself
+> using the algorithm the blacklist uses, rather than relying on whatever
+> algorithm the signer chose (or none at all for pure ML-DSA).
+>
+
+You're right, it's indeed broken for the example you gave.  However, checki=
+ng
+only SHA-256 would stop matching other 'bin:' entries: the blacklist keyrin=
+g
+doesn't record which algorithm an entry uses, and users can still use other
+algorithms through CONFIG_SYSTEM_BLACKLIST_HASH_LIST at build time, or thro=
+ugh
+keyctl with CONFIG_SYSTEM_BLACKLIST_AUTH_UPDATE.
+
+What about having IMA hash the stripped data itself and check:
+
+1. SHA-256, always, matching dbx/MokListXRT. This also covers pure
+   ML-DSA signers, which have no content digest.
+2. The digest with each signer's hash algorithm, to keep existing
+   non-SHA-256 entries working.
+
+> The only other use case seems to be putting a d-modsig entry in the
+> measurement list so a remote verifier can validate modsig without having
+> the file.
+>
+> With pure ML-DSA (without authattrs), that fundamentally isn't possible
+> from a content hash, since ML-DSA signs the raw message directly via mu
+> =3D SHAKE256(tr || M'), where tr depends on the signer's public key (whic=
+h
+> the kernel might not have at measurement time).
+>
+> If remote verification of ML-DSA appended signatures from the
+> measurement list is needed, the signature has to cover a small structure
+> containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
+>
+> Otherwise, you should just decide which hash algorithm you want in the
+> measurement list and compute it directly in IMA (or leave the d-modsig
+> entry empty for pure ML-DSA rather than inventing "mldsa65:").
+>
+
+I considered leaving it empty too, but I opted to make it more explicit.  S=
+ince the
+algorithm can already be taken from 'modsig' I would be fine removing it in=
+ v2,
+while leaving the calculated value with signer's digestAlgorithm for ML-DSA=
+ w/
+authAttrs.
+
+I think that changing what signature covers demands a broader discussion, l=
+ike
+dropping PKCS#7 would.  The most direct option would be to relax the curren=
+t
+authAttrs rejection for module signatures and use it as the signature conte=
+nt
+structure, as the ML-DSA waiver already does today.  It would also apply to
+classical algs.
+
+> Also, even for legacy hash-based signers where d-modsig needs to match
+> the signer's hash algorithm, IMA should just retrieve the hash algorithm
+> (if any) from PKCS#7 and compute the hash itself, instead of assuming a
+> hash can be extracted as a side effect of signature verification.
+>
+> Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
+>
+
+Decoupling signers data from IMA would indeed simplify and avoid these shar=
+ed
+state bugs I'm fixing in both patches 1/8 and 2/8.
+
+
+--
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
+
+
+--8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsbWkgSHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJD1fwIAODPkV172LElHH9EuxAWVqm+oISJ9N/b
+Pz8aR2Ce0Qy3LbvcLAAj3lgqX7ScYtO7PaAnDJ1zj3oiV3ZOq8nG+L4qX/iLd0Ff
+O333ZuU0v0SavOHOuqylLgV1fEDFBMpT7oiouRDg7o/7ZoqZeJ5RkNuizY+DnXhD
+97VvKTJMI61n3Ab6CJMMkpwCVRXi+Tg3t/0KT+3UGN4L2IHWTU8yVDMZcA/JnCsL
+rA6Guwx/7Wdsh7JzDdreBp+KPBZ5fJk+tEJ8130DnjkpWEBdbYLQh9X/y78i5u2T
+ZrS+92V89n8Flw2MBkBdXirmSCEr87ihhzrO6g8DIt2fZYhyrOWBMbM=
+=MjPN
+-----END PGP SIGNATURE-----
+
+--8a133ddc45c1df5b7ee6a032907e3c8b8cc2e81a52cd23aa747146569625--
 
