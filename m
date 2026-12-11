@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796960844;
-	b=e5572XZesuX+ldVqAFb2AFU2rH/cAXEOu/QYoGndmxeZtB5U72PA/8/phqdEZU3iy/TB
-	 JIL62tDNYuGXiF7HFzmApMzX62aSeKe1yCo8ZdgVxsi39askW1bys6rtp0XLgcPZa+Y9A
-	 MeB5mXK/bkr2AHVEAghiuoRrCwF4d3Sz0TDabgm17rUkIWvxUXHfKmKnWFs9WRhPevfL0
-	 VPmra6i+ohFJs7pqPMU7Haf0WrNi/XAnHehi3g5vdsINC7pibjWom36BX/K46vrx9otKC
-	 WOBPCVvJmPw7gM2si4Wrx93eMDaIWW5zQgr7jsmwrfrAMM++hBTwIsdxuPbvQEiMMlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960844;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796961417;
+	b=tDtlumBjEVbnVDS805Kb2aFQoPNSi3q5VFNpvhQ9/25EUXj6KJPaRG7GLLMBg6Tcss1Y
+	 Tk5D5dMUg7+eFrkCoP/DN2GxDFluoi/9Y/i5I48Io8VXn9LJ8Ne6CkAK/y3BQmZfdIrfO
+	 pdw+BXIRTR1Fs31TNkiFWHwk/Hda+iFI66Sg7pBpgwvw8pSwLpuypm0rl5hMSwO1Yq7yt
+	 +vXH+M+McufdS4R20D8S3dZm0XBSALnjoiI+PmDB/WhHrTzR6mI+ThxZUvJOq8FZRrOFT
+	 XByLtKJN2j11yynuaPyB159iUMsbl8O3T5ddpACA/u1WhWiZRB0ElrUgWhQxIB6phLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BdQr5CL+TwmTFEBtNx5egidfFzoOA0HEfgoqSLuwtSk=;
-	b=INJYjcskpTjcZ18qrZdhNrDprb6zBo/RjCD72Z89tm4FaMU2NCO88ft3TlWaDaw9fgWh
-	 tNUkqdW56JWRtF6eqZ73NVYY3YLWnRaablGgyiPfQYJxFCCX9ttZ8V7m/9Wtbg8zI8xbd
-	 YTnsgrLSSIWBFHqakH70X2vL4kbdOI989dq68tmCe7Ys2TVHvUXGy3SCKHm6fs5Lja0/D
-	 DyGgeAZsbb9k/vr6MG9c5jo89h1Lt8WIXWY+2f50HILPI1YxsbXabW8nfF7SXZrSIrmWD
-	 wPkybibPZWhuAQ2csdvC7/chIqYC/JUeD7IfDp2JVgZenzUbGW0njdGdu4a19QI2kYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dwyJJUhM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=wpXfuzno+b0m9WW7VXMH5dPA3HwOH3p4pIxEr0lB5xA=;
+	b=QLHMSqIjKS+UuAx4VLanQpxYOtUn0eLB/G6zTuslMfF4+pkQji+t+KenTl784Ad8UAoo
+	 4Lm+4MxHmZZu2UyohRDu0pI11+3CiSiRNqDDg3wjJSXJALEb6eyo1WUM1JE0E+pU0WVKW
+	 dRcvfhSe68D4PpWoV7i2CEomHw7qrDPbk7TAQjFm5WzhVjI4RSOdDW9axgBsTx4gOI86x
+	 ja1gslOM1zNVpyZ8rMrLz7iPVWqq49mweuo3bJlbGsNSGJvDcXfvkiCH9hcPKYwirVg7r
+	 BvMnN4YbPyeNh8y4iasUAopSS41WjqfMjifHQq0bMkU0MaJ+CjSKl51i8jD7WirpuTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D3SYNosm;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1EC606A31A
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F1EC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6F7606A327
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 03:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6F7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dwyJJUhM
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8479f46ecd8so293691a34.0
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:47:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796960842; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Iv4NPrqmOJHtDa4r3ulBoiUphE0E2pehvPfhaML4/rQqS/X62qlGbQ0VBOG/ynjCNr
-         awA1t2ZRXffUHCencrA2fUHDd3mgHsjpHc2C0X7/iQtN8HZ1XCL2TWqbrgfi3v6BVu7e
-         n4hZegeP77ZA6SsthnYe3yVltkMQEftvUN6UvLy7KcUXH0a5tkfB+iC9b/PLqO0fvcvq
-         AXX7S3SkOPQ5HBwPN7i41Wc+uwNXwYC6op+Ka80vsDiZWJ4/4nzRtA07vbNfrEBlVPFW
-         QoRg9N6srHpjO2cOQ8GSkguydFAnNowW5prvA5KzDibds1JHFXkAmzccYFY5rwrK5shS
-         eETw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BdQr5CL+TwmTFEBtNx5egidfFzoOA0HEfgoqSLuwtSk=;
-        fh=T6z8JXYaymDn5WkGBJZ2rud+gmnbWCL3SyQA3U8Skdw=;
-        b=Gte1Ur2Ap3CRHp3gaD+YSvoSaMFBnYJc3c1OmNpUT2bJdV4p+b+t4HC9zvSd8Yg2Ry
-         uYsuc9a9RqV5nIMYCPhZGw7t3WR+M5p9f8oHC9C4HQoIOgC25b91NS3x73mYfChlfMa9
-         qOZ/1xP21nUTtX+BMgu37MHpS19syQd3Opw2FpZrx42uwIndjepK6sYA04hPaqwzJFO+
-         nWfTRtY0ANHa6WrwsS9fMAWtU7ksojDes+Ve4Y33dwBoO31nH4ZpGf9VvbJ02rHJF3PP
-         pgCeo1zQw7IWbEDGQ0a2adTxkPbIZdyXaH8XhtRzDbJAdj7NcqhmG+Narc720vV4HsJb
-         aUNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D3SYNosm
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd60e4e8bc3so390338a12.1
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 19:56:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796960842; x=1797565642; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BdQr5CL+TwmTFEBtNx5egidfFzoOA0HEfgoqSLuwtSk=;
-        b=dwyJJUhM7JDrQ49EJ1z1tYlni+xAQEX9B0Zq0U8SmRqj10ZC+efHoMfVX+LvooT2Jo
-         /YQZCXz0U+KvKnf/C3fv5hccXZmdvMoJqTgkEUPTNlkNm9KGKTPGFYxGeLg6+g4GlsFb
-         eD2mwCkdFKDgLSaAmKrpgBRvJwSFR35SQXlFp1nm3Tj945APbOYUOYrhWYxavH0Ho1BD
-         xFXd5plXac3+fR74GaHIg3MQYhTRM4evnG3cdxbsypcXc/9c+SnIXvWys12gBUHGQtPw
-         2BUEv0YWkZLr5iskbnVjjesM8HgkzfhHJMIcX6ZMEKaCqxgcEfva2I1t47dBqdaLHx9X
-         XutA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960842; x=1797565642;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796961416; x=1797566216; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BdQr5CL+TwmTFEBtNx5egidfFzoOA0HEfgoqSLuwtSk=;
-        b=pHzPQT6mB30up2P4jpExNRRZMl5kaEu8H1av/Zbf0csA/npPAPJMnDYVQFvQvs9XX0
-         tEd4JKUkiTQ12Vdzayi7AGpJ7duX1qB0lbNPTQrrUwErYWDRuUAcV73aQo9kAf70GFoG
-         B96vSOqvvOfu4qIHVZtTGA5T+6PsKvJ1zjysG1iiRqd6GCiUYbjdNWBY5dqoCc5DsYp9
-         caaJCmqK7w+Hvss+YyKmUuixub9HtfTernNylJzN4aZI2xz4Bif3MdvRBWN+cf1m8Jet
-         F8BSH3qvBHcqCijsZaMo23zEz4uiPtCE6lPp+u2fCSCizcQuBJ8VR0KlO0X3QugTgJig
-         6KMw==
-X-Forwarded-Encrypted: i=1; AL+hErErEK76a+WfljcGao/00UiIYXVAnpoAl5tWEE0zRuYzEDymy5ztUzYNC24Y80VLyKjVAgozPAM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vfeKkNM/rW28ptB6Vg8Fn2cNtzcfRTDXJRmq4/UpRAvTfy2Jt
-	yKwm8X8yYOmblCcHfB1f8+xh/OXDA/Pp6JW3etNWFHgiXuGrvXXt1Xngzlccs6y/csBTvYHZedl
-	B++lEzzUW5TlHzOaxfvOdA87xx3mnvC5RzJzkXXst7w==
-X-Gm-Gg: AZFdTZewChE3IRkFmr7wJZgHSi4t6BGCS6nogSIth9KtM4J1rUmgrdX+RmzujkXIHI3
-	nBHv8yajVqurfOR13/vxrLkqoRo7Ea9GwaLBiCFnzT2zgvSXDUCtBjlDwrIv2iZ0x8Ork9cWvTL
-	OYfgZ0cBn8YPZV8L+NnYaGAs8D/DC2jeKhQGvG5SHtqCM1zLqAE1OczR8t1/oWCdE9nzMYCBCs5
-	nA4xMxC14knTcuy+cdFaRtxfN0kiTOujNMvYZerpnu0nAb7wrRF0BmJ60Le0BuEtW4fuJ6GVkbz
-	Z8+qTTJpneHVPGrTmDMP0+ucqF8bNG9oKWPFj+fqP6k78OmqgR/rrFdYSkI/DSz1jYnQ+ZjIVZc
-	OZp5Owp8wH5TQRaewRgRQPRvHKT0SMSltATsNg+h/
-X-Received: by 2002:a05:6830:4494:b0:862:b109:249d with SMTP id
- 46e09a7af769-8645bfb6bd7mr1840939a34.31.1796960842500; Thu, 10 Dec 2026
- 19:47:22 -0800 (PST)
+        bh=wpXfuzno+b0m9WW7VXMH5dPA3HwOH3p4pIxEr0lB5xA=;
+        b=D3SYNosmg6VitrNPnkCce8ruJe080RaecuYihNEMOJSlVPWmUrS4jCdtsSKOWAvU9j
+         wjjjT4hv1Odx8NpVBIqvuuqPwS9lnzuu3iceKxX92NhKhJuj+h6XXWZGKjxY9NBnw36Z
+         zttrZu98elO96iORO8xJfnixq3arq4ot/wp5CbXy1Gyi8EMeS7Shjb32CnygqQgbyYq0
+         bgpBh6YoXMT/8TmtXV3Jfo3j3nv3Tx83d0dkod4dR+sxk2SSAA4Ul60Ko4w5MkVnsBiZ
+         kwzaRt2R3L8qv6lEqX+a2g3B1VxtRlTTvCtUJVzDf0L2pSgWRoZPL+BSlqS9/C6uYmCe
+         NeLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961416; x=1797566216;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wpXfuzno+b0m9WW7VXMH5dPA3HwOH3p4pIxEr0lB5xA=;
+        b=vsrSZ++qVX9IE8PurhlR+Lx/2vZa4kt4Bv2EVAj6ifJa/8fqR6LgnF4KtscsBU9J/G
+         x9TMo0ez8F6xrQVXzW9ati8FmhNGCZhsexs/rd1qgmeTgUnoH8VepUObhtJ5wAZ+gmUv
+         qKyNBKztuBpifSmL3SQESg1uOkteCxYGmFO1GSLRYQRygtuhC4oMuf+65lH9jG/uN30s
+         V/zu3NdCsvCkfArWOngJq0e7sxC0IdDyy4CkbHiHdTz/VQB0vfv9EdHv3vwuxOkEntWu
+         cEG9DwHRUR9bxX/OH/XkdfLTea3ibdNhPBUzOCobzy0JUvIBUgRZH+qqtKCREosZMP7p
+         aHQg==
+X-Forwarded-Encrypted: i=1; AL+hErH7NT4SssOuEyL6QuLCwgEsAsnDc3bdsQEFQ6jc8Y+5Q+s/zDo5rY7O28/h9wIjFvMwei9dHic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oJaPodeBdOdODumiMUf/PpD5sbZCvM1KT9Yi/W+v+cVCe7RPY
+	LcxA0uC8/zVjwFOgBBKq859ohGj2mueWeOQuj+ITvzr+0A5EFYbDPI6oSUcPCBUJwzG/AVtbmg+
+	XH877bMNuRYOa2bDTtg==
+X-Received: from pgbeu26.prod.google.com ([2002:a05:6a02:479a:b0:ce1:6357:b0fc])
+ (user=tsehanlin job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:ed12:b0:41b:352d:8496 with SMTP id adf61e73a8af0-41f31e8acabmr1555417637.45.1796961416002;
+ Thu, 10 Dec 2026 19:56:56 -0800 (PST)
+Date: Fri, 11 Dec 2026 03:56:30 +0000
+In-Reply-To: <20261211035632.2181390-1-tsehanlin@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,68 +78,101 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261210055041.60488-1-cuiyunhui@bytedance.com> <abd14d56-0293-430e-8492-cc45e4adbdd5@picoheart.com>
-In-Reply-To: <abd14d56-0293-430e-8492-cc45e4adbdd5@picoheart.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Fri, 11 Dec 2026 11:46:54 +0800
-X-Gm-Features: Aa3M54oShJK7GkFt3390MS2Er52VUkgPdCWp7mZ9vUMyTiS-asgC-JEMC959QNg
-Message-ID: <CAEEQ3w=HcSCqMh478WXYYc5YmmLPkx1QY-DJiYgi_4=1Sr8Avw@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH] drivers/perf: riscv: Fix crash after PMU
- driver unbind/rebind
-To: Yicong Yang <yang.yicong@picoheart.com>
-Cc: atish.patra@linux.dev, anup@brainfault.org, will@kernel.org, 
-	mark.rutland@arm.com, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, thecharlesjenkins@gmail.com, 
-	linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
+Mime-Version: 1.0
+References: <20261211035632.2181390-1-tsehanlin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211035632.2181390-2-tsehanlin@google.com>
+Subject: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
+From: Hans Lin <tsehanlin@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Hans Lin <tsehanlin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Yicong,
+In perf_mmap_rb(), event->attr.wakeup_watermark (__u32) is passed
+unvalidated to rb_alloc(), which currently accepts a signed long
+watermark and forwards it to ring_buffer_init().
 
-On Thu, Dec 10, 2026 at 4:44=E2=80=AFPM Yicong Yang <yang.yicong@picoheart.=
-com> wrote:
->
-> On 2026/12/10 13:50, Yunhui Cui wrote:
-> > After unbinding the riscv-pmu-sbi driver and attempting to bind it agai=
-n
-> > through sysfs, a subsequent perf_event_open() dereferences NULL in
-> > pmu_sbi_ctr_get_width().
-> >
-> > The built-in driver initializes a single PMU at boot and has no remove
-> > callback. Unbinding therefore leaves the original PMU registered.
-> > Rebinding fails with -EEXIST, and the probe failure path frees and clea=
-rs
-> > the global pmu_ctr_list still used by the original PMU.
-> >
-> > CPU PMU drivers generally do not need manual binding or unbinding. Set
-> > suppress_bind_attrs to disable these sysfs interfaces.
-> >
-> > Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU=
- extension")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
-> > ---
-> >  drivers/perf/riscv_pmu_sbi.c | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > --- a/drivers/perf/riscv_pmu_sbi.c
-> > +++ b/drivers/perf/riscv_pmu_sbi.c
-> > @@ -1587,6 +1587,7 @@
-> >       .probe          =3D pmu_sbi_device_probe,
-> >       .driver         =3D {
-> >               .name   =3D RISCV_PMU_SBI_PDEV_NAME,
-> > +             .suppress_bind_attrs =3D true,
->
-> reason for not fixing the legacy driver as well? the
-> issue also exists there.
+On 32-bit kernels, any wakeup_watermark >= 0x80000000 converts to a
+negative long. ring_buffer_init() then computes min(max_size, watermark)
+as a signed comparison, storing a negative value in rb->watermark
+instead of clamping it to max_size.
 
-In my opinion, the legacy driver may be cleaned up separately later.
+Change the watermark parameter of rb_alloc() and ring_buffer_init() (and
+max_size in ring_buffer_init()) to unsigned long, and clamp rb->watermark
+to LONG_MAX as well. This keeps the clamping unsigned and ensures
+rb->watermark is always non-negative (<= min(max_size, LONG_MAX)) on
+both 32-bit and 64-bit kernels.
 
-Thanks,
-Yunhui
+Analysis and this changelog were prepared with assistance from an AI
+coding assistant (Google Gemini).
 
->
-> thanks.
+Fixes: d57e34fdd60b ("perf: Simplify the ring-buffer logic: make perf_buffer_alloc() do everything needed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hans Lin <tsehanlin@google.com>
+---
+ kernel/events/internal.h    |  2 +-
+ kernel/events/ring_buffer.c | 13 ++++++++-----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/kernel/events/internal.h b/kernel/events/internal.h
+index c03c4f2eea57..e9bddd0fea11 100644
+--- a/kernel/events/internal.h
++++ b/kernel/events/internal.h
+@@ -80,7 +80,7 @@ static inline void rb_toggle_paused(struct perf_buffer *rb, bool pause)
+ }
+ 
+ extern struct perf_buffer *
+-rb_alloc(int nr_pages, long watermark, int cpu, int flags);
++rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
+ extern void perf_event_wakeup(struct perf_event *event);
+ extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
+ 			pgoff_t pgoff, int nr_pages, long watermark, int flags);
+diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
+index 95f4fbdfd276..39448cdf758c 100644
+--- a/kernel/events/ring_buffer.c
++++ b/kernel/events/ring_buffer.c
+@@ -311,12 +311,13 @@ void perf_output_end(struct perf_output_handle *handle)
+ }
+ 
+ static void
+-ring_buffer_init(struct perf_buffer *rb, long watermark, int flags)
++ring_buffer_init(struct perf_buffer *rb, unsigned long watermark, int flags)
+ {
+-	long max_size = perf_data_size(rb);
++	unsigned long max_size = perf_data_size(rb);
+ 
+ 	if (watermark)
+-		rb->watermark = min(max_size, watermark);
++		rb->watermark = min3(max_size, watermark,
++				     (unsigned long)LONG_MAX);
+ 
+ 	if (!rb->watermark)
+ 		rb->watermark = max_size / 2;
+@@ -827,7 +828,8 @@ static void perf_mmap_free_page(void *addr)
+ 	__free_page(page);
+ }
+ 
+-struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
++struct perf_buffer *
++rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
+ {
+ 	struct perf_buffer *rb;
+ 	unsigned long size;
+@@ -909,7 +911,8 @@ void rb_free(struct perf_buffer *rb)
+ 	schedule_work(&rb->work);
+ }
+ 
+-struct perf_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
++struct perf_buffer *
++rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags)
+ {
+ 	struct perf_buffer *rb;
+ 	unsigned long size;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
