@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988151;
-	b=bWMjMO29eHO/gy+Z/EbsfIQ0f8X2TVhkfNNNuZopKi20tXdX8Lnd9wBMK1TU1mUwwjWc
-	 A6BnRzynUe87mZxZhbRvO5suS+08D3mGT/jU9uegVE4LMvYnY/u8B4fH/y3rYJ6j81wFh
-	 za/eGM5ZSWfGOycYHbMRG+xWYvBcY50sbJ1WTs3t1IBO5WZoI/fCWW7e8Mvg1FLt8IrNN
-	 ZHy/2pUr3D1sH6VlLCIlYbhuX/2qgo0CMOz/rJjrukflHhECk/yuN25nk/mMbXXgIUhIi
-	 vLWTHsSKO5hpwiHuV+Yk9liDF56xDDuNyoWQD+RgkaqiUh20XiWdZa2QNtC1J09AriA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988151;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=jdmTDFIRIjfkWv02Yccvd+HbHAajsaOt0kQJSwOtlHc=;
-	b=W01dS5xfKQn3FIzvRn3vdBhpJu6OzC1f7Z4xgJ/be3UhU8lXb3J7u2Ek174gxenQw6ve
-	 a3ur5sbzVpYD+EiW2cMuvGiBtlmOhzCbq0N+ZPFkkX0TNKDhjqxoc4wImp95y5SFBA/at
-	 y/OgZV+Ah1L1W0aLA0ICyXWTK0Y0HL58esGqJxz+WjDH9yH9tXMg7woHybeUDpeBXj8Mm
-	 5k2qOzAWTz/y8ahg28193EpQl2y4JgpGrHFtOiVdOgJqpBpDrI4Y6qUsdRYubYlTDCFG8
-	 BNKNcvtBOfrqyTlrLo/8Ox6jlv0uC+mCKdk8Q/fk5B7+sS9YVg6Cdqtj+xVy4FtUCcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="Va/Xcjcr";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.123
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796988160;
+	b=c6Mn9Hs25/iNVXLoX3P+aF47805biWUCv0bDbbuw14iizbkpjM4iyEEYz57KZVaEuqk6
+	 mpwbZxya6aVzn+33EkG/Wcd29YfAGsSibcwNljcKqpJur5bzDo8RLfe270ZCARk0esgap
+	 fiEd8WKf0nsSkgopMxLAUQx4uYXh09R5GGRJ7viIwZmOZSUj7gO2ibNYhA1m0sYW6JCH0
+	 rQrEf0ZjiNouAcrv47GttrRSH6glgk1iB6ESjGaCHr/upZjY1ZW26U5OyGVmHJcGXOURI
+	 CmZ0fK3HITEwDyL0VYG6XEcqqJe47Oyh9UDbLqI/jxTpu1z0ZDLXfE7pMpnF6UsVogw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988160;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=4NJt808ALS2C36zMX6KiVq2E/MPXy/ji2zScjRXCxYk=;
+	b=NcCc8pGgLk34Yd8yZos5B/2pqz8EtOKAQcKO/nQiSQGLJVHWf/w2v0VTHGFZAdjpGdx9
+	 5xcv+Y4Zy4C9W4SAnQ8RDbiSpk8q3nUNVnM+Y6C+4Fe+zqX8C5skOVAV3itGq+QM3pXDd
+	 JrxosuUHx/uYSZnDRgffBGLcm4CNAynyMfMiqONAdvt4VVneotMxv41yIQ9c3nwoAZM0u
+	 YWBVNfQxYMs1QY2N1kx4eSHucHuAbSPMOb2eWn7JE3k6ZpNL83OifORmYppEHjpN5JGF/
+	 pCzYDrfJ4i8iyF+7CZfzAIlsPjSzYYnaWpqcQamRPujc9VTBSGQlxXVlIuxmO2tvQ5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=h2b2Brr2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.123
+Received: from sender6-pp-g123.zoho.com (sender6-pp-g123.zoho.com [165.173.180.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC16606A31A;
-	Fri, 11 Dec 2026 11:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC16606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D85B606A31A
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D85B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Va/Xcjcr
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709a5e91a;
-	Fri, 11 Dec 2026 19:22:24 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: "Derek J . Clark" <derekjohn.clark@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2] HID: lenovo: create tpkbd sysfs files after driver data is set
-Date: Fri, 11 Dec 2026 19:22:20 +0800
-Message-ID: <20261211112222.956254-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-263073@kernel.org>
-References: <sashiko-outbox-263073@kernel.org>
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=h2b2Brr2
+ARC-Seal: i=1; a=rsa-sha256; t=1796988122; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=eFeMIDgCk5Dx+QjTdJzEyFy3TcEIYx49b2notpx1fEMdP3caoJf6oHq5MmXkRs58vaSMLwIEyIgMZ/jWunetStZ5PTB6n2nzuqpzaFthKTbSF6te+fDFqYzF9Jp2ciWMUVJa/qEY1iw02lY7J7eqmBCxTYS1f1geM3e8tMQwM0o=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796988122; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4NJt808ALS2C36zMX6KiVq2E/MPXy/ji2zScjRXCxYk=; 
+	b=n/PYs5Yz1h0t6yoYAuuJ/lQ9eBEp/wUgs054CYsaIoEdTmVfEbTArd51gejvvP4cIeGr/3E/Gp5V2k2j8zX48V20J61Bh+RK3GfRv79DKusVFpzva1dFUoPUKmffet5Tf1bBMiW7DpB8oGD5mV36vOoa/FcX5CMlkO5zs5Se2Hs=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=h2b2Brr2WLfr4zAkzu1d9iPvAyeqrtqLDPC4H9UDwInzjXwDlh6omFXz78WJYsDJr2qnRfHgtQrEvm7St+88TBX7nKYdmluXFKFyRubGX5uSY4gO2vL7H4Tsuwjpcuyv8CV1QfDmOVU+BVIlmdM922Bcqm7lX4iLDwG918TX9xwIdE74kEiXOiIK6owND1Qd+cB4khGIxpNoQBfsC9VLNygnHvxFcygfFjxKjeknwmC+o1KkenJGSn6eVED629dcKVJLLpqssRTdXedomiPK7fZH0fO0NKbTUj9g7d4QceRmYD8h/NlZztrjynnLpsypuP5+RhpDU7/QFyfRlB58aA==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=4NJt808ALS2C36zMX6KiVq2E/MPXy/ji2zScjRXCxYk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796988119805669.5449921322261;
+	Fri, 11 Dec 2026 03:21:59 -0800 (PST)
+Message-ID: <7f60677a680b6189e2256253feb0db5b6b904b28.camel@icenowy.me>
+Subject: Re: [PATCH] drm/etnaviv: set the 32-bit coherent DMA mask later
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Jared Kangas <jkangas@redhat.com>, Lucas Stach <l.stach@pengutronix.de>,
+  Russell King <linux+etnaviv@armlinux.org.uk>, Christian Gmeiner
+ <christian.gmeiner@gmail.com>, David Airlie	 <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Michael Walle	 <michael@walle.cc>
+Cc: etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Date: Fri, 11 Dec 2026 19:21:52 +0800
+In-Reply-To: <20261210-upstream-etnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com>
+References: 
+	<20261210-upstream-etnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,97 +72,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa264d7093803a1kunma8ad35a3d847c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhgYVk8dGE8dT0pKSUxJTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=Va/XcjcrPZAdrUBBRNg0SKlppwt7X5oe+xvff4eQCaKrxeW1twPLS/QqmnWQur6ouw6ifNxU0M9HJ4NJxR0FQTaKkbVAniQFy+6FueHEpSAjU/lafPnx4UarlWY/nFuUqp4X+SApeeeBRd/+WvJrdK9CWMcwb3VOU2e75KtlGYM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=jdmTDFIRIjfkWv02Yccvd+HbHAajsaOt0kQJSwOtlHc=;
-	h=date:mime-version:subject:message-id:from;
+X-ZohoMailClient: External
 
-lenovo_probe_tpkbd() creates the six tpkbd sysfs attributes before
-allocating the driver data and calling hid_set_drvdata(). The attribute
-callbacks use hid_get_drvdata(), which returns NULL in that window, and
-dereference it. Create the sysfs group after the driver data is
-installed, matching what lenovo_probe_cptkbd() already does.
+=E5=9C=A8 2026-12-10=E5=9B=9B=E7=9A=84 13:58 -0800=EF=BC=8CJared Kangas=E5=
+=86=99=E9=81=93=EF=BC=9A
+> From: Icenowy Zheng <uwu@icenowy.me>
+>=20
+> The etnaviv driver wants to use 40-bit DMA mask and 32-bit coherent
+> allocation mask, to be able to access memory up to 40-bit, but still
+> limit page tables to lower 32-bit.
+>=20
+> However, the call to of_dma_configure() next to setting the masks ruined
+> everything -- of_dma_configure will use the coherent allocation mask to
+> clip the DMA accessibility mask, leads to a setup with both masks as
+> 32-bit.
+>=20
+> In this situation PRIME imports stop to work because of SWIOTLB getting
+> activated.
+>=20
+> Set a 40-bit coherent mask before of_dma_configure() and then the real
+> 32-bit mask after it, to prevent main DMA mask being clipped.
+>=20
+> Fixes: f5be833dc86f ("drm/etnaviv: use a 32 bit mask as coherent DMA mask=
+")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Icenowy Zheng <uwu@icenowy.me>
+> [jkangas: '&pdev->dev' -> 'dev' per 72dc70a062f9, add Fixes, Cc stable]
+> Signed-off-by: Jared Kangas <jkangas@redhat.com>
+> ---
+> This was originally sent as an RFC patch by Icenowy Zheng in [1]. I
+> encountered the same masking issue recently, which manifested as a
+> compositor segfault caused by swiotlb bounce failures. I saw the failure
+> in the following environment:
+>=20
+> - Toradex Verdin i.MX8MP board (freescale/imx8mp-verdin-nonwifi-ivy.dtb)
+> - CentOS Stream 10 kernel (forked from v6.12) with v6.19 DRM drivers
+> - LVDS panel bridged to MIPI-DSI via ti-sn65dsi83
+> - GPU acceleration via etnaviv
+> - Mesa v26.3.1 and Mutter v49.8 in userspace
+>=20
+> Note that although the v6.19 driver was used, the relevant logic in
+> etnaviv_drv.c is unchanged in mainline. When running glmark2 with the
+> above setup, a segfault occurs in Mutter with the following logs from
+> etnaviv:
+>=20
+>         etnaviv-gpu 38000000.gpu: intr 0x00000001
+>         etnaviv-gpu 38000000.gpu: event 0
+>         etnaviv etnaviv: swiotlb buffer is full (sz: 4096000 bytes), tota=
+l 32768 (slots), used 1542 (slots)
+>         etnaviv etnaviv: swiotlb buffer is full (sz: 4096000 bytes), tota=
+l 32768 (slots), used 1542 (slots)
+>=20
+> The overwritten 32-bit DMA mask causes a swiotlb bounce, which fails due
+> to the allocation size. (Even if the swiotlb size were increased, the
+> failure would still occur because 4096000 >> IO_TLB_SHIFT would still be
+> greater than IO_TLB_SEGSIZE.)
 
-On allocation failure, return -ENOMEM directly: the sysfs group has not
-been created yet, so the error path must not call sysfs_remove_group().
+In fact I think the problem is that PRIME is naturally against the design
+of SWIOTLB: The former is for zero-copy buffer sharing, but the latter is
+creating a staging buffer and explicitly handle the copy from/to it. Even
+if the SWIOTLB is big enough, the data will just not reach the other device
+because they stay at SWIOTLB bounce buffer.
 
-The crash seen when the attribute is read during the window:
+DRM PRIME should have some facility to ban SWIOTLB usage to prevent such
+kind of error.
 
- BUG: KASAN: null-ptr-deref in attr_press_to_select_show_tpkbd+0x2a/0x50 [hid_lenovo]
- Read of size 4 at addr 0000000000000660 by task cat/4738
- Call Trace:
-  <TASK>
-  attr_press_to_select_show_tpkbd+0x2a/0x50 [hid_lenovo]
-  dev_attr_show+0x3b/0x90
-  sysfs_kf_seq_show+0x129/0x1b0
-  seq_read_iter+0x2a3/0x7d0
-  copy_splice_read+0x2e5/0x590
-  </TASK>
+BTW my previous case is more weird: I have etnaviv importing imagination's
+GEM buffers for compositing then with the 2D accelerator (because 2D
+performance of PowerVR Rogue is not good even with closed source drivers).
 
-Fixes: c1dcad2d32d0 ("HID: Driver for Lenovo Keyboard with Trackpoint")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/hid/hid-lenovo.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+In your specific case, I think the memory is allocated by imx-lcdif, which
+has a 36-bit DMA mask -- do you have >3GiB DDR memory?
 
+Thanks,
+Icenowy
 
-V1 -> V2: Return -ENOMEM directly when devm_kzalloc() fails.  The sysfs
-    group has not been created at that point, so the error path must not
-    call sysfs_remove_group(); this was reported by the sashiko review.
-
-Link: https://lore.kernel.org/r/20261211093412.604162-1-yuanfuxie@stu.pku.edu.cn
-
-Builds are warning-free with W=1 and default options on v7.3 (out-of-tree
-driver build) and checkpatch --strict is clean.  The window trigger was
-rerun with this version on v7.3 (KASAN + lockdep): the probing CPU is
-held for 2 s after sysfs_create_group(), the attribute is read from the
-second CPU in the window, and the read returns 0 without any report
-(repro/logs/07-l2n-patched-v2-retry.log).  The unmodified driver crashes
-in the same window 3/3 (repro/logs/02..04-unpatched.log).  The reader
-poll limit in init.sh was raised from 1200 to 4000 because the moved
-sysfs_create_group() is reached later in probe; the trigger is unchanged.
-Reproducer available on request.
-
-diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
-index e997d0cf2672..c045b9a12a88 100644
---- a/drivers/hid/hid-lenovo.c
-+++ b/drivers/hid/hid-lenovo.c
-@@ -1269,15 +1269,10 @@ static int lenovo_probe_tpkbd(struct hid_device *hdev)
- 	if (!hid_validate_values(hdev, HID_OUTPUT_REPORT, 3, 0, 2))
- 		return -ENODEV;
- 
--	ret = sysfs_create_group(&hdev->dev.kobj, &lenovo_attr_group_tpkbd);
--	if (ret)
--		hid_warn(hdev, "Could not create sysfs group: %d\n", ret);
--
- 	data_pointer = devm_kzalloc_obj(&hdev->dev, struct lenovo_drvdata);
- 	if (data_pointer == NULL) {
- 		hid_err(hdev, "Could not allocate memory for driver data\n");
--		ret = -ENOMEM;
--		goto err;
-+		return -ENOMEM;
- 	}
- 
- 	// set same default values as windows driver
-@@ -1286,6 +1281,10 @@ static int lenovo_probe_tpkbd(struct hid_device *hdev)
- 
- 	hid_set_drvdata(hdev, data_pointer);
- 
-+	ret = sysfs_create_group(&hdev->dev.kobj, &lenovo_attr_group_tpkbd);
-+	if (ret)
-+		hid_warn(hdev, "Could not create sysfs group: %d\n", ret);
-+
- 	ret = lenovo_register_leds(hdev);
- 	if (ret)
- 		goto err;
--- 
-2.43.0
-
+>=20
+> With this patch applied, I no longer see the failure, so I'm dropping
+> the RFC from the original submission.
+>=20
+> [1] https://lore.kernel.org/20250719064624.690606-1-uwu@icenowy.me
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_drv.c | 13 +++++++++++--
+>  1 file changed, 11 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etna=
+viv/etnaviv_drv.c
+> index ec1352c1b09fa..fea1db0bfde1f 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+> @@ -656,9 +656,11 @@ static int etnaviv_pdev_probe(struct platform_device=
+ *pdev)
+>  	 * To make things easy, we set the dma_coherent_mask to 32
+>  	 * bit to make sure we are allocating the command buffers and
+>  	 * TLBs in the lower 4 GiB address space.
+> +	 *
+> +	 * As coherent_mask may mislead of_dma_configure(), set it to
+> +	 * the same with main dma mask temporarily as a hack.
+>  	 */
+> -	if (dma_set_mask(dev, DMA_BIT_MASK(40)) ||
+> -	    dma_set_coherent_mask(dev, DMA_BIT_MASK(32))) {
+> +	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(40))) {
+>  		dev_dbg(dev, "No suitable DMA available\n");
+>  		return -ENODEV;
+>  	}
+> @@ -674,6 +676,13 @@ static int etnaviv_pdev_probe(struct platform_device=
+ *pdev)
+>  		of_node_put(first_node);
+>  	}
+> =20
+> +	/*
+> +	 * Now as of_dma_configure() is done, we're now safe to set
+> +	 * coherent_dma_mask to the real value.
+> +	 */
+> +	if (dma_set_coherent_mask(dev, DMA_BIT_MASK(32)))
+> +		return -ENODEV;
+> +
+>  	return component_master_add_with_match(dev, &etnaviv_master_ops, match)=
+;
+>  }
+> =20
+>=20
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261208-upstream-etnaviv-dma-mask-f24dc1483fd1
+>=20
+> Best regards,
