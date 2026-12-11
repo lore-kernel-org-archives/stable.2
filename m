@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002962;
-	b=snDxCSoN8F1JG6/D3YJPeEOgaeqizqW7idPl3ZN4XFVfXgHWemd+pc7cOAcjWrdcnhIL
-	 fR9+bg7b2GufEX2PWj1Lv/brI6hbUCiNk4JgljDJvTGnbUhtLwNOEMrQU0r2S0TgUk8aQ
-	 myh9oJhAord8fm7XgrLxGoYZc8JiGsBni7kohTH/n/TSauHaFt05xJBtpZMAPJn0bo6kg
-	 F7KiyXdMxS5Ll4PthVXlHbq8blCEUo9CWFbYEo5ZjLYwEynUl+n57l5AdyuwUS+x6zr3v
-	 HUwxvnhLsls4PvN8zULCmzh1zdibtwx05U3O1ZWQiHKZGJiYhAOWjuJ9cGSpL0FLM0g==
+	t=1797003049;
+	b=ZOoboYogAYpERYg5wN8yS0tzvK/9PpUsbPwFDp9NYV9y43O6GEj/PYFneCypzgedH2WY
+	 WW5HrsB9Ir0bIx9hnEdfMNo9mkKwQ6O2HWzWwLw4SQppwk/vR7lXlnfAPXg0WEZRt0wRE
+	 /UJIjrRY3bI0V/zmezSs7XQvbVXsY+uj/Jk20KD6qQs2omwvnia72rb2uCQTRZeAFScbE
+	 oE6mLbwps3OBzwtueanNwB45Iin9y3umXZUbkq9xBo7qrXkrHqfnrxBtomXd0BNb9Cvut
+	 VAPAEStBrdwf0JmNE20MnF2o+tMoAv3erXeTSHMitutFo4bxaPmiT7QeCwbvS4AsteA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002962;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+jj2UtJAE+Wt1cdh/5+B2gcuhu4PXcSIohuBZ5+D+r0=;
-	b=u4A7BeWmW73iPmMRewQ7kX3BHqe99gxugO9i3U+vdPJLIokFg6NS9kwE3GsJlAsdgHMK
-	 qKsHPc6Z5sYtLutIa7ha162YvEONDjlN+gp9DIMloyBQKogHjhASJrbKkDQolUcjgg6E9
-	 e1gtCr+jCxR/G+m91mE33zZVrep/yw2Uk9wOOUnmaO7DVQjqzExsXMogzeZo+AA+kjfaT
-	 PZ2dYfV9/wggn6D1U8O4vDuIOgibSOiMd22xmL51MhcVqHoBusdn2Rn8INEdHeLV8Tl3I
-	 +9RnP04K308QRiytalY3g+EGOSq2BGJmOBEh65A0gRcNvVTD6qCIhzF2q8fcQWL9pNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003049;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7OLUi1KMyrKciFGrQzhUeZ8Twrh+V7tJlgbYH/YByOo=;
+	b=d8OyBf8kX9U3F0sBbvT3eB/jG1gu01+RKjYPCUJ/mPzGMHe8ccmW1Yb67eCbXzCN/qKl
+	 W3cx+pWq/8D3YCgLBy2PdhToz4g2IwDbDR+jAlxx6Gs+kl7Meegz6682CbCov8nlarnX/
+	 L9lpfhAmWPTQA1PR1Hzhf0AdkHDkExLPs1y36OQnBUiCkgCHcRGExwhUr7nFPkxeWTq+D
+	 kLO2mVkasthXw9yQlYNFFNgkB21WXI4RmwfLfMmM6DWwEttl1Vf/l9TVDfcSbAKUDl0gN
+	 5s/KUOky2C/W95X9OEKLYmSf3Uxpjocy5mU4bsFLQBUnYdMCfffjZOnPwawI34s2xGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjJn92Ly;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL5InLZT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB24606A31A;
-	Fri, 11 Dec 2026 15:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA06B606A32E;
+	Fri, 11 Dec 2026 15:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjJn92Ly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9355C1F01562;
-	Fri, 11 Dec 2026 15:29:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bL5InLZT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64D81F01564;
+	Fri, 11 Dec 2026 15:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002961;
-	bh=+jj2UtJAE+Wt1cdh/5+B2gcuhu4PXcSIohuBZ5+D+r0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IjJn92LySazk0OYYxXVBI46w8VDhRMR0c/+db+iTKMJaeXmX1rEAym3EPrKTZxEmu
-	 /gGkJ013uQYyCvdFQ4Z2loXwI1m2iC3JzOg4apXLQNs6pg2LofQcW6/C3DQkHtAQ8p
-	 M4/akqZ1xmk1K9pQDD9iRfMNbxNnF5YmZkjoBO8nzdWcTf4K43NVZv79p5HfWSpQ8D
-	 8pFAmj4QqRAv/njqeykP6wTi7KIL/wO5n/6ZPICOscZ90xZez4WCIB+iUKRsQjVNQY
-	 u3j4sKfMtbbk3Ew3b0gZEDvG7Lia53R7+g9Bx1N1HUDnLOygRKzkoK5kyMIfiVfK2M
-	 JfZyOxOJ3ys3g==
-Date: Fri, 11 Dec 2026 16:29:16 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Tristan Madani <tristmd@gmail.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, coreteam@netfilter.org, 
-	netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2 nf 0/5] netfilter: pin file with get_file_active
- before reading f_cred
-Message-ID: <20261211-regress-klobigen-antennen-56b3b18c08e9@brauner>
-References: <20261127001637.1026589-1-tristmd@gmail.com>
+	s=k20260515; t=1797003049;
+	bh=7OLUi1KMyrKciFGrQzhUeZ8Twrh+V7tJlgbYH/YByOo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bL5InLZTDLJNPxk88zqk1V+uWiRuUF3Z6gPgUR6SlwH9m9bUMHOa+dMnK8NMiNhE+
+	 p0hbnkcZx2BNDskoQZ8CoDrBVS5HiMJLBvS5CL3kJQdmj8Vd4CNtvE8vi/u0x1tZ0W
+	 SkLeSGv5zolyWBh8CVtbVIwMreRyyh1yo/N57q/OqO9IJYzHUv7nz5C+oSzSz0g/8q
+	 u41FyJH8SVaek6DVx/9ZD5G/svagt4AgReupAnj5kEka9dLQpwQTsiJLjoXn9F5D5M
+	 Sm+ejs82nhP/viE32XmZsWdFNNrZ1HpSY7zRsl/4E8EhHIgdTBPy2WbUwYr3xICYB6
+	 4YLAif9j/xcIA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Yasin Lee <yasin.lee.x@gmail.com>,
+	linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/12] iio: proximity: hx9023s: Validate firmware size and register count bounds
+Date: Fri, 11 Dec 2026 15:29:15 +0000
+Message-ID: <20261211153035.4095032-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
+References: <20261211153035.4095032-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,17 +64,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261127001637.1026589-1-tristmd@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 12:16:32AM +0000, Tristan Madani wrote:
-> Since commit 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU"),
-> the file slab slot can be freed and reallocated within an RCU grace
-> period, so these readers may observe stale credential data from a
-> recycled file object.
+hx9023s_send_cfg() reads header offsets and reg_count from the loaded
+firmware blob and iterates reg_count register pairs in
+hx9023s_bin_load() without validating fw->size against FW_DATA_OFFSET
+or reg_count * 2.  A truncated or malformed firmware image causes
+out-of-bounds slab reads.  In addition, returning early before
+release_firmware() leaks the firmware struct.
 
-Seems fine. But Fixes: should point to the netfilter commits that
-stopped taking sk_callback_lock in these paths.
+Validate fw->size >= FW_DATA_OFFSET and reg_count * 2 <= fw_size -
+FW_DATA_OFFSET, and move release_firmware(fw) into hx9023s_cfg_update()
+so it always runs after hx9023s_send_cfg().
 
-Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: e9ed97be4fcc ("iio: proximity: hx9023s: Added firmware file parsing functionality")
+Closes: https://sashiko.dev/#/bug/linux-ad6e310c-4cd2-4af3-86df-fcd333ab1b2d
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/iio/proximity/hx9023s.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/proximity/hx9023s.c b/drivers/iio/proximity/hx9023s.c
+index 2a6da557f22e..4731d646c8e6 100644
+--- a/drivers/iio/proximity/hx9023s.c
++++ b/drivers/iio/proximity/hx9023s.c
+@@ -1031,6 +1031,9 @@ static int hx9023s_bin_load(struct hx9023s_data *data, struct hx9023s_bin *bin)
+ 
+ static int hx9023s_send_cfg(const struct firmware *fw, struct hx9023s_data *data)
+ {
++	if (fw->size < FW_DATA_OFFSET || fw->size > U16_MAX)
++		return -EINVAL;
++
+ 	struct hx9023s_bin *bin __free(kfree) =
+ 		kzalloc(fw->size + sizeof(*bin), GFP_KERNEL);
+ 	if (!bin)
+@@ -1041,7 +1044,8 @@ static int hx9023s_send_cfg(const struct firmware *fw, struct hx9023s_data *data
+ 	bin->fw_ver = bin->data[FW_VER_OFFSET];
+ 	bin->reg_count = get_unaligned_le16(bin->data + FW_REG_CNT_OFFSET);
+ 
+-	release_firmware(fw);
++	if ((size_t)bin->reg_count * 2 > bin->fw_size - FW_DATA_OFFSET)
++		return -EINVAL;
+ 
+ 	return hx9023s_bin_load(data, bin);
+ }
+@@ -1053,11 +1057,13 @@ static void hx9023s_cfg_update(const struct firmware *fw, void *context)
+ 	int ret;
+ 
+ 	if (!fw || !fw->data) {
++		release_firmware(fw);
+ 		dev_warn(dev, "No firmware\n");
+ 		goto no_fw;
+ 	}
+ 
+ 	ret = hx9023s_send_cfg(fw, data);
++	release_firmware(fw);
+ 	if (ret) {
+ 		dev_warn(dev, "Firmware update failed: %d\n", ret);
+ 		goto no_fw;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
