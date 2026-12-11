@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032485;
-	b=moCEx1N1MH2linIfoC0Ci0KePIvmFHiJ7x6qPWCo8Nou/D5tszl0TcRWpsmiezH1fkJm
-	 qaj8OQXS9l2UF1QZ3A5kM3wv/GejEHNwU0sPhMMfh/vyq+oM5p9JuIAq3iqJMqWk/aZWq
-	 sEHLJZHZtt7ENEjDpJb7HnKR02XW2B3m+PJC5NwGvU/SgrWKY/t9rUqQSRG7zS/U4QL28
-	 rTP9gICWs/QCZKCR9HRa7X1Rwa/jjMRww5mdZyQJ9Kv80EOHhMQLBVtgcHUDtPPZpa21u
-	 XEkD3/Xp8SNV4KJ27BfmyFq1pnGm7rv1L7MYgVxo/AhbExDI32huAoAxJ8zxXYVX1DA==
+	t=1797033217;
+	b=n3NG/KgeAu0HVPr4eQ6XvHZmwiVMNLaPJ6n7paVWjnFZoqMw1H7JlXD1mbHMGkavY8oh
+	 JLN4iAVlL7OuNlZlYbv4xKRub/sPRmn1/B52KuXfCXVSwkpIVIntQYViPMWq67+GfQVdC
+	 ZAHHgUXGXvA9GDsvQj+0MmB0s2/H47UyQxhSbmoATex9/hm4zZ2srm+fUMg8Q740XhUB/
+	 R37DQ+3mwLMn3e9ILvPDL+s+tfvbIvuf0fksfnCBHvy8IJNvIHptAiYO/yxwHaiyaJghV
+	 ikbxM7HhqU/bzrGl0yYJfYfbwztLnoQ1jZNw6SYW6uArxVtS525rB3q0VD/6STRMf/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033217;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
-	b=UtQqd0n6bWeJ0ckXNME8TPJI0z1rK47LcgoDc77sfjF2pX5GL4iKxAPleNKXY1yABu5w
-	 M7vrEuNCKfSXURuGx8Kc9/iJXzilSVjVcIHMK/gAxT9ZNX90VpUX4O8XP4BOk3FYRVBJV
-	 FC/iUEwNSClnvif+SXbwS1ehGgSQyy1AdRG8Q61eUfxUeRD2wN5iglWQPX5crx8IP+Nki
-	 YuvP3dyxe6hPfGkvwd1hmF4tJqy6PIBUDXgkwiPirsYRTrXhYxC9xqR4VHdGaEEoeknv4
-	 MdBdiRAlE0UD+Nxikvn9BzC2Cu7AFp+BgPYj3m19fI3X3vY7gl/3r9+5115X6r6AJ7w==
+	bh=Rd5eqUf2tY/c9q6plJWnuQtE2IKvDSnrLOCh7tDp9yM=;
+	b=UTeTmb1lzBGARYQFz+DaOMfovtplVoQ/dnI+ho+BpojJLG540vu/3CIyuLYyGKKm6AFH
+	 WqLDd173+JNnt3H98RALC/zcp5n0nsSnPaPCygwKwlVxSmgVDakZ5vIWuETOJxZrrI1Tf
+	 uKb48LYmZuGpyR+2PDBA7GyMeQ7jsrMHJadPTtUaIx7DLwYs73Z0QgEhfgUsuuMpI1QxZ
+	 uE4pd4kCZoUrLwBX/LcQbJkYEk4VVpzYXI6mEC+Y7aS6um3nflRTn1OOtaALh1lYLMUOp
+	 6O5g7UGCVsu96R2sKoqBzM4AyrQvNri5m3p1LLqWuKmlSnvkK7zQNQ+n9NFb5Losv4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biDNVKl+;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA339606A31A;
-	Fri, 11 Dec 2026 23:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA339606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A579C606A31D;
+	Fri, 11 Dec 2026 23:53:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A579C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IohQfE+K
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biDNVKl+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797032485; x=1828568485;
+  t=1797033217; x=1828569217;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=k6e0DfFiX/j0vzJK+VJDj+FwQ0nnVOkczvEDZkQ5wKY=;
-  b=IohQfE+KSLANM3O+Tp3YYVoVOvSH1RyqbUa+G6b+CQyJlUQiblfBmWyW
-   8DQ8iw+dz/fNr1P8p0pFsYUfZMH8gVX3wKXcoNDZUQKPThmCL5p87tTRB
-   hGuuYKAZ19hFrq9qAwxOVJN5FstQCxZu+rI/BMpm9kaMhaQa0clDtRErd
-   V5j8vS1bj5Q2AHGXyGgpeuNfNyknBgSI2lzfcxVGFbv15DF/i9FEL8jvO
-   QCu1CIq3c+IXBv32m6uEnXO0bV0XJ0MtfnoY2flDP5fpOoVbclazVrpS+
-   lJJw/RTFoQ4L6ccLym55OFOXbfbahH0QLd1p4EbbSc7DjqJ+cZL8+FneT
-   A==;
-X-CSE-ConnectionGUID: hxgIOeq6Qy+w6unJ7YBiWA==
-X-CSE-MsgGUID: xSntRvDtQQCvPKRBLBR5zQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6042774"
+  bh=Rd5eqUf2tY/c9q6plJWnuQtE2IKvDSnrLOCh7tDp9yM=;
+  b=biDNVKl+jjYzTTrzQWWiWNtu8D8a93/pzl8n0cH/nN91p7WaENfPSEUM
+   ch7vrkNd03pXUl/EtjDKobCFug92k8fkL7brfBwijl1KDa1dGbj0u+gAp
+   Ra++wPHGRYREhd4YlRakE19rroF3Z4YP3h0c0vNDs1k0+/iqqtBGO9czd
+   TaAOWtZNI6+pfDpPUxihUQaVkOiecO7G3egwZpEHB6f5sgJn8pPpDi17F
+   bpB8YEAzKCrtDv5FrQfiexyKSY3A+9Vytvi3SlMiMb8Pdfw1cF+llgmcA
+   abkFrz9XRDdmHHMOj770YouD1CIz7nIxc/TkqBkjIYpDKXEKfQ4jeNP4k
+   Q==;
+X-CSE-ConnectionGUID: G3g6p0wfT42BdHzY037yxQ==
+X-CSE-MsgGUID: Vb40nnxEREm5g63h67JEWQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6081482"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6042774"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:24 -0800
-X-CSE-ConnectionGUID: ErSvBIH0RyGoysHYz5rAmw==
-X-CSE-MsgGUID: mKtQjT1VSy+sHm3E0if7jQ==
+   d="scan'208";a="6081482"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:53:36 -0800
+X-CSE-ConnectionGUID: fuakSjr4TSS3qPG9cK/8kQ==
+X-CSE-MsgGUID: N+zOKp2qSP6b3atMqSs00g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="17706067"
+   d="scan'208";a="16196422"
 Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:41:22 -0800
-Message-ID: <885ae879-2539-4f8b-8ab1-da0f3d1a4fa5@intel.com>
-Date: Fri, 11 Dec 2026 16:41:21 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:53:35 -0800
+Message-ID: <95d66ffc-6502-46c8-8dfe-73bae3d1d06f@intel.com>
+Date: Fri, 11 Dec 2026 16:53:34 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,105 +73,159 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 09/10] dmaengine: idxd: free the queue interrupt when
- the percpu_ref setup fails
+Subject: Re: [PATCH v3 10/10] dmaengine: idxd: test a queue under its lock
+ before quiescing it
 To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
  dmaengine@vger.kernel.org
 Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
  Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-10-daniel1.byrne@intel.com>
+ <20261211152113.597556-11-daniel1.byrne@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261211152113.597556-10-daniel1.byrne@intel.com>
+In-Reply-To: <20261211152113.597556-11-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> When idxd_wq_init_percpu_ref() fails, idxd_drv_enable_wq() unwinds
-> through idxd_wq_free_resources() and then idxd_wq_free_irq(). Since
-> commit d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is
-> reset") the first clears the queue's type, and the second returns at
-> once for a queue whose type is not kernel. The interrupt stays
-> requested with the queue's interrupt entry as its cookie, and on a
-> device that uses interrupt handles the handle is not released. The next
-> enable of the queue fails to request the vector.
+> idxd_wqs_quiesce() tests a queue's state and type without wq_lock and
+> takes the lock only for the quiesce itself. The enable and the disable
+> of a queue run under that lock from end to end, so the test can pass
+> while one of them is under way, and the quiesce then runs once it is
+> through. An enable that failed after it had stored the queue enabled
+> never initialized wq_active, and a disable has released it by then.
+> Either way percpu_ref_kill() works on a reference that has no data and
+> dereferences NULL.
 > 
-> Allocate the resources before the interrupt is requested. The unwind
-> then frees the interrupt first and the resources after it, in the order
-> of idxd_drv_disable_wq(), and runs straight through its labels. The two
-> steps do not depend on each other. A failed interrupt request now goes
-> through idxd_wq_free_resources() as well, which clears the queue's
-> type. The dmaengine and iaa_crypto probes clear it themselves after
-> any failed enable, so nothing changes for them.
+> The halt handler calls this for a halt that a system reset recovers
+> from, and the interrupt thread calls it when it cannot allocate the
+> work item for a revoked interrupt handle.
 > 
-> Fixes: d9cfb5193a04 ("dmaengine: idxd: Fix memory leak when a wq is reset")
-> Cc: stable@vger.kernel.org # 7.0+
+> Test the queue again once the lock is held. A queue that reads enabled
+> there has its reference. The test without the lock stays, as a filter.
+> It keeps the thread off the lock of a queue that it would not quiesce
+> anyway. Both callers run in the interrupt thread that also completes
+> the device commands, and a queue's lock is held across such commands.
+> The enable command of a kernel queue and the commands of a cdev open
+> are issued under the lock of a queue that does not read as an enabled
+> kernel queue, so the filter skips that queue and the thread does not
+> wait for its lock. Taking every queue's lock here would let the thread
+> and such a waiter wait for each other.
+> 
+> The filter does not help against a command that is issued under the
+> lock of a queue which does read as an enabled kernel queue. Among those
+> are the commands of an unbind, the ones that the enable of a kernel
+> queue issues after its enable command, for the interrupt handle and on
+> its error path, and the interrupt handle release of a terminate_all.
+> The thread waits behind them, as it did before. This change does not
+> alter the set of queues whose lock the thread takes.
+> 
+
+please consider:
+
+    dmaengine: idxd: recheck queue state under wq_lock before quiesce
+
+    idxd_wqs_quiesce() checks for an enabled kernel queue without wq_lock,
+    then takes the lock to quiesce it. The queue can be torn down in
+    between:
+
+      idxd_misc_thread()                 queue enable or disable
+                                         mutex_lock(&wq->wq_lock)
+      sees IDXD_WQ_ENABLED
+      mutex_lock(&wq->wq_lock) blocks
+                                         enable fails after setting
+                                         the state, or disable calls
+                                         percpu_ref_exit()
+                                         mutex_unlock(&wq->wq_lock)
+      __idxd_wq_quiesce()
+        percpu_ref_kill(&wq->wq_active)  NULL ref->data deref
+
+    idxd_halt() reaches this on a halt that needs a system reset.
+    idxd_misc_thread() reaches it when it cannot allocate the work for a
+    revoked interrupt handle.
+
+    Recheck the state after taking the lock. Enable and disable hold
+    wq_lock throughout, so a queue that reads enabled there has a live
+    wq_active.
+
+    Keep the unlocked check as a filter. idxd_misc_thread() also completes
+    device commands. Kernel queue enable and cdev open issue commands under
+    wq_lock while the queue does not read as an enabled kernel queue.
+    Taking that lock here would deadlock, since the holder waits for a
+    completion only this thread delivers.
+
+    Commands issued under the lock of an enabled kernel queue, such as
+    unbind, already made the thread wait. This change locks the same queues
+    as before.
+
+
+> Fixes: 5b0c68c473a1 ("dmaengine: idxd: support reporting of halt interrupt")
+> Cc: stable@vger.kernel.org # 5.13+
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
-
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-
 > ---
-> v3: no goto between the error labels (Frank Li). The resources are
-> allocated before the interrupt is requested, and the unwind runs
-> straight through. The error path was run with fail_function at each of
-> its three steps, see the cover letter.
+> v3: the comment in idxd_wqs_quiesce() and the changelog are corrected
+> after the sashiko.dev review of v2. They said that the enable of a
+> kernel queue stays off the queue's lock. That holds for its enable
+> command only. The code is unchanged.
 > 
 > New in v2.
 > 
->  drivers/dma/idxd/device.c | 22 +++++++++++++---------
->  1 file changed, 13 insertions(+), 9 deletions(-)
+>  drivers/dma/idxd/init.c | 23 ++++++++++++++++++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index c187ef12a5e9..d56a4671635b 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -1508,13 +1508,6 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
+> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+> index 592651a96515..844a8d401894 100644
+> --- a/drivers/dma/idxd/init.c
+> +++ b/drivers/dma/idxd/init.c
+> @@ -1251,8 +1251,29 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
 >  
->  	wq->client_count = 0;
->  
-> -	rc = idxd_wq_request_irq(wq);
-> -	if (rc < 0) {
-> -		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
-> -		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
-> -		goto err_irq;
-> -	}
-> -
->  	rc = idxd_wq_alloc_resources(wq);
->  	if (rc < 0) {
->  		idxd->cmd_status = IDXD_SCMD_WQ_RES_ALLOC_ERR;
-> @@ -1522,6 +1515,13 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
->  		goto err_res_alloc;
+>  	for (i = 0; i < idxd->max_wqs; i++) {
+>  		wq = idxd->wqs[i];
+> +		/*
+> +		 * Skip a queue that does not read as an enabled kernel
+> +		 * queue without taking its lock. This runs in the thread
+> +		 * that completes the device commands. The enable command
+> +		 * of a kernel queue and the commands of a cdev open are
+> +		 * issued under the lock of such a queue, and this stays
+> +		 * off it. A command issued under the lock of a queue that
+> +		 * does read as one still makes this wait behind it. Among
+> +		 * those are the commands of an unbind and the ones that
+> +		 * the enable of a kernel queue issues after its enable
+> +		 * command, for the interrupt handle and on its error path.
+
+That is a huge comment. A general comment on comments and also commit logs for this series. I'm guessing their are AI generated as they are excessively wordy and typical of an agent. Can we simplify and condense them?
+
+                /*
+                 * This runs in the thread that completes device commands.
+                 * Kernel queue enable and cdev open issue commands under
+                 * wq_lock before the queue reads as an enabled kernel
+                 * queue. Skip such queues without the lock to avoid a
+                 * deadlock.
+                 */
+
+> +		 */
+> +		if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+> +			continue;
+> +		/*
+> +		 * Test again under the lock. The enable and the disable of
+> +		 * a queue hold it from end to end, so a queue that reads
+> +		 * enabled here has its reference.
+> +		 */
+
+		/* Enable and disable hold wq_lock throughout, so recheck. */
+
+> +		mutex_lock(&wq->wq_lock);
+
+scoped_guard()?
+
+>  		if (wq->state == IDXD_WQ_ENABLED && wq->type == IDXD_WQT_KERNEL)
+> -			idxd_wq_quiesce(wq);
+> +			__idxd_wq_quiesce(wq);
+> +		mutex_unlock(&wq->wq_lock);
 >  	}
+>  }
 >  
-> +	rc = idxd_wq_request_irq(wq);
-> +	if (rc < 0) {
-> +		idxd->cmd_status = IDXD_SCMD_WQ_IRQ_ERR;
-> +		dev_dbg(dev, "WQ %d irq setup failed: %d\n", wq->id, rc);
-> +		goto err_irq;
-> +	}
-> +
->  	rc = idxd_wq_init_percpu_ref(wq);
->  	if (rc < 0) {
->  		idxd->cmd_status = IDXD_SCMD_PERCPU_ERR;
-> @@ -1532,10 +1532,14 @@ int idxd_drv_enable_wq(struct idxd_wq *wq)
->  	return 0;
->  
->  err_ref:
-> -	idxd_wq_free_resources(wq);
-> -err_res_alloc:
-> +	/*
-> +	 * Free the interrupt before the resources. idxd_wq_free_irq() returns
-> +	 * at once for a queue whose type idxd_wq_free_resources() has cleared.
-> +	 */
->  	idxd_wq_free_irq(wq);
->  err_irq:
-> +	idxd_wq_free_resources(wq);
-> +err_res_alloc:
->  	idxd_wq_unmap_portal(wq);
->  err_map_portal:
->  	if (idxd_wq_disable(wq, false))
 
