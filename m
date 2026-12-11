@@ -1,88 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962779;
-	b=uRjQ8RS0wXPp4pBEcrZMtT2iuFmMvJFvZuQeJbar5X8g7TXP+K7oHMER2l5fzyDxAcjZ
-	 FZiozu20qmUV/QgnRpGMw7Br1M1m2c0YYGIZIzXRWutzMC/aqzHKNihUQ+rPnsoFdePqY
-	 0KMu89/iLW2CXp/meLMi/1r+Mvx9GglWTCs63vowq+QClUHl8HyKFLtI/2dciSNWsnfHi
-	 VEyf5KtS5TtBwX/qZLTBpUIQ7hFXrrZmgo/BLlj3jqyqqfWbSl8mdFS5hrUE4zXiVmtzN
-	 7ydy/GFibnO8dvT6NRads3z9YR49/Zkq7/Fyp7g34eO8QN1/XOQ0ghOOsog2acJBcrg==
+	t=1796962818;
+	b=1K57iTL4eyGDi7cKzN13m6iX1gRSonw/ruQHmwmWXIOW2PDN2AiLRQofU0n8ffTCCKld
+	 6GtIYK8WWglCSTu+myE1svHuf42LUzDbzBl6ymUsod4oG6vbnJvToNuXR3bvv6ragGQG4
+	 IjT8aYS3leIIkradyqdutUxuea/BM6j8IB+W96k1kqkQLs6tE/VAaEmJYasX6EYqMXKND
+	 7KJjAO+Nazo5ZioH2a3tmtJpUywxAF9a4UJAjAyq1qOkHIo/MRGosc4RYTKiI/eX03LLz
+	 lfPGoVmraPUmtxlcYz+AO1H06h5FJvtTUdw/cDPoBey3yjuWvMclUEbo4TUNskcZjhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962779;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
-	b=qvQAFadh54G6myaA30O24rMNv8f/t2b2ZmPZY+3VUwoYbiCF/TPBawg8AgCG6LmUR0UQ
-	 tJtNR0jh7MDWBYyDcN9tQONaKmJO8WHHufjPjyVgeFM8YWWzrGTXHt6sE7HsSjwZet9kQ
-	 9yKjYor1bCn8KqUgcNFNGfTjemUZC3KHj4VA/k87NnPFwtK4n6A1GRcv0eA6huJ1pVbqK
-	 HzMYpe3YNCQbx4vAyYAEj+rj5jayNBYpKxEx5yyFn9MfkBE52JJCjOCmBRAAIJiPndWTX
-	 GxnxzJKlAMHLgnWJfS7vlJ6H9APnGYHA5W4ZJgVqiBl2CCy87non70CjHdjoOg6Ey7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962818;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=CA91h+RYrhGywzFsanH0umTyX+FqGaxc8+Dewn+1uPM=;
+	b=GX2AmuONVxD7v1EPYFxXm+VBMJT3BUpLUtNcUPxq/To/P+bL0cbwNTVN0X1hc7MWx7sq
+	 ne7oCXHarcafRjlqDWoOfafKEVsBr5vlA0JfXRjFABqYkL4kwnlS6L3nXmncG2W2VWPe2
+	 n0pYP2qm7rn5ei9BlXHp7w86kvNvb8hZTCOcqGfd927Jox4xqYEC3Y9a54Y9IQilOdzGW
+	 2hehLOZ8kXzUCT3TzqWv9yA7iC/U5XlXuVwDYAFAk+2R7HDFjBLgY08QFntO1vxvveYuF
+	 s9r1DJ0jSqy81cGyH5avLP5ZyaZ89E7zg4S/ucDRVzRpu2Tw8AtAyIPpuVYbPnnfdUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/3vfq1n";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE488606A682
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 04:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE488606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C157606A33E;
+	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=tL7FraHM
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso241882f8f.1
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 20:19:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796962777; x=1797567577; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
-        b=tL7FraHMr8/7mUZlKE7vVoa5+w7O2aKv8gGyeCVWuhTPmGBHKOFbV4d2geVig9/lYs
-         gnv0qHqhjpc6lG/i/xWcdIT8OVPZxcMoS0XyiwmtJ1f/KWIQIMFySjKpgbuvmtuzKbJA
-         cnEt/cLCR2wydhsPE+5uNkk9qIboMKLJtFan+aQLTK+uphvTzEpo4Up9cVRT1qjhQ5cm
-         1WgqbyybEecD/87XmuYT+TXfq4SxtgvEE/OUtkVghmbqyXhUsHThr1/WiIHgTu9Cl1dD
-         /JwOtYvJujTEwqhfZ7U8GOBb3G25AnANl04r6CeJ2QojTGijDxsmv6haU9NPWHmJsS4y
-         BpSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796962777; x=1797567577;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jxtd5hykVYrl0m3umCD24NaOe3uaYP6np66QnNkNHdE=;
-        b=TOzZmL8W2f13Sm+rNI2rPSR6yHowZsCFZ04rfwacn2+zsyxVz7IPwM4v0s/lz7kuWa
-         4KgOn2LsPjR+6WVm30KC41bTqHo6EHALgdoZpIt6kiwCYTFerokJq9xzc/xWtLLQgU+c
-         065gRDbvq6PBhF9B//hvssE7d/6+WxH3TKh3SEMloSwlPniILo8DPGcUbg6Fz2pZfXtF
-         i8D2Q4vy/vUis01MA95vmSmR5dSLmqiDFtg/iTt0fPIm9mzdqES6xaeHeh0q3nTdqYPf
-         dYmGZ8CpJU9gjHaj+gJ+POoQ3OfqKxq8QDECbtq4ZGX02YdZrtsbpKaPlZ5Q/90eTTCz
-         4c5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHFwergxDtFN4bfBh/kp1EI/A7HuTOFPxpO7V9vCFRyrdYKsLVPBjYFfIH/9Axvr5g5asVtHkA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5uwptrHKNl0otGgOJU4bMt4sDvHC41JR/2ShdpfcDYFQclr6M
-	mgrxf4SvwipKQ/aYlCUD4i2JHa+0lRDmw72PUz9Hfa3dUrun9Z7JBS4=
-X-Gm-Gg: AZFdTZd7trGPL0FbbaHMHPwn/ye1LZYttOYTSAnrjSSDEI+Ag6T7rK493PSDshcH9VP
-	FZEjoRhm5HPWWzwbUzf8W5g5RJJfiBBpINalANmXEXWjE4iv9/GTV2tirnIo8SnAphy0Wo8avIc
-	lf34yfl0oVgXA73btVS5gGnOBk0dIjSB8OklabHW05aLTNkJq7AZC9GSisesaoCcvDdqIaq+L6p
-	1OHunfzRq7EzM0kvF5WL+/R5k0VyTaLj7mwIcicI2/TyrBl0tNCckEjI7FK1oc8Aa6OGNRRyZlz
-	HWuAQvZS4Q9cR21UnQ9ej+JgFq62KHAHndut68rkyQgg1ccWEJiBY5Y4WjV10iWOrPHk4vKfVri
-	I7lfwycjOFB/+BSi3B2yP3T6KtrjNKFKzp9QZVZLTsRM4TLwcyLomS4j+1PD4dVonCvfCpsg3pC
-	bgF7GkFqgkUhva7e/PFbwG22eNKBU2dgtESDcYF8tACOqsbZtGsGpHolhyWkbQXl0cYZifh7Khu
-	Wyvq7PuuRHuqAIk/Rhtxo5aThNm2chKN3y9cD2o5ZAx9xf4d0Ir7AL6bS1y1IxOG9sED/IRRzYQ
-	922rPJVbndc/uoLDzYvIAJYiiwTSxeuAKVeroUUBCtlm9NxQ6943Nmy253AsRQywad3gsDsVdVN
-	uM43i/qYnCtfYmejtQKXaAVvA6A==
-X-Received: by 2002:a05:6000:4810:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4e33a13d47emr2001968f8f.4.1796962776967;
-        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm2813512f8f.55.2026.12.10.20.19.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 20:19:36 -0800 (PST)
-Message-ID: <3303abaa-34f0-4045-a835-1f5cb99e7c2d@googlemail.com>
-Date: Fri, 11 Dec 2026 05:19:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/3vfq1n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2654E1F0092B;
+	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796962818;
+	bh=CA91h+RYrhGywzFsanH0umTyX+FqGaxc8+Dewn+1uPM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=a/3vfq1nJEB3jA/7AVVozJ7ng73JhHku9wCUlbfyrzfMD57BtDbJGLx9mPsYHqNik
+	 R6q6YGCRQJU2INKBBqjLSz4eYrtDYDn8CvlcPq6HzPzSduNuKrLTIiiopT0HTNAry/
+	 fQJRWu7MtnpkuK2+MAswpBNsQjCIC2GhDtTKcS+vg3zCpGagEORhRGpT74hRI+Nx51
+	 7Kep8rnd7N5fAhZ0DGvdFFyvCKkw9XOizl4Z2hhZKqlIRnZSziIV4F89MXWfadeGpb
+	 hqwEhoZ8ca5BaAlsl0r8gxqt9EicfVUZMz71r9k5ay4FLKLNRS5Mf9czZM8+5hIXBC
+	 LEtoUzUx2yEwg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9CF3803221;
+	Fri, 11 Dec 2026 04:20:18 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,58 +53,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.12 000/592] 6.12.122-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134032.263532301@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179696281665.4064330.3490795674349542054.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 04:20:16 +0000
+References: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
+In-Reply-To: <20261203-ice-tx-hang-dump-v5-v5-1-4a8c5e9257fa@hydroquebec.com>
+To: =?utf-8?q?Choini=C3=A8re=2C_Vincent_=3Cchoiniere=2Evincent=40hydroquebec=2Ec?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
+	=?utf-8?q?om=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, horms@kernel.org, mfleming@cloudflare.com,
+ aleksandr.loktionov@intel.com, stable@vger.kernel.org
 
-Am 10.12.2026 um 14:31 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.12.122 release.
-> There are 592 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+Hello:
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+On Thu, 03 Dec 2026 16:54:11 -0500 you wrote:
+> From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+> 
+> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
+> regardless of next_to_clean. The Tx cleanup path frees the skb and
+> marks the buffer empty without clearing the skb pointer, so slot 0 can
+> hold a stale pointer. A NULL check alone does not cover this, and
+> devlink_fmsg_dump_skb() can fault on the freed skb.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net,v5] ice: fix Tx hang dump using stale tx_buf[0].skb
+    https://git.kernel.org/netdev/net-next/c/bfa7e6ad25ac
 
-The same as in 6.6.165-rc1 applies for 6.12.122-rc1, too: 
-I don't see the build error in `fs/nfs/nfs4proc.c` that Brett and Miguel reported, but in my .config I have:
-
-CONFIG_NFS_FS=m
-CONFIG_NFS_V2=m
-CONFIG_NFS_V3=m
-CONFIG_NFS_V3_ACL=y
-CONFIG_NFS_V4=m
-CONFIG_NFS_SWAP=y
-CONFIG_NFS_V4_1=y
-CONFIG_NFS_V4_2=y
-
-which might explain why I'm not seeing this.
-
-
-Beste Grüße,
-Peter Schneider
-
+You are awesome, thank you!
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+
