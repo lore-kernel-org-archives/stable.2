@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991326;
-	b=SVOYo0rvcYtsEYL2NBgkrixmiPtAWAc8EcXkMCXpAVsDadFv5RXaaGt1fKo0ndD+MCJS
-	 lI66CFtl3ceMAuBKbGR5MmA15uKfOCpT3g1yHh53x1oGHHy5eY2Yi9JUzV/yEVzY65LtJ
-	 inzLe3DC0VkZ0ESQoui7LJixe10QMoJGor/SmW7HNVpYgNP3zMVctMSk4nbsRHcd7Ojv8
-	 9LDygjvuZg//COuO3n94VdmWuAdLvK/z2Bm85RcjMO4qPX8YXVNRsQpZCQjt2f+USSj7K
-	 queXUPlDyxDzB/QHJ73Y7FzK+MScxUePWTUD0gtODeZQstDRuRCe9HCuT2sKEDev+Ag==
+	t=1796991333;
+	b=HBmdvZPaPqN7tEFJ00RLqeSyleLjWrcgSMeCZYLAy3nWhPqJ2WqYU9Ag3uCTxdn6RZHt
+	 JVrJ7ES2lZU7YpUJHBt//MX22GU85mrruuUwpISkagge0+bNlCWsQdWH3AR2dO7I3vKqJ
+	 f1QcnXOJyrVvPY5F2Hs9OW8uaVn+n3WTrBhSHlsOucN5Uz/CVvj5HEiZiwaGU0F11U2NT
+	 TDuSGDoB9r1j11p+2/S1XTeBk9QlQrlTdnC/oE927tRAPpoSYobmkOb1RMNQxvwjBptOD
+	 aG1FlYYRy6Kz4z+UL2WPNBpsJiNsxZserq0f+hwLsFuhh4AXDGYQfj07DmchbD6u3QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6Q1DAHU7fwVHnsTJmEDHIb/AJpJ1Xrs9dPh5Vq0CXZo=;
-	b=IB2cHd0aK1x3qkV9jTedYOCzj5kWOGV6WB7WvvO8HzUKd/ByWhSicowiGKtvbRudPLbs
-	 VxatYMMDAEWf10RzCsG5oV8xyG06eN5FIh5rMpQ/Q0ngWLWdCB8UpMMMWiQ5T+xH08GTD
-	 i+5ZHLmUY/W9eJzfUZgl0ciMtrc7e9wCrb9+n6AfWgxrVAmXfEsMq3wACrmIGu6KF1CuU
-	 NbmyAWYTtFfh/tpc0xFN+NtTFPRK9qSLKkLkBJXzr07OuJAlv2oGvhDXCDcqMBjovIKLh
-	 K9jaRXz36mRkQ604IVkvZwkfq4hM+bA1bj9B2IxJQVAd9rIwD7FsOKtC3lKMJtIuZ1Q==
+	bh=HnjlMEAMxlzQPx6fenvi3voX7unrVLNJ6/SCJocC4Rk=;
+	b=gku6h2IQj61TtIDTiAc3RzdsI2ke5C9POGjBZqltg1aS0a+2MyvWKMcVS/l+vCqBoong
+	 h/XCLqfIBVrY2ZDVu2+aGkbDqdIIraOA+ZIovg5HrL+RX52pTzk0U6WJ5BtgN8peTW/6v
+	 9YOyw5NicHFSgs4ORikbi5TYFIkf15QZibCcZOq+TJUp75mgj/LJQvwMYRMnuKJxo7Abn
+	 rSJ5/xvKrsIieFL4F91JR+quH2bC7Sk2+RFLj0AKSvBeJrSdO1N7jzV/r/DjH4YRFuXVa
+	 KWrmFy5VyuWsjO33Tq5wJIqKApRy1fh3KXTtGEcUfbdS9tkIMPZ6n97Me08JbLfIsqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRM+bjI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQCZN+qZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E36E606A327;
-	Fri, 11 Dec 2026 12:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FBA606A31D;
+	Fri, 11 Dec 2026 12:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ExRM+bjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FDD1F00A11;
-	Fri, 11 Dec 2026 12:15:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQCZN+qZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBF71F0092B;
+	Fri, 11 Dec 2026 12:15:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991325;
-	bh=6Q1DAHU7fwVHnsTJmEDHIb/AJpJ1Xrs9dPh5Vq0CXZo=;
+	s=k20260515; t=1796991332;
+	bh=HnjlMEAMxlzQPx6fenvi3voX7unrVLNJ6/SCJocC4Rk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ExRM+bjIg8OvM3wY/yS+h8qDB0AhYO/uRRS5H/zYWB6nXiI7RllzDGWgZTLnqZjks
-	 H+BPYUIctAOeCD+P8y3m8beA612x0EWgAxiFkFVviUASoPdiPa5389C6i+wabWRtWj
-	 zuB8DSWny53zSkR15pc36F2tG/1rGrSokstoOYBcVlwAtR6QF4nABSM6IWF2OZ5PiK
-	 QRNW7mHNPXEKYQSMm8TrfkJh3l4QvLOazzEt9c/3lJmwpHpFxBL6TVZtt4HTL8JrZa
-	 OlbPsviFGdnBIZdxayHAICTk4YFIxLMu9iD0OMsFoHNrIiyDmyfqLRw/WWMyRlqFzP
-	 By+e0smOZSquw==
+	b=MQCZN+qZb0JoLu5AU2LnmnURPG2NJ9yBxGFnO9Wu7PDUuyr0EhGQoYiA0HJzo4913
+	 M4V3Ri6fbVdfC3lGA6bds9telfVwppYKQjn6c5GobB8K2G/nhcVGzQ5aliCTMRbU6x
+	 5ckyaRogvxeAyCirzNpfoZtCdfGvlFjyoixVt/aPWnsVcFW1bH+zlkljrNqKEGW5+l
+	 1cqLVtcuEC1mavp6Xu/RZM/NrEJLjsbRKI+qLOe7A1xRuIoLXdE/jDPzz7EAobKRIs
+	 3Lmi9K+96ijr5PheUNXli4OrpFyGWD7aFhBHjk0dYO/n9EpxAqeFOkgKvY8Yve8Khq
+	 Gi/j40mXrcq0w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	David Heidelberg <david@ixit.cz>,
-	Shikha Singh <shikha.singh@st.com>,
+	Thierry Escande <thierry.escande@linux.intel.com>,
 	Samuel Ortiz <sameo@linux.intel.com>,
 	oe-linux-nfc@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 05/10] nfc: st95hf: Validate response lengths before accessing payload
-Date: Fri, 11 Dec 2026 12:13:28 +0000
-Message-ID: <20261211121434.3632213-6-lee@kernel.org>
+Subject: [PATCH 06/10] nfc: port100: Poison URBs and flush cmd_complete_work before unregistering
+Date: Fri, 11 Dec 2026 12:13:29 +0000
+Message-ID: <20261211121434.3632213-7-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211121434.3632213-1-lee@kernel.org>
 References: <20261211121434.3632213-1-lee@kernel.org>
@@ -64,149 +64,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-st95hf_irq_thread_handler(), st95hf_error_handling(), and
-st95hf_response_handler() assume received SPI responses are long enough
-to contain WTX, CRC, ATS, and trailing framing bytes.  Short responses
-such as a 2-byte error reply or truncated tag frame can cause
-out-of-bounds reads, negative indexing into skb_resp->data, and
-unsigned underflow in skb_trim().
+port100_disconnect() unregisters and frees the digital NFC device before
+stopping the USB URBs and never waits for dev->cmd_complete_work to
+finish.  An already-queued or newly-scheduled port100_wq_cmd_complete()
+can therefore invoke digital_send_cmd_complete() on freed digital_cmd
+and nfc_digital_dev structures, or access dev after devm teardown frees
+it.
 
-Validate the response length before indexing into the payload or
-trimming trailing bytes, while preserving 2-byte ST95HF error responses
-such as ST95HF_TIMEOUT_ERROR.
+Poison out_urb and in_urb and flush cmd_complete_work before calling
+nfc_digital_unregister_device() so no further URB callbacks can
+resubmit URBs or queue completions once the digital device is torn down.
 
-Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
-Closes: https://sashiko.dev/#/bug/linux-dc5823ce-ced2-468b-a4ac-589581c3ba99
+Fixes: 0347a6ab300a ("NFC: port100: Commands mechanism implementation")
+Closes: https://sashiko.dev/#/bug/linux-a9d5f13f-55c8-4ce6-8725-7935c97db758
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nfc/st95hf/core.c | 72 +++++++++++++++++++++++++--------------
- 1 file changed, 46 insertions(+), 26 deletions(-)
+ drivers/nfc/port100.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index ed9dfcc29dce..c70d929db0bb 100644
---- a/drivers/nfc/st95hf/core.c
-+++ b/drivers/nfc/st95hf/core.c
-@@ -667,6 +667,8 @@ static int st95hf_error_handling(struct st95hf_context *stcontext,
- 	switch (stcontext->current_rf_tech) {
- 	case NFC_DIGITAL_RF_TECH_106A:
- 		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC) {
-+			if (res_len < 5)
-+				return -EIO;
- 			error_byte = skb_resp->data[res_len - 3];
- 			if (error_byte & ST95HF_NFCA_CRC_ERR_MASK) {
- 				/* CRC error occurred */
-@@ -678,6 +680,8 @@ static int st95hf_error_handling(struct st95hf_context *stcontext,
- 		break;
- 	case NFC_DIGITAL_RF_TECH_106B:
- 	case NFC_DIGITAL_RF_TECH_ISO15693:
-+		if (res_len < 3)
-+			return -EIO;
- 		error_byte = skb_resp->data[res_len - 1];
- 		if (error_byte & ST95HF_NFCB_CRC_ERR_MASK) {
- 			/* CRC error occurred */
-@@ -712,41 +716,57 @@ static int st95hf_response_handler(struct st95hf_context *stcontext,
+diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
+index d1873d7af3a8..93d8e136283e 100644
+--- a/drivers/nfc/port100.c
++++ b/drivers/nfc/port100.c
+@@ -1619,15 +1619,15 @@ static void port100_disconnect(struct usb_interface *interface)
+ 	dev = usb_get_intfdata(interface);
+ 	usb_set_intfdata(interface, NULL);
  
- 	skb_len = skb_resp->len;
++	usb_poison_urb(dev->out_urb);
++	usb_poison_urb(dev->in_urb);
++	flush_work(&dev->cmd_complete_work);
++
+ 	nfc_digital_unregister_device(dev->nfc_digital_dev);
+ 	nfc_digital_free_device(dev->nfc_digital_dev);
  
--	/* check if it is case of RATS request reply & FWI is present */
--	if (nfcddev->curr_protocol == NFC_PROTO_ISO14443 && cb_arg->rats &&
--	    (skb_resp->data[1] & RATS_TB1_PRESENT_MASK)) {
--		if (skb_resp->data[1] & RATS_TA1_PRESENT_MASK)
--			stcontext->fwi =
--				(skb_resp->data[3] & TB1_FWI_MASK) >> 4;
--		else
--			stcontext->fwi =
--				(skb_resp->data[2] & TB1_FWI_MASK) >> 4;
+-	usb_kill_urb(dev->in_urb);
+-	usb_kill_urb(dev->out_urb);
 -
--		val_mm = cmd_array[CMD_ISO14443A_PROTOCOL_SELECT].cmd_params[3];
+ 	usb_free_urb(dev->in_urb);
+ 	usb_free_urb(dev->out_urb);
 -
--		result = iso14443_config_fdt(stcontext, val_mm);
--		if (result) {
--			dev_err(dev, "error in config_fdt to handle fwi of ATS, error=%d\n",
--				result);
--			return result;
--		}
--	}
--	cb_arg->rats = false;
--
- 	/* Remove CRC bytes only if received frames data has an eod (CRC) */
- 	switch (stcontext->current_rf_tech) {
- 	case NFC_DIGITAL_RF_TECH_106A:
--		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC)
-+		if (stcontext->sendrcv_trflag == TRFLAG_NFCA_STD_FRAME_CRC) {
-+			if (skb_len < 5)
-+				return -EIO;
- 			skb_trim(skb_resp, (skb_len - 5));
--		else
-+		} else {
-+			if (skb_len < 3)
-+				return -EIO;
- 			skb_trim(skb_resp, (skb_len - 3));
-+		}
- 		break;
- 	case NFC_DIGITAL_RF_TECH_106B:
- 	case NFC_DIGITAL_RF_TECH_ISO15693:
-+		if (skb_len < 3)
-+			return -EIO;
- 		skb_trim(skb_resp, (skb_len - 3));
- 		break;
- 	}
+ 	kfree(dev->cmd);
  
-+	skb_len = skb_resp->len;
-+
-+	/* check if it is case of RATS request reply & FWI is present */
-+	if (nfcddev->curr_protocol == NFC_PROTO_ISO14443 && cb_arg->rats) {
-+		if (skb_len >= 2 && (skb_resp->data[1] & RATS_TB1_PRESENT_MASK)) {
-+			if (skb_resp->data[1] & RATS_TA1_PRESENT_MASK) {
-+				if (skb_len < 4)
-+					return -EIO;
-+				stcontext->fwi =
-+					(skb_resp->data[3] & TB1_FWI_MASK) >> 4;
-+			} else {
-+				if (skb_len < 3)
-+					return -EIO;
-+				stcontext->fwi =
-+					(skb_resp->data[2] & TB1_FWI_MASK) >> 4;
-+			}
-+
-+			val_mm = cmd_array[CMD_ISO14443A_PROTOCOL_SELECT].cmd_params[3];
-+
-+			result = iso14443_config_fdt(stcontext, val_mm);
-+			if (result) {
-+				dev_err(dev, "error in config_fdt to handle fwi of ATS, error=%d\n",
-+					result);
-+				cb_arg->rats = false;
-+				return result;
-+			}
-+		}
-+	}
-+	cb_arg->rats = false;
-+
- 	return result;
- }
- 
-@@ -806,9 +826,9 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	res_len = st95hf_spi_recv_response(&stcontext->spicontext,
- 					   skb_resp->data,
- 					   skb_tailroom(skb_resp));
--	if (res_len < 0) {
-+	if (res_len < 2) {
- 		dev_err(spidevice, "TISR spi response err = 0x%x\n", res_len);
--		result = res_len;
-+		result = res_len < 0 ? res_len : -EIO;
- 		goto end;
- 	}
- 
-@@ -818,7 +838,7 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 		goto end;
- 	}
- 
--	if (skb_resp->data[2] == WTX_REQ_FROM_TAG) {
-+	if (res_len >= 4 && skb_resp->data[2] == WTX_REQ_FROM_TAG) {
- 		/* Request for new FWT from tag */
- 		result = st95hf_handle_wtx(stcontext, true, skb_resp->data[3]);
- 		if (result)
+ 	nfc_info(&interface->dev, "Sony Port-100 NFC device disconnected\n");
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
