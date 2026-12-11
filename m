@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797011455;
-	b=sktG9lgh5ewh9S17j+GyX21oJPGP7FAzH4hYXQZ5e+gUyzuGyJnZEszWANpo9/PZn59C
-	 llB36UJJT52+BkQx4pc8LZ6Z27tfvlayQVqZB9QQxMEAOV3PmelGY1DG3oJ3mnjKG8TxH
-	 KiRC6nzAhmAgdte2gs6gTyZcLryugFBo6FycspLrfkpym+XXWxonQSjnBZo5p5PKwzTmr
-	 tYq6oMrrqNIe+dQX/GHhNZwxdShuYAzdlqWMNKrlewjMAd/dLOIXWjTIZzmrMc8PAhQof
-	 YtCIRnCJh28fcDa7sJ7vek5rgK7UIKT7iwrpKLGfII4Cx8Ooz0lZLN6+PlRl3ZwGmFw==
+	t=1797011555;
+	b=BAK7nfJdJekNciCutE3WQnEDF22fuy1TzHBR3nC03qyX2ihWWsC+i13fCOHhSk4i6ppS
+	 8yjXw6MVHugBPsPAB264eR6i8prhtI+pIXPIAKSi46Tq7UCriBNH3mLYGVV0tJu/XUMh1
+	 p4m1TDEfJ20NjnnPJ0oN0qKCVJwao8yRDYQ7dQMB5LKkfm7jCSS4a+0lC6SX2dylAWGX8
+	 glRDXiVCL0Ly4mWOOQZgTvveo7GK8q5E/Kgjs2zl3lTuoNvhJ3B0JfHNqfZ0TPSKyLTMH
+	 JSeWwGVZ1s95RPaV8EQoo1UmTZKaLk0YImytMiCNfv0nf3J4Kp8ei1ShLspCJc2cESA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-	b=qKoXQ4TV3JWZIHYwHgceIdtVFc5tG6nTGsjDeUF44gxrcjHwDuaP1u2p16O67MoYnctW
-	 sJs9gdwuYDyAFIbJ5dE8uU/9ToukfAuVuWIK2rimH6L6gCyYh+lxNyPi79HHP8xtmDPgI
-	 CngFCvuuDpfMnbtYxtj3QOKKjpGj4weAi/s8pU+3tjthE8BHd1GJoN5SVV1ObJMBmcPdy
-	 ImRfDBElWs6G/TFwDYugoRP8UPHITJZHz11ynzcmD1sDk/lqSw4xk3ICXDhQVUvl53EGP
-	 19JsyJk+mgkCoU+PWkGdWIOZwJjx9JwC0VkK0ru2QhemzOMtAkDvUjL+DJyLQ6911PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011555;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
+	b=5PNE1Th5sU025oCVyVDCOg8TvA+QlqEiM3evXS3n7SwTsIpvtLrdaMV3eLkTiaRDIqgR
+	 4E+jMLjG7fcdw4Js5PUrOzMbwlywukWcqM7SpJpX4t9AHv5pb+A3Lt6GE3FKCJCU1LgTS
+	 WHHvuuBzkzEKRHHvwKl6FW+kbz4UcpaxHGXD8n41uf8kDtn+KbIuWi/TCpdbnA5BqSbkW
+	 /LIWcSNTXE8k/pFVP/324iobiI0+1Yomnw57TeEil+4Bb8Uv/jK9Y5ZIj+H/WHa67qKz2
+	 dMsljkfjuUcoZ398aSfUQaaNoR9GR1p3KWRzOd9DKgLuBAr7JIs6SyAAMcNNciWLdzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIL3G29o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwtWhJ4X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D84606A692;
+	Fri, 11 Dec 2026 17:52:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwtWhJ4X
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797011555;
+	b=Y6EL+RM10wLalaHG+zJ5bwPkgiTBRd2OOOyNF1qX3PrfA2D8XVaYzBglFtxpjpjfAghF
+	 unbeAjIPn4HYTS+9ft1vE0/1c/f3OkIn5/IR3SkAKIx8v17ZvlN3yA+QzmQ94gHgMrBEJ
+	 r8hU3SzCx1hlnlBM+Ie9PqQOo+XTZ2M6WkdGQ5Rxp4kN2SLQm1ToWNarWvkb3smUxgAz8
+	 osHXDS3yXe30qb9duxth51OLhrhKl/yL2D4T1LqCjRnf2RCSCorRV32DgfnnFZM3+OJJO
+	 ZjaPBAUwCnj8zY9/VnfQ+ViPfYlkg3Hf9YASw0RzSLeBcsKq6XAzkYky5ycK3+vTA5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797011555;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
+	b=tzsUwI/ToTU3LcY5aboeNserHWi7BwqTc6n7W8X5dmwTnv4fAWAVSJBG6dviOkrdGxgy
+	 ldDZpoei5rKiMOc2SN2wAaDFTFXpVsjfEYKOxZMU5eEGXgDLG/kxgKPCRdNzZOTB1/WE6
+	 6EypnztPkhhVtQzIT4CToAdN6u7Mxx9l+efuZrxlRDcfiOPgf3Oq37XG/b+JUW3EOqiji
+	 X5oWeLATnkICdMAUay3yrrNzDk510ZV4zYqDJ5frZDbgRxTMGmD4cxHCvxGvy2Qp0D0Zo
+	 1Q0NXTXk9fyg/18wxo1oWgD/x73Wy2+C3hcFZNwFT3bu4Qsu3wgdPVvUlMfMm3nOriQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654C2606A680
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 17:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 654C2606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIL3G29o
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so905495a12.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:50:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797011454; cv=none;
-        d=google.com; s=arc-20260327;
-        b=INbTNxC/CeXsTGQpyXWBoWE10BBZg0fovseBH0/hGzjemsK0YqNPqs9TR7CVpHGc1Q
-         ad5AdgQ+bWgkQrhbz4okAJEb60e2WWCMlwi96RSYhGGalybZWTAhH9IE3827ontRYCpY
-         Es2byLT5hLN7NnzJYuF9IIHNJwtBKAtfx2/ITkIQ3Ss5KpwpO5W438W+IQgYuSda4uFc
-         fEhIw7YFhPKYyrrjEQ4m3YY+WDJqHXLJP/pGYTRMXXm52Kt0IQa1lbdAskBqRLullH/+
-         kG1pwWHdEqVi9bPBan0x7ompqMfFn35PJw+OJ2GetXaXDb5mYuM6MB1acU/f8xIQGmZR
-         qofw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        fh=D4KTBT+0EVjMy/0sjomRaYzXLjg6ChYDhXK8t+/UTwE=;
-        b=GeJNGyC22iWJkiGXDYogymiorFq1e+m0/R1rIee782M1+U6t0uQAHi+RtDnzqPrRIr
-         ef28Xmc95sf8tdlKdwTYPAho3VomXbiTFVSogURjNlmafRiv2gT/jvOGesaJ6B8iWkHV
-         hFXxI0xwa/jtn4iM/mrzNrdswdkU+xP1l8rom29t//YkEGFUbzalUYdKYvyTIkxpUi7H
-         O6DONekJUiy06pY1aOH37zJPbiTCSev8ArNqx42xKFWY7rfq/A9rVAxuhlZ2AeIPs5Tr
-         cca9SdY930P96nibQ8A1oc87HaKnO90BZsFBt/fGKHSyZMPycjZ6pdgvhdo78tqQdX5l
-         UhVQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797011454; x=1797616254; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        b=zIL3G29oZJeSeWZWJ5he9lkKbUW8Ym1Dchi1qniCr6QQT3FQud1miTq+M2/qXetNjY
-         /Z1u1rXUPWjFIAvNfV0CENm7jFv2z7HOujliCHKpBXrjE1SzOHQbb4nEOeLpsbiUKuuh
-         8RXfX8vlTgMOZiMMsVWL686ReNrsjXLH8O5ZRFfFv0Se6Icr0YNVHiS6+0FqsfblB2+M
-         T8MVQ4k9Yf47gTVwet76bFvsHQ9RaunB+IFTOP5EezmvVa0PNuwUe9AiRiqQQbCdOjJM
-         LvCiGqL3yAlPu1IitTGzIWasvjBBT6mpATxdtkX1F+yjGuLBCVQTJAV0t+eIAhy2Kunh
-         2R2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011454; x=1797616254;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        b=STn3GKTzF6qrqw8X8dTD9Wsfr1/VdSC2YdahUmtZ0Tt0tTwacDS4FeCkWAfYQhRulA
-         GtW3Cf2ynqFB0W8ldpezQMDocjo+5oxoDxnCov8IMgQp8EdUbfFpl21cIbJ1TDTsy4OJ
-         o829IqNt3f6LKl8Vdn4bpj4wJt0ex2KQRkre7ryWEVV/040jQTp++INoFTu+P9ZQraHu
-         MiJ4xq8BjqPlAU3VTCi6XgItH5qRcWSlFY497ZLHv/7fN+EC9nrnoeUVIAOE/+jDkstq
-         U0hL3yqIktUNdl95aTDTvEnaIT8JBD5mGzqiN4B3sDvXbz2HJ3yD0Z2phk9+8AGFNnYK
-         Olrw==
-X-Forwarded-Encrypted: i=1; AL+hErEmD3O8GMyIAGWcdxxt2KV5gYjIgX+htmyA9kX3Gr0ZVbEY4WJs1pqTCD1I7c5niZUXmW+Agmo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvgNrIC7862DzWq9CMdFV3VcPtAa2ronwae6CNc+OLe7jPf8fU
-	akmo2O6lECWmLE1SxNSK+d2QIgBPhrq9cJM+O5yHFaiZegmU7d4w4yHEf0KUdlvofWyLSVVSztb
-	4wNDx1fLx1T5UU6+yc/4wM55KRZ7fxsk=
-X-Gm-Gg: AZFdTZcP32m93Ekh5vMskrT5cs0Z5/fASbhRX91HuS5P0cX+Ml5hS7eLhLJqeCb4KYB
-	33PWEHpjqONs3fiQH0QPJQ2aXcT39B71hpR8OWVZ/RhEO7ySNz9WzV9YNd9gWlQItLEyDPr8Kmg
-	aSA36swFAFR1/KwwTyOJvIUtQCfiD0GVdmxZfsrL08b0aLDSpBbLc7jVrEHYsrMYTeFFMEunNcH
-	ktvtVkpNRP9LhdKYFicJfxK+ybPFvQeIzQMYNeeckmWOncpEDgaFRrUn1g5PPETZBhO0nwVZOPm
-	d8+RYLyw9Z/8Nitm2UTp8FBkG8N2Jw1/eUuOKtbPs8cuVFQLK8wl5oYd6gN+rKzcyO6yTWsagpi
-	W8NkQWQE+y9oNUILxfiOuwhzF2KHdmSqfVDUdAGBwByi9gY3UR5x7Iu89o/PlEXNYErU9+1r1jp
-	ADm8Aaa+ZPgEttlp8ahv+H1odH9e2zXMJfZDiCcsbEN8S7Xpw=
-X-Received: by 2002:a17:90b:1e47:b0:3b4:1a5f:8664 with SMTP id
- 98e67ed59e1d1-3b8ba8a6ee2mr2793012a91.65.1797011453541; Fri, 11 Dec 2026
- 09:50:53 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id AE11A1F01562;
+	Fri, 11 Dec 2026 17:52:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011555;
+	bh=w8YXarTvF4OM/UPXC+D7nL8tDmGHp10VCu02dwUG0I4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UwtWhJ4X52a2o4moKI94OiYuzc/pmBryheVg+MA798u2TKFmwBzTbx2OkDlI3I5x1
+	 w3zeguKc4raxAONQx71F+WXrjovshQsnGS5kaNxEyVF8AAfFQXTfumBPAYJm6dWzt7
+	 SQu8o/vU8PJ/a6ENd1UIfwoADZY4DkkncyIHhHmmJ//Lw6t57+Qt/FFw9RlciwmOCp
+	 dixySgwFIBH5FX3Pw/RwvG/d6dZV5jW2fXH3VnbGZgN8F5bJNn7EUueDmHn0bbuAv1
+	 STt6NsPxt5yXsMenb3a7+nD+Yv9BcXztwoAm5uVp+lMirQxKpcjZDNoVhz0GaiDRD9
+	 ivWJNRh4rCgVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F5AD52966;
+	Fri, 11 Dec 2026 17:52:34 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v2 0/6] ntfs: compressed write fixes
+Date: Fri, 11 Dec 2026 18:52:31 +0100
+Message-Id: <20261211-b4-ntfs-compress-fix-v2-0-58a968045aa7@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,115 +83,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Sat, 12 Dec 2026 02:50:40 +0900
-X-Gm-Features: Aa3M54qdXU9wQwsQNphAtyv_08FmT5A65RXKeR1aowuQ_83iPHm8r4wDlrlg08s
-Message-ID: <CABFDxMEFnPLzk+soZMcXReaMmTqRJ128hF9-UvxFMFDQYUbdvg@mail.gmail.com>
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: kernel-team@meta.com, stable@vger.kernel.org, 
-	Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
-	Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OQQ6DIBBFr2JYd1pAo7Gr3qNxAThWmgiGocbGe
+ PeCbrv8f/68vI0RBovE7sXGAi6WrHcpyEvBzKjcC8H2KTPJZS2EFKArcHEgMH6aAxLBYFeQWA+
+ iacqKy4al13RJ9YF9dmemj36jiZmVF1oRgg7KmTFXGXk7uA7XmAejpejD9xBbRAadDlLw/w6LA
+ A5YNabWLVdt2T/m4KN31wlZt+/7D/YNa/XrAAAA
+X-Change-ID: 20261121-b4-ntfs-compress-fix-2e6f17734027
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3957;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=NjTF1dX6l4y98/rqxU2FpJr8cuotcuJOB3HSR9P4E2E=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmwZi4Q/QhmXwlfzTg4IZmM4tkroEK/2pTUGF2oVFsg8D
+ 2vdfd6po5SFQYyLQVZMkaXj/40Qn5Bvn5bFafXBzGFlAhnCwMUpABMResHIsPTErnPq09/kvzxz
+ UfjxlTkW7RsC9fz67j/1/nzmjUnr7zCG/4W1U2eVnAnU/7Wt+fV7l3OzHK+umL8mIHbd+985bD+
+ mlrICAA==
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-Hello,
+Writing to a compressed file on a volume whose free space is fragmented
+overwrote other files, directory index blocks and MFT records.
+ntfs_write_cb() asked for one contiguous run, got a shorter one, and
+still wrote the whole compression block there (patch 1). Testing
+patch 1 found two more bugs. Files could not be created in a compressed
+directory (patch 2), and an extending write read the pages past
+the initialized size out of the compressed data and failed with -EIO
+(patch 3).
 
-2026=EB=85=84 12=EC=9B=94 12=EC=9D=BC (=ED=86=A0) =EC=98=A4=EC=A0=84 2:03, =
-Harry Yoo (Meta) <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+Patches 4 to 6 fix the accounting and the error paths of ntfs_write_cb()
+and of hole punches. Compressed writes allocated as if they consumed
+a delayed allocation reservation, which dropped other files'
+reservations and let their writeback fail with -ENOSPC. A failure after
+the old compression block was punched lost the block. A hole punch whose
+mapping pairs could not be written left the hole in the in-memory
+runlist only, so the range read as zeroes until the inode was read from
+disk again. This hit fallocate(FALLOC_FL_PUNCH_HOLE) and compressed
+writes of zeroes alike.
 
->
-> From: Sang-Heon Jeon <ekffu200098@gmail.com>
->
-> If SLAB_STORE_USER is enabled, the requested size is tracked and
-> kzalloc() zeroes only the requested size.
->
-> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> the requested size up to ksize(p), which might be non-zero even if
-> __GFP_ZERO is set.
->
-> So copy only the requested size instead, like krealloc() already does.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-> [ harry: use page_size() instead of ksize() for large kmalloc. ]
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> Changes in v2:
-> - use page_size() instead of ksize() for large kmalloc.
-> - Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu2000=
-98@gmail.com
->
-> To: Vlastimil Babka <vbabka@kernel.org>
-> To: Harry Yoo <harry@kernel.org>
-> To: Sang-Heon Jeon <ekffu200098@gmail.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: Hao Li <hao.li@linux.dev>
-> To: Christoph Lameter <cl@gentwo.org>
-> To: David Rientjes <rientjes@google.com>
-> To: Roman Gushchin <roman.gushchin@linux.dev>
-> To: Michal Hocko <mhocko@suse.com>
-> To: Danilo Krummrich <dakr@kernel.org>
-> Cc: kernel-team@meta.com
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->  mm/slub.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/slub.c b/mm/slub.c
-> index d4a5985e8356..e27a3f00a295 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, =
-DECL_TOKEN_PARAMS(size, token),
->                 if (!n)
->                         return NULL;
->
-> -               if (p) {
-> +               if (!ZERO_OR_NULL_PTR(p)) {
-> +                       struct page *page =3D virt_to_page(p);
-> +                       struct slab *slab =3D virt_to_slab(p);
-> +                       size_t old_size;
-> +
-> +                       if (!slab)
-> +                               old_size =3D page_size(page);
-> +                       else
-> +                               old_size =3D get_orig_size(slab->slab_cac=
-he, (void *)p);
+The reproducers are in https://github.com/xerrni/linux-ntfs:
+tests/ntfs_compressed_frag_write.sh, tests/ntfs_compressed_dir.sh,
+tests/ntfs_compressed_stages.sh, tests/ntfs_compressed_write_errors.sh
+and tests/ntfs_punch_hole_errors.sh.
 
-Thanks for the quick patch, Harry.
+They fail on ntfs-next. With this series all five pass on a kernel with
+KASAN, lockdep and UBSAN, with 512-byte and 4 KiB clusters, and the hole
+punch also with 16 KiB and 64 KiB clusters. They cover
+the fragmented-volume write (kernel driver alone, and appending
+to a file ntfs-3g created), operations in a compressed directory,
+a buffered write that holds the free space next to a compressed write,
+and allocation failures injected with fail-nth at every fault site
+of a compressed overwrite, a compressed write of zeroes and a hole
+punch. The files read back intact in ntfs, ntfs-3g and ntfs3, and ntfsck
+-n reports no errors.
 
-In v6.12, get_orig_size() does not handle kfence objects. So do we
-also need to send 9ef8568bd7cd ("mm/slub: Consider kfence case for
-get_orig_size()") as a separate patch for 6.12.y?
+---
+Changes in v2:
+- Patch 3: check the sizes before the two GFP_NOFS allocations and
+  return zeroes when a read is entirely past the initialized size,
+  so that path cannot fail with -ENOMEM.
+- Patch 4: unchanged. Baolin Liu's large folio series has the same
+  change, and he will drop it from his v2.
+- Patch 5: the replacement is now a helper,
+  ntfs_attr_replace_clusters(), which punches with a new variant
+  of ntfs_rl_punch_hole() that keeps the old runlist intact
+  for the caller, so the runlist is no longer copied. It passes
+  ni->runlist.count instead of counting the runs (Hyunchul Lee).
+  It returns -EIO, as before, if the runlist is missing or the first vcn
+  of the range is not in it.
+- New patch 6: ntfs_non_resident_attr_punch_hole() uses the same helper
+  (Hyunchul Lee). New reproducer: tests/ntfs_punch_hole_errors.sh.
+- Not tested: the error path where the old mapping pairs cannot
+  be written back either.
+- Link to v1: https://patch.msgid.link/20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me
 
->                         /* We already know that `p` is not a vmalloc addr=
-ess. */
->                         kasan_disable_current();
-> -                       memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
-);
-> +                       memcpy(n, kasan_reset_tag(p), min(size, old_size)=
-);
->                         kasan_enable_current();
->
->                         kfree(p);
->
-> ---
-> base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
-> change-id: 20261211-krealloc-fix-f41f4f290c0f
->
-> Best regards,
-> --
-> Cheers,
-> Harry / Hyeonggon
->
+---
+Ernest Borowski (6):
+      ntfs: allocate and write a compression block run by run
+      ntfs: allow index root resizes in compressed directories
+      ntfs: read pages past the initialized size of a compressed file as zeroes
+      ntfs: do not consume delalloc reservations for compressed writes
+      ntfs: keep the old compression block until the new one is in place
+      ntfs: restore the runlist when a hole punch cannot be written
+
+ fs/ntfs/attrib.c   | 145 +++++++++++++++++++++++++++++------------
+ fs/ntfs/attrib.h   |   2 +
+ fs/ntfs/compress.c | 184 ++++++++++++++++++++++++++++++++++-------------------
+ fs/ntfs/runlist.c  |  22 +++++--
+ fs/ntfs/runlist.h  |   6 +-
+ 5 files changed, 245 insertions(+), 114 deletions(-)
+---
+base-commit: 188f19c76d418eae9e2f6064ec24f91fbf9aa786
+change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
 
 Best regards,
-Sang-Heon Jeon
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
+
