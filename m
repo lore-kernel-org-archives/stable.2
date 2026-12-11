@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018043;
-	b=4oJcdL40YXt8FEhS3ttvZGErHRpbQQmdLr5AqEQVIBywrd9Aus2iHjpjE3gC8osgPIVV
-	 UdR9bjLUzxOl9yuxiHJMH2l72R1YpWBBAYcCIpksA06x1HdT1f7urWTEppZPPBrW+s+vu
-	 jiVYCQIwEEOg4IpqwU+8euk4Mt7J9dp4D7wXtUtgRT9EzTvKrV78B2dTpYjgERAMgiO7J
-	 lSAg1XU1l/pvUDG8oLACFKlJuAfo9vIcGOdBKlrEncatvrW5dEdA1kTpbEm2wq7nFS78O
-	 8LBHF++/wW58NxZ+5yRGvOR7MFTGrzFK57A+wMwkE+oXqA9SHi/4u1dBHimGREVLKlg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018043;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZWjswxzj+qrr/hIl2H8vMi/1xCGLwSevUEJvNpY2Zts=;
-	b=hTfrD16YEplgPQnYNy5oXFoROtJyFfKSCIxXkPpOsgoEjVkPP2FDX+ratpGUVeAA4S7z
-	 IBOVk0K7rBA59YZjFgTrJAQW9BCQXvvm0181/ZSv8vSX0KJrv5JtbYPLidExwdDDrXDfv
-	 +GgL9y1tmVWGh8IziZP/qMstYkq6qHdYjAqf65IdjFTJuoY28arD+y9W+BYkfM6dIQL3o
-	 MnrDUOe25qfYh2PlxT4H1nskkEBWlVwgkQ+gOiua3pC6CjEy4EmlUAsHoTX4jABDNlr+V
-	 +fAngg3k/XPHritxqdSIcbRmEqKy+jwFfyioUkefEy4odb8ZSwlwc5bH/hZMwScd9TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=qhaxuTDq;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797018150;
+	b=l2S/JxE2G8CMZEDjBaOg8sHqsGsqgAHWZKNAs70McOVcjSYXYmV6bnvsUEFv/a7CvSnt
+	 WcDJJJP/blzYWHYABjviFA+8moUqxte4MUITL5gbJJOxtylx39mTrmls3dDcubk902EPV
+	 p5rNDLO/KBkLloxX998UF9TVa7O5lzyQPIefoCJJuOQjOivx2fsZuGa1ievGn1ECnNa+P
+	 Gvm6qwNjcsxfq3A1p0MYH/VPAf9dNkYbKsOfZ2ILeKEFaogLpl4PHm0uGa7NZoBqAsMPT
+	 fvS0frPKX4tqXoJfEJ6tA5Uh5U/ehu2FDWxOGD7E+QO4JnciNdo/HI/ubOM8LbJ7i7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018150;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+	b=XuDrYviRYfaByxI9e0UhoeMKpf4JFnQKaXZTFmQXLyYdRmy7ek6CXjjBVnSnnP7ekRc/
+	 6JivqZyql8FYl3X4MVchhX3slAfeuZIpRN9bHlEaBB2LiQmWdUaSWJJygjgjd7NINpOmt
+	 HkdcLIrKmLoQwYb4HeexX8Dc6TqsFz6bHQystrBmcbUzlI7u+AeiOQEx9BRm0zLgktQ5+
+	 mX+XgAFv4NL1pGX3B6JqOytC40ALDMqhscvSp5bM7JjU38AnimgK75udrilZ9ua3PXsuG
+	 jDDqA1fTTq2A1FE0UIUQ9b2h3LhPFbREfqMJHYRxuoHo0or0dxQC3x1eUCBLuWxxR8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P10TWkot;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D6E606A31A;
-	Fri, 11 Dec 2026 19:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1779606A696
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:42:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1779606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=qhaxuTDq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=ZWjswxzj+qrr/hIl2H8vMi/1xCGLwSevUEJvNpY2Zts=; b=qhaxuTDq+a6PQdIjbzoF/Mqi1f
-	2Kwt6zuE/7ywF7KJExkGNDOTLDc35RzlPGJhAef5UUjfQ3upjpjXSgayLyBumGfzG024v5Jim7tht
-	AsH7eoQhTAN66fQRTf9KdPj8F0caq1ENZHUL1J902/RZ0jyjKzzDwhsFD6tVScs9M8LjGZ6L0N6I1
-	h3ihfluEH27p3a35XCkic6Y8QrzYQGwcJgusjELN0DMBayEF7tK3JKptyzEOupXk4IJJ1i/xm7Xx4
-	zq2yo0XzrKMdZ1yGrjbOfsWC/syYqZkxtPyjd1KMKruxzN+JBzILMakyUpunMAACMkXH1bf19JBdu
-	3B2nL7reAqje+LdhWS0qs5C6Ef+aL/mqP0Bxm+zdX76jOcAkhFlk1tmaorbDQ2pc5bCHpBs7mkP0P
-	y4aAD1acO2tjMpcpYHxyB/pg5okGoHi+9XImiBmDJGvD2v+YIR8YDf1VhMo7vnrJSi5DsnD7g2LPJ
-	eqnxI0D5y7dJotDloyrLGYUR;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xc6Ts-00000002HzI-0Pd5;
-	Fri, 11 Dec 2026 19:40:36 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Wang Zhaolong <wangzhaolong3@outlook.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 19/19] smb: client: don't share a byte between the mid flags
-Date: Fri, 11 Dec 2026 20:38:17 +0100
-Message-ID: <2148b6b38be4ad1cf140269efc2b2b0f8349b49a.1797017646.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797017646.git.metze@samba.org>
-References: <cover.1797017646.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P10TWkot
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so8794831fa.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 11:42:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797018147; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lmMRGoBcqQdOQL21/ZeREtA8FL8i6HPzrE3RQyX0xeA1V1/bQvHH+PNECwTVe/tt2x
+         tOTPTRn6Fu00BJkIv6HR5seTO0C181vMvYjMDv760wgEKooYhKRfqRQ9GdOcdO1FN6AG
+         EEluekohjp/4BaW71UC6r783oMHQxDgPOxD3Y1+49KeIP6PnBO6wxux5CiVcxMGqYmPm
+         PwSqOJZjJMna6OAboT7jKTOeOIyLXYD0AkDVJ9bvsFyOyLjDtcMto96fLzJMOvJg2A5w
+         CO4UN4yqMqsSVGE7p1GpvrM1z/uX0nD5NMgV06M4pJD7Nkv0/TT5FxXoPXW7jWJ06ChW
+         MeVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        fh=lKVeMkq76tki+BN5nxKAr4Yrd5EzmLHeOGgcIlm1+2s=;
+        b=EbnLXCiRCkVi219NGK5oGTkoSMrmCM0zdqMcY51ZauscaJZKHeJaGrOl+7mb1shhdF
+         yqzSQhuXxVtodR8EO3UWhKlAi8QZkq9PTqbn6sEXKSUf7PMuQtzAnUlmp9afJyeRzC+B
+         GPt6DbiT/cF0VigecGLR0cBudfPCdPTTsd42f/pf87sO8Zch6Dcazq28g194MHy94J39
+         BJ9Eif06p44iqdEwdG0s9yns+GTknUhkYOc87V4xV0cLMts/+DpYyFubtzFudHr2H8+D
+         3ywP5/lrGyOH3sSKl6m1IRLJeSTIq/7QMABWTSB/l8zNk2BL+wQO8luyGiOoShRP4I9+
+         nTNA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797018147; x=1797622947; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        b=P10TWkotffMEmPNc8Sy3mgq84Y7g0aceT590k6YyzE7GPEz8RmdA8a0aNxpCqZX0Q4
+         +hivBEtac52RPOiRujrjbF6+rPadfkevgZX8Pm5i0U7a1cUYK1rtNMXTxnPEaoEH6B9x
+         3gJpNySevJFbzJIV38zcpWdOAScjj5ZGuzN/5c/NXPHUNjgAfm1YJbTdu5eK++WQsngb
+         93G1NZzQV/6ab3pzQMn1lVrDS7+nz6QAzWF0JDEWq62ptQ2YjpDzibsXmkhqmLhbxcDT
+         JPCZLuIm5/EJWtVk5ArKMurZv1oUJEhOAx/qllUAU9BT9knh0/ZoL/97Jbi9K0AKzy+q
+         KdVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018147; x=1797622947;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tmLiay73sz4a2WK3+boxQsr0rse40OStBtSPB8LOr10=;
+        b=pC2dsedj5DjZq6U7nzqzujexF2I98OuFX7VXD917XiFdHu+lOMYAmnhOTrb/9EV3d3
+         jibPivPczWM7L9du+y3b+md6+4T78yECYSL/X3O/ExVQdVBedoGN3MRAm15QKyFd4SdQ
+         wgnCCQRAyNyI84Hrl8QrU8p6O48CfYO1U+g9L88liaZ3WJYW8mgq4o6M+gRPAM7UE83z
+         H0kqCaBNlGpb6aR+uC5p3DEPaUxk/qXYxMhm6h4mTif9LCQf/Z5mit9PKZdI0oWZ80BN
+         wm7d9W6tRwxaDs35wSzzJrbt2BCUwQCS+mxRs2H7boJLfdnhBcxDguwugqqDP/MdLAdv
+         Rleg==
+X-Forwarded-Encrypted: i=1; AL+hErEhwZC5LS3vLeWd96hLvO8J1EEvQ6LlQ051Jje+J6CIsPZ8uax8HaJbS7Cr69gf8+lAliik+FE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm2ePvdDtNZym0JqEGN34KrzKP8xvXJ9ZNXDpFdEu4r7/xm0Ap
+	TJncRW02s2D1D+fomfZgrlSOrAVZluKKri0XMvJD2LmCcPWfmwC1CTAw4WieXyj38kXjHKWGPX3
+	dZX1efWgiOQPdwFrXjvlE0bKmnvIW7H3n3B0T7vPi
+X-Gm-Gg: AZFdTZc0q8zLbI27ij4YAq8CL8g9kZgsF0uWDEHtKCKF+R5LftjSlIglrkiSC4R5tLI
+	vR7PN2jZe9waKayeRrtyJVtP23AgUZONTcSduo9J4teQisEj2lbji+39ZydNFlyQ+rjM/uF+kOI
+	ifOFJUty7EnM8kx64JHo9WoQGVhVQDM+I1GO1N84tN3UcFSNC0mWWqSH8CpLyh+1bWyr5ZtyC89
+	rm2o8rFN5ZOVZPL6zXxHAHuJfqg/RG3iQ0S3gi4BL18F7kjNbWJWP4Lv5F2Q5T0Cki8PzKejg1X
+	Ow6d7Pbi/th4LuKJNp6jRHl61+5TtKorhWuVTOhGU0ZOiS8IRnmn+S1clw2qlpTQRDc6tytRis5
+	cEhsG8ePlA2Qyku4UJpSj96CJ9RHAbC3Fr835RpNI/LAiGWeOZPkbcNSflK5uOib5HJ8YISsaDs
+	n9fQ5W1AwZkqZe4TIxc/A31ImtytpK4fXuNdWJLubWGCGu
+X-Received: by 2002:a2e:a903:0:b0:3ae:25c8:dce3 with SMTP id
+ 38308e7fff4ca-3b4115bed06mr587911fa.0.1797018146708; Fri, 11 Dec 2026
+ 11:42:26 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,84 +105,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261211002150.826553-1-nilayvaish@google.com> <axw2cp8WM4Pohou_@arm.com>
+In-Reply-To: <axw2cp8WM4Pohou_@arm.com>
+From: Nilay Vaish <nilayvaish@google.com>
+Date: Fri, 11 Dec 2026 11:41:50 -0800
+X-Gm-Features: Aa3M54rauu1VckkLERUdyzxT08waRmlc9hrxmf5N3zWbZZjvqMMor1UGOtoordE
+Message-ID: <CAJm2bjo+bvSHqb-+JJxMbPiGfD=vRNqng5ojfGjG-CyWMB9utA@mail.gmail.com>
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a
+ hugetlb folio
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: will@kernel.org, mark.rutland@arm.com, david@kernel.org, 
+	yang@os.amperecomputing.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The flags of struct mid_q_entry are bitfields, which share one byte,
-but they are written under different locks: wait_cancelled under
-mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
-multiEnd and decrypted by the demultiplex thread or the decrypt offload
-work without a lock. Each write is a read-modify-write of the whole
-byte, so a concurrent write of another flag can be lost, e.g. when a
-request is interrupted while the connection is reconnected:
+On Fri, Dec 11, 2026 at 9:44=E2=80=AFAM Catalin Marinas <catalin.marinas@ar=
+m.com> wrote:
+>
+> On Thu, Dec 10, 2026 at 04:21:50PM -0800, Nilay Vaish wrote:
+> > hugetlb keeps its MTE state in the folio flags only:
+> > folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> > leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> > every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> > which tests the per-page flag. That is false for every tail page, so
+> > only the tags of the head page are saved and the tags of the rest of th=
+e
+> > folio are lost across hibernation. page_mte_tagged() also warns when it
+> > is called on a hugetlb page.
+> >
+> > Decide on folio_test_hugetlb_mte_tagged() alone for hugetlb folios, and
+> > use page_mte_tagged() only for other pages.
+> >
+> > Tested with QEMU (virt,mte=3Don) by hibernating to disk and resuming wi=
+th
+> > a tagged 2 MiB hugetlb page mapped: before the change the warning fires
+> > and 511 of the 512 pages come back without their tags; after it all 512
+> > keep their tags and there is no warning.
+> >
+> > Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+> > ---
+> >
+> > Notes:
+> >     This patch was written with the help of an AI coding assistant (Gem=
+ini).
+> >
+> >  arch/arm64/kernel/hibernate.c | 10 +++++-----
+> >  1 file changed, 5 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernat=
+e.c
+> > index 8c39863d2d63..763ea1497ec1 100644
+> > --- a/arch/arm64/kernel/hibernate.c
+> > +++ b/arch/arm64/kernel/hibernate.c
+> > @@ -286,12 +286,12 @@ static int swsusp_mte_save_tags(void)
+> >                               continue;
+> >                       folio =3D page_folio(page);
+> >
+> > -                     if (folio_test_hugetlb(folio) &&
+> > -                         !folio_test_hugetlb_mte_tagged(folio))
+> > -                             continue;
+> > -
+> > -                     if (!page_mte_tagged(page))
+> > +                     if (folio_test_hugetlb(folio)) {
+> > +                             if (!folio_test_hugetlb_mte_tagged(folio)=
+)
+> > +                                     continue;
+> > +                     } else if (!page_mte_tagged(page)) {
+> >                               continue;
+> > +                     }
+>
+> Thanks Nilay. The hibernation fix looks right. The bug goes a couple of
+> years back, so I think we can leave it for 7.5.
+>
+> Reviewed-by: Catalin Marinas catalin.marinas@arm.com
 
-CPU0                              cifsd
-__compound_send_recv()
-  wait_for_response() interrupted
-  spin_lock(&mid->mid_lock)
-  load byte (deleted_from_q=0)
-                                  cifs_abort_connection()
-                                    spin_lock(&server->mid_queue_lock)
-                                    list_move(&mid->qhead, &retry_list)
-                                    mid->deleted_from_q = true
-  store byte (wait_cancelled=1,
-              deleted_from_q=0)
-  spin_unlock(&mid->mid_lock)
-  delete_mid()
-    list_del_init(&mid->qhead)    <-- removes it from retry_list,
-                                      which cifsd walks without a lock
+Thanks for the review. 7.5 sounds fine to me.
 
-Or a lost large_buf lets __release_mid() free a large response buffer
-as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
-which leaks the handle of a cancelled open on the server.
+>
+> While at it, could you also have a look at mte_dump_tag_range()? It
+> seems to have the same problem. It saves the tags for the head page but
+> skips the tail pages.
+>
+> There's a similar check on the !write side of
+> kvm_vm_ioctl_mte_copy_tags(). It gets the tags right for a tagged
+> hugetlb folio but for an untagged one it falls through to
+> page_mte_tagged() which warns. That's just a warning in this case, no
+> tag loss.
 
-Use plain bools, which are written separately.
+I will send two patches to fix the two functions you mentioned.  I
+also went through the other callers of page_mte_tagged()
+(memcmp_pages(), __access_remote_tags(), copy_highpage() and
+arch_prepare_to_swap()) and did not find another place where a hugetlb
+page reaches it.
 
-Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
-Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/client/cifsglob.h | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index c9d6fe90a3a1..438c63a938d5 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1781,12 +1781,17 @@ struct mid_q_entry {
- 	spinlock_t mid_lock;
- 	/* got an interim response, under mid_queue_lock */
- 	bool interim_received;
--	bool wait_cancelled:1;  /* Cancelled while waiting for response */
--	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
--	bool large_buf:1;	/* if valid response, is pointer to large buf */
--	bool multiRsp:1;	/* multiple trans2 responses for one request  */
--	bool multiEnd:1;	/* both received */
--	bool decrypted:1;	/* decrypted entry */
-+	/*
-+	 * No bitfields, they are written under different locks or
-+	 * none, a read-modify-write of a shared byte could lose the
-+	 * update of another one.
-+	 */
-+	bool wait_cancelled;	/* Cancelled while waiting for response */
-+	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
-+	bool large_buf;		/* if valid response, is pointer to large buf */
-+	bool multiRsp;		/* multiple trans2 responses for one request  */
-+	bool multiEnd;		/* both received */
-+	bool decrypted;		/* decrypted entry */
- };
- 
- struct close_cancelled_open {
--- 
-2.43.0
-
+Thanks!
