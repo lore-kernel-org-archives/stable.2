@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796947740;
-	b=q6yOA6PGtyGRIlSWl6FhGwnG8iNy+gfU8ABwg85Yy1U/X6s1rcILTP5EViIKwCe/1T/K
-	 r/athGI57OHeQ9DKlYwZJ+fw5s5eznFoN7yTNMpmz5jeU23HNt/pHpYWoGcVyNz6Q+lv0
-	 etbBG009lquGEalvE+OT0mQht6yMWydOeoZ84OXMp+mkTQqlUoqj1IXOOfnzcwLIdQSNm
-	 3FRxKzNq3z8TAHw3YLqHGW16YOp5l38ZYw269BVCmiw4QajpQ8zzr4DmHuD1HlV/Et8HF
-	 w6yRX6ZqGERyuP64nvVDZqdRJOuybW7dP0StEm0F8xCj29rfcCEd9kv2FPpvqH/l0fQ==
+	t=1796947996;
+	b=wG6B0yjkTzJ4+op2XHUFciOez/bQVwWGD6vNmt8SZ1ngAOhgMFg7no+/x6x1cIQzatnZ
+	 73ndYpdv347gjg6ERxWGKaZSb/+Cilku9KBKxldCcHfCKe4IL5AVeZviTSyGsDE8gHHAy
+	 LwN9k2xjt2YUiEsZ8ixGxM4mqeLEYMdqkm/WuJMbUfQpRUGu7lJ2Z9lDgVJ6kM0IHrA9/
+	 +2dIJjE6JMa50gAyvAyIOykQBA5z5VHA9IvB/CjirQSDrUL5b+aia4SDsh40j2aotSs0y
+	 FbutPVtSezOxgKCBTqVUyRBP8qTWMovNYXKZ8Cwj11aQrjnCkIIRZtNQI4M8iXjOR+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796947740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796947996;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-	b=EZ0kuFYg0pegsu6pxMY2kaqd2MSKtzIKWPh8bqYlU0xtlciNfX3S/Y6mjuE6zzU16H/J
-	 bQsWr8aFnll0QCTRn4eetxNSsQA0Jjk8w4eZB7+3q9et2MoPCFEVaTnOmQ6dJc+Mlvc/6
-	 PG9XG0qR8TMpW8uO6cfUwjc2v0UDytSv1BLk/0X4u/drlgMzoEv8MxcnBsyz8blLUgWZd
-	 Rm49oKDCnhEbD9+ta1yuTDFtRxo786DcURevFZ84epqAr7Q7W4NlFTvhds4RjcFsvGteN
-	 8vAEtVTAltIi0o1lUHMGiD4sHj1EQVffmJZWkwoe1p+dPnQEThNJM+Wn44SvqXpxb3g==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
+	b=LaMfmWD3YoCgu1XKepBYIWIipb47UMSUs5H+oilWhZwrLMe3Pg8gWa3d2NsGJX/t5Sx8
+	 1+MIO3104m6aSiIydvc868+QahBbf78oS7KtJRVtApCbMfJ26dUP4AtjmYziyMRVr9Iwb
+	 Sn7B+B3qNXXsLwoWl1JfOLibR0WOVDzOE4DFkA9hex7Zshi9aWlyr99QAr0S+E7wOK9Tz
+	 UmjJZvH+nragt6JsE/Lr+0FPzRInXA48MhF74hdTxYaX8YKQ475NQUQMSONSWVRShsPvo
+	 hlMBWd9Gd3q8TIxgq3n8/qCK63G5IZRSTGeAsXXEQ9XBcUboa0oS7vtdwjbucip4v8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pexA6wRc;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rDEk2NxO;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43AA606A325
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43AA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009FC606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pexA6wRc
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0426a65e0so471185ad.3
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:08:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rDEk2NxO
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so2827835e9.2
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:13:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796947739; x=1797552539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-        b=pexA6wRcpuLO4z9MzhgO6dad5LO8m3wFQxWCX1/sZD9h/Q3q7M1C0FsTy0w7ycCcYX
-         cDXDMxQXtJ3K77WlEMMIfu+LQc7EkIY7w1b7KknuHvfKwTn6rh7ul/Ysc9g+9qzie9Vf
-         FR4f3iJRN5BA0p76aNdK+zB5FzN9TbHB69iDnbF1GizDsm3wUhi1lwwv+8oKaZhDzCY+
-         /p1HJYkkvapl3shBWH/QQTZExs3EHDQeCVHVqme6Q9cEMGTIXMztpJUIEXrSNwbZZL+j
-         hBMVPlhF5QQGnnxj6YNJwkH895XuJvvH67p/PQcZDAljcbkuFP5ZV/Sn+rbXG+qSZnej
-         hz3g==
+        d=linaro.org; s=google; t=1796947994; x=1797552794; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
+        b=rDEk2NxOvPqVtfUYhrWG3QmXtEkUtSVupaNjA7kMk6kTta8cfyCYzT6uN9awXo4R2x
+         G1Q37Qo+3G//DriCrXUTUjoIzIohY8S9dZtJgXKjU5R/AYCm8ETfgIYQZCUyaDPKqPCC
+         Cxlx+o9kG7FKNb2lk7ZJkW2WVj/jW8cMij0FDwYBXU+0F53hNx565DXCgs+mXiWJb4w5
+         ZiclbMTzdfpYseDai784Uw9BgXOaMZIvwt+o46bKHBN14ny1gZUaRzkKR0rDKc9b+lMU
+         /FqGo7qkTT4O943CJBIiFW+iZKn//hMXTVAEQ9e+BjoVXS5iTJ2hC/K9oBTT5CXCCtmo
+         YQvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796947739; x=1797552539;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796947994; x=1797552794;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sr09AYubpzFYL7kTTiutmt8mBOGrYc4yuW1JGTnwqPA=;
-        b=mN225ryDYDro4ItWTytLjawmfI4ndJaOthKEQqt24IZfnUH6tOC9KLmxt0BcAvtdk2
-         Pr9NWgyrXk3vRELuuFUwcpYtENvtN+hyG2pnMW1dEHr/4Y4K1VZ+Km++zgUB0eorIsGQ
-         U2OJWiSNm+pPjCf0AlW+L7ZGpgK29HD905QP543L4cfmI9lILKZzHVms/nx2nL/xs3cV
-         yloYRGkwfGtfjC44aEbYXT808i89pfURNe72jN+cVBRvqeYAq5T+Tz4I+fYuzJrRBLS8
-         MUW+Fac+dsjuHx91AKJww3lBsV5J2LuMq492PAQW2AUH36Ybk19nEgFw8lcHKdma2fKX
-         1Itw==
-X-Forwarded-Encrypted: i=1; AL+hErGTf6U/v3LL9dLzfGaftwWNpScUfto6q0OhAWH6X/rNFrpqpHZRKb03j3NKAaGO/o/BcPkLg0A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4Ko4Gqatpzbrja1ohxWFDRthhOoPYklE/EYbeExclDsgpZHPA
-	zxRk7kL9qrlEB1E53bH7dV5/Vsex/itYGOjtd6e1KMzFTn2StQ4SNt+A
-X-Gm-Gg: AZFdTZdQpwuSRllezC5ilJJ3H5F8DOtvJONV0beMKXML9FvYVaPA50aWrJgzJZl8HKv
-	MK8khLTmttA8NIVrhLJsYdjwlW4WjsT2sEwWEWQJjK2AzTdK8AjKKBaiC/+6/CfhoWrNU8kng/e
-	oaW2rfuptmR7gvpIMXIQ5TsriUzkjDGZ/DLnH+PlMoG4lAxFZV2fQneMGq3nSyqIONi4SoS80gR
-	BkUUIU3ML15/F+uc+t7tW62QywARA6bfMd4PRZBAT3kRVFEY3g6Rm01UrJXy2I/dPApi6dKL4J0
-	TSoFzXp2dOOqRSqlLZTcEfiWrHe/bXCVDHXpeu7nzxBZqgmrDQDe5EZNtCMnrCNS1pZ5Ah6/m0L
-	zN+0KJQajzje2gjg1qGLoFx7CB6xRGiJwdBf/KTbI8v+hdI3Li5IHiPgfESC43s6ix92+I7Vvpj
-	mCzHDfq8e4JVJDx7oN/nwBytO2n8f25skSmReM6VCy5TVw9ujM6OeDkGl60Kpl68GF8pu08PwcW
-	d++c4RDgaFGWGZwSiPAlk80cRMhj6YfFjQWhaBOT6HnNUGtyqIPXIdq+ECSl6UzZyQtsH9vF3mC
-	XS5puxRT4pq2XmxSe2FeQfEPChw7rAdTZmk6dQEVXXXIA6zD6bMl3Q1sjPaPZBC9kuaEldys88I
-	E7U0A+3gvjyyg+7w=
-X-Received: by 2002:a17:903:1cc:b0:2f0:22b2:bfe2 with SMTP id d9443c01a7336-2f47b8fb99fmr8843235ad.31.1796947739058;
-        Thu, 10 Dec 2026 16:08:59 -0800 (PST)
-Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990b4dsm3169305ad.30.2026.12.10.16.08.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 16:08:58 -0800 (PST)
-From: Chi-Wen Weng <cwweng.linux@gmail.com>
-To: jic23@kernel.org
-Cc: andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	benato.denis96@gmail.com,
-	linux-iio@vger.kernel.org,
-	cwweng@nuvoton.com,
-	cwweng.linux@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iio: trigger: Initialize pollfunc IRQ to zero
-Date: Fri, 11 Dec 2026 08:08:16 +0800
-Message-Id: <20261211000816.2455201-1-cwweng.linux@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        bh=3EMljzbK19GuyOU/3b3tYw9sEjECM3HHLqOzwQA+h/A=;
+        b=1WSOf1wnSh9ubWZ+ANtsFTCePSGadc8StI29afMVyOA99HOUHNzJC6rKzJ7A7mCiUR
+         Vc26uCQHOJOTA4bngLr/H9DjL5zt7DIrSC7nm1SEl0gU8OAIPQiDW3fLbiRx2rKHTOea
+         4VqR8WUOcJ8OpQyNyG133wB2zr8itG8YUYPgY3SA2sJuqKA+OTgMEVGjwczroPH3URBl
+         mLfDnElgtlpvBnxd4w2hMJOd5QcLrbQPr4+M8s1NuOnt01hcATRkoETsukeLy37TiUX7
+         /C+kcGUpmR89hXqnNxV1E53MuEIxNbsHLGzeXPp1kdFBSNDN1bu7dxcVnPxzpM24OZIt
+         OB3g==
+X-Forwarded-Encrypted: i=1; AL+hErGsLuWfX7DkhfF5fFuNY0yUpBkPFazziN3AbMGsmPgTUgqBGhUW+GR3lLV4oGNeMJpYZ8wT0ao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9y1MG79fzf4oWKe/jmcxYEpCYCoFvs4EYrvtYEoDrTMy1pAkT
+	/kpftTArgKWldmjVxWCYTM5aVNqb9bJqeeJq+DS5gh5DZZoKiqmH3G9XubiIy+dYybI=
+X-Gm-Gg: AZFdTZdYaSbzKKntKWpbFB7Sj9GZhAKfAVKUFA2npF6GVDXbN1YoL/9vVaI5eaxf8tg
+	eabHmOmkEuALR2HRDx3EkAFMVUW0a/ZuX+DCHGFJPx/1PM+/zPnjUn2YbCrW70/XkXO39GC6EWX
+	ErR8ZBM35H1CAoB5wnsxfzdLuCKmwhcjcf1ugmfwehRXn8jUwsISUsBBQ522J3ZbxHSXnz8jMw6
+	fnz6ghIcR0tH0eD3p7nonseQTAmtX/OpCptTb66HzmrKokQrl9NbITh1Gk1ZBt+Tz72CJIl9amw
+	gjX0wcIjbCtOopMhHNSZnp4lQ/9fyCG9UjpHVEEJ+enEmUlVU+LjgpP7f3EqhNjIerXDMfI0Sh9
+	7/prX+Byz4Svonq//g+kWMtQXrs+dE36SYwXvd17wPoHxHLK8CraLa+Q8zwPpT8NKVB7Tavco2H
+	PyD/oXH+XjZRKewZq8gfza1+wp8nzSMt6GgSN4QJSWmF6WPmufFViVCJknxz96HKwqVMXcx2YvN
+	UlAqYPyYkcv5T/ByFAXqd32Xz7bniah7uIiY/534IWbxXhg/YeP/D2xCfWjs6CGBc9xViza3O3Z
+	EPH9sBJ54x/VmfD8BnN1bbKACRD/Pll/T4w0JfXh
+X-Received: by 2002:a05:600c:4f15:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bc279f9bf9mr16466205e9.8.1796947994170;
+        Thu, 10 Dec 2026 16:13:14 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.173.20])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7acc02sm5585895e9.14.2026.12.10.16.13.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 16:13:13 -0800 (PST)
+Message-ID: <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+Date: Fri, 11 Dec 2026 00:13:12 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,44 +90,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
+ does not become ready
+To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Vedang Nagar <quic_vnagar@quicinc.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Chi-Wen Weng <cwweng@nuvoton.com>
+On 03/12/2026 10:22, Gourav Kumar wrote:
+> If the firmware does not report ready in time, core init returns an
+> error but leaves the core powered, with the firmware loaded and the
+> queues allocated, and the state set to error. The next open only resets
+> the state, and the one after that repeats the whole initialisation on
+> top of the old one. The queue DMA buffers are leaked, clocks and power
+> domains are enabled twice, and the firmware is loaded again while it is
+> still running.
+> 
+> Deinitialise the core when the wait fails, so that the next open starts
+> from a clean state.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
+> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+> ---
+>   drivers/media/platform/qcom/iris/iris_core.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+> index d558475986ff0..e9b2c11f255ff 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.c
+> +++ b/drivers/media/platform/qcom/iris/iris_core.c
+> @@ -98,7 +98,11 @@ int iris_core_init(struct iris_core *core)
+>   
+>   	mutex_unlock(&core->lock);
+>   
+> -	return iris_wait_for_system_response(core);
+> +	ret = iris_wait_for_system_response(core);
+> +	if (ret)
+> +		iris_core_deinit(core);
+> +
+> +	return ret;
+>   
+>   error_unload_fw:
+>   	iris_fw_unload(core);
+> 
 
-The suspend and resume triggering helpers check whether pf->irq
-is positive before operating on the associated IRQ.
+The git log doesn't scan for me, in particular looking at the deinit() 
+function, this will unload the firmware no ?
 
-However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-the pollfunc is first attached to a trigger. Calling these helpers
-before the first attachment may therefore operate on an invalid
-or unrelated IRQ.
+void iris_core_deinit(struct iris_core *core)
+{
+         int ret;
 
-Initialize pf->irq to zero when allocating the pollfunc,
-consistent with the normal detach path.
+         ret = pm_runtime_resume_and_get(core->dev);
 
-Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
+         mutex_lock(&core->lock);
+         if (core->state != IRIS_CORE_DEINIT) {
+                 iris_fw_unload(core);
+
+                 if (!ret)
+                         iris_vpu_power_off(core);
+
+                 iris_hfi_queues_deinit(core);
+                 core->state = IRIS_CORE_DEINIT;
+         }
+         mutex_unlock(&core->lock);
+
+         if (!ret)
+                 pm_runtime_put_sync(core->dev);
+}
+
+BTW it looks extremely dodgy to unlock the mutex resume and get lock the 
+mutex and then deinit.
+
 ---
-Changes in v2:
-- Remove the blank line before Signed-off-by (Andy).
-
- drivers/iio/industrialio-trigger.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index 1078ffa8e06a..f4bfcf470713 100644
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -386,6 +386,7 @@ struct iio_poll_func
- 	pf->thread = thread;
- 	pf->type = type;
- 	pf->indio_dev = indio_dev;
-+	pf->irq = 0;
- 
- 	return pf;
- }
--- 
-2.25.1
-
+bod
