@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997013;
-	b=4XEsuFubuH5NlhLeU6srkIKyj+FKrmdRYj8OWh5Z+nMz1oJjfKQMN0E/NVaStNVLxBLj
-	 YmOn5DM8S/svMN7hPTTPGP7Mjj1t+GgEGSqKtNkUF77IYCCfU+gGHZcSUX7xAgQsLTNPW
-	 YnkK3qLCj5ikbs5gQJN4Ik34+mtbd7wVSVoqw3GBk8mVflxDtasTp79gqxFbleVfaS9cQ
-	 Nw8M9NA2+5Lz6/RWRCbW1GZ8CtvwFdfJ5F0VMIg77A/gCpCU6iF0oAcLsVU9OU5Dw94np
-	 GJEvI8+iGPmT7eXZWh+n2433U4hCe+lkmahdhxY3GEld6RzAHxYYK+fAkMn/M0VCSgg==
+	t=1796997021;
+	b=zIzXBrN4XxAI7iOwa38g8v6XIh1bmV/Xx6CbPlCECONvE3EdFV3fI6jlmuEQw5U63T98
+	 GgnrKdmGTbr7cYXJPeomFxIPub1IMMVCvRcpcVhfsZHb5CCB31wUZckSsR1ng014WoOH8
+	 Gc1LyHQkJp15aHUiV3X9xD2GnRuMjdq4/uv0rJfSOksULPQlHEQMdewl/n3wDvAq7NiRI
+	 oICkscqT6KBZuphVVLoGSceImETsVJY9M9hOtaBPP0SrEJxHss27LznRbMQsBWQzX3vIa
+	 xnCczom/pyeKS98YZ/gRnNBiQUQPcij88D8bYFAfAqRq872ThQCPzj2wAxbHH+Q+onQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997021;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oRbQ3Kx4g+QQ0pjnPZFpM+Jr7osBDd65v7ZMZ8OC5Sk=;
-	b=0Ke0z634RUgy0XES0G6lZ7ppomQuadgTFVDD2ocFjws0By/kQjz8IJVDCdanSgqGtoX7
-	 ObtMDeasALkwLtaRUIC837Vcu53nOLJAOlxAYcgC5wCO1swXa626frcJNS4+ueNP8y3m2
-	 Cj73D6zz8BtrHguRwhW25s2X0zYvgKzj1oDIiTtfzNqBiyEj0EabQWDVXjtotPEFW3Oio
-	 7schBjwtUGPZabl5eTJdGop9TZKYMYEsK3KhnjVTHyqE8HQcpzF0iheV/OoAKoCep/AeW
-	 SZnrb1xAp6+112H5TnjxZEGawwRbLuKwLYLoiHE6n4Hqn5qXxVHBQyxaJy03WL6aBFg==
+	bh=MhVWXdjNefKNGOoRI0sHygh1XEWx6fP7DTkpxyfCLXw=;
+	b=UQAHMJyniS/z7AEe8E0AMJ3Jsy7UC3BDCHjKAyqaABG7R8dkUi6VIGDg2cX1edczwuWk
+	 JrJFnk2K11NDoGTehR1ACYYVebnIGbdDFcb83mNrfo0V2qGN0PrhqPt0SNBXYtT4zNOvQ
+	 9WPfCtmoCQwaJBpzVO+VMCSzgXMRmcjjj78PRMphfk1XZZI8swl1N2fgjawsPng8L38Vk
+	 UYxotlvPGUpqOn3sgHZ6c64bk72nNfBCwHzIF2gLh3Y0t/bkHIqYQ9/YsXth5gnyxL/6u
+	 ahdZ7ZsIF8eBW5r55Wg5y5n7ixTNBsnN5BcRKdedfkiPm8yoUPdS02CkKFskuS4SuJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehpgRnO8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrzycSPA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C681A606A33A;
-	Fri, 11 Dec 2026 13:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1698D606A327;
+	Fri, 11 Dec 2026 13:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehpgRnO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55E91F0092B;
-	Fri, 11 Dec 2026 13:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrzycSPA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF621F00A06;
+	Fri, 11 Dec 2026 13:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997013;
-	bh=oRbQ3Kx4g+QQ0pjnPZFpM+Jr7osBDd65v7ZMZ8OC5Sk=;
+	s=k20260515; t=1796997020;
+	bh=MhVWXdjNefKNGOoRI0sHygh1XEWx6fP7DTkpxyfCLXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ehpgRnO8dMIIibmkh5gok7NF/NxBcfh5iHdwmFGjdShaI8dwzhJPjbuHd4kaszGWZ
-	 xGtWVvReSb0Ayf7HgsaRzcLX9YTQvAufNnZckz3z4M4y1TMFUzN1PO6PCq8rNRtXhE
-	 Kc1E88wtfkwMwV7ymU+rqegnlvgNMVRUcQpaKpBcdLniJ2RHg0vgGkc5qZLasUwprQ
-	 84DydfK2Vn2rn8oqkOKCCYDOGwCZpub7epNu7P0JVClpB28vUl3UAm2xZCNHIO0zCZ
-	 Ms/dhdnOlcPGjuiEcZeXSYKm5mlghL4elqHlEvsY7neX2FQL1+aYlIMpArb7n64qTh
-	 KXwVyGw9Awm8w==
+	b=RrzycSPAT6FeTwdd98t8wpzbGtSmevNiwjoymxaj7M/nFQK3X9pjfnPpXlph4LsvV
+	 iqtusiJSYIg7StJtmesmQ845nunnDwD77xDdK+UdMcFw7CmO0tFnm/qln8Q79eVDME
+	 Hzgnh1FDR8Mfo6OL7IHP+BM7usNf4q161l2I4wC0QJVX877Kkb2+TAjDfGZoDI7MOG
+	 69IorCI5EhbCeTHv1CoJq0a3+2PSYRkRelFWUhmkKFjIfSForQxxYWKsbxJz+CiXUN
+	 Vmp0G3DO/PnMwwfBjwKNvDrl/Lb9+VrFBxhwFkEIs8Eg2SJgN4vVf4mwvy3/gN277W
+	 tDsxsCDii6x2A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
-	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
-	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
-	Wolfgang Grandegger <wg@grandegger.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Pavel Skripkin <paskripkin@gmail.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 08/10] can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
-Date: Fri, 11 Dec 2026 13:47:51 +0000
-Message-ID: <20261211134857.3855305-9-lee@kernel.org>
+Subject: [PATCH 09/10] can: ems_usb: Prevent double-free of RX DMA buffers in unlink_all_urbs()
+Date: Fri, 11 Dec 2026 13:47:52 +0000
+Message-ID: <20261211134857.3855305-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211134857.3855305-1-lee@kernel.org>
 References: <20261211134857.3855305-1-lee@kernel.org>
@@ -68,74 +66,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ucan_rx_can_msg() only verifies that the received USB message covers
-the header and CAN ID before inspecting error payload bytes in
-ucan_handle_error_frame() or reading the DLC byte for RTR frames in
-ucan_can_cc_dlc2len().  A short error or RTR frame can cause
-out-of-bounds reads from the USB receive buffer and copy out-of-bounds
-bytes into cf->data.
+ems_usb_disconnect() calls unregister_netdev(), which invokes
+ems_usb_close() and unlink_all_urbs(), and then calls
+unlink_all_urbs() a second time.  Because unlink_all_urbs() does not
+clear dev->rxbuf[i] after calling usb_free_coherent(), each RX buffer
+is freed twice.
 
-Check that error frames carry at least CAN_ERR_DLC payload bytes and
-set cf->len to CAN_ERR_DLC for them, and check that RTR frames carry
-the dlc byte before reading it.
+Check dev->rxbuf[i] before calling usb_free_coherent() and set it to
+NULL afterwards.
 
-Fixes: 9f2d3eae88d2 ("can: ucan: add driver for Theobroma Systems UCAN devices")
-Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
+Fixes: 9969e3c5f40c ("can: ems_usb: fix memory leak")
+Closes: https://sashiko.dev/#/bug/linux-35ae4a6a-479c-4f7d-973a-6522202db4b4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/net/can/usb/ucan.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ drivers/net/can/usb/ems_usb.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
-index 744d5ee5ec40..2f07c2c38648 100644
---- a/drivers/net/can/usb/ucan.c
-+++ b/drivers/net/can/usb/ucan.c
-@@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
- 	/* handle error frames */
- 	canid = le32_to_cpu(m->msg.can_msg.id);
- 	if (canid & CAN_ERR_FLAG) {
--		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
-+		bool busstate_changed;
-+
-+		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
-+		    CAN_ERR_DLC) {
-+			netdev_warn(up->netdev,
-+				    "invalid error frame len: %d\n", len);
-+			return;
+diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
+index 24cf8f651f8f..fedec4efd645 100644
+--- a/drivers/net/can/usb/ems_usb.c
++++ b/drivers/net/can/usb/ems_usb.c
+@@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
+ 
+ 	usb_kill_anchored_urbs(&dev->rx_submitted);
+ 
+-	for (i = 0; i < MAX_RX_URBS; ++i)
+-		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+-				  dev->rxbuf[i], dev->rxbuf_dma[i]);
++	for (i = 0; i < MAX_RX_URBS; ++i) {
++		if (dev->rxbuf[i]) {
++			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
++					  dev->rxbuf[i], dev->rxbuf_dma[i]);
++			dev->rxbuf[i] = NULL;
 +		}
-+
-+		busstate_changed = ucan_handle_error_frame(up, m, canid);
++	}
  
- 		/* if berr-reporting is off only state changes get through */
- 		if (!(up->can.ctrlmode & CAN_CTRLMODE_BERR_REPORTING) &&
-@@ -604,6 +613,14 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
- 				    canid, canid_mask);
- 
- 		canid &= canid_mask;
-+
-+		if ((canid & CAN_RTR_FLAG) &&
-+		    len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
-+		    sizeof(m->msg.can_msg.dlc)) {
-+			netdev_warn(up->netdev,
-+				    "invalid RTR frame len: %d\n", len);
-+			return;
-+		}
- 	}
- 
- 	/* allocate skb */
-@@ -615,7 +632,10 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
- 	cf->can_id = canid;
- 
- 	/* compute DLC taking RTR_FLAG into account */
--	cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
-+	if (cf->can_id & CAN_ERR_FLAG)
-+		cf->len = CAN_ERR_DLC;
-+	else
-+		cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
- 
- 	/* copy the payload of non RTR frames */
- 	if (!(cf->can_id & CAN_RTR_FLAG) || (cf->can_id & CAN_ERR_FLAG))
+ 	usb_kill_anchored_urbs(&dev->tx_submitted);
+ 	atomic_set(&dev->active_tx_urbs, 0);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
