@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002683;
-	b=NdgrQ1vO76ZSTAuBKKFO7Sl546vh1RD5Dpqh7Sj2WXAFdBrskuXU/JsClSix1izKr78H
-	 TeZQjEZ4WrhlsHZNPkOetATKuIytKnuJtiTJZCknIvfV001qpKpwEdebWRK91ztRxvAdG
-	 CdgEolZc4iW/MO+fp+z5EA+AsSi60PN2TlhUjbwu3CHMqWMSishLSzBEyrOyntyFkO+9l
-	 LI04sqpumcKb2yirKgyhHlJ2V94E/3VH9dhBeIWgj2yPTq/1x+aNjvWKU6NXho3DkQz/q
-	 tyen2qYuLQO0vxBe0OoBdHaVarSv8kKLS/MMnnLpFwvNf2ivW9ZwjeAMCT563cxu1jw==
+	t=1797002709;
+	b=gS5L2LrGxOtC6SrpBwNuKCaFm5wF1amHgFCN8wz1LzE4vK+Z+KhNQmgdkhTOvEqOw12l
+	 A8nSG+pV6fEKBZWbn0xJ2kBh90VKAnzDI5AEBHNPbzJ+u+pAPkp02vAts+4Ini2JmSHmR
+	 5UYidawEwKo931MUlT1iJ3iGHDWzYNJvuREHoKQFvjJ5C3935NMFbC7qOu1j11JfBmS/u
+	 S0MVLSlQM527LMwc3oAPNF8HUc9aG+18K5HvUcXop0KtIE0V0EZVZPWQAVMRPMKHAefOV
+	 7SWsqaQ53vIp3GSR2/webaf1LBGlEZC5XrvWU6saaxKYtA7MWzFr3fFnBn0T7Pa581A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002709;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=+HXSx9g0dT52R17NrKoese75B5r0VBIMeDwp1D+fuWY=;
-	b=3UKvI3YOajHi3U+4qJDignUjMJkSFJFW4hj/XK3wgIAviEqf6AB99e+/nZv5wDEz/U4j
-	 V2k0jBGE7igie3p4JSFgTDKquQPXQRq1fOYYM8LClBKf0M01Z3Dw2pulOr+05M4/20DKf
-	 rSbuRifOQqOKte6fph1XN+4Duz4nfiJs7VxsH+IJtb6BhTgcnXyOneeRFsiVusmKymm0s
-	 A+xrWYQp8+twVr049g57dSMBLXPDAJXUQSTj/BJfPunW7jOf4tbOMqdTOvwysjV0wrkuM
-	 SPcyh1aHoiA0qQEbV8LG4TqANJuAEOWra5ERVNq3KKDbOwrqUdtrXyJP8o+KBOgpIzA==
+	bh=XG+6WQO73zkPwEok96z+YgBO167j14A5phAy5BZbJ8E=;
+	b=nBLpLHrlQtbDnPC5jFB+f5O2Yqy05rb9KN6ah4rqoeO3x9lqydsGXPhUWiIGSqsgYCau
+	 e2C346m3h/s1yoYLAfCR/MN87vsQp1pbxQjTy1CKh/zmAgiYh8SGXGshetKC1HUaaPQ38
+	 o6SsOWPFLCOXJ9dSNBdyXyUpkGAvKPlOItUMGGTw+bOrFHr/G0Sode9bvVJiPE491UexN
+	 n2Y8EMEbrFHJ3YBVXV3+e2ti0Z2e66UvewaabRGzx5sAh+N2J5ygPTtJTqmWytyG0gFTH
+	 ra2lVdGJii5a7C4olScpwhWLQJNvHINcET07bHaBkUI4DWU3jZgAStHrQFaR5tkbT+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QriFM0cO;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cfjh6I9W;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E84606A31A;
-	Fri, 11 Dec 2026 15:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E84606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189AA606A31A;
+	Fri, 11 Dec 2026 15:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189AA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QriFM0cO
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cfjh6I9W
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f257d6;
-	Fri, 11 Dec 2026 23:24:38 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f272fd;
+	Fri, 11 Dec 2026 23:25:04 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Jakub Kicinski <kuba@kernel.org>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -45,9 +45,9 @@ To: Jakub Kicinski <kuba@kernel.org>,
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: fealnx: initialize the timers before requesting the interrupt
-Date: Fri, 11 Dec 2026 23:24:33 +0800
-Message-ID: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] net: 7990: initialize devlock before requesting the interrupt
+Date: Fri, 11 Dec 2026 23:25:01 +0800
+Message-ID: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,91 +59,79 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b4cf1003a1kunm81554f7be3e53
+X-HM-Tid: 0aa265b534d503a1kunmdce070dbe3eb4
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGEsaVk9NGkseGR5CSB1DQlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGkpKVkxKTUhNGR5CTklLGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=QriFM0cOxLXLcQjixH1/tNCTz2ZTgzNIl2sq7NcUMziUz+Cwv4sIXBsM81w6OiwjICXOcJwBHNwNnHjs4SsfqDviPnqEtf1/12nXF2d0Wj9D70ij2qU/ev2KOwaeCtpuXNT6HKvNPAcnqrr/BXMPw3uQ1vP5JQi0zcZmAvl/z5M=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=+HXSx9g0dT52R17NrKoese75B5r0VBIMeDwp1D+fuWY=;
+	b=cfjh6I9W/qWi8It+xW7NcmLlcA4k5i/5SXG1+2knzrpYI9orDABYGanYx7oQqwTUk8PuAW2HzizCJM6IZicWzRCwe9HdJ8103cmzgvDtqK8Zx3Oy3oQH+mVOHYmAShMTxmb9os5JrZ2Kij/MBBMqdHYa5sQSyIFVkqCuhMw0n10=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=XG+6WQO73zkPwEok96z+YgBO167j14A5phAy5BZbJ8E=;
 	h=date:mime-version:subject:message-id:from;
 
-netdev_open() installs the shared interrupt handler with request_irq()
-and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
-before timer_setup(&np->reset_timer, ...) runs at the end of the
-function.
+lance_open() registers lance_interrupt() as a shared interrupt handler
+and only then initializes lp->devlock, while lance_interrupt() locks
+lp->devlock as its very first action.
 
-The handler must be ready from the moment request_irq() returns: on a
-shared line another device can raise an interrupt immediately.  If
-intr_handler() then exhausts its work budget, it calls
-add_timer(&np->reset_timer) on the zero-initialized timer.  With
-CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
-assert_init warning and is faked up with stub_timer; without it,
-__mod_timer() silently drops the timer, so the "too much work" recovery
-never restarts the queue.
+A shared interrupt line can deliver an interrupt as soon as
+request_irq() returns.  lockdep then reports "trying to register
+non-static key" for the zero-initialized lock (DEBUG_SPINLOCK reports
+bad magic when lockdep is not enabled); on a production kernel the
+zeroed lock is silently used and can be re-initialized by
+spin_lock_init() while the handler holds it.
 
-Move both timer_setup() calls and reset_timer_armed = 0 before
-request_irq().
+Move spin_lock_init(&lp->devlock) before request_irq().
 
 Found by a static analysis of initialization order in network drivers.
 
-Trace (v7.3, handler invoked in the getlinkstatus() window):
+Trace (v7.3, handler invoked after request_irq() returned):
 
- ODEBUG: assert_init not available (active state 0) object type: timer_list
- WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
+ INFO: trying to register non-static key.
+ The code is fine but needs lockdep annotation, or maybe
+ you didn't initialize this object before use?
  Call Trace:
   <TASK>
-  debug_object_assert_init
-  __mod_timer
-  intr_handler
+  register_lock_class
+  __lock_acquire
+  lock_acquire
+  _raw_spin_lock
+  lance_interrupt
   </TASK>
 
-Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/net/ethernet/fealnx.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
-module that calls the unmodified netdev_open() and invokes its registered
-handler inside the getlinkstatus() window: before this change the log shows
-ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
-the same sequence arms and runs reset_timer() normally with no report.
-Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+ drivers/net/ethernet/amd/7990.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_SPINLOCK debug build) with a kick
+module that calls the unmodified lance_open() on a synthetic net_device and
+invokes the registered interrupt handler after request_irq() returned: before
+this change lockdep reports "trying to register non-static key" with
+lance_interrupt in the stack (3/3); after it the same handler call is clean.
+Builds with no new warnings vs the unpatched build; checkpatch is clean.
 
 
-diff --git a/drivers/net/ethernet/fealnx.c b/drivers/net/ethernet/fealnx.c
-index bdc38aac5850..7efff6b5c9b6 100644
---- a/drivers/net/ethernet/fealnx.c
-+++ b/drivers/net/ethernet/fealnx.c
-@@ -824,6 +824,10 @@ static int netdev_open(struct net_device *dev)
+diff --git a/drivers/net/ethernet/amd/7990.c b/drivers/net/ethernet/amd/7990.c
+index 27792a52b6cf..902e53274334 100644
+--- a/drivers/net/ethernet/amd/7990.c
++++ b/drivers/net/ethernet/amd/7990.c
+@@ -499,12 +499,13 @@ int lance_open(struct net_device *dev)
+ 	struct lance_private *lp = netdev_priv(dev);
+ 	int res;
  
- 	iowrite32(0x00000001, ioaddr + BCR);	/* Reset */
- 
-+	timer_setup(&np->timer, netdev_timer, 0);
-+	timer_setup(&np->reset_timer, reset_timer, 0);
-+	np->reset_timer_armed = 0;
++	spin_lock_init(&lp->devlock);
 +
- 	rc = request_irq(irq, intr_handler, IRQF_SHARED, dev->name, dev);
- 	if (rc)
+ 	/* Install the Interrupt handler. Or we could shunt this out to specific drivers? */
+ 	if (request_irq(lp->irq, lance_interrupt, IRQF_SHARED, lp->name, dev))
  		return -EAGAIN;
-@@ -901,14 +905,11 @@ static int netdev_open(struct net_device *dev)
- 		printk(KERN_DEBUG "%s: Done netdev_open().\n", dev->name);
  
- 	/* Set the timer to check for link beat. */
--	timer_setup(&np->timer, netdev_timer, 0);
- 	np->timer.expires = RUN_AT(3 * HZ);
+ 	res = lance_reset(dev);
+-	spin_lock_init(&lp->devlock);
+ 	netif_start_queue(dev);
  
- 	/* timer handler */
- 	add_timer(&np->timer);
- 
--	timer_setup(&np->reset_timer, reset_timer, 0);
--	np->reset_timer_armed = 0;
- 	return rc;
- }
- 
+ 	return res;
 -- 
 2.43.0
 
