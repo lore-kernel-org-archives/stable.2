@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949051;
-	b=yS3qjo5Oror6/nZ8DHkbimuUWtcaOwD4XRmKfDAUo2GhRbyaixotBQVpuNoHKVWIBJnr
-	 hO0pM4e14XhHBHOGGsPrYmVUdxUOP3xurs2deq/7t80kputso0joQKYLfmljgZVjz+3Jl
-	 LQfvq7zgCs/cEWn0NX5squVkywgxTB2e/iBp78uifomJ8GqqBSpUqo2eyHGO8jECNBAFk
-	 X99t73d5NCjuXKogZuYF7ccSMbAlMr+QmjZ5gLYp1bRSLh8SwOQbKIsis5kwen3ztMUwA
-	 bQ5FwHi3HKlskmp00rnP+G23YhxqlyWbJj95CLQuhiCTcueeil6jBhx99s3A2Sbjlsg==
+	t=1796949163;
+	b=a1IpbY9Zb6vwyp5Vrk1jT+0M6xL/l6QUPgpD+gUDO+6aOYtdC+y720R3TYrB5r3c/5Je
+	 s+oTciM1AqSBTRzzFLIFbZOfHHKrGrDjnZ2fF4y09IpoxEW62/uHHjkMb/Q2Qn9DSMDsb
+	 eCdcd6vwCh0yrOSO3MPK7n7WhIfM61SHfQf9IDAkdLZl0HA6URFBFY0GE4wErnxTgMy/I
+	 n9vx7VwXGQqXxDusDmExqGviAPkXe4nLHHJGeoDi+HDmfeg2mV7xxQYoTl+Vnvzx/A+wa
+	 rW9uBx5dEjbgxPg4snxycWcV/gfQks8HODwoN6D5O0qTtQYWzGkKGZyQ28S9c/PjnKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-	b=CQS1IxlUq9kuuws1ngCkkloFa0w8FGvd1PKTJ+51fBLysWkfXVCTHjH8fQY20rFS6qBf
-	 1NsanCgMSKfoy6+c9RCuPAgN1VMldwkRGbT2x0x/KqSBzvzCXEMlc52qsRg6rHePLgpj/
-	 9VB/S6P8t+G4DhrOIDQ5SPHbv//62cnb1dY3uTSMp8RMycNDauG+ouWzN3TLX/u7aB4lE
-	 xb/+EsEe2UHGaGCaNQrRIJ12svxd2/iXLxTeddj7IT0FUiMVcGsS2TO0S1IUdi4Qkll1X
-	 2ttQRpROro/bqY0jdV2Of7swkA9c+1/+CoP2Wx4R4bokusUePp+M8UHWQyENdP/UEEg==
+	bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+	b=QmyQgfZBnvR7WJVAdkBsKrLK1F8W44a4p6EvDnAYfjNIjnPHIJW64QEjtg5L6pOFGj9W
+	 heGEN9+bzLRIrVfIXIWmDkeum+7dqYaS/w49thtwN8fnXe6xDH9KcPbGQz63rjZtUUCRu
+	 +AXD2WXflpLE2+AV/bkiCqdMNYWFINFXN9sIOUEBgt9ny4GMkjZdX5+fT3E5VzwR2nnZz
+	 ApxucomEp92HL6b0/CGeN1JNpM38hRPr+n78x8qeXip0oDbX1Sy1b9MUY+YRPm29V8USN
+	 ZlO64b2G8Bm50RdyT+LEPid8xJrtzjRbaAlzz2EMRa+W90F0yo8mCAQsOcOq/el/gHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PpD9FoGx;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9739606A329
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9739606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FCA606A31D
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:32:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81FCA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=djYtzq+P
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so3169705e9.2
-        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:30:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PpD9FoGx
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2948c65dso1241085e9.3
+        for <stable@vger.kernel.org>; Thu, 10 Dec 2026 16:32:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796949049; x=1797553849; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796949161; x=1797553961; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-        b=djYtzq+PMg1E8sb2FF4MoGzg2GVqu+ZxM7FMRTr7sBnOVMzFuCNdaRnQNGsv02/Y47
-         4yVuXnxWgR84x0DxAJkceq/jY74nDC0lz5nOr3+L444GC/RV/cWYpZHgJ6FP0WwH4H8J
-         08zyXfaXxuD4aN87ZJEJ6Ml55B0EAb9PcvkLXLSSJ2qxPjnFcSstZq4D3HZpFZt3UVb3
-         9j7NqSG3mv2fbp3PX6maeS4UTHhz3qBXXRLUfBqUOQBS2ym9raR88BsvUhRWhnoGhM2T
-         8cHD/Mw3J9Qr7JcAqCDmBFm8jQ5aDk3IwuMkdW3pGwXFodf+WkKnadi7gfhUCtPo7CuL
-         LFMw==
+        bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+        b=PpD9FoGxKCHZq4z29BL40a6UBBwQCEfl6iZZA3reGN1qUe0IV8OUq+eAOOV9qZpkq4
+         fWapW2f8zcaxXapWi3wP2797iQKyYMQ4NoLFvZMTLZmfGgDH7oWCjS3ABldZQbs4TdVh
+         jLb/NQGmaHGLrFEnpWmRC2zK9YHoXv5d2sgZwFVU0Us8iQ20qay5Um8OIG9yHX/nyNXD
+         sgsJW9i7PC3nAN8alG1nckzrbKoj46t3wUB/eSrKcfzeXzw5/pegwR+APzJ+h3qXUe44
+         /mR7mOzBm13V/Rw2inmAwsdU1BjQ/TlEF8nk+DCPgBKdydcNUPL0DIFRahowTNHJcaTL
+         Ki3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949049; x=1797553849;
+        d=1e100.net; s=20260707; t=1796949161; x=1797553961;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :from:references:cc:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=weM/914c6nGU+GkH7/zj0Yxs4Or3pvWd3Li2BD2TWp8=;
-        b=tqnBmR6NA4v50jaCK09O1o+iNGSSDHkAlJkvrEmnHFvJOc4Jq9zU90PvUCFN4vnEW/
-         Q0NZT+hjqd/uLzjaDfBw7DWgMNrDF+D3GGp6FUoGEI0yRH9kkkxelpGi0Fz5DSijanK9
-         2Gh+zTkqwtNyts1+CxOo6qJ9qXs3TBtbfdUTdYwCnIclXW9gMokfKFyThw23Ohytz841
-         ZSsd1ibSTo1ckaJtbF1TeU5V0NrBhjrmjd6t08rmcdcWF0hS74HrNLJIsfB32XcpYgFJ
-         4sFogVDk5oUairMS1f1Zq0EGONjcpkiAR2sSORF9LMRJ6qhtP74/ssAqaPVh44vGuGvE
-         X0nA==
-X-Forwarded-Encrypted: i=1; AL+hErFvy+FlIu2HU6y+0qXmd+aSdUnSrTD2UCJvr0gLneokMS8BrwtAHHYHXQbi6wE+jzxVGbtzDB4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3LSCLgiVtaoenXeFO9y8yPY907GilSe2PgYicszFoJzWd1G9Y
-	/7s+ngd6gLR9C8Zq4zv6vJhe3B1InW0imLMNOVTRxHBS1pTQejM+KW0lzAp9xjknflY=
-X-Gm-Gg: AZFdTZfyVbqql0ig3OPFSJviRqyaoNjo56czz8wngTTtEKxMP/0LZQLL8LQp+ujwyDO
-	Pt7qL1QN89FEl+5MZR0HIGDobSgk060sakd9YIs12AhOyoAOLloVBHthp/sMmAJTeMAXfsbgKy+
-	yBn2Ua7FEZffJwMeqJ5GoHPLZwHPV7rWlHd8vAA93i9uZ3IsRUdoYveqUYUR+pUr5434ukoWqnM
-	wi9D0xme6rMyt3sjBWjQuHurMSWpPmRUQYkPoOkozOIe4rOHHsYN2c57czNXa0IGVRNZ52ezRRb
-	y7Su/aJXCjEI6G92wywVzPrl16dmLvlGLWevvIxCpm8SvG6HObwkQfRIprsDmDR94mucqfH9bJ0
-	rF6yCogxQ8enhZGUUlxbDA+J6svxD6Pm+qzYNQM1BPmAVMNNYmgZ0prtDTzIrL+FwtnAN4mI5ZZ
-	i95nzvtn5OfRJFE3oKtW+/cb9IdYGJUR3mWt079fCaiSAwliEsZg1R6nHPvski6gKng6a79zpu3
-	7Ggeha5IaJXSJPQPVDeJGTGBNhcfJSw28fJyyR/wFJKurDtCFjLFYvvauQDZFX+5WjAF4IP4yeg
-	sE8O878Aw522tj5bpSPGPYEa1IPpJQXdEb/JAa0iKuxSnrPXagoxx8n5DoZhkw==
-X-Received: by 2002:a05:600c:5486:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc27a34021mr17016715e9.20.1796949049315;
-        Thu, 10 Dec 2026 16:30:49 -0800 (PST)
+        bh=KwH/tpvDViKMG8FgMo8Z9Q/n0xcZVdVyTpOP57vAfsA=;
+        b=1uSNmBH64F92HNYFqlCoaRmApDPrDVNxVXYTckqgMLEceQooKTJ0Ih78zeKC85NeML
+         +4MsHzlyNj5KqQsFyrlW3jl32eUdzbVwSN+3CcB2dDwlItmO3X3kaJqFQbVMHBXwNoNA
+         i+rs5/d6yrsj+3id8EZRDF2O80hdCjuuCg9sMooZPXKqp29n6bKgeuOCW03gKdcxoCa1
+         LWqFhwrOzsZetvsrrCU5bWPTb5nM73ZD9pMpYpcMMg7oFKcMzoA3oRJ9/AjO+TZ4OAeh
+         LINByf1pGe1PKkA5jXL5byQv4JXLEmVtO4B1F2Lu2+wn2Vazcv7pX8n06DjW/DjDCzBz
+         YEqA==
+X-Forwarded-Encrypted: i=1; AL+hErFNUm7UTiUt9zuxF71cOVqpektRGiKTkXIXExLsCOIL7Z7g4/iAmpbSqZzQ9xHq3u5NpfcDtw4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9os1i4nOBvHqJzg4V6MCqSU4CeajFvU2Gaxpl19H+UvR/Ve4ua
+	qp6kQPcgZOJ88NL/jLmCqk1BPvMImBxPJl15bqYpAs3Us0MzvkwIJEcs2rEDjRo3a+U=
+X-Gm-Gg: AZFdTZfTSenSaW61iH0PoYkq9TXOZT9PjesHBxaZqkRIDN5SKCjXDWbXDQF9vEDei8U
+	IkAaZxaBeVHuNUe9oPZh7jJFkkbAPnFQiq6At8od68DL67tbO0dnHzuLxEtDwNj/fa8gIQpApP2
+	/56fkS4C5fxG9FKSwAt+ks1f8JC11sbKb3Y0Dckz/bA3ilVv5W6mqQqT6tb2fMqmAVaqICkZZ6D
+	gs80hSPZ7vT+9IAiEgQ1ZfPp3X8dFQ7kMkl8V36UYPfsQRHyQTpBmYPaM6apORXLayHy9l2cJK/
+	028xJt5265u89ycyzccSL0utbYfXARxCyQ3bdqHTdEOBOjrYHc1L413sepckqvSq4jAuDUVIbjG
+	J+/3REu8+fMTraq+j+kifHBAg4pMU0G38diz0G5cen9bvsQPmGeSKKwRIVIVpNWgCbhjnVj6bhF
+	+3dQEIW9UOED1fAOd8kev6cJk2reneurqBwhSDLj3+1Xbyqid6/b10V7NEI5XssKvXk8KqYT67/
+	70eHxR7UGyZERYssBux9Qpg4J2cTFdgUOeeqDpZfeiUIiXuT4ZiJaKYl3Pu4cbvxmBxzA0UTpEq
+	1P1wEJ5ej6ifFestEaWP7bOTTLKcHjYickNE0hUU
+X-Received: by 2002:a05:600d:11a:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bc279fd684mr12080785e9.11.1796949160838;
+        Thu, 10 Dec 2026 16:32:40 -0800 (PST)
 Received: from [192.168.0.167] ([51.37.173.20])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm1808097f8f.16.2026.12.10.16.30.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm13771185e9.0.2026.12.10.16.32.39
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:30:48 -0800 (PST)
-Message-ID: <b0b65929-7c1e-44c6-ad13-80ac64719c55@linaro.org>
-Date: Fri, 11 Dec 2026 00:30:47 +0000
+        Thu, 10 Dec 2026 16:32:40 -0800 (PST)
+Message-ID: <3f01185e-90d2-4dc7-8cd3-4db849a12a89@linaro.org>
+Date: Fri, 11 Dec 2026 00:32:38 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,8 +91,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] media: iris: Fix NULL dereference and leaks in the
- iris_open error handling
+Subject: Re: [PATCH 3/4] media: iris: Return the real error when the m2m setup
+ in iris_open fails
 To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
  Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
@@ -105,23 +105,24 @@ To: Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
- <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-3-c932ddcee73a@oss.qualcomm.com>
 From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 Content-Language: en-GB
-In-Reply-To: <20261203-iris-core-open-error-fixes-v1-2-c932ddcee73a@oss.qualcomm.com>
+In-Reply-To: <20261203-iris-core-open-error-fixes-v1-3-c932ddcee73a@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 03/12/2026 10:22, Gourav Kumar wrote:
-> The decoder instance init uses the format structures right after
-> allocating them, without checking for NULL, so a failed allocation
-> crashes when a decoder node is opened. The open error paths also leak
-> memory. If the instance init fails after the formats were allocated,
-> they are not freed. If adding the session fails, the control handler is
-> not freed.
-
-Break up your NULL pointer checks and your error path fixes. Also nice 
-catch on the free() of NULL can't believe that code slipped in.
-
----
-bod
+> Creating the m2m device and context returns an ERR_PTR() carrying the
+> reason for the failure, but open replaces it with -EINVAL. User space
+> therefore cannot tell an out-of-memory condition from an invalid
+> request, and may treat a transient failure as a programming error.
+> 
+> Neither function returns NULL, so use IS_ERR() instead of
+> IS_ERR_OR_NULL() and return the error from the pointer.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: fa186c97e3d2 ("media: iris: implement iris v4l2 file ops")
+> Signed-off-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
