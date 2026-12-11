@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994540;
-	b=wQSgTXWV49kURWaK86jSQsiYTuMAdQUyNp6FTwILNoZiK0dHVfm+fFicd9oDcBBIntXa
-	 nuFQ6ziffSyc9VT3uCQIc1gvZqbRlcWsWqPLkgm9vXT7z6P3TqW7YgcJytTle/hVU7EBB
-	 +US3L6Z6Vlhc8yMHqB6Sd1fJvgtw77pIOSqFpkKPMPfcDOfG/NXsPvtNYWge3OxTIhXH6
-	 vQEO8FWgPCzjz2dKW1E1E41iSMDxQzG1wC08CHNSiuRzIIljTQxKJs/VMuq5lEVjYfFqD
-	 DnInfeLEFP6HVuV3VSxZXNmRqKt/Oq+EzADQuEBRHqaSFzDgnmIRwkJramtgW4Pg4UA==
+	t=1796994548;
+	b=wAx0+GXDq/Twx+W8Ezt4uzvQlJKYEaa/vKZ/UPFvKxvxQdMi2Mrxh1gqxTk6RQKe50LH
+	 4OLRMN0BQkxreL3Kw03OqQupv4CD1KGV0UlswdY2VI1YDILsztJl547q6qnzzZipazB/0
+	 eb3P7iHAujtekvhMzRUyLYrStAJUgUGEF/FYsxBVEyL6UNsBH40TpucPR8BwawFRvycyi
+	 K0xpU/cub9vIG+X9ScV/5y7Sm0Za9TtxTnNoigGUWrQ1lVNAvyxvYyKWFpgRzgYezYTxp
+	 kqmqHVsj47FioFskuujV/Pe9nBs6sX0HETPD9sok2gHjbbzW5XyAQiSz+wZkhARd6Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tO+GLyHfhyT2wAUF2zBX7pvqE+6KpAetIXzl2BujbfA=;
-	b=Q/zkc+kD3une/vaPXds3mME8FWIgNmwS5QCV8XW4o3sCEtb3J2lLRNDlBPwIv2KjbYgb
-	 X7MnYb3LI/KV/BZvqEgYwo7khBKyBC2jF0eV+1y8nja2PodMn/jzJQOc4KehZou/ch6s4
-	 jutLdlhdVGj0E9IHH5G+Ez+WXxoUSXKYd3/Gp0cpFbR9wo972PxUINyqFFVOJc6MC4zFj
-	 3rKlZzrOPzIZQ9CSiLAmiosqICiL63VQWpYrDtJt3qmjWY1KSF68VY4kRBfNFrQ+P5BYD
-	 SW0SS2WPwQqDLEPZo0i8oEeUcLJxJ42WU3Xam2qjgWnfmwi4CzFRbIza1r9ZANKXeiw==
+	bh=tyMGVjAGFjF3em+eiV0+rWsUX7o3GV1gum/JrGzDlH8=;
+	b=n4iXj+QDpT+7/3ih4Xf5UvHUc0EFbuROEBoP3wttAYbSgDu6nHmNRVcuf3l0sWdhZcaI
+	 YmhjjEmRkhkbOgaLpS3UzQSjfMItFp3lFRPzKNX3H2DSklSXhrWu803ryLS0J6VJPcoUO
+	 JTs52G8SrmGmJM5x2zdT7Hkgg4mEos4dgvJQvDvDusGHp1A3sOzu/5BQATu2DjMVYHJv8
+	 0/updsJGQPSdeqGCU29S/r7Se3T63IDLWOQ+XOu60u77SsSEW27jOuOaHsaOUjISJqL3H
+	 I7zOsqiThuFu1BAXaZxwp4necF63EVuK1uNPBCtYGUHwbJmu3hNUfAUlcw/1npJBbGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAe23LGw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR8lcaka;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1986606A31D;
-	Fri, 11 Dec 2026 13:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4866C606A31A;
+	Fri, 11 Dec 2026 13:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAe23LGw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A25C1F00A04;
-	Fri, 11 Dec 2026 13:08:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR8lcaka
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7291F0093B;
+	Fri, 11 Dec 2026 13:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994539;
-	bh=tO+GLyHfhyT2wAUF2zBX7pvqE+6KpAetIXzl2BujbfA=;
+	s=k20260515; t=1796994547;
+	bh=tyMGVjAGFjF3em+eiV0+rWsUX7o3GV1gum/JrGzDlH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VAe23LGwccJRoV5VJbKfA3Vu9zAt94nz0zQo6P+H+kI4K6hvcnElqzLZF1qlMAx2+
-	 /eeXGXtvomJmcxIlx80r97qTdjjJG4Z7s1uP8UecgbPU+hfH8f0OiPKlW+oitl6hY6
-	 x5aqDMXA//OdeaYKOtOH8wZkL93VJo+hENdGwz7It8NedoJSv6Bf0JnE3CL2z/vhdW
-	 T7glBx17rUeG+bAK8SmrL4nDLah3WmFv5b45/33IWJBY4vH36XDx3K51Wbkkp2xD+T
-	 oqM1uqWEt4KMjgvbtGo21cU9CllJSRYq7fjewjXBdzwRB7f96Lv42LfE2ETVf+Xvd5
-	 9nNULqJzvFp7A==
+	b=WR8lcaka6NRf6FehyRs+154OLJiwu0sFXy3Guc8swLGvcvxxwBQcIMX6QBwThqFgP
+	 L0RsRBpqAPQDuo3/AnSxwOIBOYI4lL1IJAoM81QcOuNXgaq6+dgw2UKRgTECB4YNVs
+	 pacxgfYniy6gsDUwTMCldoGoczvS2IxPiScUjy5akF32+Q/3OQWfr/tJMAHMFxr+Cb
+	 0MTdc35dOXzkhTAdhfQpKXwySL/exnaJlYDQkEVct7EHSpVISsV8gipTHBsc51ywmZ
+	 XbKSxI+bm7+3T4ibusruI8zmn8RD88GJf3div6v+Nqco+RF5Vr9MQcfqId+/Ax8ywX
+	 BgljWqiCOPIwg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Markus Grabner <line6@grabner-graz.at>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
+	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
+	Karsten Wiese <annabellesgarden@yahoo.de>,
 	linux-sound@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/11] ALSA: line6: Reset only the prepared stream under its spinlock
-Date: Fri, 11 Dec 2026 13:07:11 +0000
-Message-ID: <20261211130835.3757133-3-lee@kernel.org>
+Subject: [PATCH 03/11] ALSA: usx2y: Kill in04_urb before unlinking as04 sequence on disconnect
+Date: Fri, 11 Dec 2026 13:07:12 +0000
+Message-ID: <20261211130835.3757133-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
 References: <20261211130835.3757133-1-lee@kernel.org>
@@ -66,70 +65,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-snd_line6_prepare() uses a shared LINE6_FLAG_PREPARED flag and resets
-both line6pcm->out and line6pcm->in counters without holding
-pstr->lock.  Preparing one direction while the opposite direction is
-active zeroes the live stream's counters concurrently with URB
-submission, causing wrap-around underflows and buffer overflows in
-submit_audio_out_urb().
+snd_usx2y_disconnect() calls usx2y_unlinkseq(&usx2y->as04) before
+usb_kill_urb(usx2y->in04_urb).  If i_usx2y_in04_int() fires in between,
+it accesses freed or NULL as04 URBs and transfer buffers.
 
-Remove the shared LINE6_FLAG_PREPARED flag and reset only the prepared
-stream's counters under pstr->lock after line6_kill_audio_urbs().
+Kill usx2y->in04_urb before calling usx2y_unlinkseq(&usx2y->as04).
 
-Fixes: 705ececd1c60 ("Staging: add line6 usb driver")
-Closes: https://sashiko.dev/#/bug/linux-e2b6113e-42ec-41b4-a0bc-16e25f55ffa3
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Closes: https://sashiko.dev/#/bug/linux-bab6e9d5-3ebd-4fbf-bc1a-c25879b18f59
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- sound/usb/line6/pcm.c | 15 +++++----------
- sound/usb/line6/pcm.h |  1 -
- 2 files changed, 5 insertions(+), 11 deletions(-)
+ sound/usb/usx2y/usbusx2y.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/usb/line6/pcm.c b/sound/usb/line6/pcm.c
-index 34d68a9ce328..620a185a3f8c 100644
---- a/sound/usb/line6/pcm.c
-+++ b/sound/usb/line6/pcm.c
-@@ -258,8 +258,6 @@ int snd_line6_trigger(struct snd_pcm_substream *substream, int cmd)
- 	struct snd_pcm_substream *s;
- 	int err;
+diff --git a/sound/usb/usx2y/usbusx2y.c b/sound/usb/usx2y/usbusx2y.c
+index 108f9bddf9aa..c33ee037557d 100644
+--- a/sound/usb/usx2y/usbusx2y.c
++++ b/sound/usb/usx2y/usbusx2y.c
+@@ -429,8 +429,8 @@ static void snd_usx2y_disconnect(struct usb_interface *intf)
+ 		return;
+ 	usx2y = usx2y(card);
+ 	usx2y->chip_status = USX2Y_STAT_CHIP_HUP;
+-	usx2y_unlinkseq(&usx2y->as04);
+ 	usb_kill_urb(usx2y->in04_urb);
++	usx2y_unlinkseq(&usx2y->as04);
+ 	snd_card_disconnect(card);
  
--	clear_bit(LINE6_FLAG_PREPARED, &line6pcm->flags);
--
- 	snd_pcm_group_for_each_entry(s, substream) {
- 		if (s->pcm->card != substream->pcm->card)
- 			continue;
-@@ -646,14 +644,11 @@ int snd_line6_prepare(struct snd_pcm_substream *substream)
- 	 */
- 	line6_kill_audio_urbs(line6pcm, pstr, true);
- 
--	if (!test_and_set_bit(LINE6_FLAG_PREPARED, &line6pcm->flags)) {
--		line6pcm->out.count = 0;
--		line6pcm->out.pos = 0;
--		line6pcm->out.pos_done = 0;
--		line6pcm->out.bytes = 0;
--		line6pcm->in.count = 0;
--		line6pcm->in.pos_done = 0;
--		line6pcm->in.bytes = 0;
-+	scoped_guard(spinlock_irqsave, &pstr->lock) {
-+		pstr->count = 0;
-+		pstr->pos = 0;
-+		pstr->pos_done = 0;
-+		pstr->bytes = 0;
- 	}
- 
- 	return 0;
-diff --git a/sound/usb/line6/pcm.h b/sound/usb/line6/pcm.h
-index 21e550948cd8..5330d1775e25 100644
---- a/sound/usb/line6/pcm.h
-+++ b/sound/usb/line6/pcm.h
-@@ -75,7 +75,6 @@ enum {
- /* misc bit flags for PCM operation */
- enum {
- 	LINE6_FLAG_PAUSE_PLAYBACK,
--	LINE6_FLAG_PREPARED,
- };
- 
- struct line6_pcm_properties {
+ 	/* release the midi resources */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
