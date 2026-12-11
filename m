@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991723;
-	b=3eKsjxPFRYNdyslDmq+/iMDHlUGM4HOUb9sxgnH0lgyvlTTWq2oazPYmdbHxrCfsKoiS
-	 ALu2BFuoM4aif1rlLuy7HHZiXRuS43c1NVYTrJ2PrWyvwXBQ2zC6tyZR9MUjOg/xW1sZ6
-	 nBpVPRm/+HTf9ecuSWL1HcuEB2/euGXDZJ/2yNp+29LlRZeiUO3NnHlekm8R9zE62PyFg
-	 1wLumwEwhNYgO3+cFq7PTS3dHNlpD8JGvUFNrMGPz8fH0EkZfHaEpEV8M36TavRCmQl/T
-	 7pozY157hdgUXubNY87K8D2HqUYfJjJAwsoOYNbFk5nLvivf1VWgeCwNFMvlYVSlQ9A==
+	t=1796991817;
+	b=oze2OjH3kPaMXS0X2IVUEDUjlmAfdxlgWzaC4ISwKovm+UOZwwUv/AQfwvcFDDp3uStq
+	 MM0A8l3j0BQN+20yrKZipMV0rpwV0HmRQdPvHNqvJIJCPN0Ot2HrP3ZoDodK9yHNymZ1J
+	 KFZ9mRaQpDsDPSyJTlhSSaEeEihuGFlO2SiNegD1SZkclbznpJ9d8tQdWNrdOfw+0Tm7J
+	 yGBOePmtagueRz/AgM4ro2rcfqxF3pipDwQB5u/2YVKkk73LxJgGN7L1H9KUl93J0VAuF
+	 uWzLD2ZMciA0r94n4CCKeITDXGFGOl1USV1z2gf55bxPAM76IcoHVNTCnGp3NtPi6dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991723;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=zotSfzKh/QSKY85pxIXYMjpDGr7lRCg23d4kcwq50OA=;
-	b=cvqIylON33uLISDozryXnVyAttL3i9EIcuRqa0pk3Fw7GHhUl5j0u/G+Vpt3FKzmZaE1
-	 L6OSUjgiR6NsgJJ1qBpDNX6A0YBxv1TLDxzLcdB6M/5PpsWDFeHyyEZ/6WOFZ8OH350M3
-	 GS/Ius0yUOxiG5LvJJJ7QkM5+8cLephUvFiNfdV6bq4LrzJe3SqcX+kaBBgrjCpzxlFOi
-	 YSgViyJBa/sSSsWYFiE1D4fGHfL5gtXhXxWCSrtnQeFaEZ8HqiPjzdmnMwbUhqfVgpxD6
-	 chNgGqCKNtEArcOnpzjAKVP4YoG9H0NDYjBztIO+gcNz+X00FHLhYP7ZcWzf4EwLWjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991817;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=+WX2sxWOEQ/seP/wLOBjQG21EHl4H0D4kOfB1PoSyfk=;
+	b=huivqY0OjP0F5d+hmtmkUg/BFykqEa0dgkonxe5tU7KCXFlFBNccXGJ+0WHHwacUIdiW
+	 Q2f5NBsuyKXV8yoCJKSZMExhTX0chO+yEIXsEUERspAcaZh/jLcaStQuHFmvA660xYCa+
+	 NcD3psEvkme6EOxPPq7MyFHV7oCqkf2UraIcYbog8OqTaS+brmBK6VsknjEMIs3IacZAD
+	 AFH0BuHkI+njdWZpSBQM+j08g6rI3j0btjw0nBhjJxoVoeCiG11Rd+oTwQw2IkpmtkMlc
+	 uRj72qVmm4GbRSCMopEMNR4s2vBPWb5Xbw2TCDY8FtzSc9uVjj1opDb2vfVH4UE86Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RykYl0jz;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YRQ48uQy;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E887F606A31D;
-	Fri, 11 Dec 2026 12:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E887F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C28606A31A;
+	Fri, 11 Dec 2026 12:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58C28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=RykYl0jz
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jm7wx5nlvz6QVM;
-	Fri, 11 Dec 2026 13:21:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796991713;
-	bh=NIARvfK3irzZEpNxrFVTF5RpB92nM53d6kMHUVBQxx4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=RykYl0jznrgFW2xtgZT0Apnwifo+N+4AjWrXbGGd7okbZaX+YwmSkaLc+9/7X4ZO8
-	 NC6PaF0gymPARorxNqsGLgVHr/nDTnL32Uht3QGguXMjcN+VJGU2xu1/U8qftM0w4g
-	 tCtTc1H7WRuqZNQjdhJA15DYF6viT/MbsYyzMtXHIOxYYN4ZCPW3+HtWH0pKb1sWZH
-	 qg1mvUPNhUvLB/K3K6Jmaj1Le9zYxGY97zIM91mx5Byosoq9/OzH5x91Jnvey9IxKE
-	 DsQwmPfBVl/oUt1VmqaY4FgvG7AiFZD3O2fe/1vGX3UhmOE4mwWcRPA1kRQLqihoZ1
-	 B0hEHTVI6UPPg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jm7wx4xxKz4y0M;
-	Fri, 11 Dec 2026 13:21:53 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jm7wv6ZPpz8svJ;
-	Fri, 11 Dec 2026 13:21:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 663265F791;
-	Fri, 11 Dec 2026 13:21:26 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
-Date: Fri, 11 Dec 2026 13:21:24 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YRQ48uQy
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709bb85f9;
+	Fri, 11 Dec 2026 20:23:30 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	linux-mtd@lists.infradead.org
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] mtd: rawnand: omap_elm: arm the IRQ after the controller is initialized
+Date: Fri, 11 Dec 2026 20:23:27 +0800
+Message-ID: <20261211122329.1163887-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-262919@kernel.org>
+References: <sashiko-outbox-262919@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,78 +58,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-To: "Sally A.haj" <sallysocial-int@yahoo.com>,
- Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, Pavel Skripkin <paskripkin@gmail.com>
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179699168688.2547393.11830410467236300912@mxe9fb.netcup.net>
-X-NC-CID: byNtbafttdMX0f+M1DgNTKSiBSQ8kGRBxgGGzKHi8ql4aARXzf8=
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2650efcc403a1kunm5a843a79dbb91
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0JKVh4ZTRoeHh9CH01OQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=YRQ48uQyXLoWdzxsvIQtF1AbYYaryame75GgQZ/yGIlIaUKPU4AGiEdG1xqCWlZdXKOMytDqJSSwVYBPLi58sFW4COR7h0i8OQ+mdYgsT37MRtKAXvK/i2YCUeZqBwH9sW1eRqFGLcIRPA/tGiT5Ft50mtPQcMhoilHUiqggqn8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=+WX2sxWOEQ/seP/wLOBjQG21EHl4H0D4kOfB1PoSyfk=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/11/26 07:21, Sally A.haj wrote:
-> 
-> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> completely.
-> 
-> Symptoms:
-> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->   display turns off.
-> - However, the board remains partially powered: faint electrical/coil
->   noise is audible from the underside of the laptop, and leaving the
->   laptop powered off for 2-3 days drains the battery to 0% (observed
->   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->   completely (completely silent).
-> 
-> Hardware & environment:
-> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> controller)
-> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
-> 
-> Suspected commit:
-> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> phase")
->   (backported to 7.3.6 as 725b4ba6e592)
+A bootloader can leave the page-valid interrupt latched in
+ELM_IRQSTATUS with the page interrupt enabled.  As soon as
+devm_request_irq() has run, elm_isr() completes elm_completion and the
+done count stays set, so the first elm_decode_bch_error_page() returns
+from wait_for_completion() before the ELM has located the errors, and
+every later decode is off by one.
 
-Not my area of expertise, but FWIW: Pavel (now CCed) submitted a fix for
-128115b520c6, but that was not applied yet anywhere afaics -- and I'm
-wondering if it might be related.
+Enable runtime PM, mask the page interrupt and clear any latched
+status before requesting the IRQ, and reinitialize the completion at
+the start of each decode.
 
-[PATCH] mfd/rk8xx: fix sleep during RCU read side critical section
-https://lore.kernel.org/all/20261029192223.462367-1-paskripkin@gmail.com/
+Fixes: bf22433575ef30a4807f0620498017df0f27df67 ("mtd: devices: elm: Add support for ELM error correction")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/mtd/nand/raw/omap_elm.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-Ciao, Thorsten
+V1 -> V2: Enable runtime PM, mask the page interrupt and clear any
+    latched status before devm_request_irq(), and reinitialize the
+    completion at the start of each decode, so a probe-time interrupt
+    can no longer leave elm_completion completed.  Suggested by the
+    sashiko review of v1.
 
-> In 7.3.5, rk808_power_off() was registered in
-> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
-> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
-> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
-> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
-> to power off the RK808 rails on Pinebook Pro.
-> 
-> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
-> 
-> Happy to test patches or collect additional debug output (e.g. console
-> logs with `quiet` removed) if helpful.
-> 
-> Thanks,
-> Sally
+Link: https://lore.kernel.org/r/20261211084043.434604-1-yuanfuxie@stu.pku.edu.cn
+
+The v2 module was rebuilt against the v7.3 forensic source
+(c03c1a14507d).  The shared kernel keeps CONFIG_MTD_NAND_OMAP_BCH
+disabled, so omap_elm.c was built out of tree with the option enabled
+on the compiler command line; default and W=1 builds are warning-free.
+The same stub device that produced the v1 crash (IRQSTATUS reads back
+the page-valid bit; one interrupt injected while
+request_threaded_irq() is held for 4 s) was re-run with this module:
+the handler ran inside the widened window, no KASAN report or Oops was
+produced, the probe resumed and the platform device registered, and
+the guest powered off cleanly.  Writes to the stub register page have
+no write-1-to-clear semantics, so the state of the stale completion is
+covered by the code change only.  Reproducer available on request.
+
+diff --git a/drivers/mtd/nand/raw/omap_elm.c b/drivers/mtd/nand/raw/omap_elm.c
+index 6736dac26b2d..181f8bdd9102 100644
+--- a/drivers/mtd/nand/raw/omap_elm.c
++++ b/drivers/mtd/nand/raw/omap_elm.c
+@@ -340,6 +340,8 @@ void elm_decode_bch_error_page(struct device *dev, u8 *ecc_calc,
+ 	struct elm_info *info = dev_get_drvdata(dev);
+ 	u32 reg_val;
+ 
++	reinit_completion(&info->elm_completion);
++
+ 	/* Enable page mode interrupt */
+ 	reg_val = elm_read_reg(info, ELM_IRQSTATUS);
+ 	elm_write_reg(info, ELM_IRQSTATUS, reg_val & INTR_STATUS_PAGE_VALID);
+@@ -399,13 +401,6 @@ static int elm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->elm_base))
+ 		return PTR_ERR(info->elm_base);
+ 
+-	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
+-			       pdev->name, info);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failure requesting %d\n", irq);
+-		return ret;
+-	}
+-
+ 	pm_runtime_enable(&pdev->dev);
+ 	if (pm_runtime_get_sync(&pdev->dev) < 0) {
+ 		ret = -EINVAL;
+@@ -415,8 +410,21 @@ static int elm_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
++	elm_write_reg(info, ELM_IRQENABLE, 0);
++	elm_write_reg(info, ELM_IRQSTATUS, INTR_STATUS_PAGE_VALID);
++
+ 	init_completion(&info->elm_completion);
+ 	INIT_LIST_HEAD(&info->list);
++
++	ret = devm_request_irq(&pdev->dev, irq, elm_isr, 0,
++			       pdev->name, info);
++	if (ret) {
++		dev_err(&pdev->dev, "failure requesting %d\n", irq);
++		pm_runtime_put_sync(&pdev->dev);
++		pm_runtime_disable(&pdev->dev);
++		return ret;
++	}
++
+ 	list_add(&info->list, &elm_devices);
+ 	platform_set_drvdata(pdev, info);
+ 	return ret;
+-- 
+2.43.0
 
