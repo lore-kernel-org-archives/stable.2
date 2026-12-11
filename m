@@ -1,64 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994983;
-	b=0hrjKbYZneTMQcztcXTCnNOMJfsYn/cUoARN3nSl66vAWzzyTW71u0wyrKbYONVU1WmK
-	 wwrZDrTj+gu2eTgg8KXB0jBqmTJ8FsMJNZMxnLtyDUsG1RZYXwgFrEjmo3mumLKpBlhta
-	 sEgsUwII+9EoiprrDBCYZHGEzp6qAeh6t75eUELxJkUlRpMi0Hgtli/YEF4+V9bJHzrHu
-	 NNjT61Mn+OzZ1cs/MCaiDUaaGkm/IspnaNP30YT61XIHS5btFVx4wI6647hOAUl9Wh07a
-	 cNJMPdXssEl6vdQ+fFRPT4ioj/hJKZhEAvJucIBobj1yGrzf3bHV4gYHmX06Zp2wt4A==
+	t=1796994985;
+	b=bwp/s1K1vES5kQlnzPL9WAZ++YFuUAMp+zun2tN0GXF2dMT5p5xbG2aM3x8VFXdz4oND
+	 LXCWYP7WBjfEqKEXxufCDzU1y8llUdBJC4EdoHVbyT7ZjLAsNOIc6DsFsSvnBJWgiPkbC
+	 n9xHZR+NRraA4ZcqMR1pCqRhId8OIq4Z7ClmT8PYEaewrK07AemYeXZB0hVzpb7HEtdX7
+	 wn542spKBS/aQk5fz3LW0uiYU4ZhsP5Q4X/3ESV9GI2n6grArvW2Oyt5FEoxC/THokDSP
+	 K7WZLohlQHI8mBrLift7Wt0HT244/7UZZ/hHDpSWeCoUFSJT6ePaS/4XzXo3Cx/9qMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994983;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=t/GrU9puP/9a5sF07WkP5ZVTJViyogwQ5JawxSAhmWU=;
-	b=F1x+/dToVs2Kg33J3o4qljrAlhdJ6JjUAem0ZzijYmdh9MZV6/BpWO8/id8iUSmzCw1c
-	 b1um5Zkl7X3p1O5ka8f7hVJlmaGiiK1ywn+Kvi/4EfaW3kT7PoHrp+JkV+/ZYabL8d4wv
-	 dgBgmVFvwqtcpExD16LXgH9wAmeO9JwAbl3mHCgbm+QkUT4EL8eZ16fZgx57AfG/6Qtk2
-	 OiJh/f/IrL56OqimfCB9H37KtPwIWgVzVljetn4SeWPw0A1d6ze12Q/dTHQO1hPYkEPB3
-	 npuz4jtRj5CHYhH7KfRo9leb0+oWvUTzkQkqJhoIXKpiTzrRHXzxD50tGlu6nq3eFYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
+	b=F3qzGC80krDShbBiUz3/EM6MN1HwPls8Z9kPhnoo4gU8Q/SoetvHUSASfPZ1ahw50zdR
+	 hBTz/WdjxXhrNxoUO8ftIjtGy9pHOrgPmZ4slHl48NbiBRN08+p3wLKJIqvPVzJ2IiBOC
+	 vzvoBqknu+v5j//wbhyFAsjLcxh9697IYW2UKnzMSHO17Lb55jYGFy9FS98QmqtP7YwZg
+	 aLsBPT5SXOEp8cYBc2ErOEYLqjUfOstVigh7sk6GOSuCrsCmsaTUWdaSuMXjlpH0a/JOu
+	 UGA798/pU9iYKr3f7p9P9/SDAIUkrE8E8GCItZERxV2LSK2eiw1Cj7gMRqIzAVEfABw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=CRRER59T;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FAE606A325;
-	Fri, 11 Dec 2026 13:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FAE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132D8606A338
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 132D8606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=CRRER59T
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=t/GrU9puP/9a5sF07WkP5ZVTJViyogwQ5JawxSAhmWU=; b=CRRER59T5onTraG1P19CHBLBSp
-	eqYUH80zHNniyCJxsIfNAYcMGj4Pe+OVmWUIY2XHuAHtHdQCu2480vj4MBNRdvTDriGm0oVp0pqe3
-	IXwPoBCg0+C/zzC6X0QGosEzkbUBVx9DDtowq0FeMj6V/CRYY7aTGUTP2rtcSU5EmXuRW84QkEInO
-	BEjw0umrwf7tl9AgYdPmhZN9QA4YjihfEIpqivpxhklEmz0DyYxDYhA9anNM85bnxS6BbXlOSgoGP
-	cBBy3XX8JCBLCJDoMDaTO6HjkD03gyh/pBetLHnP30/i5KDkiUwJIYTRO+OOElnQW+DREgCxmCJbV
-	Cb8H0dLA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: "Sally A.haj" <sallysocial-int@yahoo.com>,
- Eric Anderson <ejona86@gmail.com>, Lee Jones <lee@kernel.org>,
- Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Sasha Levin <sashal@kernel.org>, linux-rockchip@lists.infradead.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, Pavel Skripkin <paskripkin@gmail.com>
-Subject:
- Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to power off
- completely since v7.3.6
-Date: Fri, 11 Dec 2026 14:16:08 +0100
-Message-ID: <iZCzGkjaSiudy7SiA4MsyQ@sntech.de>
-In-Reply-To: <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
-References:
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
- <3f537a73-0167-4343-a000-24eeb77c2890@leemhuis.info>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHYcmtmT
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0082525edso8423651fa.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 05:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796994983; x=1797599783; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
+        b=HHYcmtmTgpEDukEIikdE+sUMpYzybsqMVwtClhrMYbVZ+f5LpPL1b7QHYaJb7prUUY
+         F48gqgyWuB41qIEXnaGpa+ePuhH9i9QfwuVRQ64nTwAEV6hRe2WmBnB1XrqrIpWo212x
+         +YwxAIGkVVT15gZPFVEsd5J0JxdOGcemZ8O+SF849jvtiavRMNJVk9ahk5QkK+UElQER
+         CWTGEaKo68HhKiUA0K4Xj7L9E/xrSTdlzy1fR9OYCPrHRjrwxccRscEeS5VcQwqby0tY
+         UNkNDeHXy8VHLm4cehn1OC6QoZlZ1iWY0rtpSz/Tw97hdSCeaAq/Jjr5Am6Mgr5NxTUO
+         j8LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796994983; x=1797599783;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rCctpLZr7iIZaBbnzjYLhE13sTsJQHPux42RmKjbTIQ=;
+        b=v8nPckjOsh6fw3jyt3Y+kFSmA9CVNGTZ65P5NNbtRTJhJ5IlIRldVxL4rjgjbS4eK0
+         wn4ywixlSz39yqh526oQn6/tJFsOflKGh62h9eYU9x8emo7fzsBK6wJgX0MgTxqI1/Qh
+         rYTmHNSJGVDmsVX0JkMbnVaDpcZYn/6wSdMw53U9nc5/n7uE3hUVu0aZ+uDPqblHDFCF
+         t0bKjnau5oVwzg+IgFiHeIIUQkj+sBzp/Uk6Q+CaL+LORfDZlmnqwtIdQmV1zgOiYVrf
+         +efXNxiXBAupbB6bOLRUrldYklrZ/R/RZfUNow30eLhOH7UNuFJp46a2ZP87r1MKI+Fw
+         FUaw==
+X-Forwarded-Encrypted: i=1; AL+hErGf2RUOU08iVY5UromvAE9JSIkztrgAbsFp1NW2iiOvflhKygJL6Ql0Nv6L7bAAOISmzT8tgoE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy/FNyVEZ/jjLg5cNBs1lNyfRNsV2H4vLJ8bIEaqP3djyicvr0
+	fzgBqiw+iKnhPBnByhEcL3OxrgcOvWaPVJS8pHJdplmG8run62lm6BIo
+X-Gm-Gg: AZFdTZcIjlXHa2XO+phmuZCkfbrVsNQ9RqPqfC0KAnJSC3WA4ZF2boOyc4t+ZNm5sMk
+	W7ihU/AMNSNQ/nMaq5fZDro81fLPgYyf1qqnrlQTC550z/mhozwp2o4jRQGCBR5i3zMTucFXtRo
+	NSCsq9+PqFlZ4eoDgXcebndHirMAvu2rtKqS5pxD84qQU0ecxZrihhErepDlEQRskYXfVfX++jX
+	HVFqqYPXkRTVOXPOdTthCgP1h9PCAS6PD2tzizxqLuPQiDBCHHUsjYE8/VkvPQklzOG0G4Aenx9
+	T11uVaYaRssgK/+OgJ6rfJgDuCh1F1KG9Fipi2fCZ69fCKhZIjyKlPLUIid9F2WKQTxWZb2jPLu
+	BJ7aQQUPJNQQ9mHGQHuv48BeFVOkd5968BSVb64Ns+YKtQvYmsA7i+HaK1vpaKOrAjXfWlcX0AH
+	PBfQgPjFTGBhlKSG38zHnew3hNnXgmSVt8SlLdtO6t0KXUpLZS1WswAmuksAQ6nJurovy01R4aE
+	CrHiaOMeyzHYV+leNrt/AJ8AI63ML8YKTB1CkrlXEeccGZVO7IAjKHT4etNvWWR3wpctDiUvM+R
+	ti6t2jNhDb8FNDFk0to3LTB1C0+8edSqRyVGDHWR0qUoQOX0fHwScTWcibCo09h/rMf298f255T
+	CyNwdZBMX3lA0t1dTvMT/u/HtTk8puZ5mrnTjBf++R7XXJUsXrQf3CcrJS5EBbltF4SkInSzJ2K
+	bYC4eoj6rXqS/jtDFMFZqQk1RQRBdkdQBHNYYEWmNvV5VPLQ==
+X-Received: by 2002:a05:6512:b9e:b0:5c3:94a3:883c with SMTP id 2adb3069b0e04-5c5054a1382mr699421e87.4.1796994983100;
+        Fri, 11 Dec 2026 05:16:23 -0800 (PST)
+Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a20511sm543388e87.41.2026.12.11.05.16.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 05:16:22 -0800 (PST)
+Message-ID: <27362b48-fb8a-4be9-99e5-0f28cc6f5265@gmail.com>
+Date: Fri, 11 Dec 2026 13:16:20 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,67 +94,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] io_uring/zcrx: reclaim returned fallback buffers before
+ ENOMEM
+To: Jens Axboe <axboe@kernel.dk>, Juanlu Herrero <juanlu@fastmail.com>
+Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Yedidya Feldblum <yfeldblum@meta.com>
+References: <20261123-b4-zcrx-fallback-reclaim-v1-1-17e9202cbc77@fastmail.com>
+ <axbrxm3vDONVez0e@devvm8761.dkl0.facebook.com>
+ <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
+Content-Language: en-US
+From: Pavel Begunkov <asml.silence@gmail.com>
+In-Reply-To: <842aa028-26d2-4629-b48c-57764d43c790@kernel.dk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hey Torsten,
+On 12/7/26 17:29, Jens Axboe wrote:
+> On 12/7/26 10:25 AM, Juanlu Herrero wrote:
+>> Hi Jens, Pavel,
+>>
+>> A gentle ping on this patch. Is there any additional testing or info I
+>> can give to help with the review?
+> 
+> Queued up now! Fixes looked wrong to me, I changed it to:
+> 
+> Fixes: 825f2764919f ("io_uring/zcrx: implement device-less mode for zcrx")
 
-Am Freitag, 11. Dezember 2026, 13:21:24 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Thorsten Leemhuis:
-> On 12/11/26 07:21, Sally A.haj wrote:
-> >=20
-> > After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
-> > (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
-> > completely.
-> >=20
-> > Symptoms:
-> > - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
-> >   display turns off.
-> > - However, the board remains partially powered: faint electrical/coil
-> >   noise is audible from the underside of the laptop, and leaving the
-> >   laptop powered off for 2-3 days drains the battery to 0% (observed
-> >   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
-> > - Booting back into 7.3.5 and running `poweroff` powers the laptop off
-> >   completely (completely silent).
-> >=20
-> > Hardware & environment:
-> > - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
-> > - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
-> > controller)
-> > - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
-> > - Boot: UEFI + GRUB (Debian forky/sid arm64)
-> > - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
-> > - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
-> >=20
-> > Suspected commit:
-> > Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
-> >   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
-> > phase")
-> >   (backported to 7.3.6 as 725b4ba6e592)
->=20
-> Not my area of expertise, but FWIW: Pavel (now CCed) submitted a fix for
-> 128115b520c6, but that was not applied yet anywhere afaics -- and I'm
-> wondering if it might be related.
->=20
-> [PATCH] mfd/rk8xx: fix sleep during RCU read side critical section
-> https://lore.kernel.org/all/20261029192223.462367-1-paskripkin@gmail.com/
+Let's not change user behaviour without properly assessing it first,
+please. It doesn't fix 825f2764919f, the very same commit explicitly
+says that it's a user's responsibility to kick the queue.
 
-the whole rk8xx poweroff thing is a neverending saga ;-) .
+Juanlu, is it an issue you've seen in the wild or is it purely a NODEV
+enhancement? I had plans to improve NODEV, but for now it's a testing
+feature, and it's better to avoid changing it in a way that might
+complicate optimisations for the zero-copy path. I'm not strictly
+against the change, but I wonder what's your use case or issue.
 
-And we're sort-off going between bad1 and bad2 .
-Either SPI hollering about  the sleep, devices not powering off in the
-prepare-stage - and seemingly now devices causing issues in the correct
-shutdown stage :-S .
-
-After waiting for 2 years for someone to turn up, I bit the bullet and
-did fix the underlying SPI issue in time for 7.5 [0] though at least.
-
-
-So at least the whole sleep topic should go away.
-But it seems we have another issue now.
-
-Heiko
-
-[0] https://lore.kernel.org/all/20261119135808.2377849-1-heiko@sntech.de/
-
+-- 
+Pavel Begunkov
 
