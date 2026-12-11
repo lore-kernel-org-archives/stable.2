@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994438;
-	b=heWZrb6hOxdYkZbnNLRp68SKWmHhPbQzincnWciprONUBMoEuyG/2afDY0yaFkrKvj1Q
-	 HLmLaTiQBLv9iT/TeluWY/77xnMZxdEGl03uwmy9405qXm00q1jBdPigeSSx589gXp9tt
-	 2INHEIt/AyxA8lp98tgsfdkC6NicOqOfh6s8bz841g8JCx0wNH7gQBmdVVnbaU/6UKNRX
-	 8yOrhKpYMc8gtwEcPEqKvbXhtI1ich94dz+2tmDQPkpCCzrjpVKO/LpILQil1t+vmhPwg
-	 xmSWUfw1zq8Pt4WazRBz8tV7sXx7fjbNwEyXM4fhzdhCXv1gamE2FJAShASPXwMjSog==
+	t=1796994451;
+	b=ZC4A5NeMluj4RxoA1y6xCUfwmK7WJru/vYZ5TJdYijva8Y27OGdB80jejnYZ0DvXTj37
+	 RXWUbX1hmMen4GLc8Nd7VPW7hMk1bbIoXi/vzRTuTUHy26T32bpwRovAfSe8g3fky/YWH
+	 pxxfuMaJqlnG6zGMLLSLjBcIQiELj8hOZLvqH8tX0SuCqBU8Di8+Ks2r+tPs4neQQaS7l
+	 igEULgGYO34GsmYeFtVWDB7bTAzVcUsPpsli1VByKwukd0latGaEgb8vsGck0vaKA5vSD
+	 z9phtDvgY0YHblU19msLYFOVt6fOY/hU4473fNdArHRoftN+j2UDTfXlxkM8bJDWbhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994451;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=Iuxfr/ABan/r9bst3YPbZlq1ZOQGuMxfAioHzejxSVc=;
-	b=AZ/LHkln2HUNik3DFl33xxLi6l72LMsu8taojK9M/CZDp3Qw3pWrDuEOtzSBTihmK3SA
-	 yVWHMR00nRds6PkXPGWqAH2UphfQ1+iW5OEJ0zkvsTqgIKcZXnbwaIdCHHPG+pcGC4icD
-	 Trhm8E0t4WsJCTlM9zSbF+lWyaIGOQYIkpq6feb9XIefE2pGDtonDJnR0QFMiye5sYOgT
-	 gz9kPi+1YtLNHOTssvIJmnUvcSgaKc7bJaMMrOlZaIku6LNBVEQoP4UREBRiiVO7iYJOs
-	 FYpDRbVoInbTRgv+ytQ1/jdu/UtHgzjeNfFbUGaanbQc05L5Ue2i9r7fMIDo2zAjfjA==
+	bh=VCTZ/+rqvkUNZ8PySL95GKDkRTpeUTEwIQZSodLeZjA=;
+	b=a52wXBIQEg6qdW+vFnh662OFUDq1oc0VSrssNK6UDhnUyQJXBsxsHEMXkm5+PU52aRly
+	 bCvILpvQZOrW431/xNfq1Pn6yYkDkZ5B/ogIoLXFKSHPKTBwk4t9nW/6lx5af4veD3nTi
+	 IYUNosNIqPakfVuWLVM/eLrSuhuRZvOgjrUVNR2rBrRkXbQGFlAz3tFYtGMwZPE/wG/r8
+	 mU+yKIw8s+C4+UGBUuHBF36UyoFuJRhkt2+pD+cCdXcxqXetz6pRDa4qY3E/wzWx0q2w/
+	 YvTR8He446UmXU64iQueRfexdyYGaVQrrKqNrsl9ArG7uXNSyf19CFKBVHdfJ4xqgfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g+ErV/9V";
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fvVNiu0K;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E000D606A32E
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E000D606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 516CE606A329
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 13:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 516CE606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+ErV/9V
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so831226a91.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 05:07:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fvVNiu0K
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so661614a91.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 05:07:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994437; x=1797599237; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796994451; x=1797599251; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Iuxfr/ABan/r9bst3YPbZlq1ZOQGuMxfAioHzejxSVc=;
-        b=g+ErV/9VVYSeNdFXSoeQE9I0/cOrGTWXOmghP8o+dHVPHZwt8rcp2mJ+GZOhvaX+nF
-         Y0UunMVAcoVGtA6h0lFPXc7816pma1vhRRY6BbIkEQcAO2w0cy0BYdrAC06Ejn+9GD00
-         mwVEINP4jnrCiqk+pApg8sZXw1vUtysewqlm4vNP8X6aPDTp+UwuRiNZm4QEHKSO3Ke4
-         r1Ut3I8+t2BmEqk8vweteglXUTLytr2t9IVFwTNs8/ewUOPAKEO7TQ8Ugm6g1KNkCXiU
-         Gsv+BI9DwzR2zt0++IZcDsVIzxjLcbfTZnDgDrcYhdkJ9wLEUWFFUenFlFAWopAnkj7y
-         50dQ==
+        bh=VCTZ/+rqvkUNZ8PySL95GKDkRTpeUTEwIQZSodLeZjA=;
+        b=fvVNiu0K3J1WD+tWXl/A4rjFIAlzSBwRmTR+rLb1P46kemVic+xaJ4IW/EUgDMKUMj
+         tI/2zCNSZ2B2J7/P5UYxXwcaJUxXog+aKgPIRDKb8S45MNvPpiFB6OfY6Cn91Sr0ugxJ
+         1VuF+GsPZC03oAMpsTq7pbKt+Dx+h9OYFIfPWhhSkJJkHjBYHZEFrpGNFBuU2U6cgL5w
+         iV5LtYnGE8+VUqLoQ3NlrhUd1B98c0pwwZ4ugdrD+FpfhW7CEAJQ4HS2eT9sJLA/rvOq
+         R8AroF5rggMasYsCSNhChrxevVG5j+yfxP6rMGfZWXuWyBd/pczoWtWEu4fEd8dwMXHu
+         vw5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994437; x=1797599237;
+        d=1e100.net; s=20260707; t=1796994451; x=1797599251;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Iuxfr/ABan/r9bst3YPbZlq1ZOQGuMxfAioHzejxSVc=;
-        b=z95Hb/txTI5X5/XlISmZfBykYwq3iR99wT7La3YMv9gTzhnVyYJR3o67F1ThSOYKJv
-         Fb+h7T5E98m8oSnSE6E2dz47WBJjmizMTf584kNSioSYwT9dpMkmMqxHsBxrTpfaW6OE
-         T5qWSRyX3mqI/szXBZTg940cJfiD0jwCKdQRA+z/oXZI1mdxq1NUhsmzI+2rNO14hfZv
-         Gt7r3Eupeg9Fda7Ppg72ZZqKQKpBoIUHafxA4qFZx7fpT7IyTRSda+s0T3riCL/r8Wxi
-         IIX2LJ52fpg5kyWHgYC3SOVMHhY7d5cg/WUoDXusEXd8JTbbOWzNrouPIMG/nWEquLmN
-         qSzA==
-X-Forwarded-Encrypted: i=1; AL+hErFaz6E/3+1ojmFL/UFLsX9WXle3sTQXxrb/Iz4XzWwI2N8/lFJZCtFuN+Y4sOqfiP5ppasup8E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZHF4kRibDf+s5Lvl5IV5Ejucb4qhzlmvBpIoYkC8pI+lpVfuM
-	uR32OSY4c+jBrF49SGcN4koq4Gyfq4HtPmRAr/R5jpLS1H0SXTjAIq9P
-X-Gm-Gg: AZFdTZf1RRm0BF9d+q8YRWYoUSElaF2hreW7cyaUsSlvAHZGPsw8n69IRP1QJ6t3+OJ
-	TPWt6zDR3BU7m/ptOuO7ad0y8f5FZw1SnHnzyt8xtByXoadDn6tQQzTlxXNx9kb4/FxP8JgHhZE
-	gYDvZCVX/sXtM2N9A3MRd80RB5cc8IioCV7BjHfmZX+T1crcNJSF1MjFGEjR7gcQFINpR4Or6WU
-	qq8HmVmGqfl3eYOjNz7fHg2B3sBmXZpOjYY2VWVTiux6qJWljagH5ENIWc345+ySRCvzibyUBvn
-	TEowPR3jwHSOuJHh+6dnvqHOoNbsj3uUW8wLN2DAdqEDREoYcY1zq3hKYQTThNh14zmQINL/Oqb
-	00P8GLl8sxNiEpRl9O6B9qAcwRF0tb+YnsJkXP6mT/bqok659QZ5P8gntCETcwlhikpUZNeM6Zt
-	9PBUjp3VS0Og+EVfIKrwQMmkYEMVvJnsmQC4ulUU/eXM1TTlY2PdA4claiZRPCOjRYtLz765k2U
-	Ki/lCD/SH1wr43ZDC/pnGyS/L4tYYBstonxuTXKclpjkqJBvE1DxvV/tBKTPJ7PqVfkXVQFCDKq
-	FfM7hZ5Surmkj1me7dJ1ohfVZQ/r4KkXNgHhGQgPzTffA8VBUJf89vTCglSdAY0+xrbR6yo7j8+
-	Y372wJs8WSzcHtF4kmJAKEWnLhg==
-X-Received: by 2002:a17:90b:1c83:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b8c3008323mr989019a91.35.1796994437090;
-        Fri, 11 Dec 2026 05:07:17 -0800 (PST)
+        bh=VCTZ/+rqvkUNZ8PySL95GKDkRTpeUTEwIQZSodLeZjA=;
+        b=FdP70onj2cysJTUMbsLUNmGKbJBeznKo9z4u1+uflGuh4Apy3GwA6yO43s2OrAx2vD
+         U+sd5itbpIJUKdMDYSWTKn1h+HPo5LAgfJiCXMGfI4LMpS1pVqM/AZWxbY8m72k1Nzhn
+         IbfibK6Z49Y6z9eFLFIBXycvPdGZ7ADOP+bJifyzRS6Fy8k4Ax6vMmsmvtvM5cb63t7m
+         gzqozgp9e+JfKmOZTiVIU0frpi1eOVlRPsQ9VezQB7nRtyxBiCo9Gy1WLfexAkUQHbs9
+         kSTpIViUhdZXs27JckLuBuiFejYdeX1GdWKPoSht/FwQkOjUoah/sAsYY0STxN94rGLR
+         otTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhdu8e5agi3kvdqs0Gusd10WbhcmSZQ1gzmMdObiUDACNRLn2eKDEGPv45l/B5c0n/WRX3tso=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETZWxfNKUFf8FqZiD2q9T4GoZyTAw+UvhCuS1mgTANxN+lD5EM
+	ygE6d1REqgGJ6BOyfZAf6eZyRGC9g4sYGA8ExAcI7XcAdctQYNYS4I4F
+X-Gm-Gg: AZFdTZf4Mdc/gx28dVcro5MNzrQmD5rFe9Kywh5SVol3jv8zzL1Z+VAz4cc7oGJryx6
+	5iGaCBFb9PlHL5IWNvxiVGv6IGGhrZIlITXYcgiOGYz9usc8bzoTzVJWV2uQ6L6qb4AnYizsgeg
+	lsvotjXwqFmS7Ywj8TGewTayN2B7QJLRpc4v7DXv1jNFui3hgIX1A9rfR18fK7DBzDYhodrEu/H
+	ZfSPSj8ghjYaQ+03J0SVvviAQ/A4FIIit4clF/k36lY61q+YSH/mwBypXHXPEIQra+0wqPxmyQ/
+	+IQsMOYQF2xau0t6L780vYHjOxEvRAgv2TD0RSfZ8qZO+T99+SXcD+P+jrupCntwB9wnS8CUBzu
+	i8PXciC6ob5aI3Kk787CTN99gDFrI2PSzsJNpb8KAmAsdgp9pRjzeqAW65R5NzgWtCKT4aoHeeW
+	WXadK2oF7EZ0vpx8nxHBBqX0ZCTrKl0nxHZjZLESxxFtJyUKnHq+mVhISji5nZDpwZNX8VKHzCs
+	nZfwgMtfgxzl2aq6daIscznGEvBiGiWAs4a0b0CU86GuuhFNKcQ8UC+u4pIBynGwodXrCBJHLWz
+	SF8i6olHwlU1rTw90FI1XVyCdyL2uEulvbzLrj/LhqNOGMh4c0ApBiXBtk7SnnfQnDXyjt0O3xm
+	wKSz9j5nwIrFOAFF0BsJoK1k6vKwFrT9ABjNAtfRVP8MeAvc=
+X-Received: by 2002:a17:90a:fc4d:b0:3b4:139d:33ba with SMTP id 98e67ed59e1d1-3b8ba1c72femr2402277a91.4.1796994450600;
+        Fri, 11 Dec 2026 05:07:30 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([2409:8950:6e9:f29:6816:b067:bd45:40c4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf504783sm3673020a91.13.2026.12.11.05.07.07
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm3729877a91.5.2026.12.11.05.07.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:07:16 -0800 (PST)
+        Fri, 11 Dec 2026 05:07:28 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -103,15 +103,14 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Bill Wendling <morbo@google.com>,
 	Justin Stitt <justinstitt@google.com>,
 	Paul Moore <paul@paul-moore.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	stable@vger.kernel.org,
 	Matt Gilbride <mattgilbride@google.com>,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] rust_binder: record extended error for failures without errno
-Date: Fri, 11 Dec 2026 21:07:06 +0800
-Message-ID: <20261211-binder-review-21-v1-1-5249b6dc8b4a@gmail.com>
+	llvm@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH] rust_binder: report oneway spam once per low-space episode
+Date: Fri, 11 Dec 2026 21:07:17 +0800
+Message-ID: <20261211-binder-review-22-v1-1-aa188146e6d3@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -123,57 +122,113 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261211-binder-review-21-c300045993e5
+X-Change-ID: 20261211-binder-review-22-a0ccfbbdee15
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Thread::transaction() updates extended_error only when BinderError has
-an errno source. BR_DEAD_REPLY and BR_FROZEN_REPLY have no source, so
-BINDER_GET_EXTENDED_ERROR reports the BR_OK value installed before the
-transaction despite returning a failure to the caller.
+The array and tree allocators flag every qualifying oneway allocation
+while async space is low. C Binder keeps a per-buffer-pool flag and
+reports only the first detection until a later async allocation
+observes at least ten percent of the total buffer size free.
 
-Record these failures with param set to zero, matching C Binder and
-the existing reply error handling. Leave the extended error at BR_OK
-for BR_TRANSACTION_PENDING_FROZEN because that transaction was queued.
+Keep that flag in RangeAllocator and filter successful allocation
+results there. This preserves the flag when the allocator changes
+between empty, array and tree representations. Apply the filter once
+after representation retries, and leave the flag unchanged for failed
+reservations, allocation retries and synchronous transactions.
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Local patch ID: 0021
+Local patch ID: 0022
 Reviewed the affected error paths and the corresponding C Binder behaviour.
 Build-tested on Linux 7.4-rc5, x86_64, with LLVM and CLIPPY=1, including
 rust/kernel.o and drivers/android/binder/. Runtime Binder IPC and fault
 injection on a running kernel have not been tested.
----
- drivers/android/binder/thread.rs | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 4ce6fc533203..5f60bbaff681 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -1337,11 +1337,15 @@ fn transaction(self: &Arc<Self>, cmd: u32, reader: &mut UserSliceReader) -> Resu
-             self.push_return_work(err.reply);
-             info.reply = err.reply;
-             info.error_line = Some(err.line);
-+            let param = err.source.as_ref().map_or(0, |e| e.to_errno());
-             if let Some(source) = err.source {
-                 info.errno = Some(source);
-+            }
+Cc: stable@vger.kernel.org
+
+Five source-derived host checks cover repeated detection, rearming,
+synchronous allocations, allocation retries and representation changes.
+---
+ drivers/android/binder/range_alloc/mod.rs | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/android/binder/range_alloc/mod.rs b/drivers/android/binder/range_alloc/mod.rs
+index bb6e0ec9650e..d660945521fc 100644
+--- a/drivers/android/binder/range_alloc/mod.rs
++++ b/drivers/android/binder/range_alloc/mod.rs
+@@ -110,6 +110,8 @@ fn endpoint(&self) -> usize {
  
-+            // A queued frozen oneway transaction leaves the extended error at BR_OK.
-+            if err.reply != BR_TRANSACTION_PENDING_FROZEN {
-                 self.inner.lock().extended_error =
--                    ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
-+                    ExtendedError::new(info.debug_id as u32, err.reply, param);
-             }
+ pub(crate) struct RangeAllocator<T> {
+     inner: Impl<T>,
++    /// Whether a sender has already been reported while async space remains low.
++    oneway_spam_detected: bool,
+ }
+ 
+ enum Impl<T> {
+@@ -122,6 +124,7 @@ impl<T> RangeAllocator<T> {
+     pub(crate) fn new(size: usize) -> Self {
+         Self {
+             inner: Impl::Empty(size),
++            oneway_spam_detected: false,
          }
+     }
  
+@@ -150,7 +153,29 @@ pub(crate) fn debug_print(&self, m: &SeqFile) -> Result {
+     }
+ 
+     /// Try to reserve a new buffer, using the provided allocation if necessary.
+-    pub(crate) fn reserve_new(&mut self, mut args: ReserveNewArgs<T>) -> Result<ReserveNew<T>> {
++    pub(crate) fn reserve_new(&mut self, args: ReserveNewArgs<T>) -> Result<ReserveNew<T>> {
++        let is_oneway = args.is_oneway;
++        let total_size = match &self.inner {
++            Impl::Empty(size) => *size,
++            Impl::Array(array) => array.total_size(),
++            Impl::Tree(tree) => tree.total_size(),
++        };
++        let mut result = self.reserve_new_inner(args)?;
++        if let ReserveNew::Success(success) = &mut result {
++            if is_oneway {
++                if self.free_oneway_space() >= total_size / 10 {
++                    self.oneway_spam_detected = false;
++                } else if success.oneway_spam_detected {
++                    success.oneway_spam_detected = !self.oneway_spam_detected;
++                    self.oneway_spam_detected = true;
++                }
++            }
++        }
++        Ok(result)
++    }
++
++    /// Reserves a buffer, retrying after changes to the allocator representation.
++    fn reserve_new_inner(&mut self, mut args: ReserveNewArgs<T>) -> Result<ReserveNew<T>> {
+         match &mut self.inner {
+             Impl::Empty(size) => {
+                 let empty_array = match args.empty_array_alloc.take() {
+@@ -166,7 +191,7 @@ pub(crate) fn reserve_new(&mut self, mut args: ReserveNewArgs<T>) -> Result<Rese
+                 };
+ 
+                 self.inner = Impl::Array(empty_array);
+-                self.reserve_new(args)
++                self.reserve_new_inner(args)
+             }
+             Impl::Array(array) if array.is_full() => {
+                 let allocs = match args.new_tree_alloc {
+@@ -185,7 +210,7 @@ pub(crate) fn reserve_new(&mut self, mut args: ReserveNewArgs<T>) -> Result<Rese
+                     TreeRangeAllocator::from_array(array.total_size(), &mut array.ranges, allocs);
+ 
+                 self.inner = Impl::Tree(new_tree);
+-                self.reserve_new(args)
++                self.reserve_new_inner(args)
+             }
+             Impl::Array(array) => {
+                 let (offset, oneway_spam_detected) =
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261211-binder-review-21-c300045993e5
+change-id: 20261211-binder-review-22-a0ccfbbdee15
 
 Best regards,
 --  
