@@ -1,68 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016887;
-	b=Sgeqq/DDxbXVRwXHbEfs3DsZjcj4yooWiBMx9i7MoOgEtSo5CQtYnmIbR9vzFMwIYfuV
-	 +1DR709kWS4xGLNvQkEfBkTr+z5PCKfsbZ1NyDajiFOvqvP9jSqeDWdMKX8KBf1lU3M1I
-	 tafrgGEZ4Vbf2N2X1AvpROHsScAXy4GbuyjdM1NWURy6Nnp52zVi1WLDYW2YYWq1V6if6
-	 /ekGPWcOBmN/rWzTNEcqOVcGQCdDaC5eOHsJguldcIUA9z+EVugJuVw5k6EphCv/ZArY0
-	 z56pJhgPaulnInznn7mXwJiQYy0070qGS8CnkjvERunFhgK1LsVurOSJRr0s8LZA04A==
+	t=1797016906;
+	b=XWjid1zqMyC3MmXyXJSW4KXAlHB0dGO2v9jNpICKyxo6ufYchwMd0/enCaCr4bFtLudQ
+	 +29GYf7hgcv11AXGcXPDdEYun1G5kyVCbymcsUuhJIYI0uCu8FM8T4Kzi44r7MHHz+a9S
+	 egCur3aXN0dZ4dpcw2pW0BUyDuqz/+NqhHBu4dNlrQtsBYP/FW1ZGHy4LSG5ZbOsr/nXk
+	 QOvElq60Hh2yq9/c7uMw/K2Tw93fNqbOUp1SH1pRv5ynYjL54THaPb1P3DYF+BNXl9AgN
+	 OZM/4ym9a4poaIunCB0GD5/U8rYYQ8r2M3kJVRgyr+KH2a8nppHiwOVkUK80yRCwH+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016887;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DnfQjCVRQuJuwZmToSILNamrcDO3EbCwgyo5Zje3VIA=;
-	b=Y49VC/l68tJMYcQ6wQoJkQiHbkGXXdG4KVvxKuGONKYDyy4S3R8bZSJtsXko1M3/5/zv
-	 7aFQP1NE8baKJn45sDYw2hFfI7q8omMq+2eTGbZnYIYxq63M498ZBCGKyEXMKuGMlTRTf
-	 FVZJ+qRAZsLkt/wQZxAcYCA8VSxIdQD6r5ak+5V4E+uEKnIzX1YRLuozj2X6aaYISTayT
-	 x0mY0VEaJR2eJ4Vp2dMz/dWuHkVzDJO6qBWAT3iz3OZ9upfPVEkQ+TBCv3wlGDpKUvhAV
-	 9wgG0Y+K5lY1pmVMfXBRcGFlcLcnfeMqh5vTbrP4+xQpAgfSdSKLZ6yGWJ4a2jn9JPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016906;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
+	b=maxlxBbheRFqxzKTdaydF7G47xMFNQ/LotapU3WL/kaA2HB4p4EgxHQ0OmlvP6p5VsvL
+	 062+zwO5A5SXHPDrihUNuGw5l234HD+WJZHKnVOgTFIPfLaTxJd+61GSmz8XAc6cPxeP0
+	 bQK0bNQtLD+c6cm7VWkeJgRbBvi4PIyFKOEScdsPsmtn72nJ601bqvsfz+7k1ts0nhtvA
+	 h+P8TbpTCltQigQ1uXi5FxSjNO2y3XvodSTagL6qFRE2z6GTI1uHKoLYQr+uBgqNhf99t
+	 RN2ZHIiW+dvqGY4MzLETFZ7/IMW5SysP+SXNi60MhoKlS/tXeETH1KPBGIOlPUiX76Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=janestreet.com;
-	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=jMoN9Mgj;
-	arc=none smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714ED606A688
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 714ED606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D95606A31A;
+	Fri, 11 Dec 2026 19:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D95606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=jMoN9Mgj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1797016881;
-  bh=DnfQjCVRQuJuwZmToSILNamrcDO3EbCwgyo5Zje3VIA=;
-  h=From:To:Cc:Subject:Date:In-Reply-To:References;
-  b=jMoN9MgjR8/GOvj8j7XMSguTBW+XMMWnQMHDx/MUlWLF+LTqrzH1ghNHtM3m5BRLp
-  g1JB6loTjyt4qff8mbS8gznGk5pP1gTrpStVZMG1F+j7R8Xrbr01zX5AUtO4+mL+7U
-  xq2HZVU3Ui5xovPzatl6rFXOmCXZGDQtOrzjq7w8bds0SQNdTnvqhKkDZUuCTjnac5
-  2zsETjm2NXh4q1PCMfn5fDS5Odogn5e/bALWOqYRLpZQl9mG9sVxoQqoV5YxffxJS4
-  Il+G8rKbmS5Cpl1wu2V50p3brgzLPIo31Y6e/TjpLN5bKwQYtyU/DLMnZsG66zfKEc
-  qt7OlIQHIruHg==
-From: Eric Hagberg <ehagberg@janestreet.com>
-To: "David S. Miller" <davem@davemloft.net>,
- 	Eric Dumazet <edumazet@kernel.org>,
- 	Jakub Kicinski <kuba@kernel.org>,
- 	Paolo Abeni <pabeni@redhat.com>,
- 	Willem de Bruijn <willemb@google.com>,
- 	David Ahern <dsahern@kernel.org>,
- 	Ido Schimmel <idosch@nvidia.com>
-Cc: Simon Horman <horms@kernel.org>,
- 	netdev@vger.kernel.org,
- 	linux-kernel@vger.kernel.org,
- 	stable@vger.kernel.org,
- 	James Hageman <jhageman@janestreet.com>,
- 	Eric Hagberg <ehagberg@janestreet.com>
-Subject: [PATCH net 1/2] ipv4: igmp: do not send empty MODE_IS_INCLUDE records
-Date: Fri, 11 Dec 2026 14:21:02 -0500
-Message-ID: <20261211192103.207547-2-ehagberg@janestreet.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261211192103.207547-1-ehagberg@janestreet.com>
-References: <20261211192103.207547-1-ehagberg@janestreet.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MEyR8442
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2c52d7;
+	Sat, 12 Dec 2026 03:21:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Peter Chen <peter.chen@kernel.org>,
+	Pawel Laszczak <pawell@cadence.com>
+Cc: Roger Quadros <rogerq@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: cdns3: fix NULL deref in cdns_role_stop() during probe
+Date: Sat, 12 Dec 2026 03:21:40 +0800
+Message-ID: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,84 +58,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2668ddab403a1kunm5d9ea281ec7f5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSENLVh5KHk1PGUxOQ0JJHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=MEyR8442hsnf3OQ3BxhnvP5svJQevVOfbGktcYgEYi4A27j3LaE/rUQC/nfiPeLr/V2/OdTNVLYu/yj4xgPZ5H1sV4csRlncwLemNQYy48PljxE/mcPJbmjFo5WDARzdMVn/YGUSu5Bn/RgTqnb0WU/yHl6tazPzb2s45rciADM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=shAxOTPw1B+bAGJJlYdTr0LsZ3rItPtloQnXNs0rMSo=;
+	h=date:mime-version:subject:message-id:from;
 
-RFC 3376 section 5.2 describes the reply to a Group-and-Source-Specific
-Query. The Current-State Record carries the queried sources that are
-in the interface's source list, and:
+cdns_init() registers the USB role switch at drivers/usb/cdns3/core.c:439
+with allow_userspace_control set, so /sys/class/usb_role/*/role becomes
+writable as soon as usb_role_switch_register() returns.  cdns->roles[] is
+filled later: cdns_idle_init() stores the idle role driver at
+core.c:279, called from core.c:114, and cdns_core_init_role() runs only
+after cdns_init() has returned (drivers/usb/cdns3/cdns3-plat.c:169 and
+cdns3-plat.c:175).  cdns comes from devm_kzalloc_obj(), so
+cdns->roles[USB_ROLE_NONE] is NULL from the registration until
+cdns_idle_init() fills it.  Between core.c:439 and that point lie only the
+wakeup irq request at core.c:447, cdns_drd_init() at core.c:456 (ioremap
+and register reads/writes) and the spin_lock_init() at core.c:460, so the
+window is short rather than blocked on any outside event.
 
-   If the resulting Current-State Record has an empty set of source
-   addresses, then no response is sent.
+A write to the role attribute inside the window reaches cdns_role_set()
+(core.c:378), which calls cdns_role_stop() with
+cdns->role == USB_ROLE_NONE.  cdns_role_stop() reads
+cdns->roles[role]->state at core.c:61 without checking the pointer
+first, so it dereferences NULL + 0x28, the offset of state in struct
+cdns_role_driver, and the writing task is killed by an oops:
 
-add_grec() does not do this. When no source qualifies (stotal == 0) it
-emits a bare group record header for both query response types, so the
-host sends MODE_IS_INCLUDE with zero sources. Commit ad12583f46bc
-("[IPV4]: Fix multiple bugs in IGMPv3") added this for a source list
-that is not empty but has no source to report. That is right for the
-other record types, but not for MODE_IS_INCLUDE.
+ BUG: KASAN: null-ptr-deref in cdns_role_stop+0x53/0xe0 [cdns3mod]
+ Read of size 4 at addr 0000000000000028 by task repro/86
+ Call Trace:
+  <TASK>
+  cdns_role_stop+0x53/0xe0 [cdns3mod]
+  cdns_role_set+0x9f/0xe0 [cdns3mod]
+  usb_role_switch_set_role+0x6d/0xd0 [roles]
+  role_store+0x85/0xf0 [roles]
+  kernfs_fop_write_iter+0x1f3/0x2b0
+  vfs_write+0x5fd/0x7d0
+  ksys_write+0xc9/0x160
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000028
+ RIP: 0010:cdns_role_stop+0x53/0xe0 [cdns3mod]
 
-This happens when the queried source is dropped while the response is
-pending:
+cdns_role_start() has had the matching check (core.c:39) since the
+driver was added, and both functions are called one after the other from
+cdns_role_set(); the stop side never got one.  The role attribute is also
+writable by whoever holds the role switch through the role-switch class,
+not only through sysfs.
 
-  1. A socket has joined (S1, G) and (S2, G).
-  2. The querier sends Q(G, {S2}), for example because another host on
-     the link has just left (S2, G).
-  3. igmp_marksources() marks S2 (sf_gsresp) and sets pmc->gsquery, and
-     the group timer is armed.
-  4. Before the timer fires the socket leaves (S2, G). S2 is removed
-     from pmc->sources but pmc->gsquery stays set.
-  5. The timer fires. is_in() rejects S1 because it is not marked, so
-     stotal is 0 and IS_IN(G, {}) is sent.
+Return early from cdns_role_stop() when the slot is empty, as
+cdns_role_start() already does.  Inside the window this only skips the
+stop call; cdns_role_set() then runs cdns_role_start(), which reports
+-ENXIO for the same missing slot.  Outside the window nothing changes: a
+slot holding a role driver is never NULL.
 
-A querier that follows RFC 3376 section 6.4.1 adds nothing for an
-IS_IN record with no sources. Some IGMP snooping switches do act on it.
-We found this on a network where several hosts drop the same source of
-an SSM group within about a second of each other. After the empty
-record the switch (Arista EOS 4.35.4M) removed the host's port from
-every (S, G) entry of the group. The host then lost the traffic from S1
-until the next General Query, which can take the whole query interval
-(125 seconds by default).
-
-MODE_IS_INCLUDE with no sources is never useful. INCLUDE with an empty
-source list is how RFC 3376 (sections 3.1 and 5.1) describes an
-interface that has no reception state for the group. So skip the record
-header whenever the type is MODE_IS_INCLUDE and there is no source to
-report, whichever query asked for it. pmc->gsquery is still cleared, so
-later queries are answered in full. Empty MODE_IS_EXCLUDE,
-CHANGE_TO_INCLUDE and CHANGE_TO_EXCLUDE records are valid and are still
-sent.
-
-The problem was found from packet captures while debugging
-intermittent multicast loss. The fix was tested on 6.12.117 hosts
-behind that switch: 0 of 76 staggered leaves lost traffic on two
-patched hosts, against 8 of 38 on an unpatched host that ran next to
-them. It was also tested on 7.3.7 (UML) with a veth pair and a script
-that injects the queries. Without the patch the host answers the raced
-query with IS_IN(G, {}). With the patch it sends nothing, and it still
-answers the next General Query with IS_IN(G, {S1}).
-
-Fixes: ad12583f46bc ("[IPV4]: Fix multiple bugs in IGMPv3")
+Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
 Cc: stable@vger.kernel.org
-Reported-by: James Hageman <jhageman@janestreet.com>
-Tested-by: James Hageman <jhageman@janestreet.com>
-Signed-off-by: Eric Hagberg <ehagberg@janestreet.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- net/ipv4/igmp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/cdns3/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index 52cde8782eeb..38cb5323f915 100644
---- a/net/ipv4/igmp.c
-+++ b/net/ipv4/igmp.c
-@@ -622,7 +622,8 @@ static struct sk_buff *add_grec(struct sk_buff *skb, struct ip_mc_list *pmc,
- 		if (type == IGMPV3_ALLOW_NEW_SOURCES ||
- 		    type == IGMPV3_BLOCK_OLD_SOURCES)
- 			return skb;
--		if (pmc->crcount || isquery) {
-+		if (type != IGMPV3_MODE_IS_INCLUDE &&
-+		    (pmc->crcount || isquery)) {
- 			/* make sure we have room for group header */
- 			if (skb && AVAILABLE(skb) < sizeof(struct igmpv3_grec)) {
- 				igmpv3_sendpack(skb);
+Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep.  The
+driver is built unmodified from that tree as a module; a stub module
+registers a platform device named "cdns-usb3" with three dummy IRQs, 16 KB
+of reserved memory as its three MEM resources, and the usb-role-switch
+property.  A kretprobe on usb_role_switch_register() then holds the probe
+for 2 s, and a second CPU writes "device" to the role attribute inside
+that window: the report above in 3/3 runs.  Without the kretprobe the
+window lasts from usb_role_switch_register() to cdns_idle_init() and was
+not measured here.  With this patch applied, no report in 1/1 run, and the
+write returned -ENXIO.  checkpatch --strict is clean and the patch applies
+to master b3b75d4f18c4.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/usb/cdns3/core.c b/drivers/usb/cdns3/core.c
+index 0c455a46a8f9..792df0b944fe 100644
+--- a/drivers/usb/cdns3/core.c
++++ b/drivers/usb/cdns3/core.c
+@@ -58,6 +58,9 @@ static void cdns_role_stop(struct cdns *cdns)
+ 	if (WARN_ON(role > USB_ROLE_DEVICE))
+ 		return;
+ 
++	if (!cdns->roles[role])
++		return;
++
+ 	if (cdns->roles[role]->state == CDNS_ROLE_STATE_INACTIVE)
+ 		return;
+ 
 -- 
-2.43.7
+2.43.0
 
