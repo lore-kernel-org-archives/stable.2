@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979982;
-	b=Ox4VqQt5xch1RotCChKhuELAd/KuOs8zlQ2U3JHV+2SAiPbfCRz2ws4fuBxzn0ypVC6m
-	 qdNWGogd8RDnqwPYRJE8lwlZIuSc+06WmMrCsaMUsKLbKUaEI5ZrJujMynXVm0shFInMJ
-	 cydE+xWp7tvi6yHreLACUuPxnK7WEC9zeP9zCb/8JZv5vt2qhigKPHPi6y5wAygMpfQGx
-	 s1Q3BWMrAi3+lKOc+Dw10DtrLPh37lEGTxu5a2ZqyQIwFUNVCbtl5JBdeY62/ZJTOLYIr
-	 M/jiCuclFn57OuL+b+7gXgaRlnrOglBi4pm3ig7u2QDBM9fCzqY4RAT0BxVCUjzNNgA==
+	t=1796979983;
+	b=pFt1331fQQGXDKWLAKZ5n6iUqv4wqYw9ra5xfivmsfqMuxMen+dkUStjZnPbU0kpIP2b
+	 jO7lJrzMUYUNzqx24wtx1jdGO/OyYd7c47VM1jbdC/0t0+IuuxZk9OhGn4+7So85EPGzQ
+	 7Hlrw976xtLVpqgxugodqmYxiMJtbZPTyWzxeiriW7g+WxrcVXRl16PdfImHjgUuo3Ab6
+	 LsRJaedfp9Fy3mG7i2mUW5c2Cxh9EXDv2oy5yIHRDu9RwxFtNHl1DJ1bRYTLJ0gGspBG2
+	 DsJnfpO2CiHG65r9/G4079sYXW0d4BH4P0alJ7Caf6VstVU5piHOGY/UPPHtd/E4+bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979983;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=u4dtz1ttkCoBjtx8AjHjEkah4ee+oCk0ywyXDpjjSlE=;
-	b=4ezQagST8n2Z8a2f3UfgnYiPY/A/bwc1gFovyBQKSTn+eUltZtuIlvi/Mbjgco7mBFRf
-	 JSK+bBxVNngk2sVLzvSj+0CfWpEW6YqXN7Oy+nu67fWcrzZYfNkY1Ms1bM+jsUfIa90wU
-	 AeHZsRy+wTGigXjh5yATSeVYsoreDh/hdzm8MeY6IMmBWiQAz51p9VNG93eBQTxfjdCkR
-	 G13rot2RL/jQnxicy2lW864lqdD3oJai1btGb+/1uM0W2kvzAlUz0xxmTOsWF5zF9XfYW
-	 MG8Vgqy159Bly6/LMRvBw+a3h2zkTKXleTTr2iFblTBQjiQOuoyEJOgNoeHB94OmzaQ==
+	bh=OfuUO5XkeaFneaTFQn5gVflJk3e7Ot//YIKY5fbTSo4=;
+	b=42PC3Bg9/WEVI493/AI9HL6aPiywGSk8e7sM2pJs07VBdIZD+/TONaz7QR9kyXMVu0nP
+	 UDc4JfQ3jVHyfbU+94fevvFB62ffHsqvV+m2o3Uor0HUyRtHoI6M5ns8dv+CtSRiyVGxS
+	 eiB054wTr05W/rsLDyhzgJW6Vl/dAR7hWQV2x3g/gHpUZ4K8vvQuORubgp59SMx9tsLyv
+	 eOcY9wDBzAjA0GcCjSPnL2lX8D7TMFVm4Ma4B6r/oYlI8VTiQTF4w+vVtvMVAdi/ekdE/
+	 bMmaZOC+PPTZijDSZY2jexfi0LP6plC3bVG7k72ceepJkxNvgij/GD36gfZEGU3rwEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="uG/fmu2t";
-	arc=none smtp.remote-ip=115.124.28.123
-Received: from out28-123.mail.aliyun.com (out28-123.mail.aliyun.com [115.124.28.123])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aaqpDm8a;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81866606A685;
-	Fri, 11 Dec 2026 09:06:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81866606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4279606A696;
+	Fri, 11 Dec 2026 09:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4279606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uG/fmu2t
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aaqpDm8a
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796979969; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=u4dtz1ttkCoBjtx8AjHjEkah4ee+oCk0ywyXDpjjSlE=;
-	b=uG/fmu2t0kgV70ORZ5Aibk4wTv7kicyP9k7mOAr1sRq5q8xq4GEePyTgYwkJg4F0qHs7vd5i/XD5wsgCOUCuq2ZnyPI3jP3J/ldlDTqU4xZaJ9mwaqTCWpqPBT68r8ncaW24PSeApac9JHuwk2Gqu8F+7KA26C6exiw+n8l+E3o=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07519828|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0238163-0.0011546-0.975029;FP=10901660196792876199|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLW3jOt_1796979968;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLW3jOt_1796979968 cluster:ay29)
+	t=1796979973; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=OfuUO5XkeaFneaTFQn5gVflJk3e7Ot//YIKY5fbTSo4=;
+	b=aaqpDm8a8JhUv2KwL9uI8asXMn+trgo/fGm9K6grvXekaOdwJgri4fS5yJhsD1ojDcEZF9PKYhlZoyw7ZzFPHtVDTvDtO08YI50vmumML8aA5gBmHVXtT/BwcoUvIqz99l1v6JuF0FpYyl3yYaIR4nBH9QSKrbBtfPMu0JJWag4=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436364|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00121819-0.000471185-0.998311;FP=648337080929927184|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYcNYl_1796979972;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYcNYl_1796979972 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:06:08 +0800
+          Fri, 11 Dec 2026 17:06:13 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org,
+To: mkl@pengutronix.de
+Cc: linux-can@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	guozh23@xiaopeng.com,
 	Liu Chao <liuc63@xiaopeng.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] rtc: ds1307: reject an invalid day of the week for rx8130
-Date: Fri, 11 Dec 2026 17:06:07 +0800
-Message-ID: <20261211090607.1807148-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] can: kvaser_usb: reject TX acknowledges for idle contexts
+Date: Fri, 11 Dec 2026 17:06:12 +0800
+Message-ID: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,65 +66,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-The rx8130 stores the day of the week as a bit position rather than as
-a BCD value:
+Both acknowledge handlers pick their context from an id the device puts in
+the message:
 
-        /* rx8130 is bit position, not BCD */
-        if (ds1307->type == rx_8130)
-                regs[DS1307_REG_WDAY] = 1 << t->tm_wday;
+        context = &priv->tx_contexts[tid % dev->max_tx_urbs];
 
-rtc_valid_tm() does not check tm_wday, so the value that userspace
-passes through RTC_SET_TIME reaches the shift unchanged.  A value above
-6 encodes no day of the week, and the driver stores a bit that no date
-can match.  The shift is performed on the int constant 1, so a negative
-value, or one of 32 or more, shifts by at least the width of the
-operand, which is undefined behaviour.
+and then read priv->can.echo_skb[context->echo_index] before anything
+checks that the context is in flight.  An idle context keeps
+echo_index == dev->max_tx_urbs, which is one past the last echo_skb slot
+allocated by alloc_candev(), so an acknowledge carrying an id that was
+never submitted reads a pointer past the end of the device private area,
+and writes the hardware timestamp through it when it is not NULL.
 
-Refuse the call, as the other fields of the time are refused, when the
-day of the week does not name a day.  RTC_SET_TIME requires
-CAP_SYS_TIME, so only a privileged user can reach the shift.
+can_get_echo_skb() does reject the out of range index, but the direct
+dereference happens first.  Drop such acknowledges instead of using them.
 
-The check is limited to the rx8130 on purpose.  The other chips take
-the day of the week as a BCD value, and ds1307_get_time() reports a day
-of the week of -1 when their weekday register reads 0.  A tool that reads
-the time and writes it back unchanged must keep succeeding for them.
-On an rx8130 whose weekday register reads 0, the same read-modify-write
-now fails with EINVAL as well; the register holds no day of the week in
-that case.
-
-Fixes: 204756f01672 ("rtc: ds1307: Fix wday settings for rx8130")
+Fixes: 8a52e5a0361f ("can: kvaser_usb: leaf: Add hardware timestamp support to leaf based devices")
+Fixes: d920dd289ee5 ("can: kvaser_usb: hydra: Set hardware timestamp on transmitted packets")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 ---
- drivers/rtc/rtc-ds1307.c | 9 +++++++++
- 1 file changed, 10 insertions(+)
+ drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c | 8 ++++++++
+ drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c  | 7 +++++++
+ 2 files changed, 15 insertions(+)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
-change applied; the check triggers only on the rx8130 variant, whose
-set_time path cannot be exercised without the real hardware.
-diff --git a/drivers/rtc/rtc-ds1307.c b/drivers/rtc/rtc-ds1307.c
-index 8ab28cc..03efe96 100644
---- a/drivers/rtc/rtc-ds1307.c
-+++ b/drivers/rtc/rtc-ds1307.c
-@@ -356,6 +356,16 @@ static int ds1307_set_time(struct device *dev, struct rtc_time *t)
- 		return -EINVAL;
- #endif
+change applied; the spurious-acknowledge path requires a misbehaving
+USB adapter and was not exercised at runtime.
+diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+index 687911d..558ec6f 100644
+--- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
++++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+@@ -1213,6 +1213,14 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
  
-+	/*
-+	 * The rx8130 takes the day of the week as a bit position, and the RTC
-+	 * core does not check tm_wday.  A value above 6 names no day of the
-+	 * week, and a negative value or one of 32 or more shifts by at least
-+	 * the width of the operand.
-+	 */
-+	if (ds1307->type == rx_8130 &&
-+	    (t->tm_wday < 0 || t->tm_wday > 6))
-+		return -EINVAL;
+ 	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
+ 
++	if (context->echo_index == dev->max_tx_urbs) {
++		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
++		dev_err_ratelimited(&dev->intf->dev,
++				    "Spurious TX acknowledge (transid %u)\n",
++				    transid);
++		return;
++	}
 +
- 	regs[DS1307_REG_SECS] = bin2bcd(t->tm_sec);
- 	regs[DS1307_REG_MIN] = bin2bcd(t->tm_min);
- 	regs[DS1307_REG_HOUR] = bin2bcd(t->tm_hour);
+ 	skb = priv->can.echo_skb[context->echo_index];
+ 	if (skb)
+ 		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
+diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+index 909d0e9..97fa0d7 100644
+--- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
++++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+@@ -1069,6 +1069,13 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
+ 
+ 	spin_lock_irqsave(&priv->tx_contexts_lock, flags);
+ 
++	if (context->echo_index == dev->max_tx_urbs) {
++		spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
++		dev_err_ratelimited(&dev->intf->dev,
++				    "Spurious TX acknowledge (tid %u)\n", tid);
++		return;
++	}
++
+ 	skb = priv->can.echo_skb[context->echo_index];
+ 	if (skb)
+ 		skb_hwtstamps(skb)->hwtstamp = hwtstamp;
 -- 
 2.43.0
 
