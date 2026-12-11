@@ -1,110 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979493;
-	b=KNZ/8EDhNqsHth6XUSHG1dPotH00F4Pohdmx+ELtKGp54vF+K1JxzLElFhHbU/0I9H7A
-	 1+WM+zrfY4pnfxEPypf1sy8UvyIxz9z2LqB1/hpXnbqhjaCKfZ14ncGvcG5o8Or2XtSll
-	 VA7JwVdE19vDSbcS8/NRkq66fomzETyIB0ISWJ1XSKgOVvpjRIsoGJr2BprhJZkZO8KF5
-	 EQEmWb5G+w0vcu6Z08cU0dxsYcQA8LbcwKwLDL2caS9zzhLjMdc6PJfvYLXZVDjmi/3K2
-	 ovK40X0Xd5+HsNGAnSuqk1S5C7F9x/Hh8KG1jc2fkjO6569Br+UbmWbchB3zrC5p1Ww==
+	t=1796979675;
+	b=45ukIpyLm/AgWfimBwMjL+PSltDYwgVkfzKISn/1H4JxsAGrvBJYZOQPUvej4gZPRnla
+	 Borr4+Ab4j7JZCmLESZhCdEz+Mtd3ubRUZHaaY9GXXdHzaNu8U1D5FtAHLPRWqXBmoDkj
+	 7HsrbLrz2qvbqLwNHMU0lreiGXHXIFw9/WkD4PePzO7cg74+H3WqAIgCEy98uv3edEeTM
+	 DVD+b0ozKPLH7ElOpXg41h5llMbcgb3HXpWVJtoDu7sCESHiH+k8lIwXn19FYSdL1HBUA
+	 HOFTJab5b/0NN8T1iwJpt/ne3vY1WjOdSupt6Zw8s0iREnY9EyCYOHCQsQboJ4fhoHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979493;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
-	b=cKGzYw5USrzcdZmG+6WjTg1UPu9xI75GpFjFkNn7itx0oxKXYzVEZwE2AUBgDEL+CG8e
-	 4A6qY39HizjpMCvIzWBAoz2SfKfNSzUa9rvLMpMTkmTXLu0xiu/Zc6pnTH72BsbMVkJx2
-	 vfglIQLhVUVo6Cy0t4Aya5unMfC0UnrV9qZa9lo+gZI6yEcII8OBhuMVHxGGrfhE6anx+
-	 c3E+KzN3j1LOtG5cOb6cpZ1SBQJgRscSDLQsy8MRYYvuw4XIIl5u9V7d+aKjHhhnaPX7q
-	 kC3ZKjLd+jSJujOCTBEJ+08FsHCgvUNe8EHITjT5qeR5SwphEIM7TsHV9hT3l1G8HrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979675;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Date:From:To:CC:Subject:Message-ID:Reply-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 Precedence:Priority:Organization:X-ClientProxiedBy;
+	bh=HV0F6VujVYK0sHoinZLfSEUbobfZgN0ZAWyz8tB3wX0=;
+	b=IgeMQrDh/EAyvwRsyplzU5llpkMV5/DtxNezejOFKZBmiLEiUrWzEX5FHXINcVmwHDxD
+	 Dwm2uVJSOfJ2Cu3ELnWCayKbWkOF6EBmNs22hiIpiTnJFEMJgAZKiBOymfOHJkMvHp93u
+	 0uHtqCm7NoFrI7pQtopj5vdIjpDiSooDRCmbxXL3TKLqjRiUoxcZteS6IIyT9cu1WHYno
+	 YYpGJvP2nlUXi2URf0T5+xv+j4C+McL8kXQCWHtqlXiPo8WbkWsy/wjDqXt0LtM34lgX2
+	 /g90rebB8a6/ud3v+9oD6bU6vhdhqvzWvxkLMDaxqqH7vumWTojTTB1R9db/nbFnO+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=zYYhhTIu;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92FF606A696
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 08:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E92FF606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFF4606A684
+	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 09:01:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAFF4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h9c1307b
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b61c698e77so1122c88.3
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 00:58:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979490; x=1797584290; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
-        b=h9c1307bHgozbyWMNVt474p8GhRNTDyXzndvZOZHBWOxRNdbQYC+J8q0sFQonEr/PM
-         jGOcfiTIpm5wmNsnm3adlJTDoV1+KcLwWkr2SgFaTnb5/ywIeD+Q7HRYbCAO3ewWZLRj
-         b0FSuuToop42+W213GRNrQpUlC4PsrmBwngfXxI3/p7UG1gm52agmxpsGYMEss1quTOa
-         8SXM5dyiMPZSKdxZFdudhb5syigTXtje0crPBI9KipgBe7CRJ/t2sQ4H0b2b4U7hFhmF
-         PW6RAY6ds2L5WKPNbMlUcZ1XAqJHtyj/RcCyo60R5AzouAGOhEbWOmaFbADe5gTQ1q0C
-         Oh3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979490; x=1797584290;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uzOtdrbr6W8L58VnQjmWXZODPyxrK6ggU63RJHzrGKI=;
-        b=T8dgGe7lvM9BWoNxP6Cjhc3pa33uupE7gJYgkvsx0nl385DY5ynXyKS9E6yfh9FztH
-         O2ymGQA9fuxfuY/c49ka7r1ybyDi9b/XpEybQwSyMREESZNMXsDCbwONHI0oL3Qf23z3
-         gD4nBesqfelur2XizsfHwFIkvXSxif6sM7Kj5bJNVngUfWyysbqjA5OGp542vIwsZCS9
-         cKFnFxR9lJLWYY0L1KBhPmxYsm6NFHqwKHDNMg6RVXOQwRwc+5IjWsOdMFy4JgiNBBkU
-         tHn+BheKLWXjN9R84jlce33xhLa7DXQSpNjN5r+/FXPQfYGmaUq3nORrimi1KzSuprRi
-         LvQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyi69SdPHQqB02KFjJdgdDjydG/EEU/TH5CpA9s8/A9xJBLcPyIEvWwBmMvILo5rsgkuU/5h8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHb6M44eO/mQAyNA5ZNvppvRHiUhbs2X5wORzWVib2lyd0etoXZ
-	N60b548w5nay5w4KNzIWFoq9VUyrDYE9xSoAV8UzzT9F2rFgIwe4XvPo
-X-Gm-Gg: AZFdTZc2mQHk/cALmeFA8UpRpchPaTjBxNmgMySYC4iv5vXsrFMcg20Lsn9XnxHiYBB
-	PsjrJlRdbTLT0c82I5SldjwSr6oCDv2SZP7+ba1xtPOaEoipC9p+DYkWwXkih1SjdluI63ZMN8+
-	oAdC1dN/hnJymrLZEmpOQru+pjukIyr3oI+bFAUFCzwg+9qL7JtwnL+X9qpOi0bdggVqes7pmUt
-	/rzpZMIYSd4GieJW/hoZmc87dWeaxNhT2gE1RLXT6GDXNEaSIRij2dPZ9JCn5geHNNzf8+Vu68o
-	R5UEHXA7lRzfdtoVXgIJPxIcVkJ3AMnZsCptIqycb+S+DOtSmKPCFmbdyJ1mw/KweM8HhVW8/90
-	i8RXmGLmHcOY16Lbo/DCDbNOYSCxICfFcFJXBL8i/ma9L+zmXkCMhj0zF1BqcMLZdLHJvtP4VVD
-	uC9KBbC2YJ1y0tK3v/Xzm97cPs5K9xV3XYQFAHMthINPzFVbDGemccEJeyni2Xq6xHiAAH+Hm0i
-	MCFV5AsJTH9Z3vh11ljYbajiex8rAFJOXK/UhxGuXDtBX014RC0QFuVmrJFbmQFXz41hTauH2Va
-	BakvyjI+TCrJL0VKwhYLnsqUnCQxImoGi1gyw7qE3L+rSCVNB1cKjb7xrgGG
-X-Received: by 2002:a05:693c:8359:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389e35afeeamr2393326eec.2.1796979489938;
-        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
-Received: from orangepi-5-plus.lan (45.62.127.193.16clouds.com. [45.62.127.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm3576664eec.29.2026.12.11.00.57.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 00:58:09 -0800 (PST)
-From: Frank Zhang <rmxpzlb@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Tim Surber <me@timsurber.de>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable
-Date: Fri, 11 Dec 2026 16:57:51 +0800
-Message-ID: <20261211085751.123514-1-rmxpzlb@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=zYYhhTIu
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id CA5B7207FB;
+	Fri, 11 Dec 2026 10:01:07 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id GvskT0YuZk7Z; Fri, 11 Dec 2026 10:01:06 +0100 (CET)
+Received: from EXCH-02.secunet.de (rl2.secunet.de [10.32.0.232])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 868C3205CF;
+	Fri, 11 Dec 2026 10:01:05 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 868C3205CF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796979665;
+	bh=HV0F6VujVYK0sHoinZLfSEUbobfZgN0ZAWyz8tB3wX0=;
+	h=Date:From:To:CC:Subject:Reply-To:References:In-Reply-To:From;
+	b=zYYhhTIuxUcnKhkef6/3q8o08UMfTp3S0k3MtvWfnLrlCGJU7rSdPax1RWifF/H0A
+	 iIyxTuT7Bxgj6Kntk1qwHXGgzD8dVHNQXKj5oL/P9mBdx8xWEL9D+xZoWvqTOqk3uk
+	 7RsP8VDiG4eBDOKtWwy6fhvZFnTOtS8O/qTarbHYAEo0eDZ2NqS+qbrUQmr73EcLvu
+	 XRtOmEUzeiq6EjJWf4HoNWBQ7MTHNi7rvETFvQePwFxIvJf/0Kir+BwbWMBboBiKlV
+	 LlXHV93c77hFQKX14RJdnNW9OqNj7+MXXIeK5EWoyZpA3/MTi59UAF+0AjHunCBYTG
+	 aYU0OYAU1ytAA==
+Received: from moon.secunet.de (172.18.149.1) by EXCH-02.secunet.de
+ (10.32.0.172) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
+ 2026 10:01:05 +0100
+Date: Fri, 11 Dec 2026 10:01:02 +0100
+From: Antony Antony <antony.antony@secunet.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+CC: <stable@vger.kernel.org>, <patches@lists.linux.dev>, Antony Antony
+	<antony.antony@secunet.com>, Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: Re: [PATCH 6.12 318/592] xfrm: state: exact mark/mask match for
+ SPI-keyed control-plane SA lookups
+Message-ID: <axu7znovE438UY-e@moon.secunet.de>
+Reply-To: <antony.antony@secunet.com>
+References: <20261210134032.263532301@linuxfoundation.org>
+ <20261210134040.485241822@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,249 +81,261 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261210134040.485241822@linuxfoundation.org>
+Precedence: first-class
+Priority: normal
+Organization: secunet
+X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-02.secunet.de
+ (10.32.0.172)
 
-The following panic was observed during system reboot. It can also be
-triggered by the following sequence:
+On Thu, Dec 10, 2026 at 14:36:29 +0100, Greg Kroah-Hartman wrote:
+> 6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Enable the HDMI drm display and start audio stream on the HDMI PCM
-device, then switch the HDMI drm display to disable, stop and close
-audio stream.
+It is better not to backport it to anything older than 7.2, becasue the
+users may see it as behaviour change without and related patches
 
-Kernel panic - not syncing: Asynchronous SError Interrupt
-CPU: 6 UID: 1000 PID: 2348 Comm: pipewire ... 7.0.5+ #4 PREEMPT(full)
-Call trace:
- ...
- regmap_update_bits_base+0x70/0xa8
- dw_hdmi_qp_bridge_clear_audio_infoframe+0x3c/0x58 [dw_hdmi_qp]
- drm_bridge_connector_clear_audio_infoframe+0x2c/0x48 [drm_display_helper]
- ...
- dw_hdmi_qp_audio_disable+0x28/0xa8 [dw_hdmi_qp]
- drm_bridge_connector_audio_shutdown+0x38/0x68 [drm_display_helper]
- drm_connector_hdmi_audio_shutdown+0x28/0x40 [drm_display_helper]
- hdmi_codec_shutdown+0x60/0x90 [snd_soc_hdmi_codec]
- ...
- snd_pcm_release_substream+0xcc/0x120 [snd_pcm]
- snd_pcm_release+0x4c/0xc0 [snd_pcm]
- ...
+a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
 
-The crash occurs when HDMI audio callbacks access registers after DRM
-atomic framework disabled the PHY.
+Please drop it. 
 
-The root cause is a race condition exists between ALSA and DRM atomic
-framework. During a modeset disable sequence, the DRM path disables the
-PHY, while ALSA may still execute HDMI audio callbacks such as
-audio_shutdown(), leading to accessing registers while the PHY is down
-and eventually a kernel panic.
-
-Use `tmds_char_rate` as PHY state indicator, and use mutex lock to
-serialize PHY state transitions with HDMI audio callbacks, ensuring
-registers are only accessed while the PHY is enabled.
-
-Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
-Cc: stable@vger.kernel.org # 247695b19afc ("drm/bridge: dw-hdmi-qp: Return -EOPNOTSUPP in HDMI audio functions")
-Signed-off-by: Frank Zhang <rmxpzlb@gmail.com>
-Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com> # Radxa ROCK 5B (RK3588)
-
----
-Changes in v2:
-- Move drm_atomic_helper_connector_hdmi_clear_audio_infoframe() inside
-  the if (hdmi->tmds_char_rate) of dw_hdmi_qp_audio_disable().
-- Link to v1: https://lore.kernel.org/all/20260416093150.13853-1-rmxpzlb@gmail.com/
-
-Changes in v3:
-- Add a tmds_char_rate guard in clear_audio_infoframe path.
-- Decouple write_audio_infoframe from clear_audio_infoframe.
-- Balance the PKTSCHED_AMD_TX_EN bit enable/disable.
-- Link to v2: https://lore.kernel.org/all/20260418101936.7731-1-rmxpzlb@gmail.com/
-
-Changes in v4:
-- Update panic stack on 7.0.5.
-- Link to v3: https://lore.kernel.org/all/20260423081514.15444-1-rmxpzlb@gmail.com/
-
-Changes in v5:
-- Reuse the origin dw_hdmi_qp_bridge_clear_audio_infoframe and add
-  tmds_char_rate guard in new callback function.
-- Link to v4: https://lore.kernel.org/all/20260512103153.8861-1-rmxpzlb@gmail.com/
-
-Changes in v6:
-- Add mutex and state to serialize HDMI audio callbacks with the PHY enable/disable.
-- Link to v5: https://lore.kernel.org/all/20260908070220.41574-1-rmxpzlb@gmail.com/
-
-Changes in v7:
-- Update commit message, add more triggering sequences.
-- Rebase patch to mainline v7.4-rc2, clean up the connector reference in
-  phy init fail path.
-- Link to v6: https://lore.kernel.org/lkml/20260915103433.13163-1-rmxpzlb@gmail.com/
-
-Changes in v8:
-- Reuse tmds_char_rate & mutex in dw_hdmi_qp as phy indicator and lock.
-- Reduce lock scope in atomic enable/disable.
-- Rebase patch to branch: drm-misc-next.
-- Link to v7: https://lore.kernel.org/all/20261112101155.47777-1-rmxpzlb@gmail.com/
-
-Changes in v9:
-- Drop the first trigger case.
-- Modify mutex comment in struct dw_hdmi_qp.
-- Simplify tmds_char_rate assignment in dw_hdmi_qp_bridge_atomic_enable().
-- Add backport dependency commit to Cc: stable@vger.kernel.org.
-- Drop Tested-by tags from Igor Paunovic & Tim Surber due to lock changes.
-  A new round of testing would be appreciated.
-- Add Reviewed-by and Tested-by tags from Cristian Ciocaltea.
-- Link to v8: https://lore.kernel.org/all/20261207102634.179537-1-rmxpzlb@gmail.com/
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index 984220928836..50fcbff7c416 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -82,7 +82,10 @@ struct dw_hdmi_qp {
- 	struct regmap *regm;
- 	int main_irq;
- 
--	/* Guards curr_conn between atomic hooks and HPD notify readers */
-+	/*
-+	 * Guards curr_conn and tmds_char_rate, which are updated by the atomic
-+	 * hooks and read from the HPD notify and HDMI audio paths.
-+	 */
- 	struct mutex mutex;
- 	struct drm_connector *curr_conn;
- 	unsigned long tmds_char_rate;
-@@ -262,6 +265,7 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
- {
- 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
- 
-+	guard(mutex)(&hdmi->mutex);
- 	if (!hdmi->tmds_char_rate)
- 		return -EOPNOTSUPP;
- 
-@@ -278,23 +282,24 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
- 	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
- 	bool ref2stream = false;
- 
--	if (!hdmi->tmds_char_rate)
--		return -EOPNOTSUPP;
-+	scoped_guard(mutex, &hdmi->mutex) {
-+		if (!hdmi->tmds_char_rate)
-+			return -EOPNOTSUPP;
- 
--	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
--		dev_err(hdmi->dev, "unsupported clock settings\n");
--		return -EINVAL;
--	}
-+		if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
-+			dev_err(hdmi->dev, "unsupported clock settings\n");
-+			return -EINVAL;
-+		}
- 
--	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
--		ref2stream = true;
-+		if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
-+			ref2stream = true;
- 
--	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
--	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
--	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
--	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
-+		dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
-+		dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
-+		dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
-+	}
- 
--	return 0;
-+	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
- }
- 
- static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
-@@ -323,6 +328,7 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
- 
- 	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
- 
-+	guard(mutex)(&hdmi->mutex);
- 	if (hdmi->tmds_char_rate)
- 		dw_hdmi_qp_audio_disable_regs(hdmi);
- }
-@@ -560,7 +566,6 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		mode = &crtc_state->mode;
- 
- 		op_mode = 0;
--		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
- 
- 		ret = drm_connector_hdmi_enable_scrambling(connector, conn_state);
- 		if (ret)
-@@ -578,11 +583,14 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
- 		dev_dbg(hdmi->dev, "%s mode=DVI\n", __func__);
- 	}
- 
-+	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-+
- 	drm_connector_get(connector);
--	scoped_guard(mutex, &hdmi->mutex)
-+	scoped_guard(mutex, &hdmi->mutex) {
- 		hdmi->curr_conn = connector;
--
--	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
-+		if (!op_mode)
-+			hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+	}
- 
- 	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
- 	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
-@@ -601,10 +609,9 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
- 			drm_connector_put(hdmi->curr_conn);
- 			hdmi->curr_conn = NULL;
- 		}
-+		hdmi->tmds_char_rate = 0;
- 	}
- 
--	hdmi->tmds_char_rate = 0;
--
- 	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
- 	drm_connector_hdmi_disable_scrambling(connector);
- 
-@@ -699,10 +706,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
- 	return 0;
- }
- 
--static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-+static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
- {
--	struct dw_hdmi_qp *hdmi = bridge->driver_private;
--
- 	dw_hdmi_qp_mod(hdmi, 0,
- 		       PKTSCHED_ACR_TX_EN |
- 		       PKTSCHED_AUDS_TX_EN |
-@@ -712,6 +717,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
- 	return 0;
- }
- 
-+static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
-+{
-+	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-+
-+	guard(mutex)(&hdmi->mutex);
-+	if (!hdmi->tmds_char_rate)
-+		return 0;
-+
-+	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
-+}
-+
- static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
- 				 size_t start, size_t len, unsigned int reg)
- {
-@@ -806,7 +822,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
- {
- 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
- 
--	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
-+	guard(mutex)(&hdmi->mutex);
-+	if (!hdmi->tmds_char_rate)
-+		return -EOPNOTSUPP;
-+
-+	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
- 
- 	/*
- 	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
--- 
-2.56.1
-
+-antony
+> 
+> ------------------
+> 
+> From: Antony Antony <antony.antony@secunet.com>
+> 
+> [ Upstream commit 6362f459bfc485d805f0439ae4566c1b014abfa4 ]
+> 
+> Add __xfrm_state_lookup_exact(); wire it into DELSA/GETSA, GETAE/NEWAE,
+> EXPIRE, MIGRATE_STATE.  xfrm_state_update() (UPDSA) keeps wildcard match
+> because ALLOCSPI's larval state may be unmarked (mark 0/0), so an
+> exact-match UPDSA would not find it and the ADD fallback would then
+> fail with -EEXIST via xfrm_state_add().
+> 
+> Fixes: 3d6acfa7641f ("xfrm: SA lookups with mark")
+> Signed-off-by: Antony Antony <antony.antony@secunet.com>
+> Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+> [ sashal: Replaced upstream's strict mark value equality with a masked comparison to match this tree's insert-time sanitizing, and dropped the xfrm_do_migrate_state() hunk since that feature is absent. ]
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  include/net/xfrm.h    |  3 +++
+>  net/xfrm/xfrm_state.c | 56 +++++++++++++++++++++++++++++++++++--------
+>  net/xfrm/xfrm_user.c  | 23 +++++++++---------
+>  3 files changed, 61 insertions(+), 21 deletions(-)
+> 
+> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+> index b3d43c0772f5b..bf58efb87d584 100644
+> --- a/include/net/xfrm.h
+> +++ b/include/net/xfrm.h
+> @@ -1669,6 +1669,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
+>  					    const xfrm_address_t *saddr,
+>  					    u8 proto,
+>  					    unsigned short family);
+> +struct xfrm_state *xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
+> +					   const xfrm_address_t *daddr, __be32 spi,
+> +					   u8 proto, unsigned short family);
+>  #ifdef CONFIG_XFRM_SUB_POLICY
+>  void xfrm_tmpl_sort(struct xfrm_tmpl **dst, struct xfrm_tmpl **src, int n,
+>  		    unsigned short family);
+> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+> index 0d726727d880b..efdf12f4e35e7 100644
+> --- a/net/xfrm/xfrm_state.c
+> +++ b/net/xfrm/xfrm_state.c
+> @@ -1115,11 +1115,19 @@ static struct xfrm_state *__xfrm_state_lookup_all(const struct xfrm_hash_state_p
+>  	return NULL;
+>  }
+>  
+> -static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
+> -					      u32 mark,
+> -					      const xfrm_address_t *daddr,
+> -					      __be32 spi, u8 proto,
+> -					      unsigned short family)
+> +static bool xfrm_state_mark_matches(const struct xfrm_state *x, u32 mark, u32 mask, bool exact)
+> +{
+> +	if (exact)
+> +		return x->mark.m == mask && (x->mark.v & mask) == (mark & mask);
+> +	return (mark & x->mark.m) == x->mark.v;
+> +}
+> +
+> +static struct xfrm_state *
+> +__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
+> +		    u32 mark, u32 mask, bool exact,
+> +		    const xfrm_address_t *daddr,
+> +		    __be32 spi, u8 proto,
+> +		    unsigned short family)
+>  {
+>  	unsigned int h = __xfrm_spi_hash(daddr, spi, proto, family, state_ptrs->hmask);
+>  	struct xfrm_state *x;
+> @@ -1131,7 +1139,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
+>  		    !xfrm_addr_equal(&x->id.daddr, daddr, family))
+>  			continue;
+>  
+> -		if ((mark & x->mark.m) != x->mark.v)
+> +		if (!xfrm_state_mark_matches(x, mark, mask, exact))
+>  			continue;
+>  		if (!xfrm_state_hold_rcu(x))
+>  			continue;
+> @@ -1141,6 +1149,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
+>  	return NULL;
+>  }
+>  
+> +static struct xfrm_state *
+> +__xfrm_state_lookup_exact(const struct xfrm_hash_state_ptrs *state_ptrs,
+> +			  const struct xfrm_mark *mark,
+> +			  const xfrm_address_t *daddr,
+> +			  __be32 spi, u8 proto,
+> +			  unsigned short family)
+> +{
+> +	return __xfrm_state_lookup(state_ptrs, mark->v, mark->m, true,
+> +				   daddr, spi, proto, family);
+> +}
+> +
+>  struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
+>  					   const xfrm_address_t *daddr,
+>  					   __be32 spi, u8 proto,
+> @@ -1171,7 +1190,7 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
+>  
+>  	xfrm_hash_ptrs_get(net, &state_ptrs);
+>  
+> -	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
+> +	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
+>  	if (x) {
+>  		spin_lock(&net->xfrm.xfrm_state_lock);
+>  		if (x->km.state != XFRM_STATE_VALID) {
+> @@ -1221,7 +1240,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
+>  	return NULL;
+>  }
+>  
+> -static inline struct xfrm_state *
+> +static struct xfrm_state *
+>  __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
+>  {
+>  	struct xfrm_hash_state_ptrs state_ptrs;
+> @@ -1231,7 +1250,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
+>  	xfrm_hash_ptrs_get(net, &state_ptrs);
+>  
+>  	if (use_spi)
+> -		return __xfrm_state_lookup(&state_ptrs, mark, &x->id.daddr,
+> +		return __xfrm_state_lookup(&state_ptrs, mark, 0, false, &x->id.daddr,
+>  					   x->id.spi, x->id.proto, family);
+>  	else
+>  		return __xfrm_state_lookup_byaddr(&state_ptrs, mark,
+> @@ -2254,7 +2273,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
+>  	rcu_read_lock();
+>  	xfrm_hash_ptrs_get(net, &state_ptrs);
+>  
+> -	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
+> +	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
+>  	rcu_read_unlock();
+>  	return x;
+>  }
+> @@ -2278,6 +2297,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
+>  }
+>  EXPORT_SYMBOL(xfrm_state_lookup_byaddr);
+>  
+> +struct xfrm_state *
+> +xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
+> +			const xfrm_address_t *daddr, __be32 spi,
+> +			u8 proto, unsigned short family)
+> +{
+> +	struct xfrm_hash_state_ptrs state_ptrs;
+> +	struct xfrm_state *x;
+> +
+> +	rcu_read_lock();
+> +	xfrm_hash_ptrs_get(net, &state_ptrs);
+> +
+> +	x = __xfrm_state_lookup_exact(&state_ptrs, mark, daddr, spi, proto, family);
+> +	rcu_read_unlock();
+> +	return x;
+> +}
+> +EXPORT_SYMBOL(xfrm_state_lookup_exact);
+> +
+>  struct xfrm_state *
+>  xfrm_find_acq(struct net *net, const struct xfrm_mark *mark, u8 mode, u32 reqid,
+>  	      u32 if_id, u32 pcpu_num, u8 proto, const xfrm_address_t *daddr,
+> diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+> index 51859f94ab7dd..646a65b8958b5 100644
+> --- a/net/xfrm/xfrm_user.c
+> +++ b/net/xfrm/xfrm_user.c
+> @@ -1009,11 +1009,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
+>  	struct xfrm_state *x = NULL;
+>  	struct xfrm_mark m;
+>  	int err;
+> -	u32 mark = xfrm_mark_get(attrs, &m);
+> +
+> +	xfrm_mark_get(attrs, &m);
+>  
+>  	if (xfrm_id_proto_match(p->proto, IPSEC_PROTO_ANY)) {
+>  		err = -ESRCH;
+> -		x = xfrm_state_lookup(net, mark, &p->daddr, p->spi, p->proto, p->family);
+> +		x = xfrm_state_lookup_exact(net, &m, &p->daddr, p->spi, p->proto, p->family);
+>  	} else {
+>  		xfrm_address_t *saddr = NULL;
+>  
+> @@ -1024,7 +1025,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
+>  		}
+>  
+>  		err = -ESRCH;
+> -		x = xfrm_state_lookup_byaddr(net, mark,
+> +		x = xfrm_state_lookup_byaddr(net, m.v & m.m,
+>  					     &p->daddr, saddr,
+>  					     p->proto, p->family);
+>  	}
+> @@ -2685,14 +2686,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  	struct sk_buff *r_skb;
+>  	int err;
+>  	struct km_event c;
+> -	u32 mark;
+>  	struct xfrm_mark m;
+>  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
+>  	struct xfrm_usersa_id *id = &p->sa_id;
+>  
+> -	mark = xfrm_mark_get(attrs, &m);
+> +	xfrm_mark_get(attrs, &m);
+>  
+> -	x = xfrm_state_lookup(net, mark, &id->daddr, id->spi, id->proto, id->family);
+> +	x = xfrm_state_lookup_exact(net, &m, &id->daddr, id->spi, id->proto, id->family);
+>  	if (x == NULL)
+>  		return -ESRCH;
+>  
+> @@ -2733,7 +2733,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  	struct xfrm_state *x;
+>  	struct km_event c;
+>  	int err = -EINVAL;
+> -	u32 mark = 0;
+>  	struct xfrm_mark m;
+>  	struct xfrm_aevent_id *p = nlmsg_data(nlh);
+>  	struct nlattr *rp = attrs[XFRMA_REPLAY_VAL];
+> @@ -2753,9 +2752,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  		return err;
+>  	}
+>  
+> -	mark = xfrm_mark_get(attrs, &m);
+> +	xfrm_mark_get(attrs, &m);
+>  
+> -	x = xfrm_state_lookup(net, mark, &p->sa_id.daddr, p->sa_id.spi, p->sa_id.proto, p->sa_id.family);
+> +	x = xfrm_state_lookup_exact(net, &m, &p->sa_id.daddr, p->sa_id.spi,
+> +				    p->sa_id.proto, p->sa_id.family);
+>  	if (x == NULL)
+>  		return -ESRCH;
+>  
+> @@ -2889,9 +2889,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
+>  	struct xfrm_user_expire *ue = nlmsg_data(nlh);
+>  	struct xfrm_usersa_info *p = &ue->state;
+>  	struct xfrm_mark m;
+> -	u32 mark = xfrm_mark_get(attrs, &m);
+>  
+> -	x = xfrm_state_lookup(net, mark, &p->id.daddr, p->id.spi, p->id.proto, p->family);
+> +	xfrm_mark_get(attrs, &m);
+> +
+> +	x = xfrm_state_lookup_exact(net, &m, &p->id.daddr, p->id.spi, p->id.proto, p->family);
+>  
+>  	err = -ENOENT;
+>  	if (x == NULL)
+> -- 
+> 2.53.0
+> 
+> 
+> 
