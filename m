@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984222;
-	b=l2722p7QDXnnjyIGuby0mgm2HytWcTpGPjsv5ok2DSqWLw8hIzwktP0PsfJGs1QrMNds
-	 1kYp1aKBlvHF1Hq01JmNpvPubhAs2KgLd1rKVHy+UdWCB7Um7RL2YElgf+idAZgiAt2+5
-	 FAFKX2qTeukEzDrnGmoevYOFCPkEnN61UdVuxLheNKAgqTU7+tHilzSfNoddi9ZldrCvU
-	 xTJl10l6CMGc5HKRExN8WnwuXGeNRg6QC7mzaQo1ZqJkL00C1rG5MPZRGpd4mEcAEo92t
-	 DVzkMD6V9LRVa1pcNxp8xBOXLLtd/YhRS5puYUoBDmd/tZr7Bi5XDOwYb7HLGqEY2+A==
+	t=1796984650;
+	b=RpI2sWboA2kqsk1VgeLdKGLKcvF1UqY3aSeHEYODuBpLaDK9xSnqtyv8Kjoi7lBc1Olh
+	 f2Vw2tj4rFnHOl5UE6cuA/0W//UXn35UNk12v85Xw0eM74pIU/X5uggDlEx05szv5AzPw
+	 go3MFCIauTrPxk/fAST/m9RQAw+vofi6uiG83X72JNTm5Rg6tB2yY36eHEwnYP7zS/xZ0
+	 A9fxT2rY9HTu0oMYbnbVeACKyyciIJIJhiI/VjWaiXzsUucyxftE9SLYPIzrixwS1imG5
+	 RfYZm7e4XG4JhPxuxLTji3TAVwttDzqszZMBEHeIu/9rWBhr2MAQkXSstgFUS5xcU7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984222;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XqYGpTcAzLRskH7VfRebTn0dleM/I1m4y577707i08I=;
-	b=n14GknxI6B6N8uSoW3gUbLaEHV/j6bfHDA4YzWkWB3noeMQHI3cKqQr5YviIAFxmufdX
-	 blVuUmv/HyQuxIQvCTUb1xH9naoMem8CehvArN0tNbgd3w9ZZDWIi+5VrHuzhR3VtnElD
-	 kFdZvJ/IvB9qMnWQcWmNtq98uKYJuFrNPY5gcacDkGsY9lePHnIIv8kVPTghERftUDvLH
-	 IJJY0toAteqwOkMErSFM8lF0rA2yUA5264CzGqfFGEcS0a8onelJGFUNHIh5G8Zy+tdjN
-	 4e05NObjhNKWrbeZOY2kLujxu3iuzzbZNkloJoXKRWjFBhg/3157jUDGXNR+wg2ZTBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984650;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=;
+	b=J2F4hZ4C3UqLcQ8NrufwuliC1GwY0ZqosVWr99XrAxTcFJQPZrL0Ip7ZMVWO8DIWR4gb
+	 Af8Xlz27OpFxe6UG5YThPBzuWufJYUWIP2rY/KlFFt5io8Zan3hC2wAV1H7A8CTExC3cm
+	 egqWYnn/Pl8lno74VAFec7Ool5F+VErY4wr8fEHaf1xxLPJiAzt5nNkd+0QMyAWi3cWrs
+	 SHKP2ehioYlXtoY/sIiyI5MnREOZzjbMETQKjDxhstUuJPSsp1+v2YKGwkOoyY/UTOtyw
+	 MMDocv2dR2B7iXQkByHn/CLlxZFKLDvfDDEbZXXn9y/YqvEXtKZfOKfTaF1YPXqtCLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aGu8olB0;
-	arc=none smtp.remote-ip=115.124.28.2
-Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmpGxWZI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BC606A31A;
-	Fri, 11 Dec 2026 10:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5316D606A32D;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aGu8olB0
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796984213; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XqYGpTcAzLRskH7VfRebTn0dleM/I1m4y577707i08I=;
-	b=aGu8olB0Vxq/zsPQ1psgFE+i1ri01XGlQvMni2HBYLz9mfIo/2kcZT4dZLgsTgha6LcUjl/gk68ouivNIyw0XkRjrltyQJ5qv16KO/qfXg2wyUa3gNCoDHbE0etgGriXqQ0qPHeKjWi9OtPNVPdmkCls8JrdDKxjyWLlNClKkrE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08161517|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00375825-0.000789389-0.995452;FP=12612729503290697430|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLivaAc_1796984212;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLivaAc_1796984212 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:52 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: andi.shyti@kernel.org,
-	krzk@kernel.org
-Cc: guozh23@xiaopeng.com,
-	linux-i2c@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	stable@vger.kernel.org,
-	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] i2c: exynos5: reject a zero clock frequency
-Date: Fri, 11 Dec 2026 18:16:51 +0800
-Message-ID: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmpGxWZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291FD1F0093B;
+	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984650;
+	bh=gEEU/Ui8ZXjQ8VHoGITozyXnYb7hmz2WYmfTTGN29L4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LmpGxWZImtRgsuMIvoJTfEz5pfgo4WVsc9vThox1wNNFI3FYFFwqOvKyC+E1K+9Cf
+	 DNfCfbMguvytAphqaIkMjohgDDJN/RwxndCD+VHxCMVmh4xyA2NxfTiZ/cyMsAWQGX
+	 s2fBXb4/7vrz3HyW2RRE7jplMr5hF3Y+M2mIxS01JMPobyWIU7y9PgdH4Yl1iORlS3
+	 rCv24/UyIOORtqT1X9lVysdabAg/iD2wJVWY9Ih5wN76bE9M9OiVPVAIeGNf8mPcxv
+	 LJJU9b0D8vUazzXM6hDS/JFSKDKbZrEqrwo6AG5WD9zJuAmOTv4r+yVK+S3rHAQ1eV
+	 yPLynM5V/Em9w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbxnM-0000000A3gj-1kGj;
+	Fri, 11 Dec 2026 10:24:08 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	justin.he@arm.com,
+	Dan Carpenter <dan@pereq.eu>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+Date: Fri, 11 Dec 2026 10:23:59 +0000
+Message-ID: <179698462867.2285069.213381761548193077.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211095007.2284301-1-maz@kernel.org>
+References: <20261211095007.2284301-1-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,52 +76,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, justin.he@arm.com, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-From: Liu Chao <liuc63@xiaopeng.com>
+On Fri, 11 Dec 2026 09:50:07 +0000, Marc Zyngier wrote:
+> This reverts commit 5651590be08a6dc7e36cbef415c8f23af1cda4d9.
+> 
+> Directly loading the vcpu on event injection opens a can of worm:
+> Nothing says that the vcpu is in a state where an exception can be
+> reliably injected, as it may not have been initialised yet, and
+> the state is essentially unknown.
+> 
+> [...]
 
-The bus frequency comes from the optional clock-frequency property, with
-the standard mode frequency as the fallback when the property is absent:
+Applied to fixes, thanks!
 
-    if (of_property_read_u32(np, "clock-frequency", &i2c->op_clock))
-            i2c->op_clock = I2C_MAX_STANDARD_MODE_FREQ;
+[1/1] KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+      commit: 751b8a1fd1bb19d7523f29b8ae1b666d1dc92b1c
 
-A property that is present but zero is accepted as is. The value ends up
-in the timing calculation, which divides by it:
+Cheers,
 
-    div = ((clkin / (16 * i2c->op_clock)) - 1);
-
-and the non ExynosAutoV9 path divides by the same value as well, so a
-zero frequency makes the driver divide by zero during probe.
-
-Treat an explicitly zero frequency as a configuration error.
-
-Fixes: b9d5b31a0dee47e3a1351589d361443e66f4f125 ("i2c: exynos5: simplify clock frequency handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/i2c/busses/i2c-exynos5.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied (zero warnings).
-Requires the Exynos platform clock setup; not exercised at runtime.
-diff --git a/drivers/i2c/busses/i2c-exynos5.c b/drivers/i2c/busses/i2c-exynos5.c
-index 9c1c5f3c09f6..49d3428a559e 100644
---- a/drivers/i2c/busses/i2c-exynos5.c
-+++ b/drivers/i2c/busses/i2c-exynos5.c
-@@ -896,6 +896,10 @@ static int exynos5_i2c_probe(struct platform_device *pdev)
- 
- 	if (of_property_read_u32(np, "clock-frequency", &i2c->op_clock))
- 		i2c->op_clock = I2C_MAX_STANDARD_MODE_FREQ;
-+	else if (!i2c->op_clock) {
-+		dev_err(&pdev->dev, "invalid clock-frequency 0\n");
-+		return -EINVAL;
-+	}
- 
- 	strscpy(i2c->adap.name, "exynos5-i2c", sizeof(i2c->adap.name));
- 	i2c->adap.owner   = THIS_MODULE;
+	M.
 -- 
-2.50.1
+Without deviation from the norm, progress is not possible.
+
 
