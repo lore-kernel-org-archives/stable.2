@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992082;
-	b=hm5dYLjoUCYRuLdffvRfaMTvzSr0tQAnlm3MhtQQovnM5kqZy8HpjTcbfZpV1HJQUNQs
-	 FZ0nsYAlCFZ7IikQuH/rE9mL+678vaNIHK2bnGBERSQ6ngzoHhQZyirSWFXEDIpRcN+ID
-	 ha27igoFZQzFGSknO1FZCnviMK6X5p/3bX05u0IOq06v0qbZ6bVFzlVgZ+NHSBy5W84Ft
-	 5Y5AZ1+zIzMhO6to0wKBtgmsCsmhoc4sOQhqWEq8tpgsiNq8phUjAhZSYvjFjHM5wUoXe
-	 cAwq4Qb0qwqpBQsDICaqALMr5TF+kg45fl0BrH1CFMiHESRvs1HXggegRQ2SSY4/WjQ==
+	t=1796992147;
+	b=4uhz019gASU87QN3moW9aOwO1Dryjsw0NVEGZcQ7B/kYEMoXoBs2n6olwERrkhNgcDVs
+	 H17/oqweWsIQ6pyr4U1l+f6tMDz8/htq10ioo6qFpurOaYXRYQ9Nq+4zSVfEaWnQ27g3r
+	 3XWsowwSbDdRtH1tqkgaISqahJdIVuDaReVhUaSr14AxpMAeHLzZH0n3E2/NCj5Qy4J4w
+	 Q/83Rgy3tgw+A6ff+2qanJuGsIJ/Vs+b0Ocb4wLe/3vJIssl5zKjPv5i8OixJG4b3NVfH
+	 1cRxr07YLUvQ9KJvdW/Co+YFEsYfurDGqTaT8TEv56fyJD9T2Cm7bDTkp/QQKDaRJxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992082;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=kz/e8RkUCyA2Co0SIhkXa5wEYWV45tzrngT5Z+x72oE0TD7GKC902Na2UBhwcytZQTnR
-	 AcV9Tcs1GEyYRqgRXCipZYR2Rss19BoRFEzdLM0X9lkAWaMtioYJRQE+Y6J1VE0evyUWE
-	 mQtTYkx6acNxxiFS2hsviSjimB1CXJ6MC/oddvhJVXB12L5lqkDx+dWMcYlN4XZno/kpg
-	 cwP33BNr1OOOgYU1cuZVBrJIsqfrjWgT821aqnjwLdBURKYzcttGCAHAKKfUgJRlzeTxu
-	 rAeOB/kkXgU7kGFf6bEvXIbS9uthoMOBbXUny8d11jHcUDLZz+QLWGSTsFkblfbPqpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992147;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=0vUj8Lsb6C+TitW5/oPkejHDXrI138oKC4oCTTTIwTg=;
+	b=npfz7qzGhjEH3RdU0NSpQLqUcso0GDq3wnTm76Yxt9Iu/5SVQJ7UM15TtzKGlpszBGgl
+	 4Am8L5wNRt1nTIdeQpLqsBy5s2Y8GMV9OXwFE7JIdSNjimhJlUvyFpmUMPkj5HTH1+ymO
+	 S6llAaeHniwYfKIRtIJCYs7uJ41tTD82SV3kqK5Yy8Zu6aCMhUSjefSVWbXGsDcMlPVdW
+	 sQPOCeTolCqY6mlbapANbikfLtMv7hi6m2J2d9qaUSD9e9ARxabvst8UQn/ce/tfu6QEI
+	 b89HGiOPyfn2poMQIe+xMCUlC+C+OE2R8FUx8Zl3E+mT5kVPtzR9JZbDXo+4ElhdJfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sudmix.de;
-	spf=none smtp.mailfrom=sudmix.de;
-	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b="l+vh/MSP";
-	arc=none smtp.remote-ip=46.30.211.176
-Received: from mailrelay-egress1.pub.mailoutpod2-cph3.one.com (mailrelay-egress1.pub.mailoutpod2-cph3.one.com [46.30.211.176])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=fwI47dux;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2546A606A680
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 12:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2546A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sudmix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=sudmix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7B8606A31A;
+	Fri, 11 Dec 2026 12:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=sudmix.de header.i=@sudmix.de header.a=rsa-sha256 header.s=rsa2 header.b=Rm5qGprC;
-	dkim=pass header.d=sudmix.de header.i=@sudmix.de header.a=ed25519-sha256 header.s=ed2 header.b=l+vh/MSP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
-	d=sudmix.de; s=rsa2;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=Rm5qGprCJM9p32e/ReRnqmzdUtXneYMIJVAQFSRX9FIw+2/YcS+wgEkRizXpzQzazS7gMN7UG/zNZ
-	 iBIkZJhuoM7KhOvrRByPDNmr4Q07Ipy3FyAuz3vIXVGcW4sRDwq3KpK7AALAGoVtkx/2NCzNlKaiZM
-	 h/+9SFDkAa8ul8X+CXMmoKkAUOfofMp2E8J+4sUxU/mU6qOPqT2XX6uCsotHotNnMFTqZxlqDNI7s7
-	 TMGTF1WPghIzIpqr79eDT5QNY92aqCPCyjLQesqnjQ5MXj5vuuLIUTCn2UmMIrFIAbU+fQBosZPKPh
-	 teWTjMz9FUShT3A3DtOEyHpm2hWpmxw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796992072; x=1797596872;
-	d=sudmix.de; s=ed2;
-	h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
-	 subject:mime-version:date:message-id:from;
-	bh=xid0Qmcm8OT/eQ8f7T4IS8XLKm8yMY726R9pqVorPtc=;
-	b=l+vh/MSPJsvWWvB9pIj11nZM5PRwce7SC7sJQE1BrVGU5iRqMeX+hoK95eTT601JWPT/ajrhA+BwK
-	 yTymTQ4Bg==
-X-HalOne-ID: 48421942-f55e-11f1-8fde-5feea43acd8c
-Received: from [192.168.0.225] (unknown [94.31.108.188])
-	by mailrelay6.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
-	id 48421942-f55e-11f1-8fde-5feea43acd8c;
-	Fri, 11 Dec 2026 12:27:51 +0000 (UTC)
-Message-ID: <cee38e44-185e-48b4-a45d-8beb499048bb@sudmix.de>
-Date: Fri, 11 Dec 2026 13:27:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=fwI47dux
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=0vUj8Lsb6C+TitW5/oPkejHDXrI138oKC4oCTTTIwTg=; 
+	b=fwI47duxPZLXJHAdqyxN+QppcjqrLJD1mjB18pMSMbelH7j2X5goUL1yKWDv/X5zr2H104IoaCy
+	ygdHnGDuMEbSkX62KGABzUqvxp/UtbM6WCzGgMLuiqlL6cSMREmXVot89jTm+oDc6WhrH8MLUOYzg
+	EDfQWz1T3DZEV8IfMtgJlvZvwpuOvMAYZdjFQ69wIK7M5GKwETdiO4MBsyfuUegYzX2LRwTF+K5CD
+	RarvZfb+EYsN8XyCzLQn4m3gTSvS2IaW5NpiNH2DiYM7nEN4l9ic5GhkHSPw4lGjlrRuSfyaydt32
+	sJGd2l7s9EaB7YSHeZrR/M5EWmUCCatSGaAg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbzkF-0000000835r-2g6p;
+	Fri, 11 Dec 2026 20:29:04 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:29:03 +0800
+Date: Fri, 11 Dec 2026 20:29:03 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: crypto4xx - fix double-free in
+ crypto4xx_destroy_pdr()
+Message-ID: <axvsjynVE4YOJFfM@gondor.apana.org.au>
+References: <20261205015633.1478657-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,41 +65,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/nouveau/gsp: skip address-only I2C starts with MOT on
- GSP-RM
-To: David Airlie <airlied@redhat.com>
-Cc: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261021-nouveau-edid-segment-v1-1-101dd5aa3ecd@sudmix.de>
- <c6120042-0982-4a19-a90b-6459e3ae4ad9@sudmix.de>
- <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
-Content-Language: en-US
-From: Joe Finzel <joe@sudmix.de>
-In-Reply-To: <CAMwc25pJqDz5fn=zumNfFCzYfGRAKHK7JRMU_+Gfep4w6xmc7w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205015633.1478657-1-0xbeac@gmail.com>
 
-On Mon, Dec 7, 2026 at 11:59 AM Dave Airlie <airlied@redhat.com> wrote:
- > I applied this, does it affect needing this?
- >
- > commit 06bb2e5c71e9983519929a8482bea89da6d80ad8
- >     drm/dp: keep MOT set between messages when no_zero_sized is set
+On Sat, Dec 05, 2026 at 09:56:33AM +0800, Yuansheng Yang wrote:
+> In crypto4xx_build_pdr(), if kzalloc_objs() fails for dev->pdr_uinfo,
+> the error path frees dev->pdr via dma_free_coherent() and returns
+> -ENOMEM without clearing dev->pdr to NULL.
+> 
+> Its sole caller, crypto4xx_probe(), jumps to err_build_sdr: on error
+> and invokes crypto4xx_destroy_pdr(), which checks if (dev->pdr) and
+> frees the same coherent DMA buffer a second time:
+> 
+>   DMA-API: crypto4xx: device driver tries to free DMA memory it has not allocated
+>   Call Trace:
+>    check_unmap
+>    debug_dma_free_coherent
+>    dma_free_attrs
+>    crypto4xx_destroy_pdr
+>    crypto4xx_probe
+> 
+>   Trying to vunmap() nonexistent vm area
+>   Call Trace:
+>    vunmap
+>    dma_direct_free
+>    crypto4xx_destroy_pdr
+>    crypto4xx_probe
+> 
+> Remove the redundant dma_free_coherent() call in crypto4xx_build_pdr()
+> so all PDR cleanup is handled uniformly by crypto4xx_destroy_pdr() on
+> probe error, matching commit 746c908c4d72 ("crypto: crypto4xx - fix
+> double-free in crypto4xx_destroy_sdr").
+> 
+> Fixes: 5d59ad6eea82 ("crypto: crypto4xx - fix crypto4xx_build_pdr, crypto4xx_build_sdr leak")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> Cross-compiled for PowerPC 44x (ARCH=powerpc) with W=1 (0 warnings) and
+> verified on v7.4-rc5 in QEMU sam460ex (canyonlands.dtb) with
+> CONFIG_KASAN=y, CONFIG_DMA_API_DEBUG=y, and fail_page_alloc injected on
+> dev->pdr_uinfo allocation: before the fix, probing fails with DMA-API
+> and vunmap double-free warnings in crypto4xx_destroy_pdr(); after the
+> fix, 10/10 failed probe iterations return -ENOMEM cleanly with 0 errors
+> or warnings.
+> 
+>  drivers/crypto/amcc/crypto4xx_core.c | 7 +------
+>  1 file changed, 1 insertion(+), 6 deletions(-)
 
-Not on its own: nouveau_connector_create() still sets no_zero_sized
-only for GB202 and newer, so on my GA104 the helper still sends the
-address-only start that GSP-RM turns into a stop.
-
-Together with your "nouveau/connector: set no zero sized all
-displayport on nouveau" it should: then there are no address-only
-requests at all, and MOT stays set from the segment write to the
-read, which is what NVIDIA's DP library does. I'll test that
-combination on the RTX 3070 Ti with the AW2723DF and report back. If
-block 2 reads correctly with it, my patch can be dropped.
-
-thanks,
-Joe
+Patch applied.  Thanks.
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
