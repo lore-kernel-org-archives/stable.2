@@ -1,58 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797073888;
-	b=IbyHC5ZCWVZa3Vo2e2NEMxYRsVCBNt5Fx7UxrSNbI95OU9X/ap2bSSbeCB1k8C2civYQ
-	 Af0dA88gtqZZnBQK1WXvHE7xnfTGhAqoXuPAkZkEq4wiS94Qjk1tMu7oU4MJkiTRPhEan
-	 wnflS0DHEwYWr7xJTdooXc5fPgcKQBxhPP8+OzVZdSNrxVX5q1y9AbkrGXnZQd7HeLCJU
-	 Sm/lyXv2HRgkvnyCOwa72YJtdxCJ7L++Tx3m+5yS9uyABoeoR1Fb5iLfuzVoE8NE8bZfj
-	 +nDe7a2czNStIBGjqXI9iQSBj5N2kpmc00q0qDoGgUW7AD9vi/sU8XOUpE/Ybj04a0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797073888;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=tKa6KLCRl5MUI8OoZe9bwL961yg7I8aLY/O/kmTWuVg=;
-	b=rLXEM6daPTHgxxHoFqY9F+cIgj0XFfAiP66dT3roSNZLyJQZXhcPs4WhRtYYUgGYTwLt
-	 KZG3311fT9lnfa5NqBH8/H7PHYLwuXjgVJ2RDoSRpXBKjalhNuxK2uPYw9XE3knmHUPsU
-	 HDbPP1G85p7YSKx+s6Z2EWGUBmAw7uivdGvLOT5PSU0q3zMipHkaQNsX+ftLzr4uqGTem
-	 axmAxZQ5fYf1X6Re+2xRQwENelyx/cCOQuLF5a/aZTNdnavgjTsFY6uEKB4bAn9Yr5CSl
-	 dm3kNkEKRND951+OMjnZZl/L4J/Jaysp/dBVwzF/luAZJNBJntpcfQ2hq9Lb2CE5AGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s7fJ2hHJ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797074413;
+	b=zLkVuzMPclYaJd8TZ6zoPcONwPVrWiz75/EqFnX9rwMAjec5PufbJjQ7LmrB916/8/sf
+	 LQJ21lPp/9dUb5VeyXdscCsERTXqE/vtdZUn44OX7iryBVH5j/XW0IMFPqusxuFmy5B9X
+	 Bbp8bbzcGPuvIpghQRYifTmwVfUQ34PotaDWxnHT1F1jDZHw+Vi63LVJbAC+FKfmjKUrD
+	 0kjIooKsZz0nPMk8dIIGTUe2LQYyXpb9AIpixjnfdlQA8AaWaSeVxGI+SkNlwP/ftA8dP
+	 I9GNfpNoUus/TRnkD1wZecKbF2wI2XRXukV1HNJs1rcEBetJHtJEtULETfIvYgfa6iQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074413;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
+	b=tV+Q346SAe3jg14ZZyJ0yvkgsKt3N1oyPychyW/ErOMCanFaFJ+/DcZjipX3JTk+iM9J
+	 VGVoh4Rx67Vf4aMyv4BFUfPRw3AHRuQ3BJYnDTNwoDc5Ier4QjQrkYdNBaI8KKcAA2q2l
+	 xBVq1IZ5SSWql6wXGvq+jTet3JFr0jp2U+8idPRnPs9dmLXaB2pzdq/DHDjkYqeDzDw1B
+	 viqxWByhm3GzfAThDAx8XJ/BTe0RVLa5nmXZEiAGsrmD1KBJFMfY+dUfKnqxQDmosHBCS
+	 7MFz5IYKv1qjKIqgvmY1o70/TUjO0BJrpvLgQxDD/c/PcBvmRgoJxcsuhPBDPNo8ujw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EHMWJq0P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6563B606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:11:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6563B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5B7606A331
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5B7606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s7fJ2hHJ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B31691A1A5D;
-	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 77AED60439;
-	Sat, 12 Dec 2026 11:11:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6483711ED1466;
-	Sat, 12 Dec 2026 12:11:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797073884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=tKa6KLCRl5MUI8OoZe9bwL961yg7I8aLY/O/kmTWuVg=;
-	b=s7fJ2hHJBXD6fe7dEt3VT8HtAslmolz8LMkxq7LMr5pJGCHpSOho5mdy4SSc+HxAuW7PMz
-	BKpsLqQoDu6gPbPZ4mY1TLP07UXS6wSNvecBOk2RP8DmF4U+/pelemk+Ymge2tQ32xIt7i
-	2XH1Le2bUOzdI6ZsPPj8NsSRPM1nTqb1IULPxxGzetLAJsLjkANQnUSoOB6bx5QvF7QWr7
-	It2CU5EAcJw0eyOhBFwN+X08LzmYCHM7GyRfl6DlrdrU6SOCZTF3uRmz7ysnh0QcwJ/KNl
-	YaK8XoZizGIhTVIFQQJ6mjmejsFM849sqicmeHSY52h1tJJRB0wgSKh/r63nYw==
-Message-ID: <c82dcc13-2501-45af-906e-054deb39bc92@bootlin.com>
-Date: Sat, 12 Dec 2026 12:11:15 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EHMWJq0P
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58VJt190568
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=; b=V1OGtotekOiL9rvs
+	Ck75aNL/DQsoBjfGjF3rUC2R3Tlk1juFMM/Mhl8gVtNjbRMtFq0vs2lY/ARPiN1l
+	JYsc0yZdOrPA42+yGk1i9o4v53lnBLX0WHjDLUXW6gkQaWuyKoWZ3FmyNGHfiJp6
+	9pUaXYED91aN0pBgyvnGCExrhgyLXZkku3kFVnqTcK8opTrkgH45DMq2Q6eXzk3d
+	IbKpa70ZUua+/qACGPrv8fusA0984J7rs5PqKFFHFUu28u9/ZvAqxX6z742E94L8
+	a5gLYiK8c3G4YjFE2u3iXbBvAIND6B2gA3tMaURiqevzVqXTYPpFK0Cu7VzcSi5G
+	79kedw==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrgk4x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:11 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso1144448b3a.3
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 03:20:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797074410; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PlBrN+gzTXUou8fblAPI+0mzGlzm3ufFfN6bSkhvqNW4il27hGbY8tqfFT8NS0IyNq
+         j+bIIzjbP72a0KR/+yT1HOf+eMpQwK2ay3xTXbq2M7nG0as949/WfEBWUukFf81lDhDj
+         v3KqtPnh9Wac+XciMAsIkA2TxLbDsw0In41/7aK/eN5DVg069qOc2PsXtDcuRQvtybl/
+         V/cbtiXsk2D9wv6KMvOpcMQk98pipnMG1+Cup3HR601Z5vzmN6W3i5tI2/fDd/RNClEI
+         wd/HoGjk43C1kD3m5QEvuip0dirCg79riNKYcEtLueWxNQVgim4SL2NR07gn0lJ0CUi/
+         oC9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
+        fh=5QjzOUrRYsTMNhkrcqwxHLuE2N8u9gwgvWhOnIVR47Q=;
+        b=jgsplINJ5+LTzYwNbYjGIxDyr0E7akDd5A8o41k2Qk8CUgskcy29/spjny7baI9+qC
+         roVDBBRFMTXFFsrz7kR8cjWDEQdk4SgR6HxBdNplAz1zrKae/mSkT0SWNLYomREn9lUM
+         oEzncH8sr4t8MtObovEiDmvQX33XwmRpN14RnqqgLXzDVYse+8rXOEzn7mMzFJTDbWto
+         WvxroaiaPKcJnIaiAyVQL6a8qERmQxmEDBYXOcRvcYndeyEbBBSU7MKdzafCcBgAdPQk
+         BauH9qT+SVnjg0XymCYwDEFlAS6Hcs3Wg4v8S0t4CFeq4vdu1Bw5sGlu81Lu26Q8HJuL
+         LcWg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797074410; x=1797679210; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
+        b=EHMWJq0Px/7N5dqOiTNKgxSDGHV5M/AV0+WQ5J8+pbbkvjqbJcSGrVCFE/3OCPWPe3
+         jinNEhHAVa/5B8NyrKDKrvAZyAQCAjfLJo8q9atu/9E6N9tognzK0anZti2P+O3q2zFw
+         GEG6bYw0ig6lhufpB5Z4RWLaIYaXOgMxPI2qYGdqvq9cb+e5WlRxjNm1qsNt9B55QPJB
+         32vj478WUKiT/0R7wE9iyt1Wi/uMN58KtefILNzZx1e07eypp4xg1M98DeRPvnatBBN4
+         nYPIbVM71qsyDhLCxVxYPws3+arzCSgPah/Wxgm49QSmb6deHB0txI4hxGqvvYDbOwZ/
+         iv9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797074410; x=1797679210;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
+        b=zdAWGwahFUfAO1mpanOf+uFk9PldfEWBjoMGRUYibVzdnJls2R/a7Tgy0L+mqxbcNS
+         SUkiDzv5wgu5ohmQFhOASJOZYRi01fo6LRiLJ8h1l26/1OlUn2pideD/1oOd/126ELff
+         xcZcHHGjlLSa2cHE4cRj2k1h2hxrJcsVrqHkNPEXNvkdJPcncDqTMevj96O6QRWxhB42
+         ZfKJtdlZBKIm+/Ke8q/dT/i/v27WQ6IdnjWXljFEK4BkSAYztyoaP0SOeGgrV8ppZjTS
+         //3mySiXxB924jhVy8EP1UZBMGEDYlRq0qzCnklDLDmDyCFG6etorSqK6AT0kIRv6FWM
+         gMQg==
+X-Forwarded-Encrypted: i=1; AL+hErEIlHbj9QPI4gyIATj3ZsmoShwbr2Ojt3hsRGJRF1arBJsDg8z68MwWQRptSlpEMXJp0tb9P28=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0m10B8VUiM4FVwNXrwjnlNavcswDktGtdJZSILulCl0Q6LZe+
+	itngnwenLd/hoqTX1cLcG3GOMJA4D6T7hkSCFsv6Nbuh/aoe/9yOr56xhQWuIIJFETAZNiH2QzP
+	pc2nNqlDFtolJZ4oCrxbbk1AoulfLVUdnHRSTY3IfP62eVQvqrTzVYWC2PcXk+INQl00lSbU7Cj
+	0/EPyuL6foqlNCIL4Bu3X1AspcFGtFo9PRJw==
+X-Gm-Gg: AZFdTZe2GJsMqSl4+N4++9emLke3PyYh8GCpX5dK3UzGpmvAbrzaSUyVkjR/DxJDFXM
+	S5hsN3SmwCXbmLnWe7MDdwdLXhtAInlGx4NkFB55xjwK7b0xOI2a9itdg0LCQvnkal6m/XfdupV
+	oKupO6sYakQAdkBLzNOZkx5V17MXhFFdsxsWfbGXAvQ6bup9n81ZkrbKZrZ+ZR7Eas0Xin
+X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id d2e1a72fcca58-8e97e69e27cmr1268879b3a.0.1797074410341;
+        Sat, 12 Dec 2026 03:20:10 -0800 (PST)
+X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id
+ d2e1a72fcca58-8e97e69e27cmr1268847b3a.0.1797074409742; Sat, 12 Dec 2026
+ 03:20:09 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,195 +127,252 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: stmmac: dwmac-rk: Stop the DMA on shutdown
-To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Roger Chen <roger.chen@rock-chips.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- stable@vger.kernel.org
-References: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261211215751.510915-2-ivitro@gmail.com>
+In-Reply-To: <20261211215751.510915-2-ivitro@gmail.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Sat, 12 Dec 2026 12:19:55 +0100
+X-Gm-Features: Aa3M54qxcv6ILIVKowXFLkbLSxFY_mwe_CF7mjmC2rSk5RpqX5jm0UZ2ydrVUeY
+Message-ID: <CAPx+jO_NES6uYiH=Y83fHbBBXyHqd1XEkokQMO0WNiQT9YkWMg@mail.gmail.com>
+Subject: Re: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
+To: Vitor Soares <ivitro@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Vitor Soares <vitor.soares@toradex.com>, linux-pm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        Marek Vasut <marex@nabladev.com>, Adam Ford <aford173@gmail.com>,
+        Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+        stable@vger.kernel.org, Advait Dhamorikar <advaitd@mechasystems.com>,
+        Lucas Stach <l.stach@pengutronix.de>,
+        Francesco Dolcini <francesco.dolcini@toradex.com>,
+        Peng Fan <peng.fan@nxp.com>,
+        Alexander Stein <alexander.stein@ew.tq-group.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfX9svX7/iF7mLf
+ KhWn1Co3PQ7gpkS4xJEcstIbJLGsIHzA3TaTkoXTp6uau69rDwxxN2F/rQcyr00Vo3UeR104+w7
+ I5aOIn6qdDyhwZ5J6neAD5XAIudVncG7a/fcqCDNZ4VLWtPZakYWvN+vfM1FCzYKAYZdY8sGQt1
+ IyM4X3qCy9JovkU58fJap/xUzRFOygA6khsJLJSJl7vV3V4WcO0aAtGBGS6DqFtPxIn1Y89JLVT
+ EdD9BC0WAWUzWPsaZfql1w5eUqVaOZRp9KtgLHyJWR5Lk/0wnVb8v/lRuwr97P5wW/KgByB64rs
+ j7+4dID+K76PJ70Xjsn7gZXV9qEAFHyD+imaPFJMaI9o9ebuf2dVA5Xl/uO0YrqdOhXBfUAX0vy
+ k55jKiyM96cPlxaWmlUAp+RZKbuqNsaWs1uMv+jQWjXF8g6uYvQBtveA4XeM5MkTDmyJhYfV4G2
+ PD4y/Q//Yl0IcTyKCDg==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1d2deb cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=m8ToADvmAAAA:8
+ a=1sDxc9piAAAA:8 a=8AirrxEcAAAA:8 a=8f9FM25-AAAA:8 a=cHuTVevf-bZDx-Y_8jAA:9
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=kCrBFHLFDAq2jDEeoMj9:22
+ a=SbZ2-jNbB10f3ECG57Fo:22 a=ST-jHhOKWsTCqRlWije3:22 a=uSNRK0Bqq4PXrUp6LDpb:22
+X-Proofpoint-GUID: BN6Rqm40Pbw3rORiL5WgP-ri_TLsSQiy
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfX1gBtqnozOJ0l
+ 4Y9XVKZUYJtSHQHTUDauMsBa7Bp50OMNRmoea50gesfQv342Mg9zy20D7+bojjjDU7ZciZuDhBG
+ 0XYXflH498Gyjao7N28D3c1dbW3O3o4=
+X-Proofpoint-ORIG-GUID: BN6Rqm40Pbw3rORiL5WgP-ri_TLsSQiy
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120044
 
-
-
-On 12/11/26 13:31, Alexey Charkov wrote:
-> Close a running interface on shutdown, so that the DMA stops before
-> kexec hands its memory to the next kernel. The Rockchip glue driver has
-> no .shutdown callback and nothing else on the platform bus stops the
-> controller: received frames otherwise keep landing in buffers the old
-> kernel had posted, until the next kernel probes the device and resets
-> it. Put the shutdown logic in a helper in the platform code, so that the
-> other platform glue drivers can adopt it as they get tested.
-> 
-> Don't rely on userspace taking the interface down first: "kexec -e" from
-> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
-> the reboot syscall itself since systemd v261, as do initramfs loaders.
-> On an RK3576 board with the link up and LAN traffic flowing, the next
-> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
-> corrupt") or oopses later, with frames sent after the handover found in
-> its memory.
-> 
-> Leave an interface armed for Wake-on-LAN, by the MAC or by the PHY,
-> alone on power-off, as closing it detaches the PHY and asserts its
-> reset, while a running DMA is harmless once the power is cut. Check for
-> it under RTNL, as ethtool can still change it while devices shut down.
-> 
-> Drop a pending adapter reset, as its dev_open() would runtime-resume the
-> device after shutdown.
-> 
+On Fri, Dec 11, 2026 at 10:58=E2=80=AFPM Vitor Soares <ivitro@gmail.com> wr=
+ote:
+>
+> From: Vitor Soares <vitor.soares@toradex.com>
+>
+> The GPC domains behind a blk-ctrl are driven with runtime PM on the
+> virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
+> disabled in the noirq phase, this is why the ->suspend callback exists:
+> it keeps the virtual devices runtime active, so the runtime PM calls in
+> imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
+> the noirq phase, while the genpd core powers the GPC domains off and on
+> through the virtual devices. This requires the virtual devices to resume
+> before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
+> consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
+> registers expecting the bus domain to be on.
+>
+> Nothing orders the virtual devices in dpm_list: they have no parent and
+> no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
+> codecs resume before the virtual devices and the CPU hangs in
+> genpd_resume_noirq() of 38310000.video-codec. The system never resumes
+> from suspend to mem; with a watchdog running, the board is eventually
+> reset. The same happens on i.MX8MP with the media blk-ctrl, where the
+> CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
+> the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
+> has probed.
+>
+> Add a stateless device link from the blk-ctrl to each virtual device,
+> bus domain included, so they are suspended after and resumed before the
+> blk-ctrl and its consumers.
+>
+> Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
 > Cc: stable@vger.kernel.org
-> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
-> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> ---
-> Testing: on an RK3576 board. To make the problem visible, kexec with
-> --no-ifdown while another host sends frames to an unused unicast address
-> and the old kernel's interface is in promiscuous mode, then scan the new
-> kernel's RAM through /proc/kcore for frames sent after the old kernel
-> printed "Bye!". Without the fix, the next kernel failed to unpack its
-> initramfs, hung before mounting the root filesystem or oopsed, and the
-> scan found such frames in pages the old receive ring had posted. With
-> it, 3 of 3 kexecs booted with no such frames.
-> 
-> The Wake-on-LAN exception on power-off is there because dev_close()
-> ends in phy_detach(), which asserts the PHY reset: a board waking from
-> power-off through its PHY would lose that, while a running DMA does no
-> harm once the power is cut.
-> 
-> The other platform glue drivers will follow through net-next, once this
-> reaches it.
+> Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
+> Closes: https://lore.kernel.org/all/CAAPs2HTo=3D4+AEw1+vcU6c9vt_O2BfF+gv3=
+FFvx9G3KLLzCOsHw@mail.gmail.com/
+> Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf8=
+1c8.camel@gmail.com/
+> Suggested-by: Lucas Stach <l.stach@pengutronix.de>
+> Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> Reviewed-by: Peng Fan <peng.fan@nxp.com>
+> Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/=
+MBa8MPxL
+> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+
+Applied for next, thanks!
+
+Kind regards
+Uffe
+
+
 > ---
 > Changes in v3:
-> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
->   follow-up through net-next (Maxime)
-> - Point Fixes: back at the dwmac-rk driver
-> - Leave an interface alone on power-off when its PHY handles
->   Wake-on-LAN too, and check for that under RTNL (Sashiko)
-> - Drop a pending adapter reset on shutdown (Sashiko)
-> - Mention "systemctl kexec" in the commit message, as systemd issues the
->   reboot syscall itself since v261
-> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
-> 
+> - Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
+> - Patch 2/2 of v2 was applied for fixes; this is the remaining patch
+> - Collect Reviewed-by and Tested-by tags
+>
 > Changes in v2:
-> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
->   it in every platform glue driver, calling it from the dwmac-sun8i
->   shutdown callback too (Maxime)
-
-Thanks :)
-
-> - Leave an interface armed for Wake-on-LAN alone on power-off
-> - Point Fixes: at the original driver, which every platform glue
->   inherits the problem from
-> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+> - Link the bus domain virtual device too (Francesco)
+> - Add the per-domain links right after attaching, before pm_genpd_init(),
+>   so the error paths stay symmetric (Francesco)
+> - Rewrite the commit message: v1 described the ordering as a
+>   parent/child effect, but the virtual devices have no parent; their
+>   dpm_list position relative to the consumers depends on probe order
+> - Explain why the ->suspend callback is needed, as asked by Ulf on v1
+> - Add the i.MX8MP media blk-ctrl report from Advait
+> - Drop Lucas' Reviewed-by, the diff changed
+> - Update the ->suspend comment, the order now comes from the device
+>   links
+> - Rebase on ulfh/linux-pm fixes
+>
+> v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com=
+/
+> v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
 > ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
->  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 30 ++++++++++++++++++++++
->  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
->  3 files changed, 32 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> index 01fec12aa16a..1bb4833964b1 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> @@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
->  
->  static struct platform_driver rk_gmac_dwmac_driver = {
->  	.probe  = rk_gmac_probe,
-> +	.shutdown = stmmac_pltfr_shutdown,
->  	.driver = {
->  		.name           = "rk_gmac-dwmac",
->  		.pm		= &stmmac_simple_pm_ops,
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> index fc5c62b77588..8a997331898a 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> @@ -17,6 +17,7 @@
->  #include <linux/of_net.h>
->  #include <linux/of_mdio.h>
->  #include <linux/phy.h>
-> +#include <linux/rtnetlink.h>
->  
->  #include "stmmac.h"
->  #include "stmmac_platform.h"
-> @@ -913,6 +914,35 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+>  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
+>  1 file changed, 28 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx=
+/imx8m-blk-ctrl.c
+> index 680a76b49ac4..0b70797e758a 100644
+> --- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+> +++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+> @@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_dev=
+ice *pdev)
+>                                              "failed to attach power doma=
+in \"bus\"\n");
+>         }
+>
+> +       /*
+> +        * Make the genpd virtual devices suppliers of the blk-ctrl so th=
+at
+> +        * they are suspended after and resumed before the blk-ctrl and a=
+ll
+> +        * its consumers.
+> +        */
+> +       if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) =
+{
+> +               ret =3D dev_err_probe(dev, -EINVAL, "failed to link to \"=
+bus\"\n");
+> +               goto cleanup_bus;
+> +       }
+> +
+>         bc->power_nb.notifier_call =3D bc_data->power_notifier_fn;
+>         ret =3D dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_n=
+b);
+>         if (ret) {
+>                 dev_err_probe(dev, ret, "failed to add power notifier\n")=
+;
+> -               goto cleanup_bus;
+> +               goto cleanup_bus_link;
+>         }
+>
+>         if (bc_data->boot_state_readable) {
+> @@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_devi=
+ce *pdev)
+>                         goto cleanup_pds;
+>                 }
+>
+> +               if (!device_link_add(dev, domain->power_dev, DL_FLAG_STAT=
+ELESS)) {
+> +                       ret =3D -EINVAL;
+> +                       dev_err_probe(dev, ret,
+> +                                     "failed to link to \"%s\"\n",
+> +                                     data->gpc_name);
+> +                       dev_pm_domain_detach(domain->power_dev, true);
+> +                       goto cleanup_pds;
+> +               }
+> +
+>                 domain->genpd.name =3D data->name;
+>                 domain->genpd.power_on =3D imx8m_blk_ctrl_power_on;
+>                 domain->genpd.power_off =3D imx8m_blk_ctrl_power_off;
+> @@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
+e *pdev)
+>                         dev_err_probe(dev, ret,
+>                                       "failed to init power domain \"%s\"=
+\n",
+>                                       data->gpc_name);
+> +                       device_link_remove(dev, domain->power_dev);
+>                         dev_pm_domain_detach(domain->power_dev, true);
+>                         goto cleanup_pds;
+>                 }
+> @@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
+e *pdev)
+>         for (i--; i >=3D 0; i--) {
+>                 pm_genpd_remove(&bc->domains[i].genpd);
+>                 imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
+> +               device_link_remove(dev, bc->domains[i].power_dev);
+>                 dev_pm_domain_detach(bc->domains[i].power_dev, true);
+>         }
+>
+> @@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
+e *pdev)
+>
+>  cleanup_notifier:
+>         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+> +cleanup_bus_link:
+> +       device_link_remove(dev, bc->bus_power_dev);
+>  cleanup_bus:
+>         dev_pm_domain_detach(bc->bus_power_dev, true);
+>
+> @@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_d=
+evice *pdev)
+>
+>                 pm_genpd_remove(&domain->genpd);
+>                 imx8m_blk_ctrl_put_boot_on(domain);
+> +               device_link_remove(&pdev->dev, domain->power_dev);
+>                 dev_pm_domain_detach(domain->power_dev, true);
+>         }
+>
+>         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+>
+> +       device_link_remove(&pdev->dev, bc->bus_power_dev);
+>         dev_pm_domain_detach(bc->bus_power_dev, true);
 >  }
->  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
->  
-> +/**
-> + * stmmac_pltfr_shutdown
-> + * @pdev: pointer to the platform device
-> + * Description: Closes a running interface, so that the DMA stops before
-> + * kexec hands its buffers to the next kernel. Leaves an interface armed for
-> + * Wake-on-LAN alone on power-off.
-> + */
-> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
-> +{
-> +	struct net_device *ndev = platform_get_drvdata(pdev);
-> +	struct stmmac_priv *priv = netdev_priv(ndev);
-> +
-> +	rtnl_lock();
-> +	if (system_state == SYSTEM_POWER_OFF &&
-> +	    (ndev->ethtool->wol_enabled || device_may_wakeup(&pdev->dev))) {
-
-I don't see other drivers looking at ndev->ethtool->wol_enabled for this.
-
-
-> +		rtnl_unlock();
-> +		return;
-> +	}
-> +
-> +	netif_device_detach(ndev);
-> +	if (netif_running(ndev))
-> +		dev_close(ndev);
-> +	clear_bit(STMMAC_RESET_REQUESTED, &priv->state);
-> +	rtnl_unlock();
-> +
-> +	cancel_work_sync(&priv->service_task);
-> +}
-> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-
-I'm sorry if this is frustrating, sashiko saying things on one side, and me on the
-other, but the LLM bots have a tendency of raising so many points that the original
-intent is lost.
-
-I think we need to go simpler, your issue is that you have corruptions as DMA is kept
-runnig during shutdown->kexec.
-
-Maybe something like this would work, and wouldn't have the nasty effects of dealing
-with the WoL and PHY handling aspects ?
-
-+void stmmac_shutdown(struct device *dev)
-+{
-+       struct net_device *ndev = dev_get_drvdata(dev);
-+       struct stmmac_priv *priv = netdev_priv(ndev);
-+
-+       rtnl_lock();
-+       netif_device_detach(ndev);
-+
-+       if (netif_running(ndev)) {
-+               mutex_lock(&priv->lock);
-+               stmmac_disable_all_queues(priv);
-+               stmmac_stop_all_dma(priv);
-+               stmmac_mac_set(priv, priv->ioaddr, false);
-+               mutex_unlock(&priv->lock);
-+       }
-+
-+       rtnl_unlock();
-+}
-+EXPORT_SYMBOL_GPL(stmmac_shutdown);
-
-I haven't tested though :( Can you give this a try ?
-
-Maxime
-
+>
+> @@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
+>          * can power down our domains and more importantly power them up =
+again
+>          * after resume, without tripping over our usage of runtime PM to
+>          * control the upstream GPC domains. Things happen in the right o=
+rder
+> -        * in the system suspend/resume paths due to the device parent/ch=
+ild
+> -        * hierarchy.
+> +        * in the system suspend/resume paths due to the device links to =
+the
+> +        * genpd virtual devices added in probe.
+>          */
+>         ret =3D pm_runtime_resume_and_get(bc->bus_power_dev);
+>         if (ret < 0)
+>
+> base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
+> --
+> 2.53.0
+>
