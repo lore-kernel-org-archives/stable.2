@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087977;
-	b=EOiR5bnzNiIuQ1M4FIKc7TnqkVoTFTCh8eTwH2WoNPx8BBF83ABQ8+cDcNZ8SanjOZcr
-	 EdoaQkqH7my4kbfl7pMFx2RSaUf9+C6Gi73ecZM10ex8sPP0G4qN2O7troKsDueqdJaUv
-	 qI3k5M1Jy6PnDHVFFpise6qNRBJbSyF7FpqkzxI8TDF/5AqWscoggX3B7Lz2wTfW1GEvM
-	 dub3IYUXEG9EKOfGtzkGNgWV6tcvqCWvrL8IjpYND5Ui2ylIylfFQOYnbOdjCYLeyaaIL
-	 vGoDUfvzIhjYqriZC0cX4zzb5v/72wMnD6im284rC865W3ncNKaX/1m8gZ+DXGLhA+w==
+	t=1797087978;
+	b=c/KHT9RRsTkfBRzle+EYk+X+IJjDid07m1W1+r8nmnGMRxIjqxNX3lDfoLBPJYmfab/T
+	 Cnaa5zx3WyFtkOsJ1OZi+0yQtTV4gOLTGcdHpMKVl6WlhFrZij3QoyN0XGCgtEblXZBCU
+	 STOoTIDRz9abohu+wPUcq2K2uXE8+BoZlYscPsMMdoFsIuSkGsQUsYa8Y0uFCiIcGLYWe
+	 aKYJCkhfreMHoosoQeKxS3lIKnrObgdir2Ce3/W2TFhgOeM+eM6E2nYHZi7SCjVBqY4rC
+	 zXT6xcDqhM/XBpeS6WuFbsZdOUuUPZlKxV2aWBnns5019LaQkHkFwaQ89PaLM0DnPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087978;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rBIEoNI+o5IayhsLuCJGnmafBk1f5ruBbuYrFTAA+9A=;
-	b=Qmo18J4df1y2VSi+BqSOicu8YuEdmtecCME8EriO+8dViXKtMasFuCBVUaD1zWqTx7Nc
-	 xxbsGRcpjVkdzTRGxtpqGI8yh9icjpj5RkD1bb/4q74dC+mwjqsjNNCwdpjOTL1rtf+3W
-	 1i5HgKx3TI1GOtfwuYyGGSZFeQMmpKZ4OsgriN28H+/OItmhkKGkt2LXa3YMaPB77lnBG
-	 SFLxEt8141omfM8sYE68sJ1ZtdJhyAYlhptsBqAUq+N3OoR/T0PFAoe091J1Ak5HRrXr0
-	 XgA+3NPyhtJAoflG5oZJLtLJV0pbEXx/ctKfweHVRFbLp8NQLzYTOaVHPvvP4SipPbg==
+	bh=MZ3H1X4sbq+y62eS6GVHSxQL9TQXQuNk7ZXqj6c+99Y=;
+	b=BoR8iZEucQTxsuzXocdVLj+m2/CkwMuwsM5MJrzi/9p9cI+9hUIghmJOyoQ/Bjqo+W/a
+	 o/+kNDWtDpqXXpvlHWM1qQ9iTlka6hQd6fA81YkGEUXXjPTCb2iN4j3lo8pyHUut0LnnD
+	 JjZybGq9p3+WD7I0VFKedVvVDn5KtEUaEunrAOaipF6NRc3S+L6Euh6dP8SIRUVjuFEei
+	 rWBvKrL6i2ALQ/b2uwvNGRVQH2C4O3fONegmmHAyf9pSF70KNdXGDQ5kf1W3u7S/UzK47
+	 rD02bnSSsUXhM6KX+ajR6Tr76rGxmftBP7JdjuJ+D39wpi2+VZawi1rUXcVEAtU2mWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=manguebit.org;
 	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=ra6D3WvN;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=x0EDoLbN;
 	arc=none smtp.remote-ip=143.255.12.172
 Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF08606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100FA606A32E;
 	Sat, 12 Dec 2026 15:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF08606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100FA606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=ra6D3WvN
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=x0EDoLbN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
 	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
 	Content-ID:Content-Description;
-	bh=rBIEoNI+o5IayhsLuCJGnmafBk1f5ruBbuYrFTAA+9A=; b=ra6D3WvNq3ccOXzFEbjpFpEuk+
-	q4Doky4MiVK2vHxdfa4brGYXPj0ipQecpR1mHnpLWxnPifmBWFHKSnqx9GtGVDoKRe0Ht2OSK4LzV
-	KVMTgM/iW0cDA0DTpdK1ap9/qxDLDF2Fjp8AvSIhFCZbf7+qsEI5RCiiVVKqrAtGYPByouhjQJ/i5
-	SmnvrQW6Qlyf0A5yiDmObwQhgX1QiyW4tXJdr+xTmaPwdtNdX2GQElUWqVOSI1w6v0RAC8++OB0qE
-	J813hKJgHILigJatvUgE0O0h/riwy8azknpUf/ZL9KzaIfXV/yRVG2fC30EXY6os29SLVKDGTClOD
-	zMdBCzgg==;
+	bh=MZ3H1X4sbq+y62eS6GVHSxQL9TQXQuNk7ZXqj6c+99Y=; b=x0EDoLbNxbR9A7PN2ZrbGIv49s
+	rkq60OHBX/5XuTmBSRIZAOIEITQk6FnL6gFqi+lsrUYmPiXJCoPS0qjvCS9nWgb195TVGEEUnNGcu
+	ScXn0jB/r7UlfClF63Nl37j+KzBFHKjSzPhLXbHQ80z7ulQ1Li3j/2RyctOxQKE2329+rECPr0kER
+	sW5UjvUVzwvDsdGKKA/uQyawfSPvjNgmvdPg9XHhfxLAsxwjyxB6z3ZlvZfTAgIqlBXfGggUU2ac7
+	9opwZ7twZsfRh7QgupE3E76sTwL92SqWTOtuqz8/8izeBuzOY5Am8Awv6lZbHnJH23RMVlWoxkVnt
+	9vGT0yJA==;
 Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xcOft-00000000Kwr-0lU6;
-	Sat, 12 Dec 2026 12:06:13 -0300
+	id 1xcOfu-00000000Kyi-3vGo;
+	Sat, 12 Dec 2026 12:06:14 -0300
 From: Paulo Alcantara <pc@manguebit.org>
 To: linux-cifs@vger.kernel.org,
 	netfs@lists.linux.dev
@@ -57,9 +57,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	Bharath SM <bharathsm@microsoft.com>,
 	Rob Swindell <rob@synchro.net>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 07/12] smb: client: send non-cached strict writes directly to the server
-Date: Sat, 12 Dec 2026 12:06:05 -0300
-Message-ID: <20261212150610.1422288-8-pc@manguebit.org>
+Subject: [PATCH v4 12/12] smb: client: don't drop own exclusive lock when testing for conflicts
+Date: Sat, 12 Dec 2026 12:06:10 -0300
+Message-ID: <20261212150610.1422288-13-pc@manguebit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212150610.1422288-1-pc@manguebit.org>
 References: <20261212150610.1422288-1-pc@manguebit.org>
@@ -74,92 +74,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since the switch to netfslib, cifs_strict_writev() writes through the
-page cache when the inode has no write oplock or lease, although the
-comment above it still says the data must go to the server exactly as
-written.  Writes to different parts of a folio then get merged or force
-a flush of other dirty data, and writeback sends that data through any
-open handle.  With mandatory byte-range locks held through other
-handles, the server rejects those writes, so pwrite() and fsync() fail
-with EIO or EACCES, and the dirty data is lost.
+When no local lock conflicts, cifs_getlk() probes the server by taking
+and releasing a lock on the tested range.  If the handle already holds
+an exclusive lock on that exact range, the shared probe is stacked on
+it and the server releases the first lock matching the range, i.e. the
+exclusive one.  F_GETLK or F_OFD_GETLK on a range locked by the same
+owner thus drops that lock on the server.
 
-Use netfs_unbuffered_write_iter(), as before the switch, and keep
-syncing O_SYNC and O_DSYNC writes.  When the write must be synced or the
-cache invalidated, issue it on a synchronous copy of the kiocb, so that
-aio and io_uring writes complete first.  Don't zap the cache while a
-queued write is still in flight, if a lease came in meanwhile; netfs
-invalidates the pagecache once the write completes.  Wait for unbuffered
-writes in flight before changing the file size, so that a truncate can't
-be overtaken by one.
+If the current open holds such a lock on the server, no other client
+can hold an overlapping lock, and the caller's own lock doesn't conflict
+with it, so report F_UNLCK without probing.
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Reported-by: Rob Swindell <rob@synchro.net>
-Closes: https://lore.kernel.org/linux-cifs/7a4fe014-a4c8-469c-83bf-17f3b8669920@synchro.net/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 ---
- fs/smb/client/file.c  | 16 +++++++++++++---
- fs/smb/client/inode.c |  6 ++++++
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ fs/smb/client/file.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index dc60328d91ce..c8b2949b4bfa 100644
+index 1e26c19b5961..6ec2f5e52eb6 100644
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -3656,6 +3656,7 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	struct cifsFileInfo *cfile = (struct cifsFileInfo *)
- 						iocb->ki_filp->private_data;
- 	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-+	struct kiocb sync_iocb;
- 	ssize_t written;
+@@ -2310,6 +2310,20 @@ cifs_find_lock_conflict(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 	return rc;
+ }
  
- 	written = cifs_get_writer(cinode);
-@@ -3679,9 +3680,18 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
- 	 * affected pages because it may cause a error with mandatory locks on
- 	 * these pages but not on the region from pos to ppos+len-1.
- 	 */
--	written = netfs_file_write_iter(iocb, from);
--	cifs_update_i_blocks_after_write(iocb, written);
--	if (CIFS_CACHE_READ(cinode)) {
-+	if (iocb_is_dsync(iocb) || CIFS_CACHE_READ(cinode)) {
-+		kiocb_clone(&sync_iocb, iocb, iocb->ki_filp);
-+		written = netfs_unbuffered_write_iter(&sync_iocb, from);
-+		iocb->ki_pos = sync_iocb.ki_pos;
-+	} else {
-+		written = netfs_unbuffered_write_iter(iocb, from);
-+	}
-+	if (written > 0) {
-+		cifs_update_i_blocks_after_write(iocb, written);
-+		written = generic_write_sync(iocb, written);
-+	}
-+	if (written != -EIOCBQUEUED && CIFS_CACHE_READ(cinode)) {
- 		/*
- 		 * We have read level caching and we have just sent a write
- 		 * request to the server thus making data in the cache stale.
-diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-index 70f3a86014a5..6df2b6aa2db1 100644
---- a/fs/smb/client/inode.c
-+++ b/fs/smb/client/inode.c
-@@ -3211,6 +3211,9 @@ cifs_setattr_unix(struct dentry *direntry, struct iattr *attrs)
- 		goto out;
- 	}
- 
-+	if (attrs->ia_valid & ATTR_SIZE)
-+		inode_dio_wait(inode);
++static bool excl_lock_same_range(struct cifsFileInfo *cfile, __u64 offset,
++				 __u64 length, __u32 shared_type)
++{
++	struct cifsLockInfo *li;
 +
- 	/*
- 	 * Attempt to flush data before changing attributes. We need to do
- 	 * this for ATTR_SIZE and ATTR_MTIME for sure, and if we change the
-@@ -3391,6 +3394,9 @@ cifs_setattr_nounix(struct dentry *direntry, struct iattr *attrs)
- 		goto cifs_setattr_exit;
- 	}
- 
-+	if (attrs->ia_valid & ATTR_SIZE)
-+		inode_dio_wait(inode);
++	list_for_each_entry(li, &cfile->llist->locks, llist) {
++		if (li->offset == offset && li->length == length &&
++		    !(li->type & shared_type) && !li->pending &&
++		    cifs_lock_held(cfile, li))
++			return true;
++	}
++	return false;
++}
 +
- 	/*
- 	 * Attempt to flush data before changing attributes. We need to do
- 	 * this for ATTR_SIZE and ATTR_MTIME.  If the flush of the data
+ /*
+  * Check if there is another lock that prevents us to set the lock (mandatory
+  * style). If such a lock exists, update the flock structure with its
+@@ -2340,7 +2354,9 @@ cifs_lock_test(struct cifsFileInfo *cfile, __u64 offset, __u64 length,
+ 			flock->c.flc_type = F_RDLCK;
+ 		else
+ 			flock->c.flc_type = F_WRLCK;
+-	} else if (!cinode->can_cache_brlcks)
++	} else if (!cinode->can_cache_brlcks &&
++		   !excl_lock_same_range(cfile, offset, length,
++					 server->vals->shared_lock_type))
+ 		rc = 1;
+ 	else
+ 		flock->c.flc_type = F_UNLCK;
 -- 
 2.56.1
 
