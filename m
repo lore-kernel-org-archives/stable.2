@@ -1,52 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047410;
-	b=D/qvm0Sk7xyTvDY/+XvWRO0F9gTc+Hs0wAWgqAatz9PWiKyerv1fMvfh7eKdLAF5MFuy
-	 PqbjKa1qhP6XHbmdbFKfCByaXGo9IV/7o8/trpa7dEgL3BcAp8DsNnZHfykMkBXnAcPxi
-	 xJgB6lNMzgc/MUEn3+DYmO/CHWLZstP90RhTWqkjBR8ILxnDsCAiWEf86Qk2ICpSEVBcF
-	 U0KXYao7b3o0/DgXSOir+8FfKlel+poQmC0vGMhk7ypUrY0Ks9eL5RodHuCQnJYw2Jqtb
-	 Yli1hx4frWg6eNm8jjWwXxevo+fREfVTbt+IcXLDQLuMpDn9tjp1cjoUrcsjUQ6d0cQ==
+	t=1797047437;
+	b=AnlNjjXULlrN7uzimfkvJYwDJ8Krlk2q8vh5zTv7MhMOdlIDFdXb2VjCOc5DJzllQ9eM
+	 3sQfIXNBZIkUHvH/+VOh1i9fWITOeC5wGRKbOD1THecSjxq6AMUV3SUzdWpPrXg/DA4va
+	 iYj9qFPnQL2znAgrCDCKh+WIAfyMeQip7k2P2jWoKM88KO42TaBBl2FWl5iTgS22inqf2
+	 Qjnz9kLI0EFdR7/64dNh76W0RcgazsGLKROrXi5kCIuUIFAvjXB9JhdcFIA/xXEH+SprF
+	 yfr1AkqXcf56FQX8m3sg85zh6vbdH6arqnnsIUnaVIn3IHcQXJheQ75obnPa0gONdOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047437;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ZHeNsUPlHIvDxmMDmtowlr2MTTgibgIncqIkFPl4T5U=;
-	b=G9ahebqj43rHHVcSBEmwrmUdiSlfqCK41gS+eq8Z8aYBRlm6mW2aUAzGP/JTj7DX3OVZ
-	 eweJHDmSJqiDzRFQVkdy1MLnQePHRmuVZEe54m5nJT9/TEVRiwY7aOXQYazsKqW0OQEv7
-	 qjcXgtUCR7+hpEM8543V5rL0heXyuEIz7tjiy2AHIra1UQ0L8daFeXxWiJDvWEsm2jPau
-	 +CZNee5ur3iFR4tI5WsB+kQk1mhI3O6n4alCrT9/N1XdtBza93Wn8EjnRBX6jlUDMn+bN
-	 6sYvJ626/eCqMCYrvrqX37eSNLwqIkoNknnNxtLM5DAM6dfSKrX+vIxSfRdsMtm6NkQ==
+	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
+	b=awgi5fbcEoLx+3a9ZCct9Nk1BdZU9tlyPwSHhNR7JI5p7E0szYHPpyRvtkRfu1YeO9cW
+	 zxb8S+uVwbG0Sgg/2pt5vrC66bOwzyBkvXk9qE3M6IUrVYqBiZRBVqhZhZ9aUXJ9YvUT1
+	 82B1L7SU0xDkzW1/yZL6mxbi1E0hmlal1iKG/7ZAlKXFBexZnOv3ad8FLMRg0NXcbkHdm
+	 P2S31QsE+h1m9VV0mNct8lE9h2HdDwSStUab1evHyR1NoRjW2x7m7ucBaw2Q2Sdp2zVaa
+	 h4SvW4pRrCSNHthakhJjP+OkLBJgyuqZe7Z6cDK8U2Dx4F/QsCT30iJgLWdI9xEjiKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fEwi5grq;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95ED5606A31A;
-	Sat, 12 Dec 2026 03:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95ED5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE52B606A327;
+	Sat, 12 Dec 2026 03:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE52B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=fEwi5grq
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97a354;
-	Sat, 12 Dec 2026 11:50:05 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97c61b;
+	Sat, 12 Dec 2026 11:50:32 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-kernel@vger.kernel.org,
+To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] iio: pressure: dlhl60d: initialize completion before IRQ
-Date: Sat, 12 Dec 2026 11:50:02 +0800
-Message-ID: <20261212035003.2884907-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: ti: vpe: request IRQ after the slice is initialized
+Date: Sat, 12 Dec 2026 11:50:29 +0800
+Message-ID: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,113 +56,123 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685f4b7b03a1kunmcb60ec80100a78
+X-HM-Tid: 0aa2685fb43b03a1kunmb9bf8207100ace
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHk0eVhkZTx1DT0kYGEwYTVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0JLVh5PQxgdSB8YHR8aH1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=fEwi5grqcqJxia2V3a+mI3gEPIJhgxqnZviXjdSMS8G9hOO1q+kvU+mj4A466AotKhMyahvfB+zAaeO0pm2H1zGv38nY6vSsmJ9IC+ynZmHyDhneOaDQXY+Kf5XSiddR+FmgmuiuX8A0H+w1xIkXHFA9AzyGd7GF4VfQ48EHDsU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ZHeNsUPlHIvDxmMDmtowlr2MTTgibgIncqIkFPl4T5U=;
+	b=YvyBvmNAQ7Di8kmykeVpyqfywPm1qwuWzx1f8rcyqYZQLA+hcmpxcRiLgeGNi2Cy6CbMPHoI3FQsBrQl1MFVLw13X/qlbRc1UDZg8oQSXnVye4+LHA9kAYHmFr8xlP8OmBISbIJgPYFNcmrfDgXSTxGIXBHvKsalwWc2/i3uVyg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
 	h=date:mime-version:subject:message-id:from;
 
-dlh_probe() requests the interrupt before it initializes the completion
-that the handler completes:
+vip_probe_slice() registers vip_irq() with devm_request_irq() before it
+fills in the slice data that the handler reads:
 
-	if (client->irq > 0) {
-		ret = devm_request_irq(&client->dev, client->irq, dlh_interrupt,
-				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
-				       st->info->name, indio_dev);
-		...
-		st->use_interrupt = true;
-		init_completion(&st->completion);
-	}
+	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
+	...
+	dev->shared = shared;                                          :3515
+	vip_top_reset(dev);                                            :3518
+	dev->parser = parser;                                          :3530
 
-The action is installed and the line started inside devm_request_irq(),
-before it returns: the driver passes no IRQF_NO_AUTOEN, so __setup_irq()
-calls irq_startup() when irq_settings_can_autoenable() allows it.  st
-comes from the zeroed allocation of devm_iio_device_alloc(), so
-st->completion is still all zero while probe sits between the request
-and init_completion().
+The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
+and the handler can run on another CPU as soon as devm_request_irq()
+returns.  vip_irq() only checks dev->shared (:1189), which is set at
+:3515, so between :3515 and :3530 the handler passes that check while
+dev->parser is still NULL.  If the slice status register has the parser
+interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
+does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
+the NULL dev->parser:
 
-dlh_interrupt() calls complete(&st->completion) unconditionally.
-list_empty() on the zeroed task_list compares NULL with &task_list and
-reports the list as non-empty, so swake_up_locked() takes the first
-entry of the empty list and reads curr->task from NULL - 8:
+ BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
+ Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
 
-  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-  Read of size 8 at addr fffffffffffffff8 by task sh/85
-  Call Trace:
-    <TASK>
-    dump_stack_lvl+0x68/0xa0
-    print_report+0xcb/0x5f0
-    kasan_report+0x96/0xd0
-    complete+0x5f/0xe0
-    dlh_interrupt+0x29/0x40 [dlhl60d]
-    __handle_irq_event_percpu+0x115/0x430
-    handle_irq_event+0x59/0xc0
-    handle_simple_irq+0xdf/0x100
-    handle_irq_desc+0x60/0x80
-    generic_handle_irq_safe+0x4c/0x60
-    fire_write+0x47/0x60 [dlh_stub]
-    ...
-    </TASK>
+ Call Trace:
+  <TASK>
+  vip_irq+0x239/0xe80 [ti_vip]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  </TASK>
 
-The <TASK> and the generic_handle_irq_safe() frames are the test injection
-path; from a real hard IRQ the same read panics.
+Nothing in vip_probe_slice() disables the slice interrupt source or
+clears its status word, so the handler sees whatever the reset default or
+the bootloader left enabled and pending.  A parser interrupt that is both
+pending and enabled when devm_request_irq() returns is delivered to the
+handler inside the window above.
 
-The sensor is already powered when the driver binds, for example after a
-module reload or when the EOC line is asserted at probe time, so an edge
-can arrive in that window.
+Request the IRQ at the end of vip_probe_slice(), after the parser,
+scaler and CSC blocks of the slice have been allocated and published, so
+that the handler cannot run before those are set and the 200-250 us wait
+in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
+filled later, from vip_probe_complete() through alloc_port(), and is not
+covered by this change.  Earlier allocation failures now happen before
+the IRQ exists, so probe has nothing extra to unwind; a failing
+devm_request_irq() returns the error and the driver core releases the
+devres allocations as before.
 
-Initialize the completion before the interrupt line is requested.  It
-only touches st->completion, which is already allocated, and it needs no
-undo on the error paths.
+Line numbers above are v7.3 line numbers; the same statements sit at the
+same line numbers on master b3b75d4f18c4.
 
-Fixes: ac78c6aa4a5d ("iio: pressure: Add driver for DLH pressure sensors")
+Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/iio/pressure/dlhl60d.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
+is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
+VIP PID and a latched parser status bit, two virtual IRQs from
+irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
+generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
+line stands for a source that is both pending and enabled.  The
+unmodified module produced the report above in 4/4 runs.
 
-Tested in a QEMU guest on Linux 7.4.0-rc6 (292ac9b693fa) with KASAN and
-lockdep, with dlhl60d built unmodified: a test module provides a virtual
-I2C adapter and interrupt line, and a kretprobe holds
-devm_request_threaded_irq() for 1500 ms so that an interrupt injected in
-that window reaches dlh_interrupt() before init_completion() runs.  The
-report above was produced in 4/4 runs.  With this change applied the same
-test produced no report in 2/2 runs and the guest reached power down.
-That kernel is built without CONFIG_IIO_TRIGGER and
-CONFIG_IIO_TRIGGERED_BUFFER, so the test also built the two missing IIO
-core files from the same tree into a helper module; the driver under test
-is byte-identical to the tree.  The driver builds with no new warnings
-with W=1 and with the default flags, before and after the change.  On
-master b3b75d4f18c4 the patch applies cleanly and checkpatch --strict is
-clean.
+Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
+usleep_range_state().  Hit #1 is the return of its call in
+vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
+the return of its call in vip_top_reset() (vip.c:502) inside the window.
+In all four runs the report came after hit #1 resumed and before hit #2
+fired, i.e. from the natural 200-250 us wait with no stall active; no run
+without kprobe_widen.ko was made.
+
+With this patch applied, the same test ran the full IRQ storm with no
+report in 1/1 run, and hit #2 did fire and stall the rest of the window.
+Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
+applies cleanly and checkpatch --strict reports nothing for the diff.
 
 A reproducer is available privately on request.
-diff --git a/drivers/iio/pressure/dlhl60d.c b/drivers/iio/pressure/dlhl60d.c
-index 961888fd03a7..26a6fe07e68f 100644
---- a/drivers/iio/pressure/dlhl60d.c
-+++ b/drivers/iio/pressure/dlhl60d.c
-@@ -306,6 +306,8 @@ static int dlh_probe(struct i2c_client *client)
- 	indio_dev->num_channels = ARRAY_SIZE(dlh_channels);
+
+ drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
+index 9f71cf0ffa6a..2ebc5f7af522 100644
+--- a/drivers/media/platform/ti/vpe/vip.c
++++ b/drivers/media/platform/ti/vpe/vip.c
+@@ -3499,11 +3499,6 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
+ 	if (dev->irq < 0)
+ 		return dev->irq;
  
- 	if (client->irq > 0) {
-+		init_completion(&st->completion);
+-	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
+-			       0, VIP_MODULE_NAME, dev);
+-	if (ret < 0)
+-		return ret;
+-
+ 	spin_lock_init(&dev->slock);
+ 	mutex_init(&dev->mutex);
+ 
+@@ -3553,6 +3548,11 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
+ 	csc->pdev = pdev;
+ 	dev->csc = csc;
+ 
++	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
++			       0, VIP_MODULE_NAME, dev);
++	if (ret < 0)
++		return ret;
 +
- 		ret = devm_request_irq(&client->dev, client->irq, dlh_interrupt,
- 				       IRQF_TRIGGER_RISING | IRQF_NO_THREAD,
- 				       st->info->name, indio_dev);
-@@ -313,7 +315,6 @@ static int dlh_probe(struct i2c_client *client)
- 			return ret;
+ 	return 0;
+ }
  
- 		st->use_interrupt = true;
--		init_completion(&st->completion);
- 	}
- 
- 	ret = devm_iio_triggered_buffer_setup(&client->dev, indio_dev,
 -- 
 2.43.0
+
