@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095408;
-	b=rwhrLh0+JKNskIEFF7NULFaJXzSwXCcFyMnd6Gc8mQcCObc8hUvRcyAaj1IlCOBgGgNB
-	 q/giibcKoIMFf3Ttk9esi8kSkIiQou/y66klj60hy6Qoka5W5ZPuKqh15592lzqFTf9L1
-	 TEgZWlzAafxysJ6ZtbbR2+vSw2/AZA66k9Cr2VqJ5UP6untFB3jJuYhHZPYBUTspu/G2e
-	 OHhBs7OmCFjvUOvWy8CmcLvDWKu+tzVSb7ynjQqB3Xx4qInrnwDmUt83UCI+losIYJ+wN
-	 roX9IfjMLdxf2zpdWkb7eRAxFXupUpmY0TQFWmazZUMfUpKirSbTnK38vjTFKTgdNCg==
+	t=1797095822;
+	b=P8lGby7xuC7YiGQBhCT2l/TlNskocMu34cRBStHGU464Km2bcsu9a+WyWpsSAR0+JNj2
+	 q1lQVVfyMFXwx2OCX+lwTklwi/CUBy+Tv2MWb8Gp9jc23pUMeE3EWsbjH+zTu6AYvn4JP
+	 GH4uj/mlnYeIc7s0G2e57fsuAIMISfhNOuPXQoHrcRdRSZi7NR1I1teJkRnUGQLyW8lMK
+	 MwTH3acHAOfwm5SMqqa7Bnf0MxWm+rC25ybI8eLprJrgvhcY0/pQpxMLYlECU+2dQbYzL
+	 GYJctWkBoKxqgQRkeOIxB5+Aickr7+J9ft0CbbIPPcnrU++McEbAEKyoL7W50Roqwnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095408;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=G+Nx0/ToOlWej3hMwQPadhRU+6jB281jJnWaI/+3I+k=;
-	b=XlQco+lqEJEueSNEwIRWQBf2+vmf9vE6Ic6UBIU/tb3L/Fb+xekgpEp/pMoNn80//1et
-	 KU239hgC8037hzqh7yPMqZR5xLhwawS0oY6GV/HV90+nZTrSiJRNuo+4VNxuJotEGzfYW
-	 syCu/kwJh7SrdOZXsDjQlzOjp186PHWIrybwVzdNknIPfeowiHSejPz7gjA7cj/XtDa5Z
-	 OUu3MbXabuN/71Gdccyzh+826/44o9bs1+gImHjW2+CUVRx1j8Qu3HQOUepfQcb1+LIAx
-	 vVTYowX6bhu5IuBiqqstFwujTHQHDx6sd0bP6pao0a0A+chrFPe5FCHWTSImpRZH9ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095822;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=;
+	b=cQRUEpWGFyXJ9D3NUP79ffvCL30xJ9V3xHN8JqzsWRbdRhnelie+bWABO1RQIub6s8jG
+	 WiTtFsrgSfH1GPhgZTWaxZkce9soDL+A3YNgLYjtg3k628lT43xuoQvxS7Fh1LmnRZtk5
+	 X8xkUZsAxqacqrbtsp6Ws+UaLK15g/eW1TC4zV5HhGix+7f0yeVbYOkvNa90CjRAUXZ1R
+	 w+9F7wI5Yi6SQaCIIVYdgMn7E4vGy/UjbYtORlbIXc+kTKgCOi4uj5enJ5R6cW/erCg9P
+	 pu/rtV6Jb6W83j5Me2iOEjhhlu7WqbaakTLL68KE8fegtM6pYhJUqAUW1W0CzcGrevQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=fVdbLICr;
-	arc=none smtp.remote-ip=95.215.58.209
-Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C0F606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 17:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C0F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB7E606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 17:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB7E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=fVdbLICr
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PTrBDJOREVyckmMgCNGSlYnASB8PseW1/h0Ko/bkOEs=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797095404; v=1; x=1797700204;
- b=fVdbLICrO7G8gdpiyUXgb3v43fAli72JkRzmup54637OyYOsGNSvwhBsA4RUU6nuoXdFXsGi
- q5PuwXp8PFfEebz4WfGYPFK0zfce6o/ABCBXF18nme+6t2d228WUYVKKavbb6i13sfA2h2zRcJ5
- QMHDY/rLCSYwcxnK9zWb/U9W3RTcZlHiWB8PG5qeiQPAIB0ctIKnqZKylDpvz5NG9TFz299f3Sr
- 77QpsGdGA18M9Rkuxmdiz8ELUIPz59ivvChSesJm6WByJFk6FbxYSF31HZAwhKhdR2n33kG5XKx
- TS4DS7dOHl6urwylQ74P8ushaiLkSle9PXZn0PcdMZFBw==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f2a3966cb28dfbe2;
-	Sat, 12 Dec 2026 17:10:04 +0000
-X-Mizu-Trace-ID: f2a3966cb28dfbe2
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id cEQmxw3SlAR1icQiTxDe27; Sat, 12 Dec 2026 17:17:01 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cQiTxtW7tI1BWcQiTxTvPA; Sat, 12 Dec 2026 17:17:01 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b1d818d
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=96nURY37bDirP3XOfnoA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=; b=vBG4lj0hR+jDtugau/2+rkfIpc
+	soclzglQ3lnw0xj7QIUl4mll2H0WPMEtkdO8sf5T7c1l1GOJ2z8FRzgfTRJiyM4fbMeGmGwadxBz4
+	df5qYSqSo6O6o/rNm76IS/GD0F0FODndl18HAFrTgLo8mjE80vPYbGZ3Q/Wtv3Z3HU0+IUk/bUkcx
+	y0GE5jYjv6HzD/zQKIfcyuD6e/eiFaFvUfQFS/ZAH9h4q2lCPQPkVhwKwmBCoX1bw1SDRNw+DPI4z
+	57s9kc7xZaJ4Cz3juMY5QdeLUFnbzDZ97Cxu9G8OFiwrZfYdjkMHPSGLWHVmX0opNwudjMNvqnpNM
+	bE8c0BhQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57642 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcQiS-00000001DyJ-2rZZ;
+	Sat, 12 Dec 2026 22:47:00 +0530
+Date: Sat, 12 Dec 2026 09:16:59 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-hwmon@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org, joel@jms.id.au,
+	andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com, c_mykolak@mellanox.com,
+	stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
+ publishing
+Message-ID: <386a1f6b-ba06-4b0f-a477-00adb394e888@roeck-us.net>
+References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,83 +84,66 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 18:10:03 +0100
-Message-Id: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
-Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
- <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
- <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
- Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
- <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
-In-Reply-To: <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcQiS-00000001DyJ-2rZZ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57642
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 16
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNt1yJpIlsP5NmhwPJBDQaqdqUpdMuBLOPMljGw4fIpXJMADW2x6x7JM6S2Yt2b+QdDDNaTLDiaV0hHi+yXHC1MAwySuMbXt4LJotbrZzxuS4CKcTyrc
+ Ga8ZS98PkbPeSPfy9kx2YDCgRf8fXDPu7Jn5bWPOsl3rTiWwGUnym/ajvoauP2hLP5tVgiu+r/hpSFQljCuAVrEyy65sdYMdzi/LsQ6MfFPZZqz8RwjxWTR7
 
-On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
-> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
->> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
->> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
->> completely.
->>
->> Symptoms:
->> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->>   display turns off.
->> - However, the board remains partially powered: faint electrical/coil
->>   noise is audible from the underside of the laptop, and leaving the
->>   laptop powered off for 2-3 days drains the battery to 0% (observed
->>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
->> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->>   completely (completely silent).
->>
->> Hardware & environment:
->> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
->> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
->> controller)
->> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
->> - Boot: UEFI + GRUB (Debian forky/sid arm64)
->> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
->> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->>
->> Suspected commit:
->> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
->> phase")
->>   (backported to 7.3.6 as 725b4ba6e592)
->>
->> In 7.3.5, rk808_power_off() was registered in
->> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
->> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
->> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
->> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
->> to power off the RK808 rails on Pinebook Pro.
->>
->> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->>
->> Happy to test patches or collect additional debug output (e.g. console
->> logs with `quiet` removed) if helpful.
->
-> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
-> with 7.4-rc1 (it actually uses more power then idle :-O)
-> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
-> my board again. So that seems to confirm 128115b520c6 as the 'offending'
-> commit.
+On Sat, Dec 12, 2026 at 12:19:15PM +0800, Yuanfu Xie wrote:
+> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+> core with devm_thermal_of_child_cooling_device_register() before assigning
+> cdev->priv and cdev->pwm_port.  The registration reaches
+> thermal_cooling_device_add() and completes device_add(), so
+> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+> cdev->priv is still NULL: cdev is a zeroed devm allocation
+> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+> dereferences cdev->priv to store the fan control value and crashes:
+> 
+>   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+>   Write of size 1 at addr 000000000000004e by task sh/81
+> 
+>   Call Trace:
+>    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+>    cur_state_store+0xe1/0x140
+>    kernfs_fop_write_iter+0x1f3/0x2b0
+>    vfs_write+0x5fd/0x7d0
+>    ksys_write+0xc9/0x160
+> 
+> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+> uninitialized priv pointer.
+> 
+> Move the two assignments ahead of the registration call.  They depend
+> only on the function arguments, not on the registration result, and no
+> failure path between them needs to undo them, so this only removes the
+> window without changing any other behavior.
+> 
+> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Just did another test with 128115b520c6 restored and with this patch applie=
-d:
-https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-07=
-6c94c07241@collabora.com/
+Applied.
 
-That made poweroff succeed too.
-
-Cheers,
-  Diederik
-
-> In case it matters: I'm NOT using (U)EFI on this board.
+Thanks,
+Guenter
