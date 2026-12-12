@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065606;
-	b=bbteOxEYUTWaB2nDTLaP/NbU0Bfb5o3iG+F98oTcr7KY0zMVtF5ZtAT6kN5uIJ5Dau6W
-	 UaCe4FBrIXwoiHQ0oq2nl9gKI9O+6s+9+caijfHenrIJ131i/zXUGrfiSSF2zaZ/mVhen
-	 uqNN44eQGrTg5If/K+s4woc2DiNn+Hgdwog2ico/oX+B7kQSRT+G2spGNoiQZV23I/Yly
-	 bpu9qO/z2bkkpXOSPc8nr4DMbpfBVWqXMEzUvHUo59dS8oSZWUg/iUIxCOnT7MuRuyBDa
-	 8mmNifO7k7+hCO3FW6HS7+v/gXVNaXoDO9rC3Cvy3kmZN0EacUPUxksKOkjc1nAkFlg==
+	t=1797065610;
+	b=cGOxZTmttfUE0w/P7vPAl8Ct/iu5M95XsPUwDLHcoLOpONwfM9yertNKmVHuNvy8HwFb
+	 Qkaf23+EUzEW2HeiNT9pDyWhyRQZK8oQzLSATAvEjz9uJRplaU7SeIrbeZpRxv63oCqiL
+	 UzYEswTaPYuaaDWU5z7Q/2Y1TqCcs+AZsR9V35fOvddrq2EskH1Mri8dOGvvZsuk868+P
+	 gYgLoCv3v//8jPjBRK0k9sXc5HvsL476Vx6eedYDf6/E9o90/fiiYs6svPo0MJAdp2+eG
+	 /YKy+Pq3Ww6tHHkHC6sbR/yGN3MCMGrlp+Hhc9hmy7PQpXoadbKYWU8jL7UQG3E9H0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065610;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
-	b=5ZiK1p1pG9gXylpJRlub2L7TKe0fcEfQdipq2LuJmO9UAQpuX9vNObVNEiOD4GKfNOcf
-	 GWe/lyIZAYgI9tqk14GyMoW+3ygYMsJJi0cElcCz0aKWnaPSFMLzdZt6BCtSqyUjMs3Cy
-	 QadWc7CYBu39t9kE/feXBzGMmjvg6trLXRDeh99jV4O0EFPrsc+xJGxKKM2Cx2rtwgmTc
-	 Qs65dg6iXV+BeuZSrfDJ95lh0hw9DZB4kNyaB3z6L1w5VEFV8NWeSv0ij5WuU2L/iJnm5
-	 uYUcb3xtSM2ZQD+BNjoCpMqTs1upd9Xdz3ekHH3m1ndYlwaD8ckjguDyaMI6pPTcg3w==
+	bh=U3aVlk+nJLl6mN1B57U3gz4qjvTvoNi8NAQIygwRzAc=;
+	b=q820/yRhLsFOWXMSBhSYaTa9WMUIS5hzkspF2j8GL05pv6irV1NIPyBOZ/QzI+oFaKoL
+	 DIo3+UN4rg3TjPlEMqQP+89MNEE1XZFWlm0xQLh+Jhcnos3Xfrmw5wwg1eCAyW3BFBYll
+	 MTv59gbobaGSAqAzUPtoca7rrvujFBLvFsmgCYYh9ZMXcCeyD9hvaTErxM6u4QASwmkpY
+	 HAO2uWSwQ871BvPDqsWE+FutX61vhIzxzl1kFDHCYdV6ElapZKWeynMG/ayowOA81+TAx
+	 SIYkBs76EBPE0//8ezI/456Deb7iXBpzmUERu/OGsHuzaEMJym8q2U7iomE0QTjk3Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lVl611z+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FADA60A2606;
-	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2597160A262B;
+	Sat, 12 Dec 2026 08:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C761F0156A;
-	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lVl611z+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70911F01565;
+	Sat, 12 Dec 2026 08:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065606;
-	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
+	d=linux-foundation.org; s=korg; t=1797065610;
+	bh=U3aVlk+nJLl6mN1B57U3gz4qjvTvoNi8NAQIygwRzAc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2hWcwFpVXwd50ZunZCkOd4gORvKpDonE1rW/uNNjCYaQw9Wkpi4IvhCOQ1SZXPTvR
-	 yWFWDELVZKGpXAdOi0rP7HNjRBB+LF5fHRV5cvjv3WDXrCOBSm5/KmBY5OZj2XCGtq
-	 qFAI/PB7iueoxwS59AsccFY3Qo7mo+2TjkEFHP+c=
-Date: Sat, 12 Dec 2026 00:53:25 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,stable@vger.kernel.org,
-	nphamcs@gmail.com,kasong@tencent.com,chrisl@kernel.org,baoquan.he@linux.dev,
-	baohua@kernel.org,albinwyang@tencent.com,akpm@linux-foundation.org
+	b=lVl611z+IRMlliZIR76ftDSAtGd5osMUMho4g/zXR5F63rZb6utdvNR8hA12lc9xV
+	 fQuMCuPXRBIgTwcsT5fUysUoirR8jQUfUcHKCXkWe8W8mA0SH44JsBdq/scftv3R23
+	 U58cq8M47cz6+Yp1HTfO7b2oC8o+UFJsFscPtKlc=
+Date: Sat, 12 Dec 2026 00:53:29 -0800
+To: mm-commits@vger.kernel.org,zhangjiao2@cmss.chinamobile.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
+	muchun.song@linux.dev,mhocko@kernel.org,husong@kylinos.cn,hannes@cmpxchg.org,
+	cuitao@kylinos.cn,chris@chrisdown.name,alireza@asgari.net,zhuhui@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
-References: <20261205031449.319131-1-albin_yang@163.com>
-Subject: [merged mm-stable] mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch removed from -mm tree
-Message-Id: <20261212085326.48C761F0156A@smtp.kernel.org>
+In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+References: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+Subject: [merged mm-stable] mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch removed from -mm tree
+Message-Id: <20261212085329.D70911F01565@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,95 +58,127 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+     Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
 has been removed from the -mm tree.  Its filename was
-     mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch
+     mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Wei Yang <albinwyang@tencent.com>
-Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
-Date: Sat,  5 Dec 2026 11:14:49 +0800
+From: Hui Zhu <zhuhui@kylinos.cn>
+Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
+Date: Fri, 04 Dec 2026 15:18:19 +0800
 
-swap_sync_discard() walks swap_active_head and, for every device, drops
-and re-takes the global swap_lock and does a get/put_swap_device() round
-trip.  A device without SWP_PAGE_DISCARD can never make this function
-return true, because swap_do_scheduled_discard() is only reached under
-that flag.  For such devices all of that work is pure overhead.
+Patch series "mm: memcg: fix memory.high allocator throttling", v2.
 
-Skip them without dropping swap_lock.  A skipped device cannot affect ret
-or any global state, so folio_alloc_swap() behaves identically.  Holding
-the lock keeps 'next' on the list (plist_del() takes the same lock), so
-the plist_node_empty() re-check below is unnecessary here; visited devices
-still unlock/relock and re-validate as before.  The inner check after
-spin_unlock() is redundant, so drop it as well.
+calculate_high_delay() turns how far a cgroup is over memory.high or
+memory.swap.high into a sleep penalty. Two independent defects corrupt
+that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
+as "nothing to do", a small result silently skips both the throttle and
+the MAX_RECLAIM_RETRIES reclaim loop.
 
-We backported the upstream swap sync-discard changes into our 6.6-based
-kernel.  LTP/stress-ng swap stress testing then drove swap 100% full and
-triggered a hung_task panic: the vmcore showed 17 of 256 CPUs spinning on
-swap_lock here, with 25 active devices and none carrying SWP_PAGE_DISCARD,
-while the mmap_read_lock holder starved on block tags.
+1/2: the u64 product is stored into an unsigned long before being shifted
+right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
+completely inert there. Broken since v5.6.
 
-With swap full, each failed folio_alloc_swap() on an order-0,
-non-swapcache folio walks all N devices, costing 1+N+N+1 global swap_lock
-operations plus N get/put round trips.  The walk is over swap_active_head,
-so an empty avail list no longer lets it exit early.  The same code is
-present in current mainline.
+2/2: the u64 product itself wraps once a cgroup is about 130x over its
+limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
+memory.high has no lower bound, so a one-page limit with a few MB of usage
+gets there. Affects 64-bit kernels too. Broken since v5.4.
 
-Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB swap
-devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap 100%
-full), unpatched vs patched:
+v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
+patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
+calculate_high_delay() and the caller's penalty_jiffies are now u64, so
+the value is narrowed only after the caller's clamp. That also drops v1's
+in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
+penalty delay clamping out of calculate_high_delay()"). The series is now
+9 insertions and 5 deletions instead of 19 and 2.
 
-  folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
-  allocations in 30s         916,734   ->  6,216,609  (6.8x)
-  per-page                   30.2 us   ->  4.0 us     (7.6x)
-  spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+The two problems stay separate patches: different regressions with
+different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
+32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
+stable.
 
-The per-allocation cost used to grow linearly with the device count and is
-now independent of it.
+This series consolidates the earlier duplicate work: Song Hu reported the
+overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
+Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
+with the overflow fix under his name and followed up a week later, but had
+no reply, so I am carrying it forward under my own name with credit to
+both.
 
-Semantics are unchanged: swap stayed 100% full in both runs, so allocation
-outcomes were identical, and swap_do_scheduled_discard() had 0 hits.  A
-separate test with 25 no-flag devices plus one enabled with
---discard=pages confirmed that flag-bearing devices still take the
-original path: swap_do_scheduled_discard() was called once per
-folio_alloc_swap() call, with no hung tasks or regression.
+Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
+W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
+exact 128-bit results across the whole tuning table and a 28M-case sweep:
+the reworked version is correct on every case, while the current code is
+wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
+patch was run on real 32-bit hardware.
 
-Link: https://patch.msgid.link/20261205031449.319131-1-albin_yang@163.com
-Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
-Signed-off-by: Wei Yang <albinwyang@tencent.com>
+
+This patch (of 2):
+
+calculate_high_delay() stores max_overage * max_overage * HZ, computed as
+u64, into an unsigned long before shifting it right by 34 bits in total.
+On 32-bit kernels the store truncates the value to its low 32 bits, so the
+shift always yields zero: memory.high and memory.swap.high throttling is
+completely inert there. And since the caller reads "penalty_jiffies <=
+HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
+skipped as well.
+
+Keep the intermediate in u64 so the shifts see the full width. Also make
+the function return u64, and the caller's penalty_jiffies u64, so the
+value is narrowed only after the caller has clamped it to
+MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
+unsigned long is already 64 bits wide.
+
+Link: https://lore.kernel.org/cover.1796367145.git.zhuhui@kylinos.cn
+Link: https://patch.msgid.link/1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn
+Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Alireza Asgari <alireza@asgari.net>
+Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>
+Cc: Song Hu <husong@kylinos.cn>
+Cc: Tao Cui <cuitao@kylinos.cn>
 Cc: <stable@vger.kernel.org>
 
- mm/swapfile.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/memcontrol.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/mm/swapfile.c~mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard
-+++ a/mm/swapfile.c
-@@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
- 	spin_lock(&swap_lock);
- start_over:
- 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-+		if (!(si->flags & SWP_PAGE_DISCARD))
-+			continue;
- 		spin_unlock(&swap_lock);
- 		if (get_swap_device_info(si)) {
--			if (si->flags & SWP_PAGE_DISCARD)
--				ret = swap_do_scheduled_discard(si);
-+			ret = swap_do_scheduled_discard(si);
- 			put_swap_device(si);
- 		}
- 		if (ret)
+--- a/mm/memcontrol.c~mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels
++++ a/mm/memcontrol.c
+@@ -2618,10 +2618,10 @@ static u64 swap_find_max_overage(struct
+  * Get the number of jiffies that we should penalise a mischievous cgroup which
+  * is exceeding its memory.high by checking both it and its ancestors.
+  */
+-static unsigned long calculate_high_delay(unsigned int nr_pages,
+-					  u64 max_overage)
++static u64 calculate_high_delay(unsigned int nr_pages,
++				u64 max_overage)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 
+ 	if (!max_overage)
+ 		return 0;
+@@ -2655,7 +2655,7 @@ static unsigned long calculate_high_dela
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
 _
 
-Patches currently in -mm which might be from albinwyang@tencent.com are
+Patches currently in -mm which might be from zhuhui@kylinos.cn are
 
+revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
 
