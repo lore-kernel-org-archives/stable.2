@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086508;
-	b=AlnurLKBVnVT05VNxTHLe2isIAmR8iXi/hQ00cgp3gGw1Jf8XpOCJo+koIOEhWYIQnrI
-	 KIC4ZW2CLIomzsebWWjjCeIEfJrKl0yKJ+ehyegT5oqyI3OPGGx6pAh1u7nmR853mTToc
-	 9IqnOXcyl322B9sFfEo2QElLvKidYcCzGnRCGE9b9vtgdr7j/u4Wpd3MUQsAi66hSsbZ/
-	 OCjpQZul2/hZ3cIrFwwJSV95b6u0qFni6M6j5KQFQeEZ1r75BB55QsbFuggL5dm8WkU+/
-	 j9dYkVwzjn/Ce2OApfotldkaA3qaAl329qg5fsv1XUSAc4g5ngKJPcJY1p1e+u8auSg==
+	t=1797086519;
+	b=U9iuXHVq3nbpHKivRKhu9auX0AgbGIiZG3o8AsYVxT0lQnpGOsW8gCrSQERaoO4Am81s
+	 nTS4nuX1Oe79kayGa8Sn1gPjaZ5EMNewA4dnKnMIk5enIHmVQf/K2uhpIJ+HYqUW6JkcC
+	 OZbeJSLGcdciwsfQSwipXeqYxsEnPI9382fDzOtpXw6zh4r4UuYu0JvMkIfrT0DdTPgxu
+	 epxvFD0rEkAq+I9blJKjNlZY+HfOySvMRjwu6551oRXZdstEVW0RdF3alar1AEWUA7hG1
+	 hUTXdk/BRhKZ3avQ2bLGxBLVyQY+7Fs52lp5wCEvB23xrdoNGJY2l3yjSR6J3CoAREg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086508;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nJS9hehdXbVcqhTduADE1PsvRBkJ/tf+v7sZr3g+RC8=;
-	b=QwDCGJv2bk3UmY6bAN7h5R44e322RgQZzxg5Ho9rfrSm2vG2vkf5yWxMDn4r0kmV5V8i
-	 UUdckF2dQfnOcXvMS0pwQ3LkU0oZlNYpb+5Rp/81ks3iz2p6iIxJ95MLhSVqw6rI9lNkC
-	 6LIh97xlnSBWFfu5F4ZBzOwC/2mp6pIstGRm3/9D7kLN0A+NyGHkZT14vCIPvs2gykws1
-	 XXukUz/AqrnHHgrJuWl/YArBHfGtbryUFyQhSLZOzk4gK3kk/mhYtVGibzLJbC6/jOj6B
-	 SiKOE4t9z7F5pE8l9k1b/khAepPXVFvMtTEzX1HsqQC1HKzpQGrBqHxcFHTfmH4QCwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+	b=kkjn7SbWAif2XsBlDjmRULInYC3XG0mvkEdNg6llvK6qpZh00CH2iKg1kdFv5G50NLTk
+	 wgdPK0cF3QH2ScLs6VAxP8tVBC5Sbq8z8++dyjP2YL0Nt2AUzrJutvXihQs5hNvXQToXK
+	 EgEQNciuPXSuBPhBJcrViJTHnUasSym9GwRBSC26bgvUeNA3MZMB83Slir8n7+qRDdnhw
+	 k+uGXZ6evw4xLWXnKGHg/oFslj+c83EIzQIUsXQB40nr8bKdbEIOQuNNArIYVnzx0mr91
+	 ktvJEb1jQspbzUUE53C4jToRfP+qxknDjElJLtUySasZhuaNo2hq0gSyRQaYbWI6UgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16B71606A31A;
-	Sat, 12 Dec 2026 14:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B71606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ObSdNHD/";
+	arc=none smtp.remote-ip=209.85.221.178
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99185606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99185606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObSdNHD/
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f0230648f1so618063e0c.2
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:41:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=nJS9hehdXb
-	VcqhTduADE1PsvRBkJ/tf+v7sZr3g+RC8=; b=DjFzxGJMn0vtFUE3ngLl9bdx6C
-	yGcFF2/uCsh5lMLPDON0O+NCX8pFOytC4v7ulATQDdPem4PXCNPdHszKohX1i39E
-	MK5kSuFvROgMtBqvFBRbfH8kzSULdN5fl+PJf53DJNs+udLfS1F4qu0YehMWHJbF
-	QQyhnHVSw9QEEq7cQ=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGTJMZXR1rDB8qAA--.30527S2;
-	Sat, 12 Dec 2026 22:41:38 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Dave Airlie <airlied@redhat.com>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
-	dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH v2] drm/mgag200: Stop connector polling before device teardown
-Date: Sat, 12 Dec 2026 22:41:28 +0800
-Message-Id: <20261212144128.218809-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797086517; x=1797691317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+        b=ObSdNHD/ped1VyI360kexacuUFQYdQN9SwviKCe2aJqCHk6l+qlALQ0PpLFW4OGEuw
+         WGBU8jYy8Hd3gvUiY99IIaCaQdG/e6SvcWYG3P5RhcTiaKCV+Esk8uGbsUEFPN4uvNkR
+         NFi/mqw7xC4dfK06yBSlCSY0dQcDOhpMFn5dxW30ZAzSWpQ0QAWlTvf2zDHlK/ciEyg+
+         Arv2h8pPPKP0SCvfChtpK4pTCdG+YQszILcMdE5qVOgjajVJmxSId8oydUl73qncfHMA
+         EAb0fnu+d4HXjygMFuoecn4644pCM+gis7JhTMstEYe3FJoyvH1JUm53kVhw9sdbmL9I
+         oVcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797086517; x=1797691317;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
+        b=MfdJ2dDU96MXE06QamddB3AKRtGtAdtduoZZZAFJ+Bex0RsEoon0M5hrAL0AdVLYWC
+         72r4xbgk918zfftC4e5UtKEk0BTNxiHtGnoFn0KZ8y2R5mh/XxNiKCgHVrhJdkKJLqzB
+         aP9LbZGd+G5sFDpa0tlE6uw2SvPdwThMs8+sQOkah9nGVe3gHmDrHrW+O9xgAG9bJ7yG
+         gRnkBpFKlSmK846v0IMSqUmBfRf/nXcBfo9Re3I+1G4uWtqpE7u4vPZ2krK+fxcHRfWm
+         M0HhEh/WHj8PnqEzbwWvIaue+wYi+AF8uZG2WbRCeuCwJ9dIIeyOpenRoeHE7Xp/Ay2a
+         BDZA==
+X-Forwarded-Encrypted: i=1; AL+hErG9V+PvP/mJf38f0SfDVDKrKsLS1RkLdRg/sDZVkcRgvbwaaBkyAdEn89tgdffAzLxQ9Tqo8X4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhHkMcmOf3zPReKExwTyRXoqJfuEX2DQSOAZKGe9QOR+CZoX4v
+	etWK9yXkiJydJMsvupH7TvW3prcVhVneSoFO44n4kHsdTRFzGcTlhWPc
+X-Gm-Gg: AZFdTZcrJzNbklhb0hKyC/RQ14bYm77bHggHhcURre+sVhlByRFMnL6GFFWIkqu1Fge
+	Fl969aLe6yeOYUUlRTIrUMV0P+i3EBlae9JhwYa8uUsovk9IqKpDcDB+o84rgp80AW/MSJG824J
+	U8J/LGalSpBXZRif3i+JxZmF7lI1O2aoQ+230PsLBGTPwmxI9s4pGn2i8UNUVkolMCd0gOiyMWL
+	EgNM1KNmFR+aE4YEHD90+gYpaA9R10pj5o2t1hBlpGHbh90PykAV5gBQqRZjdnrWqyzueNIlVZf
+	DQQKXa1C44LaSNYIrj4BjCNSI0oB+t1fp4rURMWlEKv39RjmEzYSAgjBXc20ShvGcnXyhDUVQaO
+	c4rMsVNA7IUriev++ioAYQ06jiPHIbgbpa8sRtj7WdVffXRiXbqvR+i3qeHOV4OpT4S+ytAAq7K
+	OMZ/wAWDp7N6EpAtwpv199RqchRv2V9BcrOj23jlZ0WTxwSMFP36xlJF6Wm70uS68i6RbsjBC8d
+	5qxacsvfQur1vk1a7Syjy8tDeYvgI/A8q8njYOjjOWdm6k0xT4p7gZ+afUu9PZMcram2kxa8rMA
+	RvrdeK0Fbm57I3hl1WXXNwZh9LuHw3Cm4fc=
+X-Received: by 2002:a05:6122:3107:b0:5f0:3994:62e5 with SMTP id 71dfb90a1353d-5f18022bf5cmr768972e0c.15.1797086517611;
+        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id 71dfb90a1353d-5f17df55010sm668529e0c.12.2026.12.12.06.41.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
+Cc: "Ming Lei" <ming.lei@redhat.com>, <linux-block@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: [PATCH] ublk: don't return NEED_GET_DATA for shmem zero copy writes
+Date: Sat, 12 Dec 2026 08:54:07 -0500
+Message-ID: <20261212135407.39d9568643f774ff@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,102 +94,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGTJMZXR1rDB8qAA--.30527S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXry5Ww4UWw13try8uF4fAFb_yoW5Ww18pF
-	Z8AayFkrZYqF4DKa15AF1293WYya97Xry8urWxWw1xCwnxtr1vyF4vyr15WF15AFWvyr13
-	Za9Fqa17uF4UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU84GQ3UUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUFCWscDt9ktAACs-
 
-The device creation helpers start connector polling before
-drm_dev_register(). A registration failure or PCI removal leaves the
-delayed poll work active, so it can outlive the device that owns it.
+With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
+pages match a registered shmem buffer is still answered with
+UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the buffer
+index and offset encoded in iod->addr with the server's buffer address,
+while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
+The server sees a zero copy write with a bogus buffer index and no data
+in its own buffer. Skip NEED_GET_DATA for shmem zero copy requests, as
+ublk_start_io() and __ublk_complete_rq() already skip the data copy for
+them.
 
-Disable the delayed work and wait for it to finish on both teardown
-paths. Connector probing through an open DRM file can still try to
-queue the work, so keep it disabled for the rest of teardown.
-
-Call drm_kms_helper_poll_fini() to finish polling cleanup. On removal,
-do this after drm_dev_unregister() has removed the connector sysfs
-interfaces.
-
-Fixes: 2bae076f3e35 ("drm/mgag200: Set .detect_ctx() and enable connector polling")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Fixes: 4d4a512a1f87 ("ublk: add PFN-based buffer matching in I/O path")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
+Tested in QEMU (arm64, v7.4-rc6+ and axboe/for-7.5/block) with a minimal
+ublk server and kublk (-t loop --shmem_zc -g): shmem zero copy and
+fallback writes both succeed with their data after the fix. A minimal
+reproducer is available privately to maintainers on request.
 
-Notes (mgag200-poll-cleanup-v2):
-    Changes in v2:
-    - Move poll_fini after drm_dev_unregister() in the remove path, as
-      pointed out by Sashiko.
-    - Disable the delayed work before unregistering and on registration
-      failure to prevent connector probes from queueing it again.
-    
-    v1: https://lore.kernel.org/r/20261212095220.205207-1-23159100078@stu.xidian.edu.cn/
+ drivers/block/ublk_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/mgag200/mgag200_drv.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag200/mgag200_drv.c
-index dfae5812284dd05c64017e66feb7968746e79f33..d294aff97074c8919f54e18f9a1bfe133e374e78 100644
---- a/drivers/gpu/drm/mgag200/mgag200_drv.c
-+++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
-@@ -9,6 +9,7 @@
- #include <linux/aperture.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-+#include <linux/workqueue.h>
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 0699f22714f..b7ce3c7f53c 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -1812,7 +1812,8 @@ static void ublk_dispatch_req(struct ublk_queue *ubq, struct request *req)
+ 		return;
+ 	}
  
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-@@ -20,6 +21,7 @@
- #include <drm/drm_managed.h>
- #include <drm/drm_module.h>
- #include <drm/drm_print.h>
-+#include <drm/drm_probe_helper.h>
- 
- #include "mgag200_drv.h"
- 
-@@ -275,8 +277,11 @@ mgag200_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	dev = &mdev->base;
- 
- 	ret = drm_dev_register(dev, 0);
--	if (ret)
-+	if (ret) {
-+		disable_delayed_work_sync(&dev->mode_config.output_poll_work);
-+		drm_kms_helper_poll_fini(dev);
- 		return ret;
-+	}
- 
- 	/*
- 	 * FIXME: A 24-bit color depth does not work with 24 bpp on
-@@ -291,7 +296,10 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
- {
- 	struct drm_device *dev = pci_get_drvdata(pdev);
- 
-+	/* An open DRM file can still probe a connector during teardown. */
-+	disable_delayed_work_sync(&dev->mode_config.output_poll_work);
- 	drm_dev_unregister(dev);
-+	drm_kms_helper_poll_fini(dev);
- 	drm_atomic_helper_shutdown(dev);
- }
- 
+-	if (ublk_need_get_data(ubq) && ublk_need_map_req(req)) {
++	if (ublk_need_get_data(ubq) && ublk_need_map_req(req) &&
++	    !ublk_iod_is_shmem_zc(ubq, req->tag)) {
+ 		/*
+ 		 * We have not handled UBLK_IO_NEED_GET_DATA command yet,
+ 		 * so immediately pass UBLK_IO_RES_NEED_GET_DATA to ublksrv
 -- 
-2.34.1
-
+2.53.0
