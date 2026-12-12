@@ -1,99 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118644;
-	b=P/SZtRha+lkSNoWJkBbYEd6qE6MsDAF5OFj5/ozu+OdqNZfEEKVC47xb+Oa1bIliQIwZ
-	 6AumC5a0IqKAcYuCO25igfEIf7+teupTHy4by9a850orWl1wHSeX3M8AKeO7sG64jnpG7
-	 1fMKw5MrIcbou6h+SAOx6n3CNnLNYe+UpInfFlML3IbIfuViH8eULd9vlNZX1wLCQ0cE+
-	 peHfP+0BsOjVg9PAEPui0KLgrqkIbe/3oUQ0WfUGsYiU8hMlu40IzZllQ60YoXhQOKhc/
-	 m1T439gQnToo3iFNPNScwHRBR4f1eDddfmEjKHtT1a2PZW31r0PAALQhpz1cmyiZUqw==
+	t=1797119937;
+	b=5isLIZhVJLIBw4TcIpB8d/ujR+l1brzZLjEkSbGu/ZRXOy5yJ42hNaSsoiGlMeT5UsAt
+	 arHNhVoScKt2LsqqF2ifnxX0sz7iM+0qea68qa35V4Mf2WN0MOB14W1iMTBOFpZkAOsIu
+	 VU2CBolrm9x0HlpFe90tTFps2zoY3yCw//EmGWagYVQSNLgylQfMB6wPtJefBXGTez5+d
+	 qi+3eY4qhYJZACeRk1IhtOQqxdwn4hyMYfCL7owj4exdVrJvrbw/i89Tl3AI8s+AkkIQS
+	 iCSFmxPSOMvc4OGXJFmIsz/B4l88KNWb5XeOYxQq493mHoo5jsDXHsKprjQm0WQPY0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M1GXxs6Y5csoN9ewv0Blz93XXvZuu7C5B0Yqn0t/vgs=;
-	b=J7v5nLhVtr6pfaZ2na9fozcoJC3D+Y6LNpFz/dqm1ugHOnAqj+vbdz8pkICyI3L1Ww+v
-	 0l/panW8flR/BG1gN8A4oOIa4et2XJlkKmyv4rre8H6jZxzHZ78VsjIh8T6gH+zZCDbVn
-	 SoD9qlnS+9LZO37nzG8mQaEE+faxPqemTZovgfOmzTEC9ars7G41SA5YZlf5EV8bxG3Ux
-	 KELpU6N5gCEIl3VJhqQryvZu+8adT10DgaEdwgKHIClbIgA64XBzTRed7I781NXgx3MZe
-	 XrmHf7z87+HggSUVmI1JuXc3FqYLrsJGV/Vf9nvXralgyezYewIwZwiQM3krD8hg56Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119937;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=15AJH6pqeC+cBkT1C2d7rgu3E8l/+XtfW3Q8lHFda3s=;
+	b=A1QrQ5sgcrrlP8rJyLds8ZgPzhkGzGdsotAd6PlsTfIvSI7xWtXh6KUTcg2tN5CGssMX
+	 E1rko0VI+M/CLvSgnpW5B1BOHHsk522LInOdfy4mkPas+8gjHdEVrUQO8KTAErLPzBP9k
+	 l25d3gT1zOQDXLa3sCD8rISAtU1DpFqi66spi9DD+2foOVhDQLCzaJq4gvCqsMV38bd1R
+	 0p/1q10NgbVw6iz7NOc+T3WXJ2t/NAY5Zdnp1mg5p/eHA6bbQ86wvKtzblGd5qytwrsxU
+	 sOyhN4/6k11tH6kAndrUMpfrpTlcg6mmFIYbbAj0nZQCADF4J93ItFK71W5Tl32uZUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvXIOe+n;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.169
+Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94626606A330
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94626606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvXIOe+n
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so3430007c88.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:37:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797118643; x=1797723443; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M1GXxs6Y5csoN9ewv0Blz93XXvZuu7C5B0Yqn0t/vgs=;
-        b=JvXIOe+n/LUqPuQryTI/cPClQTyis/Ciyl19NCUeMRNtGdCHg2bQLZTr8qxpaYpw+3
-         XArG/QVgF8wp0JJr5eTj7BYbiCJI4ELt5fdjRkiDY68+fagtkL4MHzy0m2mx2vO7nDF1
-         okcvJ/QJUjRJSqs3X4lgDa7vg/Tgn2UKGLfh9xrA4vu4KKVPQ46V0/sAuLc3s73TxbNi
-         CumrQsBU4uHRvpE0bdQxZGy+hdtK7q7Pueb2hG4IoqB4dmJVZLJ40gVPbrTeqjQtm+Oa
-         qZbE07fjFI3oEBx+6DZaOwG+hKdJ/o1pxMRQwqn10LPX/01frHMs8uFvsWEZSEhIPQ5+
-         GuOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797118643; x=1797723443;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M1GXxs6Y5csoN9ewv0Blz93XXvZuu7C5B0Yqn0t/vgs=;
-        b=lif+F05ntdidf9FWF1EAyei4KMKmyWLmJNTfuhTy83odKSRsFt1TkkOwZHEOWZ5wGY
-         l8pwp/B+AU7dgJ2PwrQC5EJYzKD0iwMelXbChj7tR9OeEv7Ac5jsn3MnpogIIWlMK6tz
-         ieEijIyoCignQ5t8eFfzfLBUWTgxqV/TTJ/gb+v2TyKn33WT3eivJ1kjBvOdzWy9JaW+
-         gYjTf74kBtNCHiteuH5aeeo0jVhuMgWGqsb0quGTSJUbYScbtdsxsF4dIwP7tJYec3t1
-         uQamwfJI1QWznF9zdHBjiXYy+2zAB7PKuo2FkoE++xckZAKCx3QLbGxv4K8mKZNg2e2E
-         w7ug==
-X-Forwarded-Encrypted: i=1; AL+hErHTC7Aa84CUl2rP0n4tQHvHsaURejPb8egSrsQ+m8FRbsbCl/CsMlFLR+JupvMwjqLmmpuh1H4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8A/dQyMGO8qBCLFK83KfJvJohmZfByys941jD7q+XzCiBiHgGz
-	pEActhMKWNVuPRhbmPsCD3tbT46xpo+yNRy0ZRPPu9uQcEJ4ZM+VeNm3zOhevw==
-X-Gm-Gg: AZFdTZe4BAbEHQS3ecqtjch5Dsz92aq2vQZ2QMOACrZ120YRMY3Aajsx3/ywtnjOrsu
-	Rz4R44NxMgPJ5PAsVC1xHrL8KrzTE8GQHUhUmw8Rd8Hov9VamRB2TQYkH326u8g/Jzg1irDiZCI
-	IerJESqGIWX/vnzED0WvPpTmX7MFvB6be3DaXPDYALAC2MbBZ3/BF4k0UIwpn29PaF6NUCE4GKi
-	xyMbfY14CPFnK4LdyIkFsCIfRcMlLCaIpI4m4HRTjCsP6oi6Fwpe27jwTHC3LSHgre7MQfDJH8b
-	jVNnWwc7SuT+Td9WMo/eZnoQZ/r7SBIvNtNb93KsuET43Ib8jWHA+4tCRBBWbDQ05/5IF5jNlVI
-	jKVjnLjipdGmBtVIrF/i2NZGqepN8g/jQgwhbxufhGDiLcZLMZB0m9yAFaqkn5Us7FdcBF3EcMN
-	5nE778K8STzzNOvF2/ph0jSzI1DmTVwfIdXxYBmmtsCw9wOL4S8sy+21aK/qNlk22i5cKyVhu67
-	kacNaVpOAOf4dMCH3xhwdmFx4he1+IxSZ5ldoUfQQ5RlzpOZ58OvMFHi7KkFh0Rtl9D5bc2uP+y
-	iEjt34KGxGt4z/AAxIPx/8zrHxWSxM9KCmcvxItksPCXkNHOZtFs1tXnukhTmH9FcEO3msSRB9f
-	Gf942IvuVBzeRBwTmNdak4oGNTdaEk3Y7UGFHxXxzsRIB26Gy7JSTESNywDVzxuoLcXMbdLlfFB
-	JHV3X1jZTr8TcFJgx96Ni23UO92jdLNXujbzDM7GU1eSZS/SuwccEqxm/9fvK7/dz5rmkbsbYRS
-	S1GWy2F
-X-Received: by 2002:a05:7300:434a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-389f63ab70bmr3670990eec.24.1797118642502;
-        Sat, 12 Dec 2026 15:37:22 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758ec66sm11305996eec.8.2026.12.12.15.37.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:37:22 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Timur Tabi <timur@freescale.com>,
-	Kumar Gala <galak@kernel.crashing.org>
-Cc: linux-watchdog@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v6 1/6] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
-Date: Sat, 12 Dec 2026 15:37:05 -0800
-Message-ID: <20261212233710.415874-2-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212233710.415874-1-rosenp@gmail.com>
-References: <20261212233710.415874-1-rosenp@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CC8606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:58:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CC8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0751197|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0040113-0.0263708-0.969618;FP=16415282026989161963|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=zhang_wei@open-hieco.net;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kMWz1cf_1797119924;
+Received: from 192.168.1.5(mailfrom:zhang_wei@open-hieco.net fp:SMTPD_---.kMWz1cf_1797119924 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sun, 13 Dec 2026 07:58:45 +0800
+Message-ID: <b94e9512-65db-4802-838f-bbdebc9ca7a6@open-hieco.net>
+Date: Sun, 13 Dec 2026 07:58:44 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,95 +45,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1.y] x86/cpu/hygon: Work around XSAVES Erratum 1386
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Cc: "Borislav Petkov (AMD)" <bp@alien8.de>, Zhen Yang <yangzhen@hygon.cn>,
+ Qiming Deng <dengqiming@hygon.cn>
+References: <2026121038-enclosure-unbaked-ca55@gregkh>
+ <20261210161710.3625693-1-sashal@kernel.org>
+Content-Language: en-US
+From: Tina Zhang <zhang_wei@open-hieco.net>
+In-Reply-To: <20261210161710.3625693-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
-the watchdog by setting its period to 0. On e500 that selects the most
-significant time base bit, which practically never toggles. On 4xx, WP 0
-is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
-APM82181. Stopping the watchdog therefore resets the board right away.
+Hi Sasha,
 
-On a Meraki MX60 (APM82181), a magic close from userspace
+Thanks for the backport! Looks good to me.
 
-  ubus call system watchdog '{"magicclose": true, "stop": true}'
+Acked-by: Tina Zhang <zhang_wei@open-hieco.net>
 
-resets the board at once, and TSR[WRS] reports a chip reset forced by the
-watchdog after the reboot.
+Thanks,
+Tina
 
-The driver builds for e500 and 44x/47x only (BOOKE_WDT depends on
-BOOKE || 4xx, that is PPC_E500 || 44x), and already uses CONFIG_PPC_E500
-to choose the TCR[WP] layout. Whether the watchdog can be stopped is a
-property of that layout: only e500 has a period that practically never
-expires. Say so in a WDT_CAN_STOP definition next to the layout.
-
-When the watchdog cannot be stopped, leave it running and set
-WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it before
-that, as the core's first ping comes half a heartbeat after the stop,
-however long ago the last ping was.
-
-Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/watchdog/booke_wdt.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
-index 1224d1737e87..993e811ff9d2 100644
---- a/drivers/watchdog/booke_wdt.c
-+++ b/drivers/watchdog/booke_wdt.c
-@@ -28,12 +28,21 @@
-  */
- 
- 
-+/*
-+ * The driver builds for e500 and for 44x/47x only. TCR[WRC] cannot be
-+ * cleared once it is set, so the watchdog can only be stopped by setting a
-+ * period that practically never expires. e500 has one: period 0 selects the
-+ * most significant time base bit. On 44x/47x period 0 is the shortest
-+ * period, 2^21 time base clocks, and the longest is 2^33.
-+ */
- #ifdef	CONFIG_PPC_E500
- #define WDTP(x)		((((x)&0x3)<<30)|(((x)&0x3c)<<15))
- #define WDTP_MASK	(WDTP(0x3f))
-+#define WDT_CAN_STOP	true
- #else
- #define WDTP(x)		(TCR_WP(x))
- #define WDTP_MASK	(TCR_WP_MASK)
-+#define WDT_CAN_STOP	false
- #endif
- 
- static bool booke_wdt_enabled;
-@@ -154,8 +163,8 @@ static void __booke_wdt_enable(void *data)
-  *
-  * This function is called on each CPU.  It disables the watchdog on that CPU.
-  *
-- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
-- * effectively disable the watchdog by setting its period to the maximum value.
-+ * Only used when WDT_CAN_STOP: setting period 0 effectively disables the
-+ * watchdog, as TCR[WRC] cannot be cleared.
-  */
- static void __booke_wdt_disable(void *data)
- {
-@@ -180,6 +189,18 @@ static int booke_wdt_start(struct watchdog_device *wdog)
- 
- static int booke_wdt_stop(struct watchdog_device *wdog)
- {
-+	/*
-+	 * Without a period that practically never expires, the disable
-+	 * sequence would reset the board: keep the watchdog running and let
-+	 * the watchdog core ping it. Ping it now, as the core's first ping
-+	 * only comes half a heartbeat later.
-+	 */
-+	if (!WDT_CAN_STOP) {
-+		booke_wdt_ping(wdog);
-+		set_bit(WDOG_HW_RUNNING, &wdog->status);
-+		return 0;
-+	}
-+
- 	on_each_cpu(__booke_wdt_disable, NULL, 0);
- 	pr_debug("watchdog disabled\n");
- 
--- 
-2.56.1
+On 12/11/2026 12:17 AM, Sasha Levin wrote:
+> From: Tina Zhang <zhang_wei@open-hieco.net>
+> 
+> [ Upstream commit d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 ]
+> 
+> The XSAVES malfunction described in AMD Erratum 1386 also affects certain
+> Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
+> save XMM register state, allowing stale register values to reappear after the
+> state is restored.
+> 
+> The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
+> Family 19h Models 00h-0Fh Processors", Publication #56683.
+> 
+> None of the affected processors enumerate supervisor XSAVE state components.
+> XSAVEC is therefore equivalent for their enabled state components and is not
+> affected by the erratum.
+> 
+> Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
+> models contain the fix in hardware.
+> 
+> For the following model and stepping combinations, the minimum microcode
+> revisions containing the fix are:
+> 
+>    Model  Stepping  Microcode
+>    04h    0         0x9040000f
+>    04h    1         0x9041000f
+>    06h    0         0x9060000f
+>    06h    1         0x9061000f
+>    10h    0         0x91000004
+> 
+> These are the only known steppings for those models.
+> 
+> Disable XSAVES on affected processors unless a matching model and stepping
+> entry identifies a sufficiently recent microcode revision containing the fix.
+> This allows the x86 FPU code to use XSAVEC instead.
+> 
+> Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
+> Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+> Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
+> Tested-by: Qiming Deng <dengqiming@hygon.cn>
+> Cc: stable@vger.kernel.org
+> Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
+> [ sashal: Inlined the microcode check in init_hygon() using x86_cpu_has_min_microcode_rev() with explicitly initialized x86_cpu_desc entries. ]
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>   arch/x86/kernel/cpu/hygon.c | 27 +++++++++++++++++++++++++++
+>   1 file changed, 27 insertions(+)
+> 
+> diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
+> index 3b8aeccdbc9d5..05cc006b9cab3 100644
+> --- a/arch/x86/kernel/cpu/hygon.c
+> +++ b/arch/x86/kernel/cpu/hygon.c
+> @@ -9,6 +9,7 @@
+>   #include <linux/io.h>
+>   
+>   #include <asm/cpu.h>
+> +#include <asm/cpu_device_id.h>
+>   #include <asm/smp.h>
+>   #include <asm/numa.h>
+>   #include <asm/cacheinfo.h>
+> @@ -294,10 +295,36 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
+>   	hygon_get_topology_early(c);
+>   }
+>   
+> +#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) {	\
+> +	.x86_family		= 0x18,				\
+> +	.x86_vendor		= X86_VENDOR_HYGON,		\
+> +	.x86_model		= (model),			\
+> +	.x86_stepping		= (step),			\
+> +	.x86_microcode_rev	= (ucode),			\
+> +}
+> +
+> +static const struct x86_cpu_desc erratum_1386_microcode[] = {
+> +	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
+> +	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
+> +	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
+> +	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
+> +	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
+> +	{}
+> +};
+> +
+>   static void init_hygon(struct cpuinfo_x86 *c)
+>   {
+>   	early_init_hygon(c);
+>   
+> +	/*
+> +	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
+> +	 * certain circumstances on affected Hygon processors. Clear the feature
+> +	 * flag only on microcode revisions without the fix.
+> +	 */
+> +	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10) &&
+> +	    !x86_cpu_has_min_microcode_rev(erratum_1386_microcode))
+> +		clear_cpu_cap(c, X86_FEATURE_XSAVES);
+> +
+>   	/*
+>   	 * Bit 31 in normal CPUID used for nonstandard 3DNow ID;
+>   	 * 3DNow is IDd by bit 31 in extended CPUID (1*32+31) anyway
 
