@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797096010;
-	b=VhmiJDpnz6RAfKNAq7Dwd5iBS16hJuQeYgm1YpJLtQSFr2wGYx0M3gLkxDj+96YpdwXT
-	 q4ywQnYQIEX4zTFamRcLUpULq7XIc6iYEb/0yk2KmVZTq4/m7Dx5OyFfJ1gkY7QatQmS5
-	 FaYI3IeuCgnEjfVPPc0FaKDXQ4zzxLHJLqzPU/44RoQpUQkfPr+FQvCScvZg5H0p2l+PI
-	 bXQO3h9EC7mXsBZjZsjJOGh5XX9JaWDGsi3X9bFDNddXkc3kEbpSQiofwFlfMaYvbLN5W
-	 MbZZkHKXS1okdlUrW0LiDspBN/p9HusyjCcEvTLTFtNcqwGt8Qt0kzAe9wEFeA7pmGw==
+	t=1797097166;
+	b=ZFJHKb4Zbt7qHR/fyPs6eKh+6W87DYSmWYgKpubVZVzwU/wLkzxq/2rFdyZ2+EV3021v
+	 kQEZQx1bPyFBl+RK3iGyc2AfxXWH7PkOj12XQd5D3+dKMLtw8SmO08dA4HyrOXI9swafC
+	 wkf+bxExgApsrQ5MIIPdz6FlxmAVYfO5L+5k8PJBrOqeIh4mORld4ihCTEMBjhYlhedkW
+	 3CsjLUahnyRu5GqWkhzBESS+8JEMvhyBoCAk8CVwp5NvLUMbRTdZ5kDVajPO3RC/oIfpI
+	 D9kdffpqKveQh7ZUQJxDhmzZnEMiYc3+5g1REubPMZcA1IHvX5D/tvICNDkGCWIurFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797096010;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ya2gS9BRdUkxiq0/6/QmANGnz8YAYsKUf4aDrBKTqGs=;
-	b=PEaLHMsYvyH2CMuSS98Q+pWOCnIspxNyklYWQxq2XR6cwJpmKumbeo//Nxfoeu5lEPCY
-	 mvROItnostE7syp9PsiwRSwFJbvNFT8WnMNwSNSen9RZ9LgiUzJ3b6DkL+LJnKjJQjT3z
-	 GQQLPB7eWNFq8lFsnZZXdWJgSVBLlJlsGfJon3Q9QpPWqftneeriV2ub98AssxccF1IV7
-	 igtnlsVHq5PicBaeLyXSnBWFTdiOZzCrc0RHfXvPQPQjCWVDjTosUloJ24QntBlQ7kSFq
-	 RiU/FpHGo3yiggLRBHOH9NRu664Jel3hG6LIT5HDIQC+QNzhBYJFlZ3BfvTIAw0SGwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097166;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=WzAQfZQeM/wGRYrexqwePRNyQY/3W0kstM2qpP26h1E=;
+	b=36636w/cG8zxQAK8s8rnCnfhNbwqzZvzB3fQKKnkGnz4mNs0dr0EGjeGc8M4j5jTnyfg
+	 ypFEsX9WScPYZ55h2mEr9a8g7sSsCIjR7nT4JxU3zIYytue7i0U7thHPn2TiOWMBqIRUK
+	 9Ba6lvfVAn9/yySCRCe0fK/HZkuhWBV+ZB+Y+Rh1XHM4aFEofYffgbmtSsG5lM3P7tE3B
+	 acV6evAmdPXoxjvBMrbPhXNQonx5Sho04QlKBcwpHcF+YiQJmXBJwg6ePL/eziHAT+PJV
+	 dUCR2nrxgEhVH5/EFikSfukAVztTRksGd6fxy6NkxT0+m5kiq4RgfzCXguaSQNP6O6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JvWGtpfD;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=Z61EwFbH;
+	arc=none smtp.remote-ip=95.215.58.113
+Received: from mta1.migadu.com (out-113.mta1.migadu.com [95.215.58.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124B5606A31A;
-	Sat, 12 Dec 2026 17:20:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A346606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 17:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A346606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JvWGtpfD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ya
-	2gS9BRdUkxiq0/6/QmANGnz8YAYsKUf4aDrBKTqGs=; b=JvWGtpfDXziC+LFqSL
-	RDtwuYFCJHt6A9p15ucHIbuZThYeD2Hc5RpsZJcaDM+rVEb+4FXFFWpuaeLtzq4L
-	lcWV7zEdz9tjhYnQt77wiKZcnywkAXCsrn6djFBGMjb8NKdahZcT8kUeCp/Pr0UQ
-	EVW65C0IC2Lvkh0CTFMcUlJLs=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDn_9Yxgh1rUir5Nw--.3934S2;
-	Sun, 13 Dec 2026 01:19:53 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH] Bluetooth: hci_conn: reject duplicate connection handles
-Date: Sun, 13 Dec 2026 01:19:41 +0800
-Message-Id: <20261212171941.11880-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=Z61EwFbH
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ebDlV1WMLQ3IXJpqSz34w2+HknPGlI6cM+Ccy79TgPM=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797097163; v=1; x=1797701963;
+ b=Z61EwFbHQGQzhMsWtl4DDotjhjf2+YB7KnFPJ4qVD62ZOn+fO41dbLqfz3kxYci/do5SBC2C
+ PYv3obvaWKxA0l54vgsFcsdjhRIWimqKrr0uGggpJJnwNHNAzp4PKw3sEqae9W2Ij1AYRZnj53U
+ +zKRg5bIw7qnXfafmJtzkEjKV8Y7r+xS4SEHOJaTjKmOtk1OBcB24llh4hw++Mb5r5RK669KxWA
+ lL+R2Aeq9pXzil7jYkGXREhCxhQLJ4t/vF+Uq+2QuZTW86b8ydrAOeULtehRQAEhYdo6toi+bkx
+ R8pcOTfXim4hDTfXNhl9XlgNv9iYK1O5G7KCE/fv8yjuw==
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8cd0ee8095d7d528;
+	Sat, 12 Dec 2026 17:39:23 +0000
+X-Mizu-Trace-ID: 8cd0ee8095d7d528
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,93 +57,95 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn_9Yxgh1rUir5Nw--.3934S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3KryUJFyDKFW7uryUJrb_yoW5WFyDpa
-	4Yya4fZ34kGr1a9F4jya1xGF9rAF1kuay7Kr40gryFyws0vrZ5AFWFyryUKw45GrZ5XFyU
-	XF4jqrsxJF1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jM89iUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6hnQuGsdgjn3AgAA3j
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 18:39:10 +0100
+Message-Id: <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Sebastian Reichel" <sebastian.reichel@collabora.com>, "Heiko Stuebner"
+ <heiko@sntech.de>, "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang"
+ <wsa@kernel.org>, "Jensen Huang" <jensenhuang@friendlyarm.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
+> On the RK3576 Sige5 during shutdown the following trace appears on
+> kernels with multi-core support and lockdep enabled:
+>
+> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
+> ...
+> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
+> ...
+> [  167.972228] Call trace:
+> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
+> [  167.972796]  disable_irq+0x44/0x60
+> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
+> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
+> [  167.973925]  __i2c_transfer+0x180/0x9d8
+> [  167.974269]  i2c_transfer+0xc4/0x180
+> [  167.974589]  regmap_i2c_read+0x64/0xc0
+> [  167.974924]  _regmap_raw_read+0x120/0x468
+> [  167.975283]  _regmap_bus_read+0x4c/0xa8
+> [  167.975626]  _regmap_read+0x6c/0x260
+> [  167.975945]  _regmap_update_bits+0x104/0x160
+> [  167.976325]  regmap_update_bits_base+0x5c/0x90
+> [  167.976720]  rk808_power_off+0x70/0x110
+> ...
+>
+> Avoid waiting for a handler from another CPU to finish to fix the
+> problem. At shutdown time this won't happen as the other CPUs are
+> already stopped. Apart from that disable_irq_nosync() still prevents new
+> invocations of the handler, which is what avoids the spinlock recursion.
+> A handler already running on another CPU is serialized against the poll
+> loop via i2c->lock.
+>
+> Cc: stable@vger.kernel.org
+> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll=
+")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-A Connection Complete event for a new hci_conn can reuse a handle that
-already belongs to a different connection. d5ebaa7c5f6f ignores a
-second Complete on the same object, but ACL and LE connections are
-looked up separately, so the same handle can still be assigned twice.
-hci_conn_add_sysfs() then names the device "%s:%d" and hits a
-duplicate sysfs/debugfs entry. hci_conn_hash_lookup_handle() also
-becomes ambiguous.
+In an entirely different context (I think) I tested this patch:
+https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tec=
+h.com/
 
-The sequence is a BR/EDR HCI_Connection_Complete with handle 1, then
-an HCI_LE_Connection_Complete with handle 1 for a new LE object. The
-same hci_conn_set_handle() path is still present on mainline.
+So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5S,
+so feel free to include:
 
-The warning trace is as follows:
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
 
-  debugfs: '1' already exists in 'hci0'
-  sysfs: cannot create duplicate filename '/devices/virtual/bluetooth/hci0/hci0:1'
-  Workqueue: hci0 hci_rx_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x45/0x5d
-   sysfs_warn_dup+0x76/0x83
-   sysfs_create_dir_ns+0x85/0x95
-   kobject_add_internal+0xc1/0x1c1
-   kobject_add+0x9c/0xab
-   device_add+0x12c/0x6a0
-   hci_conn_add_sysfs+0x5d/0xa7
-   le_conn_complete_evt+0x691/0x7b3
-   hci_le_conn_complete_evt+0x3f/0x45
-   hci_le_meta_evt+0x1ec/0x1ff
-   hci_event_packet+0x340/0x53d
-   hci_rx_work+0x19a/0x405
-   </TASK>
+Cheers,
+  Diederik
 
-device_add() fails for the second connection.
-
-hci_conn_set_handle() already rejects handles above HCI_CONN_HANDLE_MAX.
-It does not check whether another hci_conn already owns the handle.
-
-Fix this by rejecting the assignment when
-hci_conn_hash_lookup_handle() finds a different connection. Callers
-already treat a non-zero return as failure and skip
-hci_conn_add_sysfs().
-
-Fixes: 16e3b6429159 ("Bluetooth: hci_conn: Fix modifying handle while aborting")
-Cc: Bin Yu <byu@xidian.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
----
- net/bluetooth/hci_conn.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index e86b7a310ad6..690d695021e7 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1516,6 +1516,7 @@ void hci_conn_failed(struct hci_conn *co
- u8 hci_conn_set_handle(struct hci_conn *conn, u16 handle)
- {
- 	struct hci_dev *hdev = conn->hdev;
-+	struct hci_conn *hcon;
- 
- 	bt_dev_dbg(hdev, "hcon %p handle 0x%4.4x", conn, handle);
- 
-@@ -1528,6 +1529,12 @@ u8 hci_conn_set_handle(struct hci_conn *
- 		return HCI_ERROR_INVALID_PARAMETERS;
- 	}
- 
-+	hcon = hci_conn_hash_lookup_handle(hdev, handle);
-+	if (hcon && hcon != conn) {
-+		bt_dev_err(hdev, "Handle 0x%4.4x already used", handle);
-+		return HCI_ERROR_INVALID_PARAMETERS;
-+	}
-+
- 	/* If abort_reason has been sent it means the connection is being
- 	 * aborted and the handle shall not be changed.
- 	 */
--- 
-2.34.1
-
+> ---
+>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.=
+c
+> index 9ec3beced9f9..a07c60ab07b4 100644
+> --- a/drivers/i2c/busses/i2c-rk3x.c
+> +++ b/drivers/i2c/busses/i2c-rk3x.c
+> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapter =
+*adap,
+>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
+>  						       msecs_to_jiffies(WAIT_TIMEOUT));
+>  		} else {
+> -			disable_irq(i2c->irq);
+> +			disable_irq_nosync(i2c->irq);
+>  			rk3x_i2c_start(i2c);
+> =20
+>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
+>
+> ---
+> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
+> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
+>
+> Best regards,
+> -- =20
+> Sebastian Reichel <sebastian.reichel@collabora.com>
