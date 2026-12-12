@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086519;
-	b=U9iuXHVq3nbpHKivRKhu9auX0AgbGIiZG3o8AsYVxT0lQnpGOsW8gCrSQERaoO4Am81s
-	 nTS4nuX1Oe79kayGa8Sn1gPjaZ5EMNewA4dnKnMIk5enIHmVQf/K2uhpIJ+HYqUW6JkcC
-	 OZbeJSLGcdciwsfQSwipXeqYxsEnPI9382fDzOtpXw6zh4r4UuYu0JvMkIfrT0DdTPgxu
-	 epxvFD0rEkAq+I9blJKjNlZY+HfOySvMRjwu6551oRXZdstEVW0RdF3alar1AEWUA7hG1
-	 hUTXdk/BRhKZ3avQ2bLGxBLVyQY+7Fs52lp5wCEvB23xrdoNGJY2l3yjSR6J3CoAREg==
+	t=1797086533;
+	b=uBpPOFhH7WmgDRjnbBypGgIi/tk93bp45coyORO+WO12MzFLZwQLTDfPYX0JiDP6NO6m
+	 RsOfb3go2Q32a9wxzApLS0MhqN+wCmRzQoG3Rlm/9Epn78IkU2nhUBK0LS/O5TvUMrfzW
+	 1ozCUs01FsYXU/I5ZYn0swi7ubi4lnyFRi46tHaEM/v6472GLLw4G1mfpEx2OMmyHpb9a
+	 qPFf9GznmrlK0kv107Ikxu3pSVFU4/mx6zTGFNk5JibFyWDId1Wkqee4l67gBVxTGlZNp
+	 3Qe0Lpl0G/rs6b50skYKqz10qLScb84r+o8ZxpDkmLpunrvToXQuZwtUVptc5RW3Z0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086533;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
-	b=kkjn7SbWAif2XsBlDjmRULInYC3XG0mvkEdNg6llvK6qpZh00CH2iKg1kdFv5G50NLTk
-	 wgdPK0cF3QH2ScLs6VAxP8tVBC5Sbq8z8++dyjP2YL0Nt2AUzrJutvXihQs5hNvXQToXK
-	 EgEQNciuPXSuBPhBJcrViJTHnUasSym9GwRBSC26bgvUeNA3MZMB83Slir8n7+qRDdnhw
-	 k+uGXZ6evw4xLWXnKGHg/oFslj+c83EIzQIUsXQB40nr8bKdbEIOQuNNArIYVnzx0mr91
-	 ktvJEb1jQspbzUUE53C4jToRfP+qxknDjElJLtUySasZhuaNo2hq0gSyRQaYbWI6UgQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=OLfEDrp7m+iCao/XpAIJH8bQXqP3Qxps6GoOS2RQXOY=;
+	b=YASsv7C0l94cq9qX7pjuLsb+0Silh6wcdQTfZwiwuW88iSZdU9PRi4q7Q0ADv0yq9raZ
+	 mBiudAcMQeVw1vU8q9K6K0z7SY5gARzEj+CacsHx2g/eH1Pug+l+uFS5W9HkdZwYEixMW
+	 iEqXVu8xXiHc7KJ5VyEQoaOOjM4HJC9hZnuGUkX1JuyWME3AyZPS9ZOd9KjvLu8BeBv1F
+	 79HYu/SDonjt2bkbFxyVf/6/8nDExjS+WJM8wXT3Z8BlgjnK3lj0NnU2+jDQs1+8affiv
+	 B1aab5TPQZlxScqAJEygwdtQ/mNLm9JWRkHCMPfAIBcnY86aRlqzE3R6fhazB1/YLKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ObSdNHD/";
-	arc=none smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k4PEFb/3";
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99185606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99185606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4014F606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:42:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4014F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObSdNHD/
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f0230648f1so618063e0c.2
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:41:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4PEFb/3
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9215934a14cso18700966d6.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:42:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797086517; x=1797691317; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
-        b=ObSdNHD/ped1VyI360kexacuUFQYdQN9SwviKCe2aJqCHk6l+qlALQ0PpLFW4OGEuw
-         WGBU8jYy8Hd3gvUiY99IIaCaQdG/e6SvcWYG3P5RhcTiaKCV+Esk8uGbsUEFPN4uvNkR
-         NFi/mqw7xC4dfK06yBSlCSY0dQcDOhpMFn5dxW30ZAzSWpQ0QAWlTvf2zDHlK/ciEyg+
-         Arv2h8pPPKP0SCvfChtpK4pTCdG+YQszILcMdE5qVOgjajVJmxSId8oydUl73qncfHMA
-         EAb0fnu+d4HXjygMFuoecn4644pCM+gis7JhTMstEYe3FJoyvH1JUm53kVhw9sdbmL9I
-         oVcw==
+        d=gmail.com; s=20260707; t=1797086531; x=1797691331; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OLfEDrp7m+iCao/XpAIJH8bQXqP3Qxps6GoOS2RQXOY=;
+        b=k4PEFb/3GBJQv8h7Irf8G+oSzLyfXhZ7g0TVNzmezUdzyeV+hdKPBW5nbqw9JBjteA
+         SazP1xO3Ot5FUEbfqwB+pZYnMzz/ay2+WgSTwj77jHrN+Sdj8AtixWEXAQCko+oH02eM
+         b3tgXFmP8Ohw3QTybBOl1zChOTeWd7Ft3+XK1Pb01bg7R7CV7huX5RT4C9ol+ql/sEHQ
+         fxAmbNmVUNHP286+GQn1d5gkjOjg/334QpWWK+NS0rO4B+rcGnrT4C24JN8ZDdNCNrTM
+         y6mfy/wlbf0DoXr4TCselKoiQenfmyvsUkFYyBuNNtYSN52oHF5M9jHgk78P8mWUfp52
+         v6XQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797086517; x=1797691317;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+taYE/Q7/hrHYvsjlumMKPJ45fOqgdSPTaj4i7pEcSE=;
-        b=MfdJ2dDU96MXE06QamddB3AKRtGtAdtduoZZZAFJ+Bex0RsEoon0M5hrAL0AdVLYWC
-         72r4xbgk918zfftC4e5UtKEk0BTNxiHtGnoFn0KZ8y2R5mh/XxNiKCgHVrhJdkKJLqzB
-         aP9LbZGd+G5sFDpa0tlE6uw2SvPdwThMs8+sQOkah9nGVe3gHmDrHrW+O9xgAG9bJ7yG
-         gRnkBpFKlSmK846v0IMSqUmBfRf/nXcBfo9Re3I+1G4uWtqpE7u4vPZ2krK+fxcHRfWm
-         M0HhEh/WHj8PnqEzbwWvIaue+wYi+AF8uZG2WbRCeuCwJ9dIIeyOpenRoeHE7Xp/Ay2a
-         BDZA==
-X-Forwarded-Encrypted: i=1; AL+hErG9V+PvP/mJf38f0SfDVDKrKsLS1RkLdRg/sDZVkcRgvbwaaBkyAdEn89tgdffAzLxQ9Tqo8X4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhHkMcmOf3zPReKExwTyRXoqJfuEX2DQSOAZKGe9QOR+CZoX4v
-	etWK9yXkiJydJMsvupH7TvW3prcVhVneSoFO44n4kHsdTRFzGcTlhWPc
-X-Gm-Gg: AZFdTZcrJzNbklhb0hKyC/RQ14bYm77bHggHhcURre+sVhlByRFMnL6GFFWIkqu1Fge
-	Fl969aLe6yeOYUUlRTIrUMV0P+i3EBlae9JhwYa8uUsovk9IqKpDcDB+o84rgp80AW/MSJG824J
-	U8J/LGalSpBXZRif3i+JxZmF7lI1O2aoQ+230PsLBGTPwmxI9s4pGn2i8UNUVkolMCd0gOiyMWL
-	EgNM1KNmFR+aE4YEHD90+gYpaA9R10pj5o2t1hBlpGHbh90PykAV5gBQqRZjdnrWqyzueNIlVZf
-	DQQKXa1C44LaSNYIrj4BjCNSI0oB+t1fp4rURMWlEKv39RjmEzYSAgjBXc20ShvGcnXyhDUVQaO
-	c4rMsVNA7IUriev++ioAYQ06jiPHIbgbpa8sRtj7WdVffXRiXbqvR+i3qeHOV4OpT4S+ytAAq7K
-	OMZ/wAWDp7N6EpAtwpv199RqchRv2V9BcrOj23jlZ0WTxwSMFP36xlJF6Wm70uS68i6RbsjBC8d
-	5qxacsvfQur1vk1a7Syjy8tDeYvgI/A8q8njYOjjOWdm6k0xT4p7gZ+afUu9PZMcram2kxa8rMA
-	RvrdeK0Fbm57I3hl1WXXNwZh9LuHw3Cm4fc=
-X-Received: by 2002:a05:6122:3107:b0:5f0:3994:62e5 with SMTP id 71dfb90a1353d-5f18022bf5cmr768972e0c.15.1797086517611;
-        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id 71dfb90a1353d-5f17df55010sm668529e0c.12.2026.12.12.06.41.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 06:41:57 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Ming Lei" <ming.lei@redhat.com>, <linux-block@vger.kernel.org>,
- <stable@vger.kernel.org>
-Subject: [PATCH] ublk: don't return NEED_GET_DATA for shmem zero copy writes
-Date: Sat, 12 Dec 2026 08:54:07 -0500
-Message-ID: <20261212135407.39d9568643f774ff@gmail.com>
+        d=1e100.net; s=20260707; t=1797086531; x=1797691331;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OLfEDrp7m+iCao/XpAIJH8bQXqP3Qxps6GoOS2RQXOY=;
+        b=h6HB/fyLSzLID/yIa91v4JSFnmGBFGKpwsRqZwmSz4vgwb5dXI5Liunq1R/E2+f/1/
+         9EQwdI7vz+47oIqJ89gmD7/j2z5/AKzsZzqnVWFIR3UvumMrKv2q2ns3TbXY3V7A+zqE
+         6IM0Q+5IcDjGEmxlKlJxuD3FkYGO2FPhKO0heRoDkUZZaCMYqWcZsrrvzkCwK1RQbEFI
+         vAO8UALYM+k1mJesMc11fsECA9P/vvdyZjjl27I1qF22aO1NPD8sq7Ya7Sz3jBNTNhPA
+         8e7xhj1pnUJp3leqHtE6VXDbvBSehqo7+LsVKsi3iEBavp2LzClIy51tS5xdamd55a4H
+         bWRg==
+X-Gm-Message-State: AB4q+uFKlqoyMg1od2qyPwhbsbgV7eWrmBQVEwUq61Ieq0i9L1UweXhD
+	7Tvk4BkHXQHyJtiELwWEpJbG+g3nAZqHNCSVyZKCstXRMk7a+i/gW6agNd9dvlnZbJJ7lw==
+X-Gm-Gg: AZFdTZdTkc/SHicmcB5hdNMUV7J301aaMWcwWOaWMT/cgU1lOKKpwX5yIBs6Ve70Gci
+	EsFVU3t5tVKOzkqt9q0Y1JIIG77FoAgy9ZXxh7HETQRptY6vxAG4v+TlMArMlGajVPjh0Z8GzCP
+	NcN8vXGgMwZR8/pZ03xV5vfc2rl3Z/ZweHSrgoyyhyqrgxqPXl+jWXNtDgSA4v+7fVJxaF7DtoN
+	v4kP6t5hpG+nAC4wvRalVYlL338flf+hEsJSMRWiPoHA586wcThic1UTEoL0X5c/4NvC0kaSmVe
+	AaiLWLF6vqP8hF3/qrffbu8aXKGKbK3nAeC5i9HJBFuKD5OpJyP5nUT3UsgB8uQ0CmXvvKUfpqC
+	6lKJ4kgylXXjhKgFh3Je00E7Ka4BBc285SxoHfHVf1bam7VjDKKnjqFI8ggvEilQm1XCRn1qKF4
+	/Abgzvmh4GkI3x7v4cXdhxFiFB8PC+3ssNfMyYKEjJ2aVucyVb2IN2jENhN9voZN81v39VEVXe+
+	XjWekY1ulBGhybGr/toW9bKzoBtZLX8B91hH+VXN0P6zo4+ePbSK0iSW1R1MfbdnpDmeeP6KjLP
+	a9fPjJ8AbBxP4fb7Y0kJQ7PJf+/1lJfUrpAi/xIRDUukkQoSOdtO7iMjzkyvwP/6THO4HBQlMHB
+	9aE11QCWM3pLZPpd4lKg1/4QG1l2DMFviFh0KnOnS0rHHo9iaTX1lf5Md/xVszuK6MT3hRiGr7W
+	pj77UzPNqmju67mcXUPm8XJzNwAKZsQqiDHs2WGOtBa83UQhRK2Oyjo1A05M0eZImBEmM=
+X-Received: by 2002:a05:6214:d0f:b0:921:e0f6:f780 with SMTP id 6a1803df08f44-923fc05e72fmr16919616d6.33.1797086531282;
+        Sat, 12 Dec 2026 06:42:11 -0800 (PST)
+Received: from ip-10-0-132-77.ec2.internal (ec2-3-41-210-73.compute-1.amazonaws.com. [3.41.210.73])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3dae3e3sm46073926d6.5.2026.12.12.06.42.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:42:10 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject:
+ [PATCH 6.12.y 2/2] md/raid0: validate device count before allocating devlist
+Date: Sat, 12 Dec 2026 14:42:10 +0000
+Message-ID: <179708653043.2449.16014324024874452253@gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,45 +97,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
-pages match a registered shmem buffer is still answered with
-UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the buffer
-index and offset encoded in iod->addr with the server's buffer address,
-while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
-The server sees a zero copy write with a bogus buffer index and no data
-in its own buffer. Skip NEED_GET_DATA for shmem zero copy requests, as
-ublk_start_io() and __ublk_complete_rq() already skip the data copy for
-them.
+Backport of upstream commit cf5963d6781ddee4c59a61debc459fcc7580f7b6.
 
-Fixes: 4d4a512a1f87 ("ublk: add PFN-based buffer matching in I/O path")
-Cc: stable@vger.kernel.org
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
+create_strip_zones() allocates conf->devlist based on mddev->raid_disks
+before verifying that the number of devices matches raid_disks.  Move the
+existing device count validation before allocation to reject invalid
+configurations before attempting a potentially excessive allocation.
+
+Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
+t allocations")
+Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=3Da32ff75e417c0f49a8e9
+Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Link: https://patch.msgid.link/20260907132936.6677-1-chandradhar.2003@gmail.c=
+om
+Signed-off-by: Yu Kuai <yukuai@fygo.io>
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
 ---
-Tested in QEMU (arm64, v7.4-rc6+ and axboe/for-7.5/block) with a minimal
-ublk server and kublk (-t loop --shmem_zc -g): shmem zero copy and
-fallback writes both succeed with their data after the fix. A minimal
-reproducer is available privately to maintainers on request.
+ drivers/md/raid0.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
- drivers/block/ublk_drv.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 0699f22714f..b7ce3c7f53c 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -1812,7 +1812,8 @@ static void ublk_dispatch_req(struct ublk_queue *ubq, struct request *req)
- 		return;
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index cdfc7e8..31e9882 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
+r0conf **private_conf)
+ 	*private_conf =3D ERR_PTR(-ENOMEM);
+ 	if (!conf)
+ 		return -ENOMEM;
++
++	cnt =3D 0;
+ 	rdev_for_each(rdev1, mddev) {
++		cnt++;
+ 		pr_debug("md/raid0:%s: looking at %pg\n",
+ 			 mdname(mddev),
+ 			 rdev1->bdev);
+@@ -139,6 +142,14 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
  	}
- 
--	if (ublk_need_get_data(ubq) && ublk_need_map_req(req)) {
-+	if (ublk_need_get_data(ubq) && ublk_need_map_req(req) &&
-+	    !ublk_iod_is_shmem_zc(ubq, req->tag)) {
- 		/*
- 		 * We have not handled UBLK_IO_NEED_GET_DATA command yet,
- 		 * so immediately pass UBLK_IO_RES_NEED_GET_DATA to ublksrv
--- 
-2.53.0
+=20
+ 	err =3D -ENOMEM;
++
++	if (cnt !=3D mddev->raid_disks) {
++		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
++			mdname(mddev), cnt, mddev->raid_disks);
++		err =3D -EINVAL;
++		goto abort;
++	}
++
+ 	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
+ 				   sizeof(struct strip_zone),
+ 				   GFP_KERNEL);
+@@ -197,11 +208,6 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 			smallest =3D rdev1;
+ 		cnt++;
+ 	}
+-	if (cnt !=3D mddev->raid_disks) {
+-		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
+-			mdname(mddev), cnt, mddev->raid_disks);
+-		goto abort;
+-	}
+ 	zone->nb_dev =3D cnt;
+ 	zone->zone_end =3D smallest->sectors * cnt;
+=20
+--=20
+2.43.0
+
