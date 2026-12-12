@@ -1,127 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797117518;
-	b=K4+KODPy1uHxn8MS+i6NjbGCT+K3pXpVfONBGkIGQ4XoA+091rrFouq9rJzRniMQBwrv
-	 oRdmhw4medDiX2+JqI+VZ4V2uyOznuhOEDXV/8sdlLhU1YTxVEOwkW5fM0a5Wzedw3n89
-	 itvO4Oyk2i20cJHFbbTRUTAI+lNzKlgg8knBNFIbFYJwDTPTYwAIy05pOpC9d1gf2vrxj
-	 hzvFu26ih3aAHoPsfZuZzJR/MGU2EDqiB6rWa2V0T2DOyRgH3WuG0CcTIaZ4BN7+AMGbp
-	 3o+HU8m5z0ywz23A5c7rKAz6CpW0tNakW7F3Jzrwujo4lzkqF1Z8a9bP4EEMFSO/46w==
+	t=1797117687;
+	b=cj2BSKSWdqDG1gnQvlKTrgcbGIDJpsZwDlsvwpHDJx5zL9CD1loGoGAOuhn14U7AR6au
+	 DANjwMazuNDaC41invFeH6MSGgM/tbeJy2XoG5mYtKgfh4XXyqzSiDRq+hDLU/GlFIb2d
+	 vxJnpdIw1kUHsLT7XWTJZWdUUvR1hY/H6cvhNsfrpHGr7kS1MZKrBRWfo52ZqE5xFluys
+	 hzzd9gXV0ywdd3e0Ks4hlVopPgiZZBiMUzh1rvP9PoffSV3qO22+mEYEUyIsgnJYCMCP4
+	 fAZATVvP8swM0hzok2qHZEKycv0I778rOsjBtG5hoY4nAgj7qaYv9JNCFjuJ8ZmyQ4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797117518;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1uUPRqKBeiQDUQh+CvlFlX/PO9mnqyMN7XE5556Fi+g=;
-	b=tD33PsJelfweoK2OsTc1/vm93jqcTAzl2cWj1iH7x8Mt7TsqIFrQDPMSh2Wwn8bc7XzZ
-	 BC4RCJZMtnJICvBUpQ7e5khR2DtQoJReUszGdZXorsyEr4EvW9ed6i/wve3hhK19uJuvz
-	 1WZKz1v418HtEM4+j/tRhfgoFGzblpUpc2uJV8jY7iucPHhYwKxRpqOBKBF7Hllf+dETG
-	 9N4NOqoqDOC74/IErwqiXBK5VfXYnfnjKB0sgMizz6wRHhlSQ0kivY8ETZRpEX+jdNEt7
-	 3CIemF+hdNl1j1CiTHK+F/WR1YgmemEI9R62yZfuCYKgxBgCiS8OsEDTTj1u28qtz8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117687;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
+	b=ZYAh054P2qQ2GiXDj2NyP0MYo57v2c9B8RqHmmTIY0AHtNVO+qr1BtxOiv7uK2nFNWjf
+	 4Rfm9n2Md6XKTWEkNn44kLeZEnQIdpHf63sRswNZt2fO8uZjfDxpEqgxtMST3lzfzzN3p
+	 nKmjCUbV8yKChMV1DUcCFj70VF+WwR0Ebq8JKLZfdQ7LEWQUYRy6rzMerMafR3i6RsIe4
+	 36Oe8oNztKye6BEUCoFJY+p/F5zoOhDXuqt6mPPv5LzcRQr/v5ok+rpOoHuX00Fv7S5Bp
+	 EA89pRiFbGSm8OsLiJVD5Wq7ZyiiIC3siKHIV/pKJfpxYaDBOg1OM0Rftvj0NcPRiIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="VZmS2C/w";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="e9g1J2s/";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED7F606A327
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED7F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD0C606A31A;
+	Sat, 12 Dec 2026 23:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VZmS2C/w;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=e9g1J2s/
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCMtkIi2295697
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:18:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1uUPRqKBeiQDUQh+CvlFlX/PO9mnqyMN7XE5556Fi+g=; b=VZmS2C/wBBsMEdo1
-	LCU9N6xwn4v/EmvvIDpq32c6Ai8jFuzF8sAJLmrdB8rK03Oli6+heMcgOimCMk2Y
-	qP8ofHQIfVB8l6hBkN4w/OLZoQdySAnehahAWNiLAb0OjS3c1wTBop/LsWrcmuD8
-	0ignPCIexK8XRG2ZTWwuf4nHCNLKiBWrCFGNw7zhGp4tK2X1w12ff49fIBmDqmNg
-	2XE/Mm5RQRttd8pOXPry8esFZGPdELZonVfyfqGZVNva8GMPm7MdCNABfWeD74D7
-	qp3Zl9j2COCorteH2cbLZoXB6sUolQlk+LQhjKBvwfTJvFiMo172OKcIT//V79tv
-	OKm/hw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyk61kq5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:18:37 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55dbf67a45dso26664051cf.2
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:18:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797117516; x=1797722316; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1uUPRqKBeiQDUQh+CvlFlX/PO9mnqyMN7XE5556Fi+g=;
-        b=e9g1J2s/VibR5GhffxEZch4wa6Mw9bidPyTDk30ipNm5mdF8tC+oEv3ntBiWRW7UDU
-         VIoUkYTeMmuM+s4NmzcZsrvqqdrEumtnjJzty0qXvZFk+/oqzw+1sahkOnv3JyMZbRHQ
-         scOuYTQnsDG+LLNg5M6YfDNLCcyEOrnonC9qrvWFM7mlia2kUuLA3OEK0sTpId+75xHV
-         s2mDf0qWG2q7+g+Ozhr6UcD1MSZUnv04sASfyhACE5hocYDGn4Jfw6X8u5ZhsA8PTw+U
-         2jwV43zrP5aiCXOC40Up961Hbwue6efJj1JPoJRMw/WlHfOWgUYE0NNzVp2/zS7n4crt
-         kTHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797117516; x=1797722316;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1uUPRqKBeiQDUQh+CvlFlX/PO9mnqyMN7XE5556Fi+g=;
-        b=D0r7W9h9lVClRFtLKIbo0ce35ybSY4LQY8zneww+OFxMWr6yaYW0bYEZl0AvhtRwaP
-         aslHjDVCUJNNoQbtD8E14dMwnFxPlsyALO4Hd++0l/4tl5T+Dsgit6aQBeOhBPkh5d5V
-         rpLZWLKqn+j6lNNKac4+IaGSTs/Yo4t4rVEiz04++1/nqgJrGaq76+JY5dXuuozzipU6
-         He/Yiyru39noY2+64IbfXS+m2aSV/cIdpNwCUodvdqlHy3kOe7HKZGKkGO5loCaSm+5T
-         pWz2AqPyCIJC1kz14ENVro8RcFhnhMFKZfIhdkyZ/pUtnhQEKZpn6OSodQug3I4McB+9
-         kcfw==
-X-Forwarded-Encrypted: i=1; AL+hErEWR4/zvEgovn0JIuUSohPi9QjKijKvHHcoF+pqE9Hlkw7PSCg9+XTQeWWjfKMb044kJUJvrWM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NbrjQxV9EofHEQDRhSV4EsIWnVJb0otz9gzNn4AwwijGfScCV
-	953pY32rs2PUmKdOPj9JmmVxreDE6VdlcoggU8kzbpWrBg8WFC4cXQXmlpNDIAm7nCPSvQIySoa
-	vVqRJDVpXA+6cC8B+oafYe/WnegaFMpXV3ZZWdE1GhtVe+SuqZZ03xz9/h6M=
-X-Gm-Gg: AZFdTZduC+VwXq8EFY0JLNMjf7lw1PSK6puKso7l9Ks50/cIQfCf7aI6EtMsIBBhTWM
-	N4gMpEHxvv7zdR1O7UsXkbsSQe3eIzk8k89/lraz9+Xukj/3MYdZgYfREPd9Eqjt28y8/kf5goy
-	SO+2hKetttAoPOD4d/WvUuE0/9s/WqG5Y1U/eUtM//fKSGFiYopkzolWA+iTgUe1M0dQyaHGA77
-	yzY4ItjFFcCEjPDXBVWWpQtVt5eO3RSZ5M/WNZHUW6EfOadse8qwI8P8/RQlOXgnyi05ycY060s
-	KG9+IhZdzrfpevH25EPt1WavZLARVUAsljLcuafBTTaY3nFpy/EgCDDR+sS5++zOaTrJUJojN/z
-	jg4lQ+B1MctN54P1vYJKSbYSyYIrv67dwScQR9C6mp9/Tgyc3DjvZrAvOxCfz9qBlDuh2QyYtGh
-	mWw3HBVKjc8gnK8F5dVFG1jZmm0Udl8QA0ETt49TFkTC89D8rlJdu+auUyPNWAGA==
-X-Received: by 2002:a05:622a:164c:b0:55b:d65c:665e with SMTP id d75a77b69052e-55eab4d9e20mr43504731cf.5.1797117516416;
-        Sat, 12 Dec 2026 15:18:36 -0800 (PST)
-X-Received: by 2002:a05:622a:164c:b0:55b:d65c:665e with SMTP id d75a77b69052e-55eab4d9e20mr43504381cf.5.1797117515913;
-        Sat, 12 Dec 2026 15:18:35 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afaaa36sm369124e87.43.2026.12.12.15.18.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:18:34 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Yongxing Mou <yongxing.mou@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        Joonhoe Kim <26rote@gmail.com>, stable@vger.kernel.org,
-        Abhinav Kumar <quic_abhinavk@quicinc.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v9 00/29] drm/msm/dp: Add MST support for MSM chipsets
-Date: Sun, 13 Dec 2026 01:17:48 +0200
-Message-ID: <179711279303.3092400.332896956024885385.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com>
-References: <20261119-msm-dp-mst-v9-0-ca61be4edfc3@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM5tDvf2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21FF41F00936;
+	Sat, 12 Dec 2026 23:21:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797117687;
+	bh=svxYm8OkuueUYy8Sj8PUbPDyV7nEX+xe8nD5PkYnsCg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DM5tDvf2GFM3r49ey7DGXAa1xZcXiXs1ahKENxHDb3ILR48tN2u906WGh/FO/Ki+J
+	 NoEEiAQiIKuJkXn++D+qMMB0KNfwdkWTDKDfCWRHLDnO5u25vF98s3NKMRcuun489O
+	 EDTQBDHMlKdMHgHX+DJ/TmyVcVg/tjNy/WFf859QTHXvP6prwtSAl+bsb8ZjVCOzZn
+	 qLEf2q7c5HmkW+eoNIXUfNN+aHxG8sjNDpprHUYq5rUH63s15L6N++bNexA+P5W33z
+	 yYvWuPcsLrAvubBno1HJuBZEoBcyJku4jVtvMB8ZHYCr8VlxWK5zbvQQwdDrqbo8/Z
+	 y/JLt2bqvG/hQ==
+Date: Sat, 12 Dec 2026 23:21:21 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, haibo.chen@nxp.com,
+ linux-iio@vger.kernel.org, dlechner@baylibre.com,
+ linux-kernel@vger.kernel.org, nuno.sa@analog.com, andy@kernel.org,
+ stable@vger.kernel.org, imx@lists.linux.dev
+Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
+ request_irq()
+Message-ID: <20261212232121.1050e480@jic23-hlaptop>
+In-Reply-To: <ax25zFWR51d5siGJ@ashevche-desk.local>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
+	<20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+	<ax25zFWR51d5siGJ@ashevche-desk.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -131,75 +64,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfX/HtYR9A7UOpa
- evsImHc67pSm4hNy+S7+IQv/TCb9+5Q4D0XFCukinTgmt0jV9by/mmbK2U9g13ys5m7dhLBv+oD
- H8r4SMQyfCsLAEwIUU6Mw4eiviinB9Zyqf2QJnNviVgDOGRLAa/bOSdfIOB7gRBKM4gkqgWcF0I
- /kOBsBv7FN845cz7G9AH9xCkeO6VPdqnSsh7odr5FHMENilLdijBPqBEfs3jwWSa8o9GEj5K0Hw
- kvFO/nVad0BNWLsVgwDSmg5gxOp/xR+A2DhBgWCaHz0/EpOvAlUUHspRwJnz3FvhTP3NMkxa0Oz
- RoQAxqul9udzjydg/eA/Em6oIGJ6H0B6sQYsrvhuYG3+ZH0eeGq7VJ6Gb9McTti8CUD87y++i/5
- E+rLKtvlDIffHAUhZ+QD54hVl6yPmcJuqQyDeG+m8LGlwb4+9ZsnSrVpzjDH5gxknXJuMrUv3W+
- 4lDzboQM4pCxqUAAR1w==
-X-Proofpoint-GUID: pl1Mh5Uzjachh8VKjI-M6jjfAfCUIC4h
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA5MiBTYWx0ZWRfXyhAQ6WxT6oOu
- vhO8Pe+H+SS+uIuDBwxML/KPRQ/GEsjua5vP/wHLiCR6m9p3NifdEmBPyBd2ktGuKr4yckQOkqB
- z/Aaox4+D7xsck1YRh/abDfeGqT2Imk=
-X-Proofpoint-ORIG-GUID: pl1Mh5Uzjachh8VKjI-M6jjfAfCUIC4h
-X-Authority-Analysis: v=2.4 cv=A+P5rKWG c=1 sm=1 tr=0 ts=6b1dd64d cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=e5mUnYsNAAAA:8
- a=NtFGmenAaefONujONKUA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
- a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 adultscore=0 phishscore=0 spamscore=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612120092
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 16:24:02 +0800, Yongxing Mou wrote:
-> Add support for Multi-stream transport for MSM chipsets that allow
-> a single instance of DP controller to send multiple streams.
+On Sat, 12 Dec 2026 23:17:00 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+
+> On Sat, Dec 12, 2026 at 09:53:55PM +0800, Yuanfu Xie wrote:
+> > vf610_adc_probe() calls devm_request_irq() at
+> > drivers/iio/adc/vf610_adc.c:849 and only calls
+> > init_completion(&info->completion) at :880.  The interrupt is requested
+> > without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> > the action and starts the line inside the call; vf610_adc_isr() can
+> > therefore run as soon as devm_request_irq() returns, before the completion
+> > exists.  The window is longer than a handful of instructions: it spans
+> > devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> > regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> > regulator_get_voltage() at :871 and the device-property reads at :873 and
+> > :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> > calls allocate with GFP_KERNEL.
+> > 
+> > info lives in the private area of devm_iio_device_alloc(), which is
+> > kzalloc()ed, so until init_completion() runs info->completion is all
+> > zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> > is false (currentmode is still zero at this point), the else branch calls
+> > complete() on that zeroed completion.  complete() takes x->wait.lock and
+> > calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> > the list as non-empty and list_first_entry() yields NULL -
+> > offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> > try_to_wake_up() then reads.
+> > 
+> > With lockdep the zeroed spinlock is reported first as "trying to register
+> > non-static key", followed by:
+> > 
+> >   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+> >   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
+> >   Call Trace:
+> >   <IRQ>
+> >   kasan_report+0x96/0xd0
+> >   complete+0x5f/0xe0
+> >   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+> >   __handle_irq_event_percpu+0x115/0x430
+> >   handle_irq_event+0x59/0xc0
+> >   handle_simple_irq+0xdf/0x100
+> >   ...
+> >   </IRQ>
+> >   Kernel panic - not syncing: Fatal exception in interrupt
+> > 
+> > Without debug options the same read faults: 0xfffffffffffffff8 is a
+> > canonical address with no mapping, and on x86 the Oops in interrupt
+> > context becomes a panic.
+> > 
+> > Move init_completion() to just before devm_request_irq(), so the
+> > completion is usable before the handler can run.  init_completion() reads
+> > no probe state and fails never, so the error paths between the two old
+> > positions are unaffected.
+> > 
+> > An interrupt that arrives after init_completion() but before the
+> > calibration starts can complete the completion early, and the calibration
+> > wait would then consume that stale completion and stop waiting before
+> > calibration finishes.  Reinitialize the completion in
+> > vf610_adc_calibration() before enabling the calibration interrupt.  
 > 
-> This series has been validated on sa8775p ride platform using multiple
-> MST dongles and also daisy chain method on both DP0 and DP1 upto 1080P.
+> The commit message is way too big. Have you read my previous reply to you?
+Also Yuanfu, please don't send a new version in reply to a previous one.
+
+LLMs seem to be suggesting this because the git project itself encourages
+this approach in their own docs. Doesn't apply to the kernel (at least not
+the bits I work with).  Nested versions just end up messy and hard to
+follow if the discussion involves lots of back and forth on different aspects.
+
+J
 > 
-> With 4x4K monitors, due to lack of layer mixers that combination will not
-> work but this can be supported as well after some rework on the DPU side.
-> 
-> [...]
-
-Applied to msm-next, thanks!
-
-[01/29] drm/msm/dp: skip sink requests while the mainlink clocks are off
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/316f1496d730
-[02/29] drm/msm/dp: add support to send ACT packets for MST
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/5184a90f5e66
-[03/29] drm/msm/dp: add support to enable MST in mainlink control
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/53836bbfe77a
-[04/29] drm/msm/dp: no need to update tu calculation for mst
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/bcc173bf2243
-[05/29] drm/msm/dp: always program MST_FIFO_CONSTANT_FILL for MST use cases
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/978f164fef69
-[06/29] drm/msm/dp: add support for sending VCPF packets in DP controller
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/3040f32d9188
-[07/29] drm/msm/dp: add support for MST channel slot allocation
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/6250e7c57ff8
-[08/29] drm/msm/dp: replace power_on with active_stream_mask
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/5fed2bc9bdb0
-[09/29] drm/msm/dp: factor out _helper variants of bridge ops accepting a panel
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/e2c94867ec26
-[10/29] drm/msm/dp: add link_ready to manage link-level operations
-        https://gitlab.freedesktop.org/lumag/msm/-/commit/15d4c3aac359
-
-Best regards,
--- 
-With best wishes
-Dmitry
-
 
