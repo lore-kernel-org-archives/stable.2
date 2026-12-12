@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049029;
-	b=2lsRS60EK7Xrib5llxH+WYAii4XxCoEacCZpn2NDEojhs4/kpLqbfyRKLYmo+PcaknS7
-	 EdeS/i/9uc1my/j2aK+eXfh4zevhITDdaoMkL4+Z5Y+tDKeaioL61fMGJw06v3c4cW6e0
-	 EQ3HGhGoYovBi0ctBsvPvdHSq/cb4m9kLG4BSgnGgrY4Q7ooRYOgWVNIDkfSNE8mbl4BZ
-	 MWx5VQMYMPKD7qy3LkJ8ObmT97J+rXoQrnCCfDsP32s9kZ4gJvYnkPeE/WJ6S606dmWUO
-	 5sZqWeW825JIzTqlYDxVHjtmCyGJBnuCkurni11VHCihypOUbZvcQox5HxvBuXYdBrQ==
+	t=1797049106;
+	b=z1DVabEQEwjFlA3A+plU8BuvTmQ450qRDyNcOpQVfPAOuSRfiVP7xdBWo6MlhvyZzAzK
+	 8fCc3Yf3NjtVMdiy0URKz/hVygQyVuC8MQZMaIvCP7Md7V2fhi4ZMG1VjtOl6FSS6NWrR
+	 1exa5aqGBtsEHmxXq4Mxc3uR6rBBPCxzVYTab9P14dGl3sAbPid2KBETQypBM9WFlywpF
+	 cB1Jzl6L9wH/L3/DJFlp9yOfzkH3m0qqULpnYOAAnWE1K961lH+n+XKHNjgl9DnSrORfI
+	 IPA+rzZtATWW4ZXniYwq0N32E2WJLSYZ4ZJV3lxbAn1w+EwE2FoaHmh1CHtb634x1nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049106;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
-	b=yIFvwBgpP3+qQK4m8bA9dTpDK00CTHbXhVdcd3qDK8MelmtXGUWP456equwo8RLjQLjT
-	 DHgTkM/M78eutBFY+bhka5bEi1znLMiYEJfUEthOjma9Wlwa+MwMUY/qx/Rpo2Ii4uR0F
-	 8ZUMdn5VCZCzFZzLpOeksQ5cZc4/fEHYwOzg565gqdy/5O+EX8G8CluacGjdspTthh0aK
-	 Ysa4GuXStAPlAg2NWz1g/VyL3C2zgqbm5BVj2hsZndnbMaL2ADR63rTY9YgAW6GM6apWl
-	 m6hNIKgjNHf5Ck37qYUVg1g4Ls529c0Xs5cUlAJTS9Dk3x3oCqBovBhaRACcuJtHROw==
+	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
+	b=dDXGM31vq2eXOMg2GWRm5Ffp3KCofJFwAkThNK/jol9GaUUDipK+ZMk17C3X0483WW1R
+	 Ej8onzCpFv+DkrHksoW3fJekbBaT1qWgzvGlZ13lRE99kUXScq3aeITJvAMX9QzvRPfl7
+	 Ht/Cpo3MBlQKBsrPJkt3HUjkTqN5n+xQHCihSw7d5tvFUQPmr/GBIkbgtRXVrPjLQT+Bu
+	 0wxiOqQPGolATD13INQO5l27Dh9mJIMrOnNYwHIbBa9QPaxJ3oqAcMJMcO3oDffcKh7sh
+	 zl9Wx08KAN2tXcDp9udHHSHCoJxfYtUF5Z2T4OViHT70w9S4tBoN707hCVlE0XRkqBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCBB606A31A;
-	Sat, 12 Dec 2026 04:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCBB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C6C606A31A;
+	Sat, 12 Dec 2026 04:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C6C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=LrH+DSFN
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9d6dda;
-	Sat, 12 Dec 2026 12:17:05 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9db2e6;
+	Sat, 12 Dec 2026 12:18:21 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: benh@kernel.crashing.org,
-	deller@gmx.de,
-	linux-fbdev@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering backlight
-Date: Sat, 12 Dec 2026 12:17:02 +0800
-Message-ID: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+To: netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: stable@vger.kernel.org,
+	kees@kernel.org,
+	rosenp@gmail.com,
+	maxime.chevallier@bootlin.com,
+	horms@kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: ucc_geth: init priv fields before register_netdev
+Date: Sat, 12 Dec 2026 12:18:17 +0800
+Message-ID: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,114 +64,112 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26878028a03a1kunm755f1f651021c7
+X-HM-Tid: 0aa268792d4303a1kunm75a896691022af
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUgfVkMZHkxMSEpOT0lMTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTxhIVkxJQhoZSh4dHUkdTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=X7iHFWqYCmefqoXL3IdoetCCEJM1TfabE8BolsHxMDpHmNSRMReq8nfIdtslu/HvlsRd3VwtjqBWrHsHkwgE8Vefn618aF1uyTydv+IGHbjouTh6trHgsuvDGWwzB6GvEMFf2o6VOpZqnSYv9+vHGmlfi2Dvmcybc1fWuZWZOBA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
+	b=LrH+DSFNK1EgiisvhATlJKm33wxBF/xoIrFGLZglgr7krkhpizGk5eczjDduiIel0ZhYl6jCNmZEmKmAEU2rbXQGXGhQIh5UdUZBhdhrwSdWOkNOdyD2B2oIo5lcIrUgKeKhMz4oO9yyXvytFBAtc5i1CdvHqK3A2ND5SKkWtHo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=EY45hIrCio0nuX4GA/Sbm5+Ul+4vgaYf0Px7sfkuACk=;
 	h=date:mime-version:subject:message-id:from;
 
-radeonfb_bl_init() publishes the backlight device with
-backlight_device_register() before it fills in pdata->rinfo.  The
-private data is allocated with kmalloc_obj(), which does not zero
-memory, and the /sys/class/backlight/radeonblN/ node only accepts
-brightness writes once backlight_device_register() returns (bd->ops
-is set just before that).  Any write that lands between the
-registration call returning and pdata->rinfo = rinfo executing runs
-radeon_bl_update_status(), which dereferences the still-uninitialized
-pdata->rinfo pointer and reads rinfo->mon1_type.
+ucc_geth_probe() publishes the netdevice with devm_register_netdev(),
+which releases RTNL before returning, and only afterwards assigns
+ugeth->ug_info, ugeth->dev, ugeth->ndev and ugeth->node.  ugeth comes
+from devm_alloc_etherdev(), whose private area is zero-initialized, so
+between the registration and the assignments ugeth->ug_info is NULL
+while the device is globally visible and usable by name.
 
-On a KASAN kernel this surfaces as a slab-use-after-free read; on a
-non-KASAN kernel the same read mostly returns silently with garbage
-(the pointer almost always still points at mapped memory), and faults
-only if the leftover value is NULL or unmapped.  Observed on 7.3.0
-(x86_64, RV100 under QEMU, reprobe while a writer was polling the new
-sysfs node), KASAN build:
+During that window an ethtool rings read (ETHTOOL_GRINGPARAM over
+SIOCETHTOOL, or ETHTOOL_MSG_RINGS_GET over netlink; neither requires
+CAP_NET_ADMIN) reaches uec_get_ringparam(), which dereferences
+ug_info->bdRingLenRx[0] with ug_info == NULL:
 
-  BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
-  Read of size 4 at addr ffff88800a30b7b0 by task sh/81
-  CPU: 1 UID: 0 PID: 81 Comm: sh
+  BUG: KASAN: null-ptr-deref in uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+  Read of size 2 at addr 00000000000001a8 by task trigger/77
+  CPU: 1 UID: 0 PID: 77 Comm: trigger
   Call Trace:
    <TASK>
-   radeon_bl_update_status+0x45/0x4a0
-   backlight_device_set_brightness+0xf9/0x1b0
-   brightness_store+0xb6/0xd0
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
+   kasan_report+0x96/0xd0
+   uec_get_ringparam+0x72/0xe0 [ucc_geth_driver]
+   dev_ethtool_locked+0x735/0x3a30
+   dev_ethtool+0x5c6/0x710
+   dev_ioctl+0x1a5/0x7a0
+   sock_do_ioctl+0x147/0x190
+   sock_ioctl+0x2f6/0x410
+   __x64_sys_ioctl+0xc6/0x110
    do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+  </TASK>
 
-Move the pdata->rinfo assignment, together with the pdata->negative
-computation (which depends only on the function argument and fields
-that probe already initialized), ahead of the registration.  The
-registration-failure path is unchanged; it only frees pdata.
+The crash happens while the trigger holds RTNL, so networking
+configuration also hangs afterwards.  The ndo_open path cannot reach
+the uninitialized fields before the MAC is written, because
+eth_validate_addr() rejects the all-zero address; after
+of_get_ethdev_address() writes the MAC only a few instructions remain
+before the assignments.
 
-Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
+Fix this by moving the four assignments before devm_register_netdev().
+All right-hand sides (ug_info, device, dev, np) are already available
+at that point, and no failure or remove path depends on the fields
+staying NULL until after registration.
+
+Found by a static analysis of probe() ordering in network drivers.
+
+Fixes: ce973b141dfa ("[PATCH] Freescale QE UCC gigabit ethernet driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Tested on the shared x86 forensic kernel (Linux v7.3, KASAN + LOCKDEP).  The
+window is only a few instructions wide, so a kprobe module (included with the
+private reproducer) delays the return of register_netdev() by 1500 ms to
+widen it, and the device is a synthetic platform_device whose OF node matches
+the driver, built out-of-tree with a compat shim for the PPC big-endian
+accessors; the driver sources were byte-identical copies of v7.3
+(ucc_geth.c 4a56c99477e4..., ucc_geth_ethtool.c c69d4aa1aa83...,
+ucc_geth.h 5fe120ab851d..., each identical to master b83b037f934e).  Before
+the patch, 3 out of 3 runs hit "BUG: KASAN: null-ptr-deref in
+uec_get_ringparam [ucc_geth_driver]"; after the patch, the same trigger
+produced no crash over 10000 ETHTOOL_GRINGPARAM rounds in the same widened
+window.  A further unpatched run in which the trigger dropped to uid/gid
+65534 immediately before the ioctl hit the same report, with UID: 65534
+in the KASAN header (the ioctl itself needs no CAP_NET_ADMIN).
+Also builds clean on PPC32 (v7.3, four builds, no new warnings).
+On current master the patch was verified with git am and checkpatch only.
 
-Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
-from the upstream sources with include paths adjusted (out-of-tree, with
-the backlight gate compiled on).  The natural window is only a few
-instructions, so each run widened it by delaying the return of
-backlight_device_register() with a kretprobe (2000 ms).  Without the
-patch, writing brightness during the widened window hit the
-use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
-completed with no report.  The patch applies cleanly to
-torvalds/master b83b037f934e; on master it was verified with git am
-and checkpatch --strict (no build).
+A reproducer for this issue can be provided privately on request.
+ drivers/net/ethernet/freescale/ucc_geth.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-A reproducer package is available privately on request.
-
-diff --git a/drivers/video/fbdev/aty/radeon_backlight.c b/drivers/video/fbdev/aty/radeon_backlight.c
-index 32d7f32db46a..c0b34f6a1f70 100644
---- a/drivers/video/fbdev/aty/radeon_backlight.c
-+++ b/drivers/video/fbdev/aty/radeon_backlight.c
-@@ -142,6 +142,17 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
- 		goto error;
- 	}
+diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
+index 7af4b5e3f38e..0e4427b30c95 100644
+--- a/drivers/net/ethernet/freescale/ucc_geth.c
++++ b/drivers/net/ethernet/freescale/ucc_geth.c
+@@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
  
-+	pdata->rinfo = rinfo;
+ 	ugeth->phylink = phylink;
+ 
++	ugeth->ug_info = ug_info;
++	ugeth->dev = device;
++	ugeth->ndev = dev;
++	ugeth->node = np;
 +
-+	/* Pardon me for that hack... maybe some day we can figure out in what
-+	 * direction backlight should work on a given panel?
-+	 */
-+	pdata->negative =
-+		(rinfo->family != CHIP_FAMILY_RV200 &&
-+		 rinfo->family != CHIP_FAMILY_RV250 &&
-+		 rinfo->family != CHIP_FAMILY_RV280 &&
-+		 rinfo->family != CHIP_FAMILY_RV350);
-+
- 	snprintf(name, sizeof(name), "radeonbl%d", rinfo->info->node);
+ 	err = devm_register_netdev(&ofdev->dev, dev);
+ 	if (err) {
+ 		if (netif_msg_probe(ugeth))
+@@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+ 	if (err == -EPROBE_DEFER)
+ 		goto err_destroy_phylink;
  
- 	memset(&props, 0, sizeof(struct backlight_properties));
-@@ -155,17 +166,6 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
- 		goto error;
- 	}
+-	ugeth->ug_info = ug_info;
+-	ugeth->dev = device;
+-	ugeth->ndev = dev;
+-	ugeth->node = np;
+-
+ 	return 0;
  
--	pdata->rinfo = rinfo;
--
--	/* Pardon me for that hack... maybe some day we can figure out in what
--	 * direction backlight should work on a given panel?
--	 */
--	pdata->negative =
--		(rinfo->family != CHIP_FAMILY_RV200 &&
--		 rinfo->family != CHIP_FAMILY_RV250 &&
--		 rinfo->family != CHIP_FAMILY_RV280 &&
--		 rinfo->family != CHIP_FAMILY_RV350);
--
- #ifdef CONFIG_PMAC_BACKLIGHT
- 	pdata->negative = pdata->negative ||
- 		of_machine_is_compatible("PowerBook4,3") ||
+ err_destroy_phylink:
 -- 
 2.43.0
 
