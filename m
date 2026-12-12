@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.94
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092620;
-	b=SuelCvcJidK6HfC8jy8wVKOfx57yZ+xXkaF3Pv3wrqi2p3ZGRfV9l2gqAQSoXBe4G40D
-	 mgXBiAF4O8M6poa1HiUAzqdBixETlzn74OKXUq2vpBU+lJvkQDaO/BN+HRxQwfsgWi6+W
-	 yxlJ7kMabKGM3lrBHh6DKlWxfsTtT4hb6p4e3+Xy+T6x0R58Blsst0d9rlrNMljCLL6fJ
-	 VheYDPi3QMX3iDgSh8CLwWvh8tPfz/tNSU2jTlxlkR+7TCd6ledHsbyQ3GUyBTdBPMDli
-	 1KXXA3b5V/bJenmYnLNKBAmusaDtODP66HNA7lgoCpgBWucvfZsPD8ZZO8V91VzRHQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092620;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Date:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ;
-	bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=;
-	b=pGh35fCzjXTP0kd+YvNioZ3+P6RKSnnPjaOsSVBt3llBsXjb5PpYxvubyb7SX/s3ReLp
-	 wUIiOOzahkEz8MJ2ylT0OFv4NzSBqvY1AaXr1tjXcyyO4zowULyAJo5YHzzKTYsohXofX
-	 V6GuDZrRSBlpYtRK1dzPMnY54jyOCPN22h95UoAkEwPJ/3fDOH8gvo1MqwByzEzWoYEOB
-	 qJxCBY293kJI0iaM9QY5pwspo7aaP7WhRtdR4GhN1ydby5xuV8WzgTQYjSLwP+9ocYBqb
-	 /qq5GmGiAlnpcuGk2kvinqIn9CdxD4ieKcLbTL3F7yDTneH7f+76telqGzYBWzE6+aA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaumeteruel.com;
-	spf=pass smtp.mailfrom=jaumeteruel.com;
-	arc=none smtp.remote-ip=57.103.67.94
-Received: from outbound.pv.icloud.com (pv-2006j-snip4-1.eps.apple.com [57.103.67.94])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797093379;
+	b=Qjxut3nNQh8nOXW1JQ+D8RJlfalq4HrIwdZh1TbAr3mkmpaVBbdYYajw+XGRpC6NpL2M
+	 D/Eum1Hm8ph/2DKZRcUcg5mf7IKqfyKbof2M+rd/m144Wsc6i5ywL6qDvaIKCRmz8pupi
+	 juoAenYqIjaPYdywM4GutRpknMcpJGn4pzkkitSQxCaKl6c5nz9Mp4x2nAak3E5g+Pdqr
+	 6G0IGZynbv5xfxSxfuikqurUmKe5SjMRMlNbOH/J7kK0gPu26WGlN2mEI/mMafNVb+j1e
+	 5C5Geqvkk40G9LCeukROHDNOt+N5zYV/qvORjRqcM2BhdLpA/RNXYp4/NtGw+0bKVhA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093379;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NXMKz1xWKRCWHLhZIen77SqdInjkqylHeDoriW5Yn7M=;
+	b=uVIbPO2H9ePd5P42eNiWuJeoGHyVS6nLt6OuhDejBRRLGzzSpUczOEXMlHND5Nd+4BMV
+	 TN+88RA8qu9yIcU7n1k0ZfpZwy+WqCJZzQQe+qgoBGrSSOXaPxMLnJo+6LTGH3vwDc3o2
+	 E/FaLu7y36n0uzS5tzN+x44EXmsjTPsOiTI+kHadCKHvEN1tRXARxSseYkcVnu0qSymDQ
+	 UKmQ1+HgM+QePslPLqcaRKW+yLSEyHSSQ4xtu6uWdx1XDRJ14zMjeKBlwFPSgj7/5WTuJ
+	 6APkm8dpYEHDU2k7/2nCiZWJJLKs++vdmyToJIiHJ1P4qosTP7KLj8GNMilljGpTItg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0cCQvu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4E4606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu0cCQvu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797093379;
+	b=aPM0UrrPeS/gfpNLY860fyb7Um3wuN0Z4vs5K7p9GdAkGPx4sge4PLZNMwlES5zBUG3E
+	 MdpC+blUXkdmIvePlGBCWDiQs3gwSdTsKm8/O/4KUj1WarBws4r1YiEVKYXsvYSI+Ce0x
+	 u5FeObVyKe2QRbMNV3mSupje4jtjcsLieI5brTuJfpBQ2bHV4oeSzYMwMZ7JIzsD3LHKg
+	 9crE5llC3MGLOdTZqEMd/isAFzV95ginq6MBYJshDJlQqZTxIJ1rd0CFb2NovZXbUC2tl
+	 bIQihf+YXFn17FBlJht8cLgGmLcccIMXZ3HYV8E9Kk4dSlkxmOdsrrEkGo0ljLocZsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797093379;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NXMKz1xWKRCWHLhZIen77SqdInjkqylHeDoriW5Yn7M=;
+	b=fLEmnxpYm/4vx+lwD777yYI6k28wYOgy1K1VHvTcY/oZmxdIHcHXec2Ywi7sqZdu2RWn
+	 YKS47VjTcIDSt7M/zc3ThhLgYk2WkOeH7zZwzlqqj6ExqY0shszHhjqr///deDF7u1Zb0
+	 v4pphyAcHLpo9XQ/4O1R300a/IVNz2XjxMZs2KhOGpGokFf+poYLhPp6oMoEKUt40x5HA
+	 ZURiAyEAfKeMa0KWsPHoiRunG86tYWrgOoxq3w3wWxhoD+Nk/meIMgLKXrts6Qf6NJ3qq
+	 bzlYkqTUIx/FPqk34S7sGIkN85ZbkxClmH/MIse+ec/QwVEvt5KNm3qQMeRKsBbRD0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E915F606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 16:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E915F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jaumeteruel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaumeteruel.com
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPS id 71FFF1800576;
-	Sat, 12 Dec 2026 16:23:31 +0000 (UTC)
-X-ICL-RepId: 01a26b11-14d4-7f10-890f-9748474c1089
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaumeteruel.com; s=sig1; t=1797092614; x=1828628614; bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=; h=From:To:Subject:Message-ID:MIME-Version:Date:Content-Type:x-icloud-hme; b=NlLyDb3RzoPJetI95+PJqTHVON4d92SRO6SXAxf2r31m4m/r1gem05G4iosxtOUHog5/0nY6gmBtCjOW3qDPEN/xps5tAb5AGNlJFbBT4Lz3MrAdps8AcRTdpFmactsE897rXZbnSQg+U1gxdBIL/hsb4UFf9C/EaoliN5tLmn5KSTdUv9QTbnJH2UFy3IKZvD9Wyuwi++lvWz/AXG9u731fqZWXbVAVgugGtV04C1KECMfIWP6ryZDsKCKVyGpcudUnSKIo76M4uM+v7mm/3C1RiluyIwrxRDrb6dRmrWuHAQRzj/kRCqvI1/2HqXpTHcOdXLQZwxz2YMkGYX0pMQ==
-mail-alias-created-date: 1630005967825
-Received: from [127.0.0.1] (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPSA id E203F1804803;
-	Sat, 12 Dec 2026 16:23:28 +0000 (UTC)
-From: "Jaume Teruel" <jaume@jaumeteruel.com>
-To: adisveletanlic@proton.me
-Cc: johannes@sipsolutions.net, linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, stable@vger.kernel.org
-Subject: Re: [PATCH wireless] wifi: iwlwifi: mvm: fix self-deadlock in
- WoWLAN key programming
-Message-ID: <hylki-VTpibSnwJgR9Mdq1Yy@jaumeteruel.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 414EE1F00936;
+	Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797093379;
+	bh=NXMKz1xWKRCWHLhZIen77SqdInjkqylHeDoriW5Yn7M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bu0cCQvuxzMOOUG/aLwZiqpDtVVgl9m0py8vOVTIED8HE1squndQnoiBku6v4qtWK
+	 Ag1QlDP4VtehKIiQWO6crBn3tuTjeZeh7EDIDH2oLiZ1lq08AYyfmEg+mRFb5WFRCD
+	 am88ML0th4vvKChtUUgDd74RKdO56QezNqM5zopKClwPUVPGQcP3nT8ivSBpJN1wBg
+	 j4MMEFwcyJ+XZWRm4a6fQJbRASwXMbPwH1+kmi5bvvoK1G0H3k9W0Gl8fcDANim5MW
+	 x5/qH7BMTCx+Ga7YLVXGsXzy9zMUyPjp4tOuoNOpStFhvwToQnu7dLa/43FGsVd8ho
+	 VlocqNvHB8Qlg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AE0A452F94;
+	Sat, 12 Dec 2026 16:36:18 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.12.y 0/2] V3D scheduler timeout fix for 6.12.y
+Date: Sat, 12 Dec 2026 16:27:44 +0000
+Message-Id: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,82 +83,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 16:23:26 +0000
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfXwGZ8nOLkuUCy
- kvL6ysEG1DAIWUw3GTgejYiZthaRDFBJU0JFNPcHYOzjBcall9nbKQOGCRxbBEdTjU+RGCNjrjD
- MnvDgPIzQHxCz8+MWyijWo/tB5EA6dIX0lnfHVZ+XuWIQ+LWNWTYOQkZExVD0yN/9vUqudOm3Ti
- 8NvuNyb/c6puRoPPHnHfVxJeSSUVTb098c1bkmOuclkl0fgX8BCSyfM75UHdhFIyJBQKFioCp+6
- vWg5QI8BOBHMctPahifTrUuCBBEej9H6R2wisxWhY3pGPShS4QmErmDLBWecUf9tutH+PtMsW/0
- g8yT931eXkbGHFPfAtuqHYc0jt7g3HTMNE3jfDTNspKd8JxnE/x8Pg7sEyoOIU=
-X-Proofpoint-ORIG-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
-X-Authority-Info-Out: v=2.4 cv=ANlVMUku c=1 sm=1 tr=0 ts=6b1d7504
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=LARLWQ_3gZdgqLtsqUzo:22
- a=n9WyvEjyoGh_mO5Rr4sA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfX5Cg9rpcUkXWV
- 7dRLB9PmwBw9FnA1rnbpb8EqlX4DaoRL1FvvJXWxjQSj6IxhuQoNKvYO3f1bidnp/2A6rgljCeg
- tFvXMLmhOCfwIO4bR25YF4V3FWnss/U=
-X-Proofpoint-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
-X-JNJ: AAAAAAABKmokHvjDFEts/dE+QnOFJ0x7lDYoUuLHh6eGwA1PHYpnZaoaODpDrxkyJBVEtZ
- Pco0nbwTqIWLYWo9FoFWmzepGVABTfo/zT5lErXscpNIqjv/ykwixneaMjrFKP+lkegQ0O
- uaHAdsYWkNm3lRkU1Kv+iylPj4rwcp7+921fnbna4kohCbFJvQhI2vENBh8Aion3aFczPL
- qlX/JjSvjUbxvZ5QS/gf4DuyZ09p3PyTa0hUSFA02d/AQNYeh1Ng8DaW9vjuclp1dIUez+
- aqxPzg3qqVcrmy2B3C3J6UPvM6cizeHd2hGrKPFLG4JnDtevFp5uw6UOlkrSZ/X16lMk2V
- dkfHH2k9+AZbCdpV8L1Xsjfq1xu40DFf4SVskhLm2I0ln7pMJdW4pMf9gnzPzkPuR+fj0N
- SBKGgJfoXqWjm6WvT01YdB6OMat/blKci511ehoieM9zQKZiTNu4WiwjVdONa+exeTEcnX
- GEh1hpvRUHbDY07NkmW0AoYVTAe8FOQeWRQ2ozoalKoD7LN/fvacMwzHSlH4djmRT1mmgv
- X/Sh/3SwonxPH4s1EWwEVBhoOPGnH7ri3IVWaHlZLZCI2j3H3Lrias9388WvoiqBmRLWPF
- rI2T5P2Dya1alXdkfrrArvH+ZGnfxzS22VEcpSAgrGe2g8l4V3cJ+Da9sutPXNVzFivFUB
- zaQfIgOa8mAUsdmFoRONIQgCC27me/PLryCHDbdG4ZEooaumlfJigy7Z3spRYn0MEhBRba
- ZUiReWLY9SD5AXnhvcj2VE+igXHDboUcpwijhoz4b1YaSdpZ3Qb0rmYMr6o++dIuh+9/vt
- ceFaws3QE26/vncNqqbrf8/gUT2PNM+rrcb0a93oE17nvvQ5qzo/EsKL1lZILxjC18JWMZ
- +WzPlwQOkoN4qk6AqT6bfWPJTTvTMI2QKQfjf8bCph8RxdR2NqAffMFousT3NlX1orMyoH
- 2cvrfsgty7VDDSwBcunq+LSnXHVE8qFs4uBiOm1XTXCWlZsrjUPR2c1yOdByTol9b7hRAK
- AOlUFwvDKKswK52f237Fu94v8Al3Lc5PBxlldbFECt+z6huWSGBRWgFMH/mxx4BwAd/I4V
- /V8RBtMsR9Rev7w/s6FXH26avx0iG5f+7oYpwsXEKFdIoqZJkyvj9rX4JlZjeamkaqt322
- je43vYyAM1GRgloiY3mxKujlSxNdINGHm3qt2KX4AsWUK3T6TvRAO5FKgnbaXUsbp6wkqX
- M7VhHaB+3RhhRqNLFr8anoMKq0Iz36GjK2O/
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAB2HWsC/y2MywrCMBBFf6XM2qlmCsH4K+Iij6mNSCKZWpTSf
+ zdRd/ceDmcF4RJZ4NStUHiJEnOqR+068JNNV8YY6gc6kFakCJchYF2ojmYgZ8mYUUO1H4XH+Pq
+ WzqB7Rf0bLj8uT3djP7dMM50VRlds8lNDwinMOd+x8f0/D9v2ARPUczSbAAAA
+X-Change-ID: 20261212-v3d-612-18932ba299f6
+To: stable@vger.kernel.org
+Cc: mcanal@igalia.com, mwen@igalia.com, itoral@igalia.com, 
+ dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=1266;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=Pm7z6aJLmKmXYImk0+lCJuSOLRUBpjr89QCkTZQntS4=;
+ b=Wli/rRATIeuA7TQ5Tt/9ayxMfOIfBohaPRKg82YNgrC9JqUGEOWjirXh7olG7ufQArvkVByp7
+ 6CVjoFBfB97BrWdM0ONtruV+IkOf5EJ3Bf5hvhrW+D7v8RhQ96K1ttw
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Hi Adis,
+Two upstream commits for CVE-2026-74638 on 6.12.y. V3D resets
+globally, and with timeout handlers running concurrently a reset from
+one queue can leave another queue's scheduler credits broken, which
+hangs the GPU. Patch 2 gives all queues one ordered timeout workqueue;
+patch 1 makes scheduler setup failures propagate, which patch 2
+relies on. Both apply cleanly on v6.12.121.
 
-I came across your patch while troubleshooting what appears to be the=20
-same WoWLAN issue on my desktop.
+Tested on v6.12.121: allmodconfig W=1 build (COMPILE_TEST, DRM_V3D=m)
+of drivers/gpu/drm/v3d, base vs patched, no new warnings. Boots under
+QEMU/KVM; the guest has no V3D device, so the timeout path itself is
+build-only.
 
-My setup:
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-- Arch Linux, kernel 7.3.8-zen1-1-zen
-- Intel AC 3168NGW (8086:24fb)
-- Firmware 29.0bd893f3.0 (3168-29.ucode)
-- ASRock B550M-ITX/ac, Ryzen 7 5700X3D
+---
+Maíra Canal (2):
+      drm/v3d: Fix return if scheduler initialization fails
+      drm/v3d: Serialize the scheduler timeout handlers
 
-Enabling WoWLAN (magic packet) consistently causes the system to hang=20
-during suspend, requiring a forced shutdown. With WoWLAN disabled,=20
-suspend and resume work fine.
-
-I've tried both deep and s2idle, disabling Wi-Fi power saving, ASPM and=20
-D3cold, and changing the iwlmvm power scheme, without success.
-
-I also reproduced the hang with pm_test=3Ddevices and pm_async=3D0. The=20
-system gets stuck at:
-
-ieee80211 phy0: PM: calling wiphy_suspend [cfg80211], parent:=20
-0000:05:00.0
-
-Magic SysRq shows a blocked cfg80211_wiphy_work task waiting in=20
-__mutex_lock.
-
-Does this look like the same deadlock your patch addresses? Is the=20
-patch still awaiting review?
-
-I'd be happy to test it on my machine, including remote wake-up with=20
-magic packets. Is there a way to apply it to my current Zen kernel=20
-without rebuilding the entire kernel?
-
-Thanks for your work!
+ drivers/gpu/drm/v3d/v3d_drv.h   | 6 ++++++
+ drivers/gpu/drm/v3d/v3d_gem.c   | 3 ++-
+ drivers/gpu/drm/v3d/v3d_sched.c | 9 ++++++++-
+ 3 files changed, 16 insertions(+), 2 deletions(-)
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261212-v3d-612-18932ba299f6
 
 Best regards,
-Jaume
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
