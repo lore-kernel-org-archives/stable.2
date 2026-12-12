@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048135;
-	b=anVUXH9xbDYAOhi9MkgI6UkxdyD8hGUEEPFZBq325dmYeVLVzbicaAWeXtgSzNpSGK1M
-	 rr4q5tYi+zY/bAGEQTcYW2OWhhzQVSGhseoUR2SfSDryV34s8WTTGwhHy5Zf/LyvZYLsw
-	 gs2JwsXbNmsRSqokfJd2qhKIDD9rCnv5/67cLyXN8KU1eVhoQtY5XgK9iPPB3BXXQLHzs
-	 0HMWsXr7e2UH+2+rGkaNOEr7XtI7064hcDLDnQfd0V9oT6Gdartm08+cN+YMDeaJ0ZzZk
-	 cK7u5yXKIT5YbMUgWscpjgXlfb5vHVWMtN914e51eM5IfU7svmopAQoLO5XfHas8h9Q==
+	t=1797048146;
+	b=1/sGMUZZAR1o+o3H5vutRW+cUvZz91QNY2nSJZGRxq1CIS3zFlEe1W3UEQ2zojKDnc6B
+	 qn28CsUCFSYCjOgtg7GeTKdPAzImSWB2sUK+1dd3N3Bueke77MmCcQtc57PPfTOj3VhOi
+	 F0GGP33xCRVuxY9oElcJlzMOvQ6zcwhygjuwmn0wqi7OiE7KLiEnU4IxYdvxHmWTQcED/
+	 NUT5PEsJ77KB3xa85HRhaDK765BoM9Uk/+Z0KE7ae+0cob9gjjC6aUH8fDM89f5Qiql1b
+	 1KnKbuRzKlVPCIDzYuRPkIuIe35n0vEWqtD+VryJvaF4a02H53zpesbFGGyTE9OaF3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048146;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=yeQDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=;
-	b=SW3whX4oqS6A+sFwD1L4voQyHgOl6s4mgm74WujEcJ6LhFsr3HaYsoo2fybrL3fyP0OC
-	 S+RnLhoq+u+2DTQec3sSpYBU6CXqBPiQebra+uNfV7TY/qj0a4p5651mzuF9j84gVpgoy
-	 J5wHTTZsu4IAcFbWZlZRdwRNrIkZVLM9+Ox2Y7YulWu3uh5U3Un/uvdM4DPJ970251HoT
-	 0SR/RJOuES//cJ5VEf3qI6Kc73HQzDIxGoMjhvGvncnUM/RlA9rEe1g+6Cz2uC0hkIJiS
-	 ZxNLM26Oyc1j0BryGrsgt7zhN25QhuEK/zdz5OIZT21W0S9D2BV0lMhHYGgkF2GPfpw==
+	bh=Fc3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=;
+	b=ZOrmhYCb+pD0GKV6EU47gKndEoIWUF6FxCfIZoxCak1fYdr0YtwdFHUvGVKB/dNuEgIK
+	 Qx1bKI1MlWcKCJ9QQQ89VkdkTNxVD6zd0fVSGrrAJoUAIhCraZ74fS5ZBOAjyZ6wZpgQh
+	 DImAUvDWqo8z0BKM2Runz00kXfZ6M/rI3tF1OoMT4e1ittmb5+s2yR1OWl8DcQfosopB+
+	 DNL1NrM2ddfYs+/We26kXGNyaiuiPy3r47KfMAEn5edLfCyiILWmZhyI3mNxYj3zEGDFz
+	 wsp7SfFo7phkbnG2P6am1RH9QnvP9QzEyCzgonwZe2Prp+6gps23gk5MIgc4B0kHscQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE953606A31A;
-	Sat, 12 Dec 2026 04:02:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE953606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD42606A31A;
+	Sat, 12 Dec 2026 04:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD42606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=n1zS7ocs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ye
-	QDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=; b=enhVFw63Y6eZi/NOb5
-	7V7Tg8RqWMBLsnXMHq1VQ/G4TMV2UUAa8gWUpV+JSCOkRHqTSce77EuizsN6MUrs
-	om7kbqL7Gp3bHeLRHWCCYeuypW+BZhlQ0zlWKOYTXkEoXXgzJ2icvu9seqvmfXlF
-	R8zNx+o4oVk6miwPk4+kTDnuk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fc
+	3Nl3QrAs8gYxLYSYnnpqU0nX/dr8atFiWyOEaicEg=; b=n1zS7ocs5DsUbhEEKG
+	cjuTqmEbtvTBStZngMTV7gwtbSbNeLNmlNREOmwAcRWom9DVdU7pHqIoSrZHOpqp
+	zgIrx10v6OdtDKqcwh0RbKOvPSBPPqJNXW/A88mYNouptlZALCyBqT5AALgq+34O
+	rUlwAoJYE3hJsRJcpv9Hhxf9Q=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3n345xxxr8KajKA--.19285S2;
-	Sat, 12 Dec 2026 12:02:01 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBHJhJDxxxrP0yHOA--.55146S2;
+	Sat, 12 Dec 2026 12:02:11 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] HSI: hsi_char: separate reader mutual exclusion from RX completion flag
-Date: Sat, 12 Dec 2026 12:02:01 +0800
-Message-ID: <20261212040201.44333-1-zihengw03@163.com>
+Subject: [PATCH] media: vim2m: allocate platform_device dynamically to fix module-unload panic
+Date: Sat, 12 Dec 2026 12:02:10 +0800
+Message-ID: <20261212040210.44352-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,111 +61,87 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgD3n345xxxr8KajKA--.19285S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWF45Ww1ftr4xtFW5GF43GFg_yoWrXFWfpr
-	WUGay5ZF45JFZayFW8Wr45ur18trWxXwsrXrWkKwnxZ3W3ArsYyFyrCa4rKF4DArZ3Ar4U
-	KF15Kr4Yga1jqrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6GQDUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hnhMmscxznDlQAA37
+X-CM-TRANSID:_____wBHJhJDxxxrP0yHOA--.55146S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuryrWr13CFWfZF4fZrWUurg_yoW5WrWxpF
+	W0yFWY9rW8GF4UGws7Aw4DZFy5CwnxK34S9F4UAwna9a45Ar98JFWvyFyYy3WDJ3yxXa18
+	tw15Jr4xZF4DZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGrWwUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gPjNGscx0PFKAAA3k
 
-hsc_read() uses HSC_CH_READ both to exclude concurrent readers and to
-indicate an active RX request.  When a hardware break arrives,
-hsc_break_received() clears HSC_CH_READ before hsc_read() has finished
-dequeuing and copying the message, allowing a second reader to enter
-concurrently and later having its HSC_CH_READ bit cleared by the first
-reader.
+vim2m statically defines struct platform_device vim2m_pdev in the module's
+data section with .dev.release pointing to vim2m_dev_release() in the
+module's text section.
 
-Introduce HSC_CH_RX_PENDING to coordinate RX completion and HWBREAK
-flushing while keeping HSC_CH_READ strictly owned by hsc_read().
+When CONFIG_DEBUG_KOBJECT_RELEASE is enabled (as in Media CI virtme runs),
+platform_device_unregister(&vim2m_pdev) during rmmod schedules
+kobject_delayed_cleanup() on the embedded delayed_work timer inside
+vim2m_pdev after vim2m_exit() returns and the module is unmapped.  Once
+the timer fires, __run_timers() faults on the unmapped vim2m_pdev memory
+or device_release() jumps into unmapped module text at
+vim2m_dev_release(), causing a kernel panic.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+Allocate vim2m_pdev dynamically with platform_device_register_simple() so
+the device object and its built-in platform_device_release() callback
+outlive module unload cleanly.
 
-Fixes: 4e69fc22753f ("HSI: hsi_char: Add HSI char device driver")
+Verified in QEMU x86_64 with CONFIG_DEBUG_KOBJECT_RELEASE=y and
+CONFIG_KASAN=y: unpatched vim2m panics on the first rmmod, while patched
+vim2m passes 20 consecutive insmod/rmmod cycles cleanly.
+
+Fixes: 96d8eab5d0a1 ("V4L/DVB: [v5,2/2] v4l: Add a mem-to-mem videobuf framework test device")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/hsi/clients/hsi_char.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/media/test-drivers/vim2m.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/hsi/clients/hsi_char.c b/drivers/hsi/clients/hsi_char.c
-index a31cc1466..f6afab263 100644
---- a/drivers/hsi/clients/hsi_char.c
-+++ b/drivers/hsi/clients/hsi_char.c
-@@ -52,6 +52,7 @@
- enum {
- 	HSC_CH_OPEN,
- 	HSC_CH_READ,
-+	HSC_CH_RX_PENDING,
- 	HSC_CH_WRITE,
- 	HSC_CH_WLINE,
- };
-@@ -227,7 +228,7 @@ static void hsc_rx_completed(struct hsi_msg *msg)
- 	struct hsc_client_data *cl_data = hsi_client_drvdata(msg->cl);
- 	struct hsc_channel *channel = cl_data->channels + msg->channel;
+diff --git a/drivers/media/test-drivers/vim2m.c b/drivers/media/test-drivers/vim2m.c
+index 459fd4aed..421f86106 100644
+--- a/drivers/media/test-drivers/vim2m.c
++++ b/drivers/media/test-drivers/vim2m.c
+@@ -78,13 +78,7 @@ MODULE_PARM_DESC(multiplanar, "1 (default) creates a single planar device, 2 cre
+ #define dprintk(dev, lvl, fmt, arg...) \
+ 	v4l2_dbg(lvl, debug, &(dev)->v4l2_dev, "%s: " fmt, __func__, ## arg)
  
--	if (test_bit(HSC_CH_READ, &channel->flags)) {
-+	if (test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
- 		hsc_add_tail(channel, msg, &channel->rx_msgs_queue);
- 		wake_up(&channel->rx_wait);
- 	} else {
-@@ -280,12 +281,15 @@ static void hsc_break_received(struct hsi_msg *msg)
- 	for (i = 0; i < HSC_DEVS; i++, channel++) {
- 		struct hsi_msg *msg2;
+-static void vim2m_dev_release(struct device *dev)
+-{}
+-
+-static struct platform_device vim2m_pdev = {
+-	.name		= MEM2MEM_NAME,
+-	.dev.release	= vim2m_dev_release,
+-};
++static struct platform_device *vim2m_pdev;
  
--		if (!test_bit(HSC_CH_READ, &channel->flags))
-+		if (!test_bit(HSC_CH_RX_PENDING, &channel->flags))
- 			continue;
- 		msg2 = hsc_get_first_msg(channel, &channel->free_msgs_list);
- 		if (!msg2)
- 			continue;
--		clear_bit(HSC_CH_READ, &channel->flags);
-+		if (!test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
-+			hsc_add_tail(channel, msg2, &channel->free_msgs_list);
-+			continue;
-+		}
- 		hsc_msg_len_set(msg2, 0);
- 		msg2->status = HSI_STATUS_COMPLETED;
- 		hsc_add_tail(channel, msg2, &channel->rx_msgs_queue);
-@@ -434,8 +438,10 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
- 	hsc_msg_len_set(msg, len);
- 	msg->complete = hsc_rx_completed;
- 	msg->destructor = hsc_rx_msg_destructor;
-+	set_bit(HSC_CH_RX_PENDING, &channel->flags);
- 	ret = hsi_async_read(channel->cl, msg);
- 	if (ret < 0) {
-+		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
- 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
- 		goto out;
- 	}
-@@ -443,8 +449,9 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
- 	ret = wait_event_interruptible(channel->rx_wait,
- 					!list_empty(&channel->rx_msgs_queue));
- 	if (ret < 0) {
--		clear_bit(HSC_CH_READ, &channel->flags);
-+		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
- 		hsi_flush(channel->cl);
-+		clear_bit(HSC_CH_READ, &channel->flags);
- 		return -EINTR;
- 	}
+ struct vim2m_fmt {
+ 	u32	fourcc;
+@@ -1616,20 +1610,20 @@ static struct platform_driver vim2m_pdrv = {
+ static void __exit vim2m_exit(void)
+ {
+ 	platform_driver_unregister(&vim2m_pdrv);
+-	platform_device_unregister(&vim2m_pdev);
++	platform_device_unregister(vim2m_pdev);
+ }
  
-@@ -463,6 +470,7 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
- 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
- 	}
- out:
-+	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
- 	clear_bit(HSC_CH_READ, &channel->flags);
+ static int __init vim2m_init(void)
+ {
+ 	int ret;
+ 
+-	ret = platform_device_register(&vim2m_pdev);
+-	if (ret)
+-		return ret;
++	vim2m_pdev = platform_device_register_simple(MEM2MEM_NAME, 0, NULL, 0);
++	if (IS_ERR(vim2m_pdev))
++		return PTR_ERR(vim2m_pdev);
+ 
+ 	ret = platform_driver_register(&vim2m_pdrv);
+ 	if (ret)
+-		platform_device_unregister(&vim2m_pdev);
++		platform_device_unregister(vim2m_pdev);
  
  	return ret;
-@@ -643,6 +651,7 @@ static int hsc_release(struct inode *inode __maybe_unused, struct file *file)
- 	hsc_reset_list(channel, &channel->rx_msgs_queue);
- 	hsc_reset_list(channel, &channel->tx_msgs_queue);
- 	hsc_reset_list(channel, &channel->free_msgs_list);
-+	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
- 	clear_bit(HSC_CH_READ, &channel->flags);
- 	clear_bit(HSC_CH_WRITE, &channel->flags);
- 	clear_bit(HSC_CH_OPEN, &channel->flags);
+ }
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 -- 
 2.43.0
 
