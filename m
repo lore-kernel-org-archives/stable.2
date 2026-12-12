@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102279;
-	b=rEhHUwhXKsPa3F3UVc96F6vxzjV3JPDFtGVtO4TFyRKQ4GN1Aj7L5mjleSA79OdcQ1J9
-	 OVPQcCWUnTYHU4QouHCYD5IX/GTb9WkXKwKBIGNFcilY2fJp8UnDtll9Dz8uP2h6jT/MX
-	 Bl/1hBssFTDoPsNLFBfQKzJjPlcsosN9xuAkMlhNYjLCArfppwOn4PoXqCRRyHzQSrj7P
-	 YziC1OlSuKTGRKOzIh+tGVW0/p0cygVlBc4JCQosYMAR3Z93yeuULrB7VhNYhZif+ogY+
-	 Ez/SyHsGEKcKIaF5DHCYwpghhBJH0YebUPhsRpcyU6N30bjtXfbzikm1lmKW3/xaIEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102279;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-	b=r1eQPWPsCVsaoViF2hKUqTHeNPTuJv9N/cBfCP4v8B7SMv+DzknsbQn88Ehrnp29XWlc
-	 EdYk66Uiz2+XI2zT1e0+uPMi4rKgNC94WbTHawPLNH73cdg9gLRRAKrj9Xewf+s9cr3c0
-	 gzz60tqozy/Xmd9Q/uanEVGwVq+ovZPcJfDxdAlzJgw8UC7ERjWxaKvZAFToJiyQGY41v
-	 B5va3XBC5vqSB8bhu3KlaVBNual6K+1QSw9U3VhCT3wBggwrGez/AYe52LKAcMNUn7On5
-	 3oJNsb+wnMG2o4qbZx6nstgdjDKiYlevVLcwlpWXZDJTvNM+7Y6sstGcJWKjzWbALkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2+4lZPn;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797103694;
+	b=R95is9F+zLsiEna4Cgvzag0Z8WA0+N+L/8fPPSJKXeOPoplKX9yQEmISK5fuLANcGxWj
+	 jjPpURXG8OES4SAVdJq9Bg0vVFlqlzM/vH4SLcmpxOgeee79XCy9P+bOiHInKx6d/wuhS
+	 iXYN9jOGSYceqpL67Fx1pGPHbFkue2dENjhjN3UJZhlwlbKq/hM0wytmapxMu0ON/1hly
+	 rpG2DVjr/gUwUodPQR3l7D3ALeEhbPa+4UsyeciG2yM5jeQ3LSQ0q95I98ow2mOWWs4+D
+	 i8Meq4d9M7nWK1iJZa4e8cVBYXfEy7mKOSvWOTXCowl+vYUYV+ahNtNZxEOnYgh6bdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797103694;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=rdcH+FAO3f+ofUQZuU9j712atqlNmcAOk1W+/2X43Tc=;
+	b=0ouPmGqzBld6uKO0Yq4fggcieTbgQtnsr+p2x0PF3JnQjXxwbHlQRZu9LFV8U2L5jCRW
+	 /fPqNihOyWquFib4hjIcY5aVgRC9FLbuVWA1nTiScjzrCz3N/zZeaO9cva1Nzvv2izFLA
+	 hovPnTS06ESj/c/WdMt7wWvU5KhAAscuLhq+mJ4AOsKkgyektS2AnV8I+B81a7kcBtgYL
+	 9qOsJEpcUUhUsXaEWWzdCDD22vM/l6bcMtV3fCjQfxTWdkResea0wNis8h9gVwKFqW87X
+	 vsfLAAJz5a+dvR4ojPIKNMVkMGOjiAktmdouRFzpZeQZMCF/4WMvauhwYBfWB0nJ6Hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6RWeDGH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451CF606A31A;
+	Sat, 12 Dec 2026 19:28:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6RWeDGH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797103693;
+	b=oAsZvT6EmzBBaKLajRm1WkE0Xh9Xhr3085HJM0Ndg0WqY2LtM3nxCkFvvWEQy2gldzEf
+	 Yc3u9d25yAY9f+sC32Qph6nCN8f8XoBE84jtT6faUdUlzggEUq5go+bqCj4+TVXj3EJnq
+	 nFZgD/5OHbSCAWxcT79ziSUIMDgmVxdPCuPb4Xq7Xm5xzgwV8Yk4q+VQ5T9mf46e5qzY0
+	 IkN2duaXWTxYNXXGVSoJsjQhJk9djBlJIt1lQkbwesgkR9BozICrFxC/TvZq3j0cVkBS4
+	 6+huX8wd6DI2fy+DMtW8pIya8dPgLS9aQwlYtXIVvn5Vu3ChVZpK5QoFyb+0XppdopQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797103693;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rdcH+FAO3f+ofUQZuU9j712atqlNmcAOk1W+/2X43Tc=;
+	b=eNHenbMd2K3Xqy9PdjCAV/B4ixonPNn5chbY7Yg/KdAcPqak0nog+neKZtWPVwcHJk+C
+	 DMwLhXDJQWZ6FrjhhxCBdlLg5PhYuPmMsBs5bETRdG+T1NagysSp748H1qEKeMhWAQGxV
+	 chCGXvECz4Xpe0VA2/TcNwCGfSPsiFqYEPsoEs15jA8P7l6ZJl7ZSuACEo3EHe05U5mpg
+	 wS5zlyDJoMSvxhOVP4g9ZdpawSQHjGPE3QQ7bSYttOOyw2HUqBklBZCP0vH0mZc8Foyhk
+	 UqyyDF0xsM/gIa/amp8sS2nAm0qjdxp3IHYB8/3Afqpt8v0X+4N4AnPT6W0jSzxzQ4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC91606A33E
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AC91606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2+4lZPn
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so3176847eec.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:04:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797102277; x=1797707077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-        b=q2+4lZPnbNnuKSkTO5Xoc4vT4pgvK4t+oEu9ReA3eUwR0rZlYWHlvd6ABD+uokf7Uh
-         TuoSi8Y4/2hxTYbAKyMUf8OjBRJFxy+XBk3/pY8TXA6kSm/IwyPY00SQWxoionpnFfJL
-         ceC0xHZwmjaYwAxammzpollwJUHfUL4o6+YStpOalf61TXWRDkw13mP98OtGVpyLQFNr
-         McKNk8jIiAhnFq4W4rzcrt4u+PV37utIYRF+ZUEpssEJVClpnH33nliV+Z40/wKxI09v
-         xN5qOjlJaxH4l5Bjj+fYUFNk1qjG+o2qLLtMfTDo0UUqF1h5XKfgATQwpLTdXDxRWUj8
-         0FZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797102277; x=1797707077;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A164FtDY0JBH/aIsxIKdKUhku3KItMd7hAWzzA8CasE=;
-        b=KDeDDxFk+emouzHPTqNQKZmDFtRHSQOUzgASNRzUubCBTfJr32m3nUn2kwEQIguuvE
-         MxZwSz1mGtrKQFeM9lWEBkJqF9jT1gHf7aOqKlOlksESnuGsTuJSGUyOs//GOvEPql5R
-         sJyYGCfxvakOCl9tX7g/GSwhF9eGli+ObuYNRy9WOK9HIyOdT7f9JFVN6Ap42UJ0wOP9
-         k/n/Gt7phbLIULHD5z1bMsYORwUrIC5NVzgLT/sWu8n8PhHzFwHxotEjx0to4DkgIOOT
-         +CxLsN+2U41UiBydOwgRZjKYn9dxsi/FpiM1erLtJjngZq9XCQjPek9ghzfx2Q+pFi4B
-         LoCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFR3Rmdqc2YjieiyHjXGhbpCIbpw9yBwoQU6V4YSkYZCK1vBruviddtg1QumK7hA/LWGrbekq8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHv/frrFSLYsOrQs8ZH8rUeKzuO6PdXw8jhXPzdbZJDIpdw9ooO
-	+hs2TbciouLKLxGAufwQ5lrFE9JfCHJGCiElK5aAbwcPmL98tNEWloKuPwYj3y2P
-X-Gm-Gg: AZFdTZclX5u7uti9i/RDqIUuRNHouyfnqIyFK511zxviENZkWmNY6hjUjfP0Hj6nLsA
-	wH1nMA7lWNb9urzZHb9mJfquVvBgZqmq913+B2Bh3NAIKf4i2J7PjDXi0mtDZu7UpXkwIfYbQu1
-	Q5Gn4qOjp+HzfXqzv9vc9WUNsq+o+KCdPGiYfJgrS0mU3aL6JXl19PoNHz6RT5tbgRluIjYVm6s
-	HD9Ltw03wI/8Tphb6WDQgM/3wRhIsr6nbLIf9kSZ0SgBzjxtf0i0TClRHJrfFk86ySbUgfn0FRa
-	Wl3QbMF0tBN5YaYR5+9lp/unjKcsqFxnyFeTf+DWsGSqlzD4JpM94k8f3ouuIYSqlDEvIK0VfzY
-	e3ZaFY6QAHGpeFMACLMTDtiowgz0Tvlp8OxfCSQIDiG0ZcKKcu4EiR3Ce8RDAMeebrJTsTSUH2g
-	EovCrDAS67LpQx8QcBUHlbs6crdScOhbT/R/C3ingP29kdMI8SHvewGIP0VsQ6m2js+DcmjQkai
-	gQVlvyJnrYl9NMLH/LhftnNfYNZJSaIJz6gNUNF2YIlzJY2TJ3xjjTducAmGv0ARKGpujmN9UBg
-	GXYLSBRFtAIn9PTOe2FuZLUOxdQCTIBSdF4bfchfcIoQPShcIaRtBFM8hRZIrvqxoISxl7Y/NPZ
-	UP9C+OxiQy0hsAFFNItiofVwe6lqPmA2Kx6pLnhnzIEypur4YlUo0S/4=
-X-Received: by 2002:a05:7300:fb8a:b0:387:4e5c:397d with SMTP id 5a478bee46e88-389f6315e6bmr2951945eec.11.1797102277271;
-        Sat, 12 Dec 2026 11:04:37 -0800 (PST)
-Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm9701414eec.23.2026.12.12.11.04.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 11:04:36 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: linux-nvme@lists.infradead.org
-Cc: hare@kernel.org,
-	hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] nvmet-auth: fail the transaction when the hash was changed
-Date: Sun, 13 Dec 2026 02:04:17 +0700
-Message-ID: <20261212190417.45849-3-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212190417.45849-1-ihopenre@gmail.com>
-References: <20261212190417.45849-1-ihopenre@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E51A1F00936;
+	Sat, 12 Dec 2026 19:28:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797103693;
+	bh=rdcH+FAO3f+ofUQZuU9j712atqlNmcAOk1W+/2X43Tc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=g6RWeDGH6dZoHiyuVn35vTLvF1x9jXE6X+OX75HjHI/HVFHkUQAgStLqklSp3ADrL
+	 bXXdNpapU42KDsGniO1T7SsiXzfeNRi0RSDW2qfjOKlRq8mrEAsgpVuBd3Qw4b4aAH
+	 pbWnwmFxgDYSXYU1n5udYBlby+svSiR7yy3yUDuESf++xZFedgYVEzR3uVL40Vexo2
+	 GlMqdQN8WChzHfLk5GRn/tfM9QWEOliZVd5GnvRYmAvPyuktbE78b565OuaVPy5ktU
+	 iFgJCrVFiyfouusxdO9usdymDrY7qRp9MyXUhSE1zpgBIKOB2UgVOsFxmfW5nhdSD+
+	 7TpiPDoghqzSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7709D5303B;
+	Sat, 12 Dec 2026 19:28:12 +0000 (UTC)
+From: Ramon Nogueira via B4 Relay <devnull+ramon.echophase.com@kernel.org>
+Subject: [PATCH v4 0/2] fs/dax: fix PMD downgrade on PTE CoW and shared
+ read fault replacement
+Date: Sat, 12 Dec 2026 14:27:56 -0500
+Message-Id: <20261212-dax-shared-read-v2-v4-0-3de41170dc3a@echophase.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,156 +84,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32O3UrDQBBGX6XstSvd3TRtvGoUFZTEn4JaRWS6M
+ 8mu2KbuxjS15N1N4kVFRBgGDnxzvtkxT86SZ0eDHXNUWW+LVQvBwYBpA6ucuMWWmRzKUEghOEL
+ NvQFHyB0B8kpymCCM1DhSERJrD9eOMlv30qfnb/Yfi1fSZWfqEsb6snDbvrUSXY6dxEkShRcyA
+ ZXPNo9xeSZn8iG9r6+DzXGZju7q+e385fLmSmXv6fln6U7j6RLs22Heb10sWddVyd7237vtCD6
+ hQOgFCCSEKWlTrA142mvUT438U6P4kIuQVKZxjEEkf2uapvkCRNISeF8BAAA=
+X-Change-ID: 20261211-dax-shared-read-v2-a8da537939de
+To: Dan Williams <djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
+ Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, 
+ Goldwyn Rodrigues <rgoldwyn@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Alison Schofield <alison.schofield@intel.com>, 
+ Shiyang Ruan <ruansy.fnst@fujitsu.com>, 
+ "Darrick J. Wong" <djwong@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Ramon Nogueira <ramon@echophase.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797103692; l=5949;
+ i=ramon@echophase.com; s=20261211; h=from:subject:message-id;
+ bh=QsUIuvyuA1leqVsspIHgwMp9d7cfConi2jXbYVZVgho=;
+ b=3JOl9aABaC9sVXjzaIj4knd8lQzMypYafBTWRG6RGHEilTmXSo2FsBEn7FXbWTJN9Xub7KKFw
+ QL0sLe3n1VOCHDiC6tjTWL6K5kP8tLKbVPs/6P+Uy3af7OaWPLZqTFS
+X-Developer-Key: i=ramon@echophase.com; a=ed25519;
+ pk=tmzoYO1G402Qps9rZlcG4vaSDp0y0tqBrj+iSsGq93s=
+X-Endpoint-Received: by B4 Relay for ramon@echophase.com/20261211 with
+ auth_id=1837
+X-Original-From: Ramon Nogueira <ramon@echophase.com>
+Reply-To: ramon@echophase.com
 
-The hash negotiated for DH-HMAC-CHAP is kept per controller in
-ctrl->shash_id, but the challenge values belong to a queue:
-sq->dhchap_c1 is allocated with the digest size of the hash in use when
-the challenge is sent, and sq->dhchap_c2 with the one in use when the
-reply is received.
+This two-patch series fixes a pre-existing PMD-to-PTE CoW XArray bug
+exposed by testing v2, followed by the original fix to stop replacing
+existing shared DAX entries on read faults.
 
-nvmet_auth_negotiate() falls back to a hash offered by the host and
-writes it to ctrl->shash_id, so an AUTH_Negotiate on one queue changes
-the hash under a transaction which is in progress on another queue.
-If queue 0 got its challenge for SHA-256 and queue 1 then negotiates
-SHA-512, a DH-HMAC-CHAP_Reply with hl = 64 on queue 0 passes the length
-check and nvmet_auth_host_hash() reads 64 bytes from the 32 byte C1:
+1. Patch 1 ("fs/dax: downgrade PMD entry on PTE CoW write fault") fixes
+   a pre-existing bug introduced by commit e5d6df73302c ("fsdax: replace
+   mmap entry in case of CoW") and exposed by Alison Schofield's v2
+   testing. When a 4K PTE CoW write fault hits an existing real PMD
+   entry, dax_insert_entry() overwrote the canonical slot of the
+   multi-index PMD entry with an order-0 CoW entry without first
+   clearing its sibling slots or updating mapping->nrpages. Subsequent
+   reads of other pages in that PMD range then loaded the stale CoW
+   entry (hitting WARN_ON_ONCE in dax_folio_put() before Patch 2, or
+   VM_FAULT_SIGBUS with Patch 2), and eviction triggered
+   BUG_ON(inode->i_data.nrpages) in clear_inode(). Fix this in
+   dax_downgrade_pmd_entry() by splitting the locked PMD entry in place
+   with xas_try_split() down to a shift-0 leaf slot under
+   dax_read_lock()/dax_alive(), installing a locked order-0 DAX_EMPTY
+   entry before clearing sibling slots and waking PMD waiters.
 
-  BUG: KASAN: slab-out-of-bounds in nvmet_auth_host_hash+0x3ae/0x820
-  Read of size 64 at addr ffff8880034957c0 by task kworker/0:1H/94
-  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
-  Call Trace:
-   nvmet_auth_host_hash
-   nvmet_execute_auth_send
-   nvmet_tcp_io_work
-  Allocated by task 72:
-   __kmalloc_noprof
-   nvmet_execute_auth_receive
-   nvmet_tcp_try_recv_pdu
-   nvmet_tcp_io_work
-  allocated 32-byte region [ffff8880034957c0, ffff8880034957e0)
+2. Patch 2 ("fs/dax: do not replace existing shared DAX entry on read
+   faults") is the original v2 fix: restore cow = write && shared in
+   dax_insert_entry() so shared read faults do not zap other VMAs or
+   overwrite existing entries, with a minor comment wording fix noted by
+   Sashiko.
 
-The host does not have to be authenticated for this: a Connect for an
-I/O queue is accepted while the admin queue is still unauthenticated,
-and both queues take authentication commands.
+Testing:
+- Tested on arm64 and x86_64 QEMU VMs with XFS (-m reflink=1
+  -d su=2m,sw=1, mounted -o dax=always), CONFIG_FS_DAX_PMD=y,
+  CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_VM=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_XFS_DEBUG=y, and
+  CONFIG_FAILSLAB=y.
+- Exercised 4K CoW writes into PMD-mapped reflinked files across XArray
+  boundary offsets (0, 1, 31, 32, 63, 64, 65, 511), multi-page writes,
+  4 MiB files downgrading the second PMD [512..1023] with the first PMD
+  intact, concurrent readers, concurrent 4K CoW writers and concurrent
+  PMD contenders under radix_tree_node failslab (GFP_NOWAIT retries),
+  concurrent pwrite(2) + 4K CoW mmap writes, fatal-OOM rollback
+  (failslab with ignore-gfp-wait=0 verifying intact PMD rollback and
+  successful retry), dirty-PMD dax_flush()/mark clearing under XFS
+  always_cow=1 with concurrent fsync(), shared read ping-pong (0 extra
+  minor faults, PMD preserved), non-CoW PMD writes, and clean umount
+  with zero LOCKDEP/VM/XFS/dmesg warnings.
+- Compile-tested fs/dax.o with W=1 on arm64 and x86_64 for both
+  CONFIG_FS_DAX_PMD=y and CONFIG_FS_DAX_PMD=n.
+- Model-checked the XArray split/clear/rollback sequence against
+  lib/xarray.c (tools/testing/radix-tree with ASan, UBSan, and
+  XA_DEBUG) across orders 1..13 and XA_CHUNK_SHIFT 6/4/3 (~167k
+  scenarios, 0 failures, 0 leaked nodes).
 
-Remember in the queue which hash its challenge was generated for, and
-fail the transaction with "hash unusable" when the controller uses
-another one by the time the reply, the Success1 request or Success2
-arrives.  These are all the places where C1, C2 and the session key are
-used.  Success2 is the last message from the host, which does not read
-a Failure1 after it, so a mismatch there ends the transaction with
-Failure2.  The buffer length for Success1 is checked against the hash
-of the transaction, so that the host gets the Failure1 rather than an
-"invalid field" error.  The check relies on ctrl->auth_lock to keep
-ctrl->shash_id stable while a command is processed.
+Known pre-existing limitation:
+- If two reflinked files map the same shared extent at mixed PMD and
+  PTE orders (whether a peer still holds a compound PMD folio when the
+  downgraded file re-faults neighboring pages as PTEs, or a peer later
+  PMD-faults over an extent already mapped as PTEs), dax_associate_entry()
+  and dax_folio_init() hit pre-existing order-mismatch handling on the
+  shared folio (reproducible on base-commit below as well, as with any
+  mixed PMD/PTE mapping of a shared extent).
 
-This was found by code review with the help of an AI coding assistant
-(Claude), which also drafted this patch. The out-of-bounds read was
-reproduced under KASAN over nvmet-tcp on v7.4-rc3 and no longer shows
-with this patch applied.
-
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Signed-off-by: Ramon Nogueira <ramon@echophase.com>
 ---
- drivers/nvme/target/fabrics-cmd-auth.c | 35 ++++++++++++++++++++++++--
- drivers/nvme/target/nvmet.h            |  1 +
- 2 files changed, 34 insertions(+), 2 deletions(-)
+Changes in v4:
+- Patch 1: rewrite dax_downgrade_pmd_entry() to split the locked PMD
+  entry in place with xas_try_split() inside dax_fault_iter(), resolving
+  the issues flagged by Sashiko on v3:
+  * No longer aborts a live CoW iomap with written == 0 on the normal
+    or allocation-retry path (fatal OOM or a dead DAX device still
+    fails the fault like every other dax_fault_iter() error).
+  * Never drops i_pages.xa_lock with the PMD range empty before waking
+    PMD waiters (avoiding PMD fault livelock and tearing down a newly
+    installed private PMD), while keeping all split slots locked across
+    xas_nomem() retries and restoring the original PMD on fatal OOM.
+  * Hold dax_read_lock() and check dax_alive(dax_dev) across the
+    downgrade's unmap, dax_flush(), and dax_disassociate_entry() calls
+    to serialize the downgrade itself against concurrent kill_dax() /
+    memunmap_pages().
+- Both patches: update Cc: stable tags to note that Patch 1 uses
+  xas_try_split() (v6.15+) and both patches need adjustments for <= 6.14
+  so Patch 2 is not backported alone.
+- Patch 2: no code changes since v3 (stable tag note only).
+- Link to v3: https://patch.msgid.link/20261212-dax-shared-read-v2-v3-0-16e3fcd7d492@echophase.com
 
-diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
-index 7b35757c00dc..88793a584b79 100644
---- a/drivers/nvme/target/fabrics-cmd-auth.c
-+++ b/drivers/nvme/target/fabrics-cmd-auth.c
-@@ -47,6 +47,15 @@ void nvmet_auth_sq_init(struct nvmet_sq *sq)
- 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
- }
- 
-+/*
-+ * Tell whether the controller still uses the hash that the challenge of the
-+ * transaction on this queue was generated for.
-+ */
-+static bool nvmet_auth_hash_unchanged(struct nvmet_req *req)
-+{
-+	return req->sq->dhchap_hash_id == req->sq->ctrl->shash_id;
-+}
-+
- static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
- {
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
-@@ -381,6 +390,26 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
- 			NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
- 		goto done_kfree;
- 	}
-+	/*
-+	 * The challenge values of this transaction have the length of the
-+	 * hash they were generated for.  Any queue can make the controller
-+	 * switch to another hash, so do not go on with a different one.
-+	 */
-+	if ((data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_REPLY ||
-+	     data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2) &&
-+	    !nvmet_auth_hash_unchanged(req)) {
-+		req->sq->authenticated = false;
-+		req->sq->dhchap_status = NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
-+		/*
-+		 * Success2 is the last message of the host, it does not read
-+		 * a Failure1 afterwards, so end the transaction right here.
-+		 */
-+		if (data->auth_id == NVME_AUTH_DHCHAP_MESSAGE_SUCCESS2)
-+			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE2;
-+		else
-+			req->sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_FAILURE1;
-+		goto done_kfree;
-+	}
- 
- 	switch (data->auth_id) {
- 	case NVME_AUTH_DHCHAP_MESSAGE_REPLY:
-@@ -478,6 +507,7 @@ static int nvmet_auth_challenge(struct nvmet_req *req, void *d, u32 al)
- 	req->sq->dhchap_c1 = kmalloc(data->hl, GFP_KERNEL);
- 	if (!req->sq->dhchap_c1)
- 		return -ENOMEM;
-+	req->sq->dhchap_hash_id = ctrl->shash_id;
- 	get_random_bytes(req->sq->dhchap_c1, data->hl);
- 	memcpy(data->cval, req->sq->dhchap_c1, data->hl);
- 	if (ctrl->dh_tfm) {
-@@ -504,6 +534,8 @@ static int nvmet_auth_success1(struct nvmet_req *req, void *d, u32 al)
- 	data->auth_id = NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1;
- 	data->t_id = cpu_to_le16(req->sq->dhchap_tid);
- 	data->hl = hash_len;
-+	if (!nvmet_auth_hash_unchanged(req))
-+		return NVME_AUTH_DHCHAP_FAILURE_HASH_UNUSABLE;
- 	if (req->sq->dhchap_c2) {
- 		if (!ctrl->ctrl_key) {
- 			pr_warn("ctrl %d qid %d no ctrl key\n",
-@@ -533,7 +565,6 @@ static void nvmet_auth_failure1(struct nvmet_req *req, void *d, int al)
- 
- u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
- {
--	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	u32 al = le32_to_cpu(req->cmd->auth_receive.al);
- 	u32 min_len;
- 
-@@ -547,7 +578,7 @@ u32 nvmet_auth_receive_data_len(struct nvmet_req *req)
- 	case NVME_AUTH_DHCHAP_MESSAGE_SUCCESS1:
- 		min_len = sizeof(struct nvmf_auth_dhchap_success1_data);
- 		if (req->sq->dhchap_c2)
--			min_len += nvme_auth_hmac_hash_len(ctrl->shash_id);
-+			min_len += nvme_auth_hmac_hash_len(req->sq->dhchap_hash_id);
- 		break;
- 	default:
- 		min_len = sizeof(struct nvmf_auth_dhchap_failure_data);
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index b87a96a8de7f..d45092a09155 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -169,6 +169,7 @@ struct nvmet_sq {
- 	u8			sc_c;
- 	u8			dhchap_status;
- 	u8			dhchap_step;
-+	u8			dhchap_hash_id;
- 	u8			*dhchap_c1;
- 	u8			*dhchap_c2;
- 	u32			dhchap_s1;
--- 
-2.53.0
+Changes in v3:
+- Add Patch 1 to downgrade existing PMD entries on PTE CoW write faults,
+  fixing the SIGBUS reported by Alison Schofield (and the accompanying
+  mapping->nrpages leak).
+- In Patch 2, update the dax_insert_entry() comment from "on a read
+  fault" to "on a non-CoW fault" (per Sashiko review) and note the
+  stable backport dependency on Patch 1.
+- Link to v2: https://patch.msgid.link/20261211-dax-shared-read-v2-v2-1-8e41cba1deda@echophase.com
+
+Changes in v2:
+- No code changes; resend uncorrupted via b4 (v1 was line-wrapped by Gmail's REST API).
+- Pick up Reviewed-by from Jan Kara.
+- Add Alistair Popple and Alison Schofield to recipients.
+- Link to v1: https://patch.msgid.link/CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com
+
+---
+Ramon Nogueira (2):
+      fs/dax: downgrade PMD entry on PTE CoW write fault
+      fs/dax: do not replace existing shared DAX entry on read faults
+
+ fs/dax.c | 172 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 157 insertions(+), 15 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261211-dax-shared-read-v2-a8da537939de
+
+Best regards,
+--  
+Ramon Nogueira <ramon@echophase.com>
+
 
