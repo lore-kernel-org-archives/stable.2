@@ -1,79 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070953;
-	b=ttaUdC1KPxC9yF95dPPhtGIhzvSx/FMnsZeE7aeeMd6LiCRXX0Z+CUQs9k+2Wx4ihCAA
-	 IlbdaIg9kGV6gWk+OZ07YioyxtqhGL+xNAsxz9wV+6O1dc1RWkBDo1EMDJ6FEgDWyor2I
-	 9KRCQlRYVSNEZHa2+ajEnZkLQ9aluPur07RHu5U/bAG9gNxIosQ4CnDN53r+iU0KEy9yX
-	 Jjm0YDqV7rYYAuu99Lv60z1094vN/k6RU66uGdX0ya8fBR93cMdeSeoqKLiYmRdFMlj11
-	 9cpx5blCc1NeYlHAVoFgQqOh9AbC5Z6svCvmQaoHmLGxkOZ9qBnGFkjKtCfspuz1BDA==
+	t=1797071002;
+	b=f0TXP5MI4mDfnq7lnWNaEokXcghkPtSWJswaZQvnNvXatnqPhyueLvm37SDI+WbpW4yN
+	 wsu4BvxR1p6TbhVF9j2gPln0POGnAEIKH8/wcAVodtWYLF9DdszyOqLxh2+lcm+LS16Rh
+	 cU11rLTrffYrql5fEEg3wSkTFKUZn4ULDhngEUVzLVnILTHfRrCu/tk2Uh+xacDneWm6V
+	 HXKHTc2vf8V6dDx7CsuQRL5aD5jlO9EMZt9Lu9dIPsyE+L7/gqkx2Zyv3i2oAzVivc8C8
+	 xnvqBnlt6I+xxczeD8cmtNgWNdN8R3qxOgLlVKt4oJkQrGvLYKZ1uc7Ne6vj1efKdhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070953;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=7vEsDH6YXRx0avP+Dy5bjSeHl3gpagHOKP/VuKSS6Fk=;
-	b=N1RJ3qHXtEDJMRPimYMq/s3J9xxnGobn+A7D8DseH1TyNkVnKCGefXt+weV16bLul+r8
-	 jrpFZ95Spm/gMkS0IMMkqAAB3HDiFiZbLWw3pHbmDQ51nH/duiWPjLWGQ0vJh4Du2WPmN
-	 kdIaLmW3JMnima9vVgC0QxE//pC17owNOHa9c6tDXuP6FeUPlyvzRjqf/7SLbY//U8epj
-	 CHXOHfDg+fZAbjagoKsugg7nTl/op0oiNydu3/4JWkWc+Tg8lhz7MgXI1LzQSKIRb0Ajm
-	 cfAvtBUf9No/ssN86N5+dLusngODaj+y/6xQ5ZmQghU1jvrbzGF8eM/QnNF0s1NVTRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071002;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=;
+	b=YccqjQVUYXeHqB8L9P8k6TSQsIKY0GIikNKHwqX7iabNmyXU5wFPdwuAigSQpgI5ONdP
+	 15uXRXqlcaxDy6/n/37O9LgmJIo2fs59gFTue97eha91thuzIhAkFiFJojElWlwRxmN84
+	 xChPE8LjzRgEeGOUm7Zrv6pR8rb7n5JVTHEL5lzldDiqDFqO0nzP/x0fFjyINleSMZsuG
+	 cSamq0jvsvS3NdzNDIk+FkoGUaK3Ia362oaqPkvm3zH1ZujYZ85wRSVE7+e+bk4alPPjx
+	 lO/vCZuJ1pSTyRc/G/4320HjDcAkxklAlCHLWTBaUdYFINzenm+gpC44peSx1hSBAyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM1j3jAx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnTgk72f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B87E606A32D;
-	Sat, 12 Dec 2026 10:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C144606A327;
+	Sat, 12 Dec 2026 10:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM1j3jAx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CD31F00936;
-	Sat, 12 Dec 2026 10:22:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mnTgk72f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C031F01562;
+	Sat, 12 Dec 2026 10:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797070953;
-	bh=7vEsDH6YXRx0avP+Dy5bjSeHl3gpagHOKP/VuKSS6Fk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GM1j3jAx5G2ybGORJxeh9CpNdmW+6tJbYblzkbusMRQe+wZQHm+J9NYXBPvVXXTPr
-	 EvgfzWa0GxenciOGCaEE7zv6I5eU6DcnfWhYac/HSmkvZxPnCIe3jI+0hycgTyANbk
-	 75J9A3/l7uvVgeKvch24hY2Lte3sQO8QWcErBcdFZsAw1G+MgXbf5ONDG+kCAULiZr
-	 Y3rmn4BMPvl1EwKI+iARcav5hsehTG+jgBJjMyIuNj0xIG5riHKc2H/BfuZpVJU7LI
-	 iqLLx6D9JM/CDzlSXUFeHOVZl8xUW4I//OSVuV9zA7lwpAyp1YiG/rAmaR8KyriHmm
-	 ec16ef6rqeEXQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xcKFK-0000000AUcM-2OwG;
-	Sat, 12 Dec 2026 10:22:30 +0000
-Date: Sat, 12 Dec 2026 10:22:30 +0000
-Message-ID: <86jylevlw9.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: sesame_h@qq.com
-Cc: Oliver Upton <oupton@kernel.org>,
-	Cornelia Huck <cohuck@redhat.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Ben Horgan <ben.horgan@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org,
-	Minhang Zhang <zhangminhang@kylinos.cn>
-Subject: Re: [PATCH v4 2/3] KVM: arm64: Discard guest deferred errors when RAS is hidden
-In-Reply-To: <20261211-kvmarm-resend-v2-20261208-v4-2-a0e7d79a6ac0@qq.com>
-References: <20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com>
-	<20261211-kvmarm-resend-v2-20261208-v4-2-a0e7d79a6ac0@qq.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797071001;
+	bh=AhoDVssUlpoCZRBjM/ReP44EPb4wqtQAZv6SgGlMhq4=;
+	h=From:To:Cc:Subject:Date;
+	b=mnTgk72fCy4tG8I4+8TU34WmjXEEVpOkvMrqNqgCQpqfaWcefVV41uFWKxlKHb3Oa
+	 R2IfxBMM+VpJYtG7guxh2zmBt10YAqkrrNTf5gFndZzAq+ZpsG+xNqDdgooa3cxz+D
+	 nFLGHxw0nW0fhpkOz2ZNBmObyThtD/NEycbO/AktZ5ouBRIyTtDvcFSNDoSEMU3Va1
+	 aFN0BtPP+N+I+j3KDP99mhQkiuoWwAWh9dmd45njqpK2jqBjjd7hXu8gYbqwUNTfJ9
+	 C9oTrczFmuAYHLq4xeY6QJ23CghS5szARZkmpzThZfzu5Nxd8HF/bwM3E9Jj2QG7lC
+	 QyLTF+f4LSnXg==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] f2fs: fix to add missing trace_f2fs_writepage()
+Date: Sat, 12 Dec 2026 18:22:55 +0800
+Message-ID: <20261212102255.1236734-1-chao@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,141 +57,34 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sesame_h@qq.com, oupton@kernel.org, cohuck@redhat.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, james.morse@arm.com, ben.horgan@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org, zhangminhang@kylinos.cn
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 06:32:28 +0000,
-Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org> wrote:
-> 
-> From: Minhang Zhang <zhangminhang@kylinos.cn>
-> 
-> On a RAS-capable host, userspace can hide FEAT_RAS from the VM. KVM
-> still switches VDISR_EL2 in that case. Outside the nested vSError path,
-> the hardware value is saved in the DISR_EL1 slot and restored on the
-> next entry.
->
-> Do not preserve this deferred error state for a guest that is not
-> exposed to FEAT_RAS. Skip sampling VDISR_EL2 on exit and explicitly
-> clear the hardware register on entry, rather than restoring a saved
-> value. Keep the host capability check before accessing the register.
-> 
-> Apply this rule only to guest contexts. nVHE uses the same return-state
-> helpers for the host, whose state must remain independent of the
-> running VM's advertised features.
+From: Chao Yu <chao@kernel.org>
 
-This looks wrong.
+We missed to add trace_f2fs_writepage() in f2fs_write_cache_folios(), fix
+to add it.
 
-The host takes SErrors directly, as HCR_EL2.AMO==0 when running the
-host in a non-VHE configuration, and therefore an SError is never
-deferred (and HCRX_EL2.TMEA is 0 at all times).
+Cc: stable@vger.kernel.org
+Fixes: ea3356a5f783 ("f2fs: support large folio writeback")
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+ fs/f2fs/data.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> Leave the userspace register
-> interface and vSError injection unchanged.
->
-> Fixes: 1fab657cb2a0 ("KVM: arm64: Make ID_AA64PFR0_EL1.RAS writable")
-
-Err... no. That's really not it. Don't put random Fixes: tags,
-please. All this code firmly emanates from 18fbc24707db71.
-
-> Signed-off-by: Minhang Zhang <zhangminhang@kylinos.cn>
-> ---
->  arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> index 4a008c8a696b..6cf4c503bcad 100644
-> --- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> +++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-> @@ -211,6 +211,10 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
->  	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
->  		return;
->  
-> +	/* Discard the guest's deferred error state if RAS is hidden. */
-> +	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
-> +		return;
-> +
-
-This is redundant with the previous check. The whole thing can be
-written as:
-
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index a8689144c8e65..d983c90583b53 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -222,12 +222,12 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
- 	if (!has_vhe() && ctxt->__hyp_running_vcpu)
- 		ctxt->regs.pstate	= read_sysreg_el2(SYS_SPSR);
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index 9e929ed1a04b..4044e05f1ee5 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -4875,6 +4875,8 @@ static int f2fs_write_cache_folios(struct address_space *mapping,
+ 				goto retry_out;
+ 		}
  
--	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
-+	if (!(ctxt_has_ras(ctxt) && ctxt_is_guest(ctxt)))
- 		return;
- 
- 	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
- 		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
--	else if (ctxt_has_ras(ctxt))
-+	else
- 		ctxt_sys_reg(ctxt, VDISR_EL2) = read_sysreg_s(SYS_VDISR_EL2);
- }
- 
-
-This also has the benefit of not accessing VDISR_EL2 for the host (as
-per my above comment), and saves a few traps into the host hypervisor
-when running under NV.
-
->  	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
->  		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
->  	else if (ctxt_has_ras(ctxt))
-> @@ -364,7 +368,9 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
->  	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
->  		return;
->  
-> -	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
-> +	if (ctxt_is_guest(ctxt) && !ctxt_has_ras(ctxt))
-> +		vdisr = 0;
-> +	else if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
->  		vdisr = ctxt_sys_reg(ctxt, DISR_EL1);
->  	else if (ctxt_has_ras(ctxt))
->  		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
-
-This seems just as flawed, as there is nothing to do for the host as
-HCR_EL2.AMO==0, and therefore VDISR_EL2 has no effect on anything
-(virtual SErrors are disabled).
-
-All there is to do is to make sure that in the case of a guest that is
-not exposed to RAS, its view of DISR_EL1 is wiped clean, which is the
-only thing that actually needs fixing (everything else can be regarded
-as a performance improvement):
-
-@@ -375,15 +375,16 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
- 	write_sysreg_el2(ctxt->regs.pc,			SYS_ELR);
- 	write_sysreg_el2(pstate,			SYS_SPSR);
- 
--	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
-+	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN) ||
-+	    !ctxt_is_guest(ctxt))
- 		return;
- 
--	if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
-+	if (!ctxt_has_ras(ctxt))
-+		vdisr = 0;
-+	else if (!vserror_state_is_nested(ctxt_to_vcpu(ctxt)))
- 		vdisr = ctxt_sys_reg(ctxt, DISR_EL1);
--	else if (ctxt_has_ras(ctxt))
--		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
- 	else
--		vdisr = 0;
-+		vdisr = ctxt_sys_reg(ctxt, VDISR_EL2);
- 
- 	write_sysreg_s(vdisr, SYS_VDISR_EL2);
- }
-
-Thanks,
-
-	M.
-
++		trace_f2fs_writepage(folio, DATA);
++
+ 		/*
+ 		 * Checked after the retry block, so that it also covers cp_error
+ 		 * being set while the folio lock was dropped for f2fs_balance_fs()
 -- 
-Without deviation from the norm, progress is not possible.
+2.49.0
+
