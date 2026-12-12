@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087831;
-	b=Ng4Mx+QmqvAmQ/tr0lKGqTXZuat7HhQ4fQDSS79oN4ZQhPuun6oJYFNiPDRHTnOlZknO
-	 QFmBTB6w2GsixGHcIRgA55/fv/Jwtq0/XVyxHJjUiQA3GVTvTIdYdJeQxCvuGSJp5buyv
-	 1QrkhLyiPXXQ/l+mFW/IIRMLqn82/IGYwlUYrS4+Vs0OB3iXr3XIPg2VPYyoXC/xGdrnl
-	 jQKKqO1SwyTPRbWUKRTHn0B8pOkBq9q1G8n/p/KZU0IeS1lwFRGnVkscvtlbqzMspLK9g
-	 Xno/2vfFHyCVDm2U7f+IVyfm9dvp4tC/egTu4WfY+0gdPic2wOtWVFoYX+FSZn3xtXA==
+	t=1797087885;
+	b=MG1hgA+DfrUcVt0YbIxZYN1bn45uXz+BU64gIM5aV+tGYkWFAeyiEbiI3DL5+wAbmAmV
+	 hPER4s6VAeHxaSn0NVknrdNyZsr24ASeGXLIS8EK1KFbFdJ4XZToUVNS2sLu7UxSto1VG
+	 y+wz2xGcQEvYEjjcMIpkcOAmaphoWflrKhKnLfPKL19x6Ma9mq1QOlFJ52/WFIdRU43Bo
+	 36IvAr84D+qrpUP1DdvYRfGiSeX6am7qfSDXzcSoXYC1o60poeA2ZHj97Ll4VtV33oAQd
+	 nbTQyMMwvWcZwuZy3IJFMDJ9n/TkgZC4GdlZkHo+A+Yeq8qBJkG8SN6Ud9AnKoLJ8CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087885;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
-	b=vYB4aNCGNW47BCaiwUuOEQxbInInrs4FmxV/ZNj/LqwJdCHVuL9zRZIy26pJa/UPe4eM
-	 rcGXFkDxx5xIbdT40GBQTYs+VtuC8K4cm9Alz9oFJQk0w8G4LVbF2RH4JGuiuBzz8jru+
-	 7yn7uLi+IvDyU9ayd7ccxJtGrl3iNMl2r7x+QpwL0c4A8KQz0jbnD5gxT7JOzwbi37JK4
-	 xWyxqiNQpfa/7BIKa+6i55DOWZaIP7RA0YZI4dkoPOGvzMflLFHAOos5211pNuwqg2Dka
-	 6+stpSEDleDLqqTqUQmVNWivWoqemQ2U4JQEf6WBKMy4Gz5mP2qP1TuTfgPRY5p5SxA==
+	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
+	b=TXlSER3sqIS/IK+vJzveCGemRGUFW+S48Dm8zfxtLgOw9qHHqQ9azgTNsYcjRpbhWlry
+	 qy8815o3Uv8G9VVZaP9fPlZxd4PsaR8RIQwrpmP7Z8444so1iXNvavim5UobASo4Wpn5B
+	 9q/0kpc7dy5voRHs75KUkKWGJrAGVEhbCOc0oF3kzs8fExW0+0AsE8uwKodbXEMf79iER
+	 9Uu3tL3wVGQgaTG6MYHpCIuVVJZ/+w69+o37Ll0kqT8KA2UPJK5NeipzSXl67H7sghojP
+	 XWz17MUTLzmRVrpcn9D3cwL9Jso+OUZh465qojeyKXipuQ89qrrHswBLNN+41mD2ZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dRtLWVaw;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB550606A325;
-	Sat, 12 Dec 2026 15:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB550606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA5A606A331;
+	Sat, 12 Dec 2026 15:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA5A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dRtLWVaw
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06b537;
-	Sat, 12 Dec 2026 23:03:45 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06d49e;
+	Sat, 12 Dec 2026 23:04:40 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+To: Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion before sysfs
-Date: Sat, 12 Dec 2026 23:03:43 +0800
-Message-ID: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] wifi: nxpwifi: set adapter->wiphy before wiphy_register()
+Date: Sat, 12 Dec 2026 23:04:34 +0800
+Message-ID: <20261212150435.3848481-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,103 +56,73 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac80fc103a1kunm7feb5a9a120f59
+X-HM-Tid: 0aa26ac8e69803a1kunm692c264812100e
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSE5LVkIaHUxKTEJJS0hDGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh5LVkodTkMaQhpNQx4YTlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Gf5SL6n61v7v13PGgJ6fWtD4LNi7hBGB74z1qBdXPqomLPpEiPCgrNsMVyYllRtMWa0dQBxO1R80xNuAEc3XxVvwkr7kWGTVzISHYeRZhvgqVDjvqVxeqpA4MHxXOBxn/Htut7n8mOtjWviheVD6kj74fvudIktsYygr6WdOIXs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
+	b=dRtLWVawRP30AjU+T3ELpKND1VHD8UEQmx7zBOIPPztYxlIbHN/OxJe2HGdVPowx5VF+Wqkq8TMKh62q4eBmUgy6IrQ+5aRmwxot7ZVe6iDRP4rfO4DFAtIYHlTYWq0KKt+cSi6iubJAxHFXolgJ4eYSUASkzMj6StwBjpw8gHk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
 	h=date:mime-version:subject:message-id:from;
 
-hid_go_cfg_probe() creates the gamepad configuration attribute group,
-registers the multicolor LED class device and adds the RGB attribute
-group before drvdata.led_cdev is assigned and
-drvdata.send_cmd_complete is initialized. The sysfs files and the LED
-device are usable as soon as the registration calls return, so a
-process that reads a top-level attribute or writes the LED brightness
-in that window reaches the driver callbacks with the fields not set up.
+nxpwifi_register_cfg80211() calls wiphy_register() and only assigns
+adapter->wiphy afterwards. wiphy_register() publishes the wiphy and drops
+rtnl_lock() before it returns, so nl80211 commands can reach the driver
+while adapter->wiphy is still NULL. The driver then runs four synchronous
+nxpwifi_get_802_11_snmp_mib() commands that sleep waiting for the
+firmware, and regulatory_hint() when a region code is set; that keeps
+the window open.
 
-hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
-lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
-read is reported at offsetof(struct led_classdev_mc, subled_info), and
-the callback then oopses. mcu_property_out() waits on the all-zero
-drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
-CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
-prev is NULL." and a BUG in lib/list_debug.c; without the list checks
-it faults in list_add_tail().
+On a 2x2 chip, NL80211_CMD_SET_WIPHY with antenna settings reaches
+nxpwifi_cfg80211_set_antenna(), which dereferences
+adapter->wiphy->bands[band] and crashes on the NULL pointer.
 
-Assign drvdata.led_cdev and initialize the completion before the first
-registration. Both only reference the static go_cdev_rgb object and the
-global drvdata, so nothing else depends on their old position, and the
-error paths still return directly as before.
+Assign adapter->wiphy before wiphy_register() so the cfg80211 callbacks
+always see the wiphy, and clear it again in the error path of a failed
+wiphy_register().
 
-Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
-Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
+Fixes: 73b01e57ed3e3d6102c0cbcb21f62086c5429437 ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
-DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
-with a configfs f_hid
-gadget that presents the gamepad interface. An environment stub sets
-the IN endpoint address the driver expects and answers
-hid_hw_output_report() the way the device would; a kprobe holds
-led_classdev_register_ext() in the publish window for 3 s while a
-process on the second CPU reads product_version and writes the LED
-brightness.
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 nxpwifi
+sources built out of tree and a fake-transport stub module that runs the
+firmware handshake and calls the exported nxpwifi_add_card(). The
+unmodified nxpwifi.ko registers under an 8 s kretprobe window after
+wiphy_register(), and a userspace NL80211_CMD_SET_WIPHY is sent from the
+other CPU. Unpatched, 3/3 runs report BUG: KASAN: null-ptr-deref in
+nxpwifi_cfg80211_set_antenna() (Read of size 8 at 0x1a0) followed by an
+oops. With this patch applied, the same command is delivered inside the
+window and completes with no report. The changed object builds with no
+new warnings (default and W=1) and checkpatch --strict is clean. On
+master the patch applies with offsets; it was not built there.
 
-- unmodified driver: 5/5 runs with both triggers inside the window;
-  the read reports spinlock bad magic, "list_add corruption. prev is
-  NULL." and "kernel BUG at lib/list_debug.c:25" with
-  __wait_for_common <- mcu_property_out <- version_product_mcu_show,
-  and the write reports "BUG: KASAN: null-ptr-deref in
-  hid_go_brightness_set" (8-byte read at 0x2c8,
-  offsetof(struct led_classdev_mc, subled_info)).
+ drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-- with this patch applied: no report in 3/3 runs; in the two runs that
-  repeated the completion trigger with the matching fixed module, both
-  triggers completed inside the window (the product_version read
-  returns 0, so mcu_property_out() went through the wait; the
-  brightness write succeeds).
-
-The module builds with no new warnings before and after the patch
-(default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
-(292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
-patch applies.
-
-A reproducer is available privately on request.
-
- drivers/hid/hid-lenovo-go.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/hid/hid-lenovo-go.c b/drivers/hid/hid-lenovo-go.c
-index 318b115..026b2c9 100644
---- a/drivers/hid/hid-lenovo-go.c
-+++ b/drivers/hid/hid-lenovo-go.c
-@@ -2365,6 +2365,8 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
- 	hid_set_drvdata(hdev, &drvdata);
- 	drvdata.hdev = hdev;
- 	mutex_init(&drvdata.cfg_mutex);
-+	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
-+	init_completion(&drvdata.send_cmd_complete);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
+index 473e813..c0a6d49 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
++++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
+@@ -3910,6 +3910,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
  
- 	ret = sysfs_create_groups(&hdev->dev.kobj, top_level_attr_groups);
- 	if (ret) {
-@@ -2386,10 +2388,6 @@ static int hid_go_cfg_probe(struct hid_device *hdev,
- 		return ret;
- 	}
+ 	set_wiphy_dev(wiphy, priv->adapter->dev);
  
--	drvdata.led_cdev = &go_cdev_rgb.led_cdev;
--
--	init_completion(&drvdata.send_cmd_complete);
--
- 	/* Executing calls prior to returning from probe will lock the MCU. Schedule
- 	 * initial data call after probe has completed and MCU can accept calls.
- 	 */
++	adapter->wiphy = wiphy;
+ 	ret = wiphy_register(wiphy);
+ 	if (ret < 0) {
+ 		nxpwifi_dbg(adapter, ERROR,
+@@ -3947,6 +3948,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
+ 	return ret;
+ 
+ err:
++	adapter->wiphy = NULL;
+ 	wiphy_free(wiphy);
+ 	return ret;
+ }
 -- 
 2.43.0
 
