@@ -1,77 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059592;
-	b=gaMOLEj/ywZSh4Uq97v24DXH+EQXq8hb17r+Z0CNP1jBg/R9sgNPrySL94J8LsGb0DPu
-	 +LG6tgq+shpkmRVk0/C1Ovj8d3fqZY+bpL52ENgg0Qt2pawuF4PQx70FqrQtE71hyXVQU
-	 0yManIMRaMT2KPWTORPAHU/YYQckmxs0t2XfooA2WkNCY7d+/AJNVTJTmyw4a9ecHMtMY
-	 jx34plj7hyCGcRQsvArBwb9XpWeUX6ysaPRTPFMmp2pQnXEE2uGvjFetSHW84BtFgRnm4
-	 PVnAR31DZJgPWKFqpxnDhphtZvN/riVlhlOwJkDV322YM73TRQRAU2fpghQmcWzagzQ==
+	t=1797060535;
+	b=4gRpvr0qbHR+AZHG9JiMUsWDSI4w3R2krKxrUI95DXsvrsmjSbTpTilR+ToYhpJHk/kl
+	 0JT+d8FANJHTwMdY8C0/1fF8EQzj+ryMtRhq+whjR8PVjrKK1VK/JBQKqHpWgQJBTuhi7
+	 viQB9UgYjVpPA3JOqmQs1Oo1WHTufbVVUB+iW4rfpVi9xlXg3YRzm17NSbYzwoQohs5gQ
+	 BNwMVdgYQNrVQ9eXl43KyLNmcb4izdMXAczN5sJDmxsveP3x++roFfdMFUcBF+5K2kZJq
+	 gPtTEfriEmefNQWA+4S6b6jtFh8VGJFX/1E4I/bH+lP/3AZ4pO9x524N18qbUashuQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059592;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
-	b=e6EuAfePQAUn7XDrNLkVLVrB0/RNIQUKnZWct3zDszWCTahu4bZjMI4qjgikeKWHrSCX
-	 BitIjmJoHHO1A2DQ4UTNYluhpKEyxR9LWGvkdjBgAM2qSxHkc2Xct0x2Ufud9Iuzng+J3
-	 KVGDC+SWCYFBspcJ8ip+Mxb3YW6ExT5WZV8YSN8roIuJp7b1IUvaNbtwXHfsEI+Umxaoe
-	 pIx2X838ojOd3/U6/N+T80lNeZfWnY0+nUcAS5WZebyt4itjGGua+PWa/nePNKGejBt9J
-	 GhYaxq2CRA8DAxrp1x+uv5hTCJ4dF0D2PXZrNO0RJAYIHaDm7qx3veZ0qsKs5KK1xXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060535;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=O50YZ5QRB4Etbls17JNIiVFMCFWhTjVde/d4VCxjKTA=;
+	b=eXGq1nqqHJF9kNmK3P9e7A3GEg0cE6CLq0nT1xWippKWn6sVFFr/M9LHPLSicS5khpD8
+	 VGEtFj0EbybMMiL7p/RIumF+ATJSiv8rQNTVdU0Y/l8MDcpRQltFlphEBX6SNaPUcyUxI
+	 CGwUix3D43DLCYL4jbnoXM3KJPPud3muPNn3bIjjBKYr6lmVoF5HC4bJJljgPX1ypY05Q
+	 JUUqidjTSLVbSV2OXWop7nChz1WbWEXsDUoAXLnJkpvU638ygpaa5Ni8VjOwASBVhTb9p
+	 pjvaRc6Uh17xFElobYb9l0Rv5u0qx4LXRf898QgTyxY2hWjlHRfIrdt9FhnKuuHnGug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc;
-	arc=none smtp.remote-ip=162.62.58.216
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	dmarc=none header.from=w6rz.net;
+	spf=pass smtp.mailfrom=w6rz.net;
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=APFfZc1j;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0AF606A325;
-	Sat, 12 Dec 2026 07:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AA5606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797059578;
-	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
-	h=From:To:Cc:Subject:Date;
-	b=ID82JeBc7BoB8YU3ZXgtkErsCg3xoQCv4kv9p8PvuS4heZItTNi86co2bOkameG/w
-	 T86xDttgSesVoRnId26SaDWlxhigUUX9JrsIGhPQmvp6D13erK1iSw7AtMXnKimOur
-	 SQE/IgHROIvqu+FEJ9vZJ4FOcLxjLVfgGIGlueD8=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 33783EC2; Sat, 12 Dec 2026 15:12:55 +0800
-X-QQ-mid: xmsmtpt1797059575ty9p8zhpb
-Message-ID: <tencent_D7773C06715D3F78903D601C3A4EA200D808@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5TUWv5YYR5pFwN6a0o5YpOACA6Csuv+otczXj4ajjeGMCUWbfpp
-	 udAdpXVcgszYghCYnsdyEavu2oC1G4btFRjvNqkNCf4Ei0gVDjJNA/6KCT4/E3ZssoP9h0KIDmr/
-	 Wio09j+EWN8km99ORCUQskTtTJcTrG/th5Gp65v8cA5NzkaJ/r5cCfDoB6pcb3TluFD+BnHUQAv9
-	 hvdWG5H+rUgi55YFluiGrC+qM81KJaXqaUvvG/azxeOuKwC+3SfI+vbAkHXLFOwqFviYoYeuABYu
-	 ErlcujLuD9XsJn5hUaIYJRzDrIIh+FKj4dcFdxyzF0JYbofWQiGlxIMeN2QEhXDr4ehm0Uxw8D+k
-	 dtPYEOuPJ0EAKuJ7QO+1DsJ7hOwqlG5oJwhHtPNYea5cldF4TAIeo1aNKLYoRaLPOTfTSiIHwYwa
-	 lGzx5ro+8fT/p/CwNQ0ZRMaPSwygIz12HFXb4Dk46Kpy1iFFHaIfrAvfCn7ARg/HmrtzgusyYpsL
-	 4HD9La4J8ZOUAtKeEwCZS4RybvDvzQta+NEjCRbr5NmlNqgIraPl10Uylan6cTxbTV0x/V1VApnL
-	 cUWStPw4URn+iqKhD7wB6c5AesB/DGYmfl75u3IRnF/0kp0IorPkl6g3Swcp/Wm4Gp2caH+oaq6F
-	 JEuqBPkh+Nw5B0F2eh8TZnVDVqIYDI4SPEzYBj9wpMPSadf+yePfiNp9XPzjaj9l3Aoib0VRzKLE
-	 4VOkXb9GI9kOKPoZcef+6mMshWRX0Bg+mJEnh5wY+liT3E9OVgNxtu4VNab7jC7A1wzLmu8sJE6w
-	 znm+SxrGcCrgYZmd902IAbFUKNgAe81s8ntUbUbkMPHI6iXuN4AAM0PcMCdxOfo5IFW7D3oUylp+
-	 LILRpMCwQyv31Vvvji6eWCmtLxkiXJPJXCbKShyJHubr8eGnGkO6pwcjIPFtIRRXwukv+MxG8Eui
-	 jfEa16AJ0wv2ZsFVou7yUUXMI87lCbpzUjGofoxZmJL6sE3NnTmbVuXlrF+RTv2WSuQnQY4khwCC
-	 tg7Xd9XZ0M04JiFMGTrlr/viJhzqT2E5iNTlkQm1Bt0FKf3DN4aNZJ+uTRvCmmcixQDEQVRqkuZH
-	 boFDC5
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Peter Rosin <peda@lysator.liu.se>,
-	linux-i2c@vger.kernel.org
-Cc: Phil Reid <preid@electromag.com.au>,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: muxes: pca954x: Free the parent IRQ before removing the IRQ domain
-Date: Sat, 12 Dec 2026 07:12:14 +0000
-X-OQ-MSGID: <20261212071214.541403-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=APFfZc1j
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id c7ikxnxwAX1kwcHXExOAWc; Sat, 12 Dec 2026 07:28:48 +0000
+Received: from box5620.bluehost.com ([162.241.219.59])
+	by cmsmtp with ESMTPS
+	id cHXDx8CPS4QrncHXDxmpgx; Sat, 12 Dec 2026 07:28:47 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1cf7af
+ a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
+ a=HaFmDPmJAAAA:8 a=dAlHCcq-1QFIFSaXt7MA:9 a=QEXdDO2ut3YA:10
+ a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=O50YZ5QRB4Etbls17JNIiVFMCFWhTjVde/d4VCxjKTA=; b=APFfZc1j7Ra+CEodRG4Gf6ip26
+	OMme63Mf8AlTIjp0vOOlVWQSceX6YTl/2YCBi6zQKzfObXPzHpFDLPJ/QXgidSAO/67tmOaZRqPZs
+	M3EaZcZINqPhBfnEUXaSQYMJKpDtrgi5Q+EIHDkPvG0LfZIuIx04PNTnechTJyKzz7EOEThodITLZ
+	M7T0o4BTDfnrPGq3JBiwDleFpyg1+2emFnB0tGKj9jzB84VYwBfBv2gPFnyA+rEEGYVQqiDofEpPS
+	90sOU6f+TlVRhi9d6YNzbkow/qfzrEq7GWpjjoyrY3q6iSWFJ7o9MBPqR4Ea50Yf/O684qaic4JxM
+	ccWQfuRg==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:43884 helo=[10.0.1.180])
+	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <re@w6rz.net>)
+	id 1xcHXC-00000003VTg-1D2b;
+	Sat, 12 Dec 2026 00:28:46 -0700
+Message-ID: <405686b3-a688-4539-826e-bbf483a39feb@w6rz.net>
+Date: Fri, 11 Dec 2026 23:28:44 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,49 +76,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261210134023.226654407@linuxfoundation.org>
+Content-Language: en-US
+From: Ron Economos <re@w6rz.net>
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box5620.bluehost.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - w6rz.net
+X-BWhitelist: no
+X-Source-IP: 73.162.206.103
+X-Source-L: No
+X-Exim-ID: 1xcHXC-00000003VTg-1D2b
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:43884
+X-Source-Auth: re@w6rz.net
+X-Email-Count: 19
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOfQ7tbWCU+w+gGw5KzV7E/NGcrAlc1R24EriabJyJOWP0tbl80LtVZ86ASf4VxALyHM4pwp2nntGmFKn9Ov23JbNBNhqb95UqH4Ao1UUyee1hdqbovO
+ fxQa9TIP4qlbD7G0eTgObBVIx53pmpwpzMyRHSTsTtrDJgwDuvIG+J/FiRYEuuF/Aatd2K+wwr7KBg==
 
-pca954x_cleanup() removes the IRQ domain before the managed parent IRQ is
-freed. A concurrent pca954x_irq_handler() can therefore resolve a mapping
-through a freed irq_domain.
+On 12/10/26 05:32, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.9 release.
+> There are 509 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
 
-Free and synchronize the parent IRQ at the start of pca954x_remove(), before
-pca954x_cleanup() removes the domain. Test the domain pointer so chips
-without an IRQ controller do not call devm_free_irq() for an IRQ that was
-never requested.
+Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
 
-Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with KASAN and
-CONFIG_DEBUG_TEST_DRIVER_REMOVE enabled. With synthetic IRQ injection,
-the unmodified driver triggered a KASAN slab-use-after-free in
-__irq_resolve_mapping() during probe-time removal in all three runs.
-
-With this patch, the pca9542 test completed without the KASAN report
-or a devm_free_irq() warning. The pca9540 test also completed without
-that warning, even with an IRQ specified for a chip that has no
-interrupt controller.
-
-A reproducer is available privately on request.
-
- drivers/i2c/muxes/i2c-mux-pca954x.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/i2c/muxes/i2c-mux-pca954x.c b/drivers/i2c/muxes/i2c-mux-pca954x.c
---- a/drivers/i2c/muxes/i2c-mux-pca954x.c
-+++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
-@@ -677,6 +677,10 @@
- static void pca954x_remove(struct i2c_client *client)
- {
- 	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca954x *data = i2c_mux_priv(muxc);
-+
-+	if (data->irq)
-+		devm_free_irq(&client->dev, client->irq, data);
- 
- 	device_remove_file(&client->dev, &dev_attr_idle_state);
- 
+Tested-by: Ron Economos <re@w6rz.net>
 
