@@ -1,59 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057016;
-	b=KRt7W6+5QxQM5xGchhx6elTsOLYit07aGsY7rpKzIm3cixwwl+bgCPa0xOXkzaqEq5pH
-	 xt22iC1+snmaaqlTwHcKWcpP7AbO5/2vzIfi6WVMyShaCW+e4+1Ek3lA8wa6iwIOz9nZc
-	 Xe++wxNAHdg6Tc6+4R1woNsWWQgcNVwbtFySWJuuQRQb9JBjSZ/aD02PRXQEaFJjOprMR
-	 FQeC+/CmFIDmSMrMZEe2jX4qh1XWdFfiWgPx3IoB6jZnEF5MQ3mALPGAjIYoZHIdqiKSf
-	 xysAF4MpqIZRa5U6YeMB2ZXEgIYoCZMpRoKbCGqcZK12/P0tiQl0VHh7eHrzX36XNNg==
+	t=1797057453;
+	b=IlYNblYW0od3vAyzggw7+EDHXo6P2/Pne6eAXsMvSdFDcJXbkIuGfWGkNmm9clLn6nIB
+	 RAWrR0heX/In3uoQsTRdekuTs3Y/Rmpl3PNVATMyfCgWHQiMxnqXxTEhBmpiOGMp/3Glw
+	 b09cAlzD180ZTX0wgGOuhUp1+PTA59NMy6/Wipnws3sX755iUX1G1Tbq7SOeu8zpCLVdZ
+	 qI/VssX8KhbPx36NobcNYc+xxoGksN5sksWsUe8xdLA+LJ+Fexr82d07rfZcxpiXCqyUJ
+	 N9HL4hXaZqh0OtArR4d9Pa+WO5P8mI6QJ1/whS6i6I6s5UffrSQZ0cIqvmVqoZ7XntA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057016;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YL1X79h8FgAq/9TY2foB5/uv8fB00sAiYwmR8BSOZWI=;
-	b=brvNzfEA3ePRw+jkajunTKyONkdBxc6d02lJm5GVLmSmz6+NlkEln4mJyqJcIpJ1pw5M
-	 /eFWl+V70CgRLvFTAmahW7WvpkYT2T6tWUO49RJJHYOPH6/DOLlmcsZjO3aEHcg14VmBs
-	 E7u3PXQNsQ8quslSZBEA2UMANSHyVeCKgfvkpdjk4pzVAP3DKdRWygX85o88x6Egoa1gE
-	 uBku2YMcviEXU4k+jH2Nhh82W1QNFoJ/JVZjHc9crvpYydLm6ndhXYJZxd0Zu9q8N+48v
-	 tzeRlKAWPFkJOW3/F5cti/ezeKxashmGtx4u3NdQ0Xd8AgXvVBPW21b95Id5BMbh0zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057453;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=zy+QSjIt2AKo0X9MpkTadLrAjas3QiM444J9nuf1Qvg=;
+	b=Zcb7nJD4A1OPkL+EgaL/xfH6cO4zFtsS4BipXsMuWT+rGB590dY2YweGXsML9X7EQ8q0
+	 YuszuCg23BlH9xkbvt7uv2aKZaQO5JioqeR0RbQ2F1CyX4J8lzmXZKFRZrnEhrKAyckgS
+	 jPESp3Q2S4pAaCy+FnLAALnnv/AO2nLRz0KjlMIzDhlGLRymUeaDto1fhqeDyR7KNcHTZ
+	 +UZsXrw8OEQNzK6h26O1UhRBK2lZwBPJXqBMKtt105pCpH8KuXIvpOQ7OCmiLXdFyTdvB
+	 A0V0oqGeTUDC8MMr1OjpVK7lY/ttUNRpPrysoES+HuV/SXS+BQNxJvLHtTbhVAOSvgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L30rYbqa;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TZX0Asm0;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F5D606A327;
-	Sat, 12 Dec 2026 06:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F5D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 007FF606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 007FF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L30rYbqa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TZX0Asm0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=YL
-	1X79h8FgAq/9TY2foB5/uv8fB00sAiYwmR8BSOZWI=; b=L30rYbqaPce2U/QbAX
-	aoR6wPUsLxWfDvFJxsgCEimRQ/xdWsGhyR7Uao6V4r7qZ3zrAAMumf5gCk+Qx1gC
-	t55wbmhVsg4E5wCL4L0Pll9Q1tChdSuuHbsfo7kwLrDyAMzZLVVMEg8eW1qqTYBM
-	HFM435sWeD8wbuRw1REU79moU=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHr7_K6Rxr4X+YNg--.9968S2;
-	Sat, 12 Dec 2026 14:29:32 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Valentina Manea <valentina.manea.m@gmail.com>,
-	Hongren Zheng <i@zenithal.me>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 0/3] usbip: vhci: fix request lifetime races
-Date: Sat, 12 Dec 2026 14:29:27 +0800
-Message-ID: <20261212062930.36-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=zy+QSjIt2AKo0X9MpkTadLrAjas3QiM444J9nuf1Qvg=;
+	b=TZX0Asm07IfBAqEdGTp9i+Qcw5X86Kb/qxeoJE6eERSXU0DN7aKCaMXgi/e4H7
+	EGQlLxJMpYknvRiW7KIKl2udB7+Wc2+BBdA1ZlKOJCtdSWhszV7vDNG2QEkUjYra
+	wYi4NYg5T+wGtR/GqHuQu2MLc7Ssolftj8MuSvw6rNT6Q=
+Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H1+K6xxryiaeOA--.32537S2;
+	Sat, 12 Dec 2026 14:36:59 +0800 (CST)
+Message-ID: <0d7171df-fb3c-411a-bd45-6a4d1ca6b092@163.com>
+Date: Sat, 12 Dec 2026 14:36:57 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,66 +54,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/6] ntfs: allow index root resizes in compressed
+ directories
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
+References: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
+ <20261211-b4-ntfs-compress-fix-v3-2-bb0a356aa6e2@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-2-bb0a356aa6e2@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHr7_K6Rxr4X+YNg--.9968S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr17uF1DXFy3Aw1kGFy5XFb_yoW5Gw13pa
-	95XFWayF4UtFZrKr4fAay8tF15Xw4fJFWUKF9xtw15t390yFW7JF17Kr15ZrZrGr97Za43
-	Jr1qv398uF1kZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3UUUUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g6PzWsc6c7H7gAA3b
+X-CM-TRANSID:_____wD3H1+K6xxryiaeOA--.32537S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFWftw4UCFyrCFW3WF4xtFb_yoW5ZFW5pF
+	ZrGry7tr4xZr17Kwsava1jga42934rGr4jgryj9r1vyFsYgrn7XFyFqF1vga1xtryrJw1q
+	vF4qqF47J345X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U24iUUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gv+yWsc64vzWgAA3o
 
-This is v2 of the USB/IP vhci request lifetime series.  v1 was a
-two-patch series; v2 is a three-patch series:
 
-v1: https://lore.kernel.org/all/20261212021421.35-1-shxzhaosr@163.com/
 
-1. Copy the unlink request fields before publishing the request to the
-   receive path.  This patch is independent.
-2. Track whether a CMD_SUBMIT is queued, being sent, sent, or failed.
-   If an unlink targets a request that was never sent, give the URB back
-   locally instead of sending a CMD_UNLINK that would reach the peer
-   before the CMD_SUBMIT it refers to.  Read urb->hcpriv under
-   vdev->priv_lock to close the existing hcpriv race.
-3. Fix the early-completion use-after-free: wait for a CMD_SUBMIT that
-   is still being sent, and treat a completion for an unsent target as a
-   protocol violation.  RET_UNLINK no longer waits; a target that was
-   not sent keeps its unlink entry for shutdown cleanup.
+在 2026/12/12 06:31, Ernest Borowski via B4 Relay 写道:
+> From: Ernest Borowski <ernest.borowski.git@proton.me>
+> 
+> A directory marked compressed has ATTR_IS_COMPRESSED set
+> on its $INDEX_ROOT, which on NTFS only means that new files
+> in the directory should be compressed. ntfs_read_locked_inode() turns
+> it into NInoCompressed() on the directory inode, whose attribute is that
+> $INDEX_ROOT, and ntfs_attr_truncate_i_locked() refuses to resize any
+> attribute of a compressed inode. Adding or removing an index entry
+> resizes the index root, so creating a file in such a directory fails
+> with -EOPNOTSUPP and logs:
+> 
+>    ntfs: Failed to truncate compressed attribute
+>    ntfs: (device loop0): ntfs_ir_truncate(): Failed to truncate INDEX_ROOT
+> 
+> Windows, ntfs-3g and ntfs3 allow it.
+> 
+> Refuse the resize only for a compressed $DATA attribute. With only that
+> change, ntfs_resident_attr_resize() stores the new size
+> in attr_ni->itype.compressed.size for the compressed directory inode.
+> For a directory itype holds the index geometry instead, so that store
+> overwrites the index block size, and the next lookup
+> in the directory fails:
+> 
+>    ntfs_index_block_inconsistent(): Corrupt index block : s64 (0) of
+>    inode 64 has a size (4096) differing from the index specified size (528)
+> 
+> Update the compressed size only for $DATA as well. New files
+> in the directory are created uncompressed for now.
+> 
+> Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> ---
+>   fs/ntfs/attrib.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 33ce9b81ffc..607caca193a 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -5082,7 +5082,9 @@ static int ntfs_resident_attr_resize(struct ntfs_inode *attr_ni, const s64 newsi
+>   			/* Update attribute size everywhere. */
+>   			attr_ni->data_size = attr_ni->initialized_size = newsize;
+>   			attr_ni->allocated_size = (newsize + 7) & ~7;
+> -			if (NInoCompressed(attr_ni) || NInoSparse(attr_ni))
+> +			/* itype holds the index geometry of a directory. */
+> +			if (attr_ni->type == AT_DATA &&
+> +			    (NInoCompressed(attr_ni) || NInoSparse(attr_ni)))
+>   				attr_ni->itype.compressed.size = attr_ni->allocated_size;
+>   			if (attr_ni->type == AT_DATA && attr_ni->name == AT_UNNAMED)
+>   				NInoSetFileNameDirty(attr_ni);
+> @@ -5455,7 +5457,11 @@ int ntfs_attr_truncate_i_locked(struct ntfs_inode *ni, const s64 newsize,
+>   		return -EACCES;
+>   	}
+>   
+> -	if (NInoCompressed(ni)) {
+> +	/*
+> +	 * On a directory the compression flag of $INDEX_ROOT only marks new
+> +	 * files for compression; the index itself is not compressed.
+> +	 */
+> +	if (NInoCompressed(ni) && ni->type == AT_DATA) {
+>   		pr_err("Failed to truncate compressed attribute\n");
+>   		return -EOPNOTSUPP;
+>   	}
+> 
 
-Testing: x86_64 QEMU with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
-DEBUG_LIST, DEBUG_KMEMLEAK and DETECT_HUNG_TASK.  Test-only module
-parameters add delays after the request is queued on priv_rx and after
-the unlink is queued on unlink_rx; they are not part of these patches.
-A fake USB/IP peer over a socketpair was used for:
+Looks good to me, thanks.
 
-  S2  early RET_SUBMIT inside the wait window          PASS
-  S3  early RET_SUBMIT after the bounded wait times out PASS
-  S4  RET_SUBMIT while tx is blocked in sendmsg()       PASS
-  S5a compliant CMD_UNLINK / RET_UNLINK                 PASS
-  S5b detach with a pending unlink                      PASS
-  S5c early RET_UNLINK while the unlink is queued       PASS
-  S7a peer closes the socket during tx                  PASS
+Tested on 188f19c76d41 (lockdep, UBSAN, 4 KiB clusters) by creating and
+removing files in a compressed directory and triggering an $INDEX_ROOT
+split across a remount.
 
-All patched runs completed with no KASAN report, lockdep complaint,
-DEBUG_LIST/DEBUG_ATOMIC_SLEEP warning, hung task, or leaked vhci priv.
-On the unpatched 7.4-rc4 baseline, S3 reports
-slab-use-after-free in vhci_send_cmd_submit() and S5c reports
-slab-use-after-free in vhci_send_cmd_unlink().  S6a (real usbip-host
-loopback with dummy_hcd/g_zero/usbtest) passed 5 iterations of tests
-11/12/24 with a test-only workaround for a pre-existing stub
-priv->num_urbs UAF; higher iteration counts hit an independent
-usbip-host/dummy_hcd UAF.  S6b/S6c were not run.
-
-Shirong Zhao (3):
-  usbip: vhci: copy unlink request fields before sending
-  usbip: vhci: give back unsent URBs locally on unlink
-  usbip: vhci: fix use-after-free on early completion
-
- drivers/usb/usbip/vhci.h     |  17 ++++++
- drivers/usb/usbip/vhci_hcd.c | 108 ++++++++++++++++++-----------------
- drivers/usb/usbip/vhci_rx.c  |  95 ++++++++++++++++++++++++++++--
- drivers/usb/usbip/vhci_tx.c  |  43 +++++++++++---
- 4 files changed, 197 insertions(+), 66 deletions(-)
-
--- 
-2.53.0
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
