@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083623;
-	b=zwnL3SQDIw90XGw16sLXh9EEJbdkMx3gEJQE3LGcb591l5ErvR5XQYYOCKA5JKn4gnIx
-	 bsSR+mwepBZ4f5Cdd6MkoKMsEf3zTxWnJ94uPbkTN7qOhB0czwLp4rJF454T2b/+LdkCd
-	 j+FjgYV1rH4p2ez1vcFvLO2JNgPX13KgEASDPacSl9NJitxvUQWO21N4n5gLuTCLKxoWK
-	 uRCSKLqbD8J48J7NiqFoKrzc8RYTPl13EBGoK9WmrlJvaik9FP6cxRDUhaffb85iaVM5B
-	 o7K9kHIO7S0TONyvCFy9ecGnlJok4Xd2mS84QLq0xlL/+swGWMSPLPJ9INz4x/SQhtg==
+	t=1797083624;
+	b=irzm+oOxQAEiLcMF3+r5X224YOxD+53GcAr0zHkAMHAYGPHSp4JDk+gN71nBtV2mOxu3
+	 GMTa1oCgBDT562QAGBhW6yDVSOhnSs2pda14O8+wyQD1Gi/w9vMhXrKJZm+TyfNDFU9z3
+	 dyIdJRUTH2yJRiPkG3JWV++P1E97/Z0naeRfljLrlYxpNnr/BvuaKYsVoCDjQ/ztXk2ER
+	 RW6IFohHce8XDzmzo/293MwitnYhRKH/gu/YiiQAcfC9sujKu2tjfZMsWIApdzDHDycAB
+	 M2wM90oBJqn8ZeoRl5lKGFvnKH4REzmI8qj1hBr5tWyVGofTLRrdQPkj1Cj3svK/NAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083624;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
 	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
 	 DKIM-Signature;
-	bh=CswskuVweK/0ZqS6BzfQVomoFU0vB6vvkoN4EMqoKGc=;
-	b=M+Icv6VlM8idUnveX1uABG/8n9nLDwm4syCQi8ROhg/xJsJdXI9tRtIhiAsk7hW1f7Zr
-	 jOBZ6z21ALIZeE3O7XW15/gT+ZzzfUnmHkwQzKsaTkvJNWIQbedZetZLztt0EGpjHr9GC
-	 hwZCmkMiXIGOGeB3SAGlNifJqoqFYey4n8ASUfuNSShQeuo+9GGfcBX9NewvviHU6mhvb
-	 KuumCaNEOS+LnUP7Lc49MCvxwzUpnyrkgLE0MR/Ycx63QcyrsWToCdufYml6ElOqUcJLr
-	 /OQh54fSD11Fq7sbd5Wdh5RTah6gxkOcs9H9bEoGUtem5x7ztKdscsa4kJ4mCUMwKqw==
+	bh=e4x1UcfeA30moL/HJlz3wux5Ms2l1tYAV2iPGamu/a4=;
+	b=2m1D49VIUE9fn86vbTB4E78deeVRBo7zwzKaA++SFcjM99VEnhHguo7LPPdvvaCIild6
+	 mOij/XnLPvzhMcP1uPTM0HlOKpmKT4PA3381fNa+BesOQBjQEn43SAyQ5f4rg8oeR0iNF
+	 S4omhBUP73JTejxqOFHOr8Gcb5VxXJusQX+kxRkBJlilC046P+GsI97YnbAYLz+P6ccXb
+	 r/bux8dSfo7zo161Jh1x0vfK3aEeWp4vE8f+VUbPmIADHR15Unxi/KkxKCBBNWvYqZvFG
+	 DjNuV5PgEShY9m8jkjjmMXjNJW1dFZl23erM4rkg+IMAPKYOJq/K6qbq9o4IGzme1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=beSPGUP4;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AiTz3VqA;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A30606A31A;
-	Sat, 12 Dec 2026 13:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A30606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B46606A32D;
+	Sat, 12 Dec 2026 13:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B46606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=beSPGUP4
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AiTz3VqA
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe56fe;
-	Sat, 12 Dec 2026 21:53:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe3817;
+	Sat, 12 Dec 2026 21:53:39 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sat, 12 Dec 2026 21:53:38 +0800
-Subject: [PATCH v2] dmaengine: k3dma: set up the tasklet before requesting
- the IRQ
+Date: Sat, 12 Dec 2026 21:53:40 +0800
+Subject: [PATCH v2] PCI: cadence: Allocate ep->epf before publishing the
+ EPC device
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,177 +52,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b177-v2-v2-1-97b903757272@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAOFRHWsC/z2MQQqDMBBFryKzbkJmWiPtynsUF1YndShESYwo4
- t2buujq8z6Pt0PkIBzhUewQeJEoo89AlwK6ofVvVtJnBjJkkZDUC6tKLaTYudK01dVZIsj2FNj
- JepaeTeZB4jyG7Qwv+Hv/DXNDS6jpjnlLhWpLrXdpFa7jnPT0SZr7pDsPzXEcX3IBnrajAAAA
-In-Reply-To: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
-To: dmaengine@vger.kernel.org, Frank.Li@kernel.org, vkoul@kernel.org
-Cc: bookyungwook@gmail.com, sangyun.kim@snu.ac.kr, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261212-b139-v2-v2-1-e2a51222052c@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAONRHWsC/z3MywqDMBCF4VeRWTchGYuXrvoexYWaSR0KURITF
+ PHdm7ro8j8cvgMCeaYAj+IAT4kDzy4H3goYp969SbDJDaiw0qhRDLpsRUKhqDHGDlTpuoH8Xjx
+ Z3i7p1eWeOKyz3y846d/6N1R9R9XKMkt1q4QWe+ydjRvTM6xRLp8oyUQ5OujO8/wCe+1YoqMAA
+ AA=
+In-Reply-To: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
+To: lpieralisi@kernel.org
+Cc: mani@kernel.org, kees+treewide@kernel.org, linux-pci@vger.kernel.org, 
+ kishon@kernel.org, kwilczynski@kernel.org, stable@vger.kernel.org, 
+ robh@kernel.org, linux-kernel@vger.kernel.org, adouglas@cadence.com, 
+ a-garg7@ti.com, 18255117159@163.com, bhelgaas@google.com
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26a87da0803a1kunmf741eaee11e112
+X-HM-Tid: 0aa26a87e1bb03a1kunma49ed2e711e117
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGkNJVkJNTx1KQh9IHk9CGFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHkpOVhhJHhgYGU5KHh5IGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	JKVUpLS1VLWQY+
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=beSPGUP49DhnMrXuBXGBKNpfSmrXub9c23xbRCWdKpbhQs8UAGPp/DMT3SLdYlv/lH+DeV5kANoD/693xEU0f/lHVL821M49vOu5CVJj8Jp2gj2Pc9p7TUUvORUYZXyFDSv9OdvOGCNsHgvxVu4g2O43CjUlklC8XH/mntq3afg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=CswskuVweK/0ZqS6BzfQVomoFU0vB6vvkoN4EMqoKGc=;
+	b=AiTz3VqAk4ddz4TqP5hWq2P2yXXD0H9W3a8lkcrwaOAbhMgI5ZnsGTIGaAlJBRcAs2R8LEEHQNmuC4oWs8qSfc2GzsSpZQj53ZXD5WI2TDaQIijUs8u7AsERxEWGVWVS8tZ1I1M/zJw5ZxjE1Y+VEyreOHhd58nxkcrEg6YDJJU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=e4x1UcfeA30moL/HJlz3wux5Ms2l1tYAV2iPGamu/a4=;
 	h=date:mime-version:subject:message-id:from;
 
-k3_dma_probe() requests the interrupt with devm_request_irq() at
-drivers/dma/k3dma.c:871, before it initializes what k3_dma_int_handler()
-and the tasklet it schedules use: d->phy (:885), d->chans (:919), and the
-tasklet, which is set up by tasklet_setup(&d->task, k3_dma_tasklet)
-(:953).  d comes from devm_kzalloc_obj() (:838), so d->task.func is still
-NULL at that point.
+cdns_pcie_ep_setup() publishes the EPC device, together with its
+configfs group, to userspace in devm_pci_epc_create(), and only then
+reads "max-functions" and allocates ep->epf, the array that the
+epc_ops callbacks index by function number. Once epc->max_functions
+is set, a concurrent pci_epc_set_bar() call passes the func_no check
+in pci_epc_function_is_valid() and reaches cdns_pcie_ep_set_bar()
+while ep->epf is still NULL; the callback takes &ep->epf[fn] and
+writes epf->epf_bar[bar], dereferencing address 8 (the offset of
+epf_bar in struct cdns_pcie_epf).
 
-request_irq() unmasks the line before it returns, and the handler has no
-check for a half-initialized device.  If INT_STAT carries a completion
-bit when an interrupt arrives in the window, k3_dma_int_handler() sets
-irq_chan and calls tasklet_schedule(&d->task) (:254-255).  Scheduling
-succeeds on the zeroed tasklet, and the next softirq runs
-tasklet_action_common(), which loads t->func and calls it
-(kernel/softirq.c:999): a call through NULL.  The same window also
-reaches the handler with d->phy still NULL; the dereference is
-c = p->vchan at :227.
+The trace below was taken on 7.3.0 (QEMU x86_64, KASAN + LOCKDEP)
+with the unmodified driver, while a concurrent pci_epc_set_bar()
+reached cdns_pcie_ep_set_bar() during the window:
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- RIP: 0010:0x0
- Call Trace:
-  <IRQ>
-  tasklet_action_common+0x187/0x200
-  handle_softirqs+0xf8/0x570
-  __irq_exit_rcu+0xf3/0x150
-  irq_exit_rcu+0xe/0x20
-  sysvec_irq_work+0x70/0x80
-  </IRQ>
+    BUG: KASAN: null-ptr-deref in cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
+    Write of size 8 at addr ...
+    CPU: 1 UID: 0 PID: 82 Comm: insmod Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
 
-+0x187 is the return address of the indirect call at +0x182, which
-dispatches t->func loaded from the zeroed tasklet.
+    Call Trace:
+     <TASK>
+     cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
+     pci_epc_set_bar+0x19b/0x210 [pci_epc_core_mod]
+     cdns_trigger_init+0x114/0xff0 [trigger_r1]
+     do_one_initcall+0xbb/0x3c0
+     do_init_module+0x18f/0x490
+     load_module+0x32dc/0x34e0
+     init_module_from_file+0x15d/0x180
+     </TASK>
 
-Move the spinlock, the pending list and tasklet_setup() above
-devm_request_irq(), move the LLI pool and the clock enable above it as
-well, and request the IRQ only after the physical and virtual channel
-setup, so that every field the handler and the tasklet touch is ready
-before the line is unmasked.  A failed request disables the clock again,
-and the two failure paths left after it free the IRQ and kill the
-tasklet, as k3_dma_remove() does: free_irq() waits for the handler but
-not for a tasklet the handler already scheduled, and d is freed once
-probe returns.  The same window also covers the d->phy access at
-:226-227, which alone would still leave d->task.func NULL.
+    BUG: kernel NULL pointer dereference, address ...
+    RIP: 0010:cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
 
-Fixes: 8e6152bc660e69f526c6bf163ff0ebfdab90f6cf ("dmaengine: Add hisilicon k3 DMA engine driver")
-Reported-by: Sangyun Kim <sangyun.kim@snu.ac.kr>
-Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
-Reported-by: Kyungwook Boo <bookyungwook@gmail.com>
-Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
+Move the "max-functions" read and the ep->epf allocation ahead of
+devm_pci_epc_create(), and store epc->max_functions together with
+epc_set_drvdata() under epc->lock. Every epc_ops callback runs under
+that lock, so a concurrent pci_epc_set_bar() that passes the
+lockless func_no check in pci_epc_function_is_valid() either blocks
+until both stores are visible or acquires the lock after them, and
+never calls into cdns_pcie_ep_set_bar() ahead of epc_set_drvdata().
+The allocation depends only on the device node and the element size,
+and the new -ENOMEM exit happens before any device is added, so devm
+cleanup is unchanged.
+
+Fixes: 3ef5d16f50f8 ("PCI: cadence: Add MSI-X support to Endpoint driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 Changes in v2:
-- Move dmam_pool_create() and clk_prepare_enable() before
-  devm_request_irq(), so the handler and tasklet only see initialized state
-  and devres cannot free the pool before free_irq() runs.
-- Free the IRQ and kill the tasklet on the post-request failure paths,
-  matching the order used by k3_dma_remove().
+- Do the epc_set_drvdata() and max_functions stores under epc->lock, so a
+  pci_epc_set_bar() that passes the lockless function check either blocks
+  until setup completes or fails validation with -EINVAL.
+- Add the linux/mutex.h include, now used directly.
 
-Link to v1: https://lore.kernel.org/r/20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn
+Link to v1: https://lore.kernel.org/r/20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn
 
-Testing: v2 was re-run with the probe-window PoC: the trigger fired and the v2 module produced no target signature (the v1 base still panicked in tasklet_action_common()). The new error-path teardown was not exercised.
+Testing: v1 was tested on the shared 7.3 forensic kernel (7.3 tree,
+x86_64 QEMU, KASAN + LOCKDEP) with the 7.3-baseline form of the change,
+using a 3000 ms kprobe delay at the ep->epf allocation: with the
+unmodified driver a trigger calling pci_epc_set_bar(fn=0, BAR_0, 4K) on
+the published EPC hit the null-ptr-deref in 3/3 runs; with the fix the
+same trigger completed set_bar successfully in 2/2 runs with no
+BUG/Oops/WARNING. v2 compile-tested with default and W=1; v2 runtime negative control was not rerun.
 
 A reproducer is available privately on request.
 ---
- drivers/dma/k3dma.c | 38 +++++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ drivers/pci/controller/cadence/pcie-cadence-ep.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/dma/k3dma.c b/drivers/dma/k3dma.c
-index 079dda13cf0c..5b60be8f4cd1 100644
---- a/drivers/dma/k3dma.c
-+++ b/drivers/dma/k3dma.c
-@@ -867,20 +867,6 @@ static int k3_dma_probe(struct platform_device *op)
- 		}
- 	}
+diff --git a/drivers/pci/controller/cadence/pcie-cadence-ep.c b/drivers/pci/controller/cadence/pcie-cadence-ep.c
+index a967f7762283..934cedd80c72 100644
+--- a/drivers/pci/controller/cadence/pcie-cadence-ep.c
++++ b/drivers/pci/controller/cadence/pcie-cadence-ep.c
+@@ -7,6 +7,7 @@
+ #include <linux/delay.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/pci-epc.h>
+ #include <linux/platform_device.h>
+@@ -672,6 +673,7 @@ int cdns_pcie_ep_setup(struct cdns_pcie_ep *ep)
+ 	struct cdns_pcie_epf *epf;
+ 	struct resource *res;
+ 	struct pci_epc *epc;
++	u8 max_functions;
+ 	int ret;
+ 	int i;
  
--	irq = platform_get_irq(op, 0);
--	ret = devm_request_irq(&op->dev, irq,
--			k3_dma_int_handler, 0, DRIVER_NAME, d);
--	if (ret)
--		return ret;
--
--	d->irq = irq;
--
--	/* A DMA memory pool for LLIs, align on 32-byte boundary */
--	d->pool = dmam_pool_create(DRIVER_NAME, &op->dev,
--					LLI_BLOCK_SIZE, 32, 0);
--	if (!d->pool)
--		return -ENOMEM;
--
- 	/* init phy channel */
- 	d->phy = devm_kzalloc_objs(&op->dev, struct k3_dma_phy, d->dma_channels);
- 	if (d->phy == NULL)
-@@ -930,6 +916,16 @@ static int k3_dma_probe(struct platform_device *op)
- 		vchan_init(&c->vc, &d->slave);
- 	}
+@@ -700,20 +702,23 @@ int cdns_pcie_ep_setup(struct cdns_pcie_ep *ep)
+ 	/* Disable all but function 0 (anyway BIT(0) is hardwired to 1). */
+ 	cdns_pcie_writel(pcie, CDNS_PCIE_LM_EP_FUNC_CFG, BIT(0));
  
-+	spin_lock_init(&d->lock);
-+	INIT_LIST_HEAD(&d->chan_pending);
-+	tasklet_setup(&d->task, k3_dma_tasklet);
-+
-+	/* A DMA memory pool for LLIs, align on 32-byte boundary */
-+	d->pool = dmam_pool_create(DRIVER_NAME, &op->dev,
-+					LLI_BLOCK_SIZE, 32, 0);
-+	if (!d->pool)
++	max_functions = 1;
++	if (of_property_read_u8(np, "max-functions", &max_functions) < 0)
++		max_functions = 1;
++	ep->epf = devm_kzalloc_objs(dev, *ep->epf, max_functions);
++	if (!ep->epf)
 +		return -ENOMEM;
 +
- 	/* Enable clock before accessing registers */
- 	ret = clk_prepare_enable(d->clk);
- 	if (ret < 0) {
-@@ -937,6 +933,14 @@ static int k3_dma_probe(struct platform_device *op)
- 		return ret;
+ 	epc = devm_pci_epc_create(dev, &cdns_pcie_epc_ops);
+ 	if (IS_ERR(epc)) {
+ 		dev_err(dev, "failed to create epc device\n");
+ 		return PTR_ERR(epc);
  	}
  
-+	irq = platform_get_irq(op, 0);
-+	ret = devm_request_irq(&op->dev, irq,
-+			k3_dma_int_handler, 0, DRIVER_NAME, d);
-+	if (ret)
-+		goto request_irq_fail;
-+
-+	d->irq = irq;
-+
- 	k3_dma_enable_dma(d, true);
++	mutex_lock(&epc->lock);
+ 	epc_set_drvdata(epc, ep);
+-
+-	if (of_property_read_u8(np, "max-functions", &epc->max_functions) < 0)
+-		epc->max_functions = 1;
+-
+-	ep->epf = devm_kzalloc_objs(dev, *ep->epf, epc->max_functions);
+-	if (!ep->epf)
+-		return -ENOMEM;
++	epc->max_functions = max_functions;
++	mutex_unlock(&epc->lock);
  
- 	ret = dma_async_device_register(&d->slave);
-@@ -948,9 +952,6 @@ static int k3_dma_probe(struct platform_device *op)
- 	if (ret)
- 		goto of_dma_register_fail;
- 
--	spin_lock_init(&d->lock);
--	INIT_LIST_HEAD(&d->chan_pending);
--	tasklet_setup(&d->task, k3_dma_tasklet);
- 	platform_set_drvdata(op, d);
- 	dev_info(&op->dev, "initialized\n");
- 
-@@ -959,6 +960,9 @@ static int k3_dma_probe(struct platform_device *op)
- of_dma_register_fail:
- 	dma_async_device_unregister(&d->slave);
- dma_async_register_fail:
-+	devm_free_irq(&op->dev, d->irq, d);
-+	tasklet_kill(&d->task);
-+request_irq_fail:
- 	clk_disable_unprepare(d->clk);
- 	return ret;
- }
+ 	epc->max_vfs = devm_kcalloc(dev, epc->max_functions,
+ 				    sizeof(*epc->max_vfs), GFP_KERNEL);
 
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b177-v2-eff50a73f622
+change-id: 20261212-b139-v2-0e8ddfbe6178
 
 Best regards,
 -- 
