@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087978;
-	b=JeCgxIi+JbhE1YYFvY7TqJC3hTWEJYK3V/G2LAzeflwIFFGw9lAkT/wHi8IdbV5M7wty
-	 0sqEnRyqw8/yEq2L4AovvI3UDjnZ5EkJORmZ821L+cGd1/fkhWu4Z8yDws6AAiufwrUhU
-	 /HhBxTw3a2N9sZIgWdZG8ITVGFgoDVRtUNw31xfky07SJYNVlYWixN7HjDkGB/W8+vg7W
-	 tsP67gO86fby0E5UzeRtaAKX5TTo2NohijXFtm0wdqkKIL5DT3RMb5OjWTgI+qn5WPc3W
-	 QsDAaDMRN1gBvsfHpYd8H1sL+Ar/pvKHJWs6IUoY1SGV+Wl374p/2mb7lNJrgGMWIfw==
+	t=1797088262;
+	b=uIb5cWLppT1wyptW+2VJ/enW+L5kZjXdvB+bpp+AenM146/Pay1gGNoExk53QLqlMCem
+	 Fjc/w+GHLoa4V0/GZ4yt2poFIpU4YA7TAueLuy8YAZ3xm1/CZr/Rbb8YSSzs3KqXwRFmS
+	 TfNG/tfqx2JCYtebnKb9ol26jWn7OOmokgrFVGSm2Ni00Nf00p8034bsgmzgmfdn0CVXN
+	 zaBiq7/sdUKV8acucOY62bbuqLD7w2+tHPHH3qJfF+uZCkx7rA2dldVB1GnGCjCk7mz1t
+	 /jvo8yAAh5XXcNKl3SQ8XpIOtrMNKo1stkemlLO/qUvxBhFpCf6eGKMppDR/zFREJbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087978;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KInn96dgFvd5I9caqWYI2y/xBzKlYe8QZkPPLEMbfM8=;
-	b=zeP3z35m/S22nXSP9bK6e1fTBAUFTwPnFhLfJOS/fM5NDuVGu+hE3FBaHCdDbNCedTrN
-	 mm0TN9As+aG+UCPUHana7qpBWPnK8cWXsqWonORKqSc0RHG4dydumqXzNlX7z72KmjvBI
-	 iTriGwpqDzJu5krMAedngts7VGngjkA0P3OjhZfFaV84x9Dps5r3tqkcidmzmAhC7pkdZ
-	 vxDa4HaVfNqQ4RnIgoJ0n1OQKz64C08cplkjA1G40/iywkKo/BIU/wkA+9JK1j2eqgAHF
-	 xuvaqKFy3nMNHbpPX+PcTker9aRgK0gJj1nlP1dB7zQRUZ7O7dVlbb1lopad7in2jkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797088262;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cY1VzCrdiSuDFF51WkY6WkwFJ0CAlwsCmAYgiiTCfoY=;
+	b=CxtYAEcpCneyqX4Vtvo8wOZH62k4qWU7daHht9/2/dbHRuzN47Qlmi027xVM76/hiaLN
+	 3plG7u3ogLvddwnAWNYAuf9O73UxEw6J3p63Mu4o8jElZgstJ4eeX1KB5TId9T/25w+e+
+	 fo3I3FZkTfZh20FOkewr7NoqCRhYnSNaUiqz457aNY3RFeo+tPP/x6+R1K4dlMbRn3ksE
+	 YzHgwgQRHRfVin6Vdqndwzxo2MRZ3jcKeIfMZ1oVcsR2oZuEEf7mpaQELKA/ZXpX9Tv8d
+	 aHnzuTnWYGEnvB15our2NU2N25sErOturX7QeumcfmlhDgVymwovA4NGRqwI/IMueHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manguebit.org;
-	spf=pass smtp.mailfrom=manguebit.org;
-	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=o4xDSXYn;
-	arc=none smtp.remote-ip=143.255.12.172
-Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ewXIEaYC;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF54606A325;
-	Sat, 12 Dec 2026 15:06:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF54606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D2C606A31A;
+	Sat, 12 Dec 2026 15:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=o4xDSXYn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=manguebit.org; s=dkim; h=Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Content-Type:Reply-To:
-	Content-ID:Content-Description;
-	bh=KInn96dgFvd5I9caqWYI2y/xBzKlYe8QZkPPLEMbfM8=; b=o4xDSXYnsGQUU4D7T0AeKjz12U
-	urCDEBr6ltX7k3pHG4nTVzth2d8pfHKajv/QfPgXvNpa57z1QAZMXG04jQjYCR+7NXQQDbJwfGc4K
-	ly0bauPeylpk0uTJsBhH/qt4Xqbeki6wqQwPYoJ83XOtEgXUkdYbNoaaBGvbvzH9lapgeIebinpFV
-	JwmTHxkAUTbDmwzaY+oJ9UtnqTE/oCxWvtHWB3+zylZK3NtylvWskAElNRfOU9+qMYqEYLN1U4DZv
-	pNZL9yhFUfawrJCsmsek1gIas0ALmf/BCREsG8ltajL1pbwWUDM2crr87xJsX1Jut2haKlUpn4kZn
-	jvRRs9aQ==;
-Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
-	id 1xcOfr-00000000KwS-2215;
-	Sat, 12 Dec 2026 12:06:11 -0300
-From: Paulo Alcantara <pc@manguebit.org>
-To: linux-cifs@vger.kernel.org,
-	netfs@lists.linux.dev
-Cc: David Howells <dhowells@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Rob Swindell <rob@synchro.net>,
-	stable@vger.kernel.org
-Subject: [PATCH v4 02/12] netfs: Fix the range flushed and invalidated by unbuffered O_APPEND writes
-Date: Sat, 12 Dec 2026 12:06:00 -0300
-Message-ID: <20261212150610.1422288-3-pc@manguebit.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212150610.1422288-1-pc@manguebit.org>
-References: <20261212150610.1422288-1-pc@manguebit.org>
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ewXIEaYC
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2FEB1C64;
+	Sat, 12 Dec 2026 16:08:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797088087;
+	bh=v/V9HJYTkQmtft0rqWYVxcRkVTz77WPdGyOJUiJvQzc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ewXIEaYC63C2psYBNJf0oxyxAYr6t3w0MYSEQHKRkSYdG0HuYR4MCxEi8yWc7zvlc
+	 MsZwEBT89ihA5rdEtJSVW5JS/m31ZcM5sjCxM5W8BJUrpNtaLtVL0mbPdvqemidVFS
+	 ogSB4ojArg9egNahUWu7+27IkQOHq0DwIEIV5Nug=
+Date: Sun, 13 Dec 2026 00:10:46 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Xinyu Wang <xywang2018@pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Michal Simek <michal.simek@amd.com>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: Re: [PATCH] media: xilinx-csi2rxss: free the IRQ before disabling
+ the clocks
+Message-ID: <20261212151046.GD2111496@killaraus.ideasonboard.com>
+References: <34f7f447.412c7.1a26a6b61e3.Coremail.xywang2018@pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,44 +63,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <34f7f447.412c7.1a26a6b61e3.Coremail.xywang2018@pku.edu.cn>
 
-netfs_unbuffered_write_iter() samples the write position before
-generic_write_checks() moves it to the end of the file for O_APPEND, so
-it flushes and invalidates the pagecache at the caller's stale position
-rather than where the data lands.
+On Sat, Dec 12, 2026 at 09:22:32PM +0800, Xinyu Wang wrote:
+> xcsi2rxss_remove() disables the clocks while the threaded interrupt requested
+> by devm_request_threaded_irq() in xcsi2rxss_probe() is still installed.  The
+> devres action runs only after remove() returns; an interrupt in that window
+> runs xcsi2rxss_irq_handler() with the register window gated.  The handler also
+> runs after mutex_destroy() on the same path.
+> 
+> On a real SoC the gated block aborts the access.  In the test environment the
+> clock gate is modelled by making the driver's ioremap()ed register window
+> non-present while the clock is disabled; the access then faults in the driver:
+> 
+>   BUG: unable to handle page fault for address: ffffc9000018d024
+>   #PF: supervisor read access in kernel mode
+>   #PF: error_code(0x0000) - not-present page
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   RIP: 0010:ioread32+0x32/0x60
+>   Call Trace:
+>    <TASK>
+>    xcsi2rxss_irq_handler+0x74/0x520 [xilinx_csi2rxss]
+>    ? __pfx_xcsi2rxss_irq_handler+0x10/0x10 [xilinx_csi2rxss]
+>    irq_thread_fn+0x86/0x150
+>    irq_thread+0x2da/0x580
+>    ? __pfx_irq_thread_fn+0x10/0x10
+>    ? __pfx_irq_thread+0x10/0x10
+> 
+> Free the interrupt before the clock is disabled, so the handler cannot run once
+> the register window is gated.
+> 
+> Fixes: 993bfd14d200 ("media: xilinx-csi2rxss: Convert to platform remove callback")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Xinyu Wang <xywang2018@pku.edu.cn>
+> ---
+>  
+> Tested on v7.4-rc6 with CONFIG_KASAN=y and CONFIG_DEBUG_OBJECTS=y in QEMU.
 
-Sample the position again after the checks.
+No. Test on real hardware.
 
-Fixes: 74e797d79cf1 ("mm: Provide a means of invalidation without using launder_folio")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
----
- fs/netfs/direct_write.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> The test module models the clock gate by marking the driver's ioremap()ed
+> register window non-present when the clock is disabled and restoring it after
+> a widened window.  Without this patch the page fault above appears in 3 of 3
+> runs; with it applied the same trigger produces no fault (1 run).  The driver
+> is unmodified.  The test module and reproducer can be provided privately.
+> 
+> diff --git a/drivers/media/platform/xilinx/xilinx-csi2rxss.c b/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> --- a/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> +++ b/drivers/media/platform/xilinx/xilinx-csi2rxss.c
+> @@ -1010,6 +1010,8 @@
+>  	struct v4l2_subdev *subdev = &xcsi2rxss->subdev;
+>  	int num_clks = ARRAY_SIZE(xcsi2rxss_clks);
+>  
+> +	devm_free_irq(&pdev->dev, platform_get_irq(pdev, 0), xcsi2rxss);
+> +
+>  	v4l2_async_unregister_subdev(subdev);
+>  	media_entity_cleanup(&subdev->entity);
+>  	mutex_destroy(&xcsi2rxss->lock);
 
-diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
-index 67e6a4ebc2fc..6e696b55d12c 100644
---- a/fs/netfs/direct_write.c
-+++ b/fs/netfs/direct_write.c
-@@ -343,7 +343,7 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	struct netfs_inode *ictx = netfs_inode(inode);
- 	ssize_t ret;
- 	uoff_t pos = iocb->ki_pos;
--	uoff_t end = pos + iov_iter_count(from) - 1;
-+	uoff_t end;
- 
- 	_enter("%llx,%zx,%llx", pos, iov_iter_count(from), i_size_read(inode));
- 
-@@ -359,6 +359,8 @@ ssize_t netfs_unbuffered_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0)
- 		goto out;
-+	pos = iocb->ki_pos;
-+	end = pos + iov_iter_count(from) - 1;
- 	ret = file_remove_privs(file);
- 	if (ret < 0)
- 		goto out;
 -- 
-2.56.1
+Regards,
 
+Laurent Pinchart
