@@ -1,82 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064610;
-	b=lRtBAo42Ar6KPxvGxd4gAswRVUPTVqB6jks696yD4BgZL800ZLflfVJcUoLHoIhue9UI
-	 U90XrocVmddrXQVvXX2DofvGu810bhq5SHfrBxat2mdT0MdZrL64ZHkW5Z3c/AyjKkI2s
-	 jUyL16gXR+FnTuH4SdoOkQasPBrKAgKD7VM6u8olZWfYRYcyMQgmq2jgSHMMEQRB+Xci5
-	 G8VQlB+KYvPfzewZ/HG68T6Y6BRdJsE9rDrE27AXN+QrRF6LmsAu8PshDr2nOMSkE2MkX
-	 04/n84bADr7tCI8zPR4DfF/gZlpzzpOp7OC9JhnXYXCCMiCl1hzeILMvdZaNdBZMvEw==
+	t=1797064929;
+	b=C4NLsApmwL+SYBbUyT8R9iFky1xYz10BGrFc3wTy0SBTRQiDg84emnrSYkyT4UW5AmAt
+	 5SOZmv1TVzOAFcuxrNB0sRIgLyjBXeo8+1l1lG35FRNrSdQeUb5ym4REjikxZwAsmXdcI
+	 lXUKNMsNNiDUz1hXYYez9RGtUeNcpInNAKnU4nNplSffQi0jjj2aFE/GLZESu7/FM59wd
+	 lMBi356kXa66Pqm6p4b8qTlyJevCWooSLaZrQ5bvjxTOu2ckuWNYrC2gzLG9UOwZZvEC1
+	 XtgIAYlhsAlEP1ARQRN7SZiww7avTTWsTFEbwhBPDhbrRtJp3kvG+jPPuO3mo6kf3WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064610;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
-	b=W1qvOexaY9S8XyRAQHvI2nVzQKFSom5DoRChBirKEF5okNezZ/eTz8qTh7HmrxDvQtsq
-	 QHl3usAmQuNLr3BIzWKnxNbsJlgoi4QlKPGo0udAiIUwWnuaPSRIdRMBRLO74Lsj7GIE7
-	 n5owQ7HHeVuMJHrD3CNrVw5tfb7voX8DAhf00EeDxGigFENbOLEIEXvnB2GhdkOCU5FjM
-	 OPt3NMn1txfw0OxCCu71mTkFq0J4SXiJu4k6Mebh2dwwlPto19IIhj8Sh7g7Bd2IUvsFR
-	 jOl5BvDSq7VdxYGIa0931/p0bVB2aqotX5cgz/3FMnD89pPeqsIMR4zGqFXSJp4rMcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064929;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=u/8OcVvX0OjzYq7YrDG/UYaux2U5b1fUGmWwOhqISQI=;
+	b=2gHIDYujdx9WYisRba+Gia/xrw1EH6ZEJXEOBXm/fBGU2KXd7APz+XgaxGgXK8ErDcYx
+	 dOTllA0Y+xjc0/MsUVu0lYa/u7j9eR/skjJV+iIdp9U40I08bEfx9CMQ2Ywb7HHROfnS+
+	 0uq7+WYv8TFFajuGel/XV+T/oFUKCNwXcir1YBVX8EIFOqmggxFLN8CKZb1mze9i2p2D8
+	 CUqqeNwU2497aOZiOAJo7vGtsQOt4hzsNaI6PSGgC4KN9XFt3sNklFWxfXhDs3TxrkVPv
+	 OXlEMDwfomQfm4vP8PK76LUrG+M1yhrM9PPi9brUdXf1lNVqLZRpUMHumo1tilPFYLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T+pXRcwe;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72536606A31D;
-	Sat, 12 Dec 2026 08:36:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72536606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8403B606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 08:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8403B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797064600;
-	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
-	h=From:To:Cc:Subject:Date;
-	b=f5+mCRsHqvpEEaA0XTciNu4zIx8r61/c++aIXix41tfarLNpErwFAQeDchEqZUcp9
-	 dsNUPlVvVgZRxIyXsIRrwZFbo37PnoypBc0F+iqFsZLnq+KS5WdCa0rBz0Z+g+Up0L
-	 yxoluoi8LtFkL4ENLv8YOxqtq1qahREsmsR3CEjw=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 92521CE4; Sat, 12 Dec 2026 16:36:37 +0800
-X-QQ-mid: xmsmtpt1797064597tjc93y67g
-Message-ID: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
-X-QQ-XMAILINFO: MZtEYADUG4AgzIvZUFpUiWrv7i2xokZQmjFmUFoIuWKbMwPU0UAj4kauvUQHur
-	 X89CQuD7SYPf3VgByoxRIxWE2KQV5rwJ341FOaEDsajHSPpeG9bMFdoninmRPvApnHUEEeKehMo3
-	 n95+vgWj5ZK/k2j+Y0c1YI8RVboKzQxHS8rdczuLYneYu9WMGDVVRYyHqoGArEVRgG8pIv7fpJJ5
-	 5Sc7vDgoOSDf+lBE1JC/7vYi6SVc8Omv+cCkQVqjiAD+psjVmSyFV8NIk691htLVxjHnbCJU5U91
-	 FMQGkUBgGIn9W8qyqTGvXK/iCNPDlPyTRZG+7CFIZdARLw9xyDeFuCaHJv8NzcMBBM3xAsEyMXi2
-	 As/7qJRiohxKm740Tw5m/hXftrWQ+vpkBmZO5w/8aZn/x7GQolJVNmUbUgDmpx6o68+P/HarfDqg
-	 X3w+ozdgl8XjuqBuNqzLfvFTdtRH/10XWV5zmw/RojYsvcoPxkpSxYJOC8zEGms/GTNGD9sc32L5
-	 zXBiCHoeZuDaHl6ck6NVxeweGeOeP0nu72lRe/C6HKbEm19LlzIpkGELRp3VPUXqbbRymNSyFS/t
-	 Xb3NW13EmsRwcP3Z6J17zJmP1SeHLfK9mnuj4ZIrEBbLYsWMF93s/ANcggDNV/uF7/tyrR9GIenm
-	 qixj1TdNv7JoLc6lP+BZ6HIvVMLbxKedpnNE0Vbw6n4BIUbM1IGBGAaZoz+Xblbo8aOub66RVOIe
-	 qve6YIMXhA6K0IA3I0hjCyPcApZZMQenBdWfQ8kgnKhYJmuOA+aNm+6gXLi6HaCqM7UTuyiT+L5v
-	 dnvaZqMkT2VexorwVB94+MzyJTc4HA8Wu8iLPtcSu96yMKN/W/0ec8XE5Pnbqabtd8xQgY0oVO27
-	 lo1u7Us0pl3aXr6HOfJbJpwDJf7oa1oPi8jVBv4RkEApHxYBuflZzvfVEG1i+7QHhUTwXYLZzFLV
-	 UX31HiBRVc436qzyrYL6M4qpZNiDkO9Nsuigd48KKZjYdPD2z+cXLq+Rxj18QB5IXUBRkerq8feY
-	 RGcxqoMMlDAeqIgQMyhtebICrf1L1DOzFdBJdnUVWpvpUgANr4yQO4mECFUMShEY4+OLuzmg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Neal Liu <neal_liu@aspeedtech.com>,
-	Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the DMA buffer
-Date: Sat, 12 Dec 2026 08:36:15 +0000
-X-OQ-MSGID: <20261212083629.1113216-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T+pXRcwe
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id cI7ixbzoQVK9UcIgDxZhAq; Sat, 12 Dec 2026 08:42:09 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cIgCxOdzfYsqScIgCx1L7o; Sat, 12 Dec 2026 08:42:08 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1d08e0
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=wN1EpSAOOSyyQQlABpMA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=u/8OcVvX0OjzYq7YrDG/UYaux2U5b1fUGmWwOhqISQI=; b=T+pXRcweNTD1
+	rApWaANjRVmEu7gAHmf2/Jr91KWzZn+gvgxBA5mKHyQetTgcKOOEe0ch5R0oF5pvrUuv/18CicLmS
+	7PwxTta/nXRsZL8ahdVcu8ZeEK7Ndss7u/jByaSHYYlhWc3xU3DIWh4+7atzydEtJS/wQByL0de5B
+	M3moBmPgEAAmWtXhtqHiST6tzelUn6Sm9fGWSN8cELqU262bf9R3HnT5KrQHgSKG91sMPk44RzTGH
+	I0QEl8hYu8rfdNVoWp8NQiYMavJS7o5j2spNUBr/yxPojpSvqP2WHAeEEwhFMz/l3Pd4sjTbU5Ksw
+	aWd5mwm9jn4Mh0Xkp6OXDg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53896)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcIgC-00000001Yew-1FGH;
+	Sat, 12 Dec 2026 14:12:08 +0530
+Message-ID: <236a07aa-2903-4f3c-bf28-b0064c0fa02c@roeck-us.net>
+Date: Sat, 12 Dec 2026 00:42:07 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,78 +76,154 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/6] watchdog: booke_wdt: do not reset 4xx boards when
+ stopping the watchdog
+To: Rosen Penev <rosenp@gmail.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Timur Tabi <timur@freescale.com>,
+ Kumar Gala <galak@kernel.crashing.org>
+Cc: Wim Van Sebroeck <wim@iguana.be>, linux-watchdog@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261212044430.1401390-1-rosenp@gmail.com>
+ <20261212044430.1401390-2-rosenp@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261212044430.1401390-2-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcIgC-00000001Yew-1FGH
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53896
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 7
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDLJM3yAI7UfQ4d4uJq/TppGlFZ96Uiw9V1BVXiBwgH5yMxovKdyXO7ZgEK34YKdHt2EHrQKgP0A4yv+Qs3LQ9Zt2iJbfMc1AkcfsBOYXZiuf8f+4yQ3
+ FYmtycdxFLpexzQgRViYxbGYxQ6VrsbuJITPti58cskZ+p65QQ5IOnCkezlnew8vxVVFwPYKvi1CN9fk5gkf7wCk1hN76ZSjlWg+zeal7k6CCAbueYvjmqz2
 
-ast_udc_remove() calls ast_udc_cleanup() before devres releases the
-managed IRQ. As a result, an ep0 setup interrupt can cause
-ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
-after it has been freed.
+On 12/11/26 20:44, Rosen Penev wrote:
+> TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
+> the watchdog by setting its period to 0. On e500 that selects the most
+> significant time base bit, which practically never toggles. On 4xx, WP 0
+> is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
+> APM82181. Stopping the watchdog therefore resets the board right away.
+> 
+> On a Meraki MX60 (APM82181), a magic close from userspace
+> 
+>    ubus call system watchdog '{"magicclose": true, "stop": true}'
+> 
+> resets the board at once, and TSR[WRS] reports a chip reset forced by the
+> watchdog after the reboot.
+> 
+> The 4xx watchdog cannot be stopped once it is started. Leave it running
+> and set WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it
+> before that, as the core's first ping comes half a heartbeat after the
+> stop, however long ago the last ping was.
+> 
+> Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   drivers/watchdog/booke_wdt.c | 18 ++++++++++++++++--
+>   1 file changed, 16 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+> index 1224d1737e87..e47427f35f67 100644
+> --- a/drivers/watchdog/booke_wdt.c
+> +++ b/drivers/watchdog/booke_wdt.c
+> @@ -154,8 +154,9 @@ static void __booke_wdt_enable(void *data)
+>    *
+>    * This function is called on each CPU.  It disables the watchdog on that CPU.
+>    *
+> - * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
+> - * effectively disable the watchdog by setting its period to the maximum value.
+> + * TCR[WRC] cannot be changed once it has been set to non-zero, but on e500
+> + * we can effectively disable the watchdog by setting its period to the
+> + * maximum value, which is period 0.
+>    */
+>   static void __booke_wdt_disable(void *data)
+>   {
+> @@ -180,6 +181,19 @@ static int booke_wdt_start(struct watchdog_device *wdog)
+>   
+>   static int booke_wdt_stop(struct watchdog_device *wdog)
+>   {
+> +	/*
+> +	 * On 4xx, period 0 is the shortest period (2^21 time base clocks), so
+> +	 * the disable sequence resets the board within milliseconds. The
+> +	 * watchdog cannot be stopped there once TCR[WRC] is set: keep it
+> +	 * running and let the watchdog core ping it. Ping it now, as the
+> +	 * core's first ping only comes half a heartbeat later.
+> +	 */
+> +	if (!IS_ENABLED(CONFIG_PPC_E500)) {
 
-  BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
-  Write of size 2
-  Call Trace:
-   <TASK>
-   ...
-   __asan_memcpy+0x3f/0x80
-   ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
-   ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
-   ...
-   ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
-   ...
-   __handle_irq_event_percpu+0x1a7/0x6c0
-   handle_irq_event+0x65/0x100
-   handle_edge_irq+0x235/0x4c0
-   ...
-   handle_irq_desc+0xb6/0x100
-   generic_handle_irq+0x2b/0x40
-   free_pre+0x98/0xc0 [l207_udc_env]
-   kprobe_int3_handler+0x2ab/0x340
-   ...
-   do_int3+0x28/0xc0
-   exc_int3+0x1bd/0x3c0
-   asm_exc_int3+0x3e/0x80
-  RIP: 0010:ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
-   ...
-   ? ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
-   ast_udc_remove+0x8b/0xc0 [aspeed_udc]
-   ...
-   </TASK>
+That is a dangerous assumption. The presence or absence of CONFIG_PPC_E500
+does not mean that the board is (or isn't) a 4xx board. Also, this code
+is really unrelated to 4xx: It blindly assumes that the watchdog can not
+be stopped unless CONFIG_PPC_E500 is enabled, which is completely different
+and broader than the claim in the patch description.
 
-Call devm_free_irq() before ast_udc_cleanup() to unregister the handler
-and wait for any running instance to finish before freeing the buffer.
-Do the same if usb_add_gadget_udc() fails during probe.
+Guenter
 
-Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU using a simulated
-device and interrupt injection. KASAN reported the use-after-free in
-all three runs with the unmodified driver.
-
-With the patch applied, the test completed without the use-after-free.
-
- drivers/usb/gadget/udc/aspeed_udc.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
---- a/drivers/usb/gadget/udc/aspeed_udc.c
-+++ b/drivers/usb/gadget/udc/aspeed_udc.c
-@@ -1472,6 +1472,7 @@
- 		return;
- 	}
- 
-+	devm_free_irq(&pdev->dev, udc->irq, udc);
- 	ast_udc_cleanup(pdev);
- }
- 
-@@ -1573,6 +1574,7 @@
- 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
- 	if (rc) {
- 		dev_err(&pdev->dev, "Failed to add gadget udc\n");
-+		devm_free_irq(&pdev->dev, udc->irq, udc);
- 		goto err_cleanup;
- 	}
- 
+> +		booke_wdt_ping(wdog);
+> +		set_bit(WDOG_HW_RUNNING, &wdog->status);
+> +		return 0;
+> +	}
+> +
+>   	on_each_cpu(__booke_wdt_disable, NULL, 0);
+>   	pr_debug("watchdog disabled\n");
+>   
 
