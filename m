@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797046588;
-	b=ct70dwkBc0wrPQNNUxG6jl5VPTvOwLEHjGN/VGe+fACI24eTSfTpJB3pK9Z8aTFt5/aJ
-	 zCFx96pzxeDKsSA12fZjwAnPGrLqYa2+6ahTLkzwZ2brAW01eF7CS0A1ds4DopawJR+vk
-	 FOeh3EuUN0fmCs2+brxAOpiDzPFWJWk+OfKQkNDpNt3arlAluUYRfoxpIiKZ+BqM8CopR
-	 U/tbHY6C/sqt9wJtt7NjtkzIsl7Uf4TYmICYJSl/Pt9AkCG6m6cjx1EG0ZN+OP/6DZWOL
-	 651eGTlU63Atvozs8F/0KW69ff46sFGMbRISjbVc7BcNPUnyNhR1qRmUZychWScrHgw==
+	b=06MNk/DUbG+jFVupQ9hcqpWKEkgxC0s6viEiYtVv4pq4gmAMG1Sq1mjxWQxmZ8G1ktWE
+	 JXIpOY3I9ekGZrPBcwRK+x1fByQWOkJoOFV1MfV5Rffp7Cim6g7ndklr8dxLEQUcmtqQe
+	 IMqt9OSrSfy8NdeU1hlFbIz5NdtBdb2g9bqTR70OLzD1/cAcvgveLQoIENjI1QFu0MXwo
+	 pQ73+Rk/QeaRPOYIR8kbw0DyxjEFljatMoLnDLMrPH4V75ci2SQw7Vv83HzKzXRa8VzO9
+	 FuYVB4X/ObTd0DdQmmZiHERBznLKjUylV2uKLAXqGJPon7fMBhRpRH96GIuaDrsRqbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797046588;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ZLhTK6WO3oz1FHBcKVFdGsrUa0BpuQysIO0dQNc/z3U=;
-	b=ZpEHmDLmuJRIqcB3X4yR+xq4gtCinsGm3+ppu/3+scTzLi55L1z8zoF3EuHUly0uHpOU
-	 Qt07yX93h74RzYDkC6enq180ZPDx9VRd9hvkwZzXYBiLJT8qGrDxHd14xpWdGta1qmPoo
-	 yEtGtH3HwZIlMG+cGwEdZH6WV6k2Dh0p4u8f1nHopNfnkJwOAvAXAvLXiInfRJc1ZQ2uD
-	 44kM4M5ad1K4iXxQ0z74xfcvrHG3amEuNtMnGY9E9MAvktTHPkXB9i4reNPqymOLdiL41
-	 ylil7FXHlTgD7V6DV81+qHh1T4+7yys68XVhCQs54hfSKimvaIgfYPVZ45CxHndSS3Q==
+	bh=Eh0Mu+iUjkJX4kJqCKzYa5JToEW3+HdC8I5WgSqKcTs=;
+	b=JL6oNhadZAO89Kwv9Hta9HzZ/leGv0OZwWL/kzBmbVvFkIbEBfRIkTrYIayzNhi4+uHk
+	 xqa4UltV5tb1oauPTKuiWUBQIaTgDPa+dxEYJwTivruDmTW6CQocCqAq626MpmgAhSbM1
+	 iG9+VjLbzKVYzYEntTEO2rRHjusJfDRmhvv7MN8RIXu2up7aNhPuUvVEIsK+DiXF2NHdt
+	 W6Zyo/QGnjm2+GgvIAWvrvvacOq/KiiFpmLXKN23K7OOlKYYlYz/FNsWdT9MLsFXz/CpA
+	 b3SoKtEB0XLShpNRL2dDJx0SAR+LWGp2xNSMsh9APZM5pm0EJtot2ZsFYLZ69U7Ninw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THHP23n6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APNZQtNF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640E7606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1533606A329;
 	Sat, 12 Dec 2026 03:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THHP23n6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APNZQtNF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797046588;
-	b=tUtBWpsI8DcatuZkuJuKn51+pN7zdebp3JH580791BmAnZ/0d9JkeTeYmdeDNnLbTyD0
-	 h7SRSwPIe5DOuXCzcFE6IXa3WiOSL7r4+D0OKeoRmyqwzG4tM6eXgNfeDFYZ1OjanHVeS
-	 QVtPVYAp66KmSrjjqOGtKxJydy/3naV0SrWZf+hxK1dQ7lIFiR9eUIzCbJHGh02nVWnL8
-	 n2rPg2fWwQv54CmYLavPqgjJ/xCDedt2IGTfbAPm23/bgTGHDnkIWneUytInb7k2VTPHv
-	 a+Kek3jtav4/T6DRrsucjeYy/vAo1PCBvLzqM1G9tJQy8kI8Q0a0ADc4/eGBaevL5FA==
+	b=AaX/5bj13PXZeJtuwTLNcOo0Se49t2NJTPNdHhzYTQE+m5/xv6d7wfMA3M40l6ISM16N
+	 mI+DPPS/IK/OtBstZMiqEbPV4k8HMuORHQbqNK0QdI9LNKktYiEMh5q5gcuF7i+iV+znj
+	 yAQsxUM1XRNSgAgeKP4hFsJN+9QnVG/A3iQW3izCdkNMP7X4rJj+uw3MvlWVf7cAgjazs
+	 56icXepTozcUWn9sPbkOKk6cFjJZuh5BTdE9xRKRXXwXPO0vQU3B5S5nHUpploQQ4sYmT
+	 kPPvL2UIEmQajK49ZwmwgUcAa6NJ3DmXUiwoENYOvI6f4hn+u0t1s1Vvuhduy2KEaxg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797046588;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=ZLhTK6WO3oz1FHBcKVFdGsrUa0BpuQysIO0dQNc/z3U=;
-	b=3sOhqBfb/axG3TvDgU4Zpvib9YkmPyKwS3Lc4zwlk/wOxUVExdWhAWL4rZ0SG5NkXPGI
-	 7w6mULaXI+wobRwOy+qxExia8ITJA25V9IDHylwvucXht//PI/HrQxcf3xQNofH3XYBXf
-	 /YuWgQr2Xa4j+VTr6xzvuH/b95MCgZdd1VdYz8yHx6jkFz3xGOhv4xs5K116jAKPJSh/+
-	 MFvlrCXBd9w1mY18JVII/fJyAbmX8wXrD9KjH9p03BCmaaaXnJkip2AOT4FUdBygnZh42
-	 J8j2lghbLBi65I0xRng5iY8kwnFO4k8AGEYY9/QbxTQYUFbLC3QjkDM+AUolwNkQ3lg==
+	bh=Eh0Mu+iUjkJX4kJqCKzYa5JToEW3+HdC8I5WgSqKcTs=;
+	b=r+NFgHmkqawYD1mn3UAId3YawFQlZQceHfArtlPpLcInS51Clr4oGtecRYxtH8Z0RcZS
+	 KFdVJV9pDHBbEe1qgAtYpyiAYc7BUtCKsktc3Isg5UF1YiuLi2wb/ghF+mFj/zZxH4Com
+	 KQK29eydc9FP7zaJS7Dn1j8t9CYX1I6mqeLo+T1jkzHtNWT+1OxA4luOyN0Jrv/8rnOJn
+	 hK63iHgo19fO/e38PuMzC4Wr7vU1W2n6a6aimAkh1+A58TTRux5DDz6iyZr3SrSs06HF/
+	 85V94hXYhCpJB61FyPvcn5GF7TW7DvUEknbcvTSOhz0ETfmBiOZpIbnsayt5IuUJx3g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE0A61F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id E6D2D1F01562;
 	Sat, 12 Dec 2026 03:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797046588;
-	bh=ZLhTK6WO3oz1FHBcKVFdGsrUa0BpuQysIO0dQNc/z3U=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=THHP23n6ZoDUkozta3oCghMM59Lo+CDqpnLH/IaZEYV9EzqlOBg6JHn0ENpk0t0qQ
-	 QPcPbzvyuzhVquFTHCOFuaCW572vCIE0FyuEly2oS76H2Wp/nti802up/2dR4cJrmV
-	 z0hEA4EvYbS/tyGChTr4gSa2dgAJg7KWq9NTwzNFMg6uG4H3P8Jw+UDZZZlvNuLUql
-	 Yw19Uu0uBu31PI3VKf4M7bd9ncJEBxBL0MoL1liJ8SFynjIEyyynk3jOF3yUESiMxl
-	 jfHkJpMdmvB/9mFtLvT3Pvzn00sxxrt3qCdvC8smYm8eTD3AxTDFotykbp9GlEB6dk
-	 9dAceVY8rjStw==
+	bh=Eh0Mu+iUjkJX4kJqCKzYa5JToEW3+HdC8I5WgSqKcTs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=APNZQtNFPechotDu5gi3ZzCW4t36fESu/jyCAg7cmswnBKbE19svlpKpykAMC15g2
+	 VSVUy9uKufoomdRB244BnDY3aJHCCQlLFEwCz2H3CUJDnSEU4GAhmX8zh+unUjWKBN
+	 97/qDwY0ovZUIs9gzYTQaErdHSWQLgZn1GK01lv1zZPDtqgoDobufjbQZ7xTZOSMeq
+	 zjiNlWaeQqyWt6oxmOgj4kHvlzYEi7c8y7jzTH6HxCJPa6jC9ZU01ZKO9TYVRDr9aD
+	 ikBu8ulaFrDIwE87Vi6cLPXwFxBj5/Z/ohjPZq+buEu1A45M9D8C+zW0ltCixYUvVF
+	 N+5EQ17A5/g6g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A42A52C2A;
+	by lkml.kernel.org (Postfix) with ESMTP id 74D4052C4A;
 	Sat, 12 Dec 2026 03:36:27 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: [PATCH 6.12.y 0/2] Two blk-mq fixes for 6.12.y
-Date: Sat, 12 Dec 2026 03:33:20 +0000
-Message-Id: <20261212-blkmq-612-v1-0-331bc7ad0c1b@certik.com>
+Date: Sat, 12 Dec 2026 03:33:21 +0000
+Subject: [PATCH 6.12.y 1/2] block: move blk_mq_add_queue_tag_set() after
+ blk_mq_map_swqueue()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,19 +85,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIDAHGsC/z2NSwrCQBBErxJ6bcd0g4F4FXExn44ZjROdjqKE3
- N0ZBXdVj0fVAiopiMK+WiDJM2iYYi60qcANJp4Eg88duOGWmBjteLneMWc0TjrfM+2o6SD7tyR
- 9eH23DtDWxPUbjj+uD3sWN5ehYlqjgjaZ6IaCVKKfp2nEwrf/A1jXD0uh0eyfAAAA
-X-Change-ID: 20261212-blkmq-612-ace9df215109
+Message-Id: <20261212-blkmq-612-v1-1-331bc7ad0c1b@certik.com>
+References: <20261212-blkmq-612-v1-0-331bc7ad0c1b@certik.com>
+In-Reply-To: <20261212-blkmq-612-v1-0-331bc7ad0c1b@certik.com>
 To: stable@vger.kernel.org
 Cc: Ming Lei <ming.lei@redhat.com>, Jens Axboe <axboe@kernel.dk>, 
  Josef Bacik <josef@toxicpanda.com>, linux-block@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046400; l=1218;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046400; l=1765;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=TDutJ5aVDqvht/gXYLevZIMwOvDWsF2pVPVAvuT0CuM=;
- b=RkkmHSgDGQBplrwdjUrD/8MIUB2/L2raGmMX4sfYaGfsMLioWn4RDZl0LJZMkGjvuhsoRfl44
- ivIzzdddSv5CrXeuBmnaq5B2Z0PSA635krA8yBTXujF+pl18NBS+vDk
+ bh=ND6C77KrBh/q+ZtOy9IQo9afafZLN3Qw1m8u4owFY5A=;
+ b=cO8rFQ31vmasp5oXPa38+KSYqvVXWZ2zHuYROJQcEoabMlg6ZI6uIVumhOeGnNoOpwXDn3iDj
+ 9wYBMfZgLuADcVn9tDKTGTgmeZ4S2LII1H0xd8nKzozurxwiYdXhgJj
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -105,37 +104,57 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-These backport the fix for CVE-2026-139120 with its upstream ordering
-prerequisite. Queue setup in blk_mq_init_allocated_queue() reads
-set->nr_hw_queues, the tags and the maps while a concurrent
-blk_mq_update_nr_hw_queues() can change them; patch 2 takes
-tag_list_lock across the setup, and patch 1 moves the tag set
-registration so that works.
+From: Ming Lei <ming.lei@redhat.com>
 
-Tested on v6.12.121: allmodconfig W=1 build of block/blk-mq.o, base vs
-patched, no new warnings. The patched kernel boots under QEMU/KVM and
-sets up queues on null_blk devices (nullb0, nullb1). The race itself was
-not reproduced; the locking was checked against the source.
+commit f24d47edd1119b162a986bf1e88f30ec88c28029 upstream.
+
+Move blk_mq_add_queue_tag_set() after blk_mq_map_swqueue(), and publish
+this request queue to tagset after everything is setup.
+
+This way is safe because BLK_MQ_F_TAG_QUEUE_SHARED isn't used by
+blk_mq_map_swqueue(), and this flag is mainly checked in fast IO code
+path.
+
+Prepare for removing ->elevator_lock from blk_mq_map_swqueue() which
+is supposed to be called when elevator switch can't be done.
+
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Reported-by: Nilay Shroff <nilay@linux.ibm.com>
+Closes: https://lore.kernel.org/linux-block/567cb7ab-23d6-4cee-a915-c8cdac903ddd@linux.ibm.com/
+Signed-off-by: Ming Lei <ming.lei@redhat.com>
+Link: https://lore.kernel.org/r/20250505141805.2751237-2-ming.lei@redhat.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Clean cherry-pick.
+
+Tested on v6.12.121: W=1 build and QEMU/KVM boot; see the cover letter.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
----
-Josef Bacik (1):
-      blk-mq: set up a queue under tag_list_lock
+ block/blk-mq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Ming Lei (1):
-      block: move blk_mq_add_queue_tag_set() after blk_mq_map_swqueue()
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index ff05eb1050992..e4c14b08ceb7e 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -4593,8 +4593,8 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
+ 	q->nr_requests = set->queue_depth;
+ 
+ 	blk_mq_init_cpu_queues(q, set->nr_hw_queues);
+-	blk_mq_add_queue_tag_set(set, q);
+ 	blk_mq_map_swqueue(q);
++	blk_mq_add_queue_tag_set(set, q);
+ 	return 0;
+ 
+ err_hctxs:
 
- block/blk-mq.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261212-blkmq-612-ace9df215109
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+-- 
+2.43.0
 
 
