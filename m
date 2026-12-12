@@ -1,50 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047275;
-	b=wodbIptm+Me0yP5vJwDsztNNeR8PEpuINejAopK3CGfWGbFiVqR6SfqN6za/o9X+iCni
-	 eKU27wqPID9MAE+4jYmy1iGsuuctTDbCpfvz+VKWkO5SIkBgxjehxg3gcOrCwdI+xx3pd
-	 KWpzA0iZ82QnseiUk5LiDY3acrfl+BV00Yi4CvSwo+n0y/LouURUmumds0BVQJMUUHF+9
-	 xwv1JPBnrszOnzHsvLZ+ocHYZzHhmA/Yq0Yn01X5zzAxHluc3lkDkZXJ2/QVjHO4MvGF8
-	 AK5nHcn4AOQGIqAKQhqHi6l04vb/yrrzPdYcFu8tUfnwyK8GAwm8mySPtLbdjPji2jQ==
+	t=1797047298;
+	b=VD12IjBpbJf5cMN9R4vjZ+gvsEGS8zu/yMyA5D32QczEj7CBvBmu/VuwTR3Q3lFDpvIj
+	 xzHkiBSbHRbrCs6Y+YY5GwLObDEgxGH5IpGH46gMftDuDPH8rDSKo9hegk4YnckkkQsGr
+	 0A9CD0ukIGrUrXFjhjSoslRu46pfa5BEnTfzIiLw0Rpuxjy5iOaBhCczIHz6wmFynH0S+
+	 h44vhyWbmgZQ4YyBAbMX/DU9ufl3acGifav0y2XUqrvgoJmBURLaFPfWvdSozOp/mW8YL
+	 nKfdDIxF5gbH+/pKUikSzcKTKglJypOAf/T6df20wBGsAv40TRmbAt58dleE/pOWK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047298;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=O8rdD/7aJjx87sfKwp/fZuwxG8/3exyuMvzCBrLZcnM=;
-	b=E2P60FIL+aKYc4zsJg3sBcCUqsbCTFGfnAASZaxiyREyUOGCK/TqZQD0Kw2n+XpdX3Pz
-	 3jqLP3z+EX+TnNWQWlRJBDv6luxHlMIl3Qora+sdHUzP0mo/TNtJ8AgqLihv8NJ1csvwc
-	 5+SS3fSnWeiWQ7C1Y5ab2iOF3Ak593j3E32wCVF+jdacMVoJjzIsg+AdjhogtWPHSM9D/
-	 J99KidwnE+ZU6Npsy6cRn2rgia4yxsV3grPO/ivkID8Hci5hp1lvmHQTgbz7cWkXE1YfE
-	 eusg8BPRe9ob2mIG3YR88HPPTMKg5ko6QCFlitgbRn5tr+3Ff3Cq3R62YSz9MUagT0A==
+	bh=YcMrB9a1t8tBoTtKc/7T2W+J++GEv7tfgYljUqOI12M=;
+	b=WIHrdY/R7sFOwrC/9ztEek5pL4EmS4NBCgP6Z3iOGuylV9iKW3s3hiJoi7CrBVNBQLci
+	 p6AdXpGXHKIreCiTNcoIHIcCNmISl+YitsCBY8viRsJsjsc32zqE9fjNgCaKcFr3QESi9
+	 CF0vpu2rP7a1uw9LbCnMTBLwh6FZwNzA3YTXMoKvzkGAapHEC5cNMWfu1mHGtT7/Aw+/3
+	 ikalcnw9OBFCKveavBWYtuZ9BkOlwgro3I/4jKPcl7VKjz1W0O6WqemJwJdSgdfaD4msn
+	 ucoLrFq83Sx8WShBIBebcDGzp0nnvB2lDbUthSWdlGyfN0WkZp9+NODTSTupVx27GhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lt4ky0sx;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CU6raKky;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFBA606A31A;
-	Sat, 12 Dec 2026 03:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFBA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8FE606A31A;
+	Sat, 12 Dec 2026 03:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8FE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lt4ky0sx
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=CU6raKky
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97449a;
-	Sat, 12 Dec 2026 11:47:51 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9761a7;
+	Sat, 12 Dec 2026 11:48:13 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Ard Biesheuvel <ardb@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+To: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] i2c: synquacer: initialize completion before requesting IRQ
-Date: Sat, 12 Dec 2026 11:47:49 +0800
-Message-ID: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting IRQs
+Date: Sat, 12 Dec 2026 11:48:10 +0800
+Message-ID: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,90 +58,94 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685d411903a1kunm9e20f208100897
+X-HM-Tid: 0aa2685d942903a1kunm6ce2e0a51008db
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQxlDVkMdShhOS0NCTR8YGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSRpJVkpKSUhCThhPQh5CSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=Lt4ky0sxDPEvR3uBLQyHxzHtTS2R8VvjEz09ClVoYks24pVS/YQz2YNBhmFKEFcLMIDjwCplruhjzwDK6fYy3//OjxdJRz4QwVL1B+i4tLeKx3n9qCB0mUuJHBqupQvvv29fMyDsbQQIOj8iNfpLCEFpE/UesojhbMUZD21rURM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=O8rdD/7aJjx87sfKwp/fZuwxG8/3exyuMvzCBrLZcnM=;
+	b=CU6raKkyorikunwQ2YnZOh/2L9MmFXwSWLcf8cnEfLWo7Ilqgk/Th74rknpc0hTTy/Q86FmEqRCtonIfQ+OM1IpalY1a0kc+zPkT/hzHPsQiueHodS4Wd1wDigLUa/lCartlQpzSW3fkXxtPsMAH724oSZGsNtTV73eFU/gpKU4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=YcMrB9a1t8tBoTtKc/7T2W+J++GEv7tfgYljUqOI12M=;
 	h=date:mime-version:subject:message-id:from;
 
-synquacer_i2c_probe() registers synquacer_i2c_isr() with devm_request_irq()
-at drivers/i2c/busses/i2c-synquacer.c:576 and initializes
-i2c->completion only at :589. i2c comes from a zero-initializing devm
-allocation at :542, so completion.wait.task_list is {NULL, NULL} while the
-handler is already reachable.
+berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
+drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
+at :329.  __setup_irq() publishes the new action with *old_ptr = new at
+kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
+it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
+as soon as the request at :319 returns, with probe still anywhere between
+:319 and :329, including the remaining steps up to the second request at
+:324.
 
-synquacer_i2c_hw_init() is called at :596 and writes BCR at :245, after
-both. An interrupt delivered in that window makes synquacer_i2c_isr()
-(:357) read a BCR with MSS clear and take the arbitration-lost branch at
-:374 into synquacer_i2c_stop() (:177), which calls
-complete(&i2c->completion) at :195. swake_up_locked() treats the zeroed
-list as non-empty, derives a list entry from NULL and passes it to
-try_to_wake_up(), which faults:
+priv comes from the zeroed allocation in iio_device_alloc()
+(drivers/iio/industrialio-core.c:1755), so during that window
+wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
+sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
+:254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
+and dereferences the NULL list entry.  With lockdep enabled the zeroed
+spinlock is reported first as "trying to register non-static key"
+(kernel/locking/lockdep.c:1024); the dereference itself is reported as
+a null-ptr-deref in __wake_up_common().
 
-  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-  Read of size 8 at addr fffffffffffffff8 by task repro/79
-  Call Trace:
-   <TASK>
-   complete+0x5f/0xe0
-   synquacer_i2c_isr+0x129/0x5c0 [i2c_synquacer]
-   __handle_irq_event_percpu+0x115/0x430
-   handle_irq_event+0x59/0xc0
-   </TASK>
+The report from a KASAN and lockdep kernel with an unmodified module:
 
-Initialize i2c->state, i2c->dev and i2c->completion before the handler is
-registered. All three are plain assignments and initialization that do not
-depend on anything done after devm_request_irq(). No failure path changes:
-none of the three needs to be undone when a later step fails.
+ BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
+ Read of size 8 at addr 0000000000000000 by task repro/90
+ Call Trace:
+  __wake_up_common+0x5f/0x140
+  __wake_up+0x36/0x60
+  berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+ BUG: kernel NULL pointer dereference, address: 0000000000000000
+ RIP: 0010:__wake_up_common+0x5f/0x140
+ CR2: 0000000000000000
 
-Fixes: 0d676a6c439028b046610f7593f4ddb62680f1fb ("i2c: add support for Socionext SynQuacer I2C controller")
+Move init_waitqueue_head() to just after iio_priv(), before the
+interrupts are requested.  It only writes priv->wq, needs nothing that is
+set up later in probe, and allocates no resource, so no error path
+changes.
+
+Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d), driver built
-out of tree as a module and bound to a stub platform device whose virtual
-IRQ line is driven every 20 ms, with a kretprobe holding the return of
-devm_request_threaded_irq(), the call devm_request_irq() expands to, for
-1000 ms. Seven runs (six archived plus one verification run) with the
-unmodified module each reported the KASAN out-of-bounds above; with this
-change the same stimulus produced no report and no fault, and probe
-completed. The module builds without new warnings at W=1. On master
-b3b75d4f18c4 this change applies and checkpatch --strict is clean; it was
-not booted on master.
+ drivers/iio/adc/berlin2-adc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/i2c/busses/i2c-synquacer.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
+berlin2-adc module built from unmodified source and the probe held for
+1000 ms right after the first devm_request_irq() (the ADC handler at
+:319) returned, while an ADC interrupt was raised on the other CPU: the
+"trying to register non-static key" report and the null-ptr-deref in
+__wake_up_common() appeared in 3/3 runs.  With this change applied the
+same test gave no report in 1/1 run and probe completed.  The system used
+lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
+interrupt source come from a test module; only the environment is
+replaced.  checkpatch --strict reports no style problems (the sign-off
+is added before sending), and the change applies to master
+b3b75d4f18c4.
 
-diff --git a/drivers/i2c/busses/i2c-synquacer.c b/drivers/i2c/busses/i2c-synquacer.c
-index b34dd9b5c793..e5e4e162f6c7 100644
---- a/drivers/i2c/busses/i2c-synquacer.c
-+++ b/drivers/i2c/busses/i2c-synquacer.c
-@@ -573,20 +573,21 @@ static int synquacer_i2c_probe(struct platform_device *pdev)
- 	if (i2c->irq < 0)
- 		return i2c->irq;
+A reproducer is available privately on request.
+
+diff --git a/drivers/iio/adc/berlin2-adc.c b/drivers/iio/adc/berlin2-adc.c
+index a67edf0bddaa..8a2531a652bb 100644
+--- a/drivers/iio/adc/berlin2-adc.c
++++ b/drivers/iio/adc/berlin2-adc.c
+@@ -302,6 +302,7 @@ static int berlin2_adc_probe(struct platform_device *pdev)
+ 	}
  
-+	i2c->state = STATE_IDLE;
-+	i2c->dev = &pdev->dev;
-+	init_completion(&i2c->completion);
-+
- 	ret = devm_request_irq(&pdev->dev, i2c->irq, synquacer_i2c_isr,
- 			       0, dev_name(&pdev->dev), i2c);
- 	if (ret < 0)
+ 	priv = iio_priv(indio_dev);
++	init_waitqueue_head(&priv->wq);
+ 
+ 	priv->regmap = syscon_node_to_regmap(parent_np);
+ 	of_node_put(parent_np);
+@@ -326,7 +327,6 @@ static int berlin2_adc_probe(struct platform_device *pdev)
+ 	if (ret)
  		return ret;
  
--	i2c->state = STATE_IDLE;
--	i2c->dev = &pdev->dev;
- 	i2c->adapter = synquacer_i2c_ops;
- 	i2c_set_adapdata(&i2c->adapter, i2c);
- 	i2c->adapter.dev.parent = &pdev->dev;
- 	i2c->adapter.dev.of_node = pdev->dev.of_node;
- 	ACPI_COMPANION_SET(&i2c->adapter.dev, ACPI_COMPANION(&pdev->dev));
- 	i2c->adapter.nr = pdev->id;
--	init_completion(&i2c->completion);
+-	init_waitqueue_head(&priv->wq);
+ 	mutex_init(&priv->lock);
  
- 	if (bus_speed < I2C_MAX_FAST_MODE_FREQ)
- 		i2c->speed_khz = SYNQUACER_I2C_SPEED_SM;
+ 	indio_dev->name = dev_name(&pdev->dev);
