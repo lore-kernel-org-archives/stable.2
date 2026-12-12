@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797110226;
-	b=xXdFk5fkQQcF5rl9r5GA28MwATFNgi0ToKrT/IgorfEC4+CeRFWe7p50G3A+LXZDdbYJ
-	 ETE1yoW8dwH0ikdwZe6tBC7sfTAQheh6FpNeShmDRimniXd7wFUY/wr23zbQgd/DMnpiX
-	 BjWr4n8gDeOGC8PmmYlAPKp/qoHtSaVXk7gNcw+Z094FrfekcKJmymkQtzlZlkOv+cAwd
-	 4/sVK0WO3FaCZawLP2Q9HU68OCki53BsbSB50AOMzIgVAvhybjpL06jW6WxMjEXaXUZXM
-	 NHXyRlyZJgzJd6scSLtgDDd302k1gujnIGHirAKHWmDBDQLnYx8fghk3exPdef/0nzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797110226;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=YjzjJJKkL1/AoPVJUvUsspd1hvWIj9pcUqJzF/DzhsA=;
-	b=LSl2libSNmtYszc2SNHRcRHANtaS3ynOmS0hf14UBLg1c8cVIpmAAz3++lejyWdTtGds
-	 cMtcXgO/T0K66L8iy/GCBcDEIbASLRf7/V9JYq+foXzH1LDPl1RFYpEpaJtDjIEL+GlZQ
-	 MmxgjU2gvzJvgyNP01UNrmd25BU0vp1vJNcwmiAycY6r04eiv+u3cORzc87e260wzAAyO
-	 y/IJi4Xd8V4yesn2K2yRt3wNY/uH/QJtXbIAGCCFQM/0VPbiduZjqNUofo/fkK0oHFn9J
-	 Nn7b/5d4dLJ5eLRuqzEpVt+T76WrUPViDsjZTLF68FxrsRCgr9/u2REV49md4hbopnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mXFJSHw9;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797110968;
+	b=hWl0jL9hOGf7ixaKXRs3AgJ8htaM554sSz5AgnhRuDmanA8xuniP/XXLGvk6UNysgk3C
+	 QrsHDmPpLESqdGJBSNlTtCjb0Tbhm01zAWiCIXBgZcnUov7doG2HLAsX7I8bIB4w8Ttag
+	 K92ge4sGDEHQNFeRyOkeHTivYbp8OOYwGXhIO0DrJjfOQmzXKbQkmLrfgwMaNUqhJsibJ
+	 0W+TYDEM1sJWueGesz9+U+uZfQ7VkLwjcnDI1fpGgJvK8ahJNo8DPxD6ShQ3BvNWUKwFr
+	 WtEu90DlWze+b52TZtrli9N21IJnyxDCyEin7clJiZUAY7fNfPgF6X+C5PqviRsrjlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110968;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+	b=wcKIBK887ASXe2j7MCr+ALuSaWAQl/n4DYI3Bho+mi48l0rk9mkY0Wo4olgZGEXJfwWu
+	 fWBjwZLZorfYrECDRvRUjIQMjyxLk2pDBpNuJy7rKFfpdzdM9XGNhBxXhjB+KLnR7xMO5
+	 QYUNmgPsNOA4z4cRDnc8YQvDOtqS2Mhj4nlpwNgFHbXJXC1tPNf699TfoCuiZEgu9aPF+
+	 4NgpXmEPW2hPg0KvAibqbl+OIVn8V4Th/YLKEppoaQYNp2SdZiKBqI/GkPIpARcQ7uDMT
+	 8FcUF6JCRIty9T4YeyaZZtzAVZucNHQXI0pvDk+SBn7QHg4/pQb+VBaj5E3dmM4RCwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E5F606A31A;
-	Sat, 12 Dec 2026 21:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E5F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C27F606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 21:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C27F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mXFJSHw9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y44kpbGY
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a574bffso350363666b.3
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 13:29:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797110967; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WeLRJSSB1S9+fAosFPyg+5SnaRW7bbujqAHcXselGxH6NTKGdRVIWAkhKnJ8nzvPYE
+         zrJEMoct7oPrdNSQtZYuowGYmT8darQsK0F0YOkyoMMSJrL7CLZLwaFqgLFyuR6WTvH6
+         DGIoYPUiPA0aycPfnJGlNFxUJGBHWdswXYlO+/Q7esktT9Ju7tmdjIjHhHaQwp+vPxy+
+         dwBcM7Kr3UVn5SInp8w/Cr7BrHlknA532PuLM479Tpi1vmJTZHUeB3hkfEtWqp/8CFBi
+         fr4ibpJh4pIU72sPvriB9e3FwzT3jbl1SHtTLGS5bQ5mjCIc6B4kx9Mw+I0UUGsjHcTa
+         0G/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        fh=E1jp8zwHKJeeEGPemNqbhqccQLGHqe7jsEgwN/KPBdw=;
+        b=mz399j9uVe0CCiGC20/YUm7Q3cFLydHbiz0BkiiRitpgNWmDZy77kHKUKztzKmeN4D
+         vKRyPD77l/WSJCdauMyg29ULMYyfMtn07jgpZ4jP6UbP8I6rrvmAUm/SAMxltm3TkG+L
+         psbqSH2zn7+zl/uCW2HVWlT+KBatnk1len2sxPIfsZWnjncdPN15hNrsH9rO7LFqo/Hq
+         +W1m4qXzSfw0/90Dl3/ZlQ0TnGYs718C5ShvXWNbP2DB5AUN/mTAAMlaLhwBvR23u5O0
+         POKzJ2YA9/YbK9/4lhJ8mXJiwc4cQuLvU3cZ0cP9gitm7a10tHD8rRwNSd4LkIRQFJ9l
+         CslQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797110226; x=1828646226;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=YjzjJJKkL1/AoPVJUvUsspd1hvWIj9pcUqJzF/DzhsA=;
-  b=mXFJSHw918zIe8W87bT7ZktM1v0OWnrwmgVlLd9kI01oFOvjHG8p73Yi
-   R5Xs5dewuBUDhhwShIPdG4DjbCTnIpq446+zM2k2wbvjvvqYlHH+msSw0
-   u6EQYpbsXEqRc9NOHrbqAbbPgmjTcylQDuYpOXy4wvSqRywbR4iBHyhtb
-   P/Kav/FKXJkV/9AQNbn9QF+kMt6+FOGP6FJk4ymoeat0yKXYAoViU8r60
-   b7eUR+fwPYpYD7GZ6cuJk9PQCN0oMwRFT3S0eoej3c8eYzTYNdn1BtMdS
-   i0EfkBhftiblVyNp+oJOawHDwCC/mmHfylR/fGXZUvu8HnwYOlOwPRik6
-   g==;
-X-CSE-ConnectionGUID: 5t9/lLmLREOuRuseP3JmpQ==
-X-CSE-MsgGUID: II7cVGxkTLGwebsS6jEsBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6158206"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6158206"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:17:05 -0800
-X-CSE-ConnectionGUID: EialUTq9QMegGuFAI4AwoA==
-X-CSE-MsgGUID: eD/jtcztSLqKeFNphbvdIQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="7721257"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 13:17:03 -0800
-Date: Sat, 12 Dec 2026 23:17:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org,
-	dlechner@baylibre.com, linux-kernel@vger.kernel.org,
-	nuno.sa@analog.com, andy@kernel.org, stable@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: Re: [PATCH v2] iio: adc: vf610: initialize completion before
- request_irq()
-Message-ID: <ax25zFWR51d5siGJ@ashevche-desk.local>
-References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
+        d=gmail.com; s=20260707; t=1797110967; x=1797715767; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        b=Y44kpbGY+xNYrdYOJxpqxfpWaDIm46bqzmmNxT0DgoQMxDZWbMIT+Q9h19gDTl7+lo
+         /7yfojtly2PX+kjZj8vslujnG6Y4DzsXiDbxHREt/3+5nn0szWrocbqdGR+HV7MIkYX4
+         1wb5hmTs+yu2BZ4Tmz6m2ZP+UH/cYY6/eC8TpSJTmLGOyeMxKIVWqBPAUobD0gI27eeE
+         WchIp2SupST1g5136HxLHXWN28xcu31hg3QE7vL3nGVGk3fcwXuh3dMP2z5TVEgLX+lf
+         Acr8xygVeCEys0rl6UDLtzIeDO5dFFUwm2LGsPsFv2IdIrN2xjLqSaQagNLwv8mNSoZA
+         pZ+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797110967; x=1797715767;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Hzy5DRNk/ecSMcI0qKxfqv/Q+pZHjczcWWfmjz1a6uw=;
+        b=CNpwdr72LVWCx6odFe6FYn3TeRTuVr8ZtZk3nEuOiH2TmV/QFSRCyRqsjHfRIXmExq
+         j5Lq0LoXWWxbHzbUBgwRCBDRRgCQIxqSHaFDUKmA4EqrZJceNF0kpWhrHkc8bgcM778B
+         bgaDVwWPwzr9UhLJHh/QQDxj6PtU37i0hbgMSrwcHjVcIihiunnWBrIZWJopuIJFTDGM
+         4Ge9AuI+J/3cRAxFUPdTY9PEVTXidTP66xyd/7PnhQ9OqfepmYAGademx1JQHx9uZTzp
+         hug6nUCSmtosVSTduV8I83rl/bsk/9dr6itSh2l3R9GJG1mXbbczL74IUn/0APa5j0Ie
+         kNLg==
+X-Forwarded-Encrypted: i=1; AL+hErFTjGnSptOJQKmCGCNN51ajhAveLRHhXkEaRV5WAxckcAB5kYjsMm2uQf8pRexvCqxio+j9czg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMh5uR+NDTm18mGZVoT1coo0RAcgaL0nrtftKCcPqwEgb1ymsD
+	CCHbXSQdnYCAQxI8sIFPFxhtmjUVb+KJNX1MFoxU+31sTHI+Do/NptDfRbnBfxZmJ7FvWiK31um
+	VFZSnvaQzGunFYYeSMJNq3hesymDu+cs=
+X-Gm-Gg: AZFdTZfD8eXRoPf0qfUvegOpRDScr0ArV03p4IGXRGt0gHKW9LSvX/CVtiMyuQU+dWe
+	SILONseMK51/Davjz+C/7dkbM2gs7BJUEQS1m7KZFchrvlE6oNvJ/5VTkx19i3ChBeot00TfeCg
+	e7tUnzu4RMsdRSqLURpLTc+tYuUO4PdR6B0dwrhDaN806ayYKBZqp5emv6jF/34fnlHhFtUuE3E
+	YvICvLHDvPugr5e4YsQsRlKuYc+B2887a5O+5sGsTvlU3WiWL3lcdQMnIQM9ue/jUfCpkZq8U68
+	T+V2vRU+0uoztYeD3kMKr0qr0yznJwk61bMUuqyG3zzyF0u8qxg/L1R+rlsQcNMYaoP4Nec24MQ
+	fh7qMncrvHv9I1hxzFrRW0oGyS+QThQ13NrSEOGrzCWaTEiF7scineVqnWzDTmPCDrv0hNMzSEi
+	kyIdgLdr+Tlvl1yO1N4RbZj4uyyVl3oYgf/KrKwNGmKtFks7AMJjFP4UEGWWTEVwiuiOGaukPFg
+	NsxolsZ8inmnyckyT3CeOfrCFR7f2YrYVtcvkH5
+X-Received: by 2002:a17:906:c116:b0:c55:4633:c206 with SMTP id
+ a640c23a62f3a-c55f39b3fb9mr123410766b.31.1797110966379; Sat, 12 Dec 2026
+ 13:29:26 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,72 +105,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261209221145.1259129-1-jarkko@kernel.org>
+In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
+From: Dmitry Safonov <0x7f454c46@gmail.com>
+Date: Sat, 12 Dec 2026 21:29:14 +0000
+X-Gm-Features: Aa3M54qHEkclCMtaybo7awQOeSNQhBigqTpGdlfDiNVyROXEt7DL5oe4mX2Vm7A
+Message-ID: <CAJwJo6YVnuhgxevCZ9zZJOKf2vs7xkCw2Mx0Q2FMnkZ2UzQ1uA@mail.gmail.com>
+Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar initialization
+To: Jarkko Sakkinen <jarkko@kernel.org>, linux-kernel@vger.kernel.org
+Cc: Andy Lutomirski <luto@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	Andrei Vagin <avagin@gmail.com>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 12, 2026 at 09:53:55PM +0800, Yuanfu Xie wrote:
-> vf610_adc_probe() calls devm_request_irq() at
-> drivers/iio/adc/vf610_adc.c:849 and only calls
-> init_completion(&info->completion) at :880.  The interrupt is requested
-> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-> the action and starts the line inside the call; vf610_adc_isr() can
-> therefore run as soon as devm_request_irq() returns, before the completion
-> exists.  The window is longer than a handful of instructions: it spans
-> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-> regulator_enable() at :863, devm_add_action_or_reset() at :867,
-> regulator_get_voltage() at :871 and the device-property reads at :873 and
-> :876.  The clock and regulator calls take mutexes and can sleep; the devm
-> calls allocate with GFP_KERNEL.
-> 
-> info lives in the private area of devm_iio_device_alloc(), which is
-> kzalloc()ed, so until init_completion() runs info->completion is all
-> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-> is false (currentmode is still zero at this point), the else branch calls
-> complete() on that zeroed completion.  complete() takes x->wait.lock and
-> calls swake_up_locked(); with task_list.next zero, list_empty() reports
-> the list as non-empty and list_first_entry() yields NULL -
-> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-> try_to_wake_up() then reads.
-> 
-> With lockdep the zeroed spinlock is reported first as "trying to register
-> non-static key", followed by:
-> 
->   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
->   Call Trace:
->   <IRQ>
->   kasan_report+0x96/0xd0
->   complete+0x5f/0xe0
->   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   ...
->   </IRQ>
->   Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Without debug options the same read faults: 0xfffffffffffffff8 is a
-> canonical address with no mapping, and on x86 the Oops in interrupt
-> context becomes a panic.
-> 
-> Move init_completion() to just before devm_request_irq(), so the
-> completion is usable before the handler can run.  init_completion() reads
-> no probe state and fails never, so the error paths between the two old
-> positions are unaffected.
-> 
-> An interrupt that arrives after init_completion() but before the
-> calibration starts can complete the completion early, and the calibration
-> wait would then consume that stale completion and stop waiting before
-> calibration finishes.  Reinitialize the completion in
-> vf610_adc_calibration() before enabling the calibration interrupt.
+On Wed, 9 Dec 2026 at 22:11, Jarkko Sakkinen <jarkko@kernel.org> wrote:
+>
+> Concurrent time threads can see frozen_offsets before vvar_page is
+> published. Synchronize the froze_offset update with smp_load_acquire()
+> and smp_store_release().
+>
+> Cc: Andrei Vagin <avagin@gmail.com>
+> Cc: Andy Lutomirski <luto@kernel.org>
+> Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
+> Cc: Dmitry Safonov <0x7f454c46@gmail.com>
+> Cc: Frederic Weisbecker <frederic@kernel.org>
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+> Cc: stable@vger.kernel.org # v5.10+
+> Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-The commit message is way too big. Have you read my previous reply to you?
+acquire/release seem optional to me as it's covered by mutex (yet nice
+for static analysis, so why no).
+Yet, moving frozen_offsets assignment to the end of
+timens_set_vvar_page() seems of more importance to me as it in theory
+prevents observing partly initialised time namespace.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Reviewed-by: Dmitry Safonov <0x7f454c46@gmail.com>
 
+> ---
+> I found this while working on multi-threaded stategraph driven randomized
+> and artificial container runs for runfd's kselftests. There was no failing
+> case but out of interest I recorded syscall graphs, and was skimming the
+> functions around the near proximity of CLONE_INTO_RUNFD, and spotted
+> this.
+>
+> It's alien code to me i.e., false positive risk is high. I merely
+> putting this out as "just in case". Be free to nack.
+>  kernel/time/namespace_vdso.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+> index 5ac7b6a6d3a8..a61e5cb63e41 100644
+> --- a/kernel/time/namespace_vdso.c
+> +++ b/kernel/time/namespace_vdso.c
+> @@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
+>         if (ns == &init_time_ns)
+>                 return;
+>
+> -       /* Fast-path, taken by every task in namespace except the first. */
+> -       if (likely(ns->frozen_offsets))
+> +       /* Pairs with the release store below. */
+> +       if (likely(smp_load_acquire(&ns->frozen_offsets)))
+>                 return;
+>
+>         guard(mutex)(&timens_offset_lock);
+> @@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
+>         if (ns->frozen_offsets)
+>                 return;
+>
+> -       ns->frozen_offsets = true;
+>         vdata = page_address(ns->vvar_page);
+>         vc = vdata->clock_data;
+>
+> @@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
+>                 for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
+>                         timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
+>         }
+> +
+> +       /* Publish the initialized vvar page to fast-path readers. */
+> +       smp_store_release(&ns->frozen_offsets, true);
+>  }
+>
+>  /*
+> --
+> 2.47.3
+>
 
+Thanks,
+             Dmitry
