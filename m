@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057542;
-	b=37Vm1AsQ3PiL/W9PSyc9QJNZaiR5aDWlBVouCBwxwKqnDExkxMqHDWjb4zMa6SjbW1RH
-	 r7cg5PhcI2rkgKuxhVUXe4pp6x0/7gJg8vmSwWHMPyPV05Hd9A6I9dI+w3xTuXIcgoUBO
-	 E1NYFmxkVSH8PLm0TrqliFcxNePqpkguBOXeTyaplwiKPeukFShW55BvEjjD09f/JFDNe
-	 XXn31rjoBb43QsqQyi6ZrnjOlMSQroL3H0ooJunt3x1wGubScPqvm8VH5CTxlAUo7Xy3d
-	 LzQVx7jt4Z8edHryeQ2WgDSJXeldfl06jyA/WxQEUnMDSRtcK7GaUQ5mnyhi0ezjZaw==
+	t=1797057555;
+	b=hfT0s13e6LHV6FERj57DCAqDJ7B68M6dJu+S3nSiq1NmLOWK3N4gT7yRRcUQPTuj9AsG
+	 rX/dOGgz+7O3a4mYofAMSjk7Ln9raw1wzuZ1plR2/ktUvD5HsHUR0+5bgYRCQbOTdlJgD
+	 PWj2V1BJYLcl+ukmrYHiq2P89uXbiyJtHCCLJKYAvELTngAtENa9RdadS5DmMf08svJRS
+	 cLEXiO+MQXiGi0v5q1ztL5IcIXzlvc4+weaZM66J2WMrcCfJ/oPX4wGi6z/ZxUl2tBxc9
+	 EU/FkCVQp4xTj9/EButB9fae9NBECssIUYnfnTBl8DOuV+uO0vWU0LrjdIOBaNZCLzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057555;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=zbFChtdIzIL/u3T6oz54QLUzeCsr3LxLyLgYlbCW8SA=;
-	b=mp1POWP+dh95YHd5jFR5yp4+F7U3HpwytORAG5xcUYvPBOzxjmyFcz/uJ0pOC66nxe3z
-	 CGqbV1Fg0DoTMY0Eyr6hRkseeIhG2bGoXyOZhvND9Wg+SIDK0o4/JXQK7GKx2u1r5FmFj
-	 AD7jzu0ckcq6E/SmHgt26rfpyyKLA6r6AxRoFeiazUfMuUzvuocq+AWsoRWQ7OWzoket/
-	 R8gydoIt2Ug4BsuOW6J3L8ThuX2UjB+LvMp3WVUNF6pcwSGEyo3JTuGf4BsbdIy+3THdN
-	 dLR4g7HEbmo0fEm0ECfnMpVaxPlrrATbQzFVxq0Ahfl2rQMouKqUhY7L/KChtFnNA8w==
+	bh=oHlYhA4rb62cC1tbIV6JbwbTyAnWMKVtHwQVQf1sau8=;
+	b=NWLSCcHs1DS8uAKXvps6GkzT1jg/n2luAzy4lm66y8oMfjQZypAcAgIGdFFVtbbstNxG
+	 uHeBBEYGbNjfHvANi3JeI3hMlvm0zN4VXY+o5MFjHTZQRq5twEGz1h1/D5Vr+Ebwg4LiQ
+	 QqUMrhOHmWJe+lGRrX9joWn3xPpjeZ3oMD8ZWQdYwuTRaO0J3E+7uBJgfm/tSfg9hfzFw
+	 Ob2rt+03TeV2q/9WfHHV9z7ed95t23XtlfmmHlZG5QJim1NAhLpNRDHb/OPJFj4VBQRUo
+	 V6iGM5Sww/Hl2clmsQF6PhHoYJ4+h0mqp5e+FxlH0gA2mYbSdsTak1PVvjbwlXDw6kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZyXONR1;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ko9SLJnr;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF23E606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF23E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E838606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E838606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hZyXONR1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ko9SLJnr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=zbFChtdIzIL/u3T6oz54QLUzeCsr3LxLyLgYlbCW8SA=;
-	b=hZyXONR1WZWeByGWUNFNxou/X7LjYFJ72a++Ag6H5DHwjQznnz1KgahX2Q+LAi
-	PTk9qA18sfhAphV8ohxQj0ZpNxUd/MXB2RRMLnldlDT2icG7Gl8pcplbkK/kfBui
-	kD3eXlss6khGXThqK/GLXjuu7xq+PYiPCqEaEH+yPA9Wo=
+	Content-Type; bh=oHlYhA4rb62cC1tbIV6JbwbTyAnWMKVtHwQVQf1sau8=;
+	b=ko9SLJnrxLYtVTfaWnZ2NWCcIg2OS74dBsRE/vxuz0NTxqTzzQ8wT6gC1w5JkE
+	i5tcdLc2O2b3BIaPsriAA70PddhlDhaGm9JWK5Gx2MbTGEwYsAIaNB/Il8BMUALp
+	5s61hkJI9HA2tCjeKt6vmoweVphpri9sxfksCTQjhWKAI=
 Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDnToTm6xxryVOOLQ--.6388S2;
-	Sat, 12 Dec 2026 14:38:30 +0800 (CST)
-Message-ID: <724db9b2-f755-43be-bd34-e88e31e604b2@163.com>
-Date: Sat, 12 Dec 2026 14:38:30 +0800
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wC3kyD86xxrtuzYOA--.52224S2;
+	Sat, 12 Dec 2026 14:38:53 +0800 (CST)
+Message-ID: <f549dd57-1720-4174-b52a-08376fdeb0ee@163.com>
+Date: Sat, 12 Dec 2026 14:38:52 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,150 +55,79 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/6] ntfs: read pages past the initialized size of a
- compressed file as zeroes
+Subject: Re: [PATCH v3 4/6] ntfs: do not consume delalloc reservations for
+ compressed writes
 To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
  Hyunchul Lee <hyc.lee@gmail.com>
 Cc: ntfs@lists.linux.dev, stable@vger.kernel.org
 References: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me>
- <20261211-b4-ntfs-compress-fix-v3-3-bb0a356aa6e2@proton.me>
+ <20261211-b4-ntfs-compress-fix-v3-4-bb0a356aa6e2@proton.me>
 Content-Language: en-US
 From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-3-bb0a356aa6e2@proton.me>
+In-Reply-To: <20261211-b4-ntfs-compress-fix-v3-4-bb0a356aa6e2@proton.me>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDnToTm6xxryVOOLQ--.6388S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF4rXF1DtFyrAw13WryrXrb_yoW7Xw4rpr
-	W3GF9akr97Wr17Zws3trsFyw1fu34rZFWUA34SkryfAr95Jwn2gFykKrZ5WrWjqr97A3Wk
-	AF4DAwsxCrn0qFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U4yIbUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QcW4Gsc6+cWEQAA3k
+X-CM-TRANSID:_____wC3kyD86xxrtuzYOA--.52224S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4UCw43Xw4kur13uF4fGrg_yoW8Kr18pr
+	Z3Kw1Sqa1xJr17JwsxAr40gryfWa1rtr4UGw10gr17uFn8XF4Sga4DtrnYvFW8CrWrGw4D
+	ArWUW347uwn0vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UcJ5wUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R0c5msc6-0ZMQAA3H
 
 
 
 在 2026/12/12 06:31, Ernest Borowski via B4 Relay 写道:
 > From: Ernest Borowski <ernest.borowski.git@proton.me>
 > 
-> A write that extends a compressed file raises i_size before
-> the initialized size and then reads the rest of the last compression
-> block through read_mapping_folio(). If the old end of the file lies
-> inside that block, the pages after it are now inside i_size,
-> so ntfs_read_compressed_block() looks for them in the compressed data.
-> When the compressed data ends where the old data ended, the decompressor
-> stops there and never fills the requested page:
+> ntfs_cb_cluster_alloc() passes true for is_dealloc
+> to ntfs_cluster_alloc() as if the compressed write were writeback
+> converting a delalloc run. Writes to a compressed file never reserve
+> delayed allocation. They go to disk right away in ntfs_write_cb().
+> So the allocation skips the check of the free clusters against
+> vol->dirty_clusters, may take clusters that are promised to the dirty
+> data of other files, and then subtracts what it allocated from
+> vol->dirty_clusters, dropping those files' reservations. Writeback
+> of their data later fails with -ENOSPC and the data is lost.
 > 
->    ntfs_read_compressed_block(): Still have pages left! Terminating
->    them with extreme prejudice.  Inode 0x43, page index 0x5.
+> Reproducer: on a 64 MiB volume, a buffered write without sync takes all
+> but 16 free clusters. Then 512 KiB of incompressible data is written
+> into a compressed file. The write succeeds, and after sync and a remount
+> 448 KiB of the buffered data is lost with 4 KiB clusters (504 KiB with
+> 512-byte clusters).
 > 
-> The read returns -EIO and the write fails. It fails this way every time
-> when appending to a compressed file written by ntfs-3g, if the size
-> of the file is a multiple of the page size but not of the compression
-> block size. This driver compresses whole blocks, so the compressed data
-> of a block it wrote does not end early.
-> 
-> Data past the initialized size reads as zeroes and need not be on disk.
-> Limit the pages that are read from the compression block to the smaller
-> of i_size and the initialized size, zero a requested page that lies
-> wholly past that limit, and treat a compression block that starts
-> at or after it as sparse, as one past i_size already is.
+> Pass false for is_dealloc, as other allocations without a reservation
+> do. The compressed write now fails with -ENOSPC when too few free
+> clusters are left outside the reservations.
 > 
 > Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 > ---
->   fs/ntfs/compress.c | 49 +++++++++++++++++++++++++++----------------------
->   1 file changed, 27 insertions(+), 22 deletions(-)
+>   fs/ntfs/compress.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
 > 
 > diff --git a/fs/ntfs/compress.c b/fs/ntfs/compress.c
-> index 657b0c600d1..eef9a21ac80 100644
+> index eef9a21ac80..1ddfcc395a4 100644
 > --- a/fs/ntfs/compress.c
 > +++ b/fs/ntfs/compress.c
-> @@ -475,7 +475,7 @@ int ntfs_read_compressed_block(struct folio *folio)
->   {
->   	struct page *page = &folio->page;
->   	loff_t i_size;
-> -	s64 initialized_size;
-> +	s64 initialized_size, data_size, data_pages;
->   	struct address_space *mapping = folio->mapping;
->   	struct ntfs_inode *ni = NTFS_I(mapping->host);
->   	struct ntfs_volume *vol = ni->vol;
-> @@ -526,6 +526,27 @@ int ntfs_read_compressed_block(struct folio *folio)
->   		return -EIO;
->   	}
+> @@ -1365,9 +1365,13 @@ static struct runlist_element *ntfs_cb_cluster_alloc(struct ntfs_volume *vol,
+>   	if (!rlc)
+>   		return ERR_PTR(-ENOMEM);
 >   
-> +	read_lock_irqsave(&ni->size_lock, flags);
-> +	i_size = i_size_read(VFS_I(ni));
-> +	initialized_size = ni->initialized_size;
-> +	read_unlock_irqrestore(&ni->size_lock, flags);
 > +	/*
-> +	 * Data past the initialized size reads as zeroes and need not be on
-> +	 * disk.  A write that extends the file reads the rest of its last
-> +	 * compression block after raising i_size, so such pages must read as
-> +	 * zeroes rather than be looked for in the compressed data.
+> +	 * Compressed data is written right away and never reserved delayed
+> +	 * allocation: the clusters reserved for other files are not free.
 > +	 */
-> +	data_size = min_t(s64, i_size, initialized_size);
-> +	data_pages = (data_size + PAGE_SIZE - 1) >> PAGE_SHIFT;
-> +	/* Is the page fully outside the data? */
-> +	if (index >= data_pages) {
-> +		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
-> +		ntfs_debug("Compressed read past the initialized data.");
-> +		SetPageUptodate(page);
-> +		unlock_page(page);
-> +		return 0;
-> +	}
-> +
->   	pages = kmalloc_objs(struct page *, nr_pages, GFP_NOFS);
->   	completed_pages = kmalloc_objs(int, nr_pages + 1, GFP_NOFS);
->   
-> @@ -548,24 +569,7 @@ int ntfs_read_compressed_block(struct folio *folio)
->   	 * The remaining pages need to be allocated and inserted into the page
->   	 * cache, alignment guarantees keep all the below much simpler. (-8
->   	 */
-> -	read_lock_irqsave(&ni->size_lock, flags);
-> -	i_size = i_size_read(VFS_I(ni));
-> -	initialized_size = ni->initialized_size;
-> -	read_unlock_irqrestore(&ni->size_lock, flags);
-> -	max_page = ((i_size + PAGE_SIZE - 1) >> PAGE_SHIFT) -
-> -			offset;
-> -	/* Is the page fully outside i_size? (truncate in progress) */
-> -	if (xpage >= max_page) {
-> -		kfree(pages);
-> -		kfree(completed_pages);
-> -		zero_user_segments(page, 0, PAGE_SIZE, 0, 0);
-> -		ntfs_debug("Compressed read outside i_size - truncated?");
-> -		SetPageUptodate(page);
-> -		unlock_page(page);
-> -		return 0;
-> -	}
-> -	if (nr_pages < max_page)
-> -		max_page = nr_pages;
-> +	max_page = min_t(s64, data_pages - offset, nr_pages);
->   
->   	for (i = 0; i < max_page; i++, offset++) {
->   		if (i != xpage)
-> @@ -612,10 +616,11 @@ int ntfs_read_compressed_block(struct folio *folio)
->   	vcn = start_vcn;
->   	start_vcn += cb_clusters;
->   	/*
-> -	 * A cb starting at or after EOF may be unallocated, so treat it
-> -	 * as sparse rather than failing the runlist lookup below.
-> +	 * A cb starting at or after EOF may be unallocated, and one starting
-> +	 * at or after the initialized size holds no data, so treat it as
-> +	 * sparse rather than failing the runlist lookup below.
->   	 */
-> -	if (ntfs_cluster_to_bytes(vol, vcn) >= i_size)
-> +	if (ntfs_cluster_to_bytes(vol, vcn) >= data_size)
->   		goto sparse_cb;
->   	for (; vcn < start_vcn; vcn++) {
->   		bool is_retry = false;
+>   	while (got < count) {
+>   		rl = ntfs_cluster_alloc(vol, vcn + got, count - got, -1,
+> -					DATA_ZONE, false, true, true);
+> +					DATA_ZONE, false, true, false);
+>   		if (IS_ERR(rl)) {
+>   			if (n && ntfs_cluster_free_from_rl(vol, rlc))
+>   				ntfs_error(vol->sb, "Failed to free hot clusters.");
 > 
 
 Looks good to me, thanks.
 
-Tested on 188f19c76d41 (lockdep, UBSAN, 4 KiB clusters) by appending to
-a page-aligned compressed file created by ntfs-3g and verifying the
-contents after a remount.
-
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
