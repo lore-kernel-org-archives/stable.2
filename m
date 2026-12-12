@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061507;
-	b=wtxSIrkOJSNwJVrNnqiJKiqTHFWm4e9twCf5Wz1B+Gy+IHMKNfQTuWwzbCzCCiauiPot
-	 lZNVYSMKYNEAEUwusIhlcgW+8mlSRHhrtKEE6aAqSLL01i1GiZPvVcMssrJodFZjC7dAo
-	 vX0MK5/7KS7v6gmo7qQibiEzsGbGuqDONxszlLZnEI77h00cRlteFfIKn+BwK90YwJjZ5
-	 SngbISMdOfME8rrcEm9sh25C6M5KjOTbeCRZlSquR+A8ICGrVJBXKN4CM3YfbK6sujVib
-	 fyeNXDBBcv0CvcSpA2fCAsoRK/WDscuEzudvjs7+u0ojg7ZrlzjNAxHdFmz903S7HWA==
+	t=1797061601;
+	b=kH4Q8R3rnKvxckhvcDRbklkl1wk7Hr3yHoAuWoqjCKhUPBomcd7ThzH99s7VJkh+S5G5
+	 oAz7zv5lrnrAaowdnFm2vPrBH9ZW2369In6e1zZAMOxchl8yV9PSGdG3d6miaWg1iqVsr
+	 SqW0bETgBA/+VcQiiYBj0XkTz/Y60uZBt0o4PUlFkMCcPKlkkTXxdcw0TRj9qUpxmiGjY
+	 jhtndw8Q0u79TtO4THv8MwprKCngsiI7VtS3kB5JOcYUgbPpFJna+YvpORkxXpWDRvUqF
+	 PkDrxriwiFFWB2U9Zs0j9ayeIve3Bs3Q0TWPrn61tcMeVJMmAjoEN6FrKrTsObsQtVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061507;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
-	b=e8Q5JY1VZF/TmcwFbnXQhj0zmrqq/P+qt5UGN+PjIIbClUENHK8/sjW8NBs2XIakzbJd
-	 sf6kSbnzi2gbmQoSA+l+3XgGmMXT/udS8JPVTgkiEY6S4ylTvLxppY8e91CRfrBGx38ZJ
-	 zarnMGqH94zWJn9x+yWcXDBsLV88JX7HGtiX250d/8LZQg0b/5S6KcfHFQWq9D5RNfPtx
-	 +rU5aHcClSI+okZ7mxVEL0MpoKxcey0KkqrXBKNZOMfiuLy+oTBLzBaAZUUciZuAiMbOj
-	 IkAgDAOaxDjOmL1fIFOw1b5JvQce65oi8mYISlzjqviWXEdlPgxcTQqs9k8v7t077AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061601;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=thM9L8iKHhwvYytn4WsJIdBidWpd+FQij8DzfN1PhE4=;
+	b=D9PJZeyawjs4twNmwQr0TX5ZAy1J3CJgkewqsueEwbUw/oXDBDTaGDpcOlNVLcu2F9Vr
+	 p2XZlHDqWyfBq2xrM4k2RsbbILOlUNn4eOESzvyOOvzB3QXhBaHChOm3d0dwcPJAQqriK
+	 3c3o7lWT72br381CA8iV5D2RKJtepsrLP8QZCnPiumnhL9bSpuMkj1GpYT2NKxoAIcCO1
+	 HZBz6efeRsshscfoEHG/8UmpHEDMrMe66fDZn8f4j+Gv+49sSAzi3FXGc63KGo9iSJT7I
+	 Y7KNCEDuWsnb/MqrDiWCHIMPrnUtkjQBXRWTBWTXDLvSuDXTFqJryUtWwDx6DIlcX1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZM3w+p/F";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OZwCZ48v;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F9D606A329
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314E4606A31D;
+	Sat, 12 Dec 2026 07:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZM3w+p/F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4520E1F00936;
-	Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061506;
-	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZM3w+p/FD03kBDGrAOOTSC6OIQnejTyEXcv6Wuu8BH8Ds5anZWr0EYrTCtBm42tf9
-	 ObVfMoyCz8S48YhZYt95KOvjGHFzA5m2kj5aBjZVRnZly4cw40p+KUCeTa18W/G90+
-	 3imAk0SWLAxn6uzcJK0Y79qFb+PxMfU9jwZPko7BVhlE8qFE2YgLVCpdMfEPJp2ZMP
-	 PDPYxYn3HD1laVxksrEWDq16BubDRNm+zpJsAKUoxH4NpaLhpPNG3Q3IqYns5ZzhvJ
-	 9YuB5eLd7wjNsjgASFOpTy+nS36s35dNz9r++MsEYxHDipQv0qeQ42oORKv1Lc1gYz
-	 0fJlw5u9nWhoA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 81C70198003A;
-	Sat, 12 Dec 2026 02:45:04 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sat, 12 Dec 2026 02:45:04 -0500
-X-ME-Sender: <xms:f_sca9MTt978fcrchtQkmZrk577VIQR_zZO9n5puGZJMHyBPrtPy3A>
-    <xme:f_sca6zW1WtF8Fu0Y4weoeBdLv2vFD-DQUq3KIIY4DePX9ATqmgtUEG98SCgqkdjR
-    0GzFp2Jh2BlLyVxczB8h9KQNmktuKUOu4TWh9SjkmG92P9zycK9VKhw>
-X-ME-Proxy-Cause: dmFkZTEw4rHVH/OxQzKk03u9coK6lBldIpBKjtf5+OJ3mpOuXUv9XJcN+ZgEthdJ4ZwG8R
-    ExG2lTy58DNhl2q5xjVgmUenU+wbvy3CJChZjBxuPPOXSXRqO6IXnt6vHfF4tgBXJASOf0
-    kET8bDzoTr3vOcabHv1LaCNhbDbB8tVKlTwO9hCB5XYIRZzK1P8BtPeDBpNwAt6Yn2X1U0
-    dRair43SXuqT4fayru55szqMDjs1NG8xo+qf9JPqzcuROql9sptn7SqAC51TKt3p0SuvaX
-    5kaYYepQBhRsltK3D1THCGFS1uahc2StRyunl6I1wAm0g/yYjDaiLsOv9htY4Jv18/FkHk
-    7xuJfqixq2Wk2QdVVrhJm4KQ6++SPfTGkXHh4TSMxZTPGACpOFbMHoQEQRaJ+v1jo5ay2q
-    PxawS31XpW2JN9+lw3ZsjPmF45k4XYBnSmWxc8N5SgfmkXsielaC3g5ISSUezO9PjmempY
-    mByzhHSw+G2lvLCRuF72tPtzLgpGkoQEZWXRbnSDWYie96q1AG70Su4tOXsi2Ly8tmxZL5
-    EcreS3RxrmL4KPrlraxcerbb+4QDAy6FCYA3aT9KzIA3GErDNT1/Wa6KT93jEeSFr+rYEa
-    LNa93L2DOa+vAQnJUEgJ2yF7dTZXYTGy9GKGg6Hv4upFeI5UEAuIsnYxr1Fw
-X-ME-Proxy: <xmx:gPsca0ZlpZeOERhgNVM-ZmOGCwGFerV7mxmLR1tFn1sM70mg2r5tPw>
-    <xmx:gPsca2x5-UjlJUR25rvzZTFLT1yQRJivx3OnL1ZVDvwq9feTcRLfdA>
-    <xmx:gPsca0i_rcu3aC4TswCU-_HCH2n5QtxzlEa6-lfkamGRXA5pHocIpA>
-    <xmx:gPsca6n9eIT7srn4p4NXuv181ZpqA2xlGV7kDKJ2oTMXg9LjvbLZ2g>
-    <xmx:gPscayhF5Q8lCX9BfaQDIcceu2pY21Rv8Fvg7qrNz89roCEub9ka1pEE>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E0649F80093; Sat, 12 Dec 2026 02:45:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OZwCZ48v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=th
+	M9L8iKHhwvYytn4WsJIdBidWpd+FQij8DzfN1PhE4=; b=OZwCZ48vz3ypcF7Wwf
+	nxBkm/b97jV30yyPp9t2f6Z0WS9sowOuT/js+TQ6fVmrSIj6VG+gfKnVIbJTBRhB
+	ardDRiFKA0AaEPGdhC0cXtCQ+CaGqsf8Rxxye7AMbkOJv4BIO5EXWjkde1N6t4g9
+	2cuC1kM4XHzBKBr2KxWedPRhw=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnj9Gw+xxr0i0KPQ--.12254S3;
+	Sat, 12 Dec 2026 15:46:16 +0800 (CST)
+From: ZiYue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] accel/amdxdna: Use unlocked dma-buf vmap in amdxdna_cbuf_clear()
+Date: Sat, 12 Dec 2026 15:45:47 +0800
+Message-ID: <20261212074548.176094-2-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212074548.176094-1-yyymoon3@163.com>
+References: <20261212074548.176094-1-yyymoon3@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,63 +66,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ATdDR1VaeI7g
-Date: Sat, 12 Dec 2026 08:44:42 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>,
- "Andi Shyti" <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <39ccab36-d348-4a34-ac03-9c502ee77fa1@app.fastmail.com>
-In-Reply-To: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] i2c: synquacer: initialize completion before requesting IRQ
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnj9Gw+xxr0i0KPQ--.12254S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tr1DWF1xGr4rCrWDGFW3Jrb_yoW8Zry3pF
+	ZI9rZxCr45tw18uayqkF4q9rZ0ya93G3y8Kr4Dt3y3AFn8ZFnrXFy3AF9a9rWDKw4xCr4S
+	vrW7t3Z8Xr12yF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pt2Nu_UUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC1AgTNWsc+8it8QAA3i
 
+From: Ziyue Luo <yyymoon3@163.com>
 
-On Sat, 12 Dec 2026, at 04:47, Yuanfu Xie wrote:
-> synquacer_i2c_probe() registers synquacer_i2c_isr() with devm_request_irq()
-> at drivers/i2c/busses/i2c-synquacer.c:576 and initializes
-> i2c->completion only at :589. i2c comes from a zero-initializing devm
-> allocation at :542, so completion.wait.task_list is {NULL, NULL} while the
-> handler is already reachable.
->
-> synquacer_i2c_hw_init() is called at :596 and writes BCR at :245, after
-> both. An interrupt delivered in that window makes synquacer_i2c_isr()
-> (:357) read a BCR with MSS clear and take the arbitration-lost branch at
-> :374 into synquacer_i2c_stop() (:177), which calls
-> complete(&i2c->completion) at :195. swake_up_locked() treats the zeroed
-> list as non-empty, derives a list entry from NULL and passes it to
-> try_to_wake_up(), which faults:
->
->   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->   Read of size 8 at addr fffffffffffffff8 by task repro/79
->   Call Trace:
->    <TASK>
->    complete+0x5f/0xe0
->    synquacer_i2c_isr+0x129/0x5c0 [i2c_synquacer]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    </TASK>
->
-> Initialize i2c->state, i2c->dev and i2c->completion before the handler is
-> registered. All three are plain assignments and initialization that do not
-> depend on anything done after devm_request_irq(). No failure path changes:
-> none of the three needs to be undone when a later step fails.
->
-> Fixes: 0d676a6c439028b046610f7593f4ddb62680f1fb ("i2c: add support for 
-> Socionext SynQuacer I2C controller")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d), driver 
-> built
-> out of tree as a module and bound to a stub platform device whose 
-> virtual
-> IRQ line is driven every 20 ms, with a kretprobe holding the return of
-> devm_request_threaded_irq(), the call devm_request_irq() expands to, for
-> 1000 ms.
+amdxdna_get_cbuf() exports a carveout dma-buf via dma_buf_export() and
+immediately calls amdxdna_cbuf_clear(dbuf) without locking dbuf->resv.
+Inside amdxdna_cbuf_clear(), dma_buf_vmap() and dma_buf_vunmap() are
+called directly, both of which require the caller to hold dbuf->resv and
+enforce it via dma_resv_assert_held().
 
-So you are use a fake device to inject spurious interrupts into the driver
-before it has actually enabled the hardware? 
+This triggers lockdep assertion warnings whenever a carveout buffer is
+allocated with lockdep enabled.
+
+Use dma_buf_vmap_unlocked() and dma_buf_vunmap_unlocked() instead so
+dbuf->resv is properly acquired and released around the vmap/vunmap
+operations.
+
+Fixes: 3cc5d7a59519 ("accel/amdxdna: Add carveout memory support for non-IOMMU systems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+---
+Note: This issue was identified during an AI-assisted static code audit.
+The full call chain and preconditions (including dma_buf_vmap() and
+dma_buf_vunmap() asserting dma_resv_assert_held(dmabuf->resv)) were
+manually traced and verified against drm-misc-fixes and torvalds/linux.
+Compile-tested on x86_64 with W=1 and checked with Sparse (C=2); no
+hardware runtime testing was performed.
+
+ drivers/accel/amdxdna/amdxdna_cbuf.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/amdxdna/amdxdna_cbuf.c b/drivers/accel/amdxdna/amdxdna_cbuf.c
+index a504560aa..b82646594 100644
+--- a/drivers/accel/amdxdna/amdxdna_cbuf.c
++++ b/drivers/accel/amdxdna/amdxdna_cbuf.c
+@@ -222,12 +222,12 @@ static int amdxdna_cbuf_clear(struct dma_buf *dbuf)
+ {
+ 	struct iosys_map vmap = IOSYS_MAP_INIT_VADDR(NULL);
+ 
+-	dma_buf_vmap(dbuf, &vmap);
++	dma_buf_vmap_unlocked(dbuf, &vmap);
+ 	if (!vmap.vaddr)
+ 		return -EFAULT;
+ 
+ 	memset(vmap.vaddr, 0, dbuf->size);
+-	dma_buf_vunmap(dbuf, &vmap);
++	dma_buf_vunmap_unlocked(dbuf, &vmap);
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
 
