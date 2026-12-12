@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797068597;
-	b=t3a2walizQSyiQI4roMnHAAL5IiKqdIfFasAhc43MTTZUlz093f9xl36PegPlfowHmHo
-	 D43Z7Q6t7KFQIH3wYlI1mMhlumvyMZZVliGQTC3/nfUpdPk/TmbjEZMQwwce+iOwFpLj5
-	 k+aYjJtAqadSdRqcj/o9ZxUdloEkiM6HdFjAyprfO3c1r9hU/eJFyLvGZJWoqXD5mp7wG
-	 yajIqn0ea7KhYHbAAtTu+jgwqxhi2hfHuuhbfe8d3KROFHv8jCj5jmmyqTnyQTq8tl3OR
-	 5XvX+hlQzM+nvO6+TZDGprQkV7byLXjQfQaLpWvR/wqgbGCL6zQEpNinIG9+JBiMXXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068597;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+kabxGrJE+yQeYi60oFh3lWSY9GAup9dL7v+zSksBtE=;
-	b=J1NCeRpe785+8pRRWLCGrMOUMa52ToxTnqboHABjcbihpdO8n2HmkXIMKonkIVcqJEEE
-	 xlbs2wNA6Wxp8lpCUNDCysVyImgW4bzbbTaWxnwGH/4eiQPVJWYcvgPtJ1HJRYr2/6CMd
-	 yu2pbQ+Q2jpGfPYwxe4W0TETvnTd9F8/INSskUZKzKXscVTK9tvc5UF5m8nVvp20mFmN9
-	 kb6d5KVUSl37/Iu2kMrd3hl2r+81JRNxGt5Ydc6ait1wbuKorGWeWh54GEpJZhGsHothp
-	 OQTLOc3VSGwCiiSPhCCjm97u7AoTwt/IDfRIQuNn7nsuvvE5kQSpDEoQjMfea074NuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQM3jeDd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7786606A325;
-	Sat, 12 Dec 2026 09:43:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQM3jeDd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797068597;
-	b=zc/YwlpqAEKa7rkRdq0zgcD7c6VLs7yQZ36kDdqe7UiBY9sFI+vr8/e0T2sE0Yfq0Avm
-	 PbAQ77VOA5HsThe/yFSWjyLcjoVt0UDBEXjD/JbRvNixSS55HjlqzTBT7DRNJz86hwPQW
-	 TdoOrhtlQqQfBXZa4nGyGSKFbu7ch4KPJCo9ZZ52QTrNI+o8/p9RLjAb/dAeu8dYzX2zS
-	 l3f4gAblrvcZ2DHQGwJnjft7Zz1W7hw4Vo+h9nQOf5jS5gFUpz4GFi/scKwl5tpNi/Dws
-	 5zb3sBpLHw7o3hiM8ptMw69Ml5opcoQoVB1jFx+A6fuCSLTgrKfc0bBtgVAAgdBc3nw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068597;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=+kabxGrJE+yQeYi60oFh3lWSY9GAup9dL7v+zSksBtE=;
-	b=OaAKtDZhbXmNPvCHE6Zi0K1FfczwMHuL78pQ7V/aJ4fyMIJTmD9D5zp1Sx/epOTNHxl9
-	 s7DHhvVIrVxVAEtLoratbHtBQ5TPMDCHnWe7scuywiYwPiFWWnZQyCTfz+DNNwtDL0lp+
-	 yWCT/msE2CXZMPnr+muwN+52IjsZo1EerbMKsgOt96mqjJNL6r69nHS57gX2zhyZUE9iQ
-	 UmnySaXfGVWXCjgBjruljVrLW+r2dWkBRObdPVAcghJ5vIt9TrzOpLftRpk0243xCamC8
-	 Hn3tOylB+c+zFUe5A6VOqlPDyBZ+PIii3qjLdAvtixIZBypGfHqfJga0tuVyeb4guCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797068941;
+	b=NvHniivqPAFP9BO5D6oOw9+Dk+5zeZP3zMeKGC6L7k2JSbRf+Ufqspyymv+p8CXY8Oqh
+	 glpMhtGjf7xNIpHxT/HkREBNrUZQMd5z10AutPVD4v6S13M27jzL3xwZ3IYrZuFyuBmCf
+	 GbFbiRlN/+fF5vC8P3B0OCipL+C0/HXkm3HSIaGjTFskX4XFFkLguSGu/XVjjqsikKMXE
+	 /NkQ7AR/2p0EsL5g5G6GMeC4FX92l0xSkq4jRU8ROlyJREVCRWBleFbJ4xty4Uf27V/jU
+	 qJANVeXhFv7NP9bYmHyL143iUbdI8t9KukbmHbUQa2dbR41ZUB0tUD+Wpd4cs1TfrXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3atovkeq8k8oNExYgo57QI0kBPCGexqqQQcTQ8Ha8H4=;
+	b=M5QM/bB+kTlKQhTssQoB8VS9nY+scsCUyhtkEcJebCihvBV+aJWtiE61k5wx8jEJP8pQ
+	 10H7i9e+oDXuTNXyF/ZB2b+fiJwu0fnRpcI1QiXmNAcES/5cOzsWZn3kiN7witKszoezf
+	 5jQr3orH8tbsAUUJ0t7UoS43eJF/oMqAbzyhSFAFVEQF6j/a+QkKdd4oKAEr/ui7wncvB
+	 HSFL4z0PkpGFa11Ikale/z9vDE8nwLXRioL3yFimjbzRB/FZpxt2HSXzpRixC/s/8kJif
+	 cPByNsegdg83vmC9HX2kNEeDKhbzm2Y9TFl9uNyVqStgrKBbqGpCYJ1/snymEyE0XJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXDEqY0v;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A24C41F00936;
-	Sat, 12 Dec 2026 09:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068597;
-	bh=+kabxGrJE+yQeYi60oFh3lWSY9GAup9dL7v+zSksBtE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SQM3jeDdZtrEcIG4xZMVmXInxRY14KTy8mrFhl4w5kUO9UwlHVZWJhUACkN1Whb5E
-	 Kt/c/4vy+e+Pb7x38mQwdzbVc92X6N6k1YofzbzoCLDN2wXe4YmRwFMRngc/aTzv2B
-	 J8ePdHdkRp68AqRca9cKsLq1gO/sChA8Gort8gzsjIC3YllUpHD0XAwFb+uibvKZge
-	 qtna5K69hMEqChoZ9I6U0Hx7t0vlmeqBKOsutZmWFBvs79UqlzWWXZ1BuPdQ4OEH2A
-	 uxlo9QrJUdE2us+21QuFq9DMAdmDHfcSZcmw/+DksGQiG8SV6cdcWlk0cKO6ZyRyRU
-	 ZY0Dn6liZkqlw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 37D5752D93;
-	Sat, 12 Dec 2026 09:43:16 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 09:19:42 +0000
-Subject: [PATCH 6.12.y] ext4: use fsdata to track inline data write state
- and fix race
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC92606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 09:49:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC92606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXDEqY0v
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso910895a91.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 01:49:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797068940; x=1797673740; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3atovkeq8k8oNExYgo57QI0kBPCGexqqQQcTQ8Ha8H4=;
+        b=kXDEqY0vjROzqQWYxri/+Ci/NIEb6Ewj9Sr934B9EG4fzqqD+QefOpevDucJK0mwuq
+         IMxzoxpu5m1R0bsirOtn63k2kD6NYXb2X7/odGb1gwEx2noyonofyZDZiLZ2Dd8JEqKS
+         485T6qwAbPSKVNHNEkeZK22gH0pVwzfOXsT2tGU33pXhwdu5sTCQt14iPdNYDI29gQTJ
+         fBDrd69xG0DT2UpJyrpjLONn97QlQkRgnaJvTqoLPyGwkg63+BRnB2FNWGpfvQpC9pNl
+         KuCsCDukpW3YFwDk7Yz+QsTuvbV/4ofghHjNt1h80vZaUTwUSqXKmxQUpsSLApb0zZ0o
+         fJiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797068940; x=1797673740;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3atovkeq8k8oNExYgo57QI0kBPCGexqqQQcTQ8Ha8H4=;
+        b=XxhKnpu0NlNF62ZLG22DuzgzQlhYnIUgPgrqB1r5M6wOWF0Bt3bTMVMtkcJDDTR37I
+         azxOvRY5p/YnPVGFe2oSfGUei9jq4PgkG0wo9FzU19azG9TIm0H2ToyFjfsn1mt1nbqQ
+         G1IXQb+6hhrOlGW01n6kSfFwl/ahplihGZfEdKOlGe4mPrT/YqTe2w0AYsrzKTD2xM9D
+         sJ7kWE6KZIzHEKEw/kDAVYsi7Cz49dwbM9JqKgk0sqJaEVXj7EgJSAEv/cf2l0TCiMOC
+         M9kF9TK/B4u1jov+IkVE19eq/IoMgxN3ogKlY4wAWHw4gZ1bFXOV3rLps+ivBvZ5nExf
+         O0iQ==
+X-Forwarded-Encrypted: i=1; AL+hErEKbhmljw+EcNdwRPWOZAzBnPtEnA16Zxx/ZUchC8W5O+wmuHkAy0J0dg0LWKcoekLvBjAajRA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEF9wEzFDnMbRQMFrDGBfbWc+AOZhIQUhF+2dewJQzxRc8wEAx
+	urX89vrnn4krtWe11/ri9hMVOqAZQeNPRInR+3OOUMyine9JXXjiQfl/
+X-Gm-Gg: AZFdTZdZt/RYh4l7TGDpcQM9pOad18G7e8G4epjNwjr6bqC2czgHvakg7UqcQI+TFh5
+	V1nnrHNExuH/8+fuNMMwDEjiAZEUBUbkEx89ztJSw8cXrsrOSRkTBRx/+A4nrU0pcdkJ6OY7AM1
+	PyzA9EdaxX4JgYh3jsdn1Bm2h3f5cB4g3Yb4ArpfpHa48t3uWKUE6faBxztCuYals9BcQFIgbGM
+	hEVY6EwCdzQG+g+wUngwiChZaeZRDVzKEwrrqkoKOxARca1cRMz+hcVhkAKPqPt+hZ4GqOW0tRG
+	UYn8tUbH/Fqd94yJC6YLRVD5TM/qS02FClqBk7w/hGn5LeOcCdAcukuhSF3RLW35Ada3Yzwf60c
+	Mo372fvQlcMH16WxkuDISMhRZ/rIYn2kuAk4HEnRPP8pKtUBH4Abodtxmuim8BmSADz7lyzSbJU
+	K1jrxapfDYsxlPaG1MBIg3Z9MU4akVPh/dmvW0BjuEDauYKjvQLFGToO7J9RLQowa9akVFdqmpH
+	ATQftFPUE1zW39TnwrRc55HP38lYRfbLHA0ouSa8Ii71zunMSleHVHKZaoF+8L1mNJ3McLQ4eMF
+	RmIR8J5twJwCSK2HTGVjCMJu/fhkP3MCrhQIZd0JfVMBD+9MZTmf5oAS+SNSR9NOy+amG4ONQcK
+	loCUiI8VIoS7FvmMpSMx6JD5YUj25eERtbiUVaZupCo4Qyyj+QPk1DvexjsUFoCG/Iskof6Sidy
+	wtCVziS6KpadI0bj+CyTkYUYOxSK1j1+GHkc8pEb/txW4yHC070zJ8BiHcWfW4
+X-Received: by 2002:a17:90b:3c91:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b8ea036353mr256793a91.56.1797068940419;
+        Sat, 12 Dec 2026 01:49:00 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf53dba0sm7636075a91.16.2026.12.12.01.48.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:48:59 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Kumar Gala <galak@kernel.crashing.org>,
+	Timur Tabi <timur@freescale.com>
+Cc: Wim Van Sebroeck <wim@iguana.be>,
+	linux-watchdog@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/6] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
+Date: Sat, 12 Dec 2026 01:48:40 -0800
+Message-ID: <20261212094845.605218-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212094845.605218-1-rosenp@gmail.com>
+References: <20261212094845.605218-1-rosenp@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,227 +103,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
-X-B4-Tracking: v=1; b=H4sIAK0RHWsC/02NywrCMBBFf6XM2tRm0Cj+irjIY7QjJZFMlErpv
- 5voxuU53McCQplJ4NQtkOnFwilW0JsO/GjjjRSHyoADGo0aFc1lx3FSlVQ4GI97Og4maKiNR6Y
- rz9+1M5heY/+Gy8/L093JlzbVks4KKZdt9GNTQjGUlCbV/PbvAtb1A9bqTkmjAAAA
-X-Change-ID: 20261212-ext4inl-612-d76c25e806d1
-To: stable@vger.kernel.org
-Cc: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>, 
- Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, 
- linux-ext4@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067181; l=7655;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=651E6pBAlMlDXNBNRVb4h62DP5PEGHLJcSBQus38VDc=;
- b=cszOZ9rdRar5yUeKRLCwJ4jeiSvy1GzfXM3xI++bfxLH8Uo+TZwj3Xxfp3sHxjZBccwVUaARA
- 6qLv6++Rd5MD50YzwhJFyJhdaDD8WulBgssJGO1hKF5V6NeUwkU1174
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 8bit
 
-From: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
+TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
+the watchdog by setting its period to 0. On e500 that selects the most
+significant time base bit, which practically never toggles. On 4xx, WP 0
+is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
+APM82181. Stopping the watchdog therefore resets the board right away.
 
-commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
+On a Meraki MX60 (APM82181), a magic close from userspace
 
-Instead of checking the live inode state (ext4_has_inline_data(inode)
-and ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) in the
-write_end handlers, use the fsdata parameter of the address space
-operations to explicitly pass down the state in which write_begin
-prepared the write.
+  ubus call system watchdog '{"magicclose": true, "stop": true}'
 
-A concurrent thread (such as ext4_page_mkwrite()) can convert the
-inline data to an extent between write_begin and write_end. If this
-happens, the write_end handlers would previously miss the inline
-write_end path and fall through to extent-based write_end logic.
-However, since block buffers were never allocated in write_begin,
-this resulted in NULL pointer dereferences or data loss because
-folio_buffers(folio) was NULL.
+resets the board at once, and TSR[WRS] reports a chip reset forced by the
+watchdog after the reboot.
 
-Define EXT4_WRITE_DATA_INLINE (4) as a bit flag (Bit 2), treating
-fsdata as bitwise flags rather than mutually exclusive enums to keep
-states of the write path independent. Communicate this state via
-fsdata:
-1) ext4_write_begin() and ext4_da_write_begin() set the
-   EXT4_WRITE_DATA_INLINE bit in *fsdata via bitwise OR when an inline
-   write is successfully prepared.
-2) On entry, ext4_write_begin() clears the EXT4_WRITE_DATA_INLINE bit
-   to safely handle VFS retries (where generic_perform_write() bypasses
-   the fsdata initialization on its retry jump).
-3) The write_end handlers perform a bitwise AND to check if the
-   EXT4_WRITE_DATA_INLINE bit is set and invoke the inline write_end
-   helper accordingly.
+The driver builds for e500 and 44x/47x only (BOOKE_WDT depends on
+BOOKE || 4xx, that is PPC_E500 || 44x), and already uses CONFIG_PPC_E500
+to choose the TCR[WP] layout. Whether the watchdog can be stopped is a
+property of that layout: only e500 has a period that practically never
+expires. Say so in a WDT_CAN_STOP definition next to the layout.
 
-Furthermore, during a buffered write, ext4_write_inline_data_end()
-acquires the xattr lock after preparing the write. If a concurrent
-page fault (ext4_page_mkwrite()) converts the inline data to an extent
-after the write_end handlers check the state but before
-ext4_write_inline_data_end() acquires the xattr write lock, the
-subsequent check will trigger a kernel panic via
-BUG_ON(!ext4_has_inline_data(inode)).
+When the watchdog cannot be stopped, leave it running and set
+WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it before
+that, as the core's first ping comes half a heartbeat after the stop,
+however long ago the last ping was.
 
-To keep git history working and bisectability clean, replace the
-BUG_ON check in ext4_write_inline_data_end() with a graceful error-
-handling retry path in this same commit. If the inline data is cleared
-after locking the xattr, we safely release all resources (releasing
-iloc.bh, unlocking/putting the folio, stopping the active journal
-transaction handle) and return 0 (VFS retry) to let the generic write
-path retry the operation safely.
-
-Reported-by: syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0c89d865531d053abb2d
-Fixes: 3fdcfb668fd7 ("ext4: add journalled write support for inline data")
-Suggested-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260703045414.1768-1-aditya.ansh182@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
-Applies to 6.12.y with context differences only.
+ drivers/watchdog/booke_wdt.c | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-Tested on v6.12.121: allmodconfig W=1 builds of fs/ext4/inline.o and
-fs/ext4/inode.o, base vs patched, no new warnings. Both kernels boot
-under QEMU/KVM, mount an ext4 image with inline_data, and write and
-read back a small file. The race with ext4_page_mkwrite() itself was
-not reproduced.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- fs/ext4/ext4.h   |  1 +
- fs/ext4/inline.c | 14 +++++++++++++-
- fs/ext4/inode.c  | 24 +++++++++++++-----------
- 3 files changed, 27 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index e61d5b514e8a1..2296534d5e3de 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2980,6 +2980,7 @@ int do_journal_get_write_access(handle_t *handle, struct inode *inode,
- 				struct buffer_head *bh);
- #define FALL_BACK_TO_NONDELALLOC 1
- #define CONVERT_INLINE_DATA	 2
-+#define EXT4_WRITE_DATA_INLINE	 4
+diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+index 1224d1737e87..993e811ff9d2 100644
+--- a/drivers/watchdog/booke_wdt.c
++++ b/drivers/watchdog/booke_wdt.c
+@@ -28,12 +28,21 @@
+  */
  
- typedef enum {
- 	EXT4_IGET_NORMAL =	0,
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index cc6f79a4af8a6..e9adb7b6a5e82 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -794,7 +794,19 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
- 			goto out;
- 		}
- 		ext4_write_lock_xattr(inode, &no_expand);
--		BUG_ON(!ext4_has_inline_data(inode));
-+		/*
-+		 * We could have raced with ext4_page_mkwrite() converting
-+		 * the inode and clearing the inline data flag, so we just
-+		 * release resources and retry the whole write.
-+		 */
-+		if (unlikely(!ext4_has_inline_data(inode))) {
-+			ext4_write_unlock_xattr(inode, &no_expand);
-+			brelse(iloc.bh);
-+			folio_unlock(folio);
-+			folio_put(folio);
-+			ext4_journal_stop(handle);
-+			return 0;
-+		}
  
- 		/*
- 		 * ei->i_inline_off may have changed since
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 5d64c221ca5dd..e8d112c85feb1 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -1155,6 +1155,8 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
- 	if (unlikely(ext4_forced_shutdown(inode->i_sb)))
- 		return -EIO;
++/*
++ * The driver builds for e500 and for 44x/47x only. TCR[WRC] cannot be
++ * cleared once it is set, so the watchdog can only be stopped by setting a
++ * period that practically never expires. e500 has one: period 0 selects the
++ * most significant time base bit. On 44x/47x period 0 is the shortest
++ * period, 2^21 time base clocks, and the longest is 2^33.
++ */
+ #ifdef	CONFIG_PPC_E500
+ #define WDTP(x)		((((x)&0x3)<<30)|(((x)&0x3c)<<15))
+ #define WDTP_MASK	(WDTP(0x3f))
++#define WDT_CAN_STOP	true
+ #else
+ #define WDTP(x)		(TCR_WP(x))
+ #define WDTP_MASK	(TCR_WP_MASK)
++#define WDT_CAN_STOP	false
+ #endif
  
-+	*fsdata = (void *)((unsigned long)*fsdata & ~EXT4_WRITE_DATA_INLINE);
-+
- 	trace_ext4_write_begin(inode, pos, len);
- 	/*
- 	 * Reserve one block more for addition to orphan list in case
-@@ -1170,8 +1172,10 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
- 						    foliop);
- 		if (ret < 0)
- 			return ret;
--		if (ret == 1)
-+		if (ret == 1) {
-+			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
- 			return 0;
-+		}
- 	}
- 
- 	/*
-@@ -1300,8 +1304,7 @@ static int ext4_write_end(struct file *file,
- 
- 	trace_ext4_write_end(inode, pos, len, copied);
- 
--	if (ext4_has_inline_data(inode) &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
-+	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
- 
-@@ -1411,8 +1414,7 @@ static int ext4_journalled_write_end(struct file *file,
- 
- 	BUG_ON(!ext4_handle_valid(handle));
- 
--	if (ext4_has_inline_data(inode) &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
-+	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
- 
-@@ -2950,8 +2952,10 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
- 						      foliop, fsdata);
- 		if (ret < 0)
- 			return ret;
--		if (ret == 1)
-+		if (ret == 1) {
-+			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
- 			return 0;
-+		}
- 	}
- 
- retry:
-@@ -3083,17 +3087,15 @@ static int ext4_da_write_end(struct file *file,
- 			     struct folio *folio, void *fsdata)
+ static bool booke_wdt_enabled;
+@@ -154,8 +163,8 @@ static void __booke_wdt_enable(void *data)
+  *
+  * This function is called on each CPU.  It disables the watchdog on that CPU.
+  *
+- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
+- * effectively disable the watchdog by setting its period to the maximum value.
++ * Only used when WDT_CAN_STOP: setting period 0 effectively disables the
++ * watchdog, as TCR[WRC] cannot be cleared.
+  */
+ static void __booke_wdt_disable(void *data)
  {
- 	struct inode *inode = mapping->host;
--	int write_mode = (int)(unsigned long)fsdata;
-+	unsigned long write_mode = (unsigned long)fsdata;
+@@ -180,6 +189,18 @@ static int booke_wdt_start(struct watchdog_device *wdog)
  
--	if (write_mode == FALL_BACK_TO_NONDELALLOC)
-+	if (write_mode & FALL_BACK_TO_NONDELALLOC)
- 		return ext4_write_end(file, mapping, pos,
- 				      len, copied, folio, fsdata);
- 
- 	trace_ext4_da_write_end(inode, pos, len, copied);
- 
--	if (write_mode != CONVERT_INLINE_DATA &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA) &&
--	    ext4_has_inline_data(inode))
-+	if (write_mode & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
+ static int booke_wdt_stop(struct watchdog_device *wdog)
+ {
++	/*
++	 * Without a period that practically never expires, the disable
++	 * sequence would reset the board: keep the watchdog running and let
++	 * the watchdog core ping it. Ping it now, as the core's first ping
++	 * only comes half a heartbeat later.
++	 */
++	if (!WDT_CAN_STOP) {
++		booke_wdt_ping(wdog);
++		set_bit(WDOG_HW_RUNNING, &wdog->status);
++		return 0;
++	}
++
+ 	on_each_cpu(__booke_wdt_disable, NULL, 0);
+ 	pr_debug("watchdog disabled\n");
  
 
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261212-ext4inl-612-d76c25e806d1
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.56.1
 
