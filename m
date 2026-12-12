@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078116;
-	b=q/jnvXdEoR/dG8h144+9/7n57JqNTKVVsQxcocKcQk/vzEnm77BY/Js+JBeOoKCa7dYQ
-	 WqLSsvLPxUv6NXSDABqBfTTggA0dbPDD8HoUzUXt4T8vfM/pwSX610qZZX/Ic+ldGAqRQ
-	 n2ZQAPRwTjnUpAnB48uZ6b6Oo70CQg9N5bJHxUQYrdvMw74kqqp64WroMNNDo0Pb5tzOd
-	 paF7aKyXQAhYep50Skc4kz8CqmIo7Lzs+AeHYr9f5x7qg6NO9ZqSubw1olKlMVGnG+FdV
-	 6acuwjtKo781s8F0VIH/G2fnJqZg6neRvRNeEw5o2ukqOdtZomOuwX8ly22OCXN3sJw==
+	t=1797078433;
+	b=D6fIF4u8HuRtmUySEnVFhgtKsrt3Aymc+mLGx/mT7H379z43JNMPZuHQzRd4uIq8ZJsT
+	 r6oTBD6tSQp/laWx923roWykXLI313Qve92s88RYjUV7Zqrk6CrRDLuChYJoxxpwOFrti
+	 MBE8cceJlSmv+ZR6Swm4IACQzuL1JaJRw31LqAI4+jfhDFpwCwRDGS60kFmBAZvyjD3Nf
+	 VuV6ToT/CAxRKJGK1ujwUnIppgyIeGNlM/OnrgUK0E3eiZlJuony5o+tI5XKrxfhaFKzX
+	 E96nXGAXJ+4NiSEsMNiYoWyTA9RgbsqI57XJgHvhQ6u+6TyI+ihpgDOdRO5pW1EFf2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078116;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+SfWo/q6189iCSO3gQOKgY9bvGvEy+nbl/jr1crNFg8=;
-	b=MKcO44dlfnR1ep5dW8iTHUQ/c10qEuHNvRSCNs3Ep6wx2mYnBeg7ecg46r0s9LOQC2+a
-	 f6J0H3mkKhsKTjdUE3D0GRmmpT67M9jrsyWpvJcZBY/5hBKWN8Mc+7r7pLD3N2SIePz3T
-	 lWNafXPc8yKYacaHnLlgu5rhbn2qtGoVvW9F47AsMUZck2zyuYp5ad1Dhovejd8+iDN0x
-	 nxGEb7ea36R8ruQKiMdlJ5zoV9aKB+92OttawADvS6dueDV3YiEiXT8ZIhgsCg43o0Zb4
-	 dr+XKkrEQAAbFSZeaH4EPpowfxuE7LpWNgOhHZJ45iyiHT5y9uLo5Fog+5U7R0IsSbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078433;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+wCq/IR/OLjCFa4+gbmRm0AU8YisaIUEwBw92YxjD7s=;
+	b=Xf+EUKe/Iy+G7FeHupDGv+CKF+7DVNfhfOdTBcvPSsGQInVLLeuUVKUxKFoYYASIhU+w
+	 438jAfj/42YvF1bWzd8KRfrECBescXjMy/gIk/FxmVYuPgel7MNuBN57WzeI35SSrw+1V
+	 aABjhZ7yFD81Jb3Vi6T+1LE/qwcHSNh0Mv4OoWnlj+Fp4ZX4VNmZwearljunF3eINd0uc
+	 zWvpvF3+fi894U0T6RAwK6NiicNscsrIrZqRXKQxr6BscTsC2NrYsRUjtSuhcacEn2P1T
+	 fYGny5KqT9XSM36u8gSlsCuqKbRWA7X6hqa+zDr7GAWt+k+z+CAuBVYOGHatJrtJA5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IxiP2N51;
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27d3jY0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25729606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 12:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25729606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7351A606A31A;
+	Sat, 12 Dec 2026 12:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IxiP2N51
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797078112;
-	bh=+SfWo/q6189iCSO3gQOKgY9bvGvEy+nbl/jr1crNFg8=;
-	h=From:To:Cc:Subject:Date;
-	b=IxiP2N51BSQ9c2x2JOFoR39q3zwBTwWA76E/Wxg/axWM03Hq5FSTTKy9doLvPiPps
-	 ND6uqMggloMV+MaliqlhFUuJs2Hsz19a47OeMHbLoQYtBMacDYyGwLUYjBjl5Ka28y
-	 SlfupGo9DffTWj1PbqhQ5Shkw/RFzt9QGqTDIuak=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 571AF2E0; Sat, 12 Dec 2026 20:21:49 +0800
-X-QQ-mid: xmsmtpt1797078109ts2rzal8a
-Message-ID: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+PybS1b0StvKn8WWWomkrJBTHeXVC7R2osXMRIcGdBnyRUV6ieY
-	 M7U7bW2lmRsr4Itoomkhha56JvCe/DWlaq/PznTKUB3wyqo1Ho/hb/DLf7MN351GbECe+V4ZsNBN
-	 ei9QCaSkRkK8Hs5u4z0/UobwgGZbtAqDfERXywDucjTDOjBIaM0p41iivZgYBUDwfC6AnFCbCTqb
-	 1eLD/Xzpef21qsKOi7R6zxN/5oQjSmmRQJ2ojWOc7VX3dgFJEhYcnaWgW5LRzFe1+t/20+qw21aX
-	 YC+vzYM0Su0AvCOP8cenzHHBvCoKp/mJmMPgNSQyySH7oyPc8yJLOEApwxVz5qN6ZCasSXcDnl+R
-	 uvt8RjZN6tT7dt6s73qmomrfTKv07o4X3QqcYat1so16EtGDEwhRMhz6zh+AGaPOkH+4i4JqIZWK
-	 JjKPBh22Jfi9OfbAhAZa7Fp+fb2qAXDsHKG6HIqKk3Qz4JSBbshTLSRHxlwDkWXBqlfZnezQLcEb
-	 xnj87GUUCOCxG2yArnnXfPsuQLsn/iZaASTIpG4leiiWwrBHQQr3c5TOsqgQIzUT4NYLLrFzcPaP
-	 NbxJGLIoXPG9OJa0Y0wE34oqmY+I+GMxYpUaOwPCMQFBySXwEySdzGkedSu9KPhYcVhXC2AkLA93
-	 kfCT6DncX6F9QswbKJAxJQSMD9I6Qu2WcCBIZ1OYiQE1CkI1z7IBWyWDamhJpX2IR3cPTb6CUUx5
-	 Z3pb/Mo0beMZGxrffNZ1eLy68j1LRMs7Z+S3jR0rlYr24zn/9bXYYZXYBXL17By34Kxv/DwCgrhf
-	 rXxmvtj/I04FCRRkZcqCMOx8WKGaLpYtoyldOY1d7j/uZ1bqIyBXqsh39mHLYr+RNRKxh4ndiLNV
-	 ECLshP+/dy7033AGmRskt4vyPZOR2YeOk1slGRhLBMnoOj1OcL/DqrcBco2Y7/b3aUPQ9Mq1HIR/
-	 SecJl5/PYIOFxgTHep5C1Je/JhRS6606KyZRFn9qZsSHVutVtbsk8LWgt7v848ZfjH0NwLTM/xiX
-	 5u/icWGWdVsbRCwT9+4qRftll6QLh70iBbDilt2BGUbQqpNFc+COPZEAfOQh4Cxau6TVoDBsRZpJ
-	 XKmXKanmMW+sDLVIJnuO5ktii3lh+Ev2Qb3nL0
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Liviu Dudau <liviu.dudau@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	linux-serial@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: mps2-uart: unregister the UART port on removal
-Date: Sat, 12 Dec 2026 12:21:47 +0000
-X-OQ-MSGID: <20261212122147.2156435-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27d3jY0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735E71F01566;
+	Sat, 12 Dec 2026 12:27:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797078433;
+	bh=+wCq/IR/OLjCFa4+gbmRm0AU8YisaIUEwBw92YxjD7s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h27d3jY0c6mH7RPHn+utOhWMCoRavcNmXU21SRdQYOKMul5RnV+iGQi2ToQN0Ro6z
+	 22/CVVoEeD7Pv6za4oAsOyBOyKBlJXtsYA0NfLSDqpgMNnhsM+nrxaTed1uPcHRQKW
+	 OZTM7mRT0/7Cw9VRChI4a9uNLARoWwZzxaUskdjoIFL2RpD8U5WLlOF1i3d081VkLb
+	 0+Mert6eFzNfFfyNmyWIf2tAhtlhLfOpYwi/bb4xzFlsDFAJgYEHqpm03oSVjgpjte
+	 dXu8TpOwOtzzYmUBP57zRUbjYDyQKlbXS7IqRtXfIk8LqOiQ79JUOCXsmcYui3EG8b
+	 qlIxdY1ubIrag==
+Date: Sat, 12 Dec 2026 20:27:09 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: luob87709@gmail.com
+Cc: Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Andrei Kuchynski <akuchynski@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] platform/chrome: cros_typec_altmode: drop lock before
+ typec_altmode_vdm()
+Message-ID: <ax09ncfS-ptLauik@tzungbi-laptop>
+References: <20261209050231.387-1-luob87709@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,65 +61,25 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209050231.387-1-luob87709@gmail.com>
 
-The MPS2 UART driver suppresses the sysfs bind and unbind attributes,
-but its platform device can still be removed. Without a remove
-callback, devres frees the mps2_uart_port while the UART port remains
-registered. A subsequent open of the tty can dereference the freed port.
+On Wed, Dec 09, 2026 at 01:02:31PM +0800, Bin Luo via B4 Relay wrote:
+> cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
+> which invokes the partner altmode driver's .vdm() callback (e.g.
+> dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
+> holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
+> typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
+> &adata->lock.
+> 
+> [...]
 
-  BUG: KASAN: slab-use-after-free in uart_port_activate+0x76/0x180
-  Call Trace:
-   uart_port_activate+0x76/0x180
-   tty_port_open+0x152/0x280
-   uart_open+0x39/0x80
-   tty_open+0x26a/0xe40
-   chrdev_open+0x1d9/0x500
-   do_dentry_open+0x490/0xcc0
+Applied to
 
-Call uart_remove_one_port() before devres releases the port and remove
-the corresponding entry from ports_idr so that the port number can be
-reused.
+    https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git for-next
 
-Fixes: ce87122911f8 ("serial: mps2-uart: make driver explicitly non-modular")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
-platform device. Without the fix, opening the tty after device removal
-triggered a KASAN slab-use-after-free in uart_port_activate(), followed
-by a page fault in mps2_uart_startup().
+[1/1] platform/chrome: cros_typec_altmode: drop lock before typec_altmode_vdm()
+      commit: 03cc4634d1303edddd5d3b6aa8e9944de1c2713c
 
-With the fix, the tty node disappeared after device removal and open()
-returned ENOENT in all three runs. Repeated device registration and
-removal cycled through ttyMPS1, ttyMPS2 and ttyMPS0, confirming that
-the port number could be reused.
-
-A reproducer is available privately on request.
-
- drivers/tty/serial/mps2-uart.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/tty/serial/mps2-uart.c b/drivers/tty/serial/mps2-uart.c
---- a/drivers/tty/serial/mps2-uart.c
-+++ b/drivers/tty/serial/mps2-uart.c
-@@ -608,8 +608,17 @@
- };
- #endif
- 
-+static void mps2_serial_remove(struct platform_device *pdev)
-+{
-+	struct mps2_uart_port *mps_port = platform_get_drvdata(pdev);
-+
-+	uart_remove_one_port(&mps2_uart_driver, &mps_port->port);
-+	idr_remove(&ports_idr, mps_port->port.line);
-+}
-+
- static struct platform_driver mps2_serial_driver = {
- 	.probe = mps2_serial_probe,
-+	.remove = mps2_serial_remove,
- 
- 	.driver = {
- 		.name = DRIVER_NAME,
-
+Thanks!
