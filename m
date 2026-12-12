@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797086480;
-	b=JTozsjEAAL5vscNPdsFMYusogHitNKPnjoLyuDuAO8f/sK5KW9pZs6NYJhsaYBbdKPkz
-	 w5WFkNPcFp53zFcMbtN6zbw3eG+9wpBJ49PEn0uKvxTUaSh4z3+dsZObvt1okFxgt2X12
-	 nzBPoatBryMbH4nGm0EW42MBN6qRG7uGzoe8MXEc5Z3DAR+NgB70tAtA+lxCujJP4uEgh
-	 ZPnV2BAIPPoUn9N13dwuIAjOzbCPVV/Y1jevKbGw2+Y4tBPuYobcc5jIkjiky16R3SKcB
-	 Uh52H2DlI91RUheg2AdNUxMBpPPIaK2QMm3ujtJgXO4Hat7Bx3q3odZu5ef6Hbx07sQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jQlAQJUpkLnL3FMUA9qEGnaXZj7oOaCiYNMHbosxHP0=;
-	b=pdQ/Y2WeZybRfiTRyp7e0Rp8lZfTUjl5MkNj3XDa0p2sS2isfXeamOmMd8oWQLKdWWtg
-	 u1Ucl2yQ3l9Nf+PHxLo+LXoxoIyfKaXz2dy6JWUY2vwNM3n2a608U+YLgXdqEWSaEIsU0
-	 Ow6u6Y+TPFIIPTEqlDOLZRtyITTuIvxCrLDSj721lDa3WGvN03Y5Lw/kvUSSLzBz8dUsI
-	 tmSVcibxe9AQQL1r4s0bd9zbIUL1Uk/BPyAydJtgateKm8p7zWpc1C0vnE6GwGNgcc4Co
-	 k6IQP8tcjoA4oRpPYFV0Xne9LyUy79L60VEEv4v+nbjLx/UMaTWHkXsa9e9eV5VCITw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDoRieA9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93903606A68C;
-	Sat, 12 Dec 2026 14:41:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDoRieA9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797086480;
-	b=CGMRKhSLYNU7ChmdzWV/ylV+XxctBobZKsw2Eys12OL7iKl2Lw0bjWqnNdEor2GKMJi4
-	 oCm9545L/szKMwCq3lqBvJuOSAK4trw7Yd41xblOpknss+qkftsidFZcN7t6BhhzFJtNB
-	 U4ySlXGuvrAgr8tfjEOBvNhG0bDvJO/pAkxUXU+N1zhUee/zpHbxXKwv3HLUCFX5SOGim
-	 aUUlGTBy2+dctRT7jiQ0TVvlG4j2N4B5KxSPLuwG/hL5G8Wsih5sWNmEZPKBlYDP14kE5
-	 BbKxTCpsUdPhtTz8lqhCwL8v6F03FS+ERH0fjLwDJuPlMxlhFuVBSKYf5Udg4Z/ZCEA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797086480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jQlAQJUpkLnL3FMUA9qEGnaXZj7oOaCiYNMHbosxHP0=;
-	b=IjfjVPRQd1oX/Zsi/NUuD0k55dlol8ejwUI0GT+UUjFbuxCuelPe01MScbcmnQEhRh0V
-	 Xs2kJISCpWDaePI9eeA6/Tin9AK6T74ByKpaB72TQ8NzETd/iF/xmGXdmfTm1d9i92dfq
-	 uC1se6wzEWWLXP1WBAOYwBVy9NoIBKU0RGoEcpBkPcxJo45n+WzgRTV3wi+BBqjAdHNlI
-	 hix6Srzm8rh+gPpnZd/RS1qAsnEJlybWmKPruYhUG9D1T2ovhR0bqX3jQCiRCaN36GpFz
-	 +PFayOthAR1u5Yc55/UmLkRzrqqXBQutonynCnF5D4CmcNmr3DIf1FJlP9nz48x4dRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797086488;
+	b=cQkcvoMRhyJjz2eEfbyzLTIUgmd3Q+UVBm3TgxILpRmCMhUItlmo42R10zD5OMDCov05
+	 fH93zcN8cpL/Qp07jt3Xq4TKJ68jS1qWfPrpf7bDjFRGrxV/rYz8mplGX0O0dmKosa2r9
+	 aKc1Pzy0itZYmXD3G/8nOHx2HuwNsNPQtPGgnYNvWPmo6SFFfZ6bj74ozw5wqS26Wxz8s
+	 eQjGguveeaLngbsqgQ1FiEiyEDOfbwPjfGDJVnAU2BqGKRR58W9FicbzjWBPcj9lAVEoC
+	 4p3KNf8c5dyCf8+4jXN0lifQ1vK6+JLTx7qxRO3/tRwXHlBQ7Z0mhqEaS6Z21BI+OuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086488;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=tWEETV5aEHaLjFWUyC8nn52VBh8nKfbswPQHAPJBZf4=;
+	b=dhT8h3hNWHqXOa8VsKPk0BmAtu+xgjHpBH3NRcnxgU73dF/1RSBEeEer7LWcxRYrjGAl
+	 4oWYqoTwQ8udXVGcpN7CYVK6CMplmJvNuLAQumzP9f4O67/6AkzMKhRQ71DmcgounYJYg
+	 1xDziqTqnheFEbUPP2E8X0OKDqgyj8tDeiUFc6AHaBk7VEW0TJatFbgZ/FqbAfbQHyM/j
+	 oGibmdDwS2dhvqwrRyDZb288YNCZbb/1HHplbdNxqE6R1ohF16/Rf7BW6hnYOcWpv1q3Z
+	 AitYX2HXgcAZ55yD9ojxljb5E1nAIe0DXrXYbmQELYXcP76n58oaautpsw2+7bxL1bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7u2xzKd;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1665B1F00936;
-	Sat, 12 Dec 2026 14:41:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086480;
-	bh=jQlAQJUpkLnL3FMUA9qEGnaXZj7oOaCiYNMHbosxHP0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aDoRieA9V0FJFIpQA9X57Xdk1lVeXAE/eVOxuUsrOZm8ap5sDXp/qsqyxkE8YxmDB
-	 JXrP8mYQhKEEJ6kVdFo3VTQbB2lc4T3f1cIh2TiFWYWR0FO0fi3V7rPZYXssTDRNvU
-	 JMLqU//KzLkFaAxkZcxGwSw8WyLp1D3dkzN7RHEMFICVzpQ5cI0ignfKKRrkvxOok2
-	 wb8Up3k4/BZaS+ZWzTxJJOt+aT/slV7WlClIp3iVervBj65St1ixTd2Yg3v9gPbY1n
-	 3/ISxTDiIt5YBs9uiII/7IVHH7NK0n0xoYFv2ggeV0Yw7fd0mCrwVx6V+dsGmb2xvT
-	 c3smORjEKbP8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7A13952F25;
-	Sat, 12 Dec 2026 14:41:18 +0000 (UTC)
-From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 23:41:19 +0900
-Subject: [PATCH v11 5/6] usb: gadget: gadgetfs: prevent ep0 event counter
- underflow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382CC60A380C
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382CC60A380C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7u2xzKd
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-53644ab1f7bso14745681cf.3
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:41:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797086487; x=1797691287; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tWEETV5aEHaLjFWUyC8nn52VBh8nKfbswPQHAPJBZf4=;
+        b=r7u2xzKduGpekItyJGtpXSLOJlIbtXr0OCy6zwkkL9D0SvTScb5NO7AOcvwTuPIo0c
+         cG3VYDd7/cSibC2Oabf9WFIL0cH/ZAMS6STuoZMvz6zXzYm+DjipTOV6oeAFIYsOPrbf
+         ucn/DhV5oYUVRwxHSHT8loNfvOFNY3NWURGcM+R34yGqxC0pKv0u6hLx6Vt1fV0gXmuB
+         bVMT4M43zDlMR9jdoU7FZKMEI/cXseJGB/OS36B1qbr/bBxuDRziEsccwE0KIKDFnJqU
+         OK0lb4WsYZC/N2QH+2eHQshDLN1VRq+JeTqm5r34oMgENB9ZpdTih9/b3aYlvmo/Edzs
+         j5jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797086487; x=1797691287;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tWEETV5aEHaLjFWUyC8nn52VBh8nKfbswPQHAPJBZf4=;
+        b=f1nn3ZM0/a8n1vjZoo/IWGgQj+zEkBb+Vyk6nYhsbp62F0raT7qi5Dqub0af6crgx5
+         Xig5a3T3MCZXokqf0HJp0L9cL+T1DdSIh3+GDIe0aapK6dTkqbifcRsZT9iO8hqn2lN8
+         dSQB2aOhH8vH2eY0/1tsC0X21TmFmo8t1OWGbO1VnyIpcjYvX6LPvYiHrrIyWc9/QYc3
+         isiRZf+1dGYvRm0Z/2/z7Sm8lo5n/PN6dLrEtcJhHdP9SS/2icNcOFZ3qab1ztWS052h
+         xu0+yV5tHQOR4g3FqtwojbDBzfzZIfp6iAZkGTus9nDFSF3AB6SGYVnosW7hR9XHBK3J
+         YJ7g==
+X-Gm-Message-State: APuU4Z9BtXqG7ND7u3X1sRphHFZnf+9hAd9w+SZDq9sNT/vDFK8Q7g3v
+	QYUE9Ah+WzCGpo28ZhJgtofP6AXs9jJE+mO0aoAUnrQKMEa0JU+5kfm43qojpJKiL6U=
+X-Gm-Gg: AZFdTZdGQ5ErMCDodJLyZa2b7KbbbwFJv0qEqc613F37YgrrgCrT+QCBKXHxpgnNpA9
+	sCdpQ47uOUZzC4arTfRPhRyVbmcG5bhroA368SZ/hJaMu/9xYT9BFX4JJUkLX2eoNHCrBJ9GOYH
+	k9vBjg7Gn/CB4+wqujRohrAvbUrTz6VFfpiASoXyf7UP3DqjOmbX1QoSFY0sINZa4tlSGOUSN9V
+	WRG5oZFdrHJiIxE3oZ30mB1UrAbkfGrysh2/Iz4f7dtrcoxtGjfJB0uaWA0Kv2kohGlfOoHPjVX
+	lahLsMGKEWLggbA1NyD1oVQdVxAPyViBiHG+WnwtTeQhL4XE4b+QndSL2bvjdQgqOykTq9dVznw
+	nDU+js8iUYQqnj9RmX68F4S+KFI0KPPdlsG/rVXMWaJzMDgtysxRWEQHvtco4BNNv0eMYRT5OPA
+	pyJ4U/xGNqQT6+U4DeVqyr+q2jOxjY2FVCMOdyOZm+oNCrr5pA0WVPE4BSMKLb4xs51QGb0E5rj
+	cB4+0vj7YYZ3hkhMy3MSwZA/YdIgibUz+pizNI6j2efFqdValOw2nSBIEyDitMq4Ua5G2o2+e2V
+	L8Oz756Ne0KHImJAT0i7nEdqDrChmYF/8tCLQ8NdGXcOI4gUkpJZIyDi04MWAy23gLXZ3QZFdIM
+	7KqaOT9x8qNyDF/9QeQ7EwCnQGu/Hx02t3xFn8AImHcpdF70NwQrIbEbnEdML+5oqC3tNLwq+pq
+	5t4g3nqLS19X7DOrKOc+yYLxjVbuQ44mIhwbAJlpHQu9MI9/NQYBuZDKkHIeDfXJE2UEp6
+X-Received: by 2002:ac8:5a0f:0:b0:55e:b02a:12bf with SMTP id d75a77b69052e-55eb02a1703mr1187131cf.38.1797086487292;
+        Sat, 12 Dec 2026 06:41:27 -0800 (PST)
+Received: from ip-10-0-128-197.ec2.internal (ec2-3-41-210-68.compute-1.amazonaws.com. [3.41.210.68])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3ee5c7dsm46798196d6.32.2026.12.12.06.41.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:41:26 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject: [PATCH 6.12.y 1/2] md/raid0: use kvzalloc/kvfree for strip_zone and
+ devlist allocations
+Date: Sat, 12 Dec 2026 14:41:26 +0000
+Message-ID: <179708648637.2467.4150650843467668637@gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,100 +97,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
-In-Reply-To: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
- stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797086475; l=2359;
- i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
- h=from:subject:message-id;
- bh=LqV6ji0fRhUOZMmjpQo23t9HxGWWtcD0vqATmR3jZGg=;
- b=OGrJaGxRKBV/3JmKLBFGBz7ukdAR5IniMS82PMKcFX9XYk2UG076+8HncWSReiPpXz/G0I7aw
- QuG9FS8ci/CDFNnhB7SgE5Bh1d7Rg2/WyGm61r4bQtx8PB0vbm4VJqk
-X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
- pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
-X-Endpoint-Received: by B4 Relay for
- kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
-X-Original-From: Jing Lin <kayano050408@gmail.com>
-Reply-To: kayano050408@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jing Lin <kayano050408@gmail.com>
+Backport of upstream commit 078d1d8e688d75419abfedcae47eab8e42b991bb.
 
-ep0_read() snapshots dev->ev_next, drops dev->lock while copy_to_user()
-runs directly from dev->event[], and subtracts the snapshot afterwards.
-A concurrent disconnect, connect, setup, or another reader can reset,
-deduplicate, or consume the queue in that window.  This races on
-dev->event[], can drop newly arrived GADGETFS_SETUP events, and wraps
-dev->ev_next if the queue shrinks below the snapshot.
+syzbot reported a warning at __alloc_frozen_pages_noprof() triggered by
+create_strip_zones() in the RAID0 driver.  When raid_disks is large, the
+allocation size exceeds MAX_PAGE_ORDER.  Convert the strip_zone and
+devlist allocations to kvzalloc-family helpers and convert the
+corresponding frees to kvfree.  These metadata arrays do not require
+physically contiguous memory.
 
-Dequeue the events into a local buffer and update dev->ev_next before
-dropping dev->lock for copy_to_user().
-
-Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jing Lin <kayano050408@gmail.com>
+Reported-by: syzbot+924649752adf0d3ac9dd@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/69adaba8.a00a0220.b130.0005.GAE@google.co=
+m/
+Signed-off-by: Gregory Price <gourry@gourry.net>
+Reviewed-by: Yu Kuai <yukuai@fnnas.com>
+Reviewed-by: Li Nan <linan122@huawei.com>
+Signed-off-by: Yu Kuai <yukuai@fnnas.com>
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
 ---
- drivers/usb/gadget/legacy/inode.c | 27 +++++++++++----------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ drivers/md/raid0.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-index 11a15040e..e0657b395 100644
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -1278,6 +1278,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- scan:
- 	/* return queued events right away */
- 	if (dev->ev_next != 0) {
-+		struct usb_gadgetfs_event	events[N_EVENT];
- 		unsigned		i, n;
- 
- 		n = len / sizeof (struct usb_gadgetfs_event);
-@@ -1292,25 +1293,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
- 				break;
- 			}
- 		}
--		spin_unlock_irq (&dev->lock);
--		len = n * sizeof (struct usb_gadgetfs_event);
--		if (copy_to_user (buf, &dev->event, len))
-+		len = n * sizeof(struct usb_gadgetfs_event);
-+		memcpy(events, &dev->event, len);
-+		if (dev->ev_next > n) {
-+			memmove(&dev->event[0], &dev->event[n],
-+				sizeof(struct usb_gadgetfs_event)
-+					* (dev->ev_next - n));
-+		}
-+		dev->ev_next -= n;
-+		spin_unlock_irq(&dev->lock);
-+		if (copy_to_user(buf, events, len))
- 			retval = -EFAULT;
- 		else
- 			retval = len;
--		if (len > 0) {
--			/* NOTE this doesn't guard against broken drivers;
--			 * concurrent ep0 readers may lose events.
--			 */
--			spin_lock_irq (&dev->lock);
--			if (dev->ev_next > n) {
--				memmove(&dev->event[0], &dev->event[n],
--					sizeof (struct usb_gadgetfs_event)
--						* (dev->ev_next - n));
--			}
--			dev->ev_next -= n;
--			spin_unlock_irq (&dev->lock);
--		}
- 		return retval;
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index efff5c4..cdfc7e8 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -139,12 +139,12 @@ static int create_strip_zones(struct mddev *mddev, stru=
+ct r0conf **private_conf)
  	}
- 	if (fd->f_flags & O_NONBLOCK) {
-
--- 
-Git-155)
-
+=20
+ 	err =3D -ENOMEM;
+-	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
++	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
+ 				   sizeof(struct strip_zone),
+ 				   GFP_KERNEL);
+ 	if (!conf->strip_zone)
+ 		goto abort;
+-	conf->devlist =3D kzalloc(array3_size(sizeof(struct md_rdev *),
++	conf->devlist =3D kvzalloc(array3_size(sizeof(struct md_rdev *),
+ 					    conf->nr_strip_zones,
+ 					    mddev->raid_disks),
+ 				GFP_KERNEL);
+@@ -289,8 +289,8 @@ static int create_strip_zones(struct mddev *mddev, struct=
+ r0conf **private_conf)
+=20
+ 	return 0;
+ abort:
+-	kfree(conf->strip_zone);
+-	kfree(conf->devlist);
++	kvfree(conf->strip_zone);
++	kvfree(conf->devlist);
+ 	kfree(conf);
+ 	*private_conf =3D ERR_PTR(err);
+ 	return err;
+@@ -371,8 +371,8 @@ static void raid0_free(struct mddev *mddev, void *priv)
+ {
+ 	struct r0conf *conf =3D priv;
+=20
+-	kfree(conf->strip_zone);
+-	kfree(conf->devlist);
++	kvfree(conf->strip_zone);
++	kvfree(conf->devlist);
+ 	kfree(conf);
+ }
+=20
+--=20
+2.43.0
 
