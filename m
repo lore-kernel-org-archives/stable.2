@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050374;
-	b=BVs5m2IXjVgBQR1lBvV/HFMmcLxZL3leqtsVAE+z//Wyx2TAd1cYrTYPIleYz6W8Ab73
-	 Q4EcdF/hne2NHyzPVzm/ZXZ5NXPSq7S7F7bkwgutSgwob4prOvIXoKGQqys+NXpm2dtK/
-	 DZYyG5IXPHz9bzQLqEIPCGCvP1A6aTtgxhobbuOBroOjXMn0CtkfJGzJihBhuxVqnalGJ
-	 5EQ3bVEKPmiPUMC3+A9BYkwPr0qjJnuFeA9ItJS9CCqWCXuKU38HefaM2/1hTQSc+eb9E
-	 Vdd1ZT7q6ct8FhoN5DT/Wdevjsr4pAsjL4V1p7zRX3CYyqvBNhRr5MnpbCmWpwMHkGg==
+	t=1797050395;
+	b=4srFMMg3XgD6Qn1PJ2uZT290JswUA1Fneg4nLHe85t6zjG86WaTsTIL+my7i/GButJ57
+	 Zzw/BViIkCZjaxO1iG2is4lgNQqddnjxBAC2fjqPddfTj3Xc8DfRgFF7jeiOliOC6g29l
+	 Xz6DxXTRH5AtYc1MCsmihokQKrolxpDT18zPzF/lpQl9E4DmtMWMIl6t+jNQg7w6VfbVs
+	 vPkh3vhJKRqDgDe11o0Z7dtOuWRPSaSIoWjvX/25qzNJADVO8N588GNvMnqxzL53ewfe4
+	 vgZXESX1xklREvwMv+ttNq65KO8shot9On6zTcFVB68Gh0/nOPnN01BmkZUg11XHWHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050395;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
-	b=zL6j0p6O6zTq76K6u0grSlMB4hUIa8AHYBHyBoq5L9/7S7WqGiAi9xmkDWJmyRnlkHeu
-	 5M3o46ztb/s4RGCSWsmFLvwit0pV4EeiUjGOj9vMTVoBYAC3aWI+Bzza84k0yQxe30HA6
-	 M6geH0eRcPba+miWioZJsh70jCo6Dflr86xSJlq107zEkiiOSQ9R4/Ch2AxKa/wcjm80U
-	 CV2xtW758fuifncrO7UFEwzsFirIJ3/xFIwl3x9RqblE8dV6enGZJkxwAaAXG191r5QYx
-	 KRNTQoliEkZSNP4SYeWZlNfy7yyS4JiZIUu8F0RpY0mwScPBJfARlHHOeuV2xvpz+HQ==
+	bh=uojRAauHgvkT+Lg8zJzPDwoDwFVBMhJ5s3jHNMbqS98=;
+	b=TA4CsdVrDkEOeX7fjVPIUIsFz9XxyIkXff96PZkZrv6Q9IpVKJqcnV30nOV6bRp5H5Ep
+	 QLjR+RQmhO310AgDg6ZUsgHqf4nUEXdgdK1Sx19dBXdaj6sror2tYWtyI5clP34IGgg/d
+	 sKTNzMOLmOW+Gxf0AHyAaQdCUIM4W0nkF7nrFkajj/hkctjfyKTfQtWiWUFUBC5lrpipU
+	 UQ9DZG8mVEScKzjRd/8sdxt5oCZtV8mXQ2XAFScBRtQEM+HWPxnlY67Rky+T8KjzJLKO4
+	 OdDkc5peMV5H9ANfmgBCKNeBlVQ2Rj29y5vilE3kCzsqNrXLppudcXjfOhYPw5nR3gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNQJoq4K;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CD5606A31D;
-	Sat, 12 Dec 2026 04:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CD5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314C5606A31A;
+	Sat, 12 Dec 2026 04:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314C5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNQJoq4K
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1aa1f;
-	Sat, 12 Dec 2026 12:39:30 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1ac12;
+	Sat, 12 Dec 2026 12:39:50 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	linux-sound@vger.kernel.org
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	linux-kernel@vger.kernel.org,
+To: jarkko.nikula@bitmer.com,
+	broonie@kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-omap@vger.kernel.org
+Cc: sen@ti.com,
+	tony@atomide.com,
 	stable@vger.kernel.org
-Subject: [PATCH] soundwire: master: set md->bus before device_register()
-Date: Sat, 12 Dec 2026 12:39:26 +0800
-Message-ID: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing st_taps
+Date: Sat, 12 Dec 2026 12:39:48 +0800
+Message-ID: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,112 +61,93 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688c880903a1kunm1ff8584c103305
+X-HM-Tid: 0aa2688cd8c703a1kunm4613e3b7103347
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHklDVhhMT0kYT0lJS0sfSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQxkaVh8ZTxhMHkhJHUIZQlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=a7+a0WdxXbeLSbX+S/WFH8+7CxKpKn03AOuwVDdYUELEH33YfWXe6M5OkTqSjVc4kB1zaNcvcYH+CqDMQQb3Ol2h+tdBp3WQbqFiC3Tk4oN1fos+EL6w0jJ/McTISMdn6c7z+Kx5F5IeumD662e4P3rB1qFZ58wf/OoWNkQR3ts=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
+	b=TNQJoq4KdCpkRE3jcot63FuoaX9ajhKf4enPGLfBoA0XoNrMv5zLtCRDQTywWWUawd+S6nkt78jHj18yOz2cX12vGw9Kl6KwDeDQMZvjfXa8oJzpYowo3AbpAG7jTPUGBbOedvqWNw/W7ESlWIl2VOAtSi6nNs/ezHRxaGz4ARY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=uojRAauHgvkT+Lg8zJzPDwoDwFVBMhJ5s3jHNMbqS98=;
 	h=date:mime-version:subject:message-id:from;
 
-sdw_master_device_add() attaches the master_node_groups attribute
-group to the device and calls device_register() before md->bus is
-assigned.  device_add() creates the attribute files and emits the
-KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
-"clock_frequencies" and the other master sysfs properties become
-readable while md->bus is still the NULL returned by kzalloc_obj().
+omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
+via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
+attribute callbacks are reachable as soon as the group is created and
+do not take any lock held by the probing thread, so during that window
+st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
+still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
+st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
+dereference, Oops: 0002) in st_taps_store; reading it faults the same
+way in st_taps_show().
 
-The show callbacks (revision_show() and friends) dereference
-md->bus->prop.* with no guard, so a read of any of these attributes
-during that window is a NULL pointer dereference and oopses the
-reader.  The attributes are 0444, so any local user who reads one of
-the new /sys/devices/.../sdw-master-N-M files in that window can do
-this; a uevent handler reacting to KOBJ_ADD lands naturally at the
-edge of the window.
+BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+Write of size 256 at addr 0000000000000012 by task sh/80
 
-Trace from a v7.3 KASAN test kernel with the soundwire-bus module
-built from unmodified sources.  A test module calls
-sdw_bus_master_add() for a platform device parent while a kretprobe
-holds device_register() for 1 s; the reader, pinned to the same CPU
-as the probe, reads the new revision attribute once the hold ends,
-while md->bus is still NULL:
+Call Trace:
+ <TASK>
+ __asan_memset+0x24/0x50
+ st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+ kernfs_fop_write_iter+0x1d7/0x280
+ vfs_write+0x602/0x7d0
+ ksys_write+0xc9/0x160
+ </TASK>
 
- BUG: KASAN: null-ptr-deref in revision_show+0x30/0x50 [soundwire_bus]
- Read of size 4 at addr 0000000000000278 by task cat/80
- CPU: 0 UID: 0 PID: 80 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  revision_show+0x30/0x50 [soundwire_bus]
-  dev_attr_show+0x3b/0x90
-  sysfs_kf_seq_show+0x129/0x1b0
-  seq_read_iter+0x2a3/0x7d0
-  do_splice_direct+0xe8/0x160
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000278
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+BUG: kernel NULL pointer dereference, address: 0000000000000114
+Oops: 0002 [#1] SMP KASAN NOPTI
+RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
 
-0x278 is offsetof(struct sdw_bus, prop) plus the offset of the
-revision field in struct sdw_master_prop, taken from a NULL md->bus.
+Assign mcbsp->st_data before the attributes are published, and clear it
+again if devm_device_add_group() fails, so the pointer is only non-NULL
+while the attributes exist, matching the previous error semantics.
 
-Assign md->bus before device_register() so the attributes always find
-the bus pointer set.  The assignment only needs the function argument
-bus, which is already valid at that point; the device_register()
-failure path only drops a reference and does not need changes, and
-bus->dev / bus->md keep their original position on the success path.
-
-Fixes: 7ceaa40b930e ("soundwire: bus_type: add sdw_master_device support")
+Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel, with the
-soundwire-bus module built out of tree from the unmodified v7.3
-soundwire sources: a test module creates a platform device parent
-(sdw-stub.0) and calls sdw_bus_master_add() with bus->ops == NULL, so
-the master device and its attributes stay visible after the call
-fails; a kretprobe holds device_register() for 1 s and the reader is
-pinned to the same CPU as the probe, so it runs once the hold ends,
-still before "md->bus = bus".  On the unmodified module this produced
-the report above in 3/3 runs; with this patch applied the same test
-read the attribute normally, with no report, in 1/1 run.  The natural
-window without the kretprobe hold was not tested.  master.c compiles
-under W=1 with zero C warnings, before and after the patch; that run
-builds the single file and stops at modpost, so it never links a
-module, and the soundwire-bus module loaded in the guest was built
-with the default options.  On current master the order of
-device_register() and "md->bus = bus" is unchanged; on that tree only
-git am and checkpatch --strict were run, no build or runtime test.
+ sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-A reproducer is available privately on request.
+Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
+out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
+write loop racing the McBSP probe hit the window - only a few
+instructions wide in the in-tree code; the unwidened window was not
+exercised - widened by a kretprobe that busy-waits 1 s after
+devm_device_add_group() returns, on a platform-device stub registering
+the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
+control, the driver was rebuilt with only this change applied (the
+kernel, the stub and the kretprobe module unchanged) and the same loop
+ran 1241 times inside the same widened window with no fault (1/1
+run).  The addresses and offsets above are from this x86_64 build.
+No new build warnings with W=1 and with the default options.  The
+patch was also applied to torvalds/master b83b037f934ea2bc and is
+clean under checkpatch --strict; it was not runtime-tested there.
 
- drivers/soundwire/master.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+A reproducer (the platform-device stub and the window-widening
+kretprobe module) is available privately on request.
 
-diff --git a/drivers/soundwire/master.c b/drivers/soundwire/master.c
-index 440bfc52ccba..4a75c6d9deb8 100644
---- a/drivers/soundwire/master.c
-+++ b/drivers/soundwire/master.c
-@@ -147,6 +147,9 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
+diff --git a/sound/soc/ti/omap-mcbsp-st.c b/sound/soc/ti/omap-mcbsp-st.c
+index 7c0c23296ec4..fa44bfd76636 100644
+--- a/sound/soc/ti/omap-mcbsp-st.c
++++ b/sound/soc/ti/omap-mcbsp-st.c
+@@ -348,11 +348,13 @@ int omap_mcbsp_st_init(struct platform_device *pdev)
+ 	if (!st_data->io_base_st)
+ 		return -ENOMEM;
  
- 	dev_set_name(&md->dev, "sdw-master-%d-%d", bus->controller_id, bus->link_id);
- 
-+	/* add shortcuts to improve code readability/compactness */
-+	md->bus = bus;
++	mcbsp->st_data = st_data;
 +
- 	ret = device_register(&md->dev);
- 	if (ret) {
- 		dev_err(parent, "Failed to add master: ret %d\n", ret);
-@@ -158,8 +161,6 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
- 		goto device_register_err;
- 	}
+ 	ret = devm_device_add_group(mcbsp->dev, &sidetone_attr_group);
+-	if (ret)
++	if (ret) {
++		mcbsp->st_data = NULL;
+ 		return ret;
+-
+-	mcbsp->st_data = st_data;
++	}
  
--	/* add shortcuts to improve code readability/compactness */
--	md->bus = bus;
- 	bus->dev = &md->dev;
- 	bus->md = md;
- 
+ 	return 0;
+ }
 -- 
 2.43.0
 
