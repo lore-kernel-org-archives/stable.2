@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087618;
-	b=jzlrome4U8l7N0PYn5uSt9rNhzKTwRvXnmxHf4ayxVB/t/fXjngUOr+mPJhBpKASZUEH
-	 slxCDb7QtdcRLl25TMl6nln/XGhLvGjz8sFrmZeuQKCKaXNeOpq+5lGKqCRhJ4Vu5EVM2
-	 ogJdjSids8ghx/1b8pvRwgLh1FZhkyepSeH+0qqKudCgKKqJzy2iasxCrX+Y979mKtUDy
-	 nuZ8bXIpqqAatSK/9+TxjheLYfMVd8V5iARfYQDW/HbTKwKpgkq5gZcNohFgtdmOR0viQ
-	 I+8sGrmzGGIAuLhf5/GXwLCrurUIlxpCipDXVjDGSykGHoU4xSlNZgM+fpfXw0S92lg==
+	t=1797087639;
+	b=Vmww6EX/P3INwt9VMe/JOPttJYqxeWuhDgOVWYoWED6mdz738ZhTMPKYmOks+RgNu+lr
+	 VXbYJeBwK1tEzZiVgrI31CDKM1HIpXmyxiSMto4Z0oPxKmaUeuSZ/JHuTeWenPU/X+a2z
+	 npytCw3vjqn9MFaQ6NdmYbAOl4gnIkJveYsJzIZKjXp7ZDN6n1eXjRypWvamfuLu8aBP9
+	 6Nruxe3IkaB2gW7/b2OzAMkM3JgAUNCu5KiIwPEwuIbHratdbpmmEEmbh5+I2TtKn557O
+	 U7SlB4+I7zgTHwjn2tmgo0yr4KUBpqSc+A7YdZ9SAjbiVYXurbkoMKgogPvp5IiStHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087639;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=UpjbDzpVYdHePjHZJ2+oddH9aqsHY0Q9wfDOX3SDKpg=;
-	b=bSFjPR5W8cq/lhp94dCCx9B4QI63Nq925xeAWyq5Ljp/C9IrG7/MbJS//gseVWf0EWzc
-	 1zDxJXhQV2YrJMAFqByS273gYC7URyAVoSkDGdUt4+VmZzy1GILhD8L7+0WAikXC4Ewbx
-	 wHPk7n5VuI43BOamZLvuDMP1rSTC1aXKkFRd3UOKmx4Nvf9XFsQ8zLmLoN2f3IUbeFQgi
-	 6+SCXdJK/Yx3SVzn2H3/Uyp3xfRcZHNRotEDkKJWlZT3SOZ8BLb26wM/TP05BUpxOksan
-	 P+quEr0NEPUI19VYL8AjD6lji8X4Vre9Z4ZATOEKPaTviEODySzKktiTbWzepGXyEqA==
+	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
+	b=gi2iBtjaxgp/bZ0PRRPhrmR9ZZzXXE2uGuFex5u6U8j+IG/Sagu3hdXmW/EtkYm/Mby9
+	 6/2/g8hpE2PaAiDv2U47qpvGI2A1FFawDoiNXuWk3W5r6AlWstuOy1GTuWcBJFnq2kUqc
+	 wsRETDlJjSkSOHIKzIPYYjTwpYs7Z5ScCUh/ePWpI1lwTiaPE/fUKvESSTUSRdNjReRoL
+	 2bvF9iuxQdvJ3vevfudNkaLsXOMVN5uRyrTH1tSu3Ip5+ZGm/IOVOP/hn44PxFs8SARNy
+	 dQMlym565L2RHqeOAsbN9PxjXWNMs33BzWsnxE3L+uRZ6qCsDWHZ0WNL+JX92NbwvBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=e+VFcZZO;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FC0606A31A;
-	Sat, 12 Dec 2026 15:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21FC0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC362606A31A;
+	Sat, 12 Dec 2026 15:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC362606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=e+VFcZZO
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06236c;
-	Sat, 12 Dec 2026 23:00:11 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b061899;
+	Sat, 12 Dec 2026 23:00:35 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/radeon: initialize backlight data before registering device
-Date: Sat, 12 Dec 2026 23:00:09 +0800
-Message-ID: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+To: Kees Cook <kees@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Christophe Leroy <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org
+Subject: [PATCH] virt: fsl_hypervisor: initialize lists before misc_register()
+Date: Sat, 12 Dec 2026 23:00:32 +0800
+Message-ID: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,102 +56,88 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac4cae403a1kunm52779f08120ce8
+X-HM-Tid: 0aa26ac5261b03a1kunm32ef0ca6120d4f
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHRgZVhoaHx5LGkkfS0NPS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0tOVk1JT0MeSRkaS0xDGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=e+VFcZZOMm9wITMpa06VVCp5SQnOGxQ9NS0Bn90iZVQzKBmNoHUVyzKbwiwVHE+JAM5i1cIPy8mqiajDJ/4R03RIN9rUTWj9BSMBWwJkQUurESJPIKK6CF0j++bhsRP+j+nhxWecYAwjHJ8/29fbOdIs+9bFdCff/LPVD6t3Gqk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=UpjbDzpVYdHePjHZJ2+oddH9aqsHY0Q9wfDOX3SDKpg=;
+	b=h1oSSCRby1dIwCFjlZTxeCdi53yjMuhSSklXDt5G7eaDKRIUk9FU66+qskxjwTKnUyaDnL1dZj94c3xZtKnFGh514SB0n5yM+iRUOZOuoh1SZLA7d8av+zqBoLenG1qzSDPZGy1pTTCUeZYrr70ZevBw8t3Ug+miwL2+1zo+sQ4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
 	h=date:mime-version:subject:message-id:from;
 
-radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
-which does not zero the memory, and registers the backlight device
-before assigning pdata->encoder.  backlight_device_register() creates
-the sysfs attributes, including actual_brightness and brightness, so
-userspace can call radeon_legacy_backlight_get_brightness() or
-radeon_legacy_backlight_update_status() while pdata->encoder still
-holds uninitialized heap data.  Both callbacks dereference that
-pointer.  KASAN reports the read, and the same callback then faults
-on the stale value and kills the accessing task:
+fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
+db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
+device can be opened while both lists are still zeroed .bss.  The
+first open runs fsl_hv_open(), whose list_add() on db_list trips the
+NULL next pointer:
 
- BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
- Read of size 8 at addr ffff888009456000 by task cat/945
+ list_add corruption. next is NULL.
+ kernel BUG at lib/list_debug.c:27!
+ Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
  Call Trace:
   <TASK>
-  radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
-  actual_brightness_show+0x5d/0xc0
-  dev_attr_show+0x3b/0x90
-  sysfs_kf_seq_show+0x129/0x1b0
-  seq_read_iter+0x2a3/0x7d0
-  do_sendfile+0x5a2/0x670
-  __x64_sys_sendfile64+0x142/0x160
+  fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
+  misc_open+0x1a0/0x1f0
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
   do_syscall_64+0x116/0x5f0
-  entry_SYSCALL_64_after_hwframe+0x77/0x7f
   </TASK>
 
-Move the assignment of pdata->encoder and the backlight level and
-polarity setup before backlight_device_register().  The setup reads
-RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
-path and does not affect error handling: when registration fails,
-pdata is still freed as before.
+Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
+list head and faults as well.  Move both INIT_LIST_HEAD() calls before
+misc_register(); they have no failure path and no other initialization
+depends on their position.
 
-Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/virt/fsl_hypervisor.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-QEMU's ati-vga device (model=rv100) and the radeon module built from
-the same tree.  The driver was loaded with backlight=1
-connector_table=2; a kretprobe on backlight_device_register() held the
-probe for 1 s after registration, and a reader on the second CPU read
-actual_brightness during that window:
+Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
+driver was built out of tree from the unmodified v7.3 source, with
+asm/fsl_hcalls.h supplied as a stub and a test module installing a
+/hypervisor device tree into of_root; a kretprobe on misc_register()
+held the load for 1.5 s, and a process on the second CPU opened
+/dev/fsl-hv in that window:
 
-- unmodified driver: KASAN use-after-free in
-  radeon_legacy_backlight_get_brightness() and the subsequent NULL
-  dereference in the same callback, 3/3 runs
-- with this patch applied: no report and the probe completed, 1/1 run
+- unmodified driver: list_add corruption and the BUG above, 3/3 runs
+- with this patch applied: open succeeded, no report, 1/1 run
 
-The module builds with no warnings before and after the patch (W=1 V=1,
-x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
-order is unchanged and the patch applies.
+The source builds with no warnings before and after the patch (powerpc
+cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
+checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
+unchanged and the patch applies.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
-index 1f82e2b57f5d..a7f45786b034 100644
---- a/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
-+++ b/drivers/gpu/drm/radeon/radeon_legacy_encoders.c
-@@ -405,13 +405,6 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
- 	props.type = BACKLIGHT_RAW;
- 	snprintf(bl_name, sizeof(bl_name),
- 		 "radeon_bl%d", dev->primary->index);
--	bd = backlight_device_register(bl_name, drm_connector->kdev,
--				       pdata, &radeon_backlight_ops, &props);
--	if (IS_ERR(bd)) {
--		DRM_ERROR("Backlight registration failed\n");
--		goto error;
--	}
--
- 	pdata->encoder = radeon_encoder;
- 
- 	backlight_level = (RREG32(RADEON_LVDS_GEN_CNTL) >>
-@@ -441,6 +434,13 @@ void radeon_legacy_backlight_init(struct radeon_encoder *radeon_encoder,
- #endif
+diff --git a/drivers/virt/fsl_hypervisor.c b/drivers/virt/fsl_hypervisor.c
+index f472c94806da..fd47b55ab1de 100644
+--- a/drivers/virt/fsl_hypervisor.c
++++ b/drivers/virt/fsl_hypervisor.c
+@@ -824,15 +824,15 @@ static int __init fsl_hypervisor_init(void)
+ 		return -ENODEV;
  	}
  
-+	bd = backlight_device_register(bl_name, drm_connector->kdev,
-+				       pdata, &radeon_backlight_ops, &props);
-+	if (IS_ERR(bd)) {
-+		DRM_ERROR("Backlight registration failed\n");
-+		goto error;
-+	}
++	INIT_LIST_HEAD(&db_list);
++	INIT_LIST_HEAD(&isr_list);
 +
- 	if (rdev->is_atom_bios) {
- 		struct radeon_encoder_atom_dig *lvds = radeon_encoder->enc_priv;
- 		lvds->bl_dev = bd;
+ 	ret = misc_register(&fsl_hv_misc_dev);
+ 	if (ret) {
+ 		pr_err("fsl-hv: cannot register device\n");
+ 		return ret;
+ 	}
+ 
+-	INIT_LIST_HEAD(&db_list);
+-	INIT_LIST_HEAD(&isr_list);
+-
+ 	for_each_compatible_node(np, NULL, "epapr,hv-receive-doorbell") {
+ 		unsigned int irq;
+ 		const uint32_t *handle;
