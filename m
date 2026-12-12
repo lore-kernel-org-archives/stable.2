@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797056999;
-	b=eYC2K1s8UrtcFcNN/MMMWfe2ntxuSizc37PCvFB4Ehweh8SuDpW75HblnOnfYffNqOPw
-	 d6N8g4zqm223vAMkbeWFllge14SP2Ia1cA/7POCMwnz7b0swCp4GedSrQDY0zbR2dH1PI
-	 EKTUgLtNjlB+Jpayc8Tdajhbp83Qcd6Oi0KGdJvkqBSquyOXitNba2S0V2+i6IkmMxs/Z
-	 AH7uGDD9mfnvl/uQhe8K4ZO/ezNKxc1SGM9z4Cy9wVjZKArwvR80/hUO2ogTvzZgk3QE6
-	 /TKVZKx3Zps8NDbwZZNZytvSAopC4O/9oGhg4dfqCbo7Mp+t3y1frWc+C8j1YzLk+Zg==
+	b=GRv5pTd6Up1NtUg5fcIl+LutCgn4MtdFjOVaJcoEjM9fGqpWUzI72DUcjb9PkzxXsJiV
+	 iQd/Gkzq4dbptRQ+hBZgDbgBtfuuBXjSCWfo8qKSX2mAJg52cvYUwWCTVkw7u1tjH7JY3
+	 zOy0xOBfKUuG6LrLFrFVXAHWiR8xH3DM1n5k+XraCJXEEE80l6ijktmX7Lto3OZTXWVga
+	 N2m4lACCUGvrpEEs3gl521EAP7hsF4m84a5BeIqCaZglnpqY3BhOKR0omyNxzc9FPLgxI
+	 DXHWKy5rs1DpTxBkv7HhDq56k0bz8BTXDLLOIJEFGFQbabs3o58pamOdEgiEq5FtNZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797056999;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=GouHk502Dxy0t++uGuW+3xnLfacNJ94nsyzi/Y+7r5U=;
-	b=Eta9baVI3Bho9+I3JHm93Icnn5Fc7XBNWvWn44p0UEiInx0tiAG5qILKw6zCgcsXI1Us
-	 VjkhVEGyTmnFgnclzz2BAY7ciDWixlix58BCYI5kH3p/CDFhn9tL2bDQmBrLrn3WtTOQT
-	 T9KXUfdQuRtqpQ2gIBVBRzJbyLESomFl9120GWgmHD/4NsF49XHVzhU3fOEjk6+cq9sCk
-	 42LK2Pluz2zilM3agrFtv0mJ4VLkhKKNe0wd1StRVzVaVlN0d/DApxa2VXARSDL/t62mV
-	 DCBMsStYRFzSXO60L6BNJ59m/oD/ZuSzYOkvSCaY7cyWFe8wnRoNk0Z+7JaKBr0EBpw==
+	bh=AfT6nx+OSQxu5fPvZZJcLVRqzNVb5sK9Q2Kzyh/1nio=;
+	b=a6U1SUcEdinpox0VFJa3x3S67YSresy1LEi/UECGG+FBw4DuaAYnA4YlmkUu+++O62e6
+	 o9ntrZERS8ssu/V5K1LldXj+0wqNAmmI5QWGfPSd002n2vaVRQ/ihYW2NVG7oZCjO8h52
+	 NPg/603FIQZAGWrDUWfo4tEmU0SvvZD/jZACS3pRO9trpac1AZpbT0fWfOQvyvE+cCE57
+	 f/HT3mwkH8kDdWJtzCa+C64CGmPj6DOvbOcwl983Rk26YMomndo6JU9JGFT+yLxl9Uzwk
+	 iAv/diyFDGjxL8BNBrl1+/8V5C3uu+8St7zPHKXWhwJCsKrADsSMHREdhdjbxJiFTDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Vc/ZFuKu";
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="lcdhFN/2";
 	arc=none smtp.remote-ip=220.197.31.5
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264CB606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2657C606A31D;
 	Sat, 12 Dec 2026 06:29:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264CB606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2657C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vc/ZFuKu
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lcdhFN/2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Go
-	uHk502Dxy0t++uGuW+3xnLfacNJ94nsyzi/Y+7r5U=; b=Vc/ZFuKudjxiM86QFv
-	gC28avXDxLwAbJQk1Xru5QZeFWi1Ks0b1jt9MKaPLJNxPr20KTZriEbSuj968mD8
-	zaUzkaiynspe34DnLihnXQ2BT9kA8JlAmWwKUexVj6ZBU+6YCvk0zQOefA334Fie
-	UL5NcKuLLpvw1NPbddxZVqAjg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Af
+	T6nx+OSQxu5fPvZZJcLVRqzNVb5sK9Q2Kzyh/1nio=; b=lcdhFN/2szAxyctWXe
+	CpGUMisSyax9uDqDNA6Km1GTYFvWho7f/VpYvzj6186qkrknESon4gzAnnfP4zM0
+	kVan8KWLxzpQLfjjl1dVaIKA/rhKB+BTSNutJoM2tcLd+NvS70SXT/pMp3o99eEd
+	KDK/HnVaKyFIpGb4em90RL1Lk=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHr7_K6Rxr4X+YNg--.9968S5;
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHr7_K6Rxr4X+YNg--.9968S4;
 	Sat, 12 Dec 2026 14:29:36 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -51,9 +51,9 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] usbip: vhci: fix use-after-free on early completion
-Date: Sat, 12 Dec 2026 14:29:30 +0800
-Message-ID: <20261212062930.36-4-shxzhaosr@163.com>
+Subject: [PATCH v2 2/3] usbip: vhci: give back unsent URBs locally on unlink
+Date: Sat, 12 Dec 2026 14:29:29 +0800
+Message-ID: <20261212062930.36-3-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212062930.36-1-shxzhaosr@163.com>
 References: <20261212062930.36-1-shxzhaosr@163.com>
@@ -67,238 +67,301 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHr7_K6Rxr4X+YNg--.9968S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AFyUGr48CF4kArWktFy7Wrg_yoW3Kw4kpF
-	WrJa4ayF4UAFsFqrsrGFWjy3WFywsIg398KFZrJw4jk3y2y3sxCF1IyryY9rZ7JrW8uFs3
-	tr4Dt39xCF4UXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jtmiiUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RGQzmsc6dHGLgAA3F
+X-CM-TRANSID:_____wDHr7_K6Rxr4X+YNg--.9968S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4UGF48uFW7JF4xKryrXrb_yoWfKr18pF
+	WrGayayF4jvFZIqr4UKF4vywnavw4jg345KrZrJayUJ3y2v3y5GF1IkrWYvFZ5JrWDCrZ3
+	trWqq39xCF4UX3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jl38nUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RCQzmsc6dDF+QAA3R
 
-vhci_send_cmd_submit() moves a request from priv_tx to priv_rx before
-it transmits the CMD_SUBMIT PDU.  A peer that does not wait for the
-PDU can send RET_SUBMIT for that seqnum while vhci_tx is still
-building or sending it.  vhci_rx then finds the request on priv_rx,
-frees the vhci_priv and gives the URB back; vhci_tx goes on to
-dereference the freed vhci_priv and the URB, and may send from a
-transfer buffer that the completion handler has already freed.
+vhci_tx_loop() sends all queued CMD_SUBMITs before the queued
+CMD_UNLINKs, but a URB that is submitted after the submit pass and
+unlinked right away gets its CMD_UNLINK on the wire first.  The peer
+finds no such request and answers RET_UNLINK.  Depending on how far
+vhci_tx got with the CMD_SUBMIT when that answer arrives:
 
-  BUG: KASAN: slab-use-after-free in vhci_send_cmd_submit
-  Read of size 8 at addr ... by task vhci_tx
-  ...
-  Freed by task ...:
-    pickup_urb_and_free_priv
-    vhci_recv_ret_submit
-    vhci_rx_loop
+ - still queued on priv_tx: vhci_recv_ret_unlink() does not find it
+   and frees the vhci_unlink.  urb->unlinked is already set, so if the
+   connection goes down before the request completes, nothing gives
+   the URB back and usb_kill_urb() in usb_hcd_flush_endpoint() waits
+   forever.
+ - being sent: vhci_rx frees the vhci_priv under vhci_tx.
+ - sent: the URB is given back with the RET_UNLINK status, and the
+   real RET_SUBMIT that follows is treated as a protocol error that
+   drops the connection.
 
-RET_UNLINK looks up its target the same way and has the same problem.
+Record per request whether its CMD_SUBMIT is queued, being sent, sent,
+or failed to send.  If the target of an unlink has not been sent and
+never will be, give the URB back in vhci_urb_dequeue(), as is already
+done once the connection is down, instead of queueing a CMD_UNLINK.
+vhci_tx finishes the CMD_SUBMIT in progress before it sends any
+CMD_UNLINK, so the peer now always sees a CMD_UNLINK after the
+CMD_SUBMIT it refers to.
 
-Use the request state added by the previous patch.
+While at it, read urb->hcpriv under vdev->priv_lock.  vhci_rx frees the
+vhci_priv and clears urb->hcpriv holding only priv_lock, so
+vhci_urb_dequeue() could dereference a vhci_priv that has just been
+freed.  Look vdev up by port number, as vhci_urb_enqueue() does.
 
-On RET_SUBMIT, if vhci_tx is still sending the request, wait for it to
-finish.  A compliant peer can only hit the window between
-kernel_sendmsg() returning and the state update, so the wait is
-bounded.  An answer to a request that is still being sent after that,
-or that failed to send, is a protocol violation: drop the connection
-and leave the request to be given back by the shutdown path.
-
-On RET_UNLINK no wait is needed: after the previous patch a compliant
-peer can only answer once the target CMD_SUBMIT has been sent.  The
-target-not-sent branch is a defensive check; the state machine should
-make it unreachable.  If it ever triggers, put the vhci_unlink back on
-unlink_rx so that vhci_device_unlink_cleanup() gives the URB back, and
-drop the connection.
-
-Reported-by: syzbot+549021d06a2b557303bd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=549021d06a2b557303bd
 Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 ---
 v2:
- - Rebased on the request state introduced by 2/3.
- - Bound the RET_SUBMIT wait so a peer blocking vhci_tx in
-   kernel_sendmsg() cannot stall vhci_rx (Sashiko).
- - RET_UNLINK no longer waits.  A RET_UNLINK for an unsent target keeps
-   the vhci_unlink for shutdown cleanup instead of dropping it
-   (Sashiko).  This branch is defensive; the state machine should make
-   it unreachable.
- - Leave pickup_urb_and_free_priv() and the cleanup path unchanged.
+ - New patch.  It addresses the Sashiko findings on v1 where a
+   RET_UNLINK dropped the vhci_unlink of a still pending URB and
+   usb_kill_urb() hung on disconnect, by making that state
+   unreachable rather than handling it on receive.
 ---
- drivers/usb/usbip/vhci.h     |  3 ++
- drivers/usb/usbip/vhci_hcd.c |  1 +
- drivers/usb/usbip/vhci_rx.c  | 95 +++++++++++++++++++++++++++++++++---
- drivers/usb/usbip/vhci_tx.c  |  2 +
- 4 files changed, 95 insertions(+), 6 deletions(-)
+ drivers/usb/usbip/vhci.h     |  14 +++++
+ drivers/usb/usbip/vhci_hcd.c | 107 ++++++++++++++++++-----------------
+ drivers/usb/usbip/vhci_tx.c  |  21 +++++++
+ 3 files changed, 90 insertions(+), 52 deletions(-)
 
 diff --git a/drivers/usb/usbip/vhci.h b/drivers/usb/usbip/vhci.h
-index f71711b..dd8523e 100644
+index 5659dce..f71711b 100644
 --- a/drivers/usb/usbip/vhci.h
 +++ b/drivers/usb/usbip/vhci.h
-@@ -46,6 +46,9 @@ struct vhci_device {
- 
- 	/* vhci_tx thread sleeps for this queue */
+@@ -48,6 +48,17 @@ struct vhci_device {
  	wait_queue_head_t waitq_tx;
-+
-+	/* vhci_rx waits here for vhci_tx to finish sending a CMD_SUBMIT */
-+	wait_queue_head_t waitq_rx;
  };
  
- /*
++/*
++ * Where a request is in its transmission.  vhci_priv is allocated zeroed,
++ * so a new request starts as VHCI_PRIV_QUEUED.
++ */
++enum vhci_priv_state {
++	VHCI_PRIV_QUEUED = 0,	/* on priv_tx, CMD_SUBMIT not sent yet */
++	VHCI_PRIV_SENDING,	/* on priv_rx, vhci_tx is sending CMD_SUBMIT */
++	VHCI_PRIV_SENT,		/* on priv_rx, CMD_SUBMIT fully sent */
++	VHCI_PRIV_TX_FAILED,	/* on priv_rx, sending CMD_SUBMIT failed */
++};
++
+ /* urb->hcpriv, use container_of() */
+ struct vhci_priv {
+ 	unsigned long seqnum;
+@@ -55,6 +66,9 @@ struct vhci_priv {
+ 
+ 	struct vhci_device *vdev;
+ 	struct urb *urb;
++
++	/* protected by vdev->priv_lock */
++	enum vhci_priv_state state;
+ };
+ 
+ struct vhci_unlink {
 diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
-index 1421070..b4f2b16 100644
+index 39e8faf..1421070 100644
 --- a/drivers/usb/usbip/vhci_hcd.c
 +++ b/drivers/usb/usbip/vhci_hcd.c
-@@ -1145,6 +1145,7 @@ static void vhci_device_init(struct vhci_device *vdev)
- 	spin_lock_init(&vdev->priv_lock);
+@@ -896,87 +896,90 @@ static int vhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
+ {
+ 	struct vhci_hcd *vhci_hcd = hcd_to_vhci_hcd(hcd);
+ 	struct vhci *vhci = vhci_hcd->vhci;
+-	struct vhci_priv *priv;
++	struct vhci_unlink *unlink;
+ 	struct vhci_device *vdev;
++	struct vhci_priv *priv;
+ 	unsigned long flags;
++	int ret;
++
++	/*
++	 * vhci_rx frees the vhci_priv and clears urb->hcpriv under
++	 * vdev->priv_lock only, so find vdev by port number and read
++	 * urb->hcpriv under that lock.
++	 */
++	vdev = &vhci_hcd->vdev[urb->dev->portnum - 1];
  
- 	init_waitqueue_head(&vdev->waitq_tx);
-+	init_waitqueue_head(&vdev->waitq_rx);
+ 	spin_lock_irqsave(&vhci->lock, flags);
++	spin_lock(&vdev->priv_lock);
  
- 	vdev->ud.eh_ops.shutdown = vhci_shutdown_connection;
- 	vdev->ud.eh_ops.reset = vhci_device_reset;
-diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
-index 741107a..ce093f2 100644
---- a/drivers/usb/usbip/vhci_rx.c
-+++ b/drivers/usb/usbip/vhci_rx.c
-@@ -52,6 +52,69 @@ struct urb *pickup_urb_and_free_priv(struct vhci_device *vdev, __u32 seqnum)
- 	return urb;
+ 	priv = urb->hcpriv;
+ 	if (!priv) {
+ 		/* URB was never linked! or will be soon given back by
+ 		 * vhci_rx. */
+-		spin_unlock_irqrestore(&vhci->lock, flags);
+-		return -EIDRM;
+-	}
+-
+-	{
+-		int ret = 0;
+-
+-		ret = usb_hcd_check_unlink_urb(hcd, urb, status);
+-		if (ret) {
+-			spin_unlock_irqrestore(&vhci->lock, flags);
+-			return ret;
+-		}
++		ret = -EIDRM;
++		goto out_unlock;
+ 	}
+ 
+-	 /* send unlink request here? */
+-	vdev = priv->vdev;
++	ret = usb_hcd_check_unlink_urb(hcd, urb, status);
++	if (ret)
++		goto out_unlock;
+ 
+-	if (!vdev->ud.tcp_socket) {
+-		/* tcp connection is closed */
+-		spin_lock(&vdev->priv_lock);
++	if (!vdev->ud.tcp_socket || priv->state == VHCI_PRIV_QUEUED ||
++	    priv->state == VHCI_PRIV_TX_FAILED) {
++		/*
++		 * The peer has not received this CMD_SUBMIT and never will,
++		 * and vhci_tx is not using the request: give the URB back
++		 * here.  Queueing a CMD_UNLINK instead could put it on the
++		 * wire ahead of the CMD_SUBMIT it refers to.
++		 */
++		if (!vdev->ud.tcp_socket)
++			pr_info("device %p seems to be disconnected\n", vdev);
+ 
+ 		list_del(&priv->list);
+ 		kfree(priv);
+ 		urb->hcpriv = NULL;
++		/* as vhci_recv_ret_submit() does */
++		if (urb->num_sgs)
++			urb->transfer_flags &= ~URB_DMA_MAP_SG;
+ 
+ 		spin_unlock(&vdev->priv_lock);
+-
+-		/*
+-		 * If tcp connection is alive, we have sent CMD_UNLINK.
+-		 * vhci_rx will receive RET_UNLINK and give back the URB.
+-		 * Otherwise, we give back it here.
+-		 */
+ 		usb_hcd_unlink_urb_from_ep(hcd, urb);
+-
+ 		spin_unlock_irqrestore(&vhci->lock, flags);
+-		usb_hcd_giveback_urb(hcd, urb, urb->status);
+-		spin_lock_irqsave(&vhci->lock, flags);
+ 
+-	} else {
+-		/* tcp connection is alive */
+-		struct vhci_unlink *unlink;
+-
+-		spin_lock(&vdev->priv_lock);
+-
+-		/* setup CMD_UNLINK pdu */
+-		unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
+-		if (!unlink) {
+-			spin_unlock(&vdev->priv_lock);
+-			spin_unlock_irqrestore(&vhci->lock, flags);
+-			usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
+-			return -ENOMEM;
+-		}
++		usb_hcd_giveback_urb(hcd, urb, urb->status);
++		return 0;
++	}
+ 
+-		unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
+-		if (unlink->seqnum == 0xffff)
+-			dev_info(hcd_dev(hcd), "seqnum max\n");
++	/*
++	 * CMD_SUBMIT is being or has been sent.  vhci_tx finishes the
++	 * current CMD_SUBMIT before it sends any CMD_UNLINK, so the peer
++	 * sees the two in order.  vhci_rx gives the URB back on RET_SUBMIT
++	 * or RET_UNLINK.
++	 */
++	unlink = kzalloc_obj(struct vhci_unlink, GFP_ATOMIC);
++	if (!unlink) {
++		spin_unlock(&vdev->priv_lock);
++		spin_unlock_irqrestore(&vhci->lock, flags);
++		usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_MALLOC);
++		return -ENOMEM;
++	}
+ 
+-		unlink->unlink_seqnum = priv->seqnum;
++	unlink->seqnum = atomic_inc_return(&vhci_hcd->seqnum);
++	if (unlink->seqnum == 0xffff)
++		dev_info(hcd_dev(hcd), "seqnum max\n");
+ 
+-		/* send cmd_unlink and try to cancel the pending URB in the
+-		 * peer */
+-		list_add_tail(&unlink->list, &vdev->unlink_tx);
+-		wake_up(&vdev->waitq_tx);
++	unlink->unlink_seqnum = priv->seqnum;
+ 
+-		spin_unlock(&vdev->priv_lock);
+-	}
++	/* send cmd_unlink and try to cancel the pending URB in the peer */
++	list_add_tail(&unlink->list, &vdev->unlink_tx);
++	wake_up(&vdev->waitq_tx);
+ 
++out_unlock:
++	spin_unlock(&vdev->priv_lock);
+ 	spin_unlock_irqrestore(&vhci->lock, flags);
+ 
+ 	usbip_dbg_vhci_hc("leave\n");
+-	return 0;
++	return ret;
  }
  
-+/*
-+ * A compliant peer answers a CMD_SUBMIT only after it has received all of
-+ * it, so a RET_SUBMIT can only race the short window between the end of
-+ * kernel_sendmsg() and vhci_tx_done().  An answer that comes earlier is a
-+ * protocol violation; do not let it stall vhci_rx for longer than this.
-+ */
-+#define VHCI_RX_TX_WAIT_MS	1000
-+
-+/* caller must hold vdev->priv_lock */
-+static struct vhci_priv *vhci_find_priv_rx(struct vhci_device *vdev,
-+					   __u32 seqnum)
-+{
-+	struct vhci_priv *priv;
-+
-+	list_for_each_entry(priv, &vdev->priv_rx, list)
-+		if (priv->seqnum == seqnum)
-+			return priv;
-+
-+	return NULL;
-+}
-+
-+static bool vhci_priv_sending(struct vhci_device *vdev, __u32 seqnum)
-+{
-+	struct vhci_priv *priv;
-+	unsigned long flags;
-+	bool sending;
-+
-+	spin_lock_irqsave(&vdev->priv_lock, flags);
-+	priv = vhci_find_priv_rx(vdev, seqnum);
-+	sending = priv && priv->state == VHCI_PRIV_SENDING;
-+	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+
-+	return sending;
-+}
-+
-+/*
-+ * Pick up the URB a RET_SUBMIT refers to, but only once its CMD_SUBMIT has
-+ * been fully sent: until then vhci_tx is still using the request and the
-+ * transfer buffer.  If the request exists but was not sent, return NULL
-+ * and set *unsent; the request is then left for connection shutdown.
-+ */
-+static struct urb *vhci_pickup_sent_urb(struct vhci_device *vdev,
-+					__u32 seqnum, bool *unsent)
-+{
-+	struct vhci_priv *priv;
-+	struct urb *urb = NULL;
-+	unsigned long flags;
-+
-+	wait_event_interruptible_timeout(vdev->waitq_rx,
-+					 !vhci_priv_sending(vdev, seqnum) ||
-+					 kthread_should_stop(),
-+					 msecs_to_jiffies(VHCI_RX_TX_WAIT_MS));
-+
-+	spin_lock_irqsave(&vdev->priv_lock, flags);
-+	priv = vhci_find_priv_rx(vdev, seqnum);
-+	*unsent = priv && priv->state != VHCI_PRIV_SENT;
-+	if (priv && !*unsent)
-+		urb = pickup_urb_and_free_priv(vdev, seqnum);
-+	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+
-+	return urb;
-+}
-+
- static void vhci_recv_ret_submit(struct vhci_device *vdev,
- 				 struct usbip_header *pdu)
- {
-@@ -60,15 +123,18 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
- 	struct usbip_device *ud = &vdev->ud;
- 	struct urb *urb;
- 	unsigned long flags;
-+	bool unsent;
- 
--	spin_lock_irqsave(&vdev->priv_lock, flags);
--	urb = pickup_urb_and_free_priv(vdev, pdu->base.seqnum);
--	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+	urb = vhci_pickup_sent_urb(vdev, pdu->base.seqnum, &unsent);
- 
- 	if (!urb) {
--		pr_err("cannot find a urb of seqnum %u max seqnum %u\n",
--			pdu->base.seqnum,
--			atomic_read(&vhci_hcd->seqnum));
-+		if (unsent)
-+			pr_err("RET_SUBMIT for seqnum %u before its CMD_SUBMIT was sent\n",
-+			       pdu->base.seqnum);
-+		else
-+			pr_err("cannot find a urb of seqnum %u max seqnum %u\n",
-+			       pdu->base.seqnum,
-+			       atomic_read(&vhci_hcd->seqnum));
- 		usbip_event_add(ud, VDEV_EVENT_ERROR_TCP);
- 		return;
- 	}
-@@ -141,6 +207,7 @@ static void vhci_recv_ret_unlink(struct vhci_device *vdev,
- 	struct vhci_hcd *vhci_hcd = vdev_to_vhci_hcd(vdev);
- 	struct vhci *vhci = vhci_hcd->vhci;
- 	struct vhci_unlink *unlink;
-+	struct vhci_priv *priv;
- 	struct urb *urb;
- 	unsigned long flags;
- 
-@@ -154,6 +221,22 @@ static void vhci_recv_ret_unlink(struct vhci_device *vdev,
- 	}
- 
- 	spin_lock_irqsave(&vdev->priv_lock, flags);
-+	/*
-+	 * Defensive check.  vhci_urb_dequeue() queues CMD_UNLINK only once
-+	 * vhci_tx has started the target CMD_SUBMIT, and vhci_tx finishes that
-+	 * CMD_SUBMIT before it sends CMD_UNLINK, so a compliant peer can only
-+	 * answer when the target is VHCI_PRIV_SENT.  If this ever triggers,
-+	 * treat it as a protocol error and keep the unlink for cleanup.
-+	 */
-+	priv = vhci_find_priv_rx(vdev, unlink->unlink_seqnum);
-+	if (priv && priv->state != VHCI_PRIV_SENT) {
-+		list_add_tail(&unlink->list, &vdev->unlink_rx);
-+		spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+		pr_err("RET_UNLINK %u before its target CMD_SUBMIT was sent\n",
-+		       pdu->base.seqnum);
-+		usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_TCP);
-+		return;
-+	}
- 	urb = pickup_urb_and_free_priv(vdev, unlink->unlink_seqnum);
- 	spin_unlock_irqrestore(&vdev->priv_lock, flags);
- 
+ static void vhci_cleanup_unlink_list(struct vhci_device *vdev,
 diff --git a/drivers/usb/usbip/vhci_tx.c b/drivers/usb/usbip/vhci_tx.c
-index f5171f7..a699b4f 100644
+index c4a9418..f5171f7 100644
 --- a/drivers/usb/usbip/vhci_tx.c
 +++ b/drivers/usb/usbip/vhci_tx.c
-@@ -63,6 +63,8 @@ static void vhci_tx_done(struct vhci_device *vdev, struct vhci_priv *priv,
- 	spin_lock_irqsave(&vdev->priv_lock, flags);
- 	priv->state = state;
- 	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+
-+	wake_up(&vdev->waitq_rx);
+@@ -40,6 +40,7 @@ static struct vhci_priv *dequeue_from_priv_tx(struct vhci_device *vdev)
+ 
+ 	list_for_each_entry_safe(priv, tmp, &vdev->priv_tx, list) {
+ 		list_move_tail(&priv->list, &vdev->priv_rx);
++		priv->state = VHCI_PRIV_SENDING;
+ 		spin_unlock_irqrestore(&vdev->priv_lock, flags);
+ 		return priv;
+ 	}
+@@ -49,6 +50,21 @@ static struct vhci_priv *dequeue_from_priv_tx(struct vhci_device *vdev)
+ 	return NULL;
  }
  
++/*
++ * vhci_tx does not touch @priv or its URB after this, so vhci_rx may now
++ * free @priv and give the URB back.  @state is either VHCI_PRIV_SENT or
++ * VHCI_PRIV_TX_FAILED.
++ */
++static void vhci_tx_done(struct vhci_device *vdev, struct vhci_priv *priv,
++			 enum vhci_priv_state state)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&vdev->priv_lock, flags);
++	priv->state = state;
++	spin_unlock_irqrestore(&vdev->priv_lock, flags);
++}
++
  static int vhci_send_cmd_submit(struct vhci_device *vdev)
+ {
+ 	struct usbip_iso_packet_descriptor *iso_buffer = NULL;
+@@ -84,6 +100,7 @@ static int vhci_send_cmd_submit(struct vhci_device *vdev)
+ 
+ 		iov = kzalloc_objs(*iov, iovnum);
+ 		if (!iov) {
++			vhci_tx_done(vdev, priv, VHCI_PRIV_TX_FAILED);
+ 			usbip_event_add(&vdev->ud, SDEV_EVENT_ERROR_MALLOC);
+ 			return -ENOMEM;
+ 		}
+@@ -125,6 +142,7 @@ static int vhci_send_cmd_submit(struct vhci_device *vdev)
+ 
+ 			iso_buffer = usbip_alloc_iso_desc_pdu(urb, &len);
+ 			if (!iso_buffer) {
++				vhci_tx_done(vdev, priv, VHCI_PRIV_TX_FAILED);
+ 				usbip_event_add(&vdev->ud,
+ 						SDEV_EVENT_ERROR_MALLOC);
+ 				goto err_iso_buffer;
+@@ -141,11 +159,14 @@ static int vhci_send_cmd_submit(struct vhci_device *vdev)
+ 		if (ret != txsize) {
+ 			pr_err("sendmsg failed!, ret=%d for %zd\n", ret,
+ 			       txsize);
++			vhci_tx_done(vdev, priv, VHCI_PRIV_TX_FAILED);
+ 			usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_TCP);
+ 			err = -EPIPE;
+ 			goto err_tx;
+ 		}
+ 
++		vhci_tx_done(vdev, priv, VHCI_PRIV_SENT);
++
+ 		kfree(iov);
+ 		/* This is only for isochronous case */
+ 		kfree(iso_buffer);
 -- 
 2.53.0
 
