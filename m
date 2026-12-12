@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055803;
-	b=mcqZWNFgwJ4x/nOLQw5JVVVe+XKWwx2sHa5KCHHeWkhpkvfTGRk1qEe765fnXzq4B2HD
-	 a/Acj3WN/l/waVInFOL7nMCwq/6/GLSpZSe1WEvdbc7DSlEONQos57OM63K1hVVX2Hnij
-	 VDmBDBx7UEjZtjIg2w4E8H0ZZEP6V5NaCo7WgRNgyKd6ZrYFJ9nsUutKPrSy3NejP/2Ni
-	 xt6qvb60QpcIhILviSboNQwzm95BxSb4TKzfgZbn2M3YqIGiB1Dlzp6ufrdNZlLI9R2IW
-	 kAWrZ1aA61h8uZT6pQGDKiRD/k/KjSzajjyXwJC3r4nr6K/7J2hZZmxiFk6kaSiMY2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055803;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=WFewEgmUlL/q32lSrwNlCHeIPmdQRaZpI13X9eBZh58=;
-	b=i8bhcsg5YUZpMrpsP/ZRGXntzl7pNWlZvO3lSueXkBk3bzKBe51PnPOZpAIuxB4cxPlU
-	 Drqq2wTPibLau13V1eCdF6zbShE/zwu8ZE1SR5xGvbm3gQblWierFRMydxx6EdsRLx5H2
-	 kK+hBVzZBaBm72It7hvKF6OGKdQDqYtudbGLccNwdgbOA8CfUPCt4JPAG3oMWhSonjj+f
-	 c3Kzk6WZWwFBd812hcWUI1WmRAYykQTQOQSFI1vzpNwss71WzMHZyUTy+35gs77bfeaoD
-	 LMOSy77yn5dx3v7irIcPCUPVz1jcdHcTEag1LI/G8ULaHR4vo/RCZ/JqFZI0vBSgW0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=listout.xyz;
-	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797055853;
+	b=p6RjR81+adhpOHDIgcHoEJuuvbspCRkBiGvCMcE5N9q4cvvipdQ8EWtSp+9+E4u1Nyub
+	 Xa2LpazJAWnAaJVTnZRJ00zMlaxBIWiHtHF+RD/IT3FuF7trP5qqp4eObajH55dELFMxH
+	 xUYEscQMQ2NbN6j+04+Yj7ps/DH9xjtpwxvMhskGElBAa3e2YumAv8BGkGcKRPvCJ5pHC
+	 uN2LsalsdIDXWPS5KPuaUIQl0o1Q9XHgN/WbWjqSZ1ilNIU6HetMRR7sS2A9dj+jU/oLP
+	 p7+0nou68L05okMCQPylgCVe5k6DmeK2HZOWg4Q16jqZVXmukXo1GIOEjbe2tRd6xaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055853;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=kWPe68iJHsQz9FqBJ+1bL+kpg2p7rmsaD7fUyjYBO4Y=;
+	b=R1Vvn4Qt3Xw5j6JO+qQvjC0USTguFIkY0M/mktwBwjFXHCt0z6r6HEQyHUq0cKEHlTu0
+	 g1aRMz3UeNX0RFedJgK+A7GrUg5q5L5XXjTCLBNy8DzMGpOAQi4U3q16cs2ODNf3Iz+sl
+	 67TKdK15owqbMOL6srntUPl7GVVqmOVeQp8wE2eLJtpDsqp7+GNcY45Kxy0VIasVJfXEv
+	 Gq9M/SshAiXu1iI0V4nosPcSjHHBwdhKb1n6BmiAQaWwcW0FKdvqLcBsKm22fSVy/t/T/
+	 mxtJQdRvWxClF0nuMloVywdIbooRmd1dLIE59I+hHKB8gbtwBvOMBnlQ8tnmbv0viOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/NhgizG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C97606A31D;
+	Sat, 12 Dec 2026 06:10:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/NhgizG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797055853;
+	b=BWUmVCh7RLgd1tE27NJ8GTNpH6GW7UadGMLf661z38jZ3fHgZmiDwwr2zA8GU7axS4zc
+	 u7dcIotlcq+iOs0PNcRKqZBhgN4vxCz3HA0QXyAW5lgM1dWg37zV+fA9b4ygG6+ecHIky
+	 p4FsOxeSUjmpglVmEAUzCjuagWcRilJU6ZTH2DVc5UYmyZM8vZ78LMlATP9RrklkUQ7pU
+	 NU8FCdjY9J6fQV4qSeBtOY4Q75p84Tw9Q+KTi063IkMDXRsAHjnPlRtSMUfRXXdV3yf/G
+	 Vfz3RFwLfle8GnD2Q/LhU0c79IzwKQEYwIOSrHoaYeg3EjdyhRvC1ECP1FBke/yxIHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797055853;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kWPe68iJHsQz9FqBJ+1bL+kpg2p7rmsaD7fUyjYBO4Y=;
+	b=Wcvu2ZCmLJS6KHxlG308ke549g9vQYnzSIuym5Q3ZGQAIGmJASJsUaY+YSTcfUxJeX3z
+	 uEYkOFjkKMRS8nKRRWzhXT4cd/XQObWsLGiARCvqMrSKKVwHcFcgeYj4M9HzYVKDuaP84
+	 AT42fOfCst46APVNUoSuh9h44dBwQBJetHIf7E3Tbflj/xnoyGssGuv9VK5TBclaZb3WK
+	 +R7vHJXh1eSd+mIfxtCiPf2AHzRh0dGsZk3iMWY4DBUkAW0UYoO1izYUGOIP/ep75862M
+	 MtJ0/V6IH5wnXhXJbOB68fPhPDr/aBqpQB47dOw2Txq1oOA85a/ONIk5R54pE4vPyMA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE84606A31A;
-	Sat, 12 Dec 2026 06:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE84606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jmbdL65YtzKnD5;
-	Sat, 12 Dec 2026 07:09:58 +0100 (CET)
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=listout@listout.xyz
-From: Brahmajit Das <listout@listout.xyz>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: Neill Kapron <nkapron@google.com>,
-	Yun Zhou <yun.zhou@windriver.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_item_unlocked()
-Date: Sat, 12 Dec 2026 11:39:50 +0530
-Message-ID: <20261212060950.1928521-1-listout@listout.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212052340.1858591-1-listout@listout.xyz>
-References: <20261212052340.1858591-1-listout@listout.xyz>
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BFAF1F00936;
+	Sat, 12 Dec 2026 06:10:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797055853;
+	bh=kWPe68iJHsQz9FqBJ+1bL+kpg2p7rmsaD7fUyjYBO4Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X/NhgizGyv9SN1Ex9rIZ4ym2E2AYGK2rE2kU7pVAGjdrb6tjCk3fQUNmcfq1YooGo
+	 mPBSi86Ah1eCsKW27Ersdzp8HqE4RdL3ya8AgWUxYyVvynuKZ2J64eaJCAomtlS4lB
+	 df+ABlBfsTrXteybgA7mHt6luF/e8R7CxJWu6HS+XnLzrYAjCItxpPkogehzf3ufo2
+	 KYpebShx5cBLyrKVnt0JMjbpfKLlU/+uM6sjVPScPZzTHCwspQoY/8DlwMStmL2HhA
+	 yiNlrJVi17L0ppo8JPkDv2QYeY/lVexgIMNUNujGauiPt8i7iduu6LTUqLLTILtCNl
+	 EHHx9QFz4Yn4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1BAA552CAC;
+	Sat, 12 Dec 2026 06:10:52 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.18.y 0/2] BPF memory allocator fix for 6.18.y
+Date: Sat, 12 Dec 2026 05:56:16 +0000
+Message-Id: <20261212-bpfmac-618-v1-0-d9ed5ce01370@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,170 +83,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jmbdL65YtzKnD5
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAADiHGsC/0WNwQ6CMBBEf4Xs2aJdSVP8FeKhXRap0UK6aDSEf
+ 7fVg8d5mXmzgnAKLHCqVkj8DBKmmIPeVUCjixdWoc8Z8IBGo0bl5+HuSBltFRK22FpqjtRAHsy
+ Jh/D6yjowtbb1G84/Lg9/ZVqKqTS9E1Y+uUhjQcKxX6bppgrf/x9g2z7w7uRNoQAAAA==
+X-Change-ID: 20261212-bpfmac-618-2c29298c43c4
+To: stable@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ bpf@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797054977; l=1131;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=3cS4+rKJTAh/TKPojZFb7mkb8adSRrVpGrfaFsX9aM8=;
+ b=qHIYwGnTKkIqeEatjTauZu1Qe0IipL3h3z8ckv21BxM/uL7owmoIqjg9AKVkVV6EBBo3sWc/P
+ Y8M19xY3ew3DCCxj5QCqmMQ9Q9WBXlCDfCb3mwGsE/zQI3tXyAkR3+Y
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-usbg_make_tpg() calls configfs_depend_item_unlocked() with
-tpg_instances_lock held. When the target lives in another configfs
-subsystem (the usb_gadget function instance vs. the target fabric), that
-takes the configfs root inode lock, recording
+This backports the fix for CVE-2026-98789 with the upstream helper
+split it builds on. Without it, __free_rcu() can return the Tasks Trace
+callback state to idle while free_by_rcu_ttrace has been refilled, and
+those objects are never freed if the cache does no further bulk work.
 
-  tpg_instances_lock -> configfs inode lock
+Tested on v6.18.67: allmodconfig W=1 builds of kernel/bpf/memalloc.o,
+base vs patched, no new warnings. Under QEMU/KVM, the upstream
+bpf_ma_ttrace callback-progress test leaves an object pending on the
+base kernel and passes with both patches applied.
 
-Combined with existing dependencies this closes a cycle that lockdep
-reports, e.g. when writing a UVC gadget attribute:
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-  frag_sem -> gadget_subsys.su_mutex -> func_lock -> tpg_instances_lock
-    -> configfs inode lock -> frag_sem
-
-  configfs_rmdir()                          configfs inode -> frag_sem
-  function_make() -> tcm_alloc_inst()       su_mutex -> func_lock ->
-                                            tpg_instances_lock
-  uvcg_color_matching_*_store()             frag_sem -> su_mutex
-
-Commit 9dbf74f4022f ("usb: gadget: f_tcm: fix deadlock in
-usbg_make_tpg()") removed dep_lock from this path for the same reason,
-but left the call under tpg_instances_lock.
-
-Pick the slot and check opts->ready under tpg_instances_lock as before,
-then pin the function instance with config_item_get_unless_zero(), drop
-the lock and take the configfs dependency. Once the dependency is held
-the item can no longer be removed, so the temporary reference is
-dropped (outside the lock, as the final put frees the instance through
-tcm_free_inst(), which takes tpg_instances_lock). Re-take the lock and
-recheck that the slot still refers to the same instance and has no TPG
-yet; if a concurrent usbg_make_tpg() won the race, undo the dependency
-and fail with -ENODEV.
-
-With tpg_instances_lock dropped, the function instance can be rmdir'ed
-concurrently, which unlinks it (clearing ci_group and cg_subsys) and
-may free the parent gadget. configfs_depend_item_unlocked() walks
-target->ci_group without any lock to find the target's subsystem and
-root, so it could dereference a NULL or freed parent. Use
-configfs_depend_item() instead, with the subsystem read from
-fi->group.cg_subsys under tpg_instances_lock: it is either NULL (the
-instance is already unlinked, so bail out) or the statically allocated
-usb_gadget subsystem. configfs_depend_item() takes the same configfs
-root inode lock and only looks the target up in the tree under
-configfs_dirent_lock, failing with -ENOENT if it is being removed.
-
-The legacy has_dep path (try_module_get()) does not take any configfs
-locks and is left unchanged.
-
-Tested with the syzbot C reproducer on a PROVE_LOCKING kernel in QEMU:
-the splat reproduces without this patch and is gone with it. Also
-checked that tcm.0 can't be removed (-EBUSY) while a TPG pins it, that
-removing and re-creating the TPG works, and that a second TPG is
-refused while the slot is taken. A KASAN kernel running threads that
-race TPG mkdir/rmdir against tcm.0 and gadget mkdir/rmdir showed no
-reports.
-
-Reported-by: syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=bf0634f9baaa60c04f8e
-Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Brahmajit Das <listout@listout.xyz>
 ---
+Alexei Starovoitov (2):
+      bpf: Factor out __do_call_rcu_ttrace()
+      bpf: Fix objects stuck in free_by_rcu_ttrace
 
-Notes:
-    v2:
-    - Use configfs_depend_item() with the subsystem read from
-      fi->group.cg_subsys under tpg_instances_lock, instead of
-      configfs_depend_item_unlocked(), which walks target->ci_group without
-      locks and can race with rmdir of the function instance and its parent
-      gadget (reported by Sashiko).
-    
-    v1: https://lore.kernel.org/all/20261212052340.1858591-1-listout@listout.xyz/
+ kernel/bpf/memalloc.c | 57 ++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 47 insertions(+), 10 deletions(-)
+---
+base-commit: 18432203ad73e7a43af5a25973d8c8f0746a8121
+change-id: 20261212-bpfmac-618-2c29298c43c4
 
- drivers/usb/gadget/function/f_tcm.c | 58 +++++++++++++++++++++++------
- 1 file changed, 47 insertions(+), 11 deletions(-)
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
 
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 3af28419a8bc..6bbff8a6b71b 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -1664,6 +1664,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- {
- 	struct usbg_tport *tport = container_of(wwn, struct usbg_tport,
- 			tport_wwn);
-+	struct usb_function_instance *fi;
- 	struct usbg_tpg *tpg;
- 	u16 tpgt;
- 	int ret;
-@@ -1682,8 +1683,8 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 	if (i == TPG_INSTANCES)
- 		goto unlock_inst;
- 
--	opts = container_of(tpg_instances[i].func_inst, struct f_tcm_opts,
--		func_inst);
-+	fi = tpg_instances[i].func_inst;
-+	opts = container_of(fi, struct f_tcm_opts, func_inst);
- 	if (!READ_ONCE(opts->ready))
- 		goto unlock_inst;
- 
-@@ -1691,18 +1692,53 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 		if (!try_module_get(opts->dependent))
- 			goto unlock_inst;
- 	} else {
-+		struct configfs_subsystem *subsys;
-+
- 		/*
--		 * configfs_depend_item_unlocked() may acquire the configfs
--		 * root inode lock when the target belongs to a different
--		 * subsystem. Calling it under dep_lock would create a
--		 * circular dependency:
--		 *   dep_lock -> configfs inode lock -> su_mutex -> dep_lock
-+		 * Depending on the function instance takes the configfs root
-+		 * inode lock, as it lives in another configfs subsystem.
-+		 * Doing that with tpg_instances_lock (or dep_lock) held would
-+		 * invert the lock order against the configfs/VFS paths that
-+		 * end up taking those locks, e.g.:
-+		 *   tpg_instances_lock -> configfs inode lock -> frag_sem ->
-+		 *   su_mutex -> func_lock -> tpg_instances_lock
-+		 *
-+		 * Pin the function instance, drop tpg_instances_lock across
-+		 * the call and revalidate the slot afterwards.
-+		 *
-+		 * The instance may be concurrently rmdir'ed, which unlinks it
-+		 * from its parent (clearing ci_group and cg_subsys) and may
-+		 * free the parent gadget. So don't use
-+		 * configfs_depend_item_unlocked(), which walks
-+		 * target->ci_group without any lock. Instead read the
-+		 * subsystem now: it is either NULL (already unlinked) or the
-+		 * statically allocated usb_gadget subsystem, and let
-+		 * configfs_depend_item() find the target under
-+		 * configfs_dirent_lock, failing if it is being removed.
- 		 */
--		ret = configfs_depend_item_unlocked(
--			wwn->wwn_group.cg_subsys,
--			&opts->func_inst.group.cg_item);
--		if (ret)
-+		subsys = READ_ONCE(fi->group.cg_subsys);
-+		if (!subsys)
- 			goto unlock_inst;
-+		if (!config_item_get_unless_zero(&fi->group.cg_item))
-+			goto unlock_inst;
-+		mutex_unlock(&tpg_instances_lock);
-+
-+		ret = configfs_depend_item(subsys, &fi->group.cg_item);
-+		/*
-+		 * On success the item is pinned by the dependency; on failure
-+		 * we no longer touch it. Either way the temporary reference
-+		 * can go. Do this without tpg_instances_lock held, as the
-+		 * final put ends up in tcm_free_inst().
-+		 */
-+		config_item_put(&fi->group.cg_item);
-+		if (ret)
-+			return ERR_PTR(ret);
-+
-+		mutex_lock(&tpg_instances_lock);
-+		if (tpg_instances[i].func_inst != fi || tpg_instances[i].tpg) {
-+			ret = -ENODEV;
-+			goto unref_dep;
-+		}
- 	}
- 
- 	tpg = kzalloc_obj(struct usbg_tpg);
--- 
-2.56.1
 
