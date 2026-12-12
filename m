@@ -1,62 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086887;
-	b=q3ZWr8Mj1JWUNf6knfCPS5al8VUK+47dXQH6c+2YdEdL9cq+jiPa9C+fM7QkomiDuCiZ
-	 +/BUorafPulI+O61UCfRQvJtn7V5kPMpvEFY09/Htgh5EowWwt+SPdpKugtVBG2soYmo+
-	 d0VEkLnizL46Wclf4EwcAGbYhe+brA7ZUF4wtZPx2pdEmiTsj2Ff/lcMRoPnG8Vzx7n4X
-	 J4CVR/7w5PK4Zs6fXEe3yuYcZk4sfCtl7ftPhlpoOTIlfiN20N8CrG0dYoOtHC0M29OAD
-	 aSW+TISH/5/d0KERszDCW7eZrsr11amHJZNGOZ87SLZGz7dXMN8FxmqhpIk8Bm9M0bw==
+	t=1797086930;
+	b=4MJRfNVNMBttLdIi53xxzCkEg2EclnYdF0pBId6sbyks39FeNlYcP+pZBLFJxyzUVcGl
+	 P2APDbxpi+aGrN9So85TqApt8+Esr3IPulASFDLXv4V2/jP+NDlkSzIbze34JMM67OV67
+	 Sfn93gwMb5jciEyBSKnXeok7oQJ8Jgh/vyVrn3NLjHe1SGrVxz+vukRaLdCMi3b7bRAxr
+	 nMtFtSZ4ZR9GVlkRI0BAwVveFU5SM0nVIQ6/7w43TbosbgUxrOhzPND9jnK5UCL0xZXqU
+	 GfYmTtdJIbNyYq/3QJXxi2FiOtCTC4ySY3B3327ghNqvv7/EI1CrqOQ9yJiO45TmZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086887;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=Q2XXSfUMPknrpR6lJ2BJjNaZt/uoREB5GLNqhyI4wgiSimqLuHVq7+pbcOM7Xx2BL38I
-	 rwKq651Ao7a/jfUu5SphxRysDWLm7uZ3c4Q/uCbFLcGjK52gScsWk0DZ8dA3b7G+oAopM
-	 UN9x6g5RN0xhziCo9iEl/ieYZj/+hQT65Hh3bzd5gyNVGG/L6xvluOZOZjybOOOP1rTG6
-	 XQl6sTc/wYtS9vzGsFDAGWFQRgqpMlIo/lAWmYdPYTWMTR4k4+l2ciXg/mfI4sm/APKa/
-	 c/4h1jPTCgVJDg84NcipFopyZ67VnfsMlxWP6ZQbD5aSgP2kyuQky5aVSSRC/Uq4xsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086930;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=gIl9uQb2vasWT9MTf+uB8zAs2QmqLxUwSF59pVHoC4I=;
+	b=P6zvwqZ1N0zNGJ1ejwIk+ZMzErnNeyWFTUxHO70c1nprJ3c5WOzm+CuZ6rIwsnxO/4Bs
+	 VW3dvR1H99AihU1L5xDTq7Sb3q8Qa6bo5iCtJJiJn4gBSJWs2YN92Xp4euMx0E84xHo3x
+	 FP81w0T0zyTNx0mIirWwhiyGvGnc3CRcMHBp3vSFYfl+Ms0NEQLHp1D74K2GespKIwpJF
+	 4YEtX+LxnoKHlM79KWQA6PXqha47ZS6An+rFXFTmgLLptGKuMSfxl/pG4KrzQBAg+MUck
+	 xl3EWMM3zXJ07wOUCxZEHWPjBWtlgZk7p+pJ+Sk33sbLdqDjiyJucmORc1hMDX0MnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAHfBYxL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="FrU/woIw";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD60606A31A;
-	Sat, 12 Dec 2026 14:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01E2606A31D;
+	Sat, 12 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C01E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAHfBYxL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE1161F00936;
-	Sat, 12 Dec 2026 14:48:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086887;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TAHfBYxL7izlA+Od/iA82uLin/J4J4xP3dkN48nmXke7b1QVj2RLoLo6CyskDqOhF
-	 ViUtLDweNyLsN6kebmrXTOsA0GVZNKb0TG2dtnKbzInYpN8pcX34V9PtTnuzscIw2H
-	 GNFj5Tgo5cr2TkfjnwbUBAOybS5oRdUXDSNIyHC8TO6r2QRz36SUP7EvyxC2UHFCoV
-	 83jmNynqmYqWk0Fpyj8v8PMQ5f5bPgCwRxrWltaS6rALapV6CCNTzUi8d8FhAItaLf
-	 eK7yjMe1Y1HQ/rr7MGnK0y13j/+7l52EThDb0wSBI856ZhUVASVtj6KI5F2/Vh+dZf
-	 WEp3HyQ0ducDw==
-From: netdev-bot+sinfo@kernel.org
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Vladimir Zapolskiy <vz@mleia.com>,
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH net] lpc_eth: initialize NAPI before requesting the IRQ
-Date: Sat, 12 Dec 2026 14:48:06 +0000
-Message-ID: <179708688623.3307.16798889952425145601@kernel.org>
-In-Reply-To: <20261212144537.3792475-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212144537.3792475-1-yuanfuxie@stu.pku.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FrU/woIw
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04f0ef;
+	Sat, 12 Dec 2026 22:48:43 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] media: mali-c55: assign the back-pointer before publishing the video nodes
+Date: Sat, 12 Dec 2026 22:48:39 +0800
+Message-ID: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,22 +56,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26aba4c2403a1kunm5859d69d120593
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk5OVh5PQkpDQ0kZHk1LGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=FrU/woIw/06Og3v36qpHJHef3J4tKlzEdT2l+qDWc2m4NyC4DgiOepwu/q/AIVuLhJJJBxo8lK/SyCGVOn//S234aZRt2QhLIInzQ3pJ7rsATlfEV4BiDBpiw0sPDsAyMkumY2zT2G1OFJbrqZdPw3erDSnd1XXEV0MqfUdVoE4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gIl9uQb2vasWT9MTf+uB8zAs2QmqLxUwSF59pVHoC4I=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi!
+mali_c55_register_params() and mali_c55_register_stats() both publish a
+video node with video_register_device() before storing the back-pointer
+to struct mali_c55 in the node's private structure.  The character
+device and its sysfs node become visible inside video_register_device(),
+so a user that opens the new node in that window reaches buffer-prepare
+or stream-on code paths that dereference the still-NULL pointer.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The two fixes are independent one-liners that move the assignment ahead
+of the registration; they are sent together because they touch the same
+probe path and share the maintainers.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Both were reproduced with KASAN+LOCKDEP debug kernels and
+kprobe-widened windows: patch 1 on the shared v7.3 evidence kernel
+(clk/reset stubs), patch 2 on a v7.4-rc6 debug kernel because the v7.3
+tree lacks CONFIG_COMMON_CLK.  Reproducers are available on request.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Yuanfu Xie
+yuanfuxie@stu.pku.edu.cn
