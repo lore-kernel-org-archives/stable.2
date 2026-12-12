@@ -1,91 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033934;
-	b=3/NHUxMWfKPy5ABMSMV/itp5FDZiU4bqG7KMNrM9Ppct3IKy74Qy8+sf8ZBrNykAfDUh
-	 UaCzjOM/LCHKu2KkteDL+/GCgEWbhdd07mcU/1kC3Jlu1xx2slAVO4xM3dEFh+pntoERD
-	 SUtfl8+p7R6IlkeFGQgfhpmy523YvE5xHG7jvZCXd5T3DddUgS+eA68tvn28CVQctchos
-	 Xm0tgn940vbu/kCdAJOnzYyHzj7dvj8fh/ozjp34C3aKWYppuOiElc1ZZA9ADweCwFqvc
-	 6+ZdNkFwUqjjf/930uRa6cwdHnQACm6cw/gjFIBwsH7td3+T6xWhQxwf3/W/8a9KVnQ==
+	t=1797033971;
+	b=pxleC6fvvuCeZpxIHKT8Dz/TV4crW76UVCp2j4+5HfBNMj3atXia7oLvULVFOSxELUhY
+	 8HWCH9jN7SC6GBMf0Nh76jXr2F0hCtXM16tO96rc/z/B7BxXqBDb6vAbuzJeXQjc5bUqo
+	 FPuJjlbncfeSkh5N3q53SthK6TxdBjL0HXjiU1ZyqaiyyTv/f3kTq3b1GnGBN4rB/SrlI
+	 XTd4HpTw9JSpvqcJdEbSrIttN1ZaknmnixSyTEOrE67L1pp0pmVVg4urZd5ted+zqHo6O
+	 fraVAlgZ2dU+n0KCcG/UElQZQHeo+Lcp2uxbvZoHBdWoZuLrRboWlkJfprKzKjWVdOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1RqseKIqXC5c55gX5nCpMagTjYUptqREs8umubRXzxQ=;
-	b=SlHwAbRRZJDNThIosN2sPxOZunuZj1cHMbE/9pAY9OCh32DfzoBgfZh9edxMb8ltcJ3+
-	 zTqk1SYkgInQpwqT213Yts5k64ngIVLQB7FdwIT5xeQhRrrKA3T/YtdGwC4+pfjguI1W/
-	 Q1oUn+/Kd76A4l9DxIn10JiTzrwcO5CbhxkcJVE9CWM8GOGLXi6bmgjtxznWtOK6GbWX4
-	 TCSxbUKPyuusIYLBjZrTHMDDZX0pfGUFN1zstr+B1Tgc5sq2dklnA0C/LT4hQgpnkO5ZM
-	 rrQm89ary9mpLZjrExRMKroKKR/b3ouWGFDbzeLIGOmrTMYuZUT2+JzaM0Or8VEYLUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033971;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=nJhF4Z4idIlhhirWYnerTrja6BaPY/3qS8l3ZTvx7zU=;
+	b=NY+iDLsl7uHRzMh0icsYiWPasJs+Ad1WbXxHsajrP+eE88dmR1EPxD0yILECBld4RNB+
+	 eCP+Z2V4YNGSzbKEU03nYJiWOb9KE9pZOlVdGj5bMDtknlPDo1aPh8prTz2OMYa2e//L/
+	 QbCLj/YamXAn4ZD6gIFvUai413AJvc/MmygKdyZyjSt25iRJE8ybKEfNoIjV10KoDfxlf
+	 mUzgowVyjeyfmRPweYlVANtMGS57Dwyy5F3rQKy9puW8alHWT7RS59VUDHrAC2PracWhe
+	 tPAHAUdt6HoKWRHdwLpHxkm+0MOVZUHh8U0ubiMcJqxkFdo3qAHyOQeI0preuDqhF1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpJ8Id1+;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J1DTOosy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5008B606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:05:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5008B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC1A606A31D;
+	Sat, 12 Dec 2026 00:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zpJ8Id1+
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a9be758734so760562f8f.1
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:05:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J1DTOosy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1A31F01566;
+	Sat, 12 Dec 2026 00:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797033932; x=1797638732; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1RqseKIqXC5c55gX5nCpMagTjYUptqREs8umubRXzxQ=;
-        b=zpJ8Id1+WBKHZU4bYLtW3Df+oTCon5AHy5hExvBql5W24Oehb9Si4bQR/QilNtjrDp
-         QTHIS0CZVpBYJWaJXl0MIvH/rUSfy+VsnIlaDMRc5kwi96ybUejGWm5ufadJB0aW/PrB
-         VTpNcf4Bbm+Q1RDVKuMaGoWBY0TmZ6A2xDyQLz6MofqYYyaTRyJn6nILnXoPTYyvZGa8
-         q6HB/b5KbKRSoppul2UGUm3y5gAMI4aJ7x2WA5KSBQmk10lpNsoqkBBXtAZ+J+MjFEZ4
-         4ewA/vZahTwuZjukJ39N24rauOe9FQHcUq4QR0MB3vuhTZWuKc5C6IqOiU03PqAf6MRZ
-         uxkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033932; x=1797638732;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1RqseKIqXC5c55gX5nCpMagTjYUptqREs8umubRXzxQ=;
-        b=PbLxp6ogX00JFO3hvKbK5d5St1rU7QlWfM+KmlaPQetPyw3Cew6aRRtIZ0lBrMB9Qy
-         2FCHf9BNKP2l8+79xLPMhvl5U6YY4MuUgSPY0kPkyGLoZ9bp38r2d/Zli40TYXz6orNt
-         01fByUq872MJUC8RNp24ERDG3dFnbLEbZ29/mgjVjl0HY+nioye+piUf553gPt8R9FdK
-         eTDKZY2mTJU7i1U055BJhNn5WI9ufoU22sCAZONT+kBFK/CyLgHbCpEGLhZd0E7ilmag
-         zicSB71jE8hm+AeAhLT+jZkG7d/I5AM5f5qrjysP7XN3EqW6ls2UsHQmBTBREurpkIHX
-         u5jg==
-X-Forwarded-Encrypted: i=1; AL+hErEBU36Tgj7XdbQVfjyIqd6zBYeZLDhcNPHnof8zYIH5CINaUKhm2zKwMZu6+ZHNseIK8mv4nuk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF//n5OumoNhZASscnrus/Hon9cBSd2SrhDxThGd11JnoUeeWMi
-	Ax4CMLjaHK/H/4EZXbO8MnrSnJmNCdmAYg8vx/Bb+YemrVWYISXZrzMP
-X-Gm-Gg: AZFdTZeW8DI1QAFV4aArc7bfDnedrg+3UK03aK/vnCntyD9o4PZ1gR82h3ScSftZdeA
-	rj5neWaQBzwIhEtHmfBKtGtwy54BSIxBDC6w/maa43muoICijzNXMcOcdH+cEy5ExZJRXM9PDhJ
-	QdFbwH2C3t5U+XElwKpsE3C8EThTU1fkU4xCAswvwf6n33paZBbtrHTFEfBBQRGEuMUDNaSZ8gV
-	19kR4F+04MvQw8+GY47Llzuf6KqbLmr0kO4POeL0kFDvDgTAOAlvCZ4LhoAh+aPxxX9CN8mdwtT
-	CrRvhJTir6QnuV2PYlImgUQd8/r0ovMihyY6VXkgUV4GnDDzYKxsKRvCpbA++9JpGfAe3NMdYJo
-	1mbSclTPrpyGffsR9Cg84bmerJMNeVGyBPxhAQp7M1JAD6SSC858kASbLtjSea+WGJeo/BrLQ+Z
-	3nGDhFFrA73RtPy8wVeeox3s++ZO0sQjuQy5eBa0JPG8goUiRYPkj+XB6IozNITtvM9l0x6bJWB
-	cdP0rfBRkBC9NCDci/kxgfljQOAc30tJ/u/ge6lym1AyDhtqzf/GYgwfdfMBs6DAAn3QHaEnH8I
-	5CVFtC/WWYaNmPkCeXnv+grFNwmy8WpXAK2orNlaGYItIaIbro19P41TLTa6hJDo0AJXsz7Qd7J
-	799bNZm5jJb+JUeJUAoxTM3lKQYv2OMlDnVYq6C4V
-X-Received: by 2002:a05:6000:2485:b0:4a6:4f35:336b with SMTP id ffacd0b85a97d-4e4e37d7ef4mr481186f8f.5.1797033932548;
-        Fri, 11 Dec 2026 16:05:32 -0800 (PST)
-Received: from cheshire.cable.virginm.net (know-16-b2-v4wan-165878-cust1069.vm29.cable.virginm.net. [82.33.36.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342817050sm8937643f8f.44.2026.12.11.16.05.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:05:30 -0800 (PST)
-From: Andy Taylor <a.taylor.4086@gmail.com>
-To: eowyn56k@gmail.com
-Cc: Andy Taylor <a.taylor.4086@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: atkbd: add deactivate on IdeaPad Slim 3 (14IWC11)
-Date: Sat, 12 Dec 2026 00:05:16 +0000
-Message-ID: <20261212000516.4243-1-a.taylor.4086@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	d=linux-foundation.org; s=korg; t=1797033970;
+	bh=nJhF4Z4idIlhhirWYnerTrja6BaPY/3qS8l3ZTvx7zU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=J1DTOosyvwN64b5wZY5PZt2Ooz7FPCpb4TZ4M5PrtYojplPestRuUS0osQJQGJxj+
+	 BOD3j2y8KRklW8tDD14sO399JYn5mNmYNPS10oek48c55TXLHe/KV+apUV08M2QaDn
+	 fsmcFuujsVQQvnOxGXtKHZmMKTGVJsZgViVQWy9o=
+Date: Fri, 11 Dec 2026 16:06:09 -0800
+To: mm-commits@vger.kernel.org,yaozhenguo1@gmail.com,yaoma@linux.alibaba.com,
+	tglx@kernel.org,stable@vger.kernel.org,pmladek@suse.com,mrungta@google.com,
+	liusong@linux.alibaba.com,dianders@chromium.org,bradley.morgan@linux.dev,
+	thnkslprpt@gmail.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261206044337.93661-1-thnkslprpt@gmail.com>
+References: <20261206044337.93661-1-thnkslprpt@gmail.com>
+Subject: + watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch added to mm-nonmm-unstable branch
+Message-Id: <20261212000610.5E1A31F01566@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,40 +54,92 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Without doing this the keyboard on the Slim 3 14IWC11 (83RQ) is
-completely non-functional. The hardware is the same as the 15IWC11 that
-was already in this file.
 
-Also first patch, so I hope I've done everything correctly.
+The patch titled
+     Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Andy Taylor <a.taylor.4086@gmail.com>
----
- drivers/input/keyboard/atkbd.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
-diff --git a/drivers/input/keyboard/atkbd.c b/drivers/input/keyboard/atkbd.c
-index 019cfa855..c764496b0 100644
---- a/drivers/input/keyboard/atkbd.c
-+++ b/drivers/input/keyboard/atkbd.c
-@@ -1943,6 +1943,14 @@ static const struct dmi_system_id atkbd_dmi_quirk_table[] __initconst = {
- 		},
- 		.callback = atkbd_deactivate_fixup,
- 	},
-+	{
-+		/* Lenovo IdeaPad Slim 3 14IWC11 (83RQ) */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83RQ"),
-+		},
-+		.callback = atkbd_deactivate_fixup,
-+	},
- 	{
- 		/* Xiaomi Book Pro 14 (TM2424) */
- 		.matches = {
--- 
-2.56.1
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Avi Weiss <thnkslprpt@gmail.com>
+Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
+Date: Sun,  6 Dec 2026 06:43:37 +0200
+
+update_cpustat() keeps the low 16 bits of each quantized CPU time counter.
+Subtracting two u16 values promotes them to int, so a counter that wraps
+gives a negative delta.
+
+For the sample that spans the wraparound, the softlockup report can show
+100% utilization instead of 58%, for example when the counter advances
+from 65500 to 100 over the default four-second sample period.
+
+Store the difference in a u16 to recover the modular delta before scaling
+it.  Keep the percentage in an unsigned int until after applying the 100%
+cap.
+
+Link: https://patch.msgid.link/20261206044337.93661-1-thnkslprpt@gmail.com
+Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Petr Mladek <pmladek@suse.com>
+Cc: Douglas Anderson <dianders@chromium.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Bitao Hu <yaoma@linux.alibaba.com>
+Cc: ZhenguoYao <yaozhenguo1@gmail.com>
+Cc: Mayank Rungta <mrungta@google.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: <liusong@linux.alibaba.com>
+Cc: <stable@vger.kernel.org> # v6.18+
+
+ kernel/watchdog.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+--- a/kernel/watchdog.c~watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound
++++ a/kernel/watchdog.c
+@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_
+ static void update_cpustat(void)
+ {
+ 	int i;
+-	u8 util;
+-	u16 old_stat, new_stat;
++	unsigned int util;
++	u16 old_stat, new_stat, delta;
+ 	struct kernel_cpustat kcpustat;
+ 	u64 *cpustat = kcpustat.cpustat;
+ 	u8 tail = __this_cpu_read(cpustat_tail);
+@@ -501,7 +501,9 @@ static void update_cpustat(void)
+ 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
+ 		old_stat = __this_cpu_read(cpustat_old[i]);
+ 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
+-		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
++		/* Take the delta modulo 2^16 before scaling it. */
++		delta = new_stat - old_stat;
++		util = DIV_ROUND_UP(100U * delta, sample_period_16);
+ 		/*
+ 		 * Since we use 16-bit precision, the raw data will undergo
+ 		 * integer division, which may sometimes result in data loss,
+_
+
+Patches currently in -mm which might be from thnkslprpt@gmail.com are
+
+watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
