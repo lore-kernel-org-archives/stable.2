@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050442;
-	b=qiLpHUXmfp/CpRMOr2YT8g8FB/bnqLN9v3gtLwJWQekcAu9RZbypqke36IeSluorLw/S
-	 jxXcetAym8xrnJUJPD/scEhfSyMKMqLES3zi6NDOtfxyTnYpvULgHL6cVOEsxFeZ96pv2
-	 /axecGo6E9O30yOkEXUsyaIY3/U3aBWVRUNE0qDBXOyUu2TPsk9f+wQzXQqA88VXsVBZT
-	 r8ozpCJx6Z4lbcBBnwB7PMwk9rqrB2Js/yEtspP8nPCLJUL6YMPmzX/G72jiZ91ZenlUQ
-	 +aCW7KS9V3agMyI2449FsSEeHQPZBpkxp/KctNpdhoB1xZqFQtfg9SbsxjrEFFgt7+A==
+	t=1797050471;
+	b=eSszfCPYN2ZxPCMqbsewTCefBMP/h+LtZtpzO64EPmof/m6viizpyjFgCc56cIgTcHTP
+	 WfVgY654vabkLc1ORI8VdvzLuJZNNnGv52heUpBgyBSEWjNnMNT+kQyPuUA4l4P3PZ/BG
+	 regOhcvJJGbz3TXwz1An9Wx4ycqXuIbA2ReFfx1vW2QvX0W/6+GK3PmAs2a1BQfWWc+WY
+	 T5LHyV9hk7E3rfoJvi/XXY1v6HF7S6LgdidX5WW+PrrLn+nXXnqF4KxdSYWgH2G5CrCs/
+	 nZtadKdXpe6G6faGcvqVOzr+xcGPhMjenB01SuDudMTdRtIYVkj8NMuQrnFVoqdmzEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050471;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=vIR2saoGOc3xbrEhG6Z+zuKp3aJZF2JGb1Hb7oBKkuI=;
-	b=UsCmbko+Hi4M9GKkQGEeXppFywWFBBLKRZANnkLrn9Pwh3KzwCygSTBSqS0oRbrAtk6X
-	 0mAQSQCIRKwH98ictr9SqOcPyqFmJYGQAIF7TTVATf8CzTHpeY2bVX6FtOWR2wGLJyW5/
-	 tH11EHfzn/MIt6t9ehIH/MMVp8gi6XFrfLtC71SVwcju9InhvxpoZ/93pAVa/XHeQN3Jj
-	 CilGvPQm4p8QeIG1p0VE5DLliJVzBD0Vg+qY4jdx+pjAyx46kxNCtYND4OKgD3kGPW/bE
-	 qcB17c4m2OVw5TkGwIw7zwyqNezfi6Ac10Q6BKC3dxE5DWWbtSXZG92KRox5K8Tzfqg==
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
+	b=tbhlsFECYpmHx62INFFIOuu4h81IYtq7G8ncdp5IpVfdMf2jJjHSea2D0QYBSG7DTOMM
+	 kDjdYkj6iiek2oakKvxfSXkd7KiIBE+oqNfyp4Nl/nDPQhHQnRGONRLRc/GK19vO+9TUo
+	 rS03tP4NyWOSrIAVDTDRMh/7OE2rg1Ta9pEJcCF1d+BxGQPS8HZkkv8fPEdwmMMQNQ9nj
+	 Ika4yBsNKuDbYGIqwzNgdCHMRjlmeqQoSMQK+9vq2SVaGkObsRPKusrrMMp6I+QtEGUNn
+	 xAOHfJ01meUQoqVrM4N/7g4lTzBDab6WgdZYKtkkitC2KNr0uhr0YnTIwWNNoPzuRZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="g9mj2WN/";
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140D7606A31A;
-	Sat, 12 Dec 2026 04:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140D7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4CC606A31A;
+	Sat, 12 Dec 2026 04:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F4CC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=g9mj2WN/
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=AEJVDj0B
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e087;
-	Sat, 12 Dec 2026 12:40:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1e336;
+	Sat, 12 Dec 2026 12:41:06 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>
-Cc: Kees Cook <kees+treewide@kernel.org>,
-	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
-	linux-can@vger.kernel.org,
+To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] can: peak_canfd: initialize tx_lock before register_candev()
-Date: Sat, 12 Dec 2026 12:40:36 +0800
-Message-ID: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: mtk-mdp: set drvdata before registering video device
+Date: Sat, 12 Dec 2026 12:41:04 +0800
+Message-ID: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,92 +63,162 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688d912003a1kunmb26c38f4103421
+X-HM-Tid: 0aa2688dff1c03a1kunm301678b410346d
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh9OVk1CTkkeQ01IHhlKSFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUhKVktLHxkZSh9NT0hNSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=g9mj2WN/8Aukcb9k/7h2MlprUs3emYtLcj2l4+OLkXj69TxJkT3o39fYFlfo5eXNTOE42KwqWJgwtib4JpmFVuQXB6GbLPFPksIt+dOScWFMkwPGjIS2PqykVERYJ8c0/R25rLpIMce5xGSFqcKQ4IzOrNirmK4SJxudsz/7WYk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=vIR2saoGOc3xbrEhG6Z+zuKp3aJZF2JGb1Hb7oBKkuI=;
+	b=AEJVDj0BD+l1nNCCnE4ODYMCq8rcYwTRkr5QG+BXyIvYKFf+H7Z26tbGQ3L/I0n7D74C0l/bmhv5ToAVdoeyn5xWw4yS/exODHJiAt7SquyWDkUyGl9178xSbN0mETEpQx0lBwBucxXgdC1n9kq4Mr07DqaiQn4uMFpLzYI41yA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zl1AnboZxNzBrUUd/AT65cNk83H1k0lp18BIJF37e24=;
 	h=date:mime-version:subject:message-id:from;
 
-pciefd_can_probe() calls register_candev() before spin_lock_init() on
-priv->tx_lock. register_netdev() completes the registration of the netdev
-by the time it returns, so once register_candev() returns the interface
-can already be brought up and used, while priv->tx_lock is still the
-zero-filled value from alloc_candev(). In that window a user who sets a
-bitrate, brings the interface up and transmits reaches
-pciefd_alloc_tx_msg(), which locks tx_lock under spin_lock_irqsave().
+mtk_mdp_probe() publishes /dev/videoN by calling
+mtk_mdp_register_m2m_device() before the VPU side is set up:
+mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+has not run.
 
-With CONFIG_PROVE_LOCKING=y (or CONFIG_DEBUG_SPINLOCK=y) the kernel
-reports the uninitialized lock:
+v4l2_device_register(), called just before the m2m registration, has
+already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+landing in this window therefore reaches mtk_mdp_vpu_register(), which
+takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+-- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+pointer loads from beyond the end of struct mtk_mdp_dev, into the
+zeroed tail of the surrounding devres allocation, and yields NULL,
+which vpu_ipi_register() dereferences:
 
-  INFO: trying to register non-static key.
-  CPU: 1 UID: 0 PID: 99 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+  BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
   Call Trace:
    <TASK>
-   lock_acquire+0x187/0x2f0
-   _raw_spin_lock_irqsave+0x3b/0x60
-   pciefd_alloc_tx_msg+0x66/0x220 [peak_pciefd]
-   peak_canfd_start_xmit+0x189/0x640 [peak_pciefd]
-   dev_hard_start_xmit+0xd0/0x3a0
-   sch_direct_xmit+0x17d/0x420
-   __dev_queue_xmit+0xaa2/0x1d00
-   </TASK>
+   vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+   mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+   mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+   v4l2_open+0x11a/0x250
+   chrdev_open+0x159/0x370
+  </TASK>
 
-Without lock class debugging the bug is silent: locking an all-zero
-spinlock does not dereference anything invalid, it just works on an
-uninitialized lock.
+Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+platform_set_drvdata() before v4l2_device_register(), so the video
+device is only published with the VPU data in place;
+v4l2_device_register() then finds drvdata already set and leaves it
+alone.
 
-Move spin_lock_init(&priv->tx_lock) ahead of register_candev(). The
-statement has no failure path and does not depend on anything set after
-register_candev().
+The failure labels move with the code so that each error path undoes
+exactly what the completed steps took: vpu_get_plat_device() holds a
+reference to the VPU device (it looks the VPU up with
+of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+v4l2_device_register() now falls into a label that releases it with
+platform_device_put() before the workqueues are destroyed, and a
+failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+first -- it must not call mtk_mdp_unregister_m2m_device() because the
+former frees its own state on failure.
 
-Found by a static analysis of probe() ordering in CAN drivers.
-
-Fixes: 8ac8321e4a79 ("can: peak: add support for PEAK PCAN-PCIe FD CAN-FD boards")
+Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on a v7.3 forensic kernel (commit c03c1a14507d, CONFIG_PROVE_LOCKING=y,
-CONFIG_DEBUG_SPINLOCK=y) in QEMU with a PCI stand-in device (e1000, 8086:100e)
-bound to the unmodified driver via driver_override; the window was widened by
-a kretprobe on register_candev() busy-waiting 4000 ms after it returns (the
-natural window was not tried). Bringing can0 up and sending on it inside the
-widened window reported "INFO: trying to register non-static key" in
-pciefd_alloc_tx_msg() with the unmodified driver in 7 of 7 runs; with the
-module rebuilt with only this change, the same trigger completed with no
-report in 3 of 3 runs.
-On torvalds/master b83b037f934ea2bc the patch was only applied ("git am") and
-checked with checkpatch --strict; it was not compiled there.
+ .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
- drivers/net/can/peak_canfd/peak_pciefd_main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+device tree, so three test-only modules provide the environment: one
+registers the "mtk-mdp" platform device with a minimal device node, one
+fakes the VPU platform device, and one holds the probe for 1.5 s with a
+kretprobe right after vpu_wdt_reg_handler() returns, which is still
+before platform_set_drvdata().  The natural window is the two statements
+between video_register_device() and platform_set_drvdata(); it was not
+tested by itself -- all runs used the window widened to 1.5 s.  A
+userspace loop opened the published /dev/video2 in that window and
+produced the report above in 3/3 runs.  With the fix applied the same
+test gave no report in 1/1 run, and none of the 525 opens produced the
+driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+messages.  The patched run used a module built from this exact patch
+(default and W=1 builds, no warnings); the failure-path rollback was
+rechecked against the resources each completed step acquires.
+checkpatch --strict is clean.  The publish/set_drvdata order is
+unchanged on master 07aa4b02beee4a45, where the patch applies; the
+master file differs from the tested v7.3 file only in two
+devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
 
-diff --git a/drivers/net/can/peak_canfd/peak_pciefd_main.c b/drivers/net/can/peak_canfd/peak_pciefd_main.c
-index 4eb51b6a701f..e5f9324285fd 100644
---- a/drivers/net/can/peak_canfd/peak_pciefd_main.c
-+++ b/drivers/net/can/peak_canfd/peak_pciefd_main.c
-@@ -666,6 +666,8 @@ static int pciefd_can_probe(struct pciefd_board *pciefd)
+A reproducer is available privately on request.
+
+
+
+diff --git a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+index c065cdede7b0..2ae82f2c897f 100644
+--- a/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
++++ b/drivers/media/platform/mediatek/mdp/mtk_mdp_core.c
+@@ -180,19 +180,6 @@ static int mtk_mdp_probe(struct platform_device *pdev)
+ 	}
+ 	INIT_WORK(&mdp->wdt_work, mtk_mdp_wdt_worker);
  
- 	SET_NETDEV_DEV(ndev, &pciefd->pci_dev->dev);
+-	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
+-		ret = -EINVAL;
+-		goto err_dev_register;
+-	}
+-
+-	ret = mtk_mdp_register_m2m_device(mdp);
+-	if (ret) {
+-		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
+-		goto err_m2m_register;
+-	}
+-
+ 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+ 	if (!mdp->vpu_dev) {
+ 		dev_err(&pdev->dev, "Failed to get vpu device\n");
+@@ -209,10 +196,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
-+	spin_lock_init(&priv->tx_lock);
+ 	platform_set_drvdata(pdev, mdp);
+ 
++	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
++		ret = -EINVAL;
++		goto err_dev_register;
++	}
 +
- 	err = register_candev(ndev);
- 	if (err) {
- 		dev_err(&pciefd->pci_dev->dev,
-@@ -673,8 +675,6 @@ static int pciefd_can_probe(struct pciefd_board *pciefd)
- 		goto err_free_candev;
++	ret = mtk_mdp_register_m2m_device(mdp);
++	if (ret) {
++		v4l2_err(&mdp->v4l2_dev, "Failed to init mem2mem device\n");
++		goto err_v4l2_register;
++	}
++
+ 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
+-		goto err_reg_handler;
++		goto err_m2m_registered;
  	}
  
--	spin_lock_init(&priv->tx_lock);
--
- 	/* save the object address in the board structure */
- 	pciefd->can[pciefd->can_count] = priv;
+ 	pm_runtime_enable(dev);
+@@ -220,16 +220,17 @@ static int mtk_mdp_probe(struct platform_device *pdev)
  
+ 	return 0;
+ 
+-err_reg_handler:
+-	platform_device_put(mdp->vpu_dev);
+-
+-err_vpu_get_dev:
++err_m2m_registered:
+ 	mtk_mdp_unregister_m2m_device(mdp);
+ 
+-err_m2m_register:
++err_v4l2_register:
+ 	v4l2_device_unregister(&mdp->v4l2_dev);
+ 
+ err_dev_register:
++err_reg_handler:
++	platform_device_put(mdp->vpu_dev);
++
++err_vpu_get_dev:
+ 	destroy_workqueue(mdp->wdt_wq);
+ 
+ err_alloc_wdt_wq:
 -- 
 2.43.0
 
