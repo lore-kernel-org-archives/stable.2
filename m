@@ -1,107 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797077478;
-	b=Js6xvcRCImkGtEb12qALKsVT21nkotozvV+7p9/+JQmzrXcIHconQTIkXZ/a/3rvUrht
-	 y5PdhXHckktufUvI2yewEnYSBH25dgWGzcHvG2OPdOWLc9l6u9/I3qhKg7p/prrmH4MLz
-	 b+FAUFURnDwlMTFbCAAPMoAQD/LlL42gHOaxWTGZeNR/BPjp1ZtteRmd6Zql+HCofiLWZ
-	 4wTGJ7GZhIOq0IL7UsF+vcOvV1iniqJfVc2EgkazXSZ9/1z+jswKQwrrTLRQV5mBcxd3K
-	 zhrC8BaujpYv16VM07iZtcymd0eSdpileg9FfRrFq7L7HD4z5qSwpUtm+bmCDiun9aQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797077478;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
-	b=1FDV9gYD6eh1H2WNIkGMr8aEJFYG4rK+attFrenI5uwxElkt017skrYDxP2btd4zpsvL
-	 HBMRLgpepAcgKHOP+6Mr7N8+OYXmARN3g8XrkG8nZWwzJXTTjgzK7ERQqKmErBRNJpqB7
-	 2vV67pg15jwdiUwu1FuOuMzwPJA4NoyrtW1kkf84PSgpBarcgK0+ufJsWMp4OWspC+dj+
-	 B0pj+ZGmyKGZt9Xg6tCjjrsK4G4kCyf8oOcwpQirzR9HB8yBSpDHOeeyHwFpITlRub6Q/
-	 86WeVbH+6xRyDT+fKj054XYltw9cwWlWJElymAsvMUz2GEYVCbTrQRYGbfItGhnhiAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=N4ofW3c5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013051.outbound.protection.outlook.com [40.107.162.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797077721;
+	b=XYeAqoM3Mo87XbtDksNz+ezjih6vFNoUHos2XyNyJYsWQvjCXS7RFNnCX6oYF1NDcQEK
+	 +11ZHbUeifdxPBtSKwBAs6yTLc2YhU+O9cclhBPenlHgtNm7l3w4Rnr8AzR2uFRw8gufM
+	 griodAHalnEjD7rnpNqjuhxEGoXDIXsVuHgrvWE6GseFVLWGWFrbnV+igD1tp9Rppgrsr
+	 XVReRneFMM1GIErzXGFUYKgBFmvMaJwr/1n0DsjD+7JAv8UmGEZbBbNgCNVIrLf8t5IhY
+	 N00GCShWShEjGi99OYpfKjP9gaGkM55GHf4nXkFdARx9hOSLgionokGPAcQS5mMVn0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+	b=Q8P9hX/DbRg01zgqIkvMj5ysskpDuDvGDINeUczaR3gLD+ieenYRouQHwNwg9FCT5H8U
+	 a2fAfVgilAU1c7mwI6aty2cOIGlZfFnA90xCl5aCRoNblcQtdxDSN8f7LoUMjE6bpBryQ
+	 LRHKRYyu4Mv2Tnqf4ko2T9Yb+gV3vSjsaz8hYTSFbvfKhJx4JP5eiKMnRc+O6rwrPDDWR
+	 /LXQrjh1nJhB4Lwvf1Gs/zudlOIk5nWJ1oY74HOrCin7tAe9qQWR6plDOTownbAaoESy2
+	 RDTZya4PSqYeGVQxHr8Q/taoBIGP0ONaUgGooIDNsnAUZU+pYVWOuMdbYtF9Ql4FI+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p1HgTqIJ;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B80606A325;
-	Sat, 12 Dec 2026 12:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B80606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BC2606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 12:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BC2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=N4ofW3c5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B8pDLxzQ0HAYI6X3/IVyBaHPd0wfgM4W5P1B0EBk0t3W9GUuIlbeSctlxy/kEJoUWZeZ/zx3b0P1+tfJNFtXAxM2KkYTslbF0yrAPtDDgp0NcGzJspLS3ViSWAgtASHof1q65tlKA0aF0miAcNUYHiLFhGKVEmgaE28fBmQQzElk6bq/0nDNNlQyVWeZZkOXOXfkkTxKBo6ROeOxAdO7SSwinqUOkFHPYntIEjVWtujJZ2EgdFWXa5OnKx161Zff9/oCuPfvemFGPlP1Qr3jUaKXusiO+xrQJKViP+9tnAmXVwbZk69j82i90u7a47zAyYuJmh23uYV/m1qn27doVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
- b=hWGVTMrWIC+q9XuvbOS2hlzALExcpLOPRku90UhwY8LAu70H+oeiMvIVPWl7BEq4Y7piPNDKgXpAKmhgF+G6P8j+ZF19oCsV8QWeyzaYT9nu8+V/UGMZznvmv16g/MwuTJc4OJUe2rndGsVa2rCwbcoS8U1hv35WP+VBO3+6E+8Q1eNsy5Sxz2WWSeC11OYz/IKvrBF0oo+4jbuDO81M1GNGOWg9q5D0Ptt/v7BNDleMzZWsoh6RaRuSNZQYgy6EJcvbz/BuT5BdtOawqdq8CFlUTW85y+oDd6s/Oz/dd2kFRQjEtDY3SWEQ0Ji2cyGthyXQzvsXBvfCmzZTD6ol3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
- b=N4ofW3c5Ojj30IEktrkByH5BwPy7DKggxf7Wa3K3Ojul3+XlyM2Ma69B4Q4SfOfAfd3t9qlyoR6kw4ZEBbEZR6Tyum8/Zn4tjOvThcxs/rXiQ5iPtcG8HQWJ6GHtdj3vYH4wLGrggapOi3aITgnCpBapRuv224u0c+iL8bTI2frbnUGRDsWxafGVKN9BVEp6sghw3dhkLgeqhFWIcTy9cCwAYbJDt9wOX+n67WwbYf/zeNOGIB7RWn86tWBLuenxt+M8XHAi8RcMm5GueCBiOHF1uFoXAOj14lYKTZaRtghAN2AJmYowpm7kVWC3rQFxFUQFTlLb7Fvn1gcY/2jDUQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by AM0PR04MB6915.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
- 2026 12:11:13 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
- 12:11:13 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Frieder Schrempf <frieder@fris.de>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Frieder Schrempf <frieder.schrempf@kontron.de>,
-	Oualid Derouiche <oualid.derouiche@kontron.de>,
-	stable@vger.kernel.org,
-	Eberhard Stoll <eberhard.stoll@kontron.de>,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH v2 0/5] arm64: dts: imx8mm/imx8mp-kontron: Fixes and improvements
-Date: Sat, 12 Dec 2026 20:07:34 +0800
-Message-ID: <20261212120735.1641323-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0018.apcprd02.prod.outlook.com
- (2603:1096:4:194::18) To DBBPR04MB7883.eurprd04.prod.outlook.com
- (2603:10a6:10:1e9::23)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p1HgTqIJ
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso646585a91.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 04:15:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797077721; x=1797682521; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+        b=p1HgTqIJ6RtS2hk3+7AzGiPyQoz3u7hGZhZm+KBLTLOe/qvWMc9M+b3weKFn01pvIW
+         d1WyQTXrnAGZPkRwO+SKo2s1lPhC9X8T1wWxKuvVAlcoPAnLMZ1A8boeC4fgeoqNPDB1
+         yKdnFckDa8k58SpLU+cIMzBbfVEflp04WXeQbAofU51RdYtGjZbC+ItJTNSZdF1fdwNy
+         l3Qppt9imFGFul8JqXU+WF82h2zEcbV1+qjc3VpkhdngpTJ/4nCj3YoNVqd4fwsMONx8
+         XoxUJZqdDz6ia6b8yD1VVh6Dz7AEK8dzN8g9uciIWJr07ZboC6XCsnf/coQE085tDp+r
+         299Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797077721; x=1797682521;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=F1OXCpk8YBWreGE+7xJ/abLEHtjrexEslqJ1mbT/rkw=;
+        b=edNgmhCsLyWNhKrW4Lp6xHf8byUPUbQgjJveDwKCz5PyQgZ2CiRiiK8CMOwz0+jyZc
+         d2Byi5pXlS1MmIWvby6ds5uIawhrWj3ZypX9kXEudlmmM3Mb4rXalBSdGjwiaPVtfXpW
+         NFPUrzrfuj/QJA5hE2naJA4r+oVfUciT0BdaKNEgTN0QNNX+BBViPDiA3mxDTD+y3t2f
+         GZX7z3p15+QwiRZ87MpGGhkECWSQD3as5Xbne65QZlYtD8akOE3ULd+TCQR2g5TrUVDD
+         tajXujddHf9mqjCM2Jt3QJyUEBWnlKZWTyowPAloDAi5auOizX8Qv2XJhxJJW5zpJEFf
+         JqAg==
+X-Gm-Message-State: AB4q+uHji7mMQZpAgqT9LPKByrwPmf2a7PRnn4Up4+WcOruetzgGj7tj
+	yb/oZrfdLYuSCOjKK+kjbNPxFlK9p2CpZ2g9V9Ln92COSamfS7O7OzLP90vx5aPVA18=
+X-Gm-Gg: AZFdTZdxSHpJwTEvkgU1V0GpAd4dDFAV1j564rB7FufkiqjiQkE1Ipo+qbB7v6sZ60u
+	E8PCz6CW8GW+qXKq+LfubvEvtUrl9zCouWHwKRp1sATWN7EbKSp2Rs2DyEGUe+IscGNWB2oeoPa
+	YajcO1yeOV88kFtwVnr/SPdw8hO6JW3Ey7ADXqsscVIvWYYqc0En1XHQ777EJlupVj8Yp83cGIA
+	inD5jDxj5INVEotPppiQuVhV4kZABmAtm2ZI//h7RlZIcJVdN0an49lcL+9+jxZXjjIRb80VB2b
+	n2jySbE7nuhZxhEIugRSaIahw+HzF6T+5fppec71GJ7riT9kSHaGCbFcGdyH0ZmY4UWyHz/gclt
+	NZuO2AaDf2mW+lzLUibflIeE87Zh1sADl9rDchwxnm+4QrHmIVaxfdpVyeua/7D4IF815e9P3vD
+	t0xB/EFzY3iiKDIDBCAkgtfjR3EfvZT0UUE5fvtOIFnXwhYkl39oCfUAdRPGRvLk+m5eNM32VzU
+	HWyQk2h41HAF01aS/OUVL42BZQI4d7uMlI12Ud7BYMtRv+k+UqcnSX5zOYf+nMLPNtOblPJ+1Df
+	rehpiXJq0QeEqF+4MZj3HFnMh6quiWkgTePJ7lw7Rwhi5NEo9JjyUSOjwmxXreTfbYDlP3kfXjz
+	Tf0vmZXVonKEW6ND4EXWi2Pr3RvkG0bala5UtUGGkJbbOERs78GvayZhfMbK7zerLrHAEoGYgIB
+	GItTNfEuziZn6wZ+5vEW5oFSQtY38zPbvItJJAxWEYZjR6ZahOTnxh/H5qnIJy1KwuF+hjgKva4
+	PaK9WWIljzjvWElscU8KAsCcyF4
+X-Received: by 2002:a17:90b:254b:b0:3b3:c998:6d6e with SMTP id 98e67ed59e1d1-3b8e06bf333mr1104410a91.37.1797077720840;
+        Sat, 12 Dec 2026 04:15:20 -0800 (PST)
+Received: from ip-10-0-133-147.us-west-2.compute.internal (ec2-3-42-157-143.us-west-2.compute.amazonaws.com. [3.42.157.143])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc41bbcbsm5127376a91.4.2026.12.12.04.15.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 04:15:20 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject:
+ [PATCH 6.12.y] md/raid0: validate device count before allocating devlist
+Date: Sat, 12 Dec 2026 12:15:19 +0000
+Message-ID: <179707771984.2388.17329123971175292872@gmail.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai3@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,93 +98,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM0PR04MB6915:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0883f2cf-d14f-4943-a6ee-6adede4a34da
-request-id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
-X-MS-Office365-Filtering-Correlation-Id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|19092799006|18002099003|22082099003|10067099003|261009223027099003|261022075727099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	VpEVV058bRJRTQbk6LOImMi0kxmK6se3YLfWnYMijm6RYKwie79Sd469dkQVlT5i+aqfKx5SvqNn2Be3veqfPcLBp/l53SL77f/OAOA2u5+Ieart0Hj3wWTrbPksKYFd1AkAnspYEreawfGDerSjgaZ/xywS/r8pbptKHS/Nl5NzHq8sW3cPxyg6TG5sQ9P3dTyNmadTZNmoh7E+g7F/6ik3W+QusQhMYV8tdw1ldQOfl8OGsfxJ+veBA9gaQSYdXR1fHWOxE7pJ6FUU08TkmiJVxqf8546+zBszF/w6RuofhSJYrx81HyGnP/FlRn6rkYL0f0Rj0gKZbpWLERKeYaNKQ08Y7nCVOHFA/cygAwC2WJnHd9nIQEqkSuyvHI+Scf5TqmrzfF9F/Gfy/wS1l1e+G69QMUntX2crC+Gyll83QFMakJjg4FHMDMuH6uwJPycFzOxfs9hnpvNdqrbgFqomhnYZiIvNOlAZ3gppLN1trX4T6/k8TEWVDTNdlnpQDHhFJknxPYHBcAf0mfVFoC2g5V15JY/oPSRLegv/I1VRj8H5qSKTgfmu90bBXK/ZxAq2FuuKhXUaexjGoJnfRXALM76bhM5oEbbmjEqZw5LXIn2ECpOw81tPtJWCcjLu
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022075727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?e3CA/QJIo1F7NhGwIB/Rsjrib+Wu2XParHJhnXqLnez5srXsYWvHfyIqQzCN?=
- =?us-ascii?Q?zm3dGGCuxhAawYPLC+pBuwsOGWQXLZ+AQD29HNU/i2bVxzmcTc3vMzN3/hvT?=
- =?us-ascii?Q?fmPob6kKjelAJ60qIM4hZsDpNjP8UXavJfT1dpyWM+34mJAqeRbrI5AMID+B?=
- =?us-ascii?Q?S93WDNlXALME82nGjSEAf7GpxDKAuxgf175Ce3l7p2MbnLQHmUrYlDRuO/Xn?=
- =?us-ascii?Q?3SkNV0oRuepBhZ/YmW+uIQWsTDji33ui+DQ9zuZf0w+e9HG+w0QgJ7Of9jha?=
- =?us-ascii?Q?7wYE7zKlR2Ag68onzwV71Nv84ucqsdpLNdxcUgpzejZW7GefPcFMC8KoEjDO?=
- =?us-ascii?Q?gCn+wxiDVw4ggCZQqwBl9DbJ5iTpQIz69pOPbR90lCNSlVvZN3seVhtybQQN?=
- =?us-ascii?Q?uVLc7BFuDy4cGsKS9tR/9hlDobT6DiH6Xd7XNg/JSCKFEoQti/VyJG6utC1z?=
- =?us-ascii?Q?2Ed0BL9dfZRM/tAVCElcUi3WGLDmYVtPh3UnhLd4q9tMIWRLtDSEPu75iR4z?=
- =?us-ascii?Q?gqG9UxT1kSi8UaMy9yGEhg/1JANtCzXj6ewMFLnGLKBa3ZiMxwr2yGNXD8K7?=
- =?us-ascii?Q?OFvdJuHBHAP3w+3IR813UnHJC2NSx0jkmYwFkL463FWGPVJTbYQKCUa0gKE0?=
- =?us-ascii?Q?WHKK4b1FwsUwI1KGTyvqPgdPjEfiFRYU+kE6HckWobwtQ6O0F1AdvROfrDv+?=
- =?us-ascii?Q?d+kB7ght36PTnk4Mb8DNE+GbCWbSF+G4Ch9Ho7F0tclVU7QN3rex3VFhhZuv?=
- =?us-ascii?Q?GdNd3I0aW/dm6KPo70QFNxTrfDl1DgMicfvfc9AuOlxed30YbsqlYHdUp8au?=
- =?us-ascii?Q?ZweU9LTYynrtdJO6orj88DA6GrM+Odw7rwSDE8pQev1SDXwZvZrl/GRGzQNk?=
- =?us-ascii?Q?iTs/XqdTHMnug8Z8wFto4R2u7Z0mD3+fq1fKWtaFq8m76MH0lt2oWZwto2of?=
- =?us-ascii?Q?G+DNB8lfNLkKYj2ORiZlSyWR8g7ueM52U61Wq6OCULx3YZ8HZ4VJNrVMCpff?=
- =?us-ascii?Q?zMEeAhXyZEiqDLZojKoF6+XljL45YrTQ8VtGuTpUFo6sMQI2ITYAzKPA0UTd?=
- =?us-ascii?Q?rV582M7FkuBLLjoLd40hFUmujed0EId16DLVX0nCRMNi3Zfg5jq6JDzStSIj?=
- =?us-ascii?Q?jOnzoY9BOUuTNqiuLJqdkO9x6nYDd+Xhe2L9Mvp57NPsic2Fsf4PHC9FQvVM?=
- =?us-ascii?Q?D6HaSvdbxJ5w28e6OZsU1jPnVAXOLSfhZODM/tpOW5CVxfF4Tvso8BPO6sC8?=
- =?us-ascii?Q?palRFNyoZ6w8lEQAdmblzM2DYvLCBVnyPwru9uknIhrXin8GHbMkLDz6NcyE?=
- =?us-ascii?Q?SzQuzk6KTme73WyvD6lOITDBfVQK3udPU+8p145bfKDX3UmwyAOrJE0HPiPp?=
- =?us-ascii?Q?D+kz2d878MT2DlJ6Y/7AwNDp1gqIgS1wrOEB28skQjR6OuTPKuRVDpeSe8yA?=
- =?us-ascii?Q?+CnL+WHBKocWazPBt/7wv2WtSxBTqOG39YSVqDcQO0NrpKy9FbI/D7ZVm4/P?=
- =?us-ascii?Q?CuvmtgwBIcPTUid+5OMXfe+P1y6vVGr1Hzoek8i159M4KH5+AAEphikrQSuX?=
- =?us-ascii?Q?mxri//Nz5VgY/4ONP2esYnPir4rVV2kzNpVmAlNJRmM3AJiAEK3DwGWRX1hb?=
- =?us-ascii?Q?kn+unOghvq124Oa1DSfN0SyMN0mGOyknGnrvTOmGqFEH93o9fzOteWuVsfk1?=
- =?us-ascii?Q?SKDb4ftbbOqhP2pJfqIfMd/TjkBVf+JTpoZ9rPxYax2hNveg0PmLfs9oxDpF?=
- =?us-ascii?Q?a+YDuRJrvBzuX9WoidK5PLaIwbCVfSHSt8PH/8FAnxJFwMQ7Scw5?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
-X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 12:11:13.4502
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Jiouf9Rf9TV48k7H2+qhjgZtP9X/Hu4Z7csipp0ZDxd/kbCn9POrHC02pVqkrf8Ik8919jKEeWzaBWRtsHILBMvNWTi75b7IMKkEnsVmrPKJl+ZZyf+nY1WNQiEWtCCq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6915
 
-On Thu, 10 Dec 2026 15:25:56 +0100 Frieder Schrempf <frieder@fris.de> wrote:
+commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
 
-> This series fixes the SPI NOR flash clock frequency on the Kontron
-> i.MX8MM SL and OSM-S modules, adds missing GPIO line names for the LTE
-> extension board and runs the eMMC at the full 200 MHz in HS400 mode on
-> the i.MX8MM and i.MX8MP modules.
-> 
-> Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
-> ---
-> Changes in v2:
-> - Patch 3: Add pinmux for LTE_BOOT and LTE_DTR (Sashiko)
-> - Patch 4/5: Set USDHC1 clock parent to SYS_PLL1_400M explicitly (Sashiko)
-> - Link to v1: https://patch.msgid.link/20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com
-> 
-> ---
-> Eberhard Stoll (1):
->       arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO descriptions
-> 
-> Frieder Schrempf (3):
->       arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on OSM-S module
->       arm64: dts: imx8mm-kontron: Run eMMC at 200 MHz in HS400 mode
->       arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in HS400 mode
-> 
-> Oualid Derouiche (1):
->       arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on SL module
-> 
+create_strip_zones() allocates conf->devlist based on mddev->raid_disks
+before verifying that the number of devices matches raid_disks.
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+A user with CAP_SYS_ADMIN can set raid_disks to a large value through
+SET_ARRAY_INFO and then start the array.  The size passed to kzalloc()
+becomes nr_strip_zones * raid_disks * sizeof(struct md_rdev *), which can
+require an allocation order above MAX_PAGE_ORDER.  __alloc_pages_noprof()
+then warns and returns NULL, and kernels built with panic_on_warn=3D1 panic.
 
-For the 400MHz patch, seems others boards might have similar issue (:
+Move the existing device count validation before the allocations so that
+such configurations are rejected with -EINVAL.
 
-Regards
-Peng
+Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
+t allocations")
+Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3Da32ff75e417c0f49a8e9
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+---
+ drivers/md/raid0.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+index efff5c4..8f09596 100644
+--- a/drivers/md/raid0.c
++++ b/drivers/md/raid0.c
+@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
+r0conf **private_conf)
+ 	*private_conf =3D ERR_PTR(-ENOMEM);
+ 	if (!conf)
+ 		return -ENOMEM;
++
++	cnt =3D 0;
+ 	rdev_for_each(rdev1, mddev) {
++		cnt++;
+ 		pr_debug("md/raid0:%s: looking at %pg\n",
+ 			 mdname(mddev),
+ 			 rdev1->bdev);
+@@ -139,6 +142,14 @@ static int create_strip_zones(struct mddev *mddev, struc=
+t r0conf **private_conf)
+ 	}
+=20
+ 	err =3D -ENOMEM;
++
++	if (cnt !=3D mddev->raid_disks) {
++		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
++			mdname(mddev), cnt, mddev->raid_disks);
++		err =3D -EINVAL;
++		goto abort;
++	}
++
+ 	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
+ 				   sizeof(struct strip_zone),
+ 				   GFP_KERNEL);
