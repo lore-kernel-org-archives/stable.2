@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036171;
-	b=cG6atxOPENQ3YJxLk8h5p53BodSp112T8WPONc2OY69yml6C2gZSA18V4B/2BRHNpYjh
-	 i9c8RlBBAW3Wo+qt6X2C9jXSuAj6oDwZU+5legp6VF+PM5UXdQ2ncVC/RaPzhItiLBWk2
-	 EAsBgkhy78jL7Q1W7N7j2+MMZ+oDmWUDlhwZDBbRHcsIHUkKJBI6FdTYSUlbvPHPZXujD
-	 6LK7BXT3ev/ic9Ms5iLPMWM4G/+92r2E0Lb4gOCH24PSL7iG3LLUPoLXihF/X3zhiQx0m
-	 j1++4loN3zqZPMBNYcm/bdSEHd+hsDIPycD4t35nWcvr3bYApQy+3+uxdPCaJtC1UTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Rgh0TYbAtMRIRMqhKy4mtSiCA7fnqXUV5gLgBtVzZTY=;
-	b=2eszywLnw6sE7F0neYwTlsN59cPncIVaOwMITQqDPi8Z7Sve7E0W1tGaQcqwZrWWaNrS
-	 6A+3bCasHDgnNenSGYKT2CIxOfAxe/V9+g81Dbk8xrXKQjUTm4RHnxURSH5P6JIivqtSm
-	 TYAJGfWsyPL5NIjx55kVvRjRnLis89o5nekb1WCqpeJ8I2tgwsmxHkZwrvBN8MZb5v1yo
-	 69umsGWbDj9hgUo4PNC5Oo7Gan/y7zBEqXvvdTrRyOJuV3+QoGI4NnmiBl7LgblZWdDu0
-	 +nfImkkAOUnxcFMT9/N60JUOZaExTfA46gq/Us+jY3g4M3/KbpyrMxn2p4HbRPVIInQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkXYDFzj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797036455;
+	b=Ui6PhMjt+jscRYXVrPDyMofSrRIgsEwV5ysHa/gXuhTFA2JC4flZGAhdDBQcWnBBev2D
+	 ERa4NX1//9PW9HGN1aVbBAuFqgHRs4q1HKqGYurK5TzCNCvZl4rGK/3KmcJCdtIB6LNMA
+	 w1N2dLabD0s3fM+JC/9dGtR03z3HCF+Sn93H3O9/bOKvXfhRCBbmR8JrCj3tEn1RNdxRK
+	 7qk2/x9gYqtYPv4cnwzaAizkrqdetsQOgEpYeAxnavUcbK9xSNNv834tHqHuIXxA5120F
+	 gl12F0LXK9O24k8ItqjjllEQsnNhNHWs7X02ISauD6r5xUeY62bIm6oaTARiToQjPUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797036455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=yA+7K8p+YBNhUDq8Y291nbfhbSatJg+BaJcsTT4JV2w=;
+	b=MMaGAIM0gZOAdvWsnIX1OzcJaFtis+y9gWkRU10NW7mQSlZDph+/7lKU4xzPO4LHEa1W
+	 yE7mniXu/WHQgTp0PrsmuEjzaeQVK10+7NSzdQrl6SSErfi46vLdRhzan+FAutf00puk7
+	 QI+d+M7OZALHzuUeyt6p6gylLvpCeIbbjV2sFyAREuE8UbBzKw0YTwehI+4g8AnaPksNz
+	 0qsbxaWFRIGZUUQFLt6BaXVOiI1SfCLyw75PpuSManQaJVYtJMDEK28C9NSMEsPntXv47
+	 72J3CgVCsWLAv2IWzDl+f0OommM9EITj9AA5JTeXR+x/4R5x7QGaF9/y3zS3VQpHgNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EF3j2z+r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67442606A31A;
-	Sat, 12 Dec 2026 00:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFF2606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDFF2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkXYDFzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E4C91F00936;
-	Sat, 12 Dec 2026 00:42:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797036171;
-	bh=Rgh0TYbAtMRIRMqhKy4mtSiCA7fnqXUV5gLgBtVzZTY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OkXYDFzj9eE4YljWBXVALKfXolzFab9SQD2C1lnuB6Uuzh7V93Vd1v/TqdQxQCnf9
-	 SMJsVGCaosR+XMZA0yEv6z6r3fFnCC4mQFLgcv0nQ/YsmmzW0l4WEtsKoAWXH/JCDh
-	 HRThloVt8WY7S01hyZrQOtzxXdALi9Lmkw5J+U9kAeKZu/5Jil9vx1eTTj40VvLfMX
-	 ILjD3n4QcYfihTshgHJyQjQoe5VddnuE0Ddne1jN406v2dSaRC7Vi2ZeFucR7ZfI4H
-	 Kgf3wALwZQRCLyLhOI9SMRcumQ1KDYMaH97J3eOrFv/FFQlqwkwrirljietcQkGERC
-	 zNLDMEaE+I6yg==
-Date: Sat, 12 Dec 2026 00:42:45 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Yasin Lee <yasin.lee.x@gmail.com>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 02/12] iio: proximity: hx9023s: Wait for async firmware
- callback on probe failure or remove
-Message-ID: <20261212004245.05765c2c@jic23-hlaptop>
-In-Reply-To: <20261211165911.dac15802e7026937@analog.com>
-References: <20261211153035.4095032-1-lee@kernel.org>
-	<20261211153035.4095032-3-lee@kernel.org>
-	<20261211165911.dac15802e7026937@analog.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EF3j2z+r
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4b8587b395aso824540fac.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:47:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797036454; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QYGJvdlzWXncnfXurRerifYFJIjLM2HsiwcGMWbWgQIZ/YLCFzCnkOoKzmy479hZLe
+         Xegtghtl4JGcf1P04qvxLdQF/H0LlhwzmU/r4yWmurnd9bL+se4iIqh3vCME23bGOHoi
+         7Rl9J+VbvXdQnUc7WLvCaiH5RT2IzmPimEO/3ojnEJU36SCQO1RlLSmdOciZX9prCeW0
+         tentCkd4caJeMsnc14Qds6p6XZYYa6SXF/LB608dw5SNebbZ897oGuxuav1zi1agZQLW
+         hflbk1ps6cYqVUiTRBYLVfHHRM55Xs1QRn/Vc9500GXrlXEjj0NSWFNun8aKl5qVKyN4
+         V4ig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=yA+7K8p+YBNhUDq8Y291nbfhbSatJg+BaJcsTT4JV2w=;
+        fh=ZfymAYU4GuuHb+5l9HdRdFba2spcq/D6UCFFyCxlwgI=;
+        b=V5haN0mTRfjTBi/e87lVSe6nadx4oiOCi0nLRdRP8oPVPOHKLM2uOjp54Q1jmTZwn2
+         Sr4ZmRD6njEyOfw3LYSbWfZzLka9nCpYxavIry0OFGR1Yt/ovq0xzZLkTEoiLBTdI9wn
+         xgoWoRo/kzH+Fa1ySXaAU+uueafMlc97vUSXBtzzAGtWX8bgDocjKBAkqDUSli8+fKSD
+         1pUAOxJiMJ3zJMDcCT5VzlWtcRLoSbPTqKy3vnKC5tgZAWoER7YhcEbxqIfx0j7akxbQ
+         YBIkMKG6NGGiP/dqSYMcVYw2UwH2kqOWj4zPYJ3oEd5y/OZPs4BGDYyRzD0UKTkrNpDj
+         mbxg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ikotaslabs.com; s=google; t=1797036454; x=1797641254; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yA+7K8p+YBNhUDq8Y291nbfhbSatJg+BaJcsTT4JV2w=;
+        b=EF3j2z+rKaVewsfTdKgJV9eK+uQ73N/KdYtJbzzGQ9d6n8aU/SpmyQ9zsSybh7FSbE
+         Ca3atkCJ3SgwD2xbckqlMC4D3/KsK3HurEHnOhBHFf7wSIzH2U7mpSj4ePetl59TJ8Wa
+         mhwqvcNFosPYcNRjSun/QhxUaaHR+r6PkW16vJPRN3hVDzH5beTy0nisZqxCrsPntuBS
+         Udf5uPcehXwNczM/TwLZsmYGkLhtkBZErvVzdjgYtvXHpsRr7baDSrcQFDSX9ZdqXpL5
+         K6Ltx6lXCukhWIJSo6guo9L/BhWsD1J/WWVII3DC6EwYoVuBEOncuLmP1/j7Wsr2l3p5
+         M30A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797036454; x=1797641254;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yA+7K8p+YBNhUDq8Y291nbfhbSatJg+BaJcsTT4JV2w=;
+        b=kPrzlxR9BoN+K0SXO/neY7bo9xjo9Mf6WuVrGo9tqG8Ywx7MDA2ry89s2aWbOGVHyS
+         HPp7+1WfeguvFE1P/vXqBzRhyMQ9TjgMBitBvsc4igI9zrSleqFyPRVkucJb3goi4onv
+         KxrLf/3Kh+PNczn1i7gcwII6gKhEKO8cc0ZsLxSJN3/oYf3VkyXRJkwkuEbKBlTcnWYa
+         uqlzWAPqZFNI2iSI7RFqaZve2mjbm8PXrWgFIKypOMph6t99+JqIEMX/RZgzGqnNPXQV
+         OG3Uo3zD6bFNUGv0/3lafxmFrdx3GhWvfLSkUQWOx4YLYq99JKYLfxkbjeOeYXx1AEYa
+         aB4w==
+X-Forwarded-Encrypted: i=1; AL+hErETetlS7QxWjsCizSyezN4rmA2NdOSEktAfabDUQl1HLkvLwBciOBn9f/p6rPnMjsjAJsPThKE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uUAY02L5yqvCNR12KdbC7PWHypfBKiiBAQSlYCougQa29el8F
+	pDftNKgiPkHR32jJBYe9mC29gBV7eoLRz52Jb6XRXQm86fCV7Iu5bmunKN9105rnp5tTKfYozR6
+	a95jwFw8OImF7qWCZlEwxs+GpicnbfVvXRCSY624SwKE=
+X-Gm-Gg: AZFdTZf0b3RUlnL4TsB+sSRx1I7tFWqSPqhWbZiNd+kbMZzCewRj5/thGEptW34ygG5
+	wndu5sIi3i8gOD6TK8MN4IDLILG3matfkcyC4/IO3movbgmjDVeHucQk1T+k/5FHLoqmUosoQW3
+	5nfO0Rhu6PpZ2z6ftIsetSaO6gaVmDzbMfhXntQ+rzK9I2KKGPAas7Cc+jCoIUQ64pRe584G+uq
+	nnwzUGG0qn6yLzjvevGV3sBVR4gk5fYY3iLYpiNPSKjFclpHsWrB5DKRSzFQrmABLPsEqXDqnKr
+	6Cnhe33za4/+wbkLWFkjQ/AEDkKHZI+KYjJneRxLcWN7m0jtZPnfEm4xtZeI+vG4CYsQP4e6rKL
+	2RbPDHZsLtPJnBwhHIvA+uxRxHeBv8uXT5NRpr9fMWZwtBzPgC/w2rTZHoOXG5YLEn1AelR4XTa
+	U9X6U63WqrKSU3fQOoajxb2LyLfBFJCFTmQn24n84kkE60cu9KDVbW1OCmyXicIO2t2eRHlpqVj
+	bVFehDxETkb
+X-Received: by 2002:a05:6808:c16c:b0:572:75e6:1cf3 with SMTP id
+ 5614622812f47-57fc6123d0cmr5219920b6e.35.1797036453898; Fri, 11 Dec 2026
+ 16:47:33 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 16:47:33 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 11 Dec 2026 16:46:57 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,34 +109,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 11 Dec 2026 16:46:54 -0800
+From: ryosuke@ikotaslabs.com
+In-Reply-To: <axtNxp6WIfuV-BAi@chamomile>
+References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
+ <axacyZjVlwiXcSE1@chamomile> <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
+ <axcTvj2FjboxVP8A@chamomile> <axdAAx_O3td6Syw6@chamomile> <CAN2NGG5uWSPm1PmstPg2kpgtzyJyS4Ekvo4QWcS3ktsMf7FD9g@mail.gmail.com>
+ <axiXHpAK8oAX9PTA@chamomile> <axiZTO_TLTLVof_x@chamomile> <CAN2NGG4zJG7t6VCUZM1UTYP_PFgbGQHoSOxrW8uJ-hoddRQERA@mail.gmail.com>
+ <axtNxp6WIfuV-BAi@chamomile>
+Date: Fri, 11 Dec 2026 16:47:33 -0800
+X-Gm-Features: Aa3M54pgCbs1Gkff83NCK_UFz7PcWUJUhVk2Vejb78TmETkmRX2du9jyrV9Esu8
+Message-ID: <CAN2NGG7ptVsTFq=CntwfOfYuYsf6FB=rO57UkbFcyWydWrSo5A@mail.gmail.com>
+Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
+ header offset
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: fw@strlen.de, phil@nwl.cc, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de, 
+	yudai@ikotaslabs.com, satoki@ikotaslabs.com, yuichi@ikotaslabs.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 11 Dec 2026 16:59:11 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+Hi Pablo,
 
-> On Fri, 11 Dec 2026 15:29:16 +0000, Lee Jones wrote:
-> > hx9023s_probe() passes devm-managed data to request_firmware_nowait()
-> > without synchronising with hx9023s_cfg_update() on subsequent probe
-> > failures or device removal.  If probe fails or the device unbinds while
-> > firmware loading is still pending, hx9023s_cfg_update() dereferences
-> > freed data and regmap.
-> >
-> > Add a completion signalled on every exit path of hx9023s_cfg_update()
-> > and wait on it via devm_add_action_or_reset().
-> >
-> > Fixes: e9ed97be4fcc ("iio: proximity: hx9023s: Added firmware file pars=
-ing functionality")
-> > Closes: https://sashiko.dev/#/bug/linux-fab76b8c-543d-4995-a9b2-515c1cc=
-b942b
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > --- =20
->=20
-> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Same as for previous. I'm queuing this up now on basis it looks fine
-to me as well.  But I'll be rebasing on rc1 anyway before sending these
-out so happy to get additional feedback in the meantime.
+> If you allow me make a suggestion, I'd follow a similar approach as in
+> act_pedit to make ematch matching on layer 4 more robust:
+
+That makes sense. Addressing layer 4 offset handling in ematch itself,
+following act_pedit's approach, seems much cleaner, and I agree it
+should be treated as a separate issue rather than adding a workaround
+in nf_conntrack_reasm.
+
+> I would really prefer stop mingling with the transport_header from the
+> conntrack IPv6 defrag infra. I think nf_conntrack_reasm should really
+> do the minimal adjustment/update on the transport_header after the
+> fragment header is removed, as Dec 7 v2 does.
+
+I agree with keeping the nf_conntrack_reasm change minimal and only
+adjusting transport_header when it is already set and points into the
+moved area.
+
+I also saw that commit e048a66805d89abb1694a6cdb3353a0ec2322792 has
+already landed in torvalds/linux master. Thanks for finalizing the fix,
+getting it merged, and for the credit.
 
 Thanks,
-Jonathan
+Ryosuke
