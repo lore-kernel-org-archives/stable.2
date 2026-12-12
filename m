@@ -1,46 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083639;
-	b=nAttt4eORUerahLWHfAYRD1lIGPpQgqQoS6UvuzBICWixfFrbxKTXkb80PJ7DF5amY8O
-	 N1cPv+WobO0FpHn81feactZKIlOypZrG8FzpdZsrHNFKkUYqGnkVi5Z0dzfcAs/pj5W9m
-	 GVfHQVApV21zdN9/ka2XrVbAXCq32nqJq7FUybsDCMWLsFisPgSgKnfLQ7bTFluAdLQov
-	 POVTF1ZG5vZ5jAJjB6aCzwJ4+rG9/ioHeTi5WzyBi+6vM/VJEu6IrCjE+9i0OM9+Ez8rq
-	 2GcBFZyxyJslpNrBLwO6EQI0SqUjlOADNST8QR8zVi++d7A7FuR3ArK+PMILQ/hWUEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083639;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:In-Reply-To:
-	 References:To:Cc:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
-	b=01vgOUAS8Oe3Pru7ysCW37r4NjmA3SawdAsktC/BodqRDW2DR8LJkzhN77OHPit3cDC9
-	 y9i8JhwZj4FUru1y/IFliEA+N+O8lALPGJPwC/tdq+PrbWsS2Ifh0GDCZqX+CJjNjc5cr
-	 FYFtk5Ki2m66xWTNGOnpFzasxNpRPZ6FYr9dZOAebkkUaVFwKNRWIRRm9oFRUx2ySGIsd
-	 bXzBb7hhSGTZF0NS5nafm3fZlerw00W+0h7TBpPylMuPJSmxEFP8xTDBU5OERXtBpEr5d
-	 5XwOWFNumJ7wunzxxeJOKNLHDJrFLiDfj4SpevoWwpmFiC/jnubV2hvpKVSgaS51N+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797084144;
+	b=lXtnVQTEUv+VrnwkF/HYWvnqEAStPM/QvdXRa3oVJsIiasSh+2CpjSClvfC4Fb7bYVIX
+	 OG2W4hYyTKtUal9yaqq8ojT9qJrOoxp/e+Lyw9Fp9oMgNqLJ8AOk/pbx0OvdckV9jzEOz
+	 MJtxYLHku7L6gVawhhsbsvYVdsg76VXJpXTyQf+caLmH7WgxWrZPg/zTdhAd2eW1eTTE1
+	 OXPpoEN8ybDGKNPVLkkUBYwCpiNlNWHQpJeFq0quJjMBlLZJ+FF5Mlqjha6iVxZVSemin
+	 pK9kCsGNmFSN7KDF4NlQnZ4n5FgMokFlJ3LLmBkuM53DFO1tRKb8ZYMaEzkG2a1be4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
+	b=C/GjERIJbSzHiK0OOf7t//bHQ+SHpsRxD9sppM7k+AVSvKyucnOeiTBu0S5mXJ5jk+Nj
+	 u0fp9iJM1x9tM5TsROBLNbp3yGWszuXWI/DMJCdrMKPBqFKOq1JunNCDOPKWNTFarnPMW
+	 oGwI0829aBdu41IsIv9dEMORBejnMmTg8V8yj143cazk3fmQuGhr5uKzB8NNGcPow2mv7
+	 ejHbDl+taM+WlezYOKlxZNo7YawRHRQr64trNKXtxuJG57eIk7/kkNgQbqXYdmmScfl0u
+	 bc8dc/CGMyUhdE8Iy4QDzyIJSPpUDxvG4O8r6L0nKxtxChL5yaGqC3StOlW8HyFF9ww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA328606A32D;
-	Sat, 12 Dec 2026 13:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA328606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BE4606A32F
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BE4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=clSUwyw+
-Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe69df;
-	Sat, 12 Dec 2026 21:53:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sat, 12 Dec 2026 21:53:55 +0800
-Subject: [PATCH v2] iio: adc: vf610: initialize completion before
- request_irq()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b5f67966adso16415457b3.3
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:02:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797084143; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kaNbmVWJ3iomPF1EfTYmh9sb/u3NOsNKoJPD/o618TIzNRTWqMtQ4OEvJEKHDXD5ST
+         59RvOHS37e0wAL6AZ2ucsthOOPsU9eLeLGZMAXPeAiCRc3aMazJOk4gIcQw7cqMF3Y/t
+         OzgkynXzg71O+ybcheGbD85YR+2pw/QVlAYKxxx8UrJhSV0NR+tAaOsuZLzSeckAhsSY
+         22LQjYpp7YiyHylyBv5cYhB68NC7Iu9uYKJh+0BesGM2zFBL4kWdNTm8htGfVIZsxcuv
+         t+y6sxipskiePwQ92I4mGMzNdOLEJ7ibdqoBQ3d87PMbF/yWQ+R3JJ+a1lZRNOIdPTvS
+         xb2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
+        fh=dw7LSltLCaG2wMpBmaGmR3em/2p+aLR+yCZPHBQo3sU=;
+        b=ejZfdLp/9xTZUA8JVhnmOpKLvLqxsLM7EYq5hxy9PIYfBRza1R6f4xnoVgsgWhpzGl
+         mb5JRkJm8Uo8ayVrf+hOU33qvqYFWsE7dH+eFPcrLxHESDYEBVtN8QRlge9XTp6R42k5
+         F98gEsuaX+ZEvELa9H69q67I7m0ba+cJytXmP9xMZTwpsXCvlXYKy94FauksIf25v0aw
+         lvdKtL6MVa4QNaFMcMxSZYdnv1jEf41q6UFhFm93RiP7JI3hIJaXiZ1Vr/vw8/2rajlk
+         COD3ywhpo2C2fpST0rpjsjhuoMSLmQRhBGvbDxGFnomO11q1PkE4aIQZuAgdds7V4gUx
+         lTAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797084143; x=1797688943; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
+        b=zVRsZ7CdsunkR8WwqZOTj8Al+MGniZLb3zMMEt8AvAUv3OQPaFmEuOxhOEd77zi362
+         pi/1Ul9lSbm2Q6kSDbPTlx2YRVuZ4jRUgGGoYkWl1I+tvdSBXLRERVRTZSEr7BBGpSAa
+         VvWJKufF9G9kjXLuzDgIX3sja7PTkhbzZbI5ldOiONVqYY+rwnH/+wzgZEZY5MnOjiLW
+         9niLHLg5Z73jdFaQ3RpdrFCQYbBHopSFAMqElBZxwicGLtbKoOyoq4BNrFKejT2aNaOA
+         549+jUgRFVp4Z0QhJwwSXROSaPpd2dRIkWGwysCxIS18SfHB9na+BkRIFIODQOc5KLuo
+         iMew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797084143; x=1797688943;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
+        b=dq9eUx/zJebA8vcHu90eCjzbjE4DoCPSzF+saGh4r7YI+7mljLfuOw8s823dpi8im3
+         PFAmSm/oPhA5wLsq4J20Ctt3bfBzxdv6eeBzsnYI14KU58ko+cr8rjK19fsv3vfLO/tu
+         CBXzoHt2PNsB+MlHuJSyV3iNU46eKjhmubrsSHOaR8KSmYBOaXJyWlwQ+T1LltayYpf3
+         l+nRzTwOX/P1tdCpI4+0N0iUjC1eY4fd3J+ZfObCZpF7AZDUvgmXdSyqbAYK/NbMGk32
+         2sNv4yv7ZxqjIwfKGKzsz8jM+jBxXLgeyddFQLvRsgefDzmHRRxqHMSvUUm/08YnLYX7
+         M6bw==
+X-Forwarded-Encrypted: i=1; AL+hErGOZ832V3QfsK0lG7V/CATzzagdcaTFZTer/oUVHb0Wq7Qxguz17nzmyh0YBOKd1CBQc1vEO34=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcwvqJ6LmhMi9NB5OALjFlLk5kTeBG7YnTmFGA41kzYXdkSc9V
+	CZ0p29BJshS51LthyHW+xcHneis3y9WJyNKNebJM29KmkDEiuetLZIzArE31xCM7OTdnYi1/BEG
+	NwklJB9hSigs+5gHfTjHNVNLz1QcxLJg=
+X-Gm-Gg: AZFdTZer1w1G+mbRX3ALTPiNi5Dmq8UViILojPmS8bsJ117xsV35QrA8IIR3feBRPtk
+	fdJizna1+0K5vM9MzGhUZLAU/ZEqVnFeqKsH0IsUkj3pfrCJdDHunqv6ddZn0VCiUqX0+WGa/QH
+	xnG3tVAwevniVB7r4vyc6TSNpEVKL7RC0wHApzGBt8eoT/ofLknPr3fkQuRPsHKWhTCc1oo1yWd
+	jc5CvwjrxJ+4B2te6/82pKAIaXrJcN5y7ASiinnsyQMcxDAdK9s+1JfsNbJAJjNkoU7vZoVKMtO
+	x5hBBsXYZoWo7sSJQOBJqGnUytanFr9D2+/xluMKqiAGxzmG8bVi3chTX2iONWzRfrbJIZTT9FZ
+	txxBBMvzU2LX4YNxkTVDPY72Lqpgi5JHFu3XHEbA=
+X-Received: by 2002:a05:690c:348a:b0:8b3:5b88:a21e with SMTP id
+ 00721157ae682-8b77781fef0mr3437207b3.31.1797084142944; Sat, 12 Dec 2026
+ 06:02:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,147 +103,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b188-v2-v2-1-93da167e98b3@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAPJRHWsC/z3MQQqDMBCF4avIrJvgTILErnqP4iLVWIdClMQER
- bx7Uxdd/o/Hd0B0gV2Ee3VAcJkjz74E3SroJ+vfTvBQGqimBglJvNAYkUn01jZK18qOLUJ5L8G
- NvF3Ssys9cVznsF9wxt/6N2qlW0WSjNEaUaDYk/Vj2tg94prk8knSDUn2HrrzPL+Fju4fowAAA
- A==
-In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
-To: haibo.chen@nxp.com, linux-iio@vger.kernel.org, jic23@kernel.org
-Cc: dlechner@baylibre.com, linux-kernel@vger.kernel.org, nuno.sa@analog.com, 
- andy@kernel.org, stable@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26a881b1703a1kunme9fe067711e15b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGB0fVkNKSEwdGUNKHUhKQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=clSUwyw+D2luuxBtN1JQNyyrEGIE4AcsfwfScPGlXtlbRRz8cdE5uGc0bS8B7lRKhbWtngxWBxx4/kW3aLADp5I8Y2WUUHmx5Fy88NF55y7fr3dbnrIveiQ6QPxlkXVf93n5HbjENtsphSL2GUXkzA91QStlA0gCpKSLKSIMvQo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=M/QuzVkJgOGEGL+XyIx9TuUZOXzBasjjtPe2/1fKONU=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+In-Reply-To: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 12 Dec 2026 23:02:12 +0900
+X-Gm-Features: Aa3M54oUXo4NBUJUyG67hklUZI14j40b58XhGuI_SBXrPNY3QoyygQQq_BUDGMs
+Message-ID: <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
+Content-Type: text/plain; charset="UTF-8"
 
-vf610_adc_probe() calls devm_request_irq() at
-drivers/iio/adc/vf610_adc.c:849 and only calls
-init_completion(&info->completion) at :880.  The interrupt is requested
-without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
-the action and starts the line inside the call; vf610_adc_isr() can
-therefore run as soon as devm_request_irq() returns, before the completion
-exists.  The window is longer than a handful of instructions: it spans
-devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
-regulator_enable() at :863, devm_add_action_or_reset() at :867,
-regulator_get_voltage() at :871 and the device-property reads at :873 and
-:876.  The clock and regulator calls take mutexes and can sleep; the devm
-calls allocate with GFP_KERNEL.
+Sashiko's review raised two points.
 
-info lives in the private area of devm_iio_device_alloc(), which is
-kzalloc()ed, so until init_completion() runs info->completion is all
-zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
-is false (currentmode is still zero at this point), the else branch calls
-complete() on that zeroed completion.  complete() takes x->wait.lock and
-calls swake_up_locked(); with task_list.next zero, list_empty() reports
-the list as non-empty and list_first_entry() yields NULL -
-offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
-try_to_wake_up() then reads.
+Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as is.
 
-With lockdep the zeroed spinlock is reported first as "trying to register
-non-static key", followed by:
+Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the SW
+cleanup drops the GEM reference while the PTEs are still live, so the pages
+could be freed under the GPU.
 
-  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
-  Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
-  Call Trace:
-  <IRQ>
-  kasan_report+0x96/0xd0
-  complete+0x5f/0xe0
-  vf610_adc_isr+0x184/0x1b0 [vf610_adc]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  ...
-  </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+A proper fix (an unmap that cannot fail) looks hard, and I don't know how
+long it would take. Until then, I think we have to accept one of these two
+on failure:
+ - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
+ - free in SW as v2 does: less leak, but a possible UAF.
 
-Without debug options the same read faults: 0xfffffffffffffff8 is a
-canonical address with no mapping, and on x86 the Oops in interrupt
-context becomes a panic.
-
-Move init_completion() to just before devm_request_irq(), so the
-completion is usable before the handler can run.  init_completion() reads
-no probe state and fails never, so the error paths between the two old
-positions are unaffected.
-
-An interrupt that arrives after init_completion() but before the
-calibration starts can complete the completion early, and the calibration
-wait would then consume that stale completion and stop waiting before
-calibration finishes.  Reinitialize the completion in
-vf610_adc_calibration() before enabling the calibration interrupt.
-
-Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Changes in v2:
-- Reinitialize the completion in vf610_adc_calibration() before enabling
-  the calibration interrupt, so an interrupt delivered between
-  init_completion() in probe and the calibration wait cannot satisfy the
-  wait early.
-
-Link to v1: https://lore.kernel.org/r/20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn
-
-Testing: v1 was run in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and
-lockdep, with vf610_adc built from the kernel tree source, a stub platform
-device whose HS.COCO0 reads as set, and a 1000 ms kretprobe after
-devm_request_threaded_irq() so the IRQ fires inside the window: the
-unmodified driver produced the zeroed-completion report in 6/6 runs; with
-the v1 patch the same run completed with no report in 3/3 runs. v2
-compile-tested with default and W=1; v2 runtime negative control was not rerun.
-
-A reproducer is available privately on request.
----
- drivers/iio/adc/vf610_adc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
-index bcbeb482e714..ce22e00df244 100644
---- a/drivers/iio/adc/vf610_adc.c
-+++ b/drivers/iio/adc/vf610_adc.c
-@@ -302,6 +302,8 @@ static void vf610_adc_calibration(struct vf610_adc *info)
- 	if (!info->adc_feature.calibration)
- 		return;
- 
-+	reinit_completion(&info->completion);
-+
- 	/* enable calibration interrupt */
- 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
- 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
-@@ -846,6 +848,8 @@ static int vf610_adc_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
- 
-+	init_completion(&info->completion);
-+
- 	ret = devm_request_irq(info->dev, irq,
- 				vf610_adc_isr, 0,
- 				dev_name(&pdev->dev), indio_dev);
-@@ -877,8 +881,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, indio_dev);
- 
--	init_completion(&info->completion);
--
- 	indio_dev->name = dev_name(&pdev->dev);
- 	indio_dev->info = &vf610_adc_iio_info;
- 	indio_dev->modes = INDIO_DIRECT_MODE;
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261212-b188-v2-caa63403af91
-
-Best regards,
--- 
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
+I believe either is better than the hang we have today. Which would you
+prefer?
