@@ -1,96 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797090066;
-	b=wiu14XCbOfGv/TGLqdZXnf3f33clC/MN5P9sYJpg20CFbRIyYS/It81uZkaXrlTXM0UY
-	 VdbQdcrTBMayyucuWDIKWN5cs2VwO4okRSeT4R8g5nhNIhFuKOATpZuYRjblDboq+Ztk1
-	 f4iOdPwzhKtxYA/4eUhHpXJYh+XsEKlYKyumlCHHVTFPxdLhsR9dgSGfX70qoJISi96lU
-	 2BQprMHYJgL25Sy9QyxfsYAXpmOZaQxV1Xzb271/3T/qoFjH/DX48T+2FtZSs4ae42zpP
-	 rMzyo6du4UT1hYAkMEKl1cNt7HUtyCmWXFsTv0yL5ooyC+tYFI0d8qnQaFLJ65YPmCA==
+	t=1797090075;
+	b=0KNWHVxzRcU7Z29BexW3sWjcu+n7P7XHbmrK4g47drlTgh65yXyy4mHo9Z4D6XYetZsa
+	 tuwBO08UN2tGnA8vx6a/GknMAoi1DBgByD4yyMdg1rH92F+05MbwFj/JQxgqGyjbqU2Q1
+	 mupvo4BvLeVVHwiHWXEIzGn7R56qnTl58Njcak3HuaKs3/MHdh4tOxgBjqdKjpCc1o8qH
+	 Gza8uU5Mtmt0DZriCkqP4sRU+BFb+FVw2IBHye3xVmQL4y2TFSq+Txbt1aKjNAXbgGwed
+	 FQzZ0BMgPpiw+qf+30LPzt7/anW5LEGKSVRxxnrJs2Ygg5HlTmy9Csqy0eT7a3YSd2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797090066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
-	b=Vc9SZ0GutRx6+4bRwuSJtxW1rqbEiSEJYb6wJ4s4MWdkrF20KeQ9RbT5Gkt8WvFKtPB/
-	 7wWQDwBIXI0VccGNAXe8ccqUoi+3eddEIp/z4CuIoqW3MUpG5nPhP+S8Dn+aJDhFKjRZr
-	 Jtc29b0jshFmynXZRvIJE5dUIK6/RzM6abRgVBmwe4j68TWfTtAM6LeokGNBpqdqUbpn/
-	 tXo+HjdpCfkQdFREA9FCb1FvdNReb7E4ZuXDljSI+i/1S+r5GH3vic+w2FeLvw32IERt9
-	 8/DAGR5MC7cBbGvNYTri8/8YSNbhmEOu8g5ax6KqQi0RsFKoKHbUdAWb2PgSI3GkghQ==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=yQZqeT32XiYIsT55jrBVxQn3HlpTirNOnUr+PawK5iw=;
+	b=paxLvuszjWbT20QnjPMRR0VxsL51nl6dHP3SmEzNkjLozhhiYHoqzgtxqjmYX//tVcgH
+	 +7AM4IHK70gvoGPKg2RLFU6BFL544Q7SLtRFmDy9D/d1xqFmOQLVwuT/iSwO+/8oiOAc7
+	 JDqoG80sTKtKI2IQzYOEK6mNLYKEjuIZU8b331Qp1C8JwbfSKzq2TvEYrpHOGwh6EcsCf
+	 zQmI7SWyOsp2N1hAt1uJ2p5R9JqK0e5A2RL17yhkDGzcHiKgaAYCilX2P0ovPmcRAzRdF
+	 bkSAWxsVmzKbF/QYRagjnHYK4LhLZ83K39IsLT3xoCVyJaC/gm16kST1QfaOLJFDD8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TA+uHM0c;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6Y5nhd+;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F04606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5F04606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461F2606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 461F2606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TA+uHM0c
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso983241a91.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:41:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6Y5nhd+
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc36c77d2cso1877905e9.2
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:41:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797090065; x=1797694865; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
-        b=TA+uHM0cMJIaqXpnRCuH/2n4xGpZp3+hZJYeTIxkaIFWl1MzZbB9pVSE0ozbTQSgMw
-         fmErU4gWl4pqeEQGKr5iP5XIoDNcVgt+rvTiWW8MjgQL7nAdhrjcECIin96nCq4ztQz8
-         Dz7+j0pb4e8rHFHM7LOOD+0k08j++mcJ3DrMhz0X11CXCOPWJrDNOykwOa+uC2ASS+4z
-         K7iJreuRC6L0oth3QTIWBRu91lCS9Uvwwulr+ALb7zb8FWqb8rD1BWkH2A+4LVErejQs
-         VvKHoq/NLo1vPGO9IPBdUyxCNEVduhCQq66mrdUTy1UhWYwV8DUVpwhcW6ZYs+Z6MMtP
-         EW6Q==
+        d=gmail.com; s=20260707; t=1797090073; x=1797694873; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yQZqeT32XiYIsT55jrBVxQn3HlpTirNOnUr+PawK5iw=;
+        b=B6Y5nhd+kgZxMDqmsTJdnSovMyTMQDfQxBhHU8L5mRzrQT1fwK/MS6WyZDhvBV4Yze
+         QmMODOc7w4Wfn7eGfewRSBx8qD7fKHpXipwge9kp+L4MoFe8Rz7jdlnc1WzPlwDcDVAM
+         fFdZA68HJD5PAe8tjwibAolYtiHEV1/M87SyGHAVtQSfwQ8remn8YYcU8C4BNFetfCrf
+         QYWgfUVNL4FLAqHgrVDaGeqSp8PB/0BBAEOG08QRVL6srz2Cxyi+nZghBnPw08c5CHvh
+         x6ca5RHyaQ0J4pUi4XaAqGpTo1T1hhTKRWWdZBc8v/O9mI+TqY5z+KgIZ5CZ9bYZDMGm
+         yM0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797090065; x=1797694865;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
-        b=WVcoGbjUxxSfzVbDcReZttTYNXqwmYpLJ/s7vyCj3Y4HN3CjgTr2h7kyHkCOE7hRkG
-         vBfG8zbwjCvRWyXhfVw48pRWxrhn6g7YunsYk1u3URJ3QDowac6H4GLsiKNvB61KbN/P
-         9mLRuXueFCPK3cI68z1n41DA2AVSNPsp8jFeH1SNo9oWeyYKq879UtBT81FbfzO+TBmm
-         IhIzlUnhISEmT9RU20v/mx1xtAZTTdXpeuvd/scyX4MPajzTtpeGmqw42blvmTlJ/qhJ
-         kXlhyRQEG6OXh7Re1bcukDTQ9QqxPyz2P4eUN+pItylxHk5o7rTHQLjoKpXNwpKe4gAl
-         XHEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdJeUc4S418V0Vo0Agp1MtUn71YYxV3QBOTFc65mgWDbLlwrt3B7cXE5Y8xqgtoO5wIZr9X2A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEVld5d06oS6H8xpqMTjEzcbW5M4H0gvzEWD/cUJYZDyfIqRei
-	ogFgqgx3OcsYGosTNjtYVOJQ5zHpN6mPqf0ysYcWXkJFHZnMrGkl02O+
-X-Gm-Gg: AZFdTZdQcQySqh2LeIF3HKRfHJALRXWDz4GBgLEDHkQJiHZFMey1wCWELr+bE+y2hUd
-	QKOPGsRcwvOE3fenRo/uBOTZdCgKqW7GInHNQpW/SXx25QEGGpsb3eMuxfUzjXF23xRYZrZDJuC
-	63LfTxZKsEMjc2lwzHjrEhiky0wtkUqAOXlzGe4A6cVB1Tg0zLi5BLKNPfQ9jgWSdl3XY1o+Jog
-	/F8O5Nh0k0lfiWF9mJ1ETU4KRq8xCDLGsdgx9kdN/1QbxtTbvU+vvNVD+qZWA0lczFIhJjJmpxZ
-	aQKm3uPdUyrAqUci25IL15h4XbWInTyHxbXLv64Kx9L5kmEzY/tKnwa/qbmoRMGqQhHH3Q89x7t
-	ycZ0M3+P06iQK6l/J9tzDyVieuK3O0MmMnlLPw2LfXeCS/d+d0iofJ7QMeQU5CQpgJxBIZI039w
-	XLVGFHbcgrVh6IlZX0HFj4PXs+4Jtg1Sfm6kRysURNtWt0gYDzbiBs6EEtcFE1Rz/+GAwSvyZoe
-	FazbMXMlqLR0P05cPjTIPaVuL9bxwgGlJaN4IkqnuDtxJnECU2l3XCWYXewcZHxDL7y+9A4IdV9
-	+6MHQuM9mRLe25N9jyiijma053++yyY0
-X-Received: by 2002:a17:90b:2d07:b0:3b0:a3eb:75a0 with SMTP id 98e67ed59e1d1-3b8ea00e7efmr868632a91.23.1797090065276;
-        Sat, 12 Dec 2026 07:41:05 -0800 (PST)
-Received: from ssy-wujie15pro ([43.108.12.247])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm8796238a91.5.2026.12.12.07.41.01
+        d=1e100.net; s=20260707; t=1797090073; x=1797694873;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=yQZqeT32XiYIsT55jrBVxQn3HlpTirNOnUr+PawK5iw=;
+        b=S4bbTVEeig1dsK76Qqr97RWMKdQNZGAdt/nQ1ohhYEDGkovfYsFIx6uv/SIbDiUOyI
+         xwzmOnqQTiJms2L1o+WegPQV40nyPyYkliUrQBSckokTRdAuumUZS/pDqrdty9U4ZnzF
+         m0f5RFKp9G5Lafjg0sJlTXlav0x/PhF8qSmn94B0dHdm2teg66vAZOBAZyFjoaIS/4Tp
+         fslDmkdZ+M8RykJzKx0vDjaHmJOlZpCHQceNSeAj2iek4y+EC4nPbAzQWIXB//CfBXaM
+         khw1pn0G5X1vwbzAN+LatmgD7/iGktWxZnkC6NTYPFvCunwmqJpxp657T0B3gjCwVPSO
+         OUKw==
+X-Forwarded-Encrypted: i=1; AL+hErHCuJobiofF6HPY9bLq13LmBEHegX1bEY+pxlWtN/yecJxM8e0a8fuzdV19A3je380qlp+nOks=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9FY8VEt0k+QpKquh6DE0Q6atYMcsAR6dh77Dh5whcMXgk8x2rA
+	5s0ADGNRSHXB7Nt8sVlOvZ15AF2YDYMntHax3Tzk+V0DTOvna1/5oC1H5tCxANZpM6U=
+X-Gm-Gg: AZFdTZeVO283M4LUJ9QyWao9aO3nAMEtqBwosQVTE0TLlDl2/bi4x2iKuZWl6/y4aiv
+	edxlTamnFgiqwv5cSS9lz5NAcJoGCwS1UfUMTZonmT+rYgSbQ3tI6k6dJrvZZ5wEA6wYd/vsrOy
+	xN0HsuxuRzTRRMUUUrt+yJsatrVPGrfSRN/yeJ8xNOcduawNZYNnHq0uHphw8Qe7FbXOCG8BUx9
+	S93kR6OVaIER1ymw3mgkHBk5aAMS14fj5XFtlRN8kMkxuj11MUsWpKQwCe89R5RnJEohP9T3LKw
+	ZhhIJndjKy3IATVGqznHWZyj3SAdXGI7PR7EKA7dpA4kdP/2qvb9IjZb5juHxlzDMeq2vIbEERQ
+	VmeHKKDNb1RKhdtSjV2v8C/hZdSNVFNJU7UAM+vR5Dkqh3kgg7nJYmK75xQ5+kPK9Syk1JRt/0p
+	DhZ5wxDlh25Djl6TwWoyTn+KxV55gFs2jH6mk7b1scwllMJt8VU0jSsWeEesul+OqQnjW5AyweA
+	v9RbdABp7wbo8q50wkASR6ynGkagaHbnImvTe5BeLxmwDpvcx3kJTnW54vFphFV4TU/lSuoSv4D
+	3AeGxPLLrnc2TtfdTmWXR6UDY0oHK+0Murn+G/3W7dFu/DlKKroVfGMWITca4SznDpjT3+75/Jd
+	TNuTV3yvY7MGDwJYYhMRUkUYkk0TFCBcMLuvW4BHTVA3nm22v4+8k/w==
+X-Received: by 2002:a05:600c:310f:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bc34cb7b7cmr36232635e9.1.1797090073448;
+        Sat, 12 Dec 2026 07:41:13 -0800 (PST)
+Received: from [192.168.31.84] ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70df31sm178926425e9.2.2026.12.12.07.41.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:41:04 -0800 (PST)
-From: SiyunaSun <a879650736@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	SiyunaSun <a879650736@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] udp: gso: preserve outer pseudo-header checksum for non-partial GSO segments
-Date: Sat, 12 Dec 2026 23:40:45 +0800
-Message-ID: <20261212154045.56798-1-a879650736@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 12 Dec 2026 07:41:13 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Date: Sat, 12 Dec 2026 16:41:13 +0100
+Subject: [PATCH v2] platform/x86: lenovo-wmi-other: Don't hide zero-valued
+ attributes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,76 +93,185 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2O3Q6CIBiGb8Vx3OeAmbiOuo/mAcmXkigOkDLnv
+ Ye2dfTu2d6/lXh0Gj25ZCtxGLXXdkzATxlpOjm2CFolJpzyknHG4KHfYHC00cJr0GBDhw4+6Cx
+ EaWZUIENwcJYoqOKKikqR1DU5TMFj51b/2M/3JzZhL98dnfbBuuU4Etnu+2+yghVFlYsyCQUGv
+ XQTjr2NRqrFGxk5F9d2kNrkjR1IvW3bFwaxLq7YAAAA
+X-Change-ID: 20261211-fix-lenovo-wmi-other-zero-valued-attr-5ae70d2d078d
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Kurt Borja <kuurtb@gmail.com>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797090072; l=6831;
+ i=karpenkovladyslav227@gmail.com; h=from:subject:message-id;
+ bh=FbEp+SJ8btycYpL8eONDXDUVZi6nxEHZJVbAAZD1Heg=;
+ b=Q8nIhIif1wTY9VYVqBB275hgWRMGd5zSvem9Q+5AkWwAJIcTL/ihJOZxhtac7fNrMPHTIAGLt
+ Y65FIacqGzYAbIQI29ZAttMEdUROcufkLyaOyAlU2XcMVYPbGaRT3J3
+X-Developer-Key: i=karpenkovladyslav227@gmail.com; a=ed25519;
+ pk=w7IGqmD9QlFJxWxRLOSj23do9QEIuVMCQHSHtzenNJI=
 
-Cross-host TCP performance tests over Geneve showed low throughput.
-In the test setup, a veth pair connected the gateway network namespace
-to the host routing stack.
-The receiver dropped packets with UDP_CSUM. Packet captures showed
-that their inner TCP checksums were valid and their outer UDP
-checksums were incorrect.
-Tracing on the sender showed that the outer checksum was already wrong
-when the second round of software segmentation returned on the bond
-slave, before the driver received the packet.
+lwmi_attr_01_is_supported() probes LWMI_FEATURE_VALUE_GET for CUSTOM
+(0xff) and NONE (0x00) modes and rejects any mode whose returned value
+is 0. Because attribute visibility is determined once at probe from a
+runtime value, valid attributes whose current value happens to be 0
+during probe (depending on the active thermal profile or state) are
+hidden for the lifetime of the binding.
 
-Software segmentation of a UDP tunnel packet with a frag_list can
-return segments that are still GSO without setting SKB_GSO_PARTIAL.
-If an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment()
-sets encapsulation and calls gso_make_checksum() for the outer UDP
-header. This overwrites the pseudo-header sum that a second round of
-software segmentation needs to adjust for the new segment length.
+On Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), LENOVO_CAPABILITY_DATA_01
+advertises gpu_nv_cpu_boost (0x020bff00) with supported = 0x0407
+(VALID|GET|SET), default_value = 0 (20 in Quiet mode, 0 in other modes),
+min_value = 0, and max_value = 20. At probe time GetFeatureValue()
+returns 0 for both modes, so gpu_nv_cpu_boost is hidden. The same
+happens to other zero-minimum attributes such as gpu_nv_ppab
+(0x0201ff00, range 0..25) whenever they read 0 at probe.
 
-In the software checksum path, keep the pseudo-header sum when the
-segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize
-the outer CHECKSUM_PARTIAL metadata when the device can offload the
-outer checksum and the inner checksum does not require encapsulation.
-This also covers remote checksum offload, which clears ip_summed after
-inner segmentation.
+Keep preferring a mode that returns a non-zero value, so attributes
+visible today keep their visibility and cv_mode_id; only currently
+hidden attributes can become visible. When no mode returns a non-zero
+value, fall back to a 0-returning mode (preferring cd_mode_id) only if
+capdata01 reports full VALID|GET|SET support and a valid zero-based
+range (min_value == 0 && max_value > 0).
 
-On a veth/bond/Geneve setup, receiver-side verification found 1643
-bad outer UDP checksums in 1997 packets on the unpatched kernel. All
-1997 passed on the updated kernel. A separate in-kernel test with a
-controlled inner segmentation callback confirmed that a non-partial
-GSO child with remote checksum offload retained the pseudo-header sum
-and had csum_start and csum_offset set for outer UDP. An IPv4 VXLAN
-remote checksum offload transfer also delivered 1 MiB intact.
+Across all eight capability tables (CD01-CD08) in the 82XW BIOS, only
+CPU tau, GPU ppab, and GPU cpu_boost satisfy this predicate and all
+three read real EC registers, while every stubbed GET has supported == 0
+or no capdata01 entry. Legion 7 16IAX10 (83KY) [1] is likewise
+unaffected: its zero-minimum capdata01 entries also have max_value == 0,
+and its stubbed CPU FPPT attribute has no capdata01 entry. Requiring
+max_value > 0 is a conservative restriction that also excludes entries
+advertising support with an empty 0..0 range.
 
-On the d712527-based kernel used for testing, all 1995 packets
-checked in a repeat Geneve run had valid outer checksums. The
-udpgso.sh, udpgro_frglist.sh and udpgro_fwd.sh networking selftests
-passed on the same kernel.
+[1] https://lore.kernel.org/r/DG60P3SHXR8H.3NSEHMZ6J7XRC@gmail.com/
 
-With GCC 16.2.1 on x86-64, W=1 C=1 allmodconfig and allyesconfig
-builds completed successfully on both the d712527 parent and patched
-trees using identical configs. The patch introduced no new diagnostics
-in either configuration. In allmodconfig, five existing sparse
-diagnostics moved with the changed lines. These builds and runtime tests
-were completed before rebasing onto 035e85510185; they have not yet been
-rerun on that newer base.
-
-Codex assisted with analysis, patch drafting, and test execution.
-
-Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
+Fixes: 03bb5147da08 ("platform/x86: lenovo-wmi-other: Limit adding attributes to supported devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: SiyunaSun <a879650736@gmail.com>
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 ---
- net/ipv4/udp_offload.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Based on pdx86/review-ilpo-next (f5982feac39a), on top of Rong Zhang's
+lwmi-no-singleton v2 series (744ec3e964de). Backports to 7.1-7.4 require
+adapting ctx->cv_mode_id back to tunable_attr->cv_mode_id; happy to send
+a rebase onto pdx86/fixes or a stable backport if preferred.
 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 243bd75302..49324cd4d0 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -295,7 +295,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
- 				       (__force __wsum)htonl(len)));
+Tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivalent
+v7.3.6 backport (gpu_nv_cpu_boost exposed with cur=0/def=0/min=0/max=20;
+write in Balanced returns -EBUSY) and compile-tested with W=1 on
+review-ilpo-next.
+---
+Changes in v2:
+- Drop internal ACPI object paths from the commit message (Rong Zhang)
+- Trim redundant "current " from the inline comment (Rong Zhang)
+- Join wrapped if-condition and dev_dbg() lines to use up to 100 columns (Rong Zhang)
+- Pick up Reviewed-by from Rong Zhang
+- Link to v1: https://patch.msgid.link/20261211141448.761440-1-karpenkovladyslav227@gmail.com
+---
+ drivers/platform/x86/lenovo/wmi-other.c | 50 +++++++++++++++++++++++++--------
+ 1 file changed, 39 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index 60c8a03f6..78ac16645 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -1327,9 +1327,11 @@ static ssize_t attr_current_value_show(struct kobject *kobj,
+  *
+  * If the attribute capdata shows it is supported, attempt to determine the mode
+  * for the current value property get/set methods using a similar pattern to the
+- * capdata table check. If the value returned by either mode is 0 or an error,
+- * assume that mode is not supported. Otherwise, store the successful mode in the
+- * cv_mode_id field of tunable_attr_01_ctx.
++ * capdata table check. Prefer a mode whose get method returns a non-zero value.
++ * If no mode returns a non-zero value, accept a mode returning 0 only when
++ * capdata indicates full VALID|GET|SET support and a valid zero-based range
++ * (min_value == 0 && max_value > 0), preferring cd_mode_id. Store the chosen
++ * mode in the cv_mode_id field of tunable_attr_01_ctx.
+  *
+  * If any of the above checks fail then the attribute is not fully supported.
+  *
+@@ -1341,10 +1343,13 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
+ 	struct tunable_attr_01_ctx *ctx = tunable_to_ctx(priv, tunable_attr);
+ 	u8 modes[2] = { LWMI_GZ_THERMAL_MODE_CUSTOM, LWMI_GZ_THERMAL_MODE_NONE };
+ 	struct wmi_method_args_32 args = {};
++	bool zero_mode_found = false;
+ 	bool cd_mode_found = false;
+ 	bool cv_mode_found = false;
+ 	struct capdata01 capdata;
++	u8 zero_mode_id = 0;
+ 	int retval, ret, i;
++	bool zero_allowed;
  
- 		if (skb->encapsulation || !offload_csum) {
--			uh->check = gso_make_checksum(skb, ~uh->check);
-+			/* Keep the pseudo-header sum for the next segmentation. */
-+			if (!skb_is_gso(skb) || gso_partial)
-+				uh->check = gso_make_checksum(skb, ~uh->check);
- 			if (uh->check == 0)
- 				uh->check = CSUM_MANGLED_0;
- 		} else {
+ 	if (ctx->initialized)
+ 		return true;
+@@ -1367,26 +1372,49 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
+ 
+ 	dev_dbg(&priv->wdev->dev, "cd_mode_id: %#010x\n", args.arg0);
+ 
+-	/* Determine cv_mode_id, returns 1 if supported  */
++	zero_allowed = (capdata.supported & LWMI_SUPP_VALID) &&
++		       (capdata.supported & LWMI_SUPP_GET) &&
++		       (capdata.supported & LWMI_SUPP_SET) &&
++		       capdata.min_value == 0 && capdata.max_value > 0;
++
++	/* Determine cv_mode_id */
+ 	for (i = 0; i < ARRAY_SIZE(modes); i++) {
+ 		args.arg0 = tunable_attr_01_id(tunable_attr, modes[i]);
+ 
+ 		ret = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
+ 					    (u8 *)&args, sizeof(args),
+ 					    &retval);
+-		if (ret || !retval)
++		if (ret)
+ 			continue;
+ 
+-		ctx->cv_mode_id = modes[i];
+-		cv_mode_found = true;
+-		break;
++		if (retval) {
++			ctx->cv_mode_id = modes[i];
++			cv_mode_found = true;
++			break;
++		}
++
++		/*
++		 * Some firmware returns 0 for unsupported modes/attributes,
++		 * while 0 is also a valid value when min_value == 0.
++		 * Keep checking remaining modes for a non-zero response first,
++		 * and only fall back to a 0-returning mode (preferring
++		 * cd_mode_id) if none return non-zero.
++		 */
++		if (zero_allowed && (!zero_mode_found || modes[i] == ctx->cd_mode_id)) {
++			zero_mode_id = modes[i];
++			zero_mode_found = true;
++		}
+ 	}
+ 
+-	if (!cv_mode_found)
+-		return cv_mode_found;
++	if (!cv_mode_found) {
++		if (!zero_mode_found)
++			return false;
++
++		ctx->cv_mode_id = zero_mode_id;
++	}
+ 
+ 	dev_dbg(&priv->wdev->dev, "cv_mode_id: %#010x, attribute support level: %#010x\n",
+-		args.arg0, capdata.supported);
++		tunable_attr_01_id(tunable_attr, ctx->cv_mode_id), capdata.supported);
+ 
+ 	ctx->initialized = true;
+ 	return true;
 
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+---
+base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
+change-id: 20261211-fix-lenovo-wmi-other-zero-valued-attr-5ae70d2d078d
+
+Best regards,
+--  
+Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+
