@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797060830;
-	b=5DGDU6yRvsRJnIhymj2coz056Dq/fEKgXTeBcp1bAK+xUsxTySBdJ9PSahJ4+SJtib/7
-	 2YopimEbZfBpHjLABmf8Br34FNPcMy2bFi00V5HX5Hd4xV7StD6oap3nj6+88ikykyLze
-	 73xOyrO+twcGGRAWUD08y9rJ28Zq9ZD3cFZz2Kt+acumnKzJZwKh0B6v2H3d1HPTOuIZN
-	 5FF/8WxDQywsLFvnkwNz7BgIy9t1t9uTczlOdR5iS9L0rwGzxOx34QQU97IGKuOya9rLg
-	 y3FkAOjIU4Q9gq53zt74dM+HgwGvN+3AckcUY/ahUegL2J1O0+u1WTYu1/xmLHxKpRg==
+	t=1797060851;
+	b=dW8AJUD3gr08Hj+O2AhNzwiOPXHSpL1cuYUpdMnMWKRJMKHO7Wj7GpJaj8J2Gv2mdRhT
+	 GxWjLMS846jZGBnsl2p+FlxCku/23AH6EGb/uNQHGGB09nD/cXZ5lgMw7cV2pgwUYK81K
+	 qJLcUxaTe0xKNzsMo03NCJ192Te+/VauTdtJBC+B4Am4jcp5h4u5wGxhnMQqQU6KNM/Pa
+	 lWqQQTaZybrqRgmM5g+gbeHeu3rAB5lvK9MGBS/sppPQTZnGKQORAFS8XHLOfsYvCXsWo
+	 /LJzGuroA5pp8NWcq9A2nIALhJ3QH+8+eTpJI9Fjz7U8rd9HG+D01ky3wRyUSl3gf3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060851;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=KwZnib8WjO++O35ktkXo7M007E6d1kd8FbJx/n6pzlg=;
-	b=L+RtrbyLsAMkLecZ2bauQeVPs+NvF/VbMhWMHcomfru+tJyVwqglHkdDgVYhoSkI+DFu
-	 1eugSpLtQq6vNfJqoxq1blOdbgTTNjpYW362nuP8IGbSn0TB9OUE5zRHzQTzQjTXMIgfP
-	 NijAgl9+AfFkhdeiHPpLr/ZOdxI6H4w8jKayi9HJMq93XYklFZ9Ev7eYZ5VBVNwvkRH/3
-	 CPeYEawm0iSsSv6XWROjsrczgjW7a20b+Bqna3UkMyqRhs15uKIoTJs0kfRV1JPsQqS4P
-	 xo7KUIbVuuw8/yHyr2xjIAYYN3+9jh/TMbMy7WANnln0E2qqHyGVJ/HkTES6cdzzkyQ==
+	bh=sjHJRj97C7AZ+LbTquBoUqDaH8Y4zQZbzLHTvxW7wjk=;
+	b=qsYilSn1oZsEGkftsaZsX6EXhVcECLo12P93e6BlmB53GCeScYdPF2G9vqTVSITCGqXi
+	 c4z3/px5sHdvK4hyO2HkCDYuT9Y6zgWQMeSFKWeLFtBzExcWlkUNRd7J9iOFd9Ygq0M8i
+	 ztMbufbJVWjWg4YdwWeINAEef0+N+etlLx1ZWPuBrrFiJ7WxpmR7f409y6aVx5dss+GyO
+	 9xaBvx8pAu5FN+PAXw6Eg7zM1Bx5Qt9SLVhQx2yOvKOY60SI6DZp6/JnTAViKrbUaN/Ku
+	 d4mvV5t5eG/1B/Cg1aMz9J4j/d6T3c8aewyMowmK1Qp6UlYCPmG32VuFtND02Nh1OQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="ddHpf/dL";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bbtig+FS;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2E6606A31A;
-	Sat, 12 Dec 2026 07:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A2E6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05530606A31A;
+	Sat, 12 Dec 2026 07:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05530606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ddHpf/dL
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bbtig+FS
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac35a6d;
-	Sat, 12 Dec 2026 15:33:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac37bb9;
+	Sat, 12 Dec 2026 15:34:05 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+To: linux-wireless@vger.kernel.org
+Cc: Kees Cook <kees@kernel.org>,
+	Solomon Peachy <pizza@shaftnet.org>,
+	"John W. Linville" <linville@tuxdriver.com>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: pl330: initialize the DMAC before the IRQ request
-Date: Sat, 12 Dec 2026 15:33:41 +0800
-Message-ID: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] wifi: cw1200: allocate debug counters before starting BH
+Date: Sat, 12 Dec 2026 15:34:03 +0800
+Message-ID: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,138 +57,136 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2692c0a9003a1kunm0e56288410b86a
+X-HM-Tid: 0aa2692c60ff03a1kunm3cf2550d10b8b4
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUJNVkkfSklPGk8fTU8aQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0JOVksfGEhCS00dS0JISFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=ddHpf/dL/7T5ty0hKstfHYednP3ITv8PaaR7N/LeOACQmKozeKcs5RXmdHveJYEfDrrgYe9vxIVOCjZLbvgPa+kHPJx/LAL8WfliP5QSea+2O5vgrfAngStKTdgoauZXFZ6Mal+OXbdozrg7NOdci9jBUwxHQKUob+Z+quxBgZM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=KwZnib8WjO++O35ktkXo7M007E6d1kd8FbJx/n6pzlg=;
+	b=bbtig+FSpv2nAmkaEjU/fohbcHr7Qi5xKjh2BPblkKOWLG5JuLZQc8hJ2AqkE20Medqp8J5v7OjL6TOsHHpFowZwniAqTguZyAQrEKuXtkIQXlLmw3FI8XQgiI5mcmXtvddi5TWZSF1ns/QEGuXSS/XslZNJvnpnXVOTlzridCM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=sjHJRj97C7AZ+LbTquBoUqDaH8Y4zQZbzLHTvxW7wjk=;
 	h=date:mime-version:subject:message-id:from;
 
-pl330_probe() requests the interrupt before it initializes the parts of
-the DMAC that the handler uses.  The IRQs are requested at
-drivers/dma/pl330.c:3074 and pl330_add() is only called at :3087; it is
-the function that does spin_lock_init(&pl330->lock) (:1967) and
-tasklet_setup(&pl330->tasks, pl330_dotask) (:1986).  pl330 itself comes
-from devm_kzalloc_obj() at :3027, so until pl330_add() runs the lock is a
-zeroed spinlock_t and the tasklet has func == NULL.
+cw1200_core_probe() starts the BH workqueue at main.c:556, and
+priv->debug is only allocated much later, in cw1200_debug_init() at
+:443; cw1200_core_probe() calls cw1200_register_common() at :581.
+The BH thread runs for that whole span and consumes WSM messages:
+wsm_handle_rx() hands WSM_MULTI_TX_CONFIRM to wsm_multi_tx_confirm(),
+which calls cw1200_debug_txed_multi() without any check (wsm.c:393,
+then debug.h:46).  Unlike the TX and RX data paths, that function has
+no priv->mode test.  priv comes from ieee80211_alloc_hw() and is
+zeroed, so priv->debug is NULL and the counter increment writes to
+offset 0x18, the offset of tx_multi.
 
-The IRQs are enabled as soon as devm_request_irq() returns (flags 0, no
-IRQF_NO_AUTOEN), so an interrupt delivered in that window reaches
-pl330_irq_handler().  pl330_update() takes pl330->lock before it looks
-at anything (:1650).  With pl330->pcfg.num_events still 0, the check at
-:1676 reduces to "any set ES bit", so a set event bit sets
-dmac_tbd.reset_dmac and jumps to updt_exit; :1736 then calls
-tasklet_schedule(&pl330->tasks) on a tasklet that was never set up.
-When the softirq runs, tasklet_action_common() takes the !use_callback
-path and calls t->func(t->data), which is NULL (kernel/softirq.c:999).
+The window stays open while a WSM command is in flight: the BH RX path
+releases one TX buffer for a confirm (bh.c:319-321), and WARNs and drops
+the message when none is accounted for, so a confirm only reaches
+wsm_multi_tx_confirm() while the probe-time MIB writes at :576 and :579
+still hold a buffer.
 
-On a v7.3 test kernel a DMAC that still reports an event bit at probe
-time gives:
+From an unmodified cw1200_core on a KASAN kernel:
 
- INFO: trying to register non-static key.
- ...
-  register_lock_class+0x6ae/0x7a0
-  lock_acquire+0x187/0x2f0
-  _raw_spin_lock_irqsave+0x40/0x60
-  pl330_irq_handler+0x41/0x510 [pl330]
- ...
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- RIP: 0010:0x0
- Call Trace:
-  <IRQ>
-  tasklet_action_common+0x187/0x200
-  handle_softirqs+0xf8/0x570
-  __irq_exit_rcu+0xf3/0x150
-  sysvec_apic_timer_interrupt+0x70/0x80
-  </IRQ>
+  BUG: KASAN: null-ptr-deref in wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+  Read of size 4 at addr 0000000000000018 by task kworker/0:1H/59
+  Workqueue: cw1200_bh cw1200_bh_work [cw1200_core]
+  Call Trace:
+    <TASK>
+    wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+    cw1200_bh_rx_helper+0x24c/0x330 [cw1200_core]
+    cw1200_bh.isra.0+0x101a/0x1160 [cw1200_core]
+    process_one_work+0x59e/0xd00
+    worker_thread+0x30f/0x5b0
+    kthread+0x1dc/0x220
+    ret_from_fork+0x3ca/0x530
+    </TASK>
 
-Before f6f2421c0a1c, pl330_update() returned early while pi->pl330_data
-was NULL (it is assigned in pl330_add()); that commit removed the early
-return together with the struct merge and left the handler running
-against a half-initialized DMAC.
+Without KASAN the same write faults at NULL + 0x18 and oopses the BH
+worker.
 
-Move the pcfg->periph_id assignment and pl330_add() ahead of the IRQ
-loop so the handler always finds the lock and the tasklet set up.
-pl330_add() only needs pl330->base and pl330->ddma.dev, both set before
-this point.  On a failed request, free the IRQs already requested and
-then call pl330_del() to undo pl330_add().
+Allocate the counters in cw1200_init_common(), before
+cw1200_register_bh(), so they exist before any callback can run, and
+release them from cw1200_free_common(). cw1200_debug_init() now only
+creates the debugfs files, and its allocation failure, whose return
+value the caller ignored, goes away with the allocation.  The
+failure path releases wsm_cmd_buf and the other resources already
+initialized.
 
-Fixes: f6f2421c0a1c ("dmaengine: pl330: Merge dma_pl330_dmac and pl330_dmac structs")
+Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ drivers/net/wireless/st/cw1200/debug.c |  7 +++----
+ drivers/net/wireless/st/cw1200/main.c  | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-Tested on a v7.3 x86_64 QEMU guest with KASAN, lockdep and CONFIG_DEBUG_LIST.
-The test kernel has no CONFIG_ARM_AMBA, so drivers/amba/bus.c was built as a
-module (its two initcalls folded into one, three symbols stubbed) and a test
-module registered an amba_device for periphid 0x00041330 backed by a reserved
-4 KiB page and a fake IRQ line.  drivers/dma/pl330.c was built from the
-unmodified tree source (sha256 7241bf8e4258), with -DCONFIG_ARM_AMBA only to
-work around the #ifdef in include/linux/amba/bus.h on x86_64.  A kretprobe on
-devm_request_threaded_irq held probe for 1500 ms after the handler was
-published, and the fake IRQ was raised from a timer/irq_work in hardirq
-context throughout: 3/3 runs gave the two reports above, and with this patch
-the same setup completed probe ("Loaded driver for PL330 DMAC-41330 ...
-Num_Events-1") and powered down in 1/1 run.  Build with W=1 on the same
-kernel: no new warnings before or after.  checkpatch --strict is clean.  The
-order in pl330_probe() is unchanged on master, where the patch applies.
+Tested on a v7.3 kernel with KASAN and lockdep, cw1200_core built out of
+tree from unmodified v7.3 sources and probed through a stub hwbus module
+(the driver itself is not modified).  The stub fabricates a cut-1.0 part
+(CONFIG register, DPLL readback, AHB CUT-ID) and a firmware download area,
+and it deliberately never answers the two probe MIB commands at main.c:576
+and :579, so the probe thread sits in the command wait until
+WSM_CMD_TIMEOUT (2 s); the WSM_MULTI_TX_CONFIRM frame (0x041E, count 1) is
+injected 20 ms after the frame leaves the host and the stub pokes the IRQ
+line: 3/3 runs reported the KASAN null-ptr-deref above in wsm_handle_rx.
+With this patch applied to the same sources and the same stub: 0/1
+reports, the stub's read-side marker shows the confirm was consumed, and
+probe returned 0.  Both builds are warning-free with W=0 and W=1;
+checkpatch --strict is clean apart from the missing Signed-off-by.  The
+patch applies cleanly against master b3b75d4f18c4.
 
 A reproducer is available privately on request.
 
- drivers/dma/pl330.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/dma/pl330.c b/drivers/dma/pl330.c
-index 977a9fde80ad..be36a5800c1b 100644
---- a/drivers/dma/pl330.c
-+++ b/drivers/dma/pl330.c
-@@ -3068,26 +3068,33 @@ pl330_probe(struct amba_device *adev, const struct amba_id *id)
- 		}
- 	}
+diff --git a/drivers/net/wireless/st/cw1200/debug.c b/drivers/net/wireless/st/cw1200/debug.c
+index 7dad6d3ba239..cdeb3dd16725 100644
+--- a/drivers/net/wireless/st/cw1200/debug.c
++++ b/drivers/net/wireless/st/cw1200/debug.c
+@@ -359,11 +359,10 @@ static const struct file_operations fops_wsm_dumps = {
  
-+	pcfg = &pl330->pcfg;
+ int cw1200_debug_init(struct cw1200_common *priv)
+ {
+-	int ret = -ENOMEM;
+-	struct cw1200_debug_priv *d = kzalloc_obj(struct cw1200_debug_priv);
+-	priv->debug = d;
++	struct cw1200_debug_priv *d = priv->debug;
 +
-+	pcfg->periph_id = adev->periphid;
-+	ret = pl330_add(pl330);
-+	if (ret)
-+		return ret;
-+
- 	for (i = 0; i < AMBA_NR_IRQS; i++) {
- 		irq = adev->irq[i];
- 		if (irq) {
- 			ret = devm_request_irq(&adev->dev, irq,
- 					       pl330_irq_handler, 0,
- 					       dev_name(&adev->dev), pl330);
--			if (ret)
-+			if (ret) {
-+				while (i > 0) {
-+					i--;
-+					devm_free_irq(&adev->dev, adev->irq[i],
-+						      pl330);
-+				}
-+				pl330_del(pl330);
- 				return ret;
-+			}
- 		} else {
- 			break;
- 		}
- 	}
- 
--	pcfg = &pl330->pcfg;
--
--	pcfg->periph_id = adev->periphid;
--	ret = pl330_add(pl330);
--	if (ret)
+ 	if (!d)
 -		return ret;
--
- 	INIT_LIST_HEAD(&pl330->desc_pool);
- 	spin_lock_init(&pl330->pool_lock);
++		return -ENOMEM;
+ 
+ 	d->debugfs_phy = debugfs_create_dir("cw1200",
+ 					    priv->hw->wiphy->debugfsdir);
+diff --git a/drivers/net/wireless/st/cw1200/main.c b/drivers/net/wireless/st/cw1200/main.c
+index 5d569eeb353f..c058e89a2db6 100644
+--- a/drivers/net/wireless/st/cw1200/main.c
++++ b/drivers/net/wireless/st/cw1200/main.c
+@@ -413,6 +413,17 @@ static struct ieee80211_hw *cw1200_init_common(const u8 *macaddr,
+ 	priv->wsm_cmd.done = 1;
+ 	tx_policy_init(priv);
+ 
++	priv->debug = kzalloc_obj(struct cw1200_debug_priv);
++	if (!priv->debug) {
++		wsm_buf_deinit(&priv->wsm_cmd_buf);
++		destroy_workqueue(priv->workqueue);
++		for (i = 0; i < 4; ++i)
++			cw1200_queue_deinit(&priv->tx_queue[i]);
++		cw1200_queue_stats_deinit(&priv->tx_queue_stats);
++		ieee80211_free_hw(hw);
++		return NULL;
++	}
++
+ 	return hw;
+ }
+ 
+@@ -448,6 +459,9 @@ static int cw1200_register_common(struct ieee80211_hw *dev)
+ 
+ static void cw1200_free_common(struct ieee80211_hw *dev)
+ {
++	struct cw1200_common *priv = dev->priv;
++
++	cw1200_debug_release(priv);
+ 	ieee80211_free_hw(dev);
+ }
  
 -- 
 2.43.0
