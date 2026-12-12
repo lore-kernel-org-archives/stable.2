@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065536;
-	b=uQq11TJYtdV40Jt4F/AgKWigmuYKRZvXDl/EKaW5927m7dwDPd6F2qoLCngA4Xjdc2T9
-	 44d3PJJlA4YsV5W1lg3VpLL/KKEqcCDC98+5MbhTE9+Tj6b3m1pAuIjFxlbWy7ZfKwadQ
-	 z40KWvLwudujsFwJnFbmDhiOC8BoFbGsztIo3sVoOzOBTDEZ+TbcGp7te21L8VGnRTg5o
-	 tD2jDQQIk4KT0xAXnonxx1iq2u0to9wnSY5vehd4NqPioHqM/PQOa1ijrrZ0VtRPdWwZl
-	 i44hXLw7esEKPFZ9szUCo1y7+DkM2J9TyzALz2uFcTxH8bHrZdvUpfXgTZUtqQlL1XA==
+	t=1797065546;
+	b=aLTyxJZQlTZR3YYjNn0i68QeEd+9NpwXAMLJHyhNTs0GnBHsPpfKkaQwVCGwQxizVWHz
+	 cOGOgVeAc28zxuXYmGPq7mFVdXbShod1qx8y5USSPHW2gdEF6hudEc9YUZRfP0KjijQ86
+	 oXRhOuRtjvPkZ2BqG+ghQgf+cYvooCmKGhAtuTAWLNDjNViOwsDigNWMsHt5hpbDzzuBi
+	 98JV48nmhGksaw4+PQvmu3hjSm+17f6KOih5IR8jzEZ1FlW2P95T1IflnxwPL/4sxTLCj
+	 8QwG06eUbmq/s8rfLGbwzoKPl1kUuDglOo/Ed4E59uRZf7OfG71kNeYirhWvAr2GzYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065546;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2+HX1hJjxR4GnoGxo8rmfoMiS3ESk9YLOoA4GoZRzVM=;
-	b=eH+VXcayxUZtwQqQUNXYx/uPAdxx2DbU4VuF6Rsn5ZqXzBaIq1tvP+OwVob/7IUD0KVB
-	 0RRlzOmHySTdVvRn1H9sTWQXF8uOxrUysleWCRlcRNa2OimVl8Pb2RgGQ3SBQWMwG8Wqm
-	 1OWFNs3+/ENrZblJMkb07Z68TTNgiu/qnFYyN17BV9V2FNlwkAv4ttLO+Nv7mSmVh3reO
-	 ApbHJDA+K3kTdJzkSNPeR7GJBaXUn80w57a6WdyYeJHSrjm5eFDfBZBw1RiuNqRYw89+c
-	 gVP8PLLk+ut8o6WNkuHN7hvf+v0Cmv4WaJR7P5+UdJiFafAW0Dsx2IlUylz3zH872lg==
+	bh=2nyXkRsju1ZHbmL1q2S96NJ9EF5yNBvLFPopaXI+YTo=;
+	b=1tkQX8DA1iTeoEO1+9SRVkSOhTx4GjX00woqIfqky3+67seG+iNi9PAyssNHb6rGaX7w
+	 rNSYPBaqHa+LkTHksIUJPq1hHye/rh+9LNJ91fBRwOyumSStgrzoVZE/pLpuQyYfDPYGQ
+	 hFrcP7OAHz04eJKuZNJDNbo6Js9abPRruPOp6/FgXFPVYEY3gbFQfz3BPEsroVdYu6WG1
+	 xd30tZDXm3MqcQZeC9WTo2fRys9LBTJgq1VrxYtHwCGoM0+WEfILBkSX6W/PrxBOoM1Re
+	 RtVXArDU2ebd5vLLcI6Fpvu3/gdmENO08ABdVtyzGAwhzqZQLvlMFjX00J/1X5/TG8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="po/VBObF";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="A/P8nQgY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70649606A325;
-	Sat, 12 Dec 2026 08:52:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5924606A325;
+	Sat, 12 Dec 2026 08:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=po/VBObF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9A11F00936;
-	Sat, 12 Dec 2026 08:52:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A/P8nQgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9501F01562;
+	Sat, 12 Dec 2026 08:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065536;
-	bh=2+HX1hJjxR4GnoGxo8rmfoMiS3ESk9YLOoA4GoZRzVM=;
+	d=linux-foundation.org; s=korg; t=1797065546;
+	bh=2nyXkRsju1ZHbmL1q2S96NJ9EF5yNBvLFPopaXI+YTo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=po/VBObFDyEY5nApHMH3cIH5I1Q7iuO8BhjLoBhA+lb5AvhF+N+4dHZFdbjrALOsX
-	 7lgi4chWVqwmq+eZCE5kyQQxrQ0NH0BI0kBQ8hCCW+UjpRh0TVJBUp8+5R43dn9A3I
-	 3iiX7KRqecJeRSAPoJrT2Sih6zm+N8eKuyFVXwn8=
-Date: Sat, 12 Dec 2026 00:52:15 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,
-	pfalcato@suse.de,nico.pache@linux.dev,mhocko@suse.com,
-	matthew.brost@intel.com,ljs@kernel.org,liam@infradead.org,
-	lance.yang@linux.dev,kas@kernel.org,joshua.hahnjy@gmail.com,jannh@google.com,
-	hannes@cmpxchg.org,gourry@gourry.net,dev.jain@arm.com,david@kernel.org,
-	chris@chrisdown.name,byungchul@sk.com,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,apopple@nvidia.com,usama.arif@linux.dev,
-	akpm@linux-foundation.org
+	b=A/P8nQgYTzkntsNraO5wdaki+SO0dtF6+aAhE19hniw3kc1/xr4gT1gWs7P0eqycW
+	 XGd+v16GkkgxN/CPBU9j4XZdlbeV8FZa0FCBa3iY88aAexWoHL0g/T63LZD14CLHkl
+	 fUr3w8cxZgRf0AwEyTSOyVO0FjwXINAHDmzjSOa4=
+Date: Sat, 12 Dec 2026 00:52:26 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
+	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,ryan.roberts@arm.com,
+	roman.gushchin@linux.dev,nico.pache@linux.dev,muchun.song@linux.dev,
+	mhocko@kernel.org,liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
+	hannes@cmpxchg.org,escape@deepseek.com,dev.jain@arm.com,david@kernel.org,
+	brendan.jackman@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	daejun7.park@samsung.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125115014.4014507-3-usama.arif@linux.dev>
-References: <20261125115014.4014507-3-usama.arif@linux.dev>
-Subject: [merged mm-stable] fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch removed from -mm tree
-Message-Id: <20261212085216.3E9A11F00936@smtp.kernel.org>
+In-Reply-To: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
+References: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
+Subject: [merged mm-stable] mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch removed from -mm tree
+Message-Id: <20261212085226.7D9501F01562@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,99 +61,140 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
+     Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
 has been removed from the -mm tree.  Its filename was
-     fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
+     mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Usama Arif <usama.arif@linux.dev>
-Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
-Date: Wed, 25 Nov 2026 03:49:58 -0800
+From: Daejun Park <daejun7.park@samsung.com>
+Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
+Date: Wed, 04 Nov 2026 18:59:08 +0900
 
-smaps_pmd_entry() passes pmd_young() and pmd_dirty() to smaps_account()
-for every PMD, including softleaf entries (migration and device-private),
-where those bits encode the entry rather than accessed/dirty state.
-smaps_pte_entry() only reads them when the entry is present.
+Patch series "mm: fix memcg_data reads during a THP split".
 
-On x86_64 the entry's offset is stored inverted across bits 9-58, which
-overlap _PAGE_SAVED_DIRTY, so pmd_dirty() returns garbage: a clean 2MB
-device-private mapping is accounted as 2048 kB dirty, and lazyfree
-accounting is suppressed. pgtable_64.h also warns that the hardware can
-set the accessed and dirty bits on non-present entries by mistake.
+Tao Yi reported an oops in page_cgroup_ino() while reading
+/proc/kpagecgroup and traced it to the THP split in an RFC [1]. The
+RFC skips frozen folios in the reader. Patch 1 moves the memcg_data
+copy in the split instead. Patch 2 orders the same loads in
+page_owner and needs patch 1.
 
-Only read the bits when the PMD is present.
+Charged large kmalloc pages are frozen, so the RFC would report them
+as uncharged. My review of the RFC [2] got no reply. Tested on x86_64
+with KASAN, see patch 1.
 
-Link: https://patch.msgid.link/20261125115014.4014507-3-usama.arif@linux.dev
-Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+
+This patch (of 2):
+
+__split_folio_to_order() copies memcg_data to a new folio after
+clear_compound_head(). Until then, memcg_data of the first tail page
+holds the folio's _nr_pages. page_cgroup_ino() can see that page as a
+folio in the window and take _nr_pages for an objcg pointer. Reading
+/proc/kpagecgroup as root then oopses while folios are split to
+order 0.
+
+Copy memcg_data before the smp_wmb(), as before commit fa23a338de93
+("mm: separate folio_split_memcg_refs() from split_page_memcg()"). Add
+the paired smp_rmb() to page_cgroup_ino().
+
+[akpm@linux-foundation.org: update comment, per Zi]
+  Link: https://lore.kernel.org/r/DMMKKOIGA9UJ.353PCUUMFLCCJ@nvidia.com
+Link: https://lore.kernel.org/20261104-kpagecgroup-split-v1-0-f70e947fec85@samsung.com
+Link: https://patch.msgid.link/20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com
+Link: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/ [1]
+Link: https://lore.kernel.org/all/20261028040418epcms2p7ac0f584cdfdc6a0ea9b7f20eadeada3d@epcms2p7/ [2]
+Fixes: fa23a338de93 ("mm: separate folio_split_memcg_refs() from split_page_memcg()")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reported-by: Tao Yi <escape@deepseek.com>
+Closes: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/
 Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Jann Horn <jannh@google.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Rik van Riel <riel@surriel.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Nico Pache <nico.pache@linux.dev>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Barry Song <baohua@kernel.org>
 Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Chris Down <chris@chrisdown.name>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
 Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ mm/huge_memory.c |   18 ++++++++++++++----
+ mm/memcontrol.c  |    9 ++++++++-
+ 2 files changed, 22 insertions(+), 5 deletions(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps
-+++ a/fs/proc/task_mmu.c
-@@ -1020,7 +1020,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
- 	struct vm_area_struct *vma = walk->vma;
- 	bool locked = !!(vma->vm_flags & VM_LOCKED);
- 	struct page *page = NULL;
--	bool present = false;
-+	bool present = false, young = false, dirty = false;
- 	struct folio *folio;
- 	const pmd_t pmdval = pmdp_get(pmd);
+--- a/mm/huge_memory.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
++++ a/mm/huge_memory.c
+@@ -3858,7 +3858,20 @@ static void __split_folio_to_order(struc
+ 		if (folio_test_swapcache(folio))
+ 			new_folio->swap.val = folio->swap.val + i;
  
-@@ -1028,6 +1028,8 @@ static void smaps_pmd_entry(pmd_t *pmd,
- 		return;
- 	if (pmd_present(pmdval)) {
- 		page = vm_normal_page_pmd(vma, addr, pmdval);
-+		young = pmd_young(pmdval);
-+		dirty = pmd_dirty(pmdval);
- 		present = true;
- 	} else if (unlikely(thp_migration_supported())) {
- 		const softleaf_t entry = softleaf_from_pmd(pmdval);
-@@ -1047,8 +1049,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
- 	else
- 		mss->file_thp += HPAGE_PMD_SIZE;
+-		/* Page flags must be visible before we make the page non-compound. */
++#ifdef CONFIG_MEMCG
++		/*
++		 * clear_compound_head() makes new_folio visible as a folio to
++		 * lockless, reference-free PFN walkers. In the first tail page,
++		 * memcg_data overlays folio->_nr_pages. Set it before clearing
++		 * compound_head so readers cannot mistake _nr_pages for an objcg.
++		 */
++		new_folio->memcg_data = folio->memcg_data;
++#endif
++
++		/*
++		 * Page flags and memcg_data must be visible before we make the
++		 * page non-compound.
++		 */
+ 		smp_wmb();
  
--	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
--		      locked, present);
-+	smaps_account(mss, page, true, young, dirty, locked, present);
- }
- #else
- static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		/*
+@@ -3889,9 +3902,6 @@ static void __split_folio_to_order(struc
+ 			folio_set_young(new_folio);
+ 		if (folio_test_idle(folio))
+ 			folio_set_idle(new_folio);
+-#ifdef CONFIG_MEMCG
+-		new_folio->memcg_data = folio->memcg_data;
+-#endif
+ 
+ 		folio_xchg_last_cpupid(new_folio, folio_last_cpupid(folio));
+ 	}
+--- a/mm/memcontrol.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
++++ a/mm/memcontrol.c
+@@ -375,12 +375,19 @@ struct cgroup_subsys_state *get_mem_cgro
+  */
+ ino_t page_cgroup_ino(const struct page *page)
+ {
++	const struct folio *folio;
+ 	struct mem_cgroup *memcg;
+ 	unsigned long ino = 0;
+ 
+ 	rcu_read_lock();
+ 	/* page_folio() is racy here, but the entire function is racy anyway */
+-	memcg = folio_memcg_check(page_folio(page));
++	folio = page_folio(page);
++	/*
++	 * Order the memcg_data load after the compound_info load in
++	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
++	 */
++	smp_rmb();
++	memcg = folio_memcg_check(folio);
+ 
+ 	while (memcg && !css_is_online(&memcg->css))
+ 		memcg = parent_mem_cgroup(memcg);
 _
 
-Patches currently in -mm which might be from usama.arif@linux.dev are
+Patches currently in -mm which might be from daejun7.park@samsung.com are
 
 
