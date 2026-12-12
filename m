@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038044;
-	b=C9PDBZooToom384OQ2JAgTPbZbCRDOPyCHrK2NaWwany3u0s1G/93axoAKlOooiSsjuB
-	 g7x17dNEPRoMeaHRgUGUGu1IKy0QXYDvNYtzvWz2R1NsCEvoRgqHs8Zky5qcfIbDQsC5z
-	 c/S31dQBW/zdQEc6BNlcSxt9GDoJ4GSfOum4xqTh0AAUS+cOZtOwwtXWiNSHgUgSDem0+
-	 gkybJ2CTCLu22/b45v3wY/jcrof8A+OV1ZDM7cIvKOxdyHZ6fIq4mrtF38BFpVITpuv3k
-	 NxfEz15/a8SNUg1GWXT11Y6xfPF8kMsFj0Fh5zS/fifZAxbVg7P+knSQ+pULoJjlOJg==
+	t=1797038131;
+	b=Dk+VrBIwvaNUPcqCtSE6oxS4mV06zHOPbl5emLKtpLzDO1acgbj1YXWhF5q/Znd/RHYa
+	 nqVn2bBCDZwewkubMMQ0BV9h+SXRY9pUmmzZTKUAXNPxyAehAGnkzbsF/IaKZW5l4GrFj
+	 RCqFMA5DxKjqFmwNO4mpnX14VQ2bX6vOM3I0B/8EE2bqaE/DapdEjq1q0KMNZy4lXTCHy
+	 Z0l51LcV/ZJ9uw/l9qCqOHaKOITe7Wo1ulQnj53BLHbTdBIXChlRTL+Rca5ZmEFjIkN10
+	 /4bmaSSgXQAJ/rYZpju00i0m8ATjkgmOF0xGfiZdOWm8epQEjEXaKuLhovCfsicXHOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038044;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=2p+oNDyufvEwigDWywLt6p6ke+elMXkrkxrW0wTTKaA=;
-	b=ZdbX+yIWWuMeFrpN8JoCXN09a7/NCW0alzhyp8M2jFxOtmixIL9EoGfzY9DPPLZ43Yq0
-	 hDJMhZl/pXLHPBP9GLdEPFuAeFjm4guZwX3CcJV+g+jVNpSiHtdpf24ljxbI1SAXQmEVw
-	 uPhd0R3DHlMGZ8IqliwPX4C8TwV1wmT1ytfE20PPUENVnhqJ5fSNy1oeIDwvcEcjzamLg
-	 d2LWENwAcd0L0G/O+eP4ab9Ob4qyYnRhdKB1GJ+9WePu1zuvBToc0FhcCk2pvE/9ZGb8q
-	 PUr+w0DHEkjjwvT2nDiojc2ROhLn+RrkOWNGgc/Zn4cAdU/sRILf0B9SuklRR6M1Vag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038131;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=IlzTRQVwiMagM5ZK7RLi7DW7BtviWOgaA3CqH5B1/Ww=;
+	b=NWzWSO4MX/9++D5K9Hnqef8QFULcJ8LtqNxGMqcMUy6hDQIMwGrclikofTr2Go1bfU+b
+	 5cyFmbqfihEO4jjywLqRg7arBLFJRO9bd5F+XBELFBShVCEZGC1Zu/NuvxAbQNMoJuXvf
+	 ZgFcft8Ay8c3HfgqOErRjkJSvBsmWx1uPS/1UsLIuv3phMiTwb+0FspjeBNvhhxtBcbSG
+	 o/dM9i12D8HPKBgQYzuBA61RQ892aATGK3eWR41/Z5dxqm4PXjTHPwEvl31FB7QSF6m9H
+	 WB9FuqFqJxF3D85+hZrp0sRjiW/OlknB8zI0YhF2fOMVZfL8EqoQdUi5ScpORdmvZ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WF5Th2UV;
-	arc=none smtp.remote-ip=95.215.58.65
-Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaXPqszt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F522606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 01:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F522606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7318E606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 01:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WF5Th2UV
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2p+oNDyufvEwigDWywLt6p6ke+elMXkrkxrW0wTTKaA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797038041; v=1; x=1797642841;
- b=WF5Th2UVBT3Y8skwFaRAF/m4COPfA06MSwnE2SY4G3fayG1z7nkV4+J07cFyHlv8gnvrqj3k
- gSVwWqFP5zpAwpMcbB2tf1PzFQSYC1Bny7ie5UFspUFOJ1RwuxTxoOIGG6YjldzviaJetVS+JlT
- fKGmzuWKxvzoSCY/RE2+SbEQ=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fe50d6e2e627f754;
-	Sat, 12 Dec 2026 01:14:01 +0000
-X-Mizu-Trace-ID: fe50d6e2e627f754
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaXPqszt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BCC41F01566
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 01:15:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797038131;
+	bh=IlzTRQVwiMagM5ZK7RLi7DW7BtviWOgaA3CqH5B1/Ww=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WaXPqsztIskyknNNGmFTivGf3DH8sr1jBk0DDVVEaWvycXI3R3trsBjSEkie4jIkt
+	 5YWEmYUxFEMssr221qQCHyGhycqngR8L3mKQdiP7fc5HuP3Zuq7Q8JWdnWYaflCI1K
+	 343CrGVAI5cCVLDGfXzcXnbzl4sXetr2PcsNFACfoJpKwZNOJBSWto9p5eL/jwyprW
+	 vFJsrZgpeMdjmuSNkrb3+O/ZXeQAJlLFC9TbVdgABmVt2UcTvoUImU+HFphSNsS9Z6
+	 6qs/OlDf0fDcByO2kaRwC/rw30tHPEHu6xBf8KGQgd5ptykcORIl5HwpHReZxAQy3Y
+	 sp95Ev9lDglcA==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50aaad19fbso147046066b.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 17:15:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFYVDpE7bA3EyOT+aRiZSV74/pwvNz88ORP4GkgXkz3QSLrDSn52MrgMQRg6znjTHwC+uz62yE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjoOAeh1bSElErVmVnAwdhdggv4688dACVqtegkKmAx2b3nGv5
+	vFlm3bx3mFELWwSyO+0+tX8uQYMA0Av+aziwXe/7f9bJq4ld9NX3vj63dfJxk8TbuxKoXV70xMr
+	BqiRSAQoUmleApXZfp9gaiRqzoJEfXjk=
+X-Received: by 2002:a17:907:d94:b0:c54:1824:8ee9 with SMTP id
+ a640c23a62f3a-c55edb1aa34mr24329366b.14.1797038129997; Fri, 11 Dec 2026
+ 17:15:29 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,124 +58,115 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v5] dax/bus: Fix Device DAX range alignment validation
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <axxohCLVRc4D0KT0@aschofie-mobl2.lan>
-Date: Sat, 12 Dec 2026 09:13:43 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Dan Williams <djbw@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Joao Martins <joao.m.martins@oracle.com>,
- nvdimm@lists.linux.dev,
- linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6370255D-80BC-4E98-BAE5-DC5776B13EF4@linux.dev>
-References: <20261024112555.2476001-1-songmuchun@bytedance.com>
- <40CEC9D8-05A0-417F-BBA3-4C05177F1274@linux.dev>
- <axxohCLVRc4D0KT0@aschofie-mobl2.lan>
-To: Alison Schofield <alison.schofield@intel.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+References: <20261210083855.482119-1-hui.zhu@linux.dev> <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+ <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev> <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
+In-Reply-To: <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 11 Dec 2026 17:15:17 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com>
+X-Gm-Features: Aa3M54pLf0VkCN7oRONkW7-ZvCTAxpnWc54VpxoBgudvnHJJnj7YPhKCAMpivzM
+Message-ID: <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com>
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>, Hui Zhu <hui.zhu@linux.dev>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+> Here's what I queued:
+>
+> From: Hui Zhu <zhuhui@kylinos.cn>
+> Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+> Date: Thu, 10 Dec 2026 16:38:55 +0800
+>
+> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+>
+> Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
+> not dying") assumed that the RCU read lock is only needed for the walk
+> from a dying memcg up to a non-dying ancestor, and skipped the RCU read
+> lock when the memcg is not dying.
+>
+> The commit overlooked that the RCU read lock is required to guarantee
+> that non-hierarchical stats are reparented and do not get lost. As a
+> result, it broke the ordering between stat updates and reparenting.
+>
+> The sequence of memcg offlining is as follows:
+>
+>   1. Set CSS_DYING
+>   2. Wait for RCU grace period
+>   3. Do reparenting via mem_cgroup_css_offline()
+>
+> Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
+> this guarantees that either:
+>
+>   1) the updater sees CSS_DYING flag and redirects it to the first
+>      non-dying ancestor, or
+>
+>   2) the update is applied to a memcg that may be dying, but if the
+>      memcg dies in the meantime, RCU guarantees that the update
+>      completes before reparenting, so it is reparented correctly.
+>
+> Without RCU, reparenting can complete between the dying check and the
+> stat update, and the update is then lost in the dying memcg because its
+> stats have already been moved to the parent.
+>
+> Revert the commit to ensure non-hierarchical stats do not get lost.
+>
+> [harry@kernel.org: redo changelog]
+> Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
+> Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reported-by: Muchun Song <muchun.song@linux.dev>
+> Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+> Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: <stable@vger.kernel.org>
+>
+>  mm/memcontrol.c |   14 --------------
+>  1 file changed, 14 deletions(-)
+>
+> --- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
+> +++ a/mm/memcontrol.c
+> @@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
+>  static inline struct mem_cgroup *
+>  get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
+>  {
+> -       /*
+> -        * Fast path: the caller holds a reference to @memcg, so reading
+> -        * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
+> -        * is only needed to walk up to a non-dying ancestor, which
+> -        * happens only while a memcg is actually being offlined.
+> -        */
+> -       if (!memcg_is_dying(memcg)) {
+> -               *rcu_locked = false;
+> -               return memcg;
+> -       }
+> -
+>         rcu_read_lock();
+>         *rcu_locked = true;
 
+Do we still need to keep rcu_locked around?
 
-> On Dec 12, 2026, at 05:17, Alison Schofield =
-<alison.schofield@intel.com> wrote:
->=20
-> On Fri, Dec 11, 2026 at 10:22:26PM +0800, Muchun Song wrote:
->>=20
->>=20
->>> On Oct 24, 2026, at 19:25, Muchun Song <songmuchun@bytedance.com> =
-wrote:
->>>=20
->>> Only range sizes are currently validated against dev_dax->align. A
->>> dynamic device can therefore select a large-page alignment and =
-allocate a
->>> range whose start is not naturally aligned.
->>>=20
->>> Sashiko found that memmap_init_zone_device() could then initialize =
-the
->>> struct pages with a large-page order for a physical range that is =
-not
->>> naturally aligned. A subsequent write to a userspace mapping then
->>> triggered a kernel panic in testing.
->>>=20
->>> The automatic resize path can also split a size-aligned request =
-across
->>> arbitrary free gaps. When devices with different alignments fragment =
-a
->>> region, this can extend a range by less than the device alignment. A =
-later
->>> allocation then fails, leaving the failed resize partially applied.
->>>=20
->>> Initialize the device alignment before its first allocation. =
-Validate both
->>> the start and size of allocated and adjusted ranges. Use the same
->>> aligned-gap iterator for free-space accounting and range allocation =
-so the
->>> pre-check and allocation path cannot diverge. Skip unusable gaps and
->>> serialize size validation with alignment updates.
->>>=20
->>> Static Device DAX already has a pre-populated pgmap whose full range =
-was
->>> validated against memremap_compat_align(). Its usable data range may =
-begin
->>> after namespace metadata, so require only dev_dax->align for static
->>> devices. Dynamic Device DAX builds its pgmap from the allocated =
-ranges and
->>> must continue to satisfy both alignments.
->>>=20
->>> Fixes: 6d82120f4156 ("device-dax: add an 'align' attribute")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->>=20
->> Just a ping on this bugfix. Thanks!
->=20
-> Hi Muchun,
-
-Hi,
-
->=20
-> I dragged my feet on this hoping for other tags, but I was able to =
-test it
-> today, so tagging myself and applying.
->=20
-> The test today was w QEMU only but I do have a test case drafted to =
-add to
-> the ndctl unit test suite. I'll cc you on that for review when =
-posting.
-
-Thanks.
-
->=20
-> I applied with two small edits. I updated the commit log to explain =
-that
-> the old resize path could succeed and leave misaligned ranges. Also, =
-moved
-> the to_alloc assignment below the shrink check so it=E2=80=99s only =
-computed when
-> growing the device.
-
-Make sense.
-
->=20
-> Tested-by: Alison Schofield <alison.schofield@intel.com>
-> Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-
-Thanks for your review and testing.
-
-Muchun
-
->=20
-> Applied to libnvdimm-for-next:
-> https://git.kernel.org/nvdimm/nvdimm/c/01cd4a8c05a0
->=20
-> -- Alison
->>=20
->>=20
-
+>
+> @@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
+>
+>  static inline void get_non_dying_memcg_end(bool rcu_locked)
+>  {
+> -       if (!rcu_locked)
+> -               return;
+> -
+>         rcu_read_unlock();
+>  }
+>
+> _
+>
+>
