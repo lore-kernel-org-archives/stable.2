@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797053228;
-	b=qfFTM5wobOLYe5kr+gf6d2cpPSWGHbCGM1lK9TMyWc8NuP/UQDeM3eaBa2hwgxVc1mxe
-	 7lemYDtEb4jfRqeHv0R/NPctw5NXYrR1JfrXIfw1KhZLWst0rD0Os/3tvAtHQo292WEbY
-	 BgvF0Y6SGFetC1mD6oGuOZhaK8htv0Bd0mwgU0iKi22Bq1RuXVLSiTUoZHTSoagJtoZ6B
-	 E5PBJGh6rs9os1tDya6RSRX541wZboljsJBEv5TziIF3FDy31SAw4/bedno3u+GpZfEXz
-	 2mMUC/WgVZ/wJH4NREMftODV3yysn3wWJg3TmuhmPSREYXvajULgcSwjngMA3htS4Ng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053228;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
-	bh=xSgkhX8/ZhkOCVphs0WpnbIi6Zpeeo55JdEGwedpNV8=;
-	b=Q6nA6k3CbLR2qx2R7wskO3OtXaeupEXsmp6YqiVKRiVXbC4wAGl3wAY7qycyiWdYeCTe
-	 fU03enU7aO4OdOxWNH0y9LVcCqZjBEvCyWXFFpjnp0anUKR9v1vkfPA7mD6oDhew3nQi2
-	 qfQ/ZhUWTMbNOo9d9znJ5cUEX7/ynqPuoA3zBrp/EMi2EKQADRtIa6gmRMfchDHoZ1C9Z
-	 zyKFYKR/HgX6OpC/HJyvlKb9EQD1gAkAdrpmuNFzBoKoL6KaxsM/GR9hQqADfgDgqJdcX
-	 ExBo1DknOG1RJmp4+q/RrhGD7Zur3eyj5UyLDRWDWq5WFn9E9mcjbCwSWh3Dks8sdrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=QTchE2ik;
-	arc=none smtp.remote-ip=57.103.64.153
-Received: from outbound.pv.icloud.com (pv-2002k-snip4-2.eps.apple.com [57.103.64.153])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797053946;
+	b=ZEJv+bQXNVor9r59sHdGOrX0QYrgM9wZ9TjeXHhWK6QLAdx3l9iisNn/lYjXgCHzCAR6
+	 tUA2X53lDzMqwZ8lB2KiZa74I847kZZz4XVwl5rNI9YnDO62kCwBLfptvQR1XWJh5mpvK
+	 /sr6OBOOQsWUQeFs6cEPs497LHhb4b7pel9n7AC+8AdaxI+xBEREuf21vi89nUf+gEUq5
+	 SIygOO+nnmAizxcJAOEuq65I2dlevqW4Ilf7yYCQx3wz8omoPZJBS5HpelXzifpkkvxqM
+	 fNvXtQAu8xkEtSRB0D0IEmPksyQonc902vh+oRdr9fLZwMxLewMPgfNolsjMPivBEmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053946;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
+	b=OtMZZ8hTJOiNIDO59E0/iE+iYgw92ZP5VZNl/D4Nqv3Vwx9rBic5d+87qLhwabBfZ6wU
+	 MkCDcZbfqtfL8hBPt4Kv0b+tz0LKxmwLAyjJO/+Jsq9tjaK19K2yVewTEkUagjVzO7upB
+	 LrByeePabSTIJt431Zq4bF/kKKdyjR7gYfm+NRAvgoNHP0cZKxVsvq/SkTMVpqLqeZGKF
+	 +q6c0jDm8qRu8D8Cr/qHs/heVFJ5GoWH7ZNaPcCWJrT6vfA6SlkBFPlFnef1xWPjIh9w2
+	 wS2B4P7vGmS18uNat0Z7ROSWtawLZUTgN1yO7tvoK4oZYAjebEXTkdiJZwKFmmdcauw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A8606A31A;
+	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797053945;
+	b=dJ4CMKR40t9VFS41DzqPZqWt1H/xJC36gKsSr6QT0HeWT1cB78lhMcUMCTkma9AosmLA
+	 4d+L+3r8xyk+WXxhvUnVsjFgTfzWnJUbI/6lm/DzVZsaR5o66skfexo9FmFTA4BC5Jkm9
+	 ZsqrPgeiSzwQBpanUZxekwaWClxM7njwjytS2OyxCwZ1YGyo0KvqMBSstxJ5F3DyIsoPz
+	 l1F8r9s4EeZtf/NHbP3TGvSOVHQcV8KEQ8rwlAXy1jldZ4dhZ/Nk8T1DzCZjW72PL3M5p
+	 v5uOL2vby4wx7yWHPYaSxterhtVYaG5hYALJPLQQOgDpH0rqKPsIR8sv3w+PHsIJd8Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797053945;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
+	b=jJio0gjyDdPfVujMm7fFBQ0TgZb86fBkm56+mxwNpFIfOop1yuMSlC1PdEfFHkMTePMp
+	 QZZuRrtzGiE98tak+PAi4aWXOOOJ8xrtjMapdbbrfcDQyO7GtrAyJAxjrG2qOECl1owWE
+	 QNRyI1Onjsw/XxB7FKy6Hwnidq+cBj50LG6/Y4yjaJ4OfkExg9P/ilaJOJXKNWTW4z4QA
+	 Gi1i2FSRs47SKUMTboR0ulmW0w0i+hZ6mflEVmwBFfXTFsgpcwkBgNUsXx4YFDzKwDY9W
+	 WfjGJ83uCHcxwjfu8wn7Cf6GeGaJSMy85KC5jKrCCT7TctEg2d/FueYOVGsCsUlLo3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1878606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 05:27:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1878606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=QTchE2ik
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-9 (Postfix) with ESMTPS id 29251180015C;
-	Sat, 12 Dec 2026 05:27:06 +0000 (UTC)
-X-ICL-RepId: 01a268b8-1cab-72e3-b41d-c2832baef21b
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797053227; x=1828589227; bh=xSgkhX8/ZhkOCVphs0WpnbIi6Zpeeo55JdEGwedpNV8=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=QTchE2ikvnQQj1qQ0SbCxZaW4VsrPBqhHABkF8XYnQmye2NBW/QVIh7un5OvoXxcEP7tXHpYWoHJ9qRu+z1gghMEG7ZE+SGDw1v4eKIx6C0ur4ltwV3c4R4aE8qzmHrmmE7cgfKWLP+XtoXfnWom8GB4lP6ucObfZ7kzHDm42l3KIRfZnufcJAVXSirNZn/ITRI1jilb26Gh+8+H2Vw4pmzAZBD4pToInHmFtg557Xi+lTj37pRf6ppmbO5L6HGv4q7fhL/Nygsbcs5IQqfDX4dkGRIqeGdQ1xV9a/Vrkx/UhpG/YiOHnvXt0hRyVtmGbFir4rGC/IySBICxpmY7fQ==
-Received: from 260522-nscell (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-9 (Postfix) with ESMTPSA id 9F79718001FF;
-	Sat, 12 Dec 2026 05:27:02 +0000 (UTC)
-From: Wenmeng Luo <lwmacct@icloud.com>
-To: Kees Cook <kees@kernel.org>
-Cc: Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Tycho Andersen <tycho@tycho.pizza>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	linux-hardening@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wenmeng Luo <lwmacct@icloud.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] seccomp: do not return EPOLLERR when seccomp_notify_poll() is interrupted
-Date: Sat, 12 Dec 2026 13:26:53 +0800
-Message-ID: <20261212052654.422921-2-lwmacct@icloud.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212052654.422921-1-lwmacct@icloud.com>
-References: <20261212052654.422921-1-lwmacct@icloud.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 453DB1F00936;
+	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797053945;
+	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gtLlm5cPv77ZOEavyz+daevwCb+q0PFjLDHId550GLZ35DBY9qMWxLFbHdXK3eDzG
+	 Y7WebgoLoIKm5tmgbNUP7Pmvxx0L7ZZGNZkXRzJcW1+J/vueOoCDyvnbDA4/sRcsRF
+	 roPN3wp6WbaX6/O690e9fS0cXsbK7aqGIS4IPPiidcj/KcyteYAXFzHIFni0QgEp0E
+	 k1HPHJYUL0LA0KpS+wPgQet6WWzKKzHIibSe61W7uuSEPuqC4c4S2PSc3fQZbmxf/E
+	 XCTIdDWIjzEIX8EYhGgMhe9eWLERGIOksIVlE++zQMsGLW4S/5sHx0vt2iyUWarkdG
+	 nQqQIg8WMcxMg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C8BEE52C70;
+	Sat, 12 Dec 2026 05:39:04 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 12 Dec 2026 05:15:05 +0000
+Subject: [PATCH 6.12.y] neighbour: Enforce min/max to
+ NDTPA_INTERVAL_PROBE_TIME_MS.
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,95 +83,161 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfXw89d1rgRSBbt
- AZPg9iGTCM4Q7GDQpGV2lshuFkk1frbml8MkRXN7W4deBurfNHnOhT/zGYzeQDrqKNUBhSgNoC2
- TCB5652XUG6J8coyxOdxwh/KIlLMY1QtaBRm5/X6o49uLduppty67AKBBRKxZMDxNgPa3WkDXj7
- S+ZEWu0RHFcyvKFQD0Zz0alBVOEvo3hg136+F5/qMRYFyUTjwWF2PqPwMzoBFPLaMkteD+dTlH2
- Tmb7TFvfcBArWtvRqechFmlkw2CTeBaMN8eFJaWJ8dbxg1MTfRGL1xiRP8BzEcXr5kR9BaDUYNB
- AKfSEoWxRsF1xdYpoQRH/Z0lOWbh3VlVoqmyu+ORAylbW2OZ8PXfPTogry32Js=
-X-Proofpoint-GUID: zxZDfSLQq-7XP18jDXijzu5QrFfm2sQE
-X-Proofpoint-ORIG-GUID: zxZDfSLQq-7XP18jDXijzu5QrFfm2sQE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfXwMcpxT7pFrKf
- FXsS/gGftCOrK/fLZ6TE2MymGtpP/kVoR4xz98axCfj130lScLC7QWhhF6U1DeGrGGZIshaiPJO
- Fm36COA/VkA2dQ20X3DHTzZpnCX58lg=
-X-Authority-Info-Out: v=2.4 cv=RJImjIi+ c=1 sm=1 tr=0 ts=6b1cdb2a
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=3AWeltsKVFsA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22
- a=nt9yOg7Ld-NCdoK0S7LV:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
- a=kiBseaarziTgBG67MbcA:9
-X-JNJ: AAAAAAABz9IYqAviwuQbl+cmEx5379/0YkRPFfzecfUMTKtHN8RTzhdVfGaHsD6wX/tXne
- ZMyNH/pCWuuwOFbq3i7vEy5OeWq/hZt/SOKcRX5ljJMahNNCAfJzPxRewA1U5AyAoJVfN/
- //vBVYLBK3xwkNAqv18tq9jiJtn1re/QrB4DN5svK4Nr5LgNnZaZAoJ2YWcnXs//URzoTn
- A5Pt0wf23wlDvYf/k6V+YQdnYxbhnLc/UJNMDDnxQvf+/zrhQaiOEtmgDvWsb2HorvCvgJ
- SU5Tod5+DUpr35da37xDp+2sYo2DenjsccpPBuAPCOKMaWYxYCiUlFB6SE5oNVi8npC3dp
- qMEyIa7BE6Gg5BkrRnVvHuZBS7G+No/H74ywtm3ipGi2W1XAbVhFo85zV1bdGyl0OaujgU
- 9jJ/4cIn+IvwxDW9+XI9fyMp9gUfADxp8hM6DX92divKzqzRImyD3idj/5g8yG801MXOmb
- w8kCl7BcSDw9+U8ydPk6+eT2TkYzyCy23n2cMhIR9DSdg6wg4aHgbCtDMrtjhnFrNQSmlJ
- KMqFBDPjfvN2dKCUxTvA281fn8y/+ydvMS54BrRPQf5U5sQ3hjlfzjVyp9dJbh/LMy0TOz
- O83oOQJl6CaAx5owEsbWNlfYeiVDxa2m9+yVLnwj+Ntf4FWbLmOrlH3sC8bOogTimDA0Wp
- 6wSydUd+Ve3/4Nj+gxSSW0Y8mXnO/2E11yVr1mAgb+IXW9KeYLt2F2SiKlGarzbCiEOKim
- JLu4QxW0gyHD/UNvbEjZadJj+I99r1CVOT3R0MMUyDU/JCNiPkHnP4awONbgpH5QIgX1M3
- nfBrGZlxm78gvBOS3ihj0JUqh/D2xkwoi15DahTeNV2KsXMFphyO/Oj1TDn8RfiW5Fh8KR
- +trAemQw==
-X-Apple-Category-Label: MTgxOTY5MzM5MTE6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-neigh-612-v1-1-c49e601093b6@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFjYHGsC/z2N2wrCMBBEf6Xss1vNIiH1V6QPuazNiqSSVFFK/
+ 91EwbeZw2FmhcJZuMCpWyHzU4rMqRa168BHmyZGCbUDHUgrUoSJZYpYM5pBG63MEI6kofr3zBd
+ 5fbfOoHtF/RvGHy8Pd2W/tKFmOlsYXbbJx4YKp7DM8w0b3/8PYNs+It9/Yp8AAAA=
+X-Change-ID: 20261212-neigh-612-89686189d426
+To: stable@vger.kernel.org
+Cc: Kuniyuki Iwashima <kuniyu@google.com>, Jakub Kicinski <kuba@kernel.org>, 
+ netdev@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052504; l=5022;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=djEknda7fIyiR8aI4Dh+xXnhIoIK6nxDiwTJW5hxxxA=;
+ b=g251M9iXs6Za72WubbFX79apqt5hVxQQndtS0ulqCEhfYXDRIwcUYnYij0uBiAKAEkqv6ZKqQ
+ U4BBV0X+PfkBqO+pm3VzPOqSFZVvsM9k/VwpJw3xcc7Tz1VfpjjpK4R
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-seccomp_notify_poll() acquires filter->notify_lock using
-mutex_lock_interruptible() and returns EPOLLERR if interrupted by a
-signal.
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-When filter->notify_lock is contended (for example, while other
-supervisor threads invoke SECCOMP_IOCTL_NOTIF_{RECV,SEND,ID_VALID,ADDFD}
-or tracees queue notifications) and a signal arrives at the polling
-thread (such as SIGCHLD or Go runtime's SIGURG asynchronous preemption),
-seccomp_notify_poll() aborts and reports EPOLLERR on a healthy listener
-file descriptor.
+commit 6d79b223ec44ada58ad37db42f539b60985a7722 upstream.
 
-Because EPOLLERR is reported unconditionally by poll(2) and
-epoll_wait(2) (and mapped to both readable and writable by select(2)),
-and any pending EPOLLIN/EPOLLOUT/EPOLLHUP bits are omitted, userspace
-supervisors cannot distinguish this transient signal interruption from a
-real error on the listener fd. Supervisors that close the listener on
-POLLERR permanently break syscall interception for all processes using
-the filter, causing trapped syscalls to fail with -ENOSYS.
+NDTPA_INTERVAL_PROBE_TIME_MS sets .type and .min but misses
+.validation_type, so no validation is applied:
 
-Returning 0 on signal interruption instead of EPOLLERR would also be
-incorrect: although poll(2) turns a zero count with a pending signal
-into -EINTR, epoll (ep_send_events() and ep_insert()) and io_uring drop
-or fail to queue items when vfs_poll() returns 0, risking lost
-notifications.
+  # ynl --family rt-neigh --do setneightbl \
+  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 0}}'
 
-Acquire filter->notify_lock uninterruptibly with mutex_lock() instead,
-matching other core ->poll() implementations such as perf_poll() and
-ep_eventpoll_poll(). filter->notify_lock is already taken
-uninterruptibly in seccomp_do_user_notification(), seccomp_notify_recv(),
-and seccomp_notify_release(), and no critical section under it blocks on
-userspace or completions. If no events are ready and a signal is
-pending, poll(2) and epoll_wait(2) still check signal_pending() before
-sleeping and return -EINTR cleanly.
+  # ynl --family rt-neigh --dump getneightbl --output-json | \
+  jq '.[] | select(.name == "arp_cache" and has("config"))
+          | .parms["interval-probe-time-ms"]'
+  0
 
-Fixes: 6a21cc50f0c7 ("seccomp: add a return code to trap to userspace")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wenmeng Luo <lwmacct@icloud.com>
+Moreover, nla_get_msecs() uses msecs_to_jiffies(), and u64 is
+silently cast to u32, so a larger value can bypass the min check:
+
+  e.g. 4294967296 == 0x100000000
+
+  # ynl --family rt-neigh --do setneightbl \
+  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 4294967296}}'
+
+  # ynl --family rt-neigh --dump getneightbl --output-json | \
+  jq '.[] | select(.name == "arp_cache" and has("config"))
+          | .parms["interval-probe-time-ms"]'
+  0
+
+msecs_to_jiffies() returns MAX_JIFFY_OFFSET if the value is
+larger than INT_MAX.  Also, INT_MAX ms overflows int NEIGH_VAR()
+when HZ > 1000 (Alpha, MIPS), and passing a negative integer to
+queue_delayed_work(unsigned long delay) causes sign extension,
+which wraps around the expiry time to the past, resulting in it
+being handled as 0 delay in the timer wheel.
+
+Let's use NLA_POLICY_FULL_RANGE() and limit the max to 1 day.
+
+The same max check is applied to sysctl as well.
+
+Note that this controls the probe interval for NTF_MANAGED
+entries, so the max of 1 day is unlikely to break any
+deployments.
+
+Fixes: 211da42eaa45 ("net, neigh: introduce interval_probe_time_ms for periodic probe")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260909233143.2401847-3-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ adapted to 6.12.y: omit absent rt-neigh YAML schema ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- kernel/seccomp.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+6.12.y has no Documentation/netlink/specs/rt-neigh.yaml, so that hunk
+is left out; the code changes are upstream's.
 
-diff --git a/kernel/seccomp.c b/kernel/seccomp.c
-index 3eecba5cc..84b5e335c 100644
---- a/kernel/seccomp.c
-+++ b/kernel/seccomp.c
-@@ -1871,8 +1871,7 @@ static __poll_t seccomp_notify_poll(struct file *file,
+Tested on v6.12.121: allmodconfig W=1 build of net/core/neighbour.o,
+base vs patched, no new warnings. Under QEMU/KVM, setting
+interval_probe_time_ms to 86400001 is accepted on the base kernel and
+rejected with this patch; 1 and 86400000 are accepted on both.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ Documentation/networking/ip-sysctl.rst |  2 +-
+ net/core/neighbour.c                   | 17 +++++++++++++----
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index bc41d23a3376a..0b0c771e95cdb 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -221,7 +221,7 @@ neigh/default/unres_qlen - INTEGER
  
- 	poll_wait(file, &filter->wqh, poll_tab);
+ neigh/default/interval_probe_time_ms - INTEGER
+ 	The probe interval for neighbor entries with NTF_MANAGED flag,
+-	the min value is 1.
++	the min value is 1, and the max value is 86400000 (1 day).
  
--	if (mutex_lock_interruptible(&filter->notify_lock) < 0)
--		return EPOLLERR;
-+	mutex_lock(&filter->notify_lock);
+ 	Default: 5000
  
- 	list_for_each_entry(cur, &filter->notif->notifications, list) {
- 		if (cur->state == SECCOMP_NOTIFY_INIT)
--- 
-2.53.0
+diff --git a/net/core/neighbour.c b/net/core/neighbour.c
+index 172974574f18f..d04266d30c378 100644
+--- a/net/core/neighbour.c
++++ b/net/core/neighbour.c
+@@ -2304,6 +2304,13 @@ static const struct nla_policy nl_neightbl_policy[NDTA_MAX+1] = {
+ 	[NDTA_PARMS]		= { .type = NLA_NESTED },
+ };
+ 
++#define NTBL_PARM_MS_MAX	(24 * 60 * 60 * MSEC_PER_SEC)
++
++static const struct netlink_range_validation nl_ntbl_parm_ms_range = {
++	.min = 1,
++	.max = NTBL_PARM_MS_MAX,
++};
++
+ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
+ 	[NDTPA_IFINDEX]			= { .type = NLA_U32 },
+ 	[NDTPA_QUEUE_LEN]		= { .type = NLA_U32 },
+@@ -2320,7 +2327,8 @@ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
+ 	[NDTPA_ANYCAST_DELAY]		= { .type = NLA_U64 },
+ 	[NDTPA_PROXY_DELAY]		= { .type = NLA_U64 },
+ 	[NDTPA_LOCKTIME]		= { .type = NLA_U64 },
+-	[NDTPA_INTERVAL_PROBE_TIME_MS]	= { .type = NLA_U64, .min = 1 },
++	[NDTPA_INTERVAL_PROBE_TIME_MS]	= NLA_POLICY_FULL_RANGE(NLA_U64,
++								&nl_ntbl_parm_ms_range),
+ };
+ 
+ static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3631,12 +3639,13 @@ static int neigh_proc_dointvec_ms_jiffies_positive(const struct ctl_table *ctl,
+ 						   void *buffer, size_t *lenp, loff_t *ppos)
+ {
+ 	struct ctl_table tmp = *ctl;
+-	int ret;
++	int ret, min, max;
+ 
+-	int min = msecs_to_jiffies(1);
++	min = msecs_to_jiffies(1);
++	max = msecs_to_jiffies(NTBL_PARM_MS_MAX);
+ 
+ 	tmp.extra1 = &min;
+-	tmp.extra2 = NULL;
++	tmp.extra2 = &max;
+ 
+ 	ret = proc_dointvec_ms_jiffies_minmax(&tmp, write, buffer, lenp, ppos);
+ 	neigh_proc_update(ctl, write);
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261212-neigh-612-89686189d426
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
