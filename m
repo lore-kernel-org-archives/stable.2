@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072904;
-	b=cGs4cF68dNe7FKVN81xf5k6TiztMzx7L6y9j0eN1Drkgo292O+uyb5leZldwkQ5Idohs
-	 y9JIabGFs253yxrmGukHtlk+SLMwHVCcwVjzIx/Ie5RkC/mi1aKWPpQE7KmS+rLWnURHQ
-	 pwQSvLsdpmhlUfX+GZPGj+5t5dosAd4wx0yjslB9P7VImLaULG8V+FFKDT4oBKW38OhRG
-	 KF4lz6b6DTG0MQKiwVj14w4PgF5YndHb4R0eI7XUHk9hPSZb78UX+4s3Bloz2CKOk8CO4
-	 EJzDEPyPbgqV3Ouv9AHfeWbipvGrXT716YteC6s9q6Ig6fcoN76a+233midw1WLfUVA==
+	t=1797072914;
+	b=hNNFLZMgYdS+Rq2HP9JTTx9m0r3OOWWfAsL7L+ghqPpUkBNP3F5SYdP+CAW51CJHzyBy
+	 VlS3cmKs35+pUIZ4A1BJdsVjgn3CwhJ/BipSaXDYyCwPacsr06ojCluDsUEMcDiP+bxT1
+	 rMyXpCeKMHzS6ZOsr7wEYS7c0TusXKh1tlt+UzDbWzBKqeXG57ySL/XOrOrMjsP6+rkVM
+	 w/GqlZw3G2cQ/hXttXaJ6CItzlnMT+V0AP9K66dPWc6trAIHQukVX6sw4ivSSFVBGS7Ja
+	 62cUTjHPMpNrtwAOmkLuR2UjLgZ8BhmWpFI9P2cchg+s67RMXV3BcK7V0D2zf3WDAzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072914;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8XufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=;
-	b=Nma3rJwnM31TcAEUzN3zBCRhDqCX31aU4QmcEg1IyFNureaBIz/y08suvpDgHP8ZmRud
-	 v9xoThoQMH7pmZ0b82Wq0+B5Z3mrvZFfROP3K4Ru+XNz+b4CDNvRocT4jpp9gC4i/pc02
-	 UQeP8Oc/ounU9Re80867d3BfEDIEUNhRxfkBR2ulFDvLwFUwjcKeA+JNcl/LL6GQB1ktp
-	 jJTFeE4RsGSkikiLuygkOdklH+AHBQ+PtGaJWQqjxhuC+O/ruTqn78QqUTv4k6Iave02q
-	 M6IH2Rd2w7lxzE8bmfV+RmF6SEouDiahlKfTnJ+kXxMVoeH535KNU04pR1Tb7cnwn8w==
+	bh=GbZOtTf+OmQLSeZRoRey6+F+tI3NqoQ4zCMm0SwOhWc=;
+	b=kX421/El1TKffI9NwkqIvOwU7J/6kwQtaTajX0W6Quz7HSv9j8X5OuX36/OVdFPUnU0I
+	 H6gMgXFEdsPGh10GHlfM830lOHz/iF2Y2gVUVVH64vraWF/uFbnbP784ejL7IuKK7Anhr
+	 fJRLl+BcrNS8eIbMv0seKt/FpFMQ815r6ARY5YvRMVEKjeFvm4umX6qe3/Lf7pOrG3QYq
+	 UKV4urJSmn9Yq0tIUIcZGLOQXQzwj+OrQhzO1H7ws1QuJssYvNPq5Re4KfTjPAMMh70SH
+	 66kTpxYBwDFF6bNgwSUGbiVtx+7nKIYIKJFjc7suQBpkkpZN4QEUyDZsGwdsqYlcA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6axPh0j;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59090606A31D;
-	Sat, 12 Dec 2026 10:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59090606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D56606A31D;
+	Sat, 12 Dec 2026 10:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47D56606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F6axPh0j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8X
-	ufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=; b=SJMTmVzI2wsoPdjtdn
-	FmSa489Z9WBg5Afo/jRqh0nfyiHUJgPVSgQi5yeuHOBOA/FOn+4yfl+0/iszbtMe
-	7LmMHknR4Mi4d/tr129WTPT0mkQlHB8m+Iivj8FiaY3b8NiFx/lqEq4mBNRB14GY
-	OgysxnaqrWuL6i729659EpGY0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gb
+	ZOtTf+OmQLSeZRoRey6+F+tI3NqoQ4zCMm0SwOhWc=; b=F6axPh0jR9fyZzNGz4
+	zRDDJ0fiMo5OJX/0TOvX9018Jyrq3CXbWtFW/yu5bD7/zgBR5JxaAtqtl4zVhlIo
+	JDYzSqFONlOtlZU1fMPYnHFQ5/ZSH4nzCOcTruHMmngCcCa7AwmalHrw2URWmINM
+	+NIEus2GV8GfIe8m5R1+kHb84=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD399H1Jx1rq9fBNw--.54343S2;
-	Sat, 12 Dec 2026 18:54:46 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3Rx77Jx1rjXvVOQ--.8413S2;
+	Sat, 12 Dec 2026 18:54:52 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: Ajay Singh <ajay.kathat@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: linux-wireless@vger.kernel.org,
+To: Hannes Reinecke <hare@kernel.org>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: wilc1000: do not leave dangling monitor_dev on registration failure
-Date: Sat, 12 Dec 2026 18:54:45 +0800
-Message-ID: <20261212105445.82947-1-junlin_0118@163.com>
+Subject: [PATCH 1/2] scsi: myrs: pass io_base to disable_intr() and free IRQ before unmapping
+Date: Sat, 12 Dec 2026 18:54:49 +0800
+Message-ID: <20261212105450.82961-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,77 +63,62 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD399H1Jx1rq9fBNw--.54343S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWfGrykCw47tFWfCFyDJrb_yoW5Gry5pa
-	1UGa4Skry8ur47W3WxXF43Ja4jgw1Iya47uFWfCw1Y9rsxCrWSqr1UGrWjgFy5ZFW5JFyF
-	vFyDJrW8Wa18Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWsjbUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xYpvGsdJ-bf8QAA3R
+X-CM-TRANSID:_____wD3Rx77Jx1rjXvVOQ--.8413S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1xWw43Ary5Kw47Xr13urg_yoW8AFyxpa
+	yxX3yayr4xXFWS9a1DG3WkCF1YqaykGrykWFyaga9IyF45GFyYyry8tasFqF9xKrykAF47
+	XrWvq348ury8Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jgsqXUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BwrvmsdJ-wZkwAA3y
 
-wilc_wfi_init_mon_interface() stores the allocated net_device into
-wl->monitor_dev before register_netdevice() runs. When registration
-fails, it calls free_netdev(wl->monitor_dev) without clearing
-wl->monitor_dev, leaving a dangling pointer that subsequent init,
-deinit, or RX paths can dereference or unregister.
+In myrs_cleanup(), cs->disable_intr(cs) passes struct myrs_hba * instead
+of the MMIO register base cs->io_base (void __iomem *). Because the
+disable_intr callbacks write to base + IRQMASK_OFFSET, this corrupts
+struct myrs_hba instead of masking interrupts.
 
-Initialize the net_device and priv->real_ndev via a local pointer and
-assign wl->monitor_dev only after register_netdevice() succeeds.
+In addition, myrs_cleanup() calls myrs_unmap() and iounmap() before
+free_irq(), allowing an active interrupt handler to touch freed DMA
+mailboxes or unmapped MMIO registers during probe rollback or removal.
+
+Pass cs->io_base to cs->disable_intr() and disable/free the IRQ before
+releasing DMA buffers and unmapping MMIO.
 
 LLM assistance was used for code review.
 Runtime testing was not performed due to lack of the required hardware.
 
-Fixes: 55bd14997867 ("net: wilc1000: clean up resource in error path of init mon interface")
+Fixes: 77266186397c ("scsi: myrs: Add Mylex RAID controller (SCSI interface)")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/net/wireless/microchip/wilc1000/mon.c | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/scsi/myrs.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/microchip/wilc1000/mon.c b/drivers/net/wireless/microchip/wilc1000/mon.c
-index 9b8c083b4..df95572b3 100644
---- a/drivers/net/wireless/microchip/wilc1000/mon.c
-+++ b/drivers/net/wireless/microchip/wilc1000/mon.c
-@@ -239,28 +239,30 @@ struct net_device *wilc_wfi_init_mon_interface(struct wilc *wl,
- 					       struct net_device *real_dev)
+diff --git a/drivers/scsi/myrs.c b/drivers/scsi/myrs.c
+index 1192b01fa..2d37cd849 100644
+--- a/drivers/scsi/myrs.c
++++ b/drivers/scsi/myrs.c
+@@ -2268,17 +2268,18 @@ static void myrs_cleanup(struct myrs_hba *cs)
  {
- 	struct wilc_wfi_mon_priv *priv;
-+	struct net_device *ndev;
+ 	struct pci_dev *pdev = cs->pdev;
  
- 	/* If monitor interface is already initialized, return it */
- 	if (wl->monitor_dev)
- 		return wl->monitor_dev;
++	if (cs->io_base && cs->disable_intr)
++		cs->disable_intr(cs->io_base);
++	if (cs->irq)
++		free_irq(cs->irq, cs);
++
+ 	/* Free the memory mailbox, status, and related structures */
+ 	myrs_unmap(cs);
  
--	wl->monitor_dev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
--	if (!wl->monitor_dev)
-+	ndev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
-+	if (!ndev)
- 		return NULL;
- 
--	wl->monitor_dev->type = ARPHRD_IEEE80211_RADIOTAP;
--	strscpy(wl->monitor_dev->name, name, IFNAMSIZ);
--	wl->monitor_dev->netdev_ops = &wilc_wfi_netdev_ops;
--	wl->monitor_dev->needs_free_netdev = true;
-+	ndev->type = ARPHRD_IEEE80211_RADIOTAP;
-+	strscpy(ndev->name, name, IFNAMSIZ);
-+	ndev->netdev_ops = &wilc_wfi_netdev_ops;
-+	ndev->needs_free_netdev = true;
-+	priv = netdev_priv(ndev);
-+	priv->real_ndev = real_dev;
- 
--	if (register_netdevice(wl->monitor_dev)) {
-+	if (register_netdevice(ndev)) {
- 		netdev_err(real_dev, "register_netdevice failed\n");
--		free_netdev(wl->monitor_dev);
-+		free_netdev(ndev);
- 		return NULL;
+ 	if (cs->mmio_base) {
+-		if (cs->disable_intr)
+-			cs->disable_intr(cs);
+ 		iounmap(cs->mmio_base);
+ 		cs->mmio_base = NULL;
  	}
--	priv = netdev_priv(wl->monitor_dev);
- 
--	priv->real_ndev = real_dev;
-+	wl->monitor_dev = ndev;
- 
- 	return wl->monitor_dev;
- }
+-	if (cs->irq)
+-		free_irq(cs->irq, cs);
+ 	if (cs->io_addr)
+ 		release_region(cs->io_addr, 0x80);
+ 	pci_set_drvdata(pdev, NULL);
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
