@@ -1,72 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061648;
-	b=r/LWawf8A6bv1n/0AH2akE4Zm5jsiN0nkqjo8rBBTge/5d+pNMwbkAewCthsuf3Icsa3
-	 b9wvXNEQOXl1qUs77ncRu3E0ldopPoFMkpqN1tJK9+2n9wAbcPM54IvMoHIiojkL9RDMJ
-	 UEypZ/pirsaLSMd46UincewidSL5orEtPpVfjaFHm4HJZX5PpQtw/1P7Wn7pRxSmSVq98
-	 av4MH3JrroHNQR8tr/Pc8GQOudmk+0fVO60857Tm7S/LhO5mvYThQcD1apS3Cs5IUASVN
-	 pyDhG02AUtgQe96/Vw5PZD8UD+J11piaODLux+U9zshPDHbw5RusGnpBy8CAn0QaMHg==
+	t=1797061805;
+	b=eoqoUxNwfZHcyPWGxjRwOZ3oeZSz5LXofQ50HNh98FR5ALA8+/YYziCIqL1ivv5q6Wdk
+	 g0C/nV5C+iysNkcNpQ2IEjH4UQoB1oZkX510G/TrFAB6Hz31bXLEewwxZ6Ulf9QQbX2Rs
+	 /b73vFHyOryyhATwDZ6NcD3pCWURexvH0g0SsdgYciSlZUyWYyiiDO9UbbA+Xl91wOUF4
+	 EJwSSWenVROui3YI+Q1dSTPoCV8oiuYKJQmkrR377abxxwGSNuE+KrgH5lpHnlbJYWIoY
+	 XlZyTSX2xLTYDSeJhTU8GyyFIMpzDQQOnM5S7BwLRVW4wzh9zTnI4hbtjtWFrHZfpXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061648;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=BqcczOi1QNTdNUyI6x0+8xnmeV7EYirV+G9t2/KJG2o=;
-	b=kNX4KaE13LX1hP6FOWIpXQ3uUZQu51EORsW3LEOzMHOQfISQMZGlxyZb6NTdEbEkRIu5
-	 22dKnS+eJmx1jBXshRvTIO4hS8ZLgzkOQBoPTOhk8xUAvPbgaKVIDEzTf9v0EcN0vfkQ+
-	 2VsGd2zDAJyHALBOcbSg/HRNSsmQRvHNyla+3xfdRfNRNfVNs3XSgLH2ez1zccy9Wm9JR
-	 GeTChaXtdemvExPjjfYI6AKgitawc9UtLlwPeYkd1QkH0ynnOQsp9YsnhI2Vs/OAL04QZ
-	 9vFhe71dnTGw3DfgbPP1utby0IsyjZPajWy6z6XYrQCHULOFZcaL4PpwxLZPMEhCZnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061805;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=+XJVO0ODWMyVecfTfSZ724lQJcCu4njzANReZ4+r2Gw=;
+	b=zHJSCMZqcRhEC+bMLD1E+a/xQQ6oUlLIlg+ZEUonV8A5m2I3DxeR/AY3Ph/kr0iXst94
+	 CGrLXQ4YvLR32gK82RLAtOcYt2pOihwk61mZ/h/nkFmK5/txlX3BYtCbnga/NMe+2EbJW
+	 UJuagvU5YjhbFdFyHqq9egxhEYa0zYPtS8ZzkTrx1z4jVCu6uKKEg+St5O/IX0A5+laDM
+	 y6XDFJltjSPZQKh6cB7TBgmeCGabHM03r8Rn2WYzfECn/lGnB4rvB7n1H0R0U/JojPSZW
+	 CJpEpRpL2RIUUCTULBxLpI7KM7DZWA13v+yOaGEbDHcNuPIaTizqWtyRL/ltKKTwbPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=w6rz.net;
-	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=mJnPch7v;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	dmarc=none header.from=guwolf.com;
+	spf=pass smtp.mailfrom=guwolf.com;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D96606A325
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D96606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=mJnPch7v
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id c2OnxteGAAR1icHpHxBVbW; Sat, 12 Dec 2026 07:47:27 +0000
-Received: from box5620.bluehost.com ([162.241.219.59])
-	by cmsmtp with ESMTPS
-	id cHpGxocoN2M28cHpHxpaJU; Sat, 12 Dec 2026 07:47:27 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1cfc0f
- a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=MomSJ2ZMoP9_CxAJbQwA:9 a=QEXdDO2ut3YA:10
- a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=BqcczOi1QNTdNUyI6x0+8xnmeV7EYirV+G9t2/KJG2o=; b=mJnPch7vanPLMbTA488bOzQOW/
-	QzgPoXlgMymg2HNGj/EB1Pm/zU2kZSKMFygs/yw3lJQtxeRYhdAIc3CySCxRszjRV3p6+pDff8gYw
-	JetjzE15qem66U7QTh4/Xwh7X5grirrhwpeZAg70GCZr8GYFV1Qd/HZHP0ywr92MZnOzf93HIGDf3
-	U1/QCemkF2Xjsm7LJiiBFzIAITGXF02RpG1ME7qogAz7JYYPKqMFMa1b8xDb6dBm6RwGzU8AFR/HE
-	34gecIZclq96RseniviJbZFkIByClit3cmrS4wpcrzcwZI/eTpATne+gUlmratf/pPepPRuW+ukMl
-	XDbM30yA==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:40318 helo=[10.0.1.180])
-	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <re@w6rz.net>)
-	id 1xcHpG-00000003jHM-0sKH;
-	Sat, 12 Dec 2026 00:47:26 -0700
-Message-ID: <2064721e-d5a8-41d7-a87b-824e768fa15c@w6rz.net>
-Date: Fri, 11 Dec 2026 23:47:24 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E654B606A31D;
+	Sat, 12 Dec 2026 07:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E654B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=guwolf.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=guwolf.com
+X-QQ-mid: zesmtpip2t1797061740t619e866d
+X-QQ-Originating-IP: ZoMIgjOKIhl0GXwe9xvi0zbeeDir394hRKpE+1B+1BE=
+Received: from [127.0.1.1] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 12 Dec 2026 15:48:58 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 17215851225124504456
+From: Hao Tan <guwolf@guwolf.com>
+To: stable@vger.kernel.org
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org
+Subject: [PATCH 7.3.y] wifi: rtw89: coex: Disable pre-AGC for out-of-band links
+Date: Sat, 12 Dec 2026 15:48:58 +0800
+Message-ID: <01C5EC5290DB1ACE+179706173869.667014.605557767850584183@guwolf.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,63 +55,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105158.476393655@linuxfoundation.org>
-Content-Language: en-US
-From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - box5620.bluehost.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - w6rz.net
-X-BWhitelist: no
-X-Source-IP: 73.162.206.103
-X-Source-L: No
-X-Exim-ID: 1xcHpG-00000003jHM-0sKH
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:40318
-X-Source-Auth: re@w6rz.net
-X-Email-Count: 79
-X-Org: HG=bhshared;ORG=bluehost;
-X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNW2B6H6p3RBQ+Q5SDiUPZuZ7n81J+RpW5fC5doVF6EE+hRGNgxf0OBDVnMdISZGK7r0eUD2NsvnDbSK0maXP7OtMIoyZ83ic6TYHGUgxL8i/IZqh0ey
- gzfoCkhnQ/K44Hde4odjM269sBIN+ZKM2+FxRA6dhVjLGodYQvofFuvk7WUQC2k6k323NUQoO7FEbQ==
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:guwolf.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OE2BWzPe+8Gtm7HkDDaagfRVrnFE7s/6C46/PukarysMSAe3P1ERZJ+H
+	P3aojZc9C6RbUMOA8QsddU7bvXNTf4iTk4hiUPgeLyUfjvbpB0uu2ixVbTR1i9obf5nXBm5
+	mghDiVPXoPtROeoqRYOV56TZQI+PRrp8ueyanEjtRGlxxVam4Pb6+tT/LyYKZ+I+kS3uDCG
+	6RC8YzxMzfMl7iSLj0/C3AvIF6cp/nmrvQadHRjU8T8sUQw7hPpSHsFsfMPFsNslxOXM5A2
+	nm0+lZ1KRAgBKZQTP3U2XFPqFJ4vZ81ggXk270zKhxGi5vjLfoKYlDTg4+UkudBJhYBAVv3
+	tey9Y7up1J1Xv7KDKLkmkM8sbHA0uAePdzbG/js+67GP6nlhd+04aYnewj1oIFiBAe3ThwT
+	AEdbMRVs+lKPYp+HWgcgz8xzpYDgFsvxpttfLjQqleCG2S35yy1dNWGzGcQEmzr5/Zy6T5T
+	YUOnrqt0GspJTHrsjrkIAHPGI7xSn/J+Q4Tkmys9IHM5nzswyR71l3YAayuOWvuuAqHrTsS
+	284PeZNoqnuBIcjDElSvVOSFVglbG3r42qD1W0Lre84uzmKU2pWz1GYl0UVq57leIqhLblz
+	yGueEnbK6EY03duSPIJnEHxnlNHBopt59ZweUWm0iqsofexW+HXXPbo6x5P7lkEh3rydF97
+	NZZTidJ6NqLpi0oL3vUo0I7Y0k0bncpev4c2WvXv9u5r3Q6n3rwzM3Oi+8kH9dE8l62o2X7
+	rGGaIkpPeDLRxu5nq2Z6/OPHOfEvp+9jemQ8isgYJBbd5rCpivw0nKAmuis8p2SDfyvg0MD
+	OWfv9+FQtZYE3CkhcouFTl0cjy74HJdz5I1jfR00l5wninmCingCHNqAxymWtxY4b5ZDd4b
+	DA9t4QiHNHaaOa8MLfz5U90bkKiBrYqfXdlBIs3VCjQwLzv7pfUPVPYpMIKlR88BCd5Jh1C
+	a8SxAGSKtNFT5gKEjb3LWZ8ZL1/ZCmjDANRIILd0D1rWHMlRRIXFJxaQmRvoV1KDMVWQnP2
+	z0KQzRKQ==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-On 12/11/26 03:05, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 497 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+commit 685dc94d51ca427c0ae5983491916b1279617047 upstream.
 
-Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
+When Wi-Fi and Bluetooth are on different RF bands, neither the TDD nor
+the FDD binding has a band. _update_coex_bind() records that as
+dm->out_of_band.
 
-Tested-by: Ron Economos <re@w6rz.net>
+_set_wl_preagc_ctrl() disables pre-AGC when the TDD binding is 5 GHz, or
+when the role is still NOLINK. After commit a76501e1d148 ("wifi: rtw89:
+coex: Separate _ntfy_role_info into two function"), a 5 GHz-only STA is
+no longer NOLINK. With Wi-Fi on 5 GHz and Bluetooth on 2.4 GHz, tdd_bind
+is empty, so pre-AGC stays enabled. On RTL8851B this programs the
+pre-AGC table, and a VHT80 link drops shortly after association.
 
+Also disable pre-AGC when dm->out_of_band is set. Overlapping TDD and
+FDD bindings are unchanged.
+
+Tested on RTL8851BE (RFE 5, rtw8851b_fw-1.bin 0.29.41.5) with 5 GHz
+Wi-Fi and 2.4 GHz Bluetooth.
+
+Fixes: a76501e1d148 ("wifi: rtw89: coex: Separate _ntfy_role_info into two function")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/linux-wireless/340ed206ff6a4680a46806e3bea5dbc5@realtek.com/
+Signed-off-by: Hao Tan <guwolf@guwolf.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/E6568F470624C07E+179429427543.116514.14355630958613033614@guwolf.com
+---
+Backport of 685dc94d51ca42 for 7.3.y. One trailing context line differs:
+rinfo->link_mode is not yet an array in 7.3.y, so the upstream commit does
+not apply as-is. The change itself is identical and self-contained in
+coex.c, with no prerequisites. Applies cleanly to v7.3.8 (verified with
+git apply --check).
+
+ drivers/net/wireless/realtek/rtw89/coex.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index 12bd5539e8c6..eb009f810856 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -6271,7 +6271,8 @@ static void _set_wl_preagc_ctrl(struct rtw89_dev *rtwdev)
+ 
+ 	if (!(bt->run_patch_code && bt->enable.now)) {
+ 		is_preagc = BTC_PREAGC_DISABLE;
+-	} else if (dm->tdd_bind.rf_band == BIT(RTW89_BAND_5G)) {
++	} else if (dm->out_of_band ||
++		   dm->tdd_bind.rf_band == BIT(RTW89_BAND_5G)) {
+ 		is_preagc = BTC_PREAGC_DISABLE;
+ 	} else if (rinfo->link_mode == BTC_WLINK_NOLINK ||
+ 		 btc->cx.bt0.link_info.link_cnt.now == 0) {
