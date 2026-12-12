@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797060947;
-	b=RypeaHZoh+cASs8OFThvh0j9MK8tD/+O3KRe23ahFtM1ovKO6nf64+QkdLWom2jiwJHh
-	 Ab/HohjhpLlXP5suAPJm6KNBq7iv/IIqkESOFQXXZUErr9Nox50IzOvJDiK+lt9NjyLk5
-	 LQn4tSUQbB+hdmmf4cfDhRcgOGYyO/7W/cxXwJjW7QQ2nc/kUC06PbhJCDFicMpRol6wn
-	 vCtLl/QqHyP89KTpt4gBa4NsXcJ8DacbFF+nvUCx8ClueZeIBCh7ZoiLOs8KNPFP8w9/f
-	 haJOt2V1mL0DYR7ZjmxNgdu1rjbQxMhV3ONuLE36qK5hhUR9Jgi81GCqqfCk1t03S6A==
+	t=1797061100;
+	b=GHwBBekDGeUrnArTmeFyzmH0os622bd4cQ0KkSZHOE9a7SzENtzSjcMQ2eqQuaf1MIF/
+	 2uMgXmNaNaz6GVlY2bJv/8oD003njjkPhHIVi41Xug9Gq1Dq+GMMo4L63Ft0PCA7Sqn6Q
+	 zIkA5J+OlM5IZdvnFn+BecLMscJa3oftnBl3GD8Tl5aJVJu5La9vj4DNGrB6lYkUEDS7o
+	 PEKhntwuedG+5Rw1z1WxbC0UQ1VOzVTyxoxzp8ClBag2yGZrcLTuRGuxujmlALL/tlubt
+	 C/9W8SwXIOA93Ld0tnKMcLvMQkp56XrGA7iB7dF1hr8iPipClbMFYSYPRiKTXzhd+nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060947;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=MXhqxF7WJumQ64q8WanyXaolSdx/iUO/pUG9cO5zfjI=;
-	b=B2TT1lw2En2iW/4b/iMBE3XBMbff9E5RTQ6krKjkxwx/rmngpLvbNDkA+PxtXTYn34hz
-	 Lmrk8hsFue8F4onZKAWmwxoxHeX0o15Y1NFZickk5X7HWsXgVXXcoJAoKtUm6f/hT3fX+
-	 gusMs0PXsd5ixAsvXPKDa3oauiKrrM0DpWD3Rp52oXn8kqqgEu0FXRkN8wjyuZG+OnrKT
-	 0/6f12cIjYOFqRTOW5Fu+wFz07LIlNHuxzJyfF6S8qpufvv0jdmWcBF8y9v7GGj2a+seM
-	 03V1a4XyfeFbhbimg4hFdb8JT76QSIG3FlhwBmi6YWiP37RcBdAK0/yxSbrykm8Tnqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061100;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=QQd1wWeGEnUrDWrI79GqUjKbgVigygh9aEFocofVQ/Y=;
+	b=fWy/CU6r+N+K+bUCbIwtEIRhEQHE8f3wThFU65+r29R/fogtg7iEIaCOBCeQsjMBBHeQ
+	 +YjoEhhhOT4GDW7zpK9faqAx2ZeHPrQlUGNkIXX58KYPkyUnFfH8XkUlp7arM6uTqGaWB
+	 ctED8B+JwlMFwlhLSbcHLRNJRzJtKB+kItqj78edPnjB22wYO8rC6ayWBZUn2mczmMeGq
+	 r0/yi7+o2dN47Tluw5yggw7k5Vysy9TZWdILCB/fssSqmn0+dd7Ok/VKAUMjh79YDPNe6
+	 +2QsBiSmtUCjMV9fUQFIpWLT0jNpHjJ3n1v4rS4FEaIBr3jpG/cshRO7KmPfcVjDmyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=w6rz.net;
-	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=swQ+1vzG;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S5G6PVBa;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72041606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72041606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28B8606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:38:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=swQ+1vzG
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id cH53xcL2K4vCDcHdrxnlja; Sat, 12 Dec 2026 07:35:39 +0000
-Received: from box5620.bluehost.com ([162.241.219.59])
-	by cmsmtp with ESMTPS
-	id cHdqxcGQDZHbucHdqxNlyu; Sat, 12 Dec 2026 07:35:38 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1cf94a
- a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=yGsB9uhfIywJpVGAxqkA:9 a=QEXdDO2ut3YA:10
- a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=MXhqxF7WJumQ64q8WanyXaolSdx/iUO/pUG9cO5zfjI=; b=swQ+1vzGtfxTUjO4U70/rE8fXv
-	ysTRJpFY0RgnrWHz1Tfgjwd+oryVpPQGJI88NhW+IOwubNOUDO6Nc3Q56PdaovEIbPwVMJyFRiFMH
-	9gMbNDps4aeFo0UgOE7lCd8T7Vuv+UdxjBgR2W0Siu1D9wfZwWhAXaiQFFVAtSWjXPbWlP90byVIW
-	c5y8RqyQNGK2PZxgcPg4trIYVUAd8ZNUP7ctPdeeFiBBMM7E83Vs1NHFuDZCXKgHEyDywX5vrWHiy
-	fwCl6Wc/1fI7VZSlgDbzEmhwaPdzRw0y+brlEw9W10bA0GMVFpqEjmR7LhQ2S053n6AAULrdYGwxE
-	Rcq/0vAQ==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:34758 helo=[10.0.1.180])
-	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <re@w6rz.net>)
-	id 1xcHdp-00000003c1N-2aiR;
-	Sat, 12 Dec 2026 00:35:37 -0700
-Message-ID: <b1114e9a-09b5-4512-85ae-133498d87b5e@w6rz.net>
-Date: Fri, 11 Dec 2026 23:35:36 -0800
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S5G6PVBa
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac43e67;
+	Sat, 12 Dec 2026 15:38:15 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Jonas Karlman <jonas@kwiboo.se>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler during bind
+Date: Sat, 12 Dec 2026 15:38:12 +0800
+Message-ID: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,63 +64,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105211.123655142@linuxfoundation.org>
-Content-Language: en-US
-From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - box5620.bluehost.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - w6rz.net
-X-BWhitelist: no
-X-Source-IP: 73.162.206.103
-X-Source-L: No
-X-Exim-ID: 1xcHdp-00000003c1N-2aiR
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:34758
-X-Source-Auth: re@w6rz.net
-X-Email-Count: 39
-X-Org: HG=bhshared;ORG=bluehost;
-X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBDLhOuiOiK5QejUCoaBa5ZqmMbd7Pd1z26+3ToB4R8tazox89BNHmk4FAxvJBInyU+lrwZG2g9qiQANwISRiyzJLSwnMton+DITGx6KzPMjta7dVBzL
- Ce5TrYgR2FNbDFiur6OfujG5+KLaA7uVjsUifyCwmYNOYVQIRrHuArxktILG9xdSbTd6KlXlaveWGQ==
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa269302f0403a1kunm2b809d0610bbdc
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSUJOVh4aT0IaTRgeQhhCH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=S5G6PVBaNYKMoCSTOdFqI0WCtPBCLLpwrdm9OPxAj5CKKBhjXL2C8aISXN10Va5HXUjXqSBeaOIyuBD9peayaqtcnvefCIC+7M3vBsMetGCs+GOYjwBi66fdxrMGEdVO4ZLRzxxxdTAA60QY5NspyBl8lkPGSAB07Rv/D56J+z0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=QQd1wWeGEnUrDWrI79GqUjKbgVigygh9aEFocofVQ/Y=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/11/26 03:06, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+meson_dw_hdmi->bridge without checking them, but the handler is
+runnable long before either is assigned: devm_request_threaded_irq()
+in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+when the encoder attaches, so it is NULL even after ->bridge itself
+is valid.
 
-Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
+An HPD event latched inside that window wakes the thread and it
+dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+and the line is requested IRQF_SHARED, so any other device on the line
+can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
 
-Tested-by: Ron Economos <re@w6rz.net>
+Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+after an interrupt raised inside the window:
+
+  BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+  Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+
+  Call Trace:
+   <TASK>
+   __mutex_lock+0x104/0x1510
+   dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+   dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+   irq_thread_fn+0x45/0xb0
+   irq_thread+0x28f/0x4b0
+   kthread+0x1dc/0x220
+   ret_from_fork+0x3ca/0x530
+   </TASK>
+
+Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+->bridge->dev are all in place. HPD edges arriving before bind
+completes are dropped, the same way the Synopsys driver keeps its own
+HPD handler out until hdmi->bridge.dev is set. A separately posted
+guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+
+Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
+from unmodified sources. In a QEMU stub environment the window is held open
+by a kretprobe that busy-waits 3000 ms right after the
+devm_request_threaded_irq() call in the bind path returns, and a stub
+module registers a fake platform device for the driver (fake registers on
+reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
+and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
+inside the window. With the unmodified driver and the widened window this
+crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
+a page-fault oops). Two further runs crashed at the second consumption
+point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
+of them without widening, i.e. the natural window was tried and hit.
+With only this change applied, the same procedure completes bind() with
+no report. The patched module build is warning-free with W=1 on the v7.3
+baseline tree the patch targets. Applied on torvalds/master
+b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
+runtime-tested there. A reproducer is available privately on request.
+
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index eb33c70f29c3..bd82cba611cf 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -524,6 +524,10 @@ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
+ 		if (stat & HDMITX_TOP_INTR_HPD_RISE)
+ 			hpd_connected = true;
+ 
++		if (!dw_hdmi->hdmi || !dw_hdmi->bridge ||
++		    !dw_hdmi->bridge->dev)
++			return IRQ_HANDLED;
++
+ 		dw_hdmi_setup_rx_sense(dw_hdmi->hdmi, hpd_connected,
+ 				       hpd_connected);
+ 
+-- 
+2.43.0
 
