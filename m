@@ -1,82 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075825;
-	b=3ayB9+VPJMfZ9ZyjWGboNENcGrsUlN1aL84GIhql2XwkGpeK2/VGTkuVYczGuT8YVVdX
-	 pkfVvQh4mngrfqTdTpp+IpwYXljOwgWY+92nEr8uANbDnZQwSZ5g5mmS7cuIAytuoFKeK
-	 zk1ls1RmAKFFGI7mSI3KMYzRWKFw8h/Lw4U6Ne617Sxjyg2OBpRWC06zbIQCM/UFTUCUs
-	 OrChYnlbD/QMtriuAv4TjkSNYhY1QuB2MeaPP0Wyrcps0rNPWeyUKkQ8ltJht/7zSQAdl
-	 /MX9+xbscoAfZdIEMNo1fTqQ1jLk/5sDeFjggU+4PmjbcA4heFDS4P9U1/gicrMjz/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075825;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jIXiIJph45OMo6VIiJJdqoIY+WFbrN/RyTf4zFJlC18=;
-	b=DzF1FFeeb362DKrpwr1vVVLBitYPZ6JG8SZ/4MVAuOtRRJWV4g4T2ySciuQ6s56LH3bf
-	 9fyR25c41Ifs64p4eahLUTTq3TNgW3BxUWuMHAIz2llgrGdclo88EYXtb8SYyrdVfwyur
-	 gCuQzDdGafDAkv34z858WK1Fj01IfvY5DTuWltRhWh3kyXdMuoqEnEejUJrSBzrIUeItV
-	 Xayegk7jtXG5ALDQC7BUU6gugyqNDXwonGhbEg7docVCRLxvaBsDaOPS+3FD5z4CljML1
-	 mafok+mu6dHI3u2/G81ed7MDDquAxgYF75kRU9Hwb1XIFQ9Ue/fgr/Vn+odLtp9uzjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=zCxBQ5ly;
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797077478;
+	b=Js6xvcRCImkGtEb12qALKsVT21nkotozvV+7p9/+JQmzrXcIHconQTIkXZ/a/3rvUrht
+	 y5PdhXHckktufUvI2yewEnYSBH25dgWGzcHvG2OPdOWLc9l6u9/I3qhKg7p/prrmH4MLz
+	 b+FAUFURnDwlMTFbCAAPMoAQD/LlL42gHOaxWTGZeNR/BPjp1ZtteRmd6Zql+HCofiLWZ
+	 4wTGJ7GZhIOq0IL7UsF+vcOvV1iniqJfVc2EgkazXSZ9/1z+jswKQwrrTLRQV5mBcxd3K
+	 zhrC8BaujpYv16VM07iZtcymd0eSdpileg9FfRrFq7L7HD4z5qSwpUtm+bmCDiun9aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077478;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
+	b=1FDV9gYD6eh1H2WNIkGMr8aEJFYG4rK+attFrenI5uwxElkt017skrYDxP2btd4zpsvL
+	 HBMRLgpepAcgKHOP+6Mr7N8+OYXmARN3g8XrkG8nZWwzJXTTjgzK7ERQqKmErBRNJpqB7
+	 2vV67pg15jwdiUwu1FuOuMzwPJA4NoyrtW1kkf84PSgpBarcgK0+ufJsWMp4OWspC+dj+
+	 B0pj+ZGmyKGZt9Xg6tCjjrsK4G4kCyf8oOcwpQirzR9HB8yBSpDHOeeyHwFpITlRub6Q/
+	 86WeVbH+6xRyDT+fKj054XYltw9cwWlWJElymAsvMUz2GEYVCbTrQRYGbfItGhnhiAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=N4ofW3c5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013051.outbound.protection.outlook.com [40.107.162.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8EB606A31A;
-	Sat, 12 Dec 2026 11:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B80606A325;
+	Sat, 12 Dec 2026 12:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B80606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=zCxBQ5ly
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797075820;
-	bh=jIXiIJph45OMo6VIiJJdqoIY+WFbrN/RyTf4zFJlC18=;
-	h=From:To:Cc:Subject:Date;
-	b=zCxBQ5lyK0awgayXuMuP43pUejX7n04y7HxcqHo66yz16rAtSRog0kDLTfKdEmDTG
-	 09LwhBLer8zj/KwlVahyC3pcNe5f4AW7Zk0xBAcLZ0KwGHA/9NXbZRZtoGRw+QuafH
-	 rKinsHWA7E543ABQAk4F8QyduppKH7A5VfrFymio=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id AE53E45E; Sat, 12 Dec 2026 19:43:37 +0800
-X-QQ-mid: xmsmtpt1797075817t3p07ydxj
-Message-ID: <tencent_82399D4D5123EC011E84B8D81F6A482B3007@qq.com>
-X-QQ-XMAILINFO: NeshAIv1+ONR//DvrdtBDC8CpeEiERDqsDkezWTRC9RBetAyB1QZqrCwp+GjeC
-	 LvDjyl5uEg91N++JJ2LNCEFqLfpNGdMYZbdLSwL0EKzEHLnSGtLG4ZFAnFbDaVU6fErzASR0s/UM
-	 ep8HR5IBWlVVxuFCvhCNMxzVPaSxLepSAr8C0SO3OY4JyFbwrCZZ4WDhtjwXMAXQmeLtjcPovF4I
-	 94YVHs72sSU2jqnHnHx44X4uHAlcsiZZboQG/aMccvMkU8QZEsI+aZKjxWpZwIy4c8GgoX1eQaZv
-	 dQXAW4NBM1shAEItNBKQxWtveZfWUccGO8YxvcTLmzKZI7dkGGb6GrryonxHVsDL+hrzBNbKKjQC
-	 vzO28401KmqQnvkuPgBQ0tt+SdWLQY0MOm7wCX61clxZy9GXvNd0nwPSsk3eYDK1s6dE4qLhOmCp
-	 41Na8SZ6TVLPWGu9DCkc4ECceSXBTJyZnT5FnkSzXGEM17JZ7RymwxNDqr7IN1G6EdnOT9uiY5F4
-	 ceJyB0n7+ibjOpjNk6GUkzEHuY/FJEYMPb3/d6D0CC3h5JBgS4mjKN7fpF9+GuAhZZji3NA+lexN
-	 DIrCXIB4xcB9RzLsPyqg6daHnEQKPVnLBGkktY0Tdt7gO1XRkKbWkrORzy5Ngm55+1BgvXrjp84j
-	 /2QXxNtfC1ze1dEwjrOl5SZ3huHK3ew9xSctiyK0cyMxhEUAK/LMBFfpKzfoGl7zSxEXPcCZUdPO
-	 7r9OfjBLwyyN7ok5SY/QC6HoxtnxGvYmB+MqsuJhgYVMZvJ+xN4ER3oPe9hDd3A/uX0bl+tWk2TN
-	 f4xAD8x1c618Utso02qI3FtgUFouW2pua693T3S7igxvuAnXTxysaJYja0evwHsxaZKMfdrsxhp/
-	 h4vPw7Zd/kbsexRJu4kASRp5G+lN2wMCHJPKB1gAs98RmgefoZk2oG0ttN0KdG8y3G8osyauJzcb
-	 LBkEEHgNdr46X9htoKqb7+FLkIaiHLQ/TTJf4cT8OW40Tb2GJoIjWrpQhkQeuzpLOOpkkrzYkOPo
-	 J3AVk7A6AoAGcPDX5MsFGXfpTJOqtmYAqsTfvkdHYH7vevIIzS5p2zgLSkIDb0WBIjP7w0jY9Xsn
-	 VTYSX3ZJNPrU34U9raQj35UqEciA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Ajit Khaparde <ajit.khaparde@broadcom.com>,
-	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
-	netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: be2net: unregister hwmon before freeing the netdev
-Date: Sat, 12 Dec 2026 11:43:23 +0000
-X-OQ-MSGID: <20261212114323.2074262-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=N4ofW3c5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=B8pDLxzQ0HAYI6X3/IVyBaHPd0wfgM4W5P1B0EBk0t3W9GUuIlbeSctlxy/kEJoUWZeZ/zx3b0P1+tfJNFtXAxM2KkYTslbF0yrAPtDDgp0NcGzJspLS3ViSWAgtASHof1q65tlKA0aF0miAcNUYHiLFhGKVEmgaE28fBmQQzElk6bq/0nDNNlQyVWeZZkOXOXfkkTxKBo6ROeOxAdO7SSwinqUOkFHPYntIEjVWtujJZ2EgdFWXa5OnKx161Zff9/oCuPfvemFGPlP1Qr3jUaKXusiO+xrQJKViP+9tnAmXVwbZk69j82i90u7a47zAyYuJmh23uYV/m1qn27doVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
+ b=hWGVTMrWIC+q9XuvbOS2hlzALExcpLOPRku90UhwY8LAu70H+oeiMvIVPWl7BEq4Y7piPNDKgXpAKmhgF+G6P8j+ZF19oCsV8QWeyzaYT9nu8+V/UGMZznvmv16g/MwuTJc4OJUe2rndGsVa2rCwbcoS8U1hv35WP+VBO3+6E+8Q1eNsy5Sxz2WWSeC11OYz/IKvrBF0oo+4jbuDO81M1GNGOWg9q5D0Ptt/v7BNDleMzZWsoh6RaRuSNZQYgy6EJcvbz/BuT5BdtOawqdq8CFlUTW85y+oDd6s/Oz/dd2kFRQjEtDY3SWEQ0Ji2cyGthyXQzvsXBvfCmzZTD6ol3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jKLzCyUw02pHn8mFrvd6se9w//T3A/jQr0RHBsAk0Jg=;
+ b=N4ofW3c5Ojj30IEktrkByH5BwPy7DKggxf7Wa3K3Ojul3+XlyM2Ma69B4Q4SfOfAfd3t9qlyoR6kw4ZEBbEZR6Tyum8/Zn4tjOvThcxs/rXiQ5iPtcG8HQWJ6GHtdj3vYH4wLGrggapOi3aITgnCpBapRuv224u0c+iL8bTI2frbnUGRDsWxafGVKN9BVEp6sghw3dhkLgeqhFWIcTy9cCwAYbJDt9wOX+n67WwbYf/zeNOGIB7RWn86tWBLuenxt+M8XHAi8RcMm5GueCBiOHF1uFoXAOj14lYKTZaRtghAN2AJmYowpm7kVWC3rQFxFUQFTlLb7Fvn1gcY/2jDUQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AM0PR04MB6915.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
+ 2026 12:11:13 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
+ 12:11:13 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Frieder Schrempf <frieder@fris.de>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Frieder Schrempf <frieder.schrempf@kontron.de>,
+	Oualid Derouiche <oualid.derouiche@kontron.de>,
+	stable@vger.kernel.org,
+	Eberhard Stoll <eberhard.stoll@kontron.de>,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH v2 0/5] arm64: dts: imx8mm/imx8mp-kontron: Fixes and improvements
+Date: Sat, 12 Dec 2026 20:07:34 +0800
+Message-ID: <20261212120735.1641323-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261210-upstreaming-2026-12-dt-fixups-v2-0-75a389055afc@kontron.com>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR02CA0018.apcprd02.prod.outlook.com
+ (2603:1096:4:194::18) To DBBPR04MB7883.eurprd04.prod.outlook.com
+ (2603:10a6:10:1e9::23)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,106 +111,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM0PR04MB6915:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 0883f2cf-d14f-4943-a6ee-6adede4a34da
+request-id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
+X-MS-Office365-Filtering-Correlation-Id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|19092799006|18002099003|22082099003|10067099003|261009223027099003|261022075727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	VpEVV058bRJRTQbk6LOImMi0kxmK6se3YLfWnYMijm6RYKwie79Sd469dkQVlT5i+aqfKx5SvqNn2Be3veqfPcLBp/l53SL77f/OAOA2u5+Ieart0Hj3wWTrbPksKYFd1AkAnspYEreawfGDerSjgaZ/xywS/r8pbptKHS/Nl5NzHq8sW3cPxyg6TG5sQ9P3dTyNmadTZNmoh7E+g7F/6ik3W+QusQhMYV8tdw1ldQOfl8OGsfxJ+veBA9gaQSYdXR1fHWOxE7pJ6FUU08TkmiJVxqf8546+zBszF/w6RuofhSJYrx81HyGnP/FlRn6rkYL0f0Rj0gKZbpWLERKeYaNKQ08Y7nCVOHFA/cygAwC2WJnHd9nIQEqkSuyvHI+Scf5TqmrzfF9F/Gfy/wS1l1e+G69QMUntX2crC+Gyll83QFMakJjg4FHMDMuH6uwJPycFzOxfs9hnpvNdqrbgFqomhnYZiIvNOlAZ3gppLN1trX4T6/k8TEWVDTNdlnpQDHhFJknxPYHBcAf0mfVFoC2g5V15JY/oPSRLegv/I1VRj8H5qSKTgfmu90bBXK/ZxAq2FuuKhXUaexjGoJnfRXALM76bhM5oEbbmjEqZw5LXIn2ECpOw81tPtJWCcjLu
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022075727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?e3CA/QJIo1F7NhGwIB/Rsjrib+Wu2XParHJhnXqLnez5srXsYWvHfyIqQzCN?=
+ =?us-ascii?Q?zm3dGGCuxhAawYPLC+pBuwsOGWQXLZ+AQD29HNU/i2bVxzmcTc3vMzN3/hvT?=
+ =?us-ascii?Q?fmPob6kKjelAJ60qIM4hZsDpNjP8UXavJfT1dpyWM+34mJAqeRbrI5AMID+B?=
+ =?us-ascii?Q?S93WDNlXALME82nGjSEAf7GpxDKAuxgf175Ce3l7p2MbnLQHmUrYlDRuO/Xn?=
+ =?us-ascii?Q?3SkNV0oRuepBhZ/YmW+uIQWsTDji33ui+DQ9zuZf0w+e9HG+w0QgJ7Of9jha?=
+ =?us-ascii?Q?7wYE7zKlR2Ag68onzwV71Nv84ucqsdpLNdxcUgpzejZW7GefPcFMC8KoEjDO?=
+ =?us-ascii?Q?gCn+wxiDVw4ggCZQqwBl9DbJ5iTpQIz69pOPbR90lCNSlVvZN3seVhtybQQN?=
+ =?us-ascii?Q?uVLc7BFuDy4cGsKS9tR/9hlDobT6DiH6Xd7XNg/JSCKFEoQti/VyJG6utC1z?=
+ =?us-ascii?Q?2Ed0BL9dfZRM/tAVCElcUi3WGLDmYVtPh3UnhLd4q9tMIWRLtDSEPu75iR4z?=
+ =?us-ascii?Q?gqG9UxT1kSi8UaMy9yGEhg/1JANtCzXj6ewMFLnGLKBa3ZiMxwr2yGNXD8K7?=
+ =?us-ascii?Q?OFvdJuHBHAP3w+3IR813UnHJC2NSx0jkmYwFkL463FWGPVJTbYQKCUa0gKE0?=
+ =?us-ascii?Q?WHKK4b1FwsUwI1KGTyvqPgdPjEfiFRYU+kE6HckWobwtQ6O0F1AdvROfrDv+?=
+ =?us-ascii?Q?d+kB7ght36PTnk4Mb8DNE+GbCWbSF+G4Ch9Ho7F0tclVU7QN3rex3VFhhZuv?=
+ =?us-ascii?Q?GdNd3I0aW/dm6KPo70QFNxTrfDl1DgMicfvfc9AuOlxed30YbsqlYHdUp8au?=
+ =?us-ascii?Q?ZweU9LTYynrtdJO6orj88DA6GrM+Odw7rwSDE8pQev1SDXwZvZrl/GRGzQNk?=
+ =?us-ascii?Q?iTs/XqdTHMnug8Z8wFto4R2u7Z0mD3+fq1fKWtaFq8m76MH0lt2oWZwto2of?=
+ =?us-ascii?Q?G+DNB8lfNLkKYj2ORiZlSyWR8g7ueM52U61Wq6OCULx3YZ8HZ4VJNrVMCpff?=
+ =?us-ascii?Q?zMEeAhXyZEiqDLZojKoF6+XljL45YrTQ8VtGuTpUFo6sMQI2ITYAzKPA0UTd?=
+ =?us-ascii?Q?rV582M7FkuBLLjoLd40hFUmujed0EId16DLVX0nCRMNi3Zfg5jq6JDzStSIj?=
+ =?us-ascii?Q?jOnzoY9BOUuTNqiuLJqdkO9x6nYDd+Xhe2L9Mvp57NPsic2Fsf4PHC9FQvVM?=
+ =?us-ascii?Q?D6HaSvdbxJ5w28e6OZsU1jPnVAXOLSfhZODM/tpOW5CVxfF4Tvso8BPO6sC8?=
+ =?us-ascii?Q?palRFNyoZ6w8lEQAdmblzM2DYvLCBVnyPwru9uknIhrXin8GHbMkLDz6NcyE?=
+ =?us-ascii?Q?SzQuzk6KTme73WyvD6lOITDBfVQK3udPU+8p145bfKDX3UmwyAOrJE0HPiPp?=
+ =?us-ascii?Q?D+kz2d878MT2DlJ6Y/7AwNDp1gqIgS1wrOEB28skQjR6OuTPKuRVDpeSe8yA?=
+ =?us-ascii?Q?+CnL+WHBKocWazPBt/7wv2WtSxBTqOG39YSVqDcQO0NrpKy9FbI/D7ZVm4/P?=
+ =?us-ascii?Q?CuvmtgwBIcPTUid+5OMXfe+P1y6vVGr1Hzoek8i159M4KH5+AAEphikrQSuX?=
+ =?us-ascii?Q?mxri//Nz5VgY/4ONP2esYnPir4rVV2kzNpVmAlNJRmM3AJiAEK3DwGWRX1hb?=
+ =?us-ascii?Q?kn+unOghvq124Oa1DSfN0SyMN0mGOyknGnrvTOmGqFEH93o9fzOteWuVsfk1?=
+ =?us-ascii?Q?SKDb4ftbbOqhP2pJfqIfMd/TjkBVf+JTpoZ9rPxYax2hNveg0PmLfs9oxDpF?=
+ =?us-ascii?Q?a+YDuRJrvBzuX9WoidK5PLaIwbCVfSHSt8PH/8FAnxJFwMQ7Scw5?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 74104ecb-1ea5-4a5f-48bc-08df584903c7
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 12:11:13.4502
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Jiouf9Rf9TV48k7H2+qhjgZtP9X/Hu4Z7csipp0ZDxd/kbCn9POrHC02pVqkrf8Ik8919jKEeWzaBWRtsHILBMvNWTi75b7IMKkEnsVmrPKJl+ZZyf+nY1WNQiEWtCCq
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6915
 
-be_probe() registers the hwmon device with
-devm_hwmon_device_register_with_groups(). Its cleanup runs after
-be_remove() returns, but be_remove() frees the netdev and its private
-adapter first. A concurrent temp1_input read can therefore make
-be_hwmon_show_temp() access freed adapter memory.
+On Thu, 10 Dec 2026 15:25:56 +0100 Frieder Schrempf <frieder@fris.de> wrote:
 
-KASAN reported the following error in the QEMU reproducer.
+> This series fixes the SPI NOR flash clock frequency on the Kontron
+> i.MX8MM SL and OSM-S modules, adds missing GPIO line names for the LTE
+> extension board and runs the eMMC at the full 200 MHz in HS400 mode on
+> the i.MX8MM and i.MX8MP modules.
+> 
+> Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
+> ---
+> Changes in v2:
+> - Patch 3: Add pinmux for LTE_BOOT and LTE_DTR (Sashiko)
+> - Patch 4/5: Set USDHC1 clock parent to SYS_PLL1_400M explicitly (Sashiko)
+> - Link to v1: https://patch.msgid.link/20261210-upstreaming-2026-12-dt-fixups-v1-0-48b145dd6975@kontron.com
+> 
+> ---
+> Eberhard Stoll (1):
+>       arm64: dts: imx8mm-kontron-bl-lte: Extend GPIO descriptions
+> 
+> Frieder Schrempf (3):
+>       arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on OSM-S module
+>       arm64: dts: imx8mm-kontron: Run eMMC at 200 MHz in HS400 mode
+>       arm64: dts: imx8mp-kontron: Run eMMC at 200 MHz in HS400 mode
+> 
+> Oualid Derouiche (1):
+>       arm64: dts: imx8mm-kontron: Fix NOR flash SPI max frequency on SL module
+> 
 
-  BUG: KASAN: use-after-free in be_hwmon_show_temp+0x3a/0xc0 [be2net]
-  Read of size 1 at addr ffff88801474b770 by task cat/357
-  Call Trace:
-   __asan_load1+0x70/0x80
-   be_hwmon_show_temp+0x3a/0xc0 [be2net]
-   fixture_show_temp+0x35/0x80 [l240_stub]
-   dev_attr_show+0x4d/0xc0
-   sysfs_kf_seq_show+0x159/0x280
-   kernfs_seq_show+0xc7/0x100
-   seq_read_iter+0x34e/0xa00
-   kernfs_fop_read_iter+0xb6/0x100
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
 
-Register the hwmon device without devres and unregister it before
-free_netdev(). This removes the sysfs attributes and waits for active
-callbacks before their private data is freed. Skip unregistration when
-hwmon registration failed, preserving the non-fatal failure handling.
+For the 400MHz patch, seems others boards might have similar issue (:
 
-Found by static analysis and confirmed with KASAN in QEMU. Helper modules
-prebuild the adapter and netdev state, register an unmanaged hwmon device,
-bypass be_probe() using a kprobe, and widen the window after
-netdev_release(). The driver callbacks be_remove() and
-be_hwmon_show_temp() are unmodified in the reproducing runs. The same
-reproducer reports a use-after-free before this change and no KASAN
-report with the fix.
-
-Fixes: 29e9122b3ab2 ("be2net: Export board temperature using hwmon-sysfs interface.")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
- drivers/net/ethernet/emulex/benet/be_main.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
-
-Validated on Linux 7.4-rc6 (292ac9b693fa) with KASAN in QEMU. The unmodified
-driver produced the target use-after-free in three runs. One run with
-this patch removed temp1_input before the widened release window and
-produced no KASAN report.
-
-Injecting ERR_PTR(-ENOMEM) into the fixture's hwmon device pointer left
-the netdev registered and allowed removal to complete without calling
-hwmon_device_unregister(). A separate driver module build with
-CONFIG_BE2NET_HWMON forced off compiled and linked with no undefined
-hwmon symbols.
-
-No physical adapter or VF runtime testing was performed. 
-
-A reproducer is available privately.
-
-diff --git a/drivers/net/ethernet/emulex/benet/be_main.c b/drivers/net/ethernet/emulex/benet/be_main.c
---- a/drivers/net/ethernet/emulex/benet/be_main.c
-+++ b/drivers/net/ethernet/emulex/benet/be_main.c
-@@ -5695,6 +5695,16 @@
- 	return status;
- }
- 
-+#ifdef CONFIG_BE2NET_HWMON
-+static void be_hwmon_unregister(struct be_adapter *adapter)
-+{
-+	if (!IS_ERR_OR_NULL(adapter->hwmon_info.hwmon_dev)) {
-+		hwmon_device_unregister(adapter->hwmon_info.hwmon_dev);
-+		adapter->hwmon_info.hwmon_dev = NULL;
-+	}
-+}
-+#endif
-+
- static void be_remove(struct pci_dev *pdev)
- {
- 	struct be_adapter *adapter = pci_get_drvdata(pdev);
-@@ -5723,6 +5733,10 @@
- 	pci_release_regions(pdev);
- 	pci_disable_device(pdev);
- 
-+#ifdef CONFIG_BE2NET_HWMON
-+	be_hwmon_unregister(adapter);
-+#endif
-+
- 	free_netdev(adapter->netdev);
- }
- 
-@@ -5862,10 +5876,8 @@
- 	/* On Die temperature not supported for VF. */
- 	if (be_physfn(adapter) && IS_ENABLED(CONFIG_BE2NET_HWMON)) {
- 		adapter->hwmon_info.hwmon_dev =
--			devm_hwmon_device_register_with_groups(&pdev->dev,
--							       DRV_NAME,
--							       adapter,
--							       be_hwmon_groups);
-+			hwmon_device_register_with_groups(&pdev->dev, DRV_NAME,
-+							  adapter, be_hwmon_groups);
- 		adapter->hwmon_info.be_on_die_temp = BE_INVALID_DIE_TEMP;
- 	}
- 
-
+Regards
+Peng
