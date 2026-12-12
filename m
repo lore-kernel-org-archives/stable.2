@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105753;
-	b=YX+D7t9U7XVn8ciUsGCCH7Sr561Ar0Sf/DD/fF2mQJM5dnRBmgO2wEbn4144jREoHz3e
-	 xgdhlprPay5X36r61BSh+5J/v2lpmHOUUx28xzwR2nYT+oMPj63KMXic2tjn99Iyr6k7K
-	 sY0uFGZ35mqSyF+pIC8cdHh0aa8v19PP6vyDuKAD1sGBvTcB7ckuJc1p/6oovXTojx4Ma
-	 9EFNm8o0cXSjK+LecFrCp6BvZvjONkylPVDirqYvE0Q1TI3KjskVB9tfRQ8bIDKAwKyID
-	 FJRbwjUv8Swc5etAvfiRdLKAacqGgwIbbsT244QQuT89ipeptW5kCLq0HKVPuSTgE6w==
+	t=1797105755;
+	b=5iCfIfSyTXkVQpmWel6mb7lMQNStSBqF7/GQXDEfUfk6kqHr0rCDffWvriTSeCGN+/8h
+	 vyv1puFG9Lg93UK0NjmGCprKmMoRoeap9QhvEgvvdMNfgWb0CSmhoyKtePFT1qek7SJZX
+	 n1bj99Xa3wdfmzrxbsNPc3oKINVPavb2+rdYfGANrL9h1oAeF8l0zeYhVVwC1poJveFap
+	 pNnINa1uWH6z7EGAGgn2BetmN9xB/wJ9L2yJHhAn+zrEN2TRPbhFTdPDIIF7+hEEjl6Tu
+	 WOOeFfPUYURSyf8XBQZvPwo7VSld6Qfc6BeqStT9HyQx8ut3AY0o6gwr0qBmrjAVh6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5eIkykiXWMEoXyk2qvJmu/3rLoBSbjK4edQdmJYy8bk=;
-	b=hBpYAivuZJCDqk/LMz8HjCa1FQh9JhG6HlKdN33siV0YuwlLyC5aQeHos+wGQ5zdy0XC
-	 lt7SHR6yvBf1ulzgljrzvg9l9V54CXISnrhzZO7WKmY4IltEwPxLxGQ8gBGZ3642xV440
-	 8psZHJZDuf1Q3CIcjG97P6Zp3xS0sBJx2doeng9haRMJGda/oENvZfrtuNB+LrqWIJh+R
-	 FpAKpZ6b6alE1gaDEbvizpijXasjYEu5E8HEUEp6e7vsWQ3q22p5saTyTNzryJVNPxzCh
-	 YUfntSYxl5HG8i39nEJrU7dB8RC6BllCEbjX8w5Pz6ypwEGUpSBKoT33tZ5/XQtZS0Q==
+	bh=tIzRNqPp7mB1dBx5VnkPYiPNx+70ABpWk/e3zT1m3IA=;
+	b=buhr3TKaRvYkb0cidFZm3Zuy2deD214jBOuTZN/P7zKlDxw7C5mDWmkOVaRMcScPPcIa
+	 IcDuyRKvCPWS6ugYAc3o1anX+UADsPs2lLSnAjTgpX4EG1ECp8h7SoH2f8NaM94fTuC4h
+	 FXAyFx7BjnG6BL2CclN2smeMSSoCPnbqVqJe+ijN83oU4DGZIUcoTIxNGmpswsofrm2Nx
+	 cmcvrrVKnRT5oxhCuWZ0Vzgy+/S+nu2un/OhG/3u7ZlRxqPG2w82/G08/nMzhPnkisazU
+	 e1GRHpu8ikSLnQnDNAsiG/6CbXF35tgQkyHSxug+KpX65zz6eXd3/PFKM/3rXuuaY4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFfdx9Fi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKxCYCEe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2C5606A32E;
-	Sat, 12 Dec 2026 20:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AF4606A32E;
+	Sat, 12 Dec 2026 20:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFfdx9Fi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1F71F01562;
-	Sat, 12 Dec 2026 20:02:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKxCYCEe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBBC1F0156A;
+	Sat, 12 Dec 2026 20:02:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105753;
-	bh=5eIkykiXWMEoXyk2qvJmu/3rLoBSbjK4edQdmJYy8bk=;
+	s=k20260515; t=1797105755;
+	bh=tIzRNqPp7mB1dBx5VnkPYiPNx+70ABpWk/e3zT1m3IA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LFfdx9Fi+PiA6DNlUZVVkvXhq3CKa5hgmNefLyuWzoTKDI0emapKm+LjHxJpKD4J/
-	 H8v+Cq34vaWfTdntkw2ofAQqhIN5Q+mydx++RrmO1Z5NQEFil1hBBmxjZAYX+l0b9M
-	 Qwp8h3pSDLxowxK5XgGK3DslvglBeL8q/nrk2yPlj09Ok2OM/x3HF1DZMTSFBF0Vq+
-	 FIBWJdg9Tn/bqOKnivdLzazTmeJLQLPgst4vBx51g+XqLglgW9fGCXneQGuoovxqOS
-	 uBU54m7JnbBBRGLkV9jX+8xQGfEY/zPZv8fkFQ7giCjPSHJ8utNkrxydycmIkHP9R1
-	 n0i8rWvNtcOIw==
+	b=UKxCYCEecCz1HetpTZvSdt6ljmrwv6Vx190TMM3YDxzbX1VGTWiUqrA6HwN5ymPP1
+	 OkdA4WjJktaDBfP/COL1n4Lj+AmajP5jSQhMZdZvuJtDTgRhF3JCtJcpFO+QmWBgup
+	 PeiWaIUGrNvnazFelOaKXJmlP3+jiI5wddhQD8g5z794BlhUop3NHhIrwYd5KbT/RQ
+	 EZGicq6FbrOLEKrIjfmfQBkR7VOWpcQXIH5BDfuaRMLgOJdYD2gZUPzkxygn0omKtM
+	 60jGAfgwLacevYi/qX2aIbD+zKQ8MJ/qA8qLYVadP+Tg44aJtsNc3Xpo3CDaM1tCZf
+	 byAAKIOSFNeeQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y] blk-mq: set RQF_USE_SCHED when the operation is known
-Date: Sat, 12 Dec 2026 15:02:05 -0500
-Message-ID: <2026-12-12-1-daily-reply-0021@kernel.org>
+	SJ Park <sj@kernel.org>,
+	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 6.18.y] mm/internal: implement mmdrop_async() for !CONFIG_MMU
+Date: Sat, 12 Dec 2026 15:02:06 -0500
+Message-ID: <2026-12-12-1-daily-reply-0022@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
-References: <20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com>
+In-Reply-To: <20261212160448.159894-1-sj@kernel.org>
+References: <20261212160448.159894-1-sj@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,22 +71,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ adapted to 6.12.y: keep inline depth handling and cached timestamps ]
+> +#ifdef CONFIG_MMU
+>  /* mmap_lock.c */
+>  void mmdrop_async(struct mm_struct *mm);
+> +#else	/* CONFIG_MMU */
+> +static inline void mmdrop_async(struct mm_struct *mm)
+> +{
+> +}
+> +#endif	/* CONFIG_MMU */
 
-This changes request timestamping on 6.12. blk_mq_rq_late_init() calls
-blk_mq_rq_time_init() before RQF_USE_SCHED is set, and on 6.12
-blk_mq_rq_time_init() only stamps start_time_ns when
-blk_mq_need_time_stamp() is true, which reads RQF_USE_SCHED. 6.12 doesn't
-have 148e6968f678 ("block: set issue time stamp based on queue state")
-and 746fc7e9d459 ("block: move issue side time stamping to blk_account_io_start()"),
-which moved the stamping in 6.13.
+The empty stub leaks an mm_struct on !MMU. mark_oom_victim() takes a reference
+with mmgrab(tsk->signal->oom_mm), and free_signal_struct() -> mmdrop_async() is
+the only place that drops it. Before this backport kernel/fork.c had its own
+mmdrop_async() that really dropped it on every config, so with the stub every
+OOM victim's mm_struct stays allocated on !MMU.
 
-So on a queue with an I/O scheduler and iostats=0, start_time_ns stays 0
-where 6.12 stamps it today. Kyber then records the whole uptime as
-latency and never throttles, and iocost skips its completion accounting.
+How about moving the mmdrop_async_fn()/mmdrop_async() definitions in
+mm/mmap_lock.c out of the #ifdef CONFIG_MMU block instead? The file is obj-y
+and already includes internal.h, and mainline has had no such block there since
+47e725702b0b ("mm: make per-VMA locks available universally").  I haven't
+compiled that here.
 
-Could you send a v2 that calls blk_mq_rq_time_init() at the end of
-blk_mq_rq_late_init(), after the RQF_USE_SCHED block, on both paths?
+7.3 has the same layout and the same link failure (7.3.9-rc1) with its queued
+copy of 44926897b6c2 ("mm/vma: drop mm asynchronously in vma_start_read()"), so
+it needs the same fix; nothing has been posted for it yet.
 
 -- 
 Thanks,
