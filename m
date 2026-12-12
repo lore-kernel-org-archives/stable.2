@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113769;
-	b=txRi3oqCjN1O+A+iQi23ZPU526VzEhxpBLFZdxYYNX/8E4Ax/Dro12Pw+XCzhvYcabSW
-	 wLxqeh0rD0hD9R57zZGmVS9x5/q8ddOVRsL6ANMq3SJYtv4cZcFa6Optz5gBgu+ZPEjGX
-	 iGWH0Iqvf80jeqGBF77pPvvCSglrvLZUjJHUKAcTblerOPbhKMLpTekQRMDmmq3FX75dk
-	 J9Fo6ExhIsy/2Su4nTkCPNQWcpMJ7rzdDCowbiev21CzlvZ4Rl+KjqdkiNOkbJaugrASS
-	 8qj3CiGIkM6aV7KP1HXdPCwPi4BkZ9Lxv0AqnDzf04KGaDHn3hQISOZiTk/o8XMUr2Q==
+	t=1797114190;
+	b=jxnUByJTHS1SPEZJ7/tilcZs91CdEG2hfT2/GoBfPbZlzVRl4eRKnOR9Owf0+LEfGmtC
+	 Tm8K8vBCwoLbbW8Rr3ZJRrlwHLH+19kw+Zd6YYnqIrINiVWQRrrdihiu56Q2OK5FMcE62
+	 ZPuCOblmZeaMo40PE4vKkImFMMYkcgBjsGMI3NR3yorc710l6xxIP/52vdR+NO6rBy7lo
+	 NHNmyg5cArCj9EfjvYg7zLfgHD8SY8GbSQzRwXFBh/ti4DUWC1etAGrs5EVWFzvYk/Sjh
+	 F4pQMgWvQhW0gl+BG0KfX4QBGhlb0fOOPm9KyIIc+9PTy6PYGsfCtlISq+VLmQw8KDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=;
-	b=QfII/GngDFGy0owhIhGn9IvVCKsQ7Qujr8q6CFzEMEdFvMk3PVpxrXYs9DQhVBmkjOz0
-	 jyKr+AbE5CZgJsGOYzoe5IB0aNjgoQSDBcQUJWKY6tE0ELSLh0Iuk9lpwt2KwxAPvHV8y
-	 LvN8JiJu1JhF/SSGHKkuulVFuV5x7yOt/Frq6/kmh6U37sHLyZCaRCpg9Qf4K4oMLeCmK
-	 OZXqxOXyZBLkbvdNv2izw4Ok9D0FooLI4NO1lFpqoYPYMQc+SvE1XNnehzao+5suXHUIY
-	 pXCbpBqzcMUrPfN0cUtKR2b0PyxU2ZaNf45z3d6nnQUtR/pWGI7iPR95fQ+w9bjU98Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ypRs2aJk0ZBGZmhePpfffdjyJheI/cakYpnGnKdHdMc=;
+	b=GPfKeO+PZsC7KT8pDLiNvj3HDXMTSa32UvsaEO31hGCJKGYEfPO/HRdzqnS7Q0/ZaKc0
+	 TeCxab58DOJcfeSeJ+t4iIa9ZbJwub0VmgRne8HXo4qwlRBUGbSDhTglD1gJDGYsyKUb9
+	 74z5maQTkpCF7Up/GWFSsVup0LI8j+LhBw4a1EtgOBHptNixQzt29ptNaZDB+mc6rByQo
+	 rPZpgsFyttL0WS0F7bmcRB0Ey4s7aFTZlKbZMYK5KgwtexCMpQQ+dKD44swqzGnhILEbn
+	 zajD/lilOZcCntfA3kXJgOH+JxtyCeg8hQLVJkW1/oincBvK6Bs+MEHeLnqmmduMrrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="bkl5/KeW";
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YFOZgGsc;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04A9606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D04A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D5A606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D5A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bkl5/KeW
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b620482f57so993158c88.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:16:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YFOZgGsc
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-53644b28706so30319021cf.3
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:23:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797113768; x=1797718568; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=;
-        b=bkl5/KeWzxkgmKXUFH7YFIlDnGJ409aTvE3RMCuGlafCZ2ukwzxrBemrSgJitgKAFW
-         XjD8f3p2+j9q9VLBs8z3iNdxD+csDFlvRZnMCSX8lbuHgZ22MFaxhEEURpC6Lfd3U4QL
-         XOCldLcuoJ93e2V6MIb2+RwNcxt+atBG1WcLYmhRmZijXXuQNJGe4WYPZJ99CCTquQ1R
-         f+QugajXIroKq2+mkVIJ0nOL6G87ziOhbgQF/p+YSdWMwYD6wqFf4/uKkn7VjQ3l7bsr
-         p1WtntS/scTz0J6hzOdgyyuhNAgcc6BxjlJtoEpmbzg5LzxYwQZaRftsHy797snEaFPr
-         2Kmw==
+        d=gmail.com; s=20260707; t=1797114189; x=1797718989; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ypRs2aJk0ZBGZmhePpfffdjyJheI/cakYpnGnKdHdMc=;
+        b=YFOZgGsc5erpz0Dbac9+ixQYWxI21En9YlRDaJSn84l32k2ob9ZcWxIsc0rPTBga3Y
+         Mb6fO9f7K/ztM0JU/Pl0LQ9g1x79eNQe2q02F5FbrWG+murAzCSJ4Zw1cqyZzdwI84BR
+         cJ+1usO5D94zve98sn3UIu/19IQ4HMq7Nz0y86YVgYgrx6wpopKRwb5LY28duep89VUC
+         w97xPpenZMfOxGWMTpBbV2LRkX66Hh6m4Jq7VsiLNP7RdY6Vivs4SJ1ADHsyOWEB/Xyw
+         eXOBTv50pKPKSE26nfm1o3otJIWp58+S/pcdjoVqzmqgaqVWaaYHIm8VA/QzPIndXtKD
+         ROCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797113768; x=1797718568;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1797114189; x=1797718989;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4gWvwbfwyRbSBLoUq5dtVCExWO0la3RqHAvuTgFWsII=;
-        b=a8mWiLEskZ0G9On1t1+33MUTH+ASj/YLIk8UwYT6Ssny5km4inPQ9l7ukGidipu6Lm
-         NWinOFyNUZiKV/h/YxiUcphAwdSa4WszCjilDdLYdqsUbzLPFJBR278F5Gpor4v95taA
-         0ntzobM70wEtna4WelqG5G1Tg3kjUw0Z0s2gawULUS6isDcDxd5G2xXSv81zKcRxE2f+
-         k3G/B5xg+/hsxMPmG+FOXscs+/Io2GOHmGmGftHxE2joyOylcqvkm3X6fokFBZED4lzB
-         9vzTSzLhDnr4UemWneoxqNnH90opo6BLJw/mw111HyBELGmTWS51WXPjD/nKXJCI7gIu
-         WCtw==
-X-Forwarded-Encrypted: i=1; AL+hErH2U7BpQakJ71nvzUSLqMS664gW4C9UMmclT+H5dKIZEUhp0BhFQ59D/qHM9lGNmWrqW9DY3ho=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9r73uxfFx14mLCHMq+xniBt8hgSR0iDJF+ZWD6N2Fm96Vun7yN
-	FxxvzcZqZNlvVECWtnWf95FJQYvkuF2hUUX47tBeg1UhZvDWxnYCyjZJaTxDtjyHk9xSTq5gUIA
-	X4zEN+o+qDiD01UDUknYnQw==
-X-Received: from dldyr3-n2.prod.google.com ([2002:a05:701b:4503:20b0:1b2:43f5:b296])
- (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:b15c:20b0:1b5:f6c7:1069 with SMTP id a92af1059eb24-1b62532db4dmr1263953c88.15.1797113767625;
- Sat, 12 Dec 2026 14:16:07 -0800 (PST)
-Date: Sat, 12 Dec 2026 14:16:04 -0800
+        bh=ypRs2aJk0ZBGZmhePpfffdjyJheI/cakYpnGnKdHdMc=;
+        b=vwNrF9B6v8PCbF9yZVhhTV2O68pVuQ96MeIRJYmRjCCWpzhK7kygAlqUnA45RSDyYy
+         HpYTlWwg56uktOGk8Na8h0iJqG5823HBtLskKSfdx4C1SxiAbaqlgMY12gXN0ewQ0LS8
+         hCwqdKFhypX1HNlek7pvwKphEw/o6N2GN/B/vNQOWbF7q2//tdO9ibslJx3AEM9lNqdE
+         6fjwUN67jMYmI/KHS8dadZgdFTA/SOSzSVPzibhbXrxL4gIRPgzF01+Lnot8XbXrvkrW
+         s9Z9spFQ/iQJMuQ1B5wx3yzABkLVd0zUU/CD0WXNW4EwEkA06Dx1M3fCIJLg1QoEcLBW
+         vUhA==
+X-Forwarded-Encrypted: i=1; AL+hErE4rgZO6wKupZyhIJkrNyq+tAqx15AHTD6wvdU9yhR0Y7PjzLjTlcVLPQVbsj/7R0bjuq53vWU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rh5Bb4mpZ9N3MIy7F/HDsVc3Q4H57x+vE5P+Gv5PweO2xP+Du
+	nQOyaA0d8xCHNxNU/zgIBoAI4u1J+vUMD5fTsuJdCoWamTndfxrE3qETd03cMrl1WI0=
+X-Gm-Gg: AZFdTZd/SmUnJ/5oFiCQmLPBfOXh59TvqsPLthBaTW96TOmrYUeG4Uw2HJvHUsXmpdz
+	OwYTl/8Qbqp7qNiBEpabEsLa3Y2M0wxYvkipEU7coZouVfd83EQ3Zr4F0D6217Y++XLw9t5DNVe
+	RfdT5+JAWhHia2fO96008Fy2dQQmWUlSFbyiPyyKy0OuVnQLmB/YV1+b3DuzBpuEo5fItlb4i3i
+	LuAvDAbRcWGckuusRZx9brMpoynCM7TBVWZftLeFExJrl7EFILsjD3pWFSFdyLjmN6e4mKpkwe7
+	m+d935IfZNzYxKbIc+xK9HI5t+ofchyWt0HJ5VUA0V2Wd1a30GbZneT+1a5v0ajv+UTrCcCT+wQ
+	XXDyU/h7baBZvnrVR28028n0cw+ZM3teyzvKx6oTXCuCi2EB+iSJicIHOuDLbwCQDRGRnrx+6C4
+	gXHxnjfUC/Q5Q+WxYGW9VmkUePeVDd2womI5oAJ45UZxyR5+gTx6GbH38JsMvUdJ7eGBRo6c1yj
+	85grQbAozOm+03mZOFhwxt+rQxVNbcuJu+WAlNIMn9gguLLTSYs8HdUhKk0Qm+BDPorAesS0TrC
+	Lk1V2jSFRy/MQfBI6Gkdb1ev9MeDUZ/I8Vg=
+X-Received: by 2002:a05:622a:393:b0:55f:383e:b2bc with SMTP id d75a77b69052e-55f3ba479eemr51191cf.33.1797114189207;
+        Sat, 12 Dec 2026 14:23:09 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55f2a4e19c9sm602591cf.2.2026.12.12.14.23.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 14:23:08 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Konstantin Komarov" <almaz.alexandrovich@paragon-software.com>,
+ <ntfs3@lists.linux.dev>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH 1/2] fs/ntfs3: handle i_valid and hole allocation in page_mkwrite
+Date: Sat, 12 Dec 2026 17:02:22 -0500
+Message-ID: <20261212220222.bd3fc28dedf0a3ed@gmail.com>
+In-Reply-To: <20261212220135.fadc1909921cf95e@gmail.com>
+References: <20261212220135.fadc1909921cf95e@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,79 +96,346 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212221604.2988466-1-nilayvaish@google.com>
-Subject: [PATCH] arm64: mte: dump the tags of all pages of a hugetlb folio
-From: Nilay Vaish <nilayvaish@google.com>
-To: catalin.marinas@arm.com, will@kernel.org
-Cc: mark.rutland@arm.com, david@kernel.org, yang@os.amperecomputing.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Nilay Vaish <nilayvaish@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-hugetlb keeps its MTE state in the folio flags only:
-folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
-leaves the tail pages alone. mte_dump_tag_range() nevertheless calls
-page_mte_tagged() on every page it dumps, which tests the per-page flag.
-That is false for every tail page of a hugetlb folio, so a core dump
-has the tags of the head page only and the tags of the rest of the
-folio are missing. page_mte_tagged() also warns when it is called on a
-hugetlb page.
+ntfs_filemap_close() advances ni->i_valid to the VMA end on munmap()
+without zeroing on disk, exposing stale blocks after post-mmap growth,
+while PROT_READ mappings upgraded via mprotect(PROT_WRITE) stay on
+generic_file_vm_ops and lose writes past ni->i_valid or leave sparse
+holes unallocated.  Drop ntfs_filemap_close(), the eager mmap_prepare
+loop, and ntfs_zero_tail() (superseded once each faulting folio zeroes
+and advances i_valid and post-EOF tail bytes are cleared before growth),
+handle hole allocation and i_valid extension in ntfs_page_mkwrite(), and
+pre-extend i_valid in ntfs_file_write_iter() only while writably mapped
+(extending the existing mmap -EAGAIN check to shared VMA_MAYWRITE
+mappings when i_valid < i_size and a writer holds inode_lock).
 
-Decide on folio_test_hugetlb_mte_tagged() for hugetlb folios, and use
-page_mte_tagged() only for other pages.
-
-Tested with QEMU (virt,mte=on) by dumping core from a process that has
-a tagged 2 MiB hugetlb page mapped: before the change the warning fires
-and the core file has the tags of 1 of the 512 pages; after it the core
-file has the tags of all 512 and there is no warning.
-
-Fixes: 25c17c4b55de ("hugetlb: arm64: add mte support")
-Reported-by: Catalin Marinas <catalin.marinas@arm.com>
-Closes: https://lore.kernel.org/r/axw2cp8WM4Pohou_@arm.com
+Fixes: 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
+Applies on top of Mostafa Amin's v2:
+<20261203-fix-krn-ntfs3-inline-read-v2-1-01ffbc2999b5@windriver.com>
+Tested on 512 B/4 KiB/64 KiB volumes with KASAN+lockdep (W=1 clean).
+A minimal reproducer is available privately to maintainers on request.
+ fs/ntfs3/file.c | 225 ++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 159 insertions(+), 66 deletions(-)
 
-Notes:
-    This patch was written with the help of an AI coding assistant (Gemini).
-
- arch/arm64/kernel/elfcore.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/kernel/elfcore.c b/arch/arm64/kernel/elfcore.c
-index b735f4c2fe5e..bfae42d63b50 100644
---- a/arch/arm64/kernel/elfcore.c
-+++ b/arch/arm64/kernel/elfcore.c
-@@ -31,6 +31,8 @@ static int mte_dump_tag_range(struct coredump_params *cprm,
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index 74e34e750..1eea63c77 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -16,6 +16,7 @@
+ #include <linux/fileattr.h>
+ #include <linux/filelock.h>
+ #include <linux/iomap.h>
++#include <linux/rmap.h>
  
- 	for (addr = start; addr < start + len; addr += PAGE_SIZE) {
- 		struct page *page = get_dump_page(addr, &locked);
-+		struct folio *folio;
-+		bool tagged;
+ #include "debug.h"
+ #include "ntfs.h"
+@@ -328,55 +329,155 @@ static int ntfs_extend_initialized_size(struct file *file,
+ 		return err;
+ 	}
  
- 		/*
- 		 * get_dump_page() returns NULL when encountering an empty
-@@ -46,8 +48,15 @@ static int mte_dump_tag_range(struct coredump_params *cprm,
- 		/*
- 		 * Pages mapped in user space as !pte_access_permitted() (e.g.
- 		 * PROT_EXEC only) may not have the PG_mte_tagged flag set.
-+		 * hugetlb keeps the flag on the folio, not on each page.
- 		 */
--		if (!page_mte_tagged(page)) {
-+		folio = page_folio(page);
-+		if (folio_test_hugetlb(folio))
-+			tagged = folio_test_hugetlb_mte_tagged(folio);
-+		else
-+			tagged = page_mte_tagged(page);
++	if (ni->i_valid < new_valid) {
++		ni->i_valid = new_valid;
++		mark_inode_dirty(inode);
++	}
 +
-+		if (!tagged) {
- 			put_page(page);
- 			dump_skip(cprm, MTE_PAGE_TAG_STORAGE);
- 			continue;
-
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+ 	return 0;
+ }
+ 
+-/* Zero pagecache after 'from'. */
+-static void ntfs_zero_tail(struct address_space *mapping, loff_t from)
++/*
++ * Revoke writable PTEs and zero post-EOF data in the old-EOF tail folio before
++ * growing i_size; pagecache_isize_extended() skips this when bsize >= PAGE_SIZE.
++ */
++static void ntfs_pagecache_extend(struct inode *inode, loff_t from, loff_t to)
+ {
+-	struct folio_batch fbatch;
+-	pgoff_t index = from >> PAGE_SHIFT;
+-	unsigned nr, i;
++	struct folio *folio;
+ 
+-	folio_batch_init(&fbatch);
++	if (from >= to || !(from & (PAGE_SIZE - 1)))
++		return;
+ 
+-	nr = filemap_get_folios(mapping, &index, -1, &fbatch);
++	folio = filemap_lock_folio(inode->i_mapping, from >> PAGE_SHIFT);
++	if (IS_ERR(folio))
++		return;
+ 
+-	for (i = 0; i < nr; i++) {
+-		struct folio *folio = fbatch.folios[i];
+-		u32 st = folio_pos(folio) < from ?
+-				 offset_in_folio(folio, from) :
+-				 0;
++	if (folio_mkclean(folio))
++		folio_mark_dirty(folio);
+ 
+-		folio_lock(folio);
+-		folio_zero_segment(folio, st, folio_size(folio));
++	if (folio_test_uptodate(folio))
++		folio_zero_segment(folio, offset_in_folio(folio, from),
++				   folio_size(folio));
+ 
+-		folio_unlock(folio);
++	folio_unlock(folio);
++	folio_put(folio);
++}
++
++static bool ntfs_range_has_hole(struct ntfs_inode *ni, loff_t pos, loff_t end)
++{
++	struct ntfs_sb_info *sbi = ni->mi.sbi;
++	CLST vcn = pos >> sbi->cluster_bits;
++	CLST end_vcn = bytes_to_cluster(sbi, end);
++	CLST lcn, len;
++	bool hole = false;
++
++	if (is_resident(ni) || !is_sparsed(ni))
++		return false;
++
++	down_read(&ni->file.run_lock);
++	while (vcn < end_vcn) {
++		if (!run_lookup_entry(&ni->file.run, vcn, &lcn, &len, NULL) ||
++		    lcn == SPARSE_LCN) {
++			hole = true;
++			break;
++		}
++		vcn += len;
+ 	}
+-	folio_batch_release(&fbatch);
++	up_read(&ni->file.run_lock);
++
++	return hole;
+ }
+ 
+-static void ntfs_filemap_close(struct vm_area_struct *vma)
++static int ntfs_mkwrite_prepare(struct file *file, struct ntfs_inode *ni,
++				loff_t pos, loff_t end)
+ {
+-	struct inode *inode = file_inode(vma->vm_file);
++	int err;
++
++	if (!is_resident(ni) && is_sparsed(ni)) {
++		struct ntfs_sb_info *sbi = ni->mi.sbi;
++		CLST vcn = pos >> sbi->cluster_bits;
++		CLST end_vcn = bytes_to_cluster(sbi, end);
++		CLST lcn, len;
++		bool new;
++
++		for (; vcn < end_vcn; vcn += len) {
++			err = attr_data_get_block(ni, vcn, end_vcn - vcn,
++						  &lcn, &len, &new, true,
++						  NULL, true);
++			if (err)
++				return err;
++			if (!len)
++				return -EIO;
++		}
++	}
++
++	return ntfs_extend_initialized_size(file, ni, end);
++}
++
++static vm_fault_t ntfs_page_mkwrite(struct vm_fault *vmf)
++{
++	struct file *file = vmf->vma->vm_file;
++	struct inode *inode = file_inode(file);
++	struct address_space *mapping = inode->i_mapping;
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+-	u64 i_size = i_size_read(inode);
+-	u64 from = (u64)vma->vm_pgoff << PAGE_SHIFT;
+-	u64 to = min(i_size, from + vma->vm_end - vma->vm_start);
++	struct folio *folio = page_folio(vmf->page);
++	loff_t pos, isize, end;
++	vm_fault_t ret = VM_FAULT_LOCKED;
++	bool excl = false;
++	int err;
+ 
+-	if (ni->i_valid < to) {
+-		ni->i_valid = to;
+-		mark_inode_dirty(inode);
++	if (unlikely(is_bad_ni(ni) || ntfs3_forced_shutdown(inode->i_sb)))
++		return VM_FAULT_SIGBUS;
++
++	sb_start_pagefault(inode->i_sb);
++	file_update_time(file);
++
++	filemap_invalidate_lock_shared(mapping);
++	isize = i_size_read(inode);
++	pos = round_down((loff_t)vmf->pgoff << PAGE_SHIFT, folio_size(folio));
++	if (pos < isize) {
++		end = min_t(loff_t, pos + folio_size(folio), isize);
++		if (READ_ONCE(ni->i_valid) < end ||
++		    ntfs_range_has_hole(ni, pos, end)) {
++			filemap_invalidate_unlock_shared(mapping);
++			filemap_invalidate_lock(mapping);
++			excl = true;
++			isize = i_size_read(inode);
++			if (pos < isize) {
++				end = min_t(loff_t, pos + folio_size(folio),
++					    isize);
++				err = ntfs_mkwrite_prepare(file, ni, pos, end);
++				if (err) {
++					ret = vmf_fs_error(err);
++					goto out;
++				}
++			}
++		}
++	}
++
++	folio_lock(folio);
++	if (folio->mapping != mapping ||
++	    folio_mkwrite_check_truncate(folio, inode) < 0) {
++		folio_unlock(folio);
++		ret = VM_FAULT_NOPAGE;
++		goto out;
+ 	}
+-	ntfs_zero_tail(inode->i_mapping, ni->i_valid);
++	folio_mark_dirty(folio);
++	folio_wait_stable(folio);
++out:
++	if (excl)
++		filemap_invalidate_unlock(mapping);
++	else
++		filemap_invalidate_unlock_shared(mapping);
++	sb_end_pagefault(inode->i_sb);
++	return ret;
+ }
+ 
+ /* Copy of generic_file_vm_ops. */
+ static const struct vm_operations_struct ntfs_file_vm_ops = {
+-	.close = ntfs_filemap_close,
+ 	.fault = filemap_fault,
+ 	.map_pages = filemap_map_pages,
+-	.page_mkwrite = filemap_page_mkwrite,
++	.page_mkwrite = ntfs_page_mkwrite,
+ };
+ 
+ /*
+@@ -417,44 +518,21 @@ static int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 		file->f_ra.ra_pages = 0;
+ 	}
+ 
+-	if (rw) {
+-		u64 from = (u64)desc->pgoff << PAGE_SHIFT;
+-		u64 to = min_t(u64, i_size_read(inode),
+-			       from + vma_desc_size(desc));
+-
+-		if (is_sparsed(ni)) {
+-			/* Allocate clusters for rw map. */
+-			struct ntfs_sb_info *sbi = inode->i_sb->s_fs_info;
+-			CLST lcn, len;
+-			CLST vcn = from >> sbi->cluster_bits;
+-			CLST end = bytes_to_cluster(sbi, to);
+-			bool new;
+-
+-			for (; vcn < end; vcn += len) {
+-				err = attr_data_get_block(ni, vcn, 1, &lcn,
+-							  &len, &new, true,
+-							  NULL, false);
+-				if (err)
+-					goto out;
+-			}
+-		}
+-
+-		if (ni->i_valid < to) {
+-			if (!inode_trylock(inode)) {
+-				err = -EAGAIN;
+-				goto out;
+-			}
+-			err = ntfs_extend_initialized_size(file, ni, to);
+-			inode_unlock(inode);
+-			if (err)
+-				goto out;
++	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
++		/*
++		 * Pair with smp_mb() + mapping_writably_mapped() in
++		 * ntfs_file_write_iter() during unmapped extending writes.
++		 */
++		if (READ_ONCE(ni->i_valid) < i_size_read(inode)) {
++			if (!inode_trylock_shared(inode))
++				return -EAGAIN;
++			inode_unlock_shared(inode);
+ 		}
+ 	}
+ 
+ 	err = generic_file_mmap_prepare(desc);
+-	if (!err && rw)
++	if (!err && vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT))
+ 		desc->vm_ops = &ntfs_file_vm_ops;
+-out:
+ 	return err;
+ }
+ 
+@@ -667,6 +745,10 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
+ 			goto out;
+ 
+ 		if (new_size > i_size) {
++			if (!(mode & FALLOC_FL_KEEP_SIZE)) {
++				truncate_pagecache(inode, i_size);
++				ntfs_pagecache_extend(inode, i_size, new_size);
++			}
+ 			/*
+ 			 * Allocate clusters, do not change 'valid' size.
+ 			 */
+@@ -757,10 +839,8 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 		if (newsize != oldsize) {
+ 			if (newsize > oldsize) {
+ 				truncate_pagecache(inode, oldsize);
++				ntfs_pagecache_extend(inode, oldsize, newsize);
+ 				err = ntfs_set_size(inode, newsize);
+-				if (!err)
+-					pagecache_isize_extended(inode, oldsize,
+-								 i_size_read(inode));
+ 			} else {
+ 				truncate_setsize(inode, newsize);
+ 				err = ntfs_set_size(inode, newsize);
+@@ -1272,7 +1352,7 @@ static ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	struct file *file = iocb->ki_filp;
+ 	struct inode *inode = file_inode(file);
+ 	struct ntfs_inode *ni = ntfs_i(inode);
+-	loff_t vbo, endbyte;
++	loff_t vbo, endbyte, target;
+ 	ssize_t ret, err;
+ 
+ 	trace_ntfs3_file_write_iter(iocb, from);
+@@ -1322,6 +1402,7 @@ static ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		 * Sparse/Compressed: increase file size. No space allocated.
+ 		 */
+ 		filemap_invalidate_lock(inode->i_mapping);
++		ntfs_pagecache_extend(inode, inode->i_size, endbyte);
+ 		ret = ntfs_set_size(inode, endbyte);
+ 		filemap_invalidate_unlock(inode->i_mapping);
+ 		if (ret)
+@@ -1333,8 +1414,20 @@ static ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		goto out;
+ 	}
+ 
+-	if (vbo > ni->i_valid) {
+-		ret = ntfs_extend_initialized_size(file, ni, vbo);
++	/* Pair with mapping_map_writable() + inode_trylock_shared(). */
++	smp_mb();
++	target = mapping_writably_mapped(inode->i_mapping) ? endbyte : vbo;
++	if (target > READ_ONCE(ni->i_valid)) {
++		loff_t valid_end;
++
++		if (iocb->ki_flags & IOCB_NOWAIT) {
++			ret = -EAGAIN;
++			goto out;
++		}
++		filemap_invalidate_lock(inode->i_mapping);
++		valid_end = min_t(loff_t, target, i_size_read(inode));
++		ret = ntfs_extend_initialized_size(file, ni, valid_end);
++		filemap_invalidate_unlock(inode->i_mapping);
+ 		if (ret)
+ 			goto out;
+ 	}
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+2.53.0
