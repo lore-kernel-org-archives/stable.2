@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099123;
-	b=vUXjNhBM7J18qX/TRUxXqZ49Yrl2srDXXPyxz74BYOVn28g1VIgcRUV3qkSbKlAng1Cz
-	 GBN0xfGedAo2WztmuUYdUlT2QHyg+2TqrcX9E+DxandbkJJ9H4dzITBBuERp9X3hsXCl8
-	 4PHMp49JBWibTntavov8DAhSDf9rhAMeamSMWAkEzQn1Giel8FmL0nFPTnpnGRSjGOLkz
-	 GzMJ7b3+4i+HkvMqUm3vNrIwz2VOphHwdKt73E4GdCbhsxDyobc+03Fc7XyItLoZDo0G2
-	 ziVsnGJjDu1gacaY3nL5dM4epHffeex1KJ8Io8m3TsIjgeaha+hos77grCxT0yJSG3g==
+	t=1797099136;
+	b=DQyFDVlJU0yYiMxa5zriTm/t9c8VdV1oRAFHnXH2PhXuoQj4JcyziQX/sKZIddl3gAao
+	 y4IbcPNA8ag4QuHi1UUWzPlptpiQSqTMLTd6A+ImNxqjUE8WfXj/lqPlkO0+NjhuoXebU
+	 Unmbm55JaxsRXUFZ1InTHBQYaF90+7TVFCztIrt/aIdxZD6/QZac0TTOBetjX25voJxJQ
+	 d47ALEnXliMwjjCSTU4cgd7YqtPepmFNhxwe/GgPvtxTTMQxWv2tT5VZ/dbirY8c+LH51
+	 Ww3OGpygwP5FvNnhbLOIubNDHwD0zclCCaoTvJY9zYo5OIzur8v6KjSwUo2gFlwgLPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099136;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
-	b=M/cEYBzKqeoe3OsVdaYjGLzIkhwNS1fzMpFw5YbN4bR592bsAWZuNp51+307ea6c4XgN
-	 jtZOLOjgZqexAKegl2l/6Kq02z2FblMj0DBa2BoTUYR+PzYFWnXKtouAxRn981UjwaHPk
-	 +rWgC9xVI31vHmm56z/BHTy4sbUlOzyWlITWqgdnaqXMenxtpbSBA34zPq0z6aLmcmDIF
-	 rsitVyLFIkEINuTpWD318aCdysMzVYU9EsY8FxmYgqK0coAeaziA2vY+fcKhf/RHavWlJ
-	 F842uqcGnBUnVhXXp3ziHvmuaQNJ4uQqURZZ2ygG4Vh9VSi4EiJK54Nde1xlG1CADHw==
+	bh=SycOFY50ZNU6j7loF1acqnUDTlj5IgMMKuvS28mLkPo=;
+	b=ggY/XrybA2pl0O6cqeZacBpRTT3C7bsB3hiW4jy87jPNKAQVrP40rj+A500ohhxFXQYX
+	 uIIIFmEi/s/Gfy9aYNcPWXeMirJCNk9C1kZY1qxXpz3xy7uobT0TMc96thzFzu/TSw+Qk
+	 S4WeboKaESD37qicwgOVRqBd6mmbEFxMFivllyM6sLFkhucLt+woNpMfB0hmi01Z8BXci
+	 7ABIJAMn02l66iuspsxJc1zqLweuoV5Q9wnuqKiGUmljzWzmUup1c4+kYiSIEpUHyWrOe
+	 evI6KTknCUC5nIV3fjymMwLlpBCbrascf6HVQncSgUd1p8ce67DMKXeDn0NyoK0OjHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxCSd2yR;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnMLhvhZ;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AEE606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 18:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AEE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BB0606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 18:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BB0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxCSd2yR
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1272548a91.3
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:12:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AnMLhvhZ
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b61b418e97so2956187c88.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099122; x=1797703922; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797099135; x=1797703935; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
-        b=xxCSd2yRgrnQWrNoS6ANOHN+eTmWKd7Cxeu7qkwFy1TpUo7ojz/TsjLaq4UXnqBuBU
-         QlpDzMtWIlQSe73EnyAu6GbGEmfXQM+y/5FY/HK/iBf9IypeMCoevZyC54+q3bTYFnFV
-         S2i9c/seMsoEdIy2RXQB8O7uwPu44rghdZq7SXZVNKu7UFWuiAEsUtajFl0Fd8uVZURK
-         nB2X98bGo+KpTIA93pnUiXnI+O9JC6Rk75rLeL7QVBSSc3mT9rYuhUl5wj5+JCTJOrsR
-         hnXWEJ7pKtrmgFiZXW5yO8hjaZKBBMz43/hQ2ZSvjLdmk5TRAjdfgMnFna/iP52F1KiS
-         /xOw==
+        bh=SycOFY50ZNU6j7loF1acqnUDTlj5IgMMKuvS28mLkPo=;
+        b=AnMLhvhZd+yJmQjlnVED9icu5pDapWkj7h0zh+AGD912IjTN9nqyoEYSAI7fJfRN9v
+         TfyFVEy82XaJyKTQnBsGrgMpeVmImYoy1J45psq54P7lBgZUVMI+GygxvjEsSRCgEDj1
+         LvwnfWlZ3sVoY8yzjj1qZN0hPc/fmhosgOX2Rw3+eYWdaj261kDMPqGrv0DFdMBLYgT/
+         pI7j9u8K9CE3VZIjAqhvqneHva7jJEnkEJxW1mnDyf2/QJc63iOBGwiNCZwruao3J7+F
+         zK8ojLUdA4tsj3sK0SoYg1RsaR8DQcTZbviJHAprxlB81ln+cN9mNSurD7wCDlRnowTQ
+         8VaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099122; x=1797703922;
+        d=1e100.net; s=20260707; t=1797099135; x=1797703935;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9qBXU0C9UIeUoNmIfZVWRVXphOBu6S9upaOsSTbiFPc=;
-        b=iTHtNGJsoji5ZUCc+UGFfqD064ueJb5gds+iD4QajQeUSPgw9BJdEe8gn1qVcA5fTn
-         uGkBP5erak+bhjvm4Jw3Fcczmjf2U34iXJBXqYVbtj0gJHG66MLQsMSJ230wGRb1qeT8
-         qgJyKUu1VxGCBtZsfv9eWGIAcW8HjafWHGFJfujYqQw1/VKPB0lCBVDurs3D38C89uo6
-         C0HkwfX2WJaNTU4OC/FtiLlZeZzoDV66uM+XsHq5pk8GXOBiqRvM13V+CwwILz3Bg5le
-         U8Q8DNWS1U/NADx+oSbzYcnpfLjb1L4Xxn1zoNh+WPK7OkxaDdRjnRbNT4ZZn5e1vMIv
-         rg+g==
-X-Gm-Message-State: AB4q+uG796sYdlO++auL6Bt5rVyWu081fFaCyD99i7xeLors45QP3Qz3
-	xoUMtk4yjPDmGn8+PJFdr5cAe9MkfknlOCpmJ87P3oKQJZXJjbjK75qsafKxLh+R
-X-Gm-Gg: AZFdTZeLVolDGqR0r2MCUOskrmpsRVJrH2qRo+tOKq9KYl1Ks351hbSU55LSwU+XjJ5
-	j8p7WmpQeqCFaII06uZx4m133wrgn5OnnoZ6aOv+0yp10fZRp94czAuSg5aLHjUYUcGhdZ5gftN
-	2euvPvqbXv/DYMZidH1UYCmMxJnV9AtmZa32HESWvEGY3MK4BqmijAOy6XcbapxkvPq28tIJ55H
-	DVBkV3FeCvO5ldl99zZ9jnWMkIPquTXItPV2wI0BQ8qm71ID86QBeP+ouhN/EW9VCC68BcQtvd7
-	2tD1poQM3hfWU3TqeUwtFQ1G6EbLL1tcXHVoizRP4rmBg0tp65FcF4JnwXdC0j/O8+nJJZ+Uq/3
-	qiNndI5DhmSxx3F/2FhUwfenXcxy08sxINEFzNml1b3/ArjIDA7OqbC+Tugu20WmNlqwFkA1dE8
-	TjyyhIyIh+DCqMMwIxBquFhw+tQqdx+L01UgBv0bnXWG3acFgDsU3yZC/+6XTvGmmscC25Yaolx
-	7iQfBhsu9f5EkQEYDlY4q+K9Kt56mujIF3pH/5o3VTMRn9iRUEPlwdVbtG6MJU+WAVMhyn+cC+L
-	ZChCbYHYZwCq4OPhQHBleGaZDMsExvs5OnkNEZpvn3djh1LVvwABpc0oBjgq1OQVGRtIA56OI6t
-	sJRfeCxbzcZ4eN+xyCjLc3GkAm+c/FLPrWzF6U03LRvzmrwqTu8jFYkA=
-X-Received: by 2002:a17:90b:558b:b0:3ab:3384:1a44 with SMTP id 98e67ed59e1d1-3b8e9fdd1c6mr1158490a91.12.1797099122280;
-        Sat, 12 Dec 2026 10:12:02 -0800 (PST)
+        bh=SycOFY50ZNU6j7loF1acqnUDTlj5IgMMKuvS28mLkPo=;
+        b=PfWPkHRk7dsaorgZhIKahsVuDGWo+nHwAVDgzGurMrgWFSw37d2MVfdmNl5wOImYMT
+         mNjYcpD4JPqXCxLqkhaPakWu+m5zrICEMSbompwNWqnfjmPMP80hnVcCDNr8pawbLvaI
+         6Z3tsarWeOd7L/ir3p5gJ99PT/1tPC1/udC4HsBjNDnMcXAngmqhWnY8jPsyQbHlE5jJ
+         dwZVg/V+t+Mvmh++s3zN54NLNEgoo4tZ/GDDEoeXsMe7iRH2uOS/9cDIgMnYHqdTt6RD
+         8+OXcAaJfM+9Phgb33iZeUyocPLHpBmV4dSAzdtAFNutiBnA9RdL5gxAlYQqJDab3VcX
+         F+cA==
+X-Gm-Message-State: AB4q+uFWTmkq6XImGyXyIEgzE/f8tqA1lILudf1uiq2PYFGBJZIC1caf
+	UGde/QgFt2mB3rBL+uoq4HeBdfIN1XQvgEavASym51Z1vcBO2r3JvxesBmjv0duR
+X-Gm-Gg: AZFdTZeDHXpzsHzLmZvZk9x42QTTT8Toofn0aWlwpJYZm52BWaOPbFV6Xdk0EurBM4g
+	g3/GfXTIrOtsIRV22dCfMqJCXyGnr53FwPO81mgQAFpE1ceFVUqfUyCQp3yrMRUj+51UIR7M5U3
+	Vu0NL8Y2U/0bxcYCGWYz4sn6DemN2czsLgx3JncUYVG5nV/MY+7MyGFivF8rqoALidNFmD+lgBU
+	b6lQNTI/Yaw8MzGVf4iaCSruDY1Cbiu56K8OfiDWsVVgjZbx4e5EH/FmkGnspZ0fnmWO2nG/XZs
+	nDubjZEWBvZ1Ex6AUybsKNKNLwsM1UEY8x8r85KjBMKpYqtraNCWURlDsokIDHtoml7qou7c/ff
+	+iVPf/5FBTFBYbacTDHIULnLNUaWNilse4mvB8GSws+ZfPtOtHaxukiBcpqHh6mN/1Vin7+zAUU
+	xt7C/WxEEM/U1J5DsH1q/tfAjl2Y23jUaPBZcCdneQZjm03y7pxoktvrb9ZcuTxbgkWfKWd61X2
+	gUWXPDJTdH/VWzkGIv5Ws3ijIyOKMA4EXZGTWRs5gcd94OqQT/BIp91yQ7Lf1QhfmN6uCwrI00P
+	RQpww0kJZc1sMjzs/B1zI5iMNgkfE4bZo5SB4iQ6oXp/oDrBGxdVuJ66IeVjoXbtjDJWAVqNggA
+	6rjywJqf35PGEZL+3aXkd1/qRPNZxNbrcDZq9MSi6B0iQhRSyhsrpmP4=
+X-Received: by 2002:a05:693c:3116:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-389fc9623f8mr1740147eec.28.1797099135543;
+        Sat, 12 Dec 2026 10:12:15 -0800 (PST)
 Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf507f8esm9175834a91.14.2026.12.12.10.11.56
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm14333982eec.15.2026.12.12.10.12.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:12:00 -0800 (PST)
+        Sat, 12 Dec 2026 10:12:15 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: stable@vger.kernel.org
 Cc: nicholas@carlini.com,
@@ -84,9 +84,9 @@ Cc: nicholas@carlini.com,
 	linux-cifs@vger.kernel.org,
 	Steve French <stfrench@microsoft.com>,
 	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.6.y] ksmbd: fix share_conf UAF in tree_conn disconnect
-Date: Sun, 13 Dec 2026 01:07:41 +0700
-Message-ID: <20261212180747.46456-1-ihopenre@gmail.com>
+Subject: [PATCH 6.18.y] ksmbd: fix share_conf UAF in tree_conn disconnect
+Date: Sun, 13 Dec 2026 01:12:02 +0700
+Message-ID: <20261212181202.47467-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -119,23 +119,23 @@ Fixes: b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under 
 Signed-off-by: Nicholas Carlini <nicholas@carlini.com>
 Acked-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Steve French <stfrench@microsoft.com>
-[ Backport: drop the ksmbd_counter_dec() context that does not exist in 6.6.y. In 6.6 the disconnect body is open-coded in ksmbd_tree_conn_disconnect(). ]
+[ Backport: drop the ksmbd_counter_dec() context that does not exist in 6.18.y. ]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
 
 Notes:
-    The bug was introduced into 6.6.y by the stable backport of b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency"); the mainline follow-up fix was never picked up. 6.12.y already has the same ordering.
+    The bug was introduced into 6.18.y by the stable backport of b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency"); the mainline follow-up fix was never picked up. 6.12.y already has the same ordering.
     Build-tested only: make W=1 fs/smb/server/mgmt/tree_connect.o (x86_64 defconfig + SMB_SERVER=m), no warnings. Not runtime tested; no reproducer was run.
 
  fs/smb/server/mgmt/tree_connect.c | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/fs/smb/server/mgmt/tree_connect.c b/fs/smb/server/mgmt/tree_connect.c
-index 8f963602935..e1d53a56325 100644
+index 6d8f3ebcbc5..c769902ec55 100644
 --- a/fs/smb/server/mgmt/tree_connect.c
 +++ b/fs/smb/server/mgmt/tree_connect.c
-@@ -98,8 +98,10 @@ ksmbd_tree_conn_connect(struct ksmbd_work *work, const char *share_name)
+@@ -103,8 +103,10 @@ ksmbd_tree_conn_connect(struct ksmbd_work *work, const char *share_name)
  
  void ksmbd_tree_connect_put(struct ksmbd_tree_connect *tcon)
  {
@@ -146,8 +146,8 @@ index 8f963602935..e1d53a56325 100644
 +	}
  }
  
- int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
-@@ -119,9 +121,10 @@ int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+ static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+@@ -114,9 +116,10 @@ static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
  
  	ret = ksmbd_ipc_tree_disconnect_request(sess->id, tree_conn->id);
  	ksmbd_release_tree_conn_id(sess, tree_conn->id);
