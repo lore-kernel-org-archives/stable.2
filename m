@@ -1,123 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797074413;
-	b=zLkVuzMPclYaJd8TZ6zoPcONwPVrWiz75/EqFnX9rwMAjec5PufbJjQ7LmrB916/8/sf
-	 LQJ21lPp/9dUb5VeyXdscCsERTXqE/vtdZUn44OX7iryBVH5j/XW0IMFPqusxuFmy5B9X
-	 Bbp8bbzcGPuvIpghQRYifTmwVfUQ34PotaDWxnHT1F1jDZHw+Vi63LVJbAC+FKfmjKUrD
-	 0kjIooKsZz0nPMk8dIIGTUe2LQYyXpb9AIpixjnfdlQA8AaWaSeVxGI+SkNlwP/ftA8dP
-	 I9GNfpNoUus/TRnkD1wZecKbF2wI2XRXukV1HNJs1rcEBetJHtJEtULETfIvYgfa6iQ==
+	t=1797074883;
+	b=eWp7GwUF8XDGqdtPHwNQObnWYAsUvrLYhg5dUEX30HEnVZr9RQ9LZ18LoLLNTL3Rrukx
+	 jsl+dUatW6JgWokrA2wC7kPS/RcLaJdGJ2+S4CzUCeVjcY8vrW5sPafyyxADsMGPlyDrE
+	 qh5iqyFkAr0pu4tVc//xs/J2BBM09B+J9+JuiwK1WkhNk2MvPsJqX41xC4ZZZGiZMkZvG
+	 oSYlBC2PF/pU9ms6OKehqoNYPcsx2VH4tFWQHLsSsRQkzV+xUcWNO9C4wZN/ZK+xTrfcX
+	 ZtQzI9QyhSeYeGYE7qplPFaKBHt7+q5hV3Wzig5KDayDhzK3l9WYf5H5qlsty73B9rw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074413;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-	b=tV+Q346SAe3jg14ZZyJ0yvkgsKt3N1oyPychyW/ErOMCanFaFJ+/DcZjipX3JTk+iM9J
-	 VGVoh4Rx67Vf4aMyv4BFUfPRw3AHRuQ3BJYnDTNwoDc5Ier4QjQrkYdNBaI8KKcAA2q2l
-	 xBVq1IZ5SSWql6wXGvq+jTet3JFr0jp2U+8idPRnPs9dmLXaB2pzdq/DHDjkYqeDzDw1B
-	 viqxWByhm3GzfAThDAx8XJ/BTe0RVLa5nmXZEiAGsrmD1KBJFMfY+dUfKnqxQDmosHBCS
-	 7MFz5IYKv1qjKIqgvmY1o70/TUjO0BJrpvLgQxDD/c/PcBvmRgoJxcsuhPBDPNo8ujw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074883;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=YMHjlXkCB1Fp2T4naheewOOmoWDeHulGMUMmELfGVUU=;
+	b=ZiDMa5CBCkMWjX/BiGTdLIUJHR02UaCUA0d6U1XTNs6LwR76Poe8RCFd0E2LJUfP13Sh
+	 RR2j9D0cpKELtpZ1zndSXXIvaSatsJ2ElISdTSd1gsjt6bBHpTgMDYw9j5XzVm5Yo/vSG
+	 9JGHrTkiUAtTsPYf8Os+XbLgi81+AH+/tXe5iAXj+oQHECf3dMvj8kKNfFxFOQffDdmTx
+	 YQ/SLTCPdpQTW0Xb+QT9RWUMHdfoH4ud/kZ6vcAJ3CkiUR/uZUhrpytDjo1HjEYJ2VcT+
+	 w2U0WzAIaB41fr33LRKqC5HOoV/6ywmpF/0NH40lAoN7HX4WEry+WGur8pmeHmxS+jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EHMWJq0P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=f+cr0IX1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5B7606A331
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5B7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F337606A31A;
+	Sat, 12 Dec 2026 11:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F337606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V1OGtote;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EHMWJq0P
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC58VJt190568
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=; b=V1OGtotekOiL9rvs
-	Ck75aNL/DQsoBjfGjF3rUC2R3Tlk1juFMM/Mhl8gVtNjbRMtFq0vs2lY/ARPiN1l
-	JYsc0yZdOrPA42+yGk1i9o4v53lnBLX0WHjDLUXW6gkQaWuyKoWZ3FmyNGHfiJp6
-	9pUaXYED91aN0pBgyvnGCExrhgyLXZkku3kFVnqTcK8opTrkgH45DMq2Q6eXzk3d
-	IbKpa70ZUua+/qACGPrv8fusA0984J7rs5PqKFFHFUu28u9/ZvAqxX6z742E94L8
-	a5gLYiK8c3G4YjFE2u3iXbBvAIND6B2gA3tMaURiqevzVqXTYPpFK0Cu7VzcSi5G
-	79kedw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrgk4x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:20:11 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0a705db8dso1144448b3a.3
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 03:20:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797074410; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PlBrN+gzTXUou8fblAPI+0mzGlzm3ufFfN6bSkhvqNW4il27hGbY8tqfFT8NS0IyNq
-         j+bIIzjbP72a0KR/+yT1HOf+eMpQwK2ay3xTXbq2M7nG0as949/WfEBWUukFf81lDhDj
-         v3KqtPnh9Wac+XciMAsIkA2TxLbDsw0In41/7aK/eN5DVg069qOc2PsXtDcuRQvtybl/
-         V/cbtiXsk2D9wv6KMvOpcMQk98pipnMG1+Cup3HR601Z5vzmN6W3i5tI2/fDd/RNClEI
-         wd/HoGjk43C1kD3m5QEvuip0dirCg79riNKYcEtLueWxNQVgim4SL2NR07gn0lJ0CUi/
-         oC9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        fh=5QjzOUrRYsTMNhkrcqwxHLuE2N8u9gwgvWhOnIVR47Q=;
-        b=jgsplINJ5+LTzYwNbYjGIxDyr0E7akDd5A8o41k2Qk8CUgskcy29/spjny7baI9+qC
-         roVDBBRFMTXFFsrz7kR8cjWDEQdk4SgR6HxBdNplAz1zrKae/mSkT0SWNLYomREn9lUM
-         oEzncH8sr4t8MtObovEiDmvQX33XwmRpN14RnqqgLXzDVYse+8rXOEzn7mMzFJTDbWto
-         WvxroaiaPKcJnIaiAyVQL6a8qERmQxmEDBYXOcRvcYndeyEbBBSU7MKdzafCcBgAdPQk
-         BauH9qT+SVnjg0XymCYwDEFlAS6Hcs3Wg4v8S0t4CFeq4vdu1Bw5sGlu81Lu26Q8HJuL
-         LcWg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797074410; x=1797679210; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        b=EHMWJq0Px/7N5dqOiTNKgxSDGHV5M/AV0+WQ5J8+pbbkvjqbJcSGrVCFE/3OCPWPe3
-         jinNEhHAVa/5B8NyrKDKrvAZyAQCAjfLJo8q9atu/9E6N9tognzK0anZti2P+O3q2zFw
-         GEG6bYw0ig6lhufpB5Z4RWLaIYaXOgMxPI2qYGdqvq9cb+e5WlRxjNm1qsNt9B55QPJB
-         32vj478WUKiT/0R7wE9iyt1Wi/uMN58KtefILNzZx1e07eypp4xg1M98DeRPvnatBBN4
-         nYPIbVM71qsyDhLCxVxYPws3+arzCSgPah/Wxgm49QSmb6deHB0txI4hxGqvvYDbOwZ/
-         iv9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797074410; x=1797679210;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nLCSSNl6OyknEHnSptiqpAoGq7DiuD+ZgeGGI1NIyNA=;
-        b=zdAWGwahFUfAO1mpanOf+uFk9PldfEWBjoMGRUYibVzdnJls2R/a7Tgy0L+mqxbcNS
-         SUkiDzv5wgu5ohmQFhOASJOZYRi01fo6LRiLJ8h1l26/1OlUn2pideD/1oOd/126ELff
-         xcZcHHGjlLSa2cHE4cRj2k1h2hxrJcsVrqHkNPEXNvkdJPcncDqTMevj96O6QRWxhB42
-         ZfKJtdlZBKIm+/Ke8q/dT/i/v27WQ6IdnjWXljFEK4BkSAYztyoaP0SOeGgrV8ppZjTS
-         //3mySiXxB924jhVy8EP1UZBMGEDYlRq0qzCnklDLDmDyCFG6etorSqK6AT0kIRv6FWM
-         gMQg==
-X-Forwarded-Encrypted: i=1; AL+hErEIlHbj9QPI4gyIATj3ZsmoShwbr2Ojt3hsRGJRF1arBJsDg8z68MwWQRptSlpEMXJp0tb9P28=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0m10B8VUiM4FVwNXrwjnlNavcswDktGtdJZSILulCl0Q6LZe+
-	itngnwenLd/hoqTX1cLcG3GOMJA4D6T7hkSCFsv6Nbuh/aoe/9yOr56xhQWuIIJFETAZNiH2QzP
-	pc2nNqlDFtolJZ4oCrxbbk1AoulfLVUdnHRSTY3IfP62eVQvqrTzVYWC2PcXk+INQl00lSbU7Cj
-	0/EPyuL6foqlNCIL4Bu3X1AspcFGtFo9PRJw==
-X-Gm-Gg: AZFdTZe2GJsMqSl4+N4++9emLke3PyYh8GCpX5dK3UzGpmvAbrzaSUyVkjR/DxJDFXM
-	S5hsN3SmwCXbmLnWe7MDdwdLXhtAInlGx4NkFB55xjwK7b0xOI2a9itdg0LCQvnkal6m/XfdupV
-	oKupO6sYakQAdkBLzNOZkx5V17MXhFFdsxsWfbGXAvQ6bup9n81ZkrbKZrZ+ZR7Eas0Xin
-X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id d2e1a72fcca58-8e97e69e27cmr1268879b3a.0.1797074410341;
-        Sat, 12 Dec 2026 03:20:10 -0800 (PST)
-X-Received: by 2002:a05:6a00:94c1:b0:8e0:3ea0:803b with SMTP id
- d2e1a72fcca58-8e97e69e27cmr1268847b3a.0.1797074409742; Sat, 12 Dec 2026
- 03:20:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=f+cr0IX1
+ARC-Seal: i=1; a=rsa-sha256; t=1797074873; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=CwM5n3KMMjf6rE62Ugo8IVeBkjsZgmBdECNRIlDcTCTNwvSJhATY4bEigiS21df37ykPYt0q6kA2oXwd9qvmYH4+FGraUO7IaLmFNjTuA4HEgIkzQBNX8axt7k220jZQxJv/eiRMFRlend5M0qx/pd2mG1slQ59D7RuhHa2ZZeE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797074873; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=YMHjlXkCB1Fp2T4naheewOOmoWDeHulGMUMmELfGVUU=; 
+	b=bRpxCgzWNVtVOs71WWwA2RDrKo8bkx8+J7/mDwWUv0wqCtmyVwa7zxg7v4Ew/WwwqJD0qZzB2NszYuVT9k+H4BatC1YqPsXGy4E4ajJQgepw63bS5kjADFfY9S3TgeH3VtmJNHq17+8UpMjC8R3XWdKUfidezkiB2uA7OvdK+2I=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=f+cr0IX1S6qQFAHojzyW+qIC37kwo7Gn9qEGC3qNEytZA6QfBmWMezRr/zbkBpcuPBpWG8qxcFA+P8siuC0FINNeuLrI0RQalY2P/o0kukW8Xt7RBR0C91c7n5YDT9Kl3IaWU299o2zjmhsjJGu/Ia/yuCLaruTsE0wKJ4hdNuptpirgR4/oaNWDkyXzYHHqXdUe3vnEP8MxYcRGSBvkBiUbLhUNl0pO0Rz18gcCr4FK2/FUm7mXRbPZvyiKO236ps02W4Osg353mC/6YrCSV9SEmkFuQVtPl3ttnK3tXJMaowh6cDQwEe+8jNIF9A04GDaIoDy9/4xNxvBp73Pldw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=YMHjlXkCB1Fp2T4naheewOOmoWDeHulGMUMmELfGVUU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797074870367142.75671808226332;
+	Sat, 12 Dec 2026 03:27:50 -0800 (PST)
+Message-ID: <1e59239389b5280e1b413b2d51fcc209e1b789e7.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Don't hide zero-valued
+ attributes
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede
+ <hansg@kernel.org>
+Cc: "Derek J . Clark" <derekjohn.clark@gmail.com>, Mark Pearson
+	 <mpearson-lenovo@squebb.ca>, Kurt Borja <kuurtb@gmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <33b2845f1d3179b041402e8c17c471013e9c4fcd.camel@rong.moe>
+References: <20261211141448.761440-1-karpenkovladyslav227@gmail.com>
+	 <33b2845f1d3179b041402e8c17c471013e9c4fcd.camel@rong.moe>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 19:27:27 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -127,252 +73,228 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211215751.510915-2-ivitro@gmail.com>
-In-Reply-To: <20261211215751.510915-2-ivitro@gmail.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Sat, 12 Dec 2026 12:19:55 +0100
-X-Gm-Features: Aa3M54qxcv6ILIVKowXFLkbLSxFY_mwe_CF7mjmC2rSk5RpqX5jm0UZ2ydrVUeY
-Message-ID: <CAPx+jO_NES6uYiH=Y83fHbBBXyHqd1XEkokQMO0WNiQT9YkWMg@mail.gmail.com>
-Subject: Re: [PATCH v3] pmdomain: imx8m-blk-ctrl: fix suspend/resume order
-To: Vitor Soares <ivitro@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Vitor Soares <vitor.soares@toradex.com>, linux-pm@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        Marek Vasut <marex@nabladev.com>, Adam Ford <aford173@gmail.com>,
-        Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-        stable@vger.kernel.org, Advait Dhamorikar <advaitd@mechasystems.com>,
-        Lucas Stach <l.stach@pengutronix.de>,
-        Francesco Dolcini <francesco.dolcini@toradex.com>,
-        Peng Fan <peng.fan@nxp.com>,
-        Alexander Stein <alexander.stein@ew.tq-group.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfX9svX7/iF7mLf
- KhWn1Co3PQ7gpkS4xJEcstIbJLGsIHzA3TaTkoXTp6uau69rDwxxN2F/rQcyr00Vo3UeR104+w7
- I5aOIn6qdDyhwZ5J6neAD5XAIudVncG7a/fcqCDNZ4VLWtPZakYWvN+vfM1FCzYKAYZdY8sGQt1
- IyM4X3qCy9JovkU58fJap/xUzRFOygA6khsJLJSJl7vV3V4WcO0aAtGBGS6DqFtPxIn1Y89JLVT
- EdD9BC0WAWUzWPsaZfql1w5eUqVaOZRp9KtgLHyJWR5Lk/0wnVb8v/lRuwr97P5wW/KgByB64rs
- j7+4dID+K76PJ70Xjsn7gZXV9qEAFHyD+imaPFJMaI9o9ebuf2dVA5Xl/uO0YrqdOhXBfUAX0vy
- k55jKiyM96cPlxaWmlUAp+RZKbuqNsaWs1uMv+jQWjXF8g6uYvQBtveA4XeM5MkTDmyJhYfV4G2
- PD4y/Q//Yl0IcTyKCDg==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1d2deb cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=m8ToADvmAAAA:8
- a=1sDxc9piAAAA:8 a=8AirrxEcAAAA:8 a=8f9FM25-AAAA:8 a=cHuTVevf-bZDx-Y_8jAA:9
- a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=kCrBFHLFDAq2jDEeoMj9:22
- a=SbZ2-jNbB10f3ECG57Fo:22 a=ST-jHhOKWsTCqRlWije3:22 a=uSNRK0Bqq4PXrUp6LDpb:22
-X-Proofpoint-GUID: BN6Rqm40Pbw3rORiL5WgP-ri_TLsSQiy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0NCBTYWx0ZWRfX1gBtqnozOJ0l
- 4Y9XVKZUYJtSHQHTUDauMsBa7Bp50OMNRmoea50gesfQv342Mg9zy20D7+bojjjDU7ZciZuDhBG
- 0XYXflH498Gyjao7N28D3c1dbW3O3o4=
-X-Proofpoint-ORIG-GUID: BN6Rqm40Pbw3rORiL5WgP-ri_TLsSQiy
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120044
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Fri, Dec 11, 2026 at 10:58=E2=80=AFPM Vitor Soares <ivitro@gmail.com> wr=
-ote:
->
-> From: Vitor Soares <vitor.soares@toradex.com>
->
-> The GPC domains behind a blk-ctrl are driven with runtime PM on the
-> virtual devices from dev_pm_domain_attach_by_name(). Runtime PM is
-> disabled in the noirq phase, this is why the ->suspend callback exists:
-> it keeps the virtual devices runtime active, so the runtime PM calls in
-> imx8m_blk_ctrl_power_on() and imx8m_blk_ctrl_power_off() do not fail in
-> the noirq phase, while the genpd core powers the GPC domains off and on
-> through the virtual devices. This requires the virtual devices to resume
-> before the consumers of the blk-ctrl domains: genpd_resume_noirq() of a
-> consumer calls imx8m_blk_ctrl_power_on(), which accesses the blk-ctrl
-> registers expecting the bus domain to be on.
->
-> Nothing orders the virtual devices in dpm_list: they have no parent and
-> no device link to the blk-ctrl or its consumers. On i.MX8MM the VPU
-> codecs resume before the virtual devices and the CPU hangs in
-> genpd_resume_noirq() of 38310000.video-codec. The system never resumes
-> from suspend to mem; with a watchdog running, the board is eventually
-> reset. The same happens on i.MX8MP with the media blk-ctrl, where the
-> CPU hangs in genpd_resume_noirq() of the MIPI CSI-2 receiver, and with
-> the VPU blk-ctrl when the hantro-vpu module is loaded after the blk-ctrl
-> has probed.
->
-> Add a stateless device link from the blk-ctrl to each virtual device,
-> bus domain included, so they are suspended after and resumed before the
-> blk-ctrl and its consumers.
->
-> Fixes: 2684ac05a8c4 ("soc: imx: add i.MX8M blk-ctrl driver")
-> Cc: stable@vger.kernel.org
-> Reported-by: Advait Dhamorikar <advaitd@mechasystems.com>
-> Closes: https://lore.kernel.org/all/CAAPs2HTo=3D4+AEw1+vcU6c9vt_O2BfF+gv3=
-FFvx9G3KLLzCOsHw@mail.gmail.com/
-> Closes: https://lore.kernel.org/all/fccbb040330a706a4f7b34875db1d896a0bf8=
-1c8.camel@gmail.com/
-> Suggested-by: Lucas Stach <l.stach@pengutronix.de>
-> Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
-> Reviewed-by: Peng Fan <peng.fan@nxp.com>
-> Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
-> Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/=
-MBa8MPxL
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Hi Vladyslav,
 
-Applied for next, thanks!
+On Sat, 2026-12-12 at 00:38 +0800, Rong Zhang wrote:
+> Hi Vladyslav,
+>=20
+> Thanks for working on this.
 
-Kind regards
-Uffe
+I am working on solving
+https://bugzilla.kernel.org/show_bug.cgi?id=3D221347
 
+Thus, I will integrate your patches (this and the RO probe one) into my
+series with my proposed fix.
 
-> ---
-> Changes in v3:
-> - Rebase on ulfh/linux-pm next, on top of the boot-on series from Dario
-> - Patch 2/2 of v2 was applied for fixes; this is the remaining patch
-> - Collect Reviewed-by and Tested-by tags
->
-> Changes in v2:
-> - Link the bus domain virtual device too (Francesco)
-> - Add the per-domain links right after attaching, before pm_genpd_init(),
->   so the error paths stay symmetric (Francesco)
-> - Rewrite the commit message: v1 described the ordering as a
->   parent/child effect, but the virtual devices have no parent; their
->   dpm_list position relative to the consumers depends on probe order
-> - Explain why the ->suspend callback is needed, as asked by Ulf on v1
-> - Add the i.MX8MP media blk-ctrl report from Advait
-> - Drop Lucas' Reviewed-by, the diff changed
-> - Update the ->suspend comment, the order now comes from the device
->   links
-> - Rebase on ulfh/linux-pm fixes
->
-> v2: https://lore.kernel.org/all/20261126164058.2373605-5-ivitro@gmail.com=
-/
-> v1: https://lore.kernel.org/all/20240418155151.355133-1-ivitro@gmail.com/
-> ---
->  drivers/pmdomain/imx/imx8m-blk-ctrl.c | 31 ++++++++++++++++++++++++---
->  1 file changed, 28 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/pmdomain/imx/imx8m-blk-ctrl.c b/drivers/pmdomain/imx=
-/imx8m-blk-ctrl.c
-> index 680a76b49ac4..0b70797e758a 100644
-> --- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> +++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-> @@ -341,11 +341,21 @@ static int imx8m_blk_ctrl_probe(struct platform_dev=
-ice *pdev)
->                                              "failed to attach power doma=
-in \"bus\"\n");
->         }
->
-> +       /*
-> +        * Make the genpd virtual devices suppliers of the blk-ctrl so th=
-at
-> +        * they are suspended after and resumed before the blk-ctrl and a=
-ll
-> +        * its consumers.
-> +        */
-> +       if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) =
-{
-> +               ret =3D dev_err_probe(dev, -EINVAL, "failed to link to \"=
-bus\"\n");
-> +               goto cleanup_bus;
-> +       }
-> +
->         bc->power_nb.notifier_call =3D bc_data->power_notifier_fn;
->         ret =3D dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_n=
-b);
->         if (ret) {
->                 dev_err_probe(dev, ret, "failed to add power notifier\n")=
-;
-> -               goto cleanup_bus;
-> +               goto cleanup_bus_link;
->         }
->
->         if (bc_data->boot_state_readable) {
-> @@ -406,6 +416,15 @@ static int imx8m_blk_ctrl_probe(struct platform_devi=
-ce *pdev)
->                         goto cleanup_pds;
->                 }
->
-> +               if (!device_link_add(dev, domain->power_dev, DL_FLAG_STAT=
-ELESS)) {
-> +                       ret =3D -EINVAL;
-> +                       dev_err_probe(dev, ret,
-> +                                     "failed to link to \"%s\"\n",
-> +                                     data->gpc_name);
-> +                       dev_pm_domain_detach(domain->power_dev, true);
-> +                       goto cleanup_pds;
-> +               }
-> +
->                 domain->genpd.name =3D data->name;
->                 domain->genpd.power_on =3D imx8m_blk_ctrl_power_on;
->                 domain->genpd.power_off =3D imx8m_blk_ctrl_power_off;
-> @@ -417,6 +436,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->                         dev_err_probe(dev, ret,
->                                       "failed to init power domain \"%s\"=
-\n",
->                                       data->gpc_name);
-> +                       device_link_remove(dev, domain->power_dev);
->                         dev_pm_domain_detach(domain->power_dev, true);
->                         goto cleanup_pds;
->                 }
-> @@ -473,6 +493,7 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->         for (i--; i >=3D 0; i--) {
->                 pm_genpd_remove(&bc->domains[i].genpd);
->                 imx8m_blk_ctrl_put_boot_on(&bc->domains[i]);
-> +               device_link_remove(dev, bc->domains[i].power_dev);
->                 dev_pm_domain_detach(bc->domains[i].power_dev, true);
->         }
->
-> @@ -481,6 +502,8 @@ static int imx8m_blk_ctrl_probe(struct platform_devic=
-e *pdev)
->
->  cleanup_notifier:
->         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
-> +cleanup_bus_link:
-> +       device_link_remove(dev, bc->bus_power_dev);
->  cleanup_bus:
->         dev_pm_domain_detach(bc->bus_power_dev, true);
->
-> @@ -499,11 +522,13 @@ static void imx8m_blk_ctrl_remove(struct platform_d=
-evice *pdev)
->
->                 pm_genpd_remove(&domain->genpd);
->                 imx8m_blk_ctrl_put_boot_on(domain);
-> +               device_link_remove(&pdev->dev, domain->power_dev);
->                 dev_pm_domain_detach(domain->power_dev, true);
->         }
->
->         dev_pm_genpd_remove_notifier(bc->bus_power_dev);
->
-> +       device_link_remove(&pdev->dev, bc->bus_power_dev);
->         dev_pm_domain_detach(bc->bus_power_dev, true);
->  }
->
-> @@ -518,8 +543,8 @@ static int imx8m_blk_ctrl_suspend(struct device *dev)
->          * can power down our domains and more importantly power them up =
-again
->          * after resume, without tripping over our usage of runtime PM to
->          * control the upstream GPC domains. Things happen in the right o=
-rder
-> -        * in the system suspend/resume paths due to the device parent/ch=
-ild
-> -        * hierarchy.
-> +        * in the system suspend/resume paths due to the device links to =
-the
-> +        * genpd virtual devices added in probe.
->          */
->         ret =3D pm_runtime_resume_and_get(bc->bus_power_dev);
->         if (ret < 0)
->
-> base-commit: 054c7e3b45d84e3f710471756775a3fe0740cd17
-> --
-> 2.53.0
->
+Thanks,
+Rong
+
+>=20
+> On Fri, 2026-12-11 at 15:14 +0100, Vladyslav Karpenko wrote:
+> > lwmi_attr_01_is_supported() probes LWMI_FEATURE_VALUE_GET for CUSTOM
+> > (0xff) and NONE (0x00) modes and rejects any mode whose returned value
+> > is 0. Because attribute visibility is determined once at probe from a
+> > runtime value, valid attributes whose current value happens to be 0
+> > during probe (depending on the active thermal profile or state) are
+> > hidden for the lifetime of the binding.
+> >=20
+> > For example, on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), runtime
+> > LENOVO_CAPABILITY_DATA_01 advertises gpu_nv_cpu_boost (0x020bff00)
+> > with supported =3D 0x0407 (includes VALID|GET|SET), default_value =3D 0
+> > (20 in Quiet mode, 0 in other modes), min_value =3D 0, and max_value =
+=3D 20.
+> > WMI Other Mode implements both GetFeatureValue() (reading EC0.GCDB) and
+> > SetFeatureValue() (writing EC0.GCDB and notifying \_SB.NPCF). At probe
+> > time EC0.GCDB reads 0, so both mode probes return 0 and
+> > gpu_nv_cpu_boost is hidden. The same issue affects other zero-minimum
+> > attributes such as gpu_nv_ppab (0x0201ff00, range 0..25, reading
+> > EC0.CGDB) whenever they read 0 at probe.
+>=20
+> A typical LLM-generated paragraph. It's not helpful at all to mention
+> ACPI paths when you are not working around a firmware bug.
+>=20
+> In the following paragraphs you've mentioned "all three read real EC
+> registers," and that's enough.
+>=20
+> >=20
+> > Keep preferring a mode that returns a non-zero value, so attributes
+> > visible today keep their visibility and cv_mode_id; only currently
+> > hidden attributes can become visible. When no mode returns a non-zero
+> > value, fall back to a 0-returning mode (preferring cd_mode_id) only if
+> > capdata01 reports full VALID|GET|SET support and a valid zero-based
+> > range (min_value =3D=3D 0 && max_value > 0).
+> >=20
+> > Across all eight capability tables (CD01-CD08)=C2=A0in the 82XW BIOS, o=
+nly
+> > CPU tau, GPU ppab, and GPU cpu_boost satisfy this predicate and all
+> > three read real EC registers, while every stubbed GET has supported =3D=
+=3D 0
+> > or no capdata01 entry. Legion 7 16IAX10 (83KY) [1] is likewise
+> > unaffected: its zero-minimum capdata01 entries also have max_value =3D=
+=3D 0,
+> > and its stubbed CPU FPPT attribute has no capdata01 entry. Requiring
+> > max_value > 0 is a conservative restriction that also excludes entries
+> > advertising support with an empty 0..0 range.
+> >=20
+> > [1] https://lore.kernel.org/r/DG60P3SHXR8H.3NSEHMZ6J7XRC@gmail.com/
+> >=20
+> > Fixes: 03bb5147da08 ("platform/x86: lenovo-wmi-other: Limit adding attr=
+ibutes to supported devices")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+> > ---
+> > Notes:
+> > - Based on pdx86/review-ilpo-next (f5982feac39a), on top of Rong Zhang'=
+s
+> >   lwmi-no-singleton v2 series (744ec3e964de) which introduces
+> >   tunable_attr_01_ctx.
+> > - Because earlier/stable trees (7.1-7.4) still use tunable_attr->cv_mod=
+e_id
+> >   instead of ctx->cv_mode_id, stable backporting will require a trivial
+> >   context adaptation; happy to send a rebase onto pdx86/fixes or a stab=
+le
+> >   backport if preferred.
+> > - Live-tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equiva=
+lent
+> >   v7.3.6 backport (gpu_nv_cpu_boost exposed with cur=3D0/def=3D0/min=3D=
+0/max=3D20;
+> >   write in Balanced returns -EBUSY); compile-tested with W=3D1 on
+> >   review-ilpo-next.
+> >=20
+> >  drivers/platform/x86/lenovo/wmi-other.c | 55 +++++++++++++++++++------
+> >  1 file changed, 43 insertions(+), 12 deletions(-)
+> >=20
+> > diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform=
+/x86/lenovo/wmi-other.c
+> > index 60c8a03f6..3c2860a4f 100644
+> > --- a/drivers/platform/x86/lenovo/wmi-other.c
+> > +++ b/drivers/platform/x86/lenovo/wmi-other.c
+> > @@ -1327,9 +1327,11 @@ static ssize_t attr_current_value_show(struct ko=
+bject *kobj,
+> >   *
+> >   * If the attribute capdata shows it is supported, attempt to determin=
+e the mode
+> >   * for the current value property get/set methods using a similar patt=
+ern to the
+> > - * capdata table check. If the value returned by either mode is 0 or a=
+n error,
+> > - * assume that mode is not supported. Otherwise, store the successful =
+mode in the
+> > - * cv_mode_id field of tunable_attr_01_ctx.
+> > + * capdata table check. Prefer a mode whose get method returns a non-z=
+ero value.
+> > + * If no mode returns a non-zero value, accept a mode returning 0 only=
+ when
+> > + * capdata indicates full VALID|GET|SET support and a valid zero-based=
+ range
+> > + * (min_value =3D=3D 0 && max_value > 0), preferring cd_mode_id. Store=
+ the chosen
+> > + * mode in the cv_mode_id field of tunable_attr_01_ctx.
+> >   *
+> >   * If any of the above checks fail then the attribute is not fully sup=
+ported.
+> >   *
+> > @@ -1341,10 +1343,13 @@ static bool lwmi_attr_01_is_supported(struct lw=
+mi_om_priv *priv,
+> >  =09struct tunable_attr_01_ctx *ctx =3D tunable_to_ctx(priv, tunable_at=
+tr);
+> >  =09u8 modes[2] =3D { LWMI_GZ_THERMAL_MODE_CUSTOM, LWMI_GZ_THERMAL_MODE=
+_NONE };
+> >  =09struct wmi_method_args_32 args =3D {};
+> > +=09bool zero_mode_found =3D false;
+> >  =09bool cd_mode_found =3D false;
+> >  =09bool cv_mode_found =3D false;
+> >  =09struct capdata01 capdata;
+> > +=09u8 zero_mode_id =3D 0;
+> >  =09int retval, ret, i;
+> > +=09bool zero_allowed;
+> > =20
+> >  =09if (ctx->initialized)
+> >  =09=09return true;
+> > @@ -1367,26 +1372,52 @@ static bool lwmi_attr_01_is_supported(struct lw=
+mi_om_priv *priv,
+> > =20
+> >  =09dev_dbg(&priv->wdev->dev, "cd_mode_id: %#010x\n", args.arg0);
+> > =20
+> > -=09/* Determine cv_mode_id, returns 1 if supported  */
+> > +=09zero_allowed =3D (capdata.supported & LWMI_SUPP_VALID) &&
+> > +=09=09       (capdata.supported & LWMI_SUPP_GET) &&
+> > +=09=09       (capdata.supported & LWMI_SUPP_SET) &&
+> > +=09=09       capdata.min_value =3D=3D 0 && capdata.max_value > 0;
+> > +
+> > +=09/* Determine cv_mode_id */
+> >  =09for (i =3D 0; i < ARRAY_SIZE(modes); i++) {
+> >  =09=09args.arg0 =3D tunable_attr_01_id(tunable_attr, modes[i]);
+> > =20
+> >  =09=09ret =3D lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALU=
+E_GET,
+> >  =09=09=09=09=09    (u8 *)&args, sizeof(args),
+> >  =09=09=09=09=09    &retval);
+> > -=09=09if (ret || !retval)
+> > +=09=09if (ret)
+> >  =09=09=09continue;
+> > =20
+> > -=09=09ctx->cv_mode_id =3D modes[i];
+> > -=09=09cv_mode_found =3D true;
+> > -=09=09break;
+> > +=09=09if (retval) {
+> > +=09=09=09ctx->cv_mode_id =3D modes[i];
+> > +=09=09=09cv_mode_found =3D true;
+> > +=09=09=09break;
+> > +=09=09}
+> > +
+> > +=09=09/*
+> > +=09=09 * Some firmware returns 0 for unsupported modes/attributes,
+> > +=09=09 * while 0 is also a valid current value when min_value =3D=3D 0=
+.
+>=20
+> s/current //
+>=20
+> > +=09=09 * Keep checking remaining modes for a non-zero response first,
+> > +=09=09 * and only fall back to a 0-returning mode (preferring
+> > +=09=09 * cd_mode_id) if none return non-zero.
+> > +=09=09 */
+> > +=09=09if (zero_allowed &&
+> > +=09=09    (!zero_mode_found || modes[i] =3D=3D ctx->cd_mode_id)) {
+>=20
+> Lines can go up to 100 characters.
+>=20
+> > +=09=09=09zero_mode_id =3D modes[i];
+> > +=09=09=09zero_mode_found =3D true;
+> > +=09=09}
+> >  =09}
+> > =20
+> > -=09if (!cv_mode_found)
+> > -=09=09return cv_mode_found;
+> > +=09if (!cv_mode_found) {
+> > +=09=09if (!zero_mode_found)
+> > +=09=09=09return false;
+> > +
+> > +=09=09ctx->cv_mode_id =3D zero_mode_id;
+> > +=09}
+> > =20
+> > -=09dev_dbg(&priv->wdev->dev, "cv_mode_id: %#010x, attribute support le=
+vel: %#010x\n",
+> > -=09=09args.arg0, capdata.supported);
+> > +=09dev_dbg(&priv->wdev->dev,
+> > +=09=09"cv_mode_id: %#010x, attribute support level: %#010x\n",
+> > +=09=09tunable_attr_01_id(tunable_attr, ctx->cv_mode_id),
+> > +=09=09capdata.supported);
+>=20
+> Ditto.
+>=20
+> With them fixed:
+>=20
+> Reviewed-by: Rong Zhang <i@rong.moe>
+>=20
+> Thanks,
+> Rong
+>=20
+> > =20
+> >  =09ctx->initialized =3D true;
+> >  =09return true;
+> >=20
+> > base-commit: f5982feac39a9181dfacf83bd3ee93b6ec79c14c
