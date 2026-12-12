@@ -1,94 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080945;
-	b=0Zu7NQZMdbsJETbnjbCZWDohuCB4JxjX460rSXoblCvJ4XfQ5SAmuTeZdZaxShg7cdmb
-	 mnhN/nu41tM3dFMhomvf86d/8rgwaBQ57U7gopGiFYayRF4YLx4K+2V7nNzjQhzcUzqvq
-	 vR1L8edkHy6WyQ/wODLbVw4QyxCCp3XZOkwiYx4bJWvkoWcLcMOQAF7OGvddXcnxhSm+Z
-	 UE4cXHpUhjDN9mxIMorUr0x0HbBxRmzkAZwFSJhlNwzMXgwUppJi0lRIrluTmnnFF8atf
-	 uGOVIvAjv45aODRccNNTDo3UD+rzvGZ+7cC7mgScWrRfU3PZbloOIR75ZUdc9esSNog==
+	t=1797081146;
+	b=jM/WEgcdFYXUmC6Frtt0xkyIF8mdEuR6KBGk2mflI4UPbtUlyHASj0aHUXafwr9N9ZG9
+	 UEZ79UQ99W+CHlrrN6DpTY+4R1e6onQsUmeUqUcDfyjZgKju4f0z1xrrQ50tKBYAFL7+0
+	 jiOwuX1lzeLX3SSPJk1QoeAGftSaqDkjhp+ju4RgTW/OBE0u61O29Fc8KCbM41mbRffD0
+	 oKWU7g+QiKaJp2KnlaxLRCTHUXpETXD2C7UDYaJ5ormJ/4K8bwKCfDikzEoJ8b8ktwuMw
+	 vC8KfUFuhsJnF/L3SAXqE/ex0AXh3ExL5csqasVvVWmy5gPo+RhSIqi/0LI1nm42dtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:To:Cc:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=N+xYgW7s+Uuy6ii9uF4NBb/eSA955wBLmXICzQ8XPes=;
-	b=WoZtjAnnqHpeIuiGKKZrQjWMnN2auyHGRgpAPYbVoLegRMLU+3eQJQYmjXnrJYbqvCYA
-	 cbW5gLF9vUhAv23yXO5WdQKmAIqLSUnMuV0HW0gpD2VLEIk6+hUMry8Gs4O37Ze9ZbHrB
-	 BCzClmZtEfHMhhAbcppzsrdy9RN8j+TmOpXQrmv378/w38LJE6Mbpspc4D26wfQM7ULQO
-	 AgDnjQkmMbyp4qjYCvsYW/SKl2NTZQEOH3CzzGombLdsUckmlquBa1149piQZKRVIl4hm
-	 z4ons9XVhpuVvKc8vm0dpMhm3JXJPnhRFP0qPFhmoT7XqtwaVwc2vBT5GkINW1PLhtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081146;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-CM-DELIVERINFO:X-Coremail-Antispam;
+	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=;
+	b=Iaf6tloTr9YFND6liFxgQKJFJqqt0d3XzmYEsmg0ac9ZEZ4WeH8LBns6vuGWt6Yis0Dw
+	 l/Q4xgdu8MlEmyPh0HWUJEN1SMwqL+/SJL1yHIXCXaIkwbU5oQ2z2Sita1LLIqDIU++C4
+	 O27bbNZ/hjeJo4SBVygDlCXPCiwFIZvB0w05k0I+xJ+wLE6HB8hEfOktrUQa405qnnmgd
+	 cwZnY0bLowehXIQU95CVmAT4h8kxfrqaBNL5CAc0cJC7zbnooAyl9HLIFTYpHof2yvbTO
+	 BgaMZ2COLktmO+e5SxBVqFhCPJmHPXfYtzYIGkuWhHn69lJZt/RVcAfLpr/mU8FtKmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpXF9ICw;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pku.edu.cn;
+	spf=pass smtp.mailfrom=pku.edu.cn;
+	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu;
+	arc=none smtp.remote-ip=162.105.129.180
+Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCB7606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 13:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DCB7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820D2606A31A;
+	Sat, 12 Dec 2026 13:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820D2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dpXF9ICw
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71c180e6d00so745593eaf.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 05:09:04 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu
+Received: from pku.edu.cn (unknown [120.244.216.120])
+	by mtasvr (Coremail) with SMTP id _____7Dw_YowSB1rNnUDAA--.7996S3;
+	Sat, 12 Dec 2026 21:12:17 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797080944; x=1797685744; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=N+xYgW7s+Uuy6ii9uF4NBb/eSA955wBLmXICzQ8XPes=;
-        b=dpXF9ICwDkBAZAiI5LHXI6Gssz4kDDJeBYP768X26X4tSAbwn7Ii8BeY8oEUECfeyg
-         71WWhcyQqrGvkvbPCEbJrP2QFuCcZylcxFtzeQq+/c13NUxcdwPsf0MtO1e5TlFP21P5
-         g+FwyMGNUNG89IwsRfkbKWQovstzoD+g4LuhPQXCIjnURtIFf8QfQREQvVVqAfkpCbQn
-         lGygYr/42mdH6TV0ubZ9vIBxO4bmu2kktTnwhX0GuhBua3XE1npE+OizMN6rySd4KELY
-         stMS2pMJ6CtHTwKMPBVBBRkrWsCI9YqXmLrO9J5HZviahmEGBbL72EfBcQcml8TTmlhf
-         eFxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797080944; x=1797685744;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=N+xYgW7s+Uuy6ii9uF4NBb/eSA955wBLmXICzQ8XPes=;
-        b=HEL4DyhtgEOHCOgpVVUCaZ+r+CxUJbEr0/Q9q4ZBmQKfRLYrYXxdi8F2p8rJVifsXM
-         wfeYl2uTyvxBZoTxP6jBhIfxd/FJXXbKwXUiQneZ2i13B83t91TO4jJ7EuKSD70hhsRm
-         upqx/9qogIGg0XAfk6TV72SyIgjsG0vnE3wTuBlCXq7924pC8BEiOkK7WhRNMQ1Hj3tw
-         JqccNh4aer8HxrNVHe6h93qtjBfUTEuyd2q4jV+HF4bW5KXtcRYJZ80zY+KZFcLm1gz1
-         fyw/wi5cn37wFCGu2FjL3Tz6JDTZu/c9aJUQjYpDtAMx896BqntmiP8588pvq3K5d2u1
-         VmHA==
-X-Gm-Message-State: APuU4Z9E42k+UcZEGFkesg58kgkhIOTZME/bUKeUxCtjAYUHPGQBjCi0
-	+oFhWI9qfM6h/LR68BenMl2CcGgmE7XvZk66tUkqeORQ9Zqet4uvRXWwo3H0aTGM/vgJo7T2
-X-Gm-Gg: AZFdTZehR5mYPT01ROcYaWEZev3s+SZIpZL1W/ybcNKpdmFzxhXE/As0YhFElAITa2T
-	mjF1BN3jhrj/uXaobdcUQrHXp9BztNgo3dEDk/qgMmJgv6Bz8YHs1AL3XnA0wckGnSE8quDNOAh
-	9zVHnaVWzkdHbwOk8def64TpMk1mGMi3dWRI2y3nFapBjDYBJ81qDjnJqZ1eNGEYIcVsCNn4rn6
-	t09IMpj3l8PC+qjAKliXAuFRgXNl6AsggS1srjH+R6cOfTFYQKRB4OtHfT4q5jjMZQ+wuOtoEKw
-	6+oTwmavgXbDQ5yMUWrhz14fMSRo75LULxdqBrSwqVnDvzuabluYTvLbqxkG+AZfoilFQf6KszI
-	+k35Ur1Tuq7k2aTpZ+jwudMoFsM7XQjBUTRZYQpAJcCua/G6hIZi8/TA/ugaUfiJ5aUBfyKUbHl
-	Z9iDBMtDyq1eeBc51+cgi0o8p4QzHKzu7BnS4XyQNxU+KuE/t/4fG/8jzOQywKKu8aRMgAVjx5f
-	qDB1IZ3JWVmiv0TXjA9MbVHyorQS7/jTDfnJ34HkXfASeAm0rd++TXMFxyAkINf9OHz0+BxYLa5
-	hEQQn9nIPQweVbQaZpQXCwFlWH+f+Kb3uGvCUFPtBcX0SpeRHnWOfWehEWCKyJ4u3y4mt+lMZub
-	k/bkLsFDHW59LU5KNuBiLgc/ch3mB4SrnimDnTKdo5M7h9La6+RdgrO4hEE8AHBBX2GhWBXteRJ
-	c+tcJmvazHtIVErgaoaR2dTdlpmjP/lIAd1LZNp7rMhvNQU9DaLDKlyL2n5pGgdqWgdtBol/IJ3
-	vmcWA==
-X-Received: by 2002:a05:6820:200a:b0:716:d376:1676 with SMTP id 006d021491bc7-71c5fcc5e68mr1626171eaf.87.1797080944006;
-        Sat, 12 Dec 2026 05:09:04 -0800 (PST)
-Received: from runnervm5g69j.hkuyuibe5djurd2w402aoccklf.jx.internal.cloudapp.net ([52.248.45.163])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acc8ac9sm340020fac.7.2026.12.12.05.09.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 05:09:02 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject:
- [PATCH v2 6.12.y] md/raid0: validate device count before allocating devlist
-Date: Sat, 12 Dec 2026 13:09:01 +0000
-Message-ID: <179708094104.2275.2948091088987310039@gmail.com>
-To: stable@vger.kernel.org
-Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
- Yu Kuai <yukuai3@huawei.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=; b=tLgEwuZuIcxk1
+	lj3X6QReFk7LlEJVe80PtiAF4hi0bPlgtm7dBs4UuJrcpqCyOFa5y6onxJNxIKew
+	A6AK7r2dw7pti+9Gkw6IiayjKbbALgnf7FdA0eNwFXOakeTpqzl7hIO2YnrPN7ql
+	ScmXa7ZzGYoYPPQF1fnH2sygyNXsRs=
+Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
+ ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:11:13 +0800
+ (GMT+08:00)
+Date: Sat, 12 Dec 2026 21:11:13 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xinyu Wang" <xywang2018@pku.edu.cn>
+To: "Jacopo Mondi" <jacopo@jmondi.org>,
+	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: [PATCH] media: renesas-ceu: free the IRQ before the video device
+ release
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
+ 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
+X-CM-CTRLMSGS: =?B?cIv5fDiH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,114 +74,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-ID: <18f9bbe.412b6.1a26a61070d.Coremail.xywang2018@pku.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:5oFpogBHii_xRx1r4XhwAQ--.18874W
+X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBZwAGs4
+X-CM-DELIVERINFO: =?B?iGVaqaaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
+	76NGDB1V+/qPNYJIXrEi074swlbZuUZYcCD0xVk61Z6bDRDLAxNePD/XZIsf38Pk0YIw7j
+	56cVdxe5NXLvw3NPp79bSPWV4KqN3x2lEo2h008Jy1ZUT2WLMTpxIE68O/gj3A==
+X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrWw13Gw13Zw4UAw4kZrc_yoW5uryrpr
+	W8Ga9rArW8Ga1jgw47Aw409FyrZa1rKw4fCr1vq34xC398GryUtrySvFy5Zay5GrZ5ZFWY
+	yFWFq3yrAayUZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
+	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
+	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
+	7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
+	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
+	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
+	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
+	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
+	IF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
+	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
+	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2E_MDUUUU
 
-commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
-Also folds in prerequisite commit 078d1d8e688d ("md/raid0: use
-kvzalloc/kvfree for strip_zone and devlist allocations"), which is not
-present in 6.12.
+Y2V1X3JlbW92ZSgpIGNhbGxzIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkgd2hpbGUgdGhlIGlu
+dGVycnVwdCByZXF1ZXN0ZWQKYnkgZGV2bV9yZXF1ZXN0X2lycSgpIGluIGNldV9wcm9iZSgpIGlz
+IHN0aWxsIGluc3RhbGxlZC4gIFdoZW4gdGhlIHZpZGVvCmRldmljZSBpcyBub3QgaGVsZCBvcGVu
+LCB2aWRlb191bnJlZ2lzdGVyX2RldmljZSgpIGRyb3BzIHRoZSBsYXN0CnJlZmVyZW5jZSBhbmQg
+Y2FsbHMgY2V1X3ZkZXZfcmVsZWFzZSgpLCB3aGljaCBmcmVlcyB0aGUgY2V1X2RldmljZS4gIFRo
+ZQpkZXZyZXMgYWN0aW9uIHRoYXQgZnJlZXMgdGhlIGludGVycnVwdCBydW5zIG9ubHkgYWZ0ZXIg
+cmVtb3ZlKCkgcmV0dXJucywKc28gYW4gaW50ZXJydXB0IGFycml2aW5nIGluIHRoYXQgd2luZG93
+IGVudGVycyBjZXVfaXJxKCkgd2l0aCBhIGZyZWVkCmNldV9kZXZpY2U7IHRoZSBoYW5kbGVyIHJl
+YWRzIGNldWRldi0+YmFzZSBhbmQgdGFrZXMgY2V1ZGV2LT5sb2NrLgoKS0FTQU4gcmVwb3J0cyBh
+IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gY2V1X2lycSgpIHdoZW4gdGhlIENFVSBpbnRlcnJ1cHQK
+aXMgcmFpc2VkIGFmdGVyIHRoZSB2aWRlbyBkZXZpY2UgaGFzIGJlZW4gcmVsZWFzZWQuICBUaGUg
+b2JqZWN0IGlzCmFsbG9jYXRlZCBpbiBjZXVfcHJvYmUoKSwgYW5kIHRoZSBmcmVlIHN0YWNrIGdv
+ZXMgdGhyb3VnaCB0aGUgdmlkZW8KZGV2aWNlIHJlbGVhc2UgcGF0aCB0aGF0IGNhbGxzIGNldV92
+ZGV2X3JlbGVhc2UoKToKCiAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBjZXVf
+aXJxKzB4NDQwLzB4NGYwIFtyZW5lc2FzX2NldV0KICBSZWFkIG9mIHNpemUgOCBhdCBhZGRyIGZm
+ZmY4ODgwMDkwZjRiYjAgYnkgdGFzayBwci90dHlTMC8zNAogIENhbGwgVHJhY2U6CiAgIDxJUlE+
+CiAgIGNldV9pcnErMHg0NDAvMHg0ZjAgW3JlbmVzYXNfY2V1XQogICBfX2hhbmRsZV9pcnFfZXZl
+bnRfcGVyY3B1KzB4MTMzLzB4NTcwCiAgIGhhbmRsZV9pcnFfZXZlbnQrMHhhNC8weDFiMAogICBo
+YW5kbGVfc2ltcGxlX2lycSsweDFjNi8weDI0MAogICBoYW5kbGVfaXJxX2Rlc2MrMHg5ZC8weGQw
+CiAgIHZpcnFfZm4rMHgxZS8weDUwIFtjZXVfc3R1Yl0KICAgX19ocnRpbWVyX3J1bl9xdWV1ZXMr
+MHgyYzQvMHg2YTAKICAgaHJ0aW1lcl9pbnRlcnJ1cHQrMHgzNzkvMHg5ODAKICBBbGxvY2F0ZWQg
+YnkgdGFzayA4NDoKICAgY2V1X3Byb2JlKzB4NGUvMHg5OTAgW3JlbmVzYXNfY2V1XQogIEZyZWVk
+IGJ5IHRhc2sgNzE6CiAgIGtmcmVlKzB4MmQ5LzB4NTAwCiAgIGRldmljZV9yZWxlYXNlKzB4Yzgv
+MHgyNDAKICAga29iamVjdF9wdXQrMHgxNGQvMHgyODAKICAgZGV2aWNlX3JlbGVhc2VfZHJpdmVy
+X2ludGVybmFsKzB4MzM0LzB4NTMwCiAgIHVuYmluZF9zdG9yZSsweGQxLzB4ZjAKCkZyZWUgdGhl
+IGludGVycnVwdCBleHBsaWNpdGx5IGJlZm9yZSB0aGUgdmlkZW8gZGV2aWNlIGlzIHVucmVnaXN0
+ZXJlZCwgc28KdGhlIGhhbmRsZXIgY2FuIG5vIGxvbmdlciBydW4gb25jZSB0aGUgY2V1X2Rldmlj
+ZSBpcyBmcmVlZC4gIFRoZSBkZXZyZXMKZW50cnkgaXMgcmVtb3ZlZCBieSBkZXZtX2ZyZWVfaXJx
+KCksIGFuZCB0aGUgbGF0ZXIgZGV2cmVzX3JlbGVhc2VfYWxsKCkKZG9lcyBub3QgZnJlZSBpdCBh
+IHNlY29uZCB0aW1lLgoKRml4ZXM6IDMyZTVhNzBkYzhmNCAoIm1lZGlhOiBwbGF0Zm9ybTogQWRk
+IFJlbmVzYXMgQ0VVIGRyaXZlciIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClJlcG9ydGVk
+LWJ5OiBZdWFuZnUgWGllIDx5dWFuZnV4aWVAc3R1LnBrdS5lZHUuY24+ClNpZ25lZC1vZmYtYnk6
+IFhpbnl1IFdhbmcgPHh5d2FuZzIwMThAc3R1LnBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9tZWRp
+YS9wbGF0Zm9ybS9yZW5lc2FzL3JlbmVzYXMtY2V1LmMgfCAgICA1ICsrKysrCiAxIGZpbGUgY2hh
+bmdlZCwgNSBpbnNlcnRpb25zKCspCgpUZXN0ZWQgb24gdjcuNC1yYzYgd2l0aCBDT05GSUdfS0FT
+QU49eSwgQ09ORklHX0RFQlVHX09CSkVDVFM9eSBhbmQKQ09ORklHX0RFQlVHX1NISVJRPXkgaW4g
+UUVNVS4gIEEgdGVzdCBtb2R1bGUgcmVnaXN0ZXJzIGEgcGxhdGZvcm0gZGV2aWNlCmZvciByZW5l
+c2FzLWNldSB3aXRoIGEgNCBLaUIgTU1JTyB3aW5kb3cgYW5kIGEgdmlydHVhbCBpbnRlcnJ1cHQs
+IHBsdXMgYW4KaTJjIHNlbnNvciBzbyB0aGF0IHRoZSBhc3luYyBub3RpZmllciBjb21wbGV0ZXMg
+YW5kIC9kZXYvdmlkZW8wIGFwcGVhcnMuCkEga3JldHByb2JlIHdpZGVucyB0aGUgd2luZG93IGFm
+dGVyIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkuICBXaXRob3V0CnRoaXMgcGF0Y2ggdGhlIEtB
+U0FOIHJlcG9ydCBhYm92ZSBhcHBlYXJzIGluIDMgb2YgMyBydW5zOyB3aXRoIGl0IGFwcGxpZWQK
+dGhlIHNhbWUgdHJpZ2dlciBwcm9kdWNlcyBubyByZXBvcnQgKDEgcnVuKS4gIFRoZSBkcml2ZXIg
+aXRzZWxmIGlzCnVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5kIHRoZSByZXByb2R1Y2Vy
+IGNhbiBiZSBwcm92aWRlZCBwcml2YXRlbHkuCkJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
+aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL3JlbmVz
+YXMvcmVuZXNhcy1jZXUuYyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2Fz
+LWNldS5jCi0tLSBhL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5j
+CisrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5jCkBAIC0x
+Njk2LDggKzE2OTYsMTIgQEAgc3RhdGljIHZvaWQgY2V1X3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1f
+ZGV2aWNlICpwZGV2KQogewogCXN0cnVjdCBjZXVfZGV2aWNlICpjZXVkZXYgPSBwbGF0Zm9ybV9n
+ZXRfZHJ2ZGF0YShwZGV2KTsKKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAwKTsK
+IAogCXBtX3J1bnRpbWVfZGlzYWJsZShjZXVkZXYtPmRldik7CiAKKwlpZiAoaXJxID4gMCkKKwkJ
+ZGV2bV9mcmVlX2lycShjZXVkZXYtPmRldiwgaXJxLCBjZXVkZXYpOworCiAJdjRsMl9hc3luY19u
+Zl91bnJlZ2lzdGVyKCZjZXVkZXYtPm5vdGlmaWVyKTsKIAogCXY0bDJfYXN5bmNfbmZfY2xlYW51
+cCgmY2V1ZGV2LT5ub3RpZmllcik7Cgo=
 
-create_strip_zones() allocates conf->devlist based on mddev->raid_disks
-before verifying that the number of devices matches raid_disks.
-
-A user with CAP_SYS_ADMIN can set raid_disks to a large value through
-SET_ARRAY_INFO and then start the array.  The size passed to the
-allocator becomes nr_strip_zones * raid_disks * sizeof(struct md_rdev *),
-which can require an allocation order above MAX_PAGE_ORDER.
-__alloc_pages_noprof() then warns and returns NULL, and kernels built
-with panic_on_warn=3D1 panic.
-
-Move the existing device count validation before the allocations so that
-such configurations are rejected with -EINVAL, and use the vmalloc
-backed allocators so that large but valid configurations do not trip the
-same warning.
-
-Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
-t allocations")
-Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3Da32ff75e417c0f49a8e9
-Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
----
-v2: fold in the kvzalloc/kvfree prerequisite, drop the duplicate late
-    device count check, and restore the author and sign-off chain.
-
- drivers/md/raid0.c | 34 ++++++++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-index efff5c4..31e9882 100644
---- a/drivers/md/raid0.c
-+++ b/drivers/md/raid0.c
-@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
-r0conf **private_conf)
- 	*private_conf =3D ERR_PTR(-ENOMEM);
- 	if (!conf)
- 		return -ENOMEM;
-+
-+	cnt =3D 0;
- 	rdev_for_each(rdev1, mddev) {
-+		cnt++;
- 		pr_debug("md/raid0:%s: looking at %pg\n",
- 			 mdname(mddev),
- 			 rdev1->bdev);
-@@ -139,12 +142,20 @@ static int create_strip_zones(struct mddev *mddev, stru=
-ct r0conf **private_conf)
- 	}
-=20
- 	err =3D -ENOMEM;
--	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
-+
-+	if (cnt !=3D mddev->raid_disks) {
-+		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
-+			mdname(mddev), cnt, mddev->raid_disks);
-+		err =3D -EINVAL;
-+		goto abort;
-+	}
-+
-+	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
- 				   sizeof(struct strip_zone),
- 				   GFP_KERNEL);
- 	if (!conf->strip_zone)
- 		goto abort;
--	conf->devlist =3D kzalloc(array3_size(sizeof(struct md_rdev *),
-+	conf->devlist =3D kvzalloc(array3_size(sizeof(struct md_rdev *),
- 					    conf->nr_strip_zones,
- 					    mddev->raid_disks),
- 				GFP_KERNEL);
-@@ -197,11 +208,6 @@ static int create_strip_zones(struct mddev *mddev, struc=
-t r0conf **private_conf)
- 			smallest =3D rdev1;
- 		cnt++;
- 	}
--	if (cnt !=3D mddev->raid_disks) {
--		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
--			mdname(mddev), cnt, mddev->raid_disks);
--		goto abort;
--	}
- 	zone->nb_dev =3D cnt;
- 	zone->zone_end =3D smallest->sectors * cnt;
-=20
-@@ -289,8 +295,8 @@ static int create_strip_zones(struct mddev *mddev, struct=
- r0conf **private_conf)
-=20
- 	return 0;
- abort:
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- 	*private_conf =3D ERR_PTR(err);
- 	return err;
-@@ -371,8 +377,8 @@ static void raid0_free(struct mddev *mddev, void *priv)
- {
- 	struct r0conf *conf =3D priv;
-=20
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- }
-=20
