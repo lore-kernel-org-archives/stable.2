@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797041740;
-	b=43Ved5aJGiSf/gfYmeHRLlW4U5EvzIqKHjETsCyacgUqIMyDGhm0OHASKXTaCBz0NVD7
-	 jDP4w7fPJDZ7a8EvdY6Gw/kMU89k92aroFN4HEiKzKKse0zen23WHJ9dSOFX9jSPGr9GB
-	 sqewAFllDtfev6ohDSBnkynYI8I5r9Ma86I/FeuHx61Ebb9pbxtg+QS7cmkL18evaBg4n
-	 fj2DVd5iu/m4BDtlRFTs/ClYjlwE6Q4G0FDbVx/PaqxGBTFKtGNV7SXhvF7I8CBcQXJk0
-	 RlyM3tWC9nWSlsfsudmx/eSv1r8lsv3xwqpL8kB2LewVuD2R6tF7nxuWrQ2/fpKT7xA==
+	t=1797042070;
+	b=J9bR21F9pyrt62B6MMYihceVpByErzn9cgyIG+4ojUeAOiydQTbop36+fQOH40PO9J11
+	 WrxBT1IFFMX5HPPrIL+BY+uphKrn9M3KHPTeCgyQktzmXmCuGQiCVGEzrx2lzoSchBsvn
+	 wG9UXfT2sBjVFBn1gFInfQqnMx9s1LlUwnA2JDC/JUar+iFVK8x+X5fErkU8YCnScdeXT
+	 uUz26Fyks/8AFFy298pHEsuroTLKBo75B0Jdv9it65gjlXe0GwLFO3fJJQF3m7FwFBy6e
+	 R+ipl05btQ2aVm+TG2hA4wnrmd52EhzACV2WpyZ0ubwDvTzVirs7wMTGzZD7xagM65g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797041740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797042070;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=wmcGFIXnrXJtDb2iw23dO2UYHergDHqvsz4bABhE05Q=;
-	b=w1LoXdtKph0K8mIDTSg1B8VyDXJ9mvYqsq4doVP8t5/LWx9qorc69egMNmokPMaTMlqa
-	 DJGeGPv0ezGLVY3JznApa/jLTD39P3dr2nfkKpzcX1Du99dxI05LjoX7pcFoiCRLxbwBE
-	 aNy4KOrQ2p3QtLLBjh20P87RcRMlQNkFQHoEr1YmtN6gK/MGlkZ3vVADPVLI+D9dVBbnm
-	 /mEF4AR7Ynr39tGFmBa7gG2Y17Gl/F/Vygzh4HrsHN1RqtBJYl05eXZVTyZ4Kl56j1JGT
-	 nG9EilLD2wnQr2VO2qekCee/EjSP6tNLCNzP51AeMkNvdoWitZmXNTyBkjeZThwO3Ww==
+	bh=xLoqXr6Ehgc8okn2JVrn5SaupplTsgO8PhTKd6vd5Zs=;
+	b=v1kOrEh+g34waAlIM9nZs0FRV4/U50TpH7XJSoqdg/exCemd0k9OmxpRgj0t78pf9oo8
+	 UNtroVg1R7JXJ/L8/bpJ2nXSB/N00YbxY+PPEKPajWWrwaCzzyZRZYs0PtLOUGCjVvUwE
+	 n/5EWAPgi6TEqV0Su7VogcDL6GeU65hNFVM35KpLOy327mpJrhmITvTSIrEE2ZhfWbYLT
+	 FNsN8ceAUYP5HhcIzs46QmpcyF6YrM588PsZDyRv87w8+VFTPWagtpfRfRTxJ7a9sdFGf
+	 aPz17+AzSEWbJfigf+vRxApxX5SDgndtvWWa3eJ1iY9ABHvoGJgf83LG4P8RI1rCHQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyI7ouhD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgwlB7LM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2FC606A682;
-	Sat, 12 Dec 2026 02:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A64D606A32E;
+	Sat, 12 Dec 2026 02:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyI7ouhD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgwlB7LM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797041739;
-	b=aBWbqHyIUV0//Gz+UJvpsTQWmrqPUebPsGfvM6TfMp24ozzYmbBlUpM7u+YB5/Xdfzhc
-	 aRavj30QR/ALtVMTMew1Kkq+HJYmdATPMkZE9hEZ7iF2O1rrDSdPn2DHGtoAbyi8tE4EA
-	 28WUadBmj2Cz7ooIXbdJGLtDBUDLAchNhZxaAvOsLcgmswcSo8hhaQWBM4Fi5cTCfaCph
-	 z0ZE+bGDIvQmmQ8OFgq6Ppga5zIjwmyg8posrZLAQcHPSv3nzB4+HOfKJ1/3TtAq7xs8J
-	 Qqin2+eWBVgqksCks/MXLMJFkMt9yjVzThupy9XWYzTw4aimbCvDgMm/4ScRaM9eDQw==
+	t=1797042070;
+	b=lcXtBQccWqtw2YsoDcWDw7oeSg4/fv4aMZcf8toZIjZ+A4n4ZuuQ2WHkCm4nVTz9ZdZj
+	 viWGqbKGzWM47lz2os0phjBnA1ssV6/uReaiZXkXzH1I5D2EX6c9mTqvqcng/tC5Rpms8
+	 VTSv+hUP3dd4gk0M5rtPwJImf70MRMvaQeko1SJdbf6BNBFdt9aWXfTSpLP72ECMWWuRl
+	 bTnk+wFDeuu+jrrKdhg/aNcgz2bxI2DrMOVCXLOX54a2xXg4bvKLh2+qfInWVw2eF2mCj
+	 Hv5ePiuowm/eS8gFHItUgjmGKke22BNIkOKkJcMztHc5fwGFPbRnem44gDwch0Ap2mQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797041739;
+	c=relaxed/relaxed; t=1797042070;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=wmcGFIXnrXJtDb2iw23dO2UYHergDHqvsz4bABhE05Q=;
-	b=jHwtHIJRNZI+8MoyZUc8y5e1tWo8DAxCvCUXYsi2MabCNrWDwcn6EATh8K0Tmcb3MsKo
-	 wIcIyFpDboh2BzOvQsxCK8Vwe5M1FYKHS8cFG7yR0dl1eH/Vs8NKsoMT8OnpQ3rbzLoUl
-	 NuVHJ/L4U0GzrtprW+b6Us9T9ESi9Um7Fx2EU5OJzj0ISnOATc4ta8hKD7t131do0pw+5
-	 afqFbfA0i50jRUE+bFU9IsegI1BHtTXypKsDC3TiCzyV1nw/Zkcvq944aBkUEOXFqEYPC
-	 kSTR6Q1CTlDkgtFahkxfCvsg//rW324E9TxHbfcFtXeJF7UCEYEDN4G84ZQX7xnNwDg==
+	bh=xLoqXr6Ehgc8okn2JVrn5SaupplTsgO8PhTKd6vd5Zs=;
+	b=et25nR7mIafNSJo2UPbg/kwnt2BLBwaNs56dNulA0rHEBSrjDD5rcS60BsQCNOC4j70M
+	 aso737au97m1uE9CSP2VWoIv9UyTMWOYXi7e1/5PFciCm0Bkf75MTTAehxEPbIgJi4L66
+	 ES28SvQxV3fY2JUbcqsOG+GOldErfwfXXBfQ2DtsXh3mfYVMJVD8YFSBgL5y9bZyfGsIq
+	 jg8IN2JdX+jbs46yWIkWS2URthhh2AKP1dqSdlXgJY6n5WNe8rZlijnsnYsGWaKQGMDB/
+	 SctUtTuHSO/kAJRAltk4o12dV4dLm4w5srTCbc/nZZcWaPswdDOniUi+VS98IlNWSvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5EF261F01565;
-	Sat, 12 Dec 2026 02:15:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DDEA1F01564;
+	Sat, 12 Dec 2026 02:21:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797041739;
-	bh=wmcGFIXnrXJtDb2iw23dO2UYHergDHqvsz4bABhE05Q=;
+	s=k20260515; t=1797042069;
+	bh=xLoqXr6Ehgc8okn2JVrn5SaupplTsgO8PhTKd6vd5Zs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MyI7ouhD3LAtmsCgrFpz7j7PI0oaHkXS7fmVYiMWhhKw3/W5S19KkNnsUlSb++m+b
-	 jTfqUc8LYQG3rnN0lLd4WhNEwpM2+HGphUGTjWMtqXI50+ghlna2fiVrP9suxSsHgT
-	 mhe7nuPEP8Zzhg0KnyhgDWp0j8YkaQ2SIwPQ5rv/h64JWSjz1t+2bOg1xR2bWSfgUx
-	 Mkv9nUWnzPHZAW5Ie9EULt54kXuGqqeqYTMofKpHz2QHMGP+LHdKs5VpaI9TtU7HBf
-	 NgyIkrQkOqacfdqu89ppEsBEaI6N021hr8oVE/lMKwGAqMN2Os84274MPyHJZdl/Rx
-	 FvOqTXTsxEiKw==
+	b=ZgwlB7LM5oFNCE3f4QQluVLegbsi8q84vsinbWTilB20k5xHC8z2vLTp46HMVMuuL
+	 u6rd0GpgNv/xRalFarnPsst8GiEwSLedWauLV5LnlSR3eG9669LTI6CkpqP2aTTIvy
+	 +YF1LBvaaIscnrPGZa/JlBr3yIQ4AgPAxezv7u3Wp31YpxMNEzuT8sch7iW5F4QPRc
+	 mCHuAD0G3R7ZXA7Zxj/iBN66HpVv0mauHGDqMv7T78gVPZEdN9LLLZGoJ0c6MC5V2z
+	 Dli6j9gFvw7ni4ItJLr8ryQrB+SlsthJ0QcJrdj8fVCghCLT2kcV17d5o7PgmzQAvO
+	 ziWdGjg/WKbjA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF5F652BEC;
-	Sat, 12 Dec 2026 02:15:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1FC152BF7;
+	Sat, 12 Dec 2026 02:21:08 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 02:06:03 +0000
-Subject: [PATCH 6.12.y 2/3] wifi: cfg80211: undo netns switch if renaming
- the wiphy fails
+Date: Sat, 12 Dec 2026 02:19:47 +0000
+Subject: [PATCH 6.18.y 1/2] bpf: Fix overflow of jump offset in constant
+ blinding
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,18 +85,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-wifi-612-v1-2-25650eef67bf@certik.com>
-References: <20261212-wifi-612-v1-0-25650eef67bf@certik.com>
-In-Reply-To: <20261212-wifi-612-v1-0-25650eef67bf@certik.com>
+Message-Id: <20261212-bpfjit-618-v1-1-7e65b6197763@certik.com>
+References: <20261212-bpfjit-618-v1-0-7e65b6197763@certik.com>
+In-Reply-To: <20261212-bpfjit-618-v1-0-7e65b6197763@certik.com>
 To: stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>, 
- Yuchao Zhang <ndaugoing@gmail.com>, linux-wireless@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ bpf@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797041161; l=5242;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797041986; l=3092;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=lWnfsFKekCzSPmzEfaKYk6/HvnRReMGfQ047I3U0iG0=;
- b=3kE/xJRdCrUSclw3MIGwbSwAcrofvFtVTDkMKF7lEx7l3+F/t97+a+6IypNNtUAUlLoB5xQ9E
- garDQejmxppAHoUJ1fvcvA9tLIPoEaalrr7rs0PgvBKMb5Mi+UROTxz
+ bh=P9/m9fCJCRuhjT7GAmDygOBQz8Rg/MYEDhdGlfAYF5I=;
+ b=ugRUsALQ86gSUG9Kds9eMTglktlWbaZYScGnVsYRfpDDHFYZywY70LMoXkJcd1+4cFYrIwd8K
+ RxZdGBHlgo0AqZQpzUPuqvh9D+bL0x8rxItN66ybxKPzXEqfy4nRg8X
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -104,168 +106,87 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-commit a41bd1938a9bfe226d444172a7e20e4bd5097960 upstream.
+commit ad139384ecddb6f3e7e3c3c12765aafae0e39670 upstream.
 
-Once all the interfaces have been moved, cfg80211_switch_netns()
-moves the wiphy itself by setting its network namespace and then
-renaming it, which makes sysfs move it. The rename can fail (but
-only on allocation failures), leaving things mixed up and hitting
-the warning there.
+bpf_jit_blind_insn() rewrites 'if rX op imm goto off' into:
 
-Ignoring it isn't great, undo the move and let the change fail
-in this case. If undo fails then WARN, then things would again
-be stuck in two different network namespaces.
+  AX = imm ^ rnd
+  AX ^= rnd
+  if rX op AX goto off
 
-Assisted-by: LLM
-Reported-by: syzbot+3515319a302224e081b4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3515319a302224e081b4
-Fixes: 463d018323851 ("cfg80211: make aware of net namespaces")
-Link: https://patch.msgid.link/20260904170220.7966cc705e33.Ib398351113bbd3cab85302467060cab378564421@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ adapted to 6.12.y: context in the interface move loop ]
+and subtracts 2 from off when the jump is backward. off is s16, so
+-32767 and -32768 wrap and the jump goes 32767 insns forward, past the
+end of the prog. The jump is inside the patch, hence bpf_adj_branches()
+doesn't check it. The kernel crashes when such prog runs with
+bpf_jit_harden=2.
+
+Return -ERANGE in such case. bpf_jit_blind_constants() fails the same
+way when blinding of other insns moves a jump out of range.
+
+Fixes: 4f3446bb809f ("bpf: add generic constant blinding for use in jits")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/bpf/20260924182353.277516-1-alexei.starovoitov@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+[ adapted to 6.18.y: propagate blinding errors without verifier env ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-Only the context in the interface move loop differs.
+6.18.y has no verifier env argument in bpf_jit_blind_constants(), so
+the error goes straight to the existing IS_ERR() path.
 
-Tested on v6.12.121: W=1 build, QEMU/KVM boot and cfg80211 KUnit
-suites. The rename failure path was not triggered.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
+Tested on v6.18.67 under QEMU/KVM; see the cover letter.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- net/wireless/core.c | 88 ++++++++++++++++++++++++++++++-----------------------
- 1 file changed, 50 insertions(+), 38 deletions(-)
+ kernel/bpf/core.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index a0c0de4948428..de6c3ef4d2e76 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -153,9 +153,25 @@ int cfg80211_dev_rename(struct cfg80211_registered_device *rdev,
- 	return 0;
- }
- 
-+static int cfg80211_switch_wdev_netns(struct wireless_dev *wdev,
-+				      struct net *net)
-+{
-+	int err;
-+
-+	if (!wdev->netdev)
-+		return 0;
-+
-+	wdev->netdev->netns_immutable = false;
-+	err = dev_change_net_namespace(wdev->netdev, net, "wlan%d");
-+	wdev->netdev->netns_immutable = true;
-+
-+	return err;
-+}
-+
- int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 			  struct net *net)
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index f6caaa1014e3e..453839c17f119 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -1342,7 +1342,7 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
  {
-+	struct net *old_net = wiphy_net(&rdev->wiphy);
- 	struct wireless_dev *wdev;
- 	int err = 0;
+ 	struct bpf_insn *to = to_buff;
+ 	u32 imm_rnd = get_random_u32();
+-	s16 off;
++	int off;
  
-@@ -163,58 +179,54 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 		return -EOPNOTSUPP;
+ 	BUILD_BUG_ON(BPF_REG_AX  + 1 != MAX_BPF_JIT_REG);
+ 	BUILD_BUG_ON(MAX_BPF_REG + 1 != MAX_BPF_JIT_REG);
+@@ -1418,6 +1418,8 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
+ 		off = from->off;
+ 		if (off < 0)
+ 			off -= 2;
++		if (off < S16_MIN)
++			return -ERANGE;
+ 		*to++ = BPF_ALU64_IMM(BPF_MOV, BPF_REG_AX, imm_rnd ^ from->imm);
+ 		*to++ = BPF_ALU64_IMM(BPF_XOR, BPF_REG_AX, imm_rnd);
+ 		*to++ = BPF_JMP_REG(from->code, from->dst_reg, BPF_REG_AX, off);
+@@ -1438,6 +1440,8 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
+ 		off = from->off;
+ 		if (off < 0)
+ 			off -= 2;
++		if (off < S16_MIN)
++			return -ERANGE;
+ 		*to++ = BPF_ALU32_IMM(BPF_MOV, BPF_REG_AX, imm_rnd ^ from->imm);
+ 		*to++ = BPF_ALU32_IMM(BPF_XOR, BPF_REG_AX, imm_rnd);
+ 		*to++ = BPF_JMP32_REG(from->code, from->dst_reg, BPF_REG_AX,
+@@ -1577,7 +1581,10 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_prog *prog)
+ 		if (!rewritten)
+ 			continue;
  
- 	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
--		if (!wdev->netdev)
--			continue;
--		wdev->netdev->netns_immutable = false;
--		err = dev_change_net_namespace(wdev->netdev, net, "wlan%d");
-+		err = cfg80211_switch_wdev_netns(wdev, net);
- 		if (err)
--			break;
--		wdev->netdev->netns_immutable = true;
-+			goto undo;
- 	}
- 
--	if (err) {
--		/* failed -- clean up to old netns */
--		net = wiphy_net(&rdev->wiphy);
--
--		list_for_each_entry_continue_reverse(wdev,
--						     &rdev->wiphy.wdev_list,
--						     list) {
-+	scoped_guard(wiphy, &rdev->wiphy) {
-+		list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
- 			if (!wdev->netdev)
- 				continue;
--			wdev->netdev->netns_immutable = false;
--			err = dev_change_net_namespace(wdev->netdev, net,
--							"wlan%d");
--			WARN_ON(err);
--			wdev->netdev->netns_immutable = true;
-+			nl80211_notify_iface(rdev, wdev,
-+					     NL80211_CMD_DEL_INTERFACE);
- 		}
- 
--		return err;
--	}
-+		nl80211_notify_wiphy(rdev, NL80211_CMD_DEL_WIPHY);
- 
--	guard(wiphy)(&rdev->wiphy);
-+		wiphy_net_set(&rdev->wiphy, net);
- 
--	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
--		if (!wdev->netdev)
--			continue;
--		nl80211_notify_iface(rdev, wdev, NL80211_CMD_DEL_INTERFACE);
--	}
--
--	nl80211_notify_wiphy(rdev, NL80211_CMD_DEL_WIPHY);
-+		/* this only fails on allocation failure */
-+		err = device_rename(&rdev->wiphy.dev,
-+				    dev_name(&rdev->wiphy.dev));
-+		if (err)
-+			wiphy_net_set(&rdev->wiphy, old_net);
- 
--	wiphy_net_set(&rdev->wiphy, net);
-+		nl80211_notify_wiphy(rdev, NL80211_CMD_NEW_WIPHY);
- 
--	err = device_rename(&rdev->wiphy.dev, dev_name(&rdev->wiphy.dev));
--	WARN_ON(err);
-+		list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
-+			if (!wdev->netdev)
-+				continue;
-+			nl80211_notify_iface(rdev, wdev,
-+					     NL80211_CMD_NEW_INTERFACE);
-+		}
-+	}
- 
--	nl80211_notify_wiphy(rdev, NL80211_CMD_NEW_WIPHY);
-+	if (!err)
-+		return 0;
- 
--	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
--		if (!wdev->netdev)
--			continue;
--		nl80211_notify_iface(rdev, wdev, NL80211_CMD_NEW_INTERFACE);
--	}
-+	/* set to the last one to undo all of them */
-+	wdev = list_entry(&rdev->wiphy.wdev_list, typeof(*wdev), list);
-+undo:
-+	/*
-+	 * Move back everything, if this fails again (allocation failures)
-+	 * then things get stuck in different network namespaces.
-+	 */
-+	list_for_each_entry_continue_reverse(wdev, &rdev->wiphy.wdev_list,
-+					     list)
-+		WARN_ON(cfg80211_switch_wdev_netns(wdev, old_net));
- 
--	return 0;
-+	return err;
- }
- 
- static void cfg80211_rfkill_poll(struct rfkill *rfkill, void *data)
+-		tmp = bpf_patch_insn_single(clone, i, insn_buff, rewritten);
++		if (rewritten < 0)
++			tmp = ERR_PTR(rewritten);
++		else
++			tmp = bpf_patch_insn_single(clone, i, insn_buff, rewritten);
+ 		if (IS_ERR(tmp)) {
+ 			/* Patching may have repointed aux->prog during
+ 			 * realloc from the original one, so we need to
 
 -- 
 2.43.0
