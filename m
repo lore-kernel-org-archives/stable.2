@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105749;
-	b=MW8LLlwkwJkTq7w+40Jk7DO4b1feqXNGl5poGygyrtPeZJkUkXiJZFYwcw+dn8nS15x2
-	 E99LgLS/aDpejYcNXQP0xCEAZw4FCTZIhcfm5ekSW36yowTG1wh5k8/ebNrNBLXJRfchN
-	 Vi4DSaKF9aTF6bTxH4MHYN32niOwAEFEDthJfYwgeOpQZGPeNyuuNoRkYbFvSsPVhFGqr
-	 b9tI+/tYQr7NGOgNRqNZ8kgbXX40QVvRczsPJo2p140n16SBWTYt70ca7APl/BQ5Bd11S
-	 VmcPWaIWRE+xXnTa/7JnOLOI7+kUivmq6cOUvXuV3KKyg6Ctibxxt2hhn0QP2JTSJ4w==
+	t=1797105750;
+	b=L6WvEKqc02GaBYSQHNkeo2aL0leQh/kQfc4zmVCDnRqXIg9EGgvG2jxrLjuLX/hUT+Bv
+	 mpP87lCgXmwCpK280Kz1imrlWP/03NBMwTy+2uq4RdStmTZfes0DaVAqXc36XBqOt2c0P
+	 oPdKKK8D+fx3YMbPCSpaNaAUSMkUGETgeTGanAB4z+nCywydvIhQ78YwJAOy3VyMSM3Tr
+	 F7U1j2JgOer/UTIKL+CscODFwWY4Tx1BvQcp8ZbbN7bP7+alURJfQDCzhLMObXmntua+s
+	 pDOH/BgEy8pzvpogSitYh7dA0gUG0qJrrs3F0QHfbA2aF2zN/xWdizSx4y7wfQK9Mxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105750;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lORzy1qS/AOLvZ58mg+Sk2Cc4oTP638FR5jVnE9+n/Y=;
-	b=hKKwbm/fnaiy7espM2XrfpGyCrKkf11yx8Nzllm+Fuo2qebU1QMIIBFkhjq3xYh/7+0j
-	 zlhwOW15XPt2eFctJkGLEycy6bdcDVGRNPNb2UhfbHfLNU3368CasQVeeDFidetZcJs0C
-	 XJ1IIgnBRBxnFLOfJMjeFI2tRRLMb1o34prn2iju/wq6G4gFOVC7HcYWQGG+BeP//uyR/
-	 YYwlQ3S/GmBBFv9w1iLQknEJxGGyCa5yQxtEiVeWkKZnCM+01wZhzSjhhQfRD3EQ1M82Z
-	 +rv7g+k9IYUQggchAOD9CYvNTqJe5TUCnP+ykNR1YdqEsit8DWXiw3h3Um2NyTNjsqA==
+	bh=Vz7i/RzwDQwvz2S2syMMV4OalL4SBXil974d3zCOTXM=;
+	b=ncZEbX1le8R5zoseoH1E3W4C4+Qhoa7n7R1TRIaOryyMTsDXkszP0SZhsdRz/dsOsNID
+	 rwLW8paHt2fAgUDXX/NeHaJJUfn1Ws9+IswMbGAMBhuLb2IWw0lBDkiIGN/0Cxyu5BGUg
+	 yf78F56Z4Sg/wy7TeJyQ2iu1YVPHtvVD94dgLQyyycqG3D+8EnTwBpFo1R7wkt5YbHsJk
+	 2Xvu7glSoMkcSCpPqPpSuyKvmir6asx1nHzdDh1MppY4FQGYty7k1w/ow+zpuE40hpvaG
+	 m+Weqx6Gg/FCYcqC1t2061DLLZ4NU7wFlcm21xeT/wH6TDkwd0gVTb/JbdX4YVW/liw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QY9BPidh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2o1Qrl7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE82606A684;
-	Sat, 12 Dec 2026 20:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76603606A684;
+	Sat, 12 Dec 2026 20:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QY9BPidh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 640E11F01562;
-	Sat, 12 Dec 2026 20:02:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2o1Qrl7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A461F00936;
+	Sat, 12 Dec 2026 20:02:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105749;
-	bh=lORzy1qS/AOLvZ58mg+Sk2Cc4oTP638FR5jVnE9+n/Y=;
+	s=k20260515; t=1797105750;
+	bh=Vz7i/RzwDQwvz2S2syMMV4OalL4SBXil974d3zCOTXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QY9BPidhbxIIW/qlaiQftXkRJahNp91UwWIuvxXmKzHRYh4aH1Cn1XBIlgDWxz/IA
-	 hGKosKv0SvdPNo/zoiSGfp/ZshoxfuXBT4OG/y0xQe1potSKhIv/aABE5HygR46NxX
-	 90FqkJ1RHf0btQnvNVjW9v9HWg5RSrhwkFtAOtoGadOVaCxYmgd8k8f92y1+5a0I9l
-	 AIHkbvQomQTeHzEfD1GlkQW0+FhHBOuWFiWd2U5GWh4P9v25DYNljyVin4Ed/rwEeE
-	 0+CfYnClRkxPcKfMJb0n9eQVzeXBogksNq32HjYX9eU3XLqEntZ5Wz6hTpEb3ylVo9
-	 3kfEWbZocD2bQ==
+	b=D2o1Qrl7fc7SNxWrh1awE3aKLTCZ53P6zhDKI6U/uzPtwOM6oL/CbXtPOYRjwoV+4
+	 o96G37LorMN3dWDxBrocyKIrJ7YQn0suarClsMi6uZAG2vJVVZWC8kyqJPJmNIYbiF
+	 8llqLu1yTLp02JLKPRncH7m6rubPRqr2YkMD5yJT+bCdk1SHQ7vMOVO5t50+Vs5PnQ
+	 BO9p46iI134PJjWNztFWb+Vsfv1K+XGU1VrOwUKZXD8xu8ftOW0+0i4Nk0aOdm4hT/
+	 YViu7foQLQqjJevUJgrzGBdj6zjFgG7yU4EYrWiEGzm7M+5DkY4Z+nVwj3FV1b6ndI
+	 OIZU17D6sr/Ng==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	bpf@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.18.y 0/2] BPF memory allocator fix for 6.18.y
-Date: Sat, 12 Dec 2026 15:02:01 -0500
-Message-ID: <2026-12-12-1-daily-reply-0017@kernel.org>
+	Ping-Ke Shih <pkshih@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	Hao Tan <guwolf@guwolf.com>
+Subject: Re: [PATCH 7.3.y] wifi: rtw89: coex: Disable pre-AGC for out-of-band links
+Date: Sat, 12 Dec 2026 15:02:02 -0500
+Message-ID: <2026-12-12-1-daily-reply-0018@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-bpfmac-618-v1-0-d9ed5ce01370@certik.com>
-References: <20261212-bpfmac-618-v1-0-d9ed5ce01370@certik.com>
+In-Reply-To: <01C5EC5290DB1ACE+179706173869.667014.605557767850584183@guwolf.com>
+References: <01C5EC5290DB1ACE+179706173869.667014.605557767850584183@guwolf.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,10 +62,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This backports the fix for CVE-2026-98789 with the upstream helper
-> split it builds on.
+> [PATCH 7.3.y] wifi: rtw89: coex: Disable pre-AGC for out-of-band links
+>
+> commit 685dc94d51ca427c0ae5983491916b1279617047 upstream.
 
-Queued the series for 6.18, thanks.
+Queued for 7.3, thanks.
 
 -- 
 Thanks,
