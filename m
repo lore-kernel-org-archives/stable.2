@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065599;
-	b=d/UXH6sokNBnQwDkud7miwPJd7rWgsCwVz9cQh9fL1F0pEWR79EuykgXPhy1XMYBKpLv
-	 iL/l+9XHKIOUB9js4aC+TNeP501hyv7ZohTh/ftArcNHyoa3THxNiD3+InX4n4ITosul7
-	 KKH8y8VmvSi0pT0bbvOVp5/mzsKGG3URiL7ltvcv4wsDlwosuzGeuCo3tbqXucAAkw92T
-	 t/Uh2WnC3rgA3Rlzl4c0kFdXuQoQo2Ix5ZbTf/26GPsOzlSbl+19HqUItXXdEQNA2KZ8I
-	 VPElklad6t4PgQfCheJE2cHG86KmjQLrGRmPNlmzLJN74hbyhSL8lswPXSknOy+TvWQ==
+	t=1797065606;
+	b=bbteOxEYUTWaB2nDTLaP/NbU0Bfb5o3iG+F98oTcr7KY0zMVtF5ZtAT6kN5uIJ5Dau6W
+	 UaCe4FBrIXwoiHQ0oq2nl9gKI9O+6s+9+caijfHenrIJ131i/zXUGrfiSSF2zaZ/mVhen
+	 uqNN44eQGrTg5If/K+s4woc2DiNn+Hgdwog2ico/oX+B7kQSRT+G2spGNoiQZV23I/Yly
+	 bpu9qO/z2bkkpXOSPc8nr4DMbpfBVWqXMEzUvHUo59dS8oSZWUg/iUIxCOnT7MuRuyBDa
+	 8mmNifO7k7+hCO3FW6HS7+v/gXVNaXoDO9rC3Cvy3kmZN0EacUPUxksKOkjc1nAkFlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065606;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=9JJqrGzO1xFIFN05/+gMIY7I/R3irGkQFxZtK5g/YjQ=;
-	b=yQkO0jpPbSBMHQ25278U6Ggk/9CKNLxDnkOflg45OufIXyKUupEk+yP2urKAxcpA0BTv
-	 rsVyyxmT+GHhNvZN0BGDu0cZeuddVYmQvMlTdqV/QhMAAbFkQwXAvsxcAjJ+wD3MrE4s2
-	 cBUUhPC3nE5PxKVpDfjm5jXnsZ6F+m2CCwxzdd0DX8lDGRMqYi9BIff2RytV7Vj+iH75E
-	 si8+KOluPJGJ3wrFkG/PpXBKCj8iPTBDwvj32pTB5EjXwo0poVF20pFfE2XOYsSVCyrPk
-	 9GP4bQtjxFMJsPDJMCcbH/e2ISlZHcQgx3ueQ4YTWHpx+gVNNZ+sHeojLT99Eqg5WEg==
+	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
+	b=5ZiK1p1pG9gXylpJRlub2L7TKe0fcEfQdipq2LuJmO9UAQpuX9vNObVNEiOD4GKfNOcf
+	 GWe/lyIZAYgI9tqk14GyMoW+3ygYMsJJi0cElcCz0aKWnaPSFMLzdZt6BCtSqyUjMs3Cy
+	 QadWc7CYBu39t9kE/feXBzGMmjvg6trLXRDeh99jV4O0EFPrsc+xJGxKKM2Cx2rtwgmTc
+	 Qs65dg6iXV+BeuZSrfDJ95lh0hw9DZB4kNyaB3z6L1w5VEFV8NWeSv0ij5WuU2L/iJnm5
+	 uYUcb3xtSM2ZQD+BNjoCpMqTs1upd9Xdz3ekHH3m1ndYlwaD8ckjguDyaMI6pPTcg3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W28jLDT3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2822D606A31A;
-	Sat, 12 Dec 2026 08:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FADA60A2606;
+	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W28jLDT3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A631F01562;
-	Sat, 12 Dec 2026 08:53:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C761F0156A;
+	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065598;
-	bh=9JJqrGzO1xFIFN05/+gMIY7I/R3irGkQFxZtK5g/YjQ=;
+	d=linux-foundation.org; s=korg; t=1797065606;
+	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=W28jLDT3XhCzPj6l+kK8mZZK5g4tcYYpJccvqOv5kLgM+B/gS0ck1+Lf1bVNgQXHw
-	 FbbPUOlSU4AlihMBNzdvKLalXck9eDDONVkRXm2/SfS2jp1pibWb6eR9FYmpbcuTHR
-	 JPe0kboLsmRG0HBC1wMqrwCvVG3+wBolDMibtH54=
-Date: Sat, 12 Dec 2026 00:53:18 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,davidlohr@hp.com,david@kernel.org,zcliangcn@gmail.com,
-	akpm@linux-foundation.org
+	b=2hWcwFpVXwd50ZunZCkOd4gORvKpDonE1rW/uNNjCYaQw9Wkpi4IvhCOQ1SZXPTvR
+	 yWFWDELVZKGpXAdOi0rP7HNjRBB+LF5fHRV5cvjv3WDXrCOBSm5/KmBY5OZj2XCGtq
+	 qFAI/PB7iueoxwS59AsccFY3Qo7mo+2TjkEFHP+c=
+Date: Sat, 12 Dec 2026 00:53:25 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,stable@vger.kernel.org,
+	nphamcs@gmail.com,kasong@tencent.com,chrisl@kernel.org,baoquan.he@linux.dev,
+	baohua@kernel.org,albinwyang@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
-References: <20261206004239.3250411-1-zcliangcn@gmail.com>
-Subject: [merged mm-stable] mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch removed from -mm tree
-Message-Id: <20261212085318.A5A631F01562@smtp.kernel.org>
+In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
+References: <20261205031449.319131-1-albin_yang@163.com>
+Subject: [merged mm-stable] mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch removed from -mm tree
+Message-Id: <20261212085326.48C761F0156A@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,72 +56,95 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
+     Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+     mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Zhengchuan Liang <zcliangcn@gmail.com>
-Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
-Date: Sat,  5 Dec 2026 16:42:39 -0800
+From: Wei Yang <albinwyang@tencent.com>
+Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+Date: Sat,  5 Dec 2026 11:14:49 +0800
 
-hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
-index to select a mutex from a global table.  An unprivileged process can
-exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE.  The
-mutex is selected before allocation, so the hash remains reachable when no
-huge pages are available and the fault returns SIGBUS.
+swap_sync_discard() walks swap_active_head and, for every device, drops
+and re-takes the global swap_lock and does a get/put_swap_device() round
+trip.  A device without SWP_PAGE_DISCARD can never make this function
+return true, because swap_do_scheduled_discard() is only reached under
+that flag.  For such devices all of that work is pure overhead.
 
-Fault timing under contention reveals whether chosen indices share a
-bucket.  These collisions allow exact recovery of the mapping pointer over
-the allocator-valid address range.  Since address_space is embedded at a
-fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
-containing hugetlbfs_inode_cache object and replacement objects if its
-slab page is later reused.
+Skip them without dropping swap_lock.  A skipped device cannot affect ret
+or any global state, so folio_alloc_swap() behaves identically.  Holding
+the lock keeps 'next' on the list (plist_del() takes the same lock), so
+the plist_node_empty() re-check below is unnecessary here; visited devices
+still unlock/relock and re-validate as before.  The inner check after
+spin_unlock() is redundant, so drop it as well.
 
-Hash only the page index and use mapping->host->i_ino as the seed. 
-hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
-before exposing the inode, and the value remains stable for the inode's
-lifetime.  jhash2() mixes the inode number before reducing the result to
-the mutex table size; the seed does not need to be unique, random, or
-secret.  This keeps the same mapping and index on the same mutex while
-varying bucket selection by inode, without encoding a kernel address.
+We backported the upstream swap sync-discard changes into our 6.6-based
+kernel.  LTP/stress-ng swap stress testing then drove swap 100% full and
+triggered a hung_task panic: the vmcore showed 17 of 256 CPUs spinning on
+swap_lock here, with 25 active devices and none carrying SWP_PAGE_DISCARD,
+while the mmap_read_lock holder starved on block tags.
 
-Link: https://patch.msgid.link/20261206004239.3250411-1-zcliangcn@gmail.com
-Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
-Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+With swap full, each failed folio_alloc_swap() on an order-0,
+non-swapcache folio walks all N devices, costing 1+N+N+1 global swap_lock
+operations plus N get/put round trips.  The walk is over swap_active_head,
+so an empty avail list no longer lets it exit early.  The same code is
+present in current mainline.
+
+Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB swap
+devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap 100%
+full), unpatched vs patched:
+
+  folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
+  allocations in 30s         916,734   ->  6,216,609  (6.8x)
+  per-page                   30.2 us   ->  4.0 us     (7.6x)
+  spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+
+The per-allocation cost used to grow linearly with the device count and is
+now independent of it.
+
+Semantics are unchanged: swap stayed 100% full in both runs, so allocation
+outcomes were identical, and swap_do_scheduled_discard() had 0 hits.  A
+separate test with 25 no-flag devices plus one enabled with
+--discard=pages confirmed that flag-bearing devices still take the
+original path: swap_do_scheduled_discard() was called once per
+folio_alloc_swap() call, with no hung tasks or regression.
+
+Link: https://patch.msgid.link/20261205031449.319131-1-albin_yang@163.com
+Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
+Signed-off-by: Wei Yang <albinwyang@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Davidlohr Bueso <davidlohr@hp.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |    9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ mm/swapfile.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes
-+++ a/mm/hugetlb.c
-@@ -6169,13 +6169,8 @@ backout_unlocked:
- #ifdef CONFIG_SMP
- u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
- {
--	unsigned long key[2];
--	u32 hash;
--
--	key[0] = (unsigned long) mapping;
--	key[1] = idx;
--
--	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
-+	const u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32),
-+				mapping->host->i_ino);
- 
- 	return hash & (num_fault_mutexes - 1);
- }
+--- a/mm/swapfile.c~mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard
++++ a/mm/swapfile.c
+@@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
+ 	spin_lock(&swap_lock);
+ start_over:
+ 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
++		if (!(si->flags & SWP_PAGE_DISCARD))
++			continue;
+ 		spin_unlock(&swap_lock);
+ 		if (get_swap_device_info(si)) {
+-			if (si->flags & SWP_PAGE_DISCARD)
+-				ret = swap_do_scheduled_discard(si);
++			ret = swap_do_scheduled_discard(si);
+ 			put_swap_device(si);
+ 		}
+ 		if (ret)
 _
 
-Patches currently in -mm which might be from zcliangcn@gmail.com are
+Patches currently in -mm which might be from albinwyang@tencent.com are
 
 
