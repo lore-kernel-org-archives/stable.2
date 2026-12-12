@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099352;
-	b=aCXep7eVAE85o6Gp5syeQZcezSesklriACe+YGjKLniaxEE0tDKFKEhttkfzUnOEU6KK
-	 +3YTdBX/mJl4gfKx6OiQj0mzZ6JmG32v9qqMbtUiLUhKKURNdtpKVJuu74Db14GOzpdwA
-	 hwwbug8xOxz+8OTooieUxZ+QXW5ZMk/y157fXfjqw7gndL/sJoFjpyFn0Jyj0k50tcbpX
-	 FWjWurIOuM9Xs3GvvEtfFsY9Hy4XDYoNJVQzLIzcJEtbdonIFSx/zlB0Q925a1u0t5o0p
-	 4mc44VNmhtUF7zI8odVXoi6GRNRyN4J1H4LALjL0xy6WNVVcEWMA874gyrL7x7AW10w==
+	t=1797099432;
+	b=Ap1db/HVyU6Dp1QK2Q1vJWpvXugXUqCFfZdRH3aqBTvybQPOqLLlefYdNdmTy+W+XpcC
+	 yhH21rDHQKfQq1FuQdavCuIGSYnI36WIjzh1mNyJ2c+44klJEgzI/P35ztar4VR/u9KXP
+	 CzCbaRsAO3SbBG6YhrztSeR3SUteE1bIdhKcwZoHze9oSeyuhdt5nQts55QTyrUzqUKh/
+	 lyaNADg6YE42RhMFeN5IzfFpOBgV/NFHBuL/femp/QfLGcILrRixe5Vlj3w/ccILFtf4A
+	 6ghzP1Pr30JNgEv2rilKzPmBVn17+ro2aaoBhFIqDh4zPrf1cwxSRB0i6REeNxo3N9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099352;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099432;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
-	b=zaxrakMjV9fycm350lBGbpJWNbVHy8QoOQ+NdKLRSaZqrPaz3xwQ2T2GDoP7qLpe7ybW
-	 aK1EcPMfj7TgsXjDQCzQzr4zYJc20LObdeM8Cu8hSWP4HkG5mOssHSYfN14XAlc89Lii2
-	 phIUMBBrAZBjO0wSs0PAeG/VtA0CdaVOAORbjBgHoFwme5XkaSBEuhf3VQa53Jh/boDHT
-	 2y7TBaUgBi9yn9Ar+1TQF5O0NMi5LEgQPdNCtymz2QkoHrJBd0/RIF48NAJZX2XCUCiS8
-	 OEIqgK5WJIrJAeMTDpM4UPKuI/vbpMNgwlMoRYYNnksGO1oJMLG4N+pV2Cm5xXlhZFA==
+	bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
+	b=bzYQ8kXWoVL0cxYbUeSWZjEKZIzoJRpJv0vRYOwWEFVZcyMXVwrD5tFBRPNXEhY9yF9v
+	 EyXZSLxxFZWSo6R5Xp4a9id2W/qWg9DvsZYOFLNCqRw2YBkoBxmJzSRVQsLLdDhX30lil
+	 53eE8QGjIM8myCzKf6vbHiQCCaXfBCxPmA8FYfWIsy9PVsOuL1LpaoW2767PVij6NZSQJ
+	 CsYrud0yCUnZHUK+owDfFGamWSfViQwlw42xwBKIbsCiE8MJNcOx2ohiJIFmOjyCNxPSY
+	 wgx3Mf3JZrIx/N5HxwRvSmV/r8AWXLcHxvIxo+9S39+8GaDKBcyvw/Lsh1jLY8VkuPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm;
-	arc=none smtp.remote-ip=109.224.244.20
-Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHPlwcTM;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90C9606A31A;
-	Sat, 12 Dec 2026 18:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90C9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D6A606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 18:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D6A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=ELBSOYKm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797099348; x=1797358548;
-	bh=p1G8bYLmff+PBVCUFj0q4JArIJT9Y3+Kz0BQwbB6m+I=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ELBSOYKmIEDYcLGHwZ7JEWXpCQqowyBUGbu83gc2eGwfIVIJwS+AAyRvvf1N/iw/J
-	 6X0KwS0Jp63L9zr09kUIrv47k30JpCkRZmZqP6PGFWep1aLSAyhwMKsjmsX638qfgl
-	 BSg3v2K8PI5epVGSu71GIr7BRXDkDEYaxqQFXWLNaxgOnWxIz+P+mEDvijYNAMQdVg
-	 KyrQ2Ny6W/FpAEHTdZWbZL9dwbInSFACb+K3udO79ftKA7LK6YXeRc0LOl6yP2OYhm
-	 /LrlvfkpnDkqdGUSrve6OqLgreLg5+hylMUfqceNXqR/CWWAin5ZJdcjhf3qwYqAg1
-	 v95pPlkPkxHpg==
-Date: Sat, 12 Dec 2026 18:15:38 +0000
-To: "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>, Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, furina.see.fun@gmail.com
-Subject: [PATCH net] net/smc: reject CLC ACCEPT with version greater than SMC_V2
-Message-ID: <20261212181528.2778191-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 820cf233f6b4be14187c6f11496df9e73cce412c
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHPlwcTM
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b877050391so1070939a91.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:17:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797099432; x=1797704232; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
+        b=nHPlwcTMNC0muPgZtPyyJ/v5v9tF04Ecuh37K27JT+b3u4Refvct+1e6W6u9CFdxAN
+         hTLYbuGAkqB4MgifgWydCPT1UPm2kwxSInc7usbfs1x7deiLoNCR3dnANhUR9XY2MX54
+         Zr0jei4duBplIZORWTlYuh3QMaj4jNF5t0VszZVw4vUtuaKQ9nHvMtAgwbYDX/XgXU88
+         05hPeY09T8QRWuSA672OholJFK6/V4biuFVVzSPerAvHpFkODP+O1p52DI7oy8lxF4sV
+         dByDQZfX7qRjNZdS09LSYRtRo6bdhvHKZcB8nAaSoB9CgMrzO9QQk8j/i/09F2g/rM1e
+         375Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797099432; x=1797704232;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Hoy8DjPYEKw+7oh8vRCicyvlyLGo+MZJRgEqaRrA/tw=;
+        b=bHaWpiQCledGNIm/K3RTf0z6YMGvHnz9QxFZzQqb6MFp8Qz07JssKFKV2NSjr2/Uji
+         TYCs/4Swo8FnRO6r56ApolmouwdTgbWevi4k2Lr00FxzhGCGsIRcKj/kyCPfrIJS9mmy
+         3WGgRBFUcjdFuugzH4o7Yb94O9qDGlT/eWl2iVtagMYpu2d+Ueay+2YEFZzvQdXWODv3
+         mRbxj4Gb1ku+szIwS15zr05aO70APzSWEHzdqMerW46JdoC41a14AwlU7AvBjsKFI5xp
+         ErgB7XRHRNABG3bJToy/B2SqkdcjOoNriIE20b3srZo58UwXqctZc9etWDy901NTxvXS
+         8LSg==
+X-Gm-Message-State: AB4q+uEzW0pMIZJHHutOYkX7BsYW9hg6CRPIqlTSOvdz7L2+rIrNhYqN
+	K7LT+z41anZ/+E/tSOBJm1TdWi0FrGeRmVgva5aS1UdHowcyyXo6rtuhlv2H1c1U
+X-Gm-Gg: AZFdTZfD3k2/eFbziglbXKrghxg/nmFIyMyjcaxtO9Vc8fLYMEjsYQwYZRAe9S3Zuz+
+	E8KVVaJsZhB+ZicciLa55eeM7JpuFQ2xfha+u3ELHXpTakGeNPkjHw2epeydYoPkXNQsZO8FZNY
+	8O9Ghyqhlz1SQVKSlTwbdK3RJ1WvZXsvWpLtN3UFhXCOjLxj1pJDNBXTeGMRkz4U5ekaK8vk61G
+	lUKJGNAHOn8wbG24fHDfaxWKPmHWLFj0wxUhsYDyOrpph8nAhM1vqPeh9uPhqLrIrhbyfen7PT+
+	C2P9cGhTPg5/fPhDzQ4yKqGw6ZCmIAa7ceP0o1gCS7qzFcitRmeZSrRX3kVfBXugxrkP+09MrVn
+	MjaLRR7vApyLHrgrjYHnpFKZWkUcEgLc93NkdRiEi1x1YZlzKk6Mgu9YncTAgspOK5U+XJAAdl4
+	24hTfBsWQQp3dqXFD0dMCzP1NhJkEiJu8r8dAiA/0wsygs7erV//wATq3QlXko4V0aTTgu6Wg3G
+	1F2jxXbvWptjrIHgyVPTTV3gRhLi5zW0197qPvqn4PeYrWIf5folHJdXtu91jINuODgZr8o+T4y
+	gWSC1M8CtucdYXcQILGAGo11VDX4g/ni1WvDKD2WdNiZgzFHv3aTsR4UUlhUVRxRwXE6egzSUhx
+	PKZ+BBhQGRDqaIRfeE4uEcmjmt3zyLf3OESJtVEMvJfNC+wusRdq/xrI=
+X-Received: by 2002:a17:90b:4c8f:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b8dd7b10e3mr1425379a91.35.1797099431680;
+        Sat, 12 Dec 2026 10:17:11 -0800 (PST)
+Received: from localhost.itotolink.net ([42.119.84.11])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf500fccsm9107257a91.12.2026.12.12.10.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 10:17:11 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: stable@vger.kernel.org
+Cc: pc@manguebit.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
+	Jeremy.Jean@oss.cyber.gouv.fr,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Lee Seong Hyeon <ihopenre@gmail.com>
+Subject: [PATCH 6.18.y] smb: client: validate absolute native symlink targets before NT fixups
+Date: Sun, 13 Dec 2026 01:17:00 +0700
+Message-ID: <20261212181700.58995-1-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,107 +99,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-A malicious or misbehaving peer can send a CLC ACCEPT with
-hdr.version > SMC_V2 (3..15) and typev1 =3D=3D SMC_TYPE_D. Because
-smc_clc_wait_msg() only rejects version < SMC_V1 and
-smc_connect_check_aclc() checks aclc->hdr.version >=3D SMC_V2, the
-message is accepted and passed to smc_connect_ism() with
-ini->smcd_version clamped to SMC_V2.
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-Inside smc_connect_ism(), however, the V2 setup block is guarded by
-aclc->hdr.version =3D=3D SMC_V2, so smc_v2_determine_accepted_chid(),
-gid_ext, and first-contact extension handling are skipped entirely.
-This leaves ini->ism_selected at its default value of 0, which is the
-V1 device slot. On clients with only V2 ISM devices (such as
-CONFIG_DIBS_LO=3Dy loopback ISM or any PNETID-less V2-only ISM device),
-ini->ism_dev[0] is NULL, leading to a NULL pointer dereference in
-smc_conn_create() / smc_lgr_create():
+commit 23c240d9509e15f72e4112fc95f0160ab32ec430 upstream.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000060
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  Oops: Oops: 0002 [#1] SMP NOPTI
-  RIP: 0010:_raw_spin_lock_bh+0x1c/0x30
-  Call Trace:
-   <TASK>
-   smc_conn_create+0x392/0x9c0
-   __smc_connect+0xcf8/0x1320
-   smc_connect+0x1bc/0x230
-   __sys_connect+0xc9/0x130
-   __x64_sys_connect+0x18/0x20
-   do_syscall_64+0xd1/0x4c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-  Kernel panic - not syncing: Fatal exception in interrupt
+With symlinkroot unset, an absolute target is copied without conversion
+to an NT drive path. Later code still assumes an NT prefix is present
+when modifying the target and calculating the print name length.
 
-Even when ini->ism_dev[0] is non-NULL, skipping the V2 block selects
-the wrong device slot and skips gid_ext and first-contact validation.
+For "/ab", this causes two failures: sym[5] and path[5] are written
+past their allocations, and plen -= 2 * poff subtracts an assumed
+8-byte prefix from a 6-byte UTF-16 target, wrapping u16 plen to 65534.
+That underflow causes another overflow: memcpy() copies 65534 bytes
+into a 24-byte buffer. A user with write access to a mounted share
+can trigger these bugs with default settings.
 
-Note that commit 277740023def ("net/smc: reject CHID-0 ACCEPT that
-matches an empty ism_dev slot") added a check inside
-smc_v2_determine_accepted_chid(), which only covers version =3D=3D SMC_V2
-and is bypassed when hdr.version > SMC_V2.
+Validate the NT drive prefix, including an ASCII drive letter, before
+accessing fixed offsets or subtracting the prefix length.
 
-Since a Linux SMC client never proposes a version higher than SMC_V2,
-reject any CLC ACCEPT with aclc->hdr.version > SMC_V2 in
-smc_connect_check_aclc() with SMC_CLC_DECL_VERSMISMAT so the client
-sends a CLC DECLINE and falls back to TCP. Leave smc_clc_wait_msg()
-unchanged so servers can continue to accept higher-version PROPOSAL
-messages and downgrade them to SMC_V2.
-
-SMC-R ACCEPT messages with version > SMC_V2 will now also decline and
-fall back to TCP instead of proceeding as SMC_V2. That is intentional:
-smc_connect_rdma() passes aclc->hdr.version straight to
-smc_clc_send_confirm(), so proceeding would echo an undefined CLC
-version back to the peer in the CONFIRM message.
-
-Validated without modifying the kernel in a QEMU VM (CONFIG_SMC=3Dy,
-CONFIG_DIBS_LO=3Dy, CONFIG_TUN=3Dy). The reproducer is a plain AF_SMC
-client and a userspace TUN peer doing:
-
- 1. create a TUN device with 10.99.0.1/24; the peer address
-    10.99.0.2 is emulated by the userspace process itself,
-    which reads and writes raw IP/TCP frames on the TUN fd
- 2. echo the SMC TCP option in the SYN-ACK
- 3. read the CLC PROPOSAL (192 bytes) and reply with a 78-byte SMC-D
-    ACCEPT with hdr.version =3D 3, typev1 =3D SMC_TYPE_D, typev2 =3D 0 and
-    d1.chid =3D 0
- 4. connect() to 10.99.0.2:12345 via AF_SMC; with the bug the client
-    panics, with the fix it sends a 44-byte V2 DECLINE and falls back
-    to TCP
-
-The fix was tested against this reproducer in the same QEMU VM (no SMC
-selftests exist under tools/testing/selftests/net/): the client now
-replies with the V2 CLC DECLINE (peer_diagnosis 0x030c0000,
-SMC_CLC_DECL_VERSMISMAT), falls back to TCP, and completes data
-transfer with no Oops or warnings.
-
-Fixes: a7c9c5f4af7f ("net/smc: CLC accept / confirm V2")
-Cc: stable@vger.kernel.org
-Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Fixes: 3363da82e02f ("smb: client: fix native SMB symlink traversal")
+Assisted-by: Codex:gpt-5
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ Backport: sbflags local does not exist in 6.18, use cifs_sb_flags(cifs_sb). ]
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
- net/smc/af_smc.c | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index bfc0c7e71a12..7f97bbda4c59 100644
---- a/net/smc/af_smc.c
-+++ b/net/smc/af_smc.c
-@@ -1504,6 +1504,9 @@ static int smc_connect_ism(struct smc_sock *smc,
- static int smc_connect_check_aclc(struct smc_init_info *ini,
- =09=09=09=09  struct smc_clc_msg_accept_confirm *aclc)
- {
-+=09if (aclc->hdr.version > SMC_V2)
-+=09=09return SMC_CLC_DECL_VERSMISMAT;
-+
- =09if (aclc->hdr.version >=3D SMC_V2) {
- =09=09if ((aclc->hdr.typev1 =3D=3D SMC_TYPE_R &&
- =09=09     !smcr_indicated(ini->smc_type_v2)) ||
---=20
-2.56.1
+Notes:
+    Tested on 6.18.67 (x86_64, KASAN, CIFS=y) in QEMU, mounted with default symlink settings
+    against a local test SMB2 server advertising FILE_SUPPORTS_REPARSE_POINTS:
+    symlink("/ab", "/mnt/x")
+     - without this patch: BUG: KASAN: slab-out-of-bounds in create_native_symlink,
+       1-byte write past a 4-byte kmalloc-8 region, followed by a page fault in
+       __kmalloc_noprof and a panic
+     - with this patch: symlink() fails with -EINVAL, no KASAN report
+    Runtime-tested only on 6.18.y.
 
+ fs/smb/client/reparse.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/fs/smb/client/reparse.c b/fs/smb/client/reparse.c
+index 47c8413d9ed..05b9e84b472 100644
+--- a/fs/smb/client/reparse.c
++++ b/fs/smb/client/reparse.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) 2024 Paulo Alcantara <pc@manguebit.com>
+  */
+ 
++#include <linux/ctype.h>
+ #include <linux/fs.h>
+ #include <linux/stat.h>
+ #include <linux/slab.h>
+@@ -157,15 +158,24 @@ static int create_native_symlink(const unsigned int xid, struct inode *inode,
+ 		convert_delimiter(sym, sep);
+ 
+ 	/*
+-	 * For absolute NT symlinks it is required to pass also leading
+-	 * backslash and to not mangle NT object prefix "\\??\\" and not to
+-	 * mangle colon in drive letter. But cifs_convert_path_to_utf16()
+-	 * removes leading backslash and replaces '?' and ':'. So temporary
+-	 * mask these characters in NT object prefix by '_' and then change
+-	 * them back.
++	 * Absolute NT symlinks must retain the leading backslash, "\\??\\"
++	 * prefix and drive-letter colon. cifs_convert_path_to_utf16() strips
++	 * the leading backslash and maps '?' and ':', so temporarily mask
++	 * these characters with '_' and restore them after conversion.
++	 *
++	 * When symlinkroot is unset, sym comes directly from the caller.
++	 * Validate the complete "\\??\\X:" prefix before using fixed offsets
++	 * or subtracting the NT prefix length below. Require an ASCII drive
++	 * letter so the prefix occupies six characters in UTF-16 too.
+ 	 */
+-	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/')
++	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/') {
++		if (!strstarts(sym, "\\??\\") || !isascii(sym[4]) ||
++		    !isalpha(sym[4]) || sym[5] != ':') {
++			rc = -EINVAL;
++			goto out;
++		}
+ 		sym[0] = sym[1] = sym[2] = sym[5] = '_';
++	}
+ 
+ 	path = cifs_convert_path_to_utf16(sym, cifs_sb);
+ 	if (!path) {
+-- 
+2.53.0
 
