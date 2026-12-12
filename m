@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065579;
-	b=XLAtgmLayuD0pVxxFMJ/MgdUk498DbbYkVbatWsRwUidLnCCyXsszRyVLRH5P2cCqfzS
-	 CfDa4jg+lAMktG+ZbOuSCX6pgXJ4RKLtoI7+PNC82ARHWyU8666JCf0BpWuZ3iqo/4kZC
-	 6LvTvO0P0mMG6xLv+OgwkMI3qDwP6fT4lhSJyx10lWVSacWXQGTJud7337QamcvoY3M90
-	 q5UT4vcRzlN4QvpK/VcmjrLHUVYizR3NcGYUBpznMdIcG/tT4HozBysmgLjPz+O+nlLY6
-	 YuyUCJeY+r2T8LMZ1rrt5VWJzJQwzxmNuUuNZKMjUr+oq2QENeOiNtphw1/q9+DHZ8g==
+	t=1797065596;
+	b=PB7p8YssRzgA/FnzZBTyvmyIzeX1JTRBuaQ3IX0qlLK0mk1KjoEqxecr7dat9jSKILQ2
+	 JeMqO7Ct7ZRkl3Bg9F+rcJqqHS7TCzxHYW4DVgydR87vkw20CbKbTfZciwPT5NDIdEkNu
+	 cQx1fTQDp0PbevUUAxhXbLKPrceoKkLrRM9ftYE5PpjPLbhL96Cbu0pFm6nxYepwJt0Uf
+	 0N1R1vE8mPAeNezuMpRqZd58h1tiLd2Mtjcy6paRmCiYaqHttWglhE5oCuZmGSWahVU9n
+	 wjkwBJrAk8ukG7M/2VmJPzdVWt+6/ZNEC97fgr+OgOpAAyWtHyC2jlwusOETJV/OWPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065596;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=tH9H/LKMVdEClDgRE2JBhdFEtvv0GSL5PW7x30C8reI=;
-	b=UZWWa1P/7Z+gaBA+iBpOvsTXzjXQ7sGbHJbCg4kISskV98fndV+Ty/POZtC2PuNfVH80
-	 kauQd9Chf8MxD5beio662aHNQExc6DaRfvn/1RatiiRAx7JSkAA8XzS/On+fYbroiMH9F
-	 gzwlcIyvfx5xAkF8tFeT7kpG3GfIeGyPUMByDUoxqDB3ZR1imHOvhGAmNU5KP7pzv9DBY
-	 44HJpw7lALISDYnxw4o+GtdoSYUZFY13nRs7XbPhRjdrZ51HKgXRT0wtTfzywn9MJXHSZ
-	 /C4c0gvWWYSdf3k7Q87WveI2mJLlffEgG4/JluzzGwvayFIN2QX0VR+w5K1Dmffnt2Q==
+	bh=fgvwqdNmaudbJWrw8fMMIPCHVvs292jIou69FYjhXZk=;
+	b=2DDdXyBAb+n53SS5Ba9VjIJp6bqTDuFKlgTgYi54GIz1i8dzVXMzFb44DWX911/RI9My
+	 haChW6/8DteKAm5dLiRh7vNSkG7h4EZw3Yerj9goaz8f3qqZskWADAU3sr0n2CKDG0ZYF
+	 kdlmkQCbouJXdDfub8/zsn9DokpEbdVZ0KRJJQsmIjONnfiKtBo6M+qlTjCUzeV12T19g
+	 FPXCIbkcHni5zdLwBxuUJH1W2CFQ1BLPkhNVn0gFk1A106gVt094qIJhHCG9j0e2v6pfC
+	 HLL8x6lA7z5vkKPUigZGspbCMrS5JDtFwGYopNlPg0q+8464WFpcGTYyfqwklrTP5kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xsDjYEYN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jH4gQas1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69039606A31D;
-	Sat, 12 Dec 2026 08:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9D6606A31A;
+	Sat, 12 Dec 2026 08:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xsDjYEYN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD9C1F01562;
-	Sat, 12 Dec 2026 08:52:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jH4gQas1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5349A1F00936;
+	Sat, 12 Dec 2026 08:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065579;
-	bh=tH9H/LKMVdEClDgRE2JBhdFEtvv0GSL5PW7x30C8reI=;
+	d=linux-foundation.org; s=korg; t=1797065596;
+	bh=fgvwqdNmaudbJWrw8fMMIPCHVvs292jIou69FYjhXZk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xsDjYEYN5Rom35N2CJp6VdAyQBDv+dTMMIXoH1aFu5PtULwZ4V4n8iIDOahO19v2n
-	 0+3fPMPa6KNumVlS3m09oz/LKTlAcDvilmvkq+IaersLCTIgwz5QqT0znDaU1SNj+C
-	 BljJ72NRUZfJe49Z5x9BACB+ICajqqz1qogFlCaM=
-Date: Sat, 12 Dec 2026 00:52:58 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rostedt@goodmis.org,
-	mingo@kernel.org,mhiramat@kernel.org,liam@infradead.org,david@kernel.org,
-	daniel@iogearbox.net,ast@kernel.org,andrii@kernel.org,jthoughton@google.com,
-	akpm@linux-foundation.org
+	b=jH4gQas1JoAl2amqSWAPiyAAhDk1a41amo63I+EOBWzOxiUW+hVKswNJe2mIGiix8
+	 IsdCF94IMOn8Z9eYlWT3sjCD+xS3bKzv6v7jgM4tXeyqhZbA6v4bPDcXOyCiTqEOO2
+	 X2/A9UlffFXCt+P5JqmSJ5VPB6WeMIUnODu4kTRw=
+Date: Sat, 12 Dec 2026 00:53:15 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,leon@kernel.org,
+	jgg@ziepe.ca,akpm@linux-foundation.org,zihengw03@163.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201211926.3463573-1-jthoughton@google.com>
-References: <20261201211926.3463573-1-jthoughton@google.com>
-Subject: [merged mm-stable] mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers.patch removed from -mm tree
-Message-Id: <20261212085258.CFD9C1F01562@smtp.kernel.org>
+In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
+References: <20261205074354.83986-1-zihengw03@163.com>
+Subject: [merged mm-stable] lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch removed from -mm tree
+Message-Id: <20261212085316.5349A1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,99 +55,63 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/maccess: check nmi_uaccess_okay() in user nofault helpers
+     Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
 has been removed from the -mm tree.  Its filename was
-     mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers.patch
+     lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: James Houghton <jthoughton@google.com>
-Subject: mm/maccess: check nmi_uaccess_okay() in user nofault helpers
-Date: Tue, 01 Dec 2026 21:19:26 +0000
+From: Ziheng Wei <zihengw03@163.com>
+Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
+Date: Sat,  5 Dec 2026 15:43:54 +0800
 
-Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
-accessing user memory, copy_to_user_nofault(),
-strncpy_from_user_nofault(), and strnlen_user_nofault() do not.
+dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
+and calls dmirror_device_evict_chunk() without holding
+mdevice->devmem_lock.  A concurrent HMM_DMIRROR_RELEASE ioctl calling
+dmirror_device_remove_chunks() under devmem_lock can free each chunk and
+the devmem_chunks array while dmirror_fops_release() is walking them,
+causing a use-after-free.
 
-On x86, nmi_uaccess_okay() verifies that cpu_tlbstate.loaded_mm matches
-current->mm.  Even when current->mm is non-NULL, the active CR3 can point
-to a different address space in several windows:
+Protect the devmem_chunks walk in dmirror_fops_release() with
+mdevice->devmem_lock, matching dmirror_device_remove_chunks().
 
- - during context_switch() between switch_mm_irqs_off() and switch_to(),
- - during kthread_use_mm() between assigning tsk->mm and completing
-   switch_mm_irqs_off(), and
- - while a temporary mm (such as text_poke_mm or efi_mm) is loaded via
-   use_temporary_mm().
+Found by LLM-assisted static analysis.
 
-When an NMI, kprobe, tracepoint, or BPF tracing program invokes
-strncpy_from_user_nofault() or strnlen_user_nofault() (for example via
-bpf_probe_read_user_str() or fetch_store_string_user()) during one of
-these windows, the access proceeds against the wrong page tables.  While
-bpf_probe_write_user() already checks nmi_uaccess_okay() itself,
-copy_to_user_nofault() is exported and should provide the same guarantee
-as the rest of the user nofault helpers.
-
-Check nmi_uaccess_okay() in copy_to_user_nofault(),
-strncpy_from_user_nofault(), and strnlen_user_nofault(), failing with
--EFAULT (or 0 for strnlen_user_nofault()) if the loaded mm does not match
-current->mm.
-
-Link: https://patch.msgid.link/20261201211926.3463573-1-jthoughton@google.com
-Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read functions")
-Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write function")
-Signed-off-by: James Houghton <jthoughton@google.com>
+Link: https://patch.msgid.link/20261205074354.83986-1-zihengw03@163.com
+Fixes: 744dd97752ef ("lib: test_hmm: evict device pages on file close to avoid use-after-free")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-5fcfa8c4-b00c-4ee4-95c6-4b24ec497bca
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/maccess.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ lib/test_hmm.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/mm/maccess.c~mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers
-+++ a/mm/maccess.c
-@@ -150,6 +150,9 @@ long copy_to_user_nofault(void __user *d
- {
- 	long ret = -EFAULT;
+--- a/lib/test_hmm.c~lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release
++++ a/lib/test_hmm.c
+@@ -245,6 +245,7 @@ static int dmirror_fops_release(struct i
  
-+	if (!nmi_uaccess_okay())
-+		return ret;
-+
- 	if (access_ok(dst, size)) {
- 		pagefault_disable();
- 		ret = __copy_to_user_inatomic(dst, src, size);
-@@ -188,6 +191,9 @@ long strncpy_from_user_nofault(char *dst
- 	if (unlikely(count <= 0))
- 		return 0;
+ 	mmu_interval_notifier_remove(&dmirror->notifier);
  
-+	if (!nmi_uaccess_okay())
-+		return -EFAULT;
-+
- 	pagefault_disable();
- 	ret = strncpy_from_user(dst, unsafe_addr, count);
- 	pagefault_enable();
-@@ -222,6 +228,9 @@ long strnlen_user_nofault(const void __u
- {
- 	int ret;
++	mutex_lock(&mdevice->devmem_lock);
+ 	if (mdevice->devmem_chunks) {
+ 		for (i = 0; i < mdevice->devmem_count; i++) {
+ 			struct dmirror_chunk *devmem =
+@@ -253,6 +254,7 @@ static int dmirror_fops_release(struct i
+ 			dmirror_device_evict_chunk(devmem);
+ 		}
+ 	}
++	mutex_unlock(&mdevice->devmem_lock);
  
-+	if (!nmi_uaccess_okay())
-+		return 0;
-+
- 	pagefault_disable();
- 	ret = strnlen_user(unsafe_addr, count);
- 	pagefault_enable();
+ 	xa_destroy(&dmirror->pt);
+ 	kfree(dmirror);
 _
 
-Patches currently in -mm which might be from jthoughton@google.com are
+Patches currently in -mm which might be from zihengw03@163.com are
 
 
