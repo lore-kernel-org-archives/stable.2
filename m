@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072932;
-	b=AOEmqlw/7B95TMRqWekpXXuKbc+bT6LSr6bgRyQM27zFmL5VijNKIUMftgAeXaoXvaik
-	 YzQVFn3W9/RRiiJTcbrLQfRZoVsV5Ewt49aoxoL5/pG/mbMVgX4akkbbWWFw6fKjH0DD5
-	 LmtY98U84WaupZoknKUsg1RAtReT786HFRInPSNUwsQJy4fHu2lSYAkvrNdes429DG69R
-	 wdZaIYeHUNc+C7FGxzgqnj7rQg9b4QMxh0DvbArzOVcxnx6RF2z0k+P+lvA/t8CjkducU
-	 04DfiOr/Qaq2kp8cUcnTiMs6vLXmMin2+YkzF7b6+xNHH+VRTZedfdNdAoGC/GLg6Bw==
+	t=1797072962;
+	b=vqPX0cozHPZgaP+ptlc2FuewPSk9T8/EoVAvqhkJAnkKw6ksaiPd6Sz9D4ky6HLSG5Rw
+	 TMyfoOByzcva9KeRx3cTvubXScmZ/bFWzAwdclwP/I2HlQyimw4wi/oBmSShuQpJLUaoz
+	 v7wvmrvjhY6xvu3f3me56P185O05Kp2rORdGyJryBc6CfNsTcLXVAJu/iudJp80h/Qdzn
+	 WfDEiHCjp5MLkxdoySOmvLwXtEITyjnFCYXeTkfCdM0+v+3Thj6C9ByFG/DZoYCtB4DTO
+	 Mnro52HEDPAZHTF1Ugnr6W9Xv1CDr1wzuEpe/4mJnzQgpyfM11hXLyagMkfrZ8ZpxnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072962;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Chr8SmRS7K6xTXmJjtgtNVCEaVj56SpmXiWAWOSs3o0=;
-	b=L7F4V4QISpjW8bwktMPze6E1b2Lg7YYMmRS4xBhc1ifIdRIeeGbjEy1xGJ1b8K2LwqNL
-	 0eSFEcQcTb0rgMsg/9v0HyQ3wp4uuff3JP14A9ipIzeLxdCICCC1ueby+KQzmvwpWVx9H
-	 DIQ0RVnJYepm0CgLi53raoIfFL7K7DvqFTOXIMS01nneFFd0hNfF9iMwOKShnEGrgD9Xt
-	 srwE3l3og8hoaTniHa4gWWOeAeTzp+DrQTaZ2KS5WgI7hBaL68krIhQtKBkDKiUeXKVdy
-	 YIGpT1FUaHLmJxMzG7ZEglTMbEgtcGojxkg/jrrGGO6WqoVolUNJV8kYLCAFpOmtCpA==
+	bh=cqNbDxhOmhDSz7hMe0rfVbkVams98xDbFpadx8clFUQ=;
+	b=X/woPQTjYwfi2GNcu3GXCJAUXh3+J6b7bXq/uxI5Qr6G4KXBmximkO0ebJqmSn9a8Bpy
+	 B3L+9GtGRr8IgmgQvSlLpwYyRFvhOcJ0EIRMRbbL93r0A3oI96vbo0elEiMdlDNsK/6r0
+	 dEc1eIQwaNBD17PwdrEw/0ZD2PzpnzbGOif0bt246//iM9X0JY1TzyRhT/maVsjtZWeo0
+	 8iwwDoETeOMCgARAaTjll0Xu+K1UBRpDR6mrxHxG+3k0yEgmuhlmGIx2n2B8kpoEXAQ0V
+	 jgDa51drOsW5DFPmxeMjsuQuJbhFnZWYRy771PonIGvTpLCWH6sAkRm83zTMa7dq3Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T57jTLOz;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8x0ORIR;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0265E606A329;
-	Sat, 12 Dec 2026 10:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0265E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6EE606A31D;
+	Sat, 12 Dec 2026 10:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6EE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T57jTLOz
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8x0ORIR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ch
-	r8SmRS7K6xTXmJjtgtNVCEaVj56SpmXiWAWOSs3o0=; b=T57jTLOzdoSoUDHMMQ
-	nvjAFKt/9UaIhVLzeYwU7UE1eS3w4n2u3ga57NOIsFI7HAF7MbNh/3WQZm90nClm
-	k81v1jP0yIcHL+GoOrplS5Pbz3bSRzkO+WPkyzEeEx4/Bc3cSgjXrJ9QWJPAAxDM
-	37yLcAaCvep9xBrHmZwLRyXLc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cq
+	NbDxhOmhDSz7hMe0rfVbkVams98xDbFpadx8clFUQ=; b=W8x0ORIR1M8mq5OEkT
+	z1z1QdaP1XaDdh4rBvz0yYYE7J8i8/WI68CqlMHfSnTHSLFDJOqHG6LnioskoXmY
+	PStvQvLcrEiFJMzOEnABe6xOTDXe8XQG+SR5P4sEh3BXjaQj1Eht9QjwXpqRzAIj
+	l7xWEeN4XNpLiJNFyMpfKINFE=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3PzHkJx1rbKkoPQ--.7160S2;
-	Sat, 12 Dec 2026 18:54:29 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXr04FKB1rrN8WLg--.14015S2;
+	Sat, 12 Dec 2026 18:55:02 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: Srujana Challa <schalla@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
+To: Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>
+Cc: asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] crypto: marvell/octeontx - check array bounds before writing in ucode_load_store()
-Date: Sat, 12 Dec 2026 18:54:27 +0800
-Message-ID: <20261212105427.82898-1-junlin_0118@163.com>
+Subject: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
+Date: Sat, 12 Dec 2026 18:55:01 +0800
+Message-ID: <20261212105501.82997-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,83 +67,52 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3PzHkJx1rbKkoPQ--.7160S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWxJrW7Zr4xXr48Jw1kKrg_yoW5XF1fpa
-	93AayjyF18XF90kryrCrW8Crn8Jws7tFWfGrZ7KFn2yrnrJw1xXrW2y3WIgFW7WrWkAw1a
-	qay5Jry0qws8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNiSLUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wUluGsdJ+WdGgAA3c
+X-CM-TRANSID:PigvCgDXr04FKB1rrN8WLg--.14015S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww47Zw4xAr4rKryxKw1ftFb_yoW8GFy8pF
+	W5WayUCr1rtF4vgw1DuFWUW34aya92yrWjgw17CanYvr1DXFy8Z348WryYgFZ5ArZ5JFnF
+	vr1UA3Z29F45ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSHqcUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AYtwGsdKAapBQAA3n
 
-ucode_load_store() declares engs[] and ucode_filename[] on the stack
-with OTX_CPT_MAX_ETYPES_PER_GRP (1) entry each. The "se:" and "ae:"
-branches only check has_se/has_ae before writing engs[grp_idx], so an
-input specifying both engine types writes past engs[] before the
-post-loop check runs. Likewise, the filename branch checks
-"ucode_idx > 1", allowing a second filename to write past
-ucode_filename[].
+apple_soc_cpufreq_find_cluster() drops its reference to args.np via
+of_node_put() right after of_match_node(), then passes the same node
+pointer to of_iomap(args.np, 0).
 
-Guard grp_idx and ucode_idx against OTX_CPT_MAX_ETYPES_PER_GRP before
-indexing either stack array, and remove the now-unreachable post-loop
-checks.
+Keep the reference until after of_iomap() returns, releasing it on both
+the !match error path and after mapping.
 
 LLM assistance was used for code review.
 Runtime testing was not performed due to lack of the required hardware.
 
-Fixes: d9110b0b01ff ("crypto: marvell - add support for OCTEON TX CPT engine")
+Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- .../crypto/marvell/octeontx/otx_cptpf_ucode.c    | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-index c66cd3229..89b7773c0 100644
---- a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-+++ b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
-@@ -1351,7 +1351,8 @@ static ssize_t ucode_load_store(struct device *dev,
- 			if (strlen(val) != 4)
- 				goto err_print;
- 		} else if (!strncasecmp(val, "se", 2) && strchr(val, ':')) {
--			if (has_se || ucode_idx)
-+			if (has_se || ucode_idx ||
-+			    grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
- 				goto err_print;
- 			tmp = strim(strsep(&val, ":"));
- 			if (!val)
-@@ -1363,7 +1364,8 @@ static ssize_t ucode_load_store(struct device *dev,
- 			engs[grp_idx++].type = OTX_CPT_SE_TYPES;
- 			has_se = true;
- 		} else if (!strncasecmp(val, "ae", 2) && strchr(val, ':')) {
--			if (has_ae || ucode_idx)
-+			if (has_ae || ucode_idx ||
-+			    grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
- 				goto err_print;
- 			tmp = strim(strsep(&val, ":"));
- 			if (!val)
-@@ -1375,7 +1377,7 @@ static ssize_t ucode_load_store(struct device *dev,
- 			engs[grp_idx++].type = OTX_CPT_AE_TYPES;
- 			has_ae = true;
- 		} else {
--			if (ucode_idx > 1)
-+			if (ucode_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
- 				goto err_print;
- 			if (!strlen(val))
- 				goto err_print;
-@@ -1390,14 +1392,6 @@ static ssize_t ucode_load_store(struct device *dev,
- 		if (!(grp_idx && ucode_idx))
- 			goto err_print;
+diff --git a/drivers/cpufreq/apple-soc-cpufreq.c b/drivers/cpufreq/apple-soc-cpufreq.c
+index 7c50ce74f..63332f8bf 100644
+--- a/drivers/cpufreq/apple-soc-cpufreq.c
++++ b/drivers/cpufreq/apple-soc-cpufreq.c
+@@ -220,13 +220,15 @@ static int apple_soc_cpufreq_find_cluster(struct cpufreq_policy *policy,
+ 		return ret;
  
--		if (ucode_idx > 1 && grp_idx < 2)
--			goto err_print;
--
--		if (grp_idx > OTX_CPT_MAX_ETYPES_PER_GRP) {
--			err_msg = "Error max 2 engine types can be attached";
--			goto err_print;
--		}
--
- 	} else {
- 		if (del_grp_idx < 0 ||
- 		    del_grp_idx >= OTX_CPT_MAX_ENGINE_GROUPS) {
+ 	match = of_match_node(apple_soc_cpufreq_of_match, args.np);
+-	of_node_put(args.np);
+-	if (!match)
++	if (!match) {
++		of_node_put(args.np);
+ 		return -ENODEV;
++	}
+ 
+ 	*info = match->data;
+ 
+ 	*reg_base = of_iomap(args.np, 0);
++	of_node_put(args.np);
+ 	if (!*reg_base)
+ 		return -ENOMEM;
+ 
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
