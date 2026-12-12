@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086743;
-	b=KyGPgXYH7hkFwpbTb4eakBeF50xNlEYJLfo5LMqiU41z7lC+43nUEYdf+jJmKDzirEO4
-	 meMwdz+UGS5Qc2vsrYgbzd4p8LnkXN97Y9jpDVPJ8r1DFMg625fNmvPTGiRtxhI27a65f
-	 4zhG7S+CInl/AGP7o1+oGTkEIVUym5s0x8JaUzRH47b5V9YOTkqJ2VvNWQdW9GEwrs+R3
-	 ICojmRiP1gzs9BvnC61rNCchyNFsGyYqJAB148v+2lnNJPEG6dO1Xi7/4hqtZpNtB0ooG
-	 8iiXqwDfb+H5LAyQM6Kapb+a4b3qUUOkRNnk/N/Kxtm9EbdCEhW2cAz/st/peTdhLwg==
+	t=1797086762;
+	b=kl153MTxMQH5efdZDX7iP0oktu/g5FAAMQw3bvtp4mtsQ3uEi8/gbsYNQWzQHmqOZFKY
+	 J1dy3srVIB1KMc2/Y3REQkamfAJ2hnWaaFRVqVjpHiZFfAxVpW7OepQzTTsoa3ulUMb4C
+	 nmr0XOm7ofkuPBGHJ4Iuw3HeO0aczgJ3EMT6kzUJfam9/WiZTituQUVflRsqby7rQFDUZ
+	 oTMNF7nhw+zbW22FDeV9GPkr4f4sT3d8S+1Mg0pBv9x5hEHOFA10izNP1se1d8U/T00wr
+	 X93JDkmr4VoozgMuT629o13h4qWs5PZ6e0QpiSunwv2sW5ollQJKACq/LJjmo3hS6WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086762;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=LR5+M7Seu0Uyhk+IiBlLKJfG85di4PDuxvFfF/33sT4=;
-	b=wk6XtL+WhQCrda2kq8gew+noUKeY9/jNdJcAIuQo1zM8pwheboRVN8Q7cFNAxcD59PDW
-	 KPLjfylHT6UabB9rG1/EbY3H4vH5UTRyhxuy9AhD+y84dXH8f1elBxRdmE623Kc+3lA1V
-	 Kh05LxFdxdLnhdaC+XnrKU4gkJOr8VZAo5l8UDxbofDusO1SsHR7eucVTRXJsGvOFIS5C
-	 SwTGyz0Wa/7+OQCmpAbMfzvy08A8THW5VPogiHvlV7khwkPpE1M4ROSB4H7x1aFJMVWN2
-	 TalWyVcyO6idEn8MEnAdkHukOVrzmyfmXwlZLKjylqQMRME8GXr4+QIzwOx9z+asQAg==
+	bh=zkdWbqSmpr7J8kyqUMBQG2gT+XXLkvMnaL33Lk1VWKE=;
+	b=TlZYJTHUrzkjMp9k3HH0jTKaGHFQAWXIeKm7czm/h+bC3ctDiIWVpv/tGW+3y9C4YZmu
+	 35XkKi71GzlAQwDwShrX5GLkj1WCDoGVIMNWeQ5AGgefLPmhbWFfbcjoDC2fPNv5Z49qZ
+	 lC3pFVW3oA2o20UwbuKl+fwneeU8/+KTZBu6FDud8Gdrpw74mAedWdILbsgwoUSQS10y5
+	 bCm+txw27hDfAW7tgQCnhuODfxFiOxabTlpz7osh/xGRw/Gm3i0R27tJbvyTGEbK1g6Bl
+	 LKkQasLB0SEZYakQO/T8rkVGXFf3x0rccydUnbh7eLZmHYEPZkbG/9apparmNbQUK+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YBH0jKJ7;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RUu7qcEq;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A31A;
-	Sat, 12 Dec 2026 14:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E449606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664ED606A31A;
+	Sat, 12 Dec 2026 14:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 664ED606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YBH0jKJ7
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RUu7qcEq
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b0489bc;
-	Sat, 12 Dec 2026 22:45:38 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04b95a;
+	Sat, 12 Dec 2026 22:45:57 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vladimir Zapolskiy <vz@mleia.com>,
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
-	linux-arm-kernel@lists.infradead.org,
-	netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] lpc_eth: initialize NAPI before requesting the IRQ
-Date: Sat, 12 Dec 2026 22:45:36 +0800
-Message-ID: <20261212144537.3792475-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] dmaengine: mv_xor: initialize locks and lists before request_irq()
+Date: Sat, 12 Dec 2026 22:45:54 +0800
+Message-ID: <20261212144555.3793122-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,93 +56,90 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ab7785603a1kunmcdd0b346120393
+X-HM-Tid: 0aa26ab7c05503a1kunm1a3092801203b7
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSkweVhlCS08dHk9NSUpPHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0gYVktJTR5NTUxOTxlDTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=YBH0jKJ76GYy/HPy9g0hi5dtZasNul2PyAogWqSxSn+2FmrZaiPI9lFa7wxwXcfJQMGO3LaBOJyClcIUWtDcDvwB/ZvU1Eih3oLVlgH5jmusJqWpWCqQ9GGx1IBiFeJJF+h0l5bb1taHCyPF+X+p62PchXEYGFeTWmpktQFbJDY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=LR5+M7Seu0Uyhk+IiBlLKJfG85di4PDuxvFfF/33sT4=;
+	b=RUu7qcEqX2Ei1hjaEf/r3URitPR3sGyQRRTvCUwAVuPcTdOXz6452Hggo/xlyii6M4sLKc3jSomc1DxKUokvE0GMu2B5mO3zbyvounXx7wtmVqEBJiiz/+ljYiqoOvCVporhKkvIFi2APMP1GjqTTygDOBJmy/+ULNlnNLAsWyU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zkdWbqSmpr7J8kyqUMBQG2gT+XXLkvMnaL33Lk1VWKE=;
 	h=date:mime-version:subject:message-id:from;
 
-lpc_eth_drv_probe() installs __lpc_eth_interrupt() with request_irq()
-before netif_napi_add_weight() initializes pldat->napi.  The handler never
-looks at the interrupt status register before scheduling NAPI: it always
-calls napi_schedule_prep() and __napi_schedule(), so an interrupt that
-arrives between request_irq() and netif_napi_add_weight() queues a zeroed
-napi_struct whose poll pointer is still NULL.
+mv_xor_channel_add() requests the channel IRQ and unmasks the XOR engine
+interrupt before it initializes the spinlock and the descriptor lists
+that the interrupt path uses.  mv_xor_interrupt_handler() schedules
+irq_tasklet unconditionally, and mv_xor_tasklet() takes chan->lock and
+walks completed_slots.  If an interrupt is delivered in that window,
+lockdep reports the zeroed spinlock and the list walk dereferences the
+zeroed completed_slots head:
 
-__napi_poll() then calls n->poll(n, weight) from the NET_RX softirq:
-
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- RIP: 0010:0x0
+ BUG: KASAN: null-ptr-deref in mv_chan_slot_cleanup+0xff
+ Read of size 8 at addr 0000000000000000 by task sh/81
  Call Trace:
   <IRQ>
-  __napi_poll.constprop.0
-  net_rx_action
+  mv_chan_slot_cleanup
+  mv_xor_tasklet
+  tasklet_action_common
   handle_softirqs
-  __irq_exit_rcu
-  irq_exit_rcu
-  sysvec_irq_work
   </IRQ>
 
-The window is real: request_irq() itself enables the line (the driver
-does not pass IRQF_NO_AUTOEN) and the MAC interrupts are only masked later
-in __lpc_eth_shutdown(), after a sleeping dma_alloc_coherent().
+Initialize the lock, the list heads, the channel device pointer and the
+dma cookie before the IRQ is requested and the hardware interrupt is
+unmasked.
 
-Found by a static analysis of probe() ordering in network drivers.
-
-Move netif_napi_add_weight() before request_irq() and undo it with
-netif_napi_del() in the error path shared by all later failures.
-
-Fixes: b7370112f519 ("lpc32xx: Added ethernet driver")
+Fixes: ff7b04796d98 ("dmaengine: DMA engine driver for Marvell XOR engine")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on the v7.3 KASAN+LOCKDEP evidence kernel: before the change,
-3/3 runs of the unmodified module crashed as above; after the change,
-the same trigger delivered 1200 IRQ events through lpc_eth_poll(), the
-device registered as eth1, and no warning was logged.  Built against
-the v7.3 source (c03c1a14507d) with W=1 and default options, before and
-after the change: 0 warnings, 0 errors; checkpatch --strict clean.
+ drivers/dma/mv_xor.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
- drivers/net/ethernet/nxp/lpc_eth.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Tested on a v7.3 KASAN+LOCKDEP x86_64 kernel with the driver built as a
+module.  A virtual platform device and an IRQ injected right after
+request_irq() returns reproduce the window: the unpatched driver reports
+"INFO: trying to register non-static key." and a KASAN null-ptr-deref in
+mv_chan_slot_cleanup() from mv_xor_tasklet() 3/3 times; with this patch
+applied the same injection produces no warning and probe completes 1/1.
+drivers/dma/mv_xor.o builds with W=1 without new warnings and
+checkpatch --strict is clean.  Applies to b3b75d4f18c4; not tested on
+hardware, where the interrupt must come from the XOR engine.
 
-diff --git a/drivers/net/ethernet/nxp/lpc_eth.c b/drivers/net/ethernet/nxp/lpc_eth.c
-index 8b9a3e3bba30..d4b1efad11a2 100644
---- a/drivers/net/ethernet/nxp/lpc_eth.c
-+++ b/drivers/net/ethernet/nxp/lpc_eth.c
-@@ -1285,6 +1285,8 @@ static int lpc_eth_drv_probe(struct platform_device *pdev)
- 		ret = -ENOMEM;
- 		goto err_out_disable_clocks;
- 	}
-+	netif_napi_add_weight(ndev, &pldat->napi, lpc_eth_poll, NAPI_WEIGHT);
-+
- 	ret = request_irq(ndev->irq, __lpc_eth_interrupt, 0,
- 			  ndev->name, ndev);
- 	if (ret) {
-@@ -1373,8 +1375,6 @@ static int lpc_eth_drv_probe(struct platform_device *pdev)
- 	pldat->duplex = DUPLEX_FULL;
- 	__lpc_params_setup(pldat);
+diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
+index 92fb996f5b3f..e9bca5c038d9 100644
+--- a/drivers/dma/mv_xor.c
++++ b/drivers/dma/mv_xor.c
+@@ -1114,6 +1114,14 @@ mv_xor_channel_add(struct mv_xor_device *xordev,
+ 	mv_chan->mmr_high_base = xordev->xor_high_base;
+ 	tasklet_setup(&mv_chan->irq_tasklet, mv_xor_tasklet);
  
--	netif_napi_add_weight(ndev, &pldat->napi, lpc_eth_poll, NAPI_WEIGHT);
++	spin_lock_init(&mv_chan->lock);
++	INIT_LIST_HEAD(&mv_chan->chain);
++	INIT_LIST_HEAD(&mv_chan->completed_slots);
++	INIT_LIST_HEAD(&mv_chan->free_slots);
++	INIT_LIST_HEAD(&mv_chan->allocated_slots);
++	mv_chan->dmachan.device = dma_dev;
++	dma_cookie_init(&mv_chan->dmachan);
++
+ 	/* clear errors before enabling interrupts */
+ 	mv_chan_clear_err_status(mv_chan);
+ 
+@@ -1129,14 +1137,6 @@ mv_xor_channel_add(struct mv_xor_device *xordev,
+ 	else
+ 		mv_chan_set_mode(mv_chan, XOR_OPERATION_MODE_XOR);
+ 
+-	spin_lock_init(&mv_chan->lock);
+-	INIT_LIST_HEAD(&mv_chan->chain);
+-	INIT_LIST_HEAD(&mv_chan->completed_slots);
+-	INIT_LIST_HEAD(&mv_chan->free_slots);
+-	INIT_LIST_HEAD(&mv_chan->allocated_slots);
+-	mv_chan->dmachan.device = dma_dev;
+-	dma_cookie_init(&mv_chan->dmachan);
 -
- 	ret = register_netdev(ndev);
- 	if (ret) {
- 		dev_err(dev, "Cannot register net device, aborting.\n");
-@@ -1405,6 +1405,7 @@ err_out_dma_unmap:
- err_out_free_irq:
- 	free_irq(ndev->irq, ndev);
- err_out_iounmap:
-+	netif_napi_del(&pldat->napi);
- 	iounmap(pldat->net_base);
- err_out_disable_clocks:
- 	clk_disable_unprepare(pldat->clk);
+ 	list_add_tail(&mv_chan->dmachan.device_node, &dma_dev->channels);
+ 
+ 	if (dma_has_cap(DMA_MEMCPY, dma_dev->cap_mask)) {
 -- 
 2.43.0
 
