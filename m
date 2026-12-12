@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087639;
-	b=Vmww6EX/P3INwt9VMe/JOPttJYqxeWuhDgOVWYoWED6mdz738ZhTMPKYmOks+RgNu+lr
-	 VXbYJeBwK1tEzZiVgrI31CDKM1HIpXmyxiSMto4Z0oPxKmaUeuSZ/JHuTeWenPU/X+a2z
-	 npytCw3vjqn9MFaQ6NdmYbAOl4gnIkJveYsJzIZKjXp7ZDN6n1eXjRypWvamfuLu8aBP9
-	 6Nruxe3IkaB2gW7/b2OzAMkM3JgAUNCu5KiIwPEwuIbHratdbpmmEEmbh5+I2TtKn557O
-	 U7SlB4+I7zgTHwjn2tmgo0yr4KUBpqSc+A7YdZ9SAjbiVYXurbkoMKgogPvp5IiStHw==
+	t=1797087794;
+	b=CxJjfWq1QHqX+GDFH7cweKKAKG2q4rWzKLMCjUwOvF/Qf03AdZJE5S1e67+UZozTINzV
+	 9lM/1ylRgjdA1V4RtewhAnGt+KGWlLVSAWyzgXwByYQtRJiCX7Q3OQ8qFZCbMuAl2Tu9s
+	 jmIfwtnzws2fQ7bsVbmmUR1Nuh34F17lbOmx6z0F+Yw//ihEj7RRcjKWwALRhK33BEGl0
+	 H9vDLXUnbDp8Bkrq/mrkv5TWem7xyEE1zSUEvDzryfZUqj0G7PRCWkVKY2ssBiY3OsY07
+	 Hlic86TMk7RPEn803mtDBw4VKRHDrBfKfOgXbEGtDod8JDesluEJc6KFahjSvoMVdug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087794;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
-	b=gi2iBtjaxgp/bZ0PRRPhrmR9ZZzXXE2uGuFex5u6U8j+IG/Sagu3hdXmW/EtkYm/Mby9
-	 6/2/g8hpE2PaAiDv2U47qpvGI2A1FFawDoiNXuWk3W5r6AlWstuOy1GTuWcBJFnq2kUqc
-	 wsRETDlJjSkSOHIKzIPYYjTwpYs7Z5ScCUh/ePWpI1lwTiaPE/fUKvESSTUSRdNjReRoL
-	 2bvF9iuxQdvJ3vevfudNkaLsXOMVN5uRyrTH1tSu3Ip5+ZGm/IOVOP/hn44PxFs8SARNy
-	 dQMlym565L2RHqeOAsbN9PxjXWNMs33BzWsnxE3L+uRZ6qCsDWHZ0WNL+JX92NbwvBg==
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
+	b=fPXYz+hbotnI/qKLwaZGWGC5SzdHX12oZhGWANg+19AI96TRPndGKL4/k67Irl1y21s7
+	 FN8S8ceKmZ1coAHGYR4DKOBagbRZYkDumu0lF+B1NbCn6rtcIqRt6biazSn1RisZQmSJm
+	 0ZBFoPsGB12Xj6/R5m4azu9CzhD9ZCiFh6+MA+FFkTihCA5TUW8Mta+wxXNE4sPo0Q6Zx
+	 tBSM/3ZhpCdpV8x/2WZR/tceqV+SqmgkpvLA9bCMyLqyNqp0eLpAU9co1sF0uTgDAqLkO
+	 duGNoDpINrHoaptnigBgZ5rcSxeJRDEMMy1PhipuL9DViZ3SJpLYjZ2otyTJCK57J9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC362606A31A;
-	Sat, 12 Dec 2026 15:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC362606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5B3606A31A;
+	Sat, 12 Dec 2026 15:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F5B3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h1oSSCRb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b061899;
-	Sat, 12 Dec 2026 23:00:35 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b069369;
+	Sat, 12 Dec 2026 23:03:08 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Kees Cook <kees@kernel.org>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Dan Callaghan <dan.callaghan@morsemicro.com>,
+	Arien Judge <arien.judge@morsemicro.com>,
+	linux-wireless@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH] virt: fsl_hypervisor: initialize lists before misc_register()
-Date: Sat, 12 Dec 2026 23:00:32 +0800
-Message-ID: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mm81x: init rate control before ieee80211_register_hw()
+Date: Sat, 12 Dec 2026 23:03:05 +0800
+Message-ID: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,88 +57,78 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac5261b03a1kunm32ef0ca6120d4f
+X-HM-Tid: 0aa26ac77c3803a1kunm9740e851120ef5
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0tOVk1JT0MeSRkaS0xDGFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1KVhhLH0lOGkMeQ04YSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+	JKVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=h1oSSCRby1dIwCFjlZTxeCdi53yjMuhSSklXDt5G7eaDKRIUk9FU66+qskxjwTKnUyaDnL1dZj94c3xZtKnFGh514SB0n5yM+iRUOZOuoh1SZLA7d8av+zqBoLenG1qzSDPZGy1pTTCUeZYrr70ZevBw8t3Ug+miwL2+1zo+sQ4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
+	b=OLptHWLSu7vcg5C/eCf/Hc9E0ZSqRaw6xo6bxjQkEsUKpXO0mmFQn1Rb5gRP5N+aQ5nT+D+TaJE8WYR5k/TpoUpEPywOGiNpht2aJfE/QpppbD4KTBDYXBPmyBkxvW6Wjk33prTmqaablo/jLCRRLvVDY0GEctNXJ5IiBwY+Z6k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
 	h=date:mime-version:subject:message-id:from;
 
-fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
-db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
-device can be opened while both lists are still zeroed .bss.  The
-first open runs fsl_hv_open(), whose list_add() on db_list trips the
-NULL next pointer:
+mm81x_mac_register() calls ieee80211_register_hw() and only then
+mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
+work and the timer. ieee80211_register_hw() registers the wiphy and
+creates the default wlan%d interface; once it drops rtnl and the wiphy
+mutex, a station can be added through nl80211 while mors->mrc is still
+zeroed.
 
- list_add corruption. next is NULL.
- kernel BUG at lib/list_debug.c:27!
- Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
- Call Trace:
-  <TASK>
-  fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
-  misc_open+0x1a0/0x1f0
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  </TASK>
+The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
+the uninitialized spinlock and inserts a node into the uninitialized
+list. lockdep reports a non-static key for the lock, and list_add()
+aborts on the {NULL, NULL} list head: list_add corruption turns into a
+BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
+NULL pointer write without either.
 
-Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
-list head and faults as well.  Move both INIT_LIST_HEAD() calls before
-misc_register(); they have no failure path and no other initialization
-depends on their position.
+Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
+ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
+mm81x_rc_deinit(), so the moved initialization is undone there.
 
-Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
+Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/virt/fsl_hypervisor.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-driver was built out of tree from the unmodified v7.3 source, with
-asm/fsl_hcalls.h supplied as a stub and a test module installing a
-/hypervisor device tree into of_root; a kretprobe on misc_register()
-held the load for 1.5 s, and a process on the second CPU opened
-/dev/fsl-hv in that window:
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
+sources built out of tree and a software bus stub around the exported
+mm81x_core_alloc/init/register() entry points. The unmodified
+mm81x_core.ko registers under a 40 s kretprobe window after
+ieee80211_register_hw(), and a kernel thread calls the driver's
+.sta_state inside the window. Unpatched, 3/3 runs report a lockdep
+non-static key followed by kernel BUG at lib/list_debug.c:27
+(list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
+the same in-window call reaches the driver and returns 0 with no
+report. The changed object builds with no new warnings (default and
+W=1) and checkpatch --strict is clean. On master the patch applies with
+offsets; it was not built there.
 
-- unmodified driver: list_add corruption and the BUG above, 3/3 runs
-- with this patch applied: open succeeded, no report, 1/1 run
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The source builds with no warnings before and after the patch (powerpc
-cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
-checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
-unchanged and the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/virt/fsl_hypervisor.c b/drivers/virt/fsl_hypervisor.c
-index f472c94806da..fd47b55ab1de 100644
---- a/drivers/virt/fsl_hypervisor.c
-+++ b/drivers/virt/fsl_hypervisor.c
-@@ -824,15 +824,15 @@ static int __init fsl_hypervisor_init(void)
- 		return -ENODEV;
- 	}
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index 0fa80b1..4e0ee47 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -2374,6 +2374,8 @@ int mm81x_mac_register(struct mm81x *mors)
+ 	mm81x_mac_hw_scan_init(mors);
+ 	mm81x_mac_stale_tx_status_timer_init(mors);
  
-+	INIT_LIST_HEAD(&db_list);
-+	INIT_LIST_HEAD(&isr_list);
++	mm81x_rc_init(mors);
 +
- 	ret = misc_register(&fsl_hv_misc_dev);
+ 	ret = ieee80211_register_hw(hw);
  	if (ret) {
- 		pr_err("fsl-hv: cannot register device\n");
+ 		dev_err(mors->dev, "ieee80211_register_hw failed %d", ret);
+@@ -2381,8 +2383,6 @@ int mm81x_mac_register(struct mm81x *mors)
  		return ret;
  	}
  
--	INIT_LIST_HEAD(&db_list);
--	INIT_LIST_HEAD(&isr_list);
+-	mm81x_rc_init(mors);
 -
- 	for_each_compatible_node(np, NULL, "epapr,hv-receive-doorbell") {
- 		unsigned int irq;
- 		const uint32_t *handle;
+ 	/*
+ 	 * At this stage, we know bus and pager system interrupts are enabled.
+ 	 * Trigger the receive workqueue to drain any incoming chip-to-host
+-- 
+2.43.0
+
