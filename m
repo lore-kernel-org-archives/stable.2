@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061300;
-	b=2VlXWsWTR2F6J2bQ+mq9AVlOdZNzXBfmhB3fo1XL+5SXXDAI17xxIGU7cQuUxemzjlEk
-	 fc1xpPpSGr7aMlB1YOALK46hcqysUOwlPRRg313Z0TtOAn6wojvqvfoMa2zJNA5oh5ylO
-	 O1OGhqv1A10tE8Qe5WW/a2IDviFlMTHZQOqZR8M3QWykWqgXPZz/a73iX0Q3bpMe7TKVt
-	 Qo8gWsqG1c4y7eVYaP7M/v/2ZJ1EzX5qPwlVPLBcgSOIjIVFx5NcjVZZYI35MU04/trmD
-	 VIttOuGRTrNHb+Wr0K5mBmeMvwH5BnnUopMNDVlR1LS/OUXmip1hyCyDNv8m/qsCWPg==
+	t=1797061318;
+	b=zW4IaE0mjOAinGTICzLl3omgRgboKQHn6hArvyPIx6FNRtl6W20LFHNWmXv5V6/0RA78
+	 BagmyjNQT0ChsySJwoNGBxJRzsbA8eKtPjkICd8qaYhQAxXDbXAaFdrkE9e69VyQPgIKC
+	 L92goioWa7xrvB6+61P4MGu+0PJsMBf15PtRvCTvIpRfcIYJ9iVraJE0ov5DmeMVocylc
+	 eD1YcW467VWyvUa38CGueaZHZ+XmPyRsxu4taJOow0BMvA4LjjTdum+K06l6pDNdLuNo/
+	 m1oB9c1w5NQgoszTA3NrX3ynAWNkkpOMGQZDochcthi3ZtmCmUdOIGbl1/NGHNN1IAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061300;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=+PeY/wXZtChA0wCILuGKoRIcpqdQRcvJrlYRculVR9A=;
-	b=0IBEWhq2001i1Kh+MLC7NsQeW9I0Cjhi05SAdiCbPAkGpvx/sKImwQxp9HBBY0OcpLEC
-	 r71N9u79Y+6oBOhyxh8iGMAFzowxT3rrS+jY/XUprzA71WPCyK1eF83rI2/WDDwyDBcPq
-	 PCONuKQ7bwnLPY1btpzXInu1xKcm39k4sPjdu/OYzbfwRep7TSg/pP0hVzFEoTt/8YW/P
-	 0OUN2FeOezO3qVJxhikWo6C5AaTQPsg/vWxqQmVvxAoF2+5+JWSNp1ESZvceQeWfvY0qT
-	 9OdZWRuovdqZT7fpn2mzSicLlrOa1NrR68jWgr3kCNv9L5e3oVx/pz7yyr8n9BTMG3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061318;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=aOt+JAN5b6SWheuIXCCH5qLG5SwvdMH1N03opXcWWsU=;
+	b=FiXz/pC92bj3cgFCywSmnPcbHckgkyRfQq3P+8erbD35A57zDZl+/6uMR9JiNtA9mYkx
+	 DUbDjFK6uGhE9/QU715YKjGgk7C1mIH5cBtuHt5uf5hEMrJteroXeiQB5isf9Jem3KEH8
+	 c0MuQ0dowZPZvbXegcSBABcaO8ema6CAKe8AftCoD/ifdhh+2hK+eW+hhNrH1apiN9h6i
+	 bHVD0fRUaPaI3A/Xb69xISn08I2SIq/f3zVxTK3+z+SN8KAA1O3CZepDHfkw1WIYt53I8
+	 67XDpx9OErjaFDHg63DVTBtwtWBpJGSdUGNnDIJHuQkpAJeNDTLwvfz5P0Bw4hBQZbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=w6rz.net;
-	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=VKvxF2DG;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BVRENs9L;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6121606A33E
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:41:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6121606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27BD606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27BD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=VKvxF2DG
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id c8epx57O7OOJncHjZxiSlR; Sat, 12 Dec 2026 07:41:33 +0000
-Received: from box5620.bluehost.com ([162.241.219.59])
-	by cmsmtp with ESMTPS
-	id cHjYxIHZbxnYNcHjYxFVZT; Sat, 12 Dec 2026 07:41:33 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b1cfaad
- a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=yGsB9uhfIywJpVGAxqkA:9 a=QEXdDO2ut3YA:10
- a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
-	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+PeY/wXZtChA0wCILuGKoRIcpqdQRcvJrlYRculVR9A=; b=VKvxF2DGgMs3Dw5xapyXIeqCPm
-	LTpVBBNoSVA4Gg0huNEXnQF0LpD6KHN2/GgW61G/7XVs7ev4iIfFG0cufWUGPq086ovvKc2FmTXYE
-	KSma6o8s3Zwo0A8pzeB4fYddEnV2Yi5wuTua2602vFh58Xl7admmGib5BmWsUme40UwS2ualn5IT0
-	X6htW0Z/Bl3JGM2qAghTfC3GkFbS47F7fEP7SfLPj7rPQJXvt+k9s2HLYM40Nmp9UTiyZ092mXK9O
-	ZmtnNw1LeRuuvlZiuiytxEgVoIJxFOD6z/ElXig5VBX5SvTH3R4mLNZpxDkRP9HWmu3KuRZi7NvUX
-	zktNGwkw==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:34048 helo=[10.0.1.180])
-	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3)
-	(envelope-from <re@w6rz.net>)
-	id 1xcHjX-00000003dOK-3yNf;
-	Sat, 12 Dec 2026 00:41:31 -0700
-Message-ID: <4020587d-282f-4577-9a87-6c56c641eef0@w6rz.net>
-Date: Fri, 11 Dec 2026 23:41:30 -0800
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=BVRENs9L
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ac4e5a5;
+	Sat, 12 Dec 2026 15:41:53 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/arm/komeda: Guard sysfs show handlers against unbound device
+Date: Sat, 12 Dec 2026 15:41:51 +0800
+Message-ID: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,63 +58,138 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/588] 6.12.122-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105209.181041834@linuxfoundation.org>
-Content-Language: en-US
-From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261211105209.181041834@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - box5620.bluehost.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - w6rz.net
-X-BWhitelist: no
-X-Source-IP: 73.162.206.103
-X-Source-L: No
-X-Exim-ID: 1xcHjX-00000003dOK-3yNf
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:34048
-X-Source-Auth: re@w6rz.net
-X-Email-Count: 59
-X-Org: HG=bhshared;ORG=bluehost;
-X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAjVGm/awQlDQLlviSF/+PuO1lrRYuRW71ZXwRtN888akVcm+cjn5JB6pivwAs9XP5Bwn0/yf7xDcqM6SySMSdhFMXPgMonID3r2oSpVmadRcqa9r7We
- Yokv6wfU/ZmmnfNIrpKh7IUIUVOeCLd4q2J+C6fjjo3tEa+9EBMwi0tvJ5YDnwgIhzt0ZtClzmd6WA==
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2693381bb03a1kunm6671621410be93
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS04dVksdH05OHR1OSRgaHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=BVRENs9LIK6onfwb+zIoF9e+YSrcBL4+ynZboCJ44qGveCd/Lnz0Wyi8J+19wI4GTMZIfJgoiYt432uRp/4gFg71evWbR5Rbf6A3HH8KmCdVJpZacqm1CpE+UFEMkN+GNIEAusAQyE11HpKdjeh/8RZWipqLG/TiSaLc4TyrLjc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=aOt+JAN5b6SWheuIXCCH5qLG5SwvdMH1N03opXcWWsU=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/11/26 03:06, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.122 release.
-> There are 588 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.122-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+sysfs attributes from inside komeda_dev_create(), but only assigns the
+device driver data after komeda_kms_attach() succeeds.  The show
+handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+while dev->driver_data is unset or while mdrv->mdev is still NULL
+(the attributes become visible inside komeda_dev_create(), before the
+assignment that follows its return).
 
-Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
+A user reading one of these attributes during probe therefore makes
+the show handler dereference NULL: core_id_show() reads
+mdev->chip.core_id at NULL+offsetof(struct komeda_dev, chip)+4 and the
+kernel oopses.  config_id_show() and aclk_hz_show() have the same
+problem.  Observed on a fabricated Mali-D71 platform device during
+module probe:
 
-Tested-by: Ron Economos <re@w6rz.net>
+  BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+  Read of size 4 at addr 0000000000000014 by task cat/96
 
+  Call Trace:
+   <TASK>
+   core_id_show+0x1f/0x40 [komeda]
+   dev_attr_show+0x3b/0x90
+   sysfs_kf_seq_show+0x129/0x1b0
+   seq_read_iter+0x2a3/0x7d0
+   do_syscall_64+0x11a/0x610
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+  RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+  CR2: ...
+
+Return -ENODATA from the three handlers when the device is not yet
+bound, and set the driver data before komeda_dev_create() so that the
+wide window between attribute creation and dev_set_drvdata() is closed
+as well; clear it again on the probe failure path.
+
+Fixes: 26bd43a759963981ad685b3ed917abd9c41c65f8 ("drm/komeda: Build komeda to be a platform module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+
+Tested on Linux 7.4-rc6 (KASAN + LOCKDEP debug kernel, komeda built
+out-of-tree, driver unmodified, QEMU): probe is triggered by a stub
+module that fabricates an "arm,mali-d71" device tree node (fixed
+clocks, pre-written pseudo-MMIO registers) and creates the platform
+device; the race window is widened with a kretprobe module that
+busy-waits 1500 ms at the return of komeda_dev_create(), where the
+attributes are already published but the driver data is not set.  With
+the unmodified driver, reading core_id in that window hits KASAN
+null-ptr-deref in core_id_show with CR2=0x14, 3/3 runs; without the
+widening module the same read also faulted during probe in several
+runs (the natural window is short and other runs missed it).  With
+this patch the same read in the same harness returns -ENODATA and
+probe completes without any warning.  The patch was also git-am'd onto
+torvalds/master b83b037f934ea2bca81cc159e11e6814bb435ac7; a
+reproducer is available privately on request.
+
+ drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 13 ++++++++++++-
+ drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  3 +++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+index 1732f4574638..f5e33be46d69 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+@@ -58,6 +58,9 @@ core_id_show(struct device *dev, struct device_attribute *attr, char *buf)
+ {
+ 	struct komeda_dev *mdev = dev_to_mdev(dev);
+ 
++	if (!mdev)
++		return -ENODATA;
++
+ 	return sysfs_emit(buf, "0x%08x\n", mdev->chip.core_id);
+ }
+ static DEVICE_ATTR_RO(core_id);
+@@ -66,10 +69,15 @@ static ssize_t
+ config_id_show(struct device *dev, struct device_attribute *attr, char *buf)
+ {
+ 	struct komeda_dev *mdev = dev_to_mdev(dev);
+-	struct komeda_pipeline *pipe = mdev->pipelines[0];
++	struct komeda_pipeline *pipe;
+ 	union komeda_config_id config_id;
+ 	int i;
+ 
++	if (!mdev)
++		return -ENODATA;
++
++	pipe = mdev->pipelines[0];
++
+ 	memset(&config_id, 0, sizeof(config_id));
+ 
+ 	config_id.max_line_sz = pipe->layers[0]->hsize_in.end;
+@@ -90,6 +98,9 @@ aclk_hz_show(struct device *dev, struct device_attribute *attr, char *buf)
+ {
+ 	struct komeda_dev *mdev = dev_to_mdev(dev);
+ 
++	if (!mdev)
++		return -ENODATA;
++
+ 	return sysfs_emit(buf, "%lu\n", clk_get_rate(mdev->aclk));
+ }
+ static DEVICE_ATTR_RO(aclk_hz);
+diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+index 703ff7827835..e6231aefe412 100644
+--- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
++++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+@@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
+ 	if (!mdrv)
+ 		return -ENOMEM;
+ 
++	dev_set_drvdata(dev, mdrv);
++
+ 	mdrv->mdev = komeda_dev_create(dev);
+ 	if (IS_ERR(mdrv->mdev)) {
+ 		err = PTR_ERR(mdrv->mdev);
+@@ -100,6 +102,7 @@ err_destroy_mdev:
+ 	komeda_dev_destroy(mdrv->mdev);
+ 
+ free_mdrv:
++	dev_set_drvdata(dev, NULL);
+ 	devm_kfree(dev, mdrv);
+ 	return err;
+ }
