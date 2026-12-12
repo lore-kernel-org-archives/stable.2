@@ -1,52 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050344;
-	b=JVQ5yN0YC6LCIpzFu+ttLwjd3sdTIGy15sWCLo0KoHZkqB969KXa3YEeBq3FdFS1Ql4y
-	 QurJAsA3RAgp3Bgnay7C5f/fHpqnACmxFAk9avtEtEwhq4hAH5kxqOn1NefY81nGnDU94
-	 NXNpW+ER59YbUIaITR9xFiTsK6zICcK9NYNDMyW13fCP1/qmtoEmA7pMJy6+YOE10jW3K
-	 0UVyBX/9cgttU/dKXRBl5xoUybT+VQDK44fcrwLF4/gaXFejHn64yobgSNekO4dyUQo+H
-	 UjQG+BzF3BvKhHgyNH9p45yDhJn+B8c7D/81vDyaFaT3LQhJBIL9QWZyfQ2PzeQuXvQ==
+	t=1797050374;
+	b=BVs5m2IXjVgBQR1lBvV/HFMmcLxZL3leqtsVAE+z//Wyx2TAd1cYrTYPIleYz6W8Ab73
+	 Q4EcdF/hne2NHyzPVzm/ZXZ5NXPSq7S7F7bkwgutSgwob4prOvIXoKGQqys+NXpm2dtK/
+	 DZYyG5IXPHz9bzQLqEIPCGCvP1A6aTtgxhobbuOBroOjXMn0CtkfJGzJihBhuxVqnalGJ
+	 5EQ3bVEKPmiPUMC3+A9BYkwPr0qjJnuFeA9ItJS9CCqWCXuKU38HefaM2/1hTQSc+eb9E
+	 Vdd1ZT7q6ct8FhoN5DT/Wdevjsr4pAsjL4V1p7zRX3CYyqvBNhRr5MnpbCmWpwMHkGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050374;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=pKgwwRoyhjk1FVud9AiUFItJqi8HcbiKXO3XL881TFg=;
-	b=T8kXIs+bMr8MuPCWqRfLXxz5OR+OE6ScmAzdhOQ4481x7Yg9TeEjljX3CVP8qfPNKKYd
-	 FcRTdOKOWDJ5uOHkoV3NtV4h3/6Q1FQ+StxTbsgSSXf1c0maxYa0Wy+jsew3wAKIBtmUb
-	 DP3+YMigv7/pI0WP87ftCEQJcd/YGUeyRK5Uar96TYUt2rSdKB1nr5XXgkAk2UtyZfpnd
-	 DolU9QRxKW30lhcYZ6SDe00WZzZYhq/UDZxXg/RZmXHlJoHev05TdmqkhyKZo6oc7WpMi
-	 wRqM5VL8ZkAtOEe+yA6roomjgtiPAXblGp5Xzpy19cf7zPzrvj73JrLV+KfsOlkQ/wQ==
+	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
+	b=zL6j0p6O6zTq76K6u0grSlMB4hUIa8AHYBHyBoq5L9/7S7WqGiAi9xmkDWJmyRnlkHeu
+	 5M3o46ztb/s4RGCSWsmFLvwit0pV4EeiUjGOj9vMTVoBYAC3aWI+Bzza84k0yQxe30HA6
+	 M6geH0eRcPba+miWioZJsh70jCo6Dflr86xSJlq107zEkiiOSQ9R4/Ch2AxKa/wcjm80U
+	 CV2xtW758fuifncrO7UFEwzsFirIJ3/xFIwl3x9RqblE8dV6enGZJkxwAaAXG191r5QYx
+	 KRNTQoliEkZSNP4SYeWZlNfy7yyS4JiZIUu8F0RpY0mwScPBJfARlHHOeuV2xvpz+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=brilbldN;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB908606A31A;
-	Sat, 12 Dec 2026 04:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB908606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CD5606A31D;
+	Sat, 12 Dec 2026 04:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CD5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=brilbldN
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a7+a0Wdx
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa18f8b;
-	Sat, 12 Dec 2026 12:38:59 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa1aa1f;
+	Sat, 12 Dec 2026 12:39:30 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: niklas.soderlund@ragnatech.se
-Cc: mchehab@kernel.org,
-	geert+renesas@glider.be,
-	magnus.damm@gmail.com,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
+To: Vinod Koul <vkoul@kernel.org>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	linux-sound@vger.kernel.org
+Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: rcar-vin: set drvdata before registering the video device
-Date: Sat, 12 Dec 2026 12:38:57 +0800
-Message-ID: <20261212043857.2933026-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] soundwire: master: set md->bus before device_register()
+Date: Sat, 12 Dec 2026 12:39:26 +0800
+Message-ID: <20261212043928.2933393-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,98 +57,111 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688c0f9603a1kunmbfa000571032ac
+X-HM-Tid: 0aa2688c880903a1kunm1ff8584c103305
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0pOVk9DT00fHUlKTkhOHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHklDVhhMT0kYT0lJS0sfSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=brilbldNofpKMLZUFdmK9BRWPvxLY5yA1JmfWeD7NQIehsdmM52LcqlDm9aTOcrKHLSuj2SXSqQ2bsDHcbhoY31C9urLFf//rphC7IQbX1b3vU+Fmg+pRECmTWzHn8DiNbb6hkr1OPr+cUsmTYqwKGA5ZIrJaLKbyBHa7gx62xo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=pKgwwRoyhjk1FVud9AiUFItJqi8HcbiKXO3XL881TFg=;
+	b=a7+a0WdxXbeLSbX+S/WFH8+7CxKpKn03AOuwVDdYUELEH33YfWXe6M5OkTqSjVc4kB1zaNcvcYH+CqDMQQb3Ol2h+tdBp3WQbqFiC3Tk4oN1fos+EL6w0jJ/McTISMdn6c7z+Kx5F5IeumD662e4P3rB1qFZ58wf/OoWNkQR3ts=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=fip4vNV30ficohKf9Ica0ws3SyD9iiaZCqzMFJq/hU8=;
 	h=date:mime-version:subject:message-id:from;
 
-rvin_v4l2_register() exposes the video device to userspace by calling
-video_register_device() before storing the driver data with
-video_set_drvdata().  video_register_device() sets V4L2_FL_REGISTERED
-and creates the /dev/videoN node before it returns, so an open() of the
-node during registration passes the video_is_registered() check in
-v4l2_open() and reaches rvin_open(), where video_drvdata() still returns
-NULL.  rvin_open() then dereferences vin->dev, which is a NULL pointer
-dereference.
+sdw_master_device_add() attaches the master_node_groups attribute
+group to the device and calls device_register() before md->bus is
+assigned.  device_add() creates the attribute files and emits the
+KOBJ_ADD uevent before it returns, so the "revision", "clk_stop_modes",
+"clock_frequencies" and the other master sysfs properties become
+readable while md->bus is still the NULL returned by kzalloc_obj().
 
-Trace from a v7.3 KASAN test kernel with an unmodified rcar_vin module
-compiled on x86_64, where a stub module registers a minimal
-device-tree platform device and a fake V4L2 subdev so that probe runs
-through the async notifier complete() to rvin_v4l2_register().  A test
-module holds __video_register_device() for 1.5 s while another CPU
-opens the new /dev/video node:
+The show callbacks (revision_show() and friends) dereference
+md->bus->prop.* with no guard, so a read of any of these attributes
+during that window is a NULL pointer dereference and oopses the
+reader.  The attributes are 0444, so any local user who reads one of
+the new /sys/devices/.../sdw-master-N-M files in that window can do
+this; a uevent handler reacting to KOBJ_ADD lands naturally at the
+edge of the window.
 
- BUG: KASAN: null-ptr-deref in rvin_open+0x37/0x130 [rcar_vin]
- Read of size 8 at addr 0000000000000000 by task sh/80
- CPU: 1 UID: 0 PID: 80 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+Trace from a v7.3 KASAN test kernel with the soundwire-bus module
+built from unmodified sources.  A test module calls
+sdw_bus_master_add() for a platform device parent while a kretprobe
+holds device_register() for 1 s; the reader, pinned to the same CPU
+as the probe, reads the new revision attribute once the hold ends,
+while md->bus is still NULL:
+
+ BUG: KASAN: null-ptr-deref in revision_show+0x30/0x50 [soundwire_bus]
+ Read of size 4 at addr 0000000000000278 by task cat/80
+ CPU: 0 UID: 0 PID: 80 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
  Call Trace:
   <TASK>
-  rvin_open+0x37/0x130 [rcar_vin]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_sys_openat2+0xbe/0x160
+  revision_show+0x30/0x50 [soundwire_bus]
+  dev_attr_show+0x3b/0x90
+  sysfs_kf_seq_show+0x129/0x1b0
+  seq_read_iter+0x2a3/0x7d0
+  do_splice_direct+0xe8/0x160
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000278
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Move video_set_drvdata() before video_register_device().  The assignment
-does not depend on the registration, and on the failure path
-rvin_v4l2_unregister() only unregisters devices that report
-video_is_registered(), so the earlier assignment has no other effect.
+0x278 is offsetof(struct sdw_bus, prop) plus the offset of the
+revision field in struct sdw_master_prop, taken from a NULL md->bus.
 
-Fixes: f00add9655e1 ("[media] rcar-vin: add Renesas R-Car VIN driver")
+Assign md->bus before device_register() so the attributes always find
+the bus pointer set.  The assignment only needs the function argument
+bus, which is already valid at that point; the device_register()
+failure path only drops a reference and does not need changes, and
+bus->dev / bus->md keep their original position on the success path.
+
+Fixes: 7ceaa40b930e ("soundwire: bus_type: add sdw_master_device support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-
-Tested in a QEMU x86_64 guest on a v7.3 kernel with KASAN and lockdep,
-with the rcar_vin module built from an unmodified v7.3 source
-(CONFIG_VIDEO_RCAR_VIN with COMPILE_TEST).  Stub modules register a
-minimal device-tree platform device and a fake V4L2 subdev so that
-probe runs through the async notifier complete() to
-rvin_v4l2_register(), and a kretprobe module holds
-__video_register_device() for 1.5 s while another CPU opens the new
-/dev/video node: the report above appeared in 3/3 runs.  Three earlier
-runs with an older build of the stub showed the same crash signature
-(they carry an unrelated media_create_pad_link warning from that stub
-build).  With this patch applied, the same test showed no report in
-2/2 runs - the first open of the node lands inside the held window and
-the device registers normally after it.  checkpatch --strict is clean
-on the patch once the sign-off is added; the code is unchanged by it.
-The register/set_drvdata order is the same on master b83b037f934ea2bc,
-where the patch applies.
+Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel, with the
+soundwire-bus module built out of tree from the unmodified v7.3
+soundwire sources: a test module creates a platform device parent
+(sdw-stub.0) and calls sdw_bus_master_add() with bus->ops == NULL, so
+the master device and its attributes stay visible after the call
+fails; a kretprobe holds device_register() for 1 s and the reader is
+pinned to the same CPU as the probe, so it runs once the hold ends,
+still before "md->bus = bus".  On the unmodified module this produced
+the report above in 3/3 runs; with this patch applied the same test
+read the attribute normally, with no report, in 1/1 run.  The natural
+window without the kretprobe hold was not tested.  master.c compiles
+under W=1 with zero C warnings, before and after the patch; that run
+builds the single file and stops at modpost, so it never links a
+module, and the soundwire-bus module loaded in the guest was built
+with the default options.  On current master the order of
+device_register() and "md->bus = bus" is unchanged; on that tree only
+git am and checkpatch --strict were run, no build or runtime test.
 
 A reproducer is available privately on request.
 
- drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/soundwire/master.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-index 4961d28f42c7..ae562c3a2861 100644
---- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-+++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
-@@ -762,14 +762,14 @@ int rvin_v4l2_register(struct rvin_dev *vin)
+diff --git a/drivers/soundwire/master.c b/drivers/soundwire/master.c
+index 440bfc52ccba..4a75c6d9deb8 100644
+--- a/drivers/soundwire/master.c
++++ b/drivers/soundwire/master.c
+@@ -147,6 +147,9 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
  
- 	rvin_format_align(vin, &vin->format);
+ 	dev_set_name(&md->dev, "sdw-master-%d-%d", bus->controller_id, bus->link_id);
  
-+	video_set_drvdata(&vin->vdev, vin);
++	/* add shortcuts to improve code readability/compactness */
++	md->bus = bus;
 +
- 	ret = video_register_device(&vin->vdev, VFL_TYPE_VIDEO, -1);
+ 	ret = device_register(&md->dev);
  	if (ret) {
- 		vin_err(vin, "Failed to register video device\n");
- 		return ret;
+ 		dev_err(parent, "Failed to add master: ret %d\n", ret);
+@@ -158,8 +161,6 @@ int sdw_master_device_add(struct sdw_bus *bus, struct device *parent,
+ 		goto device_register_err;
  	}
  
--	video_set_drvdata(&vin->vdev, vin);
--
- 	v4l2_info(&vin->v4l2_dev, "Device registered as %s\n",
- 		  video_device_node_name(&vin->vdev));
+-	/* add shortcuts to improve code readability/compactness */
+-	md->bus = bus;
+ 	bus->dev = &md->dev;
+ 	bus->md = md;
  
 -- 
 2.43.0
