@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067180;
-	b=vPtakFjzPGOkNEFwIMbXn5JJRL0zkEV6kDKGk4YC0xks4Ggzt+vwblL2zmlo5L5tK05I
-	 ZwUkDuW/mkB2YfPLzDk/eHblxCU85UC+veD5zTzSR/0Vr/9cjL/MtiECJjRhUScsT+6A2
-	 IG5Z/a7D7VI8TYIWTWJ1QaoyvrBFDw55g5wb2kWzMvGeEq7rjcT/JdpRrMGSobQ/wKhVM
-	 vm7Fgd4MTJ8kCeTMwuY5CM6Il9JhiQ4fNpJpaG4sfPLcmk3tsiLPe+xa7LN549VIr71eD
-	 tpmtt4ebzCXuHjb5Bx/ZhvNFYAwJemrJP2wce8RsCPRhaTcllLWX67NNSOnO9+QgqLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067180;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lX5kBasp274FCmf/+t55YPWrDHP7/lr/GQW118sa+SY=;
-	b=3xU0sFoD8NmEyVSVP3TDZxoTOklI6HgTNQtAZV4PkBQhHoC8Yi37mQyXTq/8302eGl0K
-	 o+LvFOVS2Ivir8ka9gXNE77Vf0tzi7x9bOQrxpBhOHSgRYeaBBqGo+ls7cIas+4+2eUOi
-	 U+EeOysObdHNn69G4u6EFBSb5pVMwpk0dFlAf7Yg8uspoVd/WVACEcg7aB+OVuKWwhb5t
-	 RG++Ylv7/ElPBMLTMUK6QDHvE9mDwMdUJCn865giXHJobH1Y3Yy7W7w/DePgnBrcLJYv1
-	 hbeX06bCgh9AKHWi7A42tkewSSFIFjOFKx8E1jRswISM9PsvIkFMkMN9pfgFuZixHCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePX65mc8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797067950;
+	b=S9EvnNj0aBnX7Y61FJFi1LOXH34Ft8dqA9vEHEhrKUN0v0w6MVQ9bF8E+hVvm9xCOGh+
+	 Lvl9iizP8oU83mDEPOLa1GejPGr9HqbXwyUIJ2AdVRgxmq7KTzCPbd/6yyjs9ySvojiTf
+	 PeN2mbQ7NE6nOnYHrVETot96w47Wpj6UbvgOKiiW5noqtJG5td21ohzrf37wMCcXxwrz8
+	 JOwxbm/2t09/5EsuxBvvP28Po66RUeSnzopgUumxmTDhWvmIFAR7c0G42vZZP6jlNkBvk
+	 /wRzmpZ/YBs0EyxDTgbrZHvrFwyoUohzi7+yiYbwA8dUsx8hUD6yhJBwfOlWuCytsaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067950;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
+	b=BHvjMg95rN2aaTpvW+fBmuwfDQgXSt0zu4370OuazCcL8JAOusOTY1t4SC/852VtO2H7
+	 Rvs+c3V2JxlOQ0N1UAIz7A9z71eRNQFvnwwQRbQ+MkCuvVKBndu1s3j4Wkk5L2dda8Ohg
+	 1PIxltyhB03f/ViFSF61yvEM6jWjKAAwA/xnSYC5c3iRC71/eZzSvQgSLO7siY1NUORoP
+	 qX5gK9l3KyloVc/bStUZM7aGOkfKXnI8T7AJrRawipbKN/FP8tHvGFas03TjV24OcRLg8
+	 75TEfUjSnY3qxowbDQHEsvEno6LdQRF9vWMexKQIKUj5iYaQ9gsRmfWUDWVtPRvRCaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIawMqP1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95007606A31A;
-	Sat, 12 Dec 2026 09:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAD4606A32C;
+	Sat, 12 Dec 2026 09:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePX65mc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8A11F00936;
-	Sat, 12 Dec 2026 09:19:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIawMqP1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797067950;
+	b=tIZgvgMdTP6/8OIFIsGbFuF123WRZ/IdQXUenzgM4juXhP12vb9y4LAUzIbixKas6++j
+	 Kaf8dHqITTc0CqInq5XDyqWD8OYFmUU/1/tJkTuhMdY6qjhUAyWjHd4G8ay3OiHBCb94W
+	 ALIUMe1qK0HrGR7ARdVf8HugyNrILLHm4MyJ5aK72jKH8ll/hPFheSOAL+h9ZcKbauSeB
+	 O+n8lV/Qv2MQIWlMh35nA2bX4xxm0p+TARaWI423enO/toG4SBD6PXzff0ISxVf5M9MTW
+	 zO8TQuTFw6Fj7GfAdsoA4u8ysdplRXpMe+Gm8Bd2DMrjanqXNto8cUMr9cHDeLIGKmA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797067950;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
+	b=vIUroImB9LzcNK68FUEnpK+I7gW0L5i33SEX54M8EX4PvwZPMRJCNN8kpMDQx+H2MhTZ
+	 aI8PwSOZBsSMtDszI7Z5m49RizBhmK5vkvPbqHQyryKaDa7/Vb3+ATZkygplg0hFQBZmU
+	 oYZFs1nQLbjmqgOhqZ8QkqHZ+QWluROjufxktvZmL9am1d60/5B+2B3KjUkyYNEPXP1F6
+	 cMUicluICtNPLQXYOfwTh5rpuZXBEDxUeihqXOssX22/ffgOhSEtwzANYMKCU4w28FYtC
+	 2D2ZHWRz8WRxeO+Lli8I4QYaMABt7Ve3GdAWq+aK/GddRt/7MocSekgWjrJhHPAkxcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7B6CB1F01562;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067180;
-	bh=lX5kBasp274FCmf/+t55YPWrDHP7/lr/GQW118sa+SY=;
-	h=From:To:Cc:Subject:Date;
-	b=ePX65mc8AQyrkEI14RPE6QUz00ikw6IjiB5OMFH5Bh6vAPVNaiLGF7vTfFynTUXTO
-	 Sg2kA819z9CsulVYTXEZtH/p2GlXR68dBSLYvsP8al97QRSLlHnFHnynO5JBvWYr8L
-	 zBxaqkdJNA7BsytdEX82wiUMGWCeWNOhyXG+jJNmNRbbiUq2PFEYd3UD5f8uwheXXk
-	 3+M6YtCV6OZaJjLHZAwvS8tajLZSRnLhsbTO2uEk0ExJYQTHoax1GuKUEDrsaMq+qS
-	 sgl27dM3xzDErB/QUDW2KTbhAe4PbDLFPEzd42N3+mdTinuk2A+OEl9BL1Of5CLPWn
-	 a70Chr/FqKKFg==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	david@kernel.org
-Cc: hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	yuzhao@google.com,
-	kaleshsingh@google.com,
-	mason@kernel.org,
-	stable@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-Date: Sat, 12 Dec 2026 17:19:33 +0800
-Message-Id: <20261212091933.58467-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	s=k20260515; t=1797067950;
+	bh=mBmLvorTJtcWBG8vymKyojIrz6XohWpGB0Z6zkE3D8U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HIawMqP1MqTHk04O3RLysZZIAbIXwbF5oVkMG3g3u3sPVR2zN+J+NWUrgY6+hbG+T
+	 sCp0G5L4a/RALvrceK6z+iuAvnM+gOhzZOYy1AVbLu3hux3J/6kSxXLKU1crpDPYty
+	 Et1vIbCbkYLCD0nb39NWqR0HU5JdSD7gaDTDBKguZtJclmL6Uuc04/nME+ktKWsI1+
+	 MwwfLtBUQMRxukSCZppRBnimNCw1cVXsdqroUWGkE8oQuVhyTnhxhma5kdI6CEHMr0
+	 V26+uUI46LAgxApd2ECm8Dg0DVt47sTUcD9oevB4YZ0+zs9x+o1XjUlJTFpSViy8Cu
+	 MX1CMOeIsQerg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0470552D85;
+	Sat, 12 Dec 2026 09:32:29 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Date: Sat, 12 Dec 2026 10:32:26 +0100
+Subject: [PATCH net 1/4] net: mctp: pin bound socket with
+ refcount_inc_not_zero() in lookup
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,69 +83,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-net-mctp-core-v1-1-3c9878fbb4fd@microsoft.com>
+References: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
+In-Reply-To: <20261212-net-mctp-core-v1-0-3c9878fbb4fd@microsoft.com>
+To: Jeremy Kerr <jk@codeconstruct.com.au>, 
+ Matt Johnston <matt@codeconstruct.com.au>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797067948; l=3496;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=J8KNr3NX/umnzr9hhfg8iKuL644Hf3Kua+EOR+ov6oo=;
+ b=/surAix/ZEeR8sPcnnmQREIbnaPeyuj3fAqw6wc2Iw/5xqhtU+lVwj2zYeRbUt7wj7ql4eT93
+ qq9IrL1YgS+CVn6G+QTaVpJZJVhrX91osJOFrWx+Y/qyvg5+83aW30D
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
+Content-Transfer-Encoding: 7bit
 
-From: Chris Mason <mason@kernel.org>
+From: Felix Marti <felixmarti@microsoft.com>
 
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
+mctp_bind() sets SOCK_RCU_FREE so mctp_lookup_bind() can traverse
+net->mctp.binds[] under rcu_read_lock(). When a bound socket closes, an
+RCU reader in mctp_lookup_bind_details() can load sk from
+net->mctp.binds[] just before mctp_sk_unhash() removes it and observe
+sk->sk_refcnt == 0 after sk_common_release() drops the final socket
+reference prior to RCU grace-period destruction.
 
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
+mctp_lookup_bind_details() currently returns a matching mctp_sock
+without checking or incrementing sk->sk_refcnt. A single-packet message
+can then queue onto a dying socket instead of falling back to a wider
+live bind, while a multi-fragment SOM message passes the zero-refcount
+socket to mctp_key_alloc() -> sock_hold() (and subsequently
+mctp_key_unref() when mctp_key_add() rejects SOCK_DEAD), triggering
+refcount_t addition-on-zero and underflow warnings (and panicking under
+panic_on_warn).
 
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
+Acquire a reference on the matched socket via refcount_inc_not_zero()
+inside mctp_lookup_bind_details() (continuing the widening-scope lookup
+if sk_refcnt is already zero), and release that reference in
+mctp_dst_input() once sock_queue_rcv_skb() or mctp_key_alloc() has
+completed.
 
-Nothing points to walker 2's filter after that, so it is never freed.
+Discovered by an AI code review agent and drafted with assistance from
+GitHub Copilot (Claude Opus 5.5) while auditing OpenBMC MCTP socket
+teardown; the live RCU unhash race window was not triggered directly,
+and the fix was validated on net/main with the in-tree KUnit test in the
+next commit, which forces sk_refcnt to 0 on hashed sockets (all net/mctp
+KUnit tests passing under ARCH=um CONFIG_KASAN=y and ARCH=arm
+CONFIG_PROVE_LOCKING=y; reverting this fix under ARCH=um triggers the
+refcount_t addition-on-zero and underflow warnings).
 
-The fix used here is to call reset_bloom_filter() before dropping
-mm_list->lock.
-
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+Fixes: 833ef3b91de6 ("mctp: Populate socket implementation")
+Fixes: 52024cd6ec71 ("net: mctp: Set SOCK_RCU_FREE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[Barry: Clarify the patch title to highlight the memory leak]
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- The patch was originally proposed by Chris and passed on to
- Kairui and Barry by David.
+ net/mctp/route.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
- mm/vmscan.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..73ec56bdc4eb 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_walk *walk, struct mm_struct **ite
- 	if (*iter || last)
- 		reset_mm_stats(walk, last);
+diff --git a/net/mctp/route.c b/net/mctp/route.c
+index 96fd75ea791b..1a3c8f6fa488 100644
+--- a/net/mctp/route.c
++++ b/net/mctp/route.c
+@@ -72,12 +72,16 @@ static struct mctp_sock *mctp_lookup_bind_details(struct net *net,
+ 		if (!mctp_address_matches(msk->bind_local_addr, dest))
+ 			continue;
  
--	spin_unlock(&mm_list->lock);
--
- 	if (mm && first)
- 		reset_bloom_filter(mm_state, walk->seq + 1);
- 
-+	spin_unlock(&mm_list->lock);
++		if (!refcount_inc_not_zero(&sk->sk_refcnt))
++			continue;
 +
- 	if (*iter)
- 		mmdrop(*iter);
+ 		return msk;
+ 	}
  
+ 	return NULL;
+ }
+ 
++/* Returns a socket with an incremented refcount; caller must sock_put(). */
+ static struct mctp_sock *mctp_lookup_bind(struct net *net, struct sk_buff *skb)
+ {
+ 	struct mctp_sock *msk;
+@@ -436,6 +440,7 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
+ 	struct mctp_sk_key *key, *any_key = NULL;
+ 	struct net *net = dev_net(skb->dev);
+ 	struct mctp_sock *msk;
++	bool msk_held = false;
+ 	struct mctp_hdr *mh;
+ 	unsigned int netid;
+ 	unsigned long f;
+@@ -503,8 +508,11 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
+ 			}
+ 		}
+ 
+-		if (!key && !msk && (tag & MCTP_HDR_FLAG_TO))
++		if (!key && !msk && (tag & MCTP_HDR_FLAG_TO)) {
+ 			msk = mctp_lookup_bind(net, skb);
++			if (msk)
++				msk_held = true;
++		}
+ 
+ 		if (!msk) {
+ 			rc = -ENOENT;
+@@ -623,6 +631,8 @@ static int mctp_dst_input(struct mctp_dst *dst, struct sk_buff *skb)
+ 	}
+ 	if (any_key)
+ 		mctp_key_unref(any_key);
++	if (msk_held)
++		sock_put(&msk->sk);
+ out:
+ 	kfree_skb(skb);
+ 	return rc;
+
 -- 
-2.39.3 (Apple Git-146)
+Git-157)
+
 
