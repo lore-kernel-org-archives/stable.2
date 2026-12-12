@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797093380;
-	b=eA5HczoDNVla0WWUBvTjQbC+y+kGyplLw7R+mHLA5x+Zt0LKI5GOcQTpRbwNoLnYBcBu
-	 sMPD7we4v4kzLFiOAOEF+D9xZx7DSNVZ4O6xza9BRdh70sPXmrc6jB6WiTwncbFEn6EJK
-	 KXGBKmSaXTN1ihwqBakAFq2/787pBcbrXzrR094WWDSowQ5x2tKMO/MnMGcGZPYoJ4Ek3
-	 xbMGTvDgLZKdwUrGPbuIj1QWV3XdhC0W/H5angyZKqaZ4OnNfLskaCGdGxR37LJcFKx9c
-	 d2BJ9t+iqm1iGOUhnqVzh897lo0Q85p1eOvbTuQg1l9G4l+rkQWVgd8XVttNprOFFkw==
+	b=gUJCpwvG9sFErrRW9xCFzJ0INIdq8I+0eaexoEKlREQ0jUgBkquu4vxibRVz+m/co/v6
+	 sP3u6SPaGNI2L6ZVha/q2Lwsw5sknli6Ks9RbYlWRuLesMITWOBD6g7ZQGXLK0k3yXJjo
+	 AvB27cJ5QdsYV3DvGyFUtdbHugyxyzFn7VMEeBkAZg/oR9Ryk1PXtGE6ISR1oK4xtnxOM
+	 Tv6Lx2RI/lwS4xg6NgvTpiOcZ+N1VSB0tUiIcQNpUn6uEx3l+4vjIoZ1Zd/PTrmicbKa1
+	 h542ShYn1J6TsIq6tbEenKleZce/Bkauq9UhjnAvjkqlniTgJ/Srp47p4aOwZiaAE0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797093380;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Je0PROKHcv5NSXN8XBBrAbpVgunRRJdlTFSOtZvrK8c=;
-	b=qIz7Lmvq/+UB8TTOoSC7K+LMh2QTp2dTcNWUnwnmB1OmmYUSxB9MTSctpKKmakpFPnI/
-	 fJR8rPAcnVsT/6wVOy6rm7lKz/bKSErnkKVufGFu0tTTxKbUZujjSj9a6w5kVkCNsblcy
-	 O00wgPQy3nSTG+EU5ZkJXatabG8TuM+ckV0XlVZ8wmgvctTw8nDabD/SPGXONa3WZM5o/
-	 d8fO6a93V3eJ9QhGEaSg6b14K9AX1S5VFlM2RTRr/T6sq/u4st2rlmjkkJARRI2NXacNY
-	 DIbCzl8FIhCl7++dA9JLYiSDnFvQ4Vc2uLwPrjpqxAwICHu1X+REwc72IuO68KqSo0g==
+	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
+	b=yl3gcsjrxynPGe+nFW8Oj1Zf6xl0Kjq5ZkmBehOtHPZ4ngUGzj/gjpZ2lK7eiv1DHSMP
+	 qn+zLfbDHfl3hR84dMNXXFCkVPl0Zf9Vfrl/rY5/uIv9vkBdlSJESb8pZYGyOvwY5FPgo
+	 eee+ZGxET7qk5ZUauRs1j8zJFVE/pdvfESCeYNPxMBcFnt5KHw0hQZ5HRFaC9QE/NFBXs
+	 OhDF41YJnHhmCYGiBuR/ZWGbUtjLs6EllyKUfZPwF18oEwuevGTiMolh8W7GyFiSEL9LA
+	 WvshJALPKki0zlxZbkQZta7YaP0g7iQGWUkULgmp91v47TRZ8/rHTVmsxugDho2ij+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaICGSwo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1iC4VDN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170B0606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9A9606A32D
 	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaICGSwo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1iC4VDN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797093379;
-	b=vf3GHe/BO0J3RJ5rXbsWXMKskoWN2dkBeUlC7ADRZ1FgxqjkoEwOxCJVi4+mFo56JgAu
-	 9205LC+ifTheWAomwcnH8qH2UroJQt1UPlsEo2AQ/rlT6luk7QDdfcvMBr+jCB2eIe6bu
-	 AzcfMlitdUubEDxA3X5gODVtK5Oo2+zj+7JUXUZ1PUBqVzfrwOfXzOw0onV87VDXR3p0L
-	 pYwLtYrAhnUYgqTgLyYoPxPtzSzJC8ka5T2LZUrmGO28rUhAIPXnxIWzZr0c6IpgKJLZC
-	 OGKRoZfFzjm2TJHCUw1DMzAuIiSr9UkK0tKGuvadB361gsO1Tg2ifjERgX5fH1gsjaQ==
+	t=1797093380;
+	b=qzERFE+r6GYxsox3+yOkN86rMWLvaBBOhIC8zrM2f/bOQXG2u2eyNHfzkFqKBIA8bmJI
+	 sGsmlri7q2KSWSbKuUrakqqLUP1d0Qjqv/Nm0WXO8JgyoeqZXdVBpvT1uySfD64riQEo9
+	 0SvBHT3Tok+DtHSiUnjZ4M4nF9g8ThywqgUjy+o+kGYNv0gbRFSCeR7XnPMUQ3G3blxZL
+	 cqs+9n+Culb/QfIib/u72v42Tte/MJH4D5Oy/2+Gvm87yH4ADxs0lXXNZSJgetAaa8c29
+	 hqhp061S2XxLVLhTTS26nt11weti5y6FpMbJLM5XunNzGy/gFAQirnjjwwMP7+rNI1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797093379;
+	c=relaxed/relaxed; t=1797093380;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=Je0PROKHcv5NSXN8XBBrAbpVgunRRJdlTFSOtZvrK8c=;
-	b=FLS7fG0RIpM2g9JtFuLRt5kdm087IJtleZxwi8FrVqm3qOJab0QXCqz2E+rJ90VCzgZ9
-	 NbiSgt/oZ/W313SueNcTUyzXhHWUXA1KI4jPD6JKCsB3fI9+4vczMDLlUmAzpSY9zLNlr
-	 sg/13m/DXpIssnR/BhB/Iu/MraEp2e3CVrGmzG4FIkLpdmotM/CT2hMGnvbsA4MzPD1GG
-	 HTRj/HlKWPxhdzIev3C6FSc6GcdiTm9qkmH9UankaMKkLeGAz/S3IJcnoKrHDg4isk0pn
-	 RoUqSa8RBcembpwHlcfkwbBXOTAnWKMMbQZgaAiho/EnOwk9SCTQnrwgZGr5S/5DuZg==
+	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
+	b=qtSMZDj3hknSPgsUTeDISQHA7pEHxBaNVVscTk58ZfI+q6IGWa5+hNSDDPFacJHgy+2k
+	 auvHppbLbeoaCj7BbwOgMMQvtLLC6xEo1hgu40T3CWVAPROecEyUqwotN6YxsQLk9io6B
+	 p5q9bKOcIu2m8E/hZ+wKEoc6U5FmemsP0tgz2aC3Vuz0siEFEJLLMply9oMzqDq4GFrBl
+	 FIsKV3dE1Ie8qxkBEZo8ctj3VwZ/X9YbdPhZpYz1WRo/YRMTWyQ24bdt9kN3FIqhTyr8D
+	 ZFP27NYfx6HcuSXbrC8pybBB6jNJVnYJ4ewoy9M+JYYJu17GY0RyQNe51C4+5FCpcDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6293F1F01562;
+	by smtp.kernel.org (Postfix) with ESMTPS id 988251F01564;
 	Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093379;
-	bh=Je0PROKHcv5NSXN8XBBrAbpVgunRRJdlTFSOtZvrK8c=;
+	s=k20260515; t=1797093380;
+	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TaICGSwoBsKgiZSjmB/JKTiJ3lvp39z6stauKZiO5OVMD04s78AGEEQrdXMwBh7YH
-	 kw70IQDnqL+VaPzxb9bMF2aRtVnhPFEfvTtLy2pNwuxsoYtowt4MkwpamiJW6IpLVi
-	 UpNrcw/h3M7L089N5Rz1jQPTgct19taASo7+Kvy5ISEg6WRFHydvHhjawAOW+PB5tT
-	 cH77On+KaYc5q2Or3WvogRifbHXR9WfpUiaim03t5FlfDKeg+OqPF++JSKOXoiCBnI
-	 iMr3CW0hWIdxvsgo7IToNG4NBbn70A4cA26ADHWm4sXr9WmAeTVqM2FiEfBSkB67/1
-	 buG8aZSMC65dg==
+	b=P1iC4VDNhGrSBz9dpBARmdKfRVjIwBvvelNb0QMwF3lKWSVZUTWuVX85Qdbgj0n7N
+	 uDXVZpe2+RbiZ56jXVRNJnbRTOUcYh2FiK6Icbvr5Gi/e7SEB7ZZmfJ9TXiElhb2E9
+	 rw0ptL0uZOMtjbMXRJYXeka0ZWwiHczryMUXBB/vuvaZVmiA47dBp/qcRoqlOyjkZX
+	 KupKEHMYk5/wXo0EQI3ssskJWThbbgU5QN7AsJU/ypKhVVR8tmygHPXM5iPaDwom1l
+	 Ka9Mq2QTzUHX2MY/RL21Um/nontXfLE8U5lX5Ds1inw0dXwHFIJlft6JVW4VCgxwvj
+	 60E44S8WDw11w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E36D752F93;
-	Sat, 12 Dec 2026 16:36:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2557E52F98;
+	Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:27:45 +0000
-Subject: [PATCH 6.12.y 1/2] drm/v3d: Fix return if scheduler initialization
- fails
+Date: Sat, 12 Dec 2026 16:27:46 +0000
+Subject: [PATCH 6.12.y 2/2] drm/v3d: Serialize the scheduler timeout
+ handlers
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,18 +85,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261212-v3d-612-v1-1-7c9ae84142aa@certik.com>
+Message-Id: <20261212-v3d-612-v1-2-7c9ae84142aa@certik.com>
 References: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
 In-Reply-To: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
 To: stable@vger.kernel.org
 Cc: mcanal@igalia.com, mwen@igalia.com, itoral@igalia.com, 
  dri-devel@lists.freedesktop.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=1688;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=5388;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=Oy+Q8+jLRfFbUbgGMfN7/h/NKcz5ld0aanDsKaBMAnE=;
- b=2sa3CLz+R/3uWYfmZLu/3bcKQ4BRM72ys6RZQSvTdmDEFEA5DbDhepslucp1wyLyiS9OaPGnW
- B11m+PQAlrjD4bCLBqwRt5H7fEC+yz+iLkJFN82rl7x/FkQsF03RR4k
+ bh=hDcdFN21DLT2kWaAqlRq90Ig+PDMGJAkWPh54exZVZE=;
+ b=wR6HNfXcpPREM+JZ9lx2lkUQLFbbGC74kZWap8H0CNRmNaUx8/etyW4A9wTFN3fvVC/PvYc1s
+ FkaTCldjwR6AiUoJ48kVYtwZz4R5/95qQj4bqpl6mHcRV7Zmj+qjdfe
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -106,20 +106,64 @@ Reply-To: dickson.wu@certik.com
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit 56cf76ed784fe5347c9305f7f0f3d0f9cb8d8a3b upstream.
+commit 4da94744707b27a3ae1197bdd7127da4505dc5b1 upstream.
 
-If the scheduler initialization fails, GEM initialization must fail as
-well. Therefore, if `v3d_sched_init()` fails, free the DMA memory
-allocated and return the error value in `v3d_gem_init()`.
+V3D exposes several independent hardware queues (BIN, RENDER, TFU and
+CSD) but has only a single, global reset. A timeout on any one queue
+therefore has to stop, reset and restart the schedulers of every other
+queue as well. That makes concurrent timeout handlers unsafe.
 
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+`reset_lock` was never able to make them safe, as a driver-side lock can
+only cover the driver's &drm_sched_backend_ops.timedout_job callback.
+The scheduler handles the timed out job and its pending list around that
+callback, outside of the driver's control, so a global reset triggered
+by one queue can still interfere with another queue that is in the
+middle of handling a timeout of its own.
+
+Consequently, if a reset happens in the CSD queue while a CL-intensive
+application is running, the global reset stops and restarts the CL
+queue's scheduler while that queue is handling a timeout of its own. As
+drm_sched_stop() and drm_sched_start() subtract and add the credits of
+every job sitting on the pending list of the scheduler they are called
+on, and as the CL queue's handler concurrently takes its job off that
+same list and puts it back, the stop and the start no longer see the
+same set of jobs. The CL queue is left with more credits in flight than
+its limit:
+
+[  327.302739] ------------[ cut here ]------------
+[  327.302744] WARNING: CPU: 2 PID: 43 at drivers/gpu/drm/scheduler/sched_main.c:102 drm_sched_run_job_work+0x238/0x4d0 [gpu_sched]
+[  327.302884] CPU: 2 UID: 0 PID: 43 Comm: kworker/u16:1 Not tainted 6.18.39-v8-16k+ #3 PREEMPT
+[  327.302889] Hardware name: Raspberry Pi 5 Model B Rev 1.0 (DT)
+[  327.302893] Workqueue: v3d_bin drm_sched_run_job_work [gpu_sched]
+[  327.302984] Call trace:
+[  327.302987]  drm_sched_run_job_work+0x238/0x4d0 [gpu_sched] (P)
+[  327.302997]  process_scheduled_works+0x180/0x3d0
+[  327.303010]  worker_thread+0x268/0x3e8
+[  327.303016]  kthread+0x140/0x250
+[  327.303022]  ret_from_fork+0x10/0x20
+[  327.303031] ---[ end trace 0000000000000000 ]---
+
+From that point on, the credit count of the CL queue is broken, causing
+a complete GPU hang and UI freeze.
+
+The DRM scheduler already provides a mechanism to serialize the timeout
+handlers of different schedulers: an ordered workqueue passed as
+drm_sched_init()'s @timeout_wq parameter. By default, each scheduler
+queues its timeout work on the system workqueue, which runs the handlers
+concurrently. Give all of the queues a shared ordered workqueue instead,
+as recommended by the DRM scheduler documentation for hardware that has
+distinct queues but resets globally.
+
+Cc: stable@vger.kernel.org # 6.15
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20240923141348.2422499-4-mcanal@igalia.com
+Link: https://patch.msgid.link/20260728-v3d-order-global-reset-v1-1-e47be838158d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-Prerequisite for the next patch: without it, 6.12.y's v3d_sched_init()
-would drop the error if allocating the ordered timeout workqueue fails.
-Applies cleanly.
+Upstream tagged this for 6.15, where 35e4079bf1a2 ("drm/v3d: Add job
+to pending list if the reset was skipped") brought in the race. 6.12.y
+has had that change since 6.12.29 as a5f162727b91, so it is affected
+too. Applies cleanly.
 
 Tested on v6.12.121: allmodconfig W=1 build (COMPILE_TEST, DRM_V3D=m)
 of drivers/gpu/drm/v3d, base vs patched, no new warnings. Boots under
@@ -130,24 +174,61 @@ The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- drivers/gpu/drm/v3d/v3d_gem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/v3d/v3d_drv.h   | 6 ++++++
+ drivers/gpu/drm/v3d/v3d_sched.c | 9 ++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/v3d/v3d_gem.c b/drivers/gpu/drm/v3d/v3d_gem.c
-index 175304977daf3..a94faf42d9b3b 100644
---- a/drivers/gpu/drm/v3d/v3d_gem.c
-+++ b/drivers/gpu/drm/v3d/v3d_gem.c
-@@ -294,8 +294,9 @@ v3d_gem_init(struct drm_device *dev)
- 	ret = v3d_sched_init(v3d);
- 	if (ret) {
- 		drm_mm_takedown(&v3d->mm);
--		dma_free_coherent(v3d->drm.dev, 4096 * 1024, (void *)v3d->pt,
-+		dma_free_coherent(v3d->drm.dev, pt_size, (void *)v3d->pt,
- 				  v3d->pt_paddr);
-+		return ret;
- 	}
+diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
+index a15a17a4dbc6e..cf2b8f24b96cc 100644
+--- a/drivers/gpu/drm/v3d/v3d_drv.h
++++ b/drivers/gpu/drm/v3d/v3d_drv.h
+@@ -167,6 +167,12 @@ struct v3d_dev {
+ 	 */
+ 	struct mutex reset_lock;
  
- 	return 0;
++	/* Ordered workqueue shared by every queue's scheduler timeout work.
++	 * V3D reset is global to all queues, so the timeout handlers must not
++	 * run concurrently.
++	 */
++	struct workqueue_struct *reset_wq;
++
+ 	/* Lock taken when creating and pushing the GPU scheduler
+ 	 * jobs, to keep the sched-fence seqnos in order.
+ 	 */
+diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
+index 2dd678fd86071..d5e48ad63f159 100644
+--- a/drivers/gpu/drm/v3d/v3d_sched.c
++++ b/drivers/gpu/drm/v3d/v3d_sched.c
+@@ -875,6 +875,7 @@ v3d_queue_sched_init(struct v3d_dev *v3d, const struct drm_sched_backend_ops *op
+ 		.num_rqs = DRM_SCHED_PRIORITY_COUNT,
+ 		.credit_limit = 1,
+ 		.timeout = msecs_to_jiffies(500),
++		.timeout_wq = v3d->reset_wq,
+ 		.dev = v3d->drm.dev,
+ 	};
+ 
+@@ -889,9 +890,13 @@ v3d_sched_init(struct v3d_dev *v3d)
+ {
+ 	int ret;
+ 
++	v3d->reset_wq = alloc_ordered_workqueue("v3d_reset", 0);
++	if (!v3d->reset_wq)
++		return -ENOMEM;
++
+ 	ret = v3d_queue_sched_init(v3d, &v3d_bin_sched_ops, V3D_BIN, "v3d_bin");
+ 	if (ret)
+-		return ret;
++		goto fail;
+ 
+ 	ret = v3d_queue_sched_init(v3d, &v3d_render_sched_ops, V3D_RENDER,
+ 				   "v3d_render");
+@@ -934,4 +939,6 @@ v3d_sched_fini(struct v3d_dev *v3d)
+ 		if (v3d->queue[q].sched.ready)
+ 			drm_sched_fini(&v3d->queue[q].sched);
+ 	}
++
++	destroy_workqueue(v3d->reset_wq);
+ }
 
 -- 
 2.43.0
