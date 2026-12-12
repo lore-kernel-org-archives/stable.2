@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039803;
-	b=F0D3LgBTTwj0+0N6ZgIFJgT2RMzABmwpsiEJGokYOivmaW2AbprxVBDgrU0tY5VaTNzD
-	 ueOwJrUyzIdLn0KwLuWwhXoRCDYcTyC5xlmyRttH8gSrWtiLukMiwGsdQJo/XITcgH34Q
-	 CHnMmTCtlj6EOq0x4YjV6zp7dL4V9AxzYhKG51/Cmx9XJUF7E4NCPYDvBh/TYmlP0DyrV
-	 7WW1z/zzRoYg81dZ0w7PkzD6Yj3UIM3dSoc3JcTbLhzqze9IrwIO3hKJGf7b+wq40dn5J
-	 2ANbX8KPiGSJCxy4Re+noRUz2IYyPLKnTwTCozy6dwtMRVs4D3IFIPnt0qvcFGkhfqw==
+	t=1797039834;
+	b=rK0qTKf39VVV0howZgClOUxZYS6QHdJbkcIDJ3Y9JubeVbstiGchMuHK7EF/pZAg2Yg6
+	 EzxvtL0WzBkJJ1w5sG7I5H5RnlVNV0YA685Q9LZB+BUSs1GBtE/RbRBlpY2TCH8QN8RrV
+	 F3v5Iw+ROiLoLxk6SYSJUtMNIxEx/CdSbDJV2Zunp9vv7/qbulJlnDRqcnGjsb6So2nT6
+	 VoaZuUKrhuARVLn8V4UWh+tG3nZWRXyQ73CABYtw1VP1415mPzPHtAldVytknH/d/8PzZ
+	 lYwFcpPLowsd8MOIJyD+A6qLAQyzcybnI6Skjjp/h2RYBDyDFaSY7UuPYh5gH/tTp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039834;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AhYZUku7bPFQv1d1Oqxorqq673fLTN7+CNphe5d83e4=;
-	b=N5nt0Q2z3A1RyrypxIUQYny2qeFp2fBk+mKxJLd+ZefIlgrOAy69duQegAJiV4VpEo1T
-	 z0YQ9KX/rWrITTBX/CwvQ33OaRaEdrNIrASCohlPn7GDCCxXtLKWzlekhmuGfJe/JJbs/
-	 KmZbwGf3Qu0b9+FcR8ZwxwGOpc8BTnhCKaMpH2QmqcufS4mYXcPaIBnDwqma40GlI4GkG
-	 6MayRJklwjMrPm/eLT3wwi1hA21sUWVGxUFOHT9ZjiI6foQqnH9xFu2Xka4t7GqeKqUTL
-	 R4p1sut6ADVVorAs1ZWIqJSGxmH0XmckkVJjkB+o9sgM+cCFbHyjjJ09zFc63+ivTmg==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cxw2a/sFx5CyN0fZ/TXg0q0sKL62I9fPu22Ur2UloGk=;
+	b=Bi3SdGWGHqC8Z19diHVmavBHzj1UytSHxGimBidZqrxWi1P2XwRZgZM2e8R4umw46C97
+	 MvQXNj/SFWXP7pYGwL4HlbSk0m/xDa+DpSbBMmgbKCi32C4Sx6r9CX+iT0KTAvknoyQTR
+	 6kloHFXqZrQJ1e8nSbabzyCxtI/hiACBiDW4raSPLKvFdSZ95fJ+/d4qJ64BWQ5pSk1Bs
+	 MDfDgdrRRIAKoBUrjQr3HMF5j5l+ChKClKHbfQWtUamcPkGzz6Eh6jM+UleFjwyASh4KW
+	 8HZ6omioe8QofhcE/iRJDdqvdS7Yyr7lVfWmblvXuAci55BMBhFLs109t7A5IBg+gfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PINcALOm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFK2g0mc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD803606A31A;
-	Sat, 12 Dec 2026 01:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DC1606A31A;
+	Sat, 12 Dec 2026 01:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PINcALOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850391F00936;
-	Sat, 12 Dec 2026 01:43:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFK2g0mc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182751F00936;
+	Sat, 12 Dec 2026 01:43:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039803;
-	bh=AhYZUku7bPFQv1d1Oqxorqq673fLTN7+CNphe5d83e4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PINcALOmjzAB5NUeit498q1Dhun6L7wtLuRXLM1DPpmj0nFq1LjVYj31cqRI9koLK
-	 zw1HEGEv5rJtan9bUS14/yS1p9P0qI1vDvFy4C7Nba17L6y+PM2xi5IpwgQeYxTrBH
-	 nIwfl9zF36tILIs55rN4X73cRc5Kcq7OBUqrCjMzIuiU5eF9/2K3lNRtVlea+I6/CN
-	 2dvMPkrW9/otgZj+uT+bptA7P+1qM6hMZEX9OWWQnk24rDufdEGxvWbqVl4sQGCGY3
-	 2MOohDwH8IpScZsc2EBqEK3CByDoqsFciOuwI89juEqDKdKQgBiZRIbxr4yH61MLtj
-	 NorTxRBOhUBWw==
-Date: Sat, 12 Dec 2026 01:43:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Muchun Song <muchun.song@linux.dev>, Hui Zhu <hui.zhu@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
-Message-ID: <axykLT7fJrLzXBG4@thinkstation>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
- <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
- <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
- <20261210192531.eab18d91d2400ef411dde389@linux-foundation.org>
- <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com>
+	s=k20260515; t=1797039834;
+	bh=cxw2a/sFx5CyN0fZ/TXg0q0sKL62I9fPu22Ur2UloGk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dFK2g0mcRlxeqfT6ssTa9C2sg08ZasjsMLIr1O1h9WaxVzTTwP+e4gEMp2oEltsWS
+	 luJH4/OP63faZqBcR9RVPJQM3tBfOxEUdF73+K24tsukBkEdv44RlKDKyAY0yNY9C5
+	 GJe48cTSITNlzyweTz55TBTKA89i9SB6A8OsQY3yjWmyIh3ToKIoURuCl0oUbP1qSV
+	 /jottJFK6lA37HIT4Ed0Ch40broMnRw4Kw44Vx65Od2hkQPbvIOk4Aa+NBmOQTBzoE
+	 DucncdQ3xK+dUT4f8gPoZUMaszR45neV2w8+oEgF1Ds34OAp662LfWh8/JEhNsC4eM
+	 yhKKLEoJeFodg==
+Date: Sat, 12 Dec 2026 01:43:49 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Lee Jones <lee@kernel.org>, Anshul Dalal <anshulusr@gmail.com>, David
+ Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Nikhil
+ Gautam <nikhilgtr@gmail.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 07/12] iio: dac: mcp4821: Use spi_write_then_read() for
+ DMA-safe SPI writes
+Message-ID: <20261212014349.586da699@jic23-hlaptop>
+In-Reply-To: <20261211165733.5eb4b974d0c8327c@analog.com>
+References: <20261211153035.4095032-1-lee@kernel.org>
+	<20261211153035.4095032-8-lee@kernel.org>
+	<20261211165733.5eb4b974d0c8327c@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,39 +64,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAO9r8zMkr5YFCXzJcK78uY+gakEsX4DSSOpaZOH=aefO9_sLqA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 05:15:17PM -0800, Yosry Ahmed wrote:
-> > @@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
-> >  static inline struct mem_cgroup *
-> >  get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
-> >  {
-> > -       /*
-> > -        * Fast path: the caller holds a reference to @memcg, so reading
-> > -        * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
-> > -        * is only needed to walk up to a non-dying ancestor, which
-> > -        * happens only while a memcg is actually being offlined.
-> > -        */
-> > -       if (!memcg_is_dying(memcg)) {
-> > -               *rcu_locked = false;
-> > -               return memcg;
-> > -       }
-> > -
-> >         rcu_read_lock();
-> >         *rcu_locked = true;
+On Fri, 11 Dec 2026 16:57:33 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+
+> On Fri, 11 Dec 2026 15:29:21 +0000, Lee Jones wrote:
+> > mcp4821_write_raw() passes a stack-allocated __be16 buffer directly to
+> > spi_write(), which requires a DMA-safe buffer.
 > >
->
-> Do we still need to keep rcu_locked around?
+> > Use spi_write_then_read() with a zero-length read instead so the SPI
+> > core copies the 2-byte transfer through its DMA-safe bounce buffer.
+> >
+> > Fixes: cdf3ecb0d8d0 ("iio: dac: driver for MCP4821")
+> > Closes: https://sashiko.dev/#/bug/linux-a9e53594-83cd-4fd0-9d21-f7f058c=
+bec66
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > --- =20
+>=20
+> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Applied to the fixes-togreg branch. Though that's now 7.5-rc1 onwards
+material.
+>=20
+> >  drivers/iio/dac/mcp4821.c | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/iio/dac/mcp4821.c b/drivers/iio/dac/mcp4821.c
+> > index 59defb1b5e62..300f574e18c0 100644
+> > --- a/drivers/iio/dac/mcp4821.c
+> > +++ b/drivers/iio/dac/mcp4821.c
+> > @@ -192,7 +192,8 @@ static int mcp4821_write_raw(struct iio_dev *indio_=
+dev,
+> >  			write_val |=3D MCP4821_GAIN_ENABLE;
+> > =20
+> >  		write_buffer =3D cpu_to_be16(write_val);
+> > -		ret =3D spi_write(state->spi, &write_buffer, sizeof(write_buffer));
+> > +		ret =3D spi_write_then_read(state->spi, &write_buffer,
+> > +					  sizeof(write_buffer), NULL, 0);
+> >  		if (ret) {
+> >  			dev_err(&state->spi->dev, "Failed to write to device: %d", ret);
+> >  			return ret;
+> > --=20
+> > 2.56.1.987.g2ec0ab4260-goog =20
+>=20
 
-No, we don't need that anymore.
-
-7ee68fff2ba67 ("mm: memcg: redirect stats updates of dying memcgs for
-all hierarchies") made it unnecessary.
-
-Sounds like a good follow up?
-
--- 
-Cheers,
-Harry / Hyeonggon
