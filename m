@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797060685;
-	b=XCaa0v+E0HNvu3ab0WAgz5Vh65FNAyZgk94AZ1IuJI25yubBOhUNCQoAPGCW4towPj3i
-	 qyS+boUGJ5VXlywyFntUEyiD6OeNy+RepuE1aTDHasp28KhdGRSFZQ4nnf5tDW/CSEKz6
-	 C/bxiNvKeRKBk1tz/hqvJL0/4ZesyBwbwX/e0Ovvj9I6lhs28yctlANfeo4ePignvOKxA
-	 /yUJGL7Vmsbw7RRUxzGBQRronRTyOK7QcrEwQtoDzO6iGYFzYIZtF3LhM+CALY5x3zbix
-	 ZXvXGNvOrxAeiMw98ez9ZlUfU0uVn/qCakT6aGRzBQC8FeQaR1AFcXsOHtc7Zo6m6Lg==
+	t=1797060688;
+	b=2L4DOkld2o0K6XyDM/vSFHaUQ6a4jYCEC1BH8xPW4YM4bnCr3AD7bjJesW6rwsBmq9K2
+	 9hT1GwwQApf8xuSah1fKDJjY3rt5TeFpcaWnwTQNsev2renJ6FVe33A6IeKhFCw8gEBbX
+	 oGnapquTGZm6+M6QqH+BaD26+0bLGlGJNekWkuiBnvhlGgGYOWKxPGx/+ptcVR/HnTPaB
+	 X3rZSICdNLIFZMfX+HzHwkEwPiMTNRzFA4fnwYF7JUihClQKSTQk68Asa1Pj9T6f84RaB
+	 Enz4PlbSbEfnG7xUX8B9lOm/FNEs/R32oZpcjou7B8LyRGj8TNkVSJH2f+rT9FWIomQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cn0Po/JA9jZ5/7t6FdDygQMX86yFvqu8fZhItQQpV3M=;
-	b=Tpuy2k61Fan7Ni+Q4UlarT87NJKN1K4ZeNrz4llmRTzRCLhHN0Mj0CGG07ZtRLYSgxx+
-	 B6nKf/NUAKkjXg79kxSU5693yKRcUe++jGNsyliw++Q4vURozJDMMmj4QwVux2MSNGFa3
-	 B+bth/O2x/uOnagO0etg/SprOBkONm3rVwaktGwDnxGh3EHqr/FhzRF72wDdLJwYWNnUY
-	 6oYVv2ZTuVeehQtKunxJlPUX15ZTDNASuMeDJLapOnHqyUdDtDXMiG9ETORm9S74k/F2i
-	 UGTZHKkqnLJfFBnDFNqMHZsyAovL298gXR+RJAwup0uSfETzvgkmyM9NTZxbHWlrQQw==
+	bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
+	b=eBown0B5HmEBz1DSJkCsDhZ7x/hn3/xZlqASqEHgq/ycvJfAcvB0Kbfeysg0mgqjdSmU
+	 5s722ub+dAOlMPyzHXLu1D3atMtlP+1bbAoWSfngiRDRMQz0vUeid4mg0F0YxNUIZS4to
+	 vjii1pQKJoH3ugdGGsZZB4isKstKXI7wt6SOOC2jEbyvQOV6ccMOvG7yFU6Q9ut4A9eRm
+	 Swa25KVv+yWgz/ohO2g0LLrdlNTfxJ3BlgSdQ3RdAzKplsQSpJEOAMK9U4agrI+z5fHGm
+	 CmfYN/nisOtCn0NJaWQagyFKU9mYU4YU6QPdKV/H2vqSfLjapkTAPGgmlg2so2EXtLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWA8x6Ym;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R97UlP2m;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842F8606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34788606A325
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34788606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TWA8x6Ym
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3874cf36e63so2490089eec.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 23:31:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R97UlP2m
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso2366872eec.1
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 23:31:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797060684; x=1797665484; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797060687; x=1797665487; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cn0Po/JA9jZ5/7t6FdDygQMX86yFvqu8fZhItQQpV3M=;
-        b=TWA8x6YmzBahqyvaoniBUiIG60aHM14Zrkrbgbj1qm+1vWJRjshYS5gUM1H/vb9p0W
-         vKY6OYO71QjCX9arYzcI70fOXqoGNoj6PTsnrvwnAvK9qnz/GWAR1wWzka9HL3xFxJmC
-         uV6chWjDkv8HXfArTP69dj9BtrLqTOq85Zv5CFvK19IvIQxqW2YSZbAjMUHcllqPqAdn
-         3wlLLP3ZepfLquCi3fGjnINMuhwFkv8pPEVENAYXYOn3PZUE6sDIDU6jsxhvPbG1ObRL
-         rM+ATFAAi55+AzMMIybOK1I9orDHyKKo/836mmF/sFiPzAzzFZMLn9YN7oR2KSmOhei6
-         9axQ==
+        bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
+        b=R97UlP2mhCmTnSLw4AoXqVKrT+Z8yWcMHaqytD9q3uAgwzLbpI8gOUgLvRtIL1JXcA
+         cae71vwO8oOpruszVBOV9Hy+rBHtATFDq1lAg9eEz9QMw5XfkwaT6a6SL8w1ZRA9NjAy
+         4OiMnJIbJIHgPkZ6fPasrO3/ssJK8QmrDsBu6UJPTv4SO29oGl8BEpOFHu4tD4FKc5So
+         EjkNxgzP7ceIL+8zNP/i4LFnDQ1mU+TDvvbEjRJdyXyEjJ2//kLqMk2SpCOLwTvfsFD4
+         EuZ0id7/cpDBAYGpHoJUq0FAKycMvRCCRiJ3Ajjhke0ypiE39ZbGqI4A2Jxgz2dowfMs
+         CgAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797060684; x=1797665484;
+        d=1e100.net; s=20260707; t=1797060687; x=1797665487;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cn0Po/JA9jZ5/7t6FdDygQMX86yFvqu8fZhItQQpV3M=;
-        b=pynGAghc9mKGzCho9B85L9UPclAJG88xUmqATfnP29WS1C/ZRjNyezMhlmCN4D6Tva
-         RfBwVj2vL1+ZXDgGsDItEMhaMf6V7DDoCpw9uinJ0O960N0NSQFP7VMMDhHvra2Ez8oq
-         i3Y+FEzl22WZYONPW7TJKg4+S+Rxy+VtoyS3bnJABfOpLCFT2AjD1Iafg0sVpPveTaXc
-         w8fBeZVY8UX9xY2WlbFqHTlIFinubt8U3NT9BAyPWPjxgGMDj0cpOsjyfEBYaPuwP3p3
-         9yn93bTRTs+AnMkP1NyPu0mvUbfxBmXppZ1JFbDbaKr8vHt8SSAVJUCTiF/MIxVVz4Zo
-         ljKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJEk9hrJAJwDH2V3gV0IjFLb9HMg/zWiJDAJIRLFDWIZWz6juUjig9fzyYgOMtQbaSnA/kbns=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBz4p7T+pXFKvF9trde8S2DtCCuQ5Iyf32gg6qP29kWWZsSwq2
-	Z4xCjrdCMExjdmFuojky10cByv/yKP50J7Q9Tdu3o/oGmWHc0vXTKJ24PnUcxg==
-X-Gm-Gg: AZFdTZf+4mV0CRb7fuoTum6Ft4Qb1j4tBbq58nsq3t20i6FxorY+GikGCJIvadAW5wZ
-	VnzSJ3euKdNc/cUEOOaEIPcXfptbsktgxTEYML7oJXUDx5d3VG/SK+ZfWjbQK1pVqAfwkTjZ/6E
-	Ou6SU5aO25C97xPeHIkbMfupyhBj8x/AogG+JFb5APk6JcKl0Zrjb2q6PWjHTRneFTf38pnlWS4
-	FYYYrH2sceNs2mP/jIxuh35394S2165CG2kiDEXQfjlMqPdkxy51GqExdjvFDSvUE/5gkc9BfHd
-	Q9pgrD+dMgN3B73NhaW7GD7ucQiUJZU1FjlNYgr+jf//VbgIyTRpG1EzdSAvPXX0/qooijZ0K/F
-	cvz+9Y/GD3++SUYne9BGAG6EHyU8KUEpxl5vuNnhjS2sitU1ui13mk2htz2bWnBuNZbhavXU6hz
-	M5i/5Yi1hBTiUIRk6rCKnz5Du1FPptC5/mwm1F5b9RWhlwgJmRUF6dIcfiU9E0oKdS0q9LWP7Ku
-	n4lt89iY/z0EF9T73M1GHva6Ja5w9CMSA4Tq5+XojCAIzU9BjV2DFq2KQFCtG+3JeXUalANUrWh
-	cz4NMZ5rCqGfUtMXsfAv5bNGvStwoeeoPIt9F/+uZTJeoJb9lH/2EIH9
-X-Received: by 2002:a05:7300:6da4:b0:36e:800a:71fe with SMTP id 5a478bee46e88-389fc805314mr194156eec.1.1797060683505;
-        Fri, 11 Dec 2026 23:31:23 -0800 (PST)
+        bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
+        b=oiHJysUkzidbM5CuShuYIKdds3o/bErPiBNRGy/Nj+/iE3vConDw/IYBfD4mVu3nKw
+         zAvyBw2MwhUlNgYV07OtmwO3JC6Dil/1NxJ2XcTWfFkyHals2pDV94DqUarDB4ds444i
+         UDJT1vMsxvo9iVaUQPg2mrK90EbU1f09eACGZIkM+pz0ApYN/RQVt8aNNnGmTjJt5IRW
+         NjTOPX8nOztKKagSAyCUHY0m9YsLQKjB/r5CDXliF6jBawc2u8Qt3jEZJRYWasiJC3No
+         l/8faMXhhSvmAocjWRvSsh1JVDtXi+VlisBWKZ/yDIbx8mRbSWReYJ+pQ2DHlkXfgtL8
+         X5WQ==
+X-Forwarded-Encrypted: i=1; AL+hErGydxwSqf/q4M0R30Na/brRAVVYSeESC7M9xcvk+wAhYlIOmcpyV+Z/0Rawk+HLEbuqJOZBvK4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tBipGDqqvQ6+daoRC7jcWL8ZhSlQcqTFRBNYa1KDQ46tv+BtI
+	maR+1pOxcfFPtnB3j6NemxpfF6a7GZUTY3qVgppEQu/A3ElH4YkvVz2M
+X-Gm-Gg: AZFdTZfCJjOmBGzZqS7LrLvX5xfjIaD/PAiA6VDOx8U3mQipLcHBIxKzLhM8mH6KGB9
+	ndsqbGJL2UfqnKKn62h3BrkS9kGp6+bwvU1Da8cl7mI289mZ5ecWdB7u5Wtdi3l5wmbX5+MeI2O
+	qUubK1fWoiBXrPIY9oM+sJwiz/0+MXR5aBsxQdx4KVW1tjmNvoK7BJ1kl7otLpCRR2Huo1VqnAD
+	o/SQPNtxs4KJosjKxGM5FJY1cb7GssLGaGmDDIQSLEzGL2G2u3nt1dsZCbwD1aL43iBYRUO9VWh
+	vNueiTdq+VXdYAjOAfS56PcYAtpdWmcQA1NJ9I5XiRGATT/DeBiw0rUVjiCfAQ9ZII8YbfQWoD/
+	ifX2BMK/1NNtC4lWOErNZOc9MqUSVvOXhiCGZJWTvjnNN9Om1ycRm3h6eCFlsfPWmbNxOpUWlby
+	pvaWEvtrp+ihVtnoiOt7WQRMXNINprSfJvHiJAZ1Dov0OnGQ+TwvK8iqs53pkvOyvUjZOH5Lqou
+	sMOwmmShNus1ZFS4PrH7wIqw2kTswU9HUATw+3CBwzKFc7x8+xceLZSbgMugHgNOtv0M/z6Th9E
+	teQJL85IrqhGBZRu+ystCpnB4w09yGoDrPpbLBRv0aAyZDLBfEtyU1N9
+X-Received: by 2002:a05:7300:3b1a:b0:386:b494:8642 with SMTP id 5a478bee46e88-389fc90a273mr196897eec.13.1797060687152;
+        Fri, 11 Dec 2026 23:31:27 -0800 (PST)
 Received: from archlinux.tail748631.ts.net ([182.48.213.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm7774401eec.14.2026.12.11.23.31.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm7774401eec.14.2026.12.11.23.31.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 23:31:23 -0800 (PST)
+        Fri, 11 Dec 2026 23:31:26 -0800 (PST)
 From: Gururaj Naik <gururajnaik166@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
@@ -87,9 +87,9 @@ Cc: Basavaraj Natikar <basavaraj.natikar@amd.com>,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] HID: amd_sfh: Restrict DMA to 32 bits
-Date: Sat, 12 Dec 2026 13:01:08 +0530
-Message-ID: <20261212073109.16992-2-gururajnaik166@gmail.com>
+Subject: [PATCH v3 2/2] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1
+Date: Sat, 12 Dec 2026 13:01:09 +0530
+Message-ID: <20261212073109.16992-3-gururajnaik166@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261212073109.16992-1-gururajnaik166@gmail.com>
 References: <20261212073109.16992-1-gururajnaik166@gmail.com>
@@ -104,45 +104,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
-switched from dma_set_mask() to dma_set_mask_and_coherent() with a
-64-bit mask, allowing dmam_alloc_coherent() to allocate sensor DMA
-buffers above 4 GiB. Previously, the driver left the coherent DMA mask
-at its 32-bit default.
+On the Dell Inspiron 7405 2-in-1 (Ryzen 7 4700U, BIOS 1.20.0), the MP2
+firmware does not respond to sensor enable commands when intr_disable
+is true, causing sensor discovery to fail with:
 
-On platforms where the SFH PCI function operates in an identity
-(passthrough) IOMMU domain (for example when sharing an IOMMU group with
-amdgpu, as on the Dell Inspiron 7405 2n1 with Ryzen 7 4700U and PCI ID
-1022:15e4) or without an IOMMU, dmam_alloc_coherent() can return physical
-addresses above 4 GiB (e.g. 0x110ff9000). MP2 fails to address buffers
-above 4 GiB correctly and corrupts memory, triggering MCE hardware
-memory corruption faults and bad swap entry panics.
+  pcie_mp2_amd 0000:03:00.7: Failed to discover, sensors not enabled is 0
 
-Even in a translated IOMMU domain, a 64-bit mask can still allow IOVA
-allocations above 4 GiB (for example with iommu.forcedac). Since the
-sensor DMA buffers are small and gain nothing from >4 GiB addressing,
-restrict DMA unconditionally to DMA_BIT_MASK(32).
+This matches the behavior seen on the HP ProBook x360 435 G7 and ASUS
+VivoBook Flip 14 models in dmi_sfh_table[]. Add a DMI entry for the Dell
+Inspiron 7405 2n1 calling mp2_disable_intr so interrupts remain enabled
+for MP2 commands, enabling the accelerometer, gyroscope, magnetometer,
+and operating-mode sensors.
 
-Fixes: c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+Fixes: b300667b33b2 ("HID: amd_sfh: Disable the interrupt for all command")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 ---
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index a0a7cfa..25a5210 100644
+index 25a5210..875f414 100644
 --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
 +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -484,7 +484,7 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
+@@ -335,6 +335,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "VivoBook_ASUSLaptop TP420IA"),
+ 		},
+ 	},
++	{
++		.callback = mp2_disable_intr,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Inspiron 7405 2n1"),
++		},
++	},
+ 	{}
+ };
  
- 	privdata->mmio = pcim_iomap_table(pdev)[2];
- 	pci_set_master(pdev);
--	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-+	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
- 	if (rc) {
- 		dev_err(&pdev->dev, "failed to set DMA mask\n");
- 		return rc;
 -- 
 2.56.0
 
