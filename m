@@ -1,52 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048990;
-	b=pdmPNRzh/1dU3K10n7OTPBd6WstGR5FnXnwKjNbBMOTA91T4PJqq+BYDaBtcLG2y3Ssl
-	 fvKLrzrDGZrioFVK2AJrHjfzyNI5s+jip4hwm1vo46kLgYYDD9laM4MdWEu2Hr4Hg59hQ
-	 5nWWIboM7xkygRRQ+K8A7OK5K3yF7asTp2SmW622SO/vqY8UdbovUl1LHPnty4IywDv2g
-	 PnD3yKPS/bDkfxpnUxmgFRbltEhKINUT5LpmSOhtq8nJvT07b9VSq+MSoK53/cQC8PlGQ
-	 ttFEnw4Z7cQCctgq+0C8gebI8hLb2Kl+h1BgcmzQvvZACvnvWu4hfWuZCKuXQQLrMTw==
+	t=1797049029;
+	b=2lsRS60EK7Xrib5llxH+WYAii4XxCoEacCZpn2NDEojhs4/kpLqbfyRKLYmo+PcaknS7
+	 EdeS/i/9uc1my/j2aK+eXfh4zevhITDdaoMkL4+Z5Y+tDKeaioL61fMGJw06v3c4cW6e0
+	 EQ3HGhGoYovBi0ctBsvPvdHSq/cb4m9kLG4BSgnGgrY4Q7ooRYOgWVNIDkfSNE8mbl4BZ
+	 MWx5VQMYMPKD7qy3LkJ8ObmT97J+rXoQrnCCfDsP32s9kZ4gJvYnkPeE/WJ6S606dmWUO
+	 5sZqWeW825JIzTqlYDxVHjtmCyGJBnuCkurni11VHCihypOUbZvcQox5HxvBuXYdBrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049029;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=gZ/10aHrqlTAPVSC4iKiTdM1/EXTMT0+w06yJr2E3AM=;
-	b=DZs96u5nU5XwUJ9EsgwGhjUwAeLNIqJy3OsreaMOajhYo0X7iAE4rz0gdc83a+LMVne/
-	 MTQqvCzpChprKgMMgt1hEho2qytVvjoBB+KYK/XdqiTooQLVEH2Fty85YK9+BDVUBnnGh
-	 7lTPMH4ihEXHcmkpvwkiVbB1P7UFQItPzMJSFkZyku9NcYpz+wQFtAMXUY0HRotVV5GWV
-	 D1j341hQepnYGpmqXJfc4Xi2nVHuGbbZwI0PIvnjdVbEUAB0DyGCaz90HtcHGgK8IfcIe
-	 dIFncehSxc5qBCIxmprZ/W4mrFESBgJUzEZdO2xLvH9B9+OMHZwXxPRwELe0/g6z3qw==
+	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
+	b=yIFvwBgpP3+qQK4m8bA9dTpDK00CTHbXhVdcd3qDK8MelmtXGUWP456equwo8RLjQLjT
+	 DHgTkM/M78eutBFY+bhka5bEi1znLMiYEJfUEthOjma9Wlwa+MwMUY/qx/Rpo2Ii4uR0F
+	 8ZUMdn5VCZCzFZzLpOeksQ5cZc4/fEHYwOzg565gqdy/5O+EX8G8CluacGjdspTthh0aK
+	 Ysa4GuXStAPlAg2NWz1g/VyL3C2zgqbm5BVj2hsZndnbMaL2ADR63rTY9YgAW6GM6apWl
+	 m6hNIKgjNHf5Ck37qYUVg1g4Ls529c0Xs5cUlAJTS9Dk3x3oCqBovBhaRACcuJtHROw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TUg3weU+;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF82E606A31A;
-	Sat, 12 Dec 2026 04:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF82E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCBB606A31A;
+	Sat, 12 Dec 2026 04:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCBB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TUg3weU+
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=X7iHFWqY
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9d4735;
-	Sat, 12 Dec 2026 12:16:23 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9d6dda;
+	Sat, 12 Dec 2026 12:17:05 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Sangyun Kim <sangyun.kim@snu.ac.kr>,
-	Kyungwook Boo <bookyungwook@gmail.com>
-Subject: [PATCH] dmaengine: k3dma: set up the tasklet before requesting the IRQ
-Date: Sat, 12 Dec 2026 12:16:20 +0800
-Message-ID: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
+To: benh@kernel.crashing.org,
+	deller@gmx.de,
+	linux-fbdev@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering backlight
+Date: Sat, 12 Dec 2026 12:17:02 +0800
+Message-ID: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,145 +56,114 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26877606803a1kunm220daa52102134
+X-HM-Tid: 0aa26878028a03a1kunm755f1f651021c7
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaThlLVhhLSxhDGUNKSBpDSVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUgfVkMZHkxMSEpOT0lMTlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	JKVUpLS1VLWQY+
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=TUg3weU+BD9zepOR9jfLG/+Xq/ijM/j4c/UNfuYsVB5j3C0mnJf5T5PotU8Pw1jKVHba7aICEEbwmKaCJkbyhO8pVQxnvioIuXvbBgHAsr4g+3GIj0KxFaGEFOG1gfM5MNS370ADMXrQ5ivXfHSYcUMmfNpwxycbYGp/g4ICDLw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=gZ/10aHrqlTAPVSC4iKiTdM1/EXTMT0+w06yJr2E3AM=;
+	b=X7iHFWqYCmefqoXL3IdoetCCEJM1TfabE8BolsHxMDpHmNSRMReq8nfIdtslu/HvlsRd3VwtjqBWrHsHkwgE8Vefn618aF1uyTydv+IGHbjouTh6trHgsuvDGWwzB6GvEMFf2o6VOpZqnSYv9+vHGmlfi2Dvmcybc1fWuZWZOBA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=HiXcDYf/yUWDjbQy0ozRZ2DJ98FjkCR6VirtEIxLbNc=;
 	h=date:mime-version:subject:message-id:from;
 
-k3_dma_probe() requests the interrupt with devm_request_irq() at
-drivers/dma/k3dma.c:871, before it initializes what k3_dma_int_handler()
-and the tasklet it schedules use: d->phy (:885), d->chans (:919), and the
-tasklet, which is set up by tasklet_setup(&d->task, k3_dma_tasklet)
-(:953).  d comes from devm_kzalloc_obj() (:838), so d->task.func is still
-NULL at that point.
+radeonfb_bl_init() publishes the backlight device with
+backlight_device_register() before it fills in pdata->rinfo.  The
+private data is allocated with kmalloc_obj(), which does not zero
+memory, and the /sys/class/backlight/radeonblN/ node only accepts
+brightness writes once backlight_device_register() returns (bd->ops
+is set just before that).  Any write that lands between the
+registration call returning and pdata->rinfo = rinfo executing runs
+radeon_bl_update_status(), which dereferences the still-uninitialized
+pdata->rinfo pointer and reads rinfo->mon1_type.
 
-request_irq() unmasks the line before it returns, and the handler has no
-check for a half-initialized device.  If INT_STAT carries a completion
-bit when an interrupt arrives in the window, k3_dma_int_handler() sets
-irq_chan and calls tasklet_schedule(&d->task) (:254-255).  Scheduling
-succeeds on the zeroed tasklet, and the next softirq runs
-tasklet_action_common(), which loads t->func and calls it
-(kernel/softirq.c:999): a call through NULL.  The same window also
-reaches the handler with d->phy still NULL; the dereference is
-c = p->vchan at :227.
+On a KASAN kernel this surfaces as a slab-use-after-free read; on a
+non-KASAN kernel the same read mostly returns silently with garbage
+(the pointer almost always still points at mapped memory), and faults
+only if the leftover value is NULL or unmapped.  Observed on 7.3.0
+(x86_64, RV100 under QEMU, reprobe while a writer was polling the new
+sysfs node), KASAN build:
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- RIP: 0010:0x0
- Call Trace:
-  <IRQ>
-  tasklet_action_common+0x187/0x200
-  handle_softirqs+0xf8/0x570
-  __irq_exit_rcu+0xf3/0x150
-  irq_exit_rcu+0xe/0x20
-  sysvec_irq_work+0x70/0x80
-  </IRQ>
+  BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
+  Read of size 4 at addr ffff88800a30b7b0 by task sh/81
+  CPU: 1 UID: 0 PID: 81 Comm: sh
+  Call Trace:
+   <TASK>
+   radeon_bl_update_status+0x45/0x4a0
+   backlight_device_set_brightness+0xf9/0x1b0
+   brightness_store+0xb6/0xd0
+   kernfs_fop_write_iter+0x1d7/0x280
+   vfs_write+0x602/0x7d0
+   ksys_write+0xc9/0x160
+   do_syscall_64+0x116/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-+0x187 is the return address of the indirect call at +0x182, which
-dispatches t->func loaded from the zeroed tasklet.
+Move the pdata->rinfo assignment, together with the pdata->negative
+computation (which depends only on the function argument and fields
+that probe already initialized), ahead of the registration.  The
+registration-failure path is unchanged; it only frees pdata.
 
-Move the spinlock, the pending list and tasklet_setup() above
-devm_request_irq(), and move the request, d->irq and the LLI pool below
-the channel initialization, so that every field the handler and the
-tasklet touch is ready before the line is unmasked.  The failure paths
-are unchanged: a failed request still returns before the clock is
-enabled, and a failure after it releases the IRQ through devres as
-before.  The same window also covers the d->phy access at :226-227,
-which alone would still leave d->task.func NULL.
-
-Fixes: 8e6152bc660e69f526c6bf163ff0ebfdab90f6cf ("dmaengine: Add hisilicon k3 DMA engine driver")
-Reported-by: Sangyun Kim <sangyun.kim@snu.ac.kr>
-Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
-Reported-by: Kyungwook Boo <bookyungwook@gmail.com>
-Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
+Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/dma/k3dma.c | 35 ++++++++++++++++++-----------------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Tested on v7.3 with KASAN and lockdep: the module under test was built
-from the unmodified source, and a test module created the platform
-device and the interrupt controller and injected one completion
-interrupt while the probe was held after dma_async_device_register().
-Without this change the guest died in tasklet_action_common() calling
-through NULL in 4/4 runs; with this change the same injection produced
-no report and the probe completed, in 1/1 run.  checkpatch --strict
-reports no errors or warnings; the two alignment checks are on the moved
-statements, whose indentation was left as it was.  This patch is the same
-change as the version tested, applied to master b3b75d4f18c4; on master
-only git am and checkpatch were run.
+Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
+from the upstream sources with include paths adjusted (out-of-tree, with
+the backlight gate compiled on).  The natural window is only a few
+instructions, so each run widened it by delaying the return of
+backlight_device_register() with a kretprobe (2000 ms).  Without the
+patch, writing brightness during the widened window hit the
+use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
+completed with no report.  The patch applies cleanly to
+torvalds/master b83b037f934e; on master it was verified with git am
+and checkpatch --strict (no build).
 
-A reproducer is available privately on request.
+A reproducer package is available privately on request.
 
-diff --git a/drivers/dma/k3dma.c b/drivers/dma/k3dma.c
-index 079dda13cf0c..1e07756e666f 100644
---- a/drivers/dma/k3dma.c
-+++ b/drivers/dma/k3dma.c
-@@ -867,20 +867,6 @@ static int k3_dma_probe(struct platform_device *op)
- 		}
+diff --git a/drivers/video/fbdev/aty/radeon_backlight.c b/drivers/video/fbdev/aty/radeon_backlight.c
+index 32d7f32db46a..c0b34f6a1f70 100644
+--- a/drivers/video/fbdev/aty/radeon_backlight.c
++++ b/drivers/video/fbdev/aty/radeon_backlight.c
+@@ -142,6 +142,17 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
+ 		goto error;
  	}
  
--	irq = platform_get_irq(op, 0);
--	ret = devm_request_irq(&op->dev, irq,
--			k3_dma_int_handler, 0, DRIVER_NAME, d);
--	if (ret)
--		return ret;
--
--	d->irq = irq;
--
--	/* A DMA memory pool for LLIs, align on 32-byte boundary */
--	d->pool = dmam_pool_create(DRIVER_NAME, &op->dev,
--					LLI_BLOCK_SIZE, 32, 0);
--	if (!d->pool)
--		return -ENOMEM;
--
- 	/* init phy channel */
- 	d->phy = devm_kzalloc_objs(&op->dev, struct k3_dma_phy, d->dma_channels);
- 	if (d->phy == NULL)
-@@ -930,6 +916,24 @@ static int k3_dma_probe(struct platform_device *op)
- 		vchan_init(&c->vc, &d->slave);
++	pdata->rinfo = rinfo;
++
++	/* Pardon me for that hack... maybe some day we can figure out in what
++	 * direction backlight should work on a given panel?
++	 */
++	pdata->negative =
++		(rinfo->family != CHIP_FAMILY_RV200 &&
++		 rinfo->family != CHIP_FAMILY_RV250 &&
++		 rinfo->family != CHIP_FAMILY_RV280 &&
++		 rinfo->family != CHIP_FAMILY_RV350);
++
+ 	snprintf(name, sizeof(name), "radeonbl%d", rinfo->info->node);
+ 
+ 	memset(&props, 0, sizeof(struct backlight_properties));
+@@ -155,17 +166,6 @@ void radeonfb_bl_init(struct radeonfb_info *rinfo)
+ 		goto error;
  	}
  
-+	spin_lock_init(&d->lock);
-+	INIT_LIST_HEAD(&d->chan_pending);
-+	tasklet_setup(&d->task, k3_dma_tasklet);
-+
-+	irq = platform_get_irq(op, 0);
-+	ret = devm_request_irq(&op->dev, irq,
-+			k3_dma_int_handler, 0, DRIVER_NAME, d);
-+	if (ret)
-+		return ret;
-+
-+	d->irq = irq;
-+
-+	/* A DMA memory pool for LLIs, align on 32-byte boundary */
-+	d->pool = dmam_pool_create(DRIVER_NAME, &op->dev,
-+					LLI_BLOCK_SIZE, 32, 0);
-+	if (!d->pool)
-+		return -ENOMEM;
-+
- 	/* Enable clock before accessing registers */
- 	ret = clk_prepare_enable(d->clk);
- 	if (ret < 0) {
-@@ -948,9 +952,6 @@ static int k3_dma_probe(struct platform_device *op)
- 	if (ret)
- 		goto of_dma_register_fail;
- 
--	spin_lock_init(&d->lock);
--	INIT_LIST_HEAD(&d->chan_pending);
--	tasklet_setup(&d->task, k3_dma_tasklet);
- 	platform_set_drvdata(op, d);
- 	dev_info(&op->dev, "initialized\n");
- 
+-	pdata->rinfo = rinfo;
+-
+-	/* Pardon me for that hack... maybe some day we can figure out in what
+-	 * direction backlight should work on a given panel?
+-	 */
+-	pdata->negative =
+-		(rinfo->family != CHIP_FAMILY_RV200 &&
+-		 rinfo->family != CHIP_FAMILY_RV250 &&
+-		 rinfo->family != CHIP_FAMILY_RV280 &&
+-		 rinfo->family != CHIP_FAMILY_RV350);
+-
+ #ifdef CONFIG_PMAC_BACKLIGHT
+ 	pdata->negative = pdata->negative ||
+ 		of_machine_is_compatible("PowerBook4,3") ||
 -- 
 2.43.0
 
