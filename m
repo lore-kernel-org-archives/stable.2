@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047000;
-	b=uTpHvMr+czPMM5e+NVt+Ea0JEZOKiEn4pVSm00mIugc0r6rHHgJf+FfTGQiZrMgOSoj4
-	 vorbETCRwYieXy5iNYU92X/ZuSLIx89MBk0GQaI64PxjCr84H/jcd+ap/BePUbc594rTn
-	 L2vFgKQnp8VQ9dTmZhS5WGDE2a4X5KzONBXFC5tE8qVEnqEnzGCC/MW3uOtUfAUqBcfnr
-	 oJ/uiXx9kmk90Q4Cvs9L4Eh+NSEVx0YzEMXZYkg8DMwbJ6a0oqtTWTw4Co7FiSTJ7WycL
-	 GJQx4BQbEt4xHjZGBLLojwvkpBSd+SwbCLjwUpWsqBqvLfqRL+Ma4HYucXhVAqc6hig==
+	t=1797047022;
+	b=VdF8jmpVrUpMRQ3aJ3gNJ4XhWoONLw553LfTE88Vii0C0OweNVo5wftk6MyVskV+g3zC
+	 ZEUcPWpA2aXavtXR8iGYDDNX0QVY3+Qoqp99wpRVVFJwXh5QvaoPgi4S0FefkgaMK1Y/M
+	 ZFvGK6A1LLwPTjU9/S9I6NsiLb0IfgWShLzzQGJP93ISad4rMGg0gHVsxPTbZ52jlt30l
+	 O4DcvuUDUQ0ufZ6Owqqfo/aHjHpsbzjwzsTTBIOBNy7WFA5FERKyMFrWqsXfnbLO0CSED
+	 IPV3nK6g+RX0pEUa/51A1fFVTndeVqx6FdvW4GFhZXZIxAzCLaiFpgOfshBORowzSuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047022;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
-	b=p72/WAQsCWMYckZfDglIeRa3XtKYOJlkkdcW1YgPMZ/5D7vDCJXetYQvt0VgrT10LXCS
-	 PjRVOwUcELSp0JG9brNXjN62uJKlEoBTY5LNuuaL9SQmVry3FKQvyCJgBYZymJeT5x732
-	 5SriplLmLpDTEpWHXndFVRvUfODZvRExkRKXYcq7LdhtcqlFEaPB1vzqvwbf/M/gIqn6S
-	 gZKcjbsP2sbkaIjEIRnxAnuEAMAg8i5cPe8SaHYyRmzpzE45842VwrhoUG29TAm4eAOZf
-	 k3FOC5OLoWOcJTR4GdTqZOPzdOZCsT8mTHnUUzynxY4n1/9TV4LeV9lM3g2fLR59fMg==
+	bh=mB6Xri4fegTF5y74e9igZCKXBqLHK6Hl8xeZOyYXB+k=;
+	b=VvQNXlWaMgTAKtcYebXJi6kdzjXMSfJq3dlTTOHf+mULZgr/4mm4jf0yeTPgkh+3mNaN
+	 OQshGv8ZLHU6+bjo6IBx5ZJdwo5YN2JyU6EqoXOt4tK2lVAGA7hgxKQSliJ2v4/qnqrVt
+	 rdAWKJ9UnxPR6tsiPfGD2W/9Mdt0HrPVThVzqPaMiCpUfrV0HhEyeevXDbATNimBGO5ao
+	 or9Pi4a2qrOeW9Qnft0q1N51moU76QRt6MzrOZoDlcGdKlplRxmoXL/DEMqv74uJKNZiQ
+	 ha7zOZVqZgBZvEKEXDJt1ncxTzEaNQLGxPzxUigVUISv24WqmGn1yS5TSiigr7VQqag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NkxsaQmN;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60466606A31A;
-	Sat, 12 Dec 2026 03:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60466606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B7A606A31A;
+	Sat, 12 Dec 2026 03:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B7A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NkxsaQmN
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a964f1c;
-	Sat, 12 Dec 2026 11:43:15 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9670e1;
+	Sat, 12 Dec 2026 11:43:37 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+To: Christian Lamparter <chunkeey@googlemail.com>,
+	linux-wireless@vger.kernel.org
+Cc: "John W . Linville" <linville@tuxdriver.com>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: pl08x: allocate phy_chans before request_irq
-Date: Sat, 12 Dec 2026 11:43:12 +0800
-Message-ID: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] wifi: carl9170: init led_work before registering the hw
+Date: Sat, 12 Dec 2026 11:43:34 +0800
+Message-ID: <20261212034336.2877805-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,136 +56,137 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26859084003a1kunmeb0230341004ee
+X-HM-Tid: 0aa268595f3803a1kunma88ebc6c10054b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHRlPVkgfQkgfTkwaTx5LQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQxkdVk8eTxlPSx5LH04eTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=ScEG506KMDNocGUI/AqpfJkiwZUv3EQBbYyPkvpzogRaYt9fKoGj8LzL0OAUMc6cFV7OL8J/NWBntdnpqkhkxTo+sQYBAwgRJLDc8acAfb2UE9PvvVd/hNhzVZfRG5EnKFendNznztlLQy70imyQtGqvvuU7j2kHlbydgZN1ibk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
+	b=NkxsaQmNyufjLS4xhpS/ha33Ou83gVeT7rMLD65g4KML2NVpY927L5UJgkq5znRsNM6zobbCifU/twfmJME/IRDt+ztOs161saAf0LP4bePRAOMmOEWAvlipaYzPU+JkgNESr2Z30crOavM5X9Yo7iX5R+spkB2NYQ0JqFpk7qY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=mB6Xri4fegTF5y74e9igZCKXBqLHK6Hl8xeZOyYXB+k=;
 	h=date:mime-version:subject:message-id:from;
 
-pl08x_probe() requests the interrupt before it allocates the array the
-handler dereferences.  It calls request_irq() at :2848:
+carl9170_register() calls ieee80211_register_hw() (main.c:1986) and only
+then reaches carl9170_led_register(), which initialises ar->led_work
+(led.c:168). ar comes from ieee80211_alloc_hw(), so until that line
+led_work is an all-zero delayed_work.
 
-  ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
+The two register writes in carl9170_led_init() (main.c:2000) go through
+carl9170_exec_cmd(), which waits up to HZ for the command completion and
+sets -ETIMEDOUT if the device does not answer (usb.c:686-688). Any error
+there takes the err_unreg label (main.c:2002), and carl9170_unregister()
+-> carl9170_led_unregister() calls cancel_delayed_work_sync(&ar->led_work)
+(led.c:161) without any setup check. Cancelling a work that was never
+initialised hits the timer debug check in __timer_delete() and then
+WARN_ON(!work->func) in __flush_work() (workqueue.c:4614). The same
+rollback calls carl9170_cancel_worker() (main.c:2047), which reaches the
+same uninitialised led_work through its own cancel at main.c:435.
 
-and allocates the array eight lines later, at :2856:
+On a 7.3 test kernel, a probe that stops at the LED register writes
+reports these two traces from that rollback. The first one appears only
+with CONFIG_DEBUG_OBJECTS_TIMERS:
 
-  pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
+ ODEBUG: assert_init not available (active state 0) object: ...
+ WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, ...
+ Call Trace:
+  <TASK>
+  debug_object_assert_init+0x1c2/0x250
+  __timer_delete+0x6d/0x130
+  try_to_grab_pending+0x48/0x3f0
+  __cancel_work+0x7c/0x1a0
+  cancel_delayed_work_sync+0x19/0xa0
+  carl9170_register+0x4b8/0x6a0 [carl9170]
+  carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
+  request_firmware_work_func+0xd7/0x200
+  process_one_work+0x59e/0xd00
+  </TASK>
 
-pl08x comes from kzalloc_obj() (:2710), so phy_chans is NULL when
-request_irq() returns.  The controller is already enabled by
-pl08x_ensure_on() (:2837) and probe only clears the global status
-registers (:2842-2845); it does not stop the channels.  A channel still
-running at this point, for instance one left active by firmware, raises
-TC or ERR, and the handler runs with the array unset.
+ WARNING: kernel/workqueue.c:4409 at __flush_work+0x6be/0x6e0, ...
+ Call Trace:
+  <TASK>
+  ? __pfx___flush_work+0x10/0x10
+  ? __cancel_work+0x119/0x1a0
+  cancel_delayed_work_sync+0x81/0xa0
+  carl9170_register+0x4b8/0x6a0 [carl9170]
+  carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
+  request_firmware_work_func+0xd7/0x200
+  process_one_work+0x59e/0xd00
+  </TASK>
 
-With a non-zero status pl08x_irq() does not return early (:2300-2301):
-it loops over the channels (:2303), forms &pl08x->phy_chans[i] (:2306)
-and reads phychan->serving (:2307) through the NULL pointer.  The fault
-happens in interrupt context, so the kernel panics with "Fatal exception
-in interrupt".  From a KASAN v7.3 kernel with an unmodified driver:
+The second warning is not behind any config option; with panic_on_warn
+set that probe becomes a panic.
 
-  BUG: KASAN: null-ptr-deref in pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
-  Read of size 8 at addr 0000000000000080 by task insmod/78
-  Call Trace:
-    <IRQ>
-    pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
-    __handle_irq_event_percpu+0x115/0x430
-    handle_irq_event+0x59/0xc0
-    handle_simple_irq+0xdf/0x100
-    irq_work_single+0x94/0x110
-    irq_work_run_list+0x46/0x60
-    irq_work_run+0x18/0x30
-    __sysvec_irq_work+0x51/0x210
-    </IRQ>
-  BUG: kernel NULL pointer dereference, address: 0000000000000080
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  Kernel panic - not syncing: Fatal exception in interrupt
+Initialise led_work in carl9170_alloc(), next to stat_work and tx_janitor,
+and drop the initialisation from carl9170_led_register(). The work
+function is a static address and ar exists at allocation time, so there
+is nothing else to reorder; the failure path in carl9170_led_register()
+stays correct because led_work is then already initialised.
 
-0x80 is the offset of serving in struct pl08x_phy_chan.
-
-Allocate phy_chans and initialise the per-channel fields before
-request_irq(), so the handler always finds them.  Reorder the failure
-exits to match: a failed request_irq() now reaches out_no_irq, which
-frees phy_chans, and a failed phy_chans allocation reaches
-out_no_phychans, which no longer calls free_irq() for an IRQ that was
-never requested.
-
-Fixes: e8689e63d4d2 ("dmaengine: driver for the ARM PL080/PL081 PrimeCells v5")
+Fixes: fe8ee9ad80b2 ("carl9170: mac80211 glue and command interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/dma/amba-pl08x.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/net/wireless/ath/carl9170/carl9170.h | 1 +
+ drivers/net/wireless/ath/carl9170/led.c      | 7 +++++--
+ drivers/net/wireless/ath/carl9170/main.c     | 3 +++
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on v7.3 (c03c1a14507d) with KASAN and lockdep.
-CONFIG_AMBA_PL08X is a bool and that kernel has no CONFIG_ARM_AMBA, so
-drivers/dma/amba-pl08x.c and drivers/amba/bus.c were built unchanged out
-of tree as modules (only module metadata and initcall wrappers were added
-around them), and a stub module registered an AMBA device with periphid
-0x00041080 plus a synthetic IRQ.  A timer's irq_work raised TC status
-while a kretprobe held pl08x_probe() for 3 s after request_irq() had
-returned, as a channel still running from firmware would.  The report
-above appeared in 4/4 runs.  With this patch applied the same test ran
-1/1 without a report: the probe completed and the handler logged
-"TC interrupt on unused channel" instead of dereferencing the array.
-checkpatch --strict is clean, and the patch applies to master
-b3b75d4f18c4, where the order is unchanged (request_irq() at :2848,
-phy_chans at :2856).
+Tested on a v7.3 kernel built with KASAN and lockdep, with carl9170
+built from the unmodified v7.3 sources and bound to an emulated AR9170
+USB device: the probe failed the LED register writes and the rollback
+reported the two traces above in 3/3 runs.  With this patch applied
+the same trigger produced no report in 1/1 run.  The patch applies to
+master b3b75d4f18c4; checkpatch --strict has no ERROR or WARNING apart
+from the Signed-off-by line, which the author adds.
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
-index e2bc7d5b2f31..f17477223f25 100644
---- a/drivers/dma/amba-pl08x.c
-+++ b/drivers/dma/amba-pl08x.c
-@@ -2844,14 +2844,6 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 		writel(0x000000FF, pl08x->base + PL080_ERR_CLEAR);
- 	writel(0x000000FF, pl08x->base + PL080_TC_CLEAR);
+diff --git a/drivers/net/wireless/ath/carl9170/carl9170.h b/drivers/net/wireless/ath/carl9170/carl9170.h
+index e66e3e2ae952..165ce855d17a 100644
+--- a/drivers/net/wireless/ath/carl9170/carl9170.h
++++ b/drivers/net/wireless/ath/carl9170/carl9170.h
+@@ -594,6 +594,7 @@ int carl9170_update_beacon(struct ar9170 *ar, const bool submit);
  
--	/* Attach the interrupt handler */
--	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
--	if (ret) {
--		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
--			__func__, adev->irq[0]);
--		goto out_no_irq;
--	}
--
- 	/* Initialize physical channels */
- 	pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
- 	if (!pl08x->phy_chans) {
-@@ -2904,6 +2896,14 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 			i, pl08x_phy_channel_busy(ch) ? "BUSY" : "FREE");
- 	}
+ /* LEDs */
+ #ifdef CONFIG_CARL9170_LEDS
++void carl9170_led_init_work(struct ar9170 *ar);
+ int carl9170_led_register(struct ar9170 *ar);
+ void carl9170_led_unregister(struct ar9170 *ar);
+ #endif /* CONFIG_CARL9170_LEDS */
+diff --git a/drivers/net/wireless/ath/carl9170/led.c b/drivers/net/wireless/ath/carl9170/led.c
+index 2c74425f5059..1e5eeeef0b38 100644
+--- a/drivers/net/wireless/ath/carl9170/led.c
++++ b/drivers/net/wireless/ath/carl9170/led.c
+@@ -161,12 +161,15 @@ void carl9170_led_unregister(struct ar9170 *ar)
+ 	cancel_delayed_work_sync(&ar->led_work);
+ }
  
-+	/* Attach the interrupt handler */
-+	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
-+	if (ret) {
-+		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
-+			__func__, adev->irq[0]);
-+		goto out_no_irq;
-+	}
++void carl9170_led_init_work(struct ar9170 *ar)
++{
++	INIT_DELAYED_WORK(&ar->led_work, carl9170_led_update);
++}
 +
- 	/* Register as many memcpy channels as there are physical channels */
- 	ret = pl08x_dma_init_virtual_channels(pl08x, &pl08x->memcpy,
- 					      pl08x->vd->channels, false);
-@@ -2960,10 +2960,10 @@ out_no_memcpy_reg:
- out_no_slave:
- 	pl08x_free_virtual_channels(&pl08x->memcpy);
- out_no_memcpy:
--	kfree(pl08x->phy_chans);
--out_no_phychans:
- 	free_irq(adev->irq[0], pl08x);
- out_no_irq:
-+	kfree(pl08x->phy_chans);
-+out_no_phychans:
- 	dma_pool_destroy(pl08x->pool);
- out_no_lli_pool:
- out_no_platdata:
+ int carl9170_led_register(struct ar9170 *ar)
+ {
+ 	int err;
+ 
+-	INIT_DELAYED_WORK(&ar->led_work, carl9170_led_update);
+-
+ 	err = carl9170_led_register_led(ar, 0, "tx",
+ 					ieee80211_get_tx_led_name(ar->hw));
+ 	if (err)
+diff --git a/drivers/net/wireless/ath/carl9170/main.c b/drivers/net/wireless/ath/carl9170/main.c
+index 27c4f69382a4..e7be3bf397ce 100644
+--- a/drivers/net/wireless/ath/carl9170/main.c
++++ b/drivers/net/wireless/ath/carl9170/main.c
+@@ -1804,6 +1804,9 @@ void *carl9170_alloc(size_t priv_size)
+ 	INIT_WORK(&ar->ampdu_work, carl9170_ampdu_work);
+ 	INIT_DELAYED_WORK(&ar->stat_work, carl9170_stat_work);
+ 	INIT_DELAYED_WORK(&ar->tx_janitor, carl9170_tx_janitor);
++#ifdef CONFIG_CARL9170_LEDS
++	carl9170_led_init_work(ar);
++#endif /* CONFIG_CARL9170_LEDS */
+ 	INIT_LIST_HEAD(&ar->tx_ampdu_list);
+ 	rcu_assign_pointer(ar->tx_ampdu_iter,
+ 			   (struct carl9170_sta_tid *) &ar->tx_ampdu_list);
 -- 
 2.43.0
-
