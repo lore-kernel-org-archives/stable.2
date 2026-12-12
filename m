@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049162;
-	b=diQt14jHs3uzUjUWSJqfWRmYLauFgDbp7WHBtpSVr1j757bBSl3XLRjmVdnPohedUV6q
-	 v1Gho5RYccR/GxxqZQHZ2c+u0ULy0kRGlrVvOYjpKU0mbPNfJFq08GsnchsdDPd7Y86H7
-	 5oWy5QyPQmeYJzcgU4yXz8fSS2aBT3Efe5XcwMg0eDh8509gCOYYqatoPqyLqAm3y17Zs
-	 2nyluH27Lj6fjhCoDMvve1Nsqit6qVILbCjhH/ErhIsU7x88bbi3XXRvipKr5K3rBLW6T
-	 GEmo4m+cUoWLHg2Ax30LtnnMLkmVmLTY10I/8jpHNzPsR2zDkO4/EtcbTKl9BYkvH/Q==
+	t=1797050015;
+	b=vxzeA+x/hM7fs+AVhPIuUNDjYPX/GQ1aU/ISwdsy5Lda+aBeHbFNTHsD+1HAETYmy3J0
+	 m5r4mfqjQUJwLuQ6LE/GgNGhEfzX7JRX+BmHcxoHS+XV03Wmtbws6qbsmcF2yamNBYKob
+	 acMvBIpZ1JYKhOfSivIJRsCe8QEk/n3262eshU7dgX4bIM/V4Cj1sllT6JUqYtGqBxvLk
+	 UqA1H55ud4mShAjKAp+Sj/XM4vzbYd2cPeCOKUMcHnjwV5Chjv+2lGbaXMNV1u6XOEM/9
+	 RruaJZM6O35AvBF5aViFODr8LU7IOKs3rfpy8UqmbP0C7QYdJ6bcHwPRPecAsRbhSeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049162;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=whKvd7oOqqWRp/vdw2W8DeIdSpv6rAVJK3uloaG7h0w=;
-	b=U/+xy82z6K9niNnKxB8a+mznuTFx3Hh1jGg2i2xfehaC2nuL2oG5dmkpkASDDz4nZkgJ
-	 bvnYMyrAv3p4iG+AMkM0MKY5T/WhzC0ju3U+jc/NCi1UgWCimO4Hzj4hdi6sEPWtrPYv7
-	 Fbc5xNd6yEtWDObvtKGqh0V1gpxrc1OQhpd/X7gUmlirQyfdL0q8kKFiWbqNoT16jLpjQ
-	 EbiKJ+Pqo356BkQPyMko8Ndr14Ll7Hsptho09t9gE9ZbVA1/tTIoIFCCPmMVrkDrl8e2V
-	 UMhm/kOLZOLPlroAoNb3+bgz90q472qOroUVSIbr/lfCu4D0xcY+YHMo5FkvOm1UyjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050015;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LZidPX8/mQdBFP4ujjypU+fGEAv5Sa70ClEaqnFtn5Y=;
+	b=EjaOyRHBcsr9p48qVNRDE2k4aQ66RuLNVedluzmFk85z8cG4seKe3FBcwgRNCR7+3ssG
+	 BEPcCSigA0esP7dbi+2N3RQwOO45aD230i5bTW9COKQjxKQiuvp2gzpH2Qqkyk+mg5Hc0
+	 gG7MSAoVWT7Y1PPKD669eZifDRaUjujgwyUHcDqILGu3t6NCBcbbgKUPnhgNxxkpKcJhT
+	 r/yY12ZRP1TLbNLcHXvgWgUJUUbS9yCKqMoCA1qm+c/qqAMt1Van4cRQ0IBWp9HlCTIr+
+	 eB2BzpCrl2oJ4lvpcq3mp8lrSq5L14M9X23/WY1eT/aOFem04+cek9z1M0f9SDhMhdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="hEhxtkz/";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=pGP8X1Ex;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00376606A31A;
-	Sat, 12 Dec 2026 04:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00376606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DD0606A31A;
+	Sat, 12 Dec 2026 04:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32DD0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=hEhxtkz/
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9ddd9a;
-	Sat, 12 Dec 2026 12:19:17 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: linux-hwmon@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org
-Cc: linux@roeck-us.net,
-	joel@jms.id.au,
-	andrew@codeconstruct.com.au,
-	ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	c_mykolak@mellanox.com,
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=pGP8X1Ex
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797050003;
+	bh=LZidPX8/mQdBFP4ujjypU+fGEAv5Sa70ClEaqnFtn5Y=;
+	h=From:To:Cc:Subject:Date;
+	b=pGP8X1Ex8y/+Z0Xw5vTZR0eK0wWcyryUidk8LnId7L8bMtJouq4sT1OaRLaP3LesG
+	 6ZwwR4kpDWfOWBzv5k1rX1hh2Vzg+FzCFaGFM3KmPDhpEtUQJXirUV1idp0f9BhX//
+	 zWmfCxH2SaS/jNOcE6zSWAj+zjcD+SzeDI/jnCqI=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 854B7654; Sat, 12 Dec 2026 12:33:20 +0800
+X-QQ-mid: xmsmtpt1797050000tdiicl92v
+Message-ID: <tencent_B94B71053F7B906B60CE3A70A2E9D8AF3C08@qq.com>
+X-QQ-XMAILINFO: NMSHCeFjyxDuOOFgPejQyWFks97ZNDPhAufxabU86zL+Z3Nh4oUcma7xrVqf79
+	 8kV1N/4GZyPmOaCwUjhMidwLL57uVoXLnS9NhEn+qLXNm3C5hu68CpRh1pp8oq6WT0e/YQu59wvv
+	 nyWf8TlXTPqC2/21e4k4hRH60sdkn2ebw+QPsM+RtL6vDbmTxgJ/2J27NIrYtX84oi7yUM38f7ir
+	 2fFXwZlHaNPArfarXUw+R8aSxz2dI4j+E4f8SZv+w7TnVH72gaJO4GoRk5KX6b3Gi4P8q9yWAuqD
+	 VWszCKuGS/PL4vKkz4KJikaIZFppLy7u19u15WtCI7/YCsKG8pLAYba59G9bOXzhUYqb3MQtfoeA
+	 aGymCtTxZK9VRzgsNi61N0t1rAK6QUVQqV6dP/ubM5LyXPTNLBJWDAh+3DVucrkv59KupBuiQORV
+	 Bnj7i80NzqrFdaEex/ieHJjXQc4ps1t5fTXEG+7CHKT8mfBSoVU3RqaSF+YRuf+RqnF5ChsOEyuF
+	 jL+bW6UPWbDx59HnmlM/7+7dMgK4WYXbVrW79M2KNMEdCjiMGbukgsHBVwKemKzZyy343/W465xJ
+	 iNRxWEV3MeD1DMPwT8InYS21P0AUjCWTloQB+Tvne026tH1Mt96vPngYamWN8SJfGYTWfFG5tZhp
+	 h9B+L5T6Em0mNHCd9Pz9DnMCXRkqmZ0NTA48B3Tli4ygDCO22Z4+t5ulCQfoBlXjfcUu765DtXLk
+	 TbjOJG6kBgt2N17O+b7+kPtxAVKaqR30PlGOHXbkQ4HIO1quwc+aZD3oF084uWsO0oPRmXNherH5
+	 mlFUCWsZkXwYogidsRwCO77e1yu635zS8xnP6LgdNX3oaLBR5y+LBf2BUGd1u06hJP3uwTJzOEJB
+	 ii8PeG4TNr8olwbofGTp4nQpiDUIDxFsEbIsE4RgOryWo79yavITwY135xL7hrTcllu4wRiYAcsI
+	 JHoTLcVEPShUdxPaLA6jH3OeykjCsIpz1jWBNneK6gs9afSzk1xuTk6epgFNqLONAMaBWWax0wjh
+	 AaNJHqFM5euorpm0v2ASWJtEv9VrcdqkL3g+emJNRYHuf3HeaKgJn1jhwFVfi8pJZqdRXW9EqMmF
+	 xYF3x953xvOoowYp+795MFY+Z1gw==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: qat-linux@intel.com,
+	linux-crypto@vger.kernel.org,
 	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
-Date: Sat, 12 Dec 2026 12:19:15 +0800
-Message-ID: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH] crypto: qat - fix use-after-free when reading cfg_services
+Date: Sat, 12 Dec 2026 04:33:15 +0000
+X-OQ-MSGID: <20261212043315.232504-1-chenglingfei@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,88 +84,97 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2687a064b03a1kunm154ff7d010234a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSBlOVhgaT0pCGBlCSU8fTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=hEhxtkz/vbbQmJn1E8tAp5pmUMiwGE+QU2tkyg4DtH5wIvdnyQ5ld+tG544z41FBWe5wsBWhezWR1bxYKxGkL127IZsjJvC6nqc5lHFTupXuK66q2KBMXYPfuVbQy7Wjk6ZoFXhauxlmUM3r7l8YHIBS71Bdrb9ATRMNhydiR1E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=whKvd7oOqqWRp/vdw2W8DeIdSpv6rAVJK3uloaG7h0w=;
-	h=date:mime-version:subject:message-id:from;
 
-aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-core with devm_thermal_of_child_cooling_device_register() before assigning
-cdev->priv and cdev->pwm_port.  The registration reaches
-thermal_cooling_device_add() and completes device_add(), so
-/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-cdev->priv is still NULL: cdev is a zeroed devm allocation
-(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-dereferences cdev->priv to store the fan control value and crashes:
+The QAT driver registers cfg_services with devm_device_add_group().
+The attribute remains visible until after the driver's remove callback
+returns, so a read of cfg_services can race with adf_cfg_dev_remove().
 
-  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
-  Write of size 1 at addr 000000000000004e by task sh/81
+adf_cfg_dev_remove() frees the configuration before clearing
+accel_dev->cfg. A concurrent call to adf_cfg_get_param_value() can
+read the stale pointer from accel_dev->cfg and try to acquire the
+lock in the freed object. KASAN reported the following error before
+the kernel panicked.
 
+  BUG: KASAN: slab-use-after-free in down_read+0x9d/0x300
   Call Trace:
-   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
-   cur_state_store+0xe1/0x140
-   kernfs_fop_write_iter+0x1f3/0x2b0
-   vfs_write+0x5fd/0x7d0
-   ksys_write+0xc9/0x160
+   down_read+0x9d/0x300
+   adf_cfg_get_param_value+0x48/0xc0 [intel_qat]
+   cfg_services_show+0xfb/0x1c0 [intel_qat]
+   dev_attr_show+0x4d/0xc0
+   sysfs_kf_seq_show+0x159/0x280
 
-The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-uninitialized priv pointer.
+Take accel_dev->sysfs.lock for reading before fetching accel_dev->cfg.
+If the pointer is NULL, return -ENODATA. Otherwise, acquire cfg->lock
+before dropping sysfs.lock so that removal waits for the reader to
+finish.
 
-Move the two assignments ahead of the registration call.  They depend
-only on the function arguments, not on the registration result, and no
-failure path between them needs to undo them, so this only removes the
-window without changing any other behavior.
+Hold sysfs.lock for writing while clearing accel_dev->cfg and freeing
+the configuration in adf_cfg_dev_remove().
 
-Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
+Fixes: d4cfb144f605 ("crypto: qat - expose device config through sysfs for 4xxx")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
-driver, a write to cur_state during the probe window crashed in 3/3
-runs with the null-ptr-deref above; with this patch applied, the same
-trigger succeeded in 2/2 runs and no splat appeared.  The window is a
-few instructions of driver code on real hardware, so in the reproducer
-it was widened to 1000 ms with a kretprobe module on
-devm_thermal_of_child_cooling_device_register() and the device was
-injected through a device tree stub; the target driver itself was
-never modified.  The patch also applies cleanly to torvalds/master
-b83b037f934e and to the mirror master e844957d (no runtime test
-there).  A reproducer is available on request.
+Tested as root on Linux v7.4-rc6 (292ac9b693fa) with CONFIG_KASAN
+and a synthetic PCI device. A kprobe widened the race window. All
+three runs with the unmodified driver reproduced the KASAN report
+and panicked.
 
- drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+One run with the patched driver completed without this KASAN report
+or a panic. That run used a different kprobe location and ran the
+reader in the background.
 
-diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
-index 9e64b3d5a787..4b3ccab0cd87 100644
---- a/drivers/hwmon/aspeed-pwm-tacho.c
-+++ b/drivers/hwmon/aspeed-pwm-tacho.c
-@@ -841,15 +841,15 @@ static int aspeed_create_pwm_cooling(struct device *dev,
- 	}
- 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
- 
-+	cdev->priv = priv;
-+	cdev->pwm_port = pwm_port;
-+
- 	cdev->tcdev = devm_thermal_of_child_cooling_device_register(dev, child,
- 								    cdev->name, cdev,
- 								    &aspeed_pwm_cool_ops);
- 	if (IS_ERR(cdev->tcdev))
- 		return PTR_ERR(cdev->tcdev);
- 
--	cdev->priv = priv;
--	cdev->pwm_port = pwm_port;
--
- 	priv->cdev[pwm_port] = cdev;
- 
+Testing did not cover physical QAT hardware or unprivileged users.
+A reproducer is available privately on request.
+
+ drivers/crypto/intel/qat/qat_common/adf_cfg.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/crypto/intel/qat/qat_common/adf_cfg.c b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
+index e2ef5284abef..18443f4d8a50 100644
+--- a/drivers/crypto/intel/qat/qat_common/adf_cfg.c
++++ b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
+@@ -73,6 +73,7 @@ int adf_cfg_dev_add(struct adf_accel_dev *accel_dev)
+ 		return -ENOMEM;
+ 	INIT_LIST_HEAD(&dev_cfg_data->sec_list);
+ 	init_rwsem(&dev_cfg_data->lock);
++	init_rwsem(&accel_dev->sysfs.lock);
+ 	accel_dev->cfg = dev_cfg_data;
  	return 0;
--- 
-2.43.0
+ }
+@@ -131,11 +132,13 @@ void adf_cfg_dev_remove(struct adf_accel_dev *accel_dev)
+ 	if (!dev_cfg_data)
+ 		return;
+ 
++	down_write(&accel_dev->sysfs.lock);
++	accel_dev->cfg = NULL;
+ 	down_write(&dev_cfg_data->lock);
+ 	adf_cfg_section_del_all(&dev_cfg_data->sec_list);
+ 	up_write(&dev_cfg_data->lock);
+ 	kfree(dev_cfg_data);
+-	accel_dev->cfg = NULL;
++	up_write(&accel_dev->sysfs.lock);
+ }
+ EXPORT_SYMBOL_GPL(adf_cfg_dev_remove);
+ 
+@@ -353,10 +356,17 @@ int adf_cfg_get_param_value(struct adf_accel_dev *accel_dev,
+ 			    const char *section, const char *name,
+ 			    char *value)
+ {
+-	struct adf_cfg_device_data *cfg = accel_dev->cfg;
++	struct adf_cfg_device_data *cfg;
+ 	int ret;
+ 
++	down_read(&accel_dev->sysfs.lock);
++	cfg = accel_dev->cfg;
++	if (!cfg) {
++		up_read(&accel_dev->sysfs.lock);
++		return -ENODATA;
++	}
+ 	down_read(&cfg->lock);
++	up_read(&accel_dev->sysfs.lock);
+ 	ret = adf_cfg_key_val_get(accel_dev, section, name, value);
+ 	up_read(&cfg->lock);
+ 	return ret;
 
