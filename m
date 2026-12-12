@@ -1,108 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070345;
-	b=bX98JAniDYACRSehkbBosVs2sGd4GCYKQ9vnznrhRix8f9PDI+hcCUnnAhmmg3kAVaX7
-	 ZlSIWsZY5yGzQ6U73f6GCxaCp7NmaQ3iMA8CiiRpq4x4IrcTE1x/v0ZPruNRfWILoM/nA
-	 UQBHJ6RvTMhxmDhXdXCvyEaFQdoRfGml5Bkx5OL2DYuBYq1KlEhXZar0NVORxUiBAH5Ht
-	 rvth6SJVwpWkTc7JoRI/ic4g472RK945YvtwsQk7naSIkBmwbet6WyxFE1eYcARRd+x9s
-	 x96cHyONyz7er1TqTI4rHL4pbvvU7n7oUcFiU7wCgPAx5TR9Y0bW2jy07jflhOsyRvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070345;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-	b=4+xpEkEsf6SW8dMGkbWPC84341Xx3BwHd3pz882rfL32BsbIPgkxODQd0WcMFtM23pJK
-	 c1gOLRKy1xIfV3cnwapCz31cFdF8e7pcr20qc1utHjlu715zVeU3Uq6hUSMqtXjjzQjlB
-	 Wbk1Cr31tvchFKgRPWSwuLp0ZVSd1dFO8Sj7jbYAoJr3goWmvkeyERWWG5VyXVyVjIieV
-	 jymn40etVm+yWHzPuvtcveL8h0Pm3NcTKCzpdLai4fG1ofDB2Sd+1oALqe3APUZpkmCbK
-	 /da9OB4Fa5Lu2LwNM9HXpGROFLLQ0OzDvjGPDJBQoS665hicHgFe3lU/iJwim607D3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5L3BlAh;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797070611;
+	b=mtxSe7EvpvphNxjhwd+XTE9stBlP1nDo2Os5KBDcur1fjTw03MqXtVj2fG0WMZX9PEef
+	 6MLHtAwigti4cuLO90rbfLhAlNOa2Wz9I8Baulrv6EZOZff1RNOoe093DOjH2pYxaw+z/
+	 EExK2Eg799Bl9+wKI1RfzRmVqEFJZG3+dOPq0bUx9p5cF40ZPC2C6Jfl6aTQbJBDZA0lw
+	 tYKFIoBrkHRHnGk8hjL5WMzKEsTLNebBI3H4Bwdi+I2u4mz4+i5fQrgyXvSXl1Xw4e+r5
+	 IkGNczNnnijf3maZjLu63Cqrf8KAKchvzFOwFiUQbzGIRVd3cvlA+CNQicLzVA3WwuA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070611;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
+	b=Y1kCaH/pO8a+g8HWxr53PVAmFN0TOzZof4mLlUAf0uTrp6sfnbmFJNlSwInywpl8U+n7
+	 Lt0ki9OjS/p+Jfkj5PhZt7JKoT4lG3blpxxv+5TQiquu5q+PX4X0l+goWOfBwgYzg/DL/
+	 k28jdmb8AKz8YJyq33LCVtT2TX9s9jO7pNAYKVjpLuPwnPFh8w11+M48rKfR/AfNVMqf9
+	 FNd3KUSzgDNIgJ5t0czCbMJsL2ztzsJZGAhxjL9rCS6cNKafNULDj3/+ElQVUT1xdD/nZ
+	 0aOtWx9+Cz5QZg8CNvEQUg3f48IF5XxhYRlA9A54Ziz4Q2MKAsJNcbZy+RyaaKu0F6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNwmqkAo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C04606A32E
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C04606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C21606A32C;
+	Sat, 12 Dec 2026 10:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H5L3BlAh
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386d822a548so140514eec.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 02:12:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797070344; x=1797675144; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-        b=H5L3BlAhO1RpTnB42vNljzoCijPOKsUcetfEzEyXkMyLsrWpfaB5wtVtxz0mYa5cBG
-         RkzSryGRHypu2pKsk4fp51er0Oyc0YhQF3R07YAgjgY/VrdL8xkmTXislddbxdRs+qa2
-         j+sMHzQYFEFx3yndQN+1LQROOkjv5m8/FosnaHOayi7ukFI6ffWxffKJoc5v/yTXQFFT
-         t+KVzt3o7ZErbmRf2HKSysQd6UcHZI0A977QlRvfnWKGkGY2fAh+lm9ucE2HGrBpuUB3
-         VA3dawY3lofi0ygki2Pf8diNClpYXGFkNhoZ8lLFeHIP8Y4UrqJLhpCSKooz4pePDVb6
-         oQDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797070344; x=1797675144;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HW6RU7YH0aMJhpVviuSvGJ6Wj0f7cLT8xOGfD0SLH+I=;
-        b=vP054aoZ1Xobynbh7YZmvI3QSoMnu3tU+YU2D5v3QYqEB2ZiFTnhqPBZ13JXTpYEQP
-         exNPHxxIA/LI/oSIrxBFmia75LPclr3abheC1H0ZRs9KF1yapnKGJWg0DuSTrTm8oO6c
-         5KPcLLqga6LtSAl5SyWYDepPOKt9/c2IsWIQxYZ+1Mx/p6YC0WCgC6zgsCH8HXzyE1Th
-         0imVR1Hw+00coq0EQLt3Wop1ZUiBD81VLcZGXQ79oahibLNsMY8dW/h1crS/N8rZFtF/
-         H/RG36yIwAeKU1RLtaISWANl90zE0uccEZhR9PXBXPd79BdN3rvAvHj4T3uaKpiuFEZs
-         8xfw==
-X-Forwarded-Encrypted: i=1; AL+hErEmQUFJaEeQ9YDMmwujZ2A27WHUMapG9JI1Zd+4dYWmWuqdeHvJtZ3Ni/MhXopOAFseZg5q0/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgWJ4xKXAYXrGpKJ7URjz9gTDGfFnz0Gc2GWF5PkDx4HJm9BW9
-	SEvsPkKcOKPhp1a5w14IXTkGsKks+PfjFoaRpV1uoxRwgDD9OeSQIWOE
-X-Gm-Gg: AZFdTZcy13Tziee9E+zJTlnwdeIYOkGSVIqFVLkmoiFb1t13NlZeSNqTMBIItLiUUoC
-	CwlNE4JLMKBNflHW//8SOrpNdj4ZQZWJFrHhcxLgvD1qZMGhe5L1zOvJmtZ/PIX3wJYgMctxDP0
-	9pGH/jgVrc2yIaoc7PvPk/7IjjpxkXe0tp4sPaRjbUFp3CuaJe/2Jdc8AiiFgUgLMvgOahm233k
-	a3aqO+WIkeb39rj/OP4pfJzbBlT5wzY3Og8mTTdxfHRQXQS5wW53sWelYZXTHwosiOvz3ttYz0C
-	ZVVYMZZRPtFe2LohTtp5Q7Hgoxdt/ytrCRxTKrxkKX1mqQTaX96B8uK/XncXfMwDCx5UPwRMMJN
-	IKk0EN6LAEOTwFHA8Jw7cJP9LmnsrJIf4J/pp0aMSraHPvG3r+kikR2Aa4gQHn9ox1ZNI8xkdz9
-	ZMT08YnvDAIXZJK7btG0wYs6d829ovrqhhLzGhZ0Eb4C4A7+BTWSeMJ8NjzaHsnCbjvkyRyF6Ex
-	uub4aKkbcWBtth0quMttxKEYrGg79YyfCq5HnKR8h71f6p4yEDxHt4eXxYpPq9noYGRKQsOR8ro
-	K/QBqdJtVidbp2EGna6o4/Tk4HaXGAhG3nc7BUSRGu2GUfHte0slPp1fEkftTCPMBs6QswfnVR2
-	ixRg=
-X-Received: by 2002:a05:7300:1c24:b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-389f4551237mr2232135eec.0.1797070344012;
-        Sat, 12 Dec 2026 02:12:24 -0800 (PST)
-Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm5482714eec.20.2026.12.12.02.12.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:12:23 -0800 (PST)
-From: Jiwoo Kim <arpe1618@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v8 5/5] drm/msm: Destroy the VM_BIND entities before their scheduler
-Date: Sat, 12 Dec 2026 19:11:52 +0900
-Message-ID: <20261212101152.1472-6-arpe1618@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212101152.1472-1-arpe1618@gmail.com>
-References: <20261212101152.1472-1-arpe1618@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNwmqkAo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797070611;
+	b=AI+7XhhpsIvpgo9h6WL3vvtqPmEDp8y8eII3wW9ATnCRk0uwCY98OtpsLzgR8+c9gjCS
+	 ldCZn5LCsF7lt2z6jYa+ys1tHzOoH+V4zP6qh/BNU3OcUu7WoQgp9t9PyT4Bg3Ecct9ZU
+	 raP9/T2xXk8desszFKYZFUbNQfjeexHPvYdrAl1kN7e+QhSB1Ie1TQlTDa+HvHU/dforw
+	 DiQSsbWVEcmfBijTjHxy/w8d3skYdpzkIxJTq4tXokhJDRvHnaHlncND8Wj7JK6UoXUWe
+	 1Jk+gF58M1BgBzAuKqpx9ZJPtdw3URawvxS8mibCmQFNpM0K/uFDf/qKKPEGgOcwBGw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797070611;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
+	b=MNHMysv4x639qGtMGwHUTicuSUgfnexg55Zj2F1fBb/0ErpiRZTpV0v/PS9yfLgDdXOR
+	 LCBKlvh6reJoJdFML+GWNosvt0IpBQA6e5EGlcxYoUD2BVjwXnZ4/YcG2t24ccoQfPwki
+	 l46g2s7ubBvHabOqUTyuQExD3eDApu2qYj94wK05A6WzbFbkYh1vb9SLdaWzaUZ3qt0LQ
+	 SAnJRN9mcOr/g6EfzcACzbGuAbTkn2b94YcNYYr1YDH7+F0ScOWSQXxPomv9oHNC35Qyv
+	 t0gfhhQ3fm1G8ecrzigvJhwpWlbzPNB7iW0hQmfs9N0drwlklBvCOzknA0YQSmzkkcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2E221F01564;
+	Sat, 12 Dec 2026 10:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797070611;
+	bh=VLym+7hvDucXJsrrQ2CKH1roE1i4Mh9SUZXF3u2Y4aU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VNwmqkAo0KdTa2QAmFj6iVXJJblvqBv1aynDHbH7HzXjO/IJQ6NiwPPBaEZhGxuFr
+	 jAusig6OcGg32eLf435VbQhZudLzWIajojR5m8xQjJiRR9BpdAwYb5D8QFsL2AxfFQ
+	 40E/k9lzreSG6gNuoqfcyfuNUKcXJZ3+jgna5lsihDWzw6BaYBGZ9ILUyTVn0jaM1Y
+	 yTZkhovW9019PIgkHLZqMwyY5aEQC0ruh65A1H1Ll8DZpIaNGsTuvVKv0ncahQxN8q
+	 3M/UUgqntkcHo/H39UEwK8Z0a4JgfHA+LZydfthlI3YuHrtHtSuWixuxgG4wpi3tEa
+	 dw/feM1baDYAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EC79A52DDB;
+	Sat, 12 Dec 2026 10:16:49 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 18:16:48 +0800
+Subject: [PATCH] perf/core: Keep context pinned until owner_entry is linked
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,228 +82,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-patch-fix-kern1-perf-remove-on-exec-v1-1-6c8875d3c872@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNwQrCMBCE4Vcpe3bBhGLUVxEP7WZqo5iETVsKp
+ e9u1ON3mH82KtCAQtdmI8USSkixwhwakrGLD3Dw1WSP9mSssZy7SUYewsovaDScoQMr3mkBp8h
+ YIdw679CfXXvxQrWUFXXwe7nd/y5z/4RM3zTt+wftNplshwAAAA==
+X-Change-ID: 20261212-patch-fix-kern1-perf-remove-on-exec-47d7eb8749dc
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Marco Elver <elver@google.com>
+Cc: Phat Dinh <phatdt1116@gmail.com>, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797070609; l=5817;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=mWEzPkxXAZ74eiyQnpwOH10m8YE+IKPdz98dpNYLnzE=;
+ b=BAXiBomQpYI83PmgfKfpdbpW5pKq0oJRABiSXr92xNBSExJDxr4b1Xr+YPczCqzWI7U2kC/7N
+ jTAadLFrFGZA9gcaP6K1Oz6LdwS7VcmEHGpxQ41n+jk/I2471xOIE+X
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The entity of a VM_BIND submitqueue is attached to the per-VM scheduler,
-and msm_gem_vm_close() calls drm_sched_fini() on that scheduler when the
-file is closed, which frees its run queues. The submitqueue, and with it
-the entity, is only destroyed on its final put, though, and every
-VM_BIND job holds a reference to it, also after userspace has closed
-the queue.
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-msm_gem_vm_close() waits for the fences of VM_BIND jobs first, but when
-a job is killed, e.g. on SIGKILL while the process exits, the scheduler
-signals the fence of the job before it frees the job. The free can then
-drop the last reference to the queue after drm_sched_fini() has run, and
-the final put calls drm_sched_entity_destroy(), which reads the freed
-run queue in drm_sched_entity_flush().
+perf_event_open() holds task->signal->exec_update_lock until after
+event->owner_entry is linked onto current->perf_event_list (as fixed for
+the direct target-exec race by commit 4aa81df6bb45 ("perf/core: Fix UAF
+from remove_on_exec with perf_event_open()")), but still calls
+perf_unpin_context(ctx) before unlocking ctx->mutex and linking
+event->owner_entry.
 
-Keep the VM_BIND queues of a VM on a list until their entity has been
-destroyed. Once msm_gem_vm_close() has waited for the VM_BIND jobs, and
-before it tears down the scheduler, have it destroy the entities of the
-queues that are still on that list, closed or not. The final put of a
-queue now only destroys its entity if that has not happened yet, in
-which case the scheduler is still alive.
+Once ctx->mutex is released with ctx->pin_count == 0, the target task can
+concurrently fork() a child that inherits the event into a cloned child
+context, fast-swap contexts with that child in
+perf_event_context_sched_out() via context_equiv(), and let the child call
+execve(). Because the forked child has its own signal_struct, its
+exec_update_lock is not held by perf_event_open():
 
-This does not change which VM_BIND jobs are cancelled: after that wait,
-the entities have no jobs left, unless merging the fence of a job into
-vm->last_fence failed. Closing a queue still neither waits for its jobs
-nor cancels them.
+  Opener                          Target / forked child
+  ------                          ---------------------
+  perf_install_in_context(ctx, ev)
+  perf_unpin_context(ctx)
+  mutex_unlock(&ctx->mutex)
+                                  target: fork() -> child inherits ctx
+                                  sched: context_equiv() swaps ctx to child
+                                  child: execve()
+                                    perf_event_remove_on_exec(ctx)
+                                      perf_remove_from_owner(ev)
+                                        list_del_init(&ev->owner_entry)
+                                        ev->owner = NULL
+  mutex_lock(&current->perf_event_mutex)
+  list_add_tail(&ev->owner_entry,
+                &current->perf_event_list)
+  mutex_unlock(&current->perf_event_mutex)
 
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. It has not been reproduced, and the change
-has only been compile-tested.
+Because perf_event_alloc() does not initialize event->owner_entry,
+list_del_init() in perf_remove_from_owner() operates on NULL pointers,
+causing list_del corruption under CONFIG_DEBUG_LIST or a NULL pointer
+dereference otherwise. Moreover, perf_remove_from_owner() clears
+event->owner before perf_event_open() adds event->owner_entry to
+current->perf_event_list; when the returned fd is closed, perf_release()
+observes a NULL event->owner, skips unlinking owner_entry, and frees the
+event while it remains linked on current->perf_event_list, leading to a
+use-after-free in subsequent list walks such as perf_event_task_enable()
+or perf_event_exit_task().
 
-Fixes: 92395af63a99 ("drm/msm: Add VM_BIND submitqueue")
-Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
+Move perf_unpin_context(ctx) after linking event->owner_entry under
+current->perf_event_mutex. Keeping ctx pinned prevents context_equiv()
+from swapping ctx to another task during owner publication while
+preserving the perf_event_mutex -> ctx->mutex lock order and keeping ctx
+referenced by the installed event. Also initialize event->owner_entry in
+perf_event_alloc() alongside the other list heads.
+
+Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
-Unchanged since v6, where it was reworked after Sashiko's review of v5.
-v5 destroyed the entity when userspace closed the queue, which made
-DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE wait for and, on a fatal signal, cancel
-the jobs of the queue. Now closing a queue behaves as in msm-next, and
-msm_gem_vm_close() destroys the entities after its wait for the VM_BIND
-jobs.
+This issue was investigated and the patch drafted with the assistance of
+an AI coding assistant, and the change has been reviewed and verified by
+the submitter.
 
-If the reference count of a queue has already dropped to zero when
-msm_submitqueue_destroy_vm_bind_entities() finds it, the final put is
-waiting for bind_queues_lock. The entity then has no jobs, so it is
-destroyed under the lock, and the final put skips it.
+Testing:
+- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_DEBUG_LIST=y,
+  CONFIG_LIST_HARDENED=y, CONFIG_PROVE_LOCKING=y, and
+  CONFIG_DEBUG_ATOMIC_SLEEP=y and booted under QEMU (4 vCPUs).
+- Unpatched (tip/perf/urgent 4ce5a917c2c0): pure-userspace reproducer
+  (perf_event_open(inherit=1, remove_on_exec=1) racing fork() +
+  context_equiv() swap + execve() + close() + prctl()) reliably triggered
+  list_del corruption in perf_remove_from_owner() followed by a KASAN
+  slab-use-after-free in perf_event_ctx_lock_nested().
+- Patched: 300/300 race iterations plus remove_on_exec, group event,
+  prctl(), error-path, and owner-exit checks passed with zero KASAN,
+  DEBUG_LIST, or lockdep warnings.
+- Scope note: runtime testing was performed on arm64 QEMU only; x86_64
+  runtime testing and the full perf selftest suite were not run.
+---
+ kernel/events/core.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Trees older than v7.3 lack ea69d489d3a6 ("drm/msm: Rework queuelock"),
-and there ctx->queuelock is a spinning rwlock, which
-msm_submitqueue_create() and msm_submitqueue_remove() hold where this
-patch takes bind_queues_lock. Those trees need ea69d489d3a6 or an
-adapted backport.
-
- drivers/gpu/drm/msm/msm_gem.h         | 12 ++++++
- drivers/gpu/drm/msm/msm_gem_vma.c     |  8 ++++
- drivers/gpu/drm/msm/msm_gpu.h         |  4 ++
- drivers/gpu/drm/msm/msm_submitqueue.c | 58 ++++++++++++++++++++++++++-
- 4 files changed, 80 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
-index 3825e8f07a14..6b101307100a 100644
---- a/drivers/gpu/drm/msm/msm_gem.h
-+++ b/drivers/gpu/drm/msm/msm_gem.h
-@@ -78,6 +78,18 @@ struct msm_gem_vm {
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 0b015a868df6..9a8dc43fd205 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -13605,6 +13605,7 @@ perf_event_alloc(struct perf_event_attr *attr, int cpu,
+ 	init_event_group(event);
+ 	INIT_LIST_HEAD(&event->rb_entry);
+ 	INIT_LIST_HEAD(&event->active_entry);
++	INIT_LIST_HEAD(&event->owner_entry);
+ 	INIT_LIST_HEAD(&event->addr_filters.list);
+ 	INIT_HLIST_NODE(&event->hlist_entry);
+ 	INIT_LIST_HEAD(&event->pmu_list);
+@@ -14488,21 +14489,23 @@ SYSCALL_DEFINE5(perf_event_open,
+ 	event->owner = current;
+ 
+ 	perf_install_in_context(ctx, event, event->cpu);
+-	perf_unpin_context(ctx);
+ 
+ 	mutex_unlock(&ctx->mutex);
+ 
+ 	/*
+-	 * Publish the event on the owner's list before dropping
+-	 * exec_update_lock. Otherwise a concurrent exec() can run
+-	 * perf_event_remove_on_exec() and clear event->owner before
+-	 * owner_entry is linked, leaving an ownerless event on
+-	 * current->perf_event_list that perf_release() won't unlink.
++	 * Publish the event on the owner's list before unpinning @ctx and
++	 * dropping exec_update_lock. Otherwise a concurrent fork() and
++	 * context_equiv() fast-swap can move @ctx to a child task whose
++	 * exec() is not serialized by @task->signal->exec_update_lock,
++	 * allowing perf_event_remove_on_exec() to clear event->owner before
++	 * owner_entry is linked.
  	 */
- 	struct drm_gpu_scheduler sched;
+ 	mutex_lock(&current->perf_event_mutex);
+ 	list_add_tail(&event->owner_entry, &current->perf_event_list);
+ 	mutex_unlock(&current->perf_event_mutex);
  
-+	/**
-+	 * @bind_queues: The VM_BIND submitqueues whose entity is attached to
-+	 * @sched and not destroyed yet, including the ones that userspace has
-+	 * closed already but that jobs still hold.
-+	 *
-+	 * Protected by @bind_queues_lock.
-+	 */
-+	struct list_head bind_queues;
++	perf_unpin_context(ctx);
 +
-+	/** @bind_queues_lock: Protects @bind_queues */
-+	struct mutex bind_queues_lock;
-+
- 	/**
- 	 * @prealloc_throttle: Used to throttle VM_BIND ops if too much pre-
- 	 * allocated memory is in flight.
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 4655cf73ac76..39298c2dd204 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1008,6 +1008,8 @@ msm_gem_vm_create(struct drm_device *drm, struct msm_mmu *mmu, const char *name,
- 			goto err_free_dummy;
- 
- 		init_waitqueue_head(&vm->prealloc_throttle.wait);
-+		INIT_LIST_HEAD(&vm->bind_queues);
-+		mutex_init(&vm->bind_queues_lock);
- 	}
- 
- 	drm_gpuvm_init(&vm->base, name, flags, drm, dummy_gem,
-@@ -1072,6 +1074,12 @@ msm_gem_vm_close(struct drm_gpuvm *gpuvm)
- 	if (vm->last_fence)
- 		dma_fence_wait(vm->last_fence, false);
- 
-+	/*
-+	 * A VM_BIND queue, closed or not, can outlive the file as long as a
-+	 * job still holds it, so destroy the entities before the scheduler:
-+	 */
-+	msm_submitqueue_destroy_vm_bind_entities(vm);
-+
- 	/* Kill the scheduler now, so we aren't racing with it for cleanup: */
- 	drm_sched_stop(&vm->sched, NULL);
- 	drm_sched_fini(&vm->sched);
-diff --git a/drivers/gpu/drm/msm/msm_gpu.h b/drivers/gpu/drm/msm/msm_gpu.h
-index bbf8a42076c6..d75603dfb6ff 100644
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -612,6 +612,8 @@ static inline int msm_gpu_convert_priority(struct msm_gpu *gpu, int prio,
-  * @lock:      submitqueue lock for serializing submits on a queue
-  * @ref:       reference count
-  * @entity:    the submit job-queue
-+ * @vm_bind_node: for a VM_BIND submitqueue, node in the VM's list of them,
-+ *             see &msm_gem_vm.bind_queues
-  */
- struct msm_gpu_submitqueue {
- 	int id;
-@@ -626,6 +628,7 @@ struct msm_gpu_submitqueue {
- 	struct mutex lock;
- 	struct kref ref;
- 	struct drm_sched_entity *entity;
-+	struct list_head vm_bind_node;
- 
- 	/** @_vm_bind_entity: used for @entity pointer for VM_BIND queues */
- 	struct drm_sched_entity _vm_bind_entity[0];
-@@ -741,6 +744,7 @@ int msm_submitqueue_query(struct drm_device *drm, struct msm_context *ctx,
- 		struct drm_msm_submitqueue_query *args);
- int msm_submitqueue_remove(struct msm_context *ctx, u32 id);
- void msm_submitqueue_close(struct msm_context *ctx);
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm);
- 
- void msm_submitqueue_destroy(struct kref *kref);
- 
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index cdfc7a6c6848..cf0c26216744 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -89,8 +89,20 @@ void msm_submitqueue_destroy(struct kref *kref)
- 
- 	idr_destroy(&queue->fence_idr);
- 
--	if (queue->entity == &queue->_vm_bind_entity[0])
--		drm_sched_entity_destroy(queue->entity);
-+	if (queue->entity == &queue->_vm_bind_entity[0]) {
-+		struct msm_gem_vm *vm = to_msm_vm(queue->ctx->vm);
-+
-+		/*
-+		 * Unless msm_submitqueue_destroy_vm_bind_entities() destroyed
-+		 * the entity already, its scheduler is still alive.
-+		 */
-+		mutex_lock(&vm->bind_queues_lock);
-+		if (!list_empty(&queue->vm_bind_node)) {
-+			list_del_init(&queue->vm_bind_node);
-+			drm_sched_entity_destroy(queue->entity);
-+		}
-+		mutex_unlock(&vm->bind_queues_lock);
-+	}
- 
- 	msm_context_put(queue->ctx);
- 
-@@ -117,6 +129,43 @@ struct msm_gpu_submitqueue *msm_submitqueue_get(struct msm_context *ctx,
- 	return NULL;
- }
- 
-+/*
-+ * Called by msm_gem_vm_close() when the file is closed, before it tears down
-+ * the VM_BIND scheduler.  The VM_BIND queues of the file, including the ones
-+ * that userspace closed already, can outlive that as long as a job still holds
-+ * them, and their final put would then destroy the entity after the scheduler.
-+ */
-+void msm_submitqueue_destroy_vm_bind_entities(struct msm_gem_vm *vm)
-+{
-+	struct msm_gpu_submitqueue *queue;
-+
-+	mutex_lock(&vm->bind_queues_lock);
-+
-+	while ((queue = list_first_entry_or_null(&vm->bind_queues,
-+						 struct msm_gpu_submitqueue,
-+						 vm_bind_node))) {
-+		list_del_init(&queue->vm_bind_node);
-+
-+		/*
-+		 * The final put is in progress, and waits for bind_queues_lock
-+		 * before it frees the queue.  No job holds the queue anymore,
-+		 * so there are no jobs on the entity to wait for.
-+		 */
-+		if (!kref_get_unless_zero(&queue->ref)) {
-+			drm_sched_entity_destroy(queue->entity);
-+			continue;
-+		}
-+
-+		/* Destroying the entity can wait for the jobs queued on it: */
-+		mutex_unlock(&vm->bind_queues_lock);
-+		drm_sched_entity_destroy(queue->entity);
-+		msm_submitqueue_put(queue);
-+		mutex_lock(&vm->bind_queues_lock);
-+	}
-+
-+	mutex_unlock(&vm->bind_queues_lock);
-+}
-+
- void msm_submitqueue_close(struct msm_context *ctx)
- {
- 	struct msm_gpu_submitqueue *queue, *tmp;
-@@ -266,6 +315,11 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 	list_add_tail(&queue->node, &ctx->submitqueues);
- 
-+	if (vm) {
-+		guard(mutex)(&to_msm_vm(vm)->bind_queues_lock);
-+		list_add_tail(&queue->vm_bind_node, &to_msm_vm(vm)->bind_queues);
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.43.0
+ 	if (task) {
+ 		up_read(&task->signal->exec_update_lock);
+ 		put_task_struct(task);
+
+---
+base-commit: 4ce5a917c2c09bdf0891365634514a9461629045
+change-id: 20261212-patch-fix-kern1-perf-remove-on-exec-47d7eb8749dc
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
 
