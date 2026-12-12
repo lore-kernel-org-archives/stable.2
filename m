@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087885;
-	b=MG1hgA+DfrUcVt0YbIxZYN1bn45uXz+BU64gIM5aV+tGYkWFAeyiEbiI3DL5+wAbmAmV
-	 hPER4s6VAeHxaSn0NVknrdNyZsr24ASeGXLIS8EK1KFbFdJ4XZToUVNS2sLu7UxSto1VG
-	 y+wz2xGcQEvYEjjcMIpkcOAmaphoWflrKhKnLfPKL19x6Ma9mq1QOlFJ52/WFIdRU43Bo
-	 36IvAr84D+qrpUP1DdvYRfGiSeX6am7qfSDXzcSoXYC1o60poeA2ZHj97Ll4VtV33oAQd
-	 nbTQyMMwvWcZwuZy3IJFMDJ9n/TkgZC4GdlZkHo+A+Yeq8qBJkG8SN6Ud9AnKoLJ8CQ==
+	t=1797087943;
+	b=c/NdngYsfVMDZPp7qZ/ZLhfAVjkvB/Lrz7l3bl379Lbl2yIdT1BpVImg6bhkyyRr6vH8
+	 4QfQ9rGSQjQ/r9hYRrtNpWb5rsIFKKmv1Qy1id1Dyh8WLh/80L0GD9imNI9RNe5BAfq4L
+	 Pjh3pBANwVW3gD8hdMOj525Euz9iK1PfxlR9G5G9SMgquYKc8LXFFctoK+4+irqL29vys
+	 cGeCQ87g23W0mOmPv+nOTfxCKybbV09WvjSNdh+ct3V6YDNcpEOXCwQE1hjmxuuvmh8jZ
+	 muOaVnxT9cyW/pB+yvYgg4M8df7bbXSwz1QmlXB2DYIQ/JzLE1TuNDpxHJp5FkY6ZlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087943;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
-	b=TXlSER3sqIS/IK+vJzveCGemRGUFW+S48Dm8zfxtLgOw9qHHqQ9azgTNsYcjRpbhWlry
-	 qy8815o3Uv8G9VVZaP9fPlZxd4PsaR8RIQwrpmP7Z8444so1iXNvavim5UobASo4Wpn5B
-	 9q/0kpc7dy5voRHs75KUkKWGJrAGVEhbCOc0oF3kzs8fExW0+0AsE8uwKodbXEMf79iER
-	 9Uu3tL3wVGQgaTG6MYHpCIuVVJZ/+w69+o37Ll0kqT8KA2UPJK5NeipzSXl67H7sghojP
-	 XWz17MUTLzmRVrpcn9D3cwL9Jso+OUZh465qojeyKXipuQ89qrrHswBLNN+41mD2ZKg==
+	bh=Av7o38Ek6+oYkFtY6CmnycY3xZNUlK/EATpxbxG0gXE=;
+	b=g6OWfnQ9V5kHdlY/LCoKCnLPsFY/uCdg5WpWv33ncSUvc/8EJ9ntlmVAaIInTZv0YPgk
+	 PkuH4RaQRpTDpAioSnas/I3M5j7ByJuMrH5Vq/BZV3qA/8G1iIzJ3RtpOIOEGOgYa7LNI
+	 8fDQrDRQZdTKOIdGFRtPLG73DGWShvo7lKYv6oSBGBPXSoLS1hOlVN8gMWPGuhpUOF8Bz
+	 zm8YaslK2FnaFHUYQLTQMPQuAN3KXEq41kAMHVVIFSmtdrxEK7EAlMWswei9mjXlatMDS
+	 8cgaNb/1OkzzgI67c9dV6RVO3H4EaLy3OujsTmrke0E9J6qGObFTnYB8HsMYultrZ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dRtLWVaw;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=edkjJfmm;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA5A606A331;
-	Sat, 12 Dec 2026 15:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA5A606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACDAA606A31D;
+	Sat, 12 Dec 2026 15:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACDAA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dRtLWVaw
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=edkjJfmm
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06d49e;
-	Sat, 12 Dec 2026 23:04:40 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06f42b;
+	Sat, 12 Dec 2026 23:05:38 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jeff Chen <jeff.chen_1@nxp.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	linux-wireless@vger.kernel.org
+To: Scott Branden <scott.branden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: nxpwifi: set adapter->wiphy before wiphy_register()
-Date: Sat, 12 Dec 2026 23:04:34 +0800
-Message-ID: <20261212150435.3848481-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] misc: bcm-vk: create tty workqueue before requesting its IRQ
+Date: Sat, 12 Dec 2026 23:05:37 +0800
+Message-ID: <20261212150537.3853350-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,73 +57,248 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac8e69803a1kunm692c264812100e
+X-HM-Tid: 0aa26ac9c5a703a1kunm6a695d72121090
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTh5LVkodTkMaQhpNQx4YTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhhNVk9PQ0NNHkxLHUtNGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=dRtLWVawRP30AjU+T3ELpKND1VHD8UEQmx7zBOIPPztYxlIbHN/OxJe2HGdVPowx5VF+Wqkq8TMKh62q4eBmUgy6IrQ+5aRmwxot7ZVe6iDRP4rfO4DFAtIYHlTYWq0KKt+cSi6iubJAxHFXolgJ4eYSUASkzMj6StwBjpw8gHk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
+	b=edkjJfmmVQXXdC/dULMWHjkNfdM0WrXi0kjdyTtmTgO5YjAie4UF4OQn0JWDaRaYzNUOzXeFmXZEPnpSvDphzqktE897lv3LVAo3KPA+37gdacINtUIujRIcR33jktFlWE+jo3nkzUC9VOHAilpfZSZHyRCVAmm4yBDvnFJWFqQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Av7o38Ek6+oYkFtY6CmnycY3xZNUlK/EATpxbxG0gXE=;
 	h=date:mime-version:subject:message-id:from;
 
-nxpwifi_register_cfg80211() calls wiphy_register() and only assigns
-adapter->wiphy afterwards. wiphy_register() publishes the wiphy and drops
-rtnl_lock() before it returns, so nl80211 commands can reach the driver
-while adapter->wiphy is still NULL. The driver then runs four synchronous
-nxpwifi_get_802_11_snmp_mib() commands that sleep waiting for the
-firmware, and regulatory_hint() when a region code is set; that keeps
-the window open.
+bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+front; the loop that arms bcm_vk_tty_irqhandler is at
+drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+that handler feeds, is only created by bcm_vk_tty_init(), called at
+bcm_vk_dev.c:1448, which runs INIT_WORK() and
+create_singlethread_workqueue() at
+drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+(bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+(:56) -- unlike the msgq and notification handlers, it does not check
+bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+so an open() can reach bcm_vk_open()
+(drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+still zeroed; they are only initialized in bcm_vk_data_init()
+(bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 
-On a 2x2 chip, NL80211_CMD_SET_WIPHY with antenna settings reaches
-nxpwifi_cfg80211_set_antenna(), which dereferences
-adapter->wiphy->bands[band] and crashes on the NULL pointer.
+Once devm_request_irq() has returned, the tty vector is enabled and an
+interrupt from the card runs bcm_vk_tty_irqhandler() with
+vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+(bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+(kernel/workqueue.c:2416 on master), whose first use of wq reads
+wq->flags (:2428) -- a read through the NULL workqueue pointer.
 
-Assign adapter->wiphy before wiphy_register() so the cfg80211 callbacks
-always see the wiphy, and clear it again in the error path of a failed
-wiphy_register().
+Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+The probe thread was held for 1.5 s right after misc_register() by a
+kretprobe test module -- in this driver misc_register() sits between the
+tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+injected the tty MSI-X interrupt every 20 ms during the hold:
 
-Fixes: 73b01e57ed3e3d6102c0cbcb21f62086c5429437 ("wifi: nxp: add nxpwifi driver for IW61x")
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+ CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
+  irq_work_run_list+0x46/0x60
+  irq_work_run+0x18/0x30
+  sysvec_irq_work+0x6b/0x80
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x1c0 is the offset of the flags member of struct workqueue_struct in
+the test kernel.  The fault is taken in hardirq context and the kernel
+panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+same read faults directly.
+
+Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+init, and register the misc device last, so that an interrupt or an
+open() never reaches state that is not set up yet.  The error paths
+follow the moves: a failed devm_request_irq() or a failed
+misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+the workqueue, the name and the ida and then reaches the IRQ loop, which
+frees exactly the vectors requested so far and, after the handlers are
+stopped, cancels the pending tty work and destroys the workqueue that
+bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+deregisters the misc device first; and a failed
+create_singlethread_workqueue() jumps straight to err_kfree_name,
+because at that point nothing has been registered.
+
+Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ drivers/misc/bcm-vk/bcm_vk_dev.c | 83 +++++++++++++++++---------------
+ 1 file changed, 43 insertions(+), 40 deletions(-)
 
-Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 nxpwifi
-sources built out of tree and a fake-transport stub module that runs the
-firmware handshake and calls the exported nxpwifi_add_card(). The
-unmodified nxpwifi.ko registers under an 8 s kretprobe window after
-wiphy_register(), and a userspace NL80211_CMD_SET_WIPHY is sent from the
-other CPU. Unpatched, 3/3 runs report BUG: KASAN: null-ptr-deref in
-nxpwifi_cfg80211_set_antenna() (Read of size 8 at 0x1a0) followed by an
-oops. With this patch applied, the same command is delivered inside the
-window and completes with no report. The changed object builds with no
-new warnings (default and W=1) and checkpatch --strict is clean. On
-master the patch applies with offsets; it was not built there.
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  With
+the bcm_vk module built from an unmodified v7.3 source, a kretprobe test
+module held the probe thread for 1.5 s right after misc_register() and a
+test stub injected the tty MSI-X interrupt every 20 ms inside the hold,
+which produced the report above in 1/1 run.  With this exact patch
+applied, no report in 2/2 runs; /dev/bcm-vk.0 was created,
+/proc/interrupts counted the injected vector and the guest shut down
+normally.  The patched module builds without new warnings (the single
+W=1 warning is the same -Wformat-truncation warning the unmodified
+driver already produces), and checkpatch --strict is clean.  The probe
+order is unchanged on master b3b75d4f18c4, where the patch applies.
 
- drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 2 ++
- 1 file changed, 2 insertions(+)
+A reproducer is available privately on request.
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-index 473e813..c0a6d49 100644
---- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-@@ -3910,6 +3910,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
+diff --git a/drivers/misc/bcm-vk/bcm_vk_dev.c b/drivers/misc/bcm-vk/bcm_vk_dev.c
+index 88ee3a4..c7debbb 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_dev.c
++++ b/drivers/misc/bcm-vk/bcm_vk_dev.c
+@@ -1364,34 +1364,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		}
+ 	}
  
- 	set_wiphy_dev(wiphy, priv->adapter->dev);
+-	for (vk->num_irqs = 0;
+-	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
+-	     vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_msgq_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-	}
+-	/* one irq for notification from VK */
+-	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-			       bcm_vk_notf_irqhandler,
+-			       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-	if (err)
+-		goto err_irq;
+-	vk->num_irqs++;
+-
+-	for (i = 0;
+-	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
+-	     i++, vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_tty_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-		bcm_vk_tty_set_irq_enabled(vk, i);
+-	}
+-
+ 	id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
+ 	if (id < 0) {
+ 		err = id;
+@@ -1408,13 +1380,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		err = -ENOMEM;
+ 		goto err_ida_remove;
+ 	}
+-	misc_device->fops = &bcm_vk_fops,
+-
+-	err = misc_register(misc_device);
+-	if (err) {
+-		dev_err(dev, "failed to register device\n");
+-		goto err_kfree_name;
+-	}
++	misc_device->fops = &bcm_vk_fops;
  
-+	adapter->wiphy = wiphy;
- 	ret = wiphy_register(wiphy);
- 	if (ret < 0) {
- 		nxpwifi_dbg(adapter, ERROR,
-@@ -3947,6 +3948,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
- 	return ret;
+ 	INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
  
- err:
-+	adapter->wiphy = NULL;
- 	wiphy_free(wiphy);
- 	return ret;
- }
--- 
-2.43.0
-
+@@ -1423,7 +1389,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 	if (!vk->wq_thread) {
+ 		dev_err(dev, "Fail to create workqueue thread\n");
+ 		err = -ENOMEM;
+-		goto err_misc_deregister;
++		goto err_kfree_name;
+ 	}
+ 
+ 	err = bcm_vk_msg_init(vk);
+@@ -1449,6 +1415,40 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 	if (err)
+ 		goto err_unregister_panic_notifier;
+ 
++	for (vk->num_irqs = 0;
++	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
++	     vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_msgq_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++	}
++	/* one irq for notification from VK */
++	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++			       bcm_vk_notf_irqhandler,
++			       IRQF_SHARED, DRV_MODULE_NAME, vk);
++	if (err)
++		goto err_bcm_vk_tty_exit;
++	vk->num_irqs++;
++
++	for (i = 0;
++	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
++	     i++, vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_tty_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++		bcm_vk_tty_set_irq_enabled(vk, i);
++	}
++
++	err = misc_register(misc_device);
++	if (err) {
++		dev_err(dev, "failed to register device\n");
++		goto err_bcm_vk_tty_exit;
++	}
++
+ 	/*
+ 	 * lets trigger an auto download.  We don't want to do it serially here
+ 	 * because at probing time, it is not supposed to block for a long time.
+@@ -1458,7 +1458,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 		if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
+ 			err = bcm_vk_trigger_autoload(vk);
+ 			if (err)
+-				goto err_bcm_vk_tty_exit;
++				goto err_misc_deregister;
+ 		} else {
+ 			dev_err(dev,
+ 				"Auto-load skipped - BROM not in proper state (0x%x)\n",
+@@ -1473,6 +1473,9 @@ static int bcm_vk_probe(struct pci_dev *pdev, const
+ 
+ 	return 0;
+ 
++err_misc_deregister:
++	misc_deregister(misc_device);
++
+ err_bcm_vk_tty_exit:
+ 	bcm_vk_tty_exit(vk);
+ 
+@@ -1483,9 +1486,6 @@ err_unregister_panic_notifier:
+ err_destroy_workqueue:
+ 	destroy_workqueue(vk->wq_thread);
+ 
+-err_misc_deregister:
+-	misc_deregister(misc_device);
+-
+ err_kfree_name:
+ 	kfree(misc_device->name);
+ 	misc_device->name = NULL;
+@@ -1497,6 +1497,9 @@ err_irq:
+ 	for (i = 0; i < vk->num_irqs; i++)
+ 		devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
+ 
++	if (vk->tty_wq_thread)
++		bcm_vk_tty_wq_exit(vk);
++
+ 	pci_disable_msix(pdev);
+ 	pci_disable_msi(pdev);
+ 
