@@ -1,60 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797043643;
-	b=OMbvGTil1VCFhEB7iMUFRKJTd201wBm1fsrnS8WjSLb2ZIkLO+KuoVkIJzEMWydlFhTO
-	 mQQx4u6835SpkWCBvaAkaPIszxza2g3WiuCX1JT+kkSFe+8Tp8lLD2UF87bj9x7k4L6d4
-	 Gs7YNT8FxyLRdrCtD5oNE17x1P72EnecVyM6rrZ5LU9azIJBCpzlVtL+h4BGTc9PvrU9U
-	 8ysPIUCXEo5P1f2JFXZLKqYWn1tHM4zuRupC48cQkavUotwCJDr+Dl1qpQnrjXR6LL+rd
-	 b6xkTGEHUvGLX+CiTShSD7TynhT1hs6XFpoS8TSrTYkarPFfUVpfu98tG5eAR4FgDAg==
+	t=1797043777;
+	b=sBdzDkETb01SZDOC8hazS/L27Ucie8y1pN7rU68T1BzRr3XrO/Wi49hf/mfWcfkOWZ7J
+	 M6a39VmrjBOjaQm7UO+xiYr2pSDMm1FeUNQF/sKIL2iGzf0DOYGDRJ5ZmEdx1tuTSqQ/7
+	 Ex0Zg91+Og7I42hVvtM80oB1uONyta8ra6oTZB2BOAlSl803fDIzOaE8YrhtWkWAxNvet
+	 BKX/ATPvbIJvJWtJpiyL6c2/j48uCBUObM17WHT9PKV82YNdvNXNzGCSalAvpFsXMRvyN
+	 ZOOMWGF409eEu6GsbxyU4RbGPYp5DaOU4DHGsboKJAhO3GyoXCYnGV0225BUug5z1Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797043643;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=NRt5z+XZTj3WrlvjvMh5YE7yE7g5XC3yBkcaXq+b7xaXIUJIPhhwLDvOC6Fwij+7Mpkj
-	 9rnNOJRqvJjpFthyT7/pADH9ijFazRcWuZyOz8UNKdiJqi11mMbGFcPRACJIsPxFsoK+Q
-	 gA0U26DtJSJwQ8MUOX9c8jYNX+n1hXmXo+9XLNz0FWbjIR7aqi90PcM7v8DvQ2maL8Rfp
-	 WDZ9aJbvKVsPdRH+diaz47XOi7Iz5ZJyZslZb1GPM+Nu7fSjSdxy5SE02B8t2ZazUxh7D
-	 aqf3EdS0N3nJM1W8RlLHKD/z+3daWZJqbBghcNJ0WFwirQAqeUBP/K4YvbSYymDcjTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797043777;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QBApDO4MU8f/FHi4icD+UXM4QuA4YDm7q+hFdJbaOJs=;
+	b=5PxprxLP8VCKspDaE43imk2OzDRk2PEENX0pnHooj/Vp0bvdJbTxIts1jTMu5i+0ENor
+	 b7/HWabvdyxrpUdK13bwtD0wFr1SiC3hQdUy20hU3tZlslQ2bQHaal9KV1EyJZmVBSUeD
+	 JBZ+/oyvsU9oN+H2MN+pmzdipRJ39/m5PpPfS0yDE7n/UbaDn7TLbURMT+GvEE4ZOc/ws
+	 7tGz4xi8pJOXgayWT/5ohSSG0baEoYoGGicxBI7t2IHWtoCpnlYtMCndGsLeVHqWHe4De
+	 TOJTWy13Nf9quv4/DpFkkikL4puGFUsn9V3EnIlBmySJp10uQV9CfkvRFwN0ti99HqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWH2WMgp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqfXMw+6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C14606A31A;
-	Sat, 12 Dec 2026 02:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041F4606A31A;
+	Sat, 12 Dec 2026 02:49:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWH2WMgp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C711F00936;
-	Sat, 12 Dec 2026 02:47:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqfXMw+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D751B1F01562;
+	Sat, 12 Dec 2026 02:49:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797043643;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	s=k20260515; t=1797043776;
+	bh=QBApDO4MU8f/FHi4icD+UXM4QuA4YDm7q+hFdJbaOJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KWH2WMgpgvWd+VYYL5fbzrtwKppGrTLmO7EcufsxY2f+wiXPrMfLTzZAToInYkwJK
-	 7LfBqU8KbtuINK1XrgFqDJ24+dlPJaMUykV4keCF9DUv4mT5R1fh3WT1h3nqM7R9rD
-	 6NEnF39ha337PvvRswH/0XV9F3Tnh+XyGHUyIScn67agz/QZeQyLTSZn3BiB2BwLkd
-	 v2enmo1qVA41cO05Q+gO27Y7SPjBwPme9JTuppeoFSidPpteM6pYUpxIIvazI1FjnQ
-	 Vmq8FYeF1geeh/dvWST21BigT6Tbpa4hb2uRxhRg8EK0itr9G/sa+dpC8gyQ7Vr12N
-	 0lWwInmEdVeRQ==
-From: netdev-bot+sinfo@kernel.org
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: slip: require CAP_NET_ADMIN for SIOCSKEEPALIVE
- and SIOCSOUTFILL
-Date: Sat, 12 Dec 2026 02:47:22 +0000
-Message-ID: <179704364203.3307.15513333354931904950@kernel.org>
-In-Reply-To: <20261212024306.8691-1-zihengw03@163.com>
-References: <20261212024306.8691-1-zihengw03@163.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	b=EqfXMw+6qBc//jyctQNYEo+R2Fo4D6XlUP6vOw65ij2OEVpfB9ZrEMXu7blX5gThZ
+	 YDGOgxoIMIYqIsApiRY67Qy9IU5APyvumBDjGSJMQiseOWocwzJmkufRBwG+zbioi8
+	 hK8Hx/ZxttLg5VOVNttBgSph0apLVHK8CUFhs9TMbZ3i2Vv50N605GoCBCj7h/JU/M
+	 dbQ0N1DQpBCijQVyS0T0Tl/83U9+9XwbRUolbQysNv+2jZjQiulJkLtvHWUiVbZGK2
+	 5K5k4YDmoqu90tOY89k1VD09EOlbF/6XcLuWkEHexZ+a2LABTeB7DizpUDQTIMK0lw
+	 aVKSg7qFiLc5A==
+From: SJ Park <sj@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+Date: Fri, 11 Dec 2026 18:49:28 -0800
+Message-ID: <20261212024929.155992-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
+References: 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,22 +76,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Hello,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+> This is the start of the stable review cycle for the 6.18.68 release.
+> There are 583 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+ 
+[...]
+> Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>     mm/vma: drop mm asynchronously in vma_start_read()
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+I found this patch (commit 05ba2b7861c2 on linux-stable-rc.git) breaks
+!CONFIG_MMU kernel build on my system, like below.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+    kernel/fork.o: In function `__put_task_struct':
+    fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+
+I confirmed simple change like below fixes it:
+
+'''
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1719,7 +1719,15 @@ static inline bool reclaim_pt_is_enabled(unsigned long start, unsigned long end,
+ void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm);
+ int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm);
+
++#ifdef CONFIG_MMU
++
+ /* mmap_lock.c */
+ void mmdrop_async(struct mm_struct *mm);
+
++#else
++
++static inline void mmdrop_async(struct mm_struct *mm) {}
++
++#endif
++
+ #endif /* __MM_INTERNAL_H */
+'''
+
+The mainline commit for the patch (75404e07663b) has no such issue, since the
+function definition on it is not guarded by CONFIG_MMU.
+
+Maybe we need to add another dependency commit, or add a quick fix like above?
+
+
+Thanks,
+SJ
+
+[...]
