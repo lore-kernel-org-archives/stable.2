@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797072563;
-	b=yN6jYx4JbfeHucf+HV/qQnxAo8sXw+HGLB4ynDEIwcJaGpEynFW5+x423X2u6mFMmg9r
-	 HqEvKjRITm0XPFzI5MJo1d43fIHyIXSe3oZyRZu32x2PbQ8tWWksCgfi9yY95LUwEPm6n
-	 RqnQavjEuJ4ccBdKPdUVZYe+TyhAF0+ztAQ338QDVmVpqu61GUDmub/sIylC4zexNnSpm
-	 nTtF4701j3Ln4hPeWqVu0MGz2jHXT+PMzkxDcnwMwcV/7jNYQDqS0kytSVT/avFkcVfNM
-	 BC1TLrnoNYk9sPDs/hz1Itcn/ny+AJNHXfb69M3+GIydUSVA1CLZ18INZr/Ppyqsevg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072563;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
-	b=CpJjFdL/glcVp9EVMaGw1B7ie16VOUw0rDRfx64XsbQ6uixSdddSRAQqavBqPpXSMmpg
-	 6/I6FxSu3cbBYBhLyvNfy28jAGLkksiakyNB9SJHIzDNfSlnm4q0MtMwD50fYtxQQz+Bn
-	 hflJtDpXfMBQjRtr9NmpOtSYBCXnkAjgs2kA+UT3BHXnXu0yEQjNod2kk9pURqdiXIGZS
-	 +86Ac+saMK9R8ZRwbzrCun8Lz3R+U+fvrzrCPqfyBYeqlLjwGU1KvFkjtv7/Sg9nJ3uIE
-	 AlMVriF3vTesC0RkBxSwRm0ugszLx6A0VwQ8JM+OZEq5yS4soObvn4ci+Q1OsaQjiPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=8alias.com;
-	spf=pass smtp.mailfrom=8alias.com;
-	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=eJiMIaDn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
-Received: from mail-200160.simplelogin.co (mail-200160.simplelogin.co [176.119.200.160])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797072904;
+	b=cGs4cF68dNe7FKVN81xf5k6TiztMzx7L6y9j0eN1Drkgo292O+uyb5leZldwkQ5Idohs
+	 y9JIabGFs253yxrmGukHtlk+SLMwHVCcwVjzIx/Ie5RkC/mi1aKWPpQE7KmS+rLWnURHQ
+	 pwQSvLsdpmhlUfX+GZPGj+5t5dosAd4wx0yjslB9P7VImLaULG8V+FFKDT4oBKW38OhRG
+	 KF4lz6b6DTG0MQKiwVj14w4PgF5YndHb4R0eI7XUHk9hPSZb78UX+4s3Bloz2CKOk8CO4
+	 EJzDEPyPbgqV3Ouv9AHfeWbipvGrXT716YteC6s9q6Ig6fcoN76a+233midw1WLfUVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072904;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=8XufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=;
+	b=Nma3rJwnM31TcAEUzN3zBCRhDqCX31aU4QmcEg1IyFNureaBIz/y08suvpDgHP8ZmRud
+	 v9xoThoQMH7pmZ0b82Wq0+B5Z3mrvZFfROP3K4Ru+XNz+b4CDNvRocT4jpp9gC4i/pc02
+	 UQeP8Oc/ounU9Re80867d3BfEDIEUNhRxfkBR2ulFDvLwFUwjcKeA+JNcl/LL6GQB1ktp
+	 jJTFeE4RsGSkikiLuygkOdklH+AHBQ+PtGaJWQqjxhuC+O/ruTqn78QqUTv4k6Iave02q
+	 M6IH2Rd2w7lxzE8bmfV+RmF6SEouDiahlKfTnJ+kXxMVoeH535KNU04pR1Tb7cnwn8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C283C606A325
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C283C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59090606A31D;
+	Sat, 12 Dec 2026 10:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59090606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=eJiMIaDn
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797072554;
-	cv=none; b=UL53UQilBHatPoCq9M850wem7MdtuQeySRPZZNoa2UtiSz9QXOOUeUW9d+UfSUx+L9lgMbHIsXbWwl591rLIY7b5QQItuuI1c7e4mH0XKzEobaExtOHTuFPw4ZSaULNVQwc8ObZoDLTihgvewBNz8hderV7tX8uF0Uk0GtonP+wo4gqXplEzNBxTyBTAAhErcgv3P95pl+nU1PLWo2OfSW3CXdeuKrP127h2l6974l591bVy3FTbRQBcFy+LAXREGwjTt60F2Q380n9BRremfPC1526/EO+yOfyv8AESdurgqHM/0ujHPFSnPb9VmrWewhvv6W5xmrT1pUkFQ0pHGw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1797072554; c=relaxed/simple;
-	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=JG0g/crHkQCwy3NtTV05wwLkrdIjwibpGpDEo/NUxFMEXSItTX6cDPyBd38LTZAm92k0c0BthLgJRTUwXUWk+TyMtgIPj9T22E3s/b/qh456PxCOE65/cMNvUVx8+viHpTmHHIDSlCXb4f/v/Zc+HfKs2UnmWWWOnuWdK+hPruCSe/lW8J+d/JHKYjKjaHAXnOVabea5pToBoA6pxKMYh1+y8uEZ47okZ8QTeWDCK7SguVdfbZuEI6XcU6vnI+BqfReFqqbFNci0+pv+SHbohTy8g3bLeSRgoX1x+fU1bsFTu6tenM6KiTOL4lLRE1XiKiicldY7jgaAcKHhIA+qVA==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
-	t=1797072554;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
-	b=eJiMIaDnP62rKy7BVGF5XIDv04ftvySRXrXFjMrMC1vU0HXpis946YIC/RadQ1SmbnnvN+
-	qFhf6oSp+qujLf81e+KQVn1x235fnn0zIWh4uGd6UAEDZHkD6Wu/nZH0UXUNUlFh1WfpSA
-	ykKIGImwpeiN1TZHoj1QFxaGw3kmxE8=
-Date: Sat, 12 Dec 2026 10:49:03 +0000
-Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
- x86-32 PAE
-In-Reply-To: <179702693895.7.17627505963965946384.1854226271@8alias.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8X
+	ufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=; b=SJMTmVzI2wsoPdjtdn
+	FmSa489Z9WBg5Afo/jRqh0nfyiHUJgPVSgQi5yeuHOBOA/FOn+4yfl+0/iszbtMe
+	7LmMHknR4Mi4d/tr129WTPT0mkQlHB8m+Iivj8FiaY3b8NiFx/lqEq4mBNRB14GY
+	OgysxnaqrWuL6i729659EpGY0=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD399H1Jx1rq9fBNw--.54343S2;
+	Sat, 12 Dec 2026 18:54:46 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Ajay Singh <ajay.kathat@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: wilc1000: do not leave dangling monitor_dev on registration failure
+Date: Sat, 12 Dec 2026 18:54:45 +0800
+Message-ID: <20261212105445.82947-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,63 +61,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
-To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
- <sashal@kernel.org>,stable@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
- Petkov <bp@alien8.de>,Dave Hansen
- <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
- <akpm@linux-foundation.org>,"David Hildenbrand (Red Hat)"
- <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
- Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
-Message-ID: <179707255288.7.15968784572853284861.1855267367@8alias.com>
-References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
- <2026-12-11-1-daily-reply-0022@kernel.org>
- <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
- <179701735704.6.3040549551865701971.1853860078@8alias.com>
- <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
- <179701966063.7.4608772741601792994.1853951449@8alias.com>
- <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
- <179702693895.7.17627505963965946384.1854226271@8alias.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1855267413
-X-SimpleLogin-Want-Signing: yes
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD399H1Jx1rq9fBNw--.54343S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWfGrykCw47tFWfCFyDJrb_yoW5Gry5pa
+	1UGa4Skry8ur47W3WxXF43Ja4jgw1Iya47uFWfCw1Y9rsxCrWSqr1UGrWjgFy5ZFW5JFyF
+	vFyDJrW8Wa18Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWsjbUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xYpvGsdJ-bf8QAA3R
 
-> > There's _something_ else in that setup causing this whole mess. I
-> > have run 32-bit kernels under qemu with >=3D4GB of RAM all the time
-> > without issues.
->=20
-> Incus adds a bunch of virtio devices like virtio_net and virtio_scsi,
-> which got mapped above the 4GB range causing them to fail, and the
-> disk device not being present on the first boot after install.
->=20
-> By the way, the installer worked fine since it boots the non-PAE
-> kernel (but installs the PAE one).
+wilc_wfi_init_mon_interface() stores the allocated net_device into
+wl->monitor_dev before register_netdevice() runs. When registration
+fails, it calls free_netdev(wl->monitor_dev) without clearing
+wl->monitor_dev, leaving a dangling pointer that subsequent init,
+deinit, or RX paths can dereference or unregister.
 
-I double-checked this to make sure I remember it correctly. Here's the
-reproduction for Incus if anyone is interested (presumably works for
-LXD too); versions tested are Incus 7.7, QEMU 11.1, SeaBIOS 1.17 (this
-version probably the most important).
+Initialize the net_device and priv->real_ndev via a local pointer and
+assign wl->monitor_dev only after register_netdevice() succeeds.
 
-This assumes the daemon is already set up via incus admin init. The
-Bookworm image can be found here:
-https://cdimage.debian.org/cdimage/archive/12.15.0/i386/iso-cd/
+LLM assistance was used for code review.
+Runtime testing was not performed due to lack of the required hardware.
 
-incus create deb32 --vm --empty
-incus config set deb32 security.csm=3Dtrue security.secureboot=3Dfalse limi=
-ts.memory=3D4GiB
-incus storage volume import default debian-12.15.0-i386-netinst.iso deb32is=
-o --type=3Diso
-incus config device add deb32 deb32iso disk pool=3Ddefault source=3Ddeb32is=
-o boot.priority=3D10
-incus start deb32 --console=3Dvga
+Fixes: 55bd14997867 ("net: wilc1000: clean up resource in error path of init mon interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/net/wireless/microchip/wilc1000/mon.c | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-After the installation finishes, it will fail to reboot into the
-installed system due to the bug. If you want network working in the
-installer, set limits.memory=3D2GiB and raise it to 4GiB once it's
-installed (the installer is non-PAE and some devices will be disabled
-otherwise, that's not this bug).
+diff --git a/drivers/net/wireless/microchip/wilc1000/mon.c b/drivers/net/wireless/microchip/wilc1000/mon.c
+index 9b8c083b4..df95572b3 100644
+--- a/drivers/net/wireless/microchip/wilc1000/mon.c
++++ b/drivers/net/wireless/microchip/wilc1000/mon.c
+@@ -239,28 +239,30 @@ struct net_device *wilc_wfi_init_mon_interface(struct wilc *wl,
+ 					       struct net_device *real_dev)
+ {
+ 	struct wilc_wfi_mon_priv *priv;
++	struct net_device *ndev;
+ 
+ 	/* If monitor interface is already initialized, return it */
+ 	if (wl->monitor_dev)
+ 		return wl->monitor_dev;
+ 
+-	wl->monitor_dev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
+-	if (!wl->monitor_dev)
++	ndev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
++	if (!ndev)
+ 		return NULL;
+ 
+-	wl->monitor_dev->type = ARPHRD_IEEE80211_RADIOTAP;
+-	strscpy(wl->monitor_dev->name, name, IFNAMSIZ);
+-	wl->monitor_dev->netdev_ops = &wilc_wfi_netdev_ops;
+-	wl->monitor_dev->needs_free_netdev = true;
++	ndev->type = ARPHRD_IEEE80211_RADIOTAP;
++	strscpy(ndev->name, name, IFNAMSIZ);
++	ndev->netdev_ops = &wilc_wfi_netdev_ops;
++	ndev->needs_free_netdev = true;
++	priv = netdev_priv(ndev);
++	priv->real_ndev = real_dev;
+ 
+-	if (register_netdevice(wl->monitor_dev)) {
++	if (register_netdevice(ndev)) {
+ 		netdev_err(real_dev, "register_netdevice failed\n");
+-		free_netdev(wl->monitor_dev);
++		free_netdev(ndev);
+ 		return NULL;
+ 	}
+-	priv = netdev_priv(wl->monitor_dev);
+ 
+-	priv->real_ndev = real_dev;
++	wl->monitor_dev = ndev;
+ 
+ 	return wl->monitor_dev;
+ }
 
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
