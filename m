@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105740;
-	b=WoUKNbAb+/EdxmyU2xOwYpCU5vDAA1buF+b4J1/v6HPOvYpi/1QXfVmeJGYvOv2y6vvk
-	 aJMAXt7Awq2J+Srn+RUElps9roTNy5eEWIquLtfpO2TKo3jNlO5KWIdYnPviyeSoXdJRy
-	 xFyEU78VwegKNEiPavczrmvdbTV0BxD6Mi7qtKR8UlTMm6gVdaxLPA0Ugp3M0sUpA5VPI
-	 Ccx0cgq7K/N0mkfTD/EJze1QIEr2JU6RAou2QMw1vJkzkwzeTEDt0BNUXRTqSeXHm0Ulg
-	 e0voP5ew6ngTm0D0bthI7R7+yUpPxvz6gUPDVDEQbVNGtl5naateOAlbCklJTx7z9pg==
+	t=1797105742;
+	b=eklS3ls8UqXvxAPgPbQo5Vj9hZ1k50KCT70bPU/jqpObVCtTnu52r+awCgptvRoNwHEG
+	 retu7XnVdWr/EHRP9uXkhHqCXzsMD8ZfhssNDChyYGjG9aPDJODRp/AxR54MGjX9FEKE9
+	 wLxbGot4d/0RDv85SM6QBE5oozc5+a4aeLSRgcFgWSxuQGKDyH+qwBSD7ClqdF6AbegOg
+	 I17Y487NciPrTj8IAqTXL8mzM+oABoa6TePEV75Zg/rJjpv6uqNLooPH7ZRS50+CJZSqd
+	 /hV1HUOhVKpTtiIo7NAXYbRLxlziDmBGy3v6/OkB7qeGpJXjC0X59ZUMwwPluz1N6qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105742;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=j92x94tSb8n6e3cw3D3MaDiiWRxxHjs/xOD8C2h6pH4=;
-	b=cceYnCt3NNK8DAloylLLWt4Huyqeda0ELSOCePnlqiCSV+aRiCuU6bkZCgMjiv/J0X2c
-	 NBIDZu34goOn8A0np4PEYdc/hBeynSLQKkN3T3/npqqiPgzNJMm7rvThGEmoFqrVdCgKP
-	 Nt+X765oxaA3Sz4zDT3CeVThgBb84fTeaoPqMk774PV5uOQkgOxSnSkjNhRoRhWAuSk0v
-	 LlC4Ii6Ok17uDpLpWfAOKiBTKWdF263WXtMVUVhFkZA86q4nJpDqzVHDtOBZjIH4IZ4Y9
-	 BKm2XC5iDLjBlWFObArp/6XAiFRRuYkWXYF0u1RYw2HJ1MNIkWFQIlog/a7oYT+zeqQ==
+	bh=dFUZ+N3/Ffkf+0bDi5OglLk0uaiOOgV5IjRU/2zT72A=;
+	b=RolXukJa6YMgQphWY4xHH3mFhMvbSriqg9s5qI32bhl+Vuxr5RsXbEBXyumqDpfgTGVh
+	 hhxtdOikG98TvGT7nwYlIvkI3rtn0Qn6K1QujXZY4/yUXTgpxVJGUp0nn22HM4SaCoy9o
+	 EPdPi5jQIWD55/cnlXpjUk7mkdoBqzsXHYn6TcUZK+MoFg4oNPMqcs+t3gwtA36nGuruj
+	 jvGu26czemYC+XtAhyDXQ7d8dTfhAi2sp/n4N0GjXmrZbaMwGQ6o8yo7baymQ87lq4tim
+	 u6HrFBQQLM0GUycHGwyYq9SyOZxzxkFBbboC/0cWqCU5udGQzxjwzorCorhiX8VF96g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+MDO09D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOJUDXvL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E78B606A331;
-	Sat, 12 Dec 2026 20:02:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5B5606A31A;
+	Sat, 12 Dec 2026 20:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+MDO09D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1801F01568;
-	Sat, 12 Dec 2026 20:02:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOJUDXvL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD12D1F01562;
+	Sat, 12 Dec 2026 20:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105740;
-	bh=j92x94tSb8n6e3cw3D3MaDiiWRxxHjs/xOD8C2h6pH4=;
+	s=k20260515; t=1797105741;
+	bh=dFUZ+N3/Ffkf+0bDi5OglLk0uaiOOgV5IjRU/2zT72A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e+MDO09DHD5fUhbvXcJQT9xG36wdrE6P/wrYlKlr2kFpuOsPmrsh+YnnXoNgLL8a1
-	 dYwf0pJSEU9+KsBKsIaRKKEfrkX0EvTb8pRY25T4NkVs8f6xJpDE/OmfmrYtoHIf3f
-	 bto+MxeTMkdEQZQSYDIW8I0fbCWGtu95Rw/0a3wpjsnTQD+TBEdZFKDa2zWmztxkYo
-	 gaY/YY8ayvRffNbiW9ibp1eYbCWWy9NemqFKJ1fQ3VS6hnG5lfdBnMDSyemcQYVoWW
-	 xOxEI4GBfhYNYxj+a5p2AcX5Pef4+IblUUF7IfQ6PU5bxXXN4LDPQe51T1hQ7s+5ZF
-	 pP3aT2pZF3WJQ==
+	b=MOJUDXvLi40NiuN1v6jgKlnp9J42QuWq1Woz2XvFYrbUOTfy0g+kINJNrw5CPvVKg
+	 Iurc/iph4mEDhjAuASCDKwYjBDJDf9cyAjS78dIy2EDT9vdk15bCQoanXbSwenc4Xy
+	 /kiNc6MkWCnKVmZXE+CX2zctXMcXEaT/YjHDYt8yZjORyFP0Re5xWR/0udwSxw8cx6
+	 XgOzmZ/e/06Jn5lebjoEuVnVSb5kLJloURedRZ2Aiuh1eLHGrCARWJEDEcIrm6JSKJ
+	 DN4NzBn5mFYqKE9xh0NfloKlaicbA5orocoHyoQCEJU5bmf7Kx7hms/8Q3pRUKYX19
+	 8lOEYPQO+lzaA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Aditya Prakash Srivastava <aditya.ansh182@gmail.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	linux-ext4@vger.kernel.org,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y] ext4: use fsdata to track inline data write state and fix race
-Date: Sat, 12 Dec 2026 15:01:53 -0500
-Message-ID: <2026-12-12-1-daily-reply-0009@kernel.org>
+Subject: Re: [PATCH 6.18.y] hwmon: (pmbus/core) honor vrm_version in pmbus_data2reg_vid()
+Date: Sat, 12 Dec 2026 15:01:54 -0500
+Message-ID: <2026-12-12-1-daily-reply-0010@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
-References: <20261212-ext4inl-612-v1-1-c55d228e6886@certik.com>
+In-Reply-To: <20261212-pmbus-618-v1-1-61745785de37@certik.com>
+References: <20261212-pmbus-618-v1-1-61745785de37@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,11 +64,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.12.y] ext4: use fsdata to track inline data write state and fix race
+> [PATCH 6.18.y] hwmon: (pmbus/core) honor vrm_version in pmbus_data2reg_vid()
 >
-> commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
+> commit 828cd614e2af053ca5e1d6da767bbd8a1b5cabfb upstream.
 
-Queued for 6.12, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
