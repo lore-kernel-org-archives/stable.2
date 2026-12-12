@@ -1,48 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797050592;
-	b=a3uBNkEjxLdt57rsKMq9DO/fmgnmkvpR3fhk7fTn4kqEDwBNmLLEXZJ+bYnbzqRslkBP
-	 rfafuAQA8RRwGaxUbk0lpQbR59kqM/ZjQ3SRg/ZlEAHCKM2Dt1tRK6l8qugl4kW9KBy4R
-	 Qqmj+JMMK4X6DlPgcifsBhbmtbYUxeN3inEmp8XgIcMbqwgL7IIgMLd0aJwVhVqzZxSZ+
-	 fvk3riDdp8LMbnkBddIEchD0vfr807ZVIrq000vjZe26x4Pfzy0YiPynQ3So4ox8bmf8N
-	 TK9zNE1V+mQGmGzHg8SOnltQL3fxxJiY1KZyit8V2nHMEgvoWcROcU4iXAM/w8nGcFA==
+	t=1797050612;
+	b=5XyiU+k5DiQ9x54due50DybC57541kjM/WRGJ2I8nnnbbci41rTYy59PptZfsvAJrt+L
+	 6jM41qYn4UnEv7DZkPeKU0CBhcmm6taFLhW6B2OgvJK++Qs7xqsyzNW2qJ2DoJTpcOtBz
+	 wMGLlPFBzkQW9CY516D3y4MHUHyIF2c8KXwij5REHfNU5WHbD6pcHP5cs4dKi15ZcV/LX
+	 eP0ewgqGankGZkbVXyxf1XEdSqt9w9D+z9K3BHQIiwwj2/y+Du+gFJZaocFfDNrH7cd6p
+	 XVX5fHWWxKJLxK1Qfe3O62bFkhGRGGpE93YPIpTjk6z0AEB43xdrPCmkrQvqcmmMZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797050592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050612;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=7cdE1YfvxEIMkqqxMrSvnCq5t+uhbRt0R45nrSzG5Fc=;
-	b=dxS0b6veRBO3+I8cByOzUUhWcdjs0r5INYtMgFCnErp2ob+z0iAIXo21wfE65sKLYrAK
-	 nXzrE5WI/N8znjq2kMlSTOngUMlzpcn6UbHgsiRlMtTWcvuwDbSA2k/n5B/MoACTGvocs
-	 Ee/of7RA1k/iG+OsIY3vOu7Ss2bjqSqbeITgTrxdxEMOiZAM/xtXA+Ac+3RHCHt2dZ1jG
-	 IVHgLpEtHipRTDTvM5aY3Qyiw8NkaVzDz7oeon57Q/p1WfbE2hDVRIXEYvYwfzCpx3Rjm
-	 C5xAG0wNymryNDIqkkaZ0yFsMX8CLv25b8z579ckeLHxHdQ0++UHSmaSkwDqBKyCOfw==
+	bh=Yhho5p2UI5nSnxdoUm/vXreWS7cOCRmCwLk4PgBceZ0=;
+	b=DW7jjJcz+XOwx6xZB+Tvp3M8jMZecwzUtRAWEKNZwiB8K7Va0gA8ywPXiGGpcc2j/62Q
+	 LpwUZpuOtMX4rgY7DQmIa3i/Ky49UW8ksHjU/UIEHhKykM1hdgNO2UqPqtvJ7zXploOWm
+	 jtcYQNy3JnrvVcmjd1XePOAk38sUETVQSnvwKs1gwxgC+pkegIZG8IZN+L8kMfbem7APn
+	 5lObTU1ys0SsZu6e1pRYKLZR4U+uLatkwbKNGkrpvLqa1Z1t6RZsPo9Nt1stXHcWsA8Iz
+	 bkLZu5n3lC2EpaCidiOWDPP0dTtL7cdKiGhLrplP8V3BRkgI8EPRY3SKcUDmXHJeQ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H548nUyb;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ddrWp8Kx;
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6CA606A31A;
-	Sat, 12 Dec 2026 04:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6CA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98118606A31A;
+	Sat, 12 Dec 2026 04:43:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98118606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H548nUyb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ddrWp8Kx
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa24142;
-	Sat, 12 Dec 2026 12:43:07 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa25a48;
+	Sat, 12 Dec 2026 12:43:27 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org,
+To: "Maciej W . Rozycki" <macro@orcam.me.uk>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] rtc: m48t59: request shared IRQ after drvdata and lock init
-Date: Sat, 12 Dec 2026 12:43:02 +0800
-Message-ID: <20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] FDDI: defza: Initialise ring_rmc_tx_size before requesting the IRQ
+Date: Sat, 12 Dec 2026 12:43:25 +0800
+Message-ID: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,116 +59,104 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2688fdada03a1kunmcc70d9041035d6
+X-HM-Tid: 0aa26890276b03a1kunm70fca0e2103650
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSkwaVhoZHh9PSUxDSE4eSVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQhkaVkwaTEsYSRkYGEkZT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=H548nUybcM2XHfH3jGnRVh/L3B6X2HAQAeqLJYSfxd+QqthzgobgSs4pi5tumRvGZEVD3wdEy3qqnwvUtjQKDjnbW7QqdqH4yU5Hi8GV7W4B+XM03OkP54jMXk5jeppN2xdA9K+0AvLKEvedTx1hGQZ90P7Uoai23b/DE6ymRxo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=7cdE1YfvxEIMkqqxMrSvnCq5t+uhbRt0R45nrSzG5Fc=;
+	b=ddrWp8Kxnurx2BEVLxGYuLd1XeqKjJZ9qfweU1kY/U94tLfvJoQdHcMcRJawk66g3VQeWB9Aya9HCRfk7F0CwCjdWA8m6ieORZD0KOxea0ArrrNqEbgxXot+qKvAIvl/9K49/G9Buv5eex4j4dxv7vvMuGOsfFMPxCGSbatJjQU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Yhho5p2UI5nSnxdoUm/vXreWS7cOCRmCwLk4PgBceZ0=;
 	h=date:mime-version:subject:message-id:from;
 
-m48t59_rtc_probe() registers the shared interrupt handler
-m48t59_rtc_interrupt() with devm_request_irq() before spin_lock_init()
-and platform_set_drvdata() have run. The handler unconditionally calls
-dev_get_drvdata() and spin_lock(&m48t59->lock), so any interrupt on the
-shared line between devm_request_irq() returning and
-platform_set_drvdata() completing runs the handler with
-m48t59 == NULL in hard interrupt context. pdata->offset, which the
-handler's M48T59_READ() uses, is likewise only set after that point.
+fza_probe() requests the shared interrupt handler before it initializes
+fp->ring_rmc_tx_size; that field stays 0 until the later assignment of
+FZA_RING_TX_SIZE because the netdev private area is zero-initialised at
+allocation.  The handler is therefore live during that window with a
+zero ring size, and any TX_DONE event delivered in the window (e.g. an
+event pending on the line when the handler is installed) makes fza_tx()
+execute a division by fp->ring_rmc_tx_size.  The driver's own comment
+already notes that transmit done interrupts can trigger during reset,
+which is one way a TX_DONE event can be pending at request_irq()
+time.  The resulting divide error raises an oops in interrupt context,
+which panics the kernel ("Fatal exception in interrupt"):
 
-Observed on a v7.3 kernel with KASAN and lockdep, with an unmodified
-rtc_m48t59 module bound to a platform device that provides MMIO and a
-shared IRQ (shared with the serial console, whose traffic triggered
-it); a test module widened the probe window for 1.5 s:
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 0 UID: 0 PID: 85 Comm: insmod Tainted: G  O  7.3.0 #1 PREEMPT(lazy)
+  RIP: 0010:fza_interrupt+0xf8e/0x1780 [defza]
+  RAX: 00000000ffffffff RBX: 0000000000000000
+  Call Trace:
+   <IRQ>
+   __handle_irq_event_percpu+0x115/0x430
+   handle_irq_event+0x59/0xc0
+   handle_simple_irq+0xdf/0x100
+   resend_irqs+0xac/0xe0
+   tasklet_action_common+0x187/0x200
+   handle_softirqs+0xf8/0x570
+   __irq_exit_rcu+0xf3/0x150
 
- BUG: KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
- Oops: general protection fault, probably for non-canonical address 0xdffffc0000000006: 0000 [#1] SMP KASAN NOPTI
- CPU: 1 UID: 0 PID: 82 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <IRQ>
-  __kasan_check_byte+0x14/0x50
-  lock_acquire+0x106/0x2f0
-  _raw_spin_lock+0x31/0x40
-  m48t59_rtc_interrupt+0x3a/0xb0 [rtc_m48t59]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_edge_irq+0x1a1/0x360
-  common_interrupt+0x79/0x90
-  </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-0x30 is the offset of the lockdep dep_map of struct m48t59_private.lock
-seen from a NULL m48t59 pointer; on a kernel without KASAN and lockdep
-the first access is the qspinlock write at &NULL->lock (0x18).  The
-kernel panics with "Fatal exception in interrupt".  Note that no
-in-tree user of this driver passes an IRQ resource, so the request_irq
-branch is only reachable on platforms that provide one.
+Found by a static analysis of interrupt-request ordering in drivers.
 
-Move devm_rtc_allocate_device(), the pdata->offset switch,
-spin_lock_init() and platform_set_drvdata() ahead of devm_request_irq()
-so that all handler state is in place before the interrupt is
-published.  Failure paths are unchanged: every resource taken before
-the moved request is devm-managed and released by devres_release_all()
-on probe failure.
+Move the existing initialisation of fp->ring_rmc_tx_size (with its
+comment) above the request_irq() call.  The assignment only writes the
+constant FZA_RING_TX_SIZE and is later overwritten with the value read
+back from the adapter's init command, so moving it changes nothing
+else.
 
-Fixes: 2e774c7caf84 ("rtc: add support for the ST M48T59 RTC")
+Fixes: 61414f5ec983 ("FDDI: defza: Add support for DEC FDDIcontroller 700 TURBOchannel adapter")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/rtc/rtc-m48t59.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Tested on the v7.3-based debugging kernel (KASAN + LOCKDEP) used to
+reproduce the bug.  The natural window is only the few microseconds
+between request_irq() and the assignment, so the test widens it: a
+test-only kprobe module busy-waits 5 s on return from
+request_threaded_irq(), and a stub TURBOchannel device raises a
+TX_DONE interrupt every 20 ms so one lands inside the window.
+Without the patch, three consecutive runs of this test each hit the
+divide error in fza_interrupt() shown above and panicked; with only
+this change applied, the same run no longer hits it (the probe then
+fails on the simulated hardware with the expected -EIO from the reset
+timeout).  On torvalds/master b83b037f934ea2bc I
+verified that the patch applies and passes checkpatch --strict; the
+driver is unchanged there since v7.3.  A reproducer (a stub
+TURBOchannel bus module plus a device simulator) can be provided
+privately on request.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-rtc_m48t59 module built from an unmodified v7.3 source and bound to a
-synthetic platform device that provides MMIO and a shared IRQ (IRQ 4,
-shared with the guest's serial console); a test module widened the probe
-window for 1.5 s with a kretprobe on devm_request_threaded_irq() and the
-guest wrote to /dev/ttyS0 to generate real interrupt traffic on the
-shared line, producing the report above in 3/3 runs.  With this patch
-applied the same test gave no report in 1/1 run; the probe completed and
-the RTC registered normally.  An earlier version of the patch which did
-not move the pdata->offset switch gave the same result in 1/1 run.
-checkpatch --strict is clean.  The probe order is the same on master
-b83b037f934e, where the patch applies.
+ drivers/net/fddi/defza.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-A reproducer is available privately on request.
-
-diff --git a/drivers/rtc/rtc-m48t59.c b/drivers/rtc/rtc-m48t59.c
-index 1208ebfc7a7f..355b40e5e5a1 100644
---- a/drivers/rtc/rtc-m48t59.c
-+++ b/drivers/rtc/rtc-m48t59.c
-@@ -406,14 +406,6 @@ static int m48t59_rtc_probe(struct platform_device *pdev)
- 	if (m48t59->irq <= 0)
- 		m48t59->irq = NO_IRQ;
+diff --git a/drivers/net/fddi/defza.c b/drivers/net/fddi/defza.c
+index 9bfecc87d6b2..d3597121e55a 100644
+--- a/drivers/net/fddi/defza.c
++++ b/drivers/net/fddi/defza.c
+@@ -1365,6 +1365,11 @@ static int fza_probe(struct device *bdev)
+ 	fza_regs_dump(fp);
+ 	fza_do_shutdown(fp);
  
--	if (m48t59->irq != NO_IRQ) {
--		ret = devm_request_irq(&pdev->dev, m48t59->irq,
--				m48t59_rtc_interrupt, IRQF_SHARED,
--				"rtc-m48t59", &pdev->dev);
--		if (ret)
--			return ret;
--	}
--
- 	m48t59->rtc = devm_rtc_allocate_device(&pdev->dev);
- 	if (IS_ERR(m48t59->rtc))
- 		return PTR_ERR(m48t59->rtc);
-@@ -438,6 +430,14 @@ static int m48t59_rtc_probe(struct platform_device *pdev)
- 	spin_lock_init(&m48t59->lock);
- 	platform_set_drvdata(pdev, m48t59);
- 
-+	if (m48t59->irq != NO_IRQ) {
-+		ret = devm_request_irq(&pdev->dev, m48t59->irq,
-+				       m48t59_rtc_interrupt, IRQF_SHARED,
-+				       "rtc-m48t59", &pdev->dev);
-+		if (ret)
-+			return ret;
-+	}
++	/* For some reason transmit done interrupts can trigger during
++	 * reset.  This avoids a division error in the handler.
++	 */
++	fp->ring_rmc_tx_size = FZA_RING_TX_SIZE;
 +
- 	m48t59->rtc->ops = &m48t59_rtc_ops;
- 	m48t59->rtc->range_min = RTC_TIMESTAMP_BEGIN_1900;
- 	m48t59->rtc->range_max = RTC_TIMESTAMP_END_2099;
+ 	ret = request_irq(dev->irq, fza_interrupt, IRQF_SHARED, fp->name, dev);
+ 	if (ret != 0) {
+ 		pr_err("%s: unable to get IRQ %d!\n", fp->name, dev->irq);
+@@ -1374,11 +1379,6 @@ static int fza_probe(struct device *bdev)
+ 	/* Enable the driver mode. */
+ 	writew_o(FZA_CONTROL_B_DRIVER, &fp->regs->control_b);
+ 
+-	/* For some reason transmit done interrupts can trigger during
+-	 * reset.  This avoids a division error in the handler.
+-	 */
+-	fp->ring_rmc_tx_size = FZA_RING_TX_SIZE;
+-
+ 	ret = fza_reset(fp);
+ 	if (ret != 0)
+ 		goto err_out_irq;
 -- 
 2.43.0
 
