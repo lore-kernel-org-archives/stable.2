@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797045831;
-	b=MdJtM6mD4CVajM9p7/Mjd/UQvFQmoSoQRWRQ6zUV5iDoyjWsi7HWD7dkrqjZkoB1Hbc7
-	 JGgr9849/cem7iJsQ5gBIh6bQmv0BNLoNHvZTTN51FGiaBEtmbLfSnILHv6zfJ5TDaYHO
-	 VaCQMNx15lKyX2L57261bcZeKG4ramME6UwrHWLRYsxMNoWxRZyDiYtEb5LzOKhQCjfMv
-	 +HxXYM0K1IdUFS2FItVsz8VeLbqLY1fozSoC8yiGEfaLySRyvT31KAC8lRS6sKDI+75gm
-	 Uz27BhFmPe7sGROGJEILGXF8Fpy9jnBCxGe3AF0tKwIDU74m17rpUkNIPX+PJCjnwUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797045831;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797046435;
+	b=sBsIcTzWPUFMQFnQ39z8RmlNmsTzuqAfRMvkVTcgCtLLPheBGEaDHan8+bClyayJ9Qu7
+	 Qw7oypW/IN8nUaPWSI+TQVSxntt2bQe+Ly5iO2ei1vFmcMwH7zwtmtkLbmlC9WsBfgdOc
+	 cQbGLQcAfBgaYQv7+HFn9+TQpMrck0Kulw39ELv6a9jdaAUfyW/tUKruIMt6/iUOlYe1p
+	 DLRA6QijR3UejPB0tQKTJiU2JxRF46z9EKHMewiJc3SuU5rhbT+EgPutlO6dPkLpzzD2Z
+	 rK1FWNqhxT1++rZYO+afEYW8yjyjGAqW9wiI1A19rbg6hLIIggpW0f4/bm+0uQU+6cQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797046435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-	b=1yc7yTTjDnp8q5flejxzDMraowIw7hOZ4U3ACZrnA67PGJMmkD2IWb5SMIrkiIwCX3Dw
-	 dEU8OYgmjkzHnR9VGkSwYzCiyqoz46IpXTaVWonJeFOlrgHaBRqHPhb+LR69b4Or+56fJ
-	 JV1sq1945LU+4/EeJ4TKgpDGnsxXyfTbtNTRaoPJmon7Gy/bRUDBSK7sLP7JOQ9CPA9gz
-	 zQLb+fWAzobkdNdNSNPmgFML4EtEmBIbRa+xbH57NLj3YTTMumf/8rn8Ibnf7JGnhUo//
-	 xkLSQjjld80UMmWPbDJDeVUYHjDF38nJr+okT67iri9tbcV76wB1ilaMCGmIA9WU5Wg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
+	b=A3CmhDzSi05OhzsfbjjzhTd6/TkGsCya/C2nZnxdLGZneW3r44nF83dqJeMnq3TrKmJS
+	 qIc7MphSeCft8tz9y8sxjkKVweD34YnpwyerBwq4p+/31BMseF5X/XLFCN3JyLQNitDK4
+	 dWSCckVeS29WYK9y8cgbqZ7hNAWLYzRl2gaA1UPlDxhIUBNnhHfA4z1cXT6oqb0jZIGxW
+	 ah12zY5BI4+gNya5NJeugTiERYwL/kkqu5FG9+IqXK9+j2L6S9hS9H8u+2tpd/S2vTA53
+	 1QSEppGQP8SZXq3+Ka3wdbHcPmXLTA6BQi5hE/JrdC1V1IjwyJqD8wqeGxr9rCW1dig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9iwi3d3;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35427606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 03:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35427606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD60606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 03:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD60606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPPyH3wT
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d07494b0so14118717b3.0
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:23:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797045829; cv=none;
-        d=google.com; s=arc-20260327;
-        b=b3wrXpuNRg6XIAhEegiBNOyDHbxRVuXr5RLQKkJaakYPtyJ8mLLA42YiRsHVrp4Pjy
-         IsDUDl0ONUXfMKj87Q8K4dgUqiOU9amT7mE9lXCddDHbANwHmCPscUk8RAUjkEARMMrp
-         iVRqrGtrL0AiVImGhC+8DmP7/wqpEn0TSFCDXj30+5Mw2I1RLH+dQi+LTU3/YAowCW70
-         T0+BpSbSq03iRzpywb3OeHtoN9+kRDhD+h6hau4bXlplFufZySEPA1pc+gquyM2Md7av
-         otXnzSXYkZlaL/UZLEIqv2UvbN7s5zuoQg4stA23NwtAAHevBgIDnsnbHxlqoYomomsd
-         AaFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        fh=KUvG+1Dgg3vbIL10crGLot4LLZEt3CnRY6gIsBgawVs=;
-        b=Nj5IcwHQWbe/flr8I7DYL6NV/kUfug/xPTrmhiQe9663gdByE+qlrt/ZBuHeiKW7vH
-         03BeTTlCDvgvFw+Vuw6OeKIoz+4xTKjKGvK9H/5kfqxbSYYzdS2BQC9knvDWRuA/NzcU
-         bgksIVzPE4nKBOg41h7Pq5EqwtvYPYwny2UAQ14uQXhILtdFLMMFGCRBjR/QSuUf/5G6
-         f4s2tYSBkaWeB25Xw2xTb9MH/+yyiHGkXUGvH+ammbZ3aiGfUkQg9gOzzHTRE6zc54gS
-         dQl14raQ6+ZuRsH/eMCl0JHdNfdR2CkJMUbicqMm3/8qjPgsIRRrmfukn0bM7Sj6jBIo
-         pt9A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9iwi3d3
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so975742a91.0
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 19:33:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797045829; x=1797650629; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        b=rPPyH3wTc6bjCFjKGOB3PhwT9OxLRZ07d7x25DwO3Q87lkxWg6ZU02W8GpICvIfCIf
-         7GppT/cwZtiDLU+DqSEtPpX5poULbajzclfLu81YN3zTqYgi9kA+7Bgw5by9MyLKAqAw
-         0UjPEge5JgRTYNIQg/WIDmiF7foiczG2f0rOvXZA94bVT1gpFZGX4morJDWPE/sS8QPU
-         eFYplh7Zh+FoeSfhqBGn9iwOZJ5GIbporV1L+ZlG5ipwglaNnf0yBvnmj4y94wiZ06Z6
-         EM144SWRsi1+RyKnNCpNAjkgrqxTQBeuUWqmNyO7OzUR8ijpqdvaGz3FdOycXmjQSdjY
-         kXvQ==
+        d=gmail.com; s=20260707; t=1797046434; x=1797651234; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
+        b=T9iwi3d3TmbzID9hV+dDm+7SamHgOMMjyM1ZhBFZC8hc4ImwfpC2NVhDB/Ls+m9vO9
+         cpMXaTFAszjZQhPReJirWLTdirVGtZ7gpMfNKt4knFP+EyMghnwlIpaGXKbMITiKb2ZN
+         /TK4uXCbPIBvxqz2XRjAfWZwXQmd8w/81Kq7NO5IHJUYoAWkmYc1dJ+hCchCA1HDNnWw
+         QXELCuP4tQCr5dp+e9W/hn0xB+OeGyLk5/W85PFBgZCDHY5rkpjaf3BWRErMFqFmQi9e
+         mlfsbGdmvUP0SbvYsU3H7StttkMJe3mCN5Dy70gck3v45Ih1FX9xwjH9Ql7qVLg/V2eZ
+         jIXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797045829; x=1797650629;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yL/J8E9XZgHXI2sifr6b8kEZJoq0c8FZtbUdtAE8oBc=;
-        b=WxclfoIePXgSoZ67kAgRlp026S6tmprhxJpPkRz5wyW3fMOuE0a5HtHvkBXY+/sM6p
-         YwhIct27OAE+YoyJfa7uYjgEU5cWnhD2HIQJjCEevI0bLzRfFsIV0B8wxcsGOX5j8E8o
-         FgaymAoauTluUVy1QMtGGFCwSByEIZZcednnVB2Tv+C8yINO6tf0q5EzAX32pwsirBwa
-         reHXMMI4IDBM94CVed4FWEDQMLbQ36X1YeMipZpJjLZyJHycFh9GA24x5iCGHesiTOCQ
-         WyUlrx7X0fyc7e3U8rAWQRma97TUHUXOJ57gQuxqTNaIHUerZ9gJVIpILg9hyA1iomtR
-         V/bg==
-X-Forwarded-Encrypted: i=1; AL+hErEfQmNwBtBy9u1lrQfkp+0JwDdTtUpxew+Kdqupw4qQmuASeEx85VJ3R7X9Kv/FKwxBKGK9naE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp8coCI7ZzXDR3PcnC9S0T8TMVcNWtbhapBZVMVw9KQ17zjr9R
-	3fwfgb0KJwsTktKWH1jkegj95XQw2w0+GoFQkyEi8h5N9jNai9bIOzQZZ+YXKMK2915BMxyJ0o2
-	03f39BbRff9cpagXQeRms3On8uUscbZQ=
-X-Gm-Gg: AZFdTZfTJa+aeQKMlANRpRqE7/rp52ziiJ8KxIMFzs8/DiMUu/sr01cQf2v11ClkbBK
-	bEVZ2MrggFipbN7EAmfF4KnwxGq/u4jCllq9JIgB01oXmqxtRrcr23UuInSOgv39QiR+eERnXCz
-	MFTXAgLn4otU3tsKVPUZeG6aMuUKgOi/NaIYf9tB+1FocclU1y39FzxjQa12bSjyATFwN2wicBg
-	yuK3DBuEJAByS4LyPOdYGvncrvyllfuRyEhykS7b3gd0ozEUIgmNu7Jxghryp1igeJlcRoF+c4r
-	/Sve9Pl4uP5dLNki4KjiHiryQsgVHvHzwF+PFXiAXeQeiU5ymyIOh130QH4YiRS/ubKUUrnhaDP
-	6ymQfty2kk2SMHmHpjz/vUIsMNJbjZf3YvZ2cOj/L+1v3sMs499YdLPQ7vHQOzIlwNVKQCHjRzm
-	UWlWQ4qSVGDNuGfDdKdCQNkfI=
-X-Received: by 2002:a05:690c:6989:b0:8b7:5eb5:9f72 with SMTP id
- 00721157ae682-8b76fd1c732mr4442627b3.22.1797045829208; Fri, 11 Dec 2026
- 19:23:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797046434; x=1797651234;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5W+EnDrumCoWwzdwBqmKnz/sOWiNPYE5lN8uCkkB6r8=;
+        b=riU3By6+An9tJbnGNiBBh1UGNgOTa4PZZSan9SjEE8S7r0QOWNN6i9Jnxm32rjd8Eq
+         pUUsPiYXZIEYO+syCxb6uxBJMXwebfUsHa6mv5RGaewB9vkleb8owsFZRB08qWJcpasw
+         4k5kIEFzjE6C+L8Btw28TWKNhAwi4GmUfN1q8QvwMQqYvOu/rdSOpvVE2j2JZfCjE07E
+         wGRorGvcXhDAYYYsg2vB2kfDH5oN4Ld9FfmCMqCMZVm4VkgsziY11Zxav/rK04dRf4be
+         jKGdGnjApj8TX61YJwF4X9dHeN7z8kEvjJL0GgIvbxjFvkhOXitgXgJ4z+rnOv/jXGTN
+         FEaw==
+X-Forwarded-Encrypted: i=1; AL+hErFqR/JCUuwh9KB3jNfxQStAzu68fG3Z6wSnFP0Fas4lOJbrLGyJUV4zzqbfh1NPaf/TVuepFE4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnxyfYiQGLTLCbngPrpN2d+Pwrmm/XtNS3PITalIhmeTIqT6db
+	TbJhtNQRrXARCCcq68xu3DJZEbsGZO8vMY9WIkhRA66OG8yFzhRNpYuv
+X-Gm-Gg: AZFdTZdjzNhKfcvlv52BOH2xplgfHAWUZ49xJmiIHpLSK9VNjnS1BefptFt/cOQILFa
+	aggcUp5MK3juCt7CnE89TTz4thLfG0EVhaAnymUHcwooOnEE83k8ZERWiN7IagQl8QbyeytvS0x
+	QnBVIJTZWv5NfJTSMK3RmCig/+8sUjSe3ptr9p/EJeXvM2tesR27qrMzEPufRkkwhkq/jaaX6sy
+	qFaJ4X/pcO5mhC76ix9q6+s/REiMZtfSr6CEzms2QPYx8Taxkf7Syz6mzp92F/F3x2yWNM9S2q8
+	NFubAw9sPtjTfUtfa5Na+QoZ5hGTJZ/xw6aDKZDkaeqbDd2m1o4bml95GApmZyzwQHQBZBNb5Is
+	xVXqsUxQmG6YrBeVXyZ6uExSflbJEmC/iWyu9yQrzaX6lsC44NebU7qMuM1deL309YkVgBOdo3z
+	gYbNr267UKkMb5vd5A5uh9+fnBXN2vXiYlL3u1VCIGZ/mjN7lfQ8hswHNAm6N4KzakOvFnsSXTZ
+	ATnkhXIRekvEYEphvvtO+rz7CaNz1pDcD6vHgU7NF1gyVOGYVIFml3nXEFa+aQQrayIXsIQPQIl
+	5y3t1mjXEGzM8Wlpv1lBGBQAW81vMbJZm3Rd6MkgjaBZXvxqpltHGRzk+YbUUgU7FR8nOKBFupV
+	s7t1iexzryh1PCURv4AyDlHCom4O+Ho4tvI/WpugRJQPW0eZqe6gRThOLFYZ0PMCafZ2E8MzzIO
+	TgFtvb+9d9Ains5W/+uyt7LSNRynEUVWDif9i0NX5hpHoRa+mIPyMvivsmUFo=
+X-Received: by 2002:a17:90b:2d07:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b8e0625ed5mr502504a91.18.1797046434204;
+        Fri, 11 Dec 2026 19:33:54 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d99247bsm29707945ad.40.2026.12.11.19.33.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 19:33:53 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Timur Tabi <timur@freescale.com>,
+	Kumar Gala <galak@kernel.crashing.org>
+Cc: Wim Van Sebroeck <wim@iguana.be>,
+	linux-watchdog@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/6] watchdog: booke_wdt: do not reset 4xx boards when stopping the watchdog
+Date: Fri, 11 Dec 2026 19:33:41 -0800
+Message-ID: <20261212033346.1029423-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212033346.1029423-1-rosenp@gmail.com>
+References: <20261212033346.1029423-1-rosenp@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,124 +103,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com> <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
-In-Reply-To: <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
-From: JonathanBT <thamrinjonathan@gmail.com>
-Date: Sat, 12 Dec 2026 10:23:38 +0700
-X-Gm-Features: Aa3M54rffMuHiAcIGCVFomJfvbeoY1wEh_bB-4cmbFXmjrcz-t_JLQRCHFumAQw
-Message-ID: <CANdk078iLKjd6tbmRhiv1omuoPRWTWqCRuaPmjQRXLsnuMnpRA@mail.gmail.com>
-Subject: =?UTF-8?Q?Re=3A_=5BPATCH_net=5D_vsock=2Fvirtio=3A_account_TX_skbs_to_the?=
-	=?UTF-8?Q?_sender=E2=80=99s_memcg?=
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Bobby,
+TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
+the watchdog by setting its period to 0. On e500 that selects the most
+significant time base bit, which practically never toggles. On 4xx, WP 0
+is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
+APM82181. Stopping the watchdog therefore resets the board right away.
 
-Thanks for looking into this. vhost_vsock_alloc_skb() has the same
-problem, and I've confirmed the queued skbs aren't charged to any memcg
-on that path either.
+On a Meraki MX60 (APM82181), a magic close from userspace
 
-It turned out to be a small change. Allocating with GFP_KERNEL_ACCOUNT
-charges them to the vhost device owner's memcg (normally the VMM),
-since the allocation runs in the vhost worker. Charging the receiving
-socket's memcg instead would be the bigger change, so I'd leave that as
-future work.
+  ubus call system watchdog '{"magicclose": true, "stop": true}'
 
-I'll send a v2 as a two-patch series with the vhost change as 2/2.
+resets the board at once, and TSR[WRS] reports a chip reset forced by the
+watchdog after the reboot.
 
-Thanks,
-Jonathan
+The 4xx watchdog cannot be stopped once it is started. Leave it running
+and set WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it
+before that, as the core's first ping comes half a heartbeat after the
+stop, however long ago the last ping was.
 
+Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/watchdog/booke_wdt.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-On Sat, 12 Dec 2026 at 07:04, Bobby Eshleman <bobbyeshleman@meta.com> wrote:
->
-> On Fri, Dec 11, 2026 at 04:58:24PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
-> > From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> >
-> > virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
-> > the memory is not accounted to any memory cgroup. A socket's receive
-> > buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
-> > SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
-> > keep sending until the buffer is full. If the receiver never reads, the
-> > queued skbs stay in kernel memory which the sender's cgroup never sees,
-> > so an unprivileged task can hold far more memory than its memory.max
-> > allows.
-> >
-> > Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
-> > the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
-> > already do. This fix doesn't add a cap so a task without a memcg limit
-> > could still queue up to the buffer size per direction.
-> >
-> > This issue was found with the help of Claude Code and confirmed with a
-> > reproducer.
-> >
-> > Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-> > ---
-> > This was found with the help of Claude Code while reviewing the vsock
-> > buffer size and credit handling, and confirmed with a reproducer on
-> > v6.12.121 (KASAN build). The code is unchanged in current net.
-> >
-> > Testing on net (7da4f133091d) and v6.12.121 with this patch:
-> > - the reproducer is now stopped by the memcg OOM killer at memory.max,
-> >   and memory.current follows the queued data
-> > - tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
-> >   only prints a G2H transport notice) and 26/26 on v6.12.121, where all
-> >   26 also pass without the patch
-> > - checkpatch.pl --strict and a W=1 build are clean
-> >
-> > A reproducer is available. I am sending it to the vsock maintainers
-> > privately.
-> >
-> > Not covered: skbs allocated by the vhost worker for guest to host
-> > traffic, which take a different path.
-> >
-> > An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
-> > SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
-> > could break users who raise vsock buffers for throughput, so I went
-> > with accounting, but I can switch if you prefer the cap.
-> > ---
-> >  net/vmw_vsock/virtio_transport_common.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > index 1e762a480df49..ab90046a038c7 100644
-> > --- a/net/vmw_vsock/virtio_transport_common.c
-> > +++ b/net/vmw_vsock/virtio_transport_common.c
-> > @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
-> >       if (!zcopy)
-> >               skb_len += payload_len;
-> >
-> > -     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-> > +     skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
-> >       if (!skb)
-> >               return NULL;
-> >
-> >
-> > ---
-> > base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
-> > change-id: 20261211-vsock-l2-c062f141cc3e
-> >
-> > Best regards,
-> > --
-> > Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
->
-> Makes sense to me... but I wonder if it is totally complete.
->
-> If I understand correctly, this changes at least any skbs outgoing from
-> the socket to be charged to the socket user's memcg. It looks like
-> received skbs are not though (e.g., vhost_vsock_alloc_skb())?
->
-> If that opens a can of worms, maybe it can be future work. This patch
-> looks like a reasonable stop gap to the loopback issue.
->
-> Best,
-> Bobby
+diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+index 1224d1737e87..e47427f35f67 100644
+--- a/drivers/watchdog/booke_wdt.c
++++ b/drivers/watchdog/booke_wdt.c
+@@ -154,8 +154,9 @@ static void __booke_wdt_enable(void *data)
+  *
+  * This function is called on each CPU.  It disables the watchdog on that CPU.
+  *
+- * TCR[WRC] cannot be changed once it has been set to non-zero, but we can
+- * effectively disable the watchdog by setting its period to the maximum value.
++ * TCR[WRC] cannot be changed once it has been set to non-zero, but on e500
++ * we can effectively disable the watchdog by setting its period to the
++ * maximum value, which is period 0.
+  */
+ static void __booke_wdt_disable(void *data)
+ {
+@@ -180,6 +181,19 @@ static int booke_wdt_start(struct watchdog_device *wdog)
+ 
+ static int booke_wdt_stop(struct watchdog_device *wdog)
+ {
++	/*
++	 * On 4xx, period 0 is the shortest period (2^21 time base clocks), so
++	 * the disable sequence resets the board within milliseconds. The
++	 * watchdog cannot be stopped there once TCR[WRC] is set: keep it
++	 * running and let the watchdog core ping it. Ping it now, as the
++	 * core's first ping only comes half a heartbeat later.
++	 */
++	if (!IS_ENABLED(CONFIG_PPC_E500)) {
++		booke_wdt_ping(wdog);
++		set_bit(WDOG_HW_RUNNING, &wdog->status);
++		return 0;
++	}
++
+ 	on_each_cpu(__booke_wdt_disable, NULL, 0);
+ 	pr_debug("watchdog disabled\n");
+ 
+-- 
+2.56.1
+
