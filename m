@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086931;
-	b=T/wGJSb+hmGnddtZT8AmMSLpoN00b5nC13myc88b10vLrFiIbWo7/Kzku3kY1Hr3uy7w
-	 AIRP67j+UDwoIEL8H9EncnlcTJ89S1bgJ5/ecoKMKC7VANQHVuFkVWP7ArIKYwzAbSIa+
-	 sty5KUHAr5/kl6J0Dvlz+5vYgXALTeJd8fWSrIx4M2aoLciHVQ8W/w5Wfp0KTWC9orQJB
-	 GpCtifMuwR9t5EkLZxUkgN232/NsBzYtwiQ8H4CAydNJc3tEnQHX1NZWG98XCgrEuqpNZ
-	 xEBVxi+W+NpxfJWOoJdlOqpDrdnN/pNBAfwj1QMLjYBpWFP7OZT44k76iXYBVl6H3rw==
+	t=1797086930;
+	b=pWAuH/6imYRWsaqhqCSQs2ppqFtyIlJk1gS5AsAgOYWtfQcNIIArDVouvo8Gjub/ri4n
+	 Hcgxw/TEzFbJdGr4YKybZJV2s/w3xtUyDZGXWPdCXjMNeFCxFQaepLbjh5enaTsCv2VBK
+	 olsQk41imGWyMhCL7iC2fLqHIkI+8cECKLk/DDJ8ld3sXJE0CbAfzz63eO5PFsQs063FJ
+	 WZ8t3G7LdQKQESlJb92hGVbvCLsvszId8J5s+nsU7JyrI0hIDHIJOjNOhYQiT6Ndl3Uey
+	 FLiALDOg6f2S8oBPFUVCS+t2Jvf3j490du690RrUDKSB2hLKaEjAu/LXpvypKEfXDDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086930;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=9MTJSnOIkKhoRDuuwJ4ikfxvTYxt6EVrWKAxGOopRvA=;
-	b=pVT5IbppbZVgMS2P52Ed9bMmRDlrSwNjsE/6hAB4BLKhA+3IrLxn8ztLvEOXDws5zYxL
-	 29zFCCtnFMn/DYEE0PBSnjBh9sYtVEK5pmrIvLpjVRAXEk0fRCft4Q5GHSbE7AR0cZu7d
-	 IIyUe9OiWsnV5L9gOQ/6S4aGpbI56uQy6PZYZt2xx/NR4bQEx8iaYkUDE381T86oJ7dya
-	 VgFplO1iV7SguNBrt22PvO/Q87PUCGExU7adMcF9w2wVvNFl/3lQnjm7IOWxe4z17B8EQ
-	 64uhQU8lrnCmDnDShYnUDAHnvmYDzBTa0YdqYBqc7CFUBhiLWVuXf2VqNibib18LoEQ==
+	bh=9G9+fyiyVXVElGo7+YFIXFJTnl1IXUJmNnSyj+GztVA=;
+	b=Gs7Og0LzUSf/Tm3AKifLirLoKslQiZ2jjLQbg8rGmh6NooYcIpt/NJrpFvg1MSrnd7An
+	 a+mYk/pAsdmzrBAZFA0Gz57gHDb9IaZCei1ZTdFnvwLqqBrW7ejTyXVaVw3wGKyKaLDk+
+	 /SkDA7d7O34icwkXovSNN0AceWuPmvH5Sj7Ho9FiGJn/mmk2CpKDEsTORfz/JIwto2LVA
+	 wI5HZ9kRljZjHAf/vRoe1S9GlHQ3r/infLYowEgk7gxWotSMtUO+SQKD8gXnMUSe/bThB
+	 pC5YaNrYHuQbicBajGZUjVIasckLQfwRNG725z2owse85Pl+eeId/+ZXewm2OSPZ0Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gt0biq8A;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KZWH+5pf;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2265606A325;
-	Sat, 12 Dec 2026 14:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2265606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FBD606A31A;
+	Sat, 12 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0FBD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gt0biq8A
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KZWH+5pf
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04f566;
-	Sat, 12 Dec 2026 22:48:45 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04ee6b;
+	Sat, 12 Dec 2026 22:48:44 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Daniel Scally <dan.scally@ideasonboard.com>,
 	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
@@ -43,9 +43,9 @@ To: Daniel Scally <dan.scally@ideasonboard.com>,
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: mali-c55: set stats->mali_c55 before video_register_device
-Date: Sat, 12 Dec 2026 22:48:41 +0800
-Message-ID: <20261212144843.3796806-3-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH 1/2] media: mali-c55: set params->mali_c55 before video registration
+Date: Sat, 12 Dec 2026 22:48:40 +0800
+Message-ID: <20261212144843.3796806-2-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
 References: <20261212144843.3796806-1-yuanfuxie@stu.pku.edu.cn>
@@ -59,78 +59,73 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26aba518b03a1kunm5859d69d120598
+X-HM-Tid: 0aa26aba4f0203a1kunm5859d69d120597
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR1PVkwfHk4YGE0dTUlDTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR0aVk8eHx8aSk0dTBlLS1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Gt0biq8AsV0Wu8rkM1FCkHGJ1BCdN6P1sxC4Cak1Fwk6H38lLh9DzDwyFEG6fYG5m00UitEyYCU2KZi5+hzrI0w2JHns7xQfGGqkHt92eobOT8oUlJRm6HQiK4uaAEeYbI+QhoAAl4K2rZL8kZGvk04FIAKl8h58l5B1KNsXno0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9MTJSnOIkKhoRDuuwJ4ikfxvTYxt6EVrWKAxGOopRvA=;
+	b=KZWH+5pfff7kzvcEGeeySWU520ePvdIDCTRVkuTHdbuXqp1NM+X2y0yQL8KxOoUn+CbebEyPI61fhyh40JrPHtGwDsawMOLvcqWAbDvBZiw9Hrx0v4tEcWJL8kZCrBNGzmjMYpqXiON/IKAa6rXeiiyXQVWcEVDBzNRT9CFFyLw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=9G9+fyiyVXVElGo7+YFIXFJTnl1IXUJmNnSyj+GztVA=;
 	h=date:mime-version:subject:message-id:from;
 
-mali_c55_register_stats() calls video_register_device() before assigning
-stats->mali_c55, so the 3A statistics video node is published while the
-pointer that the stream-on callback dereferences is still NULL.
-video_register_device() creates the character device and the sysfs node
-inside the call (cdev_add() and device_register() in
-__video_register_device()), and its lock is released before the function
-returns, so a local user can open /dev/videoN and issue VIDIOC_STREAMON
-between the two statements.
+mali_c55_register_params() registers the parameters video node and
+stores the mali_c55 pointer afterwards. video_register_device() creates
+the character device and the sysfs entry, so the node is openable
+before the pointer is assigned.
 
-mali_c55_stats_start_streaming() reads stats->mali_c55 and passes
-mali_c55->dev to pm_runtime_resume_and_get() before doing anything else.
-With the pointer still NULL this dereferences address 0:
+A VIDIOC_QBUF on the open node reaches mali_c55_params_buf_prepare(),
+which reads params->mali_c55 and passes mali_c55->dev to the buffer
+validation. The pointer is still NULL and the load faults at address 0.
 
- BUG: KASAN: null-ptr-deref in mali_c55_stats_start_streaming+0x3a/0x140 [mali_c55]
- Read of size 8 at addr 0000000000000000 by task repro/89
- Call Trace:
-  <TASK>
-  mali_c55_stats_start_streaming+0x3a/0x140 [mali_c55]
-  vb2_start_streaming
-  vb2_core_streamon
-  vb2_ioctl_streamon
-  __x64_sys_ioctl
-  </TASK>
+Set the pointer before video_register_device(), matching what the
+capture devices do. None of the error paths after the registration read
+it.
 
-Assign stats->mali_c55 before video_register_device().  No failure path
-needs to undo it.
+BUG: KASAN: null-ptr-deref in mali_c55_params_buf_prepare+0x46/0xc0 [mali_c55]
+Read of size 8 at addr 0000000000000000 by task repro/84
+Call Trace:
+ mali_c55_params_buf_prepare+0x46/0xc0 [mali_c55]
+ __buf_prepare+0x1c7/0x320 [videobuf2_common]
+ vb2_core_qbuf+0x532/0x930 [videobuf2_common]
+ vb2_qbuf+0x165/0x220 [videobuf2_v4l2]
+ __video_do_ioctl+0x317/0x650
 
-Fixes: 5d1f7403d681 ("media: platform: Add mali-c55 3a stats devnode")
+Fixes: 01535ea086746ebc9ba3b0d817285ae89ec5ae0d ("media: platform: Add mali-c55 parameters video node")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on a 7.4-rc6 KASAN+LOCKDEP kernel with a virtual mali-c55
-platform device and a kretprobe widening the window after
-__video_register_device(): before the change, 3/3 runs of the unmodified
-module hit the KASAN null-ptr-deref above during VIDIOC_STREAMON; after
-the change, the same trigger returned -ENOLINK and no warning was
-logged.  The patch was also built against v7.3 (c03c1a14507d) and
-v7.4-rc6 (292ac9b693fa) sources with W=1 and default options: 0 warnings,
-0 errors; checkpatch --strict clean.
-
- drivers/media/platform/arm/mali-c55/mali-c55-stats.c | 4 ++--
+ drivers/media/platform/arm/mali-c55/mali-c55-params.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-stats.c b/drivers/media/platform/arm/mali-c55/mali-c55-stats.c
-index a9c28b090b2a..21f74716e016 100644
---- a/drivers/media/platform/arm/mali-c55/mali-c55-stats.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-stats.c
-@@ -308,6 +308,8 @@ int mali_c55_register_stats(struct mali_c55 *mali_c55)
- 	vdev->vfl_dir = VFL_DIR_RX;
- 	video_set_drvdata(vdev, stats);
+Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+the unmodified mali-c55 module: REQBUFS plus QBUF on the parameters
+node while video_register_device() was returning produced the KASAN
+report above 3/3 times; with this patch applied the same trigger
+queues the buffer until the parameters are validated (QBUF returns
+-EINVAL for an empty parameter block) and produces no report 1/1.
+Builds with W=1 and the default options add no new warnings. On master
+this patch was only applied and checked with checkpatch --strict.
+
+diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-params.c b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
+index 16e895e3488e..103083aea2d0 100644
+--- a/drivers/media/platform/arm/mali-c55/mali-c55-params.c
++++ b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
+@@ -1049,6 +1049,8 @@ int mali_c55_register_params(struct mali_c55 *mali_c55)
+ 	vdev->vfl_dir = VFL_DIR_TX;
+ 	video_set_drvdata(vdev, params);
  
-+	stats->mali_c55 = mali_c55;
++	params->mali_c55 = mali_c55;
 +
  	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
  	if (ret) {
  		dev_err(mali_c55->dev,
-@@ -315,8 +317,6 @@ int mali_c55_register_stats(struct mali_c55 *mali_c55)
+@@ -1056,8 +1058,6 @@ int mali_c55_register_params(struct mali_c55 *mali_c55)
  		goto err_release_vb2q;
  	}
  
--	stats->mali_c55 = mali_c55;
+-	params->mali_c55 = mali_c55;
 -
  	return 0;
  
