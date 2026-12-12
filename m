@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071978;
-	b=N8SRr+FEHJawyZx7j0wJzDycgnzyBW/yLYB886oG7ZDeJxZO/rF4fpdiH4M8x38ciXRY
-	 xRdsh3kPmqbNvk+hgfrsNscacqp1FEanUqrWoYxjdXEAU7ye8JsbyVQ1Syr0K95MhfiNO
-	 jsYLy/0qhULF9zGS986mm9AzbRpU67oNpvIMsKFPR/tr4cDVWbKAsYMXIsV6JtCYTKjBV
-	 I4jHtSy5UVt1nisRUFdLKIhH+WlC7HEEqbiAPA5x39/YeKRPp+iIhV5HvTgKo0vr98a0g
-	 PZPqzuKYvq11983ZrIvzrfr0lC3+2xL8E3+xCxLBm1bqsoX0gP1Ut9UAHaTDPBiqJfg==
+	t=1797072103;
+	b=dTi+jODoZ2YMlEyuxYkuTB0C5YtOEXDyz+77kDTb5MXNLzyznZMSxc5nrPg8zu5b9Gyb
+	 5OWcnyPx7MF52G5sMll1A3Ho12v7i1xL0tSlxrY8SrmKy0/Dj4LekcH/WO/+XJUYbOynx
+	 r6edQaIfvRqZrcgUIor9mt3+Z6gmDmyVnkZ9xRbzpDAWGyQbOhwAMbeSxseCMw7w0/WSG
+	 t0o5iQw7TJkM+PioZPhCy3WwBLmc8i3KJ6y3puECCGwUA/+kEp7fi2p/dKrWKjvgIkBl4
+	 A+N5HKM7gz6qM9KOqPXm677JXqrBaFBmWS7K0XhGCsJYlKnBdz1P+X717tEVQrHgsWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071978;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=QQF4x8AkK2hm1gAwf813ER626Qjc1SOy+27MHHP6e7o=;
-	b=hByBcVKWCMYo0jybMq9DQeli7rAxyrqHlBn/7a+D08N3S0FtgLudmaWLVJl+1Jd3Kmun
-	 pAP8RQ9vlju/d/254ByTYFHYCK74DwMojxZur7ojARIJ+B6qYCBL8dHfteHNlwqepHsqp
-	 Z9skLqeJoaThnaV8hE7N8jwCaEC9Gy3ky4nMVUDNigNSN7TtEwUIMf6u5lw8LOBU4hK1G
-	 qFCx2gBmr3YQS7+nHheSpzQMiJieVajn0UrMaFYmdwrqK0ruurcW7Z96tD8lpHabrhfxi
-	 wIur/aedKZcDad8AK+RRMx7OV8nfsGVlaJN/5WZAMRBg0wMtvHzzTrsz8JW2OFBp8UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VFmXGo5N07dhYpGio9kH/IU3uD4Vvo24s5xz5ogd1w4=;
+	b=JLEmyc0mK3mdP7qqThbb21yWv+qrc9NT+hbHVcdD7iFgQU441Za1YiaxQQMv55At4V1r
+	 UVz3HG/72h5NiF1nX9/tvBkh+srCYAkPuiMDx9vle5KyEpDTu8cC0ZJQ4RxKZsApCjEWl
+	 t9hereBDI7MyjO3rs4/AAQd3vmWCqqBsZQMMBT5f2LlTiSs8mUGkVKAMFLXMiTdOc5fxI
+	 FetAY5VCA+1S6KfxAlGVfyRJb4ekcFGVVBJ9GnZHqSMAuvwQin6TFNGR8GHDp/apYGSfu
+	 xGa9HkLQa8+j3yKE59MJFw2QiUMi72v0djm9vgGqjiuRCMNJk53b8Co63OK3bHNHs9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JsyLXYSd;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nPyEe/Fv";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBD5606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BBD5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D7B606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D7B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JsyLXYSd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 43A3C1A1A5D;
-	Sat, 12 Dec 2026 10:39:29 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0597360439;
-	Sat, 12 Dec 2026 10:39:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D6FDA11ED0C37;
-	Sat, 12 Dec 2026 11:39:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797071967; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=QQF4x8AkK2hm1gAwf813ER626Qjc1SOy+27MHHP6e7o=;
-	b=JsyLXYSd+V/4WZupYewCchkKvacsETUotQsGmHG3AjCbURHLcydKBN4rbxQePRuI03iFf8
-	h6ZQp3iGOcZr5ehVQEAXSDJUipE0kphMAXab/Jzw5okYK7pj7HFhrp4Blr88YBvnSVCFFt
-	Y5xGmVnBLmSWX+Hm61aKjfUREx8wisV7sRW1C7uKgNJha+zWhT0FY7ld3HVialQihAXS47
-	9M7qCCg3ISzbza2aDvd5ZfuaE/BKfvKG689ey4N3gVsj4tvSk/NZrcx/BMAGI9WOCxnlbG
-	ya+2MOjrwlIj4wzK4BBNK5oaDcu8TDgUv7xFueQhxp6A9pACGTqVfNitwaeP7g==
-Message-ID: <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
-Date: Sat, 12 Dec 2026 11:39:21 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nPyEe/Fv
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1104014f8f.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 02:41:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797072101; x=1797676901; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VFmXGo5N07dhYpGio9kH/IU3uD4Vvo24s5xz5ogd1w4=;
+        b=nPyEe/FvXR8L+J1DrPx0yAarIv7tNjB2sFJ6zD0sfJwkSvQeNxSUeWElwtCwcsOgC7
+         oFQ0MJGsoUWpS83yyWXixbHJ/x3C5D8phQ6VMMNH3m/pd0Wls8vj9Kf8pyVQ8WkaEhPH
+         A8gJFICiloqBIIq/WCVEbF9XhtR9bwjWPSr+eapHR+QCHFqvEP9YUplifGjnXa/e9V0U
+         h9OQ/sYvUDMK2vHopTzYa8GsrzULl34DKZ+vQKJ/DiNL6iZWEisC8boJezkAdbXo+rjm
+         fqfl/R5ysG+naqJlhZD+k+9H2DbOMlm7lwwLKYEjvFwFxKahKRtrEyibMrt8moj08EQ0
+         CtlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797072101; x=1797676901;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VFmXGo5N07dhYpGio9kH/IU3uD4Vvo24s5xz5ogd1w4=;
+        b=gn/07H5kASpK9kMLE4LHjrPVFV8bVulTkYIYeZk+xM+yACCkdHbhvP//Rgry73f1yv
+         +AuKbE0hd7YEcD2yOql4rwPKdnC6TLybhPo1I2THgfZUuBQpdXCx5nfSJNZwVUFB0UOv
+         VGQMXv8tB7CBb9A2LJnReV+in8TOKuRqz1pyMws+WwaBR5C2vArSGD/spSsakKoUBptI
+         MZ3nWYjICPmw+4OUPS7dBwVCVWUrg5Lp/dDqrP2mEW/Ur4ELxmzEMIuMRjP2JPt8cII1
+         KDfHsXvY8TY2m/M4R6P5yt1+sRTYp4pgLNtZ4chUytRZQ0wo7j6co1v5Tg6VYr7TOuln
+         23Kg==
+X-Forwarded-Encrypted: i=1; AL+hErHNfIRoAGuqkRjUJ8L5+fxNqk0xc/HOsH2qf6879tv9Ca6cOomvV/w5wsb+voa49+MmujQcVXA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk0nOXWcwCqS+w9IXG+vL3toFjCA0OaSf2Xt9Okh7hzkHlXbi9
+	t3FjkJdbCz8ajI1XUiSe9m2mRZG9on87Skw3HdPGJfyqQyBLcaiswOiQ
+X-Gm-Gg: AZFdTZdoBVWA3A0pydxc25Sa1HCAjpLOgFhiaRxAY6SW/qvRZJ6MTKmsnjfLK2rTVs7
+	qvzjqLp3B4jE4qM3XdU15bkzUfrcvvl0wgeA+RBxzJbxH7QRSj/2PP8/rWZpqxz4P81Yns7kVV4
+	ro1+2/9UXN4x+MSxaVt56/HOylVKUd06prwTVyCseLa/AwOgsyTAlmY0G1QsU5gWaQUScLfpFgJ
+	+sQPM92DBD0yMQ0VQBlLLAm8nvXCGG6dG31apnMR+H8b++y0bQgQS9BHHVt9pPnMw+VGWhqiI8W
+	j0319xbqMBu4YPosmmY2VQWM+nRBfeMwK7gx8V95EIpraaDe2OKHKLzpt1Y2xgZZTeZWjkrQA+E
+	yKHlKDiWk+kMp8mCEFRNo4PmNOqF+j8ocuARlphip4r8BRw0MWUjn4E1qtU4dp+fF9aRtNAPdd8
+	cgTBecOVeJ/gszHFxUfOO00sdn3EnTru66qEOWUwjDfdh9HQI38vd0S5Pul7/lH7x4rMv7Tb9iV
+	YjlPMYPOawPDVGVw/odP0nPYOBLzXhu5NDdOpaR/z9oeANEhUuAxmRQ0llEc6Pfikugn3cARuvW
+	jc93qmFhdlfWgiOO2/RtqZt7bfmRIdeQXE5Gp4REvXezwn8iJg+uJySQbtci3mG35rjHVdWBid7
+	rqt+rGgXo2AzB2cjYFn1FYaY6VtI3Y0axp5n9FnQ49MOu8MPhqPT3Yq7DXs9y9xE=
+X-Received: by 2002:a5d:5d0c:0:b0:4df:487:a850 with SMTP id ffacd0b85a97d-4e55a8cecfamr1200259f8f.16.1797072101183;
+        Sat, 12 Dec 2026 02:41:41 -0800 (PST)
+Received: from localhost ([212.253.221.142])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cae4sm13762057f8f.36.2026.12.12.02.41.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:41:40 -0800 (PST)
+From: Ozgun Kultekin <ozgunkultekin@gmail.com>
+To: slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com
+Cc: linux-fsdevel@vger.kernel.org,
+	yangguikun19@qq.com,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kovalev@altlinux.org,
+	brauner@kernel.org,
+	cengiz.can@canonical.com,
+	Ozgun Kultekin <ozgunkultekin@gmail.com>
+Subject: [PATCH v6 0/4] hfs/hfsplus: pass the key buffer size to hfs_bnode_read_key()
+Date: Sat, 12 Dec 2026 13:41:33 +0300
+Message-ID: <20261212104137.78568-1-ozgunkultekin@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261127045416.1160-1-ozgunkultekin@gmail.com>
+References: <20261127045416.1160-1-ozgunkultekin@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,129 +106,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
-To: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
- Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
- kernel@pengutronix.de, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
- <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
- <axU4o2GTunolflVr@pengutronix.de>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <axU4o2GTunolflVr@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Changes in v6, following Viacheslav's review of v5:
 
-On 12/6/26 11:27, Oleksij Rempel wrote:
-> Hi Maxime,
-> 
-> On Sun, Dec 06, 2026 at 08:09:02AM +0100, Maxime Chevallier wrote:
->> Hi Oleskij, Dennis,
->>
->> On 9/25/26 09:10, Oleksij Rempel wrote:
->>> Force EEE off on the RTL8168h/8111h (RTL_GIGA_MAC_VER_46) at PHY connect
->>> with phy_disable_eee().
->>>
->>> Commit 202fef9bbbf5 ("net: phy: realtek: fix EEE advertisement write on
->>> the internal PHY MMD path") made EEE actually advertise on the generic
->>> Realtek PHY; the write had been a no-op before. On the RTL8168h that
->>> un-masks a latent defect: once EEE negotiates, RX silently stalls after
->>> ~7-20 minutes. The carrier stays up, no counter or dmesg moves, and only
->>> "ip link set down/up" recovers it; disabling EEE keeps the link stable.
->>>
->>> Root-causing the RTL8168h LPI/RX path needs hardware not available now, so
->>> disable EEE for this version. Use phy_disable_eee() rather than dropping
->>> the version from rtl_supports_eee(): the latter also skips
->>> rtl_enable_tx_lpi(), whose disable branch clears the MAC TX-LPI bits (ERI
->>> 0x1b0[1:0]) on link up. rtl_hw_start_8168h_1() does not clear them (the
->>> RTL8402/RTL8106e init does), so a warm reboot from an EEE-active state
->>> could otherwise leave TX-LPI asserted while the PHY no longer negotiates
->>> EEE. Keeping the version EEE-capable preserves that clear path. This also
->>> covers the RTL8168M, which shares RTL_GIGA_MAC_VER_46.
->>
->> I recently got a bunch of quad-ports RTL8168h/8111h cards with the same version
->> info that you report, and I'm using these to test EEE kselftests I'm planning
->> to upstream next week.
-> 
-> Thx for diving into it!
-> 
->> I tried to reproduce this issue with multiple peers :
->>  - Intel i350 (igb driver)
->>  - mvpp2 + marvell 88e1510 PHY
->>  - mvneta + 88e6341 switch and its internal PHY
->>  - mvneta + 88e6176 switch and its PHY
-> 
-> I would recommend to use some device having a LPI counter, which report
-> amount of transactions to the Low Power Idle mode (and/or reporting time
-> spent in the LPI). For example LAN7850 support it.
-> 
-> Otherwise, you will need to attach oscilloscope and measure signal on
-> the MDI side. Active EEE will be visible without any advanced equipment.
-> 
-> See:
-> https://youtu.be/jfm0GoPu3jM?si=wHtlgta6Qt2zeJM3&t=1185
-> 
->> I tested multiple loads: just pings, high-throughput tests with iperf3, mix of
->> UDP + TCP +  random delays, this has been running for multiple hours each with
->> this patch reverted, and I didn't reproduce any of these stalls.
-> 
-> The combination of tx-timer configurations and link-speed should be correct.
-> In the 1000Mbit mode, the link will be switched to the LPI , only if
-> both timers on both link sides are agree. Means, if peer A has short
-> tx-timer and other side has long or infinite timer, then LPI well be
-> never activated. Active EEE do not mean active LPI.
-> 
-> In 100Mbit mode, we will get separate LPI behavior on each pair. And
-> may be higher chance to trigger something.
-> 
->> Any chance the original problem was on the link-partner side maybe ?
-> 
-> It can be very high chance.
-> 
-> Other questions is, if the system has external or internal PHY. If
-> external, do it has active SmartEEE?
-> 
->> What was the partner's HW (PHY + MAC) in that case, and what kind of traffic
->> did you use to trigger that ?
-> 
-> I guess, any traffic with measurable LPI effects. If you can measure
-> MAC+PHY power consumption (or at leas system wide power) it will be
-> great.
-> 
-> Except of this, I can imagine that cable length and/or injected noise
-> can trigger some of issues.
-> 
->> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
->> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
->> use these in my setup to test EEE that'd be awesome :)
->>
->> In the meantime, I'll keep running long tests with this patch reverted, see if I can
->> reproduce that...
-> 
-> Probably you will need to monitor link drop counts and any kind of
-> packet drops (corruptions too).
+- 4/4 makes hfs_bnode_read_key() return -EINVAL on an invalid length
+  instead of zeroing the key and returning void. Every caller checks the
+  result and hfs_brec_insert(), hfs_brec_remove(), and
+  hfs_brec_update_parent() propagate it. The extents insertion path no
+  longer discards the error either.
 
-I've been running extensive tests over one full week now, 24/7 with traffic going
-on with different shapes:
+- The ineffective key_len < 1 check is removed. key_len includes the
+  two-byte key_len field and is at least 2. Short keys are valid in
+  index nodes, so this common helper cannot impose a catalog-key
+  minimum.
 
-100Mbms, 1G, With different LPI values at both ends, and I haven't reproduced
-any hang here.
+- The original comments in struct hfs_find_data are restored and
+  key_capacity has no comment, as requested.
 
-Could it be that the peer on the original report wasn't sending the wake word correctly,
-or something like that ?
+The code in the first three patches is unchanged from v5. Their old
+per-patch revision notes are omitted from this series.
 
-On my end, I do see a few rx align issues here and there, one such event every 5~6 hours,
-but that's it, no full RX stall...
+Ozgun Kultekin (4):
+  hfsplus: pass the key buffer size to hfs_bnode_read_key()
+  hfs: pass the key buffer size to hfs_bnode_read_key()
+  hfs/hfsplus: name the node descriptor size and the first record offset
+  hfsplus: stop after rejecting an invalid B-tree key
 
-Can we consider reverting this ?
+ fs/hfs/bfind.c             | 15 ++++++-
+ fs/hfs/bnode.c             |  9 ++--
+ fs/hfs/brec.c              | 49 +++++++++++++--------
+ fs/hfs/btree.c             |  9 ++--
+ fs/hfs/btree.h             |  4 +-
+ fs/hfsplus/bfind.c         | 11 ++++-
+ fs/hfsplus/bnode.c         | 11 ++---
+ fs/hfsplus/brec.c          | 89 ++++++++++++++++++++++++++------------
+ fs/hfsplus/btree.c         |  9 ++--
+ fs/hfsplus/extents.c       |  6 ++-
+ fs/hfsplus/hfsplus_fs.h    | 12 ++---
+ fs/hfsplus/xattr.c         |  8 ++--
+ include/linux/hfs_common.h |  6 +++
+ 13 files changed, 158 insertions(+), 80 deletions(-)
 
-Maxime
+
+base-commit: d536283b12c4597f8fc8cc65a034edb8753a9880
+-- 
+2.39.5
 
