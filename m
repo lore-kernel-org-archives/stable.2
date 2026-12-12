@@ -1,47 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797061435;
-	b=oi5S0Z+dn/78c2bJkG+SdUQSnaBu7iEJYEHyrEYjlp3SlzeBbjoITUNTsauuigYBRPnA
-	 KR83VMc1VRce+yo6odttGUwRNFe4obQnVfdXnDYZKi7qwlrp/EiGNTvg9mxeuE43NqhAs
-	 kD/HuSFn+cycJ6f2wVGZl+z8VgY5f5Gl0qrTN//oS3ia8n8vMYQzimNwRiutdBUFZ8fmk
-	 3PV4jYmu4e9jwu5YWOLLmUEvqGAW72yGYhv2Fm9vxlZON7TmdZx4ekoNd1I6J++Mt0RMy
-	 DCILzYEEy4Q+PMvgUs8jlmWOTi7AZjgH+XMByEKP1XIyQSGMBJv5vmuWPoiO4Cr0huQ==
+	t=1797061507;
+	b=wtxSIrkOJSNwJVrNnqiJKiqTHFWm4e9twCf5Wz1B+Gy+IHMKNfQTuWwzbCzCCiauiPot
+	 lZNVYSMKYNEAEUwusIhlcgW+8mlSRHhrtKEE6aAqSLL01i1GiZPvVcMssrJodFZjC7dAo
+	 vX0MK5/7KS7v6gmo7qQibiEzsGbGuqDONxszlLZnEI77h00cRlteFfIKn+BwK90YwJjZ5
+	 SngbISMdOfME8rrcEm9sh25C6M5KjOTbeCRZlSquR+A8ICGrVJBXKN4CM3YfbK6sujVib
+	 fyeNXDBBcv0CvcSpA2fCAsoRK/WDscuEzudvjs7+u0ojg7ZrlzjNAxHdFmz903S7HWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797061435;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
-	b=jaGd3zxcdhlghKil/maWzRwfMAlkCPhEUXMEzsrM+rdB49yXGnr8c3mMLcWwlyJ69KGw
-	 hlwlARKrBZTKfobWqD3LX87pvbG1kgiQ5zony0W91/C2DICToeX6QloFJHXYEGnnRAfSH
-	 Wo8ObmIvPlubKtfJJn73qP2FaECG/OT9bo/GIFIKVqEnr41SpUhocDJoPM1zEIwcO5qjk
-	 1eYSNQv81U9rH79FCEE26jA8OZofMTss1s6cGWRtQzlG91/tMkY3fe8XWNwecCIDr+q44
-	 hyRxEJ6GqIPe6lqCLIA7zFEuGO1xoD3cPemw2jW/NI57iys/51kM3wrR7gmUryQHiOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061507;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
+	b=e8Q5JY1VZF/TmcwFbnXQhj0zmrqq/P+qt5UGN+PjIIbClUENHK8/sjW8NBs2XIakzbJd
+	 sf6kSbnzi2gbmQoSA+l+3XgGmMXT/udS8JPVTgkiEY6S4ylTvLxppY8e91CRfrBGx38ZJ
+	 zarnMGqH94zWJn9x+yWcXDBsLV88JX7HGtiX250d/8LZQg0b/5S6KcfHFQWq9D5RNfPtx
+	 +rU5aHcClSI+okZ7mxVEL0MpoKxcey0KkqrXBKNZOMfiuLy+oTBLzBaAZUUciZuAiMbOj
+	 IkAgDAOaxDjOmL1fIFOw1b5JvQce65oi8mYISlzjqviWXEdlPgxcTQqs9k8v7t077AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZM3w+p/F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D728606A31A;
-	Sat, 12 Dec 2026 07:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F9D606A329
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEBCE1F00936;
-	Sat, 12 Dec 2026 07:43:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZM3w+p/F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4520E1F00936;
+	Sat, 12 Dec 2026 07:45:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061434;
-	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ex0I6kBQn3MxoRzXnrKvgFA1SefBk/E6Y4ArsMf7usSMEofEcl1i6pZrRPjo46bRX
-	 KBRz/DUJJdLvdEbkYorvnMNa7vIEeoqieaMRBcCuwnAqPW5qzIBFv6NqHFMwjj4BZY
-	 JiD4U63l8P9ulNPdhGvPY/U5ZONwvVAZfYVjtykqo4v49ivBVHsoVz03QobB90oc7m
-	 yKS5oOcThCDj3eeYIPVvvpwy25LfkhilROgk1B8NKWGtjxOqHVg8x2pOJX/UUt+oW/
-	 DmAYVrWMkqE0VMcIfTxoDhcf+y6VGKkbdZ6Cz1q3o1K1B5JWn9jysUwT9KFXWDwO7J
-	 RpfSHm7+HbLOA==
-Message-ID: <130ee037-73cd-4b40-9948-47bd65c5cdda@kernel.org>
-Date: Sat, 12 Dec 2026 08:43:49 +0100
+	s=k20260515; t=1797061506;
+	bh=o1pBef3FCWntjqnhzbqF5rZlmpjtE6NKSvLxiGxTtf8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ZM3w+p/FD03kBDGrAOOTSC6OIQnejTyEXcv6Wuu8BH8Ds5anZWr0EYrTCtBm42tf9
+	 ObVfMoyCz8S48YhZYt95KOvjGHFzA5m2kj5aBjZVRnZly4cw40p+KUCeTa18W/G90+
+	 3imAk0SWLAxn6uzcJK0Y79qFb+PxMfU9jwZPko7BVhlE8qFE2YgLVCpdMfEPJp2ZMP
+	 PDPYxYn3HD1laVxksrEWDq16BubDRNm+zpJsAKUoxH4NpaLhpPNG3Q3IqYns5ZzhvJ
+	 9YuB5eLd7wjNsjgASFOpTy+nS36s35dNz9r++MsEYxHDipQv0qeQ42oORKv1Lc1gYz
+	 0fJlw5u9nWhoA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 81C70198003A;
+	Sat, 12 Dec 2026 02:45:04 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Sat, 12 Dec 2026 02:45:04 -0500
+X-ME-Sender: <xms:f_sca9MTt978fcrchtQkmZrk577VIQR_zZO9n5puGZJMHyBPrtPy3A>
+    <xme:f_sca6zW1WtF8Fu0Y4weoeBdLv2vFD-DQUq3KIIY4DePX9ATqmgtUEG98SCgqkdjR
+    0GzFp2Jh2BlLyVxczB8h9KQNmktuKUOu4TWh9SjkmG92P9zycK9VKhw>
+X-ME-Proxy-Cause: dmFkZTEw4rHVH/OxQzKk03u9coK6lBldIpBKjtf5+OJ3mpOuXUv9XJcN+ZgEthdJ4ZwG8R
+    ExG2lTy58DNhl2q5xjVgmUenU+wbvy3CJChZjBxuPPOXSXRqO6IXnt6vHfF4tgBXJASOf0
+    kET8bDzoTr3vOcabHv1LaCNhbDbB8tVKlTwO9hCB5XYIRZzK1P8BtPeDBpNwAt6Yn2X1U0
+    dRair43SXuqT4fayru55szqMDjs1NG8xo+qf9JPqzcuROql9sptn7SqAC51TKt3p0SuvaX
+    5kaYYepQBhRsltK3D1THCGFS1uahc2StRyunl6I1wAm0g/yYjDaiLsOv9htY4Jv18/FkHk
+    7xuJfqixq2Wk2QdVVrhJm4KQ6++SPfTGkXHh4TSMxZTPGACpOFbMHoQEQRaJ+v1jo5ay2q
+    PxawS31XpW2JN9+lw3ZsjPmF45k4XYBnSmWxc8N5SgfmkXsielaC3g5ISSUezO9PjmempY
+    mByzhHSw+G2lvLCRuF72tPtzLgpGkoQEZWXRbnSDWYie96q1AG70Su4tOXsi2Ly8tmxZL5
+    EcreS3RxrmL4KPrlraxcerbb+4QDAy6FCYA3aT9KzIA3GErDNT1/Wa6KT93jEeSFr+rYEa
+    LNa93L2DOa+vAQnJUEgJ2yF7dTZXYTGy9GKGg6Hv4upFeI5UEAuIsnYxr1Fw
+X-ME-Proxy: <xmx:gPsca0ZlpZeOERhgNVM-ZmOGCwGFerV7mxmLR1tFn1sM70mg2r5tPw>
+    <xmx:gPsca2x5-UjlJUR25rvzZTFLT1yQRJivx3OnL1ZVDvwq9feTcRLfdA>
+    <xmx:gPsca0i_rcu3aC4TswCU-_HCH2n5QtxzlEa6-lfkamGRXA5pHocIpA>
+    <xmx:gPsca6n9eIT7srn4p4NXuv181ZpqA2xlGV7kDKJ2oTMXg9LjvbLZ2g>
+    <xmx:gPscayhF5Q8lCX9BfaQDIcceu2pY21Rv8Fvg7qrNz89roCEub9ka1pEE>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E0649F80093; Sat, 12 Dec 2026 02:45:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,158 +77,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: cpm: request the IRQ after mapping the registers
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jochen Friedrich
- <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>,
- linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+X-ThreadId: ATdDR1VaeI7g
+Date: Sat, 12 Dec 2026 08:44:42 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>,
+ "Andi Shyti" <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Message-Id: <39ccab36-d348-4a34-ac03-9c502ee77fa1@app.fastmail.com>
+In-Reply-To: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034750.2883173-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] i2c: synquacer: initialize completion before requesting IRQ
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
-
-Le 12/12/2026 à 04:47, Yuanfu Xie a écrit :
-> [Vous ne recevez pas souvent de courriers de yuanfuxie@stu.pku.edu.cn. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> cpm_i2c_setup() calls request_irq() at drivers/i2c/busses/i2c-cpm.c:442
-> before cpm->i2c_reg is assigned at :486, while the handler dereferences
-> it: cpm_i2c_interrupt() loads cpm->i2c_reg at :125 and reads
-> in_8(&i2c_reg->i2cer) at :128, an access to offset 0x10.
-> 
-> The line is not left masked by request_irq().  __setup_irq() runs
-> irq_startup() at kernel/irq/manage.c:1773 unless IRQF_NO_AUTOEN is set,
-> which on the CPM1 PIC ends in cpm_unmask_irq() setting the vector's
-> mask bit back (arch/powerpc/platforms/8xx/cpm1-ic.c:26-32), and installs
-> the action at :1796 before returning.  cpm comes from kzalloc_obj(), so
-> cpm->i2c_reg is NULL throughout the window between :442 and :486.  An
-> I2C interrupt that is pending or arrives inside that window reaches
-> cpm_i2c_interrupt(), which has no NULL check on the pointer, and the
-> read at NULL + 0x10 faults in interrupt context.
-> 
-> Request the interrupt at the end of cpm_i2c_setup(), after the parameter
-> RAM setup, the register mapping and the writes that clear i2cmr and
-> i2cer.  Everything request_irq() needs is already set up at that point:
-> cpm->irq, cpm->adap and cpm->i2c_wait are ready earlier in the function.
-> As the request is now the last step, the two failure paths above it have
-> no interrupt to release and return directly, a failed request goes to
-> out_muram so the mURAM/DPRAM buffer allocated before it is released, and
-> the out_irq label is removed.
-> 
-> With the unmodified driver, the fault reads:
-> 
->    BUG: kernel NULL pointer dereference, address: 0000000000000010
->    #PF: supervisor read access in kernel mode
->    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->    CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->    RIP: 0010:cpm_i2c_interrupt+0x38/0x70 [i2c_cpm_driver]
->    RAX: 0000000000000010 RBX: ffff88800bce8000 RCX: ffffffffc001006d
->    CR2: 0000000000000010
->    Call Trace:
->     <IRQ>
->     __handle_irq_event_percpu+0x115/0x430
->     handle_irq_event+0x59/0xc0
->     handle_level_irq+0x120/0x250
->     </IRQ>
-> 
-> RAX holds the NULL pointer plus 0x10, the offset of i2cer in struct
-> i2c_reg, and CR2 matches it.
-> 
-> Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+On Sat, 12 Dec 2026, at 04:47, Yuanfu Xie wrote:
+> synquacer_i2c_probe() registers synquacer_i2c_isr() with devm_request_irq()
+> at drivers/i2c/busses/i2c-synquacer.c:576 and initializes
+> i2c->completion only at :589. i2c comes from a zero-initializing devm
+> allocation at :542, so completion.wait.task_list is {NULL, NULL} while the
+> handler is already reachable.
+>
+> synquacer_i2c_hw_init() is called at :596 and writes BCR at :245, after
+> both. An interrupt delivered in that window makes synquacer_i2c_isr()
+> (:357) read a BCR with MSS clear and take the arbitration-lost branch at
+> :374 into synquacer_i2c_stop() (:177), which calls
+> complete(&i2c->completion) at :195. swake_up_locked() treats the zeroed
+> list as non-empty, derives a list entry from NULL and passes it to
+> try_to_wake_up(), which faults:
+>
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task repro/79
+>   Call Trace:
+>    <TASK>
+>    complete+0x5f/0xe0
+>    synquacer_i2c_isr+0x129/0x5c0 [i2c_synquacer]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    </TASK>
+>
+> Initialize i2c->state, i2c->dev and i2c->completion before the handler is
+> registered. All three are plain assignments and initialization that do not
+> depend on anything done after devm_request_irq(). No failure path changes:
+> none of the three needs to be undone when a later step fails.
+>
+> Fixes: 0d676a6c439028b046610f7593f4ddb62680f1fb ("i2c: add support for 
+> Socionext SynQuacer I2C controller")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
-Not sure it is worth giving line numbers in the commit message, I think 
-giving the name of functions is good enough, line numbers reduce the 
-readability of the message.
-
-Nevertheless,
-
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-
 > ---
->   drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
->   1 file changed, 9 insertions(+), 14 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-> driver was built from an unmodified v7.3 source file; on x86_64 the
-> PowerPC MMIO accessors were mapped to the generic raw helpers, and the
-> device came from a synthetic "fsl,cpm1-i2c" node with a fake IRQ
-> domain.  A kretprobe held request_irq() for 3 s and a test module
-> injected the I2C interrupt in that window: the unmodified driver
-> reported the oops above in 5 of 5 runs.  With this patch applied the
-> same test gave no report in 3 of 3 runs and the probe completed.
-> checkpatch --strict is clean, and the patch applies to master
-> b3b75d4f18c4.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
-> index 2cb6a233d313..4ccc5dd79ef2 100644
-> --- a/drivers/i2c/busses/i2c-cpm.c
-> +++ b/drivers/i2c/busses/i2c-cpm.c
-> @@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
->          if (!cpm->irq)
->                  return -EINVAL;
-> 
-> -       /* Install interrupt handler. */
-> -       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
-> -                         &cpm->adap);
-> -       if (ret)
-> -               return ret;
-> -
->          /* I2C parameter RAM */
->          i2c_base = of_iomap(ofdev->dev.of_node, 1);
-> -       if (i2c_base == NULL) {
-> -               ret = -EINVAL;
-> -               goto out_irq;
-> -       }
-> +       if (!i2c_base)
-> +               return -EINVAL;
-> 
->          if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
-> 
-> @@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
-> 
->          } else {
->                  iounmap(i2c_base);
-> -               ret = -EINVAL;
-> -               goto out_irq;
-> +               return -EINVAL;
->          }
-> 
->          /* I2C control/status registers */
-> @@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
->          out_8(&cpm->i2c_reg->i2cmr, 0);
->          out_8(&cpm->i2c_reg->i2cer, 0xff);
-> 
-> +       /* Install interrupt handler. */
-> +       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
-> +                         &cpm->adap);
+> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d), driver 
+> built
+> out of tree as a module and bound to a stub platform device whose 
+> virtual
+> IRQ line is driven every 20 ms, with a kretprobe holding the return of
+> devm_request_threaded_irq(), the call devm_request_irq() expands to, for
+> 1000 ms.
 
-This could probably fit on a single line.
-
-> +       if (ret)
-> +               goto out_muram;
-> +
->          return 0;
-> 
->   out_muram:
-> @@ -595,8 +592,6 @@ out_ram:
->                  iounmap(cpm->i2c_ram);
->          if (cpm->version == 2)
->                  cpm_muram_free(cpm->i2c_addr);
-> -out_irq:
-> -       free_irq(cpm->irq, &cpm->adap);
->          return ret;
->   }
-> 
-> --
-> 2.43.0
-> 
-> 
+So you are use a fake device to inject spurious interrupts into the driver
+before it has actually enabled the hardware? 
 
