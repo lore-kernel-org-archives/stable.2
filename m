@@ -1,112 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064043;
-	b=n9t9131nTudSUBkmUKJwmFpeCeZ1mlMRDwoHT4xawNrCaTHVLzwOAffYe4wSbKjY/r9A
-	 /J0S80LBDdQ1qWGbZc2aIeeaXtjKVB+28MexdRHbZUXtw5+mqQrv/PIXodYgdlQwDr42z
-	 FgsEUWkv5RONMqwdx5uE9HR0o4h8klw6MfP6ZfTxiHHEF5xpU87ymIn0vLtJCELOfQOyJ
-	 4iVWIs1ytd/bUCu6xI6Vlia6RItqiXqvky486ut+Snp5+ZveM+kAgv3RJhElnNfuKk21r
-	 6KeHC/B/0zohJo35vrUwHVXNijmATtZ1eGpld3QbgtdkDyDRWgle+K0nw98MWSMr/PA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064043;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
-	b=b16W6Y4z4CI1BNnigL/8tIanZ48boUdU999lDRSLGQyFAORdaYP5rIfNGE5Ln6r3F2u1
-	 jx/MOBuQBTNGUsJ27iw6mrB3FhheHuH512QgDA+0p1oKriguS4D4JC1niH/voMEJEcILl
-	 dCLxW7iW9Bq5MEF946b0dFl7VFWqc0CsLaV7GZSb8nbMMiY/Z7Ois6mp7207Bky9acd3Y
-	 ijNBLvg9s/EejPC2Obhby5mwHuAW1LEvgJfqSgfRn+K6AwC5BSxslggavc7y4t7IR17Xv
-	 7YMmuGOi7Q95oavSyLGrqU0y8+J304xrXM6c1ciNdU8EbU2vB/6aXgs8QWHapzXUNcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tA3qD0pg;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797064184;
+	b=uc2PoSDcjujDg1DjndaIYsuzf/msc7Hp92uO8U/M7Wi0DnFDCgO0QQHiHbnrew8j6uAT
+	 koQ9qQqd3BknmV0eunoSrUZeYHE68Vmmhf1h7sVouOqOcL3GfqaFNcE8PCIyYP4TBN6Ta
+	 k4DH9x2gTzbFjTiJHxoIjhO+495WF4IkbeU4knq8bNhe+fuWw/XmzYwodKSvt/oFHROAr
+	 jFuVzbaLBO6ywz3ZsQ/Al6SbhcuBSgYAoz8NsrS0izVCZNLgiwyoJygdAFMYAZjKtOcaL
+	 m8LtYbFzsCEhOktzWHTbRChHjh/wo2zf8VMZP4RQKv4FGzn0q07yMrjgSVt4rsuQaJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+	b=LHKVKbilB7Yk440+u7nXKpAxb3TChY1bl/zwq0BUY3jMrLe2EMEjEYVwc0Bg1dx7qwc4
+	 ZN8D+Ge841wRIBGuEGC+aTH3Qa89qSlgC30QD7d1yHCSGcA56e4sNT9sAWExZk6USNaLg
+	 8cqplOduwYHfKo6VQdrIij+FvsUYawyHSnWqY5Su8FttpeL1eZEe8ylNqOLQ2W/XBcmMK
+	 n4lTKyKUPI6+EVni38VvpYfyIoH0YK6NkY8LM9ebs+Ko+ocoNLskXLKNeC9bazSOZgDMc
+	 kfrCH5vrycykRdcI49RwvXKNuLiOXNNim6Azbfr1zbL8iC64MLmzze7EQ/RMNKG39hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E98E606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 08:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E98E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83EA606A327
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 08:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83EA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tA3qD0pg
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id A9C80401F4
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 08:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797064035;
-	bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version;
-	b=tA3qD0pgKXTnC8B9KOdlnk+IrgTJvIqyr+MgypJ9hcgL09Q9SqT13Zed8r1ROk5W4
-	 jF/XgmJj355wWuMlUH/5oGmYGyuxY2a6J9K3yYCWOB8zYzazOY1oO3RoESpLg1LtkU
-	 H9cchrSOeWmZTz2/PUsgyGVi7iTBxsGzwjsYmEsuV60K4rJPgB+6XS4MM56NAekZav
-	 vjZmTHydplXq9vO3V+fPH+Sy+nfbJe4M/nbmKc8aTa7dJ6BQ9pXFi8cGLptAJE+xXU
-	 KPqRcegT3LQxX5QnpHhYYJQOsA7Jzi3oG4LEGyZzD0PYyxsv+sxkL8Sy+m73QJERtB
-	 sDmdd84DA26NKOZK3l0osxxoa5xelQTNJYpqbxQhH90Bgl5X5yBHCLZYX8kJeUpMWS
-	 PWLciwdRIGNhUywxLKxP5qikp7QxvoZrWfq/+hfJi/cz3ZXxtZqyUaFc1hU5S0dtJ2
-	 C1m9nvGR+2C18RS2Qq7GRc0dTl28g6Miunnc6o/txAjnY1vmuDsP7VxgzgEDE8BW+f
-	 6A2BBKeWU5rIBkb3TUo396pZzO8ILumpa1UtSLf1PMezCuchZjDOMprZ9B9N2L6L15
-	 hH+4Tu7wOENreGBKDzj8GQKojRBg15GYm2Mqm0gve2xXLxlTHI2CGQPmGTNlVrKb9Z
-	 VlneCWbUD0e4Ets/h+b9tNqY=
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so2355558a91.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:27:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso1884218d50.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:29:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797064183; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ohPWQSmbgVB2YFO+ExZ1zuuxs2tQ/mxOIVwBID5rOFYlEbxh4yPJnn3BLs+LBRR3Pb
+         9S0WZfT3CfmOoaNWmSj//QnwZXxOyPEHXrCB/wADNTkXPDRe+4NHj0k1zFDwDl0ncZ33
+         E3yL+PdVZ3TLnrvFdEgC367sttFamBccYSvtzuMD1BSQM45+Qc/90IS+b6QS1oX472ZE
+         nQlzyJCAxFpWgATBXZyX/i83t7mttjZRt52zoklC3G8nTzSVKfxblazMdBCsnmGwTTpI
+         eHSChrWzdtR9rTp0L8P6WK8zaNGfbnIvWa04pfATBLKoQy3cSw0rYXTW3SwsmwE50UGD
+         Ngiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        fh=xEX8R7qNX2pXkDkKL2lKDIgOVIh6dQc1JcrsEzQ3Hp0=;
+        b=i3xQ8eHSX38m0XW7mInBhAH4dIm2CBOP9OGVwROlknE60FRvorukcqq8KtRp++MAX7
+         uoKVUEWOBgx0C54+qVrTi9zW6XTXVIERYe1uDT+FbN+6nIeQfSlPILQyCvKUursBqfoq
+         RL+vsYtYphWR/Cl/Zbq3ACMoF/T8Zdo7RND50hUqoh6BlbVmhFbg+HgAQ9mT+VIPh4dq
+         k8TlDezOFrNqMTryuazmYHAckhDAeBeW0rjt3RDTJEnUV+btZgMJw83bKxrftJZFKnBn
+         oD+3OQbhj/emmjLpEyVKvJtJQBTodHWtBdguw4lRmHoT5eh/LsYKkctwRDw7Mc2BA7iz
+         lPMA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1797064183; x=1797668983; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        b=AIwAASbLfUYKzGdZACunTxF+t3O8jXTHp/buSdXV2B2QYNiglUC7NL1/b+ibv9v4tW
+         1l687VZsP3jchzn3cGLLgXLybqTiL4AzJHOMVx107CZUWflgdH69XG+wsIaIdA3PLLsK
+         aOawf99OT4mIJy2dKbhiZyfmqVRjVu4i4AiiE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797064034; x=1797668834;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+wQWYDK05YvGb5yy95JRZYFZqAXC2Eh64cbyFMHnhk=;
-        b=UFxHsZaZ1EXQS1t111coUvRRzH47s00JOVtw0aQiwMelnWGavAQpupKFd5v3zomkHT
-         0DKo8ArYG+hhUtdq9QGNlD/FB7S/sArtdbJzg/1CYmU8PNtoe0iDnpVT4/N1Bf/d8AyR
-         +fXL640XJk1cwF5ciNZCM9a0YeRuwvRzxeO8x4pg8GbqACM9mdp5L/0rFNxr94ONwgP1
-         1uuP8RQ1ibYBoQtt9ZKiVKvwpYQFxt/fzDqE9ROz+VCrqb+ftfxWTs5u8DpIPQdRFxoz
-         Wt75ssOmm1qa1GTWGzjiaTyX5JaUxi9VCb9Fxgu3HOavibTkf0UqXA2djrnHIyzOV47T
-         H03Q==
-X-Forwarded-Encrypted: i=1; AL+hErFdIJnqIGQX+s6ow6zb0uDEiT3vZiILMGx3Q5rHtdrFbhCGDHM2UuF7GCsTJjxvEKje9fCN8LM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgNzBpmYzDJ0d1QFC9+wmU/WNeFY2bnidnapLnPTGmO/n9GbLM
-	vW1LwKQhO8E4f84QF7SsCA0qz9HazC+PySs9Qb+vrc/6AcPh3geW8BpkES9rDhpDDd7r69QVKim
-	wVsFivFU4HAv534h3E+YLrE9zpicToOUkea+TiwCw1ZgVonB0BWrgcCeJzZGYdWJIYpplZJ9Fng
-	==
-X-Gm-Gg: AZFdTZfSn7t1c5yo/bVfmYV3ktZXKu5OIG8qG9BWJjjsacU42aRn1M5PRVSABvoMTX5
-	Uy5+J57ybqx3el36gkpj4D+U4muHiuNqrfuyR29eXQrb0H7Eoi29/z9YBCZmHs81f38i5KuvbQK
-	bBGo2JcumKaj328oXHhxG4EwNL6I7f/9EWR0KzE3AVjFxTNQjlRNKZk8JDZr69GN+eRrpqStoVu
-	K7uPDc2fyMlznQBlBGCOxPJKQosjAjhF8jQog4KedjDOxwtPg5RIMhFXnAeaEWW6XHjTKMYn6lt
-	SN+2reOw8RGy7yK/L+MwP+9ZJA4bnQreV1yNBbyNRjTaN6tU2gwEzgHsYUUAzlh94JVlNy5ZIkx
-	DK8bLhWMrbQiAllkclab0rAgX6JuVvOhEVlS2/kCVPctQMZbpSM1C4ELaSw2cWzcxOIkOk2XsGl
-	7M72oxhmdtEpaiqFEKR3nKJDeufzVeQLKQSfmutyUWd5qQth0N8zwbqwsGyrReMFjG1l4=
-X-Received: by 2002:a17:90b:17cd:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b8ea027207mr187719a91.53.1797064034081;
-        Sat, 12 Dec 2026 00:27:14 -0800 (PST)
-X-Received: by 2002:a17:90b:17cd:b0:3b1:bdc8:c32b with SMTP id 98e67ed59e1d1-3b8ea027207mr187707a91.53.1797064033663;
-        Sat, 12 Dec 2026 00:27:13 -0800 (PST)
-Received: from resolute-linux.lxd (2001-b011-3808-be6e-a6cc-3bfc-3120-23b9.dynamic-ip6.hinet.net. [2001:b011:3808:be6e:a6cc:3bfc:3120:23b9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d8c3csm7434131a91.10.2026.12.12.00.27.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:27:13 -0800 (PST)
-From: Aristo Chen <aristo.chen@canonical.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Kannappan R <r.kannappan@intel.com>,
-	Amardeep Rai <amardeep.rai@intel.com>,
-	Michal Pecio <michal.pecio@gmail.com>,
-	linux-usb@vger.kernel.org,
-	Aristo Chen <aristo.chen@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] usb: core: ignore invalid eUSB2 isoc endpoint companion descriptors
-Date: Sat, 12 Dec 2026 08:23:03 +0000
-Message-ID: <20261212082304.238297-2-aristo.chen@canonical.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212082304.238297-1-aristo.chen@canonical.com>
-References: <20261212082304.238297-1-aristo.chen@canonical.com>
+        d=1e100.net; s=20260707; t=1797064183; x=1797668983;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        b=dW+0W7ujCwASb4Sa+RE1rILXyM8Giqowq4kIqnY1wKpluHMLfvkXr3ih3bLFK5Zw7o
+         CV1p5XFb+/dg+jGuq0jg4n94KppWdTQalrRHp31h/rMbTgRc6+9+NPTGOWJ6d5pv6qgM
+         FOh6LkkE3ShW/54Uk3jbBcpUiAeShVCIj64JoHxobfai6yi9h7j4oRNioGSThEpF2qIu
+         OTT919/D/gWQFCEYQ+R5aAuhE75IvAqO/A0rwyAHv4bhE2mTh670mYe5bPlvm+VdbwIP
+         JvM3hWzepz9f8o/y+FrSZtOuGWYYxUdNPcWVHw4RHfggP81r3kk1lLrx/IV/uwP+4IN4
+         /xGQ==
+X-Gm-Message-State: AB4q+uHMXVWRcy87zkoDKxcOZUmox2zzk5Q7dM5N9oy5Oa/PaTp/numa
+	amPC0ukcuQBFOc1dkUhoMdo48lQVDVaMzAKiiKXsGJr7VN0H55uKjSh+J8pN7PDAD59CZTtOnIF
+	8Y+KFsaQStN0pxWoRPcO70q15dalMwXen+5IAsX720A==
+X-Gm-Gg: AZFdTZc+ihUYZwzeCZGW+K12nU8FY5nRE27fMTm1V2TxYu5VG4z5s7R/fNSNCAGwNBz
+	GLwPoQ9QCw5TSb3ZwbZu96f7yHSkScLX9//fEdAVSIQTDfpnVA5WMTbPM9pfchyjhMLwBP3AROT
+	xn6RuqNvQlwYwm0HQDlEtRu18TBNqfXnA2CHaekV29usCaw4sO+4m3VuYp+z4Af3XQzfVq4TFoC
+	EgYYIOw8DNMiuCSXmRFzcgR3+NM8npvqmWdtX0RSjsc3KV0ajTejv9SNae0EGbB1m/qol0Qtr5T
+	4IQXpOKjBQMA8HIBYH3FYfx2V6Z/TEtiu9DH5FpZnsFuX1sX7rceBflT1xhFInVEttvK8pdSqw9
+	Hhag+vPYa6JP5jw+PB1zDQGMssxDCR22Or+2N4OvIHbMV//WfVJurdtVPGgTlmGj0YPOrgiXEJt
+	ZgXdzlMtYB8nNurbJqyyYgT1GUMrkGA7wiQx66HQQGIeNN1GQd1CE+GEsoSioF/6EAlDMzMemqr
+	+lp7PW0OUQHkaNryGBMt/siu2hq53rz85Su
+X-Received: by 2002:a05:690e:d03:b0:679:2a90:d3ad with SMTP id
+ 956f58d0204a3-68067e9e612mr42279d50.102.1797064182705; Sat, 12 Dec 2026
+ 00:29:42 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 02:29:41 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 02:29:36 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,74 +105,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sat, 12 Dec 2026 00:29:13 -0800
+In-Reply-To: <2026-12-11-1-daily-reply-0021@kernel.org>
+References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com> <2026-12-11-1-daily-reply-0021@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sat, 12 Dec 2026 02:29:41 -0600
+X-Gm-Features: Aa3M54pChsYX7V4WsAh7A8B6eUAFCfX9dGHRQ0QN9i4-M5G86oGC-X-tkNcIWWM
+Message-ID: <CAFaZ9eq-tVac1AxPRr22gb=xJP3NzWVUDtizgNigMKws1Hh9pw@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+To: sashal@kernel.org
+Cc: stable@vger.kernel.org, clm@meta.com, chuck.lever@oracle.com, 
+	anna.schumaker@hammerspace.com, linux-nfs@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, edumazet@google.com, kuba@kernel.org, 
+	jv@jvosburgh.net, andrew+netdev@lunn.ch, netdev@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
+	linux-wpan@vger.kernel.org, devnull+dickson.wu.certik.com@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-A high speed device with bcdUSB 0x0220 can have isochronous IN
-endpoints with a wMaxPacketSize of 0. The real packet size and the
-bytes per interval are then in an eUSB2 isochronous endpoint companion
-descriptor. usb_parse_eusb2_isoc_endpoint_companion() copies the first
-descriptor of that type without checking it.
+On Fri, Dec 11, 2026 at 06:56:35PM +0000, Sasha Levin wrote:
+>> 1. xprtrdma: Fix ep kref imbalance on ADDR_CHANGE (CVE-2026-72469)
+>> 2. bonding: prevent potential infinite loop in bond_header_parse()
+>> (CVE-2026-23451).
+>
+> Queued the series for 6.1, thanks.
 
-The length is not checked. A descriptor with a bLength below 8 is
-still copied as 8 bytes. The copy stays inside the buffer of the
-configuration descriptor, but the values then come from the bytes that
-follow the short descriptor.
+Could you drop patch 1 (xprtrdma) from 6.1, please? The bonding
+patch is fine.
 
-The packet size is not checked either. Once a companion is stored,
-usb_submit_urb() no longer rejects URBs for this endpoint because of
-its packet size of 0, and xHCI takes the packet size from the
-companion. If that is 0 too, xhci_queue_isoc_tx() divides the length
-of each isochronous packet by zero, with the xhci lock held.
+Sashiko flagged it and I've confirmed it in the 6.1.y code. 6.1.y
+still handles RDMA_CM_EVENT_DEVICE_REMOVAL in
+rpcrdma_cm_event_handler(); mainline moved that out with 3f4eb9ff9234
+("xprtrdma: Handle device removal outside of the CM event handler").
+With the backport, ADDR_CHANGE after ESTABLISHED sets
+re_connect_status to -ENODEV and leaves the put to DISCONNECTED. If
+DEVICE_REMOVAL comes first it skips the put, and cma_ib_handler()
+drops the later DISCONNECTED once the id is in RDMA_CM_DEVICE_REMOVAL,
+so the ep leaks and device removal waits forever.
 
-xHCI only accepts such an endpoint if the controller has the Double
-Isochronous IN Bandwidth capability (HCC2_EUSB2_DIC), so only hosts
-with such a controller can be affected.
+6.6.y has had the same combination since 6.6.160.
 
-Ignore a companion that is too short or that has a packet size of 0,
-and print a notice. The endpoint is then an ordinary endpoint with a
-packet size of 0, and usb_submit_urb() rejects URBs for it. The other
-alternate settings of the device still work.
+Sorry for the extra work.
 
-I do not have such a device or controller. I tested with a KUnit test
-under User Mode Linux that is not part of this patch. A small gadget
-driver on dummy_hcd returns the descriptors of such a device. Without
-this patch, USB core uses a companion with a packet size of 0 and one
-with a bLength of 2, and usb_submit_urb() accepts an isochronous URB
-for the endpoint. With this patch, both are ignored and the URB is
-rejected with -EMSGSIZE. A valid companion is used as before.
-
-dummy_hcd does not use the packet size of the companion, so the test
-does not reach the division. That part comes from reading the xHCI
-code. I do not know if a real controller accepts an endpoint with a
-packet size of 0.
-
-The bug was found by an AI code review. This patch and the test were
-written with an AI coding assistant.
-
-Fixes: c749f058b437 ("USB: core: Add eUSB2 descriptor and parsing in USB core")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aristo Chen <aristo.chen@canonical.com>
----
- drivers/usb/core/config.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
-index 0e79b7f8a73d..d982b77015ad 100644
---- a/drivers/usb/core/config.c
-+++ b/drivers/usb/core/config.c
-@@ -79,6 +79,12 @@ static void usb_parse_eusb2_isoc_endpoint_companion(struct device *ddev,
- 
- 		if (h->bDescriptorType == USB_DT_EUSB2_ISOC_ENDPOINT_COMP) {
- 			desc = (struct usb_eusb2_isoc_ep_comp_descriptor *)buffer;
-+			if (h->bLength < USB_DT_EUSB2_ISOC_EP_COMP_SIZE ||
-+			    !le16_to_cpu(desc->wMaxPacketSize)) {
-+				dev_notice(ddev, "Invalid eUSB2 isoc ep 0x%X companion for config %d interface %d altsetting %d\n",
-+					   ep->desc.bEndpointAddress, cfgno, inum, asnum);
-+				return;
-+			}
- 			ep->eusb2_isoc_ep_comp = *desc;
- 			return;
- 		}
--- 
-2.53.0
-
+Thanks,
+Dickson
