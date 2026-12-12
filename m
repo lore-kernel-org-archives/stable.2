@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797053946;
-	b=ZEJv+bQXNVor9r59sHdGOrX0QYrgM9wZ9TjeXHhWK6QLAdx3l9iisNn/lYjXgCHzCAR6
-	 tUA2X53lDzMqwZ8lB2KiZa74I847kZZz4XVwl5rNI9YnDO62kCwBLfptvQR1XWJh5mpvK
-	 /sr6OBOOQsWUQeFs6cEPs497LHhb4b7pel9n7AC+8AdaxI+xBEREuf21vi89nUf+gEUq5
-	 SIygOO+nnmAizxcJAOEuq65I2dlevqW4Ilf7yYCQx3wz8omoPZJBS5HpelXzifpkkvxqM
-	 fNvXtQAu8xkEtSRB0D0IEmPksyQonc902vh+oRdr9fLZwMxLewMPgfNolsjMPivBEmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797053946;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	b=OtMZZ8hTJOiNIDO59E0/iE+iYgw92ZP5VZNl/D4Nqv3Vwx9rBic5d+87qLhwabBfZ6wU
-	 MkCDcZbfqtfL8hBPt4Kv0b+tz0LKxmwLAyjJO/+Jsq9tjaK19K2yVewTEkUagjVzO7upB
-	 LrByeePabSTIJt431Zq4bF/kKKdyjR7gYfm+NRAvgoNHP0cZKxVsvq/SkTMVpqLqeZGKF
-	 +q6c0jDm8qRu8D8Cr/qHs/heVFJ5GoWH7ZNaPcCWJrT6vfA6SlkBFPlFnef1xWPjIh9w2
-	 wS2B4P7vGmS18uNat0Z7ROSWtawLZUTgN1yO7tvoK4oZYAjebEXTkdiJZwKFmmdcauw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797054177;
+	b=JRdIt+Ri1UlZ5/j+B/Fdo3qKBKYWYMP2FK5fGnWy5vP7WbNCiqC6aOQzb5AViD8prDp3
+	 wmHomvDh4j0cEx2xFsFjM8tKZ/baPYfQxXhGh1kJ1yd58NS8iCxbiAUmV4ahN2TtTv7Cx
+	 VdlF6Skf6RsvJODKibMCnyHVDk3lFaO9agfFV4tePiPbbVWOWROyhxFS9aFKuP+nGAjpK
+	 s7VJUlwQR/zRgDF1OKmFOUv98hRhtkQgDAxLBxtfpq1g9rxiI7cedtvSTMs9VZQvkTf75
+	 oTFuZl2aUENfPiKBJ9Qt3izM96ycgb+DX4GWlOhNzj5gDL1rmtWO0N6/4VUfRtis/xw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797054177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	b=Yh2M5oT+qyluaBEDG1tu05HBZKciZUbTpVzboGiHJpjgiK+txgXqpz6LN3526VzzOKt9
+	 VC5A7qTw8nFSFyD2NV6t2EtI6ZZBH9H+Cgn9ApwMhuEpv/tILyNBB2lIiqCUpeX1Nf116
+	 Q3c2dh5JyaDgt+UuNV4lp5snoOlzrrgsGsvDeitOy9Ec7qMlRpy0Dv6zURpdFmsZVcYHF
+	 rm35x9gSN3Vp9tOYf6MOUSoTnTBeFfbbg8D3Fu7WhnKz+8JPOlAizYWOEZYcixmHHY1dJ
+	 o6+vlAaKBk+DdQjO4bG+WdqGfGrvImLXGhP+34v0VT1y8ZsQQaVeLICzTYxMWUQ8OnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AiOOus/d";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A8606A31A;
-	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECFB606A31A;
+	Sat, 12 Dec 2026 05:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtLlm5cP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797053945;
-	b=dJ4CMKR40t9VFS41DzqPZqWt1H/xJC36gKsSr6QT0HeWT1cB78lhMcUMCTkma9AosmLA
-	 4d+L+3r8xyk+WXxhvUnVsjFgTfzWnJUbI/6lm/DzVZsaR5o66skfexo9FmFTA4BC5Jkm9
-	 ZsqrPgeiSzwQBpanUZxekwaWClxM7njwjytS2OyxCwZ1YGyo0KvqMBSstxJ5F3DyIsoPz
-	 l1F8r9s4EeZtf/NHbP3TGvSOVHQcV8KEQ8rwlAXy1jldZ4dhZ/Nk8T1DzCZjW72PL3M5p
-	 v5uOL2vby4wx7yWHPYaSxterhtVYaG5hYALJPLQQOgDpH0rqKPsIR8sv3w+PHsIJd8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797053945;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	b=jJio0gjyDdPfVujMm7fFBQ0TgZb86fBkm56+mxwNpFIfOop1yuMSlC1PdEfFHkMTePMp
-	 QZZuRrtzGiE98tak+PAi4aWXOOOJ8xrtjMapdbbrfcDQyO7GtrAyJAxjrG2qOECl1owWE
-	 QNRyI1Onjsw/XxB7FKy6Hwnidq+cBj50LG6/Y4yjaJ4OfkExg9P/ilaJOJXKNWTW4z4QA
-	 Gi1i2FSRs47SKUMTboR0ulmW0w0i+hZ6mflEVmwBFfXTFsgpcwkBgNUsXx4YFDzKwDY9W
-	 WfjGJ83uCHcxwjfu8wn7Cf6GeGaJSMy85KC5jKrCCT7TctEg2d/FueYOVGsCsUlLo3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 453DB1F00936;
-	Sat, 12 Dec 2026 05:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiOOus/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E84F1F01562;
+	Sat, 12 Dec 2026 05:42:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797053945;
-	bh=XrImJ/qRrZowl7T2XZ30HjrW/55nOtPtKrMMWwL5O4M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gtLlm5cPv77ZOEavyz+daevwCb+q0PFjLDHId550GLZ35DBY9qMWxLFbHdXK3eDzG
-	 Y7WebgoLoIKm5tmgbNUP7Pmvxx0L7ZZGNZkXRzJcW1+J/vueOoCDyvnbDA4/sRcsRF
-	 roPN3wp6WbaX6/O690e9fS0cXsbK7aqGIS4IPPiidcj/KcyteYAXFzHIFni0QgEp0E
-	 k1HPHJYUL0LA0KpS+wPgQet6WWzKKzHIibSe61W7uuSEPuqC4c4S2PSc3fQZbmxf/E
-	 XCTIdDWIjzEIX8EYhGgMhe9eWLERGIOksIVlE++zQMsGLW4S/5sHx0vt2iyUWarkdG
-	 nQqQIg8WMcxMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C8BEE52C70;
-	Sat, 12 Dec 2026 05:39:04 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 05:15:05 +0000
-Subject: [PATCH 6.12.y] neighbour: Enforce min/max to
- NDTPA_INTERVAL_PROBE_TIME_MS.
+	s=k20260515; t=1797054176;
+	bh=4QhJ+X0l9qqRZugDjpR26puMfVLit0atqdyTMtW3Arc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AiOOus/d941lYz+2OKglVZ6QqWv9HIyx0v6xPiBId7rX8ep5BehBNjQULm5PWe6I/
+	 7itrs60Tx0ZN/au4/FM7JAyxepWkFnTafzi5+2J4meH/t05EyHmz2JBL/MPMBkATAZ
+	 6gnyXZwgLQdqADgYs/TDLMYU5kbO3DASLgmF7NN6IWEwAQfaKbKxNgxv/dJJY86bOy
+	 Y4d++bfrVFpG8xyH9Bv9vXVQ20ae9fp/77ujNxBpvcmKFJlMWH+MxJGKP2auvlZAPL
+	 hROvDgRStlfkLmibPUxGkFGELPhmynppqb606tqMatN65LZc/Klxc+0LaSvqsuouma
+	 t1LRM0j6Y57xQ==
+Date: Fri, 11 Dec 2026 21:42:55 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: fsverity@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, stable@vger.kernel.org
+Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
+Message-ID: <20261212054255.GA15794@sol>
+References: <20261209231745.53819-1-ebiggers@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,161 +59,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-neigh-612-v1-1-c49e601093b6@certik.com>
-X-B4-Tracking: v=1; b=H4sIAFjYHGsC/z2N2wrCMBBEf6Xss1vNIiH1V6QPuazNiqSSVFFK/
- 91EwbeZw2FmhcJZuMCpWyHzU4rMqRa168BHmyZGCbUDHUgrUoSJZYpYM5pBG63MEI6kofr3zBd
- 5fbfOoHtF/RvGHy8Pd2W/tKFmOlsYXbbJx4YKp7DM8w0b3/8PYNs+It9/Yp8AAAA=
-X-Change-ID: 20261212-neigh-612-89686189d426
-To: stable@vger.kernel.org
-Cc: Kuniyuki Iwashima <kuniyu@google.com>, Jakub Kicinski <kuba@kernel.org>, 
- netdev@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052504; l=5022;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=djEknda7fIyiR8aI4Dh+xXnhIoIK6nxDiwTJW5hxxxA=;
- b=g251M9iXs6Za72WubbFX79apqt5hVxQQndtS0ulqCEhfYXDRIwcUYnYij0uBiAKAEkqv6ZKqQ
- U4BBV0X+PfkBqO+pm3VzPOqSFZVvsM9k/VwpJw3xcc7Tz1VfpjjpK4R
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209231745.53819-1-ebiggers@kernel.org>
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+On Wed, Dec 09, 2026 at 03:17:45PM -0800, Eric Biggers wrote:
+> FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+> relying on deny_write_access() to keep the file from changing.
+> 
+> However, that doesn't exclude operations that take i_rwsem without
+> needing a writable fd.  Some of these are available to the file owner
+> (or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+> file) and interfere with enabling verity:
+> 
+> - On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+>   indirect block mapping.  Yet, enabling verity still completes.  The
+>   next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+>   remount the filesystem read-only or panic.
+> 
+> - On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+>   that has no blocks allocated yet.  That flips its compression or
+>   pinning state while the Merkle tree is being written.
+> 
+> Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+> pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+> EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+> 
+> Fix this by holding i_rwsem from ->begin_enable_verity() through
+> ->end_enable_verity().
+> 
+> Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+> btrfs, read the file data using filemap_read() instead of
+> __kernel_read().  Note: a side effect is that these internal reads no
+> longer generate fsnotify access events or count towards I/O stats.
+> 
+> This reverses the original decision not to hold i_rwsem during the
+> build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+> wait -- possibly long enough to trigger hung task warnings on very large
+> files.  That risk is accepted: correctness requires the lock, and
+> enabling verity is rare and normally done on files not otherwise in use.
+> 
+> A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+> EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+> (or continues on, if the first call failed).  This breaks xfstest
+> generic/572, which tests the EBUSY case and will need to be updated; it
+> isn't known to break any real users.  The now-unreachable EBUSY checks
+> in the filesystems will be removed by later commits.
+> 
+> Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+> Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> ---
+> 
+> This applies to v7.4-rc6.  It is targeting fsverity#for-current
 
-commit 6d79b223ec44ada58ad37db42f539b60985a7722 upstream.
+Applied to https://git.kernel.org/pub/scm/fs/fsverity/linux.git/log/?h=for-current
 
-NDTPA_INTERVAL_PROBE_TIME_MS sets .type and .min but misses
-.validation_type, so no validation is applied:
-
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 0}}'
-
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
-
-Moreover, nla_get_msecs() uses msecs_to_jiffies(), and u64 is
-silently cast to u32, so a larger value can bypass the min check:
-
-  e.g. 4294967296 == 0x100000000
-
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 4294967296}}'
-
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
-
-msecs_to_jiffies() returns MAX_JIFFY_OFFSET if the value is
-larger than INT_MAX.  Also, INT_MAX ms overflows int NEIGH_VAR()
-when HZ > 1000 (Alpha, MIPS), and passing a negative integer to
-queue_delayed_work(unsigned long delay) causes sign extension,
-which wraps around the expiry time to the past, resulting in it
-being handled as 0 delay in the timer wheel.
-
-Let's use NLA_POLICY_FULL_RANGE() and limit the max to 1 day.
-
-The same max check is applied to sysctl as well.
-
-Note that this controls the probe interval for NTF_MANAGED
-entries, so the max of 1 day is unlikely to break any
-deployments.
-
-Fixes: 211da42eaa45 ("net, neigh: introduce interval_probe_time_ms for periodic probe")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260909233143.2401847-3-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.12.y: omit absent rt-neigh YAML schema ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.12.y has no Documentation/netlink/specs/rt-neigh.yaml, so that hunk
-is left out; the code changes are upstream's.
-
-Tested on v6.12.121: allmodconfig W=1 build of net/core/neighbour.o,
-base vs patched, no new warnings. Under QEMU/KVM, setting
-interval_probe_time_ms to 86400001 is accepted on the base kernel and
-rejected with this patch; 1 and 86400000 are accepted on both.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- Documentation/networking/ip-sysctl.rst |  2 +-
- net/core/neighbour.c                   | 17 +++++++++++++----
- 2 files changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index bc41d23a3376a..0b0c771e95cdb 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -221,7 +221,7 @@ neigh/default/unres_qlen - INTEGER
- 
- neigh/default/interval_probe_time_ms - INTEGER
- 	The probe interval for neighbor entries with NTF_MANAGED flag,
--	the min value is 1.
-+	the min value is 1, and the max value is 86400000 (1 day).
- 
- 	Default: 5000
- 
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 172974574f18f..d04266d30c378 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -2304,6 +2304,13 @@ static const struct nla_policy nl_neightbl_policy[NDTA_MAX+1] = {
- 	[NDTA_PARMS]		= { .type = NLA_NESTED },
- };
- 
-+#define NTBL_PARM_MS_MAX	(24 * 60 * 60 * MSEC_PER_SEC)
-+
-+static const struct netlink_range_validation nl_ntbl_parm_ms_range = {
-+	.min = 1,
-+	.max = NTBL_PARM_MS_MAX,
-+};
-+
- static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_IFINDEX]			= { .type = NLA_U32 },
- 	[NDTPA_QUEUE_LEN]		= { .type = NLA_U32 },
-@@ -2320,7 +2327,8 @@ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_ANYCAST_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_PROXY_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_LOCKTIME]		= { .type = NLA_U64 },
--	[NDTPA_INTERVAL_PROBE_TIME_MS]	= { .type = NLA_U64, .min = 1 },
-+	[NDTPA_INTERVAL_PROBE_TIME_MS]	= NLA_POLICY_FULL_RANGE(NLA_U64,
-+								&nl_ntbl_parm_ms_range),
- };
- 
- static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
-@@ -3631,12 +3639,13 @@ static int neigh_proc_dointvec_ms_jiffies_positive(const struct ctl_table *ctl,
- 						   void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct ctl_table tmp = *ctl;
--	int ret;
-+	int ret, min, max;
- 
--	int min = msecs_to_jiffies(1);
-+	min = msecs_to_jiffies(1);
-+	max = msecs_to_jiffies(NTBL_PARM_MS_MAX);
- 
- 	tmp.extra1 = &min;
--	tmp.extra2 = NULL;
-+	tmp.extra2 = &max;
- 
- 	ret = proc_dointvec_ms_jiffies_minmax(&tmp, write, buffer, lenp, ppos);
- 	neigh_proc_update(ctl, write);
-
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261212-neigh-612-89686189d426
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+- Eric
