@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797084144;
-	b=lXtnVQTEUv+VrnwkF/HYWvnqEAStPM/QvdXRa3oVJsIiasSh+2CpjSClvfC4Fb7bYVIX
-	 OG2W4hYyTKtUal9yaqq8ojT9qJrOoxp/e+Lyw9Fp9oMgNqLJ8AOk/pbx0OvdckV9jzEOz
-	 MJtxYLHku7L6gVawhhsbsvYVdsg76VXJpXTyQf+caLmH7WgxWrZPg/zTdhAd2eW1eTTE1
-	 OXPpoEN8ybDGKNPVLkkUBYwCpiNlNWHQpJeFq0quJjMBlLZJ+FF5Mlqjha6iVxZVSemin
-	 pK9kCsGNmFSN7KDF4NlQnZ4n5FgMokFlJ3LLmBkuM53DFO1tRKb8ZYMaEzkG2a1be4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084144;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-	b=C/GjERIJbSzHiK0OOf7t//bHQ+SHpsRxD9sppM7k+AVSvKyucnOeiTBu0S5mXJ5jk+Nj
-	 u0fp9iJM1x9tM5TsROBLNbp3yGWszuXWI/DMJCdrMKPBqFKOq1JunNCDOPKWNTFarnPMW
-	 oGwI0829aBdu41IsIv9dEMORBejnMmTg8V8yj143cazk3fmQuGhr5uKzB8NNGcPow2mv7
-	 ejHbDl+taM+WlezYOKlxZNo7YawRHRQr64trNKXtxuJG57eIk7/kkNgQbqXYdmmScfl0u
-	 bc8dc/CGMyUhdE8Iy4QDzyIJSPpUDxvG4O8r6L0nKxtxChL5yaGqC3StOlW8HyFF9ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797084260;
+	b=CEroYd3vzRbEv3ksJ0tfEW8VdJv28ncAC7DzGqvyLQa9DcUBl+2R70Dl0cWEj+W5BEjA
+	 3I/9mqAFWsAtzUNtBsKalEZmjg1e2HwbUMG3DxufPdvm21qacXVdikl6hi47YncOCXlAR
+	 o0pXzyGFQ3DcFVTJ55LwLmmS9TOBAJTuNYInhgpHpVFQLg03iAiIgiprHASk4jjcnG6q5
+	 8Pg652GAIuhTcBbBS+OUZXFlU5/E69tz5m3YXIdKn/Ba03EipnpNpB3p5RT9jTe2EZ/dt
+	 BfZAAz1V1g5/aUZpivqsLQh9/YGzUCvAXf2xFobAFjp3JLB8VdC50iRIjJ975rBLfBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084260;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=yMcZOz4dDSWevj5pX32VbFuqaKl4jEMA5p65C5Izqnk=;
+	b=l3sSEWbLp9aEZPdoWs/aBaWm4HnUMJbJKpDYflQpTqAa+R1p9LCAkJXmySV2yYF2rda2
+	 Gx0MAQ+biBQN5sON9EeqA+EBhhxx7CDI99Zjrzq1Ozmb3a7nqpCaqEeJ7J4vGsOrCq1Cw
+	 S2uSlDhMu3Mf3Xx22FjQVlW1jbUrTePwp8JkE39m4Qz9oO+y2CW6fy4bnRTCZm2qExwqk
+	 gDbCHNoJuPbai/xWNt6drqJiNlOCsibo6Y1AztMg8mTdgwEgk+++KA2dsukQaKEzkEv9N
+	 wbOrawGSvx4vUjKplhb9LkZD2y9PXV0+mG0aNUG8CYXSGYzhTnrSBy4IEVrUJUkJxBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyMJ+Ycv;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BE4606A32F
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 14:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BE4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FE9606A31A;
+	Sat, 12 Dec 2026 14:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FE9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVRsZ7Cd
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b5f67966adso16415457b3.3
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:02:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797084143; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kaNbmVWJ3iomPF1EfTYmh9sb/u3NOsNKoJPD/o618TIzNRTWqMtQ4OEvJEKHDXD5ST
-         59RvOHS37e0wAL6AZ2ucsthOOPsU9eLeLGZMAXPeAiCRc3aMazJOk4gIcQw7cqMF3Y/t
-         OzgkynXzg71O+ybcheGbD85YR+2pw/QVlAYKxxx8UrJhSV0NR+tAaOsuZLzSeckAhsSY
-         22LQjYpp7YiyHylyBv5cYhB68NC7Iu9uYKJh+0BesGM2zFBL4kWdNTm8htGfVIZsxcuv
-         t+y6sxipskiePwQ92I4mGMzNdOLEJ7ibdqoBQ3d87PMbF/yWQ+R3JJ+a1lZRNOIdPTvS
-         xb2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        fh=dw7LSltLCaG2wMpBmaGmR3em/2p+aLR+yCZPHBQo3sU=;
-        b=ejZfdLp/9xTZUA8JVhnmOpKLvLqxsLM7EYq5hxy9PIYfBRza1R6f4xnoVgsgWhpzGl
-         mb5JRkJm8Uo8ayVrf+hOU33qvqYFWsE7dH+eFPcrLxHESDYEBVtN8QRlge9XTp6R42k5
-         F98gEsuaX+ZEvELa9H69q67I7m0ba+cJytXmP9xMZTwpsXCvlXYKy94FauksIf25v0aw
-         lvdKtL6MVa4QNaFMcMxSZYdnv1jEf41q6UFhFm93RiP7JI3hIJaXiZ1Vr/vw8/2rajlk
-         COD3ywhpo2C2fpST0rpjsjhuoMSLmQRhBGvbDxGFnomO11q1PkE4aIQZuAgdds7V4gUx
-         lTAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797084143; x=1797688943; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        b=zVRsZ7CdsunkR8WwqZOTj8Al+MGniZLb3zMMEt8AvAUv3OQPaFmEuOxhOEd77zi362
-         pi/1Ul9lSbm2Q6kSDbPTlx2YRVuZ4jRUgGGoYkWl1I+tvdSBXLRERVRTZSEr7BBGpSAa
-         VvWJKufF9G9kjXLuzDgIX3sja7PTkhbzZbI5ldOiONVqYY+rwnH/+wzgZEZY5MnOjiLW
-         9niLHLg5Z73jdFaQ3RpdrFCQYbBHopSFAMqElBZxwicGLtbKoOyoq4BNrFKejT2aNaOA
-         549+jUgRFVp4Z0QhJwwSXROSaPpd2dRIkWGwysCxIS18SfHB9na+BkRIFIODQOc5KLuo
-         iMew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797084143; x=1797688943;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=88+QYQMVBxF8VnRYlra4a/hrmCeXjAFMwUOrZFm39Ek=;
-        b=dq9eUx/zJebA8vcHu90eCjzbjE4DoCPSzF+saGh4r7YI+7mljLfuOw8s823dpi8im3
-         PFAmSm/oPhA5wLsq4J20Ctt3bfBzxdv6eeBzsnYI14KU58ko+cr8rjK19fsv3vfLO/tu
-         CBXzoHt2PNsB+MlHuJSyV3iNU46eKjhmubrsSHOaR8KSmYBOaXJyWlwQ+T1LltayYpf3
-         l+nRzTwOX/P1tdCpI4+0N0iUjC1eY4fd3J+ZfObCZpF7AZDUvgmXdSyqbAYK/NbMGk32
-         2sNv4yv7ZxqjIwfKGKzsz8jM+jBxXLgeyddFQLvRsgefDzmHRRxqHMSvUUm/08YnLYX7
-         M6bw==
-X-Forwarded-Encrypted: i=1; AL+hErGOZ832V3QfsK0lG7V/CATzzagdcaTFZTer/oUVHb0Wq7Qxguz17nzmyh0YBOKd1CBQc1vEO34=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcwvqJ6LmhMi9NB5OALjFlLk5kTeBG7YnTmFGA41kzYXdkSc9V
-	CZ0p29BJshS51LthyHW+xcHneis3y9WJyNKNebJM29KmkDEiuetLZIzArE31xCM7OTdnYi1/BEG
-	NwklJB9hSigs+5gHfTjHNVNLz1QcxLJg=
-X-Gm-Gg: AZFdTZer1w1G+mbRX3ALTPiNi5Dmq8UViILojPmS8bsJ117xsV35QrA8IIR3feBRPtk
-	fdJizna1+0K5vM9MzGhUZLAU/ZEqVnFeqKsH0IsUkj3pfrCJdDHunqv6ddZn0VCiUqX0+WGa/QH
-	xnG3tVAwevniVB7r4vyc6TSNpEVKL7RC0wHApzGBt8eoT/ofLknPr3fkQuRPsHKWhTCc1oo1yWd
-	jc5CvwjrxJ+4B2te6/82pKAIaXrJcN5y7ASiinnsyQMcxDAdK9s+1JfsNbJAJjNkoU7vZoVKMtO
-	x5hBBsXYZoWo7sSJQOBJqGnUytanFr9D2+/xluMKqiAGxzmG8bVi3chTX2iONWzRfrbJIZTT9FZ
-	txxBBMvzU2LX4YNxkTVDPY72Lqpgi5JHFu3XHEbA=
-X-Received: by 2002:a05:690c:348a:b0:8b3:5b88:a21e with SMTP id
- 00721157ae682-8b77781fef0mr3437207b3.31.1797084142944; Sat, 12 Dec 2026
- 06:02:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyMJ+Ycv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=yMcZOz4dDSWevj5pX32VbFuqaKl4jEMA5p65C5Izqnk=; b=ZyMJ+YcvyDi5ugvdJ/NxvQDl44
+	VD5VSpkcttCDoy7rP68Jzj2zurs7jW9d/bKt2APIJmbLpF8lVG5v9Js7EB/91rqUYeEmUutYF21+s
+	mFtHZ742M9XiyIVWhihFFwndPgdgIon0CQjOIlwlcc3vdMmXRilGObh56B8Y6Q+GyeXU6wpVQyIQ0
+	mFyfPCOnPmWVJYcrqHk1JROYqPPHsSRAAxihTewLprPwLVzxyFBWX07LKKD+OTOVzAuCrWa/AxEhq
+	+W1hEUFpU6gp6eJYHNNhrFELFOwRFnkMm5v4/9Xs6d/2v25Y52As2UVn+oKkOeh/zY73f8jnYDrAq
+	v88MmLMA==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>,
+ Jensen Huang <jensenhuang@friendlyarm.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-i2c@vger.kernel.org, kernel@collabora.com, stable@vger.kernel.org,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+Date: Sat, 12 Dec 2026 15:04:03 +0100
+Message-ID: <aZYiAefEQvKtD_JOlM14bQ@sntech.de>
+In-Reply-To:
+ <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+References:
+ <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,36 +65,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-In-Reply-To: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 12 Dec 2026 23:02:12 +0900
-X-Gm-Features: Aa3M54oUXo4NBUJUyG67hklUZI14j40b58XhGuI_SBXrPNY3QoyygQQq_BUDGMs
-Message-ID: <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
-To: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Sashiko's review raised two points.
+Hi i2c maintainers,
 
-Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as is.
+Am Freitag, 27. November 2026, 13:33:05 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Sebastian Reichel:
+> On the RK3576 Sige5 during shutdown the following trace appears on
+> kernels with multi-core support and lockdep enabled:
+>=20
+> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
+> ...
+> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
+> ...
+> [  167.972228] Call trace:
+> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
+> [  167.972796]  disable_irq+0x44/0x60
+> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
+> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
+> [  167.973925]  __i2c_transfer+0x180/0x9d8
+> [  167.974269]  i2c_transfer+0xc4/0x180
+> [  167.974589]  regmap_i2c_read+0x64/0xc0
+> [  167.974924]  _regmap_raw_read+0x120/0x468
+> [  167.975283]  _regmap_bus_read+0x4c/0xa8
+> [  167.975626]  _regmap_read+0x6c/0x260
+> [  167.975945]  _regmap_update_bits+0x104/0x160
+> [  167.976325]  regmap_update_bits_base+0x5c/0x90
+> [  167.976720]  rk808_power_off+0x70/0x110
+> ...
+>=20
+> Avoid waiting for a handler from another CPU to finish to fix the
+> problem. At shutdown time this won't happen as the other CPUs are
+> already stopped. Apart from that disable_irq_nosync() still prevents new
+> invocations of the handler, which is what avoids the spinlock recursion.
+> A handler already running on another CPU is serialized against the poll
+> loop via i2c->lock.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll=
+")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the SW
-cleanup drops the GEM reference while the PTEs are still live, so the pages
-could be freed under the GPU.
+could we get this merged, please as it fixes a somewhat serious issue?
+Especially as such a sleep might actually affect shuting down a device?
 
-A proper fix (an unmap that cannot fail) looks hard, and I don't know how
-long it would take. Until then, I think we have to accept one of these two
-on failure:
- - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
- - free in SW as v2 does: less leak, but a possible UAF.
 
-I believe either is better than the hang we have today. Which would you
-prefer?
+Thanks a lot
+Heiko
+
+
