@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105742;
-	b=Dh3OAsm1iucfFdnHcPWkGWHyi4GaXiDQFd548KNCN49t37cLQER8h4KfW381Uk7FVw+r
-	 gorbv+iUKp5e389NGqPsOlQ2w9IBgOoTVXVnf55K0ayNClheAQe4lTxiLIrmwPwSsLKkT
-	 HGvkHf3Neo4+fTFOanEK7HCFRyUTTyuJvLxX9zwDc+DJUZNW6phmQyW6pJ/RGvyMoqRY8
-	 gvTkpmn/A6U5o8sOkub9mnqT+ujkdYVMuY/fgRzpHhlBF0D/v3Dp0At9hGxNjsMSdUaH+
-	 wZaZOMtbf6jNmFxUngqNkR/fzGOP7ofY15yHsyeZL1phaEF2ZWgBkjarPi6+JeSDeWw==
+	t=1797105744;
+	b=KRuVYUVJhqlQT1ZNKexr3R6q5Xh/rkJovsNiBOomj6dj5LCMnDfD9e3nI2bEDQ8Ua1N0
+	 j1LZR0yJlUxNcjff9lxZElvmf7G78fgezEM06sOmWHX2T6xnffaEDKchnq5zkkBV90iFW
+	 P991IUg49PacCD7s7hH93Lx3GeBZ6oXTjRX28kPVY7Mt6wnpzl/GJLaxkdAaPthQ9RJtV
+	 Du4SeBusTy12RcgrV3ek4H2Iz8Dyv9h+9PHxbpp9BGZ2sywcVi/K3RP3rK1L6VCeNrgoG
+	 HX1uQEk07hS9igM5zIqtIVLyvCAjF8t1TwXotmwPIfWrc6OMXOOJQLseLaOu41yjBpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MQLSzyc6y7ttla7Tfk1Dy+Msp60uuo8LLj7tNsQrzAc=;
-	b=qFxbohvvWLqFyJPjkOHGQ9a+IzY9i4jDec8UKxbR16ewq+8doGfSnki4V/S7nUA56g8z
-	 lKPkm2+GCZWJYbDR+p+hPmF5RTasneYx5McrF1m1usxsrsxkFlclFfkNVlsT2DBYRv46S
-	 798bFjHXqZ0U9JYF4l+36EkLqpcL0PWyUCaOH+tXe4WYIr451DwfuJGUDyd9iudhP3SnJ
-	 syODksPpSqt1MPoF4Ev44MrrF0MDlqRHz3oLffyMtygZpYmtH3JHL7J3O3I1cxi4tEbun
-	 3ByFouzlK063letcUdgaCC/M/qLTKTSFA6+eeAS8M2LtO3F9NjtQQEPgYlkwfWUhxFg==
+	bh=158z8jyzKHQOLDR252CuuvHxRN9Trhd6YgY/W6RJ3ik=;
+	b=mJbMMkIz08ApRZYuDRQq8VRgX/ra8JWC+ufMPTJj5UMogN3oOlrER89/t3mZDJNGXrm+
+	 Nd4q+90iys4mpX2eHHJVJAVQBJjHmXLJPvzqGh7EmidrygEKoMx9/r372D5VPDVilo4wk
+	 OjS9c7AnR0J7//cd858fkXqm7oba0/4iRuIA1bbUGFngbq93QfM7wCTk9gRn+nHy0rD5G
+	 LLHnu6lDHhmawpjVBtLAjCFcAN+S8VwB77yA4xB5E6/Svm/ueWsrTY+DiTjbwWETsA3QE
+	 AKEYINOo4wU9GJi4dspv0FAPIPtlipgDNG7bJD3ZHWdjsE8J3Ymd4ef2d3cm60NDuCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OV373LAp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KdPk/eiY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71FF606A31A;
-	Sat, 12 Dec 2026 20:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E780D606A33A;
+	Sat, 12 Dec 2026 20:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OV373LAp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA1E61F01568;
-	Sat, 12 Dec 2026 20:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KdPk/eiY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44291F01562;
+	Sat, 12 Dec 2026 20:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105742;
-	bh=MQLSzyc6y7ttla7Tfk1Dy+Msp60uuo8LLj7tNsQrzAc=;
+	s=k20260515; t=1797105743;
+	bh=158z8jyzKHQOLDR252CuuvHxRN9Trhd6YgY/W6RJ3ik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OV373LApdtN8RH+SOs788Jlu0hXJMuaW8oloze5HQQeZr4ai1ZhYgHcPv4qyk4kZu
-	 2/hIsaLylW5yME/IR9DZ0oo6q74FQeGYfdsU2tNM/ZNWd0QU+MpruJFfGoLH0zN+Kt
-	 X/NPMouonMHsRznQZzwpx7o0d0BOxCxE78WDKjwQqgODMVpGRRIV8vPT+8JoAnNiLF
-	 lsDEFb16Ro4q1rwbuSRtRU73f7RjoTUXVpBffHAJ1SjL8YlzRtWUKF8iwbNZTUkm4s
-	 PPf0Wok8rnQISWldIz7BwQwAl6Rb3ptsmRDEe0hNuYTSBevBpFk0sEKj/Jtgz5wM5H
-	 YXGZ2mh4dcI9w==
+	b=KdPk/eiYBHnToflN2KRod5Xwjton33Z8PAHkKspltMagI9Su/1I9TmIuGUX3sNkgl
+	 KbbqXrL6lMrLcKO3nSC6c3r69z0p8nIzBkME4PQXylQS7gaN9VWxFqv4wj/zcXQg5e
+	 Yof0nQ4UgCbyIv8uW1lKgm+jRWXZnCbvgQ7GIW01V1rPzp2fXhpTqWH2JFp8aQEJ+e
+	 +M+g1KTB8OnaVk4jvjzdl79peUjTNbOxSGcVoajudSlYoVFAX7urt+7W1iZDxehJtT
+	 TkxLgWuuWlEnviJr5hjidFUDOpixmpsAvS1W0mbRPXLqCra5CdoEGoG/LJVZ89Seb4
+	 Gg/oMGprIA2CQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	netdev@vger.kernel.org,
+	Yang Xiuwei <yangxiuwei@kylinos.cn>,
+	David Sterba <dsterba@suse.com>,
+	linux-btrfs@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] net: restrict SO_RESERVE_MEM to TCP sockets and cap max value
-Date: Sat, 12 Dec 2026 15:01:55 -0500
-Message-ID: <2026-12-12-1-daily-reply-0011@kernel.org>
+Subject: Re: [PATCH 6.18.y] btrfs: don't stash io_uring encoded data across -EAGAIN
+Date: Sat, 12 Dec 2026 15:01:56 -0500
+Message-ID: <2026-12-12-1-daily-reply-0012@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211-sockmem-66-v1-1-44a48d4470fc@certik.com>
-References: <20261211-sockmem-66-v1-1-44a48d4470fc@certik.com>
+In-Reply-To: <20261211-btrfs-uring-618-v1-1-404ea099ed78@certik.com>
+References: <20261211-btrfs-uring-618-v1-1-404ea099ed78@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,11 +64,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.6.y] net: restrict SO_RESERVE_MEM to TCP sockets and cap max value
+> [PATCH 6.18.y] btrfs: don't stash io_uring encoded data across -EAGAIN
 >
-> commit 37e02c42a00be692c06343e11779aadc45f45971 upstream.
+> commit 51562a8cb11628d3a5e105b4c347ec5473e5745f upstream.
 
-Queued for 6.6, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
