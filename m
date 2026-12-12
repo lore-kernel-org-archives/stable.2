@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105736;
-	b=lpi3ukQYTvrbkOIqkqfspiAck1p8jJZ+rHTGcMVJIBI/0lCwlwsLWwlPL6/jHfYWmjoW
-	 hu6SL1hvCCx7wb2x7NVZzhigkW0F0s9m/c/ntwNTKA5Et9KDSiNiHvIPhBhAJYnZecSND
-	 h37EHIFLfIR4wmSSfbyPig5q8igwnMuS3yrtqNdOyIRGNpQlszKcTfoB2yhZKAqnhKwMr
-	 bDCAczDZ613vrsy4VTNt6NVq0Kb5Gv9z4yNrcba7LZ4FqTNRM43Saqf45hIPZbIHf8gWH
-	 Ks+4SGK8CVl/4SuaY1CtkMxWst+MjDdfAJDXrmzaIS12aXLHyK5A/FB3fbtAqvW6mjQ==
+	t=1797105737;
+	b=is333XkdnlwSSxjNkS8aQhWBbLXN1hisJCCLZx2M7IV8krs9VGKWdJMFfzlMoI+xjAHV
+	 OJEZavE4F5KP4TpqIGZPsLBsa2L0mfFbnfYG1HLCUxQxc8Yp164QDJdaFHJgWya7DLH/s
+	 JZKeFx7Ctsl8JDsFBBT4Gk+29KZUT91wFpKX3bY4UULMIse63Bpn77Nn85a5apqYVQalO
+	 sXYTS04xZT0J1bvoMg0dfNfFAjRQ2l1UQ7fBJbD3rbf5VNGjjqppjY7V1Y1tAcsQmeXoP
+	 W9Bk2AV1neMnIkCAw4R6nZZHOujxJhb3mPv3hutrbwrl4p9fBuKg3UxOUczV64x2QoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SrRHtkdLaJiXbPH3NHvyH1ClIBgky1wdDuNGXLtfijQ=;
-	b=lf0ay7Vn1vkZYoVazt4vgClOeln6of4zKOHC6QojNKpMN6sLIuSIO3fn9wwBUWF6vs+n
-	 Z4G0ftz4unJsDniIo8UapZaNgvgbeFXEOnXrsF1cCSmhI9DlZUbzYRDdg2282pa+avzBf
-	 +IOLSsahyi1wSeBR+7vvMl7Oe7qoT3cWEpGzgQOJyQvmOLSL5jDNcuK9sQ8xCVGVD3Ee+
-	 yiD7FH0FiEBqv/LR5R4a9sFEaAHkBmx8kSTUNKhi7lSYjLtPAyfYe7E1vRO542MbiNCAB
-	 VC+crR+HcujPaxAJuYOnSxF6RZ1/mt7dLF6EHGlYHTOm8GC3C95dd+6BgiFcR5Zsc1A==
+	bh=qEI4B7xLtSm1OWmSO0ceTpBAoKjTVlNwQbIrtKhjo6I=;
+	b=MsxVpe+o/XHIRo/bdTr7bd8A65NNOMDjheQnFerTD39cRSj/4eF3vGUNX5fSsMqCO7qY
+	 CkeVfA8tftdv2Dy5zUQ+UEq4n2grD0NuWFp4vqFKJUNYjTVrsQ0S1LmEovQPs97Ywe5UB
+	 HX/yFK3jh+Ek8Ui2sfLmRG6imC5okEmGAdtLSJAk93Haw/mUzJI5l67mX2pK2lie1JGhX
+	 BKWni3Qylpg0oI1sITc/kA81CXgwvqiPTsBeb6Tigma5fGoVcysy5uu28232pa7Kg0qYH
+	 vS6b7OLt045qrC/UzWdFqjciaW242eonKrTeiBkFkcIh68GbvXrGxF/dcL/JdYve8pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOM5CUIL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNi+sVvl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BADB606A32E;
-	Sat, 12 Dec 2026 20:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259D5606A338;
+	Sat, 12 Dec 2026 20:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOM5CUIL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ECD01F01565;
-	Sat, 12 Dec 2026 20:02:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNi+sVvl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6021F01566;
+	Sat, 12 Dec 2026 20:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105735;
-	bh=SrRHtkdLaJiXbPH3NHvyH1ClIBgky1wdDuNGXLtfijQ=;
+	s=k20260515; t=1797105736;
+	bh=qEI4B7xLtSm1OWmSO0ceTpBAoKjTVlNwQbIrtKhjo6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NOM5CUILXTwLnVcw+dGJ1Zk4iAjM8T2i3nBb4mwQ3mWfAvM+EU85DziqxAlh+4oqt
-	 USDw1/axXcXb5SsEBnzfjs+VkF/+2EQFuVpP8ZoA/PvV9679iaBwF92GCzui4Oep+S
-	 yScm/zS2pMC0neriRcfM43sH+BEL3cQ05GAtlZg4lDPItWvRUPQnvN5fbuIP2qsEn0
-	 z3kCyDo3z3fUmvAskWeIhYCtdT6Lv0dYhEkWAAFN3Rvzpnb4oK4f0PeXtWsbcu0bze
-	 AyRsafnfA4eTJ5NDYJXLtaewtLjDSl15AD4v8xcz3wkWqd/qB6McdxQxt/w/9thJ45
-	 /vOTqEqAaL1jQ==
+	b=MNi+sVvl70qyA1M3q4sy/vqtkWAOLuv5C6yGQ00wn1GXMBfw9w4mOiI5EEK22kczl
+	 xBXYeh5q0mQgxxhCqDhDDGynOpLkfyM6GqIllOXpBvtr35lb8SBB7WTzHjqKJU7PE6
+	 Vv2I94zpECDJpK7kDZRT5ulbDiEsn/SHJh/38m+M0gf4OlzKBfH/xoibhtCV1g0z/t
+	 Q8IvjDTmn+BrrwKrwtqN0XAZFhEssSZZIlXMPDlGWdAI3MQztKoEN+Hi0+HHduHIMB
+	 RqWxZ69qMidUbxuVRiX6EXf/G15QIj8S17cMO761e3Ll6eSJ31nXzCP6l1uzQttZ8q
+	 APLux0IYYm4ig==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Jia Jia <physicalmtea@gmail.com>,
-	mst@redhat.com,
-	Jason Wang <jasowang@redhat.com>,
-	virtualization@lists.linux.dev,
+	Johannes Berg <johannes.berg@intel.com>,
+	Yuchao Zhang <ndaugoing@gmail.com>,
+	linux-wireless@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y] vduse: validate virtqueue alignment
-Date: Sat, 12 Dec 2026 15:01:49 -0500
-Message-ID: <2026-12-12-1-daily-reply-0005@kernel.org>
+Subject: Re: [PATCH 6.12.y 0/3] Three wireless fixes for 6.12.y
+Date: Sat, 12 Dec 2026 15:01:50 -0500
+Message-ID: <2026-12-12-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-vduse-61-v1-1-7512e82ca665@certik.com>
-References: <20261212-vduse-61-v1-1-7512e82ca665@certik.com>
+In-Reply-To: <20261212-wifi-612-v1-0-25650eef67bf@certik.com>
+References: <20261212-wifi-612-v1-0-25650eef67bf@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,11 +64,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] vduse: validate virtqueue alignment
->
-> commit fa2c25b4add57888acfa89e398389e267bff3dcf upstream.
+> These fix CVE-2026-98829 and CVE-2026-98424. Patch 1 drops a reassembled
+> fragment chain whose total length would overflow extra_len. Patches 2
+> and 3 undo a wiphy network namespace switch when renaming fails, and
+> move a wiphy out of a dying namespace even if one of its interfaces
+> can't follow.
 
-Queued for 6.1, thanks.
+Queued for 6.12, thanks. For 2 and 3 I took the upstream commits as they are,
+together with eeee52cfd1d6 ("wifi: cfg80211: restore netns_immutable on
+failures"), which patch 2 had folded in.
 
 -- 
 Thanks,
