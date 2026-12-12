@@ -1,113 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085916;
-	b=GPMFWrCIzX+U5TSiVRt3StmsqnX3ZS3UOv+4xnu0clsRLpEPC1F9OOAehr0koINmhjl0
-	 TigenbWIFeS8jc6bSGG6Zx4VV/xlP4I4fQEtE/6bW6oKofPD1aExlvRJ9OpO4XCTAWgnR
-	 vfuFhrBRm9Q/5SI/3aeGmYiWlrWnMmy5nj+MNed7s3R4js5KZ9eJoNqfWgiSy+jxyasSd
-	 kNlt8HN+iIQS7f7r4JPUVHcJ7wDrxNW9UhR1kLGdhBhJXyiM/weef5iG03s5oFiT6CBlt
-	 sXv10hLM8aRxVuhe+2mhz/LT5Bmh80NHybnVFbQI0Js15/NRosP0tIFoI2qxgSQ7Aog==
+	t=1797086083;
+	b=tB8/xmuuvzjDvXQjE6bKbN/pNrJvY0rfNyBKm3grJjVczlmTXLjVLQwG71GkC+eByUMk
+	 B5ONQmXDeElaULEYf5EBVhrmwszebdp0WlbPZhss8sNQkwMA5vYpsnNi18HQ+KOuJJiMy
+	 yNmE8Z0B/LvrnqnWEUaPTmTGpA6ZXgPXRKANUXsuEEjqlSfPMjVGYg0YTGUoHdoHSD4zA
+	 HNcgz4r6NBtj0J+9IivU8Xd1gdhd58RpM3z3FQXdPsYTrmGzRQtkCgb93C/tcxCwb+ohg
+	 aUODZLmYQFFukzplqIL7QTMSllFjOIlNTMknV6MPhB3q1TTR9r1cGVVbYgR2ND33VBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085916;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=y8o08bhA27qOcCzFC3rBIMUL5via/vmFzHZcywLYlBM=;
-	b=0S5dnI+yOuzdYBAmfhltMMkPt1DwPM5DeYiBa4zPLeye5ov/bz4gMxqElT6jR2lzZbIY
-	 zfBKad0RRqxEHy7mU8j63m2RXY8KAQJ4gev1B7PGuw1M2EA57SIjneXGzwihfynP6ytKT
-	 GgfQwMsKu3Es6XdxfTRT1tQqN2hGGJ7weYdFd8nBdMrRScYXUJe0jnUjxQS3PVdCKxxq/
-	 yM7dilf9ax3RxTIEneG+7eEwzPEl2WyxETnIiCgptTFdU0mLBAaMg8SIeXldGVLzlJ6fI
-	 uLUiOacKe/Yg51o2zRRwWpxOYTbGmPspEUSbcZiCiCtSW3wsWhTJrmmAzsq1y1f5Hxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086083;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YgYQkCOQsl0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=;
+	b=DEszbSUbHvcLpfGaRdS+XxRmcE4sIojQQ7wi+y0YvHEOutnKDwHLDPqUT6SIC86Vtbmv
+	 cCIFI1GhCBF+Gcv4IZeEWW8++cAf/EFDJA6UNNiLD/MCCbOvEgyrQrAty6Cwr67Y7YJbx
+	 WOj3ylorbjwZ88kD5Kxy8qre/atb3TkRGRZE2fvrvJk8wY1Fgl2Z2uldA4N+roQDBO7Ww
+	 YCGf14sJ04D8YdYuUYvieM5M8NdetsO9O5WBXCdlv6aquxHchyQW2L8Y4Ned97ybpfGn4
+	 1i/WmdK84Z5jNkyLRh4UkH24TDCsN657aFHm5HHYOw/7bzbxSHN1ZmTcwLLVtP2MHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rke1YAwF;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VfiL34zx;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rke1YAwF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VfiL34zx;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93075606A31D;
-	Sat, 12 Dec 2026 14:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93075606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rke1YAwF;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VfiL34zx;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rke1YAwF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VfiL34zx
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 747B621DB8;
-	Sat, 12 Dec 2026 14:31:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085913; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y8o08bhA27qOcCzFC3rBIMUL5via/vmFzHZcywLYlBM=;
-	b=rke1YAwFYwhiJvtnER8rxZRk/NLlni3/3EkqRoeq8znOnKsCobY/joWtw6v6eoZnDKkuxa
-	1gNZDSg7zqbSdLiPM+HXX7Y9EismCh0ah4Ft3hppseKhw/BVavlIBXBIBeHWN3/ayLUxN8
-	imyz3prdm4Q81vjANzzPvYzW5iZRinc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085913;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y8o08bhA27qOcCzFC3rBIMUL5via/vmFzHZcywLYlBM=;
-	b=VfiL34zxvwaZIQwNkWQiOE9vIOoZ41t7R93XoetSG0zcC6DfHK4FY41/O2ocmiga5Z2Aag
-	/29xXg7SOAtqRTDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797085913; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y8o08bhA27qOcCzFC3rBIMUL5via/vmFzHZcywLYlBM=;
-	b=rke1YAwFYwhiJvtnER8rxZRk/NLlni3/3EkqRoeq8znOnKsCobY/joWtw6v6eoZnDKkuxa
-	1gNZDSg7zqbSdLiPM+HXX7Y9EismCh0ah4Ft3hppseKhw/BVavlIBXBIBeHWN3/ayLUxN8
-	imyz3prdm4Q81vjANzzPvYzW5iZRinc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797085913;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y8o08bhA27qOcCzFC3rBIMUL5via/vmFzHZcywLYlBM=;
-	b=VfiL34zxvwaZIQwNkWQiOE9vIOoZ41t7R93XoetSG0zcC6DfHK4FY41/O2ocmiga5Z2Aag
-	/29xXg7SOAtqRTDw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CD384134C1;
-	Sat, 12 Dec 2026 14:31:52 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3yi4J9haHWu4UwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:31:52 +0000
-Date: Sat, 12 Dec 2026 15:31:52 +0100
-Message-ID: <877bhewox3.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-sound@vger.kernel.org,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A31A;
+	Sat, 12 Dec 2026 14:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YgYQkCOQsl
+	0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=; b=QUJsHT5Ye93EXuafSw6xG5tbGF
+	BEk1ZfSUzM8tCc/SE5YfdiiSLy6kj8vQ1yyRm5WKKI9URLKHCq1R0bZU3PTlkwhC
+	hpcdr3UW7qGW/gsn77FhA17i06IuS6PTa6gUsshlBVWCym90Jsz7VTRDE8JA2xBX
+	V3qeufP9tro9fV+x0=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmS5FyWx1r6AAqAA--.30062S2;
+	Sat, 12 Dec 2026 22:34:34 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: Michael Krufky <mkrufky@linuxtv.org>,
+	linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 06/11] ALSA: virtio: Constrain period_bytes to integer and bounds-check message index
-In-Reply-To: <20261211130835.3757133-7-lee@kernel.org>
-References: <20261211130835.3757133-1-lee@kernel.org>
-	<20261211130835.3757133-7-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] media: tuner-simple: Bound per-instance RF input overrides
+Date: Sat, 12 Dec 2026 22:34:25 +0800
+Message-Id: <20261212143425.216324-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,52 +58,83 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmS5FyWx1r6AAqAA--.30062S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Cr4rCr1fAF1rAr13Kr4fGrg_yoW5JFykpF
+	W3u34YyFWqyryUta1qyw47Zr1rJ3y8Ga98Gr98Kw4Fvr1avrna9r9Ykw13WrnxC3s8AF4a
+	kas0yF15Wa15AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8q-e5UUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUFCWscDt9ktAABs8
 
-On Fri, 11 Dec 2026 14:07:15 +0100,
-Lee Jones wrote:
-> 
-> For 4-bit formats such as SNDRV_PCM_FORMAT_IMA_ADPCM, constraining only
-> SNDRV_PCM_HW_PARAM_PERIODS allows a fractional period byte size where
-> buffer_bytes exceeds periods * period_bytes, causing
-> virtsnd_pcm_msg_send() to index past vss->msgs[vss->nmsgs - 1].
-> 
-> Add an integer constraint on SNDRV_PCM_HW_PARAM_PERIOD_BYTES in
-> virtsnd_pcm_open(), and guard against !vss->msgs or end >= vss->nmsgs
-> in virtsnd_pcm_msg_send().
-> 
-> Fixes: fe981e67568c ("ALSA: virtio: use ack callback")
-> Closes: https://sashiko.dev/#/bug/linux-55523690-71ca-44ff-a615-2ac0d215ba22
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+simple_tuner_attach() assigns each new tuner an instance number from
+simple_devcount, which keeps increasing after tuners are released. The
+atv_input and dtv_input parameter arrays, however, only have 64 entries.
+An instance number outside that range causes out-of-bounds reads when
+attaching the tuner or selecting its RF input. A KASAN global-out-of-bounds
+read was observed in simple_tuner_attach().
 
-I believe this could be rather a common constraint in ALSA core.
-No one wants sub-byte period size.
+Check the instance number before consulting either parameter array,
+including the input-selection diagnostics in simple_tuner_attach(). Keep
+automatic RF input selection for tuners without a parameter slot, while
+preserving the existing overrides for instances within the arrays.
 
+Fixes: 65511611dd0a ("V4L/DVB (7407): tuner-simple: add module options to specify rf input")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/tuners/tuner-simple.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-thanks,
+diff --git a/drivers/media/tuners/tuner-simple.c b/drivers/media/tuners/tuner-simple.c
+index b52cd8bd07dd07cc02d71ec659bdb84f5f2bdfb3..d091641ec0da9a9d0ef07bf6d96539ee18030d3b 100644
+--- a/drivers/media/tuners/tuner-simple.c
++++ b/drivers/media/tuners/tuner-simple.c
+@@ -413,7 +413,7 @@ static int simple_std_setup(struct dvb_frontend *fe,
+ 		break;
+ 	}
+ 	}
+-	if (atv_input[priv->nr])
++	if (priv->nr < TUNER_SIMPLE_MAX && atv_input[priv->nr])
+ 		simple_set_rf_input(fe, config, cb, atv_input[priv->nr]);
+ 
+ 	return 0;
+@@ -821,7 +821,7 @@ static void simple_set_dvb(struct dvb_frontend *fe, u8 *buf,
+ 	{
+ 		unsigned int new_rf;
+ 
+-		if (dtv_input[priv->nr])
++		if (priv->nr < TUNER_SIMPLE_MAX && dtv_input[priv->nr])
+ 			new_rf = dtv_input[priv->nr];
+ 		else
+ 			switch (delsys) {
+@@ -1116,8 +1116,8 @@ struct dvb_frontend *simple_tuner_attach(struct dvb_frontend *fe,
+ 		tuner_info("type set to %d (%s)\n",
+ 			   priv->type, priv->tun->name);
+ 
+-	if ((debug) || ((atv_input[priv->nr] > 0) ||
+-			(dtv_input[priv->nr] > 0))) {
++	if (priv->nr < TUNER_SIMPLE_MAX &&
++	    (debug || atv_input[priv->nr] || dtv_input[priv->nr])) {
+ 		if (0 == atv_input[priv->nr])
+ 			tuner_info("tuner %d atv rf input will be autoselected\n",
+ 				   priv->nr);
+-- 
+2.34.1
 
-Takashi
