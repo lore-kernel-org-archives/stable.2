@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072979;
-	b=JbJZ5xsBfQtrn1wf9O2OoRWYfVfNH2YXP0njtlMlG3yAKLklhQfcygrUoxh1kl+2YY0r
-	 44WaVVbv7K+VlQ514RSUx3mUXV00u4+2HYKT08E6pdlSBFxyFGKp95rSY64mq7gsGxUMR
-	 3w2L3t9RsgoVm1VxVxhD8rOJStHpq339Lt0pZndjKp7OpAmN2ORU/3G4IIAK8UIvHwGMi
-	 VcPlLTrnNAhVnlwUc/hNmQUrdae2ZFPaxdsY7t/IBKCKmKrXeuh8mj/2QAMLtnEASYCtu
-	 mcHS1rXJwMNdAK4xeDDfg3HsRUWxsAIm6yzVkinTxctLPumz0cKN0dsLA6FElZkKyAQ==
+	t=1797073494;
+	b=vlY6DlljQKzju8hSKaSLYcPJmqnevzndBV2sQubbxk49dSXz3jCNNyx4x+ZSeAXSjdLE
+	 VSsvjXU3TWtQNzJNwwvO5gntORWun4ZnJ604w4xkiGQRQMneE46OxtqZL60RRo5QKCH8y
+	 GosdPdDLHGCEv+k1tVBNxrxGnxZAhWh0VSj20dw7s/RurfLcc6/y+oIe7O9vTfZIMUjN/
+	 H7S+D2UKUmyqWyWHxxYfDLRGYDK2igLFpRMNWMPUFPGU6heeOahX7ggA6gYw+epbex+Dg
+	 levkRcdAt9TRl/VL0GBQVrwQjR6lWKgrNyUYyZS19jZgLf9fvwUbO+14y/i5EqBjo4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072979;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-	b=mQ6VQzeQz85Md4NxGqzEFZINSFo93MW1ug4NeKAbMH73ndW23gBAWRyxKTC8cPzvkY1I
-	 TvM1QWa85njANWnJH5TtmMIGghIPOOiuZOfpEn46p6YKq96hGD5CJOJfa1x3hb8bZBOkv
-	 2oQX0DdNvoB/blzc1ISkxfDyYaJVZ1QISVJ+WTAXO5m1C1wBQ+IMg6qgYo2r/HkjWoXNq
-	 4sFxq8BmqT6Z8mLEPOBzcEK8Il3pVT6f0b3Aw0KOqXEQFumtr/jIBr0GSjnS1NnVNXavg
-	 Pr+cw7ZBO0/dqYSL/1+XLTMkjl5RPoeiRF+J2dcPgTC+QlwElZXBgMID3DkG2dd9GGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797073494;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=gmx7HOQv/Dy9hIA8rKa4YLFeRZ0kzgl2GacUQKbhNYE=;
+	b=wGYHKCLLmWs6fF0EPy5unzs/V8T5HEQz4fo0lKQ3VG3UJhfrcYiRsCVqom1GEs+jljG0
+	 7x452UEiWLbYreVb/DzrMgpEU3bn9TKYkPgcVfXekn+84XUzaP+pSrbuDwFayrpQ3Gj8M
+	 Cy8qqln7nLqdXEmf6EVm9ialmGJ5f9LIQexJh8huAh9xTKKJtXa7CM+epyH2K/u9bHtjw
+	 4KUShkzTV+3V0otpadNWk0JFcJgFwYpiZJUz6eZ9P9PebigmfJVu9HpCHroM2M+Dqvd1c
+	 dT+Qp6PdJ8d/2eGRxEtdiTXeqPJ7Tsa3JXd2PG1fwFTuL7pB6mH/tXBcMM5SPgRRs6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRR4kVVo;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtbBUrzF;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33841606A325
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 10:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33841606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93F8606A31A;
+	Sat, 12 Dec 2026 11:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93F8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRR4kVVo
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b546061d58so4095419c88.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 02:56:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VtbBUrzF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797072978; x=1797677778; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-        b=CRR4kVVo/YsRHtzpj+DoI279IS+NShK09ybNWoJpxzoLtenpy6eKfcVkT8SY6hc89O
-         IIh2wO/oZkfCTz1JaM4F83qgJQJ051wgocvYd3goDqNGbgj4glRFHoN0EuRb8mtR/CM1
-         tKsTLX+RYVlNy7XPkPqS/CYHZO6NmwVmFWa7wtH+3f2A8pxJ9mvI7SJ8xhoLVjtB9ZEk
-         zuPHGZZyxnP/3og0ULsgO7EnqGpmnzN0VSCm2/fPepq8ty751H0ukungPgb9wMCLTOC1
-         z8Jq+alOySu4WG51j3kPZ+4b1OAjcaxEp7vhbjSMEzDE4EETzGxjUAQyT8/1+MuvPIZj
-         J3lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797072978; x=1797677778;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ujNCSRZm1dN+SvMs9HdjOtWnt41fA9wEm0CB22mxGs=;
-        b=mACOWx2Wc0EeKoVcnqVfTwZOwQLH1DagJWFf8yq9vjrTi2oEfn1ihZm7HenSfFw38+
-         7tgpxANFrPkvakmYU+oIDna8SH06bucXWop8M94wAH1aHOj6ftevsn2drPBS1rp2oLnK
-         s9ahmiJnyxww+IiLRP3dNcvr2AujtXPP46fPzRtIk5DyQtuTVys4NLSj6A5bY/j6UTTo
-         Q2cvsGco2AtbFMy3k0PSmW05UFOs3IOXcC/0OWXNhx5Y6p3hTBtIDxCPQsNhqcYhbjXL
-         5uk9oHBlv4m/yFqjAm4Wo5Liq3vgKRJu6PAXxY+4uDV/2AplG2flug4XynGuhdw92J/+
-         mgeA==
-X-Forwarded-Encrypted: i=1; AL+hErEkIw1w4JbqyoIv6Vx1rVaXwLwOZCJTndz3ZmrCdyHnCLU4m4CT90oddF2ChUVAEBuPHC0sQj0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8F+UXwfQ/LPVkH1x6q5TzaXkpfJlQUtE1QoXvVLyZ0T4+VAwZT
-	EyNVhSKX0vJ5EBc4tO7u3a6qmWzmMjRiU0Xa+4T+fLnJZ18Xii2UYnuM
-X-Gm-Gg: AZFdTZf1enIBdXcNyRFqk0Fbj/DmPVzti0v/xTg/BQ+KaWZYOjLqCDnnkXEPEi7ew1A
-	cUAFOOXdyyde2twQdUV7EHa/RfMlJSfaNfIJaEeOyHJpGqMDBNNBgJ1mBE8vmb/G5gIlhCi1z2O
-	VxPT6xUb+qiU95ErPlP9iMEeXTkx6zv+XfovXa6aq+W3/ut2VPDdZOQAxAHmlmYVlbmyhotH18P
-	oOZ3AYsBVYL5peTV2LRMCYUT809rqaxUMf+WMnbkVba4P+lvOOJ4ypplpedPMtXacdo+7nXQSju
-	8T6+OIozL9HPXHb5yZPw2PJl5gxerFHzvhS+94rEdXyN+Sae2OW/ymcCPdpuqn9fTtGpAtLsf9N
-	7N/izlAzdU2sHJj38eKbuzm37s3U1060xBOPoZduRB0HG96+tLK4uDyCPJRi3uAUZL8PU2tFmQj
-	UztMnv6TEzmFn47BvrAmg7Ympwql2W1PfCERv7LXjivT+DFwMNyAOmm5wiK4T3HQ3sgSy+dOTaS
-	ikgnV6ft1QNjFthq1RuB7j5qJqHD2U3feFHPJs1VSMu4b5iJGN9QH1rdeF9xFeZIhlrDDdYB13j
-	hc3sRMrNPPYmv38DDfrkrlW+AMxQPQcF4GS/LjkyIn7aod8I7j8=
-X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr382052c88.3.1797072978272;
-        Sat, 12 Dec 2026 02:56:18 -0800 (PST)
-Received: from dell-xps ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm5591730c88.2.2026.12.12.02.56.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:56:17 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Srinivas Kandagatla <srini@kernel.org>
-Cc: Fabricio Akio <fabricioakio@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
-Date: Sat, 12 Dec 2026 07:54:55 -0300
-Message-ID: <20261212105538.1061143-1-fabricioakio@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn>
-References: <20261118-324f82bd41-slimbus-qcom-0@mail.sdu.edu.cn>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797073494; x=1828609494;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=gmx7HOQv/Dy9hIA8rKa4YLFeRZ0kzgl2GacUQKbhNYE=;
+  b=VtbBUrzFF2Bj9ZSQ71E11Qe7BiTfvDt9afBULfNSE5jZsAKITHUC4vXG
+   JeiQ54T2ZtV2V9Mca+cnnmDnz0bldmJX16WVi7OxH64HO6KYeFa7Hh4X/
+   yQRfMBT1eq/tjfe0beLQ2peyR4P24NXoBt0XbVInjPFGjwhpZFLJk8u10
+   YhCZ2Z5hoeT1qvVk1ZTkkJgGfHtSDbvLkyDzcWDGFixSU6p4jqenwFIJR
+   gfnyScrxKuYh9wMzHwpxySug+X70wrR2T9kk5Bw/nUitM9df65zBKc0Zi
+   RLFh6efy+fyh4AYtYWJfPCdFNe3IxBeCC4Oz3a/NhxsHWms/1p4hyj5/D
+   A==;
+X-CSE-ConnectionGUID: B0RvFXUMSCulrhbTKtrCkQ==
+X-CSE-MsgGUID: 1CB+nogDRX2SRcjaZtG5PQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6125715"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6125715"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:04:53 -0800
+X-CSE-ConnectionGUID: 6i4sIPJNTAOOQ84Lo33V4g==
+X-CSE-MsgGUID: XJOnOn9QRvGzp9ue3hm8qQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16651374"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 03:04:51 -0800
+Date: Sat, 12 Dec 2026 13:04:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	Kevin Tsai <ktsai@capellamicro.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] iio: light: cm3232: power down the sensor with a
+ devm action
+Message-ID: <ax0qUHJzntmaneLi@ashevche-desk.local>
+References: <20261212100252.119056-1-vineet789thakran@gmail.com>
+ <20261212100252.119056-2-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,48 +84,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212100252.119056-2-vineet789thakran@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 2026-11-18 22:16 +0800, Guangshuo Li wrote:
-> +		dma_free_coherent(ctrl->dev,
-> +				  (QCOM_SLIM_NGD_DESC_NUM + 1) * SLIM_MSGQ_BUF_LEN,
-> +				  ctrl->tx_base, ctrl->tx_phys_base);
-> +		ctrl->tx_base = NULL;
+On Sat, Dec 12, 2026 at 10:02:50AM +0000, Vineet Thakran wrote:
+> cm3232_remove() shuts the sensor down before calling
+> iio_device_unregister(), so the sysfs attributes stay live for a
+> window after shutdown. A read of in_illuminance_input in that window
+> reads the ALS register of a sensor that is shut down, and a write to
+> in_illuminance_integration_time rewrites the command register from the
+> cached regs_cmd, which does not have CM3232_CMD_ALS_DISABLE set, and so
+> turns the sensor back on after remove has shut it down.
+> 
+> Also, cm3232_reg_init() turns the sensor on during probe, but if
+> iio_device_register() then fails, probe returns an error and the sensor
+> is left powered on, because remove() is not called for a failed probe.
+> 
+> Register a devm action that shuts the sensor down once
+> cm3232_reg_init() has turned it on, and use devm_iio_device_register().
+> devm releases resources in reverse order, so on remove the IIO device
+> is unregistered before the sensor is shut down, and a probe failure
+> after the sensor was turned on also shuts it down. Drop the now unused
+> remove() callback.
 
-This came up in the review of a driver that is not in mainline yet
-[2], and I then ran it. The NULL dereference the Sashiko review of this
-patch describes [1] happens at an ADSP crash during playback:
+...
 
-  1. qcom_slim_ngd_runtime_suspend() calls qcom_slim_ngd_exit_dma():
-     tx_base is NULL while the controller is suspended.
-  2. The ADSP goes down: qcom_slim_ngd_enable(ctrl, false) calls
-     qcom_slim_qmi_exit(), then slim_unregister_controller().
-  3. A device's remove() disables its stream, which sends a message.
-  4. qcom_slim_ngd_runtime_resume() returns at !ctrl->qmi.handle, so
-     the buffers are not allocated again.
-  5. qcom_slim_ngd_tx_msg_get() returns tx_base + offset, and
-     qcom_slim_ngd_xfer_msg() writes to it.
+> +static void cm3232_disable(void *data)
+> +{
+> +	struct i2c_client *client = data;
+> +
+> +	i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD,
+> +				  CM3232_CMD_ALS_DISABLE);
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000000000000a0
-  pc : qcom_slim_ngd_xfer_msg+0x290/0x5f8 [slim_qcom_ngd_ctrl]
-   qcom_slim_ngd_xfer_msg_sync+0x68/0xf0 [slim_qcom_ngd_ctrl]
-   qcom_slim_ngd_disable_stream+0x158/0x268 [slim_qcom_ngd_ctrl]
-   slim_stream_disable+0x98/0x1bc [slimbus]
-   madera_slim_stop+0x7c/0x208 [snd_soc_madera_slimbus]
-   madera_slim_remove+0x84/0xdc [snd_soc_madera_slimbus]
-   slim_device_remove+0x44/0x58 [slimbus]
-   ...
-   slim_unregister_controller+0x34/0x60 [slimbus]
-   qcom_slim_ngd_ssr_pdr_notify+0xc4/0x124 [slim_qcom_ngd_ctrl]
+It can be simply one-liner
 
-Seen on a Motorola Moto X4 (SDM630), 7.3 with this patch applied. The
-device driver in the trace is the one under review [2]. I can change it
-to send nothing once the controller is down, but the two paths the
-review of this patch gives do not depend on a device's remove().
-Without this patch the same message fails with -EINVAL.
+static void cm3232_disable(void *client)
+{
+	i2c_smbus_write_byte_data(client, CM3232_REG_ADDR_CMD, CM3232_CMD_ALS_DISABLE);
 
-[1] https://lore.kernel.org/r/sashiko-outbox-221213@kernel.org
-[2] https://lore.kernel.org/r/20261210-madera-slimbus-v2-0-dab7c9fbcab1@gmail.com
+> +}
 
-Thanks,
-Fabricio
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
