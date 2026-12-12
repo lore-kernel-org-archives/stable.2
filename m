@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066070;
-	b=OzrjtsPWNfT1I7AtleNngIdWbT0/sxq2RC0uWqER++DopXn7XuvdCattY2ko7Rr3mbG0
-	 rKlKqKWU4kWkDKPV7rG4VLcWs+o8eSC2DAKet+LdC0s3q2ZHB4bnrD3cXKYfQEXy6crLr
-	 7GakSixzawqthHkes6XrqsX6uylm6iwkro9ZrHRWZyUIR9ZQWJIYG7jc8/lTLCNTsPoBC
-	 SB1jj/eKyVEbNBvim43sFix7FSCtwMXtJYhzC0gHaiYn1UzO1MZ4VTVpvNCabhbx8kJbx
-	 oAt3TJrIYHtM5i4VnJf1RuqVmcprmu3f/xR1bh82PWFacqIVFSWhRoNbxQS8IkzDFww==
+	t=1797066108;
+	b=bp/SHMzkItRq+6UI/20UD9/4CBTyazbFVFsPxfISMU/pldBB/gKu4sgSZYUjVO7DoWdO
+	 GQjV+ssBuH+u4/+m45H57flcYR6OJQUU6Rb8J4+381L0YUQu6+e0FzeiiHXi3rwXNKGog
+	 hsy66Dzf+x5i/3bG9jRKMMluRofZOV9xyTZN+S/3wq+rhNaZ6uHlh2wBlQjFW8QuenuXO
+	 lYuHmgX1X1bYN5hWd4Rkss/q88Zkk68yWGHmJzeM8kNqojtyV3ZoKb6L7G1bj2TrWPu9G
+	 xE7Lm48lcFHRm8xjUqAa6Bv4zN2SNQhZTyue3yqKrFIEKnjyFNYsXlrRs3WeFdQ2aPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066070;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PfPX+S+OQPbTKSE68JUcngB7c25gZroJaLsW67GmTeQ=;
-	b=FMMfZA1ImGsw5Z4bdqs+YRoJtvfSLayzzdwUuw97DHymQLP4s5wAUP2cCOvVElbtJKsR
-	 YRuSxqktOlxbL5/XhJDOfk7jVJrzCMrqkJLThfxqq+s19xoC5eqUNIXK06sTv06ol5J8B
-	 3b0yqrdm1NsUOQFprNs/VaPNG/XVF6jAKYhBBBWaCZxyTmIWdcCBnHfn+fos9manbS70C
-	 v1EUOKvpQuoM4pJpngfUrsigKJE027R+Cv/jy63vjrLTaxpTjlPcLcBJSBI78uwYhxHYr
-	 SxkPf2bxM2nkgVZTTAWwhudezFEnpmVhoMuMwLRTkGWwKpl6LbnuxX/ECKPDpMtNvYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797066108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=T3zqB2+4tRCQiKCGQYqd8gvMX4AadH/5uaxIttCWuCg=;
+	b=q153R4b7pO2PLNtpFKSPovceUW77EPNptchUIXKQwvBnX2YolKZaSPiZtAXh6iRLVKqY
+	 GsWGWZ4afGSdNiX4+Gau8qu6M2mMW0IDJOBLN/dONjiEOAtRU5lpK0zBodDXy+yhQNmn6
+	 IxurvMp+kepHPTNsS72Pxj4buGi/Mpq8+ef1jrQkEdvzyDpfzCyt8MXmv8uDfdnG4syUj
+	 u5lwHe4Ir3Xb4+pTNMzB7LLZ7ZoAJ8ql06cTr57sXUtN145jxqmG+GxQBcLc/laWB3tJC
+	 Cq+dvhaid5RjG1hLm2batruWFD+Q4tI8N8e0wVIHXjD/+RhRshVQgK6eOu04L71qSgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=p4dnkTWL;
-	arc=none smtp.remote-ip=203.205.221.164
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uVero/nO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14337606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 09:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14337606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653CE606A31A;
+	Sat, 12 Dec 2026 09:01:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=p4dnkTWL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797066065;
-	bh=PfPX+S+OQPbTKSE68JUcngB7c25gZroJaLsW67GmTeQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p4dnkTWL8N8AV1WnGxw5G6uhg29HK6NVvpV16MYzNo5eNGil8rMmwUMTQMuFXXAN/
-	 /p/2pE8OUurulcGIhvONlmArIlUMovCtSCetqHuUBcteiXqDg8PIWrdIqdma4ImsD5
-	 jFrBmrOHEIqlJvHRRFhj2QFJc0i2UI8bzO0F+g44=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 4203C73; Sat, 12 Dec 2026 17:01:02 +0800
-X-QQ-mid: xmsmtpt1797066062tch03fgzu
-Message-ID: <tencent_BCCF12243D58B7CE892813F63CCF7D5CDA06@qq.com>
-X-QQ-XMAILINFO: N8i9SvusUD3brhUFMCdaHpv2wfLeBHSVwU73SBW5mAg9I1zDuBxjYwo4tVJynB
-	 p3hRRcMpmc1aFKYcB5FooC8h8nJ7dlq2SQWafGlh+TuFOX8Gh3BcfDzUjrHmDgt5Z8Jlze4jR1B1
-	 mmBae5bwZpBLGFn4fVrheEKyfpt9tzVbbu8L0G/nPi0muS01IEZ9rWv8yK4GZFONNAvk+oKu+LWD
-	 0lGl/rJ3Hb3C6xqG457HFMeajCzng6WWA61vcMcY5usep18EVB91QmHiPbRPO3yjteAzc939JMD+
-	 LcLZoKqfnsJHeCJBuQdU4BbC4efKCGvV5yiaR5730Qqbm2kGPjcc6BClrAXJAEjk6pxoR7MsphmR
-	 zeIWgFuEO76agjviVZ47ZoB0wENZAn41Hf0v0I0YpRhb1T+4bECy36yYtA7VtitY977LJkYhp5L2
-	 H8RF6aFBdvTgdCFr+wQtnayJNWEpPvvXf2WNsCnTFtDGGcMDBWPOodyQdAvXtMdWfpluRp+U35BB
-	 hvjR6b9aWvBLsiHoMjLzpumbNyrJcVUUmJ0eg0cuHxvbc2HD3HHdwhVcS19B59MOvqhesmCHVQGY
-	 UiaZReq7Lhrn5PBIsLsVdHUeIN15W3Vh5SRHwCOe8wW/QZFOgTK1iwSPT0Mg/VsSFt1SPshocrTU
-	 Rjt0/Z2k6DpQC+eKk8u0avgVcltQzqO+Kz/T8Z/tnJAK+UzcZRTl/Ggw345ovtcH+cKW5ydqH03O
-	 zW/FK+jciKWCMJ/2HYkbpIHjDSNn2g1nxWjHvg78cd8qNKveinb1kvZjRK++GljF3dm1Mp0W9F/J
-	 s2B1AHkRAPiLL+TkYIEG2nAFrzaNRAAls2E+JlyTYi5Nah3fKc/y4JdBkkrJCBBt02dbw866Fi1U
-	 sbsdMJxikD1resaoZ7lNR0K4YW1rvCOz6qyHNDq3/HEr7FEYvXBreJ/2cQV1/L7cKACCqcIlppba
-	 Dd/y9DRfKh6e9mltcTUEMqLYtwh8fE3T2pz/C0M9WouWyFYJkEypjwlUisbVO9QqQbMA2v5i4HgU
-	 PQ8+7KtM53Xq5NPva0ppZXWub9nTopVTynFav3I4mVTk4tWXc+5rgJc6NO9gJfeFb+shbiur6g2F
-	 R86NTG2DuwjptRmVA/tqOgAwYb/w==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	a-govindraju@ti.com,
-	rogerq@kernel.org,
-	radhey.shyam.pandey@amd.com,
-	sven@kernel.org,
-	ethantidmore06@gmail.com,
-	error27@gmail.com,
-	marian.c.rotariu@gmail.com,
-	sashiko-bot@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: typec: tipd: fix stale connect error in polling mode
-Date: Sat, 12 Dec 2026 09:00:59 +0000
-X-OQ-MSGID: <20261212090059.1344149-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-264945@kernel.org>
-References: <sashiko-outbox-264945@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uVero/nO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F711F01565;
+	Sat, 12 Dec 2026 09:01:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797066107;
+	bh=T3zqB2+4tRCQiKCGQYqd8gvMX4AadH/5uaxIttCWuCg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=uVero/nOmyN+yS33OtPWz16dSzEKyt0KlhwTGqDYScXM1bCFjiSMmjp86ZDfO7/DO
+	 vPc6LvJjMmQZ/SI7YtLrz//ACwxrZK6fo7f7w/87DvAzomV6zDEb7SzxvbLjBJNq7r
+	 lLQsNk4kk0y2Ibf/6YihKIhIGtySkch+k893JMb4=
+Date: Sat, 12 Dec 2026 10:01:45 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: SJ Park <sj@kernel.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
+Message-ID: <2026121213-treadmill-veto-9357@gregkh>
+References: <20261211105211.123655142@linuxfoundation.org>
+ <20261212024929.155992-1-sj@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,70 +60,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212024929.155992-1-sj@kernel.org>
 
-If the connect callback fails, tps6598x_probe() logs the error but
-continues with interrupt setup. In polling mode, it queues tps->wq_poll
-and then jumps to err_disconnect because ret still holds the connect
-error. This leaves the work queued, so tps6598x_poll_work() can run
-after devres has freed the driver data.
+On Fri, Dec 11, 2026 at 06:49:28PM -0800, SJ Park wrote:
+> Hello,
+> 
+> On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+> 
+> > This is the start of the stable review cycle for the 6.18.68 release.
+> > There are 583 patches in this series, all will be posted as a response
+> > to this one.  If anyone has any issues with these being applied, please
+> > let me know.
+>  
+> [...]
+> > Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> >     mm/vma: drop mm asynchronously in vma_start_read()
+> 
+> I found this patch (commit 05ba2b7861c2 on linux-stable-rc.git) breaks
+> !CONFIG_MMU kernel build on my system, like below.
+> 
+>     kernel/fork.o: In function `__put_task_struct':
+>     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+> 
+> I confirmed simple change like below fixes it:
+> 
+> '''
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -1719,7 +1719,15 @@ static inline bool reclaim_pt_is_enabled(unsigned long start, unsigned long end,
+>  void dup_mm_exe_file(struct mm_struct *mm, struct mm_struct *oldmm);
+>  int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm);
+> 
+> +#ifdef CONFIG_MMU
+> +
+>  /* mmap_lock.c */
+>  void mmdrop_async(struct mm_struct *mm);
+> 
+> +#else
+> +
+> +static inline void mmdrop_async(struct mm_struct *mm) {}
+> +
+> +#endif
+> +
+>  #endif /* __MM_INTERNAL_H */
+> '''
+> 
+> The mainline commit for the patch (75404e07663b) has no such issue, since the
+> function definition on it is not guarded by CONFIG_MMU.
+> 
+> Maybe we need to add another dependency commit, or add a quick fix like above?
 
-Move the ret check into the client->irq branch immediately after
-devm_request_threaded_irq(), so only IRQ registration failure takes the
-error path. Polling mode no longer inherits the connect error and probe
-can complete successfully.
+Can you turn that into a patch I can merge with the original?
 
-Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Changes in v2:
-- Replace the work cancellation on probe failure with a ret check
-  immediately after devm_request_threaded_irq(). The v1 fix prevented
-  the use-after-free, but probe still failed in polling mode when
-  connect() failed.
+thanks,
 
-Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN enabled and the same
-simulated I2C input. The original driver reported the use-after-free in
-three separate runs. With the patch, probe succeeded in three separate
-runs and none reported the use-after-free. The reproducer is available
-privately on request.
-
-BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
-Read of size 8 at addr ffff888010dce8e8 by task kworker/u8:0/13
-Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
-Call Trace:
- __asan_load8+0x94/0x100
- regmap_raw_read+0xa4/0x8c0
- tps6598x_block_read+0x12b/0x200 [tps6598x]
- tps6598x_interrupt+0xf1/0x540 [tps6598x]
- tps6598x_poll_work+0x4a/0xc0 [tps6598x]
-
- drivers/usb/typec/tipd/core.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 02539378ffed..9b0a50076507 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -1906,6 +1906,8 @@ static int tps6598x_probe(struct i2c_client *client)
- 						tps->data->irq_handler,
- 						IRQF_SHARED | IRQF_ONESHOT,
- 						dev_name(&client->dev), tps);
-+		if (ret)
-+			goto err_disconnect;
- 	} else {
- 		dev_dbg(tps->dev, "no IRQ specified, using polling mode\n");
- 		INIT_DELAYED_WORK(&tps->wq_poll, tps6598x_poll_work);
-@@ -1913,9 +1915,6 @@ static int tps6598x_probe(struct i2c_client *client)
- 				   msecs_to_jiffies(POLL_INTERVAL));
- 	}
- 
--	if (ret)
--		goto err_disconnect;
--
- 	i2c_set_clientdata(client, tps);
- 	fwnode_handle_put(fwnode);
- 
-
+greg k-h
