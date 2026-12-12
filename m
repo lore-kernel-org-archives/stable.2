@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087944;
-	b=owfnFz7SzYT1Bw5v1TcHvn6LRhqjZnSDiHO1UeXPZs4jW7ai1eTYQKAf4w/vHsoiiFw1
-	 WrD//ZyhEn+2gpG8uaLz4HDApBOjeDKNchQc7Gx5dJilm5yxqKxCJrfpnu5vNqJrhS9kp
-	 Z1lg0apkjEpT3udc7oQKSWAZRY8d3UcqCTXm2PnKGBK9JndM8CSrQtFZCWqtf9vWYKSSl
-	 ACYQKyioAtxU8AJwlwhZ6wKhGxWSxrX1vuaFqz8I+UF6lO6q9XEV5/xZiR2a+v+80yf0y
-	 drTuFS1mfb0vz4dVSZjGwx0Tf+RRtztA64E3sUGTwiXaZEpCJLjOrzGMsMRdmDDRIcA==
+	t=1797087949;
+	b=F4jByZs3WtGOjSz/bxaCVbnB3Mi81pkkO/AzHZYKqqQGyU/X49cFZaw/qASvUo18eJ2C
+	 8SsIT2d6+Z1pDO3LxoXlILg1VrGfjcHoSXEfadW650dFglvUPxdW7sg9eyJHAeLgPu4eU
+	 wyISzbYczMyeyy/ucnq3T1Vi07i7lN5VcpIU9UlifMwcJKXduDxLOKbWvgu0Clg7rnBQY
+	 NG4KP+zJ4iQVHI4qvATmgwtK4TxOfY3JZyubybbOvnWDZ+1cQ5PeVO60uyEeSFTtqJidO
+	 OiagHZMZxATid3DsYlKXBekznMzBY4YfT2BAQdx0jsmxKD+Z2bpiXmOicE6W4/pnu6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087949;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
-	b=y5kOM+56Ddii6SfDXNGPr1RjGIK/cZKeoFyh3+FthSrcfUoUnVN74CUix8n2qYC7K8Bu
-	 6iva7CVy2vttlFAzilqL4nnoKrdNUAbkFAx40o77V03SkoSfR6zxNHmSH/Ye/mEWrfR1g
-	 rMUcu2OPav6WEaMcmUQdX0GVGI5LcEQh8WIg98gCUfHh7gZfsigiCt7QoLCF6hvLQTIkz
-	 VmGnDoMX7cyyHHnGDS/lebYjkOchMkTS+5MawAYB00cgKu3RY6MRH+qEofJ+50W+2QK04
-	 e2uwvArGxbDhvnlN9RGCbHeKbIU00xWn9lAzU1eEaJnh0sDsuSelVxf0a4ChGob/QZw==
+	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
+	b=npHduvWeHfpZmi/AAlsigxgHFddIcmbhmDWqA8OJ1I1//LnnxlkMBpJpg13oHG3NEcp5
+	 oxNDMG9zoe5RqIQq58P7FLntNX3CAQZbGTJB8uzqhEEk2pI5+hp6WriBmzDdaF2Qx7GXK
+	 iwD6P0/UotFgtlSLIEx99Wf/Z4JLp2B6h4lMUNLmfNxxcVsVufDV/jI9JmLdSw//wj0GG
+	 XaeWzFtofV0aENiBKSNl94dZObXZ/BZN9ToK9+t2UnLCl4ozhnXKZ5A5OSyomWjTYN4Yf
+	 TdgyI0/QWQ+jHzFyRTQ93Gzzi8+Xf7zp8gZremzyLq4rmmKaKtPUhdhb6k/Ue3pda3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EE2eSwLf;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Hii7cifX;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89295606A325;
-	Sat, 12 Dec 2026 15:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89295606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE94606A33C;
+	Sat, 12 Dec 2026 15:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE94606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=EE2eSwLf
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Hii7cifX
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06d024;
-	Sat, 12 Dec 2026 23:05:40 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06dd61;
+	Sat, 12 Dec 2026 23:05:43 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Kees Cook <kees@kernel.org>
+To: Jeff Chen <jeff.chen_1@nxp.com>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	linux-wireless@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Christophe Leroy <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org
-Subject: [PATCH] virt: fsl_hypervisor: initialize lists before misc_register()
-Date: Sat, 12 Dec 2026 23:05:40 +0800
-Message-ID: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: nxpwifi: set adapter->wiphy before wiphy_register()
+Date: Sat, 12 Dec 2026 23:05:42 +0800
+Message-ID: <20261212150542.3853827-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,88 +56,73 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac9cfe403a1kunm0310827512109e
+X-HM-Tid: 0aa26ac9da8903a1kunm12ccbe2e1210a4
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR4YVhgZGR9NT0gaT09KTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGU5CVkIYGR9OSR8aSB0ZHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
 	++
 DKIM-Signature: a=rsa-sha256;
-	b=EE2eSwLfIZyRBgdjXlTpbH9jKn8cF4+4x+wcbFYHCZ0ljpqg6rp1yxLCkuyXb85qSWe1j3sdeGBSWPCXvuFEZ3/0WQ3IegdnOulgEpeuw3KaCsf6TpGXxoL+4dAggx9Uck5BU1UTBqycobE7aKSjl/lPfeocNsbiZWE/k8Kb+p4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=tmG1nOEoIPVRQwCEguini3ZG35nsTMqGXptTWSkWLVQ=;
+	b=Hii7cifXS4DApMdNOreyt3B674VxFKkl0z+IWe0qK7GYL/DphXavhRTdLG435PL9gFi6aLsNc9AkUw8GakovFpfsBAwKr2pLTCgA1WCxB+FumKJZx3b5M8/9kCIl5yDpoms01/Dq7zHFMsKvYITOBHk37aIfrYsD9s7pFTatWUM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=kVSbKAGGz/o+X09gJv1W5kaYImKp/mzIMiK2Oo2KRNA=;
 	h=date:mime-version:subject:message-id:from;
 
-fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
-db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
-device can be opened while both lists are still zeroed .bss.  The
-first open runs fsl_hv_open(), whose list_add() on db_list trips the
-NULL next pointer:
+nxpwifi_register_cfg80211() calls wiphy_register() and only assigns
+adapter->wiphy afterwards. wiphy_register() publishes the wiphy and drops
+rtnl_lock() before it returns, so nl80211 commands can reach the driver
+while adapter->wiphy is still NULL. The driver then runs four synchronous
+nxpwifi_get_802_11_snmp_mib() commands that sleep waiting for the
+firmware, and regulatory_hint() when a region code is set; that keeps
+the window open.
 
- list_add corruption. next is NULL.
- kernel BUG at lib/list_debug.c:27!
- Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
- Call Trace:
-  <TASK>
-  fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
-  misc_open+0x1a0/0x1f0
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  do_syscall_64+0x116/0x5f0
-  </TASK>
+On a 2x2 chip, NL80211_CMD_SET_WIPHY with antenna settings reaches
+nxpwifi_cfg80211_set_antenna(), which dereferences
+adapter->wiphy->bands[band] and crashes on the NULL pointer.
 
-Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
-list head and faults as well.  Move both INIT_LIST_HEAD() calls before
-misc_register(); they have no failure path and no other initialization
-depends on their position.
+Assign adapter->wiphy before wiphy_register() so the cfg80211 callbacks
+always see the wiphy, and clear it again in the error path of a failed
+wiphy_register().
 
-Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
+Fixes: 73b01e57ed3e3d6102c0cbcb21f62086c5429437 ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/virt/fsl_hypervisor.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-driver was built out of tree from the unmodified v7.3 source, with
-asm/fsl_hcalls.h supplied as a stub and a test module installing a
-/hypervisor device tree into of_root; a kretprobe on misc_register()
-held the load for 1.5 s, and a process on the second CPU opened
-/dev/fsl-hv in that window:
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 nxpwifi
+sources built out of tree and a fake-transport stub module that runs the
+firmware handshake and calls the exported nxpwifi_add_card(). The
+unmodified nxpwifi.ko registers under an 8 s kretprobe window after
+wiphy_register(), and a userspace NL80211_CMD_SET_WIPHY is sent from the
+other CPU. Unpatched, 3/3 runs report BUG: KASAN: null-ptr-deref in
+nxpwifi_cfg80211_set_antenna() (Read of size 8 at 0x1a0) followed by an
+oops. With this patch applied, the same command is delivered inside the
+window and completes with no report. The changed object builds with no
+new warnings (default and W=1) and checkpatch --strict is clean. On
+master the patch applies with offsets; it was not built there.
 
-- unmodified driver: list_add corruption and the BUG above, 3/3 runs
-- with this patch applied: open succeeded, no report, 1/1 run
+ drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The source builds with no warnings before and after the patch (powerpc
-cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
-checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
-unchanged and the patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/virt/fsl_hypervisor.c b/drivers/virt/fsl_hypervisor.c
-index f472c94806da..fd47b55ab1de 100644
---- a/drivers/virt/fsl_hypervisor.c
-+++ b/drivers/virt/fsl_hypervisor.c
-@@ -824,15 +824,15 @@ static int __init fsl_hypervisor_init(void)
- 		return -ENODEV;
- 	}
+diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
+index 473e813..c0a6d49 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
++++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
+@@ -3910,6 +3910,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
  
-+	INIT_LIST_HEAD(&db_list);
-+	INIT_LIST_HEAD(&isr_list);
-+
- 	ret = misc_register(&fsl_hv_misc_dev);
- 	if (ret) {
- 		pr_err("fsl-hv: cannot register device\n");
- 		return ret;
- 	}
+ 	set_wiphy_dev(wiphy, priv->adapter->dev);
  
--	INIT_LIST_HEAD(&db_list);
--	INIT_LIST_HEAD(&isr_list);
--
- 	for_each_compatible_node(np, NULL, "epapr,hv-receive-doorbell") {
- 		unsigned int irq;
- 		const uint32_t *handle;
++	adapter->wiphy = wiphy;
+ 	ret = wiphy_register(wiphy);
+ 	if (ret < 0) {
+ 		nxpwifi_dbg(adapter, ERROR,
+@@ -3947,6 +3948,7 @@ int nxpwifi_register_cfg80211(struct nxpwifi_adapter *adapter)
+ 	return ret;
+ 
+ err:
++	adapter->wiphy = NULL;
+ 	wiphy_free(wiphy);
+ 	return ret;
+ }
+-- 
+2.43.0
+
