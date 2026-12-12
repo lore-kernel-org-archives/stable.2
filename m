@@ -1,103 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082343;
-	b=Da8+y9rfiAujjkvuBX/hmwsvcaoork1Qr0a2dfi/EtSTDKw0FArCVOWVI1UDRyZAAAO1
-	 CT4nFZSg5cg3ZZQpE5bqtAXr5YVwds1HKTkV+STWl5zZycK8i99Dw1RsoHCkdrx0p+3ri
-	 gauvR4oyBZxQ96vTVChkwToZ5Jv45GbOM4VuUDPixo0V3dzW2eqj21FMijdhYr5XWWUOB
-	 9mzh55mjmANXipC0g7p9caQF7cvx0ztAuovllcjdoIQdsRrxSscdZ8HFkpnQfMRYKISZb
-	 a9UWd8NH1J1PyxzcODgzo4tnzuaEGkm2Vss2CmOIlfKMNRxMWy7OXEtb3Ro57LHTMoA==
+	t=1797082349;
+	b=rQXgAVGVklEXjOhH9jvOFHmTrDe5ukfFIJLSIHlE3msTwL2EqanGY8tDVeu8xkLu+y2J
+	 ENLFtLngR3ZwDk/Uo3Mu1CVi1VT6LImFoeCZLdFgWAvM3eK+cr92jgQCAkvVEp9CG6e3D
+	 RnPI+kl5VTLToi+2SosugITzyYSFJNYDXi/FyC9co7G+bgrHP2GC92skeucj0p5+SNOZW
+	 9Nx/RgUvHLP4oIZSM2JgQ8+IxhMBcEBjVuhA3eDVso06Zc23ALCIFNbSJicwnDxdDLQkM
+	 +Zv2iJq3AcvXt94Eft+vBXlZW6hWz3mC+w4b7/hMx6WeAsHp6ye5D4sjavTcM2SFESA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5ncq0wekzJRBzq8BdthTscqgTmA4ppW65RyaYZxio/s=;
-	b=KTzcM0yyNEe42TTYAnJIGAt7bm8FCsXIsyCNVQ29q3PUVQBd5COnqeSu81/KkKwOfbY+
-	 VM0fuHr0V8WlsSZcDmm+uQHQq866oAhAXqxEiRhoLez66evkmUQSrvOTeBraj2gb+nqNv
-	 FYObuI0BLd27D+GS76YNVVwzvGRbxLKiF7jWeanOA67RzXgaLRPusvOm4c8XDDBUExlb0
-	 qpuQfXlnDCO6Zct1y7c3Iro4qKHmn9tXNHKiyu00jIZwFBpJLd8v1gbTZj+lV1Uezc5AG
-	 hj6XVsRi2ZlAQjf/8nQ53Qh1TX9b50U03X8SyUhs8tMPUTiYE6v+afeRbLoPLsNACYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082349;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-CM-DELIVERINFO:X-Coremail-Antispam;
+	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=;
+	b=q8f8C/Tjli6zQY4aSEaYGfqT/Zg++lsTyj1Nbwxz6ChRsIew7z4LiiZaeKNIwIZFR7wz
+	 g1fGAh82SKl+sINtuRB5AjL4iqDJhH8gkxXsuEFwUx58yoO+Qe4P2pzoVgxNRHJvzDbxY
+	 +K2gVkg9alujhqLDdlSTJOjsYSkrPjFEICzF+48QZZIF7sbmrQn3u6v1+csg0+NFHJPcw
+	 sY8TZ9XoULm2RoQekxkqJZCrjbNR62M9ED9T3KYEX+IFWNa+Pmu7IuUcVxjRyy755jebN
+	 Agy9aLnfkNyoFHe5RSEnE99zQfCfUm+ZZAK9OxO6LnLvd8wWKOaNOsFKLIpUMWTwI+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=SLScOAKE;
-	arc=none smtp.remote-ip=74.125.82.226
-Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pku.edu.cn;
+	spf=pass smtp.mailfrom=pku.edu.cn;
+	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh;
+	arc=none smtp.remote-ip=162.105.129.180
+Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E89A606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 13:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E89A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37C4606A31A;
+	Sat, 12 Dec 2026 13:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=SLScOAKE
-Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-386d1859e1cso1386635eec.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 05:32:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Cl3Bc7Rh
+Received: from pku.edu.cn (unknown [120.244.216.120])
+	by mtasvr (Coremail) with SMTP id _____7DwXCzhTB1rm3wDAA--.7996S3;
+	Sat, 12 Dec 2026 21:32:17 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797082341; x=1797687141; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ncq0wekzJRBzq8BdthTscqgTmA4ppW65RyaYZxio/s=;
-        b=SLScOAKEtEea8R7rE5iauFte4XSiercM7AVzu67ftGkoFI8tuG4E44sNVjyaVUGlv5
-         KVCK+78KxhRZ7QYpHikgAH+6wra10SllTi7WSdU2CVqGyeag2Kmdz4E99DXWTh7p7Bin
-         2isn5XglsK5nY47RJfHhn4rv5lG71mG84wRRy9HOyzq1YmELckxPoaQ3FSRuxH3Foxff
-         ReBrfIIM7lBai0ADhU8hoFTCuoh+tUoCVt9BFUeNGucShF/H1oVaKr2mhc3WLMGSDQLK
-         0tBDldxnumU5L1kXRZ6+PLKv9ErCfcluOMYf1W8bt1Kj3ffBr+OgPGTPc+iPOSEOsq3t
-         Jhaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797082341; x=1797687141;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ncq0wekzJRBzq8BdthTscqgTmA4ppW65RyaYZxio/s=;
-        b=iZRVFcGG+vEs1+jG2Ji+BTkjCpSd6ywq7pPm/m8DzUTQlAaOzdBpazsXRkB8hcuLfk
-         bCm5RVnfi7NuwSKmiNcmCbX3295k0mKJEg42WIzf1dM1nMlnoQaMwnwgAbh2X/SWj0n5
-         aUDvFI7lxVAq4ouG/1l8rAJiJxJ2Z2XGbLuTUbQIeKlWDnzOXcW5ziA8ma32zaP5aMmh
-         Q69oKY6v0yZ9ZRL36ZgB4a5hULNzeHw7MOICp8/Qp77TwFNsmdKK/Fsxrl6JiocrW/hv
-         E1wXN8oLlDsp6C4Rt/BHdMj9A1LXnoklIgvSw38wAP5TtBxeOge3FIYY+LTc/NfME51l
-         n+oA==
-X-Forwarded-Encrypted: i=1; AL+hErEDUE5Kf/vPVVte0V2aNOgXOFSV/F8xqJdFhFIs+yMFJP6p1sADv0hqY3wcVE8c4QI7VuxSNVA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa03rrpzwE+Dd9trP/AqraOMEcw8KoWStduStels81GMkQQlwJ
-	hiaXiwY4Y1wh5vdxXVAVgESeAYSwdgV8d+g9XvscghHylcR7ji8u4NQKAgRdu7UWwX42YQARzhd
-	liaSMBiQNi7Pm3zWZ9ohfza6T598EFkEycYMo
-X-Gm-Gg: AZFdTZdKPyZDUetuGVtXsb5MdKztBiM8DQb2NqH2UbqWIGG7fo4IqOiQPFBDqKG1sea
-	mBalLFxtUVsbryxkxySK98aBTDhTIC8aLbWAF0uomGUd29/2S1HGh8/VJewyxuyFWezUwLjwaCC
-	Z7smqgPKFLIyGLLWkR/LLFIKjkp9jjAiIaCJF3i39VlrxGhoeDR4RJMtzoZoaHmD1MhuhM4cXXK
-	j4rINhlOc2HSJEXcoaMeDPVlwWYSXB5Zxt9t3rDgjZjDfdzR0E7r6BKbBt/O5dxm/Nd7PPuNi8i
-	KyOC6g8x2L1zQFDU8yiS9A0SrVqeYlBtKVlCXAsfTkd2PLB11XjDg6xdYryY5s/0HxBi0vrPHd5
-	hd9ZYudxIlYa17/o8b98te8B+/HQVvxF4WZUnQcA=
-X-Received: by 2002:a05:7300:d706:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389f4bf0131mr2518347eec.3.1797082341122;
-        Sat, 12 Dec 2026 05:32:21 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-389f76de544sm228232eec.20.2026.12.12.05.32.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 05:32:21 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id C21E43400CE;
-	Sat, 12 Dec 2026 05:31:49 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: jlayton@kernel.org
-Cc: anna@kernel.org,
-	ebadger@everpuredata.com,
-	hch@lst.de,
-	jcurley@everpuredata.com,
-	linux-nfs@vger.kernel.org,
-	slingappa@everpuredata.com,
-	stable@vger.kernel.org,
-	tmenninger@everpuredata.com,
-	trondmy@kernel.org
-Subject: Re: [PATCH] NFS: count write congestion in pages, not folios
-Date: Sat, 12 Dec 2026 13:31:49 +0000
-Message-ID: <20261212133149.1932275-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <d22c19de7ff052a5aee41d2ed534a9df546dc75a.camel@kernel.org>
-References: <d22c19de7ff052a5aee41d2ed534a9df546dc75a.camel@kernel.org>
+	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
+	bh=Yfwo4oVrLjt36kXkQfSvIxVzhLOBmHz2gKQqBY+21rg=; b=Cl3Bc7Rhs+eXF
+	nlXhHFdgRe/5+kz5yIq4iOEmk5Tf0KX2JqiE5FDL7clJ01fQVaK9D+5hcmtgRApC
+	p94mFVxsko9SyVkJdeB9pBsMRce1WNGwoTWhEIb3r5hyFEVygFxGdSJw4KFF5lNP
+	20OGOoVJFtmcl5yJ7oTqdkVOq8Yj+s=
+Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
+ ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:31:16 +0800
+ (GMT+08:00)
+Date: Sat, 12 Dec 2026 21:31:16 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xinyu Wang" <xywang2018@pku.edu.cn>
+To: "Srinivas Kandagatla" <srini@kernel.org>,
+	"Vladimir Zapolskiy" <vz@mleia.com>,
+	linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	yuanfuxie@stu.pku.edu.cn
+Subject: [PATCH] nvmem: lpc18xx-eeprom: disable the clock after nvmem
+ removal
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
+ 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
+X-CM-CTRLMSGS: =?B?fWcIQziH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,18 +74,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <4e937563.412e8.1a26a7363c7.Coremail.xywang2018@pku.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:5oFpogDHCzGkTB1rDYJwAQ--.19097W
+X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBigAHsU
+X-CM-DELIVERINFO: =?B?xhgi+6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
+	76NGDB1V+/qPNYJIXrEi074swDTYtpUvWWucG6UtnGDx68wZocKUXvHSg0NOKf7ZSMAQBm
+	k8XJ8ZMKq9zV8wSw/PDma62VW24oigLyUM5QO7skxx0zk6pMM6WpYsglEZcpeg==
+X-Coremail-Antispam: 1Uk129KBj93XoWxZr4kJFy7uw15JF4Uur45Jwc_yoWrXw4kpF
+	Z3GFyIkrW7tFZ2qr4UAa1UZasrZw4fKay29FnrG3ya9wn8A3sYyFWrtFyDZFy5try8CwsI
+	vr4UJ348ZFW5ZabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOS7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij2
+	8IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2Wl
+	Yx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvY0x0EwIxGrwACY4xI67k04243AVAYr7xKoxWlFcxC0VAYjxAxZF0E
+	w4CEw7xC0wACY4xI67k04243AVC20s07MxkIecxEwVAFwVW5GwCF04k20xvY0x0EwIxGrw
+	CFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE
+	14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJr1l6V
+	ACY4xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU4DUUDUUUU
 
-> You may want to take a look at the patchset I sent earlier today. It
-> fixes several problems with congestion handling, including this one.
-> 
-> See:
-> 
->     https://lore.kernel.org/linux-nfs/20261211-nfs-write-congestion-v2-0-decc926ca54e@kernel.org/
-> 
-> Review is definitely welcome!
+bHBjMTh4eF9lZXByb21fcmVtb3ZlKCkgZGlzYWJsZXMgdGhlIEVFUFJPTSBjbG9jaywgYnV0IHRo
+ZSBudm1lbSBkZXZpY2UKcmVnaXN0ZXJlZCB3aXRoIGRldm1fbnZtZW1fcmVnaXN0ZXIoKSBpcyBv
+bmx5IHJlbW92ZWQgbGF0ZXIgYnkKZGV2cmVzX3JlbGVhc2VfYWxsKCkuICBUaGUgbnZtZW0gc3lz
+ZnMgYXR0cmlidXRlIHRoZXJlZm9yZSByZW1haW5zCnJlYWRhYmxlIGFmdGVyIHRoZSBjbG9jayBo
+YXMgYmVlbiBkaXNhYmxlZC4gIEEgcmVhZCBpbiB0aGF0IHdpbmRvdyBjYWxscwpscGMxOHh4X2Vl
+cHJvbV9yZWFkKCksIHdoaWNoIHdyaXRlcyB0aGUgUFdSRFdOIHJlZ2lzdGVyIGFuZCByZWFkcyB0
+aGUgZGF0YQpyZWdpc3RlciBvZiBhIGdhdGVkIHBlcmlwaGVyYWwuCgpPbiBhIHJlYWwgTFBDMTh4
+eCB0aGUgZ2F0ZWQgRUVQUk9NIGJsb2NrIGFib3J0cyB0aGUgcmVnaXN0ZXIgYWNjZXNzLiAgSW4K
+dGhlIHRlc3QgZW52aXJvbm1lbnQgdGhlIGNsb2NrIGdhdGUgaXMgbW9kZWxsZWQgYnkgbWFraW5n
+IHRoZSBkcml2ZXIncwppb3JlbWFwKCllZCByZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hp
+bGUgdGhlIGNsb2NrIGlzIGRpc2FibGVkOyB0aGUKcmVzdWx0aW5nIGFjY2VzcyBpcyBhIGtlcm5l
+bCBwYWdlIGZhdWx0IGluIHRoZSBkcml2ZXI6CgogIEJVRzogdW5hYmxlIHRvIGhhbmRsZSBwYWdl
+IGZhdWx0IGZvciBhZGRyZXNzOiBmZmZmYzkwMDAwMDc3MDE4CiAgI1BGOiBzdXBlcnZpc29yIHdy
+aXRlIGFjY2VzcyBpbiBrZXJuZWwgbW9kZQogICNQRjogZXJyb3JfY29kZSgweDAwMDIpIC0gbm90
+LXByZXNlbnQgcGFnZQogIE9vcHM6IE9vcHM6IDAwMDIgWyM2XSBTTVAgS0FTQU4gTk9QVEkKICBS
+SVA6IDAwMTA6bHBjMTh4eF9lZXByb21fcmVhZCsweDQ3LzB4MjIwIFtudm1lbV9scGMxOHh4X2Vl
+cHJvbV0KICBDYWxsIFRyYWNlOgogICA8VEFTSz4KICAgbHBjMTh4eF9lZXByb21fcmVhZCsweDQ3
+LzB4MjIwIFtudm1lbV9scGMxOHh4X2VlcHJvbV0KICAgX19udm1lbV9yZWdfcmVhZCsweGUzLzB4
+MTcwCiAgIGJpbl9hdHRyX252bWVtX3JlYWQrMHgxMzcvMHgxZDAKICAga2VybmZzX2ZvcF9yZWFk
+X2l0ZXIrMHgzNTQvMHg2MjAKICAgdmZzX3JlYWQrMHg2YzgvMHhiNzAKICAga3N5c19yZWFkKzB4
+ZjQvMHgxYzAKICAgZG9fc3lzY2FsbF82NCsweGRmLzB4NGYwCgpSZWdpc3RlciBhIGRldnJlcyBh
+Y3Rpb24gcmlnaHQgYWZ0ZXIgdGhlIGNsb2NrIGlzIGVuYWJsZWQsIHNvIHRoYXQgdGhlCmNsb2Nr
+IGlzIGRpc2FibGVkIGluIHJldmVyc2Ugb3JkZXIsIGFmdGVyIHRoZSBudm1lbSBkZXZpY2UgaGFz
+IGJlZW4KdW5yZWdpc3RlcmVkLiAgVGhlIGVhcmx5IHByb2JlIGVycm9yIHBhdGhzIHRoYXQgcnVu
+IGJlZm9yZSB0aGUgYWN0aW9uIGlzCnJlZ2lzdGVyZWQga2VlcCB1c2luZyB0aGUgZXhpc3Rpbmcg
+ZXJyX2NsayBsYWJlbC4KCkZpeGVzOiBmMDJmOGFlZTIxMWEgKCJudm1lbTogTlhQIExQQzE4eHgg
+RUVQUk9NIG1lbW9yeSBOVk1FTSBkcml2ZXIiKQpDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwpS
+ZXBvcnRlZC1ieTogWXVhbmZ1IFhpZSA8eXVhbmZ1eGllQHN0dS5wa3UuZWR1LmNuPgpTaWduZWQt
+b2ZmLWJ5OiBYaW55dSBXYW5nIDx4eXdhbmcyMDE4QHBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9u
+dm1lbS9scGMxOHh4X2VlcHJvbS5jIHwgICAxNSArKysrKysrKysrLS0tLS0KIDEgZmlsZSBjaGFu
+Z2VkLCAxMCBpbnNlcnRpb25zKCspLCA1IGRlbGV0aW9ucygtKQoKVGVzdGVkIG9uIHY3LjQtcmM2
+IHdpdGggQ09ORklHX0tBU0FOPXksIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgYW5kCkNPTkZJR19E
+RUJVR19TSElSUT15IGluIFFFTVUuICBBIHRlc3QgbW9kdWxlIHJlZ2lzdGVycyBhIHBsYXRmb3Jt
+IGRldmljZQpmb3IgbHBjMTh4eC1lZXByb20gd2l0aCB0d28gNCBLaUIgTU1JTyB3aW5kb3dzLCBh
+IGZha2UgImVlcHJvbSIgY2xvY2sgYW5kCmEgZmFrZSByZXNldCBjb250cm9sbGVyLCBhbmQgbW9k
+ZWxzIHRoZSBjbG9jayBnYXRlIGJ5IG1ha2luZyB0aGUgcmVnaXN0ZXIKd2luZG93IG5vbi1wcmVz
+ZW50IHdoZW4gdGhlIGNsb2NrIGlzIGRpc2FibGVkIChhbmQgcmVzdG9yaW5nIGl0IGJlZm9yZQpk
+ZXZyZXMgdW5tYXBzIGl0KS4gIEEgdXNlcnNwYWNlIGxvb3AgcmVhZHMgdGhlIG52bWVtIGF0dHJp
+YnV0ZSB3aGlsZSB0aGUKZHJpdmVyIGlzIHVuYm91bmQuICBXaXRob3V0IHRoaXMgcGF0Y2ggdGhl
+IHBhZ2UgZmF1bHQgYWJvdmUgYXBwZWFycyBpbgozIG9mIDMgcnVuczsgd2l0aCBpdCBhcHBsaWVk
+IHRoZSBzYW1lIHRyaWdnZXIgcHJvZHVjZXMgbm8gZmF1bHQgKDEgcnVuKS4KVGhlIGRyaXZlciBp
+dHNlbGYgaXMgdW5tb2RpZmllZC4gIFRoZSB0ZXN0IG1vZHVsZSBhbmQgdGhlIHJlcHJvZHVjZXIg
+Y2FuCmJlIHByb3ZpZGVkIHByaXZhdGVseS4gIEJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
+aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9t
+LmMgYi9kcml2ZXJzL252bWVtL2xwYzE4eHhfZWVwcm9tLmMKLS0tIGEvZHJpdmVycy9udm1lbS9s
+cGMxOHh4X2VlcHJvbS5jCisrKyBiL2RyaXZlcnMvbnZtZW0vbHBjMTh4eF9lZXByb20uYwpAQCAt
+MTUwLDYgKzE1MCwxMSBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX2dhdGhlcl93cml0ZSh2
+b2lkICpjb250ZXh0LAogfQogCiAKK3N0YXRpYyB2b2lkIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNh
+YmxlKHZvaWQgKmRhdGEpCit7CisJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKGRhdGEpOworfQorCiBz
+dGF0aWMgc3RydWN0IG52bWVtX2NvbmZpZyBscGMxOHh4X252bWVtX2NvbmZpZyA9IHsKIAkubmFt
+ZSA9ICJscGMxOHh4LWVlcHJvbSIsCiAJLnN0cmlkZSA9IDQsCkBAIC0yMDcsNiArMjEyLDExIEBA
+IHN0YXRpYyBpbnQgbHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAq
+cGRldikKIAl9CiAKIAllZXByb20tPnZhbF9ieXRlcyA9IDQ7CisJcmV0ID0gZGV2bV9hZGRfYWN0
+aW9uX29yX3Jlc2V0KCZwZGV2LT5kZXYsIGxwYzE4eHhfZWVwcm9tX2Nsa19kaXNhYmxlLAorCQkJ
+CSAgICAgICBlZXByb20tPmNsayk7CisJaWYgKHJldCkKKwkJcmV0dXJuIHJldDsKKwogCWVlcHJv
+bS0+cmVnX2J5dGVzID0gNDsKIAogCS8qCkBAIC0yMzMsMTAgKzI0Myw4IEBAIHN0YXRpYyBpbnQg
+bHBjMTh4eF9lZXByb21fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKIAlscGMx
+OHh4X252bWVtX2NvbmZpZy5wcml2ID0gZWVwcm9tOwogCiAJZWVwcm9tLT5udm1lbSA9IGRldm1f
+bnZtZW1fcmVnaXN0ZXIoZGV2LCAmbHBjMTh4eF9udm1lbV9jb25maWcpOwotCWlmIChJU19FUlIo
+ZWVwcm9tLT5udm1lbSkpIHsKLQkJcmV0ID0gUFRSX0VSUihlZXByb20tPm52bWVtKTsKLQkJZ290
+byBlcnJfY2xrOwotCX0KKwlpZiAoSVNfRVJSKGVlcHJvbS0+bnZtZW0pKQorCQlyZXR1cm4gUFRS
+X0VSUihlZXByb20tPm52bWVtKTsKIAogCXBsYXRmb3JtX3NldF9kcnZkYXRhKHBkZXYsIGVlcHJv
+bSk7CiAKQEAgLTI1MCw5ICsyNTgsNiBAQCBzdGF0aWMgaW50IGxwYzE4eHhfZWVwcm9tX3Byb2Jl
+KHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCiAKIHN0YXRpYyB2b2lkIGxwYzE4eHhfZWVw
+cm9tX3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KQogewotCXN0cnVjdCBscGMx
+OHh4X2VlcHJvbV9kZXYgKmVlcHJvbSA9IHBsYXRmb3JtX2dldF9kcnZkYXRhKHBkZXYpOwotCi0J
+Y2xrX2Rpc2FibGVfdW5wcmVwYXJlKGVlcHJvbS0+Y2xrKTsKIH0KIAogc3RhdGljIGNvbnN0IHN0
+cnVjdCBvZl9kZXZpY2VfaWQgbHBjMTh4eF9lZXByb21fb2ZfbWF0Y2hbXSA9IHsK
 
-Oh, perfect. I found this while poking at write congestion myself. I'll
-definitely take a look.
-
-Trond, Anna - my patch here can be dropped.
