@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797093380;
-	b=gUJCpwvG9sFErrRW9xCFzJ0INIdq8I+0eaexoEKlREQ0jUgBkquu4vxibRVz+m/co/v6
-	 sP3u6SPaGNI2L6ZVha/q2Lwsw5sknli6Ks9RbYlWRuLesMITWOBD6g7ZQGXLK0k3yXJjo
-	 AvB27cJ5QdsYV3DvGyFUtdbHugyxyzFn7VMEeBkAZg/oR9Ryk1PXtGE6ISR1oK4xtnxOM
-	 Tv6Lx2RI/lwS4xg6NgvTpiOcZ+N1VSB0tUiIcQNpUn6uEx3l+4vjIoZ1Zd/PTrmicbKa1
-	 h542ShYn1J6TsIq6tbEenKleZce/Bkauq9UhjnAvjkqlniTgJ/Srp47p4aOwZiaAE0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093380;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
-	b=yl3gcsjrxynPGe+nFW8Oj1Zf6xl0Kjq5ZkmBehOtHPZ4ngUGzj/gjpZ2lK7eiv1DHSMP
-	 qn+zLfbDHfl3hR84dMNXXFCkVPl0Zf9Vfrl/rY5/uIv9vkBdlSJESb8pZYGyOvwY5FPgo
-	 eee+ZGxET7qk5ZUauRs1j8zJFVE/pdvfESCeYNPxMBcFnt5KHw0hQZ5HRFaC9QE/NFBXs
-	 OhDF41YJnHhmCYGiBuR/ZWGbUtjLs6EllyKUfZPwF18oEwuevGTiMolh8W7GyFiSEL9LA
-	 WvshJALPKki0zlxZbkQZta7YaP0g7iQGWUkULgmp91v47TRZ8/rHTVmsxugDho2ij+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1iC4VDN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797093501;
+	b=dx9I8+JOgA95SuSbSanK3LcVqmEsAD/X2RlcoEjJBTsJxiFvQHAh23hvchb6XPjUAO6A
+	 ddgUdl451/HQ5pVGTJ/eHGJrWyzJPzGk3aqvHf9pr2IWLu/1QXk1wrv+YesyV/ALkckBL
+	 +3Rgkm7LPOCRZeb/T4Oie+WHLgGSMfvJCudn0b3ywY6bE0IAoNj60hn3n0P+/L+tG9cOw
+	 pyzdDvfIj+p9MRF5Ceb2doE6RdXZsLJhCfSA0vTw2ScE1mdLdbX8Jb95ya+8ZBafxn6Nn
+	 8pp8p+FuB25Im+ApkFg5xZfqAuVNMmsveWw+aSlOO97LQhNDsrUMFnQFj0sbAH3wl8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797093501;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gumQLXjCeg2CfY8/4pH/Bp/sYZvapcIhYuHqeTwZX4Q=;
+	b=JFC7yL24iE4MT1v/51V2BaUznGS/d8TEbldi5ufypg3GhW1WFd+fhaM1DoV7WAXEiFTo
+	 QQBD2YGlk/IBpKuiDAF2ZA7F0AE5q3RStFU2K0lstm09mAZXHXdA7o5MxAqwsBwB/qCM7
+	 ty6H9M1CptxoC/6NG9TI2a5UUdh1VT0kHqPQY0EWzwgd+8N4m8Cb4z2VUyqFueoWztXDz
+	 eNcmZvla4AMbxAqUparhgEwQgl8dfhyGj7a5j5zdDtjaq3CIHF8brf3tYBrAr5OL60zKS
+	 eySufvVVqrEFqyweHI4XMgaIIfJVm2VNCGXr5uvUUosx0NKn9aNVtCyyXLDlHCZ6DXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jy6WlQid;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9A9606A32D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 16:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B273E606A31A;
+	Sat, 12 Dec 2026 16:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1iC4VDN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797093380;
-	b=qzERFE+r6GYxsox3+yOkN86rMWLvaBBOhIC8zrM2f/bOQXG2u2eyNHfzkFqKBIA8bmJI
-	 sGsmlri7q2KSWSbKuUrakqqLUP1d0Qjqv/Nm0WXO8JgyoeqZXdVBpvT1uySfD64riQEo9
-	 0SvBHT3Tok+DtHSiUnjZ4M4nF9g8ThywqgUjy+o+kGYNv0gbRFSCeR7XnPMUQ3G3blxZL
-	 cqs+9n+Culb/QfIib/u72v42Tte/MJH4D5Oy/2+Gvm87yH4ADxs0lXXNZSJgetAaa8c29
-	 hqhp061S2XxLVLhTTS26nt11weti5y6FpMbJLM5XunNzGy/gFAQirnjjwwMP7+rNI1g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797093380;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
-	b=qtSMZDj3hknSPgsUTeDISQHA7pEHxBaNVVscTk58ZfI+q6IGWa5+hNSDDPFacJHgy+2k
-	 auvHppbLbeoaCj7BbwOgMMQvtLLC6xEo1hgu40T3CWVAPROecEyUqwotN6YxsQLk9io6B
-	 p5q9bKOcIu2m8E/hZ+wKEoc6U5FmemsP0tgz2aC3Vuz0siEFEJLLMply9oMzqDq4GFrBl
-	 FIsKV3dE1Ie8qxkBEZo8ctj3VwZ/X9YbdPhZpYz1WRo/YRMTWyQ24bdt9kN3FIqhTyr8D
-	 ZFP27NYfx6HcuSXbrC8pybBB6jNJVnYJ4ewoy9M+JYYJu17GY0RyQNe51C4+5FCpcDg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 988251F01564;
-	Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jy6WlQid
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9BB1F01562;
+	Sat, 12 Dec 2026 16:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093380;
-	bh=lg4qqs50vPqhDio48cKhQyJeFkahcUFnUFSa9ePOXb4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P1iC4VDNhGrSBz9dpBARmdKfRVjIwBvvelNb0QMwF3lKWSVZUTWuVX85Qdbgj0n7N
-	 uDXVZpe2+RbiZ56jXVRNJnbRTOUcYh2FiK6Icbvr5Gi/e7SEB7ZZmfJ9TXiElhb2E9
-	 rw0ptL0uZOMtjbMXRJYXeka0ZWwiHczryMUXBB/vuvaZVmiA47dBp/qcRoqlOyjkZX
-	 KupKEHMYk5/wXo0EQI3ssskJWThbbgU5QN7AsJU/ypKhVVR8tmygHPXM5iPaDwom1l
-	 Ka9Mq2QTzUHX2MY/RL21Um/nontXfLE8U5lX5Ds1inw0dXwHFIJlft6JVW4VCgxwvj
-	 60E44S8WDw11w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2557E52F98;
-	Sat, 12 Dec 2026 16:36:19 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:27:46 +0000
-Subject: [PATCH 6.12.y 2/2] drm/v3d: Serialize the scheduler timeout
- handlers
+	s=k20260515; t=1797093501;
+	bh=gumQLXjCeg2CfY8/4pH/Bp/sYZvapcIhYuHqeTwZX4Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jy6WlQidqE9P+4Wz6O3cuMmkZPcI27qdAMCNCAKQe4xL8DXjZm5qm2qjLSVmCD2nM
+	 ysH/E4ll1gOiLBJs/LqpTBDPBmnSmNvSX0I4pDLf4rVCRIaVnjYhFFJDVreanP8IV8
+	 yl2cxh/DFZIlWjE8WvPiJy57ji3Bzt6DJg5xjOR7vAC8r2EXT/6Zpbg9MHhL2MwNJI
+	 /hedGgY9mJfdUd/XHObAK87sbkM4wm2DTnTZwEOv8gMEBBt2yO/yTUQ3EGAMDa6Fd5
+	 d5Wl+jcR8T9ZhmQMUoW8H/pLd1H7toKrGXWwL8DkAPs/FJCclga4i3vjSPAm6LHcTK
+	 hzqgwz6z5QBkg==
+Message-ID: <101296a8-81f9-417a-9f1e-0d88418ebc64@kernel.org>
+Date: Sat, 12 Dec 2026 17:38:08 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,154 +51,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261212-v3d-612-v1-2-7c9ae84142aa@certik.com>
-References: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
-In-Reply-To: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
-To: stable@vger.kernel.org
-Cc: mcanal@igalia.com, mwen@igalia.com, itoral@igalia.com, 
- dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797092864; l=5388;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=hDcdFN21DLT2kWaAqlRq90Ig+PDMGJAkWPh54exZVZE=;
- b=wR6HNfXcpPREM+JZ9lx2lkUQLFbbGC74kZWap8H0CNRmNaUx8/etyW4A9wTFN3fvVC/PvYc1s
- FkaTCldjwR6AiUoJ48kVYtwZz4R5/95qQj4bqpl6mHcRV7Zmj+qjdfe
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>,
+ Kiryl Shutsemau <kas@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, stable@vger.kernel.org
+References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
+ <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+ <axsTjHGM5VsEysUN@pedro-suse.tail5790ac.ts.net>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axsTjHGM5VsEysUN@pedro-suse.tail5790ac.ts.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Maíra Canal <mcanal@igalia.com>
+On 12/10/26 22:12, Pedro Falcato wrote:
+> On Wed, Dec 09, 2026 at 09:20:08PM +0100, David Hildenbrand (Arm) wrote:
+>> When we hand out a refcounted page from the page allocator, we can get
+>> speculative references as soon as we set the refcount to 1
+>> ("unfrozen").
+>>
+>> Users like GUP-fast expect the page to be fully initialized at that
+>> point. For example, they assume that a compound page is fully
+>> set up (especially _pincount initialized and can be modified).
+>>
+>> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
+>> on weakly-ordered architectures, we can get a speculative reference on
+>> a page before initialization finished; for example, GUP-fast can then
+>> corrupt the _pincount, or leak references on large folios.
+>>
+>> Let's fix it by using page_ref_unfreeze(), which uses atomic_set_release(),
+>> just like we do when unfreezing frozen folios.
+>>
+>> We'll now trigger the page_ref_unfreeze tracepoint instead of the
+>> page_ref_set tracepoint.
+>>
+>> The release is free on x86 and costs a store-release instead of a plain
+>> store on arm64. Even when setting the refcount of many pages, for example,
+>> in alloc_contig_range(), this should not be relevant. If it ever is, we
+>> can optimize in set_pages_refcounted().
+>>
+>> This has low urgency, as the race window is tiny. CC stable, as hitting
+>> it is rather unpleasant.
+>>
+>> Before commit ee66e9c34fd3a ("mm/page_alloc: move set_page_refcounted()
+>> to callers of prep_new_page()"), the page allocator set the refcount even
+>> before prep_compound_page(), so kernels without that commit require a
+>> different fix.
+> 
+> Ok, so I should probably destill some of my thoughts, and our off-list
+> conversation about this:
+> 
+> Mainly, I looked at gup-fast's try_grab_folio_fast/try_get_folio(). It felt
+> weird that we do so much speculative work on these folios. But there's a key
+> fact that makes this ok: refcount never overlaps with any other member. Even
+> in cases where it's a tail page, refcount will be safely 0.
+> 
+> Could this ordering be avoided? Yes, possibly if e.g. you had tighter pte
+> checks in GUP-fast. Essentially something like:
+> 
+> 	pte = ...;
+> 	page = pte_page(pte);
+> 	atomic_inc(&folio->refcount);
+> 	if (pte != ptep_get_lockless())
+> 		atomic_dec(&folio->refcount);
+> 
+> where you minimally touch the folio, don't require snooping around weird folio setup (the
+> whole premise is that, if the pte matches, you've definitely observed the folio setup; if it
+> doesn't, you shouldn't be touching it).
+> 
+> But it also doesn't fix every issue and it's flimsy and invasive to other
+> speculative users.
 
-commit 4da94744707b27a3ae1197bdd7127da4505dc5b1 upstream.
+Right, and memory ordering is a nightmare. With the try-get it's clear that we
+have a full memory barrier and we don't have to worry about the folio state if
+we make the allocator side also have a memory barrier when we setup the page/folio.
 
-V3D exposes several independent hardware queues (BIN, RENDER, TFU and
-CSD) but has only a single, global reset. A timeout on any one queue
-therefore has to stop, reset and restart the schedulers of every other
-queue as well. That makes concurrent timeout handlers unsafe.
+> 
+> Anyway, many words just to say
+> 
+>>
+>> Fixes: 47e29d32afba ("mm/gup: page->hpage_pinned_refcount: exact pin counts for huge pages")
+>> Cc: stable@vger.kernel.org # v6.14+
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+>
 
-`reset_lock` was never able to make them safe, as a driver-side lock can
-only cover the driver's &drm_sched_backend_ops.timedout_job callback.
-The scheduler handles the timed out job and its pending list around that
-callback, outside of the driver's control, so a global reset triggered
-by one queue can still interfere with another queue that is in the
-middle of handling a timeout of its own.
+Thanks!
 
-Consequently, if a reset happens in the CSD queue while a CL-intensive
-application is running, the global reset stops and restarts the CL
-queue's scheduler while that queue is handling a timeout of its own. As
-drm_sched_stop() and drm_sched_start() subtract and add the credits of
-every job sitting on the pending list of the scheduler they are called
-on, and as the CL queue's handler concurrently takes its job off that
-same list and puts it back, the stop and the start no longer see the
-same set of jobs. The CL queue is left with more credits in flight than
-its limit:
 
-[  327.302739] ------------[ cut here ]------------
-[  327.302744] WARNING: CPU: 2 PID: 43 at drivers/gpu/drm/scheduler/sched_main.c:102 drm_sched_run_job_work+0x238/0x4d0 [gpu_sched]
-[  327.302884] CPU: 2 UID: 0 PID: 43 Comm: kworker/u16:1 Not tainted 6.18.39-v8-16k+ #3 PREEMPT
-[  327.302889] Hardware name: Raspberry Pi 5 Model B Rev 1.0 (DT)
-[  327.302893] Workqueue: v3d_bin drm_sched_run_job_work [gpu_sched]
-[  327.302984] Call trace:
-[  327.302987]  drm_sched_run_job_work+0x238/0x4d0 [gpu_sched] (P)
-[  327.302997]  process_scheduled_works+0x180/0x3d0
-[  327.303010]  worker_thread+0x268/0x3e8
-[  327.303016]  kthread+0x140/0x250
-[  327.303022]  ret_from_fork+0x10/0x20
-[  327.303031] ---[ end trace 0000000000000000 ]---
-
-From that point on, the credit count of the CL queue is broken, causing
-a complete GPU hang and UI freeze.
-
-The DRM scheduler already provides a mechanism to serialize the timeout
-handlers of different schedulers: an ordered workqueue passed as
-drm_sched_init()'s @timeout_wq parameter. By default, each scheduler
-queues its timeout work on the system workqueue, which runs the handlers
-concurrently. Give all of the queues a shared ordered workqueue instead,
-as recommended by the DRM scheduler documentation for hardware that has
-distinct queues but resets globally.
-
-Cc: stable@vger.kernel.org # 6.15
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20260728-v3d-order-global-reset-v1-1-e47be838158d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Upstream tagged this for 6.15, where 35e4079bf1a2 ("drm/v3d: Add job
-to pending list if the reset was skipped") brought in the race. 6.12.y
-has had that change since 6.12.29 as a5f162727b91, so it is affected
-too. Applies cleanly.
-
-Tested on v6.12.121: allmodconfig W=1 build (COMPILE_TEST, DRM_V3D=m)
-of drivers/gpu/drm/v3d, base vs patched, no new warnings. Boots under
-QEMU/KVM; the guest has no V3D device, so the timeout path itself is
-build-only.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- drivers/gpu/drm/v3d/v3d_drv.h   | 6 ++++++
- drivers/gpu/drm/v3d/v3d_sched.c | 9 ++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
-index a15a17a4dbc6e..cf2b8f24b96cc 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.h
-+++ b/drivers/gpu/drm/v3d/v3d_drv.h
-@@ -167,6 +167,12 @@ struct v3d_dev {
- 	 */
- 	struct mutex reset_lock;
- 
-+	/* Ordered workqueue shared by every queue's scheduler timeout work.
-+	 * V3D reset is global to all queues, so the timeout handlers must not
-+	 * run concurrently.
-+	 */
-+	struct workqueue_struct *reset_wq;
-+
- 	/* Lock taken when creating and pushing the GPU scheduler
- 	 * jobs, to keep the sched-fence seqnos in order.
- 	 */
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index 2dd678fd86071..d5e48ad63f159 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -875,6 +875,7 @@ v3d_queue_sched_init(struct v3d_dev *v3d, const struct drm_sched_backend_ops *op
- 		.num_rqs = DRM_SCHED_PRIORITY_COUNT,
- 		.credit_limit = 1,
- 		.timeout = msecs_to_jiffies(500),
-+		.timeout_wq = v3d->reset_wq,
- 		.dev = v3d->drm.dev,
- 	};
- 
-@@ -889,9 +890,13 @@ v3d_sched_init(struct v3d_dev *v3d)
- {
- 	int ret;
- 
-+	v3d->reset_wq = alloc_ordered_workqueue("v3d_reset", 0);
-+	if (!v3d->reset_wq)
-+		return -ENOMEM;
-+
- 	ret = v3d_queue_sched_init(v3d, &v3d_bin_sched_ops, V3D_BIN, "v3d_bin");
- 	if (ret)
--		return ret;
-+		goto fail;
- 
- 	ret = v3d_queue_sched_init(v3d, &v3d_render_sched_ops, V3D_RENDER,
- 				   "v3d_render");
-@@ -934,4 +939,6 @@ v3d_sched_fini(struct v3d_dev *v3d)
- 		if (v3d->queue[q].sched.ready)
- 			drm_sched_fini(&v3d->queue[q].sched);
- 	}
-+
-+	destroy_workqueue(v3d->reset_wq);
- }
 
 -- 
-2.43.0
+Cheers,
 
-
+David
