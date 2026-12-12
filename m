@@ -1,50 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797082543;
-	b=08h838/Utx2zWuoG34b0atLfgxv03cPAnLv5Iu397KSnixct1lXJlZOHKF+XHrdQI9iU
-	 CIyOVvTari1/kFPWorhpUBeR+Jn/D3kefi7cHkY3tBkPqakYS13qEh5OcC/3+YVZgm+7j
-	 +lWLn09G4sKzPJC39uaZHdrCIYG+pXWUcU9i0HCwXJoMX2LYxgi8xumgwrxwG2Vfszd0/
-	 zEEfag85l/hGvnp2DGPpZ5tA0Liub6mwmSlrVvjVt1udwO9tyX7KXbKpDByVpVAV6ze8y
-	 sYkijo/sbHV/SeGVAyk4JmVTFTzenteM7/FIjWfr4DmLdWTuwB9nTfC3wPngPZsq5Ew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082543;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=ZVMYSM9KGixd2GNOrZzmq+OiimmueM3bNpEWbjKMtQI=;
-	b=qC2AUq2MjIyXDWBuhaVg+oc0vPaPxBiONwKfJ2u87BcW6MInsWbIW52TKYQNjhaVjOMR
-	 4Bh2O7In2WHq+ebP/py02j1hUKqQURw4+TvxJgw9iZNL2F/GpTusgbcUsuQBW/NGfoUqx
-	 XKqMrJeblNIfLGQTkM4tD/BxcOul7eM4txiDmBQwwngqV7uZoPhG5PJC93W0T/uoZ3vRy
-	 yOgMqTozJBdUZtCuLg2+zKWhGs1o1943kTcTlhXYqp4We//DUSa3mlhZM/wGwCV58l3ff
-	 fWqmJY43irtyAdap6ADVW0ilXXX10PNtdlpkCqTWjw8KqnqIwiOuAftcFUl4cmokp4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bFB+pqag;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797082880;
+	b=n20ASrfO9U29t5K9FXkdJRTPwU6x1oG+N8qBKKD1Uw39kFKqYo1MUwGKktevLOrcONaI
+	 c72NpSAjmi8RKAtMgrAdxif7ehGTKW9TbfxLfshbDDvYjoq308R2M8WzVSN+Uf9YBA0jC
+	 ctsAtRcIqyRXZQS9Ug4Sq5/btOI4N/nQAjMxSkABpbDeRc7tI4RlLDrpnWjdpYoDG6ZH+
+	 fPeh6P6LYCoxKmQ0qsZUroNeacQLf0ID1BVOoaDUCm5gCfCQlPa/9kybIEKxW/YdL/9Uk
+	 gj3Gz6rF4Svf1bBEXQ4T2a+DRSx/5l7uGuUlU2nXFXXPcLC+tKFesQ7rKfCYEuaJ5WA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082880;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hCL+y71tDMCXg92Y1Nuif4JkST8zh2BWehTs/xK/f/4=;
+	b=KiwBUu8xK4FFm3tagDXkz05K1lqYkIWiELECRTRnh2hg/NTynwxVRzz9kKjT2k/nIqeE
+	 bkojEiA6mhqZcIHOHJE9lM82I3CxlJtPPr6cogyRCTfjYbiMRBFORstuLuIkvKCR6xrNo
+	 V0tLFzjtrqbrx4WylR2Hh+84dG55rusRRqrr7zhctRm5Ff9qxnRYOWkbW8abAqmSiedmd
+	 A2jQQBSaJd32pK31pKKjreZ+C2JmWpSnOavy7rozuSejF+Dp2nK6cUVVW9sbTaKNalXea
+	 2MiBepENkk5sX8jH+X2N+PAfBni61el/2IxfVDu7x4V+sMDkH8aPXuOGltAF1RAxbFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nn3cIRw4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6E1606A32C;
+	Sat, 12 Dec 2026 13:41:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nn3cIRw4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797082880;
+	b=aYFmy45252aTyGrG3HkT4calc477afUQzFopPwpFK1cIxklIv3kBv6Gb92VBUesoOwuq
+	 bU2L5zUfgDP1zapfOg2bukWiVays8lMdVL5tlEjrPNKr+sEt7B3PpRyH26Ea0iqg90lXD
+	 cbO1S4kdldw3NIRaxUoEHKJ8eEBKpHiVVF/lBvAn7ku+WZMi/LiriOg455G3k5/G8MlRv
+	 H5sAgLnDGhAwjGUBKloh0r2YZ8F5vTU+NJKUfVicrc3KbmZ6+9rHmr9cpqIpVks+R3OND
+	 bDSId0gnhNhk/NBBuwZ4K0IImOTeWwkoIFfBL8/l1pnE8z5o5VE5jNU3GNfKKwnB9WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797082880;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hCL+y71tDMCXg92Y1Nuif4JkST8zh2BWehTs/xK/f/4=;
+	b=x9TaVXc/qvm4l86s1Nvqt5q8rWXZWhHPOFkyG9fbrnwPVBogMi8B/welDOlSRJH7QFSW
+	 HJ66DewAIdrrbAtTBNWkML9SGJOSjhMhMtrW1HXwA1zWo+/CH+q9PJy84fTOFeyz4mfhH
+	 XuXw5bBylwAvR+O2gOsfc/l9q2Khywrb80x7MPWJb/8qGQ88io69ohajTKT22f+e1/zzf
+	 7QK1yCEebPtYLU7eJevb33D1DPuLqc8DjHfrNXWGgQ1wcguy6dKEGFTgVmwXyt+UIB9pG
+	 glZExZJ0mYzXExm4qObY3MuZ361ilF22nskJEYmIgCRYQ7bb11ojsTekubEPlwXXM3w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E36606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 13:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E36606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bFB+pqag
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=ZVMYSM9KGixd2GNOrZzmq+OiimmueM3bNpEWbjKMtQI=;
-	b=bFB+pqag9ANmEz9tcp+2c69V49NinwJOOM8S7H+t8irzE0xEMI7upJlVX8TP8+
-	OhqA/3lqkBVIXXI2LYHiWeHodpx9N5hal0odwfPMbAyzQPYVctmxN2WmPmJVtc7X
-	ICbFZnMVJL3HG/FJu6e+qGHViZSYO31tvlFfkTpbc0Y+M=
-Received: from [IPV6:2409:8900:1a93:1297:e020:1c88:87f9:8bec] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgB3UJONTR1rKWDCLQ--.10215S2;
-	Sat, 12 Dec 2026 21:35:11 +0800 (CST)
-Message-ID: <16cac9b2-57f8-4048-a990-e3e969a31b21@163.com>
-Date: Sat, 12 Dec 2026 21:35:09 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 24AB61F01565;
+	Sat, 12 Dec 2026 13:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797082880;
+	bh=hCL+y71tDMCXg92Y1Nuif4JkST8zh2BWehTs/xK/f/4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nn3cIRw4kQIDjZqhA0Gy4tXyx1IVTptlLWzk8hlOs5U3o3Gke2/SP6MeApZdN2QiE
+	 GG2jkyiU0D3J6WyDI1AOhWgYSjSS9J3ccmVM8pIDpMK0MigU3yXyS1K1vRcD+W7Xqv
+	 2qID/xxPoUeRJd/d1bLRffD1cZfN9op+EJ/Em8xzsqx6mau9057eV4HRHq0KkXYnE2
+	 ncUVPA+bcD/pXpuZQEPaU3vIX9MbjDQdumW7n8KdzYG8YqQ3ndWH4no5ta3K7RfunO
+	 6iG/vAdEVbxcXlS7cxhMmXFJfIed/oTrTbTeVb40c/5x0ncjpqiMsTkbvrxWSByrDz
+	 ACq7btxh/RcZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A5DF452EA0;
+	Sat, 12 Dec 2026 13:41:18 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Sat, 12 Dec 2026 21:40:47 +0800
+Subject: [PATCH v2 2/2] PCI: Disable native PCIe port services on and below
+ Sophgo SG2042 root ports
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,87 +83,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] ntfs: do not consume delalloc reservations for
- compressed writes
-From: liubaolin <liubaolin12138@163.com>
-To: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>,
- ntfs@lists.linux.dev, stable@vger.kernel.org
-References: <20261210-b4-ntfs-compress-fix-v1-0-e47c6b90a93d@proton.me>
- <20261210-b4-ntfs-compress-fix-v1-4-e47c6b90a93d@proton.me>
- <179695136536.1302860.3681054584904657198.b4-reply@b4>
- <9fc7660e-521b-4b33-9687-6faaff523bf3@163.com>
-Content-Language: en-US
-In-Reply-To: <9fc7660e-521b-4b33-9687-6faaff523bf3@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgB3UJONTR1rKWDCLQ--.10215S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJry5ur4rJryfur1kAw43Wrg_yoW8Kr1fpF
-	W5KFs8Cr45Jr10yr9FkF18ZF40g3yFy343W3W5Xr9FvFn8ZrWIgFZ7Gr45uFyUurZ3Cw4S
-	vayUAa48WayYvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2zuZUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g+YY2sdTY9rggAA3D
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-b4-sg2042-port-services-v2-2-1743d0a56c9a@iscas.ac.cn>
+References: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
+In-Reply-To: <20261212-b4-sg2042-port-services-v2-0-1743d0a56c9a@iscas.ac.cn>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Lukas Wunner <lukas@wunner.de>, Manivannan Sadhasivam <mani@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Kees Cook <kees@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ Chen Wang <unicorn_wang@outlook.com>, Inochi Amaoto <inochiama@gmail.com>, 
+ Yao Zi <me@ziyao.cc>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+ linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ sophgo@lists.linux.dev, linux-pci@vger.kernel.org, 
+ Jonathan Cameron <jic23@kernel.org>, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082877; l=2887;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=v3D3RgEL/jUr0iQV6+W/zk1oOKjWgAqxD7nw+J47GSc=;
+ b=i5f/Y1EBaKa3/w64ww6cUfJ6K6/Qpxgl/sr9xb9+7wc4HJZe3TU/YC8VdSrkuoHM8CU73X4VS
+ 4T0qo2npmxFBEgpINh0uZTJdFJ29p/hPiMpEiftQ4WVyZrDPQpaiihz
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
+From: Han Gao <gaohan@iscas.ac.cn>
 
+The SG2042 MSI controller has 16 vectors. Each vector is one bit of a
+single doorbell register, so the controller does not support multiple
+MSI. The SG2042 PCIe host binding and driver provide no INTx.
 
-在 2026/12/11 10:08, liubaolin 写道:
-> 
-> 
-> 在 2026/12/11 09:09, Ernest Borowski 写道:
->> Hi Baolin,
->>
->> This patch makes the same change as patch 7 of your large folio series
->> [1], which you posted a week before this series. I missed it when
->> I checked the list before sending, sorry about that. The reproducer [2]
->> gives the same result with your patch alone on ntfs-next as with this
->> one. In both cases the compressed write no longer takes clusters
->> reserved for a buffered write.
->>
->> Since it fixes a bug in released kernels and your v2 is waiting
->> on my delalloc series, I would like to put your patch 7 first
->> in v2 of this series, with you as the author, and drop my patch 4. Your
->> patch applies to ntfs-next as it is, and my current patch 1 (patch 2
->> in v2) then only moves the fixed call into ntfs_cb_cluster_alloc().
->> I would leave your code and commit message unchanged and only add Cc:
->> stable@vger.kernel.org and my Signed-off-by. You could then drop it from
->> your v2. Is that OK with you, unless Namjae prefers to pick your patch
->> directly?
->>
->> [1] https://lore.kernel.org/all/20261203040352.1161120-8- 
->> liubaolin12138@163.com/
->> [2] https://github.com/xerrni/linux-ntfs/blob/03b1e1d92c03/tests/ 
->> ntfs_compressed_write_errors.sh
->>
->> Thanks,
->> Ernest
-> 
-> Hi Ernest,
->     Thanks for your work.
->     Please go ahead with this patch, I'm okay with it.
->     I still need some time to test my large folio series, and I will drop
-> this patch when I post large folio v2 later.
-> 
-> Thanks,
-> Baolin.
+portdrv allocates one vector for each port that it binds with at least
+one service. On a PCIe switch, portdrv binds bwctrl to each downstream
+port, so each downstream port allocates one vector.
 
+On Milk-V Pioneer, the on-board ASMedia switch has eight downstream
+ports below one root port. An RX 6400 card adds one more downstream
+port in its internal switch. These nine ports, the NVMe drive, two USB
+controllers, two Ethernet controllers, the SATA controller and the GPU
+audio function allocate all 16 vectors. amdgpu then fails to probe:
 
-Hi Ernest,
-    As we previously agreed, I have dropped the overlapping delalloc and
-  compressed-write fix patches from my large folio series so they can be
-  handled in your delalloc and compressed write fixes series.
+  amdgpu 0001:03:00.0: Failed to alloc msi vectors
+  amdgpu 0001:03:00.0: sw_init of IP block <navi10_ih> failed -28
 
-    On second thought, instead of waiting for your two series to land
-first,I think it would be better for me to post large folio v2 directly
-on top of the latest ntfs-next. That way, all three series can be
-reviewed and progressed in parallel. Since the large folio series will
-likely take some time to review  and refine anyway, I am happy to rebase
-and resend it if your two series are merged first and introduce any
-conflicts.
-     Please let me know if this sounds good to you.
-     If you are okay with it,I plan to send out large folio v2 in the
-next couple of days.
+With pcie_ports=compat, 7 of the 16 vectors are in use before amdgpu
+probes, and amdgpu gets past its interrupt setup.
 
-Thanks,
-Baolin.
+Set PCI_DEV_FLAGS_NO_PORT_SERVICES on each SG2042 root port and on
+every PCI-to-PCI bridge below it. No root port or switch port in that
+hierarchy then allocates a vector. The quirk does not change the
+hierarchies below other host bridges.
+
+Fixes: 1c72774df028 ("PCI: sg2042: Add Sophgo SG2042 PCIe driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+ drivers/pci/quirks.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 4a02fc80755da8888bfecbc7aded0c0804be95e9..c0feac1bb402edf60ff2281318141027cba8a667 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6596,3 +6596,27 @@ static void pci_mask_replay_timer_timeout(struct pci_dev *pdev)
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9750, pci_mask_replay_timer_timeout);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_GLI, 0x9755, pci_mask_replay_timer_timeout);
+ #endif
++
++#if defined(CONFIG_PCIE_SG2042_HOST) || defined(CONFIG_PCIE_SG2042_HOST_MODULE)
++#define PCI_VENDOR_ID_SOPHGO		0x1f1c
++#define PCI_DEVICE_ID_SOPHGO_SG2042	0x2042
++
++/*
++ * The SG2042 MSI controller provides only 16 vectors. The SG2042 PCIe host
++ * has no INTx. Each port that portdrv binds allocates one vector, so keep
++ * portdrv off the SG2042 root ports and all bridges below them.
++ */
++static void quirk_sg2042_no_port_services(struct pci_dev *dev)
++{
++	struct pci_dev *root = pcie_find_root_port(dev);
++
++	if (!root || root->vendor != PCI_VENDOR_ID_SOPHGO ||
++	    root->device != PCI_DEVICE_ID_SOPHGO_SG2042)
++		return;
++
++	pci_info(dev, "SG2042: disabling native PCIe port services\n");
++	dev->dev_flags |= PCI_DEV_FLAGS_NO_PORT_SERVICES;
++}
++DECLARE_PCI_FIXUP_CLASS_EARLY(PCI_ANY_ID, PCI_ANY_ID, PCI_CLASS_BRIDGE_PCI, 8,
++			      quirk_sg2042_no_port_services);
++#endif
+
+-- 
+2.47.3
+
 
