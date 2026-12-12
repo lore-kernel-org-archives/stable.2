@@ -1,51 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064332;
-	b=W0Rmbq+mpNorWyRdYVq+NDNU7s8z4BQykJKYNy+B7XHKrd/2SCtc3v9kE939ugY0SYGo
-	 r82Al9kmtyn0n6XleTqpJYlxb9hPXsvbK3/1wz7GUlO+2dAcOVH4vmgm+jqgRQ4IpnY3d
-	 a8RtXvym6oVbkOxHRUgbur8K9eUORvB8IMsH9nTNIV8sUrbeo2jXU50IMJjTdtOyU19Tp
-	 FfE4+dNUbr7dgrNZLC1rQBFBfwglyh0QND3S7kozmPTGtKibqm1sprDbpnErTrQMhG5eD
-	 qINAq0R0UJg/OkEgkcPNbTvTOfvlQ2HlDWb6WUpWQZN5S+6RWP4NbKL/MdH37SDWAGg==
+	t=1797064610;
+	b=lRtBAo42Ar6KPxvGxd4gAswRVUPTVqB6jks696yD4BgZL800ZLflfVJcUoLHoIhue9UI
+	 U90XrocVmddrXQVvXX2DofvGu810bhq5SHfrBxat2mdT0MdZrL64ZHkW5Z3c/AyjKkI2s
+	 jUyL16gXR+FnTuH4SdoOkQasPBrKAgKD7VM6u8olZWfYRYcyMQgmq2jgSHMMEQRB+Xci5
+	 G8VQlB+KYvPfzewZ/HG68T6Y6BRdJsE9rDrE27AXN+QrRF6LmsAu8PshDr2nOMSkE2MkX
+	 04/n84bADr7tCI8zPR4DfF/gZlpzzpOp7OC9JhnXYXCCMiCl1hzeILMvdZaNdBZMvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064332;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=IbKZ7xrsqeB1Rw0ek5dvhfQPzJvjuW6C8PzVW2bOwo0=;
-	b=jjX76OGMFgjJu/GCM9uBw/x6l6dGo8A0cXcHtT0hT37EqV5V2hgp0TENlYRF8O/eKMoP
-	 AZAD4QBWUm+6AYl5l/VnRzzsBMrOj5Ox6JDVmCIQ+q9LFbK20WS2eihl0ROT9scdcR3PN
-	 PzPJEvf5VRz69MI1wZcuxYEFRaSAsu5tM5mt23EgmSDHL9vT9lbUQQQv2OcFNjEbHAzIL
-	 vTkweq3JiFhpVHZQVEaYF8VV2Lzf0NxhkQ2P1s54ZJ/jRM4iP4AiXlM90ocMcsc2R1931
-	 JLhQER6oOJw4ciAoFpqfU5A/hCuZDS58KR0VxDAObFdBbEe5WSBOEkNsUpcfB3r19/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064610;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	b=W1qvOexaY9S8XyRAQHvI2nVzQKFSom5DoRChBirKEF5okNezZ/eTz8qTh7HmrxDvQtsq
+	 QHl3usAmQuNLr3BIzWKnxNbsJlgoi4QlKPGo0udAiIUwWnuaPSRIdRMBRLO74Lsj7GIE7
+	 n5owQ7HHeVuMJHrD3CNrVw5tfb7voX8DAhf00EeDxGigFENbOLEIEXvnB2GhdkOCU5FjM
+	 OPt3NMn1txfw0OxCCu71mTkFq0J4SXiJu4k6Mebh2dwwlPto19IIhj8Sh7g7Bd2IUvsFR
+	 jOl5BvDSq7VdxYGIa0931/p0bVB2aqotX5cgz/3FMnD89pPeqsIMR4zGqFXSJp4rMcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HyxTYDbc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B99D606A31A;
-	Sat, 12 Dec 2026 08:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72536606A31D;
+	Sat, 12 Dec 2026 08:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72536606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HyxTYDbc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03F1F1F00936;
-	Sat, 12 Dec 2026 08:32:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797064332;
-	bh=IbKZ7xrsqeB1Rw0ek5dvhfQPzJvjuW6C8PzVW2bOwo0=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HyxTYDbcZCkVF8bwTvf6q8P+eRdFhbV3Sg4yxVStt9zJyZHWC4/lwp+WMn7e/6Z/l
-	 j2VGQzNfkiwF+gvW4quyZXLyigs/bAnC+8gdEv6+ABdW9zkJVHEP047/cUlPC9kvkJ
-	 VJuVVIM4g228XXlL6SWtHiQJww+k+Ic0FMST2i0w=
-Date: Sat, 12 Dec 2026 00:32:11 -0800
-To: mm-commits@vger.kernel.org,vishal.l.verma@intel.com,
-	stable@vger.kernel.org,ritesh.list@gmail.com,pavrampu@linux.ibm.com,
-	joao.m.martins@oracle.com,dave.jiang@intel.com,alison.schofield@intel.com,
-	songmuchun@bytedance.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107030126.90894-1-songmuchun@bytedance.com>
-References: <20261107030126.90894-1-songmuchun@bytedance.com>
-Subject: [merged libnvdimm-for-next] dax-pmem-fix-unaligned-compound-devmap-initialization.patch removed from -mm tree
-Message-Id: <20261212083212.03F1F1F00936@smtp.kernel.org>
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=f5+mCRsH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797064600;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	h=From:To:Cc:Subject:Date;
+	b=f5+mCRsHqvpEEaA0XTciNu4zIx8r61/c++aIXix41tfarLNpErwFAQeDchEqZUcp9
+	 dsNUPlVvVgZRxIyXsIRrwZFbo37PnoypBc0F+iqFsZLnq+KS5WdCa0rBz0Z+g+Up0L
+	 yxoluoi8LtFkL4ENLv8YOxqtq1qahREsmsR3CEjw=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 92521CE4; Sat, 12 Dec 2026 16:36:37 +0800
+X-QQ-mid: xmsmtpt1797064597tjc93y67g
+Message-ID: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgzIvZUFpUiWrv7i2xokZQmjFmUFoIuWKbMwPU0UAj4kauvUQHur
+	 X89CQuD7SYPf3VgByoxRIxWE2KQV5rwJ341FOaEDsajHSPpeG9bMFdoninmRPvApnHUEEeKehMo3
+	 n95+vgWj5ZK/k2j+Y0c1YI8RVboKzQxHS8rdczuLYneYu9WMGDVVRYyHqoGArEVRgG8pIv7fpJJ5
+	 5Sc7vDgoOSDf+lBE1JC/7vYi6SVc8Omv+cCkQVqjiAD+psjVmSyFV8NIk691htLVxjHnbCJU5U91
+	 FMQGkUBgGIn9W8qyqTGvXK/iCNPDlPyTRZG+7CFIZdARLw9xyDeFuCaHJv8NzcMBBM3xAsEyMXi2
+	 As/7qJRiohxKm740Tw5m/hXftrWQ+vpkBmZO5w/8aZn/x7GQolJVNmUbUgDmpx6o68+P/HarfDqg
+	 X3w+ozdgl8XjuqBuNqzLfvFTdtRH/10XWV5zmw/RojYsvcoPxkpSxYJOC8zEGms/GTNGD9sc32L5
+	 zXBiCHoeZuDaHl6ck6NVxeweGeOeP0nu72lRe/C6HKbEm19LlzIpkGELRp3VPUXqbbRymNSyFS/t
+	 Xb3NW13EmsRwcP3Z6J17zJmP1SeHLfK9mnuj4ZIrEBbLYsWMF93s/ANcggDNV/uF7/tyrR9GIenm
+	 qixj1TdNv7JoLc6lP+BZ6HIvVMLbxKedpnNE0Vbw6n4BIUbM1IGBGAaZoz+Xblbo8aOub66RVOIe
+	 qve6YIMXhA6K0IA3I0hjCyPcApZZMQenBdWfQ8kgnKhYJmuOA+aNm+6gXLi6HaCqM7UTuyiT+L5v
+	 dnvaZqMkT2VexorwVB94+MzyJTc4HA8Wu8iLPtcSu96yMKN/W/0ec8XE5Pnbqabtd8xQgY0oVO27
+	 lo1u7Us0pl3aXr6HOfJbJpwDJf7oa1oPi8jVBv4RkEApHxYBuflZzvfVEG1i+7QHhUTwXYLZzFLV
+	 UX31HiBRVc436qzyrYL6M4qpZNiDkO9Nsuigd48KKZjYdPD2z+cXLq+Rxj18QB5IXUBRkerq8feY
+	 RGcxqoMMlDAeqIgQMyhtebICrf1L1DOzFdBJdnUVWpvpUgANr4yQO4mECFUMShEY4+OLuzmg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the DMA buffer
+Date: Sat, 12 Dec 2026 08:36:15 +0000
+X-OQ-MSGID: <20261212083629.1113216-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,105 +85,79 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+ast_udc_remove() calls ast_udc_cleanup() before devres releases the
+managed IRQ. As a result, an ep0 setup interrupt can cause
+ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
+after it has been freed.
 
-The quilt patch titled
-     Subject: dax/pmem: fix unaligned compound devmap initialization
-has been removed from the -mm tree.  Its filename was
-     dax-pmem-fix-unaligned-compound-devmap-initialization.patch
+  BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+  Write of size 2
+  Call Trace:
+   <TASK>
+   ...
+   __asan_memcpy+0x3f/0x80
+   ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+   ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
+   ...
+   ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
+   ...
+   __handle_irq_event_percpu+0x1a7/0x6c0
+   handle_irq_event+0x65/0x100
+   handle_edge_irq+0x235/0x4c0
+   ...
+   handle_irq_desc+0xb6/0x100
+   generic_handle_irq+0x2b/0x40
+   free_pre+0x98/0xc0 [l207_udc_env]
+   kprobe_int3_handler+0x2ab/0x340
+   ...
+   do_int3+0x28/0xc0
+   exc_int3+0x1bd/0x3c0
+   asm_exc_int3+0x3e/0x80
+  RIP: 0010:ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ...
+   ? ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ast_udc_remove+0x8b/0xc0 [aspeed_udc]
+   ...
+   </TASK>
 
-This patch was dropped because it was merged into libnvdimm-for-next
+Call devm_free_irq() before ast_udc_cleanup() to unregister the handler
+and wait for any running instance to finish before freeing the buffer.
+Do the same if usb_add_gadget_udc() fails during probe.
 
-------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: dax/pmem: fix unaligned compound devmap initialization
-Date: Sat,  7 Nov 2026 11:01:26 +0800
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU using a simulated
+device and interrupt injection. KASAN reported the use-after-free in
+all three runs with the unmodified driver.
 
-Static pmem Device DAX namespaces reserve space for namespace metadata
-before the user-visible data range, and may also include padding needed
-to satisfy the Device DAX alignment. __dax_pmem_probe() adjusts the
-dax_region range to start at the data range, but the dev_pagemap range
-still starts at the beginning of the namespace.
+With the patch applied, the test completed without the use-after-free.
 
-That is not valid for compound devmap mappings whose memmap is stored in
-system RAM. Compound page initialization requires the start PFN to be
-naturally aligned to the compound page size, because the head and tail
-struct pages are initialized according to that geometry. If the pgmap
-starts before the aligned data range, memmap_init_zone_device() can build
-compound page metadata from an unaligned PFN.
+ drivers/usb/gadget/udc/aspeed_udc.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The resulting struct page layout is inconsistent with the Device DAX
-mapping. A later mmap fault can then resolve the user-visible PFN through
-invalid compound page metadata and hit a kernel panic while inserting the
-DAX folio.
-
-Fix this by rounding the pgmap start up to the Device DAX alignment for
-non-altmap mappings. This gives compound mappings the required naturally
-aligned start while retaining full-section vmemmap savings when the
-original start is already aligned. The altmap path remains unchanged
-because memmap_init_zone_device() skips the altmap reservation itself.
-
-Link: https://patch.msgid.link/20261107030126.90894-1-songmuchun@bytedance.com
-Fixes: 14606001efb4 ("device-dax: compound devmap support")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Closes: https://lore.kernel.org/r/wlrkqqvg.ritesh.list@gmail.com
-Tested-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-  Link: https://lore.kernel.org/cxseojgn.ritesh.list@gmail.com
-Cc: Vishal Verma <vishal.l.verma@intel.com>
-Cc: Dave Jiang <dave.jiang@intel.com>
-Cc: Alison Schofield <alison.schofield@intel.com>
-Cc: Joao Martins <joao.m.martins@oracle.com>
-Cc: Pavithra <pavrampu@linux.ibm.com>
-Cc: <stable@vger.kernel.org>
-
- drivers/dax/pmem.c |    6 ++++++
- 1 file changed, 6 insertions(+)
-
---- a/drivers/dax/pmem.c~dax-pmem-fix-unaligned-compound-devmap-initialization
-+++ a/drivers/dax/pmem.c
-@@ -51,6 +51,12 @@ static struct dev_dax *__dax_pmem_probe(
- 	/* adjust the dax_region range to the start of data */
- 	range = pgmap.range;
- 	range.start += offset;
-+	/*
-+	 * When the memmap is stored in RAM, compound page initialization
-+	 * must start at a naturally aligned address.
-+	 */
-+	if (!pgmap_altmap(&pgmap))
-+		pgmap.range.start = ALIGN(pgmap.range.start, nd_pfn->align);
- 	dax_region = alloc_dax_region(dev, region_id, &range,
- 			nd_region->target_node, le32_to_cpu(pfn_sb->align),
- 			IORESOURCE_DAX_STATIC);
-_
-
-Patches currently in -mm which might be from songmuchun@bytedance.com are
-
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1472,6 +1472,7 @@
+ 		return;
+ 	}
+ 
++	devm_free_irq(&pdev->dev, udc->irq, udc);
+ 	ast_udc_cleanup(pdev);
+ }
+ 
+@@ -1573,6 +1574,7 @@
+ 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
+ 	if (rc) {
+ 		dev_err(&pdev->dev, "Failed to add gadget udc\n");
++		devm_free_irq(&pdev->dev, udc->irq, udc);
+ 		goto err_cleanup;
+ 	}
+ 
 
