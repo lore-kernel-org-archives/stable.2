@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059584;
-	b=H++wHOQo5V/MXnQKTguVTkgFqCQan9aoIGj/4xyR7OYwG5YnraM5eznhihQ8CkSFDeuo
-	 yKTI5l4p8dP++URlXPleZTwJ2OwZTX1gG6In1r0RRH8I/gZvV0OkkNRxB5WbfUDsdJV/A
-	 fNVilEBby8nkg6G7hxvq9NJtV0diXquEq6mlte1wBRIaziv3iL61OAHThOdnh8rm4Fzyh
-	 q3NCg0Po871uWld++vguOj3MHBlhwR5XpyadVYQNT3veeNvOZMliN6daiVvR555zAdd36
-	 nKrqcl5Uc6WMcl5FVuCNcPGRqsQBHlJW3LxPFsM7SalnPynScpWOuC6v11pFkWYxZpg==
+	t=1797059592;
+	b=gaMOLEj/ywZSh4Uq97v24DXH+EQXq8hb17r+Z0CNP1jBg/R9sgNPrySL94J8LsGb0DPu
+	 +LG6tgq+shpkmRVk0/C1Ovj8d3fqZY+bpL52ENgg0Qt2pawuF4PQx70FqrQtE71hyXVQU
+	 0yManIMRaMT2KPWTORPAHU/YYQckmxs0t2XfooA2WkNCY7d+/AJNVTJTmyw4a9ecHMtMY
+	 jx34plj7hyCGcRQsvArBwb9XpWeUX6ysaPRTPFMmp2pQnXEE2uGvjFetSHW84BtFgRnm4
+	 PVnAR31DZJgPWKFqpxnDhphtZvN/riVlhlOwJkDV322YM73TRQRAU2fpghQmcWzagzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059584;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=V66ELV+IreaaVG0mWaYTZmk3UZ3h+AhtTCd/x5mf8uA=;
-	b=qPE6yWNAlkXHLYzMnvj1Z3RjGLnxaVzSntTQavUo2HPeCa02FMmSTa2K2BQ/6Bhd6TK6
-	 l91ujg/VrMLaVIbDTzCzUVT++GppftjvC/iO8uQitTYvFuy4aBcu9p92vALymyOC6yrrS
-	 s//TlMuVkut1Y1V4oaHeejVzyosD/XyE4SHxaf3Xbneth6CYst/dqokNK5oHuwngTE1Ng
-	 251q2NXVPFZ6f7Dp4gllbnW1Fkordk5FNy4fyRGPdHtW1HzXXLEJM7enGXhQkiyj0J52f
-	 rJW0jI1euRBu1UyuSRG04sPxHYGGrDz7ZQbvuXzS18dx2nIsXDljIovn6Vr63bTz/CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059592;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
+	b=e6EuAfePQAUn7XDrNLkVLVrB0/RNIQUKnZWct3zDszWCTahu4bZjMI4qjgikeKWHrSCX
+	 BitIjmJoHHO1A2DQ4UTNYluhpKEyxR9LWGvkdjBgAM2qSxHkc2Xct0x2Ufud9Iuzng+J3
+	 KVGDC+SWCYFBspcJ8ip+Mxb3YW6ExT5WZV8YSN8roIuJp7b1IUvaNbtwXHfsEI+Umxaoe
+	 pIx2X838ojOd3/U6/N+T80lNeZfWnY0+nUcAS5WZebyt4itjGGua+PWa/nePNKGejBt9J
+	 GhYaxq2CRA8DAxrp1x+uv5hTCJ4dF0D2PXZrNO0RJAYIHaDm7qx3veZ0qsKs5KK1xXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB1FD606A31A;
-	Sat, 12 Dec 2026 07:13:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB1FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=V66ELV+Ire
-	aaVG0mWaYTZmk3UZ3h+AhtTCd/x5mf8uA=; b=6DdaN7T4/Hi6IpxobzS8qOkig8
-	5Mr90gf/J92qB5qba5ROTTDHo7IpM/u9rYHFHzoRUsDgO5xTKh2cnJYMmnG1Hgwr
-	1Cm+bveUbv5G+nEdkCJ78421UgQZqX8Mu7LZbzGX6CJsuM9UQZPQKnMq6WkJLx5h
-	94LFXUpZNA0uhUbOI=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBmi5Hq8xxrBMonAA--.28665S2;
-	Sat, 12 Dec 2026 15:12:43 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Rasesh Mody <rmody@marvell.com>,
-	Sudarsana Kalluru <skalluru@marvell.com>,
-	GR-Linux-NIC-Dev@marvell.com
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0AF606A325;
+	Sat, 12 Dec 2026 07:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0AF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797059578;
+	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
+	h=From:To:Cc:Subject:Date;
+	b=ID82JeBc7BoB8YU3ZXgtkErsCg3xoQCv4kv9p8PvuS4heZItTNi86co2bOkameG/w
+	 T86xDttgSesVoRnId26SaDWlxhigUUX9JrsIGhPQmvp6D13erK1iSw7AtMXnKimOur
+	 SQE/IgHROIvqu+FEJ9vZJ4FOcLxjLVfgGIGlueD8=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 33783EC2; Sat, 12 Dec 2026 15:12:55 +0800
+X-QQ-mid: xmsmtpt1797059575ty9p8zhpb
+Message-ID: <tencent_D7773C06715D3F78903D601C3A4EA200D808@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5TUWv5YYR5pFwN6a0o5YpOACA6Csuv+otczXj4ajjeGMCUWbfpp
+	 udAdpXVcgszYghCYnsdyEavu2oC1G4btFRjvNqkNCf4Ei0gVDjJNA/6KCT4/E3ZssoP9h0KIDmr/
+	 Wio09j+EWN8km99ORCUQskTtTJcTrG/th5Gp65v8cA5NzkaJ/r5cCfDoB6pcb3TluFD+BnHUQAv9
+	 hvdWG5H+rUgi55YFluiGrC+qM81KJaXqaUvvG/azxeOuKwC+3SfI+vbAkHXLFOwqFviYoYeuABYu
+	 ErlcujLuD9XsJn5hUaIYJRzDrIIh+FKj4dcFdxyzF0JYbofWQiGlxIMeN2QEhXDr4ehm0Uxw8D+k
+	 dtPYEOuPJ0EAKuJ7QO+1DsJ7hOwqlG5oJwhHtPNYea5cldF4TAIeo1aNKLYoRaLPOTfTSiIHwYwa
+	 lGzx5ro+8fT/p/CwNQ0ZRMaPSwygIz12HFXb4Dk46Kpy1iFFHaIfrAvfCn7ARg/HmrtzgusyYpsL
+	 4HD9La4J8ZOUAtKeEwCZS4RybvDvzQta+NEjCRbr5NmlNqgIraPl10Uylan6cTxbTV0x/V1VApnL
+	 cUWStPw4URn+iqKhD7wB6c5AesB/DGYmfl75u3IRnF/0kp0IorPkl6g3Swcp/Wm4Gp2caH+oaq6F
+	 JEuqBPkh+Nw5B0F2eh8TZnVDVqIYDI4SPEzYBj9wpMPSadf+yePfiNp9XPzjaj9l3Aoib0VRzKLE
+	 4VOkXb9GI9kOKPoZcef+6mMshWRX0Bg+mJEnh5wY+liT3E9OVgNxtu4VNab7jC7A1wzLmu8sJE6w
+	 znm+SxrGcCrgYZmd902IAbFUKNgAe81s8ntUbUbkMPHI6iXuN4AAM0PcMCdxOfo5IFW7D3oUylp+
+	 LILRpMCwQyv31Vvvji6eWCmtLxkiXJPJXCbKShyJHubr8eGnGkO6pwcjIPFtIRRXwukv+MxG8Eui
+	 jfEa16AJ0wv2ZsFVou7yUUXMI87lCbpzUjGofoxZmJL6sE3NnTmbVuXlrF+RTv2WSuQnQY4khwCC
+	 tg7Xd9XZ0M04JiFMGTrlr/viJhzqT2E5iNTlkQm1Bt0FKf3DN4aNZJ+uTRvCmmcixQDEQVRqkuZH
+	 boFDC5
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Peter Rosin <peda@lysator.liu.se>,
+	linux-i2c@vger.kernel.org
+Cc: Phil Reid <preid@electromag.com.au>,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH net] bna: Keep debugfs accesses within the device resource lifetime
-Date: Sat, 12 Dec 2026 15:12:41 +0800
-Message-Id: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: muxes: pca954x: Free the parent IRQ before removing the IRQ domain
+Date: Sat, 12 Dec 2026 07:12:14 +0000
+X-OQ-MSGID: <20261212071214.541403-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,121 +82,48 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkBmi5Hq8xxrBMonAA--.28665S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr15XF4rZFyrAryxZr4xWFg_yoW5Kr18pa
-	n3uFZ8GrWkJr4Igw15Aw43tFyrCa97tF4UGrWxuw1fZwnIkFySvr18tFW8AFn5ZFZYyF15
-	JFyayw1UAFWDJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBjb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwI
-	xGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480
-	Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7
-	IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k2
-	6cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jU_-9UUUUU=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUFCWscDt9TwwABs8
 
-KASAN reported a use-after-free in bfa_nw_ioc_debug_fwsave() while
-bnad_pci_remove() was tearing down the device. The debugfs callbacks
-can still access IOC buffers and registers after the driver releases
-them. The same ordering occurs on probe failure.
+pca954x_cleanup() removes the IRQ domain before the managed parent IRQ is
+freed. A concurrent pca954x_irq_handler() can therefore resolve a mapping
+through a freed irq_domain.
 
-Publish debugfs only on paths that return success, including the
-diagnostic path taken when bnad_ioceth_enable() fails. Remove the
-entries before releasing any resources in bnad_pci_remove(). Keep
-conf_mutex unlocked while waiting for active callbacks to finish,
-since the driver information callback takes it.
+Free and synchronize the parent IRQ at the start of pca954x_remove(), before
+pca954x_cleanup() removes the domain. Test the domain pointer so chips
+without an IRQ controller do not call devm_free_irq() for an IRQ that was
+never requested.
 
-The reported access and free stacks were checked against the driver.
-The fix was build-tested on x86-64 with allmodconfig. It has not been
-tested on hardware, against the original workload or with selftests.
-
-Fixes: 7afc5dbde091 ("bna: Add debugfs interface.")
+Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- drivers/net/ethernet/brocade/bna/bnad.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with KASAN and
+CONFIG_DEBUG_TEST_DRIVER_REMOVE enabled. With synthetic IRQ injection,
+the unmodified driver triggered a KASAN slab-use-after-free in
+__irq_resolve_mapping() during probe-time removal in all three runs.
 
-diff --git a/drivers/net/ethernet/brocade/bna/bnad.c b/drivers/net/ethernet/brocade/bna/bnad.c
-index 55dfd48967851e523b4107d02c3b1564b57d569f..8f6b4b33b4dd416b7f091dc2b02797cf76112629 100644
---- a/drivers/net/ethernet/brocade/bna/bnad.c
-+++ b/drivers/net/ethernet/brocade/bna/bnad.c
-@@ -3638,10 +3638,6 @@ bnad_pci_probe(struct pci_dev *pdev,
- 	/* Set link to down state */
- 	netif_carrier_off(netdev);
- 
--	/* Setup the debugfs node for this bfad */
--	if (bna_debugfs_enable)
--		bnad_debugfs_init(bnad);
--
- 	/* Get resource requirement form bna */
- 	spin_lock_irqsave(&bnad->bna_lock, flags);
- 	bna_res_req(&bnad->res_info[0]);
-@@ -3686,7 +3682,7 @@ bnad_pci_probe(struct pci_dev *pdev,
- 	err = bnad_ioceth_enable(bnad);
- 	if (err) {
- 		dev_err(&pdev->dev, "initialization failed err=%d\n", err);
--		goto probe_success;
-+		goto probe_success_unlock;
- 	}
- 
- 	spin_lock_irqsave(&bnad->bna_lock, flags);
-@@ -3731,11 +3727,13 @@ bnad_pci_probe(struct pci_dev *pdev,
- 		goto probe_uninit;
- 	}
- 	set_bit(BNAD_RF_NETDEV_REGISTERED, &bnad->run_flags);
-+	goto probe_success;
- 
--	return 0;
--
--probe_success:
-+probe_success_unlock:
- 	mutex_unlock(&bnad->conf_mutex);
-+probe_success:
-+	if (bna_debugfs_enable)
-+		bnad_debugfs_init(bnad);
- 	return 0;
- 
- probe_uninit:
-@@ -3752,9 +3750,6 @@ bnad_pci_probe(struct pci_dev *pdev,
- res_free:
- 	bnad_res_free(bnad, &bnad->res_info[0], BNA_RES_T_MAX);
- drv_uninit:
--	/* Remove the debugfs node for this bnad */
--	kfree(bnad->regdata);
--	bnad_debugfs_uninit(bnad);
- 	bnad_uninit(bnad);
- pci_uninit:
- 	bnad_pci_uninit(pdev);
-@@ -3779,6 +3774,8 @@ bnad_pci_remove(struct pci_dev *pdev)
- 	bnad = netdev_priv(netdev);
- 	bna = &bnad->bna;
- 
-+	bnad_debugfs_uninit(bnad);
+With this patch, the pca9542 test completed without the KASAN report
+or a devm_free_irq() warning. The pca9540 test also completed without
+that warning, even with an IRQ specified for a chip that has no
+interrupt controller.
+
+A reproducer is available privately on request.
+
+ drivers/i2c/muxes/i2c-mux-pca954x.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/i2c/muxes/i2c-mux-pca954x.c b/drivers/i2c/muxes/i2c-mux-pca954x.c
+--- a/drivers/i2c/muxes/i2c-mux-pca954x.c
++++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
+@@ -677,6 +677,10 @@
+ static void pca954x_remove(struct i2c_client *client)
+ {
+ 	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
++	struct pca954x *data = i2c_mux_priv(muxc);
 +
- 	if (test_and_clear_bit(BNAD_RF_NETDEV_REGISTERED, &bnad->run_flags))
- 		unregister_netdev(netdev);
++	if (data->irq)
++		devm_free_irq(&client->dev, client->irq, data);
  
-@@ -3796,9 +3793,7 @@ bnad_pci_remove(struct pci_dev *pdev)
- 	bnad_pci_uninit(pdev);
- 	mutex_unlock(&bnad->conf_mutex);
- 	bnad_lock_uninit(bnad);
--	/* Remove the debugfs node for this bnad */
- 	kfree(bnad->regdata);
--	bnad_debugfs_uninit(bnad);
- 	bnad_uninit(bnad);
- 	free_netdev(netdev);
- }
--- 
-2.34.1
+ 	device_remove_file(&client->dev, &dev_attr_idle_state);
+ 
 
