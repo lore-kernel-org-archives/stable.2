@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092456;
-	b=sroY7Rg0NDfmiK6A7YG5Cd4xI92/rUlDHnKwbVvUByAdCoJkKyrenSoXLydbdkS8xxmp
-	 yRrvMxRIfe3nXmlYmJOYdIdG+zvDqIP0/I7NCxsFoH68SHuoCShAvp0wa4mzeG7YdZBSh
-	 9rjaaudo7PMgV/wG+B9pG/MuO5+HQeCN019r2hIFsH0FucKx6/13mk6hj9gIVEOevQjKx
-	 YycHgAG+t7y3X1yg3eFPD6LezzNI8hCo0Q5ASMoprSy1cI/VGLQ2ZBQtRG6LsVxmQBUO8
-	 2kYR85fJ0UVQRL2RsGkUhxrPPq5ahDZOx+uMIxibhWBgOzJw+/EISNOq6WyesInVLow==
+	t=1797092620;
+	b=SuelCvcJidK6HfC8jy8wVKOfx57yZ+xXkaF3Pv3wrqi2p3ZGRfV9l2gqAQSoXBe4G40D
+	 mgXBiAF4O8M6poa1HiUAzqdBixETlzn74OKXUq2vpBU+lJvkQDaO/BN+HRxQwfsgWi6+W
+	 yxlJ7kMabKGM3lrBHh6DKlWxfsTtT4hb6p4e3+Xy+T6x0R58Blsst0d9rlrNMljCLL6fJ
+	 VheYDPi3QMX3iDgSh8CLwWvh8tPfz/tNSU2jTlxlkR+7TCd6ledHsbyQ3GUyBTdBPMDli
+	 1KXXA3b5V/bJenmYnLNKBAmusaDtODP66HNA7lgoCpgBWucvfZsPD8ZZO8V91VzRHQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092456;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
-	b=x6KHcaTiuQSfJQjpxoJ8btjQmckz1wSsRatqPloMZbzdsM1S9aB4LrJToMqhP39Y5cSv
-	 jZOKAcpJ4Oj/MU3UFxvBxSCxOSxD7NcVS3vPFFyCxpsYK0Y885LhKCxwHECmp8cPU3AWD
-	 J6b8hT7jpwl/KkJRGWQRnKiQ7UXG4OfO3qCwBXH7S8SF3m5PzJ/VAGaeM8XKDD3eALN28
-	 6wyRlWeN0qonrqEADe/qIkPSehbNKWJsOce02ahc7hKtWX5E4JWdPxc+zcLn9hn0joYFe
-	 w0ziADLAvqMqflr/urmDYmrsJ5zPIj34ZCTgARUWhNhfsGvFGgE5WAFBaeOOS/6Hltw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092620;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Date:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ;
+	bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=;
+	b=pGh35fCzjXTP0kd+YvNioZ3+P6RKSnnPjaOsSVBt3llBsXjb5PpYxvubyb7SX/s3ReLp
+	 wUIiOOzahkEz8MJ2ylT0OFv4NzSBqvY1AaXr1tjXcyyO4zowULyAJo5YHzzKTYsohXofX
+	 V6GuDZrRSBlpYtRK1dzPMnY54jyOCPN22h95UoAkEwPJ/3fDOH8gvo1MqwByzEzWoYEOB
+	 qJxCBY293kJI0iaM9QY5pwspo7aaP7WhRtdR4GhN1ydby5xuV8WzgTQYjSLwP+9ocYBqb
+	 /qq5GmGiAlnpcuGk2kvinqIn9CdxD4ieKcLbTL3F7yDTneH7f+76telqGzYBWzE6+aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaumeteruel.com;
+	spf=pass smtp.mailfrom=jaumeteruel.com;
+	arc=none smtp.remote-ip=57.103.67.94
+Received: from outbound.pv.icloud.com (pv-2006j-snip4-1.eps.apple.com [57.103.67.94])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8AE9606A31D;
-	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6py7RgB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5F01F00936;
-	Sat, 12 Dec 2026 16:20:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797092455;
-	bh=uYg4dKsTvHZjpm/jSrlWP49GrSCzlwB1PD+MDZOgQW0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z6py7RgBITTIELeZF5Q1RCPNt/yn4AoCIAKjUuzPEIlISpEFGWnV0BloBdkNqXyNg
-	 MQpHkVGTcv2Cp1Z2kNiZ04jkLzwqv7ZalqXxJrZv4xT2FJxhFlRFG+a7TpL3VoZkaK
-	 6v5TypuFCl3QeCqCqXh8V2ADBr0bsnMFDjD4dkSflCYMc4bJgrvp14D2cGG3MaQNaZ
-	 CeEhv3kWRVkkCIvyZVkkMoamhl06H5ZK3hIKY9cN4fR/MH8CuNCLWcSy+sC+82MO4w
-	 HrZ1ybDM7htHrzPRVHYQavZsLSXEivKcuG6+nAbXL9OsIB5hiszIVf3jjDpZ1yPXT0
-	 k5UlZ4SUlGx9w==
-Subject:
- Re: [PATCH net] net: ethernet: sunplus: set mac->comm before register_netdev
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 12 Dec 2026 16:20:54 +0000
-Message-ID: <179709245477.3148.6764702257175766674@kernel.org>
-In-Reply-To: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
-References: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E915F606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 16:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E915F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jaumeteruel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaumeteruel.com
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPS id 71FFF1800576;
+	Sat, 12 Dec 2026 16:23:31 +0000 (UTC)
+X-ICL-RepId: 01a26b11-14d4-7f10-890f-9748474c1089
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaumeteruel.com; s=sig1; t=1797092614; x=1828628614; bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=; h=From:To:Subject:Message-ID:MIME-Version:Date:Content-Type:x-icloud-hme; b=NlLyDb3RzoPJetI95+PJqTHVON4d92SRO6SXAxf2r31m4m/r1gem05G4iosxtOUHog5/0nY6gmBtCjOW3qDPEN/xps5tAb5AGNlJFbBT4Lz3MrAdps8AcRTdpFmactsE897rXZbnSQg+U1gxdBIL/hsb4UFf9C/EaoliN5tLmn5KSTdUv9QTbnJH2UFy3IKZvD9Wyuwi++lvWz/AXG9u731fqZWXbVAVgugGtV04C1KECMfIWP6ryZDsKCKVyGpcudUnSKIo76M4uM+v7mm/3C1RiluyIwrxRDrb6dRmrWuHAQRzj/kRCqvI1/2HqXpTHcOdXLQZwxz2YMkGYX0pMQ==
+mail-alias-created-date: 1630005967825
+Received: from [127.0.0.1] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPSA id E203F1804803;
+	Sat, 12 Dec 2026 16:23:28 +0000 (UTC)
+From: "Jaume Teruel" <jaume@jaumeteruel.com>
+To: adisveletanlic@proton.me
+Cc: johannes@sipsolutions.net, linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, stable@vger.kernel.org
+Subject: Re: [PATCH wireless] wifi: iwlwifi: mvm: fix self-deadlock in
+ WoWLAN key programming
+Message-ID: <hylki-VTpibSnwJgR9Mdq1Yy@jaumeteruel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,222 +56,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 16:23:26 +0000
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfXwGZ8nOLkuUCy
+ kvL6ysEG1DAIWUw3GTgejYiZthaRDFBJU0JFNPcHYOzjBcall9nbKQOGCRxbBEdTjU+RGCNjrjD
+ MnvDgPIzQHxCz8+MWyijWo/tB5EA6dIX0lnfHVZ+XuWIQ+LWNWTYOQkZExVD0yN/9vUqudOm3Ti
+ 8NvuNyb/c6puRoPPHnHfVxJeSSUVTb098c1bkmOuclkl0fgX8BCSyfM75UHdhFIyJBQKFioCp+6
+ vWg5QI8BOBHMctPahifTrUuCBBEej9H6R2wisxWhY3pGPShS4QmErmDLBWecUf9tutH+PtMsW/0
+ g8yT931eXkbGHFPfAtuqHYc0jt7g3HTMNE3jfDTNspKd8JxnE/x8Pg7sEyoOIU=
+X-Proofpoint-ORIG-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
+X-Authority-Info-Out: v=2.4 cv=ANlVMUku c=1 sm=1 tr=0 ts=6b1d7504
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=LARLWQ_3gZdgqLtsqUzo:22
+ a=n9WyvEjyoGh_mO5Rr4sA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfX5Cg9rpcUkXWV
+ 7dRLB9PmwBw9FnA1rnbpb8EqlX4DaoRL1FvvJXWxjQSj6IxhuQoNKvYO3f1bidnp/2A6rgljCeg
+ tFvXMLmhOCfwIO4bR25YF4V3FWnss/U=
+X-Proofpoint-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
+X-JNJ: AAAAAAABKmokHvjDFEts/dE+QnOFJ0x7lDYoUuLHh6eGwA1PHYpnZaoaODpDrxkyJBVEtZ
+ Pco0nbwTqIWLYWo9FoFWmzepGVABTfo/zT5lErXscpNIqjv/ykwixneaMjrFKP+lkegQ0O
+ uaHAdsYWkNm3lRkU1Kv+iylPj4rwcp7+921fnbna4kohCbFJvQhI2vENBh8Aion3aFczPL
+ qlX/JjSvjUbxvZ5QS/gf4DuyZ09p3PyTa0hUSFA02d/AQNYeh1Ng8DaW9vjuclp1dIUez+
+ aqxPzg3qqVcrmy2B3C3J6UPvM6cizeHd2hGrKPFLG4JnDtevFp5uw6UOlkrSZ/X16lMk2V
+ dkfHH2k9+AZbCdpV8L1Xsjfq1xu40DFf4SVskhLm2I0ln7pMJdW4pMf9gnzPzkPuR+fj0N
+ SBKGgJfoXqWjm6WvT01YdB6OMat/blKci511ehoieM9zQKZiTNu4WiwjVdONa+exeTEcnX
+ GEh1hpvRUHbDY07NkmW0AoYVTAe8FOQeWRQ2ozoalKoD7LN/fvacMwzHSlH4djmRT1mmgv
+ X/Sh/3SwonxPH4s1EWwEVBhoOPGnH7ri3IVWaHlZLZCI2j3H3Lrias9388WvoiqBmRLWPF
+ rI2T5P2Dya1alXdkfrrArvH+ZGnfxzS22VEcpSAgrGe2g8l4V3cJ+Da9sutPXNVzFivFUB
+ zaQfIgOa8mAUsdmFoRONIQgCC27me/PLryCHDbdG4ZEooaumlfJigy7Z3spRYn0MEhBRba
+ ZUiReWLY9SD5AXnhvcj2VE+igXHDboUcpwijhoz4b1YaSdpZ3Qb0rmYMr6o++dIuh+9/vt
+ ceFaws3QE26/vncNqqbrf8/gUT2PNM+rrcb0a93oE17nvvQ5qzo/EsKL1lZILxjC18JWMZ
+ +WzPlwQOkoN4qk6AqT6bfWPJTTvTMI2QKQfjf8bCph8RxdR2NqAffMFousT3NlX1orMyoH
+ 2cvrfsgty7VDDSwBcunq+LSnXHVE8qFs4uBiOm1XTXCWlZsrjUPR2c1yOdByTol9b7hRAK
+ AOlUFwvDKKswK52f237Fu94v8Al3Lc5PBxlldbFECt+z6huWSGBRWgFMH/mxx4BwAd/I4V
+ /V8RBtMsR9Rev7w/s6FXH26avx0iG5f+7oYpwsXEKFdIoqZJkyvj9rX4JlZjeamkaqt322
+ je43vYyAM1GRgloiY3mxKujlSxNdINGHm3qt2KX4AsWUK3T6TvRAO5FKgnbaXUsbp6wkqX
+ M7VhHaB+3RhhRqNLFr8anoMKq0Iz36GjK2O/
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Adis,
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+I came across your patch while troubleshooting what appears to be the=20
+same WoWLAN issue on my desktop.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+My setup:
 
-- [High] The fix is incomplete.
-- [Medium] net: sunplus: register_netdev() precedes comm->ndev[], MAC,
-  and RX mode setup
-- [Low] The commit message credits the patch with removing an error-path
-  bug that never existed.
+- Arch Linux, kernel 7.3.8-zen1-1-zen
+- Intel AC 3168NGW (8086:24fb)
+- Firmware 29.0bd893f3.0 (3168-29.ucode)
+- ASRock B550M-ITX/ac, Ryzen 7 5700X3D
 
---
+Enabling WoWLAN (magic packet) consistently causes the system to hang=20
+during suspend, requiring a forced shutdown. With WoWLAN disabled,=20
+suspend and resume work fine.
 
-net: ethernet: sunplus: set mac->comm before register_netdev
+I've tried both deep and s2idle, disabling Wi-Fi power saving, ASPM and=20
+D3cold, and changing the iwlmvm power scheme, without success.
 
-This patch moves register_netdev() out of spl2sw_init_netdev() and into
-the per-port loop of spl2sw_probe(). The call now happens after mac->comm
-and the other per-port fields are stored, so that ndo_open can no longer
-run with mac->comm still NULL. comm->ndev[i] is now assigned only after
-registration succeeds.
+I also reproduced the hang with pm_test=3Ddevices and pm_async=3D0. The=20
+system gets stuck at:
 
-> Move the register_netdev() call out of spl2sw_init_netdev() into
-> spl2sw_probe(), after mac->comm and the other mac fields are stored, so
-> that an open() after registration always finds the per-port data in
-> place.  The port enters comm->ndev[] only after it is registered, so a
-> register_netdev() failure unwinds through out_unregister_dev with
-> comm->ndev[i] unset for this port: the loop skips it, and the old code's
-> unregister_netdev() on a device that was never registered goes away with
-> it.
+ieee80211 phy0: PM: calling wiphy_suspend [cfg80211], parent:=20
+0000:05:00.0
 
-[Severity: Low]
-Is the last part of this paragraph accurate? In the old code, a
-register_netdev() failure inside spl2sw_init_netdev() returned before the
-caller stored the device:
+Magic SysRq shows a blocked cfg80211_wiphy_work task waiting in=20
+__mutex_lock.
 
-spl2sw_init_netdev() {
-	...
-	ret = register_netdev(ndev);
-	if (ret) {
-		...
-		*r_ndev = NULL;
-		return ret;
-	}
-	...
-}
+Does this look like the same deadlock your patch addresses? Is the=20
+patch still awaiting review?
 
-spl2sw_probe() {
-	...
-	ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
-	if (ret)
-		goto out_unregister_dev;
+I'd be happy to test it on my machine, including remote wake-up with=20
+magic packets. Is there a way to apply it to my current Zen kernel=20
+without rebuilding the entire kernel?
 
-	ndev->irq = irq;
-	comm->ndev[i] = ndev;
-	...
-}
+Thanks for your work!
 
-So comm->ndev[i] was never set for a port whose registration failed, and
-the out_unregister_dev loop already skipped that port. The old code does
-not seem to have ever called unregister_netdev() on an unregistered
-device.
+Best regards,
+Jaume
 
-Could this sentence be dropped or corrected, so it doesn't read as a
-second fix carried by this stable-tagged commit?
-
-> diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> index 9ccaf928ed660..b820cc9e53a63 100644
-> --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-
-[ ... ]
-
-> @@ -463,6 +452,14 @@ static int spl2sw_probe(struct platform_device *pdev)
->  		mac->to_vlan = 0x1 << i;	/* vlan group: i     */
->  		mac->vlan_id = i;		/* vlan group: i     */
->  
-> +		ret = register_netdev(ndev);
-> +		if (ret) {
-> +			dev_err(&pdev->dev, "Failed to register net device \"%s\"!\n",
-> +				ndev->name);
-> +			goto out_unregister_dev;
-> +		}
-> +		comm->ndev[i] = ndev;
-> +
-
-[Severity: Medium]
-Moving comm->ndev[i] = ndev after register_netdev() opens a new
-window. In it the netdev is registered and mac->comm is valid, but
-the port is not yet in comm->ndev[].
-
-Now that spl2sw_ethernet_open() gets past the mac->comm dereference,
-can the port come up in that window and then have its traffic
-ignored? spl2sw_rx_poll(), spl2sw_tx_poll(),
-spl2sw_ethernet_interrupt() and spl2sw_ethernet_tx_timeout() all look
-the port up through comm->ndev[] and skip it while the slot is NULL.
-RX packets for this port would then be dropped, and a stopped TX
-queue might never be woken.
-
-The two hardware setup calls that still follow register_netdev() in
-the loop have a similar problem.
-
-spl2sw_mac_addr_add() programs the shared switch address table
-through L2SW_W_MAC_15_0, L2SW_W_MAC_47_16 and L2SW_WT_MAC_AD0. It then
-polls for MAC_W_MAC_DONE, without RTNL or any other lock held. Once
-the device is registered, spl2sw_ethernet_set_mac_address() can run
-concurrently on this port, or on port 0 while port 1 is still being
-probed. It updates mac->mac_addr and runs spl2sw_mac_addr_del() and
-spl2sw_mac_addr_add() on the same registers. Couldn't the two
-sequences interleave and program a wrong address table entry?
-
-spl2sw_mac_rx_mode_set() reads ndev->flags and checks
-netdev_mc_empty(ndev) without netif_addr_lock_bh(). It also does a
-read-modify-write of L2SW_CPU_CNTL. spl2sw_mac_hw_start(), reached
-from ndo_open, does its own read-modify-write of L2SW_CPU_CNTL to
-clear MAC_DIS_SOC0_CPU and set MAC_EN_CRC_SOC0. ndo_set_rx_mode can
-run concurrently as well. If the probe-side write lands last with a
-stale value, could it set MAC_DIS_SOC0_CPU again and leave CPU port 0
-disabled on an interface that is already up?
-
-None of comm->ndev[i], spl2sw_mac_addr_add() or
-spl2sw_mac_rx_mode_set() seems to need a registered netdev. Would it
-be possible to do all three before register_netdev()? The ports that
-were actually registered could then be tracked separately for the
-out_unregister_dev unwind. This would also follow naturally if
-registration became the last step of probe.
-
-[Severity: High]
-Is the device still visible before spl2sw_ethernet_open() has everything
-it needs?
-
-register_netdev() is still inside the per-port loop. ndev->phydev is only
-attached later by spl2sw_phy_connect(), and the NAPI contexts are set up
-only after that:
-
-spl2sw_probe() {
-	for (i = 0; i < MAX_NETDEV_NUM; i++) {
-		...
-		ret = register_netdev(ndev);
-		...
-		ret = spl2sw_mac_addr_add(mac);
-		...
-		spl2sw_mac_rx_mode_set(mac);
-	}
-	...
-	ret = spl2sw_phy_connect(comm);
-	...
-	netif_napi_add(ndev, &comm->rx_napi, spl2sw_rx_poll);
-	napi_enable(&comm->rx_napi);
-	netif_napi_add_tx(ndev, &comm->tx_napi, spl2sw_tx_poll);
-	napi_enable(&comm->tx_napi);
-	return 0;
-	...
-}
-
-With two ports, this window covers the whole probe of port 1 while
-port 0 is already registered.
-
-An open() in this window goes into spl2sw_ethernet_open(). That function
-unmasks the interrupts and then calls phy_start() while phydev is still
-NULL:
-
-spl2sw_ethernet_open() {
-	...
-	mask &= ~(MAC_INT_TX | MAC_INT_RX);
-	writel(mask, comm->l2sw_reg_base + L2SW_SW_INT_MASK_0);
-
-	phy_start(ndev->phydev);
-	...
-}
-
-phy_start() starts with mutex_lock(&phydev->lock) and has no NULL check.
-Can this oops the same way as the trace in the commit message?
-
-The IRQ is already requested and the open has just unmasked it. Could
-spl2sw_ethernet_interrupt() then call napi_schedule(&comm->rx_napi) or
-napi_schedule(&comm->tx_napi) on a zeroed napi_struct?
-
-With state == 0, napi_schedule_prep() succeeds and net_rx_action() would
-call a NULL ->poll. If probe then reaches netif_napi_add() while that
-NAPI is still queued, it would reinitialize a live list node.
-
-Probe can also fail after such an early open, for example when
-spl2sw_phy_connect() fails, or when register_netdev() or
-spl2sw_mac_addr_add() fails for a later port. In that case
-out_unregister_dev calls unregister_netdev(), which runs
-spl2sw_ethernet_stop():
-
-spl2sw_ethernet_stop() {
-	...
-	phy_stop(ndev->phydev);
-	...
-}
-
-Is phy_stop() called with a NULL phydev there as well?
-
-The commit message says "an open() after registration always finds the
-per-port data in place". That doesn't seem to hold for ndev->phydev or
-for the NAPI contexts. The negative control in the test notes only
-opened the interface while mac->comm was NULL, so it would not have
-exercised this window.
-
-Would it work better to set up all ports, connect the PHYs and add and
-enable NAPI first, and only then call register_netdev() as the last step
-of probe? Neither of_phy_connect() nor netif_napi_add() appears to need
-a registered netdev.
-
->  		/* Set MAC address */
->  		ret = spl2sw_mac_addr_add(mac);
->  		if (ret)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7%40stu.pku.edu.cn
