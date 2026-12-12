@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797089915;
-	b=yIbIca+364CHPq9woJk+o37z+75eaWt8ijA6kJo5rmTplTQRPXgrlTmV062T85Wm6XVy
-	 Eo1evW8uDzaxwdeFQOsEFpWg+F2QgERFMnK/1eryQmQPqeOPbCGYegNsKCyzUJiFy1CCS
-	 YSzPcJ0luNJM/e9b3cPS3A+N3PJcwXlrtQr5J3URU5Pbm7K4iMUHXXY18Pys7MHjeVGsV
-	 HPuGg5HFE+YS4X5Bymf8Qqe2qmsPpkOLRaJ+neHV0UjL3pVD420mMwk8QR/N46D/GZuwW
-	 UFGDaY/vuvhcJ7+MehlI6XE4L3xrVyITh2ua/2XJ9jxezmKodMLzwkJrw+IsLtd2UkA==
+	t=1797090066;
+	b=wiu14XCbOfGv/TGLqdZXnf3f33clC/MN5P9sYJpg20CFbRIyYS/It81uZkaXrlTXM0UY
+	 VdbQdcrTBMayyucuWDIKWN5cs2VwO4okRSeT4R8g5nhNIhFuKOATpZuYRjblDboq+Ztk1
+	 f4iOdPwzhKtxYA/4eUhHpXJYh+XsEKlYKyumlCHHVTFPxdLhsR9dgSGfX70qoJISi96lU
+	 2BQprMHYJgL25Sy9QyxfsYAXpmOZaQxV1Xzb271/3T/qoFjH/DX48T+2FtZSs4ae42zpP
+	 rMzyo6du4UT1hYAkMEKl1cNt7HUtyCmWXFsTv0yL5ooyC+tYFI0d8qnQaFLJ65YPmCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797089915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797090066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
-	b=BaZfQa2fZVI6RfErwkKU19WGQvZ6Cqmsvm1E1aPFRrZvs3TSm8Eo0XN9dXojHfb4hnP6
-	 TIK5VUzaYab1Su7WW4zO185NAZjzMecuUDVNWEMH3byU/pxfRj5mHHuvUuh+ux38vidqB
-	 0VhFnzUo3b2VHt4sw2xdkc1RyycAXrBCoTnTkx9bLEyu+eFfzk1vvySioyQrUsiytXuEP
-	 C6z2kl8cVUWmefbC3O2obK/SVFISDXD2fZC1TSW0FDdZVyGpTo14uVj97Ptkzhie3DMnR
-	 jvKdPz1gA3XEF13DmcvKsaQmTdLlOBWqm9/MOq36fZM/ZZzvfHVru+76EcNPJ+hH21Q==
+	bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
+	b=Vc9SZ0GutRx6+4bRwuSJtxW1rqbEiSEJYb6wJ4s4MWdkrF20KeQ9RbT5Gkt8WvFKtPB/
+	 7wWQDwBIXI0VccGNAXe8ccqUoi+3eddEIp/z4CuIoqW3MUpG5nPhP+S8Dn+aJDhFKjRZr
+	 Jtc29b0jshFmynXZRvIJE5dUIK6/RzM6abRgVBmwe4j68TWfTtAM6LeokGNBpqdqUbpn/
+	 tXo+HjdpCfkQdFREA9FCb1FvdNReb7E4ZuXDljSI+i/1S+r5GH3vic+w2FeLvw32IERt9
+	 8/DAGR5MC7cBbGvNYTri8/8YSNbhmEOu8g5ax6KqQi0RsFKoKHbUdAWb2PgSI3GkghQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErDq3e8J;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TA+uHM0c;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978D1606A31D
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978D1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F04606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 15:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5F04606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ErDq3e8J
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc35989ec3so3245275e9.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:38:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TA+uHM0c
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso983241a91.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 07:41:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797089914; x=1797694714; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
-        b=ErDq3e8JX/sCjIissQv/htNRMyeH/G1eqUSZDLA3U8hoNf/3SniULiwvBRLApdgDJI
-         KnzK2I/E0n9tkWtND1vKCogvS0zv3+ODmpwtvxz5e0TvTD02EbV/blvcx4Cz6qq4yE1R
-         3zHkRUANeY/kZZ9dkabVJO3uF02c46RNrDiAe7NtV9+fFrqnZsB1FLBJUwahRUVCgKCr
-         yhPyWKPFSyIpe4WexJXv15lfnK6wJytJ2UQ+7WpdCJ/axm45XSODK2DSOpKx/gVqbHwf
-         rjhZbdF3llhtCHEDz4bAHQ/q1p8crnoiMgKO14JW2+nUVkUlDOactLV0tLtemJe0mxoD
-         2X9g==
+        d=gmail.com; s=20260707; t=1797090065; x=1797694865; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
+        b=TA+uHM0cMJIaqXpnRCuH/2n4xGpZp3+hZJYeTIxkaIFWl1MzZbB9pVSE0ozbTQSgMw
+         fmErU4gWl4pqeEQGKr5iP5XIoDNcVgt+rvTiWW8MjgQL7nAdhrjcECIin96nCq4ztQz8
+         Dz7+j0pb4e8rHFHM7LOOD+0k08j++mcJ3DrMhz0X11CXCOPWJrDNOykwOa+uC2ASS+4z
+         K7iJreuRC6L0oth3QTIWBRu91lCS9Uvwwulr+ALb7zb8FWqb8rD1BWkH2A+4LVErejQs
+         VvKHoq/NLo1vPGO9IPBdUyxCNEVduhCQq66mrdUTy1UhWYwV8DUVpwhcW6ZYs+Z6MMtP
+         EW6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797089914; x=1797694714;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2ASvA41ksdLwUv0JMHXyFJhHCLwP/jLJT80fDR1g1wo=;
-        b=1v6xYR6+NNF1gykczYu9YatF2vw+5VVu3BrvTpLefWngliPC8MGW6hRoWgL+Ccqt5U
-         8SphDLq+s9GAHhAuLlVnssxucIKldCDrJ5wZP76QIhEGQAERByrFt4Mjc+kfzKc6JTMg
-         UZFxWY1pe8rCGSoEdOcxBmjUrmsSAhAixVfvivUWuRWjAlIXWm+etRF68AmpRsfQDpRw
-         Wu521Mt2qDJlJfNXtIdKc864vYlNKwlbxlm0bXQM9WLgSruWPWEQ/Y+rLIvw22h7YTJJ
-         zwyrofaruiyDMEbKHjOKE1nm5SagE3kGizeQPfr4pk9XGxZKc/Fq/5GJZTotKgDlE/qa
-         u0ew==
-X-Forwarded-Encrypted: i=1; AL+hErEwXCEk2ABF4ECnK6ExERphOrTRRfyxKdq0gkOF/STd3fNQ/e4aTXbmJVi2shimBLX7O3BS2FI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i7kfBd7sCQg7ctOFnSORPvHYTgia6WZIl/5BeJqRj8nMnSb4M
-	LbSj1Nc1HStpMnowNqZtQOulX25FBpmUg+ADjY6BBKkZf+/O/Mf2BBg=
-X-Gm-Gg: AZFdTZd5SmS/L+4qOPxX+9B8AlGTw3EgToHQ8EcdQ/wAHxv666gI5NghYc65yucVWmf
-	416UO6JTlQPrBP6D8G79NaSC/oFelGnTzm6VSkTrvjxuun3MKaIZhK/VO2VIAWqWYzRhPihDO3I
-	E6leS+vdFpztjIDSTwfpGCGsOSCegFtU33puXUsiMYZuTrasO66tCW0XS6IPOd/5ulPK2ffYELq
-	aFPKrNPhsW0rSFxeH2EV494pgDls0LVNG2+2UJSM7e6y3sFCiyRdW3fqo55i5diS3FvxEYXMqdO
-	+ox4MVHnOkgM7xAwWu2lRWF0SdwykvClSa6o9xK49PQOt2ntyDYGmyRAAbliwP+piQS5TvyLfsL
-	u4gLTxW0u4Uq63NWHMjiBmTx7FxDJc4SgTovVhDnuJdRFjpFXsIjsPfVcPlCaWHJ2C7mX05Qc35
-	XLk/zKUkb2kz6DLAIxSNr/+ATfdqCKeCFzI2ZZ8rYbfmK5oCMF/Vd3zntW5T0SGopIcfBdWxrrt
-	6C0uy6e0RiTOgaVtrPK8w4a2jgDsIaFDMasQkiNrP1S4ChvdCpsGXD5pAdUCuEQ3KUFWQnLNR9J
-	e3HD4IdXKDo0NUQumWHpfIx6qXhQ0V4bdYRphzUkbt3dqSeD9Xt5i6FBZ/JqdE/7zZ4YJUapjQh
-	ycoI/
-X-Received: by 2002:a05:600c:c0c8:b0:4bc:3aff:57b5 with SMTP id 5b1f17b1804b1-4bc3aff58d4mr271525e9.6.1797089913830;
-        Sat, 12 Dec 2026 07:38:33 -0800 (PST)
-Received: from localhost.localdomain ([31.223.2.198])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bf1a3asm104025895e9.1.2026.12.12.07.38.32
+        d=1e100.net; s=20260707; t=1797090065; x=1797694865;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y6x34gLDRRSfU7xFPwGiwhyiIIpOCIWHbEA16r7MTzI=;
+        b=WVcoGbjUxxSfzVbDcReZttTYNXqwmYpLJ/s7vyCj3Y4HN3CjgTr2h7kyHkCOE7hRkG
+         vBfG8zbwjCvRWyXhfVw48pRWxrhn6g7YunsYk1u3URJ3QDowac6H4GLsiKNvB61KbN/P
+         9mLRuXueFCPK3cI68z1n41DA2AVSNPsp8jFeH1SNo9oWeyYKq879UtBT81FbfzO+TBmm
+         IhIzlUnhISEmT9RU20v/mx1xtAZTTdXpeuvd/scyX4MPajzTtpeGmqw42blvmTlJ/qhJ
+         kXlhyRQEG6OXh7Re1bcukDTQ9QqxPyz2P4eUN+pItylxHk5o7rTHQLjoKpXNwpKe4gAl
+         XHEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFdJeUc4S418V0Vo0Agp1MtUn71YYxV3QBOTFc65mgWDbLlwrt3B7cXE5Y8xqgtoO5wIZr9X2A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEVld5d06oS6H8xpqMTjEzcbW5M4H0gvzEWD/cUJYZDyfIqRei
+	ogFgqgx3OcsYGosTNjtYVOJQ5zHpN6mPqf0ysYcWXkJFHZnMrGkl02O+
+X-Gm-Gg: AZFdTZdQcQySqh2LeIF3HKRfHJALRXWDz4GBgLEDHkQJiHZFMey1wCWELr+bE+y2hUd
+	QKOPGsRcwvOE3fenRo/uBOTZdCgKqW7GInHNQpW/SXx25QEGGpsb3eMuxfUzjXF23xRYZrZDJuC
+	63LfTxZKsEMjc2lwzHjrEhiky0wtkUqAOXlzGe4A6cVB1Tg0zLi5BLKNPfQ9jgWSdl3XY1o+Jog
+	/F8O5Nh0k0lfiWF9mJ1ETU4KRq8xCDLGsdgx9kdN/1QbxtTbvU+vvNVD+qZWA0lczFIhJjJmpxZ
+	aQKm3uPdUyrAqUci25IL15h4XbWInTyHxbXLv64Kx9L5kmEzY/tKnwa/qbmoRMGqQhHH3Q89x7t
+	ycZ0M3+P06iQK6l/J9tzDyVieuK3O0MmMnlLPw2LfXeCS/d+d0iofJ7QMeQU5CQpgJxBIZI039w
+	XLVGFHbcgrVh6IlZX0HFj4PXs+4Jtg1Sfm6kRysURNtWt0gYDzbiBs6EEtcFE1Rz/+GAwSvyZoe
+	FazbMXMlqLR0P05cPjTIPaVuL9bxwgGlJaN4IkqnuDtxJnECU2l3XCWYXewcZHxDL7y+9A4IdV9
+	+6MHQuM9mRLe25N9jyiijma053++yyY0
+X-Received: by 2002:a17:90b:2d07:b0:3b0:a3eb:75a0 with SMTP id 98e67ed59e1d1-3b8ea00e7efmr868632a91.23.1797090065276;
+        Sat, 12 Dec 2026 07:41:05 -0800 (PST)
+Received: from ssy-wujie15pro ([43.108.12.247])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf00470fsm8796238a91.5.2026.12.12.07.41.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 07:38:33 -0800 (PST)
-From: "=?UTF-8?q?Habil=20Eren=20T=C3=BCrker?=" <habilerenturker@gmail.com>
-X-Google-Original-From: =?UTF-8?q?Habil=20Eren=20T=C3=BCrker?= <habilerenturker@hotmail.com>
-To: habilerenturker@hotmail.com,
-	gregkh@linuxfoundation.org
-Cc: arnd@arndb.de,
-	clemens@ladisch.de,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	syzbot+fc3a448093c17a792368@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] char/hpet: Fix missing TASK_RUNNING before put_user() in hpet_read()
-Date: Sat, 12 Dec 2026 18:38:29 +0300
-Message-ID: <20261212153831.9828-1-habilerenturker@hotmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261120093145.134095-1-habilerenturker@hotmail.com>
-References: <20261120093145.134095-1-habilerenturker@hotmail.com>
+        Sat, 12 Dec 2026 07:41:04 -0800 (PST)
+From: SiyunaSun <a879650736@gmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	SiyunaSun <a879650736@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] udp: gso: preserve outer pseudo-header checksum for non-partial GSO segments
+Date: Sat, 12 Dec 2026 23:40:45 +0800
+Message-ID: <20261212154045.56798-1-a879650736@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,74 +100,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 20, 2026 at 09:32:04AM +0000, Habil Eren Türker wrote:
-> hpet_read() sets the current task state to TASK_INTERRUPTIBLE within
-> the read loop. However, when data becomes available, it exits the loop
-> without restoring the TASK_RUNNING state. The subsequent put_user()
-> operation may go to sleep due to a page fault, which triggers:
-> 
->         do not call blocking ops when !TASK_RUNNING; state=1 set at
->         [<ffffffff85b6d1eb>] hpet_read+0x21b/0x6a0 drivers/char/hpet.c:285
-> 
->         WARNING: kernel/sched/core.c:9187 at __might_sleep+0x94/0xc0
->         kernel/sched/core.c:9187, CPU#0: syz.0.873/9126
-> 
->         Call Trace:
->         __might_fault+0x8b/0x140 mm/memory.c:7480
->         hpet_read+0x56f/0x6a0 drivers/char/hpet.c:309
->         do_loop_readv_writev fs/read_write.c:848 [inline]
->         do_loop_readv_writev fs/read_write.c:836 [inline]
->         vfs_readv+0x5d8/0x8d0 fs/read_write.c:1021
->         do_preadv+0x1ac/0x270 fs/read_write.c:1133
->         do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->         do_syscall_64+0x123/0x790 arch/x86/entry/syscall_64.c:84
->         entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> 
-> Restore TASK_RUNNING before breaking out of the loop.
-> 
-> The warning was added with commit 8eb23b9f35aa
-> ("sched: Debug nested sleeps").
-> 
-> The missing state reset was present since the initial Git import,
-> commit 1da177e4c3f4 ("Linux-2.6.12-rc2").
-> 
-> Reported-by: syzbot+fc3a448093c17a792368@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=fc3a448093c17a792368
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Habil Eren Türker <habilerenturker@hotmail.com>
-> ---
-> Changes in v2:
-> - Use set_current_state() instead of __set_current_state(),
->   as suggested by Greg Kroah-Hartman.
-> Changes in v3:
-> - Add Cc: stable@vger.kernel.org since the issue was present
->   since the initial Git import, commit 1da177e4c3f4
->   ("Linux-2.6.12-rc2").
-> 
->  drivers/char/hpet.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/char/hpet.c b/drivers/char/hpet.c
-> index 285c6037417a..946a3806f664 100644
-> --- a/drivers/char/hpet.c
-> +++ b/drivers/char/hpet.c
-> @@ -290,6 +290,7 @@ hpet_read(struct file *file, char __user *buf, size_t count, loff_t * ppos)
->		spin_unlock_irq(&hpet_lock);
->  
->		if (data) {
-> +			set_current_state(TASK_RUNNING);
->			break;
->		} else if (file->f_flags & O_NONBLOCK) {
->			retval = -EAGAIN;
-> -- 
-> 2.47.3
+Cross-host TCP performance tests over Geneve showed low throughput.
+In the test setup, a veth pair connected the gateway network namespace
+to the host routing stack.
+The receiver dropped packets with UDP_CSUM. Packet captures showed
+that their inner TCP checksums were valid and their outer UDP
+checksums were incorrect.
+Tracing on the sender showed that the outer checksum was already wrong
+when the second round of software segmentation returned on the bond
+slave, before the driver received the packet.
 
-Hi Greg,
+Software segmentation of a UDP tunnel packet with a frag_list can
+return segments that are still GSO without setting SKB_GSO_PARTIAL.
+If an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment()
+sets encapsulation and calls gso_make_checksum() for the outer UDP
+header. This overwrites the pseudo-header sum that a second round of
+software segmentation needs to adjust for the new segment length.
 
-Just a gentle ping on this v3 patch. Can you please review it?
+In the software checksum path, keep the pseudo-header sum when the
+segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize
+the outer CHECKSUM_PARTIAL metadata when the device can offload the
+outer checksum and the inner checksum does not require encapsulation.
+This also covers remote checksum offload, which clears ip_summed after
+inner segmentation.
 
-Regards,
-H. Eren Türker
+On a veth/bond/Geneve setup, receiver-side verification found 1643
+bad outer UDP checksums in 1997 packets on the unpatched kernel. All
+1997 passed on the updated kernel. A separate in-kernel test with a
+controlled inner segmentation callback confirmed that a non-partial
+GSO child with remote checksum offload retained the pseudo-header sum
+and had csum_start and csum_offset set for outer UDP. An IPv4 VXLAN
+remote checksum offload transfer also delivered 1 MiB intact.
+
+On the d712527-based kernel used for testing, all 1995 packets
+checked in a repeat Geneve run had valid outer checksums. The
+udpgso.sh, udpgro_frglist.sh and udpgro_fwd.sh networking selftests
+passed on the same kernel.
+
+With GCC 16.2.1 on x86-64, W=1 C=1 allmodconfig and allyesconfig
+builds completed successfully on both the d712527 parent and patched
+trees using identical configs. The patch introduced no new diagnostics
+in either configuration. In allmodconfig, five existing sparse
+diagnostics moved with the changed lines. These builds and runtime tests
+were completed before rebasing onto 035e85510185; they have not yet been
+rerun on that newer base.
+
+Codex assisted with analysis, patch drafting, and test execution.
+
+Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list pointer")
+Cc: stable@vger.kernel.org
+Signed-off-by: SiyunaSun <a879650736@gmail.com>
+---
+ net/ipv4/udp_offload.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 243bd75302..49324cd4d0 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -295,7 +295,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struct sk_buff *skb,
+ 				       (__force __wsum)htonl(len)));
+ 
+ 		if (skb->encapsulation || !offload_csum) {
+-			uh->check = gso_make_checksum(skb, ~uh->check);
++			/* Keep the pseudo-header sum for the next segmentation. */
++			if (!skb_is_gso(skb) || gso_partial)
++				uh->check = gso_make_checksum(skb, ~uh->check);
+ 			if (uh->check == 0)
+ 				uh->check = CSUM_MANGLED_0;
+ 		} else {
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
