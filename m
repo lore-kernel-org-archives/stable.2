@@ -1,70 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081264;
-	b=H3ZgCsCWJPqw+ZvKXtf+t180sXoFWaumpy7WJrpUtcm7PWWi3HjYKtXWUJfSlTA0cN+h
-	 DA6rfivhiJykUSgCKJ1WUhXUuOlumaULN4tgpFdQq0QqLlhXG4iECXEKnSEq3d3XWbsDl
-	 Hlr55/+pPERpid5FoR8gOjfqXaHlQi21PxlG4dhn7gjPWnLVW+43LXGQwBMMnqACTfY/l
-	 gi9HvDFACoAkDTJEze+1JGiqc7eAegj2XatmoIZfoFg23YI0eQRLKdgJezv11FZqVGd7L
-	 biV66n1GUFUFcBmxfrhqmBZeDokEBbC/334BjtUVXzQwmPZ/ZvS6IL810pQccLAOKcQ==
+	t=1797081552;
+	b=dr4zi+zt655dMZec9qLHs32YLpHbNmqGF+azcJ/ilBqe6ec6C7QEAWwvYo5/o8Uf3Ewn
+	 miDvGd0hno3blXKd1hFTp00xzIdQtiSDxRATlCYJrtX8w0ZPC6iEevlOFYjrjlrsJp+NZ
+	 iUPP0qlh6iMbQKncB+8z0uftvIOFBP6izyOh6+lK1Nf8qhGmbsjCHkCvWQJUvkbudpys6
+	 unV5GthYI9RSeR4GSwz/pWF/cz05iz2B8LsQ8M24J2dL8hnuyuAkWaeNeIEWO7dZnAG8B
+	 A2xzjrJhjhBgMtfa+ZsRBWLv/WsR/H8LYrdIVojfJKdCTDrpC2QQH6NC/MjhAbcBK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081264;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=mSB2ZMFDdwOrgFLxX0LGVTpSISP3dhcTgh4FU50gdmE=;
-	b=b3NvKvnWriGPfBcNA2a3/mcvLJ/JQn5sfQhb4ODesgiSwxf+aSDQU+bRUXXIAjrJkW+d
-	 CjetGhAefN+RVu4LD5SjANg+WESrC8C5V2riLOQFD30LhPhsdVcL1AJSRBt/TyyxIgwSC
-	 ENha+iKrpBSiveEgndLPtb8RfS5iZOLzivYRJceCOWnTMCfNwfFUMSPvO3pYKfsCNezVW
-	 idcmWRUHM717L721SR7bkigVXgAoO8QMkJGP429qd7zJv2wdwEQGEnOu/tVBKAjcz0ZAo
-	 SB7g4zoo+jv3Rs/DtY4djtrF12eBY7XGWmsWCrNP3OdkazCS8/2QVEfTVLhwCybaSZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797081552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ZjPvYXXhxeDbVsf5Du5on57QGGkyiBy7gTbaWR5kXzo=;
+	b=tbDdQnAEMKupbriVA2LddwPqMDW+kMo62/T0h6UtGDrO3MroPbriUETr+wSYQ+t6lMDr
+	 e5HNQSrg61JAZmvR0HtrmbLlMWq+6HxA9Zq19tvB8ZvU6G/pqKU+NVlZIHQaUezLr6yn6
+	 a8TonOGBTT4yYMf7Eze7zQdaJLYs1+jnJH9A5AF1NhozsL6Igzf28G4XVm5Ma9d+Vg2Km
+	 JBuC7IoO1X8HHaqkAOiVmM9kcZ7GInLPlpcsLdovijcQSSCVAfDmLYoxxBnY2WMfCY9dW
+	 9Edj73PSRzf/Lv+2LS8O/eEBXMJZxQHqT/uk3BqEPjzAcrxvXdrTpwSKg6WsLrtIPFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dm8AJzV2;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0zLUs/+j";
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A500606A31D;
-	Sat, 12 Dec 2026 13:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A500606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EC606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 13:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dm8AJzV2
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7DwrTSoSB1r3tYCAA--.4154S3;
-	Sat, 12 Dec 2026 21:14:16 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0zLUs/+j
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3866a784546so2410907eec.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 05:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=mSB2ZMFDdwOrgFLxX0LGVTpSISP3dhcTgh4FU50gdmE=; b=dm8AJzV2aMJO6
-	ulRUMBOyQAed6lbXAyWcH9pX4uHgqcpQatDKnHFrs0oYW6i84Ppj1Sn8kKby1jch
-	xqxo7cfkN45F7cnlgceWFFjO2aNkXacUK1BXfwBd3t2UtbwFbqIG+4rR2gWZQjow
-	m6/kwdjg1HCpTeMqZS8gCU0GDyWI0A=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:13:09 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:13:09 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
-	"Krzysztof Kozlowski" <krzk@kernel.org>, linux-media@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] media: exynos4-is: free the IRQ before disabling the FIMC
- clocks
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?THgPjjiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+        d=gmail.com; s=20260707; t=1797081551; x=1797686351; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZjPvYXXhxeDbVsf5Du5on57QGGkyiBy7gTbaWR5kXzo=;
+        b=0zLUs/+jY/7jW8uQUs1OwZNocI9GOKuBgHeFXH012ZtZFtKwLYVu4ZYhcFVx2mbcp7
+         wAIGyrxzbQVReZOT7bGF92qak22Ql+kyaCalVNtzVym8XRzgdCAsj37k+uKMx81eeBUU
+         6a7LhzJD5u8Nbr/je26xaq48ce5CKxQsbhDixGP8Vpuv/BKwy03XhOONAoyjiDL+K1ZU
+         vtzVqGzC8saiYkwTVgfAYqJw6cfpbuGY78sjn1RFlc6E/bwvn/RhiBiUmJzvmMnD+VsM
+         UF59iPBaXC9R48YawWOLiKih1AKBs3AXqyqzmG6A2Qh3snsg13kJC7uYYF6doYxDpXIh
+         igeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797081551; x=1797686351;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZjPvYXXhxeDbVsf5Du5on57QGGkyiBy7gTbaWR5kXzo=;
+        b=XqNT5IAnXOlw61zGkV0X7CHnqUD2xCwlNPS11MDScvAxmw6I5/rdzWiachkSJexb9J
+         VxV8iDKZdv+aml+C3gSDKaati+miORqkeXpVdD3+llxJRfMJ4voWBsGgFTD6mxQ/HiK3
+         LuKarDj8u0403cDK64Bpe2mdoOz9cSMEc+lwxnXHuJe0AuyGGB42zKqsOilV1TB4PHs0
+         a1hQ0DFL6uQ91V9EIRDhp23+1Edaz8Q0fGtiw0Crzv+xdpFi9uDAGwfcDSgnv5w4lgBl
+         kd4JBd4N8Z0An3Hwo+cDb5nvU0auXx2XUIV1KGcqi+aUGSQgG9gK7Z0W4SinBvCnPu38
+         YbIw==
+X-Forwarded-Encrypted: i=1; AL+hErEl2JkCRXlVxqn9VJ6sAZW994MUtDU3iHxbkZF7EjL9ckkOEZtHX03EFTlgZ9V6bFLtv3QPm84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtEhn7IJDrlAiAgYmqSZ/joORRzF3FrsCug1zZCAIDpf+Kak2M
+	pbjwH93NV9PPi4fzfWs5D13GQZ58rKCFYCHtyMJ0J3H3lNWcFXYsZDsN
+X-Gm-Gg: AZFdTZe8L++RfoCN8Ciqcb0+rIn25dWZ45fSxWKMJWj6Coa2GZ45PCOr121EoQcBOG8
+	z1UF1QT/eCYyIRyY0PNiHrUI0/4A19ACxciToGekf9KeWR7DvnMSOUJJ9ydQwAFw3UVf+YSlZoq
+	Oor/LP5yZm6Dapd9I++JRMvtVg5pR/K7t+pOdrnFFKjuTbrwkGrnRrjSR+PQvl1o7msQu9Cs495
+	Z0z38RfX9GXbOVCuwe4Dq50q+Pr60oyl+r3whIuHjekHfI3jQxQhE2SBFka0WQlC2hSxKa7p8BY
+	3eukMhsOADWHUdjsFSBMKBXvto3U2SCK+lLX5IXb4tl7CzROOwk6r2EYkLX8gL6pMcPphi7GjJK
+	IgUhInIhUWLWLdRfcqGGsljvuaGOC4VBR/rmmeS62FcAs2UUNJikxOAptjr/B63dnj0cb06avux
+	W93j4f8JQj67dkg0Iim5czz3Hb/JdMcsUEW89w6rhxfPOkdqRaL5CH5dhmHroLDOtZ3IV/pWKbD
+	bkXP+AdPtS7q3IuI0j6Y3AlwW5kxRU4B78ueFpBJrcqxytNWuI4J30savGAPPCdQKmph0lAaqBG
+	FdkY+qQUKdu8dkW+FOPtA+JImQ==
+X-Received: by 2002:a05:7300:fb8a:b0:387:4e5c:397d with SMTP id 5a478bee46e88-389f6315e6bmr2167857eec.11.1797081550562;
+        Sat, 12 Dec 2026 05:19:10 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm12177929eec.6.2026.12.12.05.19.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 05:19:10 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 12 Dec 2026 22:18:34 +0900
+Subject: [PATCH v2] drm/imagination: Don't retry a failed unmap in
+ pvr_vm_unmap_all()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,74 +91,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <384e1d5.412b9.1a26a62cc4d.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogD3Ny1lSB1r1HlwAQ--.19984W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBeAAAsh
-X-CM-DELIVERINFO: =?B?J8NIQ6aAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swlqtCrVNoaRi/N1SK2q8kJ1UVR8Mrv1++srXN0Lc4qnnml
-	AABb2Qv0CFcArz8LPUyuca7InqbyWAUhXPeMSNecEBsAiJIreSldpt7AjXOTNQ==
-X-Coremail-Antispam: 1Uk129KBj93XoWxZw4DXFy5Zr17Cw4kXw13trc_yoW5Gry5pr
-	yUGa9ayF4DG3W0va1DAa42vFy5Aa1rJa1xZr93Gw1xZwn8KF92yry8ua4UZFWkArykAa1a
-	yrWUt3yfuFWqvabCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
-	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
-	7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
-	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
-	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2BTYUUUUU
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKlJHWsC/23OSw6CMBCA4auYrh2lFUpw5T2MizK0UNNXWiAmh
+ LtLJcaNu/mTmS+zkCSjlolcDwuJctZJe7cFOx4IDsL1EnS3NWEF45RRCmGOMDkrAghjwHgfoOB
+ 4qVTdYI2KbIchSqVfH/T+2DtN7VPimKW8oaK3MA5Rih9e0OofPlOgUJXIa96VlPHm1luhzQm9z
+ VIrkoQ2CodDlrpoweqE5+8A+yfr+gbEAtZ16gAAAA==
+X-Change-ID: 20261211-pvr-unmap-all-loop-06c35f79c7cf
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, 
+ Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>, 
+ Gyeyoung Baek <gye976@gmail.com>
+X-Mailer: b4 0.15.1
 
-ZmltY19yZW1vdmUoKSBkaXNhYmxlcyB0aGUgR0FURSBhbmQgQlVTIGNsb2NrcyB3aGlsZSB0aGUg
-aW50ZXJydXB0IHJlcXVlc3RlZApieSBkZXZtX3JlcXVlc3RfaXJxKCkgaW4gZmltY19wcm9iZSgp
-IGlzIHN0aWxsIGluc3RhbGxlZC4gIFRoZSBJUlEgZGV2cmVzCmFjdGlvbiBydW5zIG9ubHkgYWZ0
-ZXIgcmVtb3ZlKCkgcmV0dXJuczsgYW4gaW50ZXJydXB0IGluIHRoYXQgd2luZG93IGVudGVycwpm
-aW1jX2lycV9oYW5kbGVyKCkgYW5kIGFjY2Vzc2VzIHRoZSBGSU1DIHJlZ2lzdGVyIHdpbmRvdyB3
-aXRoIHRoZSBjbG9ja3Mgb2ZmLgoKT24gYSByZWFsIFNvQyB0aGUgZ2F0ZWQgYmxvY2sgYWJvcnRz
-IHRoZSBhY2Nlc3MuICBJbiB0aGUgdGVzdCBlbnZpcm9ubWVudCB0aGUKY2xvY2sgZ2F0ZSBpcyBt
-b2RlbGxlZCBieSBtYWtpbmcgdGhlIGRyaXZlcidzIGlvcmVtYXAoKWVkIHJlZ2lzdGVyIHdpbmRv
-dwpub24tcHJlc2VudCB3aGlsZSB0aGUgY2xvY2sgaXMgZGlzYWJsZWQ7IHRoZSBhY2Nlc3MgdGhl
-biBmYXVsdHMgaW4gdGhlIGRyaXZlcjoKCiAgQlVHOiB1bmFibGUgdG8gaGFuZGxlIHBhZ2UgZmF1
-bHQgZm9yIGFkZHJlc3M6IGZmZmZjOTAwMDAxZGUwMDgKICAjUEY6IHN1cGVydmlzb3IgcmVhZCBh
-Y2Nlc3MgaW4ga2VybmVsIG1vZGUKICAjUEY6IGVycm9yX2NvZGUoMHgwMDAwKSAtIG5vdC1wcmVz
-ZW50IHBhZ2UKICBPb3BzOiBPb3BzOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJCiAgV29ya3F1
-ZXVlOiBldmVudHMgZG9fbnAgW2dhdGVfc3R1Yl0KICBSSVA6IDAwMTA6ZmltY19od19jbGVhcl9p
-cnErMHgzMS8weDUwIFtzNXBfZmltY10KICBDYWxsIFRyYWNlOgogICA8SVJRPgogICBmaW1jX2ly
-cV9oYW5kbGVyKzB4MTgvMHgyMzAgW3M1cF9maW1jXQogICA/IF9fcGZ4X2ZpbWNfaXJxX2hhbmRs
-ZXIrMHgxMC8weDEwIFtzNXBfZmltY10KICAgX19oYW5kbGVfaXJxX2V2ZW50X3BlcmNwdSsweDEz
-My8weDU3MAogICBoYW5kbGVfaXJxX2V2ZW50KzB4YTQvMHgxYjAKICAgaGFuZGxlX3NpbXBsZV9p
-cnErMHgxYzYvMHgyNDAKICAgPyBfX3BmeF92aXJxX2ZuKzB4MTAvMHgxMCBbZ2F0ZV9zdHViXQoK
-RnJlZSB0aGUgaW50ZXJydXB0IGJlZm9yZSB0aGUgY2xvY2sgaXMgZGlzYWJsZWQsIHNvIHRoZSBo
-YW5kbGVyIGNhbm5vdCBydW4gb25jZQp0aGUgcmVnaXN0ZXIgd2luZG93IGlzIGdhdGVkLgoKRml4
-ZXM6IDVmZDhmNzM4OGM5YSAoIlY0TC9EVkI6IHY0bDogQWRkIGRyaXZlciBmb3IgU2Ftc3VuZyBT
-NVAgU29DIHZpZGVvIikKQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKUmVwb3J0ZWQtYnk6IFl1
-YW5mdSBYaWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4KU2lnbmVkLW9mZi1ieTogWGlueXUg
-V2FuZyA8eHl3YW5nMjAxOEBzdHUucGt1LmVkdS5jbj4KLS0tCiAKVGVzdGVkIG9uIHY3LjQtcmM2
-IHdpdGggQ09ORklHX0tBU0FOPXkgYW5kIENPTkZJR19ERUJVR19PQkpFQ1RTPXkgaW4gUUVNVS4K
-VGhlIHRlc3QgbW9kdWxlIG1vZGVscyB0aGUgY2xvY2sgZ2F0ZSBieSBtYXJraW5nIHRoZSBkcml2
-ZXIncyBpb3JlbWFwKCllZApyZWdpc3RlciB3aW5kb3cgbm9uLXByZXNlbnQgd2hlbiB0aGUgY2xv
-Y2sgaXMgZGlzYWJsZWQgYW5kIHJlc3RvcmluZyBpdCBhZnRlcgphIHdpZGVuZWQgd2luZG93LiAg
-V2l0aG91dCB0aGlzIHBhdGNoIHRoZSBwYWdlIGZhdWx0IGFib3ZlIGFwcGVhcnMgaW4gMyBvZiAz
-CnJ1bnM7IHdpdGggaXQgYXBwbGllZCB0aGUgc2FtZSB0cmlnZ2VyIHByb2R1Y2VzIG5vIGZhdWx0
-ICgxIHJ1bikuICBUaGUgZHJpdmVyCmlzIHVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5k
-IHJlcHJvZHVjZXIgY2FuIGJlIHByb3ZpZGVkIHByaXZhdGVseS4KCmRpZmYgLS1naXQgYS9kcml2
-ZXJzL21lZGlhL3BsYXRmb3JtL3NhbXN1bmcvZXh5bm9zNC1pcy9maW1jLWNvcmUuYyBiL2RyaXZl
-cnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCi0tLSBhL2Ry
-aXZlcnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCisrKyBi
-L2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vc2Ftc3VuZy9leHlub3M0LWlzL2ZpbWMtY29yZS5jCkBA
-IC0xMDk3LDcgKzEwOTcsMTAgQEAKIHN0YXRpYyB2b2lkIGZpbWNfcmVtb3ZlKHN0cnVjdCBwbGF0
-Zm9ybV9kZXZpY2UgKnBkZXYpCiB7CiAJc3RydWN0IGZpbWNfZGV2ICpmaW1jID0gcGxhdGZvcm1f
-Z2V0X2RydmRhdGEocGRldik7Ci0KKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAw
-KTsKKworCWlmIChpcnEgPiAwKQorCQlkZXZtX2ZyZWVfaXJxKCZwZGV2LT5kZXYsIGlycSwgZmlt
-Yyk7CiAJcG1fcnVudGltZV9kaXNhYmxlKCZwZGV2LT5kZXYpOwogCWlmICghcG1fcnVudGltZV9z
-dGF0dXNfc3VzcGVuZGVkKCZwZGV2LT5kZXYpKQogCQljbGtfZGlzYWJsZShmaW1jLT5jbG9ja1tD
-TEtfR0FURV0pOwoKCg==
+pvr_vm_unmap_all() repeatedly looks up the first VA and unmaps it. If
+the unmap fails before drm_gpuva_unmap() removes the VA from the tree,
+the same VA is found again. If the failure persists (e.g. memory
+allocation failure under memory pressure), the loop never terminates
+and the task hangs.
+
+Advance to the next VA whether or not the unmap succeeded. On failure,
+warn and drop the VA in software so that the VA and its GEM reference
+are not leaked.
+
+The device mapping (PTEs and page tables) is left in place in that
+case. Cleaning it up needs an unmap path that cannot fail, which is out
+of scope here and left for a follow-up.
+
+Fixes: a5c4c3ba95a5 ("drm/imagination: Hold drm_gem_gpuva lock for unmap")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-167146@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+---
+Changes in v2:
+- Drop the VA in software when the unmap fails, as suggested by Alessio,
+  so that it and its GEM reference are not leaked. The device mapping is
+  left in place; fixing that is left for a follow-up.
+- Kept Alexandru's R-b as the change is limited to the error path.
+- Link to v1: https://lore.kernel.org/r/20261015-pvr-unmap-all-loop-v1-1-54c676d41269@gmail.com
+---
+ drivers/gpu/drm/imagination/pvr_vm.c | 41 ++++++++++++++++++++++++++++++------
+ 1 file changed, 34 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
+index cbdd15ed74f..b90926bfcb6 100644
+--- a/drivers/gpu/drm/imagination/pvr_vm.c
++++ b/drivers/gpu/drm/imagination/pvr_vm.c
+@@ -887,22 +887,49 @@ pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size)
+ void
+ pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
+ {
++	u64 addr = vm_ctx->gpuvm_mgr.mm_start;
++	u64 end = vm_ctx->gpuvm_mgr.mm_start + vm_ctx->gpuvm_mgr.mm_range;
++	u64 va_addr, va_range;
++
+ 	mutex_lock(&vm_ctx->lock);
+ 
+-	for (;;) {
++	for (; addr < end; addr = va_addr + va_range) {
+ 		struct pvr_gem_object *pvr_obj;
+ 		struct drm_gpuva *va;
+ 
+-		va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr,
+-					  vm_ctx->gpuvm_mgr.mm_start,
+-					  vm_ctx->gpuvm_mgr.mm_range);
++		va = drm_gpuva_find_first(&vm_ctx->gpuvm_mgr, addr, end - addr);
+ 		if (!va)
+ 			break;
+ 
+ 		pvr_obj = gem_to_pvr_gem(va->gem.obj);
+-
+-		WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj,
+-						va->va.addr, va->va.range));
++		va_addr = va->va.addr;
++		va_range = va->va.range;
++
++		if (WARN_ON(pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj, va_addr,
++						    va_range))) {
++			struct drm_gem_object *obj = va->gem.obj;
++
++			/*
++			 * Unmap failed, so only do the SW cleanup for now.
++			 * TODO: PTE/page table cleanup needs an unmap path
++			 * that cannot fail (e.g. allocation failure or an
++			 * interrupted lock wait).
++			 */
++			drm_gpuva_remove(va);
++
++			/*
++			 * drm_gpuva_unlink() may drop the last reference to obj
++			 * through the vm_bo. Since obj->resv lives inside obj,
++			 * keep obj alive until obj->resv is unlocked.
++			 */
++			drm_gem_object_get(obj);
++			dma_resv_lock(obj->resv, NULL);
++			drm_gpuva_unlink(va);
++			dma_resv_unlock(obj->resv);
++			drm_gem_object_put(obj);
++
++			kfree(to_pvr_vm_gpuva(va));
++		}
+ 	}
+ 
+ 	mutex_unlock(&vm_ctx->lock);
+
+---
+base-commit: 255ee011cba95e035e7184d4d1c212913f490788
+change-id: 20261211-pvr-unmap-all-loop-06c35f79c7cf
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
 
