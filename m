@@ -1,106 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797069088;
-	b=WMYBCpYDv2WWPHM9DjGN6K+4WLQ7MCXNX5XHYsY50KYW2iLJI7AxO/kcbaIzQWENBQtv
-	 x60hKlvHKetJdtFBrKXcpTmge+TD5TYIwQIMLBqnoPbGkVTj83j7oFMIqfbFBwiAh1tGi
-	 AJkbbHdgIYs9EYLbsxAWk09eCSKAnRbbsoCprJ+mJfiC4wFvasDVlJr7CygLSSyeS9ywB
-	 +RTauLeq/Fd5XsiDiH5hNM7Mmxx7u7lNfCzsMr4LsxaUFARetf0Qo8Ys7HVMqzdIYfxqe
-	 cbfCNaFPc1h9FRkxAG0puEqctn9OIYIPhRGaE72rxOkx0L/A8S36uU9neNPH3h6/02w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069088;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lMHyfautdQPOr68zhAczx9l/UfO+KoTmLK3Y5Z3Qh+I=;
-	b=eqkrVnOUz5cSU9eep+l+E+JW4AmLs8ByKzAnb3P/qOkoCm9Yy2ngGwAGUfkqCO35WbFK
-	 v8DtflCK52JM1JeOC0F9PXT93EMpgtIZyjU3YmnEumVsF6ls8QdSa6OR8UkX8tgtE7qkP
-	 TVpsXkWa8VuJ6ObyU1IpuJ34VEYHEZZHUnAXtcS+XYxWSEm6aOEIXcEx7ctNYRP4EttNS
-	 ceTOcupkhhx8bGSQBpBtoYvcaiqT+ZM2RsVVJTYdm+PK8YdEBVQRwRhYkxDt8moUyJ3f9
-	 W7GHHp/xTMckZF3lvsCNrU+Z6skMB1iUjMKR3tGPCKDXRp8T0qHvoO9trJjmAzLsONQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bolyki.eu;
-	spf=pass smtp.mailfrom=bolyki.eu;
-	dkim=pass header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=p3RTVPXv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9177606A32C
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 09:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9177606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=p3RTVPXv
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67da7d18f2fso1869158d50.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 01:51:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797069087; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ntlUtxkKKzbWUKduT9K8KbT2DQDuax4j/QjW5FTXMuandEWqPakC+BZ+9VbveyZRiJ
-         reRvub+UMxRynYyhcKfmv6Z5z8wQrh4qh0CsmS624X8Uiq2OqAVYvsJ5IljvyvETjQq4
-         6E3u0PMzJEfjoz1bkkbIKOl+Mh/mrnzFP1QoubXVMwSBQ0CrQ1RyfvMMs5eKSLuIyvK/
-         stSiC4t8+ib1VxxTQeRTSDfVNNgPONjPh6WalqemmEmUUIpOKNbTqUVSHATRthZNBffz
-         +hsb9sodl8qEhVZ/bPJ4iC65/yqHIX/JT5ik0vgNpmViZk5uCOiMbV7shDcplK84BiGd
-         DgQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=lMHyfautdQPOr68zhAczx9l/UfO+KoTmLK3Y5Z3Qh+I=;
-        fh=X1r/v/6dVCSVF9Xiwv0+enBMANUAdRheubgI7UbnXZE=;
-        b=Y2VrcTZTQKrZIIkAMfG1M43GsVM5skLpp4nT1uXlDMoE9Z7rEo3gIEsXMQWBxYgw3U
-         3JenY+lShdFLl3eWzLpZ5+xfy7CBcxUdrsyD/fvRX/TQRFhgu9OhsogZg+0HA7FL150I
-         7UAxNSd/3ggkYKy5HCMdVy7UfIDgameSfbvdblVnzUhLSvURKYNqaxWFIq6GPIVgibpd
-         9Y8+uBRcwarr0josvKQ9uHhkWYFDUIokE/yKfpUyYufdWd74jPTfc26JqoVl8+n1FlY9
-         Fmyr1CgqUj1u7PbhNu3zKcqmZS1ShKVgNoK25ESTSFooE7/AhsdeYi/tsCGgVmdWMVJn
-         nEnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797069166;
+	b=QXgdvBqz7lTFBm/3IA0N6jvux1pqr4dEGLZANu6ApqeKMBvpdUT/J1TkTnagCmioPZSy
+	 zOJ9Lc6W6PKwMBR2+eNF9bvZFp3gihj0Pn2W5g/71uSXzpNRmQE5DQwS5J71cgSf2RNVz
+	 uGZfwv+ZA4jVSxgk8H5QWdcxok3OUGnNNbYf57aUf1se6A8PkCF0+tNTZqJlwZeq2M6h1
+	 W/I1HBAGZ9jRzZ1+BlN78TktvOhPpwA5z4S04+iuLolqBlne1+s8pYC0bFdU+8mlJyF/G
+	 82skZg3ZfQc9xSivN2PZLFswsMcl4aSEgUg9F5w9pdzlIu9bXmSJZYana0Yx8SKHAdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069166;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Wluk0D3n06WTQTjPtLq01oouzl08PHTnkVtMfkprNzc=;
+	b=g4i7ZZgd4KiA/aQQiYbikkr9p1eDQ2PfQpnBXY7yzpCE93NDSDXOO6VLOUIMj6KT8cKg
+	 tPQb5m5mGIDIsoZUClEE+bmA6k/EyzF0PJLM6VJ0TMuOucDiWq5spgtCD/oGqAjRsOV8/
+	 y0k/zH9nWw+jCSUrlfeWsWyyscSiUnStRpYuJ5EKz0K+8mZV79g9y+CGQFHu2Gdvxolgm
+	 JvuVNn+D86AFiTG281nGnsVYiu27IP2hz/OqstqX997+HxMOzNmGXb4CnvEd1rpeYvgZh
+	 yG7nje6M5GhIemlUMTWF0o5v4sW86VaiPusykf3wVFmKW1maQf2B+vrZIb+5mOB+n6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FF3F606A31A;
+	Sat, 12 Dec 2026 09:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF3F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bolyki.eu; s=google; t=1797069087; x=1797673887; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lMHyfautdQPOr68zhAczx9l/UfO+KoTmLK3Y5Z3Qh+I=;
-        b=p3RTVPXvyXn/4j7alxh4PsNUAFOQTXhPlw3LWpUrN0ZrlGK5wyqWMNJcF3hYwFITQC
-         5z81V3vrSnQrx/209k0L57LldaHjfVyke5dIRjgAQnaxW7dTyXyA8dk1Y2J2DrytBB77
-         BSDv4X4wyDus9rzvE1ED+4PNsba+BmODWpGvqm+orohcWfQEYHXO/nDiBIxsk4+novwg
-         SL0IMmE4r/QskwDaeyOonkfFef5SbvJuU+7Otd2zHoH6kn+OhZxz2Kv/iyux10EjRih4
-         W7rhCD7QBGvK+hApYAMkHTwARWfDhnz1U/dgo40yuw/uF4PHKyCAlvtcXoSrIWkK6AXi
-         EGHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069087; x=1797673887;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lMHyfautdQPOr68zhAczx9l/UfO+KoTmLK3Y5Z3Qh+I=;
-        b=ePK9RlKvplIwpSbiofOmcQAZYH/OXSHumatm233RJ3vI1+iIN33Z8EeKfh2LyMZ1XL
-         On7crdUk+aXN69tvbHaZMf6QOZ/tVSo4uoi/8syd3Jm9AHRBwsFgMTW4K0KusahlebAi
-         WmsNtyAn6vlsTIvTz42KtLF0+q0J1ObbQkhJJqPXL5T0gSyl07IzqFgQjw++cEw0vUPH
-         sLFtYMTTNeRYCdc4UEIiSfZiUu660vxKXbodnlh8XT2dwHOI01DPaR1gtXZ2s0zwdrG3
-         QYJRdKpW7myYvdD8dLemGR4MxSgtGbV+yBr+YU319K/WnIvuMG1kMfmfxTRqhQhaxyPG
-         veeA==
-X-Forwarded-Encrypted: i=1; AL+hErGAuK970DgSmUtUCX4CaLrNt+AlcyA9wmxjMxJ2UatTtCkpQNAGMATqGdvfU0gTsPKg6+a/rsc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2soZUzzuGes8v/q52TDAa3cKfdKsR9hIt+Q8F5dgqNBC+u1tT
-	gNjshRrvbE4ndY8gyaFpNNR4+cc6PkMEEFmJJ6MVtDxdcvrHDOF7bVrKEv9k0CYwEBuZFicbO9T
-	C1lPrCtMVmFSHAfBi0pkEBBdrl7NNthXspOf2nCHwy30=
-X-Gm-Gg: AZFdTZf/xEzU2sNgFrqpdyfh03+FWEq/KRremqDoHH1bWekdJPYKsI4gWXt+SN++kK8
-	iUlOQ9wBGuxNUENQyEiNxrxeeJzhNMXVeNadox7WOgndU+Yx4iW+RudIkajlIGXyNLLzVAHhhJg
-	8HRoOvWqG7dxlZW439WzCyrvV5a/KOYbhB2hThLeE6DxGQ4yHnQHMk0B6ww0mJwGFd55RGp1wVI
-	mIMro2iIvnZZb6jb7+YRjyp4g+zY/1W4J2a67fm8AXjDUlpRTfR14qUqoivIfPamnByO7ym9pTb
-	SJVawkh3QOCOQISOMQZ76ZTt8qmYZ9zz8lgLf6IW6CdLSmev2Ll5p944YSa9sJoqURqDf1Z3wtF
-	Lt9uh8IvlpFOIdbSmrjpc0ILS6RH/ofMJ2dNuDL8w1wpXoNs5v0voUGap0XfmgHHx+vRY4XST20
-	zo8Cr3DLCCHRF/tvv28VIcFnqO+gPqAfT6YQcQyg==
-X-Received: by 2002:a05:690e:1c1f:b0:680:2dbf:4f0 with SMTP id
- 956f58d0204a3-6805eaab753mr698957d50.1.1797069086680; Sat, 12 Dec 2026
- 01:51:26 -0800 (PST)
-Received: from 726680399651 named unknown by gmailapi.google.com with
- HTTPREST; Sat, 12 Dec 2026 04:51:26 -0500
-From: =?UTF-8?Q?Gy=C3=B6rgy_Bolyki?= <bolyki@bolyki.eu>
-In-Reply-To: <20261106200423.37769-1-ampr.mhd@gmail.com>
-References: <20261106200423.37769-1-ampr.mhd@gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Wluk0D3n06
+	WTQTjPtLq01oouzl08PHTnkVtMfkprNzc=; b=cb4Cbjs+rsDxV6VCHXdWpHiX2V
+	0OxK3UWbgod9pw4Lmn70nBXMiTFoXAT/9L+EuZbypiAPGGGaYMU7330QB+DU0LBZ
+	5m8J0PndXJWmJgxOVemS6JFF78HFzvypYlXqVnX/4CAWP35Ty0fngtpl5HPmaunu
+	dqbMEQWmNH4lx32fE=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGjMZVGR1rUkAoAA--.35951S2;
+	Sat, 12 Dec 2026 17:52:31 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Dave Airlie <airlied@redhat.com>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] drm/mgag200: Stop connector polling before device teardown
+Date: Sat, 12 Dec 2026 17:52:20 +0800
+Message-Id: <20261212095220.205207-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,71 +60,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 04:51:26 -0500
-X-Gm-Features: Aa3M54pKtOGZTXCQEYVH8oUrQPM1sGJ1rzkeZr3pByhRTTLIIu0LoeGHFwXyRiM
-Message-ID: <CADaX-_Z6G+kN27BXVMye82vaXn3RmrXe4KPt5jjnATa4ZtvPvA@mail.gmail.com>
-Subject: [PATCH] ima: do not trust the digest size returned by pkcs7_get_digest()
-To: zohar@linux.ibm.com, roberto.sassu@huawei.com, dmitry.kasatkin@gmail.com
-Cc: dhowells@redhat.com, lukas@wunner.de, ignat@linux.win, ampr.mhd@gmail.com, 
-	eric.snowberg@oracle.com, bmeneg@redhat.com, linux-integrity@vger.kernel.org, 
-	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGjMZVGR1rUkAoAA--.35951S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrWrGFy3Zr43tF45KF1DAwb_yoW8Cw43pF
+	ZxJayjkrZ5tFsrKw45A3W293W5Aa97ZrWxurZ7Xw1Ikrn0yrZ2kryFya4DWF1rArZ5Awnx
+	ZF9Fq3W7CF4UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8HE_tUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUFCWscDQBjHgAAsP
 
-ima_collect_modsig() ignores the return value of pkcs7_get_digest() and
-stores whatever size it reports.  For an ML-DSA signer with signed
-attributes pkcs7_get_digest() returns the whole attribute set, whose
-length comes from the file, and ima_eventdigest_init_common() then
-copies it into a fixed 201-byte stack buffer when the template has the
-'d-modsig' field.  The measurement is taken before the signature is
-appraised, so no valid signature is needed.
+The device creation helpers start connector polling before
+drm_dev_register(). If registration fails or the PCI driver is removed,
+the delayed poll work is left active and can outlive the DRM device
+that contains it.
 
-Accept the digest only when the call succeeded and its size matches the
-reported hash algorithm; otherwise leave the modsig without a digest,
-as already happens when pkcs7_get_digest() fails.
+Call drm_kms_helper_poll_fini() on registration failure and before
+unregistering the DRM device on removal. This cancels the delayed work
+synchronously before the device and its resources are released.
 
-Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
-digestion it wants itself")
-Cc: stable@vger.kernel.org # v7.0+
-Assisted-by: LLM
-Signed-off-by: Gy=C3=B6rgy Bolyki <bolyki@bolyki.eu>
+Fixes: 2bae076f3e35 ("drm/mgag200: Set .detect_ctx() and enable connector polling")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
-This bounds the digest IMA accepts from pkcs7_get_digest(), so the stack
-overflow in ima_eventdigest_init_common() is closed on the IMA side
-whatever pkcs7_get_digest() returns. It is meant to sit alongside the
-messageDigest fix David is preparing for pkcs7, not replace it. Tested
-under UML with KASAN on mainline 0fbf78feb38a: the reproducer from my
-earlier report gives a stack-out-of-bounds in
-ima_eventdigest_init_common() without it and nothing with this patch
-alone applied.
+ drivers/gpu/drm/mgag200/mgag200_drv.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Also, my reply of 10 Dec on this thread went out as HTML and was
-rejected by the lists; it only reached Muhammad and David.
-
-diff --git a/security/integrity/ima/ima_modsig.c
-b/security/integrity/ima/ima_modsig.c
-index 632c746fd..d8d8c1254 100644
---- a/security/integrity/ima/ima_modsig.c
-+++ b/security/integrity/ima/ima_modsig.c
-@@ -114,6 +114,19 @@ void ima_collect_modsig(struct modsig *modsig,
-const void *buf, loff_t size)
- 	/* Ask the PKCS7 code to calculate the file hash. */
- 	rc =3D pkcs7_get_digest(modsig->pkcs7_msg, &modsig->digest,
- 			      &modsig->digest_size, &modsig->hash_algo);
-+
-+	/*
-+	 * The 'd-modsig' template field and the blacklist check expect a real
-+	 * digest.  Do not trust the size reported by the PKCS#7 code: drop
-+	 * anything that is not exactly one digest of the reported algorithm.
-+	 */
-+	if (rc || modsig->hash_algo >=3D HASH_ALGO__LAST ||
-+	    modsig->digest_size !=3D hash_digest_size[modsig->hash_algo]) {
-+		pr_notice_once("modsig digest unavailable or malformed\n");
-+		modsig->digest =3D NULL;
-+		modsig->digest_size =3D 0;
-+		modsig->hash_algo =3D HASH_ALGO__LAST;
+diff --git a/drivers/gpu/drm/mgag200/mgag200_drv.c b/drivers/gpu/drm/mgag200/mgag200_drv.c
+index dfae5812284dd05c64017e66feb7968746e79f33..769d15b6ca27db82ef08163949bcfb577ee5acca 100644
+--- a/drivers/gpu/drm/mgag200/mgag200_drv.c
++++ b/drivers/gpu/drm/mgag200/mgag200_drv.c
+@@ -20,6 +20,7 @@
+ #include <drm/drm_managed.h>
+ #include <drm/drm_module.h>
+ #include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
+ 
+ #include "mgag200_drv.h"
+ 
+@@ -275,8 +276,10 @@ mgag200_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	dev = &mdev->base;
+ 
+ 	ret = drm_dev_register(dev, 0);
+-	if (ret)
++	if (ret) {
++		drm_kms_helper_poll_fini(dev);
+ 		return ret;
 +	}
+ 
+ 	/*
+ 	 * FIXME: A 24-bit color depth does not work with 24 bpp on
+@@ -291,6 +294,7 @@ static void mgag200_pci_remove(struct pci_dev *pdev)
+ {
+ 	struct drm_device *dev = pci_get_drvdata(pdev);
+ 
++	drm_kms_helper_poll_fini(dev);
+ 	drm_dev_unregister(dev);
+ 	drm_atomic_helper_shutdown(dev);
  }
+-- 
+2.34.1
 
- int ima_modsig_verify(struct key *keyring, const struct modsig *modsig)
