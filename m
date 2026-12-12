@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086083;
-	b=tB8/xmuuvzjDvXQjE6bKbN/pNrJvY0rfNyBKm3grJjVczlmTXLjVLQwG71GkC+eByUMk
-	 B5ONQmXDeElaULEYf5EBVhrmwszebdp0WlbPZhss8sNQkwMA5vYpsnNi18HQ+KOuJJiMy
-	 yNmE8Z0B/LvrnqnWEUaPTmTGpA6ZXgPXRKANUXsuEEjqlSfPMjVGYg0YTGUoHdoHSD4zA
-	 HNcgz4r6NBtj0J+9IivU8Xd1gdhd58RpM3z3FQXdPsYTrmGzRQtkCgb93C/tcxCwb+ohg
-	 aUODZLmYQFFukzplqIL7QTMSllFjOIlNTMknV6MPhB3q1TTR9r1cGVVbYgR2ND33VBA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086083;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YgYQkCOQsl0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=;
-	b=DEszbSUbHvcLpfGaRdS+XxRmcE4sIojQQ7wi+y0YvHEOutnKDwHLDPqUT6SIC86Vtbmv
-	 cCIFI1GhCBF+Gcv4IZeEWW8++cAf/EFDJA6UNNiLD/MCCbOvEgyrQrAty6Cwr67Y7YJbx
-	 WOj3ylorbjwZ88kD5Kxy8qre/atb3TkRGRZE2fvrvJk8wY1Fgl2Z2uldA4N+roQDBO7Ww
-	 YCGf14sJ04D8YdYuUYvieM5M8NdetsO9O5WBXCdlv6aquxHchyQW2L8Y4Ned97ybpfGn4
-	 1i/WmdK84Z5jNkyLRh4UkH24TDCsN657aFHm5HHYOw/7bzbxSHN1ZmTcwLLVtP2MHlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A31A;
-	Sat, 12 Dec 2026 14:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=YgYQkCOQsl
-	0EnrZbpjKik8/6tc2wtYkVH6dNOqYzF9s=; b=QUJsHT5Ye93EXuafSw6xG5tbGF
-	BEk1ZfSUzM8tCc/SE5YfdiiSLy6kj8vQ1yyRm5WKKI9URLKHCq1R0bZU3PTlkwhC
-	hpcdr3UW7qGW/gsn77FhA17i06IuS6PTa6gUsshlBVWCym90Jsz7VTRDE8JA2xBX
-	V3qeufP9tro9fV+x0=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmS5FyWx1r6AAqAA--.30062S2;
-	Sat, 12 Dec 2026 22:34:34 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: Michael Krufky <mkrufky@linuxtv.org>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] media: tuner-simple: Bound per-instance RF input overrides
-Date: Sat, 12 Dec 2026 22:34:25 +0800
-Message-Id: <20261212143425.216324-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797086479;
+	b=aSTbEB92W09w6dxq10qlsQSnCgBcnoqpvHUdnP0bQRIZzwGj+W1dbyn5XOnGAcqpvqvr
+	 mdJY2ypDe0pwxEcnGimE4nOKiIHTJwRXMJWHCzsJV6CQglh0plShquyIJ2K54qk/3wZnJ
+	 RB0/7e6er0G4dg6lWuWI+zmlQLZz5KQtPdeVzUaj8FwrlBoIaoVIYwzHlrTdUkC8T/mg0
+	 I4005wnSS1PtBATuhv5mU9YjrvWrBhzNvhNFfR4lt+xNV8MBNKB3E0Jh6WUkS3aLF8LyE
+	 /rt29kQdOrgB0vBWeKhMu47C2tMwBsxKhDhvWMZ5BoOuIAdEvWGDy30qUyY8OxI4ihg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086479;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	b=bVzcNJ2x98iotMk23JpXBq56T2KCO1vzkDw5I4RTo97V/P2EwbSoM89hD7Wh7PasJx9V
+	 2wIlPhLrJs55EVzqfFsU+0j/9nTzcP/0aZIjIaE6F4bFfziLm3k9f5BbOwkyYTIzR3dDt
+	 nFpGBzgAqfiAIcH5xwnZ2KVLzuzxSpSp0q3gsQVsK5Q1818fGPOWWbEmsj7AKu/nRWtR3
+	 JgbWVmG248p+Uye7UqeZrey5mf2Nr7n3hivYHSjnLb3zOTFYiKhrUuJzK8BHgN8sd41OU
+	 jZA9GuQvVFVyiTfYgauML1EgDiWBS1ssgXmycDuikyTTl/5xWIjiprpkRXTZonvGTJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUUMLpNk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66628606A330;
+	Sat, 12 Dec 2026 14:41:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUUMLpNk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797086479;
+	b=OL1a6ykcvss2r40iXzt2nIe7NEwAwXte5N/Af0mxt2gK30yThLhLIypAuDK0frVZxA0C
+	 rkSbGD0RzglU1ykzf0QHSC6f3lsqwR+QAiS1y7m7k6THPrr1borFlDIERUP0D3lBVP+J9
+	 zbSpVC78//223xWtKDazaEM2WoLM5L5saJVgi69fdYyg8kF6zV//Yhn9WT898Jr5TrzRt
+	 55eD1dLXLfA4NOiv7yjixFrolOqcF2zkwaz2jys96K/zJPbisg7ipsCWoFxXnzTLVzaxq
+	 /IflgoNRtDtttyOsTx/CN3Z6iqW2Oxw9DqpJO0tVgvlOaGXNt28lVeOhiljvJ7Wudrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797086479;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	b=Rirj1RZeUq0oQ1Gqaduz2KQwdLl/VO+o1yYo60V63D/ntSeeDweJFAp6lsNzs0ewA4YS
+	 HzCKSkwpzInIwpMfMgqbEL70O/K0sHExM66mFxHgCohxWmzaBiGwrnorKzsxdQ6aG44H/
+	 XKIEyjOj9XJ6YzPjN9QF7Eswod5CkmVz6mZ2qXgxvBGbjPcqBP3GVjSA6Y9hWzvNgWXUW
+	 iI0SZt9u5kurjUDzIiw042qTOY3D2aXpVkzcyZcmipoChkWApxSA04uDDAUEwaIMBnDSK
+	 0jzTXAMMAugznmbGCSyDeEZGUmuDv/nFjthFD/13iN8Ov0wIcPbkxCVSe09hXMlo9bQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 60A3F1F01564;
+	Sat, 12 Dec 2026 14:41:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797086479;
+	bh=K6jETNzGh81Hr+34+Sf/JinOyNVWDQFbx1z9dsLtpuA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WUUMLpNkzQoLRU+QGDey9jdxwyeAf+1r1pK9LAiXCa3kh7gaZkKvExqhiGctu2PL7
+	 9wTpaCZ7qNtNBDiJq+YRSjjN5tEcn13pPSAVQxwC3ccJjrQ8QDfnSlSf2aX/GmtCfJ
+	 /ggDjjciM9Sqt3I9nY6sBB3+GGlqeadFqkeHkuTlCX5AHlAtV96KFLpM+p9dF8cC0V
+	 OqpES3CqPDC4YE7u/VIkBBB/8CF9MFprHzLMvdEU44UPCxN6dj97NlrBvEe+aQ/PAN
+	 W8oBtyyEY6xAxsP8a8UuE0qkwgLATN7rWupNFpAO1LO+8yOmG6Lt2hgDlEKYMTsPHI
+	 J3F5tEev1k/Rg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF76C52F19;
+	Sat, 12 Dec 2026 14:41:17 +0000 (UTC)
+From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 23:41:16 +0900
+Subject: [PATCH v11 2/6] usb: gadget: gadgetfs: isolate ep0_write() buffer
+ and reduce setup race
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,82 +83,166 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAmS5FyWx1r6AAqAA--.30062S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cr4rCr1fAF1rAr13Kr4fGrg_yoW5JFykpF
-	W3u34YyFWqyryUta1qyw47Zr1rJ3y8Ga98Gr98Kw4Fvr1avrna9r9Ykw13WrnxC3s8AF4a
-	kas0yF15Wa15AaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8q-e5UUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUFCWscDt9ktAABs8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-gadgetfs-ep0-v11-2-a3b194680dd5@gmail.com>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+In-Reply-To: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797086475; l=4520;
+ i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
+ h=from:subject:message-id;
+ bh=nXNADiB0/xUNmv7prJUHX/sjX9q/B3+2hhxj0oF8wOE=;
+ b=2E3+r2mZP8khlFR0h9Yw5RkgxCYDEOjBqstrfvw6WS3vDhIp3c0kCNVi+hU0AD6Q0t+er29rC
+ 4fFh1o1CJu2AP7ygsWYiei9ukghTVwEp9qrBYKUJDmiokrlE2ruPDYV
+X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
+ pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
+X-Endpoint-Received: by B4 Relay for
+ kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
+X-Original-From: Jing Lin <kayano050408@gmail.com>
+Reply-To: kayano050408@gmail.com
+Content-Transfer-Encoding: 7bit
 
-simple_tuner_attach() assigns each new tuner an instance number from
-simple_devcount, which keeps increasing after tuners are released. The
-atv_input and dtv_input parameter arrays, however, only have 64 entries.
-An instance number outside that range causes out-of-bounds reads when
-attaching the tuner or selecting its RF input. A KASAN global-out-of-bounds
-read was observed in simple_tuner_attach().
+From: Jing Lin <kayano050408@gmail.com>
 
-Check the instance number before consulting either parameter array,
-including the input-selection diagnostics in simple_tuner_attach(). Keep
-automatic RF input selection for tuners without a parameter slot, while
-preserving the existing overrides for instances within the arrays.
+For a delegated control-IN request, ep0_write() prepares dev->req and
+copies the response from userspace with copy_from_user() after dropping
+dev->lock.  A control request that arrives during that unlocked copy can
+point req->buf at dev->dev or dev->config, letting copy_from_user()
+overwrite a descriptor buffer, or supersede the transfer that userspace
+is responding to.
 
-Fixes: 65511611dd0a ("V4L/DVB (7407): tuner-simple: add module options to specify rf input")
+Copy non-empty control-IN payloads from userspace into a private buffer
+with memdup_user() before calling setup_req() or leaving STATE_DEV_SETUP,
+and count setup callbacks in dev->setup_generation so ep0_write() can
+discard a superseded response after retaking dev->lock.  This eliminates
+the copy_from_user() race window, leaving only the unavoidable window
+after dev->lock is dropped to call usb_ep_queue().
+
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Signed-off-by: Jing Lin <kayano050408@gmail.com>
 ---
- drivers/media/tuners/tuner-simple.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/usb/gadget/legacy/inode.c | 69 +++++++++++++++++++++++++++++----------
+ 1 file changed, 51 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/media/tuners/tuner-simple.c b/drivers/media/tuners/tuner-simple.c
-index b52cd8bd07dd07cc02d71ec659bdb84f5f2bdfb3..d091641ec0da9a9d0ef07bf6d96539ee18030d3b 100644
---- a/drivers/media/tuners/tuner-simple.c
-+++ b/drivers/media/tuners/tuner-simple.c
-@@ -413,7 +413,7 @@ static int simple_std_setup(struct dvb_frontend *fe,
- 		break;
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index f2047e9c0..024bae89f 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -143,6 +143,7 @@ struct dev_data {
+ 					ep0_req_queued : 1;
+ 	unsigned			setup_wLength;
+ 	void				*ep0_req_buf;
++	unsigned int			setup_generation;
+ 
+ 	/* the rest is basically write-once */
+ 	struct usb_config_descriptor	*config, *hs_config;
+@@ -1299,27 +1300,55 @@ ep0_write (struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
+ 
+ 		len = min_t(size_t, len, dev->setup_wLength);
+ 		if (dev->setup_in) {
+-			retval = setup_req (dev->gadget->ep0, dev->req, len);
+-			if (retval == 0) {
+-				dev->state = STATE_DEV_CONNECTED;
+-				++dev->udc_usage;
+-				spin_unlock_irq (&dev->lock);
+-				if (copy_from_user (dev->req->buf, buf, len))
+-					retval = -EFAULT;
++			unsigned int	generation = dev->setup_generation;
++			void		*kbuf = NULL;
++
++			if (len > 0) {
++				spin_unlock_irq(&dev->lock);
++				kbuf = memdup_user(buf, len);
+ 				spin_lock_irq(&dev->lock);
+-				--dev->udc_usage;
+-				if (retval < 0) {
+-					clean_req(dev->req);
+-				} else {
+-					if (len < dev->setup_wLength)
+-						dev->req->zero = 1;
+-					retval = queue_ep0_req(dev, true);
+-					if (retval == 0)
+-						retval = len;
++				if (IS_ERR(kbuf))
++					return PTR_ERR(kbuf);
++
++				/*
++				 * Reject the write if a new control request
++				 * arrived while dev->lock was dropped.
++				 */
++				if (dev->setup_generation != generation) {
++					kfree(kbuf);
++					dev->setup_abort = 0;
++					/*
++					 * Do not overwrite STATE_DEV_UNCONNECTED
++					 * or STATE_DEV_UNBOUND.
++					 */
++					if (dev->state == STATE_DEV_SETUP)
++						dev->state = STATE_DEV_CONNECTED;
++					return -EIDRM;
+ 				}
++				if (dev->state != STATE_DEV_SETUP) {
++					kfree(kbuf);
++					return -ECANCELED;
++				}
++			}
+ 
+-				return retval;
++			/* Pass 0 so setup_req() does not allocate a buffer */
++			retval = setup_req(dev->gadget->ep0, dev->req, 0);
++			if (retval == 0) {
++				dev->state = STATE_DEV_CONNECTED;
++				if (kbuf) {
++					dev->ep0_req_buf = kbuf;
++					dev->req->buf = kbuf;
++					dev->req->length = len;
++				}
++				if (len < dev->setup_wLength)
++					dev->req->zero = 1;
++				retval = queue_ep0_req(dev, true);
++				if (retval == 0)
++					retval = len;
++			} else {
++				kfree(kbuf);
+ 			}
++			return retval;
+ 
+ 		/* can stall some OUT transfers */
+ 		} else if (dev->setup_can_stall) {
+@@ -1500,6 +1529,10 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 	u16				w_value = le16_to_cpu(ctrl->wValue);
+ 	u16				w_length = le16_to_cpu(ctrl->wLength);
+ 
++	spin_lock(&dev->lock);
++	/* invalidate userspace copies started for an older control request */
++	dev->setup_generation++;
++
+ 	if (w_length > RBUF_SIZE) {
+ 		if (ctrl->bRequestType & USB_DIR_IN) {
+ 			/* Cast away the const, we are going to overwrite on purpose. */
+@@ -1508,11 +1541,11 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 			*temp = cpu_to_le16(RBUF_SIZE);
+ 			w_length = RBUF_SIZE;
+ 		} else {
++			spin_unlock(&dev->lock);
+ 			return value;
+ 		}
  	}
- 	}
--	if (atv_input[priv->nr])
-+	if (priv->nr < TUNER_SIMPLE_MAX && atv_input[priv->nr])
- 		simple_set_rf_input(fe, config, cb, atv_input[priv->nr]);
  
- 	return 0;
-@@ -821,7 +821,7 @@ static void simple_set_dvb(struct dvb_frontend *fe, u8 *buf,
- 	{
- 		unsigned int new_rf;
- 
--		if (dtv_input[priv->nr])
-+		if (priv->nr < TUNER_SIMPLE_MAX && dtv_input[priv->nr])
- 			new_rf = dtv_input[priv->nr];
- 		else
- 			switch (delsys) {
-@@ -1116,8 +1116,8 @@ struct dvb_frontend *simple_tuner_attach(struct dvb_frontend *fe,
- 		tuner_info("type set to %d (%s)\n",
- 			   priv->type, priv->tun->name);
- 
--	if ((debug) || ((atv_input[priv->nr] > 0) ||
--			(dtv_input[priv->nr] > 0))) {
-+	if (priv->nr < TUNER_SIMPLE_MAX &&
-+	    (debug || atv_input[priv->nr] || dtv_input[priv->nr])) {
- 		if (0 == atv_input[priv->nr])
- 			tuner_info("tuner %d atv rf input will be autoselected\n",
- 				   priv->nr);
+-	spin_lock (&dev->lock);
+ 	if (dev->ep0_req_queued) {
+ 		/*
+ 		 * An earlier ep0 request is still being submitted or
+
 -- 
-2.34.1
+Git-155)
+
 
