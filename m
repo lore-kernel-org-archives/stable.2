@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057001;
-	b=gZvVb7R+cm0HroJqPF2OKkQRf8UfYyaUkx2vVYO0pNhWoik6OfJsL0EWpPR9zmWWEpIZ
-	 jC8iGJxtgU8FtbPKOXzgxB1SstqEKBmxskku5M0E+hswv9tuLQUdZd0pP1eOyiW7JqBwf
-	 qjB48DXqfaGJX7ZZxtoBV/GKJLP4ZNqxkHQGhtzvfOafeIRchQxHGekvT7k2cUrKuOnrv
-	 9wUMS0EBr5Y1YxULTWhPUxqrlew6WiKGpEU4iQGr2kAVKDZ5FX88v6M2JgyrHc5lTJR+c
-	 JBm/6mU+Ls/TV9EEQxgihGtTjqpO7wgyfTw7UjtcUpbd3CYskLxb1alkkcZRyByfHrg==
+	t=1797057016;
+	b=KRt7W6+5QxQM5xGchhx6elTsOLYit07aGsY7rpKzIm3cixwwl+bgCPa0xOXkzaqEq5pH
+	 xt22iC1+snmaaqlTwHcKWcpP7AbO5/2vzIfi6WVMyShaCW+e4+1Ek3lA8wa6iwIOz9nZc
+	 Xe++wxNAHdg6Tc6+4R1woNsWWQgcNVwbtFySWJuuQRQb9JBjSZ/aD02PRXQEaFJjOprMR
+	 FQeC+/CmFIDmSMrMZEe2jX4qh1XWdFfiWgPx3IoB6jZnEF5MQ3mALPGAjIYoZHIdqiKSf
+	 xysAF4MpqIZRa5U6YeMB2ZXEgIYoCZMpRoKbCGqcZK12/P0tiQl0VHh7eHrzX36XNNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797057016;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=k77yr046fguHDMRYUWFH7tcksPdJob8Je138PDhWmP8=;
-	b=OyGJnbEWMLRl9Cy0J7kZLAnLBX8V07wtAF+mxSXgTGJCHLmv4zPVC24ocpREb8MJdKzU
-	 wuT7gQDFiHSCWa19BNEqKIbrjawVca9Du7SwCbxt5CbklIr+w9hzyc5WMavIHe5c3KYny
-	 KhviZAkzAolU5bxZSk9/+KysXob+4DVmOCPEUjL/80VqSfxViGJ3WySfATMQEmeqVmfc2
-	 WX+2YZpzFMFkgbZHOBUv9hAWYLMtiRTzn80sClBmylDU0kV8ds20eCZKMz8fvq2myuOTB
-	 DDIvZMvunqDW6fqm7/qswL7q6Af+XBG+ya3WBlw6uCJHZ/6SHpfqs8y8t3nyYwz5IPA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=YL1X79h8FgAq/9TY2foB5/uv8fB00sAiYwmR8BSOZWI=;
+	b=brvNzfEA3ePRw+jkajunTKyONkdBxc6d02lJm5GVLmSmz6+NlkEln4mJyqJcIpJ1pw5M
+	 /eFWl+V70CgRLvFTAmahW7WvpkYT2T6tWUO49RJJHYOPH6/DOLlmcsZjO3aEHcg14VmBs
+	 E7u3PXQNsQ8quslSZBEA2UMANSHyVeCKgfvkpdjk4pzVAP3DKdRWygX85o88x6Egoa1gE
+	 uBku2YMcviEXU4k+jH2Nhh82W1QNFoJ/JVZjHc9crvpYydLm6ndhXYJZxd0Zu9q8N+48v
+	 tzeRlKAWPFkJOW3/F5cti/ezeKxashmGtx4u3NdQ0Xd8AgXvVBPW21b95Id5BMbh0zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B68mxHWP;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L30rYbqa;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7428F606A325;
-	Sat, 12 Dec 2026 06:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7428F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F5D606A327;
+	Sat, 12 Dec 2026 06:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F5D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B68mxHWP
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L30rYbqa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=k7
-	7yr046fguHDMRYUWFH7tcksPdJob8Je138PDhWmP8=; b=B68mxHWP2l679e/zw8
-	5Jp78RCpepPcSK55Fk+R+ef4uc3xSfcb39RDwweMI3i/bRgmkV+HiHzrvNW9MEYI
-	FQNgfLWwivJTKAEKrfGkKStUOxgB+CUAd0OA3m+GNfa8pe77iwy7LOJUQ4H+NJgw
-	aZHcoCpEl+Nn/I8g91bwqkn4Q=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=YL
+	1X79h8FgAq/9TY2foB5/uv8fB00sAiYwmR8BSOZWI=; b=L30rYbqaPce2U/QbAX
+	aoR6wPUsLxWfDvFJxsgCEimRQ/xdWsGhyR7Uao6V4r7qZ3zrAAMumf5gCk+Qx1gC
+	t55wbmhVsg4E5wCL4L0Pll9Q1tChdSuuHbsfo7kwLrDyAMzZLVVMEg8eW1qqTYBM
+	HFM435sWeD8wbuRw1REU79moU=
 Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHr7_K6Rxr4X+YNg--.9968S3;
-	Sat, 12 Dec 2026 14:29:35 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHr7_K6Rxr4X+YNg--.9968S2;
+	Sat, 12 Dec 2026 14:29:32 +0800 (CST)
 From: Shirong Zhao <shxzhaosr@163.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shuah Khan <shuah@kernel.org>,
@@ -51,12 +50,10 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/3] usbip: vhci: copy unlink request fields before sending
-Date: Sat, 12 Dec 2026 14:29:28 +0800
-Message-ID: <20261212062930.36-2-shxzhaosr@163.com>
+Subject: [PATCH v2 0/3] usbip: vhci: fix request lifetime races
+Date: Sat, 12 Dec 2026 14:29:27 +0800
+Message-ID: <20261212062930.36-1-shxzhaosr@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212062930.36-1-shxzhaosr@163.com>
-References: <20261212062930.36-1-shxzhaosr@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,99 +64,65 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHr7_K6Rxr4X+YNg--.9968S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4xXr1kKw1xGr1rAF45GFg_yoW5Ar13pF
-	W5JFy3Xr4SvrnFgr4UJa1UZ3W5JF45Xa45Jr9xJw1kKr129w47tFy0vFyjvr98Jr9xZFyx
-	Wr47t398CF48JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jTE_NUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g+PzWsc6c-IGgAA3g
+X-CM-TRANSID:_____wDHr7_K6Rxr4X+YNg--.9968S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr17uF1DXFy3Aw1kGFy5XFb_yoW5Gw13pa
+	95XFWayF4UtFZrKr4fAay8tF15Xw4fJFWUKF9xtw15t390yFW7JF17Kr15ZrZrGr97Za43
+	Jr1qv398uF1kZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3UUUUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7g6PzWsc6c7H7gAA3b
 
-dequeue_from_unlink_tx() moves an unlink request to unlink_rx before
-the tx thread builds the CMD_UNLINK PDU.  A malicious peer can send
-RET_UNLINK for that seqnum at any point, allowing the rx thread to
-find and free the vhci_unlink while the tx thread still reads
-unlink->seqnum and unlink->unlink_seqnum.
+This is v2 of the USB/IP vhci request lifetime series.  v1 was a
+two-patch series; v2 is a three-patch series:
 
-Copy the two fields while holding vdev->priv_lock and stop
-dereferencing the unlink request after it has been queued for the
-receive path.
+v1: https://lore.kernel.org/all/20261212021421.35-1-shxzhaosr@163.com/
 
-Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v2:
- - Moved to the front of the series; it does not depend on the other
-   patches.  No code changes.
----
- drivers/usb/usbip/vhci_tx.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+1. Copy the unlink request fields before publishing the request to the
+   receive path.  This patch is independent.
+2. Track whether a CMD_SUBMIT is queued, being sent, sent, or failed.
+   If an unlink targets a request that was never sent, give the URB back
+   locally instead of sending a CMD_UNLINK that would reach the peer
+   before the CMD_SUBMIT it refers to.  Read urb->hcpriv under
+   vdev->priv_lock to close the existing hcpriv race.
+3. Fix the early-completion use-after-free: wait for a CMD_SUBMIT that
+   is still being sent, and treat a completion for an unsent target as a
+   protocol violation.  RET_UNLINK no longer waits; a target that was
+   not sent keeps its unlink entry for shutdown cleanup.
 
-diff --git a/drivers/usb/usbip/vhci_tx.c b/drivers/usb/usbip/vhci_tx.c
-index 32e6fab..c4a9418 100644
---- a/drivers/usb/usbip/vhci_tx.c
-+++ b/drivers/usb/usbip/vhci_tx.c
-@@ -166,7 +166,9 @@ err_iso_buffer:
- 	return err;
- }
- 
--static struct vhci_unlink *dequeue_from_unlink_tx(struct vhci_device *vdev)
-+static bool dequeue_from_unlink_tx(struct vhci_device *vdev,
-+				   unsigned long *seqnum,
-+				   unsigned long *unlink_seqnum)
- {
- 	struct vhci_unlink *unlink, *tmp;
- 	unsigned long flags;
-@@ -175,25 +177,27 @@ static struct vhci_unlink *dequeue_from_unlink_tx(struct vhci_device *vdev)
- 
- 	list_for_each_entry_safe(unlink, tmp, &vdev->unlink_tx, list) {
- 		list_move_tail(&unlink->list, &vdev->unlink_rx);
-+		*seqnum = unlink->seqnum;
-+		*unlink_seqnum = unlink->unlink_seqnum;
- 		spin_unlock_irqrestore(&vdev->priv_lock, flags);
--		return unlink;
-+		return true;
- 	}
- 
- 	spin_unlock_irqrestore(&vdev->priv_lock, flags);
- 
--	return NULL;
-+	return false;
- }
- 
- static int vhci_send_cmd_unlink(struct vhci_device *vdev)
- {
--	struct vhci_unlink *unlink = NULL;
-+	unsigned long seqnum, unlink_seqnum;
- 
- 	struct msghdr msg;
- 	struct kvec iov;
- 	size_t txsize;
- 	size_t total_size = 0;
- 
--	while ((unlink = dequeue_from_unlink_tx(vdev)) != NULL) {
-+	while (dequeue_from_unlink_tx(vdev, &seqnum, &unlink_seqnum)) {
- 		int ret;
- 		struct usbip_header pdu_header;
- 
-@@ -201,14 +205,14 @@ static int vhci_send_cmd_unlink(struct vhci_device *vdev)
- 		memset(&msg, 0, sizeof(msg));
- 		memset(&iov, 0, sizeof(iov));
- 
--		usbip_dbg_vhci_tx("setup cmd unlink, %lu\n", unlink->seqnum);
-+		usbip_dbg_vhci_tx("setup cmd unlink, %lu\n", seqnum);
- 
- 		/* 1. setup usbip_header */
- 		pdu_header.base.command = USBIP_CMD_UNLINK;
--		pdu_header.base.seqnum  = unlink->seqnum;
-+		pdu_header.base.seqnum  = seqnum;
- 		pdu_header.base.devid	= vdev->devid;
- 		pdu_header.base.ep	= 0;
--		pdu_header.u.cmd_unlink.seqnum = unlink->unlink_seqnum;
-+		pdu_header.u.cmd_unlink.seqnum = unlink_seqnum;
- 
- 		usbip_header_correct_endian(&pdu_header, 1);
- 
+Testing: x86_64 QEMU with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP,
+DEBUG_LIST, DEBUG_KMEMLEAK and DETECT_HUNG_TASK.  Test-only module
+parameters add delays after the request is queued on priv_rx and after
+the unlink is queued on unlink_rx; they are not part of these patches.
+A fake USB/IP peer over a socketpair was used for:
+
+  S2  early RET_SUBMIT inside the wait window          PASS
+  S3  early RET_SUBMIT after the bounded wait times out PASS
+  S4  RET_SUBMIT while tx is blocked in sendmsg()       PASS
+  S5a compliant CMD_UNLINK / RET_UNLINK                 PASS
+  S5b detach with a pending unlink                      PASS
+  S5c early RET_UNLINK while the unlink is queued       PASS
+  S7a peer closes the socket during tx                  PASS
+
+All patched runs completed with no KASAN report, lockdep complaint,
+DEBUG_LIST/DEBUG_ATOMIC_SLEEP warning, hung task, or leaked vhci priv.
+On the unpatched 7.4-rc4 baseline, S3 reports
+slab-use-after-free in vhci_send_cmd_submit() and S5c reports
+slab-use-after-free in vhci_send_cmd_unlink().  S6a (real usbip-host
+loopback with dummy_hcd/g_zero/usbtest) passed 5 iterations of tests
+11/12/24 with a test-only workaround for a pre-existing stub
+priv->num_urbs UAF; higher iteration counts hit an independent
+usbip-host/dummy_hcd UAF.  S6b/S6c were not run.
+
+Shirong Zhao (3):
+  usbip: vhci: copy unlink request fields before sending
+  usbip: vhci: give back unsent URBs locally on unlink
+  usbip: vhci: fix use-after-free on early completion
+
+ drivers/usb/usbip/vhci.h     |  17 ++++++
+ drivers/usb/usbip/vhci_hcd.c | 108 ++++++++++++++++++-----------------
+ drivers/usb/usbip/vhci_rx.c  |  95 ++++++++++++++++++++++++++++--
+ drivers/usb/usbip/vhci_tx.c  |  43 +++++++++++---
+ 4 files changed, 197 insertions(+), 66 deletions(-)
+
 -- 
 2.53.0
 
