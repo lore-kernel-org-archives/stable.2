@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797056526;
-	b=Efx66XvjPBJRRaBK9eoUDmTbDfKJHSxsilrVm0JQEn6Tw3dRKqazwfi8RSJDFn8vpN5h
-	 +z37peuJ3lDJCV2HrMytwIP6OYIOWQcNFHFKTG9KxTg4Z9AlD+GEDEQNC9oGeRwVTXk1V
-	 Zp2cwHA/msIAvH5OxHPMRy3WEaPaaJvjarqckvkxweL2QyAYTKpBf7PO2/17L/9XpDIgw
-	 /eDqaOILEqHkpxVVesKH0OSGs6/JzC/Tqd7cQBSESxrrGqdjz3FShofnrDtyQvLV8hhCU
-	 /jIrL1rRjZioJ+PclWDLBo5sL8LWDuwGCkgo64HJNtYWbikqtQJUHUZ+FnSYq85niog==
+	t=1797056693;
+	b=VKUDcHW3m14O2io/hrUvLyVKieVeXO6dEArGFUVZTcBJYoSBwtZHrGSijum7E8yCSqbb
+	 chqgN92ciHW+qvA45EZ/HGQtWiFZxrUZFn00Jj2gxZjqQyg1G4/+j6Hdwe1DXW+DqtqJV
+	 1RwG58Zj8M98xD2I1Yj5iP7b0GfnJvd+s09BYGKeUVSg9iJp+LjTVG9Yw2Sy3+qp9Et8Q
+	 sX/t7VfMyxVPqRqpyZ4tBuPw5GmS/RmkD5Bbr2Fby0sbDqCBQVFs/zzphA61YLmbRQfjS
+	 xuFgyKKa8TQaCT8zjHbq4rBjhTzcg9ILJ4crNBGa7zs06gVgBtPgFg7ktKqPGnio7ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797056526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797056693;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
 	bh=s62BjG3IJRt9N6yfWfVzFA14z9L11Td/k6Y+5xpeEDo=;
-	b=axY/+eA5//bZkjPqWqdUftoOmXE8q0EdVwoP55J0/ixb8cnwC28ts9EztzZQavVQG4rj
-	 FBqC+9H+PKFjxNgr9aa9DyJJ1I1S0fHkmcb5y0BKS/7lm27SOui/iyfWXedWB5WrcOPOi
-	 5bsqRpfnMSN2KfL7aUDqkH4q9icoQM0/scAd5EkOEEQM2etIZjUuoyKjgyPU7uu/j5g8D
-	 YvDdgvZPlTIOJjO6Z/4p7lqt+iQTonNDkfPPVmjOGFVkgtwVdkKJoKJN9xTO6bT5EscBa
-	 4F1M4kvfCQuU77x9XPC5P2mT6K2TWmI1F+FCkFS6aQMLLkYijNFbkecs3RdB+DFIF0g==
+	b=TSZLuB9PfFWjFL29dUW02GthlF4uyEgk3KaY2vSP0lHFp7KXJT5t/pa/xJxgjyzUDl16
+	 LRVWfsNnkxAv6MSsKCmiKIxeIfvj5V9YR/dL32T0IQrPGEDdtQ9VnxNnDZlllAwId1n+B
+	 o3R04VyOIC5MJIoy0uyZ5ZEx/a+pg0UOamfJ+bq6Lb1zxD7FP9TNFeaTV2jHOWD2F6Jty
+	 Rb5GnwGHhEZ3tpDVixjJg/zN6d/OFxZSJaWxrzYY55zqL6vw1mUoNRiBV1UfMjsuyiC3M
+	 ppyAr1uKAxhpE8nrWEsfmVsMPEqSBYhzx25MAVzyCVmDaoNycnPzw28pt0UZkoLbIEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KNh0RX6r;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="BDS/UZ5Z";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E2D606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 06:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E2D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FD6606A31A;
+	Sat, 12 Dec 2026 06:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FD6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KNh0RX6r
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BDS/UZ5Z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=s6
-	2BjG3IJRt9N6yfWfVzFA14z9L11Td/k6Y+5xpeEDo=; b=KNh0RX6rsQgSPgBZdd
-	VebYcQ5M+oHj5u0cvKd9VXsIoBFL3FZBs3j/FlZMCyRckPziaRMOjEl5d2qa7Fq3
-	x2/N2V4akRoJDQArih+iwQChMZbu1BbaBcUnVWoaARZxy8Fk+8RBIs3gAZUlMjhM
-	vXZLVz05IUorMmGlVHhwt27mE=
+	2BjG3IJRt9N6yfWfVzFA14z9L11Td/k6Y+5xpeEDo=; b=BDS/UZ5ZorruH2H8h6
+	jHu7+NN1JNhtKUy7T1MnJqdP3f3sH7DkoLKwEC6dPz1vLz9B/l1YDUMIDhC+Si39
+	+S5DOcD/E/9bV5HRmsottc1yDxlA5XH4CxWuHCQvR0H7jcJ1OhpfgSuQxSkRgO7W
+	4merCsmtH2CSJyBUKr9eMwXyY=
 Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAX9A8E6Bxri_ObOA--.59860S2;
-	Sat, 12 Dec 2026 14:21:58 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXKpSQ6Bxr5ZhILQ--.48171S2;
+	Sat, 12 Dec 2026 14:24:21 +0800 (CST)
 From: ZiYue Luo <yyymoon3@163.com>
-To: yyymoon3@163.com
-Cc: stable@vger.kernel.org
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
 Subject: [PATCH] accel/amdxdna: Fix hwctx use-after-free in amdxdna_cmd_submit()
-Date: Sat, 12 Dec 2026 14:21:55 +0800
-Message-ID: <20261212062155.161658-1-yyymoon3@163.com>
+Date: Sat, 12 Dec 2026 14:24:13 +0800
+Message-ID: <20261212062413.162082-1-yyymoon3@163.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,12 +64,12 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX9A8E6Bxri_ObOA--.59860S2
+X-CM-TRANSID:QCgvCgAXKpSQ6Bxr5ZhILQ--.48171S2
 X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1UCw43AFWkAw15XFyxZrb_yoW8tw15pF
 	W7CrW3ArZ8Jr109a12kr4DCrWxAayYv3yUWwn5Gw43ZFykZF1DW343AryFqF4DGw1xCrsr
 	ursxt3s8Ar1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUylkxUUUUU=
-X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC1AcdP2sc6AeVXQAA3h
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR-TmsUUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9RVBY2sc6JUe4wAA31
 
 From: Ziyue Luo <yyymoon3@163.com>
 
