@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033381;
-	b=Ns1CbyCQdnhCNx05TB9GDW/tt3U9/0PXvMmbketcvKBog/Lbz4Gw0QPlKlmrJ0nUDXJD
-	 TDTVaKzDF/12yUSm/P0jsVIo8hwPzdg021Bap3nOjXTaAAvegSVK+HKktzN/39Rv0IK/D
-	 z3VE1BsrHIw+40XKMrUVRO9Cmhv8cB5VhRay9BK6/mHlguhMhnrw75B8MntNwsUfpKHO5
-	 bO6SqnLEadwQA7ycRzOEdzGAWUtYCFNJq1pUXb7Tc/PE5/TIU+JBy6ceZGNRLXB66x7Pe
-	 AK9aVF+xuIyZxYrNGa0bHHKFZ0pz+X2JL/tLdqX4GBtcOvteiQkXSdVAXWuiB4Sn9+w==
+	t=1797033625;
+	b=vQyf4FTdFF6mczfv87uSvKTi2CoXayNdz8ErPPOn/T6Smvt1Z1qyx4gmL8ZUpsSfPN9R
+	 cBv3jVUtgsuGUI0JNsWIwmUjHLSNRvEvEF/6TLuBKX5qTzRFESJ91jHsM0wUUkfaAPgIx
+	 YErYh13gdSo1mgb9GxMBwADpOarzNOAHudnJiXQMGqEqV+bu/317/1Lt9Tt5XtqXSAUAM
+	 TBWdcSTnUE/L6NIG0drssSSaFMyhgB/Q/z88QEwF1Jixl2Wgdb0zgurxwbCTPoPQDHvAW
+	 hLELDvSmsXlchTwOdXAsCrWs4s9QswZgF49JrCan/KoPk91iZDPa4wPbRWJXAs1StnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
-	b=qZigpTqrZgM2vwtxsFWzBWu9vT6h6dVHJpLxZVZyCud9YoCmUgR1/BRdKavaFqUxZKxk
-	 Mtu8mYccTDb4iaj0w2WLzFyAWCUwFDJUA30oap+6kyQ71hMVGMVCuB2/+UeRqwvJlMu4u
-	 vbl0K9xSUSr56YTnPKUMD1ZyBu1sN2S9voBCMSrLmIGOhu2JeknQoSnM3RVuuEUZZ3VIC
-	 zJEkTpyfYUweMtQuGO7McR25vq37EfqYeTrGGv5Hulf1NBdOn/oblNB0y0YIq0D+C/GFM
-	 /K6CDRjbeSNhPTj6q3jkCKxPGBPS42Pa/TpQbfJGMj9W/IcPEHjxv6xyy1H54W75JrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033625;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EtP9AFZXr8k8UAiiIusJrVRD3KdcDrTYwHhcHtJHTR4=;
+	b=5lbb/5EFtsPxh6TtACNQxr1Vea1RapJxBomFOtbKW+hfsUWNG7tjbsN1aLlpuM41+Zlt
+	 DGc79guIUASc2wfhCTJcAAsbsnQT+1YZwuwxDYlD/v/+x6TCS6wxoAkEG649X9EC95T03
+	 2G8GTR+wNcnuAaDhG3SGJiZieaNIHnKcpxZGf0D3SxQcrZCP6fSkpYMKUp0M9sUJDzmsV
+	 Lp/ZI3LGkPB4sne5sR7pyWV+h+IuPmiqQoyua9QGmH/w1LARh0SpZUtVW42tPl9E5QD3R
+	 MP78SD8SyyOZJEeN6YcsufIKqyjo/cICyFF8stBGMGAL/1vElhjkRsf+jOnYd73ms9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AI1qnSxD;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AfkjnV/3";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C8C606A32F
-	for <stable@vger.kernel.org>; Fri, 11 Dec 2026 23:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67C8C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77623606A31D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AI1qnSxD
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0621eec70so14268415ad.2
-        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 15:56:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797033381; x=1797638181; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
-        b=AI1qnSxD7rGJjHuGRwJepTHxkNyz0aoVow3oeIHbYZe9I9r+MeZByXwIp62ainhJX3
-         btjkG3jdjGO1Mhj2yzbdEKc2AtBB3bl71JQaGdklGcq5YEhB54r62XheOvC1/gEd0kHj
-         UehxPXElpTaSCFDSJnDyNgpdbHTVoGDhc4G/fLmN84qUzgVjVJu56LB+V0sMIYe0BEjg
-         B+TI1QpexlB5cETBYNGl8kYaZAq+WkN736G9Y5IeReOf3qkipE0P+NLKe4voLxxQoLj+
-         eJySTUELit0IYnM2+Ow+lhFdlu88fM5rLuT5Lq603+7kd3TFnuenuKggPu706R8sn+1f
-         L0LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033381; x=1797638181;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Frx2PT4lwsfN92ZsNPmWuS75NO5hZpIAaNf0ZlucLmw=;
-        b=tqIszLKHVJKXniLz2t4ryziE2kqrLfe6jYFfr1ptiBLWPxEgd4Nm2LklW7/gUtAYQq
-         FN7HQXDKceZaC4Ev2YbkfvRWsnU6rnVLl1zZiGr7aCj8hHe7D7Aw3q1QjtBy4SrpHmaQ
-         /WjUJ9pRf6tQkjOWwdapTLRSiOK5dDIDd0AS6nqqtNiosHRDwcOzop0A9md+ndnPZmdI
-         sX83g/W2LE5D2WmVLbwpsC/pfuT9sJQynfEtIojyUDloxw+NL3xaH8u6XgOLGO+vVXrN
-         oWJAlci+9B+5PboAkiXBiWWaajF7ws0xbxL2mgyk5agJLX49BeyRylnoHxnm8WxJnBUH
-         uvNA==
-X-Forwarded-Encrypted: i=1; AL+hErEYZidrj6/df7e6H71PFVLeX9TT6FMo7xxQcv6zvjjNlGQOUX/u9s2foU65uBCMdTZvfWeRZOU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlcWZHkCzj0OfufMMMSVAO3luWEpAvtNcrR/VexaJs3EE4l74g
-	B54efvriLPJicnFt0G94v0qzGNn6lbOBFewEMN7Kgj9G3hSju1xaMFlt
-X-Gm-Gg: AZFdTZcQO9YfUbdhW9H+UIFlVLwazxxdKDppfbH3nHUNZorzKV+gA0ZperWNysbw9nN
-	gXWbNJa/1D1jJIOuo3JqNh+pJbcJHqLUowtC7ibmB+2/Sif/uCWRv6Ua5xFmbD3Fp/10lXd59SY
-	6tgaAWDRmlxwHPPIqO+aYDiS8xrvPdOX23NhR+Z2uRNvhN1zggUzvCZ2r3B1x9C/h5dpWN20wbB
-	IMLiU+wdBN5K6uJCtOe/UhcmXLgZCib9lZdJ1NksqRAWBomWezrFC/QYIaAG1s159PlNABy9Gse
-	slsat6Cj8xMcL+D0DcV+XaB7t5PXz3f/lYD4LxVt3vQiUDRXzX+RyItYTmv28nmYAv7b570NiVL
-	UN2qRYy3CGIJrzlXn6Uz04gVXApNZAu/qbNRheJCr+BnCbJY9eAUkUUKu3IOUfS/H/qarPGl1Vn
-	wNFIBWZJym/wjgpcfmqRbTJmE17BrIcNdaJw1mmWWkAJkkDR27wo0+k956jNrC265JdLm0qHNYd
-	8MtdTgu9hooQ8zZHRi4Wv8f2yH/zuq2DcO/DKfXFNJ3iTBdfRI4YjYrI7URxC/cyfRRBrzVzBDL
-	HL0Urx93jRN9LeERXmjUoBosWw48OKa2Lg==
-X-Received: by 2002:a17:903:985:b0:2f0:313b:3fa0 with SMTP id d9443c01a7336-2f49f55aa3amr1721585ad.45.1797033380685;
-        Fri, 11 Dec 2026 15:56:20 -0800 (PST)
-Received: from [192.168.100.6] ([121.144.254.242])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d803c4bsm28712525ad.0.2026.12.11.15.56.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 15:56:20 -0800 (PST)
-Message-ID: <2ff44638-5d32-45d9-b981-cf9d2fac6197@gmail.com>
-Date: Sat, 12 Dec 2026 08:56:15 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfkjnV/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DD061F0156D
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 00:00:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797033625;
+	bh=EtP9AFZXr8k8UAiiIusJrVRD3KdcDrTYwHhcHtJHTR4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=AfkjnV/3TQYCFmadOiJVVhuhO4QclxB3unhLqcu30GQ6LwOYQWMbeB7wvxfJZVAZx
+	 25pIROOdchPPC8Ed8BJn1NYWUZFRC7f4hhfemvLbvf9lXVh50UGjUwu6gDom6F7395
+	 ei2/cX7HbRYfSXTGUpwLnBOurs50cK5nB74fyR+jEYxY2D/jkX/UwW4rsZJGGfgVRm
+	 Hcd6QiV7u1Dqa58yS23ovBUUvN6QYCvLNkNe0cecgZJY6b9V7qXhvClpyIqr0FpSh9
+	 5zzMXcp7rpGuAvPQOEnnm1v7HDx0chkHTmABUVxd7rb8gYXpfvp/3/Gof7QdqIm3id
+	 6Sy1pHO+fD6wQ==
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so1025012a12.3
+        for <stable@vger.kernel.org>; Fri, 11 Dec 2026 16:00:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFtzb4l4eOo/XC477U+tKOmHxQceLKfDqD/u645q0zAlqLuWh6FhMqruh85z1vOx7xz85SUvPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtB73ofkHZzG5waOTXtAjfb9FclAn7qT8wT2ijOEgq3SSOgaKW
+	HNJbUVPf11ZdLrj036eyjL5tXbFN3+4DG8v0EtE2NCEPqvpxIA4htr5WUCyOblJ0eyHLdpLX3MP
+	7M6Zj6zxYDzfgBp8Iy+ttTBoLkueirMg=
+X-Received: by 2002:a05:6402:234b:b0:6ba:6ec7:abed with SMTP id
+ 4fb4d7f45d1cf-6c16da328a3mr2887727a12.27.1797033623739; Fri, 11 Dec 2026
+ 16:00:23 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,61 +59,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105211.123655142@linuxfoundation.org>
-Content-Language: en-US
-From: Joungmin Lee <leejm516@gmail.com>
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <cover.1796819475.git.metze@samba.org> <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
+ <CAKYAXd_Oa3PYXaFOfaj8Z2UR8LY1AZTTSPJ68J4k6CrgkSva8A@mail.gmail.com> <87767fca-4a33-4503-ad8d-991491b2f1e7@samba.org>
+In-Reply-To: <87767fca-4a33-4503-ad8d-991491b2f1e7@samba.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sat, 12 Dec 2026 09:00:10 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-1M5_sXO8ZQ=fCkC4mQSMv+HhwKRMC3ja76bASsDwNbA@mail.gmail.com>
+X-Gm-Features: Aa3M54qY7CKYlb_j0nYzo9lI9l3jDdbJ6FFcj0OoAR17LUEKq4qYVONJGQjoTts
+Message-ID: <CAKYAXd-1M5_sXO8ZQ=fCkC4mQSMv+HhwKRMC3ja76bASsDwNbA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and umount
+To: Stefan Metzmacher <metze@samba.org>
+Cc: Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Eduard Zateev <hackerowskiy@gmail.com>, 
+	Aurelien Aptel <aaptel@nvidia.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/11/26 20:06, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
-
-
-Hi, Greg:
-
-6.18.68-rc2 successfully built and booted in my system without
-notable dmesg regressions. However, an unexpected EFI stub warning 
-appears from GRUB, which is not observed in 7.3.9-rc1.
-
-EFI stub: WARNING: Failed to measure data for event 1: 0x000000000000000b
-
-[    0.000000] Linux version 6.18.68-rc2-myllvm+ (user1@omv-zenbook) (OpenMandriva 23.1.7-1 clang version 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/clang 38624ca5ce5105706a6c3f4a4ed39f29638117d8), OpenMandriva 23.1.7-1 LLD 23.1.7 (/builddir/build/BUILD/llvm-23.1.7-build/llvm-project-llvmorg-23.1.7/llvm 38624ca5ce5105706a6c3f4a4ed39f29638117d8)) #1 SMP PREEMPT_DYNAMIC Sat Dec 12 01:46:13 KST 2026
-[    0.000000] Command line: BOOT_IMAGE=/vmlinuz-6.18.68-rc2-myllvm+ root=UUID=52b2b584-3bd2-46a3-8459-cb0cec71ef2c ro quiet splash logo.nologo audit=0 rd.timeout=120 dm_mod.use_blk_mq=1 rd.systemd.show_status=0 systemd.show_status=0
-
-Distribution: OpenMandriva Lx (Cooker)
-Architecture: x86_64 (ASUS Zenbook UM3504DA)
-CPU: AMD Ryzen 7 7735U
-iGPU: AMD Radeon 680M
-
-Tested-by: Joungmin Lee <leejm516@gmail.com>
-
-Best,
-Joungmin
-
+On Thu, Dec 10, 2026 at 7:21=E2=80=AFPM Stefan Metzmacher <metze@samba.org>=
+ wrote:
+>
+> Hi Namjae,
+>
+> >> could you bring ksmbd-for-next up to v7.4-rc6? A rebase is as good
+> >> as a merge of v7.4-rc6 for me, whatever you prefer.
+> > Okay, Done.
+>
+> Thanks!
+>
+> >>
+> >> This series needs smbdirect_socket_set_status() from ksmbd-for-next
+> >> and is based on the client fixes from cifs-fixes-7.4-rc6.
+> >>
+> >> ksmbd-for-next is still based on v7.4-rc4, so there's currently no
+> >> public tree the series applies to completely: on ksmbd-for-next only
+> >> patches 1-12 apply, patch 13 conflicts in SMB2_open() with
+> >>
+> >>     d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only fi=
+le without O_EXCL")
+> >>
+> >> That's also the reason Sashiko is not able to apply the patches,
+> >> so there's no Sashiko review of this series yet.
+> >>
+> >> The following smbdirect series depend on the same combination, so
+> >> having ksmbd-for-next on v7.4-rc6 would help for them as well.
+> > I will send a PR for smbdirect patches(20) this weekend.
+>
+> Great! To be for rc7?
+Yes, Done.
+Thanks for the work!
