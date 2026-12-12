@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065309;
-	b=Ra3fXi6GLS60NAwLwSLqVMeiPaZSVFaYoTz4R/zA0Y1VOY9G2QEfFMl+2b/igQoVSRo0
-	 a/lHhemdUBFKnL/EGWOHYcnow5QaYljNSfugYDwkMYWTywVhJywS2Dc7kQckVqyK3/MJ2
-	 55Jj4L0/AYCf3Z/KMcS0yGUqU2W2A3QOMWrNzVdo+dvEg92dKO2F2SbvFC0GwkoCjfjj3
-	 WLfEYJ28Lc/nG9qEESMMf0nhIdL3bppxAOBhsxzy8lZltip67wviyzT79ehkV7gtaeSi3
-	 M0SawPJFyLKFFjdcFi3mAs8531SfWBV4kkca3nNFGzibKQRQWKnooFHEd3KmwPTCe/Q==
+	t=1797065320;
+	b=4q5usS5kRWKQxPAOR3UJkWr2KfCmqE/x+5uC8gb8NETnlGZ2EbK/rle5WsiiP+vFTTjX
+	 dpV5IYqnpny/Vz44xTAN5BBkn06NTgPckod/oaXZqnQrk0w0LuQSDZGgNIj9k5UU/q8Cx
+	 Z5u8vigRUOzGgybt85JEQaWoykUW3mY7rvJyfiFqW/35kj/i1ZhrNDYEaxI+LhjcOTdLl
+	 KtR/atLCB8I47z8GCKxDhPqaOnkdF2WJxSMGj3gX+xUL/1S5hjkVLy40pui8N5vWtP+LR
+	 JV4G4DHsgL14qzkh9OoSM//xCB/2bPLMowngNx1vqIKRQlkZt1n/o0vsGttu+J22AOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065320;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=E1ErGgOv7r1rZ5uT1XHKvzp6J2cgxSRAh5N/aj1VdGY=;
-	b=ARAELSUozMelzQQ5pCtraMR2bAXE/c5IUS06KwOmxJzBvJy40hZOh3n4dUwFj4xQfic1
-	 YdP0DeZMbrTGG/2rfImQut2opmqcbMfwb8ObtLiJGpVw7fnqPOZK0awJw5pU7xnkxNT/3
-	 6JzfUEtUE3/u/ckxJB82jl+CoZ97cgeYDAROp1FY0yv5Lf+4+UQZbtN0P4nDvBt8zMXgK
-	 EbdvgvCf8+KLsp5M8xuSdr5efjHJ6osbZjCe2bApi7prwnYoKZXDJKWZNieFra6UMupwj
-	 SZCA1yt7gpU1vwcn0Wa4FBhIvW2Zx8t/ghxt6tm38lrwBie46+0g+PMDBMnQv5R59qQ==
+	bh=Leecq4Js8EIDVlrAVTaBZiZlF9d8dZCQTlscSP70JT0=;
+	b=Q/+htvF+GEaMXth3xASZT22R58soaf5hEyDr//LscQpNE7taVXJLJpuEYmqnTJ5/iuIw
+	 FEySHOYyv8y+TOkkl8ISDmN82BMSRNco7kov3WlfasiVs6RJ7ZdnWFEI2gUKl3d2E7m8Y
+	 e4tmjaHV5sUAr4nWk6EGKo9eWYE1aphxMdmPWMha39hNyomdxbBEnfyJwwM1pVp0nXhds
+	 lpF+qGzYNpe6XhF98aVItaZ9HOWJo/zsMzYvn58K8C4BTQUp5tik3wsqQy+l2segeCihK
+	 lg36e8VhnjfkG32qJRQqXVuUGCVK6+AVRHoidj12vppAJNNALUmm9ESC7JLh0k35r9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R9Du7jvc;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iIiCUJcv;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537AA606A325;
-	Sat, 12 Dec 2026 08:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 537AA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFEB606A31D;
+	Sat, 12 Dec 2026 08:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EFEB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R9Du7jvc
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iIiCUJcv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=E1
-	ErGgOv7r1rZ5uT1XHKvzp6J2cgxSRAh5N/aj1VdGY=; b=R9Du7jvcDZCG4O3BDE
-	fX/kXYMoPq9amsMhAwImUWplyemRrc5ioOGWAo6aw6mhKRjyQOXtL1w+UajN2vSS
-	pMATig4lOoLkn2XiVCo1z3LpikZ9l77EAbnjGyjjY4k1/8duoPsCcmWKVFBqJDVV
-	b57TVsxD0ej0u//hFgXIjzCcM=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Le
+	ecq4Js8EIDVlrAVTaBZiZlF9d8dZCQTlscSP70JT0=; b=iIiCUJcvJjif9P0bGJ
+	+LU2rWC5ROeWcWMzqgAbHRXUXuW4WNRbOZXntJbMIS0v0hajL5lYTGZbPjHUlzMY
+	Gz6Pl2hHG5rEcTjC9qVylA92CZAed17E7MmQZZSQyL98xE2wp0lk8IN2KyXylifY
+	3c2k5hKTV18bbcpLNbFarOn1c=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDXX7hMCh1r7jyvNw--.46524S2;
-	Sat, 12 Dec 2026 16:48:13 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXn9JBCh1rYFCsNg--.19661S2;
+	Sat, 12 Dec 2026 16:48:02 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] scsi: mvsas: lock mvi->lock and task_state_lock in SATA/STP abort path
-Date: Sat, 12 Dec 2026 16:48:12 +0800
-Message-ID: <20261212084812.58888-1-zihengw03@163.com>
+Subject: [PATCH v2 1/2] usb: gadget: m66592-udc: guard against empty ep->queue in IRQ handlers
+Date: Sat, 12 Dec 2026 16:48:00 +0800
+Message-ID: <20261212084801.58866-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,67 +62,101 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXX7hMCh1r7jyvNw--.46524S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1DGFW7Jw4Utry7Cw1rZwb_yoW5JryrpF
-	Z7G347CF1vqw40gw4xKF4UZ34rG3s7XayDurW7t3W8WF1jqFZ5XF18A39Iqr18ta4IvF13
-	Xan8Grs293WqywUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg9N3UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q23CGsdCk1TbgAA3T
+X-CM-TRANSID:_____wDXn9JBCh1rYFCsNg--.19661S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXFWDtF1DGFWUXr1ktr17trb_yoW5uw13pF
+	WrGa98Cw18tr4xuryDKF17X3WavFs3Ary2k34Sy3W3Cr43twn5uFWjva45Z34rAFZ7GrZF
+	qrs8tF4vkr4xWFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jC7KsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gK0BWsdCkJPMQAA3d
 
-In mvs_abort_task(), the SATA/STP branch updates task->task_state_flags and
-calls mvs_slot_task_free() without holding mvi->lock or task_state_lock.
-A concurrent mvs_slot_complete() interrupt can race on task_state_flags and
-double-free the DMA slot and tag.
+In m66592-udc, irq_pipe_ready(), the M66592_BEMP0 branch of
+irq_pipe_empty(), and the M66592_CS_IDST branch of irq_control_stage()
+all unconditionally call list_entry(ep->queue.next, ...) without
+checking whether ep->queue is empty. If an interrupt fires after the
+queue has been drained or dequeued, list_entry() produces a
+type-confused pointer into struct m66592_ep.
 
-Acquire mvi->lock and task->task_state_lock (matching mvs_slot_complete()
-lock order) and recheck task->lldd_task before aborting and freeing the
-slot.
+Use list_first_entry_or_null() in all three handlers, disabling the
+corresponding ready/empty interrupt when the queue is empty (and still
+invoking transfer_complete() in M66592_CS_IDST when ep->internal_ccpl
+is set).
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: 9dc9fd9484c5 ("[SCSI] mvsas: fix hot plug handling and IO issues")
-Fixes: 95ab00038897 ("[SCSI] mvsas: Fix oops when ata commond timeout.")
+Fixes: 4cf2503c6801 ("USB: m66592-udc: peripheral controller driver for M66592")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
 Changes in v2:
-- Fix the Fixes: trailers to cite 9dc9fd9484c5 and 95ab00038897 instead
-  of b5762948263d (Sashiko-bot). No code changes.
-- v1: https://lore.kernel.org/r/20261212040246.44460-1-zihengw03@163.com
- drivers/scsi/mvsas/mv_sas.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+- No code changes; resent with the updated r8a66597-udc counterpart.
+- v1: https://lore.kernel.org/r/20261212040251.44470-1-zihengw03@163.com
+ drivers/usb/gadget/udc/m66592-udc.c | 32 +++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/scsi/mvsas/mv_sas.c b/drivers/scsi/mvsas/mv_sas.c
-index d604aaac1..f64c00450 100644
---- a/drivers/scsi/mvsas/mv_sas.c
-+++ b/drivers/scsi/mvsas/mv_sas.c
-@@ -1375,13 +1375,19 @@ int mvs_abort_task(struct sas_task *task)
- 	} else if (task->task_proto & SAS_PROTOCOL_SATA ||
- 		task->task_proto & SAS_PROTOCOL_STP) {
- 		if (SAS_SATA_DEV == dev->dev_type) {
--			struct mvs_slot_info *slot = task->lldd_task;
--			u32 slot_idx = (u32)(slot - mvi->slot_info);
--			mv_dprintk("mvs_abort_task() mvi=%p task=%p "
--				   "slot=%p slot_idx=x%x\n",
--				   mvi, task, slot, slot_idx);
--			task->task_state_flags |= SAS_TASK_STATE_ABORTED;
--			mvs_slot_task_free(mvi, task, slot, slot_idx);
-+			spin_lock_irqsave(&mvi->lock, flags);
-+			if (task->lldd_task) {
-+				struct mvs_slot_info *slot = task->lldd_task;
-+				u32 slot_idx = (u32)(slot - mvi->slot_info);
+diff --git a/drivers/usb/gadget/udc/m66592-udc.c b/drivers/usb/gadget/udc/m66592-udc.c
+index d77c11c4e..87102da31 100644
+--- a/drivers/usb/gadget/udc/m66592-udc.c
++++ b/drivers/usb/gadget/udc/m66592-udc.c
+@@ -904,16 +904,25 @@ static void irq_pipe_ready(struct m66592 *m66592, u16 status, u16 enb)
+ 				M66592_CFIFOSEL);
+ 
+ 		ep = &m66592->ep[0];
+-		req = list_entry(ep->queue.next, struct m66592_request, queue);
+-		irq_packet_read(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct m66592_request, queue);
++		if (req)
++			irq_packet_read(ep, req);
++		else
++			disable_irq_ready(m66592, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < M66592_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+ 			if ((status & check) && (enb & check)) {
+ 				m66592_write(m66592, ~check, M66592_BRDYSTS);
+ 				ep = m66592->pipenum2ep[pipenum];
+-				req = list_entry(ep->queue.next,
+-						 struct m66592_request, queue);
++				req = list_first_entry_or_null(&ep->queue,
++							       struct m66592_request,
++							       queue);
++				if (!req) {
++					disable_irq_ready(m66592, pipenum);
++					continue;
++				}
+ 				if (ep->ep.desc->bEndpointAddress & USB_DIR_IN)
+ 					irq_packet_write(ep, req);
+ 				else
+@@ -935,8 +944,12 @@ static void irq_pipe_empty(struct m66592 *m66592, u16 status, u16 enb)
+ 		m66592_write(m66592, ~M66592_BEMP0, M66592_BEMPSTS);
+ 
+ 		ep = &m66592->ep[0];
+-		req = list_entry(ep->queue.next, struct m66592_request, queue);
+-		irq_ep0_write(ep, req);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct m66592_request, queue);
++		if (req)
++			irq_ep0_write(ep, req);
++		else
++			disable_irq_empty(m66592, 0);
+ 	} else {
+ 		for (pipenum = 1; pipenum < M66592_MAX_NUM_PIPE; pipenum++) {
+ 			check = 1 << pipenum;
+@@ -1165,9 +1178,12 @@ __acquires(m66592->lock)
+ 	case M66592_CS_IDST: {
+ 		struct m66592_ep *ep;
+ 		struct m66592_request *req;
 +
-+				mv_dprintk("%s() mvi=%p task=%p slot=%p slot_idx=x%x\n",
-+					   __func__, mvi, task, slot, slot_idx);
-+				spin_lock(&task->task_state_lock);
-+				task->task_state_flags |= SAS_TASK_STATE_ABORTED;
-+				spin_unlock(&task->task_state_lock);
-+				mvs_slot_task_free(mvi, task, slot, slot_idx);
-+			}
-+			spin_unlock_irqrestore(&mvi->lock, flags);
- 			rc = TMF_RESP_FUNC_COMPLETE;
- 			goto out;
+ 		ep = &m66592->ep[0];
+-		req = list_entry(ep->queue.next, struct m66592_request, queue);
+-		transfer_complete(ep, req, 0);
++		req = list_first_entry_or_null(&ep->queue,
++					       struct m66592_request, queue);
++		if (req || ep->internal_ccpl)
++			transfer_complete(ep, req, 0);
  		}
+ 		break;
+ 
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
