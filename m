@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104386;
-	b=lMvRLm11X8tufVieAF9IxOAMG4nGxzr4T+ATwSwze9+99sq1S09cDugXgQEFMB6tfvuf
-	 7CTsxmDu96uLcC/y/g51dIHautN29+2faEfBOsDlPBYSWJ4iKuxB8UiDPfEP6Rlk4QCU3
-	 IvFh/N7gyLvvhRPkKz5X0Va0QfssxuGllMUszvcQt1AnbcY8Q+p32fN2WeoLtHNemP6TU
-	 9FlhsrIJXiS1E6o2QS9YW81RCH/++nL3iBrufueN+/uzRjw52xybGkmdZwSyOwORgwIsR
-	 xwSdGqljZfz3MEEAXiqbJ85PGGL6s2Kir62haB1II2jILV6JY7rQ2zq0bmDqNJigQCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104386;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=3NKwV8/y8v8uMzqAhrMArPePSMC8MIlKBYXU7G+1/zo=;
-	b=C82e6Af97REXXoeD8cPcZUX3uPPi52aEuqYlH/wvDyaL70tmNov10ZrkLfj2yLL6w/rO
-	 Iv9f4z1Vba6XsxEZiwVeENz1vnjh1PhpCvALOR8ThLjOOCY6EDspo3hoGGR/FBk7Tb+70
-	 4MWSHegpttPZmTNcfi1Gc7X2An1HlxtsSa4cWl2PhN2kyOm5RB2C6d/6rkxPMogMAIQRe
-	 l1rJPXwmgMpyge2dVmTW56+jc0OFI36c3ZIconBBvQCOS0nSHAlUEcedndpPA7usj+FFl
-	 NYTj/iq3qhUErQuWG20Y48EJgEJ9A2ce8ERIfczhT+oMJFSUFHkXCzHkvKXJqce2zMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX;
-	arc=none smtp.remote-ip=95.215.58.153
-Received: from mta1.migadu.com (out-153.mta1.migadu.com [95.215.58.153])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797104646;
+	b=a3OsMSSAWZAvpE9Ex80mZZi/27ut2Fvgx7tDzZ4PNCZgdJu5dQmpDX6YpQ0AugvrxtNM
+	 eRwc5ywoVmMJnqD5raARZQlmef0Pms2KJhjf8I8YdB82Va0/W9r+uKhgBjOHLORzEMX1L
+	 PPfrXCxcSocq9OeLdjdL+Gzin0ys/ttRpcANj+996bLlMw0p7HR0WWGHc4gBK64nFnwUX
+	 4c1K8r0hYYA/zzNLl2CpjOdFjl++uvpaoQFeUKLRwqO7NUNSroMpykw+PNCK3qwE+1eti
+	 MLHHQe3vutPpWaJiTAbctkPzLgCuyb5J64WYWte7npUN5e5dT36iHIu5lSAbzEbJq4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797104646;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
+	b=WIloJrefojlHOphuB7JlQIt8rvbcClrgw920Ixui+yJRLlpShVSO/ArscouaTRFYV3db
+	 nTJVkvWj5rpxF0/xkLzK2RgHfBFxkr4Fs8VnqATMuuu6bbOqrgdTf9PYH5e8VLlTLMfI7
+	 ZCnSZXWKypJfewHxKCFh7zsW5i7EVfoax/fd6w6Q3luN40IF6bw2qE9UQtxitqA7YMm/P
+	 yVlhAdL8oTgWxrtsJs9iI6qPtFAzbEuyYqXkitUFsvfb04XXfU6aqCTsh4jZmi7HMmngG
+	 sSDK50cJlIGgiwp45PT7Y11sQxpdLZUNQaHD9yWxwxsAg/7BE15yw0OXjlili7fNt3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXOD5ucQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA8B606A31A
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA8B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5CB606A31A
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D5CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=VMQdhqoX
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Vlaq2CMZ9kawSH7KWXcqCkJic5jnmm2t5BmI5opoYs4=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797104382; v=1; x=1797709182;
- b=VMQdhqoXKTm+NP3wiVtAitNCoywH+JzjT5xf7B2JbWVAUbKFqofL6vnuVQdzj018Xu0gSsNf
- NVnxUWiiCneHs9OZo5fQ8DiM3H3Hu9ATmj0jc7XYy5cpRjz2vprbx3Mhu3i5NStxAXEBqnkIuRJ
- bOz+9hbo+HAT/FCPyqaTDpFVULINjfRRilNMx7CwJ+ZW5cL+DaqyaqqZU/QoQ3wwVMeuQ68PMvs
- pN6kx1FmQkidF68Ao51UZfxlUy2JavvS6sLhXpoh+BKpWHpbDoN5xYO7wMh1zJBzCvXQ3P48rdT
- YLCgnyIZOzg2EUnZsF/ApDOqEQBvjEQhfp62YXUAyQi1Q==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e67b8941289efdc;
-	Sat, 12 Dec 2026 19:39:42 +0000
-X-Mizu-Trace-ID: 3e67b8941289efdc
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXOD5ucQ
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so3297440a12.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 11:44:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797104644; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NCTunoheY9gAplOsNQH1/9Mrerjr65mIfRQleZGt5YTTZhQnd0HDzYkusiuEISLab0
+         B5PEZLCtTcYQYdVjKbmGdWWhUTp8sp5xd01KfFmJpgyh1IHXiVF/jynVpya9H0dQOzL8
+         +B4+MtT1+ZoBruj6I3BbM0gTpQcP/A5CgoeFYU+1VSpF2mD4rpVh591/2ZgIZNfD0CbD
+         v6KUlVm2TMDohlSHyfRteyQtIYOO44wAI+5acuMkd/cTBwFXs/xhWFEcetg9hgmAQvF6
+         bX/hSt5vFztLQsZKl/iSLK2W3XztvYWSydlZXDNa3k90BAUT4nuRAFTJaGaR0g9kEDOC
+         p3hQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
+        fh=tF923YY6xxFwutaqdtag4DSX2WpdleNMB3+1G7yxRno=;
+        b=dyZkFF2wbv8jAhGz7VJYY2a6eXtW4elGBwS4SnGzQ6U3vYDHagEPu/0xkxaIzTzawI
+         Sybs0GriX8ezpVBr9UaJ8oBJTDOaTVwGsSv1asxtZgWyIy/BAPLssI7KqX3Z1KTdDIMr
+         B2tx3oGDPC6zZ2eRYRx8RAz5Kv3gt4MpFUPaHL1CaC3+H1aAno4RBAnq+V4K1C7ugvW1
+         XziK9LJSzReb3YWXVYBjxjVytp8fHbvsuzjWbzaT4RGXkc+mwyJ14s5752M3kP8BuoXQ
+         paog4HFMIyPwZ7u+4+TjA6ce0tvO2fa0t4tzVdQOIDeHsOvbIblMZZCOPVvUtVQMhbnU
+         oyiQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797104644; x=1797709444; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
+        b=TXOD5ucQBHFkZz3b2JWKkmFdnWyPWgRWQ3J1poNIEeW4YbvuLcIUayIJTxRrz42iZV
+         M/OvA/vnZ7KRtHBU+jkN2AcvJ8MycFKBvYsLTwgJiZTwDp0P4OGztmI1JSS1X0yTW1Rn
+         eTz+S8r+7HBM6f2muWl5lJIGsHngSIrPup/PxaNVj5kRz9GYUiBYQ4UGZdExm+/irOd7
+         dpfd4iOWZ4pLlvneluExbIHZ1i4JqbSYnAnbyH9mhDNkHwYpQZzjib2ubLzIFELjT2yj
+         gb368d+VMZeBMs1lcQP0/7EP2C1/ILMRM2H56xjrpjH4TuCFlHhVg4PQK0/AOxIZzJqT
+         8iSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797104644; x=1797709444;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
+        b=ynde6FHi22zDVYTqYPSLsRIXHMYz1X64pfcamlv4de1X9LYOi+7Q4re+0U+gzc6/hg
+         /SYgkTrvYykUYagawMmeGOlZ8K7knnb1fNOUPRm0NeJRmEEKQnLSwP5fcTFEsuM3dRrX
+         qaISCwwshYqwL9+v/BJnH3nYFoxNGUbj/3xEe/YKPUydqqNnlcFy4WqOqvf6PKx4UgJE
+         TckpJbjV+5U/Y2UmudkEg4kqnLrcPYkY7z4BZMKogxTNWrxiLIAFE+TYUKolEEu3ZGW8
+         8U1acAksdXwssddKEvUvkTiCRasNvT8BeqRDA8mkd0+FY9Qf6+iSANkV43dMdIUccAU/
+         SdIg==
+X-Forwarded-Encrypted: i=1; AL+hErEuc1WKqsgkuAYab7jbgQd+WsSOx1qQIyx4VyesMLYXCPxclmKpxPOkMlxehbt+M/VI3WPSwHQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl2FABOud/3ZUsxUXcAnt3vmXKBQgzYqCaH9ZulREVgZf5GPqj
+	7bkQAb4kzzkC7BPLTY2RjtYKS1vkL9SzrVQNVycEsU7vhFWs+Y2xY46yktrGWtqFWkAm+xtXzqL
+	/EgCKWIpZTXCAMm1qvjCnOsiRwxNW1QE=
+X-Gm-Gg: AZFdTZeFa9QHILJl1FKsn5iw0tX0UboI997hjwP37IxFHLH/pn/ph1z+UNbdcbKwHGt
+	53oeP4/w49t9NyCHWIYvnotjPeooLpojslu6UyvZS6G4GLIScAptD1yS2TnMVDzJrGX5CK7aMwm
+	7jKedTcGD/6rgXDMj/BTtHwAQjn8j8Dta45gUE4WLmxcDjlO2/fqnarJPc1t9APyIm4dq54+MJI
+	ZSHm82fZA7/3pItuK4PJtlw3iCw2wz378w4+BNFgDq2KQU7p3iFm9DDJUylyF9XECSlQ8iVkU7z
+	eG5zRpyAI/DNhqzTX/bNE2i26LHK7DG6vGOqo9Musz4wUEQzVNLdcrahnuHWsnd+Xrcxi+/eoBs
+	0sp18ewlijaGSBoCZq8VpPzugqoJBc+3OvGGQC/JLD4Eikazuks3hHPqgfqIv6C0CwOu1IBE6zH
+	9AbaykMBV+vsiodJs=
+X-Received: by 2002:a05:6402:c515:b0:6bc:d93f:b587 with SMTP id
+ 4fb4d7f45d1cf-6c36c952f6dmr704269a12.26.1797104643832; Sat, 12 Dec 2026
+ 11:44:03 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,93 +103,79 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 12 Dec 2026 20:39:41 +0100
-Message-Id: <DNJ0C3RQWO8T.2U4KCRNB9VKHB@cknow-tech.com>
-Cc: "Sasha Levin" <sashal@kernel.org>, <linux-rockchip@lists.infradead.org>,
- <stable@vger.kernel.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] mfd: rk8xx: Pinebook Pro (RK3399/RK808) fails to
- power off completely since v7.3.6
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sally A.haj"
- <sallysocial-int@yahoo.com>, "Eric Anderson" <ejona86@gmail.com>, "Lee
- Jones" <lee@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <065715c1d0a40709680e50b84bb62803a34da4fb.camel.ref@yahoo.com>
- <065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com>
- <DNITPDG39IUP.197T1I5NR2I4Z@cknow-tech.com>
- <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
-In-Reply-To: <DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tech.com>
+MIME-Version: 1.0
+References: <20261210195937.1486041-5-rodrigo.vivi@intel.com> <20261210195937.1486041-6-rodrigo.vivi@intel.com>
+In-Reply-To: <20261210195937.1486041-6-rodrigo.vivi@intel.com>
+From: Javier MV <javiermv@gmail.com>
+Date: Sat, 12 Dec 2026 16:43:26 -0300
+X-Gm-Features: Aa3M54rVW0jq7Y-i0NZwXd-JKsVY7iwUn18Z9YUESm7ufD9EUhb9aWecOsGJV7A
+Message-ID: <CAG6q6aWdKrGzGZ+hRbmVh+OyUKg1yumAMQUYQ1ZVKFoOkj9F9Q@mail.gmail.com>
+Subject: Re: [PATCH 1/3] drm/i915/gt: Report request watchdog cancellation as
+ a context reset
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	Tvrtko Ursulin <tursulin@ursulin.net>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+	Matthew Brost <matthew.brost@intel.com>, 
+	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>, Andi Shyti <andi.shyti@kernel.org>, 
+	Ian Romanick <ian.d.romanick@intel.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat Dec 12, 2026 at 6:10 PM CET, Diederik de Haas wrote:
-> On Sat Dec 12, 2026 at 3:27 PM CET, Diederik de Haas wrote:
->> On Fri Dec 11, 2026 at 7:21 AM CET, Sally A.haj wrote:
->>> After upgrading from Linux 7.3.5 to 7.3.6 on a Pine64 Pinebook Pro
->>> (RK3399 + RK808 PMIC), `poweroff` no longer powers the hardware off
->>> completely.
->>>
->>> Symptoms:
->>> - Userspace shutdown (systemd) completes cleanly in ~4 seconds and the
->>>   display turns off.
->>> - However, the board remains partially powered: faint electrical/coil
->>>   noise is audible from the underside of the laptop, and leaving the
->>>   laptop powered off for 2-3 days drains the battery to 0% (observed
->>>   twice: 33% -> 0% over 72h, and 22% -> 0% over 64h).
->>> - Booting back into 7.3.5 and running `poweroff` powers the laptop off
->>>   completely (completely silent).
->>>
->>> Hardware & environment:
->>> - Device: Pine64 Pinebook Pro (rk3399-pinebook-pro.dtb)
->>> - PMIC: Rockchip RK808 on i2c0 (i2c@ff3c0000/pmic@1b, system-power-
->>> controller)
->>> - Storage: NVMe SSD (BIWIN CE430T5D100-512G on RK3399 PCIe)
->>> - Boot: UEFI + GRUB (Debian forky/sid arm64)
->>> - Last known good: 7.3.5 (Debian linux-image-7.3.5+deb14-arm64 7.3.5-1)
->>> - First known bad: 7.3.6 (Debian linux-image-7.3.6+deb14-arm64 7.3.6-1)
->>>
->>> Suspected commit:
->>> Between 7.3.5 and 7.3.6, the only rk8xx / rk3399 poweroff change is:
->>>   128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic
->>> phase")
->>>   (backported to 7.3.6 as 725b4ba6e592)
->>>
->>> In 7.3.5, rk808_power_off() was registered in
->>> SYS_OFF_MODE_POWER_OFF_PREPARE (before syscore_shutdown() and
->>> local_irq_disable()), and cut power cleanly on this RK3399/RK808 board.
->>> In 7.3.6, registering it in SYS_OFF_MODE_POWER_OFF (atomic phase, using
->>> i2c-rk3x polling after syscore_shutdown() / local_irq_disable()) fails
->>> to power off the RK808 rails on Pinebook Pro.
->>>
->>> #regzbot introduced: 128115b520c6b61afbffd01809cfc3e8cbb78516
->>>
->>> Happy to test patches or collect additional debug output (e.g. console
->>> logs with `quiet` removed) if helpful.
->>
->> On my NanoPi-R5S (RK3568), poweroff does not actually power off my board
->> with 7.4-rc1 (it actually uses more power then idle :-O)
->> On a 7.4-rc1 kernel with 128115b520c6 reverted, poweroff does power off
->> my board again. So that seems to confirm 128115b520c6 as the 'offending'
->> commit.
->
-> Just did another test with 128115b520c6 restored and with this patch appl=
-ied:
-> https://lore.kernel.org/linux-i2c/20261127-rk3x-atomic-transfer-fix-v1-1-=
-076c94c07241@collabora.com/
->
-> That made poweroff succeed too.
+Hi Rodrigo,
 
-I did similar tests on my NanoPC-T6 Plus (RK3588) and with either commit
-128115b520c6 reverted or the above mentioned patch applied on top of 7.4-rc=
-1,
-my NanoPC-T6 Plus powers off properly again, which in turn means the 'power=
-'
-button at the side works again to power it back on.=20
+I tested patch 1 not as posted here but as it is in your unposted v2
+branch (i915-watchdog-v2, commit 0b850694bd56), on ADL-P (8086:46a8, GuC
+submission), kernel 7.3.8, Mesa 26.3.2, llama.cpp through Ollama, with
+request_timeout_ms=500 for llama-server so that long prompts hit the
+watchdog:
 
-Cheers,
-  Diederik
+- 20 runs: all got VK_ERROR_DEVICE_LOST, none returned a wrong answer
+  (without the patch, the same runs return wrong answers as success).
+- 20 runs with the series "drm/i915/guc: Fix requests of a banned
+  context never completing" (v5, posted today) on top: the same, no
+  conflict.
+- 300 runs with leak instrumentation on top and vkcube running: the
+  same, and no leak.
 
->> In case it matters: I'm NOT using (U)EFI on this board.
+If patch 1 is posted as in 0b850694bd56:
 
+Tested-by: Javier MV <javiermv@duck.com>
+
+One thing I traced in the 300 runs, which is the ordering that the
+Sashiko review raised:
+
+> + i915_request_cancel(rq, -EINTR);
+> +
+> + if (banned)
+> + intel_context_ban(rq->context, NULL);
+
+Your branch keeps the ban after the cancel. Once in the 300 runs (one
+cancel each), a second request of the same context expired right after
+the ban, and its cancel ran on the banned context. __guc_add_request()
+then found the context non-schedulable with 40 of its 58 requests still
+pending, and completed only the last one. That is the sequence of the
+leak I traced on stock 7.3.8 and posted in that series' v4 thread:
+https://lore.kernel.org/intel-gfx/CAG6q6aXhtEF8cHdYoPgYwneNp16LwCsE5F8xKgeOyZxa5xF-=g@mail.gmail.com/
+
+This time it didn't leak: no engine reset landed in between, so the
+late GuC disable reply still found the requests on the context's list
+and cancelled them (47). In the traced leak, an engine reset had first
+put them back in the queue, the reply cancelled none, and they were
+never completed: about 7.5 GB held and a hung reboot. So patch 1 makes
+the race reachable on a plain watchdog cancel, and that series is still
+needed (its patch 1 makes __guc_add_request() cancel all of them),
+unless the ban moves before the cancel. Its v5:
+https://lore.kernel.org/intel-gfx/?q=s%3A%22PATCH+v5+0%2F2%22+s%3A%22banned+context+never+completing%22
+
+Two smaller things:
+
+- The instrumentation also showed 100 GuC resets of already banned
+  contexts in the 300 runs. i915 skips those in
+  guc_handle_context_reset() and logs nothing, so they don't show up as
+  GPU hangs.
+- Every cancel logs "context reset due to GPU hang", although there was
+  no actual hang.
+
+Traced with the help of Claude Code.
+
+Thanks,
+Javier MV
