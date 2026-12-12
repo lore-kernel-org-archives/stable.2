@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105746;
-	b=3croJwbqh9vs0uzRhV8hu+B2xygz8VmHv0yYtY9RWUFWmtRP88SP1uUHmu82ovNdGQdE
-	 vMMpl+xWE920Swmg/Y7DfxF99dhTqI6fy+HWaXSiy/5GdXgHKR6sqXfleZ6QHSUrkdc9n
-	 I3Udt7ibDN6c+WdQ6h1nzzosjeckkh96uw3cQxsGuhv0m2przA+mT6MSiUSHRUPBzzRGq
-	 UJ/t+ukEmKtYR7tGWIwhaPnuD2pyE7cpu7YJ9wPu12b0FY8nTTCgNh0qtG78p/twBt2sq
-	 or+w6DQ9+9S8ufSo50bvRvwPhqu2VwxwzKRRFt9k6JzZkIuH8NRRaS7abrthxXVyFMQ==
+	t=1797105747;
+	b=XHxgU+SuLO0e0rMo8/e2YkaHC2shTZpMRYOH4Mal2iqYa9/I3eyVnGCNR2fT7TP2+Toz
+	 8CrRRNRyHPO0EbVQWXmqttcZM8FGf9BWxIOHUAuvCnZv2IsQM6EwEc1B0cHdCWBxBttpB
+	 WN4MqLFRyRPXTq1fm4Owg9JAkaZ58p5xwezTe2cp84QKI0Icny/Kz+Xm3L85fwnLE/cSg
+	 yz6yy57WXyrf06cL+vyicRNCLzI1vUCfCCnaWqFK7B5Wx18GbaKphAtqXqI9anEKXmRfJ
+	 9cRSHDc1L5vcWSMnf/HBbsLbl+75/wMhfWcvhvLwUqHTTC66OBCIiJ9NyRvdeHfCLrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d2p3gmzdZpvvt9tlUBWiN58/vJsi3Lq5pZwWPamTnIY=;
-	b=b1aQ3Bvk/fUX3TPuRK3kySuxDFokoWKmkHBx6yof5EC2H2lFl6h16mamOldnPXH38vRC
-	 isKD7RMgsGuBHXDLWNXXJ6bcBwdtXKEgqow+qYh83+uowP/1uAaiA7R7ZRvT4YSqJ2LGJ
-	 ztZxGl/kzzHeUYCJbspyla6VjSL94YkAhl426vEG30SbuTrywFKVNIQh7Pgsaw0chRnhS
-	 dh0pm6p0z34OuA21/snv+3uD0GFypjqi30pRs910hCHwY/eZTUEyvo5hyUh81z8gBkEPP
-	 N6Hc6VWmEu/cBbX6nanEmUEiu6uXIMjUAAO/MN8qDBKcRAoxAz0d/wsAgPnvkCRTaTA==
+	bh=sRp+8XGnD2s1JQ9CbcCITm9GFGakNZIOBzOC1+Pz6hY=;
+	b=SZWxexxwg+ktHRiR/K7BZ5onmQSjda9MRkpG4i6rAwvnkA/lq1o89AL9I9mJLTXrbiFH
+	 H/CIa+lZZf4gYV/IOYp7zkoNT331utpsXNCqZN6zDLXSHMt9GSeI0st4d8Po3v1HfeK8Z
+	 ELvxAPl+l4ZH8SkIYKk2rPoBx6/HSPixnViPzX348gBSBfT6dUjsUMsKiMaa90AQNZrh6
+	 8cWFBnfUMsnPta4VQEha92nWjMw7aR+DPfB4YahDGhOGx6TzmdovB1awFa4rSrfAdmTC1
+	 YpZ6BTMAgJ5w64ID0kgR1O6npcaVUJ5PJCjR2f2mt5WxYBF0z23Tyree3QQsZnaBNEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHPAnDpH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSX3bkH9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDF2606A688;
-	Sat, 12 Dec 2026 20:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5D7606A32C;
+	Sat, 12 Dec 2026 20:02:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHPAnDpH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148231F00936;
-	Sat, 12 Dec 2026 20:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSX3bkH9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D7141F01562;
+	Sat, 12 Dec 2026 20:02:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105746;
-	bh=d2p3gmzdZpvvt9tlUBWiN58/vJsi3Lq5pZwWPamTnIY=;
+	s=k20260515; t=1797105747;
+	bh=sRp+8XGnD2s1JQ9CbcCITm9GFGakNZIOBzOC1+Pz6hY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RHPAnDpHSHNcp73K5AuCiqujr1eu/YBpKJDguq0wRyNM2OqImhEqEheya6l2REQPB
-	 CEYhobCQTy/0l+ULjb0Dudf6yk8aE7QXpg6bRoDyIbuk75UJ3DCbrK8PBOkC508zze
-	 pG2Zcodioo0F8nriSCf4eTs5IQbDeajY9Bi3wQO57QJ6vDICLZTGkHc/kInWmq7BI8
-	 RooXbl6BybRsmAICbKPM+PRGQSuxGfM+jo10m9ZOvrkeFwL42vka6tkN8zAjfxWPVU
-	 ilq6QIPlfS1/XjxnRJk48WndwhqXSTgEqL0A7+o26bylvm/HMsY1WTaaobRG07YY1Z
-	 R01NqL6UbvcvA==
+	b=bSX3bkH9vn/IN8IgGcKQ1MppuzhXjNH4kNuVAbImNQktsoR7UP/CAhQbomEvrE1WJ
+	 5/f4a7SQyxrM3ISCICn4uXITMDFvPRGqRKm7z5HQskQRpJVc46EhDJc7ll+ypiAbqK
+	 AAkNCmOEvD/aVeuR/AYUyIp4zE9cdRTI/kTZvlqDeppXJO1LPk7xNouDrUxy67lYFK
+	 sYWgyP1r3Gg6S4M1PIXk1HEHhYTqS1JqeW1IALMd3zIWvv8cbSTqpFC5/Xomv9Daaa
+	 hxEdFgvWyCBOHzQs+BE2nyJOYuZA4r2pNsdOgHBz5wcIt0qhTAt2Mu3gcuaBfe+QnC
+	 Ql0gZVshs86tQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	mkoutny@suse.com,
-	cgroups@vger.kernel.org,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	netdev@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.18.y 0/3] Three cgroup/cpuset fixes for 6.18.y
-Date: Sat, 12 Dec 2026 15:01:58 -0500
-Message-ID: <2026-12-12-1-daily-reply-0014@kernel.org>
+Subject: Re: [PATCH 6.12.y] af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().
+Date: Sat, 12 Dec 2026 15:01:59 -0500
+Message-ID: <2026-12-12-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-cpuset-618-v1-0-0e68ba381677@certik.com>
-References: <20261212-cpuset-618-v1-0-0e68ba381677@certik.com>
+In-Reply-To: <20261212-afunix-scc-612-v1-1-cca91c1386d9@certik.com>
+References: <20261212-afunix-scc-612-v1-1-cca91c1386d9@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,10 +64,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> These backport three upstream cpuset fixes (CVE-2026-139194,
-> CVE-2026-139192 and CVE-2026-98972).
+> [PATCH 6.12.y] af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().
+>
+> commit 4a4263dfeabad72f95e8ab6e15146861fa4144dd upstream.
 
-Queued the series for 6.18, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
