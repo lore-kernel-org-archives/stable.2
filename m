@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047437;
-	b=AnlNjjXULlrN7uzimfkvJYwDJ8Krlk2q8vh5zTv7MhMOdlIDFdXb2VjCOc5DJzllQ9eM
-	 3sQfIXNBZIkUHvH/+VOh1i9fWITOeC5wGRKbOD1THecSjxq6AMUV3SUzdWpPrXg/DA4va
-	 iYj9qFPnQL2znAgrCDCKh+WIAfyMeQip7k2P2jWoKM88KO42TaBBl2FWl5iTgS22inqf2
-	 Qjnz9kLI0EFdR7/64dNh76W0RcgazsGLKROrXi5kCIuUIFAvjXB9JhdcFIA/xXEH+SprF
-	 yfr1AkqXcf56FQX8m3sg85zh6vbdH6arqnnsIUnaVIn3IHcQXJheQ75obnPa0gONdOQ==
+	t=1797048135;
+	b=anVUXH9xbDYAOhi9MkgI6UkxdyD8hGUEEPFZBq325dmYeVLVzbicaAWeXtgSzNpSGK1M
+	 rr4q5tYi+zY/bAGEQTcYW2OWhhzQVSGhseoUR2SfSDryV34s8WTTGwhHy5Zf/LyvZYLsw
+	 gs2JwsXbNmsRSqokfJd2qhKIDD9rCnv5/67cLyXN8KU1eVhoQtY5XgK9iPPB3BXXQLHzs
+	 0HMWsXr7e2UH+2+rGkaNOEr7XtI7064hcDLDnQfd0V9oT6Gdartm08+cN+YMDeaJ0ZzZk
+	 cK7u5yXKIT5YbMUgWscpjgXlfb5vHVWMtN914e51eM5IfU7svmopAQoLO5XfHas8h9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047437;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
-	b=awgi5fbcEoLx+3a9ZCct9Nk1BdZU9tlyPwSHhNR7JI5p7E0szYHPpyRvtkRfu1YeO9cW
-	 zxb8S+uVwbG0Sgg/2pt5vrC66bOwzyBkvXk9qE3M6IUrVYqBiZRBVqhZhZ9aUXJ9YvUT1
-	 82B1L7SU0xDkzW1/yZL6mxbi1E0hmlal1iKG/7ZAlKXFBexZnOv3ad8FLMRg0NXcbkHdm
-	 P2S31QsE+h1m9VV0mNct8lE9h2HdDwSStUab1evHyR1NoRjW2x7m7ucBaw2Q2Sdp2zVaa
-	 h4SvW4pRrCSNHthakhJjP+OkLBJgyuqZe7Z6cDK8U2Dx4F/QsCT30iJgLWdI9xEjiKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048135;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yeQDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=;
+	b=SW3whX4oqS6A+sFwD1L4voQyHgOl6s4mgm74WujEcJ6LhFsr3HaYsoo2fybrL3fyP0OC
+	 S+RnLhoq+u+2DTQec3sSpYBU6CXqBPiQebra+uNfV7TY/qj0a4p5651mzuF9j84gVpgoy
+	 J5wHTTZsu4IAcFbWZlZRdwRNrIkZVLM9+Ox2Y7YulWu3uh5U3Un/uvdM4DPJ970251HoT
+	 0SR/RJOuES//cJ5VEf3qI6Kc73HQzDIxGoMjhvGvncnUM/RlA9rEe1g+6Cz2uC0hkIJiS
+	 ZxNLM26Oyc1j0BryGrsgt7zhN25QhuEK/zdz5OIZT21W0S9D2BV0lMhHYGgkF2GPfpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE52B606A327;
-	Sat, 12 Dec 2026 03:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE52B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE953606A31A;
+	Sat, 12 Dec 2026 04:02:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE953606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YvyBvmNA
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a97c61b;
-	Sat, 12 Dec 2026 11:50:32 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=enhVFw63
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ye
+	QDbfYG1PtDpRwO23sVHgRy4icHR1xtUivYLMmNCxs=; b=enhVFw63Y6eZi/NOb5
+	7V7Tg8RqWMBLsnXMHq1VQ/G4TMV2UUAa8gWUpV+JSCOkRHqTSce77EuizsN6MUrs
+	om7kbqL7Gp3bHeLRHWCCYeuypW+BZhlQ0zlWKOYTXkEoXXgzJ2icvu9seqvmfXlF
+	R8zNx+o4oVk6miwPk4+kTDnuk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3n345xxxr8KajKA--.19285S2;
+	Sat, 12 Dec 2026 12:02:01 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Sebastian Reichel <sre@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: ti: vpe: request IRQ after the slice is initialized
-Date: Sat, 12 Dec 2026 11:50:29 +0800
-Message-ID: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] HSI: hsi_char: separate reader mutual exclusion from RX completion flag
+Date: Sat, 12 Dec 2026 12:02:01 +0800
+Message-ID: <20261212040201.44333-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -56,123 +60,111 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685fb43b03a1kunmb9bf8207100ace
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0JLVh5PQxgdSB8YHR8aH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YvyBvmNAQ7Di8kmykeVpyqfywPm1qwuWzx1f8rcyqYZQLA+hcmpxcRiLgeGNi2Cy6CbMPHoI3FQsBrQl1MFVLw13X/qlbRc1UDZg8oQSXnVye4+LHA9kAYHmFr8xlP8OmBISbIJgPYFNcmrfDgXSTxGIXBHvKsalwWc2/i3uVyg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=FZF6Pl5AZednAWHj8UiQrwFHeWShbMIrWh/BeLxn64w=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID:PCgvCgD3n345xxxr8KajKA--.19285S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWF45Ww1ftr4xtFW5GF43GFg_yoWrXFWfpr
+	WUGay5ZF45JFZayFW8Wr45ur18trWxXwsrXrWkKwnxZ3W3ArsYyFyrCa4rKF4DArZ3Ar4U
+	KF15Kr4Yga1jqrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j6GQDUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hnhMmscxznDlQAA37
 
-vip_probe_slice() registers vip_irq() with devm_request_irq() before it
-fills in the slice data that the handler reads:
+hsc_read() uses HSC_CH_READ both to exclude concurrent readers and to
+indicate an active RX request.  When a hardware break arrives,
+hsc_break_received() clears HSC_CH_READ before hsc_read() has finished
+dequeuing and copying the message, allowing a second reader to enter
+concurrently and later having its HSC_CH_READ bit cleared by the first
+reader.
 
-	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
-	...
-	dev->shared = shared;                                          :3515
-	vip_top_reset(dev);                                            :3518
-	dev->parser = parser;                                          :3530
+Introduce HSC_CH_RX_PENDING to coordinate RX completion and HWBREAK
+flushing while keeping HSC_CH_READ strictly owned by hsc_read().
 
-The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
-and the handler can run on another CPU as soon as devm_request_irq()
-returns.  vip_irq() only checks dev->shared (:1189), which is set at
-:3515, so between :3515 and :3530 the handler passes that check while
-dev->parser is still NULL.  If the slice status register has the parser
-interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
-does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
-the NULL dev->parser:
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
- BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
- Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
-
- Call Trace:
-  <TASK>
-  vip_irq+0x239/0xe80 [ti_vip]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  </TASK>
-
-Nothing in vip_probe_slice() disables the slice interrupt source or
-clears its status word, so the handler sees whatever the reset default or
-the bootloader left enabled and pending.  A parser interrupt that is both
-pending and enabled when devm_request_irq() returns is delivered to the
-handler inside the window above.
-
-Request the IRQ at the end of vip_probe_slice(), after the parser,
-scaler and CSC blocks of the slice have been allocated and published, so
-that the handler cannot run before those are set and the 200-250 us wait
-in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
-filled later, from vip_probe_complete() through alloc_port(), and is not
-covered by this change.  Earlier allocation failures now happen before
-the IRQ exists, so probe has nothing extra to unwind; a failing
-devm_request_irq() returns the error and the driver core releases the
-devres allocations as before.
-
-Line numbers above are v7.3 line numbers; the same statements sit at the
-same line numbers on master b3b75d4f18c4.
-
-Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
+Fixes: 4e69fc22753f ("HSI: hsi_char: Add HSI char device driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
-is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
-VIP PID and a latched parser status bit, two virtual IRQs from
-irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
-generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
-line stands for a source that is both pending and enabled.  The
-unmodified module produced the report above in 4/4 runs.
+ drivers/hsi/clients/hsi_char.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
-usleep_range_state().  Hit #1 is the return of its call in
-vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
-the return of its call in vip_top_reset() (vip.c:502) inside the window.
-In all four runs the report came after hit #1 resumed and before hit #2
-fired, i.e. from the natural 200-250 us wait with no stall active; no run
-without kprobe_widen.ko was made.
-
-With this patch applied, the same test ran the full IRQ storm with no
-report in 1/1 run, and hit #2 did fire and stall the rest of the window.
-Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
-applies cleanly and checkpatch --strict reports nothing for the diff.
-
-A reproducer is available privately on request.
-
- drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/media/platform/ti/vpe/vip.c b/drivers/media/platform/ti/vpe/vip.c
-index 9f71cf0ffa6a..2ebc5f7af522 100644
---- a/drivers/media/platform/ti/vpe/vip.c
-+++ b/drivers/media/platform/ti/vpe/vip.c
-@@ -3499,11 +3499,6 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
- 	if (dev->irq < 0)
- 		return dev->irq;
+diff --git a/drivers/hsi/clients/hsi_char.c b/drivers/hsi/clients/hsi_char.c
+index a31cc1466..f6afab263 100644
+--- a/drivers/hsi/clients/hsi_char.c
++++ b/drivers/hsi/clients/hsi_char.c
+@@ -52,6 +52,7 @@
+ enum {
+ 	HSC_CH_OPEN,
+ 	HSC_CH_READ,
++	HSC_CH_RX_PENDING,
+ 	HSC_CH_WRITE,
+ 	HSC_CH_WLINE,
+ };
+@@ -227,7 +228,7 @@ static void hsc_rx_completed(struct hsi_msg *msg)
+ 	struct hsc_client_data *cl_data = hsi_client_drvdata(msg->cl);
+ 	struct hsc_channel *channel = cl_data->channels + msg->channel;
  
--	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
--			       0, VIP_MODULE_NAME, dev);
--	if (ret < 0)
--		return ret;
--
- 	spin_lock_init(&dev->slock);
- 	mutex_init(&dev->mutex);
+-	if (test_bit(HSC_CH_READ, &channel->flags)) {
++	if (test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
+ 		hsc_add_tail(channel, msg, &channel->rx_msgs_queue);
+ 		wake_up(&channel->rx_wait);
+ 	} else {
+@@ -280,12 +281,15 @@ static void hsc_break_received(struct hsi_msg *msg)
+ 	for (i = 0; i < HSC_DEVS; i++, channel++) {
+ 		struct hsi_msg *msg2;
  
-@@ -3553,6 +3548,11 @@ static int vip_probe_slice(struct platform_device *pdev, int slice)
- 	csc->pdev = pdev;
- 	dev->csc = csc;
+-		if (!test_bit(HSC_CH_READ, &channel->flags))
++		if (!test_bit(HSC_CH_RX_PENDING, &channel->flags))
+ 			continue;
+ 		msg2 = hsc_get_first_msg(channel, &channel->free_msgs_list);
+ 		if (!msg2)
+ 			continue;
+-		clear_bit(HSC_CH_READ, &channel->flags);
++		if (!test_and_clear_bit(HSC_CH_RX_PENDING, &channel->flags)) {
++			hsc_add_tail(channel, msg2, &channel->free_msgs_list);
++			continue;
++		}
+ 		hsc_msg_len_set(msg2, 0);
+ 		msg2->status = HSI_STATUS_COMPLETED;
+ 		hsc_add_tail(channel, msg2, &channel->rx_msgs_queue);
+@@ -434,8 +438,10 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 	hsc_msg_len_set(msg, len);
+ 	msg->complete = hsc_rx_completed;
+ 	msg->destructor = hsc_rx_msg_destructor;
++	set_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	ret = hsi_async_read(channel->cl, msg);
+ 	if (ret < 0) {
++		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
+ 		goto out;
+ 	}
+@@ -443,8 +449,9 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 	ret = wait_event_interruptible(channel->rx_wait,
+ 					!list_empty(&channel->rx_msgs_queue));
+ 	if (ret < 0) {
+-		clear_bit(HSC_CH_READ, &channel->flags);
++		clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 		hsi_flush(channel->cl);
++		clear_bit(HSC_CH_READ, &channel->flags);
+ 		return -EINTR;
+ 	}
  
-+	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq,
-+			       0, VIP_MODULE_NAME, dev);
-+	if (ret < 0)
-+		return ret;
-+
- 	return 0;
- }
+@@ -463,6 +470,7 @@ static ssize_t hsc_read(struct file *file, char __user *buf, size_t len,
+ 		hsc_add_tail(channel, msg, &channel->free_msgs_list);
+ 	}
+ out:
++	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	clear_bit(HSC_CH_READ, &channel->flags);
  
+ 	return ret;
+@@ -643,6 +651,7 @@ static int hsc_release(struct inode *inode __maybe_unused, struct file *file)
+ 	hsc_reset_list(channel, &channel->rx_msgs_queue);
+ 	hsc_reset_list(channel, &channel->tx_msgs_queue);
+ 	hsc_reset_list(channel, &channel->free_msgs_list);
++	clear_bit(HSC_CH_RX_PENDING, &channel->flags);
+ 	clear_bit(HSC_CH_READ, &channel->flags);
+ 	clear_bit(HSC_CH_WRITE, &channel->flags);
+ 	clear_bit(HSC_CH_OPEN, &channel->flags);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
 2.43.0
 
