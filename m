@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797105751;
-	b=n5LNTWJc+nHiWtD/sWg8VvDjemMND3HGHbKlA/Qvv3jT3cSuojbJRXi+PFPC55ZkHm7a
-	 w4roibx6z6CAmyC9A1ekMa6vdVElHfHjnndWh9FzfBiIrCsc1ttrtYIOsWr3mKpx0ZASN
-	 ojGCTMU4CKdJGXItBVrB+h6kErae19UwLrYKCnPNNAzKLyeMgFCZWluTVSkWe8sX/aMoz
-	 4n6lHy96B5VjoZW+6Jxrv1mhBmjzSLQYR4XECEpRQIL4HgjfiYsJ6fmTXWZbRkigGJ3+e
-	 OFCuG2gfcBpMXY17wLUN9cBLh+ObD2MYbJNx2I+gPS1nd01csWOgZG1i/tC0E45dXgA==
+	t=1797105752;
+	b=oPtB2GcbUUWiwJmL00oi7Ud1O5/Nn6L0+kJl1Qmto+QULgeJJhAF8qssQ9iLgCfqL40/
+	 ScKT6kvcv/j5W6WuGlZzpCSr4Gk8qDwUpH0RH0mu1qS6mawJP/AhzevkKlgn9eV53GfNo
+	 m8rNzt/bBBsoXwn/X6RVzA1lFWV5i5S1NaZrjfKF77lhJ7eS8lxVq8cgGOr2nK5MYlvXT
+	 y1R8PcYt1ypTTf4iYytAbRFKrLNs8QcLs5xlpX72k/ES57JnNkMBKT9/FIYkES0qmueyl
+	 LOsmmKyIdJfHoBbVgKnabhI40A7jyFlmpHWZD29CxEtlkGD5gRdOJlobjzNip6lzSLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797105751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=baqNrBxKzjRgczxH8bn/oXAlywYUmSieEcOTYP5ffqU=;
-	b=o+RNXzeZfKcHe0Muq+dF+hOT/pMU+Q+TzQMhqRGUrcAPG7Jrp/fObymkLOzA3n3LOHp6
-	 dfrXB1AhDbHFCpIO8Brbwth80CfK5N5PPHstzEkySoq1hC+BE6UoUX0ZKNoODU6zeZBCt
-	 QRuyFSPKNe6YcHlnj0ylLunW74MEwsQjwKol0JzOpShs51WlNXQMooXNdkt+OUrw6JQXb
-	 ksfR9lAGaUSh5FRRF9LDjxQpfQ2AiPGkTYhloK9Kfcg81LhyYOz9dZugWCq/A99fFhJzQ
-	 e3kGihR4CKqVcJUfwaic7sxrxe+HS8+VSlLdE2m9uODQGpMk5t4jqXUN4+10sPYANLw==
+	bh=QN96N5iCsZAGVK1PsrbYdZC3+/uyIjAy0A2E54RTAPk=;
+	b=MOX5VKOoytTatqO8QNCwaEktr3JYhID8O+HGAMzUlR8l1OiL+DjROJpR5lDU+gaPfViU
+	 H1ISY5YVbPSruiu5sYmppirBq2UOh4Ed9LuGHmwT2w+OQEdZSXbsXjFpFoWg3VAeN1odb
+	 HDZdC7xrqeEnZYHRorQeCj3OFkgbuUoLJiWRIpAHsRDmR/O2GZY2Z0T9uwh6ea/hDwtRB
+	 WXgls9Dbs7C77csIsN2Gj7LSFG3JfnEAD4GC59aadjijZuYC2TS1o+PTpIGY7XrsOTuD2
+	 gElj7bhAqaUYN8AgphipUkKyUXesczO6KKvsNe8cI22P1hc0X3INUYrho++a41v6ULw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="owQgZJl/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiC4+lZz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A5606A684;
-	Sat, 12 Dec 2026 20:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E37B606A331;
+	Sat, 12 Dec 2026 20:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owQgZJl/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DE7F1F0156A;
-	Sat, 12 Dec 2026 20:02:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiC4+lZz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01251F0156C;
+	Sat, 12 Dec 2026 20:02:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797105751;
-	bh=baqNrBxKzjRgczxH8bn/oXAlywYUmSieEcOTYP5ffqU=;
+	s=k20260515; t=1797105752;
+	bh=QN96N5iCsZAGVK1PsrbYdZC3+/uyIjAy0A2E54RTAPk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=owQgZJl//P3ATfxhE3jrsAbzi0mestJL+7qHg98Nm4oO+ROG6ftRtkXDVXHhshiAQ
-	 DKeKi4NlGwJbeVC9MBuYxLkBdZbc/7rlEcJKZmyU4ut0I6tkh/lSVSY29svS6Ti0c/
-	 8O4VbjjEJGaYdNEYRDDffak5qNiu6J/cLKMo3Ox1TBUF/L4mjI2UU1UX0oZNKEM5ob
-	 7GnihY5NYSg5eptjN3udsHcrsVx5kUgj+M7GZGt5EprK0PTwfmSLcZoc4djmYbwYpV
-	 asv5Of6vPwsS8DYaNU8SlOQmaa6GNCoDfK2d4BpwgXBwi1w1Hk0xxAkgyjt+tvnDQq
-	 lR8p62LwgrRbw==
+	b=YiC4+lZzX29Hv6TxLsl0joacMzQ7PbWvSvy7+IdU+VC5swCh37qU9x9eYXJ2ATuSs
+	 f3aQwJnOVzSEk693l0eQCc1XePpNEPJHiG2lzcQH4jx9cM/FnvkfzCJ1vK9c6KgUYd
+	 9i6FM52Cjtu4miikkjrKbPX/4NF2jht1zfvfuDLDZfJwwMBxpjuimYqWEQuleUjeUW
+	 e7nwFFn3ds0YHVH2sxx1aHa/QyGiVTlMXnc7+wWT1BCyAm2oCAIBZjTayeqaQtYn4f
+	 20IpsdBt8Ec6EHcGEijQADQfjz09XqbQTe3MoHorgkaawt3/HaNWqnZo1cAuyVLNqE
+	 RassomBBRwTgg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y] firmware: arm_scmi: Roll back partial protocol table registration
-Date: Sat, 12 Dec 2026 15:02:03 -0500
-Message-ID: <2026-12-12-1-daily-reply-0019@kernel.org>
+	linux-raid@vger.kernel.org,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai3@huawei.com>,
+	Yang Luohan <ylh440104@gmail.com>
+Subject: Re: [PATCH 6.12.y 1/2] md/raid0: use kvzalloc/kvfree for strip_zone and devlist allocations
+Date: Sat, 12 Dec 2026 15:02:04 -0500
+Message-ID: <2026-12-12-1-daily-reply-0020@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212-scmi-61-v1-1-554a2aa1fa3f@certik.com>
-References: <20261212-scmi-61-v1-1-554a2aa1fa3f@certik.com>
+In-Reply-To: <179708648637.2467.4150650843467668637@gmail.com>
+References: <179708648637.2467.4150650843467668637@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,11 +63,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] firmware: arm_scmi: Roll back partial protocol table registration
->
-> commit 2224b622260ba590ab56ea1585d6bf7610be25b2 upstream.
+> Backport of upstream commit 078d1d8e688d75419abfedcae47eab8e42b991bb.
 
-Queued for 6.1, thanks.
+Could you resend this as one threaded series, with a cover letter, that covers
+6.18 as well as 6.12? 6.18 doesn't have 078d1d8e688d ("md/raid0: use
+kvzalloc/kvfree for strip_zone and devlist allocations") or cf5963d6781d
+("md/raid0: validate device count before allocating devlist") either and has
+the same bug, and 6.12 can only take the fix once a newer tree has it. This 1/2
+and the 2/2 also weren't threaded to each other.
+
+For each patch, please:
+
+  - put the upstream author in an in-body From: line (Gregory Price for
+    the first, Chandradhar Kumar for the second); as mailed, both would
+    be recorded as authored by you,
+  - keep the upstream Signed-off-by chain as it is upstream,
+  - use the standard reference, "commit <sha> upstream." or
+    "[ Upstream commit <sha> ]", instead of "Backport of upstream
+    commit <sha>.".
 
 -- 
 Thanks,
