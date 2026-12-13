@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179298;
-	b=vkN8A8r7+JpeoUuEjoIOFZXkCZvll76wt83pbnbktm8jV4DBWC6PxlJZj7/8g+qhEDCe
-	 1u+x/ApPUR6Q1kuKJ9gmFGHvT+rEjCmY9eC33jNPkhBzOKhclqZiq8awsc35g6N9harr4
-	 cUfI67HQaHW0V+ezeGcsJSWVpF8UrjcFSZIxP801TKTQuZCkiX/bXOT+MD/zwIkS2tAKJ
-	 iRYyn63XKsJO77wXF4LeyabsaHMeO7gUrky1cczVimDzQNilk8fuMvtJDKyPJPkrQGTHT
-	 2nXZq+U9Eu1iU1zjhLtD6+c64BcIKXsWCzHCGqAEiMRFdQ6aYbFAwn7u+n4D2UaUhow==
+	t=1797179336;
+	b=qg9IMfBp7Xmt7WPf2rAPRO7qDn7hYXxAPc81s7bmBZVbiCIepGbNDBt7xZkX0wTg9sZo
+	 /jPMjF595IQWZfI1jhMyutWuf4JZJkolYSbUMNK8l14IjkLitpzZhSawZEWnDNcXYwxEp
+	 LvEsnlHgzMy0/OmiXELBF8DNnQCJuVZG/WgTMHDkmXy4YaNzxPY3nzoFJp3tmcSwksx3M
+	 qwm7yfGa3umhTzBDT901P23wvaThXEbf03lSLwIzNWI7cVJSrESw5YtKKWxTD8/eKFXDe
+	 LzPLqNjabhSlE8Mal9MN1HzuvMtlQ7c9yAoFTd4VjmpWm2Ih4281InTneq29uFttEmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179298;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x5PFbR407n5QcLBLfZHCuK2CAa/I8TV6r5goz3pwTCQ=;
-	b=sLcOGmFPJT1ns2L6rXdH8JpV6kVyeX5qoWtI8gEIVcpCbUS4oaSGO51DDoZry8r/eflF
-	 TLszMHOIb8IFi+q221ZTniSEmckIfvxVDuSVtStXsKiLM5iUhN0ubDKvAU++nzwQ37QYG
-	 5Lx9bdtsNnMP1z45ndr8qkk9FZLRVjZYde6I9eYWDc9feqeoPN8KRCD3ZOm1MPR999SEI
-	 HOzYnAF+I11hf8v28blZBbHXW72l6RdUcA2LhOf+EnikPPwh2mvrfWNwamjZs0lgOlOQ0
-	 ZJ+z0CD9bamL2JLWOuM3hJYrOiCWV3KOT2vBCG+t/+VewdwOlN04Z5iqyHGphPa1QkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O3GXNa5GEMfPuh56wZrl9swh9PJIynpUWsxUMZDbqkE=;
+	b=x58u73zLeunp+Kc0P6zs52+OQvgTyXrh1BpHS/7scsxs0GNE81Eqz5fgVTPguPGmo367
+	 LU4YpT/kBw7gvNHiFAt2noKXF3KJORTN9+KOqNsfOmTz+nNUISCceqUPnw5Mn290UnpQT
+	 lCl2RJlxM5TlI2eSfeqA5ed1wdferYjO2zQ44SiI4syh0VkvC8WUba+iW44xZjl7e4onx
+	 GXS2oU/ndoG0YeNG2FfAlZPR2BZfmp2cYpWe7nXaF0m62rwapWw6TPDFAU9q5pQxFyHnv
+	 eit9+pnQLsL7HJW5hmeMS29Jr39yE/RfT/btBTr21/gG9UygJeTAfe58OmPDqWGQgBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0F1+VRs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZC4Boc2;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338B8606A32F;
-	Sun, 13 Dec 2026 16:28:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8223606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 16:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8223606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0F1+VRs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9635C1F00936;
-	Sun, 13 Dec 2026 16:28:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179297;
-	bh=x5PFbR407n5QcLBLfZHCuK2CAa/I8TV6r5goz3pwTCQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X0F1+VRsT7kkss5MhzlrYho4Ggawbcydju0Erv1CJ9oKgrT2Wd4eMeP/9porvuUs+
-	 bQU9jHB5eppvUjV+KMeDuWuwOjeqPUgfb1GJntjDf9KRJxoo2XIf8JAPhpiDS7xu8J
-	 Z2iKC2bcnAWBT3Pg2tc0WH8aorhlaBFEqu3j0dTMB92nInapbcQAj1+JWUfHv7H4HN
-	 yCMqR07sh5vQgw7wfBfTdWG5NMaCdqjcUbi2c5cTobV3TtDC2bX3YAKY15yEbtSjsO
-	 pZU+hk2yTZTpgEt5j7/4aU8z6Yq2r7WKbbrnuYmXGAJavODm3oukD3OCJ79TR5YvPT
-	 7hlOYGUz8bgaA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Szymon Durawa <szymon.durawa@linux.intel.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Jon Derrick <jonathan.derrick@intel.com>,
-	linux-pci@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FZC4Boc2
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc35989ec3so10236045e9.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 08:28:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797179334; x=1797784134; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O3GXNa5GEMfPuh56wZrl9swh9PJIynpUWsxUMZDbqkE=;
+        b=FZC4Boc2SaUvxrVD0rLNF/cgGB8qRCiKsL3rQ0Hqb+Tg575L6RDMLcfFEk7TuyzT7+
+         GocBAXM4TxdXDR7zQn+7q+93En0hoH1IjiwC87UTZBM80byimbHNeSe5uWEeMYUEI8sd
+         l/W47C5G83ZiRgJZ49YwUrmPwnk255YcoDZOkkW34SAoaytr0DFsETcKVSRFiFmmgTYB
+         DpwUqiEooFeblDENzzXPrnPvjSEZ3/QsqQu+DlGLmVZbVEFhuBIQMWgEOaSwLu88Fbqd
+         Ae8DCU7FLSmNc2+T6ACaOF/TP07CWobPK161Kc+Uxdv7+yGwtI7+KMuU/2glUfLsA+mk
+         D/1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797179334; x=1797784134;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O3GXNa5GEMfPuh56wZrl9swh9PJIynpUWsxUMZDbqkE=;
+        b=ciTuzYuSe8ogMEX5VGp5jJ90JkbC93vRMqCFhx2+5uzbIpoeok11+xi4z4J++vhU0M
+         Gblu7KtJlpwOKbgWqq6bRDPcdvAqeASJDi1G1bPVMrgXxtKb/6M4aRPqAujJo0FG2o3W
+         8OP2dDkTcPuGkobemGE8vrY5t8C2Qd5F8HKtCKIRZkkfi0b4sa4g4oEjtIfOgCUQBL2v
+         3uowfRdMyK6vYUMXI/kWIg6CqKl3og9wcFvYd+g11tyGFqElGz7cx2L/QgyAYQjw9U0z
+         vcCBT+D/pvteYTZUKSTPwxz67jWdeWrDRJJB1MQOra4pTJvsrSjEcRYtJ1AYayg2np4E
+         ob+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFMnL6JboroBaA1Rpmc4co76WfK1O9xEu5PWV9LQxEavb0L/ob+yOkOdo0bWXFb5F0j6TMrUzA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hXvdF5OeKtxcO/PuJDxmF47p17f3Ptn08+ruUfU+cgbbB2aCl
+	F+1KA70mKoVN2tTW6iX2xBWvTyoqvtoCOlOqZDCEXVRSOwwbwIdu8TaD
+X-Gm-Gg: AZFdTZcVmkU+qgUTa6TRwnnX6/XMpAEBMrZoWZD6F813IJ1OwCQw6L1JqHbRUA70ukG
+	IEQjDrk1SFLVZmr9tIV1JZNVqhOO7iI3+Yg5aj5E4uE3OlhvEwHQQnhOYTG684tqcZY+7iUAeic
+	aw9s/CsrARlgoYsexpCAZo+VjwBbNZ/fBRnfwfWBYSBeKdlXCArPZ9cU5L4I553IVaYkxsU0Gla
+	cBvom9H1is1dv53fLmn/6E95kNySbLjn1LVhouzW11N7nEp2VzdG5rj+0cEnjKqJFDmuIWGvw6k
+	7cNAcl9yHNGo26bt6VFZfqlp13vfFX/67Y1V7j5eFkxIZJdby6dBBdl+YwKpcRaWslxjJFaLRuL
+	jFt3v08czLPVGlzJ6PEI40zZSOnHKY0ZVwGCekCDI+A1hXyU+d/ZQkWZYg9ZPqAB/1D9O7QLOmp
+	lC8MNHfcEPLGKm1ibmX/3MN4CXIaU5e4kF0mJ+Qgfg0cB/ZBZ1c1dlAEPgDiqFnlYy2w6jJRHfd
+	8BPGd9EFdkCQVu4I8fL+ctcyLdKe9WzX2lcVCfZMIeNNLYpLTmps17g1V5k0kELYcM3hBTPVnD4
+	VcwWptIcGv0qFZ3Ko42ISHZC
+X-Received: by 2002:a05:600c:34cd:b0:4bc:e61:2011 with SMTP id 5b1f17b1804b1-4bc34cb7c81mr83142585e9.2.1797179334035;
+        Sun, 13 Dec 2026 08:28:54 -0800 (PST)
+Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd7f355eeesm42751155e9.2.2026.12.13.08.28.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 08:28:53 -0800 (PST)
+From: Andrey Misiurov <andrey.misyrov@gmail.com>
+To: Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	xen-devel@lists.xenproject.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 11/11] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-Date: Sun, 13 Dec 2026 16:25:07 +0000
-Message-ID: <20261213162627.3282537-12-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
-References: <20261213162627.3282537-1-lee@kernel.org>
+Subject: [PATCH] xen/gntdev: don't unlink another thread's map on -EFAULT
+Date: Sun, 13 Dec 2026 17:28:41 +0100
+Message-ID: <20261213162841.3746050-1-andrey.misyrov@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,102 +99,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vmd_remove() calls vmd_cleanup_srcu() before devres frees the MSI-X
-interrupt handlers registered with devm_request_irq().  An interrupt
-arriving in this window executes vmd_irq() and calls srcu_read_lock()
-on a destroyed SRCU struct.
+Commit 7620a997e485 ("xen/gntdev: fix deadlock between map ioctl and
+mmap") drops priv->lock before copy_to_user(). If the copy fails, the
+ioctl re-takes the lock and looks its map up again by index and count.
 
-Track active MSI-X IRQ registrations with irq_enabled and introduce a
-vmd_free_irqs() helper shared by vmd_remove() and vmd_suspend() so
-MSI-X IRQs are freed before vmd_cleanup_srcu() without double-freeing
-after suspend or a partial resume.
+The index is not unique over time: gntdev_add_map() hands out the
+first free range. Another thread on the same fd can unmap the new map
+and map another one of the same size, which gets the same index:
 
-Fixes: 3906b91844d6 ("PCI: vmd: Use SRCU as a local RCU to prevent delaying global RCU")
-Closes: https://sashiko.dev/#/bug/linux-fc67af2e-429b-4075-8d1a-95b31b1b851c
+  ioctl thread                        other thread
+  gntdev_add_map()  /* index 0 */
+  mutex_unlock(&priv->lock)
+                                      IOCTL_GNTDEV_UNMAP_GRANT_REF(0)
+                                      IOCTL_GNTDEV_MAP_GRANT_REF
+                                        /* index 0 again */
+  copy_to_user() fails
+  gntdev_find_map_index(0)
+  list_del()  /* other thread's map */
+
+The other thread's map is gone, and its next unmap of that index
+fails with -ENOENT.
+
+Hold a reference on the map across copy_to_user(), and on failure
+unlink it only if this map is still on the list.
+
+Fixes: 7620a997e485 ("xen/gntdev: fix deadlock between map ioctl and mmap")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
 ---
+Reproduced in a Xen HVM guest (i3.large) on a Debian 6.1.192 kernel,
+with xen-gntdev built from 6.1.192 plus the stable backport of
+7620a997e485; the code of gntdev_ioctl_map_grant_ref() is the same as
+in mainline. The op struct sits on a userfaultfd write-protected page,
+so copy_to_user() blocks; meanwhile a second thread does UNMAP(0) and
+MAP(count 1) on the same fd, then the page is made read-only and the
+fault woken, so the copy fails with -EFAULT.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+ drivers/xen/gntdev.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
- drivers/pci/controller/vmd.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pci/controller/vmd.c b/drivers/pci/controller/vmd.c
-index d322697a88c3..77274f426a49 100644
---- a/drivers/pci/controller/vmd.c
-+++ b/drivers/pci/controller/vmd.c
-@@ -207,6 +207,7 @@ static void __iomem *vmd_cfg_addr(struct vmd_dev *vmd, struct pci_bus *bus,
-  * @virq:	The underlying VMD Linux interrupt number
-  * @vmd:	back pointer to the owning VMD device; serializes the MTL016
-  *		flush read against other config space access.
-+ * @irq_enabled:	true while the MSI-X vector has an active IRQ handler.
-  */
- struct vmd_irq_list {
- 	struct list_head	irq_list;
-@@ -214,6 +215,7 @@ struct vmd_irq_list {
- 	unsigned int		count;
- 	unsigned int		virq;
- 	struct vmd_dev		*vmd;
-+	bool			irq_enabled;
- };
+diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
+index 385ba47..67d0017 100644
+--- a/drivers/xen/gntdev.c
++++ b/drivers/xen/gntdev.c
+@@ -670,19 +670,25 @@ static long gntdev_ioctl_map_grant_ref(struct gntdev_priv *priv,
+ 	mutex_lock(&priv->lock);
+ 	gntdev_add_map(priv, map);
+ 	op.index = map->index << PAGE_SHIFT;
++	refcount_inc(&map->users);
+ 	mutex_unlock(&priv->lock);
  
- struct vmd_dev {
-@@ -1007,6 +1009,7 @@ static int vmd_alloc_irqs(struct vmd_dev *vmd)
- 				       vmd->name, &vmd->irqs[i]);
- 		if (err)
- 			return err;
-+		vmd->irqs[i].irq_enabled = true;
- 	}
- 
- 	return 0;
-@@ -1674,6 +1677,17 @@ static void vmd_cleanup_srcu(struct vmd_dev *vmd)
- 		cleanup_srcu_struct(&vmd->irqs[i].srcu);
- }
- 
-+static void vmd_free_irqs(struct vmd_dev *vmd)
-+{
-+	for (int i = 0; i < vmd->msix_count; i++) {
-+		if (vmd->irqs[i].irq_enabled) {
-+			devm_free_irq(&vmd->dev->dev, vmd->irqs[i].virq,
-+				      &vmd->irqs[i]);
-+			vmd->irqs[i].irq_enabled = false;
-+		}
-+	}
-+}
+ 	if (copy_to_user(u, &op, sizeof(op)) != 0) {
++		bool listed;
 +
- static void vmd_remove(struct pci_dev *dev)
- {
- 	struct vmd_dev *vmd = pci_get_drvdata(dev);
-@@ -1689,6 +1703,7 @@ static void vmd_remove(struct pci_dev *dev)
- 		pci_bus_release_emul_domain_nr(vmd->sysdata[VMD_BUS_1].domain);
+ 		mutex_lock(&priv->lock);
+-		map = gntdev_find_map_index(priv, op.index >> PAGE_SHIFT,
+-					    op.count);
+-		if (map)
++		listed = gntdev_find_map_index(priv, op.index >> PAGE_SHIFT,
++					       op.count) == map;
++		if (listed)
+ 			list_del(&map->next);
+ 		mutex_unlock(&priv->lock);
++		if (listed)
++			gntdev_put_map(priv, map);
+ 		gntdev_put_map(priv, map);
+ 		return -EFAULT;
  	}
  
-+	vmd_free_irqs(vmd);
- 	vmd_cleanup_srcu(vmd);
- 	vmd_detach_resources(vmd);
- 	vmd_remove_irq_domain(vmd);
-@@ -1708,10 +1723,8 @@ static int vmd_suspend(struct device *dev)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
- 	struct vmd_dev *vmd = pci_get_drvdata(pdev);
--	int i;
- 
--	for (i = 0; i < vmd->msix_count; i++)
--		devm_free_irq(dev, vmd->irqs[i].virq, &vmd->irqs[i]);
-+	vmd_free_irqs(vmd);
- 
++	gntdev_put_map(priv, map);
  	return 0;
  }
-@@ -1730,6 +1743,7 @@ static int vmd_resume(struct device *dev)
- 				       vmd->name, &vmd->irqs[i]);
- 		if (err)
- 			return err;
-+		vmd->irqs[i].irq_enabled = true;
- 	}
  
- 	return 0;
--- 
-2.56.1.987.g2ec0ab4260-goog
 
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
