@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170281;
-	b=taxRpH9V3y5JFb7vzwAEN+CcGs98EbBHNx8xUKjt2qYfSsbOcT1ZbeqmpwvBCWyDHh4d
-	 /+A0tJrA3cMSu91zV/w+LmzRopJXhwJv9g3YvzfFOE3qFqOg7DDz4bJ6gc6YgrlMUt9ls
-	 97vFyqWBI0gNXlRd0wdqdoceRrIMhzehkoBpYw0+6WIZSbZfcAWYRc2XBVJMT8CuuqvSj
-	 lwnuqoOWxarc/HMOWQ1J9RYhmyzCsFNMqSPfkTSmEWacSqwUCZkTbxELPxFgM/JzJgXjd
-	 bCTn5rd/J75WyVl1HrEcqWX6UonXpDSiekcfKJ2VVsH94qcHIyAZfVbRoVX6CS98Hwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170281;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+xoBxAmK3oWP2zW/k+qkCrP+bYaBZQ0nZVebg+lHupQ=;
-	b=PbVMz6uqMZV85EpTNjdEoZoyOTQBIbRdYdNskeXsiEsy4Reh8bxxpu4BmgK+5QcQqNld
-	 pZ6dvSe1vDy4Vrp7nDo/iyA5Hrx+XuobLOkHxFoGZQvKzQCzrfDBVcGuur6TbR6wruvjy
-	 X2gctIw/nHl9pWExUFfakzoOHRRq1krgX+52Yp4NTVK/AlE02iYQCR7z/m9BQ3f0loezf
-	 PqFv9YJ1kJPyMoM7A1M+KRh4BT0+mnDPg2BbYqaQphn7oRk2Lc7r6AfshT2pPDFkYwKad
-	 5/f7Ka9/pelvsLXzuKim0OVVjuQd+PeRl+z+pT1kpm/qJvpPUjYb5GMmFLUPN8Wk/5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzNe7u2l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797170522;
+	b=NCuLy/Wp9Dp4+t1zmFTxk+r0qWoiF9sfrqCS5P24LqXcRDzhBxlerCI9TTJ4B7cNfd/g
+	 RrKg5FO20k3ZnNM60jsfkt6vUCcz4ZWxoddkkJVzTkFZa7aRLFeTayggqsyGKP162wpco
+	 eFlwebYDKNkjEuC4hEyAOjWm/ld9JJIB9HnBoY8stSETulhU9+kDgBRNY4XvpKk+xp0/h
+	 Rd9EmUf/Wv69UMI2VjRzPbUAA2GfEza3PqehClmo1dKLLUKB7pZNHbtkH3729j4MShxSR
+	 dYu6AGSqaHzFx6/GuKEIa3gzbC4+O2ZQYfaP5DmAHelxo9ZhlI7aX2XlfYCvTRfugag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797170522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+	b=xOx4csOGM3n1po+od38g2QGJrD01bEZQU3uVLEXOGvCdp142F/uHLtKW2mLFmTD/fYW2
+	 gxIPMgiKPaTYqYntWZ//jFWr9gKk7zZIk8g/BfxklGT6gfQN7qwj9i0rFncao2zGavrtj
+	 tFPE0TZjifTIVRWohgQy+orXMJscSaF2N4FfQ/LFU9vpmYPy3q9JarII1L5fjozN4kkN+
+	 mkUyRCn4rqN2+rmbayTYg3m3IFMottNN5ZFbkZ/uu2a3LjepxVD7C8XY7EFEZQ6SUWBNJ
+	 Zg58PAhJo3xOch0rY0Y+s9wMSFNLcCxNzPl9WuZfBMq2z7JczmHXn2CTUg7V9zdu8FA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTSuHnUF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2793D606A31D;
-	Sun, 13 Dec 2026 13:58:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C78606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C78606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzNe7u2l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EE81F00936;
-	Sun, 13 Dec 2026 13:57:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797170280;
-	bh=+xoBxAmK3oWP2zW/k+qkCrP+bYaBZQ0nZVebg+lHupQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RzNe7u2lddHzcaIsqfFx9OM9jee9cBTrn8Fu0f4q8BpJHlbLIqi5YEwkJCfu87HR+
-	 dj4j5OaFh9uQ9seUfZAmTGiKQoj19BOJxQ+hdui2yWSIeftzri1QXM9fxEpgjYvM/w
-	 MOycLXJRBIWFLIwP7/P4znCV9EqjhtsuFPrlP5vS/zc+dTS3oQhtebnsjNw57B0IoP
-	 FQQYa5GHvd48bNF2prVSPjbDzo2l5byypZxKqa+VAesF2Q/eIIeasCttZQehfzLFpS
-	 /DqiRycH5Lm3X3MjEoxHlJsk+0nEn0ov9HCPa83qQofk/Kt73q/poqGMKyl8uKTsIy
-	 blk8DB9+ggt9w==
-Subject:
- Re: [PATCH net] net/ncsi: validate table sizes in Get Parameters responses
-From: netdev-bot+sashiko@kernel.org
-To: aambrozewicz@nvidia.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, gshan@redhat.com,
- elb12345@hotmail.co.uk, yuxiaozhang@google.com, michael.bommarito@gmail.com,
- kattamurivamsikrishna17@gmail.com, stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 13:57:59 +0000
-Message-ID: <179717027905.3136.17962750747770288452@kernel.org>
-In-Reply-To: <20261209125650.3016989-1-aambrozewicz@nvidia.com>
-References: <20261209125650.3016989-1-aambrozewicz@nvidia.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTSuHnUF
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5198302d38so351845766b.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 06:02:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797170521; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OSqWJFL1BXS3ueU9TgYQInVadJMQG6C/+ZGEGSUq+5RwOvQXwhxaFjIqivTIUPojw/
+         1pGm1Q0SJTs1q95lO9B+w9csDiJpecBcgVd4WNA7VTY19m7Zn2XNrlmCghHfX7B4C+qo
+         KUQHPEolBR2RYhfUthud7KAIIydhOGzuZ1wF/RKPOvxkPfky7onXXmsQN34tdKGa9R9M
+         Rh+19+UD3w1ZiN7rXaQckB16rwxwydtJDeHGC/Puh8uDjzTrPWbnKp9772l9XkSdh8Sn
+         5ZSHxeoMnwbt03scq1Es7nJggH0OL+c6wbqFSS0/Ff7Du5lvawet+bBAiVdmJuxfGILn
+         LTaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        fh=aVGoqvtIkPmSLGGQRhFcLe+qiGnz5yzCHxCKoQiK3LQ=;
+        b=sonhcENZWA1f2A4ncpoxyT/F5M0lsieeIcd7QTdjNSVbcOpAXQ7fMAM9r2klcgnBGO
+         cbbmRimSTvzpYLTfzRMW/TJKM9r6kKxZH/vFmlnib1eanL5PY/FKZylO13Q3nx6K7LFy
+         4NiRJx6YD57yr+D6cGNkiepgaV/zwBpVCNgBelWWPjI7GoYHzx/O8lNtc9WDhe8o/4dt
+         s1uqq5rSLCN9HrAR0hUxhOfiJNFmqXs1QfIPa7SY8TFj6SB/yxM5EsqmxAWCfT/n0Xcd
+         IEI6OKfLE8wJTRq2gnppbz/Kbk98ZhpHsSE5WoiukrdRIWtP+ZbQFi04E5TOw/9Rcpgj
+         BxzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797170521; x=1797775321; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        b=bTSuHnUFL2Y8Np1BlB2i6940YZZl/Q+VzRRfbxlDXrx5djfB5Rm/0VwVM27745rCe4
+         90Qq0TwCnjt/2P8zL2FsY5cuPFddEk2cckdfQ4cv2cyNlI8YeqxqUIynj9niPh+QnYnu
+         PZFV+Tb95+C+k3DyvUn7oQwTd150/4Hr0d69QrJWvRhC2NhNs2kZ7DogY/ONbFStj13N
+         E+DiiOmGo/88N1Ng+x6Ru8wXyPMjWurcfZ34DdZlIKWvBFu4geC7nd2ydPfPt9xiIJaq
+         Ump/P+/HGF6kseE+lGw4knOX9QhFpMWIgdoxt7nUZUF7r74CZkLC5eAclaYD7XTNT2zK
+         a3Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797170521; x=1797775321;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bFmgZfcSUOhxi7AnlubhOKuSXidFVQrv0KUguXZ2vVM=;
+        b=fErOCKFAlqU8LClEbUcoadvVEwY4oPQgKCsXjeSDNTTIVRpBaYVhRw1DmQHRqiMKq0
+         y4lYsoglO4HQ7DFEglV/fFT0SsIYs/cbtU4VvGnSCPcT6kGbgEpABv1qxspK0I+/zgJo
+         bora4W1+k27z7GXj8mObctx8JQWGEi4Q0a5eF4UC6moWwHqPfiIO3iZuiCN9IfoGrbVn
+         anMqBi0R2Lr5FDGdq9N5gACi9+bk5sI9uzJkjD4z7RuKPbifre20g9ZIhIKQMuyH3AFY
+         UqNNDlgO4g0Hxbr/Jzg2JSnvoi37LGyypTFA4HiRG0S9SGlp2mZDUSuiJ0HquuTL+pHW
+         IyVA==
+X-Forwarded-Encrypted: i=1; AL+hErG/s2jdKvQHBCRafRechYEbM/HsJfQIWYWR4x9STtjGCA2zvdGYJFE+0fDvofMfXkcGMfHzx38=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mEZCiw0IOqcD7YuR7HzN3+wpLIsSPaTk3Nf+qC8z/khhWDapv
+	c1JcyR45j02Y0xXUPPUzBIoDqVpMAVSqKqWcbuKZ/tGhSu8kncgJTGUG1eyTntXa4zuPqKwcWgq
+	KiTDeiKQotCQc+xFrAipRHk5bDalJVKs=
+X-Gm-Gg: AZFdTZdck7iuh0Cggmuzw1dwh7jwMo7XDTHGByM2mg1I0Y6nYAdc4+pk61USCrPETOU
+	a/XlVZrUgIyx8JEW48Eln5TVyD8CZVaKZZZCIfNTDHh7qBIbHHJAZrKtT1ntiTF81fcvQaKHi47
+	jnvfyh3jM3gjiBc8zZIK84rBJEPJLPzXQUrXV/fmfOAKFlvFoy9vID7+IfziBklwwcVEI0rzCEL
+	Djgnsbk1PO8QA4uQKJZhliz7ob/Yv+nXp7DHLS2Xrm4hF0LVMXIMWMZzK7YIWINkRXypz2wHLb8
+	b9NyoViXHoSJBtmdflZUCR2RVW28j1Lxtx5cts4LcqBEtr5nt69m8HeHyWdJWATGWOKmd0ShNqd
+	jrAFlimhyn23Xhd7XrvesRzWq4fdQZCQCIbgI53mLxOZ99WWuZiCQ/GYmOHSw4AJLNV0FO9RL1x
+	jxVXS0vqqCcSVnis4=
+X-Received: by 2002:a17:907:96a7:b0:c40:231:6eab with SMTP id
+ a640c23a62f3a-c55ed9e576cmr225699066b.16.1797170520389; Sun, 13 Dec 2026
+ 06:02:00 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,272 +105,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261213133433.19460-1-dracen1111@gmail.com> <IaRGx4JbHFzzc-YZXGghiUhxxDQRcHKL-l3be51AZ8JQFEM59WAOoF0tmFKodGvYwPRxzd7kRlNPM-vybm8Lz_TdEdfI6HwFkbm1HQAJ9cg=@protonmail.com>
+In-Reply-To: <IaRGx4JbHFzzc-YZXGghiUhxxDQRcHKL-l3be51AZ8JQFEM59WAOoF0tmFKodGvYwPRxzd7kRlNPM-vybm8Lz_TdEdfI6HwFkbm1HQAJ9cg=@protonmail.com>
+From: Dracen <dracen1111@gmail.com>
+Date: Sun, 13 Dec 2026 22:01:47 +0800
+X-Gm-Features: Aa3M54o22Ruaf6SP-HV8wEPCabKnTkdU48UqV5KB_mCF2FM1b5_yv7wZ9MhLMqA
+Message-ID: <CABZ_COkLx73YuRe0hqfkbGxj4vGSA2VEZZ6C5HN-QRdV0+a+1g@mail.gmail.com>
+Subject: Re: [PATCH] Input: mtk-pmic-keys - fix MT6358 TOP_RST_MISC bit definitions
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Mattijs Korpershoek <mkorpershoek@baylibre.com>, linux-input@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Roman,
 
-Critical: 1 · High: 0 (1) · Medium: 3 · Low: 0
+On Sun, Dec 13, 2026 at 9:39 PM, Roman Vivchar wrote:
+> The same patch already exists [1] (correct me if I'm wrong). Please
+> make sure to check mailing list before sending patches.
+>
+> [1] https://lore.kernel.org/linux-input/20261126000706.15649-2-iasnezhkov=
+@gmail.com/
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Good catch=E2=80=94sorry for the duplicate, I'll make sure to check lore.ke=
+rnel.org
+more carefully next time. Dropping this patch and I'll add my Tested-by on
+the earlier thread instead.
 
-- [Critical] The patch caps the Get Parameters counts at the enable-flag
-  widths (8 MAC, 16 VLAN).
-- [Medium] A short Get Parameters response is still read past its end
-  before the new check runs.
-- [Medium] net/ncsi: pskb_may_pull() called on shared skb in
-  ncsi_rsp_handler_gp()
-- [Medium] net/ncsi: TOCTOU race in unlocked filter checks in
-  ncsi_rsp_handler_gp()
+Best regards,
+Dracen
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is the same
-  count-driven over-read the patch fixes for Get Parameters.
 
---
-
-net/ncsi: validate table sizes in Get Parameters responses
-
-This commit adds length and count checks to ncsi_rsp_handler_gp(). It
-pulls the response and rejects it unless the response holds the fixed
-part and both tables, Get Capabilities has allocated the channel's
-tables, and the MAC and VLAN counts fit both those tables and the enable
-flag widths. It also changes the ncsi_rcv_rsp() error logs to use the
-handler's type, because the pull may free the old header.
-
-Link: https://lore.kernel.org/r/AS8P251MB0001747FE185395C4303F511C8BD2@AS8P251MB0001.EURP251.PROD.OUTLOOK.COM [1]
-
-> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-> index 84cc8ac0ca2f8..3187513d62e15 100644
-> --- a/net/ncsi/ncsi-rsp.c
-> +++ b/net/ncsi/ncsi-rsp.c
-
-[ ... ]
-
-> @@ -864,6 +869,35 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
->  	if (!nc)
->  		return -ENODEV;
->  
-> +	/* Check the fixed part before reading the table sizes, then that the
-> +	 * tables fit the packet, their enable flags (DSP0222 1.2.1 Tables 95
-> +	 * and 96) and the tables sized from Get Capabilities.
-> +	 */
-> +	len = ntohs(rsp->rsp.common.length);
-> +	if (len < NCSI_RSP_GP_FIXED_LEN ||
-> +	    !pskb_may_pull(nr->rsp, sizeof(struct ncsi_pkt_hdr) + len))
-> +		return -EINVAL;
-
-[Severity: Medium]
-This pull is new to ncsi_rsp_handler_gp(). Is nr->rsp guaranteed to
-be unshared when it runs?
-
-ncsi_rcv_rsp() is the packet_type handler that ncsi_register_dev()
-registers with dev_add_pack(), and it stores the skb in nr->rsp
-without calling skb_share_check(). When another ETH_P_NCSI packet_type
-follows ndp->ptype, deliver_skb() takes an extra reference before
-calling ncsi_rcv_rsp(). One example is an AF_PACKET socket bound to
-ETH_P_NCSI. In that case skb_shared(nr->rsp) is true by the time this
-pskb_may_pull() runs.
-
-If the response is non-linear and the linear area lacks the tailroom
-for the pull, or the skb is cloned, __pskb_pull_tail() calls
-pskb_expand_head(). That hits DEBUG_NET_WARN_ON_ONCE() on a shared skb
-and fails, so a valid Get Parameters response is rejected with
--EINVAL. With CONFIG_FAIL_SKB_REALLOC this also happens for linear
-responses.
-
-Otherwise __pskb_pull_tail() skips the expand and rewrites skb->tail,
-skb->data_len and skb_shinfo(skb)->frags in place. That skb is still
-held by the other handler.
-
-The notes below the --- line leave unsharing to Yuxiao Zhang's pending
-series. This patch, though, is marked for stable and adds the pull on
-its own. Should ncsi_rcv_rsp() call skb_share_check() before storing
-the skb in nr->rsp as part of this patch? Or should the backport
-depend on that series?
-
-[Severity: Medium]
-The commit message says "A short response is read past its end". Can a
-short Get Parameters response still be read past its end before this
-check runs?
-
-GP is registered with payload -1. ncsi_rcv_rsp() therefore takes the
-length from the packet and passes it to ncsi_validate_rsp_pkt():
-
-	payload = nrh->payload;
-	if (payload < 0)
-		payload = ntohs(hdr->length);
-	ret = ncsi_validate_rsp_pkt(nr, payload);
-
-Once code and reason are zero, ncsi_validate_rsp_pkt() reads the checksum
-word and may checksum the whole claimed payload. Neither is bounded by
-skb->len:
-
-	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
-	if (ntohl(*pchecksum) == 0)
-		return 0;
-
-	checksum = ncsi_calculate_checksum((unsigned char *)h,
-					   sizeof(*h) + payload - 4);
-
-Take a short frame with a length field of 0xffff. Wouldn't this read
-about 64 KB past the packet before ncsi_rsp_handler_gp() reaches the new
-pskb_may_pull()?
-
-The notes below the --- line say the checksum read is not covered here
-and leave it to Yuxiao Zhang's pending series. Could the commit message
-be narrowed so it doesn't claim the short-response over-read is fixed for
-Get Parameters?
-
-> +
-> +	/* The pull may have moved the data */
-> +	rsp = (struct ncsi_rsp_gp_pkt *)skb_network_header(nr->rsp);
-> +	mac_cnt = rsp->mac_cnt;
-> +	vlan_cnt = rsp->vlan_cnt;
-> +	ncmf = &nc->mac_filter;
-> +	ncvf = &nc->vlan_filter;
-> +	/* No tables: Get Capabilities has not run, or failed to allocate */
-> +	if (!ncmf->addrs || !ncvf->vids)
-> +		return -EINVAL;
-> +
-> +	if (mac_cnt > BITS_PER_TYPE(rsp->mac_enable) ||
-> +	    mac_cnt > ncmf->n_uc + ncmf->n_mc + ncmf->n_mixed ||
-> +	    vlan_cnt > BITS_PER_TYPE(rsp->vlan_enable) ||
-> +	    vlan_cnt > ncvf->n_vids)
-> +		return -ERANGE;
-
-[Severity: Medium]
-These checks read nc->mac_filter and nc->vlan_filter without nc->lock.
-The lock is only taken later, separately, around the MAC and VLAN copy
-loops. Can the tables change in between?
-
-ncsi_rcv_rsp() drops ndp->lock before calling nrh->handler(). It picks
-the handler from the response type and matches the request by
-instance ID only. ncsi_rsp_handler_gc() replaces addrs, vids and their
-counts without taking nc->lock.
-
-Suppose a Get Capabilities response for the same channel is handled on
-another CPU after this function has checked mac_cnt and vlan_cnt
-against the old tables. The copy loops then index the new ones:
-
-- With smaller counts, the memcpy() into ncmf->addrs or the store into
-  ncvf->vids writes past the new allocation.
-- With zero counts, they hit ZERO_SIZE_PTR.
-- After a failed allocation, they hit NULL.
-
-ncsi_rsp_handler_gc() also stores the pointer and the counts
-separately. Between those stores, this function can see the new
-pointer with the old counts.
-
-This needs two responses for the same channel processed concurrently.
-That could happen while probing with several requests outstanding, or
-with netlink NCSI_CMD_SEND_CMD requests in flight next to driver ones.
-
-Would it make sense to do the NULL and size checks and both copy loops
-under one nc->lock section? ncsi_rsp_handler_gc() would then also need
-to publish the new tables under nc->lock. Or is the NC-SI receive path
-serialized in a way that rules this out?
-
-[Severity: Critical]
-These caps keep ncsi_rsp_handler_gp() inside the u64 bitmap. Can the
-bitmap still overflow into the table pointer through the Get Capabilities
-counts?
-
-Among the harms it fixes, the commit message lists "64 or more overflow
-the bitmap into the table pointer after it". The check here uses the Get
-Capabilities counts as table bounds, but nothing keeps those counts within
-the 64-bit bitmap. In net/ncsi/internal.h:
-
-struct ncsi_channel_vlan_filter {
-	u8	n_vids;
-	u64	bitmap;
-	u16	*vids;
-};
-
-ncsi_rsp_handler_gc() stores the controller-supplied count (up to 255)
-without capping it at 64, and marks every bit active:
-
-	nc->vlan_filter.bitmap = U64_MAX;
-	nc->vlan_filter.n_vids = rsp->vlan_cnt;
-
-On the next channel configuration, the config_clear_vids state calls
-clear_one_vid() until the scan comes back empty:
-
-	index = find_first_bit(bitmap, ncf->n_vids);
-	...
-	clear_bit(index, bitmap);
-	ncf->vids[index] = 0;
-
-Once bits 0..63 are cleared, wouldn't find_first_bit() find set bits
-inside the vids pointer itself? clear_bit() would then flip a bit of
-vids, and the store would write through the corrupted pointer. Each later
-pass corrupts it further, until the writes land near NULL.
-
-The same mismatch seems to exist elsewhere:
-
-- set_one_vid(): find_first_zero_bit() and set_bit() are bounded only by
-  n_vids.
-- ncsi_rsp_handler_svf(): set_bit() at cmd->index - 1 is checked only
-  against n_vids.
-- ncsi_write_channel_info() in ncsi-netlink.c: find_next_bit() runs over
-  n_vids bits of &ncf->bitmap.
-
-On the MAC side, ncsi_rsp_handler_sma() only checks cmd->index against
-n_uc + n_mc + n_mixed (up to 765) before set_bit(cmd->index - 1, bitmap).
-The addrs pointer follows that bitmap as well.
-
-Because the handler is chosen by response type, a GC-type response
-matched to any outstanding instance ID reaches ncsi_rsp_handler_gc().
-
-Would capping the Get Capabilities counts at 64 in ncsi_rsp_handler_gc(),
-or sizing the bitmaps from them, be needed to fully close this?
-
-> +
-> +	if (len < NCSI_RSP_GP_FIXED_LEN + mac_cnt * ETH_ALEN +
-> +		  vlan_cnt * sizeof(__be16))
-> +		return -EINVAL;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but ncsi_rsp_handler_gmcma()
-has the same count-driven over-read that this patch fixes for Get
-Parameters.
-
-It is also registered with payload -1. It loops over the
-controller-supplied address_count (up to 255) without checking it against
-the length field or skb->len:
-
-	for (i = 0; i < rsp->address_count; i++) {
-		netdev_info(ndev, "NCSI: MAC address %d: %02x:%02x:%02x:%02x:%02x:%02x\n",
-			    i, rsp->addresses[i][0], rsp->addresses[i][1],
-			    ...
-
-Could a short response with a large address_count read up to 1530 bytes
-past the packet? For linear RX skbs such as ftgmac100's, that runs into
-skb_shared_info. The bytes are printed to the kernel log.
-
-The first entry that looks like a valid unicast address is then copied
-into ndp->pending_mac:
-
-	memcpy(saddr->__data, rsp->addresses[i], ETH_ALEN);
-
-config_apply_mac later sets it as the device MAC with
-dev_set_mac_address().
-
-The driver sends GMCMA itself on NC-SI 1.2+ controllers. A GMCMA-type
-response matched by instance ID to any other outstanding request also
-reaches this handler.
-
-Would the same pskb_may_pull() and count check be wanted there?
-
-> +
->  	/* Modes with explicit enabled indications */
->  	if (ntohl(rsp->valid_modes) & 0x1) {	/* BC filter mode */
->  		nc->modes[NCSI_MODE_BC].enable = 1;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209125650.3016989-1-aambrozewicz%40nvidia.com
+On Sun, Dec 13, 2026 at 9:39=E2=80=AFPM Roman Vivchar <rva333@protonmail.co=
+m> wrote:
+>
+> Hi,
+>
+> On Sunday, December 13th, 2026 at 3:34 PM, Dracen W <dracen1111@gmail.com=
+> wrote:
+>
+> > On MT6358, the long-press reset control bits in MT6358_TOP_RST_MISC (0x=
+14c)
+> > differ from MT6397:
+> >   - RG_HOMEKEY_RST_EN is BIT(8)
+> >   - RG_PWRKEY_RST_EN  is BIT(9)
+> >   - RG_PWRKEY_RST_TD  is GENMASK(13, 12)
+> >
+> > mt6358_regs mistakenly reused the MT6397 bit definitions (BIT(5), BIT(6=
+),
+> > GENMASK(9, 8)). As a result, programming the default timeout (0) into
+> > GENMASK(9, 8) inadvertently cleared the real RG_PWRKEY_RST_EN (BIT(9))
+> > and RG_HOMEKEY_RST_EN (BIT(8)) bits on every boot, disabling hardware
+> > long-press reset even when mediatek,long-press-mode was enabled.
+> >
+> > Define and use the proper MT6358 TOP_RST_MISC bitmasks in mt6358_regs.
+> >
+> > Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Dracen W <dracen1111@gmail.com>
+>
+> The same patch already exists [1] (correct me if I'm wrong). Please
+> make sure to check mailing list before sending patches.
+>
+> [1] https://lore.kernel.org/linux-input/20261126000706.15649-2-iasnezhkov=
+@gmail.com/
+>
+> Best regards,
+> Roman
