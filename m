@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797131194;
-	b=Yj4ZK97+bSa4+hoh/XNhAL4txJqMRK8p3BqwFh8+8adKDV9uvMnrgfX20zUN3WAi/d+b
-	 elDdyZfMI6aR604Exl+5157Q6EK2+Uh4lTC+Ip2983JTCg8FHgIQHEKJZ68xfa+nK4E7C
-	 LBocU+VI/O1OvQFp12COXHm5XW6u3GH+QxFmA+MIOaxs2f/X8vFS/dGXZDSzR0ZA4Ierz
-	 OUY984jwbmWHk+nBUTLyj4gUWm9GowEZLrskanGAKbJWM+UhAAur9JtfwXBWW3vdbGx5L
-	 dDjmhuQ6oGFTIF9xzQxOSR69JuZ7vqPAv1vaEdGi3pBEXJCb10iGqRZqs395URTuUEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131194;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	b=becu3I7rY7vw2KRIERX6WxupOmJWtmA/ILnJtUkrcz1vCwkVYBf4d1Kt/uQdyNaIw9Mn
-	 JRN1CjLjm3JZCnFtJXaYsU/w1obVVcJBi8AprXsjqxvN1uCxcpKU15CgkXR33CC4bF/ON
-	 7A9poOL9mNxzHfohIcR0QQBObBef06tNJs42/F2MzrGZZFqaCArh2UK18nYJgXBj7nMHd
-	 rBz71zz1pRlM1yMUMt6kDM34nshXD+y970EvjTDnQgq325e+iH6/w8pFZO79buLxEWPrR
-	 ccSRSbA4pR9hstehUqjtUrESu65jb4FI5P1UfVCydNIPPH2i9khNOqY0I9/q0wniemQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3GKaWDA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797131250;
+	b=m8Hya0PP5TJNKKyMIr8D1Scpl85uPRlRcyFuiSnGP5GkPFzWYajbQTcEdbpECzBBy6t9
+	 miTGx206qmMVS3VbIB90eu7T/ej3nQnaJWaD+QvY98WcXTXaamXktsqU3xWHmUndpPrOO
+	 qyY87h93umUMEC3ALJXBwryLJVCZbR8DOtT/Pg2w3HDztC6cDc25F2N2VJsn45JnpMUTg
+	 68om7eMgjGaICpBYWMZ13tJg+tYtGD3GuHbvdBO5EpoHRX/EtKNNX2t0BVcvFPfm3crXb
+	 0BRpnc+Aa0MAonU6qnKLOO/5e0uzXDh3sVYWtQlXw2LpguMGdiYpjo9bdyZhe70GWHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131250;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
+	b=OwGY9sjsEEny6ZWNebzUG3VMntUuzamOYGv6OxGOvKYM/ot7h74+mcOeQRuAQ6KdH9f8
+	 VeWb1fNcvvk1IhADzfCP8fK6KQIUHFj8vhjRITrnimrgW6sqdFH55YV+bLXenhUOQhPq5
+	 NLCQT/m0//FpDo8ASUA7NpT6NHYwVXN4ioSGNp/mzAzDADLlgp2Q0j1XNqK4m0sOKiuNS
+	 U6K5izMBdNAjXrP7Z2vRVlYPx6wSEzw01JY0Hn02Jf48hcKJirFdBO9LUzEeBIpxO9CAw
+	 CDD9BD1dKb4jdUvB1lWThkW9VH0sX39aoLIvb0n/VLefyBrPGwxDZxMmJ0YaAmL/kXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF343606A338;
-	Sun, 13 Dec 2026 03:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7754606A31D;
+	Sun, 13 Dec 2026 03:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7754606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3GKaWDA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797131194;
-	b=du8cqAD/pboLMC1VZ6DezGLwsgbsryHyAw4fh65Kpi5G+bwkk5Jvk9GeGtPj9rcYCdf9
-	 FUbBcqHP9OB/XFzDVV+8Ti2yQOatutq5ks3RSM+i8Z2v0AW133u/tL8M3vb60I4dWaGY8
-	 6cvpG7xaa64dGueyusKqrIOiTt3DVDBT5kyRhrsi0YzCVVIA0CmOYJUIf3HEB45Xs97ID
-	 +73xhmJZQAnVWlSSdvXZwDpKu9vx3672sjbMdVwvimNFyXQhHxlwgFuOY5A4dHy+c3Hrn
-	 MHfp6KcXt5eq3gOBG7Ugb9MdjHl1KhIp5YXYYT4rdlIObLD/+fexRtaOk4dFMvwzUew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797131194;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	b=q1CnF1CZPEob79TGhDOh/lu/GyYLCRw+VHPoP55XPh041zmUnjASN3To3ONwJBVt20jC
-	 0f3I7BG0xb+G8emXL9J0DUDTxFCptlEwlByMxxzk/tuNskj8mhzyEEBDNpG60vhHVKVoj
-	 3VgiuWeShqHKllqTBZstTCW6tNpOdiwAveO+ovzM7si6Xu9W4hN2h0BXvxSq5iT5zidbd
-	 IQ3MztR0Mn78IYVhv9GR8aFHsOQAat34R5N69xtDAbs7S0UA62O3azrbbkBkWw0mrLUzR
-	 b97H+rRjZwfp/3KZpQJhz2iV1CCmJqjX92Mzlw+ghGHoyfj/1mhcveYRIgaolyPI2Dg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B93781F01566;
-	Sun, 13 Dec 2026 03:06:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797131194;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=j3GKaWDAO+TiTtRzctec2he8b6ZfAyz50rLXwvlsal+bg5kB9rg+cvcCpVc4FrHil
-	 iZwzeJXs22xwtAJGRsJq3XrcOGqxNYj/SDK47rb2avRtqIul4FWfYW8jzdt08Nj1R0
-	 DzxKqESWnzmZbl8UsODmf0b/97RPf+yFV2wGYLQikCcVxv6X6xrJ6ybFInNzT76koQ
-	 OItH0WGXXkQ8OfHZOf7oF85yDvp2vL4nqWpN7G7rB5sxEmIZCU2fQ+8iRXMbsdE9JE
-	 MN9ECB0PYWpdhE1tlwXknoOsQS3PSdxf5YSKlMj9CH7KXZiFly0/NqLGaMedjeULBP
-	 50upHo4mdKIiA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 496B2531C6;
-	Sun, 13 Dec 2026 03:06:33 +0000 (UTC)
-From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 10:06:23 +0700
-Subject: [PATCH net v2 2/2] vhost/vsock: account guest TX skbs to the
- device owner's memcg
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797131245;
+	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
+	h=From:To:Cc:Subject:Date;
+	b=Zei7KLaDJzE9Cvh/xpYtZMTKl3def/JbeJngzVQL9MlTD1Ju16/I+4HALs/0+5KH6
+	 riH3pefHNLV6+ffjJl5B4v9RCPhO7rLuaAn0bVlMmpIo4OkL5sW3zksfJuf/xDYMux
+	 eUoKcuWzJce68kWZvuchUkzUayR48TN1EJC7OPtw=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 1D6ACA4A; Sun, 13 Dec 2026 11:07:22 +0800
+X-QQ-mid: xmsmtpt1797131242tqudwc639
+Message-ID: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
+X-QQ-XMAILINFO: M0vdiI0AC4YkH0o2MithT8ygv95SYG9lRz8HZAOO8bNQlx04dkJqSwsjSjb5XK
+	 Pt6ZR7VL4942r5/OsWJ2QwirkFNxCs40L51zunTdEdUbNanyKsIKItYV56OCZ+1vLdKo4RICHGJi
+	 XqcJ1x5gzg3bKZyb64JaFQ3xyWPAd8kN6fqiWhiR+tAEJYCNom2USkVBnPGyB8y2v5yrMJf9jvkc
+	 ZYvboJ1ODfpgYzIW9McnLrYj/GsgqRbYlIzswfjpPvBpSlMkwSPazzRph+nRa6iAV9H9GKnP1S7p
+	 SuRSanE+pEBluCjV0KuX3VuZXrYP5toy41b5TqsLxBIBrnxpCehveXdpXKzxOfOwEbK8kTCz9khT
+	 otf0g+RQLR84TZZOhHNif76DHgWN1fS6/yxodl5fm2cJka0PcvOaw8TjYFc+TC4IfgYzOKErWrBY
+	 DgVqUJTCB6en2fA8i8kmeoOoaaZuqCrBjWSK2GDCWPIr9NEnQdVUMmveXMMp+k7FIY8iLylZDiH1
+	 GX3HJs5LODLcUTlRSM0xkBaVxktIUC+Ai5VWX9PUxz1ty1uDcOFaCStFz5ZaU4PlEV04XblvQUKX
+	 5B93BxVzYwUz/jvr238QtJzMJdCpWtvZ1BhWmO8LrzK7mNe81jTZYMSRZdjHvOyxKc113FWC7egU
+	 yray32RkvuRSp4o/2tfDylfclm1OPITb1vFoYC2ioPiZmwy6+2D71X/njGsWRqpd/tdkLVgi52wB
+	 +zD0+987xFS6VffVjiLjl2erFTetTvGt2SClKrCRo4vuhbEjP1OCcAs09RdFTheRv2kEgXE66/0E
+	 9oKl5A+05PayRf0y+SoIDALb/Jxj6xUlSnQb4AuQgxLCPjMGk/0/TE4i4I0IF9qv/62FbjK9ed/1
+	 mAnd/03ppNlhPqO6yQITfCyb2+HFBZnKz5mwYeZvaBw7RYtKEHeRLmkI46ZAJuNuyFeJqCvt43UC
+	 V9k5VzaqOyFZvxe0sqbmrQqH+VKsWpmD1dp8iLDgZWBURZwR15f1u+pInfTzQ1J5myM7WHAw3CAk
+	 CfqEA1LBU/zDseTgD5AwqOb7fVSJCtqsgG9SZuXG0W8R9CJVIgj/adNbb2Bq8i8h9cn+Mo2g==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	linux-media@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: mali-c55: Free the IRQ before media teardown
+Date: Sun, 13 Dec 2026 03:07:21 +0000
+X-OQ-MSGID: <20261213030721.3747833-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,82 +81,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
-In-Reply-To: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
- netdev@vger.kernel.org, 
- Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797131191; l=1769;
- i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=sxG8kuD+Ir9sZ6NcCa60zUcQ4rR/6Z8k5i2Ey5SPWQ4=;
- b=IaHCSu8OJJuno/33dwNNESyyheje4CpmuICX5A12sdoaYYB6zAnrwJK9BolGeuJ+JzZ5+Fcvu
- Lvf5xfNDaa1A8DjhhviQ+H9Q47X03wmg3e8G8KvUQFNmzFnP3OZ+qoW
-X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
- pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
-X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
- with auth_id=1383
-X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-Reply-To: thamrinjonathan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+mali_c55_remove() does not free the IRQ requested by runtime resume. The
+stale irqaction can still invoke mali_c55_isr() after devres_release_all()
+has released the managed mali_c55 object; drvdata is cleared only
+afterwards, so the ISR reads mali_c55->base from freed memory.
 
-vhost_vsock_alloc_skb() allocates the skb for every packet the guest
-sends with GFP_KERNEL. These skbs stay on the host socket's rx_queue
-until the host application reads them, limited only by the receiver's
-buf_alloc, and are not charged to any memcg.
+This can result in the following KASAN report.
 
-Allocate them with GFP_KERNEL_ACCOUNT. The allocation runs in the vhost
-worker, which belongs to the device owner, so the memory is charged to
-the owner's memcg (usually the VMM), matching the TX side change in the
-previous patch.
+  BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
+  Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
+  Call Trace:
+   <TASK>
+   [...]
+   kasan_report+0x117/0x180
+   __asan_load8+0x94/0x100
+   mali_c55_isr+0x47/0x440 [mali_c55]
+   osnoise_arch_unregister+0x240/0x240
+   irq_thread+0x165/0x3c0
+   kthread+0x297/0x300
+   ret_from_fork+0x4da/0x800
+   ret_from_fork_asm+0x22/0x80
+   </TASK>
 
-As in the previous patch, only packets that carry payload are charged,
-so a guest's control packets are never dropped because the owner's
-memcg is full.
+Free the IRQ before media teardown and devres release. Guard the call with
+irq_has_action() because runtime suspend may already have freed it.
 
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: stable@vger.kernel.org
-Reported-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Closes: https://lore.kernel.org/all/axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com/
-Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- drivers/vhost/vsock.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 88a310390eb0a..9e6a960fb1924 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -393,8 +393,11 @@ vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
- 	if (payload_len > len - sizeof(hdr))
- 		return NULL;
+Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
+platform device and an injected IRQ during driver removal.
+
+KASAN reported a use-after-free in mali_c55_isr() in four unpatched
+runs.  The issue was absent in the patched runs.
+
+A reproducer and logs are available privately on request.
+
+diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+--- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
++++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+@@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pdev)
+ {
+ 	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
  
--	/* Allocate only for the payload declared in the header. */
--	skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr), GFP_KERNEL);
-+	/* Allocate only for the payload declared in the header, and only
-+	 * charge packets that carry payload, as on the TX side.
-+	 */
-+	skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr),
-+				     payload_len ? GFP_KERNEL_ACCOUNT : GFP_KERNEL);
- 	if (!skb)
- 		return NULL;
- 
-
--- 
-2.56.0
-
++	if (irq_has_action(mali_c55->irqnum))
++		free_irq(mali_c55->irqnum, &pdev->dev);
++
+ 	mali_c55_media_frameworks_deinit(mali_c55);
+ 	if (!pm_runtime_suspended(&pdev->dev)) {
+ 		__mali_c55_power_off(mali_c55);
 
