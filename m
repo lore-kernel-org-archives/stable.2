@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168977;
-	b=e49MXg9HLK/0PlY6aiGYM2YKGHATJQjUGSeYzlbz9yXgM68Np/gP/vq4qe5MxZXTrIiH
-	 ucmgBAVB8xjP/dHIBnNSmw4zwJzTpsETo3ZQ/i/lMWvOMa+OBWSzDrHZ+Hc9+PpPXiSh3
-	 R97OfMa/KbFKu7ecoJ/ihxUsu/TDvK/yFBhjwnEFmTfYIpW50AzG9+jpbC4etNbKs3d2I
-	 kLx0V5uOm7IqbrCcmrkxjpJnbWEQhXnO3xVdIssrN8yl4zDnzKTlwH+kfT+H+fHWoIK1f
-	 gvbUlhLyq/sqBfStJeF6ECsfYXJgLr/HM2X4rhorkM8MbVEABXhUSNsNr/GZF4bGgUA==
+	t=1797168978;
+	b=5V61JI8lANKGY0t/jjo8LYil+ctvv8QXPHXWFfg5scZHdB3iqF4DDduoXrKdswNLEYDM
+	 aGcupj+Yfv5zFgy+6zG2nyGJSD05+ZGq7mMp2jZjLtbNdwptnSpkBJY7aJ0KdEo47AbGg
+	 CPGXqA527mdkUyqD3P4JzORfxUGqxT5sOA3Qjg4vqxhmu5jSkzZ8SsFGGn0hK00fXssBa
+	 qq8OcgY4cqtG3x/tybDPvOl4Ucpwgnrj2vT+ZjM6iJOFOgstdnUbmN6RUAF75FZOsHrwD
+	 KZ2KreGaTJjzxpVofZn++Eu3LlyFQBvQhSj2/CWpJZ3svopz9U31kPCwcM77HC3e3Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168978;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=6RVUw8GOUExNKL+wYfQVGwflMn4acGd6Hv6PPaeUmFY=;
-	b=riT4vMtFL2sQcplTMVFXYcudfxNpc9/JIp4NL3fGzKuPu41927C77EMzJ9BSfLapB9Mx
-	 7K78YqNnUfCAAF1U72TP9mTcbN/Pffwpp6jjYe7+HiN/WTJafUcE1MlsqJ4j6T5YuLEaU
-	 064TiHmnNNtTwKF8HIbfYrdFNGFIE5+7nSOezfW94M6PURzW2doQTARs7ZhzePtibvner
-	 Bt3ulckU9VFXro7jCJYkuipE+iYMWtYKjwYbFF+mz4ovpxpMbSKD8oj1aqz+B7nkxtbiW
-	 lDVnYtlDbhALiVkhu4yQuxsg+6fFbOUtvFUynzrt15odVeV/mawvnJxMTYshIWuHy6w==
+	bh=XNUzkn6QB+5T7cge3WOvCi6tTBEkNWJujr+auVBjz5A=;
+	b=rdLvFOlb8GLAa4hTlYaWlo+AZ2x6qlgEn22B8lN3TV2VytNHdOodz0g09+5dX06utwXs
+	 F6aK/gmdVOcx3PXVJKFZMhamGOPpFL2ccL4GLcK+JJSEylTS9+B0VvgrRgxI/6Jc0Vx8m
+	 UAk4kYT75lQyDZrPjFP0LIpaJMD/n+hutPunWilPx/zdWJVONKSp5gwza8RFMDkKVe1WX
+	 F3pr7Z1j8+SGnK+LTNeW1Bshmk+YAj8cyeTNr7q8A6JdbHzlcmElQjLS1tR2CjqYKpVDs
+	 YWMeFO79qPxwPEAMHfQgzJq0Y1YmtRly2KYwRl+VGeofj8H+KsMEu86GdfsC6Yy7LNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSDjI87I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoIZdY7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5EC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E086A606A31D
 	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSDjI87I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0011F01562;
-	Sun, 13 Dec 2026 13:36:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyoIZdY7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F09E1F00936;
+	Sun, 13 Dec 2026 13:36:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797168977;
-	bh=6RVUw8GOUExNKL+wYfQVGwflMn4acGd6Hv6PPaeUmFY=;
+	bh=XNUzkn6QB+5T7cge3WOvCi6tTBEkNWJujr+auVBjz5A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=cSDjI87I5q+JrSFohVCuCXUKazz7M8MmzwdOA6yVk95S62UzSuehyW/PilMRLFdO4
-	 4H6Fl9ixsh6CO1YXUwJwryaeAZmusFhN/EqMMcnuD2abC836ObUhJd49wqmmUzG+Wz
-	 ug5B5arKJsvxaa9lNqj34pTfJxlCeIHhcWFcp4iEMtPhr2bFlR1iocT+E0JOa5+h3p
-	 THD64W0yLuUYBLfDiSS0c5l9ubOwNL1xtiVUdXXinP/sYO07AFsn1O+l/tYa3nLVWB
-	 +uiXz/k57ceh4ZbRr0mQKLXsPxWoe/2PL7hmu32gdd8WtNgWZMHQfY2ZppGTBEZvCt
-	 PpcacbKaD5yjw==
+	b=GyoIZdY7KaFklqlB/Uehali3SaVLhsBs3dSKI4ZIlBJp3i731CboYh7kVaLfhJgMV
+	 bk/Pnez8eMXJaWmEomCYB+jvzqlpczAl3RweIhM+ZI45686awmT6BtAXhkof/3a3Xy
+	 o6ByT4fYZge20LU9l0V2OJ9S2F56UTAGn2E6MjQh45fjE4r5hcSJhL/VunM9iMdJXv
+	 +nHx3l+JW4ABHEX3yV3u/5npuNupkTxsSS5NpRnnZRvrVupRrgy3H5N2ntjfcSffSP
+	 oEAr73kRHXRzuqlVlectmoSJR3sAWXkVxz36Wp86UwfWJ4yHK1Zw6OHkaekpOcIdz4
+	 gzV3Jpxhe1CYg==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Sun, 13 Dec 2026 07:35:57 -0600
-Subject: [PATCH 1/4] drm/amd/display: Add support for more PSP footer sizes
+Date: Sun, 13 Dec 2026 07:35:58 -0600
+Subject: [PATCH 2/4] drm/amdgpu: bypass IMU ucode loading for GC 11 APU
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,113 +54,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-linux-7-3-y-v1-1-6b9575fc5be0@kernel.org>
+Message-Id: <20261213-linux-7-3-y-v1-2-6b9575fc5be0@kernel.org>
 References: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
 In-Reply-To: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
 To: stable@vger.kernel.org
 Cc: Mario Limonciello <superm1@kernel.org>, 
- Ovidiu Bunea <ovidiu.bunea@amd.com>, 
- Michael Strauss <michael.strauss@amd.com>, Roman Li <roman.li@amd.com>, 
+ Suresh Guttula <suresh.guttula@amd.com>, 
  Alex Deucher <alexander.deucher@amd.com>
 X-Mailer: b4 0.16.0
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: Suresh Guttula <suresh.guttula@amd.com>
 
-[why & how]
-PSP footer size may be as big as 1932 bytes.
+For GC 11,IMU ucode is part of IFWI and ASP would load it by default.
 
-Add a check for this size so that the DMUB FW meta can
-be properly located.
-
-Cc: Michael Strauss <michael.strauss@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Roman Li <roman.li@amd.com>
+Signed-off-by: Suresh Guttula <suresh.guttula@amd.com>
 Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Tested-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Tested-by: Mario Limonciello (AMD) <superm1@kernel.org> # gfx1170, gfx1103
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit a6836fcbb5b22968019256025321d655b78bc49c)
-(cherry picked from commit 69a040c424309f8c18cbb8009c4ca0536af58611)
+(cherry picked from commit 68107f081efeac9eaeaade028e55a5facef1c5b3)
+(cherry picked from commit b99cc7665fc83c0418a5f0d4af59ea120de84e38)
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/amd/display/dmub/dmub_srv.h     |  2 ++
- drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c | 41 ++++++++++++++++---------
- 2 files changed, 29 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/imu_v11_0.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dmub/dmub_srv.h b/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
-index d8a18cd97811c..985501910af78 100644
---- a/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
-+++ b/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
-@@ -75,6 +75,8 @@
+diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
+index 09dc01a425d13..e2b3f46bbc645 100644
+--- a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
+@@ -52,16 +52,25 @@ static int imu_v11_0_init_microcode(struct amdgpu_device *adev)
+ 	int err;
+ 	const struct imu_firmware_header_v1_0 *imu_hdr;
+ 	struct amdgpu_firmware_info *info = NULL;
++	bool imu_in_ifwi;
++	enum amdgpu_ucode_required required;
  
- #define PSP_HEADER_BYTES_256 0x100 // 256 bytes
- #define PSP_FOOTER_BYTES_256 0x100 // 256 bytes
-+#define PSP_FOOTER_BYTES_512 0x200 // 512 bytes
-+#define PSP_FOOTER_BYTES_1932 0x78C // 1932 bytes
+ 	DRM_DEBUG("\n");
  
- /* Forward declarations */
- struct dmub_srv;
-diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-index 204375f1eff86..f46d0480a1ba4 100644
---- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-+++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-@@ -173,30 +173,43 @@ dmub_srv_get_fw_meta_info_from_raw_fw(struct dmub_srv_fw_meta_info_params *param
- 	uint32_t inst_const_size_temp = params->inst_const_size;
- 
- 	/* First try custom psp footer size, if present */
--	if (params->custom_psp_footer_size) {
--		params->inst_const_size -= params->custom_psp_footer_size;
-+	if (params->custom_psp_footer_size && inst_const_size_temp > params->custom_psp_footer_size) {
-+		params->inst_const_size = inst_const_size_temp - params->custom_psp_footer_size;
- 		fw_info = dmub_get_fw_meta_info(params);
- 		if (fw_info) {
- 			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
- 			return DMUB_STATUS_OK;
- 		}
--		params->inst_const_size = inst_const_size_temp;
- 	}
- 
- 	/* Try 256-byte psp footer size */
--	params->inst_const_size -= PSP_FOOTER_BYTES_256;
--	fw_info = dmub_get_fw_meta_info(params);
--	if (fw_info) {
--		memcpy(fw_info_out, fw_info, sizeof(*fw_info));
--		return DMUB_STATUS_OK;
-+	if (inst_const_size_temp > PSP_FOOTER_BYTES_256) {
-+		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_256;
-+		fw_info = dmub_get_fw_meta_info(params);
-+		if (fw_info) {
-+			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
-+			return DMUB_STATUS_OK;
-+		}
- 	}
- 
--	/* Try 512-byte psp footer size - final attempt */
--	params->inst_const_size -= PSP_FOOTER_BYTES_256; // 256 bytes already subtracted, subtract 256 again
--	fw_info = dmub_get_fw_meta_info(params);
--	if (fw_info) {
--		memcpy(fw_info_out, fw_info, sizeof(*fw_info));
--		return DMUB_STATUS_OK;
-+	/* Try 512-byte psp footer size */
-+	if (inst_const_size_temp > PSP_FOOTER_BYTES_512) {
-+		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_512;
-+		fw_info = dmub_get_fw_meta_info(params);
-+		if (fw_info) {
-+			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
-+			return DMUB_STATUS_OK;
-+		}
-+	}
++	/* On GFX 11 APUs, ASP loads the IFWI IMU ucode by default. */
++	imu_in_ifwi = adev->firmware.load_type == AMDGPU_FW_LOAD_PSP &&
++		      (adev->flags & AMD_IS_APU);
++	required = imu_in_ifwi ? AMDGPU_UCODE_OPTIONAL : AMDGPU_UCODE_REQUIRED;
 +
-+	/* Try 1932-byte psp footer size */
-+	if (inst_const_size_temp > PSP_FOOTER_BYTES_1932) {
-+		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_1932;
-+		fw_info = dmub_get_fw_meta_info(params);
-+		if (fw_info) {
-+			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
-+			return DMUB_STATUS_OK;
-+		}
- 	}
+ 	amdgpu_ucode_ip_version_decode(adev, GC_HWIP, ucode_prefix, sizeof(ucode_prefix));
+ 	if (amdgpu_is_kicker_fw(adev))
+-		err = amdgpu_ucode_request(adev, &adev->gfx.imu_fw, AMDGPU_UCODE_REQUIRED,
++		err = amdgpu_ucode_request(adev, &adev->gfx.imu_fw, required,
+ 					   "amdgpu/%s_imu_kicker.bin", ucode_prefix);
+ 	else
+-		err = amdgpu_ucode_request(adev, &adev->gfx.imu_fw, AMDGPU_UCODE_REQUIRED,
++		err = amdgpu_ucode_request(adev, &adev->gfx.imu_fw, required,
+ 					   "amdgpu/%s_imu.bin", ucode_prefix);
++	if (err == -ENODEV && imu_in_ifwi)
++		return 0;
+ 	if (err)
+ 		goto out;
  
- 	/* Restore original inst_const_size and subtract default PSP footer size - default behaviour */
 
 -- 
 2.53.0
