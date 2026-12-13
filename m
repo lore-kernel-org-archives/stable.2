@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191423;
-	b=swN1bW5RGcTZ6SfTiCoa6JLtaTJuXDv8bv02uGPhCl2leD77UxmX/x1trSamfUtFTPyA
-	 EIlRZYMyCTOUfcAA85q94hIWwZX7WBoHNUCwWujxmQ9Qz8jYHDSGqFkhD0+VyOvfxy4tE
-	 OxDwAUjqCEasDs0eRhEKMrdC3XZvDhIafCE6RzoEXKJfQ3oYqmlNv/SN+PEiF7d2CdL6J
-	 4JEo/vd1A+J4Ki9vHeamlQH9KAI73RWZI7rajXkvs+HoBx8i8AQqEkkzUdqdlYTVmKqkG
-	 gAWLwnw81Bhqj0oWv0pg7n/hqrhO21c8U3r7QksVcBaWPInl3+HGpjNQND1aMl+O37w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191423;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5fi/GgNOZSxtqlEAllFA7IL2NhSl6wQaUImKIWZu05Y=;
-	b=JibaneDyiuKCC7Hce4s2TJodqV8WQrKCHsFY0O6RC+99O8YgieVnra2AFg0pfJwXod+5
-	 RhZFIdR4+ejPj1H7MoHRoqHgtytUGCBTv4GBdvIYqAqKQQmkz83nEEI3oG5WaMQvxXkkv
-	 9tKcUkWfzN55CTDqM6DDkeuyrwvddDnwtN7iTZldIxpd/GRYMnc86kKztUqdGzSTQLBuE
-	 dSU3xtgXzl4bYHHvL9Y00VnQq2dbLLhY8hhpaAEvQ8/bBBlWTwhhfyTkgipRxE0c7xT3i
-	 YBuZNU70h8gh/X9UGq4v7dUqLA5s6BdF+/2wWx4mtonpXgloxITtXFDBbpx5Rz+FoXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797192392;
+	b=V+NE6/xQKOsgqhJjVDeF3Ez4aHp2gicdb+IZXOrVF7wwkWU0EsO5cXvZaSwRkSVlFZdL
+	 AF0nepHeUuu2/5KINCgG0lIohDVJ7qB06nMs/hzja2nXwCmTwFBXuZ8oXcBexGNbY+nMj
+	 Wo5pJ9dFg+ZDlR8KBk5PdyYcaJ3NkTAlyZYRrxlj4EBzRgn6LQT573JZN8rrYMogjsYtk
+	 onT3dOX6TKghUj/IC7gBi9Ot63N/Qscni0O3zNgkfkaLdQwdl0Jt8agZqrcgxOYPv6KGq
+	 z52wYpMvL0cE9haSV0FxoNHCAENgjhK7vZAkBtwXBJLQ+ACd29c25cHBCXyX7sjX6Lw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192392;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K/oMOxH1aW9l4ZoTGXoPEZ86rEtDDKWiW8FlDkO+7dE=;
+	b=g2yvIRDnMtErSJLl2YzHX+dEcbxZ+zEMeb1EKE5cZ5fHc5AdJwP8XpM2nT5GWfHMX0/Z
+	 xtewgLSvFdXk+B05JHso5EvV+So0qgI/ZobWsiGEvhCTX/X4F3NfUH76+U260eE9DBS/y
+	 jFFz1CFQgrV4eVHDQtVWas11jmB8et57SiyRuUKbTausdJd9sDatd9ZNMsPB3tPZ1ObX3
+	 NVCbsZQlpCfpU4awdPJgw+VIKq+hnik4KpPeaFlV58+Yk29cCOEqhADdjd/STS8Mi3gyh
+	 P8Gfmy8rgg8Lg8SozOspD4WLDH/QK3krb7HRaTI21tD/dgvUMEoCmjJq4APd2vGZWLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcLll7SH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BDC606A32D;
+	Sun, 13 Dec 2026 20:06:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcLll7SH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797192392;
+	b=2mXL7rQH7zCIUge81fwWPdoBkljai4FJOn/PnALEod3A1VSVcZ00C8gnaBw4vKUK+hJr
+	 5ouvlSsg9o4ByQQJMOOUKJKAx11ehNCTh/wyEgSepJVfHR49vNZQUeQ7wKYyiG85+/g98
+	 yKa545j3amAkTF88fLV0DMARS7CQNom8xR18O3S0THxkjOQ8O8PKUm7Dhca1Hugjz74gp
+	 HPpWbpp92DopxLc8bjbdAPTlAH+eCODbd412pKHrFJMN9YfpwfwFiyXMI35DX4LJ46nH9
+	 kzJa4Bo7MFNqPm0D683ZHE2yR8BvYvYg2Mp+4zirGfd+FFTxZqWNm7q1fhYrGdYQqDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797192392;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K/oMOxH1aW9l4ZoTGXoPEZ86rEtDDKWiW8FlDkO+7dE=;
+	b=o7HIiwElYytuVooPxLFXHBNaKHUITG2/n7lpJMRrjpIDS8yMqbtA5ElwyV7J14c9g+ON
+	 bfmlhFhVdBiAsT3OKILhe0lUvpcP1ZXbWBFnhlfZ+VMKoRnfEQLFY5NMcnw/Nny8dhkzx
+	 zVIEQnh2TFMh85jbLZXl+Gve4pt0UEC5QIcV/vOhVkVjbqHQP9VjXOblFiQ50eY21AsBv
+	 +FlH5V9KIcF0SzBz97CXcvAQtXvbJQZsjpIKhctFDYzLfTqG02U9SC3UtWsdE0SbnJlYd
+	 MnqRiBjmDeCWH/UAq05wRFrPxMompj7HS9Q6jo+Q67fVxwWNDWJ5aTXn0Z6QZTaABpA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9247D606A31D;
-	Sun, 13 Dec 2026 19:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9247D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=jX22i1p3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797191422; x=1828727422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9GXx+c4Qv/o4jtS7vBNHftkWycj8IZwVwsnCMKogAVo=;
-  b=jX22i1p31M+aVLRTFbjTG9vzlGu0DuYk/80L6G5UfYwMKxTpZqYHbdi+
-   4JgCloJoznwR7FHLHjRaJSRIpfpr42p1kZgJ+bvYc5rVigJac69S613de
-   RRi/bGg4/GakmNrIhPesRop7sEcKBJV8xMk9XsvGL7ee/SoI3GjF8xIkO
-   qx4FoAGbgEBCL6UDraEkZ1brMZXtRzLoR8UPwd2h/bUP8sKUpaU8TZm7/
-   9ahnqo9WloHCb2+yctWo/ILkgHOH9o8AhHrhC/H2iaHxTZb86E0Cgq2Oo
-   g/vd637u8shUoXopcifx89QAVKfH660n9yAweLeszCb+0i09wMDBSCGxA
-   w==;
-X-CSE-ConnectionGUID: 3XiaB6ibQe+FDz3NsH4TnQ==
-X-CSE-MsgGUID: evY6FzzyQ2eyfZOjYYgeXw==
-X-IronPort-AV: E=Sophos;i="6.29,98,1794898800"; 
-   d="scan'208";a="68048642"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 12:50:15 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Sun, 13 Dec 2026 12:50:14 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Sun, 13 Dec 2026 12:50:12 -0700
-Date: Sun, 13 Dec 2026 20:50:11 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <netdev@vger.kernel.org>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH net] net: lan966x: set phc->lan966x before
- ptp_clock_register()
-Message-ID: <20261213195011.oc3woxkt4jh4rnrs@DEN-DL-M70577>
-References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id A6F301F01562;
+	Sun, 13 Dec 2026 20:06:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797192392;
+	bh=K/oMOxH1aW9l4ZoTGXoPEZ86rEtDDKWiW8FlDkO+7dE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fcLll7SHdLAV7hqwGr9SH421fYDFs5kv7Kv/3cip6Az4LvEI9P4VvwALTGC+OUhtQ
+	 igAS8LBJJKoX3wz0QVAbFk/ZLmTvNuw2Ti/2p80Q41YONd7cDmCzkINCBSYS+TBbfP
+	 lH4u/Jrrar8asOEy1pihdgQvqdNfwLzqMBTyxfoOaoHUXXijhdC7JTw8FHovy6ZPjy
+	 E3DgdmspTGPecg9dFxSHn8hjAt+A4v/5+FQJTLjM4zn+rBUeMIFO0OgBd6f/+OCmQ1
+	 fvGA72yRb7OwRZvpGYZXqrwF7qOYmoIHX41xsRv3CEJCC5S16zFR9orx4oPHUPshEv
+	 K5c9hCpgT325w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2EDFB53682;
+	Sun, 13 Dec 2026 20:06:31 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Mon, 14 Dec 2026 04:06:19 +0800
+Subject: [PATCH 1/2] PCI: cadence: Add flag to disable the Completion
+ Timeout on Root Ports
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,129 +83,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-sg2042-pcie-cto-v1-1-2135fb251015@iscas.ac.cn>
+References: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+To: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Chen Wang <unicorn_wang@outlook.com>
+Cc: Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Han Gao <rabenda.cn@gmail.com>, linux-pci@vger.kernel.org, 
+ sophgo@lists.linux.dev, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797192389; l=2242;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=nPHod7Cm3735FjRraPkNWOBlYsas+AxMQpDClsTOeAA=;
+ b=Z/cRt7gebQDRZ19OUkDCsEnhwpxl/wfVywx+ethSOVc93ExukonwF7wkW/M18S/8YRpaHFaDt
+ qz+nBw+C4m8CMXp91uHU4RB8RHaZLD90Lu2VnvHZFW3mtIBClo1dTgo
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-> lan966x_ptp_phc_init() registers the PTP clock before it stores the back
-> pointer: ptp_clock_register() is at
-> drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c:1027 and phc->index
-> = index / phc->lan966x = lan966x follow at :1031-1032 (master
-> 292ac9b693fa).  The caller lan966x_ptp_init() (:1037, reached from
-> lan966x_probe()) also runs spin_lock_init(&lan966x->ptp_clock_lock) and
-> the other lock initializers only after its registration loop
-> (:1046-1050, initializers at :1052-1054).
-> 
-> Once ptp_clock_register() has returned, the new /dev/ptpN node can be
-> opened and clock_gettime() on it reaches lan966x_ptp_gettime64() with
-> phc->lan966x still NULL: the container object comes from zeroed devm
-> allocation in lan966x_probe() and nothing writes the field in between.
-> The callback takes lan966x = phc->lan966x (:717) and then locks
-> lan966x->ptp_clock_lock (:722), a dereference of the NULL pointer.
-> 
-> Trace from a v7.3 KASAN test kernel with an unmodified lan966x driver
-> module.  The clock_gettime() came from a second CPU while the probe
-> thread was held for 1 s right after ptp_clock_register() by a kretprobe
-> test module:
-> 
->  CPU: 1 UID: 0 PID: 249 Comm: trigger Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Oops: general protection fault, probably for non-canonical address 0xdffffc000000062c: 0000 [#1] SMP KASAN NOPTI
->  KASAN: probably user-memory-access in range [0x0000000000003160-0x0000000000003167]
->  RIP: 0010:kasan_byte_accessible+0x15/0x30
->  Call Trace:
->   <TASK>
->   __kasan_check_byte+0x14/0x50
->   lock_acquire+0x106/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   lan966x_ptp_gettime64+0x39/0x110 [lan966x_switch]
->   pc_clock_gettime+0x99/0xf0
->   __x64_sys_clock_gettime+0xda/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
-> 
-> The faulting address 0xdffffc000000062c is the KASAN shadow address of
-> 0x3160, which kasan_byte_accessible() computes as (0x3160 >> 3) +
-> 0xdffffc0000000000 and cannot read, because the shadow of an address
-> that low is not mapped; KASAN therefore flags 0x3160 as probably
-> user-memory-access.  0x3160 is the address of the lockdep map of
-> lan966x->ptp_clock_lock with lan966x == NULL.  On a kernel without KASAN
-> the same NULL dereference in spin_lock_irqsave() kills the calling task
-> with an Oops.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Set phc->index and phc->lan966x before ptp_clock_register(), so that the
-> callbacks of the published clock always find the back pointer, and run
-> the spin_lock_init()/mutex_init() calls before the registration loop in
-> lan966x_ptp_init(), so that the callbacks also find initialized locks.
-> When ptp_clock_register() fails, the clock is never published, so the
-> fields written before it stay unreachable and the error path is
-> unchanged.
-> 
-> Fixes: d096459494a8 ("net: lan966x: Add support for ptp clocks")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/net/ethernet/microchip...66x/lan966x_ptp.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> lan966x-switch module built from an unmodified v7.3 driver source
-> (switchdev stubs are linked into the same out-of-tree module, the test
-> kernel has no CONFIG_NET_SWITCHDEV): a clock_gettime() on the new
-> /dev/ptp1 from a second CPU, inside a 1 s hold right after
-> ptp_clock_register() by a kretprobe test module, produced the report
-> above in 3/3 runs; with this patch applied, no report in 1/1 run and
-> clock_gettime() returned normally inside the window.  checkpatch
-> --strict is clean.  The order in lan966x_ptp_phc_init() is the same on
-> master 292ac9b693fa, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
-> diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> index 8c40db90ee8f..7d0285aa036c 100644
-> --- a/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> +++ b/drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c
-> @@ -1018,13 +1018,12 @@ static int lan966x_ptp_phc_init(struct lan966x
->  
->  	phc->info = *clock_info;
->  	phc->info.pin_config = &phc->pins[0];
-> +	phc->index = index;
-> +	phc->lan966x = lan966x;
->  	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
->  	if (IS_ERR(phc->clock))
->  		return PTR_ERR(phc->clock);
->  
-> -	phc->index = index;
-> -	phc->lan966x = lan966x;
-> -
->  	return 0;
->  }
->  
-> @@ -1037,16 +1036,16 @@ int lan966x_ptp_init(struct lan966x *lan966x)
->  	if (!lan966x->ptp)
->  		return 0;
->  
-> +	spin_lock_init(&lan966x->ptp_clock_lock);
-> +	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> +	mutex_init(&lan966x->ptp_lock);
-> +
->  	for (i = 0; i < LAN966X_PHC_COUNT; ++i) {
->  		err = lan966x_ptp_phc_init(lan966x, i, &lan966x_ptp_clock_info);
->  		if (err)
->  			return err;
->  	}
->  
-> -	spin_lock_init(&lan966x->ptp_clock_lock);
-> -	spin_lock_init(&lan966x->ptp_ts_id_lock);
-> -	mutex_init(&lan966x->ptp_lock);
-> -
->  	/* Disable master counters */
->  	lan_wr(PTP_DOM_CFG_ENA_SET(0), lan966x, PTP_DOM_CFG);
->  
->
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Bug is real, but sashiko flags a few high severity issues on this fix.
+Add a flag that sets the Completion Timeout Disable bit in the Device
+Control 2 Register of the Root Port through the local management bus.
+This allows platforms to disable the Completion Timeout on their Root
+Ports.
 
-pw-bot: cr
+Cc: stable@vger.kernel.org # 7.1.x
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+---
+ drivers/pci/controller/cadence/pcie-cadence-host.c | 8 ++++++++
+ drivers/pci/controller/cadence/pcie-cadence.h      | 2 ++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/drivers/pci/controller/cadence/pcie-cadence-host.c b/drivers/pci/controller/cadence/pcie-cadence-host.c
+index 15aabaac3dcd7b3373fbfb0d802ff489945b854c..8621c7c227bdeb78917b16d46898ce24020359f5 100644
+--- a/drivers/pci/controller/cadence/pcie-cadence-host.c
++++ b/drivers/pci/controller/cadence/pcie-cadence-host.c
+@@ -155,6 +155,14 @@ static int cdns_pcie_host_init_root_port(struct cdns_pcie_rc *rc)
+ 		value &= ~PCI_EXP_LNKCAP_ASPM_L1;
+ 	cdns_pcie_rp_writel(pcie, CDNS_PCIE_RP_CAP_OFFSET + PCI_EXP_LNKCAP, value);
+ 
++	if (rc->quirk_disable_cpl_timeout) {
++		value = cdns_pcie_rp_readl(pcie, CDNS_PCIE_RP_CAP_OFFSET +
++					   PCI_EXP_DEVCTL2);
++		value |= PCI_EXP_DEVCTL2_COMP_TMOUT_DIS;
++		cdns_pcie_rp_writel(pcie, CDNS_PCIE_RP_CAP_OFFSET +
++				    PCI_EXP_DEVCTL2, value);
++	}
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/pci/controller/cadence/pcie-cadence.h b/drivers/pci/controller/cadence/pcie-cadence.h
+index 4a96e1869e53596e246c252c2fe073d31d74ae8d..ccb238bb782220d01b0dd116a00c9d5b70fac257 100644
+--- a/drivers/pci/controller/cadence/pcie-cadence.h
++++ b/drivers/pci/controller/cadence/pcie-cadence.h
+@@ -298,6 +298,7 @@ struct cdns_pcie {
+  * @no_inbound_map: Whether inbound mapping is supported
+  * @quirk_broken_aspm_l0s: Disable ASPM L0s support as quirk
+  * @quirk_broken_aspm_l1: Disable ASPM L1 support as quirk
++ * @quirk_disable_cpl_timeout: Disable Completion Timeout as quirk
+  */
+ struct cdns_pcie_rc {
+ 	struct cdns_pcie	pcie;
+@@ -312,6 +313,7 @@ struct cdns_pcie_rc {
+ 	unsigned int            no_inbound_map:1;
+ 	unsigned int            quirk_broken_aspm_l0s:1;
+ 	unsigned int            quirk_broken_aspm_l1:1;
++	unsigned int            quirk_disable_cpl_timeout:1;
+ };
+ 
+ /**
+
+-- 
+2.47.3
+
+
