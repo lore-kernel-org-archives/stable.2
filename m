@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176407;
-	b=FG43PXQ5MCX+2vkqOF5vKVVEPmUsDUZkhEDiyG8kZ2f5P41UMOx1XEWMjy1VpiPUtv4D
-	 EFOcLYZ6tYBKDWgz+fBsqRuDEfNZQULeiQeadaswQyVmx6NC8heQuPGCPGGGdoNn1A298
-	 shBXGCOiQnVFYnoj2x/cW8e564UpMNnCXjV7he/WErINH3Gt0MVvWhFBXpR61Xlrr+wcR
-	 JUq0KbOjDBKLtexo2Rj0f94wxWjJ7plIecSs7KLcweZS8ZgS1bgboqI4gb80AAXDiDl5f
-	 U87ZLrg1clqR4LiyaM0J1aKgUP0xNEucRhIJoI3HZleGI03URg5GLmN8KwQ5iODFupA==
+	t=1797176905;
+	b=dggZDjFfAn8PGjOFw8p4e8+3ijPKFLwSB6dewWiaw6HQ9oI6NMbycb72+qyY9ZyRtI+h
+	 7u2xWaz4q1eb5cqR6i6rjtzScPIsNWXcXbzgSf8/8QyB0B/yEfzjv0s4tQufy6zIGs5MP
+	 kEQPBxbzDKsiIxzLrC4h35ieLs4grtRWjbuksoaBMDrE5gEIM1cJbBzRAEH5TwcxVfi9O
+	 uVJWOYfBX4iyavFe5mxmV1Z6buQq6iAI0DHjuTkemKG4yUw8Fkgub7RW9+zzrTkkTCq2P
+	 tN2ruVuB5FE+VAtez5YiJ3M7oi9WsKl7dzYTbCywzZ/CmAeb1B3cLVsy9uflnD0fYbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176407;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=WhvGvO23OB/uMEwnQu2MIVMejbROlyhjst1Iq4cBL1Y=;
-	b=Hykl7PB7rb0WM22w5AC7/Gb9kK4Tdr+fZOHnujgLgmUcXBs0i3SqVC0Wcvy4TL5rausv
-	 eD191/AdXmixSBXNqiyf1OWXSDtY/BMY5shKWdBxM7gayoc/te5ijzkbjEQHJTwC3Fv5v
-	 KmfDSq8mKFfn9M4/wPp05iXk6bKxq+8d0hwYoYxZeRpXC3yv8ttdhGiz7BjhRJOT8FBw7
-	 XG9I0fYp3HGPcKm3+dFgXXuNnBWhZzwhtl5TPwSKwdiEHXWn+mVkYZniknCB/RTBD9QTh
-	 6QHKtLaIGd9ChjQdmlKkrrobv9A07fKQ8G8KlaRXdwaP+3wMmTRpygnVfKClSZcaz5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176905;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GYUa7b7u6iviVGKEy0j7yiv1toPa6/y6suHc3wC0tZQ=;
+	b=vF9CtR18fXMPZq1HeOzw0wY59zFknsc+KXWTloeBlBAC75igvxMFvPR6DMdOQTrUAfE7
+	 wKCLmXV9BqbGdc1uSdO3GawjPLA3vF+2yf7DqspAQzSvnbqAoJYXtA1KULyzzwTWdh80K
+	 lUCZp354rYgLmQeq0qSG9pwUqqB4X18lfRT70TrQBmWsNhIlZrpQQdY1ngftiCu1jSbQM
+	 ybxqWc/FWiT60DC/dT0IjclFrZqsCemYALcoQ7VHSkju++3nJVxReuWMwiz1IGvysBjA6
+	 1mRWI3CSA6wjQMid6ti6y2iR8ULz/efGi0zzy1SAh//9bqkgEqCOuyirzGc22G2YYfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFaM05DL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WG2EIf8X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907F6606A31D;
-	Sun, 13 Dec 2026 15:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F297606A31D;
+	Sun, 13 Dec 2026 15:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFaM05DL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F6D1F01562;
-	Sun, 13 Dec 2026 15:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WG2EIf8X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BFF1F00936;
+	Sun, 13 Dec 2026 15:48:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176407;
-	bh=WhvGvO23OB/uMEwnQu2MIVMejbROlyhjst1Iq4cBL1Y=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bFaM05DLJlmIbeCDg9mNRBwqFeH339zo00VvjD3sX5+Lu/n7QFQQwXmTZvJ4rkZ0T
-	 SC5tylf/6oTjrxLibOzWBIh9BSHdpFoWQPNGwIh4/wZLsPgkcK+YGox4ih4kqCYNcN
-	 Zxl1i3hqZ1gkoghKI66I7mS5EB9eLMbXMhbxarTdpmXxEO3jOBriiO5g0YZ+yuqHwa
-	 cmAUMYSDqPhQh9W9a7hT0WMUD7m+hZmGAVUGl940RJT8+JrTOstnakfqalTod9Sn9I
-	 2kxO5Sxrc9sG5yFiyGNHPfCib3gzev0lHbaIm4L/YtfQrMfaJ/4d9jtf4juSou+EU3
-	 fGhsh907bMBXg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C0F3808236;
-	Sun, 13 Dec 2026 15:40:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797176905;
+	bh=GYUa7b7u6iviVGKEy0j7yiv1toPa6/y6suHc3wC0tZQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WG2EIf8XOtXXxPeYA7k38HKPXAjHjoCVzlsLg80cPkLUCFRoA6CDZInU2fYuRaBHm
+	 iDavTqvqk60rBG7s7tAeaVHBzDaapRSUB1NKxn2INmhLIbQZwlnc5O4cjA6xjIrq7a
+	 t8TcF2j8l1aD97PMu1yKocAAHf03Gm8D1ZWjtkrCNWFgwNp0/Ci+lN/W52lHIjVxOA
+	 yI4rwrokO+G1qNZrqHDk13ztuKAzjUvHIWPUfAyIffbwzCbej0zv1pKhj71Lp1qo8M
+	 zc92prVh7MFfbcWgCRPq7oRPpFZH1uViszCXlqT45bcOw6sO1e5o5sYvj167N4srM1
+	 7gucXt4DIyBkQ==
+Date: Sun, 13 Dec 2026 17:48:18 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Yu Zhao <yuzhao@google.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	liulhong617 <liulhong617@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+Message-ID: <ax6-QlYFH91g1h-Q@kernel.org>
+References: <20261211011419.3785272-1-yuzhao@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,47 +60,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipmr: Fix use-after-free when resolving queued
- packets
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179717640590.1865446.2311580233244794217.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 15:40:05 +0000
-References: <20261208070600.821420-1-idosch@nvidia.com>
-In-Reply-To: <20261208070600.821420-1-idosch@nvidia.com>
-To: Ido Schimmel <idosch@nvidia.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
- dsahern@kernel.org, horms@kernel.org, kafai@fb.com, weiwan@google.com,
- ozgunkultekin@gmail.com, stable@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211011419.3785272-1-yuzhao@google.com>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue,  8 Dec 2026 09:06:00 +0200 you wrote:
-> UDP early demux attaches the socket's cached dst to the skb without
-> taking a reference. Such a dst is only valid in the current RCU
-> read-side critical section.
+On Thu, Dec 10, 2026 at 06:14:19PM -0700, Yu Zhao wrote:
+> Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> reserved memory") rounds each memblock range inward to page boundaries
+> in map_mem(), so that a no-map reserved-memory region that isn't page
+> aligned doesn't end up in the linear map.
 > 
-> When a multicast packet does not match an MFC entry, ip_mr_input()
-> queues it (or a clone of it) on the unresolved queue of the (S, G) until
-> user space installs a matching entry or the unresolved entry expires. If
-> the socket is closed in the meantime, the dst is freed and when the
-> entry is later resolved the queued packets are forwarded with a dangling
-> dst, resulting in a use-after-free [1].
+> However, the sub-page fragments that this leaves unmapped at either end
+> of a range are still free in memblock. An early memblock allocation can
+> then return memory that isn't in the linear map, and the kernel faults
+> on the first access to it. For example, a 128-byte no-map region at
+> 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> unmapped but free, and the kernel crashed early in boot when it zeroed
+> memory that alloc_reserved_mem_array() got from there. The page
+> allocator isn't affected, as memblock_free_all() only frees whole pages.
 > 
-> [...]
+> Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> allocate from them.
 
-Here is the summary with links:
-  - [net] ipmr: Fix use-after-free when resolving queued packets
-    https://git.kernel.org/netdev/net/c/091fd658d7b2
+x86 uses memblock_trim_memory() for that.
+ 
+> Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> Cc: stable@vger.kernel.org # v7.3+
+> Signed-off-by: Yu Zhao <yuzhao@google.com>
+> ---
+>  arch/arm64/mm/mmu.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sincerely yours,
+Mike.
