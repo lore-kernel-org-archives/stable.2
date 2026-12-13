@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182584;
-	b=ZEbZCGBgGrZaOSY0VHurn8ROJj5XG7V77j7asDMEJp4x51nJ3ji8vJQg1ITdr9NT8Q+8
-	 Eck+Ad7oNiByT0pPHETA/iUcOH54D4bXAkgpJf+YCYfjvgPFg/2Vm9z82TTCVAvVAPfUE
-	 3cBApNg6yA3XXNTG85GTOn7K37ehavpEM7wBbDSf5VXzYVovjVwu1oqvCHwAtT62oD+Yj
-	 +IdosjA2kSyWke4ze2aDiYxgHYXi/Urp1Xa9+w1hzDWOnuqokSJflPDlAB31YSCZcXgmA
-	 N8AL6F512JSuI4+2ZiHODQaV8J0KImwX++PTinFdw8HMV9pGt9b/JwZWjctMbu2ABxQ==
+	t=1797182576;
+	b=dk61Etl3dsLpxB0AvRfSwYGJh7Wydrv/wVCblOk5zT4539/672ML56A4Kr26eQW1O7jJ
+	 Ew6tJw/IB4d3WXdEY2cvAx+yx3Khn1uywUFmVqcDGKtljdJp72Xc9qsu1ZDzmKOrWUioN
+	 ggUHzM7lqz20OJWr+NVaIWuNZ2sW/jFD16CvLrcJMyAM+0c/AaFBhG3/kPkddwvt3xCVu
+	 +PsjnwoIUbcXeLdKWENidXoOjq0J2BMiZEagu1dpfPJQGY+hJ/wd4q8DihADND9EpKMWA
+	 792g0A48JXnu2jYgbMBI2wZSdUZrnrR5oXcSfwDXALPIsrIGpG4KGKKiovcMKnfrUFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182576;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MamiKxAXSyzdXFwSudX7jGhE/jmqpzZ2glH1U5Cc5EQ=;
-	b=EXUzGoShOVAXvFV4R1HJcnmDG+NTox3Fdh3I9LQiMvd3PSvRjnFuv/OKaD3Pt8qtfwt4
-	 nTs78IadTPBPXlLFaJ4RM2IP7LVtFgcFqb65c0TleGZSkWBcnk5hDwcD/0zEzotXbY2tL
-	 Gd+QKlwLnQwnKEZJ45fP/rjieD5olo7NIUBFjyv5F2t0SbFUC4yIyCb4uM6QLdHS5Rv2E
-	 Ohayah/lY+ewo+qZh4VlQ+23o1UzbhHLeFf0dMQqXjywX7/P+5buUNJR/uwiTEUjfTjTc
-	 o4bNTjz0KkO5m6gOXonO4ralYccwqUtf/VQDpebktBGPO76OAnXjG92xoyYre04Kq/w==
+	bh=UHZ4xJi7rV+G1tBaR0R7WlSL4VgWumAKVXzhPT8x93g=;
+	b=UlWZVn4pwdVjcJj2QpiB7EuX9gz+En4UPT6Pd73GuOp7Mw83CPrD9UiuvncUN2hyrw5p
+	 JDKs41daMXPwb3Is2fBXMxTj2OkMKvTdU3eHeJ9DHdwy4DSQX3xJO4LwTbyxU5yljL/hw
+	 QcfjiRZSiPp4ZLuNKaJQWZeqeQJWlDrvA9ezVJN1qBCXmzDX0aZOb2lxNwt6tGeGtsNLm
+	 zshMPsmxloe/ALDccADN4atRVwnVLftYBNaVEDcDKclQzHWzgDgt7eegOX1Fwj3wS3Alz
+	 erjLLTY21dEf0DIX8rIUTujHN2EKsb07CMwGjMvaTtrJF4co4EfbTnmd1TdEyZYEuCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot53AuqM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+glCzX8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949D0606A32D;
-	Sun, 13 Dec 2026 17:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3AA606A31D;
+	Sun, 13 Dec 2026 17:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot53AuqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CB831F01562;
-	Sun, 13 Dec 2026 17:23:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+glCzX8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B145E1F00936;
+	Sun, 13 Dec 2026 17:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182584;
-	bh=MamiKxAXSyzdXFwSudX7jGhE/jmqpzZ2glH1U5Cc5EQ=;
+	s=k20260515; t=1797182576;
+	bh=UHZ4xJi7rV+G1tBaR0R7WlSL4VgWumAKVXzhPT8x93g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ot53AuqMXkIbU7ygGA/xWi2FNQX41Ld18vy6V4wOugzTf3r3rovthIF/N7iExICcA
-	 GmJQhUwTIgEd9lQg1EAMks3GWrMhhuwzKajTURjxKV/b6BNEYgxfl7VuRQpiRxQbRC
-	 mAuU07KG+1CT5B2Xqvuim/oKxuqxkNmbgCerRwbpHnCs6cim4n+CeKJkUyH1zeDJe/
-	 T7kzlFKxzM2cYsPljKIl92ph7ZHa6FppbuFfyV8n5yEpRjOtd+NVbVj8uZNTiVRuVd
-	 MIYbA9NSuJudIQ73P9wGbSn41yL6B0kyaFGATBs6vpwz966NxH9IkuypDp9+bdJ/y7
-	 fGW57gXGOF+5g==
+	b=V+glCzX86jMq/fb7WglYuFcTNs4XrUbGyXKqOlFvKuBJFuJItyH5ItamjF7sTZjPw
+	 r45wQfIHU6lIZ/KNsUDYGEpXic99KYx1ayimef3K1mipmESaZS/lJE79i/WW5BaNqG
+	 AIBvOcgf6TlS6tORr7xT/hkep0KaafbjZllkHJgXUwSmbNV8/9fFcwJZCqW6pdhSzE
+	 QQnPycDeEN56K6m1y0M7MKZ2Bxkt0kVYMESJ6bJ0YZq7Vnb8FcFXUBPhVBVZyVcD7y
+	 8iwsaa7TYQZ67kHYgbmtuA6UD8Yl6LCSstFfibzAa+BD6J/vno6crj2ajG3MAD8JC8
+	 DLUYt/ITTqPGQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Max Staudt <max@enpas.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
+	kernel@pengutronix.de,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Laurence Culhane <loz@holmes.demon.co.uk>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
-	linux-can@vger.kernel.org
+	Heiko Stuebner <heiko@sntech.de>,
+	Cunhao Lu <1579567540@qq.com>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 02/10] can: can327: Validate DLC and skip payload copy on RTR frames
-Date: Sun, 13 Dec 2026 17:21:19 +0000
-Message-ID: <20261213172231.3533738-3-lee@kernel.org>
+Subject: [PATCH v2 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
+Date: Sun, 13 Dec 2026 17:21:18 +0000
+Message-ID: <20261213172231.3533738-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
 References: <20261213172231.3533738-1-lee@kernel.org>
@@ -70,65 +68,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In can327_parse_frame(), elm->rxbuf[datastart - 2] may be a space
-character (causing hex_to_bin() to return -1, which wraps to 255 in
-u8 frame->len) or a hex digit above 8.  Because RTR frames bypass the
-subsequent line-length check, the payload loop then writes up to 255
-bytes into the 8-byte frame->data array, overflowing the skb.
+On bus-off in hardirq context, rkcanfd_chip_stop() calls the
+asynchronous cancel_delayed_work() on priv->timestamp.  If
+rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
+subsequent bus-off recovery calls rkcanfd_timestamp_init() which runs
+INIT_DELAYED_WORK() on the active delayed work, corrupting the timer
+wheel.
 
-Reject negative hex_to_bin() results, clamp the DLC using
-can_cc_dlc2len(), and skip parsing payload bytes when CAN_RTR_FLAG is
-set.
+Initialise priv->timestamp once during probe via a new
+rkcanfd_timestamp_setup() helper, and stop any pending work
+synchronously at the start of rkcanfd_timestamp_init().
 
-Fixes: 43da2f07622f ("can: can327: CAN/ldisc driver for ELM327 based OBD-II adapters")
-Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
+Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
 Cc: stable@vger.kernel.org
-Reviewed-by: Max Staudt <max@enpas.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Fold Reviewed-by from Max Staudt
- - Rebase onto latest linux-next
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/net/can/can327.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/net/can/rockchip/rockchip_canfd-core.c      | 2 ++
+ drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 8 +++++++-
+ drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/can/can327.c b/drivers/net/can/can327.c
-index 90f5e35f3c8f..74910ca2391d 100644
---- a/drivers/net/can/can327.c
-+++ b/drivers/net/can/can327.c
-@@ -460,7 +460,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
- 	 */
- 
- 	/* Read CAN data length */
--	frame->len = (hex_to_bin(elm->rxbuf[datastart - 2]) << 0);
-+	i = hex_to_bin(elm->rxbuf[datastart - 2]);
-+	if (i < 0) {
-+		kfree_skb(skb);
-+		return -ENODATA;
-+	}
-+	frame->len = can_cc_dlc2len(i);
- 
- 	/* Read CAN ID */
- 	if (frame->can_id & CAN_EFF_FLAG) {
-@@ -507,10 +512,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+index 37c1c22c40c9..3d9ef1bc0aa5 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-core.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+@@ -929,6 +929,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
+ 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
  	}
  
- 	/* Parse the data nibbles. */
--	for (i = 0; i < frame->len; i++) {
--		frame->data[i] =
--			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
--			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-+	if (!(frame->can_id & CAN_RTR_FLAG)) {
-+		for (i = 0; i < frame->len; i++) {
-+			frame->data[i] =
-+				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-+				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-+		}
- 	}
++	rkcanfd_timestamp_setup(priv);
++
+ 	err = can_rx_offload_add_manual(ndev, &priv->offload,
+ 					RKCANFD_NAPI_WEIGHT);
+ 	if (err)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+index 72774cd2f94b..85562fa8f097 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
+ 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+ }
  
- 	/* Feed the frame to the network layer. */
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
++{
++	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
++}
++
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ {
+ 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
+@@ -46,6 +51,8 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	u64 work_delay_ns;
+ 	u64 max_cycles;
+ 
++	rkcanfd_timestamp_stop_sync(priv);
++
+ 	/* At the standard clock rate of 300Mhz on the rk3658, the 32
+ 	 * bit timer overflows every 14s. This means that we have to
+ 	 * poll it quite often to avoid missing a wrap around.
+@@ -73,7 +80,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	max_cycles = min(max_cycles, cc->mask);
+ 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
+ 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
+-	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+ 
+ 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
+ 		   priv->can.clock.freq / MEGA,
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
+index 95bea9bfd8a2..dabd0ca9e692 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.h
++++ b/drivers/net/can/rockchip/rockchip_canfd.h
+@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
+ 
+ void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp);
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
