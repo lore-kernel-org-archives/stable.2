@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797182041;
-	b=EYdF5a6LKb/zeGF5AgKgamJORQOMs7tB7VaA4jRmHQpLz/Nk6MQTEgWzC70N6yif9ijc
-	 R40RYs3jN4IudPt9FRjGY8X/2/WwwGqqCYr/qrddlqkuLbWOnv7WwAevsiSIOLwJFPY6q
-	 ZtEoLWxHfnYEYm9as3O0OWuSQdhh5k9guGbAPIqzeqmdM/BWUZxPcTWafSmfWlnF8Z9Ok
-	 mF8JlfEk2d3uPmisaQyaBpRKoE+7UdYv4J10fiENAr1UuM4Flabx9DuGNLTWCNQlFDWM5
-	 SdTfLEGHXHST92fscWw7D4wQWLIni590kLAkqxrukFdg363dFnocS9SqpOtiIicd40A==
+	t=1797182060;
+	b=EM7hs6xsFwcGVDIy9GHU0WcEI4dnmbKfY1hgGMti2QmhN01TIjog/zFnXXd079TszOTj
+	 BumQ8nyt3Ksi7JDcbToA6pu0bOHW8S8aSdSHg73+PLKWZ9NGv7Fne2wX2B3WmAcFqB44g
+	 hvTk7fmRcSxXG2S8ttnSJcPgFncgjmx5RRz9icQgfV0m4zCjJKgXYwvFE9Yg7jqX66kZT
+	 FLCbg+SVQZmtatU4NMma+y2My5HzjpI+muOvP3TqlCdHFz/W7bsMt5W8iDwxksOQzuKFm
+	 c4prF/HmL8oWFb5ygcLSOKwn3qnrlJIWXJPvCvbNvEyiOwGtAoaf++71KQ9wRmsbi2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182041;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=tP/xoZYkPDqwV5Fe4ZsImabMjVmLVuOn32UjRjXB2K0=;
-	b=h2iD6LxmDCzn5KcfoVwg/rInaA8lV7+aWdm1msKIDjYmaZMfYMV7wLPigzUPEmHKvAm7
-	 JJUfx7363MUM7jaFkUcphvPdD7tlrVDEboqg9JBOcU4ojfrci2Q4ftY+hZ5AtFGwyJfWG
-	 emm3rL98YHva4vh+IFU7SGQE6l9tYQVuXCHXwYoW4h0bj34HsRheEm9DXU04gPpX7EZDu
-	 BYRNlcb1Y9eZwzXD6//dEm4bwV1SNQH3WzF/paHgnUfxUiOco3GhuE2VL2u5TGlSfdsjA
-	 G/fDyr/yV+AEf41gnFzHzHV/Vk3+5chpZ8iHSEl8PM+NjeT9JnX10P/4/oGeek/Pglw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182060;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=;
+	b=2x8BSDsFZKWW53LgUITI2VmaqVe9EZMfxjyJkas54cI18LTqzzKnrCqBhCvencZOek/d
+	 XGemYa1Omt6JTqWS+Y64I0MGg8PMb3FPub/NHuCTvDmysvECH9bIuxesvKsY8/nDYtD5V
+	 1Vkep6Cav5nxr4AewIltUalTsggLmTEiYfdm3VExHjtDwqDCEe08WCMGHw5lcWrx5GwOz
+	 i73L6z/kIs2CmeD7aEIFCrRIXv75/1se+9pblNEItopFzHMWIa/G1qGORK0g7OakRcQNh
+	 ZjL/cL0RTX0u4KGcs9uSueJ/672VCY3CpnVGUyuy7108Ti7v87mrbyC8LccnD6CaGUA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YxHixvbu;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fcmA0Ngk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65727606A31D;
-	Sun, 13 Dec 2026 17:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65727606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A05606A31D;
+	Sun, 13 Dec 2026 17:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A05606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YxHixvbu
-ARC-Seal: i=1; a=rsa-sha256; t=1797182009; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fcmA0Ngk
+ARC-Seal: i=1; a=rsa-sha256; t=1797182015; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=MCHSzZS+LAdu+jIKhRZu9MsFBzOl95UBhSkYm9KFHzU1HlYX982P6oEtIKrO6u45dFeA7Zj6ZMsZgHSQne+3UnpBxT5ByoaFZgQOJy7E0eiK8MKM0IfT3uJr5zp1w9srXHIm1lu5udy+kP007txJt/Ruq3pKV3zBSQkUohMKpww=
+	b=DKXiesglfJMx+Jv2HkrTUyh7JhvSCc7Nx+Z1jPK7W4XvlnKUoaIkwcYGyo17D3OYNi2GGAGN0SocqoH9LN4lIA/kbR4I6edSDPMTMCXW427ZK24P33SOkuZkGZhcKu8TO/iGPGgJYsZGFDGwLEsSYmhL2YiCHm37lFo/P1lCE6A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797182009; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=tP/xoZYkPDqwV5Fe4ZsImabMjVmLVuOn32UjRjXB2K0=; 
-	b=Nnv+q+Zuci5WgQaOOqNj6JmobUxJAzNpBaIK6mV9O/4cRbiSx6tXLQrvqTM9Nl8lxC1o37jI9iDE3VdgbJnApplZ7NPaYu+el4gI/eBvlvwuGenacTJ5eddDWfcxRCWJGJG4RHmVfp8fSsSnNuVd3HaHLsOSoiTkpJoZ3ZPTob8=
+	t=1797182015; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=; 
+	b=e5eHY6+5ahotynPCCjuEhb8G09REFC2Yf2cejNqC4jvARMao/oJjRAIf2RJt1F8DiW0CmSnbijOTPaiO9qLeiKzqnF5RsyBUj4Mw1axutrtKEYsbqoZBBkHm6y+9AA865AQgrUaoXLpWygyGAYbyGiAnwvisPnovxrSm3bAEy+I=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=YxHixvbuQHwvgmU3tORSWxnjRW1FQ+lRovmkhbjpGLtNXXGqUvxLVuvb99d6N//GkFFMLYDINavUixT4gm00b80SC1e7ocyNi1BKaFxLeqbajt/CbmHDjb8aBaoyaGtgGAt1rsXfAmou5J5pbG0bOSqdZXZVyZKvpIDBqWLIluHuZ6fDCg8rCacGXgHpIMrm2r1qWEjGXh8BWJKXMdTLO5TmDnpMjgMoHjq20oBYX0OJ0PSPL1O735CiJfpwLbPpD3s0F7ZMc2Eo0n4yReVDAoCYLLFt05IE3SRP65OapcuQWJy86uLGur/gBzql0WMy3ySNz6rx6+HIH6zoQHYJIw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=tP/xoZYkPDqwV5Fe4ZsImabMjVmLVuOn32UjRjXB2K0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797182007517402.69046604186303;
-	Sun, 13 Dec 2026 09:13:27 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=fcmA0Ngkyw0Zs8waDX/H+3BloVqfDzThM/6B4by0aFZ3p+cG8r5eh3s66+d8HK7KUZbFfCi5Sewm4dHpfjeKMONZzRbsdAi2WTTkflPZCT1LQ7gUsCUXZHQRDTNdMDCtBhk+pcIpTYA2+BcYFmlEnOeJJcVfDvJQRHTO/F4Mi1R6PG1raHK99amo9wstYaEwXb45EAojJ6f6br8VvfEb/la3zsMKFoY+QStS7DBkV1MR6afLjQWjxT5bgURi6uThPMLBsmQEL2lfueY8TlPEpRsFGWlFSxMlOGoEP0h5yEaTTGv4gXJpemdygFbGSuJuncvoPLMfh49HbYtuLlKB2Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797182012868814.4103625783835;
+	Sun, 13 Dec 2026 09:13:32 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Subject: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting
- and add simulated PWM control
-Date: Mon, 14 Dec 2026 01:12:50 +0800
-Message-Id: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+Date: Mon, 14 Dec 2026 01:12:51 +0800
+Subject: [PATCH 1/6] platform/x86: lenovo-wmi-other: Don't hide zero-valued
+ attributes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,10 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8pcS0VDMz09Qk3Zzy3EzdtMQ83YLyXN0kiyRDEwNLyyQDMyMloJaCotS0zAqwcdG
- xEH5xaVJWanIJyAyl2loAt7B1RXAAAAA=
-X-Change-ID: afe665eb-lwmi-fan-pwm-b8b14099b062
+Message-Id: <20261214-lwmi-fan-pwm-v1-1-b4d6d62811bd@rong.moe>
+References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
+In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
 To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
  "Derek J. Clark" <derekjohn.clark@gmail.com>, 
  Hans de Goede <hansg@kernel.org>, 
@@ -81,72 +79,162 @@ Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Fan monitoring and tuning through lenovo-wmi-other is of limited use in
-practice. Fan channels are hidden unless the firmware provides
-LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
-attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
-constraints from Fan Test Data are consumed as-is, so meaningless values
-produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
-Some firmware uses U32_MAX to signal that a reading is invalid, which
-the driver reports as a real RPM. Finally, the only tuning interface is
-fanX_target, which common fan control tools do not support, and its
-0=auto ABI is somewhat confusing.
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 
-This series fixes these problems and adds simulated pwmX/pwmX_enable
-channels, so that standard userspace fan control tools can drive the
-fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-provides the usual full-speed/manual/auto modes.
+lwmi_attr_01_is_supported() probes LWMI_FEATURE_VALUE_GET for CUSTOM
+(0xff) and NONE (0x00) modes and rejects any mode whose returned value
+is 0. Because attribute visibility is determined once at probe from a
+runtime value, valid attributes whose current value happens to be 0
+during probe (depending on the active thermal profile or state) are
+hidden for the lifetime of the binding.
 
-Patch 1 fixes visibility of firmware attributes that are reported as
-supported but return 0 at probe time. Visibility is decided once from a
-runtime value, so attributes such as gpu_nv_cpu_boost are currently
-hidden forever depending on the active thermal profile. Prefer a mode
-that returns a non-zero value to keep the existing behavior, and fall
-back to a zero-returning mode only when capdata01 reports full
-VALID|GET|SET support and a valid zero-based range.
+On Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), LENOVO_CAPABILITY_DATA_01
+advertises gpu_nv_cpu_boost (0x020bff00) with supported = 0x0407
+(VALID|GET|SET), default_value = 0 (20 in Quiet mode, 0 in other modes),
+min_value = 0, and max_value = 20. At probe time GetFeatureValue()
+returns 0 for both modes, so gpu_nv_cpu_boost is hidden. The same
+happens to other zero-minimum attributes such as gpu_nv_ppab
+(0x0201ff00, range 0..25) whenever they read 0 at probe.
 
-Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
-and rounded to the RPM divisor before it is used or reported, and
-readings above the maximum representable RPM are turned into -EIO
-instead of being passed through to userspace.
+Keep preferring a mode that returns a non-zero value, so attributes
+visible today keep their visibility and cv_mode_id; only currently
+hidden attributes can become visible. When no mode returns a non-zero
+value, fall back to a 0-returning mode (preferring cd_mode_id) only if
+capdata01 reports full VALID|GET|SET support and a valid zero-based
+range (min_value == 0 && max_value > 0).
 
-Patch 4 keeps fan RPM telemetry available on devices without Fan Test
-Data: readable channels are probed once at registration and exposed
-read-only, while channels absent from a delivered Fan Test Data list
-remain hidden by default so dummy fans stay hidden.
+Across all eight capability tables (CD01-CD08) in the 82XW BIOS, only
+CPU tau, GPU ppab, and GPU cpu_boost satisfy this predicate and all
+three read real EC registers, while every stubbed GET has supported == 0
+or no capdata01 entry. Legion 7 16IAX10 (83KY) [1] is likewise
+unaffected: its zero-minimum capdata01 entries also have max_value == 0,
+and its stubbed CPU FPPT attribute has no capdata01 entry. Requiring
+max_value > 0 is a conservative restriction that also excludes entries
+advertising support with an empty 0..0 range.
 
-Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
-channel arrays with a helper macro based on a designated range
-initializer. Patch 6 builds on it to add the PWM channels.
+[1] https://lore.kernel.org/r/DG60P3SHXR8H.3NSEHMZ6J7XRC@gmail.com/
 
-The PWM interface was requested in [1]. Patch 1 and the fan reporting
-fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
-[2][3], with commit messages and documentation reworked. The rest is
-new in this series.
-
-Reported-by: Gabriele <rocchiagabriele@proton.me>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
-Link: https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com [2]
-Link: https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com [3]
+Fixes: 03bb5147da08 ("platform/x86: lenovo-wmi-other: Limit adding attributes to supported devices")
+Cc: stable@vger.kernel.org
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Rong Zhang (3):
-      platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
-      platform/x86: lenovo-wmi-other: Repeat HWMON channels with designated initializer
-      platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
+Based on pdx86/review-ilpo-next (f5982feac39a), on top of Rong Zhang's
+lwmi-no-singleton v2 series (744ec3e964de). Backports to 7.1-7.4 require
+adapting ctx->cv_mode_id back to tunable_attr->cv_mode_id; happy to send
+a rebase onto pdx86/fixes or a stable backport if preferred.
 
-Vladyslav Karpenko (3):
-      platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
-      platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
-      platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
-
- Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
- drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
- 2 files changed, 297 insertions(+), 61 deletions(-)
+Tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivalent
+v7.3.6 backport (gpu_nv_cpu_boost exposed with cur=0/def=0/min=0/max=20;
+write in Balanced returns -EBUSY) and compile-tested with W=1 on
+review-ilpo-next.
 ---
-base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
+Changes in v1:
+- Picked from https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com
 
-Thanks,
-Rong
+Changes in original v2:
+- Drop internal ACPI object paths from the commit message (Rong Zhang)
+- Trim redundant "current " from the inline comment (Rong Zhang)
+- Join wrapped if-condition and dev_dbg() lines to use up to 100 columns (Rong Zhang)
+- Pick up Reviewed-by from Rong Zhang
+- Link to v1: https://patch.msgid.link/20261211141448.761440-1-karpenkovladyslav227@gmail.com
+---
+ drivers/platform/x86/lenovo/wmi-other.c | 50 +++++++++++++++++++++++++--------
+ 1 file changed, 39 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
+index 60c8a03f6ab2..78ac166456ab 100644
+--- a/drivers/platform/x86/lenovo/wmi-other.c
++++ b/drivers/platform/x86/lenovo/wmi-other.c
+@@ -1327,9 +1327,11 @@ static ssize_t attr_current_value_show(struct kobject *kobj,
+  *
+  * If the attribute capdata shows it is supported, attempt to determine the mode
+  * for the current value property get/set methods using a similar pattern to the
+- * capdata table check. If the value returned by either mode is 0 or an error,
+- * assume that mode is not supported. Otherwise, store the successful mode in the
+- * cv_mode_id field of tunable_attr_01_ctx.
++ * capdata table check. Prefer a mode whose get method returns a non-zero value.
++ * If no mode returns a non-zero value, accept a mode returning 0 only when
++ * capdata indicates full VALID|GET|SET support and a valid zero-based range
++ * (min_value == 0 && max_value > 0), preferring cd_mode_id. Store the chosen
++ * mode in the cv_mode_id field of tunable_attr_01_ctx.
+  *
+  * If any of the above checks fail then the attribute is not fully supported.
+  *
+@@ -1341,10 +1343,13 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
+ 	struct tunable_attr_01_ctx *ctx = tunable_to_ctx(priv, tunable_attr);
+ 	u8 modes[2] = { LWMI_GZ_THERMAL_MODE_CUSTOM, LWMI_GZ_THERMAL_MODE_NONE };
+ 	struct wmi_method_args_32 args = {};
++	bool zero_mode_found = false;
+ 	bool cd_mode_found = false;
+ 	bool cv_mode_found = false;
+ 	struct capdata01 capdata;
++	u8 zero_mode_id = 0;
+ 	int retval, ret, i;
++	bool zero_allowed;
+ 
+ 	if (ctx->initialized)
+ 		return true;
+@@ -1367,26 +1372,49 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
+ 
+ 	dev_dbg(&priv->wdev->dev, "cd_mode_id: %#010x\n", args.arg0);
+ 
+-	/* Determine cv_mode_id, returns 1 if supported  */
++	zero_allowed = (capdata.supported & LWMI_SUPP_VALID) &&
++		       (capdata.supported & LWMI_SUPP_GET) &&
++		       (capdata.supported & LWMI_SUPP_SET) &&
++		       capdata.min_value == 0 && capdata.max_value > 0;
++
++	/* Determine cv_mode_id */
+ 	for (i = 0; i < ARRAY_SIZE(modes); i++) {
+ 		args.arg0 = tunable_attr_01_id(tunable_attr, modes[i]);
+ 
+ 		ret = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
+ 					    (u8 *)&args, sizeof(args),
+ 					    &retval);
+-		if (ret || !retval)
++		if (ret)
+ 			continue;
+ 
+-		ctx->cv_mode_id = modes[i];
+-		cv_mode_found = true;
+-		break;
++		if (retval) {
++			ctx->cv_mode_id = modes[i];
++			cv_mode_found = true;
++			break;
++		}
++
++		/*
++		 * Some firmware returns 0 for unsupported modes/attributes,
++		 * while 0 is also a valid value when min_value == 0.
++		 * Keep checking remaining modes for a non-zero response first,
++		 * and only fall back to a 0-returning mode (preferring
++		 * cd_mode_id) if none return non-zero.
++		 */
++		if (zero_allowed && (!zero_mode_found || modes[i] == ctx->cd_mode_id)) {
++			zero_mode_id = modes[i];
++			zero_mode_found = true;
++		}
+ 	}
+ 
+-	if (!cv_mode_found)
+-		return cv_mode_found;
++	if (!cv_mode_found) {
++		if (!zero_mode_found)
++			return false;
++
++		ctx->cv_mode_id = zero_mode_id;
++	}
+ 
+ 	dev_dbg(&priv->wdev->dev, "cv_mode_id: %#010x, attribute support level: %#010x\n",
+-		args.arg0, capdata.supported);
++		tunable_attr_01_id(tunable_attr, ctx->cv_mode_id), capdata.supported);
+ 
+ 	ctx->initialized = true;
+ 	return true;
+
+-- 
+2.55.0
 
