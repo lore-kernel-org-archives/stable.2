@@ -1,78 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797187101;
-	b=ooCQVl5y7AzhEs0T+dll2i3mDV9U5bOQkws/wEONJw9Nsz9XO0+KkXY0lyhx8YaOGQa4
-	 pN1g45EkBh0Qopg7ReARDc3dh1CAJ+w9Xw2tBA04KkBlvOTMob/A7fyT5iPmA+g2PW7yF
-	 e7lcQkLNxmu2D5XHxeZ2yZZz+0l3LGuboHoz91dUhpHZKnN4q7EU/ZIBGdrbk/KrwNED3
-	 7T/aSaiQ+lrkIORdsYkBuRd7TE+DkNYFH4MF9bXB17/b+HWcruZq4WcztDj2WZ9BnW2OG
-	 82LD4CyDQYxZ/+wUJgPM4dgpLafNy+ksJ3+lk1xcWIF/uB6DLMnsC7O5rSKInR99LWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797187101;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ikbHr5xesvxDhr8R9DIxjdrZDam7XP8P7ZeesZBLPI0=;
-	b=ZW3t+HIViGIhBP22Uho3ZBPsLn2e+mw9omHTgDIfrrG2wYAnX5BZRA0cJjGvkNRkOToe
-	 iZuYDraCHUQJuOMJp1uzDm3wlDvOhXqG/dnTQtGM0RMMKrS+SjHxrXStV7xPYsdbxrWds
-	 PR4k+scWN+XK10L1z5d0OIjmdT3aCCg3Jwul7bKynEH0jDmEWo2f/rV3CvVc2/VCLcVM+
-	 gIldW9eDhEnfr3o3BPSR5+ysNPkDCa5T3BeoAFC1ZDAvrtxT+KODNhrnxzTOQePmMNZE+
-	 Uhit62oo7Fkb+zwdNRUzlq6+aXiR7xUaSMlLKdUfOyUTD+58cH5hq7VwpZUrd59QUIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsWFkJAY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEF0606A336;
-	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsWFkJAY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797187100;
-	b=VgWLROClgH7RMC0oEUq3ud7FU39zZM7z22GS7W2e6vmwuwsA2UYp3RLv43lR0LLwmf3r
-	 yts9un838cMq9nYfQ37Y9K+cntqPPkd5qv9AA+6JWbfUlQY5VhITzjZu0rHz8mSpdWtSP
-	 +dgPEFqYvAJXQcE1IzQ2rm9ZOXY0yvn3hLCKrc66cc9msS/9HDlrW/UgfT4c/NysVQLLR
-	 eGsNooDjZFB/R5np6pJ/ZO2drmafvXFqlqQQj5k5Ft6x+l8z4NRmtKjGFLCU3M20K0TFm
-	 /3zVoQdpB4rwEfPhYipQ1heHatsxax2bX52TVmIzbk6BA99zLrbRinuz8Yvk08OJdeg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797187100;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ikbHr5xesvxDhr8R9DIxjdrZDam7XP8P7ZeesZBLPI0=;
-	b=tL/Y6PPwyvsBSgrCobBi1mGj67phlQ49Obn46zPVrjwRQy3N8mwEXwoFHravkSo04DnK
-	 jhi2MvrxMjKtoH1Py6vYmEXx7SWTkMEGS23xq0KmML5IB6Y+37LQLifaOT+L85w5aRehl
-	 KoG27zRbm+rS/kCn7dsegAFFtzBRCKvb0dv1nMH2S8L1bnBZrV2j+Eu1QPn/MN6iMTn1y
-	 zANrFK3ilTwQ1hD9eFyGY33SHMjQhJJ+wecwVXsZ2Lf2Uhb/qH7ef5pmdyW6ghuraBP0e
-	 oCRuwBZcE3x9gQt3y14+NRValuoi9idWyeidI/iQuol+Jwfa2qX7DXZXmeZeV36A37A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797187476;
+	b=5UedsBW2pjKG2K1ZIxDt0BX8iWHlLGli5u5+Pwc0XRNgySOygXGOVqDZOp6BlYrMi4Dp
+	 lGuIrb/dUBQsLS5rKrTTHpSr/k5nvyPEDIM0xaoARQVnpBzX2iokaSz2dFkFztqpQQtwH
+	 pHdouB2/ZLUuGDLk84CSUH3tYahzZK7mTn2BHmH7MLk+82LpCBmQ+DMawbQz/+LB7+b9k
+	 NgwySorcby8yspi6Bv7bsqSyWrbYnSr+SnrrV2TFxEjRqfvU4i9bGvBKLRkGi99tc2tps
+	 pShi6CQOfrvR+4pPwUt9Y6CarCulkycTBF4ywAbAXUh/NxBRdeI/LnrjIQSZV8mbtbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797187476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0fIPM1EuVq+yzvtD7P1DidcWFXDO2norsS2WtcaQJUo=;
+	b=rXWZNxz8r+q5qzyZpExloJZxL5fLH5Gqb4R1LoZ1JNFjpj6WpqsyK9JCktVEal1xPQju
+	 Tu1nGYWcLSqddHqo/R+0QSyB81SGFnGsH1hygR1iJLxhKNrCXBIxw3Hh9wUwFS3jcC/f7
+	 k+G3no1tcTRjJSeRk77w5qVDG+Sa73AK5CkypEGEy1BuhfmMejFqFeaPhSiJizVr9C5Ju
+	 53hW3YE7XEgN9fiA8eB9aNs0MnD2d/Vl9LxArMNuzeaSHvKn1g6QgLkS/c+ibrMqX4glv
+	 MJnSVw7gxgujJRk8N+0V3uqoo/aRsfrFKlB9u+kMQAKsPy9pc4uOPu9Pr1SJ/fLgBNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+w09Ku7;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 190C81F01566;
-	Sun, 13 Dec 2026 18:38:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797187100;
-	bh=ikbHr5xesvxDhr8R9DIxjdrZDam7XP8P7ZeesZBLPI0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dsWFkJAY+71oSAkjmq4CKyZq6gk2FYXs+ZRMZG+tB0dIT+er5T/uEwKjpnbJ3CpDE
-	 pdrsUAAUUPctxPokMdn2EpquLqbsku+uLH/3nSa6n8EJk8Ktt8UASQFk2aJmRGx/cp
-	 +T3AmzjlgYIBsNlMCaCxNfUxD8xtsTvuqEtOXgRgoF/Dthm16AvAPqSNfXQ119MHXv
-	 saXX9vFlXA1wUe+S7Jo0Ff/gOvdrH0+2ZlrHl9woZIj7wOqOGUYM5OfHbrjf1Gjtmn
-	 2Vzpv4C6ytJ3CIvGNQSC1SIR+wsC3k1jqpecZnCz4E5/DBIOfW+KM/+Cf8k7zJ691J
-	 XsE8IHP/ieIIA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F53153658;
-	Sun, 13 Dec 2026 18:38:19 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Sun, 13 Dec 2026 19:38:13 +0100
-Subject: [PATCH 2/4] ASoC: qcom: sdm845: Extract sdm845_jack_init() helper
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A25606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 18:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A25606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+w09Ku7
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so5655015e9.3
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:44:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797187474; x=1797792274; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0fIPM1EuVq+yzvtD7P1DidcWFXDO2norsS2WtcaQJUo=;
+        b=m+w09Ku7HMySdgvUl8ATfvqIcd5DLLGzEswN11Rwa3H+3fS9lrat660mdXTHlUXo+Y
+         CmtBiW3YOZnL3mT4btwT38Bt4Xv57ULfRCkrnT0EzOEpcj0Zau+/vuejatzgF36oDMdr
+         jjskmJ7jeahIV3h9oBKUPCRM8741OsgJNj8j6SWLY3O0LkEXw2QSC9AP24RYPwRpngq5
+         C7tLOJZuNp2c+O6wO4u3wPIrmBZQ1/B7o3Y4yPI7JXe1sj86DjThPDMtjPdCBpinGPAC
+         UP2Uyeu3iH+87wN2v/1zKxnq9fGZUP5HTFXLDV2H3TbYl/zMCreR9bJ46jwj5q61AG+y
+         qdVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797187474; x=1797792274;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0fIPM1EuVq+yzvtD7P1DidcWFXDO2norsS2WtcaQJUo=;
+        b=KUeSxy392211vfsx/VFSpuTPymRub65+70q653WcduuHTcC9P5S1+uY+SBrp+Bcj56
+         +95A1gjR42c08s0RPtYArOY8nJ9ob5lN3+KzKP4RveDC0Uv4fP07jRdct0KVmIn05BLp
+         GW6DynYM5GPpV22OQnEnHaWNYlcK2gcSKM6KYyZaqi9180a2YmCUaGYmo4eV4CCevUbA
+         yi3CoWMxTMRjt2cGCa21qCGg5ouRfSanjjc5fkeMCh0jvy9ejpJFTazeHdCwI/lVesRO
+         2uoLEKaOO8My6xAaXnnc8T0vShMNwFCzWTFtHPsHLaDInFFDbqf6/gVXnCqMCUvo6a51
+         9vlg==
+X-Gm-Message-State: APuU4Z8iS7R51TrWk4DVELEjQ5W82ElHRlrkqzbL30dLTlFFN+Nii1BI
+	1M16UDr+PiXkwxes50lLDU2EgnzEQeomJXEmhoak6aLamM5Ro2sPDTYj
+X-Gm-Gg: AZFdTZehyF0pmQjBxca9oEXNeWVrDJJ86tYzioknWhpCItEOxXeITZFza3dCt5zeO32
+	FoT0R0Y8JVeHejOVi1Pf4o5yZ9kn4dzsdfVWL9OmvjCo1Say5VzyM/ETvHIhM3JBYqqPgOtB1PH
+	r/Oulhd3R19tWHVT0PrALalpYHUeztMSlk3+lHRuS2UYA+O2Frqm3iFFAxhV8STCjvSmIdmei6x
+	m9iwgHvKCm3CTVY96jP4U3xIV17DtiAiR5eZiOsL08Dl9YLJkZmNpmFhAWRpeAHxc+huMXD1djB
+	RwE7RpvEa0N0yHnO6IagPk0cB59+kgwJxSnCNuMtMxROs54nBPtONahj+WNylIFv1PhIfEFCAv8
+	9pGYKAsfq20C+iKLQr1iMnhNI8NTifF5IcZ9UQzSL5C6YRtQjpDIVUK2pC8WMy6idIJ1BbwwYhY
+	P0/W9+xn2IZrikwHMTrK+hc85NdIB5F2ikcxlNgjVk9jBZpQX3wUt6Ac3NtzbxxJtUNyNCCYaZX
+	jAPfXy6h+zPVrV7crG6u4ClNLOV9yueiQlMGymycqzkMzHn1Z+WVvPgx1nZItjdDsXdHKUcUnZt
+	/ocESCzON9vUAu+TR5WsPpNyVG0F4Zzy88WZe812y2FUeX4u2drE2uQJcUQClCvBzhR3oWCx2sS
+	gD0ft8WAbpyBfeQGCG4ih88+Szztn7SPOJKaYrAXeafhwsA7/RZymPWCJ1d5BsPmABxoLatFQ7o
+	etJbyr6N6C1N0R
+X-Received: by 2002:a05:600c:8b12:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bc34d2cca6mr87236975e9.12.1797187474352;
+        Sun, 13 Dec 2026 10:44:34 -0800 (PST)
+Received: from localhost.localdomain ([31.223.101.75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd7ee59b77sm50742905e9.11.2026.12.13.10.44.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 10:44:33 -0800 (PST)
+From: Oguzhan Kaynak <kaynak.oguzhan0@gmail.com>
+To: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+Cc: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Koichiro Den <den@valinux.co.jp>,
+	Leon Romanovsky <leonro@nvidia.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	ntb@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: Re: [PATCH 5.10/5.15 0/3] Backport NTB DMA release fix
+Date: Sun, 13 Dec 2026 21:44:02 +0300
+Message-Id: <20261213184402.254384-1-kaynak.oguzhan0@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261105122035.2021-1-mdmitrichenko@astralinux.ru>
+References: <20261105122035.2021-1-mdmitrichenko@astralinux.ru>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,153 +110,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-wcd-mbhc-no-jack-v1-2-40a3cda068d0@ixit.cz>
-References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3638; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=TkJdEh7OVuGYj2TO1Q0nb+ymoSpx/n6ZQja297xdfgk=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHuYZ7oNE5NhYmKvg8xlaoCT8PB26QmJRW9SFz
- FnGOvjopTyJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax7mGQAKCRBgAj/E00kg
- cpulD/0ZQLC1vh7LSWrzpiptP9vMTIcOlyJm2RlZ/LmGCtBhT3eOXmyxVO/ir1grVhAxKc4MdB9
- llrxNvK98BjePiyNAaAPLuLsEq9k3t4ffXomjAYgTsoQZiD1DIMrEyGZ5b99CqAIUYFVz6KZewy
- 13u1ecODLZELAWRdduye7dljOL9LAachjgDha9cKrhZbWUGvHxW2pQR+Ex8egjSt1KAdO834U1M
- Vl0LrNa7hs5HCCM3nUkOvpIn95lQdGH2sFAPlnhM2pycVAcaltHX6xzuY/Q1VDoLESAKaVjSn5m
- Q4X0c6EBqtt5tLla2cPDIlpgyV45xwJ4m1S1wCFJEjRn27wfwNXi1CUQsX5e5x2CXbEQk+s2s5l
- oK4EKF3XrFZT+c2i8oYqIcf6kbUKKskXzRhGqKyuoa7A6E2wcUMk8aXjXLPAIl4q6WjY+EOfTkp
- XbFR6krL4FUpbILer+DM3jt3UJmEY4n7l2ercVOafmuEYrZU54y0VxXet4lwixA/V/dme8r13rA
- +2wm45tBVTycLJq9wdjlH+9yHzHLbYA+6GzI1pnsCFijVUjkAB1qrebvnLPrw10H8KhKKKVt0QU
- roaIXJG2pe3a3LagJVDhCC2pnazwfltMJ4Ddp+da2SW7PuW/0PQcMcblsbZVnFsvc/OWHoFGYON
- C4TeJEwC50PwQhg==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: David Heidelberg <david@ixit.cz>
+On Thu, Nov 05, 2026 at 03:20:30PM +0300, Mikhail Dmitrichenko wrote:
+> The fix is needed in 5.10.y and 5.15.y. Include two prerequisites so the
+> upstream fix applies without changes.
+[...]
+> All three commits apply cleanly to v5.10.273 and v5.15.224.
+> Build-tested only.
 
-Extract the one-time "Headset Jack" creation and key setup from
-sdm845_dai_init() into a dedicated sdm845_jack_init() helper in
-preparation for initializing the headset jack only on RX DAI links.
+I ran the series on v5.10.276 and v5.15.227 (it applies cleanly there
+too). The setup is two x86_64 KVM guests joined by an emulated NTB
+device (an out-of-tree QEMU model and driver, ntb_hw_qntb), with KASAN,
+DEBUG_VM, DMA_API_DEBUG and DMA_CMA enabled.
 
-No functional change, thou this is a prerequisite for a follow-up fix.
+To reach the doubled-and-aligned allocation path, the kernels use
+CONFIG_CMA_ALIGNMENT=4 (lowered from the default 8, so CMA only
+guarantees 64 KiB alignment). The device's second window is 1 MiB with
+a 1 MiB translation alignment, so when the 1 MiB buffer is not 1 MiB
+aligned, ntb_set_mw() frees it, allocates 2 MiB and aligns inside it.
+Each round loads ntb_transport + ntb_netdev on both guests, waits for
+carrier and a ping, and unloads, which frees the buffers.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- sound/soc/qcom/sdm845.c | 60 +++++++++++++++++++++++++++++--------------------
- 1 file changed, 36 insertions(+), 24 deletions(-)
+Without the series, both kernels fail on the first free (5.15.227
+shown):
 
-diff --git a/sound/soc/qcom/sdm845.c b/sound/soc/qcom/sdm845.c
-index 0fa2fa6201e2b..d5f417566f68f 100644
---- a/sound/soc/qcom/sdm845.c
-+++ b/sound/soc/qcom/sdm845.c
-@@ -229,16 +229,49 @@ static int sdm845_snd_hw_params(struct snd_pcm_substream *substream,
- 
- static void sdm845_jack_free(struct snd_jack *jack)
- {
- 	struct snd_soc_component *component = jack->private_data;
- 
- 	snd_soc_component_set_jack(component, NULL, NULL);
- }
- 
-+static int sdm845_jack_init(struct snd_soc_card *card,
-+			    struct sdm845_snd_data *pdata)
-+{
-+	struct snd_jack *jack;
-+	int rval;
-+
-+	if (pdata->jack_setup)
-+		return 0;
-+
-+	rval = snd_soc_card_jack_new_pins(card, "Headset Jack",
-+					  SND_JACK_HEADSET |
-+					  SND_JACK_HEADPHONE |
-+					  SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-+					  SND_JACK_BTN_2 | SND_JACK_BTN_3,
-+					  &pdata->jack,
-+					  sdm845_jack_pins,
-+					  ARRAY_SIZE(sdm845_jack_pins));
-+	if (rval < 0) {
-+		dev_err(card->dev, "Unable to add Headphone Jack\n");
-+		return rval;
-+	}
-+
-+	jack = pdata->jack.jack;
-+
-+	snd_jack_set_key(jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
-+	snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
-+	snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
-+	snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
-+	pdata->jack_setup = true;
-+
-+	return 0;
-+}
-+
- static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
- {
- 	struct snd_soc_component *component;
- 	struct snd_soc_card *card = rtd->card;
- 	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
- 	struct sdm845_snd_data *pdata = snd_soc_card_get_drvdata(card);
- 	struct snd_soc_dai_link *link = rtd->dai_link;
-@@ -251,40 +284,19 @@ static int sdm845_dai_init(struct snd_soc_pcm_runtime *rtd)
- 	 */
- 	unsigned int rx_ch[SLIM_MAX_RX_PORTS] = {144, 145, 146, 147, 148, 149,
- 					150, 151, 152, 153, 154, 155, 156};
- 	unsigned int tx_ch[SLIM_MAX_TX_PORTS] = {128, 129, 130, 131, 132, 133,
- 					    134, 135, 136, 137, 138, 139,
- 					    140, 141, 142, 143};
- 	int rval, i;
- 
--
--	if (!pdata->jack_setup) {
--		rval = snd_soc_card_jack_new_pins(card, "Headset Jack",
--						  SND_JACK_HEADSET |
--						  SND_JACK_HEADPHONE |
--						  SND_JACK_BTN_0 | SND_JACK_BTN_1 |
--						  SND_JACK_BTN_2 | SND_JACK_BTN_3,
--						  &pdata->jack,
--						  sdm845_jack_pins,
--						  ARRAY_SIZE(sdm845_jack_pins));
--
--		if (rval < 0) {
--			dev_err(card->dev, "Unable to add Headphone Jack\n");
--			return rval;
--		}
--
--		jack = pdata->jack.jack;
--
--		snd_jack_set_key(jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
--		snd_jack_set_key(jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
--		snd_jack_set_key(jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
--		snd_jack_set_key(jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
--		pdata->jack_setup = true;
--	}
-+	rval = sdm845_jack_init(card, pdata);
-+	if (rval)
-+		return rval;
- 
- 	switch (cpu_dai->id) {
- 	case PRIMARY_MI2S_RX:
- 		jack  = pdata->jack.jack;
- 		component = codec_dai->component;
- 
- 		jack->private_data = component;
- 		jack->private_free = sdm845_jack_free;
+  DMA-API: ntb_hw_qntb 0000:00:04.0: device driver tries to free DMA memory it has not allocated [device address=0x000000007bd00000] [size=2097152 bytes]
+  WARNING: CPU: 2 PID: 197 at kernel/dma/debug.c:976 check_unmap+0xe13/0x2420
+  ...
+  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)
+  kernel BUG at include/linux/mm.h:758!
 
--- 
-2.55.0
+with __free_pages() <- free_contig_range() <- cma_release() <-
+dma_free_contiguous() <- ntb_free_mw(). 5.10.276 shows the same DMA-API
+report and VM_BUG_ON_PAGE (mm.h:718). Every guest that unloaded hit it
+(5 of 5, over 4 boots).
 
+With the series, every round took the 2 MiB path and freed it with no
+DMA-API warning and no page state report, and the CMA usage went back
+to its starting value after every unload:
 
+  5.15.227: 20 rounds over 5 boots
+  5.10.276: 21 rounds over 15 boots
+
+The emulated driver implements .get_dma_dev (returning &pdev->dev), so
+I also ran it with that op removed, which is what the in-tree drivers
+on these branches do (ntb_get_dma_dev() falls back to ntb->dev.parent):
+13 rounds on 5.15.227 and 10 on 5.10.276, with the same result.
+
+The boots end early because these branches still have pre-existing
+ntb_transport teardown races that the series does not touch: mostly a
+KASAN use-after-free when the link cleanup work runs after the module
+removal freed the context (one of them lands in ntb_free_mw(), on the
+unchanged mw->virt_addr check), once a TX completion reading the freed
+window. The unpatched kernels crash at the first free before reaching
+them.
+
+Tested-by: Oguzhan Kaynak <kaynak.oguzhan0@gmail.com>
