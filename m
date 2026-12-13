@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135028;
-	b=49GpFkxy7KuwS+u8brPKirNH6aAuZu1L0jPazrTazP0TAPYxLMOnvvU7JH8Nghzc4K80
-	 EjAXWD0zVABS6R0J7FZceO7OdqryhZCUTscmFKRW7YQinv7jg5QYf/oX1G9NiftD/GWOZ
-	 aeE/LmpA161rczf4bD0U38j5CRe1iqmvHqrg8N1tET1j4YtOfxn/zv3DrU35Gf2OMwHSL
-	 0Ah/McDxWya81UHO8ow2b6EG/j43HXgYiHK2OVfI/mDHGftNLgf3kkMFqqqpEZe5UXYjP
-	 lHv4TXAvt8h10BLOXwwvrv/1962JCM1Eu5V2oOSmSH4TPkGGcyAWiZittpg/8dCMKkQ==
+	t=1797135060;
+	b=EHLTod/rVXfTY4wZ6f2fjHQ1HQ9mwF6QEzuUem7zY76ePdRgdf39YBYZgq1TCdgeaCUH
+	 9li4H6sNS6I4viOKfe7Ni60+3vh7G2PtzOvPtzqxueeW6i56IDMrbPRj5/oXSriYwDzca
+	 Uii50Wqcx4+7J4QOHEGR8HvC2hJUrgY9PdD1KIA+cgloVxjZgYiMhRfbystIel/Jaoros
+	 KKSGdhTrUtJrvJw9Xj3bV/I7yRwDxTfp8SHWqPDYvEo7NUZehwtgYtXABjkmFQGifZlcF
+	 rwu12qgXXFv9AGeK0bh9+eHB3xHU8G83h4atiyChqONPQhZJ20+bjmXia3kvNsy/KZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135060;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=j17FFpS1KWO/10xAeEQJplC6o4NPn9Lcxf1J3BbwO8U=;
-	b=dMP6Za9BjEZ6uxZCV7FdCJ4+z1kkGE16NtDpWymBm9v/lYpPvMwjPZe936X+9t7OYGQy
-	 ZFMblvEJFkSXm8HQ9YnGn+ag+QOtTJ/lCY4oZXJpVIa3RrShd7QQw03nc5/hLbaQBlelG
-	 k/AvMe9mj3moU9Dug7TVlEvdkTM8xVz99mUXlus2qGDBalraZcUFHZ5/iT/Ns85LQQ1/f
-	 pZ9zSyVweF+TCDhaytbIL4t+98ajNJ/Y53W8hFpxztUUMmi/AaDAsb1tGLGSYXR3iBJlQ
-	 OBmZp73L4aSJLIZiRkhQnv3j4Vpbw6HmRzW1K8/F5DLX3HllwCHiQH8/BkVcRR8QBog==
+	bh=/ISXf4Z2LYMdWex6DNJdQ7+OzKHjDz8lqGLC8mizvnI=;
+	b=H48JyTVLYymh1ug4AQQ0pcu+XLKvOWMB9jjfJdxxdI21jrakbhGOH4+BxFeulG+wKsss
+	 nC6Tgo2tiijr3UowaI8/tMLJwNjQe+hKEODiYN8tL84Iy94aWsTJZXKLcGdtbCfPik574
+	 ozn0kADtUcXzLvdBNE6yoZD407xCGtPlb0JA3i9gzZpNLqOoMSh0AWwQLEznvVjegBZcu
+	 4M25kgi79KNKAGdNX7NnhbmBlIPEDNVcL8zElk0drEe8jz1QmlWEEb/LVuBOwxvKkAWej
+	 0xXM5dvHuVeNeWTZHVzTfd2eI5jqZowZl0sPXPbDwoIbeXze2iGPaqA4JUdKs/jv9lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=k3C5jafH;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=cJ8An5X1;
+	arc=none smtp.remote-ip=203.205.221.235
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4304606A31D;
-	Sun, 13 Dec 2026 04:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4304606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32633606A31D;
+	Sun, 13 Dec 2026 04:10:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32633606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=k3C5jafH
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=cJ8An5X1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797135020; bh=j17FFpS1KWO/10xAeEQJplC6o4NPn9Lcxf1J3BbwO8U=;
+	t=1797135056; bh=/ISXf4Z2LYMdWex6DNJdQ7+OzKHjDz8lqGLC8mizvnI=;
 	h=From:To:Cc:Subject:Date;
-	b=k3C5jafHpMm7BDLEjRq0pGm9NATA1idq4F/CYdsw8THmEbe4XiJv7WrugZiDrlN6b
-	 ZG1KKeEn0nCPb+ZI9ePUtJAebqAYmt32bYEesjd//I5MwCI7ljO8CTbpVs9sO79uch
-	 D9gNQfBJEr0Y+9XVJTc930swQPe+CmaQi1zikacM=
+	b=cJ8An5X12gE0oMSsYQfrI2b5ZLcTgHbrYwKG7WvWWp0NkntfSDdQOAueXslgE3K2C
+	 lWL4K26NgG9iXf8Jq2A1LF4A+Of9Ah/H/YYu3g/hNWocHWhVuKrYVkW32E8rjKqAje
+	 4OXJD38U+NJ/dLBpwkA1kcZNHLjhF3KZO8xD4cOs=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 28C264C7; Sun, 13 Dec 2026 12:10:12 +0800
-X-QQ-mid: xmsmtpt1797135012tmjyos2yy
-Message-ID: <tencent_49A7C9EE12BAC91558421BF02168E42D6108@qq.com>
-X-QQ-XMAILINFO: NoLc/2Jxb1KSmvcM5aTTyEkGKczfW+JWf30Y6bIdkG7OIJf3+P4DP8p1teYgyq
-	 M3+tuE7P9oe3LKbhDMV6E120BZU3ij+t5vxz6YrdSJVe0Iq+fd2Ca1L4JGrEi/5FPZOwhKMZMPb6
-	 LuVuxUyU/rho8hbk0Fqp1mZkS0PabX6q+9L4jJcruS+4SWyTHWGPAjf7kyoR/xYBdUw1WgPsPklh
-	 7B6KaSkXr2+LXrh0yMZFIAjURl6Mk7oA/3CMNuqTUEXSYcwBB2cGJVDbVuFzjr9O1JpQ13csi1DT
-	 25S3OC7/6X4yA1RFqio5gXD/Vop0Q7pky6c5PVM/jw81DFLqrE8oIIRFdzlGt6p1rz2kBqHRfQOV
-	 EWIWWETwer0vzAvF+n1U5RWJrfWP4pm35frdgwzxoYPe8QtTnsN3Hx1JLWJRO55kPsvByNgAe1oB
-	 yAN65afy8XH2y3YQjtvV8ddYIDXBFKQE4KieJ/9HNAn8g3AbdcaDqye3S8d+ttpDY7BFjwYxSoua
-	 O5Ec7YH7twsgxvFp2Yqqk3K2lVTqN9taLYsCwVQBtUVx1lZBA7i1lUgp3MJDd/PqouaDe5ROHGmO
-	 gCzuaONodmmOzb3TWwe2qLoT4YOGPRE2Rdy2cWyJ7/yvRlfBswx2xoYr1Gnv60Qd96fo9phVBY41
-	 H5Su1EzFDhaSgzQByD2o4DTvtO6aaOEZOvJ03g5rpNFZD190LF2lNtUejtXygmobnNqbhayQscOf
-	 rePDaE33JY+YHINF5b4DKOeLv/8kO0u77hLuPe3fcpPAErlv7byFeHAeQcHJasdhDtHwWnnBPuGY
-	 YcuVzRVlh9FE6AtWaGu56XrzOrPpWYxVCzJIUW95eKfocgYcZgVR5YEWG0jxRNkOX0cwv7XLHLnA
-	 kPKaRe1BIGMM7dGkK2QRov9R7cBj/CTBZhmMBEfjijtU1fv2mvZWP/2tFdhAlrIU5SeJk66iB3DC
-	 8kfOgPuvxjS0kt+P1RsQaqoEyL8MfW3uNFM9r5S0tnrC+G6njcABeP00btCX6BjoBhyNYu9pq+JP
-	 d7es7ccHNXZ2AcUENEL2lDLlzE5IfvMlxMG5oTg/f5+dJxKVd9YwDSFW2g7/FYPxr7djXWCETU3W
-	 f/4rZu
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 2AF1A400; Sun, 13 Dec 2026 12:10:47 +0800
+X-QQ-mid: xmsmtpt1797135047tbdd7hr2a
+Message-ID: <tencent_52F81A349F969253637772DD990A31A12B07@qq.com>
+X-QQ-XMAILINFO: NX3IH4pixvQAaCOl6nn02E+OENoQeqPja67ra6AhcqyqiVWT0KIJBZzAfxtL55
+	 YDfu1aYrwZWBKZ+SWj7p1fZM8jLXuNTtYAa7Kkp0ArXkQ8ryGVpxfTWQkHfLbZ6rKP8ds8bUDstz
+	 jNSMQWMfZbgSK7R2Fjj0zokcUNBVweLZGzHCYAk8M1SZd9AoxXD8eMsdmG6hNQKUIlWQRj12boyu
+	 BNiYjAJiCh2rg+7/KaauFTiqq6Eu52RsEq+9p5T2s2jgcUZYhS8cTxd3FdwGVxi4ziOF9CeLuEGO
+	 UdDAAZW7SI5Snirh5r3WIMDqqS2oPv/g6Xy8GognyAN3r7Wrv4vW9CwujCR4wSW+1v46uxha1gHE
+	 +0kBgEeB6GkqHfj61vpgrajt3XNiVXAOghkI8jNi9PCIdAT30q151Xw3Qts/DfHfBFnKdv5sYudr
+	 LWOgQie62/odEzk02L24vpK6EDAfHta18KaMgWe/u3rdB6YEJN17zl6pNgaVbwMisEbneVdAGD+S
+	 2nDzDcXtKoPEWLWOTv0bmZCx4YYHa1e3ciJwo9VeaEr5b0lXEYp4Mxxi941ylBmuu1NTa0SAghz4
+	 BHgurh9r2Ga2ykNXsGpBR43d17oCkzCPgZ2MIyXEZn5fd9iFn89UQmWG/D28c1wqqdqfOcfUMupU
+	 plf3H1C1OQtIaMkDYC8/CWth3wO3sDRPvSu2SYGA9VplrCxDIHPN/xFQAtZ5kTOi/asg/B9TqvbE
+	 yIdMPw4kbrkdxEGl3ZusjCj0MnaISGiFYlHanbNzE2lnZ8ZK8zwBiKuIszVF1l8A4NJeB3sTAfM3
+	 5eed65Vn8VyZ1wNXDtXV/uPvVBHX9EZS0Y/kcR1MV00keC9GtLhKo9QQaAV8naAdVdgHsk6cW6Ax
+	 HlKaASWaFEU49O76Uwv37Cbueo9HCahWlZ9YAGKWTW1DScyHErz7N2q0uJGciXxUg+4vnD+XExxg
+	 1Rj8pzTRzEvD+UBi0/mQfwnYNbeE0BbU+T/lQh02QwQD7kL/LS5p+HfL4OedKAuPLY7hX44Ol8Xs
+	 PvtbLH6tP5RNeJcdaI3vrSN+4OvNF7mq6pRRpjgEH0cVLRLrGwJxE6LpWeDL5MhwIsyLLN8M86fF
+	 K07O/qaPDH2btJ/bp32xlyffimZcLRzsYLTHX/
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Jingyi Sun <1045704958@qq.com>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-pm@vger.kernel.org,
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Ben Segall <bsegall@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] sched/idle: avoid 32-bit overflow in cpuidle_idle_call()
-Date: Sun, 13 Dec 2026 12:10:09 +0800
-X-OQ-MSGID: <20261213041009.29726-1-1045704958@qq.com>
+Subject: [PATCH] perf/core: avoid 32-bit overflow in perf_mux_hrtimer_interval_ipi()
+Date: Sun, 13 Dec 2026 12:10:43 +0800
+X-OQ-MSGID: <20261213041043.29747-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -92,43 +91,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In cpuidle_idle_call(), cpu_wakeup_latency_qos_limit() returns an s32
-value in microseconds and NSEC_PER_USEC is 1000L.  On 32-bit
-architectures where long is 32 bits, the multiplication overflows signed
-32-bit arithmetic whenever the wakeup latency QoS limit exceeds 2147483
-us (~2.15 s), including the default PM_QOS_CPU_LATENCY_DEFAULT_VALUE
-(2,000,000,000 us).
+In perf_mux_hrtimer_interval_ipi(), ms is typed as int and NSEC_PER_MSEC
+is 1000000L.  On 32-bit architectures, NSEC_PER_MSEC * ms is evaluated in
+signed 32-bit arithmetic before being passed to ns_to_ktime().
 
-When the signed 32-bit product becomes negative, widening it to u64
-sign-extends the result to a huge value (e.g. 0xffffffffa94a2000 for the
-default limit, or 0xffffffffb2d05e00 for a 3-second limit), effectively
-bypassing the requested wakeup latency constraint in
-call_cpuidle_s2idle().
+Because perf_event_mux_interval_ms_store() accepts any positive int from
+sysfs, writing any value >= 2148 (~2.15 seconds) overflows signed 32-bit
+long (e.g. 3000 ms becomes -1,294,967,296 ns) and installs a negative
+hrtimer interval.
 
-Cast cpu_wakeup_latency_qos_limit() to u64 before multiplying by
-NSEC_PER_USEC.
+Store pmu->hrtimer_interval_ms in a u64 before multiplying by
+NSEC_PER_MSEC, matching perf_mux_hrtimer_init() just above.
 
-Fixes: 99b42445f4a4 ("sched: idle: Respect the CPU system wakeup QoS limit for s2idle")
+Fixes: 3bbd85b2f67a ("perf: Fix racy update of cpc->hrtimer_interval")
 Cc: stable@vger.kernel.org
 
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- kernel/sched/idle.c | 2 +-
+ kernel/events/core.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
-index e0c10a5dbda2..0fa301b66b23 100644
---- a/kernel/sched/idle.c
-+++ b/kernel/sched/idle.c
-@@ -214,7 +214,7 @@ static void cpuidle_idle_call(bool stop_tick)
- 		u64 max_latency_ns;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad8..76ed0a082b06 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -1346,7 +1346,7 @@ static int perf_mux_hrtimer_interval_ipi(void *arg)
+ {
+ 	struct pmu *pmu = arg;
+ 	struct perf_cpu_pmu_context *cpc = this_cpc(pmu);
+-	int ms = pmu->hrtimer_interval_ms;
++	u64 ms = pmu->hrtimer_interval_ms;
  
- 		if (idle_should_enter_s2idle()) {
--			max_latency_ns = cpu_wakeup_latency_qos_limit() *
-+			max_latency_ns = (u64)cpu_wakeup_latency_qos_limit() *
- 					 NSEC_PER_USEC;
- 
- 			entered_state = call_cpuidle_s2idle(drv, dev,
+ 	cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * ms);
+ 	return perf_mux_hrtimer_restart(cpc);
 -- 
 2.43.0
 
