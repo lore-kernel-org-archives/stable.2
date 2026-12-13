@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179152;
-	b=IAkdUoecvTKXd3WtMHIfZzuerxfaLrOjB5uGBWm9neDwLjH5/rtxCAGkgDdx0KmQoCuV
-	 /EL7twHUvrH9J6cJKs28Q4uPmsppJwrgS/2S8f/xrcWZJvOxznLMhXGhRV8q3Y7o/gaZR
-	 8+15FjWwrVmI46K3h6UpHIIsjW1giNDXTP8QVXfX17/iWSHNTO4Ox8lisbCdpVpGV3gT9
-	 3ONgyOaH82XSiDWzH59VBzgXdmq2pZCSf4DGwg3vO0AqDCYfDrc4grRI398V3e6Th2spi
-	 pLMzhusTsVeOG3JOxY9/cKwcMxsATRa1p3UyDCOfxHcNKSex6dZjdPbiBD6E76bu7FQ==
+	t=1797179206;
+	b=xRQT7oab7fhaFtZDbTx2Dygb9xgv/NcaCot7FcjyaY3Tk0LDBT+4CWA+VWnHxg4lGh0w
+	 VSR2CnsANqtwON1TJOBybLdusOGEYb4JyOPN7P4MxCWBEF4tcqzq4k+tYvtkPpNTlMP4Q
+	 YFAsPqNeZ8j6iFXKcn7ZagKglD506//pfCdMF6OntSemddGUneMYWz/QoDg4+3e6BrnBd
+	 ORwN009Ry36Cd8jWb+qyAtEfKSlpnFx1Su/aacI8OA5f4V/pzyjsfmTsEC6tfmrL66Q98
+	 OJHYDZiO7TBPKwmWFNrfuFmfYREwEXPJlL+/v2ZF+KO8xCvJSlFaAhX9TshorfTWU0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bKsY2mBbQyZSHBM/TRzcXpxobfI+Miz3JyBB1YJMvCM=;
-	b=RCNY47cPxnn/XKBzjXs+8sRFfzN3Ae5SzDP89Vlm0TVPw8rysH/Oer7YwtTQPfzuOTPQ
-	 WE4D6KHr/0eQL2lObogHTXdqhcC+C5YRbdqs6DfXwVUhptSALLW2mawsoI4LXy8hPvA1/
-	 ADfI8Fww/OvCMgwHTHOhD/lfq+qbO5exbauYTaCMKiCoxDcThAUwxq0UZDwRJVexlA+BV
-	 UWMsnOCIDr9xjnadjl15k5qc/maJfUmldrGFQwitoeijUIPWcBtVnEu0oK/48PTB11pdF
-	 u24rhlupzdesUCqZbIMY+H1WH+ERG3SxojW3fyKNiH1xEVtjwFrmQ5R9kZnR6Odx2vQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
+	b=aMw8ZvXflOZH1FaTD49SVix7bWmbP47NaGZSJX84Ag8LwIv0uSbAYDAA12y53v0H/99b
+	 /UlqnUGWvDxai0i3clKo2ZXRB4prOJHNtBuI76o1OaFDxnoyXDm31R0xFyPe+l/ahUNQD
+	 49Z3FTp0ndLWHOnOW20m9nCzUKdIbEUO3wgPxigbNIMPkzFaThwY7oiVt4b5i5DIpeE9m
+	 fxLuB07o0GG9oTUfFX4/ENfeKeXrd5bbTkKvU9rY/IHZod9t2fKdRlft7zMebQuRBceOq
+	 SZaA5ccQ/Kb2PfBd5AicvIV++L6fgsrD2D54QknR9F2z+msRshoqLJ9AjM2ln4mbj6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucj5CiD2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692BF606A33B;
-	Sun, 13 Dec 2026 16:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFE2606A31D;
+	Sun, 13 Dec 2026 16:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ucj5CiD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20EE41F01562;
-	Sun, 13 Dec 2026 16:25:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STjiVLzV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB531F01563;
+	Sun, 13 Dec 2026 16:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179152;
-	bh=bKsY2mBbQyZSHBM/TRzcXpxobfI+Miz3JyBB1YJMvCM=;
+	s=k20260515; t=1797179206;
+	bh=NZQkE1JcGDbWBanYB1IcBtGRcSXIHdUM/eJ8Hbn6yGU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ucj5CiD2KEYgvxhk3LT+fZI4Z3Vh7u3P0N5DPojl7ZXH1s/3xnj8t+Z8Kvf39p5k5
-	 qDFQ6OpGUFpWX93Hat0HGZYLv67FGK+otqf0Rf74IUK2PBGCryeVC9iDPWXcFLOTZx
-	 RrPLbG+OEHncPXKD09BFCmyFrlnJrR07LVb3/9b9VErHvvIBbFGvIRLsDb3h4MPhO6
-	 nM0JxB0v2E7/6T/lQUXSEthTp/Tx05kXJZ0X/n7ytHSfQFMmfOKcoXryC8J2D2Q7yj
-	 iM47QMlHviyegDM/F2UrBAT3aBS+PYz7PSLUE4Vk5rQCYhI+f8Mtu5sKmUSkZ2aNI0
-	 WYu0hmLG/6QRQ==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	b=STjiVLzVfFC6ctu5mZdV4/Fh28OHAeuTppv5UQX034zNsumUUg5qOo6pex8khTiU5
+	 iY4LhUk4ZeOJbWaK3tVmvKeu8vtM+gAc7YIdfXzawcQlZf5zG5hpaxGlIVeabDHQWe
+	 TrJT6FNFaVb+rsrQ3wD7NtKfBEuSiyJPCwmOuf2EIvZJD5QM5YHDhPhNQdpFH6RaTs
+	 DDC4k47Kx4kW+SlNDrNkSCXQxCF6BXt6GKHVnXqkqxKGuAIZkxNhDA5aURCTpJ0qun
+	 c6hVfy1If5E0c8jN9HFGx/6vwOzxvJKmzeoLCHeEpT2o+lT84r/XbVgWbvdXSaKh4w
+	 0b0yjFVLEdgFQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jon Mason <jdmason@kudzu.us>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Allen Hubbe <allenbh@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Koichiro Den <den@valinux.co.jp>,
+	ntb@lists.linux.dev,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] soc: qcom: apr: Fix GPR probe callback race and teardown UAF
-Date: Sun, 13 Dec 2026 10:25:44 -0600
-Message-ID: <179717914065.1271300.5724399707524960217.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
-References: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+Subject: [PATCH v2 01/11] PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and bounds-check scratchpad index
+Date: Sun, 13 Dec 2026 16:24:57 +0000
+Message-ID: <20261213162627.3282537-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
+References: <20261213162627.3282537-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,28 +69,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
+The vntb scratchpad accessors read spad_offset and spad_count back from
+the host-writable BAR control structure ntb->reg and do not validate
+idx against spad_count.  A malicious or buggy host can corrupt
+spad_offset or spad_count to trigger out-of-bounds MMIO reads and
+writes in the endpoint kernel.
 
-On Sun, 13 Dec 2026 14:22:08 +0100, Lorenzo Golluscio wrote:
-> This two-patch series fixes two RX callback lifetime bugs in the Qualcomm
-> APR/GPR bus driver:
-> 
-> 1. Install adev->svc.callback under apr->svcs_lock before invoking
->    adrv->probe(), and snapshot svc->callback and svc->priv under
->    gpr->svcs_lock in gpr_do_rx_callback(). On probe failure, clear the
->    callback and flush apr->rxwq before devres unwinds driver state.
-> 
-> [...]
+Store spad_offset in kernel-private struct epf_ntb alongside
+spad_count, read both values from ntb instead of ntb->reg, and validate
+idx against ntb->spad_count.
 
-Applied, thanks!
+Fixes: e35f56bb0330 ("PCI: endpoint: Support NTB transfer between RC and EP")
+Closes: https://sashiko.dev/#/bug/linux-61194199-b0b2-45ef-945c-7fb07017d4d8
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-[1/2] soc: qcom: apr: Install GPR callback before client probe
-      commit: c12be8fcd6ca53fa923d514a3c88aa69e66be540
-[2/2] soc: qcom: apr: Flush RX workqueue on device removal
-      commit: d585740aaf1049fdd2ff033a5f259e41abb2947b
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
 
-Best regards,
+ drivers/pci/endpoint/functions/pci-epf-vntb.c | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/pci/endpoint/functions/pci-epf-vntb.c b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+index 1c34aae52fdb..5625a48b1a3a 100644
+--- a/drivers/pci/endpoint/functions/pci-epf-vntb.c
++++ b/drivers/pci/endpoint/functions/pci-epf-vntb.c
+@@ -160,6 +160,7 @@ struct epf_ntb {
+ 	 */
+ 	bool msi_doorbell;
+ 	u32 spad_size;
++	u32 spad_offset;
+ 	u32 msix_table_offset;
+ 
+ 	enum pci_barno epf_ntb_bar[VNTB_BAR_NUM];
+@@ -541,6 +542,7 @@ static int epf_ntb_config_spad_bar_alloc(struct epf_ntb *ntb)
+ 
+ 	ctrl = ntb->reg;
+ 	ctrl->spad_offset = ctrl_size;
++	ntb->spad_offset = ctrl_size;
+ 
+ 	ctrl->spad_count = spad_count;
+ 	ctrl->num_mws = ntb->num_mws;
+@@ -1565,21 +1567,26 @@ static int vntb_epf_link_enable(struct ntb_dev *ntb,
+ static u32 vntb_epf_spad_read(struct ntb_dev *ndev, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	int off = ntb->reg->spad_offset, ct = ntb->reg->spad_count * sizeof(u32);
+-	u32 val;
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
+-	val = readl(base + off + ct + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + ct + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset, ct = ctrl->spad_count * sizeof(u32);
++	u32 off = ntb->spad_offset;
++	size_t ct = (size_t)ntb->spad_count * sizeof(u32);
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + ct + idx * sizeof(u32));
+ 	return 0;
+ }
+@@ -1587,22 +1594,24 @@ static int vntb_epf_spad_write(struct ntb_dev *ndev, int idx, u32 val)
+ static u32 vntb_epf_peer_spad_read(struct ntb_dev *ndev, int pidx, int idx)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+-	u32 val;
+ 
+-	val = readl(base + off + idx * sizeof(u32));
+-	return val;
++	if (idx < 0 || idx >= ntb->spad_count)
++		return 0;
++
++	return readl(base + off + idx * sizeof(u32));
+ }
+ 
+ static int vntb_epf_peer_spad_write(struct ntb_dev *ndev, int pidx, int idx, u32 val)
+ {
+ 	struct epf_ntb *ntb = ntb_ndev(ndev);
+-	struct epf_ntb_ctrl *ctrl = ntb->reg;
+-	int off = ctrl->spad_offset;
++	u32 off = ntb->spad_offset;
+ 	void __iomem *base = (void __iomem *)ntb->reg;
+ 
++	if (idx < 0 || idx >= ntb->spad_count)
++		return -EINVAL;
++
+ 	writel(val, base + off + idx * sizeof(u32));
+ 	return 0;
+ }
 -- 
-Bjorn Andersson <andersson@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
+
