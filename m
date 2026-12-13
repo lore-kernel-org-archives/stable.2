@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797164285;
-	b=OxIcyLYrBwgzKdazsWqoGhwYiKPeVDp8OeKLEswaVj3TnxMOvlvfb+umZ6yApDePm+et
-	 5E3EW8bUx3RrftzT7MES7XP2LT6vJgp/sKGCFGqLqfiApgrwlpO6BhFwp2dz1BEk9kwUP
-	 rD34ESALHWaQiUB+4Qcm3o97yFX8DwJ2pSw0jvMecZ+RVaf6DT8mrxtrS3IpSkOISAXVD
-	 V8L+1t4U8J7Tp36SZDM79S9QpKYZtIzL8ElBCszDHfAGkjBj2gGx8VqKVPgtJS/naefKl
-	 EtxCWgfIBYa7fPPQkFJraU2g5oTHH99L0LGv0J0XGcN4rqNE39s/Jk9vSh7HRSKj2jA==
+	t=1797164290;
+	b=yAACkPEPQLCTV0ZcURLF2l65wkSbm58ahwQJMd4Wt4tY4QYuJPJGAVmgv9HHFB1KPySM
+	 eRdWYaSxYnXRIoXL5OCTfHqTllBHEG48Rt9YrEOS0EHLj2jz3JDyuPKS3KuHZKbjm2/tA
+	 pgmp3RzNDhBNjSvtKrvZ4JVBznarvGztRB1fN5M3ikxutxD7VPzLGLMWMpGF8g7UqUqnf
+	 IJkumeWZfc4vNCrXs6l/7uLVVnisOm437P15SYTwtOAyOBvRjTk//m2SQG3vaN99hYveZ
+	 v3HuqEStHDFn68UWzKT3/XXf7qSeSue7QwPSZOA/tvsrX1igyAJ4tBuX95gQB5WWbeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jvFDXP+LEg4kF8hC4uvHb5fZG9SyUNK32S99ogeNGqM=;
-	b=ANBm+T0cg9QNYpSBOHRaNHLYVqaiUB5cEm6Lo/9F85Ji267CwxBHUME6BKW758WRoy/o
-	 +tpM/8TMh6b0ZIdkkv/Iu/gMRvJlk0FIYDAZUK+fcvbDue1O3VTMRciAPnmbqdpPf1THa
-	 kRR/ILW+wvM1oZVUyQXI3KLAq0IRhaJ5JgORg3HqU0g920SnsatuXdSMvpA55bqpDGCUO
-	 0IMzMlG5ETt1QUew/BL3o7LK+UVjJ0uNEK2SqeG5FB0Vnq10nDaCEczkLXsONZnZlv6a+
-	 lx8K1Hoy/9aQ5oTw7J9QNBSr+Bno5L4kvYRtiOGxPfLyKr8vcqblw5R10CU+zh7W2sw==
+	bh=if9Fp64nHgRavfaCLpcQOpBeP3LnQKyhWuUcZQyBWn4=;
+	b=Y9D/j0qrsU+KzMo5MLx4q+Ra4IwCHSG+SEQQZCefMdSRJ8xcRgBK6mWSMrcP9caqmkz9
+	 ghmrJYdTlUUm3mgOgdxpapgCiUbA33wzNtF3LOI+JE6eP1eS3KlpOuMUdGypqIFGi3ypx
+	 iTNLzQXppQ6n5+M5BkC4NeTiZee/BDlFwXytyvsnUb5XoNdOM73bof8XfIAFv7wNVjywu
+	 QrQnPg3XNd0t83HhAsw0nkfPlL2AYmx7b6kDOBbu8N49miraDJSDAcUAAdBZzcf1HIFSC
+	 ZMe6BP/XiQHBFn5nHQJYqLk6vemP+aPkgsCfmrml6YHxq4EtGt3XdvO8w6JzCAFFGlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjbf7yI1;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgMCeKG+;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73452606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73452606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF9A606A32C
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:18:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF9A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjbf7yI1
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so6153136eec.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 04:18:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgMCeKG+
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6244427eec.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 04:18:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797164284; x=1797769084; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797164290; x=1797769090; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jvFDXP+LEg4kF8hC4uvHb5fZG9SyUNK32S99ogeNGqM=;
-        b=jjbf7yI14UMWTA0fLyvtDS//xGMi8RifPhFrb4Rz7VyY6+JMZ8i0P2nmGpBbVZYRJ4
-         PAH7R7pGJDYso5av67fW8uRnHeJqDf/gdXfwmkws2cgFd8RQ1y26AtYmSBc1/rCWM5Ad
-         zch0+PYSLahE6Cw/NIYc5I2vT28yTiuhIy2qRd1B2i7lLtK2YLJX3wtw8Ii63xAQnN2r
-         PQGp16XEclRxIUFiORwfRbBV7bfWuF0I+o7zZGK0f3vZ5qQqixIDIbwN7H16b6Xm3vT3
-         RvTGrfmqkpwx1+pqwnn3ppvIlBWfaa0jSi8ygIHsODhSRSKYSlaq0i9X3P6Tm64UXYIO
-         /vIA==
+        bh=if9Fp64nHgRavfaCLpcQOpBeP3LnQKyhWuUcZQyBWn4=;
+        b=vgMCeKG+VWxJN9FoSRgL308ry6ft5ac+qI92+lVWtmI1TxzgNF1HdivTzQl8fCaO+J
+         FunJjnAOPprVPtTgATJMQFSeu+VKLmtVAAVZNLbG865E6YG6qmtwGyWWekOpN6lv5bex
+         LSYIGSrzekmjAhGi7UdsM/S/OukWcpPo3ZWyNiAQabTP4tglH1Lwayixkvfr3REGg5ww
+         PeUuw3vH5OzhA9C0AYC7lUVdoJkLZgMTeLE8ZeF4IDgR9JgnWXkakou58qCBL13FA0A6
+         /KJKAu+GgBGSfEuCbeAxdyenf4qV48DSrqxQ3/ZzfQ6L6OkN3MaK/FUqk2a/rSwgrLDL
+         m2QA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797164284; x=1797769084;
+        d=1e100.net; s=20260707; t=1797164290; x=1797769090;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvFDXP+LEg4kF8hC4uvHb5fZG9SyUNK32S99ogeNGqM=;
-        b=sfI/OXQg8NcyVbIUbA+cXBqbiEiMgxzkF4WrvDVFIQELu2KplO5i1guQsUv9ots5p2
-         Ru5KWQkyaE6NQmyEWIKf9U3SMM8GvvEDRltbpLjNq7SPQ07QSS0MV3KSJaYVMMgC9X1f
-         lF1umBMkW1ETUXVH+8/45kcpc2VIXvrMDBiHaWQt1O2hwThriZhEcoiVVA9WhA4gU6Zx
-         C4fhQMIvnQCKsM4+Z0IjqHfXrTRuwNKQcpPGCKdDeuPZgTRd4Zr8M3NKLXyrMgehl5ZS
-         t/a+TByFP4BDViZ+N36swuiH7gpXREKJtSBwvUkT0d+KRo4ajkbB1jCE9AIw328DQVvy
-         HsWw==
-X-Forwarded-Encrypted: i=1; AL+hErFVprdZ9K/X1XE11oiEPmPQFsHxNfXjPhJ34nDSHdvCE+MOtMLt31bYEqHyUyF7uEqP67O7IUg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDz1npn4PP4EOpfMDLVPA+NpliaSxLUBUiFTYY96EO4rTqS5Z9
-	Bt8yvgAE61JdO0qPYKXtaIeqZHY+YcH+OonGfFGJK+9t2mJZS+XDBcQs
-X-Gm-Gg: AZFdTZcPTN9XBHk8rQd38EOk/sBvhWMTO2hSk1Qf/81y9t4FLHZ2zeaVDiO5BMmR5JM
-	HvLOncA8G5xvuMi3lb/H7ZYlyCpgkzCuep7x11RoQOnO7Gy38k2G7tKwavnskuf7lKQS/rsYB/D
-	ZMUJSVHQYcOtKQFey53H3LIiuLHyO3JTm+qcECwjKFJWDVAu3JmLUdxsSf/DbcOkhDiSiXYrSdF
-	UWf3tUnuJ/b39JNm7U59XE+xGnBMVPqwMjvyzro+qq48FsMHvIpMom68+eRdVmqOKoy7W3clfb6
-	js30jijjOtDTE7BN9dHMSfDqNLBL5j6169KhdqDRVLoUsB12qgwesBYHP6CL//NpaXRlzWRvAuw
-	lrjlMCU3EFoPD0aCQ3Z4JITfuJaj42bnZ/69c6HnM3xVF1tZlBaxC9qsZRW6PARnXOJVJKMbyee
-	Lv651g15Jw7UmBK5ENH5ebWhgUunqeWnHrITEjty+TonuTkyeGNOdCm1a1Z5+sRhGy2G28PV263
-	A5p5Fl4LZlBvIhWHWpjFG8r+6W0vSB3mtLqIXd1Aty3Y6y+6PnDfqFIRT7EP5M0KjiD8Povt8mq
-	5iqNJaiQJYuan8cwhVLnjTDg+VqDqbNhhd6orwe0EA4=
-X-Received: by 2002:a05:7300:8184:b0:387:3d9a:d2d4 with SMTP id 5a478bee46e88-389fc93d683mr4342361eec.19.1797164283621;
-        Sun, 13 Dec 2026 04:18:03 -0800 (PST)
+        bh=if9Fp64nHgRavfaCLpcQOpBeP3LnQKyhWuUcZQyBWn4=;
+        b=es83oJMs1hC7h+azWp8CQrL5mBevbSL7FjpFh9bz2qdxeUanOTgps+Y7hKEPEkTONX
+         94wCHdMjvZqE329Gc1pmJ1WWDX9Vdgo3PPnNho5bveU80F9IENgsz4/BsqEE6y/RMUHm
+         rWvYlrCWBbXOZhn5tAdOqyenOukCrZc/pTAGM61MpSGM40anqYtRC9J5Y7PeTklERYGO
+         MOjLCpsRM4V1l8V0PCrI3Ydm3UaWoJrUPwTJgJ87jZj4A1iEQYw9pqghIWlrj9JehF6T
+         rvgC/PYt4OIibJ6uwBL5fgUiNO4XLyJr6x5jxhDGCPDLUJV9UlYFOt8XrZchvGhT7wic
+         5fUQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1lUsG9J0vBXPdFMf/cfJM80xilcWro3Yrx2qmRHi4C2vkY/1AmtTiPg9xrcuBWVqp04hiGCk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPdo7eQFHtSqsnlvKVPnYDNGEXG7JnYIorj3qWIesynU6KzU/6
+	vrpHxYav7mK6+XOoxfMIgxwmTV63c5Vdtp+wHOwLYJU51PvAy5yzNL9A
+X-Gm-Gg: AZFdTZe2gO4teryNeAZmetsGATYL9SziR4+hslwy35CAZARhmGK0HdM2OnA5ELkA4/6
+	2g3vOXZ0U8/188vMGd1WO3aWQrbS4EaAZcsmsxqYnNLjdrlobIUu+3/EzaM6QC+VF0MbzKwt/Ky
+	qudp1Xiihdhbglqf7vji6ojx8iNt330Rh4hvLnwbk3FBRLLCj3QuNwCHBMuaXFDHQnS19FeJ4nH
+	u45RoEd2KLQPDeIbq9MNTKnRG3Ii7is6rvVtRBItvvtgeGTxm6SSTWs+M+Kd2KE9hT2lZUkNfZD
+	XlB9l4reqWXO92EGJibAJsla8D7Fpi3Bb+KUTW43rOVhd7M6Mg+F/sDpsuwlz2BbsTE2QSkMByO
+	kBh4AnDB8cXjkENgDcy4jY271P/E7ZupywUeD3744+uGaABaC6OmXsVp3T7LBSJNNtAIfvxAXc8
+	2LJu1fxA8qOzC2qoNV74MI5H3BGcJfrvpbgjzChqeQ7l8q/7m3XiyQIYrZUdaeocpvCS3RkdStZ
+	pmU8JAsSzAJgdnEUTOa8Az1bY4ZotDKKir+yeWu3a6JKvO800D9sng7JNUjE8k6hEwOlccMlwNk
+	LgiEsRtpGLBa7TexcqZKNyhBpJpw+ga7esYsIcB/nCw=
+X-Received: by 2002:a05:7300:7315:b0:381:c532:3d88 with SMTP id 5a478bee46e88-389fc95358emr4900490eec.23.1797164289428;
+        Sun, 13 Dec 2026 04:18:09 -0800 (PST)
 Received: from vineet-kernel.. ([115.242.144.166])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm19914945eec.25.2026.12.13.04.18.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm19914945eec.25.2026.12.13.04.18.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:18:03 -0800 (PST)
+        Sun, 13 Dec 2026 04:18:08 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org,
@@ -85,9 +85,9 @@ Cc: linux-usb@vger.kernel.org,
 	dan.scally@ideasonboard.com,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/3] usb: gadget: configfs: change the strings of a language under gi->lock
-Date: Sun, 13 Dec 2026 12:17:21 +0000
-Message-ID: <20261213121723.416792-2-vineet789thakran@gmail.com>
+Subject: [PATCH v2 2/3] usb: gadget: uvc: look up the string id of an extension unit at bind time
+Date: Sun, 13 Dec 2026 12:17:22 +0000
+Message-ID: <20261213121723.416792-3-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213121723.416792-1-vineet789thakran@gmail.com>
 References: <20261213121723.416792-1-vineet789thakran@gmail.com>
@@ -102,100 +102,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-configfs_composite_bind() builds the string table of the gadget from
-the strings in strings/<langid>/, and function bind callbacks such as
-uvc_function_bind() then look strings up in it by their ids. Both run
-under gi->lock, but gadget_language_string_make() and
-gadget_language_string_drop() change the string list, the number of
-strings and the string ids without it. A string that is created or
-removed during a bind can therefore change the ids after the table has
-been built: a function that is linked to a string created at that point
-reads past the end of cdev->usb_strings, and one that is linked to a
-renumbered string gets the wrong one.
+When an extension unit is linked to a string in strings/<langid>/,
+uvcg_extension_allow_link() stores the id that the string has at that
+moment, and uvc_function_bind() later uses it as an index into
+cdev->usb_strings. String ids are not stable, however:
+gadget_language_string_drop() renumbers the remaining strings of the
+language when one is removed, and the usb_strings array is sized for
+the strings that exist at bind time. After another string of the
+language is removed, the stored id refers to a different string, or
+past the end of cdev->usb_strings, so bind reads out of bounds.
 
-Take gi->lock while changing the strings of a language. configfs calls
-make_item and drop_item with its subsystem mutex held, and no code path
-takes that mutex while holding gi->lock.
+Store a pointer to the linked string instead and read its current id at
+bind time. configfs does not allow the string to be removed while the
+link exists, and drop_link clears the pointer. Set the pointer under
+opts->lock, which drop_link and bind already hold when they use it.
 
-Fixes: 15a7cf8caabe ("usb: gadget: configfs: Support arbitrary string descriptors")
+Fixes: 08ddd71bf020 ("usb: gadget: uvc: Allow linking XUs to string descriptors")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
-    Tested in QEMU (arm64, KASAN, lockdep) with usbip-vudc and a test-only
-    msleep() after the strings snapshot in configfs_composite_bind(): one
-    loop binds and unbinds the UDC, another creates three strings and links
-    an extension unit to the third. Without this patch KASAN reports a
-    slab-out-of-bounds read in uvc_function_bind() (patches 2 and 3
-    applied); with it nothing is reported in about 440 binds.
+    Tested in QEMU (arm64, KASAN) with usbip-vudc: link an extension unit
+    to strings/0x409/xu_desc (id 5), remove two other strings (xu_desc
+    becomes id 3), then bind. KASAN reports a slab-out-of-bounds read in
+    uvc_function_bind() before this patch and nothing with it.
 
- drivers/usb/gadget/configfs.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ drivers/usb/gadget/function/f_uvc.c        |  4 ++--
+ drivers/usb/gadget/function/uvc_configfs.c | 10 ++++++++--
+ drivers/usb/gadget/function/uvc_configfs.h |  2 +-
+ 3 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index f3c03586cf1b5..6c1dc974a976a 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -862,21 +862,35 @@ static const struct config_item_type gadget_string_type = {
- 	.ct_owner	= THIS_MODULE,
+diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/function/f_uvc.c
+index c7ce2ce1d5db5..76cb5b8040301 100644
+--- a/drivers/usb/gadget/function/f_uvc.c
++++ b/drivers/usb/gadget/function/f_uvc.c
+@@ -781,9 +781,9 @@ uvc_function_bind(struct usb_configuration *c, struct usb_function *f)
+ 	 */
+ 	scoped_guard(mutex, &opts->lock) {
+ 		list_for_each_entry(xu, &opts->extension_units, list)
+-			if (xu->string_descriptor_index)
++			if (xu->string)
+ 				xu->desc.iExtension =
+-					cdev->usb_strings[xu->string_descriptor_index].id;
++					cdev->usb_strings[xu->string->usb_string.id].id;
+ 	}
+ 
+ 	/*
+diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
+index 8a54a227a770a..6e12be2450a93 100644
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -1112,6 +1112,7 @@ static int uvcg_extension_allow_link(struct config_item *src, struct config_item
+ 	struct config_item *gadget_item;
+ 	struct gadget_string *string;
+ 	struct config_item *strings;
++	struct f_uvc_opts *opts;
+ 	int ret = 0;
+ 
+ 	mutex_lock(su_mutex); /* for navigating configfs hierarchy */
+@@ -1125,7 +1126,12 @@ static int uvcg_extension_allow_link(struct config_item *src, struct config_item
+ 	}
+ 
+ 	string = to_gadget_string(tgt);
+-	xu->string_descriptor_index = string->usb_string.id;
++
++	opts = to_f_uvc_opts(src->ci_parent->ci_parent->ci_parent);
++
++	mutex_lock(&opts->lock);
++	xu->string = string;
++	mutex_unlock(&opts->lock);
+ 
+ put_strings:
+ 	config_item_put(strings);
+@@ -1148,7 +1154,7 @@ static void uvcg_extension_drop_link(struct config_item *src, struct config_item
+ 
+ 	mutex_lock(&opts->lock);
+ 
+-	xu->string_descriptor_index = 0;
++	xu->string = NULL;
+ 
+ 	mutex_unlock(&opts->lock);
+ 
+diff --git a/drivers/usb/gadget/function/uvc_configfs.h b/drivers/usb/gadget/function/uvc_configfs.h
+index 9391614135e93..8d9bfb70cfaef 100644
+--- a/drivers/usb/gadget/function/uvc_configfs.h
++++ b/drivers/usb/gadget/function/uvc_configfs.h
+@@ -181,7 +181,7 @@ struct uvcg_extension_unit_descriptor {
+ struct uvcg_extension {
+ 	struct config_item item;
+ 	struct list_head list;
+-	u8 string_descriptor_index;
++	struct gadget_string *string;
+ 	struct uvcg_extension_unit_descriptor desc;
  };
  
-+/*
-+ * The strings of a language are read by configfs_composite_bind() and the
-+ * function bind callbacks under gi->lock, so change them under it as well.
-+ */
-+static struct gadget_info *language_to_gadget_info(struct gadget_language *language)
-+{
-+	return container_of(to_config_group(language->group.cg_item.ci_parent),
-+			    struct gadget_info, strings_group);
-+}
-+
- static struct config_item *gadget_language_string_make(struct config_group *group,
- 						       const char *name)
- {
- 	struct gadget_language *language;
- 	struct gadget_string *string;
-+	struct gadget_info *gi;
- 
- 	language = to_gadget_language(&group->cg_item);
-+	gi = language_to_gadget_info(language);
- 
- 	string = kzalloc_obj(*string);
- 	if (!string)
- 		return ERR_PTR(-ENOMEM);
- 
-+	mutex_lock(&gi->lock);
- 	string->usb_string.id = language->nstrings++;
- 	string->usb_string.s = string->string;
- 	list_add_tail(&string->list, &language->gadget_strings);
-+	mutex_unlock(&gi->lock);
- 
- 	config_item_init_type_name(&string->item, name, &gadget_string_type);
- 
-@@ -889,16 +903,22 @@ static void gadget_language_string_drop(struct config_group *group,
- 	struct gadget_language *language;
- 	struct gadget_string *string;
- 	unsigned int i = USB_GADGET_FIRST_AVAIL_IDX;
-+	struct gadget_info *gi;
- 
- 	language = to_gadget_language(&group->cg_item);
-+	gi = language_to_gadget_info(language);
- 	string = to_gadget_string(item);
- 
-+	mutex_lock(&gi->lock);
-+
- 	list_del(&string->list);
- 	language->nstrings--;
- 
- 	/* Reset the ids for the language's strings to guarantee a continuous set */
- 	list_for_each_entry(string, &language->gadget_strings, list)
- 		string->usb_string.id = i++;
-+
-+	mutex_unlock(&gi->lock);
- }
- 
- static const struct configfs_group_operations gadget_language_langid_group_ops = {
 -- 
 2.43.0
 
