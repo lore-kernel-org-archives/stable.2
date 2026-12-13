@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797201783;
-	b=MHCpUrg68xe9/lJxYTYxPFJz66r4uGB1yKBky8SFt/kChS44MU0H2Bg4DwMTNVp8r4+Q
-	 +77vyU4GapRuYSKiL9M30F0V1tVod+Q8yHDhKOFYmk2qCZJbKsU4RKA1vgzK4CJ476pUa
-	 tvIw3wVW6V537z+MAjXYiutHPL39eXSDIMGwjFluLB6vJVUkBBw4Itpj+RLpfCTOgls/p
-	 w9FQbfBKjVh3dCWoX4Zhn2jJEDWm3pfyLEAVP1s0iQCLDpUt6jmiqYwg4rANjpmhdZjaL
-	 0OxAqBBPQtIYqmsV3qKMO0jUj8LKjd8O7U7GyGr0UJAPGYsM3WYaohZuDOAhfNrRqYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797201783;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UPWxEEqy8E0NJWqifzO2/Cdo6ELizgCKP2Lq4E7ZPww=;
-	b=5dBc42Edk5iKe3pkygUSVCfUEs91XNxvs8Ta/7TOPKzJ5VPPI3W6ciTe+QWZFVLehfVh
-	 g1v+q5mIJe8A+6fw9a6UZBiYLacnjm3W43WkqEIJ7FDgKMQBVQ5JSfCkpCryill2L5bp+
-	 JiR/1LUhIU1gT1tWOsoy8ZXXnxl7sG74rQ4QaWaskAwMOEFUCT5IPbOEdYUUUk1phYq1Y
-	 fZdi1H9pH4bd7ZNQCKzEghTQolmqI7DlgrzatN+HDDmtHmf/aOLs5lTkODT5xMz5myUQY
-	 O/pSDklXie7QxjW6hUuvuOeUyA120D0CdnX/y7+RlbmUK2z7XGKJjUFdXfAeDAiYhWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NisOdGg3;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797201882;
+	b=oImTyEzwyD9byv4V90Qzodb7mL56Ky5AezBA2s9azRf4a+xTi1F2eSph8WrjRJM35hEe
+	 IneJr8+E56W7wJkaYtP83H4L8n/cqx2QT3p1xizDVhL7upjVh4fxDl56mNUgCFcP4DMx8
+	 Rm7M+nfrea2sQ16b8keBqtWAtkYOA5ZxiOZadeQX5CX0W32YRjSl03+a0kEeSsWnrWjAU
+	 2LJcrtaVOwC3GYi5XUtfJ7FFuZ0r0dwIn4yDjsWIdrsVyFaCC36thY+AOmsa4UVuJij5b
+	 qYIOsVj+dc9hlMexzqHp8Y5xBCGMlUeMDeyQHqjnZVRL0EdTnCEQ6HmzaPiLK/W7GrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797201882;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
+	b=pOk8IxfqhXnWg5b7F7/kY7ZF64Er51S6OETsy/8hx7bw4T1woXaNyBED+2HJyQqQIVJU
+	 +/MTMvPnnpyjm/+FVr1M0ueskx2ehtakVSgQqfG8tMxSzINByGOqDogfpBWcjDyqXrfrj
+	 Tn75CiXl/FPXnbDRS5dO8BSJaK3xEyYXFYRhXO148ETeJ1jBUj5F611LrreH18qrrRiis
+	 Cc1KiBHq7x07u8RIbIRRpy1kB4Th7FscPVRfceF+N4OuA1ugo4PcMv/UYaiX1QP3jdmro
+	 jKonnnzBQt0JgIFqNIoCphKHmXu4EOoe7Q8I/JitnT6WYwx7V/8BsteO6AeuMf5OYcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKqPxlhI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9307D606A31D;
+	Sun, 13 Dec 2026 22:44:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKqPxlhI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797201882;
+	b=e5pSRHX9XJ7Eo7OJjK+KUtK0bJUXPZ49d3p77gdEprONJXWMVTmz464xzaCwXEhdgJno
+	 CM6v0XD2R6T1v2W3xYFvpqW7EbySCsz5RRe2Bx79iCy8EcI6XtFhMujVW6C2HRpoebtmj
+	 CGXsIreSClKbFRogYUGm+w4CNE2rlAekaM1RDm2DXa4VsV7O8Egk7Yny4/ycR8L1/oCcI
+	 e82WbV7/k9zIodnkKRlmu+hOf4hmnr5kYvwtoqcw20djufPYrRYzfpVaa8wPEOWT4+vtm
+	 Q7lN6NvOl2GiO4wfb1K3noYcdZlbDGOnGrVP/ngc4AqezYmYK6IwpH8OKPL5NLc/8MA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797201882;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
+	b=dzdmw0Je6TvbTAYrF7bqfAIPOSo07+paMxAHJdCi11uCjAT+241bHyZmbKg2r8uA9Sa+
+	 nYiykDIPNSOR7VbRouYaHn2UDJRq/vkF3GVkPLdPwQqhZXQuj6tWgb1SbEJXhXZLZ02o7
+	 bO9715oxcUhfpL/YB3r0HcS0raoLyZZIttXshsmjfehg2GeZK9e8xnkluYn++tFi2lAUK
+	 V3FqavUtFtkmtmTe01nRtTzX41KUEQa32uTx8u6Pq2ydm5EWP5Ei1h2yz4cxtMGJs12xn
+	 6ERi7uVW92mUGUG+N3l66/iC88QDUB0HYtN7PKKPDESe4rTOxf0lG5VgE4A5sddeixg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD77606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD77606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NisOdGg3
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5364d86f7f0so30854171cf.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:43:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797201781; x=1797806581; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UPWxEEqy8E0NJWqifzO2/Cdo6ELizgCKP2Lq4E7ZPww=;
-        b=NisOdGg3Dc1H3/7CpXkm570JC0efhVcSnL1YivVURiDmMM7UdluIbrz9tq+ZVt8G4O
-         gfWtDPniOd+3Q0VYCd+XLRBR0EKgNAPl4E98aN1z/aUNbm8H7birYO4xlKvRyOezN4PH
-         TqsM8xQNBu4BUg3cQ7uztrPGZB1SafEAklVvs6SZ57u/Eub0cz6JhJv5/K+fGtSzEDMa
-         tXrfMJG9M4mvnbb3H4rMpPZvwsd6xn8d5JUSKqXEgJi4mJ/WMM1YnYh5stbh2LXDSXaB
-         ZGtTyaKeMQXHLm5VOHwByKjD7hL1RZLiwKbzmhPujNY7LDnfJVFqWa+bB3fykiLzvh8Z
-         GdcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797201781; x=1797806581;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UPWxEEqy8E0NJWqifzO2/Cdo6ELizgCKP2Lq4E7ZPww=;
-        b=zZ1OkmDY90UNNh8sa+sFqrot67kQDM/IQ0gN2P61W7676gaXEwqQhpH6of3rsvfbVy
-         eo6ep6uNvMK+IeP7pSINZ6mEP9bfCTgiMPJLM5qA1hlkhuj6HlvX0eLBIhN34jN6lyjL
-         dkXqcKyZh3SRIQB05H4MownPStydTeN5Oc8OYdEH9zo3yzfS7SDG7cTlVWo/6zknw75i
-         Dl+WyZBZ1pk3c/cs7wUeZYauz4aKbL/NF3SsuiOdaR+EhC90yso+deoShYA4qrLwwFzB
-         gHWvUn3XXwRZx50q9rWoSGYiLcUQ8rnK6r3ZulBREBvZd44qD2uPkJ/kbV0SGmvWU1r9
-         bbxQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkQUuMoW8s3okMVOyrDaTg02GEFQ3EoVIWryGKheeGienfWkB2ox4pSgXWIPsx4AMlau6877c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+W12W1h+iuewveMFdhlUSVLvm7QBhpOvqjy8teEbvxNTzQhsi0
-	s6CHOAjRDYKe4x6k4RP8nJromhoJ7TrJF8iD0QqrYrcJxzkMoDG/6lKq
-X-Gm-Gg: AZFdTZc8w6nTI+6IrcuiXxkqEPLUJ46K1+uHELGmrCFFKwFC+paMoSDH6tC9ySI98UY
-	kZjlFq3ATn6QBdzyu729mm/JLwi5CLWM31uSbqYYnOuNxerCeyrZTA3e75HLvD73I9xaVW1NN5S
-	iJnJO+jKzspY2DLiaZ7RaN3WUoCE1I4+TC1eU9lw8e5cuoPNnIM2WWTO0pwZN5z8u97mYh6j6nC
-	/q0JgLTay6yxn9dTitrTDrleaz7+ffjZP9PJdtJ90QpwfDDYsgaQB3Ln2p4CtCOuOGq2RsK0gDc
-	iihReXmTVS2LZslIyQyJA9ub7m4FSdYRW2hAOL0bHPUUcEWvxdJ40VX4Pp0HnUywgNZ8DnXcibb
-	ZSYrE+lNj3iJzTGQBoTKfBlAnJD32uzoqIsKDrgp/WR3FaBlM9x+9ltQZx9mjg3Ao0LXo5yKJ+k
-	WxQTmsET0+Oo0E1GEEbacqSQz69PVQs75kBZMbKj4+zQR8kTlv91QXKHRicKVFav+ENIt8gEU2Z
-	y4sZZv85bRq9CdQSzpHmue60Z4yJoTq33HIlCpTqF0ApnxFseYFIb3Iqi84E6f6088FHMS7kP9G
-	17y7Vk7U8bF2EPmPAgcNCxSINoylKn+WmSgOdyxiorfEgKZC
-X-Received: by 2002:ac8:598b:0:b0:55d:385e:2817 with SMTP id d75a77b69052e-55ea9d8b9demr89946811cf.37.1797201781556;
-        Sun, 13 Dec 2026 14:43:01 -0800 (PST)
-Received: from [192.168.1.210] ([2600:4040:5e20:f100:d5ce:3ac3:9873:c6a3])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd43804sm25708551cf.10.2026.12.13.14.43.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:43:01 -0800 (PST)
-From: "Adam W. Willis" <return.of.octobot@gmail.com>
-To: Thinh.Nguyen@synopsys.com,
-	gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	konradybcio@kernel.org,
-	"Adam W. Willis" <return.of.octobot@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: dwc3: gadget: Don't let error recovery race with suspend
-Date: Sun, 13 Dec 2026 17:42:28 -0500
-Message-ID: <20261213224228.2070903-1-return.of.octobot@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 7C7971F00936;
+	Sun, 13 Dec 2026 22:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797201882;
+	bh=NfvhmSTMLLuaj3KX9SJ/i7fAEqPCEi7/bTIVljI3SSA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kKqPxlhIhoUeFnlvEw211UYE1BJoeYiU/qJ1pYLMa7ofslSMxEVDp6+ASqpIspwj4
+	 JAR3357czaN1cEFU3RiAGVll+meLX0NFDHY2hYyz2dg5t6MkH+Fkp3Fq/LBKs/gAQX
+	 oCdPGhpgag/TAiNb15V9q0Rh4G5DIGKMbQd2aq527OjJJ/FChwl5NbqsGnSvaA2P2L
+	 1eW1meM/J2rx+MOhrlwDmnX6pGweNf/raV0cWzNGlbxZKwYZ1P9X88fxed1+xTh2S2
+	 xgtbBvQq2lIQtkGczdhgQ43xoBESbqGWimWvuqvS0+9T+nIG1k04bDnC0Oq/zMxJmi
+	 5M64XFafymtqQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CCECD53717;
+	Sun, 13 Dec 2026 22:44:40 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 23:44:41 +0100
+Subject: [PATCH] drm/msm/dsi/phy: Unprepare iface clock across system
+ suspend
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,203 +83,240 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANgfH2sC/yXNUQrCMBCE4auUfXbBpFCqVxEfYnZiV5tasipK6
+ d2N+vjB8M9ChqIw2jcLFTzV9DZVuE1DcQjTGaxSTX7rO+ddy1IyZ8sspjwPbzavMtZVChEcxyv
+ 3Ke0AkS70LdXMXJD09bs4HP+2x+mCeP92aV0/tIFpKoQAAAA=
+X-Change-ID: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797201880; l=6227;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=pS3L1m0h3Mk3eV8DHYmP0YtsKOK7iHUx7OcfeCotE4o=;
+ b=g7s792iMhwhoL3XJ3cxsYGqKnP09t5XGTZytjQNrj9eg6YXeuRt0+QeFf7JFoCxjqxC31Cw8y
+ clyO6TeP8i+AxeIsR3AUMWqa8SE20abNYD3wF50BkmMrP6T+QBynfPm
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-dwc3_err_recovery_work() stops and restarts the controller without holding
-a runtime PM reference, and dwc3_gadget_suspend() doesn't take
-connect_mutex. A runtime suspend can power the controller down while the
-work is still accessing it.
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-An End Transfer timeout during a disconnect is enough to get there: the
-timeout schedules the work, and the disconnect is followed by a runtime
-suspend. On a Pixel 11 Pro Fold, where the glue driver's runtime suspend
-resets and powers off the controller, this hard-reset the SoC twice.
+Commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue") moved
+the DSI PHY "iface" clock to pm_clk so CCF runtime PM toggles it before
+PLL clock operations without acquiring prepare_lock.
 
-When the work finishes first, the phone survives, but the recovery fails
-and leaves DWC3_ERR_UNRECOVERABLE set. The gadget then refuses every
-request until reboot:
+Because pm_clk_add() prepares the clock at probe and pm_clk_suspend() only
+calls clk_disable(), the iface clock stays prepared across system suspend.
+On Qualcomm RPMh platforms (such as SM8750), disp_cc_mdss_ahb_clk descends
+from bi_tcxo, so keeping it prepared pins RPMh xo.lvl at 3 throughout
+s2idle and blocks XO shutdown and deep sleep states.
 
-  dwc3 a210000.dwc3: end transfer failed: -110
-  dwc3 a210000.dwc3: end transfer failed: -110
-  dwc3 a210000.dwc3: Unable to recover the controller
+Manage the iface clock directly instead of using pm_clk:
+- Prepare iface_clk once at probe (with a devm cleanup action) and keep
+  runtime PM callbacks spinlock-only (clk_enable()/clk_disable()) so CCF
+  provider runtime PM cannot deadlock on prepare_lock.
+- In LATE_SYSTEM_SLEEP_PM_OPS, call pm_runtime_force_suspend() and
+  unprepare iface_clk on suspend, and re-prepare it before
+  pm_runtime_force_resume() on resume.
 
-Hold a runtime PM reference across the recovery, and skip it when the
-controller is suspended or suspending. Take connect_mutex in
-dwc3_gadget_suspend() and clear the error state there: the controller has
-just been stopped and is initialized again on resume, which is all a
-recovery would do.
+Tested on OnePlus Pad 3 (SM8750): bi_tcxo drops to zero prepared consumers
+(xo.lvl=0) during s2idle across repeated suspend/resume cycles.
 
-Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
-Fixes: 61575534fb05 ("usb: dwc3: gadget: Recover from End Transfer timeout")
+Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude Mythos 5.2 <noreply@anthropic.com>
-Signed-off-by: Adam W. Willis <return.of.octobot@gmail.com>
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
-This is the suspend side of Thinh's question on Konrad's series [1]. The
-mutex alone isn't enough: a work item that starts after the suspend still
-touches a powered-down controller, hence the PM reference. It applies on
-its own and doesn't conflict with that series.
+Tooling note: AI assistance was used during root-cause audit and patch
+drafting; all changes, cross-config build checks, and runtime s2idle
+verification on OnePlus Pad 3 (SM8750) were reviewed and verified by me.
+---
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 94 +++++++++++++++++++++++++++++++----
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h |  2 +
+ 2 files changed, 85 insertions(+), 11 deletions(-)
 
-Tested on a Pixel 11 Pro Fold running 6.12.121 with Google's out-of-tree
-dwc3-google glue; only compile-tested on usb-linus. The test toggles USB
-data off and on through the role switch, with adb traffic and CPU load.
-Over 150 cycles, 27 hit the End Transfer timeout, 13 of those failed to
-recover, and all reconnected. Without the patch the gadget was dead after
-the first failed recovery, at cycles 10 and 15 of two shorter runs.
-
-A failed recovery still spends about 3.4 s polling DSTS.DEVCTRLHLT on a
-controller whose cable is gone. Would it be better not to schedule the
-recovery once the disconnect has been seen?
-
-The analysis, the patch and the test scripts were written with an AI
-assistant (Claude). I ran the tests on my own device and reviewed the
-result.
-
-[1] https://lore.kernel.org/linux-usb/axNb5k_VJ8ZQp301@vbox/
-
- drivers/usb/dwc3/core.h   |  4 +--
- drivers/usb/dwc3/gadget.c | 63 ++++++++++++++++++++++++++++++++++-----
- 2 files changed, 58 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 267c922ca1..456b32e45a 100644
---- a/drivers/usb/dwc3/core.h
-+++ b/drivers/usb/dwc3/core.h
-@@ -1022,7 +1022,7 @@ struct dwc3_glue_ops {
-  * @ep0_in_setup: one control transfer is completed and enter setup phase
-  * @lock: for synchronizing
-  * @mutex: for mode switching
-- * @connect_mutex: for the pull-up and err_recovery_work
-+ * @connect_mutex: for the pull-up, the suspend and err_recovery_work
-  * @dev: pointer to our struct device
-  * @sysdev: pointer to the DMA-capable device
-  * @xhci: pointer to our xHCI child
-@@ -1217,7 +1217,7 @@ struct dwc3 {
- 	/* mode switching lock */
- 	struct mutex		mutex;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index a14e71d8c..ef3ecaf99 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -3,9 +3,9 @@
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
  
--	/* serializes pull-up run/stop vs error recovery */
-+	/* serializes pull-up run/stop and suspend vs error recovery */
- 	struct mutex		connect_mutex;
++#include <linux/clk.h>
+ #include <linux/clk-provider.h>
+ #include <linux/platform_device.h>
+-#include <linux/pm_clock.h>
+ #include <linux/pm_runtime.h>
+ #include <dt-bindings/phy/phy.h>
  
- 	struct device		*dev;
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index c7d82a2550..c431e1650c 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -4838,11 +4838,36 @@ static void dwc3_err_recovery_work(struct work_struct *work)
+@@ -610,6 +610,16 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
+ 	return -EINVAL;
+ }
+ 
++static void dsi_phy_unprepare_iface_clk(void *data)
++{
++	struct msm_dsi_phy *phy = data;
++
++	if (phy->iface_prepared) {
++		clk_unprepare(phy->iface_clk);
++		phy->iface_prepared = false;
++	}
++}
++
+ static int dsi_phy_driver_probe(struct platform_device *pdev)
  {
- 	struct dwc3 *dwc = container_of(work, struct dwc3, err_recovery_work);
- 	unsigned long flags;
-+	bool stale;
- 	int ret;
+ 	struct msm_dsi_phy *phy;
+@@ -682,18 +692,25 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
  
--	/* serializes against dwc3_gadget_pullup() */
-+	/*
-+	 * The recovery stops and restarts the controller, so the controller
-+	 * must stay powered for all of it. Leave a controller that is
-+	 * suspended, or on its way there, alone: the suspend stops it and the
-+	 * resume initializes it again.
-+	 */
-+	if (IS_ENABLED(CONFIG_PM) && pm_runtime_get_if_active(dwc->dev) <= 0) {
-+		spin_lock_irqsave(&dwc->lock, flags);
-+		if (dwc->err_state == DWC3_ERR_RECOVERY)
-+			dwc->err_state = DWC3_ERR_NONE;
-+		spin_unlock_irqrestore(&dwc->lock, flags);
-+		return;
-+	}
+ 	platform_set_drvdata(pdev, phy);
+ 
++	phy->iface_clk = devm_clk_get(dev, "iface");
++	if (IS_ERR(phy->iface_clk))
++		return dev_err_probe(dev, PTR_ERR(phy->iface_clk),
++				     "Unable to get iface clk\n");
 +
-+	/* serializes against dwc3_gadget_pullup() and dwc3_gadget_suspend() */
- 	mutex_lock(&dwc->connect_mutex);
- 
-+	/* A suspend since the error has already stopped the controller */
-+	spin_lock_irqsave(&dwc->lock, flags);
-+	stale = dwc->err_state != DWC3_ERR_RECOVERY;
-+	spin_unlock_irqrestore(&dwc->lock, flags);
-+	if (stale) {
-+		mutex_unlock(&dwc->connect_mutex);
-+		pm_runtime_put(dwc->dev);
-+		return;
-+	}
++	ret = clk_prepare(phy->iface_clk);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "Unable to prepare iface clk\n");
 +
- 	ret = dwc3_gadget_soft_disconnect(dwc);
++	phy->iface_prepared = true;
++	ret = devm_add_action_or_reset(dev, dsi_phy_unprepare_iface_clk, phy);
++	if (ret)
++		return ret;
++
+ 	ret = devm_pm_runtime_enable(dev);
+ 	if (ret)
+ 		return ret;
  
- 	dwc3_disconnect_gadget_sleepable(dwc);
-@@ -4870,19 +4895,20 @@ static void dwc3_err_recovery_work(struct work_struct *work)
- 		if (ret)
- 			goto err_unrecoverable;
- 	}
--	mutex_unlock(&dwc->connect_mutex);
+-	ret = devm_pm_clk_create(dev);
+-	if (ret)
+-		return ret;
 -
- 	spin_lock_irqsave(&dwc->lock, flags);
- 	dwc->err_state = DWC3_ERR_NONE;
- 	spin_unlock_irqrestore(&dwc->lock, flags);
-+	mutex_unlock(&dwc->connect_mutex);
-+	pm_runtime_put(dwc->dev);
- 	return;
- 
- err_unrecoverable:
- 	dev_err(dwc->dev, "Unable to recover the controller\n");
--	mutex_unlock(&dwc->connect_mutex);
- 	spin_lock_irqsave(&dwc->lock, flags);
- 	dwc->err_state = DWC3_ERR_UNRECOVERABLE;
- 	spin_unlock_irqrestore(&dwc->lock, flags);
-+	mutex_unlock(&dwc->connect_mutex);
-+	pm_runtime_put(dwc->dev);
+-	ret = pm_clk_add(dev, "iface");
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
+-
+ 	if (phy->cfg->ops.pll_init) {
+ 		ret = phy->cfg->ops.pll_init(phy);
+ 		if (ret)
+@@ -710,8 +727,63 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
+ 	return 0;
  }
  
- /**
-@@ -5040,8 +5066,12 @@ EXPORT_SYMBOL_GPL(dwc3_gadget_exit);
- 
- int dwc3_gadget_suspend(struct dwc3 *dwc)
- {
-+	unsigned long flags;
- 	int ret;
- 
-+	/* Serialize against dwc3_err_recovery_work() */
-+	mutex_lock(&dwc->connect_mutex);
++/*
++ * DSI PHY is a clock provider whose PLL clocks trigger runtime PM on this
++ * device under CCF's prepare_lock. Keep runtime PM callbacks spinlock-only
++ * and drop the prepare count only across late system suspend so parent RPMh
++ * clocks such as BI_TCXO can enter low-power states during s2idle.
++ */
++static int dsi_phy_runtime_suspend(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
 +
- 	ret = dwc3_gadget_soft_disconnect(dwc);
- 	/*
- 	 * Attempt to reset the controller's state. Likely no
-@@ -5050,12 +5080,31 @@ int dwc3_gadget_suspend(struct dwc3 *dwc)
- 	 */
- 	if (ret && dwc->softconnect) {
- 		dwc3_gadget_soft_connect(dwc);
--		return -EAGAIN;
-+		ret = -EAGAIN;
-+	} else {
-+		dwc3_disconnect_gadget_sleepable(dwc);
-+		ret = 0;
- 	}
- 
--	dwc3_disconnect_gadget_sleepable(dwc);
-+	/*
-+	 * The controller was stopped above, and it is reset before it runs
-+	 * again: just now if the suspend is refused, by the resume otherwise.
-+	 * That is all an error recovery does, so a pending one has nothing
-+	 * left to do. The resume also initializes the core again, which gives
-+	 * a controller that could not be recovered a new start.
-+	 */
-+	spin_lock_irqsave(&dwc->lock, flags);
-+	if (!ret) {
-+		dwc->err_state = DWC3_ERR_NONE;
-+		dwc->err_recovery_count = 0;
-+	} else if (dwc->err_state == DWC3_ERR_RECOVERY) {
-+		dwc->err_state = DWC3_ERR_NONE;
++	clk_disable(phy->iface_clk);
++
++	return 0;
++}
++
++static int dsi_phy_runtime_resume(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++
++	return clk_enable(phy->iface_clk);
++}
++
++static int dsi_phy_suspend(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++	int ret;
++
++	ret = pm_runtime_force_suspend(dev);
++	if (ret)
++		return ret;
++
++	if (phy->iface_prepared) {
++		clk_unprepare(phy->iface_clk);
++		phy->iface_prepared = false;
 +	}
-+	spin_unlock_irqrestore(&dwc->lock, flags);
- 
--	return 0;
-+	mutex_unlock(&dwc->connect_mutex);
 +
-+	return ret;
- }
++	return 0;
++}
++
++static int dsi_phy_resume(struct device *dev)
++{
++	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
++	int ret;
++
++	if (!phy->iface_prepared) {
++		ret = clk_prepare(phy->iface_clk);
++		if (ret)
++			return ret;
++		phy->iface_prepared = true;
++	}
++
++	return pm_runtime_force_resume(dev);
++}
++
+ static const struct dev_pm_ops dsi_phy_pm_ops = {
+-	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
++	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend, dsi_phy_resume)
+ };
  
- int dwc3_gadget_resume(struct dwc3 *dwc)
+ static struct platform_driver dsi_phy_platform_driver = {
+@@ -719,7 +791,7 @@ static struct platform_driver dsi_phy_platform_driver = {
+ 	.driver     = {
+ 		.name   = "msm_dsi_phy",
+ 		.of_match_table = dsi_phy_dt_match,
+-		.pm = &dsi_phy_pm_ops,
++		.pm = pm_ptr(&dsi_phy_pm_ops),
+ 	},
+ };
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index f5d3e806f..376f0e9e6 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -96,6 +96,7 @@ struct msm_dsi_dphy_timing {
+ 
+ struct msm_dsi_phy {
+ 	struct platform_device *pdev;
++	struct clk *iface_clk;
+ 	void __iomem *base;
+ 	void __iomem *pll_base;
+ 	void __iomem *reg_base;
+@@ -123,6 +124,7 @@ struct msm_dsi_phy {
+ 	struct clk_hw_onecell_data *provided_clocks;
+ 
+ 	bool state_saved;
++	bool iface_prepared;
+ };
+ 
+ /*
 
-base-commit: 31c91301ab1b102861bc7e7ee422d88fa246b483
--- 
-2.53.0
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261213-drm-msm-dsi-phy-s2idle-iface-clk-8ff9eedd6a83
+
+Best regards,
+--  
+Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
 
