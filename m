@@ -1,76 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797162022;
-	b=wsSp9UepxiOO8keh4k+dSmnDZmCdgsPMOaOcWuQx4W6/UoWzgZHBHxSL35QpP7u6v5/p
-	 oQaImDYaftBaVccJNPvBJy1mP6gcR0LOP9A2Zvz+29SjyoAHrkqxIUa94HQM4VyhHta5k
-	 bCciJy4/RizDMldlCuoCUpnR61qVZT4hpW+OptevYdiNORj80IBpYMSwMRUyxZ3RB1pPO
-	 AllJt3/WCz1XJ9WhfWVUJqyCkBGpT4I9MvGQO1CropS0a1TthsTsT75OYI9RuwNHxEdcB
-	 Q5JCLtwUuQ/B1MH8bkhJoz53SMfmlrloSAkGtYp9eFLH4cX1Buzqb7zXdptdiKb8XGw==
+	t=1797163336;
+	b=2OgjtLEu5d9FBY+ytt26zgdkZG6ISaJuf1tipPHKfOy3e0cSKwAOMwvgRGxyKn5yBWj5
+	 6Pb1984btL353CClZq0DIZXl+kwN7eVirKt1Tz6SKVrHDcJMIg3H7TusXsNgMcyFr/pQi
+	 /o4XPh9Q9CA9eokb5lC8MFb3Scf5NaphAUbnwm/M06yfp1I9asOqkI7nvzI120w1LUf/f
+	 3bCMjRbhnQe1eEVmINU4iwdzM2+qRThoHt+01QWLwAduY8fLXJTVMSglTeZD8WRwpCIsa
+	 bmeX7GrYYK6AUJ22Xy8jhDmXncOC6axvIn0UI6EburqgNgQcDnn25U4KY6EHHObZwNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797162022;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=VfcFlG3I5VG9XWDkCRCB2Drgyx3lmGyGe7RxI9ysqHw=;
-	b=18Ipa2EU9aNHXbYooIltSk8Asy2J+jG+N6OGsUKUyYWKxhOxyK9Lsn67aMCSEcF0cy19
-	 9N+21pdd7+f8a4EQYB2L0mdYRvYZGkSk0YMy5OgDoiszNJBC3NVS79qd5kNMEnQC3w16n
-	 YD6/qkpsyoXsYn8E4pAMhghIYg+EucThP4Gp7cPC06w4TqQ4lcCjLE+XEHtGxh/9owJW3
-	 VrfiT0bK0MQKG+EPGJPMzKatofqHJotyoA3tIJkkSqiF9DO+SM/X4vb0OJggM768QhbU3
-	 mtJfRv+LNTYvJXFGJ8A+hPD6IHfAt8+hydqAVDUcDnffisXR4HHLqXUpQu0+FoZFfZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cCCDCCjRArF2w5BfeXjwgHpnF0zrxIPpxdXI7SZhYGc=;
+	b=AnVBVjv7Y8Mxrfkg4M6+yK5fhEJiPoE6IzKAq5WPlc+hjRjNy7X/yn4ck7tFZYqxPySf
+	 yb3hTOU9oReMIRLolgZ89jtVw+hawO1ccuC1rlcNOo/yIbglwqLLAxWEwMB9xR8tNXBl6
+	 Bpvtcht7pH1X/mxQo3KQffm2PXMeJuvAQxLtHiW0Pv5TVJDn3m4W3K4li50njiEyAieRt
+	 Oftx0DucBsfZVxSpW4NtG4VhH6F+21XA1yBnFwrCKRlwLvowYxMIY5qS9HE+nYUtOpbGc
+	 8yDwnR6E+/hwjVMn+ViU+aMjv2jFDs3p2d5DPMOCjJT7VCxcUkv8QmLaKVLVa4Gx3Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CewjnbD5;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZErxeob4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26EC1606A31D;
-	Sun, 13 Dec 2026 11:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26EC1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0666606A31D;
+	Sun, 13 Dec 2026 12:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CewjnbD5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797162022; x=1828698022;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=VfcFlG3I5VG9XWDkCRCB2Drgyx3lmGyGe7RxI9ysqHw=;
-  b=CewjnbD5QebGDzgHEv41TFiRRhVRaPKHbcTmwzWKRwfIjxdqPkGyVy+T
-   IrjC5o4BU8h78lFP1Wu4lHSbbwwo9dtVk5Fthtq3zf3V6u7RRX5HRK67X
-   X/bNG1530qdwD1aZcQN+UPhRUj0nH5qhiLaq120CKqNaS6vLBcihYzW1a
-   eHuXeDTqsMIPt7qy31zOyOvSFoacn/UO+M1Iyp2SmCcgPDuJgHHCMocyX
-   hKv9aaDf5U3wNh5TiJ+p0l3kJiMnzNjNl9We1zGAiMC98SpjbtKG5PxSU
-   +ipIJGqgO/7aGqR/fmKWBxNlE9HfzHOaM4L+/+QPCB6O8IGt+zquhe5kC
-   g==;
-X-CSE-ConnectionGUID: e6QsKfCwRlih5c46vJPauw==
-X-CSE-MsgGUID: k2K/pOXRRMOm1HL8LMqErA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6100335"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6100335"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:40:21 -0800
-X-CSE-ConnectionGUID: G0xE9ZAfQs60r/vTtv+OIg==
-X-CSE-MsgGUID: UdxiPzN/TAmc6iJZlPO7FA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16814465"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:40:19 -0800
-Date: Sun, 13 Dec 2026 13:40:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
-	andy@kernel.org, linux-iio@vger.kernel.org,
-	petre.rodan@subdimension.ro, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data
- fails
-Message-ID: <ax6EIT5BAMpcIOEl@ashevche-desk.local>
-References: <20261213104937.232440-1-vineet789thakran@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZErxeob4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5B21F01562;
+	Sun, 13 Dec 2026 12:02:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797163336;
+	bh=cCCDCCjRArF2w5BfeXjwgHpnF0zrxIPpxdXI7SZhYGc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZErxeob4mdveqUfYr4zphRfO2dYt5lqiMxsdSsKby9IvsjvRSvaPRYedV5N6CjOsS
+	 /WlFAVgIiy8yGIlB+2zzxsdahpzyIDgUnXF+A7VVDea6E/lzAtso6CWugtyg7foU+v
+	 MBYrQuVlwCx5yQZE8G1wtCtd82hIjcbdPrjEcX5Ib5lp9nttkB7pLiCn9JHySznYhn
+	 fJWYWxl8vOvUbUjBEILaGkzhy7krc6cP3g5/p+BvRvC9+i/t9k7fBsV30GhbBmWne+
+	 3gmXhf1E3znPb3rSMbVlTAqIw3g1WRsRN1QBt0OGvkD3pmCwn30AeHjbRHZdoEd9YF
+	 P5VEwlewDwE2Q==
+Subject: Re: [PATCH net] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+From: netdev-bot+sashiko@kernel.org
+To: alchark@flipper.net
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ roger.chen@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 12:02:14 +0000
+Message-ID: <179716333487.3136.9692203465452128309@kernel.org>
+In-Reply-To: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+References: <20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,40 +65,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213104937.232440-1-vineet789thakran@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sun, Dec 13, 2026 at 10:49:37AM +0000, Vineet Thakran wrote:
-> If regmap_bulk_read() fails, bma220_trigger_handler() returns IRQ_NONE
-> without calling iio_trigger_notify_done(). The trigger's use_count then
-> never drops back to zero, so iio_trigger_poll() and
-> iio_trigger_poll_nested() ignore every later trigger event, and buffered
-> capture stops after a single failed bus read.
-> 
-> Skip pushing the sample on error, but still notify the trigger and
-> return IRQ_HANDLED, as the handler did before the conversion to regmap.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Are you sure? Which HW did you test this on?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> ---
-> 
-> Notes:
->     This is the same bug as the vl6180 one fixed in
->     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
+- [High] The fix covers only one stmmac platform glue driver, but the
+  root cause it names is common to all of them.
+- [Medium] rk_gmac_shutdown() closes the interface on every shutdown
+  transition, including SYSTEM_POWER_OFF.
 
-Really?! I see the crucial difference.
+--
 
->     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
->     BMA220 hardware.
+net: stmmac: dwmac-rk: Stop the DMA on shutdown
+
+This adds a .shutdown callback to the Rockchip stmmac glue driver. The
+callback detaches the netdev and closes it if it is running. The aim is
+to stop the GMAC receive DMA before kexec hands memory to the next
+kernel.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 01fec12aa16af..8cdcad7887e31 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+
+[ ... ]
+
+> @@ -1789,6 +1791,18 @@ static int rk_gmac_probe(struct platform_device *pdev)
+>  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+>  }
+>  
+> +static void rk_gmac_shutdown(struct platform_device *pdev)
+> +{
+> +	struct net_device *ndev = platform_get_drvdata(pdev);
+> +
+> +	/* Stop the DMA before kexec hands its buffers to the next kernel */
+> +	rtnl_lock();
+> +	netif_device_detach(ndev);
+> +	if (netif_running(ndev))
+> +		dev_close(ndev);
+
+[Severity: Medium]
+
+This closes the interface on every shutdown, including SYSTEM_POWER_OFF.
+Could that break PHY-based Wake-on-LAN from poweroff?
+
+rk_gmac_suspend() keeps the PHY powered when device_may_wakeup() is true,
+so WoL is a supported setup on this driver. Before this patch, poweroff
+left a PHY armed with "ethtool -s ethX wol g" alone.
+
+The shutdown path now does this:
+
+rk_gmac_shutdown()
+  dev_close()
+    stmmac_release()            /* via ndo_stop */
+      __stmmac_release()        /* phylink_stop(), MAC and DMA stopped */
+      phylink_disconnect_phy()
+        phy_detach()
+          phy_detach_internal()
+            phy_device_reset(phydev, 1);
+
+If the board DT describes a PHY reset GPIO, the PHY is left held in reset
+and loses its WoL configuration. This only affects PHY-based WoL. MAC PMT
+was never armed at shutdown before this patch.
+
+dwmac-motorcomm already handles this case in motorcomm_shutdown():
+
+	wake = system_state == SYSTEM_POWER_OFF && netif_running(ndev) &&
+	       (spriv->wolopts & WAKE_MAGIC) && device_may_wakeup(&pdev->dev);
+
+Should this callback check system_state or the WoL configuration too? That
+would stop the DMA for kexec and reboot but keep the wake path armed for
+poweroff.
+
+> +	rtnl_unlock();
+> +}
+
+[Severity: High]
+
+The commit message gives the cause as "nothing else on the platform bus
+stops the controller". Doesn't that apply to every stmmac platform glue
+driver, and not only to dwmac-rk?
+
+Neither stmmac_platform.c nor stmmac_main.c has a shutdown helper. The
+shared probe path only registers a devm remove action, and devm actions
+do not run at shutdown:
+
+stmmac_platform.c:devm_stmmac_pltfr_probe() {
+	ret = stmmac_pltfr_probe(pdev, plat, res);
+	...
+	return devm_add_action_or_reset(&pdev->dev, devm_stmmac_pltfr_remove,
+					pdev);
+}
+
+Under drivers/net/ethernet/stmicro/stmmac/, dwmac-sun8i is the only other
+platform glue driver with a shutdown hook. sun8i_dwmac_shutdown() only
+calls sun8i_dwmac_exit(). It does not close the netdev or stop the DMA.
+dwmac-motorcomm also has a shutdown hook, but it is a PCI driver.
+
+So dwmac-generic, imx, meson8b, qcom-ethqos, stm32, socfpga, starfive,
+tegra, mediatek, thead, sun8i and the other glue drivers can still have RX
+DMA writing into the next kernel's memory after a kexec without ifdown.
+
+rk_gmac_shutdown() has no Rockchip-specific code. Would a common
+stmmac_pltfr_shutdown() in stmmac_platform.c, which glue drivers can set
+as their .shutdown, be a better fit than a per-driver callback?
+
+If limiting the fix to Rockchip is intentional, could the commit message
+say why, given the Cc: stable tag?
+
+>  static const struct of_device_id rk_gmac_dwmac_match[] = {
+>  	{ .compatible = "rockchip,px30-gmac",	.data = &px30_ops   },
+>  	{ .compatible = "rockchip,rk3128-gmac", .data = &rk3128_ops },
+
+[ ... ]
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f%40flipper.net
