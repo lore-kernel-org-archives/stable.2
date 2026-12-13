@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196138;
-	b=Bc+rm7PjvR8GUSwjFrIfnPSAaKnMLPG1H56cc5UEgBBrQrSSHuBvGwlb47oNFBSoKp0D
-	 kT6TCxyNnztrhh+a3JSwV5INr4eO2klrHvHFl29IfDbgTJZnu1qxargWRuvhBM949oXJG
-	 25trjuC0aRgcCWo2uuLjylR+Afd9PK+Y6bN2FftFlRM0fiOl17LPHtdbVBOOK9t+3xGD5
-	 ChytPV1/1LJKrKQB0rjCExa4wnasJQQP5e7WM7mxojxkvsDJJw6OLLOseUkXjQS/64TFT
-	 g602vDvi95ShxHOh7zzIItPN+Xm37v9jbsCFWmxL925O6UlE1Jcifeevt+jg7r4Fi7Q==
+	t=1797196198;
+	b=hIhOmLPS4VhxqK6Vtbf7CGBkQzXATKQfDuCfymrP192HPyFkmKbYeSRBobCrFKfcxQ8u
+	 T2OdiP+bY7Gaz/NyzpYUXKhJjhU5J9kQ3O+76q9+Nv+gUSpDp7lPdKV5Hk1zmKQCNaaBS
+	 k0N4sOdRvI81hR7xRmS5MXfk7J84H8/UiYxElHdOAtn5vnPAeapXOH5bYneW73x0lqTos
+	 E0cyZIOsBD/ySPrAKjdVHxqTTyBg3yu6x9SbHE+9CWVJDZQKYHB+tMo6MCO3TGHbq3d3Q
+	 m938S8HBzFHAjMNa2SQ8DsJYZfvUvVPnrXIlGz47ghKwCNnM9YTWmfRDk3lPQ8eS1GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196138;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=+MpEUJKaTz+4t+xGPKmQg4bqpPLdYZqgyKhpShb/tbI=;
-	b=SrFgctvi+iRyC5YAHoZ2oaBvrEp+UcjjrGj401m8dBqlqHR2SORwXdouSonXBAV0bAPg
-	 nRXT6avWJczZn218rEJUKHgInM1rdkmh0pZFnpJwLvSf6eUp9lFvxg14NOA6fmcciLHfR
-	 dcCwkv1JvF7tn+CZEd3CKRr9HUyEPmSoJP8mV61a8UFgP3ZhPByGN4wnKq3/9cIdormL2
-	 Vo+bj0elcpGGTNT7b9EUnJY2s6toCzG1Xe1BtaSGGS56yQ7imKz73M39aBvYBPg1DUlsI
-	 DA8SGucWG97922FSJd3lbJwb/xLH+cvPNVN+HLAi4H2x2HnhD15IfEfEhYalmTmaD+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196198;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
+	b=V1abfOPwD2VQQch0fy2j0TQQaqnHOwtNa63euncsG5fECWVgRFzBof24y+xkcRPC1MRT
+	 AWbf25dWHMrm6hb8ZEFpYefS5nQNr73wA5fE5mdd2J3d/Nuwnv8OwVudNsptwRlPUFNFl
+	 zO+cQF4pqo8SwNMkmp1kGHiC/oMF02mqCQUMae8U9dp2EFiMYRP/tccotfa3/dU+7F37A
+	 bv5G2Of78Pmw5uSd1U4v8eErOtpu9Fk6o0fPi80LlbkJuRAViRzWXat9sluIAQW9z1PcN
+	 ybxAOipijL//vqfZlio4/e9+yOZwwU2pZUcnM1IFWkZ1BtUUwqn67BhRXUUyEFD148g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cyber.gouv.fr;
-	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
-	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=hGORlDry;
-	arc=none smtp.remote-ip=51.159.188.251
-Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4Tsdozh;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CDF606A31D;
-	Sun, 13 Dec 2026 21:08:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31CDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4831606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4831606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=hGORlDry
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=oss.cyber.gouv.fr; s=default; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Sender:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References;
-	bh=+MpEUJKaTz+4t+xGPKmQg4bqpPLdYZqgyKhpShb/tbI=; b=hGORlDry4QGXL5t14U8QlzzSzx
-	7uYl8WN6M9Zn8w0Qf3I1o2tKP0UN+nBsy4fJFXnntRVGCDxwcQthUhYB6cfez0wnDxFoLbvRNiBO3
-	RfGhU6ri2+KvSMQ71kj0VnghzUzjviAPWMuGqFbbynuWpNQ5QfpJ835LIXj+2mzzpwZepIu1Qmive
-	EprLJ/CX+fr5xJnt0prVCRoTm+G45opcAhHejf5k6RkaCbnVE2bzZCX/2DDn8WCqZN0InvWoYO/k5
-	M5YaEhoL4+DpL+eLJYhI+Rpoh5XZjDIEkA+McMFur1W/rhnEk2JoaL8UmGdYG9NKq3R8ET641ro50
-	/QgpYTDw==;
-Received: from [151.115.150.205] (port=39006 helo=gepetto..)
-	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <Jeremy.Jean@oss.cyber.gouv.fr>)
-	id 1xcqoQ-0000000Bs6X-46BA;
-	Sun, 13 Dec 2026 22:08:55 +0100
-From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4Tsdozh
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1207146b3a.2
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:09:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797196197; x=1797800997; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
+        b=m4TsdozhGwdE+omjpEh4ohA3vogLSzVLgnM7qo3lPVIolSNsLfOlcr6g3HK/23R2Dp
+         NSl6qvAuFoH/6OUh9Ew3NZqtfGgC/8fB8yxCagY9gzgJjAMNvystNFbna8PLJQ0T3mDD
+         HSU/Pepz3U6GeRd7zAGa7c/in7LwgHZ2oydol0AwwJDWDp1kjvaufHfWIP3c4slFqyvT
+         cijhR+U75hDOFetO4XNrGcAxXNHEamSNT5ljTLeKj2QQsrsX45o164C7Snoti339SnQa
+         2jXJCoKiN2/oFE3jQF8RQf5tQs/sdR8xFvQYT/hi87omi1hThWFTwIAzl5sjQ6C9E1X/
+         jskw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797196197; x=1797800997;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
+        b=VnkUtNbbN5XiFoL7waGUftpwyjdycGNFB3OcbERzAHvM3VEkuGoemKGhYJLEtfFqja
+         /Dx4/gC6h33HI9IW/Fhm5dHHG34BikFuSFjY4NVOJjiSLlqciGv2waUIsRs/XTOyrH9r
+         GbB7VyMQHv8d5j/US7gb7SN65K+Ohb5SU5HjRX2lSgdwomIm516skhCAHDG1NOqgHhQ2
+         SnAV6rHVGl2S0N4k7nU+UnHd5xoak0Fv0NWSvXeiatW50pwHFedKe0cBsBFC/13JaVXo
+         DmK9BvNrGPv9K0br6igwfqQV7UjpkRC0H+sJLUCTAJMQU2N67ztBatWxAmgIVOKXc/Jy
+         ECEA==
+X-Forwarded-Encrypted: i=1; AL+hErGmhNzVq+aXwhAdD09O1RLqugGWYOSh7y2CXfbUabCbX9tq2bNikWxy2zjbU8qoEkgqwxsnih4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELL9f0weO+5XSD7lb4akLfWOKS+u6mxRCvTp8/BD6Nrfn8LT9B
+	ZHN9g8KflpANBKC0OTahH5UiSih0BEMn+zX+ETMiiK55rpcF3Hwqeo9CvP2BFI3N
+X-Gm-Gg: AZFdTZcRQKBFYu/egBwwrZdxIvc+FNlx9EQ4PZTcH2fnecOJ+AIM4Kc/5I+doT/Tpqg
+	z4+Rzca8Se0NcQLuQyAh9+iWaE6VNph6xIXli8uUOr7UzRTA19zOW5KgWIukHiYDmAHXXoHtOTU
+	GJmJPMe4HLdOPRhh1XTD22jk7eYZaqCzKBI3zILawD/r3q3GNgtS9M7KVQ67l3db3+IaDYn3Pom
+	/U3eARrrhmdHZgDc6QvGZyxFB9wnQIIkHy2uDHBwfTW6XfT0GBTq7zRRJijYX3ExboBJFsgjSSn
+	hFv1ScKGOGrBYdU/gjnWszI3YyRCBxileJn88wH6/n63K6xtvOpXnnX2MbDUhikUaOgVm1v/ZHy
+	DrJUDlxjKVajHIVYM+RKEpJiHuwfTUAGwOcT8yf5LA5erUfUq5ztisastvwMGOFCwoLv3hzFJh5
+	SuZRnMLwphH0bemVpQttrTlbOBf+tgjcMLPSSp9FZ6DNHLMkm8uY7uPiYw4yiq58DvbSG9bICQX
+	roxQvGf4HWNeHXIVK8ebTjOmhYEzccIVT/X/FXrS/dtKpFKn0rbZnzFWRjua5TqOYSuc/rZOZNM
+	t07RdboQIVikQUX5u43sZ7S11Af9syWf9Tzp6FRlyJHN/RbrZ3Y7k+tjv4tudKDzVKmeow39
+X-Received: by 2002:a05:6a00:1f04:b0:8e0:196e:9cbd with SMTP id d2e1a72fcca58-8e984bdcddemr3399855b3a.9.1797196197016;
+        Sun, 13 Dec 2026 13:09:57 -0800 (PST)
+Received: from penguine-hp-laptop15 ([103.6.186.223])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea89b082bbsm1447697b3a.29.2026.12.13.13.09.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 13:09:56 -0800 (PST)
+From: Swapnil Shinde <shindeswapnil028@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Swapnil Shinde <shindeswapnil028@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] tcp: fix MD5 and AO payload hashing for frag_list skbs
-Date: Sun, 13 Dec 2026 21:06:33 +0000
-Message-ID: <20261213210632.140056-2-Jeremy.Jean@oss.cyber.gouv.fr>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH bluetooth-next v6] Bluetooth: btusb: Fix RTL8723DE warm reboot
+Date: Mon, 14 Dec 2026 02:39:26 +0530
+Message-ID: <20261213210926.10751-1-shindeswapnil028@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211183646.15826-1-shindeswapnil028@gmail.com>
+References: <20261211183646.15826-1-shindeswapnil028@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,86 +100,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
-X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: jeremy.jean@oss.cyber.gouv.fr
-X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: jeremy.jean@oss.cyber.gouv.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-The TCP-MD5 and TCP-AO hash helpers are shared by IPv4 and IPv6. IPv6
-reassembly advances each fragment data pointer past the Fragment
-header, but does not update the child transport header. The helpers
-therefore hash the Fragment header and omit bytes at the end of each
-frag_list child.
+On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
+USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
+suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
+power rail across a warm reboot when Bluetooth is toggled off mid-session.
+Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
+firmware active across kernel_restart().
 
-The omitted payload bytes are not authenticated. An active attacker
-who can observe and inject packets can therefore modify them while
-reusing a valid TCP-MD5 digest or TCP-AO MAC, without knowing the
-key.
+Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
+skip the generic enable_autosuspend call at the end of probe), set
+HCI_QUIRK_NON_PERSISTENT_SETUP so turning Bluetooth off and back on
+mid-session reloads firmware cleanly, and add a .shutdown callback for
+0x0bda:0xb009 to clear driver remote-wakeup state, reset the controller,
+and cancel pending USB work and URBs on reboot.
 
-When no TCP header is being skipped, start hashing at skb->data.
-
-Fixes: d7fd1b5747ff ("tcp: tcp_md5_hash_skb_data() frag_list handling")
-Fixes: 1e03d32bea8e ("net/tcp: Add TCP-AO sign to outgoing packets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
 ---
- net/ipv4/tcp.c    | 5 ++++-
- net/ipv4/tcp_ao.c | 6 ++++--
- 2 files changed, 8 insertions(+), 3 deletions(-)
+Changes in v6:
+- Serialize hdev->shutdown() with hci_req_sync_lock() and temporarily
+  clear HCI_USER_CHANNEL, matching hci_dev_shutdown().
+- Cancel data->work, data->waker, and data->rx_work and clear
+  BTUSB_*_RUNNING flags around btusb_stop_traffic() and
+  usb_kill_anchored_urbs() in btusb_shutdown().
+- Clarify commit message wording and note that S3/s2idle suspend/resume
+  triggers a USB full-speed reset on wake and resumes cleanly.
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376..c81939b 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -4894,13 +4894,16 @@ int tcp_getsockopt(struct sock *sk, int level, int optname, char __user *optval,
- void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
- 			   unsigned int header_len)
- {
-+	const u8 *data = skb->data;
- 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
- 					   skb_headlen(skb) - header_len : 0;
- 	const struct skb_shared_info *shi = skb_shinfo(skb);
- 	struct sk_buff *frag_iter;
- 	unsigned int i;
- 
--	md5_update(ctx, (const u8 *)tcp_hdr(skb) + header_len, head_data_len);
-+	if (header_len)
-+		data = (const u8 *)tcp_hdr(skb) + header_len;
-+	md5_update(ctx, data, head_data_len);
- 
- 	for (i = 0; i < shi->nr_frags; ++i) {
- 		const skb_frag_t *f = &shi->frags[i];
-diff --git a/net/ipv4/tcp_ao.c b/net/ipv4/tcp_ao.c
-index 857b868..ca0b658 100644
---- a/net/ipv4/tcp_ao.c
-+++ b/net/ipv4/tcp_ao.c
-@@ -683,14 +683,16 @@ static void tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
- 				 const struct sk_buff *skb,
- 				 unsigned int header_len)
- {
-+	const u8 *data = skb->data;
- 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
- 					   skb_headlen(skb) - header_len : 0;
- 	const struct skb_shared_info *shi = skb_shinfo(skb);
- 	struct sk_buff *frag_iter;
- 	unsigned int i;
- 
--	tcp_ao_mac_update(mac_ctx, (const u8 *)tcp_hdr(skb) + header_len,
--			  head_data_len);
-+	if (header_len)
-+		data = (const u8 *)tcp_hdr(skb) + header_len;
-+	tcp_ao_mac_update(mac_ctx, data, head_data_len);
- 
- 	for (i = 0; i < shi->nr_frags; ++i) {
- 		const skb_frag_t *f = &shi->frags[i];
--- 
-2.47.3
+Changes in v5:
+- Rebase onto current bluetooth-next master.
 
+Changes in v4:
+- Scope btusb_shutdown() to 0x0bda:0xb009 so Intel, MediaTek, QCA, and
+  Broadcom controllers are unaffected; leave untested 2ff8:b011 unchanged.
+- Skip usb_enable_autosuspend() at the end of btusb_probe() for
+  0x0bda:0xb009 so probe does not undo usb_disable_autosuspend().
+- Drop usb_enable_autosuspend() from btusb_disconnect() so unbinding
+  does not switch the device into runtime "auto" mode.
+- Drop udev->do_remote_wakeup = 0 from btusb_shutdown() to avoid
+  unlocked bitfield writes and USB-core wakeup bookkeeping drift.
+- Keep calling hdev->shutdown() via BTUSB_NEEDS_SHUTDOWN_RESET even after
+  userspace closes hci0: gating on HCI_UP or omitting the late reset
+  reproduced the -71 / -EBUSY warm-reboot failure on 0x0bda:0xb009.
+- Verified system suspend/resume (S3/s2idle) alongside cold boots and
+  consecutive warm reboots on 7.3.6.
+- Add Cc: stable@vger.kernel.org.
+
+Changes in v3:
+- Shorten commit title to satisfy the 80-character gitlint limit.
+
+Changes in v2:
+- Use per-device usb_disable_autosuspend() in btusb_probe() instead of
+  mutating module-global enable_autosuspend.
+- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
+  reloaded cleanly across userspace Bluetooth off -> on toggles.
+- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
+  in btusb_shutdown().
+- Confirmed across cold boots, consecutive warm reboots, and runtime
+  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
+
+Full dmesg logs and reboot state test matrix:
+https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch
+
+diff --git i/drivers/bluetooth/btusb_main.c w/drivers/bluetooth/btusb_main.c
+index c18844e..8c8b0cc 100644
+--- i/drivers/bluetooth/btusb_main.c
++++ w/drivers/bluetooth/btusb_main.c
+@@ -1018,6 +1018,7 @@ struct btqca_data {
+ #define BTUSB_HW_SSR_ACTIVE	17
+ #define BTUSB_WAKEUP_BROKEN	18
+ #define BTUSB_RESET		19
++#define BTUSB_NEEDS_SHUTDOWN_RESET	20
+ 
+ #define BTUSB_PROTO_LEGACY	0x00
+ #define BTUSB_PROTO_H4		0x01
+@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
+ 	}
+ 
+ 	data->intf->needs_remote_wakeup = 1;
++	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY) {
+ 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
+@@ -4740,8 +4742,14 @@ static int btusb_probe(struct usb_interface *intf,
+ 		hdev->reset = btusb_rtl_reset;
+ 		hdev->hw_error = btusb_rtl_hw_error;
+ 
+-		/* Realtek devices need to set remote wakeup on auto-suspend */
+-		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
++			usb_disable_autosuspend(data->udev);
++			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++		} else {
++			/* Realtek devices need to set remote wakeup on auto-suspend */
++			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
++		}
+ 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
+ 	}
+ 
+@@ -4829,7 +4837,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 			data->diag = NULL;
+ 	}
+ 
+-	if (enable_autosuspend)
++	if (enable_autosuspend &&
++	    !(le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
++	      le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009))
+ 		usb_enable_autosuspend(data->udev);
+ 
+ 	if (data->proto == BTUSB_PROTO_LEGACY)
+@@ -5110,10 +5120,55 @@ static void btusb_coredump(struct device *dev)
+ }
+ #endif
+ 
++static void btusb_shutdown(struct usb_interface *intf)
++{
++	struct btusb_data *data = usb_get_intfdata(intf);
++	struct hci_dev *hdev;
++	int err = -1;
++
++	if (!data || intf != data->intf)
++		return;
++
++	if (le16_to_cpu(data->udev->descriptor.idVendor) != 0x0bda ||
++	    le16_to_cpu(data->udev->descriptor.idProduct) != 0xb009)
++		return;
++
++	hdev = data->hdev;
++	data->intf->needs_remote_wakeup = 0;
++
++	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
++	    hdev->shutdown) {
++		bool user_chan;
++
++		hci_req_sync_lock(hdev);
++		user_chan = hci_dev_test_and_clear_flag(hdev, HCI_USER_CHANNEL);
++		err = usb_autopm_get_interface(data->intf);
++		if (!err)
++			hdev->shutdown(hdev);
++		if (user_chan)
++			hci_dev_set_flag(hdev, HCI_USER_CHANNEL);
++		hci_req_sync_unlock(hdev);
++	}
++
++	cancel_work_sync(&data->work);
++	cancel_work_sync(&data->waker);
++	clear_bit(BTUSB_ISOC_RUNNING, &data->flags);
++	clear_bit(BTUSB_BULK_RUNNING, &data->flags);
++	clear_bit(BTUSB_INTR_RUNNING, &data->flags);
++	clear_bit(BTUSB_DIAG_RUNNING, &data->flags);
++	btusb_stop_traffic(data);
++	usb_kill_anchored_urbs(&data->tx_anchor);
++	cancel_delayed_work_sync(&data->rx_work);
++
++	if (!err)
++		usb_autopm_put_interface(data->intf);
++}
++
+ static struct usb_driver btusb_driver = {
+ 	.name		= "btusb",
+ 	.probe		= btusb_probe,
+ 	.disconnect	= btusb_disconnect,
++	.shutdown	= btusb_shutdown,
+ 	.suspend	= pm_ptr(btusb_suspend),
+ 	.resume		= pm_ptr(btusb_resume),
+ 	.id_table	= btusb_table,
