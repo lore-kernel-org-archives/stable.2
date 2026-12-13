@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797200730;
-	b=qoKqxEPfZ1LajnHSQV9Qi/AbEsi7Jy6qJ00HDid8CTi97b8k3FoFZUQ5axTH6yGEDCCv
-	 KcgAaYanNFCiFXNitE5YTZZq1ARoWIBldQlqEjdcyzzkuf+LX/PNuwrw6q3NxJD6aj3F7
-	 ZbPG/n99+5oF1FQs4ksJZ41zgAub76MzqtEOJ+DiV9AX+RODkJZowzBzAgrwzMX1tKDz7
-	 7Lmfv2d7tHp6lriBIxRd8kV3kSdqGwma/2PZ7YZ+yfrO9ac3/k89Z8eFH7T4MuWGDS6Xf
-	 6AW2jIjZrUpmP1Gm3k5TvjHM8uh3P1dLEZxK3dTMO6F6l1eUVuOoXlRz0Sb3hjp9Q7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200730;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
-	b=RPdE7HxkVPuArpdQW0myfkOqVupw8b0DxlprG2hjA9Jj5nPz1ozPJn3Es+uUmYWUyikX
-	 n9h/TtgJVHe6CbTpmPCemDqsB5lsiToQmXP5EikDZ4TyErWHfzoKBYuxl2JVpcnXNZBLE
-	 SYXghItUFG8wWW4CyZyL5wvxD2ejHV96EmyZSPg7S0eHS+vNOcZz0iGYfqE9UWfyKfKl3
-	 gplpurI1m1CUd7YexFwNko3UJtNpFqRLerTWQcI8NG1nlwKRuYCih12wjMEODeef/0O7f
-	 CRh4n5Gy5ip4bjTeNQTyRRixF0vympTeAq0hV2wEuqH5dWjW+YsPtYKwPPANDe4PPiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsS5Mgbt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17143606A31D;
-	Sun, 13 Dec 2026 22:25:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsS5Mgbt
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797200729;
-	b=spTIFQsMroDZaysmE+RR9FhXdGqAAt4g8wxA78zFS9Q7vjov3OAsuI2WFNecfgCXtJNx
-	 tTeGRCDLUTuBVgFkAkKANZvY3eX6WVZfnJnMBw65jP759mL/lseB+HDFSKsmKHUutq6Xc
-	 xeLW9wjAkUR6oYaDAMKk6V21AKga47p1PUPrBPXZE8TKS2ZjEl23iAyRN+vRRtR8ZZg/I
-	 ehiXb3G1Gbv10Ji7DM7ZHBSMNnjpQq93Ey4oK8lkzcPV2wwvLVIAPT24qkVwwgiQloCqk
-	 1e9hGqp/fyYqXPM1zDM2r5D/DA+5e0iQvyGUMQpUON9wSdmtaoZHl11HsFCO/komV7w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797200729;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
-	b=1TVqFzb9kCxATxp8oLJrcnPMN6LX+bqJaXrNW2p3O4OVrLtiQTVPLEYB4Ld7qjlaeokR
-	 +vT9HdzK3bppgk/fltAv41o8ivUVVl1XEoW0OE19UoB/txuXbS97epMdMk7hVuluPeORA
-	 erEVkpZyFQiwSCsWx9TntkJzsOn4FK8g68c43gNPW906lBuL1Tr32b0NrtBDEAY5FvuKD
-	 2jv/qzQcPCzbX96ywLUF/iblq7h40zBdEzdaWQCtFtspfboR2vGy1/S1UsKACCSqalhC9
-	 fKmfrZmWZED9LZIfokcLmPDxnHFlTg7jBIPPxT91N6XhTxncBgLExZyap2zFta/nmHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797200918;
+	b=LLbgoZSFDZK0B0hnr8fZ555FHsNHOwhYAqp5GN5j5O3k4uLTrpeX2qEsiFaj7nx4aG/y
+	 fwzzInsp+BW2Ka/NcIYDkOqbe70OKEEy4p31BK7EvA8+I31WgpN/J4yCKNvfu7gqqmd8i
+	 /f7ygDLVrxVFsTas90HfcW7O3nEa7VmKMKiggiMVOZTjMlYDu1pjk5KRi3P1f1ivjZwag
+	 gCsETtvkYzq2XPXRyAWeRlushoTUKZsf6mZhjzIfdf9dcGSqRfjuVf59Xpx6RF3yup1mp
+	 /DKtHx3TkgecYknoenq1QP7DWD/CnBXvX2DCFf+6er9jV/HOjc3NfzspBJNPpAkwzjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200918;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jw7vd1MGstapXjp84SdewMBYOPWmXck9HsxSAcCCfAc=;
+	b=Mu8Zw4E+MH5z3Ux+2Y6ny0oV3fzl1NKgRjX9Zv/OaV8qvWiQuQQU86EyDnx+C5U4kC9J
+	 neYEAx1PMXybSkIR9gmBEU8TY2GAMuO8YPOPNsIsZ9SSeadCqYqq+Tif1aWiwVqIGt6l9
+	 UTAOn9FcETKLxnbeYh6dqsXe5opjFIrNmvJ6B2ZBuRJmftVVg1YS/gm+Ai+7qg2lhzpmk
+	 f3CEyO3GdPvGLyAsFIT9Fj01VXra74mf9ob8honGexbqZ8VAPSR76BNOySsIExgFCJhdw
+	 lU8xLtZlTKuUVr3f89cD1atIau6YOPXiK+Nh3bBU27Bg6xmbKkmiOxPzweWbuq9/z5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pBrL88HK;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1DE931F01562;
-	Sun, 13 Dec 2026 22:25:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797200729;
-	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SsS5MgbtWr50ICHQAtMuvtIhzYeSSiiWt0r3XEhN80i7wvm1+TCm1fdc3SE5GS9SZ
-	 GbZNIoS5GrPcbbn+3uWgFhJfJBCPJph5y+KJmKYpLov1wdb7GwhaAzUtuuvaLoalUI
-	 mULsAK6f5UTR8M5+jB/IcE58QuiJWvRG5W9rI3StjY8c73aoFiv+D+Jd54b3KeV4nx
-	 ITaypAID6GEOROBTyc2zXXoLf72p2Q8r5IELTLJqo6Qvk4ICuwxMQOr9CYTFi3+WVr
-	 4SOBM99TOjYIcnDARpMI7cw5AI8WbEKiGXd42O1PUN/rCGTvrRdZ9cIWJC6Sf1NbWH
-	 Ff0i3fNCdBTcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 954825371A;
-	Sun, 13 Dec 2026 22:25:28 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sun, 13 Dec 2026 22:25:26 +0000
-Subject: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
- enable on resume
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A0E606A329
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A0E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pBrL88HK
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e3b22e971so1185383f8f.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:28:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797200916; x=1797805716; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jw7vd1MGstapXjp84SdewMBYOPWmXck9HsxSAcCCfAc=;
+        b=pBrL88HKh3sFhpxrcHEeXrg+lvHMk+gX/y3Ed76WMtqMK+wWNBSkE2+UR0k5nrPC+/
+         XpQp6kC37SNviq40wURM6j2cz5Cufa7xqXfBE1Wfr+tTDvbvEQzIrSHD2tugMWbA43Qm
+         MyDxhYmNpsT7+hxjSx8pLP0bblhecemVlcZPWo4RL5Neflp+wr3M4naVp+ukI9RbEzds
+         gr4+BCjuG763TMcjZb+oOtYq30TlCaGt6Bvy2FZFAS4Q6iNJIrSLlO/DVCwe3h096VPT
+         k/qCjmHW8dTOMpJvrJDwHe0bH0PlMaIiLRRVIC7aM/8n7GNxDYAl7A1LhD172zeIzjnz
+         yBPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797200916; x=1797805716;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jw7vd1MGstapXjp84SdewMBYOPWmXck9HsxSAcCCfAc=;
+        b=JxbdSmvBUcSY1Tnz4oKF9MMbF1oZ/he3SkT1401tJu/dYecOlMpgNyZmosj4+vMoq5
+         Mp5aclQnKCN5iKM9bT9Nz/9p3vW9YeDbJszDXVcYQgvNKFfB14Ss/PAc97OHCBxyeoOr
+         UrnpPliSzC0yf32Uogmtr8osi2sIAcLzDjgh//aFikDc/XlZYj7V1i0QbUMJojSR5J4d
+         v1OaQC5oIATvyAWcEMtumegAT8M26P6Zvl30z3IzJzckZoGdDmXruBzU1M9gyIRQWVmd
+         pfmaAcjuHGX/85eZA04diqlW8iKOf1BB9vD3FcEivQgnaESGdvhedjYDcpBRTeeNO7yO
+         yx1g==
+X-Forwarded-Encrypted: i=1; AL+hErElSPPfQCRxnIn+dSMbUv5S9a3alnHmljEnfUiJ/zCjWWdOnjRi0yrcGuqzLYDoUwGuQ0n0RXY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy5mj3Qd3ehoHJHUVVuf5KrCeHCyTT+2+pWHshFMwWbJ3Ok2mH
+	72wuVA+uEL2Syidtrqgsvaxrazxb7i2bOaikOGO7Zw012U31rj8obHKiaujokskM
+X-Gm-Gg: AZFdTZegFLNwKE60MVAVTnFCr7tSzSf6Y8Ssqqqjxhx0Iur/vCm8rc2f1CGFpJG8BG1
+	IzoCEBA9Op32iblKHT/p3EqExsU8YfeldYvSfOB/eOC69URBhvodWY6GKSRr1JGlQ3AkCr7Sokx
+	UlZB6T3/PBgWJwXIAicvIupIRFu8/iTHPomKt2bi7rszni4QBVkhTdz1fUv9OHaV/APKQ7fZK3E
+	rjdK5zD3NNjOVwtrGMoFpVnrvelCqsx1arTNBDlnGBBW/NtI3jMzvEB/bdqqwqscCbTP7faWKDz
+	Sh6oFsuV2ZyrmgSjDRdp6C1RrgQLasSTysLnARICc56VJNTm07abLuvyy2R2aD0+vXNeN1kX5cq
+	4XkB/oaJvYvcNtE88rfrGHv+4riC/2IXB1vhjbVwgelMl5MmmtOVgPc/EcocSivysyz0UL3zJD1
+	R6rIWkWjVe4xnVfD/V/dCZEB3PgrzLNTfA7ZEwRORk6Kw7VFPxFb+e8AWjHlEgSi+9pYj2rPu5h
+	MJiMh5pFhf8c57gLpZ8xsM9jdOx8NZkcM+GOZf7eSyY0+P/3oxjZPT71d6EXmc2NMm9U9qDqymp
+	29bLk8NAD/lUN2Mm2dGZNTssgC+r1vEjzOkSRjzMZl5raDdOOIL2bJ5BOKkEHqbYG41m8yOCa4C
+	lhRAWjodWnwUElP7k
+X-Received: by 2002:a5d:5849:0:b0:48d:f95e:6e8 with SMTP id ffacd0b85a97d-4e4e35ef97amr9000996f8f.1.1797200916071;
+        Sun, 13 Dec 2026 14:28:36 -0800 (PST)
+Received: from ?IPv6:2001:8a0:c4c6:f00:de41:3df6:1bb3:e360? ([2001:8a0:c4c6:f00:de41:3df6:1bb3:e360])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d2612easm6211602f8f.49.2026.12.13.14.28.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 14:28:34 -0800 (PST)
+Message-ID: <873ae2c63f046c46162ac24d91535c88587e0933.camel@gmail.com>
+Subject: Re: [PATCH ath-current v2] wifi: ath12k: report TX status for
+ broadcast and multicast frames
+From: Vitor Soares <ivitro@gmail.com>
+To: Jeff Johnson <jeff.johnson@oss.qualcomm.com>, Jeff Johnson
+	 <jjohnson@kernel.org>
+Cc: Vitor Soares <vitor.soares@toradex.com>, linux-wireless@vger.kernel.org,
+ 	ath12k@lists.infradead.org, Nithyanantham Paramasivam	
+ <nithyanantham.paramasivam@oss.qualcomm.com>, Vasanthakumar Thiagarajan	
+ <vasanthakumar.thiagarajan@oss.qualcomm.com>, Rameshkumar Sundaram	
+ <rameshkumar.sundaram@oss.qualcomm.com>, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 22:28:31 +0000
+In-Reply-To: <2ee1c53e-2c67-4010-8c0f-d0cd675001d6@oss.qualcomm.com>
+References: <20261126175323.2390231-2-ivitro@gmail.com>
+	 <2ee1c53e-2c67-4010-8c0f-d0cd675001d6@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,101 +107,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDQAxG4atI1g2YqEW8inTh6K8NlKlkRATx7
- g4uv8V7JyW4IVFXnOTYLdk/ZsiroPE7xAVsUzZpqW9RqTjU7NuvVZGZLcK5DhoaBRRtSTlbHbM
- dz7KniI0+13UDXamgTGcAAAA=
-X-Change-ID: 20261213-b4-rtl8211f-iner-4b2b52ee2e80
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Florian Fainelli <f.fainelli@gmail.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Clark Wang <xiaoning.wang@nxp.com>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2737; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=okDQhpouCbzQkpwNNZ5nMlSh6bBriHBjBQOGixpQIzQ=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNny0uGTX4qfUMtMfZQtliKSIKARWvppg9jUaZzCF8LTD
- 2lNe+HcUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACaSnMHwhyPh8+7fmb/Z/b56
- R0yvSU1cyPugwDv0WmjaRPW48kzpEEaGfQ8iozzDfM7PSPSaqRvC9unPW/6tUmH8fTf9dklFJYZ
- zAgA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
 
-From: Igor Velkov <iav@iav.lv>
+Hi Jeff,
 
-rtl8211f_resume() writes the saved interrupt enable back only when the
-PHY may wake the system, to undo the PME-only setting of
-rtl8211f_suspend(). A reset of the PHY during sleep clears the register
-as well. With MAC-managed PM phylib does not program it again:
-mdio_bus_phy_resume() returns before phy_init_hw(), and phy_start()
-does not call config_intr(). stmmac does not call phy_init_hw() on
-resume either. The link interrupt stays off, and phylib, which does not
-poll a PHY with an interrupt, never sees the link come up.
+On Fri, 2026-12-11 at 17:29 -0800, Jeff Johnson wrote:
+> On 11/26/2026 9:53 AM, Vitor Soares wrote:
+> > From: Vitor Soares <vitor.soares@toradex.com>
+> >=20
+> > In AP mode, once a station is associated, broadcast and multicast frame=
+s
+> > sent by the AP log:
+> >=20
+> >   ath12k_wifi7_pci 0003:01:00.0: dp_tx: failed to find the peer with pe=
+er_id 2
+> >=20
+> > These frames complete against the AP's own peer. That peer has no
+> > station, and since commit 981050b918fc ("wifi: ath12k: Fix TX status
+> > reporting to mac80211 when offload is enabled") a missing station is
+> > treated as a missing peer: the frame is dropped and an error is logged.
+> > Before that commit, the TX status of these frames was reported without =
+a
+> > station.
+> >=20
+> > Report the TX status without a station when the peer has none, and add
+> > rate information only when a station is present. Only drop the frame
+> > when the peer is not found.
+> >=20
+> > Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0=
+_SILICONZ_UPSTREAM-3
+> >=20
+> > Fixes: 981050b918fc ("wifi: ath12k: Fix TX status reporting to mac80211=
+ when offload is enabled")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+> > ---
+> > Changes in v2:
+> > - Keep ath12k_err() for the peer-not-found case (Rameshkumar)
+> > - Link to v1: https://lore.kernel.org/all/20261116230250.369383-2-ivitr=
+o@gmail.com/
+> >=20
+> > This conflicts with c752394249f8 ("wifi: ath12k: store station pointer
+> > only in dp_peer") in ath-next; the resolution uses
+> > ath12k_dp_link_peer_get_sta(peer) in place of peer->sta.
+>=20
+> Since we are late in the 7.4 release cycle (-rc7 coming this weekend) I'm
+> taking this through ath-next so it should land in the 7.5 merge window.
+>=20
+> Please check my conflict resolution:
+> https://git.kernel.org/pub/scm/linux/kernel/git/ath/ath.git/commit/?h=3Dp=
+ending&id=3D7bad7f258eaae4a5b27f30bff3932941dacf38be
+>=20
+> The stable team should be able to leverage the original patch when
+> backporting.
+>=20
+>=20
 
-On ODROID-HC4 (stmmac, RTL8211F with an interrupt line) this happens on
-every resume from hibernation: INER read with SIOCGMIIREG is 0 after the
-restore, and the interface stays without carrier.
+Looks good to me, thanks. It matches the resolution I had in mind.
 
-Write the saved interrupt enable on every resume. As with the RGMII
-delays in rtl821x_resume(), only this setting is restored here.
-
-Kernels before 6.18 do not save the interrupt enable: priv->iner came
-with commit b826bf795564 ("net: phy: realtek: fix RTL8211F wake-on-lan
-support").
-
-Tested on ODROID-HC4: the link comes back after 3 of 3 hibernation
-cycles, 0 of 4 before. s2idle and deep pass, 2 of 2 each.
-
-Fixes: f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
-RTL8211F-VD resumes through rtl821x_resume() with the same config_intr(),
-so it likely loses INER the same way. I have no VD board to test; Karl,
-Clark, if you want the same for VD, the write can move into
-rtl821x_resume() like the RGMII delays.
----
- drivers/net/phy/realtek/realtek_main.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index a39ad18382f2..b7863b682fcb 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -1411,13 +1411,10 @@ static int rtl8211f_resume(struct phy_device *phydev)
- 	if (ret < 0)
- 		return ret;
- 
--	/* If the device was programmed for a PME event, restore the interrupt
--	 * enable so phylib can receive link state interrupts.
-+	/* rtl8211f_suspend() may have left only the PME event enabled, and a
-+	 * reset of the PHY during sleep clears the register.
- 	 */
--	if (device_may_wakeup(&phydev->mdio.dev))
--		ret = phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
--
--	return ret;
-+	return phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
- }
- 
- static int rtl8211x_led_hw_is_supported(struct phy_device *phydev, u8 index,
-
----
-base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
-change-id: 20261213-b4-rtl8211f-iner-4b2b52ee2e80
 
 Best regards,
--- 
-Igor Velkov <iav@iav.lv>
-
-
+Vitor Soares
