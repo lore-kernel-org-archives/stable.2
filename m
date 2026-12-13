@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156127;
-	b=b82Nlei8zTNU9VcFo7ka47XdvMcAx1kti6ep72zdcNePxu6DBfjscWp05ulcmsPbOIz/
-	 I4lFhUsFFx9RHV76O6XqK0AyWiX5HsmJs+ZHzwMPoAliGXT0iUetvp8bkn/eyhEWYV+WI
-	 sGzFdPKbv/9DuuB10eW8bSST+a0tzMtr/QTEaFUyZi58QVWwvBdBpWDHuFV4rqDwHXrJg
-	 n8nqchYEOmAL/9WpXEcxdJ7o49plNVkYgOJ+2YqoyVykbiZAnB1HyRpjhJvAWhLTcZi6c
-	 oAvxKWBA0zAp/ofB+ED/qxc/SzF0N8SHBl/FyfrDWmFaIofXRdPhFuDr9ohc4k96iHA==
+	t=1797157164;
+	b=pCpmneNMJts0OzevH5pekRHiiHswCcycnwR4DN3wJYdK1XxoUQNRwGI8f42p7r4QskvC
+	 yBkzFokNCsqVEaG2Gc0ee/NnT02NKp79Fq3+hD2m75VtZlM/KMhtIn9ncaQ0E7Nd0jtmZ
+	 +gprofwGKY2ft5Vs/KClhS61+s23fv/fPTNfdok7vsj8IG7pUnrdd9hx1CJibbsNDfied
+	 9qotcnz8BrINrzuoAWwo0LRVG7hg97d4HPnYsRk3WptqtPMpXIhPQ526k23GtXHDzg8yx
+	 0KD3QwYqiPCtRK7bGSJcSq29Fv9feZQmDGA8Jdi+C1c7eRV1u5Kf3BzXWSA1ExnzQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156127;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
-	b=t/WcR95aO+5WkGeGn1aUOKBcYkvJGd68/9wqnKj1XMUuc9lgbSj3PasPDiy1Tr5E+inx
-	 dEIeGHWWk7FYO9l3RrxsV8WdY6SRQqIOX7IUyTty3Ghi27idlMsbCfWQKgIeDe20MortW
-	 +dJdTjbSTSyd8PKSuuE2I9eXen7J+S1l+gSInXiNh9IclsOr5k3RkCHZqmOTdu1/xPJze
-	 K0sHlvfQjnZeP/+CWTZT6+pk99nRN5OeqBc15mPQR+ohOsG2r8dx+i9GcPNV09XCHXixy
-	 DjXYmWts25pujXdSuWFJbcNrPnscpR/7CFJpWLzA1DLoxQ14I11z6xPE/Z98Ntktz3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ETmYbnss3EwNlKKo0K6JWXSsnFJdP3lMY5wOKdllCGU=;
+	b=npMXkZpDQIIuigjO8e61tlSecpzZoOWGSsrqkfLCsXKpFFagU6gO+KDjBL2R0nRLFp1C
+	 BzUiHF0lo+WtIuKwheszov463aU2hrrpkDrI2nNinrwx61xRNkPB2qRSmwMLKuZHVnu5G
+	 H4JhUok5tV4WOvWVdSgNfeoz7+8ceNbs2jOnZhNoaz5yP91ER4A9klQk6UsOxlGM/ORQt
+	 4LveYVtex2ZBXiagh1EqxviAxQxwcaMgDzZEb2s/Fy2aJLxGYUe/+rhI3vY0g+qFK+TMJ
+	 og5ONjm6A+IyBcgQ2+zTe5JdQ3Rj4aWH/alMJgrmvuxxQFf1FIcO1niwLRt5lsH7MQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKukApnH;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF854606A31D;
-	Sun, 13 Dec 2026 10:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF854606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75140606A682
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75140606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b921a38;
-	Sun, 13 Dec 2026 18:01:59 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Sean Young <sean@mess.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: st-rc: disable the IRQ before removing the device
-Date: Sun, 13 Dec 2026 18:01:56 +0800
-Message-Id: <20261213100156.3345355-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
-References: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKukApnH
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1784163f8f.2
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:19:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157163; x=1797761963; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ETmYbnss3EwNlKKo0K6JWXSsnFJdP3lMY5wOKdllCGU=;
+        b=zKukApnHASLd2/VA/8rYpv0jh8hOzkOEfY7Rt74yDHvKuZNwk3W8AIwvH+/LP98kVH
+         bGDtvOLIslpBY2dg48peNq0j0HYteq0ovJuVRPvCB0kw/xhu81J6uvXlRNaprtNRTixQ
+         r1pmzOxA496ECy7A15xXt8BiNvj5hKJ/BXIDxlHmf795tdko+1EmPKY9SAtud4WhTwTd
+         naPyOfMkqBEv0LEHTh/34HeYZaLcGaLi7AB0yYhJODDKdlR0Ls2V4jFdR24G8ab9O3GA
+         Xm7xYxoRSnB/at8wq0GxzjkRUDO15iog+//Bh0HxuIKFg9KkWlaHKJcQ/xv4P++TRgMn
+         y5FQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157163; x=1797761963;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ETmYbnss3EwNlKKo0K6JWXSsnFJdP3lMY5wOKdllCGU=;
+        b=mvSG3SgV0Ci2XkNDwTOKFKV/zP++NNMsLDUW8oyS0i0xdERb+NYX7cbQY8tHPm5MIE
+         tRoZ+tv2nOlWSRWHLm7946VYAspu08WtgyZr+lQ0ZpZQrNU1eLTFJ6VEveL9D0TaH4/7
+         IwY7VP/hbsaU2mACepWPSKqIwjq82jKnmp6Fy706YsRzcB/8lDgo7x03/vpXPZvcOE/Y
+         Fex8J3FiF7wp5ysboKA0ZUbd9f3wbRoUk72WoSOaq5ur1U0d4qeFCmcwvPZbOtIEqoQF
+         l6hNiKNl3Nf0NlqcxC+kJH9llixNqvmGoGB0heA4H+NIWKf9G1f4G8O7BcMze4EFLV5O
+         MMSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEb1RxfSTPIxqfJLVHcUtZBDDGhTpzuVymM0DLL9jpH0xDkSJ5ZRLyxm2pVCfo/7pRzhJ8vAc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xd/cMnPEpfgxsZqWcRU08U4Ep5zZpNMIJCuEkU7uFQS5+i9O3
+	9PTrXgZ0QR+p1C39/kyiU9ANPmAe3X3WcnlrBPSr7OFSfcM6SKal8r2u
+X-Gm-Gg: AZFdTZeLLXfEIKSfdnSdYZmVmx31CcR/li8YaDI4B9WIhHA4Y4xw7VK8h7wdqPgAWRr
+	99JeismqsEb8R7XOHrmmTB+/ZZoGg3OklW49HFc9oUpdV7ltg36kT5DpaMYcLE2vkvPXDIPzirZ
+	Q75Q4fmUT8eWQSjx0VHusftw10KJx1OIXGxBKlSCITiDGCHjTNoy2uEFYlUt23Ac1aqhwYfjjSE
+	JcJDnxurKroB7wxYnkwHfB56sTcZ9f0XmbXlDkWOhgvQFWiwITB7sOAtQ96u4slUD6fOI7cXX+j
+	m7Y8Z+qGYipgHvs1O6U6lB0+3D1Mkmc7iL3STUaPND02PCzX2dYNtgUBi3TchIgsJJPQLljbRhj
+	2F1J0nix6Pw0K1+qqcSBTAxO3kQBXSPdGoWw+4ra08HkOLEOJ+kbUbEI5WKh3r0qeBoGxfofiZZ
+	RP/3BjbXO5v++lvboTXu6KWyWWCOooPC5UCOjadtzw8aGgmjyio7m99kFadUw4Z9KAcl7j4DwkQ
+	w9m+jJUABrITZD8raELxs7oK81ky2h9np3/jjLT4C0t2d2GhieqO42S7G+hgbJvqF/4n+dGTpWl
+	D3vNehllSeswJ2tq/tF5NrksKZ7bZVv0oKtImnWvFQDzC0bMnTlw+lAfCyiMD3d0gdr+6QP7OQ=
+	=
+X-Received: by 2002:a05:600c:5247:b0:4bc:e426:9550 with SMTP id 5b1f17b1804b1-4bce426981fmr25372275e9.26.1797157162668;
+        Sun, 13 Dec 2026 02:19:22 -0800 (PST)
+Received: from zzz-VirtualBox.. ([94.243.13.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c2093e1sm2698983f8f.20.2026.12.13.02.19.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:19:22 -0800 (PST)
+From: zzz4android@gmail.com
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Thomas Hellstrom <thellstrom@vmware.com>,
+	Sinclair Yeh <syeh@vmware.com>,
+	Peter Zmanovsky <zzz4android@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH] drm/vmwgfx: Propagate vmw_cmdbuf_cur_flush() error in vmw_cmdbuf_idle()
+Date: Sun, 13 Dec 2026 15:19:19 +0500
+Message-ID: <20261213101919.4488-1-zzz4android@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,105 +106,67 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26eda240203a1kunm391d196c15010b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU0eVkMeTkpKH0sfTkIaTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=eoaWFoSBLG5XyOL9JgtT9sqpkKHw9jYcqTqtUy+FJfr7r04REmNqfqmFY0HTBJ8s7lTOqZWG6Lka1g7NKTdqaicXrJWUmBzDoWBl6jzmYaQ/d8yKhb9soDT+qbjzkX03myaf17uedG4oFRiMkxHX66CNzJTVIPwBOWbkBZ4iogo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
-	h=date:mime-version:subject:message-id:from;
 
-st_rc_remove() unregisters and frees the rc device, but the interrupt
-handler requested by devm_request_irq() in st_rc_probe() is still
-installed at that point.  The devres entry that releases the IRQ is
-only handled by devres_release_all(), which runs after st_rc_remove()
-returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
-against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
-from the freed object.
+From: Peter Zmanovsky <zzz4android@gmail.com>
 
-The window is only a few instructions wide and the driver has nothing
-that serializes the handler against the teardown, so hitting it needs
-an interrupt arriving on another CPU at exactly that moment.
+vmw_cmdbuf_idle() flushes the current command buffer before waiting for
+the command buffer manager to become idle, but the return value of
+vmw_cmdbuf_cur_flush() is stored in ret and then unconditionally
+overwritten by the result of wait_event_*_timeout().
 
-A KASAN report in ir_raw_event_handle() is included below.  It was
-reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
-unbound; the freed object is the struct rc_dev allocated by
-rc_allocate_device() in st_rc_probe(), and the stale field read is
-struct rc_dev.raw at offset 0x608.
+With interruptible == true, vmw_cmdbuf_cur_flush() returns -ERESTARTSYS
+if mutex_lock_interruptible() on man->cur_mutex is interrupted by a
+signal. In that case the current command buffer is not moved to the
+submitted queue, yet vmw_cmdbuf_idle() still waits on
+vmw_cmdbuf_man_idle(), which does not take man->cur into account. If
+the context queues happen to be empty, the manager is reported idle and
+0 is returned while unsubmitted commands are still pending in man->cur,
+and the interruption is never reported to the caller.
 
-Stop the interrupt before the rc device is released: disable the IRQ at
-the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
-before rc_unregister_device()/rc_free_device().  The IRQ remains
-devres-managed by devm_request_irq(), so devres_release_all() still
-releases it after remove() returns.  disable_irq() keeps
-st_rc_rx_interrupt() from being invoked and also waits for a handler
-that is already running, so the handler can no longer touch the freed
-struct rc_dev or the device registers.  No explicit free_irq() is
-needed.
+The only interruptible caller chain is the overlay ioctl:
+vmw_overlay_ioctl() -> vmw_overlay_stop() -> vmw_overlay_send_stop()
+-> vmw_fallback_wait() -> vmw_cmdbuf_idle(). There a spurious 0 makes
+vmw_overlay_send_stop() retry the command reservation instead of
+returning -ERESTARTSYS to userspace.
 
-Fixes: a2d1e1ed18db ("[media] media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+Return the error from vmw_cmdbuf_cur_flush() before registering the
+waiter, so the waiter add/remove calls stay balanced and callers see
+the interruption. Non-interruptible callers are unaffected, since
+mutex_lock() cannot fail. Document the additional return value in the
+kernel-doc comment.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 3eab3d9eef65 ("drm/vmwgfx: Add command buffer support v3")
+Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
 ---
-Changes in v2:
-- Add the "[media] " prefix to the Fixes: commit title.
-- Add Cc: stable@vger.kernel.org as flagged by Media CI.
-- No functional change.
+ drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
-3/3 runs; with the patch applied to the same kernel and the same steps
-the interrupt is still delivered into the teardown window and no KASAN
-report appears in 1/1 run.  The remove() window was widened with a
-kretprobe in the test environment only; the driver source and the module
-under test were not changed.
-The same report reproduces on current mainline (07aa4b02beee).
-A reproducer is available privately on request.
-
-[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
-[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
-[    9.066385] Call Trace:
-[    9.066386]  <TASK>
-[    9.066426]  ir_raw_event_handle+0x14/0x40
-[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
-[    9.066449]  __handle_irq_event_percpu+0x110/0x430
-[    9.066466]  handle_irq_event+0x54/0xc0
-[    9.066470]  handle_simple_irq+0xda/0x100
-[    9.066474]  handle_irq_desc+0x5b/0x70
-[    9.066527] Allocated by task 82:
-[    9.066543]  rc_allocate_device+0x2c/0x200
-[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
-[    9.066604] Freed by task 94:
-[    9.066618]  kfree+0x31f/0x500
-[    9.066622]  device_release+0x70/0x100
-[    9.066626]  kobject_put+0xad/0x120
-[    9.066630]  rc_free_device+0x68/0x80
-[    9.066632]  device_release_driver_internal+0x21b/0x2e0
-[    9.066636]  unbind_store+0xac/0xb0
-[    9.066660] The buggy address belongs to the object at ffff88800be5d000
-[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
-[    9.066662] The buggy address is located 1544 bytes inside of
-[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
-
- drivers/media/rc/st_rc.c |    3 +++
- 1 file changed, 3 insertions(+)
-diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
-index 211e06e74..ffefcc0c6 100644
---- a/drivers/media/rc/st_rc.c
-+++ b/drivers/media/rc/st_rc.c
-@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
- {
- 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
+index f45d93e8c1c8..fbc2aa4efc89 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cmdbuf.c
+@@ -717,7 +717,8 @@ int vmw_cmdbuf_cur_flush(struct vmw_cmdbuf_man *man,
+  *
+  * Wait until the command buffer manager has processed all command buffers,
+  * or until a timeout occurs. If a timeout occurs, the function will return
+- * -EBUSY.
++ * -EBUSY. If @interruptible is true, the function may also return
++ * -ERESTARTSYS if interrupted while flushing the current command buffer.
+  */
+ int vmw_cmdbuf_idle(struct vmw_cmdbuf_man *man, bool interruptible,
+ 		    unsigned long timeout)
+@@ -725,6 +726,9 @@ int vmw_cmdbuf_idle(struct vmw_cmdbuf_man *man, bool interruptible,
+ 	int ret;
  
-+	if (rc_dev->irq > 0)
-+		disable_irq(rc_dev->irq);
+ 	ret = vmw_cmdbuf_cur_flush(man, interruptible);
++	if (ret)
++		return ret;
 +
- 	dev_pm_clear_wake_irq(&pdev->dev);
- 	device_init_wakeup(&pdev->dev, false);
- 	clk_disable_unprepare(rc_dev->sys_clock);
+ 	vmw_generic_waiter_add(man->dev_priv,
+ 			       SVGA_IRQFLAG_COMMAND_BUFFER,
+ 			       &man->dev_priv->cmdbuf_waiters);
 -- 
-2.34.1
+2.43.0
+
