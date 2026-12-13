@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157509;
-	b=ulSHFymidSdr6UT/TBfKkrdKydnbf+Z48zeHotBHOnnYYD8/x6cmWKMEsYU4g3lKAemQ
-	 Ps42LtKCZRlH6Q8W8xCNoFyQrdQiZaV/e5fdLrBd6rYVqDz3IojibqpAgd51JNFWCzZGK
-	 lVoIXOkuEgjc3h9BTM6nlr3C87lOsrmhkbVXcl3gIC1bKpVkwITCDaMc04/QphUUCzq8S
-	 7gW2qEaQDpt9XTBLOWRVZxwuU8HuwM4fO6Zs/FlIDY8qGiwCP6NlM1RATr3GoxGvlIG6A
-	 qF0GHEFWHYTEihrLZdQ78F+2OFCFpdAfZMAleQQKv7jKAIeXYvNEurNEzCZHCEjiKWQ==
+	t=1797157779;
+	b=JwBbul5ugr9uhmA/qGsFsHIccs0z5cxDnFCHVfQnxivyzwXpXxZNSC36dJMf08wmrM84
+	 uZsSOPBDipmwGRmE9NFIqhaSGDlKOo7Zvo9iDSS7Wg1DakqduzTRQFznzj/d1D/06VZc9
+	 JQ8TFaJexEREQOQvGIPlPlSOL1lvBqr/6786QtlcR65On4xNBc4yoNNLodDyJfML68Ao5
+	 3R1uVpZkYnfk+VT4j+ZuUqDnjIxSrQWNE7WOec0p6cbzhpcphKe/SiqfYNMYfVEftfTiW
+	 C9mPp2HysHP9L/HsUhbuqa910jHPa20GncKWjKRDNMpZfnNFrI08w2Du6WqwByLraJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157509;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
-	b=PzTxGHu78PsP64Iu8aOx2N+k9DVsyGG8IcFLi0CRuSl/8YmGO2dE/u0qpEiA2dtofysO
-	 7y7XWyCW/oCIW88O24+ft7fxjy16DKPHrOBkM0BygZpujKCXtPT653CO0RlUsjNerzLtl
-	 Ygph5yN3Fn+xt25S6wu0h4ZLr72Y/jVFHLJaI7QsyWvPXfSC6RRdU+JwNLlJ8gFZK34W9
-	 UCNnOaM8bpVxQ+0EhhZYY7wNdD7n6HtCJpxe2H5mVPvRPXvxJU2aQUFnwhSk4GijhXA+/
-	 kyJ4s4n6GeVRdwLVnW4HlM9lteg3xQpqwph6jrT+TkGK5ayKHX0P9QVxcgR7X9qrXHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157779;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SmA5oX6YrUOOJkceHNPZAeXmYedUF2xP8nx5Y8NY0NU=;
+	b=wYW2KAK3EkVYmauHOd4cL6zMTg2z+g0YLzu2IkxkWqHhjvXGfpVQeR1OPoRO8MVt3AH2
+	 Qoq5iEMP+O2vG47WApdeQ7QGbWmgCwXolfvYOBaxX4XWDMJmlqSVVQoiOAGbfr2XLNUx1
+	 8utpqQShUrj02L+/IjYBEC0AWcVy1NKh0onEktF4/CvBfa63u7jGLfsoJfMdxCkLk63Co
+	 N/pm0+lJjxzLIeiKzqcCg6Z8pZQchxOGYEE2YzAwhCwIwxgd5VRKUUF3BYBf0fHy9DDnF
+	 MxlldM5Mt2fHGDzmeXcpEjY729eXg5RIVbcdg9CJrZrmzMoyBW8WdqxqGhxrXmgC/MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=NjbwZ7KO;
+	arc=none smtp.remote-ip=203.205.221.235
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60982606A31D;
-	Sun, 13 Dec 2026 10:25:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3541A606A31D;
+	Sun, 13 Dec 2026 10:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3541A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqKwOOIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9521F00936;
-	Sun, 13 Dec 2026 10:25:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797157509;
-	bh=XbZoeHZocDpOMax5x2HgfdQdSryRPRq8nDyyMmkizXc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HqKwOOIsAjRzD+V/RYSFP5RyaJAe98ldqGOo0RZe3Qgwv0Blw/a8lZQNicG9Ll4Fw
-	 7RYMbtpSIiM3bIO8nWpAZwwsguwBRIyxypTld5ZNKHLgyU+q75j2l5xvAxk9WxQxkJ
-	 ggfdthGIOKs7/w1YfRux38x6HE9RpxVtcP3z089BfNk+S0JOx0cLOZytC75q8bKPLu
-	 q4zPKwXOJIDDkkZQo26GbsqPw3BMlwekvMi1K5+mBgz9FwNkPr/DFz48Pg5MgJe7gz
-	 YVbsV8U+XwEXJrGkMQVdKS3aq3MXUm6hTmLmlHO/Ac6ZvdyMYBJtI4HhJ/42jsxnxf
-	 Fb+pgJeg2YKHQ==
-Subject: Re: [PATCH net v2] octeontx2-af: mcs: validate ctrlpktrule index,
- type, and ownership
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
- sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 10:25:07 +0000
-Message-ID: <179715750780.3136.4916792940106043374@kernel.org>
-In-Reply-To: <20261209100339.2310082-1-zihengw03@163.com>
-References: <20261209100339.2310082-1-zihengw03@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=NjbwZ7KO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797157768;
+	bh=SmA5oX6YrUOOJkceHNPZAeXmYedUF2xP8nx5Y8NY0NU=;
+	h=From:To:Cc:Subject:Date;
+	b=NjbwZ7KO/VTBEJi34lVHVjDCGSq6ircwiUQdUrKFAhQdAoGYuss6hN+7DQycZGCDh
+	 Z+aYjcWr0Z2EpcFkUp6hrqGhRGOuberRGPCsEebE45409Q0Zy+6MB8Xhgjq+r6PnUE
+	 GUdaet3MalN+/XgXWVS/8hYR7mul82Vfthuhg5L8=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 75987C46; Sun, 13 Dec 2026 18:29:25 +0800
+X-QQ-mid: xmsmtpt1797157765tnz2c3wyg
+Message-ID: <tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com>
+X-QQ-XMAILINFO: MhK4DKsBP06iCfJ5SJtgpSvSryY3yERDOsbXs+QuqOSQ95O2MHDc1Nn41/ja8o
+	 N8dWlRoqszQvUSfoi0Xf8aAk2vFuc9GeY0uAZRR/oZDrtS2z00spwhqjFIkoPaZrX24U9Y9gzToa
+	 DRsvb63I0lomlHht8OwukrGLJfuJqHiwAKzdrSD/KcEXxOmQTwsqR+RQRxPX0cTDYei4jxcKOVbk
+	 oQUdtmXumwCwQ1EPFNYV3TVPJtLkFZ7S7gPeKIqQCR323RZ/a/3xShQdfd5tSD6p+GcI/2oyY/cd
+	 IYi+Gqx1xJyXFXmSbsdyOK58r89s7PiOMqVzL/DyiplGixCv8KUzcUxXy9+tiqoGUSDZ63gXcSKC
+	 TP1kZtvYJ9avqbl8mQl4b9KuRifcerI9k9UgEwHtyVaVug/iUHTK9enHBoWAclio5pGzRpFYck1X
+	 6T3DIgEcx6NT7kTpHHQkFbBrb8/HcSVqJLz9ufo4ZDoOPGcqa4lHjfJHz6v1Dupm2rPVzY06lmxz
+	 mchNFYsSaawwQ30mMUdVAtUDJKwsiNW42q23iVgwF1d6sSpMwbVei/99TE/6l+dagfS62gr9T3gr
+	 e7nPjvlvJOQHKRXSa872LraS+XiNaLu5aKQeD9OLqvUSwqcbkf0rTprQSilymqOw26jH5adKPN00
+	 PB2woGhE+vOEDP03Ts+r4Lpaezo52G9XpdhdIPO46VQ1qTDvAIJ9WPZKQGxtkR0sEZPPnXfK/qyi
+	 /mJNxHgFA24oeyW60v1y9A+XZsyEJLMbbrCo9CN8i6VqgaHFI5lON2l0/gjC9uGDIdGF/C+0BSt2
+	 DzrFDGkuZQ0S09PzwcXTX0NgvKwyxvz1GeiYBO3wcavZHRE2hs+RyJ2sM/EXhjbizZ2N3oCkwEW5
+	 BAeyFPUVcGukvBPaUgeRxwtVgKoZrP43w0lzK9k68F2WjEV4Vqf2zZmCizxjShUO8gbZxXuW+Roq
+	 TmmjT+qfWWgPD2rM+JCbnUOxvOHwPTcPBebRurdz6FzzSptc10k7DqRR0bU1BIhTPtbHgrqu4MO/
+	 d58fhNiNk7jHm0TgrfJyrWd3VFuFkl/csUSS50/RDGEveDjquJFaQgjFU8vvTQGz0/TfTHRw==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: amd: yc: free the parent IRQ before removing children
+Date: Sun, 13 Dec 2026 10:29:25 +0000
+X-OQ-MSGID: <20261213102925.427303-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,170 +83,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+snd_acp6x_remove() unregisters the PDM child devices before
+acp6x_deinit() disables the interrupt sources, and the managed IRQ is
+released only later by devres_release_all(). An IRQ in that window
+reaches acp6x_irq_handler(), which reads the child drvdata through
+adata->pdev[0] as the teardown frees the data and clears the drvdata.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Mask the interrupt sources and free the IRQ before unlinking the
+children. free_irq() waits for in-flight handlers and devm_free_irq()
+drops the devres entry, so the teardown cannot race with a handler and
+the IRQ is not released twice. Masking first also keeps a pending PDM
+status from leaving the shared line asserted without a handler to ack
+it. acp6x_deinit() only polls MMIO and does not need the IRQ.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: cc0deaa2dc7300bb33e44e52cde0b6947a5d3a5d ("ASoC: amd: add acp6x irq handler")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+ sound/soc/amd/yc/pci-acp6x.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-- [High] The ownership and per-type range checks this patch adds to
-  mcs_ctrlpktrule_write() do not stop one function from overwriting…
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index baf2bae..0f49a8d 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -355,6 +355,8 @@ static void snd_acp6x_remove(struct pci_dev *pci)
+ 	int ret, index;
+ 
+ 	adata = pci_get_drvdata(pci);
++	acp6x_disable_interrupts(adata->acp6x_base);
++	devm_free_irq(&pci->dev, pci->irq, adata);
+ 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is the same
-  bug the patch fixes in mcs_free_ctrlpktrule(), sitting in the general…
-
---
-
-octeontx2-af: mcs: validate ctrlpktrule index, type, and ownership
-
-This patch hardens the MCS control packet rule mailbox handlers. It
-snapshots request fields with READ_ONCE(), rejects unknown rule types and
-limits allocations to the per-type slot range. It also adds bounds and
-ownership checks to the free and write paths, and the write path now
-takes rvu->rsrc_lock.
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> index 6784c0a6be547..c0086fc5a955b 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/mcs.c
-
-[ ... ]
-
-> @@ -601,97 +606,133 @@ int mcs_free_ctrlpktrule(struct mcs *mcs, struct mcs_free_ctrl_pkt_rule_req *req
->  		return 0;
->  	}
->  
-> -	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, req->rule_idx, pcifunc);
-> +	if (rule_idx >= map->ctrlpktrule.max)
-> +		return -EINVAL;
-> +
-> +	rc = mcs_free_rsrc(&map->ctrlpktrule, map->ctrlpktrule2pf_map, rule_idx, pcifunc);
-> +	if (rc)
-> +		return rc;
-> +
->  	dis = mcs_reg_read(mcs, reg);
-> -	dis &= ~BIT_ULL(req->rule_idx);
-> +	dis &= ~BIT_ULL(rule_idx);
->  	mcs_reg_write(mcs, reg, dis);
->  
-> -	return rc;
-> +	return 0;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the pattern fixed here
-still exists in rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c:
-
-drivers/net/ethernet/marvell/octeontx2/af/mcs_rvu_if.c:rvu_mbox_handler_mcs_free_resources() {
-    ...
-	case MCS_RSRC_TYPE_FLOWID:
-		rc = mcs_free_rsrc(&map->flow_ids, map->flowid2pf_map, req->rsrc_id, pcifunc);
-		mcs_ena_dis_flowid_entry(mcs, req->rsrc_id, req->dir, false);
-		break;
-	case MCS_RSRC_TYPE_SECY:
-		rc =  mcs_free_rsrc(&map->secy, map->secy2pf_map, req->rsrc_id, pcifunc);
-		mcs_clear_secy_plcy(mcs, req->rsrc_id, req->dir);
-		break;
-    ...
-}
-
-req->rsrc_id is a u8 taken from the mailbox. mcs_free_rsrc() uses it to
-index pf_map[rsrc_id] without a bounds check. flowid2pf_map, secy2pf_map
-and sc2pf_map have 128 entries on CN10K-B and 64 on CNF10K-B.
-
-Can an rsrc_id above the table size read past the end of the *2pf_map
-array? If the out-of-bounds u16 happens to equal pcifunc, mcs_free_rsrc()
-would also clear a bit past the end of the bitmap and store zero to
-pf_map[rsrc_id].
-
-rc is never checked, so the hardware teardown runs even when
-mcs_free_rsrc() returns -EINVAL. Could a PF or VF pass another function's
-rsrc_id and disable its TCAM flow entry, clear its SecY policy, or
-disable its RX SC CAM entry?
-
-The other write handlers in the same file have no bounds or ownership
-checks either. rvu_mbox_handler_mcs_flowid_entry_write() still has:
-
-	/* TODO validate the flowid */
-	mcs_flowid_entry_write(mcs, req->data, req->mask,
-			       req->flow_id, req->dir);
-
-The same goes for the mcs_flowid_ena_entry, mcs_sa_plcy_write,
-mcs_secy_plcy_write, mcs_rx_sc_cam_write and mcs_tx_sc_sa_map_write
-handlers. The last one writes mcs->tx_sa_active[req->sc_id] with an
-unchecked index.
-
-Since this patch is tagged for stable as MCS mailbox hardening, should
-these paths be covered too?
-
-[ ... ]
-
->  	case MCS_CTRL_PKT_RULE_TYPE_RANGE:
-> -		if (!(req->data0 & BIT_ULL(40)) || !(req->data1 & BIT_ULL(40)))
-> +		if (rule_idx < MCS_CTRLPKT_DA_RANGE_RULE_OFFSET ||
-> +		    rule_idx >= MCS_CTRLPKT_DA_RANGE_RULE_OFFSET +
-> +				MCS_CTRLPKT_DA_RANGE_RULE_MAX)
-> +			return -EINVAL;
-> +		if (!(data0 & BIT_ULL(40)) || !(data1 & BIT_ULL(40)))
->  			return -EINVAL;
->  
-> -		idx = req->rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
-> -		if (req->dir == MCS_RX) {
-> +		idx = rule_idx - MCS_CTRLPKT_DA_RANGE_RULE_OFFSET;
-> +		if (dir == MCS_RX) {
->  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(idx);
-> -			mcs_reg_write(mcs, reg, req->data0 & GENMASK_ULL(47, 0));
-> +			mcs_reg_write(mcs, reg, data0 & GENMASK_ULL(47, 0));
->  			reg = MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(idx);
-> -			mcs_reg_write(mcs, reg, req->data1 & GENMASK_ULL(47, 0));
-> +			mcs_reg_write(mcs, reg, data1 & GENMASK_ULL(47, 0));
-
-[Severity: High]
-Do the new ownership and range checks stop one function from writing
-another rule's registers here? In mcs_reg.h the DA_RANGE macros step 8
-bytes per rule, but the MAX base is only 8 bytes after the MIN base:
-
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MINX(a) ({	\
-	...
-	offset = 0x4040ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-
-#define MCSX_PEX_RX_SLAVE_RULE_DA_RANGE_MAXX(a) ({	\
-	...
-	offset = 0x4048ull;				\
-	...
-	offset += (a) * 0x8ull;				\
-
-This makes DA_RANGE_MINX(1) the same address as DA_RANGE_MAXX(0).
-
-The COMBO macros (MIN 0x4080, MAX 0x4088, ET 0x4090) overlap in the same
-way:
-
-  COMBO_MINX(1) == COMBO_MAXX(0)
-  COMBO_MINX(2) == COMBO_ETX(0)
-
-The CNF10K-B offsets and the TX macros use the same layout.
-
-Say PF A owns RANGE rule 16 and PF B owns RANGE rule 17, which is just the
-second allocation from offset 16. A write from PF B passes the new checks.
-Its DA_RANGE_MINX(1) write would then land on rule 16's MAX register.
-Would that overwrite PF A's upper bound while rule 16 is still enabled?
-
-The real registers for RANGE rules 17-19 and COMBO rules 21-23 also seem
-to never get programmed, but their enable bits still get set.
-
-The commit message says the old code allowed "overwriting another rule's
-registers". For that to be fixed, does the per-rule stride also need to
-change (for example 0x10 for DA_RANGE and 0x18 for COMBO, checked against
-the hardware manual)?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209100339.2310082-1-zihengw03%40163.com
