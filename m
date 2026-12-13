@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180960;
-	b=yp7usV7TXfYnzz/FFODCTrdFOUQd08BFFJ7crHR+YWhdEqa+aQrPQpry+kOSKoQS+LrO
-	 tgu/R5y7uCxLciW3D21Az1vPgwrVWjrbpz0R8i+Qpkqy0GeowhwAEZ4aeOAgFnPSb222m
-	 wmR4WcgqiDIiFipGMKpV3+2qV6MP9wjrkoUQ6iXicS57eIm2MMIvtr+07x/uCJAf/87gO
-	 b6w2GJg9ZB9mmv4DPDQDFjFCGCzxY+p02CIwRFj1MMUY75BKYS88Jz1hqw6EFPMZaeRCa
-	 NShUu6TZ7a8tCh1lX+kEduMzufWKoEUPEeL4y6j5l8ApE8P4xpa/8GAdTb8zg9OcN6w==
+	t=1797180972;
+	b=ayef7XhU0BmkNTKGSsPRdv90gwaEPezcxU/AquzhCh4c55j0YthNu+MXqQF9+yHsdCub
+	 htP3uijhBESPXtZcGoB1ItLXFAStw/gw2bMUCsfOCJ9iLU1Izn5vXxciUHz+uiCycbcKa
+	 7qqEYpq/93b2vHd05U92odCdje/DI6PaDKbEap4W2RRd1ikkXepWqUo7Cy6m4hPBgjmo1
+	 wx5Wage4iIVMehD/pkisHxAVF/nXa9PPBNAps4FBqZIuUUWCfRDKc21Y8+eebeUDly1Yl
+	 pQXmHeE43xs0obOlhNehnNrxHFcn+rpPdyRd1LNPCzk5PmFTXOcKxXpSWEfU6mYtuqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BU4fOLswq/JmKJ+DBU7RQFPd1OqC3JOZs/1EYP1/cuU=;
-	b=THzA75vbL4FYLxlAP+0KlvQv4psrfprzQgKiLdgto4+QpE7Ii45Ik9Lt+GsV5OWXV3a6
-	 icF2MMtskinPy4UQunOg3uTt08poxVTOKvRAvFQKykwCXcAcWlBz3psoFv7/DvUlE5Pm6
-	 N2uDQY2+2m4fcYdDVLRF78Faa7fTYlMYaGY1HCeitNsDFLG4g71oY5b0Tx5fkF4JrW93x
-	 JP+8dltW7+c5ySXFC+QQi26kViYOu3wWgWbaR/admFRnWQe/KUrhyV82Rl3XIDqHFit+v
-	 xipRx6rUOIvsuUThUjq8q0+h1/+v01xMAPGJ/RoURXGmnPTvlTllQ5zmXw9dmSGFulQ==
+	bh=Z/Y69M7jUFaZt+5CkOb8VnZHuJRvOtqCb2Mx32fLG2c=;
+	b=x1FUwRBqkq35PHBqfNK5HamfINyfnziqiunJVkOVPXW1ODywyYKbM4w38z/lOj2o8pVx
+	 OG9/FYY99OS3CYVMmdQECtvC9O6je3khX2q7sLaQqypBoOjafQjgNhG/putipSfbtbPNC
+	 CmA5SLu0p3Z3rNXIWL/2LqCIcvnmBxHmOOxLxArNySV/e8U0eCv+IA2z0C/QHZsVZA9J+
+	 S11AbahO8NEALzYQH66t3F2fjdgzCGkMQ9WH5db/UcCORMKszM3ZfylE65jOmW8igizOG
+	 yrALbqmtWPQV2QFdS3ts6eu+ZSmZzcP0haOt0TyKYiXZUqghVksDaA40Z5MOm1tiwWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To+wp2iz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5jxxNgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EB9606A32D;
-	Sun, 13 Dec 2026 16:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40680606A31D;
+	Sun, 13 Dec 2026 16:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To+wp2iz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E0B1F01562;
-	Sun, 13 Dec 2026 16:55:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5jxxNgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717081F00936;
+	Sun, 13 Dec 2026 16:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180959;
-	bh=BU4fOLswq/JmKJ+DBU7RQFPd1OqC3JOZs/1EYP1/cuU=;
+	s=k20260515; t=1797180972;
+	bh=Z/Y69M7jUFaZt+5CkOb8VnZHuJRvOtqCb2Mx32fLG2c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=To+wp2iztnIqFPdA5ddQQXDrsz8T+e7qxltodjCvoZcyhyWaCaf5O5DBTUgGXp5sY
-	 e3DdE6pD/Es4Eyr71ekzXzdTdCLbmqswaL/2ql5mjRN/c0ajZzakBSPsxL21QFw5Cl
-	 bUkYkPgSaHNMWPta8kP7ZvXiALhm9J4Us0Fj9YNKcbioHSgJ7ac1KS2zEzJWJcKqs/
-	 31zSUlarQ+xPhTEBsXd68UuOKsXDO5gD8xCbstXJH4V18S7PoOgj1Z8q8o1YcYbKP/
-	 STDC6QmoXDTT1uF71xwaMq3XjX4t+0ZWkXcTU5Nb5MC8Pm+dawuCEqvCEXMh35+aFZ
-	 Cpn5rbjOHoN+Q==
+	b=J5jxxNgOYz7n+O/bpXyPz7F3DMpKw8x1NqG1vQIVXtyDQGcp8i8PEM83DzbbxZgZk
+	 Ci5vCRiqCXo6GcbkdAh1HvO1fjc0zGD16JVrMrGGlgeldPH1iB1e1yEgabD/Kvb4ve
+	 eadhiAbh7usHRzlNLbsn1nj1oX7M8sBZj9j0G2iRYdc7+aJQxwe/JxgzzFKcCuln1p
+	 45O/20Q1t5Veay/O75KYYT6sKxmZpaRrPNUxPK4pjVqa188X+13rP8IoFMYqeL6f3M
+	 YvwhRHOWmM9q2CrPhoU2WeDWU30EdFibYVp1lpNWt+WWlFFMkTo6/NrikMLCR1NpSs
+	 q9DxKVEDx3ZFw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
-	Peter Pearse <peter.pearse@arm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Joachim Eastwood <manabian@gmail.com>,
+	Raju Rangoju <Raju.Rangoju@amd.com>,
+	Philipp Stanner <pstanner@redhat.com>,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/9] dmaengine: pl08x: Defer OF DMA controller registration until slave setup
-Date: Sun, 13 Dec 2026 16:54:41 +0000
-Message-ID: <20261213165545.3432049-2-lee@kernel.org>
+	stable@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>
+Subject: [PATCH v3 2/9] dmaengine: ae4dma: Let the pending work exit before cancelling it
+Date: Sun, 13 Dec 2026 16:54:42 +0000
+Message-ID: <20261213165545.3432049-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213165545.3432049-1-lee@kernel.org>
 References: <20261213165545.3432049-1-lee@kernel.org>
@@ -66,85 +67,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pl08x_of_probe() registers the controller with
-of_dma_controller_register() before pl08x_dma_init_virtual_channels()
-initialises the slave channels list and before
-dma_async_device_register() registers the slave DMA device, and
-pl08x_probe() does not unregister the OF DMA controller if subsequent
-initialisation fails.
+ae4_pending_work() loops forever waiting for interrupts, so it never
+returns once it has started running, which it does 100us after probe.
+ae4_destroy_work() calls cancel_delayed_work_sync() on it, which waits
+for the running work to finish and therefore blocks indefinitely,
+hanging device removal and, once the work has started, the probe error
+path in ae4_core_init().
 
-Move of_dma_controller_register() after dma_async_device_register() for
-the slave device and unwind slave device registration if OF controller
-registration fails.
+Add a per-queue stop flag that ae4_destroy_work() sets, then wake the
+queue's wait queue so that the work leaves its loop before it is
+cancelled and its workqueue destroyed.
 
-Fixes: aa4734da6674 ("dmaengine: pl08x: support dt channel assignment")
-Closes: https://sashiko.dev/#/bug/linux-4e233fb9-3b0c-4442-b601-c6706c9f5aba
+Fixes: 90a30e268d9b ("dmaengine: ae4dma: Add AMD ae4dma controller driver")
 Cc: stable@vger.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Acked-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Guard pl08x_of_register() with !dev_get_platdata(&adev->dev) && np so
-   DT platforms using OF_DEV_AUXDATA platform data are unaffected
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/dma/amba-pl08x.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ drivers/dma/amd/ae4dma/ae4dma-dev.c | 8 ++++++++
+ drivers/dma/amd/ae4dma/ae4dma.h     | 1 +
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
-index e2bc7d5b2f31..3ba5ec5dada3 100644
---- a/drivers/dma/amba-pl08x.c
-+++ b/drivers/dma/amba-pl08x.c
-@@ -2676,6 +2676,12 @@ static int pl08x_of_probe(struct amba_device *adev,
+diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma/ae4dma-dev.c
+index 8de3bef41b58..be86188da16c 100644
+--- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
++++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
+@@ -23,9 +23,13 @@ static void ae4_pending_work(struct work_struct *work)
  
- 	pl08x->pd = pd;
+ 	for (;;) {
+ 		wait_event_interruptible(ae4cmd_q->q_w,
++					 READ_ONCE(ae4cmd_q->stop) ||
+ 					 ((atomic64_read(&ae4cmd_q->done_cnt)) <
+ 					   atomic64_read(&ae4cmd_q->intr_cnt)));
  
-+	return 0;
-+}
++		if (READ_ONCE(ae4cmd_q->stop))
++			break;
 +
-+static int pl08x_of_register(struct amba_device *adev,
-+			     struct pl08x_driver_data *pl08x)
-+{
- 	return of_dma_controller_register(adev->dev.of_node, pl08x_of_xlate,
- 					  pl08x);
- }
-@@ -2686,6 +2692,12 @@ static inline int pl08x_of_probe(struct amba_device *adev,
- {
- 	return -EINVAL;
- }
-+
-+static inline int pl08x_of_register(struct amba_device *adev,
-+				    struct pl08x_driver_data *pl08x)
-+{
-+	return 0;
-+}
- #endif
+ 		atomic64_inc(&ae4cmd_q->done_cnt);
  
- static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
-@@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 			__func__, ret);
- 			goto out_no_slave_reg;
- 		}
-+		if (!dev_get_platdata(&adev->dev) && np) {
-+			ret = pl08x_of_register(adev, pl08x);
-+			if (ret) {
-+				dev_warn(&pl08x->adev->dev,
-+					 "%s failed to register OF DMA controller - %d\n",
-+					 __func__, ret);
-+				goto out_no_of_dma;
-+			}
-+		}
+ 		mutex_lock(&ae4cmd_q->cmd_lock);
+@@ -81,6 +85,10 @@ void ae4_destroy_work(struct ae4_device *ae4)
+ 		if (!ae4cmd_q->pws)
+ 			break;
+ 
++		/* Make ae4_pending_work() leave its loop so that it can be cancelled */
++		WRITE_ONCE(ae4cmd_q->stop, true);
++		wake_up(&ae4cmd_q->q_w);
++
+ 		cancel_delayed_work_sync(&ae4cmd_q->p_work);
+ 		destroy_workqueue(ae4cmd_q->pws);
  	}
+diff --git a/drivers/dma/amd/ae4dma/ae4dma.h b/drivers/dma/amd/ae4dma/ae4dma.h
+index 57f6048726bb..affb1d7d9d7d 100644
+--- a/drivers/dma/amd/ae4dma/ae4dma.h
++++ b/drivers/dma/amd/ae4dma/ae4dma.h
+@@ -60,6 +60,7 @@ struct ae4_cmd_queue {
+ 	u32 dridx;
+ 	u32 tail_wi;
+ 	u32 id;
++	bool stop;
+ };
  
- 	amba_set_drvdata(adev, pl08x);
-@@ -2952,6 +2973,8 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 
- 	return 0;
- 
-+out_no_of_dma:
-+	dma_async_device_unregister(&pl08x->slave);
- out_no_slave_reg:
- 	dma_async_device_unregister(&pl08x->memcpy);
- out_no_memcpy_reg:
+ union dwou {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
