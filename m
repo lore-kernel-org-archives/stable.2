@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797155502;
-	b=ZcO3nK0PT+u5JHVl4BY2dHjqBg5wiejaIpQl/okoBF0FDAh90R0pEOfikQXg6208GnHk
-	 Ch6DAZjhU43qjhEZoU6Bwjow9pHBjeX1lu5DLqUlJ3Y3jy+RAOesQhqyzgwLO5ReJgZJm
-	 U2Mk+giOdEgh2jN3dkSrubqK41HPAtEhCWZ4I1HLXew5xSDeMFgY6oe5TPQxuNYf/mLF8
-	 Ai9t0pLvUjbuM5/mFnzuJtdwq7r7PXariQuJ/q+bKjLGJzQ89ACYXjXnzaed1kfMB12yK
-	 bsgCvD9/vwIB5vH1fX1WAlGO/8qfVvk1z1S8AoKtgOYtUnX1/LOE0S5Q1xSkTI55KWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155502;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
-	b=VxnnMxUj6LGdTL+gfYR/ZBByLwtf0lMIgj2ccNcEKpeQyjJvJVvrs1XQKvCz291FHJXE
-	 QEtSvl+R0HQFMWoD4PmJEEMtb4WGQJVcNz1QSnoWUr7e6XAoPSq1mPXE/gKye5WJL9iSm
-	 9mHr0No3jqtMscxXaG8cwrVzH9BMFS5y+RuP7BnZGugTZD3JpvHb55i5pMxOOVW2kztyh
-	 IouLcrtoHBzTwcRa9yV+hc+qGyenDsG+el9AleoSAHSKsQlxomo6TcfK2gNhgWDOIR1ws
-	 0qZ1C989iOK6cV4G1KsxoonmcbI9fGmOpEuD4+nwvCYsKBYSDi2Uy8KUOzyZ/0zUHKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqbqK9Mw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB01606A338
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 09:51:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqbqK9Mw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797155502;
-	b=qQzYlgL1/RZgzDeWOKP3VtclqL8ZjJkucTQyCyDuoC/P1XDvqYM7d8xz+mnXngtyMIEb
-	 a6D0olWCjyau3DrfQPd2K0dSC73B1cmCHrKQ9UbOOsoIy668y5wrqsSCi07vhYm29SuCy
-	 QcasiV3zj1rZ3OhfbBNOPZG9zOxCHr0/njuW51SNWJQuv9+zZPWZkVVK6fdOzl28lFxa6
-	 heW92zMUf8eSPpayE7ZDwKmNviLfiyOp61dhlilDx/xVHe1FvAPeclT6607q70Hdw0/61
-	 sTGpethyHjI9Dex+dZF3is4WLuSt6ujV+yh72R6++cuZ2rda9q9m5SGmceXlEkKwSKg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797155502;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
-	b=lcbA1NHH200nRjq3opmQFlvAAAPYxX6CglmYS9uhs96yV2121FOi/4chNw3Q3JrtRPDp
-	 +ApyBxxPXgec0TVGh84y0eIJCk+vs2c6hdw1faemEtzZbqc1UOXMi0ar+A/Wo0WkLWexj
-	 2NhdHKbFr4Fg7zK7dXk3qNCnLKd2QOmIw5mYHSfDt9BDdxxwRuvMbXD/cGSOYJrYOXCxt
-	 tbOk6y+96Ifcy3j/Ol9o9RofNfTLzibsr52CEaw4X3Gsd1at6gs4wk88chbG6CZalAIKy
-	 dNH8FHE4i0w5T/hE3qsBwxRVAvHhQFI/Jq1xrOZZRSyurk8ubLA0onUBtfm34dat5vg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797156127;
+	b=b82Nlei8zTNU9VcFo7ka47XdvMcAx1kti6ep72zdcNePxu6DBfjscWp05ulcmsPbOIz/
+	 I4lFhUsFFx9RHV76O6XqK0AyWiX5HsmJs+ZHzwMPoAliGXT0iUetvp8bkn/eyhEWYV+WI
+	 sGzFdPKbv/9DuuB10eW8bSST+a0tzMtr/QTEaFUyZi58QVWwvBdBpWDHuFV4rqDwHXrJg
+	 n8nqchYEOmAL/9WpXEcxdJ7o49plNVkYgOJ+2YqoyVykbiZAnB1HyRpjhJvAWhLTcZi6c
+	 oAvxKWBA0zAp/ofB+ED/qxc/SzF0N8SHBl/FyfrDWmFaIofXRdPhFuDr9ohc4k96iHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156127;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
+	b=t/WcR95aO+5WkGeGn1aUOKBcYkvJGd68/9wqnKj1XMUuc9lgbSj3PasPDiy1Tr5E+inx
+	 dEIeGHWWk7FYO9l3RrxsV8WdY6SRQqIOX7IUyTty3Ghi27idlMsbCfWQKgIeDe20MortW
+	 +dJdTjbSTSyd8PKSuuE2I9eXen7J+S1l+gSInXiNh9IclsOr5k3RkCHZqmOTdu1/xPJze
+	 K0sHlvfQjnZeP/+CWTZT6+pk99nRN5OeqBc15mPQR+ohOsG2r8dx+i9GcPNV09XCHXixy
+	 DjXYmWts25pujXdSuWFJbcNrPnscpR/7CFJpWLzA1DLoxQ14I11z6xPE/Z98Ntktz3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CF561F00936;
-	Sun, 13 Dec 2026 09:51:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797155502;
-	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OqbqK9MwL0go47rq2uaEf/umnPDpQ6eGc+TZvRpFWvWk1BOiQL4L6GiHPKhYKYrVX
-	 FhL9CemSdHb+Qm1OXlsxPIF5/XRLcjQRGmmVUnmPKic/mkNO1mSdmqv9U2hURAs7kp
-	 e8p3yC7X4VOS4SvU8TRZzGtyjEUob5jX9+9k2J8d3OO+hY+lUl6ctpmGEJIwuCdP1Y
-	 eZ8bNq84gmvCCS8ryOrfEN5q4aSNEMxB+scEe4Xca9JHFb8Pr4LtkecWjwt/orzhIM
-	 2RbkkwSyUC6QVt1ZRaHzUlGgOBJQy055MfZZfMdjR2IccVW+99RknNIIy4GlORADpg
-	 aVlkQCksaCmBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D5D2F53422;
-	Sun, 13 Dec 2026 09:51:40 +0000 (UTC)
-From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 16:51:27 +0700
-Subject: [PATCH 6.12.y] mm/mmap: fix VMA iterator range after a failed
- retry merge in __mmap_region()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF854606A31D;
+	Sun, 13 Dec 2026 10:02:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF854606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eoaWFoSB
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b921a38;
+	Sun, 13 Dec 2026 18:01:59 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Sean Young <sean@mess.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: st-rc: disable the IRQ before removing the device
+Date: Sun, 13 Dec 2026 18:01:56 +0800
+Message-Id: <20261213100156.3345355-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
+References: <20261212092811.2752848-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,111 +61,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-m1-mmap-retry-v1-1-9ed164569106@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrJ3gREhNryJdiP62s4iVSZGKe
- HeDy2/x3kEZpsj0rA4ybJr1uxRIXdH4GZY3WKdi8o0P4qXlJJzSsLLhZztjarrYxTjiASrNapj
- 1f/96Ck682+l1nhdqWwlDZwAAAA==
-X-Change-ID: 20261213-m1-mmap-retry-ed089899ce7e
-To: stable@vger.kernel.org
-Cc: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Sasha Levin <sashal@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-mm@kvack.org, 
- Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797155500; l=3449;
- i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=Uhk5gbG7V8dC2ROCQAgu5qPBGGZ76c63dbsE+u+W/sY=;
- b=29JSJJtQSr57H7czqlARZDSRSDS5Dct7eleWS8jLQK2MnPldLTSJkyWABVSom8iCcm1DY5AhQ
- kuJqNeGeiwDCMZEdS4ZfwOXcg7g79LiDVw5rAzFdLcuUNoja5f0sVGk
-X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
- pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
-X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
- with auth_id=1383
-X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-Reply-To: thamrinjonathan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26eda240203a1kunm391d196c15010b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU0eVkMeTkpKH0sfTkIaTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=eoaWFoSBLG5XyOL9JgtT9sqpkKHw9jYcqTqtUy+FJfr7r04REmNqfqmFY0HTBJ8s7lTOqZWG6Lka1g7NKTdqaicXrJWUmBzDoWBl6jzmYaQ/d8yKhb9soDT+qbjzkX03myaf17uedG4oFRiMkxHX66CNzJTVIPwBOWbkBZ4iogo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=myakfz6C8NuZlu4iBEvQmlUaDLEY8LKhAe3TNs5j+eo=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+st_rc_remove() unregisters and frees the rc device, but the interrupt
+handler requested by devm_request_irq() in st_rc_probe() is still
+installed at that point.  The devres entry that releases the IRQ is
+only handled by devres_release_all(), which runs after st_rc_remove()
+returns, so an interrupt delivered in between runs st_rc_rx_interrupt()
+against a freed struct rc_dev: ir_raw_event_handle() reads dev->raw
+from the freed object.
 
-When ->mmap() changes the VMA flags, __mmap_region() retries the merge.
-If that merge fails with -ENOMEM, it falls back to a __GFP_NOFAIL
-mas_preallocate() so that the following vma_iter_store() cannot fail.
-That preallocation relies on the iterator still describing [addr, end),
-since commit 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling
-in rare merge failure case") dropped the explicit vma_iter_config()
-there.
+The window is only a few instructions wide and the driver has nothing
+that serializes the handler against the teardown, so hitting it needs
+an interrupt arriving on another CPU at exactly that moment.
 
-Since commit 97f295d2d436 ("mm/vma: update VMA iterator state on error
-in new VMA merge") in 6.12.119, a failed merge that moved back to the
-previous VMA restores the iterator with vma_iter_next_range(). This
-leaves the iterator on the range after the previous VMA. That is the
-gap, which can extend past end, or, for a MAP_FIXED mapping over
-existing VMAs, the first old VMA, which is still in the tree at this
-point. Before that commit, the iterator was left on the previous VMA,
-which is not [addr, end) either.
+A KASAN report in ir_raw_event_handle() is included below.  It was
+reproduced on 7.4-rc6 with CONFIG_KASAN=y when the platform device is
+unbound; the freed object is the struct rc_dev allocated by
+rc_allocate_device() in st_rc_probe(), and the stale field read is
+struct rc_dev.raw at offset 0x608.
 
-The NOFAIL preallocation is then done for the wrong range, and
-vma_iter_store() writes the new VMA with a store type computed for that
-range. In the MAP_FIXED case, old VMAs that should have been overwritten
-stay in the tree after vms_complete_munmap_vmas() frees them. This leads
-to a use-after-free of a vm_area_struct (for example in acct_collect()
-at exit) and to bad page map reports.
+Stop the interrupt before the rc device is released: disable the IRQ at
+the beginning of st_rc_remove(), before dev_pm_clear_wake_irq() and
+before rc_unregister_device()/rc_free_device().  The IRQ remains
+devres-managed by devm_request_irq(), so devres_release_all() still
+releases it after remove() returns.  disable_irq() keeps
+st_rc_rx_interrupt() from being invoked and also waits for a handler
+that is already running, so the handler can no longer touch the freed
+struct rc_dev or the device registers.  No explicit free_irq() is
+needed.
 
-Set the iterator back to the new VMA's range before the NOFAIL
-preallocation. This also covers a failed merge that did not move back,
-where commit_merge() left the iterator on the merged range.
-
-This needs an allocation failure in the retry merge, so it is hard to
-hit outside fault injection, which is how syzkaller found it. On
-6.12.121 with KASAN, the reproducer crashes the unpatched kernel and
-runs clean with this patch while the injected failure still hits the
-retry merge. The mm selftests map_fixed_noreplace, mremap_test,
-mremap_dontunmap, mlock2-tests and madv_populate give the same results
-before and after.
-
-This is a stable-only fix. The retry merge in __mmap_region() was
-reworked upstream after v6.12 and mainline no longer has it there;
-__mmap_new_vma() sets the iterator range right before preallocating. So
-there is no upstream commit to backport.
-
-Fixes: 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling in rare merge failure case")
-Fixes: 97f295d2d436 ("mm/vma: update VMA iterator state on error in new VMA merge")
-Cc: stable@vger.kernel.org # 6.12.y
-Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Fixes: a2d1e1ed18db ("[media] media: st-rc: remove misuse of IRQF_NO_SUSPEND flag")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-Stable-only fix for a 6.12.y regression; mainline does not have this
-code path.
----
- mm/mmap.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changes in v2:
+- Add the "[media] " prefix to the Fixes: commit title.
+- Add Cc: stable@vger.kernel.org as flagged by Media CI.
+- No functional change.
 
-diff --git a/mm/mmap.c b/mm/mmap.c
-index e2c51c6ed8..a62c130ffd 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1515,6 +1515,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
- 			 * ensure the allocation for the store succeeds.
- 			 */
- 			if (vmg_nomem(&vmg)) {
-+				/*
-+				 * The failed merge can leave the iterator on
-+				 * another range, so point it back at the new
-+				 * VMA's range before preallocating.
-+				 */
-+				vma_iter_config(&vmi, addr, end);
- 				mas_preallocate(&vmi.mas, vma,
- 						GFP_KERNEL|__GFP_NOFAIL);
- 			}
+Tested in QEMU on Linux 7.4-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
+CONFIG_LOCKDEP=y): without the patch the KASAN report below appears on
+3/3 runs; with the patch applied to the same kernel and the same steps
+the interrupt is still delivered into the teardown window and no KASAN
+report appears in 1/1 run.  The remove() window was widened with a
+kretprobe in the test environment only; the driver source and the module
+under test were not changed.
+The same report reproduces on current mainline (07aa4b02beee).
+A reproducer is available privately on request.
 
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261213-m1-mmap-retry-ed089899ce7e
+[    9.066364] BUG: KASAN: slab-use-after-free in ir_raw_event_handle+0x14/0x40
+[    9.066370] Read of size 8 at addr ffff88800be5d608 by task reproducer/80
+[    9.066385] Call Trace:
+[    9.066386]  <TASK>
+[    9.066426]  ir_raw_event_handle+0x14/0x40
+[    9.066430]  st_rc_rx_interrupt+0x22c/0x310 [st_rc]
+[    9.066449]  __handle_irq_event_percpu+0x110/0x430
+[    9.066466]  handle_irq_event+0x54/0xc0
+[    9.066470]  handle_simple_irq+0xda/0x100
+[    9.066474]  handle_irq_desc+0x5b/0x70
+[    9.066527] Allocated by task 82:
+[    9.066543]  rc_allocate_device+0x2c/0x200
+[    9.066546]  st_rc_probe+0xaf/0x4f0 [st_rc]
+[    9.066604] Freed by task 94:
+[    9.066618]  kfree+0x31f/0x500
+[    9.066622]  device_release+0x70/0x100
+[    9.066626]  kobject_put+0xad/0x120
+[    9.066630]  rc_free_device+0x68/0x80
+[    9.066632]  device_release_driver_internal+0x21b/0x2e0
+[    9.066636]  unbind_store+0xac/0xb0
+[    9.066660] The buggy address belongs to the object at ffff88800be5d000
+[    9.066660]  which belongs to the cache kmalloc-2k of size 2048
+[    9.066662] The buggy address is located 1544 bytes inside of
+[    9.066662]  freed 2048-byte region [ffff88800be5d000, ffff88800be5d800)
 
-Best regards,
+ drivers/media/rc/st_rc.c |    3 +++
+ 1 file changed, 3 insertions(+)
+diff --git a/drivers/media/rc/st_rc.c b/drivers/media/rc/st_rc.c
+index 211e06e74..ffefcc0c6 100644
+--- a/drivers/media/rc/st_rc.c
++++ b/drivers/media/rc/st_rc.c
+@@ -199,6 +199,9 @@ static void st_rc_remove(struct platform_device *pdev)
+ {
+ 	struct st_rc_device *rc_dev = platform_get_drvdata(pdev);
+ 
++	if (rc_dev->irq > 0)
++		disable_irq(rc_dev->irq);
++
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	device_init_wakeup(&pdev->dev, false);
+ 	clk_disable_unprepare(rc_dev->sys_clock);
 -- 
-Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-
-
+2.34.1
