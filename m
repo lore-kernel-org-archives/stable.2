@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797124263;
-	b=m8oS2A73hz26n1Ie7RxfMfCwZililqZXTEt+jxSWac38qTM+fTG96F3dtBbwws+ZyHp8
-	 rwdm0VqOu3DWLGQk2+Xtx5vfJYgG5UVMB6eBazBJnRPdTwcHlOW+jgMyw0uo2afXD4R/H
-	 TCkemKdt6w8MZ1p7E35T4pYtVfiKNDN8ip037O97EK72yNU4eSJsvOQTie06yMLYY5a8h
-	 qDL1VQKGWyjiih2eZLGmlrBovkEpAQfrRXPiWw4UmdJr62MCi/O+hjjkVwxAVp7k38w0Z
-	 3+IbavwTNBlCZOFI8aOHa2qeO10bj7/cPmX1tiy6t7hKiftvc6PxmFnrcNOPTI2xE2w==
+	t=1797125435;
+	b=Qbwtwa7ouK7Sopg8kP0foWT8EVY+AipnOCls51E6BszjeFjVIgS/sXFQKgweSkR3NNha
+	 UnuiNO1yIa56+UNN6rAGiUKAOrJ91t2hXBEIa9A9axDEa5Nz5FWDjJVA6ir65+dwuP264
+	 fLwmEAool0YcYusmA2zj/z9LGwCcUWoS+9dF3VdNsy6ADIFtCzYIS+XUbIlQuyvHuaKPo
+	 bjDUgOp+DcKiCBS2tCy9Lw83SEq2EZUyu075Q5WGHrzTIPe7WzKYN5M0g2p0NhMoDpazb
+	 NW7syF9WbWjsrTlDG1WcKfMBrrL+bUAeG+dmi4qs/5yOhk3EBPA28FKOcKfAlVXI9hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797124263;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
-	b=M/+a8JQ5W4f4MQXcaGuIxAa3OVe/Xa3qUlfr6DiHK9DOrGaAOS38eD0yqhg7+RUuYHZZ
-	 mtIeL7mVDRH5jAPURmVTQPvQ0ruD8G/RKulUDhpVAVYwwDdEah88FJWCyq7VSJbZcBzmV
-	 ZqTfPsUPwVjw1as+GI2NL1Z4aVbzdpyutC6yAywbEqMIXBW+p5AlHRC7upKs+IEBguWI/
-	 xzWa/SNd5LpkxTnEu31XyrHHjOKE0sgRCks6BVuLdbW+p5B56r2cfzcwtnIZ1aDaTHc0Z
-	 oj0evvpPn8AJ/o4cgiNP3z/dXoZsZckYnIl9Ie7kZuWGgqlhQFVIC6TFn6V5vjk7gwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VHYhYJT0hgGtwYMb+Cu7iXW2B2q01Ml9NhiLRiloLp4=;
+	b=EmjFlxzl9za3hA28tXWZ5dIpng4yTb6Ft+65/VBztwIdnjgAnaXLIrC1GqO7z0Nka7t9
+	 sgnq7uuGsx/2oNYPAlC4jTzssmCkJHBCKNRmnRNGqQyOfIcYHCd2bj8OL2KMxhkoO17wW
+	 +wiKcemQXc7nlQqo0XSzPN+FXf1zWR06ra1kdQX4g8u0PajVGopU/7Z3kBUy01KzA2r5N
+	 VMOAN89NJCB0GHZEukS9YGfzXyTiRmXyV6rupN9+8GzZ+VFaKVmYb0HWjk5Ybk/7HcedN
+	 7ydwSanCa2YZXscI5AwlNZ2wQZJsiEBxWbc3qu0YL/md3zBMWBSQW41p1WTBZjEW5PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fufRRa8h;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA8660A2604;
-	Sun, 13 Dec 2026 01:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92871606A31A
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 01:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92871606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5577D1F0156B;
-	Sun, 13 Dec 2026 01:11:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124263;
-	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dG8J3Q+LC6MSs2zc+4ZxReyQdjy605klVCnJN42H8PSIy3nQPl5NHEXA95aNzjr9o
-	 tg+/Ia0jj/1O/TS8KkwOzqTcoBWFtSNzhQkSICwaIsP4WuYE1NqLT0fu1b8+2ghiwQ
-	 2X5y0Kh74hep3wF8WrAxdUkGpG+9DJpmBAgbvYZCn5NHMEVeuo8W+WskLHkE5soZ+f
-	 vm2oLPifqQue89T0kDiEvq2l7u2CCUFo6NcLcvBY/VVMArWI627ROo0WTi0FIuv7Nb
-	 J3zFsMhemEqWmXL6J5zCl5ixBbkjQ4pw3mqjVth7BaMS/33E9lEGI+IWtWYzvviQrT
-	 EqK+H+VHUGfuA==
-Subject: Re: [PATCH net v2] net: mana: use software GSO for skbs that the
- hardware can't segment
-From: netdev-bot+sashiko@kernel.org
-To: hamza@kernel.org
-Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
- decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
- kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
- stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org,
- netdev-bot+sashiko@kernel.org
-Date: Sun, 13 Dec 2026 01:11:01 +0000
-Message-ID: <179712426177.3136.15594188673367406776@kernel.org>
-In-Reply-To: <20261212010807.1539551-1-hamza@kernel.org>
-References: <20261212010807.1539551-1-hamza@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fufRRa8h
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1618393a12.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 17:30:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797125434; x=1797730234; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VHYhYJT0hgGtwYMb+Cu7iXW2B2q01Ml9NhiLRiloLp4=;
+        b=fufRRa8hxEVkCFlczsHQp2b6VIGwo9fNCz9Ulw25OYc9vN6/tu13w5o5yl/SOSUuYj
+         NRwpyoQRSsdl6U4jSdr+DBZKdnJ+vLUgq55iYE62m8bgEDUzk11p/SvR0UAwo9dlQ7Iv
+         O3AtGTmz4N6xTL4XiFjea8xnXWbwH3fBax+Gh3f4MQSs2mYivTb0RxlCmqB+gSjA0HcV
+         wvA4m8aIRTeNOVVBqVX+d4oWXxdl66C7tciJ8fLYgGC2DWhDYLnKrBv9d2fHV5UN1a9l
+         Yl4NFcxAOh5HA97Co5qcaRgx/6+yX3eLEVvh6H4AHvb4zL1A7WpTmeUAINdPh1YJxwd3
+         B+yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797125434; x=1797730234;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VHYhYJT0hgGtwYMb+Cu7iXW2B2q01Ml9NhiLRiloLp4=;
+        b=IB8NHSOvgrpAOWOiUdIQszsTOT5JQgiiMmol0RgvpjqPG4IzNTpjdnlbmyoGjg9v6z
+         M6kaU2IRbpQOCt3HcVlANB604AfbCXtfs8t+Tv53TU9mh65vodMO9SAzrRC9syqGAcBn
+         X9iOeBBpPB0+lTSlCfeBet+kSyApGjjmE0iHpMh1C3r/srbsT2eOniPtxRLkMJq+SKpT
+         A+NoLtWSS0taPRBNhCKxx9sSAc/J5XqKf1GAcbLLfbEAaZ7D3nQKSYX/xO7qSSBAvJKt
+         a5vNrTH9mAtcBpS2DU5Y5G/LefypLQt16fZNMim6+muZN74XCtnCTcZA0/HWN1mNfHXS
+         hmOg==
+X-Forwarded-Encrypted: i=1; AL+hErHHfliytlNfHeW4bBEt30XGO73lnR2dj0QnzqaBRg5J3h/BNyP//NX8vyGJS15Xk0swzBtfoSg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBG8B+/pjArfs4/79w0rXw9IWTdVBOcAxYBF2bDSTqbflltytd
+	MFM8+uJxwdCQCrWEjhuMdqlCz/TmupULaxfyyt6B9L9Jb8iXv3G2vg+2
+X-Gm-Gg: AZFdTZfj4Ct4HgQF04Gtww4F2JSv0MqCXxLqMQALWPpTeZLBPQNdW0+Z5oqGIPXDl6d
+	ddMbd2jKHhfrvHfMgOfxGblPdYrEsD0L5cPr70VFSKBonhN9YOjgjoWGbnWn1+kt+JK2pfrUF6J
+	Tg4d/0uceluv109hzIswGrSBsc4c1wGo/5fFj384BkqaEypxq9ouLYlR5373A9Oxoay50MxPi+Y
+	yWtiC+OQfrdvc3CE3U7rYtWHi5E8PkJKbwGs/CmadruDu+rXy0t3PtSnk752yRMQ+wmm6HpnaGi
+	L0y8JQNoVtBSoa1aYiceUEVt+5B8s4Mcj9fjOzZCBHrabRR3HTg1EBFSicFqCZbhgfI6+Av7Vba
+	nYsVk+QNBl3eu5r/h3oz8io/lDxCuzDBlEhEpM62j8Bx9xQxnMXPW32FMdaPDs7EoQOwDeefSyp
+	dN78gCBsazNZvkRNXUJhr7mTJFQDRtLNNmW59nXrSgq/MkZn9AjOL7/L3FP3lXjAZR2u9mZo4k4
+	Xua9pEFMzNYT6Aek4cQq08zFsaqjtJFiwDIyVoIBcoRVoF+JC1iirezpsCcKvhI+6fBxmM8uZvv
+	CPv9Xd/CZ1PQuJE1zUpuBKhF26/i3hys8PiNJ/j5TRzEV/La9xpcqtUVIOxIT5wqmjImaIEaod1
+	en24l6e4NegKteJovE4w/ivQVG2AS/IHG6zZNTuJW/LeEc6hFtSclVPI=
+X-Received: by 2002:a17:90b:2703:b0:3b0:9deb:d994 with SMTP id 98e67ed59e1d1-3b8ea01bademr1349323a91.64.1797125433660;
+        Sat, 12 Dec 2026 17:30:33 -0800 (PST)
+Received: from localhost.itotolink.net ([42.119.84.11])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm10127164a91.2.2026.12.12.17.30.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:30:33 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: linux-nvme@lists.infradead.org
+Cc: hare@kernel.org,
+	hch@lst.de,
+	sagi@grimberg.me,
+	kch@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 1/2] nvmet-auth: serialize the controller authentication state
+Date: Sun, 13 Dec 2026 08:30:08 +0700
+Message-ID: <20261213013009.244493-2-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261213013009.244493-1-ihopenre@gmail.com>
+References: <20261213013009.244493-1-ihopenre@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,129 +103,207 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+The DH-HMAC-CHAP keys, the hash and the DH group are kept in struct
+nvmet_ctrl and shared by all queues of a controller, while each queue
+processes its authentication commands from its own context.
+sq->auth_lock only serializes the commands of a single queue.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+An AUTH_Negotiate on the admin queue restarts the authentication and
+calls nvmet_setup_auth(), which frees ctrl->host_key and ctrl->ctrl_key
+and installs new ones.  A DH-HMAC-CHAP_Reply processed on another queue
+of the same controller at that time still uses the old key:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  BUG: KASAN: slab-use-after-free in nvme_auth_transform_key+0x315/0x350
+  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
+  Call Trace:
+   nvme_auth_transform_key
+   nvmet_auth_host_hash
+   nvmet_execute_auth_send
+   nvmet_tcp_io_work
+  Freed by task 72:
+   kfree
+   nvmet_setup_auth
+   nvmet_execute_auth_send
+   nvmet_tcp_io_work
 
-- [Medium] The new MSS guard in mana_features_check()
-  (`skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu)`) only stops the…
+The host does not have to be authenticated for this: a Connect for an
+I/O queue is accepted while the admin queue is still unauthenticated,
+and both queues take authentication commands.  It only has to use the
+NQN of a host which has a DH-HMAC-CHAP key configured.
 
---
+Replace sq->auth_lock with a mutex in the controller and hold it for
+as long as an authentication command is processed.  Nesting it inside
+sq->auth_lock would leave nothing under the queue mutex alone, so the
+queue mutex is removed.  Its only other user, the transaction expiry
+work, takes the controller mutex through sq->ctrl, which stays valid
+there: the work is only armed by an authentication command, and
+nvmet_sq_destroy() cancels it before it drops the controller reference.
+Take the controller mutex around the initial nvmet_setup_auth() as
+well, since the controller is already on the list of its subsystem by
+then and an I/O queue can attach to it.
 
-net: mana: use software GSO for skbs that the hardware can't segment
+The mutex is not placed under CONFIG_NVME_TARGET_AUTH so that
+nvmet_alloc_ctrl() needs no #ifdef.
 
-This patch clears the GSO features in mana_features_check() when an skb's
-gso_size is above the MTU. For skbs that aren't IPv4/IPv6, or that carry a
-VLAN tag the device can't insert, it clears both the GSO and checksum
-offload features. It also builds mana_features_check() unconditionally and
-advertises a new GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION capability to the
-PF.
+This was found by code review with the help of an AI coding assistant
+(Claude), which also drafted this patch. The use-after-free was
+reproduced under KASAN over nvmet-tcp on v7.4-rc3 and no longer shows
+with this patch applied.
 
-Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+---
+ drivers/nvme/target/auth.c             |  2 ++
+ drivers/nvme/target/core.c             |  3 +++
+ drivers/nvme/target/fabrics-cmd-auth.c | 22 +++++++++++++---------
+ drivers/nvme/target/nvmet.h            |  3 ++-
+ 4 files changed, 20 insertions(+), 10 deletions(-)
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3e1a8..4c61b89b258ad 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-
-[ ... ]
-
-> @@ -612,10 +612,29 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
->  		 */
->  		features &= ~NETIF_F_GSO_MASK;
->  	}
-> -	return features;
-> -}
->  #endif
->  
-> +	/* The HW stops the SQ if the MSS is larger than its maximum payload
-> +	 * size. The MTU never exceeds that.
-> +	 */
-> +	if (skb_is_gso(skb) &&
-> +	    skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
-> +		features &= ~NETIF_F_GSO_MASK;
-
-[Severity: Medium]
-Does this check fully cover the 14-bit MSS truncation described in the
-commit message?
-
-The commit message says:
-
-    The MSS field is also only 14 bits wide, so a gso_size of 16384 is
-    sent as an MSS of 0.
-
-and:
-
-    The MTU never exceeds the hardware limit, so it works as the gso_size
-    limit
-
-The MTU ceiling, however, comes from a PF-reported value that is only
-checked against a lower bound. mana_query_device_cfg() accepts any
-resp.adapter_mtu that is at least ETH_MIN_MTU + ETH_HLEN:
-
-drivers/net/ethernet/microsoft/mana/mana_en.c:mana_query_device_cfg() {
-    ...
-		} else if (resp.adapter_mtu < ETH_MIN_MTU + ETH_HLEN) {
-			dev_err(dev, "Adapter MTU too small: %u\n",
-				resp.adapter_mtu);
-			return -EPROTO;
-		} else {
-			gc->adapter_mtu = resp.adapter_mtu;
-		}
-    ...
-}
-
-mana_probe_port() then sets the ceiling directly from that value, and so
-does mana_bpf.c:
-
-	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
-
-On the xmit side, __mana_start_xmit() passes gso_size through without a
-mask:
-
-	pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-
-mana_gd_post_work_request() then stores it in the 14-bit field of
-struct gdma_wqe:
-
-	header->client_data_unit = wqe_req->client_data_unit;
-
-	u32 client_data_unit	:14;
-
-Suppose the PF reports adapter_mtu >= 16398. The MTU can then be set to
-16384 or more. A GSO skb with a gso_size of 16384, 32768 or 49152 would
-pass this check and reach the hardware with an MSS of 0. Any other
-gso_size of 16384 or more would wrap to a small, wrong MSS.
-
-This needs the PF to report an L2 MTU above the 9K jumbo limit the commit
-message mentions, so it may not be reachable with current firmware.
-
-The comment on the new capability flag in include/net/mana/gdma.h also
-tells the PF:
-
-    Driver never posts an LSO WQE with an MSS of 0 or above the MTU
-
-Could gso_size also be bounded by the field width, for example by checking
-it against min(mtu, GENMASK(13, 0))? Clamping max_mtu at probe time would
-also work. Either way, the guarantee would no longer depend on the adapter_mtu
-value the firmware supplies.
-
-> +
-> +	/* __mana_start_xmit() can only offload checksums and segmentation
-> +	 * for IPv4 and IPv6 skbs. That rules out an skb with a tag that the
-> +	 * device can't insert, which validate_xmit_vlan() pushes into the
-> +	 * packet after this.
-> +	 */
-
-[ ... ]
-
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index a4a2a5cfd823..305b5e46f77f 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -152,6 +152,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
+ 	struct nvmet_host *host = NULL;
+ 	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
+ 
++	lockdep_assert_held(&ctrl->auth_lock);
++
+ 	down_read(&nvmet_config_sem);
+ 	if (nvmet_is_disc_subsys(ctrl->subsys))
+ 		goto out_unlock;
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c11..66d936c8cb12 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -1654,6 +1654,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	if (!ctrl)
+ 		goto out_put_subsystem;
+ 	mutex_init(&ctrl->lock);
++	mutex_init(&ctrl->auth_lock);
+ 
+ 	ctrl->port = args->port;
+ 	ctrl->ops = args->ops;
+@@ -1740,7 +1741,9 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 
+ 	nvmet_start_keep_alive_timer(ctrl);
+ 
++	mutex_lock(&ctrl->auth_lock);
+ 	dhchap_status = nvmet_setup_auth(ctrl, args->sq, false);
++	mutex_unlock(&ctrl->auth_lock);
+ 	if (dhchap_status) {
+ 		pr_err("Failed to setup authentication, dhchap status %u\n",
+ 		       dhchap_status);
+diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+index 34c2e14d0bd9..7b35757c00dc 100644
+--- a/drivers/nvme/target/fabrics-cmd-auth.c
++++ b/drivers/nvme/target/fabrics-cmd-auth.c
+@@ -18,7 +18,12 @@ static void nvmet_auth_expired_work(struct work_struct *work)
+ 	struct nvmet_sq *sq = container_of(to_delayed_work(work),
+ 			struct nvmet_sq, auth_expired_work);
+ 
+-	mutex_lock(&sq->auth_lock);
++	/*
++	 * sq->ctrl stays valid here: the work is only armed by an
++	 * authentication command, and nvmet_sq_destroy() cancels it before
++	 * it drops the controller reference.
++	 */
++	mutex_lock(&sq->ctrl->auth_lock);
+ 	/* A command may have cancelled or rearmed this timeout. */
+ 	if (!sq->auth_expiry_active ||
+ 	    delayed_work_pending(&sq->auth_expired_work))
+@@ -30,13 +35,12 @@ static void nvmet_auth_expired_work(struct work_struct *work)
+ 	sq->dhchap_step = NVME_AUTH_DHCHAP_MESSAGE_NEGOTIATE;
+ 	sq->dhchap_tid = -1;
+ out_unlock:
+-	mutex_unlock(&sq->auth_lock);
++	mutex_unlock(&sq->ctrl->auth_lock);
+ }
+ 
+ void nvmet_auth_sq_init(struct nvmet_sq *sq)
+ {
+ 	/* Initialize in-band authentication */
+-	mutex_init(&sq->auth_lock);
+ 	INIT_DELAYED_WORK(&sq->auth_expired_work, nvmet_auth_expired_work);
+ 	sq->auth_expiry_active = false;
+ 	sq->authenticated = false;
+@@ -268,7 +272,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
+ 	u16 status = 0;
+ 	u8 dhchap_status;
+ 
+-	mutex_lock(&req->sq->auth_lock);
++	mutex_lock(&ctrl->auth_lock);
+ 
+ 	if (req->cmd->auth_send.secp != NVME_AUTH_DHCHAP_PROTOCOL_IDENTIFIER) {
+ 		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+@@ -297,7 +301,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
+ 	}
+ 	if (unlikely(tl != req->transfer_len)) {
+ 		pr_debug("%s: transfer length mismatch (%u)\n", __func__, tl);
+-		mutex_unlock(&req->sq->auth_lock);
++		mutex_unlock(&ctrl->auth_lock);
+ 		nvmet_check_transfer_len(req, tl);
+ 		return;
+ 	}
+@@ -444,7 +448,7 @@ void nvmet_execute_auth_send(struct nvmet_req *req)
+ 		nvmet_ctrl_fatal_error(ctrl);
+ 
+ complete:
+-	mutex_unlock(&req->sq->auth_lock);
++	mutex_unlock(&ctrl->auth_lock);
+ 	nvmet_req_complete(req, status);
+ }
+ 
+@@ -563,7 +567,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
+ 	u32 al;
+ 	u16 status = 0;
+ 
+-	mutex_lock(&req->sq->auth_lock);
++	mutex_lock(&ctrl->auth_lock);
+ 
+ 	if (req->cmd->auth_receive.secp != NVME_AUTH_DHCHAP_PROTOCOL_IDENTIFIER) {
+ 		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+@@ -592,7 +596,7 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
+ 	}
+ 	if (unlikely(al != req->transfer_len)) {
+ 		pr_debug("%s: transfer length mismatch (%u)\n", __func__, al);
+-		mutex_unlock(&req->sq->auth_lock);
++		mutex_unlock(&ctrl->auth_lock);
+ 		nvmet_check_transfer_len(req, al);
+ 		return;
+ 	}
+@@ -653,6 +657,6 @@ void nvmet_execute_auth_receive(struct nvmet_req *req)
+ 		nvmet_auth_sq_free(req->sq);
+ 		nvmet_ctrl_fatal_error(ctrl);
+ 	}
+-	mutex_unlock(&req->sq->auth_lock);
++	mutex_unlock(&ctrl->auth_lock);
+ 	nvmet_req_complete(req, status);
+ }
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81efc..b87a96a8de7f 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -162,7 +162,6 @@ struct nvmet_sq {
+ 	u32			sqhd;
+ 	bool			sqhd_disabled;
+ #ifdef CONFIG_NVME_TARGET_AUTH
+-	struct mutex		auth_lock;
+ 	bool			authenticated;
+ 	struct delayed_work	auth_expired_work;
+ 	bool			auth_expiry_active;
+@@ -308,6 +307,8 @@ struct nvmet_ctrl {
+ 	struct nvme_error_slot	slots[NVMET_ERROR_LOG_SLOTS];
+ 	bool			pi_support;
+ 	bool			concat;
++	/* serializes the authentication state of all queues */
++	struct mutex		auth_lock;
+ #ifdef CONFIG_NVME_TARGET_AUTH
+ 	struct nvme_dhchap_key	*host_key;
+ 	struct nvme_dhchap_key	*ctrl_key;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212010807.1539551-1-hamza%40kernel.org
+2.53.0
+
