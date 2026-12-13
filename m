@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797168131;
-	b=TB4PouagsnRnUoWDrMAsovXn7jC2xx5Qu8tTi/58hn7hkJoKlkBxtaL82GmuxHpZ4ZGk
-	 shNnHsG0BMU81JhkqFU4fZUvYrDgyRcJya1KDujGpew6qP3/OSu0fZNH2u+hUsPzeNobw
-	 bCsj/lc5O+JtK933UyMgfN/dNhb+FQmGbcGMbj2XSeluiuktLanFn8xAhnHwrOmMCJuTR
-	 wffaJUa2654ZULBqgc9rGuTFqHFwOLYRgIemEo4dhA/hqtu7oIS5z4eTJ1DEM5wrosJ5f
-	 AtSe99whAMuKXvhGbpsbflYKCAqbgxz1Kh4s7cUENjuhITmuITBmfEfqEdkIm0+F64A==
+	b=JppRdAUFaPuDm2cv1PbCSjFdameS5zD9d2zHWjnxIAp+I+21xKFOedB6tq8zdwPMFnG9
+	 0/xIzW1O9dJ9CgqRPo/Ri6M0YNeM7cy81U8IwrKucoFXzQI1A4SyaqdU4cbYW7yXelJEx
+	 CRYp3kxAUjfZASHo+cNSmh/AkbWv7SWSMHSEZt0fQ5G1dDUHEKY6lIHAG2QAcSeZQ5S8Y
+	 6fqbFaJ40hfMN9/XYmzQAROgy7qY/Rk59+tvcN6vKCXy2+H+cLIZUVEH8Y8H3Ns7mHQAW
+	 yloamqd3IQVOeUx27GOYgFSNkaaTafZHNXT3Yv4vFhPhho2QHpfR5yonixOaEz+M+kA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797168131;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
-	b=S5TksfBK/RLw3wS1SiEdW87tkzQHpwsIRzFMOiGjR6pMPZXywJ7tnv+Z2lyfm3Mr83um
-	 yx5wmTzig+q3Is4cPmAm2wWORFjfFPH0oEXuu/xpVc6tgi7LU/U7W30MFzE2jRS0HkyIm
-	 /yaJlmLbDv9uIBW8sOnACdPLjywSEpCPgk7zG2Z+2aLPiJBIoZV3r/mp9CEc82eN3t0aq
-	 2bdL4fCOaMafcnJ1W/kgJtIw4mt6kdkDwNOobhznMw+wSsfjKk/aWCFbUjEh7BzP5UcS4
-	 gj51lCDnz3kgGzrwT21Ic3nQl2GOKDdr6hRG7CHNrZ31S67cT32KQVxFNYazwEWUF4w==
+	bh=keraoevPhbh246MYI715lVyJMCp/aqXs708yrC/EuFs=;
+	b=TaloG2EZcLXUC3YmRxp/XfqodD555ncrBN8BUKL8zwn0kA7rm9mhfX7bjyQzhDecg6Bu
+	 JQ80UWFWxRkB924b52ApR3BUKROxT6MCjjZhEUUlAjD+MqhiMEk3EVSwITuDQZ2C+IAGw
+	 AO1zhhOxfqujUFw9gCn1gtBtySTFC/dW5zkxDqU8g4du6K0tlCPSDUS4cupYhi6VqypaX
+	 mB+NdWWNFmWTTUa2RrhiWbX7qRHEm68BNyDZPz6/d/JspTk7R5fGI6GdESOUnAwTPPTAp
+	 agvv6s5jTgMjStA8+GQRKuvLTHhg4hGlSWOtahwJEVRONRcZjUd94rHesm0ni8zBOnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHlSMRKv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C16C606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980E7606A33A;
 	Sun, 13 Dec 2026 13:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHlSMRKv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797168131;
-	b=h1voZVniDwXp3Vng5okenMSxO0aeYtjjOxWB5M+QVjXHe+rR/Sx8kGXotNxpt2F9DEfF
-	 06mgC1UOrhFlK+zWTmUpwLwiix4r7TTcwJHN0AqlO6eOoC1RzTIsf00xODGByQerygwoy
-	 T/5iK4usilzue1hwW/9ziduuhafZZx5OKEAc9/Un8Ebg8BGGupKoriFHqil7p6CITXd58
-	 9G48NqoRJtjvLk3VG75aV7rkpCji452ydPxzr2J/RN8CGZm7tKzegGFIrNVpHVaGjsppF
-	 sLrnMqHCWbuuQVYYrzJ65ZDd8EO687n2vqFuShqaHq6NwubGNoRhmjF6vffO7KtnBIw==
+	b=rMoVzUj2uaEeZcFejaTmLPI1p7Q4tPm5EOVnN1cmAh4whggcFGbKVUgVxLNr+A7+A1Uf
+	 1FuVJtJ0+SumzKbAB9b8Wny3Y3DTpmrG9dm2nSM1gz9cuVZ/AcWLTfYj4F6i6XeIk6SRa
+	 aMbVYzrJwvpRRzc0ozwA4OfEKoptq3rCDJkGZNiYzszlNot+61NJb4nG4rs+Dpsn0uc6F
+	 fcKoNCn8cTe7TScbYhieC065iIrDw8iV2nHC+52KZERq4b82dcLZ7yp7Yw7oPS+UlYq9h
+	 TeE428NbO//hybye1arZpJPchn6tySurYzzxuhP4Z1Np/C3bmSiY0/A60W0rJkFRICg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797168131;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
-	b=VUml3xbIUbc+3/J5P0Oy8pkjYDqWGTN3xgSQxZt8rmR5gGr10yh+JHlbdQJVKajIvQNS
-	 Hlr5uYlmfe/bre5i5oMH9TOjRPy9U8ywL8fsq8RbcwkX+0t7/IhTuyRG8kSQMhKes1DWI
-	 LFO6IcEFqgm1YChZcNh+DKMaV4VjAjAQnv9wNAQ1t/tfiF6X0hF/Uv4T1bsOl0qgmnJKq
-	 RIS1eEGX6ETt/OH9LrEycuRNiEly1MZcXjhVgEuNV/8Fd9rskTLY1RKyejRLJxFQmGNWp
-	 f0yH8zSiMAV/6lw9u1kMRgx6/k3Gilrp917Iyi0aqJl+5aH4PN/e7isHZPXWJVKGi6g==
+	bh=keraoevPhbh246MYI715lVyJMCp/aqXs708yrC/EuFs=;
+	b=xpBPVDw0bjbzLifs8zHUIZGSTC1Es3h0SemOd8oAkPD9VcpPqsE7gtxl2dXODB/305Mf
+	 YWylkRt38TQe95f1vvC3i8Tf7KmKmpOPh3FI5s0bm4cj8Ad99tDupdHxJ4YD2zPhLBy7C
+	 kuEC8Yz2X+YB8jVHWmi064utYnkZxtdr6IZD4kkquSQ3/iSvV2en6PXHZanaKbP7rMuT+
+	 MKHZRn5LhPndszkIt7FV4f8iZOjMbKQKQ7mdlIRtHAdIGIVEVQIgpfuYwpZCXPdRS1BkA
+	 QIeB6X67j2Z1DbP2C3BKuUPMSkAhILjdqcE2+ocnXuPb5Yi1OYD6qcsd0phQPlL2Bgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 931791F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id C57A61F01569;
 	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797168131;
-	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	bh=keraoevPhbh246MYI715lVyJMCp/aqXs708yrC/EuFs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JxAe1xxkQoW6KWN25mFXd/2VnkgTuDS1qRvbBl8MXDYOWT3Je4DyK28urrBWXu+vt
-	 VrAcCdwMC/cfiXOaMdILanS2uhj51EBLFZFw1xaWuSD42sVOPZ6arPUzZFffJsrHwJ
-	 3l6lSCvAFT0kJaYOl1wZpHfL2rT3Cx5uWMSzCAswdwz3wKrExtloE3qusQCz9YVEbv
-	 uVmdzL/JcwuuV4kc67cXGL7B58SdZmglPUq5P00yDfo9DKbnaDfJN2K9GwfeC5+ndX
-	 YDyWCxXM7+toWm+hgxCEl8J8jWFBmDdHh7QDX7q+VIeJMx7EufRnEsgXRTSZcWOwoH
-	 9tnqb9Bz8PNXg==
+	b=LHlSMRKv7Youozond9BqNdOK4/Kz41adzz/OYRulB8e/XKiPsCE/0MVieSMp9sDML
+	 2LC7bnrF2TlsPCkRmMTISsjGL9vRslF5EfEWtBKBQg/S+pdSBISVnQoP3M26MpViQg
+	 nWLSdn+krmNDrf+ZCfj+Xqulz9b24oN7mENkcvdeeb7OYfxwbvMT1NvFpqbgaSMM/X
+	 1JBodxA8nUG3fZpbxLuokhZwoxz9LkmyJ+Dk+1aVOiOu2To57GyNi4N7ZnYa3wFH/t
+	 IfzuIfcpitHUErHNJ5/v6kMSaM9G3wFirrQx9o7UY3+oRjuoT92GP0+ZnjapgRIGGY
+	 pV6S8BKdPfoyw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B64D534B2;
+	by lkml.kernel.org (Postfix) with ESMTP id 4E3B0534BE;
 	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
 From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:22:09 +0100
-Subject: [PATCH 1/2] soc: qcom: apr: Install GPR callback before client
- probe
+Date: Sun, 13 Dec 2026 14:22:10 +0100
+Subject: [PATCH 2/2] soc: qcom: apr: Flush RX workqueue on device removal
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-apr-gpr-callback-races-v1-1-64cd546c3a65@gmail.com>
+Message-Id: <20261213-apr-gpr-callback-races-v1-2-64cd546c3a65@gmail.com>
 References: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
 In-Reply-To: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -96,11 +95,11 @@ Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Lorenzo Golluscio <gollusciolorenzo@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797168129; l=3102;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797168129; l=1888;
  i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=VmV1k1FThpGc2lI5AXRtbtUGfSoKBfY/UQvv8fcKPV4=;
- b=pBWNT3shjA91GYhQR7f8f1DMKCL73cHNnfw3Po3tuNW62dm6BJo6GPw1diCltkymDPUaqAUHP
- 15aLAxDqHcWBy+bb97p85v7QdFRbaJHeAndc761Riwr14nVQQMzgRpg
+ bh=Lxefn6Q3ZAlmnQesLN3Djl9gw/GBJxluQIXGAvHIylg=;
+ b=fd8Q+r2/0eoJvcBbqThCMobvSLokIs+Qo9gf/MIrzIcQjvniNhJdt2SQY6N7bNi1Yk8BP5xq7
+ PZXWlvat3zIBafKaOaOIvBzQdYro9Dv9q2qQWBne3qO5bAt1KaqsZ/r
 X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
  pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
 X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
@@ -111,93 +110,51 @@ Content-Transfer-Encoding: 7bit
 
 From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-apr_device_probe() currently sets adev->svc.callback only after
-adrv->probe() returns. A GPR client driver can send synchronous commands
-during probe: for example, q6apm queries the SPF state via
-q6apm_get_apm_state() and populates child devices that map shared memory
-before apm_probe() completes. Responses arriving before probe returns
-find svc->callback unset and are silently dropped, causing 5-second
-command timeouts.
+apr_do_rx_callback() and gpr_do_rx_callback() execute on apr->rxwq, look
+up the service in apr->svcs_idr under apr->svcs_lock, and drop the lock
+before invoking the service callback on adev.
 
-Install adev->svc.callback under apr->svcs_lock before calling
-adrv->probe(), and snapshot svc->callback and svc->priv under
-gpr->svcs_lock in gpr_do_rx_callback(). Legacy APR drivers leave
-adrv->gpr_callback NULL, so no router-type check is needed.
+apr_device_remove() removes the service from apr->svcs_idr and returns
+without waiting for apr->rxwq to drain. Driver core then releases devres
+allocations and device_unregister() frees adev via apr_dev_release(),
+allowing an in-flight RX callback to dereference freed memory:
 
-Both GPR client callbacks (apm_callback() and prm_callback()) already
-ignore packets while drvdata is NULL. If adrv->probe() fails after
-setting drvdata (such as prm_probe() returning -EPROBE_DEFER), clear
-adev->svc.callback under apr->svcs_lock and flush apr->rxwq so any
-in-flight RX callback finishes before driver core unwinds devres
-allocations.
+  CPU0 (RX worker)                  CPU1 (removal)
+  ----------------                  --------------
+  apr/gpr_do_rx_callback()
+    lock(svcs_lock)
+    svc = idr_find()
+    unlock(svcs_lock)
+                                    apr_device_remove()
+                                      adrv->remove(adev)
+                                      idr_remove(&svcs_idr, svc.id)
+                                    devres_release_all(&adev->dev)
+                                    apr_dev_release() -> kfree(adev)
+    callback(..., adev)             <- use-after-free
 
-Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
+Call flush_workqueue(apr->rxwq) after removing the service from
+apr->svcs_idr, matching gpr_free_port() and the apr_add_device() error
+path.
+
+Fixes: 6adba21eb434 ("soc: qcom: Add APR bus driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 ---
- drivers/soc/qcom/apr.c | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ drivers/soc/qcom/apr.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
-index 55f9b6a4b..bf3181f4d 100644
+index bf3181f4d..207ea8acc 100644
 --- a/drivers/soc/qcom/apr.c
 +++ b/drivers/soc/qcom/apr.c
-@@ -276,6 +276,8 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- 	unsigned long flags;
- 	void *buf = abuf->buf;
- 	int len = abuf->len;
-+	gpr_port_cb callback;
-+	void *priv;
- 
- 	hdr = buf;
- 	ver = hdr->version;
-@@ -307,16 +309,18 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
- 
- 	spin_lock_irqsave(&gpr->svcs_lock, flags);
- 	svc = idr_find(&gpr->svcs_idr, hdr->dest_port);
--	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
--
- 	if (!svc) {
-+		spin_unlock_irqrestore(&gpr->svcs_lock, flags);
- 		dev_err(gpr->dev, "GPR: Port(%x) is not registered\n",
- 			hdr->dest_port);
- 		return -EINVAL;
- 	}
-+	callback = svc->callback;
-+	priv = svc->priv;
-+	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
- 
--	if (svc->callback)
--		svc->callback(&resp, svc->priv, 0);
-+	if (callback)
-+		callback(&resp, priv, 0);
- 
- 	return 0;
+@@ -385,6 +385,7 @@ static void apr_device_remove(struct device *dev)
+ 	spin_lock(&apr->svcs_lock);
+ 	idr_remove(&apr->svcs_idr, adev->svc.id);
+ 	spin_unlock(&apr->svcs_lock);
++	flush_workqueue(apr->rxwq);
  }
-@@ -351,11 +355,21 @@ static int apr_device_probe(struct device *dev)
- {
- 	struct apr_device *adev = to_apr_device(dev);
- 	struct apr_driver *adrv = to_apr_driver(dev->driver);
-+	struct packet_router *apr = adev->svc.pr;
-+	unsigned long flags;
- 	int ret;
  
-+	spin_lock_irqsave(&apr->svcs_lock, flags);
-+	adev->svc.callback = adrv->gpr_callback;
-+	spin_unlock_irqrestore(&apr->svcs_lock, flags);
-+
- 	ret = adrv->probe(adev);
--	if (!ret)
--		adev->svc.callback = adrv->gpr_callback;
-+	if (ret) {
-+		spin_lock_irqsave(&apr->svcs_lock, flags);
-+		adev->svc.callback = NULL;
-+		spin_unlock_irqrestore(&apr->svcs_lock, flags);
-+		flush_workqueue(apr->rxwq);
-+	}
- 
- 	return ret;
- }
+ static int apr_uevent(const struct device *dev, struct kobj_uevent_env *env)
 
 -- 
 2.56.1
