@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182620;
-	b=J5B3ch8izeEKcxuHZz018x9q2GmcGe3/FWR04/imfkw8M90FCBIdAi6TNLYu36yvhyzT
-	 UDNUboRtE6ZGUfdhyJut6JWTRFffNwaqfotafhY4YjdwLVganEwiSijle6PpBSQ3zY1G6
-	 NbP31bWNz14B+6NrnuWY84qGIHlYaCeV+yTNWsWCm6zAFdff4Z2Fd0D70ZQdxKztTS3EC
-	 ByTXQQtPO6HJN3JdMsBU23nfz2uRVyA3lLUNUaB20niC8p9AX2uJUsYLAPIcmVd6BXrxt
-	 2vfVxkKUm4D6rdPW23YCzQ/r+hPf1f7gDJwLbuLv9eoyACuVqxvS+U1AYNgSwzdRFSA==
+	t=1797182628;
+	b=r0AtpNf5FckA55OPms1oNtaASzUVdpwV7MsEWIdvtTX/zfxBUUVboLUFbEQMLQic9Xr1
+	 /Gi8Gaec8CRI6jqAzNk2niTYtnHTOyO2x1TpSIfmR6ZhgT90dZzt2lejsMYfYQNhPiQsO
+	 KxGLIO9eYF4TqWlq+dhSPj3UTFejvsvRJdeE1LoSD/qR3wtFPgj2rhKPeMsLqaQFoTE7i
+	 pqoIH/Mzu9Z87AXM2yNQZNP8R61e7emsish3tlRvdxgFTa81HBTUrUXLCxzlT3DalHlAl
+	 SlB5AikD9f0fN7t24XytvbaaW240uRZ1n+kzWhnvWAbmQFzhThqFPK7XuOVZ8BOHcxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YG+5R4pobBupgqgV+B6WY7Dc2xpWo0Gd9TGQWiPOYEE=;
-	b=V4HwFbiCbkDP9O39msWvkNmMBCAGcdu6jiGQ8c3imrrGe2TnUHHupp46CfIE7iK217CN
-	 XL9IUZ1F/DDp90oRUGd6VVibYUVzTHzcr0Ogx0EtMrHktaD97gGhUdXiVifD154vM8GBv
-	 lUISFsVrGkAHMdxfd8QeEFGlnsG+CVNVm3Lmtp2c0XlaJH1uMyJ0RxhUfNEOwNP3KR8IP
-	 41y22kEh3Xnlk5e7OQnFP0mcTgdMIRCA4IVM2Z+DsVlQAwW1PO5xJdtGt/eyY5RZZDvgx
-	 1HdN7O5LRUV3q/KvBgbXjG7QudtZZaUbSiLU1dNIEreLy1eRLUNgpR6CMnyxeDaSmQw==
+	bh=b/eoLJvQ44HbmRMy05MoSkzWA4Dr58ekS56wTM1Tr+8=;
+	b=td/w3kRHluYSzmfwP6YkPROAXBWzqiNrJWZjxBrZ63mbvhDjWbpNID9Tb8taZ9OvMYPq
+	 8OD4c+j1vmKsX3I4QQjRJcR5nrakpY/YJq1SNSCsu/gNEVc+YOYOuEsMs6nSknYGf1BOK
+	 a2pbEGKznba3qx2IfFcr5lSYpnGIywaY9Ya9NOzYIxKKdPdOlfrPjVFlzklENbbXNGeR/
+	 pAEJtqnJh4J6BsgTQwjudjJK08ELwRavFgyBRXH8tXBUg+joKb2CSvNLL6Vo6eYXz/M2j
+	 k32ubTei5RI8yPqtYzr0IZe10WTqadwJ7/5rOsF6flBQl8cm0mgXTVp/DD4HZ3PN5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtJxIQLB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lnp+yt5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF439606A327;
-	Sun, 13 Dec 2026 17:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD51606A32F;
+	Sun, 13 Dec 2026 17:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtJxIQLB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09831F01562;
-	Sun, 13 Dec 2026 17:23:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lnp+yt5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0181F00936;
+	Sun, 13 Dec 2026 17:23:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182620;
-	bh=YG+5R4pobBupgqgV+B6WY7Dc2xpWo0Gd9TGQWiPOYEE=;
+	s=k20260515; t=1797182628;
+	bh=b/eoLJvQ44HbmRMy05MoSkzWA4Dr58ekS56wTM1Tr+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jtJxIQLB33rkYXfD/KkAR5KSaoP5g2FZkWcGPccZuFxC9V394PrqHU35dPwFkruir
-	 EDLzfUM5aOKnmYRHER/C2hjuLyUGA+y1Jl/O99XdBiGM02GuRVnRSj31gV2KHjPNvV
-	 YKIQmN8t7mXCA13F4eW1y1Q5sM6W0vCyGNSyWuOdBVersuIX3REcwYYSXqSKTA7CFw
-	 yEoJqcc7Hum7M/BT0SaYXFUBv1OduLQv5SY0v0Vcx1vQiC85+5J6tIvbybXMh+eOte
-	 LAO5FftrUvNPC8sEzPaJTV5bGF1Uzm47yZcHAZVvf1j5aQVyphjTidVpOv85dxz07q
-	 8DN8qNYnhj8vQ==
+	b=Lnp+yt5B8e8hZPnEl/q4YyxNkaYQHu2STsfhynz+8dZYmpphprGklyI9BMxnJJr1L
+	 7+X4HzuGLOXBRg9ziczE5cTp+4vIUxbupwXxhPO8nK/KFKqV7BevaTxK7IDzhx7he6
+	 CKPFpw2GqxVjMp6JumlRTRYuQ/ynVWFOc+5BYwasGDKJzh0TUB1gjJMUteWxGLZ4K/
+	 02VxhThtr/06It2hT4e2TpA2h+hpTsqLqFbvQ4Voqm0zcZq5bmLge9tq8jt8PJVJfc
+	 eSnBv3ql2bufyUF9BBT22cEjC7ZD0vOT1CrGEo4zzaASsVqkDPm7QHgyP5bqxuGlVq
+	 vxfKymvQKv8Ug==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Kvaser AB <support@kvaser.com>,
-	Henning Colliander <henning.colliander@evidente.se>,
-	Jimmy Assarsson <extja@kvaser.com>,
-	Christer Beskow <chbe@kvaser.com>,
+	Johan Hovold <johan@kernel.org>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Wolfgang Grandegger <wg@grandegger.com>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 07/10] can: kvaser_pciefd: Bound DMA word index against DMA buffer size
-Date: Sun, 13 Dec 2026 17:21:24 +0000
-Message-ID: <20261213172231.3533738-8-lee@kernel.org>
+Subject: [PATCH v2 08/10] can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+Date: Sun, 13 Dec 2026 17:21:25 +0000
+Message-ID: <20261213172231.3533738-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
 References: <20261213172231.3533738-1-lee@kernel.org>
@@ -67,90 +68,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In kvaser_pciefd_read_buffer() and kvaser_pciefd_read_packet(), pos
-indexes a 32-bit word array (__le32 *buffer), yet the loop bound checks
-pos < KVASER_PCIEFD_DMA_SIZE (in bytes rather than words) and packet
-reads do not check remaining space before reading headers, timestamps,
-and payload words.  This allows out-of-bounds reads up to four times
-past the DMA buffer.
+ucan_rx_can_msg() only verifies that the received USB message covers
+the header and CAN ID before inspecting error payload bytes in
+ucan_handle_error_frame() or reading the DLC byte for RTR frames in
+ucan_can_cc_dlc2len().  A short error or RTR frame can cause
+out-of-bounds reads from the USB receive buffer and copy out-of-bounds
+bytes into cf->data.
 
-Bound pos by KVASER_PCIEFD_DMA_SIZE / sizeof(__le32) in the loop and
-validate that the header, timestamp, and data payload words fit within
-the DMA buffer before reading them.
+Check that error frames carry at least CAN_ERR_DLC payload bytes and
+set cf->len to CAN_ERR_DLC for them, and check that RTR frames carry
+the dlc byte before reading it.
 
-Fixes: 26ad340e582d ("can: kvaser_pciefd: Add driver for Kvaser PCIEcan devices")
-Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
+Fixes: 9f2d3eae88d2 ("can: ucan: add driver for Theobroma Systems UCAN devices")
+Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Check KVASER_PCIEFD_RPACKET_FDF and use can_cc_dlc2len() for
-   Classical CAN frames so raw DLC 9..15 frames are not over-counted
+ - Rebase onto latest linux-next (no functional change)
 
- .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ drivers/net/can/usb/ucan.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-index d8c9bfb20230..6cf04d4bf1a6 100644
---- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-+++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-@@ -1556,6 +1556,7 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
- 	struct kvaser_pciefd_rx_packet packet;
- 	struct kvaser_pciefd_rx_packet *p = &packet;
- 	u8 type;
-+	const int max_pos = KVASER_PCIEFD_DMA_SIZE / sizeof(__le32);
- 	int pos = *start_pos;
- 	int size;
- 	int ret = 0;
-@@ -1566,6 +1567,9 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
- 		return 0;
+diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
+index 744d5ee5ec40..2f07c2c38648 100644
+--- a/drivers/net/can/usb/ucan.c
++++ b/drivers/net/can/usb/ucan.c
+@@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 	/* handle error frames */
+ 	canid = le32_to_cpu(m->msg.can_msg.id);
+ 	if (canid & CAN_ERR_FLAG) {
+-		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
++		bool busstate_changed;
++
++		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
++		    CAN_ERR_DLC) {
++			netdev_warn(up->netdev,
++				    "invalid error frame len: %d\n", len);
++			return;
++		}
++
++		busstate_changed = ucan_handle_error_frame(up, m, canid);
+ 
+ 		/* if berr-reporting is off only state changes get through */
+ 		if (!(up->can.ctrlmode & CAN_CTRLMODE_BERR_REPORTING) &&
+@@ -604,6 +613,14 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 				    canid, canid_mask);
+ 
+ 		canid &= canid_mask;
++
++		if ((canid & CAN_RTR_FLAG) &&
++		    len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
++		    sizeof(m->msg.can_msg.dlc)) {
++			netdev_warn(up->netdev,
++				    "invalid RTR frame len: %d\n", len);
++			return;
++		}
  	}
  
-+	if (pos + 4 > max_pos)
-+		return -EIO;
-+
- 	p->header[0] = le32_to_cpu(buffer[pos++]);
- 	p->header[1] = le32_to_cpu(buffer[pos++]);
+ 	/* allocate skb */
+@@ -615,7 +632,10 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 	cf->can_id = canid;
  
-@@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
- 	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
- 	switch (type) {
- 	case KVASER_PCIEFD_PACK_TYPE_DATA:
--		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
- 		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
-+			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
-+					   p->header[1]);
- 			u8 data_len;
-+			int nr_words;
+ 	/* compute DLC taking RTR_FLAG into account */
+-	cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
++	if (cf->can_id & CAN_ERR_FLAG)
++		cf->len = CAN_ERR_DLC;
++	else
++		cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
  
--			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
--							    p->header[1]));
--			pos += DIV_ROUND_UP(data_len, 4);
-+			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
-+				data_len = can_fd_dlc2len(dlc);
-+			else
-+				data_len = can_cc_dlc2len(dlc);
-+			nr_words = DIV_ROUND_UP(data_len, 4);
-+			if (pos + nr_words > max_pos)
-+				return -EIO;
-+
-+			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
-+			pos += nr_words;
-+		} else {
-+			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
- 		}
- 		break;
- 
-@@ -1640,7 +1655,7 @@ static int kvaser_pciefd_read_buffer(struct kvaser_pciefd *pcie, int dma_buf)
- 
- 	do {
- 		res = kvaser_pciefd_read_packet(pcie, &pos, dma_buf);
--	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE);
-+	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE / sizeof(__le32));
- 
- 	/* Report ACKs in this buffer to BQL en masse for correct periods */
- 	for (i = 0; i < pcie->nr_channels; ++i) {
+ 	/* copy the payload of non RTR frames */
+ 	if (!(cf->can_id & CAN_RTR_FLAG) || (cf->can_id & CAN_ERR_FLAG))
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
