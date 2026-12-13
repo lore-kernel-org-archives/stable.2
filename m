@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797167804;
-	b=ye2kGPQHEf5WS4xnGPcJN02WxDALzRlhGBK12O7YJFJEayM71HUfq5j5IfWGpOKNRvw5
-	 oSsKaHDN+jVz0rll6hvzbmarXUnqNolQHSDNi+8TT7rhd2c4OaSOX3P5xZlWI7LkEN7m7
-	 jV8qhx8aSDVq++/Grvaq4MwciDHGjNmYffNRxOC6k1w8/+LdyIKZmPWLzxzM3e/f+rkU7
-	 +o8HQb6ewCQfIxb0sixUV8Q2DYb9XKKORkpj/LCxyhAv9A87ySEO1fPeuDdGs96fD054j
-	 kTge57kT3TRYffPxDhJZ8AeN4S0ZnvsgRZXtTxHeX9WrkfumVDtg4hevt31KVryqDiQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797167804;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=+I/ng0tNl/TTmT5ze9M/zvqalIHoRkTuqB7ukFvD7ak=;
-	b=hiX7qe1nHOH74IJOLniyDPel8y8p3DZvlzsPKChUPblRqbhUQ/ta2wQYYueEwo0zMnix
-	 /CkYYV7qxpv3CTC6gE97axM3IbhG/1zHdZ+nj5QmMFlCOhxA8sdWHGgjkQHLzUAA4FD9Q
-	 HFrneI42rXxwT9Fu5ig4IQgQtP8rv1Z4Jq5oK3qHofVUogHJPt1OILkqR0k04BKI2FSAs
-	 GIMIw1za9wY2EEGqh6NESored3DNlE9IeoJ6TNYw8bcSQZtAOWG6pA8Bj5SW3UCvv0L+i
-	 vqYqiPBHmiT19IFJls972WrCpA8r8QYHWU9vZgM77wohci80Cn7lFQc5B+6VR40FsXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFUAj8+x;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797168131;
+	b=TB4PouagsnRnUoWDrMAsovXn7jC2xx5Qu8tTi/58hn7hkJoKlkBxtaL82GmuxHpZ4ZGk
+	 shNnHsG0BMU81JhkqFU4fZUvYrDgyRcJya1KDujGpew6qP3/OSu0fZNH2u+hUsPzeNobw
+	 bCsj/lc5O+JtK933UyMgfN/dNhb+FQmGbcGMbj2XSeluiuktLanFn8xAhnHwrOmMCJuTR
+	 wffaJUa2654ZULBqgc9rGuTFqHFwOLYRgIemEo4dhA/hqtu7oIS5z4eTJ1DEM5wrosJ5f
+	 AtSe99whAMuKXvhGbpsbflYKCAqbgxz1Kh4s7cUENjuhITmuITBmfEfqEdkIm0+F64A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168131;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	b=S5TksfBK/RLw3wS1SiEdW87tkzQHpwsIRzFMOiGjR6pMPZXywJ7tnv+Z2lyfm3Mr83um
+	 yx5wmTzig+q3Is4cPmAm2wWORFjfFPH0oEXuu/xpVc6tgi7LU/U7W30MFzE2jRS0HkyIm
+	 /yaJlmLbDv9uIBW8sOnACdPLjywSEpCPgk7zG2Z+2aLPiJBIoZV3r/mp9CEc82eN3t0aq
+	 2bdL4fCOaMafcnJ1W/kgJtIw4mt6kdkDwNOobhznMw+wSsfjKk/aWCFbUjEh7BzP5UcS4
+	 gj51lCDnz3kgGzrwT21Ic3nQl2GOKDdr6hRG7CHNrZ31S67cT32KQVxFNYazwEWUF4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E40606A327;
-	Sun, 13 Dec 2026 13:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E40606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C16C606A32E;
+	Sun, 13 Dec 2026 13:22:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFUAj8+x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797167804; x=1828703804;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+I/ng0tNl/TTmT5ze9M/zvqalIHoRkTuqB7ukFvD7ak=;
-  b=CFUAj8+xMu8aa9XJf4Vp9UWOiUze3hGWHQapzXs8pCzd3qvpjZZMzMG5
-   Oyp/pGUUTBboK6TRkGVKC5V9jbp5ZM2jmRnZzcK1Wi2J6GLl7Sws0sE9L
-   WadUqcIcZ82FlXTfiQE5anBEXmbOf/5UTWHGJxiOv5SWU8WCEhSimLwKv
-   QEqf/shjoofwCxbCWcYUff1XTK03ddnvafdwS3ju+m+R1D+9Vd7W4L+WC
-   Wz1EJcXfd09YqFPajzmLAHYdxIyrsaWhkUHeES2mw9e7LsEoo26wJ7mk6
-   92eFbaOoECJBgGgUbGZH+RNm7FpgVXe8C0RYVT7K9cyttLTo2B3OIGWC5
-   A==;
-X-CSE-ConnectionGUID: l8e1Hzx8SCy7Q09X9TIerA==
-X-CSE-MsgGUID: /f37YU9/RemZBVS2mGstKw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6117350"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6117350"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:16:43 -0800
-X-CSE-ConnectionGUID: naF5zZRyQoGdzs3bZCWIig==
-X-CSE-MsgGUID: YpzwwbaqQ++/lFONc44yiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16182546"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:16:39 -0800
-Date: Sun, 13 Dec 2026 15:16:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com,
-	linux-serial@vger.kernel.org, kees+treewide@kernel.org,
-	soren.brinkmann@xilinx.com, jakub.turek@elsta.tech,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: xilinx_uartps: register clk notifier after
- port setup
-Message-ID: <ax6atQ9dN2QESZ4h@ashevche-desk.local>
-References: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxAe1xxk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797168131;
+	b=h1voZVniDwXp3Vng5okenMSxO0aeYtjjOxWB5M+QVjXHe+rR/Sx8kGXotNxpt2F9DEfF
+	 06mgC1UOrhFlK+zWTmUpwLwiix4r7TTcwJHN0AqlO6eOoC1RzTIsf00xODGByQerygwoy
+	 T/5iK4usilzue1hwW/9ziduuhafZZx5OKEAc9/Un8Ebg8BGGupKoriFHqil7p6CITXd58
+	 9G48NqoRJtjvLk3VG75aV7rkpCji452ydPxzr2J/RN8CGZm7tKzegGFIrNVpHVaGjsppF
+	 sLrnMqHCWbuuQVYYrzJ65ZDd8EO687n2vqFuShqaHq6NwubGNoRhmjF6vffO7KtnBIw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797168131;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	b=VUml3xbIUbc+3/J5P0Oy8pkjYDqWGTN3xgSQxZt8rmR5gGr10yh+JHlbdQJVKajIvQNS
+	 Hlr5uYlmfe/bre5i5oMH9TOjRPy9U8ywL8fsq8RbcwkX+0t7/IhTuyRG8kSQMhKes1DWI
+	 LFO6IcEFqgm1YChZcNh+DKMaV4VjAjAQnv9wNAQ1t/tfiF6X0hF/Uv4T1bsOl0qgmnJKq
+	 RIS1eEGX6ETt/OH9LrEycuRNiEly1MZcXjhVgEuNV/8Fd9rskTLY1RKyejRLJxFQmGNWp
+	 f0yH8zSiMAV/6lw9u1kMRgx6/k3Gilrp917Iyi0aqJl+5aH4PN/e7isHZPXWJVKGi6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 931791F01563;
+	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797168131;
+	bh=uhN79IJwei4o/9QZSN0eUZHjfpFhQ3ibgRjA244Zkbg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JxAe1xxkQoW6KWN25mFXd/2VnkgTuDS1qRvbBl8MXDYOWT3Je4DyK28urrBWXu+vt
+	 VrAcCdwMC/cfiXOaMdILanS2uhj51EBLFZFw1xaWuSD42sVOPZ6arPUzZFffJsrHwJ
+	 3l6lSCvAFT0kJaYOl1wZpHfL2rT3Cx5uWMSzCAswdwz3wKrExtloE3qusQCz9YVEbv
+	 uVmdzL/JcwuuV4kc67cXGL7B58SdZmglPUq5P00yDfo9DKbnaDfJN2K9GwfeC5+ndX
+	 YDyWCxXM7+toWm+hgxCEl8J8jWFBmDdHh7QDX7q+VIeJMx7EufRnEsgXRTSZcWOwoH
+	 9tnqb9Bz8PNXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B64D534B2;
+	Sun, 13 Dec 2026 13:22:10 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 14:22:09 +0100
+Subject: [PATCH 1/2] soc: qcom: apr: Install GPR callback before client
+ probe
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,34 +83,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-apr-gpr-callback-races-v1-1-64cd546c3a65@gmail.com>
+References: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+In-Reply-To: <20261213-apr-gpr-callback-races-v1-0-64cd546c3a65@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Mohit Sharma <mohit.sharma@oss.qualcomm.com>, 
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797168129; l=3102;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=VmV1k1FThpGc2lI5AXRtbtUGfSoKBfY/UQvv8fcKPV4=;
+ b=pBWNT3shjA91GYhQR7f8f1DMKCL73cHNnfw3Po3tuNW62dm6BJo6GPw1diCltkymDPUaqAUHP
+ 15aLAxDqHcWBy+bb97p85v7QdFRbaJHeAndc761Riwr14nVQQMzgRpg
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reply-To: gollusciolorenzo@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 04:21:17PM +0800, Yuanfu Xie wrote:
-> clk_notifier_register() can run the rate-change callback before
-> cdns_uart->port is assigned, so a clock change in that window
-> dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
-> after the port is set up.
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-...
+apr_device_probe() currently sets adev->svc.callback only after
+adrv->probe() returns. A GPR client driver can send synchronous commands
+during probe: for example, q6apm queries the SPF state via
+q6apm_get_apm_state() and populates child devices that map shared memory
+before apm_probe() completes. Responses arriving before probe returns
+find svc->callback unset and are silently dropped, causing 5-second
+command timeouts.
 
-> +#ifdef CONFIG_COMMON_CLK
-> +	cdns_uart_data->clk_rate_change_nb.notifier_call =
-> +			cdns_uart_clk_notifier_cb;
-> +	if (clk_notifier_register(cdns_uart_data->uartclk,
-> +				  &cdns_uart_data->clk_rate_change_nb))
-> +		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-> +#endif
+Install adev->svc.callback under apr->svcs_lock before calling
+adrv->probe(), and snapshot svc->callback and svc->priv under
+gpr->svcs_lock in gpr_do_rx_callback(). Legacy APR drivers leave
+adrv->gpr_callback NULL, so no router-type check is needed.
 
-Now this is done after uart_add_one_port(). It means that the user which
-changes the baud rate during this window may not get the correct baud rate
-settings. Please, test on HW this change before continuing.
+Both GPR client callbacks (apm_callback() and prm_callback()) already
+ignore packets while drvdata is NULL. If adrv->probe() fails after
+setting drvdata (such as prm_probe() returning -EPROBE_DEFER), clear
+adev->svc.callback under apr->svcs_lock and flush apr->rxwq so any
+in-flight RX callback finishes before driver core unwinds devres
+allocations.
+
+Fixes: ec1471a898cc ("soc: qcom: apr: Add GPR support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+---
+ drivers/soc/qcom/apr.c | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/soc/qcom/apr.c b/drivers/soc/qcom/apr.c
+index 55f9b6a4b..bf3181f4d 100644
+--- a/drivers/soc/qcom/apr.c
++++ b/drivers/soc/qcom/apr.c
+@@ -276,6 +276,8 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ 	unsigned long flags;
+ 	void *buf = abuf->buf;
+ 	int len = abuf->len;
++	gpr_port_cb callback;
++	void *priv;
+ 
+ 	hdr = buf;
+ 	ver = hdr->version;
+@@ -307,16 +309,18 @@ static int gpr_do_rx_callback(struct packet_router *gpr, struct apr_rx_buf *abuf
+ 
+ 	spin_lock_irqsave(&gpr->svcs_lock, flags);
+ 	svc = idr_find(&gpr->svcs_idr, hdr->dest_port);
+-	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+-
+ 	if (!svc) {
++		spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+ 		dev_err(gpr->dev, "GPR: Port(%x) is not registered\n",
+ 			hdr->dest_port);
+ 		return -EINVAL;
+ 	}
++	callback = svc->callback;
++	priv = svc->priv;
++	spin_unlock_irqrestore(&gpr->svcs_lock, flags);
+ 
+-	if (svc->callback)
+-		svc->callback(&resp, svc->priv, 0);
++	if (callback)
++		callback(&resp, priv, 0);
+ 
+ 	return 0;
+ }
+@@ -351,11 +355,21 @@ static int apr_device_probe(struct device *dev)
+ {
+ 	struct apr_device *adev = to_apr_device(dev);
+ 	struct apr_driver *adrv = to_apr_driver(dev->driver);
++	struct packet_router *apr = adev->svc.pr;
++	unsigned long flags;
+ 	int ret;
+ 
++	spin_lock_irqsave(&apr->svcs_lock, flags);
++	adev->svc.callback = adrv->gpr_callback;
++	spin_unlock_irqrestore(&apr->svcs_lock, flags);
++
+ 	ret = adrv->probe(adev);
+-	if (!ret)
+-		adev->svc.callback = adrv->gpr_callback;
++	if (ret) {
++		spin_lock_irqsave(&apr->svcs_lock, flags);
++		adev->svc.callback = NULL;
++		spin_unlock_irqrestore(&apr->svcs_lock, flags);
++		flush_workqueue(apr->rxwq);
++	}
+ 
+ 	return ret;
+ }
 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.56.1
 
 
