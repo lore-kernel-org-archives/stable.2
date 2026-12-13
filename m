@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150085;
-	b=4VBWLpK/YDYOxecC2TtXh5ycWxbHUEuMmoA6NQqjSNnVb96At2U+4sOX0EWvhRUrWPWA
-	 NDciKHOM0tJbhgzCUd793p60u41n+v91sT2uPUpnvieQRyw83Kgksa+8/ysIsK74nLo8a
-	 vttGRY/heBmEutU/27C1OylTl3IRd58sxCDJNcKmBlh73MfAqlsY0c/uwIomhG3A9JtLW
-	 5wPAj2ZyNArI9WXM6SqhMqfWsiavuMeYW/DlnsqsE5hs3oK/kgxdk9uEcfFwQINxmCk62
-	 YNTUAU7pFAsOl9x9uf4RP0fxXAXLfu3lTPFW5ml9xunu8tzhGxoL6duWH7CPYVmY0Rw==
+	t=1797150089;
+	b=EOkrTTDY5gimKWQ8V0aYcTuNUPczTUWx84QEEDtc5G4aJHRYtkMehT8e9M9p5XtTIunI
+	 F+ebuoOfx4v3TgDFU8eimSbnHUMxawdSoY7VEL2iE4Za6i+7MQLWb0wynzZBDGdXB+yWG
+	 q50XXKaEXK3CYaAuDI2gzIY2R1zOXLl/AbVXryqCkWP0DqHG1dOkLQi5XQT9nNAUeAO4K
+	 qAWRKkk57tMs4JNFndE9T3FaPySVuY3fFYDlByRoUuxuCMAJHpR2ZTE5FhCG7swFlo6S2
+	 xSg5g+3/QuLaw8nzOAsdmswPj9vz9ngDcIcPcegMM1A3ZdvOXUvyLnbPuNqyGNwI/Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150089;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=s9sqOsiwdYQabx+6bOFvf1DPRSEJ/VwzNQpfhVtNbG0=;
-	b=PsB9sc5xtroYknQijJLAdflfF4ONw+1LgD8WakmmSPQ2sHhv9Dq4msAu2+0fjVgfmlvC
-	 0HqQUgBK34ekdg/8KIQxuumlRK6ubwBT4M1wnyyw7orQwMQguflw45q8QjryxHT1L7lcL
-	 F0huTf/l+G10IlzZbAzw9HOqDS515hJMkoeD7LJvjkSLnW+9SiO6e6LJhF1qpA9ubsoGX
-	 jWsfK2wE4QXAV5xAvJFXxYVJj3SjvWNgagmPQWU7B0ptdjnQa8A3hY132iUVGpZ73dzA4
-	 l9O/Gn2BVR3TXGJLYYZi3OnoXdV1TFTcC6H10BpoPg6FpL9ALyXxwT0rSWvbKJAwEoQ==
+	bh=KP4J3vbSKPFV2Zkabf+gEi55rC3mPSHCbcBQlda9sJI=;
+	b=XnGIORxp3rSgu1PRR814T5UkR5ak2mIxjJIbaOuZyRNsiXnaE6KVVXjbtb8PavuOUMnm
+	 ZQWvX6YXuNWCcQZM+u2Uu+EOlc0tiPLkdbb7NAhsbJ2QWQy8hYdNbbVd+agby6gVxqzMH
+	 sW2bIQ1k3Hp8KtA/Ovm24Yg8Ooy0IuoFjdKztDb2pY56owfkc7V9VRTlGC71XtZdTQ0j8
+	 WshejJEgWScRrEmGsh24xlLONcjHzNZZq6lcqAN6rm5bFA95wAX+7sxWU1D7xI+K0bQvU
+	 U2wi0mZHL9C/Blkk6C6iZHmLSFZ2XvxSdHsi8pqq7SPTNZgnAO2Z+3PfDC4ZbSWrvKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Ibx4OzZX;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VyhLEvgT;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14D4606A32F;
-	Sun, 13 Dec 2026 08:21:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14D4606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE95606A33F;
+	Sun, 13 Dec 2026 08:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE95606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Ibx4OzZX
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VyhLEvgT
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b22;
-	Sun, 13 Dec 2026 16:21:20 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b0c;
+	Sun, 13 Dec 2026 16:21:18 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:21 +0800
-Subject: [PATCH net v2] net: ravb: request the IRQ after driver state is
- ready
+Date: Sun, 13 Dec 2026 16:21:19 +0800
+Subject: [PATCH v2] iio: filter: admv8818: init lock before clk notifier
+ registration
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,92 +51,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAIBVHmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nj3SRDMwPdMiPdNMuUNPNkU3NLCwsTJaDqgqLUtMwKsEnRSnmpJUq
- xtbUAzTD0wl4AAAA=
-To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Cc: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
- Sergey Shtylyov <s.shtylyov@omp.ru>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
+Message-Id: <20261213-b120-v2-v2-1-b40f351b05fc@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAH5VHmsC/zXMQQqDMBCF4avIrJuQGWtou/IexYXVSR0KURIji
+ nj3pkKX3+Px7xA5CEd4FDsEXiTK6DPoUkA3tP7NSvpsIEMWCUm9kIxaSDH3XDp7tXfuIL+nwE7
+ Ws/RssgeJ8xi2M7zgb/03DFJlsdKYecNSodpS611ahes4Jz19kuY+6c5DcxzHF8uM88ajAAAA
+To: antoniu.miclaus@analog.com
+Cc: nuno.sa@analog.com, Michael.Hennerich@analog.com, jic23@kernel.org, 
+ dlechner@baylibre.com, andy@kernel.org, linux@analog.com, 
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7dfe5e03a1kunm2ac8ad7814afc9
+X-HM-Tid: 0aa26e7df75b03a1kunm07f62d0414afbe
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTh5DVkJIHxgdTktLQ0xISVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDShlJVh8dSE0ZH0oeHR5KTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Ibx4OzZXCkY9GaTBmExejO9CYs783hcLn7MjchHGPl3QITobW3/IJcP7QpGN0vV9gZXurfoyPNz/D+LKS4YlXEVcfzq5d0XO8770CwzI8ZoUa2sJCirVGPZ4js45Wnx8cbLCP/jaQAB2P3bnLiGbe6YqEMfQy0LERluupow3zuw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=s9sqOsiwdYQabx+6bOFvf1DPRSEJ/VwzNQpfhVtNbG0=;
+	b=VyhLEvgTKRHlWzYKpL8s933iyAtIlfbhtYlIMU22PoqIys7GXwT7PEGmA99DOlb/JAoDi6Xf9Fr0Z452mD3sA1mAg1uTpZXzoceRggetcv4xQzxtfh+gytTteN7mrw46nGqjGOETPAPvSncMhRNoeKE+IY25co+2CEAlfw3d3uE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=KP4J3vbSKPFV2Zkabf+gEi55rC3mPSHCbcBQlda9sJI=;
 	h=date:mime-version:subject:message-id:from;
 
-ravb_setup_irqs() starts the shared interrupt before priv->addr,
-priv->lock and priv->ts_skb_list are initialized, so a spurious
-interrupt can dereference NULL.  Request the IRQs after that state is
-ready.
+clk_notifier_register() can run the rate-change callback before
+mutex_init(&st->lock), and the callback takes that mutex.  Initialize
+the mutex first.
 
-Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+Fixes: f34fe888ad05 ("iio:filter:admv8818: add support for ADMV8818")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Request the shared IRQs only after the driver state and NAPI are ready.
+Initialize the driver mutex before registering the clock notifier.
 ---
- drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ drivers/iio/filter/admv8818.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index 5a07cc0180d8..ddbf6004bdc7 100644
---- a/drivers/net/ethernet/renesas/ravb_main.c
-+++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
- 		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
- 	}
+diff --git a/drivers/iio/filter/admv8818.c b/drivers/iio/filter/admv8818.c
+index b88689e60cc8..b29ffdc64fff 100644
+--- a/drivers/iio/filter/admv8818.c
++++ b/drivers/iio/filter/admv8818.c
+@@ -771,12 +771,12 @@ static int admv8818_probe(struct spi_device *spi)
  
--	error = ravb_setup_irqs(priv);
--	if (error)
--		goto out_reset_assert;
--
- 	priv->clk = devm_clk_get(&pdev->dev, NULL);
- 	if (IS_ERR(priv->clk)) {
- 		error = PTR_ERR(priv->clk);
-@@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
+ 	st->spi = spi;
  
- 	spin_lock_init(&priv->lock);
- 	INIT_WORK(&priv->work, ravb_tx_timeout_work);
-+	INIT_LIST_HEAD(&priv->ts_skb_list);
- 
- 	error = of_get_phy_mode(np, &priv->phy_interface);
- 	if (error && error != -ENODEV)
-@@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
- 	for (q = RAVB_BE; q < info->dbat_entry_num; q++)
- 		priv->desc_bat[q].die_dt = DT_EOS;
- 
--	/* Initialise HW timestamp list */
--	INIT_LIST_HEAD(&priv->ts_skb_list);
--
- 	/* Debug message level */
- 	priv->msg_enable = RAVB_DEF_MSG_ENABLE;
- 
-@@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
- 			netif_threaded_enable(ndev);
- 	}
- 
-+	error = ravb_setup_irqs(priv);
-+	if (error)
-+		goto out_napi_del;
++	mutex_init(&st->lock);
 +
- 	/* Network device register */
- 	error = register_netdev(ndev);
- 	if (error)
+ 	ret = admv8818_clk_setup(st);
+ 	if (ret)
+ 		return ret;
+ 
+-	mutex_init(&st->lock);
+-
+ 	ret = admv8818_read_properties(st);
+ 	if (ret)
+ 		return ret;
 
 ---
 base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261213-b160-v2-f9df7c579884
+change-id: 20261212-b120-v2-eede3f6469ec
 
 Best regards,
 -- 
