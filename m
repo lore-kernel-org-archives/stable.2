@@ -1,49 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168979;
-	b=qw/oMKGCov6Y2eDPvB7wmNmQbQkMkqT3icRWEWx80oJdP4o71qcQoGS9hJF6jDSmIg3d
-	 HakpaiNm/VxM+tDq0N0qkcS8yyTvmXbiHbFLHmTvZ2D+Bp0DmxSImGuYpDMl1HVzhufFo
-	 sMOIus/mZ3btR2da43vUjenTkccZBNoAwBhNvtT3Pb0MV2m8I6eU+XaGKCR+mHm5KH1tT
-	 Oz4VWGpr4Blx9fXHSuu/jyMRsP8phM2o+JySC5Lta5wUdddSalFQsCmjXbvEPnqFjWqjq
-	 6KlBWYUn1Jx+tND1PeehWuKlFQgdLHErxWS3Es6duHuGEEP5AutsgaGABESlNiSYhOA==
+	t=1797169097;
+	b=4yLj5WwTaUV6HZihIUwXQUsz6bhcwevLL0TH3JcaP8EuRcIInE4N5XgMYXSfkIZ/RlWf
+	 zb5bNH3KDxYa4uB3JZjRiuQLmYEwln1OcTOCP2AK1EbrAO+wTuCOJu/LndjFBW6wRE+Em
+	 7AH04jOhxw7N0FE+zZHKXxXLxgPUJz5XxYd3HGlPLaSnSQdOdNJ8GbtqskPQKmaTh5XIu
+	 v3EpPWBgnL464eXpgtxJWrZdDp83cRrw6R0mgv5NhISkI4QqtjV37N5bUs0DKlAvrRyYv
+	 SnxF/08sPe92oW8BLnw4l2AneaFW4aAKNDEQmQ9tNQmeNWghD3QtUGp5wdf7c/9NRag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168979;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=klkPoh62dKBl3TfD6vr/em+f8Swt48pOIf3067ClaZ8=;
-	b=1s33+QK11+QFTENvROUzmePyv2nBj1CBM70g20uA2OhisnkZUr5EFsIDR41Vo7LeMn1S
-	 OIbtRZD6dtmgaaTFAJQnMZeH0f4hs2dvu31MGABCtU66VYgMy4iMXm17+eg/COTpN2N9+
-	 C0furjaFkXKkGYFc1gnBJTOO5QRO6btJ42+j+eKOuUoc8+LuMf76u/ptO5I/hbKOzXs4M
-	 qXsY3525z6mW8NANkkgNAYH0J5E/RByWLno7kXzb4vPRyy+ZFdRJwX2YJybnx4c4Pz0xn
-	 nhoVDjvstkyyfKfKFZNHkcJtPtBxlSZGLRR7KQFvr+zv6fajh7uZvT03e9nGK0lrymw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=;
+	b=B4r43+PVFJZDyDmMTdmGaa+FGW+1Un4toNyrnwp5mb/aYRmchtqpQ7kUDBS50RDZmr6s
+	 HObZ9alcNjva1U9Qki0fh4ztZrBywtP57oXGCgYxnQtKkJouYc1tiPjzGf9fXokgJGCVp
+	 7q4+BBysEu6BtFltxONnmnLJF3xIdZeDLB0GSS3uDr/R+LgWzUiYqMZrA7w2U/EIVms1d
+	 MMf2K2++sBZBjAHwpTBHgDMIWREKqZmJlY5Owub/gNnEcDflQaGsPi5eE2AUPC1WLr8CB
+	 n207nfs61zxBFwNrs51IEjCjcXz1AuJ8UdvwkjyK+gHY6BGFwjZFa9aDdx06HZWzKvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4fKVd3u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBDB606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA16C606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA16C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4fKVd3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5D41F00936;
-	Sun, 13 Dec 2026 13:36:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168979;
-	bh=klkPoh62dKBl3TfD6vr/em+f8Swt48pOIf3067ClaZ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=h4fKVd3u9Yl8YBMosQU4G6PIf2O6hI06Zd2HiJOO+C6oKv5CmDlcUWSF4n1MX2Qll
-	 fjr489e7dU1QkbQ8XQhWrGKro9Ey0puTCZC8Lj8D0mqJuEsErQy/ercNWSd2uaSUp1
-	 inCcUc+1svLqqPX4vrwmXmGChfy++brOso9N7H+Nf0y32Vs+w8gJ7d426ReoLVL4vI
-	 LImBGGkcC8a6sFACKPKbRqhL4giToJfEBheU4kV33O+dJ0XdDSQZ5eHAvsq8e2jH5m
-	 bHmbPRP2cY1r/4l46+jxVwjluvzn6yIX8RxyjMVdRHuwzgBQ81ocCYPcSzmWxcyEFQ
-	 4rPLVYrDabbBA==
-From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Sun, 13 Dec 2026 07:36:00 -0600
-Subject: [PATCH 4/4] drm/amd: Select the firmware signing scheme the PSP
- reports
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 16AE21D001CD
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 08:38:16 -0500 (EST)
+Received: from phl-frontend-01 ([10.202.2.160])
+  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 08:38:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797169095;
+	 x=1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=
+	L33BGTfI0Sbk3AIaLpiiwNUApQp2Fyg2N277Gyce9qdWygL1uOds+I+pu/fo8Ypr
+	vCX5obEohtCLgYnBn0wH7r546fcweDFVaoLxKb3cMf+nvemtHue/lTagmpp7D+RD
+	a+h1B79qKsQonDE7gWcT4wmwyC7eNmXVptj15gYAbRE9/kETPZ07YUTAZbXvge9H
+	p6qNWmN2yhcv75SUqWRPqmJotX8FuC9p1/KSd20wMiXNKsN8cJ5ZPJ/+hlDoXO+z
+	FrpdMUd5T5mRW8zxRyl8mjC2coRJNO5eiOi2qHeNobe4HHe/ScLGCvNz4/hP9bUx
+	v2phZVLOcUbo+z6eWnTYIw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797169095; x=
+	1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=d
+	Qn5zNa4/OAZMogq1Hu0YIq60RYLRalBfdXzCoSueGf3X1GUrib2U5s403zPZj46d
+	uGLrbr+BUOjGxLp1MydlRRrZe8c40LXdRYld9wAsTqnYups0NfZuJCQORo2d5Fik
+	AZANRiju6kMNjyjpOhKBf9RGY+tphm3M7hIDd/HLR4BT06N7gQ/gimhKgdonrXBr
+	SnMFg5Djx4IslQDU+HiW+Zt7upTNE4A7gprv9vCUzcWa/xEdry3UJ7IMhoJ2MHS4
+	Q5xl1ITP86gqhvipuYJHwXS9FIWKyrpwA2Drd17GHBXvR9KX5AogCtEinp0UC1WA
+	u89Ah6jUvlPgiE/CBdwiw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797169095; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:EiCFh5vyM7l++pLsgLqhKJajg43CGeu3Cu8JWfrDZxv4CsW
+	wNw7WqzmVuCwnfIfOouraJUh4g6wkYZSs3zeYkcjMvjnaosf97lR2fdn1qs9Lr+7
+	OhvtWTEklgnX+TQLTrlN7dgLwt1D6Z6KGrm9Ygu1c5+s8y4X2AhVbSELN50ifp0s
+	ZqB7Gqhd0MV9AdA88LroRiFAQS3T+S76yv0vztUSvQomQBykDrw0laiW5rgCtKz2
+	1PhqJF4ayuFOVrkebFNoAV0PumfBB6bTfnpwdKqQOrvvEuDicjeNw39PgI/4uZQw
+	/OvCzyMJ42itKxx2c3uu6nS6UA8e/DPltlOv+Xg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:xBLpLnyq2Okp05SzkX4KpSle4K5YaZTG0hDOFxdgsWo=:f1Nr9yQtHXhCK/n+R2CGzsOjF6zNOBkVm7qabiCML70=;
+X-ME-Sender: <xms:x58ea4fHRC1us9JxlTKIRuuG2_oQFO6jl2FAlpqx3W3sTFHVMCrqPg>
+    <xme:x58ea2GNA_CSkA8yt26DX3Hmo1GGz0OqQ4q7F9n9lyB-WggE7uu-2pB4RZKF8GL1X
+    lQ5QjyehKj2SHqIrlAyaoR3s133Aw5MLs8mOaO9Gs1iC7zdzqyuMEcL>
+X-ME-Received: <xmr:x58ea1A_CN8-NcSEoxkeVqcI4Bl6Zq4YThnkvp7S9-RXnm3zwPRIXPGqAyE5pyohEEeJc7igiRyVdvaZNwj7IDqsrJ9GXZ4G>
+X-ME-Proxy-Cause: dmFkZTEHMiFGB3OuTdLNvBYa2J8ZtzVYOHU41JTJM/vEMuS4kfKxUhFbCcSLaAYQhUNKK+
+    DOUNzMzWkjVC/RrSm6iBAMWH/vUyCYJj+lHHaMUiuhcJfogILnKVUsOieFmrZkl3FYogS8
+    S+dpeTGMFLrwZZ5lvpzIrGHpH018HUTTM4sMQMAqDOkmA2Umhyu/u1+FBf9q5k92g8lHIu
+    36X7J6vDdPjuMlTRntVAw263sBxW+fjXIbFuC80C7Aecv0eNlA/9V7nzW3EC5Spxkp6SLj
+    iGA9C6mUXZI3EsMMxbQbQsTQnZxostyClnEwHKYd1rVy2WaPm/rgmvkQo4KEgwsHeci2Jd
+    bkjDBfTDeCOYxARjkkAhCqw5RFt+RmuKHez5CnCSb7Ov1j1UIMiu8ygmh0iWOaxe8QT3aD
+    SWOJ3enLgmfAnql1cEpIk0mYalKL8mmiuAL2DLDc+znm85uIrZBybZCq9wHFYmBAVc9M7+
+    tWv7zFQ/UEUqmsJ4h/NrbJcTOKJWA+OMsqx9aZj/yQePsDnVV4qE8uWCkwwo5eVl1rUvc/
+    EwG+WBhv85WJxmyylmCvGkVb/jJbSrDdUdvzxJinwz7yZRfVyt+Hhq3NL5ua5YRZ6y2jgU
+    VD4Ku1cjcO//u4lN3eZH1iYzWfCbdOSGlKC7gpL0vmizfWBo8V9cJyhq10KQ
+X-ME-Proxy: <xmx:x58eax6_l3BWp7OkIOpN8jxSjwl-hfbTgCJg1In8qNLrVVU4GvZDOQ>
+    <xmx:x58ea8kMZfXGKiLBAJMkC2rx-_mOYkXtUCiIN2yANUVsqjOPSFxTFw>
+    <xmx:x58eay6eKh0JQ3lWNwx7MG9bFtHSXMeafJ0Pcumr35aQaSFo-aEvwA>
+    <xmx:x58eayXPdHVomeBd5f5bLDrLyts4ntaWvsL2ANCG1QtujSC71dYM4A>
+    <xmx:x58ea-zZVrSn0OdPLQNPbm_P1L-2DqHlhCH4i7aO1z5RFr-OIfZ3xule>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 08:38:13 -0500 (EST)
+Message-ID: <896b9590-0887-40c2-ad01-36fab40137ab@pobox.com>
+Date: Sun, 13 Dec 2026 05:38:12 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,437 +119,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105158.476393655@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-linux-7-3-y-v1-4-6b9575fc5be0@kernel.org>
-References: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
-In-Reply-To: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
-To: stable@vger.kernel.org
-Cc: Mario Limonciello <superm1@kernel.org>, 
- Mario Limonciello <mario.limonciello@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>
-X-Mailer: b4 0.16.0
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+On 12/11/26 3:05 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.165 release.
+> There are 497 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Some platforms ship BIOS with either a default or an alternative trust
-authority, so firmware for every IP must be signed with the matching
-scheme.
-The PSP advertises which one is in use in bit 6 of C2PMSG_63, and in bit
-28 whether this is a preproduction part, which needs firmware of its own.
+I tested 6.6.164 + stable-queue as of commit
+9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
+the latest as of this writing. This includes the changes that
+have been made (so far) post-rc2.
 
-Add amdgpu_psp_init_fw_variant() which reads those bits through amdgpu's
-own MMIO, and keep the result in adev->firmware.sign_type next to
-load_type, where preproduction is a type of its own. It is initialized
-once, after IP discovery has populated the register bases and only when
-firmware is loaded through the front door (the PSP). Only MP0 15.0.0 and
-15.0.9 report it. For all other ASICs, SR-IOV VFs and an inaccessible
-register (all ones) the defaults are kept: AMDGPU_FW_SIGN_DEFAULT. A
-preproduction part that also reports the alternative scheme is not
-expected. Mark it AMDGPU_FW_SIGN_UNKNOWN, so that firmware requests warn
-and fail with -EINVAL rather than load firmware that would be rejected.
+Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-Firmware for preproduction parts is named with a "_p" suffix before the
-extension and firmware for the alternative scheme with an "_l" suffix
-(e.g. "foo.bin" becomes "foo_p.bin" or "foo_l.bin"). Production parts on
-the default scheme use the plain names. Do the substitution centrally in
-amdgpu_ucode_request() so it covers every IP that loads firmware through
-it (PSP, SMU, DMUB, GC, IMU, MES, SDMA, VCN, VPE, ...) without each
-loader having to care. There is no fallback to the default file: it would
-be rejected anyway. Declare the variants with MODULE_FIRMWARE() so that
-initramfs generators include them.
-
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Link: https://patch.msgid.link/20261114160925.390350-1-superm1@kernel.org
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2fe41c5fb704e05ccf2bf00634e1b5ad2db4e5b7)
-(cherry picked from commit 6d8e709912753f175256e4fafb73ba1ea50baf9f)
-Signed-off-by: Mario Limonciello <superm1@kernel.org>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c         |  4 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c            | 20 +++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h            |  1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c          | 35 ++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h          |  9 +++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c            |  4 ++
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c             | 16 ++++++++
- drivers/gpu/drm/amd/amdgpu/imu_v11_0.c             |  4 ++
- drivers/gpu/drm/amd/amdgpu/mes_v11_0.c             |  8 ++++
- drivers/gpu/drm/amd/amdgpu/psp_v15_0.c             | 47 ++++++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/psp_v15_0.h             |  1 +
- drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c             |  2 +
- drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c              |  2 +
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c |  2 +
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h |  2 +
- 15 files changed, 157 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 948886fffb4ad..94a32d452f439 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -2091,6 +2091,10 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
- 			amdgpu_ip_version((adev), GC_HWIP, 0) == IP_VERSION(9, 4, 4);
- 	}
- 
-+	/* Needs the register bases, and must be known before requesting firmware */
-+	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP)
-+		amdgpu_psp_init_fw_variant(adev);
-+
- 	total = true;
- 	for (i = 0; i < adev->num_ip_blocks; i++) {
- 		ip_block = &adev->ip_blocks[i];
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-index 6a0bf6147480d..0fd62ce6592f8 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-@@ -376,6 +376,26 @@ static int psp_memory_training_init(struct psp_context *psp)
- 	return ret;
- }
- 
-+/*
-+ * Which firmware the platform needs, as reported by the PSP in C2PMSG_63: the
-+ * signing scheme and whether this is a preproduction part. The defaults are kept if
-+ * the ASIC doesn't report it or it can't be read.
-+ */
-+void amdgpu_psp_init_fw_variant(struct amdgpu_device *adev)
-+{
-+	if (amdgpu_sriov_vf(adev))
-+		return;
-+
-+	switch (amdgpu_ip_version(adev, MP0_HWIP, 0)) {
-+	case IP_VERSION(15, 0, 0):
-+	case IP_VERSION(15, 0, 9):
-+		psp_v15_0_0_get_fw_variant(adev);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
- /*
-  * Helper funciton to query psp runtime database entry
-  *
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-index d80c85793e3b9..069a7ca4e5dd7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-@@ -589,6 +589,7 @@ int psp_ta_invoke(struct psp_context *psp,
- 			struct ta_context *context);
- 
- int psp_xgmi_initialize(struct psp_context *psp, bool set_extended_data, bool load_ta);
-+void amdgpu_psp_init_fw_variant(struct amdgpu_device *adev);
- int psp_xgmi_terminate(struct psp_context *psp);
- int psp_xgmi_invoke(struct psp_context *psp, uint32_t ta_cmd_id);
- int psp_xgmi_get_hive_id(struct psp_context *psp, uint64_t *hive_id);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-index 4f1c711df5bd7..7c3e93b78176e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-@@ -1489,6 +1489,37 @@ void amdgpu_ucode_ip_version_decode(struct amdgpu_device *adev, int block_type,
- 	snprintf(ucode_prefix, len, "%s_%d_%d_%d", ip_name, maj, min, rev);
- }
- 
-+/* Add the suffix of the firmware variant before the extension: foo.bin -> foo_l.bin */
-+static int amdgpu_ucode_set_suffix(struct amdgpu_device *adev, char *fname)
-+{
-+	const char *suffix;
-+	size_t base;
-+
-+	switch (adev->firmware.sign_type) {
-+	case AMDGPU_FW_SIGN_PREPROD:
-+		suffix = "_p.bin";
-+		break;
-+	case AMDGPU_FW_SIGN_ALT:
-+		suffix = "_l.bin";
-+		break;
-+	case AMDGPU_FW_SIGN_UNKNOWN:
-+		drm_warn(adev_to_drm(adev), "Unknown firmware signing\n");
-+		return -EINVAL;
-+	default:
-+		/* Default variant: the name is unchanged */
-+		return 0;
-+	}
-+
-+	if (!strends(fname, ".bin"))
-+		return -EINVAL;
-+
-+	base = strlen(fname) - strlen(".bin");
-+	if (strscpy(fname + base, suffix, AMDGPU_UCODE_NAME_MAX - base) < 0)
-+		return -EOVERFLOW;
-+
-+	return 0;
-+}
-+
- /*
-  * amdgpu_ucode_request - Fetch and validate amdgpu microcode
-  *
-@@ -1517,6 +1548,10 @@ int amdgpu_ucode_request(struct amdgpu_device *adev, const struct firmware **fw,
- 		return -EOVERFLOW;
- 	}
- 
-+	r = amdgpu_ucode_set_suffix(adev, fname);
-+	if (r)
-+		return r;
-+
- 	if (required == AMDGPU_UCODE_REQUIRED)
- 		r = request_firmware(fw, fname, adev->dev);
- 	else {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-index f316776fe950a..a1d8f6a40af5c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-@@ -566,6 +566,14 @@ enum amdgpu_firmware_load_type {
- 	AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO,
- };
- 
-+enum amdgpu_firmware_sign_type {
-+	AMDGPU_FW_SIGN_DEFAULT = 0,
-+	AMDGPU_FW_SIGN_ALT,
-+	AMDGPU_FW_SIGN_PREPROD,
-+	/* Unexpected combination of signing bits, default firmware may not work */
-+	AMDGPU_FW_SIGN_UNKNOWN,
-+};
-+
- enum amdgpu_ucode_required {
- 	AMDGPU_UCODE_OPTIONAL,
- 	AMDGPU_UCODE_REQUIRED,
-@@ -601,6 +609,7 @@ struct amdgpu_firmware_info {
- struct amdgpu_firmware {
- 	struct amdgpu_firmware_info ucode[AMDGPU_UCODE_ID_MAXIMUM];
- 	enum amdgpu_firmware_load_type load_type;
-+	enum amdgpu_firmware_sign_type sign_type;
- 	struct amdgpu_bo *fw_buf;
- 	unsigned int fw_size;
- 	unsigned int max_ucodes;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-index 17db7264269ef..8dccfcf9b10eb 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-@@ -66,6 +66,8 @@
- #define FIRMWARE_VCN5_0_1		"amdgpu/vcn_5_0_1.bin"
- #define FIRMWARE_VCN5_0_2		"amdgpu/vcn_5_0_2.bin"
- #define FIRMWARE_VCN5_3_0		"amdgpu/vcn_5_3_0.bin"
-+#define FIRMWARE_VCN5_3_0_ALT		"amdgpu/vcn_5_3_0_l.bin"
-+#define FIRMWARE_VCN5_3_0_PREPROD	"amdgpu/vcn_5_3_0_p.bin"
- 
- MODULE_FIRMWARE(FIRMWARE_RAVEN);
- MODULE_FIRMWARE(FIRMWARE_PICASSO);
-@@ -95,6 +97,8 @@ MODULE_FIRMWARE(FIRMWARE_VCN5_0_0);
- MODULE_FIRMWARE(FIRMWARE_VCN5_0_1);
- MODULE_FIRMWARE(FIRMWARE_VCN5_0_2);
- MODULE_FIRMWARE(FIRMWARE_VCN5_3_0);
-+MODULE_FIRMWARE(FIRMWARE_VCN5_3_0_ALT);
-+MODULE_FIRMWARE(FIRMWARE_VCN5_3_0_PREPROD);
- 
- static void amdgpu_vcn_idle_work_handler(struct work_struct *work);
- static void amdgpu_vcn_reg_dump_fini(struct amdgpu_device *adev);
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 30ebbc03483b8..72dd1db95f2cd 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -134,13 +134,29 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_6_me.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_6_mec.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_6_rlc.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_me.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_me_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_me_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_me.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_me_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_me_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc_p.bin");
- 
- static const struct amdgpu_hwip_reg_entry gc_reg_list_11_0[] = {
- 	SOC15_REG_ENTRY_STR(GC, 0, regGRBM_STATUS),
-diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-index 11c31ef342f58..3aef68c9891a9 100644
---- a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-@@ -46,7 +46,11 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_3_imu.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_4_imu.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_6_imu.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu_p.bin");
- 
- static int imu_v11_0_init_microcode(struct amdgpu_device *adev)
- {
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
-index 10bed6f38f309..a023e33eee397 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
-@@ -61,9 +61,17 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_4_mes1.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_6_mes_2.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_5_6_mes1.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2_p.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1_l.bin");
-+MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1_p.bin");
- 
- static int mes_v11_0_hw_init(struct amdgpu_ip_block *ip_block);
- static int mes_v11_0_hw_fini(struct amdgpu_ip_block *ip_block);
-diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
-index abaa40b6def90..94b3fce1bc70a 100644
---- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
-@@ -32,11 +32,19 @@
- #include "mp/mp_15_0_0_sh_mask.h"
- 
- MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc_l.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc_p.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta_l.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta_p.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_5_toc.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_5_ta.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc_l.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc_p.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta_l.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta_p.bin");
- 
- #define regMPASP_PCRU0_MPASP_C2PMSG_64                                         0x4280
- #define regMPASP_PCRU0_MPASP_C2PMSG_64_BASE_IDX                                2
-@@ -108,6 +116,45 @@ static int psp_v15_0_0_ring_stop(struct psp_context *psp,
- 	return ret;
- }
- 
-+/*
-+ * C2PMSG_63 bit 6: 0 = default firmware signing, 1 = alternative
-+ * C2PMSG_63 bit 28: 0 = production part, 1 = preproduction part
-+ */
-+#define PSP_V15_0_0_FW_SIGN_ALT		BIT(6)
-+#define PSP_V15_0_0_FW_PREPROD		BIT(28)
-+
-+void psp_v15_0_0_get_fw_variant(struct amdgpu_device *adev)
-+{
-+	bool alt, preprod;
-+	u32 val;
-+
-+	if (!adev->reg_offset[MP0_HWIP][0])
-+		return;
-+
-+	val = RREG32_SOC15(MP0, 0, regMPASP_SMN_C2PMSG_63);
-+	if (val == 0xffffffff) {
-+		drm_warn(adev_to_drm(adev), "Unable to access regMPASP_SMN_C2PMSG_63\n");
-+		return;
-+	}
-+
-+	alt = val & PSP_V15_0_0_FW_SIGN_ALT;
-+	preprod = val & PSP_V15_0_0_FW_PREPROD;
-+
-+	if (alt && preprod) {
-+		adev->firmware.sign_type = AMDGPU_FW_SIGN_UNKNOWN;
-+		return;
-+	}
-+
-+	if (preprod)
-+		adev->firmware.sign_type = AMDGPU_FW_SIGN_PREPROD;
-+	else if (alt)
-+		adev->firmware.sign_type = AMDGPU_FW_SIGN_ALT;
-+
-+	dev_info(adev->dev, "PSP firmware: %s signing, %s part (C2PMSG_63=0x%08x)\n",
-+		 alt ? "alternative" : "default",
-+		 preprod ? "preproduction" : "production", val);
-+}
-+
- static int psp_v15_0_0_ring_create(struct psp_context *psp,
- 				 enum psp_ring_type ring_type)
- {
-diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
-index ebd612103526f..081be8e8268bc 100644
---- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
-+++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
-@@ -26,5 +26,6 @@
- #include "amdgpu_psp.h"
- 
- void psp_v15_0_0_set_psp_funcs(struct psp_context *psp);
-+void psp_v15_0_0_get_fw_variant(struct amdgpu_device *adev);
- 
- #endif
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-index cf3d2997fff88..f7fd1de3afea7 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-@@ -55,6 +55,8 @@ MODULE_FIRMWARE("amdgpu/sdma_6_1_1.bin");
- MODULE_FIRMWARE("amdgpu/sdma_6_1_2.bin");
- MODULE_FIRMWARE("amdgpu/sdma_6_1_3.bin");
- MODULE_FIRMWARE("amdgpu/sdma_6_1_4.bin");
-+MODULE_FIRMWARE("amdgpu/sdma_6_1_4_l.bin");
-+MODULE_FIRMWARE("amdgpu/sdma_6_1_4_p.bin");
- MODULE_FIRMWARE("amdgpu/sdma_6_4_0.bin");
- 
- #define SDMA1_REG_OFFSET 0x600
-diff --git a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
-index c92c5fc59aeb9..cefb8d739faf8 100644
---- a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
-@@ -31,6 +31,8 @@
- #include "vpe/vpe_2_0_0_sh_mask.h"
- 
- MODULE_FIRMWARE("amdgpu/vpe_2_0_0.bin");
-+MODULE_FIRMWARE("amdgpu/vpe_2_0_0_l.bin");
-+MODULE_FIRMWARE("amdgpu/vpe_2_0_0_p.bin");
- MODULE_FIRMWARE("amdgpu/vpe_2_2_0.bin");
- 
- #define VPE_THREAD1_UCODE_OFFSET	0x8000
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-index 870534b7cf46d..bb6c90c280248 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-@@ -62,6 +62,8 @@ MODULE_FIRMWARE(FIRMWARE_DCN_351_DMUB);
- MODULE_FIRMWARE(FIRMWARE_DCN_36_DMUB);
- MODULE_FIRMWARE(FIRMWARE_DCN_401_DMUB);
- MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB);
-+MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB_ALT);
-+MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB_PREPROD);
- MODULE_FIRMWARE(FIRMWARE_DCN_42B_DMUB);
- MODULE_FIRMWARE(FIRMWARE_DCN_60_DMUB);
- 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
-index 31d5f8c265c0d..b673e8d37f293 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
-@@ -61,6 +61,8 @@ int dm_init_microcode(struct amdgpu_device *adev);
- #define FIRMWARE_DCN_36_DMUB		"amdgpu/dcn_3_6_dmcub.bin"
- #define FIRMWARE_DCN_401_DMUB		"amdgpu/dcn_4_0_1_dmcub.bin"
- #define FIRMWARE_DCN_42_DMUB		"amdgpu/dcn_4_2_dmcub.bin"
-+#define FIRMWARE_DCN_42_DMUB_ALT	"amdgpu/dcn_4_2_dmcub_l.bin"
-+#define FIRMWARE_DCN_42_DMUB_PREPROD	"amdgpu/dcn_4_2_dmcub_p.bin"
- #define FIRMWARE_DCN_42B_DMUB		"amdgpu/dcn_4_2_1_dmcub.bin"
- #define FIRMWARE_DCN_60_DMUB		"amdgpu/dcn_6_0_0_dmcub.bin"
- #define FIRMWARE_RAVEN_DMCU		"amdgpu/raven_dmcu.bin"
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
 -- 
-2.53.0
-
+-Barry K. Nathan  <barryn@pobox.com>
