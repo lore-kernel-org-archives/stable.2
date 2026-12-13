@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168978;
-	b=h6Y9huQ0hed5mPxkvyafoUAa3N247BCMrruCpZxF06qNOEtmKAq/addJvhzcz++1x+e3
-	 Bo8Tsu8U96bnY6VC7f0Yyg+C+IJ/4ArQE3Vin+9aUVMuZvB6bUalfqKRU5kyMW/6gCSnf
-	 0Y122MBWxSpbsrUMok7qi4ifmeA3ejZZf9C3iKK9Z9WMU3Z3GyuAkA/0ySBKxs0TVCl/M
-	 m3JQ3vwEkbCWH9Vyl0SggX+5ZPF7YPFxt7pH2+ScPiCGtCKAtc8Gyg9CB3OsexwxzDE2p
-	 6ri7RmgBH1pDkQvly+kDwgftwRruJO2EDsI2Y9dRoSbL2Gh/3zcPZGeuga/gHP3fuSQ==
+	t=1797168979;
+	b=qw/oMKGCov6Y2eDPvB7wmNmQbQkMkqT3icRWEWx80oJdP4o71qcQoGS9hJF6jDSmIg3d
+	 HakpaiNm/VxM+tDq0N0qkcS8yyTvmXbiHbFLHmTvZ2D+Bp0DmxSImGuYpDMl1HVzhufFo
+	 sMOIus/mZ3btR2da43vUjenTkccZBNoAwBhNvtT3Pb0MV2m8I6eU+XaGKCR+mHm5KH1tT
+	 Oz4VWGpr4Blx9fXHSuu/jyMRsP8phM2o+JySC5Lta5wUdddSalFQsCmjXbvEPnqFjWqjq
+	 6KlBWYUn1Jx+tND1PeehWuKlFQgdLHErxWS3Es6duHuGEEP5AutsgaGABESlNiSYhOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168979;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=HH2dpxWjhJVligQwA5q6jh8uqvVujptkxzQsQORp7Is=;
-	b=X9yfy/5yIVxmTBpArbHe0WK203jWnG+Vqfy7U0opOh0AQcE73YWHmcM0qJZHrBRZ1nOx
-	 vBEejNceDm4GTyphzpiEblsOVcGzDTR3b62+OFAgGvgNQBHhj+/ryKCdWGFhSrvl1kqZz
-	 vieZCAia7EDOTqsXHmUM+I6Sz8IsOQP+OnPzRTAvMn45h8T8Zr0SAzFzWWXFOlMTQZzDj
-	 cJKu5BzjLfvjzlKOdpHrTpTN42YJVGn4kwvgY+cU4ElrhCGMHMYnKwmJRqmt8EqBiX1Y1
-	 pyKjRrU7UAUdohJevGdpJJBD0gP9L/PraxAFXEN2AfkrmEPDecusRKM7nseQjfh11Dw==
+	bh=klkPoh62dKBl3TfD6vr/em+f8Swt48pOIf3067ClaZ8=;
+	b=1s33+QK11+QFTENvROUzmePyv2nBj1CBM70g20uA2OhisnkZUr5EFsIDR41Vo7LeMn1S
+	 OIbtRZD6dtmgaaTFAJQnMZeH0f4hs2dvu31MGABCtU66VYgMy4iMXm17+eg/COTpN2N9+
+	 C0furjaFkXKkGYFc1gnBJTOO5QRO6btJ42+j+eKOuUoc8+LuMf76u/ptO5I/hbKOzXs4M
+	 qXsY3525z6mW8NANkkgNAYH0J5E/RByWLno7kXzb4vPRyy+ZFdRJwX2YJybnx4c4Pz0xn
+	 nhoVDjvstkyyfKfKFZNHkcJtPtBxlSZGLRR7KQFvr+zv6fajh7uZvT03e9nGK0lrymw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXUVdCMF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4fKVd3u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E26606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:36:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBDB606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXUVdCMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C2F1F01563;
-	Sun, 13 Dec 2026 13:36:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4fKVd3u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5D41F00936;
+	Sun, 13 Dec 2026 13:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168978;
-	bh=HH2dpxWjhJVligQwA5q6jh8uqvVujptkxzQsQORp7Is=;
+	s=k20260515; t=1797168979;
+	bh=klkPoh62dKBl3TfD6vr/em+f8Swt48pOIf3067ClaZ8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=EXUVdCMFlo1aTw1jXZznF0JHOTq4D+6ildpsygpHhZ5AMfO5vc9IC6Z3tiF/Etkyl
-	 0vxGUCaQ+OOYATF4uI1fQEIx2ERzlw1FdCgdN9QpdWKalDVNJMBKeIM24U6gTof6F/
-	 nFTdXoDz6ThZX+cz64GlcscWWr5X9fUyvP9ghdmtTtrGeBW0XfNns+h/enpGxmXEvb
-	 l7nZcFpTQ5yRT+/Gpdo+S1w9zImhWTKaMKwCl6cClrlScWAfsxTxxp06JdGGGCm3hP
-	 txBFNRQgzNh3YzrQVpZ6t/cUTYpFq3EVRUU/yuEnIvoAkh/OpghdcbHijxuhjLKhWC
-	 0RBFszropodSA==
+	b=h4fKVd3u9Yl8YBMosQU4G6PIf2O6hI06Zd2HiJOO+C6oKv5CmDlcUWSF4n1MX2Qll
+	 fjr489e7dU1QkbQ8XQhWrGKro9Ey0puTCZC8Lj8D0mqJuEsErQy/ercNWSd2uaSUp1
+	 inCcUc+1svLqqPX4vrwmXmGChfy++brOso9N7H+Nf0y32Vs+w8gJ7d426ReoLVL4vI
+	 LImBGGkcC8a6sFACKPKbRqhL4giToJfEBheU4kV33O+dJ0XdDSQZ5eHAvsq8e2jH5m
+	 bHmbPRP2cY1r/4l46+jxVwjluvzn6yIX8RxyjMVdRHuwzgBQ81ocCYPcSzmWxcyEFQ
+	 4rPLVYrDabbBA==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Sun, 13 Dec 2026 07:35:59 -0600
-Subject: [PATCH 3/4] drm/amd/amdgpu: Enable IMU_I/DRAM FW_LOAD CMD
+Date: Sun, 13 Dec 2026 07:36:00 -0600
+Subject: [PATCH 4/4] drm/amd: Select the firmware signing scheme the PSP
+ reports
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,90 +55,434 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-linux-7-3-y-v1-3-6b9575fc5be0@kernel.org>
+Message-Id: <20261213-linux-7-3-y-v1-4-6b9575fc5be0@kernel.org>
 References: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
 In-Reply-To: <20261213-linux-7-3-y-v1-0-6b9575fc5be0@kernel.org>
 To: stable@vger.kernel.org
 Cc: Mario Limonciello <superm1@kernel.org>, 
- Suresh Guttula <suresh.guttula@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Mario Limonciello <mario.limonciello@amd.com>, 
  Alex Deucher <alexander.deucher@amd.com>
 X-Mailer: b4 0.16.0
 
-From: Suresh Guttula <suresh.guttula@amd.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-For GC 11, Eventhough IMU ucode load from BIOS/IFWI, PSP exepct Load
-command from GFX to load IMU ucode.
+Some platforms ship BIOS with either a default or an alternative trust
+authority, so firmware for every IP must be signed with the matching
+scheme.
+The PSP advertises which one is in use in bit 6 of C2PMSG_63, and in bit
+28 whether this is a preproduction part, which needs firmware of its own.
 
-v2:
-Updated fw_load_skip_check specific to GC11
+Add amdgpu_psp_init_fw_variant() which reads those bits through amdgpu's
+own MMIO, and keep the result in adev->firmware.sign_type next to
+load_type, where preproduction is a type of its own. It is initialized
+once, after IP discovery has populated the register bases and only when
+firmware is loaded through the front door (the PSP). Only MP0 15.0.0 and
+15.0.9 report it. For all other ASICs, SR-IOV VFs and an inaccessible
+register (all ones) the defaults are kept: AMDGPU_FW_SIGN_DEFAULT. A
+preproduction part that also reports the alternative scheme is not
+expected. Mark it AMDGPU_FW_SIGN_UNKNOWN, so that firmware requests warn
+and fail with -EINVAL rather than load firmware that would be rejected.
 
-Signed-off-by: Suresh Guttula <suresh.guttula@amd.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Tested-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Firmware for preproduction parts is named with a "_p" suffix before the
+extension and firmware for the alternative scheme with an "_l" suffix
+(e.g. "foo.bin" becomes "foo_p.bin" or "foo_l.bin"). Production parts on
+the default scheme use the plain names. Do the substitution centrally in
+amdgpu_ucode_request() so it covers every IP that loads firmware through
+it (PSP, SMU, DMUB, GC, IMU, MES, SDMA, VCN, VPE, ...) without each
+loader having to care. There is no fallback to the default file: it would
+be rejected anyway. Declare the variants with MODULE_FIRMWARE() so that
+initramfs generators include them.
+
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Link: https://patch.msgid.link/20261114160925.390350-1-superm1@kernel.org
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit db037de64e38d942fbad28529c15fd5628ed330c)
-(cherry picked from commit 267f25769532f475e56f9b63a914d66024119137)
+(cherry picked from commit 2fe41c5fb704e05ccf2bf00634e1b5ad2db4e5b7)
+(cherry picked from commit 6d8e709912753f175256e4fafb73ba1ea50baf9f)
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c | 10 ++++++++++
- drivers/gpu/drm/amd/amdgpu/imu_v11_0.c  | 14 +++++++++++++-
- 2 files changed, 23 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c         |  4 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c            | 20 +++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h            |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c          | 35 ++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h          |  9 +++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c            |  4 ++
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c             | 16 ++++++++
+ drivers/gpu/drm/amd/amdgpu/imu_v11_0.c             |  4 ++
+ drivers/gpu/drm/amd/amdgpu/mes_v11_0.c             |  8 ++++
+ drivers/gpu/drm/amd/amdgpu/psp_v15_0.c             | 47 ++++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/psp_v15_0.h             |  1 +
+ drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c             |  2 +
+ drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c              |  2 +
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c |  2 +
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h |  2 +
+ 15 files changed, 157 insertions(+)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 948886fffb4ad..94a32d452f439 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -2091,6 +2091,10 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
+ 			amdgpu_ip_version((adev), GC_HWIP, 0) == IP_VERSION(9, 4, 4);
+ 	}
+ 
++	/* Needs the register bases, and must be known before requesting firmware */
++	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP)
++		amdgpu_psp_init_fw_variant(adev);
++
+ 	total = true;
+ 	for (i = 0; i < adev->num_ip_blocks; i++) {
+ 		ip_block = &adev->ip_blocks[i];
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-index 42adc8e738d89..6a0bf6147480d 100644
+index 6a0bf6147480d..0fd62ce6592f8 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-@@ -3471,6 +3471,16 @@ static int psp_load_smu_fw(struct psp_context *psp)
- static bool fw_load_skip_check(struct psp_context *psp,
- 			       struct amdgpu_firmware_info *ucode)
- {
-+	struct amdgpu_device *adev = psp->adev;
-+	/* Keep IMU firmware loading enabled for APUs with GC IP 11.0.0-11.7.1. */
-+	if ((adev->flags & AMD_IS_APU) &&
-+	    (amdgpu_ip_version(adev, GC_HWIP, 0) >= IP_VERSION(11, 0, 0)
-+	    && amdgpu_ip_version(adev, GC_HWIP, 0) <= IP_VERSION(11, 7, 1))) {
-+		if (!ucode->fw && (ucode->ucode_id == AMDGPU_UCODE_ID_IMU_I ||
-+		    ucode->ucode_id == AMDGPU_UCODE_ID_IMU_D))
-+			return false;
+@@ -376,6 +376,26 @@ static int psp_memory_training_init(struct psp_context *psp)
+ 	return ret;
+ }
+ 
++/*
++ * Which firmware the platform needs, as reported by the PSP in C2PMSG_63: the
++ * signing scheme and whether this is a preproduction part. The defaults are kept if
++ * the ASIC doesn't report it or it can't be read.
++ */
++void amdgpu_psp_init_fw_variant(struct amdgpu_device *adev)
++{
++	if (amdgpu_sriov_vf(adev))
++		return;
++
++	switch (amdgpu_ip_version(adev, MP0_HWIP, 0)) {
++	case IP_VERSION(15, 0, 0):
++	case IP_VERSION(15, 0, 9):
++		psp_v15_0_0_get_fw_variant(adev);
++		break;
++	default:
++		break;
++	}
++}
++
+ /*
+  * Helper funciton to query psp runtime database entry
+  *
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
+index d80c85793e3b9..069a7ca4e5dd7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
+@@ -589,6 +589,7 @@ int psp_ta_invoke(struct psp_context *psp,
+ 			struct ta_context *context);
+ 
+ int psp_xgmi_initialize(struct psp_context *psp, bool set_extended_data, bool load_ta);
++void amdgpu_psp_init_fw_variant(struct amdgpu_device *adev);
+ int psp_xgmi_terminate(struct psp_context *psp);
+ int psp_xgmi_invoke(struct psp_context *psp, uint32_t ta_cmd_id);
+ int psp_xgmi_get_hive_id(struct psp_context *psp, uint64_t *hive_id);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+index 4f1c711df5bd7..7c3e93b78176e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+@@ -1489,6 +1489,37 @@ void amdgpu_ucode_ip_version_decode(struct amdgpu_device *adev, int block_type,
+ 	snprintf(ucode_prefix, len, "%s_%d_%d_%d", ip_name, maj, min, rev);
+ }
+ 
++/* Add the suffix of the firmware variant before the extension: foo.bin -> foo_l.bin */
++static int amdgpu_ucode_set_suffix(struct amdgpu_device *adev, char *fname)
++{
++	const char *suffix;
++	size_t base;
++
++	switch (adev->firmware.sign_type) {
++	case AMDGPU_FW_SIGN_PREPROD:
++		suffix = "_p.bin";
++		break;
++	case AMDGPU_FW_SIGN_ALT:
++		suffix = "_l.bin";
++		break;
++	case AMDGPU_FW_SIGN_UNKNOWN:
++		drm_warn(adev_to_drm(adev), "Unknown firmware signing\n");
++		return -EINVAL;
++	default:
++		/* Default variant: the name is unchanged */
++		return 0;
 +	}
 +
- 	if (!ucode->fw || !ucode->ucode_size)
- 		return true;
++	if (!strends(fname, ".bin"))
++		return -EINVAL;
++
++	base = strlen(fname) - strlen(".bin");
++	if (strscpy(fname + base, suffix, AMDGPU_UCODE_NAME_MAX - base) < 0)
++		return -EOVERFLOW;
++
++	return 0;
++}
++
+ /*
+  * amdgpu_ucode_request - Fetch and validate amdgpu microcode
+  *
+@@ -1517,6 +1548,10 @@ int amdgpu_ucode_request(struct amdgpu_device *adev, const struct firmware **fw,
+ 		return -EOVERFLOW;
+ 	}
  
++	r = amdgpu_ucode_set_suffix(adev, fname);
++	if (r)
++		return r;
++
+ 	if (required == AMDGPU_UCODE_REQUIRED)
+ 		r = request_firmware(fw, fname, adev->dev);
+ 	else {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
+index f316776fe950a..a1d8f6a40af5c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
+@@ -566,6 +566,14 @@ enum amdgpu_firmware_load_type {
+ 	AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO,
+ };
+ 
++enum amdgpu_firmware_sign_type {
++	AMDGPU_FW_SIGN_DEFAULT = 0,
++	AMDGPU_FW_SIGN_ALT,
++	AMDGPU_FW_SIGN_PREPROD,
++	/* Unexpected combination of signing bits, default firmware may not work */
++	AMDGPU_FW_SIGN_UNKNOWN,
++};
++
+ enum amdgpu_ucode_required {
+ 	AMDGPU_UCODE_OPTIONAL,
+ 	AMDGPU_UCODE_REQUIRED,
+@@ -601,6 +609,7 @@ struct amdgpu_firmware_info {
+ struct amdgpu_firmware {
+ 	struct amdgpu_firmware_info ucode[AMDGPU_UCODE_ID_MAXIMUM];
+ 	enum amdgpu_firmware_load_type load_type;
++	enum amdgpu_firmware_sign_type sign_type;
+ 	struct amdgpu_bo *fw_buf;
+ 	unsigned int fw_size;
+ 	unsigned int max_ucodes;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
+index 17db7264269ef..8dccfcf9b10eb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
+@@ -66,6 +66,8 @@
+ #define FIRMWARE_VCN5_0_1		"amdgpu/vcn_5_0_1.bin"
+ #define FIRMWARE_VCN5_0_2		"amdgpu/vcn_5_0_2.bin"
+ #define FIRMWARE_VCN5_3_0		"amdgpu/vcn_5_3_0.bin"
++#define FIRMWARE_VCN5_3_0_ALT		"amdgpu/vcn_5_3_0_l.bin"
++#define FIRMWARE_VCN5_3_0_PREPROD	"amdgpu/vcn_5_3_0_p.bin"
+ 
+ MODULE_FIRMWARE(FIRMWARE_RAVEN);
+ MODULE_FIRMWARE(FIRMWARE_PICASSO);
+@@ -95,6 +97,8 @@ MODULE_FIRMWARE(FIRMWARE_VCN5_0_0);
+ MODULE_FIRMWARE(FIRMWARE_VCN5_0_1);
+ MODULE_FIRMWARE(FIRMWARE_VCN5_0_2);
+ MODULE_FIRMWARE(FIRMWARE_VCN5_3_0);
++MODULE_FIRMWARE(FIRMWARE_VCN5_3_0_ALT);
++MODULE_FIRMWARE(FIRMWARE_VCN5_3_0_PREPROD);
+ 
+ static void amdgpu_vcn_idle_work_handler(struct work_struct *work);
+ static void amdgpu_vcn_reg_dump_fini(struct amdgpu_device *adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+index 30ebbc03483b8..72dd1db95f2cd 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+@@ -134,13 +134,29 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_6_me.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_6_mec.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_6_rlc.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_pfp_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_me.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_me_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_me_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mec_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_rlc_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_pfp_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_me.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_me_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_me_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mec_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_rlc_p.bin");
+ 
+ static const struct amdgpu_hwip_reg_entry gc_reg_list_11_0[] = {
+ 	SOC15_REG_ENTRY_STR(GC, 0, regGRBM_STATUS),
 diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-index e2b3f46bbc645..11c31ef342f58 100644
+index 11c31ef342f58..3aef68c9891a9 100644
 --- a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
 +++ b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-@@ -31,6 +31,8 @@
- #include "gc/gc_11_0_0_offset.h"
- #include "gc/gc_11_0_0_sh_mask.h"
+@@ -46,7 +46,11 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_3_imu.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_4_imu.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_6_imu.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_imu_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_imu_p.bin");
  
-+#define IMU_DATA_SIZE_BYTES	66304
+ static int imu_v11_0_init_microcode(struct amdgpu_device *adev)
+ {
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
+index 10bed6f38f309..a023e33eee397 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
+@@ -61,9 +61,17 @@ MODULE_FIRMWARE("amdgpu/gc_11_5_4_mes1.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_6_mes_2.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_5_6_mes1.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes_2_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_0_mes1_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes_2_p.bin");
+ MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1_l.bin");
++MODULE_FIRMWARE("amdgpu/gc_11_7_1_mes1_p.bin");
+ 
+ static int mes_v11_0_hw_init(struct amdgpu_ip_block *ip_block);
+ static int mes_v11_0_hw_fini(struct amdgpu_ip_block *ip_block);
+diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
+index abaa40b6def90..94b3fce1bc70a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.c
+@@ -32,11 +32,19 @@
+ #include "mp/mp_15_0_0_sh_mask.h"
+ 
+ MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc_l.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_0_toc_p.bin");
+ MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta_l.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_0_ta_p.bin");
+ MODULE_FIRMWARE("amdgpu/psp_15_0_5_toc.bin");
+ MODULE_FIRMWARE("amdgpu/psp_15_0_5_ta.bin");
+ MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc_l.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_9_toc_p.bin");
+ MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta_l.bin");
++MODULE_FIRMWARE("amdgpu/psp_15_0_9_ta_p.bin");
+ 
+ #define regMPASP_PCRU0_MPASP_C2PMSG_64                                         0x4280
+ #define regMPASP_PCRU0_MPASP_C2PMSG_64_BASE_IDX                                2
+@@ -108,6 +116,45 @@ static int psp_v15_0_0_ring_stop(struct psp_context *psp,
+ 	return ret;
+ }
+ 
++/*
++ * C2PMSG_63 bit 6: 0 = default firmware signing, 1 = alternative
++ * C2PMSG_63 bit 28: 0 = production part, 1 = preproduction part
++ */
++#define PSP_V15_0_0_FW_SIGN_ALT		BIT(6)
++#define PSP_V15_0_0_FW_PREPROD		BIT(28)
 +
- MODULE_FIRMWARE("amdgpu/gc_11_0_0_imu.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_0_0_imu_kicker.bin");
- MODULE_FIRMWARE("amdgpu/gc_11_0_1_imu.bin");
-@@ -69,8 +71,18 @@ static int imu_v11_0_init_microcode(struct amdgpu_device *adev)
- 	else
- 		err = amdgpu_ucode_request(adev, &adev->gfx.imu_fw, required,
- 					   "amdgpu/%s_imu.bin", ucode_prefix);
--	if (err == -ENODEV && imu_in_ifwi)
-+	if (err == -ENODEV && imu_in_ifwi) {
-+		info = &adev->firmware.ucode[AMDGPU_UCODE_ID_IMU_I];
-+		info->ucode_id = AMDGPU_UCODE_ID_IMU_I;
-+		info->fw = adev->gfx.imu_fw;
-+		info->ucode_size = IMU_DATA_SIZE_BYTES;
++void psp_v15_0_0_get_fw_variant(struct amdgpu_device *adev)
++{
++	bool alt, preprod;
++	u32 val;
 +
-+		info = &adev->firmware.ucode[AMDGPU_UCODE_ID_IMU_D];
-+		info->ucode_id = AMDGPU_UCODE_ID_IMU_D;
-+		info->fw = adev->gfx.imu_fw;
-+		info->ucode_size = IMU_DATA_SIZE_BYTES;
- 		return 0;
++	if (!adev->reg_offset[MP0_HWIP][0])
++		return;
++
++	val = RREG32_SOC15(MP0, 0, regMPASP_SMN_C2PMSG_63);
++	if (val == 0xffffffff) {
++		drm_warn(adev_to_drm(adev), "Unable to access regMPASP_SMN_C2PMSG_63\n");
++		return;
 +	}
- 	if (err)
- 		goto out;
++
++	alt = val & PSP_V15_0_0_FW_SIGN_ALT;
++	preprod = val & PSP_V15_0_0_FW_PREPROD;
++
++	if (alt && preprod) {
++		adev->firmware.sign_type = AMDGPU_FW_SIGN_UNKNOWN;
++		return;
++	}
++
++	if (preprod)
++		adev->firmware.sign_type = AMDGPU_FW_SIGN_PREPROD;
++	else if (alt)
++		adev->firmware.sign_type = AMDGPU_FW_SIGN_ALT;
++
++	dev_info(adev->dev, "PSP firmware: %s signing, %s part (C2PMSG_63=0x%08x)\n",
++		 alt ? "alternative" : "default",
++		 preprod ? "preproduction" : "production", val);
++}
++
+ static int psp_v15_0_0_ring_create(struct psp_context *psp,
+ 				 enum psp_ring_type ring_type)
+ {
+diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
+index ebd612103526f..081be8e8268bc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
++++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0.h
+@@ -26,5 +26,6 @@
+ #include "amdgpu_psp.h"
  
+ void psp_v15_0_0_set_psp_funcs(struct psp_context *psp);
++void psp_v15_0_0_get_fw_variant(struct amdgpu_device *adev);
+ 
+ #endif
+diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
+index cf3d2997fff88..f7fd1de3afea7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
+@@ -55,6 +55,8 @@ MODULE_FIRMWARE("amdgpu/sdma_6_1_1.bin");
+ MODULE_FIRMWARE("amdgpu/sdma_6_1_2.bin");
+ MODULE_FIRMWARE("amdgpu/sdma_6_1_3.bin");
+ MODULE_FIRMWARE("amdgpu/sdma_6_1_4.bin");
++MODULE_FIRMWARE("amdgpu/sdma_6_1_4_l.bin");
++MODULE_FIRMWARE("amdgpu/sdma_6_1_4_p.bin");
+ MODULE_FIRMWARE("amdgpu/sdma_6_4_0.bin");
+ 
+ #define SDMA1_REG_OFFSET 0x600
+diff --git a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
+index c92c5fc59aeb9..cefb8d739faf8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
+@@ -31,6 +31,8 @@
+ #include "vpe/vpe_2_0_0_sh_mask.h"
+ 
+ MODULE_FIRMWARE("amdgpu/vpe_2_0_0.bin");
++MODULE_FIRMWARE("amdgpu/vpe_2_0_0_l.bin");
++MODULE_FIRMWARE("amdgpu/vpe_2_0_0_p.bin");
+ MODULE_FIRMWARE("amdgpu/vpe_2_2_0.bin");
+ 
+ #define VPE_THREAD1_UCODE_OFFSET	0x8000
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
+index 870534b7cf46d..bb6c90c280248 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
+@@ -62,6 +62,8 @@ MODULE_FIRMWARE(FIRMWARE_DCN_351_DMUB);
+ MODULE_FIRMWARE(FIRMWARE_DCN_36_DMUB);
+ MODULE_FIRMWARE(FIRMWARE_DCN_401_DMUB);
+ MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB);
++MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB_ALT);
++MODULE_FIRMWARE(FIRMWARE_DCN_42_DMUB_PREPROD);
+ MODULE_FIRMWARE(FIRMWARE_DCN_42B_DMUB);
+ MODULE_FIRMWARE(FIRMWARE_DCN_60_DMUB);
+ 
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
+index 31d5f8c265c0d..b673e8d37f293 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.h
+@@ -61,6 +61,8 @@ int dm_init_microcode(struct amdgpu_device *adev);
+ #define FIRMWARE_DCN_36_DMUB		"amdgpu/dcn_3_6_dmcub.bin"
+ #define FIRMWARE_DCN_401_DMUB		"amdgpu/dcn_4_0_1_dmcub.bin"
+ #define FIRMWARE_DCN_42_DMUB		"amdgpu/dcn_4_2_dmcub.bin"
++#define FIRMWARE_DCN_42_DMUB_ALT	"amdgpu/dcn_4_2_dmcub_l.bin"
++#define FIRMWARE_DCN_42_DMUB_PREPROD	"amdgpu/dcn_4_2_dmcub_p.bin"
+ #define FIRMWARE_DCN_42B_DMUB		"amdgpu/dcn_4_2_1_dmcub.bin"
+ #define FIRMWARE_DCN_60_DMUB		"amdgpu/dcn_6_0_0_dmcub.bin"
+ #define FIRMWARE_RAVEN_DMCU		"amdgpu/raven_dmcu.bin"
 
 -- 
 2.53.0
