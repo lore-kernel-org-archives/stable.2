@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159110;
-	b=W3X6A5fvTME7LJv8d+Ag/tS/6g3DSzFVOWjHkQPm8Cf+pMNVflL8mTTOEUiYW+FFxWoj
-	 EtoTesyrXp01X/piqT/is8+NEhg4HayeMP1chDiKUIHlYiHxRJDTGt2D+hRZNhrrBcvnV
-	 dxwPRzBxeCb57sdoZw/P28wDizXSY/mtjUm3WAgVjc3G5PcFx+zzLsF5zDGurptBN5G5F
-	 JS3vv1kDYNxQ5vL4Dvlx2Q62bJ5103xwEV1Lylth9LbvP2Oll08nlJCERzsr1TdbUm6Z+
-	 RVmVsAGLPCXC7ofhDInurPpO/hH2Wrx04ZlVETO/bNjLfwQ2XL8xQl3l4I/QitzJ6pg==
+	t=1797159138;
+	b=O55ZwaR6dXpBHWyqGDyNhTeFOvA3ZKPwUUJJ2HQarSRQDUIPeXSpZkkCiErEVZ5mYoSR
+	 kvbde/B+BAJ3Zj/thAlPeHx1MUZX7sHc9PGVvxvQHdbmGZF8fZzFjjXlBEKpCJEbVVD3L
+	 0Qp2qh/Mn1bWUi3EpgJi6MmsP98NEtfrtxntQRJtIdTqdYmEPQo79M9T5mW1KIvtpWYCb
+	 yIQrGHIm0Ax94aAqjk7RfaAMzhgAazQUeuIc50E9aNMMogeGEgbGi+xhPKi51Im9aGuVB
+	 MMKPhbs7Me3wT3Jon8XPBQiNJA9qa9l525TRC1KihnnqUc0Yh9P86H+qV+EQ1VrVI9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZVxR7p+FpqPD62ISACus4/7KdEBZdkoREeFD0ZfKpTM=;
-	b=GfxmixghYqjXn5v5DDbEHI3SZ9hFcVXejECTYhKG+hyt9uxwgLEE5WM/5J8biAEXsj6k
-	 cNidJcdQ02N9Q/IVPp+rqfhNBD/Q19ubOwilk8roV6iGGwhPKEh4AjoRg6FvOZjGGXgG3
-	 sRGLAc8/bYesV+zv2yyM3ZCQd34eJD4RSYIikY67inuvAW9ywISH6+wTwnmE+zXw20jU6
-	 CP3OUH5eDq2dz7HalTUFYrSGT4gAUhnWquTA3tUYW3XP5j9grqftRu+6nyG0tTcSNr50H
-	 5hPw4AquMB5zWWZLm74xgvG4oZt9OKqJztlEIKgVW3HCILS8SU5oaXUdRbT3iI5Vg9Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vrSib3g5EpghayappJjS8QjrukZljeYl4wwOpSpAhyU=;
+	b=LOShJ7/JGOgH2bcvUZWMUcpSL82kVI0+Ch9OVrs4WQutWTUBifAc1kvR7N7evE0VizhA
+	 CEIeusFlLteKC+ShvhsORc3qwDRqxHacyrkTPAGXtjDsLcPIFMSijNVueMi6eKMinhV4X
+	 MyWEtmELYmVoLW8DxmADG0DoS+QYZD60xAX3KedczUhyQ2luWfkQZDW4dl8HbLpELotzW
+	 oAAjW6qKrScXzXiYNRtCU0OWi+nc/yZ/SRQSZt+R3Bz+8qQiuvlpT0QFFwiMiXp78ZZhd
+	 QwcOgdFyQJGItuROLW5nbQIrTdggDYd+8uWvR/1Sqjz3O9PJ1mcBzxYWR8xKAfMvX9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uQcBFUZ/";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsowCoDj;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF73606A329
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF73606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8937606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8937606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uQcBFUZ/
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-385c497bf94so5230433eec.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:51:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsowCoDj
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38190551625so3610102eec.1
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159108; x=1797763908; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZVxR7p+FpqPD62ISACus4/7KdEBZdkoREeFD0ZfKpTM=;
-        b=uQcBFUZ/kiURuNt6BY93D1C6aUisRt4VjfbeDV0V7Po2E7177lAJpofhF+ITKW2Gl7
-         rrREG96HxxORDHxXuhFY2/8Vk2bU5jnmeIaE2tW4enPK7HzHCEM9HMNOlXwEDeGfb4gy
-         LOSVniVAhf2vd3zxGF+y8d3zELzVfB6KB3ybXpDDMSU3SW0xppfbAlxpyHtLPrbqpGlZ
-         8M3gD5BXCtyjkrDbesNVve2FmfrpV6ps/ZcjzPKE3fAAYHg8bi3VnB+G9TOZ1WbQpFtN
-         4dPINqvTmZ5ofq3Onuz/pmjAe76uNIPVShdOOxv6MeAaUFWjVV9Ir5GPZ85NsZkJTsA7
-         KrdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159108; x=1797763908;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797159137; x=1797763937; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZVxR7p+FpqPD62ISACus4/7KdEBZdkoREeFD0ZfKpTM=;
-        b=uJec1FZ3uk7aPqJ958RsmMhU7ZGOYMfXSm55ExnAE921OprQkN8k+lQkFMuF3Ef67i
-         Sx5+yjq95y6RSGUE1K0uq5HLluRKuJEzzMAjtkLa93NKWjOhqf6SM0VeiLx+5TPrUIrH
-         +ysGz3Ls35L+EA1et+zvAWNnW8Yu8iHrXYVZkUJI2QUkw2qJu2lpPPnurQEOhdhYWfkd
-         k1xA24d+zrD7snqmBeD61s+fpApjV0t7IZghL5olqSI/JfyMjhvtSDDUr8PsUT3WX6u5
-         mOkGUKBSftrtekKE/cUHDVVeERn1KTWrOGJe8prfMq/ZfD3EDxA2uUP/5L4BQKYnldaQ
-         d6Qg==
-X-Forwarded-Encrypted: i=1; AL+hErEhyiK+5zFKOVa9wXfEY9bXKgl1F2T7ift4yPG6eHAIBBSC1BalhLVQhPfmpAzVrxCWbmTrkKQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vAdNJNQsD4I7i42CE5ZkrF50qPjqvzYSbRcqF1yVG5DSnSDJm
-	RYtUcsw434zu5xVZGyc9mFH7UxzzFegn4GhB+9RQNvvy+JUf0V151JJh
-X-Gm-Gg: AZFdTZfJLdM6EFoj43Vd9BhCZTt7Xk/X7EFT4WhRx77rxu/YstiO7YQgCLBvZpPpo9N
-	HlbuSuWpAhVjEikGAI1Fz7NQglc11LCodMRQMgDFWACB1qveb+mO5fujP2RYfl4j6eMSIhwow1D
-	qByCY4QHzY7rpVK+6DZShpX5fhzu+x3NlSH6bb43izy5OY4BltxOm2X8pWVyXBWYyg/EwUWpfuN
-	NHj1/hpKJkMRSm/j5eQGaEvEbXdO0Y6QnX1dR2gdP6dMlDCGXQO/as7YbruwPuXjm3/qb46nmVf
-	rz/kOd7ix7d5ixfq+p62362eP/EAhYgr8P0NVSv13Aq8luLxyIJW31ukAlxrXsaZsaus9aR2T06
-	WRWh1gHK1imPHdBff1BgjOOxVzQV8IWD/DGnu0K0OnHjl6jPjZvEyKGHL2rFhjS5JTvej1IeYgp
-	Ioabx+WELwdatxAyMUsXuop6GcFb5+22V5JTkZP15CCeGo/5yedHqONcaL2N+4oCufrBJRnPZh+
-	djyU1nXq1e5i/ZMEFDIiRHT44pKjygYPIkvE1NtWdWDMGp26VnregLfMuNGQV56TVmA4mt71zLt
-	AOismO9DFioCPjOo39tML40g/zxKjJmOAXEcVggq
-X-Received: by 2002:a05:7300:640d:b0:387:55b4:75f8 with SMTP id 5a478bee46e88-389f6400d81mr5067772eec.39.1797159108181;
-        Sun, 13 Dec 2026 02:51:48 -0800 (PST)
+        bh=vrSib3g5EpghayappJjS8QjrukZljeYl4wwOpSpAhyU=;
+        b=bsowCoDjZYmIiQJvQFbvebzeBcuZWHMe3Fo33Z23kGeWz9L3qWrfLHHlmvkj3Z6ADe
+         dE1sYMgTDxG9Rliz0ztOLJl+JacwA7KFvLRWpNA0+JvpWfYbW5Pf2d9Jz2r6z4R8Gqm5
+         +vHQgGCgLv8rvxzf9S/6w005vpajnKMlQBctCDiZBm+xJTcoHaKJCcCuUT/nvnTnKlQy
+         Dw+mtxMTHzh3dBmi5sC4AM01HvMPH+sQ2YInJxy3id5IOqscANocjS88pT+S7rqa48oh
+         vRPhXaOr/oofFI+M4vbyEo6BXovfMUGeBMBbot8x6zbCrTK5/2aRE/Q4BaBZbmfEk7qS
+         KXCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797159137; x=1797763937;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vrSib3g5EpghayappJjS8QjrukZljeYl4wwOpSpAhyU=;
+        b=Hmpj75hYfLF9yLNL25AOPPy0XmdslsvpFej4hTWPeH0Z8g4yjjZBLTTk2BYpbtZXCg
+         rPU0o5bgQ9o/bkB3q4vYTbgW4rzLb9gbqtGe6efaygnM/ytBaeqCpo/PrKig3yLpZqNB
+         Luv5fTfVqCOduyntM16uSuGLUDITzpytxsAHCoL3GyrNH6CNlRt0FEZyI9xDyqcCYh3H
+         zFNX2FqARyzOmkHNenLIYVCkyPqDZcb2MDwZyCm8tAZo0i16imZyjykj2jIgMefpxzZy
+         +e38rn3ZthfAiKqV+6oAsrK7a+RZaADqPVzNCRit72N7KVN90tKPjgxGzkqcUS/XLilx
+         Izfg==
+X-Forwarded-Encrypted: i=1; AL+hErGLQEzAl8eKRcMxNCk47B63VrzRHGh4IVqeccDrMnZXAXHDLNMRv75dolvyhCq7KMa7zVKXwhs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaP9TvoAn0dJwmLW+V4PifE+7e5eqWgadKsJXArrTdLfzXZJ43
+	DzFl97oeOv4o0PPY93LP+X67UEO5AA/VR+z8TYmugu48RzAXS5v7jgNe
+X-Gm-Gg: AZFdTZcyxyfka8JkzU29s3JBrU/0S5OGlHb6Rg/c65dL5Yp+O0Jcnv0FylZ/7r/2gW2
+	cnRCvMRZmo/sTSm5eTKs5a34LEn8XBx204g/XwmvSQM/jrFbgI9TCZfovyLNKK5wxgqTLzx1XXV
+	THQnnUE/IE4UOJhGhkcLLPZecgNLS1zTUeGBCFxTjl+7ASqrAiyVqrK0yXcUrHlrnKbdsPep6nn
+	tyisj4Zdxoek1p3jZsk0XxhkMzPOfCPl/KKzMbWYMYPURH9Z7eInThzHkMoNGrvF4VrUF+hKgwM
+	DU0j9sdMf+ulqiENXbNlTiniLTR6IsUqdBwtJ86d677zDl3etBwGVFZ3xD8+lX9uUVob26bg521
+	wttYAuKPRGVZ7Fh+Pf/lDR2cV0p9sF7+BehBKMZB4YCb1DnyBSRiuQ/jKjAJtH2unrYw108fXgq
+	7sWo4cONGql/rCcokun99gtc7o/2MUkL8znR0H/H3idACoirMkpORYcCfmb3fpHgffroyRnnJq0
+	bi8U9FxIFieIu2/JflIhYNVX7Fvmv2mqh3cwbIxVq+/Jk5Jqd5GJL2K4XlCQmY1NplMsgH8Q3ZP
+	dzeQX5pDmjvxhTZBiZeXrV9NTCLcDnZUz98W7pv2
+X-Received: by 2002:a05:7300:8188:b0:389:e4cf:5cf with SMTP id 5a478bee46e88-389f63e89acmr5620962eec.19.1797159137015;
+        Sun, 13 Dec 2026 02:52:17 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm31019074eec.18.2026.12.13.02.51.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dcca8sm16620173eec.20.2026.12.13.02.52.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:51:47 -0800 (PST)
+        Sun, 13 Dec 2026 02:52:16 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: jic23@kernel.org
 Cc: dlechner@baylibre.com,
@@ -85,10 +86,12 @@ Cc: dlechner@baylibre.com,
 	linux-iio@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] iio: humidity: hdc2010: disable automatic measurement with a devm action
-Date: Sun, 13 Dec 2026 10:51:25 +0000
-Message-ID: <20261213105125.235354-1-vineet789thakran@gmail.com>
+Subject: [PATCH 1/2] iio: light: gp2ap020a00f: fix the lifetime of the scan buffer
+Date: Sun, 13 Dec 2026 10:51:47 +0000
+Message-ID: <20261213105148.236017-2-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213105148.236017-1-vineet789thakran@gmail.com>
+References: <20261213105148.236017-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,99 +103,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hdc2010_probe() enables Automatic Measurement Mode and then returns
-iio_device_register() directly. If iio_device_register() fails, probe
-fails with AMM still enabled, because remove() is not called for a
-failed probe, and the sensor keeps converting at 5 Hz with no driver
-bound.
+The scan buffer used by gp2ap020a00f_trigger_handler() is allocated at
+the end of the postenable callback and freed at the end of the
+predisable callback. This has three problems:
 
-Register a devm action that disables AMM as soon as it has been
-enabled, and use devm_iio_device_register(). devm releases resources in
-reverse order, so on remove the IIO device is still unregistered before
-AMM is disabled, and every probe failure after AMM was enabled now
-disables it too. This replaces the open-coded cleanup in the
-measurement setup error path. Drop the now unused remove() callback.
+- predisable returns early if disabling the trigger mode of a channel
+  fails, so the buffer is leaked, and the next buffer enable allocates
+  a new one.
+- predisable runs before the IIO core detaches the poll function, so a
+  trigger handler that runs before the detach writes to the freed
+  buffer. The driver does not restrict which trigger is used, so with
+  an hrtimer trigger, for example, the handler can run at any time
+  while the poll function is attached.
+- postenable runs after the poll function is attached, so a trigger
+  handler that runs before the allocation writes through the pointer
+  left over from the previous buffer disable, which was freed.
 
-Fixes: 0115a63c9993 ("iio: humidity: Add TI HDC20x0 support")
+Allocate the buffer in a preenable callback, which runs before the poll
+function is attached, and free it in a postdisable callback, which runs
+after it is detached. The IIO core calls postdisable even if predisable
+fails, and also if enabling the buffer fails after preenable succeeded,
+so clear the pointer after freeing it to avoid a double free.
+
+Fixes: bf29fbeaa13d ("iio: gp2ap020a00f: Add a driver for the device")
+Fixes: a305b0c9edd2 ("iio: light: gp2ap020a00f: fix iio_triggered_buffer_{predisable,postenable} positions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
-    HDC2010 hardware.
+    GP2AP020A00F hardware.
 
- drivers/iio/humidity/hdc2010.c | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ drivers/iio/light/gp2ap020a00f.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iio/humidity/hdc2010.c b/drivers/iio/humidity/hdc2010.c
-index 82d68987556d..5b3676fb417b 100644
---- a/drivers/iio/humidity/hdc2010.c
-+++ b/drivers/iio/humidity/hdc2010.c
-@@ -248,6 +248,14 @@ static const struct iio_info hdc2010_info = {
- 	.attrs = &hdc2010_attribute_group,
+diff --git a/drivers/iio/light/gp2ap020a00f.c b/drivers/iio/light/gp2ap020a00f.c
+index 773bd751c4fa..5654bfef11c2 100644
+--- a/drivers/iio/light/gp2ap020a00f.c
++++ b/drivers/iio/light/gp2ap020a00f.c
+@@ -1414,6 +1414,17 @@ static const struct iio_info gp2ap020a00f_info = {
+ 	.write_event_config = &gp2ap020a00f_write_event_config,
  };
  
-+static void hdc2010_disable_amm(void *data)
++static int gp2ap020a00f_buffer_preenable(struct iio_dev *indio_dev)
 +{
-+	struct hdc2010_data *hdc = data;
++	struct gp2ap020a00f_data *data = iio_priv(indio_dev);
 +
-+	if (hdc2010_update_drdy_config(hdc, HDC2010_AMM, 0))
-+		dev_warn(&hdc->client->dev, "Unable to restore default AMM\n");
++	data->buffer = kmalloc(indio_dev->scan_bytes, GFP_KERNEL);
++	if (!data->buffer)
++		return -ENOMEM;
++
++	return 0;
 +}
 +
- static int hdc2010_probe(struct i2c_client *client)
+ static int gp2ap020a00f_buffer_postenable(struct iio_dev *indio_dev)
  {
- 	struct iio_dev *indio_dev;
-@@ -284,6 +292,10 @@ static int hdc2010_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_add_action_or_reset(&client->dev, hdc2010_disable_amm, data);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * We enable both temp and humidity measurement.
- 	 * However the measurement won't start even in AMM until triggered.
-@@ -294,26 +306,12 @@ static int hdc2010_probe(struct i2c_client *client)
- 	ret = i2c_smbus_write_byte_data(client, HDC2010_REG_MEASUREMENT_CONF, tmp);
- 	if (ret) {
- 		dev_warn(&client->dev, "Unable to set up measurement\n");
--		if (hdc2010_update_drdy_config(data, HDC2010_AMM, 0))
--			dev_warn(&client->dev, "Unable to restore default AMM\n");
- 		return ret;
+ 	struct gp2ap020a00f_data *data = iio_priv(indio_dev);
+@@ -1451,10 +1462,6 @@ static int gp2ap020a00f_buffer_postenable(struct iio_dev *indio_dev)
+ 			return err;
  	}
  
- 	data->measurement_config = tmp;
- 
--	return iio_device_register(indio_dev);
--}
+-	data->buffer = kmalloc(indio_dev->scan_bytes, GFP_KERNEL);
+-	if (!data->buffer)
+-		return -ENOMEM;
 -
--static void hdc2010_remove(struct i2c_client *client)
--{
--	struct iio_dev *indio_dev = i2c_get_clientdata(client);
--	struct hdc2010_data *data = iio_priv(indio_dev);
--
--	iio_device_unregister(indio_dev);
--
--	/* Disable Automatic Measurement Mode */
--	if (hdc2010_update_drdy_config(data, HDC2010_AMM, 0))
--		dev_warn(&client->dev, "Unable to restore default AMM\n");
-+	return devm_iio_device_register(&client->dev, indio_dev);
+ 	return 0;
  }
  
- static const struct i2c_device_id hdc2010_id[] = {
-@@ -336,7 +334,6 @@ static struct i2c_driver hdc2010_driver = {
- 		.of_match_table = hdc2010_dt_ids,
- 	},
- 	.probe = hdc2010_probe,
--	.remove = hdc2010_remove,
- 	.id_table = hdc2010_id,
+@@ -1487,13 +1494,24 @@ static int gp2ap020a00f_buffer_predisable(struct iio_dev *indio_dev)
+ 			return err;
+ 	}
+ 
++	return 0;
++}
++
++static int gp2ap020a00f_buffer_postdisable(struct iio_dev *indio_dev)
++{
++	struct gp2ap020a00f_data *data = iio_priv(indio_dev);
++
+ 	kfree(data->buffer);
++	data->buffer = NULL;
++
+ 	return 0;
+ }
+ 
+ static const struct iio_buffer_setup_ops gp2ap020a00f_buffer_setup_ops = {
++	.preenable = &gp2ap020a00f_buffer_preenable,
+ 	.postenable = &gp2ap020a00f_buffer_postenable,
+ 	.predisable = &gp2ap020a00f_buffer_predisable,
++	.postdisable = &gp2ap020a00f_buffer_postdisable,
  };
- module_i2c_driver(hdc2010_driver);
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+ 
+ static int gp2ap020a00f_probe(struct i2c_client *client)
 -- 
 2.43.0
 
