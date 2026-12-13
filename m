@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199444;
-	b=oMCo0F0AB1vodgPlm84hrSMtV9aJhW6PwMyYRW24PUwb8WOH3G8HEmjBx4Q7esKJExeZ
-	 iBSMaKSkquuk7nwSMGScjIyGiLntHNx7MBVEPnmjw1BokUn3101YuMx4bfpIMbZBzKVSF
-	 yrvT8ATkGBGjnLj8jWOgxC2e92g5Y9M8bJHnPQ552jGhd0Qo0FmMaX1/YtnGh9MbgiXU7
-	 +M+zKsngtqJoHRNNsrUiLKcXZz7YzyE5o5we4UWNkA/H+CT/PdtlGNWLeTo77sBn16C9Z
-	 xI8UxVoAjbSPLHmzCy1vyzKvEJxfsjtck9F77m4WM3kIUU+e6jks3LyDa6LY8YuNjuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199444;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-	b=Be8bj4IzdLR+WGapwTFsfeXwsWW9Clke5JjVbSb/OjJbKdyI2sc+gnE444+lZ5tVnFDE
-	 0/Oh95uIckFmoYNdgri5fGxwxOEpo3ajZNkQAo46cN7crH/uI6rqmbKnMONoLjnZBhFuU
-	 ghOxp71v/m6Ksq5bfqZb0Gbg+/1dz/K1QturLRzJaFAdUKzyRyg8tUNbFY+JLPfp0/Vp3
-	 WyBh4y4m7NXsxKv6NQr2dQBygDvpUP3sYNk3V2jc4Q8xbbL9fYW02HE+ybsTdeE4nln6l
-	 dbxx+CejZvX17h/4rf61OwmAXa636jhPgyQ8m9i9P6xc3pp0lH7gZSKZmUfmi/MJaew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ;
-	arc=none smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797200730;
+	b=qoKqxEPfZ1LajnHSQV9Qi/AbEsi7Jy6qJ00HDid8CTi97b8k3FoFZUQ5axTH6yGEDCCv
+	 KcgAaYanNFCiFXNitE5YTZZq1ARoWIBldQlqEjdcyzzkuf+LX/PNuwrw6q3NxJD6aj3F7
+	 ZbPG/n99+5oF1FQs4ksJZ41zgAub76MzqtEOJ+DiV9AX+RODkJZowzBzAgrwzMX1tKDz7
+	 7Lmfv2d7tHp6lriBIxRd8kV3kSdqGwma/2PZ7YZ+yfrO9ac3/k89Z8eFH7T4MuWGDS6Xf
+	 6AW2jIjZrUpmP1Gm3k5TvjHM8uh3P1dLEZxK3dTMO6F6l1eUVuOoXlRz0Sb3hjp9Q7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797200730;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
+	b=RPdE7HxkVPuArpdQW0myfkOqVupw8b0DxlprG2hjA9Jj5nPz1ozPJn3Es+uUmYWUyikX
+	 n9h/TtgJVHe6CbTpmPCemDqsB5lsiToQmXP5EikDZ4TyErWHfzoKBYuxl2JVpcnXNZBLE
+	 SYXghItUFG8wWW4CyZyL5wvxD2ejHV96EmyZSPg7S0eHS+vNOcZz0iGYfqE9UWfyKfKl3
+	 gplpurI1m1CUd7YexFwNko3UJtNpFqRLerTWQcI8NG1nlwKRuYCih12wjMEODeef/0O7f
+	 CRh4n5Gy5ip4bjTeNQTyRRixF0vympTeAq0hV2wEuqH5dWjW+YsPtYKwPPANDe4PPiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsS5Mgbt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17143606A31D;
+	Sun, 13 Dec 2026 22:25:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsS5Mgbt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797200729;
+	b=spTIFQsMroDZaysmE+RR9FhXdGqAAt4g8wxA78zFS9Q7vjov3OAsuI2WFNecfgCXtJNx
+	 tTeGRCDLUTuBVgFkAkKANZvY3eX6WVZfnJnMBw65jP759mL/lseB+HDFSKsmKHUutq6Xc
+	 xeLW9wjAkUR6oYaDAMKk6V21AKga47p1PUPrBPXZE8TKS2ZjEl23iAyRN+vRRtR8ZZg/I
+	 ehiXb3G1Gbv10Ji7DM7ZHBSMNnjpQq93Ey4oK8lkzcPV2wwvLVIAPT24qkVwwgiQloCqk
+	 1e9hGqp/fyYqXPM1zDM2r5D/DA+5e0iQvyGUMQpUON9wSdmtaoZHl11HsFCO/komV7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797200729;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
+	b=1TVqFzb9kCxATxp8oLJrcnPMN6LX+bqJaXrNW2p3O4OVrLtiQTVPLEYB4Ld7qjlaeokR
+	 +vT9HdzK3bppgk/fltAv41o8ivUVVl1XEoW0OE19UoB/txuXbS97epMdMk7hVuluPeORA
+	 erEVkpZyFQiwSCsWx9TntkJzsOn4FK8g68c43gNPW906lBuL1Tr32b0NrtBDEAY5FvuKD
+	 2jv/qzQcPCzbX96ywLUF/iblq7h40zBdEzdaWQCtFtspfboR2vGy1/S1UsKACCSqalhC9
+	 fKmfrZmWZED9LZIfokcLmPDxnHFlTg7jBIPPxT91N6XhTxncBgLExZyap2zFta/nmHQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BE3606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8BE3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zdujdGWZ
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71c451c1efeso2032572eaf.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:04:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797199443; x=1797804243; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-        b=zdujdGWZfPXplAxMzLOJiiSXyPnkQM4aKPTKuzJuoF5diqTXZ+m6Cp/TbzAoyxEYET
-         2QhXtJ3x7nsXuS0oZWtuLANzmHz7BNIl0sakzSMGoGaBL/7OHbiOeWMsZA2/f/BnyCIJ
-         PBVXCGIhoRRjuMxI2xGJpXw9aG00xZkaKF/lTssVcL6Rjr+buQq933z82GPnE4bTjV6v
-         Jefz8n10NzJtY0Ym5nxqk4XPtI2Q6TjFNfFj7N8noHb49L13D+mbQRdd3yw/do29ncCc
-         jUokgqXotJLdEOafIWMjWoDOUxUx9zlYD1ujxOrLSPlO3Ext2UC95vxLS7eEkRSUwxAF
-         bg9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199443; x=1797804243;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I8HMV57WYb3iLfn7EeFGS9j0NKLvmVYn0yN4HXQhAic=;
-        b=NBQbGCYRvoAOBxX8z1KZkODupxBLI823LWFxaUN9ErLMS+9BosIOpOcRcXEbuYTr+P
-         K2MF4Js2uSUzPWjCyl91dfC4srNI+a8c7cD7ZMeb5Hq6Qp+9lvyn79w19TeA3kh8wCOk
-         bncC6SkN/XQ04aPbhqgn6RJm72w2YzJJKnpniW6afSSwJPdAWtRcKqq/AMw2kfKq88c/
-         akpsnVrMPogrHieXzZpLSVmyAAmWvgpCUEdVOQuiNmUlWvSINtmr2aecQa9ZJFCut/x0
-         hLjc1eY3rOI7JPQEMD78F/7wluW/dPI10EXde4iBwN1KdrX5GgViMJzNz5uNbmHkwgLc
-         p9Qg==
-X-Gm-Message-State: APuU4Z+BggRb/hVnBgnPheIAe3Z+2SSWIsJyzchSuhrv4dONZsFWe5tK
-	XljaoTmvCdhqgzapdFjxZ1HsAEuONMad0VfpIVYaUfjM2qPSWCK1lG3CmCGQALIpnyke7QCJ0xG
-	iqGYZdRc=
-X-Gm-Gg: AZFdTZflJ0RHSHd0q/Y5cy3ZbjJSi7c08nOqbPwp6s08oTWaMBdFTDn3fS+Nm6ivbsX
-	ZlevvReXyYhzyn4bO1mVEhzOpm//YpIxqPgwBUMRzr4E1GDAM2Ke/s8/nMyiHIveGIwQG+Zwp9u
-	SmW+zCISLjXwnoDRRttEuj6Mnr0t1P8Fi6eGQtA2d/GSP90gfPDHwH52dp5XBOPOgzP2eoElvzy
-	bEH6me7UyYxxISX9ZChlbugBhmMLPPX7G7eO5z3gVbU1+hu5+SDrmf8DUfkLyn6PAPUc9bvCITu
-	7Fg8QaT5dTWsvsIgKJomTVLn2N+Ma60YjDm0RFdW0MqhS/LaDG8b8z1PgPHRH+qJEhoFx2CPT7d
-	4IfooovKwQ4/dUBqABQooaT2HAyFb+9VxXwya0nBH7gpnktwz2RXN021RBH4Qxpqz2YMXdvVyQ7
-	RFG4MSNvx3jGDetNBo5I8FmBanH5CdrcqKtkqNZXAYFMKwYtkZ8xaolUOkjs4ut7QOA8ia1yeoa
-	b07s/pfLwFYwhcaaYULJjp6q1r9z9IGJQRGszbVpUoDZJmCj7H5Euaf0JZtQXPitWND2UQu60X1
-	/N/9PVCPR6tXIn1TfNZurTAGXmENe2tmQxCQCljtyLGwpujYaLQdtaoSGk/55B67jWnSUGMzZDX
-	UD7hAh/CBHDlXXPItIcjb7j4EJzYineXS9Kan
-X-Received: by 2002:a05:6820:310c:b0:71b:16dd:fc2a with SMTP id 006d021491bc7-71c623b6a2amr4736759eaf.50.1797199442826;
-        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dc3fa77sm5871865eaf.10.2026.12.13.14.04.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:04:02 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 4/4] io_uring/rsrc: don't coalesce folios that don't fit in a bvec
-Date: Sun, 13 Dec 2026 22:03:54 +0000
-Message-ID: <20261213220354.2621924-5-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261213220354.2621924-1-axboe@kernel.dk>
-References: <20261213220354.2621924-1-axboe@kernel.dk>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DE931F01562;
+	Sun, 13 Dec 2026 22:25:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797200729;
+	bh=AkVpSUrPgFGwPYvWXHmDiwJ4/sZjjC0CmTKrn/kuIEs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SsS5MgbtWr50ICHQAtMuvtIhzYeSSiiWt0r3XEhN80i7wvm1+TCm1fdc3SE5GS9SZ
+	 GbZNIoS5GrPcbbn+3uWgFhJfJBCPJph5y+KJmKYpLov1wdb7GwhaAzUtuuvaLoalUI
+	 mULsAK6f5UTR8M5+jB/IcE58QuiJWvRG5W9rI3StjY8c73aoFiv+D+Jd54b3KeV4nx
+	 ITaypAID6GEOROBTyc2zXXoLf72p2Q8r5IELTLJqo6Qvk4ICuwxMQOr9CYTFi3+WVr
+	 4SOBM99TOjYIcnDARpMI7cw5AI8WbEKiGXd42O1PUN/rCGTvrRdZ9cIWJC6Sf1NbWH
+	 Ff0i3fNCdBTcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 954825371A;
+	Sun, 13 Dec 2026 22:25:28 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Sun, 13 Dec 2026 22:25:26 +0000
+Subject: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,63 +83,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDQAxG4atI1g2YqEW8inTh6K8NlKlkRATx7
+ g4uv8V7JyW4IVFXnOTYLdk/ZsiroPE7xAVsUzZpqW9RqTjU7NuvVZGZLcK5DhoaBRRtSTlbHbM
+ dz7KniI0+13UDXamgTGcAAAA=
+X-Change-ID: 20261213-b4-rtl8211f-iner-4b2b52ee2e80
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Florian Fainelli <f.fainelli@gmail.com>, 
+ Karl Mehltretter <kmehltretter@gmail.com>, 
+ Clark Wang <xiaoning.wang@nxp.com>, netdev@vger.kernel.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2737; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=okDQhpouCbzQkpwNNZ5nMlSh6bBriHBjBQOGixpQIzQ=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNny0uGTX4qfUMtMfZQtliKSIKARWvppg9jUaZzCF8LTD
+ 2lNe+HcUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACaSnMHwhyPh8+7fmb/Z/b56
+ R0yvSU1cyPugwDv0WmjaRPW48kzpEEaGfQ8iozzDfM7PSPSaqRvC9unPW/6tUmH8fTf9dklFJYZ
+ zAgA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream.
+From: Igor Velkov <iav@iav.lv>
 
-When a registered buffer is backed by huge pages, the pages of each
-folio are coalesced into a single bvec, with the offset into the first
-folio and the length of each folio stored in bv_offset and bv_len. Both
-are unsigned int, while the import side works with the full 64-bit
-folio_shift.
+rtl8211f_resume() writes the saved interrupt enable back only when the
+PHY may wake the system, to undo the PME-only setting of
+rtl8211f_suspend(). A reset of the PHY during sleep clears the register
+as well. With MAC-managed PM phylib does not program it again:
+mdio_bus_phy_resume() returns before phy_init_hw(), and phy_start()
+does not call config_intr(). stmmac does not call phy_init_hw() on
+resume either. The link interrupt stays off, and phylib, which does not
+poll a PHY with an interrupt, never sees the link come up.
 
-For a buffer that starts 4G or more into such a folio, bv_offset is
-truncated and fixed buffer IO goes to the wrong place in the folio.
+On ODROID-HC4 (stmmac, RTL8211F with an interrupt line) this happens on
+every resume from hibernation: INER read with SIOCGMIIREG is 0 after the
+restore, and the interface stays without carrier.
 
-Since the 1G cap on registered buffers was lifted, bv_len can be
-truncated as well. A buffer that covers a whole 16G folio ends up with
-a bv_len of 0, and io_import_fixed() then does:
+Write the saved interrupt enable on every resume. As with the RGMII
+delays in rtl821x_resume(), only this setting is restored here.
 
-	if (offset >= bvec->bv_len) {
-		...
-		seg_skip = 1 + (offset >> imu->folio_shift);
-		bvec += seg_skip;
+Kernels before 6.18 do not save the interrupt enable: priv->iner came
+with commit b826bf795564 ("net: phy: realtek: fix RTL8211F wake-on-lan
+support").
 
-for any offset, which isn't when the buffer is a single folio. A folio
-of that size can't be described by a single bvec, so don't coalesce
-those and leave them as one bvec per page.
+Tested on ODROID-HC4: the link comes back after 3 of 3 hibernation
+cycles, 0 of 4 before. s2idle and deep pass, 2 of 2 each.
 
-Cc: stable@vger.kernel.org
-Fixes: a8edbb424b13 ("io_uring/rsrc: enable multi-hugepage buffer coalescing")
-Fixes: b4e41050b212 ("io_uring/rsrc: raise registered buffer 1GB limit")
-Reported-by: JongHyuk Kim <malhyuk97@gmail.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config")
+Cc: stable@vger.kernel.org # 6.18.x
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- io_uring/rsrc.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+RTL8211F-VD resumes through rtl821x_resume() with the same config_intr(),
+so it likely loses INER the same way. I have no VD board to test; Karl,
+Clark, if you want the same for VD, the write can move into
+rtl821x_resume() like the RGMII delays.
+---
+ drivers/net/phy/realtek/realtek_main.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
-index d1ba00390c58..082482df5ace 100644
---- a/io_uring/rsrc.c
-+++ b/io_uring/rsrc.c
-@@ -903,9 +903,15 @@ static struct io_rsrc_node *io_sqe_buffer_register(struct io_ring_ctx *ctx,
- 		goto done;
- 	}
+diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+index a39ad18382f2..b7863b682fcb 100644
+--- a/drivers/net/phy/realtek/realtek_main.c
++++ b/drivers/net/phy/realtek/realtek_main.c
+@@ -1411,13 +1411,10 @@ static int rtl8211f_resume(struct phy_device *phydev)
+ 	if (ret < 0)
+ 		return ret;
  
--	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
-+	/*
-+	 * If it's huge page(s), try to coalesce them into fewer bvec entries.
-+	 * A bvec has 32-bit bv_len and bv_offset and can't describe a folio
-+	 * of 4G or more (16G hugetlb on arm64 64K pages and powerpc), leave
-+	 * those as one bvec per page.
-+	 */
- 	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
--		if (data.nr_pages_mid != 1)
-+		if (data.nr_pages_mid != 1 &&
-+		    data.folio_shift < BITS_PER_TYPE(unsigned int))
- 			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
- 	}
+-	/* If the device was programmed for a PME event, restore the interrupt
+-	 * enable so phylib can receive link state interrupts.
++	/* rtl8211f_suspend() may have left only the PME event enabled, and a
++	 * reset of the PHY during sleep clears the register.
+ 	 */
+-	if (device_may_wakeup(&phydev->mdio.dev))
+-		ret = phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
+-
+-	return ret;
++	return phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
+ }
  
+ static int rtl8211x_led_hw_is_supported(struct phy_device *phydev, u8 index,
+
+---
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+change-id: 20261213-b4-rtl8211f-iner-4b2b52ee2e80
+
+Best regards,
 -- 
-2.55.0
+Igor Velkov <iav@iav.lv>
+
 
