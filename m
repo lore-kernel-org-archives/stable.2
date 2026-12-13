@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182766;
-	b=y4n26pAnGWu9OXh/kKIw9Qb87bwU0kkNYJ+kyYOUWI0Hxawyr4H1GfLs//mP9oeqoWXQ
-	 jinQP2/BivNhb4tPMfRmSikmGoRWXM8vHyx0C9w69XDt36sKr8jARl/pN/SiMSG/Sxdqg
-	 9axE5MgTTsre2OvY5VOab1K5ELbkKT0FyjoV/L5OVDY9lUTJE7KtjIM3GOPU5UOxSMnp6
-	 xaNO0gHaRIdYQ/UatWB377Bt7b+i/y+atZxQVgBna3HywywVydsEUvN0QFPtmySHxRY80
-	 /qJU1s+ghIXEPIEeAI5WncGa1PRjc/uhUFuQDTHc7gJu4lDDMbsusAL7EUmWmmldiiw==
+	t=1797182769;
+	b=Lp5rTsIAP+qsg38syqbo6XdClWOferPKpqwrJ7gNv8J1ZweMANidMR280d+XUadpR+oF
+	 kAQ8eXZZiUfZFAy1vYygz8AfZlKyItBk8bJETtGcfN3FKMUWwf/Ryyx8qZiBMWrGLGYrx
+	 trIzHb9YJZa40v5281DefCgmGPyR4pSy3vlSE7aYASRs1vnOEPoYf9uM4TebXRnr+qgrL
+	 diCqa7zp3ihdJ+8V0yq9I/ze983OEKWD/xEA+eYIih+EeRNssntdBZPMb6VBdJ83H82dH
+	 KuELPCqJfyk/xQqaXBcH1SDCYsUs78JaWjeD1YsLTAih7YdVuaZVXpoYOIgNKoC15Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6Vw31SddWVrrTqfgi1Ymqdx2Bt4BYzq6fX/XnC1hdYw=;
-	b=InCqMtKaaVYfoHqoSoXCHf0mTa8lBA10uTookU84R2e4vz8KmuBjlf0JOm8ww36l45Gz
-	 iR42VAxZAMx/JaQG45G+XpZnmornCX1md5yG+53GmFI27DxkwlXnqhVHPtOdtnc/DxYRN
-	 kiUIBq5qGzVGBqwfp0eXzCUrvF+PPJ1em5M+NE0jImFAXCAz2DtBR+An6rD2o49m0chDx
-	 tqTCqTCVK4ReiTO3DKciXEHh3muuM7b9AVrO1WYn+R6aKoJoWWYwcSaCt21NH+i3FT3wO
-	 DP1jOLEtuXnKpEuKUh7Q8HyMZPAsvdmieqEqC0438eed+WFNASOzgnLdfEu+aZzF1CA==
+	bh=vLtqak9HWmr3HK6mMRqcR/1fwJltoxIHyxiRWin3MAg=;
+	b=Vvqsqf/oEIV47UNQ8Ur99F8XBxnY2FWavA3ALzXOpenih1SZaj8AAWhDTaGxmRLrCD5o
+	 6BdLwz6YzDK+EzOYzCvHbsXIdSurZ7tEeB1WtO4OvZkiuBquKIdGf+Ych1s/uu3vDk1C1
+	 +6lEKDOxIJ16J7648yNTSEFI+xBc1YV1bmXrPUs9dcft9Trv062mPTBwDAGvlgZuoHjj8
+	 FXgJ8tMRYdyUgCQA5RZbMM4Mwf5UTSnGwxGIvn5gKqaq2LAqMCB//2/ttzAc191tXT9Id
+	 lP1d4EGmqIXMW762HXeodnWa4vJhpqmWq7LvAd7DJQzQFbaDdVdjjGTtqn60yCiDBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bWeH9vv/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mg9G0O+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC92606A329;
-	Sun, 13 Dec 2026 17:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147B2606A329
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 17:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWeH9vv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6871F01563;
-	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mg9G0O+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC48A1F01562;
+	Sun, 13 Dec 2026 17:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182766;
-	bh=6Vw31SddWVrrTqfgi1Ymqdx2Bt4BYzq6fX/XnC1hdYw=;
+	s=k20260515; t=1797182768;
+	bh=vLtqak9HWmr3HK6mMRqcR/1fwJltoxIHyxiRWin3MAg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bWeH9vv/+HXoIXPW/64jweBfgbMHIsi2vd8IJxpPt20ATpYgEEcK81wagY9Wif2G6
-	 r6k2d55kQpcxPZoBr/jK68ZZMnrm9xILU2qd1s3PfhXbU/Ilkl/6yIc1F2zTmM/T+W
-	 yYCNuU5tgPhWG2JLfiDDUd/GpLoJeCPFQSSj49e7WpmQUQ9CCVhmNfUebwuWrIJ4Da
-	 +GLqs9S5weKf059YzTnunb5EFnoW+kU74+axuM2BIolbSWfIjK37fYb62vgMgCjUus
-	 it9m+NQpv8JD5plt8ZuEQaHIBYIpK65o4YNRFAEO0JLDoMxADEnuGBomi8FnC3o0Yb
-	 qPrzdCYmvDX8A==
+	b=mg9G0O+E+pKFJhG37JKLEE4JO3RCyeGyigTvXY0LADPXrAHARNA8q/BctJERXfre8
+	 klcNjzs8geLgcM6Wxe78YSrIdNTTFnyhz1Vr+JgP+pRSNs0g2d0fyN0E/DraYQDKDp
+	 NKXBBfTqtpd5fD3ZwYcjJNd0kOH1p7BPRfb+Mh3qDuNVg7qw/C6A7oqLjN86xkkVQb
+	 g/g3F5jiIvipMAf20MIUyhjqT05vM+nuIRkUvukSVR3FjFSoAh06VJ+VrUEIKsEQ/L
+	 xMp2bQHPmakRmbd8N967KH3c9eTBaRGemT6Gkd5vJaqCBZXANAzT0rZmpHqq9iBL7Y
+	 bxxptvU1CIiXg==
 From: Sasha Levin <sashal@kernel.org>
-To: Salvatore Bonaccorso <carnil@debian.org>,
-	Vivek Goutam <vivekgoutam2003@gmail.com>,
-	1155086@bugs.debian.org,
-	Yangtao Li <frank.li@vivo.com>,
-	Chao Yu <chao@kernel.org>,
-	Jaegeuk Kim <jaegeuk@kernel.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Julian Lorentz <zsiamion@hotmail.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	"Barry K. Nathan" <barryn@pobox.com>
-Subject: Re: [regression 6.1.y] Linux kernel Oops in f2fs_issue_flush() when booting kernel 6.1.191 and later
-Date: Sun, 13 Dec 2026 12:25:44 -0500
-Message-ID: <2026-12-13-1-daily-reply-0002@kernel.org>
+	mcanal@igalia.com,
+	mwen@igalia.com,
+	itoral@igalia.com,
+	dri-devel@lists.freedesktop.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.12.y 0/2] V3D scheduler timeout fix for 6.12.y
+Date: Sun, 13 Dec 2026 12:25:46 -0500
+Message-ID: <2026-12-13-1-daily-reply-0004@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ba94d173-a6e0-46d9-9336-77f0a50d9c07@pobox.com>
-References: <ba94d173-a6e0-46d9-9336-77f0a50d9c07@pobox.com>
+In-Reply-To: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
+References: <20261212-v3d-612-v1-0-7c9ae84142aa@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,14 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> 6.1.190 works for me, but 6.1.191-rc2, 6.1.194, and 6.1.195-rc2 all
-> oops when booting.
+> Two upstream commits for CVE-2026-74638 on 6.12.y.
 
-6.1.191 got 967eaad1fed5 ("f2fs: fix to set flush_merge opt and show
-noflush_merge") and 458c15dfbce6 ("f2fs: don't reset unchangable mount option
-in f2fs_remount()") without b3d83066cbeb ("f2fs: fix to avoid NULL pointer
-dereference in f2fs_issue_flush()"), which fixes this ro to rw remount case.
-Every newer tree has it. I've queued it for 6.1 rather than reverting the two.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
