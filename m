@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127932;
-	b=qclNfXgQGrKeArCjueawrQ6p7n0pASIM72I6DXM0F5xQg0+O5xIOWgyzGmbMY0JgTxrb
-	 nD6pczKjqypbyGT8omTjElbHI0B2Qu22m/tEwysZ/447am65qFF3eck72slcAncd16k1w
-	 r1YCxbWTeBIalFWlKAQe4wYaJffQ+oYp45tXK2iE7BKThdPa10gHEV6UHDJBgSi2fa45q
-	 dZSKYBA7H2Z4168SAymoroABJSu3ReviwZF0p7j+R1aki/2i4TbMIcLYuJ3xRPp14dlaq
-	 h35S5WCHIkdoHubsBxFypWDDpYR70y5mguewgKMBT2M3nERnCtV5+2V34g1HxfZLXIA==
+	t=1797128732;
+	b=e2XKbk8K6W6PegbagHwFVuY45WiWhqCr5DjIwaVpVGCuYFnSrhhAuD85v5wSqJgu4xnf
+	 hZCwb7+lpzvbX23kdWyguR5oveChDk2fgWiDG9Hk12gjHFc3lMsTvXspn0i039VzLmRfx
+	 3XcJYLWVv79m4xN1SxJ9vYjasEcrrYSK6YosenRHsbNZAlrrPuyotSGmRE6x95W0yw2hm
+	 aFyKUOhLGtgDLjXhs56Q7jgrIJ/J+SmxRx0nM9LN4EaP7U2RtE/FeF4U7JJhZf/cPatjE
+	 4VJPTy3i0flLYRCa/7OYKlVHPp8xHeyAVKaBjyjE6+oJ5A9bRC8KKl6S04HPM3Vh7Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127932;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=pbNxFH/6HY56Jx8RH+iDAAm/rn2lSlLK7/M5QpUt2LU=;
-	b=PNHWBg8WigIibnH/KZNsL6zWkMlW+wZAv87wrtF6TrtH9kk5BkwPoaMuameupcy1qWeM
-	 diKuOvODBYUG0EE/80a0rW6hyk5+5gr21iwWomuZSLxyrQ3iKrg4wXuk+gB1U+7tNJja6
-	 3HUbKP8ojgbRSTuPjY0Mj4i9RJIJPKRPsyTIYcAbqAPBMG9fTqUB64CzcUwkBJfHMOAZz
-	 E2wWmq4jwPg4mWWaejm3+4MkqhC36lfYSOPumpXDduP/ONEPraY7O1j4vJT8YGbumvV6S
-	 CBCzT0v2GuMOx2f+2jcvtPFYBW6idW7d4ZAtgeDWcHj3nhyYjFHmSQm20X6wLEe3Tlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+	b=icjU/gyOvee9BcX5Vcdcc+t+EK7m2pEfw3Go7vDVyoq99a6I+J/tCHhmBOn9wOmqtyvm
+	 VbmxiBq82bgqFe1pGOiK8mUT2xbtd1heKMA79kDfQ1CfV4110N8geKyRXjK+Yvxo/7lVz
+	 r93P8GyedCFeDSbLkMC/AHHvKoyIoa655P/hmeLYoiQU2QfypORImB8mELMBBpvTyaCBz
+	 05HDkdVM97927GQ8UB3BjeMoN/xf7bOrtQM6YUWzoX2Njchyv4o7vWS9pfU6r2Q4UV7Tj
+	 n1RE8TmzdTpYqh75dWh5xJseudS8lHk24smvRQC9HVPrSIWZPnruDZzhIttPU9rCTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=g7E4V6rc;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PhoJt41M;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB5B606A31A
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB5B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88882606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88882606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=g7E4V6rc
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id cRy5xxstKAR1icZ4OxFEZC; Sun, 13 Dec 2026 02:12:12 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cZ4Nx4BdFI1BWcZ4NxdGaQ; Sun, 13 Dec 2026 02:12:11 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b1dfefb
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=SjnaCDP_qEKR7iBYfKgA:9 a=CjuIK1q_8ugA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=pbNxFH/6HY56Jx8RH+iDAAm/rn2lSlLK7/M5QpUt2LU=; b=g7E4V6rcSM4SPR5IbwYbAWzvpv
-	9xGOfA6vSbwrcvHqyRdPlV0aL1uL8jEpKaeeslTvncZuydcY+IselN7zCIWbfY6MkuhFChFF5O6vv
-	IDsaffdWRGxBSZ0a2fQpju/UAIvTJgQuN0+Msc1AKfY8qxM62HGe/sSprrGs2SwMM3E+mF/C5HlJD
-	LwXoFXBLVMber0+XHFy4S+ASmMEwfxOGqqDDLk5wYf3B6WMWOdPop0JbJ6COIFW5Ri++hLacpQTRA
-	E3aXcV0NWQupvmF7p3J/4kSzCmKLaBLqKvIsHmrG/H9Ii4oGI94waRtc2pMtS1Of1gM7at6gvLoUk
-	zuaqZ8Dg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51298 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcZ4M-000000011iU-3WCE;
-	Sun, 13 Dec 2026 07:42:11 +0530
-Date: Sat, 12 Dec 2026 18:12:09 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Timur Tabi <timur@freescale.com>,
-	Kumar Gala <galak@kernel.crashing.org>,
-	linux-watchdog@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v6 1/6] watchdog: booke_wdt: do not reset 4xx boards when
- stopping the watchdog
-Message-ID: <76f5a8fb-5f94-44b5-959f-7c8567a164f3@roeck-us.net>
-References: <20261212233710.415874-1-rosenp@gmail.com>
- <20261212233710.415874-2-rosenp@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PhoJt41M
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso4709656c88.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 18:25:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797128732; x=1797733532; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+        b=PhoJt41MhWB1DeZz6a/YAX7pQ36o83bQYHWOn2pPy4bY82bmUNItJa8SLLeBtgMarG
+         /c6tG5DhOiqw6EXphR1IaIXdNycTO7QvpIMc8NeErXAC6X8fGbaqKo9Iw4AlCKE49zrH
+         m1OMEycqpoBlAh2e+GQGBwJMzvS6H1da39e4jO8ic5fnS2/7ks5cM/pJzYb51MKyr0dW
+         iDPztpvd431N7b89/ZWNqsAMu3Hh1lH5VNcgACnYktKQtdWwaulkCPvxyCrTS4m6pFBO
+         Zwq7INmGXQWjOv2JRsLoRnmcPY1qSoiOrj8AxR3JRjOWLJVTKFPoR3U1mUSTU3qjh90I
+         3Agw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797128732; x=1797733532;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R5aBJbrsL1l26H25xveeP8pAbvDRtjFNpgNEBlEYQmA=;
+        b=mUo7kPnZxCk7iVMRURI9Lu5ZiaBUzwhC7MI7vwDyWD5+enBmPD//zAkcaBR/x1KUCi
+         gRz4Dnvwdlpd6IBR7sNZMWj38dln3FtHqvMhQgJOwIWgu9uowcVpXJPxt9EcpPx7H1xy
+         DelWIT0529J8E2xKo3JMx9C1SJ7noxLK+4v+hSdnSqkHf5FwL6lGd8JTGGF/lAZHO5xO
+         06GEje7E0M8KiVS4FXp4fXlLrKdZ+Gr5o2xVrOWRmUnemq3rB8UF0O1BM30KzfCM8qn2
+         wgeWkeau91C2OjWLSxWE55uo8VyyQG29B5v56NIs+5go/kpLKavacMKy5B1NkgzApQmp
+         BoOg==
+X-Forwarded-Encrypted: i=1; AL+hErEsGQUYOTyu8Ixj2GA9aTyJMBXhiRC0nvLaYVKX9IPZ6p52S8BdPC92ppOx5khpdA5nSKCYYqk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jdm6KsXtfL8AMN7aVmQGy4dzlo5aKVq/7nqpnrwixvsFbx6Vq
+	btIYG0ajhg56/mqyCM7zEf5o79gppmBvVN1BNqz6iUBIBv5ap96FyoEYASZuBg==
+X-Gm-Gg: AZFdTZfmK/fVTTbt5Ugj6RUM0/H34JDaX5O7I4MvRdd7Bwo1JAzamHuAGETlHksSGD5
+	4gJTehcerlMYuE2o0LW+JahXdT1mv/VLGouIdcPLwN3oGA75bnV8oWUrHkOULp7GnnNCfjHnjVR
+	MgS+77qRcQGXWlW/Dss1KRlKjKqch96MeE1ewXlVjhoZfABYs15f57FUStZ+jbxI9VueYLLwjqs
+	u1ZDdlQfa8t9uIGz5lK5J0T0htLiJXIal3UYMt8J/MWnFBQG5lYHWlUtB8qtkHJSZrTkkWJHNRp
+	GbM9W3IqGi3tQX2IjX63DCILEerB0JjHzv2gWDN4iRfUyjGRI7UN/ZHpLbWprjHxXzf+xMLpXIO
+	Pbwlc8htxp/7RpG3UDScRZcMFTRXl2VSp8CTrrfT7xrEufR+nubYwRjoJ0NZrV3+viaoGAqc0rx
+	0oMlif6W5U3tHNlho2dE1PjDKkYDR8uuAKmDmkYO8nAb0hZxD1TuvHOnxhV+jjmsce7u5mKX6En
+	eQI3PcpxgZ9tkl7GqunJ9mbdiziN+JJQ+gGuuths/QXIXeyK7qWDc8T3suAwOgOZQuTiBvQSUj5
+	Q2W4awXpzVJzPgCWWbrdaHrFJic=
+X-Received: by 2002:a05:701a:cc41:20b0:1b5:ff72:bf58 with SMTP id a92af1059eb24-1b621bdb00bmr2190995c88.28.1797128731600;
+        Sat, 12 Dec 2026 18:25:31 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b621faf433sm10199722c88.0.2026.12.12.18.25.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 18:25:30 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 6/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
+Date: Sun, 13 Dec 2026 07:54:20 +0530
+Message-ID: <v74xudd7.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-7-songmuchun@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,61 +92,60 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212233710.415874-2-rosenp@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcZ4M-000000011iU-3WCE
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51298
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfN1nnJb21NRhpYq7CcYFf7nSPGR9BtU79FiFlPVX3zMPRr50VpQL3tAVzNUruUgIfsA64REEo1JupiukOb+iWKotXY2fHW43jc4fl4h9ANDBeQpmZD+r
- tqpPUkRQhNaeVKVlJDTgO/ys6IajLM2sN+tt6f/m5K1DmwkDeaZtbZ/n1zbML3C36f/nAkKm4xsCiZZMUxw9LCoiLcFeEboebg3Yxve0jkXJXgeQsj6i1y2d
 
-On Sat, Dec 12, 2026 at 03:37:05PM -0800, Rosen Penev wrote:
-> TCR[WRC] cannot be cleared once it is set, so booke_wdt_stop() "disables"
-> the watchdog by setting its period to 0. On e500 that selects the most
-> significant time base bit, which practically never toggles. On 4xx, WP 0
-> is the shortest period, 2^21 time base clocks, 2.6 ms on an 800 MHz
-> APM82181. Stopping the watchdog therefore resets the board right away.
-> 
-> On a Meraki MX60 (APM82181), a magic close from userspace
-> 
->   ubus call system watchdog '{"magicclose": true, "stop": true}'
-> 
-> resets the board at once, and TSR[WRS] reports a chip reset forced by the
-> watchdog after the reboot.
-> 
-> The driver builds for e500 and 44x/47x only (BOOKE_WDT depends on
-> BOOKE || 4xx, that is PPC_E500 || 44x), and already uses CONFIG_PPC_E500
-> to choose the TCR[WP] layout. Whether the watchdog can be stopped is a
-> property of that layout: only e500 has a period that practically never
-> expires. Say so in a WDT_CAN_STOP definition next to the layout.
-> 
-> When the watchdog cannot be stopped, leave it running and set
-> WDOG_HW_RUNNING, so the watchdog core keeps pinging it. Ping it before
-> that, as the core's first ping comes half a heartbeat after the stop,
-> however long ago the last ping was.
-> 
-> Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Muchun Song <songmuchun@bytedance.com> writes:
 
-Applied.
+> PowerPC radix vmemmap population can reuse an existing PMD mapping for
+> a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+> its tail struct pages are not remapped to the shared tail page.
+>
+> Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+> treat the range as optimized and skip initializing real tail struct pages
+> that remain in use. This first triggers a zone mismatch warning, then
+> faults while initializing the pageblock flags:
+>
+>   WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+>   Call Trace:
+>     memmap_init_zone_device+0x164/0x430
+>     memremap_pages+0x43c/0x93c
+>     devm_memremap_pages+0x3c/0xa4
+>     dev_dax_probe+0x264/0x3d0
+>     dax_bus_probe+0x140/0x1c8
+>
+>   BUG: Kernel NULL pointer dereference on read at 0x00001400
+>     __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+>     memmap_init_zone_device+0x358/0x430
+>
+> Without these diagnostics, the uninitialized metadata remains latent until
+> userspace accesses the device DAX range and triggers a later panic.
+>
+> Mark the section non-HVO when reusing a PMD mapping so its state matches
+> the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+> struct pages.
+>
+> The Fixes target predates the section-based vmemmap optimization
+> infrastructure, so this patch cannot be applied directly to some older
+> kernels. Older kernels instead need to pass the vmemmap bounds to a
+> range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+> a PMD leaf overlaps the range. This reuses the existing mapping normally
+> and makes core ZONE_DEVICE code initialize all real tail entries.
+>
+> Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
+> Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reported-by: Pavithra <pavrampu@linux.ibm.com>
+> Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
+> v2:
+> - Collect Reviewed-by from Chris Down and Lance Yang
+> ---
+>  arch/powerpc/mm/book3s64/radix_pgtable.c | 11 ++++++++++-
+>  1 file changed, 10 insertions(+), 1 deletion(-)
 
-Thanks,
-Guenter
+Right. I was under the assumption that this fix was already taken.
+
