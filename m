@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159188;
-	b=O7+/oTHGsIrH8wZFp+rYJ2p2gTKnhgMGD/5dStd3MizJ5KxnQjvS9YtpICor9Qkki5RY
-	 I9UEBBNgquV8SbpbLsSS7Ppae4CRI5VZqoCiLidTpkxgvDZGBHluoEZc8FnTfZrgKjq2C
-	 s3QbRbOtQTzh3FPzH5OgEjeXd1yp/KWjhvkqyTPHby1KcW+jeQ2KWQhIc8lLOxJDxnkT6
-	 cOMYOzknKBjAHOXB1LDVXoDDoLDmetZ/HT4VNLTo3/Pk87JtXLkomcTQ2uLMSHHK9/aHM
-	 rsBF7rj3JVJZthEmwxpcO4u1aXVUm81dXNqtwDvYPOZQO/jyLqgls4Y1eGSimXPu3jA==
+	t=1797159209;
+	b=2i7VAlS2iSF15SyTS+Z8t/JrzGBaOk4nNlM2e9SlsoM2+tDNva57mFFx6tfheK0NEVP8
+	 BkN1/TIKFl6poiJIyXnWf1I6qp1epz+/zIg8zI8CT00FZukzYCESE3hlMpf9b2l82rFvx
+	 ZRl3nYNNOZ20eIHLv/053RmeHCIOjSVY0l2L6krubTXH4ueksbPLzVkzUelqUSHWZBITK
+	 LkynwKS0z0NdrLsKA+j7Xwag6ZqJ4gXJDebUhWaKlLff/A5rDYcmjosuQnbAyp5br2vBT
+	 WybdDLVcC09rY83tn8pTwef9w+mD7KkS5y428EA5AHWHLjPbQUaCAnJwJaaK9F5qMBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159209;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XKWKFl9J3I6qIUJXjbLNmWoNR4uoQ088E24EJEBzW6s=;
-	b=oIGpx6BOfpxWqO6QiQS6xwABPcIOINVP0EzSPckOcKOZvT5Ap5zQ8Hf01MNsUueZUqfr
-	 wrZoPQCft83WvYg9C18ZuIbLNUAGKli1IVAFUsBKl3XP6/JLcuPrhAbQ4VcEZ2AozLc3M
-	 CZcUam1FoOapz46p5e5CL5eFuxoryZUdmHrmWAAVKbleCkacp8GpE0m+LhiB4tz4CZp4B
-	 l27/BGNqWbsltfq8TNQgFJwEpVGl2SIqOepANlIUsKtrE9x8H9gzO32sHJD5luOHLRuZl
-	 nHySc8KNNUt2L0MhMGUiViwRaI7ZbY9K4n+4OO2lFEcBk25V8/0erjI2pkpfcWZBi4A==
+	bh=OlXCbY+FuvVoePRUjrwx81IaXcZZwZNzeEOA2jM4wDw=;
+	b=AE3G4HvKjdjIlm22MuoGoQhnxLFOeufg9ytiVmkN9x4PZciRI7nSGbH0ePLULchp5Mth
+	 oaNU7hQW9HzDrAmf+TrZYOfngbbKzTGcgvQBk+oKJOdwrE/XHQzc2Feo99h52Iz0qiTfB
+	 iDux7oBnopgVLb7GzX5XuRsWdwEB+GGoiazMwSvXPM1vmv+OfQK30onhpd3PXVponXgVd
+	 m7VpO8FLFJz0E1LYbEXA+4VBvBzECvOjlwBXhIP0l0r4uGqUNYh0EuGbXwveHChly9rL0
+	 h1nfh12qoBCDKEa2WwzkbGDpuZ/EmHXA8488z5J96CX7VmPjzrXMWgJCvUqIi39K+EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=thbKQPDX;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNgNFphn;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8BF606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8BF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392A5606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392A5606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=thbKQPDX
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386bd881d39so5139977eec.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:53:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNgNFphn
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-389abda70cbso3065574eec.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:53:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159187; x=1797763987; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797159208; x=1797764008; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XKWKFl9J3I6qIUJXjbLNmWoNR4uoQ088E24EJEBzW6s=;
-        b=thbKQPDXfe7zGaE1I2bh9h3uHRQboXF0wWD97FoOX+2LcKIWatDzn9fnEx4hMO5hP9
-         EQ4qPkM/BCEvtU81rBeppCZ/bhM5Th3OwqdnwNVcP4ZYTJV3aHz+SU/kwIoy6gJojJCg
-         pip5OskzMLjbnjSuIBNbZb27MjRTF6sDFfS8lwadVYQWospuXWA/mBywhhH6kyCr845o
-         sDFO3Reb/7WQXm7r7jzgdqeSNFNCNiQs5v+YGoXQcZLq9MCfLC5aYdig0kNjIuBFq8Ng
-         qjfcWyVoxoDn/p6p/ZVsYWynEGCag0LXwfL+V/LH0PgMXGWCIdTR8FlSj+MHYzOAvB3Y
-         TGdQ==
+        bh=OlXCbY+FuvVoePRUjrwx81IaXcZZwZNzeEOA2jM4wDw=;
+        b=RNgNFphn5/ZpA0F+SgOqghj+t2gtURtsqpWDnSD9j7WWyZTkPWdQ/0RZbUN8PmxNv8
+         OcL8OaY3aLMR2fb1GdidKy1biAXZDdQeexnXGe4l8DxOLHBbfuy94cPnWfnOx6uO2wm4
+         D4DBAyCUx3CGPHVSWNtvxkCs4Hhdyzq3e54ZpjkeZWJD7w28/E27DyfX7BeJPLhRcQv+
+         Z0j1fyh++rMEfAvhTop4sRW/8OkWjsx0952VEpGcwu7fk1qVxPui0ppWdV9/I5i2CC1p
+         uuNy5Yach7mf9hIiZRH+ORly2C16KILy3hdqRvDcUvZGUYVE9KqzCbJboDNEGvvFZsN3
+         ilRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159187; x=1797763987;
+        d=1e100.net; s=20260707; t=1797159208; x=1797764008;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XKWKFl9J3I6qIUJXjbLNmWoNR4uoQ088E24EJEBzW6s=;
-        b=MD0kvTIvw9FsoZdjXGcKb8SS2Kv+VpkZqGd2pqyWuzo/Wb+29SPjcgBbg6vvM2EVLY
-         fvuwApLPeq91vfOawOb7yf8QWUfDCPUDsAUF5PniuNuZsa3u8njZEFGuMW1E0Ia5EFuP
-         kkIKCIiQV3vZK149eElkSRGa+hcj5CcVVaaJMx5WmlxEY+oxk3pYRAY0Z2N9pQPt2GBH
-         X5EW7QdG7DPY+Qrud7inZ5yKNTCz44Ve0zSRNwukDyDRPJcKVHPnhToSYtCtDLkovrKp
-         y5ej+85g0fCe2/lnaM1Juby9pBuH0H2V45WtcgU9AxKMthgj2JRQXu+QhYGsV8ENgQFU
-         Ho8Q==
-X-Forwarded-Encrypted: i=1; AL+hErH6fXJrz4eXzGhuoerEzx7y7xuSVnQ9fm42qiSa90BnubQDQ84B2sRj+VopYAuiaixcQOyjA7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5ZD/CmFOVvubmvkyRv/DLRc+eCNJ2mLsy19ID4WkETdmb+r8o
-	gS/dK6zFPXg1N02C+dGvQE+VMLHrmOuAUaZ+mTc+ir6u22BGzdcw40Z5
-X-Gm-Gg: AZFdTZfiIZkDYjus3TgayelnFRHDHbysoK2MRH6rW9V1I61cLgpxkx9ZEJLAjDkBrtH
-	1k7ZhJHRddBW88jkLDam6QeP7Yp6PtpinCs2PlHdBHvHzYDF4WsJp7HtoVAkl4BgQfMBX8783vJ
-	mh4QWDl0I1AvYq/jvXyyPsCTVuWTy3uggEBXGoGX20wTN0IjTLtp00gz/6u2QmF/6dY8C4k0m7X
-	I0eL9cgIelAGybNUg2GoAuFI0Qk9m1CKyYETiF5tu48s4uWBHBhl4WW2d2FZZeU3iTB7cZRbxCS
-	bxwr40X5Q49sUIp1V+RT/HYP/2hlg8mvDNFowCailRC3DAzven8naLs/9nWmyEow86zLMT8rtli
-	RdIA3f7/CAvVKsLaUqMc+PaylkeCQ2Ek+E4BDn7SLUwp87w4p0/xJpG/CtHSo1QsTWFJJiqR2ET
-	+S5i50oiILEblro0wwFqs4n4QSty/eQxko3qb49hrwbJ0J9RGSx4L2TwuNqaBrdK/INUvui47op
-	te24XF3e58ys5i9T0+rkhLttS9EWGp+ss3IHbk3hCKJjSOvAPjPZi2Fq3VirveCefN7hL+40Jvp
-	aNbN5Y/bSmjPrUHfyMTVhII4MBuR9FkR1/u22Kim
-X-Received: by 2002:a05:7300:7c0d:b0:381:1eb7:938e with SMTP id 5a478bee46e88-389fc804f83mr3947810eec.4.1797159187302;
-        Sun, 13 Dec 2026 02:53:07 -0800 (PST)
+        bh=OlXCbY+FuvVoePRUjrwx81IaXcZZwZNzeEOA2jM4wDw=;
+        b=ZpIXJm7Mv5i8eg17y3Ho2ZCJ9bDl8N9wmn49x0E5x8LMHnTD4yDMPJecznHQH1bAuo
+         KWrpunKg+MJMDNoB4YDnuVybKALtPOQj4ukbo9ri+1PWTjAHal6Ua8K9U832pXBPNNb3
+         uVGzBy//1gsvOME5c7nLWwlozami2Qe9HBz0e3jY426fpX98tE4+Y8Q5Z92dvmj3/OXA
+         wT3fSEyb+1qX1HhE/PlEggVQjv/3jcGVeOsoMscpgiCfp0+MMpGnVB3RHKeVoxHpJ7ep
+         IS/COEKrZNbZ9yd42IY5GDKNdPyuhAUaVylbprKpKy2OVBhvyLejIlw7Ew2xN957wlHx
+         EmjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmpKg6bCLR9Y2sDwkUHJN8FtqNUQvB9HZ4MG+25bBEG+BMtnOED6Xt8QPPEXtGBLgYw5wttfs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERuWGFzDj840yB5gapISNLi6/G2bI6vOUlzAkbmQc/XF7lr7Td
+	FXytOaQetLPF1NJRPiuKAUEdhaxD+PlK7Qx/XaEHnnAjbsW+egc/SlyL
+X-Gm-Gg: AZFdTZcgKMjRX9EXbD3dldlubmFYtGktw8M8Pa0DAOiUxLRmvynCRcAQnNFFGU55rBJ
+	xkFkdiEWfn+iWQp+zWVsqYsU3eukLaCbZw2xAcsO7ChLfTOcWNHcDD60cE9B1ULPuKiGvHoWNCQ
+	LjT51sYiZHXfNIrjGv9YJxnbAsjZF13mjsBCjiaDA6JcFUn+OSpMzmdTyWR9QjO7S3y3T32Isas
+	iTZ11DPjunjV6IwChztZIdDrc91SeXrlCou2PxZjQGgC4XGesgjsXCvEyvYW/wBeCQeazOCnqf8
+	LvcMgdiby7mUXBMTlRYwXwACHkyAnAubY0hRCEqfCKDlRF+/avpTrdW6zhQW292AJ5uH1njJ5+o
+	+o6Razn0g5MwgFKKMtMrJpIjxX1saBhqeWGWQH70KZWbz4TBfZzUdplKzIbmYXdKek0AYuhCe1i
+	TRKPo+ZXnR0mc38L8wYImLCNm5kMNDFckH8Ht3tshFTYjyd8K3Uy0Ch499jo5WDFcn7rwPT4wD0
+	AKO8lioZlhn6Wkqkts7Qk3c5OysBoukXz7dpqncsKryJqhghGUUONBkQV8eRmqZCYBLEyEVp33s
+	ysWQVv3JafYiyLK30h5wW+SxNA0ddlSe/RC3faIm
+X-Received: by 2002:a05:7301:3807:b0:387:5b34:9388 with SMTP id 5a478bee46e88-389f644eabdmr4696354eec.40.1797159208265;
+        Sun, 13 Dec 2026 02:53:28 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f6b3385bsm18324693eec.0.2026.12.13.02.53.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm25738386eec.15.2026.12.13.02.53.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:53:06 -0800 (PST)
+        Sun, 13 Dec 2026 02:53:27 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
-To: jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	nkapron@google.com,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] iio: light: isl29018: reject negative and zero calibscale values
-Date: Sun, 13 Dec 2026 10:52:45 +0000
-Message-ID: <20261213105245.237804-1-vineet789thakran@gmail.com>
+Subject: [PATCH] usb: gadget: f_ncm: reject a max_segment_size too small for an Ethernet header
+Date: Sun, 13 Dec 2026 10:53:07 +0000
+Message-ID: <20261213105307.238479-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -100,50 +98,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-isl29018_write_raw() stores the integer and fractional parts written to
-in_illuminance_calibscale in unsigned ints without checking them. A
-negative value such as -1.5 (val = -1) or -0.5 (val2 = -500000) is
-converted to a huge unsigned value, so isl29018_read_lux() returns a
-meaningless result, and reading the attribute back shows the negative
-value as if it had been accepted. A value of zero makes every lux
-reading zero.
+ncm_opts_max_segment_size_store() only checks the upper limit of the
+value written to max_segment_size. When the function binds for the
+first time, ncm_bind() sets the MTU of the network device to
+max_segment_size - ETH_HLEN, without going through the MTU range
+checks of the network core. A max_segment_size below ETH_HLEN makes
+that subtraction negative, and the MTU wraps to a value close to
+UINT_MAX; a max_segment_size just above it gives an MTU below the
+minimum that the u_ether network device accepts.
 
-The sysfs store that the driver used before the conversion to
-write_raw() rejected zero, and could not store a negative value.
+Reject a max_segment_size that would give an MTU below the minimum MTU
+of the network device.
 
-Return -ERANGE for a value that is negative or zero.
-
-Fixes: 01e57c5742fc ("staging:iio:light:isl29018: Convert some of the isl29018 driver to the new iio_chan_spec framework.")
+Fixes: 1900daeefd3e ("usb: gadget: ncm: Add support to update wMaxSegmentSize via configfs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
-    Large positive values can still overflow the 32-bit arithmetic in
-    isl29018_read_lux(); that is a separate problem and this patch does not
-    change it.
-    
-    Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
-    ISL29018 hardware.
+    Tested in QEMU (arm64, KASAN) with dummy_hcd: before this patch,
+    writing 0 to max_segment_size is accepted and usb0 gets an MTU of
+    4294967282 after bind; with it, 0 and 27 are rejected with -EINVAL,
+    and 28 is accepted and gives an MTU of 14.
 
- drivers/iio/light/isl29018.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/gadget/function/f_ncm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/light/isl29018.c b/drivers/iio/light/isl29018.c
-index c9349250ecaf..ea18946f9710 100644
---- a/drivers/iio/light/isl29018.c
-+++ b/drivers/iio/light/isl29018.c
-@@ -376,6 +376,10 @@ static int isl29018_write_raw(struct iio_dev *indio_dev,
- 	switch (mask) {
- 	case IIO_CHAN_INFO_CALIBSCALE:
- 		if (chan->type == IIO_LIGHT) {
-+			if (val < 0 || val2 < 0 || (val == 0 && val2 == 0)) {
-+				ret = -ERANGE;
-+				break;
-+			}
- 			chip->calibscale = val;
- 			chip->ucalibscale = val2;
- 			ret = 0;
+diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/function/f_ncm.c
+index 247a7fa41e37..db7f92b4efd6 100644
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1676,7 +1676,8 @@ static ssize_t ncm_opts_max_segment_size_store(struct config_item *item,
+ 	if (ret)
+ 		goto out;
+ 
+-	if (segment_size > MAX_DATAGRAM_SIZE) {
++	if (segment_size < ETH_HLEN + opts->net->min_mtu ||
++	    segment_size > MAX_DATAGRAM_SIZE) {
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
 
 base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 -- 
