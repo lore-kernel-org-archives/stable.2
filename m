@@ -1,91 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143174;
-	b=zJjQXMa8S3nOIoOBHldhVyvcnVCWfS0tsK7p/c0Z5OkcYrRA6CpzudvU+aoliH+89lRc
-	 pOPlj1fB52MLh/WPnwe3lJ7+VB583pz4Ag1gEt1RP5QqiyC4Zs/rJksiNkfqxlLGVm1YY
-	 7fJ55bOBANN2pCz2vDCKgbPZb48sGRHIvEvKn+SUAs8Wt1pW9gDUR7szhPB/Mrrv+ex24
-	 E14huGATKaQ/lX5BWxOj2x9dHE1iLfEgO9Hb6DmJwmqVFyihGQQRwuUELt32a1j8RsjEE
-	 7FHPgdIYFIEp6grdeg3Jwj1Ea64hxntYHIhM/83w56OltkL0KgOwdkzOZoMSYvmm+zg==
+	t=1797143337;
+	b=ZFdzsNtf0Kgk5sbpOs/xUgpOpVH9zDsMQxK4TnIdvElIpA1rWnlrQXegLXvP819l5xAE
+	 s8OoB682Oeh2iJB0HxEyvlRyO9MVbuWq1le2QdzXL+mygVC7zo3OsV5MuzbljPXoi9bEV
+	 0IezvBvmW4uNDkPRQl2zX9cIukN3tae2UcQw5HKE8ib5M/Ti3wcZsCnIJ4FFNutlcCJ7a
+	 TDgw8K+1hT8cA9/fBnLlyrrI/3NAhsVDwsvOoa//x0mCIbwGXZyZdV0AI2vjRi1d0bE0D
+	 dWUg9T4v6FpEw4xnRWDjbwbm/He1Ar5sbTKI9AM9s2+BNox50jTQKLUd3xGMvgE6fxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ycsqFJ3W0+6YLfIPgshebH9Ew4Jy3TZKkzJ3+n1sdQQ=;
-	b=ZTFlMjY5ftvmp623O+RfaFDQwiePEbVRX5BPaYFH6hEbdtH5HKjvzxkBKdjyRxHmp3UI
-	 QDE7w0mN+hF3vaN845VpCEVJY++wvaGIcYnSOPWRcySdR/AmoGHfR2UBxqCp08RIADWK9
-	 f1fhnCQ1c9Gx3Hp1dGGORrI+G8rukU6Prc0EOWfZq5iKfXMDkC5izNXu+oLyrG5qvHGfI
-	 SyX02pu/tOvFlOzEMLUBgQ11zCvZTGnQ8+pZlYfZCOXBvMY73FAcsZ5rPWP2P9OmBea2/
-	 EWP6UEIIq1jMLT4fY/ByZF877kuIczLL+RT169+2NG6GjPuAZN8oO4tZb0Dn1jhJcUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143337;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=M7vYJMpOnYe2sq7mCZFI9oR6KSLV/24SSwfpvhmKtKM=;
+	b=sF6/VNVt1a+KPkcur7NbSDVA/9JNaQqbclX9708WlqVFNOpCL3XOzkmco5tEVCJ3kq8O
+	 FQV2eo6iQxPlKtnnJcEw4iuGeBtyrui+NjBsWZZeRVmnUHkluqPjaH0QzZUDbSk92l8Z+
+	 TjLQH5fP67tbguudyiibE4iUDf/Xog2T3wZxBIw7XCMUWnf5VCadkG8EfwV/8k+fAlR9W
+	 TZeKYXUo8DdSKMvDbO5LRryGDaT7gMrd6YwqePgFNcJM3ZLCeXg+VL3e1hatOdwH9Z/Bu
+	 ZQ3RDggSr6oxGdmUf2BGwmBR86DPqKzijH3qaLcswJmmK9iNdm1c+Ugcb10IrjIKTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2dsBhCE;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16578606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 06:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16578606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AE3606A327;
+	Sun, 13 Dec 2026 06:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0AE3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2dsBhCE
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5836273eec.0
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:26:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797143173; x=1797747973; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ycsqFJ3W0+6YLfIPgshebH9Ew4Jy3TZKkzJ3+n1sdQQ=;
-        b=F2dsBhCErjhWLY3DDl9FLdfO5JGGx+0Nn59mr67+AKVcyD2dlCtE/KREx1BZ2BTZ/o
-         3fOcOytnbwLGxL61TM8BXtfiz8gosE9/r1n6kaitXXFPcGNQG2NO+JBKop3xi4QkWtdw
-         cYfdsXEI1wcbdvNXEy7mek62AAr931v1/i0m4vgDxW3dcXdflApAZBvX9JEjqNMBvkze
-         n9qLUgUgx+s44VWmxO59pBqikLLocm+6QRgm2cdRQpjyKuFzO3T/oLKKuRUZSGgsw2c1
-         OttcdWgzWsTgTzt8mSDJPGLUtllmi/VCd4GkSaGP3aUDcaLVmvRlMgjtu9K55238qNNa
-         9SCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143173; x=1797747973;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ycsqFJ3W0+6YLfIPgshebH9Ew4Jy3TZKkzJ3+n1sdQQ=;
-        b=lmvlXKNAYd7en1xpwlBsyqS7HdREi8hyYvDm5hSheuQf+IW0+9DxvI1Fw7LdRKfsrP
-         WcNf8qh183sr0gsLufP7VAGVvvjImIdVd4MgUX6lhDzLMzs5vH1s4LcBDYU3yuz3tgZN
-         JqafqF3Q6iqJMcKWtROLs1Fv1+NHlMTQJD1xh9jwPPLD/P3ral3xwopItVhYVBxCseTA
-         Rq0Tf4/CkLKlp01O/XCK3YxEocApokZthI6cGRG3a0kHRuWyLU7owJA+2aT6gRm1FtdN
-         ynwNUsmTJW6ehuP2MMNcZQrtZn3cb7kERHD7CMLnRYSYWPXso1DQF5/vUGqSs3oJ4l4R
-         lPmg==
-X-Forwarded-Encrypted: i=1; AL+hErH4N9X8ygJYC35p7sCoGjQxhZMuSyYmF+cmxTto1zCKMmHb8MKzDfmuOt2q6qTkZsYxlo8rwOc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmvfA76INkF1onWieAEAEiGUrpFBbq4T+CC2v4rr/QGIhW1Ajd
-	vIqm2KmY5+z07X2okw5ghszeygPfoWklt8bABY+/WL/nGGMibVIYE+PY
-X-Gm-Gg: AZFdTZcUgOrsesjEJ+GgrCgM3sO4MzgkkQSe+ZYT2X/zYrlV5pt021nb0v1OSg+V8dQ
-	IxyRXY+JhCUTlSxGIZczAIUjPtoGAwulX3F76fqC0hkDr8R+Mu3vL17SMGXnHzZCvQ0k0qn5iyL
-	Fyy95y3GSHRDNGJyfbVA4r+tuhG8X11o84XUlR0RD4SA580JTo/dGBOBDxHzog4RL9XDCqV0sgU
-	NnkrWwHHHRZbO3o9X24Su6Qj9jKQPl/gHDt6SVOLkBJdL5BXlesSX2TuzHEATmbXTmCBALbGHhU
-	yLD0RhnEg8DGE9B8H1CT3+R43RyGuDuVrVCCT9VTx+iRH0C3fwFzJDZP5bvA9IZ6PSjNlNeO9HX
-	9eUNHBy66P5+GiLC2JMJlSBzUWZ5MAU7+9hFW1bDNL1hhKX8EIayTZiHYxA1OQn+JawcnFHNlpV
-	o8m8altdwnLkHkOPpVLz+d6AWFpyRsKtq5kSbtkQUZdnzcLlRESWB0U368kq5RL332C4U0XkXBH
-	lURkM5vaFX+q4E4A5Gu6ZM94ffXqNkolYZcH5VigW8MQydK2r4vY2P8a8wZLY0Xcn+w4n1WACj1
-	/QBrinDv5OxJw8uw8qinejz1Tpnvi2V03QyKG3PFnsSC8awZSQzuGvsLWSj4eCfs7j+4hFo=
-X-Received: by 2002:a05:7300:2d07:b0:386:a915:8b97 with SMTP id 5a478bee46e88-389fc953553mr3483151eec.27.1797143173149;
-        Sat, 12 Dec 2026 22:26:13 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d7677sm27295997eec.18.2026.12.12.22.26.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:26:12 -0800 (PST)
-Date: Sat, 12 Dec 2026 22:26:10 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Andy Taylor <a.taylor.4086@gmail.com>
-Cc: linux-input@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Input: atkbd: add deactivate on IdeaPad Slim 3 (14IWC11)
-Message-ID: <ax46e4-7n0xhyx6q@google.com>
-References: <20261212000636.4321-1-a.taylor.4086@gmail.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jmmLQnwJ
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C1D64229;
+	Sun, 13 Dec 2026 07:26:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797143168;
+	bh=s6oYDxNzj6/UesCLNeMN/t1rfwmeMVnPr7yGqXu5sRI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jmmLQnwJdQD0rWpVO8GuQQhZ1UjOkqdjtDfmxmsppodUxjR5YZEjTKBgQmqYdFfhJ
+	 KOgQok1NEBLltyFa+m5CWHW/3mR737IySex5QNkV/0DTxn8H9yhBlUtgBS37I55VYk
+	 ODmuqmTK5uO+UwMrKCdDDlnunTmITWJWULeoXIoY=
+Message-ID: <372d764f6230a77af63d42a2d378b808@killaraus.ideasonboard.com>
+From: laurent.pinchart@ideasonboard.com
+To: Lingfei Cheng <chenglingfei@foxmail.com>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>,
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Lingfei Cheng <chenglingfei@foxmail.com>, linux-media@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] media: mali-c55: Free the IRQ before media teardown
+Date: Sun, 13 Dec 2026 15:28:49 +0900
+In-Reply-To: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
+References:  <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,21 +67,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212000636.4321-1-a.taylor.4086@gmail.com>
 
-On Sat, Dec 12, 2026 at 12:06:36AM +0000, Andy Taylor wrote:
-> Without doing this the keyboard on the Slim 3 14IWC11 (83RQ) is
-> completely non-functional. The hardware is the same as the 15IWC11 that
-> was already in this file.
-> 
-> Also first patch, so I hope I've done everything correctly.
-> 
+Hello,
+
+This is an automated reply.
+
+You have sent a patch or bug report that appears to have been generated
+by an LLM. The commit message, code and/or problem description show
+little to no real understanding of the issue and changes being proposed,
+and lacks adequate testing on real hardware.
+
+Such patches or reports require a large amount of work to handle. They
+rely on maintainers to propose - and often even implement - a proper
+design. The probability that the author will learn from the experience
+to improve their future contributions is close to zero.
+
+As a result, to make good use of maintainer time and keep the kernel
+development process sustainable, your contribution has been rejected.
+
+If you believe the change you proposed is important, take time to study
+the problem, learn, and develop a solution without AI assistance.
+Answering this e-mail or generating a new version of a patch by feeding
+this reply to an LLM will only result in your e-mails being ignored.
+
+Please note that if your patch attempted to address an important
+problem, maintainers or other contributors can submit and merge a
+similar or entirely different fix without crediting you.
+
+Your contributions to the Linux kernel will be welcome if you genuinely
+desire to invest your time and learn. If you however persist wasting
+maintainer and reviewer time, your e-mail address will be added to my
+block list.
+
+Thank you,
+
+Laurent's mail bot
+
+On Sun, 13 Dec 2026 03:07:21 +0000, Lingfei Cheng <chenglingfei@foxmail.com> =
+wrote:
+> mali_c55_remove() does not free the IRQ requested by runtime resume. The
+> stale irqaction can still invoke mali_c55_isr() after devres_release_all()
+> has released the managed mali_c55 object; drvdata is cleared only
+> afterwards, so the ISR reads mali_c55->base from freed memory.
+>=20
+> This can result in the following KASAN report.
+>=20
+>   BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
+>   Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
+>   Call Trace:
+>    <TASK>
+>    [...]
+>    kasan_report+0x117/0x180
+>    __asan_load8+0x94/0x100
+>    mali_c55_isr+0x47/0x440 [mali_c55]
+>    osnoise_arch_unregister+0x240/0x240
+>    irq_thread+0x165/0x3c0
+>    kthread+0x297/0x300
+>    ret_from_fork+0x4da/0x800
+>    ret_from_fork_asm+0x22/0x80
+>    </TASK>
+>=20
+> Free the IRQ before media teardown and devres release. Guard the call with
+> irq_has_action() because runtime suspend may already have freed it.
+>=20
+> Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Andy Taylor <a.taylor.4086@gmail.com>
-
-Applied, thank you.
-
--- 
-Dmitry
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> ---
+>  drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>=20
+> Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
+> platform device and an injected IRQ during driver removal.
+>=20
+> KASAN reported a use-after-free in mali_c55_isr() in four unpatched
+> runs.  The issue was absent in the patched runs.
+>=20
+> A reproducer and logs are available privately on request.
+>=20
+> diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/=
+media/platform/arm/mali-c55/mali-c55-core.c
+> --- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> +++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
+> @@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pde=
+v)
+>  {
+>  	struct mali_c55 *mali_c55 =3D platform_get_drvdata(pdev);
+> =20
+> +	if (irq_has_action(mali_c55->irqnum))
+> +		free_irq(mali_c55->irqnum, &pdev->dev);
+> +
+>  	mali_c55_media_frameworks_deinit(mali_c55);
+>  	if (!pm_runtime_suspended(&pdev->dev)) {
+>  		__mali_c55_power_off(mali_c55);
+>=20
+>=20
+>=20
