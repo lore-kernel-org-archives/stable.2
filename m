@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797137117;
-	b=3FeUcLfaX6dZ76G/XRKbW90oSnvzEzlr8c8IrU6zswSiNTkfJdVk2ag8GaXcYv8/PqY3
-	 a3zQD5ta3GVLcno8kMXRTQw9P+mnMER6470/fpFARP+p8dUhMtXMu0d8zMwwexXJD4szm
-	 DIht7aKXDcETSj1Cwi9ApAhzp8gNlLw9XqPfj9qKaB+VruPBpBKYUoZFvHf8YBZ8RuC75
-	 0ZVbqYqNDpkZ+8+kup25qYx1loUuCsTiQYorMT/eldgSS0lffneBk2/JYb4L6XfSBqGyf
-	 Znd1RbYGbnJ7gZNHyESI1yYOVV23sW0bFu1Fx4iP5rChT9t7MJgg9DUEZKnwGtVJF4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137117;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LQagtqEqTnJdWbRHfH8D4J40gyvJFIyKKGAAelhqYao=;
-	b=X154jUzJ2OBAw1MKdeRs7CGb+jaezlpaMrqjhRUVITW8tiYVTj6x9JappY4CGfgMOcZx
-	 j6HhV3a3rGkVYJ06kez5vyXMf9e2KzaoCBGHPAhG3FF+trrMNw5TqwBb2wroWl5XqTdJJ
-	 xTPo+wdn64oQY7O81yTHojkdYxOkb2QgIxaBue5RNTDSyoJ0cm+YbNBI1fxA/Tsx0DJCS
-	 IMfD6HJ2GePqm3JInXYo01M1aoKYkUeEr4l4BXr/87o2DqLkGMb9Rz3Nbd4vvsAXWjzE0
-	 emL2EP2OCQfzcSym08+0GEVSkDycpEnjMl0P8BLgvk0nMOEkGFgKihMH5CpozQ4xgUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6Qisp1A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797137567;
+	b=ZTtk2d/0C5pMkb/dkkdf1VP7FdL/eLIfj4Kdz1r2GHKy0BrMFRpmKxGZpOXSXh656EZt
+	 HDyduzOUIw2+d9CtCTK4vM4Urx0Z38+V9BicFeUsAIR5yctiJaXeJAPgGiCxWU3VJE175
+	 KxToLUMufUoMje5tIozs+qtb1XYrZfuIbVqpnc0q4avlApGElXwBa+AFDAoYA1cJ36irb
+	 vcUppjHr8Yjz3gYlLRL0Oyr6ffx+i4TcPqnkX2sJmaosZHdXuWkfTm5r48+5WTpFJfTTZ
+	 Q9sBmMDySVeEaCuHx8z5oFsH8sLi2gNsNWXsJm6cyKp6AAKbnkM6ZL2OZmIvoHvXqaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797137567;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=;
+	b=ldADMK4qNG5WFFkieRv/O4wkjsrS4SfHbo6bfJq6P4z23SxAhN909ue/T6s77D2dNzPr
+	 2LrzRJ+FIUFtoFimQCOckeOp3JBcNznwOWlULJu7xXQu4vW2cDHFx8z5AH0tFcxIcGyBF
+	 d2hznXttUWPAxubABpTov0lCp2q8pCV1jrDmCraeG3ZqhDLYzq9sDHwEUCTJWTyf4QX7h
+	 PsX1N8sc9nYw5FT3cdh3rA0wo6LC5LLv/pk6u8MOXrN2jTnrWZVHpcTP4JC6RLXNxPntd
+	 2CSTpyoWvYakxYKps9z0sqgKkAHmh/KwM8BULoOTiXTLigMHgh+ohnpYpS3ObN5OMqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yiyuzhou.io;
+	spf=pass smtp.mailfrom=yiyuzhou.io;
+	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61BFB606A329;
-	Sun, 13 Dec 2026 04:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9E9606A31D;
+	Sun, 13 Dec 2026 04:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F9E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6Qisp1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A4C1F00936;
-	Sun, 13 Dec 2026 04:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797137117;
-	bh=LQagtqEqTnJdWbRHfH8D4J40gyvJFIyKKGAAelhqYao=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=T6Qisp1AGZy5vssHRDhxBibp1LJpXV4rq2TKKrtfRdLhmiuS6PQeFouXP9WDDDC6E
-	 +qzMNKjB2r2bq6vne2zpqditX6lFKBWZRD2jvcUlAiEMzAUi5BNLCd8I5Ep/YYYjQj
-	 JGOf/X07rikJ3apMfm/pK7jCZxmZVnlo9z6dFCHGlQXx01zB8w/H0BhNEqIDtJZynh
-	 irXyVf/NED5QHp9jhU6oHcXdMn/ix78Y2n63Ri/kax38pF/8M+V+e4lG1FBM3bGafR
-	 JNyiB1OoEHt4HryGR4CgapP9mWtVH1k3QVKgAGRbg8Bvz7VhMUWsLQFbqestYG6yHG
-	 Xy0VdOnCtEk+Q==
-Subject: Re: [PATCH net] FDDI: defza: Initialise ring_rmc_tx_size before
- requesting the IRQ
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: macro@orcam.me.uk, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:45:16 +0000
-Message-ID: <179713711624.3136.6882447473595200134@kernel.org>
-In-Reply-To: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE
+ARC-Seal: i=1; a=rsa-sha256; t=1797137548; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LdYqzymA6nrOiS5E+Nxqe6Lb9p+CRIgdt2jPCXLgjyZ3YXm6AfkkS7tjavw8t/wsXCvrVYF4/GrAI8iH8YY5U7eAfWS2EgVxyJTUus+gM5y/Tjh6tT5WetWWZovXFqVAGRfh8evJBDnnbf79eUsb4v9UniEu+VCYbwCcH/xP2bY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797137548; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; 
+	b=QlbfW2OaslyT1wmNnRB4WtpISriqoPsEVXTifNehD0q6fVpEhRatukRZX9Wue4N1akph+a733nTPDEBUZMPli87gg6vpt96bwx0QFoMZ+eF1YTwwxdBGHsG5SQuvzwEEMG5eD886w/trFiQ3qZ5bscbO9kgLr7y+ZvkpJqbyGtQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=yiyuzhou.io;
+	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+	dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256; b=Hx9EobnEWlvieEs7b8C/8lHXa8jLyaGQjihRM9D+EO+l9ZPTmQhsVlduLbXLE4JDCGL63HoQBQS9US58BphDhwalPn4E+OkA0kB2p/fthc1XM4kqgPd5AshHh6xjmHAokhB2bIXkCB80G9TE4KD5YsGLU1uvkSh1ymlJoEMmOzA=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797137544789704.3078817551079;
+	Sat, 12 Dec 2026 20:52:24 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg KH <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Dennis Wissel <dennis@dsine.de>,
+	stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
+Date: Sat, 12 Dec 2026 20:52:23 -0800
+Message-ID: <20261213045223.2750860-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,183 +73,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message claims that a TX_DONE in the window causes
-  a divide-error oops and a 'Kernel panic - not syncing: Fatal exception…
-- [Medium] The fix is incomplete.
-
---
-
-FDDI: defza: Initialise ring_rmc_tx_size before requesting the IRQ
-
-This patch moves the assignment of FZA_RING_TX_SIZE to fp->ring_rmc_tx_size
-in fza_probe() so it happens before request_irq(). The aim is to stop
-fza_tx() from dividing by a zero ring size if a TX_DONE event arrives as
-soon as the shared handler is installed.
-
-> The resulting divide error raises an oops in interrupt context,
-> which panics the kernel ("Fatal exception in interrupt"):
+On Sat, 12 Dec 2026 19:11:24 +0500, Saad Ahmed wrote:
+> With dynamic debug enabled for drivers/usb/host/xhci.c, the new check
+> in xhci_urb_enqueue() fires on the 045e:028e device immediately before
+> the -19 (7.3.8, AMD 600 series chipset controller):
 >
->   Oops: divide error: 0000 [#1] SMP KASAN NOPTI
->   CPU: 0 UID: 0 PID: 85 Comm: insmod Tainted: G  O  7.3.0 #1 PREEMPT(lazy)
->   RIP: 0010:fza_interrupt+0xf8e/0x1780 [defza]
+>    18:38:39.513957 xhci-pci-prom21 0000:0e:00.0: Resetting device with slot ID 6
+>    18:38:39.514226 xhci-pci-prom21 0000:0e:00.0: Can't reset device (slot ID 6) in default state
+>    18:38:39.514328 xhci-pci-prom21 0000:0e:00.0: Not freeing device rings.
+>    18:38:39.610742 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
+>    18:38:39.611045 usb 6-4: New USB device found, idVendor=045e, idProduct=028e, bcdDevice= 1.10
+>    18:38:39.611089 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
+>    18:38:39.611204 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
+>    18:38:39.611311 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
+>    18:38:39.611415 usb 6-4: unable to read config index 0 descriptor/start: -19
 
-[ ... ]
+Hi Saad,
 
->   Kernel panic - not syncing: Fatal exception in interrupt
+Thanks for the report.  6895dbdc19d9 is my patch, so I'd like to track
+this down.
 
-[Severity: Medium]
-Can this panic happen in any configuration where defza can be built?
+That message comes from the check 6895dbdc19d9 added to
+xhci_urb_enqueue().  ep0 gets EP_DROP_PENDING when it halts while xhci
+thinks the port is disconnected, and new URBs are refused until the
+device is reset.  7.3.7 set the same flag in the same case, but left
+the URB waiting instead of failing it, which would match the 5 s -110
+you see there.
 
-DEFZA depends on FDDI && TC in drivers/net/fddi/Kconfig, and TC depends on
-MACH_DECSTATION in arch/mips/Kconfig. There is no COMPILE_TEST, so the
-driver only builds for MIPS DECstation.
+The first refused URB is logged before "New USB device found", so ep0
+was already blocked before usb_new_device().  For this device that
+request is most likely the device qualifier read from
+check_highspeed(), which a full-speed device normally STALLs.  What I
+can't tell yet is whether the dongle really dropped off the bus at
+that point, or whether ep0 got a normal STALL while xhci still had the
+port marked as disconnected.  The lines that would show this (port
+change events with PORTSC, the transfer completion code, and "Reset
+and clean up ep0 slot 6 after disconnect") come from xhci-ring.c, so
+they are not logged when dynamic debug is only enabled for xhci.c.
 
-arch/mips/Makefile always adds:
+Could you send the following?
 
-    cflags-y += $(call cc-option, -mno-check-zero-division)
+1. The revert test Michal asked for.  In 7.3.y both commits need to
+   go, the follow-up first:
 
-So the compiler emits no teq trap after div/divu, and MIPS div/divu do not
-raise an exception on a zero divisor. The result is just unpredictable.
+     git revert 66d22556db97 9101e54f1b5c
 
-Also, during probe ring_rmc_txd_index and ring_rmc_tx_index are both 0, so
-the loop in fza_tx() exits straight away:
+   With both reverted, the xhci code matches 7.3.7 except for comment
+   fixes.
 
-	while (1) {
-		i = fp->ring_rmc_txd_index;
-		if (i == fp->ring_rmc_tx_index)
-			break;
+2. Complete, unedited logs from 7.3.8 and 7.3.7, using the same USB
+   port on both.  Unplug the dongle, then as root:
 
-The only division that runs is the trailing modulo. Its result only decides
-whether the queue gets woken:
+     echo 'module xhci_hcd +p' > /proc/dynamic_debug/control
+     echo 'module usbcore +p' > /proc/dynamic_debug/control
+     echo 16384 > /sys/kernel/tracing/buffer_size_kb
+     echo > /sys/kernel/tracing/trace
+     echo 1 > /sys/kernel/tracing/events/xhci-hcd/enable
 
-	if (((((fp->ring_rmc_txd_index - 1 + fp->ring_rmc_tx_size) -
-	       fp->ring_rmc_tx_index) % fp->ring_rmc_tx_size) *
-	     FZA_TX_BUFFER_SIZE) >= dev->mtu + dev->hard_header_len) {
-		if (fp->queue_active) {
+   Plug the dongle in, wait about 15 seconds, then:
 
-fp->queue_active is zero at probe time. It is only set in the
-RUNNING/MAINTENANCE state change case of fza_interrupt().
+     echo 0 > /sys/kernel/tracing/events/xhci-hcd/enable
+     dmesg > dmesg-$(uname -r).txt
+     cat /sys/kernel/tracing/trace > trace-$(uname -r).txt
 
-The quoted trace is from x86_64 (RIP: 0010:, KASAN NOPTI, O taint). The
-notes below the --- line say it came from an out-of-tree stub TURBOchannel
-bus and a kprobe that busy-waits for 5 seconds. git am drops those notes.
-Anyone reading the merged commit or a stable backport would see what looks
-like a real interrupt-context panic.
+   Please send the whole files rather than excerpts, compressed if they
+   are too big for the list.  On 7.3.7, the output of
+   "lsusb -v -d 045e:028e" while the dongle is in XInput mode would
+   also help.
 
-Could the description and the Cc: stable justification be reworded to
-describe this as hardening against an undefined C division, rather than as
-a fix for an observed panic?
+3. A boot of 7.3.8 with usbcore.quirks=045e:028e:i instead of the :g
+   quirk.  This skips the device qualifier request.  If the dongle then
+   stays in XInput mode and xpad binds, that request is what sets this
+   off, and you have a workaround until it is fixed.
 
-> The driver's own comment
-> already notes that transmit done interrupts can trigger during reset,
-> which is one way a TX_DONE event can be pending at request_irq()
-> time.
+4. If it is easy for you, a kernel older than 7.3, for example 6.18.y
+   LTS.  That would show whether the first XInput enumeration also
+   fails without the v7.3 commits listed in the Fixes: tags of
+   6895dbdc19d9.
 
-Is this the reset that comment refers to? In the original code, the
-comment and the assignment came right before fza_reset(), which runs after
-request_irq(). So the reset in the comment was already covered.
-
-The hardware int_mask is also only programmed in fza_do_reset(), which is
-called from fza_reset():
-
-	/* Enable all interrupt events we handle. */
-	writew_o(fp->int_mask, &fp->regs->int_mask);
-
-This doesn't seem to show that a TX_DONE could be pending from before
-request_irq().
-
-> diff --git a/drivers/net/fddi/defza.c b/drivers/net/fddi/defza.c
-> index 9bfecc87d6b25..d3597121e55a4 100644
-> --- a/drivers/net/fddi/defza.c
-> +++ b/drivers/net/fddi/defza.c
-> @@ -1365,6 +1365,11 @@ static int fza_probe(struct device *bdev)
->  	fza_regs_dump(fp);
->  	fza_do_shutdown(fp);
->  
-> +	/* For some reason transmit done interrupts can trigger during
-> +	 * reset.  This avoids a division error in the handler.
-> +	 */
-> +	fp->ring_rmc_tx_size = FZA_RING_TX_SIZE;
-> +
->  	ret = request_irq(dev->irq, fza_interrupt, IRQF_SHARED, fp->name, dev);
-
-[Severity: Medium]
-Does this leave the other rings in the same state that this patch is
-trying to fix?
-
-Only ring_rmc_tx_size is set before the handler goes live. fp->int_mask is
-already FZA_MASK_NORMAL at this point, which leaves RCV_POLL, SMT_TX_POLL
-and FLUSH_TX unmasked. fza_interrupt() filters only on that software mask:
-
-	int_event = readw_o(&fp->regs->int_event) & fp->int_mask;
-
-fza_reset()->fza_do_reset() then writes the same mask to the hardware
-int_mask register.
-
-Until the INIT readback, these stay unset:
-
-  - ring_hst_rx, ring_smt_tx, ring_smt_rx and ring_rmc_tx are NULL
-  - the matching ring sizes are 0
-  - fp->rx_skbuff[] is all NULL
-
-The readback only happens after fza_reset() (up to 45 seconds) and
-fza_init_send() (up to 3 seconds), so this window lasts seconds.
-
-If one of these events is seen in that window:
-
-  RX_POLL -> fza_rx()
-	own = readl_o(&fp->ring_hst_rx[i].buf0_own);
-	...
-	frame = (struct fza_fddihdr *)skb->data;
-	...
-	fp->ring_hst_rx_index =
-		(fp->ring_hst_rx_index + 1) % fp->ring_hst_rx_size;
-
-  SMT_TX_POLL -> fza_tx_smt()
-	own = readl_o(&fp->ring_smt_tx[i].own);
-	...
-	fp->ring_smt_tx_index =
-		(fp->ring_smt_tx_index + 1) % fp->ring_smt_tx_size;
-
-  FLUSH_TX -> fza_tx_flush()
-	writel_o(FZA_RING_OWN_FZA, &fp->ring_smt_tx[i].own);
-	fp->ring_smt_tx_index =
-		(fp->ring_smt_tx_index + 1) % fp->ring_smt_tx_size;
-	...
-	own = readl_o(&fp->ring_rmc_tx[i].own);
-
-The zero-divisor modulos are the same kind of bug this patch targets.
-Unlike the division, the NULL-based MMIO accesses do fault on MIPS.
-
-fza_do_shutdown() does not clear the write-1-to-clear int_event bits. If
-the board reset leaves any of them set, the handler sees them as soon as
-it runs.
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() also calls the handler one more time
-on the err_out_irq path in fza_probe(). That path runs with the rings still
-unset when fza_reset() or fza_init_send() fails.
-
-There's no proof that the DEFZA posts these events before INIT. The driver
-only documents a spurious TX_DONE during reset. This patch relies on the
-same kind of trigger, though.
-
-Would it work to limit fp->int_mask to the events needed for reset and
-INIT (STATE_CHG and CMD_DONE, plus TX_DONE for the quirk), and switch to
-FZA_MASK_NORMAL only after the INIT readback has filled in the rings?
-Another option would be to have the ring handlers check that the rings are
-valid first.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212044326.2938711-1-yuanfuxie%40stu.pku.edu.cn
+Thanks,
+Yiyu
