@@ -1,77 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797131250;
-	b=m8Hya0PP5TJNKKyMIr8D1Scpl85uPRlRcyFuiSnGP5GkPFzWYajbQTcEdbpECzBBy6t9
-	 miTGx206qmMVS3VbIB90eu7T/ej3nQnaJWaD+QvY98WcXTXaamXktsqU3xWHmUndpPrOO
-	 qyY87h93umUMEC3ALJXBwryLJVCZbR8DOtT/Pg2w3HDztC6cDc25F2N2VJsn45JnpMUTg
-	 68om7eMgjGaICpBYWMZ13tJg+tYtGD3GuHbvdBO5EpoHRX/EtKNNX2t0BVcvFPfm3crXb
-	 0BRpnc+Aa0MAonU6qnKLOO/5e0uzXDh3sVYWtQlXw2LpguMGdiYpjo9bdyZhe70GWHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131250;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
-	b=OwGY9sjsEEny6ZWNebzUG3VMntUuzamOYGv6OxGOvKYM/ot7h74+mcOeQRuAQ6KdH9f8
-	 VeWb1fNcvvk1IhADzfCP8fK6KQIUHFj8vhjRITrnimrgW6sqdFH55YV+bLXenhUOQhPq5
-	 NLCQT/m0//FpDo8ASUA7NpT6NHYwVXN4ioSGNp/mzAzDADLlgp2Q0j1XNqK4m0sOKiuNS
-	 U6K5izMBdNAjXrP7Z2vRVlYPx6wSEzw01JY0Hn02Jf48hcKJirFdBO9LUzEeBIpxO9CAw
-	 CDD9BD1dKb4jdUvB1lWThkW9VH0sX39aoLIvb0n/VLefyBrPGwxDZxMmJ0YaAmL/kXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD;
-	arc=none smtp.remote-ip=203.205.221.210
-Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797132581;
+	b=Jey86aEagPMByxIDkopuWnHONKYlGtrTx0T0JKcDqPZg4roTAZ+AfEQuw8Sd8O9MzzAL
+	 LI5JxI1FmhlV6fujnjXcu7uIx08iEe0EQrC9O9fDxayYOFuEdrztQRK6bZP+I9TaBqtW5
+	 JpP5N20pyhvAtkTRhFc/n8Y6KyvZ+sTBspPfZJgQhU3MWlTRTTnPml04Q1YrCwdOWfzuO
+	 EtW37VVgOmRYiRG8spWAUB+IcjWPanHNeXvIATtNqWuRYBO+kaD6RW8Vwn9gt1jggDJv+
+	 XeRZuog1T16f6ndfnu/mzWqe/BiZ7tWqJp3qocxGtqVTUsNa8F1u4KaUSpJJaKTfLaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797132581;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+	b=xSPTREpagYR9/VzrAa7Ef8dH2xqkxSRrfmDKRooCnngxO5gE/zZY9idxZQYuqXL+5Cl3
+	 KqW410Y0XjEu6k/Qj6dXRf1VnpMqPbu3bO710lcRunow4aRoUYKuvwScavhDC0TtpM78n
+	 XBsmCnomBo/Q/iQLd3rYlf98FJMKyDP2NsasO74J4KvdkWkA1I7CNPhfe+q205ghdpb+T
+	 1fpRcFAA+NWSz7m85FQlqPj900pLW1+kWjEbNeu4OG4GNUK0OZODH7ynsCSUNVyTkadIq
+	 kyZvq0K1M57uofyPi9ga67Q7pVg+E8K9Ps1t4oHwK4GLcPPlirmIgTwTUmeQ+h1EF1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7754606A31D;
-	Sun, 13 Dec 2026 03:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7754606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EE0606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 03:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EE0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Zei7KLaD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797131245;
-	bh=CehDYtRkbSfLZP3iKPowKcRQqUdRUvDTMYwMILH+S2Q=;
-	h=From:To:Cc:Subject:Date;
-	b=Zei7KLaDJzE9Cvh/xpYtZMTKl3def/JbeJngzVQL9MlTD1Ju16/I+4HALs/0+5KH6
-	 riH3pefHNLV6+ffjJl5B4v9RCPhO7rLuaAn0bVlMmpIo4OkL5sW3zksfJuf/xDYMux
-	 eUoKcuWzJce68kWZvuchUkzUayR48TN1EJC7OPtw=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 1D6ACA4A; Sun, 13 Dec 2026 11:07:22 +0800
-X-QQ-mid: xmsmtpt1797131242tqudwc639
-Message-ID: <tencent_578CC72F2EF9C70DF2100C58875AD407BB05@qq.com>
-X-QQ-XMAILINFO: M0vdiI0AC4YkH0o2MithT8ygv95SYG9lRz8HZAOO8bNQlx04dkJqSwsjSjb5XK
-	 Pt6ZR7VL4942r5/OsWJ2QwirkFNxCs40L51zunTdEdUbNanyKsIKItYV56OCZ+1vLdKo4RICHGJi
-	 XqcJ1x5gzg3bKZyb64JaFQ3xyWPAd8kN6fqiWhiR+tAEJYCNom2USkVBnPGyB8y2v5yrMJf9jvkc
-	 ZYvboJ1ODfpgYzIW9McnLrYj/GsgqRbYlIzswfjpPvBpSlMkwSPazzRph+nRa6iAV9H9GKnP1S7p
-	 SuRSanE+pEBluCjV0KuX3VuZXrYP5toy41b5TqsLxBIBrnxpCehveXdpXKzxOfOwEbK8kTCz9khT
-	 otf0g+RQLR84TZZOhHNif76DHgWN1fS6/yxodl5fm2cJka0PcvOaw8TjYFc+TC4IfgYzOKErWrBY
-	 DgVqUJTCB6en2fA8i8kmeoOoaaZuqCrBjWSK2GDCWPIr9NEnQdVUMmveXMMp+k7FIY8iLylZDiH1
-	 GX3HJs5LODLcUTlRSM0xkBaVxktIUC+Ai5VWX9PUxz1ty1uDcOFaCStFz5ZaU4PlEV04XblvQUKX
-	 5B93BxVzYwUz/jvr238QtJzMJdCpWtvZ1BhWmO8LrzK7mNe81jTZYMSRZdjHvOyxKc113FWC7egU
-	 yray32RkvuRSp4o/2tfDylfclm1OPITb1vFoYC2ioPiZmwy6+2D71X/njGsWRqpd/tdkLVgi52wB
-	 +zD0+987xFS6VffVjiLjl2erFTetTvGt2SClKrCRo4vuhbEjP1OCcAs09RdFTheRv2kEgXE66/0E
-	 9oKl5A+05PayRf0y+SoIDALb/Jxj6xUlSnQb4AuQgxLCPjMGk/0/TE4i4I0IF9qv/62FbjK9ed/1
-	 mAnd/03ppNlhPqO6yQITfCyb2+HFBZnKz5mwYeZvaBw7RYtKEHeRLmkI46ZAJuNuyFeJqCvt43UC
-	 V9k5VzaqOyFZvxe0sqbmrQqH+VKsWpmD1dp8iLDgZWBURZwR15f1u+pInfTzQ1J5myM7WHAw3CAk
-	 CfqEA1LBU/zDseTgD5AwqOb7fVSJCtqsgG9SZuXG0W8R9CJVIgj/adNbb2Bq8i8h9cn+Mo2g==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Daniel Scally <dan.scally@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	linux-media@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: mali-c55: Free the IRQ before media teardown
-Date: Sun, 13 Dec 2026 03:07:21 +0000
-X-OQ-MSGID: <20261213030721.3747833-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5kUYAc7
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-68048ac7992so2059435d50.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:29:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797132580; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EQ/z4rzK0jcig50+Vd8TDdpXYeSWC1dwxJAn/EzzEx0o/hjKYF/tQdtPL+Amkso7xm
+         ZNQb3BGwinuBrMY3MqhcTHkyGk8OlDvJMVXXmHNxtJNC2mmH01mGRh1FgefCibi39BEb
+         RhiL4oyEBtREmwNhq1CLHGj2RPkjYAU+s9n4KELd3TqURR0RZ03l3pe+oSUHrxbfI0WO
+         kCqkZsNbsdqpWg20zEm2YGUZ3n5yvzeE67YN/lIN8YDSe/mT0jSvUoOiMENU4I5t0C9q
+         dPIXhNRr7ns7nu5GyEviAJegwbCA89Hdr21UUJbeg/N2yGjbQS4AjMK+hxvhnLKhYN/P
+         vTHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        fh=wZq/YL6wfMSYS9FixrqTAH22CCj+o81AuQNTO0k0tTY=;
+        b=bXPwptY836b9ElrIZOAGSFW2hOi7qdkmR7UHd0nxaPhgQMtCGvW/fw/0x/iCtcCdub
+         /sEKVnjLJWzMXrg6kfDejnL+NMdi+X2apEbzDFNxO/DAtUb4JueVjDlmsgKkfJDDLSmw
+         Q8N3qHwrODBkxL3oWdpzTnPz+zjtC4Ed9GYOUH2Tiy/rx7QCtvf70nRXYNvj7RpXu/TO
+         ggM13n7P0kjmFbqKzYyz3zfDCiZg2xozxh7pRPj5me6ygPeu0D1dpkpT1h6EWicBcvxm
+         tGRBie6gyIJBuAJpQq2xq26sBj7OW3zqKgPBqsW1aHVpJAyaO84lxMSiOab7Jj0EK0sI
+         dLiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797132580; x=1797737380; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        b=Q5kUYAc7n3VGXja2vyVk8nbXJDJRv/fqZ+hLXsg2syNxGGOe3JplVPOo0H+a+LwD1c
+         4JvpA7KTKadQvGb0vhkGDHNeX+bhaiKnJDquy8eU/pArFJ1QJDgOSohu+9KMbKuEPtQL
+         qbOpnruIqTOApWeXaiNPqw2TShzF67Oa5Cx87IlsFtqjyXCIlAp5elaXUwPb2OV2j8/i
+         7IG28kagf1vTiHcHY4K9noNj7AAwhfmuEyHWlT3XKb5TOohT9QHeLmr5XdpoEFmK4kdb
+         Debpnaz/IV6oIOrFATATi/xjii7zd53174mVlFhUfqnuGWI6B6T6rkpDxImY33KFq+27
+         QxNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797132580; x=1797737380;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sOBxrhjHtm4zcuyorrbf11ohNpuFOHc48zK4F+pVT/g=;
+        b=c80FekPCm/rCILsoW1mpb593dcAJJ8rifhP4ICWdvqCWpEnw/BTm62oMxv1x44XMOe
+         j6CYWnHk9aIO9moGWQWp2GchABZ3E68rBdtdqhwLXIdTPaRMNqjs26Pcdpy5nTqvT63c
+         06EiHTS4NRGg5m+yzBftPcBorBFvdybErCQgkKkuLT/g7Ac+jOQqZscLg9huebONGZ/k
+         mANTbAqOkvMu3QcWTnvFRKsA3JTFOwJoI4U+/r04R5yn0Idc57cWMlaIej2As2NNL7c5
+         6r07QGpBzEWfe0YsKz/n6vFkEWaj0LCzhFzKojeCw2Hz25R0jdGHavU42RRyjzrPFvky
+         dMDw==
+X-Forwarded-Encrypted: i=1; AL+hErHfyChzF/2J+spnhRprUcZcCeFmxbZ3yE5HKCbZe2lQs/xI8WSv1s9pRMAPWmsoo71pay+vg6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyLNOXzSmwFScFaYmmrflsjH9/TVl9j/+E44ZhX/v/XzryBu3m
+	w+50bcNjBRbUI86LZXoqzw0sqbHiTzxaDe389HM7HGvTUKmWCQHofYQB4FvwLfmZr68aZZKv3Qm
+	7Nh8Co3jcwDmU6rLH3FkvTD/1lZZIxOs=
+X-Gm-Gg: AZFdTZe05hX8Ehk2XHEIRMNKIPHShfsyXNny6vqbMgNvJHu03rPQqFMfvjXKT8xRRAO
+	4LIONhX0pFgKhSZMcEAYyZ1VtyAwj61vQkM+yMxWWcQZ+0Oh69UELwiIzsblwRCjYjTXUjQ3r/u
+	KinWnxJs1ToZDHVdlg+6PKVBLXgCfHj+oQeWqCyr6D7zayLhDgfwWoqwo4JB7/DKHgbMLSnHQf3
+	+SCQbAQdHeTgGOgySkV0hdCm0lg41sX5rUQUeRwiVPpt1yimRtFfTffxhwLuO6JgNoMCrW6plCu
+	SQgG46SdaS0VxK7mpGrBhm5anEdt7km+uVMf/bDgOs6ApnOAgx86oZyHkNjRd6Hzn2MEbCv49te
+	h23Ztuf1dREZZzgyoCD2jJ6KKkE/6svnJdH2a53ccmluEqwRTi4yAXPQcABxB7tI8lIu4gSBpD5
+	ZV9XzDK9eu3YzUavldRbjK6jV+UuKJgghwrIOzqh3t6goCdg5kyNd1d8f6lu4U46kJZyx2Dafhr
+	pD7Pptz
+X-Received: by 2002:a05:690e:140e:b0:67e:58f:5736 with SMTP id
+ 956f58d0204a3-68067df6275mr625603d50.77.1797132579752; Sat, 12 Dec 2026
+ 19:29:39 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,60 +106,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
+In-Reply-To: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
+From: JonathanBT <thamrinjonathan@gmail.com>
+Date: Sun, 13 Dec 2026 10:29:27 +0700
+X-Gm-Features: Aa3M54rMkTl15PF6tMVxN9VgASQOvot11SkvY0cBPi9xocdhoSnoJCQtMl2U6es
+Message-ID: <CANdk078P_30OFkrU37_E5Jy7YO-JGzN-RMofR168cWU5smv=fg@mail.gmail.com>
+Subject: Re: [PATCH net v2 0/2] vsock: account queued skbs to a memory cgroup
+To: thamrinjonathan@gmail.com
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-mali_c55_remove() does not free the IRQ requested by runtime resume. The
-stale irqaction can still invoke mali_c55_isr() after devres_release_all()
-has released the managed mali_c55 object; drvdata is cleared only
-afterwards, so the ISR reads mali_c55->base from freed memory.
+Self-NAK for 2/2: a guest can send OP_RW packets with len 0, which
+still get queued on the host socket, so charging only skbs with
+payload leaves them uncharged. v3 will charge by op (all OP_RW,
+control packets not charged) for both patches. I'll send it after
+the 24h window.
 
-This can result in the following KASAN report.
-
-  BUG: KASAN: use-after-free in mali_c55_isr+0x47/0x440 [mali_c55]
-  Read of size 8 at addr ffff888012c30040 by task irq/26-mali-c55/186
-  Call Trace:
-   <TASK>
-   [...]
-   kasan_report+0x117/0x180
-   __asan_load8+0x94/0x100
-   mali_c55_isr+0x47/0x440 [mali_c55]
-   osnoise_arch_unregister+0x240/0x240
-   irq_thread+0x165/0x3c0
-   kthread+0x297/0x300
-   ret_from_fork+0x4da/0x800
-   ret_from_fork_asm+0x22/0x80
-   </TASK>
-
-Free the IRQ before media teardown and devres release. Guard the call with
-irq_has_action() because runtime suspend may already have freed it.
-
-Fixes: d5f281f3dd29 ("media: mali-c55: Add Mali-C55 ISP driver")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
- drivers/media/platform/arm/mali-c55/mali-c55-core.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-Tested on v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic Mali-C55
-platform device and an injected IRQ during driver removal.
-
-KASAN reported a use-after-free in mali_c55_isr() in four unpatched
-runs.  The issue was absent in the patched runs.
-
-A reproducer and logs are available privately on request.
-
-diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-core.c b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
---- a/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-+++ b/drivers/media/platform/arm/mali-c55/mali-c55-core.c
-@@ -863,6 +863,9 @@ static void mali_c55_remove(struct platform_device *pdev)
- {
- 	struct mali_c55 *mali_c55 = platform_get_drvdata(pdev);
- 
-+	if (irq_has_action(mali_c55->irqnum))
-+		free_irq(mali_c55->irqnum, &pdev->dev);
-+
- 	mali_c55_media_frameworks_deinit(mali_c55);
- 	if (!pm_runtime_suspended(&pdev->dev)) {
- 		__mali_c55_power_off(mali_c55);
-
+On Sun, 13 Dec 2026 at 10:06, Jonathan Bastari Thamrin via B4 Relay
+<devnull+thamrinjonathan.gmail.com@kernel.org> wrote:
+>
+> vsock skbs built by the virtio transports and by vhost are allocated
+> with GFP_KERNEL, so data queued on a socket whose reader isn't reading
+> is not accounted to any memory cgroup. A socket's buffer can be raised
+> to 4 GiB - 1 without privilege, so a task can hold far more memory than
+> its memory.max allows.
+>
+> Patch 1 accounts skbs built by virtio_transport_alloc_skb() to the
+> sending task's memcg. Patch 2, following Bobby's review of v1, does the
+> same for the skbs vhost_vsock_alloc_skb() builds for guest to host
+> traffic, which charges them to the vhost device owner, normally the
+> VMM. Both only charge skbs that carry payload, so control packets
+> (credit update, shutdown, reset, response) never fail because a memcg
+> is full. Charging the receiving socket's memcg instead would need
+> sk_memcg support in vsock, so I left that as future work.
+>
+> This was found with the help of Claude Code while reviewing the vsock
+> buffer size and credit handling, and confirmed with a reproducer on
+> v6.12.121 (KASAN build). The code is unchanged in current net.
+>
+> Testing on net (7da4f133091d), KASAN build (v1 of patch 1 was also
+> tested on v6.12.121):
+> - patch 1: the loopback reproducer is stopped by the memcg OOM killer
+>   at memory.max, and memory.current follows the queued data
+> - patch 2: a test program that drives /dev/vhost-vsock as the guest
+>   shows the same before the patch and is stopped by the memcg OOM
+>   killer at memory.max after it
+> - tools/testing/vsock/vsock_test over loopback on net with both
+>   patches: 44/44 (test 33 only prints a G2H transport notice), no
+>   KASAN or WARN
+> - checkpatch.pl --strict is clean
+>
+> The reproducers are available. I'm sending them to the vsock
+> maintainers privately.
+>
+> Not covered: rx buffers the virtio guest driver posts from its refill
+> worker, where there is no task to charge. Also not covered:
+> virtio_transport_collapse_rx_queue() copies queued data into new skbs
+> allocated with GFP_KERNEL. The uncharged part is bounded by what stays
+> charged in the queue, so it is an undercount rather than a way around
+> the limit. I left it for a follow-up.
+>
+> An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+> SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+> could break users who raise vsock buffers for throughput, so I went
+> with accounting, but I can switch if you prefer the cap.
+>
+> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> ---
+> Changes in v2:
+> - Add patch 2, accounting vhost guest to host skbs (Bobby)
+> - Only charge skbs that carry payload, so control packets can't fail
+>   at the memcg limit (Sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261211-vsock-l2-v1-1-762f8b0382=
+16@gmail.com
+>
+> ---
+> Jonathan Bastari Thamrin (2):
+>       vsock/virtio: account TX skbs to the sender=E2=80=99s memcg
+>       vhost/vsock: account guest TX skbs to the device owner's memcg
+>
+>  drivers/vhost/vsock.c                   | 7 +++++--
+>  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+>  2 files changed, 10 insertions(+), 3 deletions(-)
+> ---
+> base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+> change-id: 20261211-vsock-l2-c062f141cc3e
+>
+> Best regards,
+> --
+> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+>
+>
