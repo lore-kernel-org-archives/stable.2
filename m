@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797147621;
-	b=JxvRToA4SxPYdC8341trRTlP//qrqDFOxrdBoD3r4hOPcZfWZjON2AJ25UMa9kajqL1C
-	 0UvybCmkyX+Vj6c3BOXyBuPPJMv2QnBE0+CLHpcXpma/CNl/NGmyXTRFqLlsW6m12xs9V
-	 ceG7xZEAY22XB5MQVglNJDfTxyAXtZKZgBAPmPXJW+ibUY+Cyi4QAFzfKNfcvwS5klVPt
-	 WNX1xEpzLQoqLpIoqEZj2HlfK44zsQgoVR4z2N6UufsLfEgtRshgLuNUvRvJZlME37ft0
-	 08TOIYzik4CjrIVv/P6LqipIXijxtSe3Z1F3pb+SockahAb5T5Fa3Ed+tQK5SXqXoUg==
+	t=1797147666;
+	b=E9urqMSpmWtx29vYe26JzH2bp1yaul3ID5ntkzeZuly6UUN6r4WW6pN+GIWsCdIY/5PW
+	 auztfobDn9q6FTIpPy44GDUytfMpd298mSb/kjlxAFAAw1U+8knoaVjPtv1qdM0beN/gp
+	 E6zY7NDfezXBpQIFVqDT5DP3y0f1ybNp0NvkEXHtv8LH0OQAFxkfCfp28N8YYrV3IT7Xd
+	 Tu13miTmG3k0mh1HYjnO5ukHktYC14X5v6PAlc/QhDxXwGQsTPXXt6y+pLbenijdTUq3Q
+	 W+sQ/Vq0tye/aCRkeOGOVCPIREJAdBoTNYbKNVaCchUhW/LYqpIIsulQhZwqQxxYDRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797147621;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=;
-	b=xixCXTDneX0qgBzbV4ez/6hIQy0uQoScbuTx9NKM24/wqobGmHsA80oKF2gtt77HsPa/
-	 +ZMjIc8/ZmkqWKl+lpZ0oP1rBRCOm/ESL/JYbW6LxrkHTlqRiNFOFrKPkfjhgEIcxnApy
-	 /tHzm2vms5fHTtMyUISqR/QjxWOD04scwiti2uCozTDJv8O9Ow9mnK3moW3h62MXRsDp3
-	 8MUsjp4zDLBij72CRKAu8mDnKmiYn5qRZx3kRCi6G6p4qZrzdYOTYIG+WFGAxis3Xce1G
-	 HQnbJS8+cGjMBWMGGjayNbaaGLR4XmPJ/R/gHxLUhJJXEDN4aALX884kXbDbQUhg48g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797147666;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=0PjIrLYs4vsWlIcqAs3OGNqenRULrzetrRvz7nEWCPo=;
+	b=2+CXBnGwz4I6JLMeQMU7Ffn5Lenpv5b5SROwBtLnbJcVkic2NAo6CfJlfCoT3sX62GrJ
+	 f1T8ANJ1fLEWW+0QS/ESWPwIFp29kNSEWt5XJUh2yWOEBp62jWe/9LjzM0ahWebtrp7z9
+	 F5I1puOvCB1F7KWWUhj+VFEuff8VNI3oNgNaczUhLLM2PqSrxg3DZHHxR4BFCnI05hsCk
+	 pAmBEJaxguO184NxyzvD8gUJvCFvmetq1wf+F9yQh5GGCo6UOwIfS3dD+m7LHwVkpVcqo
+	 i1Jl2D+fjGXRsqDKMsCXaMa1YiWRBxqBP9qYYcR1FnRnYcNDb1q5224LjmPHNp+veeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1ARHuIj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIdQ4+aq;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9402606A31D;
-	Sun, 13 Dec 2026 07:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDE4606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 07:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BDE4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1ARHuIj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954F31F00936;
-	Sun, 13 Dec 2026 07:40:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797147621;
-	bh=5GhiJPEZ/q2ATGuongbGSU+QpIP7/VtEC02PsWZ4cXY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O1ARHuIjmsa4qf5tTjAZYkT06CBRG/269KEBM/LuNoCDEecB/b1cCUEVfnD8VCFNT
-	 G6B7Db9O07mfkbJxV//w+kjbpCS0Xj7rZ3+ipYKrhARCpmJyXu7jyXbI5F2qk1L5jN
-	 SyAQ3VIAbH7tvByh2ym2sPThuYyOqbENMc5nwha5NrGhnHIRIOi4BYUjT4Mw6pyuB6
-	 s/WlQ8NDiyCsEs0LbbE8OeMnzdmrKxPpQYtb/2P6kvAEYhQ/9qTpW76wtoMwFrWQ+p
-	 vWGZer7DeWGKgDri3ezcv0AAuJ6PG3ilG/pN3iElJtyqXlrE/tgI2sSiNnj+d0JBk6
-	 r2qSSaqhe0aMw==
-Subject: Re: [PATCH net] net: sparx5: init PHC state before registering clocks
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
- daniel.machon@microchip.com, UNGLinuxDriver@microchip.com,
- richardcochran@gmail.com, quentin@q-lab.dev, horms@kernel.org,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- stable@vger.kernel.org
-Date: Sun, 13 Dec 2026 07:40:20 +0000
-Message-ID: <179714762012.3136.5757855222053264953@kernel.org>
-In-Reply-To: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212073921.3135573-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIdQ4+aq
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc36889656so6214935e9.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 23:41:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797147665; x=1797752465; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0PjIrLYs4vsWlIcqAs3OGNqenRULrzetrRvz7nEWCPo=;
+        b=yIdQ4+aqEkdhqn0e91O1xLsGlxTVanQQf3bjt36SP/0n1Iqr0zWgc7/AvpjooEjMaR
+         xI0q1hq/EtRj686pbDkcKrwuYynXgO/j+OA+WBHjzvB6a7G7s51Sqp4HLqIL/m1BbBii
+         YnIxkvOomMInIs2pB1a+otkClXfaAyhHkd7S8LTFilMmyRo36SivHG7ZcuEEmZtAU6iJ
+         bnQmdQC7QFUOyGcFnyG8T/WDSGcBfsLbsgVoEVOdWnLMcfcAfugfwiNY0hTnUXisdeut
+         i2b/E3gqWxNReQiE1aIpg8iinW3VASA1MAanwFe7POTO//emjaL0r756cyvlYQ13vxIw
+         cgFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797147665; x=1797752465;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0PjIrLYs4vsWlIcqAs3OGNqenRULrzetrRvz7nEWCPo=;
+        b=HTYP3+WvEqAaXlTUizaOCMPlp4nlirYU64ZM1b9LlGbMHp/PEFJc+KrLo6VnA2V+Cy
+         a7RLs+igij58RENXIQBmf16VFsoOqYrByIV/A2cAMxfzPXBCpSTJ34LwEF/MD7KGEbve
+         84ayuGTEoPzm0VpO+ghoFsFzhRWqifq+29nFSFCRTAemJazIHyQlTxPs8xVa93lxX+lV
+         WqvKizoUNIzI/LxmYXpV5FFZVb/0iSSr0AVbQkGInPSQ0QfISNJowbL+NGIhARqZwFYv
+         JGsUXjsQtB4H6VDHUmbN8DELu2htgJxkuMWVUBPWu7Zm2vapRtBgVnc9jMwRygv6NFqJ
+         cHmA==
+X-Forwarded-Encrypted: i=1; AL+hErEg420Mt9Lkdhr71YLHrKUy7nNxR4vmheaduC/BCFBzT05xsQD34RtmclB1Wbz1a8lI+2qPWCI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mtEK32rOnmR6YDzVvd/CMG8C4cNivn671u/mT5lLb7gnDUn6f
+	HnAC9K72mqb6S11eJ/3a43vL3U/kp1Tnb38useHj6SPt6R/i7FLSTcij
+X-Gm-Gg: AZFdTZcLbxp+JMg7gTb6IRQYZByuswp4MTwSDv1jtMQBtjepIXKfzEknH5cEMpERV3q
+	RTCsUG58nEpCpafHAu4mdMCyMphsRMcuO1BV960FKjxLRWu3CJa0ZP6i9yXaEsET7+VwYuwHUhW
+	brORedKqdsWgmd3/fSqfTdpd2Rz8o3IbkoRkNx4o70io4nlZnpwBl6qlFWa752xK+v7ONQk4sat
+	/dm3AxjUw2RenSFLNDzehBtkR1j3PKXi7MWC2HKqEcNCREzetDD78+jwsy5x7avUDkQ9wyoGbCy
+	/fMEYZBw/czy9jVLQ0KPx09HqRiDmMyP5PU/62o1R36POHGQhx8Ii8BJLKBhHcACawAfd/D5Ppx
+	AbvXf5NM4A5N4Wq75SB944SOTZHCCx1l7/pEjCvYNSP7CxtfUwzHr73WOOG+3zI62RSIu0XRGwS
+	evzd5qDLx5cVMjp1+veocJ1pdLkZNIKILyZvIXVJAYY+Exc9C2ljy453BHKOxAfdOtTY7d0vlEm
+	yglcJJWcC0Rr/tst348c2s5/ny8W+ntHghp1GDn+H1BFhOtfVJkWoEaO4ClC9Da2W7CBJC0aWya
+	Kui8qQVGOWpdAnxwfc1Sl2dRJeY7ojX7VloRdR54
+X-Received: by 2002:a05:600c:83c7:b0:4bc:3081:996 with SMTP id 5b1f17b1804b1-4bc368c4394mr46044065e9.25.1797147664750;
+        Sat, 12 Dec 2026 23:41:04 -0800 (PST)
+Received: from [127.0.1.1] ([88.247.33.16])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm183172645e9.1.2026.12.12.23.41.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 23:41:02 -0800 (PST)
+From: Mehmet Gokcay <mgokcay@gmail.com>
+Date: Sun, 13 Dec 2026 10:40:32 +0300
+Subject: [PATCH 1/2] media: vicodec: return the buffer before completing
+ its request
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,295 +93,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (4) · Medium: 1 · Low: 1 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch closes only the /dev/ptpN window.
-- [Low] The changelog presents a 'KASAN report on Linux 7.3.0' with a
-  call trace, but never says how the splat was produced.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but lan966x, the
-  sibling Microchip driver, has the same probe-ordering bug, and the…
-- [High] This problem wasn't introduced by this patch, but the tc-flower
-  stream-gate (PSFP) offload path reaches sparx5_ptp_gettime64() on a…
-- [High] This problem wasn't introduced by this patch, but if
-  registration fails part-way, PTP clocks are leaked and left pointing…
-- [High] This problem wasn't introduced by this patch, but
-  sparx5_ptp_irq_handler() takes ptp_ts_id_lock with a plain spin_lock()…
-- [Low] This problem wasn't introduced by this patch, but
-  sparx5_ptp_adjfine() writes PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 <<…
-
---
-
-net: sparx5: init PHC state before registering clocks
-
-This patch assigns phc->index and phc->sparx5 before ptp_clock_register()
-in sparx5_ptp_phc_init(). It also moves the ptp_clock_lock, ptp_ts_id_lock
-and ptp_lock initialisation ahead of the PHC registration loop in
-sparx5_ptp_init(), so that a clock_gettime() on a newly registered
-/dev/ptpN no longer finds a NULL phc->sparx5.
-
-> KASAN report on Linux 7.3.0:
-> 
->   BUG: KASAN: user-memory-access in sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
->   Read of size 8 at addr 0000000000014940 by task trigger/89
->   Call Trace:
->    <TASK>
->    sparx5_ptp_gettime64+0x45/0x370 [sparx5_switch]
->    pc_clock_gettime+0x99/0xf0
->    __x64_sys_clock_gettime+0xda/0x160
-
-[ ... ]
-
-[Severity: Low]
-Could the changelog say how this splat was produced?
-
-The trace is from x86_64, but SPARX5_SWITCH depends on
-ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST, and both of those are ARM64
-SoCs.
-
-The notes below the --- line say three things:
-
-  - the bug was found by static analysis
-  - the test environment was an out-of-tree stub
-  - the kernel under test was modified to widen the window after
-    ptp_clock_register()
-
-None of that will reach the git history.
-
-Documentation/process/researcher-guidelines.rst asks the commit log to say
-how the problem was found and how the change was build tested and run-time
-tested.
-
-Without that, a stable reader may assume this crash was reproduced on real
-hardware with an unmodified kernel.
-
-> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> index 9f61692b243b7..e02f742812787 100644
-> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_ptp.c
-> @@ -596,13 +596,12 @@ static int sparx5_ptp_phc_init(struct sparx5 *sparx5,
->  	struct sparx5_phc *phc = &sparx5->phc[index];
->  
->  	phc->info = *clock_info;
-> +	phc->index = index;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but phc->index feeds this
-expression in sparx5_ptp_adjfine():
-
-	spx5_rmw(PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS_SET(1 << BIT(phc->index)),
-		 PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS,
-		 sparx5, PTP_PTP_DOM_CFG);
-
-PTP_PTP_DOM_CFG_PTP_CLKCFG_DIS is GENMASK(2, 0), with one bit per TOD
-domain. Was BIT(phc->index) intended here?
-
-As written, the values are:
-
-  - index 0 gives 0x2, which is domain 1's bit
-  - index 1 gives 0x4, which is domain 2's bit
-  - index 2 gives 0x10, which FIELD_PREP() quietly masks to 0 because the
-    value is not a compile-time constant
-
-So the domain being adjusted is never put into clock-config-disable while
-the two halves of PTP_CLK_PER_CFG(index, 0/1) are written. Another
-domain's bit is toggled instead.
-
-lan966x_ptp_adjfine() has the same expression.
-
-> +	phc->sparx5 = sparx5;
->  	phc->clock = ptp_clock_register(&phc->info, sparx5->dev);
-
-[Severity: High]
-This is a pre-existing issue, but does lan966x have the same ordering
-problem? This patch leaves it alone.
-
-lan966x_ptp_phc_init() still assigns the fields after registration:
-
-	phc->clock = ptp_clock_register(&phc->info, lan966x->dev);
-	if (IS_ERR(phc->clock))
-		return PTR_ERR(phc->clock);
-
-	phc->index = index;
-	phc->lan966x = lan966x;
-
-Also, lan966x_ptp_init() only calls spin_lock_init(&lan966x->ptp_clock_lock),
-spin_lock_init(&lan966x->ptp_ts_id_lock) and mutex_init(&lan966x->ptp_lock)
-after the loop has registered every PHC.
-
-A clock_gettime() on /dev/ptpN in that window would reach
-lan966x_ptp_gettime64(). That function loads phc->lan966x, which is still
-NULL, and calls spin_lock_irqsave(&lan966x->ptp_clock_lock, flags).
-
-The changelog says this came from a static analysis of probe ordering in
-network drivers. Would it make sense to fix lan966x as well, so stable
-gets both drivers?
-
-[ ... ]
-
-> @@ -657,16 +656,16 @@ int sparx5_ptp_init(struct sparx5 *sparx5)
->  	if (!sparx5->ptp)
->  		return 0;
-
-[Severity: High]
-This is a pre-existing issue, but what happens to the PHCs when this early
-return is taken?
-
-sparx5->ptp is only set when the optional "ptp" interrupt exists and
-SPX5_FEATURE_PTP is set. The DT binding allows leaving out the ptp
-interrupt. In that case phc[].sparx5 stays NULL and ptp_clock_lock is
-never initialised.
-
-SPX5_FEATURE_PSFP is still set on those targets. sparx5_tc_flower_replace()
-checks only that feature before it reaches the PTP clock:
-
-sparx5_tc_flower_replace()
-  sparx5_tc_flower_psfp_setup()
-    sparx5_psfp_sg_add()
-      sparx5_new_base_time()
-        sparx5_ptp_gettime64(&sparx5->phc[SPARX5_PHC_PORT].info, &ts)
-
-sparx5_ptp_gettime64() then dereferences phc->sparx5 == NULL. That is the
-same oops this patch targets, and a tc flower filter with a gate action is
-enough to trigger it.
-
-The other caller of sparx5_new_base_time(), sparx5_tas_enable(), has a
-guard:
-
-	/* The base time is taken from the PTP clock */
-	if (!sparx5->ptp)
-		return -EOPNOTSUPP;
-
-Should the PSFP path have the same check?
-
->  
-> +	spin_lock_init(&sparx5->ptp_clock_lock);
-> +	spin_lock_init(&sparx5->ptp_ts_id_lock);
-> +	mutex_init(&sparx5->ptp_lock);
-
-[Severity: Medium]
-Is this still too late for the PTP IRQ and RX timestamp paths?
-
-Earlier in sparx5_ptp_init(), before any of this state exists, the code
-does:
-
-	err = devm_request_threaded_irq(sparx5->dev, sparx5->ptp_irq,
-					NULL, ops->ptp_irq_handler,
-					IRQF_ONESHOT, "sparx5-ptp",
-					sparx5);
-	...
-	sparx5->ptp = 1;
-
-mchp_sparx5_probe() calls sparx5_frame_io_init() before
-sparx5_ptp_init(), so the xtr/fdma RX handlers may already be running.
-They are gated only by sparx5->ptp:
-
-sparx5_ptp_rxtstamp() {
-	if (!sparx5->ptp)
-		return;
-
-	phc = &sparx5->phc[SPARX5_PHC_PORT];
-	sparx5_ptp_gettime64(&phc->info, &ts);
-	...
-}
-
-A frame extracted between sparx5->ptp = 1 and the PHC loop would hit the
-NULL phc->sparx5 in sparx5_ptp_gettime64() and the uninitialised
-ptp_clock_lock.
-
-The IRQ path can hit the same problem if the two-step timestamp FIFO holds
-a stale entry at probe. That looks possible for three reasons:
-
-  - sparx5_ptp_deinit() never drains the FIFO
-  - the switch reset is optional and shared
-  - sparx5_init_switchcore() skips RAM init when CORE_ENA is already set
-
-In that case sparx5_ptp_irq_handler() or lan969x_ptp_irq_handler() can run
-as soon as the IRQ is requested. It would take ptp_ts_id_lock and
-ptp_clock_lock before they are initialised. It would also walk
-port->tx_skbs before the skb_queue_head_init() at the end of
-sparx5_ptp_init():
-
-		spin_lock_irqsave(&port->tx_skbs.lock, flags);
-		skb_queue_walk_safe(&port->tx_skbs, skb, skb_tmp) {
-
-With a zeroed sk_buff_head, skb starts as NULL. NULL is not equal to the
-queue head, so the loop body dereferences NULL.
-
-Would it be better to set up the locks, the phc->sparx5 and phc->index
-fields and tx_skbs, and to drain the FIFO, before
-devm_request_threaded_irq() and sparx5->ptp = 1?
-
-[Severity: High]
-This is a pre-existing issue, but is ptp_ts_id_lock taken safely with
-respect to softirqs?
-
-sparx5_ptp_irq_handler() is a pure threaded handler with a NULL primary
-handler, and irq_thread_fn() calls it without local_bh_disable(). It takes
-the lock with a plain spin_lock():
-
-		spin_lock(&sparx5->ptp_ts_id_lock);
-		sparx5->ptp_skbs--;
-		spin_unlock(&sparx5->ptp_ts_id_lock);
-
-The transmit path takes the same lock and can run from NET_TX softirq. One
-way to get there is when sparx5_ptp_txtstamp_request() returns -EBUSY and
-the skb is requeued:
-
-net_tx_action()
-  ...
-    sparx5_port_xmit_impl()
-      sparx5_ptp_txtstamp_request()
-        spin_lock_irqsave(&sparx5->ptp_ts_id_lock, flags);
-
-Suppose a hardirq arrives on the same CPU while the IRQ thread holds the
-lock. Softirqs run on irq_exit, and net_tx_action() can then spin on a
-lock this CPU already holds.
-
-lan969x_ptp_irq_handler() takes the same lock with spin_lock_irqsave().
-Should sparx5_ptp_irq_handler() do the same?
-
->  	for (i = 0; i < SPARX5_PHC_COUNT; ++i) {
->  		err = sparx5_ptp_phc_init(sparx5, i, &sparx5_ptp_clock_info);
->  		if (err)
->  			return err;
-
-[Severity: High]
-This is a pre-existing issue, but are the clocks registered in earlier
-iterations leaked when a later sparx5_ptp_phc_init() call fails?
-
-The commit message says "no failure path needs additional rollback". That
-holds for the moved assignments. However, this loop returns without
-unregistering phc[0..i-1], and mchp_sparx5_probe() skips
-sparx5_ptp_deinit():
-
-	err = sparx5_ptp_init(sparx5);
-	if (err) {
-		dev_err(sparx5->dev, "Failed to initialize PTP\n");
-		goto cleanup_frame_io;
-	}
-
-struct sparx5 is devm-allocated and embeds phc[].info, and
-ptp_clock_register() keeps that pointer in ptp->info. When probe fails,
-devres frees the struct, but /dev/ptp0 stays registered. A clock_gettime()
-on it would then call through ptp->info->gettime64 in freed memory.
-
-ptp_clock_unregister() does not handle an ERR_PTR. So the rollback would
-need to unregister only the indices that succeeded, rather than reuse
-sparx5_ptp_deinit().
-
-[ ... ]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-vicodec-manual-complete-order-v1-1-42e8e1d5f328@gmail.com>
+References: <20261213-vicodec-manual-complete-order-v1-0-42e8e1d5f328@gmail.com>
+In-Reply-To: <20261213-vicodec-manual-complete-order-v1-0-42e8e1d5f328@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Cc: Farhad Alemi <farhad.alemi@berkeley.edu>, linux-media@vger.kernel.org, 
+ stable@vger.kernel.org, Mehmet Gokcay <mgokcay@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2772; i=mgokcay@gmail.com;
+ h=from:subject:message-id; bh=FUmhDFgFAIlrRP2NXIBKb2yTKiC7lOX72BCWcDfr8R8=;
+ b=kA0DAAoW6fr45hRypT0ByyZiAGseTAShEIvU8Gw6n1K8VKgrFNN3KTH+ijtmE5ycx/g6dhZ27
+ Ih1BAAWCgAdFiEErSFPQskRjMnj2LAy6fr45hRypT0FAmseTAQACgkQ6fr45hRypT2hZgEAniqp
+ kFvKz7abEsx4FjlRR7jYFa8ZHykm5m4qsVg7Kg4BAP9CEA0sskuOo65mRifcHoB4e/GVCXctN/e
+ voEM0ekkA
+X-Developer-Key: i=mgokcay@gmail.com; a=openpgp;
+ fpr=AD214F42C9118CC9E3D8B032E9FAF8E61472A53D
+
+Since commit d14d93f94076 ("media: vicodec: add support for manual
+completion") the stateless decoder marks its requests for manual
+completion. vicodec_return_bufs() then calls
+media_request_manual_complete() for each OUTPUT buffer it gives back,
+but it does so before v4l2_m2m_buf_done(). At that point the buffer is
+still an incomplete object of the request, so the request core warns:
+
+  WARNING: drivers/media/mc/mc-request.c:528 at media_request_manual_complete
+  Call trace:
+   media_request_manual_complete
+   vicodec_return_bufs
+   vicodec_stop_streaming
+   __vb2_queue_cancel
+   vb2_core_queue_release
+   vb2_queue_release
+   v4l2_m2m_ctx_release
+   vicodec_release
+   v4l2_release
+
+This happens whenever the OUTPUT queue stops streaming while a queued
+request has not been processed by device_run() yet, for example when
+the file is closed after STREAMON on the OUTPUT queue only. The
+request still completes once the buffer is returned, so the only
+effect is the warning, which is fatal with panic_on_warn.
+
+Complete the request after v4l2_m2m_buf_done(), in the order
+device_run() already uses.
+
+Fixes: d14d93f94076 ("media: vicodec: add support for manual completion")
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Closes: https://lore.kernel.org/linux-media/CA+0ovCgZDiT-7gRM+VtvwRpjycqDMkB3J6Qp401NyqvVbjMaSw@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Mehmet Gokcay <mgokcay@gmail.com>
+---
+ drivers/media/test-drivers/vicodec/vicodec-core.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/media/test-drivers/vicodec/vicodec-core.c b/drivers/media/test-drivers/vicodec/vicodec-core.c
+index a6d12ab66a0f..a910d69d7465 100644
+--- a/drivers/media/test-drivers/vicodec/vicodec-core.c
++++ b/drivers/media/test-drivers/vicodec/vicodec-core.c
+@@ -1524,21 +1524,23 @@ static void vicodec_return_bufs(struct vb2_queue *q, u32 state)
+ 	struct vb2_v4l2_buffer *vbuf;
+ 
+ 	for (;;) {
++		struct media_request *req = NULL;
++
+ 		if (V4L2_TYPE_IS_OUTPUT(q->type))
+ 			vbuf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
+ 		else
+ 			vbuf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
+ 		if (vbuf == NULL)
+ 			return;
+-		if (ctx->is_stateless && V4L2_TYPE_IS_OUTPUT(q->type)) {
+-			struct media_request *req = vbuf->vb2_buf.req_obj.req;
+-
+-			v4l2_ctrl_request_complete(req, &ctx->hdl);
+-			media_request_manual_complete(req);
+-		}
++		if (ctx->is_stateless && V4L2_TYPE_IS_OUTPUT(q->type))
++			req = vbuf->vb2_buf.req_obj.req;
+ 		spin_lock(ctx->lock);
+ 		v4l2_m2m_buf_done(vbuf, state);
+ 		spin_unlock(ctx->lock);
++		if (req) {
++			v4l2_ctrl_request_complete(req, &ctx->hdl);
++			media_request_manual_complete(req);
++		}
+ 	}
+ }
+ 
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212073921.3135573-1-yuanfuxie%40stu.pku.edu.cn
+2.43.0
+
