@@ -1,96 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196198;
-	b=hIhOmLPS4VhxqK6Vtbf7CGBkQzXATKQfDuCfymrP192HPyFkmKbYeSRBobCrFKfcxQ8u
-	 T2OdiP+bY7Gaz/NyzpYUXKhJjhU5J9kQ3O+76q9+Nv+gUSpDp7lPdKV5Hk1zmKQCNaaBS
-	 k0N4sOdRvI81hR7xRmS5MXfk7J84H8/UiYxElHdOAtn5vnPAeapXOH5bYneW73x0lqTos
-	 E0cyZIOsBD/ySPrAKjdVHxqTTyBg3yu6x9SbHE+9CWVJDZQKYHB+tMo6MCO3TGHbq3d3Q
-	 m938S8HBzFHAjMNa2SQ8DsJYZfvUvVPnrXIlGz47ghKwCNnM9YTWmfRDk3lPQ8eS1GQ==
+	t=1797196295;
+	b=X0Q/Rr8S4o3r7NdT+p+1DWQTyhj0XRiyqlTDlncV2Atcymfb3i78Z5HHRwzOp/+Df141
+	 D52uHTjRpvLkxBkjqccen+CKArdPk+pVA7Ensv44akbvxXPnDqXKPqYyNKOTReGke7Cd1
+	 IqJJKzfDbufCaDV+iqerRjXmg3gGtAMdIV0kaW0rwSkYOPR5BJUh7vPNIiynoYZ2PLm/E
+	 ldafXQDQSyV8xJlDSwqzyEZtvDamPEgECt1o1q09PCwoiP8aQhqVTCXi4bOGfWVxLJ6AM
+	 nZckFThzDyERL/I8R4mQG5jCm3w2X2+oW7fEi92j1EdngDaUUPvHca/ENCvakg26LlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797196295;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
-	b=V1abfOPwD2VQQch0fy2j0TQQaqnHOwtNa63euncsG5fECWVgRFzBof24y+xkcRPC1MRT
-	 AWbf25dWHMrm6hb8ZEFpYefS5nQNr73wA5fE5mdd2J3d/Nuwnv8OwVudNsptwRlPUFNFl
-	 zO+cQF4pqo8SwNMkmp1kGHiC/oMF02mqCQUMae8U9dp2EFiMYRP/tccotfa3/dU+7F37A
-	 bv5G2Of78Pmw5uSd1U4v8eErOtpu9Fk6o0fPi80LlbkJuRAViRzWXat9sluIAQW9z1PcN
-	 ybxAOipijL//vqfZlio4/e9+yOZwwU2pZUcnM1IFWkZ1BtUUwqn67BhRXUUyEFD148g==
+	bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
+	b=oU8/4+l/JkAp/svBv52kOMu9XUikAwbD3N3BguZz8wH+MUQb78oFH1kk9oVPJ1eCLYZE
+	 w7h7qPzjEn2jDHwTKQnn00HemY+T7JIvdbQQL+VOS75oFoDjkrkG2IHg7wlN/l6YvClhr
+	 Tjz7GmAfnHdI1ENUf1BA88DdT9c368oEs5Tj73sB7rkh8olResipdx1f8xMkn2E5stHYq
+	 tdAywcbEx3BMl9d1ABUEwsTmravZQ2kxqFN1o4OGVOViPi9YWrv1MXmuUMkaH4riN5O1o
+	 32HjEg5PSkXPQxHvMVJ2g3TlZ+oke54OW7Rc1sOUdSzVsbuxi+++2ZguGXtzrFDWkSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4Tsdozh;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSmEn2pC;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4831606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4831606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD0B606A331
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD0B606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m4Tsdozh
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1207146b3a.2
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:09:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSmEn2pC
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso353348eec.1
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 13:11:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797196197; x=1797800997; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797196294; x=1797801094; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
-        b=m4TsdozhGwdE+omjpEh4ohA3vogLSzVLgnM7qo3lPVIolSNsLfOlcr6g3HK/23R2Dp
-         NSl6qvAuFoH/6OUh9Ew3NZqtfGgC/8fB8yxCagY9gzgJjAMNvystNFbna8PLJQ0T3mDD
-         HSU/Pepz3U6GeRd7zAGa7c/in7LwgHZ2oydol0AwwJDWDp1kjvaufHfWIP3c4slFqyvT
-         cijhR+U75hDOFetO4XNrGcAxXNHEamSNT5ljTLeKj2QQsrsX45o164C7Snoti339SnQa
-         2jXJCoKiN2/oFE3jQF8RQf5tQs/sdR8xFvQYT/hi87omi1hThWFTwIAzl5sjQ6C9E1X/
-         jskw==
+        bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
+        b=pSmEn2pCCWwZjmg6wi4MstiFlC08A/OqoL62pB4C//JMjbvU3QEonmSQ6cChlJpzqb
+         mRSB8l7/PAeW76h/fxBUAGcJBEKqctcY0yGFs1KGTtk7+vxfOtGjzWr1WTiSj+xvQ6hs
+         uzY0cL+z4A5MJEDo11RAS+os14ymR8S2nqGMp8Do8i6H6Kwn4ow6V5x3EASD7mOwu2Jh
+         PQKlROyuTyOPVenhzoNV+nrDt4hekzAI50/3KgbXPLt1dTLEI1fvlnmrWC/xOMjpv2XA
+         1mowgsiyjl+HcbLBFPVeCRvJ5KUfp5z6Tt8Y5UFJuBKtVOwvr7tySy847yTSfORjIEjS
+         1gFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797196197; x=1797800997;
+        d=1e100.net; s=20260707; t=1797196294; x=1797801094;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OLjUhVbT0RPfDDtW65rHkDqjiIvIqh2fydBvb/20Ot4=;
-        b=VnkUtNbbN5XiFoL7waGUftpwyjdycGNFB3OcbERzAHvM3VEkuGoemKGhYJLEtfFqja
-         /Dx4/gC6h33HI9IW/Fhm5dHHG34BikFuSFjY4NVOJjiSLlqciGv2waUIsRs/XTOyrH9r
-         GbB7VyMQHv8d5j/US7gb7SN65K+Ohb5SU5HjRX2lSgdwomIm516skhCAHDG1NOqgHhQ2
-         SnAV6rHVGl2S0N4k7nU+UnHd5xoak0Fv0NWSvXeiatW50pwHFedKe0cBsBFC/13JaVXo
-         DmK9BvNrGPv9K0br6igwfqQV7UjpkRC0H+sJLUCTAJMQU2N67ztBatWxAmgIVOKXc/Jy
-         ECEA==
-X-Forwarded-Encrypted: i=1; AL+hErGmhNzVq+aXwhAdD09O1RLqugGWYOSh7y2CXfbUabCbX9tq2bNikWxy2zjbU8qoEkgqwxsnih4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELL9f0weO+5XSD7lb4akLfWOKS+u6mxRCvTp8/BD6Nrfn8LT9B
-	ZHN9g8KflpANBKC0OTahH5UiSih0BEMn+zX+ETMiiK55rpcF3Hwqeo9CvP2BFI3N
-X-Gm-Gg: AZFdTZcRQKBFYu/egBwwrZdxIvc+FNlx9EQ4PZTcH2fnecOJ+AIM4Kc/5I+doT/Tpqg
-	z4+Rzca8Se0NcQLuQyAh9+iWaE6VNph6xIXli8uUOr7UzRTA19zOW5KgWIukHiYDmAHXXoHtOTU
-	GJmJPMe4HLdOPRhh1XTD22jk7eYZaqCzKBI3zILawD/r3q3GNgtS9M7KVQ67l3db3+IaDYn3Pom
-	/U3eARrrhmdHZgDc6QvGZyxFB9wnQIIkHy2uDHBwfTW6XfT0GBTq7zRRJijYX3ExboBJFsgjSSn
-	hFv1ScKGOGrBYdU/gjnWszI3YyRCBxileJn88wH6/n63K6xtvOpXnnX2MbDUhikUaOgVm1v/ZHy
-	DrJUDlxjKVajHIVYM+RKEpJiHuwfTUAGwOcT8yf5LA5erUfUq5ztisastvwMGOFCwoLv3hzFJh5
-	SuZRnMLwphH0bemVpQttrTlbOBf+tgjcMLPSSp9FZ6DNHLMkm8uY7uPiYw4yiq58DvbSG9bICQX
-	roxQvGf4HWNeHXIVK8ebTjOmhYEzccIVT/X/FXrS/dtKpFKn0rbZnzFWRjua5TqOYSuc/rZOZNM
-	t07RdboQIVikQUX5u43sZ7S11Af9syWf9Tzp6FRlyJHN/RbrZ3Y7k+tjv4tudKDzVKmeow39
-X-Received: by 2002:a05:6a00:1f04:b0:8e0:196e:9cbd with SMTP id d2e1a72fcca58-8e984bdcddemr3399855b3a.9.1797196197016;
-        Sun, 13 Dec 2026 13:09:57 -0800 (PST)
-Received: from penguine-hp-laptop15 ([103.6.186.223])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea89b082bbsm1447697b3a.29.2026.12.13.13.09.54
+        bh=gZRS8pzRZ3WPkii2fMKD74K75DUl7DtR1FruklDd/u4=;
+        b=qZFLwB8DdegIeLe35BR9uPIsjTaqiuVief1aJ1lBGSh2XR4zh6V2hwT/Aax4i9yM2V
+         fqEwrcgN5oO6fWOoMNcRvoPFuwIzyosBnmexFdAinBNz5OilgxmlRMskf+wkomk/vSdk
+         cbYrIDSEg+H3J4Q/YP6TcKSa6QJkfqG+5YoPWRTAp5PsjtGxd83g03Y/Dr2xFwsIGg4x
+         0EBDBYnNwkr4UpOITSwV/RUNSHjC7mfgilLTEuA3hkdRgWe1/CNKcf0s3kFcXY9t9yRm
+         Xphimj5L5tx0IlxfpiCA6zbRAptNO8QNsfBpNxHAWe8pDyWJlAe2+IOom9zo0niqm8Tq
+         AE1A==
+X-Forwarded-Encrypted: i=1; AL+hErFkF4BtS9OO0P5IpaLtMpmga3sbhpclNkTLjPN7wZ44sffyVUE7prWx3SfkLvcX5uNFwv8mHi0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9Z2JlhIBVouglkZgInTmFTSCp8td1aZhe3RpD+IuUuJcu1+wq
+	DBRk5TlIeS2/JDGyywEEzsNri2JQWa40wE3Om0fQzXw1LNsHcuBuhktr
+X-Gm-Gg: AZFdTZfS5lecockUCmMQEKM2kkuRbDHXxdtAveIMxxVTwAKFLUfXMtre6RflEZLA2eT
+	c3JZ486eGnWpYrKpQsoJq0EZp+TpUsk9rvnSHvmKcEVnxllu9sftPkg7OXuRTp+cazXZKbiSwdE
+	Ck0ChAUBbUTtrBDQtFM91TNnimUymNIQJbeeScPih5q7f8cFXqtGAyP1dLBPv71CoFfSsZ1JakU
+	D7TfvtxnkViBZ/c0TlrzEqU7sJvCrBzAhAWFQsz5wj+Ykd/0dio5wywlyIzTpDLTtKKEx8lxzUU
+	P1zRA8gJTOXc7Kyc+oOupyfhn7KI2FU3iHQbNzAx/g4vBQjSvrLgg98zhg0mvyygmxcXbxdgvwh
+	Ar9BN3SYo7ml02DTC+MqmEx0geEO4L3Fl8se26OO1Gqv2H6MdHZCNITojFqidVVUSNfflHQFPHY
+	bF4VvcZvkUT6k14C083cwDmrmLjqj25Kj/6+gxBibOzmqYRIDN0r0j3KboHzpeE8yzdIqA4rSrU
+	XXmQ1qAXlmnt1goN4VJa5ra7sGH4hSb42Ms9cCw6EP+IG/WO3sPvlpq2273QpBsMiWUeklf+HgS
+	lSL475srA1HvqKY5y7OK/+FjBGKxe/rF5nRHd1Nupu55ZujdGu9z6WT9x7A5nbzBmVQu/Rs0GEd
+	Kjaa68WZ36ZybGKpDEpn2g5D/nlfpMH4sVxL5SWO18xEDrg30k5K85Sv6
+X-Received: by 2002:a05:7300:4305:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-389fc92e725mr4784677eec.6.1797196294192;
+        Sun, 13 Dec 2026 13:11:34 -0800 (PST)
+Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm23146750eec.3.2026.12.13.13.11.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:09:56 -0800 (PST)
-From: Swapnil Shinde <shindeswapnil028@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
+        Sun, 13 Dec 2026 13:11:33 -0800 (PST)
+From: Austin Schuh <austin.linux@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Swapnil Shinde <shindeswapnil028@gmail.com>,
+	Austin Schuh <austin.linux@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH bluetooth-next v6] Bluetooth: btusb: Fix RTL8723DE warm reboot
-Date: Mon, 14 Dec 2026 02:39:26 +0530
-Message-ID: <20261213210926.10751-1-shindeswapnil028@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211183646.15826-1-shindeswapnil028@gmail.com>
-References: <20261211183646.15826-1-shindeswapnil028@gmail.com>
+Subject: [PATCH net 1/9] sctp: send a FORWARD TSN for the unsent rest of an abandoned message
+Date: Sun, 13 Dec 2026 13:11:13 -0800
+Message-ID: <20261213211121.1036527-2-austin.linux@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
+References: <20261213211121.1036527-1-austin.linux@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,168 +112,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
-USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
-suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
-power rail across a warm reboot when Bluetooth is toggled off mid-session.
-Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
-firmware active across kernel_restart().
+When a partly sent message expires before its sent fragments are
+acknowledged, the SACK that acknowledges them abandons them, as
+sctp_check_transmitted() checks for that before the ack.  Their TSNs
+are at or below the cumulative TSN, so they don't move the
+Advanced.Peer.Ack.Point and no FORWARD TSN is sent.
+sctp_outq_flush_data() then frees the rest of the message without TSNs.
+The peer waits for the rest forever, holding up the stream, and then
+the rest of the association once later messages fill the receive
+window.
 
-Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
-skip the generic enable_autosuspend call at the end of probe), set
-HCI_QUIRK_NON_PERSISTENT_SETUP so turning Bluetooth off and back on
-mid-session reloads firmware cleanly, and add a .shutdown callback for
-0x0bda:0xb009 to clear driver remote-wakeup state, reset the controller,
-and cancel pending USB work and URBs on reboot.
+RFC 3758, Section 3.5, A3 says all fragments of a message are abandoned
+at the same time.  Do that in sctp_check_transmitted(): give the unsent
+fragments TSNs and put them on the abandoned list, so that the FORWARD
+TSN generated right after skips the whole message.  The other places
+that abandon sent chunks only see ones above the cumulative TSN, so a
+FORWARD TSN is sent for those already.
 
+The unsent rest can be longer than the peer's TSN map, and the peer
+drops a FORWARD TSN beyond that, so skip at most that far at a time.
+And since these fragments now have TSNs, report them as unsent in
+SCTP_SEND_FAILED events by whether they were sent rather than by their
+TSN.
+
+Found by a unit test for the I-DATA support in our userspace SCTP
+message bridge application, which hung.  Over loopback, it sends a
+512 KiB message with a 400 ms PR-SCTP lifetime to a receiver with a
+128 KiB receive buffer that doesn't read for 1.2 s, then a second
+message on the same stream.  The receive window holds back the end of
+the first message while everything that was sent gets acknowledged, so
+when the lifetime runs out the rest is freed unsent.  A packet capture
+showed no FORWARD TSN, and the reader blocked forever on the partly
+delivered message.  That was on an unmodified distribution 7.1.3
+kernel with no packet loss or other fault injection, and a stock
+6.12.121 kernel fails the same test every run.
+
+The same happened with the bridge itself between two ARM64 boards: 1 MB
+messages at 30 Hz with their real 50 ms lifetime, a 128 KiB receive
+buffer, and netem delay 3 ms +/- 3 ms and 1% loss on the sender.  With
+the sender on a 6.12.121 vendor kernel, a message stopped partway and
+the receiving bridge timed out and reset the association 7 or 8 times a
+minute, in 6 of 6 runs; with this patch, in none of 3.
+
+The unsent_tail cases added to sctp_ifwdtsn.sh later in this series
+reproduce this on net/main.  Without this patch, no FORWARD TSN is sent
+and the next message on the stream is never delivered.  With it, they
+pass in 10 of 10 runs.  The other two changes have tests too: the
+unsent_tail_long cases, whose unsent rest is longer than the TSN map,
+fail without the limit in sctp_generate_fwdtsn() and
+sctp_generate_iftsn(), and the unsent_tail cases fail if
+SCTP_SEND_FAILED events go by the TSN.
+
+Fixes: e5f612969c6f ("sctp: abandon the whole msg if one part of a fragmented message is abandoned")
 Cc: stable@vger.kernel.org
-Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
+Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 ---
-Changes in v6:
-- Serialize hdev->shutdown() with hci_req_sync_lock() and temporarily
-  clear HCI_USER_CHANNEL, matching hci_dev_shutdown().
-- Cancel data->work, data->waker, and data->rx_work and clear
-  BTUSB_*_RUNNING flags around btusb_stop_traffic() and
-  usb_kill_anchored_urbs() in btusb_shutdown().
-- Clarify commit message wording and note that S3/s2idle suspend/resume
-  triggers a USB full-speed reset on wake and resumes cleanly.
+ net/sctp/chunk.c             |  3 ++-
+ net/sctp/outqueue.c          | 37 ++++++++++++++++++++++++++++++++++++
+ net/sctp/stream_interleave.c |  3 +++
+ 3 files changed, 42 insertions(+), 1 deletion(-)
 
-Changes in v5:
-- Rebase onto current bluetooth-next master.
-
-Changes in v4:
-- Scope btusb_shutdown() to 0x0bda:0xb009 so Intel, MediaTek, QCA, and
-  Broadcom controllers are unaffected; leave untested 2ff8:b011 unchanged.
-- Skip usb_enable_autosuspend() at the end of btusb_probe() for
-  0x0bda:0xb009 so probe does not undo usb_disable_autosuspend().
-- Drop usb_enable_autosuspend() from btusb_disconnect() so unbinding
-  does not switch the device into runtime "auto" mode.
-- Drop udev->do_remote_wakeup = 0 from btusb_shutdown() to avoid
-  unlocked bitfield writes and USB-core wakeup bookkeeping drift.
-- Keep calling hdev->shutdown() via BTUSB_NEEDS_SHUTDOWN_RESET even after
-  userspace closes hci0: gating on HCI_UP or omitting the late reset
-  reproduced the -71 / -EBUSY warm-reboot failure on 0x0bda:0xb009.
-- Verified system suspend/resume (S3/s2idle) alongside cold boots and
-  consecutive warm reboots on 7.3.6.
-- Add Cc: stable@vger.kernel.org.
-
-Changes in v3:
-- Shorten commit title to satisfy the 80-character gitlint limit.
-
-Changes in v2:
-- Use per-device usb_disable_autosuspend() in btusb_probe() instead of
-  mutating module-global enable_autosuspend.
-- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
-  reloaded cleanly across userspace Bluetooth off -> on toggles.
-- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
-  in btusb_shutdown().
-- Confirmed across cold boots, consecutive warm reboots, and runtime
-  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
-
-Full dmesg logs and reboot state test matrix:
-https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch
-
-diff --git i/drivers/bluetooth/btusb_main.c w/drivers/bluetooth/btusb_main.c
-index c18844e..8c8b0cc 100644
---- i/drivers/bluetooth/btusb_main.c
-+++ w/drivers/bluetooth/btusb_main.c
-@@ -1018,6 +1018,7 @@ struct btqca_data {
- #define BTUSB_HW_SSR_ACTIVE	17
- #define BTUSB_WAKEUP_BROKEN	18
- #define BTUSB_RESET		19
-+#define BTUSB_NEEDS_SHUTDOWN_RESET	20
+diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
+index 0ed251421cda..c69c4a15393f 100644
+--- a/net/sctp/chunk.c
++++ b/net/sctp/chunk.c
+@@ -89,7 +89,8 @@ static void sctp_datamsg_destroy(struct sctp_datamsg *msg)
  
- #define BTUSB_PROTO_LEGACY	0x00
- #define BTUSB_PROTO_H4		0x01
-@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
- 	}
+ 		asoc = chunk->asoc;
+ 		error = msg->send_error ?: asoc->outqueue.error;
+-		sent = chunk->has_tsn ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
++		/* Abandoned fragments can get a TSN without being sent. */
++		sent = chunk->sent_count ? SCTP_DATA_SENT : SCTP_DATA_UNSENT;
  
- 	data->intf->needs_remote_wakeup = 1;
-+	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
- 
- 	if (data->proto == BTUSB_PROTO_LEGACY) {
- 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
-@@ -4740,8 +4742,14 @@ static int btusb_probe(struct usb_interface *intf,
- 		hdev->reset = btusb_rtl_reset;
- 		hdev->hw_error = btusb_rtl_hw_error;
- 
--		/* Realtek devices need to set remote wakeup on auto-suspend */
--		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
-+			usb_disable_autosuspend(data->udev);
-+			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-+		} else {
-+			/* Realtek devices need to set remote wakeup on auto-suspend */
-+			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		}
- 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
- 	}
- 
-@@ -4829,7 +4837,9 @@ static int btusb_probe(struct usb_interface *intf,
- 			data->diag = NULL;
- 	}
- 
--	if (enable_autosuspend)
-+	if (enable_autosuspend &&
-+	    !(le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+	      le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009))
- 		usb_enable_autosuspend(data->udev);
- 
- 	if (data->proto == BTUSB_PROTO_LEGACY)
-@@ -5110,10 +5120,55 @@ static void btusb_coredump(struct device *dev)
+ 		if (sctp_ulpevent_type_enabled(asoc->subscribe,
+ 					       SCTP_SEND_FAILED)) {
+diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
+index 3dafa6e6cab3..8523b6663e0a 100644
+--- a/net/sctp/outqueue.c
++++ b/net/sctp/outqueue.c
+@@ -342,6 +342,39 @@ static void sctp_insert_list(struct list_head *head, struct list_head *new)
+ 		list_add_tail(new, head);
  }
- #endif
  
-+static void btusb_shutdown(struct usb_interface *intf)
++/* RFC 3758 A3: abandon the unsent rest of a message along with what was
++ * sent, giving it TSNs so that a FORWARD TSN can skip the whole message.
++ */
++static void sctp_outq_abandon_unsent(struct sctp_outq *q,
++				     struct sctp_datamsg *msg)
 +{
-+	struct btusb_data *data = usb_get_intfdata(intf);
-+	struct hci_dev *hdev;
-+	int err = -1;
++	struct sctp_stream *stream = &q->asoc->stream;
++	struct sctp_chunk *chunk;
 +
-+	if (!data || intf != data->intf)
++	/* Fragments are sent in order: nothing to do if the last one has a
++	 * TSN, or was already freed unsent by another path.
++	 */
++	chunk = list_last_entry(&msg->chunks, struct sctp_chunk, frag_list);
++	if (chunk->has_tsn || list_empty(&chunk->list))
 +		return;
 +
-+	if (le16_to_cpu(data->udev->descriptor.idVendor) != 0x0bda ||
-+	    le16_to_cpu(data->udev->descriptor.idProduct) != 0xb009)
-+		return;
++	if (stream->out_curr == SCTP_SO(stream, sctp_chunk_stream_no(chunk)))
++		stream->out_curr = NULL;
 +
-+	hdev = data->hdev;
-+	data->intf->needs_remote_wakeup = 0;
++	q->sched->unsched_all(stream);
++	list_for_each_entry(chunk, &msg->chunks, frag_list) {
++		if (chunk->has_tsn || list_empty(&chunk->list))
++			continue;
 +
-+	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
-+	    hdev->shutdown) {
-+		bool user_chan;
-+
-+		hci_req_sync_lock(hdev);
-+		user_chan = hci_dev_test_and_clear_flag(hdev, HCI_USER_CHANNEL);
-+		err = usb_autopm_get_interface(data->intf);
-+		if (!err)
-+			hdev->shutdown(hdev);
-+		if (user_chan)
-+			hci_dev_set_flag(hdev, HCI_USER_CHANNEL);
-+		hci_req_sync_unlock(hdev);
++		sctp_sched_dequeue_common(q, chunk);
++		sctp_chunk_fail(chunk, 0);
++		sctp_chunk_assign_tsn(chunk);
++		/* Newest TSN, so it goes last. */
++		list_add_tail(&chunk->transmitted_list, &q->abandoned);
 +	}
-+
-+	cancel_work_sync(&data->work);
-+	cancel_work_sync(&data->waker);
-+	clear_bit(BTUSB_ISOC_RUNNING, &data->flags);
-+	clear_bit(BTUSB_BULK_RUNNING, &data->flags);
-+	clear_bit(BTUSB_INTR_RUNNING, &data->flags);
-+	clear_bit(BTUSB_DIAG_RUNNING, &data->flags);
-+	btusb_stop_traffic(data);
-+	usb_kill_anchored_urbs(&data->tx_anchor);
-+	cancel_delayed_work_sync(&data->rx_work);
-+
-+	if (!err)
-+		usb_autopm_put_interface(data->intf);
++	q->sched->sched_all(stream);
 +}
 +
- static struct usb_driver btusb_driver = {
- 	.name		= "btusb",
- 	.probe		= btusb_probe,
- 	.disconnect	= btusb_disconnect,
-+	.shutdown	= btusb_shutdown,
- 	.suspend	= pm_ptr(btusb_suspend),
- 	.resume		= pm_ptr(btusb_resume),
- 	.id_table	= btusb_table,
+ static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
+ 				  struct sctp_sndrcvinfo *sinfo,
+ 				  struct list_head *queue, int msg_len)
+@@ -1466,6 +1499,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
+ 		if (sctp_chunk_abandoned(tchunk)) {
+ 			/* Move the chunk to abandoned list. */
+ 			sctp_insert_list(&q->abandoned, lchunk);
++			sctp_outq_abandon_unsent(q, tchunk->msg);
+ 
+ 			/* If this chunk has not been acked, stop
+ 			 * considering it as 'outstanding'.
+@@ -1878,6 +1912,9 @@ void sctp_generate_fwdtsn(struct sctp_outq *q, __u32 ctsn)
+ 			list_del_init(lchunk);
+ 			sctp_chunk_free(chunk);
+ 		} else {
++			/* The peer drops a FORWARD TSN past its TSN map. */
++			if (TSN_lte(ctsn + SCTP_TSN_MAP_SIZE, tsn))
++				break;
+ 			if (TSN_lte(tsn, asoc->adv_peer_ack_point+1)) {
+ 				asoc->adv_peer_ack_point = tsn;
+ 				if (chunk->chunk_hdr->flags &
+diff --git a/net/sctp/stream_interleave.c b/net/sctp/stream_interleave.c
+index 1113b3455369..b0e3baa80369 100644
+--- a/net/sctp/stream_interleave.c
++++ b/net/sctp/stream_interleave.c
+@@ -1118,6 +1118,9 @@ static void sctp_generate_iftsn(struct sctp_outq *q, __u32 ctsn)
+ 		if (TSN_lte(tsn, ctsn)) {
+ 			list_del_init(lchunk);
+ 			sctp_chunk_free(chunk);
++		} else if (TSN_lte(ctsn + SCTP_TSN_MAP_SIZE, tsn)) {
++			/* The peer drops an I-FORWARD-TSN past its TSN map. */
++			break;
+ 		} else if (TSN_lte(tsn, asoc->adv_peer_ack_point + 1)) {
+ 			__be16 sid = chunk->subh.idata_hdr->stream;
+ 			__be32 mid = chunk->subh.idata_hdr->mid;
+-- 
+2.47.3
+
