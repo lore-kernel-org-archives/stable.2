@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135079;
-	b=UajGPx9FbD1QnBBA3him3X7zknZdM+mQh+BPnMHgRQ7zTqdLusexddlX9jAGVqgN4/E1
-	 LEqP7wJ+zIKXEjcgpu/QWEK3AJRATKhNXWAB1YPjssQexlScgRV0xZWcJxyLEGsoKpFco
-	 Gcnxedmkq0YnHy5ktfIRr7w7uP0U5UNqBLU97KjGX5z/eHjlytEIYrcnSS31tcQK3kfjp
-	 9f6nTKVtr59aEkokmVnLko3FIXt3xY7wPvpsnvAgMZRKnNTXPHQRFuU3sydRfOB3KORnT
-	 mC9p/rGi+ktvsieiskakGPHrHfEvKL4/QDHnKkX1rJdRaldI0kSHVZb++Wi2Jxku5gA==
+	t=1797135097;
+	b=dHfapN+SZDb/1HBDkZVMzm4rNxL1mJghWiUmSqQ4KGFufPzmg1Y3Oa4RGbC/dlg65Tmz
+	 Ad0aoIIUDO54ZjSCy1ut/8srOTxOo1ZvsIj9pn/F+SSPL3jDDandGAlnJCJlJWgmSbNo/
+	 x8DODe4vLSZeyMHy+3Zn6krCYoFAu50u0wHj5UelCg0+ruHBhMY60KL5+w9MyEgfLTftI
+	 mDSTUqYsKpNcwmaCRV9q7zk5uC+NaOOlnxOPPcIWhkmhAYnEvF9m6LovkuhaBijHR+Zy0
+	 P48snctaMw7ToL7in7c1HJXmWkBYpRKODmgUrC/6tDq70JzzD8jV622bI7SnpgZA8BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135097;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
-	b=3FiDPha+yhy/uC8YoxFvZU7QOg1+t9InqYc25c4ILe6SKAOoRDgVogtmnxaFkiS/C198
-	 zvYL/WtAL1Kw6PUWPAUjq+sPAQVucZcsGTc0KZGP3wHp89xqB5jaeKWIOzlt/+KEWgn3E
-	 I1WHWuAUBaxsw5IGY0lQJvX+Pb19S9I9YB9apabWNgJ2cX9UYuvwjpXbxD83YQyECw6sI
-	 rdtkpi42QFNMGvJ2Veli+ek5SBjefAyHX5awfAJUZqoUEH9KKBGoOcVSnGGGnZJr4R1zt
-	 VqsAAMp5bmnoMjzoD3hGHA4S7wiFm7ZJP6sLRQ9TQX6un33B+4xt8fyXoq/iXOfxsjA==
+	bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
+	b=IKq6MTwLHHOmzXfr0jdcr1nQUF4EBp8+6g+hOXyFhqw8fHWzMkWfcjGlTg79+EHzFnRH
+	 vnE+vrMyRfdRKWKlkaY+/xPbQt4zErM1+s9MaaO7pjimyGGHX/W/Ckubt+kHMHfKl4e9P
+	 60Kg9ndG2iqaSTmGe+vXVg90QjmExHrk4j4H5HmVkhO5QFjYFQYu9Cp7bH0umryKhxJ86
+	 cwQzXQyXiTPIfDzYGv1Dg9CsR1ijoqnZNLmjFDRSUTVCdX9EMYzoFxOij6vUPN89rPUDr
+	 iE6FVvdLymsW99NmQasmzHbx6jr0HResUEsYGye+bXfR8a8BVzD67hF6oUjhyisNTOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D079606A31D;
-	Sun, 13 Dec 2026 04:11:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D079606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3731A606A327;
+	Sun, 13 Dec 2026 04:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3731A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797135076; bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
+	t=1797135094; bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
 	h=From:To:Cc:Subject:Date;
-	b=Uu7jc+aF5icfW2++E4kSJo7vjJtNm4KrT7S9/jvC37hBJISB33CFG8CiHKpaH099C
-	 BVOBJ/Bb61Hxz4LzgBXXM99rFMr8Dfwfd50Ol7j4h2dt99HxmQpnndj4oHz6LTEwHB
-	 f6EDhUwTXStZE6rrHmFv7H2SK5JcZH1q8G/bm/3Q=
+	b=x+QW5lHrUujXEkRy7sDwAtlgE+45A2k4yOeizrWX8vIJRpRsOHsL3t0favccOJl2V
+	 Mda44CxdBL5hLgH8Ty5YlYe2ImS+OPwzJRZKSJZvAnqHOw1n54lLylxpl2mo9c2qXG
+	 h7TP9+/tfTFVfPjdAWiN3KsiX5m9uSlhbDgJaTSs=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 2C830E01; Sun, 13 Dec 2026 12:11:08 +0800
-X-QQ-mid: xmsmtpt1797135068t77rwyvvr
-Message-ID: <tencent_19927BAEEE7A459290017C005A770BF9A906@qq.com>
-X-QQ-XMAILINFO: Mfa2ogpi8We77J7aPkfoz3P2Rr46AosPYo4sbXKjg6iS3Bc83xbjQ+MUwD4Rji
-	 mapG5ZYZHEj+8dFO92jKwvb+BAhOz3Hbp07+lZ6YTVzWgLTCjr219aI6fpkhPZXwRXJFkVO3pZ0C
-	 U6oc8fbnOh+hlY0iXUmwcOkqmA8Cw3vIl3kkUZNrvZP2iX2zQYhmqVaYZIqwQ9fbHKlXS+GdQOJG
-	 FQooHvXM+7NZ5Ttoi5VMkZyi4zDa4AJ4ud782Tmo7QVyhBSY0qLJOKhtJrmz9jGyV+IzgRWEzYDZ
-	 qP3WP1NEm4PknGBATr3Z2fpB1YHtHpGXAvW7sSG0NiQ4pTEN/HYUGj32rCoNDtt6AO6tffyNYlUQ
-	 V2xbMTbMCD71XdCtFnu8j7Qi8yxzfTtrW49EJFdB7mJzHVgQpeBFQa9LBNkfpNRTIoP5kSEAinJc
-	 yEt3HOUjluht64z423AD7ImngMHQhtnMK0xYOrzmqsLwhp8UN5xUQpIftt37D6993z+lmlGtXzns
-	 QsEIuJjTs7b+IVqpUCDAVVx4TenSpKk1Jl+gdToWon7GvnrdHQDz0ZvHwnUXSEkSXce2L/j6XgRE
-	 LAeoj5kt1eh7o5DKp9A7OkCJPq9ErjtD+IE9XNDqY+I67Anj6UEfwOgEQc1hS+3bORoAreeNpbqE
-	 ctv/8vkNBMzrrrAKghk4uUr3F6ICCgPn6ZrCFitXCISMTNeP4EDtBUnkgPHPYK5wlLc3POubLKPu
-	 JdGcypGhMXV/8dYDOxEYYrA7IGQzQYwkC3+DrJCxmB2bXfq5Q7L65IKbfJLnrp3pZG1YYyMzUuXZ
-	 sGUpXFAGAh5xnQcjY6n/R+F85iGNAZnSYbku1aG3Nly6EE1Vdtm7Ffexd7i5lu6kimrPBCi1qtND
-	 gbBp8W+v0YBwfYN19B8+zZES5IuOjft++974otkwQW3BiWwydc0VCVbLQ5zYirvsa5iXxQU/w9uF
-	 TJhxZW92h0OzVpk3cNjPbSmWVHkLgeIPJB7SwWflqx+nApxRx0VdZl6OnhV9NehAfHXxpszMyImA
-	 trO4K4lvTKZW+HcA8Y8TFV238w05FXBeStVJsWPrnkgej5dBhaH/w7BaktVSqUoSx2v7VLZqedKp
-	 1H8qYi
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 2DA956E0; Sun, 13 Dec 2026 12:11:26 +0800
+X-QQ-mid: xmsmtpt1797135086t4j6h4uis
+Message-ID: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499uJtKCJaI577hsiUSXNgTtFa0OcXLYpArC93qMB6yMNVCU3/FLDt
+	 jH6/EtQo6ptldGw+t7EzljpjuGJH0U1C46AcYLoE/7GMiIccbSdr/Yw5XGAerGk+TvmgnXn61MEK
+	 jGfBvrPopYCe8vRaNWamT62KbPwR4MZxwlKBIg+fSe7KMUUhhlfc94CgpMsPtSti/SLGSCQCF6cs
+	 KfuMfs6C0887ktryD668iPgE9CdQhfjtTdpTkU7J20FQ5Gti2Ivk8xbRSkst2dFFM+NCwe33rUSD
+	 6mB24FCEBxExKyE3SemMFgFc6RaXr3u2qjUMXI8ejNv8/HLvexd0CbTlmchUJJU3x9faIdmaskTO
+	 xzofHl8H0zibrEGpPYCR7pIB26sxWwZVITP9NmKqjIA6NYISOIZzZwUmiJT2la860fx120F1hJDu
+	 bg4W9IdNrz0yUmAtG2/tgVa259ENAiYsm7DOJdUEtwpi2/yz3DKCwVpxdEIJiIIFWm/LQZ9ve//1
+	 Z5wOvjGBnqcZJfddxkywqkNrMkgNFk1AB8bDXwFPk2XuqHLWf0tmA87esYteD2lcTK2SS3jCgMwn
+	 e9fJ/wCpMXOnIJZoHOJY0FCZ3A4l066cTEQ5SbD+MUIjcPjkzA4hWQwU2R131txK47Txo7MgzNTT
+	 ZLA/1YzFUVIiUbahw1Dgb+MqnHNk1R465WtyNUOs7awk6l4aHqirrHnTZtsObD5VK4ukKQZv5zRI
+	 mcpfQc1uXDMPXuGOrwsR2VXalPY7qfT8IgbNgQsEjR+F8c+3NA3sdrvlFmCdzh7jJnqsBCq5SXKy
+	 QZ2ORuCCEqFpEbQmpETdFMiUUtiM2M4eKE8+W103P5X0hhwjSV4EHM5giHtzOyIg82w+lwJB1+GC
+	 CrbA4k6bm3ZLIIkDlX5lfU8QJmhkje1yXTG513R/h+jBOyhg+9//hsSMY2N4E3tiIf9P7cbYqx2M
+	 EmWL3Xu51I9knL55tnhn6qV5/IAm3SlJ4yuAgHtYCVPGaynutnj+PmJmH4kba6xbgs7oXss1bkMs
+	 6D7lEtzfLcFD2nficsKPEDU4tohf0lDrV4LiGOLSSOCqNTAUlxeVXjldRjvCA4uTYQZb9YiaHODL
+	 OaK0i7MVAQVzL17tduu24wwS6e5vY4rPAi29w4
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
 From: Jingyi Sun <1045704958@qq.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: linux-clk@vger.kernel.org,
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Ray Jui <ray.jui@broadcom.com>,
+	Scott Branden <scott.branden@broadcom.com>
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	linux-pwm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] clk: rockchip: avoid 32-bit overflow in fractional PLL rate calculation
-Date: Sun, 13 Dec 2026 12:11:05 +0800
-X-OQ-MSGID: <20261213041105.29764-1-1045704958@qq.com>
+Subject: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing prescale factor
+Date: Sun, 13 Dec 2026 12:11:23 +0800
+X-OQ-MSGID: <20261213041123.29782-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -86,53 +85,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In both rockchip_rk3036_pll_recalc_rate() and
-rockchip_rk3399_pll_recalc_rate(), prate is an unsigned long (typically
-24 MHz) and cur.frac is a 24-bit unsigned integer (up to 16,777,215).
-On 32-bit ARM platforms (such as RK3036, RK3228, and RV1108), computing
-"prate * cur.frac" without a 64-bit cast performs 32-bit multiplication
-before assigning to u64 frac_rate64.
+In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
+unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f = 63), and
+NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
+NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
+being stored in the u64 variables multi and div.
 
-Whenever cur.frac >= 179 (at prate = 24 MHz), the product exceeds
-UINT_MAX and silently truncates before the subsequent do_div() and
-">> 24" shift.  For example, cur.frac = 2^23 (0.5 fractional step) gives
-24,000,000 * 8,388,608 = 0 mod 2^32, dropping the entire 12 MHz
-fractional component.
+For any prescale >= 4 (60 out of 64 valid hardware prescaler settings),
+the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale = 5
+computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
+and duty cycle values in both get_state() and apply().
 
-Cast prate to u64 before multiplying by cur.frac, matching the 64-bit
-cast already used in rockchip_rk3588_pll_recalc_rate().
+Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
 
-Fixes: 9c4d6e55377b ("clk: rockchip: add new pll-type for rk3036 and similar socs")
-Fixes: b40baccd236a ("clk: rockchip: add new pll-type for rk3399 and similar socs")
+Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
 Cc: stable@vger.kernel.org
 
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- drivers/clk/rockchip/clk-pll.c | 4 ++--
+ drivers/pwm/pwm-bcm-iproc.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
-index 7204b09243d4..fe75e469bc1c 100644
---- a/drivers/clk/rockchip/clk-pll.c
-+++ b/drivers/clk/rockchip/clk-pll.c
-@@ -180,7 +180,7 @@ static unsigned long rockchip_rk3036_pll_recalc_rate(struct clk_hw *hw,
+diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
+index dc1e792b1e08..873e577afa84 100644
+--- a/drivers/pwm/pwm-bcm-iproc.c
++++ b/drivers/pwm/pwm-bcm-iproc.c
+@@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	prescale = value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
+ 	prescale &= IPROC_PWM_PRESCALE_MAX;
  
- 	if (cur.dsmpd == 0) {
- 		/* fractional mode */
--		u64 frac_rate64 = prate * cur.frac;
-+		u64 frac_rate64 = (u64)prate * cur.frac;
+-	multi = NSEC_PER_SEC * (prescale + 1);
++	multi = (u64)NSEC_PER_SEC * (prescale + 1);
  
- 		do_div(frac_rate64, cur.refdiv);
- 		rate64 += frac_rate64 >> 24;
-@@ -664,7 +664,7 @@ static unsigned long rockchip_rk3399_pll_recalc_rate(struct clk_hw *hw,
+ 	value = readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
+ 	tmp = (value & IPROC_PWM_PERIOD_MAX) * multi;
+@@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	while (1) {
+ 		u64 value, div;
  
- 	if (cur.dsmpd == 0) {
- 		/* fractional mode */
--		u64 frac_rate64 = prate * cur.frac;
-+		u64 frac_rate64 = (u64)prate * cur.frac;
- 
- 		do_div(frac_rate64, cur.refdiv);
- 		rate64 += frac_rate64 >> 24;
+-		div = NSEC_PER_SEC * (prescale + 1);
++		div = (u64)NSEC_PER_SEC * (prescale + 1);
+ 		value = rate * state->period;
+ 		period = div64_u64(value, div);
+ 		value = rate * state->duty_cycle;
 -- 
 2.43.0
 
