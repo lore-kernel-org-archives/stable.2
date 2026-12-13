@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797192989;
-	b=mg/SiHwXrYxDZ7WfY2VJGMVjreqxJv0B5IvUFY6i6CmhY5p4NxMO75dCktJoeVbFUwS3
-	 90bXVkEGwKPQNQ6mmBDwfvywcnNxUfvQ8un4hg0r2ynC4toMKayQRJCi+Btm65g/lm0Ef
-	 6rlgF7eZ2k8yPknZIej68z5BAYrICSO+YzeonKRQXg3bOpuS//FfweaV2IKV6H48H43Ex
-	 vKLl8q2Dc784jeoNfq4fj+hXpqAyGa97cp6W7OECSvQPquNUspZG8neyWBCUnJh9rgjoG
-	 khBzQPMcqZ1V9MZqoGSyohY/JwNM0LLcNCh1P1YVzCYDg4sK5LSbd9M3Bf2wLaXpuZA==
+	t=1797193010;
+	b=rJ6poVIfa9N7pin5hK461QwFIyJdv4sY9WvKZKMVGA4VODUGWGl4Zny9E7HGc2NYt56Y
+	 WWcXMxfCVi8V6cF3Lkk48yKaC1BXL/9QI0Qi8OeWkyx5RtwRhMAf2wPjdr6t6JvV5xUjV
+	 XeyT0JWREHnFIwFCf8CtYN8ifwTob5cfOknrnsMEjzsGHrslYzALst0W+4jfSWSpWX7fa
+	 lZD0EqIQZh20RfwUgfiKUnIjzkJFDgUJBBu4+lFWv/nRGilPBvVhFIcgiKKB+Eg/0AZPN
+	 MOOF9BdvtEk6moa/xZPuMZgVzZe7bc0nWWDaLWpag7xvQT+cg0EguQwQNe9aIb8S4mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797192989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193010;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=USPGzkP3glUAwaKaTUAbr1mFgr8pZGHrCxqhvVQgl+k=;
-	b=Zk9+iVQIvg27k0YCAk0aXnhvjQFWzz8cfjgY49WEg3OMhgD047farTMxey/g9Ki93QM8
-	 JxbOXkrhZO7D1zS7muA++g4GstwUdV+OCAfr/P/tN/z9zvTKpK4JKVKdexo4mXO3OMVEO
-	 jT63z+rOxIYBI/AjsqOS75N3xWmD2JcYoB8ICmZ0eJUMJFB4TK+52JhvOynfInXd/Wasr
-	 KLlkQYl3F5NN8FnPc7X9E0hT5ktaki9ws7lKwFaZrc1bdKKvwAk2fzZycV+cBkXZiI/n+
-	 2BGLQgy19h2LL9gYcyFa21bCE9QjlVsNkhaP6OdxMlgmCAJpGsFY8W1mI3yZuFgWuNA==
+	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
+	b=ojeuG75m7cp76KdrmE+td77O8MHlVlLThmD+hvKytD+mjkYhmoxkURKUp9jb02tzo8tm
+	 PqjGoc5xGRX4hSzCET2lyY6pKgemax3HS1aQCVz8zojeeVSVuxbr5/64WBZZgaMPYQIEo
+	 1yOedtKgLW16JWmVofllP7odn7CvgM4sfh+hQdKU4HIO5yL7H1lp/c5khYBwxbaPWp+In
+	 NFjJWQUv9qmT4rn3PCBjnD+tyNXA73iQ6h/21jRqDLK2kUwPyTGybtzKn/OpxSKIGDwVg
+	 911j6KYSpipfh3CNRWa1cGNT/c2gZXi01KK17j1dGhLj2CtTpLRQLK1GlPtZGDovkLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZ1quH+Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E49606A31D;
-	Sun, 13 Dec 2026 20:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F07606A31D;
+	Sun, 13 Dec 2026 20:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZ1quH+Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C811F0156A;
-	Sun, 13 Dec 2026 20:16:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLxh0cn7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4271F01562;
+	Sun, 13 Dec 2026 20:16:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797192988;
-	bh=USPGzkP3glUAwaKaTUAbr1mFgr8pZGHrCxqhvVQgl+k=;
+	s=k20260515; t=1797193010;
+	bh=G2HfT8oXxTFq9hOFOrNOq8FXRUs1qoXYmV0gFmvzXOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TZ1quH+ZweUEIddkzKgj4F9eW5dGu8Hv/ZyBSN5qTneK1B8mCs4PuA5iH3ciDa+Xx
-	 az8nuWKA+MKI3ZfKJ9l3jhXkluH4OjTqAQb0aretZex6VpoMY5Z66iR5Nyyb0+KRED
-	 jgmPpXvWWFcG4PxgXmCMZEnxOUmKp4y6frHIfoKBPWZKDZ+VARJz2lZW0gm0EGrEmj
-	 uPYj1MhUJ12ZnPqRqrOMPMe5JXwpCngZ+nBzaoSFJj1mKI7oq0Al3H6VZTgawLpdZK
-	 xwJKEGWQpyTp8pEcJUHSW/cNEy5x8zJMmjavi26D4IaPdQ65++TbxLTZ53c0uoNheS
-	 AsAY00l/uPk4Q==
+	b=fLxh0cn7dstqMNG1L1BDdHxeub15GvCe74hmcZX/ZLEpt5Ln8EX2X34Buq1icTwc5
+	 0j4Ag+HHmLRECLHSpKUak07ZbQCPFt11nG/9Vh+xUnMbXNJaEwSFizewTfdMg6/FhO
+	 xdQq3lzFAFaxz0XCkWRW+IBS6o9MUMI+aS5smKFJa960i22em5SLaUyfwNIOSYhUlq
+	 1Y2IZGqyN06Vg261dS3UhcgSM1OcNEvXRp4PcgafGLdcf7fAIszWT3SGbxCRLapJX+
+	 3dpLHTbX7Y29EZySNeDDMbQ6hDJejL69Y2F38YJSBHvZ2KuVLKxxGSz4o163csSu9A
+	 /5/+cxzqkNNTw==
 From: Will Deacon <will@kernel.org>
-To: Jirka Hladky <jhladky@redhat.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
+To: catalin.marinas@arm.com,
+	Nilay Vaish <nilayvaish@google.com>
+Cc: mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	kristina.martsenko@arm.com,
-	luyang@redhat.com,
-	dockseed@proton.me,
-	jmario@redhat.com,
+	david@kernel.org,
+	yang@os.amperecomputing.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v4] arm64: clear_user: keep alignment padding out of the zeroing loop
-Date: Sun, 13 Dec 2026 20:15:35 +0000
-Message-ID: <179717324358.1220243.9439684244441016182.b4-ty@kernel.org>
+Subject: Re: [PATCH] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
+Date: Sun, 13 Dec 2026 20:15:43 +0000
+Message-ID: <179717995830.1338142.14885347951125843536.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261126161526.1745191-1-jhladky@redhat.com>
-References: <CAL2CeByu46f48j8O9=237fvhpPUCsKjOZkFuuHU3xrr3wVF5Eg@mail.gmail.com> <20261126161526.1745191-1-jhladky@redhat.com>
+In-Reply-To: <20261211002150.826553-1-nilayvaish@google.com>
+References: <20261211002150.826553-1-nilayvaish@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,24 +69,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 17:15:26 +0100, Jirka Hladky wrote:
-> Commit fe59e0358d9b ("arm64: lib: Use MOPS for usercopy routines")
-> restructured __arch_clear_user() and moved the loop alignment inside
-> the function. In doing so, the loop label ended up in front of its
-> own alignment directive:
-> 
-> 	1:	.p2align 4
-> 	USER(9f, sttr	xzr, [x0])
-> 	add	x0, x0, #8
-> 	subs	x1, x1, #8
-> 	b.hi	1b
+On Thu, 10 Dec 2026 16:21:50 -0800, Nilay Vaish wrote:
+> hugetlb keeps its MTE state in the folio flags only:
+> folio_set_hugetlb_mte_tagged() sets PG_mte_tagged on the head page and
+> leaves the tail pages alone. swsusp_mte_save_tags() nevertheless lets
+> every page of a tagged hugetlb folio fall through to page_mte_tagged(),
+> which tests the per-page flag. That is false for every tail page, so
+> only the tags of the head page are saved and the tags of the rest of the
+> folio are lost across hibernation. page_mte_tagged() also warns when it
+> is called on a hugetlb page.
 > 
 > [...]
 
-Applied to arm64 (for-next/misc), thanks!
+Applied to arm64 (for-next/mm), thanks!
 
-[1/1] arm64: clear_user: keep alignment padding out of the zeroing loop
-      https://git.kernel.org/arm64/c/0cb8169f600b
+[1/1] arm64: hibernate: save MTE tags for all pages of a hugetlb folio
+      https://git.kernel.org/arm64/c/f7f07e6f9999
 
 Cheers,
 -- 
