@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133403;
-	b=jbFmWjFNEO7ygjaycWNQObOMOgc55xwAdokCm7crQcYKxfllA7P1XdsQhfbc8me8+XMj
-	 kU75OlO2Y4DBZEk2B7imvRWIMTbgU5shs1nz4qj5ASRnOmclbHZmH8ToHjhwHBsQnp3u6
-	 K2Wdi8esWqSB86FxZ5qYr4e4ulpu69ETeYm9i1cjzBQ5wWPALPbW8V2NdjrMo0Mjf6IBk
-	 ed7zaNH2bjm/npGznkjBF0j4UrpLCARPgpfNvzEqCiaHTpw9JwiUgkCPIH/A197yziHKs
-	 t0eYLJD9bYlWiRf+gz5zooL56zUJeY3dmAFnLtk2HpVt+p+vmaFyFm4x3oBAt2N1Xpw==
+	t=1797133730;
+	b=q/8Fsf6hNLJ0oK048lrZ9fnC+qp9dL0fhE+ufUJd7oCDkxQEtsQmCjmQ9xg2PBnXa2y7
+	 ZW74/He94gNvXWQ63ubjxgZNjNXbkutoXCESGCbQmkCtJcBYQBlEyAia09Hp0szILnrSr
+	 VyzuxJh7Eza+eSxHtoytnQi+z9vnjCsKYLphb0u9VffRItaJyhVbY8UbFbbl0KdEYn0xf
+	 FKSgDt24Bfogl9E5oX/EmFM+dT/lcXAnuSIFuOoF1WFeNmqFNhaepcI0ocVPBMy1lLp+T
+	 nkemix5UofpUvjC3+d4v6dgsp6qX7AM6lQpkpBgnn+8u4cLMmY/tRN0w+2Im33nTuJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133403;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HpQxRTQqpP5eqfLKsKi0Q5FeO131bvFDyjkfRXSiYWg=;
-	b=B3h+0F/9KFg8e7WzinH43uv1JVbZWWrSAB6p9u5fW0tSaKSbixIkUEdxReW3Ld5N8IZV
-	 Th1EHJsQEVNQAuE4IZYHHlpNlj/idbpsXqErLjUmqLH3H54kb8fZVB5ga/V0ECivSLPwf
-	 KUkGrEQ3BuKQXgN94K2o0nhnOwz39GXxIYg0SCvupxTAfLCYkjSdJvsj6iRvqsuoXVzrk
-	 C3f7sB6XjA5a3tXRexPeN3L9vqC346Ieg1b6ye9Tz9gKHqm6aUvZjCfRuOWGQiivbDEzR
-	 tlf5Gxxq4RdX887IKGJoYi5jv6SUdDPyR31wYbs6BdiSVNiczmLuXadGrTGuJwbmohA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133730;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
+	b=WN9rCqdiFdJAGz5GqsGC5XJV/j94TUKN9OMIgKpLRRqFvqKtn0gyP48jsG5UHCY/Y3Tx
+	 ydY6QM162yxAhikE2WHFs1QzXjrozJDeoAz123LF4BICJ6V2piVWsTBErpbWC2hzvdFd2
+	 CJR9rXSF6yPVx8rmBz3afa8vD+sZ4Khy+q1hut930u4IiKpOphVDLJh01imF/FHSE07CE
+	 wZ2f23EFbqTOCJ2N/82fJYB9MwXDmr816blPwsq/O4omdxGgPtNfBLvn2N+Z1L8+/WGrV
+	 s3PzWNIDlM+T3nTC8r1iKOhymwxfyo7OLuoUdeYQPJW+o0YOR5aVKk5nC3smjq7UhSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHSnrX0S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1FE606A31D;
-	Sun, 13 Dec 2026 03:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3F9606A327;
+	Sun, 13 Dec 2026 03:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHSnrX0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF941F00936;
-	Sun, 13 Dec 2026 03:43:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4Qivrke
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922141F00936;
+	Sun, 13 Dec 2026 03:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133403;
-	bh=HpQxRTQqpP5eqfLKsKi0Q5FeO131bvFDyjkfRXSiYWg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cHSnrX0SvCh+ojxbNXh47PLvqwxupt+N+N4+2xMC/D6VxLlaK3sziQPY8OP8Yt4x0
-	 v9k/ON7LO542qYd1odjWVolOYTWIiZ9vNdYuTSraGLCKbFLEST5hOO4kDS5OnZiHF3
-	 vMPPdnsf8NAm9t5ZMx7OyCI42sV/CBFNXRwwliDRa+mcMVOcPomqryImLWmglMhBtb
-	 /T8jTUEmTt4UIR+dnhWCX5iVdIT/hVuGJRwihLN+yEvh2rAjlvM5Nhptml+K7H396g
-	 mjIoXUtaTGPo28Z4r3IZLBr8Le5Na9A8mm7dTQ8R8nZkPrw+Bj0OabrCjuDFVhoUot
-	 aYOBaFyMTUKrQ==
-Date: Sun, 13 Dec 2026 03:43:19 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Chi-Wen Weng <cwweng.linux@gmail.com>
-Cc: andy@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
- benato.denis96@gmail.com, linux-iio@vger.kernel.org, cwweng@nuvoton.com,
+	s=k20260515; t=1797133730;
+	bh=f0QaX3QdqW/qihpZuG+wTZMManDZTUG8r+JLAAhlvpo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z4Qivrkevppx/eUyysshJX+LUL8xa5ztL38T0wNWpG2eon+EbTwK+3Vvp8+JEsk1c
+	 sGKcs4C2NfgWmdEzZ+Zw8AhfuwvZCvoJEXTwwA/dLmmnZC+pGdQD3VaxJGRVUYqZFL
+	 7X7I3okFThxpJnUoHOFxdOigYLOBMtfqYtZiQxDQlofS12/dFsLjLJwPeq71U6rb3U
+	 FRKnm6DtmaeJSWvkKwArjBTiYCXAXMo+BXcMtbZ7c721cINXN+7PumX2BEBtryRjia
+	 AKeVTgyF1DPBXmpvPJN8gov8+z+Rbm6w9SnqhiRPlKnPR3DYoFTktJ+4ZsWVP1hKpv
+	 k0+WfMLcl/aSw==
+Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-parisc@vger.kernel.org, u.kleine-koenig@baylibre.com,
  stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: trigger: Initialize pollfunc IRQ to zero
-Message-ID: <20261213034319.4ff9a76c@jic23-hlaptop>
-In-Reply-To: <20261211000816.2455201-1-cwweng.linux@gmail.com>
-References: <20261211000816.2455201-1-cwweng.linux@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+Date: Sun, 13 Dec 2026 03:48:49 +0000
+Message-ID: <179713372904.3136.10889902086281049142@kernel.org>
+In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,59 +63,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 08:08:16 +0800
-Chi-Wen Weng <cwweng.linux@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> From: Chi-Wen Weng <cwweng@nuvoton.com>
-> 
-> The suspend and resume triggering helpers check whether pf->irq
-> is positive before operating on the associated IRQ.
-> 
-> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
-> the pollfunc is first attached to a trigger. Calling these helpers
-> before the first attachment may therefore operate on an invalid
-> or unrelated IRQ.
-> 
-> Initialize pf->irq to zero when allocating the pollfunc,
-> consistent with the normal detach path.
-> 
-> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
-> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chi-Wen Weng <cwweng@nuvoton.com>
-> ---
-> Changes in v2:
-> - Remove the blank line before Signed-off-by (Andy).
-> 
->  drivers/iio/industrialio-trigger.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-> index 1078ffa8e06a..f4bfcf470713 100644
-> --- a/drivers/iio/industrialio-trigger.c
-> +++ b/drivers/iio/industrialio-trigger.c
-> @@ -386,6 +386,7 @@ struct iio_poll_func
->  	pf->thread = thread;
->  	pf->type = type;
->  	pf->indio_dev = indio_dev;
-> +	pf->irq = 0;
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+
+--
+
+net: tulip: fix NULL deref on early open during probe
+
+This patch moves pci_set_drvdata() and the tp->link_change selection in
+tulip_init_one() so they run before register_netdev(). The aim is to stop
+tulip_open() -> tulip_up() -> tulip_set_wolopts() from seeing NULL drvdata
+when the interface is opened right after register_netdev() returns.
+
+> diff --git a/drivers/net/ethernet/dec/tulip/tulip_core.c b/drivers/net/ethernet/dec/tulip/tulip_core.c
+> index a7200eb66594d..8d2dc22850a56 100644
+> --- a/drivers/net/ethernet/dec/tulip/tulip_core.c
+> +++ b/drivers/net/ethernet/dec/tulip/tulip_core.c
+> @@ -1690,12 +1690,19 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  #endif
+>  	dev->ethtool_ops = &ops;
 >  
-Fix looks good, but I think we'd be better off in the long run just
-using kzalloc_obj() to allocate pf.  That ensures the timestamp
-is not a possible leak of data in some buggy driver.
+> +	pci_set_drvdata(pdev, dev);
+> +
+> +	if (tp->chip_id == PNIC2)
+> +		tp->link_change = pnic2_lnk_change;
+> +	else if (tp->flags & HAS_NWAY)
+> +		tp->link_change = t21142_lnk_change;
+> +	else if (tp->flags & HAS_PNICNWAY)
+> +		tp->link_change = pnic_lnk_change;
+> +
+>  	i = register_netdev(dev);
+>  	if (i)
+>  		return i;
+>  
+> -	pci_set_drvdata(pdev, dev);
+> -
 
-Whilst I'm not aware of such a leak, this isn't a fast path
-so a bit of paranoid zeroing should be fine!
+[ ... ]
 
-Thanks,
+> @@ -1707,13 +1714,6 @@ static int tulip_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
 
-Jonathan
+[ ... ]
 
+>  	/* Reset the xcvr interface and turn on heartbeat. */
+>  	switch (chip_idx) {
+>  	case DC21140:
 
+[Severity: High]
 
->  	return pf;
->  }
+The commit message says this puts "everything the open path touches" in
+place before the device becomes visible. Does that hold for the hardware
+state?
 
+After register_netdev() returns, tulip_init_one() still programs the chip
+in this switch, and then snoozes it:
+
+    /* put the chip in snooze mode until opened */
+    tulip_set_power_state (tp, 0, 1);
+
+Suppose tulip_open() -> tulip_up() runs in the same window this patch
+targets. tulip_up() wakes the chip and starts DMA:
+
+tulip_up() {
+    ...
+    /* Wake the chip from sleep/snooze mode. */
+    tulip_set_power_state (tp, 0, 0);
+    ...
+    iowrite32(tp->csr6 | TxOn, ioaddr + CSR6);
+    ...
+    tulip_start_rxtx(tp);
+    ...
+}
+
+The probe thread then runs this switch. The DC21142 case also covers the
+QEMU 1011:0019 device used for testing:
+
+    case DC21142:
+        if (tp->mii_cnt  ||  tulip_media_cap[dev->if_port] & MediaIsMII) {
+            iowrite32(csr6_mask_defstate, ioaddr + CSR6);
+            iowrite32(0x0000, ioaddr + CSR13);
+            iowrite32(0x0000, ioaddr + CSR14);
+            iowrite32(csr6_mask_hdcap, ioaddr + CSR6);
+        } else
+            t21142_start_nway(dev);
+
+The other cases also write CSR6:
+
+  - MX98713/COMPEX9881 write 0x00000000.
+  - MX98715/MX98725 write 0x01a80000.
+  - LC82C168 rewrites CSR6/CSR12 and resets tp->nway/tp->nwayset.
+
+None of these CSR6 values has the Tx/Rx start bits set. Wouldn't that stop
+Tx/Rx DMA on an interface that is already up?
+
+t21142_start_nway() also rewrites tp->csr6, dev->if_port, tp->nway,
+tp->mediasense, tp->nwayset and tp->lpar without holding tp->lock. Could
+that race with the media timer and the link-change interrupt path, which
+tulip_up() has already started?
+
+The final tulip_set_power_state(tp, 0, 1) then sets CFDD_Snooze in config
+space on HAS_ACPI chips, DC21142/43 among them. That undoes the wake done in
+tulip_up().
+
+The interface would then be IFF_UP, with its queue started and its timer
+armed, while the chip is stopped or snoozed. That would lead to Tx watchdog
+timeouts and no Rx.
+
+Would it be better to move register_netdev() to the end of tulip_init_one(),
+after the xcvr reset switch and the tulip_set_power_state(tp, 0, 1) call?
+That would also cover the drvdata and link_change ordering, so the
+individual lines would not need to be reordered.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212034142.2876402-1-yuanfuxie%40stu.pku.edu.cn
