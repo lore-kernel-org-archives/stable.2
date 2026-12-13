@@ -1,62 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129983;
-	b=liS9PRCWPXXbkqlcRIVY9aqTqwO/LUPlzVHSCIBFF3uJgxE2xPKaJwHfONVznsOwO6Ie
-	 mFgVPkpNaL+a6fzPJ6MxlA8PN8Odvlr/UzgjYFM6pr9LBdcYhEui+yuFGRu9Ukqno+QAi
-	 tx4MnvkFF5n+SYCbNnrNbXYbzQA7iHK2ftWsJCwz7Pw50z1usigLanAwx0/g4UNrP7Noj
-	 9TKbYW512PB3d8tm1nxw9owhV3kDT5hoJlXnoqMcS80qMVPpxR0nwKm38bqMc20vu56kq
-	 JzvZKpKjOe5lvm+9d6IYTpM1NkCVcqrSkSy46rPZG7xtjYOX2tG9TuM9jX57Xfs/HKw==
+	t=1797130912;
+	b=z2sAJddh+scj+nAKjUpBlYacN5p5ysxSYxS8AsO39G/lKc35Fb4y9E4kQNOjDuiDrZzZ
+	 EDvhovnEXpVIEoqYlBMPwCSb5UetX40HgVy/NCOgrgUyrs6CkOvAhsaq3J6Wqtdo8xUy/
+	 hDQWr6kZTY65bDf9WifHYw8zvk/2oZ1cwfEDImWyUZyGny3e0/ypxgAFecAGUXYHU/Qe4
+	 gxhdCnKgjs2rphjdN98jAJ3fVbVwA8XBwBHILC9Nbd1mrIYdg/ZczuprevKYuYtJaAtw5
+	 XlxLUKz9Zm5ms3cPm3/jYC05AADBNj6sgPxgjv13LxqV605NgjPwtB0uCfb4BnUMFyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129983;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=yRgiZymBkda/tyAD5lUK/YRmhTOugn/WHdTPyiE0BQE=;
-	b=wvzHV4x2bw+SSdohcoF0Vp9h4vejhXv6olyppTBqqByoqkCPyQJZmn+10G24JjjGscmB
-	 sgWV+WPLUjI0RbkZPpb2RNN8dNwnKqhp4yeaR+P7UKi0JpIS5LV+pEqfhhMRSKrT6aDP7
-	 X6wx/TPghrrMZtVIFhjx1DCCNj+12Y/528H8Efm5iipdJ/IL4qvig4dN28v9yUCVO/8Zb
-	 rJvFd4iU8s5y63Ut4pav7c2ceS7MstW6WOqVx7ibK7qao0i+IQXZJ2J107qSux2pzod7F
-	 XAVGjLLpviU2bz2PHtuzXWBI4DMPjlfqHUIxKu2onRCBubn/jaOUQ5YakQI7I2VJ1Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797130912;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=;
+	b=UdDOhdlk7o/FMxAzbJsXVJVTWB+ti1YRtqY1rRyUonJHvgZyphpP/GmsIBLZHxPjlckl
+	 9cU6A7Iya6kquv6zchx225KYD/+stuD7jnAUMeOb7cJbHa1qB17NfIRUvd/oeObsl51Bz
+	 tY9uZTqjtaDol9mj+hBfxi32lCwhO7leWl2I/d0ef4rWzR0lgk3bBZbOtGacRHaDMQzi3
+	 YiLFv575OOcKSaL33h6dwtd7tMJnCC/kDabtpezyhTcc2Tznx3Y8R1Xuuh/fetZQR9wIb
+	 96Ac7QA6QTxtcn2/FLJ9nMv/ug7EGNu6Q7MtCGFWEGL36Q68N/9iIMAIZ/jjnihEofw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxPJrNAv;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EPqmDb8k;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HU9w6CNH;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD559606A31D;
-	Sun, 13 Dec 2026 02:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD559606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E2D606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 03:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E2D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxPJrNAv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yR
-	giZymBkda/tyAD5lUK/YRmhTOugn/WHdTPyiE0BQE=; b=JxPJrNAvonm2QlCGwg
-	HuJRfiV4NydIZibG6tA2qzqWJq9oDGPsEWIYZdciU+4TvA1uiuVOS2HAxYZ5gZOT
-	pOiYAaRxxVEgUdh74bWy7ZPCDdoBHHigAH7D8OrjCHlZjk0vT6xYZ9OygHFFecwt
-	jox5mHtNlcugQuVgv7GSYl2DY=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD35DbbBh5r+_s7Og--.60043S2;
-	Sun, 13 Dec 2026 10:46:08 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH v2] Bluetooth: hci_conn: reject duplicate connection handles
-Date: Sun, 13 Dec 2026 10:45:42 +0800
-Message-Id: <20261213024542.5405-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261212171941.11880-1-17868388227@163.com>
-References: <20261212171941.11880-1-17868388227@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EPqmDb8k;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HU9w6CNH
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 07CF41400141
+	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:01:51 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-04.internal (MEProxy); Sat, 12 Dec 2026 22:01:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797130911;
+	 x=1797217311; bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=; b=
+	EPqmDb8kNnxXXIRCbYY7+QFpbAxIBjuDZFH+BdxvlU7/nIgGajZCuGiNbpuq1ock
+	N3sEiyOS0icVHj7v/ThRqdYenWbHZJGj/93mAPxyl4goZNIGo8SLBK4PcQywCBWz
+	i/5KUqJ6Kvx6Euqfma/NWqQab+VElZjSBuPISvtDk9+PstPBCuZ/jSWW3qlufEVc
+	GlmgKMj+6YqTwtlA/E3diHqD4/wb5lpBUpn6D9XbZfTSsCl5+Yy4Ved3Spi4Irgy
+	GK3PO2CN7v3iOzjPoJtjweMujb+PpkThXxkNFRDocN34ab0bGCYI8XkPhe1ajnMC
+	Y+JbmhdPOTgpVGsIIX3WzQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797130911; x=
+	1797217311; bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=; b=H
+	U9w6CNHG3P2SfW9pXDBoq5R87ZMnblroGR7gTDWOXdkwv5rF9+y6jaEftBDncE6W
+	u9BaLJYCjEXBjtQLUTdPrrI3uDMvv9LC1zQDWQL5Dn4lBfs01PFq/8MswbiTuKl7
+	Hlh3BsFrPF8q+1bW5961ihL0rHK5fm+KCWORJ0fRzg1B5CnG5DEXqBu4GGKVvvYx
+	meMumH1uHl7xliNqbSgsj7mvoDEp/0/uyx93j5CZqw1Va5cpTGTtNlYxOOwFpref
+	KjCidcwelSzXq8Y/WHC9W//CfJcX+0AAdauox7lIPSwS9tnlzmU7sg8sE9715Koq
+	jz3ycHOsAJD9p7MGhqLrg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797130911; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:cRroI92mPU8i+LBGD7WfdVchfoiJPHb5Lm9+1oP83Q6qrMl
+	BGbV3JjrhwqOtZwqFXTrBr+d9Gaw/72Qw8CTL7v6sIrEq4/pT4qcEK6qah5/CCIn
+	m/2XF/Me55Ff4Htxjy9cbEM5GXS2FkCxDXFC+YcGKJPmN7kDWPDyC1uNeP9jxabL
+	1zBitUD8JyAT2hO0jc2mb8jp7wFzKtbw7tmcUvesM0F+ehq2In9vk1NFnrubQLFN
+	ce/UclEPSbDwV/Mh+KL7F83TOQfApirPZhQnYfr95wnPchQHJvKsMgBbE/fV65o0
+	Z6WX1GUmEicipc43z0gthR3kFP2bkfB68ddxndw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:jzS50a/9+1ILeDnWz/yAFGfcKYT8be3hpUqiPD44XE8=:eRYReEGk/4LIgjVdCmjDTcgkoRToBgTHl9kpXpCPJAk=;
+X-ME-Sender: <xms:ngoea1avPlwOBZANe_trcFZN9cuVexQXfwgmAobmrI5TqJzhcyEnYg>
+    <xme:ngoea4Q6g6v6Ss9QR33VvTvJFG37hBjry3kRVpSFFsAnMEQFM95CRTyixSN9xcFkM
+    hItpP8-1awbmNmgyT6hVhl20kq_8_wq1aNQ7cdtv-fnMzxrK6Fy_miDMQ>
+X-ME-Received: <xmr:ngoeazdpNmD-jt_7UeMtZODo9uYZgPOLQ9dKDW8uWirvFOFt72W6xj8xZOcnvHvUhTDyE1Dt0PpjwUnqf4Yoodz-w7zolNiY>
+X-ME-Proxy-Cause: dmFkZTF9XUxzFewIyBLGls1FRhZtG1bBRjuwggkGjdmV9L87NEfFNglNw6lYcZjkjWRqwZ
+    A/Ljz89CJbYkMOj2NObEIxZStFwufo7RuMDvznDvj3T6I3bOOgd4oa0yWiyqAA70xKW4Tp
+    mkqvHAA86Y8jwYTeHopbE7HmvnXcXOoDWPtQnSxeZBKJ12K7IWGFNW3ovkJuFTe2/z8C1I
+    0UGgOr3LNIUu8THhX/qmgiccUgx+Y5GXMkhSDgXni8jnxZ3Pc8ptQY7GiZNsS7inQy/AyB
+    j3bAy3bZMpY9CRkmIIXYlZ2bUpLm+GyUjqNm2O6T6TQqx9bfLtx6sNMgLTTJ/RYIgNl4Zb
+    /mTHcQ2pmWhIuerS6nXIacVgQZ2yYBZAu9vUTWEqABuJLbJqHItLpYELOKe7MPlyz4DHJn
+    Ciaqmiyns1dapW2yUFDbMKGr0apkF3uKpRdhW/TUxvEAgB5XUMBEigqdm1RV/fU2YW2OIY
+    1GUGtSJOcFGL6b0SHt4OEv9SgPFY6baciHryCOI1E34VTfrpMuFRsBpu88aIdDB6/bXQiM
+    UL1gjQsb37AR7oEUYHnLlrvuoXq0Rz3hNh6nkUOYe2or8pzqDN8fV5KMDzeKpwrO2S53B8
+    ex+SNhS0YMsG0ZxVii74COHCDJMB/UY0NB6QfojQ2ssAmBr9iXUKf5vBZObw
+X-ME-Proxy: <xmx:ngoea3kg2d05xe7RJvx5pjjomFcRWKUiZCHo8R4xNqCEkx214DhwVg>
+    <xmx:ngoea4hCl-H66PUlrjGPHcugrajFMUEP_9Xj5sAx14JKtrWD2wTE2g>
+    <xmx:ngoea4Ea6fgLvCA_1XgMc2QW_tRMBUTO7508ydCZBl19k059HxC3EA>
+    <xmx:ngoea3xQxr-ybNPUUuw6NrNEpoLD_T5mnKJ_zUr2-xHqF-D3O09jjA>
+    <xmx:nwoeaytgxaQ-mTKjcUxSKS6xdVqhclXGKXcIJECBIKOm54jD0TjtV6U0>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 12 Dec 2026 22:01:47 -0500 (EST)
+Message-ID: <048b06c6-8577-4413-a8d0-e44ad63a9201@pobox.com>
+Date: Sat, 12 Dec 2026 19:01:45 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,104 +119,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD35DbbBh5r+_s7Og--.60043S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3Kr4DXF1kCr4xWFyrtFb_yoW5tw1xpa
-	4Yya43Z3ykGrnI9F12ya18GF9rur1kuayDtr4vgry0yws0vrs5AF4Fyr1UKa15GrZ5XFy7
-	XF4jqrnxK3WUC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMBTOUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6RAgCGseBvDgkAAA3i
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261211105151.464985274@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+On 12/11/26 3:05 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.195 release.
+> There are 436 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-A Connection Complete event for a new hci_conn can reuse a handle that
-already belongs to a different connection. commit d5ebaa7c5f6f
-("Bluetooth: hci_event: Ignore multiple conn complete events") ignores a
-second Complete on the same object, but ACL and LE connections are
-looked up separately, so the same handle can still be assigned twice.
-hci_conn_add_sysfs() then names the device "%s:%d" and hits a
-duplicate sysfs/debugfs entry. hci_conn_hash_lookup_handle() also
-becomes ambiguous.
+Tested on an Apple MacBook Air 2017. Working well, no regressions
+observed.
 
-The sequence is a BR/EDR HCI_Connection_Complete with handle 1, then
-an HCI_LE_Connection_Complete with handle 1 for a new LE object. The
-same hci_conn_set_handle() path is still present on mainline.
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-The warning trace is as follows:
-
-  debugfs: '1' already exists in 'hci0'
-  sysfs: cannot create duplicate filename
-  '/devices/virtual/bluetooth/hci0/hci0:1'
-  Workqueue: hci0 hci_rx_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x45/0x5d
-   sysfs_warn_dup+0x76/0x83
-   sysfs_create_dir_ns+0x85/0x95
-   kobject_add_internal+0xc1/0x1c1
-   kobject_add+0x9c/0xab
-   device_add+0x12c/0x6a0
-   hci_conn_add_sysfs+0x5d/0xa7
-   le_conn_complete_evt+0x691/0x7b3
-   hci_le_conn_complete_evt+0x3f/0x45
-   hci_le_meta_evt+0x1ec/0x1ff
-   hci_event_packet+0x340/0x53d
-   hci_rx_work+0x19a/0x405
-   </TASK>
-
-device_add() fails for the second connection.
-
-hci_conn_set_handle() already rejects handles above HCI_CONN_HANDLE_MAX.
-It does not check whether another hci_conn already owns the handle.
-
-Fix this by rejecting the assignment when
-hci_conn_hash_lookup_handle() finds a different connection. Callers
-already treat a non-zero return as failure and skip
-hci_conn_add_sysfs().
-
-LE Set CIG Parameters may reassign CIS handles by command index when a
-CIG is updated, so skip the conflict if both connections are CIS links
-in the same CIG. ACL vs LE duplicates are still rejected.
-
-Fixes: 16e3b6429159 ("Bluetooth: hci_conn: Fix modifying handle while aborting")
-Cc: Bin Yu <byu@xidian.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
----
-v2: Use checkpatch commit-id style for d5ebaa7c5f6f and wrap the long
-sysfs pathname. Skip the duplicate-handle check for CIS links in the
-same CIG so ISO AC 6(ii) CIS 0xEF/auto is not stalled.
-
- net/bluetooth/hci_conn.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index e86b7a310ad6..c0ffee000000 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1506,6 +1506,7 @@ void hci_conn_failed(struct hci_conn *conn, u8 status)
- u8 hci_conn_set_handle(struct hci_conn *conn, u16 handle)
- {
- 	struct hci_dev *hdev = conn->hdev;
-+	struct hci_conn *hcon;
- 
- 	bt_dev_dbg(hdev, "hcon %p handle 0x%4.4x", conn, handle);
- 
-@@ -1524,6 +1525,14 @@ u8 hci_conn_set_handle(struct hci_conn *conn, u16 handle)
- 	if (conn->abort_reason)
- 		return conn->abort_reason;
- 
-+	hcon = hci_conn_hash_lookup_handle(hdev, handle);
-+	if (hcon && hcon != conn &&
-+	    !(conn->type == CIS_LINK && hcon->type == CIS_LINK &&
-+	      conn->iso_qos.ucast.cig == hcon->iso_qos.ucast.cig)) {
-+		bt_dev_err(hdev, "Handle 0x%4.4x already used", handle);
-+		return HCI_ERROR_INVALID_PARAMETERS;
-+	}
-+
- 	if (HCI_CONN_HANDLE_UNSET(conn->handle))
- 		ida_free(&hdev->unset_handle_ida, conn->handle);
- 
 -- 
-2.34.1
-
+-Barry K. Nathan  <barryn@pobox.com>
