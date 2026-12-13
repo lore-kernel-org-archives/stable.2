@@ -1,112 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180539;
-	b=TZ5Y22U1XLO0DSx6SfmQGnm3pxTSdE4dOm8bZnadhFMirqD99nyo66ak7TsMtDnZ2QR4
-	 +p1znKWs0t8JcuYit5WFz3NZlsFd3Q23Qb2qgV7SCps9ZxCY+Sj6iMHXio5EzKrl/0KcI
-	 JBb12BghcMIEymESg1WLyP0CIE1GgLaEm3eJxVkun4vNTSPky0cBSX2R8JcLmTMOM/kXD
-	 7MKefspqPlZ5NLK0TmlFUdIUz7HVWGiZDbiv63tNpWfYGqbhkhLaXcpOBtxgabxiN5RYh
-	 Ja9DnF9jNr/7PEiDQfwk7Z+AGcD30ODAh55KvjjeEdOVwYZjnFlWzh0Pqtw3tdFrs6g==
+	t=1797180960;
+	b=yp7usV7TXfYnzz/FFODCTrdFOUQd08BFFJ7crHR+YWhdEqa+aQrPQpry+kOSKoQS+LrO
+	 tgu/R5y7uCxLciW3D21Az1vPgwrVWjrbpz0R8i+Qpkqy0GeowhwAEZ4aeOAgFnPSb222m
+	 wmR4WcgqiDIiFipGMKpV3+2qV6MP9wjrkoUQ6iXicS57eIm2MMIvtr+07x/uCJAf/87gO
+	 b6w2GJg9ZB9mmv4DPDQDFjFCGCzxY+p02CIwRFj1MMUY75BKYS88Jz1hqw6EFPMZaeRCa
+	 NShUu6TZ7a8tCh1lX+kEduMzufWKoEUPEeL4y6j5l8ApE8P4xpa/8GAdTb8zg9OcN6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180539;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jlGoO2c4aLrnJyRMk13+Ynn68wwkfRmR8X9S1G16IWY=;
-	b=SDycnfjqRGp8OLPN7UiIkHCe6di8zsZWIRRpixO7pW9J6Zc75dp3ZC/2iNtNBjwrC7z2
-	 S/PZyAUH3gcDmtslE7f2u0MlyKx7ddG0Xtu38yVU73J/en5j7sguq/nP0nf3qzHgZJjg9
-	 eX3J1+6f97A5zyF37MUWMuhXmRKKoFO6CuIoiv1gYbP+0Rl6wGnc+FIOoNllt3Q2Tfq5O
-	 LyyXcEoeic7m6ZN4JV0lIrkbXJ6f6sILOI/Fg1FFXjSPMN9kEB1NTqnR7HY1RaocHa3MM
-	 /mTHLXPXvNBiOoPY4iq5RLPPmERxozctKSIQpUXwrVGSnjQwIBgBofVGZAroXYVIjqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180960;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BU4fOLswq/JmKJ+DBU7RQFPd1OqC3JOZs/1EYP1/cuU=;
+	b=THzA75vbL4FYLxlAP+0KlvQv4psrfprzQgKiLdgto4+QpE7Ii45Ik9Lt+GsV5OWXV3a6
+	 icF2MMtskinPy4UQunOg3uTt08poxVTOKvRAvFQKykwCXcAcWlBz3psoFv7/DvUlE5Pm6
+	 N2uDQY2+2m4fcYdDVLRF78Faa7fTYlMYaGY1HCeitNsDFLG4g71oY5b0Tx5fkF4JrW93x
+	 JP+8dltW7+c5ySXFC+QQi26kViYOu3wWgWbaR/admFRnWQe/KUrhyV82Rl3XIDqHFit+v
+	 xipRx6rUOIvsuUThUjq8q0+h1/+v01xMAPGJ/RoURXGmnPTvlTllQ5zmXw9dmSGFulQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="ko81lKy/";
-	arc=none smtp.remote-ip=106.10.242.38
-Received: from sonic303-21.consmr.mail.sg3.yahoo.com (sonic303-21.consmr.mail.sg3.yahoo.com [106.10.242.38])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To+wp2iz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0362606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 16:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0362606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EB9606A32D;
+	Sun, 13 Dec 2026 16:56:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ko81lKy/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797180535; bh=jlGoO2c4aLrnJyRMk13+Ynn68wwkfRmR8X9S1G16IWY=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=ko81lKy/QMrIsvJNTCHulErpaZw2Nl1L/UNBDNisuNWfMKnYQpBDu9cxb3Q51xJwMJ+6WyReTmq
- mxHABwj8w+jQk3evzpc8D0+EUpHBLqu6xY0n+fdtPJdQ3xfdL/KXpYnX/56GR0atipOkYJNzmgEXf
- tvaJh76P7tfztsoiGFAMZEJQVvCcxVVXIC92FoYvNkrY4FWQsjBnAC4CJU69L6OXDMa7yQJryWNMK
- 2BE7Z4sCedrPuYhps+JWLgmvdXKJvhYC0afyrymvw3SGBAZ769dc4uyinp1pInpf4pUy+Rvz9Wum1
- 5PHtsUNWlbuqN05ElbLBvEI2zpCl6d+/xu9g==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797180535; bh=zx/5GBv55GN6BXn4jAfRCrmLoXdadFSb3FD5biwYv6N=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=lWtzcXhjRAXux+pcPhk/oU8vvzV
- a419bJxqNlIIKD3bz/n0cTW8Q7zrIoyI1/ebsdiIUPF45TjQsb7ubRFjgN9BxGPM0SuruYiVjpTO9
- LgXgXquPjPxC7UD8HzYLpYJffDw6ztaDwHzu3RifS65/4+4tt52sFSM0R2ZXtgURfoUuvRMCi6YRX
- W0t+cmT6v1eYD6qxVfLYVKvGn2hsZnX1ANd7n1oeufnpr1Zu6iuZ/ioDHt4jLxiATgfRKYnz95hdB
- cKhNQ2G3GcoJ/XbhV7APUZXOJjj4xmeSahmHgqUQQjgu29PXEFt8GPQ2gST0gMKkAcTA/5wbY800s
- 65gQbPw==
-X-YMail-OSG: ioLkkh8VM1kPqqmi23ayJzBKfKy4cyBuu2Lwryl3FxOFo6u46UJL4BJl3Qjywl7
- KDnvnASilPGyEZq4UySfXRvkfhPOmhWMnS79WgThvYoB_y5dab27_8SXzb0Z2NWcRU96hiq43Upi
- RE3KXjw7aEUsZTdGTkG6v0.IPfLo9g43en.lpeUAo1JTxK0U6FiJcot.f8yHfH3aU7B2yhaG5sGV
- 8aWqnq6gx.y1gQgedbPuiLpcmhI824uyJGZVy8TYRO3tbGQXFPM5Lq7blr3Q9XsbRaA83D3gVd1t
- 8z0jvOleJCYB2iGGogUJUxtkzMHGAF6ieOeE8n6oiClayMNCN628NxTAkfy6PUo2jTyjwko9nxfd
- oAYq8WV1TqUA82HKb.AVPTuu7FX7cnb5Mk7DhJK2PshqffJSIfDvGzDhJyEv.siPwRYFDUM2v7_4
- 0fVnHx_krwnEptZyAc0VosWEUWaINyTAEqs7Y2NgbzJoI5ZwfEdoR2vBdbQcRgR6YSLrhGUEtwy5
- Wd2OMhekNb6BW0q4mABLVWCRo.jfgCy9jQfJNMkubWsO4Cmb0Gcsw96S7J1IkF98nIuHNTRK1tYT
- BNPWKEiIKP7YuILeJhqm9EL5Gs6Tbx22czrDLs1gPWLB6spw_8PMVj2cfXh1f81cAyrSw3Tb9HKE
- 09QW0rVi5izu4D6DiyaeFz1itUn08CKwWihSNeHmIoG4Hl_zWJPeH_UvBa.kpDHWONxZ0bxBrANG
- rzg.mDbyXK8wKd9EkdQhuJF5Ok0VjV7E0luzmoDRifKKdDSYTvLjm48Ym9E4JPaamHGRjEyNFbV9
- 1A2ue0Fj790XmTIvvGr4Ba79O_9q96GbkLQn9xjfSr81oJTDNb1C4WM9ZKH0rS_v5P2GOS4f5j5A
- 5gZ8RnIFRiLAOmwe6yqCtSbvtCLuMpkkkdSUI00nOBh0zM9hu_1Zma4FcyAcKRWMIX1GoZRe_rNV
- EnCB4reAx2mdcQSTA70YPOx7.zd5Jg5iD7fpXWaSS8.JCd.Ny1wJTayaMYF5LvnfvobFr3gnywsp
- 2kBtUqoQbuINATzbmZfziTvzKkKLjFUqORBve.wu9pLDBUkJxCFk7sAdLlszgQTqFPHHYX6u2oQq
- C4vzv3s.MuiXoKiap9Bv_Y0DnFkniupfL0FlQQHSOJFulpgIqzznUhJN2Mam4Z6kBUXTBx4WSQS2
- eR_GUL2C1mokQRamSlIRvPhMgE7pA4Y3zAwZB6RD8fucyFfMN8DZDuoZRY9tU1ksyPZdB.ojtAEu
- ZFoiXlRJZg1YpcEEgrqRbemHQPaLB9JZmdxC7kJltkkjd8ckCLKaLmxzOdXE1jITzskRRKiUuBz7
- eiMUzG9SHPb51Nk76Jj4JHCsUlbV4YjkKuTnDqgbw4biETHZHqKK1ZUcIqyFOHrpHmMJYOMFBU3r
- PbKb8SVz_ORJx1YhC3nEEvujIlEEOk.WosRa3kQ5eqsOXdi4uSI11KzpGF0cxlGm3FDLbD91Exlx
- 1oCzPTQNDROal.lebeSTUBKqsquQLykcXTMje27gG6AVGDgtC8BAYhAqN46NXUy2ek8SB01HI6pv
- kvnIsL7zVjQK7O1D79qoVhE8YqL1h2jVtPvsa0YhjsOZvCvau0ZEq7W8g1AMKCAmYtvSiPBWmwst
- MSVw4Q4phi7bcRbftgNY1cdg3TYeaEY64iP8O3VnCqQCFzXZGbMXkIhIaxf4Px.Jh3BByAw7LuHV
- CcDvTFRtPhpEPbhsQsgH.6VqE.K63NoNgPgxC6bqTWKHJe8bqWU0Qm52P8t7diwpywLHw3ksu1wM
- GgoahA.3IJ2MhY70y9fC4NYZ_.IGjMlXyJ6PonTVdVMKHqFGf5BJZIWYBHIf2cjCP5QJpnG_uSdC
- A_zTp7Qsb8mtxub6lURty_FELiBlUzVo0TDxL5QtZ.yrrc3f.J1s2.A3YCmm_JjEugI52BNI2u.k
- 110KydMXKDCEVXEjkqFZl7xVZAIxCpIB0hbfCXZDebobKDyB8fA_5QM05lyjerPRb0KshRMNUVUu
- GhuEDH_FQoR0juYQGYzQBI90dt1xIacQUYfnDmVvBwByMI9dRkv8KJDpu99Ryv4DE5DuSxik3oJL
- Sjpw124_ANWShNhUpRwaU0v_bp636SUXn4Uz6aNoGpYqNw0qMOWcUBGwzehf.5ftx_P.3nVT5Hg8
- DnR340fazneQiKhuzlaX2G3QxUG8Yen8ScjV3pi4olwduFhL2EaMNwo.E.KnEPcdXIqIdQuVwRhk
- S3Gxvdr6NCYv76eiXOzFZUg9KCq3Ldc5H.4bV4RBvzW2lPpOOWU_7FlI-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: aac4cc84-dcb5-4b7c-a9c6-83d4c2b2a6f1
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Sun, 13 Dec 2026 16:48:55 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 86d44f48b88d5bce05bb5a5f771d69fe;
-          Sun, 13 Dec 2026 16:48:53 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Qii Wang <qii.wang@mediatek.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Hsin-Yi Wang <hsinyi@chromium.org>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=To+wp2iz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E0B1F01562;
+	Sun, 13 Dec 2026 16:55:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797180959;
+	bh=BU4fOLswq/JmKJ+DBU7RQFPd1OqC3JOZs/1EYP1/cuU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=To+wp2iztnIqFPdA5ddQQXDrsz8T+e7qxltodjCvoZcyhyWaCaf5O5DBTUgGXp5sY
+	 e3DdE6pD/Es4Eyr71ekzXzdTdCLbmqswaL/2ql5mjRN/c0ajZzakBSPsxL21QFw5Cl
+	 bUkYkPgSaHNMWPta8kP7ZvXiALhm9J4Us0Fj9YNKcbioHSgJ7ac1KS2zEzJWJcKqs/
+	 31zSUlarQ+xPhTEBsXd68UuOKsXDO5gD8xCbstXJH4V18S7PoOgj1Z8q8o1YcYbKP/
+	 STDC6QmoXDTT1uF71xwaMq3XjX4t+0ZWkXcTU5Nb5MC8Pm+dawuCEqvCEXMh35+aFZ
+	 Cpn5rbjOHoN+Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Peter Pearse <peter.pearse@arm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Joachim Eastwood <manabian@gmail.com>,
+	dmaengine@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: mediatek: fix probe when vbus supply exists in subnode
-Date: Sun, 13 Dec 2026 22:18:36 +0530
-Message-ID: <20261213164841.2270904-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com>
-References: <20261121-6768-i2c-v1-1-98d51691fd8d@protonmail.com>
+Subject: [PATCH v3 1/9] dmaengine: pl08x: Defer OF DMA controller registration until slave setup
+Date: Sun, 13 Dec 2026 16:54:41 +0000
+Message-ID: <20261213165545.3432049-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213165545.3432049-1-lee@kernel.org>
+References: <20261213165545.3432049-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -118,16 +66,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 21, 2026 at 18:20 +0200, Roman Vivchar wrote:
-> fix probe when vbus supply exists in subnode
+pl08x_of_probe() registers the controller with
+of_dma_controller_register() before pl08x_dma_init_virtual_channels()
+initialises the slave channels list and before
+dma_async_device_register() registers the slave DMA device, and
+pl08x_probe() does not unregister the OF DMA controller if subsequent
+initialisation fails.
 
-Tested on the OnePlus Pad (MT6983), where the MT6375 Type-C port
-controller on i2c5 has a connector child node with vbus-supply. Without
-this patch the I2C controller takes the connector's VBUS regulator and
-its probe defers forever; with it, the bus probes, and the Type-C port,
-charging and OTG host work.
+Move of_dma_controller_register() after dma_async_device_register() for
+the slave device and unwind slave device registration if OF controller
+registration fails.
 
-Tested-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Fixes: aa4734da6674 ("dmaengine: pl08x: support dt channel assignment")
+Closes: https://sashiko.dev/#/bug/linux-4e233fb9-3b0c-4442-b601-c6706c9f5aba
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
-Thanks,
-Venkat
+v2 => v3:
+ - Guard pl08x_of_register() with !dev_get_platdata(&adev->dev) && np so
+   DT platforms using OF_DEV_AUXDATA platform data are unaffected
+
+ drivers/dma/amba-pl08x.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
+index e2bc7d5b2f31..3ba5ec5dada3 100644
+--- a/drivers/dma/amba-pl08x.c
++++ b/drivers/dma/amba-pl08x.c
+@@ -2676,6 +2676,12 @@ static int pl08x_of_probe(struct amba_device *adev,
+ 
+ 	pl08x->pd = pd;
+ 
++	return 0;
++}
++
++static int pl08x_of_register(struct amba_device *adev,
++			     struct pl08x_driver_data *pl08x)
++{
+ 	return of_dma_controller_register(adev->dev.of_node, pl08x_of_xlate,
+ 					  pl08x);
+ }
+@@ -2686,6 +2692,12 @@ static inline int pl08x_of_probe(struct amba_device *adev,
+ {
+ 	return -EINVAL;
+ }
++
++static inline int pl08x_of_register(struct amba_device *adev,
++				    struct pl08x_driver_data *pl08x)
++{
++	return 0;
++}
+ #endif
+ 
+ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+@@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 			__func__, ret);
+ 			goto out_no_slave_reg;
+ 		}
++		if (!dev_get_platdata(&adev->dev) && np) {
++			ret = pl08x_of_register(adev, pl08x);
++			if (ret) {
++				dev_warn(&pl08x->adev->dev,
++					 "%s failed to register OF DMA controller - %d\n",
++					 __func__, ret);
++				goto out_no_of_dma;
++			}
++		}
+ 	}
+ 
+ 	amba_set_drvdata(adev, pl08x);
+@@ -2952,6 +2973,8 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 	return 0;
+ 
++out_no_of_dma:
++	dma_async_device_unregister(&pl08x->slave);
+ out_no_slave_reg:
+ 	dma_async_device_unregister(&pl08x->memcpy);
+ out_no_memcpy_reg:
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
