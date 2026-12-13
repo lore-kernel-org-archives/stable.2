@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182765;
-	b=kqi7z0qxF8eX6t09ZWByBwfbnQ4vQLUiUHg0yicKdNuQPdCu3kjAZITMbOTMvwXY3m8U
-	 pTjyH/rHD7rf63xViRshDJQZ0Hc5b1D4sW3NP/P91Ku5Qj8S+owZrcQnlDZXHfxODvc56
-	 aTTsBzNC4no98GbTscqD+mCKEktVrtyKJzZU8UGzOt8kI8W+GdCFfr9FIrxusmkAkQ7Os
-	 gTuOyjzLWo+OAZWwdNia4KPdCNxidZZdn9hRLnjtEbhOb0hzVj4xpuOvsPGMyw+rtM1gw
-	 a3mLUPEcFyGVio5GkWKVZiWcaveDWqf3Mj+uFt6bMNZ7xTpJO7LMvIogznmDqlI61xw==
+	t=1797182766;
+	b=y4n26pAnGWu9OXh/kKIw9Qb87bwU0kkNYJ+kyYOUWI0Hxawyr4H1GfLs//mP9oeqoWXQ
+	 jinQP2/BivNhb4tPMfRmSikmGoRWXM8vHyx0C9w69XDt36sKr8jARl/pN/SiMSG/Sxdqg
+	 9axE5MgTTsre2OvY5VOab1K5ELbkKT0FyjoV/L5OVDY9lUTJE7KtjIM3GOPU5UOxSMnp6
+	 xaNO0gHaRIdYQ/UatWB377Bt7b+i/y+atZxQVgBna3HywywVydsEUvN0QFPtmySHxRY80
+	 /qJU1s+ghIXEPIEeAI5WncGa1PRjc/uhUFuQDTHc7gJu4lDDMbsusAL7EUmWmmldiiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
-	b=J6tNN9eZx2WRkGCY+Tu3x/PlKCzRIF4Rfutq10Ekk2koBCuxgnC9xTJCETsEyUcGBRDO
-	 FGB1wuG86n7Dq8+spMAtex8m77hUfprGu2vU3tMe6Esrtoat6V8X/QRzo5B6h5M3MsSlP
-	 CpKR5QnS7XlLoyD8ya+s//Pvjh5DZRAa7374ctpqco8P9b/IzZnPnVPg1EWuix4mE4+ku
-	 1PEtBeAGkjbV/XJVSFFP9KTSBUkpqOzEO1kRVezKu2zYTHLdvwA92LLJ0kA/hsP43yk1n
-	 MMJhmlHfTuvvtxI2y5FwAM/3CnjqRXdQQMd04Ot/zmYIGzseGzTuIROLpIutZOymORg==
+	bh=6Vw31SddWVrrTqfgi1Ymqdx2Bt4BYzq6fX/XnC1hdYw=;
+	b=InCqMtKaaVYfoHqoSoXCHf0mTa8lBA10uTookU84R2e4vz8KmuBjlf0JOm8ww36l45Gz
+	 iR42VAxZAMx/JaQG45G+XpZnmornCX1md5yG+53GmFI27DxkwlXnqhVHPtOdtnc/DxYRN
+	 kiUIBq5qGzVGBqwfp0eXzCUrvF+PPJ1em5M+NE0jImFAXCAz2DtBR+An6rD2o49m0chDx
+	 tqTCqTCVK4ReiTO3DKciXEHh3muuM7b9AVrO1WYn+R6aKoJoWWYwcSaCt21NH+i3FT3wO
+	 DP1jOLEtuXnKpEuKUh7Q8HyMZPAsvdmieqEqC0438eed+WFNASOzgnLdfEu+aZzF1CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eZgw/AQJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bWeH9vv/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB8A606A31D;
-	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC92606A329;
+	Sun, 13 Dec 2026 17:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgw/AQJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FDBE1F00936;
-	Sun, 13 Dec 2026 17:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWeH9vv/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6871F01563;
+	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182764;
-	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
+	s=k20260515; t=1797182766;
+	bh=6Vw31SddWVrrTqfgi1Ymqdx2Bt4BYzq6fX/XnC1hdYw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eZgw/AQJJuJ7U98rCNW5fPFfg93d0+xdvD7REJLHR+VUg905P0mn+HN/ftzO0X0JS
-	 yauPexzIjNIgf+2viaOiFSm2Xx6hSJGAUVwwByBBTKb+TTLsLH5Jc9PFah6rs13MKt
-	 RMcElUXWL3kq7yFYumTvc17pFlbrqxA3JEySc4vsITz9VrAIH+recAgHB2k2GIXAZV
-	 5LCCwORhaCkYhIw3BotUCZJYuIs+4pJUWsSItsz5FBGnKxPXeoi3pL7LfWFOvcWrsS
-	 kw6lVV9Knrh5mMTCX1pChehkhFWKHASXf/a9uycEWwRcQiHbr+YaUp84Cx0FljVcFd
-	 Rz3bCRI0sRNJg==
+	b=bWeH9vv/+HXoIXPW/64jweBfgbMHIsi2vd8IJxpPt20ATpYgEEcK81wagY9Wif2G6
+	 r6k2d55kQpcxPZoBr/jK68ZZMnrm9xILU2qd1s3PfhXbU/Ilkl/6yIc1F2zTmM/T+W
+	 yYCNuU5tgPhWG2JLfiDDUd/GpLoJeCPFQSSj49e7WpmQUQ9CCVhmNfUebwuWrIJ4Da
+	 +GLqs9S5weKf059YzTnunb5EFnoW+kU74+axuM2BIolbSWfIjK37fYb62vgMgCjUus
+	 it9m+NQpv8JD5plt8ZuEQaHIBYIpK65o4YNRFAEO0JLDoMxADEnuGBomi8FnC3o0Yb
+	 qPrzdCYmvDX8A==
 From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+To: Salvatore Bonaccorso <carnil@debian.org>,
+	Vivek Goutam <vivekgoutam2003@gmail.com>,
+	1155086@bugs.debian.org,
+	Yangtao Li <frank.li@vivo.com>,
+	Chao Yu <chao@kernel.org>,
+	Jaegeuk Kim <jaegeuk@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Yun Wang <arsenova@a7snv.com>
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Date: Sun, 13 Dec 2026 12:25:43 -0500
-Message-ID: <2026-12-13-1-daily-reply-0001@kernel.org>
+	Julian Lorentz <zsiamion@hotmail.com>,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	"Barry K. Nathan" <barryn@pobox.com>
+Subject: Re: [regression 6.1.y] Linux kernel Oops in f2fs_issue_flush() when booting kernel 6.1.191 and later
+Date: Sun, 13 Dec 2026 12:25:44 -0500
+Message-ID: <2026-12-13-1-daily-reply-0002@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+In-Reply-To: <ba94d173-a6e0-46d9-9336-77f0a50d9c07@pobox.com>
+References: <ba94d173-a6e0-46d9-9336-77f0a50d9c07@pobox.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,17 +69,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please apply to the stable trees that have eeca795cec6d:
->
->   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
->   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
+> 6.1.190 works for me, but 6.1.191-rc2, 6.1.194, and 6.1.195-rc2 all
+> oops when booting.
 
-Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
-
-> I have not run it on the phone
-> yet; I can test it on 7.3.y and report back.
-
-Please do, a test on 7.3.y would still be welcome.
+6.1.191 got 967eaad1fed5 ("f2fs: fix to set flush_merge opt and show
+noflush_merge") and 458c15dfbce6 ("f2fs: don't reset unchangable mount option
+in f2fs_remount()") without b3d83066cbeb ("f2fs: fix to avoid NULL pointer
+dereference in f2fs_issue_flush()"), which fixes this ro to rw remount case.
+Every newer tree has it. I've queued it for 6.1 rather than reverting the two.
 
 -- 
 Thanks,
