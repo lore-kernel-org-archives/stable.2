@@ -1,105 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797132857;
-	b=zZ6XiDHxf2S8ABngXFyBxb+9t3STbBsN6Aaq0vcfUVgrskdmJLkka1dp/kd64i0NMExi
-	 pcpJQe+9lpVnknn6eZW5o+UajBiu++xaNyYWR+HuUDAShBqomGLQbE6SX3C4Q0DRZrMqU
-	 cX6Js6dSSBOU61G2cytwm+aFpE0Xii+sASwtwkcgg7EQ79HlEPlRGWaGovsN0unodrbrb
-	 LPq92SO20XLjrzKSvra+Rr6EjRKx9PSMZHHRkmGzBtX08VgT/K0VxFyuGT1CpaiqY8sIi
-	 O+lyNxIg0hGc+3TGO0xuK6n9PdK8a64+2nji8dSXuhPuQ7zGXzjAUt6BPMwgonNU1rQ==
+	t=1797133077;
+	b=gqKK2uIzAKEu7+yObWi/3sRvzILji8KrHg2hqV7GuH3XYuEojUMND7ixlEI0LRvDHC0h
+	 IvRMOGo2RiYW274WXo6+KuSTcvpf8B8GToZcMRrIvW1LxRoY3kiXMt1BTz0YnitD/wIC/
+	 H88V4bXIS0wv6oBHh6oBRRcZYgnAOkxQ2ywVP/FjK0vX5Wa1p5h1JVDwi8O01s6zfsTwM
+	 /Kndb/DBOp6dMrzVJ9dNiA2v5A5NX/g7hWZyGzmw/zjMbQg0ZyC67F1NOGQQxDPJ+RcKQ
+	 RDPbywnive+JBcnma9mqC1Q1cXa0A1cvpW7b2xHB+TsfaZ3hkheHmSWOHPPJjV58utg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797132857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797133077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7RLSRfcFKu6bei6NcbOyelgvjXPjPhJcEGW2n+io4z8=;
-	b=zHGdZuXPZLY2q3X5733uteIiWTVRDdLXuNt8ZuYiu80R+YqNEGMcH3qccbD0IXWI9DEF
-	 LvL7/KPvOcpRX4SeoMHEuFhO3CGtYhDwPeCDlhankNaICOge9EpoytLGJvFiHM5SA0Qw4
-	 ghBX1qSEFYWS/iHiGvTw59bBxUPkIKXOTkpKYf0rw6Ok04TLFV3gkS6IOT0BE7qaMzPNX
-	 /kt/nMVTCG21E6nlEjVLCSS3DA10GLhsGlHVMOyF+VtL0I1FPIeMqVW0dhwGMShxTZWYj
-	 bNAeGb1igH0mb8EeqgUzOTZwg2ILZTmJlHjRa/GAoChXotQC2e/pnBQc5pbNMighhaQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rn0BJHmm6INE2rcw7KG8hd7V4gz10HP1A/q/2QmpPfg=;
+	b=1tR89GihutF3798EbaNNNkve0KRqhX/VtpzRf1J6vTIHdlN0QAvtFavTO1GDF6QdB8XY
+	 HRrqvblk0SInbB+cXsd5aAxM9yBoBU876egFFPq9sQUqMVSxcSQevGpza00VaS5RkP+jB
+	 sN1FVORCKBmLhGSsrD8dep8CArFNztoq9pJer5YrF/Qtrudmg75jm3mrcK/nFWrBWoKoc
+	 SkjkixojTv8nLWIGv9cnh5zM/f8rQxvAiavWfzsuLXojSz/F17Yfmf0cFN7dAHWMto/A5
+	 Sb+XXVRwP2yutkgKCuvUxVkE608fD6JEfTVNyITmSsUwyiajoSdWNBv5B1JbF3LD1CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HdJb0+qi;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtQynIQo;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E67B606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 03:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E67B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39A5606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 03:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39A5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=HdJb0+qi
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd69954c755so1691871a12.3
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtQynIQo
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e47347279so1271357f8f.1
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 19:37:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797132855; x=1797737655; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7RLSRfcFKu6bei6NcbOyelgvjXPjPhJcEGW2n+io4z8=;
-        b=HdJb0+qiCtDC2A6bfQ8kXijopVfrneYoz0a3ouq5ZYDy7+itrNYrBSgGlziuQcPzNO
-         5jQovqfrli6BMSZSqJvK3FCmWtrF9a3UnfZ6qu54sUd4Noc9Gk3LbZtpRerriDf1qiz7
-         heUg0R0jOKS5cy2/oO3zohXNBUm5io1zWvuEmfo9LMhnqg1VzH6Tz4kW8fvA8z4F+WWG
-         7WvZMouNwWmAsEGIr9bkfliKxyYcXQCzCDZfZeh5q8YyRzE381wmA+7zE1dIDPYFMFbc
-         nZ5OBb7nYy72NTeYvjfz3fNNxXes4rWKy5QUYaYhLvo7/CgNgGdBD+drTCPJjpdjezTX
-         UOvQ==
+        d=gmail.com; s=20260707; t=1797133075; x=1797737875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rn0BJHmm6INE2rcw7KG8hd7V4gz10HP1A/q/2QmpPfg=;
+        b=JtQynIQopC4vJ91bOD7xTY1W42ZJTlC90QDQNk0EnqpnoWTouNJLe3aNFKhnCMg747
+         ETbY8UyY18U0yHSr3qD8qKcnLPLPJFKwUdgfsUhj1WWWqruDNV70XSfCCk3B0FbkD6OZ
+         CRVOnWaBIYz4xMe5wH2YnDY1JqrKVv56Foz+9mKNGPFU4ebsH9lDjk2z8ip1ksgD22yI
+         MbRaJ1xpc+bttVgsI44pEfFCMDjc4o7Mcgka8NNaa4Gt1vAsRo0ql/ovzOpDwSLcvSSr
+         lh3VTzBZUfPi5IxZCKvbf507hz3edS0JuIfK8u8gZlNyWl8M8JZUEi096aXGUg4bvLFl
+         Cb0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797132855; x=1797737655;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7RLSRfcFKu6bei6NcbOyelgvjXPjPhJcEGW2n+io4z8=;
-        b=H+VvWrOK1QgWFvMXVgmRpZAlClaidzP7gl+nV4jSKRhJaj3wSPgmt70SZkOpiHQLxr
-         zttzP3FGrhUO+mpAPQhUXnmpG3IfU3u4rbTNSVkfiYOp72MfXQvMHIc/2YQOzCaR1AxU
-         JcfYLbbj7edbXBZ7o7pHQmUkOcZvO06YPnsnydD0MbY1nWw5QqOD3MGnLzpsjmRnPkhW
-         +zlXMgr9LBOWJ+xbkaznGa6Yr2bFvqaaJnxYApji4Ukc68Y8OpKtEU4jYqN/c6m/rWI5
-         GkK6XHofGIzReu/QLV8iKkAsv8NJrZV7ECOX5pDFNsnllJT7xBa0jV4LBusqQi4SUB2X
-         nk4A==
-X-Forwarded-Encrypted: i=1; AL+hErEtY2dQW/ydR7yNhe+yl1B5MDmMUfBc1rGgOPJdyUTJGct/+M1wVlP51BHxMULEVvXRulIODHs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tzz1Cs7Tam4Eq0xxUyd319n1J9ez3H0dUnvxVyeLY4nrqzpMU
-	YqJx3+AHh3pd+kmlChiwHrxADQkNr0YCi/wBGfcIF4hdxfkXfb2fkW4N6L9LD+ELuFo=
-X-Gm-Gg: AZFdTZeddMPfcNQpRV3nF1A+pbdIHnJnye0aYow5tBZIo6cIykYhg9rWzN6VfGlNkza
-	bGQRuMbJBP/+GgUp6t5fnFcvzVSU9qHIMIZKWcau5O+ySndKLjeEd4h2nmH55rPWJfFxmygGhLE
-	LKjHKXl035tPut0nHTzXS7dU0P+A+F0PWOVNeoEYVNUgnYsSO2QH9gG/+wesAegA5hHB0XkLzWw
-	4tFOdBs8jW19uND0CuAtuBJA2tkdQO692ihRHu8T+93sI+cuy7wNpHF1/80qn7WKAAdS78HIVah
-	IFsRqtmAmMZ86fqE3PJOzG97GrvXDNyQwbdDjQ0xWWBEQFny2NgOx5DNlk08wXZI1oBXeWKRCas
-	IJHwawwNhtmMC5J5F/Qiw/Qmx3aTPLWK81qCVrRNmO4w2fLssCpH7UIVJ9+b76qoYK6NdagB13I
-	VaOsubXSlaTQTkfj974xWtA0iBXSDpNEXrOZgE2uThry71wuqm4nZRsvaEbXChG31KeeBePMJTl
-	9ZWXC0ZVAtwk35nfx2oquwsHpVoVGIOnxCSL+uGkaZJfF8wUVC9AlLFME16pT8ZbCeihLZaAF/X
-	ycDU3VbPeuARXGl/+GHgN8abhIA0m1pKACghgPlrBUM1nO2Ppg==
-X-Received: by 2002:a05:6300:218f:b0:41c:d3a2:4d9f with SMTP id adf61e73a8af0-4234131c020mr2286578637.32.1797132855327;
-        Sat, 12 Dec 2026 19:34:15 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.97])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbcd9dasm311370a12.5.2026.12.12.19.34.11
+        d=1e100.net; s=20260707; t=1797133075; x=1797737875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rn0BJHmm6INE2rcw7KG8hd7V4gz10HP1A/q/2QmpPfg=;
+        b=HijHY8ukEE4bFaQtwFKbNEHV5VdsGmxoHj90EeMvoc1eELTkrZdCxAQCKRja9D+act
+         wNAfRJO9wHM4eZx9KYE1GnIKw7iy7OJUIChbV43+lL0dFZDIydsak7hQYggvMhpdy46K
+         TlhUyOHJduRT/yWWYDnINKRXG3W++wEqmPLDXVCRRot1uRFb/gqXbVjPvbYGsfmnjA27
+         EFVmKycPizvNBlerD+OKxzKc8Mzo7WebyuSXn8IeQfE5mTjo7nFXqfAGH7jgQ0ApPs8L
+         oYBpUgcAropNvskHP5W8xm5RVWs70/bfIvkUF2GxCj750Di/MbZESB820ZBQYXmouFtE
+         ACVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqs1Y7n+/sULBg4yIUeHi53t8bFtKEdA2lveTh7tqt9dUP4/EFwBcc1NxuJj1unNWubUyCZGc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIwPdjj/NB6fGvbQkFtkCljLdiPRW/43M0/nSwp9fw4j02KVJa
+	Kspmb8e8T3NhbolyKjBKpQ2ELVLkFKNi8MWPokyGkod3sS8OH1bzDTwQ
+X-Gm-Gg: AZFdTZfvjxUEztdewgAJ6t0y5v9Hlz7kCe4kxpRQQHULwUcaU9ykVh39KrBCzuHfH3R
+	5UVvaQpjXPIL9bN6V8YHehXnDQ6WLVpPkzF59NY0ODz+u5U559MF2XxaswXVqOlimVP9rjpZVty
+	N+DD9Vj3MwhVNQskTG4OA2zZ9dR3wnfK5g/I7lcJimwx8NYxuYU+uyJG6/SrX/HSfKXjP/kS6SY
+	kiKg5fmKfoUTRXY5rPM2FowxtSEdkIwP0KhBdTMh3bPVdTcohcQIEaQfHN9RUXlInnO9wzxTU+i
+	WSLryPAQnhuU4wizMgLLOLF+K3CFIeqrdwbeG3b4Xg4/7JYMkUCWDV3Iuf00tCBjxkye8WHGYvy
+	g2oZBXI6NbFUeD0orhTb+O5HBsrWdIZJN2A//92Fe40RSiPIXsoP5gX0Mztfvlf1vXmxPP2zksQ
+	cWqIRrAriSYzmtx6pk4BUaf8lCBA1cUtEWw3DPo9wFZBtIdKnfRlN6pehV4zG1sLMCp8/PN24OO
+	OWMKQKcbHgk3GRYW+UOSeJxO0xZ3aHi6zO0w63ZNQacgomMDooyTYsQMvQYnDcWeiC3FY7nrWrr
+	ID1BOKrAYnYkbBQqw9behvRvnNTlUCMz1DfCnqhzkO/mXEnHdJGGmK8hufQbGNQLqUOSxEXkDcm
+	30OIC0u+XDduPLA==
+X-Received: by 2002:a05:6000:1acb:b0:4b7:6dcb:e92f with SMTP id ffacd0b85a97d-4e55ad99808mr3758510f8f.21.1797133074814;
+        Sat, 12 Dec 2026 19:37:54 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a15279csm1133816f8f.7.2026.12.12.19.37.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 19:34:14 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: linux-s390@vger.kernel.org,
+        Sat, 12 Dec 2026 19:37:54 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Luiz Capitulino <luiz.capitulino@linux.dev>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Muchun Song <songmuchun@bytedance.com>,
-	stable@vger.kernel.org,
-	muchun.song@linux.dev
-Subject: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
-Date: Sun, 13 Dec 2026 11:34:05 +0800
-Message-ID: <20261213033405.3936029-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
+	David Carlier <devnexen@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing/syscalls: Fix the user string argument of kexec_file_load
+Date: Sun, 13 Dec 2026 03:37:25 +0000
+Message-ID: <20261213033725.29486-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,43 +101,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The identity mapping and the vmemmap only cover ident_map_size.  Since
-s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
-(1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can exceed
-ident_map_size, so mhp_range_allowed() may accept and
-request_free_mem_region() may allocate physical ranges above it.
-vmemmap_populate() and vmemmap_free() then operate on vmemmap addresses
-outside the vmemmap area.
+The cmdline pointer of kexec_file_load() is argument 3 and its length is
+argument 2, but the event was set up to read argument 4 (flags) as the
+pointer with argument 3 as the size. The read always faults, so the
+command line is never recorded.
 
-Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
-physical address for which the kernel can create struct pages, so that
-the pluggable range stays within the area covered by the vmemmap.
-
-Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using ZONE_DEVICE")
-Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename physmem_end and PHYSMEM_END to direct_map_physmem_end
-Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Fixes: 011ea0501daa ("tracing: Display some syscall arrays as strings")
+Cc: stable@vger.kernel.org # 6.19+
+Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
- arch/s390/include/asm/page.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+ kernel/trace/trace_syscalls.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-index 56da819a79e6..32a13d6d4358 100644
---- a/arch/s390/include/asm/page.h
-+++ b/arch/s390/include/asm/page.h
-@@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
+index d9190fdc030d..94ac05c8929f 100644
+--- a/kernel/trace/trace_syscalls.c
++++ b/kernel/trace/trace_syscalls.c
+@@ -1087,10 +1087,10 @@ static void check_faultable_syscall(struct trace_event_call *call, int nr)
+ 		sys_data->user_arg_is_str = 1;
+ 		break;
+ #ifdef __NR_kexec_file_load
+-	/* user arg 4 with size arg at 3 as string */
++	/* user arg 3 with size arg at 2 as string */
+ 	case __NR_kexec_file_load:
+-		sys_data->user_mask = BIT(4);
+-		sys_data->user_arg_size = 3;
++		sys_data->user_mask = BIT(3);
++		sys_data->user_arg_size = 2;
+ 		sys_data->user_arg_is_str = 1;
+ 		break;
  #endif
- #define ident_map_size		vm_layout.identity_size
- 
-+/*
-+ * The identity mapping and the vmemmap only cover ident_map_size.  This is
-+ * the maximum physical address for which the kernel can create struct pages.
-+ */
-+#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
-+
- static inline unsigned long kaslr_offset(void)
- {
- 	return __kaslr_offset;
 -- 
-2.54.0
+2.55.0
 
