@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183959;
-	b=qHCyTirfm217g4dqTbKejv6DAIwURUmWPjC6PTR7NmmPhh6zMZ/6c4ZK9HKmTV3xU/cO
-	 hZ9J24jWIu74RXP9pUgnQIfgmNJAdl7O3Ik+a6vL9dz0tjDGYrb2FY/dwyIl6XsDAAZ27
-	 h8QFSD3OSZk+HZJpdSMXj2SnajNofXeOuE8ZsNyoBAIw/MOtX9ooUIoOUzLn9tUZQ+sED
-	 07pyCpG0zQ5aj5JIPmmoQOMyf8zKeORdOfxQksuJm60qb97AUVUrnk/rWtqP2CCNDgyZr
-	 nCnfYhHYkGt9Gp1mSD8nzJMyYgSa704PSQJ1eUrY9lTCfijPMLBgw9KbxFM4gWg4egg==
+	t=1797184058;
+	b=1eU4MvEkAnX0eaB0nUOUETxuqVidEJGfcgdfL1JwVnky2VrgAbJDKlEXFsNV1DX3gI6w
+	 ZFwqPA4JdYAmBGE+TvaiWk6d3AzWNZtZLMCJ8V/jFSPInFBi0uDc7VC0zTQBlVr7OEJlJ
+	 L7wBpPJnittxjV1rpfVZoBg4721UNfvAbxkNfAe5WxvxxyWJ71/1EsnxQ8qnPwmjcI9bb
+	 XQLVyGgDqf32SaXZYLqthlM7Ud4mTP5C4hy7GmKwJ3eTme6MshgUBo+LHQL2n0BQ1myMq
+	 iVSDHP364a7sNqNRMg4w6NrxiER3kYkq7h5Nt3V8VVDD2IFsoNuxMW6sZSwSTYiXQ6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183959;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Uiz/BHqF310FLgEVVBCS6N+QAFN5zuPHbi9lTZhQ8DY=;
-	b=pHbWLCTM6Vd5R2Ym6CfocLT5j7hG7OJnfjfHEP0rM2K6d6iUeL7NBjsy1jdMaxLvj0QZ
-	 jF5n/e0DE4GfM0KAuSKkrALjGa62pcas4S9OySg0cQ00V5Biztvy7BpVcDmbiVXBsHYPI
-	 XXI8x6bGbSJA0I/Lh9Kfaid9N8TI52GT9Pg2dRx4lY0ihxyXNDTt/mUIK7Zx/IH7zSjcG
-	 eF0diTy2U0dwFKTW6+i9FpaO19Iww2efTkh7TMBehdB1K1bUZ3Zdza04nfzeJDYncJqBU
-	 Z/vU8xgSl4dHGCc536EBN7vQtZCahs2Mod85GXqaPfSjvt74+FESMz2fgNkf/tihbbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184058;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=5MafzTMYRbV+Y5O1a6PVoRTms4H3p33D4tNAiZ66VHw=;
+	b=bqTgjF8V1bohO4XQV2UGcfI+A1uMiqQw7iIGp3WVXHcGNOqMolgoulu+1/n1JTIQtuPG
+	 mJt+eIHtGx0+eqqN2GFKXoOkf/N31NF0EjQZyY5q1xIKeMYsGw2cAweE+tkjVc4Np8zn/
+	 /Oo3zTU0xronEEROcHSHgwfKLY+JoZwMKcCPzbQeBYRkuu4zFqTEDqA7l9tO8v9z9yfFz
+	 +c72/pHMzmD9WPclv3iIK1TyMZWvfphMbmm0yUnkVXO5gX3/77nO5xCHMn7sWlB9S/cgC
+	 pO5qPpDpI9BW63alikgKqHJePgdUT70ws+7B/u6MlIdQq7UM64Ltm5CmnKnP7d85+Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqKRjZwb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMSg0RUs;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78113606A31D;
-	Sun, 13 Dec 2026 17:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B4E606A327;
+	Sun, 13 Dec 2026 17:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B4E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqKRjZwb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D201F01562;
-	Sun, 13 Dec 2026 17:45:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183959;
-	bh=Uiz/BHqF310FLgEVVBCS6N+QAFN5zuPHbi9lTZhQ8DY=;
-	h=From:To:Cc:Subject:Date;
-	b=ZqKRjZwbE37nAoruE7fo0nYYbNvjeW/pSiUapk03s1Jdod74PCG8fF1xthGMJ0fU0
-	 2FnfGGvlrElTM7tfwK7tdCDcljvCju58Un5RbzoRgLt0PdTs08MvSlIEIJs8oS7xUb
-	 jq57M3umxSi9mHnngbB+nfRyJrCoI7I1bMzt+IK8ifyerL9dQQjg8ZnfvMRfj4SXFS
-	 uNqB/5rVYu2Qc6y1bEyLI6peGJ24PiB6WfC0uvSwULCljgrqQ5/UpbeFM4xqe5B2ef
-	 MPIAbQNl3jlQ33/YdLElX2+RGbvkVtCnGdgIUCjel5mkthE9c/sZhF0ZxFXJcxqori
-	 LFZuE4+/32jSA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v3] regulator: core: Respect is_locked when disabling supply on enable failure
-Date: Sun, 13 Dec 2026 17:45:44 +0000
-Message-ID: <20261213174555.3591943-1-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMSg0RUs
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDAjZ1A2570629;
+	Sun, 13 Dec 2026 17:47:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=5MafzTMYRbV+Y5O1a6PVoRTms4H3p3
+	3D4tNAiZ66VHw=; b=rMSg0RUsnxqqVFK41XgUbo4JB2tA2jGql6acVNSYkHW4AA
+	k8WKfdnGM78/usXrUzpBh9fZ/UaXsv9ya+BB74G5myVQIiOpGt7mXq67ST1ACcKK
+	h339PexzRQ0XeNF4JpEZKoDx2CAVYFD2OigEXMWUOzpmH4gc1SypuCy70m8C2KAP
+	joLFb1LG6g9ybJjzIxk2CFAw8WmD/dnzyqjJYXC4um/wfZHGQRnxxxh/dvaNWsk0
+	Gm88marip+OMhFCENRZ9duVTeyYz3VO5XZ9IsDXmV2YFCk4nvretRdO3iar85ZD9
+	ELqUACK2z5AHf7TUlXZjLw7IBXR/x8hnuW4BeKfA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb5dqn-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 17:47:21 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BDH3CdJ3004815;
+	Sun, 13 Dec 2026 17:47:20 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9y9vkh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 17:47:20 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BDHlJIt9372194
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 13 Dec 2026 17:47:19 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6646E5805A;
+	Sun, 13 Dec 2026 17:47:19 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B82AC5805C;
+	Sun, 13 Dec 2026 17:47:16 +0000 (GMT)
+Received: from osiris (unknown [9.87.154.80])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Sun, 13 Dec 2026 17:47:16 +0000 (GMT)
+Date: Sun, 13 Dec 2026 18:47:14 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+        Luiz Capitulino <luiz.capitulino@linux.dev>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        stable@vger.kernel.org, muchun.song@linux.dev
+Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
+Message-ID: <20261213174714.10198B51-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261213033405.3936029-1-songmuchun@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,51 +98,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213033405.3936029-1-songmuchun@bytedance.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: q8-aMlHLzoR8Ht7rHWY5oGDmNm-vHKBu
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1eda29 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=968KyxNXAAAA:8 a=fPAfGLMX9kPZK12MvWIA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA2OCBTYWx0ZWRfX8oRO1klB4bJ2
+ 1SOkC+Gs4LZiljJPjjlbRT5qg7Sx0G/mWPKj1ljP8h9iHOnPFIhy3M8ZEpLO7Y4gywCgAbzynd2
+ 2xxR+dvHB4miq91OEjI83p2Q9PzTOzhPKwbALn67/573tcQkFwGPSyBQ6UAw3uvMPdmwFujJpg6
+ 1n1xXFA1NevRnFz/cC7ePX4WB3BQBGpRKmQhSHRnlrAJ5RPi+1/+gOkfWvsYRDstjMuT/UeSuI0
+ OjNYfoKkX1+GGNA7jkm+yI/YedRB+ULRYoJ2H0u+n3INmpANwCnussVfOxrSJ/eyLkTaurpeNrL
+ uCyfV/D7U7P7ZPhtg9+fS209sdiEZSKX2U/67BnwzNKeiZExjOZJUgUrVv+rMv/KBytYbBl+G2D
+ FwfAoIB5gEofsLhPs6EXcQ0vQEluvjQ1yrm/+S43GphGjLdtXzCCy8/uLm603Df40FUzaYI1uuW
+ XKvlV8984yNeLl02fCQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA2OCBTYWx0ZWRfX5SjGuhTdgjRS
+ VtS8NQ65x2V3f5taqDSK9yK1CKSw+bgW82Qk2unncGeKjqmQDIeYUdSBaMGIJU+qGhRTwBgw8bL
+ T3S2cW7ksKkm3HzS4hSsE24WQhmzCuc=
+X-Proofpoint-GUID: q8-aMlHLzoR8Ht7rHWY5oGDmNm-vHKBu
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130068
 
-When set_machine_constraints() is called with is_locked set from
-regulator_resolve_supply(), it already holds regulator_lock_dependent()
-and uses _regulator_enable() to enable rdev->supply.  If
-_regulator_do_enable() then fails, however, the error path calls
-regulator_disable() unconditionally, re-entering
-regulator_lock_dependent() and inverting regulator_list_mutex against
-the held ww_mutex locks.
+On Sun, Dec 13, 2026 at 11:34:05AM +0800, Muchun Song wrote:
+> The identity mapping and the vmemmap only cover ident_map_size.  Since
+> s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
+> (1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can exceed
+> ident_map_size, so mhp_range_allowed() may accept and
+> request_free_mem_region() may allocate physical ranges above it.
+> vmemmap_populate() and vmemmap_free() then operate on vmemmap addresses
+> outside the vmemmap area.
+> 
+> Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
+> physical address for which the kernel can create struct pages, so that
+> the pluggable range stays within the area covered by the vmemmap.
+> 
+> Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using ZONE_DEVICE")
+> Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename physmem_end and PHYSMEM_END to direct_map_physmem_end
+> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> ---
+>  arch/s390/include/asm/page.h | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+> index 56da819a79e6..32a13d6d4358 100644
+> --- a/arch/s390/include/asm/page.h
+> +++ b/arch/s390/include/asm/page.h
+> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+>  #endif
+>  #define ident_map_size		vm_layout.identity_size
+>  
+> +/*
+> + * The identity mapping and the vmemmap only cover ident_map_size.  This is
+> + * the maximum physical address for which the kernel can create struct pages.
+> + */
+> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
+> +
 
-Use _regulator_disable() when is_locked is true, matching the enable
-path above.
-
-Fixes: 8d38423d9dea ("regulator: core: don't fail regulator_register() with missing required supply")
-Closes: https://sashiko.dev/#/bug/linux-e745c649-52f1-4f96-966d-49c3f8addf7a
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v2 => v3:
- - Rebase onto latest linux-next and submit individually per Mark Brown
-   (no functional change)
-
- drivers/regulator/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..5d6c29d1d52f 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -1691,8 +1691,12 @@ static int set_machine_constraints(struct regulator_dev *rdev,
- 		ret = _regulator_do_enable(rdev);
- 		if (ret < 0 && ret != -EINVAL) {
- 			rdev_err(rdev, "failed to enable: %pe\n", ERR_PTR(ret));
--			if (supply_enabled)
--				regulator_disable(rdev->supply);
-+			if (supply_enabled) {
-+				if (is_locked)
-+					_regulator_disable(rdev->supply);
-+				else
-+					regulator_disable(rdev->supply);
-+			}
- 			return ret;
- 		}
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Ah, just replied to the other thread. But I think this should be
+max_mappable instead. Guess Alexander can adjust this.
