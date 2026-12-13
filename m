@@ -1,156 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.81.101
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797164893;
-	b=TcE6byf0sMOjsosorCYcL3uXQitVg2/OYgTJZh56P7Yio+K+PWWPVI3tOVyuAa8llAsD
-	 5Bx3r+bezSfKwkFWxpWpsUUtE1JfNm1G6JsXOJCg8SDwhcYrYN4CvNbUXbSdmHwbOaTdx
-	 QtpNCbAui/IANgyx59naW8/5e4foWBkdlQTCq0bGISgLdWQiKXI08SSIq2WcEML9qW4gM
-	 KQQ3wmHw+GlD5sPRiUmK4BJV8kddG9FXcUZ/n5TTuOm74x82LEo9iPulhQfBRjAY/za6k
-	 z0MFp9VomIAbTCmr+M4q9IiV0Flw9eiJiXjCXll98d+rfXOsu+t1aURO+qbtCWhE6Yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797164893;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
-	b=qo6MSwuUq82+dIndwvWO3Co2IePkpwBEKqMmqyAcp8P9f55mE+vb6UxaQ38gVZz+Du8T
-	 AfTVULIH4Fb6EAklyqdmEw6b7TXH7gOeMHqSshknav/ACnH+YjpLq8kj/QzgR6XDD/EBn
-	 ov2cxPhzTKFbBSlKrJ7GcZp+d7R5gJpWms3hNO4aqgdKvcIZPFuaBqG+gynIY3vP9iOm5
-	 gG7U0HO/xGMsbm0P3KDC2Mxn3ql+xgHpbenNFdP0TXDYj+RLTTjH/q8sSWRTrWIKLVk23
-	 qRRjJLV91TbUaDfWKh90IA2V5kv4hsRflBQ6ejMX+Ur/Edm7YgMFzvQb6beTM0wI7OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tritechsolutions.se;
-	spf=pass smtp.mailfrom=tritechsolutions.se;
-	dkim=pass header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=TEfg6cFT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.81.101
-Received: from GVZP280CU018.outbound.protection.outlook.com (mail-swedencentralazon11021101.outbound.protection.outlook.com [52.101.81.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797165100;
+	b=VJsaOA7pdzWDZUmIyD+R44bXFSVyJjDqz6Ov7/DHo5VbHQXbRcneL8jRB53LP6kXQZHj
+	 4tG28eK9jcCbkoYvBTZNLrmbZSQKh8ODkEqn+qdtMeF3xigplOwaoriwLI2sNNwNLRvrW
+	 d7YhIJnk0ukPjEgPMyiHiL7hiiA10NGDbQxAth6cpYH5pxROofZokKyv8PsU5z0N9R8e8
+	 bv2XK6mgi7DVWBQFIs4VLu642VQC5yJT9TeM1yhBI5j1hhOKkf4tKx9ipPPvKm4qAH4ju
+	 I798p3DsQtoQxMrPtAgVUKOwbQRQ8Pzj7XWu5k1YmphE+ajhsaSzyT6KUPV5P4mauhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797165100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+	b=kaAMqOw83pLYwqeJO6UiKYgBdcdvG7rh/NGtvQEJjaiinCjmUQST4Q9Tj+AHYJPGj4ff
+	 DGHrA2QAYmeaPxnxz9PXs/x+KKDjut+7kja8lgE3W04Ry7LSLyDO/jhTKBxg6ClyUjBQ8
+	 fJx2pCE3EJizr//i2WYXJ+55/0g8e+S+y+Fq9M/SQ4bj4cEM/Uw0pdmjMbOF4aH0TiEoH
+	 I9NdfPKza58d+pbDDch8BeKi1go+gCKlfQR17LxanQDDpWjz8R6E+kWJVLOMfqslJi11K
+	 k8Tq9XwuyTZQrFE82CBQip/kcsIK1lzYPXkJe6vlPrN/u6jYIBZr06g5wEtdcYsyvGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728C4606A31D;
-	Sun, 13 Dec 2026 12:28:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 728C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tritechsolutions.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tritechsolutions.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0116A606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0116A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=TEfg6cFT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jfV2m7qylq/xuBUzbJnH5kcHFAISHIn9dHnBDWUbnpxgAWydlOt8CmjlSDdyjkIrLUK/Hqszo9gaiOQ87He5tyNQppPZXnovDHD/Rb5WCtZi0ZEAnGt6l9POkQM5BgYW3IHhL7QjYiiMD4F8rlvI4MrsmyiAA2NuQXwHTdRzlQDNvF0UhYxIFgn9MPI5M57q0iiLeX452vIRffttrk2N0KSTJKtPCfjOSpHmYcAFlRsTZ4tWyKI87Y0dqhwibzesyz34eBpyG/EVdhEy6h8WHdboStfGRbhjhKW+V0iPj76LUypNSGuZBkGUu13ktiwdXIe/SGojP2ZNQZesWQMQVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
- b=PNJSX3NuvNkYaYngegzl9cDqpw/+qVQZE83Pfzd6jwiQu0kT6IcmjNvb+ZWyTcRv0E8z8iO6a/2YeLfJCIu3atmPUmbp8KITETj6Vw+ii0JdBqjV1XA+t41RMd2X9e4zB/Yr8sN08zT/qTEronkAyKzaJKS5Lnaqn4tZgijyY+eYCirZfG3H5aMBCTSFrAWEKZh6yGKZlDfx6qabk2YFNNIJq8qRhXKZzXXYIGW6EeehOilYrTQdaxaZ6k7JMUeIqTtwZIt8ZGxB6mHHYtLRrmj3MXRfjYghd9UUd2Cq453TiInXi0MuAbGACjFrCVKYTxfHHBcBnZegPRajGQWq/g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=tritechsolutions.se; dmarc=pass action=none
- header.from=tritechsolutions.se; dkim=pass header.d=tritechsolutions.se;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tritechsolutions.se;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JVz6l+0q30Rp6Et/0SetDWa8kmAYk32Zoz/a0oJbo+0=;
- b=TEfg6cFTYaI4KCU7JDT2xMbiSwx7umLMEmiLqGid3Ft3CudWI29GfdjZLl1vpNdcBzI2c57frH56QZOY5hx6m8EHtccgwzEs1jYnISCSYH56PB8hlMDlaIwGUc8tzle8EKQxMr1efNjjqdHumvz6oxnigRC/bQDwZPX6yeODmKKV8f7bU3ky3oXzwJrnEfDvWlzLtTkzptw0rpc/acGlD8l9W5UiwoLA4UkVWmnhkwDqtWnwiNB75280GhLQHXJU/dnBUIcKmxRkA2V7AJY2LS42QplfcohXeO4sd3MXII6ySXDzPx+30/LUu5coPfYdigLVyOAFX8+xOA4XdAQTzQ==
-Received: from GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:150:80c::19) by MM0P280MB0631.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:14::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Sun, 13 Dec
- 2026 12:28:07 +0000
-Received: from GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
- ([fe80::8d40:a4c5:6a79:5b6]) by GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
- ([fe80::8d40:a4c5:6a79:5b6%3]) with mapi id 15.21.0615.013; Sun, 13 Dec 2026
- 12:28:06 +0000
-From: "Wiholm Willie, Tritech Solutions AB"
-	<willie.wiholm@tritechsolutions.se>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: Heiner Kallweit <hkallweit1@gmail.com>, Russell King
-	<linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Topic: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Index:
- AQHdfp9v1NYBF7P0JkGnB0vbhGeXcLdCROCAgANT5muAAAlwgIADLK/VgAAs7ICAEgFn8Q==
-Date: Sun, 13 Dec 2026 12:28:06 +0000
-Message-ID:
- <GVZP280MB1613943C42D4005D016C5A6FE2F9512@GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM>
-References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
- <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
- <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
- <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
- <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
- <MM0SPR01MB627881224EA83DA8251516DA7F94D2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
- <538ae920-2aa5-4b86-94f8-8b716ad59588@lunn.ch>
-In-Reply-To: <538ae920-2aa5-4b86-94f8-8b716ad59588@lunn.ch>
-Accept-Language: sv-SE, en-US
-Content-Language: sv-SE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=tritechsolutions.se;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: GVZP280MB161394:EE_|MM0P280MB0631:EE_
-x-ms-office365-filtering-correlation-id: 8d9ce628-a1a5-4c16-9bd6-08df59148a8a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|11063799006|4143699003|3023799007|38070700021|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- otQ6hHYUSk+dbYkIY1WPXn+jBtPMp4m/Y4JAZ699JibYgwWqj5PrGiviDavclroDTEoNkFq2q5uqY8E3DlooOg3tZ/fur6PR8Tik42pL3YsfbyPHf24F1Mo6WNvVt9FL7a53DEj5IwMy0hcJjNkvmU4o0TnP+Fi8ZoDwjBw+2p7cSammlheLSnzFvyY+7lFhdGusZ7+JSgMi25LfwTn7mNOMXaSTWD1rDv5nnJ+rjzllpso84BT3MBNlU9RzYim/ehXbiy2flvYHGZsMgSfMXu4znX69k4NHl8m7YqxcWPVnkMIu1aYYY7/mttW41JAxaC5YHm5ih6AV9My1xxRpFqTReVjwvdc0pBKNuRGpqeShWo/URLpDmA4tQN2vAb83+ynRs3u+DLukpgj6cucjf2oFUsAOpHL68UddnpcLRKuUjl65t7d3Ukw5v/I/Kp/tZ6aqeGgnkJGJMY3izKgzqvrGcHZg0xepeuPuIbtTK+zD83gVlvyzXceToKsGHbq4x4tnoYRrNwmMBcJKCyiWUIly58rFv4N2n2C/HkdRCnCbq/yVIVj9MBtf2yvWBxcGEulmS3A9bgoonXRUPgpL+ZyqyouuC781XuE8ImCOY2+3LURuKEdHdJX0KiuLS97g5Lq0i8kxegtQHjfoX3bucW2TDgcxZUAHYRIAds0SRXtf2Ip1oEh11KbWuYGeKXt9Tb8EkuCM0Nvz83X4MSQtmPlPEdt2wK3WPO9vRznt7T4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(11063799006)(4143699003)(3023799007)(38070700021)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?nmo5vr6uO+h+J94bxhYWhR8r2szfI7E9NXERJp58cDLRW3ZhDl9yQDRfAR?=
- =?iso-8859-1?Q?dA7+WfKQX0aHyq73hKYp+JlWp8p5aKeVyipOy30snBiaAWYQWEoAxP7ItY?=
- =?iso-8859-1?Q?0uQsjftCfzjmZ8gaKYKmtKI4D3G7B8FzyvL2zpp8404ThqfbVm3Y4eKyOV?=
- =?iso-8859-1?Q?u1QuztWJZNzekUWdAXP8l6Ls72kXTr9W0Ejx89d9QoLmRj1T0EW2wJIWkU?=
- =?iso-8859-1?Q?EXfQ+h6JZTjVzpQxn+yroSnsiQ3VmtfGePPUmw7H4LI2IcAqClhpRelyOe?=
- =?iso-8859-1?Q?rAc0WBWAm3j5OiySTfJ5w8h7/QsXBGl3d3o8YPacET5w1jUIWYXwXzOlcF?=
- =?iso-8859-1?Q?47/Mn1Fq3OuxXmdBU7VUQcyxKxTwfi8RvbJmOQIrfaubXfdsT0sP4mcOx3?=
- =?iso-8859-1?Q?zhMyeBLQ027qDald0vCFMN3SHhOR0JJCeQIMDWX34avVqLx3YFGnRSRe44?=
- =?iso-8859-1?Q?+0KY6VukHglcHhl/Qg4MipZfnwFqn1nDtDBi2pKduHBqR28LgyD34Dmb7y?=
- =?iso-8859-1?Q?6LhJJz6oBXlBV/EZvRfCyFMt0pHyreB8MvKdCmi8OC91WkjJuq1aI9oG62?=
- =?iso-8859-1?Q?KiV2Rr6fQLiILdhJmgGPji5tr4iRny1FrLKCVfsOe57fpOA27FYOhTlWi9?=
- =?iso-8859-1?Q?OaC7ffNf6gh0Nv/G2vGiAtOIhrV8FOBa3XsWU/Pmo3OiDoZM6pOrjwnsBl?=
- =?iso-8859-1?Q?dXagH1TJ0QypqPtz87ZFtaiMkEhOVAH6Aj9fHCn0scXhO4LldRADmSK7IU?=
- =?iso-8859-1?Q?xzXP/l7SkexUwS1OaAzIJPhj9v/ZXa/TU1pkzpxiTSvyp0kpnHfS7IvHBN?=
- =?iso-8859-1?Q?zIS7oSSDmiuEaB7t0jJYmPvsLytCGyDyj2MPNaOicrMCJdepoms7oAFNmu?=
- =?iso-8859-1?Q?Cp+X1rrKSYybpJiCqcxqQR8Ww/ZCD6Y9Sb9wxepnHaBceVshE6yGWVwyj7?=
- =?iso-8859-1?Q?84qvVIvneYzKiHaHRo5lEqbvSduKqy5YG2xeuw3GzcvmVO5X/w4DI+Ui/k?=
- =?iso-8859-1?Q?ZRbwXbMwgSAnJ3NuGZvGFv+8OxZ6EUWkW+/GBbXKmpPgpAkjf/XpkM8mxi?=
- =?iso-8859-1?Q?6LdM9qqdtEfiPEcon+z/e+tjcdRA6DkvgkZbsz1pgzyBDN49AVqleznvm0?=
- =?iso-8859-1?Q?FbhEiWnmgcTD/YPGTw2ecl3GLgvWaf4gvrEbXIBJUxN0nZmej6V47zXpsP?=
- =?iso-8859-1?Q?1pgbOHLcaCw5XEHuwAsbrI9nMwOHo6MuToxfepwb0clQ6y0hY1Dn5CPPEt?=
- =?iso-8859-1?Q?3lxLk5L5Ni/56C4ijy03HbFF8xuA0vr18kqM9TwAb8fP9EipI0O2Uf/p5/?=
- =?iso-8859-1?Q?sNd1J8wD2GjRXS+zX7VJkAI/UAOVVm3hBbb015VnxBlkw+MXfzZJQD7p2t?=
- =?iso-8859-1?Q?HEVIXXno0UmjvN54wfGGKS9bfuJw8pmjell/uhurq3o1NkYH0RCVRkUyg7?=
- =?iso-8859-1?Q?yrExYY0vDvfkYMjJoOLP+JmrR1On2WV0IraQbhHD44sXykABqKsFZhelp3?=
- =?iso-8859-1?Q?I+PpEIeYiZU0M6Z2QQdIw4PEqkcBSPDsZO+3gyGeVW0TDLN5To/8QhF5bU?=
- =?iso-8859-1?Q?/kQWH84rD8ey9pj8e4VYz9OW41OVgf1gYOfcOYqpSyCwrv1p9jUfmB9eFa?=
- =?iso-8859-1?Q?lJVquFPR1X4fWk92iE4VHC08oSbDpyZc+6qFnvS95HU7S5RP1x7ErGluWy?=
- =?iso-8859-1?Q?NLy5fY0JoGRC5/kGoOq83+9LgENivoptsnTHo08lmHr0earRPOeJdDv5sS?=
- =?iso-8859-1?Q?Snp6QmIFN1gPVFLm3+fdI8oKOe2wZDkjECWA/qZHVs28xOWlWg8qwmvWOe?=
- =?iso-8859-1?Q?XYK5ib/9NSXQaIjnOheZLEP1ZZopQbE=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nu+31UWg
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e154139479so332016b3a.2
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 04:31:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797165099; x=1797769899; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+        b=nu+31UWgcLGYZONffgbeLU+3pJictiDUYeHbApNUYfN+5DQ12UocWIifoPQZrsFV7a
+         ZHriB6GL7T81STgoFR+NmUeSB750m6/L72EKWRcBE2A3f1bxoCtySb2L3ag0jeFQG8Ky
+         IssCQdyNCelNZmUWUQwk+zJVWeZfKcxOB+5VgtJiJq4ydtaHVFbiyXwo9EpYFDErk9FF
+         nPwnMBG+lJ9XkF6sclL4HYDaapnM010XUoZ3/EHB6Z3rY7dVe9iq8HEUX23odkeNzrue
+         9+o6AifbyVonh5+Te84lQlJ4SLDOKILu9WK1umfXnSHBRUBSlm2Z3vKgGSEwQFHSlKDr
+         rrng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797165099; x=1797769899;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kI2hISZyAMwffMiqYrT+ccelTRxAHQeqSoGXd77cbfg=;
+        b=uhTulKWyNcNvO5ueX3mk430ckpx8mp2klsful2GTGPMBJncFXPXLNW91H9Z0UxWL+w
+         vCdKlcT77IfEk62cFKRIiH9IFeGrfQBV2LF4h8Ehxlx5uNnGq7C/rV6UY4lduOlSHfuK
+         k0Cie4FzyRvgeiApx+S/sGSJU7ErgW9K4d3ys054YTcxOfaEmLV9eJ7xiXAcEFb2k7sK
+         jW4qw36BgFsNy8Hcl4/5Q06Jn+2bPo1OAbaJ5LsrLTjGVpX0H/My7nfEKmX/3n2D04aN
+         6ihFt3oH0dL9dZ8EyTV/KnkTnLwPKJeHVxQS8yC/WYen+5p1C9cTzTUfAAxcl8QHkkMo
+         sJBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEfBByy5NW4mqnnMl9MkzuU4Mwiog65cTWlDOEUnJWoXusJGjclD4tSAZlX/HUG6jAFkYIb0Mo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMClgpJKR5J/x0OvtcoksgM1ysHbry1OAHugkdO00i37QiWUrg
+	ELUQi4TuXaZsGBn3MzRjI/Qb0iJCNYifRSHLHXDgaseWk6q7mNTaJF7K
+X-Gm-Gg: AZFdTZfFXSFdLMwQjbGp2mfayWu5WFeX9OuaUfuRQtiogkUO3k25kBgHcMWQyK9V/e0
+	oomNh8SVm7Qm5A/qwKcm07XwqbMb1qGNIrhWwns2tJQOoS+7FZpthaEKklplpNRtqoIAMBoXgJx
+	FaPRmzSgX9lJYD2zBi23ArDUgzyDNJHmDoB+qOYvCAxGxEEOYdRnUqJiJ7qfYwnEdCgnlSYzJAv
+	pvuxQ7BOHYokRcw/tXMaiLG8wIh1LTlw0TKJFzohc+9BLGtthTqoygcIKq+zX37iP38EFHYwvt2
+	Hy1gcm+4RF788w+KWtoB7F7Y9jvpD/WSaM5vPuYEkwAjn5vOVnd/F/9uSrGrmy9RNpQBw1bDzto
+	cE8Us9XyPvhytmXL6wU1ImISyy1gayyjgScZjxnEl3dSfhQwBp9tBjUj+cPzzPokXDbQub52hFq
+	bktsqDhHdN0f/XvxNcdny8NzvPATWM5J0GoCrU+x/yDirTJYsx3dB4HTnrkXE76tjCkXfv8D9PI
+	19EuI1gIlv7VZ1vomv8LNPnSF/brUZLqulVywimo0O1xa8ncR6Hne0OyI+KdwMUCFbfGtWe+8Di
+	FNdFNYlGlobkVurvlUtfcOzZ1u839r5/jv11UWQuvZcfD0yLX3GoxQDX5kIUgJlvbvW/VrLGh5p
+	fASw=
+X-Received: by 2002:aa7:8203:0:b0:8a0:8282:6462 with SMTP id d2e1a72fcca58-8e93ff81fedmr4174878b3a.3.1797165099176;
+        Sun, 13 Dec 2026 04:31:39 -0800 (PST)
+Received: from DESKTOP-CJ1L666.localdomain ([211.198.99.62])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4536098esm1385671b3a.43.2026.12.13.04.31.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:31:38 -0800 (PST)
+From: Jiwoo Kim <arpe1618@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v9 0/7] drm/msm: Fix VM_BIND job, queue and entity lifetimes
+Date: Sun, 13 Dec 2026 21:31:23 +0900
+Message-ID: <20261213123131.1149-1-arpe1618@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -160,40 +109,176 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: tritechsolutions.se
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: GVZP280MB161394.SWEP280.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d9ce628-a1a5-4c16-9bd6-08df59148a8a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 12:28:06.7925
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 150427fe-46aa-4d8a-8b27-19fb6f0a7670
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: pc5fiqLYeKf4cKD0ZhKvK5EBKcOY9izd8l5g88DAGdvtkU2mZ+EWl9EL0zqM348WZ5w7Z7haVBHwU0gp2rt0H4yuFh24c/8TCoV4lciR75uzHHVBGQyMkAObTLC/upSU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MM0P280MB0631
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 02:29:11AM +0100, Andrew Lunn wrote:=0A=
-> I try to avoid any dependencies on firmware.=0A=
-=0A=
-OK, dwmac-intel should set PHY2MAC_INTR_POL itself for EHL=0A=
-boards. I will look into adding this together with the interrupt=0A=
-controller in an RFC for net-next.=0A=
-=0A=
-I still think this fix is useful for the polled case:=0A=
-=0A=
-dp83867_set_wol() enables WOL_INT_EN in MICR, but INT/PWDN_N is=0A=
-only an output when INT_OE is set, and config_init() only sets=0A=
-INT_OE when the PHY has an interrupt. With a polled PHY the driver=0A=
-enables an interrupt that can never leave the PHY. Is that not a=0A=
-bug in the PHY driver, independent of the MAC?=0A=
-=0A=
-The MAC interrupt can also only be used where the board connects=0A=
-the PHY INT pin to the MAC, and ACPI does not describe that, so I=0A=
-think the irq_domain would need to be opt-in for known boards.=0A=
-Other boards would stay polled.=0A=
-=0A=
-Patch 2/2 only changes the polled case as well, so neither patch=0A=
-should conflict with a future the irq_domain. Would you consider=0A=
-the two patches for net?=0A=
-=0A=
-Willie=0A=
+These fix what happens to VM_BIND jobs, queues and entities when the
+file is closed while jobs are still pending, and make the VM unusable
+when a VM_BIND unmap finds part of its range not mapped, e.g. because
+VM_BIND jobs of different queues ran out of order.
+
+Rob applied patches 1 and 5 of v4 to msm-next, so this is based on
+msm-next and carries the rest.
+
+Patch 1 handles an unmap error like a failed map, and checks and sets
+vm->unusable under mmu_lock, so that the maps of all the jobs that run
+after the VM was marked unusable are skipped. Patch 2 makes a VM_BIND
+job that the scheduler kills before it runs apply its queued unmaps
+before it drops its references to the unmapped objects, release its BO
+pins, and mark the VM unusable. Patch 3 rejects VM_BIND maps of
+_NO_SHARE objects of other VMs before the VM is changed, and patch 4
+creates the fence fd only once the job is pushed, so that the ioctl no
+longer fails once vm_bind_job_prepare() has succeeded. Patch 5 keeps
+the objects of queued unmaps pinned until their unmaps are applied, as
+the fence of a killed job no longer keeps them busy by then. Patch 6
+has msm_gem_vm_close() destroy the entities of the VM_BIND queues,
+closed or not, before it tears down their scheduler, as the final put
+of a queue can come after that. Patch 7 has a VM_BIND job take a queue
+reference of its own, so that the ioctl can hold its reference until it
+no longer uses the queue.
+
+Changes in v9:
+- Patch 3 no longer prints op->handle when it rejects a map, as Sashiko
+  pointed out in its review of v8 [7]: op->obj, which shares a union
+  with it, has overwritten it by then.
+- New patch 4, for the first issue in Sashiko's review of v8 patch 4
+  [8]: when userspace asked for a fence fd, msm_ioctl_vm_bind() created
+  it after vm_bind_job_prepare() and drm_sched_job_arm(), and if that
+  failed, which also happens at the system-wide file limit, it freed
+  the armed job without pushing it or applying its queued updates, and
+  left the VM usable. With the pins of patch 5, the objects of the
+  queued unmaps then stayed pinned for good. The fence fd is now created
+  once the job is pushed.
+- Patch 5 (v8 patch 4): only the commit message changed, for patch 4.
+  The second issue in the same review suggests pinning the BOs of the
+  job and the objects of the unmaps under a single gem_lru_mutex
+  section. That would move the pins that vm_bind_job_pin_objects()
+  takes after vm_bind_job_prepare(), which I would rather leave to a
+  separate cleanup. Patch 5 only takes the lock a second time when an
+  unmap of an object was queued.
+- New patch 7: msm_ioctl_vm_bind() handed its queue reference over to
+  the job, and unlocked queue->lock after pushing it. If userspace
+  closed the queue meanwhile, the free of the job could drop the last
+  reference before that. The job now takes a reference of its own. This
+  is older than this series, but patch 4 and the vm->last_fence update
+  from v4 made that window longer.
+- Patches 1, 2 and 6 (v8 patch 5): unchanged.
+
+Changes in v8:
+- New patch 3, for the first issue in Sashiko's review of v7 patch 3
+  [6]: a VM_BIND map of a _NO_SHARE object of another VM, which another
+  file can open through a flink name, only failed in msm_gem_vma_new(),
+  after the VMAs that it replaces had been removed from the VM and their
+  unmaps queued. With the pins of patch 4, each such failed ioctl left
+  the objects of those unmaps pinned for good. Such maps are now
+  rejected before the VM is changed, so the ioctl only fails after
+  queuing unmaps when a memory allocation fails.
+- Patch 4 (v7 patch 3) no longer takes gem_lru_mutex when the job
+  queued no unmap of an object, the second issue in the same review.
+- Patches 1, 2 and 5 (v7 patch 4): unchanged.
+
+Changes in v7:
+- Patch 2 no longer calls msm_gem_vm_unusable() for a killed job, as
+  Sashiko pointed out in its review of v6 [4]: vm_bind_job_apply_ops()
+  already marks the VM unusable under mmu_lock when given an error, and
+  the extra call took mmu_lock again and, with the VM log enabled,
+  dumped the log once per killed job.
+- Patch 3 pins the objects of the queued unmaps in one go under
+  gem_lru_mutex once vm_bind_job_prepare() has returned, while they are
+  still locked, instead of taking gem_lru_mutex for each queued unmap
+  in vm_op_enqueue(), as Sashiko suggested [5].
+- Patches 1 and 4: unchanged.
+
+Changes in v6:
+- New patch 3, for what Sashiko pointed out in its review of v5 patch
+  3 [3]: between the signalling of a killed job's fence and the free of
+  the job, which applies its unmaps, the shrinker could purge or evict
+  the unmapped objects while their pages were still mapped.
+- Patch 4 (v5 patch 3) reworked after the same review. v5 destroyed the
+  entity when userspace closed the queue, so that
+  DRM_IOCTL_MSM_SUBMITQUEUE_CLOSE waited for the jobs of the queue, in a
+  wait that the freezer cannot interrupt, took queue->lock
+  uninterruptibly while msm_ioctl_vm_bind() can hold it across the
+  prealloc throttle, and cancelled the remaining jobs on a fatal signal
+  while the VM was still in use. Now the VM_BIND queues of a VM are on
+  a list, and msm_gem_vm_close() destroys their entities once it has
+  waited for the VM_BIND jobs. Closing a queue behaves as in msm-next
+  again, and the vm_bind_closed flag is gone.
+- Patches 1 and 2: unchanged.
+
+Changes in v5:
+- Rebased on msm-next, which has v4 patches 1 and 5.
+- Patch 1 (v4 patch 2) reworked as Rob suggested [1]: the tracking of
+  whether the map that an unmap undoes has been applied is gone. An
+  unmap error now marks the VM unusable, and vm->unusable is checked
+  and set under mmu_lock, also in msm_gem_vm_unusable(), which Sashiko
+  pointed out in its review of v4 [2]. The ioctl error path is left as
+  it is in msm-next.
+- Patch 2 (v4 patch 3): rebased on patch 1.
+- Patch 3 (v4 patch 4): unchanged.
+
+Not addressed here, and older than this series:
+- With three queues, an unmap can run while its range still holds the
+  pages of an older mapping whose own unmap is queued on the third
+  queue. For example, with R mapped by V0: J1 on queue 1 unmaps V0 and
+  waits for a fence, J2 on queue 2 then maps V2 at R, and J3 on queue 3
+  unmaps V2. If J3, J2 and J1 run in that order, J3 removes the pages
+  of V0 and J2 maps those of V2, both without error, so the pages of V2
+  stay mapped with no VMA until J1 runs, and nothing keeps them busy
+  after J2 has run: the pin that patch 5 takes for the unmap of V2 is
+  released when J3 runs. v4 caught this by tracking whether a map had
+  been applied. Attaching the job fence to the VMA, as Rob mentioned,
+  would let J3 catch it. I can send that as a follow-up if you want it
+  covered.
+- From Sashiko's review of v4 [2]: when msm_ioctl_vm_bind() fails after
+  queuing an unmap, which with patches 3 and 4 takes a failed memory
+  allocation in vm_bind_job_prepare(), the job is freed without
+  applying it while its VMA is already closed. With patch 5, the object
+  stays pinned along with the
+  reference that the op keeps, so the shrinker no longer frees those
+  pages, but they stay mapped until the VM is destroyed, and the object
+  is leaked. When the ioctl fails after changing job->vm with
+  nothing queued, e.g. when vm_op_enqueue() fails for the first op, the
+  VM stays usable.
+- A signal during the throttle wait in vm_bind_prealloc_count() makes
+  it return before job->prealloc.count is added to
+  prealloc_throttle.in_flight, but freeing the job still subtracts it.
+I can follow up on these separately.
+
+[1] https://lore.kernel.org/r/CACSVV02UtgTT_rySN+pHMF9-U_d2cgD6q-WkUxxGsLJBkwkmNA@mail.gmail.com
+[2] https://lore.kernel.org/r/sashiko-outbox-219981@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-263197@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-263917@kernel.org
+[5] https://lore.kernel.org/r/sashiko-outbox-263948@kernel.org
+[6] https://lore.kernel.org/r/sashiko-outbox-264827@kernel.org
+[7] https://lore.kernel.org/r/sashiko-outbox-265471@kernel.org
+[8] https://lore.kernel.org/r/sashiko-outbox-265481@kernel.org
+
+v8: https://lore.kernel.org/r/20261212101152.1472-1-arpe1618@gmail.com
+v7: https://lore.kernel.org/r/20261212003423.999-1-arpe1618@gmail.com
+v6: https://lore.kernel.org/r/20261211154649.1780-1-arpe1618@gmail.com
+v5: https://lore.kernel.org/r/20261211092939.789-1-arpe1618@gmail.com
+v4: https://lore.kernel.org/r/20261118020716.1698-1-arpe1618@gmail.com
+v3: https://lore.kernel.org/r/20261114141851.134290-1-arpe1618@gmail.com
+v2: https://lore.kernel.org/r/20261114081902.1669-1-arpe1618@gmail.com
+v1: https://lore.kernel.org/r/20261114062541.2001-1-arpe1618@gmail.com
+
+Jiwoo Kim (7):
+  drm/msm: Mark the VM unusable on VM_BIND unmap errors
+  drm/msm: Release the pins and ops of a killed VM_BIND job
+  drm/msm: Reject VM_BIND maps of _NO_SHARE objects of other VMs early
+  drm/msm: Create the VM_BIND fence fd after pushing the job
+  drm/msm: Keep the objects of queued VM_BIND unmaps pinned
+  drm/msm: Destroy the VM_BIND entities before their scheduler
+  drm/msm: Hold the VM_BIND queue until the end of the ioctl
+
+ drivers/gpu/drm/msm/msm_gem.h         |  12 ++
+ drivers/gpu/drm/msm/msm_gem_vma.c     | 275 ++++++++++++++++++++++----
+ drivers/gpu/drm/msm/msm_gpu.h         |   4 +
+ drivers/gpu/drm/msm/msm_submitqueue.c |  58 +++++-
+ 4 files changed, 307 insertions(+), 42 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+-- 
+2.43.0
+
