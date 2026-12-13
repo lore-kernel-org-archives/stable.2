@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797143895;
-	b=YnUYVv+4D8o61uk9GQty+8X3+5S/IcKRhzHql268GU4YgPXRPfhh4OkAePpvJAahjmJJ
-	 eNUAnjpKZxZJ7yRiFaCyKuvlHZeSmOoB8i/GtGKK+ouxt4Vv7j7VdgwNZVl8yWEGUO1p9
-	 5HUSXp67+3R7ktCQ/1Qqw5XJC9dSZzl/w5IQACjGWfqN/re5Am1fenVK/BSMBTJR9lSOA
-	 1T6s8yoyR1TSgviAgftKDQ+sZRGmf49ePeTbXpEkbeUuo0oyhTSTCVQUL5eN+RKmNSNjJ
-	 YqFnrak7hELOuNycKEn1VHBzjjTHQU06VMIIxp8HcqQcR9wtY2dSZ7IO8bTQ7cRQfew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797143895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=O38W4dRnYHRPi0ujWzwL8J+pqhX3MnGA87UC3EQwX4Q=;
-	b=moAuWuq6HMjmYQJ5g3bCLuK1h1ZKHEJxABsHtSHRTIlTWMXbPRKQz6qeVTUsGAqnAqPX
-	 BzExSxBv2qCPqmNeJgWZsKi6jyNkrigC/JpxteXbjIm71FMLcmjJEDGIoXYKhaHK17/1e
-	 fGfVOw2+NKuFwiwQfXMI4xK14vaYYPJWX9u3jRcW1cqBt4BPIcTu+JjAKZ/qNSO0iDH+9
-	 WACMoPEm+ZDbVZ5yvIY0e8gii3VlhzYn+81UbpOS+LAceD9CDmacETsd98mrRNy4F6nur
-	 wbCLaRGBB3Qm4moLn9AQIWGL3I1GoBq7M3d7xwJGzBvt/urL4Ia8rrccdaA7U+HRH+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xokE1ZBv;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797145661;
+	b=uw0/T/g5S5lak+JdRBYDGxkE8BoYFhbvo1hk/qiCY9gF/7BilUbSbn4P+Ear0RQF9gQJ
+	 QTzLIHQurAB82miN/pIcUIidCq2+rn18bsTysN3KpYEw5FVpjpq1yNeFu5C93kLarTExj
+	 /enFsKhPanLf9cWMDVpop02Khpy+OwCLSEh0kgQfTSKQbtG/RFbqsCtrgXrgoZ2F6H3eB
+	 CkThMR6n1eWDzzgiubFY5eEab9GTWYwQxDtn8JntPTZHOZR/R+ksaSirBD7nj+RU5S5mg
+	 ZA64t+L3sxmiBkNyEK7mXiVF0+xZn60iOLrQ+k4VyTx58nabchLQJD4vwrGt0vE+w2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797145661;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=1LYCkKrTKyFvf9IDVNjtsVEiYp4dTL74OMUEFVacpLxDWGNiuaFK96xOM3zJ6kyKJH71
+	 ajlj9Xjp606ayc+C37zQG46fpKma7F3q4/Zien49QWgOMXSX5Ctn6iaIG3T8GKsqVFirQ
+	 +f8Mb5i3u7CD+e4bXNj1GCinSmDseTjJEAwfGp+1PG/qHEGoJnb9KUDHxpg/GOLbdV38J
+	 NzK7MvPt3UERVc2vk8d/sYNgY547x4FBtnRZXSar4femPqz8IVtFEdn7ibIbTu5g4OYHA
+	 Z6REr7f8zHFbdX5YuzufYP4mIHibEcmOBRI4FebTl4rr2qdjQ+BF42x5M7z/ZsDgihw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FDtamrWE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF585606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 06:38:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF585606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75625606A31D;
+	Sun, 13 Dec 2026 07:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75625606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xokE1ZBv
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso3358213eec.1
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:38:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797143894; x=1797748694; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O38W4dRnYHRPi0ujWzwL8J+pqhX3MnGA87UC3EQwX4Q=;
-        b=xokE1ZBvcJLcqnPiR30sBvxNhoN9H8Tzf9vnkZpR23HNswaZoyGOUZp5++grZwHpT3
-         Un7/VFvvbi9KzcP2Oto7pXCDP6TgPu8pi5utqRMsJMnSsjx17Dv9EqjML94jeme0NOfc
-         0xxzy4XLAGmxj/j1w7BTAaqfVsc/wN0usyhXAm2jq5TlfmPYYAxe2A1UcO5gxWer2JeQ
-         t7NkZySPmCEXWnal2lcI1hr5TYJk4T2psvBNsTwY8+bg8TCDgEkzIlv6fO85TIiHdC3p
-         QfJHxsSqZyaRWQn88bBSsvYuKjhoDWeDcPoDV/Ap3dUpf05caWokTd6PXxgr47c6Gu9X
-         9voQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797143894; x=1797748694;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O38W4dRnYHRPi0ujWzwL8J+pqhX3MnGA87UC3EQwX4Q=;
-        b=jj5+A29KyX9TSFNb5Yd+xcBl/re4WUpLqX42DxA079uX5D/YXgHd8vDA3SWXIOqwXb
-         f8w77nRmYDqcPTF2t3wf2yYcpzdE8iUUsyzcVZeb3m/EP3G+XRLeQicXdc/zjykg0qL9
-         DPv+09qQIdgrb6O5h6G7H7NSDz5oHkVKeYL5s9sz04NmKG8MSU50SNdZjFjDHc1FhndV
-         BJ4aJ2rdzyPN14vJ5lx6cur/vTjHtWgw6HbpZb3fxEEROloDd++0JdzeDqbEE7f/rReZ
-         Td+9+Of0B/jFLl1V+3LhzYUNl1sCSxJkz6b5GCK2DplwIxkoO2s0F4xWkhnuqNdBQiIe
-         Z/qg==
-X-Forwarded-Encrypted: i=1; AL+hErFsoSRgtBcn31DTek7s7kSMPIIznYdG4SnXrF1gtKzRgGFLnNOpAx1luopWcRb7DN5RWOIGGdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDn1MVzfOH0fKo6XYZNwH6tW475G5n2fO0LrEfSxq9aKCDVL3n
-	wGZx3JZgc8+Vftbzhf1Oyiqu8MmUIEQtOjokPVhUwHhThcUrZaOvbDGWBZ2Nkg==
-X-Gm-Gg: AZFdTZeFzrHhDQiHZNhrXhMjvuBsF+HxyZZqsXJpnde5Q+xcSKuHSzObi6SYw4HV2kP
-	ppfylkViTQd2iALy5HdlzCHfeosM2p4Wp5wwUBiPI1/3RHlCopt8pfJ73xu5bUmYYjlqEfTH9u/
-	4pV78rtzxQZJ8MWfbU7mUPGR1k3THHrL+7SL/c8E8t1JqslfCETwg5D5jxu5en46XZja85yGqg+
-	D64i/hsgBZ8D3537CTFchnS0pdeeTxaDqiMjYKr5qC+V+FsAumMQtZHwM8FJShjpfgpvRR04Xol
-	loRRpMqytmiK2Gj3hCLykBSqkwUgPDQ3MABcgJrBaY7N0gKH6A+NBZ79UoIFREaXLDgUomqXYOK
-	lw5tG+Yy+giCXNEzxQYCTLVsJ4+cUqnex86ZqaokXop7NIt9IY7Y0DfIazONc6rnCZnwJvdCvZ7
-	O7jW51Ps76JrWOr1z2SLycLI/GfLfI6dpmBNBE6b1ThEME2URo2DEUiI9W1DI1/gZfpNJzH0uAA
-	rm2eyCdL6438TUHjwOcG/W7dBBEUXewto3K+WN+YW7H4wRGsQGncS4ENchsDfal/W0uz724tf3w
-	keWaAjlAaeD4L1PprmM2mfNSIfhieh8Gvvuk2p5VhY+y2KOCAKocb+jEk68bmzLf5UQ0nqg=
-X-Received: by 2002:a05:7300:f694:b0:386:bc40:1508 with SMTP id 5a478bee46e88-389fc9394b1mr3064920eec.14.1797143893971;
-        Sat, 12 Dec 2026 22:38:13 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm14527783eec.5.2026.12.12.22.38.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:38:13 -0800 (PST)
-Date: Sat, 12 Dec 2026 22:38:10 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Hossein Naghdbishi <hossein@naghdbishi.com>
-Cc: Linus Walleij <linusw@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
-	Alistair Francis <alistair@alistair23.me>, =?utf-8?Q?Myl=C3=A8ne?= Josserand <mylene.josserand@bootlin.com>, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] Input: cyttsp5 - use devm_regulator_bulk_get_enable()
-Message-ID: <ax49TsM1zfyOhCz7@google.com>
-References: <20261209220605.24283-1-hossein@naghdbishi.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FDtamrWE
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 375B3200B8F;
+	Sun, 13 Dec 2026 08:07:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797145651;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=FDtamrWE0q81lL0g+j3Mum8nX3KTnFcpmtmq+RIGj1ABFoOBdKUEA+/Vn1yPnrt3s1ZGsB
+	4D53/pOzPvpI4Ba11OBLkVMXRuRelOdQSwQXSqm58tcv/y05flacVhVWf4hWWNxcmHudRq
+	SEUXwZmnfxRZ/38KfRMdOZ4oRNBObrjLV7yxbAGE2Fn1u+Vx5DRaHzVJOHfB/F+ZhECJ9t
+	uIU0Y49rIhtgH/bvn/5gaFIe2I5LVvzShulaM+7cRf8IBQoL0d0DBgMRfhAKWZbpfigJiN
+	4/ZXGXhghdbLpvAvDWRDg6k3PeujgKUQld9VBfRn1U2hKSJnfT2m4ipUdfZMAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797145651;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dEBBGsFFPBPmBMNqJ1/IGZl5T5UVacz4Qux3Yt5e2LM=;
+	b=JfAieybcNAjgqeZIn/7wv3bOIHg41LMNGIlpe5Dbn054X7gYDP18LzQO/DOJ8hzpsTY2Tx
+	qRo7LKnaUjQiSepw2rE8N8WsAYC5Vs03AePGaYi++vHrsUlgWNNH3x1pYla/bnTgO9RjwP
+	oRIsXUR6+Ke5+r4LwjUoyLgqGbDRfwQyx9Aq6mmwOyMwa7A0mwhMmaAWmHg/UfxaRK7KXx
+	XEI3Nvts7mrRjn3U9huvDaEE4wNXivLdcwHGmyc731CKmERlrk6fZY3CBbzVClUD7yvMTb
+	NE7t4NaRBmy13+ZGHWdRBRTQCC9LFo4vP0rDsjfTHiGUvnVvV/9cXFVtHGISCQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797145651; a=rsa-sha256;
+	cv=none;
+	b=TmsFBZ/jHUv6RJE8sghJ6wA7LSvObCAkVTe/snTQHSwipgoSLjLJA4RtHQ+s8solwW8NyW
+	noTCz7yEFB/dBiNSpV1zq3SkoSl9n3p7mC0qMMvOkD4eouaYYHRoat/EwLm3oS9y1jzdp/
+	PKAfaazb5B0omGdZ3Wy1ukVEVTSi7xqKQ/egnyO4lTZWXRK19coLGI0tqTBB3TeRdOBMzh
+	v/v2MNI63bGAjtoYWS/SNgdtNCXKRBvH++b3hV8iJD0SJyHrw6qy6Df7BbR0Ht1Elezb1+
+	ypYVTCZVhECFghlm4Eh0pPqkYpG33ys/UkdAgtWR7N91g4H27gjLXhClkX/JVA==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 0AE8A1BF7F8; Sun, 13 Dec 2026 08:07:31 +0100 (CET)
+Date: Sun, 13 Dec 2026 08:07:30 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, nic_swsd@realtek.com,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Dennis Piecha <d.piecha@ymail.com>, stable@vger.kernel.org,
+	kernel@pengutronix.de, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v1 1/1] r8169: disable EEE on RTL8168h/8111h
+Message-ID: <ax5EMlxjUsloEE2Y@pengutronix.de>
+References: <20260925071040.2137178-1-o.rempel@pengutronix.de>
+ <33b49886-7cfb-47af-9e71-3014ba1b39cc@bootlin.com>
+ <axU4o2GTunolflVr@pengutronix.de>
+ <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,36 +97,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209220605.24283-1-hossein@naghdbishi.com>
+In-Reply-To: <74cf9936-010a-4522-9c7d-5383648b6650@bootlin.com>
 
-On Wed, Dec 09, 2026 at 11:06:05PM +0100, Hossein Naghdbishi wrote:
-> cyttsp5_probe() registers cyttsp5_cleanup() with devm_add_action_or_reset()
-> before calling regulator_bulk_enable(). This causes unbalanced regulator
-> disables on two error paths:
-> 
-> 1. If devm_add_action_or_reset() fails (e.g. -ENOMEM), the _or_reset
->    helper invokes cyttsp5_cleanup() immediately even though the supplies
->    were never enabled.
-> 2. If regulator_bulk_enable() fails, the regulator core unwinds any
->    partially enabled supplies before returning an error, and devres
->    teardown then invokes cyttsp5_cleanup() a second time.
-> 
-> Since ts->supplies is only used during probe and cleanup, switch to
-> devm_regulator_bulk_get_enable() and drop cyttsp5_cleanup() and
-> ts->supplies. The helper enables the supplies before registering its
-> devm disable action and unwinds partial enables on failure.
-> 
-> Compile-tested for arm64 (W=1); error paths verified by code inspection.
-> This issue was initially spotted and the commit message drafted with AI
-> assistance; the fix, kernel call paths, and build were verified manually.
-> 
-> Fixes: 5b0c03e24a06 ("Input: Add driver for Cypress Generation 5 touchscreen")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hossein Naghdbishi <hossein@naghdbishi.com>
+Hi,
 
-Applied, thank you.
+On Sat, Dec 12, 2026 at 11:39:21AM +0100, Maxime Chevallier wrote:
+> >> It's not very urgent on my side, I have enough i350 ports to run the stmmac CI and
+> >> the eee tests when they land, but TBH the realtek cards are cheaper, and if I could
+> >> use these in my setup to test EEE that'd be awesome :)
+> >>
+> >> In the meantime, I'll keep running long tests with this patch reverted, see if I can
+> >> reproduce that...
+> >
+> > Probably you will need to monitor link drop counts and any kind of
+> > packet drops (corruptions too).
+>
+> I've been running extensive tests over one full week now, 24/7 with traffic going
+> on with different shapes:
+>
+> 100Mbms, 1G, With different LPI values at both ends, and I haven't reproduced
+> any hang here.
+>
+> Could it be that the peer on the original report wasn't sending the wake word correctly,
+> or something like that ?
 
--- 
-Dmitry
+Hm, potentially one of sides may have wake time out of spec:
+- receiver needs more time to wake up
+- sender is not waiting long enough
+
+Wake times are link speed specific and documented in the IEEE 802.1.
+Some HW have per link speed configuration register for wake time. Some -
+only one register, so proper value should be written by the driver.
+
+Do affected system has external or internal PHY?
+
+> On my end, I do see a few rx align issues here and there, one such event every 5~6 hours,
+> but that's it, no full RX stall...
+>
+> Can we consider reverting this ?
+
+I have nothing against it.
+
+Best Regards,
+Oleksij
