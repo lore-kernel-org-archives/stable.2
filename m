@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193188;
-	b=wOkpCsM0+92F0l4O+Lt+LTZlTcoO+/sL+dnjYpOrb7RSYa3gJkM1Z2mbGvIBIV5R+P7m
-	 +wFkVQv43rWX7naeDvoFvJd1hIKOyjcA5RbFVTwZExCueEXoO/zwat1NXTufiE7OxVdrg
-	 2S98rRvqWHqeUzlbDvlG6jI+YdRF6E4UO5cY7YCFYoz5199auLImxDLsGmZ1RDMJSXWU1
-	 ojpkzqaeezk57Y7GRPBs/0HtWQoF/TZNCfQSgiZU88/Rgs5P07ASXHmXPPirNQO7NEu8b
-	 SEkvWFplzpwquJfVh4KNRp6QscQpGeD6d0kUtANrjnu9CdPmzHrmc5UogbYdJqfGy8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
-	b=X2I4iwIn2ndrJoomOFo9A89FrJpYe/dqkbL4Pkxxc8GLgUBvd3JNcq1hJC53NAQ6Jini
-	 MSr2Z5mGID75mN33UlPvJAYwwIl1HsQi64bWBogm2V5Skw6iHOiCwtZa6BrISUYRumt9t
-	 TYNO1viYbuDUADSzkTobA4dIA/KFNtOH+O8ljlIqHoojaEZuQ4X08bGJ+ocidm8TlTfTv
-	 +W1IJN8SosH0VdPjVBDFhEaSTL2euYDAKfz8PnWwgGcPVV1XPl3wbo+LP7Y5vJN0fOQDd
-	 fUAGo4r8Wa9dOv/K12V8MU2sgPZzkIcDpj+P2tDf5yJlZWXNm2UCJey9JswsBQBKp0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XshmSSCo;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797194218;
+	b=dpMxoQ8GaWBkxnbO6YLpU4yPxh5Ab7m3qoINhaBgi/x0QS/xgVNJuxGm8XEPwDK6gdmc
+	 +wWkXX97roZsDvt/4I2jwNXbPJrLIrpMBWwK4cmx4AGHv068hKZyQkhTpDp7cjWrRvfSt
+	 31DaSQBeULg2lCT6N11GxDNdPg3n95bI7DvUhRagUZ8Mz0yuZKqTNWKjAaqaL1vEYsa/M
+	 yE8cEvjawQOzVd03MPWP9eq+wvtURTHhJbdyWqFJkVb60d2fErBrhz5E+vVFUVs15YKTH
+	 hCZxeq+Bpq230AgY30ioNpiI0a2M29eYesR/zrBv9SAAiYvz8j67YFWn1rqmJZ3X7qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194218;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8zoLXc727I/5PIbQxKuoMYZjUJTJMGn/eff5IgTGquo=;
+	b=c9Q6JEWgpiLzAs33xzAYo/BIHrjIlMVSfT9NotAfncWQCywUMh2xszSz3WX2cBAHSuOY
+	 UCPYRAy+z4wgtzUnE1jTbkfMIRKl6Hk57MyFEKei3d9KRohFQvl1Kbtu43VWGVEv9ITB9
+	 rLk4burshxZR4Y3tm4s67YbylkjYQ/IldOwvsHTh2VqgA1Y1e35+hKbQocDJO+Lp2JfMa
+	 CHxaVwiz2ZtAJzv6en9Xt1+uDJZBx66ijmA1IX9sc0Gm4Nmte+2BBdUHRqxZa0dkaMnUu
+	 hqQQXZ3Uipd3UoGkHhx3qoqa/OCD6lg+gCHkEN0UG/aU22Eer+W7A6EHvssPJIwGgWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6to5Epp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990C5606A327;
+	Sun, 13 Dec 2026 20:36:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6to5Epp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797194218;
+	b=O82tJKXjO2Ahzn/jzzI9MmIAq/sXufReYyAiZmHDkETPUiA0tdPQNpg5eEtIdaIyCwZx
+	 tRMEemQzsIsfWfzcRYaae+0VOsFo4U5Z9YwBqdz0o0ZuqUSEA/n7SirxFutAWVSD7BKUX
+	 Hbv1dUptFHvlmHPvU4xe2QZbZr58qg2rpXRJ76hNvbvgJ8YZnfH8Rfg2hRJXNKq9gNk0k
+	 R90XXO/Yp7orWRV5W3xz1HqZX6P+9/TsVHPxnI/f0/4GAjttKY5Suv6Fni/ZyS6EuVYjZ
+	 lqGyrmf/txL4MXCqM+8eqlcgZQ4VgTYQjE/wD6opEqf3kbtbePFfVjs6QCJtV7UBScg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797194218;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8zoLXc727I/5PIbQxKuoMYZjUJTJMGn/eff5IgTGquo=;
+	b=FGj7rosywbpKBJpq5LVzjgk/gIKH41cDCcRwb6AH8w9QIa1zi0/vM2ax6rgHpGfd4Wky
+	 /AXD3sTH8chDlfBNfuJjFJ/oONIqY2dMfeCrQsywuHOCf4Davb9teJaaY3rrrdAyeajkY
+	 DNaPhdT68mHdZZYYW/cvpxT25vAySB6lPxrDqcp2gjg8jr8FfJVB1YA568C2nUnqy9MHQ
+	 z6Q9u3lXHVdbNR1x4crUGHDVu2I+zEomaGWcZgFIyKlWEWZFVXKIn67v7pX2nqdHyQ1Rl
+	 k4+eFigJvgwISM//49ljF/6k8/hEboNlCQ3bmm57AR7iXr/BnAO6rQQLEhMHsOIv7Zw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667D9606A32D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 20:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667D9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XshmSSCo
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-930c0f9c1b1so253912585a.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:19:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797193186; x=1797797986; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
-        b=XshmSSCokmy2//4U+pTyrKypwEQwBqiAbRJebvnodnN+XKm2sDM7Yajr4Ge56lnaZf
-         zHgGx7Wb/kOFHNczllcWYGj7+sQtSuDgIJ1BmYESmRdHDlyXuv5TBNuJSQZ66m4ronIi
-         V324Wdo5fWRLe0drOxdvhwa9DVoX4c7munqOw7D7aAFBR34n7dUwrF6BcJIdQg6voZnJ
-         fPy+eN2NjkEv67rEExNVuVi7gUxKaPCi1y7v5B1yjQXXPD3ezMObxBXOhrXvcIIFJesG
-         HRS1EPSg823Yvj+7bhUKUEBZhOSPLOwDl6NWQqk4/Yxs9HwgHhhZ27hFHlTDh+QA8VTk
-         RSVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797193186; x=1797797986;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8YZxWm/G9xd7KIUg/zxwCGYlY0XEm5MRo8Zpm8ynoE8=;
-        b=ycZzffRIOTUjbm0rB6n1rIgxbsmZVLMP9TAYoBGZVXpBznj1bFRuNY4sFRcnGk7yjK
-         IXUTjzCDjxPjvIzGqtSZf/Ey6Vv7fVpXi7emxOmB+V31BBe6rkZZt98sisS+pHgH5eUL
-         qzzg9YqXH7fC3MGiT48l29naNo4D1+/EKSXsSOq58Z4Bq5+BKeagHoZD4HtIYDmSdo39
-         2uG4twSOf6pAUm9PiRqne17o0PJzP+EynMVUMdSP76BKFTUi840vKXP4ThdTNubbWRqz
-         pkXRsCpWj3lbRHaRdtyTLZgBEwdz8i2Aeivx0Yt8A6hkAtTj9lPMqaMcJU7QL2ekyyr/
-         xY/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGdN6hmZCCTX82IC9fbLE6KMaYSDuUB59lPFbkk6+XmIWuTB+l9wQq/ysiuaeSpJTiF/fYdlrc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80c615yposjov/Cyehcy4QBHuqR3oje45oIFWp9MRZ4MTFYJhU
-	T67eOFnTNlxxjYy5oC6S2dNqvF3sdL/w/aQYjxe/v4jop/gAiR2A+m4Y
-X-Gm-Gg: AZFdTZegIvDXM+7+Y4KvV/hGTJm1latyEW2b5QCsgKcs2bgNSrdZDwypjR8PDqHzgRq
-	vKz2zis5LTPplFM0JYrtVgMmdo2ouECRmTS+Od404KtT/sNd5RsvNRwJa7Pjc2YJ5PfMBRuCuKZ
-	+u0txZX/F1icnI+f8ppyk5kw3Nh7x04bo1dsKbVdxw5oPuJT1fZ+CLH0uCMecq73uargYVr1OwH
-	+cYCfkHKSSXl3JYTSBnR22XlB1XO+SgVHSbDw/4aMXTVeUTYPmNIr9PB5q21/2+GXEEHlmBjeKY
-	PtE9ao76FnJ+vOJaK4tZUOfnfNvkIIjjSDoHrqOrAe4qlFWm9CkulhhkVHdD/lf4BaNwGuSW4Rl
-	2yEV1imlX+RMNX/X2/0KSb6DMVZh3sG3dw7x0CHt5qxS4caBsEHBw/1sgfXuIWbIw9Ok4JfXwML
-	493hHfY8yMj6H+ndXebgYYQnc9uXs528Tx8ZnyAz0zGwBnhq5dWRY0KY2u7KkUcnVZauvVZaedF
-	Fww7JnQ5gPqfu8z9d7U6FuhOGfP1K7r0E43RwPZk1tJGgmio1PCnWeAc5CZvGbiUufNZhShrMPM
-	bar8aicwfvG+96rgKZm8tPcCTAtwvXGzx33YFpx99p/JRUNm+loC82PR+nXVakr+bPAGihLnKln
-	DmN2jmwvauw1toU9CtnGy1eoiLuT88SttG517IijZ1ff7qmPN9fw0p8uthbkLi23p3fewWR4L
-X-Received: by 2002:a05:620a:701b:b0:94a:8f4c:7d97 with SMTP id af79cd13be357-94afdefb038mr857463585a.51.1797193186295;
-        Sun, 13 Dec 2026 12:19:46 -0800 (PST)
-Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27325ebbsm224996685a.16.2026.12.13.12.19.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 12:19:45 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: Baolin Liu <liubaolin12138@163.com>,
-	Ernest Borowski <ernest.borowski.git@proton.me>,
-	ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: discard freed clusters before releasing lcnbmp_lock
-Date: Sun, 13 Dec 2026 12:19:40 -0800
-Message-Id: <20261213201940.32534-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	by smtp.kernel.org (Postfix) with ESMTPS id C2BBE1F00936;
+	Sun, 13 Dec 2026 20:36:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797194218;
+	bh=8zoLXc727I/5PIbQxKuoMYZjUJTJMGn/eff5IgTGquo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Y6to5EppfBq/nsRLxTEP+rhVEax/p4wPex88LkMJYXTeREExwYiFOw4LVV2HxKO7v
+	 iB12XUXNYzq4fXu3tW5rJGt7eB2sLd8PX3uuS97kbbXFykt8Rr5s/zddJy6WgCjB+C
+	 ySMgJn5uZQarwsaFO4tjKp6IzjWyG8qVksuPylS5zWRscSzJZHYi43wnskhvoRtz0G
+	 61/lsd/xYTFh+pUqzVKpD0c3Ci4VQMI18tCmO8HuQukv9MBrda5XYQGpcWogz/Tb23
+	 dUAHW6WZLLXxlJytj0yG9+dSB87t3iJWBqS4a1g5udeb1fXOttMLDsCKMycm8TVAqg
+	 vlxWbhYGYQOeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5015953697;
+	Sun, 13 Dec 2026 20:36:57 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Sun, 13 Dec 2026 21:36:52 +0100
+Subject: [PATCH] arm64: dts: qcom: sdm845-oneplus: Enlarge CDSP memory
+ region to 9 MiB
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,78 +83,134 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-oneplus-cdsp-mem-v1-1-c386559e11a0@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrB1oJhC0VxEXNo46pcaQqaUg3
+ t2oy7f4fwPlJKzwLDZI/BOVJWSYsgA/dWFklD4b6EHOkLG4BI6fVdH3GnHmGR252lPVObIWchY
+ TD/K/lk17W9fXm/33/MC+H8AjOvZ0AAAA
+X-Change-ID: 20261213-oneplus-cdsp-mem-6269c28a6233
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ phone-devel@vger.kernel.org, stable@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2650; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=Hph/YtH48Go6Sd8ki5ZvGI9kgqq9l81S7PZ9iZCz8yE=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrHwHosawWGdVTjMGMVFV8HFAwE3sDiBayx6a4X
+ zzwJ3HfgJCJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCax8B6AAKCRBgAj/E00kg
+ cjkND/4491QMPja3oPOXj8oaxNT1v7ovrlYntdJNIBhbU5b2CgADROYdRtsn8SDPIZihMSMlVfk
+ BSTd06rGmO2QQG7jY85z7XPkJDP2pt5EcbbzHiiglXZQakkX1fkYKrwuWPXbSnPq0vxDKHyHU+S
+ ObO+Tb1rKD2+MoUa8ImHxHZZO9zCtxQPbUUWr7XLfl8+et2eDVUY5zJescWynjQ9EVyrpEGNYrl
+ OX2NLaCeHz13lUwHEO6w2zWgjk3sUS35N3aGfIbW9is5cTTnRubdqmfJslAO2Xy8gC7ddazqxSE
+ 9NvGOK0VJpq+nDcqoFvUhyz8260imdqIXdR0snnqUCbp4NMRV0UbR7S6AlYTQUAk1E/j5mP1xGp
+ YAx2mAPQnOHsZf+yzJis73PULGOZLm0cAe56iJ3U6reooypyA7woTIrkkrdlefHTVc3aFd5FQOG
+ XP3A+X/ecpsbr5uUcM+3fva+XR3f7NkUe3VY59fKaKrFa62VSJNYMkV+KcI97SPe2bJ9h2LGk47
+ ef1zxG/K8ZigNNrJSIGQcMMS7H24VpG5oKLNwKQJQxZ9DFA2lh/6DTdD2FyVctNoICBy4gPe+iP
+ GSI+SEWdrIvCVR3rTSQEO9wNgrxhdsyVgjDnJ3/ywIuNyMhYv5Jfh5aZpPp/NDc6b5RXBiS4BqE
+ qxHzjOhyr64rmJw==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-On a volume mounted with the discard option, __ntfs_cluster_free()
-clears the bits of the freed clusters in the cluster bitmap, releases
-lcnbmp_lock and only then discards the clusters.  In between,
-ntfs_cluster_alloc() can give the same clusters to another file.  When
-the data of that file reaches the disk before the discard does, the
-discard destroys it.
+From: David Heidelberg <david@ixit.cz>
 
-Discard the clusters before releasing lcnbmp_lock, so that they cannot
-be allocated again until the discard is done.
+The OnePlus 6/6T CDSP firmware (cdsp.mbn) has LOAD segments spanning
+0x95d00000..0x96600000 (9 MiB), which exceeds the 8 MiB cdsp_mem region
+inherited from sdm845.dtsi and causes CDSP boot to fail with:
 
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+  qcom_q6v5_pas remoteproc-cdsp: segment outside memory range
+  remoteproc remoteproc1: can't start rproc cdsp: -22
+
+Override cdsp_mem to 9 MiB (0x95d00000..0x96600000) and shift the
+following mba_region (0x96600000), slpi_mem (0x96800000), and spss_mem
+(0x97c00000) regions by 1 MiB to match the downstream OnePlus 6/6T
+reserved-memory layout.
+
+Fixes: 288ef8a42612 ("arm64: dts: sdm845: add oneplus6/6t devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-On ntfs-next (b327e561ac1e). Tested in QEMU (arm64, virtio-blk with
-discard). One process truncates a file of 1500 one-cluster runs on a
-full volume while another one writes and fsyncs 1200 one-cluster files.
-Without the patch 64 to 70 of them read back as zeros after an unmount
-and a mount (three rounds); with it, none. The same 1500 discard
-requests are sent. Four writers and fstrim for 40 seconds, and both
-tests on a kernel with KASAN and lockdep: no report, no hang.
-The first hunk is next to a line that "[PATCH v9 18/18] ntfs: check and
-reserve free clusters in one step" changes; the two patches do not
-depend on each other.
-Found and written with the help of an AI coding assistant.
+ .../arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
- fs/ntfs/lcnalloc.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+index 4996ce24fee36..bb4f0faa940fc 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+@@ -14,17 +14,21 @@
+ #include <dt-bindings/sound/qcom,q6afe.h>
+ #include <dt-bindings/sound/qcom,q6asm.h>
+ 
+ #include "sdm845.dtsi"
+ #include "sdm845-wcd9340.dtsi"
+ #include "pm8998.dtsi"
+ #include "pmi8998.dtsi"
+ 
++/delete-node/ &cdsp_mem;
++/delete-node/ &mba_region;
+ /delete-node/ &rmtfs_mem;
++/delete-node/ &slpi_mem;
++/delete-node/ &spss_mem;
+ 
+ / {
+ 	chassis-type = "handset";
+ 	qcom,msm-id = <QCOM_ID_SDM845 0x20001>;
+ 
+ 	alert-slider {
+ 		compatible = "gpio-keys";
+ 		label = "Alert slider";
+@@ -118,16 +122,36 @@ key-vol-up {
+ 			label = "Volume up";
+ 			linux,code = <KEY_VOLUMEUP>;
+ 			gpios = <&pm8998_gpios 6 GPIO_ACTIVE_LOW>;
+ 			debounce-interval = <15>;
+ 		};
+ 	};
+ 
+ 	reserved-memory {
++		cdsp_mem: memory@95d00000 {
++			reg = <0 0x95d00000 0 0x900000>;
++			no-map;
++		};
++
++		mba_region: memory@96600000 {
++			reg = <0 0x96600000 0 0x200000>;
++			no-map;
++		};
++
++		slpi_mem: memory@96800000 {
++			reg = <0 0x96800000 0 0x1400000>;
++			no-map;
++		};
++
++		spss_mem: memory@97c00000 {
++			reg = <0 0x97c00000 0 0x100000>;
++			no-map;
++		};
++
+ 		cont_splash_mem: splash@9d400000 {
+ 			reg = <0 0x9d400000 0 0x02400000>;
+ 			no-map;
+ 		};
+ 
+ 		/*
+ 		 * The rmtfs memory region in downstream is 'dynamically allocated'
+ 		 * but given the same address every time. Hard code it as this address is
 
-diff --git a/fs/ntfs/lcnalloc.c b/fs/ntfs/lcnalloc.c
-index 7e00016f42ad..149faf08ab0e 100644
---- a/fs/ntfs/lcnalloc.c
-+++ b/fs/ntfs/lcnalloc.c
-@@ -1007,10 +1007,6 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
- 		total_freed += to_free;
- 	}
- 	ntfs_inc_free_clusters(vol, real_freed);
--	if (likely(!is_rollback)) {
--		up_write(&vol->lcnbmp_lock);
--		memalloc_nofs_restore(memalloc_flags);
--	}
- 
- 	WARN_ON(count > 0);
- 
-@@ -1019,8 +1015,11 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
- 		u32 gran = bdev_discard_granularity(vol->sb->s_bdev);
- 
- 		rl = ntfs_attr_find_vcn_nolock(ni, start_vcn, ctx);
--		if (IS_ERR(rl))
-+		if (IS_ERR(rl)) {
-+			up_write(&vol->lcnbmp_lock);
-+			memalloc_nofs_restore(memalloc_flags);
- 			return real_freed;
-+		}
- 		rl_off = start_vcn - rl->vcn;
- 		while (rl->length && total_discarded < total_freed) {
- 			s64 to_discard = rl->length - rl_off;
-@@ -1050,6 +1049,10 @@ s64 __ntfs_cluster_free(struct ntfs_inode *ni, const s64 start_vcn, s64 count,
- 			rl_off = 0;
- 		}
- 	}
-+	if (likely(!is_rollback)) {
-+		up_write(&vol->lcnbmp_lock);
-+		memalloc_nofs_restore(memalloc_flags);
-+	}
- 
- 	/* We are done.  Return the number of actually freed clusters. */
- 	ntfs_debug("Done.");
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261213-oneplus-cdsp-mem-6269c28a6233
 
-base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
--- 
-2.39.3 (Apple Git-146)
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
 
