@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135060;
-	b=EHLTod/rVXfTY4wZ6f2fjHQ1HQ9mwF6QEzuUem7zY76ePdRgdf39YBYZgq1TCdgeaCUH
-	 9li4H6sNS6I4viOKfe7Ni60+3vh7G2PtzOvPtzqxueeW6i56IDMrbPRj5/oXSriYwDzca
-	 Uii50Wqcx4+7J4QOHEGR8HvC2hJUrgY9PdD1KIA+cgloVxjZgYiMhRfbystIel/Jaoros
-	 KKSGdhTrUtJrvJw9Xj3bV/I7yRwDxTfp8SHWqPDYvEo7NUZehwtgYtXABjkmFQGifZlcF
-	 rwu12qgXXFv9AGeK0bh9+eHB3xHU8G83h4atiyChqONPQhZJ20+bjmXia3kvNsy/KZg==
+	t=1797135079;
+	b=UajGPx9FbD1QnBBA3him3X7zknZdM+mQh+BPnMHgRQ7zTqdLusexddlX9jAGVqgN4/E1
+	 LEqP7wJ+zIKXEjcgpu/QWEK3AJRATKhNXWAB1YPjssQexlScgRV0xZWcJxyLEGsoKpFco
+	 Gcnxedmkq0YnHy5ktfIRr7w7uP0U5UNqBLU97KjGX5z/eHjlytEIYrcnSS31tcQK3kfjp
+	 9f6nTKVtr59aEkokmVnLko3FIXt3xY7wPvpsnvAgMZRKnNTXPHQRFuU3sydRfOB3KORnT
+	 mC9p/rGi+ktvsieiskakGPHrHfEvKL4/QDHnKkX1rJdRaldI0kSHVZb++Wi2Jxku5gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135079;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/ISXf4Z2LYMdWex6DNJdQ7+OzKHjDz8lqGLC8mizvnI=;
-	b=H48JyTVLYymh1ug4AQQ0pcu+XLKvOWMB9jjfJdxxdI21jrakbhGOH4+BxFeulG+wKsss
-	 nC6Tgo2tiijr3UowaI8/tMLJwNjQe+hKEODiYN8tL84Iy94aWsTJZXKLcGdtbCfPik574
-	 ozn0kADtUcXzLvdBNE6yoZD407xCGtPlb0JA3i9gzZpNLqOoMSh0AWwQLEznvVjegBZcu
-	 4M25kgi79KNKAGdNX7NnhbmBlIPEDNVcL8zElk0drEe8jz1QmlWEEb/LVuBOwxvKkAWej
-	 0xXM5dvHuVeNeWTZHVzTfd2eI5jqZowZl0sPXPbDwoIbeXze2iGPaqA4JUdKs/jv9lA==
+	bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
+	b=3FiDPha+yhy/uC8YoxFvZU7QOg1+t9InqYc25c4ILe6SKAOoRDgVogtmnxaFkiS/C198
+	 zvYL/WtAL1Kw6PUWPAUjq+sPAQVucZcsGTc0KZGP3wHp89xqB5jaeKWIOzlt/+KEWgn3E
+	 I1WHWuAUBaxsw5IGY0lQJvX+Pb19S9I9YB9apabWNgJ2cX9UYuvwjpXbxD83YQyECw6sI
+	 rdtkpi42QFNMGvJ2Veli+ek5SBjefAyHX5awfAJUZqoUEH9KKBGoOcVSnGGGnZJr4R1zt
+	 VqsAAMp5bmnoMjzoD3hGHA4S7wiFm7ZJP6sLRQ9TQX6un33B+4xt8fyXoq/iXOfxsjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=cJ8An5X1;
-	arc=none smtp.remote-ip=203.205.221.235
-Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32633606A31D;
-	Sun, 13 Dec 2026 04:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32633606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D079606A31D;
+	Sun, 13 Dec 2026 04:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D079606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=cJ8An5X1
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Uu7jc+aF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797135056; bh=/ISXf4Z2LYMdWex6DNJdQ7+OzKHjDz8lqGLC8mizvnI=;
+	t=1797135076; bh=PEtoaL/TFNO+S2ijoP8TODGjNyI/+Su1sJ7WO5uJeso=;
 	h=From:To:Cc:Subject:Date;
-	b=cJ8An5X12gE0oMSsYQfrI2b5ZLcTgHbrYwKG7WvWWp0NkntfSDdQOAueXslgE3K2C
-	 lWL4K26NgG9iXf8Jq2A1LF4A+Of9Ah/H/YYu3g/hNWocHWhVuKrYVkW32E8rjKqAje
-	 4OXJD38U+NJ/dLBpwkA1kcZNHLjhF3KZO8xD4cOs=
+	b=Uu7jc+aF5icfW2++E4kSJo7vjJtNm4KrT7S9/jvC37hBJISB33CFG8CiHKpaH099C
+	 BVOBJ/Bb61Hxz4LzgBXXM99rFMr8Dfwfd50Ol7j4h2dt99HxmQpnndj4oHz6LTEwHB
+	 f6EDhUwTXStZE6rrHmFv7H2SK5JcZH1q8G/bm/3Q=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 2AF1A400; Sun, 13 Dec 2026 12:10:47 +0800
-X-QQ-mid: xmsmtpt1797135047tbdd7hr2a
-Message-ID: <tencent_52F81A349F969253637772DD990A31A12B07@qq.com>
-X-QQ-XMAILINFO: NX3IH4pixvQAaCOl6nn02E+OENoQeqPja67ra6AhcqyqiVWT0KIJBZzAfxtL55
-	 YDfu1aYrwZWBKZ+SWj7p1fZM8jLXuNTtYAa7Kkp0ArXkQ8ryGVpxfTWQkHfLbZ6rKP8ds8bUDstz
-	 jNSMQWMfZbgSK7R2Fjj0zokcUNBVweLZGzHCYAk8M1SZd9AoxXD8eMsdmG6hNQKUIlWQRj12boyu
-	 BNiYjAJiCh2rg+7/KaauFTiqq6Eu52RsEq+9p5T2s2jgcUZYhS8cTxd3FdwGVxi4ziOF9CeLuEGO
-	 UdDAAZW7SI5Snirh5r3WIMDqqS2oPv/g6Xy8GognyAN3r7Wrv4vW9CwujCR4wSW+1v46uxha1gHE
-	 +0kBgEeB6GkqHfj61vpgrajt3XNiVXAOghkI8jNi9PCIdAT30q151Xw3Qts/DfHfBFnKdv5sYudr
-	 LWOgQie62/odEzk02L24vpK6EDAfHta18KaMgWe/u3rdB6YEJN17zl6pNgaVbwMisEbneVdAGD+S
-	 2nDzDcXtKoPEWLWOTv0bmZCx4YYHa1e3ciJwo9VeaEr5b0lXEYp4Mxxi941ylBmuu1NTa0SAghz4
-	 BHgurh9r2Ga2ykNXsGpBR43d17oCkzCPgZ2MIyXEZn5fd9iFn89UQmWG/D28c1wqqdqfOcfUMupU
-	 plf3H1C1OQtIaMkDYC8/CWth3wO3sDRPvSu2SYGA9VplrCxDIHPN/xFQAtZ5kTOi/asg/B9TqvbE
-	 yIdMPw4kbrkdxEGl3ZusjCj0MnaISGiFYlHanbNzE2lnZ8ZK8zwBiKuIszVF1l8A4NJeB3sTAfM3
-	 5eed65Vn8VyZ1wNXDtXV/uPvVBHX9EZS0Y/kcR1MV00keC9GtLhKo9QQaAV8naAdVdgHsk6cW6Ax
-	 HlKaASWaFEU49O76Uwv37Cbueo9HCahWlZ9YAGKWTW1DScyHErz7N2q0uJGciXxUg+4vnD+XExxg
-	 1Rj8pzTRzEvD+UBi0/mQfwnYNbeE0BbU+T/lQh02QwQD7kL/LS5p+HfL4OedKAuPLY7hX44Ol8Xs
-	 PvtbLH6tP5RNeJcdaI3vrSN+4OvNF7mq6pRRpjgEH0cVLRLrGwJxE6LpWeDL5MhwIsyLLN8M86fF
-	 K07O/qaPDH2btJ/bp32xlyffimZcLRzsYLTHX/
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 2C830E01; Sun, 13 Dec 2026 12:11:08 +0800
+X-QQ-mid: xmsmtpt1797135068t77rwyvvr
+Message-ID: <tencent_19927BAEEE7A459290017C005A770BF9A906@qq.com>
+X-QQ-XMAILINFO: Mfa2ogpi8We77J7aPkfoz3P2Rr46AosPYo4sbXKjg6iS3Bc83xbjQ+MUwD4Rji
+	 mapG5ZYZHEj+8dFO92jKwvb+BAhOz3Hbp07+lZ6YTVzWgLTCjr219aI6fpkhPZXwRXJFkVO3pZ0C
+	 U6oc8fbnOh+hlY0iXUmwcOkqmA8Cw3vIl3kkUZNrvZP2iX2zQYhmqVaYZIqwQ9fbHKlXS+GdQOJG
+	 FQooHvXM+7NZ5Ttoi5VMkZyi4zDa4AJ4ud782Tmo7QVyhBSY0qLJOKhtJrmz9jGyV+IzgRWEzYDZ
+	 qP3WP1NEm4PknGBATr3Z2fpB1YHtHpGXAvW7sSG0NiQ4pTEN/HYUGj32rCoNDtt6AO6tffyNYlUQ
+	 V2xbMTbMCD71XdCtFnu8j7Qi8yxzfTtrW49EJFdB7mJzHVgQpeBFQa9LBNkfpNRTIoP5kSEAinJc
+	 yEt3HOUjluht64z423AD7ImngMHQhtnMK0xYOrzmqsLwhp8UN5xUQpIftt37D6993z+lmlGtXzns
+	 QsEIuJjTs7b+IVqpUCDAVVx4TenSpKk1Jl+gdToWon7GvnrdHQDz0ZvHwnUXSEkSXce2L/j6XgRE
+	 LAeoj5kt1eh7o5DKp9A7OkCJPq9ErjtD+IE9XNDqY+I67Anj6UEfwOgEQc1hS+3bORoAreeNpbqE
+	 ctv/8vkNBMzrrrAKghk4uUr3F6ICCgPn6ZrCFitXCISMTNeP4EDtBUnkgPHPYK5wlLc3POubLKPu
+	 JdGcypGhMXV/8dYDOxEYYrA7IGQzQYwkC3+DrJCxmB2bXfq5Q7L65IKbfJLnrp3pZG1YYyMzUuXZ
+	 sGUpXFAGAh5xnQcjY6n/R+F85iGNAZnSYbku1aG3Nly6EE1Vdtm7Ffexd7i5lu6kimrPBCi1qtND
+	 gbBp8W+v0YBwfYN19B8+zZES5IuOjft++974otkwQW3BiWwydc0VCVbLQ5zYirvsa5iXxQU/w9uF
+	 TJhxZW92h0OzVpk3cNjPbSmWVHkLgeIPJB7SwWflqx+nApxRx0VdZl6OnhV9NehAfHXxpszMyImA
+	 trO4K4lvTKZW+HcA8Y8TFV238w05FXBeStVJsWPrnkgej5dBhaH/w7BaktVSqUoSx2v7VLZqedKp
+	 1H8qYi
 X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Jingyi Sun <1045704958@qq.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ben Segall <bsegall@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] perf/core: avoid 32-bit overflow in perf_mux_hrtimer_interval_ipi()
-Date: Sun, 13 Dec 2026 12:10:43 +0800
-X-OQ-MSGID: <20261213041043.29747-1-1045704958@qq.com>
+Subject: [PATCH] clk: rockchip: avoid 32-bit overflow in fractional PLL rate calculation
+Date: Sun, 13 Dec 2026 12:11:05 +0800
+X-OQ-MSGID: <20261213041105.29764-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -91,39 +86,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In perf_mux_hrtimer_interval_ipi(), ms is typed as int and NSEC_PER_MSEC
-is 1000000L.  On 32-bit architectures, NSEC_PER_MSEC * ms is evaluated in
-signed 32-bit arithmetic before being passed to ns_to_ktime().
+In both rockchip_rk3036_pll_recalc_rate() and
+rockchip_rk3399_pll_recalc_rate(), prate is an unsigned long (typically
+24 MHz) and cur.frac is a 24-bit unsigned integer (up to 16,777,215).
+On 32-bit ARM platforms (such as RK3036, RK3228, and RV1108), computing
+"prate * cur.frac" without a 64-bit cast performs 32-bit multiplication
+before assigning to u64 frac_rate64.
 
-Because perf_event_mux_interval_ms_store() accepts any positive int from
-sysfs, writing any value >= 2148 (~2.15 seconds) overflows signed 32-bit
-long (e.g. 3000 ms becomes -1,294,967,296 ns) and installs a negative
-hrtimer interval.
+Whenever cur.frac >= 179 (at prate = 24 MHz), the product exceeds
+UINT_MAX and silently truncates before the subsequent do_div() and
+">> 24" shift.  For example, cur.frac = 2^23 (0.5 fractional step) gives
+24,000,000 * 8,388,608 = 0 mod 2^32, dropping the entire 12 MHz
+fractional component.
 
-Store pmu->hrtimer_interval_ms in a u64 before multiplying by
-NSEC_PER_MSEC, matching perf_mux_hrtimer_init() just above.
+Cast prate to u64 before multiplying by cur.frac, matching the 64-bit
+cast already used in rockchip_rk3588_pll_recalc_rate().
 
-Fixes: 3bbd85b2f67a ("perf: Fix racy update of cpc->hrtimer_interval")
+Fixes: 9c4d6e55377b ("clk: rockchip: add new pll-type for rk3036 and similar socs")
+Fixes: b40baccd236a ("clk: rockchip: add new pll-type for rk3399 and similar socs")
 Cc: stable@vger.kernel.org
 
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/clk/rockchip/clk-pll.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index e870f12c3ad8..76ed0a082b06 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -1346,7 +1346,7 @@ static int perf_mux_hrtimer_interval_ipi(void *arg)
- {
- 	struct pmu *pmu = arg;
- 	struct perf_cpu_pmu_context *cpc = this_cpc(pmu);
--	int ms = pmu->hrtimer_interval_ms;
-+	u64 ms = pmu->hrtimer_interval_ms;
+diff --git a/drivers/clk/rockchip/clk-pll.c b/drivers/clk/rockchip/clk-pll.c
+index 7204b09243d4..fe75e469bc1c 100644
+--- a/drivers/clk/rockchip/clk-pll.c
++++ b/drivers/clk/rockchip/clk-pll.c
+@@ -180,7 +180,7 @@ static unsigned long rockchip_rk3036_pll_recalc_rate(struct clk_hw *hw,
  
- 	cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * ms);
- 	return perf_mux_hrtimer_restart(cpc);
+ 	if (cur.dsmpd == 0) {
+ 		/* fractional mode */
+-		u64 frac_rate64 = prate * cur.frac;
++		u64 frac_rate64 = (u64)prate * cur.frac;
+ 
+ 		do_div(frac_rate64, cur.refdiv);
+ 		rate64 += frac_rate64 >> 24;
+@@ -664,7 +664,7 @@ static unsigned long rockchip_rk3399_pll_recalc_rate(struct clk_hw *hw,
+ 
+ 	if (cur.dsmpd == 0) {
+ 		/* fractional mode */
+-		u64 frac_rate64 = prate * cur.frac;
++		u64 frac_rate64 = (u64)prate * cur.frac;
+ 
+ 		do_div(frac_rate64, cur.refdiv);
+ 		rate64 += frac_rate64 >> 24;
 -- 
 2.43.0
 
