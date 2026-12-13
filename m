@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135613;
-	b=lNJLy96aW5UGDYDiQPeOU8qIFQ/ov5KAbxtO0SFjT7nrDSUXWai4h5pzjjvB+y2ma36x
-	 WbKOkCQsbwOOMLKWDZkDzrWq7BB+ZrfdTdbShSqrttM3sfX3W1ijW09/2TUACfnDNRZRx
-	 LlT1fXYYdD7KSfSGty47Bxt7WB11YBS9Y0EaAJFYeBhsKmt8AmDyspV6XJmc7yL5QIoqS
-	 fvYKLkaX/kaNBeqhgsTCYWiADY1AxRJU9JGTBk5Fpqnb+eO1SgEgreT2Q91RdDVvywvDU
-	 0t+S43EZF54qC2bs9qyBayCk+Md4PxJju3dbqhRcP3k7XzV/f1kLHyX/9MhpM+c68Sg==
+	t=1797136664;
+	b=XjwxRybnEPUE2eM0wfEG+myYgr7ZYiTM+gHqa9ugoL32+mAhRVUmBj+725vzkTZb/nJ3
+	 PabEaTQuWtqSRbLEmKuSU18Q2e1z2wU6Cwm+z/y/Y01lUhbGQZRK8a5MMqSt8PvPLFgXY
+	 x9YHknZXPnzCoYCB1mQ4h/kjUon4fMvfBQfXnprr+L9MI37drc4EFtZlHHmDlfq0ni+L6
+	 /Y5YpzpqDIEyN63w5BZosP8+ohApTXIlldsH+WP3TGdDq4vS2OI0aC4uVF0eaFXfwMw4r
+	 38OXhFlgfjVovR13shw7FQLoMNXWlTXJzehQGYrjc+e/xiH4lut80OfoAWcwTetiXag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135613;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
-	b=AC7ryX7Gpj9kfzuQRGwiIOzFIeFCPS2WL0pK0ufxvvv09inzx9bNimkqEMeYyX3I1LPe
-	 vt5vS1F+JdBoaEaXF3w9b9rAujTGmAGLVU6MswMwtA5Gn6eOd8wygVKWWRJ1AuWBS3iZr
-	 Ck8SpSBPqk3Eb5UUBMl7+2JFc27U5wc/1aG9hNGMYtEujhjuiytGZU1hPhcGzljSBFBSm
-	 bYDtxp4XugXlrRVsO/SZ4G9ObBKgBZYbF2v5k3DTVzJzQRTV7A8UqJf8ZZvKXsyFa4xRx
-	 pNbEyvavzypIMhLoa163Ua2+pNSZDUpT0vsWmm72UUpPDemb+ya4vITxkz7Q5UsCKpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136664;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
+	b=B6TgG4uOoHOYdkFO2+pydvEcawmZTow/PUORA2ie7HZ57p9iAIl6l/MyMAcBdYWWT+Cx
+	 ZtOSaYEvkhcwWTNG54ojERVhDkLnzOwJ+I19zwRz2XAkuU4CNSxTW9AEUn2Bw/iB/nYxL
+	 9pP7US4Yo7vQoNooEkLimwVhrGEdtONjqgIimcAL+RhxynTC+j+03Spbheaig0xtv4WJB
+	 RIb182fz5RJyJXd6zsWZFN+kOUyMkSAjAZkaX0kpRIueTGLjrZ3Do2A3LnzKLgO+e8RTr
+	 izF45J0vGUo2fHK9w7rlSTS4Go3jGne1EC5y9C2YgXmicBIK0Jc056nHJvlIYOOhqHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=BCZ5WGHK;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BE606A31D;
-	Sun, 13 Dec 2026 04:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91EC606A31D;
+	Sun, 13 Dec 2026 04:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C791F00936;
-	Sun, 13 Dec 2026 04:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797135613;
-	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nfXM7cAHv6Jykp6rayzun9okhATGlhMVEve+MLsWqX0YVq6B93w+ZwXEiTtcowCdO
-	 afwBZGzb4nz4vOU9Ht73RXZ6piDAxLnjFRTdldMTd+WBe0vpWs/jUo4pjaONSGj1H/
-	 1DwRe0sRg6jG7lsgqQmBk7wmJpUnK0VAJ8XIGaZP9bWXFblEcfP9Sik+hkSI2om7jd
-	 mmQ2Y18JlHtdwEkFbCymfeLYl2jnPGIT96IJ3wy35CGkST+sgMfWUpT7iMBAFV2L1W
-	 tP066thoNKH7mCAVUsJqd5sYrz5iUDXzYsZE94i1HqmsknoURFqVgvdFIUtAWG3sGX
-	 b6zi/V9eZkT8A==
-Subject:
- Re: [PATCH net] net: ucc_geth: init priv fields before register_netdev
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
- maxime.chevallier@bootlin.com, horms@kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Sun, 13 Dec 2026 04:20:11 +0000
-Message-ID: <179713561197.3136.7415583933669808796@kernel.org>
-In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=BCZ5WGHK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1797136633;
+	bh=PDT5s2Nwjw1ka9qkeaFW7/vCUFyC2eiPFktqYvCZxXI=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=BCZ5WGHKRa3ehdLOgZWMcLvWnjGl0Fe5fK3Hrx9IgKuqQ05R+1WPZ5UuL+nxm+xl0
+	 BZyN6R8z27LEdPRrM2ibfNdv62pddSoiGdKyE0wadhQWyFtWlkahuuwyfkfR9q8AMb
+	 kBbY80jEy7X3rhfDrKdUu7boV0/g7rEZ66RVy/dk=
+X-QQ-mid: esmtpgz14t1797136620t3c7957be
+X-QQ-Originating-IP: Zq79HjFRpYqa4lAf0QyAQC5b6W0gpNN4g9Mqag3PrSc=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 13 Dec 2026 12:36:56 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 4288684177962097812
+EX-QQ-RecipientCnt: 15
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mary Guillemard <mary@mary.zone>,
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	James Jones <jajones@nvidia.com>,
+	nouveau@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/nouveau/vmm: fix nouveau_mem OOB read in nouveau_vma_new
+Date: Sun, 13 Dec 2026 12:36:49 +0800
+Message-ID: <261CA08244DF814A+20261213043649.2957865-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,199 +79,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: MACXe2l6e7j9UDhcArcCEfG1untC9HwJ85SAOGe/OZReH95ifsTQAM1P
+	Xj9QaAq6iOsOPBNs3erQcPk1TILns6xhwMkHH/EDTwFFLL8ZgivO9viN/V/seib6dx9aGSf
+	//Su14YQPci95RwhihI2vnZ0MR/X7G3d0Rf7cDu+qPQiu1m22avYCdUq//j4M9nkn5qKWl9
+	cWhfZt5IoMIF1CuBroFqYzoNFY+3iHXiLmrbtbFy7EXNtlHmu56hedd1mpybHu53Dt4D9hF
+	D27Urkv6k2w5MsTHXAPkX7nNbVPYWTueeTfA2yGYuu0QJG4YBUhPa3E/RJhwiygj6uhBnCp
+	GWzqJhpyTnZZuZ+EoZks3jc4i/zUqCDql6ia7hHyPQhc1rxsloeVpJLBSyGtN8dCUxNMigl
+	5I4MvkjPX+KgOnW3otgX/fVGRs8BgdGRaxP07VfSkPoGoUSUTXr7oDz9GSjM4CPU8BZ81PS
+	MbqdGXZzZGqcNjcO+iUw2K0Olerj3SPjAeGfYdC2Zw5Y6krvZGAIqEmL8v6VZp2pOdWNSzZ
+	NcobiJ/nzBUNdUb4Vwm0RnqHidl7+Mjsw8MOMvE5VmjRhCQocCaFd1FpZWpaX6zHkyuYkNA
+	KRj53Ne5TmyCj6EZcMMkzspqPmTmvVvE7Y7DSTY+zOItRp9qxKN7Zz6hwjcJuqmo12/wCii
+	0HUuDAI6hB6up8adI36jfECkkzLmzur/2EBWAuk5Gswl0yTCrXCfwg9avR7zEFOaXGykZRA
+	7KvC0AxQ6NO7Pk/sXcvrkru2p4xK42U57cNNZDrt59iEow7eFHWuDCHciHxRiqWzj8a5gK0
+	xRyhB4DjZN5+s/Nhu/eCZ0fovHOfDPq19kUxDQ7xwsdGyid10pbJMaOdpcZZX15tPA54BQw
+	Y3D/nBP1OmeHtTSq3nbAfzJWXdy5es0lxc6Ygo+BFgD84umJNlkLJada1yEhpahDWD56hOB
+	ZmbB07s6qjYyXRhkMXaRtiuF1Yq+BBVIbe+EBmby02vp6JnqSpqwGR9bd06oPrN3MlNpkJR
+	jtdZFOsTmP3NKh3KspQqE44w229BBIyJ362bn0bkJbRfCVJOBgZFlT5sw6nlw6kyciQ4oJ1
+	A==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+In nouveau_vma_new(), nvbo->bo.resource is cast via nouveau_mem()
+*unconditionally*. When a BO is in TTM_PL_SYSTEM (e.g. a legacy GEM BO
+created without VRAM/GART domains, or an evicted BO opened by another
+client), the if check skips the immediate map, but the else branch still
+reads mem->mem.page and mem->mem.size. Since TTM_PL_SYSTEM is backed
+only by a struct ttm_resource rather than struct nouveau_mem, this reads
+past the resource and triggers OOB or UAF reports.
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+Only cast nvbo->bo.resource with nouveau_mem() when bo.resource is
+non-NULL and mem_type != TTM_PL_SYSTEM, and pass nvbo->page and
+nvbo->bo.base.size to nvif_vmm_get(..., PTES, ...) in the else branch.
+This matches nouveau_bo_vma_add() before 24e8375b1bfd, where VMA
+allocation always used nvbo->page and the BO size, touching mem
+only when mem_type != TTM_PL_SYSTEM and mem->mem.page == nvbo->page.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 24e8375b1bfd ("drm/nouveau: separate constant-va tracking from nvkm vma structure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+Found during fuzzing with a tool built on top of Syzkaller.
+We mannually wrote PoC and tested the bug is still present
+in the latest nouveau code and confirmed the fix is valid.
 
-- [Medium] The patch moves the private-field assignments ahead of
-  devm_register_netdev(), but ucc_geth_probe() still initializes netdev…
+BUG: KASAN: use-after-free in nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
+Read of size 1 at addr ffff88812039a021 by task syz.0.39/9775
 
-Pre-existing issues:
-- [High] ucc_geth registers its netdev with devm_register_netdev(), so
-  unregister_netdev() runs only from devres_release_all(), after probe…
-- [High] uec_get_regs() in
-  drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads ugeth->ug_regs…
+CPU: 0 UID: 0 PID: 9775 Comm: syz.0.39 Not tainted 7.1.0 #47 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0xa2/0xe0 mm/kasan/report.c:595
+ nouveau_vma_new+0x9da/0xa40 drivers/gpu/drm/nouveau/nouveau_vmm.c:109
+ nouveau_gem_object_open+0x49a/0x620 drivers/gpu/drm/nouveau/nouveau_gem.c:127
+ drm_gem_handle_create_tail+0x2d1/0x490 drivers/gpu/drm/drm_gem.c:515
+ nouveau_gem_ioctl_new+0x1cb/0x3a0 drivers/gpu/drm/nouveau/nouveau_gem.c:358
+ drm_ioctl_kernel+0x2cc/0x380 drivers/gpu/drm/drm_ioctl.c:805
+ drm_ioctl+0x6cf/0xba0 drivers/gpu/drm/drm_ioctl.c:902
+ nouveau_drm_ioctl+0x146/0x210 drivers/gpu/drm/nouveau/nouveau_drm.c:1338
+ vfs_ioctl fs/ioctl.c:51 [inline]
+ __do_sys_ioctl fs/ioctl.c:597 [inline]
+ __se_sys_ioctl+0x101/0x170 fs/ioctl.c:583
+ do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+ do_syscall_64+0x136/0x4c0 arch/x86/entry/syscall_64.c:94
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f2f6a9a710d
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f2f6b8f2018 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f2f6ac35fa0 RCX: 00007f2f6a9a710d
+RDX: 0000200000000340 RSI: 00000000c0306480 RDI: 0000000000000003
+RBP: 00007f2f6aa4ecaf R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f2f6ac36038 R14: 00007f2f6ac35fa0 R15: 00007ffc02097ab0
+ </TASK>
 
---
+ drivers/gpu/drm/nouveau/nouveau_vmm.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-net: ucc_geth: init priv fields before register_netdev
-
-This patch moves the ugeth->ug_info, ugeth->dev, ugeth->ndev and
-ugeth->node assignments in ucc_geth_probe() to before
-devm_register_netdev(). The goal is to stop ethtool callbacks such as
-uec_get_ringparam() from seeing a NULL ug_info once the netdev is
-visible.
-
-> diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
-> index 7af4b5e3f38ea..0e4427b30c95f 100644
-> --- a/drivers/net/ethernet/freescale/ucc_geth.c
-> +++ b/drivers/net/ethernet/freescale/ucc_geth.c
-> @@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
->  
->  	ugeth->phylink = phylink;
->  
-> +	ugeth->ug_info = ug_info;
-> +	ugeth->dev = device;
-> +	ugeth->ndev = dev;
-> +	ugeth->node = np;
-> +
->  	err = devm_register_netdev(&ofdev->dev, dev);
-
-[Severity: Medium]
-With the assignments moved, ucc_geth_probe() still initializes netdev state
-after the device is published. of_get_ethdev_address() runs after
-devm_register_netdev() has returned:
-
-ucc_geth_probe()
-    devm_register_netdev(&ofdev->dev, dev);
-    ...
-    of_get_ethdev_address(np, dev);
-        eth_hw_addr_set()
-            dev_addr_mod()
-                rb_erase(&ha->node, &dev->dev_addrs.tree);
-                memcpy(&ha->addr[offset], addr, len);
-                memcpy(&dev->dev_addr_shadow[offset], addr, len);
-                __hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len);
-
-This runs without RTNL or dev_addr_sem held.
-
-A concurrent SIOCSIFHWADDR or RTM_SETLINK IFLA_ADDRESS takes both locks and
-goes through ucc_geth_set_mac_addr()->eth_hw_addr_set()->dev_addr_mod() on
-the same dev_addrs tree.
-
-Can these two updates interleave and trigger the WARN in dev_addr_check()
-or __hw_addr_insert(), or corrupt dev->dev_addrs.tree?
-
-The commit message also says:
-
-  The ndo_open path cannot reach the uninitialized fields before the MAC
-  is written, because eth_validate_addr() rejects the all-zero address
-
-Does this still hold once userspace has set a valid MAC in this window?
-With this patch ucc_geth_open() can succeed there, because ugeth->dev is
-now set and this call no longer faults:
-
-    err = phylink_of_phy_connect(ugeth->phylink, ugeth->dev->of_node, 0);
-
-ucc_geth_init_mac() would then program MACSTNADDR1/2 from the user's
-address. After that, probe overwrites dev->dev_addr with the DT/nvmem MAC,
-without going through ndo_set_mac_address and without NETDEV_CHANGEADDR.
-
-Wouldn't the hardware then keep filtering on the old address while the
-kernel reports the new one?
-
-The RTM_NEWLINK and uevent sent at registration also advertise
-00:00:00:00:00:00, and nothing is sent after the MAC is written.
-
-Could of_get_ethdev_address() and its -EPROBE_DEFER check move before
-devm_register_netdev() as well, so that registration is the last step of
-probe that can fail? That would also remove the phylink_destroy() unwind
-that currently runs after registration.
-
->  	if (err) {
->  		if (netif_msg_probe(ugeth))
-> @@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
->  	if (err == -EPROBE_DEFER)
->  		goto err_destroy_phylink;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but it
-sits right next to the reordered lines. The netdev is registered with
-devm_register_netdev(), so unregister_netdev() only runs from devres. That
-happens after probe fails or after ucc_geth_remove() returns.
-
-If of_get_ethdev_address() returns -EPROBE_DEFER (for example passed on
-from the nvmem MAC provider), this goto runs:
-
-err_destroy_phylink:
-	phylink_destroy(phylink);
-err_put_tbi:
-	of_node_put(ug_info->tbi_node);
-
-while the netdev is still registered. ugeth->phylink is left pointing at
-the memory that phylink_destroy() freed with kfree(pl) until devres
-unregisters the device.
-
-In that window, can unprivileged ethtool getters pass the freed phylink to
-phylink_ethtool_*()? Examples are ETHTOOL_GLINKSETTINGS
-(uec_get_ksettings()), ETHTOOL_GPAUSEPARAM (uec_get_pauseparam()) and
-get_wol.
-
-The remove path seems to have the same ordering problem:
-
-static void ucc_geth_remove(struct platform_device* ofdev)
-{
-	...
-	ucc_geth_memclean(ugeth);
-	phylink_destroy(ugeth->phylink);
-	of_node_put(ugeth->ug_info->tbi_node);
-}
-
-ucc_geth_memclean() frees the TX/RX rings and skbs and the MURAM. It
-ucc_fast_free()s uccf and sets it to NULL, and it iounmaps ug_regs. If the
-interface is up, TX, NAPI and the IRQ handler can keep running against the
-freed rings until devres runs.
-
-Devres then does:
-
-unregister_netdev()
-  dev_close()
-    ucc_geth_close()
-      ucc_geth_stop()
-        phylink_stop(ugeth->phylink)      <- phylink already freed
-        ugeth_disable()
-          uccf->enabled_tx                <- uccf is NULL
-      phylink_disconnect_phy(ugeth->phylink)
-
-Does unbind or rmmod of an interface that is up end in a use-after-free
-followed by a NULL pointer dereference here?
-
-This ordering appears to come from the devm_register_netdev conversion
-(85d05befbbfc) and the phylink conversion (53036aa8d031).
-
-Moving of_get_ethdev_address() and its -EPROBE_DEFER check before
-devm_register_netdev() would address the probe side. Unregistering the
-netdev before teardown in ucc_geth_remove() would address the remove side.
-
-[ ... ]
-
-[Severity: High]
-This isn't a bug introduced by this patch, but uec_get_regs() in
-drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads through
-ugeth->ug_regs without checking it for NULL:
-
-	u32 __iomem *ug_regs = (u32 __iomem *)ugeth->ug_regs;
-	u32 *buff = p;
-
-	for (i = 0; i < sizeof(struct ucc_geth) / sizeof(u32); i++)
-		buff[i] = in_be32(&ug_regs[i]);
-
-ug_regs is only mapped in ucc_struct_init(). That is reached from
-ucc_geth_init_mac() via ucc_geth_open(), ucc_geth_resume() and
-ucc_geth_timeout_work(), never from probe. ucc_geth_memclean() unmaps it
-and sets it back to NULL on every stop.
-
-Can ethtool -d (ETHTOOL_GREGS) on an interface that is registered but not
-open oops here while RTNL is held? ethtool_get_regs() calls
-ops->get_regs() without checking netif_running(). This covers both the
-time between probe and the first open and any time after an ifdown.
-
-uec_get_ethtool_stats() in the same file already handles a NULL ug_regs:
-
-	if (ugeth->ug_regs)
-		base = (u32 __iomem *)&ugeth->ug_regs->tx64;
-	else
-		base = NULL;
-
-Should uec_get_regs() have a similar check?
-
+diff --git a/drivers/gpu/drm/nouveau/nouveau_vmm.c b/drivers/gpu/drm/nouveau/nouveau_vmm.c
+index 5812f27bfecf..12775515ef24 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_vmm.c
++++ b/drivers/gpu/drm/nouveau/nouveau_vmm.c
+@@ -77,7 +77,7 @@ int
+ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 		struct nouveau_vma **pvma)
+ {
+-	struct nouveau_mem *mem = nouveau_mem(nvbo->bo.resource);
++	struct nouveau_mem *mem = NULL;
+ 	struct nouveau_vma *vma;
+ 	struct nvif_vma tmp;
+ 	int ret;
+@@ -96,8 +96,11 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 	vma->fence = NULL;
+ 	list_add_tail(&vma->head, &nvbo->vma_list);
+ 
+-	if (nvbo->bo.resource->mem_type != TTM_PL_SYSTEM &&
+-	    mem->mem.page == nvbo->page) {
++	if (nvbo->bo.resource &&
++	    nvbo->bo.resource->mem_type != TTM_PL_SYSTEM)
++		mem = nouveau_mem(nvbo->bo.resource);
++
++	if (mem && mem->mem.page == nvbo->page) {
+ 		ret = nvif_vmm_get(&vmm->vmm, LAZY, false, mem->mem.page, 0,
+ 				   mem->mem.size, &tmp);
+ 		if (ret)
+@@ -106,8 +109,8 @@ nouveau_vma_new(struct nouveau_bo *nvbo, struct nouveau_vmm *vmm,
+ 		vma->addr = tmp.addr;
+ 		ret = nouveau_vma_map(vma, mem);
+ 	} else {
+-		ret = nvif_vmm_get(&vmm->vmm, PTES, false, mem->mem.page, 0,
+-				   mem->mem.size, &tmp);
++		ret = nvif_vmm_get(&vmm->vmm, PTES, false, nvbo->page, 0,
++				   nvbo->bo.base.size, &tmp);
+ 		if (ret)
+ 			goto done;
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212041819.2913099-1-yuanfuxie%40stu.pku.edu.cn
+2.43.0
