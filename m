@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797199417;
-	b=N99d8G8asGEeaqKZ5PODIr93yX93Vaiyjl0+aPkHc3gSlAwG8hgWACiK/IzzhxyQbUPI
-	 liBwiDzfE5r1xvcxbsiHIr8DepmjF82HDh5eWwvHTW4KeSDx3M2SL6I9zrmv0aJocr2UH
-	 WKZ546CF34kcb1jIGS+ThW1MdjTl80PyMwK1vIDPChBqm4PW6byXoCsDFraxvezlfr4YS
-	 Z6vv+VKsZln5EoGyVJPp+fxzgOZuBmobSi6ffvKBSCPUNGrf+7kJE0dSIecRXZUxET3Ot
-	 vf5BGkBFy3bbWnPSDPZQ3qCBMcxBXGENU4y9SAlnV8fxE+PSxmlRk6nxx7K6OXMDRhQ==
+	t=1797199419;
+	b=Q26YJHX40S9cxkPdkpKwRYa81ri1zWly8B7ElOmCJFDcyQfEKOQV8sa8tLkdNB6Uy5RV
+	 MhQrrvVsQdCzo/bIMjunV/4UmVZmVsfTmXxCcKBuvM3+E20SdaOTvpXWvO+qPKBmHcYuA
+	 VByGD/CBX2jBxSgftdlB8UVC6tahKF5x1YbNrbN3XFquptBExCA3Oeve3lrfUQaqkI0dS
+	 154U9qsc1IAYHYqvEWshKyMxRPk+GL/G+9fhmRy5kobwWRHGAkuW9KIFnhCRQAw4t3Y3O
+	 lWPkFeGKqwLn01eIWMgQT4nL5q8Q0lkFM2vQNs//xJPW3dzZ+t3CEWRJ7Ol45sTQFrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797199417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ErGRyGmeiiTyLh1M78DA5G3fEVfK0lhAV35h7JoFzww=;
-	b=hyQw1Fo26YoSSXcvC1JcZFrxYkF+H2BZtjUWiZhvUQ5NFQ6x+kzMuuDJ6K180/T63uIB
-	 MbyP+YcHgWAGLdLu1V2urBZRUTtaqpBi+szouBBZrPtYCDzHvbwGVm9pVPe/R+nKit5C6
-	 r17kZCbEPE8U/NzovKSidHoQfPc8A0ilx07WMavd39XXqgmK3hyKy+sEXzKnPQWOvjmfj
-	 bBXdE6t34riRe5HUiSDXF74c0OG0wtEWg+Z26Hy8SPkWZfDyArnz8N9NyyKu6f8hvDrjB
-	 7Xu3ISX7NneFtzbb6SbdExwvxSPzh/hZvMqCid6Tw1V+0DXMvwQqkX9jDcinJ+4SUVg==
+	bh=DVsjZ8Ar4SkWcBTCaGpOT8GAOb0TpoRp+lIYPa7tPvQ=;
+	b=avHKR6mxNR70iowiS42/XwAnjR44xHzc3JXA+W+QtbIL6WrkPv9d5UqBHJpieNEyz24q
+	 0VTR9LUHPmzrCGuMW05JFZu5PFySKq597pJZS0GTbQ5OVtN+J4R1+wcUEvPot4P1yYY1g
+	 8cmr639ftXk+BfnldhfA/EFeYnKi0SeX9OTVVpQRrfHdz6+NRwMXUP7bNTjIQh1lbHsmS
+	 FDP32vN3MuKD+vB8JkI2BUHjV1vrvJc6POhoDyESmk61/ewxE9PMa7DvuNKW5mDpSryvJ
+	 8k6+DNMJwWMBOBMTkotCOxMBMBYtMPB4cDKjqH0uDRH93yN3X1jZZOgNwTiOqmayAgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=r2gkn01n;
-	arc=none smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pLrCArsc;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22523606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22523606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4312606A327
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4312606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=r2gkn01n
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71ac798b8bbso1690193eaf.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:03:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pLrCArsc
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-847ac7ccd85so2508626a34.3
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 14:03:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797199416; x=1797804216; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797199417; x=1797804217; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ErGRyGmeiiTyLh1M78DA5G3fEVfK0lhAV35h7JoFzww=;
-        b=r2gkn01nDH5/TNRrhPB5GZZepMcTfbLngce+6Ca/ZSrQxeAbJ3qj2XeXqHWQlEDTp4
-         R5giOxjWJlCViMCwld73yM7thePdsvCGKMSBstl+BjnTBMTXH6VnlRikMYhdJRfSncnT
-         JfYUn4TCKwUGx9zHuF23jR2nTXQOUmu1JGcJy54KfgBIokICOKEsrX7JCua8pomVL+Uj
-         ZkrVc6XZFTT0YuY9H61No5WtetxeFPkwmx7XRwfkAM2SCcoVPkxkZaQlyNsp+PaqzAka
-         012BNQ/yXojCQBMuLn9VOIjDqGpTk74aLsaXqvlTFTMMbDi1OpCCIW/G6D4a7+avw4Ui
-         AZpw==
+        bh=DVsjZ8Ar4SkWcBTCaGpOT8GAOb0TpoRp+lIYPa7tPvQ=;
+        b=pLrCArscxN5pyhOEqrOIR20NZGiNaT/8IW/VkW47LGkCK2tmx1sbjxGnEsvCSf0bDS
+         dqPhCdJjE9cyX4m+LuGFssI/qLhbcCj7Osv22+c+mzomdIF62hhTrsGu1sEKXVboJIxY
+         UtbOqGm5wTTisTzaV+Rs3vdXknIUt7r0O4cy1W5ddygQoZlaI9J/oIHpU2l1VlUfRRJc
+         pbdzzu3EcRiGdFSFXqexXHxvpbE40y85LYEgLwmQ2TynZDVQ8uQYQ4XX01wjww1OlStS
+         QX7+hqofUVN3a63oxBb9zS7tbAZl4u9osu+biin8ZFno2MriY/OO6Nt71/usL+hmcdc4
+         KN5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797199416; x=1797804216;
+        d=1e100.net; s=20260707; t=1797199417; x=1797804217;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ErGRyGmeiiTyLh1M78DA5G3fEVfK0lhAV35h7JoFzww=;
-        b=UNmDKxH5gsRmtlOGHORR/Pp5eQt/+GDmMY1PUK0N3ow6VJSv86eg2RJTXCEFpLATW+
-         Mn+8goa5a/5rIZAj9z1KBKTBVVxzdXWwUx1+++oEymkpZWTktBG+nZSJZFvMiwktO+B7
-         bNdy8coLv3yDTdp9hPWqfLnVVEwQ1B56OJdqcMB1Un8G2JMprNCSThIMrE+1uLxGW68B
-         zyb/1q5ktLlimlIT2pR3DbGGqWCRR0uGzzXhb7qChscAZPIQIl7Z5/iGMQupELsSxMnW
-         /Uu+0TfC06m5QxzrbvmiBpeR6Bgp6yq4CpBdTBSl5GUDHMF/Mn+Fjum4GL603DMFwfq4
-         FSDg==
-X-Gm-Message-State: APuU4Z9m3KwTV7Ut9UZNV2ByQui5KGEs5rDmdarO1gM4diP8jA+66YWn
-	vYFlFflRk6rb2Vi0t0GMllFjriOU35BFAv8EkiEfKFH0mFzPicnFiHxYyyBDPGTJqkcfB7vujVn
-	6wcP6lFA=
-X-Gm-Gg: AZFdTZfrrn8jQstcGEhxjWhOekU9mZXm0j1RrHWzjhHOrsb/upbXt9CjP6OGRvAPuAt
-	+Mufy6QHkrBnw8sn1dSmKrDrEtW9B4ZefX2cHdkaleE8E1BSVn0VvSmlqSUsMDyOZXjm0voAjyP
-	TzrWIq0XyL3Bo6e0pGXXHRLIdn6CednW/j1Y54KAr9dbJxkr/6G3RIrBCB9v17E+24FUued2YAE
-	m0I4TU44GVi4KkM82Gz5cyZVqaUMFQS97lIK7tNPNOlw+oaHUUhoBVXcWyzJMG27tjS6hGOlESl
-	n5r0ogQwlrgV7+K0CGZC9uoBrB8zLk5XorRUj0ryd1fGRd9f/GMcIJM6n0XnSpU/7ktArW0e169
-	6OGsyQleIn5UEyuXNdsx6omrY/gk9WDpJ/CORFm5oSdQ3AbJW23hBhXL5lJGmZWbG8HADGKIgsi
-	W0xsqC0sIK9oKU+d/yQI0u8DUlOka+Bhz5y/BpzJ9tEl/sqtG8hLrZDm+Ifg8pkxF49DI+clCNB
-	dEC0/dbRyppy9U3mfCYWhjXHYx9lauWE4YsQAEVtP6/Xzq9uNraWNVD9oDQIe7wlOVRHwsv8HTj
-	95Mw6Ect9lpUgoeRx4Tc3Yah5pGXaDdoBbwbT3KrybdTpFAgyLbCD8krT901rn4Z3toIAsmb6QV
-	Mamucptfy5fZ2fVok0gU/gARfEj3elfNkwuXQ
-X-Received: by 2002:a4a:ee07:0:b0:71b:c1a8:c5b8 with SMTP id 006d021491bc7-71c623d494amr4357626eaf.49.1797199416149;
-        Sun, 13 Dec 2026 14:03:36 -0800 (PST)
+        bh=DVsjZ8Ar4SkWcBTCaGpOT8GAOb0TpoRp+lIYPa7tPvQ=;
+        b=1CzHbuFDS7OQJqDTqoBoWNgS95/HwliWuTMdj05ZYFYuuK37eE8mSDLUtYgZ9cZ1E7
+         /DDOoVI060aW0m/fTmc4SH26LoWEiv6IvB0apT3GunIo+g0lPoqHRpnHk1oWOWdHQvCR
+         KzblmTMhBqZNOL5pPURFWxd0mdYwdSr3eW9Izv4ZeEzQAk4WzXhjxeoH7Ujxu4STZXh+
+         Wrk2lkjWQ8owzuUaPS0OGFV6D/NLLlYSrKUF0bHiT5nDZUQ2Vhhzw5rBOh53hrA8FQJv
+         lCFQrqSaYLdFUBtAO5aeA0zwoeHshnVldh5EtC6BuYEw/CvV3nOiyO0rRnwyUSbiFxJm
+         8+hQ==
+X-Gm-Message-State: APuU4Z8mLssodk32AGI5pYBmGCTemCeMZADgjRhStxcazG2ZfZV7Y58X
+	zBnXZBJIkPkT1dDrLVyB0XMcJb/tK4/q9gVzqix90EdIX2mff50xLabQCqguXti3KTlSPlXhlDy
+	UDFzXLxo=
+X-Gm-Gg: AZFdTZfxjNjr7ypKCjJYiIlgwpFJJ7MlfwrGTW0W7FgbBqocUoH8+3MyEnzrSizDQ62
+	E7hgCCig7Cmu6zquWTlO+EfQDdb2iJl0AlmVbZpcibS7qKX6Sws4YEP3EKU1N/Jhimw+21shtvu
+	UOpWTIi4dah0JqzJHs+VTw6iuKlzl3zMfusoa5IQxbQNkoYZYrW5ch6VdJofi5G+kAjaD5pkeYU
+	6i6WfUasvoA3I6pDk2t6Hv6pwBc+Xh9W0SBGtZfh/BdUHnKYRJ1zz+g4HP2hEX7wFZyphgH9bMB
+	a52Asf/kzRu6cK3oVmCWUhY41HEOmVfow5OeTlwOw5ENucAJRf6HYhVRGYeIsC6oqS90idCRCZQ
+	R0SDFfC9QZhW37hujpYB2EbINGYD/kMzl5Zq+j43qZjOXCqC7qsq1igUjxShC9DCAbBMLzpemge
+	BLGHiA1EnndErAcpo1Fpme1VIxJSQ97/hD/55PVuXhwTQiZGDKtKH4Uiqn41tago+NoemdXSCyg
+	H/aT3BxPyjDY6x3JQxfuULpzkNQXPfNT5WOx32k5coBBM96P9++bYTESfw0FCzkOJLrhcmW5S//
+	XTVEODgNJWdktZ7TnbTH7K+vgexPjW3hF0J2luAsy1g/wdn5m9QvjdJjvWeAMomUYwh8kAbOuVM
+	GF37rjgrrh38hvRqkcabR2NQ5YZ/4BZFkyIEI
+X-Received: by 2002:a05:6830:2e05:b0:863:7bc2:478 with SMTP id 46e09a7af769-8646f55284bmr9039184a34.3.1797199417633;
+        Sun, 13 Dec 2026 14:03:37 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd10225sm4220173a34.6.2026.12.13.14.03.34
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd10225sm4220173a34.6.2026.12.13.14.03.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 14:03:35 -0800 (PST)
+        Sun, 13 Dec 2026 14:03:36 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 3/5] io_uring/rsrc: export io_check_coalesce_buffer
-Date: Sun, 13 Dec 2026 22:03:27 +0000
-Message-ID: <20261213220329.2620146-4-axboe@kernel.dk>
+Subject: [PATCH 6.12.y 4/5] io_uring: don't vmap single page regions
+Date: Sun, 13 Dec 2026 22:03:28 +0000
+Message-ID: <20261213220329.2620146-5-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261213220329.2620146-1-axboe@kernel.dk>
 References: <20261213220329.2620146-1-axboe@kernel.dk>
@@ -102,119 +102,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Pavel Begunkov <asml.silence@gmail.com>
 
-Commit 7427b0b49ad51304c041ffb8c413f342e148cdea upstream.
+Commit de3b9e2e48190be28473ea84c384bc64931facf7 upstream.
 
-io_try_coalesce_buffer() is a useful helper collecting useful info about
-a set of pages, I want to reuse it for analysing ring/etc. mappings. I
-don't need the entire thing and only interested if it can be coalesced
-into a single page, but that's better than duplicating the parsing.
+When io_check_coalesce_buffer() meets a single page buffer it bails out
+and tells that it can be coalesced. That's fine for registered buffers
+as io_coalesce_buffer() wouldn't change anything, but the region code
+now uses the function to decided on whether to vmap the buffer or not.
 
+Report that a single page buffer is trivially coalescable and let
+io_sqe_buffer_register() to filter them.
+
+Fixes: c4d0ac1c1567 ("io_uring/memmap: optimise single folio regions")
 Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
-Link: https://lore.kernel.org/r/353b447953cd5d34c454a7d909bb6024c391d6e2.1732886067.git.asml.silence@gmail.com
+Link: https://lore.kernel.org/r/cb83e053f318857068447d40c95becebcd8aeced.1733689833.git.asml.silence@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/rsrc.c | 22 ++++++++++++----------
- io_uring/rsrc.h |  4 ++++
- 2 files changed, 16 insertions(+), 10 deletions(-)
+ io_uring/rsrc.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
-index 5a3f3e4e3fa1..d9cddd162a8d 100644
+index d9cddd162a8d..5c6eb332c246 100644
 --- a/io_uring/rsrc.c
 +++ b/io_uring/rsrc.c
-@@ -877,11 +877,12 @@ static int io_buffer_account_pin(struct io_ring_ctx *ctx, struct page **pages,
- 	return ret;
- }
- 
--static bool io_do_coalesce_buffer(struct page ***pages, int *nr_pages,
--				struct io_imu_folio_data *data, int nr_folios)
-+static bool io_coalesce_buffer(struct page ***pages, int *nr_pages,
-+				struct io_imu_folio_data *data)
- {
- 	struct page **page_array = *pages, **new_array = NULL;
- 	int nr_pages_left = *nr_pages, i, j;
-+	int nr_folios = data->nr_folios;
- 
- 	/* Store head pages only*/
- 	new_array = kvmalloc_array(nr_folios, sizeof(struct page *),
-@@ -918,15 +919,14 @@ static bool io_do_coalesce_buffer(struct page ***pages, int *nr_pages,
- 	return true;
- }
- 
--static bool io_try_coalesce_buffer(struct page ***pages, int *nr_pages,
--					 struct io_imu_folio_data *data)
-+bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
-+			      struct io_imu_folio_data *data)
- {
--	struct page **page_array = *pages;
- 	struct folio *folio = page_folio(page_array[0]);
+@@ -926,15 +926,10 @@ bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
  	unsigned int count = 1, nr_folios = 1;
  	int i;
  
--	if (*nr_pages <= 1)
-+	if (nr_pages <= 1)
- 		return false;
- 
+-	if (nr_pages <= 1)
+-		return false;
+-
  	data->nr_pages_mid = folio_nr_pages(folio);
-@@ -939,7 +939,7 @@ static bool io_try_coalesce_buffer(struct page ***pages, int *nr_pages,
+-	if (data->nr_pages_mid == 1)
+-		return false;
+-
+ 	data->folio_shift = folio_shift(folio);
+ 	data->first_folio_page_idx = folio_page_idx(folio, page_array[0]);
++
+ 	/*
  	 * Check if pages are contiguous inside a folio, and all folios have
  	 * the same page count except for the head and tail.
- 	 */
--	for (i = 1; i < *nr_pages; i++) {
-+	for (i = 1; i < nr_pages; i++) {
- 		if (page_folio(page_array[i]) == folio &&
- 			page_array[i] == page_array[i-1] + 1) {
- 			count++;
-@@ -967,7 +967,8 @@ static bool io_try_coalesce_buffer(struct page ***pages, int *nr_pages,
- 	if (nr_folios == 1)
- 		data->nr_pages_head = count;
- 
--	return io_do_coalesce_buffer(pages, nr_pages, data, nr_folios);
-+	data->nr_folios = nr_folios;
-+	return true;
- }
- 
- static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
-@@ -980,7 +981,7 @@ static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
- 	size_t size;
- 	int ret, nr_pages, i;
- 	struct io_imu_folio_data data;
--	bool coalesced;
-+	bool coalesced = false;
- 
- 	*pimu = (struct io_mapped_ubuf *)&dummy_ubuf;
- 	if (!iov->iov_base)
-@@ -996,7 +997,8 @@ static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
+@@ -997,8 +992,10 @@ static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
  	}
  
  	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
--	coalesced = io_try_coalesce_buffer(&pages, &nr_pages, &data);
-+	if (io_check_coalesce_buffer(pages, nr_pages, &data))
-+		coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
+-	if (io_check_coalesce_buffer(pages, nr_pages, &data))
+-		coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
++	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
++		if (data.nr_pages_mid != 1)
++			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
++	}
  
  	imu = kvmalloc(struct_size(imu, bvec, nr_pages), GFP_KERNEL_ACCOUNT);
  	if (!imu)
-diff --git a/io_uring/rsrc.h b/io_uring/rsrc.h
-index 459cf4c6e856..b1c33adb8f90 100644
---- a/io_uring/rsrc.h
-+++ b/io_uring/rsrc.h
-@@ -56,6 +56,7 @@ struct io_imu_folio_data {
- 	/* For non-head/tail folios, has to be fully included */
- 	unsigned int	nr_pages_mid;
- 	unsigned int	folio_shift;
-+	unsigned int	nr_folios;
- 	unsigned long	first_folio_page_idx;
- };
- 
-@@ -85,6 +86,9 @@ int io_register_rsrc_update(struct io_ring_ctx *ctx, void __user *arg,
- int io_register_rsrc(struct io_ring_ctx *ctx, void __user *arg,
- 			unsigned int size, unsigned int type);
- 
-+bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
-+			      struct io_imu_folio_data *data);
-+
- static inline void io_put_rsrc_node(struct io_ring_ctx *ctx, struct io_rsrc_node *node)
- {
- 	lockdep_assert_held(&ctx->uring_lock);
 -- 
 2.55.0
 
