@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174449;
-	b=moOkMzPkhh6qYHJqzTYayPY2E+Xnmy5xE5/Nijv/ywilufa7Gd5FoVeVHZG4cPqw+ill
-	 vw09Tv38QqnM4twYDGU8kHmEjG1TCfHJd1U2TO1LlpIZNhIIXAVJ9cJpvtGHZjEIOPT/A
-	 HjCWtn5AYblh+ApHklah975WtjuX5w6HqGySK7fJQVDPrOGvnxezJGghWAgMZ8YxMHkEK
-	 d37Vy9S+eEHgYVIgVzPo0kZoGeKQi42t6Kxp7kNFLV2Px8ez+JJvT3NWNNCiCgasNucTR
-	 +eWz4vjydeHL5RjmOX3D/gxdtTI1zixCPYwQyxD5+YJDUzr4oEArB7uAtsMf2wwShEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174449;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
-	b=HyqSH1bFhesUxKoFW7Ohisymp+p4BdUTm6AJh4A5Z6Op7KWrghrOdSzeikOwnLHH6SyE
-	 QbuFmAoqnGRGh1eFwb+TuL9jMVEb7ZrcGDGWdCapK8ZuNNoIWYZCvTaZiuc9DaOZbUV2n
-	 +iPUXQcndhF8cuKkXvb4Xf/U9txsnYa6Q0OJqOkMYflaMVdEII+5R5j0/W5Y4pNMaH1DY
-	 hsPkAv3f+aTZuisZjOmygWW83SWsVctNWvSrC9uL+vsE4ec5E1ndwyRqHYURw8+cQoANN
-	 I0upWU2mOEg1xQPH7Yv3lQqdy4O1tFJD/kqsgIPWdvhqSuz+ABaxSBruRLH20li8yIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.54.127.133
-Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797174458;
+	b=pjRz0NJWK6bOwYBchd8RhdLUkRuHaJ0oOwrh9gZ/2+/0lMNf+2mmvDxpUdz5cB0PGhc4
+	 WRwsbfYJOiORDgSiUp9mKsQiPpP40/Xp9S6Lz9rYlsm7lgJB6H8nfsC4BBHXYe0mvAzGn
+	 CU7owzLBygR6UqpCylwc574R0cpqy/YeMWrmWQqqPDYERmk4jbh8b9bW+8mwvpaENnvLv
+	 IVjfLkFkN2uSLTivUryNxBZ4vw6iOXayIKQEbcwTxLYoFt0uWGVY44gs2OFKANuhhHpDv
+	 9CBvi3BPGmqWT3hQqV7gM1qMgMTlP9/nG1wvBGh8hd8S22vSBT9MGrWXXHmbnWaWIMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174458;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	b=t1COVlAsmVUcLXxdvPYRpSGO5dTLf81YRGCD/0HUst7I49tpp0/GOUX4ejSleT2qJmEC
+	 OVoEfGLmfvMcXN7kTT8RD4xA1UJMXHdnGJfISnBw92WoIjHxYA8cEI/6uUpTaFUAOyO2m
+	 6mUe+1s/wbynXkbDL3sHGsYCVVZr+wxbsswMbZaxt+pCKQWBsAgadTcRUSNOoTMz9EA91
+	 Y/C9/1sgpTwsgmDe2I8K6xKrI60jrxa/w3bX4OW1b5+nxgRbMJldnHgdnCxUXzOYwpnfs
+	 erU8McI2FQMSGUCX53bofui8xeolwhulyd8wiLIE+mQmbQ9m0w0dThzXHZhpnU/ssKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQFRBuv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F223606A338;
+	Sun, 13 Dec 2026 15:07:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtQFRBuv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797174457;
+	b=svPpbF83N+/pOcachC9i54WM9WDTlKJaelxlx5RkhjkLdXOqHvFihQeBOPsqIiv8LVS4
+	 wzRnl9WCTXK4EMddLA8aFqUtK1Mxe7LqSwvKhgOrY+fxjqyIdMr1syAbs2hv3h6lIlPPJ
+	 WctSSLJAT7V0k8DpWAeySYFCOexcKnndeLvon+Ccp4OeY1kfr0CahgAOVFmNq9plJ4BQS
+	 wQBEPm5BDoAu4FwbQBYexPil0PBo12ZdCfZAzvb1fR8XgXoh0w9R6XjsPo3PbFWSTNwP0
+	 sI1DhlDqA5VvhYDhUM9AlH75299Gyq6G9yIBunZLyQ1bALMcXkQ0GlGOUz86irF1yBQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797174457;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	b=VPQK50usw/WPAgIxUxbY+wFr5VJr6pxKCxlR6bJ3TmdPvH+IKS0Fl4ESVj9I/kie6Exs
+	 6Ax2+Sr8fn/cHaVw53MO/CXRbGGZUipr1pz/FiSEKMbVl+8Wks5o32v7p9lYHSIBXFygY
+	 E76GDOhOt56rk7M3bXXR66FXRKi3g/GPUB3QoYhEbLk2Mc/QrGJy19yIuYgPu8Zw8lex9
+	 e7P+QxtdEFbTOrDjfJEGJ+uhKW5lzvRy6JvpqobVyAe5PNG05sEpGCHKjBdmMXWmTBbmU
+	 fRGynv8OSCgEknVBzbyjKc0Ler4vZg3q1SQSXkWKMVeLVRnmpU8sUB/poED7LlraR2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35286606A331
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 15:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35286606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [64.118.140.61])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnRVj2YMTz8sWS;
-	Sun, 13 Dec 2026 15:07:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1797174433;
-	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=gb6lhcxEIKRQAy6ZlVmg6es0GajkZva/BrEJ3MqFUbF1nFY1ya3j1iPbnRezE8oWB
-	 iH+rr1/j3MnmLYqpK1SwzTWsdVD1YZ6BxNsGNhLNdyE3/62dAEx5wNnk3XnxSojJRk
-	 NLUK+6iL0AMPJ4fFH8j2/JcqZh/NknG4hS2U1pJfFdGpMzmByC/awU2VeftYuccOMF
-	 TCpplipMYBP0X0O5n5wkkIX5UykVb3TafJNe9zeCLnN7XCTCIXR101KUrwzR4/iWTI
-	 e3V0wDwOwR9o64hTjehWVOFUhVqEncgX3+yUCP3XBqotUOmBCYl1LdppYFlRTnMhHC
-	 wJ35pjADbqHRQ==
-From: eltavine <me@eltavine.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Sun, 13 Dec 2026 23:07:06 +0800
-Message-ID: <20261213150706.13536-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 300141F00936;
+	Sun, 13 Dec 2026 15:07:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797174457;
+	bh=MGjABfbE3Wh5JqV1qk2HpCSCji4P8Wq3IFeH+sUorik=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XtQFRBuvWgCaxY9XrTbkBzCtSZvYtkcKbtYSFx44UgXcYnRT0LizZkiPmXmpB93u0
+	 dfe5Kxkn9CF6EVBWzvGf6r/BrXicCky1VGYUjnrVaxeI+dTaZF6Tpd9rx8VHqtttvH
+	 19stAXrGXMNHiAff6RmuIe17flih6zxHDd2ejJdD5fqDHQ4K9QbyJr3k8MuQJoEjYn
+	 4srWgLhTNR9BG1tvXn7nF+i/70X8n75kN6r1JL0gSlAQ4Xjv//rcebFeVtScNgTv+f
+	 qtvItd+FkrkePoWIzSh8X5/Nmh4e3/9cnvhaGwMvmYMvOYkS7ccCmKiPgGt5fJhRVx
+	 8gL+AMj+YyRTQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B520F5351D;
+	Sun, 13 Dec 2026 15:07:36 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 13 Dec 2026 15:05:57 +0000
+Subject: [PATCH 6.12.y v2] blk-mq: set RQF_USE_SCHED when the operation is
+ known
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,102 +83,237 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-blkrqf2-612-v2-1-77bef79cb63d@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFS0HmsC/02NTQ7CIBBGr9LM2qkyJF14FeMC6GDRBpRpjU3Tu
+ xd04/K9fD8rCOfAAudmhczvICHFAnRowA0m3hhDXxjoRJ0ipdGOj/zyhIXQs9ZGK63IE5TGM7M
+ Pn+/aBbpWUbvA9edltnd2U52qSWuE0WYT3VCVcOynlEas/vh3Adu2A0cArLGjAAAA
+X-Change-ID: 20261213-blkrqf2-612-fe33a31312f2
+To: stable@vger.kernel.org
+Cc: kbusch@kernel.org, axboe@kernel.dk, sashal@kernel.org, 
+ linux-block@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797174356; l=7680;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=cFKzV4UHbu1u3PDR0e8PBbvpwnukSUFOjwH8dbnuBgI=;
+ b=xY7dZpd+sWWueFZC+cdlAJcUFmP7wFu49fPK8AciXkfA2hwIjRr/AhfNuj8/5SbQaqBku8u2t
+ lfY7qTgzzWOBBOrVuTYf2DQbsou9tKmOIMKw2a80jwXlDjE3RMxxv8J
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Destroying a vEVENTQ concurrently with its parent vIOMMU can trigger a
-slab-use-after-free on struct iommufd_viommu:
+From: Keith Busch <kbusch@kernel.org>
 
-  BUG: KASAN: slab-use-after-free in up_write+0x5a0/0x7b0
-  Read of size 8 at addr fff0000003c41cf0 by task kunit_try_catch/51
-  Call trace:
-   up_write+0x5a0/0x7b0
-   iommufd_veventq_destroy+0x60/0x8c
-   iommufd_object_remove+0x1b0/0x360
-  Freed by task 52:
-   kfree+0x2b0/0x480
-   iommufd_object_remove+0x1b8/0x360
+commit ab6c756f28c741d704a7c3e04814bfc3adf6f818 upstream.
 
-iommufd_veventq_destroy() acquires viommu->veventqs_rwsem, calls
-iommufd_veventq_abort(), and releases viommu->veventqs_rwsem. However,
-iommufd_veventq_abort() decrements viommu->obj.users before calling
-list_del(&veventq->node) and before iommufd_veventq_destroy() unlocks
-viommu->veventqs_rwsem. Once viommu->obj.users drops to 1, a concurrent
-IOMMU_DESTROY on the vIOMMU can free viommu while it is still accessed.
+The cached requests are allocated for one operation but can be handed
+out for another. A passthrough command has RQF_USE_SCHED cleared, so
+using those flags for a subsequent read/write bio will insert it into
+the scheduler without ->prepare_request() and frees it without
+->finish_request(). For kyber, this leaks the domain token acquired at
+dispatch and stalls the queue.
 
-Move the locked list cleanup into __iommufd_veventq_abort(). Have
-iommufd_veventq_destroy() drop viommu->obj.users only after unlocking
-viommu->veventqs_rwsem, and keep iommufd_veventq_abort() dropping
-viommu->obj.users after list_del() (where iommufd_veventq_alloc() still
-holds a reference on viommu).
+Don't set RQF_USE_SCHED based on the first operation the batch happened
+to be allocated for. Instead, set it after the request is claimed by an
+operation. Introduce a helper function, blk_mq_rq_late_init() for this,
+and absorb blk_mq_rq_time_init() since the two run together.
 
-Fixes: e36ba5ab808e ("iommufd: Add IOMMUFD_OBJ_VEVENTQ and IOMMUFD_CMD_VEVENTQ_ALLOC")
-Cc: stable@vger.kernel.org
-Signed-off-by: eltavine <me@eltavine.com>
+Fixes: 4b6a5d9cea91 ("block: enable batched allocation for blk_mq_alloc_request()")
+Link: https://lore.kernel.org/linux-block/20260916151655.2588-1-15815827059@163.com/
+Reported-by: Henry Hu <huhai@kylinos.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20260922172711.1573186-1-kbusch@meta.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted to 6.12.y: keep inline depth; stamp after RQF_USE_SCHED ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- drivers/iommu/iommufd/eventq.c | 33 +++++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+Changes in v2:
+- Call blk_mq_rq_time_init() at the end of blk_mq_rq_late_init(),
+  after RQF_USE_SCHED is decided. On 6.12 blk_mq_need_time_stamp()
+  reads RQF_USE_SCHED, so v1 left start_time_ns at 0 on scheduler
+  queues with iostats=0 (Sasha Levin).
+- Link to v1: https://lore.kernel.org/r/20261212-blkrqf-612-v1-1-33b91ae6fa4f@certik.com
 
-diff --git a/drivers/iommu/iommufd/eventq.c b/drivers/iommu/iommufd/eventq.c
-index 3c3282fd5b..e966145edc 100644
---- a/drivers/iommu/iommufd/eventq.c
-+++ b/drivers/iommu/iommufd/eventq.c
-@@ -225,15 +225,12 @@ static ssize_t iommufd_fault_fops_write(struct file *filep, const char __user *b
+6.12.y keeps its inline depth handling, and it still decides
+timestamping from RQF_USE_SCHED (6.13 moved that in 148e6968f678 and
+746fc7e9d459), so blk_mq_rq_time_init() runs after RQF_USE_SCHED is
+set. It applies with or without the two blk-mq patches already queued
+for 6.12.y.
+
+Tested on v6.12.121: allmodconfig W=1 builds of block/blk-mq.o and
+block/kyber-iosched.o, base vs patched, no new warnings. Under
+QEMU/KVM, a kprobe on blk_mq_end_request() shows a non-zero
+start_time_ns on every completed request with kyber and mq-deadline,
+iostats=0 and 1, as on the unpatched kernel (v1 showed 0 with
+iostats=0). virtio-blk write and readback pass in all four setups.
+The mixed passthrough cache-reuse case was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ block/blk-mq.c      | 58 +++++++++++++++++++++++++++++++++--------------------
+ block/mq-deadline.c |  2 +-
+ 2 files changed, 37 insertions(+), 23 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index ff05eb1050992..391abe4242d55 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -480,16 +480,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 	WRITE_ONCE(rq->deadline, 0);
+ 	req_ref_set(rq, 1);
  
- /* IOMMUFD_OBJ_VEVENTQ Functions */
- 
--void iommufd_veventq_abort(struct iommufd_object *obj)
-+static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
- {
--	struct iommufd_eventq *eventq =
--		container_of(obj, struct iommufd_eventq, obj);
--	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
--	struct iommufd_viommu *viommu = veventq->viommu;
-+	struct iommufd_eventq *eventq = &veventq->common;
- 	struct iommufd_vevent *cur, *next;
- 
--	lockdep_assert_held_write(&viommu->veventqs_rwsem);
-+	lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
- 
- 	list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
- 		list_del(&cur->node);
-@@ -241,18 +238,30 @@ void iommufd_veventq_abort(struct iommufd_object *obj)
- 			kfree(cur);
- 	}
- 
--	refcount_dec(&viommu->obj.users);
- 	list_del(&veventq->node);
+-	if (rq->rq_flags & RQF_USE_SCHED) {
+-		struct elevator_queue *e = data->q->elevator;
+-
+-		INIT_HLIST_NODE(&rq->hash);
+-		RB_CLEAR_NODE(&rq->rb_node);
+-
+-		if (e->type->ops.prepare_request)
+-			e->type->ops.prepare_request(rq);
+-	}
+-
+ 	return rq;
  }
  
-+void iommufd_veventq_abort(struct iommufd_object *obj)
+@@ -526,6 +516,34 @@ __blk_mq_alloc_requests_batch(struct blk_mq_alloc_data *data)
+ 	return rq_list_pop(data->cached_rqs);
+ }
+ 
++static bool blk_op_bypass_sched(blk_opf_t opf)
 +{
-+	struct iommufd_eventq *eventq =
-+		container_of(obj, struct iommufd_eventq, obj);
-+	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
-+
-+	__iommufd_veventq_abort(veventq);
-+	refcount_dec(&veventq->viommu->obj.users);
++	return (opf & REQ_OP_MASK) == REQ_OP_FLUSH ||
++	       blk_op_is_passthrough(opf);
 +}
 +
- void iommufd_veventq_destroy(struct iommufd_object *obj)
++/*
++ * Finish initializing a request once it has been claimed for an operation.
++ * Cached requests are allocated before that operation is known.
++ */
++static void blk_mq_rq_late_init(struct request *rq, u64 alloc_time_ns)
++{
++	struct elevator_queue *e;
++
++	if ((rq->rq_flags & RQF_SCHED_TAGS) && !(rq->rq_flags & RQF_RESV) &&
++	    !blk_op_bypass_sched(rq->cmd_flags)) {
++		rq->rq_flags |= RQF_USE_SCHED;
++		INIT_HLIST_NODE(&rq->hash);
++		RB_CLEAR_NODE(&rq->rb_node);
++
++		e = rq->q->elevator;
++		if (e->type->ops.prepare_request)
++			e->type->ops.prepare_request(rq);
++	}
++
++	blk_mq_rq_time_init(rq, alloc_time_ns);
++}
++
+ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
  {
--	struct iommufd_veventq *veventq = eventq_to_veventq(
--		container_of(obj, struct iommufd_eventq, obj));
-+	struct iommufd_eventq *eventq =
-+		container_of(obj, struct iommufd_eventq, obj);
-+	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
-+	struct iommufd_viommu *viommu = veventq->viommu;
+ 	struct request_queue *q = data->q;
+@@ -555,13 +573,11 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 		 * Flush/passthrough requests are special and go directly to the
+ 		 * dispatch list.
+ 		 */
+-		if ((data->cmd_flags & REQ_OP_MASK) != REQ_OP_FLUSH &&
+-		    !blk_op_is_passthrough(data->cmd_flags)) {
++		if (!blk_op_bypass_sched(data->cmd_flags)) {
+ 			struct elevator_mq_ops *ops = &q->elevator->type->ops;
  
--	down_write(&veventq->viommu->veventqs_rwsem);
--	iommufd_veventq_abort(obj);
--	up_write(&veventq->viommu->veventqs_rwsem);
-+	down_write(&viommu->veventqs_rwsem);
-+	__iommufd_veventq_abort(veventq);
-+	up_write(&viommu->veventqs_rwsem);
-+	refcount_dec(&viommu->obj.users);
+ 			WARN_ON_ONCE(data->flags & BLK_MQ_REQ_RESERVED);
+ 
+-			data->rq_flags |= RQF_USE_SCHED;
+ 			if (ops->limit_depth)
+ 				ops->limit_depth(data->cmd_flags, data);
+ 		}
+@@ -578,7 +594,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (data->nr_tags > 1) {
+ 		rq = __blk_mq_alloc_requests_batch(data);
+ 		if (rq) {
+-			blk_mq_rq_time_init(rq, alloc_time_ns);
++			blk_mq_rq_late_init(rq, alloc_time_ns);
+ 			return rq;
+ 		}
+ 		data->nr_tags = 1;
+@@ -606,7 +622,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (!(data->rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data->hctx);
+ 	rq = blk_mq_rq_ctx_init(data, blk_mq_tags_from_data(data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	return rq;
  }
  
- static struct iommufd_vevent *
--- 
-2.43.0
+@@ -649,8 +665,6 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 		if (plug->nr_ios == 1)
+ 			return NULL;
+ 		rq = blk_mq_rq_cache_fill(q, plug, opf, flags);
+-		if (!rq)
+-			return NULL;
+ 	} else {
+ 		rq = rq_list_peek(&plug->cached_rqs);
+ 		if (!rq || rq->q != q)
+@@ -662,11 +676,11 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 			return NULL;
+ 
+ 		rq_list_pop(&plug->cached_rqs);
+-		blk_mq_rq_time_init(rq, 0);
++		rq->cmd_flags = opf;
++		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, 0);
+ 	}
+ 
+-	rq->cmd_flags = opf;
+-	INIT_LIST_HEAD(&rq->queuelist);
+ 	return rq;
+ }
+ 
+@@ -767,7 +781,7 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
+ 	if (!(data.rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data.hctx);
+ 	rq = blk_mq_rq_ctx_init(&data, blk_mq_tags_from_data(&data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	rq->__data_len = 0;
+ 	rq->__sector = (sector_t) -1;
+ 	rq->bio = rq->biotail = NULL;
+@@ -3117,9 +3131,9 @@ void blk_mq_submit_bio(struct bio *bio)
+ new_request:
+ 	if (rq) {
+ 		rq_qos_throttle(rq->q, bio);
+-		blk_mq_rq_time_init(rq, blk_time_get_ns());
+ 		rq->cmd_flags = bio->bi_opf;
+ 		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, blk_time_get_ns());
+ 	} else {
+ 		rq = blk_mq_get_new_requests(q, plug, bio, nr_segs);
+ 		if (unlikely(!rq))
+diff --git a/block/mq-deadline.c b/block/mq-deadline.c
+index 74fdc795526ef..ede4d1f77d490 100644
+--- a/block/mq-deadline.c
++++ b/block/mq-deadline.c
+@@ -730,7 +730,7 @@ static void dd_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 	blk_mq_free_requests(&free);
+ }
+ 
+-/* Callback from inside blk_mq_rq_ctx_init(). */
++/* Callback from inside blk_mq_rq_late_init(). */
+ static void dd_prepare_request(struct request *rq)
+ {
+ 	rq->elv.priv[0] = NULL;
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261213-blkrqf2-612-fe33a31312f2
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
