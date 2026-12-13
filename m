@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180979;
-	b=DJRrCIlJwGLv0EbXf+cDNoceih6IoavsEHiANMGfuovo9NwdlU0INm/jlt1iUqpmy+x2
-	 OJfj5HYXLcXJBjP9ScUK9enKQVXVaeOmOY1JXC2mNiAqZbLr278eiwxcNoZ5GPXpbt+h3
-	 Z+Gv/wo3wwAXC7jGvH/iABo6YyAXKpm2V6weYcAT6qYaZVo9WYg2QnmSGXijNN8sa5mL2
-	 tCVhLoYVUWhrHR7mkJiS671GXbUud1yXtz4+BUM1v2yK0IQcQP2hjXSMj9Z73f8owjuGJ
-	 ozew37U+OXlBrDVmexwcHEry4anv/1CabsVi8bGE7Hgq5cT5JAaxJfWxrEGpofUa+Uw==
+	t=1797180991;
+	b=1uuB6ZNuyQ1vriPr5fiEA7IeJmRojcsKgjet67R0wf9xTxetN+ppOnj7yJ8YNPCGZqzB
+	 LhMfEHxd7ef1NXHMe0T0ocQR39/SbUODDhR1G09qFqBUtFfU2bTSAR6VKnF9YVzOMaR6v
+	 holqvjTciSiupylBTQvoni+nbWOEtS47EiuB0Mihc262dzeJGha4UuIOqbp4pDJt1u5eJ
+	 B7mJxDVpednI7Eg+jeO7Q/jq86/6QAXSCaf7hdNdY1kmOTrh4wk8NdJOMrN8IR1gbROJ6
+	 eQq0DIYjALgGflp5DJ1dMyjzFcD1ztB08bg6Mq5750BvrxUHvtX3pcB2NzP/XaXwccg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AKP3XZqRGynBLsYQAFd5QusCYiEY+7IhEHs1aCNP1qI=;
-	b=xj1/iwZFBAsk6jqRsVtbpRdjbvUlbmxdb4nrtwWsauTLmYsZr4VHeqJNWQSGcvjx9BPk
-	 +UTowaVqDM7YAYWiGPIJiLb8Hnay+y+jYi9qk0vbapCW2w2W9D8nNDN6pYVivkWCNrN01
-	 LofhR6NIWHueThM0nVeXPhQLLZeSz/Cofe7vgBMkONHw1k634qBtl3t06VWrUXB10t+bx
-	 tvCiyeu0X9LGu8zd1Ij1gt5p9fejgFbrknnathiDr11x59FgtztYhLOKgHJ8UJOwb58iG
-	 6+RYFTHKsWM+k94LUo9KvyS2ttweUuXOGPKuisNzHd9Zn386saBKxF9NvRcULsq1/qA==
+	bh=uUW8vjG1CUwqywmA5uO/ULITvl3L7OOBV4X8fE/zwVg=;
+	b=VdsjSQsOSO1s5Ma38i7uixiRQdbXC9afq3ZgMDeG54f34iWqm+qxM6r2STLuzqMjmnWM
+	 zxqJghkeoXXliY1QBoyD/z8cAAgFwaowaI+tAWDr3ZmPx/nVu7Gje4JTYch/d0x9wMFck
+	 zpIFd0HQXHlTEewZ1q8p5j0bms2bsd5/pVey1vWKC9a0rvpFEnVsNWK7p95OB70808f0q
+	 Rz0jLpcb1J7KVdkNlLHwJv/D/eThrlxja/CM9TmjQxk5YDWMdRnW2nhN5aVMcYc+A3DvK
+	 u2dFxSAuc7iAdwneMQhSKb75ZElhQF454uH3mrCrbJrZSvtEhlzjvgvrEVmm9twXxhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOmx5LGj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME1RVm60;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F70606A330;
-	Sun, 13 Dec 2026 16:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FD9606A31D;
+	Sun, 13 Dec 2026 16:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOmx5LGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705091F01562;
-	Sun, 13 Dec 2026 16:56:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME1RVm60
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898651F00936;
+	Sun, 13 Dec 2026 16:56:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180979;
-	bh=AKP3XZqRGynBLsYQAFd5QusCYiEY+7IhEHs1aCNP1qI=;
+	s=k20260515; t=1797180990;
+	bh=uUW8vjG1CUwqywmA5uO/ULITvl3L7OOBV4X8fE/zwVg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HOmx5LGjexNTsPOC6zzmidlKR3mGU1LYgRs1j/ock1LarLEcQPrP0FdAF+1urcfSd
-	 k/dcW+nuBA0fhg0lgs/UTCFJsTortHy5z+lgz1hMnx29scM82r0RUzZxVbFNlzznsZ
-	 5yK4zbO0LPhA6NpihZ7wzqbu8utdhg/JWWXeQmnFImRwLx9iLkfWtCgsO9eWNVcYVT
-	 y4rgjEFAIO7wPM8zACPfAlsxCSBh5z9DPdA5iZanuF/If1t4mqiSFgU2u8hYP1cvT1
-	 vu8BreC2xdzQFPztkrtRJsUscgONi/cWpEP4/l6UqaIEhJjuYSyiC+EKvdi9kuM66X
-	 C4KERKVLCOWfw==
+	b=ME1RVm60deqXSV4hQ9GPhz1kFUP1S2najFuayaJesBRmPPaOTSPDKjC6kmPAuyvuV
+	 MFOGCFvcuXn0dxXdmlCMre8dsckMDrCYluMot7K+Luiot5OTd0eebwzhHGHcpxJUEi
+	 x+39/XHfo4LnsgUBltP52I5EJ0WcvIp8X1HPZECnoYsvQszAwRm5+CnsZA1zYuNHQb
+	 CJ7MVQc7u9GPra6+FOZ8iFkjTuQihsMOYlTQoStM7RhL5WGUstoe3nacg1H3kvXEts
+	 JzXWHPixmYEP9yRR++60ChghIlWdLoDjfYwOhwjcHssnsnKZTPwLom56lzzuX3wliV
+	 Y9PK+JttGx9+w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Sanjay R Mehta <sanju.mehta@amd.com>,
-	Gary R Hook <gary.hook@amd.com>,
+	linux-amlogic@lists.infradead.org,
 	dmaengine@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 3/9] dmaengine: ptdma: Remove completed descriptor under vc.lock in pt_cmd_callback_work()
-Date: Sun, 13 Dec 2026 16:54:43 +0000
-Message-ID: <20261213165545.3432049-4-lee@kernel.org>
+Subject: [PATCH v3 4/9] dmaengine: amlogic: Destroy free_wq after devres DMA device unregistration
+Date: Sun, 13 Dec 2026 16:54:44 +0000
+Message-ID: <20261213165545.3432049-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213165545.3432049-1-lee@kernel.org>
 References: <20261213165545.3432049-1-lee@kernel.org>
@@ -67,15 +65,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pt_cmd_callback_work() drops chan->vc.lock before calling
-list_del(&desc->vd.node), racing with concurrent virt-dma list
-operations such as pt_terminate_all().
+aml_dma_probe() registers the DMA device with
+dmaenginem_async_device_register(), so dma_async_device_unregister() is
+deferred until devres release after aml_dma_remove() returns.  However,
+aml_dma_remove() destroys aml_dma->free_wq directly, causing
+aml_dma_free_desc() to queue work onto a destroyed workqueue when
+channels and descriptors are released during devres teardown, and early
+error returns in aml_dma_probe() also leak aml_dma->free_wq.
 
-Move list_del(&desc->vd.node) inside the chan->vc.lock critical section,
-matching pt_handle_active_desc().
+Allocate aml_dma->free_wq with devm_alloc_ordered_workqueue() so it is
+destroyed on probe failure and after dmaenginem_async_device_register()
+unwinds on removal.
 
-Fixes: 656543989457 ("dmaengine: ptdma: Utilize the AE4DMA engine's multi-queue functionality")
-Closes: https://sashiko.dev/#/bug/linux-55f1563b-5563-492a-a291-1a5b772ffd42
+Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
+Closes: https://sashiko.dev/#/bug/linux-c216084a-f89a-48d5-bdea-584522d1bdda
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -83,29 +86,30 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/dma/amd/ptdma/ptdma-dmaengine.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/amlogic-dma.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
-index dc6ce4a3afa9..5a272682bcd5 100644
---- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
-+++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
-@@ -364,6 +364,7 @@ static void pt_cmd_callback_work(void *data, int err)
+diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
+index 684121d13fca..791bd82743d3 100644
+--- a/drivers/dma/amlogic-dma.c
++++ b/drivers/dma/amlogic-dma.c
+@@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
+ 	if (!aml_dma)
+ 		return -ENOMEM;
  
- 		dma_cookie_complete(tx_desc);
- 		dma_descriptor_unmap(tx_desc);
-+		list_del(&desc->vd.node);
- 	} else {
- 		tx_desc = NULL;
+-	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
++	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
+ 	if (!aml_dma->free_wq)
+ 		return -ENOMEM;
+ 
+@@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
+ 		if (aml_chan)
+ 			tasklet_kill(&aml_chan->vchan.task);
  	}
-@@ -372,7 +373,6 @@ static void pt_cmd_callback_work(void *data, int err)
- 	if (tx_desc) {
- 		dmaengine_desc_get_callback_invoke(tx_desc, NULL);
- 		dma_run_dependencies(tx_desc);
--		list_del(&desc->vd.node);
- 		vchan_vdesc_fini(vd);
- 	}
+-	destroy_workqueue(aml_dma->free_wq);
  }
+ 
+ static const struct of_device_id aml_dma_ids[] = {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
