@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182642;
-	b=MK628R5XGhduZ0sRO6yFUyEq4EpImN6CQw0HUC27RomtzJkqYXklArSVb2aXhRCzybbx
-	 si2HiHZ9T98lpyMRFv2Uui79QucD8DUz5HpApKXr9TpiQ4kVtYwDnTwgquicvAsXTO8/X
-	 9aYrJSzsfF8cLaNDO+uR5ZsBTZslW7pGh6xnho1/FYtRBq2FitRb9IgcvcNokVUTaLtSd
-	 2cF2cPI+tfSc9IrrDxP9wb88f2Cg2H/P2yk4uI5StuXVJkR0bAEKCohZjLvSD9oUoTGF+
-	 qy2UUxBEpLDb0cxtXr0qqyojMEN3IAAYXZuzcHbjjeeQbvEpKfsMqFgXkr9f1vc3vzw==
+	t=1797182765;
+	b=kqi7z0qxF8eX6t09ZWByBwfbnQ4vQLUiUHg0yicKdNuQPdCu3kjAZITMbOTMvwXY3m8U
+	 pTjyH/rHD7rf63xViRshDJQZ0Hc5b1D4sW3NP/P91Ku5Qj8S+owZrcQnlDZXHfxODvc56
+	 aTTsBzNC4no98GbTscqD+mCKEktVrtyKJzZU8UGzOt8kI8W+GdCFfr9FIrxusmkAkQ7Os
+	 gTuOyjzLWo+OAZWwdNia4KPdCNxidZZdn9hRLnjtEbhOb0hzVj4xpuOvsPGMyw+rtM1gw
+	 a3mLUPEcFyGVio5GkWKVZiWcaveDWqf3Mj+uFt6bMNZ7xTpJO7LMvIogznmDqlI61xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182765;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7lQvrg7cc+twloJj43vsk54jqVNAMi52CL+ELGi5dEk=;
-	b=AOfm0Sk6ytoNpzz5osrE7XUA2QGdKEDJTV9UI2EUbPncDYkkcocSraGHLjsYRitmZZR5
-	 5edYEVd/ki6clq4c9U/kb7lZ32lDT+m8BDDIpNG9bg8uiM/NBXks/bUMFz74zTujQvcy/
-	 uSErhx3Rwz7Jc7QSYq4vvc8fFnqTHdNNBQB7mDZpEqW4susI2XuKr4LQT69oKyGjbV9gK
-	 wA3eMIP3i6b+cGI1TCLginMAei+VanuA+obPsPSrPGCHjdfLMfGs724XE16oS4OH1sBEa
-	 ev6iSgE4RPXhnqVXsaDI/BFnql4Li+1L8URLAGZLQ/RzZFfl5pmNNY/9+Y/f+lJitTg==
+	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
+	b=J6tNN9eZx2WRkGCY+Tu3x/PlKCzRIF4Rfutq10Ekk2koBCuxgnC9xTJCETsEyUcGBRDO
+	 FGB1wuG86n7Dq8+spMAtex8m77hUfprGu2vU3tMe6Esrtoat6V8X/QRzo5B6h5M3MsSlP
+	 CpKR5QnS7XlLoyD8ya+s//Pvjh5DZRAa7374ctpqco8P9b/IzZnPnVPg1EWuix4mE4+ku
+	 1PEtBeAGkjbV/XJVSFFP9KTSBUkpqOzEO1kRVezKu2zYTHLdvwA92LLJ0kA/hsP43yk1n
+	 MMJhmlHfTuvvtxI2y5FwAM/3CnjqRXdQQMd04Ot/zmYIGzseGzTuIROLpIutZOymORg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxduZrdK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eZgw/AQJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACE7606A327;
-	Sun, 13 Dec 2026 17:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB8A606A31D;
+	Sun, 13 Dec 2026 17:26:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxduZrdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21C71F01565;
-	Sun, 13 Dec 2026 17:24:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZgw/AQJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FDBE1F00936;
+	Sun, 13 Dec 2026 17:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182642;
-	bh=7lQvrg7cc+twloJj43vsk54jqVNAMi52CL+ELGi5dEk=;
+	s=k20260515; t=1797182764;
+	bh=WK6nEtrrxuZBBq8Wp5s9MZNx98S6CQhOwmQ2iMRPk4M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CxduZrdKWGKFULiu9xBFO9U5wKULVZUVg6dooL6lXz3xFj0sr1MHC7m3GRrS9jKcj
-	 /5iYSf94NfEB9sdu673Y/Q5f3rul6Vg5dzONcN0lgL/jMcFhWeSO8/mFDBxu2JZYPi
-	 B3O6Kqg3HgRSVx7GXWJJRGIj+bw6vJUh65Bg0669pMKwmUlvVqSH8QuAkZpkQRO/Ar
-	 b8AT4xjZf8ShZ8pyMf7oIMtmUN+rf8UPq4GWvyF3DTprSawaowFMzFgDo2QgIPWchq
-	 s6DidUFRJEw1FgE1sBnnhy6aRSgBXQBbdtOg1mqIpJhx0mSnxToP4Lh620qRTvlcQW
-	 tlOmWHhRTBnJA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wolfgang Grandegger <wg@grandegger.com>,
-	linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 10/10] can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-Date: Sun, 13 Dec 2026 17:21:27 +0000
-Message-ID: <20261213172231.3533738-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
-References: <20261213172231.3533738-1-lee@kernel.org>
+	b=eZgw/AQJJuJ7U98rCNW5fPFfg93d0+xdvD7REJLHR+VUg905P0mn+HN/ftzO0X0JS
+	 yauPexzIjNIgf+2viaOiFSm2Xx6hSJGAUVwwByBBTKb+TTLsLH5Jc9PFah6rs13MKt
+	 RMcElUXWL3kq7yFYumTvc17pFlbrqxA3JEySc4vsITz9VrAIH+recAgHB2k2GIXAZV
+	 5LCCwORhaCkYhIw3BotUCZJYuIs+4pJUWsSItsz5FBGnKxPXeoi3pL7LfWFOvcWrsS
+	 kw6lVV9Knrh5mMTCX1pChehkhFWKHASXf/a9uycEWwRcQiHbr+YaUp84Cx0FljVcFd
+	 Rz3bCRI0sRNJg==
+From: Sasha Levin <sashal@kernel.org>
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>,
+	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	Yun Wang <arsenova@a7snv.com>
+Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
+Date: Sun, 13 Dec 2026 12:25:43 -0500
+Message-ID: <2026-12-13-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
+References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,48 +69,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ems_usb_close() calls ems_usb_write_mode() before close_candev() cancels
-the CAN restart work.  A concurrent bus-off restart can invoke
-ems_usb_set_mode() -> ems_usb_write_mode() at the same time, racing on
-dev->tx_msg_buffer while a synchronous bulk URB is in flight and
-re-waking the netdev TX queue.
+> Please apply to the stable trees that have eeca795cec6d:
+>
+>   21139b3ac62ab1599d22e5b33cf571f9ea4193cf
+>   Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
 
-Move close_candev() before netif_stop_queue() and ems_usb_write_mode()
-so restart work is cancelled synchronously first.
+Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
 
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
-Closes: https://sashiko.dev/#/bug/linux-4a4b564c-5831-4ca4-ab7b-5bebfad960f4
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+> I have not run it on the phone
+> yet; I can test it on 7.3.y and report back.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+Please do, a test on 7.3.y would still be welcome.
 
- drivers/net/can/usb/ems_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index fedec4efd645..ad09f75b9c89 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -928,14 +928,14 @@ static int ems_usb_close(struct net_device *netdev)
- 	/* Stop polling */
- 	unlink_all_urbs(dev);
- 
-+	close_candev(netdev);
-+
- 	netif_stop_queue(netdev);
- 
- 	/* Set CAN controller to reset mode */
- 	if (ems_usb_write_mode(dev, SJA1000_MOD_RM))
- 		netdev_warn(netdev, "couldn't stop device");
- 
--	close_candev(netdev);
--
- 	return 0;
- }
- 
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Thanks,
+Sasha
