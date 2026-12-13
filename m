@@ -1,93 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129606;
-	b=WniNg1QuH0XheggfVZoHOSwPW/Np92gZCbFECGtNrYSaiwSRg9UUiSsW43atCt32da3Z
-	 5coJFCefQVEifOej2crRbMSkRZmlwO2pYTdt+LdPPFk7VREaKGHdHqx1OxWf6ld+eNVgo
-	 v47TmYSXZMgTI1sWIe11bbVX9bCV1sLRmqUXJoCUQSyFDfbxbZUwUrVuIn62BXJXdy9oH
-	 xLQu0QdhoAV7FfIzdNbdwPenXEBRfpNEsegDxPNxBXKYOT/bVKFOE+8UYtUxlobAgNG6z
-	 t5vWm6c9+wMqHOUqHzKVAFhMt0Ya4yVgyeBVXQMjyEjnI9q3TnnxzAcvUqssFbLVQtQ==
+	t=1797129983;
+	b=liS9PRCWPXXbkqlcRIVY9aqTqwO/LUPlzVHSCIBFF3uJgxE2xPKaJwHfONVznsOwO6Ie
+	 mFgVPkpNaL+a6fzPJ6MxlA8PN8Odvlr/UzgjYFM6pr9LBdcYhEui+yuFGRu9Ukqno+QAi
+	 tx4MnvkFF5n+SYCbNnrNbXYbzQA7iHK2ftWsJCwz7Pw50z1usigLanAwx0/g4UNrP7Noj
+	 9TKbYW512PB3d8tm1nxw9owhV3kDT5hoJlXnoqMcS80qMVPpxR0nwKm38bqMc20vu56kq
+	 JzvZKpKjOe5lvm+9d6IYTpM1NkCVcqrSkSy46rPZG7xtjYOX2tG9TuM9jX57Xfs/HKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ne4RkN76aJtmPms0su0feI421lYXVNYlU/v8/V3Wl4c=;
-	b=Er7LD9gdyUFXFRgSIXdKmuRrFbGLd81Be3ZNhBRtHDy63C60wSaivzSRbk4V5qaFXM5v
-	 /sBz380oM2ZcfKmZO+VHFyFrd0fMqfI83H05yw/TG6KOePy5C9xynLN/1Z4QZ6aTROLz4
-	 Doy9tmKrt8xer+A4WdgGVWTFBdYhsVGum+DSkjyDg2ic88LycX9ngVcvB+f502SXv8IMn
-	 HtPdBtr8GDbNDISZMaDnrDGg8b+Dd5TnDXtWqLTXEkKJnnlAmYYEKhzsTrSrW9uB3ZgvG
-	 7RS/opI5j2jGT/zlUJfB60uIy8K30GbHjyVbBUJljsaqJriKknv/g8avrHXoeY+ShGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129983;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=yRgiZymBkda/tyAD5lUK/YRmhTOugn/WHdTPyiE0BQE=;
+	b=wvzHV4x2bw+SSdohcoF0Vp9h4vejhXv6olyppTBqqByoqkCPyQJZmn+10G24JjjGscmB
+	 sgWV+WPLUjI0RbkZPpb2RNN8dNwnKqhp4yeaR+P7UKi0JpIS5LV+pEqfhhMRSKrT6aDP7
+	 X6wx/TPghrrMZtVIFhjx1DCCNj+12Y/528H8Efm5iipdJ/IL4qvig4dN28v9yUCVO/8Zb
+	 rJvFd4iU8s5y63Ut4pav7c2ceS7MstW6WOqVx7ibK7qao0i+IQXZJ2J107qSux2pzod7F
+	 XAVGjLLpviU2bz2PHtuzXWBI4DMPjlfqHUIxKu2onRCBubn/jaOUQ5YakQI7I2VJ1Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjQOulb8;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxPJrNAv;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66182606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66182606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD559606A31D;
+	Sun, 13 Dec 2026 02:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD559606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjQOulb8
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55eaf398dd6so2862071cf.2
-        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 18:40:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797129605; x=1797734405; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ne4RkN76aJtmPms0su0feI421lYXVNYlU/v8/V3Wl4c=;
-        b=gjQOulb8q74iMUy9Z0JVgTnDopSIs9R0mMd/6tfuETl5aRE5u2my6yOwp88AUfpEsS
-         rRHcFgKiAQV3xZvVciuaxw1uACvtlMbO6fewEhg7DPfve7UYUN5+55I7VMbazcZLBWxY
-         1qnZYG4n558/h0jUQOwi2/TxYffnb4c8bNCbL18TQV9AZVsJuXohQ+ugeXURzYCYA8eS
-         L55z15rq+CptR0yZFwSmT9bIlb57gs5F5pcRC6dpgOylYpM1dVcDJU13oYvf2RRwsuee
-         h5NqihfDFY3X1qfYT/Sob+BwncXtsTN0CdANxN4qnjGxjDbZnvd8KrpoEmXCHDwcvnkd
-         Wtaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129605; x=1797734405;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ne4RkN76aJtmPms0su0feI421lYXVNYlU/v8/V3Wl4c=;
-        b=xMA/srBaDq57TMRcJl3+rzqNNgZ6+EZhYgC6gQOoTPoiCV0dsSkuqi+AbeMUGMgSds
-         7IHVlalOQJzaQ8+zg364p8ksReBuFeUDxzpfaDoeG8ZIB3f4UQxx+HQlncEQtly9IkZc
-         a/gHCJUug5IXOkcZD3xnM5s3smGLOPiUrMo1S7RzTmYNTpe5JcmVLDS+ceSiBoMzhyce
-         NLDgAj9VYreFMLvG8W0i0gNbH6n/51w1tbd2vzm7Q7RRxFyD4M0QRZOewHlF+ywZfGp1
-         PHfJ+VT0GTzw+JJbjiiDaaQa/RzPF3JYJ7HxJYS5cLJ0krleZQAJ2C3fPF4ObHSdsgmS
-         eVKQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2kFnYqkzxmWKd+s4YwCDRPJfJpvdHh77ophpJq34USYDbvrqlysCDjJXy6YItXi49CjxYPCQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jgbf8l1/JJYJD1ESIpNjWMZD0R0zJBr0GBrXSXYdqrbkP4QIc
-	ND3jfba9a4XIZN1Nvo06ObV4Q6lqFge1DWUPfgset2Nsc7Tuzhvgoxs5
-X-Gm-Gg: AZFdTZcnuFL/SDWvk/nkbUp2OO2xeSF0zo3vWDmZhGyoFK3nixbgHZQuQp+hwyHmEAG
-	r1CzLQCW+KfN1ROU1z5vAAqwJjYHxEjjgXAoOwb3rGmdzqVsQdna8DpFslANRGc8lybgeJpoHZz
-	10b5JA+Ltez8N8Q6+60bc3U+pD+MpU94zmmGrHiZpE+4N2//XVpzxXTP6gJrjiPy0xl4OIb+4R6
-	7FhGFu3rQvcmrsVPFTPDwZzBzJ6yL08WNhD2T8uiKjWLmaVzLU6TWC0ssdBm/fA2yXZWLQ6FJK+
-	WbOAjV7t9+CC27HvFcf4MVrK5EPT82qnIVr9VVdrA33hdwgS5Cnq2+WpoYMb7FTsCSumq0DfGPZ
-	5/syYPVg83F9BCDEsGd0ZuNGR00zzS6rHAlw2n40s37JHu0egW62h7r/Ks+3+hqHOYa1YMMNOui
-	NSqm6L/yxIgUpLTK0EER+zetv7dh/ebPBDqI6h0JX539nw12Jlm66jiU5jTnNmbOGrzJph8BG9M
-	aXYW5yopuDfpCWCUDK+wyAtKjg2x6NkJMDiG2uHDbLeHVWXt3Ack2NXRZIqfLbFyO9OsToUDz9+
-	Gmd+wwtucMgPZ6mcd1HZ79l8YUvNrHTrE00=
-X-Received: by 2002:ac8:1098:0:b0:55f:92e1:1920 with SMTP id d75a77b69052e-55f92e11baamr1078651cf.11.1797129605311;
-        Sat, 12 Dec 2026 18:40:05 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55f2fd49a91sm4662781cf.13.2026.12.12.18.40.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 18:40:05 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Paulo Alcantara" <pc@manguebit.org>,
- "Namjae Jeon" <linkinjeon@kernel.org>
-Cc: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>,
- "Shyam Prasad N" <sprasad@microsoft.com>, "Tom Talpey" <tom@talpey.com>,
- "Bharath SM" <bharathsm@microsoft.com>, <linux-cifs@vger.kernel.org>,
- <stable@vger.kernel.org>
-Subject: [PATCH] smb: client: act on a pending mapping invalidation before caching on open
-Date: Sat, 12 Dec 2026 21:26:40 -0500
-Message-ID: <20261213022640.22ab5b4477977644@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxPJrNAv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=yR
+	giZymBkda/tyAD5lUK/YRmhTOugn/WHdTPyiE0BQE=; b=JxPJrNAvonm2QlCGwg
+	HuJRfiV4NydIZibG6tA2qzqWJq9oDGPsEWIYZdciU+4TvA1uiuVOS2HAxYZ5gZOT
+	pOiYAaRxxVEgUdh74bWy7ZPCDdoBHHigAH7D8OrjCHlZjk0vT6xYZ9OygHFFecwt
+	jox5mHtNlcugQuVgv7GSYl2DY=
+Received: from liumingshu.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD35DbbBh5r+_s7Og--.60043S2;
+	Sun, 13 Dec 2026 10:46:08 +0800 (CST)
+From: Mingshu Liu <17868388227@163.com>
+To: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	byu@xidian.edu.cn,
+	Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: [PATCH v2] Bluetooth: hci_conn: reject duplicate connection handles
+Date: Sun, 13 Dec 2026 10:45:42 +0800
+Message-Id: <20261213024542.5405-1-17868388227@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212171941.11880-1-17868388227@163.com>
+References: <20261212171941.11880-1-17868388227@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,59 +66,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD35DbbBh5r+_s7Og--.60043S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3Kr4DXF1kCr4xWFyrtFb_yoW5tw1xpa
+	4Yya43Z3ykGrnI9F12ya18GF9rur1kuayDtr4vgry0yws0vrs5AF4Fyr1UKa15GrZ5XFy7
+	XF4jqrnxK3WUC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMBTOUUUUU=
+X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6RAgCGseBvDgkAAA3i
 
-When an open or reconnect refreshes attributes while the client holds no
-read caching, cifs_revalidate_cache() only sets CIFS_INO_INVALID_MAPPING.
-Nothing acts on it before read caching is granted: a reopen within
-actimeo ran cifs_revalidate_mapping() in d_revalidate before the refresh,
-cifs_atomic_open() of an uncached hard link skips d_revalidate even with
-actimeo=0, and cifs_reopen_file() refreshes attributes before set_fid().
-Reads then trust the stale page cache and netfs's old zero_point,
-returning zeros for peer-appended data and writing them back on write.
-Act on any pending invalidation in cifs_new_fileinfo() before granting
-caching, and decline caching if that fails or is pending on reconnect.
+From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+A Connection Complete event for a new hci_conn can reuse a handle that
+already belongs to a different connection. commit d5ebaa7c5f6f
+("Bluetooth: hci_event: Ignore multiple conn complete events") ignores a
+second Complete on the same object, but ACL and LE connections are
+looked up separately, so the same handle can still be assigned twice.
+hci_conn_add_sysfs() then names the device "%s:%d" and hits a
+duplicate sysfs/debugfs entry. hci_conn_hash_lookup_handle() also
+becomes ambiguous.
+
+The sequence is a BR/EDR HCI_Connection_Complete with handle 1, then
+an HCI_LE_Connection_Complete with handle 1 for a new LE object. The
+same hci_conn_set_handle() path is still present on mainline.
+
+The warning trace is as follows:
+
+  debugfs: '1' already exists in 'hci0'
+  sysfs: cannot create duplicate filename
+  '/devices/virtual/bluetooth/hci0/hci0:1'
+  Workqueue: hci0 hci_rx_work
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x45/0x5d
+   sysfs_warn_dup+0x76/0x83
+   sysfs_create_dir_ns+0x85/0x95
+   kobject_add_internal+0xc1/0x1c1
+   kobject_add+0x9c/0xab
+   device_add+0x12c/0x6a0
+   hci_conn_add_sysfs+0x5d/0xa7
+   le_conn_complete_evt+0x691/0x7b3
+   hci_le_conn_complete_evt+0x3f/0x45
+   hci_le_meta_evt+0x1ec/0x1ff
+   hci_event_packet+0x340/0x53d
+   hci_rx_work+0x19a/0x405
+   </TASK>
+
+device_add() fails for the second connection.
+
+hci_conn_set_handle() already rejects handles above HCI_CONN_HANDLE_MAX.
+It does not check whether another hci_conn already owns the handle.
+
+Fix this by rejecting the assignment when
+hci_conn_hash_lookup_handle() finds a different connection. Callers
+already treat a non-zero return as failure and skip
+hci_conn_add_sysfs().
+
+LE Set CIG Parameters may reassign CIS handles by command index when a
+CIG is updated, so skip the conflict if both connections are CIS links
+in the same CIG. ACL vs LE duplicates are still rejected.
+
+Fixes: 16e3b6429159 ("Bluetooth: hci_conn: Fix modifying handle while aborting")
+Cc: Bin Yu <byu@xidian.edu.cn>
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
+Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 ---
-Tested in arm64 QEMU VMs on cifs-next (a1cf2d52a8ec) against ksmbd with
-two mounts (leases on/off, actimeo 0/1, reopen, hard-link atomic_open,
-reconnect, and LOCKDEP): zero reads and data loss no longer reproduce.
-A minimal reproducer is available privately to maintainers on request.
+v2: Use checkpatch commit-id style for d5ebaa7c5f6f and wrap the long
+sysfs pathname. Skip the duplicate-handle check for CIS links in the
+same CIG so ISO AC 6(ii) CIS 0xEF/auto is not stalled.
 
- fs/smb/client/file.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/bluetooth/hci_conn.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 2cc54cc15..36b12faf4 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -1175,6 +1175,10 @@ struct cifsFileInfo *cifs_new_fileinfo(struct cifs_fid *fid, struct file *file,
- 		oplock = 0;
- 	}
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index e86b7a310ad6..c0ffee000000 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -1506,6 +1506,7 @@ void hci_conn_failed(struct hci_conn *conn, u8 status)
+ u8 hci_conn_set_handle(struct hci_conn *conn, u16 handle)
+ {
+ 	struct hci_dev *hdev = conn->hdev;
++	struct hci_conn *hcon;
  
-+	/* Invalidate a stale mapping before read caching is granted. */
-+	if (cifs_revalidate_mapping(inode))
-+		oplock = 0;
-+
- 	cifs_down_write(&cinode->lock_sem);
- 	list_add(&fdlocks->llist, &cinode->llist);
- 	up_write(&cinode->lock_sem);
-@@ -1945,6 +1949,10 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush, unsigned int flags)
- 		oplock = 0;
- 	}
+ 	bt_dev_dbg(hdev, "hcon %p handle 0x%4.4x", conn, handle);
  
-+	/* Do not grant read caching while a mapping invalidation is pending. */
-+	if (test_bit(CIFS_INO_INVALID_MAPPING, &cinode->flags))
-+		oplock = 0;
+@@ -1524,6 +1525,14 @@ u8 hci_conn_set_handle(struct hci_conn *conn, u16 handle)
+ 	if (conn->abort_reason)
+ 		return conn->abort_reason;
+ 
++	hcon = hci_conn_hash_lookup_handle(hdev, handle);
++	if (hcon && hcon != conn &&
++	    !(conn->type == CIS_LINK && hcon->type == CIS_LINK &&
++	      conn->iso_qos.ucast.cig == hcon->iso_qos.ucast.cig)) {
++		bt_dev_err(hdev, "Handle 0x%4.4x already used", handle);
++		return HCI_ERROR_INVALID_PARAMETERS;
++	}
 +
- 	scoped_guard(spinlock, &cinode->open_file_lock)
- 		server->ops->set_fid(cfile, &cfile->fid, oplock);
- 	if (oparms.reconnect)
+ 	if (HCI_CONN_HANDLE_UNSET(conn->handle))
+ 		ida_free(&hdev->unset_handle_ida, conn->handle);
+ 
 -- 
-2.53.0
+2.34.1
+
