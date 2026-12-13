@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135097;
-	b=dHfapN+SZDb/1HBDkZVMzm4rNxL1mJghWiUmSqQ4KGFufPzmg1Y3Oa4RGbC/dlg65Tmz
-	 Ad0aoIIUDO54ZjSCy1ut/8srOTxOo1ZvsIj9pn/F+SSPL3jDDandGAlnJCJlJWgmSbNo/
-	 x8DODe4vLSZeyMHy+3Zn6krCYoFAu50u0wHj5UelCg0+ruHBhMY60KL5+w9MyEgfLTftI
-	 mDSTUqYsKpNcwmaCRV9q7zk5uC+NaOOlnxOPPcIWhkmhAYnEvF9m6LovkuhaBijHR+Zy0
-	 P48snctaMw7ToL7in7c1HJXmWkBYpRKODmgUrC/6tDq70JzzD8jV622bI7SnpgZA8BQ==
+	t=1797135613;
+	b=lNJLy96aW5UGDYDiQPeOU8qIFQ/ov5KAbxtO0SFjT7nrDSUXWai4h5pzjjvB+y2ma36x
+	 WbKOkCQsbwOOMLKWDZkDzrWq7BB+ZrfdTdbShSqrttM3sfX3W1ijW09/2TUACfnDNRZRx
+	 LlT1fXYYdD7KSfSGty47Bxt7WB11YBS9Y0EaAJFYeBhsKmt8AmDyspV6XJmc7yL5QIoqS
+	 fvYKLkaX/kaNBeqhgsTCYWiADY1AxRJU9JGTBk5Fpqnb+eO1SgEgreT2Q91RdDVvywvDU
+	 0t+S43EZF54qC2bs9qyBayCk+Md4PxJju3dbqhRcP3k7XzV/f1kLHyX/9MhpM+c68Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135097;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
-	b=IKq6MTwLHHOmzXfr0jdcr1nQUF4EBp8+6g+hOXyFhqw8fHWzMkWfcjGlTg79+EHzFnRH
-	 vnE+vrMyRfdRKWKlkaY+/xPbQt4zErM1+s9MaaO7pjimyGGHX/W/Ckubt+kHMHfKl4e9P
-	 60Kg9ndG2iqaSTmGe+vXVg90QjmExHrk4j4H5HmVkhO5QFjYFQYu9Cp7bH0umryKhxJ86
-	 cwQzXQyXiTPIfDzYGv1Dg9CsR1ijoqnZNLmjFDRSUTVCdX9EMYzoFxOij6vUPN89rPUDr
-	 iE6FVvdLymsW99NmQasmzHbx6jr0HResUEsYGye+bXfR8a8BVzD67hF6oUjhyisNTOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135613;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
+	b=AC7ryX7Gpj9kfzuQRGwiIOzFIeFCPS2WL0pK0ufxvvv09inzx9bNimkqEMeYyX3I1LPe
+	 vt5vS1F+JdBoaEaXF3w9b9rAujTGmAGLVU6MswMwtA5Gn6eOd8wygVKWWRJ1AuWBS3iZr
+	 Ck8SpSBPqk3Eb5UUBMl7+2JFc27U5wc/1aG9hNGMYtEujhjuiytGZU1hPhcGzljSBFBSm
+	 bYDtxp4XugXlrRVsO/SZ4G9ObBKgBZYbF2v5k3DTVzJzQRTV7A8UqJf8ZZvKXsyFa4xRx
+	 pNbEyvavzypIMhLoa163Ua2+pNSZDUpT0vsWmm72UUpPDemb+ya4vITxkz7Q5UsCKpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3731A606A327;
-	Sun, 13 Dec 2026 04:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3731A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BE606A31D;
+	Sun, 13 Dec 2026 04:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=x+QW5lHr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797135094; bh=MLz2T4Yt8n1DfpmOhPC4rmdAUEfwzi8favQQDHAi3PY=;
-	h=From:To:Cc:Subject:Date;
-	b=x+QW5lHrUujXEkRy7sDwAtlgE+45A2k4yOeizrWX8vIJRpRsOHsL3t0favccOJl2V
-	 Mda44CxdBL5hLgH8Ty5YlYe2ImS+OPwzJRZKSJZvAnqHOw1n54lLylxpl2mo9c2qXG
-	 h7TP9+/tfTFVfPjdAWiN3KsiX5m9uSlhbDgJaTSs=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 2DA956E0; Sun, 13 Dec 2026 12:11:26 +0800
-X-QQ-mid: xmsmtpt1797135086t4j6h4uis
-Message-ID: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uJtKCJaI577hsiUSXNgTtFa0OcXLYpArC93qMB6yMNVCU3/FLDt
-	 jH6/EtQo6ptldGw+t7EzljpjuGJH0U1C46AcYLoE/7GMiIccbSdr/Yw5XGAerGk+TvmgnXn61MEK
-	 jGfBvrPopYCe8vRaNWamT62KbPwR4MZxwlKBIg+fSe7KMUUhhlfc94CgpMsPtSti/SLGSCQCF6cs
-	 KfuMfs6C0887ktryD668iPgE9CdQhfjtTdpTkU7J20FQ5Gti2Ivk8xbRSkst2dFFM+NCwe33rUSD
-	 6mB24FCEBxExKyE3SemMFgFc6RaXr3u2qjUMXI8ejNv8/HLvexd0CbTlmchUJJU3x9faIdmaskTO
-	 xzofHl8H0zibrEGpPYCR7pIB26sxWwZVITP9NmKqjIA6NYISOIZzZwUmiJT2la860fx120F1hJDu
-	 bg4W9IdNrz0yUmAtG2/tgVa259ENAiYsm7DOJdUEtwpi2/yz3DKCwVpxdEIJiIIFWm/LQZ9ve//1
-	 Z5wOvjGBnqcZJfddxkywqkNrMkgNFk1AB8bDXwFPk2XuqHLWf0tmA87esYteD2lcTK2SS3jCgMwn
-	 e9fJ/wCpMXOnIJZoHOJY0FCZ3A4l066cTEQ5SbD+MUIjcPjkzA4hWQwU2R131txK47Txo7MgzNTT
-	 ZLA/1YzFUVIiUbahw1Dgb+MqnHNk1R465WtyNUOs7awk6l4aHqirrHnTZtsObD5VK4ukKQZv5zRI
-	 mcpfQc1uXDMPXuGOrwsR2VXalPY7qfT8IgbNgQsEjR+F8c+3NA3sdrvlFmCdzh7jJnqsBCq5SXKy
-	 QZ2ORuCCEqFpEbQmpETdFMiUUtiM2M4eKE8+W103P5X0hhwjSV4EHM5giHtzOyIg82w+lwJB1+GC
-	 CrbA4k6bm3ZLIIkDlX5lfU8QJmhkje1yXTG513R/h+jBOyhg+9//hsSMY2N4E3tiIf9P7cbYqx2M
-	 EmWL3Xu51I9knL55tnhn6qV5/IAm3SlJ4yuAgHtYCVPGaynutnj+PmJmH4kba6xbgs7oXss1bkMs
-	 6D7lEtzfLcFD2nficsKPEDU4tohf0lDrV4LiGOLSSOCqNTAUlxeVXjldRjvCA4uTYQZb9YiaHODL
-	 OaK0i7MVAQVzL17tduu24wwS6e5vY4rPAi29w4
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Jingyi Sun <1045704958@qq.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	linux-pwm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing prescale factor
-Date: Sun, 13 Dec 2026 12:11:23 +0800
-X-OQ-MSGID: <20261213041123.29782-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nfXM7cAH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C791F00936;
+	Sun, 13 Dec 2026 04:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797135613;
+	bh=aLdx4IAv9X4GjTRAOX77+BvKcyG0nx/MiUxbkAkfQrA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nfXM7cAHv6Jykp6rayzun9okhATGlhMVEve+MLsWqX0YVq6B93w+ZwXEiTtcowCdO
+	 afwBZGzb4nz4vOU9Ht73RXZ6piDAxLnjFRTdldMTd+WBe0vpWs/jUo4pjaONSGj1H/
+	 1DwRe0sRg6jG7lsgqQmBk7wmJpUnK0VAJ8XIGaZP9bWXFblEcfP9Sik+hkSI2om7jd
+	 mmQ2Y18JlHtdwEkFbCymfeLYl2jnPGIT96IJ3wy35CGkST+sgMfWUpT7iMBAFV2L1W
+	 tP066thoNKH7mCAVUsJqd5sYrz5iUDXzYsZE94i1HqmsknoURFqVgvdFIUtAWG3sGX
+	 b6zi/V9eZkT8A==
+Subject:
+ Re: [PATCH net] net: ucc_geth: init priv fields before register_netdev
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org, kees@kernel.org, rosenp@gmail.com,
+ maxime.chevallier@bootlin.com, horms@kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 04:20:11 +0000
+Message-ID: <179713561197.3136.7415583933669808796@kernel.org>
+In-Reply-To: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212041819.2913099-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,51 +65,199 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
-unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f = 63), and
-NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
-NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
-being stored in the u64 variables multi and div.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-For any prescale >= 4 (60 out of 64 valid hardware prescaler settings),
-the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale = 5
-computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
-and duty cycle values in both get_state() and apply().
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
-Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
-Cc: stable@vger.kernel.org
+- [Medium] The patch moves the private-field assignments ahead of
+  devm_register_netdev(), but ucc_geth_probe() still initializes netdev…
 
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/pwm/pwm-bcm-iproc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Pre-existing issues:
+- [High] ucc_geth registers its netdev with devm_register_netdev(), so
+  unregister_netdev() runs only from devres_release_all(), after probe…
+- [High] uec_get_regs() in
+  drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads ugeth->ug_regs…
 
-diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
-index dc1e792b1e08..873e577afa84 100644
---- a/drivers/pwm/pwm-bcm-iproc.c
-+++ b/drivers/pwm/pwm-bcm-iproc.c
-@@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 	prescale = value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
- 	prescale &= IPROC_PWM_PRESCALE_MAX;
- 
--	multi = NSEC_PER_SEC * (prescale + 1);
-+	multi = (u64)NSEC_PER_SEC * (prescale + 1);
- 
- 	value = readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
- 	tmp = (value & IPROC_PWM_PERIOD_MAX) * multi;
-@@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	while (1) {
- 		u64 value, div;
- 
--		div = NSEC_PER_SEC * (prescale + 1);
-+		div = (u64)NSEC_PER_SEC * (prescale + 1);
- 		value = rate * state->period;
- 		period = div64_u64(value, div);
- 		value = rate * state->duty_cycle;
+--
+
+net: ucc_geth: init priv fields before register_netdev
+
+This patch moves the ugeth->ug_info, ugeth->dev, ugeth->ndev and
+ugeth->node assignments in ucc_geth_probe() to before
+devm_register_netdev(). The goal is to stop ethtool callbacks such as
+uec_get_ringparam() from seeing a NULL ug_info once the netdev is
+visible.
+
+> diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
+> index 7af4b5e3f38ea..0e4427b30c95f 100644
+> --- a/drivers/net/ethernet/freescale/ucc_geth.c
+> +++ b/drivers/net/ethernet/freescale/ucc_geth.c
+> @@ -3580,6 +3580,11 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+>  
+>  	ugeth->phylink = phylink;
+>  
+> +	ugeth->ug_info = ug_info;
+> +	ugeth->dev = device;
+> +	ugeth->ndev = dev;
+> +	ugeth->node = np;
+> +
+>  	err = devm_register_netdev(&ofdev->dev, dev);
+
+[Severity: Medium]
+With the assignments moved, ucc_geth_probe() still initializes netdev state
+after the device is published. of_get_ethdev_address() runs after
+devm_register_netdev() has returned:
+
+ucc_geth_probe()
+    devm_register_netdev(&ofdev->dev, dev);
+    ...
+    of_get_ethdev_address(np, dev);
+        eth_hw_addr_set()
+            dev_addr_mod()
+                rb_erase(&ha->node, &dev->dev_addrs.tree);
+                memcpy(&ha->addr[offset], addr, len);
+                memcpy(&dev->dev_addr_shadow[offset], addr, len);
+                __hw_addr_insert(&dev->dev_addrs, ha, dev->addr_len);
+
+This runs without RTNL or dev_addr_sem held.
+
+A concurrent SIOCSIFHWADDR or RTM_SETLINK IFLA_ADDRESS takes both locks and
+goes through ucc_geth_set_mac_addr()->eth_hw_addr_set()->dev_addr_mod() on
+the same dev_addrs tree.
+
+Can these two updates interleave and trigger the WARN in dev_addr_check()
+or __hw_addr_insert(), or corrupt dev->dev_addrs.tree?
+
+The commit message also says:
+
+  The ndo_open path cannot reach the uninitialized fields before the MAC
+  is written, because eth_validate_addr() rejects the all-zero address
+
+Does this still hold once userspace has set a valid MAC in this window?
+With this patch ucc_geth_open() can succeed there, because ugeth->dev is
+now set and this call no longer faults:
+
+    err = phylink_of_phy_connect(ugeth->phylink, ugeth->dev->of_node, 0);
+
+ucc_geth_init_mac() would then program MACSTNADDR1/2 from the user's
+address. After that, probe overwrites dev->dev_addr with the DT/nvmem MAC,
+without going through ndo_set_mac_address and without NETDEV_CHANGEADDR.
+
+Wouldn't the hardware then keep filtering on the old address while the
+kernel reports the new one?
+
+The RTM_NEWLINK and uevent sent at registration also advertise
+00:00:00:00:00:00, and nothing is sent after the MAC is written.
+
+Could of_get_ethdev_address() and its -EPROBE_DEFER check move before
+devm_register_netdev() as well, so that registration is the last step of
+probe that can fail? That would also remove the phylink_destroy() unwind
+that currently runs after registration.
+
+>  	if (err) {
+>  		if (netif_msg_probe(ugeth))
+> @@ -3592,11 +3597,6 @@ static int ucc_geth_probe(struct platform_device* ofdev)
+>  	if (err == -EPROBE_DEFER)
+>  		goto err_destroy_phylink;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but it
+sits right next to the reordered lines. The netdev is registered with
+devm_register_netdev(), so unregister_netdev() only runs from devres. That
+happens after probe fails or after ucc_geth_remove() returns.
+
+If of_get_ethdev_address() returns -EPROBE_DEFER (for example passed on
+from the nvmem MAC provider), this goto runs:
+
+err_destroy_phylink:
+	phylink_destroy(phylink);
+err_put_tbi:
+	of_node_put(ug_info->tbi_node);
+
+while the netdev is still registered. ugeth->phylink is left pointing at
+the memory that phylink_destroy() freed with kfree(pl) until devres
+unregisters the device.
+
+In that window, can unprivileged ethtool getters pass the freed phylink to
+phylink_ethtool_*()? Examples are ETHTOOL_GLINKSETTINGS
+(uec_get_ksettings()), ETHTOOL_GPAUSEPARAM (uec_get_pauseparam()) and
+get_wol.
+
+The remove path seems to have the same ordering problem:
+
+static void ucc_geth_remove(struct platform_device* ofdev)
+{
+	...
+	ucc_geth_memclean(ugeth);
+	phylink_destroy(ugeth->phylink);
+	of_node_put(ugeth->ug_info->tbi_node);
+}
+
+ucc_geth_memclean() frees the TX/RX rings and skbs and the MURAM. It
+ucc_fast_free()s uccf and sets it to NULL, and it iounmaps ug_regs. If the
+interface is up, TX, NAPI and the IRQ handler can keep running against the
+freed rings until devres runs.
+
+Devres then does:
+
+unregister_netdev()
+  dev_close()
+    ucc_geth_close()
+      ucc_geth_stop()
+        phylink_stop(ugeth->phylink)      <- phylink already freed
+        ugeth_disable()
+          uccf->enabled_tx                <- uccf is NULL
+      phylink_disconnect_phy(ugeth->phylink)
+
+Does unbind or rmmod of an interface that is up end in a use-after-free
+followed by a NULL pointer dereference here?
+
+This ordering appears to come from the devm_register_netdev conversion
+(85d05befbbfc) and the phylink conversion (53036aa8d031).
+
+Moving of_get_ethdev_address() and its -EPROBE_DEFER check before
+devm_register_netdev() would address the probe side. Unregistering the
+netdev before teardown in ucc_geth_remove() would address the remove side.
+
+[ ... ]
+
+[Severity: High]
+This isn't a bug introduced by this patch, but uec_get_regs() in
+drivers/net/ethernet/freescale/ucc_geth_ethtool.c reads through
+ugeth->ug_regs without checking it for NULL:
+
+	u32 __iomem *ug_regs = (u32 __iomem *)ugeth->ug_regs;
+	u32 *buff = p;
+
+	for (i = 0; i < sizeof(struct ucc_geth) / sizeof(u32); i++)
+		buff[i] = in_be32(&ug_regs[i]);
+
+ug_regs is only mapped in ucc_struct_init(). That is reached from
+ucc_geth_init_mac() via ucc_geth_open(), ucc_geth_resume() and
+ucc_geth_timeout_work(), never from probe. ucc_geth_memclean() unmaps it
+and sets it back to NULL on every stop.
+
+Can ethtool -d (ETHTOOL_GREGS) on an interface that is registered but not
+open oops here while RTNL is held? ethtool_get_regs() calls
+ops->get_regs() without checking netif_running(). This covers both the
+time between probe and the first open and any time after an ifdown.
+
+uec_get_ethtool_stats() in the same file already handles a NULL ug_regs:
+
+	if (ugeth->ug_regs)
+		base = (u32 __iomem *)&ugeth->ug_regs->tx64;
+	else
+		base = NULL;
+
+Should uec_get_regs() have a similar check?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212041819.2913099-1-yuanfuxie%40stu.pku.edu.cn
