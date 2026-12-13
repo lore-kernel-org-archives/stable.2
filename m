@@ -1,115 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797130912;
-	b=z2sAJddh+scj+nAKjUpBlYacN5p5ysxSYxS8AsO39G/lKc35Fb4y9E4kQNOjDuiDrZzZ
-	 EDvhovnEXpVIEoqYlBMPwCSb5UetX40HgVy/NCOgrgUyrs6CkOvAhsaq3J6Wqtdo8xUy/
-	 hDQWr6kZTY65bDf9WifHYw8zvk/2oZ1cwfEDImWyUZyGny3e0/ypxgAFecAGUXYHU/Qe4
-	 gxhdCnKgjs2rphjdN98jAJ3fVbVwA8XBwBHILC9Nbd1mrIYdg/ZczuprevKYuYtJaAtw5
-	 XlxLUKz9Zm5ms3cPm3/jYC05AADBNj6sgPxgjv13LxqV605NgjPwtB0uCfb4BnUMFyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797130912;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=;
-	b=UdDOhdlk7o/FMxAzbJsXVJVTWB+ti1YRtqY1rRyUonJHvgZyphpP/GmsIBLZHxPjlckl
-	 9cU6A7Iya6kquv6zchx225KYD/+stuD7jnAUMeOb7cJbHa1qB17NfIRUvd/oeObsl51Bz
-	 tY9uZTqjtaDol9mj+hBfxi32lCwhO7leWl2I/d0ef4rWzR0lgk3bBZbOtGacRHaDMQzi3
-	 YiLFv575OOcKSaL33h6dwtd7tMJnCC/kDabtpezyhTcc2Tznx3Y8R1Xuuh/fetZQR9wIb
-	 96Ac7QA6QTxtcn2/FLJ9nMv/ug7EGNu6Q7MtCGFWEGL36Q68N/9iIMAIZ/jjnihEofw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EPqmDb8k;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HU9w6CNH;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797131195;
+	b=l3oRLH8zMaXJxxWf6XFfevoDIbZFa+J/CRq0HjID616rrMpAUoFaAngvCPXmPjFUPI6g
+	 gtbeHdzPAPJdqVKIXZ+AwrvdZzC8SILV7Od02RFjsw+m8vknm/tVqKrRDYYKij4CV1tHq
+	 TyLJsRmDvE2OtQoTVK2zp+wkjdYG3PnstLGLyr2kkIHmO+rvrmxl2sYxk6i745IHeUlRa
+	 9zZJMfABaNbX9DsHxjtyjHdHncJUPCZjG7FO0P0IKaS4i3BdP+Z06Nueksft+kAokTYcs
+	 p3bGk7Qig6CyZhl38iWuznT4PMjW3wJv1xYtnmN0KLL66keQbylFOdz+18AwGfeQ9mg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131195;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	b=Ke6kr+3EMMWaTDqsCXzxx9TwteCPxTNdY6RTQEe1RYNSyhygrVPYR6hw76mX51MfLI4c
+	 tZECvIR/pv5ah2rhUkLYVgXIjjzxJfhihfxqizhwtsj2VBN9IFZk5qdFnEVj+UMqWbTzq
+	 1b4bHjbfZjyB3+isZMISp+po3NYQa1NfdeiBuExhXWYgR5v3NxHQNOnY1UhERnOcYtEi8
+	 54Lc1eg8XA/ZtCiFWlR5yO1g0p60i8/RPak/ET/URWb6ju2HvT4DfBPCWyfILr82JVdEM
+	 n85HP+DNVT4PuwbBOBeLc9lqNRloKH5w3sMXyPLwKyzZSF5nGIn1KjFp/BZa3nzPMvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ukGpn1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E2D606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 03:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E2D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8014F606A685;
+	Sun, 13 Dec 2026 03:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=EPqmDb8k;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HU9w6CNH
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 07CF41400141
-	for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:01:51 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-04.internal (MEProxy); Sat, 12 Dec 2026 22:01:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797130911;
-	 x=1797217311; bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=; b=
-	EPqmDb8kNnxXXIRCbYY7+QFpbAxIBjuDZFH+BdxvlU7/nIgGajZCuGiNbpuq1ock
-	N3sEiyOS0icVHj7v/ThRqdYenWbHZJGj/93mAPxyl4goZNIGo8SLBK4PcQywCBWz
-	i/5KUqJ6Kvx6Euqfma/NWqQab+VElZjSBuPISvtDk9+PstPBCuZ/jSWW3qlufEVc
-	GlmgKMj+6YqTwtlA/E3diHqD4/wb5lpBUpn6D9XbZfTSsCl5+Yy4Ved3Spi4Irgy
-	GK3PO2CN7v3iOzjPoJtjweMujb+PpkThXxkNFRDocN34ab0bGCYI8XkPhe1ajnMC
-	Y+JbmhdPOTgpVGsIIX3WzQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797130911; x=
-	1797217311; bh=GNZS5tR9I5VByyD71uALKl5s/VF2n/dIODzrVZcrNW4=; b=H
-	U9w6CNHG3P2SfW9pXDBoq5R87ZMnblroGR7gTDWOXdkwv5rF9+y6jaEftBDncE6W
-	u9BaLJYCjEXBjtQLUTdPrrI3uDMvv9LC1zQDWQL5Dn4lBfs01PFq/8MswbiTuKl7
-	Hlh3BsFrPF8q+1bW5961ihL0rHK5fm+KCWORJ0fRzg1B5CnG5DEXqBu4GGKVvvYx
-	meMumH1uHl7xliNqbSgsj7mvoDEp/0/uyx93j5CZqw1Va5cpTGTtNlYxOOwFpref
-	KjCidcwelSzXq8Y/WHC9W//CfJcX+0AAdauox7lIPSwS9tnlzmU7sg8sE9715Koq
-	jz3ycHOsAJD9p7MGhqLrg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797130911; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:cRroI92mPU8i+LBGD7WfdVchfoiJPHb5Lm9+1oP83Q6qrMl
-	BGbV3JjrhwqOtZwqFXTrBr+d9Gaw/72Qw8CTL7v6sIrEq4/pT4qcEK6qah5/CCIn
-	m/2XF/Me55Ff4Htxjy9cbEM5GXS2FkCxDXFC+YcGKJPmN7kDWPDyC1uNeP9jxabL
-	1zBitUD8JyAT2hO0jc2mb8jp7wFzKtbw7tmcUvesM0F+ehq2In9vk1NFnrubQLFN
-	ce/UclEPSbDwV/Mh+KL7F83TOQfApirPZhQnYfr95wnPchQHJvKsMgBbE/fV65o0
-	Z6WX1GUmEicipc43z0gthR3kFP2bkfB68ddxndw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:jzS50a/9+1ILeDnWz/yAFGfcKYT8be3hpUqiPD44XE8=:eRYReEGk/4LIgjVdCmjDTcgkoRToBgTHl9kpXpCPJAk=;
-X-ME-Sender: <xms:ngoea1avPlwOBZANe_trcFZN9cuVexQXfwgmAobmrI5TqJzhcyEnYg>
-    <xme:ngoea4Q6g6v6Ss9QR33VvTvJFG37hBjry3kRVpSFFsAnMEQFM95CRTyixSN9xcFkM
-    hItpP8-1awbmNmgyT6hVhl20kq_8_wq1aNQ7cdtv-fnMzxrK6Fy_miDMQ>
-X-ME-Received: <xmr:ngoeazdpNmD-jt_7UeMtZODo9uYZgPOLQ9dKDW8uWirvFOFt72W6xj8xZOcnvHvUhTDyE1Dt0PpjwUnqf4Yoodz-w7zolNiY>
-X-ME-Proxy-Cause: dmFkZTF9XUxzFewIyBLGls1FRhZtG1bBRjuwggkGjdmV9L87NEfFNglNw6lYcZjkjWRqwZ
-    A/Ljz89CJbYkMOj2NObEIxZStFwufo7RuMDvznDvj3T6I3bOOgd4oa0yWiyqAA70xKW4Tp
-    mkqvHAA86Y8jwYTeHopbE7HmvnXcXOoDWPtQnSxeZBKJ12K7IWGFNW3ovkJuFTe2/z8C1I
-    0UGgOr3LNIUu8THhX/qmgiccUgx+Y5GXMkhSDgXni8jnxZ3Pc8ptQY7GiZNsS7inQy/AyB
-    j3bAy3bZMpY9CRkmIIXYlZ2bUpLm+GyUjqNm2O6T6TQqx9bfLtx6sNMgLTTJ/RYIgNl4Zb
-    /mTHcQ2pmWhIuerS6nXIacVgQZ2yYBZAu9vUTWEqABuJLbJqHItLpYELOKe7MPlyz4DHJn
-    Ciaqmiyns1dapW2yUFDbMKGr0apkF3uKpRdhW/TUxvEAgB5XUMBEigqdm1RV/fU2YW2OIY
-    1GUGtSJOcFGL6b0SHt4OEv9SgPFY6baciHryCOI1E34VTfrpMuFRsBpu88aIdDB6/bXQiM
-    UL1gjQsb37AR7oEUYHnLlrvuoXq0Rz3hNh6nkUOYe2or8pzqDN8fV5KMDzeKpwrO2S53B8
-    ex+SNhS0YMsG0ZxVii74COHCDJMB/UY0NB6QfojQ2ssAmBr9iXUKf5vBZObw
-X-ME-Proxy: <xmx:ngoea3kg2d05xe7RJvx5pjjomFcRWKUiZCHo8R4xNqCEkx214DhwVg>
-    <xmx:ngoea4hCl-H66PUlrjGPHcugrajFMUEP_9Xj5sAx14JKtrWD2wTE2g>
-    <xmx:ngoea4Ea6fgLvCA_1XgMc2QW_tRMBUTO7508ydCZBl19k059HxC3EA>
-    <xmx:ngoea3xQxr-ybNPUUuw6NrNEpoLD_T5mnKJ_zUr2-xHqF-D3O09jjA>
-    <xmx:nwoeaytgxaQ-mTKjcUxSKS6xdVqhclXGKXcIJECBIKOm54jD0TjtV6U0>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 12 Dec 2026 22:01:47 -0500 (EST)
-Message-ID: <048b06c6-8577-4413-a8d0-e44ad63a9201@pobox.com>
-Date: Sat, 12 Dec 2026 19:01:45 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ukGpn1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797131195;
+	b=w+pJIfAmRTT80ZUsyWe6Joontz93r0qgKAYkwurL2fesqtgwubtCNT6ZUH4/INf7YpNh
+	 oTgZWyU+kTsYPiK/E9E/oPQUTZPhD0vrV6YtNDOWd3UN3eC1oUCndZTy4SUx9J+meFuWK
+	 zvaEL+ICfw06cMgXGABQ8JdQRzrP5cLse3j2fCz5hen8Bqz75GG8eO2DmSy3SataANBRN
+	 auMgaRFQPEE64nFMmdEO8t+jdxX0QAm2iFpyZRvvJi+bKklsG2u0hC/vbtN07zVyW5CeB
+	 HGatZDnMFIL8b0Ugv4Ju0jG+Z2HZVGE3WRf769GPzyuSwwRzVw8RsC50v9M5G+ZtxCA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797131195;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	b=pwCarWAoX1i6UI6PVowh6ZMY8YYoOwsxULu5+N1u2t8XgoaTJGpyJfmfENbc1PQbJdXd
+	 J7v0WpxWlqW/2OdIauSpgD0x1HfbfGxC3QgCIjAgMfyF4dCx07wIyOgNloqyPsPGG/rF0
+	 exp0KWb/RqVnk2DgSUJkT9hi20FeS0pIjzOoxZcF8oYa6H/WremugM3sHVTRzTIXrABRM
+	 v50V82CKJq6XwV7hopuS1v9DU/8GqayUXLiLD5YVhdGgyWFnnGraesvoo1LivBJSSkqLT
+	 cskpcow/k6iw8M0ExLp9yOe9pmo8Ly3raGxMh9BQAVibw17uyPaUHeJPgDgreWErhag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EAD61F00936;
+	Sun, 13 Dec 2026 03:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797131195;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Q2ukGpn1JYMF5qWCcUAg0fYP5AbxoXOAcUeGpdt3KKH98FTE4Vo/Ji1n/XBjmAx1G
+	 PBBvLcYE8NLkT5jCnjNImdklpj2NJEyQQRx7GO6OD9xKujwmAm3Rlde2/DW2EAfA74
+	 GqdZVBZNCgcMJD9x/2PpUvLsYw2aKxmH+4JnUcQkMdVl/TD0Xsbi5DljKi/KpmhZmz
+	 ayQpp9TQq4Xswl0G2SnvP5Fq0FbNzPrfJKXsnE27+vpq1BmuIDyrWNVd9f2FARcyXb
+	 GCWERPMi/r+VsATv0HyI1kdXOKIamMYcURFmVBo8imO0CzvYnLJVr3W9Pktx7rj8KP
+	 +VrnsxfpcyZPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D2626531C2;
+	Sun, 13 Dec 2026 03:06:32 +0000 (UTC)
+From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
+Subject: [PATCH net v2 0/2] vsock: account queued skbs to a memory cgroup
+Date: Sun, 13 Dec 2026 10:06:21 +0700
+Message-Id: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,46 +83,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105151.464985274@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XMSw6CMBAG4KuQWVvTGUwlrryHYYF1gInQkpY0G
+ tK723Tr8n/kOyByEI5waw4InCSKdyXQqQE7D25iJa+SgTQZJESVordvtZCy2tCIF7S2ZSj3LfA
+ on0o9wPEOfSlnibsP38onrNO/lFChuhate+q2IzT3aR1kOVu/Qp9z/gGI/NOwpQAAAA==
+X-Change-ID: 20261211-vsock-l2-c062f141cc3e
+To: Stefan Hajnoczi <stefanha@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ netdev@vger.kernel.org, 
+ Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797131191; l=3230;
+ i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
+ bh=XcGSdgzE8Gt6MJRrrZVWAwYeQqBhfH3z1EKErKmRPxA=;
+ b=IH0PetBus6bZxqiXFpDd8+kXIugOdHQ1CcWlpx06WkxOn/MJEf5HuUnBnXlPqLa7YgloJJojU
+ hLEseEzjlu7CvLrbwzEwSPUCiSPcefGH85Kq/U83BZUNpkZPaUaJjvu
+X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
+ pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
+X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
+ with auth_id=1383
+X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reply-To: thamrinjonathan@gmail.com
 
-On 12/11/26 3:05 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 436 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+vsock skbs built by the virtio transports and by vhost are allocated
+with GFP_KERNEL, so data queued on a socket whose reader isn't reading
+is not accounted to any memory cgroup. A socket's buffer can be raised
+to 4 GiB - 1 without privilege, so a task can hold far more memory than
+its memory.max allows.
 
-Tested on an Apple MacBook Air 2017. Working well, no regressions
-observed.
+Patch 1 accounts skbs built by virtio_transport_alloc_skb() to the
+sending task's memcg. Patch 2, following Bobby's review of v1, does the
+same for the skbs vhost_vsock_alloc_skb() builds for guest to host
+traffic, which charges them to the vhost device owner, normally the
+VMM. Both only charge skbs that carry payload, so control packets
+(credit update, shutdown, reset, response) never fail because a memcg
+is full. Charging the receiving socket's memcg instead would need
+sk_memcg support in vsock, so I left that as future work.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+This was found with the help of Claude Code while reviewing the vsock
+buffer size and credit handling, and confirmed with a reproducer on
+v6.12.121 (KASAN build). The code is unchanged in current net.
 
+Testing on net (7da4f133091d), KASAN build (v1 of patch 1 was also
+tested on v6.12.121):
+- patch 1: the loopback reproducer is stopped by the memcg OOM killer
+  at memory.max, and memory.current follows the queued data
+- patch 2: a test program that drives /dev/vhost-vsock as the guest
+  shows the same before the patch and is stopped by the memcg OOM
+  killer at memory.max after it
+- tools/testing/vsock/vsock_test over loopback on net with both
+  patches: 44/44 (test 33 only prints a G2H transport notice), no
+  KASAN or WARN
+- checkpatch.pl --strict is clean
+
+The reproducers are available. I'm sending them to the vsock
+maintainers privately.
+
+Not covered: rx buffers the virtio guest driver posts from its refill
+worker, where there is no task to charge. Also not covered:
+virtio_transport_collapse_rx_queue() copies queued data into new skbs
+allocated with GFP_KERNEL. The uncharged part is bounded by what stays
+charged in the queue, so it is an undercount rather than a way around
+the limit. I left it for a follow-up.
+
+An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+could break users who raise vsock buffers for throughput, so I went
+with accounting, but I can switch if you prefer the cap.
+
+Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+---
+Changes in v2:
+- Add patch 2, accounting vhost guest to host skbs (Bobby)
+- Only charge skbs that carry payload, so control packets can't fail
+  at the memcg limit (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261211-vsock-l2-v1-1-762f8b038216@gmail.com
+
+---
+Jonathan Bastari Thamrin (2):
+      vsock/virtio: account TX skbs to the sender’s memcg
+      vhost/vsock: account guest TX skbs to the device owner's memcg
+
+ drivers/vhost/vsock.c                   | 7 +++++--
+ net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+---
+base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+change-id: 20261211-vsock-l2-c062f141cc3e
+
+Best regards,
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+
+
