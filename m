@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154450;
-	b=BDZjZpJLvALM8N5LdcO1z07h1cJRLPoLqThePGrNRgwkqa7Cnr8GIFpQxpQTaqlsVnXk
-	 WCRFzH9/hIhBU6XJY36t/ph+t3isenkvYfop50ZlE/pIUauxgLF65uslNzpycc5f5iUZD
-	 O1nEao88ZHyxmZvKYwlzeC6UeLq+ln6Kmuab+4UfWFkn3c9M6EFw9xf94UwjVJvsp09tG
-	 nQIbzxbdot0iiPPbpKSLgjtCc/5LMTkAeOaBnMTXxH5MbpKdGkdl6cpcPWD3b2R0+CTNB
-	 5zb5+O7TzxenOkuZBhWg0JkEwBYoAnMOypnFO6E0mR41ns4PLZ8TJLCcMx2GH8D1n9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-	b=GqQ4Bj5H2NdngmI5doEa/7kmfojXvJs8h6nrASJpbDE+OmXiDqfupc3VvGzeSRFjt93E
-	 32e/AdywWPD4mFF6iWfsswb+HVUkc4fcrcQ2ogyyBrDUvSFXgIx19H/ktWu7eOIPa5ylo
-	 oEtD8aRnR+u9x0iGBxC7FgX9JKCft4fC6m9C+Z2ej3V4p6zfxqWF6NW8hLEtYFsB7rhVF
-	 aN+ZuutZCfNbRBr3qnIONDlLrr0TZHzxhZE2EJx6dCMwdL3RWvlNhhF/7RrGwQ9J8A0kr
-	 m1/kMBS3pW6yKsNyh/NQ3XEnpGfXdRgfOFn6vyiGMwtMnz2Kdr0Lr1f9PvVc5R5CREQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRTeLgle;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797155502;
+	b=ZcO3nK0PT+u5JHVl4BY2dHjqBg5wiejaIpQl/okoBF0FDAh90R0pEOfikQXg6208GnHk
+	 Ch6DAZjhU43qjhEZoU6Bwjow9pHBjeX1lu5DLqUlJ3Y3jy+RAOesQhqyzgwLO5ReJgZJm
+	 U2Mk+giOdEgh2jN3dkSrubqK41HPAtEhCWZ4I1HLXew5xSDeMFgY6oe5TPQxuNYf/mLF8
+	 Ai9t0pLvUjbuM5/mFnzuJtdwq7r7PXariQuJ/q+bKjLGJzQ89ACYXjXnzaed1kfMB12yK
+	 bsgCvD9/vwIB5vH1fX1WAlGO/8qfVvk1z1S8AoKtgOYtUnX1/LOE0S5Q1xSkTI55KWA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797155502;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	b=VxnnMxUj6LGdTL+gfYR/ZBByLwtf0lMIgj2ccNcEKpeQyjJvJVvrs1XQKvCz291FHJXE
+	 QEtSvl+R0HQFMWoD4PmJEEMtb4WGQJVcNz1QSnoWUr7e6XAoPSq1mPXE/gKye5WJL9iSm
+	 9mHr0No3jqtMscxXaG8cwrVzH9BMFS5y+RuP7BnZGugTZD3JpvHb55i5pMxOOVW2kztyh
+	 IouLcrtoHBzTwcRa9yV+hc+qGyenDsG+el9AleoSAHSKsQlxomo6TcfK2gNhgWDOIR1ws
+	 0qZ1C989iOK6cV4G1KsxoonmcbI9fGmOpEuD4+nwvCYsKBYSDi2Uy8KUOzyZ/0zUHKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqbqK9Mw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB01606A338
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 09:51:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqbqK9Mw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797155502;
+	b=qQzYlgL1/RZgzDeWOKP3VtclqL8ZjJkucTQyCyDuoC/P1XDvqYM7d8xz+mnXngtyMIEb
+	 a6D0olWCjyau3DrfQPd2K0dSC73B1cmCHrKQ9UbOOsoIy668y5wrqsSCi07vhYm29SuCy
+	 QcasiV3zj1rZ3OhfbBNOPZG9zOxCHr0/njuW51SNWJQuv9+zZPWZkVVK6fdOzl28lFxa6
+	 heW92zMUf8eSPpayE7ZDwKmNviLfiyOp61dhlilDx/xVHe1FvAPeclT6607q70Hdw0/61
+	 sTGpethyHjI9Dex+dZF3is4WLuSt6ujV+yh72R6++cuZ2rda9q9m5SGmceXlEkKwSKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797155502;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	b=lcbA1NHH200nRjq3opmQFlvAAAPYxX6CglmYS9uhs96yV2121FOi/4chNw3Q3JrtRPDp
+	 +ApyBxxPXgec0TVGh84y0eIJCk+vs2c6hdw1faemEtzZbqc1UOXMi0ar+A/Wo0WkLWexj
+	 2NhdHKbFr4Fg7zK7dXk3qNCnLKd2QOmIw5mYHSfDt9BDdxxwRuvMbXD/cGSOYJrYOXCxt
+	 tbOk6y+96Ifcy3j/Ol9o9RofNfTLzibsr52CEaw4X3Gsd1at6gs4wk88chbG6CZalAIKy
+	 dNH8FHE4i0w5T/hE3qsBwxRVAvHhQFI/Jq1xrOZZRSyurk8ubLA0onUBtfm34dat5vg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42341606A329
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 09:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42341606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRTeLgle
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f47a869962so9365755ad.3
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 01:34:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797154450; x=1797759250; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-        b=SRTeLgleoCGJm+3m57+Pmc1h0FoR5Gym8h0cE1TT76CIgCtY/jj0Wdwy1A+LZxn80e
-         OYY03XMj1p8hFCunqYOEdR6xgRtoq3882n8wgh+RI8mVGA4rHrEPrbalUSoS5019js61
-         A+n7Q5Xl2D+BhyeEo+uTTZcuCYtWRT0O9UiIszlp/c5CZ0kA0vjH8A1tf/RkHCIUsNSC
-         tZ9J/4XGTJplqDjRRnU9Y0aOSTbJxelTSj+VS1IQ7szp0F4ARwrRFv2zMcnq+JaQGPtv
-         KGxD3CNFS1jQSpfbesuSRQPRHchTK+R5P4sap1qDrMup191e36Jf/M9bFH64YlHgorIw
-         IqOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797154450; x=1797759250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-        b=PREPmX8Y/aW4G7J7yfXnNIl1/NMkh+piR8LQ0Jp5YhLgd1lO4C5PobDPIzQz588HzN
-         zIqO/DTtY4Fy2xMCmsF53+cuSpOa4GIEecaZ1WPTA1ss2WEbwmeQZFkRGdo8Zu5fMo+D
-         F9qYG6g3fVYL0pRcFmmQMwt6CG7JavFTNCgbzRZ/4ExbSaW/CpqhLQdqQTJJK74F5+CE
-         zefwFvTWHwFVcT9JKDKefdN/A8JD1X/r8V0U22eZmzWD97Pl/fXnSby+FzmJR9bsdqxv
-         0xCcsXzuUK8LEgVjk7bH0dq2uJJ2XAn6vNo9HMLAJltay2T9nr/FyRWNH01y5Gky91Cj
-         Eiag==
-X-Forwarded-Encrypted: i=1; AL+hErHPkrf6h4s99B04kgbq1ioehfNxlngU4ccIOXgPPGkRFHN6/apv4LMGUv/3p8ycWakRJNs9GGM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFb4iBdxs+5WYz6HGy4INpw4RZso2OvVWl1QMNCwO/St7CqlcD2
-	m96GkN47HrY8Qnm4wdk15Xl8EPc/f5E+0vlnB3OXsgeAwWENXQ9dQNQ4
-X-Gm-Gg: AZFdTZejmmBKEB6PtqDyPSrqPz5Nf5aoeox4q9l3QHj5da4a6HXPJwVfcO2WUZNdBhj
-	emq5M5IIteQXfOiG79wD6Vpfw1cndAnF9iPWJf1h5INmj4TcduX7RnIZAc+el0xXXIedzTzz1HV
-	k4O+D+barE6LyeccdJXbVIgXnNbN9ZrZof5Z4uEXIKBXE2DAtGwdNmpHb+mae4adR6mPAnn3EqJ
-	PJhrgPB+XFxTnlcRmM5c2l2qNUSNcj3e2vCO6lRZ7LykV8rn3k/nG/al7El24LIqNkpo0Q1RnBT
-	HBrDWiUbkOCtr1yTFi7vC33HNI1ILdtZXdtdhYAgD56jqFCNTaP0tPLjOwAFClONvuQmeL0eri/
-	TCl9/BTcglt0Np3pqZ+r98H2LjqQWagTSQ2uWwUufaGpqWsLi1hBvN5iGzong+RtnfOdvh2dAZG
-	dra+gTfxpULasU+kC70/TP9AM8zvzuFn+TxqAjP+7anx94dBQEQiAWGGqIkOSXuYP9QS0ptEOJW
-	icetkBf3kAkjXeIj7Lxb1NzicAD3MOxjC39b+JnJq60hDehKMJg2dc7FH38+F3f87+SUrqIsBMu
-	s9K24y5W+NEHIisVqYagp8T3K/V5lwhD73cn/oVmfA701owdRAObiG36Mhiy9gVDlifmcSWtAMR
-	Ld4rSG1wUWEPKdnAhLik6tnaQi2HqbaIhJ87NTUd4GIswp06unxFFtNXMf6proBCY1XKr+TylvH
-	vTnSwi8kbBg/4V9nJTzWX+dnA1h6rzP0YkO0q0wtSjxTl7XEIrIHUOIkOJnh8=
-X-Received: by 2002:a17:90b:4ecc:b0:3b8:bb1f:8e61 with SMTP id 98e67ed59e1d1-3b8e9d2c078mr2076639a91.9.1797154449578;
-        Sun, 13 Dec 2026 01:34:09 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm5782898a91.3.2026.12.13.01.34.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:34:08 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	James Hsiao <jhsiao@amcc.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Christian Lamparter <chunkeey@gmail.com>
-Cc: linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/7] crypto: amcc - fix missing DMA memory barriers in descriptor handling
-Date: Sun, 13 Dec 2026 01:33:54 -0800
-Message-ID: <20261213093400.3369899-2-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213093400.3369899-1-rosenp@gmail.com>
-References: <20261213093400.3369899-1-rosenp@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CF561F00936;
+	Sun, 13 Dec 2026 09:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797155502;
+	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OqbqK9MwL0go47rq2uaEf/umnPDpQ6eGc+TZvRpFWvWk1BOiQL4L6GiHPKhYKYrVX
+	 FhL9CemSdHb+Qm1OXlsxPIF5/XRLcjQRGmmVUnmPKic/mkNO1mSdmqv9U2hURAs7kp
+	 e8p3yC7X4VOS4SvU8TRZzGtyjEUob5jX9+9k2J8d3OO+hY+lUl6ctpmGEJIwuCdP1Y
+	 eZ8bNq84gmvCCS8ryOrfEN5q4aSNEMxB+scEe4Xca9JHFb8Pr4LtkecWjwt/orzhIM
+	 2RbkkwSyUC6QVt1ZRaHzUlGgOBJQy055MfZZfMdjR2IccVW+99RknNIIy4GlORADpg
+	 aVlkQCksaCmBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5D2F53422;
+	Sun, 13 Dec 2026 09:51:40 +0000 (UTC)
+From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 16:51:27 +0700
+Subject: [PATCH 6.12.y] mm/mmap: fix VMA iterator range after a failed
+ retry merge in __mmap_region()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,113 +83,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-m1-mmap-retry-v1-1-9ed164569106@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrJ3gREhNryJdiP62s4iVSZGKe
+ HeDy2/x3kEZpsj0rA4ybJr1uxRIXdH4GZY3WKdi8o0P4qXlJJzSsLLhZztjarrYxTjiASrNapj
+ 1f/96Ck682+l1nhdqWwlDZwAAAA==
+X-Change-ID: 20261213-m1-mmap-retry-ed089899ce7e
+To: stable@vger.kernel.org
+Cc: Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Sasha Levin <sashal@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-mm@kvack.org, 
+ Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797155500; l=3449;
+ i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
+ bh=Uhk5gbG7V8dC2ROCQAgu5qPBGGZ76c63dbsE+u+W/sY=;
+ b=29JSJJtQSr57H7czqlARZDSRSDS5Dct7eleWS8jLQK2MnPldLTSJkyWABVSom8iCcm1DY5AhQ
+ kuJqNeGeiwDCMZEdS4ZfwOXcg7g79LiDVw5rAzFdLcuUNoja5f0sVGk
+X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
+ pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
+X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
+ with auth_id=1383
+X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reply-To: thamrinjonathan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The descriptor ring lives in coherent memory that the engine scans on
-its own, and PD_CTL_HOST_READY in pd_ctl is the ownership handover; the
-INT_DESCR_RD writes are only a doorbell. crypto4xx_build_pd() sets
-HOST_READY before writing pd_ctl_len, and nothing orders the descriptor
-and SA writes before it, so the engine can fetch a descriptor with a
-stale length. The wmb() before the doorbell does not help, since
-HOST_READY is already visible by then.
+From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Write pd_ctl_len first, then dma_wmb(), then HOST_READY.
+When ->mmap() changes the VMA flags, __mmap_region() retries the merge.
+If that merge fails with -ENOMEM, it falls back to a __GFP_NOFAIL
+mas_preallocate() so that the following vma_iter_store() cannot fail.
+That preallocation relies on the iterator still describing [addr, end),
+since commit 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling
+in rare merge failure case") dropped the explicit vma_iter_config()
+there.
 
-The completion handler takes an entry as finished when it is marked
-PD_ENTRY_INUSE and pd_ctl has PE_DONE set and HOST_READY clear. Because
-the entry state is written after HOST_READY, an engine that finishes
-quickly can complete a request whose entry the handler then skips as
-not in use, and nothing completes it until the next interrupt. Marking
-the entry in use earlier is not enough on its own: pd_ctl is never
-cleared when an entry is recycled, so it still holds PE_DONE from its
-previous use, and the handler would complete the half-built request.
-Clear pd_ctl when the entry is taken, mark it in use before HOST_READY,
-and publish the state with smp_store_release(), read with
-smp_load_acquire() in the handler. The handler can then read pd_ctl
-while HOST_READY is being written, so write it with WRITE_ONCE().
+Since commit 97f295d2d436 ("mm/vma: update VMA iterator state on error
+in new VMA merge") in 6.12.119, a failed merge that moved back to the
+previous VMA restores the iterator with vma_iter_next_range(). This
+leaves the iterator on the range after the previous VMA. That is the
+gap, which can extend past end, or, for a MAP_FIXED mapping over
+existing VMAs, the first old VMA, which is still in the tree at this
+point. Before that commit, the iterator was left on the previous VMA,
+which is not [addr, end) either.
 
-On the completion side, crypto4xx_pd_done() reads the descriptor and
-result data right after the PE_DONE check with no barrier in between.
-Add a dma_rmb() after the check.
+The NOFAIL preallocation is then done for the wrong range, and
+vma_iter_store() writes the new VMA with a store type computed for that
+range. In the MAP_FIXED case, old VMAs that should have been overwritten
+stay in the tree after vms_complete_munmap_vmas() frees them. This leads
+to a use-after-free of a vm_area_struct (for example in acct_collect()
+at exit) and to bad page map reports.
 
-Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Set the iterator back to the new VMA's range before the NOFAIL
+preallocation. This also covers a failed merge that did not move back,
+where commit_merge() left the iterator on the merged range.
+
+This needs an allocation failure in the retry merge, so it is hard to
+hit outside fault injection, which is how syzkaller found it. On
+6.12.121 with KASAN, the reproducer crashes the unpatched kernel and
+runs clean with this patch while the injected failure still hits the
+retry merge. The mm selftests map_fixed_noreplace, mremap_test,
+mremap_dontunmap, mlock2-tests and madv_populate give the same results
+before and after.
+
+This is a stable-only fix. The retry merge in __mmap_region() was
+reworked upstream after v6.12 and mainline no longer has it there;
+__mmap_new_vma() sets the iterator range right before preallocating. So
+there is no upstream commit to backport.
+
+Fixes: 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling in rare merge failure case")
+Fixes: 97f295d2d436 ("mm/vma: update VMA iterator state on error in new VMA merge")
+Cc: stable@vger.kernel.org # 6.12.y
+Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 ---
- drivers/crypto/amcc/crypto4xx_core.c | 44 ++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 13 deletions(-)
+Stable-only fix for a 6.12.y regression; mainline does not have this
+code path.
+---
+ mm/mmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
-index a2ad8cf1d2d5..3fc30a9e69e3 100644
---- a/drivers/crypto/amcc/crypto4xx_core.c
-+++ b/drivers/crypto/amcc/crypto4xx_core.c
-@@ -762,6 +762,12 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
- 	spin_unlock_irqrestore(&dev->core_dev->lock, flags);
- 
- 	pd = &dev->pdr[pd_entry];
-+	/*
-+	 * pd_ctl still holds PE_DONE from this entry's previous use. Clear
-+	 * it before the entry is marked in use below, or the completion
-+	 * handler would take the half-built descriptor as finished.
-+	 */
-+	WRITE_ONCE(pd->pd_ctl.w, 0);
- 	pd->sa_len = sa_len;
- 
- 	pd_uinfo = &dev->pdr_uinfo[pd_entry];
-@@ -871,11 +877,20 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
- 		}
- 	}
- 
--	pd->pd_ctl.w = PD_CTL_HOST_READY |
--		((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
--			PD_CTL_HASH_FINAL : 0);
- 	pd->pd_ctl_len.w = 0x00400000 | (assoclen + datalen);
--	pd_uinfo->state = PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0);
-+	/* Pairs with smp_load_acquire() in crypto4xx_bh_tasklet_cb(). */
-+	smp_store_release(&pd_uinfo->state,
-+			  PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0));
-+
-+	/*
-+	 * The engine may fetch the descriptor as soon as it sees
-+	 * PD_CTL_HOST_READY, without waiting for the doorbell below, so
-+	 * the descriptor and SA must be visible to it first.
-+	 */
-+	dma_wmb();
-+	WRITE_ONCE(pd->pd_ctl.w, PD_CTL_HOST_READY |
-+		   ((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
-+			PD_CTL_HASH_FINAL : 0));
- 
- 	wmb();
- 	/* write any value to push engine to read a pd */
-@@ -1022,16 +1037,19 @@ static void crypto4xx_bh_tasklet_cb(unsigned long data)
- 	do {
- 		pd_uinfo = &core_dev->dev->pdr_uinfo[tail];
- 		pd = &core_dev->dev->pdr[tail];
--		if ((pd_uinfo->state & PD_ENTRY_INUSE) &&
--		     ((READ_ONCE(pd->pd_ctl.w) &
--		       (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) ==
--		       PD_CTL_PE_DONE)) {
--			crypto4xx_pd_done(core_dev->dev, tail);
--			tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
--		} else {
--			/* if tail not done, break */
-+		/*
-+		 * Pairs with smp_store_release() in crypto4xx_build_pd(): an
-+		 * in-use entry has its stale PE_DONE cleared.
-+		 */
-+		if (!(smp_load_acquire(&pd_uinfo->state) & PD_ENTRY_INUSE))
- 			break;
--		}
-+		if ((READ_ONCE(pd->pd_ctl.w) &
-+		     (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) != PD_CTL_PE_DONE)
-+			break;
-+		/* Read the results only after seeing PE_DONE. */
-+		dma_rmb();
-+		crypto4xx_pd_done(core_dev->dev, tail);
-+		tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
- 	} while (head != tail);
- }
- 
+diff --git a/mm/mmap.c b/mm/mmap.c
+index e2c51c6ed8..a62c130ffd 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1515,6 +1515,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
+ 			 * ensure the allocation for the store succeeds.
+ 			 */
+ 			if (vmg_nomem(&vmg)) {
++				/*
++				 * The failed merge can leave the iterator on
++				 * another range, so point it back at the new
++				 * VMA's range before preallocating.
++				 */
++				vma_iter_config(&vmi, addr, end);
+ 				mas_preallocate(&vmi.mas, vma,
+ 						GFP_KERNEL|__GFP_NOFAIL);
+ 			}
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261213-m1-mmap-retry-ed089899ce7e
+
+Best regards,
 -- 
-2.56.1
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+
 
