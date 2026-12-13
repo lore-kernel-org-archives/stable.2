@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177166;
-	b=D5Vwcf+o7EH2xnl1b052qgCT2tmdGwX05c11cCaP/YCVzdsuCzsv88CafRp34g0F/gF7
-	 t/Gd6jtMantqD7zRzIZDdOISrsTocZVR0K4LYNZ9wuI6EqLFLPdv9kSdcVRI1IKye53G+
-	 Cql0xCrgrVdg6KnflbJ+cD2DRmPXTk9AF2bB484cDybAjcBMAi0NmOZZnclejhtJA2z0M
-	 enTDNco6QqcASUu/VtTfTmm5CGHFsokTGDNx47SHqflm46TvqKlHok3zC5+JwCBmaD1eo
-	 TiH0i8I6OenJMcm5Xurg6lUEEkaQUX7C0lxl/QIlpIHEb5hoVn3SuNqaUwaDpILSHWg==
+	t=1797177439;
+	b=vPxVaQmOCHNnDuAOhnOYTy+VyvNAppOn1I9dHhYZY5gxD0LWrhItNlRnGBL/y6kGRbj1
+	 1rm6DY/jh0JH4/cbld+Zw1CP+Ll1U3WQfrsM7eRZ4qJm1wlSUrjptuXHAE/aTNkGwc/l6
+	 k5hEx0lcd9XP17sUBO4mFgZIS3LZ0caYmCMsL5+X8EfAbcCySTHhXlNR8x8byjfrWzx2a
+	 mlJgYGIkb3gBa7zkYWvg3NpQ6nPCZGYmy1y8C9Z9YJIpABVegr5YxJXkpLjR2QYMmFxFB
+	 S1ajwu0F7dDKj2dOK4oUZXbPtXYFYMTgAqRcZdB3JZRApNAS3YZO33ct+EaeVIIl1zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YTiWaarl/+9u1iMZUfjy0RU9E14LeFV9URczsChoIeI=;
-	b=wL1QEFLqF782kqOFQ9dUXmQB6l1WpXMIdAdbetWHJLjovJUTC0Y1ps+s4KYBeKsQYh0y
-	 fZ0qAKAxq9tAZWYb0nMQCNGEpj8WvOu4/ImUFGIog59AVOKI/jlpvOxprS1ZXv5reVo9y
-	 pvFcsYghgZdAi/jE2rYu638TxPGz5NZr1eEBmwcXERSQQZ2axWDuAYBS3ShqJ0whsNmhZ
-	 CJYjbz+jBRKnYGwq0c2X2i+Cb3LBHRZVYDSvKO/5WxjD5OohWvevfWfwyGvRxLtE08lXj
-	 CwiWvcWo4kQDlVseL4EoaI64mc2k7RHd1qopBr7eA5p1zpX6iki7X29sxGnyT+/glsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177439;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=dG56+HypagWL0DdtsI12gwNhb2cTNYE2BljgmPOCs0o=;
+	b=rvCKtvuDTRiMGiFTmNjfPrxB8W0Fq/z1wtKA8q0ASNt5vJWKmA5Nzq2mhm6VO2mM56M1
+	 1tHuhxaDqkDyjqr3G4kadYohqgWu/I/LYSxDmv2VIuZd3fvLYSzEJ1P+fl9N152q06VIC
+	 fTdZKa4++86ophe9jo4Ezbiu8RmGN5oqKMSa5MkSm5sqh/ZxTa2C2wO6qLmUActsfDRbn
+	 X0AuHclo/9t63gcNcGy+8KNi2JUSHgqobRkGlxymSwO1mPFAYRAIikxhqxlXgu5EXGSXc
+	 rdc/46eBml/V2ittSOm2XN0QflErkfkkereeOkbfOCXgi6p/HGVr92MpNYvsTaw1aAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QixypDa+;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G3j/Ue1C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9083D606A688
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 15:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9083D606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455FD606A31D;
+	Sun, 13 Dec 2026 15:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QixypDa+
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9213f004a14so34901586d6.3
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 07:52:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177165; x=1797781965; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YTiWaarl/+9u1iMZUfjy0RU9E14LeFV9URczsChoIeI=;
-        b=QixypDa+UFVk2Wk91HuqZqF5b3YNS5Yh2n2FLbnE2HTWNeN2b/huX19/zIv8e1SrEE
-         5I2dSOz++jFmBTHZwyx9Ybo6uSucPyNxnnAIC1qZS450Q2hT9iex8KcU4/Yn5jkbIJxV
-         eMszpHuroXJlSLnL0Z/rLON05myfFft++RWszDygyJ7e22WUaOeO677fUdjn+fEaFrth
-         RwSNlVk/SSvLus4QCKxn7YDHEN7nNXNSr0bxyjK8OXZQOuOBZRAVLM6OufwNFUan/55b
-         WltGYvcR/TAbSjub5naEVOvOSTJlh+yNUtBP5yAnjigocOaGf3DlLWIAVoR8i7zRL5qV
-         Tzhw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177165; x=1797781965;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YTiWaarl/+9u1iMZUfjy0RU9E14LeFV9URczsChoIeI=;
-        b=opwZCCllclgKR3Kvx05zc4IE6+A2SUFHm0Cyb3IApLy/jSCyk/xXfDLae8ynvZYaJ1
-         ZorRC/OCN4lFUf14Vk0jcaghrsYB2WxbGACIMGif9bJK9H2JvGeXyrXEn0qy7t0zTOK/
-         yOn3MPPcXjErK7rynbrKM2vU8NraAc/ctBjW38wDVfiXdnr1KWks281g0HYTDvUZRLPG
-         wVAclaJo6XhRPhNogCgDkB3fIQi6voKJymQUexjl9R6ZYEkr+ESsH0HVD4qedBqfg/aJ
-         TX0oX8mart0yVwMESyo/yyDX0Edxy6NaMOjKe887uhLsP3FUSW4yINZwYbC4M939EgIX
-         klzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzgyulHoC+nURcB2Ybkuyph3KYGJXCgW+/R8lKXR0gjXTDYR3FGeH+hSbt1Q7sadbcpibbV/s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqOmXunCLYKQQPNKVokLMq1TvPi4cAzkmeOGjqdGlovfOeBkY0
-	bx/R5gvfe2IgtVBvi4mqygT5fkwh2LKw6n1UD2s2cPKh3ZpYZNNydvuF
-X-Gm-Gg: AZFdTZdPzBAzhAOQ1lCQqgFgBAhmbNKUqSfqC7Q+gqbjpjn5TZKYD6PuI4BUhoc2SP5
-	DR33jWkjblGTqpXxRSL/QhogY/RxFw09NJj7QyuBQ8kUw+qLpR4IrScpsear7Fybw9xPkza6tXY
-	jVGsEY6cXOmvsv+UQFYSCyy7JIH5Gx/zMVPG81LJ3wxEK/hZkUZrcoeYxtco48+Jx70Hizu+aju
-	PNmc6YGDe8AWIcJ4d5dqiH2nLoRXzsd54XMXag2YqD19ku2RoiLBkvaTnUOy4+0rcKYpASCa1fE
-	4jRBTizRVSWFfK9tpWMTiwm1vxuvPC3pcLAs8c0uIQfyVEBlqf6UoKfGPY3FuvibsDz0y0sdV1q
-	rEwNmyfCn8g4+dpUgkmpNNFFTmXKKG82TO58vYzkd8LbhKon3cAmwUSagKySdwnCP9RfS0oJ7od
-	Xv99+U96uhFeCjp8+OO09qsi5vnoSzY2Pbe27PllUam0fDJ8hV/ZcU52pOsZJQrTScc5I/x+3aC
-	7LoM2agML2UiazwsNDUb7q9nwwAv6E/yRNbdzqEuUuotUckP+E4jLZeHvbd1oCotDLmc77884w1
-	pK6+si51c6i/VJe49fhdFHPNaqWwN6NInOk=
-X-Received: by 2002:a05:6214:5f12:b0:923:d255:49b8 with SMTP id 6a1803df08f44-923fbffebd5mr69080136d6.19.1797177165576;
-        Sun, 13 Dec 2026 07:52:45 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-92407c6a40bsm15782076d6.35.2026.12.13.07.52.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 07:52:45 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH v3 1/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
-Date: Sun, 13 Dec 2026 10:40:52 -0500
-Message-ID: <20261213154052.08361014ae20f8bf@gmail.com>
-In-Reply-To: <20261213154052.eebd759fb7418dfc@gmail.com>
-References: <20261213154052.eebd759fb7418dfc@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3j/Ue1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD7D1F00936;
+	Sun, 13 Dec 2026 15:57:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797177439;
+	bh=dG56+HypagWL0DdtsI12gwNhb2cTNYE2BljgmPOCs0o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G3j/Ue1Ccu0Z+zItYwVlDvtTLADjT9sqys1nuY+xrIJP37Tnu5+fGFUMg3NWLmFko
+	 r86Q0nqK7MvrdKRq7zlduOkpiaCqvVX/UlM25NUMj91EwGXl1VCvtNqXPTEjEN8vgX
+	 3kY6dZuodB2ciycgnS4s8jToynJAnTawHZmltgksik7GqhmFuZ2Mn/loVopjRMmhxv
+	 08HlCjnlndq5wnh9vpSH9+Qxdu93am1aP1D8NBD4QRY6TtYiHs6fsSV/brfExmTDzL
+	 jrYu96kXxvAADFlNDANNVAP2tj4xMK+H5VMPt98i8uHiBYv/+HTC2/DuBSCs2ADbMz
+	 Gak1I5poiPeqA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+Date: Sun, 13 Dec 2026 15:56:33 +0000
+Message-ID: <20261213155700.3055130-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213155700.3055130-1-lee@kernel.org>
+References: <20261213155700.3055130-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,68 +66,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
-pages match a registered shmem buffer still returns
-UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the encoded
-buffer index and offset in iod->addr with the server's buffer address,
-while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
-The server decodes a bogus buffer index: kublk fails the write with
--EINVAL when the index is invalid, or if the bogus index hits a
-registered buffer, the server silently writes wrong data from that
-buffer.
+mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
+buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
+violates DMA mapping requirements for I3C controllers that use DMA.
 
-Clear UBLK_F_NEED_GET_DATA when UBLK_F_SHMEM_ZC is set in
-ublk_ctrl_add_dev(), matching the other zero copy modes. Fallback
-writes then copy into the buffer passed by UBLK_U_IO_FETCH_REQ or
-UBLK_U_IO_COMMIT_AND_FETCH_REQ. Document this in
-Documentation/block/ublk.rst.
+Move all three transfer buffers to the end of struct mmc5633_data with
+__aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
+transfers are strictly sequential under data->mutex), and read the
+measurement result out of data->buf while still holding data->mutex.
 
-Fixes: 08677040a911 ("ublk: enable UBLK_F_SHMEM_ZC feature flag")
+Fixes: 6e5f6bf2e3f0 ("iio: magnetometer: Add mmc5633 sensor")
+Closes: https://sashiko.dev/#/bug/linux-c8f21f05-b7b1-45d3-a70e-7b667715e085
 Cc: stable@vger.kernel.org
-Suggested-by: Ming Lei <tom.leiming@gmail.com>
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-v2: per Ming's review, clear UBLK_F_NEED_GET_DATA in ublk_ctrl_add_dev()
-instead of skipping it in ublk_dispatch_req(), note silent wrong-data
-corruption when a bogus index hits a registered buffer, and document in
-Documentation/block/ublk.rst.
 
- Documentation/block/ublk.rst | 4 ++++
- drivers/block/ublk_drv.c     | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+v1 => v2:
+ - Place __aligned(IIO_DMA_MINALIGN) only on data_cmd at the end of
+   struct mmc5633_data rather than on every sequential buffer, as
+   suggested by Nuno Sa
 
-diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
-index f07611b0d4..b182835fc9 100644
---- a/Documentation/block/ublk.rst
-+++ b/Documentation/block/ublk.rst
-@@ -599,6 +599,10 @@ Limitations
- - **Contiguous data only**: each I/O request's data must be contiguous
-   within a single registered buffer. Scatter/gather I/O that spans
-   multiple non-adjacent registered buffers cannot use the zero-copy path.
-+- **No NEED_GET_DATA**: ``UBLK_F_NEED_GET_DATA`` is not supported with
-+  ``UBLK_F_SHMEM_ZC`` and is cleared by ``UBLK_U_CMD_ADD_DEV``. Fallback
-+  writes use the buffer passed by ``UBLK_U_IO_FETCH_REQ`` or
-+  ``UBLK_U_IO_COMMIT_AND_FETCH_REQ``.
+ drivers/iio/magnetometer/mmc5633.c | 38 +++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/iio/magnetometer/mmc5633.c b/drivers/iio/magnetometer/mmc5633.c
+index 26c99db1a13a..186aad1757c5 100644
+--- a/drivers/iio/magnetometer/mmc5633.c
++++ b/drivers/iio/magnetometer/mmc5633.c
+@@ -91,11 +91,18 @@ enum mmc5633_axis {
+ 	MMC5633_TEMPERATURE,
+ };
  
- Control Commands
- ~~~~~~~~~~~~~~~~
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 3ab4a5e91b..5e0ed5afb5 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -5030,7 +5030,7 @@ static int ublk_ctrl_add_dev(const struct ublksrv_ctrl_cmd *header)
++/* X,Y,Z 3 channels, each channel has 3 byte and TEMP */
++#define MMC5633_ALL_SIZE (3 * 3 + 1)
++
+ struct mmc5633_data {
+ 	struct regmap *regmap;
+ 	struct i3c_device *i3cdev;
+ 	struct mutex mutex; /* protect to finish one whole measurement */
+ 	struct iio_mount_matrix orientation;
++	/* DMA-safe buffers, serialised by mutex */
++	u8 data_cmd[2] __aligned(IIO_DMA_MINALIGN);
++	u8 status[2];
++	u8 buf[MMC5633_ALL_SIZE];
+ };
  
- 	/* GET_DATA isn't needed any more with USER_COPY or ZERO COPY */
- 	if (ub->dev_info.flags & (UBLK_F_USER_COPY | UBLK_F_SUPPORT_ZERO_COPY |
--				UBLK_F_AUTO_BUF_REG))
-+				UBLK_F_AUTO_BUF_REG | UBLK_F_SHMEM_ZC))
- 		ub->dev_info.flags &= ~UBLK_F_NEED_GET_DATA;
+ static int mmc5633_samp_freq[][2] = {
+@@ -221,7 +228,6 @@ static bool mmc5633_is_support_hdr(struct mmc5633_data *data)
+ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void *buf, size_t sz)
+ {
+ 	struct device *dev = regmap_get_device(data->regmap);
+-	u8 data_cmd[2], status[2];
+ 	unsigned int val, ready;
+ 	int ret;
  
- 	/* UBLK_F_BATCH_IO doesn't support GET_DATA */
+@@ -230,14 +236,14 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 			{
+ 				.cmd = 0x3b,
+ 				.len = 2,
+-				.data.out = data_cmd,
++				.data.out = data->data_cmd,
+ 			}
+ 		};
+ 		struct i3c_xfer xfers_rd_sta_cmd[] = {
+ 			{
+ 				.cmd = 0x23 | BIT(7), /* RDSTA CMD */
+ 				.len = 2,
+-				.data.in = status,
++				.data.in = data->status,
+ 			},
+ 		};
+ 		struct i3c_xfer xfers_rd_data_cmd[] = {
+@@ -248,9 +254,10 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 			},
+ 		};
+ 
+-		data_cmd[0] = 0;
+-		data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
+-			      MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
++		data->data_cmd[0] = 0;
++		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
++				    MMC5633_HDR_CTRL0_MEAS_T :
++				    MMC5633_HDR_CTRL0_MEAS_M;
+ 
+ 		ret = i3c_device_do_xfers(data->i3cdev, xfers_wr_cmd,
+ 					  ARRAY_SIZE(xfers_wr_cmd), I3C_HDR_DDR);
+@@ -260,7 +267,7 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 		ready = (address == MMC5633_TEMPERATURE) ?
+ 			MMC5633_STATUS1_MEAS_T_DONE_BIT : MMC5633_STATUS1_MEAS_M_DONE_BIT;
+ 		ret = read_poll_timeout(i3c_device_do_xfers, val,
+-					val || (status[0] & ready),
++					val || (data->status[0] & ready),
+ 					10 * USEC_PER_MSEC,
+ 					100 * 10 * USEC_PER_MSEC, 0,
+ 					data->i3cdev, xfers_rd_sta_cmd,
+@@ -293,9 +300,6 @@ static int mmc5633_read_measurement(struct mmc5633_data *data, int address, void
+ 	return regmap_bulk_read(data->regmap, MMC5633_REG_XOUT0, buf, sz);
+ }
+ 
+-/* X,Y,Z 3 channels, each channel has 3 byte and TEMP */
+-#define MMC5633_ALL_SIZE (3 * 3 + 1)
+-
+ static int mmc5633_get_raw(struct mmc5633_data *data, int index, unsigned char *buf, int *val)
+ {
+ 	if (index == MMC5633_TEMPERATURE) {
+@@ -316,21 +320,23 @@ static int mmc5633_read_raw(struct iio_dev *indio_dev,
+ 			    int *val2, long mask)
+ {
+ 	struct mmc5633_data *data = iio_priv(indio_dev);
+-	char buf[MMC5633_ALL_SIZE];
+ 	unsigned int reg, i;
+ 	int ret;
+ 
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
+ 		scoped_guard(mutex, &data->mutex) {
+-			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
++			ret = mmc5633_read_measurement(data, chan->address,
++						       data->buf,
++						       sizeof(data->buf));
+ 			if (ret < 0)
+ 				return ret;
+-		}
+ 
+-		ret = mmc5633_get_raw(data, chan->address, buf, val);
+-		if (ret < 0)
+-			return ret;
++			ret = mmc5633_get_raw(data, chan->address, data->buf,
++					      val);
++			if (ret < 0)
++				return ret;
++		}
+ 		return IIO_VAL_INT;
+ 	case IIO_CHAN_INFO_SCALE:
+ 		if (chan->type == IIO_MAGN) {
 -- 
-2.53.0
+2.56.1.987.g2ec0ab4260-goog
+
