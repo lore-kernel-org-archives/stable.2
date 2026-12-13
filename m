@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797182060;
-	b=EM7hs6xsFwcGVDIy9GHU0WcEI4dnmbKfY1hgGMti2QmhN01TIjog/zFnXXd079TszOTj
-	 BumQ8nyt3Ksi7JDcbToA6pu0bOHW8S8aSdSHg73+PLKWZ9NGv7Fne2wX2B3WmAcFqB44g
-	 hvTk7fmRcSxXG2S8ttnSJcPgFncgjmx5RRz9icQgfV0m4zCjJKgXYwvFE9Yg7jqX66kZT
-	 FLCbg+SVQZmtatU4NMma+y2My5HzjpI+muOvP3TqlCdHFz/W7bsMt5W8iDwxksOQzuKFm
-	 c4prF/HmL8oWFb5ygcLSOKwn3qnrlJIWXJPvCvbNvEyiOwGtAoaf++71KQ9wRmsbi2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182060;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=;
-	b=2x8BSDsFZKWW53LgUITI2VmaqVe9EZMfxjyJkas54cI18LTqzzKnrCqBhCvencZOek/d
-	 XGemYa1Omt6JTqWS+Y64I0MGg8PMb3FPub/NHuCTvDmysvECH9bIuxesvKsY8/nDYtD5V
-	 1Vkep6Cav5nxr4AewIltUalTsggLmTEiYfdm3VExHjtDwqDCEe08WCMGHw5lcWrx5GwOz
-	 i73L6z/kIs2CmeD7aEIFCrRIXv75/1se+9pblNEItopFzHMWIa/G1qGORK0g7OakRcQNh
-	 ZjL/cL0RTX0u4KGcs9uSueJ/672VCY3CpnVGUyuy7108Ti7v87mrbyC8LccnD6CaGUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fcmA0Ngk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797182125;
+	b=hFAHWvtqm0oGMq9133Fzd0oqkC0+4RNBSv/6L+3VahRRVvOaYbhOm5u+lsgMpW2Hqbv/
+	 FLx/NQxAMVIjhQPgIPCjLPN11NCg3gtFkUepS1yT7eGCTQdxRqGyF5/916BNW49HaqZhV
+	 7b/b6PA2ePjfMY3FUYcGtCkygYm3/yohMBH2S62X6yvrbaUdoQTEsqBYR7UzKaUl91aOY
+	 iBPAeFoYy7nhz+7I088nQJM8vAuafGhu5GQJcm7GoCvu53AZ1RkjzywlCC8nn0Oz8tGhB
+	 SfPyVjiT+Q5hAnpqAYixOHcHJCMno7UNmfGhT9ugGsa+XlZ+1Ilfa8CjaC4Ug7BOwYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182125;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
+	b=xYpIz/ZsJvaIta/8nHJKi7MTLPUOUxY6WQbe+/fytjhNbeNr3/ASoRvJQWHeqU5BtKvb
+	 H4AjLl1W1m/qv7cGEGDy1+T9ZMrrqxCmb5jbdX/Ou/oz1K7fByM8MsEIBxSgZeHlb+bke
+	 Vfzz+0pwTieoRTryTlTVZOdrz1y7GhcL/c+/+T8GIY0JmL2poo4m0u3uY7phjMkgFaM/X
+	 iilzgFnlDwDExjW2GOx/YBTvblQOwfH9l4ZoLXrYXUJWPRlpmkaaJfUTGHuFhAkBb61Mu
+	 kqmfSzZJSeEzYTxMYI9PPENjozaVIE0dfNMXHK9tkZ5G5FzIPjCWtLo5rjUmRShj21g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A05606A31D;
-	Sun, 13 Dec 2026 17:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A97606A329;
+	Sun, 13 Dec 2026 17:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A97606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fcmA0Ngk
-ARC-Seal: i=1; a=rsa-sha256; t=1797182015; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=DKXiesglfJMx+Jv2HkrTUyh7JhvSCc7Nx+Z1jPK7W4XvlnKUoaIkwcYGyo17D3OYNi2GGAGN0SocqoH9LN4lIA/kbR4I6edSDPMTMCXW427ZK24P33SOkuZkGZhcKu8TO/iGPGgJYsZGFDGwLEsSYmhL2YiCHm37lFo/P1lCE6A=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797182015; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=; 
-	b=e5eHY6+5ahotynPCCjuEhb8G09REFC2Yf2cejNqC4jvARMao/oJjRAIf2RJt1F8DiW0CmSnbijOTPaiO9qLeiKzqnF5RsyBUj4Mw1axutrtKEYsbqoZBBkHm6y+9AA865AQgrUaoXLpWygyGAYbyGiAnwvisPnovxrSm3bAEy+I=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=fcmA0Ngkyw0Zs8waDX/H+3BloVqfDzThM/6B4by0aFZ3p+cG8r5eh3s66+d8HK7KUZbFfCi5Sewm4dHpfjeKMONZzRbsdAi2WTTkflPZCT1LQ7gUsCUXZHQRDTNdMDCtBhk+pcIpTYA2+BcYFmlEnOeJJcVfDvJQRHTO/F4Mi1R6PG1raHK99amo9wstYaEwXb45EAojJ6f6br8VvfEb/la3zsMKFoY+QStS7DBkV1MR6afLjQWjxT5bgURi6uThPMLBsmQEL2lfueY8TlPEpRsFGWlFSxMlOGoEP0h5yEaTTGv4gXJpemdygFbGSuJuncvoPLMfh49HbYtuLlKB2Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=5alPicX6lUrNBn9ncEW3k8rsu6qH5lKBByArFqyc9nw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797182012868814.4103625783835;
-	Sun, 13 Dec 2026 09:13:32 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Mon, 14 Dec 2026 01:12:51 +0800
-Subject: [PATCH 1/6] platform/x86: lenovo-wmi-other: Don't hide zero-valued
- attributes
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=bkpn1vn2
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70bc546a7;
+	Mon, 14 Dec 2026 01:15:18 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Scott Branden <scott.branden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH v2] misc: bcm-vk: create tty workqueue before requesting its IRQ
+Date: Mon, 14 Dec 2026 01:15:17 +0800
+Message-ID: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,181 +57,249 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lwmi-fan-pwm-v1-1-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, Gabriele <rocchiagabriele@proton.me>, 
- Rong Zhang <i@rong.moe>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa27066d86203a1kunm8b963c1a16362f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSx0ZVhgZQx5JSE5KT0pIHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bkpn1vn24Afjp+ff9dThwqZvZNzj15fWjOBYKI1hE7MgL6YlWqo1t+AG323EyboJkb2Ug/BqhyXtqF3zeaZslNKJezf2iBVlm2crr9Ad4nHFgW5u+drVmEdh31taLnl/sFEp9laRhq3sSgmmy+6FwTfWTYfPjv0WK+S5crnn4cE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Uq3sRQcNQ8vLZtGnYQh9qK3EdyzU9AYB9McheUGGGI4=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+front; the loop that arms bcm_vk_tty_irqhandler is at
+drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+that handler feeds, is only created by bcm_vk_tty_init(), called at
+bcm_vk_dev.c:1448, which runs INIT_WORK() and
+create_singlethread_workqueue() at
+drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+(bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+(:56) -- unlike the msgq and notification handlers, it does not check
+bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+so an open() can reach bcm_vk_open()
+(drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+still zeroed; they are only initialized in bcm_vk_data_init()
+(bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 
-lwmi_attr_01_is_supported() probes LWMI_FEATURE_VALUE_GET for CUSTOM
-(0xff) and NONE (0x00) modes and rejects any mode whose returned value
-is 0. Because attribute visibility is determined once at probe from a
-runtime value, valid attributes whose current value happens to be 0
-during probe (depending on the active thermal profile or state) are
-hidden for the lifetime of the binding.
+Once devm_request_irq() has returned, the tty vector is enabled and an
+interrupt from the card runs bcm_vk_tty_irqhandler() with
+vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+(bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+(kernel/workqueue.c:2416 on master), whose first use of wq reads
+wq->flags (:2428) -- a read through the NULL workqueue pointer.
 
-On Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW), LENOVO_CAPABILITY_DATA_01
-advertises gpu_nv_cpu_boost (0x020bff00) with supported = 0x0407
-(VALID|GET|SET), default_value = 0 (20 in Quiet mode, 0 in other modes),
-min_value = 0, and max_value = 20. At probe time GetFeatureValue()
-returns 0 for both modes, so gpu_nv_cpu_boost is hidden. The same
-happens to other zero-minimum attributes such as gpu_nv_ppab
-(0x0201ff00, range 0..25) whenever they read 0 at probe.
+Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+The probe thread was held for 1.5 s right after misc_register() by a
+kretprobe test module -- in this driver misc_register() sits between the
+tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+injected the tty MSI-X interrupt every 20 ms during the hold:
 
-Keep preferring a mode that returns a non-zero value, so attributes
-visible today keep their visibility and cv_mode_id; only currently
-hidden attributes can become visible. When no mode returns a non-zero
-value, fall back to a 0-returning mode (preferring cd_mode_id) only if
-capdata01 reports full VALID|GET|SET support and a valid zero-based
-range (min_value == 0 && max_value > 0).
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+ CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <IRQ>
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  handle_irq_desc+0x60/0x80
+  irq_work_single+0x94/0x110
+  irq_work_run_list+0x46/0x60
+  irq_work_run+0x18/0x30
+  sysvec_irq_work+0x6b/0x80
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 00000000000001c0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-Across all eight capability tables (CD01-CD08) in the 82XW BIOS, only
-CPU tau, GPU ppab, and GPU cpu_boost satisfy this predicate and all
-three read real EC registers, while every stubbed GET has supported == 0
-or no capdata01 entry. Legion 7 16IAX10 (83KY) [1] is likewise
-unaffected: its zero-minimum capdata01 entries also have max_value == 0,
-and its stubbed CPU FPPT attribute has no capdata01 entry. Requiring
-max_value > 0 is a conservative restriction that also excludes entries
-advertising support with an empty 0..0 range.
+0x1c0 is the offset of the flags member of struct workqueue_struct in
+the test kernel.  The fault is taken in hardirq context and the kernel
+panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+same read faults directly.
 
-[1] https://lore.kernel.org/r/DG60P3SHXR8H.3NSEHMZ6J7XRC@gmail.com/
+Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+init, and register the misc device last, so that an interrupt or an
+open() never reaches state that is not set up yet.  The error paths
+follow the moves: a failed devm_request_irq() or a failed
+misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+the workqueue, the name and the ida and then reaches the IRQ loop, which
+frees exactly the vectors requested so far and, after the handlers are
+stopped, cancels the pending tty work and destroys the workqueue that
+bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+deregisters the misc device first; and a failed
+create_singlethread_workqueue() jumps straight to err_kfree_name,
+because at that point nothing has been registered.
 
-Fixes: 03bb5147da08 ("platform/x86: lenovo-wmi-other: Limit adding attributes to supported devices")
+Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
 Cc: stable@vger.kernel.org
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Signed-off-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Based on pdx86/review-ilpo-next (f5982feac39a), on top of Rong Zhang's
-lwmi-no-singleton v2 series (744ec3e964de). Backports to 7.1-7.4 require
-adapting ctx->cv_mode_id back to tunable_attr->cv_mode_id; happy to send
-a rebase onto pdx86/fixes or a stable backport if preferred.
+Changes in v2:
+- Guard the tty workqueue cleanup with CONFIG_BCM_VK_TTY, fixing the
+  kernel test robot build error when tty support is disabled.
 
-Tested on Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) with an equivalent
-v7.3.6 backport (gpu_nv_cpu_boost exposed with cur=0/def=0/min=0/max=20;
-write in Balanced returns -EBUSY) and compile-tested with W=1 on
-review-ilpo-next.
----
-Changes in v1:
-- Picked from https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com
+Tested with CONFIG_BCM_VK=m and CONFIG_BCM_VK_TTY=y/n; both default and
+W=1 builds pass.  The only W=1 warning is the pre-existing _ttyVK
+format-truncation warning.
+ drivers/misc/bcm-vk/bcm_vk_dev.c | 85 +++++++++++++++++---------------
+ 1 file changed, 45 insertions(+), 40 deletions(-)
 
-Changes in original v2:
-- Drop internal ACPI object paths from the commit message (Rong Zhang)
-- Trim redundant "current " from the inline comment (Rong Zhang)
-- Join wrapped if-condition and dev_dbg() lines to use up to 100 columns (Rong Zhang)
-- Pick up Reviewed-by from Rong Zhang
-- Link to v1: https://patch.msgid.link/20261211141448.761440-1-karpenkovladyslav227@gmail.com
----
- drivers/platform/x86/lenovo/wmi-other.c | 50 +++++++++++++++++++++++++--------
- 1 file changed, 39 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-index 60c8a03f6ab2..78ac166456ab 100644
---- a/drivers/platform/x86/lenovo/wmi-other.c
-+++ b/drivers/platform/x86/lenovo/wmi-other.c
-@@ -1327,9 +1327,11 @@ static ssize_t attr_current_value_show(struct kobject *kobj,
-  *
-  * If the attribute capdata shows it is supported, attempt to determine the mode
-  * for the current value property get/set methods using a similar pattern to the
-- * capdata table check. If the value returned by either mode is 0 or an error,
-- * assume that mode is not supported. Otherwise, store the successful mode in the
-- * cv_mode_id field of tunable_attr_01_ctx.
-+ * capdata table check. Prefer a mode whose get method returns a non-zero value.
-+ * If no mode returns a non-zero value, accept a mode returning 0 only when
-+ * capdata indicates full VALID|GET|SET support and a valid zero-based range
-+ * (min_value == 0 && max_value > 0), preferring cd_mode_id. Store the chosen
-+ * mode in the cv_mode_id field of tunable_attr_01_ctx.
-  *
-  * If any of the above checks fail then the attribute is not fully supported.
-  *
-@@ -1341,10 +1343,13 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
- 	struct tunable_attr_01_ctx *ctx = tunable_to_ctx(priv, tunable_attr);
- 	u8 modes[2] = { LWMI_GZ_THERMAL_MODE_CUSTOM, LWMI_GZ_THERMAL_MODE_NONE };
- 	struct wmi_method_args_32 args = {};
-+	bool zero_mode_found = false;
- 	bool cd_mode_found = false;
- 	bool cv_mode_found = false;
- 	struct capdata01 capdata;
-+	u8 zero_mode_id = 0;
- 	int retval, ret, i;
-+	bool zero_allowed;
- 
- 	if (ctx->initialized)
- 		return true;
-@@ -1367,26 +1372,49 @@ static bool lwmi_attr_01_is_supported(struct lwmi_om_priv *priv,
- 
- 	dev_dbg(&priv->wdev->dev, "cd_mode_id: %#010x\n", args.arg0);
- 
--	/* Determine cv_mode_id, returns 1 if supported  */
-+	zero_allowed = (capdata.supported & LWMI_SUPP_VALID) &&
-+		       (capdata.supported & LWMI_SUPP_GET) &&
-+		       (capdata.supported & LWMI_SUPP_SET) &&
-+		       capdata.min_value == 0 && capdata.max_value > 0;
-+
-+	/* Determine cv_mode_id */
- 	for (i = 0; i < ARRAY_SIZE(modes); i++) {
- 		args.arg0 = tunable_attr_01_id(tunable_attr, modes[i]);
- 
- 		ret = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
- 					    (u8 *)&args, sizeof(args),
- 					    &retval);
--		if (ret || !retval)
-+		if (ret)
- 			continue;
- 
--		ctx->cv_mode_id = modes[i];
--		cv_mode_found = true;
--		break;
-+		if (retval) {
-+			ctx->cv_mode_id = modes[i];
-+			cv_mode_found = true;
-+			break;
-+		}
-+
-+		/*
-+		 * Some firmware returns 0 for unsupported modes/attributes,
-+		 * while 0 is also a valid value when min_value == 0.
-+		 * Keep checking remaining modes for a non-zero response first,
-+		 * and only fall back to a 0-returning mode (preferring
-+		 * cd_mode_id) if none return non-zero.
-+		 */
-+		if (zero_allowed && (!zero_mode_found || modes[i] == ctx->cd_mode_id)) {
-+			zero_mode_id = modes[i];
-+			zero_mode_found = true;
-+		}
+diff --git a/drivers/misc/bcm-vk/bcm_vk_dev.c b/drivers/misc/bcm-vk/bcm_vk_dev.c
+index 88ee3a417616..66aa1b558551 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_dev.c
++++ b/drivers/misc/bcm-vk/bcm_vk_dev.c
+@@ -1364,34 +1364,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		}
  	}
  
--	if (!cv_mode_found)
--		return cv_mode_found;
-+	if (!cv_mode_found) {
-+		if (!zero_mode_found)
-+			return false;
-+
-+		ctx->cv_mode_id = zero_mode_id;
+-	for (vk->num_irqs = 0;
+-	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
+-	     vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_msgq_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-	}
+-	/* one irq for notification from VK */
+-	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-			       bcm_vk_notf_irqhandler,
+-			       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-	if (err)
+-		goto err_irq;
+-	vk->num_irqs++;
+-
+-	for (i = 0;
+-	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
+-	     i++, vk->num_irqs++) {
+-		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
+-				       bcm_vk_tty_irqhandler,
+-				       IRQF_SHARED, DRV_MODULE_NAME, vk);
+-		if (err)
+-			goto err_irq;
+-		bcm_vk_tty_set_irq_enabled(vk, i);
+-	}
+-
+ 	id = ida_alloc(&bcm_vk_ida, GFP_KERNEL);
+ 	if (id < 0) {
+ 		err = id;
+@@ -1408,13 +1380,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		err = -ENOMEM;
+ 		goto err_ida_remove;
+ 	}
+-	misc_device->fops = &bcm_vk_fops,
+-
+-	err = misc_register(misc_device);
+-	if (err) {
+-		dev_err(dev, "failed to register device\n");
+-		goto err_kfree_name;
+-	}
++	misc_device->fops = &bcm_vk_fops;
+ 
+ 	INIT_WORK(&vk->wq_work, bcm_vk_wq_handler);
+ 
+@@ -1423,7 +1389,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!vk->wq_thread) {
+ 		dev_err(dev, "Fail to create workqueue thread\n");
+ 		err = -ENOMEM;
+-		goto err_misc_deregister;
++		goto err_kfree_name;
+ 	}
+ 
+ 	err = bcm_vk_msg_init(vk);
+@@ -1449,6 +1415,40 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (err)
+ 		goto err_unregister_panic_notifier;
+ 
++	for (vk->num_irqs = 0;
++	     vk->num_irqs < VK_MSIX_MSGQ_MAX;
++	     vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_msgq_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
 +	}
++	/* one irq for notification from VK */
++	err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++			       bcm_vk_notf_irqhandler,
++			       IRQF_SHARED, DRV_MODULE_NAME, vk);
++	if (err)
++		goto err_bcm_vk_tty_exit;
++	vk->num_irqs++;
++
++	for (i = 0;
++	     (i < VK_MSIX_TTY_MAX) && (vk->num_irqs < irq);
++	     i++, vk->num_irqs++) {
++		err = devm_request_irq(dev, pci_irq_vector(pdev, vk->num_irqs),
++				       bcm_vk_tty_irqhandler,
++				       IRQF_SHARED, DRV_MODULE_NAME, vk);
++		if (err)
++			goto err_bcm_vk_tty_exit;
++		bcm_vk_tty_set_irq_enabled(vk, i);
++	}
++
++	err = misc_register(misc_device);
++	if (err) {
++		dev_err(dev, "failed to register device\n");
++		goto err_bcm_vk_tty_exit;
++	}
++
+ 	/*
+ 	 * lets trigger an auto download.  We don't want to do it serially here
+ 	 * because at probing time, it is not supposed to block for a long time.
+@@ -1458,7 +1458,7 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 		if ((boot_status & BOOT_STATE_MASK) == BROM_RUNNING) {
+ 			err = bcm_vk_trigger_autoload(vk);
+ 			if (err)
+-				goto err_bcm_vk_tty_exit;
++				goto err_misc_deregister;
+ 		} else {
+ 			dev_err(dev,
+ 				"Auto-load skipped - BROM not in proper state (0x%x)\n",
+@@ -1473,6 +1473,9 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
- 	dev_dbg(&priv->wdev->dev, "cv_mode_id: %#010x, attribute support level: %#010x\n",
--		args.arg0, capdata.supported);
-+		tunable_attr_01_id(tunable_attr, ctx->cv_mode_id), capdata.supported);
+ 	return 0;
  
- 	ctx->initialized = true;
- 	return true;
-
++err_misc_deregister:
++	misc_deregister(misc_device);
++
+ err_bcm_vk_tty_exit:
+ 	bcm_vk_tty_exit(vk);
+ 
+@@ -1483,9 +1486,6 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ err_destroy_workqueue:
+ 	destroy_workqueue(vk->wq_thread);
+ 
+-err_misc_deregister:
+-	misc_deregister(misc_device);
+-
+ err_kfree_name:
+ 	kfree(misc_device->name);
+ 	misc_device->name = NULL;
+@@ -1497,6 +1497,11 @@ static int bcm_vk_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	for (i = 0; i < vk->num_irqs; i++)
+ 		devm_free_irq(dev, pci_irq_vector(pdev, i), vk);
+ 
++#ifdef CONFIG_BCM_VK_TTY
++	if (vk->tty_wq_thread)
++		bcm_vk_tty_wq_exit(vk);
++#endif
++
+ 	pci_disable_msix(pdev);
+ 	pci_disable_msi(pdev);
+ 
 -- 
-2.55.0
+2.43.0
 
