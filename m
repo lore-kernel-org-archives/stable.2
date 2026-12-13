@@ -1,44 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150104;
-	b=dWOyb7lsjWBLE3PZpFY2C99zmxz9l/Nb909/+2USHmZvSvC5Ynx93U8FTJorw3LVU/1u
-	 p/isF3BdY/cshD9118oKDrRprh7GGRPNM8/Fja1lvlKM6qRbR6Rl0eF0nnLvFzudEThxd
-	 /PGo6cCF8U29xlc9MMsOTpDLHd2yrYh5jdIor+XZi97tzVqeOGcqSt87A+0vHl40e5LN8
-	 glwW1YZwMZw7TZ2uZ/K446B1OTmID5cKAWZd006dW7W1SxrSknqIE22torJRbb6FrL6hk
-	 vVz71y0T9CTsWoismN0j/4jl7OMrol7I6KRW3A/VKufqb6nHS4atxqDrLDnnEYA2GMw==
+	t=1797150100;
+	b=JQUGq9ZAQRX48F7xux3Nyu2uUJwTqPhLWkrO2bpBue0lZ4tQayU9Af9vCj2K4R5iTXOf
+	 G/G+EPeJNOFDNG7vnXSZV7SBDcHZ+JvenSv3ALTyEtD6xrF/VVRTxkKw4Skx40d3MIVo7
+	 24WcGCGJC1TNqBNaHKg7rPJFKMWFKIo4SwLofsZK0QMOuTDYVXVcX7KfwhFpukmrzKgvm
+	 eP9Lt82/dOE6LhoaNyGHgTkblnO4jIzIAUvsxgoOJa66iOFhxc63YAbO4q3xKq52XPlja
+	 sjtnbOZPjl779wBLgrG7V0U4MdVDYN9vBD5W+OELd+XKT7T/jOuGX6XOlrJ3jUhWJ/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150100;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=rf6i28pJZPfpEzT1W2BYoaLJ22OH76wM5Hbcpa0gTHc=;
-	b=vQBa1vYc7gfm+0ydyV5J6sojXU2WIfsCWFs61py2tdTT9CEaHUq9r82WzRvlUrkF46DE
-	 bcMArGqtZulcuspBJIlgzeTEvbVcve6WrXo6GNP0ZUHuEFtD15udhr/M6VmbvpoVpg4bW
-	 P+ivBAaSemOgjX4IBxwS/vio44ctzjcApcZUN3uEOxLFALBmRVZcv3fK9pB/abK5ikLgK
-	 1augNoH6Bv9cl4Av0CY3SFrxiMMBSZGgNWlYKI02kumN+YlnhxBrGEL8PuUylbaoB6e3f
-	 3Mvn84Ehzq7uyYOKlrWtp/BHXWZGGjGyqAeCprtx/izdcHRpsgsVjSMNq9Rg4LyYCqw==
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
+	b=dLCd8OuplJDb9LFrlCdsBTl/uVebDNpG+5GlIdALLR3RXZV+ZxTLREjRq1NFGVWqgYFh
+	 giLva9CkIotLD0KkNSAzc4+AoPFfxGu368HuyrEWKxswO0n4pRSEOfiw2qSviBF+hzddX
+	 Zkhn3cyRiSjQ3xEd3Aii3mFDJ+RHuGWwANQgswgUkpZawJI18QtRpONDVIhYhpND8Q3q4
+	 R3H+5ERvmun68Vt+ZWbUAp7RXPAmoRX9138gThIp7qXUrG9ChQasGIKvESXXq4XNzUJrR
+	 GbFgXU04BLLfxAutkU82dowTlrK1KN46hczRiiIhQR1lCYJ6LXM/t2VHsyNijyeiOlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eXWefnpt;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87E2606A334;
-	Sun, 13 Dec 2026 08:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87E2606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB31606A686;
+	Sun, 13 Dec 2026 08:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB31606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eXWefnpt
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KzCkOjCx
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84462c;
-	Sun, 13 Dec 2026 16:21:39 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84063a;
+	Sun, 13 Dec 2026 16:21:35 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:40 +0800
-Subject: [PATCH v2] iio: light: opt4060: init completion before IRQ request
+Date: Sun, 13 Dec 2026 16:21:36 +0800
+Subject: [PATCH v3] iio: adc: vf610: fix completion initialization and
+ calibration race
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,66 +51,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAJNVHmsC/zXMywqDMBCF4VeRWTchM3jBrvoexYU1Yx0KURITF
- PHdmwpd/ofDd0BgLxzgXhzgOUmQ2eWgWwHD1Ls3K7G5gQzVSEjqha1RiRSWFpEqO1JjIL8Xz6N
- sl/Tsck8S1tnvF5zwt/4NxJYaajVRVZqmVqj22LsxbsKPsEa9fKJmG/XgoDvP8wvWLACxowAAA
- A==
-To: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org
+Message-Id: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAI9VHmsC/2WOQQqDMBBFryJZN8GZBJt01XuULqKONRS0JCYo4
+ t0bXQilMJv3+f8xKwvkHQV2K1bmKbngxiGDvBSs6e3wIu7azAxLrAABeQ1a84S8sbaSqpS2M8B
+ y++Opc/Nhejwz9y5Mo18OcYI9PR2lVEaiQK2VAuDAl2iHLs6O7mGK4vOOgtoomoHtooQ/4/OBf
+ MCNbC1UVzK6ln/jbdu+ZDvUdOAAAAA=
+To: Haibo Chen <haibo.chen@nxp.com>, Jonathan Cameron <jic23@kernel.org>, 
+ linux-iio@vger.kernel.org
 Cc: David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Pan Chuang <panchuang@vivo.com>, 
+ Andy Shevchenko <andy@kernel.org>, imx@lists.linux.dev, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7e495103a1kunmdea81bdf14b01e
+X-HM-Tid: 0aa26e7e385a03a1kunm7b7da2d414b00f
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0wdVk4fQkNDSE9CHhlDTlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0pJVhhMHU1PHkMaHUsdSFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=eXWefnptMowJb2+ZwGOiH/7zQg8/SJGtu4tC+TEPQADtLSd4zsI95tdAXkyisiXThXNdu9Mp5+rF5i3QDSOHDzzLMbJKHBruvxZ8LjtftAqA5Jht8vhztL+0k6NIUCSA+K3FbwA19DdH34BOzq0dfMI462vqGHy8ZC8hARNBBHc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=rf6i28pJZPfpEzT1W2BYoaLJ22OH76wM5Hbcpa0gTHc=;
+	b=KzCkOjCxTv5YN5Mot2o9EusuLKoPqIktVaN4xV09TwVojrizPZJHIkCJe8IHj5rblD0cXuSz6/G/4gZIUy2oCJE1RT5HSTuWeV6fw+jpCpJmhFQqki3HfGxhDB6l3xpPa0bMPXDFbT1YtJmYHLKcYsHUgV6Sf8kfEC0f0GEv+/o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=HvENfCjxnAAwefZBF4sPTFkzH6LFa6I1Es0cqjjsQeM=;
 	h=date:mime-version:subject:message-id:from;
 
-The threaded handler can run before devm_request_threaded_irq() returns
-and complete() an uninitialized completion.  Initialize it before
-requesting the IRQ.
+vf610_adc_probe() requests the interrupt before init_completion(), and
+vf610_adc_calibration() reinitializes the completion without quiescing
+the interrupt, so a stale interrupt can complete the calibration wait
+early.  Initialize the completion before request_irq(), and disable the
+interrupt, clear pending status and synchronize_irq() before
+reinitializing it.
 
-Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
+Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Initialize the completion before requesting the threaded IRQ.
+Initialize the completion before request_irq() and quiesce the interrupt before reinitializing it for calibration.
 ---
- drivers/iio/light/opt4060.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/iio/adc/vf610_adc.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-index 8253a6a8bee4..09cc95c0349c 100644
---- a/drivers/iio/light/opt4060.c
-+++ b/drivers/iio/light/opt4060.c
-@@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger(struct opt4060_chip *chip, struct iio_dev *idev
- 	if (!name)
- 		return -ENOMEM;
+diff --git a/drivers/iio/adc/vf610_adc.c b/drivers/iio/adc/vf610_adc.c
+index bcbeb482e714..1249a8ecc1ed 100644
+--- a/drivers/iio/adc/vf610_adc.c
++++ b/drivers/iio/adc/vf610_adc.c
+@@ -153,6 +153,7 @@ struct vf610_adc {
+ 	struct device *dev;
+ 	void __iomem *regs;
+ 	struct clk *clk;
++	int irq;
  
-+	init_completion(&chip->completion);
+ 	/* lock to protect against multiple access to the device */
+ 	struct mutex lock;
+@@ -302,6 +303,16 @@ static void vf610_adc_calibration(struct vf610_adc *info)
+ 	if (!info->adc_feature.calibration)
+ 		return;
+ 
++	/*
++	 * Disable the interrupt and clear any pending conversion before
++	 * reinitializing the completion, so a stale interrupt cannot
++	 * complete the calibration wait early.
++	 */
++	writel(VF610_ADC_CONV_DISABLE, info->regs + VF610_REG_ADC_HC0);
++	readl(info->regs + VF610_REG_ADC_HS);
++	synchronize_irq(info->irq);
++	reinit_completion(&info->completion);
 +
- 	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
- 					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
- 					name, idev);
- 	if (ret)
- 		return ret;
+ 	/* enable calibration interrupt */
+ 	hc_cfg = VF610_ADC_AIEN | VF610_ADC_CONV_DISABLE;
+ 	writel(hc_cfg, info->regs + VF610_REG_ADC_HC0);
+@@ -846,6 +857,9 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
--	init_completion(&chip->completion);
++	info->irq = irq;
++	init_completion(&info->completion);
++
+ 	ret = devm_request_irq(info->dev, irq,
+ 				vf610_adc_isr, 0,
+ 				dev_name(&pdev->dev), indio_dev);
+@@ -877,8 +891,6 @@ static int vf610_adc_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	init_completion(&info->completion);
 -
- 	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
- 	if (ret)
- 		return ret;
+ 	indio_dev->name = dev_name(&pdev->dev);
+ 	indio_dev->info = &vf610_adc_iio_info;
+ 	indio_dev->modes = INDIO_DIRECT_MODE;
 
 ---
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20261212-b190-v2-14d1125df270
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b188-v2-caa63403af91
 
 Best regards,
 -- 
