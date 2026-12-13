@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180127;
-	b=GolRyOMC/htQ08FQt45QWE16Z5fQnhWKJxGwbXjvidNa0kQcTeoiVUjXx046HCJc+Y9S
-	 fuVlajrW4OSWEmLv/HeViI7rh35r5ge/7svynckAwwQTU/CpebN4Yyq8GWagJ0XnunTci
-	 IA43PZ9uwlqwMEBypCzl4OA1ctulpI0VGHz4CRbkpPiQHZa4gn4fV3Ip/DA577gh4aeAh
-	 on0I0g+rLRqby+gYeaiM7lsjwUcCjgKOnL742kleuhDinzZrRQ8IzU2+mL/eP7DCmZ1sU
-	 +bOAsrfSTqjlPa5bUxs/qIodQrPoe29xJfqePmDlnq5iz3VyfAR0T7chevVVYpRBDWw==
+	t=1797180141;
+	b=CsCOmX+S30ucxOOhmHle6Qw89Li2bRWYDzU0UVXPONSUB3sH77Ik8SZ+bOvbUXEaLMkp
+	 NlQpc0dA633R5sJW0WOHKMornmiTgJ+httpXipHiFcCaZ6/oGKKvdE9GjNtz/J8QRRru+
+	 +nsV3yfaB6n0Nu9WhnY79Hzq+yQvYEcXffxfWDOYweNriznHP7RE+d9buZqXWaJB2dVxF
+	 BRUvu23qF2GtAX+C5vsyWEYkLWVXCSyA00confK3lbe+W7sEV4YMRCXQRH5rUP+qVW0BO
+	 sNIBydM2/mstl+5iYFEQQF4xgqv3rEUAMz/IO26otUs+/X/UVTu4SPZuJTo3GkP+cnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JGXOtB8JbJ58Qzg3a8LT4+412PjyMqIFhhfR4cvIpgo=;
-	b=TvK0cYDS+gSx4vYxxVLjVtsjcQBNcK6lGOLdRhwp41mgb0poJkotYnmE4J1SFxHlxMnc
-	 CNqzw58D60kxNL5MLJRQf89fY4+mV8vYA4j4rPQqCfwVv3zpnxJ9Lv8a5TZFKpLF7pidA
-	 OVVEHNMvY32MYdE8o9zJfOllkE6PoXob4BgbzfQM078kHUzgId6CzrrqJSKJO50LI4rce
-	 Fi2ytSC0C6nT0b3O0ASxXeJwPlMh1/g7ms0W/QPFu1vDmRonIS8JvvNh2k4V8kBI7y4OS
-	 EJQu5haQtTx3915/nMj6s0RcI2CBzl1HlXOOlS3ON6Bf+o7gF/jBPIt0Qe1YDI2m+9w==
+	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
+	b=YbaMDUCByzNx9Cdkdy6n3QmU6lFHAiMAnOTTQtO0Zaly1sNDghMBZGeI+aQjZo8RysMf
+	 s9mNwFu69okGyS+QTUVVjii5hGZ0O71No2PF68Rmkx3qJwTt7X+qWBifVcpHeUXE6h21X
+	 xM4GbmUuTVZFBthQbsGIZZqSAekHmXzT76jwey39mecpUP7V8NgVY135MtFyqFa44KHhs
+	 y1tlQYEXyT1tLrRNeVR+kIKWyn1W6qxP18LKzWtCurpaGC1VDmBQMJpA0eIwU8Ng0A1S3
+	 MlIQhwUq6SAmLCfuHPoUmCEp4p8C8m8L4fY6U0kagykzLAQNd6AjtDg7P49ZfsTJk2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W0VMQ7v/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338B2606A31D;
-	Sun, 13 Dec 2026 16:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEB0606A329;
+	Sun, 13 Dec 2026 16:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0VMQ7v/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BDA1F00936;
-	Sun, 13 Dec 2026 16:42:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A369E1F00936;
+	Sun, 13 Dec 2026 16:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180126;
-	bh=JGXOtB8JbJ58Qzg3a8LT4+412PjyMqIFhhfR4cvIpgo=;
+	s=k20260515; t=1797180141;
+	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W0VMQ7v/BpaXKN1znV5hchomU+3RMg8ld89g/yJIgyTV1SDskxPyngt5VMg1Z2bKS
-	 XAs7O4YyoKX5ISF6XaUvv/RVCEUxzaNnSnrzTPlCrlnW/OpkZzW1jNg3n6ZCFgM3o8
-	 F+AmdOwf63rx7ZtDGxK0O8+6d+nPTDAsTwW4P9EgMPTdG0CBjOJ/wMG7ta6dRJKLDp
-	 Quat0GbXmEUBNCveBmVoQFzZxp7kKg1XIombMiS2MDryn1VXZpxAOTFtwL8o+Eg9Ap
-	 rMLmULLx3D+vTMyMI18l8HKjIIx9/NF2IXPYiUZDOw2pLzpRdQgZazhXoUYWSvluWu
-	 16ZOhCsDuSu4A==
+	b=BwwlR8CHq6eNcfMxaibovV9SMUMJ0Dy7MeimKMLM2irQAfUwE2oV84hyBjgJW0t45
+	 mk9y6SoO+5qrf/y9K4edRpof+PVqh6V00i3Nlh5MKrsi6meOY9Eipiyz+Up563i85G
+	 7KzGNOQq1ZUAzDY/RbJYiiZD8QFprNACCcl5kQreVjQi/hD3j1k+/CmZjGq7HbRDbv
+	 ZaQkqNAntjlIsn33z3pnIbqnnAXQbDO1tvcKqcxL2jv4hnvudx3KTqR5oEPfqmA98j
+	 D309T3LwFvYVXw8wS8UXrzMFPlpyZ5HUEDfF84Rv+uO6uFAEwiDvPagMXDpUl/vX7L
+	 SxcTgDZJrpPwA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
 	linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
-Date: Sun, 13 Dec 2026 16:40:29 +0000
-Message-ID: <20261213164134.3360665-3-lee@kernel.org>
+Subject: [PATCH v3 4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+Date: Sun, 13 Dec 2026 16:40:31 +0000
+Message-ID: <20261213164134.3360665-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213164134.3360665-1-lee@kernel.org>
 References: <20261213164134.3360665-1-lee@kernel.org>
@@ -67,84 +67,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-reference to desc->gdev.  Because acpi_get_gpiod() releases its
-gpio_device reference before returning, a concurrent GPIO controller
-unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-subsequent descriptor configuration helpers run.
+After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
+fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
+directly when the parent pinctrl node or device cannot be found,
+skipping the fail label that calls gpiochip_remove().
 
-Expose gpio_devices_srcu internally within gpiolib, guard the
-__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-gpio_device reference via gpio_device_get() before leaving the SRCU
-read-side critical section.
+Jump to the fail label on both error paths so the GPIO chip is properly
+unregistered on probe failure.
 
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
+Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
+Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
 Cc: stable@vger.kernel.org
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+ - Fold Reviewed-by from Linus Walleij
+ - Rebase onto latest linux-next
 
- drivers/gpio/gpiolib-acpi-core.c | 15 +++++++++++----
- drivers/gpio/gpiolib.c           |  2 +-
- drivers/gpio/gpiolib.h           |  2 ++
- 3 files changed, 14 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-rockchip.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
-index f94f456dbe5f..4737963e9acb 100644
---- a/drivers/gpio/gpiolib-acpi-core.c
-+++ b/drivers/gpio/gpiolib-acpi-core.c
-@@ -1029,10 +1029,17 @@ int acpi_dev_gpio_irq_wake_get_by(struct acpi_device *adev, const char *con_id,
- 		struct acpi_gpio_info info = {};
- 		struct gpio_desc *desc;
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index 25e46f5af8bb..1502661ad162 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
+ 		struct device_node *pctlnp = of_get_parent(bank->of_node);
+ 		struct pinctrl_dev *pctldev = NULL;
  
--		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
--		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
--		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
--			return PTR_ERR(desc);
-+		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-+		scoped_guard(srcu, &gpio_devices_srcu) {
-+			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-+			if (IS_ERR(desc)) {
-+				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-+				if (PTR_ERR(desc) != -EPROBE_DEFER)
-+					return PTR_ERR(desc);
-+			} else {
-+				gdev = gpio_device_get(desc->gdev);
-+			}
+-		if (!pctlnp)
+-			return -ENODATA;
++		if (!pctlnp) {
++			ret = -ENODATA;
++			goto fail;
 +		}
  
- 		if (info.gpioint && idx++ == index) {
- 			unsigned long lflags = GPIO_LOOKUP_FLAGS_DEFAULT;
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index fe2d67c5f8a4..972d1efd36af 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -102,7 +102,7 @@ static LIST_HEAD(gpio_devices);
- /* Protects the GPIO device list against concurrent modifications. */
- static DEFINE_MUTEX(gpio_devices_lock);
- /* Ensures coherence during read-only accesses to the list of GPIO devices. */
--DEFINE_STATIC_SRCU(gpio_devices_srcu);
-+DEFINE_SRCU(gpio_devices_srcu);
+ 		pctldev = of_pinctrl_get(pctlnp);
+ 		of_node_put(pctlnp);
+-		if (!pctldev)
+-			return -ENODEV;
++		if (!pctldev) {
++			ret = -ENODEV;
++			goto fail;
++		}
  
- const char *const gpio_suffixes[] = { "gpios", "gpio", NULL };
- 
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index d5eb47e5c517..258db09ca02a 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -283,6 +283,8 @@ int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
- 
-+extern struct srcu_struct gpio_devices_srcu;
-+
- /* With descriptor prefix */
- 
- #define __gpiod_pr(level, desc, fmt, ...) \
+ 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
+ 					     bank->pin_base, bank->nr_pins);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
