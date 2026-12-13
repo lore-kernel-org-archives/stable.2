@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136816;
-	b=r9oDJEWLCpRruOO7srvTlxECwYMk+yqPE6hjt2IbmsAvtiZzRCwt0zHS7+m5TsRAB7BJ
-	 gSTYSeVZjB6CxB61bF31sMFiowWZdPd7Ya3ka5vdSGW8wSFb7EAGGxh4axwO4zXGGanu5
-	 jYCs3fTl0ObDpnqdtXRVWLFzc80lz/Ui4qnXyL4dOM71jjRcht/oSmjIvcx+1Lz3gECAx
-	 SRho6DzXXrEUiov/J/7IzdTJ5/BIl1oSukuqvAkn4pwdTLGEldnqSoLowFBlgaVbBhiDH
-	 U4pStuh+07c/+SrLTJDJo/gOjNPfvPJkRSyFcxqfeHOHLhjZdH2sVl4boXrXHyS79EQ==
+	t=1797136824;
+	b=UhpKFmqnErB9MOklunr5FyOyVHNLaiybTBBeUcM30lEqVw9+ow2mDQNOB46lIzWWN5wL
+	 wORlcedSaKPoEr/92EoAgxpHgC5LTgmB+dCj42UMld7dJyCLHVB9Jme2teY1RK5Nkgxaj
+	 q4Q2uwPgUw3bOqO+1nDmkLau1JMlVAwqLLkOtzAnOxnbECcy51d6nJ2XaQdGmvLPN365t
+	 xnVBJjg8BekFaxdH2luTZFx3/FT1Cf8MrUlt17uEfR5vznO6FxALlbL9ALklbQYD2SyzU
+	 vSv9fHCoZISR23Nbh+ii+Ez3tf3RG47YcgUAvf363FoferVLlqxCMXu/NWpvW+A1xUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136824;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=mQvRTEQsJuj6kK19ZpcmUjrINg5vWnV/m7sCjfdqS0I=;
-	b=Y4Z0r8tctD7AKzprD9TxPRCe8qsg4/G0T8regjgY2TLKMPPBVHa9OJX0+ZByOc7RlSJl
-	 plpx7tiDcJcUOguPhV4rS+JkejaPsjmBaGrVhxFNo5UQTVtrMV34znRn8cKbaqGQOLaOn
-	 dhAWG53kEYUzTvfgg4MP0VynATRMpelN5odn9fqhRxj7sPRwKFT3x4XTbvzFqZga43UDO
-	 gq0aKbfUjORxr3acE+amfY5ubfooNf+DK+ve4OLrT3MVkPnXqDdq0FtSA8GmbO+npp7XG
-	 t1+WS9QYf84fJx6rE+Gy9aiRCq4EZnccdyAGFK053+RAIhEhmTLQpQcvBRr0jAP+5OA==
+	bh=fdfzlG2RsEF1RCw0XFc2zbEOOlYUmwuioY/CcsosBws=;
+	b=r7GJVYZOXWigNsG+UymnXj9Q7RngnCRlJ6Ceh0kavA4Ny62XkUPXwoXZFFYTzKcM/2qe
+	 rNc0DDJ7+Siga2IhSLHX8l1NWciXKNenaCzQ2ME02pnQyB+sa95Om+6Pzhf0wArWLN40p
+	 nvawy9yqEpASi1E2sFdPGkVRzDBSEXniaqdMSZtV90BrBrxMGNbAPZmhauch1yLNPKTnX
+	 Xf7P5nG3hOt5ZphYOO/RsR78hyovi8vljQs2V/3FiZl9L1ulE8JSxlag8aM+iR5Lvy4Lj
+	 Rb5n3+hC/hkfz06qP9x/ECkq8xY7xFFche8BRpgKpOn+P4fv+AIxnU1Gko5DIoKv1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp7SxfVW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAOF8VEf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B17606A33B;
-	Sun, 13 Dec 2026 04:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB9860A260E;
+	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp7SxfVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265CD1F01563;
-	Sun, 13 Dec 2026 04:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAOF8VEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3361F01568;
+	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136816;
-	bh=mQvRTEQsJuj6kK19ZpcmUjrINg5vWnV/m7sCjfdqS0I=;
+	s=k20260515; t=1797136823;
+	bh=fdfzlG2RsEF1RCw0XFc2zbEOOlYUmwuioY/CcsosBws=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=dp7SxfVWHY2cAP+LMxKCUhbia0nlh01/b+SfWSEERZoZHiJyMBgUmj0vzfE+a2Ude
-	 ltqAok6gFLpMIFo+ONwn3FMRvxI0hntLx3einyydENDMEE1EET4DU9D3juUlKXhJhj
-	 Ygac6P7y9nc4BhrmS6PSX6vWXQ6cEl8Y+3dIx/BvZb6enGU5ZoBDBkakK3gJxZkTOz
-	 2uG9n+Mg4UVz5PKTqFhot+Fj2657Zt+WAxyCORSfO9UyadsM4Ne1r1SEunZviZeseY
-	 vmafvkRmofDT+WxAdCtWsDhe+BGCm1Qhw10dY8Bux2RwIKLWeWqOHGLYluld/bu4Mi
-	 3QHaoh/xuJX4w==
+	b=UAOF8VEfmeHfwX7mBJzC/P2XS7nB2I7rGYXiub5zX5sAhbZLbENqIEymPk2P8utME
+	 jfga5kLIrkaRv+787Q3dZ3vf9KxOMktzpukPegndNPkfNNB2FNd7PBrm/OOo86m6hX
+	 LPcUPOOJE4n5p9GzFVmVvU5OaCoQMwXfZ4wvHRDN2FzWWmN7/XFY0XeeObgSje/qo0
+	 2piE8XS2aa1Z3RUtgPDD6eKE2wvVDjJbgc47ZQcawVEbnsK7L4JghbeLgaWyqEszjo
+	 O6cr1P7KT244PbrFnqog+734/PYAueqBRQfPdoNZElXtyQID1C+r/FsIXUjW6/VIy4
+	 dsMaSAInmAeug==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9F13808236;
-	Sun, 13 Dec 2026 04:40:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96AB23808236;
+	Sun, 13 Dec 2026 04:40:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,39 +54,38 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: usb: qmi_wwan: unlink mux devices outside the
- RCU
- read-side section
+Subject: Re: [PATCH net] dpaa2-eth: defer freeing S/G table page until after
+ Rx
+ processing
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713681465.1630761.7720769399419220148.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:14 +0000
-References: <20261204222419.1869694-1-praneethb2002@gmail.com>
-In-Reply-To: <20261204222419.1869694-1-praneethb2002@gmail.com>
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: bjorn@mork.no, andrew+netdev@lunn.ch, davem@davemloft.net,
+ <179713682214.1630761.15923912294611450229.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:22 +0000
+References: <20261207080748.3315082-1-0xbeac@gmail.com>
+In-Reply-To: <20261207080748.3315082-1-0xbeac@gmail.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: ioana.ciornei@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ netdev@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri,  4 Dec 2026 14:24:19 -0800 you wrote:
-> qmi_wwan_disconnect() walks the upper devices of the QMAP parent under
-> rcu_read_lock() and calls qmimux_unregister_device() for each of them.
-> That calls netdev_upper_dev_unlink(), which can sleep. It removes the
-> adjacency sysfs links and runs the NETDEV_CHANGEUPPER notifiers, and
-> some of them take rwsems. With CONFIG_DEBUG_ATOMIC_SLEEP, disconnecting
-> a modem that has a mux device gives:
+On Mon,  7 Dec 2026 16:07:48 +0800 you wrote:
+> For scatter-gather (dpaa2_fd_sg) frames, vaddr points to the RX buffer
+> page that holds the hardware annotation (fas, ts, fapr) and the S/G
+> table. Both dpaa2_eth_rx() and dpaa2_eth_rx_err() call
+> free_pages((unsigned long)vaddr, 0) right after
+> dpaa2_eth_build_frag_skb(), while later code in the same functions still
+> reads that page or frees it on error:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: usb: qmi_wwan: unlink mux devices outside the RCU read-side section
-    https://git.kernel.org/netdev/net-next/c/81bb8cf1ab49
+  - [net] dpaa2-eth: defer freeing S/G table page until after Rx processing
+    https://git.kernel.org/netdev/net-next/c/c7213c984a3c
 
 You are awesome, thank you!
 -- 
