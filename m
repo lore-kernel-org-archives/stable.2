@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169496;
-	b=kCHkIT642AczehmQH+USFnda7I6FbxGlGm44sG51WdjNW7iLVyMrp4/5aSF2p+5FQYAD
-	 gvrD0GzCLeuJiP13R6vtS2rw80LaSiYYWpefRGs9IacRObblh9uSCK66n0pbiKaHqDTYq
-	 i+7V8skgSYiEH1i95SVTOVuKeAvD8MTRvq9XepgmwaZF3TacOOzuuEVBQU/sN6+QPZHbc
-	 T+UcMU3Y+CiAe7kwClL8rn1aZm4Dkz4T44/hulI2FPrqc/SdKfvG+qFqp1oHetJN/EUrb
-	 lBHX8VA/I8PNo3OOgvrFMyHFvyiIWxwK3DYQSdGHOl5XaNuzwcdIVw3JGILSNcZCMBg==
+	t=1797169676;
+	b=Sb33FGzVTHbF41uVk5v/ylmKKZYXDl6Ir64pRNS5Gc6hkWK9wiVIWb4a5PxYwxCnNeHi
+	 EydT+HkdT4kBY9U72DBdWz9Jzn20sVd+/mJ/yxkdeeopfz+JgRHWUf4LQnAbqFV9QzmWq
+	 57Zj2j8aLagY+4tkCCtGeLhf9qb/zfFXB9B4mhEZQmIM0M9M4pjxc2aeX9fVm/znc3D8O
+	 1ps+q4/HUOJqgMvX6jg6jSQ4UC0TUu9dLlcUNIUpAqnE9Knuy4LZSaXVJspt/cp2B1q3+
+	 8saC+qAwVNp2WXSFXp9oY+uVA/Kip0apmJZxom0GA6rHBTL10J7m+Dzbc9v0pZtuA+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169496;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=SjIFD1HETeF2jNsOQiybUribwnYM0sfJlLTqW/JXNYQ=;
-	b=siaum56NdhtdrBb1BG0orhc75qkXIK+c6srHhlVw8fiD/8db5xqy+TvHbpn44xwCi0K5
-	 gJ/kdhViFLYeiNE3VTtufJtIIYBfcvRLwnTZwmd1d1E0zjhTEng0u/wogQ9duvCTkLtEF
-	 ECkhKAMWjQDdfO3uCh2bwyrU9ve01jDPY70AESms10tmbiRkHPRoEM2Knghv8OU5Hdnd9
-	 N40d0v4VjmA/XyI+sMbCtIdtpVTb5+AxEjEvoFc04ABz2yEPX87iBufd7iL4r8l9X3+RG
-	 nGK5M79pp9wKmvBpxSfrRpyxhI0UOSt5OfUkxl42XU4ePeT6q8gD1KEA7G4/rNdFuzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169676;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=rFpgvE6kh+c6ruUSt+xpetb3ydvI84R34mMRmkLx5XE=;
+	b=XwC/4pw5ZqjObPzP4Usb85HwiM3VKk3M9vmtAdoNjw4IItw1MqjPjxHZtOr3arRcnLSQ
+	 ujit/BUgGKKlYEwaZ7vFLOd1U9R7fYsiv32DYcss3/AZSmBYPz+zmeLpi7X5Qt0mZxauk
+	 yDDjU7bqbfI092d0cFaJeoHtDVtpzMzfUg5e3UgcCZpqCRNbNfgPo/AkysSAJfvZNULcY
+	 RETd4DQ99pziC+9Qo1GVhl5ZuFtw5KfO7I/TYyNy2/gTBxkVWLLVAr6wNmFR3EAhSUO1+
+	 /4HF1MhU2rW7AeHtYHq+J9Cta6mM7mwMAij/e4ogpNXJ8bzBY31gcmwX0RnIhAXAIsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6wTzQCq;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=1ySzhX7o;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E899F606A327;
-	Sun, 13 Dec 2026 13:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E899F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C46606A31D;
+	Sun, 13 Dec 2026 13:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6wTzQCq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797169496; x=1828705496;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SjIFD1HETeF2jNsOQiybUribwnYM0sfJlLTqW/JXNYQ=;
-  b=e6wTzQCqiUyVO8U6HMmsB9zjak0aunjXopfbulvPQq7V6dBzFk9f0+vG
-   tgqG7XlU+rOfqA3thA9TVXkEr8Sn/oYqsUlWREBedE0dUUki5/278kD+9
-   cq9jNLzRLBzqRK3kS5zBuC33utQUIuH1XhdAlHGmXfYVj8dp8R8DMlW1d
-   Bx5OMOIEjI+U7T22TKCtb3kdlpsGPdLrX9DSsEbG32YiKu/xluRIXOh6U
-   KFmxKUmkBFHe803wOIvbMO83QDnpwGV8XMllFwowGOoiS4Zyx9+jDYRuj
-   feMK/qio0dJVjLd8HgRlQ2SJSf/+JB3HKDoilGolVqn7KfYz4emgjXOyD
-   g==;
-X-CSE-ConnectionGUID: fNNd69lATKqPIds5sNGIwg==
-X-CSE-MsgGUID: I/j8HgMWTNm0LxHFY6m3Dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6223542"
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="6223542"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:44:55 -0800
-X-CSE-ConnectionGUID: wxNcPCysTXOlrprOq4yqIA==
-X-CSE-MsgGUID: uupT6RfJSESHVDPc+eHMNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
-   d="scan'208";a="16831536"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 05:44:53 -0800
-Date: Sun, 13 Dec 2026 15:44:51 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Haibo Chen <haibo.chen@nxp.com>, Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] iio: adc: vf610: fix completion initialization and
- calibration race
-Message-ID: <ax6hU9OoaYemMXYg@ashevche-desk.local>
-References: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=1ySzhX7o
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id E4F1253401EE;
+	Sun, 13 Dec 2026 14:47:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797169668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=rFpgvE6kh+c6ruUSt+xpetb3ydvI84R34mMRmkLx5XE=;
+	b=1ySzhX7oZDzquRJebjMxc8r1wbl0tfa61CFv8NnN3E5qszWqv53X+smLqkW1wqrGvVEz66
+	o1bBvnlVEwyeiEEln33QT2J5gLK7tLeeRp0IXYcwF2cQyxZjybFPeIcu4yezpOXVSqtuhd
+	P27FDKbINcqIQFAJCy0nEYmT+fHHZ/o=
+Message-ID: <3bb16e58-b636-408f-a546-14613280739d@ixit.cz>
+Date: Sun, 13 Dec 2026 14:47:47 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,24 +60,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-b188-v2-v3-1-1a1887f93b3e@stu.pku.edu.cn>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: qcom: camss: Revert to using sg buffers when IOMMU
+ is available
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: bod@kernel.org, Hans de Goede <johannes.goede@oss.qualcomm.com>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Allan Siriani <allan@fatecpompeia.edu.br>, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Frank Li <Frank.Li@kernel.org>
+References: <20261213-contig-buf-fix-v1-1-e9897aa25bad@kernel.org>
+ <CAFEp6-27aHtC7JGcx7tp3tOGCuYTTs6DwCRxiQgrRS=gKcfEMA@mail.gmail.com>
+ <9cc62b68-e3ad-4997-8e60-a166e1529c68@linaro.org>
+ <CAFEp6-0q-gQkvNQDJdG1qmDxRnVCbEwfX5GmCMv4_YoHT0LvTQ@mail.gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <CAFEp6-0q-gQkvNQDJdG1qmDxRnVCbEwfX5GmCMv4_YoHT0LvTQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 04:21:36PM +0800, Yuanfu Xie wrote:
-> vf610_adc_probe() requests the interrupt before init_completion(), and
-> vf610_adc_calibration() reinitializes the completion without quiescing
-> the interrupt, so a stale interrupt can complete the calibration wait
-> early.  Initialize the completion before request_irq(), and disable the
-> interrupt, clear pending status and synchronize_irq() before
-> reinitializing it.
+On 13/12/2026 14:40, Loic Poulain wrote:
+[...]>>>
+>>> For MMAP buffers iommu_dma_map_sg() happens to produce a
+>>> single IOVA range, but nothing enforces it, and for imported DMABUF
+>>> there is no contiguity check at all... So a write engine may write in
+>>> unassigned memory past the first segment, which I agree is not fatal
+>>> for the host in IOMMU case (still a bug from sw perspective).
+>>>
+>>> So there is a subject here,  rather than switching allocators, we should
+>>> keep dma-contig as expected by our hardware, and allow caching.
+>>>
+>>> My understanding is that we should set q->allow_cache_hints = 1.
+>>> This lets userspace request non-coherent (cached) memory at
+>>> buf create time with V4L2_MEMORY_FLAG_NON_COHERENT, and
+>>> then let it handle the cache maintenance operations.
+>>
+>> The LLM suggested this to me as it likely did to you but the answer
+>> "churn userspace to deal with a bug we introduced in upstream" is wrong.
+>>
+>> OK reading on a bit I see you don't suggest blocking on that.
+> 
+> The performance we had was a side effect of relying on an
+> unchecked assumption (dma-sg buffers being contiguous), and fixing
+> it exposed the cost of coherent buffers. The proper fix is for CAMSS
+> to enable allow_cache_hints and for libcamera to request
+> non-coherent buffers when the CPU touches the frames.
+> 
+> But I agree that from the user's perspective this is a real regression,
 
-Slow down. Read the comments already given.
+Hi,
 
--- 
-With Best Regards,
-Andy Shevchenko
+as a user it was very annoying - but not "completely broken" (Snapdragon 845, 
+which is 2018 SoC).
 
+Since there isn't a line of people reporting, I would vote for the best 
+technical solution with libcamera doing the right thing in userspace, but that's 
+just my few cents here.
 
+David
+
+> 
+>>
+>>>   From a userspace perspective this makes sense, it's up to e.g.
+>>> libcamera to know when cache maintenance is needed. For instance,
+>>> if the CPU never touches the frame (passed straight to an offline
+>>> engine or to the display), there is no point invalidating or
+>>> cleaning the cache.
+>>
+>> Right but landing the change in -next as is requires churning libcamera
+>> to unbreak things that work for users right now toda
+[...]
