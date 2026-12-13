@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150075;
-	b=qekqK+593lWjcTen4IPNvLDEanyCFXjW/QWWDsb1rYDOJJERQn4NnD7MiQfGwyWvLmtI
-	 hgLsszVKtTPzCUjVjjD0cxrbruPTSsTsBHrJY9jF6umYw+IWy3LX8zaKw777yBzJErJoT
-	 3XQtmQ8v/JdmfDEVxqcHJgF68tmAciH86M1eBqFbEIzlP9jey8x9c1vRHopCJY3jFO2/H
-	 j3WfkBW7iK+tY+bYiapEibaqxaa+u6Z5YS8BH8MxDtFqEeA64fmVByOmnEjMbaqfwexz0
-	 TmZ3Tm5aMiJ5TfWgQTFkKrCAeR97bGTlPidafa8+JsQHO9wjPRWqRO/L0H9UqttMeAA==
+	t=1797150082;
+	b=yuoL2kUT2Pc73OcnaQAIyxltqJapiGgqieIKK5jMI/mMwL/6jldqBU29STDhYBzvC7vl
+	 nR58wo2Y0ww1VVu9zZsFVPtmQ5dDjnYZNC23CsxNcIRh0F/AZ5pic4NLZDkj3KRBrC1Pk
+	 LHEqhMmWcC1pzZ6bYcTJgCa4jPP9Mw1nAVmkr6rm0gTLkIRik0lkt+PXqhwC9pzA9iuLu
+	 BSoFku82GFTH0fPKpAv235s3eOtbkZ6u1sDg3zAUXPACUwG4XCtjoK/yplDCoNiB2uPhf
+	 p8fUvRhPwdlBbvAYcZIDl0eJ+WZQ/1tEVkVTdieHq14vRTrwvXrDmUwXoSn+gLInxXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150082;
 	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=jDHskTxYMpBX+ym6z/I1KdPm4qV82VAOunzXnd0+IaY=;
-	b=c6nX1X+0VaJHHU75aR+F5jLGlDF78GlG3Yf3wrydq+QCOSjiHHojFw1IaNjtpYst0H1A
-	 JXIkBq6KO/aBqR3BC8wb2u59jG87rKoQmtKJDOPzUUx5p+H5HhQA3umLNSTYMJ53cizzP
-	 RrALPU+7iXh0lqkTK7VSDJKh5STT7oZVF1a4Za4K/bcP6UitXXeLQ8/DNaw4cMzf3DM/9
-	 p8zAg8SmVOV1PgsbGXoG/2PrXwxkfRjYJ8Y6vQzWIhb9NPfSGJMCNleDFS4OABtYIyl8b
-	 UYNACG4/YPFZ4WmxFJc2V3TYZ4PY0///ErlwDNwLH8f4limL+8BfEHTQhH1kZo8MzMg==
+	bh=yN+26uDX+CxtEPOfEqq+NG7ifeJKmLcOMrPDa5sQJKc=;
+	b=LylDdBq0ihWIpDtuP+pWM1TUhhlADFYzAGXaZ62Ub61p8akB/wgldsKOBVRY0F4ltSQi
+	 QAQbLaMOkmIJPXZnOGLqEyXMl+4MjttkJAWeeMlYo/pU9+F5oowK66fR3eZbOCnSHm98M
+	 ZEzAi8SW7x6U/Kh+UEGs5SFDZb6iviSl0t5Tz6lr1IRmTsV1SldkTpe86vh4CTWhXxIZG
+	 VvJQBQtXGHQRJ+BF7g43LHqQLhqlRDWx8XGLXFNhKJNEuWSctKCJy67QUHye19+cGOIU1
+	 rbsi+ekqwpy2LrS0TMDyx2bIonZTmBY5yCHRVtkuZv6r7OtRMEY7IJM9A2d9VXluf5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YHQX3rAU;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NTeghKcg;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813D2606A31D;
-	Sun, 13 Dec 2026 08:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F3E606A329;
+	Sun, 13 Dec 2026 08:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F3E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YHQX3rAU
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NTeghKcg
 Received: from [127.0.1.1] (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842088;
-	Sun, 13 Dec 2026 16:21:07 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b84214d;
+	Sun, 13 Dec 2026 16:21:16 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Date: Sun, 13 Dec 2026 16:21:08 +0800
-Subject: [PATCH v2] media: qcom: camss: set vdev drvdata before
- video_register_device()
+Date: Sun, 13 Dec 2026 16:21:17 +0800
+Subject: [PATCH v2] serial: xilinx_uartps: register clk notifier after port
+ setup
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,67 +51,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b103-v2-v2-1-e7f26aee4d2a@stu.pku.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAHNVHmsC/zXMQQqDMBCF4atI1k2YmbTFdOU9igtrJjUUoiRGF
- PHuTYUu/8fj20Xi6DmJR7WLyItPfgwl6FKJfujCm6W3pQUB3ZGQ5AtBy4WkdgjOGuuMqUV5T5G
- dX0/p2ZYefJrHuJ3wgr/1bwDS7aprhQAGSEuUW+6Cy6vnJs1ZTZ+s2GbVB9Eex/EFeEjlcaMAA
- AA=
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org
-Cc: stable@vger.kernel.org
+Message-Id: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAHxVHmsC/zXMQQqDMBCF4avIrJvgJBpbV71HcaFmrEMhSmJEE
+ e/eVOjyfzy+AwJ5pgB1doCnlQNPLoW6ZdCPrXuTYJsaVK4MKlSiQ7yLVQkskTqqyD5sDuk9exp
+ 4u6RXk3rksEx+v+AVf+vfQCxKXWiJRlcGjUCxx9YNcWN6hiXK+RMl2Sh7B815nl/7uv5lowAAA
+ A==
+To: gregkh@linuxfoundation.org, jirislaby@kernel.org, michal.simek@amd.com, 
+ linux-serial@vger.kernel.org
+Cc: kees+treewide@kernel.org, andriy.shevchenko@linux.intel.com, 
+ soren.brinkmann@xilinx.com, jakub.turek@elsta.tech, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ stable@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-HM-Tid: 0aa26e7dcadf03a1kunm3e1303e314af9f
+X-HM-Tid: 0aa26e7defb603a1kunm7d519f5314afba
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHx5IVk5NTx1PH0hITE9NSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHh1LVk5JTxhPSkJNSRhLSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=YHQX3rAUo0bZd7IZ3VTjnlVqq9ilL/SiyqUnb71BIJ9TTm2XrrjjkTypkLwEfsIPFczRJDwqSea7a1b4FOs1OALU3Nd3yaOoIWiNB+oEyiYEjqtAOmxNrxOkssbf1a4Zkkua1v7badpi13wDxq17tejq0nnsgqKsiw0ADgSUt+o=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=jDHskTxYMpBX+ym6z/I1KdPm4qV82VAOunzXnd0+IaY=;
+	b=NTeghKcgSM95vnljtT5KG8nF5isGfq6f95epdWIQve2B9FQYwEl2VtakIn4U3/NQF4TfkpdY/o1+ZNDF0YIY53IvN1rI2VI68OsKT5mfd9WKWugBrbr08zK3q1DqvX6tdAROuCyUm9SBQA0T06M6AtXXCEJhFUZuppt/6XfdNnc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=yN+26uDX+CxtEPOfEqq+NG7ifeJKmLcOMrPDa5sQJKc=;
 	h=date:mime-version:subject:message-id:from;
 
-video_register_device() makes the video node usable before
-video_set_drvdata() runs.  A user with access to the video device can
-trigger this during probe, causing a NULL video_drvdata() dereference.
-Set the driver data before registering the device.
+clk_notifier_register() can run the rate-change callback before
+cdns_uart->port is assigned, so a clock change in that window
+dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
+after the port is set up.
 
-Fixes: 0ac2586c410f ("media: camss: Add files which handle the video device nodes")
+Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Fix the probe ordering so video_set_drvdata() runs before the video node is registered.
+Register the clock notifier only after the uart_port is set up.
 ---
- drivers/media/platform/qcom/camss/camss-video.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c b/drivers/media/platform/qcom/camss/camss-video.c
-index 0852eb6f1315..22c03be7849c 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -739,6 +739,7 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 	vdev->queue = &video->vb2_q;
- 	vdev->lock = &video->lock;
- 	strscpy(vdev->name, name, sizeof(vdev->name));
-+	video_set_drvdata(vdev, video);
- 
- 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
- 	if (ret < 0) {
-@@ -747,7 +748,6 @@ int msm_video_register(struct camss_video *video, struct v4l2_device *v4l2_dev,
- 		goto error_video_register;
+diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
+index e8c4b1fa7658..420d784edb58 100644
+--- a/drivers/tty/serial/xilinx_uartps.c
++++ b/drivers/tty/serial/xilinx_uartps.c
+@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 		goto err_out_clk_disable;
  	}
  
--	video_set_drvdata(vdev, video);
- 	atomic_inc(&video->camss->ref_count);
+-#ifdef CONFIG_COMMON_CLK
+-	cdns_uart_data->clk_rate_change_nb.notifier_call =
+-			cdns_uart_clk_notifier_cb;
+-	if (clk_notifier_register(cdns_uart_data->uartclk,
+-				&cdns_uart_data->clk_rate_change_nb))
+-		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
+-#endif
  
- 	return 0;
+ 	/* At this point, we've got an empty uart_port struct, initialize it */
+ 	spin_lock_init(&port->lock);
+@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 
+ 	rc = uart_get_rs485_mode(port);
+ 	if (rc)
+-		goto err_out_clk_notifier;
++		goto err_out_clk_disable;
+ 
+ 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
+ 							    GPIOD_OUT_LOW);
+ 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
+ 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
+ 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
+-		goto err_out_clk_notifier;
++		goto err_out_clk_disable;
+ 	}
+ 
+ 	pm_runtime_use_autosuspend(&pdev->dev);
+@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 		goto err_out_pm_disable;
+ 	}
+ 
++#ifdef CONFIG_COMMON_CLK
++	cdns_uart_data->clk_rate_change_nb.notifier_call =
++			cdns_uart_clk_notifier_cb;
++	if (clk_notifier_register(cdns_uart_data->uartclk,
++				  &cdns_uart_data->clk_rate_change_nb))
++		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
++#endif
++
+ #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
+ 	/* This is not port which is used for console that's why clean it up */
+ 	if (console_port == port &&
+@@ -1844,11 +1845,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
+ 	pm_runtime_disable(&pdev->dev);
+ 	pm_runtime_set_suspended(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+-err_out_clk_notifier:
+-#ifdef CONFIG_COMMON_CLK
+-	clk_notifier_unregister(cdns_uart_data->uartclk,
+-			&cdns_uart_data->clk_rate_change_nb);
+-#endif
+ err_out_clk_disable:
+ 	clk_disable_unprepare(cdns_uart_data->uartclk);
+ err_out_clk_dis_pclk:
 
 ---
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-change-id: 20261212-b103-v2-3f10fd9df998
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b118-v2-151ebe7ed9d0
 
 Best regards,
 -- 
