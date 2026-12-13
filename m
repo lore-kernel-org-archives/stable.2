@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174435;
-	b=4pBap5IZ2XvtIqv9ml5fzVoq264p58mhZhdXh7xyUoPcxWtBFH5OTnrarFjlX9bG4TWq
-	 JnNumbIJ2M0jdMGwQEsBPaGuFRfBalHYsQu3ps33TefxMzQF89v5jyahC5v9YEfc7peS+
-	 CCtgplYtH+t8gWppkK78/WsaloVeud0lqBqVjV8vtmC1nYIp7Tuwl0ubDoOihyoGOhJ2+
-	 cpGKnxdQ49+/g3dWrg1c/yu1P8YcVuLAxNZAsy41bmPc3rNAoBhUOaMoCTRV8N9UyupZo
-	 gLSCcOY51tJw4Abu9vmYejodVnpBVwFO0KdwLRw4KPwIhTKiL5cdWeGYTamFws8qN/g==
+	t=1797174449;
+	b=moOkMzPkhh6qYHJqzTYayPY2E+Xnmy5xE5/Nijv/ywilufa7Gd5FoVeVHZG4cPqw+ill
+	 vw09Tv38QqnM4twYDGU8kHmEjG1TCfHJd1U2TO1LlpIZNhIIXAVJ9cJpvtGHZjEIOPT/A
+	 HjCWtn5AYblh+ApHklah975WtjuX5w6HqGySK7fJQVDPrOGvnxezJGghWAgMZ8YxMHkEK
+	 d37Vy9S+eEHgYVIgVzPo0kZoGeKQi42t6Kxp7kNFLV2Px8ez+JJvT3NWNNCiCgasNucTR
+	 +eWz4vjydeHL5RjmOX3D/gxdtTI1zixCPYwQyxD5+YJDUzr4oEArB7uAtsMf2wwShEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174449;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Envelope-From;
-	bh=MAPSUbQXQqjevGViQ6Djq/x5PG4sfbxqAZG8cg5Qe9I=;
-	b=TdPCupqcCmUmAdoQUdrKpe/RMQeWhMeNf4NMsFXMUIUq8JIU9ZjR5z17KWq5xN/hf9EQ
-	 duR+EsgLwXt4k2uODwPwgym+L/45h0aGz+7zwamx2nKuvypCciTlWZ4+d1at/ReIUy/u8
-	 sQucQ6EJcRXbJRP/NzmTwQTTBaTR8vKk38npuIknZ4V0NB5Iw5Voz+MhY4oDVpnD3xhQw
-	 x6Q6poqXawZ3bgu+qHac/ZpeZsFH70g3xtyBc9jB74dEVckhd2Znrq+xpHEHTEkjLjpzT
-	 24eyVqxPswcLzz8g8igOMKpAAw+DHej/ty1igdlfoAiz7i3lUhGAuzQ33njZxqkqQ6w==
+	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
+	b=HyqSH1bFhesUxKoFW7Ohisymp+p4BdUTm6AJh4A5Z6Op7KWrghrOdSzeikOwnLHH6SyE
+	 QbuFmAoqnGRGh1eFwb+TuL9jMVEb7ZrcGDGWdCapK8ZuNNoIWYZCvTaZiuc9DaOZbUV2n
+	 +iPUXQcndhF8cuKkXvb4Xf/U9txsnYa6Q0OJqOkMYflaMVdEII+5R5j0/W5Y4pNMaH1DY
+	 hsPkAv3f+aTZuisZjOmygWW83SWsVctNWvSrC9uL+vsE4ec5E1ndwyRqHYURw8+cQoANN
+	 I0upWU2mOEg1xQPH7Yv3lQqdy4O1tFJD/kqsgIPWdvhqSuz+ABaxSBruRLH20li8yIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eltavine.com;
 	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.54.127.71
-Received: from out-zbxj-a71.jellyfish.systems (out-zbxj-a71.jellyfish.systems [198.54.127.71])
+	arc=none smtp.remote-ip=198.54.127.133
+Received: from out-2z4y-a133.jellyfish.systems (out-2z4y-a133.jellyfish.systems [198.54.127.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E8B606A32C
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 15:07:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E8B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35286606A331
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 15:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35286606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
 Received: from localhost.localdomain (unknown [64.118.140.61])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnRVW4rt1z8sWQ;
-	Sun, 13 Dec 2026 15:06:59 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnRVj2YMTz8sWS;
+	Sun, 13 Dec 2026 15:07:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1797174423;
-	bh=MAPSUbQXQqjevGViQ6Djq/x5PG4sfbxqAZG8cg5Qe9I=;
+	s=spacemail; t=1797174433;
+	bh=hNvqsWJasH2z+jWOLv0qprlfD6iKEYWx0cOVip9ohdI=;
 	h=From:To:Cc:Subject:Date:From;
-	b=jG0d/7JoXBZl5O+q2eDFSBWPZDVpWOKwy+h4DquZarwdMjWb7SS4zO438jodq06wD
-	 NFcxBrajLZ07L/BjQb+tBZOg+ycUhnaKQCo+KPlqt5czWy9JcLxCE/RPKGzeYeVlkb
-	 iwbdNdA3vCCrmbZ+ZEC049n2VftgUG5OrZTGET31XaLCEOiEQ+pNuHPN980DZpM0jr
-	 sOl3Ff+zzlUugXuQbDhspxQCl84KBqxR/26hPQt0YtNHZK4JH06YrM1kKOgAwOmvYr
-	 7GaIY+hhf65STtfyW0YhiTJ5/KORArvRxvOCo9mZyEKiAG8fNgcaVu5wB5GttovLhi
-	 Mg7NgKdnLRO9A==
+	b=gb6lhcxEIKRQAy6ZlVmg6es0GajkZva/BrEJ3MqFUbF1nFY1ya3j1iPbnRezE8oWB
+	 iH+rr1/j3MnmLYqpK1SwzTWsdVD1YZ6BxNsGNhLNdyE3/62dAEx5wNnk3XnxSojJRk
+	 NLUK+6iL0AMPJ4fFH8j2/JcqZh/NknG4hS2U1pJfFdGpMzmByC/awU2VeftYuccOMF
+	 TCpplipMYBP0X0O5n5wkkIX5UykVb3TafJNe9zeCLnN7XCTCIXR101KUrwzR4/iWTI
+	 e3V0wDwOwR9o64hTjehWVOFUhVqEncgX3+yUCP3XBqotUOmBCYl1LdppYFlRTnMhHC
+	 wJ35pjADbqHRQ==
 From: eltavine <me@eltavine.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Kevin Tian <kevin.tian@intel.com>,
 	Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>
 Cc: Robin Murphy <robin.murphy@arm.com>,
-	Yi Liu <yi.l.liu@intel.com>,
 	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] iommufd: Validate per-area alignment in iopt_insert_area()
-Date: Sun, 13 Dec 2026 23:06:56 +0800
-Message-ID: <20261213150656.13514-1-me@eltavine.com>
+Subject: [PATCH] iommufd: Drop viommu refcount after unlocking in veventq destroy
+Date: Sun, 13 Dec 2026 23:07:06 +0800
+Message-ID: <20261213150706.13536-1-me@eltavine.com>
 X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -73,72 +73,99 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: me@eltavine.com
 
-Copying a contiguous range composed of multiple sub-page areas from an
-IOAS with iova_alignment == 1 into an IOAS with disable_large_pages set
-(iova_alignment == PAGE_SIZE) can pass a sub-PAGE_SIZE length to
-batch_iommu_map_small():
+Destroying a vEVENTQ concurrently with its parent vIOMMU can trigger a
+slab-use-after-free on struct iommufd_viommu:
 
-  WARNING: drivers/iommu/iommufd/pages.c:487 at batch_to_domain+0x248/0x4c8
+  BUG: KASAN: slab-use-after-free in up_write+0x5a0/0x7b0
+  Read of size 8 at addr fff0000003c41cf0 by task kunit_try_catch/51
   Call trace:
-   batch_to_domain+0x248/0x4c8
-   iopt_area_fill_domains+0x2a8/0x728
-   iopt_map_pages+0x3fc/0x7b8
+   up_write+0x5a0/0x7b0
+   iommufd_veventq_destroy+0x60/0x8c
+   iommufd_object_remove+0x1b0/0x360
+  Freed by task 52:
+   kfree+0x2b0/0x480
+   iommufd_object_remove+0x1b8/0x360
 
-When size < PAGE_SIZE, the size -= PAGE_SIZE subtraction in
-batch_iommu_map_small() underflows and the loop continues calling
-iommu_map() past the end of the area.
+iommufd_veventq_destroy() acquires viommu->veventqs_rwsem, calls
+iommufd_veventq_abort(), and releases viommu->veventqs_rwsem. However,
+iommufd_veventq_abort() decrements viommu->obj.users before calling
+list_del(&veventq->node) and before iommufd_veventq_destroy() unlocks
+viommu->veventqs_rwsem. Once viommu->obj.users drops to 1, a concurrent
+IOMMU_DESTROY on the vIOMMU can free viommu while it is still accessed.
 
-iopt_alloc_area_pages() validates the aggregate length and starting IOVA
-against iopt->iova_alignment, but iopt_insert_area() only checks
-area->page_offset and does not check each individual area's iova and
-length. In addition, batch_iommu_map_small() only warns under
-CONFIG_IOMMUFD_TEST and does not return an error on unaligned arguments.
+Move the locked list cleanup into __iommufd_veventq_abort(). Have
+iommufd_veventq_destroy() drop viommu->obj.users only after unlocking
+viommu->veventqs_rwsem, and keep iommufd_veventq_abort() dropping
+viommu->obj.users after list_del() (where iommufd_veventq_alloc() still
+holds a reference on viommu).
 
-Validate that length is non-zero and that iova, length, and
-area->page_offset are aligned to iopt->iova_alignment in
-iopt_insert_area(), matching iopt_check_iova_alignment(). Also return
--EINVAL on WARN_ON() in batch_iommu_map_small() so the mapping loop
-cannot underflow size.
-
-Fixes: 51fe6141f0f6 ("iommufd: Data structure to provide IOVA to PFN mapping")
-Fixes: f394576eb11d ("iommufd: PFN handling for iopt_pages")
+Fixes: e36ba5ab808e ("iommufd: Add IOMMUFD_OBJ_VEVENTQ and IOMMUFD_CMD_VEVENTQ_ALLOC")
 Cc: stable@vger.kernel.org
 Signed-off-by: eltavine <me@eltavine.com>
 ---
- drivers/iommu/iommufd/io_pagetable.c | 3 ++-
- drivers/iommu/iommufd/pages.c        | 5 ++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/iommu/iommufd/eventq.c | 33 +++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/iommu/iommufd/io_pagetable.c b/drivers/iommu/iommufd/io_pagetable.c
-index 6118f1d100..c2435202a1 100644
---- a/drivers/iommu/iommufd/io_pagetable.c
-+++ b/drivers/iommu/iommufd/io_pagetable.c
-@@ -218,7 +218,8 @@ static int iopt_insert_area(struct io_pagetable *iopt, struct iopt_area *area,
+diff --git a/drivers/iommu/iommufd/eventq.c b/drivers/iommu/iommufd/eventq.c
+index 3c3282fd5b..e966145edc 100644
+--- a/drivers/iommu/iommufd/eventq.c
++++ b/drivers/iommu/iommufd/eventq.c
+@@ -225,15 +225,12 @@ static ssize_t iommufd_fault_fops_write(struct file *filep, const char __user *b
  
- 	area->iommu_prot = iommu_prot;
- 	area->page_offset = start_byte % PAGE_SIZE;
--	if (area->page_offset & (iopt->iova_alignment - 1))
-+	if (!length ||
-+	    ((iova | length | area->page_offset) & (iopt->iova_alignment - 1)))
- 		return -EINVAL;
+ /* IOMMUFD_OBJ_VEVENTQ Functions */
  
- 	area->node.start = iova;
-diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-index 7187a3fbf4..fcb0243fa5 100644
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -483,9 +483,8 @@ static int batch_iommu_map_small(struct iommu_domain *domain,
- 	unsigned long start_iova = iova;
- 	int rc;
+-void iommufd_veventq_abort(struct iommufd_object *obj)
++static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
+ {
+-	struct iommufd_eventq *eventq =
+-		container_of(obj, struct iommufd_eventq, obj);
+-	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
+-	struct iommufd_viommu *viommu = veventq->viommu;
++	struct iommufd_eventq *eventq = &veventq->common;
+ 	struct iommufd_vevent *cur, *next;
  
--	if (IS_ENABLED(CONFIG_IOMMUFD_TEST))
--		WARN_ON(paddr % PAGE_SIZE || iova % PAGE_SIZE ||
--			size % PAGE_SIZE);
-+	if (WARN_ON(paddr % PAGE_SIZE || iova % PAGE_SIZE || size % PAGE_SIZE))
-+		return -EINVAL;
+-	lockdep_assert_held_write(&viommu->veventqs_rwsem);
++	lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
  
- 	while (size) {
- 		rc = iommu_map(domain, iova, paddr, PAGE_SIZE, prot,
+ 	list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
+ 		list_del(&cur->node);
+@@ -241,18 +238,30 @@ void iommufd_veventq_abort(struct iommufd_object *obj)
+ 			kfree(cur);
+ 	}
+ 
+-	refcount_dec(&viommu->obj.users);
+ 	list_del(&veventq->node);
+ }
+ 
++void iommufd_veventq_abort(struct iommufd_object *obj)
++{
++	struct iommufd_eventq *eventq =
++		container_of(obj, struct iommufd_eventq, obj);
++	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
++
++	__iommufd_veventq_abort(veventq);
++	refcount_dec(&veventq->viommu->obj.users);
++}
++
+ void iommufd_veventq_destroy(struct iommufd_object *obj)
+ {
+-	struct iommufd_veventq *veventq = eventq_to_veventq(
+-		container_of(obj, struct iommufd_eventq, obj));
++	struct iommufd_eventq *eventq =
++		container_of(obj, struct iommufd_eventq, obj);
++	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
++	struct iommufd_viommu *viommu = veventq->viommu;
+ 
+-	down_write(&veventq->viommu->veventqs_rwsem);
+-	iommufd_veventq_abort(obj);
+-	up_write(&veventq->viommu->veventqs_rwsem);
++	down_write(&viommu->veventqs_rwsem);
++	__iommufd_veventq_abort(veventq);
++	up_write(&viommu->veventqs_rwsem);
++	refcount_dec(&viommu->obj.users);
+ }
+ 
+ static struct iommufd_vevent *
 -- 
 2.43.0
 
