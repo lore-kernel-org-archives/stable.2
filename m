@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179282;
-	b=XL+OaEXflcepxvK7OTGoY5Hi8ogziYBNqbeVWQeNJOqj/SI4ATW2tRkjBEAIKzVWU3Bi
-	 TZFJdN3FAzh3BBVFK+cxCoamRZYPhZggrde1/9laza0Zi3dSEM/hbzk0UPZQ8aCYI62S3
-	 RFAyjeuhXJW9yh+lECn6iTjq8eBOtqBEyGubBVHAuXq/1YpuB+RXNLkp53a+1gXr+Wqxf
-	 cHR9MLjtFz63pQw0+IWUpFfHHhPFh1kvvbaxCvArEoi1KBKOpkkMFbkD2cIKS20yX/GDE
-	 RcoVL9BolFRdPElGmq/s+E4pLw9jF1B1gEoy0NRWbj+f1d1GHx0b+nqW6FAI26UjlfQ==
+	t=1797179290;
+	b=cpbFUOaBWE9PW1LiSJhdffgSpp56lsxhgfvdIRHZTn3cmjEwTlI6ypL69OkBJ7v5NEKu
+	 SSocK18lmvMH8aUzzunHRydUZJ9XPx+cqa59n+BGtf35X5d0b87nxOc2Pq47M/Ebnv7rn
+	 f75YNzB5HDXs4sdJmVQ8hvLdDWj1CTFbWjWqrXRgNw1oJ/I74Y7Rj96xmFo9OUX5M1xVu
+	 IYBX9GPB9jDWiETqTORYy5Z+fr7kdLsjtp2Xcd71OjZzu5pMQiVdni4UigEK31H6wfmxH
+	 6NbNuftWJspNx7Bbu0AbeEI+BTuJP2UmG5rZbOfVzh2bjPumxcTE5thyaTtheWJ/vHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=aPRIIQpDWNUiCFHVzegTNqY03t35C/AmI37THL8LD/0=;
-	b=QUuMRoI+uqi6lqjH+zJnmerGO0rcvMDO/gUSBUMu0OaLoZbze3yr9XvvWg1BwSP3PsWj
-	 f6gLNk1CkarmXclb4HDEGXyyGG8OCg+2aah04JIBJexn4Ofgc6AH5btHhZr2ahqLJ28pq
-	 3m4pi5IZfU1/ya5zhi48xM8vIgeiWwvW4l1hO+ze7j97a97PZYi/iv5LgkXjexlYdGFsL
-	 lJiMGCZ2bEgT8yGF8kAWEwbVpJ6ICKA0zNq84Sf523+Q4iyGPkmnjFWEJonfYz7kOP8gl
-	 30oLBC24DKdhufuGIDQyZ0nKEaGrEAPXr7zGAoxub/No+qMldSMbSnAc8urkMWkT59w==
+	bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=;
+	b=FCS6ytn5tSv0B8yJfhbDWLpT1zUj+lh9h3DHF80q8ANMkcQsdaRQjaQWvpzfIJULNF/p
+	 j4KTYktqUBE3fp2SeCDgsMlFE9Wa4rXFYsM1xw/+65te5pVO8nZscdNc7pIEU51ypUC7a
+	 mRbUiWw4gqxXpLkQkdby3kRwqNxJHe+pPUORmV4eKUJAXTvTG9HYHTUSfHTBTLnjEp5pr
+	 8HTaybqZ4fwEQLFLqFKK72XGPbuJZelVQurP6ztSITG8WBFdsWQIiGQt8Ec/uIw1Zb8/h
+	 DL19K6IHZYaE5AOLVpwnzN3aevGQbizOAWuj2RFMpQpY0EeMQg2g7inr86ALCPgscSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpPUU+IS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BcTe4T/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D94E606A329;
-	Sun, 13 Dec 2026 16:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C066606A329;
+	Sun, 13 Dec 2026 16:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpPUU+IS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3EC1F0156B;
-	Sun, 13 Dec 2026 16:27:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcTe4T/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5761F01562;
+	Sun, 13 Dec 2026 16:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179281;
-	bh=aPRIIQpDWNUiCFHVzegTNqY03t35C/AmI37THL8LD/0=;
+	s=k20260515; t=1797179289;
+	bh=PyJN1Fr2KJDLpRlajb+gFi5bMI/VDjWODZsaj+BCOJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpPUU+ISVLTbWQMYY7bZTtLHz3HCGtwzP4gbBRbwz3AWCsw6vF8wwu3RbQ9QOM9Jw
-	 vTsAFRSTywPMekeQWOaI3uTQhodk2NqtC0WiY/yRoslZS35FjJEqORe8tYLSag6e+E
-	 W+YFb+O51jWMEivZBsZ9dRDgCbUZabgYMdglmNmJbtSe6A1orz9Ikx63kiE+Pp49fr
-	 QPy+mQsyhDuyKuU1r2+mt/MEQNOoT5OjzdxdPS/fS3JMWxvro8enbgorHXHfAk0vf9
-	 j1aNwgL1n5lSxDNdsxwuPIOu1eOQMYHa3cMU776HMI2fFoQfqI9Axgao1LHj58O+cx
-	 Gwq+n1B4DdKIQ==
+	b=BcTe4T/Hzt92NUGD+MfssAjpSD/eeE2KLeYDDBYBohXnWf7t/QrpfIBLyvwFHh7IC
+	 ItRrRRnFlI+DM4pBg9WAuVH+ymhS+M3SSmDq8koJNLjl/wIfb8XdA9X5Sh3fUi75pX
+	 sme+gveRrbjWlF2OxZhZGk6mD9c0U2+abW4wQoS6sw6GAveubFtu5gWRjL8glI7SlF
+	 EiqqL3rHMRYUJFkrkoKvGRXdtkkNSqPFRlrS+CiooxvFAQRfJABJnKe7ZZw/SPu2i6
+	 9fHXXFOtgNtcr4YTEZftmOg6oD2iZtFNf3Hmrqu/waJRXQ89tFYPEI7n6qSbqdtuau
+	 9izDV1fUMrEjQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Marc Zyngier <maz@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Bjorn Helgaas <bhelgaas@google.com>,
-	Alyssa Rosenzweig <alyssa@rosenzweig.io>,
-	Mark Kettenis <kettenis@openbsd.org>,
-	linux-pci@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 09/11] PCI: apple: Remove MSI parent IRQ domain on probe failure
-Date: Sun, 13 Dec 2026 16:25:05 +0000
-Message-ID: <20261213162627.3282537-10-lee@kernel.org>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Honghui Zhang <honghui.zhang@mediatek.com>,
+	linux-pci@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 10/11] PCI: mediatek: Tear down port IRQs and domains on probe failure
+Date: Sun, 13 Dec 2026 16:25:06 +0000
+Message-ID: <20261213162627.3282537-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
 References: <20261213162627.3282537-1-lee@kernel.org>
@@ -69,65 +72,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-apple_msi_init() creates a parent MSI IRQ domain with pcie as its
-host_data but discards the returned struct irq_domain pointer.  If
-pci_host_common_init() fails or defers, devres frees pcie while the
-global IRQ domain remains registered with a dangling host_data pointer.
+mtk_pcie_setup_irq() creates the INTx and MSI IRQ domains before
+calling platform_get_irq(), leaking those domains if IRQ lookup fails,
+and mtk_pcie_probe() omits mtk_pcie_irq_teardown() on the
+put_resources error path, leaving chained handlers and IRQ domains
+pointing to devm-freed port structures.
 
-Store the returned MSI parent IRQ domain in struct apple_pcie and remove
-it explicitly if pci_host_common_init() fails.
+Fetch port->irq before creating the IRQ domains, guard port->irq > 0
+with synchronize_rcu() between clearing the chained handler and handler
+data in mtk_pcie_irq_teardown_port(), and invoke
+mtk_pcie_irq_teardown() on the probe error path.
 
-Fixes: 476c41ed4597 ("PCI: apple: Implement MSI support")
-Closes: https://sashiko.dev/#/bug/linux-93248aea-1b69-486f-9e9f-a90f7de2b348
+Fixes: b099631df160 ("PCI: mediatek: Add controller support for MT2712 and MT7622")
+Closes: https://sashiko.dev/#/bug/linux-883b688b-ee6e-4096-8297-7bb6fe1df17b
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Store msi_domain in struct apple_pcie and call irq_domain_remove()
-   only on pci_host_common_init() failure instead of registering a devm
-   action, avoiding rmmod UAF on Stable trees predating
-   builtin_platform_driver()
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/pci/controller/pcie-apple.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/pci/controller/pcie-mediatek.c | 41 +++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pci/controller/pcie-apple.c b/drivers/pci/controller/pcie-apple.c
-index 40c17dbfee99..a99ff0fdef60 100644
---- a/drivers/pci/controller/pcie-apple.c
-+++ b/drivers/pci/controller/pcie-apple.c
-@@ -185,6 +185,7 @@ struct apple_pcie {
- 	struct device		*dev;
- 	void __iomem            *base;
- 	const struct hw_info	*hw;
-+	struct irq_domain	*msi_domain;
- 	unsigned long		*bitmap;
- 	struct list_head	ports;
- 	struct completion	event;
-@@ -713,7 +714,9 @@ static int apple_msi_init(struct apple_pcie *pcie)
- 		return -ENXIO;
+diff --git a/drivers/pci/controller/pcie-mediatek.c b/drivers/pci/controller/pcie-mediatek.c
+index 788396fe9c43..c205737fe419 100644
+--- a/drivers/pci/controller/pcie-mediatek.c
++++ b/drivers/pci/controller/pcie-mediatek.c
+@@ -542,7 +542,11 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
+ 
+ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ {
+-	irq_set_chained_handler_and_data(port->irq, NULL, NULL);
++	if (port->irq > 0) {
++		irq_set_chained_handler(port->irq, NULL);
++		synchronize_rcu();
++		irq_set_handler_data(port->irq, NULL);
++	}
+ 
+ 	if (port->irq_domain)
+ 		irq_domain_remove(port->irq_domain);
+@@ -552,7 +556,8 @@ static void mtk_pcie_irq_teardown_port(struct mtk_pcie_port *port)
+ 			irq_domain_remove(port->inner_domain);
  	}
  
--	if (!msi_create_parent_irq_domain(&info, &apple_msi_parent_ops)) {
-+	pcie->msi_domain = msi_create_parent_irq_domain(&info,
-+							&apple_msi_parent_ops);
-+	if (!pcie->msi_domain) {
- 		dev_err(pcie->dev, "failed to create IRQ domain\n");
- 		return -ENOMEM;
- 	}
-@@ -874,7 +877,11 @@ static int apple_pcie_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	return pci_host_common_init(pdev, bridge, &apple_pcie_cfg_ecam_ops);
-+	ret = pci_host_common_init(pdev, bridge, &apple_pcie_cfg_ecam_ops);
-+	if (ret)
-+		irq_domain_remove(pcie->msi_domain);
-+
-+	return ret;
+-	irq_dispose_mapping(port->irq);
++	if (port->irq > 0)
++		irq_dispose_mapping(port->irq);
  }
  
- static const struct of_device_id apple_pcie_of_match[] = {
+ static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
+@@ -658,12 +663,6 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	int err;
+ 
+-	err = mtk_pcie_init_irq_domain(port, node);
+-	if (err) {
+-		dev_err(dev, "failed to init PCIe IRQ domain\n");
+-		return err;
+-	}
+-
+ 	if (of_property_present(dev->of_node, "interrupt-names"))
+ 		port->irq = platform_get_irq_byname(pdev, "pcie_irq");
+ 	else
+@@ -672,6 +671,12 @@ static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
+ 	if (port->irq < 0)
+ 		return port->irq;
+ 
++	err = mtk_pcie_init_irq_domain(port, node);
++	if (err) {
++		dev_err(dev, "failed to init PCIe IRQ domain\n");
++		return err;
++	}
++
+ 	irq_set_chained_handler_and_data(port->irq,
+ 					 mtk_pcie_intr_handler, port);
+ 
+@@ -1262,24 +1267,26 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 	if (slot < 0) {
+ 		for_each_available_child_of_node_scoped(node, child) {
+ 			err = of_pci_get_devfn(child);
+-			if (err < 0)
+-				return dev_err_probe(dev, err, "failed to get devfn\n");
++			if (err < 0) {
++				err = dev_err_probe(dev, err, "failed to get devfn\n");
++				goto err_irq_teardown;
++			}
+ 
+ 			slot = PCI_SLOT(err);
+ 
+ 			err = mtk_pcie_parse_port(pcie, child, slot);
+ 			if (err)
+-				return err;
++				goto err_irq_teardown;
+ 		}
+ 	} else {
+ 		err = mtk_pcie_parse_port(pcie, node, slot);
+ 		if (err)
+-			return err;
++			goto err_irq_teardown;
+ 	}
+ 
+ 	err = mtk_pcie_subsys_powerup(pcie);
+ 	if (err)
+-		return err;
++		goto err_irq_teardown;
+ 
+ 	/* enable each port, and then check link status */
+ 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
+@@ -1295,6 +1302,10 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
+ 		mtk_pcie_subsys_powerdown(pcie);
+ 
+ 	return 0;
++
++err_irq_teardown:
++	mtk_pcie_irq_teardown(pcie);
++	return err;
+ }
+ 
+ static int mtk_pcie_probe(struct platform_device *pdev)
+@@ -1337,8 +1348,10 @@ static int mtk_pcie_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ put_resources:
+-	if (!list_empty(&pcie->ports))
++	if (!list_empty(&pcie->ports)) {
++		mtk_pcie_irq_teardown(pcie);
+ 		mtk_pcie_put_resources(pcie);
++	}
+ 
+ 	return err;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
