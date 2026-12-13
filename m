@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141722;
-	b=m2SCV0AjDIBaDcXhP9Jx4yEnkBWMWOfju9Q9ndfyVxrd2oKAHyAAfbV5MHogu1PnxmVv
-	 CVGXbFfBaq/6FmekyYI3SwjoZbbXfMyexZqnzZzXgfI/aTccIi8M2YqE/kX30p2/cxSv+
-	 D3NgWZ5+C0+UVq3JbeLfLCahoAA3dRA0RYKDgpBCt0oeCeLGLXlQV6nN4wKJ04jhFJG94
-	 C9nmXst9elAX+LUE4uLSJGSok8t2n53Rlz0G4q7/Mk8ryVDxHEu6FZCCqzJ8Pqw8/yor5
-	 sgug2+T4IPfY5DczrP1hEgyvFjny1UjEfQJ7AFcai9xOMyn2c07wK/fa6GgwFIeotrA==
+	t=1797142190;
+	b=VEug9jh7+vwRR9JhQ8ZeqHoJbMP/3BoAl+hZM71XpZTqNzvgGw/syGyiyiljb+fzAHR7
+	 M8tCn5xxEBxGxInNk0w5lADh3LF6DC4gxoXiFyLUwsWtbF6cNn1SVCifRUBMfMcI2BmAG
+	 MDhTIthR6m0RslWcyrx/ZTUfD33HhM6B6VeDFu3VtnP7R7SThjA8kV+GQ17GeCQYa60nl
+	 4hvzOq2J+yV6wYtaBfPRTmkrYeVklzUbM6wR1a4hmeQzv5INTnpeF6OmVMHsEknWHuhDW
+	 BBBjzfEgcAPawCC+E1uOkJb/X35FFJMbwNbI1U0UhjoD9XE8UmbBGnbKEelbe/tQNiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141722;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LE76LYhGuqUJvsNGLr8fAirOGlyguJSIHailOgZHUcg=;
-	b=l1uBMvcYX/vXgm4RCMnQoCY8HzAwoVOGN3ulANkmXdINgJXAoMJqVN2hbbbprEWQqtzS
-	 oalOgc6Flkcli7T2qzBLGV+BHukF8dV8RDH54qGej8Ikw+tnmPWTLKMmhT9iFoVSgjYjL
-	 jGCIJR0T4XWAai6jRnH3bqY8zFVobxn/xA5LHUkOpj5xNgzetljRnqBbDf6/5u7Q4R6TO
-	 yCR9BQ8u/w1PRD6xs+t+JyyTDhERMGy1aeluSNo3P9MbTsvQ4081KJ4uJvzEly4Ra8nly
-	 DsItE7Pv/57nNPJUGeVnW2TlotSvL8YAbYDdWgQ/PP+d9e6mex8UItf0/G9wY1PFL8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1FW9BVbbYqrPjpfZu7lkOqRtv8RyCLmkj8sE+ie5iko=;
+	b=H3nwkedpmntGIndBTkufVvle7SG99rD8LuZD878PyyCfDGb12DETd/sLUwb5I021bn5L
+	 o+GgojYPfqcajI5TRqVYcZCzNbSoWt6+BXloSoESQXdxeQPiXx2hkeUf5WoeFGVhN2dZ9
+	 7VikiHszm1Vk4tQ851kTVthl8PDj3YO0SQmCBq4aDzjSB1UrjXxOTkjvpKoflZagcPyhM
+	 WhqlNorMi1Eus16sLPS8hgeWFf/NWbRqlzxmhPbGgzzvs8kEsyOqoryz4cQnjf1fEIgGS
+	 auCTxpAjzXMTRyALlkdAMQ4dj7fr8cghtYFWb7jGG5QDALzDa6N7Bom8T7bt/k5GMTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ltb1v/5W";
-	arc=none smtp.remote-ip=95.215.58.108
-Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNQw6LNE;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AA8606A329
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 06:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7AA8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A650606A31D
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 06:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A650606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ltb1v/5W
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gF86oVF+g8YAAAuYQPSHkj8rfhBYCGL/1nuHJVuXwrc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797141719; v=1; x=1797746519;
- b=Ltb1v/5WflnznXKpI3a2jXHsDU7lNyJPd1IyVMhbROOP5d2FUWRlSlCqajI6mOOU+zL+DkwQ
- 1lrIcg8YlFs70hOfCgGwNeZ9lZ5y8npglv4tJxNBvdAtsCrEYaCivbbmUGsOi/o2RNxX6r3HdAE
- yPhZjlUXZQrrqzj0ey+TuYDI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 06060f1c7f1c96a2;
-	Sun, 13 Dec 2026 06:01:59 +0000
-X-Mizu-Trace-ID: 06060f1c7f1c96a2
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YNQw6LNE
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38747f42472so3517892eec.0
+        for <stable@vger.kernel.org>; Sat, 12 Dec 2026 22:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797142189; x=1797746989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1FW9BVbbYqrPjpfZu7lkOqRtv8RyCLmkj8sE+ie5iko=;
+        b=YNQw6LNExiXYMB8EVXuzzZhCtcf0+Vr+ZCGn3YTHQg6bNDZ5UtWHDbMsRnqCmN2bMr
+         v2O64jYEn0ZP+wWWlzxEaUd4o+MnxRUWxCNgkkIIbtNuKe4TfAKwjcLoi68nNGds6cSl
+         Nr79648cJL1uZqMfnvpquciSKhHkM1ZEUHggH/Po18lsFE0LRhniB7VDY8RkL+T0ZyVD
+         7uR6XEFelfqdzsgmVebCX39VbUwMtebP9XQjfPpTKkE5R/wvJuQCZO3XrX08S7gO0ag/
+         KA0BwTrGWnwL7DgX2si2c1p7JJGc4s14upxVkSgSlxSJc2EOiT5up4kp47SmUr2XSZUj
+         3vjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797142189; x=1797746989;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1FW9BVbbYqrPjpfZu7lkOqRtv8RyCLmkj8sE+ie5iko=;
+        b=1AoH4DE/lSwqImlu3x0SBGccGYPI5t0XCApHWhoM5TOxyzN/gxaj1agCFQWQjDTmrQ
+         4hXXYkKyNUb7fXSIKoX+BQlc2rUXhE0B3Ckrc0E4N6FNEn2nW2eH5G/p6hcvGoeNoMLW
+         INdna98/cWBweGjvdZcrnxo2zQKT1zK4DfxCNcjlypwTcE6MC3jIT2m4Yi1n51pIl0lV
+         hWxPqoLUDo9tU1VIRswrbYWhhG61scvaTCcxUojugAT5VTED7TbLhvMjrOGmcCSVTCuv
+         j7YR0GpqBMwzBf+VuCoMGqiDK1OAIolqecim+jLGUXvxHnnjNrySjtUvJzQ5um+CQE3w
+         AUDA==
+X-Forwarded-Encrypted: i=1; AL+hErGq/ecb8q1FjXzfwVtHPTEGhb7dlauuEklSnfTXpU8dav2OdW4zs6L/btjxK3zo7o7RtBZpm78=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVWDuPHzYyXlv9faTJu/dL92ruzzq4rTGJ2eUqMlYmgsV8i4bn
+	/SPe0iITCh6SKYAUYSQL7cvS8GnSCFidNpIRERrooEoAZGEnb1T4LrRV
+X-Gm-Gg: AZFdTZfwe7wCuuij7+G0goA+kc1VQdsGrhoiyTYk2WeLppsMURKLXF9vP4lY8YF2chm
+	ygmGBJE9Qqjv6jB26PnA+G+i5NDjeIB9dh9cR0kxUbZF1O97IoifXf7I5YqYKhOR8AB+YZFwABW
+	H2RkPzG2XBH/esc48Gyd3vBD+MRN1cB5G2sKphjqLR7st4kCvoqaDQ7oy1HSaBuhqVJUNPSWHTH
+	3BT0eDLiQKatRWIgAxBJT+nG9K12QAd1JdFralaEEBhZIkzPy/TwGhsY7QSm64mocpgYpo45g7I
+	1vTiJKIEOOKl8ga/VT+DTST4hoGH1JsHcsfFYzQxTMprtQDh4CGN1Kumy9peaWQYNQai7YeOJSI
+	IFoc5+wNNVW5OxttDNTg7h2e7+ZdnAMTyQEA2i65JhlChHQ+s0j7+sUfHBRJ5ejE75Q6cSMljr4
+	4iwqh4hQpTQjeu0t2skBlfsIwXl8qRiYSI5/n09oD1EEsjg1YTG0l4iy+5X6lJ9+vp/jdiQqP7c
+	y9gv2Uz4RjqEvUVlbcxKeFIQccttceBfmka0yxUvyrxwJlw3a4BN6XyO47vt+0dxpQNGpLx0rVu
+	eUrK974qRS22FsQHrYQ0askV/966Px2+28jS63j/I9D4BSw65hYpAXZuAmaeOgv6zSNOi+iIu0G
+	fLBaB0E4C8ADfeXYl+sDkwdnAyYTYR0Rmrw0QeVjh2ez1/XZ3CUIsG9D8NFL6vU0sY1xJXFvOS/
+	PJZo+w+fgnEJwzW8thjdeUwXeut1yLvuqujsWXX++KGlbpPfh58Z+nOgAtODU=
+X-Received: by 2002:a05:7300:3b0c:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-389fc98c33dmr2712365eec.32.1797142189265;
+        Sat, 12 Dec 2026 22:09:49 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm17088374eec.7.2026.12.12.22.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:09:48 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Jiang Liu <gerry@linux.alibaba.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] drm/amdgpu: post the card after the S3 suspend abort reset on soc15
+Date: Sat, 12 Dec 2026 22:09:43 -0800
+Message-ID: <20261213060944.3251741-2-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213060944.3251741-1-rosenp@gmail.com>
+References: <20261213060944.3251741-1-rosenp@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,61 +104,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] powerpc/mm/radix: map only the requested vmemmap range
- with base pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
-Date: Sun, 13 Dec 2026 14:01:39 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- linuxppc-dev@lists.ozlabs.org,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Donet Tom <donettom@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <EAB865A0-D5F0-409F-AA73-8A7E620FE8DE@linux.dev>
-References: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+When an S3 suspend is aborted, or run as a pm_test, the GPU keeps its
+power. amdgpu_device_resume() then finds the card posted and skips
+amdgpu_device_asic_init(), and soc15_common_resume() resets the ASIC
+afterwards. Nothing posts the card again after the reset, so the IP
+blocks come up on an unposted card. Since the reset was enabled for
+dGPUs, a Radeon VII (Vega 20, MODE1 reset) shows a white screen with
+flickering lines on every output after
 
+  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
 
-> On Dec 13, 2026, at 13:56, Andrew Morton <akpm@linux-foundation.org> =
-wrote:
->=20
-> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
-> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
-> vmemmap allocation fail, and kept failing after the fsdax namespace =
-was
-> destroyed:
->=20
->  WARNING: mm/sparse-vmemmap.c:268 at =
-vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
->=20
-> If the PMD_SIZE allocation for a vmemmap block fails,
-> radix__vmemmap_populate() falls back to base pages, starting from the
-> PMD-aligned address rather than start.  That maps vmemmap pages =
-outside
-> the requested range.  A later hotplug overlapping that PMD finds PTEs
-> already present and hits the WARN.  The device DAX namespace then =
-fails to
-> probe.  Skip addresses below start in the base page loop.
->=20
-> The rounding came with f5164797284d, before "mm: Generalize HVO =
-vmemmap
-> population", which makes the left-over entries fatal.
->=20
-> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start =
-alignment")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Post the card after a MODE1, BACO or PCI reset, as the GPU reset path
+does after a full reset. A MODE2 reset keeps the post, original Raven
+skips the reset and an SR-IOV VF never posts, so leave those alone.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+The UVD rings still report "Fence fallback timer expired" on this path.
 
-Thanks.
+Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  2 +-
+ drivers/gpu/drm/amd/amdgpu/soc15.c         | 37 +++++++++++++++++++++-
+ 3 files changed, 38 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 1ef0d1ef8c18..9cf56877d924 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -1210,6 +1210,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ void amdgpu_device_pci_config_reset(struct amdgpu_device *adev);
+ int amdgpu_device_pci_reset(struct amdgpu_device *adev);
+ bool amdgpu_device_need_post(struct amdgpu_device *adev);
++int amdgpu_device_asic_init(struct amdgpu_device *adev);
+ bool amdgpu_device_seamless_boot_supported(struct amdgpu_device *adev);
+ bool amdgpu_device_should_use_aspm(struct amdgpu_device *adev);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index b12da3d50be9..e208346efada 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -966,7 +966,7 @@ static uint32_t amdgpu_device_get_vbios_flags(struct amdgpu_device *adev)
+  *
+  * Does any asic specific work and then calls atom asic init.
+  */
+-static int amdgpu_device_asic_init(struct amdgpu_device *adev)
++int amdgpu_device_asic_init(struct amdgpu_device *adev)
+ {
+ 	uint32_t flags;
+ 	bool optional;
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
+index b2024d05aa5f..ddd0e9b424f1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc15.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
+@@ -1313,13 +1313,48 @@ static int soc15_common_suspend(struct amdgpu_ip_block *ip_block)
+ 	return soc15_common_hw_fini(ip_block);
+ }
+ 
++/*
++ * Whether the reset on an aborted suspend undoes the vbios post. A MODE2
++ * reset keeps it, original Raven skips the reset and a VF never posts.
++ */
++static bool soc15_reset_needs_post(struct amdgpu_device *adev)
++{
++	if (amdgpu_sriov_vf(adev) || (adev->apu_flags & AMD_APU_IS_RAVEN))
++		return false;
++
++	switch (soc15_asic_reset_method(adev)) {
++	case AMD_RESET_METHOD_MODE1:
++	case AMD_RESET_METHOD_BACO:
++	case AMD_RESET_METHOD_PCI:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+ {
+ 	struct amdgpu_device *adev = ip_block->adev;
++	bool need_post;
++	int r;
+ 
+ 	if (soc15_need_reset_on_resume(adev)) {
+ 		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
+-		soc15_asic_reset(adev);
++		need_post = soc15_reset_needs_post(adev);
++		r = soc15_asic_reset(adev);
++		if (r) {
++			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
++		} else if (need_post) {
++			/*
++			 * amdgpu_device_resume() decided whether to post the
++			 * card before this reset, and the card had kept power,
++			 * so it did not. A full reset undoes the vbios init:
++			 * post again, as the GPU reset path does after one.
++			 */
++			r = amdgpu_device_asic_init(adev);
++			if (r)
++				dev_err(adev->dev, "asic init failed (%d)\n", r);
++		}
+ 	}
+ 	return soc15_common_hw_init(ip_block);
+ }
+-- 
+2.56.1
 
