@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163622;
-	b=htj6lv8akKIOTDrOGpsVpgKd4iaZqE0vMDW3I8WaokuEr/hJxBtUISEekrRyi9aWaq3N
-	 OA0kYtBWb49ykkaRBzgd5fNdWpyZAPMIzFT+iuJBT8IhjcBGcC9IyU5hoBs8JWc8IashM
-	 aarQpM7UOA1s04ziOARZW0MeJt9ny7rHcotar8nioAmjiAFThZXgSl7sUaNL5lfHi9d4o
-	 sLHAzd7g//Lr5ue2f0mhLxk5uxc+POo1F4etZRzAvbPONCtiNCyow+o5FTzrdsfJT03Mh
-	 K1g+RYnx4m6+rxmsNPX0UvjMO29eiZbQJXrwdfRLde6XLiBqCKWKK22Ufv8IBacuX3A==
+	t=1797164227;
+	b=jD8KT53Jvk1OnXvLmeSEjklqLVFH/hkJVxyKFrea+uQBEDFY4lW9mb+czv6Z2lLFDY+E
+	 5JEsii0NnjY6KU9UVte0Zg4tv+UjTv1in/MTpDaktCZjZ/1D0huzgq1+o1+SMQZi2H8ZK
+	 Iv4hUqAnwRPIUUZu9p/DRzJ/gY365YxQnzG7Fy3SyxU/j4Qemfmj/7aZqUGEA90mTrQiZ
+	 Dg+WWTXPC5BOvQyhV+fAt7DQO6KRqjR2KbzOEjXH9BuS+kKudICnRZ3No5IANp/ox4TrD
+	 SvpcCGczFP4Ip+OfuKNX/HIq/1se/BT5IeCmsY3q+bqh6zDqWH/NaYQbshvBhmvTv0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-	b=i1UKNVmHDfLYpZ4hD5piuYcYigEYI79OvBk/CglYTADvEhNvZ3Vis80kCqRnlHnf+INE
-	 fWDtNUqxT4ApCp3O34inUS+gvASNKgXnAtl1WbYGHXfP9CcTY9arq10cflN5j/hnewtPs
-	 u4QH5Eaq26Jkwj55C/IxiZnjKrsz1402zUYeGNsas11R1dzDE4HnLNoO/vn9g3H4qxS1O
-	 NWqR3oKw+t0y12aO7mteCdt7hcBjsP7XIXjfu3nP58JJ4DLDD4Njj/QNdXJQ+rhtUm/DE
-	 lDJRxK+1Pfj8dQ3ScpeRPx9FomSyzOZomcXfkyRwxewAIJOjOnuMUD36i+UxCVLn5bA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
+	b=APOuRFn7O6UcrSMo7/ZYWBoQf6lTiouBUNURZpZygx8/RAq/6GkOX7kZFNMcGCrFztNQ
+	 XFlNHFmupc9sYwR4VeGpVJmDZJusZxHUMVVzDxOPQ4NtpdXZCTN+CdmdZuc7HVv4pkBn4
+	 YkaF8qxftk/gqibUk114YRyDirDCfeBP8i0PzE7SAUNJgb6ApqYOwiC00dt+yotDpPfCB
+	 B+4Qeh6yVaum2niBcIik7W4+4klSmMgi0fFleHhkri2vTpUi7VQTB5AYru7n1XCrbJvHv
+	 e9rwsHotEUvVJXPPrt6ysMDIG+sTguEaZ4PGnSlCDM3VlFdBfX41UjYK0vnERnGf9BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh624BoM;
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFTQJhaV;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB784606A31D
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB784606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DC4606A32C
+	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 12:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82DC4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yh624BoM
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-716d052dc23so1023920eaf.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 04:07:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFTQJhaV
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso3552154eec.1
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 04:17:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797163620; x=1797768420; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-        b=Yh624BoMxse7KbWxzWmiIiIlYd4wkaxrl5REVsrJHhts7cMpTCe91LaD6Qq0ysnz9z
-         SEqRYOhj6tUG2SmWBJ8piv2XSDv3blO2wgBUiefQmovbIxCaic2D8Iq1uv9HMZ3cv5mB
-         Pl2fX4RQyc8U15wfUG/EPwzslDBRmF4iC89+OnfzafjzwjVrBcpe9ssap2+z7zB+SGsK
-         YddQ7ETrjAGFdXKEcEYsYPPO7EJTRtwebbu+XY3HftJRcxg5jPVNKjvipKuG0Lv4Zogd
-         W5jHp4byUZk+xGUEEupUbD5tCwgYGYRJRtbjxfrXOSL+wXORoM+BUFUeb7WmA8Bg7tyz
-         0Chg==
+        d=gmail.com; s=20260707; t=1797164226; x=1797769026; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
+        b=DFTQJhaVk9xTSvyJ7SAmgU7iHhz067MXeiOcAlxZK3CY1mf4JsSdm/WlMJ7jslrd7Q
+         6Vj9u8TZM3yMXuYm+LxM3O99Q69WN9gAv915YI6OCoytNxUakffx5Wo1kXcBMVNQFroA
+         x9ABi1kcDCfByn/JsirnehmhJy4NIYc/1XEV8e+hYNgSqa9dwfzkVzHlpkoSBheSufZg
+         kmCY63zSL3XBcQ4K8aJjYKSlAkWC6QCWs9+c5VbO7WCnn38zvpHXMFhjMfz+htjS43sC
+         f+3ZB/efDF6Y/KCL0/K4jwQ4eQyDgWxjROrn62x5zZe/caIZ9ZCKXEDoCpyC5DxQT/jW
+         11Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163620; x=1797768420;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HTRqpd/9c5/dmZn6UW2aNTzixHvUQOuUwI5ET1qel0g=;
-        b=O+Ikj2QsNmnmS2YEH5u5IUCJe4TR8SDDtfIzgxoluxtf65M4O7k4QrM1eu7VByT0Qr
-         kjrgdu4e0UWepQzcJz2XmPnxFPjnyQjEps9hr1uf13IrIMFDIHyoQlEfXBEx//jac2S0
-         RWMtn2xnIm0Tiyz65bqcnahN8pggFBHjYzwtwAfdJF3RhpstwWIhkgEyxrfFzRZkMh3S
-         xKr2Zi4hcfxBD/g/JJHEPnAtglSyPVembVM9S+jb/2V4kI0V1KukrtqcRCbHrGVu+WlG
-         RWTNhW+4RbfSdvQN6r8QFkykOVdZc/zXtUaRFxGibkwuPF+RtLxUHO3g1whMqSfCZHbq
-         sbCw==
-X-Forwarded-Encrypted: i=1; AL+hErEEOrpOiz9zlNlZy4Hy6Gu0NfW5pNJ8mVh3NZdr01lJj1L2DQ2iggUq7548J+2McSO9N8Vd+1Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83WhH8MY7uUtjV4/tVn3exdLJnqAjwn/bcFsltpRRcHJSmc+DB
-	ItIISbe9cFJ2CB4KZKioQmGFPWHkqgBSz0QNEheaqTh8UT2Xh65uqQEl
-X-Gm-Gg: AZFdTZf6jVb2r+W9wzGBTV6W7dzaNUDoWwX9B2fINm3x1Ytf+s8iYLi+cytPeuwlDIs
-	MwrWmnUcG6uUU8s9KBDLtj7ypV+gV4zEIGz2kDsjiuQo8XdxsulyYtsRXIJEFH1B4Tbtlh2I4cN
-	FOPEQAoe6bHdLwkTcFtFYXqsgGQzXtJKe45N5XMrlYqV+RQO0HNEnDpNIggMOOy1pHx3OXqAHeO
-	xK5V1OUBRga2uks4/NEGzMyUQWt7fQKk9fK3B2G04Z/5Ee8qAt7HEK+9wZ01FnbGzDFX2Cjk5wh
-	iaruVlhttNgPk+d4XfRl15idHO6aCtKAgUR9RWuTkXONFXmUJ9od3NivzFCelVMDVVkBcIkGtpA
-	msiDTtFAtaQFI372P4YPLoBYI1aHSW+kjfR5JwTvKk5ite7VF2i4x0WtgMnxJ8V4K/Yg+3tmNfM
-	73RrbG99UY2F7eqe7q7G1es2y0UHu4AdajFatJEqpPMc8WvONa+/Ob2wBM7ezY3FoCsEFzvDM9B
-	MBkAWzwmPHHMZ9tifgSIsEUVcqfRAu5kg9qkmP4XkE+Y69rb8/htz3KPikQmmExARUTsF1WPepY
-	9gIrqz4FDRTj9nA4h4301X1/S7aY358Q9sFE2hbIZBr2UWD+UqvT3bNLTOyiGKq1EZgsTDJ2TQu
-	wJR25eNuLK05ILdPw8J+a/EN7zEvMWXr6Ep3qB5o+GNltHQFyK6Pxy/A=
-X-Received: by 2002:a05:6820:1c93:b0:71c:2189:a8b with SMTP id 006d021491bc7-71c5fbef6c6mr3816598eaf.32.1797163620546;
-        Sun, 13 Dec 2026 04:07:00 -0800 (PST)
-Received: from fedora-laptop ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acca6a5sm2819922fac.8.2026.12.13.04.06.57
+        d=1e100.net; s=20260707; t=1797164226; x=1797769026;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jrYlOmIoepI/RXnCw6dY9S5gDMGiqAlDXpYmYUxnRSI=;
+        b=jLU+bGfRcFX+BOleHgs1ENGE+CouwXhNCHhn4ABjL6gGdcF8I/nzzzlDdOtu3m8TZo
+         adVhBG420Ev76GYvQ44ydcZEHJSlNYiH7E1iVOH1djfa4QcBtDMiahJLX9rYZkwqfVob
+         Jsw8BTi/aS4f7wVCP3dhzDSLaeds4ccqMcNDE03irleA+5hdC40s457AMSltcW1UvW+a
+         tO9GUsTLTAikzxkqJVVmdQi/CleWKwBUY5NcbrBcOAcRstH8CA3AiCIz+QQBvRwkrOmK
+         pU55rc0hahDKzH8mK4G8gkQ+78j6dE2NR3wz97ki9aQIcIryYfzv3oc2Bg0NFERD2Dl1
+         hyXw==
+X-Forwarded-Encrypted: i=1; AL+hErHTBgP1Ge2sz3cQO3zgB6r5l2HSmrTG+6XWXsGVz9EquEz/D5zKcf+sbPSahnYOV3oVD4rQdUM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7VgklaAmyyfUrQkpitMjEUZnqapxoJrL3hZfogJo6r4bbqJYX
+	z2NVPu8YA3MRayHLkSDqHnMIvvJwVITRXI7/Za2kP0W3PogTZ1/aLStm
+X-Gm-Gg: AZFdTZdl1atVoWvbjzZbqTewujJtCWq7MkeqIe0y7EGnaA+xgBnuTxaONew4/imISVt
+	mpiVFayp4ldX/rB4oC167AbV/AtOyuuKRmFX9HuogWaB3yJztZ1KZhqo7pnPeqhybwI5CLFcCMZ
+	guxZshdkjNmcjKSXkv5XwOEexzavqFLAU3A3sost7BxFBtECR43JQCU3bUfr+cmtpZQJJO7SqOX
+	vJsjYx9Jocro/qWpor8I2bUx0LcGsDwRVh92k77cG+Wv8pe4HgKGlC1zlUB2eAeuvx8Vgeqes9B
+	/Teo7LaepOhvIjT3qTHD3x6H1Pz/4EsTExetagX5JCLP92Wq/ZJgMOZytMrk9wkh7h07EgAiarr
+	NY3571QclRzfKHcAv2G8kmX94jlhn5YujiNLZfyun+3JIpuemOYnkyr7PA+9xx+YAWn4NL2UbnF
+	haEhJE88Yn2NJTzWdzATlm9OsDdbND8cOqgPf/LWOp3jEQ1VZhlGXTzAdRab1xeQBMCixpOS0gg
+	1TXNQ1oSNu7ioThURtRSI1vW9I0xVxcsbV0xmmY1tC7gZ2q1RTESxXhsJwelOuRDhXeq4COBMRa
+	wGVZ5ZEe28UD8rfHTworOokuuotx0aXeVRy65+oHyRs=
+X-Received: by 2002:a05:7300:7b81:b0:386:a193:7eeb with SMTP id 5a478bee46e88-389fc97a3c3mr3513011eec.30.1797164226564;
+        Sun, 13 Dec 2026 04:17:06 -0800 (PST)
+Received: from vineet-kernel.. ([115.242.144.166])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm17299630eec.9.2026.12.13.04.17.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:07:00 -0800 (PST)
-Date: Sun, 13 Dec 2026 13:06:53 +0100
-From: Ming Lei <tom.leiming@gmail.com>
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org,
+        Sun, 13 Dec 2026 04:17:06 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	hansg@kernel.org,
+	sakari.ailus@linux.intel.com,
+	antti.laakso@linux.intel.com,
+	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ublk: don't return NEED_GET_DATA for shmem zero copy
- writes
-Message-ID: <ax6KXbBCvkezCJIq@fedora-laptop>
-References: <20261212135407.39d9568643f774ff@gmail.com>
+Subject: [PATCH v2 1/2] usb: misc: usbio: return the error of a failed control IN transfer
+Date: Sun, 13 Dec 2026 12:16:28 +0000
+Message-ID: <20261213121629.415179-2-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261213121629.415179-1-vineet789thakran@gmail.com>
+References: <20261213121629.415179-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,42 +101,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212135407.39d9568643f774ff@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 08:54:07AM -0500, Peter Graham wrote:
-> The server sees a zero copy write with a bogus buffer index and no data
-> in its own buffer.
+usbio_ctrl_msg() checks the result of the control IN transfer with
+"ret < sizeof(*cpkt)". ret is an int and sizeof() a size_t, so a
+negative error code is converted to a large unsigned value and passes
+the check. The function then goes on to parse ctrlbuf: usually the
+header check fails and the real error is reported as -EPROTO, but if
+the failed transfer had already written a matching reply header to the
+buffer, the stale payload is copied to the caller and returned as a
+successful reply.
 
-Reproduced with kublk (-t loop --shmem_zc --htlb -g): every zero copy
-write fails with -EINVAL. The commit log should also say that the bogus
-index may hit a registered buffer, and then the server writes wrong
-data silently.
+Cast sizeof() to int so that a failed transfer returns its error code.
 
-> -	if (ublk_need_get_data(ubq) && ublk_need_map_req(req)) {
-> +	if (ublk_need_get_data(ubq) && ublk_need_map_req(req) &&
-> +	    !ublk_iod_is_shmem_zc(ubq, req->tag)) {
+Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
 
-I'd rather not support UBLK_F_NEED_GET_DATA with UBLK_F_SHMEM_ZC at
-all. GET_DATA is kept for backwards compatibility only, and
-ublk_ctrl_add_dev() already clears it for the other zero copy modes:
+Notes:
+    Tested in QEMU (arm64) with dummy_hcd and a raw-gadget device that
+    stalls the control IN stage of every request: probe fails with -EPROTO
+    before this patch and with the real error, -EPIPE, with it.
 
-	if (ub->dev_info.flags & (UBLK_F_USER_COPY | UBLK_F_SUPPORT_ZERO_COPY |
-				UBLK_F_AUTO_BUF_REG | UBLK_F_SHMEM_ZC))
-		ub->dev_info.flags &= ~UBLK_F_NEED_GET_DATA;
+ drivers/usb/misc/usbio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Fallback writes are then copied to the buffer passed by FETCH_REQ or
-COMMIT_AND_FETCH_REQ. Zero copy and fallback writes both pass fio
-verify here with this change.
+diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
+index 7b5f8669aee35..ca3ec1473253a 100644
+--- a/drivers/usb/misc/usbio.c
++++ b/drivers/usb/misc/usbio.c
+@@ -184,7 +184,7 @@ static int usbio_ctrl_msg(struct usbio_device *usbio, u8 type, u8 cmd,
+ 	dev_dbg(usbio->dev, "control in %d hdr %*phN data %*phN\n", ret,
+ 		(int)sizeof(*cpkt), cpkt, (int)cpkt->len, cpkt->data);
+ 
+-	if (ret < sizeof(*cpkt)) {
++	if (ret < (int)sizeof(*cpkt)) {
+ 		dev_err(usbio->dev, "USB control in failed: %d\n", ret);
+ 		return (ret < 0) ? ret : -EPROTO;
+ 	}
+-- 
+2.43.0
 
-Could you send V2 that way, with a note in the UBLK_F_SHMEM_ZC section
-of Documentation/block/ublk.rst?
-
-> A minimal reproducer is available privately to maintainers on request.
-
-Please post it as a selftest if you are fine. One test_shmemzc_* case on loop target
-with '-g' and fio verify is enough.
-
-Thanks,
-Ming
