@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178557;
-	b=1Z46crFCzIIdIy/QZC4pAfPq4choD4I/XV2DqxKOsz8QNZ7NsqtHWsHTkDBJVCuWF7Yo
-	 MGb1uju4fdBXEL/UlUyFyd+M3D2jtQaPllh96Bo86Ulm6uB9qgQxKHWd+lUgoSAY42Roo
-	 C9O3GpyZOvNMFN1bFZWgUsAUEMYDsqKFuQaAkcTjrwpTytXg8cswPFZtMBv+9D2ZzIeRe
-	 FuaJKvMHktVvgMAWx7Yy6EeO9ns5UPqhIuBhi6WQdH9rB/vNRfRFxRo1Wh8CUZWWZtBRo
-	 rdz7T0l2XTB0WqNI+5YfSxVb9DNXYM5plVeLx6A9+xxLi/W3dJsK/CS3cXB2gnXosuA==
+	t=1797178566;
+	b=J7V2FYmT/bUpH1cKGbSRlCZztCE1oE/TpgneyEttELPDRnGgyCLCDDQPAlBTjSGQhCTS
+	 RqipkLTI0ix3TABcyFTlOuXxpw4gaZBRmCqMTcIYqW5oXk/yqa8cVdslkXCdIyGtdBA2K
+	 BDsRmCND1Ze0m4eKxxE+6x4BCub8MqcWQD7uAg+XB69I7txo7XUEQT9K4tQd//25Qf3qt
+	 r1OK2PRH5MqDZPTYxfbSAtJwIXODaxJc1D0/28TeDjVZD5ogQlslyKRW6LlKvvkkZmkj6
+	 dBCaEkQBNx0T7sneZfA4XgmlR6rHiiHIg2pfdbGdEsLGKhqVq1kD1wDifsTCnr6bE7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ECdvrpeeXW6LNWOdyI6G51/JtflwTpsUTxAYV6XlRuM=;
-	b=XFgPgp0uBu7sEnkALVDhG4wj0xDyAeo0U+dV43+ctbuzUqO3GEe5HbDaG63DyqRgdgeV
-	 pRmCgwUkmF1xG3WcYRkgcTDfQTJNHCiiskwSME0/qd5ssrP90KEj3SjbKykkcyGWYs/1q
-	 2XuLsiosKhoH94YuCIRaWUdn5eEI/Ht8kRGjpy/pVRGfkBXsuGvrs5UaNUZMu/EKIdVYX
-	 FawVRIBd4lEyAjwYF3+SC5rqP5nWYkk63XgGWBNf+7QzdJzGzFVwlu3zSe/Llnjn5zLSx
-	 OdfBtGMsNUcnviSq7CYpGhKVZumRptuTC8/d+F1aAcIXQODff1E9YCnJDmlO2kQ24Tw==
+	bh=xwB7K1nAxlkmz/+X8qf3z+nflU11EsDFLB3+RziUNCA=;
+	b=2Lx1IgUuYa1As47LtuEI0U/HjD9Kz5nOM9yqkR6TPB9Nb1l5EdTAHEms55cXydXr2otx
+	 YYIWbQMYMAuoMtF3/ckNERrS2JBrWLFz4PUTMhwrVzhijWT5BuPH39EVJcdsY3+SoIHHW
+	 z0zZI8qGxzRopTYp6jCfL0qNeo1EdHD3wYrCwyum3PpMS+OQRhQwIjD/EsqJgq2vk3Hul
+	 GeOJNL8HGXSLcOW3g6+IEN0XszYhD6lQrbqkglVA8MtTvQWoomyDLn3sdfZzUJfshJVSv
+	 9PCl4vcjqbKbLPRVrGQNHpLIxDpp4mgsy3pRtMMXtDX0oJ5DxDUEi74J4ryJnFEljPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2VffCRo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjKajpJZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D423A606A329;
-	Sun, 13 Dec 2026 16:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615BB606A6AF;
+	Sun, 13 Dec 2026 16:16:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2VffCRo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDADC1F01562;
-	Sun, 13 Dec 2026 16:15:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjKajpJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704071F00936;
+	Sun, 13 Dec 2026 16:16:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178557;
-	bh=ECdvrpeeXW6LNWOdyI6G51/JtflwTpsUTxAYV6XlRuM=;
+	s=k20260515; t=1797178566;
+	bh=xwB7K1nAxlkmz/+X8qf3z+nflU11EsDFLB3+RziUNCA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k2VffCRoUUEOAEQ0a3QofTCKfgr7AioLclLZah82c9ggKzqSO4yKrGv/27fN8vcZ4
-	 lyGYjnXZtF8kxPhqct7VYB3lkrlnAK2slR8A21rSlTFzBE1JRvQt5LycEJXeHdlXjy
-	 MuAEJ/uPJaY877mHkBqz5XtEnMb5JG42nwtFK2qoS6w25SFRA6qysYz+vm4we/UGbj
-	 yJPjBu0/3uszA+v9q1cdXC+ko1A9LikAiW7rb9NSLEGPd/d+lvShxiXMwz3w0D2KRF
-	 61CyEg0vbYdONsWK21Ze+oYnS0QnQQaIStrW21YR3Rc7d9uib+h0aaKgaMaFnqZEhj
-	 DlumfSnQCE/Yg==
+	b=kjKajpJZEGlrR42xvfcd4NcBlYbh+v024lrujT57qhh9qKeatn/MFjlRkqUkURUSh
+	 0VsGXbpw46koLLrUr3rI345+X/GRPhahpE4gD+IiFNhwE+jD5plI8C7tjxI7pTf8/H
+	 zlNa5u8hojh4sNlfpb6XanQuHIzcM+XrnppmtD1WHMkIbm7+20d4/Ts9QN5wI3LevG
+	 oZonlOGAMm/e7fERB/fZosSr3JyJ06GnAj7JEuU945tUF7wBS+i9AXJgxsBcyK5CAY
+	 +2894kXssFgwsh46Y8vut415J0jr/FlOapx3NYwB1i67byCc0hzx8HejhSqVBBTK/i
+	 VgkKkc6+AzTFQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jorge Lopez <jorge.lopez2@hp.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
 	Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	platform-driver-x86@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 06/10] platform/x86: hp-bioscfg: Account for alignment padding in hp_get_integer_from_buffer()
-Date: Sun, 13 Dec 2026 16:13:24 +0000
-Message-ID: <20261213161447.3225155-7-lee@kernel.org>
+Subject: [PATCH v2 07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
+Date: Sun, 13 Dec 2026 16:13:25 +0000
+Message-ID: <20261213161447.3225155-8-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213161447.3225155-1-lee@kernel.org>
 References: <20261213161447.3225155-1-lee@kernel.org>
@@ -66,17 +66,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hp_get_integer_from_buffer() aligns *buffer up to sizeof(int) with
-PTR_ALIGN(), but checks and subtracts only sizeof(int) from
-*buffer_size.  When *buffer is not 4-byte aligned, the skipped padding
-bytes are not accounted for, allowing out-of-bounds reads past the end
-of the ACPI buffer.
+yogabook_pdev_remove() calls yogabook_remove(data) before
+free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
+enabled while yogabook_remove() cancels data->work and calls
+device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
+that window can re-schedule data->work concurrently with teardown and
+unbind kbd_dev or dig_dev again after reprobing.
 
-Include the alignment padding in both the remaining-size check and the
-*buffer_size subtraction.
+Free data->pen_touch_irq before calling yogabook_remove(data) so
+teardown runs in reverse initialisation order and yogabook_remove()'s
+cancel_work_sync(&data->work) drains the work item once and for all.
 
-Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
-Closes: https://sashiko.dev/#/bug/linux-b411fc99-dc9e-4a5e-a19f-b8833f861cca
+Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
+Closes: https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -84,33 +86,23 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/platform/x86/lenovo/yogabook.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index e6b5489aa5ed..40f00e6159a2 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -38,15 +38,17 @@ struct kobj_attribute common_display_langcode =
- 
- int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_size, u32 *integer)
+diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
+index ea8173200ed2..102f078f168d 100644
+--- a/drivers/platform/x86/lenovo/yogabook.c
++++ b/drivers/platform/x86/lenovo/yogabook.c
+@@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct platform_device *pdev)
  {
--	int *ptr = PTR_ALIGN((int *)*buffer, sizeof(int));
-+	u8 *aligned = PTR_ALIGN(*buffer, sizeof(int));
-+	size_t pad = aligned - *buffer;
-+	int *ptr = (int *)aligned;
+ 	struct yogabook_data *data = platform_get_drvdata(pdev);
  
- 	/* Ensure there is enough space remaining to read the integer */
--	if (*buffer_size < sizeof(int))
-+	if (*buffer_size < pad + sizeof(int))
- 		return -EINVAL;
- 
- 	*integer = *(ptr++);
- 	*buffer = (u8 *)ptr;
--	*buffer_size -= sizeof(int);
-+	*buffer_size -= pad + sizeof(int);
- 
- 	return 0;
+-	yogabook_remove(data);
+ 	free_irq(data->pen_touch_irq, data);
+-	cancel_work_sync(&data->work);
++	yogabook_remove(data);
+ 	put_device(data->dig_dev);
+ 	put_device(data->kbd_dev);
  }
 -- 
 2.56.1.987.g2ec0ab4260-goog
