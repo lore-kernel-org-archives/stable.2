@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177457;
-	b=nThtUTVTEiyt4yvF4vlQxwUfHl2EGjBRbGG/Wu46vDTOcMDeZR5q7v6KgpZK9qCsPjWZ
-	 tAC1nxmjNucTvumE3aiqM7AHRWYJBtxFrYcEh1VdKfUuqtfRqzJ/pkpoUG7LwtUOjpmes
-	 fxW+1fL1uW77ZHWdxCHqy3QJjZmcxZ1no7ZUiVPrtcPFvBwdpJiSITVTGf8Jc6zKTwSFQ
-	 dIObH2PT6D6ordIvcK3sUrCYFQMUMIXA04JAjJJjABJk3jU7+1m3gU+bInCJG8RZCuvNS
-	 H4NA0AMUFaut7yyGMzfKdxFZ6viCohth7ukrrw6a5BIOEif1v4BR84sGIIz40KOnOoQ==
+	t=1797177780;
+	b=ieXzg3NdxvAC5qoeif4acqo/BFITovCSmIeB55Eh0E5rY1/oarICkEg9lOAa9tRUI4r6
+	 GWT/9ZyMhixfp30/Y/EJF7WQQvn+YaJsgwg7T1JgDfo4Hw8f/kuPmLUHAqG1Zkbk/wZtE
+	 NqTvsxeBN2i3lTCUCw7PWDAkV05QLlxeBUlMDLKUF5eUsynBjaeZqf7Bee3mk4d8kFAGp
+	 3KUM0u/K/O2wwysKl3GJFnPzcbkJT2vmMFCf1jzosqpiPT6MCXNLt1OD1vzcsImwn/set
+	 PWt0YLvGOkKhW/4iMGCMyl2D4u/Jt0lnevnU4U/Y6PTzOpqi7i/zT8QXVtq4oGXt1Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UAKi0vPDRwuCONjNBaZLl6OeV4jhFfsNze4eDbESP4s=;
-	b=SiC4d2pOUIclyRUrlG6/u63RqGLezY+fFCeA2Ugz5LPhr2LHNKVn6fksKYfTbp3PXA/W
-	 DeSu3nxxdIRRtdvCitRVrWt0DNQRk093ghBfJSJxXuU9RI0Lrryxt0S2R2OVEkjnAwqoN
-	 vE0vtOrHYy1E+X+/5XU/RiyTiPNj5MzXKxc7BszW+Mgwk3qUhnkuyb8eX42dv7XxMsv/a
-	 eP7rybHqz42rekLUjQYUWdD+tnsLCoxey5qitNhEqY2+L4l0E3GQhizqvGypg+wWV37JG
-	 n/IxGmI8IegtJG3rfYI3EdNfWyjgOB3vw2R6xNca1dwBtz3NztqEAfZhqc/iuEK8DkA==
+	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
+	b=304+XBmhjnR1f0jsxuRfkc6pkFPGzBBIGtuUAsttn1sUFx49wnQ9SlYMgMlwx2FSu7rM
+	 PJgBtdSLWDLhlEoyKC0yZromAjVa9ojeb8rgXxEIpe5hN+6vSfCGh5ILBp4kENHnIvpow
+	 AkvCTL/0o2xxBIdLFWd67tC8caKLk17J0pea465M1B930Nr0LStMVDwcjGMNbr4p6VJfV
+	 oSvEUfpOyqU3kJhIrT+g+6L6I3CjfDH0fZKJNVoBn06UWqE9o3mhQkDcU77a4b629rfG+
+	 6EKzcUOT5tSAmEbo2HQ5UtUNDjaZEQDprWIPjLHR68rzgF6EiKvs4TXKQMiYvEK+5Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZKgAAOw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978F1606A31D;
-	Sun, 13 Dec 2026 15:57:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FAA606A32E;
+	Sun, 13 Dec 2026 16:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GZKgAAOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22E361F00936;
-	Sun, 13 Dec 2026 15:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2EOF0tA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CC81F00936;
+	Sun, 13 Dec 2026 16:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797177457;
-	bh=UAKi0vPDRwuCONjNBaZLl6OeV4jhFfsNze4eDbESP4s=;
+	s=k20260515; t=1797177780;
+	bh=qr1Tdfo54aY0WVDOvD4kz4R2LYO1+aLddOB3UreOXkU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GZKgAAOw6uOHqncuPqbrsKv/TnL47uo5ThlIE49Zn4e51hAQpjHocZHIDJcRT+Cqb
-	 p2cmqe2CMgpQcCnVdXVj5RowmISHFpy/NYJy8qhpr1LmAz7r3ZqAbJpy/mubTMXIn9
-	 aFAMIABHorbPblgzJ2rkV9Fp2DqVYghM1qAt0qRUb/UYS07DtBI3MEs7xcjQsrsOpS
-	 fCOEyfLP1/W4xMsl//cyiAf5QpzRbs3DEYwM4sx0Wpu/DCVbGdVdotuFx1TD2Ob1rV
-	 geduadj7IskOpdUINWPe7IlqGoeQwlM71n4Y35mueW9Tqa9CCC/JsywzKKE3Ybbrot
-	 dHwJH8Xb7WioQ==
+	b=j2EOF0tAiLGQ2l6Zc8nXCJc7sJwc+zs8jSOx2gwkStiq1o58wdS0NPjITcz0wIqsI
+	 6wKCEp7KqOzJcPnOJmUdCgDWfVXhQbY7tz/rDLpsdepxXAqPK/c66HffxPA4ll4bwY
+	 MoJVtejOemboX3BT4r9LGlmQJlDhjcFeYH/Ubg6ja5dWLN+39zzsQGwTOXJKwu/9IK
+	 mZrooL7w612lbojUdXEHSvZ0HON0ZQcDR1Mfg6pQ0TT7X9Bd+J9ihEqQJ61HT66uPt
+	 pOhEJf8IEQTP50GWVORpYXuoa9HXxD4TgGtwzWwssmkXFDQF3zLRv8YL5u+Ka7XZw1
+	 5+6tcqgg9Lwlg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
-	Archana Patni <archana.patni@intel.com>,
-	linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] iio: pressure: hid-sensor-press: Validate raw_len before reading samples
-Date: Sun, 13 Dec 2026 15:56:35 +0000
-Message-ID: <20261213155700.3055130-4-lee@kernel.org>
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: [PATCH v3 1/9] mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+Date: Sun, 13 Dec 2026 16:01:11 +0000
+Message-ID: <20261213160241.3094679-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213155700.3055130-1-lee@kernel.org>
-References: <20261213155700.3055130-1-lee@kernel.org>
+In-Reply-To: <20261213160241.3094679-1-lee@kernel.org>
+References: <20261213160241.3094679-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,69 +67,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-press_capture_sample() unconditionally dereferences raw_data as u32 or
-s64 without checking raw_len, causing out-of-bounds reads on short HID
-reports.
+qcom_ipcc_setup_mbox() declares curr_ph on the stack without
+initialising it and unconditionally calls of_node_put(curr_ph.np)
+immediately after of_parse_phandle_with_args(), before checking whether
+the call succeeded.  If of_parse_phandle_with_args() fails on the first
+iteration, of_node_put() dereferences an uninitialised stack pointer;
+on subsequent iterations it drops the reference to the previous node a
+second time.
 
-Handle 1-, 2-, and 4-byte pressure fields explicitly (returning -EINVAL
-on unsupported lengths), and require raw_len == sizeof(s64) for
-timestamps.
+Skip the remainder of the loop iteration when
+of_parse_phandle_with_args() returns an error, and only release
+curr_ph.np on success.
 
-Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
-Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b60420
+Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Closes: https://sashiko.dev/#/bug/linux-2052db5b-c6e1-4da3-aab4-7612dc67c78b
 Cc: stable@vger.kernel.org
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-v1 => v2:
- - Use an explicit case 4: with default: return -EINVAL and require
-   raw_len == sizeof(s64) for timestamps, per Jonathan Cameron
+v2 => v3:
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ drivers/mailbox/qcom-ipcc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pressure/hid-sensor-press.c
-index 8b41e1461993..2df8275e0432 100644
---- a/drivers/iio/pressure/hid-sensor-press.c
-+++ b/drivers/iio/pressure/hid-sensor-press.c
-@@ -8,6 +8,7 @@
- #include <linux/platform_device.h>
- #include <linux/module.h>
- #include <linux/slab.h>
-+#include <linux/unaligned.h>
- #include <linux/hid-sensor-hub.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/buffer.h>
-@@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor_hub_device *hsdev,
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index d986d4500026..34c7eaa3a192 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -239,9 +239,12 @@ static int qcom_ipcc_setup_mbox(struct qcom_ipcc *ipcc,
+ 		for (j = 0; j < i; j++) {
+ 			ret = of_parse_phandle_with_args(client_dn, "mboxes",
+ 						"#mbox-cells", j, &curr_ph);
+-			of_node_put(curr_ph.np);
+-			if (!ret && curr_ph.np == controller_dn)
++			if (ret)
++				continue;
++
++			if (curr_ph.np == controller_dn)
+ 				ipcc->num_chans++;
++			of_node_put(curr_ph.np);
+ 		}
+ 	}
  
- 	switch (usage_id) {
- 	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
--		press_state->scan.press_data = *(u32 *)raw_data;
-+		switch (raw_len) {
-+		case 1:
-+			press_state->scan.press_data = *(u8 *)raw_data;
-+			break;
-+		case 2:
-+			press_state->scan.press_data = get_unaligned_le16(raw_data);
-+			break;
-+		case 4:
-+			press_state->scan.press_data = get_unaligned_le32(raw_data);
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
- 		ret = 0;
- 		break;
- 	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-+		if (raw_len != sizeof(s64))
-+			return -EINVAL;
- 		press_state->timestamp = hid_sensor_convert_timestamp(
--			&press_state->common_attributes, *(s64 *)raw_data);
-+			&press_state->common_attributes,
-+			get_unaligned_le64(raw_data));
- 		break;
- 	default:
- 		break;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
