@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197829;
-	b=CJvo0ADhTGXAOf2eEUZMyMyHNUf+aMcbjF9CziPobxO4voUkYaivcSH4jDQW4z6DkWRD
-	 7JIcbwcPlHUed84/gz8DxHoHmFn9wFEjiDRU+9wl2xHDZHT89qIH2lbJxwMI/73/eAtuW
-	 Y30QfOg56tk6u4t3fRv2iQ/BpkGwel68JPPT5Je8BNQLnNwAXIYgEXnXO9HqwkHCerB4v
-	 HK7yciJ8rU32NH9hwwCu/G5R1v9QE8H+MmTRZTlThIFTjA695e764xqsjmaSGmYt9a3kd
-	 8eNK4IPBeyARSa4DglpcApkv0CiL/SHyuFVwozTE5kBogEQ0dzVFgaUJtsRF336RpHA==
+	t=1797199312;
+	b=LHMZCqUEsLMIsbXtgASaSsBKebG2twjPMkYB0IvWQ/9Udn1Svd++2J4bU6OgqhKYL9B9
+	 p6jzlWOOlUNTdeVL5B1MD5nD+RhhYeF5GAJqqvbjv68CjIZbE+O/zEkKrFhp0L2hJSKht
+	 abDzWMbklQ+lYtUg3WJymM7MC3QUfC8GZq9ollR0TY8q1QsuMBP7+vy4J+f7H0v2zer9/
+	 TNtci7foLQiGknZVFqrUpSj8TpRjC5OqGZzNRjykJsl0/KfC5A53YqRzHfCVP++OGrPSB
+	 9XmNEovWFdxP2fD9zyW4U4lRDhMV7LYJ3H/WT+S92EUEj17tRtuEQY9BkZyp3sZGuew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197829;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Message-ID:X-Sender:
-	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir;
-	bh=HT8wOTX2qOriIiMBmwtaXMRWGSEB7uJ4LeRnUJcfetA=;
-	b=pshLkFncgR50VDur/koRdSTcrgyrqbqIupp85skWrD1u4EoPJTU3YCFMWueYyg7xOjJZ
-	 SzK43HskHfWis5NMhJXuIjd5bNhR6hciPwRmdS7J/AyV1TLIu2JxIRXg3tHUhUAIDY4uf
-	 PB3sXmGvz00gM7BwsPPKBZ7dCDCPVwOnSpehFZIu6OLxUY5e4HNUcJrW/l57mXyJa0qhN
-	 H8YTG4wKa2m5eHvBSbycd+FvMWb473BxYsqUvFqJlpfaF48phPRV/qX/3CBftF8nv9ZC4
-	 wl/iywzu65bhuKRDtEBhhDYtn3fDMwHn/gL9YC1F6Zrqe52wiqXJB68r64bZScrrJYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797199312;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XM6rxCFN+TckbMjkjjY6ViVlFU86P6p4J0XzKYcgfE8=;
+	b=2uU6pK4Kwrx9VtKYKPC8jm2B8+zWUvuPsfB6kiHMVMi5c8Iz9h4lMZ2cN/d2FdfgrFex
+	 hN2/6GgFUBkRDwd87+6zhUVAVTChsIUQlwe3YYv1dgFqJpFF51wQqll7/cdOEaWpam5QF
+	 SIZFPW+JJLNQOFDwnxVSfn/4k+90ezfEyZz0pf9O0cDMnFAKEOw8cmeDailQ/cKr2U2dy
+	 gSBtpJHh9mKtGQB7c0VKAeCEIsSjQd5WYRSii9kkQWT5DSbp/s/qgBW0odpev8eQoLHaG
+	 wMzwT1V9d19y6pE8t7g7AHXBoHiC83hyFMJ4KDqhrXtYfdagmq85vmsBinxA/l+PnBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cyber.gouv.fr;
-	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
-	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=J8B5hsqD;
-	arc=none smtp.remote-ip=51.159.188.251
-Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fLuyE1/9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0CC606A31D;
-	Sun, 13 Dec 2026 21:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0CC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F0606A31D;
+	Sun, 13 Dec 2026 22:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=J8B5hsqD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=oss.cyber.gouv.fr; s=default; h=Content-Transfer-Encoding:Content-Type:
-	Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:MIME-Version:
-	Reply-To:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=HT8wOTX2qOriIiMBmwtaXMRWGSEB7uJ4LeRnUJcfetA=; b=J8B5hsqDh0YQMEPTkKQqh30wPa
-	toimsIwydzhKv7ckz8jQZ4oOmj1YwpkrG7p2SBoFQ+bbnfTL60DnnVqR+piZYz0pMmBopcrwF4YK0
-	/91uFqX9rZ5q3acgfrFBnWuwlIoUsjawq9uEWNlQi5kNdZFxUX66R+V7uY2cvvkWuSeY4dovw/lvn
-	YVUSw0YsO4bGaSN9SCRyfH5faU7b+jpodLPMC5iaTHbh0e2u03Voztt0tPUVoAgSVQi9+u5utn/iA
-	KgAOUCA7I6Hdr0pZ+pO9VjH7SYkAQ90epopSBsxS3G/X1Y1TPfn14+X46AqawSm/77cZqwKS+dMta
-	usP0jspA==;
-Received: from [::1] (port=47126 helo=pf-012.whm.fr-par.scw.cloud)
-	by pf-012.whm.fr-par.scw.cloud with esmtpa (Exim 4.100.3)
-	(envelope-from <jeremy.jean@oss.cyber.gouv.fr>)
-	id 1xcrFi-0000000CV2h-36JC;
-	Sun, 13 Dec 2026 22:37:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLuyE1/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7196A1F00936;
+	Sun, 13 Dec 2026 22:01:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797199311;
+	bh=XM6rxCFN+TckbMjkjjY6ViVlFU86P6p4J0XzKYcgfE8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fLuyE1/9U1mORwLrLTXzsf9rhEk49vagFCQYZbQgUxnOUtUuylkSjB+OVZXA6S6hB
+	 vSuxs9mMZ5lkC2E7NwikRzrahnNr+Hq00x7lXcY6FUrTVT61x9VkARMbvwBjN+L8lz
+	 QYPJ97g9y+C3qXBH2iK80pIv3O5dbc1LcNUY3LL6RweTAS8X8celB4KxOZF0VQWE0b
+	 RV9auiBXnL6tKnDTNiq884rf4M4JRjFwsaCHCPiwC87jUJ8K1JLPYaAIn5/gRXFL3R
+	 rzJbyTI8DNuJeAP1CWy5HzsbBKGl4JO87J+e1/qkY2Z8KZ16v7Z05x8MyeAsP1wa5L
+	 DyGC2Jv36UVRA==
+From: SJ Park <sj@kernel.org>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
+Date: Sun, 13 Dec 2026 14:01:41 -0800
+Message-ID: <20261213220142.7760-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261212202418.664587-1-sj@kernel.org>
+References: <20261212202418.664587-1-sj@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,57 +67,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 22:37:06 +0100
-From: =?UTF-8?Q?J=C3=A9r=C3=A9my_Jean?= <jeremy.jean@oss.cyber.gouv.fr>
-To: netdev-bot+sinfo@kernel.org
-Cc: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen
- <tung.quang.nguyen@est.tech>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, stable@vger.kernel.org
-Subject: Re: [PATCH net] tipc: reject plaintext packets while crypto is active
-In-Reply-To: <179719758543.3294.16153675523286468236@kernel.org>
-References: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
- <179719758543.3294.16153675523286468236@kernel.org>
-User-Agent: Roundcube Webmail/1.7.7
-Message-ID: <bae565470e0365e6abde72bd4481a401@oss.cyber.gouv.fr>
-X-Sender: jeremy.jean@oss.cyber.gouv.fr
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
-X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: jeremy.jean@oss.cyber.gouv.fr
-X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: jeremy.jean@oss.cyber.gouv.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-13 22:33, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel 
-> messages.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
+Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
+vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
+unset, like below:
 
-* Discovered using code inspection assisted by a LLM
-* Triggered locally with a reproducer.
+    kernel/fork.o: In function `__put_task_struct':
+    fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+
+Fix by putting the definition out of the CONFIG_MMU ifdef scope.
+
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+ mm/mmap_lock.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 2b2ea9507a63e..347380a2f835e 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -454,6 +454,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
+ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+ #endif /* CONFIG_PER_VMA_LOCK */
+ 
++#endif /* CONFIG_MMU */
+ static void mmdrop_async_fn(struct work_struct *work)
+ {
+ 	struct mm_struct *mm;
+@@ -469,6 +470,7 @@ void mmdrop_async(struct mm_struct *mm)
+ 		schedule_work(&mm->async_put_work);
+ 	}
+ }
++#ifdef CONFIG_MMU
+ 
+ #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
+ #include <linux/extable.h>
+
+base-commit: 7493f3943d0d2200c16c8bb0f74be2463dc094fd
+-- 
+2.47.3
