@@ -1,91 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159313;
-	b=yR84IyQyut0GPpMVmV0B5xCZigm/6Tf2/wItYn56WoM9pZtubhgPeZbf2JqRVrT0f9j7
-	 A+hYs8cNmPdXJgYN6bLWrBY233k0mMLQXr1c22p2Uuo78z24WxdXvm7RR0kitw63pzI/c
-	 VaAofQe+lE1gLzyVY7mb7mNleK0zMMxl5c9vjvda9CCBO0ahdgGyttO57A9Ktf1rhk3bb
-	 aILeGbcpOYyiCanYbGhynXn57NWNJgI+/WYoEPid/dHELCVnb431uRzDK6bfuz7HGaaCH
-	 oF7CzO+q8c7HSvPaYpRuOtKtZaB0HevJbvdmlQh0dNQjEhDBYH0kKitnjgDtmkAA4BA==
+	t=1797159626;
+	b=0kK/Dyh5UqTsK7avUOIXaWguofGTk03+RZpf/47nY3GhSxlVuQ0HRZB9NQ2R1e+0sx08
+	 gnYnfquxxllyI+u9roXkXC8iJ+b5fo6ToZnNiEBueXEVPCkrivOoKrAvzzO5sJhyOJt5x
+	 UfXQG3SW8DgudCRmoo4kXdCo9tyNwBEW54u5FWa+CMIQL4b+/0fA6+ueVHA4ASOTNCLEL
+	 /5+jjMOxLU4Yq2wBhuLEvP1VZq+wH3VTE2U3e8E6GK6iXG9JsLY2RzNFQnM0o+6cKBUmn
+	 upLNLePNZiz8lgSjxMkgG+1WL0EVAISA1Jbs4PEQsRB22hMIDD8TA0rsWPdAGjR0fAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1QBT6IL/yaP4ZPA9asZEBhHDTNC+QYbl132UGPF0KgE=;
-	b=pet9lGtbd8IGz0NlRF9f1tqxuQ9KwDRZbpKbM2jCIBtB16EoenLttZSqb6O+UlSf/Vqm
-	 ihlIk7iUuLrFvqRF49D1sOGwfk2zAvYNXMx23EU6USy9hZDHEqFWXk9Vl4N4IjTekF0pJ
-	 2/Q1XHikUhVBxuJ+sIaNncz2TwyjyebbN1byVxVumAXJa59TH/fK+I+DT4c/esr2VpEZN
-	 hLeG6yhXil5Sv12ZU1SgBHBElBsi0z93ZF1mKLfzkULSd1+dVZCNZ9Dlu6TCJVsdZtkPb
-	 lQli+bjU64Xuvvzf9OTFhHRgcdT3LAZHo4EsvrRlOFSRpctNUnCEroMrHFAvquhf5KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159626;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=GHvdu3ESV7K+1Nfu/mkv+1Viu5aJ00IaudOtWJ9iNyc=;
+	b=hNr6uOYfKZh9u9a3FUydjbDNO8E7ZbtcbUyQ9WFIaP8o8EYdrXCGgiJixkTKgWgsbA62
+	 SmCgvAL1vGvjUESYpkX1cyNFWiWERkdlmBmc7BL+aoYdLQdzi7OlXLLxYIsnm+jg7IcUq
+	 zShKwIvFjodoICrJhBZTjm6sKj7wKLTb1nmmwdqom1ET7QbyZ/OSvXMzJRYIJ7oq/VldL
+	 FOVaT04wc3JhUoNzU7BApSclPcM91yMMrhfqQUON9pi3aCE28eQVP7CSV/Xr9N6PEpqSs
+	 UPro/Evh0y0ee+LSXpq7kJmLDQW6IYn/XAan1QdmJKO2Rgq4qU6QxDgVFS5jUzk4SEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+bE+NDw;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="KtYz/ZRo";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FB5606A329
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FB5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C761F606A327;
+	Sun, 13 Dec 2026 11:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C761F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+bE+NDw
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so5741561c88.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 02:55:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KtYz/ZRo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159312; x=1797764112; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1QBT6IL/yaP4ZPA9asZEBhHDTNC+QYbl132UGPF0KgE=;
-        b=M+bE+NDwTCIjzIxnGxaM+FTJ291GJySOFODn+21AQDlV3oMn73zR2orD37J6EsefkR
-         APFKGe8JOHGPQ4BaLppO+YNnXTL+QXeLoGf0v0FtU0IF9+ZdvFrZje+hx+623E4bRw8X
-         3mfNzgiwyu37l7iZ+V+VsxbOAWm6we7+qakeq54ungkSJbrWKn5CYedEFDGlDXPLBFVE
-         rB6TY//Q4kNoTqeTS23h/GGET6VCAjMiMUkc3H2iWP3b28DmJRkNL5b6j83Awz8YgSwM
-         baU815Dh8BoDc9pqDJue2dBKcoEs1ixS8LSS+d2rRqiuCGau1ha81ccPVZlv3eEurO7A
-         nORA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159312; x=1797764112;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1QBT6IL/yaP4ZPA9asZEBhHDTNC+QYbl132UGPF0KgE=;
-        b=x74Pmlz5lwdnB+XO5zk6CNEsNUb89Z2Sr89IOypKdfl/GweMib8cWY7y2N57LmoBh5
-         21u6tRJc7zsg3hoSAbGVFYX68Daa2R3b5556dZea7PKZg8n7uj4DNtxlol31FvCCAQuJ
-         i2AAfc0BreFTnrOhHe911k6C45rmlmykZsksPj6vb1nkYIw/bIKeS3K1xkQbzDQbtO15
-         IJM6NHPtLo7SB4Lagk53SHWa9X7sQ6VRdLZ+QjhBGLwJJGMEY2wjwxCHvtgbJ4RjQ9n7
-         ZbzlMMI/j4Jmt++7NKD7v+WsVmmYLYfT8EWFm7pUOIKLNx+uyxF6/AmKAzNqpHy/h0vp
-         SC9g==
-X-Forwarded-Encrypted: i=1; AL+hErHY9MGtsf3XbgNBKJfT1BGnu4yOouBJKSdsmv6KyDJwKQ7lymnRA/EHJHC1dtR0ANCxakLge04=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JqVUdzI2cO2rYCZlaZDepc+40UhlAYnm3SBqjrnQyRqA9OhqW
-	rGyOiKYbwxaR3FzHJH3S8GQJBsv3tuicQE1eHg3BTDLJc76/5KOcTfvz
-X-Gm-Gg: AZFdTZdmwEtCPoexDMb6wObaj5ri2TL/rITf1PvMhzkrS3E3OO2woEXrTSHIdLqD9ZO
-	DuPWB0b3mq0J8cguA3fDLLASzhFVdB6M5Do2Esa+XoDwVMVLkbtpCmffsm8ZTwgNrmVLVEfhjKA
-	/CeXiY8w3Z13YIL2TxL3el8qmCJZ2y3THSt+VP5yHu3eNLXDU3tISsR2+VABFqmaQ58lvs6BTXd
-	bWos/tSW060g6bzh/B/zJDWslk1EeBCK5lh68MNafXTF6pzhoTyepWIQR2mqIRV5t8qt0mzguMQ
-	euod5QSNAyFbYOWgHwRP4ZnSXbfQBLNDpkUf2vvMYXkJIhOrIgFM2m0420c5iT7hSr++ao34VpF
-	NiYh4VbGZu8GM3X6OPK8tMKTxqS+D0eqtsVBOeyvEN6aqFh8F4Y6tHG+XuuxUuEgl1BKKhLH6T+
-	NIeU4S7ND4uSi10OmeIA77/oISCsL+XKfIPClBMVcGM3Qn3ZgTNmh6EnDd/NZQ6QsP7GG881+Oh
-	z/Z8rmHI9PmUZQF67SozjGIJP0gLh+bYypc78mHtOXZniyaZ6ZH9ucmY64PeEOnYrUAcDoF3xma
-	NZrFFOdH8SRtchgRoNF4Fd4w3gBM+d53Wpr2KQ1IL6haXecbERPNi+xWySsSXA==
-X-Received: by 2002:a05:7022:b198:10b0:1a9:f97a:34d with SMTP id a92af1059eb24-1b62518cf7dmr2627671c88.13.1797159312345;
-        Sun, 13 Dec 2026 02:55:12 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622138eabsm13183236c88.7.2026.12.13.02.55.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:55:11 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: misc: cytherm: check the length of replies before using them
-Date: Sun, 13 Dec 2026 10:54:51 +0000
-Message-ID: <20261213105451.241517-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797159626; x=1828695626;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=GHvdu3ESV7K+1Nfu/mkv+1Viu5aJ00IaudOtWJ9iNyc=;
+  b=KtYz/ZRoUcx3kZ/gP+QsRhrQrNvRdiRbom/CmFM0YyYct+OH8CE2hkTM
+   vPNJ+tAOylpLwKgrTs2clRxWg2i9GVxrPtgvcxULhUym2SK5JKYYWiXhH
+   m8ke49AlW/jMbJrmbZpzpOyPuQ3n5B6Qg+5hxRgLx5I4MOrK0oguNqSj2
+   0/zg2xWMvLAE0TmJkqDbBX56+0Y7qffyR3FuBEy17qw4LSsGoy5AxtUZR
+   0jGTT8NMzxAqkOaQOt8CQf6ixQblt/9uIbhUNnix+PFtAa/CM8hy1LaHT
+   hKhyA7dhfUJVo1RGIsWIMIUKEDYIqnmCKwSa9SPp1rjihH2QWHhWDOmVR
+   Q==;
+X-CSE-ConnectionGUID: 5nj0wR58QY+Oc9/lbIa/6Q==
+X-CSE-MsgGUID: 8Zz4nmCJTruPz6Kvw2BZtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6208188"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6208188"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:00:25 -0800
+X-CSE-ConnectionGUID: bw7w0qHnQ4yo/gvG53XGnw==
+X-CSE-MsgGUID: T/h+iN2XRN61lNJ0unv8bg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16497772"
+Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 03:00:24 -0800
+From: Alexander Usyskin <alexander.usyskin@intel.com>
+Date: Sun, 13 Dec 2026 13:00:00 +0200
+Subject: [PATCH RESEND char-misc v2] mei: me: Revert "mei: me: add adler
+ lake point LP DID"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,194 +74,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-remove_adl_lp-v2-1-2f7f9e137b3f@intel.com>
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, Menachem Adin <menachem.adin@intel.com>, 
+ stable@vger.kernel.org, Joe Finzel <joe@sudmix.de>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797159623; l=2018;
+ i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
+ bh=cWdqPRQBdkfG4TSFZFmnSdgEmJk0Ks+sECMOuffNi6U=;
+ b=ZqexF+bwSXKEgiB/+cEaU9VYMAKG16g7Uhz7YG/vDSAwx9LsnivQRIp7I0Zx9rS2NwZnfT6Dm
+ +4S5//nz5h2Da4Zu1xh7vKLkoGwmjoSqFWbSw37y+S3EoNYhRBKcIlM
+X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
+ pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
 
-The temp, button, port0 and port1 sysfs attributes read a byte from the
-device with a vendor control request into an 8-byte kmalloc() buffer and
-print buffer[1]. The result of the request is only checked with
-"if (retval)", which is also true on success, and only to emit a debug
-message, so buffer[1] is used even if the request failed or the device
-sent a reply shorter than two bytes. The value printed to user space is
-then uninitialized heap memory.
+This reverts commit 930c922a987a02936000f15ea62988b7a39c27f5.
 
-Add a helper that does the request and returns buffer[1] only if the
-reply contains it, and an error otherwise, and use it in the four show
-functions so that they return the error. This also makes them return
--ENOMEM instead of an empty attribute when the buffer cannot be
-allocated.
+This device ID does not belong to HECI and was added by mistake.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Fixes: 930c922a987a ("mei: me: add adler lake point LP DID")
+Reported-by: Joe Finzel <joe@sudmix.de>
+Link: https://lore.kernel.org/lkml/20261011-mei-xhci-v1-1-38c28b5f3f99@sudmix.de/
+Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 ---
+Changes in v2:
+- fix commit wording (Greg KH)
+- Link to v1: https://lore.kernel.org/r/20261011-remove_adl_lp-v1-1-177758bd617a@intel.com
+---
+ drivers/misc/mei/hw-me-regs.h | 1 -
+ drivers/misc/mei/pci-me.c     | 1 -
+ 2 files changed, 2 deletions(-)
 
-Notes:
-    Tested in QEMU (arm64) with dummy_hcd and a raw-gadget device
-    emulating 04b4:0002. With zero-length replies, temp/button/port0/port1
-    print heap garbage before this patch and return -EIO with it. With
-    8-byte replies, the values read are the same before and after.
+diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
+index b9a67629496b..35af82ad1713 100644
+--- a/drivers/misc/mei/hw-me-regs.h
++++ b/drivers/misc/mei/hw-me-regs.h
+@@ -107,7 +107,6 @@
+ #define PCI_DEVICE_ID_INTEL_MEI_EBG        0x1BE0  /* Emmitsburg WS */
+ 
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_S      0x7AE8  /* Alder Lake Point S */
+-#define PCI_DEVICE_ID_INTEL_MEI_ADP_LP     0x7A60  /* Alder Lake Point LP */
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_P      0x51E0  /* Alder Lake Point P */
+ #define PCI_DEVICE_ID_INTEL_MEI_ADP_N      0x54E0  /* Alder Lake Point N */
+ 
+diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
+index 790a4647811b..a25f2ed5db0c 100644
+--- a/drivers/misc/mei/pci-me.c
++++ b/drivers/misc/mei/pci-me.c
+@@ -113,7 +113,6 @@ static const struct pci_device_id mei_me_pci_tbl[] = {
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_EBG, MEI_ME_PCH15_SPS_CFG) },
+ 
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_S, MEI_ME_PCH15_CFG) },
+-	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_LP, MEI_ME_PCH15_CFG) },
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_P, MEI_ME_PCH15_CFG) },
+ 	{ PCI_DEVICE_DATA(INTEL, MEI_ADP_N, MEI_ME_PCH15_CFG) },
+ 
 
- drivers/usb/misc/cytherm.c | 101 +++++++++++++++----------------------
- 1 file changed, 41 insertions(+), 60 deletions(-)
+---
+base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
+change-id: 20261011-remove_adl_lp-4c80a4a93b52
 
-diff --git a/drivers/usb/misc/cytherm.c b/drivers/usb/misc/cytherm.c
-index b183df9826bc..9b093519a637 100644
---- a/drivers/usb/misc/cytherm.c
-+++ b/drivers/usb/misc/cytherm.c
-@@ -59,6 +59,31 @@ static int vendor_command(struct usb_device *dev, unsigned char request,
- 			       USB_CTRL_GET_TIMEOUT);
- }
- 
-+/*
-+ * Read one byte from the device. The device returns it in the second byte of
-+ * the reply, so a reply shorter than two bytes does not contain it.
-+ */
-+static int cytherm_read_byte(struct usb_cytherm *cytherm, unsigned char request,
-+			     unsigned char value)
-+{
-+	unsigned char *buffer;
-+	int retval;
-+
-+	buffer = kmalloc(8, GFP_KERNEL);
-+	if (!buffer)
-+		return -ENOMEM;
-+
-+	retval = vendor_command(cytherm->udev, request, value, 0, buffer, 8);
-+	if (retval >= 2)
-+		retval = buffer[1];
-+	else if (retval >= 0)
-+		retval = -EIO;
-+
-+	kfree(buffer);
-+
-+	return retval;
-+}
-+
- 
- 
- #define BRIGHTNESS 0x2c     /* RAM location for brightness value */
-@@ -115,33 +140,20 @@ static DEVICE_ATTR_RW(brightness);
- 
- static ssize_t temp_show(struct device *dev, struct device_attribute *attr, char *buf)
- {
--
- 	struct usb_interface *intf = to_usb_interface(dev);
- 	struct usb_cytherm *cytherm = usb_get_intfdata(intf);
--
--	int retval;
--	unsigned char *buffer;
--
- 	int temp, sign;
--   
--	buffer = kmalloc(8, GFP_KERNEL);
--	if (!buffer)
--		return 0;
- 
- 	/* read temperature */
--	retval = vendor_command(cytherm->udev, READ_RAM, TEMP, 0, buffer, 8);
--	if (retval)
--		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
--	temp = buffer[1];
--   
-+	temp = cytherm_read_byte(cytherm, READ_RAM, TEMP);
-+	if (temp < 0)
-+		return temp;
-+
- 	/* read sign */
--	retval = vendor_command(cytherm->udev, READ_RAM, SIGN, 0, buffer, 8);
--	if (retval)
--		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
--	sign = buffer[1];
-+	sign = cytherm_read_byte(cytherm, READ_RAM, SIGN);
-+	if (sign < 0)
-+		return sign;
- 
--	kfree(buffer);
--   
- 	return sprintf(buf, "%c%i.%i", sign ? '-' : '+', temp >> 1,
- 		       5*(temp - ((temp >> 1) << 1)));
- }
-@@ -152,25 +164,14 @@ static DEVICE_ATTR_RO(temp);
- 
- static ssize_t button_show(struct device *dev, struct device_attribute *attr, char *buf)
- {
--
- 	struct usb_interface *intf = to_usb_interface(dev);
- 	struct usb_cytherm *cytherm = usb_get_intfdata(intf);
--
- 	int retval;
--	unsigned char *buffer;
--
--	buffer = kmalloc(8, GFP_KERNEL);
--	if (!buffer)
--		return 0;
- 
- 	/* check button */
--	retval = vendor_command(cytherm->udev, READ_RAM, BUTTON, 0, buffer, 8);
--	if (retval)
--		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
--   
--	retval = buffer[1];
--
--	kfree(buffer);
-+	retval = cytherm_read_byte(cytherm, READ_RAM, BUTTON);
-+	if (retval < 0)
-+		return retval;
- 
- 	if (retval)
- 		return sprintf(buf, "1");
-@@ -184,21 +185,11 @@ static ssize_t port0_show(struct device *dev, struct device_attribute *attr, cha
- {
- 	struct usb_interface *intf = to_usb_interface(dev);
- 	struct usb_cytherm *cytherm = usb_get_intfdata(intf);
--
- 	int retval;
--	unsigned char *buffer;
--
--	buffer = kmalloc(8, GFP_KERNEL);
--	if (!buffer)
--		return 0;
- 
--	retval = vendor_command(cytherm->udev, READ_PORT, 0, 0, buffer, 8);
--	if (retval)
--		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
--
--	retval = buffer[1];
--
--	kfree(buffer);
-+	retval = cytherm_read_byte(cytherm, READ_PORT, 0);
-+	if (retval < 0)
-+		return retval;
- 
- 	return sprintf(buf, "%d", retval);
- }
-@@ -239,21 +230,11 @@ static ssize_t port1_show(struct device *dev, struct device_attribute *attr, cha
- {
- 	struct usb_interface *intf = to_usb_interface(dev);
- 	struct usb_cytherm *cytherm = usb_get_intfdata(intf);
--
- 	int retval;
--	unsigned char *buffer;
--
--	buffer = kmalloc(8, GFP_KERNEL);
--	if (!buffer)
--		return 0;
--
--	retval = vendor_command(cytherm->udev, READ_PORT, 1, 0, buffer, 8);
--	if (retval)
--		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
--   
--	retval = buffer[1];
- 
--	kfree(buffer);
-+	retval = cytherm_read_byte(cytherm, READ_PORT, 1);
-+	if (retval < 0)
-+		return retval;
- 
- 	return sprintf(buf, "%d", retval);
- }
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+Best regards,
 -- 
-2.43.0
+Alexander Usyskin <alexander.usyskin@intel.com>
 
