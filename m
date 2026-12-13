@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797188299;
-	b=yvjolX+nKiQ0e2iv70Z3A4bcNSD8jZ236WIGA813vv+VRv8/PFDpBb+MeRlb0/161+GI
-	 VkIXYaqCdMfHPqzgMqRNo8KWkTfXQ22Rlsn6a3qepmu+b2lI5HgJyRmeLZc4m4KcdJAO8
-	 iTFWYn7JgZj/cLQrjf6YUmwgTgjz3azhJQNnn3ZPbRe972ebCm9Bw9R4RA2dhg1kyozm1
-	 D2Az2bkbmY0ftUX4X5uJO3f9c3iDWeMsIC9eaerwu1NWaGKX46xhepdJdY/loX56W0YS2
-	 FsqxJd0lXNFxvLQTZenB+Ry79QBeQ8/oaFa/WuZhcjppCb+4es+0V+QuhPxPakUocYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=a7d5lGm4OekhIOinHe4JNyy6sZXPdMRTfnXh9RsqGVY=;
-	b=ZdeFaAL9A6LbZ4q97hSRMPF0j3GPm1CNvbFHq1yIgelxa4nXD2re2eDZUMg1XXd9OXZ1
-	 3IsN2T20egKsE5RXadc4CGyytzb6KZ9JFVJ6cn8eXftcfU7b6Yrf/iRlGRWEjrI/OafqT
-	 Y+NZFIO5DPRLJ5Sv3uGkO9+mqPDFuNKXcGAxO5R18axTWkeut2zbKdYr65vVB23d0bMw3
-	 ee912OxXiS+Cj2gRMfgxawZhuEHUsRT+bvlLtQZO3qwHhmCwH9JONsxz3JrFETyc/Zwix
-	 D0GumBNgW6i9RcmDUwG8q+Y4fdF7QhDaTSrN2qFP9rb71mwj3ZGVyQEO2RGoq6VnrjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UYofnmu/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797188594;
+	b=gm1Wmvq6ftwVqYO4thNyaDw9ne0CbO/Ryfrfrg3UeSJQW2fjzhyJws/5nuQQ527ZIyTh
+	 7xwvDYmRSvYFddFxlduvjKA9PEfBnOvNMqksLnjg004t5wBUF4k2YwiA5RmzKBjLuILrH
+	 A88XVrH5bx00bRYqhFZysZrvzNDp8jAzfqa5JEbP1dHcmslWUhcV3W6vNfsEQq+qoXIOi
+	 8bXtw6ihoc4GphOPqfDuULQgFxsTsfSg9MGqJr/yxaDtEEy92yvFufPNVE8rCzm2PGetC
+	 gufhe98Zpoub00/wlW2U8YV8xgwd9WuuWIx1xwv+Wq46Lw/mC3HkRlCcvWekduY9YVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188594;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=78NzWPTW1lxyA4brbT4a4UKG2mmIwDtJ5lRJKqcOOgQ=;
+	b=KG5zDej9H9haySWAB0WR3vj+ez+LbM5RqsVxLt5jcodP+z7Wrxeh+cE/DHXAAM4fFEsP
+	 lanWf/xpt4ZQ1z18mbMRPaF5+M5TES7yoYWSCzjqPYxAHKuu8kKC15LjrVyNw3VqHqODb
+	 ofSQBOnsIRT2S5e03Cq+tqaBlA6GgnOXjWUpSxUgrtgZrSZrUGinQ+15fk8QBj/k+uBA+
+	 /mALBRyBGg8R/ggexcYejFywXg65mX2bXb43Q6eiPA/An8yAGgnsSYvjGg/83t2SlfNao
+	 YZaONAYJ2EjsYIQv4/MwTZz/AE6ASPvKWMzXvvlUI3AzfjnPWWrGkFu+1/V35krv1fg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Xn3oGTvV;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEC1606A327
-	for <stable@vger.kernel.org>; Sun, 13 Dec 2026 18:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FEC1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6313D606A31D;
+	Sun, 13 Dec 2026 19:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6313D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYofnmu/
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2867925a12.0
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 10:58:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797188298; cv=none;
-        d=google.com; s=arc-20260327;
-        b=anwz2iiuST/L+IIStrYiDHPbxyUSSDjEb5SalZEZjp0mBXf96mdpwCxWCGd1z3vm4/
-         FVc8/5WMxFM92NvaogGrUXJyAI9oqU3qc/t76+VfpJTgFhaGmaG97jKwGCJO/soxtZpe
-         gNHzuaPXpJ9zCjXVjkd1LvzIXcfZGOE3lqgioJ6rK2k6NKbPbSFJTpy9O1hvFmZwjt/u
-         SDt8EJLvn7N/1rXH7ZFe3Y2pw8EqR6K29KrgqSGPIyNtT+toTPjCSAAzxt45pxTvCaMF
-         zoEgfDSrZzrE24OeMbBZoWKF1yt3heZTpHmyZV6ljlaYbEuijtbvmPLUnEVdzlZU4mh/
-         XfOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=a7d5lGm4OekhIOinHe4JNyy6sZXPdMRTfnXh9RsqGVY=;
-        fh=rQPmVABRLor3eYGL4bqWf3EcfENpSvTbFx/gMeRcq/A=;
-        b=rFb0X8OfLiaS5C/LW1dY+xVqUSXRUrsOHzNSAO3ECHGQqWYashMTl/o1itgJTA4k1j
-         nlBrFGl9mBIWYzYU8eQIHN8MotgFHcAWgZLAcEfSm+la3A9wX1rDxyAJxzCAkkPnIpnl
-         OEH+WmBMejaWFB8TabeiiUd7jRqPOcMB5ppbpC7XSh0uFLZ75hGE9wwlMUYSBJ2p3qNc
-         kYFog2fpMGjDT7AKEXVPF069Qb+6FVEiPZ8/BeSPcBPB2WpxYQ6lhyNBC/dNFD9r740t
-         HhFcStELlbunQ55n/zPDM3QXUG+s2pUPkNmmgtHQMjwpJym6qEXJ6RSXTeNKwOGT4LqZ
-         cF/A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797188298; x=1797793098; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a7d5lGm4OekhIOinHe4JNyy6sZXPdMRTfnXh9RsqGVY=;
-        b=UYofnmu/wZqoRdt0T6lJTDuARbNFyXBCb8fHqHK7f7wSITxxJAqoGq+8rT0IEu+ReL
-         AIBKYUCpJEE9t3Yi02M22zrcu4jSSVwB5kWrwWS5WdNpdUz819O0ZjEPUsoh3EHFLFSd
-         FRJDWs+By/FXVjgtphrxWnf95/AGqXV9pxRD77lcQKW8jYlj6ybSNOc4seU8YOFA2Zo9
-         w6Vjl6dzK5BAEvg8ArV5brsipxvEPdbvyTj+Xo2N43xueNeo+yve1eB2KUhWvKBJEKSr
-         bKEynWyHj3mHwoMjCMa/bBn48wtmEDAXFLxMCQE8PStggOt9lyG4Xk9gtajlPqiCYwX6
-         +J9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797188298; x=1797793098;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=a7d5lGm4OekhIOinHe4JNyy6sZXPdMRTfnXh9RsqGVY=;
-        b=WgYpiiTP7uu263u2WtlNlsgYvWMwIAO+aO8v9Ch23fId2U8cWtFsY0O4VMjdhMRj6t
-         LqJxF1pgvUK/Elx5/mnInhbGrQslb8wnA3vixCMCiXECVWZydmn/6qaXD6CBe8hfL1rJ
-         FBVX8gkVuY2ZTGfDzVOl9mCk7tdQdc0DghSF5jcDQ17MRlTjL/OQ0GA52+QMc521C/8M
-         A5hbwNrwaEhNFmuMc/B6gCdj7VBweUNxBcb4EX6nJk9FBTChDAb/VKOGrCyiBGUMkhIq
-         dRVj7evhW5PHpKo8HMwZiyT3K2e7RNvTxwZnDMbTXte/x1ePn1KES9bPd7Yt6E5XpkUm
-         Oanw==
-X-Forwarded-Encrypted: i=1; AL+hErF7TgmgHFEyo7tD98zDwpPPNAjBmB6UgBZJuVm7ENIl7kbuJXuT5Ym11daEIjqnuWibM7wAh8M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9BiLq/lzu7aUI4z5v9ILiKY9v9QjYFx9k2GuwViqjpLXq0dC8
-	4n2GXQbjR7sFOokE+dRmhy3cUSVJ7zEhaBqAjcAnNfTxcVwqVU4X/j106DMY4xYmUJFBa/jF2d8
-	btWxg0wNJcra0vXQXTdwu2mrxrjiPZog=
-X-Gm-Gg: AZFdTZdGxD4GwjoGFjq5AMat3s/3A1ZkrcClCztPndBNUAQEZE516XQwME5L83v39KI
-	x0e/Kieu85BOZYXbD3dcWSlGEtwrcmheZp9ZtTpJMm/04osQAGr9rhshv7YXY1vCZyaZmOte4EQ
-	o0ztm+/XXnGzRd+Bf9bKDKHH+Vv0aqdnx1mHuRGydadFSDAEVnlM0csDlSsJH/FnZ1gg8xQlt1h
-	gMShn0IjcLlgoxb2FpQ9vv+aHIAWvHcAqm8Cn8NwwcwRt2gQAPNmIPhKp49AvSeRWDw78Oz2Nd8
-	079wwnpnvxT9IbcMSYGcJFlb/NdRNt/3kwLQ6Nyx8Z1/qZsbElWYF8I4YzSjiKJfYVfj9SGBUKR
-	Fglgv8vjzGlMPdEHtP/MjruZm6uZoD5RCCWi2IBPFWjRtNzgsGlEt1VwuQeI4gmRMhU0WUoOX0M
-	MpokcUdPn+3siMF01LFPLV
-X-Received: by 2002:a05:6402:1cc2:b0:6c3:7819:da0f with SMTP id
- 4fb4d7f45d1cf-6c3c5ed24a0mr1807023a12.23.1797188297743; Sun, 13 Dec 2026
- 10:58:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=Xn3oGTvV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:In-Reply-To:References;
+	bh=78NzWPTW1lxyA4brbT4a4UKG2mmIwDtJ5lRJKqcOOgQ=; b=Xn3oGTvVjny5KurBZD5mBcfM0n
+	w8uyBM3zkKTIRH7V8IaKH0erwuYBzzz+JDqcXxdRY6enm7Xr2748SzW6MyJuroCVi3V0+LxzASDaO
+	mV7/d7AqLjHIGJtsN9+mvNd7fLh+2tMgeuO0Evkh9NEdLNwFooGHdu9KrE6w3ItZatd5gK2APFwN2
+	l8+fQ5i67ina7yY6PTme4VsQR8srzmnCjqxuQdS7lKhb6MipbaHfvaIpYnM+cA/d6nnQtJ1rwclGv
+	w3k9g6KVixiq508Y0Gml2v2IuHeidkK0qSgN8ES2HfGZmUe/EpW1cuUmrbJhXWGl5lfmcBDzKQs2o
+	FYi0KAcQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org
+Cc: heiko@sntech.de,
+	linux-rockchip@lists.infradead.org,
+	ejona86@gmail.com,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	sallysocial-int@yahoo.com,
+	diederik@cknow-tech.com,
+	sebastian.reichel@collabora.com,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH] mfd: rk8xx: Move the poweroff handler before efi_power_off
+Date: Sun, 13 Dec 2026 20:02:40 +0100
+Message-ID: <20261213190240.3476278-1-heiko@sntech.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,31 +66,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213161447.3225155-1-lee@kernel.org> <20261213161447.3225155-5-lee@kernel.org>
-In-Reply-To: <20261213161447.3225155-5-lee@kernel.org>
-From: Muhammad Bilal <meatuni001@gmail.com>
-Date: Sun, 13 Dec 2026 23:58:06 +0500
-X-Gm-Features: Aa3M54of3yJFI_GqSWjFzZdxdhZnSecVn9zWGM3miPe1aj2EjFjyPGBEVmp4DUA
-Message-ID: <CADqcGBkFxApc2P82616un276zd4eAE4AF9u2+pG1fAKnzH4OFg@mail.gmail.com>
-Subject: Re: [PATCH v2 04/10] platform/x86: hp-bioscfg: Avoid integer overflow
- in audit_log_entries_show()
-To: Lee Jones <lee@kernel.org>
-Cc: Jorge Lopez <jorge.lopez2@hp.com>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> -       if (count * LOG_ENTRY_SIZE > PAGE_SIZE)
-> +       if (count > PAGE_SIZE / LOG_ENTRY_SIZE)
->                 return -EIO;
+The RK8xx PMICs are specific to Rockchip platform designs and Rockchip
+platforms released so far do not provide firmware-based poweroff
+functionality in trusted-firmware-a or any other firmware-parts.
 
-LOG_MAX_ENTRIES is 254, and the WMI entry numbers are documented as 1..254.
-On a 4 KiB system this check still admits counts of 255 and 256; at
-256, i + 1 wraps when stored in audit_log_buffer[0].
-Suggestion: also bound the firmware count by LOG_MAX_ENTRIES.
-The division check protects the sysfs buffer; this would enforce the
-supported entry range.
+On ARM64 platforms the EFI driver will always register its power-off
+handler if firmware simply reports that efi_runtime_services are
+available. Having basic EFI support i.e. from U-Boot helps of course
+for things like booting generic images.
 
-Muhammad
+So with the current status, if EFI is enabled in U-Boot, efi_power_off
+will run before the rk8xx-based power-off, preventing actual power-off
+and instead the system will just spin in the final empty psci_power_off
+call to TF-A.
+
+In commit d40908f2621e ("efi: Fix efi_power_off() not being run before
+acpi_power_off() when necessary") the EFI firmware-driver already solved
+a similar problem with acpi-power-off and simply set the EFI poweroff
+handler to SYS_OFF_PRIO_FIRMWARE + 1 .
+
+So while not the most classy solution, use the same mechanism to move
+in front of efi_power_off, by setting the rk8xx priority to
+SYS_OFF_PRIO_FIRMWARE + 2 .
+
+The rk8xx poweroff handler is conditional on the system-power-controller
+property and if set we can be very certain that "we" are supposed to be
+in control of the system power-off.
+
+If future firmware variants want to do power-off-handling themself, we
+should simply expect that the devicetree handed to the kernel does not
+contain the system-power-controller property.
+
+Fixes: 128115b520c6 ("mfd: rk8xx: Register poweroff handler in atomic phase")
+Cc: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev
+Closes: https://lore.kernel.org/regressions/065715c1d0a40709680e50b84bb62803a34da4fb.camel@yahoo.com/
+Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+---
+ drivers/mfd/rk8xx-core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
+index 058cd4ed671a..5c2af8ddf97b 100644
+--- a/drivers/mfd/rk8xx-core.c
++++ b/drivers/mfd/rk8xx-core.c
+@@ -875,7 +875,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
+ 	if (device_property_read_bool(dev, "system-power-controller") ||
+ 	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
+ 		ret = devm_register_sys_off_handler(dev,
+-				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
++				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_FIRMWARE + 2,
+ 				    &rk808_power_off, rk808);
+ 		if (ret)
+ 			return dev_err_probe(dev, ret,
+-- 
+2.53.0
+
