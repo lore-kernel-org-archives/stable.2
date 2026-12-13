@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797180141;
-	b=CsCOmX+S30ucxOOhmHle6Qw89Li2bRWYDzU0UVXPONSUB3sH77Ik8SZ+bOvbUXEaLMkp
-	 NlQpc0dA633R5sJW0WOHKMornmiTgJ+httpXipHiFcCaZ6/oGKKvdE9GjNtz/J8QRRru+
-	 +nsV3yfaB6n0Nu9WhnY79Hzq+yQvYEcXffxfWDOYweNriznHP7RE+d9buZqXWaJB2dVxF
-	 BRUvu23qF2GtAX+C5vsyWEYkLWVXCSyA00confK3lbe+W7sEV4YMRCXQRH5rUP+qVW0BO
-	 sNIBydM2/mstl+5iYFEQQF4xgqv3rEUAMz/IO26otUs+/X/UVTu4SPZuJTo3GkP+cnA==
+	t=1797180148;
+	b=Sl74G/+skOEcSS8obYvzWRTJoAErea8j/ESkSed5jtUt9FZlzDa3sV7BZpInQ4Y7ldMX
+	 5EYxDKAYcWW8QignHCuZwcHo1nLMEE4CUcT715JUIz7TjwTHGBwI/E5DK3phQzJ85EvHi
+	 fABWkjzdnXLHXjHdarWFLXqzi+W5l0kS0U6JD58+W9rpphKTIEA5G5jxep8oUOdOkp44M
+	 7ve3yGnIj/BofndcaA2wIFYwj31fjRY4zONRzcpARK4xEIF9V6PngkqUJJJOtmj3jVloL
+	 CPbZRZCkAIbcw4YkrwXQ4qWSYCWIrqhVfTlawx+8WUMNM/cx9myLTdc1s3ocXvoieWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797180141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797180148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
-	b=YbaMDUCByzNx9Cdkdy6n3QmU6lFHAiMAnOTTQtO0Zaly1sNDghMBZGeI+aQjZo8RysMf
-	 s9mNwFu69okGyS+QTUVVjii5hGZ0O71No2PF68Rmkx3qJwTt7X+qWBifVcpHeUXE6h21X
-	 xM4GbmUuTVZFBthQbsGIZZqSAekHmXzT76jwey39mecpUP7V8NgVY135MtFyqFa44KHhs
-	 y1tlQYEXyT1tLrRNeVR+kIKWyn1W6qxP18LKzWtCurpaGC1VDmBQMJpA0eIwU8Ng0A1S3
-	 MlIQhwUq6SAmLCfuHPoUmCEp4p8C8m8L4fY6U0kagykzLAQNd6AjtDg7P49ZfsTJk2w==
+	bh=PAH7di4e6mtqHlGSC4A4os3x8G0qcijNf4xNJOCOOQs=;
+	b=4I64ANfSsypNfPCvzyjBdk1s44XuvvX2HjuHbRwoP2g20sPHtvFAxm/paXQ7R+ke76hC
+	 gGYeqEcJ41RAF+R1WB5eqwNuTwoO7pgGTzigVJBhZkC0GD81IuyCKsVhwsUNo54389sXM
+	 W84etg+vDinvw8RasXp0ZvuWTNv+qJSqeks9ABm6bwvc3FExmjDXMP+oIUcvB3tXnVkbC
+	 MsqtRtUEp2rpJmk1rjW7/qT1zx6YZ6+HBtA/om/u+z1A8h66Wywce2MyrvJQy1rgFpVUx
+	 dA3ILMVhR2QtoF+rFBgB1oNMB7U9cIXqac+BpapSRqOE0mp7HyhCn529t5SybfNo7tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSqB5P9s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEB0606A329;
-	Sun, 13 Dec 2026 16:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF82F606A32F;
+	Sun, 13 Dec 2026 16:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwwlR8CH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A369E1F00936;
-	Sun, 13 Dec 2026 16:42:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSqB5P9s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C0F1F01563;
+	Sun, 13 Dec 2026 16:42:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797180141;
-	bh=GlMXzj8d9Jf04a/V/6chI/JrgLvNzH56vaMmP3lGjDU=;
+	s=k20260515; t=1797180148;
+	bh=PAH7di4e6mtqHlGSC4A4os3x8G0qcijNf4xNJOCOOQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BwwlR8CHq6eNcfMxaibovV9SMUMJ0Dy7MeimKMLM2irQAfUwE2oV84hyBjgJW0t45
-	 mk9y6SoO+5qrf/y9K4edRpof+PVqh6V00i3Nlh5MKrsi6meOY9Eipiyz+Up563i85G
-	 7KzGNOQq1ZUAzDY/RbJYiiZD8QFprNACCcl5kQreVjQi/hD3j1k+/CmZjGq7HbRDbv
-	 ZaQkqNAntjlIsn33z3pnIbqnnAXQbDO1tvcKqcxL2jv4hnvudx3KTqR5oEPfqmA98j
-	 D309T3LwFvYVXw8wS8UXrzMFPlpyZ5HUEDfF84Rv+uO6uFAEwiDvPagMXDpUl/vX7L
-	 SxcTgDZJrpPwA==
+	b=CSqB5P9sFD4t9LsfL6DgzKU9+LbOyeBB2syvy8eB4O692iJM1OwNYrr/BXW2MKmoh
+	 lHrTtr4mmQo6UsypqIgLagJ5f8D1BW8HQJ87XbCecg9jWlykfAol0I8FZQwP2+m0T0
+	 yl6xRtvqQiMRWRTTrLc1l4MZX3EGm3LyV2mk94goHjsG8fr3CAIAgJc9le2xjwlXfo
+	 TJVoInNsn1/cDg4n2JfL6fLzvBHqVAPlBiYyqt693hPpIbpNdbHhD0Gr4FMy66+8zQ
+	 utnx29S3f64rGPoO87cIvJcerz1a8Iv5a636S0RjdCRaVT+63+6+VzJPenuSiS5U0L
+	 gDMidXCJkLp/A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-Date: Sun, 13 Dec 2026 16:40:31 +0000
-Message-ID: <20261213164134.3360665-5-lee@kernel.org>
+Subject: [PATCH v3 5/9] gpiolib: Avoid undersized array bitmap in set fastpath
+Date: Sun, 13 Dec 2026 16:40:32 +0000
+Message-ID: <20261213164134.3360665-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213164134.3360665-1-lee@kernel.org>
 References: <20261213164134.3360665-1-lee@kernel.org>
@@ -67,54 +64,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
-fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
-directly when the parent pinctrl node or device cannot be found,
-skipping the fail label that calls gpiochip_remove().
+gpiod_set_array_value_complex() passes the caller's value_bitmap
+directly to gpiochip_set_multiple() whenever array_size <=
+array_info->size.  When the GPIO chip spans more unsigned long words
+than value_bitmap (BITS_TO_LONGS(gdev->ngpio) >
+BITS_TO_LONGS(array_size)), drivers operating across gc->ngpio bits
+read past the end of value_bitmap.
 
-Jump to the fail label on both error paths so the GPIO chip is properly
-unregistered on probe failure.
+Extract the fastpath validation into a shared
+gpio_array_fastpath_valid() helper that checks all five conditions,
+including BITS_TO_LONGS(array_info->gdev->ngpio) <=
+BITS_TO_LONGS(array_size), and use it in both
+gpiod_get_array_value_complex() and gpiod_set_array_value_complex().
 
-Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
-Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
+Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
+Closes: https://sashiko.dev/#/bug/linux-9966f9bb-49bb-49d3-b955-762062db0725
 Cc: stable@vger.kernel.org
-Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Fold Reviewed-by from Linus Walleij
- - Rebase onto latest linux-next
+ - Extract fastpath validation into a shared gpio_array_fastpath_valid()
+   helper used by both gpiod_get_array_value_complex() and
+   gpiod_set_array_value_complex(), as suggested by Bartosz Golaszewski
 
- drivers/gpio/gpio-rockchip.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/gpio/gpiolib.c | 46 ++++++++++++++++++++++++++----------------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 25e46f5af8bb..1502661ad162 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
- 		struct device_node *pctlnp = of_get_parent(bank->of_node);
- 		struct pinctrl_dev *pctldev = NULL;
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 972d1efd36af..c05a9e9b8d84 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -3565,6 +3565,33 @@ static bool gpio_device_chip_cmp(struct gpio_device *gdev, struct gpio_chip *gc)
+ 	return gc == srcu_dereference(gdev->chip, &gdev->srcu);
+ }
  
--		if (!pctlnp)
--			return -ENODATA;
-+		if (!pctlnp) {
-+			ret = -ENODATA;
-+			goto fail;
-+		}
++/*
++ * Validate array_info against desc_array and its size.
++ * It should immediately follow desc_array if both
++ * have been obtained from the same gpiod_get_array() call.
++ */
++static bool gpio_array_fastpath_valid(unsigned int array_size,
++				      struct gpio_desc **desc_array,
++				      struct gpio_array *array_info)
++{
++	if (!array_info)
++		return false;
++
++	if (array_info->desc != desc_array)
++		return false;
++
++	if (array_size > array_info->size)
++		return false;
++
++	if ((void *)array_info != desc_array + array_info->size)
++		return false;
++
++	if (BITS_TO_LONGS(array_info->gdev->ngpio) > BITS_TO_LONGS(array_size))
++		return false;
++
++	return true;
++}
++
+ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 				  unsigned int array_size,
+ 				  struct gpio_desc **desc_array,
+@@ -3574,15 +3601,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 	struct gpio_chip *gc;
+ 	int ret, i = 0;
  
- 		pctldev = of_pinctrl_get(pctlnp);
- 		of_node_put(pctlnp);
--		if (!pctldev)
--			return -ENODEV;
-+		if (!pctldev) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
+-	/*
+-	 * Validate array_info against desc_array and its size.
+-	 * It should immediately follow desc_array if both
+-	 * have been obtained from the same gpiod_get_array() call.
+-	 */
+-	if (array_info && array_info->desc == desc_array &&
+-	    array_size <= array_info->size &&
+-	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
+-	    (void *)array_info == desc_array + array_info->size) {
++	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
+ 		if (!can_sleep)
+ 			WARN_ON(array_info->gdev->can_sleep);
  
- 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
- 					     bank->pin_base, bank->nr_pins);
+@@ -3914,14 +3933,7 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
+ 	struct gpio_chip *gc;
+ 	int i = 0, ret = 0;
+ 
+-	/*
+-	 * Validate array_info against desc_array and its size.
+-	 * It should immediately follow desc_array if both
+-	 * have been obtained from the same gpiod_get_array() call.
+-	 */
+-	if (array_info && array_info->desc == desc_array &&
+-	    array_size <= array_info->size &&
+-	    (void *)array_info == desc_array + array_info->size) {
++	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
+ 		if (!can_sleep)
+ 			WARN_ON(array_info->gdev->can_sleep);
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
