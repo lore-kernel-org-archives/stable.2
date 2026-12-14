@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239276;
-	b=4N5qE968sNBtlQb37z+MkUwfiYe7qR+VkTA7sF2D5jRfin6jVqtu+XHJ4+V7xYsXBqqf
-	 STp+I+04xPbXUmXGIUVZHCRxRAqLRxfr7xyH/xE/5M765Q+3tK9Q7AQH/9ouo6h9Y4Rnu
-	 FuQjDHgD8bxXDarZY8/XpNgN2XoJqlymbD5Y1kLk0b1OD2mQcgLyGWo1lh5OWrF/Ibvae
-	 XX/iRLWxbY1T4NYO6hIpOp9KHE/+33sCZ80EnnlYlMOnONzaLaTd6dYN+dc8ag4tIgzuL
-	 EqxcmvoV7CeL8X7Q4hkMvrWRUjNwLaPwEIg8t5qNmkb937d9kL3P/cXD19BeL18lZYg==
+	b=sPsl8rAYs/oNo70sBU0UTA6Rm6cbgJp8h3MucpsZYr551EpzVCpVOQkJ/t3aERgbqOid
+	 RzrPBMPD3+A/CjXyDxQNgWQot0gVlttjdz3i/zJE3/BRTvk4yky63BEPOeVXyb0xg8P3N
+	 MVIvp+Z09sI6QKFaHvtp11yGA7CjP4RX+bl1by5S2/jJHjKR9LEFnNy2qYLfo2Qm0+iPp
+	 QjhQNH/2m6x0atjcGxyvk+HPE0ka/SYe9Ke61n5Ngkk/jAXQ2UBoWdCpKnA2kCShuPEuc
+	 jdX8AR8qsetdzAU9opp1agWjmNBbOaJ/Oz8z0LordXh2tOmtEAGwCHphQ49mNrtgEfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tQIcLfwXuSlpjOO8SsVlnaIRatzbBZSWt/b9BQL8/TA=;
-	b=ruBlE4Aph7HllbaykS1k6O32HFIQSXCHx7RNKs4cUwZ3g5wCLgMpTGvj7gNHFiarzfzw
-	 SAIT6A7taRsKuU4OmGrC5jZqQIJZLtSX8PUMjiPEH0a6r5kzmQLodWwhEcJGzEUbwLp3A
-	 UGqHObqM0O+BMKjCQo0dBWS3DNY5FXumPZ2tXUTdDV+Lskm0sGGCTIZSw35CFJYPcutHn
-	 3VQSr/rhLSYIVBRJLZSv+WfZO5L2t4fStTnakNuqi2ZO2xCZRHy9RWdu9TrRYv/ZxqdJg
-	 1k4YHEf6GdXc3fIZQUTUvQC6BcMKTny+V5GQEkeLC8gGMU1HcWnw+YYRcmFSpHZSLHw==
+	bh=YRIzM1jHmDF91dlo2XwqZMO27/eLDXPE9WJYstozruQ=;
+	b=3Z4ApnhPE8nNBwlyNkBHVTGsB5/FuXJD+vVU+vJQd1vD7C1/1Gw6USMimUsX/bg4pKXE
+	 +MFdHwMrihk42kT+0UfeGrPcV2UKB71dfiIbBm7h6cVKes+g3lAbjTzyDGsAw1vkKgExr
+	 95t5B+0ZTomTlqfG8qRJ3rVnX9LSojHY/yvsYJqYrO6TMaEc8HfogADt2AWSRmeWUPI+0
+	 FR+np+RyyCumwEADjcXbFQPHo/4Etlrghiqp7UnNcSoUQPw8YupVPusdWLPVFm2yPA9ir
+	 oj14qdiRUW2vDzo4/ginw/kUQtiT0goPKFQH2nQXnGY/wQFrLgPdNAq2EDjIcPxLo9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlB4qu4q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mdlty7HB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431C1606B5A9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE72606A6AC;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlB4qu4q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838531F01801;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mdlty7HB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BF6C1F01806;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=tQIcLfwXuSlpjOO8SsVlnaIRatzbBZSWt/b9BQL8/TA=;
+	bh=YRIzM1jHmDF91dlo2XwqZMO27/eLDXPE9WJYstozruQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OlB4qu4qZ6g49f/G59SuX7bSClWfYaXltx/gfIEzBc/o4x1TlCSGm7TVTpeWUpCTm
-	 /YP3A4ldRXdL73kw+FbJHHAa/kYk8XDcHFTd06pF6dAytUKkT0H8yTIHGuRVIhH7sz
-	 WcCXDbf0Bdr+q5Ylr+O6EthI5VpeC7dWtqsJL4g21U9i3BNMW4hohFpQL56JTt6ZXa
-	 FvqQEYu7CzbbRUK+mLDUGpyb8PLf+QYxZmSXb4QwuF3uFZmd1MmvPb+rLtjvmN9YCo
-	 1lSgAg1/7J2griKL1AXp/hS4zPElanNcx6TmS0eAzj43IQH4s2uwtb+vFkgwVe6zt9
-	 766BY6o5nVQaQ==
+	b=Mdlty7HBRz8RgLUkhUWaY4jTLjLcnOglfQj5V9iQBS7WUjwkbDKtwirxe5Hg1KA0p
+	 OZKcUufarG370LNIqQtEqP0181rn/fYwrpRzHur1wtX1PZiZSPlq0OJRuuN/osGvLX
+	 ygvkv4YdN44vlVr7m44UKgamxnZ0QqHL9SNeRI8aBPStf7FxRckTVnpclySh6zcAl3
+	 Mkg13RyKFFCt1hs3UmlpQ8Yfvdb2lAt+gNzdEWA+DiUPa8563z9INecAX+NiI8uXg/
+	 BO9Qnb3/5lFtsONhIe8JJdBK65HUDK+OKz+zxnMsDBXkB1SuBIwZx6qjeNDreet6BB
+	 OBBOAqtwg7q9w==
 Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Jochen Friedrich <jochen@scram.de>, stable@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	Andi Shyti <andi.shyti@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] i2c: cpm: request the IRQ after mapping the registers
-Message-ID: <20261214-dolphin-of-subtle-glee-04135d@quoll>
-References: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>
+Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
+ enable
+Message-ID: <20261214-loyal-augmented-wren-af3fda@quoll>
+References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,22 +61,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
+In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:25 +0800, Yuanfu Xie wrote:
-> cpm_i2c_setup() enables the interrupt before cpm->i2c_reg is assigned,
-> and the handler dereferences that pointer.  Move request_irq() after
-> the register setup.
+On Sun, 13 Dec 2026 16:21:34 +0800, Yuanfu Xie wrote:
+> The IRQ is requested before the clock is enabled and before the
+> completion is initialized, so the handler can read the ISR register
+> with the clock off and complete an uninitialized completion.  Move the
+> IRQ request after devm_clk_get_enabled() and init_completion() next to
+> spin_lock_init().
 > 
-> Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Request the I2C interrupt after the register mappings are initialized.
+> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
 > ---
->  drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
->  1 file changed, 9 insertions(+), 14 deletions(-)
+>  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
