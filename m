@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278972;
-	b=UwJp21qZ1z6DKG1TzQtvJAXPTAqTdSXAWvdDGfml33v2m8inTYYzPBpodMvUBloscB8t
-	 Y46rPqy9XJ8018a0qj3aXN88WeL1xbcEhIXGJNiiEy4gHaCPMGg7SSQ9XEKvgsmJcK5p3
-	 3wCZzQteIDSmoONUlfuRLPJo1O4iWkhEOf4WJHkNexmAdGnPLwKv/iQUN4pDKeQaHkDxh
-	 WKcY1Qiw6rJWW0kVjszHKCWwZcl31yjsljILbtIFK/ElkQCni1hF1+RGuNV1z9jdZbEjW
-	 CW26GFbH4PKDFBvE+yZITKSNgmmyUZgemwiR3Di2S4lqsJ4MQUjpm3CjnaEEGxxg8HQ==
+	t=1797278973;
+	b=xq6mUsQF/IM+TdBxqEAwQrb/LSbyUnia2/AjdD648R50t35kSeluxyvnsxbaDQS7mGMp
+	 zLZRxHjpepDr5zuTyK3yxbtrs1pFPeNzH9U2eB3SfCuYBVq2AQjkUkJe/gndyuR0MUh2w
+	 TCVRtVQVJPedOlTllJKjzW9Lv+1kRq46ux0bzfZDWY1Da/NuCNW7yewBVvczs5v5//oyl
+	 Nc5+13GfVcTRr5aE1v5zTzjaKUXqm85/2S/ctMwZUBS9DwssfyDsxte3PfumJfV2Yxwt9
+	 xd4/OVLYZUoN9ies1YYMn/DL0Qd2EdIPWpgwu7yQeaIpZEZnF2nw8w1+ftbpL8IS1lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278973;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=73E6bbUDrqDEnlT1b/dtNmBAmBLiVkO4n0CeC0aNBFs=;
-	b=Hb6EDOtV5E8iZ16PsyV3rMCBDOD9IXGtlbZpj5ZehD8rko+4OT1wLB5KH9c3Ko0c4uf3
-	 B661vqpiqQlc2bk3gvjn1BpNdQIJauZmrmUQ70edsR1m3CMdhJbOCBtNYMsqVolZf9f44
-	 Xf/etnJECZu4u2PMJ1TEEMXhJXOXQbMTIx8TiBKVXenhvZYB81WWw6ocGiDA/Hiz3laFE
-	 WwYWBIx6aprMpH/dnUuI2qVUqEK92/TtHvZcDH1Z8mB8OTTXuHXq8Ptlq24p60+YeuXAD
-	 cuaAFuaA5OgiAB2omBwJfM5dt/UrAYz2g8lPn1lf4r99gEiyr7TX7d+fDG0LyC7sbZg==
+	bh=+lKls4rWDc8Ys0LPWaWgcMJLDeZqpKdVh3usmH94zlk=;
+	b=kLikdiX2MwLUJ758ofQspGiwt4UvRsffzTTofiF3vAHFUzvP3n6Xi0dEKMEFEmTMWcEr
+	 jwZMOeaafV/IOzGYX2roOdW0FPDh8s4EN64eQi/Z6SoyNX8Uq9/41V0TmSU37Na3vUa9a
+	 JOG2XDupm1Xlrhw/BTNIWZap4LcMlcXFOPphsIVqwkgRICIp7+bUhnHrrHg0RCP2stu/+
+	 X6/GdxCkq2AtP3yTKlxhzbqRGeYVC8bipwJOQA2t9b5YUJgLiPE2RHqa3kmBExe/ui7/X
+	 qqDd6DtNOWeVfHlQnJrspI8zKzMRDLRg83fhK93Aa2sUENgE3PKGh8TAjNZ+/VbgKUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvNuTzMZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPMaDbA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F810606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5DF606A31D;
+	Mon, 14 Dec 2026 20:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvNuTzMZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452881F00936;
-	Mon, 14 Dec 2026 20:09:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNPMaDbA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69E271F01564;
+	Mon, 14 Dec 2026 20:09:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278972;
-	bh=73E6bbUDrqDEnlT1b/dtNmBAmBLiVkO4n0CeC0aNBFs=;
+	s=k20260515; t=1797278973;
+	bh=+lKls4rWDc8Ys0LPWaWgcMJLDeZqpKdVh3usmH94zlk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JvNuTzMZ9n2nK7uRSnLJ2iYhNhOf0mBIC2rqiRGKDJ4/XEqkWEF2SgmRHepvnC6Zx
-	 ZfKtN81oK6+1TdJjfAvqUZ3fRnFug2g/yjXjDd6inM3GUJwMQzzJhytSQ5tuBiWDFC
-	 HWR7j6zZP+K2wHYhYsW9OL9VvmVInkiR7pXW7O9Wp+ah/Fsmi18mCdM+TjczMpMHBM
-	 YROIpIlg9OI0ZKHN1govKp20iGkkEfAo7R477H31S/C70qm87KUOUP5vACt7acOz1s
-	 ust7oCAJQjRZnepDzzAp7DYzDTfD6w89q64c+5/9s+rdoEGjiJNYgIMcQKlZZ9+Z1+
-	 X9nTJUREsZoTg==
+	b=cNPMaDbAHSw/0gv9YWe6ra++HFiSELu65Zgewahp9TqcuCuxxsXFjJry9K5i+ClrD
+	 N2NKxH/Pi+tBjZdqukph3TORNQ4RbIfGFTttc4glPuG+BrZP09XK2oxcC0SKHj4fn1
+	 ZP0xgxYG9ZWIyNY0RtVtjhMUVE9viJVhbC9nTsvRBPr9ETvh931pIEMxvZjcovJP6e
+	 Kl4H1/m9/GO8cQmmtCurQw6w/Mbw8f/VKkWnRPWjjA2YvpItCzJfSycYg1pKxdcatV
+	 RjBl3S1fxNNyUiqvgGKGr1DBeBZT4P3YOVPYmfLCTYnFLspO+hkb4xHijaoNuu55lJ
+	 19BuxiRJFy85g==
 From: Sasha Levin <sashal@kernel.org>
-To: Gyokhan Kochmarla <gyokhan@amazon.de>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	linux-mm@kvack.org,
-	Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH 6.18.y 0/2] mm/execmem: keep the ROX cache huge-page only
-Date: Mon, 14 Dec 2026 15:09:13 -0500
-Message-ID: <2026-12-14-1-daily-reply-0012@kernel.org>
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Kuba Piecuch <jpiecuch@google.com>
+Subject: Re: [PATCH 6.18.y] sched_ext: Drop unlocked scx_rq_clock_invalidate() from scx_root_disable()
+Date: Mon, 14 Dec 2026 15:09:14 -0500
+Message-ID: <2026-12-14-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayAQZp8EDf1S1dne@kernel.org>
-References: <ayAQZp8EDf1S1dne@kernel.org>
+In-Reply-To: <20261214142726.3217537-1-jpiecuch@google.com>
+References: <20261214142726.3217537-1-jpiecuch@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,9 +67,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> scx_root_disable() invalidates each rq's clock before taking the rq lock.
 
-With Mike's ack, queued for 6.18, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
