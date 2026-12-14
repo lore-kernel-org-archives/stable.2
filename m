@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271932;
-	b=IxuV9yF5WCwKI04UunLaDj41aI0FvE4I94XwBDmnRz5hBLCK1yIlIEllMH1szv/vlysD
-	 lVaai0AfMSk3U/+kvnnr6v+rwF+D6DAvmbJLD2l0yewW7XJ9lC3thRtGbGi48rpXXVapy
-	 DH3cLhm20dse5Sl5f1A2T2Nwx3Ldl0RzZpKT6+SVVEJM7wXkf69RalUFsCHOc21zztBSL
-	 6JWyLVS2233iHoVwIU4zayaAFQHDo4yusjRwO3KgacsT26uolS2A18RsJJWipU15Fqeve
-	 WidefUl45ZF6wXJ1euLuOO9oIj8rql/o8twi3npPdt/FXfHDxf+R2FhQX6hWtBOra7Q==
+	t=1797271940;
+	b=NePMFBS7nxxXmiv4RIDPQ4KEASR6VZbvOuNcC4YZ/PJUBq+ys4SYES3TXl4qpyVnkCM1
+	 BOyRuOs4UG030QURMlknbRLHnkXgoTsQ/8nv2XiMXeRtvkXUlws4eQzNz56pG8MDLMEnX
+	 jp0tfd3K4cgDm2eIKPEMaGPkhFESMqt5iG7qMrGFVICXRo7DyJWC69sDrRbCwLeJOln3A
+	 PIKpvpBGQ8KfgXl8tQOVCDkKR0jEWNzv6AiHGgGsVdLFw40Gqbs7tty2wqOHi0YR4OBvs
+	 HEd0mfNhjQ1PYBCj+Lu34neQSboSnYX6CgkXEPJtywTVSeYPUiFo2USyi4GiBv+XiOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271940;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
-	b=Q0Osa9nY0dt2pCprDUsw9WFSZXgyF/WaktpYu6jyZ2qIh/iRcG7PQfcXUg9BIgfEOMnw
-	 PAzQgHQKX4i81LfTBPO3KqLS2I6Nt5f1hWMJWxTbJtG674mVKEcSmOZSmlSh5YA0W1wIb
-	 8QcVj1Q6aIXEUv9h10PEhNb5fa72BBtD8K2apkdBXFi8Nv4QdrmlDrxNztnNpCA8jbwln
-	 RVZRQAF52fpP8uKaT39CMHoWJwLL/d4weQgoj4CJnc1LIGpGPRF7CNGvo31PYSF3Q+t5Y
-	 IlQEv3nPe3OxQrwnK2O8LRKhFNR3+wNLlZiV+AcpMw+Jc8ctGsNg7NrT93Q31ajPyUA==
+	bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
+	b=W3VeulEyG2aYU/YXAbVxp8428xY8F8F7H6kTMJjPTgxN+LxdM88VwCpgvix3KocjnMLt
+	 BpjI0qkcGHx1tfG1cX1ewNzzp9psDR7qLO909/+8z+DSI1EpM5oui9Wvx+hE4RwcEg0c4
+	 W3Z3c5mC+3NdAMMFsp+AJpk5HppuvyQhQSyLLsKe1icXX2iZt8l0+EoyGlwt7muxaP1JV
+	 GLHsqSA4g9aJM9h+BrNxhrD8lbqPYMjIZGuK1W4fpfdUBp4yRHjsL5ubmzVgrhpIrGsNX
+	 lXwuEfYJmovKP/rPRUpJ3Q2JVkrGRjCe2feztrVzcyavo1jt4DOyugt8XTehjY9yOLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jwEgoDSB;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HqoAlnc6;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25530606A322
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25530606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553B8606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553B8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jwEgoDSB
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c734afb8deso4820574b6e.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HqoAlnc6
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso6694015eec.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271931; x=1797876731; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797271939; x=1797876739; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
-        b=jwEgoDSBTaeZNXIAsvnqe/sEPtQ1HIq6qwtJyXAc92OIvPh6xDp+WzY0sT18A7mrX0
-         EnG9qNk038adh1xMdPAjarpO+xWJZZ0bLU/fc0Ms+wQd+8F/GHOjDdrGqhF/MEUqnD8C
-         f7c+iLCIFmySTU8Yc79J3kEFMNGmvfhblqFdh4gaCIKhnc6wm9NcYHYlqhARNzkYxzP2
-         urYMg3XxHE7CwbPyHb18KEaOMqNhJRo/DsjikZx5+rmjkFtiLq0tFkr/06OqWSLXsVDl
-         tF3wGA6nAMxYWVg9xl/tb+lp5bYpccM5B8icEu/XPzs9KraaHw49dJ0+MqKjt5SZWwsC
-         g60w==
+        bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
+        b=HqoAlnc6yy4uOh2q4D3j3PpB9qxVwBGYhzgC7McD1Vf0yKDeMB3+Hrra1NLmIRcGqN
+         SDtwCHpGlrOg7NmVcoDKpvfbQTc07pSQyyuJCHgKpgexfqHJ4efRYNrzgB3b+UTq1Zbi
+         hYPzLMHpC5e8dlKo2FAwjC6dpfbv4xDYUMiAJ0tgDFmFLaSBtUGSU90QCEIvgCPFVbf0
+         4ZZBTUqjBzHFVHv6V/4cA+f6ET9AI/dXx64da1ws2c75MbEBJDCLb3ZkbS/JvmeVHEDc
+         0wwg4EyPpMgPa97W4r5aD8t+d/+iT1XvPauqknU5gPBR0l4sgz+4F7j+rBn9Hw6hpwD9
+         VcBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271931; x=1797876731;
+        d=1e100.net; s=20260707; t=1797271939; x=1797876739;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1P7aaYrR6PfPOyQOAu4WgDuBDsx5D0aQqZRKQ7OzZnI=;
-        b=PLcRQHmDNhFpJbGq5AxIaWtKUQgMGnZ7IxBsW2EW/sBk79/CrSuNyXoAxvWLUkUcYK
-         IelT1Xm0ZHDJ+y6hEq2Kwtz8jQDYrk4+/2hPwP3D7Y6r36i5bj2+L1iDQGpE+BKcazj5
-         Jup0JOSECmitk8BrIK9DE3nYx5TPdoIGeU5HAR0Qic9V7Y/YITGsnhNBaGlvDe3NcfNv
-         XEE7GTvamdC/awCGt6RjLH6UgKbdJvATtKO9l6CgX2snPOAhc2C+hQs9ws01cQQZ1bDa
-         Y1rS3Umz2NqkV2Qq3dEIlgTIyH6+eGBnip2mkZsh+ykudFU87OSLgja9FQ6qVZqVY0Xb
-         /Z1w==
-X-Forwarded-Encrypted: i=1; AL+hErEjzfpqpqZwqxn5/I35ab4qGax5v+73a+nxuZFlFhuexU4QAXxdP4QKZKd7vvjZlTHFzBzEZ5k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8p6balSczTuAkF0l+ZdybiakogjLf3EzAgzH2BoLfFIWnJdbAc
-	AcwqPdFuQYiUzrxWKU9bZ43pIbythEw7msqIdszxaxllGN1xCsVz7TPAcROdf9Q9ytSeMUhs+VZ
-	zqmJ46fw2gQ==
-X-Received: from oijn3.prod.google.com ([2002:a05:6808:a03:b0:56e:1052:7268])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6809:2747:10b0:580:3907:6d20
- with SMTP id 5614622812f47-580390794efmr239431b6e.65.1797271930575; Mon, 14
- Dec 2026 10:12:10 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:01 -0800
+        bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
+        b=sxn3f4m4MxuOW09Oi3pwJiCoVDCF861S7NKPukkUrzcvKE2onhQnnq+ca6s9leZwCg
+         pzeCXo0qLzOw8BE0dbp5ms+Jc/vCp7eEL3fWFWgSAxXBKs7BwfqCWraM4iuspg7/ZDKY
+         8qIA30g0D1qzot7NBo8pF3wUuD47y3u5Js/f2E5QFITXv5daBQ82ytlVKG+13TYXe7sp
+         DRbiULWhEv+zw/p666TcwyYlVrexxK9ZWIIWpkg2QONG55wA5PBWVySP3W0+uGWIXBLF
+         eFV+RFBsE000nFvSXz/iGiSYvbvIBFVZ+jcjYrFR3fC1TNYbOCR22jTEXbE54iDqk5Pl
+         h4yg==
+X-Forwarded-Encrypted: i=1; AL+hErFdisTT9Bf0q9RuFMx2zHQrYMkKC8O4llafPRoI7nJ5QQpGDsrUJJ2FwEFaRw43WiRRaRDDn8c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zo5EwvKLU916fjx1w0heEsLlN3A5zqxc4av9kAp3OOqUJu29z
+	oV75jOv8hpSsWsKJuw5yeoHccs5nHc0B5Gh/rrFzhSOIzKNck6Mhki9l6Jwkou4aYooPZ1Jfm2V
+	/Uxgfu1y5qw==
+X-Received: from dyu28.prod.google.com ([2002:a05:693c:811c:b0:387:55a8:cf49])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2152:b0:381:a3bb:f945
+ with SMTP id 5a478bee46e88-389f63830aamr10851738eec.22.1797271939011; Mon, 14
+ Dec 2026 10:12:19 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:11 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,58 +77,105 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181201.524090-1-irogers@google.com>
-Subject: [PATCH] pinctrl: mlxbf3: Return pin number from static pin table in mlxbf3_get_group_pins()
+Message-ID: <20261214181211.524793-1-irogers@google.com>
+Subject: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in static
+ clock descriptor table
 From: Ian Rogers <irogers@google.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Asmaa Mnebhi <asmaa@nvidia.com>, llvm@lists.linux.dev, linux-gpio@vger.kernel.org, 
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
+	Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, linux-sound@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-mlxbf3_get_group_pins() assigns `*pins = &selector;`, returning the
-address of the pass-by-value parameter `selector` on the stack. Once
-mlxbf3_get_group_pins() returns, pinctrl core callers (such as
-pinctrl_get_group_pins(), pinmux_enable_setting(),
-pinmux_disable_setting(), and debugfs) dereference a dangling stack
-pointer.
+aic32x4_register_clocks() writes the addresses of automatic-duration
+compound literals into the static global `aic32x4_clkdesc_array[0]` and
+`aic32x4_clkdesc_array[1]` entries. Once aic32x4_register_clocks()
+returns, those static global fields retain dangling pointers to its
+stack frame, and concurrent probes of multiple TLV320AIC32x4 codecs
+would also race modifying the shared global array.
 
-Point `*pins` to `&mlxbf3_pins[selector].number` in the static
-`mlxbf3_pins[]` table instead, which has static storage duration and
-matches the `0..MLXBF3_MAX_GPIO_PINS - 1` group selectors reported by
-mlxbf3_get_groups_count().
+Make `aic32x4_clkdesc_array` const and pass a local copy of each
+descriptor with local `pll_parents` and `clkin_parents` arrays into
+aic32x4_register_clk(). The CCF core copies `init.parent_names`
+synchronously during devm_clk_register(), so the stack arrays do not
+escape.
 
-Fixes: d11f932808dc ("pinctrl: mlxbf3: Add pinctrl driver support")
+Fixes: 514b044cba66 ("ASoC: tlv320aic32x4: Model PLL in CCF")
+Fixes: fd2df3aeafa4 ("ASoC: tlv320aic32x4: Model CODEC_CLKIN in CCF")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 Found by GCC 15.2 (-Wdangling-pointer=2) and Clang
-(-Wlifetime-safety-dangling) on an x86_64 allyesconfig build; Gemini
-helped audit the warning and draft the patch.
+(-Wlifetime-safety-dangling-global) on an x86_64 allyesconfig build;
+Gemini helped audit the warning and draft the patch.
 
-Reproduced in QEMU (x86_64) on an unmodified kernel with an ACPI SSDT
-declaring MLNXBF34:00: before the patch, reading
-/sys/kernel/debug/pinctrl/MLNXBF34:00-pinctrl-mlxbf3/pingroups read a
-clobbered stack value as the pin number (1730178665), triggered
-WARN_ON(!pname) in pinctrl_groups_show() (drivers/pinctrl/core.c:1843),
-and failed with -EINVAL; after the patch, all 56 pin groups dump cleanly
-with zero warnings (also verified under KASAN via a temporary KUnit test).
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
+calling aic32x4_register_clocks() with a mock MMIO regmap: before the
+patch, aic32x4_clkdesc_array[0..1].parent_names pointed into the dead
+stack frame (object_is_on_stack() == true) and was overwritten by
+subsequent stack frames; after the patch, the static const table remains
+intact with zero KASAN/UBSAN errors.
 
- drivers/pinctrl/pinctrl-mlxbf3.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/codecs/tlv320aic32x4-clk.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-mlxbf3.c b/drivers/pinctrl/pinctrl-mlxbf3.c
-index a58827488664..f112645049c4 100644
---- a/drivers/pinctrl/pinctrl-mlxbf3.c
-+++ b/drivers/pinctrl/pinctrl-mlxbf3.c
-@@ -138,7 +138,7 @@ static int mlxbf3_get_group_pins(struct pinctrl_dev *pctldev,
- 				 unsigned int *num_pins)
+diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
+index 9ab794de823f..6d82c00cd819 100644
+--- a/sound/soc/codecs/tlv320aic32x4-clk.c
++++ b/sound/soc/codecs/tlv320aic32x4-clk.c
+@@ -399,7 +399,7 @@ static const struct clk_ops aic32x4_bdiv_ops = {
+ 	.recalc_rate = clk_aic32x4_div_recalc_rate,
+ };
+ 
+-static struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
++static const struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
+ 	{
+ 		.name = "pll",
+ 		.parent_names =
+@@ -455,7 +455,7 @@ static struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
+ };
+ 
+ static struct clk *aic32x4_register_clk(struct device *dev,
+-					struct aic32x4_clkdesc *desc)
++					const struct aic32x4_clkdesc *desc)
  {
- 	/* return the dummy group for a single pin */
--	*pins = &selector;
-+	*pins = &mlxbf3_pins[selector].number;
- 	*num_pins = 1;
+ 	struct clk_aic32x4 *priv;
+ 	struct clk_init_data init = {};
+@@ -482,6 +482,10 @@ static struct clk *aic32x4_register_clk(struct device *dev,
+ 
+ int aic32x4_register_clocks(struct device *dev, const char *mclk_name)
+ {
++	const char * const pll_parents[] = { mclk_name, "bclk", "gpio", "din" };
++	const char * const clkin_parents[] = {
++		mclk_name, "bclk", "gpio", "pll"
++	};
+ 	int i;
+ 
+ 	/*
+@@ -490,13 +494,16 @@ int aic32x4_register_clocks(struct device *dev, const char *mclk_name)
+ 	 * by DT nodes so that the connections can be set up in configuration
+ 	 * rather than code.
+ 	 */
+-	aic32x4_clkdesc_array[0].parent_names =
+-			(const char* []) { mclk_name, "bclk", "gpio", "din" };
+-	aic32x4_clkdesc_array[1].parent_names =
+-			(const char *[]) { mclk_name, "bclk", "gpio", "pll" };
++	for (i = 0; i < ARRAY_SIZE(aic32x4_clkdesc_array); ++i) {
++		struct aic32x4_clkdesc desc = aic32x4_clkdesc_array[i];
+ 
+-	for (i = 0; i < ARRAY_SIZE(aic32x4_clkdesc_array); ++i)
+-		aic32x4_register_clk(dev, &aic32x4_clkdesc_array[i]);
++		if (i == 0)
++			desc.parent_names = pll_parents;
++		else if (i == 1)
++			desc.parent_names = clkin_parents;
++
++		aic32x4_register_clk(dev, &desc);
++	}
  
  	return 0;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
