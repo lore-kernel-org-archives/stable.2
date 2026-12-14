@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239272;
-	b=X4gFxg81YLEW7KTjMXsFwxBGgrFzzvpq92n/jcMuACP5nR2TWJJAUosFLlB4NvIH0lxO
-	 eEVF4C5n4Z4dEoILIYs1LvYtr+6t5+m8Rp+mmk2ezhb8bZLdDLJ5r/Z1fBcq7LNvR4eYu
-	 smJGK8Bz8dBd8nxCLvVkBv11SyaptdXZa17B7oUz5ZyUAz91gOprQqpw5ekoB5+Wc9BQ1
-	 Ley8zHJ2o6kvyZ8vGJGKKZtG8Av0ZOavjDVl8LHnnSEMxba81+G0ndgNkYiNcWhvxgo/y
-	 OQtBl/GTvMGqoAkMHXBGGU+FFsLRVNUF6aFSTFn9fFfNrPfJgnJwaeelw7dQs3JoWIg==
+	b=Nt64NeW4haDM1iAbLVcKbarQEAmd3KCJi9gl0bP5q2UEmIyYPFURgQogViUxIDdtoRZU
+	 VFAz7u4UTsFYa7RPPk87+Tau/bn64wQfbw0skjsPQFC3MRFa489aGyCL5wLhzTlQMKXUr
+	 Fq1EAvOY18LKvQHdGcr+SFtc/BRPnlI7omCJac098muizfg6/fXMXv/XIfXKAtcTKwx4M
+	 f+vYcixBPzM5/3Xrc00Tcz2cP21KerkUfo7aqHb9wvsK2fd5UxOgooxiBMrgrO0Stb5J9
+	 ib51UKuP1soR5/BXPFZwZem69l8gEheCfVSnkT18pR4LsjIAnUQsNyk3N0IQuEuIkfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239272;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ToY42OkzAw+AqyFqzXI0a2+ICyEft5P06mSrKF4EIKQ=;
-	b=knF9R1wUwFuOarTFGkCA5g55OtPCksX8cFb3behYLGxfrrNssyd/BuEVoCVfwJezGTPF
-	 9NBbwpXc11DRDVjVS9lwr6ChNb/PSr7yApWzEJ/FDKjWBE9//DzZJHSmkYcyQOxv1HsSa
-	 UGTMfY6IieuHic9JFzQ74vSmDNdYAosRrTD8RRXCmlXfdvuiPM1sdgVd0deqBDcYeCTzp
-	 0wZnWJE0uf1lvNTap0WO1y789zrQCqjIWyalTI7IxqknFuV5pv4zZ1yTdgrOge+CbPCJQ
-	 3WoheTTRprOwzVwfcon/pyqWk4HlnQgmsiHtmlbKgru5CX2zmsAqM3anasP87uLx4Ww==
+	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
+	b=3darF3IBb9SmVPJuhaWoU1ACivlNdB7S1tUrorxzZvJoIeuz2S36t7cFobXeGW2Gh6ES
+	 Gg1Y3n8ZSNWP9z10jfWtDFmtdrePMjjG3/HjAsLviFtQnkAANFt6I1IP18zwHbxGeLRLz
+	 ppP8v5FcA8oK3SMBDVPAsKTJj211RlSSC5bEabciNXLVdykI/YYk0cw/RGzX6JBE5ZQMP
+	 uF45OaOwgC2Q8ndNHbq1gSRt/qo6Fmp1ROqCY4qLogz10y4NipuGMNyl9zH3mx+zqzgYQ
+	 35AF6fBTRrJs878BpUZN866mB6g6hy/wo8BUSWem3oCx2neokbelXeDLOk43J/lvQiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyB92fuU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B08B606A6B2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64553606A6B8;
 	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyB92fuU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5CC1F01565;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGPdhDpu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0F51F0156B;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239272;
-	bh=ToY42OkzAw+AqyFqzXI0a2+ICyEft5P06mSrKF4EIKQ=;
+	bh=GwPH6cxQHaFq64FkPfQU6/oM4T/X4N99MSzM0ZkA22g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NyB92fuU3RqRkL3OtiU3Jo9FrXk/KmwtkiMjBo3bitUS8E7gtsOmCyOtGE7M0116E
-	 fa+mirH6IzVh/T7d6Qt/S91Gn64046fB0iTcAziDGN9vNmqSfvNK1Tw2UEIHLNqOn/
-	 aAt5gKL4mYnh2zqery2FOftWgjoA+1CJp32poEAxNd9hFr1yV8HFW/xMrCFBfmI37c
-	 oQUpTyoZJvwZ94Gh9FwCQxsLCiaR/bXwSGGlctxk0TlxZiYTMA09NfSujGZV2U/ojm
-	 bwEXaHQYHRltXcv4xdYzJ1t1JMtoiQM3YQgb7aQG/zGFixColcFy4A9P8ixceCyfKv
-	 1UuLfprpBhfmg==
+	b=AGPdhDpuzmyPbUDt20ce/7mqRIB/MTEZi8KRN7hJn8ik8umoXGraWbkTfeGDmPZys
+	 6AYW2ZpUGgP3fB1NEOmlinpadoWptob0C/leRZVxij9Qt0MlxTxJLMiSqE1xmI1DUE
+	 V/u89dAxJVNxzFjlVQnm5cMIqsogwYu3UNw8H7JNg7Bixh5b7kiZQA2qMR09srX5bi
+	 /EDrotMZDErwkctURzsSsOmQas5sHIUhfZtsVsPolKpCQaH+LBvkbDbkONrPqpHPG4
+	 k1jnOsMpmBa3WppvrY/4mY2NbidmSJBp4RLnGMeOSjgSfcI97iHW30bgMZWyp8Fl35
+	 j5EhjoRUHnPDQ==
 Date: Mon, 14 Dec 2026 10:07:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paolo Abeni <pabeni@redhat.com>, Jijie Shao <shaojijie@huawei.com>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, linux-kernel@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jian Shen <shenjian15@huawei.com>, stable@vger.kernel.org, 
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: hix5hd2: add NAPI before requesting the IRQ
-Message-ID: <20261214-translucent-seahorse-of-chemistry-9fbc1a@quoll>
-References: <20261214082915.2497239-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Simona Vetter <simona@ffwll.ch>, linux-kernel@vger.kernel.org, 
+	Thomas Zimmermann <tzimmermann@suse.de>, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, David Airlie <airlied@gmail.com>, stable@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Maxime Ripard <mripard@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+	Michal Simek <michal.simek@amd.com>
+Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Message-ID: <20261214-pragmatic-black-eagle-baaaac@quoll>
+References: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,37 +62,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082915.2497239-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:15 +0800, Yuanfu Xie wrote:
-> hix5hd2_dev_probe() installs hix5hd2_interrupt() with
-> devm_request_irq() before netif_napi_add() initializes priv->napi, and
-> the driver masks no GMAC interrupt source during probe, so an
-> interrupt left pending by the bootloader reaches the handler with a
-> zeroed napi_struct.  napi_schedule() queues the NAPI instance and the
-> RX softirq later calls napi->poll, which is still NULL.
+On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie wrote:
+> snd_soc_register_card() overwrites the DP device's driver data with the
+> snd_soc_card while it exposes the ALSA control and PCM devices, so the
+> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+> wrong object while the card is being registered.
 > 
-> Request the IRQ after netif_napi_add().  The failure path now goes
-> through out_destroy_queue, which frees the hardware descriptor queue
-> and the NAPI instance and skips the SG queue that does not exist yet.
+> Store the dpsub backpointer in the card's private data and read it back
+> from component->card and rtd->card in the callbacks instead.
 > 
-> Found by static analysis; compile-tested only (no runtime test on
-> hardware).
-> 
-> Fixes: 57c5bc9ad7d7 ("net: hisilicon: add hix5hd2 mac driver")
+> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Compile-tested on x86_64 (v7.3 tree, CONFIG_HIX5HD2_GMAC=m, gcc 11.4)
-> in default and W=1 configurations; the patched object builds without
-> warnings, and the patch applies cleanly to v7.4-rc6 (292ac9b693fa).
-> Runtime testing on Hisilicon hardware was not possible.  checkpatch
-> --strict is clean.
+> Compile-tested (default and W=1) with the patch on v7.3
+> (c03c1a14507d), with the required ASoC and clock options enabled; no
+> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+> shared test kernel cannot link the module, and reaching
+> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+> DMA.  checkpatch --strict is clean.
 > 
->  drivers/net/ethernet/hisilicon/hix5hd2_gmac.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
