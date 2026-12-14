@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288436;
-	b=QXJ5JKX8eLNuAyGk28VfWA9mMFumczYh7PtmgwrVOeW8evLGKtMqpBXNnAZ8GzWD4TtA
-	 kCfEO0jAiDEnrU6CobroBgfmTKlNZxaTXOSNatuJSeE5i0+PEVasmcoZDzD1ytWljQKs5
-	 3DS0srGWTpR4NioTs5BI31S9zA3utdZIGGeRtJdZbvFQ6tm6Zp41uffw+9VkE1QBwsl6Q
-	 aPkzKKg/CF6TU8jwBVOf+3gJv8U7CslbFbKM90pWDED+Wv5OuiQxAYtVgM1Zayhw8Duyl
-	 eyYM827lVRZMLbrKI3HT/dSm9OFLabmMBFgv7kaCGHeA+9kqqfYe38eV7OsBI97HDoA==
+	t=1797288533;
+	b=BW2bafSyge2rF1LN/QngQcg95iCMnSX9e9DT3Kd/rwey7s+c+gG9aAz8FEWdjjQQ6hBU
+	 dqjHq9F4ZxnD2mX+Xg5RIypvevRLbavizwR7GbdeUsVXStdTn6/mt0whn5IfwklSNGd75
+	 kD2Ytzo6/7XM4N3MKgC8z2iTph75tFLapnpy2R2MUFk/cIfmsyHEiwWLnKQOx7EsqfdGo
+	 UgNKusxuGvE/l8uTKlp9ihybyCQOLrVDr4XPPEcepqlMEjcHHbRjwr65X2pzMIKrei8mM
+	 hqCslyvr95KLN3bQewZoB+Sqa9AmXth6cY3AmoWwHi2zR8200CJHx1KQ3v0K3GKcRxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288436;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
-	b=taSvEK8kRxwgtO7sDR1d1ZGVLvXS7uJRFKgL5MX1K9IdSPHpBLn/8bF7rzDEisDVq7kW
-	 YN6+Bd8Km0UmUG9mejLbwWwVliXcXv4sWuSwkjpik1GGrmW/ega9QyhBVDAsZO67eOu71
-	 cuO3GEb3YxUdIatZDlWZEQjsQ0zWMxTFl0/V2Zvb8sv2PAqMrPS9IYTIYlHoBnvOYeBis
-	 R0CqrkLc5fK7A/6PrkoDs3/3u/exJ7G+OGJQjsNV4QBn/Z6Rdv8Xrn6iDL/NImYE/eYa5
-	 MvYD+4UBVFLN5QvVSnc0RvcwbMKUbhiMFzzux6jTeY8RHFeAcE9OWi2HCnORHi7A94g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288533;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+	b=IkMCWYt27XBzv9rqbcwCFAgRbny/WtfB3JDrZ9yaIlykOUpzZ0fCoT7zVbqWGF3qCA57
+	 xJpfXcmntL5B27dT6Y33OhSK1wU7BQy0f8Sp+8cPk20hoKD8XPvClfTAQcsP2DrIUhZT2
+	 sJKAb15pB8Uyd7w00fxJ/ISjiCYslWhu8NytvgCqKQokSIWhEVzrkQt25RfB4U2Pw1moZ
+	 Gy4UjeNwdwa0I38T09N8leeJkB/CAWgO9IjNqm7KxwLgpHKyEwE6Qn/0uxj4K1vi/jKb3
+	 k/7UF3YKyVmVmhk5nJ42v0oj2iwdXONTutG8dZ6etIkbQS3We7kN/a66mCXXL7aNZkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D99606A31D;
-	Mon, 14 Dec 2026 22:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850D7606A31F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188FF1F00936;
-	Mon, 14 Dec 2026 22:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288435;
-	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d+EEcTHOaY/wBe+Nw7vPgyCQwLOWj8rUC7GZpnZG73+xjSLI8h/mQQzFWPuo7PfTv
-	 Qc7LUFTslU6viPRnSC0XWbZqxioUBXPAKRStT886FsIy3d12SrIHsSZezuCofxw9Lj
-	 hsF52Sd0CaBCETsrUC163omENLzePBOX6YshifuQAfQiOycRl96tUe4TqhiI6V1ozJ
-	 KVVtN/cAN0kIEKnoxX6U5mtBqA79dboZE4RCxWLSyJdDsBT00iEuPmPAzLJePpyFvn
-	 PCEYOv4sIn3jkhnYqUkzY2GVfIs8L1L2bfFAHAvXkenytuDKvI40p7pK/LItrirysE
-	 7GZ2I82cQh4fA==
-Date: Mon, 14 Dec 2026 23:47:11 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Wolfram Sang <wsa@kernel.org>, 
-	Jensen Huang <jensenhuang@friendlyarm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, kernel@collabora.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
-Message-ID: <ayBx3ADXCZ459bfE@zenone.zhora.eu>
-References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57fbeb95fe9so138196b6e.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:48:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797288532; x=1797893332; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=BfBybQGMk1O+tBcdRzcRcbhITNNdHCvTGTRQvJ+ZCHT4qjHw8otJqK4NnRZcHfW9Tb
+         8epgPvywJFkPlHDnvURjvFBG4ePCyAOrG9x0GJxBy6SDerW10q9fslNRJk4vyiKCB5Fm
+         Ad0u8KV3jr5SXLoXtT6ey3gHZV0+0NDI1W+XdnS2dGiRVivbXmiLq5scQm2KlFsDv8yY
+         BHoTEVg3+9YjjW8SMbQAFY/w6IKZQZBUlCMU+mRhQE6QAo7nRbs5Lk3QYRew0Ts/W2++
+         bYvFdT6g57bjwm0oZQGE5CkDizvIavnsQCbYkOnrNXANROuhXXQ8lQS1lPqP0fcUn0uM
+         l3MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797288532; x=1797893332;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=kYTpvXaqtxckhOK3LaXy5wUlJ3lbZ//KCBretpJcz8wk28DsIBVH3r2k9rFifAVMyc
+         gKwqeVUmcv1cX7E9vQ5yIWUStAvHalx2j+oofFyrd8wT2M9BwkxmZBbgZ6Vw3GyesVeo
+         c30MfZAAB1HTYf3ZrrCzaxpJ8YJ8rVuvIwC8T5hVRjx4hvokrCF348zOHwBq+3z3JK3G
+         u/hYvZ4SNfPrjCxaICLWKNKcFlOuIG3EljntoHfu65sDsmz4VKyEFbH26WeP9Kyag54E
+         gbc/ek5N/UhGvU/8AjDMUfMC3qHBQWIFHXb/tC2rVMKNJlFUS1/qRkruj3tJe3O8Oc1g
+         B3lg==
+X-Forwarded-Encrypted: i=1; AL+hErErk0AH77/QuhyY73cI9gR0VwkcoplPCy9HTATrkzA4E86GUeAwm5TP/Wn6AyDF6zjlo0gIudY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z90aCEDNPNve7UJWH0s5dcLUZMVVHqt/DJDYk4GnWjBz7Twlk6k
+	Ch5aLVGnvk3N4zyC4Wtx1y+NKe6DM0Gemep6qo0+y6Gkx/bsnmZJvLcSpq4aL27Pp8WNGZcZP0Q
+	eNQ==
+X-Received: from oihw11.prod.google.com ([2002:a05:6808:90b:b0:534:8e05:a76e])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2227:b0:4e9:7d56:846f
+ with SMTP id 5614622812f47-57fedd406f8mr9238584b6e.41.1797288532246; Mon, 14
+ Dec 2026 14:48:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:48:01 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,49 +75,72 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214224801.2508494-1-elkin@google.com>
+Subject: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+From: Elkin Cruz <elkin@google.com>
+To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sebastian,
+virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+array when it fails: transports such as virtio_pci can leave an
+ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+failure.
 
-On Fri, Nov 27, 2026 at 01:33:05PM +0100, Sebastian Reichel wrote:
-> On the RK3576 Sige5 during shutdown the following trace appears on
-> kernels with multi-core support and lockdep enabled:
-> 
-> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
-> ...
-> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
-> ...
-> [  167.972228] Call trace:
-> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
-> [  167.972796]  disable_irq+0x44/0x60
-> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
-> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
-> [  167.973925]  __i2c_transfer+0x180/0x9d8
-> [  167.974269]  i2c_transfer+0xc4/0x180
-> [  167.974589]  regmap_i2c_read+0x64/0xc0
-> [  167.974924]  _regmap_raw_read+0x120/0x468
-> [  167.975283]  _regmap_bus_read+0x4c/0xa8
-> [  167.975626]  _regmap_read+0x6c/0x260
-> [  167.975945]  _regmap_update_bits+0x104/0x160
-> [  167.976325]  regmap_update_bits_base+0x5c/0x90
-> [  167.976720]  rk808_power_off+0x70/0x110
-> ...
-> 
-> Avoid waiting for a handler from another CPU to finish to fix the
-> problem. At shutdown time this won't happen as the other CPUs are
-> already stopped. Apart from that disable_irq_nosync() still prevents new
-> invocations of the handler, which is what avoids the spinlock recursion.
-> A handler already running on another CPU is serialized against the poll
-> loop via i2c->lock.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+subsequent virtio_can_remove() or virtio_can_freeze() calls
+virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
 
-pushed to i2c/i2c-fixes.
+Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+virtio_can_del_vq().
+
+Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
 Thanks,
-Andi
+Elkin
+
+ drivers/net/can/virtio_can.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+index f67d0bf09681..bcfa53ef0c02 100644
+--- a/drivers/net/can/virtio_can.c
++++ b/drivers/net/can/virtio_can.c
+@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+ 		{ "can-rx", virtio_can_rx_intr },
+ 		{ "can-state-ctrl", virtio_can_control_intr },
+ 	};
++	int err;
+ 
+ 	/* Find the queues. */
+-	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+-			       vqs_info, NULL);
++	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
++			      vqs_info, NULL);
++	if (err)
++		memset(priv->vqs, 0, sizeof(priv->vqs));
++
++	return err;
+ }
+ 
+ /* Function must not be called before virtio_can_find_vqs() has been run */
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
