@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283898;
-	b=EsuNKyIwz/2fdvVIlhtLayFgrVC9G5VDD8NX5+yspiUGpdMZpeIl4aZnsy88gaBJwXH9
-	 UY7t4CQGpRNq9biJZZ8DRkfc0YE7N/3GdpO3160aILiyJfeP9ZflwvZ7XR9hQuXxub7yj
-	 +x6Z5CUHBIw1RMytLkrrXPZr7MVwuvoDS2zuMx4ErDF8YJAfwppRmHswvEJwOzbZcYOxK
-	 Y4KTfEjBuQLohCRbtaYyshKKZgDTX/iP05i+XxFDUOq1cMqkAVP5V4Wg6SJ9smyte2JrT
-	 d1XdtXgCtpljrLE9XQpqdEKWIK4IIBfVomzTNMy8gxyqUTCk6LijRNtp6XQPyqumE/Q==
+	t=1797284050;
+	b=vKEvz3NOmE3EZErkUEhN4+oXx5fRLsPTdMz20zH1kdpxRXV4iE64VJ/3f2ymddELdELo
+	 Tn9sw9Pb3/apsyWqJji3q2lSVjiIWTmUXT6P7uyIe/Xrk+R5JQTlOqTUbRQlsiYKTImVB
+	 V+sLqVC4JO1s8ByeDJqmk3pqdxeiacLZt2yy5UQF31cWLWlKKknXmC8Y3J400re011eqe
+	 t1p5feyd4WQySr3xFm5wezDKrWhpIeIeUs8e4zA7fRpYFfa3W6a8YWGL40UbpUGcLWwrb
+	 G48fymUQ1vl5XxhKw+i+PTxNPHDtweKQyL5dkakvfc6yOIwdHX4ywtIxe8nCp+6jiCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283898;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GhBbaVdUC+B/Sgft7WaDZaO3ozvO+8QwS+IPlkIy0PY=;
-	b=S8leL/IikQN9HDZ2q9/QbM0/ahrmbsOwM/RjaqN8YdR5OXeRxA+GQbOGWEkw4qJNvvo+
-	 gSkl9t4L8BrGCaCiT9mEd8KDPQ+gj9imZfKTzsgMNr23pb2P50e5CqKlnEmwhLRYxFvRs
-	 NRFA7VG/MfEpaXIayMI8B6wUNsXToQgBM9jTF3ul1dJqdn9Ghex05NIPCBs7xEzrJtoYw
-	 IPdPnxwl082e0pB3IL4Y6c1hTlFzC14SIon0nt2A6ZPqjxOOjNU5PvlLPEvMNcqdYO5rR
-	 d33ZgF/B2yfYR9FZnCWLW69bJJUQn0RXNoDuHy0mWxHjC1hY+aDERZ12BF66ZZrUG5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284050;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7zOTYs8J0PHblGb52/YtcVok4fPLA1n/rNI+Tu0NQwE=;
+	b=uofjqDr/wgZudBQ7U0b8laQh+h9j12YCR8C8IWdtjOAb09B2i1/qkNjrpLCbMAAdxYYy
+	 W9bJf00Eza3WjtN8v2TzHZNTS8JjpDj+McZp/tMqeZLWSHLpgInnFjLWqanTpqiGbZ8hO
+	 HmyqQjfB6Yq84NS2maejTlSRROfzQVojkior/MBPoySjHstIwPAL6ZRPCdLyFkXAnQCbs
+	 2ogiQ9VKyylHAna9Rcctzz7446Ed/2Av96/kMTXEHzKaivE3gvRJObBeoUK1y37dIbX/N
+	 dnKZcnwN93G/2Ku1bs0+Z59HJuvbfNJv+uf2ngnn+6+Wbp4hOYycueUaWYKY6Jg6ODQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi2SdUEY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweTJQor;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD3E606A31F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4213606A688;
+	Mon, 14 Dec 2026 21:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fi2SdUEY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35CB31F01566
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:31:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweTJQor
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722951F00936;
+	Mon, 14 Dec 2026 21:34:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283898;
-	bh=GhBbaVdUC+B/Sgft7WaDZaO3ozvO+8QwS+IPlkIy0PY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Fi2SdUEY3W130dMjRga67au39QP3ajJGW8GaIzTGZNU3dGL1K6mSHqIeuGG4f27Wi
-	 kAHGyJgQ0ft5VqohKxpO+1EJPEXCayUUOukq479NE+OQ5cCUEGLVUAv6hE9ONgKtWs
-	 1w18X367OneltjxBmF4IAiD2hgBWOPL9kuznqepOzzUn+Dtuwmfh436dU3/BLTf+B9
-	 4xO33XhGhknIGjscPrtiYditDozLwgQ4vMJgVIJINRlNxFQsQbnOQo56nmjpJfzaNH
-	 rXaowY7ZyazSe+f0VlXnKMz7ohpe16KsU6EZNQzia53mAiRFR8Sc9GEazSWVvC9zFr
-	 SIl0dGp/fZKjQ==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so2895283e87.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:31:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/cDDN4wPr5L6cHIomKZbdi7xyTVdoJEhpVgIdzxPh5uxRJNGKX//z2EvTN4QLsfJTIXAIMLU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENz1IcpaxF+pHGDsbucuiJM/Ilk60Qmyjwp5gSKcbQNz8OJzav
-	qwoAVypsfNJgNJAQNiODXB1fWh7A5fzhNPP+hE3terNmXpztuS4GFk3+gFYcKzVgBJFH4/irTHU
-	sajrkhon2xUMO9KGRmJkKnl/zGpAi9Ys=
-X-Received: by 2002:a05:6512:124d:b0:5c3:4a63:c4ac with SMTP id
- 2adb3069b0e04-5c51894cfafmr1958513e87.21.1797283896654; Mon, 14 Dec 2026
- 13:31:36 -0800 (PST)
+	s=k20260515; t=1797284050;
+	bh=7zOTYs8J0PHblGb52/YtcVok4fPLA1n/rNI+Tu0NQwE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jweTJQorPOxCGFaLIxXnAuJk0EmLH/rKjXGIrLl/5tQDq/D+3aqxE+lh/3eEo4YSJ
+	 XptshXXI0+zGB81p9lr6jzddK2c9qNZTxEyZlaK4OzVeNcQb/Edsgfifb+tHsGKD1M
+	 3UBGriC17sFdaW4wKkGa5lLKABseo8OCVzONuGSL9d21jecvbg+AhxHhdoKzKLyJ8P
+	 NSlsjHUeP+fVMDuiTfyoyAwImI52zCBZth5xxAu+cj6wnjzRghuKweqACtI+XBY0hT
+	 ulMMM0F31S85msBQ7rbaSVt12aYQPZzV2ms2zZNsW/a8NPNqQacPFkSA+lZqNNunik
+	 Ezg3n/BTdzfRg==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: stable@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>,
+	Alan Maguire <almagui@kernel.org>
+Subject: [PATCH bpf-next 1/6] bpf: Allow section name for BTF_KIND_LOC_PARAM address
+Date: Mon, 14 Dec 2026 22:33:45 +0100
+Message-ID: <20261214213350.856157-2-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214213350.856157-1-jolsa@kernel.org>
+References: <20261214213350.856157-1-jolsa@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,216 +66,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
-In-Reply-To: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 22:31:24 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gJcoczAkAxNu2VQgsVoHb6w4ZmfZQ1UUeh9uiDgiRkDA@mail.gmail.com>
-X-Gm-Features: Aa3M54o6KSFo-1GxlqxxtDca-5AO2-3-Pz9JdOqbBLV-dmFtbpR1UGFYTDZcWf8
-Message-ID: <CAJZ5v0gJcoczAkAxNu2VQgsVoHb6w4ZmfZQ1UUeh9uiDgiRkDA@mail.gmail.com>
-Subject: Re: [PATCH] thermal: intel: int340x: soc_slider: Apply balanced
- params while balanced is active
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, linux-pm@vger.kernel.org, david@hey.com, 
-	stable@vger.kernel.org, Karan Shukla <karan_shukla@live.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 9:55=E2=80=AFPM Srinivas Pandruvada
-<srinivas.pandruvada@linux.intel.com> wrote:
->
-> The slider_balance and slider_offset module params only take effect on
-> the next platform profile change. To apply a new value while the
-> balanced profile is already active, user space has to write "balanced"
-> to the platform profile again.
->
-> That write notifies every platform profile listener. Profile daemons
-> such as power-profiles-daemon and tuned-ppd treat a change they did not
-> make as a firmware hotkey and switch to it. When the write races with a
-> switch to another profile, the daemon ends up back in balanced, and the
-> user's choice is lost.
->
-> When either param is updated while the balanced profile is active,
-> program the new value into the slider register at once. The profile does
-> not change, so no notification is sent and user space has no reason to
-> rewrite it. In other profiles the update is still kept for the next
-> switch to balanced, as before. Also use the slider_balance param at
-> probe, so that a value given when the module is loaded is used from the
-> start, and report the param value when slider_balance is read, so that
-> it reads back the value written in every profile.
->
-> The param callbacks have no device, so keep a pointer to the bound one
-> and the profile last set on it, under slider_param_lock, and clear the
-> pointer when that device goes away. As the param callbacks now change
-> slider_values and the slider register without the platform profile lock,
-> also take slider_param_lock in the profile get callback.
->
-> Fixes: 4a64a748e45c ("thermal: intel: int340x: Add module parameter for b=
-alanced Slider")
-> Cc: stable@vger.kernel.org
-> Reported-by: Karan Shukla <karan_shukla@live.com>
-> Closes: https://github.com/intel/intel-lpmd/pull/163
-> Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-> ---
->  .../processor_thermal_soc_slider.c            | 58 ++++++++++++++++++-
->  1 file changed, 55 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_=
-slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slid=
-er.c
-> index e161b95828e8..2602972d2837 100644
-> --- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.=
-c
-> +++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.=
-c
-> @@ -58,6 +58,16 @@ static DEFINE_MUTEX(slider_param_lock);
->
->  static int slider_balanced_param =3D SOC_SLIDER_VALUE_BALANCE;
->
-> +/*
-> + * The bound device and the profile last set on it, so that a module par=
-am
-> + * update can be applied at once while the balanced profile is active.
-> + * Protected by slider_param_lock.
-> + */
-> +static struct proc_thermal_device *slider_proc_priv;
-> +static enum platform_profile_option slider_profile =3D PLATFORM_PROFILE_=
-BALANCED;
-> +
-> +static void apply_balanced_params(void);
-> +
->  static int slider_def_balance_set(const char *arg, const struct kernel_p=
-aram *kp)
->  {
->         u8 slider_val;
-> @@ -74,6 +84,7 @@ static int slider_def_balance_set(const char *arg, cons=
-t struct kernel_param *kp
->                 return -EINVAL;
->
->         slider_balanced_param =3D slider_val;
-> +       apply_balanced_params();
->
->         return 0;
->  }
-> @@ -81,7 +92,7 @@ static int slider_def_balance_set(const char *arg, cons=
-t struct kernel_param *kp
->  static int slider_def_balance_get(char *buf, const struct kernel_param *=
-kp)
->  {
->         guard(mutex)(&slider_param_lock);
-> -       return sysfs_emit(buf, "%02x\n", slider_values[SOC_POWER_SLIDER_B=
-ALANCE]);
-> +       return sysfs_emit(buf, "%02x\n", slider_balanced_param);
->  }
->
->  static const struct kernel_param_ops slider_def_balance_ops =3D {
-> @@ -109,6 +120,7 @@ static int slider_def_offset_set(const char *arg, con=
-st struct kernel_param *kp)
->                 return -EINVAL;
->
->         slider_offset =3D offset;
-> +       apply_balanced_params();
->
->         return 0;
->  }
-> @@ -197,7 +209,27 @@ static void set_soc_power_profile(struct proc_therma=
-l_device *proc_priv, int sli
->         write_soc_slider(proc_priv, val);
->  }
->
-> -/* profile get/set callbacks are called with a profile lock, so no need =
-for local locks */
-> +/*
-> + * The balanced slider value and the offset are used only in the balance=
-d
-> + * profile. Apply an update to them at once while it is active, instead =
-of
-> + * waiting for the next profile change. The profile itself does not chan=
-ge,
-> + * so no platform profile notification is sent. Called with
-> + * slider_param_lock held.
-> + */
-> +static void apply_balanced_params(void)
-> +{
-> +       if (!slider_proc_priv || slider_profile !=3D PLATFORM_PROFILE_BAL=
-ANCED)
-> +               return;
-> +
-> +       slider_values[SOC_POWER_SLIDER_BALANCE] =3D slider_balanced_param=
-;
-> +       set_soc_power_profile(slider_proc_priv, slider_balanced_param);
-> +}
-> +
-> +/*
-> + * The profile get/set callbacks are called with the platform profile lo=
-ck
-> + * held. They also take slider_param_lock, because the module param call=
-backs
-> + * update slider_values and the slider register without the profile lock=
-.
-> + */
->
->  static int power_slider_platform_profile_set(struct device *dev,
->                                              enum platform_profile_option=
- profile)
-> @@ -218,6 +250,7 @@ static int power_slider_platform_profile_set(struct d=
-evice *dev,
->                 return slider;
->
->         set_soc_power_profile(proc_priv, slider);
-> +       slider_profile =3D profile;
->
->         return 0;
->  }
-> @@ -233,6 +266,8 @@ static int power_slider_platform_profile_get(struct d=
-evice *dev,
->         if (!proc_priv)
->                 return -EOPNOTSUPP;
->
-> +       guard(mutex)(&slider_param_lock);
-> +
->         val =3D read_soc_slider(proc_priv);
->         slider =3D FIELD_GET(SLIDER_MASK, val);
->
-> @@ -260,11 +295,28 @@ static const struct platform_profile_ops power_slid=
-er_platform_profile_ops =3D {
->         .profile_set =3D power_slider_platform_profile_set,
->  };
->
-> +static void power_slider_clear_device(void *data)
-> +{
-> +       guard(mutex)(&slider_param_lock);
-> +       if (slider_proc_priv =3D=3D data)
-> +               slider_proc_priv =3D NULL;
-> +}
-> +
->  int proc_thermal_soc_power_slider_add(struct pci_dev *pdev, struct proc_=
-thermal_device *proc_priv)
->  {
->         struct device *ppdev;
-> +       int ret;
-> +
-> +       scoped_guard(mutex, &slider_param_lock) {
-> +               slider_values[SOC_POWER_SLIDER_BALANCE] =3D slider_balanc=
-ed_param;
-> +               set_soc_power_profile(proc_priv, slider_values[SOC_POWER_=
-SLIDER_BALANCE]);
-> +               slider_proc_priv =3D proc_priv;
-> +               slider_profile =3D PLATFORM_PROFILE_BALANCED;
-> +       }
->
-> -       set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_B=
-ALANCE]);
-> +       ret =3D devm_add_action_or_reset(&pdev->dev, power_slider_clear_d=
-evice, proc_priv);
-> +       if (ret)
-> +               return ret;
->
->         ppdev =3D devm_platform_profile_register(&pdev->dev, "SoC Power S=
-lider", proc_priv,
->                                                &power_slider_platform_pro=
-file_ops);
-> --
+The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes an
+address as an offset relative to the base address of the kernel or
+module image.
 
-Applied as 7.5 material, thanks!
+That works for vmlinux, but a kernel module is a relocatable object
+whose sections are loaded separately, so there's no image base the
+offset could be added to.
+
+Allow such a type to have a name, which is the name of the ELF section
+the offset is relative to:
+
+  [19] LOC_PARAM '.data' size=8 flags=0x6 vlen=2 values='address 0x40'
+
+A type without a name keeps the current meaning, so there's no change
+for vmlinux. A name is still rejected for all the other locations.
+
+The name is already handled as a string by btf_field_iter, so both
+dedup and the relocation of the module BTF work with it.
+
+The BTF_KIND_LOC_PARAM type was added in 7.4, which rejects the name
+as invalid, so BTF with section-relative addresses generated by newer
+pahole fails to load there. Allow the name in 7.4 as well, so it stays
+compatible with such BTF.
+
+Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+---
+ Documentation/bpf/btf.rst      | 11 +++++++++--
+ include/uapi/linux/btf.h       |  6 +++++-
+ kernel/bpf/btf.c               |  8 +++++++-
+ tools/include/uapi/linux/btf.h |  6 +++++-
+ 4 files changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
+index 94a81a9e99be..c3b8edfc9a8d 100644
+--- a/Documentation/bpf/btf.rst
++++ b/Documentation/bpf/btf.rst
+@@ -571,7 +571,8 @@ that value will be sign extended into 8 bytes.
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+ ``struct btf_type`` encoding requirement:
+-  * ``name_off``: 0
++  * ``name_off``: 0 or, for ``BTF_LOC_PARAM_ADDR``, offset to a valid ELF
++    section name
+   * ``info.kind_flag``: 0
+   * ``info.kind``: BTF_KIND_LOC_PARAM
+   * ``info.vlen``: number of 32-bit location value words
+@@ -590,7 +591,13 @@ The ``flags`` field describes how to interpret ``values``:
+   * ``BTF_LOC_PARAM_CONST`` describes a constant; the value is stored in
+     low-word, high-word order when it requires 64 bits.
+   * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST`` describes an address offset
+-    relative to the runtime base address of the kernel or module image.
++    relative to the runtime base address of the kernel image. When the type
++    has a name, the offset is relative to the runtime base address of the ELF
++    section with that name instead. This is used for relocatable objects like
++    kernel modules, whose sections are loaded separately, so there is no base
++    address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
++    ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
++    of the loaded ``.data`` section.
+   * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
+     words it describes a multi-register parameter.
+   * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
+diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
+index 11d65871d163..54399b43466e 100644
+--- a/include/uapi/linux/btf.h
++++ b/include/uapi/linux/btf.h
+@@ -232,7 +232,11 @@ struct btf_loc_param {
+  *   of size, vlen and _SIGNED flag determines it. If the value requires
+  *   64 bits it is stored in {lo,hi} order.
+  * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
+- *   normalized with respect to kernel/module base address.
++ *   normalized with respect to kernel base address. If the type has a name,
++ *   it is the name of ELF section and the address should be normalized with
++ *   respect to the runtime base address of that section instead. That's the
++ *   case for relocatable objects like kernel modules, where sections are
++ *   loaded separately and there's no base address for the whole object.
+  * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+  *   with vlen 2 it is a multi-register parameter.  Register numbers are
+  *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 3597ba1b5594..4a4ee0296084 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -4837,7 +4837,13 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
+ 		return -EINVAL;
+ 	}
+ 
+-	if (t->name_off) {
++	/*
++	 * Only an address can have a name, it's the section the address
++	 * is relative to.
++	 */
++	if (t->name_off &&
++	    (!(p->flags & BTF_LOC_PARAM_ADDR) ||
++	     !btf_name_valid(env, t->name_off))) {
+ 		btf_verifier_log_type(env, t, "Invalid name");
+ 		return -EINVAL;
+ 	}
+diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
+index 11d65871d163..54399b43466e 100644
+--- a/tools/include/uapi/linux/btf.h
++++ b/tools/include/uapi/linux/btf.h
+@@ -232,7 +232,11 @@ struct btf_loc_param {
+  *   of size, vlen and _SIGNED flag determines it. If the value requires
+  *   64 bits it is stored in {lo,hi} order.
+  * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST is an address that should be
+- *   normalized with respect to kernel/module base address.
++ *   normalized with respect to kernel base address. If the type has a name,
++ *   it is the name of ELF section and the address should be normalized with
++ *   respect to the runtime base address of that section instead. That's the
++ *   case for relocatable objects like kernel modules, where sections are
++ *   loaded separately and there's no base address for the whole object.
+  * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+  *   with vlen 2 it is a multi-register parameter.  Register numbers are
+  *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+-- 
+2.56.1
+
