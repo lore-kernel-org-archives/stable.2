@@ -1,78 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264340;
-	b=PsvYUb8qXmVoOfCIrUlL5HMGS/PJh88CSUt9iMEfbDoVP1/PNIQVVeWRPR6laCxGIgGi
-	 0+erEx+3cuoRMhBnDLYYhsH971boM5R9I+498zLgYchF9cvbigVPxgBxPgFKRljzqyDmT
-	 Z1vAcjfdNLCo7oQRHLv70jmn2XCm4wqseHRSOEYBxXswvNRJUVImsRFdwUV63QL+xSaNo
-	 B+G/qoDhxFe0uv9dbnZkTKW1kHXDiZmunhaFarq8QDKNWk+FhzwW9rouZXUgS3SrspNcl
-	 xIbiGKEJIptPGcHfVIfDQzoMgd2sbAVUn9xMjgZiFylI1ZlH8EKxbwp7E5sDB3dLDzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264340;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
-	b=TzuC4G8B9p7X39+WN5HDi1jKXaOWDKsvBn7p38iJpdXRvcYmvB5Srxb/HF2Fdr3KOzdQ
-	 zXCq/koIpUoN5dPb/P+xGTA+3LbrUOMiviOmUcoLkUzk02RCiYtH5QdNHYgtQp0rll3YF
-	 3PA3KVbIu3jItudyJjy1T7EtYtWqODA4OtBYLZOqSxmYKO47XPyLuSHIlxunfD19Anu0r
-	 u2sM6lU8puPBAzNpRR5m9pVYg/ZMOKxDq2jOPisU/Y/kM4o56X20+UiPTMAVOH9LB8jy+
-	 bDlegc0SH5ac3x9mmpF7FctRbYmy7zxxcifJHVdbAdNRpFQ75YelC06iawvsT3CD3Xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92tg7rV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CC8606A327;
-	Mon, 14 Dec 2026 16:05:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92tg7rV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797264340;
-	b=I95E6fxAGQdfgkx8lAxn+ht76BJvVmj8ebpF8bKuyx8TNhYo1/oIxlfUNOB0NF63J2/U
-	 dzJfJ7yFwbR3vbXcDYpAVOb6tTcXqdnhCPK37kkxIy4uvd6LJETz1SgpOIwvBW/5hpx8o
-	 KR8PDAbZFLBJJuZFFJvgUWLcGgqOO85rmNPIae4jR2g3wLUMdrrAZityCnCtBfF9aY+8t
-	 MXuWvHKwNkVfA+w9NChGQSrzWFDdPd0uIcdi13DMw4BhWMgFh7Kcz/eiZ5uouiH8drfrq
-	 uushVxye4nmljso+29rPtcVS0z4QtujY6aVoP4E7ERzctaXBSO84aIGjm1rOAKfeMEA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797264340;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
-	b=vLeiE7XTay2xg2ELbL6vYVzXwo99NiFRZ2sPiKL4eXMWPmJ5mW4r2+MAqg3rMd7SGUL7
-	 7PoNHrcDYTDYhICqkprmBox6RVtBRTmaS2pjTxivg7AognL2vCRDrQnGLttIIXl3aZnpd
-	 DLeUKPh03bkN/SC+7vd/bePbNM6xvwr7xWWlUsAyrY94Rqc/rmVyaW8wDELuVXKfN0H+R
-	 P3RXaIy2/AgQHqDsrm/cpg5lf049MreUzfhVTzcDVHMmHzV7SsLwe6KqvWDTR+gyOzRpG
-	 wffXxY2SSaaJyJfaV79lhfvAHo/3jVVnBI/aEy1CbwaLlrgKf2iDNe83z7FkUubk7rg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797264365;
+	b=mXTSlsMlUzB8X+04scJTUXHDoIIy9CenfAWI3O1iirDegm16XqvYXs9BYCIK1b5S8KI1
+	 VHKZ+EAGIJgHbQxEQ11/OLsdK+yyElUXEpYabKAKCrWCamfPvaw3JuyiXR3BCEnw4g31Q
+	 VHpu4McJOCCt11SP2dgR6f7/FFax8jbBHlGIKPbjpW/XknY3/F80fSRT1EHYW6x1WqKyA
+	 Zs89Fqrw0S+vOKDu/j2gzkqbdLD/MwIkkNpP1KzpVYeUaaV+u0xQmsSdYSSf/fdhvX3af
+	 uSpyLDjCV8TdZP/J6HYcLF9CubljrBET2oKkaTXB5PMKjw5/NIsY/DQJ3iEyzkVM36A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=;
+	b=OsoPjPdLjLIfk+jVV88h/qqdJ3hegfNBNGzWRKZ6L8nxQoI4Xw4nr5nG0pD7GOS55/di
+	 8YLhoTDS7N+yWTC6pbpcuOvTNWYFvw4yvng9oCYhG42UMzmhkIBO9LWXQNbkIoz4wAOub
+	 FzIjRzw+vFFov8R+GEYcyfXpuJzgveCvGSAV1kV8C33K4e3FXP8ywWs9iErmSTrFqG60N
+	 KVGDanfzmsI/qaRMiWfGTczhds2ji6jh63kcfTQuBO5mNdSxnIc+BOY6KE200dyxI+VcP
+	 W4D97wbIXuFPeJjxy/h3RApmjvXYNjJSQhtPnD+jKRa/UhCTaaJcu2Mgxhg44tu7IiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KoI4stYg;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23CF31F01564;
-	Mon, 14 Dec 2026 16:05:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264339;
-	bh=+60tnNXqdHR4LUEkW5NUkb9JkZLBZA4aqoP1vQYq4MA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=T92tg7rV/NfZzM4Wze+8Ae3IPZ/DhbZDzGq6T32+lcenTEyO3LNB6yd5rWdLKPg7l
-	 yxr+OtrL5h/pITHFlmFXg8Vx/lAoFpCe5CYFlSnTdGTYwNFAx6T5qLYsUeJX3ZAuYH
-	 ZhD+6XmgeUibPJ762Yny1ECiv+KBkbFVkEUSQqnYgEIQF81qec9y7ScR2LNWoDrVuo
-	 7Ia9uY8UqHXugZPIfZoyh/ElG9p5PPiKM/oZ39dUX9tj0bpfulWYVXrV/mDQBhYYIq
-	 jEeb1LzIctqdXwckJMlXPfKgMRyjm7L6VkGPgSEp5INSKYaQnhVAy1FGu/o+mgJ7l/
-	 KBcAdiyJbfe5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79D6453C27;
-	Mon, 14 Dec 2026 16:05:38 +0000 (UTC)
-From: =?utf-8?q?Tom=C3=A1s_Senart_via_B4_Relay?= <devnull+ts.perfloop.ai@kernel.org>
-Date: Mon, 14 Dec 2026 17:05:38 +0100
-Subject: [PATCH v2] io_uring/waitid: don't copy siginfo on cancellation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C1B606A330
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C1B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KoI4stYg
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f3f8e00920so1005495ad.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:06:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797264364; x=1797869164; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=;
+        b=KoI4stYgS1/qjgX56owZ5ph74tD13jjRA67MWKbNNjhzGIazqJOVm7s3fB5h3DR065
+         BfPNrdAJdpD5oeGPBbX7uSIpaQKR4d68u0rSRC+6x+ScrEVarSsQcrA6TkcIpTgSL6xa
+         cfDVpswjwrw+0LN8OhmOslRdE6RYOIwCiWULgJlBV99J1S8lmIHHOQNCX+auePCL2Tuv
+         onTFBXOZuC3XIk7IkfuIIvcst6pf9UBQPcRxy66L0pPAp+QkH7Ti2HNhHY9EYuz4qPzE
+         lvqhk27ZKCQ5yFIaVM6pYLfhBFfo8mzqOuCrLJoMplxnUcyHWGqisufaT7QXOiHJhEHZ
+         VOEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264364; x=1797869164;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x+uCB36VQfZkAN4k9139NgKeRivFqr+77+M/1XQRFjY=;
+        b=IVLvsaZV82M/VBOQ/ETo9og2IlNSdjArw+6S9+eixhxwxC2heEvw01B0xLdLjf2HWF
+         9CsQ6uvWFlKRvPBpNGmNcX8qUygUuYzr6UJ9iWB+lB5BP6XehW3mgkOl/zQVYINinCNT
+         YrSUxtjzv3xXKuGj34p06Tw1zvHF9RKEYCqP/yl/yt9F9T54187tzdBbSm3V2floBOiM
+         ZsR35cumbrdNI0PEoO1rM0YmdUBLKPDRcl/vQ3wIN9MVC1HqBqeLwpg3iCNPBWNZB7Yt
+         kitrTj6RSv1EdBpbc/OGrmIxcSBWD6bFHjnSbLZB1R+BkO3mHoRTkpFBiuU0A1iD65Ri
+         W7zw==
+X-Forwarded-Encrypted: i=1; AL+hErGkYWlkZBMbjpo3qkKsamm3kIUJFaV0jQTAKVRct7ylrgXaGdNmljLouWuGCk6kuUtaiiOOD7Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJxcMJFTlsVXNJGHr2JyLHWE0hn9kJqGuHEp0TJfvU+ZIz8qM4
+	rw8nW8sOmfBp1uL6DjqNKVI00nlKL5tsxoPnum9pz6UlaagWOfhzQccyW5bhhqBp5Ep9ZmOPPNZ
+	RqPTL
+X-Gm-Gg: AZFdTZf9YDjkwcNi0C1wlMIRqdq/wlBHU2K//Ynuq1fV5/BUQIxjpiznpvUR7a6j1A7
+	6ZIODoXWhusSSAJmUjcB9XwksgwV4OgiuZ+J+JoXTu1mAvdrgsGrdBMVEM9Pqy5KpGu6Kq4xYtz
+	JuVzyaVsFAsdAHjLCr0Q/TnrveuUXUPCtLqOntMJWo3U5il4zZqxfyPhnwEK7QcoQfcQbBurtPT
+	rNCJcYTZ4bBGwdcholmu1zIx8BXzu+X2hlM6BC9jtP198P8CUnMNqVxbw+6PNcIn2QoYV/VWDEi
+	7/b1Wa0jypPKaKn8DkNd4SeNSOX4h79euHDUKwl9mo3RjZOTmGeVZTHD1b13e1IiPzdh+PmZKrw
+	8yQnNgynlG492gN/dbvEvmGuOpWj0QfO6lW6FcbOXnGZ98m8KDtAPMSIPgdNm3nRe76LkFsxqv2
+	AjLMLnfiEo+1DLkNQwRZ9f/sXH7CrALg8QLcLfC68b1sftE0UCNE/JiztVPyEQfjVb84TmEeAHm
+	7/gfE53rBce63V2Dhg4sCjRFYh/gp91e2Ea9DqLDYq+LTO1kE0UaWAKnIpFxrcSemL0BQ43veW4
+	qjfuR4xYJjjPiNLVNJw3sP92TGxRYJnt
+X-Received: by 2002:a17:903:3b8b:b0:2f3:fcc0:24e2 with SMTP id d9443c01a7336-2f4faf02ae7mr4433725ad.9.1797264364062;
+        Mon, 14 Dec 2026 08:06:04 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:6523:4b9e:279c:9993])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b2e7asm49295575ad.28.2026.12.14.08.06.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:06:03 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:06:01 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Richard Leitner <richard.leitner@linux.dev>
+Cc: Peng Fan <peng.fan@oss.nxp.com>, Bjorn Andersson <andersson@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	linux-remoteproc@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, weinshec@holodeck2.de,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
+ imx_rproc_free_mbox
+Message-ID: <ayAT6R38EzWzJ0kk@p14s>
+References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
+ <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
+ <awPmc_4VFkcpW0C_@bombadil>
+ <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
+ <awaAMLAk8HJz9T7W@bombadil>
+ <ax-xZk8uih_LITbm@bombadil>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,172 +109,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-byhh-waitid-cancel-siginfo-v2-1-37fe34ef9997@perfloop.ai>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/42OQQ6DIBREr2JY9zcFsTZd9R6NC8CP/MaAAWs1x
- rtX7AW6fDOTl1lZwkiY2L1YWcSJEgW/gzgVzDjlOwRqd2biIq5ccAl6cQ4+ikZqwShvsIdEHXk
- boK65QSGVvJUV2wVDREvzIX82P05v/UIzZmNeaJUQdNw1Lkc2RPA4j7lylMYQl+PYxLPirw8TB
- w4aVYWiLQWifAwYbR/CcFbEmm3bvpWDqs3zAAAA
-X-Change-ID: 20261214-byhh-waitid-cancel-siginfo-771ce24a4835
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797264338; l=5314;
- i=ts@perfloop.ai; s=linux-zswap-send; h=from:subject:message-id;
- bh=v9O4lCRHdGwQ/51CTHm9zFw1cvMv9yKcWlSknhLO5ys=;
- b=f1gT7rcrACiwCFVRWhlWXVCtzRNvaKDzOOu42dLharpbbJbyOshJVdGkp94EX1BZSbzxTt19w
- +6EtiRCHTAPBx1iKU5qb/NSXXqCssay9RbP4EAGLmaZlEUgnxLYNeeH
-X-Developer-Key: i=ts@perfloop.ai; a=ed25519;
- pk=b+DBayzsW8pO9vRMlsrjlegfP4eogiqFEXM4mEKusH8=
-X-Endpoint-Received: by B4 Relay for ts@perfloop.ai/linux-zswap-send with
- auth_id=1492
-X-Original-From: =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
-Reply-To: ts@perfloop.ai
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax-xZk8uih_LITbm@bombadil>
 
-From: Tomás Senart <ts@perfloop.ai>
+On Mon, Dec 14, 2026 at 10:07:56AM +0100, Richard Leitner wrote:
+> Hi
+> 
+> Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
+> release?
+> 
+> Or is there something still blocking this to get merged?
 
-When an io_uring fd is shared across processes with separate address
-spaces (for example via fork(), SCM_RIGHTS, or pidfd_getfd()), canceling
-another process's armed IORING_OP_WAITID request with a non-NULL infop
-pointer via IORING_OP_ASYNC_CANCEL or IORING_REGISTER_SYNC_CANCEL writes
-24 zero bytes to the submitter's infop virtual address inside the
-canceling process's own address space.
+I missed your reply from November 25th and was still waiting on a V2.
 
-io_waitid_cancel() calls io_cancel_remove() with io_waitid_cancel_cb(),
-which invokes __io_waitid_cancel(req, true) -> io_waitid_complete(req,
--ECANCELED, true) -> io_waitid_finish() -> io_waitid_copy_si(). That
-writes six zeroed 32-bit siginfo fields to iw->infop in current->mm (the
-canceling process, not req->tctx->task), and __io_waitid_cancel() then
-immediately queues -ECANCELED via io_req_queue_tw_complete(), discarding
-even any -EFAULT.
+I have applied your patch.
 
-Skip io_waitid_finish() in io_waitid_complete() whenever ret ==
--ECANCELED and free the request state via io_waitid_free() instead. This
-matches the existing no-copy cancellation paths in io_waitid_cb()
-(tw.cancel) and ring teardown (NULL tctx), removes the now-redundant
-copy_si parameter and cancel callback wrappers, and leaves normal
-completions unchanged since __do_wait() never returns -ECANCELED.
+Thanks,
+Mathieu
 
-Verified with scripts/checkpatch.pl --strict, W=1 builds on x86_64 SMP
-and UP configs, and a paired QEMU test covering cross-process
-SYNC_CANCEL and ASYNC_CANCEL cases alongside normal waitid controls (a
-reproducer is available privately to maintainers on request).
-
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
-Cc: stable@vger.kernel.org
-Assisted-by: Perfloop
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
----
-Changes in v2:
-- Fix author and Signed-off-by email address to ts@perfloop.ai (no code changes).
-- Link to v1: https://lore.kernel.org/io-uring/20261214-byhh-waitid-cancel-siginfo-v1-1-bea5e2d32ee4@perfloop.ai/
----
- io_uring/waitid.c | 28 +++++++++-------------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
-
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 6e3c39729..7ebf73053 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -126,7 +126,7 @@ static void io_waitid_remove_wq(struct io_kiocb *req)
- 	}
- }
- 
--static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
-+static void io_waitid_complete(struct io_kiocb *req, int ret)
- {
- 	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
- 
-@@ -138,7 +138,7 @@ static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
- 	hlist_del_init(&req->hash_node);
- 	io_waitid_remove_wq(req);
- 
--	if (copy_si)
-+	if (ret != -ECANCELED)
- 		ret = io_waitid_finish(req, ret);
- 	else
- 		io_waitid_free(req);
-@@ -147,7 +147,7 @@ static void io_waitid_complete(struct io_kiocb *req, int ret, bool copy_si)
- 	io_req_set_res(req, ret, 0);
- }
- 
--static bool __io_waitid_cancel(struct io_kiocb *req, bool copy_si)
-+static bool __io_waitid_cancel(struct io_kiocb *req)
- {
- 	struct io_waitid *iw = io_kiocb_to_cmd(req, struct io_waitid);
- 
-@@ -166,32 +166,22 @@ static bool __io_waitid_cancel(struct io_kiocb *req, bool copy_si)
- 	if (atomic_fetch_inc(&iw->refs) & IO_WAITID_REF_MASK)
- 		return false;
- 
--	io_waitid_complete(req, -ECANCELED, copy_si);
-+	io_waitid_complete(req, -ECANCELED);
- 	io_req_queue_tw_complete(req, -ECANCELED);
- 	return true;
- }
- 
--static bool io_waitid_cancel_cb(struct io_kiocb *req)
--{
--	return __io_waitid_cancel(req, true);
--}
--
--static bool io_waitid_cancel_nocopy_cb(struct io_kiocb *req)
--{
--	return __io_waitid_cancel(req, false);
--}
--
- int io_waitid_cancel(struct io_ring_ctx *ctx, struct io_cancel_data *cd,
- 		     unsigned int issue_flags)
- {
--	return io_cancel_remove(ctx, cd, issue_flags, &ctx->waitid_list, io_waitid_cancel_cb);
-+	return io_cancel_remove(ctx, cd, issue_flags, &ctx->waitid_list, __io_waitid_cancel);
- }
- 
- bool io_waitid_remove_all(struct io_ring_ctx *ctx, struct io_uring_task *tctx,
- 			  bool cancel_all)
- {
- 	return io_cancel_remove_all(ctx, tctx, &ctx->waitid_list, cancel_all,
--				       tctx ? io_waitid_cancel_cb : io_waitid_cancel_nocopy_cb);
-+				    __io_waitid_cancel);
- }
- 
- static inline bool io_waitid_drop_issue_ref(struct io_kiocb *req)
-@@ -221,7 +211,7 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 
- 	io_tw_lock(ctx, tw);
- 	if (unlikely(tw.cancel)) {
--		io_waitid_complete(req, -ECANCELED, false);
-+		io_waitid_complete(req, -ECANCELED);
- 		io_req_task_complete(tw_req, tw);
- 		return;
- 	}
-@@ -252,7 +242,7 @@ static void io_waitid_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 		}
- 	}
- 
--	io_waitid_complete(req, ret, true);
-+	io_waitid_complete(req, ret);
- 	io_req_task_complete(tw_req, tw);
- }
- 
-@@ -354,7 +344,7 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 		 */
- 		if (!io_waitid_drop_issue_ref(req)) {
- 			if (io_wq_cancel_seen(req, issue_flags))
--				__io_waitid_cancel(req, true);
-+				__io_waitid_cancel(req);
- 			io_ring_submit_unlock(ctx, issue_flags);
- 			return IOU_ISSUE_SKIP_COMPLETE;
- 		}
-
----
-base-commit: c75841263e0cb922c363806750f22f962f2aa123
-change-id: 20261214-byhh-waitid-cancel-siginfo-771ce24a4835
-
-Best regards,
---  
-Tomás Senart <ts@perfloop.ai>
-
-
+> 
+> Thanks & regards;rl
+> 
+> On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
+> > On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
+> > > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
+> > > >
+> > > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
+> > > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
+> > > > > >The imx_rproc driver is affected by a race condition in the shutdown
+> > > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
+> > > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
+> > > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
+> > > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
+> > > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
+> > > > > >below).
+> > > > > >
+> > > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
+> > > > > >messages are received and therefore no kicking on tx_ch can happen.
+> > > > > >Afterwards release the tx channel.
+> > > > > >
+> > > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
+> > > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
+> > > > > >from a v7.3.0 kernel before the work-queue removal.
+> > > > > >
+> > > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
+> > > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
+> > > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
+> > > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
+> > > > > >    Hardware name: XXX (DT)
+> > > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
+> > > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+> > > > > >    pc : mbox_send_message+0x8c/0x178
+> > > > > >    lr : mbox_send_message+0x88/0x178
+> > > > > >    sp : ffff8000897f3b70
+> > > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
+> > > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
+> > > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
+> > > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
+> > > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
+> > > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
+> > > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
+> > > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
+> > > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
+> > > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
+> > > > > >    Call trace:
+> > > > > >     mbox_send_message+0x8c/0x178 (P)
+> > > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
+> > > > > >     rproc_virtio_notify+0x3c/0xa0
+> > > > > >     virtqueue_kick+0x4c/0x68
+> > > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
+> > > > > >     vring_interrupt+0xbc/0x158
+> > > > > >     rproc_vq_interrupt+0x40/0xb0
+> > > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
+> > > > > >     idr_for_each+0x74/0x100
+> > > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
+> > > > > >     process_one_work+0x194/0x520
+> > > > > >     worker_thread+0x19c/0x320
+> > > > > >     kthread+0x134/0x148
+> > > > > >     ret_from_fork+0x10/0x20
+> > > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
+> > > > > >
+> > > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
+> > > > > >Cc: stable@vger.kernel.org
+> > > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+> > > > >
+> > > > > LGTM:
+> > > > >
+> > > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
+> > > > >
+> > > > > BTW: would you plan to fix the other issue that sashiko reported
+> > > > > regarding imx_rproc_xtr_mbox_init()?
+> > > >
+> > > > Thanks for the review and sorry for the late reply.
+> > > >
+> > > > Sure. Should this be a separate patch or added to a v2 of this series?
+> > > >
+> > > 
+> > > Please send another revision with the fix.
+> > 
+> > As Peng pointed out, the sashiko finding is handled by a series from Lee.
+> > 
+> > See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
+> > 
+> > Therefore I will not send a v2 of this one. Please pick this patch (v1),
+> > ideally as a fix for the next 7.4-rc. Thanks! :-)
+> > 
+> > regards;rl
+> > 
+> > > 
+> > > > regards;rl
+> > > >
+> > > > >
+> > > > > Regards
+> > > > > Peng
