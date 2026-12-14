@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284060;
-	b=iN3bDBkhS0ZuntoyQkwNT1yKHou9TG+zCe6SeSTYAIrrm71/tED8O2xzCYzYq0VbScRV
-	 +FUP/xnPSlWZNTEoEVxcvHROLTDh97SQXrfABQYydFnJtEsapfSIvvLOGVZlw2ukakXyW
-	 fneLzKzlg9KY2y/+UA4Ymjkyf7WjIKNbX4vVGPSDZh2/zcIzUGElkpd1BuiG4qbL+XUNW
-	 NEG/0MrOMzeBtBumwSlpE4h2afy8pXS5nMU9TOk7gnx9/h/+SPB/RF+mpIoq8T5LqEzhq
-	 UqzhCFq2e396+6GB/wZUVT7/7QP5niQnYnqww0fdVsG9DQnaSIqlA2J4+kN30eC6Kxw==
+	t=1797284124;
+	b=wmJB9g+vBuFu/EG+a3pa4XR8ru+9UWlI1d+DXx/BdAMRMZPyx4asnvzole03nkc9q7Rz
+	 EqWk/wyMv4X9+9s2jcO4+1GaZGU2UCIiBBvXJCUTzolhRURhrGSGElZM2lkvhv5OZCFc6
+	 Est0O+E3IwdhYYw6OEHbFFk0B4Fr7S+WRx1JV7Rdq6BelN7yCVfSTTgT7J7wIb0c/ElF2
+	 IPlUdSV/K38XeN6zYojGaE52DBl3b3nsCrUsTl5JpmBgcxBTYVVwdee1fkEf2udIh8sqN
+	 qV6Aj+ly4vaAjRP+QJH5bqxH+l+lLckH4BJKR3zdOAU/biBuTrl6svNmiVBk8BiUdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284060;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2LUF64Ift5Tot6UQpSTshEgivenak+Z2w5tbL5PW4FY=;
-	b=3hcQSs/CTvp5QUY0InG/6XU9Gh2oqWoj4R/FEM4HYaLoaa3m109GZAKrcayNUVnvVqeq
-	 xb27x+8GmfvxlcVkm4LbVTP0BMuCmHGJ+/ebn3qAbk9E0kt7F3vtjM2ytzGoZhZWd4UxO
-	 CyYeyJsGTi19FjULwwLQi+NBjifVmHazEdUfJruDDYt11fSHgjMOAUsul8SaaFmrvLQ2q
-	 dbvR/131hlWBOEz30KMAkAVRceaMA9yb3PWizBhQbgFeTaldOMSIGsx4t+mUhsLpDWOeY
-	 toq2XqHciviJZM8dsRC/DAM0UC6tg4D+8YZOCNRvZmI2vKZhka9WUwNFCXa89TISyZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284124;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
+	b=U6NANiVltKjQ9cUz9bN+QldtUXPy+Tm0TBlzwedF3v7ZzF0og5it3feQ9L1RlzufvrDl
+	 w1dpLX5o1j69esRmA/ZQNLhn3bQwwjfN7G/ijfUDJX7xNWz6V2ZeYigZZqtxTWbsNHnIJ
+	 R3kxCMvTWIhr2JeC4Zw6vn56VPAAiS1CYFR7eKFQTFPbH5tmPjYb6VBQdiOTctsJErEN3
+	 BiI3xjRcU7oaG3w8grqD11nQmofk30MdUSEf5bmVqnGRFxufj64Jt3p0CcDq6XY2v0wUl
+	 M+ODRmXTIeZK+C3kzIx+2Ayy355vZFM7Qllh1c5ORnVi/vHd7pPGNwn2p0HlnCsPq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biFtyb3f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cdx/eidd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D6B606A695;
-	Mon, 14 Dec 2026 21:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBCE606A6A6
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=biFtyb3f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624C51F01564;
-	Mon, 14 Dec 2026 21:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdx/eidd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C51411F0156F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284060;
-	bh=2LUF64Ift5Tot6UQpSTshEgivenak+Z2w5tbL5PW4FY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=biFtyb3fGR6mv8UnhtkGQlTZpgcspagJVC+1SmdUQZYMS3pq1txAiUhzwxcLoPmDO
-	 2IuHqiLzvwIDy7W7imSEQpRTgj3j2PU7lLacDSWXpwwrYZukZ2U4yJW5hSgqg755KC
-	 SCgIWNwvrNyaeMFlkrTYZgnlfO88FmrCnMWuQbqrzzLgMuF51lb+/Oj+bZ9/R1Vb+x
-	 wd69j/3bHi6T98BqnOr60ZJh3+TlHkofLHOpwkk9ToeW4oY4oNcSUeOsAgU6ZY8/Er
-	 VHSiaVGGq4Igvroej6bmGJvaeFBzegImWKwgP55nzHCF2PJMFLTqV6QoPdB++81F7L
-	 tj7HuuOMmd89Q==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: stable@vger.kernel.org,
-	Alan Maguire <alan.maguire@oracle.com>,
-	bpf@vger.kernel.org,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH bpf-next 2/6] bpf: Allow dereference of BTF_KIND_LOC_PARAM address
-Date: Mon, 14 Dec 2026 22:33:46 +0100
-Message-ID: <20261214213350.856157-3-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214213350.856157-1-jolsa@kernel.org>
-References: <20261214213350.856157-1-jolsa@kernel.org>
+	s=k20260515; t=1797284123;
+	bh=J0RvDV4jj/T2bCaSlZvD8Yo6dGTg9zqEBY5KOGkhDcg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cdx/eidd4uuQWiyklxCmHMxlU8IziU+BUCkIdpTe/mbHrxMI21ohSCNd4FV47yT0H
+	 f0WL5n5szmE7by7Q9O8eK7TCpPRSIhSpEGhq/jp3M633z1L4iZL5kczXtBAHFWu0sj
+	 UMNtFT0J8VrGwnT/98Mt3pfQUrPxpF7UVZn93KBTAWgLNnKyxHOMoy0lrs6BNWN1XU
+	 O34d0qjzsglo8x9Gyyfj5v6JzKNBzN0hRlUCpc+sB/DmSxFAJZfK7MCsLWzlxRqJLJ
+	 VEtUl+RGWZ9Wg9+uEA+/llON3vnuIyf9GpnUxun+bR5mRJvufMd/AaNMh8ej31CqNn
+	 ddYQ77mmKZ+MA==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso3205651e87.2
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:35:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGxXiwtG2xG6D69w3tgK62jryzE7pm41IEOaxs6RFlY0YMkn19gNRFkhtZq5wvRhzan+wZc2LY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiSlCh+1IWmr6rzd9az0aSElWfiaUKSOI6sia5A9PEZ52jztY9
+	Ze558VmRIDV319Sk4UgDfttiEdL+TBjT4dbs4v61GCN7BXwDhsshmyyQeRaKulgDvl64pIaJBpS
+	XuSZLRx1R76P3rQYFUP2NiVD9XB2ai08=
+X-Received: by 2002:a05:6512:3406:b0:5c0:46a:af07 with SMTP id
+ 2adb3069b0e04-5c53f02f080mr85453e87.24.1797284122187; Mon, 14 Dec 2026
+ 13:35:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,103 +59,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
+In-Reply-To: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Mon, 14 Dec 2026 22:35:08 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
+X-Gm-Features: Aa3M54rahcnJEYyDYwRlI8MfzlVHS7UKxH3JjSYbUkHXh13SIjK4nol9dSDnoxU
+Message-ID: <CAJZ5v0jvxTB3T=njwN3waMpKE7Gzp9zqRq+sFibpTPzhbf5wEw@mail.gmail.com>
+Subject: Re: [PATCH] thermal: gov_step_wise: avoid cur_state underflow
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Juan Yescas <jyescas@google.com>, kernel-team@android.com, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
-a parameter whose value is an address. Many inlined calls instead
-take the value of a global or static variable, so the parameter
-has to be read from the memory at the variable's address.
+On Mon, Dec 14, 2026 at 5:15=E2=80=AFPM Andr=C3=A9 Draszik <andre.draszik@l=
+inaro.org> wrote:
+>
+> When a thermal zone is at or above a trip threshold with a cooling
+> device still at state 0 (throttle =3D=3D true, cur_state =3D=3D 0), reduc=
+ing
+> the cooling level on THERMAL_TREND_DROPPING jumps the cooling device
+> straight to instance->upper (maximum throttling).
+>
+> cur_state is an unsigned long, so evaluating cur_state - 1 in
+> get_target_state() when cur_state =3D=3D 0 underflows to ULONG_MAX, which
+> clamp(..., min(instance->lower + 1, instance->upper), instance->upper)
+> then clamps to instance->upper instead of the lower bound.
+>
+> An already-initialized thermal instance can reach the
+> THERMAL_TREND_DROPPING branch with cur_state =3D=3D 0 when a trip is ente=
+red
+> on THERMAL_TREND_STABLE (leaving instance->target inactive) and a later
+> update reports THERMAL_TREND_DROPPING while the zone temperature stays
+> at or above the trip's hysteresis threshold, or when a trip threshold is
+> lowered while the zone is cooling.
+>
+> Only decrement cur_state when it is non-zero before passing it to
+> clamp().
+>
+> Fixes: 2e82368359f6 ("thermal: gov_step_wise: Allow cooling level to be r=
+educed earlier")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+> Seen on Pixel 6 with a .get_trend() callback that reports
+> THERMAL_TREND_STABLE at the trip temperature: with all eight cores
+> loaded for 60 s and 250 ms polling, the cooling device of the mid
+> cluster spent about 11 s and 14 s of two runs at its highest state
+> (400 MHz).
+>
+> Based on next-20261208.
+> ---
+>  drivers/thermal/gov_step_wise.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/thermal/gov_step_wise.c b/drivers/thermal/gov_step_w=
+ise.c
+> index 4fa4377f0d42..8723a2724188 100644
+> --- a/drivers/thermal/gov_step_wise.c
+> +++ b/drivers/thermal/gov_step_wise.c
+> @@ -60,10 +60,14 @@ static unsigned long get_target_state(struct thermal_=
+instance *instance,
+>                  * the given thermal instance to pull the temperature fur=
+ther
+>                  * down.
+>                  */
+> -               if (trend =3D=3D THERMAL_TREND_DROPPING)
+> -                       return clamp(cur_state - 1,
+> +               if (trend =3D=3D THERMAL_TREND_DROPPING) {
+> +                       if (cur_state)
+> +                               cur_state--;
+> +
+> +                       return clamp(cur_state,
+>                                      min(instance->lower + 1, instance->u=
+pper),
+>                                      instance->upper);
+> +               }
+>         } else if (trend =3D=3D THERMAL_TREND_DROPPING) {
+>                 /*
+>                  * If 'throttle' is false, no mitigation is necessary and
+>
+> ---
 
-Allow the BTF_LOC_PARAM_DEREF flag for the address location to
-describe that, so pahole can emit such parameters instead of leaving
-them without a location.
-
-As with the register dereference, the size is the size of the value
-stored at the address, so it does not determine the number of value
-words. The address is stored in one or two words regardless of size.
-
-The section name is allowed for the dereferenced address as well.
-
-The 7.4 kernel rejects the dereferenced address as invalid, so BTF
-generated by newer pahole that emits it fails to load there. Allow it
-in 7.4 as well, so it stays compatible with such BTF.
-
-Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
-Cc: stable@vger.kernel.org
-Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
----
- Documentation/bpf/btf.rst      | 5 +++++
- include/uapi/linux/btf.h       | 4 ++++
- kernel/bpf/btf.c               | 8 ++++++++
- tools/include/uapi/linux/btf.h | 4 ++++
- 4 files changed, 21 insertions(+)
-
-diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
-index c3b8edfc9a8d..43857f525e00 100644
---- a/Documentation/bpf/btf.rst
-+++ b/Documentation/bpf/btf.rst
-@@ -598,6 +598,11 @@ The ``flags`` field describes how to interpret ``values``:
-     address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
-     ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
-     of the loaded ``.data`` section.
-+  * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_DEREF``
-+    dereferences the address described above; the parameter is the value
-+    stored at that address, for example the value of a global variable. In
-+    this case ``size`` is the size of that value and the address is stored in
-+    one or two value words.
-   * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
-     words it describes a multi-register parameter.
-   * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
-diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
-index 54399b43466e..2fba9a3b35a3 100644
---- a/include/uapi/linux/btf.h
-+++ b/include/uapi/linux/btf.h
-@@ -237,6 +237,10 @@ struct btf_loc_param {
-  *   respect to the runtime base address of that section instead. That's the
-  *   case for relocatable objects like kernel modules, where sections are
-  *   loaded separately and there's no base address for the whole object.
-+ * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-+ *   the address above, the parameter is the value stored at that address.
-+ *   The size describes the represented parameter, while the address has
-+ *   the width of the value words.
-  * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
-  *   with vlen 2 it is a multi-register parameter.  Register numbers are
-  *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 4a4ee0296084..5cf222a7d485 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -4874,6 +4874,14 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
- 		if (vlen != (size > sizeof(__u32) ? 2 : 1))
- 			goto invalid_vlen;
- 		break;
-+	case BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_DEREF:
-+		/*
-+		 * The size is the size of the value stored at the address,
-+		 * so it does not determine the vlen of the address.
-+		 */
-+		if (vlen > 2)
-+			goto invalid_vlen;
-+		break;
- 	case BTF_LOC_PARAM_REG:
- 		/* Reg or reg/reg pair */
- 		if (vlen > 2)
-diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
-index 54399b43466e..2fba9a3b35a3 100644
---- a/tools/include/uapi/linux/btf.h
-+++ b/tools/include/uapi/linux/btf.h
-@@ -237,6 +237,10 @@ struct btf_loc_param {
-  *   respect to the runtime base address of that section instead. That's the
-  *   case for relocatable objects like kernel modules, where sections are
-  *   loaded separately and there's no base address for the whole object.
-+ * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-+ *   the address above, the parameter is the value stored at that address.
-+ *   The size describes the represented parameter, while the address has
-+ *   the width of the value words.
-  * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
-  *   with vlen 2 it is a multi-register parameter.  Register numbers are
-  *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
--- 
-2.56.1
-
+Applied as 7.5 material, thanks!
