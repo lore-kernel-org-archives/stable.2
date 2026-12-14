@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=EAcXX70gIn+NvH3zkOhiQI68Aku31pmMAVrScbN+sC9+2+cuth7tLiqZKRZaaRReEmIe
-	 5taezoqzPpoFT8pwpcOQZPPX2Npoim75ArDiTWezzwHj/DR9nC5HMGapEBHvp3G9KJZdk
-	 dUKp3XmgCcMF/I8y2cLYnnkLHSLWg43jIbjU+ihtJd77VGRZWKrR+Kz5phOGg/qN9iD4W
-	 +7GWfzFN1UxTtS984G/cspq7AeVi/dshtCDjrQsRyBN1D4pmRuob2zNtJqrpZEvICp7Vy
-	 C6UoI3kFy3B80VicoBoQHTeX/Pi14DIf+ip5qd11EHSnbcEjBGbs5bOANqK3iuqqSfg==
+	t=1797239285;
+	b=bAxVguzs/iODJdCR47g95OIf0WcKU/TiniSMfFswSyPFI/7MHDjnD4GYR7LD8UhikGXK
+	 emN0agIy/s7m0HZtSriFFI10UKMAd2cdpcdR72cwKsgAUWzjr+GvetFVT0mYGnmy9UtBl
+	 clode2ieDc8niN97u7Wmd6FiDU10ewHVx/GIGh2wA0ShZRrZmUx/a005V4zuECD8N6gri
+	 E7zBo+X5II6OYLmKpX9h+ANq+Wi0otO9ZR0cYVT5TymOqh2+S0HS+fNO0sRoQDdlD3joK
+	 zHEFg6PW9m+DPFhj5mii/iqS46v3hyMdQj0bfRh0G6YTZt4S2l/QEApV6I+tNsqoUyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
-	b=BGEhyLmbEvtD2xs3etTvXNryXl7cqp6/gnHo4RyqcY8ZbBU0Oanv+h9rfBHwKi+hAE9x
-	 AoUm5AZgux0/m4S8vJCBVePOKoRFAWSIEFBVb56qTQPU1wKJS3JHSKblIvjVf+HcQ9hVL
-	 gR3fkcRND+C6rhzxMlBd3djjuZWxmX6rP3NTnogDcsoOIwHf6PKMH1b9G6jPpXxz7qOAw
-	 Widv0iP9/i/tX9tWQwZnoJ1/1uWknhGFvrwLuw/KwZ9GgjyQrBZHpC36StUiJRy0arsxF
-	 e82jWVDqeLPHRFKMqsp9J3PYIoJvJBHy+5mG6B/fqaf4dFXkam+AAZD67J35CtuO0VQ==
+	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
+	b=3yxGuJ8Wt+Vso6NfLI4yL45M//EYSq1rZm444Zk1E6V+dsWnU+0pBe6Mww32lOxIjeza
+	 G6yCN5c4PQOk2rBlNeNjY4uln6Gwv9yFmTBiIxPLdUQ3rlIUbJrHe0PzQp0bRa8Dj3/zo
+	 CytyihNZd3NrNZvKm+mA6MtiJ4e+7Od75hup4Qfd3v8T4siTKDFWQ4tYBoKiG4I4nUNTb
+	 73EFs/j33Tc5TeSOp+Fc0/1pV+MoJt75p+l/RxTlq+UG2ACSKWRXtR6tqyDwhMWPT8da4
+	 eKYvFNCTlDcMQt8p8WXUyvttZ6/PMm5CXc1tny/UvLnpHe9RZgvYv0wbLMKsVRvfefA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEF4606F0FA;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247976074058;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6241F02808;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9DF1F01824;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
+	s=k20260515; t=1797239285;
+	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ms08GLv5BNaqHcXhKkuDSJm0Uh7jTGQhd6tBOgWIM5TsD+Dby+j82tMBVc9HyYbqB
-	 Kv6SjfQbYisuGxkVwNGPdxMYcfVZNd1DUqfabAeFhVV8aZKeLnKrjMEd1Pn/nx17vH
-	 pBl00RnFCtBwIOMWLvp5lfBBHo//zj9xYSYGP3OAAXSYlNCMGSF6O4X8ka5+eY3HSl
-	 gRr+pXdXmudRmwhUvVRN5yuyNxM01DmG3ii7T8D5zbtw5HKz3iI08whwMH0TCsc9Wh
-	 y+lNwAJF+90jOMMxPv+mVjxsrR0EDrth1ao87Er4QdqLqSUrkn9rpcYxapLXQYoqir
-	 pBaXYUZpa7o4Q==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=dDXwhuan1kNcDChzbJMIaJ3TCin8cC1VBsB2AOnxs1s8jYwpdRiCYS5tSgu0i4Gb/
+	 97PDAdQ1BKzvgSlVU7M0GxcGKlJxw7sJSqC42Wl3keEfoR0CpkvTzLD6mEcPWC9Jws
+	 alGotfmNg7pvTzatFTGhnv+5qdEDUeaYRdzXlyt67DozW/dczNVWUGt8AxS6bszmIN
+	 HWqewnTxSfMAnO5H6478VBidVH1r5uZXcC6OBYDGRgumSX3OtBqT4i7wCbFXRo3HGN
+	 wB/0bTI5My+OYK/PDqIcWb/duIFOiBJUHmopgXIL33GJnfBIjE2CB6T0nn8ri4T0d3
+	 a9lZixAnxaCuQ==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-crypto@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Vladimir Zapolskiy <vz@mleia.com>, stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Herbert Xu <herbert@gondor.apana.org.au>, linux-samsung-soc@vger.kernel.org
-Subject: Re: [PATCH] crypto: s5p-sss: init tasklets before requesting the IRQ
-Message-ID: <20261214-smoky-judicious-caracara-ef8d7b@quoll>
-References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Dmitry Osipenko <digetx@gmail.com>, stable@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, Thierry Reding <thierry.reding@kernel.org>, 
+	linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Jonathan Hunter <jonathanh@nvidia.com>
+Subject: Re: [PATCH] media: tegra-vde: init completion before requesting IRQ
+Message-ID: <20261214-lavender-beagle-of-fury-c8f2cc@quoll>
+References: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,74 +60,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:44:26 +0800, Yuanfu Xie wrote:
-> s5p_aes_probe() requests the feed control interrupt at
-> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-> published inside request_threaded_irq(): __setup_irq() stores it at
-> kernel/irq/manage.c:1796 before the call returns. The natural window is
-> only the rest of that setup and a few assignments, but
-> s5p_aes_interrupt() can run while both tasklets are still zeroed.
+On Sat, 12 Dec 2026 03:26:47 +0800, Yuanfu Xie wrote:
+> tegra_vde_probe() calls devm_request_irq() for the sync-token interrupt
+> at drivers/media/platform/nvidia/tegra-vde/vde.c:307 and only calls
+> init_completion(&vde->decode_completion) at :337, with the OPP table and
+> the IRAM pool allocation in between.  vde comes from devm_kzalloc_obj(),
+> so until :337 decode_completion is all zero: done is 0, and wait.lock
+> and wait.task_list are uninitialized.
 > 
-> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-> is queued and tasklet_action_common() calls t->func(t->data) through a
-> NULL pointer. The fault is in interrupt context, so the oops is followed
-> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-> those status bits set when the line is unmasked, for example left over
-> from a warm reboot, kexec or a rebind.
+> devm_request_irq() passes flags 0, so __setup_irq() auto-enables the
+> line before returning, and tegra_vde_isr() can run on another CPU in
+> that window.  The handler's only guard is completion_done(); it returns
+> false while done is 0, so the handler proceeds to complete(), which
+> takes the zeroed wait.lock and calls swake_up_locked().  On a zeroed
+> swait_queue_head list_empty() is false and list_first_entry() yields
+> NULL - offsetof(struct swait_queue, task_list), so the handler reads and
+> dereferences a near-NULL address.  The offset is 8 on the x86_64 test
+> guest and 4 on the 32-bit Tegra SoCs:
 > 
-> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-> delivered in that window produces:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
+>  INFO: trying to register non-static key.
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task kworker/1:0/27
 >  Call Trace:
 >   <TASK>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0x133/0x5f0
->   run_ksoftirqd+0x33/0x60
->   smpboot_thread_fn+0x156/0x490
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
+>   complete+0x5f/0xe0
+>   tegra_vde_isr+0x77/0x90 [tegra_vde]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
 >   </TASK>
 > 
-> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-> before the interrupt is requested. The hash tasklet and queue are
-> initialised unconditionally: the handler schedules them whenever hx_end
-> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-> branch would still leave them zeroed when the hash algorithms are not
-> registered. Kill both tasklets unconditionally on probe failure and
-> removal for the same reason.
+> Move init_completion() to just before the interrupt is requested.  It
+> only touches vde, which is already allocated, and the statements in
+> between do not touch decode_completion, so the completion is fully
+> initialized whenever the handler can run.  It acquires no resource, so
+> no failure path needs to undo it.
 > 
-> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+> Fixes: cd6c56feb591 ("media: staging: media: Introduce NVIDIA Tegra video decoder driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
->  1 file changed, 13 insertions(+), 14 deletions(-)
+>  drivers/media/platform/nvidia/tegra-vde/vde.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
-> with s5p-sss built unmodified from that tree and bound to a stub platform
-> device that reports HDONEINT. The natural window is a few instructions
-> wide; a kretprobe on devm_request_threaded_irq stretched it to 2 s so the
-> interrupt could land in it, and no run without the kretprobe was tried.
-> The unmodified module oopsed and panicked in tasklet_action_common() in all
-> five runs: four with CONFIG_CRYPTO_DEV_EXYNOS_HASH forced on for the build,
-> one with it off. With this patch applied the test raised 11 interrupts in
-> each of two runs, three of them in the window with the option on and four
-> with it off; both completed with no report. The unpatched and patched
-> modules built without new warnings on 7.4-rc6, with W=1 and with the
-> default flags; checkpatch --strict is clean. The patch applies to master
-> b3b75d4f18c4 and the order is unchanged there.
+> Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep, with
+> the tegra-vde module built out of tree from the unmodified 7.4-rc6
+> sources.  A kprobe test module held probe() for 1.5 s right after
+> request_threaded_irq(), and a second module raised the sync-token
+> interrupt from another CPU inside that window.  With the unmodified
+> module the run reported the trace above in 3/3 runs; with this patch
+> applied the same test produced no report in 1/1 run.  The natural width
+> of the OPP/IRAM interval was not measured.  The module builds at W=1
+> with no new warnings, and checkpatch --strict reports nothing except
+> the missing signature.  The order and the surrounding code are the same
+> on master b3b75d4f18c4, where this patch applies.
 > 
 > A reproducer is available privately on request.
 > 
