@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=lFQ65ysUnMh/nRUbeu1ndrI4ayo91S6tSUx8wlAU0ZCMSNjC5SsBmWO0a0kMTqq5boFk
-	 uJGywHA4t6BEBHq2Tx+Vo4G1YC9Y+34DwJwlAaUvWKg7H0D8Qy15PkFWLWOYRb82zx6PC
-	 u531ifu7E/s7wQpXyEhv20wLrhSCoyrNMEFgC/b7oXBnhu89MMPecC7Ufp0n/AdSPLC3N
-	 NWWAkUySfwBAqBHOr0rW4iRK133Koahld6HakzPd7Q2nAAa9eIjXDfEtHvJRw8SLuiUl4
-	 Cc4VaWIhpZwrQLU3Bfib63An3H1yq0LQ7n3AOd3ZwgXG72XuHz5tpKVyguUSeWn1psg==
+	t=1797239275;
+	b=yOK0iHZucxeMX2m2kdZxyIFxBcQphcag9stdfU2I82xSfFEne5T7bp7Dl1CFlPPUnmGm
+	 SfyO9h2jNzYJeQLXcegMZ2DS3f3G3Yuc5OV71XbySfCFSHyPcPrEaAQhFl3xOdqpKx7Nf
+	 i43sdaO7G9YqS0WdobzogfGlQkJ/XjyzmJh8pzs5kialt+wlJBFHe9XfcJ3AKI+Sc3QY6
+	 ZD9xlZgdQFGUEmpKep2iNilfZ1EepnE98Gn01MExn4/X6bTtH+V8SrkXKud3qALE0k/26
+	 A3ceWn2qzqg6LWB9qiZQCPj01oMiUwV8TbOUE32j9bacWfeE67dQa4s+xemMe01Rtag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
-	b=y9KmwOgC+wUM+rBHlaScBBSlxMJgtu7IDWdvg6TKizcJcp+3PT6x15z5xMAr5uCcGLkR
-	 ZJxqtKj6qmtuwow8bhJnnnBKdkf+otADj8RfF1xxIFo4j1CDOtyFMahHcYtHbNq57RQWP
-	 vHlBI2OaC+RE4g+gXx9ZJdBY/oxIcH4GDfcinkrp+U+sU6aB3aVmiaaXEe/ezF2R63HKJ
-	 6joy0VjwrDzXkLRP6vyGrdE7RP4sDyd+s6BAnP736M/S2O/hJqYPDdKpiXi5GF9fWFkwm
-	 jk76kJPg60Fx8ztIiR6KY3xisIbj8bacfJqOakWrY7uphg5WlbTLFHoqUOSS/AhAbCg==
+	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
+	b=QIz0xh6RP4cQ+ctYOJGTGOPuX43fEadnGabZLiqL2jJ76oZlXeQpVeBTTErVjOyW85B2
+	 rt/Rc28JodTb6rbil/Zo/IKmY0OhfjkRTwu070MQweokPeLN830RNYPw6meNaN+fHALLf
+	 z6qk/3woUGth0/B5cOAdilBeDYJfyYrAaPNmwi5E83T2h/awzoHjfOWi0ArFcIpQCnvuw
+	 VUwOpullKf88FbRtP1rTieC+CHVpEeB4tj9sDdB271slclIWtasbA5D57AivPFkJh6iBc
+	 R6pH1vnfPrRrjAKUenDDgo0fZWDNt1mAGCCfr+NG4kJlMcdVtw9UB2BS7tahHCIIRMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADD8606F0F5;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673B2606AF10;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6841B1F02807;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A755F1F01824;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
+	s=k20260515; t=1797239275;
+	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nzOdW7OmiiDE20qz8D7oi1sxsgAHmcsPZiM8FvJlIE8XyECD8Tke9Rs3yB0LQSo5U
-	 uG/cHv9B3EKTdz67MzRP3ZERlVE+NButlghRugYokGZsyv+EuHbmBeGjsKm76lZtq7
-	 xIJccDAQkoI7bEqeiZMm9TAqja7K/ioSuzhCwDd5FwQH6RAM3sy3v2akpenVVG4HjE
-	 2CaPNM8kakKGDVWnAs+W5VsKLP6m802V3K89bF4lF0jF/atUucTcbAOg7JkVEdI5HU
-	 mDjGoN8akq1QFJddAAa/KGRJVRmP4xVXJ8v6qe+je6KsY+luEQp/5Z7uKrUybfAt6T
-	 acSR072cjWWxQ==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=Zjwd+dI4TxC82myKtQQuJvnyPkF2U39z1thxzUtFJvPGikhzGpMtTVtqkK6HAFzp6
+	 9IRqqUoFF1EUTMX/TLL9fjWHO70lKxUILutc735pBhwFFRKeB7kU7JsTtJH7u0lr66
+	 YTlGkqutfhM23n7RYgZEjJ5D0eWbdKyg1Kt4plsvzadJ7+vDB6rCBVHts9UASqFiTG
+	 L+Mm0KGJydvXx3pHGUOFVncNoTu1mV38pocLvGetKOflE2j3FGNJK3w53Cf/hIYIO4
+	 +kQt7cb40f/oTsysj/hSaCrXWnPvVhmuZhyXJ5xNDqLv/fTTiXNdzz3oRR4h8MFqii
+	 pk3vSEWohX0kw==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: herbert@gondor.apana.org.au, stable@vger.kernel.org, vz@mleia.com, 
-	linux-kernel@vger.kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org, 
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
- IRQ
-Message-ID: <20261214-topaz-chowchow-of-finesse-dddecb@quoll>
-References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+Cc: jakub.turek@elsta.tech, stable@vger.kernel.org, 
+	kees+treewide@kernel.org, linux-serial@vger.kernel.org, gregkh@linuxfoundation.org, 
+	soren.brinkmann@xilinx.com, jirislaby@kernel.org, linux-kernel@vger.kernel.org, 
+	andriy.shevchenko@linux.intel.com, linux-arm-kernel@lists.infradead.org, michal.simek@amd.com
+Subject: Re: [PATCH v2] serial: xilinx_uartps: register clk notifier after
+ port setup
+Message-ID: <20261214-cherubic-rousing-rook-4317a7@quoll>
+References: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,79 +61,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
+In-Reply-To: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 21:53:26 +0800, Yuanfu Xie wrote:
-> s5p_aes_probe() requests the feed control interrupt at
-> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-> published inside request_threaded_irq(): __setup_irq() stores it at
-> kernel/irq/manage.c:1796 before the call returns. The natural window is
-> only the rest of that setup and a few assignments, but
-> s5p_aes_interrupt() can run while both tasklets are still zeroed.
+On Sun, 13 Dec 2026 16:21:17 +0800, Yuanfu Xie wrote:
+> clk_notifier_register() can run the rate-change callback before
+> cdns_uart->port is assigned, so a clock change in that window
+> dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
+> after the port is set up.
 > 
-> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-> is queued and tasklet_action_common() calls t->func(t->data) through a
-> NULL pointer. The fault is in interrupt context, so the oops is followed
-> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-> those status bits set when the line is unmasked, for example left over
-> from a warm reboot, kexec or a rebind.
-> 
-> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-> delivered in that window produces:
-> 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
->  Call Trace:
->   <TASK>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0x133/0x5f0
->   run_ksoftirqd+0x33/0x60
->   smpboot_thread_fn+0x156/0x490
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
-> 
-> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-> before the interrupt is requested. The hash tasklet and queue are
-> initialised unconditionally: the handler schedules them whenever hx_end
-> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-> branch would still leave them zeroed when the hash algorithms are not
-> registered. Kill both tasklets unconditionally on probe failure and
-> removal for the same reason, but only after the algorithms that can
-> reach them are unregistered: tasklet_kill() does not stop a later
-> tasklet_schedule(), so a request still reachable through the registered
-> ahash algorithms could reschedule the hash tasklet after the kill and
-> the callback would then run after pdata has been freed. The probe error
-> path already unwinds in that order, err_hash unregisters the ahash
-> algorithms before err_algs kills the tasklets.
-> 
-> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - In s5p_aes_remove(), kill hash_tasklet only after
->   crypto_unregister_ahashes(), so no hash request can reschedule it between
->   the kill and the unregister.
-> - Keep the v1 reorder: both tasklets and the hash queue are initialized
->   before devm_request_threaded_irq().
-> 
-> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
-> 
-> A reproducer is available privately on request.
+> Register the clock notifier only after the uart_port is set up.
 > ---
->  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
->  1 file changed, 13 insertions(+), 14 deletions(-)
+>  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
+>  1 file changed, 10 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
