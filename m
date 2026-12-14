@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214593;
-	b=aUKW5ZKAZAJScNO2FDTtEgqH5cnnH+m6bgdi6CVmAO30UkNJZt5oRmQgmFDfBJo8B0x2
-	 73TKjTVAN3xMcPVXSd8VygUe8dOhBs0O4ddlX0xd9b6eMXuPA3UFar/MKAU0kzOaDUyZp
-	 +La+5jy5Vpgm7K/igDjXw+tQFBL9UlyXw4QlBq7wzLb+VjdDWm/T9o/k7PES8UJXCdRk0
-	 Jgv1l1xAju/OrPmW1prRf2mILCM6EWDmy7pZ5skJsPXKwqN7REifjKxnfgm5f/zYIgUi9
-	 mnmHM7ejbyZ8W/uiPBmHrMdCY3VNujxvZG/bGwNEFX4jSJPQX3kl01bOC8vW1VPcdRw==
+	t=1797214612;
+	b=vpLV5eEA/3Bwe+nmgfOltRY7JgY2tQaY9TnxoJYk0x9VcnZzs7HvcoSnpXkuOgHAJCE6
+	 UQ16QBq9HpW8EEnp0e9hiRnGZzrhwnEdLtCvTQzzZTmBaWiH+8mMip98F2hJdps8F6auV
+	 /sk9zYvaFJiOGANJYEiIRApOj7Hl0dKJ24hWIGbHMgPrxaeRGLzLAvGBEN0g0BuJPng/D
+	 HjPkw0d3ogPoyXXiyywZIri6vANTPWruLuyoohV7d+2xYOkPWMi4Sjpdu7PnuuC1Od6Eq
+	 u9y4Sgh8LQO7qk+Zr/MOoeDAkZYwZeL7MkhbdSn+ak//4aq8sW4FY5423A2NqnLNEOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214593;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SCsIXghD3fy1N4AKsju64DfU1bB9a+7VA8UZePJtBwM=;
-	b=ZULCLr/Q7vjMXnZswE2koOqJPKlsAahXlY7OZIb1UhsrPYz/WlDqJlpG3cn+jj5ZehJC
-	 Tez42aJ+0lsv8DW9MpxTQNysM5/u7wqcoGhZtlTqjtASMNh+7J321g2H4AmPDWkVLiXcn
-	 O31/nO7QFYWNzCH7NQoSV9jpJySaFjFFF8LJhZAYH5HRzBB9r3lReaq0y4MVtM9xCDs2X
-	 UqCR1LPwjxscI+crcwJc+THJmUiBJVxgWRywyHcAg1cIzktld8L1dGA0sqwgaYJkBsU8M
-	 v1oUrXzp11ldMXDOBaxp3oXbrQLoTj6DKnz8Yj9nX9gLm3irqPOasv2Q5fqMdnmV5vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214612;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vEBLHSdgnonjTu8TpIyfWXjM9jwQd3YU9zxEn9dXux4=;
+	b=CK3JGcg8t7PEz7utXVzYcIFcVr0r3i4223Rd76X4KHFb4pvCq42MWURi/WDXKg/jy72W
+	 pu6owRZqjIDNE0Oyy8mHk7F3L6lyyCSTGPw3/Eib0wBask95AqOraMxhOIiEKbZvZzQxB
+	 hvbZg+cYXOQFczIEc0KJ75Aj69kZvJJnJrGEegqOi0cqzra2EY3o1DmLETTDRyFua0X9r
+	 8DzK6baPlI1cSO10hhFwEOCp88dTpECBow9MSHiY5D3Blvmc7GjpUeyMpUYaH1Tae/mN9
+	 n8p0YqUzw3ijI30Uurdw45JUNkmmlHBWP0G8i28LAO5vaL5Hdkb1jZ30GtdYCk6FlMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.121
-Received: from out28-121.mail.aliyun.com (out28-121.mail.aliyun.com [115.124.28.121])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIkPzGVu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD91606A32D;
-	Mon, 14 Dec 2026 02:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD91606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2101424|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14794307250485331621|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzON2_1797214582;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzON2_1797214582 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:16:23 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: andrea.porta@suse.com,
-	linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	iivanov@suse.de,
-	phil@raspberrypi.com,
-	wangxiaolei01@kaihong.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A44E2606A336;
+	Mon, 14 Dec 2026 02:16:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIkPzGVu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B7E0B1F0156F;
+	Mon, 14 Dec 2026 02:16:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797214612;
+	bh=vEBLHSdgnonjTu8TpIyfWXjM9jwQd3YU9zxEn9dXux4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KIkPzGVuE1fhve3vmDBKEqPTHG0pJzyJL2VBcK2yHW0fG/kyEQJwI7toort+MnKad
+	 SEFSP7x1p5mZcQgS1Pre+9LZjQISzIow/LHAytHWjnuvPpuqHr2nA7uAavfsN1z/Mt
+	 P4PcPKlZSzM54NOdE59UBz1Ct6Ks+JrGdNglFL+O8MoaItf2UtIPiGTl7W//0D5DBG
+	 PBJCP0g3oCq5YNsQsUg/z/rB7jYRCDZO9O6+RUwotfgcLZup2OTMwsAlbrr5cB+RyH
+	 YU642rJ/WQoKbOFI31WgM7AbjoW5EEJvrKSsIlN9lKZLtHi/PN3d1Vv44AqivhqMBj
+	 NzxNA9SQ/cRsQ==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v4 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-Date: Mon, 14 Dec 2026 02:16:16 +0000
-Message-Id: <20261214021616.959177-3-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
-References: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
+Subject: [PATCH v2 05/32] KEYS: trusted: Validate public_len before reading key attributes
+Date: Mon, 14 Dec 2026 04:13:52 +0200
+Message-ID: <20261214021420.1799762-6-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214021420.1799762-1-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,66 +84,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The rp1 driver open-codes a dt_free_map callback that frees the config
-arrays of pinctrl maps and the map array itself.  This duplicates
-pinctrl_utils_free_map(), which the pinctrl core already provides for
-exactly this purpose.
+tpm2_load_cmd() reads the 32-bit objectAttributes field at pub + 4
+without checking that public_len is at least 8 bytes. Reject blobs with
+public_len < 8 before dereferencing pub + 4.
 
-The local copy only handles CONFIGS_PIN maps.  Because the driver can
-delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-maps may also be produced, and their config arrays would be leaked by
-the open-coded version.  The core helper handles both types, so using
-it removes the duplicate code and closes that leak at the same time.
-
-Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
+Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ security/keys/trusted-keys/trusted_tpm2.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index 507c6005ed53..bf990b9dd7b1 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
- 		   irq, irq_type_names[pin->irq_type]);
- }
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 9f32b2302db2..f08f7eac39ab 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (private_len + 2 + public_len + 2 > blob_len)
+ 		return -E2BIG;
  
--static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
--				 struct pinctrl_map *maps, unsigned int num_maps)
--{
--	int i;
--
--	for (i = 0; i < num_maps; i++)
--		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
--			kfree(maps[i].data.configs.configs);
--
--	kfree(maps);
--}
--
- static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
- 				    struct device_node *np, u32 pin, u32 fnum,
- 				    struct pinctrl_map *maps,
-@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	return 0;
- 
- out:
--	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
-+	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
- 	return err;
- }
- 
-@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
- 	.get_group_pins = rp1_pctl_get_group_pins,
- 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
- 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
--	.dt_free_map = rp1_pctl_dt_free_map,
-+	.dt_free_map = pinctrl_utils_free_map,
- };
- 
- static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
++	if (public_len < 8)
++		return -EINVAL;
++
+ 	pub = blob + 2 + private_len + 2;
+ 	/* key attributes are always at offset 4 */
+ 	attrs = get_unaligned_be32(pub + 4);
 -- 
-2.34.1
+2.47.3
 
