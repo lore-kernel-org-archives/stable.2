@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251521;
-	b=uCKiHWPBDRBfChnPY5xwNpakfUsjZM1+PSZdjYyIKz9tOwRtuhEylEmOAW4RCbYXZaWs
-	 xybNM1d2/dZPyIi4AqJzwL9bt7v57CO/NFfzi9Gse+lXhYLNEqmFyBjW5FtdSXKHbpwHo
-	 HcCjYM8bPPYnrgtv9w0NtjNrmjcjXEROqRPqGoMp/y58+brHtkXzPKW+LGb4K+DEtdtWh
-	 Y/mXQ8i/2XZMw+69IYY1DLYG0B8bnW5fsdVD6mAy6KfaOjQ0CgaHDXaXRTfMEExeBxJkL
-	 0OHkN8YzUYUzG1R+GUdmAUo1cjf/F5de/nSwcYUvxsBaH3gKHCOajk+x+0EqEvDgDXg==
+	t=1797251646;
+	b=JV4oZH5vG3VqGDPX98VLRsxda3liDTH2EVIhtNhqD5VZSzkcVP7BK7p20n9ECy3j2lj+
+	 qcAK3YJsMs2LabMvNJAL5gsuj+vSLApRWmcNrOl+1P9IKZDy9GgPwfb46tvNcWPqsM0CW
+	 ssbOamGT1eRwejBWzviszplNC46NExKYA/ThTlFnx1rdC52srhBcESJmPwPcFHapxfjY3
+	 zakL9WhRWr1x/zHd6RrgxqPk6gOOuCY/PC1F/hZVT7de8mnJ2xZLle3BapqioISHGaxeB
+	 5WYgSYDTTK6J42ChfKr8/VbZkvqmm/WEdjQy3rZIjN31+KBrJhcXl4KvEi0+2jwB6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZP/Q7ACUUWf7OOumK8PewUROPKDBXS9O7bqm4ervPlI=;
-	b=0n3BZP1KiXdIE1O+pjZajxf9RpjIR3x80UW5//lzk1fAtqml0IXSpwMX57ojCrJFbh6l
-	 rMkjBZLhCFGIDxy15LCCkggyPso7gjtjoGSCGD81U08hYFCTQ55HNJyvG3f7uEYeZfUpy
-	 afKcPzoT8Bybu3M6zrUvPhMAjqR8v+LBAh6oSxXO5prJA8bilGaoR8DRvfijeFujC11PM
-	 k8qztJ1W/uSiwus37zO23u03leESn3ml8eXZIK6hIfKjb//z0IREUJcmrOgxqwIOawnsM
-	 qrpRN/8438yBkIKGkAOnTsAy7R6Z6V35iVAEPi+t4b5tcizUPOHjNSNqu0hlGT3Z8JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251646;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	b=ocIHsDMkZfefhar5vKGV16coAYriXmSAe1sRNYnaW04SRpgACLGxXsqBoU2qF1Gs2KqK
+	 gYgIQPHV0mewmoVEGFZiV9TLYl2Xvm+KQ7U2L1ryw+ezVRhw66iO5HVmyd3EgjJvwXxBL
+	 1hOTk5CDVRVArMXDMZtMgx+7rLzTCnmINRY2faRx4VyYP1RV1qL9SH98X0GutFpee+oEo
+	 F0KvZc5/hHxO/BvvqyJVAxpun/n1NEg2xwgLRA0+tYjXt69I643G6xSz6Jha8kzHd7qYH
+	 a1uEsvnVg1Ymom3INjTCci1nDnJPspyBLWFA72TDa+CFdoSLntyOtk8iuMT51GLN5GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4gI2N4j;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFB4606A695
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFB4606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A81606A31D;
+	Mon, 14 Dec 2026 12:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z4gI2N4j
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so5548619c88.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797251520; x=1797856320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZP/Q7ACUUWf7OOumK8PewUROPKDBXS9O7bqm4ervPlI=;
-        b=Z4gI2N4jg0PYCWIduzKEYbnefIp0b04AOZfZ22U51mnuD0SZI13ICi/HeXwhXxzqpK
-         6jY2m+h2n8eAgZ4tt6FTgFMss5SFCNgadEXNMs8FbMis1k+YMh0fZJXh/54IitzwoeQD
-         tqYKd86HbXyOhLc4P6oHrKc8crzG82TJHmik2kR3aspNZZTMIUV/2LlBVC3G/XPz+ULn
-         ApLOcAuYW7bFaBIy0NnT16VrgzPGH0v0oKtbW2KDwIIy2o1ZeKDszSL88QGeQ7uh3Na3
-         MPfQko1p3SLZjSJ+d6/UsndnZD1Mh+Zu/neGsvRxA9HIErzrT7vPSlKFfco3e5fHDVZ/
-         3bJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797251520; x=1797856320;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZP/Q7ACUUWf7OOumK8PewUROPKDBXS9O7bqm4ervPlI=;
-        b=BsxdilfYf8q1/PzgFCQRzsu3i3RrSPKVWMYr8+dRw2obdg99l81wCgE+LTF8oXn+Wu
-         nCDbUSkrDAoJp4wCXTj3QQlylAK3EHJdADbJQJnA2M3jrPduOUx3EbA6Q6esYoBywCJa
-         EMYkF0wPxVAmDfT3w8D/mf0Vi0WBqJKM1lPpXpYNnXwMtyX6xXDQNeBMpQTrdUxa8Kjw
-         FkU43jm5YA/dOh5Yg4btEwJqbaYlGID8lATpDJdWT8NA9+L0tDL5Wv2dQZoNTFS3sHuX
-         G4VAJbd9QiTdJQ4pqPwFMI9MXuI1TC6oLza7AtcrLlJh9HOy71Tzey13CxcfwdIY+SjU
-         Mm7g==
-X-Forwarded-Encrypted: i=1; AL+hErGGZeDYbl2bDJXY099306On12mP0GFk/HcmSJ5EjZxJwyi3t89KeIwoxy2+n8+frJDpeULg/EY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9TAOE8V2EPTvzKgzbaV3iZqmfdoBAHfVqVQ7QJjDpsfNbqOXFT
-	9RMfmoSrGo9WKwdh/CFmaXqi5Oe4E0mXcH8KV9VOlO/RZgEqelL9YZF9
-X-Gm-Gg: AZFdTZduXn4QMQffSg2Bl7Nq8zLLyYY/U+3/67H5stMaDdrLBPBuo8mQ8FN+eDTqhCa
-	zy939EsbGrH/YwGo3RTuahwGDozOXYpKhCIFOwK6WQMbUiphoZ1bT65rx3sonaCFfH7KrfK9T5/
-	3ZRv8Df0in+jiQW+c6b43GFi+S4TQElkcNwOGW5YulpU2bQZ0cXrYwkEkBYJZ/BNp/GlxbiOHAe
-	4Fg3/mqJbGccybnLplzwPYPcHctuvboU0itVq2JS5M7SpB8vfK4KCcvgdmLkTwN+E+MK2r7+yY/
-	iqrV1nMjZblPofmeheXBIeCSg8dNtrsqHMzRTsZAWCF3pG4CQhSjG3/KJIfKwQDByDZb1rSPOvM
-	HWfGPHwDhF5TXcuhfHqCP/LBVfhDSPm2HAEJUn6J7AO31Ye8pgW2+WN8gcu1Gyo07i+odI/Tfnq
-	iw7BwhxRetRKOSGzaJCw8LHRty6Pu8SYUED5GD/AT6nIdj+04GWyyHntbFb+yPk2u5AyZGKGI7y
-	SRJ7LBofzv5QTIILm6n2wykIOJ+VSWNJMJe+QtqXG41F0N9KIAH1adAlezSaVDQLSlZPYzT6EFO
-	nSLCykHb5qkoNceqtZaisM+UiMwyLHhjZgA2oFtyvIypjgaFXMti5/BWIOFvcWOZgcfJe9AoJ6w
-	X
-X-Received: by 2002:a05:7022:b055:10b0:1b6:195b:e772 with SMTP id a92af1059eb24-1b6252bbab5mr5124691c88.22.1797251519923;
-        Mon, 14 Dec 2026 04:31:59 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm21393173c88.15.2026.12.14.04.31.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:31:59 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Midgy BALON <midgy971@gmail.com>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	Sidong Yang <sidong.yang@furiosa.ai>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/7] accel/rocket: Reset the core before detaching its IOMMU
-Date: Mon, 14 Dec 2026 12:31:23 +0000
-Message-ID: <20261214123125.1896111-3-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206-rocket-fixes-v4-2-75a6279bce98@gmail.com>
-References: <20261206-rocket-fixes-v4-0-75a6279bce98@gmail.com> <20261206-rocket-fixes-v4-2-75a6279bce98@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO7zDCEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755661F01563;
+	Mon, 14 Dec 2026 12:34:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797251646;
+	bh=crt3UaYoMBW7dz0+JOjBNy8ucFwDeTtHAKcSusxYmQc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZO7zDCEYD5OUGMn5ZBxmBgLH4Lvqd6RUNR+Pj7C/COD3KVEIhK/azptUtH8/FGX+v
+	 yhOjEGZ25yvt20Wo302zyCqAKMilFAaALhWv++GRKmot2GujFwpQHVxkIWYWnffShZ
+	 lYjV1NyhYC3n93hAmPs7jfe4EgSIkycThjO1oo0tCFuqrAjgauw8E6WmiQQWhzYEZu
+	 qXCNmQXBU8wsxhs8qB6P4xZ3Xo7gxT+DnsynyHRj7liR7IbMS8qkuzi/7A3NRsnPC7
+	 mh6d1jwyOuWWm5H5jQegl7/iulhe6Xa5HgWliWrqx0Er+P+ezGIq5Bjz3FVUALr3L5
+	 Tz86P4buxESyA==
+Message-ID: <19858953-89c0-4212-a3af-e75d20e00bd0@kernel.org>
+Date: Mon, 14 Dec 2026 21:34:03 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,16 +51,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ata: libata-transport: avoid 32-bit overflow in
+ ata_show_ering()
+To: Jingyi Sun <1045704958@qq.com>, Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Arun,
+On 12/14/26 19:14, Jingyi Sun wrote:
+> In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+> NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+> 32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+> rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+> HZ=1000) before dividing by HZ.
+> 
+> For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+> prints 027553597 instead of 500000000.
+> 
+> Widen rem to u64 and use div_u64() so the sub-second nanosecond field
+> is computed accurately on 32-bit architectures.
+> 
+> Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+> ---
+>  drivers/ata/libata-transport.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+> index 95862dc34419..a9fae8465201 100644
+> --- a/drivers/ata/libata-transport.c
+> +++ b/drivers/ata/libata-transport.c
+> @@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+>  	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+>  	arg->written += sprintf(arg->buf + arg->written,
+>  				"[%5llu.%09lu]", seconds,
+> -				rem * NSEC_PER_SEC / HZ);
+> +				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
+> +						       HZ));
 
-SIGKILL during MobileNetV1 inference on an RK3588 laptop, v7.4-rc6
-with the whole series: 40 kills with no job timeout, no IOMMU stall and
-no iommu.c:157 warning (without the series: 8 timeouts and 7 warnings
-in 10 kills). Details in my reply to the cover.
+Please change the format to "[%5llu.%09llu]" and remove the cast to unsigned long.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588, SIGKILL during inference
+>  	arg->written += get_ata_err_names(ent->err_mask,
+>  					  arg->buf + arg->written);
+>  	return 0;
 
-Thanks,
-Weihong
+
+-- 
+Damien Le Moal
+Western Digital Research
