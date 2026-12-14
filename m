@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253017;
-	b=Py7CDvhVt+s0Jnf5nqfo1Bc0WAB/Ql9zAB9vubw4dTMus8BLGMK4TWVI6n8gqCh0qm30
-	 lcLCkwHK1WLz4AmZyo9a6PTGbY+aDkf1Qee5uRw8srZfudfED/EgbyQ5CvYoipPa7FPS1
-	 sAbqAi76FDdnNt/gzak8sNry8BTYkm0fD1zxBbvt7lmsFnA5qTo9F/nEoeM1HyPM+D+yC
-	 qQ8NgH8jv8b9SUneCRlmxZ1kIkFtV/GBQqqxcrB7icSjgYoR7NXNhS5YdxgOSOeXfgMDD
-	 9Jy5eStKqNc8s8Ua9acTDB417WeXDxuG+FCCyGBg8tlUkJth2ZjAHMEainn1l2KmF8Q==
+	t=1797253076;
+	b=eTIDZ9aaEdOsuNgeXQQpwqqoPKDMtQLxnHWMM/OFFRq8jImssDO6TKRghPLVSU15HDml
+	 HeL7jGGMd/mhoZ0j1ANAoL60dA7DoZVppvkiCIPF8uD8u+HUrKaltOCPnQ8oXxrluJ46S
+	 WhrbqZCYeFXBPmC9LSXnvrDn4m+AfezN+dY/ULdv3r+5J8XdTyqWZmzysN/6MBQgjI0h/
+	 pBvdGEP12q1mlJQOZTbjdWCLEvjs68lxBLFBxGszTf+RT8QtMAj9TILL9ZsYl5pgRvwKl
+	 lUSB9I4bIEK3Y+yfMywsinJg+d6cg0w6qWcX6qUwXIJvMI86OHui2fBO/YUL7mGKYRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253017;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
-	b=SM3ppl7vZbyipmyIL4feHZrNVwMDB3Wd6bakyw0k7vb3wR3wlBCWd3BQ6pJJ0GZCTd0B
-	 /9xSCbdtZjKGsVnre0HTi6mhEoRJbDs56SadHfUOjEEkkV/qBLnaHlBUvJfz2/mV5S/+8
-	 1hwDKFUe6DXSbBAyuDhcNSPnjFW09Y4kBW5peCoagFhSkLU9Vuvi5TgqWVTUdWXE8mXfn
-	 E7EvSYVzb1apTqPAB/uqAR0iUrz3TjMvf/CsP/cAyUDFZ0NlfIvCdPn+717NL6WPpsUTp
-	 XO5kgGl5hxOaTX1RMsWmrAi8lg3UYB7jpITXsTHyS0LZJIFQn0pLT0jaSxqD4e4vOhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253076;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=qm9BoV3m+czJ74c2uhBeIu+tG78a4hu9pvDyIqu2Lrg=;
+	b=E+s/m9bH88N+6xvw56dDgxJg0jLUP9kQwGfo2evgRJF34bRFo0Y0vQmD6UzJzdoFP4Jm
+	 yGdG8Kc08DrmynAzlOLGFp9+vttyDgKbThkzL1T4SajIdqayUE8ufRE44YgUnRbLnGjBj
+	 za3KnXmLah6YIZVwv4cB4siPLgE59tHxLPo10cA0Vm2ZcIy/kc/gIwhYTPiDD8xiQkHLC
+	 Ve5wOc9rDjEfs6HzZGmTYR1e5cnc7rKWKjwfOqohuENGbjimkSZnXYt6kd0+88PDXTnaI
+	 RxkLjfuwd8JWbT8IxQ0RDJQjdrJv+lW5fQfuVkccCQsV0riUTLz6Q11Q4jPuInJyyvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNezu4Rv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 295A8606A32E
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C26E606A329;
+	Mon, 14 Dec 2026 12:57:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC9591F0156E
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:56:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNezu4Rv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCFAA1F00936;
+	Mon, 14 Dec 2026 12:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253016;
-	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=K57SHuaatMRAC8cfRJ9r4ZdEAcAmWCuJG+SCupIrnlMhf5TAPbx1CqA3a36eImqrY
-	 H95cjxTayiem53Qr20Qrt6ihNi9tfSo5P9VzDgGXer0iVhA1j4HZQfRiEbltNvWUzB
-	 7U5Tnal1OYq5/SCXw9zte8n+3AyrfDMY+lYUVtki1WryH0kdX/8CnR2Z66mbO4geE3
-	 Njwz4RMEg4YU29eX7jALqwIltT8LWe91lhaeWMKw95ddM8dxL2g3tEgRiyQt/w4OzU
-	 kIejYC1pJjBNWmmCiUODDjgfMSWQKc5LbVmBYLZsZ9kSIwzWrJCqp3XKv5u7VgB4As
-	 IKChqODEZ2uhA==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso25277791fa.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:56:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEyWcHuQkT5nQq7ivIWt8LBMWLH4vv5iRzEs06qhtaoBnNU2vi/uCndZmw6aZBWfZOIBQMrBZA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErLufuTJuvDYba1Le9z7jCxquFCpVOdyNbi34MMWxFg1kRySTD
-	9SOzfcq+2VkxuO7Xma06vNYJkdhM1lau+7VDNJA0BaypwhtpS97FIrUOi4ApWVr0Tn++fliPL+c
-	KMUdX7KLuUTgE0jeMqHbB71veL/4ZWrE=
-X-Received: by 2002:a05:6512:6c2:b0:5bf:d353:27ee with SMTP id
- 2adb3069b0e04-5c5189d8b54mr1479368e87.59.1797253015234; Mon, 14 Dec 2026
- 04:56:55 -0800 (PST)
+	s=k20260515; t=1797253075;
+	bh=qm9BoV3m+czJ74c2uhBeIu+tG78a4hu9pvDyIqu2Lrg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=mNezu4RvprN/qhl0v5JIf0ax/bHzV8ez9a9bUEX7//SBIvWI9WhtvN8gv1i+h0O3E
+	 x/+bNsxGTy9SI2wt2zteMRqa0+GxaCkSio4uCB8n7deappU0D4LVdWCeAnFIAhUaQ2
+	 iMsQOY85UV1j2+s/fb+4OrBPFtAbIoFC3UyWsojQg0OOoSGbgjRLVBFYaKTN8k0V8v
+	 6/sWtURlY4E9iBtLkptI7ji7Gn8pVhPF/R19n0vurCgmsLNoCUrQc6IEijkuTkYECJ
+	 03FApt4sYUTKTSDSYcQtVUdnVxO2I8gFNn6RINBJn2NZycGhG4nilioFlHs/Z6AH7r
+	 u/nKymbk8FjBg==
+From: Michael Walle <mwalle@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
+References: <20261204-winbond-upstreaming-fix-sr2-einval-v1-1-ab136bfb2129@bootlin.com>
+Subject: Re: [PATCH] mtd: spi-nor: Report missing SR2 support as
+ -EOPNOTSUPP
+Message-Id: <179725307349.416080.10083342072046289190.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:57:53 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,79 +64,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
-In-Reply-To: <20261214035628.2306816-1-acaringi@redhat.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 13:56:43 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
-X-Gm-Features: Aa3M54oBwJOypDpxniJT_rmZnlMo51c4kqtHqimN9621HSfk2Rxhuz0nPeKzrcY
-Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, rafael@kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redhat.co=
-m> wrote:
->
-> On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > Can you please ask the reporter to simply revert 29f3bb41bb31 and retes=
-t?
->
-> Following up on the SYNA3602 touchpad regression (BZ#2592640):
->
-> The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> Further testing identified the actual culprit:
->
->   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active d=
-evices
->                [ Upstream commit 55b2b8af704f ]
->
-> A revert of this commit on 7.3.8 was tested by the reporter across
-> 4 consecutive boots, with the touchpad working correctly every time and
-> no "irq 27: nobody cared" events in any of the logs.
->
-> Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
-> through a D3cold transition during initialization after this commit,
-> at a point where i2c_dw_isr is already registered.
 
-So have you figured out why it did not happen before commit 55b2b8af704f?
+On Fri, 04 Dec 2026 12:08:13 +0100, Miquel Raynal wrote:
+> Commit 63489002d397 ("mtd: spi-nor: Refactor Read Status/Write Status
+> support") made spi_nor_read_sr2() return -EINVAL when opcodes.read_sr2
+> is unset. This does not only happen with flashes lacking SR2, but also
+> when the controller cannot issue the read opcode.
+> 
+> The OTP NVMEM registration path treats -EOPNOTSUPP as "OTP unsupported"
+> and ignores it, but not -EINVAL. Probe may therefore fail on Intel SPI
+> platforms with chips featuring an OTP region.
+> 
+> [...]
 
-It is unclear to me why updating last_busy would cause an unwanted
-suspend to occur.
+Applied, thanks!
 
-> The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt tha=
-t the driver cannot
-> handle,
+[1/1] mtd: spi-nor: Report missing SR2 support as -EOPNOTSUPP
+      commit: 6c54594c3f8e9513be8f30efdb46a1dfc0c775d0
 
-Which indicates a driver problem.
+Best regards,
+-- 
+Michael Walle <mwalle@kernel.org>
 
-> resulting in IRQ 27 being permanently disabled and the
-> subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> autosuspend delay set by the driver and the ~1 second gap observed
-> between LPSS initialization and the "nobody cared" event in the boot
-> logs are consistent with this theory.
->
-> We also noticed your patch series on linux-pm ("PM: runtime: Avoid
-> suspends without respecting autosuspend delay" and related) which may
-> address the root cause. Is the linux-pm series expected to land in
-> stable, or would reverting bb77d679bdf6 from 7.3.y be the recommended
-> short-term fix?
-
-That series has been queued up for 7.5 and may be picked up by stable,
-but does it actually make the problem go away?
-
-Anyway, it looks like this change has exposed a driver problem which
-needs to be fixed regardless of the core fixes.
-
-I'll look at it, but probably not today.
-
-For now, you may check if extending the autosuspend delay for the
-device in question (for example, making it twice as long as it is now)
-makes any difference.
