@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266470;
-	b=ZOq2/ynOmtBSkx7CqQ0Q74QkEAWZ2Qz+2f6jD4qj/Pn9lbkdwqoV3DOZ4VWT4gRqnHXS
-	 kHSOruu0puUORMACnbBbXGdhrDjAMBXlgg5LIviZX6Xy27hRvGwCejQvi6Gbhex4V4bgQ
-	 K/NHWnhnzuhtZ5xAHLxGtPFhSs/qc7EceaAgEcav3gwK61sW8K9jcBlRk9pBRhxbe1d/9
-	 2cdHQmbZAPhLS0hbbEDhFljqlM0WsyeomkJ/RA+dZLe2WUF6vT8Wd8jE7lSUF6+FCB+qi
-	 QXUuMYleIpjzOXZUSEW3x6r5liQw+c7DAotjA2Ih72c6+/ks9R/YooNO3Sk8KpfdcAg==
+	t=1797266535;
+	b=sNt+BpR/tPJKiJrcYL3/fgXCNOITQCrQxomuhKIiV5IdTs7zZgrv1+bTJj54Z3zJunKf
+	 yn+FV0J3Z3cO90DwrGZmQsdEswGtKWwnAWi45nuU6R54lupF6Op2MIxQU5fje4bkVG6E1
+	 /hJYfQ8urMl4X+tf2XV8IQ2BTg36Ysoqw2vwbNL5JAC/cHjfE4cCBvS69yxJQM6a8uQO/
+	 tjzGCNbBr3dgfrTGDot3jSf01hK1r2Ovj/+CHL15B4imyta/eNbEF+0BSD+6hUkx9Tc1S
+	 myJvy+PX21WX9Z7hQqeDpZFiD42FQhNQQycH2Br95baDf5rAoji9OcGjA+epACThe/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266470;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266535;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	b=yGN0+zaGKJvHGYa+8Niqc3Z4ikvl0uFZ+vBKwBQxRKY8kednVYzGgmHlbuub6hoTDcqy
-	 7CF8KhwDypje5Olrk0ZREybUqbJEr1iwmynhSFo+ruIG4sHIBvWg94N++gh6eNtcpADlf
-	 ptMuQRZqryTrOOkSp1Pb5MEouj2J+3fN1MKIYT4pc/3SG7+4Dz3EpLM8BJZmMNckphOF0
-	 N+dcT8pnRmGWUzc2yEbMv+DRqxSyZfButrK37EzoNZmOrgsKjusV07ZDuSiiAedigYJ0l
-	 zxkdSaqdwsx+VUey5cw4JzTUKZbv3+0eNiSiGw6xybu5Tb8Z/XV5ipBxd/HX53JkMhQ==
+	bh=ojL8LSyHYx7n2q3bS/hbZOHQU+Dnk/48be9Qesur2YA=;
+	b=DLDyRI+sNiVYJts/tKgTF6D2urWfUP2cd0DYhGfW4LrnV7DMx0omDSKi3pZHjlDs5z0G
+	 qECy24C1Lcp+Wlfc2EnQdKK4QNMLAgmQcN02ht08PyS6XfNZU/fwGBZw+xzmAQIhmP2o7
+	 MfhcbcaULTy38UxnbOGUUwc3rcs4s4AftP45qd8ivKwzEOTNsNANuKTv2C2ubfOsW7ICw
+	 kPHFtyjq35WLJCsYUgGN5D+d2dtSYzlPn13jR2hUvhQ/KtkmAe5j6MuGcORa0tig/Pmuo
+	 g0PjtgF4kApxTEv1DH25GMe+IadXEtZ1lWJJwjbfU6ZPuHnxJF9eXyYx6Xz/0u0r+1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1023606A33B;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rNN209ra;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 516B9606A682;
+	Mon, 14 Dec 2026 16:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 516B9606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkEpkhKt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A1B1F00936;
-	Mon, 14 Dec 2026 16:41:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266469;
-	bh=z0FsXfFrmRWZPsyNVH3o7dxT6dybKqrvF396emRNqxk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TkEpkhKtuC7XdFTcJQldgLgV3GhDsU4JT+xMI4rwGQSNO1E7FghLwQmZbZWdLvQUQ
-	 x1QkI3rvNraQNJS6pIO49bBX0xPbhmhGPSghMmWEnOSdQscDJPzxkmelCC27C+uRdf
-	 2VxLUoTPwggmmP2YIiMG0M7nBHDHa05RjGznOGhD5feAlChNK/34fRl0mwCxDl2yOi
-	 hS005MJgjl/qGDwZuPRHqorf6F+yz/yzOk4llExlargrK/4ZPo0avz6AJttPfu9Ute
-	 upzkvTHt3LdMHoUbPkE8b9INrhdS4qKTOYG4Df/pE1GFubCOK7scCTy4pRX0ClTjmb
-	 WLgCkwVf/asbQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd96o-0000000Brqw-3aWR;
-	Mon, 14 Dec 2026 17:41:06 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-usb@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rNN209ra
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F2D951758;
+	Mon, 14 Dec 2026 08:42:11 -0800 (PST)
+Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 20FCF3F628;
+	Mon, 14 Dec 2026 08:42:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797266534; bh=dBB7XLPTeGaBAz/IN4MzX46ZwvB0IgYJZX2MyjnbgxY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=rNN209raOvBH+ZvBqPfnW+GQ86hhiiAjlGZBLFFLx38zKdRM8BG+1zpw+GKXSxJil
+	 Sb3f4B8zU7RtQGwDav0+KeoFISjPIS7fMqzGHmGf0xaDjAJ4P+9IPfpqj5UJ9OsR+8
+	 pGvKqG91hz9V8lc/phGdccsO+xH8zi0nFl/PzNoM=
+From: Ryan Roberts <ryan.roberts@arm.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nick Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dev Jain <dev.jain@arm.com>,
+	Linu Cherian <linu.cherian@arm.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] tty: tty_port: fix console hangup with blocked open
-Date: Mon, 14 Dec 2026 17:38:41 +0100
-Message-ID: <20261214163841.2828495-3-johan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214163841.2828495-1-johan@kernel.org>
-References: <20261214163841.2828495-1-johan@kernel.org>
+Subject: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping the PTL to split a folio
+Date: Mon, 14 Dec 2026 16:41:41 +0000
+Message-ID: <20261214164156.176202-2-ryan.roberts@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,220 +80,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When hanging up a tty that is used as a console, close() is called once
-for each not-yet-hung-up non-console file handle to balance the port
-count.
+migrate_vma_collect_pmd() replaces present PTEs with migration entries
+and batches the TLB flush across the PTEs it collects. Normally it
+flushes before releasing the page-table lock. If the walk encounters a
+large folio, however, it drops the lock to split that folio while a
+flush for earlier PTEs can still be outstanding.
 
-This can lead to the port being partially shut down while still in use
-and the port count becoming unbalanced when there are processes waiting
-in tty_port_block_til_ready() as those files are not included in the
-port count:
+A concurrent zap can clear one of those migration entries without
+waiting for the locked source folio. Since the entry is non-present,
+clearing it does not itself require a TLB flush. A subsequent fault can
+then map a different page at the same address while another CPU can
+still read from the old page through its cached translation. This
+effectively breaks coherency and applies to at least x86 and arm64,
+(presumably all architectures are affected). Additionally, on arm64,
+installing the new mapping can also violate the architecture's
+break-before-make requirements.
 
-	ttyS ttyS0: tty_port_close_start: bad port count (-1)
+Flush the collected range under the PTL before dropping it in either
+split path, as the normal exit already does. This ensures that a zap
+taking the same lock can remove a migration entry only after the old
+translation has been invalidated. On retry, start a new batch at the
+address of the folio that required splitting.
 
-Fix this by adding a new hangup_console() callback that should be used
-to reset the port count when hanging up a port that is used as a
-console, and wire it up for the three drivers that need it.
+CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
+========================   ======================   ====================
+                                                    VA -> A cached
+migrate_vma_collect_pmd()
+  Replace PTE for A with
+  a migration entry.
+  Drop PTL to split a
+  later folio. TLB flush
+  for VA still pending.
+                           madvise(MADV_DONTNEED)
+                             zap_nonpresent_ptes()
+                             Clear migration entry.
+                           Subsequent access faults:
+                             do_anonymous_page()
+                             Map VA -> B.
+                                                    Load VA using stale
+                                                    translation VA -> A.
+  Flush collected range.
 
-This issue was flagged by an LLM.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- drivers/tty/amiserial.c          |  8 ++++++++
- drivers/tty/serial/serial_core.c |  9 +++++++++
- drivers/tty/tty_io.c             | 10 ++++++++--
- drivers/tty/tty_port.c           | 16 ++++++++++++++++
- drivers/usb/serial/usb-serial.c  | 10 ++++++++++
- include/linux/tty_driver.h       |  8 ++++++++
- include/linux/tty_port.h         |  1 +
- 7 files changed, 60 insertions(+), 2 deletions(-)
+ mm/migrate_device.c | 28 ++++++++++++----------------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
-index 60f6060b893d..c6d8fed1ec77 100644
---- a/drivers/tty/amiserial.c
-+++ b/drivers/tty/amiserial.c
-@@ -1331,6 +1331,13 @@ static void rs_hangup(struct tty_struct *tty)
- 	wake_up_interruptible(&info->tport.open_wait);
- }
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index c2c5dbe603d8..dd03f6a6f667 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
  
-+static void rs_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct serial_state *info = tty->driver_data;
-+
-+	return tty_port_hangup_console(&info->tport, num_consoles);
-+}
-+
- /*
-  * This routine is called whenever a serial port is opened.  It
-  * enables interrupts for a serial port, linking in its async structure into
-@@ -1440,6 +1447,7 @@ static const struct tty_operations serial_ops = {
- 	.stop = rs_stop,
- 	.start = rs_start,
- 	.hangup = rs_hangup,
-+	.hangup_console = rs_hangup_console,
- 	.break_ctl = rs_break,
- 	.send_xchar = rs_send_xchar,
- 	.wait_until_sent = rs_wait_until_sent,
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index b06d2649be34..051167850bd1 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -1872,6 +1872,14 @@ static void uart_hangup(struct tty_struct *tty)
+ 		if (ret == -EAGAIN)
+ 			goto again;
+-		if (ret == 0) {
+-			if (unmapped)
+-				flush_tlb_range(walk->vma, start, end);
++		if (ret == 0)
+ 			return 0;
+-		}
  	}
- }
  
-+static void uart_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct uart_state *state = tty->driver_data;
-+	struct tty_port *port = &state->port;
-+
-+	return tty_port_hangup_console(port, num_consoles);
-+}
-+
- /* uport == NULL if uart_port has already been removed */
- static void uart_port_shutdown(struct tty_port *port)
- {
-@@ -2755,6 +2763,7 @@ static const struct tty_operations uart_ops = {
- 	.stop		= uart_stop,
- 	.start		= uart_start,
- 	.hangup		= uart_hangup,
-+	.hangup_console	= uart_hangup_console,
- 	.break_ctl	= uart_break_ctl,
- 	.wait_until_sent= uart_wait_until_sent,
- #ifdef CONFIG_PROC_FS
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..6e5f4896940c 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -571,6 +571,7 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	struct file *filp, *f;
- 	struct tty_file_private *priv;
- 	int    closecount = 0, n;
-+	int num_consoles = 0;
- 	int refs;
+-	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
++	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
+ 	if (!ptep)
+ 		goto again;
+ 	lazy_mmu_mode_enable();
+-	ptep += (addr - start) / PAGE_SIZE;
++	start = addr;
++	unmapped = 0;
  
- 	if (!tty)
-@@ -603,8 +604,10 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	/* This breaks for file handles being sent over AF_UNIX sockets ? */
- 	list_for_each_entry(priv, &tty->tty_files, list) {
- 		filp = priv->file;
--		if (filp->f_op->write_iter == redirected_tty_write)
-+		if (filp->f_op->write_iter == redirected_tty_write) {
-+			num_consoles++;
- 			cons_filp = filp;
-+		}
- 		if (filp->f_op->write_iter != tty_write)
- 			continue;
- 		closecount++;
-@@ -639,9 +642,12 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 	 * So we just call close() the right number of times.
- 	 */
- 	if (cons_filp) {
--		if (tty->ops->close)
-+		if (tty->ops->hangup_console) {
-+			tty->ops->hangup_console(tty, num_consoles);
-+		} else if (tty->ops->close) {
- 			for (n = 0; n < closecount; n++)
- 				tty->ops->close(tty, cons_filp);
-+		}
- 	} else if (tty->ops->hangup)
- 		tty->ops->hangup(tty);
- 	/*
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 61d5f201cacf..dc2a83a8320f 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -410,6 +410,22 @@ void tty_port_hangup(struct tty_port *port)
- }
- EXPORT_SYMBOL(tty_port_hangup);
+ 	for (; addr < end; addr += PAGE_SIZE, ptep++) {
+ 		struct dev_pagemap *pgmap;
+@@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+ 				if (folio != fault_folio)
+ 					folio_get(folio);
+ 				lazy_mmu_mode_disable();
++				/* A zap and refault can replace our entries after unlock. */
++				if (unmapped)
++					flush_tlb_range(vma, start, addr);
+ 				pte_unmap_unlock(ptep, ptl);
+ 				ret = migrate_vma_split_folio(folio,
+ 							  migrate->fault_page);
  
-+/**
-+ * tty_port_hangup_console - hangup helper for consoles
-+ * @port: tty port
-+ * @num_consoles: number of open consoles
-+ *
-+ * Drop all tty references but for the open consoles.
-+ *
-+ * Caller holds tty lock.
-+ */
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles)
-+{
-+	guard(spinlock_irq)(&port->lock);
-+	port->count = num_consoles;
-+}
-+EXPORT_SYMBOL(tty_port_hangup_console);
-+
- /**
-  * tty_port_tty_hangup - helper to hang up a tty asynchronously
-  * @port: tty port
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..773fd807c428 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -317,6 +317,15 @@ static void serial_hangup(struct tty_struct *tty)
- 	tty_port_hangup(&port->port);
- }
+-				if (ret) {
+-					if (unmapped)
+-						flush_tlb_range(walk->vma, start, end);
+-
++				if (ret)
+ 					return migrate_vma_collect_skip(addr, end, walk);
+-				}
  
-+static void serial_hangup_console(struct tty_struct *tty, int num_consoles)
-+{
-+	struct usb_serial_port *port = tty->driver_data;
-+
-+	dev_dbg(&port->dev, "%s - %d\n", __func__, num_consoles);
-+
-+	return tty_port_hangup_console(&port->port, num_consoles);
-+}
-+
- static void serial_close(struct tty_struct *tty, struct file *filp)
- {
- 	struct usb_serial_port *port = tty->driver_data;
-@@ -1346,6 +1355,7 @@ static const struct tty_operations serial_ops = {
- 	.close =		serial_close,
- 	.write =		serial_write,
- 	.hangup =		serial_hangup,
-+	.hangup_console =	serial_hangup_console,
- 	.write_room =		serial_write_room,
- 	.ioctl =		serial_ioctl,
- 	.set_termios =		serial_set_termios,
-diff --git a/include/linux/tty_driver.h b/include/linux/tty_driver.h
-index 40ae3bb13e11..7af3fae47de1 100644
---- a/include/linux/tty_driver.h
-+++ b/include/linux/tty_driver.h
-@@ -312,6 +312,13 @@ enum tty_driver_subtype {
-  *
-  *	Optional. Called with tty lock held.
-  *
-+ * @hangup_console: ``void ()(struct tty_struct *tty, int num_consoles)``
-+ *
-+ *	This routine notifies the @tty driver that it should hang up the @tty
-+ *	device when it is used as a console.
-+ *
-+ *	Optional. Called with tty lock held.
-+ *
-  * @break_ctl: ``int ()(struct tty_struct *tty, int state)``
-  *
-  *	This optional routine requests the @tty driver to turn on or off BREAK
-@@ -474,6 +481,7 @@ struct tty_operations {
- 	void (*stop)(struct tty_struct *tty);
- 	void (*start)(struct tty_struct *tty);
- 	void (*hangup)(struct tty_struct *tty);
-+	void (*hangup_console)(struct tty_struct *tty, int num_consoles);
- 	int (*break_ctl)(struct tty_struct *tty, int state);
- 	void (*flush_buffer)(struct tty_struct *tty);
- 	int (*ldisc_ok)(struct tty_struct *tty, int ldisc);
-diff --git a/include/linux/tty_port.h b/include/linux/tty_port.h
-index 8d22c59c6f15..ea5cdb9f2fb1 100644
---- a/include/linux/tty_port.h
-+++ b/include/linux/tty_port.h
-@@ -245,6 +245,7 @@ bool tty_port_carrier_raised(struct tty_port *port);
- void tty_port_raise_dtr_rts(struct tty_port *port);
- void tty_port_lower_dtr_rts(struct tty_port *port);
- void tty_port_hangup(struct tty_port *port);
-+void tty_port_hangup_console(struct tty_port *port, int num_consoles);
- void tty_port_tty_hangup(struct tty_port *port, bool check_clocal);
- void tty_port_tty_vhangup(struct tty_port *port);
- void tty_port_tty_wakeup(struct tty_port *port);
+ 				goto again;
+ 			}
+@@ -361,16 +358,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+ 				if (folio != fault_folio)
+ 					folio_get(folio);
+ 				lazy_mmu_mode_disable();
++				/* A zap and refault can replace our entries after unlock. */
++				if (unmapped)
++					flush_tlb_range(vma, start, addr);
+ 				pte_unmap_unlock(ptep, ptl);
+ 				ret = migrate_vma_split_folio(folio,
+ 							  migrate->fault_page);
+ 
+-				if (ret) {
+-					if (unmapped)
+-						flush_tlb_range(walk->vma, start, end);
+-
++				if (ret)
+ 					return migrate_vma_collect_skip(addr, end, walk);
+-				}
+ 
+ 				goto again;
+ 			}
 -- 
-2.56.1
+2.43.0
 
