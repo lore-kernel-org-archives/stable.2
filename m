@@ -1,79 +1,182 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234488;
-	b=4UDoC9uwmJny0T2fbsdqcZm+jlXyFWyUC6RIqGOezf/eq2XB7urWvhJ8Tjg/CjAPSv6Y
-	 k5Ta+StyBPM/EQQWFDku6FAv2/VCFitMm2cNgj0m1HGYFB92rsnkblXWpYnJ1uvsMBNmm
-	 9TsoEkr1N3kv5O+0MpbPbypi8jslMF9b+mLDmQygYlEk9kVE86xToZz5NQMN++0djfpvg
-	 mlL9Lhtdzwms8mU0Vb1gKsLW/CEJKY7kx9wQuZ2zR8n2jkRWMY6uLxWL0VH0bJOdFCj2y
-	 N78kkfR9No+ugeKrmtf+i3gnVr5c2q0AWgvymw/GyXeKsmjJhVbqcKxxzy3a3I1QZUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234488;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6OJqETFnjWN3Ghg+BwhZIvdVGaKvD86AL3A2gkSV46c=;
-	b=jRiy+ubkXyer4Dzc7L588WngFBo5/CeRtuy8mGZTU71bmMeLoNGEGBTI3m3tflpQ1Fkk
-	 48AyCcxhr2+H1XkGVzn4fmZCajqDvWAALcpWtXDFLTw1BaNqAP0Mpu3y1T3H/TUvEMtaN
-	 7+liCv3X+vSmehct/G99vSJLtVIy1AqQkq5o1TNmNlk5KBqIct4pBVcQirRnIHrHatVIR
-	 waNcLJkjzLJobSMwn1ipHczkIiViM8cwRW8jBkV+ukG3avSnlluWV8xAMc9txzAoHF1bg
-	 FwOCCY9fi9QUTIXdjrO5TdWFJVX5AcHws4rKZt/9hq5gLhmleLBR7FAmY6ZLZEb0GWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NUI0EUW5;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=208.84.65.235
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797234732;
+	b=dULLsGhewHryc+Enix81KRSkI9usph+fP+qCb1wrv+VD4c7L/EJ1/L3kO9yTfmdNioxP
+	 FOdlGlzxJItgXxf/vfELxrI+D4k2Uc5m+z44A5q6kUMkIYzTnHp5T+WcHRIb4G006A81S
+	 3+AI55YjP3uq267xYivLFq9PlAQKdAffzqcMvyoK92iiHWXBHtZZoAP+jCyWTNfbN4QwH
+	 HYNrJE0HZUwn3Q9qXeTsIc02T8fDjlmLHMRr7esrrKujQim/leXYgIsXXyG0GfSwcbUQw
+	 HCIf1Vm2+wyn+JzlIpVc18kzbIeDGl3K/toQYDCDOCJSTU8DdNpz9mq5QWZTFU1MhXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234732;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-dg-rorf:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=DwM8ZJldix+DPI8gUHWTzrzq9WW5SjsXam9xFqGighA=;
+	b=UluF2qcLSOG1XSECA27iSrw2cQseaZ9r8S4ozcYZ1OIBas8TZ9mKWnbW//cHPawLrrVR
+	 mQiwa22hmunnpte30aJNA6bw1I8ue+eC+Me5YTv/2Ah+0C/rTb847YA4yBYI/wz7Qo9Wr
+	 Wx5IlS+AgLnO8izkpITs0e462RHDOGlONPYAnZ53Ph8H5IwwV20g7+m4td7IUeqOynNEe
+	 6fU9XmJtxa0zqqFFSsq5I8n//1jgOQibspf788QhjD6HFXGdRQSrXkoewIukQ0c68z64T
+	 Q7aah3sH73O/hd23iFEHasG+aWf+sc56kg8tVIkif7w2De4G8IZfUsXZcNDQmMBdGWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cadence.com;
+	spf=pass smtp.mailfrom=cadence.com;
+	dkim=pass header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=proofpoint header.b=K+IUyECl;
+	dkim=temperror header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=selector2 header.b=e4ZtOR1E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=208.84.65.235
+Received: from mx0a-0014ca01.pphosted.com (mx0a-0014ca01.pphosted.com [208.84.65.235])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9A4606A32D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9A4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF56606A31D;
+	Mon, 14 Dec 2026 07:52:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF56606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cadence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cadence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NUI0EUW5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797234487; x=1828770487;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=cTaMiOSHLsqpldlecXB/wUEtLUViRSs04H9icnOX+hU=;
-  b=NUI0EUW5M+kKH5lqYbE8VIVVDpHfumZB+KBLxda+LTNMlzmgzKW/JcgV
-   PX9i8toVb7FvVm4UhGzzn0bEqNoeb4z4VV7DJTnUfpQvXItAjHX7W/KgU
-   SqfsJf2tLlkWW0BXsGfsTJPFq0sLsEKnPYTgUIL6exCcot2V5ztISa6Ai
-   K9raSdTJn3oFKH8oCfcHBHVnve9kRerKz6TtlBQ3eL1gZkl4iXpyFeP4q
-   e37EDKjY8pbT7iM8GWutrU60U/RqAuCAU1wmUTxGUKRvSJh5uB26GqUF8
-   txX7v6whuLpIVLiHl0fJ0Zk31K710pkkTvdUh1EQdAMy2iAXQHd+nIAGn
-   w==;
-X-CSE-ConnectionGUID: lEbExQWuSNOKnObfy6+BJw==
-X-CSE-MsgGUID: pP2bio0SSdGDC/QfGz4S4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="567465"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="567465"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:07 -0800
-X-CSE-ConnectionGUID: TzCqB8yNRk2EkPrtgam1RA==
-X-CSE-MsgGUID: HmrJb9YxR8i/A2H9JHp5TQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16312711"
-Received: from cyp05.fm.intel.com ([10.36.55.41])
-  by orviesa008.jf.intel.com with ESMTP; 13 Dec 2026 23:48:07 -0800
-From: Shuicheng Lin <shuicheng.lin@intel.com>
-To: intel-xe@lists.freedesktop.org
-Cc: Shuicheng Lin <shuicheng.lin@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/3] drm/xe/guc: Don't end a suspend wait while a GT reset is pending
-Date: Sun, 13 Dec 2026 23:47:28 -0800
-Message-ID: <572871c7c8a8bc9a56d97677b839ea8c4b08e698.1797228394.git.shuicheng.lin@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797228394.git.shuicheng.lin@intel.com>
-References: <cover.1797228394.git.shuicheng.lin@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=proofpoint header.b=K+IUyECl;
+	dkim=temperror header.d=cadence.com header.i=@cadence.com header.a=rsa-sha256 header.s=selector2 header.b=e4ZtOR1E
+Received: from pps.filterd (m0042385.ppops.net [127.0.0.1])
+	by mx0a-0014ca01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V4SM1996541;
+	Sun, 13 Dec 2026 23:51:52 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cadence.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=proofpoint;
+	 bh=DwM8ZJldix+DPI8gUHWTzrzq9WW5SjsXam9xFqGighA=; b=K+IUyEClBT2X
+	rXwY3H8QX2PZMVFDcDFJG3aGV+V0LRmyCf8JwfIQUpPfT0+vkK5YoNNVZ1jUSmFb
+	RlbfPilpUL89oZYH+LVJx1Drqn+64NAryg0tRDdyAfHGl4tEkTefObJ4FdwgPeb+
+	7R/Za8B7E33ZjzpmeCjO+gtDdU44F9VXv85ToGaOuYRbCs9lIyEN15bl1vDOd4xV
+	isjkzibFvvt+zki1JFs3a1iBxc7pqQDBaPRJMf28pNjN9r8U+e4JU7i9OceQINkZ
+	3utYGwX6PB+izco25eirH/Gpqiv6hemwanRdKvXOabSymeqSo57PY8SFdTYEWv30
+	jlj1bXT6LQ==
+Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11012059.outbound.protection.outlook.com [40.107.209.59])
+	by mx0a-0014ca01.pphosted.com (PPS) with ESMTPS id 4jhprtbvg4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 23:51:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qUqm505GEfeJKDMHdvYyd3Vs86WcDQzdy9UGT+n9HasB59l3/7xCf+dv9fi2g8pbX3ZktNy+PNOYvyi6g0MMZ+qAlnsU7PPZCatlUAXzgCgWIm7EqT1Yl2NV4dZpdLax6XMz/fhp/GukIicMdc5+cLb+gGXbs/7SdRJMUUDGCmtvg3OUzBYcvvRfpGiFghMBTj0QU1izuU/jxO2aFC9DNpoHcbXZM1RwAPLgCyvtsSVQwtue4yIeNOMImTtxmXSUFn2SnDuKO55n7RQTgQif0SvxEa0WoT5hrCq/IJINtQXsra0uM1uYNnY1lht1uASAn71+gUagu5i7jKGgGsO18A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DwM8ZJldix+DPI8gUHWTzrzq9WW5SjsXam9xFqGighA=;
+ b=XMkYKaKaO2sDV63kjzQzhdI8drtq39YK9WbpRQCYmG+uibF+eSZVsYDAZ8ZmUXLSxmofq1YPty8hggx1FeV4IkqIMFwSFJ9zAF02mkrCPxg2iUVXVH681fhM4Gvb0iulkd+We7lHgNKFlDV3xi+MLUCrWjH+GAp8D16TtMSSFXVJ9etpxwZlKAQa3cBHA9tkuP5dHRPI4qla2hzU2G124Wz7odkBep1o+NERqGt3AcXe3l8j20l9c4HOqQNxBVlmGcunRhNaYIOfEPvhkUhdnEueUrHtaiGLSaeF2El48mjpwA0C6KITvMNuMgUMzXzjcje2Jk+XSBxJP+ufixih9w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=cadence.com; dmarc=pass action=none header.from=cadence.com;
+ dkim=pass header.d=cadence.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cadence.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DwM8ZJldix+DPI8gUHWTzrzq9WW5SjsXam9xFqGighA=;
+ b=e4ZtOR1EGyuJ99tnrwzx6SaGEqhoW197PF3+yB3aX08vGbU1JDSe21x18h7o3keWgUr09sztBQ41nCo5uNm6kURo2iMihTWxWYokd2hNbv05nsIbjxCrVaErbK357EAaQNbMKqIxw3KyTRp7zWbeqZ0xEJ5hs/u1K/vdXBrGTpYXaMCp5Gabo3y1Bz+Cp+dSaahuVP2OjBFWQ524QP4uZdhi95uliH8fjHJEsn6jaKvmSW3xtiexLLoggr2T26KZhcIuWHmFl/S0g/KZKs+47zkidBBEqb92C0OX4WzIPbxNZW3QamPN6KNFp+mGEWmYz7HodpV4wgUZGZ74UqNZtQ==
+Received: from LV5PR07MB11354.namprd07.prod.outlook.com
+ (2603:10b6:408:301::11) by IA1PR07MB11512.namprd07.prod.outlook.com
+ (2603:10b6:208:5ae::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 07:51:50 +0000
+Received: from LV5PR07MB11354.namprd07.prod.outlook.com
+ ([fe80::f029:abb:79aa:d881]) by LV5PR07MB11354.namprd07.prod.outlook.com
+ ([fe80::f029:abb:79aa:d881%7]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 07:51:49 +0000
+From: Pawel Laszczak <pawell@cadence.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+        "peter.chen@kernel.org"
+	<peter.chen@kernel.org>
+CC: "stable@vger.kernel.org" <stable@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+        "rogerq@kernel.org" <rogerq@kernel.org>,
+        "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>
+Subject: RE: [PATCH v2] usb: cdns3: fix NULL deref in cdns_role_stop() during
+ probe
+Thread-Topic: [PATCH v2] usb: cdns3: fix NULL deref in cdns_role_stop() during
+ probe
+Thread-Index: AQHdikA4kbC5yRJ5JkuNMWu+64DFlLdcK0/w
+Date: Mon, 14 Dec 2026 07:51:49 +0000
+Message-ID:
+ <LV5PR07MB113548B0164466BD462022D73DD502@LV5PR07MB11354.namprd07.prod.outlook.com>
+References: <20261211192141.2238007-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b173-v2-v2-1-8739b92c5c62@stu.pku.edu.cn>
+In-Reply-To: <20261212-b173-v2-v2-1-8739b92c5c62@stu.pku.edu.cn>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-dg-rorf: true
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=cadence.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LV5PR07MB11354:EE_|IA1PR07MB11512:EE_
+x-ms-office365-filtering-correlation-id: 12412824-06c8-4434-90e5-08df59b71c59
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|4143699003|261009223027099003|6133799003|4133799003|38070700021|18002099003|22082099003|261022075727099003|261022105027099003|261022113327099003|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261026130827099003|261021123027099003|261021133027099003|261022115727099003|261021135927099003|261021130227099003|261021121427099003|261026135527099003|10067099003;
+x-microsoft-antispam-message-info:
+ 10tR5AKK5fJtSeSSpdMtaxmTSePXXCez3gR8igqwA7/BWUe9ym1Ijk1P6OlWlF+6NHy4mf6JFv7fed2JBK4jioGFcXRgpeRhau/Gs8YzauBLu2xSgbQMGFx8mRExe3AsO3d8LtLCPh7u0MGmGpox5sCgWI5/JA9ykhYXyGmJr9jUW1qPUdOU2OLrH8L0PpdeD8bAfpX4Kh97Ug2S1k81FDHSsgba1uut3/xc98G/aqcqRH0roKSdLxDhUUsrYHHv7z1ZP0UzjFW9jxRDiAwV1xQJaTVfT/HhkqmUKVBXCgj3TQAL0NZ3DBo2lKmtj5oqNNUm+V8MXTKf1p9OJovjE4FFS9rHgqgIQanB0RPXhKgvZNq6nWh1F1gWS+XLlnt1jGpllHyTaEdznx/jEWkZ79a0WNkTQSdgXiGWtRIKpj54XqcCQjJR3AcyhjfRADKwWZjy8iakBMY3pMVBntVV4lrwCpWuoSyQ0rXk3dbfaXFziTAq2P3DFYVrImw+IVX9eUAsBR1bnCGWJnLsjYqp/fXx3JCCJkOp4yW1tTRUP6TWTH+Yb7OJGJJShX7LaIK4OgIJGQeSwZzOaMLHRRCMp8khiE5eHC7rKP8jos14fh93UnEzErBcfi3IOFWP54ROP9hPS/sTYXxpfiPojpx5zbX33gvP/W9UMHrZYaTQbE6IjaOkTSjVJyROergyDJUq
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV5PR07MB11354.namprd07.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(4133799003)(38070700021)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261026130827099003)(261021123027099003)(261021133027099003)(261022115727099003)(261021135927099003)(261021130227099003)(261021121427099003)(261026135527099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?UW5sb1BaVzVGYVh4Vnc5eklWQXdnT1haa0c1M2JneFFaWEQ2cTVNaUgxcnpC?=
+ =?utf-8?B?ZmxVdUlHNFo2MWRxdFJKWmtKM3UraXJHQUtZMVh5KzkxdkhNeTBjUDB3ODht?=
+ =?utf-8?B?aHdIa2xLL0lVc0NNd3hrQUd1eUNhWnhNTFpRd0VuQnFyYjBSZWRRZS9uYzlW?=
+ =?utf-8?B?YlZoUklYSys5OE15MzAyYTUzRnB6RmQ0SHRLRkRCTDgzaWZEN29JMVV6STB3?=
+ =?utf-8?B?SjdHSmxDN3VpQ25vc0lkNEQ4ZHpiMmlmRnlrN2MvbU52SXFleDl0S3ZoN2lP?=
+ =?utf-8?B?NzlrRUtVNXdQYXpWem9YZlRKSXRVZ0xvektxWXVQSzRJT0pGdW5VUVM4bGky?=
+ =?utf-8?B?VHplZU55Z0xkdGozMEJScnQxU0dWRzlhSlN3ekZmYUxabnhYY0FQbkFaZlJU?=
+ =?utf-8?B?T0dqZkNuNzRlLzZ2NEZucGtUbzlKSk1hSXFINWgvQ1d6aENob2JJWENHaDFY?=
+ =?utf-8?B?T1pCWGJFTVNscVVRWkRqaHF0eHBXWTJibjl3RmFvMzZmQUpVRzMzYXV6bFNl?=
+ =?utf-8?B?QkFrUWtFT3kwUldCRzlLRXZOOTMwN1Voa1o4dUliQ0VaeUlOZmVSckY5MTNC?=
+ =?utf-8?B?U084cFFCck1Rc0lMSHg2SlQwMG5EQ25zV1YxcHA3M29TWVlmQU5ILzBzNnZz?=
+ =?utf-8?B?cWhUdnplL2hCNlBBSVlMMHo5RjVWSnZoRllpZWF4UmIzVllodkIxWllZREFB?=
+ =?utf-8?B?Q1VXYlovb0JqWlNnVnRIYy9qc1dMeHorNm0yMUJzWHg0eFBLaHdQK0EzZUxs?=
+ =?utf-8?B?THJtNEZtUUhtem4yLzVxUHVGdGNwU0NGbGt1Q2xJbDdZZ0t0Z0orekt0V05v?=
+ =?utf-8?B?R2o3NnNoMHIxaXVQd1Nmd3ZBL0svNW0vUzZXSE5kUDFSTVVJMmtJQUErTlVX?=
+ =?utf-8?B?elE0WW9qVmVWc1YwanhqTWQrNVgra094RlZDMjVnWmNRQjVER2FBOHcwOXNa?=
+ =?utf-8?B?MHc1OHBqSG1OZ1VDM3c3dFhxeEI2bGI5TU53UXJDZlFzNER6YUlmZ0JZbjVi?=
+ =?utf-8?B?eU00OVRvdENBdmMrQTdJbWZ6WlVhOGdEbGdmYy8wcWdiSU5jNzdOa1FQdzBz?=
+ =?utf-8?B?UXU3WExKL3haUGpQZlZGeWUyc25JaTcvVjI1bUc4VlcxS2dVQnFNRHpnT283?=
+ =?utf-8?B?R2ZWTm1FSm8vZ0ZYdjFlQ2hTNWJxdGs4ZkIydDNlOFVCWUZzR1dyVkhCNTEr?=
+ =?utf-8?B?UnptendiaFBvQW9ITk5PbFU1ZDNFUDNtbzV0KzlHeWdIajZwRHBVemg4R1A4?=
+ =?utf-8?B?akRzYy9HZ1BzRUF4dURiUVQrKzYzdFlZMXlPNkEwRFVkREpFU29VT1JEZmFM?=
+ =?utf-8?B?M2VKbVdDYmJFMitGMHRVNTBoVzc3dzNOVnEvSElvaEFKUTZabVI5Mnc2WFVS?=
+ =?utf-8?B?T2dzelM0VGNUOC9laTcxeURSNmdoS2gxWlhVQTczbUFDL0h0MEJ2Y2tienl5?=
+ =?utf-8?B?OHlPbmtKRTB3RTF0VUdwQzY2aFFyK3hqcXdjaE1HTUtFQk5YcmIvNFZNN2dn?=
+ =?utf-8?B?Q3hRMVd3eU1KcXZFMDI1VHhWdTcvbU9iSHBOK0ptYUszRVFFVGFmUG43YllV?=
+ =?utf-8?B?YnNxNEZQT2x5LzJTczAzd3p1dlRFbHMwK0JzT1lOK0JJdFJsZUZPNzBaZVhp?=
+ =?utf-8?B?NjNsRytzMFpaMTVSOG1Ya0g3c3I1M3VHQkorZ29tYkVVOGY3K1JleWw4Y3Va?=
+ =?utf-8?B?Q1N2ekZVWEU0R2FiR3BVemFzSVQ0R1hHTWxpV01taHpick9DVjRhSWtHanI4?=
+ =?utf-8?B?a3ZOempVTEY4ck5heEh2WjdDNjBGVHdaSGVqeFZSb0xKeXZEUjVoRzc0eEM5?=
+ =?utf-8?B?U1d1ZGRCbjNtQm9lcllxTytrM1d5NXNjdmsvZHFEWFpWRktHMGZpLzhoeHN0?=
+ =?utf-8?B?OTJ5aDN1cjBmWlZtUXJTY1U5SDVtWmZzTzhUdWgvbTdTU1ZxUFNQVXNTK2Qx?=
+ =?utf-8?B?UnFEemo4aWtsekJJVWxMM1lvNkRveEtTZEN5K1l0ZG5wVGlreHFwWkV5VlFR?=
+ =?utf-8?B?QWxpREZUUFZJOURYNzhuaUdFdVN6WHI0RFJ6UkxyQWlONDl1WnczdTI5cE9i?=
+ =?utf-8?B?b1lnN2wwVCtWbjkxc3hydlg3cmxVNXlRQnpiUklyWXo1bUpqNG02SWllMThx?=
+ =?utf-8?B?SG9sRHhNTGNCZ3hDTjZ2Q2d0cXB3WTc0RzhEdnhMbVRxa28zVFVrdnhLVUo3?=
+ =?utf-8?B?NXcvU3ZZZk9BckNoQUlVcE4rRGdyS2dWakhXczRVK0VZSnJGazNsLysxeTJj?=
+ =?utf-8?B?NFJDM05aUCsrYkdYVzA4Uno3dGRqUHpySXh3VTJUdTBEamRqcTZyeUNUUlA5?=
+ =?utf-8?B?Qk1TcGQwSmVPV2djNXJ4TXBrYlhrcXpyQnIzM1F1cXRBZTdRUXdndz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,319 +186,207 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+	Em+w/ZEaogKvwR9n5Xz10/3njyUK56glCV1nMjpvgDG2JsxwocPUmYMZgmkZPvg1FJYoqVwAfx0BQ5eO3B8nGrn5U3ie2b8PJo5tqloyEdNKCRP7HlMyKo7z/6rcwqFTmh1LMzpcy2MX71RZLMgV4xLQUmftmY+Od7PZ7hED9iYsIpuOf8ViN9oHHcXipapNC6oTnusWj0ODlIuGX34tCvQwXzaLQ4nDE/MhYWV2VuLSPPXcFX6LqeimKYsUI628G15byRLOTrwDU9UmxyXjdWavLkTo00XmN7IxVrUlPmTROEUSY6ZsiVmlp7FDlL4739DudOiUzoCSQAfRoUarsQ==
+X-OriginatorOrg: cadence.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LV5PR07MB11354.namprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 12412824-06c8-4434-90e5-08df59b71c59
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 07:51:49.9289
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: d36035c5-6ce6-4662-a3dc-e762e61ae4c9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 97lb0EP6sxsImPr+7Gn7PEoHyugEG02XTw911Wxvmfg2w4jDes+F4JgkYkZZgX5lPmlU8NYnMJs16PTwDll3YXYyNxAQfh42BU680ZYeWmg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR07MB11512
+X-Proofpoint-GUID: eFNgnMNkd3l_xFFBfTduuvR5tDOqJymv
+X-Proofpoint-ORIG-GUID: eFNgnMNkd3l_xFFBfTduuvR5tDOqJymv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX690LvhSlySKK
+ I/GoRiBy1Fxm1ew2rZB6kT3aJDUzHR51FNGjij5QccLyhvEWoUf9/QIVy8nXZ8CYbnolyWEWajx
+ ZAmMMHDwpZiU3168FewcQ2x9XBvuifMlDKreg3V2vG+C6fGpy9Dq
+X-Authority-Analysis: v=2.4 cv=Na9zRGD4 c=1 sm=1 tr=0 ts=6b1fa018 cx=c_pps
+ a=e24IK3jsPB00aLvKg+wNHQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=Zpq2whiEiuAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=W8fx6O4W8wtO2w6lYej3:22 a=jPItpJ3sizTKmla2ehJN:22 a=VwQbUJbxAAAA:8
+ a=Br2UW1UjAAAA:8 a=8NfGrMshKj9cvfzmdDwA:9 a=QEXdDO2ut3YA:10
+ a=WmXOPjafLNExVIMTj843:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX+TvLo0GiH9bm
+ xOUSXkf0FE4m1+dOjoORYIlgb59uadlAbJ9MRusRQ5UNsucwyjs2bxC9Vsw1NWcq4SaW1BhLoXz
+ EuDYw8DVADtG/7RYG93WOGln2tY7nYz7gXfW18QBWk5TeM0Wjzr1HmLHMzKO3gz6K1nGlgyW8Px
+ AYihM8RH44limwfghD08HjqjBKoTq+B7NGe2vX1dHhHa0R+o9dkeDkCQcSXoiv/Yvc7OpTkzKPJ
+ TujH4dOYrPT53e7gO0wFwldTNWfgYhm3RZIO528hwsM/ZOQp/rr91ymWAq8fpaL83l5Cf3sRwYr
+ NXt3oJTzsNMd1gVJDGMrSZXR43yOBC5cr8u8K9EYhFILwHivog9Me6rrp/6V1JRfmAeQ7zRSco9
+ uk2D+JwWMk9ApK5ZqudN8Pr2SSKuPNyBtd51KoDoFY2KjXgWQVd/d0/YOPy6nYiA0BHsB5U4rXF
+ st2jSUkwgT6vIEC3Viw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_check_notspam policy=outbound_check
+ score=0 priorityscore=1501 lowpriorityscore=0 bulkscore=0 malwarescore=0
+ clxscore=1011 spamscore=0 phishscore=0 suspectscore=0 impostorscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140031
 
-guc_exec_queue_wait_suspend_done() returns as soon as GuC submission is
-stopped, assuming the GT reset completes the pending suspend when it
-walks the queues. But submission is stopped before the walk, and a
-suspend can also be issued after it. The caller then resumes a queue
-whose suspend is still pending:
-
-  Assertion `!ge->suspend_pending || exec_queue_killed_or_banned_or_wedged(q)` failed!
-  ... hw_engine_group_resume_lr_jobs_func
-
-Drop the stopped check and wait for the suspend to complete, or for the
-queue to be killed or wedged. A suspend issued after the walk stays
-queued and is processed once submission restarts.
-
-So that a slow reset doesn't time the wait out and ban the queue, first
-wait for an in-flight GT reset to restart submission, then restart the
-suspend timeout. Bound the total time spent waiting for resets to one
-suspend timeout, so a stuck reset can't block the preempt fence worker
-or the hw engine group indefinitely. Wake the waiter when a queue is
-wedged without a reset, and when a suspend completes or a queue is
-killed while submission is stopped. When undoing a failed mode switch,
-skip a queue that is already reset or banned, e.g. by the failed wait,
-instead of waiting for it again.
-
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: stable@vger.kernel.org
-Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/4084
-Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/5790
-Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9358
-Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
----
- drivers/gpu/drm/xe/xe_gt.h              |  12 ++
- drivers/gpu/drm/xe/xe_guc_submit.c      | 148 ++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_hw_engine_group.c |  17 ++-
- 3 files changed, 159 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_gt.h b/drivers/gpu/drm/xe/xe_gt.h
-index d4784e49420f..9a80ab5bae74 100644
---- a/drivers/gpu/drm/xe/xe_gt.h
-+++ b/drivers/gpu/drm/xe/xe_gt.h
-@@ -80,6 +80,18 @@ static inline bool xe_gt_wait_for_reset(struct xe_gt *gt)
- 	return flush_work(&gt->reset.worker);
- }
- 
-+/**
-+ * xe_gt_reset_in_flight - check whether gt's async reset is queued or running
-+ * @gt: GT structure
-+ *
-+ * Return: %true if the reset worker is pending or running. This is only a
-+ * snapshot, the caller must tolerate the state changing right after.
-+ */
-+static inline bool xe_gt_reset_in_flight(struct xe_gt *gt)
-+{
-+	return work_busy(&gt->reset.worker);
-+}
-+
- /**
-  * xe_gt_reset - perform synchronous reset
-  * @gt: GT structure
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index b384948d842f..3df84cdaf4f8 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1417,6 +1417,8 @@ static void disable_scheduling_deregister(struct xe_guc *guc,
- 			       G2H_LEN_DW_DEREGISTER_CONTEXT, 2);
- }
- 
-+static void suspend_wait_wake(struct xe_exec_queue *q);
-+
- /**
-  * xe_guc_submit_wedge() - Wedge GuC submission
-  * @guc: the GuC object
-@@ -1442,8 +1444,11 @@ void xe_guc_submit_wedge(struct xe_guc *guc)
- 	if (xe_wedge_mode_is_no_reset(xe)) {
- 		mutex_lock(&guc->submission_state.lock);
- 		xa_for_each(&guc->submission_state.exec_queue_lookup, index, q)
--			if (xe_exec_queue_get_unless_zero(q))
-+			if (xe_exec_queue_get_unless_zero(q)) {
- 				set_exec_queue_wedged(q);
-+				/* Wedged ends a suspend wait, see WAIT_COND */
-+				suspend_wait_wake(q);
-+			}
- 		mutex_unlock(&guc->submission_state.lock);
- 	} else {
- 		/* Forcefully kill any remaining exec queues, signal fences */
-@@ -1993,10 +1998,23 @@ static void suspend_wait_wake(struct xe_exec_queue *q)
- 	 * prevents the VF migration worker from being starved during
- 	 * scheduling.
- 	 */
--	if (IS_SRIOV_VF(xe))
-+	if (IS_SRIOV_VF(xe)) {
-+		wake_up_all(&guc->ct.wq);
-+		return;
-+	}
-+
-+	wake_up(&q->guc->suspend_wait);
-+
-+	/*
-+	 * A waiter may be waiting on ct.wq for a GT reset to complete. Order
-+	 * the caller's update of the queue state before the read of stopped,
-+	 * pairs with the barrier in prepare_to_wait_event() after
-+	 * guc_wait_reset_restart() has seen stopped set. If stopped reads as
-+	 * clear here, xe_guc_submit_start() has cleared it and woken ct.wq.
-+	 */
-+	smp_mb();
-+	if (xe_guc_read_stopped(guc))
- 		wake_up_all(&guc->ct.wq);
--	else
--		wake_up(&q->guc->suspend_wait);
- }
- 
- static void __suspend_fence_signal(struct xe_exec_queue *q)
-@@ -2575,21 +2593,77 @@ static void guc_exec_queue_suspend_timeout_ban(struct xe_exec_queue *q)
- 	}
- }
- 
-+/*
-+ * Wait for a GT reset in flight to restart GuC submission or to wedge the
-+ * device, or for @q's suspend to complete or @q to be killed or wedged
-+ * meanwhile, out of @budget, which is updated with the time left. Returns 1
-+ * once one of these happens, 0 if there is nothing to wait for (submission
-+ * not stopped, no reset in flight, device already wedged) or the budget runs
-+ * out, -EAGAIN if an interruptible VF wait sees VF recovery start, or
-+ * -ERESTARTSYS if it is interrupted.
-+ */
-+static long guc_wait_reset_restart(struct xe_exec_queue *q, bool blocking,
-+				   long *budget)
-+{
-+	struct xe_guc *guc = exec_queue_to_guc(q);
-+	struct xe_device *xe = guc_to_xe(guc);
-+	long ret;
-+
-+	/*
-+	 * Once wedged (or while a PCI FLR holds the wedge ref), the wait below
-+	 * would end at once without using up the budget, and the queues are
-+	 * only killed by the wedge worker, which may be stuck behind the reset
-+	 * on the ordered wq. Don't wait for a restart then.
-+	 */
-+	if (*budget <= 0 || xe_wedged(xe) || !xe_guc_read_stopped(guc) ||
-+	    !xe_gt_reset_in_flight(guc_to_gt(guc)))
-+		return 0;
-+
-+	/*
-+	 * xe_guc_submit_start(), wedging, VF recovery and suspend_wait_wake()
-+	 * while stopped wake ct.wq.
-+	 */
-+#define RESTARTED \
-+	(!xe_guc_read_stopped(guc) || xe_wedged(xe) || \
-+	 !READ_ONCE(q->guc->suspend_pending) || exec_queue_killed(q) || \
-+	 exec_queue_wedged(q))
-+	if (blocking)
-+		ret = wait_event_timeout(guc->ct.wq, RESTARTED, *budget);
-+	else
-+		ret = wait_event_interruptible_timeout(guc->ct.wq, RESTARTED ||
-+						       vf_recovery(guc),
-+						       *budget);
-+#undef RESTARTED
-+	if (ret < 0)
-+		return ret;
-+
-+	*budget = ret;
-+	if (!ret)
-+		return 0;
-+	if (!blocking && vf_recovery(guc) && !xe_wedged(xe))
-+		return -EAGAIN;
-+	return 1;
-+}
-+
- /*
-  * Wait for @q's own suspend to complete: suspend_pending cleared, or the queue
-- * killed / GuC stopped. With @blocking, wait uninterruptibly and do not handle
-- * VF recovery (for callers that must complete on behalf of a possibly
-+ * killed or wedged. With @blocking, wait uninterruptibly and do not handle VF
-+ * recovery (for callers that must complete on behalf of a possibly
-  * cross-process queue); otherwise wait interruptibly.
-  *
-+ * A GT reset in flight is waited for first, for a bounded time, see below.
-+ *
-  * Returns 0 on completion or -ETIME on timeout. Interruptible waits may also
-- * return -EAGAIN (VF recovery in progress, retry) or -ERESTARTSYS (aborted by a
-- * signal; suspend_pending may still be set, so callers must not resume()
-+ * return -EAGAIN (VF recovery in progress, retry) or -ERESTARTSYS (aborted by
-+ * a signal; suspend_pending may still be set, so callers must not resume()
-  * without re-confirming the suspend).
-  */
- static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocking)
- {
- 	struct xe_guc *guc = exec_queue_to_guc(q);
- 	struct xe_device *xe = guc_to_xe(guc);
-+	bool stopped_retry = false;
-+	long reset_budget;
- 	long timeout;
- 	long ret;
- 
-@@ -2605,14 +2679,42 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
- 	if (q->vm)
- 		timeout += msecs_to_jiffies(q->vm->preempt.min_run_period_ms);
- 
-+	/*
-+	 * A GT reset is expected to take far less than the suspend timeout,
-+	 * also on SR-IOV PF, so give waiting for resets the same budget as the
-+	 * suspend itself.
-+	 */
-+	reset_budget = timeout;
-+
- 	/*
- 	 * A kill does not clear suspend_pending, the queue may still be running
- 	 * on the hardware, so exec_queue_killed() is what ends the wait in that
--	 * case and the queue is torn down asynchronously.
-+	 * case and the queue is torn down asynchronously. Likewise for a queue
-+	 * wedged without a reset, which is kept as is for debugging.
-+	 *
-+	 * Don't end the wait just because submission is stopped: that is set
-+	 * as soon as a GT reset is queued, before guc_exec_queue_stop()
-+	 * completes the pending suspends, and a suspend issued after the stop
-+	 * only completes once submission restarts and its SUSPEND message is
-+	 * processed.
- 	 */
- #define WAIT_COND \
- 	(!READ_ONCE(q->guc->suspend_pending) ||	exec_queue_killed(q) || \
--	 xe_guc_read_stopped(guc))
-+	 exec_queue_wedged(q))
-+
-+	/*
-+	 * A suspend issued while a GT reset is in flight completes only once
-+	 * the reset has restarted submission, so wait for that first: time
-+	 * spent in the reset is not GuC failing to respond, and must not ban
-+	 * the queue. A suspend issued before the reset is completed by its walk
-+	 * of the queues. Bound the time spent waiting for resets, should a
-+	 * reset get stuck, possibly on something the caller holds up.
-+	 */
-+	if (!WAIT_COND) {
-+		ret = guc_wait_reset_restart(q, blocking, &reset_budget);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- retry:
- 	if (blocking) {
-@@ -2632,11 +2734,33 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
- 	if (!blocking && vf_recovery(guc) && !xe_wedged(xe))
- 		return -EAGAIN;
- 
--	if (!ret)
-+	if (!ret) {
-+		/* Completed right at the timeout, not a timeout */
-+		if (WAIT_COND)
-+			goto retry;
-+
-+		/*
-+		 * Likewise if a GT reset started while waiting: wait for it and
-+		 * restart the timeout. Submission is stopped slightly before the
-+		 * reset worker is queued, so allow one more timeout if it is
-+		 * stopped with no reset to wait for yet, but no more: it may be
-+		 * left stopped for good, e.g. after a failed resume.
-+		 */
-+		ret = guc_wait_reset_restart(q, blocking, &reset_budget);
-+		if (ret < 0)
-+			return ret;
-+		if (ret)
-+			goto retry;
-+		if (xe_guc_read_stopped(guc) && !stopped_retry &&
-+		    !xe_gt_reset_in_flight(guc_to_gt(guc))) {
-+			stopped_retry = true;
-+			goto retry;
-+		}
- 		return -ETIME;
--	else if (ret > 0 && !blocking && IS_SRIOV_VF(xe) && !WAIT_COND)
-+	} else if (ret > 0 && !blocking && IS_SRIOV_VF(xe) && !WAIT_COND) {
- 		/* Corner case on RESFIX DONE where vf_recovery() changes */
- 		goto retry;
-+	}
- 
- #undef WAIT_COND
- 
-diff --git a/drivers/gpu/drm/xe/xe_hw_engine_group.c b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-index 418ff427ae30..921b23952f64 100644
---- a/drivers/gpu/drm/xe/xe_hw_engine_group.c
-+++ b/drivers/gpu/drm/xe/xe_hw_engine_group.c
-@@ -290,13 +290,15 @@ static int xe_hw_engine_group_suspend_faulting_lr_jobs(struct xe_hw_engine_group
- 	 * resume() requires the suspend to have completed (suspend_pending
- 	 * cleared) or it trips the !suspend_pending assert. So skip the resume
- 	 * when either:
--	 *  - suspend_wait_blocking() fails: on a GuC timeout it bans the queue
--	 *    and triggers cleanup, so the queue is being torn down; or
--	 *  - reset_status() is true: the queue was reset/killed/banned/wedged.
--	 *    suspend_wait() can return success in this case via its killed/
--	 *    stopped wait condition while suspend_pending is still set, and the
-+	 *  - reset_status() is true: the queue was reset/killed/banned/wedged,
-+	 *    e.g. banned by the suspend_wait() timeout that got us here.
-+	 *    suspend_wait() can return success in this case via its killed or
-+	 *    wedged wait condition while suspend_pending is still set, and the
- 	 *    queue is being torn down anyway, so its state is resolved by
--	 *    teardown rather than by a resume here.
-+	 *    teardown rather than by a resume here. Check it before the wait
-+	 *    too, so such a queue is not waited for again; or
-+	 *  - suspend_wait_blocking() fails: on a GuC timeout it bans the queue
-+	 *    and triggers cleanup, so the queue is being torn down.
- 	 * In either case leave the queue marked suspended.
- 	 *
- 	 * Use the *blocking* (uninterruptible) wait here: the queues resumed on
-@@ -313,6 +315,9 @@ static int xe_hw_engine_group_suspend_faulting_lr_jobs(struct xe_hw_engine_group
- 		if (!READ_ONCE(q->lr.suspended))
- 			continue;
- 
-+		if (q->ops->reset_status(q))
-+			continue;
-+
- 		if (q->ops->suspend_wait_blocking(q) || q->ops->reset_status(q))
- 			continue;
- 
--- 
-2.43.0
-
+DQoNCmNkbnNfaW5pdCgpIHJlZ2lzdGVycyB0aGUgVVNCIHJvbGUgc3dpdGNoIGF0IGRyaXZlcnMv
+dXNiL2NkbnMzL2NvcmUuYzo0MzkNCndpdGggYWxsb3dfdXNlcnNwYWNlX2NvbnRyb2wgc2V0LCBz
+byAvc3lzL2NsYXNzL3VzYl9yb2xlLyovcm9sZSBiZWNvbWVzDQp3cml0YWJsZSBhcyBzb29uIGFz
+IHVzYl9yb2xlX3N3aXRjaF9yZWdpc3RlcigpIHJldHVybnMuICBjZG5zLT5yb2xlc1tdIGlzDQpm
+aWxsZWQgbGF0ZXI6IGNkbnNfaWRsZV9pbml0KCkgc3RvcmVzIHRoZSBpZGxlIHJvbGUgZHJpdmVy
+IGF0DQpjb3JlLmM6Mjc5LCBjYWxsZWQgZnJvbSBjb3JlLmM6MTE0LCBhbmQgY2Ruc19jb3JlX2lu
+aXRfcm9sZSgpIHJ1bnMgb25seQ0KYWZ0ZXIgY2Ruc19pbml0KCkgaGFzIHJldHVybmVkIChkcml2
+ZXJzL3VzYi9jZG5zMy9jZG5zMy1wbGF0LmM6MTY5IGFuZA0KY2RuczMtcGxhdC5jOjE3NSkuICBj
+ZG5zIGNvbWVzIGZyb20gZGV2bV9remFsbG9jX29iaigpLCBzbw0KY2Rucy0+cm9sZXNbVVNCX1JP
+TEVfTk9ORV0gaXMgTlVMTCBmcm9tIHRoZSByZWdpc3RyYXRpb24gdW50aWwNCmNkbnNfaWRsZV9p
+bml0KCkgZmlsbHMgaXQuICBCZXR3ZWVuIGNvcmUuYzo0MzkgYW5kIHRoYXQgcG9pbnQgbGllIG9u
+bHkgdGhlDQp3YWtldXAgaXJxIHJlcXVlc3QgYXQgY29yZS5jOjQ0NywgY2Ruc19kcmRfaW5pdCgp
+IGF0IGNvcmUuYzo0NTYgKGlvcmVtYXANCmFuZCByZWdpc3RlciByZWFkcy93cml0ZXMpIGFuZCB0
+aGUgc3Bpbl9sb2NrX2luaXQoKSBhdCBjb3JlLmM6NDYwLCBzbyB0aGUNCndpbmRvdyBpcyBzaG9y
+dCByYXRoZXIgdGhhbiBibG9ja2VkIG9uIGFueSBvdXRzaWRlIGV2ZW50Lg0KDQpBIHdyaXRlIHRv
+IHRoZSByb2xlIGF0dHJpYnV0ZSBpbnNpZGUgdGhlIHdpbmRvdyByZWFjaGVzIGNkbnNfcm9sZV9z
+ZXQoKQ0KKGNvcmUuYzozNzgpLCB3aGljaCBjYWxscyBjZG5zX3JvbGVfc3RvcCgpIHdpdGgNCmNk
+bnMtPnJvbGUgPT0gVVNCX1JPTEVfTk9ORS4gIGNkbnNfcm9sZV9zdG9wKCkgcmVhZHMNCmNkbnMt
+PnJvbGVzW3JvbGVdLT5zdGF0ZSBhdCBjb3JlLmM6NjEgd2l0aG91dCBjaGVja2luZyB0aGUgcG9p
+bnRlcg0KZmlyc3QsIHNvIGl0IGRlcmVmZXJlbmNlcyBOVUxMICsgMHgyOCwgdGhlIG9mZnNldCBv
+ZiBzdGF0ZSBpbiBzdHJ1Y3QNCmNkbnNfcm9sZV9kcml2ZXIsIGFuZCB0aGUgd3JpdGluZyB0YXNr
+IGlzIGtpbGxlZCBieSBhbiBvb3BzOg0KDQogQlVHOiBLQVNBTjogbnVsbC1wdHItZGVyZWYgaW4g
+Y2Ruc19yb2xlX3N0b3ArMHg1My8weGUwIFtjZG5zM21vZF0NCiBSZWFkIG9mIHNpemUgNCBhdCBh
+ZGRyIDAwMDAwMDAwMDAwMDAwMjggYnkgdGFzayByZXByby84Ng0KIENhbGwgVHJhY2U6DQogIDxU
+QVNLPg0KICBjZG5zX3JvbGVfc3RvcCsweDUzLzB4ZTAgW2NkbnMzbW9kXQ0KICBjZG5zX3JvbGVf
+c2V0KzB4OWYvMHhlMCBbY2RuczNtb2RdDQogIHVzYl9yb2xlX3N3aXRjaF9zZXRfcm9sZSsweDZk
+LzB4ZDAgW3JvbGVzXQ0KICByb2xlX3N0b3JlKzB4ODUvMHhmMCBbcm9sZXNdDQogIGtlcm5mc19m
+b3Bfd3JpdGVfaXRlcisweDFmMy8weDJiMA0KICB2ZnNfd3JpdGUrMHg1ZmQvMHg3ZDANCiAga3N5
+c193cml0ZSsweGM5LzB4MTYwDQogIDwvVEFTSz4NCiBCVUc6IGtlcm5lbCBOVUxMIHBvaW50ZXIg
+ZGVyZWZlcmVuY2UsIGFkZHJlc3M6IDAwMDAwMDAwMDAwMDAwMjgNCiBSSVA6IDAwMTA6Y2Ruc19y
+b2xlX3N0b3ArMHg1My8weGUwIFtjZG5zM21vZF0NCg0KY2Ruc19yb2xlX3N0YXJ0KCkgaGFzIGhh
+ZCB0aGUgbWF0Y2hpbmcgY2hlY2sgKGNvcmUuYzozOSkgc2luY2UgdGhlDQpkcml2ZXIgd2FzIGFk
+ZGVkLCBhbmQgYm90aCBmdW5jdGlvbnMgYXJlIGNhbGxlZCBvbmUgYWZ0ZXIgdGhlIG90aGVyIGZy
+b20NCmNkbnNfcm9sZV9zZXQoKTsgdGhlIHN0b3Agc2lkZSBuZXZlciBnb3Qgb25lLiAgVGhlIHJv
+bGUgYXR0cmlidXRlIGlzIGFsc28NCndyaXRhYmxlIGJ5IHdob2V2ZXIgaG9sZHMgdGhlIHJvbGUg
+c3dpdGNoIHRocm91Z2ggdGhlIHJvbGUtc3dpdGNoIGNsYXNzLA0Kbm90IG9ubHkgdGhyb3VnaCBz
+eXNmcy4NCg0KQSBndWFyZCBpbiBjZG5zX3JvbGVfc3RvcCgpIGFsb25lIHN0aWxsIGxlYXZlcyBh
+IHJhY2Ugb3BlbiBvbmNlIHRoZSByb2xlDQpkcml2ZXJzIGFyZSBwdWJsaXNoZWQsIGJlY2F1c2Ug
+dGhleSBhcmUgcHVibGlzaGVkIGJlZm9yZSB0aGUgY29udHJvbGxlcg0KaXMgc2V0IHVwOiBjZG5z
+LT5ob3N0X2luaXQoKSBhbmQgY2Rucy0+Z2FkZ2V0X2luaXQoKSBzdG9yZSB0aGUgaG9zdCBhbmQN
+CmdhZGdldCByb2xlIGRyaXZlcnMsIGFuZCBmb3IgT1RHIHRoZSBmb2xsb3dpbmcgY2Ruc19kcmRf
+dXBkYXRlX21vZGUoKQ0Kc2xlZXBzIGZvciA1MC02MCBtcyBpbiBjZG5zX3NldF9tb2RlKCkgKGRy
+ZC5jOjc2KSBiZWZvcmUNCmNkbnNfcm9sZV9zdGFydChjZG5zLCBVU0JfUk9MRV9OT05FKSBhdCBj
+b3JlLmM6MTYyIHN0YXJ0cyB0aGUgaWRsZSByb2xlLg0KQSByb2xlIHN3aXRjaCB3cml0ZSB0aGF0
+IGxhbmRzIGR1cmluZyB0aGF0IHNsZWVwIHNlZXMgdGhlIG5vbi1OVUxMIHJvbGUNCmRyaXZlcnMs
+IHNraXBzIHRoZSBpZGxlIHJvbGUgaW4gY2Ruc19yb2xlX3N0b3AoKSBhbmQgd2l0aCBpdCB0aGUN
+CnBoeV9yZXNldCgpIGluIGNkbnNfaWRsZV9yb2xlX3N0b3AoKSwgc3RhcnRzIGhvc3Qgb3IgZ2Fk
+Z2V0IGFuZCBtYXJrcyBpdA0KQUNUSVZFLCBhbmQgdGhlIGNkbnNfcm9sZV9zdGFydChjZG5zLCBV
+U0JfUk9MRV9OT05FKSB0aGF0IGZvbGxvd3MgdGhlbg0Kc2V0cyBjZG5zLT5yb2xlIHRvIFVTQl9S
+T0xFX05PTkUgd2l0aG91dCBzdG9wcGluZyBpdC4gIFRoZSByb2xlIHN0YXlzDQphY3RpdmUgYW5k
+IG9ycGhhbmVkLCBhIGxhdGVyIHN3aXRjaCBjYW4gcnVuIGhvc3QgYW5kIGdhZGdldCBhdCB0aGUg
+c2FtZQ0KdGltZSwgYW5kIGNkbnNfcmVtb3ZlKCkgb25seSBzdG9wcyBjZG5zLT5yb2xlLg0KDQpS
+ZWdpc3RlciB0aGUgcm9sZSBzd2l0Y2ggYWZ0ZXIgdGhlIHJvbGUgZHJpdmVycyBhcmUgcHVibGlz
+aGVkIGluc3RlYWQ6DQpjZG5zX2luaXQoKSByZWNvcmRzIHRoZSAidXNiLXJvbGUtc3dpdGNoIiBw
+cm9wZXJ0eSBpbiBjZG5zLT5yb2xlX3N3X3VzZWQsDQphbmQgY2Ruc19jb3JlX2luaXRfcm9sZSgp
+IGNhbGxzIHVzYl9yb2xlX3N3aXRjaF9yZWdpc3RlcigpIGFzIGl0cyBsYXN0DQpzdGVwLCB3aGVu
+IGNkbnMtPnJvbGVzW10gaXMgZmlsbGVkLCBjZG5zX2RyZF91cGRhdGVfbW9kZSgpIGhhcyBzZXQg
+dGhlDQpjb250cm9sbGVyIHVwIGFuZCB0aGUgaW5pdGlhbCByb2xlIGlzIHJ1bm5pbmcuICBjZG5z
+X2h3X3JvbGVfc3dpdGNoKCkNCmtlZXBzIHNraXBwaW5nIHRoZSBoYXJkd2FyZSBzdGF0ZSBtYWNo
+aW5lIHdoZW4gYSByb2xlIHN3aXRjaCBpcyB1c2VkIGJ5DQp0ZXN0aW5nIHJvbGVfc3dfdXNlZCwg
+d2hpY2ggaXMgd2hhdCBpdCBlZmZlY3RpdmVseSB0ZXN0ZWQgd2hpbGUgdGhlDQpzd2l0Y2ggd2Fz
+IHJlZ2lzdGVyZWQgYmVmb3JlIHRoZSByb2xlIGRyaXZlcnMgd2VyZSBpbiBwbGFjZS4gIE5vDQp1
+c2Vyc3BhY2Ugb3IgaW4ta2VybmVsIGNvbnN1bWVyIGNhbiByZWFjaCB0aGUgY2FsbGJhY2tzIGJl
+Zm9yZSB0aGUNCnJlZ2lzdHJhdGlvbiwgc28gbmVpdGhlciB0aGUgTlVMTCBkZXJlZmVyZW5jZSBu
+b3IgdGhlIGNvbmN1cnJlbnQgc3RhcnQNCmNhbiBoYXBwZW4gYW55IG1vcmUsIGFuZCB0aGUgcGxh
+aW4gc3RvcmVzIHRoYXQgcHVibGlzaCBjZG5zLT5yb2xlc1tdIG5vDQpsb25nZXIgcmFjZSB3aXRo
+IHRoZSB1bmxvY2tlZCByZWFkcyBvZiB0aGF0IGFycmF5Lg0KDQpLZWVwIHRoZSBlYXJseSByZXR1
+cm4gaW4gY2Ruc19yb2xlX3N0b3AoKSBmb3IgYW4gZW1wdHkgc2xvdCBhcyB3ZWxsLCB0bw0KbWF0
+Y2ggdGhlIGNoZWNrIGNkbnNfcm9sZV9zdGFydCgpIGhhcyBoYWQgc2luY2UgdGhlIGRyaXZlciB3
+YXMgYWRkZWQuDQoNCkZpeGVzOiA3NzMzZjZjMzJlMzYgKCJ1c2I6IGNkbnMzOiBBZGQgQ2FkZW5j
+ZSBVU0IzIERSRCBEcml2ZXIiKQ0KQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcNClNpZ25lZC1v
+ZmYtYnk6IFl1YW5mdSBYaWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4NCg0KQWNrZWQtYnk6
+IFBhd2VsIExhc3pjemFrIDxwYXdlbGxAY2FkZW5jZS5jb20+DQoNClJlZ2FyZHMsDQpQYXdlbA0K
+LS0tDQpDaGFuZ2VzIGluIHYyOg0KLSBSZWdpc3RlciB0aGUgVVNCIHJvbGUgc3dpdGNoIGF0IHRo
+ZSBlbmQgb2YgY2Ruc19jb3JlX2luaXRfcm9sZSgpLCBhZnRlcg0KICBjZG5zLT5yb2xlc1tdIGlz
+IHB1Ymxpc2hlZCBhbmQgdGhlIGluaXRpYWwgcm9sZSBoYXMgYmVlbiBzdGFydGVkLCBpbnN0ZWFk
+DQogIG9mIGZyb20gY2Ruc19pbml0KCkuDQotIEFkZCBhIHJvbGVfc3dfdXNlZCBmbGFnIHNvIHRo
+ZSBoYXJkd2FyZSByb2xlIHN0YXRlIG1hY2hpbmUgc3RheXMgZGlzYWJsZWQNCiAgdW50aWwgdGhl
+IHN3aXRjaCBpcyByZWdpc3RlcmVkLg0KLSBLZWVwIHRoZSB2MSBOVUxMIGNoZWNrIGluIGNkbnNf
+cm9sZV9zdG9wKCkuDQoNCkxpbmsgdG8gdjE6IGh0dHBzOi8vdXJsZGVmZW5zZS5jb20vdjMvX19o
+dHRwczovL2xvcmUua2VybmVsLm9yZy9yLzIwMjYxMjExMTkyMTQxLjIyMzgwMDctMS15dWFuZnV4
+aWVAc3R1LnBrdS5lZHUuY25fXzshIUVIc2NtUzF5Z2lVMWxBIURHcTByMnpIRVRpM1RWYXd4aDJX
+dGMzekd1bncwOW12aU5aaGVNdWl2TE1CZHBrM19ERjBaYXg5WWRrUGtGSS1yMmpEYWRuVDhFaWhV
+Z3Flem4yNWN4byQgDQoNClRlc3Rpbmc6IHYyIHdhcyByZS12YWxpZGF0ZWQgd2l0aCB0aGUgcm9s
+ZS1zd2l0Y2ggUG9DIG9uIDcuNC1yYzY6IHRoZSB2MSBiYXNlIHN0aWxsIGNyYXNoZWQgaW4gY2Ru
+c19yb2xlX3N0b3AoKSAoS0FTQU4gbnVsbC1wdHItZGVyZWYpLCB3aGlsZSB0aGUgdjIgbW9kdWxl
+IHJlYWNoZWQgdGhlIHJlZ2lzdHJhdGlvbiBwb2ludCB3aXRoIGEgcmVhbCBob3N0LXJvbGUgZHJp
+dmVyIChkcl9tb2RlPWhvc3QpIGFuZCB0aGUgdHJpZ2dlciBmaXJlZCBpbnNpZGUgdGhlIHdpZGVu
+ZWQgd2luZG93IHdpdGggbm8gdGFyZ2V0IHNpZ25hdHVyZS4gVGhlIG9yaWdpbmFsIHN0dWIgY291
+bGQgbm90IHJlYWNoIHRoZSB2MiByZWdpc3RyYXRpb24gcG9pbnQgYmVjYXVzZSBDT05GSUdfVVNC
+X0NETlNfU1VQUE9SVCBpcyB1bnNldCBpbiB0aGUgdGVzdCBrZXJuZWwuDQoNCkEgcmVwcm9kdWNl
+ciBpcyBhdmFpbGFibGUgcHJpdmF0ZWx5IG9uIHJlcXVlc3QuDQotLS0NCiBkcml2ZXJzL3VzYi9j
+ZG5zMy9jb3JlLmMgfCA0OCArKysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0tLS0tLS0t
+LS0tLS0tLS0NCiBkcml2ZXJzL3VzYi9jZG5zMy9jb3JlLmggfCAgMiArKw0KIDIgZmlsZXMgY2hh
+bmdlZCwgMzAgaW5zZXJ0aW9ucygrKSwgMjAgZGVsZXRpb25zKC0pDQoNCmRpZmYgLS1naXQgYS9k
+cml2ZXJzL3VzYi9jZG5zMy9jb3JlLmMgYi9kcml2ZXJzL3VzYi9jZG5zMy9jb3JlLmMNCmluZGV4
+IDBjNDU1YTQ2YThmOS4uMzhhZGZkMjU1YWZiIDEwMDY0NA0KLS0tIGEvZHJpdmVycy91c2IvY2Ru
+czMvY29yZS5jDQorKysgYi9kcml2ZXJzL3VzYi9jZG5zMy9jb3JlLmMNCkBAIC0yNCw2ICsyNCw4
+IEBADQogI2luY2x1ZGUgImRyZC5oIg0KIA0KIHN0YXRpYyBpbnQgY2Ruc19pZGxlX2luaXQoc3Ry
+dWN0IGNkbnMgKmNkbnMpOw0KK3N0YXRpYyBlbnVtIHVzYl9yb2xlIGNkbnNfcm9sZV9nZXQoc3Ry
+dWN0IHVzYl9yb2xlX3N3aXRjaCAqc3cpOw0KK3N0YXRpYyBpbnQgY2Ruc19yb2xlX3NldChzdHJ1
+Y3QgdXNiX3JvbGVfc3dpdGNoICpzdywgZW51bSB1c2Jfcm9sZSByb2xlKTsNCiANCiBzdGF0aWMg
+aW50IGNkbnNfcm9sZV9zdGFydChzdHJ1Y3QgY2RucyAqY2RucywgZW51bSB1c2Jfcm9sZSByb2xl
+KQ0KIHsNCkBAIC01OCw2ICs2MCw5IEBAIHN0YXRpYyB2b2lkIGNkbnNfcm9sZV9zdG9wKHN0cnVj
+dCBjZG5zICpjZG5zKQ0KIAlpZiAoV0FSTl9PTihyb2xlID4gVVNCX1JPTEVfREVWSUNFKSkNCiAJ
+CXJldHVybjsNCiANCisJaWYgKCFjZG5zLT5yb2xlc1tyb2xlXSkNCisJCXJldHVybjsNCisNCiAJ
+aWYgKGNkbnMtPnJvbGVzW3JvbGVdLT5zdGF0ZSA9PSBDRE5TX1JPTEVfU1RBVEVfSU5BQ1RJVkUp
+DQogCQlyZXR1cm47DQogDQpAQCAtMTg0LDYgKzE4OSwyNiBAQCBpbnQgY2Ruc19jb3JlX2luaXRf
+cm9sZShzdHJ1Y3QgY2RucyAqY2RucykNCiAJCWdvdG8gZXJyOw0KIAl9DQogDQorCWlmIChjZG5z
+LT5yb2xlX3N3X3VzZWQpIHsNCisJCXN0cnVjdCB1c2Jfcm9sZV9zd2l0Y2hfZGVzYyBzd19kZXNj
+ID0geyB9Ow0KKwkJc3RydWN0IHVzYl9yb2xlX3N3aXRjaCAqc3c7DQorDQorCQlzd19kZXNjLnNl
+dCA9IGNkbnNfcm9sZV9zZXQ7DQorCQlzd19kZXNjLmdldCA9IGNkbnNfcm9sZV9nZXQ7DQorCQlz
+d19kZXNjLmFsbG93X3VzZXJzcGFjZV9jb250cm9sID0gdHJ1ZTsNCisJCXN3X2Rlc2MuZHJpdmVy
+X2RhdGEgPSBjZG5zOw0KKwkJc3dfZGVzYy5md25vZGUgPSBkZXYtPmZ3bm9kZTsNCisNCisJCXN3
+ID0gdXNiX3JvbGVfc3dpdGNoX3JlZ2lzdGVyKGRldiwgJnN3X2Rlc2MpOw0KKwkJaWYgKElTX0VS
+UihzdykpIHsNCisJCQlyZXQgPSBQVFJfRVJSKHN3KTsNCisJCQlkZXZfd2FybihkZXYsICJVbmFi
+bGUgdG8gcmVnaXN0ZXIgUm9sZSBTd2l0Y2hcbiIpOw0KKwkJCWdvdG8gZXJyOw0KKwkJfQ0KKw0K
+KwkJY2Rucy0+cm9sZV9zdyA9IHN3Ow0KKwl9DQorDQogCWRldl9kYmcoZGV2LCAiQ2FkZW5jZSBV
+U0IzIGNvcmU6IHByb2JlIHN1Y2NlZWRcbiIpOw0KIA0KIAlyZXR1cm4gMDsNCkBAIC0yOTEsNyAr
+MzE2LDcgQEAgaW50IGNkbnNfaHdfcm9sZV9zd2l0Y2goc3RydWN0IGNkbnMgKmNkbnMpDQogCWlu
+dCByZXQgPSAwOw0KIA0KIAkvKiBEZXBlbmRzIG9uIHJvbGUgc3dpdGNoIGNsYXNzICovDQotCWlm
+IChjZG5zLT5yb2xlX3N3KQ0KKwlpZiAoY2Rucy0+cm9sZV9zd191c2VkKQ0KIAkJcmV0dXJuIDA7
+DQogDQogCXBtX3J1bnRpbWVfZ2V0X3N5bmMoY2Rucy0+ZGV2KTsNCkBAIC00MjcsMjEgKzQ1Miw3
+IEBAIGludCBjZG5zX2luaXQoc3RydWN0IGNkbnMgKmNkbnMpDQogDQogCW11dGV4X2luaXQoJmNk
+bnMtPm11dGV4KTsNCiANCi0JaWYgKGRldmljZV9wcm9wZXJ0eV9yZWFkX2Jvb2woZGV2LCAidXNi
+LXJvbGUtc3dpdGNoIikpIHsNCi0JCXN0cnVjdCB1c2Jfcm9sZV9zd2l0Y2hfZGVzYyBzd19kZXNj
+ID0geyB9Ow0KLQ0KLQkJc3dfZGVzYy5zZXQgPSBjZG5zX3JvbGVfc2V0Ow0KLQkJc3dfZGVzYy5n
+ZXQgPSBjZG5zX3JvbGVfZ2V0Ow0KLQkJc3dfZGVzYy5hbGxvd191c2Vyc3BhY2VfY29udHJvbCA9
+IHRydWU7DQotCQlzd19kZXNjLmRyaXZlcl9kYXRhID0gY2RuczsNCi0JCXN3X2Rlc2MuZndub2Rl
+ID0gZGV2LT5md25vZGU7DQotDQotCQljZG5zLT5yb2xlX3N3ID0gdXNiX3JvbGVfc3dpdGNoX3Jl
+Z2lzdGVyKGRldiwgJnN3X2Rlc2MpOw0KLQkJaWYgKElTX0VSUihjZG5zLT5yb2xlX3N3KSkgew0K
+LQkJCWRldl93YXJuKGRldiwgIlVuYWJsZSB0byByZWdpc3RlciBSb2xlIFN3aXRjaFxuIik7DQot
+CQkJcmV0dXJuIFBUUl9FUlIoY2Rucy0+cm9sZV9zdyk7DQotCQl9DQotCX0NCisJY2Rucy0+cm9s
+ZV9zd191c2VkID0gZGV2aWNlX3Byb3BlcnR5X3JlYWRfYm9vbChkZXYsICJ1c2Itcm9sZS1zd2l0
+Y2giKTsNCiANCiAJaWYgKGNkbnMtPndha2V1cF9pcnEpIHsNCiAJCXJldCA9IGRldm1fcmVxdWVz
+dF9pcnEoY2Rucy0+ZGV2LCBjZG5zLT53YWtldXBfaXJxLA0KQEAgLTQ1MCw3ICs0NjEsNyBAQCBp
+bnQgY2Ruc19pbml0KHN0cnVjdCBjZG5zICpjZG5zKQ0KIAkJCQkJCWRldl9uYW1lKGNkbnMtPmRl
+diksIGNkbnMpOw0KIA0KIAkJaWYgKHJldCkNCi0JCQlnb3RvIHJvbGVfc3dpdGNoX3VucmVnaXN0
+ZXI7DQorCQkJcmV0dXJuIHJldDsNCiAJfQ0KIA0KIAlyZXQgPSBjZG5zX2RyZF9pbml0KGNkbnMp
+Ow0KQEAgLTQ2Miw5ICs0NzMsNiBAQCBpbnQgY2Ruc19pbml0KHN0cnVjdCBjZG5zICpjZG5zKQ0K
+IAlyZXR1cm4gMDsNCiBpbml0X2ZhaWxlZDoNCiAJY2Ruc19kcmRfZXhpdChjZG5zKTsNCi1yb2xl
+X3N3aXRjaF91bnJlZ2lzdGVyOg0KLQlpZiAoY2Rucy0+cm9sZV9zdykNCi0JCXVzYl9yb2xlX3N3
+aXRjaF91bnJlZ2lzdGVyKGNkbnMtPnJvbGVfc3cpOw0KIA0KIAlyZXR1cm4gcmV0Ow0KIH0NCmRp
+ZmYgLS1naXQgYS9kcml2ZXJzL3VzYi9jZG5zMy9jb3JlLmggYi9kcml2ZXJzL3VzYi9jZG5zMy9j
+b3JlLmgNCmluZGV4IDhjNDkyZmRhOTI0Yy4uYzA1OTY2M2RiYjEzIDEwMDY0NA0KLS0tIGEvZHJp
+dmVycy91c2IvY2RuczMvY29yZS5oDQorKysgYi9kcml2ZXJzL3VzYi9jZG5zMy9jb3JlLmgNCkBA
+IC03NSw2ICs3NSw3IEBAIHN0cnVjdCBjZG5zM19wbGF0Zm9ybV9kYXRhIHsNCiAgKiAgICAgICAg
+ICAgVGhpcyBmaWVsZCBiYXNlZCBvbiBmaXJtd2FyZSBzZXR0aW5nLCBrZXJuZWwgY29uZmlndXJh
+dGlvbg0KICAqICAgICAgICAgICBhbmQgaGFyZHdhcmUgY29uZmlndXJhdGlvbi4NCiAgKiBAcm9s
+ZV9zdzogcG9pbnRlciB0byByb2xlIHN3aXRjaCBvYmplY3QuDQorICogQHJvbGVfc3dfdXNlZDog
+dHJ1ZSB3aGVuIHRoZSBVU0Igcm9sZSBzd2l0Y2ggaXMgdXNlZA0KICAqIEBpbl9scG06IGluZGlj
+YXRlIHRoZSBjb250cm9sbGVyIGlzIGluIGxvdyBwb3dlciBtb2RlDQogICogQHdha2V1cF9wZW5k
+aW5nOiB3YWtldXAgaW50ZXJydXB0IHBlbmRpbmcNCiAgKiBAcGRhdGE6IHBsYXRmb3JtIGRhdGEg
+ZnJvbSBnbHVlIGxheWVyDQpAQCAtMTE5LDYgKzEyMCw3IEBAIHN0cnVjdCBjZG5zIHsNCiAJc3Ry
+dWN0IG11dGV4CQkJbXV0ZXg7DQogCWVudW0gdXNiX2RyX21vZGUJCWRyX21vZGU7DQogCXN0cnVj
+dCB1c2Jfcm9sZV9zd2l0Y2gJCSpyb2xlX3N3Ow0KKwlib29sCQkJCXJvbGVfc3dfdXNlZDsNCiAJ
+Ym9vbAkJCQlpbl9scG07DQogCWJvb2wJCQkJd2FrZXVwX3BlbmRpbmc7DQogCXN0cnVjdCBjZG5z
+M19wbGF0Zm9ybV9kYXRhCSpwZGF0YTsNCg0KLS0tDQpiYXNlLWNvbW1pdDogMjkyYWM5YjY5M2Zh
+MGNjYjU0MWFiYjU0YzYwYTg1MDc1MDdjZTM2NA0KY2hhbmdlLWlkOiAyMDI2MTIxMi1iMTczLXYy
+LWE1ZThlNjZhMzMxYw0KDQpCZXN0IHJlZ2FyZHMsDQotLSANCll1YW5mdSBYaWUgPHl1YW5mdXhp
+ZUBzdHUucGt1LmVkdS5jbj4NCg0K
