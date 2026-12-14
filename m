@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237189;
-	b=nji3MToBNvMFVq/kdvCfhFnzeD39L5UeYt26Dbqnz+u+FD3364gpRoFJl78ENhTRvfXr
-	 fp6HIMWZoKln1Jj5kRtIQ/9tlzmjVxVH9MEM9964CHRFGs4AX0k2YOhIaTskOuk15egH6
-	 MBpsbXpUrzCVyVv6ZLm08F7pVJHGX1xN+vTsUQ/jE6xgWlLb8tmhxsGVOPuaXDGRlnV5S
-	 xa8zRDyh6VDM7HqAiIcHLEtRKNRwwqsjI7fB18KdLWJUeyDrSgcf/PlhvXw470avNaaU5
-	 U6PxKNdeVHibuyAeTbN77IApl5P5CP8dT4H5akhBDk+CT+88crlb6mW7l3V/J/udSmA==
+	t=1797237210;
+	b=j622OZvolnb/IKUmzbKQbntzI18syV/j9vNONKOlMkvIuwX01aL1e0MYRp/OnfFDUNmK
+	 hwHWE7H4T9A8zh2iJ4WMBvJSQ3JjQw9qIFstaWcOf/Gnio86bwiC7JPMseAx+5+KCaEXu
+	 HuRguaSETvw7MNRklac2SHCftWhQPJfzGWFH+PtX+N4D9AZswnHOG2gR4p+bRnwkNFpWw
+	 Ew87pNKjyQqHcxYAYFX+/8VmauRBL2EWFvY6N4Q5aSLZxRG7xbzGgRCKdITFg4tELIngm
+	 /N/irCqwvIlxVGZr001r2epNIsS8BUKwjbrM+ntzGMxbKDQJ7G7jCL5UdhAA86TOviQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237189;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=mFSQ6lCeuVULi4IZWO+4hvyqHx8X6xxlt8GXi1ShbqE=;
-	b=Bd7qro3njIjVhYzVViRjq07sMpiAKlQDWccAQXBSsqy59aAUgIsMEeY50S0O8fMIcbXx
-	 UFhN8YH4mAqiZT66PJd64AXwxJwv0GpKTWzAY1Hw6CJ2VlKA4slkyHyMTxm7ajRe2Rf9k
-	 S9v79SV+SP+dUNq6GfdNS6/iPDB130ixdHDwGSd9sgIjjBvg4ju21VXIxmE5DpCBzkDBY
-	 nc9lsmZ4hWT6mYOMmvyOJbLHL0ryeXw+M7HdungTxj2Xcgn0348hSfWaYpYPOk85Q8eBs
-	 /cpSjRWtxV1B/+e46ZK5E2/Pe1jiuFpFZ2mnP0fZbJwIkSI58X0IErdLVHeqwML0bPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237210;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=7K2Yd+TEUC6CuUcr6tVDq8TvnNFpAhtw8ojlWNwRRm8=;
+	b=SnOzoEFfPcLhfDjnhVuubMjqdFxwzUBolJ1HiHrzVQ9G+Ec0mTQkhKBfyasCsu9DWdtb
+	 X7MbvLXKiYwJKi9XxbvowHPaF10jnjPvguX3pHRcyp0RiObj0ysAjEVa3/v0HO/NPyw9l
+	 ljk7RrUnQrMLx4OcB4+8kuZ8UUB+Tm+bzzLm8JKN5Jif4c7Yl0b0QtMyoa5E6hOytSh7j
+	 ulaGbxuowGAH6zpRtkSQpnBRlexLKxy1/ZtY0WyXl3/zrZXa2KW/6cPI0Bp68oDE/s4wI
+	 kIKof9w092ZRodKLojw3IoQIHd7pSveoPKhJGVn7s21cqcBuS2ud8KCMesMo89KrFHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qwrDcBe7;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IiN+OgJn;
+	arc=none smtp.remote-ip=95.215.58.229
+Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CD3606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CD3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B94606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B94606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qwrDcBe7
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e47347279so1804869f8f.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797237187; x=1797841987; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mFSQ6lCeuVULi4IZWO+4hvyqHx8X6xxlt8GXi1ShbqE=;
-        b=qwrDcBe7eMyuXpMoGQxHFm1eRCCvuZ1S0hYXVdsNF47WS49dasbac52SAb1uC1H1pQ
-         y3TiYvlNosW5M7VJNvLqwXOrcj3+Qati43Rk6YeJS9z0Kks0ApGg+ehkdjryEh9wMhFp
-         mNsF8UF8QUPW812fLtogQsuTS7s4U61bdDO2M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237187; x=1797841987;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mFSQ6lCeuVULi4IZWO+4hvyqHx8X6xxlt8GXi1ShbqE=;
-        b=p0lRwlk2Waxhf8AIOXZU6sTNdYk3MY7qsmwohSePuyDQm+rfbIW2e0+X0H30eczbnu
-         +A67CVyn/Ay49NII9Zk235coEShIkrojpqYYNMA/DscwZqkQPRypGk6Dh70tJiGXgWdL
-         KEUqbl2BvbslaRhmh8zcfdrJ/0w4rBNsev7FYQ2n0YdKOGLf3Bn7l/sG7aoAA6fnfNxw
-         NotIgv96Y3Sa+FbB1I4FQdcz9kVG7kTe3JQnizrhKeww8W2b7n+QgweGE3YkJYhjoVkl
-         qDYXIOt66t3buX2Xouczpv4uBZbjquXgsMrKUN9whxUuZ8+2NEnpXe8njZzcOXUrLa6j
-         Y3yw==
-X-Forwarded-Encrypted: i=1; AL+hErGS/xxOIes7wh8m0W6M7GTrDWRIujG1AS/PJpZlO4jDlWQmd1NN46btgdLYN/JQXyv+JcP+B48=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdB9gdH7iDxAWZptS9ww3d8B7xWUX6ip/lAY+HKzXHD2F4peZo
-	Ul7OBUjyRWt3tgEe+WV0T7Lx3cRojdkCOMTNmDym5E3KKiG+x1LjHO2j0Ndh1SpmP4Y=
-X-Gm-Gg: AZFdTZfWel/eZEVreA0oFApCH3swRPjPni4WNS3wignmj2MaDrODjtywjR4atInaTui
-	VbKijxDVlGhJlVlG2oBp6pbR4RwJznzuYCXJ/VwxtevHTb+hKAhEsjyTk6s+CEyxse0wRSsEiLa
-	bOlsm/8aMgvrLH7xXZjcyuy5hrDzdafeQWRWHgIkrH9Gap50ceQHw9AS0mU7C5f/YH5GrNYAjHL
-	a+wBpCljUgKLYZsDeFk81/BwRYVZQQy3FNXQHZ0JkpU/O8nXDgPq1zw9PlK8XslasBkV43GXxCW
-	PoJYNpYmspkJ8naSIVdtZNUGN+23qq4J4ldh28mCqBqiGtzq0FyGpf2LGQg/mGLSY9bUm0Dp76F
-	FniDxKHsVflMyjObdu69D7vxEIczzE03xSePUJrwi211/MBJbVZihiiHZqzIB4FJsRb/+77Tb5q
-	P6UwS2qfERGyi71QAUcnJ4GP+ZcNeZQEGygf1EuyVEm08eO9t0LjeusLDjHYR6xXnEw1kQoW2NZ
-	EYwbHTqR40Nm6q84nNisLFoiSWJPvclZwaXoVCYcMfsXmokcrc5YMWINpETT6qV7DNATDnoHYiE
-	nthFfXWX/n5FwqdQyNO/eeKHZBPBw5BSWkeBbxAdfYi1YmWHvyvxQEB/psOxv2LW4uCqcsWkpco
-	nmMV1hrJMCVEzjqq8sWJAehddjlHahwg9fZIi1jvHKs84XJR0+iveHqDQwKntALxnZ67Dkx+GhS
-	jf29A7nuRMsryAlnqrLRdF1HfG34/TZcIUa6QHCoE5ytKU+e7UIwvb2nlj9Dy684FxiMCKhQRlU
-	oaD
-X-Received: by 2002:a05:6000:2502:b0:4e7:3a6c:906a with SMTP id ffacd0b85a97d-4e73a6c90cbmr3595349f8f.28.1797237186936;
-        Mon, 14 Dec 2026 00:33:06 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209425sm8546303f8f.10.2026.12.14.00.33.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:33:06 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:33:03 +0000
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: kernel-team@meta.com, Sang-Heon Jeon <ekffu200098@gmail.com>,
- stable@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>,
- Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-Message-ID: <ax-pv95mSuQP7oBk@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IiN+OgJn
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JkUB+xHdLcdc8HmRBHD22RqlObe3U0weOhZBLNMNMY0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797237208; v=1; x=1797842008;
+ b=IiN+OgJnSjOH4joJdo0L7I3v5PoKj2UD6FLHFCQiLZUnbzrk7WSU04uE4KbfwzjFYTbgnVPi
+ zcROzm73F+YzSpg3AKA4E/GSJNOkjYmCYHNHN11rwu33WYt/izVlmxLZAqwSaqG4KZC1GtXSJiS
+ rrobwKDRNSxvhZqQVt0Ochn4=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ec03d8e6099abbeb;
+	Mon, 14 Dec 2026 08:33:27 +0000
+X-Mizu-Trace-ID: ec03d8e6099abbeb
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,19 +57,89 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261213174714.10198B51-hca@linux.ibm.com>
+Date: Mon, 14 Dec 2026 16:33:08 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org,
+ Luiz Capitulino <luiz.capitulino@linux.dev>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <20261213033405.3936029-1-songmuchun@bytedance.com>
+ <20261213174714.10198B51-hca@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Harry, Sang-Heon,
 
-Thanks, I've reproduced this and have verified that this patch fixes it. So
-feel free to add:
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+> On Dec 14, 2026, at 01:47, Heiko Carstens <hca@linux.ibm.com> wrote:
+>=20
+> On Sun, Dec 13, 2026 at 11:34:05AM +0800, Muchun Song wrote:
+>> The identity mapping and the vmemmap only cover ident_map_size.  =
+Since
+>> s390 does not define DIRECT_MAP_PHYSMEM_END, the generic fallback of
+>> (1ULL << MAX_PHYSMEM_BITS) - 1 is used instead.  That limit can =
+exceed
+>> ident_map_size, so mhp_range_allowed() may accept and
+>> request_free_mem_region() may allocate physical ranges above it.
+>> vmemmap_populate() and vmemmap_free() then operate on vmemmap =
+addresses
+>> outside the vmemmap area.
+>>=20
+>> Define DIRECT_MAP_PHYSMEM_END as ident_map_size - 1, the highest
+>> physical address for which the kernel can create struct pages, so =
+that
+>> the pluggable range stays within the area covered by the vmemmap.
+>>=20
+>> Fixes: 4ef589dc9b10 ("mm/hmm/devmem: device memory hotplug using =
+ZONE_DEVICE")
+>> Cc: <stable@vger.kernel.org> # afe789b7367a: kaslr: rename =
+physmem_end and PHYSMEM_END to direct_map_physmem_end
+>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>> ---
+>> arch/s390/include/asm/page.h | 6 ++++++
+>> 1 file changed, 6 insertions(+)
+>>=20
+>> diff --git a/arch/s390/include/asm/page.h =
+b/arch/s390/include/asm/page.h
+>> index 56da819a79e6..32a13d6d4358 100644
+>> --- a/arch/s390/include/asm/page.h
+>> +++ b/arch/s390/include/asm/page.h
+>> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+>> #endif
+>> #define ident_map_size vm_layout.identity_size
+>>=20
+>> +/*
+>> + * The identity mapping and the vmemmap only cover ident_map_size.  =
+This is
+>> + * the maximum physical address for which the kernel can create =
+struct pages.
+>> + */
+>> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
+>> +
+>=20
+> Ah, just replied to the other thread. But I think this should be
+> max_mappable instead. Guess Alexander can adjust this.
 
-Thanks!
+I honestly don't know much about the S390 at all, so I'm going to leave =
+this issue
+with you. Does that work for you?
 
-Chris
+Thanks,
+Muchun
+
