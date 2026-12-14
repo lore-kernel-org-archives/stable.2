@@ -1,73 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243767;
-	b=VPvM049W74dlVQ4MmVQMWPLL7sRJVnJfl2SCVecp2cGSfahBE/Axv6nwEuswEwYgnl3B
-	 iZRMpWa+EU5xw/szOuMKTNr43iVP2PUceCZgo+FfRRPTYU1nEltMlGB+CmipL5siae0ZM
-	 KR8c1THR/NJL+HN1AlPL6vJEVYKA420STC6vNUMTuqUWZgbLXiw9SNe48QZQHbnGNbdOm
-	 64IFjpb1QHrMoC29kZ2TxfTmiUpkXIKBHbd0i+PDhhXTTasqSZX1xYRzK32W4L95Oy/t5
-	 lkeVSkgva3hE6/hKf/YI2f3TAZBAs3If7HD9Ogi0omOAcc878gx3ZuKJpX5up8ipsmg==
+	t=1797243840;
+	b=MxohRqgMfOaqTAPCdf1uUzK5gWSuJE70CygXyJgHY2bG+vlH6i/aeIiPeffaLJx4LP19
+	 IFw/yu7E1+RcF1X+7O69XmX/HxB/qtu0ml2d2AqRm64t30w+poWPiAlPvQfKuee4AWDFd
+	 rdy9zROtmT1TRcFf53J6iKN4ilfUQNv+Q4PcjKXf7LeNLZGYSYGLJrSZzDpuPGc0kDaVW
+	 e49vEjt9gvdNJVdUVEjyM3SYR23wGiHmfZIjJ5MdT5gEGNe/98UcIom4EIf95tDXCegm3
+	 ZpCx7rDsyia9HCzjb9mNOoxLCNGnO+2T5AlWynmB+Cg4V9rdp2jb54aJO7UDnNyyjlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243767;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate:X-purgate-type:X-purgate-ID;
-	bh=AQGYdx5oY4LTicyNWiZqUwTFZQfNlXmo77DjVVS+oaI=;
-	b=tUALs0Bz0stoeKbLfdfo9PQ1IBmw/tGClENBddJHMem6UjwB7hbJHCoC2R8aFvQ+pSe0
-	 bq4xPEWzbC3TNKGyDUbxpPD1aDksKsRWngrWcDyAMmGZDL6bG2p6dV8gTBiG9Q/f521Ly
-	 awV8fZeSww8C8Q8FvxHBEmsN1RuFMAplU+7Oq5w5UK6YE1VVDwG6E4kRDNo7hxAlfNYHG
-	 SOAt05Zo0kAAIBjMWA+HkcAlV+25nG9lGg4PgUO7+jejNtsAOQWbX6NDs6e11rZOrx9z6
-	 fRk7oLb0Z27SXT/UBQpt8AK3OY8qNrmuQ/9xEcbUA6jcD0V6op0E96M0jYi9+S5FPDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+	b=0j7lqRyqDGa+O2T1MuqKE83gfnD15ZUzurcLaNKuHhchLq8qRuKe5ETSEGPo1BUjr035
+	 +ho6yag4tAceMuFhLGzCI7JUGltoy6yP+Oi/kGmqkgTppteVwJWs8sBbczZcTr5KDcZxR
+	 42seEkc/agLgbnjzzPXYKVM2Lt9ofunhFWJIKloh1UJEwBOkMHpwUy4o4MAaSFJuaoBGV
+	 u1S3a9RHsqN7aDwcwgocL6WqDD7HYjXKhaKiycbogvaLqsCkJHnX0UKMsCNleijJ4P12S
+	 G08IxjKZSsCJUHx1Cw8pyh9iRlfvcxkrNzwFwMirbYP+WUMgb+SvRSzVWzkYY8sXNxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=MiuSbShw;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qroelevR;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91DA606A31D;
-	Mon, 14 Dec 2026 10:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2310B606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2310B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=MiuSbShw
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.100.2)
-	(envelope-from <prvs=68227c712f=ms@dev.tdt.de>)
-	id 1xd3Ce-0000000G4wA-0dr4;
-	Mon, 14 Dec 2026 11:22:44 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
-	(Exim 4.100.2)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xd3Cc-0000000G4vT-46kh;
-	Mon, 14 Dec 2026 11:22:43 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1797243762;
-	bh=AQGYdx5oY4LTicyNWiZqUwTFZQfNlXmo77DjVVS+oaI=;
-	h=From:Date:Subject:To:Cc:From;
-	b=MiuSbShwf/nn4LgzzusWF2gfOAUeyHe/PYBpUXqGX2x/6GnZumLiKXfhuXdRDaVFW
-	 hFDpBq7HEOGdMKteiXUH6xab5Jj4rj6RpreFxBJhul0cM+fqrCLSniRn1ozdqw/H/Z
-	 MZFGup4U83JmhmZAgf2bOXug/b9VJ4E72HPPQQy2cI/M2yj1ry2wuberVFy6CXWahT
-	 dufYAoXxg9nvimGA8ek7R36fv+92y2chRZuWjJMoYtUK+2+eUjkmGqu+Cqvssu3Q9s
-	 HDEyxAVVw8gixcqMYg59EVQ6rVpoNQ6AWkgb6C66v1lOeZ3Gz32D7kv8FE7qwqvAkn
-	 3yGzXrvRS2B+w==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 4F521240041;
-	Mon, 14 Dec 2026 11:22:42 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 477C1240040;
-	Mon, 14 Dec 2026 11:22:42 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id 0BE622B081;
-	Mon, 14 Dec 2026 11:22:42 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Date: Mon, 14 Dec 2026 11:22:36 +0100 (CET)
-Subject: [PATCH net] net/x25: keep the call when a signal interrupts a
- blocking connect()
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qroelevR
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so13132115e9.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 02:23:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797243838; x=1797848638; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+        b=qroelevRC3WXI6aUjqgVNu4l93C8Jx4xYpMVVAzz/tDqga196j3ADtjrj3a4AGhWE0
+         nq6OZYR9k+bCjfZUxIO/nzqL1/5c35Ev82pGfXGKquKHpJVrpPnaBO2fOjmX824Pq/lD
+         +7eVhp9AZOeNadOBq16oYvEI8L8TOAA+OezWB/57lCuoXhFpjudwTMEW/0qcxXfxWd6P
+         5C1NqePVeY8sUp3+CvLm9dY3LFVPt1CquOm9mtDWr//3p82LhGao1TXSOJmG0tLYokaa
+         bhSYaopujgLhl0yd22zVVZ1Q8jHNDzRt4Z2Bw25f3djcOZBC5kwL6Od7OKtW8TCQPm1+
+         I7mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797243838; x=1797848638;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lz+EI5idkZi3X9UVzLy1i1oq6QZ69HMxagMvo6MSiaA=;
+        b=0CZHoe7RD/WKJA/4eBXvnv+C4LPQSmM/kRoZhl1acStYKqrJ8T/9KDrGyum7M6mzL6
+         tLJhsdVBSTGroysOwGpxUbWgVwXE4b8deDCnq4jy70xkZbszYRVNdWrYRUnVVRr3u2bf
+         Zv8zBEoAfn/+dczS9TdGZNMUKhRpfg8h5hxnnjbro7tRSWli5tH+5XNjXyY4YgiTBgAS
+         oQMB7Tcr4Pis2BjQYcgW6XmPPQTIIlwLZiJQJ7JBb/ZJmksR2leKa9O+vlL2A68JTj0X
+         aZrmA9L6p5eQBSsm4Oq/pBZSNezTRLF7RvQAWfji10j8xAAT/nIbZhpRdJGq837Y7cwB
+         KMnQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGmjhZOTr+x+D6KZ5h47Ty46bR9iU5dCpQ34yB1xl/LKV2qHiDR+P5IR6OfUvLhMGN3YOchR8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ON15mz/Kd/bJeowMTKxka+8a2ppbAq4NdGAddjEDVpotAULO5
+	OdTXgTqgDBNfKUgZ5MKlXLI69qtQ5kCagxAoZUaRQbMSA+xQ4UG/V/mM
+X-Gm-Gg: AZFdTZetNHHrwpnBVNAolDebZ2U5bhAOttmJrXKWp0EYItLPQUOvtZphJ4Y5AYrmMYI
+	nVjWzblmkuO0brHOafEZs4wmCpGNRIcxWNvO/AcqIrNJv9AQSRcyVFxwOOsz4fWQGlPyUJ0u8FC
+	1ZPA/QUpO4Ao2HG55nfcnMnq5l6gIgaXTKndXf/cVB74xa5r3zEyLjIn/TmQhBPPK/tD7hfso9N
+	vDkcBcCwxJAz7EAePIwCxy+uNmpmn8AWjQC+tE1uPnRim/tho5qSl0a+EsISPRKMdwwsqL/Bgoc
+	28sQtgDG59vCkijI/liLtKE//vS7dC7kyG6XF9Nji6L9tUe4ugaZ1Cm+hDyK/iPlcFy1nGw2tmp
+	5oEMFIij+C4gHhdjTsBvELBdAqPjM//lQtse1YBQW86Qe6DrBz9toVvBN3RUmhlOBXRq4a48ELF
+	AOaE3qdGXC8G9FtbxUug5M3YSHHkHbiOaCYJru0DFg2c+DPtaC8oeycCecBMY0RDFCiyGjecRnH
+	9QQy3V0CRUTu7RrB8TYIstGNsP3Vf4s1644U5hn4+0tEeFp2sU1iAOi6p3zXKBzgVt9j5R/QaI/
+	Qj3IJ7LsNyBP3adeD7MeG13Pnvm6qLit5Q8/bE24oMWUwGHNc/RW68lym3oT/pesgVSpAoJBfq/
+	4pca6
+X-Received: by 2002:a05:600c:314f:b0:4bd:8751:8a4b with SMTP id 5b1f17b1804b1-4bd87519033mr14809425e9.22.1797243837969;
+        Mon, 14 Dec 2026 02:23:57 -0800 (PST)
+Received: from SurHub.localdomain ([196.188.113.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm302308485e9.3.2026.12.14.02.23.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:23:57 -0800 (PST)
+From: Abdifatah Suruur <suruurism@gmail.com>
+To: linux-cifs@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>,
+	Steve French <smfrench@gmail.com>,
+	stable@vger.kernel.org,
+	Abdifatah Suruur <suruurism@gmail.com>
+Subject: [PATCH 1/3] smb: client: clamp SMB1 reparse point buffer to the response length
+Date: Mon, 14 Dec 2026 13:23:50 +0300
+Message-ID: <20261214102352.73068-1-suruurism@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,113 +97,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
-X-B4-Tracking: v=1; b=H4sIAGvDH2sC/x3MMQqAMAxA0atIZgM21g5eRRykjRqQVNoignh3i
- +Mb/n8gcxLOMDYPJL4kS9QK0zbg90U3RgnVQB05Q8biTQP6qMq+YJZNlwNDcLx66q11AWp4Jl7
- l/qcTKBeY3/cDxIlXemkAAAA=
-X-Change-ID: 20261214-x25-connect-signal-dd6efc23446d
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	stable@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797243762; l=3907;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=p9wtlx2hFV7GBzRePZ70bay1wLB1ArLPp+1kOdCUAa8=;
- b=jHIUk7kwX6uDznICCDZbXMcBWOLwmAlUkhdsKlc1V5IhnSfjqQZTL4fEyy1fOcMvjro/U9xeq
- a1ARfHp7ZHwB1RsqmK3vVfOLesHZpD3E74y6XmT/LdnzXX/WtvEaO8t
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate: clean
-X-purgate-type: clean
-X-purgate-ID: 151534::1797243763-C4D22226-850847AA/0/0
+Content-Transfer-Encoding: 8bit
 
-x25_connect() sends the CALL REQUEST and then waits in
-x25_wait_for_connection_establishment(), which returns -ERESTARTSYS as
-soon as a signal is pending. x25_connect() treats that like a failed
-call: it drops the neighbour, sets x25->neighbour to NULL and resets
-x25->state to X25_STATE_0. sock->state and sk->sk_state stay as they
-are, and so does the call on the peer's side:
+cifs_get_reparse_point_buffer() takes the buffer start from the
+server-provided DataOffset and the buffer length from ByteCount.  The
+only bounds check in cifs_query_reparse_point() is that the fixed 8-byte
+reparse header fits between DataOffset and the end of the response, so a
+malicious server can set DataOffset up to 512 and ByteCount up to the
+frame length.  parse_reparse_point() then reads up to
+DataOffset + ByteCount, running past the received response and up to
+~320 bytes past the cifs_request allocation.
 
-- If the signal comes before CALL ACCEPTED, x25_find_socket() no
-  longer finds the socket for the answer, as it matches the neighbour.
-  The socket stays in TCP_SYN_SENT, and every further connect()
-  returns -EALREADY.
-- x25_wait_for_connection_establishment() checks for a signal before
-  it checks for TCP_ESTABLISHED, so the same happens if CALL ACCEPTED
-  has already been processed. Then the next connect() returns 0, but
-  x25_sendmsg() fails with -ENETUNREACH. A thread that waits for
-  memory in x25_sendmsg() or x25_output() at that moment finds
-  x25->neighbour NULL once it has the socket again, and the fragments
-  it has queued stay on the write queue until the socket is closed.
+This is the remaining gap after commit 56e84c64fc25 ("cifs: Fix
+validation of SMB1 query reparse point response") and the subsequent
+CVE-2026-98168 fix (5f0306e731e2), which only added the 8-byte header
+bound.
 
-In both cases the call is never cleared towards the peer.
+Clamp the length to what is actually left in the response so the parser
+cannot read beyond it.
 
-The neighbour reference has been dropped on a signal since the
-beginning. Commit 95d6ebd53c79 ("net/x25: fix use-after-free in
-x25_device_event()") then cleared the pointer, and commit
-ee74d0bd4325 ("net/x25: reset state in x25_connect()") reset the
-state as well, which turned the stale pointer into a lost call.
-Commit e21dba7a4df4 ("net/x25: fix nonblocking connect") already
-stopped resetting the call after a nonblocking connect(), and
-x25_connect() handles a call in progress when it is called again: it
-returns 0 once the call is established, -EALREADY while it is pending
-and -ECONNREFUSED if it has failed.
-
-Do the same when a signal interrupts a blocking connect(): leave the
-call in progress and return -ERESTARTSYS. x25_disconnect() then
-releases the neighbour when the call ends, as it does after a
-nonblocking connect(). If the signal handler lets connect() restart,
-the restarted call takes the same paths as a second connect(), as
-before.
-
-The netdev AI review of the x25_kill_by_neigh() fix pointed out the
-second case; the first one was found by code inspection from there.
-Both were reproduced in QEMU without modifying the kernel, with two
-lapbether devices on a veth pair and a listener that only answers on
-SIOCX25SENDCALLACCPT. The caller is interrupted by a signal before the
-answer, or while CALL ACCEPTED waits in the backlog of the socket,
-which a second thread owns in SIOCX25GFACILITIES, stalled on a
-userfaultfd page. Without this patch, connect() then returns -EALREADY
-or 0, and send() fails with -ENETUNREACH. With it, connect() returns 0
-in both cases and the data reaches the callee, with no lockdep report.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 56e84c64fc25 ("cifs: Fix validation of SMB1 query reparse point response")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
 ---
-This fix and its test were prepared with the help of an AI assistant
-(Claude, Anthropic).
----
- net/x25/af_x25.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/smb/client/smb1ops.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index ddb32d582e4f8d6900a74c3fd92dc67420944723..ac629fa34f2d3cd2d7e3fc07b5169b36bb2a8240 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -816,6 +816,9 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
- 		goto out_put_route;
+diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
+index c0d0eb0cdd2c5..f525725f1015b 100644
+--- a/fs/smb/client/smb1ops.c
++++ b/fs/smb/client/smb1ops.c
+@@ -1256,9 +1256,18 @@ static struct reparse_data_buffer *cifs_get_reparse_point_buffer(const struct kv
+ 								 u32 *plen)
+ {
+ 	TRANSACT_IOCTL_RSP *io = rsp_iov->iov_base;
+-	*plen = le16_to_cpu(io->ByteCount);
+-	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol +
+-					      le32_to_cpu(io->DataOffset));
++	u32 offset = le32_to_cpu(io->DataOffset);
++	u32 len = le16_to_cpu(io->ByteCount);
++
++	/*
++	 * ByteCount covers the data area including any padding, so it can be
++	 * larger than what is left after DataOffset in the received response.
++	 * Clamp it so the reparse parser cannot read beyond the response.
++	 */
++	if (offset < rsp_iov->iov_len && len > rsp_iov->iov_len - offset)
++		len = rsp_iov->iov_len - offset;
++	*plen = len;
++	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol + offset);
+ }
  
- 	rc = x25_wait_for_connection_establishment(sk);
-+	/* Like a nonblocking connect, a signal leaves the call in progress */
-+	if (rc == -ERESTARTSYS)
-+		goto out_put_route;
- 	if (rc)
- 		goto out_put_neigh;
- 
-
----
-base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
-change-id: 20261214-x25-connect-signal-dd6efc23446d
-
-Best regards,
--- 
-Martin Schiller <ms@dev.tdt.de>
-
+ static bool
