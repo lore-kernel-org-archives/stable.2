@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=Pet2Qx1BL9oeeKhlLe9JwtLiF0jNY3LKpiuK+HxWv6/3VuhTOicbh5ffUEF+FJi/pFHb
-	 tckEEwae2BmVxFH2gqa/hU0pR9XX7cCZgsvcRptVaJVhIheGWv3IYIrx2DFoqwE6fI6sk
-	 +8u2mbueUf1NZuZAE1eGS94gSz0IUr0eC1XDmF3B8mi0bmAAgW8rxw6rPFVJ4jtMIcGbK
-	 nfB6SSRbeM0IYJnlpePeTZr8sOUZUybJhhqF4s2pGnJaI5gPjKCVdoMR04nYqszcdVPUo
-	 vo5N+vuV/p9zfnjT3BoVibObLTwzuF4rKqARB2bAQf3jYc6xX4QvtX8/Zeumnwl6fQQ==
+	b=j+JvgIGEwwnRqJR4iOqSpQoCCKWz7NdU2G0seDRU33xNn1v6lTBK1CUrWtRedBJ3st1l
+	 JB0fmkBzTXBFHqgsrDSzrh0oiQ6VK3YP/NJ/SZCt5hGfYDn8ipzW/nN8pNA9jnKGgYb7h
+	 e3EANY/z0H8v9TK3POCb2VnhdgmE/7ACAOKrAo/GEK0B4nDirvnAI2slMu8T2abYGiOMX
+	 2CGsNzZRogwSdrUKA8+z3Ixxm8acEtSKRgFh/8+GjKmg0+9oi61CoBfmMZHMtZzp+KMso
+	 6VspzkHbteT/HGcIsxhscPWvs9HZfdHqeM++pUD5zPp+TnbsDuwR8hQqlk3ZDdvXhFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
-	b=0h0BeUTSexfNbB9m4eILdp4W3rsM20ESWQt7k35DQfYlJoL4CyC/X4QKKwQPKodyNc6Q
-	 2tkhPzqebMBdqfBu5jvMoMt1Eo1OJYlf8QN3BrwaeU6Mls7M7DG6Y/G+r5Z5bV454b4fG
-	 ZjAMvqMNEtd9KZ5PZozFBFv+/Qwd34LyVb7YJSDQ5PYlMoEPN5yOdTGPsXYLjUy40MvdU
-	 hXj1oZTBESHUoSC6fVJCr9GgPWt3YRLYhUVwryV2UWaSoPfA2qhjibW6b5oSZqyBb5KAI
-	 pPpOr8q1/ERaS1SAy/q1H1pDnaZIPWT2f3J2hhZlMTFk86U8Y853/KLAW/ytdqYU1Ww==
+	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
+	b=H/cUA59xKsXX6RmNgp3SLdW2E6x7LAbogWHp6s9cReTWwAjrb4JBewzMpr3vs8Fs2pSr
+	 1UqvUoRwvi/IlNMWBQky9nJ8v+ukj597tiyGTO62g0afUKOon8hqqn43jG4GAOwRD2fGs
+	 2HYT3+dXoY2k2tQgHPBPdolNtZYMB5TWU1xh1RzYR8eyZWlqfV56QT98PvaRDtG4y7n1D
+	 7FomnzDr/IQhGW63BswqNk5jzTrXvJaQvwD/mINNrogezQLl1OcQP4ug8SqXRhcQwx7nh
+	 YC6/TIFW4vmsI1Wvq0RKZT2fSh2hjPIa+YKmFMprV7KmSEUh9UQwQVCE0+u/RQW+9Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4661A606C812;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CC8606C820;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQrSNFNd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6181F01565;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbjrD0qe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831A11F01574;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=K3Bjd20+M8ErvdxHbiR4iTxNN+tP0/r9x6XthyJo9bs=;
+	bh=VlGzd+UKn6+tB/d7Wt4/bPf+EqEIgM74JxU/hrwJyiI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kQrSNFNdmVPoUp+3EJnwHKXA1fg/35vpjaiPfocXcrwyLYPF5JG00BVClSt1uNZjW
-	 EDULX2Kgd2b0i6/4fkhvRHNFnMW5FPQS5W8PEfH1qw5sIAvmnmkQm8L/pQ2lM8g6fA
-	 La344RbqOqpXG1mjPLRg6foK2UYVn38792HTHGtTyOT5dXlzE5S7bqI80vrW7nTz6G
-	 jBIVIkLxM6plv4fiXqKyRnJFTU/rtCb5RERle7GBXZ+xosRXJgzcpzwCxPPzFM2RFx
-	 t/98u2Xb5giJX8SAlGrouxCwokvg8MLqEg+2+APy74qybmBQo39a+Zml8jfc9ewc3M
-	 Kq7Pa6ZGbXr6A==
+	b=NbjrD0qe4M8la59YZSp/HOPZTO7WuSxprO/cUbfW8fmLc4FTm4nRARYOcQKq3KWYG
+	 kcyON62UBqvKswRdn6I4NW+XKw7K8yqriUhwrOZKBR5mgKzQQR4wKIJlhTPRjUTQzq
+	 aNwkUvjCcByVDb7NK9i83tJSlUQeGayya8DmotztF0ReMBVN7oUyvGiTkYJNyAsbPR
+	 /aeyiO4QWMm+jphKdgxm8U5dioA80O1YzdMFBLCHRafGGuvv3L7h53rR5k9tIhm0hW
+	 jT3PHom52Nwe+lhQ+o6nnaK8JJIBRKmV+0wXeSIlrw1IGlWPx/g+o1OnXQwJwIr3bh
+	 GnUyfDZR48QSQ==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	benh@kernel.crashing.org, deller@gmx.de, linux-fbdev@vger.kernel.org
-Subject: Re: [PATCH] fbdev: radeonfb: set pdata->rinfo before registering
- backlight
-Message-ID: <20261214-handsome-bronze-toucanet-efbfc6@quoll>
-References: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, imx@lists.linux.dev, 
+	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
+	Haibo Chen <haibo.chen@nxp.com>
+Subject: Re: [PATCH] iio: adc: vf610: initialize completion before
+ request_irq()
+Message-ID: <20261214-inscrutable-annoying-wrasse-7a7937@quoll>
+References: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,66 +62,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041703.2912182-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034932.2884411-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:17:02 +0800, Yuanfu Xie wrote:
-> radeonfb_bl_init() publishes the backlight device with
-> backlight_device_register() before it fills in pdata->rinfo.  The
-> private data is allocated with kmalloc_obj(), which does not zero
-> memory, and the /sys/class/backlight/radeonblN/ node only accepts
-> brightness writes once backlight_device_register() returns (bd->ops
-> is set just before that).  Any write that lands between the
-> registration call returning and pdata->rinfo = rinfo executing runs
-> radeon_bl_update_status(), which dereferences the still-uninitialized
-> pdata->rinfo pointer and reads rinfo->mon1_type.
+On Sat, 12 Dec 2026 11:49:31 +0800, Yuanfu Xie wrote:
+> vf610_adc_probe() calls devm_request_irq() at
+> drivers/iio/adc/vf610_adc.c:849 and only calls
+> init_completion(&info->completion) at :880.  The interrupt is requested
+> without IRQF_NO_AUTOEN and without IRQF_SHARED, so __setup_irq() installs
+> the action and starts the line inside the call; vf610_adc_isr() can
+> therefore run as soon as devm_request_irq() returns, before the completion
+> exists.  The window is longer than a handful of instructions: it spans
+> devm_clk_get_enabled() at :855, devm_regulator_get() at :859,
+> regulator_enable() at :863, devm_add_action_or_reset() at :867,
+> regulator_get_voltage() at :871 and the device-property reads at :873 and
+> :876.  The clock and regulator calls take mutexes and can sleep; the devm
+> calls allocate with GFP_KERNEL.
 > 
-> On a KASAN kernel this surfaces as a slab-use-after-free read; on a
-> non-KASAN kernel the same read mostly returns silently with garbage
-> (the pointer almost always still points at mapped memory), and faults
-> only if the leftover value is NULL or unmapped.  Observed on 7.3.0
-> (x86_64, RV100 under QEMU, reprobe while a writer was polling the new
-> sysfs node), KASAN build:
+> info lives in the private area of devm_iio_device_alloc(), which is
+> kzalloc()ed, so until init_completion() runs info->completion is all
+> zeros.  In the ISR, when HS.COCO0 reads as set and iio_buffer_enabled()
+> is false (currentmode is still zero at this point), the else branch calls
+> complete() on that zeroed completion.  complete() takes x->wait.lock and
+> calls swake_up_locked(); with task_list.next zero, list_empty() reports
+> the list as non-empty and list_first_entry() yields NULL -
+> offsetof(struct swait_queue, task_list), 0xfffffffffffffff8, which
+> try_to_wake_up() then reads.
 > 
->   BUG: KASAN: slab-use-after-free in radeon_bl_update_status+0x45/0x4a0
->   Read of size 4 at addr ffff88800a30b7b0 by task sh/81
->   CPU: 1 UID: 0 PID: 81 Comm: sh
+> With lockdep the zeroed spinlock is reported first as "trying to register
+> non-static key", followed by:
+> 
+>   BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>   Read of size 8 at addr fffffffffffffff8 by task swapper/1/0
 >   Call Trace:
->    <TASK>
->    radeon_bl_update_status+0x45/0x4a0
->    backlight_device_set_brightness+0xf9/0x1b0
->    brightness_store+0xb6/0xd0
->    kernfs_fop_write_iter+0x1d7/0x280
->    vfs_write+0x602/0x7d0
->    ksys_write+0xc9/0x160
->    do_syscall_64+0x116/0x5f0
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
+>   <IRQ>
+>   kasan_report+0x96/0xd0
+>   complete+0x5f/0xe0
+>   vf610_adc_isr+0x184/0x1b0 [vf610_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   ...
+>   </IRQ>
+>   Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> Move the pdata->rinfo assignment, together with the pdata->negative
-> computation (which depends only on the function argument and fields
-> that probe already initialized), ahead of the registration.  The
-> registration-failure path is unchanged; it only frees pdata.
+> Without debug options the same read faults: 0xfffffffffffffff8 is a
+> canonical address with no mapping, and on x86 the Oops in interrupt
+> context becomes a panic.
 > 
-> Fixes: 5474c120aafe78ca54bf272f7a01107c42da2b21 ("[PATCH] Rewritten backlight infrastructure for portable Apple computers")
+> Move init_completion() to just before devm_request_irq(), so the
+> completion is usable before the handler can run.  init_completion() reads
+> no probe state and fails never, so the error paths between the two old
+> positions are unaffected.
+> 
+> Fixes: a775427632fd ("iio:adc:imx: add Freescale Vybrid vf610 adc driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/aty/radeon_backlight.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
 > 
-> Tested on a 7.3.0 x86_64 QEMU guest with KASAN + LOCKDEP, the driver built
-> from the upstream sources with include paths adjusted (out-of-tree, with
-> the backlight gate compiled on).  The natural window is only a few
-> instructions, so each run widened it by delaying the return of
-> backlight_device_register() with a kretprobe (2000 ms).  Without the
-> patch, writing brightness during the widened window hit the
-> use-after-free read in 3 of 4 runs; with the patch, 3 of 3 runs
-> completed with no report.  The patch applies cleanly to
-> torvalds/master b83b037f934e; on master it was verified with git am
-> and checkpatch --strict (no build).
+> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
+> with vf610_adc built from the kernel tree source.  QEMU has no Vybrid ADC,
+> so a stub platform device provides the fsl,vf610-adc device, a fake
+> register page in which HS.COCO0 reads as set, and a virtual IRQ; a
+> kretprobe holds probe for 1000 ms right after devm_request_threaded_irq()
+> returns, and the IRQ fires from CPU 1 in that window.  Unmodified driver:
+> the report above in 6/6 runs.  With this patch applied, the same run gives
+> no report in 3/3 runs (the window is opened the same way, the IRQ fires,
+> and the probe completes).  Runs without the widener were not tried.  The
+> driver object builds with no new warnings on v7.3 and on 7.4-rc6, with
+> and without W=1, before and after the patch;
+> checkpatch --strict is clean, and the patch applies to master b3b75d4f18c4.
 > 
-> A reproducer package is available privately on request.
+> A reproducer is available privately on request.
+> 
+>  drivers/iio/adc/vf610_adc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
