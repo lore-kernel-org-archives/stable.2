@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214200;
-	b=XM8snkNp73zi3oYXThZAo0x28wAqciyzw114X00nZvkr0VRBxXK8z6gMdj2XR0cpR4eZ
-	 kX/sHmZM9udQYgf10ujFnfdFru0TwXzZzTsBPL7F3ptxo0ZFOqWgmXCichvuZZ5oVtf6F
-	 HC13tJGg/lLQOTFv/W7OFPVgdulElp96uNAYwIJ3bLOjpFaoianz80WErXpkkVDIEoan1
-	 qehw9HC3sQpm7IRPRJ4mQsWAqdgJlic5xW+LiKw8NA4oN4Go7kJxIT/0w3HnTtOHi1A1u
-	 t1X0yKY4m8YvW7syH8LkeTsX849DH9fUIgnYfWl9ez4zLQP/lhwr747uEjA98bL1Zgw==
+	t=1797214252;
+	b=hoxlEcGkPBhOV7CtmHEvW9yU+/AHVFiAw4Q6Xa3e2kmu51H4P3CHDoj8zPDSTfc7Z4jc
+	 XyNU11rtYtCbBxkbyREcCacztDJEACIyoMPMzguqaqJwfyPKoOXyYGCpUZlsl2uuowz6c
+	 7YtiD2WACWmq0PJiLe7TcognpZ5HeZZAQuKdjZ33gF7cWYYA2ar87XwIy0gjnIKjPznIm
+	 06QbVsdo1Y6IMFKAgPAQQs6bGHIkGWupJQJkf/31fFBb434e9qpXodWBbWGq+i2MPrcrW
+	 m+puopq8YurFA0tLTaeSNKVQKNJqzt1xASmMLUm4a6asZSwH1HWE8bzl9wGso9qZ/gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ypi9TCAfEOVSxwHnUyUrnt9q8V7OMnynvMYk876EJd4=;
-	b=SnyvsGgWIsc50su8kpVHRGfyyMKhprw9KohFHy2Bg3D6GkR9KZC6/7TbRhDZdKjj8Nnl
-	 u0w3mZAWXMJDtlED9d4cs0t+snOBgevjnf+3SeHRkOT97AVsN4W8ssEV/O7poEJw2WKmC
-	 wAnuz86l07YlNyXnZAmYGtG+RTj0DVrfBReetk/Z1SXyNmo41M9I7/Rs36FX5s6jmW5n5
-	 Zg1xBgtZFbGf6qXenUke7FawHzL7C294YPDTtyW2CV8+aMZUSs2sa/sRV1EztrBjIxQao
-	 9v3AqrgDmarmP12URYHHUWQ+G6AQOJlvOet63/7209lTlqW2nkyrqpWCQTw96iJsqjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214252;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=rc8ZbedNpnOi/HeuxzPtY+I9mi4tR/gTHH6TWPTldcc=;
+	b=beq+xclXKebmfDjhC4q9lj8nZuhzcl9+dEjoO20u4Dq/ZBY3Sf+v+1H2PeCzu1kUe85s
+	 F+OxRECGUMBc40xe2xcdas2S+Y51WBWQEUowHlcqauuUgIwmezAgCizJERQILMPeyM+ob
+	 X7gRiUt5Kab4U555HT+ycqksY2enXKyaXw/I9km6ohxNJ80935BSHWuPARSc2hAc/qL8H
+	 OMPSk48ZqqZVY9RpnCE3X113Y4kAilh1f7Dmf7h+TcxDIU8Uo7GtJ+8u2wIM313rZ56fx
+	 oNe1n76S2OvYopFfj12ZuT9HK4i87553cuNuFnYd6gSksZhBeDY8Qvy6qN0ZHnl2nTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpkMGI5N;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=jXIlyEF5;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45209606A330
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 02:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45209606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49797606A31D;
+	Mon, 14 Dec 2026 02:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49797606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpkMGI5N
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4b563403c7eso589812fac.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 18:10:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214199; x=1797818999; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ypi9TCAfEOVSxwHnUyUrnt9q8V7OMnynvMYk876EJd4=;
-        b=MpkMGI5NONvuZsk1fcoUACX8PCBmO4YazdYled/AZr+Xddom7ZY0QmT/lcmU0uhS51
-         GPNMUTXUPgyOcD3YfCEPK4lZ6Q6IJoEzaGXzWUSrmfxZ3qSITqzKtdhzZBagETrb0jYc
-         onlpR069N6ZtplSmYuRxO9UHwApE/OFKPhQMOGllR3+2Yk7RWrw6eCpEXo2tXwpD+MDg
-         JCLekvjJeLs3sVhhRgCZE9pftHECgBZblAoV3umboYsXyXW/OGTaIyEOp7rRVHeQIAQo
-         oPOPUp6Vq9WZgix/VAQjDxnfzdWx9kjsvusUXv31cp/N8LcUSD/MxjRznT4jQCvTmw7h
-         RH5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214199; x=1797818999;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ypi9TCAfEOVSxwHnUyUrnt9q8V7OMnynvMYk876EJd4=;
-        b=LS2VOadLVL9pUfcpjlea3eeN82IcLbz/0OuygX8/qR4KuQJTKZGSP/QTMxJJK1ZfbZ
-         WG/Z6NpyAZZpmwP736Q9vZzsLyCwx1giUiKY1mCOehCkZJwxTbaeSOOI/eBXLq5GBJ0z
-         kiyYLQILZscmwx8TAWxv0wWiQerPkU2Wp/1cbdqNU7WadiSeOE0zhBIxL345gsZSjPIu
-         9l6/bmLs5EAk62bYvaB13ZTVJRXRJTQMVEd8RpNBBbOk/q7GLn98c0Ad/21jnVA4f9gN
-         H7EhEQzCqWuGXt5zczUlyrhIuLowB47HZrnRdDHQHRzbAMcdITL0kkUiWPo4msZmPQKr
-         oTPw==
-X-Forwarded-Encrypted: i=1; AL+hErGSf/1ywFpRtmJDzyeXEkrb07RwuHv2z+MdhAhB7mkwAVXkM5dWA/0gQYUTnNm6/aNhDJnQLew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFSf22T6vAQZvZEyb9tpqFFJ2HO0n/i0tsnuxnzhQD7ItikjfM
-	G/QfweaBrRM9i+aA1yf6qxvHovt1lCjlsQt9zQf3CGq5QUQk5rGUyobL
-X-Gm-Gg: AZFdTZdFBwr2grrM7Tj6tc++G6OQsPFygo1nMtRKe92vS7tEDkpYGo2IK8ylb4yXvO8
-	b59xXbZCrmF0BPp+A4gFjRGb1RVzUKWlbQVHpbJOtD95QB+7WXb1FH9BnMVLAuBJ5GZcfCZ6ear
-	1JB65CzxUWPz2O//p8D+tRcdWFXX8jf52cDaM3u5Owi2yoVzvvYcTNdPqkIjYHbKe8TsLiJDmQP
-	Rm8e9jbys/9l1qAIOLyamNAQ4fB9RdK4V6nAYf1yDIqeNj9ViAoUJUtJgV0m4V7V1edjopJE+dI
-	85pFwTRsw2M3mub6pOaj5oBAlPgFllaUHKTJ4yappZGR0qE2S/M9AfM6IjMTpjJ4TOQlx6VecQ3
-	6uEutRGd6mQv1KUzT4Hh3nnXYpKfdCg0+HsTGO1UPXFGyLki9nRJIgoX/8jo91dFG6NCybDfKDn
-	ro/ZW66dsTm5tPkElat7R/lBO6maKLGgizvFcjaEarIQXEFh0hx4zCxjzX9yBAFrH9Nd8yv3h2g
-	8lGBxOKNLc3qHGiiJQZxG61dFwQ3XnJj5mDjPGyEkxKo3jUke/vDadxDN3nt6QHvo9KwKefv9or
-	eRBxg721KnVfM7W7+ar46NDxGHFrXXPTIH0NOjqiRRq175ypvasXEQvjZmVKAKF8Mb//TnykzZD
-	rcESpQZdBfanrOYBqF6jkxq5m7g6QAQ==
-X-Received: by 2002:a05:6871:8914:b0:4ad:8707:dafa with SMTP id 586e51a60fabf-4fef2d74fa2mr5262784fac.28.1797214199318;
-        Sun, 13 Dec 2026 18:09:59 -0800 (PST)
-Received: from desktop.. (S01063c2d9e67a48e.wp.shawcable.net. [50.70.126.132])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5afad116sm4148295fac.10.2026.12.13.18.09.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:09:58 -0800 (PST)
-From: Jassi Brar <jassisinghbrar@gmail.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Thierry Reding <treding@nvidia.com>,
-	Scott Branden <scott.branden@broadcom.com>,
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=jXIlyEF5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797214143;
+	bh=rc8ZbedNpnOi/HeuxzPtY+I9mi4tR/gTHH6TWPTldcc=;
+	h=From:To:Subject:Date:Message-Id:MIME-Version;
+	b=jXIlyEF5IUn47vup6DHbQGu4MbrmWcXi5zyAg9ZxMOhgJL8Hsen1rImEpQ6zC5EF/
+	 UAZC2Q7B2sgj46tzKntNQzfdBhzvEF3yKMPcBNdgnbuiJYWU68z4IWjEqJ/6vWvApn
+	 EAPS3J6U8YIOMzXGE2grHV+9xqoayg3qXiKH6WZI=
+X-QQ-mid: zesmtpgz5t1797214140tae7a712d
+X-QQ-Originating-IP: 8HebFSTwoJ5iU+fB8M8JCE6J6lcCgvBqqC+5py0hdmU=
+Received: from localhost.localdomain ( [124.126.19.250])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 14 Dec 2026 10:08:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 8521189209347121563
+From: xuehaolin@uniontech.com
+To: aahringo@redhat.com,
+	teigland@redhat.com
+Cc: gfs2@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] mailbox: bcm: Unregister controllers before destroying DMA pools
-Date: Sun, 13 Dec 2026 21:09:56 -0500
-Message-ID: <20261214020956.2367295-1-jassisinghbrar@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261103-cmc-mailbox-bcm-0-a4f6f65a1e@mail.sdu.edu.cn>
-References: <20261103-cmc-mailbox-bcm-0-a4f6f65a1e@mail.sdu.edu.cn>
+Subject: [PATCH v4 1/3] dlm: restore rcom length check in midcomms receive path
+Date: Mon, 14 Dec 2026 10:08:47 +0800
+Message-Id: <20261214020849.550590-2-xuehaolin@uniontech.com>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,15 +70,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: NRqh+gkd4iF1Ef4FsU/R30+fXJQkL1/G4OFahSJkS/HFX9qvuVBkQpLD
+	twM+B1YBLpReqQoSxYOIq/9sj1bgJyatvVt1a8YrkoN4afIp+4pAP1aTLae0XNnKczT3ESS
+	vFAweFpBGnWOeZ9fBSTjopQGFxPetIJWIUYwBrp+u01A5/61907y63Y2HdeJGN2n/PfVg1H
+	bRCwn5XvAQmezu102r5JqHgvjUXAVRrL98vuQ/uTcEodiaUVaiNPZfMtM8PTrs0erUGYRz5
+	F9hJcezrh2LkLzzO22kyuZiKyu2R/c5ZFX60vfO0f0jeiaT2yAhJ2qMj8f6rQ3Qs89D+qIQ
+	84KbWWf8HhG9wfghHwu4IPfeJPbVjvKuqVLk55TDrgcJXBiP2jTjEZdfoIuuRlYv8RWW+hw
+	9YZ3+GIQVRljuYpRu9Xce1wxwueVvfyYc4BQFyzQcBkQ4SGBET/I5Wsn3JAmCxeIGEaMvzO
+	0UxtaOosfscjEZn6YbBjeaj0hczPF7JREJU7shEaOStwMUUhsfvlurbmvgzNDLFcQ8t+NHz
+	YOPrs/y5JIrmiANK+NNOKImhQpjQ1xERXIo6ojO58ha9w01j/urp3jvommRQjiI/S8/mzaX
+	BfZ9CNW5a2hm9sEBSYQqUR9KlZ4VBhozIcnvZKCD7NhSTHY/1uRjNWs4Ze5QdTuimSOeZOs
+	zYDH3bLExpbgDd+KiILq26mkM7kNukWTUKjKV3QiR7jvVEu2ve8VBiv90bCSznDRSOEoqdW
+	Lj5YNHEfQNC+NF5zkAclJ7KqOr1BgHm3AgR/+ZqGXU1rQaHd+BkY1t5o8RH+sQUzUXoMGPx
+	jBcUT66wvsfacEG1ItLdrTt79HWdMU+WN2PRyFKp41VfGSB+McjY54MuNeX67SW1laKg+2+
+	WoKOFf3ZTv2jC0F4Okr7t6yX4qhAPCw5awKeofLKBx3YoCCXVvx9wLOdOm7bQGukFpIdu+h
+	4+1c14ADY+VApb57CB3aTSvymnSiySCyfQS3OjE5HxTe32gI96Ityki4fMnGuFmE4UQGeC1
+	zbhid+kUkPUKoNWhpdQ3I6abzGteuTgPXVYNCwaCQjdLiEJZBk
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-Applied to for-next branch, thanks.
+From: xuehaolin <xuehaolin@uniontech.com>
 
-[1/2] mailbox: bcm-flexrm: Fix potential use-after-free during removal
-      commit: fa27ff5ba4c1
-[2/2] mailbox: bcm-pdc: Fix potential use-after-free during removal
-      commit: 588c5c4957d8
+The dlm_validate_incoming_buffer() in midcomms.c only checks that
+received messages are at least sizeof(struct dlm_header) (16 bytes).
+It does not verify that rcom messages meet the sizeof(struct dlm_rcom)
+(48 bytes) minimum.
 
-Best regards,
-Jassi
+Commit 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
+restructured the midcomms receive path.  The DLM_MSG cases in both
+dlm_midcomms_receive_buffer_3_1() and dlm_midcomms_receive_buffer_3_2()
+retained their message size checks, but the DLM_RCOM cases lost the
+sizeof(struct dlm_rcom) check, leaving only a stale "length already
+checked" comment.
+
+Without this check, short rcom messages reach dlm_receive_buffer() and
+the recovery layer, where fields beyond the validated 16-byte header
+are read.  In the lockspace not-ready path, dlm_send_ls_not_ready()
+reads rc_id and rc_seq past the packet and echoes them back to the
+peer.  In receive_rcom_lookup() / receive_rcom_names(), the payload
+length calculation produces a negative value, which can trigger an
+out-of-bounds read via jhash (CWE-125, remote DoS).
+
+Restore the sizeof(struct dlm_rcom) length check in the DLM_RCOM case
+of dlm_midcomms_receive_buffer_3_1() and add it to the DLM_RCOM case
+of dlm_midcomms_receive_buffer_3_2(), replacing the stale comment.
+
+Found by an internal automated security research pipeline (static
+analysis scan with automated triage and audit).  The fix was drafted
+within the same pipeline and is submitted after review by the human
+signer.  Reproduction was confirmed on a test VM with a kernel module
+demonstrating the out-of-bounds read.
+
+Fixes: 63e711b08160 ("fs: dlm: create midcomms nodes when configure")
+Cc: stable@vger.kernel.org
+Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+---
+ fs/dlm/midcomms.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/fs/dlm/midcomms.c b/fs/dlm/midcomms.c
+index 045431524494..bc52c43b0700 100644
+--- a/fs/dlm/midcomms.c
++++ b/fs/dlm/midcomms.c
+@@ -700,9 +700,13 @@ static void dlm_midcomms_receive_buffer_3_2(const union dlm_packet *p, int nodei
+ 		/* these rcom message we use to determine version.
+ 		 * they have their own retransmission handling and
+ 		 * are the first messages of dlm.
+-		 *
+-		 * length already checked.
+ 		 */
++		if (msglen < sizeof(struct dlm_rcom)) {
++			log_print("rcom msg too small: %u, will skip this message from node %d",
++				  msglen, nodeid);
++			goto out;
++		}
++
+ 		switch (p->rcom.rc_type) {
+ 		case cpu_to_le32(DLM_RCOM_NAMES):
+ 			fallthrough;
+@@ -815,7 +819,12 @@ static void dlm_midcomms_receive_buffer_3_1(const union dlm_packet *p, int nodei
+ 
+ 	switch (p->header.h_cmd) {
+ 	case DLM_RCOM:
+-		/* length already checked */
++		if (msglen < sizeof(struct dlm_rcom)) {
++			log_print("rcom msg too small: %u, will skip this message from node %d",
++				  msglen, nodeid);
++			return;
++		}
++
+ 		break;
+ 	case DLM_MSG:
+ 		if (msglen < sizeof(struct dlm_message)) {
+-- 
+2.43.0
+
