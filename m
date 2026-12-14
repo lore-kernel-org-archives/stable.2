@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239287;
-	b=BReK7PUxtpgv8+QE4ThPuimqWyBGvAmC6uj5MHTLfaM8daszGO4gWoA4eb31VXfsNYVZ
-	 qgrhOkUDEnk8sxvuRsiDO5SdnDn9hcqQly8cUXFgG0qUydUOgYaqkkoxORUHagUvVjfS9
-	 zZNmZ80Bd3d9DHjUSCOO8nymetx3M8k83vZhqm5R4cAd0zJtcVWhoNh3GH5siYotLO6lw
-	 L+J2Q3DynXH9xDZZMGkkk6vnSxlSfU7Prj8wi/frjRsRMuL6JhQLgMDjXOMEkZ9CWKrRQ
-	 HTfZujucHCYwqIVwicnV/EwDWxpcNxQC5U1811auxPbktxrf9g0sPrPz/Ebnlq7z8Rg==
+	t=1797239282;
+	b=vm4EKfjIxRDpER3r3kKRrbRP9VYyzWe9IKIxswIIHy/H6Ka/XwvGVPDYBs3NIWiIDVuC
+	 +baJn/iPN25gRowzBP3ellQdbwGI85aSPBxJaye98Fy1gjtDqcj6gnARf8+THKrprr8oA
+	 PUJ514HGOWFciz1A36AN4G/Wz8r8WRJhhOrD9DWT3QXLqtgk7QcaIB2zecYVlv1oBaLJR
+	 BhxqJDyKOSnfn72D4wZwJ4jFRBmtEMAGPkbrvgXv+fCTwZX4UUIYfcIWqKFFyPGapxwJ6
+	 EGxU6bnMJA6VvHii+srbce44xAnivgSdzPdF2wKaZUEblFnHa+yzWlZaOHBuU7xqixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
-	b=yKYl7d4x5OL9GCDBbsoUMUKfgrEiE+lAS01mjE0m3RdPElqGp3iVbt4qtDlUAAsZ+E6v
-	 r4qcnDabZHhYMxlsiQtE0AVsmUHD4w4urHykevdX4tFxVlE3nWz3hhiEuUzMYYOC002Vc
-	 wSnjoAbYLSqKZnH0JrxM15aDSpirLcT8Y/a9V4kJVoL1mLK1pn7iwvFOOJ4PvL3kkMXrz
-	 PxoHLMwtrDwM+UaiE+u+vKeWqfk/A7f6F5bP4w6b4fyubtmr4ZBZ66QYHVdfLdh+PHdFe
-	 uI5yqQWOqsrdvyaKmvjzFhQNVNGjV8iZRfMvAZ2BNYZ+6DCxM1NBpFRyPted4TIzFVQ==
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
+	b=YStgJaBF3kkWRucG0R+RjKm7skKcT8XUFlBmhTAf9ZHxBP0/0Kzly21rJAE5AtBRB7RG
+	 QAGkTLbgiK8FCYlTbPLGHtSchmcIbxw6cH2tEgmycDSWI+85EIItK/ckmaD4zStpxIDOo
+	 g2N3HnOqFrPKwGHFhyHFxr9JT93r0ioTZPn+lWL6CsdwobRaE9wSLzOppm6vQ4mRLw8/B
+	 ExdMuFIgv7BbpFlbENfL2zsIPZIZTmQgfrjl58EGC5FMejR8qREAjYGlwzzye3sZEz4Do
+	 EFTy+NM6p9kEUPxWPL35VqP+230vu8EWNFrZ2uKZHLIS8cWO3PtyO028Pq4K+UIzaRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78906075CE5;
-	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF856072387;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A5D1F01822;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A651F02836;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239287;
-	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
+	s=k20260515; t=1797239282;
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hv1H5hth7n3vUH8AOCMV/pxTuAKWadsFAsE48rWWiKl9ylnUIxywCD1Y468884Wy/
-	 ZzeOta67VI3yb2sgF5l8kZrvrWNeCJxL/vMfGrKIjSML1JAhRftw3al6tkbkkQva9t
-	 9y5V5DyuSd3Carybo1Cv+mYf8UWglj8PHOALGwDHxJaCRCpeTPHzk2YGQEFDCPSkZz
-	 42FSZh0NxRxzV+kYsKDBmqAXwWZCJJDClkp402vI63RKex5ZsBNpdTySJfvI+4zOPQ
-	 7Hdx4VPsH9ciKQTw/hUr2Zb/vO1B+BMHwELDcFkN85D/aDEUGnqXKnHMgr5F+nb3s6
-	 CmtUTodDY1aZA==
-Date: Mon, 14 Dec 2026 10:08:04 +0100
+	b=JkKlxaLpXfmBRnze9Wzxi8Bdp6oEkHnft/olsRG5Q9xudXWlgjjq+LslNG86JbCyI
+	 uMohBKEldTWt1QpmQ8wXp8OY62afCHIaknPAxKN/0jzQDXwo8lkbxkXiUVWj7jZHK/
+	 9mB/j+Yjeg0yfRjM/RmQlfXZQubiy6HUBW0LeZBgXCKM6XWEfMxiXBTi2PNF4lNdeN
+	 +LBCdnqGnDuO2exhXHjX/qPeRghjbn3NjjUHSeLW0axZV/OHXcjaKQxE75Je9SNwR9
+	 TihrNkkY5dOLtj6msXjXxJkk8EI4PV+HpCjiTYWKrxogxK2J/N+C33VoWonseRIqkF
+	 mRHOTGAdTsuIA==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
-	stable@vger.kernel.org, Nam Tran <trannamatk@gmail.com>, Pavel Machek <pavel@kernel.org>, 
-	Lee Jones <lee@kernel.org>
-Subject: Re: [PATCH] leds: lp5812: fix NULL deref on early brightness write
-Message-ID: <20261214-bold-encouraging-bird-ebd9ec@quoll>
-References: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, stable@vger.kernel.org, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH] mmc: omap: use host->dev in the spurious IRQ message
+Message-ID: <20261214-adaptable-whispering-skylark-b3bac9@quoll>
+References: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,69 +59,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
+In-Reply-To: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 04:38:26 +0800, Yuanfu Xie wrote:
-> lp5812_register_leds() creates the LED class devices one by one via
-> lp5812_init_led(), which calls devm_led_classdev_register() or
-> devm_led_classdev_multicolor_register().  From that point on, a write
-> to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
-> or lp5812_set_mc_brightness(), and both dereference led->chip.  The
-> assignment led->chip = chip only happens after lp5812_init_led()
-> returns, so a write landing in that window dereferences a NULL
-> pointer.  leds comes from a zeroed devm allocation and nothing writes
-> led->chip before the assignment, so the field is NULL in the window.
+On Sat, 12 Dec 2026 15:34:26 +0800, Yuanfu Xie wrote:
+> mmc_omap_probe() requests the interrupt at drivers/mmc/host/omap.c:1466
+> before it creates any slot.  Line numbers are from master b3b75d4f18c4;
+> in v7.3 everything up to :1385 has the same numbering, but the
+> devm_kzalloc() call there spans two lines (:1386-1387), so every
+> statement after it sits one line lower (:1414, :1467, :1487).
+> request_irq() publishes mmc_omap_irq() and unmasks the line, and the
+> first slot is only allocated by mmc_omap_new_slot() at :1486, which sets
+> host->slots[id] at :1292.  host is the zeroed allocation at :1386
+> (devm_kzalloc_obj(); devm_kzalloc() in v7.3), so host->slots[0] is NULL
+> throughout that window.
 > 
-> Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
-> module probing a stub I2C adapter with an OF-described ti,lp5812
-> client; a test module holds the probe for 1.5 s right after
-> led_classdev_register_ext() returns and a write to the new LED's
-> brightness attribute lands in that window:
+> An interrupt that arrives in the window, for example one left pending by
+> the bootloader or kexec, finds host->cmd and host->data NULL and takes
+> the spurious path at :733.  The dev_info() at :735 evaluates
+> mmc_dev(host->slots[0]->mmc) first, so it dereferences NULL before the
+> status check at :737.  The fault happens in hardirq context, where it is
+> reported as "Fatal exception in interrupt" and panics the machine.
+> The window is narrow: from request_irq() it spans pdata->init(), the
+> workqueue allocation and, inside mmc_omap_new_slot(), the mmc_host
+> allocation and three optional GPIO lookups before the host->slots[id]
+> store at :1292, so the interrupt has to be pending when request_irq()
+> unmasks the line and arrive before that store.
 > 
->  BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
->  Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
->  Workqueue: leds set_brightness_delayed
->  Call Trace:
->   <TASK>
->   lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
->   set_brightness_delayed_set_brightness+0x4b/0xa0
->   set_brightness_delayed+0x1d7/0x220
->   process_one_work+0x59e/0xd00
->   worker_thread+0x30f/0x5b0
->   kthread+0x1dc/0x220
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000098
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   BUG: KASAN: null-ptr-deref in mmc_omap_irq+0x51f/0x640 [omap]
+>   Read of size 8 at addr 00000000000000c8 by task swapper/0/0
+>   Call Trace:
+>    <IRQ>
+>    mmc_omap_irq+0x51f/0x640 [omap]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    handle_simple_irq+0xdf/0x100
+>    handle_irq_desc+0x60/0x80
+>    irq_work_single+0x94/0x110
+>    irq_work_run_list+0x46/0x60
+>    irq_work_run+0x18/0x30
+>    __sysvec_irq_work+0x51/0x210
+>    </IRQ>
+>   BUG: kernel NULL pointer dereference, address: 00000000000000c8
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> 0x98 is the offset of the led_config member of struct lp5812_chip in
-> the test kernel: the first dereference is the load of chip->led_config
-> in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
-> lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
-> kernel without KASAN the same load faults.
+> 0xc8 is the offset of mmc in struct mmc_omap_slot.
 > 
-> Move led->chip = chip to the top of the per-channel loop, before the
-> lp5812_init_led() call.  The assignment depends only on led and chip,
-> both ready at the top of the loop, and the failure path (err_init_led
-> returns the error; leds and chip are devm resources) is unchanged.
+> Report the message against host->dev instead.  It is set at :1413
+> (:1414 in v7.3), long before request_irq(), and a spurious interrupt is
+> a property of the controller rather than of a slot.  The interrupt still
+> has to be registered before the slots are created: mmc_omap_new_slot()
+> calls mmc_add_host(), which starts the host and issues commands that wait
+> for this interrupt.
 > 
-> Fixes: a0309dc699bc ("leds: Add basic support for TI/National Semiconductor LP5812 LED Driver")
+> Fixes: abfbe5f7854a083ca324282bf7e39f10bc438313 ("MMC: OMAP: Introduce new multislot structure and change driver to use it")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/leds/rgb/leds-lp5812.c | 3 +--
+>  drivers/mmc/host/omap.c | 3 +--
 >  1 file changed, 1 insertion(+), 2 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
-> unmodified leds-lp5812 module built from the v7.3 source probing a stub
-> I2C adapter with an OF-described ti,lp5812 client (the guest has no
-> LP5812 hardware), and a test module holding the probe for 1.5 s right
-> after led_classdev_register_ext() returns: a write to the new LED's
-> brightness attribute inside the window produced the report above in
-> 3/3 runs; with this patch applied the same test gave no report in 1/1
-> run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
-> is clean and git am applies it.
+> Tested in a QEMU guest (2 CPUs) on a v7.3 kernel with KASAN and
+> lockdep, with omap.ko built out of tree on x86_64 from an unmodified
+> v7.3 drivers/mmc/host/omap.c (two ARM-only I/O helpers come from a
+> build-time -include header, so the driver source is byte-identical to
+> the tree).  The module was bound to a stub platform device "mmci-omap"
+> whose platform data is allocated by the stub (nr_slots = 1), whose
+> registers are a reserved 4 KiB page that reads zero, and whose interrupt
+> is a virtual irq_desc with dummy_irq_chip/handle_simple_irq, raised from
+> an hrtimer through irq_work, i.e. in hardirq context.  A kretprobe on
+> dma_request_chan() turns the -EPROBE_DEFER of a boardless boot into
+> -ENODEV, and pdata->init() returns -EIO, so probe tears the interrupt
+> down right after the window instead of driving the fake registers.  A
+> kretprobe on request_threaded_irq() then held probe for 1000 ms right
+> after request_irq() returned, and the interrupt was raised inside that
+> widened window: 5/5 runs on the unpatched module produced the report
+> above, each ending in "Kernel panic - not syncing: Fatal exception in
+> interrupt".  With this patch applied the same run raised the interrupt
+> in the same window, printed "Spurious IRQ 0x0000" and reached the end of
+> the script, 1/1 run.  The unmodified window without the kretprobe delay
+> was not measured.  checkpatch reports no style issue; its only complaint
+> is the missing Signed-off-by.  The order is the same on master
+> b3b75d4f18c4, where the patch applies.
 > 
 > A reproducer is available privately on request.
 > 
