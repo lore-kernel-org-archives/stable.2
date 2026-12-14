@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239284;
-	b=p+dYn6n5Cjcx9khSOOOGQxHt3ZZ8WcN2p5OznW7YV4nYFhC6uK20qLtAFo/6eZcTorec
-	 SfZj9bwapHyzps7yvDYBcTiGeIyYwA7Fwe4rWx5DGz0PmfW2x0lNVrdbozMdqOgrZrbyk
-	 kApXJ082DlcYmYCx0nwR56E8PnpzIRubf5zFOpZeS+8AMvpabUrCldqhS8nyPTfpimzLk
-	 6UwtiRBn93Ok/dHt6siepnqgvS7fHDF1U8Xtnmqg/6kToYCN+bimJ1+E3HfNrgUdx3CN5
-	 i0K4zz/K/A4bxmzEdJKzg/jwRf8gLcVOsRmNfjKNOp8gFctolGvLf/FPMPiFhHNVbRg==
+	b=vYS8RM16xa2qPwbiSnsfXCcLMRUTACT27UZ44xnw4sY5YY0mgEV1wKP3DNz/3ogFs2x4
+	 O+5/3Q8AVdbHABDkgBTOVFLLK3ObMytk5hcSbuJfXC/jUS/P3LA9AhypFKHsccvvXk5+D
+	 4fwvipPN63SZeP9FzySHDefy+0F8QUh0xjwsCLfPwTfz9C6i2QbDwAZeARye5nXgnabA7
+	 1trpuj0t5kgUYn6J9DdFeGL/bniW1NdOy+fqMwiMo8/oHgtMvcvxbLyMOS0+1YEAp3meQ
+	 cpvC7Eyt8OQTY7gybg7Ab5JovG7P6W6ucRkyjo7wbdUfyRTpJ9C75ukt87F9y2haMhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vk5KuLYOIJuBBL6D5KbnP3A1aT0ti2rBvbQHCknmglw=;
-	b=2aYz1R6JRhkf/he7WAzacvtyciJoUcTXQMtnfFbcMjkHuWVtMfUWewhIzWGUAq0FNu5n
-	 M1SbafgmmlfX98WpAWOwlKBuC8qe+7jKy5iN0+c/DSAF3oircIp8v9S/en21F6s/i9zj1
-	 SLa/Dxj6fpfZoSPoqaaEzb1RcX5re63HKwOMI+UDVkY7aL11vJRljeulr/JjzxGsyqTAn
-	 venF29lF7bbEbPcsiJlBAEHiyOtIlR5wnASflPpIwSkHS9BCRHsiPuzI4zglttZ1euJdq
-	 F9DN6Ti2RoN9d/cFLvH1T51xCiTdRj39Ep4Jn+SCMKcTQQ4ddyYpvO9M6dKFX7Wzx+Q==
+	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
+	b=NXjn5iPXxYJfHlI7cilL5D5QCQlTrfVKdpqAxb1my3EP7x2yyq6JOahvimBEZuqYXMEt
+	 c2m+2ZaJwtSlC2KZIV5XVsvEvrgBOn09Bo7UAHhDWVEszdVLNxcaaV0x+IxSfHbcAE76n
+	 h2QH0HDuNqfPVw+wSYYMXRgeBhgo3UHw9UCJ/xU3L8YhuS09mU6RvGm3yuxrnf8Yb1Da4
+	 Elra4DxPDOQpPuHNJ4DdrpLJJAmvkypVVKjHOO/ExjfJbQmJXHii3+s3vPN06eJOzny2r
+	 dvUzLgdvqUz/nRmZVWEcgXzlLL8p+UKdJaJeMUE8yRrVJcHlgDclJXD6lPkN37SwiUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+duZa7m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A70607396D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A0060A3812;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+duZa7m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87251F031C6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mbp1Qk5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26ED1F0283A;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=vk5KuLYOIJuBBL6D5KbnP3A1aT0ti2rBvbQHCknmglw=;
+	bh=GDP+o2XhJEQQ66sp75uXJno+wcdasmM7lc5kgbkVLVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M+duZa7mg2432BVdxjf5VgWvyxqXWTPgQtqoRdXmdgrKhkSwaEA+3qhk2sFkn8dp+
-	 JhjUBeXYVovkPdQ/NfUA8U1tdunPpC4sD5n6vAUN8x+jdHwoJ7UKdfZRvKcbz1p9/a
-	 GCQpOJUpkCGH5ZQ+uKuavLkc4qv7Hbg35kGL6ZpwlxcnWG3r138oVtcYhWBNGMVuvh
-	 SQPX69GKgCCsy3aSq4kvRvbPZp6bT/v/HyUv+m5nrZQlc3DbYE47o+P+Yqlr5GDjTP
-	 uWjGRKUgI4Y4EJoRsBcH3IXkxF+qQTZcNJhmDELVXZX2neV2D+84GdlGMUURonL5f8
-	 +rgKWebVw88Rg==
+	b=Mbp1Qk5V/j7nCsne2hN+5wgRLmRyAO5nt8IQ2ga6Wy8bnS0DxFxhidp9Dp59nddXi
+	 Yu2wnCTMwwzdPHhjruWUCnFl803k+G2jastoa0Zh2SgHmLQeLWDXL6B4qYJgKcTWS6
+	 tl1iCrVUJ4yPVAoFnfSxaIesBgaMeqr2KOb7Y2VPSffkC2O70QLPbM7EEz/ZqxhUm3
+	 KHkBENDNB9Yg14TBOETDF2kJfFsRy7clTdhKqZejZdvSfs+7kjX/gqcHszKqo0oY1L
+	 fz/OexdekAGduHqWy5Tn8vEGrL15vCmqhqpQp/084uvOWNKkY+VsyTM6MiZh1z9uNT
+	 lmO57hM5DNMJw==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, dmaengine@vger.kernel.org, 
-	Vinod Koul <vkoul@kernel.org>, linux-kernel@vger.kernel.org, Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH] dmaengine: pl08x: allocate phy_chans before request_irq
-Message-ID: <20261214-lovely-jovial-beagle-a21e09@quoll>
-References: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, Mark Brown <broonie@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Takashi Iwai <tiwai@suse.com>, 
+	Michal Simek <michal.simek@amd.com>, linux-sound@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+Message-ID: <20261214-rampant-humble-hamster-001aca@quoll>
+References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,79 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:43:12 +0800, Yuanfu Xie wrote:
-> pl08x_probe() requests the interrupt before it allocates the array the
-> handler dereferences.  It calls request_irq() at :2848:
+On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
+> xlnx_spdif_probe() requests the receive interrupt handler before it
+> initializes the wait queue that handler wakes:
 > 
->   ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
+> 	ret = devm_request_irq(dev, ret, xlnx_spdifrx_irq_handler, 0,
+> 			       "XLNX_SPDIF_RX", ctx);
+> 	if (ret)
+> 		return ret;
+> 	init_waitqueue_head(&ctx->chsts_q);
 > 
-> and allocates the array eight lines later, at :2856:
+> ctx comes from devm_kzalloc_obj(), so chsts_q is all zero until
+> init_waitqueue_head() runs.  Once devm_request_irq() has returned the
+> action is installed and unmasked, so an interrupt arriving in that
+> window runs xlnx_spdifrx_irq_handler() with an uninitialized queue.
+> The handler calls wake_up_interruptible(&ctx->chsts_q) when the device
+> reports a channel-status change, and __wake_up_common() dereferences
+> chsts_q.head.next, which is still NULL, at address 0.
 > 
->   pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
+> A device that reports a channel-status change right after probe starts,
+> for example because its interrupt enable and status were left set by
+> the bootloader or a previous kernel, turns this into a NULL pointer
+> dereference in interrupt context.
 > 
-> pl08x comes from kzalloc_obj() (:2710), so phy_chans is NULL when
-> request_irq() returns.  The controller is already enabled by
-> pl08x_ensure_on() (:2837) and probe only clears the global status
-> registers (:2842-2845); it does not stop the channels.  A channel still
-> running at this point, for instance one left active by firmware, raises
-> TC or ERR, and the handler runs with the array unset.
+> Trace from a v7.3 KASAN test kernel, driver module built from unmodified
+> v7.3 source.  A test module registers the platform device, keeps the status
+> register reporting a channel-status change, and delivers the interrupt
+> through the IRQ core while probe is held after devm_request_irq().  The
+> interrupt is raised from a kernel thread in the test, so the frames below
+> show the injection path; the same test run with the interrupt raised from
+> hardirq context ends in "Kernel panic - not syncing: Fatal exception in
+> interrupt":
 > 
-> With a non-zero status pl08x_irq() does not return early (:2300-2301):
-> it loops over the channels (:2303), forms &pl08x->phy_chans[i] (:2306)
-> and reads phychan->serving (:2307) through the NULL pointer.  The fault
-> happens in interrupt context, so the kernel panics with "Fatal exception
-> in interrupt".  From a KASAN v7.3 kernel with an unmodified driver:
-> 
->   BUG: KASAN: null-ptr-deref in pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
->   Read of size 8 at addr 0000000000000080 by task insmod/78
+>   BUG: spinlock bad magic on CPU#1, repro/79
+>    lock: 0xffff88800af7bd58, .magic: 00000000, .owner: <none>/-1...
 >   Call Trace:
->     <IRQ>
->     pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
->     __handle_irq_event_percpu+0x115/0x430
->     handle_irq_event+0x59/0xc0
->     handle_simple_irq+0xdf/0x100
->     irq_work_single+0x94/0x110
->     irq_work_run_list+0x46/0x60
->     irq_work_run+0x18/0x30
->     __sysvec_irq_work+0x51/0x210
->     </IRQ>
->   BUG: kernel NULL pointer dereference, address: 0000000000000080
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   Kernel panic - not syncing: Fatal exception in interrupt
+>    <TASK>
+>    _raw_spin_lock_irqsave+0x48/0x60
+>    __wake_up+0x21/0x60
+>    xlnx_spdifrx_irq_handler+0x88/0xa0 [snd_soc_xlnx_spdif]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_simple_irq+0xdf/0x100
+>    handle_irq_desc+0x60/0x80
+>    generic_handle_irq_safe+0x4c/0x60
+>    fire_fn+0xe1/0x180 [spdif_stim]
+>    </TASK>
+>   BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+>   Read of size 8 at addr 0000000000000000 by task repro/79
+>   BUG: kernel NULL pointer dereference, address: 0000000000000000
 > 
-> 0x80 is the offset of serving in struct pl08x_phy_chan.
+> chsts_q is at context + 32 and its head.next at context + 96; both are zero
+> until init_waitqueue_head() runs.
 > 
-> Allocate phy_chans and initialise the per-channel fields before
-> request_irq(), so the handler always finds them.  Reorder the failure
-> exits to match: a failed request_irq() now reaches out_no_irq, which
-> frees phy_chans, and a failed phy_chans allocation reaches
-> out_no_phychans, which no longer calls free_irq() for an IRQ that was
-> never requested.
+> Move init_waitqueue_head() before devm_request_irq().  The queue is the
+> only state the handler touches that is not set up earlier; it does not
+> depend on any later probe step, and the failure path needs no change
+> because init_waitqueue_head() cannot fail.
 > 
-> Fixes: e8689e63d4d2 ("dmaengine: driver for the ARM PL080/PL081 PrimeCells v5")
+> Fixes: b1d2a4cca20c ("ASoC: xlnx: add SPDIF audio driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/dma/amba-pl08x.c | 20 ++++++++++----------
->  1 file changed, 10 insertions(+), 10 deletions(-)
+>  sound/soc/xilinx/xlnx_spdif.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on v7.3 (c03c1a14507d) with KASAN and lockdep.
-> CONFIG_AMBA_PL08X is a bool and that kernel has no CONFIG_ARM_AMBA, so
-> drivers/dma/amba-pl08x.c and drivers/amba/bus.c were built unchanged out
-> of tree as modules (only module metadata and initcall wrappers were added
-> around them), and a stub module registered an AMBA device with periphid
-> 0x00041080 plus a synthetic IRQ.  A timer's irq_work raised TC status
-> while a kretprobe held pl08x_probe() for 3 s after request_irq() had
-> returned, as a channel still running from firmware would.  The report
-> above appeared in 4/4 runs.  With this patch applied the same test ran
-> 1/1 without a report: the probe completed and the handler logged
-> "TC interrupt on unused channel" instead of dereferencing the array.
-> checkpatch --strict is clean, and the patch applies to master
-> b3b75d4f18c4, where the order is unchanged (request_irq() at :2848,
-> phy_chans at :2856).
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, the driver
+> built from unmodified v7.3 source and a test module registering the platform
+> device: the report above appeared in 4/4 runs.  With this patch applied, the
+> same test produced no report in 1/1 run and the handler returned normally.
+> On v7.3 the patched driver builds with no new warnings with W=1, checkpatch
+> --strict is clean, and the patch applies to master b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
 > 
