@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281739;
-	b=qAhAgWECq6hl1Av1P5prr4Df7OM58tROJ7VXFehEWpnkmF+BBdfbAEy1k9dA4S+IQe3N
-	 0P+fcJWUpNqOFl+OoOv3Z9C7NFMFlpSio7wzBm6ZMsz509D8LFAJmSe7PfWvnBP77Hrsh
-	 mdog7NsDQc5HkN32LW4AmLw3uRkt6P1VIA5Bm/BobTvHDQovn0ef4JaST5YUs9roZcy1+
-	 ZIrxmITxvSivXGT8Ux5CAclbrUDjDr8q6ktNQBKcaBv0qh5C1gYHHN0GvabpqP4gGkCA3
-	 qXx/jEEdTsd/yBBIDEGysPL9xhw+STx2WosOdOiov1VSShreIL3uy4BatG+veHnjSpg==
+	t=1797281864;
+	b=IaxMWiujWwSI59z+XDDa5hACVed1bDMcq97I9TYL3dYftM4AY2uY19cbZtwcjrdWOYVj
+	 cwr2BLq9uslN9XqY5iDdu78gHuIqqUwZ+wn1/I2+bQ+yCY6mi/a8Qx7gaSIdW/8oH1ZxV
+	 SjWbtJzSqm6TnJMcIDT5wbBhDgl3NwAG5zP4fC5yLcYd3A9Ea6duBclS+9/GRPivXEjLe
+	 BEJ0BuFffaUf/VPVVRl3/QmKwM/aBUrec+/ChheaZs87EkLPVVAGE0i/vjgyVSk5QyFGt
+	 cmS7MYs83jk9InnfjBGXaiaZ+HJXOLgiUtvl4FAaofdADSbob4Kr7LOYy5WDBaNKe7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281739;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TfwtN6gBSYvIe/Ng4j9w0Pb615A3lRHXTFWNeOgAQB0=;
-	b=ub27op7eiOZNjUlc5+87BpzoOm5jzx58fBOEWl35wU+VQWUbGu0jWRWt8lL7yzlRG3Kw
-	 tCnm26q2y8Fi8XDbhoQo9BQby40tX0GWm/VIrTeH/5Fm1ez+U3oClzLnHp0tvpjFtpCb2
-	 YOEfzS+0p2JIGXQ6l6uSAbHS6y9wCxisJAtaB3xbgKwr769tFYvKtHFm7eWHVBvTd+fGu
-	 1cFo3LfLfpaHqTN9N0DT80uerI1YZRYVRg6Ru5qXhY44b4Bp2RaaCOXIPFm/N0ed8tFjT
-	 JUy32q+m/xhYV/njpIPmJMO+0arqR6YEr8EnDmUw/CcVeMiFP09VnJZFYzinrpoDlFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281864;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vn+lN8TzhNkXp/7MZxxkbOSx6OTpLKOLYEaBZ7iuw4Y=;
+	b=KhG7SKtnjWKJ+M0HqQqWV5RA996HxcnlawyYFNDfx/p4hKkNfxNLFMT5/esUC/E0Lk4P
+	 DVZ8W9YBXf3vKKinLWTRS8tDJgHxjYbVR3yQjdbTuMzD3vt+mLKSL8DHhVf5SdhBxb51L
+	 8F8i1e8KythA4aclhLVJ7mdZHFXC1v08SDP5NWfmpin+6KuxX9n4RxaaJi80XSnzXLip6
+	 gsG3L3Snn6gttyxi6oQIJ0+uNyhiEtX0UFM+CVbuKtv/SM8vAfFyFgv2+owmAkM+7vTNA
+	 QdmR/mCKVN+YL2ugJxD2B9TCo5aXjK8VU0UYbc9jiOCRkoSUblOpfjYOv+G67J70cvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVSXlhbG;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EY4iwYhx;
+	arc=none smtp.remote-ip=95.215.58.2
+Received: from mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81210606A33D;
-	Mon, 14 Dec 2026 20:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81210606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C54606A321
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C54606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVSXlhbG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797281738; x=1828817738;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=TfwtN6gBSYvIe/Ng4j9w0Pb615A3lRHXTFWNeOgAQB0=;
-  b=CVSXlhbGWoXvsiqyf1/wACKf9O2k2DLWujLYWpth6wI9c77a2PrU78a+
-   Y0lKaDXNCB7Ska6rytN9p7r20atFNlCo3aC8KMM8JsjBW5hQIANQJatfa
-   igmmKiee4xZy480zENrY0w+3nXItVzObdp0TdupQTvvy1pkc4UDul/V4m
-   7zq9FJLZqFByO1UIQYwwVlCMVzSgkI2jc4vsax3KK9efuBN2fu4titzJQ
-   5WU2mz06CJFLnLHx384yc7Vd71C634FaH134ftB8MyXfb8sW/N0fKkpmN
-   7I5+d10UbX8iutUHoJnr7VGJVXIXiNB7DcBx4BPO2Hlzj9wQ1fOHzarQF
-   w==;
-X-CSE-ConnectionGUID: EaVAaU8AQNaRE+pleP8BLw==
-X-CSE-MsgGUID: EPSuE2QdTCa72997TBriYA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6346079"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6346079"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:55:37 -0800
-X-CSE-ConnectionGUID: zbrGrTO1QNSnYUbozYFFDA==
-X-CSE-MsgGUID: mj5RJRgqSOKTLxeFrVe2VQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="18484965"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by fmviesa011.fm.intel.com with ESMTP; 14 Dec 2026 12:55:36 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	rui.zhang@intel.com,
-	lukasz.luba@arm.com
-Cc: linux-pm@vger.kernel.org,
-	david@hey.com,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	stable@vger.kernel.org,
-	Karan Shukla <karan_shukla@live.com>
-Subject: [PATCH] thermal: intel: int340x: soc_slider: Apply balanced params while balanced is active
-Date: Mon, 14 Dec 2026 12:55:21 -0800
-Message-ID: <20261214205521.2341330-1-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EY4iwYhx
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lWlUSSGDmkYJn1gDYz37apZmVGcLQrlcnfv8/WHVZmE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797281859; v=1; x=1797886659;
+ b=EY4iwYhxtY9Iq97EUndpjO/qQQJ/IHl8euoEYpDzD1pEyQcdbsQ06n1IT9spWBCSSbpeZT/T
+ tKW2YYNZVDyyxVPYEugNDP46TdgXBepiBgw3Z1JFmbCGh3dXmLJgbW5qSiy6lMAQYeKH9NvN6U4
+ i56VDuE0d/XCErfxD7J8etco=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6a6c7fc5440a966a;
+	Mon, 14 Dec 2026 20:57:38 +0000
+X-Mizu-Trace-ID: 6a6c7fc5440a966a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fd373b9d-c5e4-4fb6-9488-9b08b56589c8@linux.dev>
+Date: Mon, 14 Dec 2026 20:57:31 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,165 +58,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
+ non-THP_SWAP configs
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>,
+ Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Youngjun Park <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>
+Cc: linux-mm@kvack.org, Alexandre Ghiti <alex@ghiti.fr>,
+ kernel-dev@igalia.com, stable@vger.kernel.org
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The slider_balance and slider_offset module params only take effect on
-the next platform profile change. To apply a new value while the
-balanced profile is already active, user space has to write "balanced"
-to the platform profile again.
 
-That write notifies every platform profile listener. Profile daemons
-such as power-profiles-daemon and tuned-ppd treat a change they did not
-make as a firmware hotkey and switch to it. When the write races with a
-switch to another profile, the daemon ends up back in balanced, and the
-user's choice is lost.
 
-When either param is updated while the balanced profile is active,
-program the new value into the slider register at once. The profile does
-not change, so no notification is sent and user space has no reason to
-rewrite it. In other profiles the update is still kept for the next
-switch to balanced, as before. Also use the slider_balance param at
-probe, so that a value given when the module is loaded is used from the
-start, and report the param value when slider_balance is read, so that
-it reads back the value written in every profile.
+On 14/12/2026 12:15, Thadeu Lima de Souza Cascardo wrote:
+> On a 32-bit non-PAE x86 system, CONFIG_THP_SWAP is disabled and
+> SWAPFILE_CLUSTER is less than HPAGE_PMD_NR. That means that attempting
+> to swapin a huge page would try to allocate a swap cache folio larger
+> than a cluster, which is not allowed.
+> 
+> That would trigger a WARNING like the one below and an unresolved fault
+> that will loop until the process is killed.
+> 
+> [   51.828467] ------------[ cut here ]------------
+> [   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
+> [   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0x88/0x5c0, CPU#0: swap/49
+> [   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #239 PREEMPTLAZY
+> [   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> [   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
+> [   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00  0
+> [   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
+> [   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
+> [   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+> [   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
+> [   51.832762] Call Trace:
+> [   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
+> [   51.832762]  swapin_sync+0x5b/0xc0
+> [   51.832762]  do_swap_page+0x223/0x12f0
+> [   51.832762]  ? madvise_do_behavior+0x190/0x4f0
+> [   51.832762]  ? folio_add_lru_vma+0x2d/0x70
+> [   51.832762]  handle_mm_fault+0x790/0x16c0
+> [   51.832762]  exc_page_fault+0x35d/0x7b0
+> [   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
+> [   51.832762]  ? __common_interrupt+0x44/0xd0
+> [   51.832762]  ? doublefault_shim+0x160/0x160
+> [   51.832762]  handle_exception+0x12f/0x12f
+> [   51.832762] EIP: 0x4f2278
+> [   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe ff ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45  7
+> [   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
+> [   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
+> [   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010286
+> [   51.836781]  ? doublefault_shim+0x160/0x160
+> [   51.836781] ---[ end trace 0000000000000000 ]---
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+> 
+> As large folio swapout on such systems will be split into 0-order
+> folios, and those will rarely lead to aligned contiguous slots being
+> used, such mTHP swapins will rarely happen. That means that checks for
+> such alignments will also waste CPU time, so just not try to attempt
+> such large swapins in those systems.
+> 
+> Running thp_swap_allocater_test shows no such large swapins happen. That
+> is due to the splitting of folios leading to a reverse order swapout of
+> the 0-order folios. But even with that fixed, large order swapins rarely
+> happen.
+> 
+> Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> ---
+> Changes in v2:
+> - Do not defensively fall back in __swap_cache_alloc_folio.
+> - Instead of masking orders to up to SWAPFILE_CLUSTER size, do not
+>   support any large folio swapin on non-THP_SWAP platforms, as suggested
+>   by Barry Song.
+> - Link to v1: https://patch.msgid.link/20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com
+> ---
+>  mm/memory.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 124b816b066c..312d488d8214 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -4903,6 +4903,9 @@ static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
+>  	pte_t *pte;
+>  	int order;
+>  
+> +	if (!IS_ENABLED(CONFIG_THP_SWAP))
+> +		return 0;
+> +
+>  	/*
+>  	 * If uffd is active for the vma we need per-page fault fidelity to
+>  	 * maintain the uffd semantics.
+> 
 
-The param callbacks have no device, so keep a pointer to the bound one
-and the profile last set on it, under slider_param_lock, and clear the
-pointer when that device goes away. As the param callbacks now change
-slider_values and the slider register without the platform profile lock,
-also take slider_param_lock in the profile get callback.
+Acked-by: Usama Arif <usama.arif@linux.dev>
 
-Fixes: 4a64a748e45c ("thermal: intel: int340x: Add module parameter for balanced Slider")
-Cc: stable@vger.kernel.org
-Reported-by: Karan Shukla <karan_shukla@live.com>
-Closes: https://github.com/intel/intel-lpmd/pull/163
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
- .../processor_thermal_soc_slider.c            | 58 ++++++++++++++++++-
- 1 file changed, 55 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-index e161b95828e8..2602972d2837 100644
---- a/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-+++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_soc_slider.c
-@@ -58,6 +58,16 @@ static DEFINE_MUTEX(slider_param_lock);
- 
- static int slider_balanced_param = SOC_SLIDER_VALUE_BALANCE;
- 
-+/*
-+ * The bound device and the profile last set on it, so that a module param
-+ * update can be applied at once while the balanced profile is active.
-+ * Protected by slider_param_lock.
-+ */
-+static struct proc_thermal_device *slider_proc_priv;
-+static enum platform_profile_option slider_profile = PLATFORM_PROFILE_BALANCED;
-+
-+static void apply_balanced_params(void);
-+
- static int slider_def_balance_set(const char *arg, const struct kernel_param *kp)
- {
- 	u8 slider_val;
-@@ -74,6 +84,7 @@ static int slider_def_balance_set(const char *arg, const struct kernel_param *kp
- 		return -EINVAL;
- 
- 	slider_balanced_param = slider_val;
-+	apply_balanced_params();
- 
- 	return 0;
- }
-@@ -81,7 +92,7 @@ static int slider_def_balance_set(const char *arg, const struct kernel_param *kp
- static int slider_def_balance_get(char *buf, const struct kernel_param *kp)
- {
- 	guard(mutex)(&slider_param_lock);
--	return sysfs_emit(buf, "%02x\n", slider_values[SOC_POWER_SLIDER_BALANCE]);
-+	return sysfs_emit(buf, "%02x\n", slider_balanced_param);
- }
- 
- static const struct kernel_param_ops slider_def_balance_ops = {
-@@ -109,6 +120,7 @@ static int slider_def_offset_set(const char *arg, const struct kernel_param *kp)
- 		return -EINVAL;
- 
- 	slider_offset = offset;
-+	apply_balanced_params();
- 
- 	return 0;
- }
-@@ -197,7 +209,27 @@ static void set_soc_power_profile(struct proc_thermal_device *proc_priv, int sli
- 	write_soc_slider(proc_priv, val);
- }
- 
--/* profile get/set callbacks are called with a profile lock, so no need for local locks */
-+/*
-+ * The balanced slider value and the offset are used only in the balanced
-+ * profile. Apply an update to them at once while it is active, instead of
-+ * waiting for the next profile change. The profile itself does not change,
-+ * so no platform profile notification is sent. Called with
-+ * slider_param_lock held.
-+ */
-+static void apply_balanced_params(void)
-+{
-+	if (!slider_proc_priv || slider_profile != PLATFORM_PROFILE_BALANCED)
-+		return;
-+
-+	slider_values[SOC_POWER_SLIDER_BALANCE] = slider_balanced_param;
-+	set_soc_power_profile(slider_proc_priv, slider_balanced_param);
-+}
-+
-+/*
-+ * The profile get/set callbacks are called with the platform profile lock
-+ * held. They also take slider_param_lock, because the module param callbacks
-+ * update slider_values and the slider register without the profile lock.
-+ */
- 
- static int power_slider_platform_profile_set(struct device *dev,
- 					     enum platform_profile_option profile)
-@@ -218,6 +250,7 @@ static int power_slider_platform_profile_set(struct device *dev,
- 		return slider;
- 
- 	set_soc_power_profile(proc_priv, slider);
-+	slider_profile = profile;
- 
- 	return 0;
- }
-@@ -233,6 +266,8 @@ static int power_slider_platform_profile_get(struct device *dev,
- 	if (!proc_priv)
- 		return -EOPNOTSUPP;
- 
-+	guard(mutex)(&slider_param_lock);
-+
- 	val = read_soc_slider(proc_priv);
- 	slider = FIELD_GET(SLIDER_MASK, val);
- 
-@@ -260,11 +295,28 @@ static const struct platform_profile_ops power_slider_platform_profile_ops = {
- 	.profile_set = power_slider_platform_profile_set,
- };
- 
-+static void power_slider_clear_device(void *data)
-+{
-+	guard(mutex)(&slider_param_lock);
-+	if (slider_proc_priv == data)
-+		slider_proc_priv = NULL;
-+}
-+
- int proc_thermal_soc_power_slider_add(struct pci_dev *pdev, struct proc_thermal_device *proc_priv)
- {
- 	struct device *ppdev;
-+	int ret;
-+
-+	scoped_guard(mutex, &slider_param_lock) {
-+		slider_values[SOC_POWER_SLIDER_BALANCE] = slider_balanced_param;
-+		set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_BALANCE]);
-+		slider_proc_priv = proc_priv;
-+		slider_profile = PLATFORM_PROFILE_BALANCED;
-+	}
- 
--	set_soc_power_profile(proc_priv, slider_values[SOC_POWER_SLIDER_BALANCE]);
-+	ret = devm_add_action_or_reset(&pdev->dev, power_slider_clear_device, proc_priv);
-+	if (ret)
-+		return ret;
- 
- 	ppdev = devm_platform_profile_register(&pdev->dev, "SoC Power Slider", proc_priv,
- 					       &power_slider_platform_profile_ops);
--- 
-2.56.0
 
