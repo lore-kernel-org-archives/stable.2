@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287659;
-	b=EG0gQ5mruWBMtFsK6abugHCzbp2riKEDrxxclIopjgliO8Ya/mR/mkT64wCOkD7cjn79
-	 rn+7K3uMc9V4xDybwvCeaHUYadsNBYckXlrYOKA9tyIlxsaOljFDSto5XkJ1BLOIzRqHd
-	 VFE5MoA6PA5aqKHP71yB2d/yz0cwBQJDFeR/fOwzQAw14gOh1tWPz6Q4eYy7BEU+MIY+Z
-	 6MYOcWNy2etqcxjpTjCD9miP9LjpzECvsQfnVQaUx8qbYrA5B0RBVESbNmLQB5aKuIYH8
-	 wkvKTLvhmPUWbPbmOzrUZi8W6Bi52lpzfKxVS3AN51l0mYe7u/15E+7wmVPluGSS6KQ==
+	t=1797287758;
+	b=ZXItELF7WVb6n+CCIwj0bJ/nD4/C3pIoHU1yuzv0JgDkxuU9zeq374KAQjcVffpGz1tH
+	 iRogHvhMk6fUhHIMDDkjBWstvvhVMbMWA9te5aKQ+SIiF6gy2oW+nDJwTTvcZbwR4K9Q1
+	 mY99/IZKM1pemfTmwl2XAKKlbMhqrIHNIuHKmOdbcR2X+jM6kuI8JkxDzrsbDHP+jsh20
+	 ypNQTu3D5r5KholUU5oOaIoze97N+qUw2+BAy3W7aIxlN1fkng3MtOcH8MrU2lQBJlqMF
+	 30oxKJMXdbEEvnNjI2jij2OTlUPl/JUYoi+vyKMcScN4xKcJEJ2Uy6k3OE3RBoKT2OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hi2XPLmUBWZdaBsg3lmYj0zfVKny0ivIBvX3pwwYuF4=;
-	b=z/YYlMhUNMsFVFm7DkEupYNfb2nQUOIGbPHgVRwQHRMCcAjPCoUTSQ60+LAQSVYjIR2s
-	 T72QRzORYrrbpDXenvzo7dtJdydDTkg5+cSDKUT5dJ7itXcJZSbi0Oowaxtdj+I9bH5r+
-	 ylPXZg9us+pw8W7mr7mQg0PFbRx8oe8BOjEiAPFiRjheBW6Q55lIk+UJ7lEBU7smD34YB
-	 TjlsYgD1zc1hV+7Uli8ey3IboGGEMm1b/iQrCKUsnDWWKzacu2Q/FpEotTeZSiBGsjmg6
-	 j+j4L1gneW3Db48ty7XV1mWbskLkG/XvGJ7wiwSktECLPBuWJbXKRljj+BZV28pIzhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287758;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 Received:MIME-Version:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=2zn25MdsPkivSee0V93m7cPuDXLTajE7kzy5KjaiRyM=;
+	b=vZqc+i7AOvvfsdwqr9+/NZjQJ0fJbVNHxbVRSdfZFGcloS8zF9z63v6MNPUQSicFAm30
+	 c4XM3by9Fhz+vAh77J/b2kmoozHrGQCpJA9hNfz6GMl0qDDbfFZx2VGM3U0Ek+5ukOERj
+	 1n/Y28kAT/QSYFZbJG3mrW+BI+NZJ49u/rwBswTqBwUQGtqeyWwTtfY/I6tgkWXu93B1O
+	 Cf4/Jw++2+aqDg9B8dR0ApGybn4p/wLsaM160ryr+ZXkDB5DqLLhiiblHH0XbtmCqnHHt
+	 M/mqu27QWeEmVSwKiHsnnq1wJY87VBwgPQwlmCXMxphuSm9FtxBK/MuHkvMmvmC7iMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=l7euzyt0;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLj46659;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEB0606A31D;
-	Mon, 14 Dec 2026 22:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEEB0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41ED7606A31F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:35:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=l7euzyt0
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNB21y6zlfgPY;
-	Mon, 14 Dec 2026 22:34:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:references:in-reply-to
-	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287655; x=1799879656; bh=hi2XP
-	LmUBWZdaBsg3lmYj0zfVKny0ivIBvX3pwwYuF4=; b=l7euzyt0WsR5WDWeVZr4B
-	vBmpgLF7BsXZwzgch/gTnNGsFK6K4hdw6niZd58lGkLks2T9lBME3Xbm6AKKrzzs
-	8TVqj5Q1zRzS8nhfzyHe3wpjfXEhxsVScAZeWiAgTTdcynPHcOFz5Zxwf+FZ4MIl
-	Z0HTa6zGC80aX0hkjiMGRxWIWbr+TtdcOpTGX4mgz3z2gZYoSE/QhJ/qY1E5Tpwl
-	rOGJnyxdIFtSDrusaXZoU7RumSynq6z134VgRm2r3arkUROOOgmtPbpANfBnr/wQ
-	yJH06uWT61cSG7MyPzDK25o/FQYJKwOzsfEwT9GPAfVncAonTZJ3Mgsla7MFqO3Z
-	w==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id BC5lCMgqAl4t; Mon, 14 Dec 2026 22:34:15 +0000 (UTC)
-Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFN62YgMzlfvps;
-	Mon, 14 Dec 2026 22:34:14 +0000 (UTC)
-From: Bart Van Assche <bvanassche@acm.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openbmc@lists.ozlabs.org,
-	Bart Van Assche <bvanassche@acm.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/23] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Mon, 14 Dec 2026 14:33:42 -0800
-Message-ID: <9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
-References: <cover.1797287344.git.bvanassche@acm.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLj46659
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1D31F01569
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:35:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797287758;
+	bh=2zn25MdsPkivSee0V93m7cPuDXLTajE7kzy5KjaiRyM=;
+	h=From:Date:Subject:To:Cc;
+	b=dLj46659hL3Mu9EqkT9bdWJ5aGICkqNfwApkkpF6FOhPNLjM2kcJJqQXKqfLjz8z/
+	 SR+EJJ51r5v0hahiXvTFBXCr8e7iRBTBdgpJrp/JtdU6GqELMQP5zXSGSQvIUCLPnM
+	 +8zTcFFRPGCcFfyN67vgU1x58kxbEHrvQF3OJNZpAXX/d/3a0DoZT6sjLgkjPwi9Z1
+	 u2GFJeQzh71PXlInJE8bU+PTgR3PUbf0+8/6c0RK+ZYqif+iF0Q58NVbpbWZulCBRC
+	 YIisyWnQAtwl9NhJl2GGBSMv8WDNrD83LY6acVdr96u5fvZB7Du7hne6FwD+Gujfw1
+	 SU1jLKvMuN4qw==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso1238681fa.2
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:35:58 -0800 (PST)
+X-Gm-Message-State: AB4q+uEyaCm4EMF0XWHZSZKL4GO79Yrg3LaKblj8qoDtOHq+4GL3HwDn
+	VqzFwe47/5kYBEEcDofqr01flqS/mFcO8o/2EB6BXc24VmXcsx+8pPbbpeZpXRAB8n5OkV1E3yC
+	B1C2mxrl/kWRfXwkxh1D+YTmJCd0tmH0=
+X-Received: by 2002:a05:651c:a348:b0:3ae:25c8:dc6e with SMTP id
+ 38308e7fff4ca-3b875829253mr1451951fa.10.1797287756865; Mon, 14 Dec 2026
+ 14:35:56 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 22:35:56 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,65 +59,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+From: tamird@kernel.org
+Date: Mon, 14 Dec 2026 22:35:56 +0000
+X-Gmail-Original-Message-ID: <CAJ-ks9k6jhiK4f=EvuMV1y=2mOFE3T=P-j-kqSaQSr=veLchhw@mail.gmail.com>
+X-Gm-Features: Aa3M54ocCVh9b18x4CDsnBKdsEGJFGnZjwwhLuz-2gNNrWxOmdqPc5Yvd5ZVFpU
+Message-ID: <CAJ-ks9k6jhiK4f=EvuMV1y=2mOFE3T=P-j-kqSaQSr=veLchhw@mail.gmail.com>
+Subject: [REGRESSION] 6.12.122: bpf_perf_event_read_value unavailable to
+ tracing programs
+To: stable@vger.kernel.org
+Cc: bpf@vger.kernel.org, regressions@lists.linux.dev, 
+	gregkh@linuxfoundation.org, sashal@kernel.org, yangfeng@kylinos.cn, 
+	andrii@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+Aya's integration tests started failing on 6.12.122 on both amd64
+and arm64. They passed on 6.12.121.
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+Loading a uprobe program now fails with:
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
+    7: (85) call bpf_perf_event_read_value#55
+    program of this type cannot use helper bpf_perf_event_read_value#55
 
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
----
- drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+182d92b1cad2 ("bpf: Streamline allowed helpers between tracing and
+base sets") removes BPF_FUNC_perf_event_read_value from
+bpf_tracing_func_proto(). Upstream, ae0a457f5d33 ("bpf: Make
+perf_event_read_output accessible in all program types.") had
+already added it to bpf_base_func_proto(), but that commit is
+missing from 6.12.y.
 
-diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
-fan.c
-index f41fe7587f81..c8686bbd10f2 100644
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -937,7 +937,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_devi=
-ce *pdev)
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	u32 output_freq;
- 	int ret;
- 	u32 i;
-@@ -998,13 +997,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_de=
-vice *pdev)
- 	}
-=20
- 	for (i =3D 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
-+
- 		spin_lock_init(&data->fan_lock[i]);
-=20
- 		data->fan_irq[i] =3D platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
-=20
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name =3D devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret =3D devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret)
+Could you please backport ae0a457f5d33 to 6.12.y?
+
+#regzbot introduced: v6.12.121..v6.12.122
