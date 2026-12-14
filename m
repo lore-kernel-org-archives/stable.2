@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239273;
-	b=acg1gokvfO1GmCeJ+FsZeTcQ1BiOQJzuiJUO1ek2jLCb0UyNWzXVt5lTMwq85Zah/yPa
-	 U9XJ9oVocKrJXnchMxoO7McnTcBdkk3/rkci/I3zTupBRI6ViJgC3pPEEzF1KvzN1yHu+
-	 3qNDMQ2hmpBLf44KrclPlhWVH/x4Nb2x7MWQbCf/a+HpSxOS13JpM4I9l29iZyRbInbjP
-	 jAZbefkqpunMRxYaWq7lWetgtNu8l01D5kyYZtQsYgVhX3/PxxbmUVMUrqF/oyR2u0dL8
-	 mWYncY2P53poyVKWd7vxpzDPchn6dkcrrfZFD479X87591Cp0LYx5sxuskcIR0mFSyw==
+	b=w396LWaSRTwBM496Q26It0kgdlNr1XrupNM9fidonErSbney7J9q8yYd5/hledzbnTmB
+	 fuNLBoCaFoVIXp0kxsNmXP1sE4P1+2DafWxO116u+DttB6RDaP3dIWgU3t9Qlrlm3hoC2
+	 kohAGx745Joi/9rzAxFI40mU3el7WZ2lH5ehiTvtK9UwEdzmLmQHmKtxs2/4APKhqpKSL
+	 SE2rqR4bnSMw3FIH9Z04jNR+fV8diYiXN4yNkWus6T10BWE9P7X0UOQrX/x/gLK/6qXYU
+	 98N13fj5cSAS9hen4BnlnmrfbxV3DvHPYek6QK1zejtT5rA4pDiP/G6uCqyXKL5wnLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OBR30U5UyrRz+7wOBv+9Se44mAklOxW2jvwNPy+en2c=;
-	b=pK4xyeB45oulysrzzQdfpZEsZ+nC6R07f+RmZDZeFInp37DMs28lLwDOl8w+nWqNOqCz
-	 lkYJfLGD5DIsStdk1MyPpfCfwRxWGEuXUZJzwBUyOmNlRBEIvaHlMRJQGk5orEajJKujF
-	 UiTdlCHzCHKtCw50LhwcGg1Snjk5iQiqQWjjOkbmuHpOw5/LV+G3sEQId8PbUNUL4K4WS
-	 Eu6Ei+3tBupjcTbso57blnPiCMcomjrU7ZySNEOR+R9VbJCrFU5SdY4EXrizMK4+PAt+I
-	 1UwIAz70/bodhomtGrY/f8PWqaz4ga3tES/m/EIRe0qcx/8QYazLAMISAKlMx+hs0hQ==
+	bh=B5g0BHsu6xLTnZ9lgxk0z0lcGuqZcboe8Dkk24QorI4=;
+	b=TPoJUyh3B0q90EOblkYLfP836sAz6BaQ4nyou/LNgwSlViFEtLI3DJpMTZkgGZUT8Tim
+	 J15b+U4x0a2bRInnHe+ZM+OUGhuH+DbfIwNr5pn4Tml2SGDKHlE0PwDqSd23eoQevqByp
+	 d1TmwYs5eB8GtspbtGrWd85N++hUkuC95ulEVg/8raVNg1hP1uRHs05JxX4e5t1Ex3COA
+	 y6zFd9FU2nw7XokxgycJweHx1pl5mwZs/OlYRHNLbRrZSDoAhSCR96quoKgG6d3Zto3Cg
+	 8goLTN90O4kml7a42TWHBCNm5r8rL4ocx2e9WmaDNBluM6z7I8VXTFuwpQkL2BphZ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlpKKVBP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlmTIb1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E731360A2624;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0133560A2629;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlpKKVBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8621F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGlmTIb1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CCE1F0156E;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239272;
-	bh=OBR30U5UyrRz+7wOBv+9Se44mAklOxW2jvwNPy+en2c=;
+	bh=B5g0BHsu6xLTnZ9lgxk0z0lcGuqZcboe8Dkk24QorI4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AlpKKVBP3GWYL9mqYBttP+oUzVDeof+s/nQkBwzzDh3KA43q9iatrWFVrdiwTpCnl
-	 gJWZlB4LAWMWPQAlb0Q90UnlrnLZQ/suSERsplkna1EiOlZHfER5yj6po6YwPBS2B1
-	 ZarV+6zWJ7vRvZEMFUDiCoUC7RyR7oBdwfhcrEcbBfcGJ5DVO+vCbTwj705+Wj/mxy
-	 LVbZTrcAlHkYCbl2jZDlxkwgZO3as1gmVLtTkIjAqeI2bzG5a+fGXof8lb73G9ST0x
-	 BE4gHCGZA68bYisyj2k1ESBxaVIQ6dXR4qzenon7Jf4IssqbUN3uFNPw0Lm7XGyM3v
-	 rfNgCzEbF62VA==
-Date: Mon, 14 Dec 2026 10:07:49 +0100
+	b=LGlmTIb1V90A8qGr2/emiJfXxOL1BCGn+mmlvfkwfR47G3+Gudy5HZw262HIJein1
+	 Pdq9n6TfenD/fGyp8FuOBky4rOm99ST/m9f42C+I7WHwxU0y6oWYS1GzRj4Dln+wry
+	 G/rL7mjFws/oTBky64HShr0KguJc+uQQ9flq9S14epwk9AYRzvchk7uGlNYlGr93SB
+	 F52dMb6+S8kn6k/jJj8b6tT5ROwYqhCk5t1Kwn9l63Loqff6l8P558YdnHfR3l/bLE
+	 CdfOI2wltxIFvchMH0iw3bcGrJ/Ish6sAB7PWb5ZNLdVMEpfAL9sFPENc1Xc/6wKla
+	 5N469QNt4zCHQ==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, 
-	Icenowy Zheng <zhengxingda@iscas.ac.cn>, linux-kernel@vger.kernel.org, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH] drm/verisilicon: request the DC IRQ after vblank
- initialization
-Message-ID: <20261214-demonic-rhino-of-honor-bb12f2@quoll>
-References: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
+Cc: netdev@vger.kernel.org, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org, 
+	"David S . Miller" <davem@davemloft.net>, stable@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	linux-kernel@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: Re: [PATCH net] ice: add the NAPI instances before registering the
+ netdev
+Message-ID: <20261214-neon-yak-of-diversity-2d0bee@quoll>
+References: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,35 +62,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:02 +0800, Yuanfu Xie wrote:
-> vs_dc_probe() requests the display interrupt before vs_drm_initialize()
-> assigns dc->drm_dev and creates the CRTCs.  A VSYNC interrupt left active
-> by the bootloader runs vs_dc_irq_handler() in that window, and
-> vs_drm_handle_irq() dereferences the still-NULL dc->drm_dev.
+On Mon, 14 Dec 2026 16:28:49 +0800, Yuanfu Xie wrote:
+> ice_load() registers the netdev and only then calls ice_napi_add();
+> ice_sf_cfg_netdev() does the same for subfunction netdevs.  Once
+> register_netdev() returns, user space can open the device: ice_open()
+> then consumes q_vector->napi while napi->config, napi->dev and
+> NAPI_STATE_SCHED are still unset, which ends in a NULL dereference in
+> the XPS path, then in libeth, then in the napi_enable() BUG_ON.
 > 
-> Pass the IRQ into vs_drm_initialize() and request it after
-> drm_vblank_init() and drm_mode_config_reset(), but before
-> drm_dev_register() and drm_client_setup(), so dc->drm_dev and the CRTCs
-> are ready before the handler can run while vblank interrupts remain
-> available for initial client modesets.
+> Move ice_napi_add() ahead of register_netdev() in both paths;
+> free_netdev() on the failure paths releases the NAPIs again.
 > 
-> Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+> Found by static analysis; compile-tested only (no runtime test on
+> hardware).
+> 
+> Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
+> Fixes: 8f9b681adb44 ("ice: implement netdev for subfunction")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Compile-tested on v7.4-rc6 (292ac9b693fa) with the default flags and
-> with W=1: no new warnings.  checkpatch.pl --strict is clean.  No runtime
+> Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+> W=1, before and after the change: no new compile warnings; the modpost
+> unresolved-symbol warnings from the missing LIBETH/LIBIE/PACKING/PLDMFW/
+> DPLL libraries are identical before and after.  The patch applies cleanly
+> to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.  No runtime
 > test was possible.
 > 
->  drivers/gpu/drm/verisilicon/vs_dc.c  | 11 ++---------
->  drivers/gpu/drm/verisilicon/vs_dc.h  |  3 +++
->  drivers/gpu/drm/verisilicon/vs_drm.c | 10 +++++++++-
->  drivers/gpu/drm/verisilicon/vs_drm.h |  2 +-
->  4 files changed, 15 insertions(+), 11 deletions(-)
+>  drivers/net/ethernet/intel/ice/ice_main.c   | 4 ++--
+>  drivers/net/ethernet/intel/ice/ice_sf_eth.c | 4 ++--
+>  2 files changed, 4 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
