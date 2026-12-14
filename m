@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214655;
-	b=N/CHAeXxg6iVhnJCKYsm9xR743mVGns69HXhBEUGNzNYO601tMUmGC1T97HpmBqafw7R
-	 eUwOBnMd9XbAPVgxaFpDSve+ywagb2c7GMfVo4zTMv4ehOHkrq13y3TTzJpmREBZF8AwQ
-	 tBwBrMEzBhoT/3NtNvSGco2KYFLPNK62Kf/EfzKCpOl97gW8G3i0t7auY/FFbjT15nkUC
-	 qwbOP8oGuetgMXYlN54YjkK5FqI+gMH0DEhLQrSdtdh+3Zz2vSFOGGgatSLafUWn+nwt4
-	 gLAkEDrilE6Bh/aAoFMHp40zHqrPN3MXjNz66pGyclmBz2LKMjF3VTU+Zn5OuoMexeg==
+	t=1797214787;
+	b=zHhcdHSw0NCTLXfNQQKJK0V07rmZyZeCpJiCK2noI63eBz3jJhTQS9HnfVnwK+pT7R0R
+	 ZG4S6pHLUM2/v8ejHISfQrG92+asklGWku9QQ5uroHNV0w9y5LPY8eRHdqY4NtNT5gB18
+	 rXkowACC2dxb7CcUBFFapO2KjxSK37xjiRo5qgrp/xe8sYyivX9BcJwUU22boBqotkbSc
+	 fC5nmYEGSs3qoCjStH0TG/UUigfNGthE1C7kZLe6cB8/ZciLYW8F9uiCEpUy5KnXx7gew
+	 cHt9ufUDGNur69boMzDhwbUffWsZiItPYnNAXEvJw3KMLQh4J08QuPmFAXd8sXJfsoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214655;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=+sDPnO2g6CehuwDjgS/Q/rC/NlvV+eFDFtdR9UasBqE=;
-	b=QR5kTBt8RNTYf3mpb1Z27yQfwRTDcqbwmhXHFp96cZib56errid3o3OyuYbhajLySUE9
-	 zVOCZwc6eK8L9xlpQG2LUx4DcS+rIWfJ2ofvJlkUhOdmCGcNwgwmt69DaWOHIEgURC97y
-	 pvnXfiwlh0uSe7aH8kHLDVi9nwhWV9s6wdDrhcJtEVKr60VJCypPgWdrWM2wGANQ3FCHW
-	 p9AKW42wrgPQON+vIm2+EOXkwEUZ0+p/4I3DSXTfYX66grADIVDD4v71gSRn59UgCsFBE
-	 9UCLZC9i90+ntSTInlhfVmkaBkFx0fZMzKGW/Ippu9nF6jZGmLMT5Qoj1ojO5AeAA6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
+	b=uXT3+ShIzfTIOlgFVOLGwuQHv+GjPBuH7HT1Xq3wsNjT3C+I6RWs9o7tw0rAMzWFu6m5
+	 FznESu/gJfarHdlsE5j2kcdnyP3UK4kzKtHBRaDoWlOmVMb7QWcmBcdH1fgmtrAmw4jut
+	 Wc92YNL4lRmRiTIZlMjaJkRN7n5Y2II+UC22lyBm3Pu9MRQRtOMOFBcfprp4IzQLtvc+x
+	 kxAw8Xa8lQ+fdMyqcVlHZ3kR2b4Nzm+6k287ZIUFOp/pVaQFKSXzl7J1dd4oWkJZLbCS+
+	 i8NgEobLb+3o0PrpCwyMjMhHN9n7uwRNDn66gUxj98mjDPSz/jRb2w/E7UJE7MBGppQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=daHMkBZp;
-	arc=none smtp.remote-ip=54.204.34.129
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe3OhVSn;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4956E606A699;
-	Mon, 14 Dec 2026 02:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4956E606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757DE606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 02:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757DE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=daHMkBZp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797214152;
-	bh=+sDPnO2g6CehuwDjgS/Q/rC/NlvV+eFDFtdR9UasBqE=;
-	h=From:To:Subject:Date:Message-Id:MIME-Version;
-	b=daHMkBZpHJtOUJXPJEvJgmGsWcRCX3gM+zOWpkyFgUCrYVE4DpBwmLUeWJ2z9tm7T
-	 MHByN9eplL/ruttwzPEQyV7wsi2x326zZY8NBTcSWsLjj3DDGtgd0Mh5oH1ORmSw+c
-	 DZif9haCJYyWNAwqeatv3DJSlgTxsD23r2Pahuj8=
-X-QQ-mid: zesmtpgz5t1797214149tafa021d5
-X-QQ-Originating-IP: rE9rLOzvkdrHec+LCkLia9WU7g/LqgBc+1Habb0wUGI=
-Received: from localhost.localdomain ( [124.126.19.250])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 14 Dec 2026 10:09:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 8427507612536534271
-From: xuehaolin@uniontech.com
-To: aahringo@redhat.com,
-	teigland@redhat.com
-Cc: gfs2@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe3OhVSn
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386c336eab8so2725087eec.0
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 18:19:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797214786; x=1797819586; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
+        b=qe3OhVSnPdBfElZlqBdFOn/O4C7FhjNWnYDDKZSsGk40+406OqhNjJUyNF5z6gLgaM
+         0ENXodULnic242Wd7S0b9LIJ9sVHG7OqjKyL11ZWGGSzkXyELWUTOUVfjbIWpOdRDYxn
+         aZniqftZxLy4/5fHRSQLfFN4HR0BImUB+KM764WVlkh7nfthmCsBd3kll9VL3tEIRGbW
+         am1qOHf/pZT4lweDNonECNpru92X0C737jSqTYSWMaVlRHGHw1xDLWzXgxuCsayKsIxV
+         9w2NAc2Q9VvQqgHfpb90CBj8nPpJSuJC1+P0M2s0qBTNXdcaw8u7Vs7q92NEaDAUxGo2
+         7ukA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214786; x=1797819586;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=efcofG7wpTJ1rcOwTJIh9X9UbVBrA15uoPXVv/AVAdc=;
+        b=l6tt18nPQm7/W4keQYtdxT0Z2k8vTs9fN32j+53SyrXdZ8trFZnaDj2dOE/BUaHQtg
+         b7pIGBMRhnogiBAI6Evf7WYaZCgQhfZ+kgzrzBF3XzQs4g95fapt2Ac9N2VE/S91MeWy
+         n4NjlGJItEToxURiwBTOXJQs5Yvm9JAUq5C1XixSVSJPHJ7pt9IBGXKqyXRNuSqeX6mR
+         DlrS3HQgGfAC4QeUjBS1Cg5o1GjdcsEtG0HVj7cvvj44ZpJ8j6cANpq8xlHjwGAxF0IU
+         1fsE82IqmsUrCDZb1+5kL+YVHWQcoFOxtFcrMQPT/xQhz6YNyaohNgKfJ+vJKvO2foY5
+         cxLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGR8hm267WeXbpdBqTp5ljZAoyhhSqjBzjafZboTqRXpxJVMKFvERXsRYmfaR7WAbeQjLZaoWI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9u4YaaC2hPOF2wHyzKtKUZUbpYs0rmE9obezu/aEPGUP89GW2z
+	Qal5QzeX3mkcIg8/9Cfs5FYuh5cX/PSFslAz6L2/91g6+DSTv4GoE7qr
+X-Gm-Gg: AZFdTZf1YiviqPLVZ4e9ktVN5AO+9+JEdPHILmYuRIbeV/5MeMu4Q0XawaP8kcwTXA5
+	34eVe3kye32h0QOjveVA1k9hmNEXxEASxRZQ/rqa46NN9OBb1aMp99vRqIsCX6VS6ORdyoeqCBt
+	DVVmSbcQr8EUuke3uKWU+wLAHih4UClSLcea0msuEVYDQaX7ZubBUxKh49B7z6tlUZYjvGkRV+X
+	CXoHmY3SxtreD2zJNUF+BvOjqYD0NcT5czaZbgHFH3v4BQelQekVvqsFfSGu/2IM2BFLQoQBgSC
+	F2PHmtwwnn2yQcZNzumr53l63xLdaQhK5W6lUUckpEQuVKJbrj5TGb0ySz4WA6cPzoGNSXy4+ci
+	wlQ/0Vr9ga2w5QH9eAgFhagoeOzsAyCGdPOfG9ro5c+YLOaMZPoLz8iHlfJ1/ahvW6BC3qD8xK1
+	r1GUc0xIGe627rJK3yxB6CjJu+cq+u7T3mUIxrhsZsHxB1938T5p4dlbYjUj21C8hcY1nhWPxVD
+	7TSDdZmgJXM/wbUuBBcJgBjjjsWBgg3nX2+DrpmFmAbz7jgigyH7fh0kmJVJ8I7fa6Gh5sQy4Jj
+	CW3Wr+lPSBAKIjf2mH9xLox4/a8n9I8Dh/+I1DtoSZdrB45WiHDHr6K6Z0BQQmF9gzxikJJpAAA
+	wyzOecvVE6DQm03bC0PKWL0e3buJFVyAtnoZ9YFLw6mcyxQ==
+X-Received: by 2002:a05:7300:f40c:b0:386:ab85:a011 with SMTP id 5a478bee46e88-389f49738cbmr5229742eec.27.1797214786363;
+        Sun, 13 Dec 2026 18:19:46 -0800 (PST)
+Received: from 135vml.. ([121.152.194.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7289021sm22807185eec.2.2026.12.13.18.19.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:19:45 -0800 (PST)
+From: James Kim <james010kim@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matt Porter <mporter@kernel.crashing.org>,
+	Alexandre Bounine <alex.bou9@gmail.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 3/3] dlm: change _dlm_master_lookup() len to unsigned int
-Date: Mon, 14 Dec 2026 10:08:49 +0800
-Message-Id: <20261214020849.550590-4-xuehaolin@uniontech.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <20261207020409.1423117-1-xuehaolin@uniontech.com>
-References: <20261207020409.1423117-1-xuehaolin@uniontech.com>
+	stable@vger.kernel.org,
+	James Kim <james010kim@gmail.com>
+Subject: [PATCH] rapidio: mport_cdev: fix use-after-free on failed RIO_MAP_INBOUND
+Date: Mon, 14 Dec 2026 11:19:35 +0900
+Message-Id: <20261214021935.1451944-1-james010kim@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,94 +101,102 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: OQhZ3T0tjf0aYNvHv3TBsBkXSaD5ZhIPeeHOpR8FeuaDaAjI+FtRE+/e
-	kadrEvdMeBKWoMsuG8zLKDelOSAFm7BRWtsgDXwL/1KZ0fSAQcidT4dLyQ49zgvYMDwOXPU
-	ienlB06NjQDdjD3m85t3ktS2OraQeVG/P/F2XWWbUwUOJIkE0J4+AvdhfvUoEbwL8BPE8gd
-	8T33y8vngg69gZzn0Y0gaMV7FxqJCtgQHbKVd+NdO0XdIZq3J8mWH2WvdCDErbjYIe3tkgV
-	zbV7SxofONSv8JFv5848rzj5nL26oc2myiisDJchnBVlNlIH1rTkiAJEcHMi6q1TkNFDo0l
-	ldWqD3FKRwwrFZUddSzbP0/prnO17rv2VJCfyAgJx8ilBJyT6ovuOs3p8KhOms28RuJqEbn
-	ky04ZAawuS5lJ5McqZhgXrnX1PipzTWTr4NwTQCiY7YyY9htF5rwbyZzkgJqB2dKC1T7FMc
-	PedTeDMyJno6KzrJn0uiCwBcAVdiPRTQITU5+OU2HDiau9h8RxjI6HZrRcLNcKDcInsya83
-	cmnumPNBUgs+8ZtRKu50x0mbQj1DlU88cuW04bXAXnpG49+SQbjExEcAu1OeOH6NK0CzkBI
-	jciArIDDGpqozx7DxAnEVrWgNaUZ1BCoF+xRNd0E+9TZwMYFdxtuNrjwxsKAqzBTBB+IdD7
-	eJT843dIU4gUCmpL8ptBgdAccPVzU55nP/rhAYs5w2/mxyetXqTaBIaBKsQucZcPQmzxP+k
-	rmYXQLHJIfi9BwLFS6xWL7gY6mnhjIHzSSrBpSOqGAXquL7aB+W0j3s5outInL250YYY9W/
-	Hcgh4IFKljwtPApz2DSRnyVdAQumfA7fRNxuEIeO7dvpsATcluXlpO1Yoiw/ScFWoe6JVYY
-	9WDYN6Fv+P8rbz8OYOc9R2Bs/wOZhoosMrS3iNwawiahH6C0x9Ye+V2khEVcgM4EkxKBTew
-	UqNMr+5G6F6sRnXcVMKUy7/iJ51fFTchvjTWkArd6cyjYWThGBzObef4Jx5fo2EDWIsFx9i
-	taDZGptOIrL7C93GhFs15o4c2r5sFe0w4w7PUxdPsTvwr+7uzbSlHNF/WJxXQ=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 
-From: xuehaolin <xuehaolin@uniontech.com>
+rio_mport_get_inbound_mapping() returns 0 both when it creates a new
+mapping and when it finds an existing one with the same RapidIO address
+and size.  In the second case the existing mapping is returned without
+taking a reference.
 
-The len parameter of _dlm_master_lookup() is derived from
-le16_to_cpu(rc_in->rc_header.h_length) - sizeof(struct dlm_rcom)
-in receive_rcom_lookup().  If a short rcom message bypasses the
-midcomms length check, this subtraction produces a negative value
-(int), which passes the existing "len > DLM_RESNAME_MAXLEN" signed
-comparison and reaches jhash() as an approximately 4 GB unsigned
-length, triggering an out-of-bounds read.
+When copy_to_user() fails in rio_mport_map_inbound(), the error path
+wants to delete the mapping "if it was created by this request", but it
+tests mapping->filp == filp instead.  That is also true for an existing
+mapping which the same file created earlier, so the error path drops the
+owner's reference of a mapping that userspace still holds a handle for,
+and leaves map->filp set.  A later RIO_UNMAP_INBOUND on that handle
+still matches and drops a reference the caller no longer owns:
 
-Change the len parameter of _dlm_master_lookup() and the public
-dlm_master_lookup() wrapper to unsigned int, and update the
-declaration in lock.h accordingly.  A negative value cast to
-unsigned int becomes a large positive number, which is caught by
-the existing "len > DLM_RESNAME_MAXLEN" check without needing an
-explicit "len < 0" guard.
+  RIO_MAP_INBOUND    kref_init()                      ref = 1
+  mmap()             mport_mm_open() -> kref_get()    ref = 2
+  RIO_MAP_INBOUND    same rio_addr/length,
+                     copy_to_user() fails
+                       kref_put()                     ref = 1
+  RIO_UNMAP_INBOUND  kref_put()                       ref = 0
+                       mport_release_mapping()
+                         dma_free_coherent()
+                         kfree(map)
+  munmap()           mport_mm_close()
+                       map->md                        <-- use-after-free
 
-Suggested-by: Alexander Aring <aahringo@redhat.com>
-Found by an internal automated security research pipeline (static
-analysis scan with automated triage and audit).  The fix was drafted
-within the same pipeline and is submitted after review by the human
-signer.  Reproduction was confirmed on a test VM with a kernel module
-demonstrating the out-of-bounds read.
+Userspace can make the second request fail on purpose by passing the
+argument in a read-only page: copy_from_user() succeeds and
+copy_to_user() does not.
 
-Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
+Make rio_mport_get_inbound_mapping() return 1 when an existing mapping
+is reused, and only undo the mapping in the error path when this request
+created it.  Clear map->filp before dropping the owner's reference
+there, as every other owner put in this driver does.
+
+This is the same ownership pattern as the RIO_FREE_DMA fix [1].  It was
+found by auditing the remaining kref_put() callers of the driver; the
+analysis, the change and this description were drafted with the help of
+the Claude coding assistant (Anthropic).
+
+Compile-tested only (x86_64 defconfig with CONFIG_RAPIDIO_MPORT_CDEV=y,
+W=1).  No RapidIO hardware was available, so the sequence above has not
+been run against a live mport device.
+
+Link: https://lore.kernel.org/20261207090027.619224-1-james010kim@gmail.com [1]
+Fixes: e8de370188d0 ("rapidio: add mport char device driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: xuehaolin <xuehaolin@uniontech.com>
+Signed-off-by: James Kim <james010kim@gmail.com>
 ---
- fs/dlm/lock.c | 4 ++--
- fs/dlm/lock.h | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ drivers/rapidio/devices/rio_mport_cdev.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e171bab7..544bfcacec27 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -1263,7 +1263,7 @@ static void __dlm_master_lookup(struct dlm_ls *ls, struct dlm_rsb *r, int our_no
-  */
- 
- static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
--			      int len, unsigned int flags, int *r_nodeid, int *result)
-+			      unsigned int len, unsigned int flags, int *r_nodeid, int *result)
- {
- 	struct dlm_rsb *r = NULL;
- 	uint32_t hash;
-@@ -1397,7 +1397,7 @@ static int _dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *na
+diff --git a/drivers/rapidio/devices/rio_mport_cdev.c b/drivers/rapidio/devices/rio_mport_cdev.c
+index 40d2953a9a7f..ae5187b2ddf4 100644
+--- a/drivers/rapidio/devices/rio_mport_cdev.c
++++ b/drivers/rapidio/devices/rio_mport_cdev.c
+@@ -1230,6 +1230,10 @@ rio_mport_create_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 	return ret;
  }
  
- int dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
--		      int len, unsigned int flags, int *r_nodeid, int *result)
-+		      unsigned int len, unsigned int flags, int *r_nodeid, int *result)
- {
- 	int rv;
- 	rcu_read_lock();
-diff --git a/fs/dlm/lock.h b/fs/dlm/lock.h
-index c75975937331..7a6bc77e107e 100644
---- a/fs/dlm/lock.h
-+++ b/fs/dlm/lock.h
-@@ -29,7 +29,7 @@ void dlm_rsb_scan(struct timer_list *timer);
- void resume_scan_timer(struct dlm_ls *ls);
++/*
++ * Returns 0 if a new mapping was created, 1 if an existing mapping with the
++ * same RapidIO address and size is reused, or a negative error code.
++ */
+ static int
+ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 			      u64 raddr, u64 size,
+@@ -1248,7 +1252,7 @@ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 		if (raddr == map->rio_addr && size == map->size) {
+ 			/* allow exact match only */
+ 			*mapping = map;
+-			err = 0;
++			err = 1;
+ 			break;
+ 		} else if (raddr < (map->rio_addr + map->size - 1) &&
+ 			   (raddr + size) > map->rio_addr) {
+@@ -1282,7 +1286,7 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
  
- int dlm_master_lookup(struct dlm_ls *ls, int from_nodeid, const char *name,
--		      int len, unsigned int flags, int *r_nodeid, int *result);
-+		      unsigned int len, unsigned int flags, int *r_nodeid, int *result);
+ 	ret = rio_mport_get_inbound_mapping(md, filp, map.rio_addr,
+ 					    map.length, &mapping);
+-	if (ret)
++	if (ret < 0)
+ 		return ret;
  
- int dlm_search_rsb_tree(struct rhashtable *rhash, const void *name,
- 			unsigned int len, struct dlm_rsb **r_ret);
+ 	map.handle = mapping->phys_addr;
+@@ -1290,8 +1294,9 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
+ 
+ 	if (unlikely(copy_to_user(arg, &map, sizeof(map)))) {
+ 		/* Delete mapping if it was created by this request */
+-		if (ret == 0 && mapping->filp == filp) {
++		if (ret == 0) {
+ 			mutex_lock(&md->buf_mutex);
++			mapping->filp = NULL;
+ 			kref_put(&mapping->ref, mport_release_mapping);
+ 			mutex_unlock(&md->buf_mutex);
+ 		}
 -- 
-2.43.0
+2.34.1
 
