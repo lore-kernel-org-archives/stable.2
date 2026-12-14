@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254830;
-	b=PtfebesLffvPG9NLkSbZlieADQ/rhIOX1j/Weew/dJ3gjWavOQbceN1f5Ve90aRqMg5A
-	 SMi0G9PAHv1WYhMDjeW17Oaz37FsP1qDouHdjvAYc/xA2XNWaisi8M2yG/MWKikafA6cm
-	 ssRyAxWaL2TgyqaHAO9diJZ6wDiEfdGkkXYZAZmADycC/xMY4jW/Ra/Bz8fEmo5UHKtlL
-	 QxaEQAz9c13Kt+R0zZCb5amQ0DWDIrJN71qEq1YVeO1avOi9O4AKv7gN9+RzVlAQxDKsg
-	 foD/OKo4GDWRLaBi7eWU1l9gq1a+D69v6/JP8eVOed2gWMxOg7n9QlgecnM9oWmiWYg==
+	t=1797254871;
+	b=xBOD8m4ZB8Eb/RDm8+KaDOcC0XOE9xN1GhYsKO5lVvWYHj/ZvvGglgt9oDYfh7KOD3v4
+	 /Nlo8O9b0HF3xsEHq9+N4QZmF0R97ulFEgWVZJ5qM7vZ283reQDzQBpTWoEMtxCnEyOl4
+	 IIDj1UTUMNKpPjw2I7sCWcu0vXo3A2Nnx9NYNPoY9PC6p/X1WdoEojNUzEdDgQUGEqzl8
+	 OSQs6cexq56NZCv/LjqTZnXRF4mfAfJke8/EjCUCuPZSJY8FHIsOXHYNm54wZF85vunkt
+	 7dt+5LbbCpyJFPRWdEfaE3BZEyLXQ+3r/kE2oPzLcqiQsu0tzPSJ07KRksickWFbsXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254871;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mCKRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=;
-	b=MNwh0VoQeW1lUb3G4+KOszlLLPBYwGfmetBTELlCLw8wEP9f0qbl7lsY5l927FKDnVuh
-	 /3e8o/s89ZUMiVzyjHCDsb6w7ZmuysTh4Ks9qGeexjTRhpkP3J2lJuOC5MMmFiaxVCxA3
-	 7BiUbDd7r3O5ZVKSc6rpi/OZo3UePI+SgQYV3bnRX1cVkiUJ6v37tgvHj9bzLgXbwX9aG
-	 HtK+4yLp06f6a5efT85WIvQ+xYlDd2Ubsk2QY2mx8mT/FVt6kcDmkKTi0CDXdACwSFjZW
-	 TfyL/JAxP//qnpwfQBoPF0DGr9dJVZ2HGuWghD3yTuTLI7zXGefkHvXVwlAF0keHcfA==
+	bh=W1mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=;
+	b=pWM1AFs3sdaxOKbsID/0nV+qwsT1bRa5Can42cz2g5H3K5ulOl2Mdc8NNR+XBF8rouEY
+	 2mLClhYVoD7UfFOegD9lUBTFhRViK1SeJu+kbQrEcEIXIx2uogdLuZ1F6hdPPFveZTj+N
+	 JG9C11aHy2cYzocExOQtgmGmYm5e2irhQaBWjj8MPU6Ne34blW7lMFuxoRTV1kuJ0s9Dk
+	 4cCQ3D7e3SYKF4bhTKP7HPNwO7VbVGFewBZof+vYwViXGgX3g/Bw1uVIA3HObAWZJDv2J
+	 TIoYyORvWxewlqFC1nc/nN1vyvtRPgpIwnx/4OHJwL7msRVrmGpR5zzjiLaAXqM2fkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="PWmhZ0/6";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42203606A31D;
-	Mon, 14 Dec 2026 13:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42203606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D8A606A31D;
+	Mon, 14 Dec 2026 13:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D8A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PWmhZ0/6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mC
-	KRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=; b=BWz7dp4Xx+dKC/JenY
-	MyEX//1nsQ00x2yRQjx8Teny/5kVtfYc70Q2ywYHTgiCyQk4AsUu50UA699/46Xt
-	d1CSJiGQAiCEsZ1jDYumwy7QzplKZcyU/ECEVwgplVoXUmWZWBJQw3X7SONPtlDn
-	nw1/lzlK34QdSVrs8NxDUN0Q4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=W1
+	mkk38MEP3WIwplCoe65K9rWekAXtFTdsXbSt3aybI=; b=PWmhZ0/6Ppc2VoufDf
+	6CXalSLSLf+FnkB0TbaDsX3S0NlFhLa3jUmdzHHzIwcHEqz7GmRbBxSwKqFXeKdR
+	LerZfhROQYRMH5DptI0JyWTXmO98sxmG3biMmZK8JFzMTH7UA9ITCUZOMUo8SDpo
+	TS8HAd0bXSI14dcUpv93Robcg=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDX_6WZ7h9rRxPiOg--.37400S2;
-	Mon, 14 Dec 2026 21:26:49 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDXv7+z7h9rAmSWOA--.30893S2;
+	Mon, 14 Dec 2026 21:27:15 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
-	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
 	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
 	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: cancel bad page works before releasing virt RAS data
-Date: Mon, 14 Dec 2026 21:26:47 +0800
-Message-ID: <20261214132647.227888-1-zihengw03@163.com>
+Subject: [PATCH] drm/exynos: mixer: do not free devm-allocated ctx in mixer_bind()
+Date: Mon, 14 Dec 2026 21:27:15 +0800
+Message-ID: <20261214132715.227905-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,69 +70,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDX_6WZ7h9rRxPiOg--.37400S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw48Cw4kXFWftryDKr45ZFb_yoW5Xw1fpr
-	Z5Xr98A3y8ZFyqgrnrua18Zr1xJrnrWr4xtw4Uuayagw13XF13tw1ktw1FqF9akrW7uF47
-	trZIqFWUZFyvvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jt6p9UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hmE1Gsf7pmJ1wAA36
+X-CM-TRANSID:_____wDXv7+z7h9rAmSWOA--.30893S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrW3tw1DCr45Cw18Jr15XFb_yoW8AF13pr
+	WxCFW5C3y0q3y0qFyjy3WIyFy3J3WxCFZ2g3s3C3s3ur1Yvr1Yyw1FkFy2v3W5Cr97Xr17
+	AF4kJry3Aw15CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jG38nUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RSL22sf7rQbQwAA3f
 
-On SR-IOV VFs, mailbox interrupt handlers schedule
-virt->req_bad_pages_work and virt->handle_bad_pages_work onto the global
-system workqueue. In particular, handle_bad_pages_work invokes
-amdgpu_virt_fini_data_exchange() and amdgpu_virt_init_data_exchange(),
-which reads and updates virt->virt_eh_data and schedules
-virt->vf2pf_work, while req_bad_pages_work invokes
-amdgpu_virt_fini_data_exchange() and amdgpu_virt_request_bad_pages().
+In mixer_bind(), ctx->planes[] are registered with the DRM device via
+exynos_plane_init() before exynos_drm_crtc_create() is called. When
+exynos_drm_crtc_create() fails, mixer_bind() jumps to free_ctx and calls
+devm_kfree(dev, ctx).
 
-During teardown, amdgpu_device_ip_fini() calls
-amdgpu_virt_release_ras_err_handler_data() to free virt->virt_eh_data
-without canceling either work item first, allowing a concurrently running
-handle_bad_pages_work item to dereference freed virt_eh_data or re-arm
-vf2pf_work after amdgpu_device_fini_hw() already ran
-amdgpu_virt_fini_data_exchange().
+However, ctx is allocated in mixer_probe() and stored as driver data,
+while ctx->planes[].base remain linked into drm_dev->mode_config.plane_list
+until drm_mode_config_cleanup() runs during bind unwind, causing
+use-after-free in drm_mode_config_cleanup().
 
-Cancel both bad-page work items and drain virt->vf2pf_work synchronously
-before clearing ras_init_done and reading virt->virt_eh_data so an
-in-flight handle_bad_pages_work cannot allocate a replacement
-virt_eh_data while teardown is waiting.
+Match sibling Exynos drivers (such as exynos_drm_vidi.c) by dropping the
+devm_kfree(dev, ctx) error block and returning PTR_ERR(ctx->crtc) directly.
 
 Compile-tested only on x86_64.
 
-Fixes: 5da3d8820dd3 ("drm/amdgpu: Implement Runtime Bad Page query for VFs")
+Fixes: 93bca243ec96 ("drm/exynos: remove struct exynos_drm_manager")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Note for stable backports prior to d2fa0ec6e0ae ("drm/amdgpu: refactor bad_page_work for corner case handling"):
-  cancel virt->bad_pages_work instead of req_bad_pages_work and handle_bad_pages_work.
- drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/exynos/exynos_mixer.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-index 21a935d9d32d..100e9303287a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-@@ -436,9 +436,19 @@ static void amdgpu_virt_ras_release_bp(struct amdgpu_device *adev)
- void amdgpu_virt_release_ras_err_handler_data(struct amdgpu_device *adev)
- {
- 	struct amdgpu_virt *virt = &adev->virt;
--	struct amdgpu_virt_ras_err_handler_data *data = virt->virt_eh_data;
-+	struct amdgpu_virt_ras_err_handler_data *data;
-+
-+	if (virt->req_bad_pages_work.func)
-+		cancel_work_sync(&virt->req_bad_pages_work);
-+	if (virt->handle_bad_pages_work.func)
-+		cancel_work_sync(&virt->handle_bad_pages_work);
-+	if (virt->vf2pf_work.work.func) {
-+		cancel_delayed_work_sync(&virt->vf2pf_work);
-+		virt->vf2pf_update_interval_ms = 0;
-+	}
+diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
+index 9b210ff7449f..7c59de2c887a 100644
+--- a/drivers/gpu/drm/exynos/exynos_mixer.c
++++ b/drivers/gpu/drm/exynos/exynos_mixer.c
+@@ -1201,15 +1201,10 @@ static int mixer_bind(struct device *dev, struct device *manager, void *data)
+ 			EXYNOS_DISPLAY_TYPE_HDMI, &mixer_crtc_ops, ctx);
+ 	if (IS_ERR(ctx->crtc)) {
+ 		mixer_ctx_remove(ctx);
+-		ret = PTR_ERR(ctx->crtc);
+-		goto free_ctx;
++		return PTR_ERR(ctx->crtc);
+ 	}
  
- 	virt->ras_init_done = false;
-+	data = virt->virt_eh_data;
+ 	return 0;
+-
+-free_ctx:
+-	devm_kfree(dev, ctx);
+-	return ret;
+ }
  
- 	if (!data)
- 		return;
+ static void mixer_unbind(struct device *dev, struct device *master, void *data)
 -- 
 2.43.0
 
