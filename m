@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=A7EK76m4ZCstRs0qQy0h9OGFsBbl3yuRNcch6uEbVofEhKMcrmlzQBvUom5s71VqKdVM
-	 t4O/D1yqcVfoSzrtrqUEnc+AoS0XsUsrjIBKBQTS/Qs8OuLjbKCtoxYgoeTHqgengZns0
-	 r2pTYb9uRUEWSgGq/EOSJllsR3rB3dxN5WvmgsyHegE/s/aBupZG0n+FwIxCP41DeVz64
-	 nxeTH35J1o32zSPsWxIpa4WDDt5Tvoj6063FFoFcbjDUciyAygMK+vw+teB6qw3yjlnVM
-	 MOO5gMBsLot2SUvynCt9oojLzdwhflzsDafUl5Kl9jawKPv2mQjgK9kPI38G54zOmYA==
+	t=1797239285;
+	b=MAJksSECrVd/g6OP5oBs4oNLDgJZy6UPLoaaJN3QPdF0zF+BmG4Y9NCCceFoSDhsphhW
+	 fe1FZEsrWcW2wNDcRlyg1+Xpc5IsCvjnKqF7tlLAmiusLvYV+PgvcX+z2RZZcGnaI6/4d
+	 nyCohw6hVhZbSvM7COhnq/UQkC9ptqFHfx+8SaTB+YPIvkH8iQ3HygxLetX6ZZKIT90XS
+	 rcoiLiK90b3M+rApLu4NwPtBf08pqHz0rMkTO0cM9s3F034Nl9tX9IphSaqEriikpZwE/
+	 gb0jb+e6uzf/QuTsCZHBoaJZLmN57OS/qFL4MmDSpcGXT23YiL43MA6y2NQkQcnBGVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JWHHyVc0NOaHB0zBpMhDUGNIx0mEeReUvDTZdaJzkcs=;
-	b=2Y8E3kxFK0QJ/zGo92Zkgd/D5ywY1bxNId215344/VkCZMVLW0cT7iotWFSbjEZ94qLR
-	 y0WRLS5ECRvq0J/V3Dhmg+83id/XVy7dgCik2KLwcWUubgU1OEMs3K9/r7FU6PrYDTePn
-	 XBbHwJSu1paUt6wLOphyLN+P2M01kO9Se5C6gHW6/iwqW8+ObJjx6aUbwxP8RLaFP4K/E
-	 NINhmi/3LGOcC6TobesK9w0GMvPex8BnhaV0IhmPw13oYRHJ1oApM0cU8HY/pRiQs3Z+P
-	 fIza5jlwPYgaruG9eL40D0veoQmz5QINQ1kelCAVlHuE6wMaN5DXfhfk6vIzCvndtuw==
+	bh=tK4hKK9Piac9c21miiHZsAaaroE0K2s46mh/tdMlcj4=;
+	b=GNtGSo4L2wBxDl86BktseI0SYmMoXaVR0kzWPNPoefYnEp6xeTabzYWb+0qWnQTAXnOI
+	 jUihizd+Op9yCNlnwATzt+Axdx+PQXMFaxLeA7iWRbwfHo66BP7N7DyNQauVKWONHLLkp
+	 6VC38esZ2QG6wi4bLmrPo5ZcvO2TAtlX84+1G5mtLcmV3MAqfryftVTpGuv/g65F8m4Ye
+	 NCduoNslb5Tp5zdcOMTqWg0AfYoqUUQY37zXLWXD+IocPeXFaxJO9/jzH95UtFsEaCFVm
+	 kmBJ+g1xBfMayP+VfWhd3FDNaCcjTUFy5U2wlQMluYyq1RIvjsJ9t0t0lkMzJu42CXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzCbKO7u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/Qoi7da";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7F8606F0E6;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04943606A339;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzCbKO7u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453041F01D63;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/Qoi7da
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703C91F01D70;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=JWHHyVc0NOaHB0zBpMhDUGNIx0mEeReUvDTZdaJzkcs=;
+	s=k20260515; t=1797239284;
+	bh=tK4hKK9Piac9c21miiHZsAaaroE0K2s46mh/tdMlcj4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dzCbKO7u6vwtDUCU8kq9x79pJ07yaID1Xl9FbmhxQ1eS2FlLLkDli2fBoFDdMcM7/
-	 ePtZETNx7G5P0Nn54jLBNUB1Mfu9+HaGLX8wnTlqADegK261CZ0LLdIPPaX2F3E6mg
-	 4tvuvRI8m/+yH8DoosukrF9DFDakvpRXUtXcd4AC+Eh4u2RTwxfSv43vFaYyWQ4KM4
-	 QYJPqQ2QNfWzvHMifmetYSbcPfSWD9sbIOBg2D/ejxAFrFRM5nI/UqunJbS6Xn9Z2c
-	 oLskRd6XJuFtsiStwCd/NVlvUHL1IZgx9sj4JBjxOXqZje/spJnzpDuPV7ya8/UoD6
-	 8kxQUX43zXU8A==
-Date: Mon, 14 Dec 2026 10:07:57 +0100
+	b=Y/Qoi7daNFP4KOJOtl48sMlGVbgXFlXeGt51NcHcaSOMFFNWZVg/VOBtoSZ90vIzh
+	 Kx11q5luQ8uXtUdGC/F3xUui3GYmgGI5YbV8S0wEoe50eEf8kM9AtR6VG8ff9vq8Wj
+	 sQjpyDoPbhO+nGe8uwLQ9RGgsveiFWEVVhaTo/pb8tfu/dhO5UKLfSfSbC42Iujva8
+	 1LF7umr2BLZ8gaAm4sw4EaDkrg30HDmIclCbu4IJxhc3pb6jLzoqtB/bkA5PW1oi9v
+	 JlDYa3ktQns2qdnZfoSRqGh03uIZc5DLryOvH3x114ZtAZ67CQCCEhJ2zzwtpcVJd2
+	 QCjIcPz5vedrw==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-rtc@vger.kernel.org, alexandre.belloni@bootlin.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rtc: m48t59: request shared IRQ after drvdata and lock
- init
-Message-ID: <20261214-magic-asp-of-assurance-cef9ad@quoll>
-References: <20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-rpi-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	Ray Jui <ray.jui@broadcom.com>, linux-arm-kernel@lists.infradead.org, 
+	Scott Branden <scott.branden@broadcom.com>, linux-kernel@vger.kernel.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Subject: Re: [PATCH] mailbox: bcm2835: fix NULL deref in IRQ handler during
+ probe
+Message-ID: <20261214-eminent-bullfinch-of-defiance-9be5d6@quoll>
+References: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,72 +62,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044306.2938291-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192607.2249341-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:43:02 +0800, Yuanfu Xie wrote:
-> m48t59_rtc_probe() registers the shared interrupt handler
-> m48t59_rtc_interrupt() with devm_request_irq() before spin_lock_init()
-> and platform_set_drvdata() have run. The handler unconditionally calls
-> dev_get_drvdata() and spin_lock(&m48t59->lock), so any interrupt on the
-> shared line between devm_request_irq() returning and
-> platform_set_drvdata() completing runs the handler with
-> m48t59 == NULL in hard interrupt context. pdata->offset, which the
-> handler's M48T59_READ() uses, is likewise only set after that point.
+On Sat, 12 Dec 2026 03:26:05 +0800, Yuanfu Xie wrote:
+> bcm2835_mbox_probe() calls devm_request_irq() at
+> drivers/mailbox/bcm2835-mailbox.c:159 and allocates
+> mbox->controller.chans at :170 (master b3b75d4f18c4).  The request passes
+> IRQF_NO_SUSPEND but not IRQF_NO_AUTOEN, so __setup_irq()
+> (kernel/irq/manage.c:1771) starts the line before devm_request_irq()
+> returns and the handler can run while probe is still between the two
+> statements.
 > 
-> Observed on a v7.3 kernel with KASAN and lockdep, with an unmodified
-> rtc_m48t59 module bound to a platform device that provides MMIO and a
-> shared IRQ (shared with the serial console, whose traffic triggered
-> it); a test module widened the probe window for 1.5 s:
+> bcm2835_mbox_irq() takes &mbox->controller.chans[0] (:70) and hands it
+> to mbox_chan_received_data() (:75), which dereferences chan->cl
+> (drivers/mailbox/mailbox.c:152).  chans is NULL in that window, so the
+> first access is a read of struct mbox_chan.cl at offset 16 of a NULL
+> pointer:
 > 
->  BUG: KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
->  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000006: 0000 [#1] SMP KASAN NOPTI
->  CPU: 1 UID: 0 PID: 82 Comm: sh Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  BUG: KASAN: null-ptr-deref in mbox_chan_received_data+0x1c/0x50
+>  Read of size 8 at addr 0000000000000010 by task repro/85
 >  Call Trace:
->   <IRQ>
->   __kasan_check_byte+0x14/0x50
->   lock_acquire+0x106/0x2f0
->   _raw_spin_lock+0x31/0x40
->   m48t59_rtc_interrupt+0x3a/0xb0 [rtc_m48t59]
+>   <TASK>
+>   mbox_chan_received_data+0x1c/0x50
+>   bcm2835_mbox_irq+0x8b/0xe0 [bcm2835_mailbox]
 >   __handle_irq_event_percpu+0x115/0x430
 >   handle_irq_event+0x59/0xc0
->   handle_edge_irq+0x1a1/0x360
->   common_interrupt+0x79/0x90
->   </IRQ>
+>   handle_level_irq+0x120/0x250
+>   handle_irq_desc+0x60/0x80
+>   ...
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000010
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> 0x30 is the offset of the lockdep dep_map of struct m48t59_private.lock
-> seen from a NULL m48t59 pointer; on a kernel without KASAN and lockdep
-> the first access is the qspinlock write at &NULL->lock (0x18).  The
-> kernel panics with "Fatal exception in interrupt".  Note that no
-> in-tree user of this driver passes an IRQ resource, so the request_irq
-> branch is only reachable on platforms that provide one.
+> The interrupt is level-triggered and probe neither clears the pending
+> message nor the receive enable bit, so the window is reached when the
+> firmware or a previous kernel (kexec) leaves MAIL0_CNF bit0 set and a
+> message in the FIFO before the driver binds.  Nothing on the path checks
+> chans, the controller registration or chan->cl; the MAIL0_STA
+> FIFO-not-empty test (:72) is the condition that lets the handler
+> proceed, not a guard, and probe and the handler share no lock.  A driver
+> binding is required, so an unprivileged user cannot reach this.
 > 
-> Move devm_rtc_allocate_device(), the pdata->offset switch,
-> spin_lock_init() and platform_set_drvdata() ahead of devm_request_irq()
-> so that all handler state is in place before the interrupt is
-> published.  Failure paths are unchanged: every resource taken before
-> the moved request is devm-managed and released by devres_release_all()
-> on probe failure.
+> Moving the allocation earlier is not enough on its own: chan->cl is set
+> only by __mbox_bind_client() (drivers/mailbox/mailbox.c:367), and no
+> client can bind before devm_mbox_controller_register() at :174, so cl is
+> NULL for the whole window wherever chans is allocated.  Clear MAIL0_CNF,
+> which gates the receive interrupt, before the handler is installed - the
+> write bcm2835_shutdown() already does at :106 - and move the chans
+> allocation and the rest of the controller setup ahead of
+> devm_request_irq().  bcm2835_startup() (:97) enables the interrupt again
+> once a client is bound, and by then cl is set.
 > 
-> Fixes: 2e774c7caf84 ("rtc: add support for the ST M48T59 RTC")
+> Fixes: 0bae6af6d704 ("mailbox: Enable BCM2835 mailbox support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/rtc/rtc-m48t59.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+>  drivers/mailbox/bcm2835-mailbox.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
 > Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> rtc_m48t59 module built from an unmodified v7.3 source and bound to a
-> synthetic platform device that provides MMIO and a shared IRQ (IRQ 4,
-> shared with the guest's serial console); a test module widened the probe
-> window for 1.5 s with a kretprobe on devm_request_threaded_irq() and the
-> guest wrote to /dev/ttyS0 to generate real interrupt traffic on the
-> shared line, producing the report above in 3/3 runs.  With this patch
-> applied the same test gave no report in 1/1 run; the probe completed and
-> the RTC registered normally.  An earlier version of the patch which did
-> not move the pdata->offset switch gave the same result in 1/1 run.
-> checkpatch --strict is clean.  The probe order is the same on master
-> b83b037f934e, where the patch applies.
+> bcm2835-mailbox module built out of tree from an unmodified v7.3 source
+> and bound to a stub platform device.  A kretprobe held the probe for 3 s
+> right after request_threaded_irq(); inside that window a stub kernel
+> thread called generic_handle_irq() on the line, the same path into the
+> driver as a hard interrupt (handle_level_irq -> handle_irq_event ->
+> __handle_irq_event_percpu -> action->handler).  The report above appeared
+> in 4/4 runs.  With this patch the same test gave no report in 2/2 runs
+> (the stub observed MAIL0_CNF cleared by the driver and did not deliver).
+> The two failure returns left in probe (the chans allocation and
+> devm_request_irq) both unwind through devm; no new resource needs to be
+> released by hand.  checkpatch --strict reports 0 errors, 0 warnings and
+> 1 check (the alignment of the moved devm_request_irq() continuation
+> line), the same check checkpatch reports on the unmodified file.  The
+> order is the same on master b3b75d4f18c4, where the patch applies.
 > 
 > A reproducer is available privately on request.
 > 
