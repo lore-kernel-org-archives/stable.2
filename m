@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253092;
-	b=R/Fr09FFxa8SGfqeIdV2Fbdb8i/Q21wxhDHpHSvlhHlT194mdAuiVmN7J+CyH/d25oD3
-	 vgh5Rd/1+s41eCfgCxptXWyMD8rlH5+bOnae8Mhg59MHTvNCcyVwjoCcyqHiTxwNplMmb
-	 r3Sceu+TR1r5lTMN5+7150JvtDjKJT0XlnMA57l5NpL51PDFFlIRcTTtY50I/EyoROHh2
-	 FfzLaMCm61afbW0X3JjWxYdQrRj1hYH0VI3Idm/DGVF2Ww+S1CoHhnrueycVBIQ3gSfBp
-	 esgwiwUyOCscR1aLSAmxfhmG1oDYPkvZktzaobxoz2ZTEJuAhBfT6Pqq4lL60YmE1rA==
+	t=1797253509;
+	b=ATV09q5ax8w3ncLUm2jBGXsI8jbL39pDvsxVBHNsateRLd7xb1qqtq3z7xCUaAmTPKkV
+	 uz3atqo52pdgApE9zBZ/UzSwEvUp+OsMYivRMMNA7Ur0sput/TzyB+4vQGtcwAvoO/Bxt
+	 Nb4l38ZmVnASGdPEGTT5UbPt81sUuEI0NmwZVutjfRMvF3CitOCGlSNCXEIVZg0dlQk0/
+	 9mDDb+9+VKV9fRoNBgPJPgaZ/YoYMhQbWyzu0h+NEXSLjKbRs8P9vvzUMiATLgiAan9L4
+	 kiF309+amlsHGW+iRDIJK8MhbUmb4TVYkSbWBPV6yhMVXESTNXKbFDqoCQuqdCdadPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253092;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
-	b=KR3R54wC06NctPxhwGeTawF6sC3TtNsUUUz+1ZTgzfzAeJE9k+HBmp2MGTPk7OWYVXQ9
-	 FARQd5qbFXkKrrwcUhAjrChpVaFqfjla976zaTEwgDrPjqYJi/vADCBYJVG+Z7eo9z5BU
-	 7RUi+15levEP6dZsVLdKU+NI6pdWrIsRpjFjGtYHgxTJBM2gDs6Z9pE6gPlbvRKjPPeiD
-	 x/F8BuJ2VYosPy1dS70WfngwLplRI/LCfTjGRghU/GQ7OiTvxyNwF0XZvyl7y1tJAupit
-	 OiVpYd8+tbD9IOcJ0SV3+8R0xkdXUC3QmQUEfigMnjGupynLfkIN7CzErgmS26PSvrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253509;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
+	b=rqa0FIE/v/jnZ+Y/xDmpE2ZaZXJ4iRZDAe0LF+Hs2t6jrsExmSK7W+x3RNq+cdhqAoZ8
+	 VJzj9IqtLTtOnT5a8AFnv3aGPQJIwsyvc6Wx4roPI6iLIm7TGdAZE5rUSCbyTSveZgN8M
+	 H3ZM4C/GfW0MMCadwshZo4CISOh5UDwSe34TRtm9q8ynQVcn+EZr0y8Ba4Sjl4fXhuRHL
+	 wMPdKwWZaxFfBX2ZOa/uFyADZUKn3TsF2coq9fRIgEc1VZW+TF2+5FNgxISLA8l405Dg1
+	 CaZqsAjheKaZMsrISuSSxnUwHUnzRDcvAbUmP/6BkHAlzAsH/OL9aG+4GPPWug1qIhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsUFOXgp;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED71606A32D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED71606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A4D606A31D;
+	Mon, 14 Dec 2026 13:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QsUFOXgp
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso1619289a91.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:58:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797253092; x=1797857892; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
-        b=QsUFOXgpwwQgmkcBHvJt0o0ZgA2ggETBPx1v3qNcTTLwIkGsCVe3GzKDV5RMi3b9am
-         bNBm7zsfWqVeJMdRJDr2OWpG5IWjVTLZRVBd94R/dW29AHbMye088mks7mZX8QNaah9g
-         eJObScgPxp2754p80Ztfbx9Xkxej04PaR1Kte2mv49TPdrU0z+AqvyfXcQOghvD6oRvY
-         ssZCJfya4PLwLUfPQglk0n/OfsW7zNMIsfWny0o/mwr/3D48sAfyQB1wIIVP2246lU9g
-         2f2AgEp1yi1YdTB/HCcECPxxmjGqfAPYs4CEBG68bY+U5HTddogHJ2m/31Y/101OxjU4
-         NLBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797253092; x=1797857892;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S7J4X4MiYmbNVVknn58n+Bw3EPSM+IxB2WhBRRG21qs=;
-        b=j1TtbUQ3f7JRFgAeQqrnIMYCy2tJo1K9qVb4AsGT95X2j4oxZUHdVf317FPiDDHHrZ
-         YPJLt1l/b9Y6FKqUFIu0vb94WVWI05FyMp3n7h521zLWeVoVADFcZNYBQsGMqieVeChN
-         9/0xSwGhyeQOhL2hjY/ipcJLAXH/4Peex0Lxi3/mOOpQZ0hL8tcXOX/oHXKKSDtSN4jD
-         3SfLna49Uatp35UYySQcZPQNsBhcJ8DZnMnjU3e29D97hFSXW3u/qsddwGOH67dYuyfs
-         T02jlVtKr/lNAmkg1TeS/MPyuivxEVfIsaY/rtl2J5BjFRwCauoUDQPQMk94rteHiUbv
-         muzg==
-X-Forwarded-Encrypted: i=1; AL+hErHSMyeIQk6K5H6PxB9IZ+alB+1/ihHrUSUeMeI+e1bv7H3Ee734Y83B9H+nKq7xHjj0WbEkmLM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0LKiPeeEnsEwWVF5r0upCvND6ly9DzK0wI+wRK0Z/q/ur1BII
-	1OWhPR2+2WlplDSnshQmAoz7dUkRR+l0YjRm3vqP45W4nOvnlDp+C9Tz
-X-Gm-Gg: AZFdTZdhnGmsoblJlRJB3VjtuyenMFR7DAgs8tU/U24UW3+Ga0nXZ2rY4WYkXHl3R3s
-	lYJXq/5R9IdW4dT+AnS2qlYs1oZpWn4XPdBKXWLTeY56oXt3xahbAuzrCPtSAYLP3EBryGlQWJ2
-	NzGHV7+XEhUeGglabMf/kV7k3eWp+fxFk8uXQQGlQtabkKCrpgQpCJGmD/GGIWPeScW14vXOSxl
-	BfUIrYctnXanMsWjkADLUVZvvX6lGeeRIp+ApwbztC9Zi0qAo0OTT03fNNVGOcUrLrYRoK1SCuo
-	3A/Il0BD75mT7PxFKAfnfajMQRtF+6vRiIBSCz89xTZ9QPKcwOtECgISqd6x+cB+FN3GKpm3B/J
-	yGIzdzisDyMJtBvM4ic4NwrC2QZrvLhK8Se9uzD1DEExxTQJMl9foiPPZYU4AhoKqAYKhZ/ZbIu
-	rS3QAoqg8YEHw8RKSY7T3xRUqPcHnquztLvAHgzqbNye06GOVubJm7nCaui1fn3nQvsR6bIe2zK
-	054wby+klBE1nOLUPmzbAiCNWlkGjEwDxvzvorH9LBoIBNh2XM+ZTwF4KJli/rd1AFvbjUnhEzX
-	I+mDmEFe8GObMmGb8ijWnwxjDAq2zGAcZKBOmwN9qOk068o=
-X-Received: by 2002:a17:90b:55c4:b0:3b3:c6b1:2277 with SMTP id 98e67ed59e1d1-3b8dd7ac7bbmr4120619a91.32.1797253091763;
-        Mon, 14 Dec 2026 04:58:11 -0800 (PST)
-Received: from [169.254.42.106] ([113.200.174.91])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm13795390a91.11.2026.12.14.04.58.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:58:11 -0800 (PST)
-From: Zheng Shuhao <viennaoffh@gmail.com>
-To: linux-xfs@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, hch@infradead.org,
- cem@kernel.org, djwong@kernel.org, hemanth.selam@gmail.com,
- shinsj4653@gmail.com,
- syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566FD1F00936;
+	Mon, 14 Dec 2026 13:05:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253509;
+	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TtdfRJUz92sIte+6r1MMUL43wkjSQKYMdgb6TO2PIgXN3WaONhqjI4B6IwgMenCHE
+	 pk9CYso3Gc/KROPvt1AoR/gz9r3LvYment4dMdD9Y03QefcOH0qGDCw3TWDIGhlsUY
+	 2bcfObHI+uesZqbPA64pwfjyvdH4dxJ6OSdyvr5YLyzc3MqZ/okFCvlkrsQOipveLw
+	 mwIp39wcnhKyXb08nFCwA+nrPh2powlk+NBgxADdjxHz5W4lgVjPbwUjSNRv9Q4/GA
+	 kH1qdKBEbBVVFVc5tVW05pLeV+FLgclyhSuxDhCwC/blYWr9HSAuQ2vXE5UEaagqlg
+	 zaxgqYZKGF8kg==
+Subject: Re: [PATCH net] octeontx2-vf: init QoS state before register_netdev
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkelam@marvell.com, naveenm@marvell.com,
  stable@vger.kernel.org
-Subject: [PATCH v4 RESEND] xfs: fix slab-use-after-free in xrep_newbt_free()
+Date: Mon, 14 Dec 2026 13:05:07 +0000
+Message-ID: <179725350788.3136.8889139334995591718@kernel.org>
+In-Reply-To: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,55 +64,168 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Mon, 14 Dec 2026 20:58:02 +0800
-Message-ID: <179725308284.18692.16181336781417994929@gmail.com>
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-A failed deferred operation can shut down the filesystem and free
-deferred items referenced by autoreaps. During repair unwind,
-xrep_newbt_free() can then call xfs_alloc_commit_autoreap() on a stale
-pointer from the junkit cleanup path, causing a slab-use-after-free.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-Transaction teardown cancels any remaining deferred items, so remove the
-autoreap commit from the junkit cleanup path.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 6bb9ea8ecd2c ("xfs: log EFIs for all btree blocks being used to stage a btree")
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reported-by: syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e7f24354da9f7915bc54
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
+- [High] The fix is incomplete.
 
----
-v4:
-- Resend the same fix with the missing context line restored; the
-  previous v4 email contained a malformed hunk and did not apply.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same
+  'netdev published before private state is ready' ordering remains in…
 
- fs/xfs/scrub/newbt.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+--
 
-diff --git a/fs/xfs/scrub/newbt.c b/fs/xfs/scrub/newbt.c
-index 584076b2a6eed..d7de07296edfa 100644
---- a/fs/xfs/scrub/newbt.c
-+++ b/fs/xfs/scrub/newbt.c
-@@ -514,12 +514,11 @@ xrep_newbt_free(
- 
- junkit:
- 	/*
- 	 * If we still have reservations attached to @newbt, cleanup must have
--	 * failed and the filesystem is about to go down.  Clean up the incore
--	 * reservations and try to commit to freeing the space we used.
-+	 * failed and the filesystem is about to go down.  Clean up the incore
-+	 * reservations; transaction teardown cancels any remaining items.
- 	 */
- 	list_for_each_entry_safe(resv, n, &xnr->resv_list, list) {
--		xfs_alloc_commit_autoreap(sc->tp, &resv->autoreap);
- 		list_del(&resv->list);
- 		xfs_perag_put(resv->pag);
- 		kfree(resv);
+octeontx2-vf: init QoS state before register_netdev
+
+This patch moves otx2_qos_init() ahead of register_netdev() in
+otx2vf_probe(). The QoS list head, the mutex and tc_tx_queues are then set
+up before the VF netdev becomes visible. It addresses a NULL list head
+write in otx2_qos_alloc_root() that TC HTB offload can reach.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> index abc1a3974930a..1c2f0d397883f 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
+> @@ -740,6 +740,8 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>  	if (err)
+>  		goto err_ipsec_clean;
+>  
+> +	otx2_qos_init(vf, qos_txqs);
+> +
+
+[Severity: High]
+Does otx2_probe() in otx2_pf.c need the same change? It has the same
+ordering, which came in with the same Fixes: commit:
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_probe() {
+    ...
+	err = register_netdev(netdev);
+	...
+	err = otx2_wq_init(pf);
+	...
+	err = otx2_init_tc(pf);
+	...
+	err = otx2_register_dl(pf);
+	...
+	err = otx2_sriov_vfcfg_init(pf);
+	...
+	otx2_cgx_config_linkevents(pf, true);
+	...
+#ifdef CONFIG_DCB
+	err = otx2_dcbnl_set_ops(netdev);
+	...
+#endif
+
+	otx2_qos_init(pf, qos_txqs);
+
+	return 0;
+    ...
+}
+
+Several of the steps in between sleep on AF mailbox round trips. That
+makes the window on the PF wider than the VF window fixed here.
+
+The PF uses the same .ndo_setup_tc = otx2_setup_tc. A TC_HTB_CREATE in
+that window would go:
+
+otx2_setup_tc()
+  otx2_setup_tc_htb()
+    otx2_qos_root_add()
+      otx2_qos_alloc_root()
+        list_add_tail(&node->list, &pfvf->qos.qos_tree);
+
+Here qos_tree is still a zeroed head, so this is the same crash the commit
+message describes.
+
+The late call has other effects on the PF too. otx2_qos_init() runs
+INIT_LIST_HEAD() and mutex_init() with no lock held. Could it wipe a
+qos_tree that already holds nodes, or re-initialize qos_lock while an HTB
+path is using it?
+
+The PF could also be opened in that window, for example by udev or
+NetworkManager. In that case otx2_alloc_queue_mem() sizes qset->sq from
+otx2_get_total_tx_queues() while tc_tx_queues is still 0.
+otx2_config_nix() programs the NIX LF SQ/CQ counts from the same value.
+
+Later, otx2_qos_init() raises tc_tx_queues on the live device. After that,
+the loops in otx2_q_intr_handler() and otx2_free_hw_resources() run to the
+larger count:
+
+otx2_free_hw_resources() {
+    ...
+	for (qidx = 0; qidx < otx2_get_total_tx_queues(pf); qidx++) {
+		sq = &qset->sq[qidx];
+		/* sq->sqe is not initialized for unused QoS queues */
+		if (sq->sqe) {
+			qmem_free(pf->dev, sq->sqe);
+    ...
+}
+
+Would this read past the end of the qset->sq allocation and pass an
+arbitrary pointer to qmem_free()?
+
+The same applies to otx2_qos_get_qid(). It hands out qidx values bounded
+by the new tc_tx_queues. otx2_qos_sq_aux_init() and
+otx2_qos_sq_free_sqbs() then use them to index
+qset->sq[non_qos_queues + qidx].
+
+Since this is tagged for stable, should otx2_probe() also move
+otx2_qos_init() ahead of register_netdev()?
+
+>  	err = register_netdev(netdev);
+>  	if (err) {
+>  		dev_err(dev, "Failed to register netdevice\n");
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the same ordering problem
+remains for vf->flow_cfg in otx2vf_probe(). register_netdev() still runs
+before otx2vf_mcam_flow_init() and otx2_init_tc(), and probe does not hold
+RTNL at that point. Nothing else in otx2_vf.c sets vf->flow_cfg.
+
+Inside otx2vf_mcam_flow_init(), the steps run in this order:
+
+- pfvf->flow_cfg is assigned right after devm_kzalloc.
+- A sleeping GFP_KERNEL devm_kcalloc() follows.
+- Only then does INIT_LIST_HEAD(&flow_cfg->flow_list_tc) run.
+
+So a concurrent tc caller could see either NULL or a flow_cfg whose list
+heads are still zeroed.
+
+otx2_tc_del_flow() uses flow_cfg without any check:
+
+otx2_tc_del_flow() {
+	struct otx2_flow_config *flow_cfg = nic->flow_cfg;
+	...
+	flow_node = otx2_tc_get_entry_by_cookie(flow_cfg, tc_flow_cmd->cookie);
+    ...
+}
+
+otx2_tc_get_entry_by_cookie() then walks:
+
+	list_for_each_entry(tmp, &flow_cfg->flow_list_tc, list) {
+
+Unlike otx2_tc_add_flow(), otx2_tc_del_flow() does not test
+OTX2_FLAG_TC_FLOWER_SUPPORT.
+
+Assume hw-tc-offload is enabled and a clsact qdisc is bound. If a flower
+filter is added with skip_sw, the add fails in otx2_tc_add_flow() and
+fl_hw_replace_filter() calls fl_hw_destroy_filter() right away. Without
+skip_sw, __fl_delete() calls fl_hw_destroy_filter() when the filter is
+deleted. Either way, FLOW_CLS_DESTROY reaches otx2_tc_del_flow().
+
+If that happens before otx2vf_mcam_flow_init() has finished, can it oops
+in otx2_tc_get_entry_by_cookie() with RTNL held?
+
+[ ... ]
+
 -- 
-2.43.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210124849.969554-1-yuanfuxie%40stu.pku.edu.cn
