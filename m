@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=0cswB/bUnguAbzwE3Hy8tZO4DrcHGRKqe0aHcFchEh+PNqAfRCAVIIScPpIxvixXKxIE
-	 Vw6+dtcouwvyy/UNB6DiP4vg0w+gxIatqJr5oodl/yBL7a0CKJCpvOGwV1lnkAMIAmvRP
-	 dXg0YAPWq9vus298Myfuur0xDmpLI4/tLb/lyTM+v6fV303G39Ky61g4rcb7ifpYAUHLo
-	 e4GSrAyN2WNZUe1gJwJ8AWBPSRqaeXos9/nVQXqfMNz8powgSUyHHlbwF+SoU+jgosgWt
-	 lR5/5aBAnRtkEW3yZxpF9gAD1PJ6bYLMmB7T/PNblbW08cT35GIm+sbzccrMw0hsLeA==
+	t=1797239283;
+	b=P+GPxMmiMix9EqHcbDPeSjmfwxrOnh5SPBEMIG58rnmHGj9OSwZTSGcHDUuk4rC0ZJ7A
+	 0zSwh4O0u6yz0vho4a+oVmKKt4R3Oa9T9klD4kLUBMwGzyvq/OconeHRObDtkr8ogsJYB
+	 UskvR5wxf8gh9zksA/ZS4T4Z25eKJktqGbkIf6j5Kzb6imFeBHKbblAd8KRDuo8OTMpKg
+	 Jt6qiM8L/vGSjBUDmGF8bAka3X5q54yTtK0+L8RLe6HoKaBlTGjlby465YCdtAB4uyoru
+	 02/f3Nb81WiGfwvcP6Z/4z5G+aJY8umiryyoRuqYD6Ud1fwCel4JznGBSCjf6w108bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
-	b=hp/RK29wviHlF8bUOGTVEUOd8uMabUQACi+Nk4rbS2jKEx0cSdiMY7a7pJG5QfpZKDmq
-	 dolGqLA+5WLFHMGNR25b4J96R879GAKQJ1/fBKFssVVP6D6pRGxu3jEOBBRxEiEC4lYqe
-	 w6nLqMA08SJ5HuCH8Xh6sxUK1Z13C2Hmdd0k+po1HkpgPQ0eraxWcN7sVUATNwBWYvleV
-	 3h7ce/X1NTB8dsdSue8uNpbYLVS2kJJ4tKlPpyLMZMmFmYsyG1yswL5DAZa/NT1rECu3O
-	 I0UWuW5iRD+mBq//Lhlg5xC7cACDw8y9uJeiW24AeoEL8GABCnibRHsL3DAP0rjFeWA==
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
+	b=qHPWFIbNTwPJXZN6aE9/uiks0OkAopofcryB8wf9kO1iMJUCakxh0AmqZIyTZdOkhgtH
+	 QOGr9+UCWmmAZh21AjjSHNWXx7WuXBVcg8zoaKzZ9GBeZnuwjpT6lVA6VQJNjjLa+LZgt
+	 xmd3i7NV0xZE95Zlj+ihL/W0b0wdiCf210dSw3ANTRIjKD57vf8x+eINylwIMPY/IS5ER
+	 qxynImHzbvCrUJSaNTQaVSkcbPrWUJzyr1aM0FmkydepBmmee+yd8B7kj/HhwEyc9Th3G
+	 94MZ81PEV2VL9dHpJ1PXFwK+Z4G1m2wORtHBsw9r5eLhmGV0QX9eDgM+1+TyHJmL9Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0481607238C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69376072398;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ul0bKsXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030921F01823;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=napr3eWk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2870B1F02828;
 	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239282;
-	bh=/ppaFpofdQ4sltB+thk0Gt8o/J778UuByWlv1tPYugQ=;
+	bh=tiL1s6nAHOtpq/Tl67DR/sQyruPWhjZmbA0SPz68SG4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ul0bKsXWAkT6jn83wtZqAbM3Liqiio8fsHLR4M6Q4UgTq1cSQLNB325BtEEZWkh+C
-	 jDQtQ8acEPtv7VhDudNMUtpKr352GpZq13xScDF0K3Yx1+VtNtiXKoEJJdUsoUp7Nk
-	 /Vx6pIpogKz08BjcOAYliKbYdh8Frxs/LS47IhXXpQ/DxhrIGUmSG41dyn71Fv/Tlt
-	 0ljog1olk725O4FWqc849pvFOojgv2VeQLkjax8dZQ+4wovouMbt5XW1GWMG0CX5kS
-	 pcl7vc6c6mDkWCiEMZJcL8fVQ2mTZ/7o7ZeTuD5W0yijMTbVGnHqvKZjBl4sceLwaQ
-	 hIW6opayPNQOg==
+	b=napr3eWk8gAaDWBwIDnUphGir/ghqX84/7JzFvA99mr8uP1twBjuTaHViQAluk+2y
+	 E0L5A+czr3p47bWDvsbbfnkJaL35al3FSOFiacqgTs1jomcTsa6kU0g6AGtteZmiG0
+	 EYc9/92g1sIEKRlDZRxbziU+rathCua6VPTFcPXHR4IDqecFo4nT9POvbQKYos80R2
+	 B2lfrIcn0ZVrcTzna3NQch+gqwzmyArTn7jyWQwGr0/suVmRAkbFBJ2yV8ocTbo8Hm
+	 r/xjyyy42q6pqKlW0jp+H2I31fFu9VNWhSDUdrMsPEz3c15R6CMRjs3dUUTvgRI5H+
+	 5zej/TP6RNS2g==
 Date: Mon, 14 Dec 2026 10:07:59 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: kernel@collabora.com, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mchehab@kernel.org, dmitry.osipenko@collabora.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: synopsys: hdmirx: register CEC before the video
- device
-Message-ID: <20261214-groovy-wandering-buzzard-d93f84@quoll>
-References: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+Cc: sre@kernel.org, linux-kernel@vger.kernel.org, 
+	andy.shevchenko@gmail.com, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, 
+	matthias.bgg@gmail.com, linux-mediatek@lists.infradead.org, 
+	angelogioacchino.delregno@collabora.com, stable@vger.kernel.org, chiaen_wu@richtek.com
+Subject: Re: [PATCH] power: supply: mt6370-charger: Init attach_lock before
+ registering psy
+Message-ID: <20261214-russet-oriole-from-saturn-64ced2@quoll>
+References: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,50 +61,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074132.3139145-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212074113.3138834-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:41:31 +0800, Yuanfu Xie wrote:
-> hdmirx_probe() publishes the video device with video_register_device()
-> and only then calls hdmirx_register_cec(), which is the sole writer of
-> hdmirx_dev->cec. In the window between the two, the device node is
-> already openable and VIDIOC_S_EDID reaches hdmirx_set_edid(), which
-> dereferences hdmirx_dev->cec->adap without a NULL check in both the
-> blocks == 0 branch (cec_phys_addr_invalidate()) and the blocks > 0
-> branch via hdmirx_write_edid_data() (cec_s_phys_addr_from_edid()).
-> hdmirx_dev is zero-initialized devm memory and ->cec stays NULL until
-> hdmirx_register_cec() assigns it, so the ioctl dereferences NULL and
-> oopses.
+On Sat, 12 Dec 2026 15:41:12 +0800, Yuanfu Xie wrote:
+> mt6370_chg_probe() calls mt6370_chg_init_psy(), which registers the
+> power supply device, before devm_mutex_init() initializes
+> priv->attach_lock. Once devm_power_supply_register() returns, the psy
+> device is visible in /sys/class/power_supply/ and psy->use_cnt > 0, so
+> a read of the "online" attribute reaches mt6370_chg_get_online(), which
+> executes mutex_lock(&priv->attach_lock) on a mutex that is still all
+> zeroes from the devm_kzalloc_obj() allocation. With CONFIG_DEBUG_MUTEXES
+> this triggers DEBUG_LOCKS_WARN_ON(lock->magic != lock) in
+> __mutex_lock(). On a kernel without the debug options the read is
+> silently unlocked, and a write to "online" (root-writable) in the same
+> window calls queue_work(priv->wq, ...) while priv->wq is still NULL.
 > 
->   BUG: KASAN: null-ptr-deref in hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->   Read of size 8 at addr 0000000000000020 by task s_edid/95
->   Call Trace:
->    hdmirx_set_edid+0x14f/0x280 [synopsys_hdmirx]
->    __video_do_ioctl+0x317/0x650
->    video_usercopy+0x3a2/0xa00
->    v4l2_ioctl+0xd6/0xf0
+> The warning below is from a Linux 7.4.0-rc6 QEMU guest with
+> CONFIG_DEBUG_MUTEXES=y, CONFIG_PROVE_LOCKING=y and KASAN, with the
+> driver built unchanged as a module and the device created by a stub
+> platform device; a helper module held the window open for 1 s by
+> pausing the return of devm_power_supply_register() while an
+> unprivileged read of the "online" attribute landed inside it:
 > 
-> Move hdmirx_register_cec() before hdmirx_register_stream_vdev() so the
-> CEC adapter exists before the device node becomes visible, and rename
-> the error label so the CEC adapter is unregistered on the failure path.
+>  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: cat/87
+>  Call Trace:
+>   <TASK>
+>   mt6370_chg_get_property+0xbc/0x500 [mt6370_charger]
+>   ? __power_supply_get_property.part.0+0x87/0x260
+>   power_supply_get_property+0x78/0xc0
+>   power_supply_format_property+0x165/0x570
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   </TASK>
 > 
-> Fixes: 7b59b132ad43 ("media: platform: synopsys: Add support for HDMI input driver")
+> Move the psy registration after the attach_lock, workqueue and delayed
+> work initialization so that the lock and the workqueue are ready before
+> the device becomes visible. Registering the psy last would also make
+> devres unregister it first on the failure and unbind paths, while
+> devm_work_autocancel() cancels bc12_work later, and bc12_work calls
+> power_supply_changed(priv->psy). Add a devm action after the psy
+> registration that cancels bc12_work, so the work is quiesced before the
+> psy is unregistered. The moved block only depends on priv, and on the
+> failure exits between the old and the new position the psy has not been
+> registered yet, so no other error path changes.
+> 
+> Fixes: 233cb8a47d65 ("power: supply: mt6370: Add MediaTek MT6370 charger driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/power/supply/mt6370-charger.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
 > 
-> Tested on Linux 7.4-rc6 in an x86_64 QEMU stub environment (DT plus fake
-> clock/reset/gpio/irq plumbing) that reaches the probe registration path;
-> the race window was widened by delaying the return of
-> __video_register_device() with a kretprobe for 3 s. The unwidened
-> race is untested. Unpatched, a VIDIOC_S_EDID ioctl inside the window
-> null-derefs in hdmirx_set_edid() 4/4 (one of the four logs ends
-> early after the oops); with this patch the same ioctl returns 0 1/1.
-> On torvalds/master b83b037f934ea2bc the patch was only applied and
-> checkpatch-checked, not run. A reproducer is available privately on
-> request.
->  .../media/platform/synopsys/hdmirx/snps_hdmirx.c   | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+> Tested on a Linux 7.4-rc6 kernel with CONFIG_DEBUG_MUTEXES=y,
+> CONFIG_PROVE_LOCKING=y and KASAN, with the driver built unchanged as a
+> module and the device created by a stub platform device. Reading the
+> "online" attribute inside the window after devm_power_supply_register()
+> returned produced the warning shown above in 4/4 runs without this
+> patch; with this patch applied, the same run produced no warning 1/1.
+> These runs used a kprobe_widen helper module to hold the window open
+> for 1 s; the natural window is the few instructions between
+> devm_power_supply_register() returning and devm_mutex_init(), and the
+> unwidened case was not demonstrated. On torvalds/master this patch was
+> only applied with git am and checked with checkpatch.pl --strict.
 > 
 
 You sent multiple independent patches, to multiple independent
