@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236987;
-	b=kzWthnv9OIs3jCE76PLjVD97e429uW6WJCHyQjV0T5QbCK1kfyXWoiVGR1r01f3W5b5A
-	 WJj3gbuNz92nH10DGEAzmrjhk2Lk5PQAwuy9a4R5sIX0yJH6oheYOGsBulRVbjkOZPVxL
-	 RP6IJVs0ceTtEc5kmFNTYtJuaiDgSsBy8mj+PXdNNi/+IGD0M3vqCVywxVTAcjFwQDRMf
-	 zhdqrxr5a0tIs3UhDDM2rPzAyuSDvtaBhaWspSBiYqmH/zImcI+513YMcw6lLeJVC4Fgx
-	 cD5/dzdh21FjQnBcNgtEB0/7H6vBEbt9MjEovFqlL1At7V7brTGPZOK8Xul6aRW32vQ==
+	t=1797236990;
+	b=XRHqLdmBS0lYlDA0tJ4YKEIhysmTtlCjW+vyt8T4vAwK0YDZpckGbkpRxGeRyHqhcZRd
+	 OeNxgmP3Ap2CDq9izVd8HMmoSIuYsMZg957JPKzCMYZKY2H4e3/adrUs0YUvWOrXzCTjE
+	 tQNVRxjFYPoSbTbuKbgsBxgcU4YKF9Fae2rAF2FRePGMYYgQrOGHsnBxBKx0d1krvAwUd
+	 vRWgWvveFSoCDdaE/4pEera/kQJ/VMOfIJ8WC6jbzsgNM96xUKvxvNjjUtD+97ve9ES6G
+	 DBEIGmqro1tzZuQy1IsjtjYHGo46810/GYdUr6to9D14c12w/qVSkT+OQp/MTRKPq8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236990;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=P95ZewKB62xb6tmGwXZNHAhB3SK5OAAdz+KiNqLp3is=;
-	b=qBRxT9H/EiBO3bEKf2d4dx0IL7GMkZJaj6D9ecxNx7nsYN9R2aJcwQCJhzs/oGhecVKl
-	 v+ukouenISoY69o/w60zTl99c6TxIAwkqZs63mK4x42jNu5dEEQo69WlffBwH1MEF4W0z
-	 yFhstUFgb7NRVbSIkyd4hv5zC2yJts6WAy/vWEtfk2QmoWKCpMAnTMcjQKAGTSgY2roSp
-	 LKDjyTQPYN14nwUu3/Oq4D73x3f1mBoPv2KkFxMMr/Wn7WxowZq5OF/1HCSIeQFM4sJpk
-	 eKZNI89x5/a6IKFJWp06z0zUSmJyZZVdO7637fReCBJifIjdVSzknf1hzkk86cfE4iA==
+	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
+	b=2sHZmipEaMZSVMjANapGBnyJRwimmN6eSKY406YViM+y9CmgO7lXujZyWigGyZH2it5b
+	 3Ny0oGvi8NW2ffYhjS0VoIQvcqpPqtgVwl1E037M6EyNmE7zyBoJYwEbdLa6nYTX0jfWP
+	 yHChGGHARuB1YuNgiRUqpVOCVnKiaqg2CbTx/bpwkxCFGQkve5tA6JbjiAXchY6plXp9W
+	 iIrjO+x8X2rMX3pCU/ySIvEe5fR8YwIe14dQj/scvfS87+9S/ml7tDDvYBbBd1rDyF3io
+	 CyRWAuLqkUfFEyboZEXyIaHw9Ygc9uo7KPdBoKzVTjoH7qzh8ZUhgSAU112frCNfBZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aZbUt63C;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D45606A6BD;
-	Mon, 14 Dec 2026 08:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D45606A6BD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4540360A2621;
+	Mon, 14 Dec 2026 08:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4540360A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aZbUt63C
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=h9tZlUDx
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38a021;
-	Mon, 14 Dec 2026 16:29:42 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38b425;
+	Mon, 14 Dec 2026 16:29:46 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	netdev@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org,
+To: Tyrel Datwyler <tyreld@linux.ibm.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: ethernet: mtk_wed: init queues before requesting IRQ
-Date: Mon, 14 Dec 2026 16:29:42 +0800
-Message-ID: <20261214082942.2497652-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] scsi: ibmvscsi: init event pool before registering the CRQ
+Date: Mon, 14 Dec 2026 16:29:45 +0800
+Message-ID: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,93 +58,74 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ac046503a1kunm1c2e0c851902fd
+X-HM-Tid: 0aa273ac110a03a1kunmbe0364b7190307
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSUhOVkNJHR0dGR8aSE0fTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUlIVk0aQk8fT0xITU4eTlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
 	++
 DKIM-Signature: a=rsa-sha256;
-	b=aZbUt63Cc8SKsD1H6IkWiAjwfT8FQQxrpzH9gLLa0iJovgoLS2QeHlsGbojqqzOvDKB2Syxha5G7cavH/VSWmSaYSK0JdiuGHQoueQuiJGGlk0f/RdXu21t8d2kwSmN6BB1gK9AceFyCiiAA+NcwwKF0xAedsPqnlkusxXLVq5I=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=P95ZewKB62xb6tmGwXZNHAhB3SK5OAAdz+KiNqLp3is=;
+	b=h9tZlUDxALUXWPF1J0FlhAZv/PDmqBI/ohsbo6em45vXyfHqnXJbq9X/xrte4jrLwgmpwdXWFb439DhgGqpgdTuKc7QCIDNpxN+OttFndFG5+ch6s05gTrTMDduU2yy+d1R0ZV7LJeJPNp3tbH8UTHXoltH69lNPV0l5iHaWNEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PsBW5XUaYv/mCixI0zBjwYJEQdiKtPwrpXi7oQmFYlY=;
 	h=date:mime-version:subject:message-id:from;
 
-mtk_wed_wo_hardware_init() requests the level-triggered CCIF interrupt
-before mtk_wed_wo_queue_alloc() fills in wo->q_rx.n_desc and the queue
-buffers.  If an RX-channel interrupt is already pending when
-devm_request_irq() returns, the tasklet runs mtk_wed_wo_dequeue(), which
-computes (q->tail + 1) % q->n_desc with n_desc == 0 and dies with a
-divide error.  Allocate the TX/RX queues before requesting the
-interrupt.
+ibmvscsi_probe() registers the CRQ and enables its interrupt in
+ibmvscsi_init_crq_queue() before initialize_event_pool() allocates the
+event pool.  The VIOS partner may send VIOSRP_CRQ_INIT as soon as the
+interrupt is enabled; the tasklet then runs init_adapter() and
+send_mad_adapter_info(), which find the zeroed pool and hit
+BUG_ON(!evt_struct) or dereference pool->events before it is allocated.
+Allocate the event pool before the CRQ is registered, and release it on
+the later failure paths.
 
-Found by static analysis; compile-tested only (no runtime test on
-hardware).
-
-Fixes: 799684448e3e ("net: ethernet: mtk_wed: introduce wed wo support")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-configurations: no new warnings.  The patch applies cleanly to
-v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the driver needs an
-MT7988 device tree and the WED/WLAN attach path, which this test
-environment cannot provide.
+Cross-compile-tested for ppc64le on v7.3 (c03c1a14507d) with the
+default and W=1 configurations: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: triggering
+needs a PowerVM/VIOS partner that sends VIOSRP_CRQ_INIT right after
+the CRQ is registered.
 
- drivers/net/ethernet/mediatek/mtk_wed_wo.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ drivers/scsi/ibmvscsi/ibmvscsi.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_wed_wo.c b/drivers/net/ethernet/mediatek/mtk_wed_wo.c
-index 7063c78bd35f..30deca3ca999 100644
---- a/drivers/net/ethernet/mediatek/mtk_wed_wo.c
-+++ b/drivers/net/ethernet/mediatek/mtk_wed_wo.c
-@@ -397,12 +397,6 @@ mtk_wed_wo_hardware_init(struct mtk_wed_wo *wo)
- 	spin_lock_init(&wo->mmio.lock);
- 	tasklet_setup(&wo->mmio.irq_tasklet, mtk_wed_wo_irq_tasklet);
+diff --git a/drivers/scsi/ibmvscsi/ibmvscsi.c b/drivers/scsi/ibmvscsi/ibmvscsi.c
+index 609bda730b3a..43d19be3d728 100644
+--- a/drivers/scsi/ibmvscsi/ibmvscsi.c
++++ b/drivers/scsi/ibmvscsi/ibmvscsi.c
+@@ -2265,15 +2265,18 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
+ 		goto init_crq_failed;
+ 	}
  
--	ret = devm_request_irq(wo->hw->dev, wo->mmio.irq,
--			       mtk_wed_wo_irq_handler, IRQF_TRIGGER_HIGH,
--			       KBUILD_MODNAME, wo);
--	if (ret)
--		goto error;
--
- 	regs.desc_base = MTK_WED_WO_CCIF_DUMMY1;
- 	regs.ring_size = MTK_WED_WO_CCIF_DUMMY2;
- 	regs.dma_idx = MTK_WED_WO_CCIF_SHADOW4;
-@@ -412,7 +406,7 @@ mtk_wed_wo_hardware_init(struct mtk_wed_wo *wo)
- 				     MTK_WED_WO_CMD_LEN, MTK_WED_WO_TXCH_NUM,
- 				     &regs);
- 	if (ret)
--		goto error;
-+		goto error_put;
- 
- 	mtk_wed_wo_queue_refill(wo, &wo->q_tx, false);
- 	mtk_wed_wo_queue_reset(wo, &wo->q_tx);
-@@ -426,18 +420,22 @@ mtk_wed_wo_hardware_init(struct mtk_wed_wo *wo)
- 				     MTK_WED_WO_CMD_LEN, MTK_WED_WO_RXCH_NUM,
- 				     &regs);
- 	if (ret)
--		goto error;
-+		goto error_put;
- 
- 	mtk_wed_wo_queue_refill(wo, &wo->q_rx, true);
- 	mtk_wed_wo_queue_reset(wo, &wo->q_rx);
- 
-+	ret = devm_request_irq(wo->hw->dev, wo->mmio.irq,
-+			       mtk_wed_wo_irq_handler, IRQF_TRIGGER_HIGH,
-+			       KBUILD_MODNAME, wo);
-+	if (ret)
-+		goto error_put;
++	rc = initialize_event_pool(&hostdata->pool, max_events, hostdata);
++	if (rc != 0) {
++		dev_err(&vdev->dev, "couldn't initialize event pool\n");
++		goto kill_kthread;
++	}
 +
- 	/* rx queue irqmask */
- 	mtk_wed_wo_set_isr(wo, wo->mmio.irq_mask);
+ 	rc = ibmvscsi_init_crq_queue(&hostdata->queue, hostdata, max_events);
+ 	if (rc != 0 && rc != H_RESOURCE) {
+ 		dev_err(&vdev->dev, "couldn't initialize crq. rc=%d\n", rc);
++		release_event_pool(&hostdata->pool, hostdata);
+ 		goto kill_kthread;
+ 	}
+-	if (initialize_event_pool(&hostdata->pool, max_events, hostdata) != 0) {
+-		dev_err(&vdev->dev, "couldn't initialize event pool\n");
+-		goto init_pool_failed;
+-	}
  
- 	return 0;
- 
--error:
--	devm_free_irq(wo->hw->dev, wo->mmio.irq, wo);
- error_put:
- 	of_node_put(np);
- 	return ret;
+ 	host->max_lun = IBMVSCSI_MAX_LUN;
+ 	host->max_id = max_id;
+@@ -2329,7 +2332,6 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
+ 	scsi_remove_host(hostdata->host);
+       add_host_failed:
+ 	release_event_pool(&hostdata->pool, hostdata);
+-      init_pool_failed:
+ 	ibmvscsi_release_crq_queue(&hostdata->queue, hostdata, max_events);
+       kill_kthread:
+       kthread_stop(hostdata->work_thread);
 -- 
 2.43.0
 
