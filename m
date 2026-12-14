@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281526;
-	b=n68XNSJwqiQza9n+KjX5Lz/Ce5mNQF93R4MD3yPrJUmcbWxWutVOqtK0hORWnRtgWB1X
-	 h/3ag2H7KR4ZKPKQpHW5qqmxBuYSz9fwrMY/Zbsml5nn+ob5P+ULf7gCbKZ8l96GQa5aG
-	 2o2xF8ILDOCfjqiqdrxVa0x3mjLeT/op8lBpgwvufqyurTiaOVxzB7G03G6rIz4RRDBsm
-	 E3WIUr+avDpYPLsxDCVC/V9QYOxBZrCSLPuCeO4ToW3Wn8SVBTDXP9npktyy56NK/Z442
-	 B6xdncBEP8CjQlaEQN+T5xxiZCXv6OIebeirg3XmehDpx9HUAKjhGECSi0ywUaALf2g==
+	t=1797281633;
+	b=E+tzjjLxi1U3BL0c0QCUBVS+hFqeV/dGUrqbK71uVTcnCUHj3mKG/z1JfdUd0Xjo7Z1k
+	 7o34LY6RiTI7DnQRRMDQB0Ux91I+cku5Ah8TiBwodMiOD/wpDWWsygyPXGPISY8fC1GEK
+	 dNaLupz0DOPpMV15ZIH4lrn/WuAdC7B336r/c2pFXvywyRvIqpf2yI068Ju4R9PNWYxLS
+	 DxMGvdX04OzqNVqTS+ZXBwcaYQChR7ujiHaMCxBL2JgNqOP6d/83dxPXz5Qzieh6/AaUi
+	 WWg+9r0WWF4f4HJWaAnW3zorrWcaaRwU+wjRnWdS7U885fJg09pRzIiO0kmZk5FpQNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
-	b=N6KFSyRqy67mIfjlhwiWwKth5w+XQq230op/qndqReJWk8CyDlLZRME9eUekKDLH2Yqj
-	 6wb7NEoa/EZhFx8d4kPSbiN8BHCY+ghQt63vUmZZ4gtaJNX4As+utearaeGBj3/KyWSNh
-	 sb1nPgrtBDm15VPKs3ULQchaOk+9iPizvmrsgEHt8FiHnzJjaAajlPstUC7xjeM1195S/
-	 GQvaNEYUqwixnc1ZTrZfBWpmIW28Sb5xEerxNyF6N/KThS6MEGg7QDaH04e7ySAaMJ+ku
-	 D1/nVkJb+g20UXS15NsA0d+HtHrw3x4s88y/iF+jEjJh8gSCU/Tz7adj1YD77YCVlLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281633;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QU2pF4KG262d9g7OUGyh2Epl1XVgnp4e0nqm1ALh2KU=;
+	b=O2GCZdhZAKpVSbJ6lHsRAgDP4Xz42/7l1k+Pt8mQh0aMFY22e2sotO5FesVn5Qz7OChn
+	 cLhNfOeGK4Rmx/t2+gGZZmtKQsnwcSkFoMoUH3Y3i1EnqSt7sGypm8rEaoW5CnapTQkMt
+	 azxapLi9TWCVYDAFYYNubL+4mvEFLik9FVL308YOAhECa6aXQXY4+RydLoihXMnHvFy2h
+	 8KlR9PqxJvcBREG0Edf2dcH5BrfkQHKP2oQboARLAEj0+Mj2eshbbAt8qxe/93Plu34p3
+	 lVR135bWoUiaz9ltMDNukHY3yjMMtkk15OJsV6iyLyruQctlLtJ0ZqKeQGtpqYaoPdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Helt1ETY;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE5qPI+K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850CE606A31F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850CE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6CA606A68D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:53:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Helt1ETY
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd84544573so494825e9.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:52:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797281525; x=1797886325; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
-        b=Helt1ETY/SVg6jPc32yuWWdibP72YArzBjW1ULBXbmKd9cuczfWkBJzY7s1KxQQZ5p
-         hw6NRR2FEucDPiPNjbxABRN/bbnJC+WbAKVHzp6T8tnypB2TSARiT2sX8nsn4aamf9sf
-         XDKATRqXhEsHiED/S+ymYcpA3JbbD1WVXoRN455Z9OW6dU5Zr7iO1VQZrA7QcBPDt4Z7
-         zBbJN86psuNaoXMiozwTyXLGv8RNrVw453+aylh62N21/UCyOkwSQknG2soRSIdksh4u
-         XTYnqacFCt3NbpeqSU+edK9VU7Gyj/pH9a1sPWSIk+Dgpe8DKZ5IE/F/dQV6SCZ4n8YI
-         +Kpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797281525; x=1797886325;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
-        b=r5a31m2hMNvwuT3pTb+/ej7GTA47vNhG5nFgl/azUG9FFvaVOkt8UxOGJHe6QeVnIA
-         VAkg+SuKxvQxJ+LBUx7j4A8NYc++CIMmoNyxREyZXEGMpepl8Q3h2tztR1Cgpykj5gZL
-         Y6R9XYQIJQFJhr6wxTx7ffpHfXwv4CV9tyvE92wWWAO1GGCYGeAx4OY4zC+NTbOe4vN0
-         +iOgjnCdXstcR01mbaaobYmQvLFNy+ecoV3GwjI0DUC1VPcDixRI44Zd3P//Na/C2B/M
-         mIPg/WCy8UES2gV7N5cBKQd+7JEfqdFq8wjoWvj2wjSrW1hpI/ZBmcaLvKqt6QmcgtwU
-         Bu3w==
-X-Forwarded-Encrypted: i=1; AL+hErGTwlsceEtoJi3+XJcH1edrgsGsNTXiddmeMjbWn3v/blwNvNrjKy6IA7i58JzR5/eve3JdYD8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4Vfd4Vqa0lSqwE9Y8ly7e4XcP1aDTno13WFjucWLlBxvwHLxT
-	kW3L1voGAzxrRcSb9WPmtiWG9z4c3LV6Q3x700gxWmVjFvuYUGMFjjK/
-X-Gm-Gg: AZFdTZcqnwrUFNROo3gSmQ+NVVL9XGlmO2wG+zuDuUgw/c+Z3H1DqywwT+rOJUzYx0e
-	vufz2AYBsCPGJhhUTY1Vdi98KK3rTpObi4H93W9jUnR8xZJIq5HD9ef1h/I7FO4OqDzs4k61z5I
-	Kt13ZwODuVWovIBHbTiHOyj3tJesyC0Hjp5x+SqAu9qSXJeRPhPYLzeVkAVprfPaH/eLCCM8I0t
-	X/sLOAbE8WSQXZBb62JLVe/JRGkotEfOiakj0rB8jDCtjYRJLmXPKCRZnxWj/QcPoFQcd2Ekcp6
-	1uNKjWnO+z5fzXoWk2sRixf3x5D3mg0VWrQXuSi/LIruBVav/NzjM6mtyEhCBPJ2mHHltUMM87l
-	TDHd/xYpOjo04pF7TPZxlp0uL0xOinnVI9xyEa4YTXKmk/ZkGFo1xiH31r+MZtF5J3fdeb/yucW
-	TIRj8fB20xiI5jj4uKMqI+Yma3yld//9rfVXsnTYhRNMxBTe+1ax9IWJp2Ed+yB+/B5slw+SL/J
-	rpkC3BNSv54o5xeGCZ1WRl6f2z4OG23mCVAYra/vLJ9+E1iPazD7NCXJcNecUo1SqHjfclzdo/A
-	xYAffPnvT5JBCh8y9OIcLjOSQfjqJv3U0e5ziiPjrwQTMJ8cO6SiMuQM5G34iVM0a1c=
-X-Received: by 2002:a05:600c:3e0d:b0:4bc:2616:6f91 with SMTP id 5b1f17b1804b1-4bc34d6468amr157131905e9.25.1797281524613;
-        Mon, 14 Dec 2026 12:52:04 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1817sm17608125e9.9.2026.12.14.12.52.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 12:52:04 -0800 (PST)
-Date: Mon, 14 Dec 2026 20:52:03 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Hans Lin <tsehanlin@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
- <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander
- Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
- <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
- <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
-Message-ID: <20261214205203.5c6a6896@pumpkin>
-In-Reply-To: <CACwAPhOpE=xRA_jQqyECDgRmvh1gPLJJRA18+szq8DA4MsKL_A@mail.gmail.com>
-References: <20261211035632.2181390-1-tsehanlin@google.com>
-	<20261211035632.2181390-2-tsehanlin@google.com>
-	<20261211170344.192f0297@pumpkin>
-	<CACwAPhOpE=xRA_jQqyECDgRmvh1gPLJJRA18+szq8DA4MsKL_A@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE5qPI+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1060B1F01564
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:53:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797281633;
+	bh=QU2pF4KG262d9g7OUGyh2Epl1XVgnp4e0nqm1ALh2KU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=VE5qPI+KCVno9KWHZclwUmZdmFqnwyU4k6Ix5X2MFGqNxi1khe+DDIlGgoxH9kQjV
+	 G7pQ3X2nUxbTQjztdvWgjCcKBUB2QPycuhm0G4C/j3boHZThvordboO73i+tfOu1Lu
+	 DtG91Ly/bbe4jvXUVSmbsseC+1166lSl5Ead+pV0WriZN3N6Om71gs60Ldo16aPXTF
+	 rbza1yPhqRD3LSfVNqwq27uqsQDcqIHvUXYy3ICH0MitAHcqxnBQeBQAYIL2U0Tktt
+	 H0jyRNdb+MzRHY571sN7jdV05YbXw7c0xQZCgTkGR7pWzFJKKjtoMB+0fMTtp84pO/
+	 CWBeOF9N3p/nw==
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-943e8d35f74so6490185a.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:53:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9okgfDm6V2OxuEOpIxRTIC/UNgCLuAdKsjDuf0pg5q/V2IXFuBXZ5dAyjNEF4cvVbREkRFvA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dpJdCby0NAbvmCY/H8dciVUPDPWqA0R+oLcqOT+7Qo5q4oqxt
+	oR4W6eRwrAa3TgKpogMJeDN7xwdQUbvvuYPhEZF/n9/w7mKF/uvxiiaRx+jMx7qzQSCuF7U8UsI
+	qmPMROjkYWzgGVw59YOE/00wNsZ36dmc=
+X-Received: by 2002:a05:620a:7001:b0:939:f978:c1aa with SMTP id
+ af79cd13be357-94cae6e5994mr2767185a.11.1797281632471; Mon, 14 Dec 2026
+ 12:53:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,40 +59,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+In-Reply-To: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 04:53:40 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yUbZOq=CvwiY7V9PuCZnD_L6VP2R35FEiw0AH2K6wG0Q@mail.gmail.com>
+X-Gm-Features: Aa3M54o5yroEjujf_lcUtEI5mkD0AckHat9_4bhmfhfVaEyweY7R8CBGF-0T9lY
+Message-ID: <CAGsJ_4yUbZOq=CvwiY7V9PuCZnD_L6VP2R35FEiw0AH2K6wG0Q@mail.gmail.com>
+Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
+ non-THP_SWAP configs
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	linux-mm@kvack.org, Usama Arif <usama.arif@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>, 
+	kernel-dev@igalia.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 13 Dec 2026 21:55:05 -0500
-Hans Lin <tsehanlin@google.com> wrote:
+On Tue, Dec 15, 2026 at 4:17=E2=80=AFAM Thadeu Lima de Souza Cascardo
+<cascardo@igalia.com> wrote:
+>
+> On a 32-bit non-PAE x86 system, CONFIG_THP_SWAP is disabled and
+> SWAPFILE_CLUSTER is less than HPAGE_PMD_NR. That means that attempting
+> to swapin a huge page would try to allocate a swap cache folio larger
+> than a cluster, which is not allowed.
+>
+> That would trigger a WARNING like the one below and an unresolved fault
+> that will loop until the process is killed.
+>
+> [   51.828467] ------------[ cut here ]------------
+> [   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
+> [   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0=
+x88/0x5c0, CPU#0: swap/49
+> [   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #23=
+9 PREEMPTLAZY
+> [   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIO=
+S 1.16.3-debian-1.16.3-2 04/01/2014
+> [   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
+> [   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f=
+9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <=
+0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00  0
+> [   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
+> [   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
+> [   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010=
+206
+> [   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
+> [   51.832762] Call Trace:
+> [   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
+> [   51.832762]  swapin_sync+0x5b/0xc0
+> [   51.832762]  do_swap_page+0x223/0x12f0
+> [   51.832762]  ? madvise_do_behavior+0x190/0x4f0
+> [   51.832762]  ? folio_add_lru_vma+0x2d/0x70
+> [   51.832762]  handle_mm_fault+0x790/0x16c0
+> [   51.832762]  exc_page_fault+0x35d/0x7b0
+> [   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
+> [   51.832762]  ? __common_interrupt+0x44/0xd0
+> [   51.832762]  ? doublefault_shim+0x160/0x160
+> [   51.832762]  handle_exception+0x12f/0x12f
+> [   51.832762] EIP: 0x4f2278
+> [   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe f=
+f ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <=
+0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45  7
+> [   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
+> [   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
+> [   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010=
+286
+> [   51.836781]  ? doublefault_shim+0x160/0x160
+> [   51.836781] ---[ end trace 0000000000000000 ]---
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying P=
+F
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying P=
+F
+>
+> As large folio swapout on such systems will be split into 0-order
+> folios, and those will rarely lead to aligned contiguous slots being
+> used, such mTHP swapins will rarely happen. That means that checks for
+> such alignments will also waste CPU time, so just not try to attempt
+> such large swapins in those systems.
+>
+> Running thp_swap_allocater_test shows no such large swapins happen. That
+> is due to the splitting of folios leading to a reverse order swapout of
+> the 0-order folios. But even with that fixed, large order swapins rarely
+> happen.
+>
+> Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io device=
+s")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> ---
 
-> On Fri, 11 Dec 2026 17:03:44 +0000
-> David Laight <david.laight.linux@gmail.com> wrote:
-> 
-> > >  	if (watermark)
-> > > -		rb->watermark = min(max_size, watermark);
-> > > +		rb->watermark = min3(max_size, watermark,
-> > > +				     (unsigned long)LONG_MAX);  
-> >
-> > I don't think you need the cast.  
-> 
-> Good catch, thanks. Indeed, min3() already handles the non-negative
-> signed constant, so the cast is unnecessary.
-> 
-> In v2 I will also tighten the upper bound to LONG_MAX / 2 (so strict
-> signed '>' checks never break even on a 32-bit 2 GiB ring buffer):
+Acked-by: Barry Song <baohua@kernel.org>
 
-I doubt you can have one of those - there isn't enough kernel VA.
-I'm not entirely sure it makes sense to allocate 2GB to any structure
-even in 64bit - but others will disagree.
-
-David
-
-> 
->   if (watermark)
->           rb->watermark = min3(max_size, watermark, LONG_MAX / 2);
-> 
-> I'll wait a day or two for any further feedback before sending v2.
-> 
-> Thanks,
-> Hans
-
+Thanks,
+Barry
