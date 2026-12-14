@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217871;
-	b=xjWmAXc5R0x8YUlR0w7Vsi/luCbUe7wtZh/VdCxB9xUNihDdtkbmB2TZffkjVMIqwmGE
-	 PfWi+LSLMlQOoC1f5L/pXZqqny6X5GKKYIIh4Z4anxUtAiDkPHG+5LH9qPqu4RMkAB3ee
-	 e5A43C+jeLKS0M1KkE19wsqKc0Ze/OV+sBGvPl38x91pM7oAIggtUlJXR0MB7RJJxC74q
-	 HbjOJ6+IpH+nxHvUuI6m1WaMYrl9yjH3td50c6nFvzD/qiZkOegxlAa0NZy6FjZ7JfW80
-	 ZEnCkHalUNi9zF9GfXy7wpmf0/Sc5vIrKC1TLM+oV28RA2Jk4rSM7J3eHKlMSSEZtww==
+	t=1797218171;
+	b=NA1yefOnEAC0UTdEcqqTfFevWqRZaQ7uQqjL2j+VDikzFJcJ8aXeA+2XKYseFwngbXtH
+	 2X937sgjg63/8LmeCe67anGadYxZk9E22UaJLoO/IOLSdjQMkZncCYMQkpB//OqnO8LR1
+	 suKlJbShVIE7EeoXxsJl8O5024eOfr+h5EOionztL0Q2E1uun78KNuqSifjZx6SMhKUMZ
+	 ILRngBZbJ3z7XC85fq9+0/lzzm6iqSDlQ+Qb1b03x0GalZMt0H0PK5HyCgTsZ6Mxr3Z/H
+	 fvbVhjM5p6WXmqlkWUSik7wzZ37vAs8eet+Ku9OvQjSJ4gsRr5wxiUJUXK8CaktLWZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217871;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=19R/SxumIa1OE8uW2pXC5ggg3yjpUjxl73gAh1Pkl60=;
-	b=GLYyD+MX7a1Tx+sXrHyPCET0m2zYf50bNBd3rLSjLsF0vT4TsXLw5ZpPO0ganqG42fim
-	 HiPPQKZk1nMPVEvywIy8uDL305ua14D8YBphGilgPbQ1fhTRJW0UyYe+3wskInREc8nAF
-	 PQFNoB0GA1X5btCPc8rrXx54K8L3+Epf1X58LOozUyJq8+M6g/LMVssYjjrg82i0bAxYf
-	 +TryOyWNlsAwK5gC/V2bzV8MUzCc7jYN+CuM+jyibRtu6VqtDfXog4zTs2Rk6r7zdkbAJ
-	 1sJQtym6zfdyfHPPRZ1LArH+yMJUQnRpf7oVs3jdGBZaKfBEInlRO+9DM4PD0bOX21g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218171;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
+	b=OCyoFQtmVCiG+3T4XsgmlZxY5GFd9W3Q2cixgHBBuVBvIut+XJW/0mgkCdiZOkp24z/e
+	 PTpjDBGInlyylMvbkU91gmYzRjE88/TVpxYX4BALydUT9inx12/XuwkjYoc/KThOb0gW9
+	 ypsJqzNmla0r2Y7tSdTvD/AkLKcVP6n5RsiPwkpcrpOPlc2K4BHYbvV45rixaTSAkCOjj
+	 bxPUegdyEP2cNcpuKA9cEt/jQbZHgHmJ/GKf397tWurWtNBPiYewAg9oVQDGrLws4wsSB
+	 ZfuVJYwcJ9tJLM8Tfe6lYTQxQpmXnIRufAwzI+7AbvmrSq0TePGZffCzEmFU8h2BqAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byH2dZaL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=eltavine.com;
+	spf=pass smtp.mailfrom=eltavine.com;
+	arc=none smtp.remote-ip=198.54.127.74
+Received: from out-zbxj-a74.jellyfish.systems (out-zbxj-a74.jellyfish.systems [198.54.127.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7432606A31D;
-	Mon, 14 Dec 2026 03:11:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byH2dZaL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A72A1F00936;
-	Mon, 14 Dec 2026 03:11:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797217870;
-	bh=19R/SxumIa1OE8uW2pXC5ggg3yjpUjxl73gAh1Pkl60=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=byH2dZaLXmMfwh9U2kQU7Dznwe/O8Bn/3RKcYk/mae43bMdBIcxw8lXRMHBCK0ktB
-	 YGaz3gLsdC48zex9r+kSBm/vT1/FxsQ22HzlLvUl1MDXEFMOChkP4/y3SYP6eJw2j1
-	 Ljje2g7YtcTl7e9/ZhlPoWxVIkgKonT//gQztFeISbu4kGJSZDoCpezVVh5/IO19Ec
-	 VpsRvT0QojRy6WfNZwpfRrl3SrGXIW4Ciba5DAyzLuHPK3Q4B8qdQHmdBbEeW4PiC7
-	 8ra7yut/TnKE3IpHOf/5UG/goxbv6MYlUWKFUw8XrMsrzKHrm7HGbXElRov9Vj13e8
-	 qzxFbWGBZrriw==
-Date: Mon, 14 Dec 2026 03:11:05 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Sean Anderson
- <sean.anderson@linux.dev>, linux-iio@vger.kernel.org,
- stable@vger.kernel.org, Siratul Islam <siratul.islam@linux.dev>
-Subject: Re: [PATCH v2] iio: inkern: check info in iio_read_channel_label()
-Message-ID: <20261214031105.25caf872@jic23-hlaptop>
-In-Reply-To: <20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org>
-References: <20261209-iio-inkern-label-v2-1-93d6bb75ca0a@linaro.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94AA5606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94AA5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
+Received: from localhost.localdomain (unknown [64.118.140.61])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnlgW4Xnbz2x98;
+	Mon, 14 Dec 2026 03:15:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
+	s=spacemail; t=1797218155;
+	bh=TM2AimfxH6xKzVmO72/ndaBDG503/uav0C6vUOtyjM4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=bqxNhDJg8iLqomJCcqI28wAUPWoLl49zM2qz+9FHDWbliRuRE13gVrpvk2LTi7Z58
+	 Nim4StFR8AzwNtughRyebaMXAOHPBUweyy8qS5+gp+OjH+HMZaIQVPZ92y0ExsK9TO
+	 C/d3peP4MDUDARgX5EzW/Qpj5UDPSQB94tE2wXj2zeYF0lBlRB6FfO3fxRjgdG4NDB
+	 jptH/9q91lNhK7a/eXk/NmOUme2wHf3D6TADNOlirujsN2ts/VbvOjV0FGlBSyLPyE
+	 mKQxfhD0vWUCCH0klfpK0+tigETvPpHI39vcOBZ09kFKn+iNZmttT3SuG+3O5fzG/1
+	 JzbSGb+V+3iWQ==
+From: eltavine <me@eltavine.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iommufd: Use wake_up_all() for destroy_wait in iommufd_put_object()
+Date: Mon, 14 Dec 2026 11:15:47 +0800
+Message-ID: <20261214031547.26538-1-me@eltavine.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,103 +68,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: me@eltavine.com
 
-On Wed, 09 Dec 2026 13:31:19 +0000
-Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
+When iommufd_object_remove() waits in iommufd_object_dec_wait() for a
+concurrent holder to call iommufd_put_object(), the waiter misses the
+wakeup and stalls until the 60-second wait_event_timeout() expires.
 
-> When a provider is unbound while a consumer driver such as iio-hwmon
-> still holds an iio_channel, a subsequent label read through
-> iio_read_channel_label() triggers a NULL pointer dereference:
->=20
->     Unable to handle kernel NULL pointer dereference at virtual address 0=
-000000000000030
->     pc : do_iio_read_channel_label+0x18/0x70
->     Call trace:
->      do_iio_read_channel_label
->      iio_read_channel_label
->      iio_hwmon_read_label
->      dev_attr_show
->=20
-> iio_device_unregister() sets indio_dev->info to NULL under
-> info_exist_lock, but iio_read_channel_label() passes chan->indio_dev
-> directly to do_iio_read_channel_label(), which dereferences
-> indio_dev->info without checking whether the IIO device is still
-> registered.
->=20
-> Lock info_exist_lock and return -ENODEV when indio_dev->info is NULL,
-> as iio_read_channel_raw() and the other consumer helpers that call
-> into the provider's iio_info callbacks do.
->=20
-> Fixes: 0214b27fc949 ("iio: Add iio_read_channel_label to inkern API")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-Applied to the temporary fixes branch  I'm using to queue
-stuff up for now.  (strange thing that I tend to end up doing just
-before the merge window).
+iommufd_object_dec_wait() sleeps via wait_event_timeout() on
+ictx->destroy_wait in TASK_UNINTERRUPTIBLE state, while
+iommufd_put_object() calls wake_up_interruptible_all(), which only wakes
+TASK_INTERRUPTIBLE tasks.
 
-Thanks
+Use wake_up_all(&ictx->destroy_wait) in iommufd_put_object() so waiters
+in iommufd_object_dec_wait() are woken when wait_cnt reaches zero.
 
-Jonathan
+Fixes: 6f9c4d8c468c ("iommufd: Do not UAF during iommufd_put_object()")
+Cc: stable@vger.kernel.org
+Signed-off-by: eltavine <me@eltavine.com>
+---
+ drivers/iommu/iommufd/iommufd_private.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> ---
-> Reproduced on a Pixel 6 on next-20261208 with iio-hwmon as consumer of
-> the Samsung S2MPG10/S2MPG11 power meter driver (not upstream yet). With
-> fw_devlink=3Dpermissive there is no device link between iio-hwmon and the
-> provider, so iio-hwmon stays bound when the provider is unbound through
-> sysfs:
->=20
->   echo s2mpg11-meter > /sys/bus/platform/drivers/s2mpg1x-meter/unbind
->   cat /sys/class/hwmon/hwmon7/power1_label
->=20
-> Without this patch, the label read oopses. With it, the read fails with
-> -ENODEV, like reads of the value attributes, and sensors shows N/A.
->=20
-> The patch applies to v6.18 and v7.0 with fuzz. v6.12 needs a small
-> backport, because iio_read_channel_label() has no buffer check there.
-> ---
-> Changes in v2:
-> - Trim the backtrace in the commit message per submitting-patches.rst (An=
-dy)
-> - Add a blank line after guard(mutex)() in iio_read_channel_label() (Andy)
-> - Collect Reviewed-by tag from Siratul Islam
-> - Link to v1: https://lore.kernel.org/r/20261209-iio-inkern-label-v1-1-30=
-58d0c51728@linaro.org
-> ---
->  drivers/iio/inkern.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
-> index 565beff763a8..ed2a7aec483f 100644
-> --- a/drivers/iio/inkern.c
-> +++ b/drivers/iio/inkern.c
-> @@ -1041,11 +1041,18 @@ EXPORT_SYMBOL_NS_GPL(iio_write_channel_ext_info, =
-"IIO_CONSUMER");
-> =20
->  ssize_t iio_read_channel_label(struct iio_channel *chan, char *buf)
->  {
-> +	struct iio_dev_opaque *iio_dev_opaque =3D to_iio_dev_opaque(chan->indio=
-_dev);
-> +
->  	if (!buf || offset_in_page(buf)) {
->  		pr_err("iio: invalid label read buffer\n");
->  		return -EINVAL;
->  	}
-> =20
-> +	guard(mutex)(&iio_dev_opaque->info_exist_lock);
-> +
-> +	if (!chan->indio_dev->info)
-> +		return -ENODEV;
-> +
->  	return do_iio_read_channel_label(chan->indio_dev, chan->channel, buf);
->  }
->  EXPORT_SYMBOL_NS_GPL(iio_read_channel_label, "IIO_CONSUMER");
->=20
-> ---
-> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-> change-id: 20261208-iio-inkern-label-6809922cf3b8
->=20
-> Best regards,
+diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+index 86549f1e40..df06734d47 100644
+--- a/drivers/iommu/iommufd/iommufd_private.h
++++ b/drivers/iommu/iommufd/iommufd_private.h
+@@ -204,7 +204,7 @@ static inline void iommufd_put_object(struct iommufd_ctx *ictx,
+ 	 */
+ 	refcount_dec(&obj->users);
+ 	if (refcount_dec_and_test(&obj->wait_cnt))
+-		wake_up_interruptible_all(&ictx->destroy_wait);
++		wake_up_all(&ictx->destroy_wait);
+ }
+ 
+ void iommufd_object_abort(struct iommufd_ctx *ictx, struct iommufd_object *obj);
+-- 
+2.43.0
 
