@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=pNnXs/CnRtdI7gzR497ngW7aN4GklHOmMrdvvPFhGv6zPUyVwB1MuOaKwQCE61xWx0IT
-	 hndFIr1HWAvJ/8Ms4QSoIpyblxrj8tEU7rNXtRe6jrBjHplWjY8MPqt+iACLmRgzPjHu/
-	 bn2FKAv+KkpQVkk8fZ9wLuLJI2WSqiY3XG+vJDPxJmlBzC7Dzm8acbdWIEzTZZhQzE5Ou
-	 JmJBsNKeEQ7yUIY5VErL5BOzQ4RgxyQPbhNDVvGKk0vH4/mFgYOEd71MiGvXYBViZAZp3
-	 04yZoMf1rwL+j8KD0Jnhkl4S8mo2CvvhWwtx96nrXbnwW5wVpnIxpjQ7lnIXSpbtwlg==
+	t=1797239283;
+	b=1Kufv3XYwJ1c/mm2NIy5f67Uj5LxbiBkYE/9LOg+y+TjHAINYvWggBcDBjS+vKwebOGy
+	 9VLVgMRhKdwlVoVMX9a/aDM6PioGNpkf52n5NpNdY+eCSgi7EUM/bB07oKUXO8d6ehFcv
+	 aovJwejAO8caW5sC7dlVjkZ/4Fl3bKKtKJaVWj1wRdRh954J67ZWX5nNiIvnCjshWPsQr
+	 gMJssZE1ev4AXe4kSbsHZFmEo/j8vdTqqhEwtvhFqIcpLrHEs/Op5O+y85ZznSz0uoLwb
+	 xhFNo6VE/dLy8MyM5Jo8hYDys2Hbu/YYGuk1WcjWx5MkKOejk0eiJL6j2e1ZckO/XrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4asDsSNHTf6N736m4fREK09UJESSB05RNUOZCZmgUQc=;
-	b=jXwxJzlh9t39P9EyiU01D8bI0WznYYuBgz6GAOyojpr9+8McwI4i+E0kgO+3hv/jNR/O
-	 IDcnX/E52jgHl4FaU8SsbHBDVROKR0OpI5RQyNGz2ABcg0cH7tBzul4cJE20ePwCy3cGx
-	 lucv8eqm/MWP4CjUqGfZig5Etx0jarN8JdurtdE9DD36n68CZoSX1lfDUOYkKdf1bvo9q
-	 DX5dIgGoKJd1Agd6kUW9P3oh/FqOGA2YkWIRYrakx44VNFGDejD0pU7eA9+OIk16WIz/1
-	 fc8QG2uwKVBy36iVqvPj9zoICrVho7qViNzDxupgy+Mg8efYVHzfFEo16d6yeiFI8/w==
+	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=;
+	b=D6v+EHqMyvEvslQZaN0X6Eoc1qd43EYVGr1yAJjfkk4hEFA7Jr5MUxLuTeNsvNki/64u
+	 hXJ0HqwupsgP6/5ym1RYCjnxqD0rXbOOh+RkWRsdzAjLV1owkQhPXuC/UfE0Pvc2np0BO
+	 nD6N4PHgOhPVblzzrUw9jEBFsB85/nKx1Zk3pAiz2PFCvBxMl/EWuw4f5fvA9XI82TI0E
+	 7ZvxIxuuHgd/jhbtQPrrW5zQ4H//5xM5umPzEXh2PyM2w0foKfjBrLtUBwlkDw46N/WSr
+	 01KWg6o0RtuhqkmawvDC49o9dxQ61fJpJEQTdAfUgeup1cavx+IgulceKuLZZtH1JjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOSQxSr2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHY9ejUJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4681A6074A9C;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90ABB6072CA6;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOSQxSr2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCEE1F02803;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHY9ejUJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08B21F01823;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=4asDsSNHTf6N736m4fREK09UJESSB05RNUOZCZmgUQc=;
+	s=k20260515; t=1797239283;
+	bh=NOaNIDjPkN/ElhHq/Occ4Wtkl4qPxSzo0qpPcFn+ots=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lOSQxSr2izTA62USA3iqUBSrunx57nch9BpxsXSA3RhmNQ/BTWC8qw+Wb3U19bt+j
-	 kK/Go7D9T1plRosMnUtj+TpQBgtB2KOOFVXyxo0T80wI8IYjYauLLRzac22S5Cd4OJ
-	 IB1vCPpeNsolmwBxAmbTaI8h9+2V2Ol2bsP5oHf9RtUNwepWHgArYQMYeT+AWQ0H12
-	 kCiLIlo9PySwwLN8X/S0UnnZT0K+saymhXbgUv3D9+ebV7QytgaoG1vDyuURRttIku
-	 bxNVKFj7OwZmTltZLpfvtPERtJTGiBxDJH2e4UwJhe0y0hQs1MWReQSY4lNcdVOflZ
-	 KP6/AMiZb8BiQ==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
+	b=AHY9ejUJ9E0751Iyogk2Lb+6H+dfCX/k1vhITNTiI9msrwq3+cizs90pYiWHpCqXQ
+	 4gDpms1Ijrs5aviK0Ci+hVT7cu2njATcjg0GhOMhLX2bEQiElRkghDFeV6AJgXojMM
+	 dJ8wy2iQUzgk+EByMLDfHBJssXwZJ/XirqAXYYHeTDz5sQ7oEkKqq6gMHyaD5uT7ZP
+	 sng5dBtVWnC4hX51Fpa0ziaoZWzJ2qu827jWwuo3fwObfD6aoxWTuf1r70PVrOeaPH
+	 ACjNS/KbzLNBI5L+e4hadBemhNdW+t8gTQ21w+j2GxMmsPAxGBfZNpZj6z35YyC+6B
+	 l8yq3Im2roNew==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Srinivas Neeli <srinivas.neeli@amd.com>, Marek Vasut <marex@nabladev.com>, 
-	Michal Simek <michal.simek@amd.com>, Vinod Koul <vkoul@kernel.org>, 
-	Suraj Gupta <suraj.gupta2@amd.com>, dmaengine@vger.kernel.org, Alex Bereza <alex@bereza.email>, 
-	Frank Li <Frank.Li@kernel.org>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
-	linux-arm-kernel@lists.infradead.org, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Subject: Re: [PATCH] dmaengine: xilinx_dma: request channel IRQ after channel
- setup
-Message-ID: <20261214-nippy-aggressive-porcupine-07d6d3@quoll>
-References: <20261211150211.1670341-1-yuanfuxie@stu.pku.edu.cn>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, Houlong Wei <houlong.wei@mediatek.com>, 
+	Hans Verkuil <hverkuil@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, stable@vger.kernel.org, linux-media@vger.kernel.org, 
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>
+Subject: Re: [PATCH] media: mtk-mdp: set drvdata before registering video
+ device
+Message-ID: <20261214-overjoyed-olive-buffalo-f70e29@quoll>
+References: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,68 +63,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211150211.1670341-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044104.2934732-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:02:07 +0800, Yuanfu Xie wrote:
-> xilinx_dma_chan_probe() registers the channel interrupt handler with
-> request_irq() before chan->start_transfer is assigned and before the
-> channel tasklet is set up: request_irq() is at
-> drivers/dma/xilinx/xilinx_dma.c:3133, the start_transfer assignments
-> at :3141-3150 and tasklet_setup() at :3165 (master b83b037f934e).
-> From the moment request_irq() returns, xilinx_dma_irq_handler() can
-> run concurrently with the rest of the probe. If the DMA status
-> register reports a pending interrupt, for example leftover status
-> bits on a device after reset, the handler takes the FRM_CNT/DLY_CNT
-> branch and calls chan->start_transfer(chan) (:2036). That pointer is
-> still NULL at this point, because the channel is allocated with
-> devm_kzalloc(), so this is a NULL function pointer call in hard
-> interrupt context and it crashes the kernel.
+On Sat, 12 Dec 2026 12:41:04 +0800, Yuanfu Xie wrote:
+> mtk_mdp_probe() publishes /dev/videoN by calling
+> mtk_mdp_register_m2m_device() before the VPU side is set up:
+> mdp->vpu_dev is not assigned yet and platform_set_drvdata(pdev, mdp)
+> has not run.
 > 
-> Trace from a v7.3 KASAN test kernel with an unmodified xilinx_dma
-> module, on a synthesized platform device; the test environment
-> preloaded the channel status register with a pending IRQ bit, held
-> the probe thread for 3 s right after request_irq() with a kretprobe
-> and raised the interrupt in that window, as a device with leftover
-> status bits would:
+> v4l2_device_register(), called just before the m2m registration, has
+> already set the platform device drvdata to &mdp->v4l2_dev (it only sets
+> it when it is empty, drivers/media/v4l2-core/v4l2-device.c).  An open()
+> landing in this window therefore reaches mtk_mdp_vpu_register(), which
+> takes platform_get_drvdata(pdev) and uses it as a struct mtk_mdp_dev *
+> -- but it is a struct v4l2_device *.  Reading ->vpu_dev at that wrong
+> pointer loads from beyond the end of struct mtk_mdp_dev, into the
+> zeroed tail of the surrounding devres allocation, and yields NULL,
+> which vpu_ipi_register() dereferences:
 > 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  RIP: 0010:0x0
->  Call Trace:
->   <IRQ>
->   xilinx_dma_irq_handler+0x25c/0x270 [xilinx_dma]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_level_irq+0x120/0x250
->   </IRQ>
+>   BUG: KASAN: null-ptr-deref in vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+>   Call Trace:
+>    <TASK>
+>    vpu_ipi_register+0x32/0xc0 [mtk_vpu]
+>    mtk_mdp_vpu_register+0x51/0xa0 [mtk_mdp]
+>    mtk_mdp_m2m_open+0x77d/0x8d0 [mtk_mdp]
+>    v4l2_open+0x11a/0x250
+>    chrdev_open+0x159/0x370
+>   </TASK>
 > 
-> On a real device the same crash happens whenever the interrupt fires
-> in this window while the status register carries an IRQ bit.
+> Move vpu_get_plat_device(), vpu_wdt_reg_handler() and
+> platform_set_drvdata() before v4l2_device_register(), so the video
+> device is only published with the VPU data in place;
+> v4l2_device_register() then finds drvdata already set and leaves it
+> alone.
 > 
-> Move the request_irq() block after the start_transfer assignments and
-> tasklet_setup(), so the handler is registered only once the state it
-> uses is ready. The code between the old and the new position has no
-> failure exits, so the resource state at every existing failure path
-> is unchanged.
+> The failure labels move with the code so that each error path undoes
+> exactly what the completed steps took: vpu_get_plat_device() holds a
+> reference to the VPU device (it looks the VPU up with
+> of_find_device_by_node()), so a failure of vpu_wdt_reg_handler() or
+> v4l2_device_register() now falls into a label that releases it with
+> platform_device_put() before the workqueues are destroyed, and a
+> failed mtk_mdp_register_m2m_device() undoes v4l2_device_register()
+> first -- it must not call mtk_mdp_unregister_m2m_device() because the
+> former frees its own state on failure.
 > 
-> Fixes: c0bba3a99f07 ("dmaengine: vdma: Add Support for Xilinx AXI Direct Memory Access Engine")
+> Fixes: c8eb2d7e8202 ("[media] media: Add Mediatek MDP Driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/dma/xilinx/xilinx_dma.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
+>  .../media/platform/mediatek/mdp/mtk_mdp_core.c | 39 +++++++++++-----------
+>  1 file changed, 20 insertions(+), 19 deletions(-)
 > 
 > Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> xilinx_dma module built from an unmodified v7.3 source: a test environment
-> synthesized the platform device, preloaded the channel status register with
-> a pending IRQ bit, held the probe thread for 3 s right after request_irq()
-> with a kretprobe and raised the interrupt in that window, producing the
-> crash above in 3/3 runs.  With this patch applied the same test gave no
-> oops in 1/1 run and the probe ran to completion; there are no new compiler
-> warnings with W=1, and checkpatch --strict is clean on master b83b037f934e.
+> mtk-mdp module built from an unmodified v7.3 source.  x86 has no MT8173
+> device tree, so three test-only modules provide the environment: one
+> registers the "mtk-mdp" platform device with a minimal device node, one
+> fakes the VPU platform device, and one holds the probe for 1.5 s with a
+> kretprobe right after vpu_wdt_reg_handler() returns, which is still
+> before platform_set_drvdata().  The natural window is the two statements
+> between video_register_device() and platform_set_drvdata(); it was not
+> tested by itself -- all runs used the window widened to 1.5 s.  A
+> userspace loop opened the published /dev/video2 in that window and
+> produced the report above in 3/3 runs.  With the fix applied the same
+> test gave no report in 1/1 run, and none of the 525 opens produced the
+> driver's "vpu_load_firmware failed" or "mdp_vpu register failed"
+> messages.  The patched run used a module built from this exact patch
+> (default and W=1 builds, no warnings); the failure-path rollback was
+> rechecked against the resources each completed step acquires.
+> checkpatch --strict is clean.  The publish/set_drvdata order is
+> unchanged on master 07aa4b02beee4a45, where the patch applies; the
+> master file differs from the tested v7.3 file only in two
+> devm_kzalloc_obj() lines (:113, :152), outside the patched hunks.
+> 
+> A reproducer is available privately on request.
+> 
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
