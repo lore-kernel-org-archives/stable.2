@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254698;
-	b=FqIVjy8myWBMV/tvg8nSsw5NG/sYay/2x+qrJJgS+ByiRWLzfJAlgp91PbDa9Fd008Kc
-	 1iWPH2LSB7DcgnsX48FTnfKb+USG+H0Ay0YB7ZcGch+yFYYafeBLdf5ExvJvX7tu8nnum
-	 pyRUfY/FyGFGbLYkiE1aAkstc3c781Uybed/uoeFEq8qim/TVlZviOhvpLCeBmLPbN9CG
-	 VVgVbfRSLfBp/jdA6f7Mv0kUEZOcWPkaRxiwVGX+jwlS+5P06aEVsKGLus50IhynYjXGu
-	 3LqAm3SKvkPV2xdRUSm6fpj0UbxVMb85GRzjjcAwaAs+5XKAXtCOPLHiGgVsQPdj0QQ==
+	t=1797254729;
+	b=mCrQEbx9GNOgI0rKeefhhBsv7bLM0leF/E9OCKPtQhll/6LgNT/t/8fu4qGEKC09EKc9
+	 xkR+DrEQKSRVrYU6u8xMcJdSYT2R6k5PtXqsZLL7HqDJBh+yB+7LNEozJJWh3yqZCv+NW
+	 mAy5OupNfDV5hJAohqYMyLph9/U6OkELKVNjiQRPrYvMFaJ7/uXYMWIuK8T5OVwt9pZ/s
+	 D1im3jzJmkHgpxDUHRl4HN6knZn8ehEIYOH2HxPYuOYRh14QkM7V7gLGf8Z3Ug6x1tfkl
+	 qbygBv8nzb6UVktgpQ1AegRPhEprH3x4ISYNIwdxyyiji7K54M/2rEn0LVvNs5N+SLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254729;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2w38kAFQMsW30DOS+FCnkx9ZDzf1dm4zTV0TwKo2wHw=;
-	b=BpCOw2pXQZBXfCfGnx6E0nPgKyE9FTfD3GhVK02N9hOhRz3SBZETUzcFYyiSXNRpZnJt
-	 Z93/cd/P/x5NgoB4cuAcr8EhkY+85qRw8C9Etp/B0AOg5tJNxtfuos6X6eLJxhE+twD9F
-	 GYhyyR0oc4/eGXV86jD/JYhtB6lFFfET1LXrpWk1IY/krDO+P7FoVc0JvXlLyf9Wv3pq5
-	 e3KI/8aFdxmAAluK/essq8UCSgr1waOXAt3jp8e0bO7pPIfBPwiOVYcpN9Lhah2qZ0nkA
-	 yTukUOaSk7wu4Z76+m45hxnYUFRevQF42NTmWTH2P86Dx8WDaXhhcaViGd1ZzcIg2KQ==
+	bh=HuSkbgaGGuLrnwoX77wOxVJLw2zZfALDCD4+D06TpnQ=;
+	b=frOa7VJMc4OSX4JPAl4xhlPbQjATYr7Tq8kNlS9iec74HnJ64VOwAcU3bbZ0bk/slrV8
+	 c8VdiGbIFZ/Vm88Suuk5ngqzRYuOXwahTYLpvMCpYZSy7+8zuhUA3ZjidiSFcyU7Osbef
+	 yxKMVRvCWxuOkhXPUOUR+xp+/HPaTgD4LU4xkgPcTj8cFaO8aWFqH+3WdNIy7yNrqvRUc
+	 hyOyPyy7BLlD8b46QRtZGGzpzIV/3EmZy5rbn1axXUvREBjgJ6ZUTrQs3xoEDPgOtBPNm
+	 PXlKHXmTCIUenT09MW1am2sWEWKpZ95GQJPSi0JqVjfkeJGp5RnqGAoB3JlR3fa788g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="M/NixuL2";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=osUHypt3;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57F9606A32C;
-	Mon, 14 Dec 2026 13:24:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A57F9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7BD606A334;
+	Mon, 14 Dec 2026 13:25:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7BD606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=M/NixuL2
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=osUHypt3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2w
-	38kAFQMsW30DOS+FCnkx9ZDzf1dm4zTV0TwKo2wHw=; b=M/NixuL2AxHaU+5r5h
-	7rKr6WNpDvowdYvf/ZqePNggypHn3zE+n3AdyyyIZ4spDDknfR92W77++uGWiIWq
-	B2aC11CkFW3NiAf6RFKfxu+CdsLFKfLcdfY0g3ogS0LrfswK4P4z+hJVhCw6yEsB
-	OVt0IdzxtI4BU2cNSmI1Bzyq8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Hu
+	SkbgaGGuLrnwoX77wOxVJLw2zZfALDCD4+D06TpnQ=; b=osUHypt3hzGGPVjRYO
+	aiks87FuMh6mKUGh8CgUEO4fdeJPe12w47unTk9Xjq60skKpaSJ53AxAAHZhTyLn
+	lTn0DuuOKQYx8KZgZP6M7KWa7HWfozOphIM7fwYAZmpx9K+KtByjRx6QZ7T6j1tf
+	feT53grkgV2m4VrIWXvoAaxJE=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAH9DUT7h9rfxmYOw--.51904S2;
-	Mon, 14 Dec 2026 21:24:36 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3v9Uu7h9rRjowPw--.24070S2;
+	Mon, 14 Dec 2026 21:25:02 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Kristoffer Ericson <kristoffer.ericson@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+To: Richard Weinberger <richard@nod.at>
+Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
+	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] fbdev: s1d13xxxfb: clear freed regs_save and disp_save pointers on resume
-Date: Mon, 14 Dec 2026 21:24:35 +0800
-Message-ID: <20261214132435.227801-1-zihengw03@163.com>
+Subject: [PATCH] ubifs: stop background thread and timers before freeing mount resources
+Date: Mon, 14 Dec 2026 21:25:01 +0800
+Message-ID: <20261214132501.227820-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -63,51 +62,94 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAH9DUT7h9rfxmYOw--.51904S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr45GF4DXrW8try3JFyUtrb_yoW8WryxpF
-	sYgF9xtr15Gr4xGrnrAw1xAF1rJa4rtFWYkrW2yws5W343CF48urWkWa45Wr98JFWkWrWU
-	KFZF9ay5Gay5uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jEv3nUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRjs2sf7hQIXAAA3z
+X-CM-TRANSID:_____wD3v9Uu7h9rRjowPw--.24070S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrW3JFWUGw1fWrWfZFW3trb_yoW5Xr1xpF
+	WrKryfKr1kGa4I9Fn5XF4kZFWrtw4kCa45urWUCw1fZw4akr12qFWj9FyFgr4UGFWfGa12
+	9w48W3sxGr4UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZ9N-UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q9puWsf7i8LkAAA3c
 
-In s1d13xxxfb_resume(), s1dfb->regs_save and s1dfb->disp_save are freed
-with kfree(), leaving dangling pointers on struct s1d13xxxfb_par.
+In mount_ubifs(), the background thread c->bgt is started before
+ubifs_read_master(), LPT setup, journal replay, and recovery. On a failure
+after kthread_run(), the error path currently frees orphans, destroys the
+journal, frees LPT structures, and frees c->mst_node and c->rcvrd_mst_node
+before calling kthread_stop(c->bgt), while free_wbufs() also frees
+c->jheads without canceling write-buffer hrtimers.
 
-On a second suspend/resume cycle, s1d13xxxfb_suspend() skips allocating
-s1dfb->regs_save because the pointer is still non-NULL, copies register
-state into freed memory with memcpy_fromio(), and s1d13xxxfb_resume()
-then double-frees s1dfb->regs_save. Clear both pointers to NULL right
-after kfree() (clearing disp_save as well for symmetry even though its
-allocation path is currently #if 0'd out).
+During a read/write recovery mount (such as ubifs_recover_size()),
+non-synchronous journal writes can arm write-buffer timers whose callback
+wakes c->bgt. Stopping c->bgt and freeing c->jheads without first
+canceling those timers leaves both c->bgt and wbuf_timer_callback_nolock()
+able to access freed mount state.
+
+Add a ubifs_stop_bgt() helper above mount_ubifs()'s kernel-doc comment
+to cancel write-buffer timers and stop c->bgt, invoke it at out_orphans,
+out_journal, out_lpt, and out_master, and cancel wbuf timers inside
+free_wbufs() before freeing c->jheads.
 
 Compile-tested only on x86_64.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/video/fbdev/s1d13xxxfb.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/ubifs/super.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/video/fbdev/s1d13xxxfb.c b/drivers/video/fbdev/s1d13xxxfb.c
-index ab09790d6268..554b50658ff2 100644
---- a/drivers/video/fbdev/s1d13xxxfb.c
-+++ b/drivers/video/fbdev/s1d13xxxfb.c
-@@ -979,12 +979,14 @@ static int s1d13xxxfb_resume(struct platform_device *dev)
- 		/* will write RO regs, *should* get away with it :) */
- 		memcpy_toio(s1dfb->regs, s1dfb->regs_save, info->fix.mmio_len);
- 		kfree(s1dfb->regs_save);
-+		s1dfb->regs_save = NULL;
- 	}
+diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+index 38972786817e..7e12b3105971 100644
+--- a/fs/ubifs/super.c
++++ b/fs/ubifs/super.c
+@@ -875,6 +875,7 @@ static void free_wbufs(struct ubifs_info *c)
  
- 	if (s1dfb->disp_save) {
- 		memcpy_toio(info->screen_base, s1dfb->disp_save,
- 				info->fix.smem_len);
- 		kfree(s1dfb->disp_save);	/* XXX kmalloc()'d when? */
-+		s1dfb->disp_save = NULL;
- 	}
+ 	if (c->jheads) {
+ 		for (i = 0; i < c->jhead_cnt; i++) {
++			hrtimer_cancel(&c->jheads[i].wbuf.timer);
+ 			kfree(c->jheads[i].wbuf.buf);
+ 			kfree(c->jheads[i].wbuf.inodes);
+ 			kfree(c->jheads[i].log_hash);
+@@ -1189,6 +1190,20 @@ static int check_free_space(struct ubifs_info *c)
+ 	return 0;
+ }
  
- 	if ((s1dfb->display & 0x01) != 0)
++static void ubifs_stop_bgt(struct ubifs_info *c)
++{
++	int i;
++
++	if (c->jheads) {
++		for (i = 0; i < c->jhead_cnt; i++)
++			hrtimer_cancel(&c->jheads[i].wbuf.timer);
++	}
++	if (c->bgt) {
++		kthread_stop(c->bgt);
++		c->bgt = NULL;
++	}
++}
++
+ /**
+  * mount_ubifs - mount UBIFS file-system.
+  * @c: UBIFS file-system description object
+@@ -1570,16 +1585,18 @@ out_infos:
+ 	list_del(&c->infos_list);
+ 	spin_unlock(&ubifs_infos_lock);
+ out_orphans:
++	ubifs_stop_bgt(c);
+ 	free_orphans(c);
+ out_journal:
++	ubifs_stop_bgt(c);
+ 	destroy_journal(c);
+ out_lpt:
++	ubifs_stop_bgt(c);
+ 	ubifs_lpt_free(c, 0);
+ out_master:
++	ubifs_stop_bgt(c);
+ 	kfree(c->mst_node);
+ 	kfree(c->rcvrd_mst_node);
+-	if (c->bgt)
+-		kthread_stop(c->bgt);
+ out_wbufs:
+ 	free_wbufs(c);
+ out_cbuf:
 -- 
 2.43.0
 
