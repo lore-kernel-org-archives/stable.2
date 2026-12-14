@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272020;
-	b=NarsiYoMjS8xpKCSoAtSRvpl7yM231U4wx8/Y/SZjiTWj0zoBRaQLvD6P2lMQvaT+yRi
-	 9if94msx6w3SrmIG2cy+fzmy7nEfCqgmFKHjMyJcIM2XBecgLyO2ADUOHoPLtgWvoStqh
-	 1ZRBqKPiJOrZSZsNDOYKUDdHoHWD3wAhbkYWtHHIJxgK65XNLKLjnAn0HylVQMv4aAKFE
-	 gaTE5kutMjiR2wFtGt2jhfgcAB0lTsN0E4AVCWyddPJe/ns79KktWm/0nZ2LXPGwFP2NE
-	 YeN2Q1Lsnz0ARSCbGRsqgm1M9udIbnKDe8irNI6Tqm1lAvG9bfxIl95zMZjW9txL9Tg==
+	t=1797272023;
+	b=uDe7hk7xNfHc+4DY70mV6VPXNeHMhkDgyQLzc1LJhp0uawh61uCGHl1Xjbmr+KGZCLCW
+	 Gdcvexwzt9BlGuNjXiA3jXYghw1Xz+YxaW9mMXmfAONi47ovEuSjc1cMsMJSQt3KEtXZU
+	 DqBhaSghhgx7iY0pyS33/WgmsytaKUzFkjP4E2T7YOAZR80TJlqz3PAWmAaY2KgNiFcRE
+	 F0gDR9xcVqDZkmttxdRjxAvBCjQhs9GqzuG4JxomBEBs2RwZixGM6CAfT4+4jFgvIGK8U
+	 9XQz9aONaWPnhdaElqhTlSGgMhNGu/pBh6uL1OuZmff94iTs3lYHXza5xbmBmsfQpZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272023;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
-	b=3f/4tMIcdKNwiG1c/x9WThqSlA2WUN+CwVE22YKkM7QLRssjDJssZitHv0DPwVXlV5ku
-	 XXfMKKTBJa/LeRCKj5Vecvjz2KduAlaWI6SGN68n7Q9X9ysGHAlMnXNclbsr13t0X6qFt
-	 zH3i3rWNtRPa3kIPaYz/xe8VWQPK5wlO51/hNvWnIcz/96/O+JL/HRYkxPEBuGQpxhTIC
-	 AWcbjbtx1EMIY+NjFqW9Jh4yTWYCpNvJCkLoxyoexHlgO/ieBkfyjgheN9MaenSqi7Hlh
-	 P1Quycwi03rdIcpzICfDSY/ivtd4w55bJHIEU+1RgxcIknlb/u1Sd2V2XkvecaW0zFQ==
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
+	b=jIa7KyUEQ/B5Oftu+HoDXZ9XjfebwpI/+i+iO2GpvC/re+oxClLDchDY90o+LtIxUE5Z
+	 W7ARh7bDbNFmwyy1sAk3KyyPUoZwaGR2d7cogfZ0vyKH4TG02EqZtjIshALCaHgReyBaI
+	 Ve0FLEFfRehL/uHcBMxf1a3pZnYQlrs4BmNrLMnx6vVPq5hWbN0WlENGxntPKLT5uL1KQ
+	 98W91/1f/QauAw+hAHkAjG0WSb27v4uw/CEAcQIrUljzTpkgRiNtQxdyRSX1/Yfi8YJck
+	 I3/C+OIgEimjbuQHCU/SN3QfQ/tszmRS54LDYY0kqAowi2MD+mgR7FNp45ikR4TQDlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246A3606A332
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:13:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246A3606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A9606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9A9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso5977227eec.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:13:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8255327a28fso3991967a34.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:13:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272019; x=1797876819; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
-        b=iIa9NhfTSPp1OAPtVni1BorbEjGe1u9YI7fFPhO6z/M0XsOerIPyEGE1ptadC3FIeE
-         lxQGP9Uv2MU7+bZSFaQcIXDnMTtZa2mgqNhKQGVHaAXFB2MTiQEpZ4s8grhXq7dQfiJG
-         Ind6X/76SADj72b8kCdB2K/90JfA1dSaSJ0Nuv+a6b8q1FnzJJFHEN2JefSzeVkmKXVE
-         wzPiFv3KoLFPswa0i70GX6LwYAkanBSnWDjjyVLpARDObDOMRCQvmK+LPkncCTgxS7BQ
-         g2MezBSL+YgZPkZpZEum80wL4zneRzYKm6QxYRI2lNf8JZpd0wGmlaN6XI5on7l/zabk
-         AL8Q==
+        d=google.com; s=20260707; t=1797272022; x=1797876822; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
+        b=KLtMC0GxcNeMUlkDNHbG+MONn+BrVgmGTKePeWk10KldfdBcURCv3LbBgvdcOiuAPi
+         PBpClqt25o+DGR8qFR82NjgJtF0JwD03Up+78SyeSEXS6yGc2+HnZ1vgaWtUwx+0ePWW
+         4ilWkDaPGyKUA5KW0lkaiCadudVD+KH5ZbAb1BUsaFkm5BlEJRWdLfTdOQezDwSMEc8S
+         cbVHnunfQHL8RSovKx2LhltqwPTUMwE4m8CBqKLxAmJrP7F8XB7Sqa5LVXJqcpKng9Yr
+         gl38eL4L7oumpBUyJa1ApL6nU1wh2AZsYr/70j/0jdlI9t7u1RT3TlEi8ZfY5ANnk3rV
+         P6wA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272019; x=1797876819;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
-        b=W4tQm5hPDPQzrqB+2kiFcbJfRrDjDsdVlw3FcyIBGYMRXbGX/5T6GtS2MY+FtCLm5o
-         SvHTViqUpwvavk/5MAiRk6TkdA3g9iJZNvOiWxNm2bLQZ2xOEUXa/fKjeA2HYpIv7ug1
-         JH2WzUYEleszP1f2+113HCMiiKw65XL07za7j6UGVjvujvOpgEYp2YhOJ1rEY6R3i5w1
-         gVpCcq0jg7GjsRj0siVMsWpI5BjYD3iMJq8CqG2qroVDGT46UUchwjQi5oH4k30h11zI
-         bBlAD0BUlhnmKH6jet4ZmdwJ9YlK+BXqndYw0s6fDec2W+iH2cYJroHTgLlIG+5isVX6
-         exSg==
-X-Forwarded-Encrypted: i=1; AL+hErEUD7wdsOLdF1DWZ5J9vSxkZsjWetLBsPF12gC/Trzvtrv8f5d9w/xlLkNZj6LGqPkhvVivrxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7EsmeuiyZiwlTwTcDjFFK7CVWTe+++zT9Gx/QnxyQkqKjzGjj
-	/RIX1xv3KOFlmrFobkuVvMDYgGeA/lkq0mqqx+kJflYSYtQx3Jqb0CO8S37CTdQkb4ROt3eOufz
-	e+qMqcTLmgg==
-X-Received: from dyaz16-n1.prod.google.com ([2002:a05:693c:6390:10b0:384:71f1:1227])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ec09:b0:386:b950:6ed
- with SMTP id 5a478bee46e88-389f6479526mr10271522eec.38.1797272018832; Mon, 14
- Dec 2026 10:13:38 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:36 -0800
+        d=1e100.net; s=20260707; t=1797272022; x=1797876822;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
+        b=St2kuNX7p8SrPJWJjfk8DLvuEUURnuqYsCnMFohkJ9c5/IkF+FeGcOwGa+EF7JPAWO
+         aN7BYJACLZsx4sEZLWynSDZCBbpf5KaSjx6R5eDPljAxprmwqY/LSYjt7ZzOeVPrjeUO
+         M/n1a57yxcVcAO38oy1DEo4FVfmIm/QSbVs1QvxJ5ITTW3vRDzmnSpRUWPf3G/82UeZM
+         JWkvcPD/E7nGYo2rWO3tRJ6YIwPKam48E0gjrcPYON48OgK7EPQCmgDmWrzb6Eqz666p
+         uxkHNgchBebel/USRy9tJTtGxJ3Bf8Ti0hIWX6aO5MGL9X82HDs/SrF254tKvocEVA2J
+         ECjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQBpIwKJAAR2mDE/YFHunM07GqdYGRRC6g8FH80MjBJWHZY1B5yJ1ar/TsG6AFF8dG7CIti3k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1JN3HzxOsO3Ow9JRsexJBh2dFjuLbr2p1j8SioqbyybwAJcSu
+	qXunsZR4q3i8hQinA9Z3+ZldJuIjL7nxk6T6LQ1Q82r+jbDAJbgvyVJa7WHbHAw1gE1/PcCWxE2
+	vItHk0NxIUA==
+X-Received: from oasw1-n2.prod.google.com ([2002:a05:6871:c781:20b0:493:7af2:196e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f006:b0:6fd:4277:16e7
+ with SMTP id 006d021491bc7-71c5fb99957mr6276815eaf.23.1797272021921; Mon, 14
+ Dec 2026 10:13:41 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:13:39 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,73 +79,64 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181336.532457-1-irogers@google.com>
-Subject: [PATCH wireless] wifi: mac80211: Don't enqueue skb on stack queue
- before checking sdata
+Message-ID: <20261214181339.532706-1-irogers@google.com>
+Subject: [PATCH] media: zl10039: Copy tuner_ops before setting tuner name
 From: Ian Rogers <irogers@google.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In ieee80211_encrypt_tx_skb(), `skb` is linked onto the local stack
-queue `tx.skbs` via __skb_queue_tail(&tx.skbs, skb) before checking
-`if (WARN_ON(!sdata)) return -EINVAL;`. If that error path is taken,
-`skb->next` and `skb->prev` are left pointing to the dead stack object
-`&tx.skbs` (and `info->control.hw_key` has already been cleared).
+In zl10039_attach(), `fe->ops.tuner_ops.info.name` is populated with
+strscpy(), and immediately afterwards
+`memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops))`
+overwrites the entire `tuner_ops` structure =E2=80=94 including `info.name`=
+ =E2=80=94
+with zeroes because `zl10039_ops.info.name` is not initialized.
 
-Resolve and validate `sdata` before initializing `tx`, clearing
-`info->control.hw_key`, and enqueuing `skb` on `tx.skbs`.
+Copy `zl10039_ops` into `fe->ops.tuner_ops` before calling strscpy() so
+the tuner name is preserved.
 
-Fixes: ad3d4d3d897f ("wifi: mac80211: Fix a kernel panic in ieee80211_encrypt_tx_skb()")
+Fixes: 2ccf5a990656 ("V4L/DVB (12461): Add ce5039(zl10039) tuner support.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
-build; Gemini helped audit the warning and draft the patch.
+Found by code inspection while auditing a GCC 15.2 -Wstringop-overread
+warning in zl10039.c; Gemini helped audit the file and draft the patch.
 
 Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling ieee80211_encrypt_tx_skb() with skb->dev=NULL, vif=NULL, and
-hw_key!=NULL: before the patch, it returned -EINVAL with skb->next and
-skb->prev pointing to the dead stack queue (object_is_on_stack() ==
-true) and hw_key cleared to NULL; after the patch, skb->next/prev remain
-NULL and hw_key is preserved.
+calling zl10039_attach() with a mock I2C adapter returning ID_ZL10039:
+before the patch, fe->ops.tuner_ops.info.name was overwritten to "";
+after the patch, it is preserved as "Zarlink ZL10039 DVB-S tuner".
 
- net/mac80211/tx.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/media/dvb-frontends/zl10039.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 77d03251f613..c04c9f1860c2 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -5592,13 +5592,6 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
- 	if (!info->control.hw_key)
- 		return 0;
- 
--	memset(&tx, 0, sizeof(tx));
--	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
--	/* NULL it out now so we do full SW crypto */
--	info->control.hw_key = NULL;
--	__skb_queue_head_init(&tx.skbs);
--	__skb_queue_tail(&tx.skbs, skb);
+diff --git a/drivers/media/dvb-frontends/zl10039.c b/drivers/media/dvb-fron=
+tends/zl10039.c
+index 696831d7544b..da7fbb2e4d82 100644
+--- a/drivers/media/dvb-frontends/zl10039.c
++++ b/drivers/media/dvb-frontends/zl10039.c
+@@ -278,6 +278,7 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
+ *fe,
+ 	state->id =3D state->id & 0x0f;
+ 	switch (state->id) {
+ 	case ID_ZL10039:
++		memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(zl10039_ops));
+ 		strscpy(fe->ops.tuner_ops.info.name,
+ 			"Zarlink ZL10039 DVB-S tuner",
+ 			sizeof(fe->ops.tuner_ops.info.name));
+@@ -286,8 +287,6 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
+ *fe,
+ 		dprintk("Chip ID=3D%x does not match a known type\n", state->id);
+ 		goto error;
+ 	}
 -
- 	if (skb->dev)
- 		sdata = IEEE80211_DEV_TO_SUB_IF(skb->dev);
- 	else if (info->control.vif)
-@@ -5607,6 +5600,13 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
- 	if (WARN_ON(!sdata))
- 		return -EINVAL;
- 
-+	memset(&tx, 0, sizeof(tx));
-+	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
-+	/* NULL it out now so we do full SW crypto */
-+	info->control.hw_key = NULL;
-+	__skb_queue_head_init(&tx.skbs);
-+	__skb_queue_tail(&tx.skbs, skb);
-+
- 	tx.sdata = sdata;
- 	tx.local = sdata->local;
- 	res = ieee80211_tx_h_encrypt(&tx);
--- 
+-	memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops));
+ 	fe->tuner_priv =3D state;
+ 	dprintk("Tuner attached @ i2c address 0x%02x\n", i2c_addr);
+ 	return fe;
+--=20
 2.56.1.987.g2ec0ab4260-goog
 
