@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254558;
-	b=4uZNWvuA942RcqovE1XLyKqbCzvoquQH/IxnCWeYCq/3qFIzTqI5mxDdxXuOTu2mq/I7
-	 3WlpzEO6nqZqgMzlv4Uyvs/n5iqACtc5RQZc1Tc/s7wPiI1X5kd9scLoxZkZLV82ihTQ5
-	 XIrxgcjqXfQ7xPP/dbaddD9OXCvJUQCfiTuF7TMcil8ay4TB18ufyy+PXVkaqyTwahNYb
-	 taUuojCR27K8oiOw+4Mrb6wBexv1jp1vB3MSQErUeEvEz4CIuhXyj2NIoViz12rg7rBRL
-	 GHmem1L2KwvwVTmO5JXLROkzczFz9nMkxdNy7n1vIpjQdY2UKjnDzu/3HAiCcoqJfow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254558;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
-	b=in1b/VmHpVzeIdsi6DULHH3dsHS51602cGw7IfB+JiLCLSnW761wtnt1VkVb4Se4otA9
-	 CuflxyghqED16a0DNhUT6kZeS6uh9/zS++aOJSbqTB/JRNUpZ0ptQgNx+TwRbUNz04z5O
-	 Z+y51oezDeuyMGpeZe7BfV8oQvPlxy/WNdxat4dH2COrSY3NOTGAzTjmJztV42yfNMmyT
-	 jWlwvlOZiV+7d60RcRhGpqf7gYl81cYAzx8FSU9+URqZvj/sDVtcNzU3WMPzA3eqMVdG2
-	 Hsoue9wuxpdU9DvnB00OydqHkpbjqBbWL6o054nn6iq/vQuBk35wqVflj8DWNMJDx9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797254604;
+	b=iH0VqGlXPoskP/Vk6alHGcTvBB3egyeV+yi4yXqaSIJ6gQPwPGDgTEM1GUlgT64S8lx3
+	 oSBgsBuMdfOP+yjOYbXEIcqzdGu/ezuCLTvH1dDL278QPnUoi0NmEa7+9gwPQSN2dti5m
+	 U2bbshwr0cdq+Nw2Da0ihpafoeKXyQ6Kdo6c+z8tEonCz2zO4yq3evujKuPPohuzEf964
+	 IMWcRveBZSU+oPAgwCRDSMGBIe10MmfUhHsB04NFoI5CRabUVp0AtDSfCMWdiAiiUTdeT
+	 TkLiLfeB3QUC+gPYH04Qs8MgGUSfvwYRORjIc6MT5L0+pboGPXo2oLwlcFd9nhzUMjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254604;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+	b=LfwJdSAkXA+W4Qqn6+DHAyAK14aC/YHVOzMWgKuC2R60P9vdvs1dNHqOkf0U5RZfyJVy
+	 TT22dot18wBeWbeGL+G6sLINLmFfpz/t9gJfZhvmIOV2OR/4eyaOzGJJHoZYkc+r5XveE
+	 1YfhmBsTr3VdDg7WE2w10A+qIzN7QdipvSRlY/OoE/KnooW5LM3g4xg0Rxv7EASjxeQ8m
+	 7ALvvq1K2qQw2Fs4LhwVkovlaLLz5E9GkJ5HPM/KD6b4ak90NUv07y1XZMypGc8xscEx4
+	 J4qMEEHNb5sGzEg/2Y0rpWkDgWbUuNqSAX46oWHQLypzw1y9UBnXNga8Ddy1ceksvjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=cBoKMnaR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011015.outbound.protection.outlook.com [52.101.70.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1222606A32D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCF0606A31D;
+	Mon, 14 Dec 2026 13:23:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFCF0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524581F01566
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254558;
-	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dwQmbUeK1YIHgp9TVFPOVLEnKRubqcdK9qxKpj3rTp29tLlN8ME71VEDD/5el+lu1
-	 rVeuKCYoInK+kVX4tGvG1iok1nwKBrTZrNUCr+uTBo1bMCpmlEek/2fu5qGpg8O/PN
-	 4BLLfvuKLDy/fYJs1SbO8nf785BC52hKVejXkHiovvokRqIOaM9+BLydQov/dGOiGq
-	 B6khoT2/C/8XTVtExNSUZ92jS5Ppu9GtVDYL7hoFWekOzrXo6w5fDcFtxzB6UFUvix
-	 RIs2B+lCJ9cAhjr9bU+iPyOu2D0uS4QFtoKe+qEbq9yl7dwFvU5gdXepQVG20XmgXc
-	 nVoLpNtlbukPw==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so28391091fa.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:22:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGrjiTLx2GBOMvsMaXyLgYb8D2ehH8eTpmshQhgW9deaBuRLP4fydn4ibkPG0aJoJV+2Y5nrKs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLddHxjROFxfZwDHeZbzonWsvEL6NuDnLkGn25Xxuk7F96Mj7b
-	1pliwVltVzgOQwFOI7QnLQZtAH/nsfFGFl6Dl1wGy0Ze7rrs/+Cpp4B7ZwpZfu5B1vNdYg2NxHQ
-	8IksrG6tMp+tqFDg6t7ML36/IzsUFpUo=
-X-Received: by 2002:a05:6512:3411:b0:5c1:ae60:9b12 with SMTP id
- 2adb3069b0e04-5c518980588mr1650950e87.60.1797254557049; Mon, 14 Dec 2026
- 05:22:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=cBoKMnaR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RUFTeaJzoFxrUMu5saEPN0PT+AQzQOrX9NEUfydfZaBjtPdxwnUlzJALCv7diXCU/pOI1hCazlBLoDlBL2WJ4T0k0PrB0BT71yX8Dhv8YA6Hxx9AY5dOqw/TxDUaFJrURmeUZzofBZaecGoPWdczazvTHG+X2iLSI2nvrYO6IyoZKM1qmpYWQCf5yXgWoPsGIKPkeUEu8xb/SA8UNqTYN1RYEaJYB7p+upqI35H1vpXWULJlWPlltJ2oOWLP6mRoIGHUFvYzjgwtRu9uESXsLGJgjShGeQP+vwrExZLNXheH5KYd+Qi84diGoc7Gmj5YIJC8VyMb7S2xkGyT9is2CQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+ b=k0smCFueBSxYnV19m/VIEI8qMSzbAc9/U2h3iPRFJH1ye8v0c4DWPCePqzW8qiog8Uk+NENTGd3KGwEr/6tbaHpdpPtFMWXOd3GyITyLrAOcnvWYpue1tFhoZ32P2XsKcI/z8LAtAfdmQSPGrgWNY6tiI8q1BXjIAb2Fg75D6meTc4fwDHRnsKpQpwr61Irjr1e8FGVuXMrcU75G7ycQ3Squu/QwLMHagaKchjV4z2hkrfiAYCprI2dRlUZulSBuYh2rXYPAwJCshHpxzDCUqTu8eXeFBu1hlVrh/C+bSWQNCFfMQZhBuHp+dspmL2DZ88/gi49RSpbnN9yAnKFn4A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NiUizH41oR989+ASXpDTzecKrV+SlKREYwJCUsRK/kQ=;
+ b=cBoKMnaRwc/b0pLy7chkHfv+cdK8N4sHMwo96mkkObPaZXGIOUZI2RBGsg/4lDcPxn0583na8KOyvtHcrQ3kII+VCI5xSxDK7dvxFl3dMeSXbEX6yrLg/3NEUMRyj3WaaINDQYT68GcHQvUNXAsFAwnBoHtm72ASlOBgxDz+ET8jGzMpjXX0kjOwHHQUda6gH+hGqi00AmJNBx9dZvY16ff2cPH2nVar1+rqM/E8nhCBj77cixjDh78yhnlW3KLRq2/5sKDDsYeZ71Tl6MHSBTy2nAfqVgxE197tVEg+BRgHT8uQH/URAfIXe8dXNxBsMkNjsLHgM0L4oYt1bYUQ3Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com (2603:10a6:5:3c::17) by
+ AS4PR04MB9481.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec 2026
+ 13:23:02 +0000
+Received: from DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e]) by DB7PR04MB4474.eurprd04.prod.outlook.com
+ ([fe80::c22a:1b5e:12e7:8b3e%4]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 13:23:02 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	LnxRevLi@nxp.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH] firmware: imx: scu: reset rx_size before sending a new RPC
+Date: Mon, 14 Dec 2026 15:22:51 +0200
+Message-ID: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AM6P193CA0008.EURP193.PROD.OUTLOOK.COM
+ (2603:10a6:209:8e::37) To DB7PR04MB4474.eurprd04.prod.outlook.com
+ (2603:10a6:5:3c::17)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,123 +100,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214110600.3744103-1-max.kellermann@ionos.com> <20261214110600.3744103-2-max.kellermann@ionos.com>
-In-Reply-To: <20261214110600.3744103-2-max.kellermann@ionos.com>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Mon, 14 Dec 2026 14:22:25 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
-X-Gm-Features: Aa3M54qGE0bDVWkcsmDGEQwz6zneJArOyta1lEaIARIJZa6Yh1Gcov-M-JtXhN0
-Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] ceph: validate the split lists in ceph_handle_snap()
-To: Max Kellermann <max.kellermann@ionos.com>
-Cc: idryomov@gmail.com, amarkuze@redhat.com, xiubo.li@clyso.com, 
-	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: DB7PR04MB4474:EE_|AS4PR04MB9481:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 34cfcecc-0fb0-49fd-96de-b9245fefd9e8
+request-id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Office365-Filtering-Correlation-Id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|18002099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	M0WdSn1k7T24j2ZmQcWalILG4/u4P70HMvzQtmKcSRtrivVqsLchvzqk+kKAuyC9yTN7WfYFeHv9TmWOQzeNxQxMiVxdCxfHGSaOVTZhnpX/VtuYIXtqPU9zTC9HGinnf+l3/D7QzspehCaE+OphWiMk9ErPyM58iSNesPglYi5KedBI6x/U2q185fVfMdxvCI/TJGak6vBGoua+E8s+us7U7cKfL92GBDRoLqdcCRkZQWlIe/FF1TxC9K36Z788Q6dfwOqvJDxriWBd6QpooSpomwza594g6xDoRW41865eQjkjNbmtdRk6zfWO8DT7xHTMqXCpxjBTy2kQhmzElCtz5kdeQWHhcqGbeMOIkcQ30EI6CPfbV1kNJIpnMZ/8s5l/PJiipnbbzCbSwPLJd5nHkpf9Pwrh8sNYxq0832OCcMDFlpgc4f2SFCRoniIS8epNlCJ7j5ffdHvBJvj3PXHBN+bzCqpoRa79X/ySeTyhWITYHjjWEX1kFLOQhgOO221lHLBCOjAbd7KWFDZDhWKbBBs0HX7b06HYtURaH/fCjLffa8+hq9oPX61udNqqXPXvaykVpsBgEu/S3A+mkjvrOxNHIdG2DZFyCWj565C2oKRymrFQqgN+t9j0osHitRKzkLZw2ByuO/PcVpjZSmtsuQQKBTS08WfzUg+FVw0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?eIHwWokTyXvcevWIfNiSv9dcONNoPdt4Bybk+c37B6p7zvyDjA2wPESFJy0p?=
+ =?us-ascii?Q?a5wydLX398ZZNCsSFyM7CmCvEKFBCD9OtGSKWqND6OYYBtSxfVwZUwVLfkDJ?=
+ =?us-ascii?Q?Eer64RB+4medeNTLJXyh1tsZet62a9VqHHT4UCQzYnf1K8OZpe6V0JzlE98q?=
+ =?us-ascii?Q?17dHHZnIJFVP99x16NstqhPszbTHEnbaUZXHZ+VBQUZTzeVYeaYgUV3T3QXx?=
+ =?us-ascii?Q?31DhdorITukcRhGOpR8ukC9/ypc4JU1b6/h/0Wxr/i+l+WJMpZbRVKr8I1qK?=
+ =?us-ascii?Q?xUZIQNq8M1sfRYMB7wjyd681uqSxuWsO1Ovh2llgKfx6knB8qSIo05ofz4ob?=
+ =?us-ascii?Q?uIB/LzSqb3PiC+bFT0aLwNgX1/BNDp98Qt+x09U2eGzc/AacyW+ovEhyCq4I?=
+ =?us-ascii?Q?imF45n3PZAvhuoViBvSC2qz3TqhjTdeTD5lzNxnbVW4Lf6yaYmRUyCCa7RGY?=
+ =?us-ascii?Q?7C+f+vFHSkTRGGUrMXiyF+O/8+LsJZWTeLeEkcCYVSDtZ5pOjv1xDzu8Ue1z?=
+ =?us-ascii?Q?jTXvyzV+/mDMRQUp623isL4+gpXB1lGn1IzSXBPxZQ7kkHR+Hpqx405YMdDQ?=
+ =?us-ascii?Q?Ttq5nyBxFPF/8KEDDAHxx+h3ITBMfXsvo2wYk4u2uT6lB/T76/BtCYA7chCD?=
+ =?us-ascii?Q?JiGf4eDYvlOHz6V944yL0dUi3kWN6Fr+enyL5pTCwbk1RNNW8cUN9GnB2Qj0?=
+ =?us-ascii?Q?iaKSWxYNnHjyKbjTTCWz6qDNbdSGqGDTxFOAKFy99jIdauyu/gmJvexOzQS2?=
+ =?us-ascii?Q?V5ZdiydHa5OtEUztpg8dSg7sMeyD2I3ZWTWL+aDawgTxPc4hWxD4KhsxaTGk?=
+ =?us-ascii?Q?19kaOpqNpedtT6tzmoKSfUMqkYjvftu9jyHeDo8VuiMiicfNwPx3fYrgldjD?=
+ =?us-ascii?Q?pQWxjkmkxlnNnlWs3Ox7QGXMhvtJzFFbItl8JobRewxbP/fNoRwEixan8hmE?=
+ =?us-ascii?Q?iZ8jhy8mMiJvY2QfbYB7xC0/hvDhSELm16mTKUx7k285uC3JFki/SCzXz9+s?=
+ =?us-ascii?Q?Hd4q3mHT2DWGLvQibHzKxV3396S/Qcmaa8Bo5K4PhFywS4wHCMxeAPQXRgGd?=
+ =?us-ascii?Q?gcZZPS+YSRC9v5TArd3n8NT2Sc+tSBDrpGD+R1cDcuIjy+itMPzk5tDu5pUt?=
+ =?us-ascii?Q?PrWMWYNSvo4HmCtQL872mKJ50daElHXmckAulWaNZ5nqIj/b7MLCSlbHJpXQ?=
+ =?us-ascii?Q?As0KxGmt9UDagrdJfQLCDBDAlWw6kjDb8DVZBtExuCHusRCK+WM5qDT0zI8X?=
+ =?us-ascii?Q?6chWOnQgUCiQn6Lik8WMwPyhktW5bcCSDr5/soP6gg+UoA+6mLfDyc+JDdHM?=
+ =?us-ascii?Q?PUX2/xg5V7Vs4xkZVhDHj+ct3Jin3hQfmMqVs3M017NWzrOIvUQTg0PN7qL/?=
+ =?us-ascii?Q?3aZTQzNTYUWsSFS/QdTX+iMBMKQFFg3MVJU0/S+YWXOE+hyyFvnNQXZtzfy1?=
+ =?us-ascii?Q?lnoqDxYF+OBQ3r74eWj9RFHOfmoGR8b3+KBB3eTpOWIm1lIJEjA9wgXgGkFX?=
+ =?us-ascii?Q?cdwTiZ1QRk8Jq9wvVLHQmBP7+8dK7+PMf3HgvEdJhRJ0o+rotLfpyWZ31wCt?=
+ =?us-ascii?Q?p5Qy/YcQMMAOY7VXSxqv1iMoHg6OUupWguLuuFgEy3ySOQ0BVYxxtvaXI5ff?=
+ =?us-ascii?Q?XGBtJyXn6xK155EfxCoOBSqxn359IdtPofsKwaM38RMHDnUKRfNdfdama4Ih?=
+ =?us-ascii?Q?1HwaXdNjttAcGpHKgkdqHLSxU24k7kxWoYPeLxsJfqk4JG8pgaaYuodl9Vyr?=
+ =?us-ascii?Q?ckFWyLgXXw=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5e95b9c6-14c9-4bc1-7802-08df59e560f3
+X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB4474.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:23:01.9806
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BDfX8FmRV/TAdnAZccR+g0Jhu5hEJyYt9aUs4ND7NJYmV5gA2tYILxaCreUzbNufDujTrXt0/bEWwzz+xBVyOQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9481
 
-Hi Max
+From: Dong Aisheng <aisheng.dong@nxp.com>
 
-On Mon, Dec 14, 2026 at 12:05:59PM +0100, Max Kellermann wrote:
-> Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
-> for every op, before taking snap_rwsem.  Treat a bad count like a
-> corrupt snap trace: fence the client and close the sessions.  Dropping
-> the message silently would leave the inodes in the old realm, and
-> writes after a snapshot would end up in the snapshot.
+imx_scu_call_rpc() resets sc_ipc->count before each request, but not
+sc_ipc->rx_size. rx_size is only updated when the header word of the
+reply is received on RX channel 0, so until then it still holds the
+size of the previous reply.
 
-Without the series, an UPDATE with num_split_inos overridden to
-0xfffffff0 still gives
+In the non-fast IPC path the RX callback completes the request when
+rx_size != 0 and count == rx_size. With a stale rx_size, this check
+compares the words received so far for the new reply against the size
+of the previous one, instead of waiting for the new header.
 
-  BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
+Reset rx_size together with count before sending the request, so the
+RX state starts clean for every RPC and the completion check only
+triggers once the header of the current reply has been seen.
 
-With the series every count I tried (num_split_inos 0xffffffff,
-0xfffffff0, 0x7fffffff and 1000000, num_split_realms 0xffffffff, for
-UPDATE and SPLIT) is rejected and the client that got the message is
-blocklisted.  Where that was the client holding a file open across
-the message (all SPLIT cases), the write to that file fails, and the
-snapshot seen from another client keeps the old data.
-No KASAN report.
+Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
+Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/firmware/imx/imx-scu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Two things, though:
+diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
+index 203aac4212529..37c5119461d53 100644
+--- a/drivers/firmware/imx/imx-scu.c
++++ b/drivers/firmware/imx/imx-scu.c
+@@ -230,6 +230,7 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
+ 		saved_func = ((struct imx_sc_rpc_msg *)msg)->func;
+ 	}
+ 	sc_ipc->count = 0;
++	sc_ipc->rx_size = 0;
+ 	ret = imx_scu_ipc_write(sc_ipc, msg);
+ 	if (ret < 0) {
+ 		dev_err(sc_ipc->dev, "RPC send msg failed: %d\n", ret);
+-- 
+2.53.0
 
-1) A SPLIT whose counts are fine but which is cut short right after the
-   two lists still goes to "bad" at
-
-        ceph_decode_need(&p, e, sizeof(*ri), bad);
-
-   and is dropped without fencing, which is exactly the case your
-   changelog describes.  In my test a write after the snapshot then
-   showed up in the snapshot (with and without this patch).  With
-   "bad_lists" there instead the client is fenced and the snapshot keeps
-   the old data.
-
-2) Fencing on a bad count now also reaches ceph_mdsc_close_sessions()
-   from ceph_handle_snap(), and that frees snapid maps that snapshot
-   inodes still use.  With a file in a snapshot held open while the bad
-   message arrives, evicting that inode afterwards gives
-
-     WARNING: fs/ceph/snap.c:... at ceph_cleanup_snapid_map+0x40e/0x660 [ceph]
-     ceph: [...]: snapid map 2 -> 40 still in use
-     BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x1b/0xa0
-     Write of size 4 at addr ffff88813c637128 by task sh/4887
-      ceph_put_snapid_map+0x36/0x2d0 [ceph]
-      ceph_evict_inode+0x59c/0x9a0 [ceph]
-     Freed by task 154:
-      ceph_cleanup_snapid_map+0x3c0/0x660 [ceph]
-
-   This is not new: a truncated snap trace does the same on testing
-   without your series.  But this patch adds a second way to get there,
-   so it should be fixed first, probably as a separate patch.  Leaving
-   the maps that are still in use to the last ceph_put_snapid_map(),
-   which already frees a map that ceph_cleanup_snapid_map() took out of
-   the tree, fixes it in my test (no KASAN report after the same
-   sequence; regular snapshots and umount still work):
-
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -1329,6 +1329,7 @@ void ceph_put_snapid_map(struct ceph_mds_client* mdsc,
-                        /* already cleaned up by
-                         * ceph_cleanup_snapid_map() */
-                        spin_unlock(&mdsc->snapid_map_lock);
-+                       free_anon_bdev(sm->dev);
-                        kfree(sm);
-                }
-        }
-@@ -1376,6 +1377,16 @@ void ceph_cleanup_snapid_map(struct
-ceph_mds_client *mdsc)
-                sm = rb_entry(p, struct ceph_snapid_map, node);
-                rb_erase(p, &mdsc->snapid_map_tree);
-                RB_CLEAR_NODE(p);
-+               /*
-+                * Still used by a snapshot inode (the sessions were closed
-+                * on a corrupt snap message, not on umount): the last
-+                * ceph_put_snapid_map() frees it.
-+                */
-+               if (atomic_read(&sm->ref)) {
-+                       pr_err_client(cl, "snapid map %llx -> %x still
-in use\n",
-+                                     sm->snap, sm->dev);
-+                       continue;
-+               }
-                list_move(&sm->lru, &to_free);
-        }
-        spin_unlock(&mdsc->snapid_map_lock);
-@@ -1384,10 +1395,6 @@ void ceph_cleanup_snapid_map(struct
-ceph_mds_client *mdsc)
-                sm = list_first_entry(&to_free, struct ceph_snapid_map, lru);
-                list_del(&sm->lru);
-                free_anon_bdev(sm->dev);
--               if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
--                       pr_err_client(cl, "snapid map %llx -> %x still
-in use\n",
--                                     sm->snap, sm->dev);
--               }
-                kfree(sm);
-        }
- }
-
-
-And you need to rebase your patches to the upstream testing. The other
-two patches LGTM.
-
-Thanks
-Xiubo
