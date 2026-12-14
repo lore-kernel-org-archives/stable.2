@@ -1,74 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266566;
-	b=aJ2xTMLgMTv8O8UQBV8JIBRESLOCHHv8E5PV4AtaTJ39KNn9MIhs4iBh4C6zzjRe/38b
-	 YGwtZcN5Xs97p8el6cg9pOBzbzSvdJAFBJ5kHiaxRln3fsUv8gYDrpP5Q/IPsler6bhPc
-	 NKezSY5M/BRNu0f/Yrpy1VbGpqrkdG7gtet11NjFCo1JRZFGYQmo/tMJOmrkqMYnJ76bS
-	 v3NPVw/XQdzLflYXvww1Jm4LqCmp2E3j4C/UFAY3ylp5j1ANppqW9aHKk24hvEx3hjY/+
-	 lKdk3gg7BDGYLGK0ti9kHazniWRm4S5cUShMa406dd86A4kfa1uwyMPfLXr7OWOu8Fw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266566;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3YjIhtrpyvIepmtY1ZupNx2W94EUENnR88t3rOYdcLc=;
-	b=BTEVuiUfg61RrUCESPaBGZvQsC2dw/Kz6M98pR5HCBjALY700aKltF1sS4hpzJ45y5vv
-	 IBupnwJxUUVG+9zM1LAuWmrQLtc3ucV2bRalveB9Kc/fPrssc9kB1ZP5oBpT8QyryFJ58
-	 SeD9m9QraOB6iWcgfpw58HGlfNxdX/EKqGJqCF/frR20pPpVUEfK90m/ZyQG74kn3odZa
-	 3r/Gztt6HDR03mSKBikg8Tmt3K/NZesj/NPTmybCtM7L1ebJNBtvcUNfjqgYXzKa3MzCi
-	 CgOzeq+gCoMcMeYH+WQlFUOOs+v3Ptp/XPpmY1zQBApyvluPsvKM4KkHqf4HPcQiLYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="PScf/1ad";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65564606A6AB;
-	Mon, 14 Dec 2026 16:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65564606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797266659;
+	b=bDw2kDff4/snsTpMzze66fCdm5n49MeXaftIyKaL693DrCgzXdg/ZheUpcTduoxub7do
+	 wHkJPaEGrYCDotJpXw4ofUo6H97uaGSU69ahNd809KUvbih7ClxoEjBKlecOZaJBlDFnm
+	 v+KeTZNFUBQj/8nDZKhaqP85FZYurPn7m6wg8g4W23F9B7Lt1L/8moNtouSET8Izemup0
+	 5a34YGXD1B+4BfuBvO6kjD18k8RUdJSaBJsyekeqUvQxoUCv57zC7fX/6CirRH95CGeXp
+	 nC9UbnOeEpxpDlOR0m+UJs2e9B8PdmJpBNV9kBDvR0U+fnY2ifVZ/GXbpo1XX8jbcWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266659;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DaNq+RrApUbNG7iSVHwjWTY5wre35VijohG/17zvUM8=;
+	b=bA7YZt9UJUs3ccKuhfHAzx52k9H428bzo7ddQRUHa3yJ7Qv1QNwfbICEK1mDIq8tJ67K
+	 p+n08czk5XD8vX+AtXcjlNi9jI3xO9bjnAZEdx0+7Gant2/flgipRfzUQ1E7qaBqgAE46
+	 KcKUtvya44Ot11BDSRbBe4BbibGkc1ln3foBmXSIYfreV8iZw2UHqre0vvvZM6a9P/8+s
+	 QQoAWSUVgFOOiYGxJYc+H2/E1w37Eo3pOQpiHdiDPMO37EMPb/xcYPRuXbH3H6kl/fkv5
+	 gKeQXkULJvxqq2j0dUqPWskDMFP9jHmHDnZOvRBsy/nkylinpJ/IySkbv04fRhqBmmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Hra/YXl0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.14
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011014.outbound.protection.outlook.com [52.101.57.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CA8606A336;
+	Mon, 14 Dec 2026 16:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77CA8606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PScf/1ad
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 10452143D;
-	Mon, 14 Dec 2026 08:42:43 -0800 (PST)
-Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3739F3F8C6;
-	Mon, 14 Dec 2026 08:42:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266565; bh=5oLB5tB1FW5dJz5b4UYOrwVUEKRsfMhlufAX6/MWf9k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PScf/1adpclmHDZiQQ7vfnTWVEGGK0N+k9a/7hcB0uh8jpPmL5Fn4BuopG0TcqRhr
-	 6R4d02wcC6jJG9LVI2Ve1iujQMeItmNb0PNsTBKflHg7MnE36GY5vWUcaz0AJcavp3
-	 ERuLnpyRsL8iKQGHCIrtnhoe3CDy/NrHlV4kL3Jw=
-From: Ryan Roberts <ryan.roberts@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1 12/14] arm64/mm: Preserve contiguous PTE layout across protection changes
-Date: Mon, 14 Dec 2026 16:41:52 +0000
-Message-ID: <20261214164156.176202-13-ryan.roberts@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Hra/YXl0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z/pSiA9hmLFwcMGHTbBydCOMa6A9rrHUXlAfe1lbKUF5U+a5vrlbP3HFqnKdvX+/3Z3OEO2xFoAH14FitEDsZ7gWypB24HWFs2HoI2jOsqYwL/edZt/aMp+y5b+XtN8k7neNSHT6dxRccuaacud2IwFAJ+jlp84APy+kUkGYrg8L1REeX6ZSFnQOu29Kr5/JGEaMOYPlNybP/G1DZorW8SEt4zcSqWI3Y38J3GkwykZuke0w5tgIGQpLIxmJYNJZTx2bZrNsLo2cDrAvUhZY47thV7OXTkS5S4m7g5mWEzUjJOyVDolTAz7kzHXcWlJjfvWg+PUPIaJbzNimIBQcBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DaNq+RrApUbNG7iSVHwjWTY5wre35VijohG/17zvUM8=;
+ b=LHxKN5ylGQX7ul1/9ZyTHYaTKM5lP/p2SsBhdy4Bepa6MXvF3VMoDYKBkgMW/meB47cjvTMRMve5gqv5tIPjIjEgOvnkgUqoKbkvMTF/Wn7UpaHmaokQ0rZhMAzy6hsJ9Gdk2TKtpWlidVUNJZdORGXvsQ8K8/u0/8Q+qjh3Kku/GULDVGhmeq500Rk+eqIh6PGdis4aDuF+FmxRcHI1bW+H6osjdLcqLYHYFDzaWRHasTDFJRtfXfhKQrDP1rpr/Ucn0k/y0tu1mDfEyDtcI2LvoZa20abud9+0jqVAWIazQLd6sX6IjQqwJEM45gf52Keq8dhjt/9LliXn6nIqiw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DaNq+RrApUbNG7iSVHwjWTY5wre35VijohG/17zvUM8=;
+ b=Hra/YXl0EKzUb4A9PRNNkPQV5DwKzElBBM9BHGzPbiDrtl9LeNK0LuZquyng9fzghE4K8WLVNWLCXgrusIEN9+MN4VzUwbtw0/YeBYg1ZiNdB5KSEeJf6y1fBxj87rJDrN4JDozBYJYI0fs+1Mx3DUl6fcNglwsDLVigTJQ1AVs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS0PR12MB6559.namprd12.prod.outlook.com (2603:10b6:8:d1::6) by
+ SA1PR12MB6845.namprd12.prod.outlook.com (2603:10b6:806:25c::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Mon, 14 Dec
+ 2026 16:44:13 +0000
+Received: from DS0PR12MB6559.namprd12.prod.outlook.com
+ ([fe80::3f99:f532:cf6b:ea46]) by DS0PR12MB6559.namprd12.prod.outlook.com
+ ([fe80::3f99:f532:cf6b:ea46%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 16:44:13 +0000
+Message-ID: <03b96eef-b232-4dc2-a5a0-adb8a4fcba63@amd.com>
+Date: Mon, 14 Dec 2026 22:14:06 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] thunderbolt: Do not handle DPRX completion while
+ the domain is frozen
+To: Mika Westerberg <mika.westerberg@linux.intel.com>,
+ Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Cc: andreas.noever@gmail.com, westeri@kernel.org, YehezkelShB@gmail.com,
+ Sanath.S@amd.com, mario.limonciello@amd.com, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
+ <20261214104633.2490836-4-Basavaraj.Natikar@amd.com>
+ <20261214152144.GT210128@black.igk.intel.com>
+Content-Language: en-US
+From: Basavaraj Natikar <bnatikar@amd.com>
+In-Reply-To: <20261214152144.GT210128@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0309.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:21a::12) To DS0PR12MB6559.namprd12.prod.outlook.com
+ (2603:10b6:8:d1::6)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,223 +101,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6559:EE_|SA1PR12MB6845:EE_
+X-MS-Office365-Filtering-Correlation-Id: f19eed89-fde8-4020-3c34-08df5a017beb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|6133799003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	9XK3aa1y+rnbJEw6WTWVzpcUk/XBu59XKqt1nF638JVx2wyxK6V1zoNow8dvV0+IlqwS5r+uZmt5+M5EoC1E8GvRGK1x4z9Iu2h0kt2WLJxx4CDS3WNbPyroTjsunePRQjPWhFGHWlq2Y4DCFstUzqGV7bWIVIdiVI3QyqdAdvNmDlQhoQjSdW90Qn8ipTc44uzAGj7ER0U0PH3/cG9AwKp8W9yb+2cRiUi/zW8lupgOsu+eegwBImiGXnmEnkcRuwOoNdNOfPXCA81Tw2H04LNZlCzvmzcaizlOhf7ffzYnyk9I/AyahlPFIWQV986Ew01GkXZh21ElL/jmsBlOoLnKlI/ydDBEY+VHAQNNaUA2tcfCb999SUSMVI6PVJxLBODZ4bI0+mv2XRgHhlUzI2wPCpKRRo8QGFyMJ86ntZUGrDRHrjAawZgrq3b4noM16eRB2v3AnyI/kfKJKTVYrUmIXBrw4tdNAElnizYSPN4vNixARsOUHoxzon8yUEvT51H+sUQfOOIgH61u0Wijv0g3YJxW3n378prndXHYvz34ZipSBHukxbimdZ0o3IcWtXpq0EKRvHD4leGhIckIrlHu/2GeTFTHfz3NeONdLzIPtymGzTh2KesXvDioV5uaX/1l6dFTSjFDu14ZVGuO6ul3PCdpeirwM4GZZOuqrKo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6559.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Y0I2MlRjcnNvb29LQWl0dEhCRXZwOWZ5b3VTbTZHSDErakZVRmRTTHRKdjV4?=
+ =?utf-8?B?TDhyeGF0all2SlBOekZ1dlFSc3RzR0YySERzQnIrdWQ5MWlrZzlqZmkwdFZI?=
+ =?utf-8?B?c3QreWsxdjlLaEo0VWFpblNYL0hUK2tQYjNEakQ1K1c3S0k5NjhRc2RqODFs?=
+ =?utf-8?B?NWdhUW1ZdUpFakhQWnFzaU81WW1oVUw4bDJwTjhSb3IzZXUxWWZXSDRvWVY1?=
+ =?utf-8?B?OUdsMkRQM25FOERIaFdtSU5rcGxSNnZPZmkzR2gvT1lzSDlYVXRHYnRJU0pl?=
+ =?utf-8?B?N2Q0R0VDRnhLRytwTjlKdk5GbzFLdkNLY3dUZC85ZEFNRm9LR2U2NlE1UURV?=
+ =?utf-8?B?aENUYVNTSGQwWEJxd25paGxVNXVmdFE3ekVzOFdoY2Y4ako3dEFmekxkNEdJ?=
+ =?utf-8?B?N2hYT3VuUHhRTy9PekVtMlZRRHdRV2ZGMXlWeFdScXl3SFdhWjlJN2VwWWls?=
+ =?utf-8?B?c09nSTc0bzFaZFIvdkhDdU9OWnk1ZlRuZFRGMEdsUlpUNjdLU3oxY09renBQ?=
+ =?utf-8?B?MUFsZHFnUXlIODlwRDVHOUM3MUZpclFBS216cVcybkc3a0ttNlV6akYwY3FL?=
+ =?utf-8?B?VThxQ3g4elRjdUhuVDk4K1pXMDVjU1dKdDNvdXBRUndZaWNWQXFwZHNjemQ1?=
+ =?utf-8?B?V29CWlYrcFJpWjU1M3dDcTBPY01YVTVQelEyR1VnQkU4bHpuTkx2YmU0Qmdu?=
+ =?utf-8?B?d0hRYUpOMDBTQmNtVkdmU0dDVUNPeVlqajB5c3lVR0F2WE1BVjBkSFVENWl5?=
+ =?utf-8?B?a2ZrekpYQzVIRC8yblNqM21JVUpUODdZNmNvcVFodGtjeUNURFR5dUxaaWtk?=
+ =?utf-8?B?d3ZlT3pqbEdZOEw3OXpJdy9hN0ZFRW9rSU5DVHIybVlCMUNDWmZLMWx0UnVo?=
+ =?utf-8?B?UXF2aWlUMTl1QlNPU3l4R0g2TkhubUIyUW9FQ1d2R1FnUlFYQmpKQWNseVR6?=
+ =?utf-8?B?ZW1hNUE2UDFQMVhaclJVOXNJRGozNTFJMGZJVWY3akFlQnVYL1J3MWZkVTRy?=
+ =?utf-8?B?QkZDdkltN1k1dXNFYTNidElEZzZWQ29Jb2EzV1dLdERKcmtQazVTY25jVk1O?=
+ =?utf-8?B?clMwbmdNaTI5Q3Z4MUJUb1dRY044VEZjU1cwSnorTURlbnVKbjZDK0xLOTVF?=
+ =?utf-8?B?MmUvUGhDUVZGUTJXSU1FWEtua3lCMkNlZHdNeFg1Mlp2V3JVSkt0djVJMlJa?=
+ =?utf-8?B?QkliQWwzMW1wWm5yeXU4MVZNeTdPTmZqODhVS0xsVDNWYU0zTzhIakFmMnhk?=
+ =?utf-8?B?NDUyYkpDUTROV1h3Y3dLbUt1MXNBL3o4RGFHZWdVb1E2UnFRTXJsQzFIRVpy?=
+ =?utf-8?B?YWI1dHBnRlR6VXJ5djQrVnJoSm1nSHJENHgxYUJyRHo3L1pNL0JVOWV6RVhl?=
+ =?utf-8?B?Wmc4QUY5bnlPK3h3ZVh6bExRNisvSDNhcjZ5cWRMSlVCN21YWnkxWkFDQUF2?=
+ =?utf-8?B?OWQ0OWhBS3F1NHRPeGU2NmYxYTNuNzFmRklpWUhtSXNHYVRjZjJ6bE5ObUVL?=
+ =?utf-8?B?Rk44TGkzZDZiV2lpQ2JkZUxRRkdPdk1jcDZIY3NZa09yKzE4K3Y1NVVUdnor?=
+ =?utf-8?B?NjhPdkw1MHpGYTczNUVYbDlsazF2NVlKc2wrNjU1aGpMa3RENHR0RFNwK2w3?=
+ =?utf-8?B?UldhNGl4S0RaOUpPWVgrQW9YUERUbXhtdWpPbElBeGdmZ1A0VDNwRUNQRjV5?=
+ =?utf-8?B?eWRwalE0SjJYMW9FbC9ud1IzNXEvTWxGNnhWVHlpY3ZkT2g1TmQ2MFBtQ0VT?=
+ =?utf-8?B?QTM3MnAybmY4SWNUMzFpNjQvczhVSkp5cnFtTVY4YTB0aGI1eGtGRkxSTERi?=
+ =?utf-8?B?NlNDZXNUYm92ai9xQnNhcGlnSHIyR3ZmNWJBbHVYZ3VVUjA2aXBnTlRSZnhV?=
+ =?utf-8?B?RmpjdUZjSEw3YjRHV2lQbUdSZElQRGtmY2kzNlgwaFlBWTlzUks0T0x1NU5P?=
+ =?utf-8?B?WTlmd3dEM2xBWlI5cTJsWFNIckh2ZDBLeXlIZ0lsTEpaME5FYnpRQWpyZWlS?=
+ =?utf-8?B?UE03Q2Z1T0JPeTBJaWlnNUxabzloWXo5dTJZb0ZLVGFkdlFrR0VsN0VFTnd5?=
+ =?utf-8?B?eiswdGZXSDZWVWZHcFliTG05SDFLaTY4aC9MTnFwVE5aRTc4YUdCUmlIUzRm?=
+ =?utf-8?B?czk0YmQ2bytTbHFJQ0wxR1NueFBYQnM2Z1pOZHFTcjVIVHVBYWxZeWxheWJ5?=
+ =?utf-8?B?M3Q5TEw4dkdKam1sTldma0xKRjBWTUNXY2RoSEw0NWY4cXVVUlphTnNYbjRQ?=
+ =?utf-8?B?TC8wUmtVRHRLR0l6YTNidE1uS2UyRUJlQ0dyTnhhb0U4NkRzbW1wZE9VcjBV?=
+ =?utf-8?Q?3LVTpH6j7Hchh2qhor?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f19eed89-fde8-4020-3c34-08df5a017beb
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:44:13.3669
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4phur9MW4wjlwgOvCmqkk4zpYh+4Y1edpiAD74MpE1f/60EJpDLohWlyQVHJBWBF1pTvq3747/t2eALfQiljiQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6845
 
-Using set_ptes() to commit protection changes can alter the contiguous
-layout before the old translations have been invalidated. This can fold
-ordinary PTEs or split a contiguous block when a commit covers only part
-of the range cleared at the start of the transaction.
 
-A PROT_NONE transition can also lose track of the old layout. For
-example, on a system with 4K pages and without BBML3, marking a 64KB
-contiguous block PROT_NONE for NUMA hinting drops PTE_CONT. If a hint
-fault takes the no-migration path before the queued TLBI completes, the
-first single-PTE restore skips the unfold and can install a valid 4K PTE
-while another CPU still holds the old 64K translation.
 
-Solve these issues by preserving PTE_CONT for whole blocks, including
-present-invalid blocks, and teach the contpte helpers to recognize those
-blocks. On systems without BBML3, invalidate partial commit edges when
-they may split a block that the clear covered in full. A later
-single-PTE update of a PROT_NONE block now unfolds it before publishing
-the new PTE.
+On 12/14/2026 8:51 PM, Mika Westerberg wrote:
+> On Mon, Dec 14, 2026 at 04:16:32PM +0530, Basavaraj Natikar wrote:
+>> tb_freeze_noirq() clears hotplug_active and the control channel is
+>> stopped right after it but the DPRX work of a DisplayPort tunnel is not
+>> canceled. If the router of the DP IN adapter is USB4 or Titan Ridge the
+>> work keeps polling because reading the adapter fails. For the rest it
+>> marks the tunnel active and calls tb_dp_tunnel_active() right away, so
+>> the callback can run while the domain is frozen and every access to the
+>> adapters fails.
+> 
+> What you mean every access to the adapters fail? During the hibernation
+> snapshot we briefly stop CM activity but when it is finished continue. The
+> hardware is accessible all that time.
 
-Fixes: 7efa1cd5f89b5 ("arm64: add batched versions of ptep_modify_prot_start/commit")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
----
- arch/arm64/include/asm/pgtable.h | 28 +++++++++++++++++--------
- arch/arm64/mm/contpte.c          | 13 ++++++------
- arch/arm64/mm/mmu.c              | 36 +++++++++++++++++++++++++++++++-
- 3 files changed, 61 insertions(+), 16 deletions(-)
+Sorry, that was badly worded. The hardware is accessible, the driver
+just cannot use it. tb_domain_freeze_noirq() stops the control channel,
+so until tb_domain_thaw_noirq() starts it again tb_port_read() and
+tb_port_write() return -ESHUTDOWN.
+ 
+Your commit 2794d3a2040e ("thunderbolt: Reset topology after
+suspend-to-disk") covers this for the routers we poll, the DPRX work
+keeps polling until the control channel is running again. If the router
+of the DP IN adapter is not polled (Thunderbolt 2, Thunderbolt 3 before
+Titan Ridge) the work marks the tunnel active and calls
+tb_dp_tunnel_active() right away. If that happens in this window,
+reading the consumed bandwidth fails and we tear down a tunnel that
+works fine.
+ 
+We have not seen this happen by itself, it came from the Sashiko review
+of v1. On hardware we could only trigger it with debug changes that run
+the DPRX work while the domain is frozen.
+ 
+What would you prefer for v3? We could let the DPRX work check whether
+the control channel is running and queue itself again if it is not, for
+all routers, so that tb_dp_tunnel_active() only runs after thaw. 
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index a7bced9b9b8f..c3f4cf827295 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -182,6 +182,12 @@ static __always_inline bool pte_present(pte_t pte)
-  * Returns true if the pte is valid and has the contiguous bit set.
-  */
- #define pte_valid_cont(pte)	(pte_valid(pte) && pte_cont(pte))
-+
-+/*
-+ * Returns true if the pte is present (including present-invalid) and has the
-+ * contiguous bit set.
-+ */
-+#define pte_present_cont(pte)	(pte_present(pte) && pte_cont(pte))
- /*
-  * Could the pte be present in the TLB? We must check mm_tlb_flush_pending
-  * so that we don't erroneously return false for pages that have been
-@@ -1574,9 +1580,6 @@ extern void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long ad
-  * The contpte APIs are used to transparently manage the contiguous bit in ptes
-  * where it is possible and makes sense to do so. The PTE_CONT bit is considered
-  * a private implementation detail of the public ptep API (see below).
-- * Single-PTE transparent contpte helpers use pte_valid_cont() to identify
-- * grouped PTEs; explicit contiguous-encoding users such as hugetlb manage
-- * their entries separately.
-  */
- extern void __contpte_try_fold(struct mm_struct *mm, unsigned long addr,
- 				pte_t *ptep, pte_t pte);
-@@ -1613,6 +1616,8 @@ static __always_inline void contpte_try_fold(struct mm_struct *mm,
- 	 * code mostly modifies ranges from low to high, so this is the likely
- 	 * the last modification in the contig range, so a good time to fold.
- 	 * We can't fold special mappings, because there is no associated folio.
-+	 * The pte_valid() check excludes present-invalid ptes; don't fold those
-+	 * to avoid the extra tlb flushes.
- 	 */
- 
- 	const unsigned long contmask = CONT_PTES - 1;
-@@ -1630,14 +1635,14 @@ static __always_inline void contpte_try_fold(struct mm_struct *mm,
- static __always_inline void contpte_try_unfold(struct mm_struct *mm,
- 				unsigned long addr, pte_t *ptep, pte_t pte)
- {
--	if (unlikely(pte_valid_cont(pte)))
-+	if (unlikely(pte_present_cont(pte)))
- 		__contpte_try_unfold(mm, addr, ptep, pte);
- }
- 
- #define pte_batch_hint pte_batch_hint
- static inline unsigned int pte_batch_hint(pte_t *ptep, pte_t pte)
- {
--	if (!pte_valid_cont(pte))
-+	if (!pte_present_cont(pte))
- 		return 1;
- 
- 	return CONT_PTES - (((unsigned long)ptep >> 3) & (CONT_PTES - 1));
-@@ -1666,6 +1671,10 @@ static inline pte_t ptep_get(pte_t *ptep)
- {
- 	pte_t pte = __ptep_get(ptep);
- 
-+	/*
-+	 * For the PROT_NONE (present-invalid) case, HW cannot update the
-+	 * access/dirty bits, so no need to gather.
-+	 */
- 	if (likely(!pte_valid_cont(pte)))
- 		return pte;
- 
-@@ -1677,6 +1686,7 @@ static inline pte_t ptep_get_lockless(pte_t *ptep)
- {
- 	pte_t pte = __ptep_get(ptep);
- 
-+	/* See comment in ptep_get(). */
- 	if (likely(!pte_valid_cont(pte)))
- 		return pte;
- 
-@@ -1694,7 +1704,7 @@ static inline void set_pte(pte_t *ptep, pte_t pte)
- 	 */
- 	pte_t orig_pte = __ptep_get(ptep);
- 
--	WARN_ON_ONCE(pte_valid_cont(orig_pte));
-+	WARN_ON_ONCE(pte_present_cont(orig_pte));
- 	__set_pte(ptep, pte_mknoncont(pte));
- }
- 
-@@ -1717,7 +1727,7 @@ static __always_inline void set_ptes(struct mm_struct *mm, unsigned long addr,
- static __always_inline void restore_ptes(struct mm_struct *mm, unsigned long addr,
- 				pte_t *ptep, pte_t pte, unsigned int nr)
- {
--	if (pte_valid_cont(pte))
-+	if (pte_present_cont(pte))
- 		contpte_set_ptes(mm, addr, ptep, pte, nr);
- 	else
- 		__set_ptes(mm, addr, ptep, pte, nr);
-@@ -1818,7 +1828,7 @@ static inline bool ptep_clear_flush_young(struct vm_area_struct *vma,
- {
- 	pte_t orig_pte = __ptep_get(ptep);
- 
--	if (likely(!pte_valid_cont(orig_pte)))
-+	if (likely(!pte_present_cont(orig_pte)))
- 		return __ptep_clear_flush_young(vma, addr, ptep);
- 
- 	return contpte_clear_flush_young_ptes(vma, addr, ptep, 1);
-@@ -1874,7 +1884,7 @@ static inline int ptep_set_access_flags(struct vm_area_struct *vma,
- 
- 	entry = pte_mknoncont(entry);
- 
--	if (likely(!pte_valid_cont(orig_pte)))
-+	if (likely(!pte_present_cont(orig_pte)))
- 		return __ptep_set_access_flags(vma, addr, ptep, entry, dirty);
- 
- 	return contpte_ptep_set_access_flags(vma, addr, ptep, entry, dirty);
-diff --git a/arch/arm64/mm/contpte.c b/arch/arm64/mm/contpte.c
-index a00a724c63a0..fc5ee8c0dd04 100644
---- a/arch/arm64/mm/contpte.c
-+++ b/arch/arm64/mm/contpte.c
-@@ -456,12 +456,13 @@ void contpte_set_ptes(struct mm_struct *mm, unsigned long addr,
- 	 * The set_ptes() spec guarantees that when nr > 1, the initial state of
- 	 * all ptes is not-present. Therefore we never need to unfold or
- 	 * otherwise invalidate a range before we set the new ptes.
--	 * contpte_set_ptes() should never be called for nr < 2.
-+	 *
-+	 * For present-invalid PTEs, preserve PTE_CONT for whole blocks so later
-+	 * updates can invalidate any stale contiguous TLB entries. Create new
-+	 * contiguous blocks only for valid PTEs.
- 	 */
--	VM_WARN_ON(nr == 1);
--
--	if (!mm_is_user(mm) || !pte_valid(pte)) {
--		VM_WARN_ON_ONCE(!pte_valid(pte) && pte_cont(pte));
-+	if (!mm_is_user(mm) || (!pte_valid(pte) && !pte_present_cont(pte))) {
-+		VM_WARN_ON_ONCE(!pte_present(pte) && pte_cont(pte));
- 		return __set_ptes(mm, addr, ptep, pte, nr);
- 	}
- 
-@@ -514,7 +515,7 @@ pte_t contpte_get_and_clear_full_ptes(struct mm_struct *mm,
- 	 */
- 	if (first < ALIGN_DOWN(end, CONT_PTE_SIZE)) {
- 		pte = __ptep_get(ptep + PFN_DOWN(first - addr));
--		cont = pte_valid_cont(pte);
-+		cont = pte_present_cont(pte);
- 	}
- 
- 	pte = __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index a61464cf7367..e30c01edfc7f 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -2336,7 +2336,41 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 			     pte_t *ptep, pte_t old_pte, pte_t pte,
- 			     unsigned int nr)
- {
--	set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-+#ifdef CONFIG_ARM64_CONTPTE
-+	VM_WARN_ON(pte_cont(old_pte) != pte_cont(pte));
-+
-+	if (pte_present_cont(old_pte)) {
-+		unsigned long end = addr + nr * PAGE_SIZE;
-+
-+		/*
-+		 * A commit can cover only part of the range cleared at start
-+		 * and split a block that was cleared in full. Invalidate the
-+		 * addresses which may be transitioning contpte -> !contpte
-+		 * before installing their PTEs.
-+		 */
-+		if (!IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
-+		    !system_supports_bbml3()) {
-+			unsigned long head_end = ALIGN(addr, CONT_PTE_SIZE);
-+			unsigned long tail_start = ALIGN_DOWN(end, CONT_PTE_SIZE);
-+
-+			if (addr < head_end)
-+				__flush_tlb_range(vma, addr, min(head_end, end),
-+						  PAGE_SIZE, 3, TLBF_NOWALKCACHE);
-+
-+			if (tail_start < end && tail_start >= head_end)
-+				__flush_tlb_range(vma, tail_start, end,
-+						  PAGE_SIZE, 3, TLBF_NOWALKCACHE);
-+		}
-+
-+		contpte_set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-+	} else {
-+		__set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-+		if (nr == 1)
-+			contpte_try_fold(vma->vm_mm, addr, ptep, pte);
-+	}
-+#else
-+	__set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-+#endif
- }
- 
- void ptep_modify_prot_commit(struct vm_area_struct *vma, unsigned long addr, pte_t *ptep,
--- 
-2.43.0
+Thanks,
+--
+Basavaraj
 
