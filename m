@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277048;
-	b=eplCSVwYX27ydJR4dLD6Y0QHNh4geI4JFiceNpmKEdYSVIvksK/H+7aH+Yzf11aGg8Kr
-	 r3hEP1Bx99y5UFM04M/pGi6m9+v1G44cnW78vjEjPl6dBwk8IpL3AEWb6o9CEWFnc2dgl
-	 MfacJdEL4E6BY+tyxmNlFoHLPF2Dn60KWcVhiVGJZ2eTmWvAEZsSN/++GEiv00HpLAEWd
-	 zHh5upmhHF4Q6MXrIE2jOCxQnVrPl0ZkL+A2D5zSU+JH1NTGHwGrbcQ2ItYWycXrQew4I
-	 HkJME8EkkIk/jrv0JMS5hcnQC8tPFsUzEdVAmMa91gBDZ006aSlzE8lN7k/ES/UgsDA==
+	t=1797277059;
+	b=CqHR76uVI3JFujczKLRwDW0ONsK9vc4EbLsjKroLVEBmPVSVffZLQ6NrjkcOZVo2HFjZ
+	 sclhCUJpY/oaNNORrZCJFdF1SOzb+r+nsL2DLLYgWbbGlkzfRvxhSkk7DXv2mPgxsIoAN
+	 7zklrV1wAaSIQsfVXknaxGQbg4XmUp7S4pat+UhnG4idVs+H23NE22JtRwVgDJUthKV7j
+	 +ERNsTbk7yFKy0dYbkPZde0/s6WW3JnPqtwW2D/8VpYAgHCNt2fXWOMdvylm5GaZHpG2z
+	 yxvCd7V0Lz2y5c/ZI9L3ri3VVi57ThYbLpgIa7PeN5McGF0/OfKi8skat+TIm3+yb2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277048;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=xcia3rBdYmGy13H0FyfhpsNXRqL6ROP7HRRTFMnKWzk=;
-	b=I9+rADpwN98NjIA3UDhZC/txEJ1065CDN0IcTwq/StAJBEVHJ8zfz1aRCTDBD0WxKeXa
-	 LDMLQa7J6Ad9kT8rEFQ7ZNmf/EpQSpNxBp/N2F7Z+VE6N4LDDPp8HYD6lPLsq4GePfl5x
-	 uIICJfhQpgIvaG9SkLTnlgIqw/518whs6sStuxwJGejhefNs8obW6/VGnOL7FKqB0VKXV
-	 KqqRnMICnSpAttMvNZH38dJR67uy/maxFxU5DzzZ/LVRPGPtheIkP0daopuqI8IWAo4st
-	 dlo8qsirrPYANc1Lq5Vwi5iaWU85WCs5Tkcp8c8F7RABGTuTU0beotultuC0TZjmJGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277059;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=ecfEd10IhXL7j6j5pKjBLNPqp0WsvG6g3qsKDgNOcW8=;
+	b=m264kRpOiIP0KEPOPvnlUsVV2bufmQXw0exDnlHa0do+8P6n6gwYDULJrEH+WR1NZUFJ
+	 eL2LIrS2QrBbsTYBfPJa7yaA9BMFH74RICqV6pGh8+Q7vT55HL9DgvqfTirZ+5TqQm2Nz
+	 0I3Qzu8GYzbM9+wbgY8eEs2UO9JbrK36bdcDSXMUJs/tJdDkSnEXFJDChylDVv25lwMmg
+	 dzgKcEJoIFyamEf6sbUiyIAFpUFOW0AzBgl7RQ1M9oLZeljqR7yfTIXXxc/YK8H4/WCLA
+	 5M4wPi7oTiJc8JRHefxGe9dIyhZDTaNVJqLK7+iUTsQZxass9lCOh31ghn43LUaTFrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1ChD9lFT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N;
+	arc=none smtp.remote-ip=91.218.175.84
+Received: from mta0.migadu.com (out-84.mta0.migadu.com [91.218.175.84])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBE0606A31D;
-	Mon, 14 Dec 2026 19:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8C0606A31F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 19:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8C0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1ChD9lFT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975181F00936;
-	Mon, 14 Dec 2026 19:37:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797277047;
-	bh=xcia3rBdYmGy13H0FyfhpsNXRqL6ROP7HRRTFMnKWzk=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1ChD9lFTkmkrIis4AwME/BqqAactqw/NN+03kt/ENs4vh+814qdjxruIIWv+9hqD1
-	 210U3chKEtAnBX6xBPsCYaKRuA0iKLjMJMWD8/Ckliy9r/5ZUIQVsRue8eBJm5DhEJ
-	 otnE+1m+t5sZiGoFizjw3uIVv/yuqlYJdpOKL4ww=
-Date: Mon, 14 Dec 2026 11:37:27 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	ryncsn@gmail.com,qi.zheng@linux.dev,mhocko@kernel.org,kaleshsingh@google.com,
-	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	mason@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214095956.75498-1-baohua@kernel.org>
-References: <20261214095956.75498-1-baohua@kernel.org>
-Subject: + mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch added to mm-new branch
-Message-Id: <20261214193727.975181F00936@smtp.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MGRH2hItojPFfBogn14gjyWc70pSUhaeMo8pBuLi4ZE=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797277055; v=1; x=1797881855;
+ b=FyyeYV1N2saz8ynSlduKYU+gZ0cqkA97SPJBjJjK5Q9czivxxxaq2jo/FfpXNVQgD+O2XPAG
+ W8Sx7XBYeGs4T9QeaR4gLFMUvPU2e94snUZDgDlj7BYwxnC6hb8ftpXQSOCciPW82yqeREmd7kk
+ JgcJaxZ/s/DbTUzuBywAE5VtqDRD441Ve/8nEVVwDWxbvUhmwkpPxheltnQLLRLYY5KFf4Pxlhs
+ G7RL6FTMzqXgcRhMPsQRRaX4ATG59zZmKbd+pE/h+QlhHAT4ZBcVi7DznWVQZzlVIWRTQQG5QZh
+ v0he2Dk0+968o7owz6Uf4O2Ouni6W1cLAzDuWrjA0U3zA==
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ec08098184bcd29a;
+	Mon, 14 Dec 2026 19:37:35 +0000
+X-Mizu-Trace-ID: ec08098184bcd29a
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,142 +57,107 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 20:37:30 +0100
+Message-Id: <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sebastian Reichel"
+ <sebastian.reichel@collabora.com>, "Heiko Stuebner" <heiko@sntech.de>,
+ "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang" <wsa@kernel.org>,
+ "Jensen Huang" <jensenhuang@friendlyarm.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com> <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
+In-Reply-To: <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
 
+On Sat Dec 12, 2026 at 8:45 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 6:39 PM CET, Diederik de Haas wrote:
+>> On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
+>>> On the RK3576 Sige5 during shutdown the following trace appears on
+>>> kernels with multi-core support and lockdep enabled:
+>>>
+>>> ...
+>>>
+>>> Cc: stable@vger.kernel.org
+>>> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on po=
+ll")
+>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+>>
+>> In an entirely different context (I think) I tested this patch:
+>> https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-=
+tech.com/
+>>
+>> So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5=
+S,
+>> so feel free to include:
+>>
+>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+>
+> I just replied to my above linked mail: I did similar tests on NanoPC-T6 =
+Plus
+> and either reverting 128115b520c6 or applying this patch also resolved th=
+e
+> poweroff issue I had with my NanoPC-T6 Plus.
+> So AFAIC, you can add that to the Tested-by device list.
 
-The patch titled
-     Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
+I'm retracting my Tested-by tag for both devices.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
+I build a 7.4-rc7 kernel *with* this patch and poweroff does NOT power off
+either my NanoPC-T6 Plus nor my NanoPi-R5S.
+In the REGRESSION thread, I explicitly mentioned that I did NOT have UEFI
+enabled on my NanoPi-R5S. On IRC I posted the following:
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+  On my NanoPi-R5S I see in dmesg ``efi: UEFI not found.`` and ``EFI servic=
+es
+  will not be available.``. But on my NanoPC-T6 Plus dmesg has these: ``efi=
+:
+  EFI v2.11 by Das U-Boot``, ``efi: RTPROP=3D0xecb99040 SMBIOS 3.0=3D0xedf6=
+9000
+  INITRD=3D0xecb6c040 RNG=3D0xecb6b040 MEMRESERVE=3D0xecb6a040``, ``Remappi=
+ng and
+  enabling EFI services.`` and ``efivars: Registered efivars operations``
 
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
+But when I just tested that 7.4-rc7 kernel on my NanoPi-R5S, poweroff did
+NOT work ... and now I do have EFI services enabled ?!?
+I did NOT change my bootloader, so it's a mystery to me how this can happen=
+.
 
-The mm-new branch of mm.git is not included in linux-next
+In any case, this makes my testing unreliable and this patch alone is NOT
+sufficient to fix the poweroff problem since commit 128115b520c6.=20
 
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
+Sorry for the noise.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+>>> ---
+>>>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
+>>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3=
+x.c
+>>> index 9ec3beced9f9..a07c60ab07b4 100644
+>>> --- a/drivers/i2c/busses/i2c-rk3x.c
+>>> +++ b/drivers/i2c/busses/i2c-rk3x.c
+>>> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapte=
+r *adap,
+>>>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
+>>>  						       msecs_to_jiffies(WAIT_TIMEOUT));
+>>>  		} else {
+>>> -			disable_irq(i2c->irq);
+>>> +			disable_irq_nosync(i2c->irq);
+>>>  			rk3x_i2c_start(i2c);
+>>> =20
+>>>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
+>>>
+>>> ---
+>>> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
+>>> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
+>>>
+>>> Best regards,
+>>> -- =20
+>>> Sebastian Reichel <sebastian.reichel@collabora.com>
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-Date: Wed, 9 Dec 2026 12:35:13 +0100
-
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
-
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
-
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
-
-Nothing points to walker 2's filter after that, so it is never freed.
-
-Fix the race by using cmpxchg() to install the newly allocated Bloom
-filter and bitmap_free() to free it if another walker has already
-installed one.
-
-[baohua@kernel.org: Changed the title and implemented Kairui's suggested fix using cmpxchg() and bitmap_free()]
-Link: https://patch.msgid.link/20261214095956.75498-1-baohua@kernel.org
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Kalesh Singh <kaleshsingh@google.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vmscan.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
---- a/mm/vmscan.c~mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak
-+++ a/mm/vmscan.c
-@@ -3170,7 +3170,7 @@ static void reset_bloom_filter(struct lr
- 	unsigned long *filter;
- 	int gen = filter_gen_from_seq(seq);
- 
--	filter = mm_state->filters[gen];
-+	filter = READ_ONCE(mm_state->filters[gen]);
- 	if (filter) {
- 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
- 		return;
-@@ -3178,7 +3178,8 @@ static void reset_bloom_filter(struct lr
- 
- 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
- 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[gen], filter);
-+	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-+		bitmap_free(filter);
- }
- 
- /******************************************************************************
-_
-
-Patches currently in -mm which might be from mason@kernel.org are
-
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
-mm-mglru-reparent-without-aging-the-parent-memcg.patch
-mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
