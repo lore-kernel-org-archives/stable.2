@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236951;
-	b=SN1Ww4u3vFWkPDZ41/9gB+d5B/DMCKCxF2gEyPDMe3jqCDMIGdfwlbSOCTltpz4dIG3J
-	 3uuzGalxzv68lH0TMrPQu+2KYNvR0hXySEh1+TCWmHiusIORptdCAMzZY0aR4JpScIzWb
-	 LtyZo3sTpKPtJE/Vp9cGroj6ew04mERZml2Vq5Fk8Nw4uk2XPNIEs/goKGYfT4NoLYVZ8
-	 xYs8AUvA/+HWnWGlLQQc52HwtrZ/HNGnLH/4GPIRkQraH1T7+pP9misE2THfeGva0Kd3q
-	 91s1c1Nwyl88vjyF9JrzwKSftrFwCh/kvmo1Phtki1CMttKEOAc+tMRv+f7shAL9edg==
+	t=1797236957;
+	b=wID6I5WsIUMFDxQlGCwJSRTtTzNsy4xOFeukWmAv2th/pXT16GK7BPteleH3qH1PMc4n
+	 n9CrKkfueKnbPJwXzSx59C7ndj1vYwsV8PZ7fwHU27uBs9tROW9EynewrP2jJLNqFNGSk
+	 28Kkfsx3HfDGBWBTonQqxGBpCe6IOYQh6qU7az/Rc1Kc429d/eDALi33B9cAJ7bRa/oAE
+	 o/WwgM23O1HuYf86BWcXliYX9QKj2svRfFqSd8/pJAgaiOQK+wfxLr/+XuPkASBSujNUJ
+	 EYlY764f1wi1Gk8GJJiFME19SJrEvQi7z8WKKoCJO+qMZw4yFFvjjbssYP1fdpBI6hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236957;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=;
-	b=tMV20yTNqV7+uhW6QPSTB43A5eHnn2xgpguXTghSTbCsGrz/kTRqPa9ftW6K1pS0mGAB
-	 kcWa5LKoDIVLudW3HIfqH8cB7yqJRyzXsR2VddKHoqDeIiNufHvy6SqDrb2rTkEZ8tE/u
-	 Oq7uJN6bnPBY5YWoe08oSRH5q+eMpxJIHzg4mH+mcDRLBm0SWa0cxW9y+ful6Nym9AqWE
-	 QEnsdqeTv0NYXPZK8xQ3TOtweRjXJ8u11fP3tB4svrFTbjhD6iSiAmIdwBPOHQtHhRnTM
-	 DFV0s8VAepd+D7jnrquOBhhJ/x4pNG8lYrI7rgQ2hcvF9c/zVoiTlvQ5xg/j/RZwcBQ==
+	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
+	b=3v5BYCaT4X9CnOqswFLkEIoR9JrM1Hq4sZOVkcMZZ4Zjp6OEf2KYk8Hy+12sVJNPwaR+
+	 hlMyQaE5alK7J20cWer9QpOSixpN0iPESA008MmPLFNLAg7Rw5t8th0X5NKghlPFFdx5k
+	 POuJR89XtQlp1brwAosi5txe6UrNxdcepHqAtmVO1Dc72a12Rs89tP2eTCF8ZWMl7bfjc
+	 tkLuQZCM+jFsIrAkpNHJWvTQ4NeYPhD3MD38CRY2gWQU/jiqlcDDII1sR9wYQspNmatf1
+	 HjYx6krugXRVjnY2GXAplvtnFiXhIgaSxj82RkN7np2LLxoRpZJP+gB8EkvRidNrYiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SzEEBrC0;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C72606A32E;
-	Mon, 14 Dec 2026 08:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C72606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520F1606A31D;
+	Mon, 14 Dec 2026 08:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 520F1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SzEEBrC0
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IlKN35gm
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d383f94;
-	Mon, 14 Dec 2026 16:29:06 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3844c2;
+	Mon, 14 Dec 2026 16:29:13 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Lukasz Luba <lukasz.luba@arm.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-pm@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org
-Cc: Alim Akhtar <alim.akhtar@samsung.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] memory: exynos5422-dmc: set up devfreq before requesting IRQs
-Date: Mon, 14 Dec 2026 16:29:06 +0800
-Message-ID: <20261214082906.2496971-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] pwm: sti: mask the capture interrupt before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:12 +0800
+Message-ID: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,93 +55,76 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab77a103a1kunm92d7e29719022c
+X-HM-Tid: 0aa273ab90e003a1kunm50fce51c19023f
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTUIfVk0YGBlKS0MZThpDSFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHU9PVkxIS0NPTR5JTxlCTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=SzEEBrC0fAzqVIV8DejznhriUpm6N3B2/FQ91Hvs/DsmX+Ja09tCpYGnBaQ030bklaOW7W8wrkm+8/bJGzVoVHgP3CPca98QpAfL5S/jPCrONGlV3E1F/VjPuIhZFyGcWFQnwzqmKMgjdkdO+8/dsXyDHPKglk/gSKOvS1O1xNE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ttfeuRUXT1SGo2ezO9Z+4lm5Vpb69FqizA1HKMs02qI=;
+	b=IlKN35gm08N+ozWBs5CvDfPbkuT4XzyBexGVKMz7rWos4s854KwmzGVZ/vkuOGhh0BHyW/xZFwllUrc5M7pkjaj5ohCLzb68Ps80405/dZ7l4Z5I7rGHb+kZ5vdgvS2XuHGKwuIMwNRMAzvqgZkpNslDczAGRRtZpr5zFDbVhds=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=rLDYe0HpiFiWbWJ33WDb3aiVzsHin/NMpwBZoLrViZ0=;
 	h=date:mime-version:subject:message-id:from;
 
-In the interrupt mode enabled by the irqmode module parameter,
-exynos5_dmc_probe() registers dmc_irq_thread() with
-devm_request_threaded_irq() before devm_devfreq_add_device() assigns
-dmc->df, and probe neither masks DREX_INTENC_PPC nor clears
-DREX_FLAG_PPC first.  A DREX interrupt left pending by the bootloader
-or a kexec boot wakes the thread, which takes &dmc->df->lock on a
-NULL pointer and crashes.
+sti_pwm_probe() requests the capture interrupt before it initializes
+pc->dev, probe_regmap and pc->ddata, and it never masks pending capture
+status.  An interrupt that is already asserted when the line starts runs
+sti_pwm_interrupt() against a NULL pwm_cpt_int_stat or ddata, in hard
+IRQ context.  Mask STI_INT_EN, acknowledge PWM_INT_ACK and complete the
+initialization before requesting the IRQ.
 
-Register the IRQs after the devfreq device has been set up.
-
-Fixes: bbf918863e18 ("memory: samsung: exynos5422-dmc: Add support for interrupt from performance counters")
+Fixes: 25eb53809674 ("pwm: sti: Add support for PWM capture interrupts")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested on x86_64 (v7.3 tree with PM_DEVFREQ enabled, gcc 11.4)
-in default and W=1 configurations; the patched object builds without
-warnings, and the patch applies cleanly to v7.4-rc6 (292ac9b693fa).
-Runtime testing on Exynos5422 hardware was not possible.  checkpatch
---strict is clean.
+Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+W=1, before and after the change: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
+No runtime test was possible.
 
- drivers/memory/samsung/exynos5422-dmc.c | 34 +++++++++++++------------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ drivers/pwm/pwm-sti.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/memory/samsung/exynos5422-dmc.c b/drivers/memory/samsung/exynos5422-dmc.c
-index 788d49c688b1..4f6b74aa9636 100644
---- a/drivers/memory/samsung/exynos5422-dmc.c
-+++ b/drivers/memory/samsung/exynos5422-dmc.c
-@@ -1471,22 +1471,6 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
- 	irq[0] = platform_get_irq_byname(pdev, "drex_0");
- 	irq[1] = platform_get_irq_byname(pdev, "drex_1");
- 	if (irq[0] > 0 && irq[1] > 0 && irqmode) {
--		ret = devm_request_threaded_irq(dev, irq[0], NULL,
--						dmc_irq_thread, IRQF_ONESHOT,
--						dev_name(dev), dmc);
--		if (ret) {
--			dev_err(dev, "couldn't grab IRQ\n");
--			goto remove_clocks;
--		}
+diff --git a/drivers/pwm/pwm-sti.c b/drivers/pwm/pwm-sti.c
+index c1beacb..3c1fc03 100644
+--- a/drivers/pwm/pwm-sti.c
++++ b/drivers/pwm/pwm-sti.c
+@@ -564,15 +564,6 @@ static int sti_pwm_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(pc->regmap),
+ 				     "Failed to initialize regmap\n");
+ 
+-	irq = platform_get_irq(pdev, 0);
+-	if (irq < 0)
+-		return irq;
 -
--		ret = devm_request_threaded_irq(dev, irq[1], NULL,
--						dmc_irq_thread, IRQF_ONESHOT,
--						dev_name(dev), dmc);
--		if (ret) {
--			dev_err(dev, "couldn't grab IRQ\n");
--			goto remove_clocks;
--		}
+-	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
+-			       pdev->name, pc);
+-	if (ret < 0)
+-		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
 -
- 		/*
- 		 * Setup default thresholds for the devfreq governor.
- 		 * The values are chosen based on experiments.
-@@ -1523,6 +1507,24 @@ static int exynos5_dmc_probe(struct platform_device *pdev)
- 		goto err_devfreq_add;
+ 	/*
+ 	 * Setup PWM data with default values: some values could be replaced
+ 	 * with specific ones provided from Device Tree.
+@@ -614,6 +605,18 @@ static int sti_pwm_probe(struct platform_device *pdev)
+ 		}
  	}
  
-+	if (dmc->in_irq_mode) {
-+		ret = devm_request_threaded_irq(dev, irq[0], NULL,
-+						dmc_irq_thread, IRQF_ONESHOT,
-+						dev_name(dev), dmc);
-+		if (ret) {
-+			dev_err(dev, "couldn't grab IRQ\n");
-+			goto err_devfreq_add;
-+		}
++	regmap_field_write(pc->pwm_cpt_int_en, 0);
++	regmap_write(pc->regmap, PWM_INT_ACK, PWM_INT_ACK_MASK);
 +
-+		ret = devm_request_threaded_irq(dev, irq[1], NULL,
-+						dmc_irq_thread, IRQF_ONESHOT,
-+						dev_name(dev), dmc);
-+		if (ret) {
-+			dev_err(dev, "couldn't grab IRQ\n");
-+			goto err_devfreq_add;
-+		}
-+	}
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
 +
- 	if (dmc->in_irq_mode)
- 		exynos5_dmc_start_perf_events(dmc, PERF_COUNTER_START_VALUE);
++	ret = devm_request_irq(&pdev->dev, irq, sti_pwm_interrupt, 0,
++			       pdev->name, pc);
++	if (ret < 0)
++		dev_err_probe(&pdev->dev, ret, "Failed to request IRQ\n");
++
+ 	chip->ops = &sti_pwm_ops;
  
+ 	ret = devm_pwmchip_add(dev, chip);
 -- 
 2.43.0
 
