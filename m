@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1797272545;
-	b=0NkNpW+ezvG63WgB4v6W4E3ZB+NG0tEMUjkWxJHj0h6eOS+TkOUJhZxX7yMJo65dONF3
-	 CovmyB9W8FC1jxVDRT2Dvlf6m5v/Ydui3z7rPkO256H+kuB3iyO12cfX99Vu7flMVIUSF
-	 1mMrbis+qwD/v1aiXNG1sfXb8Rr/86vLXFkIs46pGiwlkvHn79TfXZ2Sh9MWSk04ezg64
-	 xyJUwkdy6uNG1K+TYvovXdYQohIBoGUsUzV20fm06cBzSuyj73GhRFy6OHaA+nMpTzO35
-	 2fl1ty56dBdGBOeDP0cAfWYzCfbkFFv6sGLp9H/ycYqOoteleMfp4yTwA/V9BWQ903g==
+	b=JuiIR30zdas5LbHYbC17HZWc8CcFx/vIdQXUc7Meza33lOo+aBA7xFHYHoJ7kexsa5uc
+	 G3BhBc3WJ+rO7EYfUGZw0/NoO3VCll0m0Ov0BLQRXBvvPZO5ci3AiN4QY9G3Cdw4X8XAs
+	 wczDPhXxGU5WVPWoFGl3YP7C/WcC7xSeGoUunJE4+uRi2VyLXevBFjr1giTdj9c5Xfgth
+	 QQHglFqGBIbPRKs3f+DyocJni7Vz0j6tY0FrSqor/0zKP7kJaph3hux8BxV19kswUWmqa
+	 cr1tdzl4dLC2FAULlPZ6tev8OaxodpJw5iQvkhYgb9HDvPeZ9D32Hz0LMYV/IZUWJCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797272545;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O9312YVunQNEWspuoMRwnNcnDHIzn/jP4B0B9psc5nU=;
-	b=qvd/icaRoVrXcKj98sacb0ub0RbahoY96SngUQ4afWHFAplcAoP5TzWk48cgQfkIeq9W
-	 taO0nb4OlAi2++WnnDU1uDklict6YnOvWtJwemjeGn44bwSXWC9X4+gYMD+DE7dYAdA91
-	 MV39Z8YNY9PiFEBtYwdgjJQEIFpSOHriXnNqJvrsnNWvhVKcduluk+/pp3eNj7JE8VUEJ
-	 n6WGHMIBQEhD2E0Xd+i5Tyd+aPb7MjfHf7UhqtIZFrmK7aI+Km7rDkWc2vx46eFbBY6LO
-	 f2eqEin0yOT+1Xnra1l1/c/O4+4Z1CfBnlEH1VvtW8ZIL9QMUaMWzhg4CppTJMMtWUw==
+	bh=1uHhs7sHe1rKl6we7vDTJe/TeD16QiXK5AwiG5Gksbw=;
+	b=m1pTcCjN6F+hBg7fbiaEDRCywGF+QT9nvID8DWs003QemLOAFEsWD1h3ZoNG5Gk8hVnI
+	 NU+pPvrFFuGqmgAoImjq2xbkUBxyLvjO3lVAKSz/GSZ3p/u5Uh/+A5PwjGuxvjJJd/XH+
+	 73YLaJJGYxObp+njZa+oKEX0tNvihUN6cwV8utvApfW6kiAyy7ZSLxuJMoCnsnoDt18NR
+	 ov2xrXKhjlkiqX8We2WAIZuo77v4autN/4P85JLixTCqPVoBNQlvkqac4GhXF5o4q9axY
+	 W7k1nbJ70fBm3bfilEeaLyuKayohk+dkMwHlCOSw5g8cvm4lnWW88ahYpSRPyrbGkpw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJ+9gqe7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVX95XkY;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F221606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90EC606A331;
 	Mon, 14 Dec 2026 18:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJ+9gqe7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVX95XkY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797272545;
-	b=eVixQTNh2BnAJuKMChUeXK+9IHZ5T2kM9cHaEX5TeqM5vOXns9I/EubyFg0TfC6KciUq
-	 zgaxn66VNP+n0wmoyR9rWlIcLX5HQM9CmBas2fzRrZnLsYUBFmpDAPtryErNJX/5uNPsL
-	 ldaJYRoppp6BCoP434aiJlRs0tpBkBcW2XKifjZOk2jXKYstmMbjdyyilgnYWRdPQBehk
-	 0mAv8jET9m/5gkTRd9xgoDmlfK/YX0jUopyMEtVOELb8E0T0XiMUAQkQr7KPOBcBHhCZZ
-	 wUPSGsey2SPjENU9CBM03GjSQlqAVVJHuor59hNkYpIHG98ta8kfQ31Wf/J17v6fxIA==
+	b=PW6ZdDpJznCPbKGeZlu7VpzLfj0NfE/fEGxPBDPPJG2mOTHMsgu7VMl3Gm+YKSJ4dRq9
+	 mFK0Vbc6btWZ/nFhaq5X1zb2fWsKVHewJevDsGayK0K7kZ90CdKs88ZeQAEWpUpbncKfZ
+	 fd1T0O+ijeYC3A0JrLWtuyiRZphIYrGrCocxVOPpCbItnaqQXP2v5CNRtcVHipRQU+po0
+	 qt0EmTw5gmhZcDkKeDmBjz8n6G0Z2VdKeO4keL9RCWINzFCcGOGRYs3Ara+gUlWld9uIb
+	 WIA1AnT+Gr/dtSfFYLjj6Yj9YDihLKlwQN6yvdJElco42IElhdTkZnoYyfXg0Qga0ZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797272545;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O9312YVunQNEWspuoMRwnNcnDHIzn/jP4B0B9psc5nU=;
-	b=kr4EWHCRCHGIBK7doiaJGpsllEtVSbouOl9BnvXRjhbdYH6MXB5nT0/77REZAXoqkv0/
-	 1brMb/kYgnK4ryZYDmAhVYh/9AG5bH3npXDchYYrLzttk2fuAWVHRyxZBYy9Ci27Q2EcE
-	 S//eDXMdAQgv0ekwx7PQtbkKmRHwSlEK8jI3d54D6uU1TxE0udoNojmCICPD4P0e0qq5g
-	 c/hozmx0Lw5uW/dpPJMWC1vW9IwCvIGhbmGknLPZ5xnOzMcqsBPxHLuPF48XPjsiaNhPU
-	 knaNN3VhGVZtsJLE6nB25c/Gb+nH4kNPLWmoPly7xevN3Ttlq+/uWNdtF+j40XaErHA==
+	bh=1uHhs7sHe1rKl6we7vDTJe/TeD16QiXK5AwiG5Gksbw=;
+	b=HAG5fXs4FWa+TjJ1O5zT6BEM16cTrCjc5VCGwNoJrmo5zdXgwClH4P5lk8JUC1/GD2HR
+	 tVhoSAxNXpysXPyT9RQka+NpK2+rhv4CtbSh6iPBiBWHaVpdo6TugYSRDEnRMU3fbWfd9
+	 4ss/bz1Itvvfj4BiANpKA/D5uCu6sE2jeWSJP4tO5x2OrWSDei2uG1GJjppDCHhTA+0I6
+	 mJtx1KIogxU9v3bMlewKwpGZrYESn++L5G6VqWLPC4AOAYwMg3Jlf7wgMzndYt59a3dIQ
+	 jPtIpjMCk0M/yylOYJEoUTtvTUIpZLqhrLXVHE4t+uUn/ljZfEyJ2CY4YrPRz3JIejw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D28AB1F0156D;
-	Mon, 14 Dec 2026 18:22:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 149A91F0156A;
+	Mon, 14 Dec 2026 18:22:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797272545;
-	bh=O9312YVunQNEWspuoMRwnNcnDHIzn/jP4B0B9psc5nU=;
+	bh=1uHhs7sHe1rKl6we7vDTJe/TeD16QiXK5AwiG5Gksbw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VJ+9gqe7rE8jXsQ0szFcOuojGQXj8yOQWuqX19zoYpC0jOJteVoHd5dpog9RaMIZ8
-	 Q0YXY9A8J3sNIsh2QvOgsDm4UTT0HL3skkxojztJrlXPIkNir0Gq6pGjHGixHV18uT
-	 hWYShsD8dhPncjURRkAT3isk0Y3dqOikgr1e6rSlFUO6YwSpL20ZvVGvQ+gRsJJqDZ
-	 Z/5H6Csau99fB0Bvescut9ZwM5mdLGGqiA/Bhwt33V0pE+NCQHIkOrnzvGUMXFFf9X
-	 fJb5W5R9rh7KOJUrdwcOvAmlYRofwyCzd9wpZWB2sAE6XhBA3YNUkdAoOHh/DJxN3i
-	 hHfzUJt7AEYUA==
+	b=hVX95XkY+8tLp6lQgKLpgLbc+8T8krcJU0JjKcxj1GBhzsJpjY9LMzLdWwt647efF
+	 5cK0L4XxU4JQpOfk+3k0V4TG/lNnGy4e8qjx21cLe8XCnGr/j9tzG5uC8EFQaN294v
+	 H0KRR6Lwy1Hbi+a+7s88BLvmz2lZJDOkyCEuT343SLAG8rxxDdYIvUC0LdkPTT6k7/
+	 nUdhk2ZuyU4LZJPdx6/k2G4pi9kMaCPwaFM8Wb9XwZwDB7n+JZgrbpdxzYDWrejb98
+	 wimG+44gRzpcG3upgMVi2i7xNN/s9sBy9L98fJFyhGjGol0MhstrmrjOQoMxBV5Mlw
+	 14eL9cfX+DZHw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B84953CB5;
+	by lkml.kernel.org (Postfix) with ESMTP id 9439553CC3;
 	Mon, 14 Dec 2026 18:22:24 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 20:22:22 +0200
-Subject: [PATCH v2 1/2] riscv: Make the vendor extension headers usable
- from assembly
+Date: Mon, 14 Dec 2026 20:22:23 +0200
+Subject: [PATCH v2 2/2] riscv: Disable the xtheadvector unit on kernel
+ entry
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-riscv-xtheadvector-vs-v2-1-c40e59b94766@gmail.com>
+Message-Id: <20261214-riscv-xtheadvector-vs-v2-2-c40e59b94766@gmail.com>
 References: <20261214-riscv-xtheadvector-vs-v2-0-c40e59b94766@gmail.com>
 In-Reply-To: <20261214-riscv-xtheadvector-vs-v2-0-c40e59b94766@gmail.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -94,11 +94,11 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  Charlie Jenkins <thecharlesjenkins@gmail.com>, stable@vger.kernel.org, 
  Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272542; l=3508;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272542; l=2157;
  i=dormancygrace@gmail.com; s=20261006; h=from:subject:message-id;
- bh=cDWH6RtQliqTCO4YqY6jzuYLfldShLKulM6yoYrdeAE=;
- b=bNynhCXh5QQlqfA9x9dk/8QGzK+G4imooImjP0UfsxSVtBkrVYVTJqZ6MvrlgS1/5l/XPZb9l
- WKbP4qtE7GjAZV5Yl09VqwDdatDce3IcXbrWG6i0DM52NKInH9fbgnP
+ bh=hAvFfePOGjb9QCMHB/79ALgyHmKQipKKf9OCXH3w8dU=;
+ b=RihTXCKcrHQlDUuNkAiKSYzJwNiyXoLlA3GLtxnSIuspxhkiNmk1pr7+Fa8xlDPugW89ueRCL
+ SrUg8QeeYYdCFQqdxLgbMJXG3RGs+eH81qta+FLac3J63dryGBUY39f
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=Ha8pk6XE0bhPh/mNtu1MKWgYqiX+CxZdhLyDR1rgD/M=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/20261006 with
@@ -109,113 +109,57 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-<asm/vendor_extensions.h> and <asm/vendor_extensions/thead.h> provide
-the constants that ALTERNATIVE() needs for a vendor extension
-(RISCV_VENDOR_EXT_ALTERNATIVES_BASE and RISCV_ISA_VENDOR_EXT_*), but
-they also pull in C headers and declarations, so assembly files cannot
-include them.
+handle_exception clears SR_FS_VS on entry so that stray floating-point
+or vector instructions in the kernel raise an illegal-instruction
+exception. xtheadvector keeps its vector status in SR_VS_THEAD
+(sstatus bits 24:23), which that mask does not cover. On 64-bit kernels
+bit 23 happens to be cleared as SR_SPELP, so the T-Head field is only
+partly reset: DIRTY becomes CLEAN, and the vector unit stays enabled in
+the kernel after a trap from a context that used it.
 
-Keep the constants visible to assembly and guard the rest with
-__ASSEMBLY__. No functional change.
+Clear the whole SR_VS_THEAD field on cores with xtheadvector. The status
+saved in pt_regs still holds the interrupted value, so the vector state
+is restored on return exactly as before. Other cores keep the current
+mask, because bit 24 is not part of the vector status there.
 
-This is needed by the next patch, which uses the xtheadvector
-alternative in entry.S.
-
-Cc: stable@vger.kernel.org # 6.14+: needed by the next patch
+Fixes: d863910eabaf ("riscv: vector: Support xtheadvector save/restore")
+Cc: stable@vger.kernel.org
 Assisted-by: LLM
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- arch/riscv/include/asm/vendor_extensions.h       | 28 ++++++++++++++----------
- arch/riscv/include/asm/vendor_extensions/thead.h |  8 +++++--
- 2 files changed, 22 insertions(+), 14 deletions(-)
+ arch/riscv/kernel/entry.S | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/arch/riscv/include/asm/vendor_extensions.h b/arch/riscv/include/asm/vendor_extensions.h
-index b00149b..794989c 100644
---- a/arch/riscv/include/asm/vendor_extensions.h
-+++ b/arch/riscv/include/asm/vendor_extensions.h
-@@ -6,16 +6,25 @@
- #ifndef _ASM_VENDOR_EXTENSIONS_H
- #define _ASM_VENDOR_EXTENSIONS_H
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index 628b85e..4828dc1 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -16,6 +16,8 @@
+ #include <asm/thread_info.h>
+ #include <asm/asm-offsets.h>
+ #include <asm/errata_list.h>
++#include <asm/vendor_extensions.h>
++#include <asm/vendor_extensions/thead.h>
+ #include <linux/sizes.h>
  
--#include <asm/cpufeature.h>
--
--#include <linux/array_size.h>
--#include <linux/types.h>
--
- /*
-  * The extension keys of each vendor must be strictly less than this value.
-  */
- #define RISCV_ISA_VENDOR_EXT_MAX 32
- 
-+/*
-+ * The alternatives need some way of distinguishing between vendor extensions
-+ * and errata. Incrementing all of the vendor extension keys so they are at
-+ * least 0x8000 accomplishes that.
-+ */
-+#define RISCV_VENDOR_EXT_ALTERNATIVES_BASE	0x8000
-+
-+#ifndef __ASSEMBLY__
-+
-+#include <asm/cpufeature.h>
-+
-+#include <linux/array_size.h>
-+#include <linux/types.h>
-+
- struct riscv_isavendorinfo {
- 	DECLARE_BITMAP(isa, RISCV_ISA_VENDOR_EXT_MAX);
- };
-@@ -32,13 +41,6 @@ extern struct riscv_isa_vendor_ext_data_list *riscv_isa_vendor_ext_list[];
- 
- extern const size_t riscv_isa_vendor_ext_list_size;
- 
--/*
-- * The alternatives need some way of distinguishing between vendor extensions
-- * and errata. Incrementing all of the vendor extension keys so they are at
-- * least 0x8000 accomplishes that.
-- */
--#define RISCV_VENDOR_EXT_ALTERNATIVES_BASE	0x8000
--
- #define VENDOR_EXT_ALL_CPUS			-1
- 
- bool __riscv_isa_vendor_extension_available(int cpu, unsigned long vendor, unsigned int bit);
-@@ -95,4 +97,6 @@ static __always_inline bool riscv_cpu_has_vendor_extension_unlikely(const unsign
- 	return __riscv_isa_vendor_extension_available(cpu, vendor, ext);
- }
- 
-+#endif /* __ASSEMBLY__ */
-+
- #endif /* _ASM_VENDOR_EXTENSIONS_H */
-diff --git a/arch/riscv/include/asm/vendor_extensions/thead.h b/arch/riscv/include/asm/vendor_extensions/thead.h
-index e85c75b..625f441 100644
---- a/arch/riscv/include/asm/vendor_extensions/thead.h
-+++ b/arch/riscv/include/asm/vendor_extensions/thead.h
-@@ -4,13 +4,15 @@
- 
- #include <asm/vendor_extensions.h>
- 
--#include <linux/types.h>
--
- /*
-  * Extension keys must be strictly less than RISCV_ISA_VENDOR_EXT_MAX.
-  */
- #define RISCV_ISA_VENDOR_EXT_XTHEADVECTOR		0
- 
-+#ifndef __ASSEMBLY__
-+
-+#include <linux/types.h>
-+
- extern struct riscv_isa_vendor_ext_data_list riscv_isa_vendor_ext_list_thead;
- 
- #ifdef CONFIG_RISCV_ISA_VENDOR_EXT_THEAD
-@@ -19,6 +21,8 @@ void disable_xtheadvector(void);
- static inline void disable_xtheadvector(void) { }
- #endif
- 
-+#endif /* __ASSEMBLY__ */
-+
- /* Extension specific helpers */
- 
- /*
+ 	.section .irqentry.text, "ax"
+@@ -176,9 +178,14 @@ SYM_CODE_START(handle_exception)
+ 	 * actual user copy routines.
+ 	 *
+ 	 * Disable the FPU/Vector to detect illegal usage of floating point
+-	 * or vector in kernel space.
++	 * or vector in kernel space. xtheadvector keeps its vector status in
++	 * a different sstatus field; those bits are reserved elsewhere.
+ 	 */
+-	li t0, SR_SUM | SR_FS_VS
++	ALTERNATIVE(__stringify(li t0, SR_SUM | SR_FS_VS),
++		    __stringify(li t0, SR_SUM | SR_FS_VS | SR_VS_THEAD),
++		    THEAD_VENDOR_ID,
++		    RISCV_VENDOR_EXT_ALTERNATIVES_BASE + RISCV_ISA_VENDOR_EXT_XTHEADVECTOR,
++		    CONFIG_RISCV_ISA_XTHEADVECTOR)
+ #ifdef CONFIG_64BIT
+ 	li t1, SR_ELP
+ 	or t0, t0, t1
 
 -- 
 2.53.0
