@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253509;
-	b=ATV09q5ax8w3ncLUm2jBGXsI8jbL39pDvsxVBHNsateRLd7xb1qqtq3z7xCUaAmTPKkV
-	 uz3atqo52pdgApE9zBZ/UzSwEvUp+OsMYivRMMNA7Ur0sput/TzyB+4vQGtcwAvoO/Bxt
-	 Nb4l38ZmVnASGdPEGTT5UbPt81sUuEI0NmwZVutjfRMvF3CitOCGlSNCXEIVZg0dlQk0/
-	 9mDDb+9+VKV9fRoNBgPJPgaZ/YoYMhQbWyzu0h+NEXSLjKbRs8P9vvzUMiATLgiAan9L4
-	 kiF309+amlsHGW+iRDIJK8MhbUmb4TVYkSbWBPV6yhMVXESTNXKbFDqoCQuqdCdadPw==
+	t=1797253536;
+	b=OlG0M4dXCOVytN4y72afS8+merd+PqbzA2wiXjjxQRM9Jyhg8Exgu8ot6WgXlcu/k7vB
+	 zu3QSC38+T7JPyRH80BGbxJHbuXOkiVn8oTnwUGg5/Om/wryz+Ti2yF6MBb5O3na/dFHf
+	 ddS4o43Hbjppavb5BlwHM4XqcQnw5E1500tYne89GZf9wg09iN46q30/i89Z9t4pRpRPw
+	 LciwFnW0GHGqVvyFSBH4O7D08TwAiM3jsihaNt1IvyouIm9gCtNx53K08jjYieLdUvEZh
+	 1aObgrjQcxVi1JJlwIb00fMquRD0B8ZgzAl7+mj/WPvV+z2Mc9aFDtc+UTJgirWznGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253509;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
-	b=rqa0FIE/v/jnZ+Y/xDmpE2ZaZXJ4iRZDAe0LF+Hs2t6jrsExmSK7W+x3RNq+cdhqAoZ8
-	 VJzj9IqtLTtOnT5a8AFnv3aGPQJIwsyvc6Wx4roPI6iLIm7TGdAZE5rUSCbyTSveZgN8M
-	 H3ZM4C/GfW0MMCadwshZo4CISOh5UDwSe34TRtm9q8ynQVcn+EZr0y8Ba4Sjl4fXhuRHL
-	 wMPdKwWZaxFfBX2ZOa/uFyADZUKn3TsF2coq9fRIgEc1VZW+TF2+5FNgxISLA8l405Dg1
-	 CaZqsAjheKaZMsrISuSSxnUwHUnzRDcvAbUmP/6BkHAlzAsH/OL9aG+4GPPWug1qIhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lk4IZQ/BVPzuRTFws7SYh6VzedTc+AmREgaMhF3qxKY=;
+	b=g/acjwQX43Q0VDArd+BZl73BKVuowiH+/YMBr7dNVryN846uNdMaGND5kP+beP8t9Q7v
+	 opA30sIERNpahN5tNgKDZwjbA341BRNZWBp3tQbCtxWplbkQQCUc2wIJPut4uv+BPy+4E
+	 oFzGOLgFK4jH6XnsSDjycWK1sMIc9yEh+peRhE7fEMIfjQkga13PBPEClta9/OQcI3ZXE
+	 Oz7A5VJT+Z1OIxMytUOVnYzxZknSdzCsIydyEUoonCGshzHvSx5HyiL3+JQgAlNBPX6kr
+	 HYZ/NSUeZK++JzX+8EM6YjJ0hdy/yG2iKMqkB+IhRUAb27PjCZ+67QwdCJQrHgX95Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=e2b.dev;
+	spf=pass smtp.mailfrom=e2b.dev;
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=QZJe0BU0;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A4D606A31D;
-	Mon, 14 Dec 2026 13:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF0E606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF0E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtdfRJUz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566FD1F00936;
-	Mon, 14 Dec 2026 13:05:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253509;
-	bh=um4eO0AABTIQ7qw4uE+hFXgvvzYC8eCljCtdjGgfd0Q=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TtdfRJUz92sIte+6r1MMUL43wkjSQKYMdgb6TO2PIgXN3WaONhqjI4B6IwgMenCHE
-	 pk9CYso3Gc/KROPvt1AoR/gz9r3LvYment4dMdD9Y03QefcOH0qGDCw3TWDIGhlsUY
-	 2bcfObHI+uesZqbPA64pwfjyvdH4dxJ6OSdyvr5YLyzc3MqZ/okFCvlkrsQOipveLw
-	 mwIp39wcnhKyXb08nFCwA+nrPh2powlk+NBgxADdjxHz5W4lgVjPbwUjSNRv9Q4/GA
-	 kH1qdKBEbBVVFVc5tVW05pLeV+FLgclyhSuxDhCwC/blYWr9HSAuQ2vXE5UEaagqlg
-	 zaxgqYZKGF8kg==
-Subject: Re: [PATCH net] octeontx2-vf: init QoS state before register_netdev
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, netdev@vger.kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hkelam@marvell.com, naveenm@marvell.com,
- stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 13:05:07 +0000
-Message-ID: <179725350788.3136.8889139334995591718@kernel.org>
-In-Reply-To: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210124849.969554-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=QZJe0BU0
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so12450995e9.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:05:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=e2b.dev; s=google; t=1797253534; x=1797858334; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lk4IZQ/BVPzuRTFws7SYh6VzedTc+AmREgaMhF3qxKY=;
+        b=QZJe0BU0dNiK1JaegGDZYrSYLWMTbyy+TktdEDS05YJ7TY6AEI5qIx14y2mooGAjyB
+         i9b/ioW59OPGRsY4aOgMM3ohFVJFHoJRZOBR4+F5j9Oe2YH9pavB5LpMuIah0tmK5cLM
+         sMjcDVTAi77eGvwRK2yXXkt4rJ/EoWxsWrpT1PkNEvXVPI4YLkuZufQkILdnCcrk9eeT
+         4G2/TAu6lEd+tfFab/eGit3rAJ7lvd41XC3uWD1f4JJe2ZwAC4QhYsJl6NJH1rvvjMov
+         EsmV6KiwpkSyuB4a+uLBk7Gb5kT3yHr/jI+oYkGPfaHSOj90XpRN39zPm178JHa4mUdj
+         MiwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797253534; x=1797858334;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lk4IZQ/BVPzuRTFws7SYh6VzedTc+AmREgaMhF3qxKY=;
+        b=V5TC3QcZ52Jb8yj0cJX+pi1P+DkqP0b4slNhNr2kfWlrEzgpf6OxFyNH+j33HuZwsK
+         fdxif0BNSYntkqP7uBR5o66Xtip1kRaezZe+xg9206BaVPQijXo60sHdEqyLJO9n8fYx
+         8+3FiN/HTMi4dwZ+MyhbQufWrhM5dzqfrReCDZKXNnQWJBBX39H45lh6YjBevorCMVku
+         PvzjH757TwB8q/NFDo5NvIwJwxMd/TarBd6HHCyfKh6ke2+K0+m8XtHZBziiZPZaIHuy
+         4TwrPPp3hMSr3/IRdxKA6s7NSxPrvW5H2HhvYIU2RnuyXGDEgAsnkCK/rHtMa/qtn0Vb
+         YYUg==
+X-Forwarded-Encrypted: i=1; AL+hErFVuJH5giFKS2+EUMDUctVhdzvLQGyNF3T0zZvxajrQedoj3xHJKwoILreONSRJANY5FG0zB8A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YIIXAuUR/e52HxLXvDKUsD1ighk0W5aFRWkfj0tSDJ0gQXk6k
+	esAjCygKWfnik1zK3n7pEosT29b+3ePaM+Cm4j717mfKmOl9vWXWmwyZNIeZ/d62RQg=
+X-Gm-Gg: AZFdTZcd4hUOKRC4pDhNHeClhKfDwE8MbTJEB4avxm0AfHvzMLu/xOU06FRgFOJJP8A
+	Y8078tVAzFQfrnkX9xTEySK9IC/r3Q12RNrrC0Agm/iQDu6BVyo6Uqvf6KLQl67S+isS/VPmvEN
+	LMsPZxt+nc9T4QDiKMG6M7QQhP5/gzLUDixeQwuHtnb2d/qk0SIuyfBCGgfZKehUU2iTBcZfKIz
+	lj3DD1P4+fRCIo2PnC7+3DJmwTeY04yUbhd6xYgCL6/Xvrou4/Tj59WK2gdiPBHpjhltwOVuAI0
+	x1Urg06qpGremv3L0BFG/IB3i9EXiq/NseMaczwrKy6RUIb2sxLfyK+lPp/HNsb4C0dW0JkvdYr
+	cJnlsWxVZzbI2ZfoQbNSs7FgyzKZ3p8bjLMJYhg9bky7RUmKjbkc9K3lB2AkuA2dlzFEA7gqs0g
+	Etyp3Soemd2c7g4XTIJsV4aQEX/IBhFdxHMdrDHp76DRXDVgqP4EdU3caWWhe2/3+iZAudgvhKQ
+	HQI9BnHbtQf7aeJ17vQO8NVF/E3QN0v0EPrOjJ89tG91MM+s8Y6FU9SDuWNdsTlvmbIntmpW48B
+	YX/ZQPExa2aOKDZzoW7RsUM0aq5K49Zsc6HX0amukGeAjQI=
+X-Received: by 2002:a05:600c:64c7:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bd828c258fmr53569705e9.22.1797253533979;
+        Mon, 14 Dec 2026 05:05:33 -0800 (PST)
+Received: from fedora ([2001:1ae9:6617:a200:4752:c78a:bea5:1bc3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd819962f1sm74423195e9.4.2026.12.14.05.05.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 05:05:33 -0800 (PST)
+From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
+	Arbab Haider <arbabhaider649@gmail.com>,
+	Qing Zhang <diasyzhangqing@gmail.com>,
+	linux-ext4@vger.kernel.org,
+	=?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/8] ext4: recompute the inode checksum after restoring inline data
+Date: Mon, 14 Dec 2026 14:05:19 +0100
+Message-ID: <20261214130526.1892040-2-petr.vanek@e2b.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214130526.1892040-1-petr.vanek@e2b.dev>
+References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,168 +108,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+ext4_restore_inline_data() recreates the system.data xattr with
+ext4_create_inline_data(), which marks the inode dirty and so sets its
+checksum, and only then copies the saved bytes into the raw inode with
+ext4_write_inline_data().  Unless something dirties the inode again
+before it is written out, the inode reaches the disk with a checksum
+that does not match its contents.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Failed inline data conversions take this path, for example an mmap write
+to a small inline file on a full filesystem:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  mkfs.ext4 -O inline_data /dev/vdb 64M
+  mount /dev/vdb /mnt
+  xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/small
+  xfs_io -f -c "falloc 0 64m" /mnt/fill                # ENOSPC, fs is full
+  xfs_io -c "mmap -rw 0 42" -c "mwrite 0 1" /mnt/small # SIGBUS
+  umount /mnt; mount /dev/vdb /mnt
+  cat /mnt/small                                       # EBADMSG
 
-- [High] The fix is incomplete.
+The read after the remount fails with:
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same
-  'netdev published before private state is ready' ordering remains in…
+  [    1.203967] EXT4-fs error (device vdb): ext4_lookup:1635: inode #4097: comm cat: iget: checksum invalid
 
---
+Mark the inode dirty again after ext4_write_inline_data(), so the
+checksum written to disk covers the restored data.
 
-octeontx2-vf: init QoS state before register_netdev
+The Fixes tag is based on code analysis: ext4_restore_inline_data() has
+called ext4_create_inline_data() before ext4_write_inline_data() since
+that commit.  The failure reproduces on v5.19 and later; older kernels
+were not tested.
 
-This patch moves otx2_qos_init() ahead of register_netdev() in
-otx2vf_probe(). The QoS list head, the mutex and tc_tx_queues are then set
-up before the VF netdev becomes visible. It addresses a NULL list head
-write in otx2_qos_alloc_root() that TC HTB offload can reach.
+Fixes: 3c47d54170b6 ("ext4: let add_dir_entry handle inline data properly")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
+---
+Unchanged from the standalone posting:
+https://lore.kernel.org/linux-ext4/20261125143841.928615-1-petr.vanek@e2b.dev/
 
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
-> index abc1a3974930a..1c2f0d397883f 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_vf.c
-> @@ -740,6 +740,8 @@ static int otx2vf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
->  	if (err)
->  		goto err_ipsec_clean;
->  
-> +	otx2_qos_init(vf, qos_txqs);
-> +
+ fs/ext4/inline.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: High]
-Does otx2_probe() in otx2_pf.c need the same change? It has the same
-ordering, which came in with the same Fixes: commit:
-
-drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_probe() {
-    ...
-	err = register_netdev(netdev);
-	...
-	err = otx2_wq_init(pf);
-	...
-	err = otx2_init_tc(pf);
-	...
-	err = otx2_register_dl(pf);
-	...
-	err = otx2_sriov_vfcfg_init(pf);
-	...
-	otx2_cgx_config_linkevents(pf, true);
-	...
-#ifdef CONFIG_DCB
-	err = otx2_dcbnl_set_ops(netdev);
-	...
-#endif
-
-	otx2_qos_init(pf, qos_txqs);
-
-	return 0;
-    ...
-}
-
-Several of the steps in between sleep on AF mailbox round trips. That
-makes the window on the PF wider than the VF window fixed here.
-
-The PF uses the same .ndo_setup_tc = otx2_setup_tc. A TC_HTB_CREATE in
-that window would go:
-
-otx2_setup_tc()
-  otx2_setup_tc_htb()
-    otx2_qos_root_add()
-      otx2_qos_alloc_root()
-        list_add_tail(&node->list, &pfvf->qos.qos_tree);
-
-Here qos_tree is still a zeroed head, so this is the same crash the commit
-message describes.
-
-The late call has other effects on the PF too. otx2_qos_init() runs
-INIT_LIST_HEAD() and mutex_init() with no lock held. Could it wipe a
-qos_tree that already holds nodes, or re-initialize qos_lock while an HTB
-path is using it?
-
-The PF could also be opened in that window, for example by udev or
-NetworkManager. In that case otx2_alloc_queue_mem() sizes qset->sq from
-otx2_get_total_tx_queues() while tc_tx_queues is still 0.
-otx2_config_nix() programs the NIX LF SQ/CQ counts from the same value.
-
-Later, otx2_qos_init() raises tc_tx_queues on the live device. After that,
-the loops in otx2_q_intr_handler() and otx2_free_hw_resources() run to the
-larger count:
-
-otx2_free_hw_resources() {
-    ...
-	for (qidx = 0; qidx < otx2_get_total_tx_queues(pf); qidx++) {
-		sq = &qset->sq[qidx];
-		/* sq->sqe is not initialized for unused QoS queues */
-		if (sq->sqe) {
-			qmem_free(pf->dev, sq->sqe);
-    ...
-}
-
-Would this read past the end of the qset->sq allocation and pass an
-arbitrary pointer to qmem_free()?
-
-The same applies to otx2_qos_get_qid(). It hands out qidx values bounded
-by the new tc_tx_queues. otx2_qos_sq_aux_init() and
-otx2_qos_sq_free_sqbs() then use them to index
-qset->sq[non_qos_queues + qidx].
-
-Since this is tagged for stable, should otx2_probe() also move
-otx2_qos_init() ahead of register_netdev()?
-
->  	err = register_netdev(netdev);
->  	if (err) {
->  		dev_err(dev, "Failed to register netdevice\n");
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the same ordering problem
-remains for vf->flow_cfg in otx2vf_probe(). register_netdev() still runs
-before otx2vf_mcam_flow_init() and otx2_init_tc(), and probe does not hold
-RTNL at that point. Nothing else in otx2_vf.c sets vf->flow_cfg.
-
-Inside otx2vf_mcam_flow_init(), the steps run in this order:
-
-- pfvf->flow_cfg is assigned right after devm_kzalloc.
-- A sleeping GFP_KERNEL devm_kcalloc() follows.
-- Only then does INIT_LIST_HEAD(&flow_cfg->flow_list_tc) run.
-
-So a concurrent tc caller could see either NULL or a flow_cfg whose list
-heads are still zeroed.
-
-otx2_tc_del_flow() uses flow_cfg without any check:
-
-otx2_tc_del_flow() {
-	struct otx2_flow_config *flow_cfg = nic->flow_cfg;
-	...
-	flow_node = otx2_tc_get_entry_by_cookie(flow_cfg, tc_flow_cmd->cookie);
-    ...
-}
-
-otx2_tc_get_entry_by_cookie() then walks:
-
-	list_for_each_entry(tmp, &flow_cfg->flow_list_tc, list) {
-
-Unlike otx2_tc_add_flow(), otx2_tc_del_flow() does not test
-OTX2_FLAG_TC_FLOWER_SUPPORT.
-
-Assume hw-tc-offload is enabled and a clsact qdisc is bound. If a flower
-filter is added with skip_sw, the add fails in otx2_tc_add_flow() and
-fl_hw_replace_filter() calls fl_hw_destroy_filter() right away. Without
-skip_sw, __fl_delete() calls fl_hw_destroy_filter() when the filter is
-deleted. Either way, FLOW_CLS_DESTROY reaches otx2_tc_del_flow().
-
-If that happens before otx2vf_mcam_flow_init() has finished, can it oops
-in otx2_tc_get_entry_by_cookie() with RTNL held?
-
-[ ... ]
-
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce4796..360c06441c8f 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -1111,6 +1111,8 @@ static void ext4_restore_inline_data(handle_t *handle, struct inode *inode,
+ 	}
+ 	ext4_write_inline_data(inode, iloc, buf, 0, inline_size);
+ 	ext4_set_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA);
++	/* Update the inode checksum to cover the restored data. */
++	ext4_mark_inode_dirty(handle, inode);
+ }
+ 
+ struct buffer_head *ext4_inline_getblk(struct super_block *sb,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210124849.969554-1-yuanfuxie%40stu.pku.edu.cn
+2.56.1
+
