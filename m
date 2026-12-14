@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=evd75jirx76Aq7+qIRXeEONKSE7e6q3yNvIeZVd5CfNwni4zcP5gN/+29sIwrHsoBk3K
-	 Fw21c9LtJH2CmBOMpxya+m2HG3ON0kRDD4AFkbWLYUBT4HXue7FI461obnoEOEK+K8shR
-	 WU5pH0Txp7BpH29KEu2ggshYaUPnM0ftg1zUmbKVdhHlCoIypIYRZHV3kU4qf15xKkAyY
-	 DByYhPiVPeqFGFbsVVYZoLdZdhQBwN+oQ0c3+2SF3356nH97nz8HgPHIP71islOHsrnx6
-	 XWzgJQ7OoOZIgOJBU06939Jc+Q22eJTeQfNs4nfrBWjWchq4pg1ZDdx0qpbo9cZ2cqg==
+	t=1797239273;
+	b=e5jRuyfDgxG2Z+/JqLORBUzL2gLi0Rlj82XazJSaajVIOYvYm1YI01ZD0FIWjLT9iGHA
+	 UmJaYj2I6y9qHGeH0k1ZOqvwff/rK0ksuZOCIxajtOJDOXVJ8kdkR/gSfjpNC1hPLUmZO
+	 UbSV6CcYi9+BF/0Y+Kr59T01hjKrsESxQLPjcFEeT98b+7NtDQ5IsC+vgNGqlvDO2cHuh
+	 j0w6QPSw/jHcnvdtdLodqhj95x9/cHYhZS3OzP1xKwOnJKCMwCfEOZ4F1HasLrPMjAdmI
+	 zjDhqeuCasQsisp7UFcm/yVK8wTRgOFTFv/RVEVGbKDildxiPZu04dmyFWqVhT5g+MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qoLJegd1y/4jJuXNr1vxA9J++4rQBuML4gAggGYPU+A=;
-	b=wPpOK1iroeRJlxKFVa5Zt1Ka2Bk8XsIfQCjOY/AI9h2OKJFa3Q5q0wNGq4P2W6uRsK4Y
-	 Lr6fQOyHbzWiK9NkVFW4otmwQQQHFYC532nUg00l3S0npSFBllUAXdcaCHOKi7uh6Q7LS
-	 dwpMaRm4738jdf/fr4G4wk78Xt/yUUUUqxPjAFIUrFNNpWoFTMeTabpSWju3pP70mM+V7
-	 BhGHF+V+l7+r+ORYllK1h5NSZRIEESyOpP5y9qAxxqPQrBUtGhseGO7UIncbxzwiSj5TO
-	 sarNXx4udjDJmYqhMobBZYrTnTVSHFCvzddHcvdpeKPMyyaJN/NtYgKzQtJrEA4Vb2A==
+	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
+	b=LfDGS9p1NwA5XZhz1Xg2iN3OkIecjZRhVlnJ70NQbqLjfrMttg6VMpN2Ez8DDze1xVyC
+	 yQYJeRk2uGHxlC5vHzLh+MoD3ULYRlOV4sxw1y3sWZtvSK47yJ3rWOel23fY052+rXYJw
+	 Q9NgMwTHPLWnFMOMULacQZAbjdHSzm1GI+Soh8Nqd6xKPhNUXon/omwkuGzSBVRaKKD0B
+	 qOwOQ0E62h6RNh/2ZHEr1PI0qonONLk42iuscBgio0ljgDOGzRUb0doURqMMK0UlPJhpV
+	 rTY6SSmJGzTV8MQzTgIy4LrMbhauRosWhgEG9+1ECFKKYQup/fheCuz3g2p73jKLTcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdLU0clH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1630D606D227;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB3060A2616;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HdLU0clH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A111F01D5F;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNFGPeH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4E71F0157A;
+	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=qoLJegd1y/4jJuXNr1vxA9J++4rQBuML4gAggGYPU+A=;
+	s=k20260515; t=1797239273;
+	bh=SSoEgTa9kNy8NqbLczEC98wTiH+9qncBxGiHDCbQUvE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HdLU0clHWVrqEtyKvIytFv4D88zmyexbSM34xjdUAKgAOAreDwN+zlWqI0BwfToWT
-	 Yaj6/4agApcdIrApRhmg/rV2CKdzf36utiKvouc3NsN0EHLybtRCB5DqEKciFWXVNU
-	 S+6nPNEn83X5FGUawABNniTDXnct+oZDI9Bz/MSeIsWqOHFn1UcG1YK+p+uxDMBF9C
-	 x/Ek+7M9/cWdiGsk6mpZyxV2foQzAKbsScIu2BupwYs9atr/OOv8QS++uYv2r+S4nd
-	 JusI2wxneOzt8h9qqF6WuyD6yefWOfSgXaX/sdrT+5WGJDeWIzSCIh6B7MIW6X+kRY
-	 gYdX5pSSSwoyA==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=lxNFGPeHAmbrFMpEG49kVTMbOUxegHuzriaxEGqmW0OkC6AjwWwKE9ZaCUKEpezQg
+	 RcLaM8oGYGMR3ajduuzsaOTVzFGIs9b2oeW57FohxSWntGNT3ZfgyJ6E3J2edYDv+C
+	 vBQ/tJH2zL7PP36z5HewEN+c4FdlNeCcd3c6rmyFKoM0/4tjgo4A7QYp1zEKkEz20m
+	 IM/o29qQ+cPXdSmGBoxGk1EUPW9Pad7rt+XA3EkElQFhVG2oqSE8SGXzOsrrasTPwF
+	 XLnCsR81tCrjoezoEh2qr5cxyBM4RH6niefwu85XOXt/3A3tLmW55u15vMVpC/UrAe
+	 Xsmj3qiXBOM+A==
+Date: Mon, 14 Dec 2026 10:07:50 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Jeff Chen <jeff.chen_1@nxp.com>, linux-wireless@vger.kernel.org, 
-	Francesco Dolcini <francesco@dolcini.it>
-Subject: Re: [PATCH] wifi: nxpwifi: set adapter->wiphy before wiphy_register()
-Message-ID: <20261214-congenial-prawn-of-tranquility-7aadeb@quoll>
-References: <20261212150542.3853827-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-spi@vger.kernel.org, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] spi: mpc52xx-psc: configure PSC before requesting the IRQ
+Message-ID: <20261214-nostalgic-outgoing-tarsier-c0ffc4@quoll>
+References: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,45 +58,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150542.3853827-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082853.2496843-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:42 +0800, Yuanfu Xie wrote:
-> nxpwifi_register_cfg80211() calls wiphy_register() and only assigns
-> adapter->wiphy afterwards. wiphy_register() publishes the wiphy and drops
-> rtnl_lock() before it returns, so nl80211 commands can reach the driver
-> while adapter->wiphy is still NULL. The driver then runs four synchronous
-> nxpwifi_get_802_11_snmp_mib() commands that sleep waiting for the
-> firmware, and regulatory_hint() when a region code is set; that keeps
-> the window open.
+On Mon, 14 Dec 2026 16:28:53 +0800, Yuanfu Xie wrote:
+> mpc52xx_psc_spi_of_probe() installs mpc52xx_psc_spi_isr() with
+> devm_request_irq() before mpc52xx_psc_spi_port_config() masks the PSC
+> interrupt and before init_completion() initializes mps->done, so a
+> pending RXRDY interrupt left by the bootloader or a kexec boot reaches
+> the handler with a zeroed completion.  complete() then walks a zeroed
+> wait list and dereferences a bogus pointer in hard IRQ context.
 > 
-> On a 2x2 chip, NL80211_CMD_SET_WIPHY with antenna settings reaches
-> nxpwifi_cfg80211_set_antenna(), which dereferences
-> adapter->wiphy->bands[band] and crashes on the NULL pointer.
+> Move init_completion() and the PSC configuration ahead of the IRQ
+> request.
 > 
-> Assign adapter->wiphy before wiphy_register() so the cfg80211 callbacks
-> always see the wiphy, and clear it again in the error path of a failed
-> wiphy_register().
-> 
-> Fixes: 73b01e57ed3e3d6102c0cbcb21f62086c5429437 ("wifi: nxp: add nxpwifi driver for IW61x")
+> Fixes: 00b8fd236764 ("MPC52xx PSC SPI master driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 nxpwifi
-> sources built out of tree and a fake-transport stub module that runs the
-> firmware handshake and calls the exported nxpwifi_add_card(). The
-> unmodified nxpwifi.ko registers under an 8 s kretprobe window after
-> wiphy_register(), and a userspace NL80211_CMD_SET_WIPHY is sent from the
-> other CPU. Unpatched, 3/3 runs report BUG: KASAN: null-ptr-deref in
-> nxpwifi_cfg80211_set_antenna() (Read of size 8 at 0x1a0) followed by an
-> oops. With this patch applied, the same command is delivered inside the
-> window and completes with no report. The changed object builds with no
-> new warnings (default and W=1) and checkpatch --strict is clean. On
-> master the patch applies with offsets; it was not built there.
+> Compile-tested with the powerpc cross toolchain (gcc 11.4,
+> mpc5200_defconfig) in default and W=1 configurations; the patched
+> object builds without warnings, and the patch applies cleanly to
+> v7.4-rc6 (292ac9b693fa).  Runtime testing on MPC5200 hardware was not
+> possible.  checkpatch --strict is clean.
 > 
->  drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  drivers/spi/spi-mpc52xx-psc.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
