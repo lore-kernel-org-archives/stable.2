@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239276;
-	b=XAgNSng3vKHNGRtJvei9ZzHx1g93nv4HNhzCGY20fgO1aEWsnbqQ610zajyTIoZeTNFn
-	 pawJ7oSG4bDPjfYodCojxAGyinSs6bhEAw3UL/ap0IE42+4SFOXrno1/5+mfccts46xyJ
-	 fu0ZgP424xHR3+/qCiwBlNnn+aOkDXrl8Y0Pnp72tRRSZQ9o7ZxagmNS3W3mOy1PgOo1G
-	 qNLg8qSFis8u8aRTDDeAqjdPxECFwgsqdJ+rjCpXP/H8ErhWvjWsHatzYRMteQdiY2VJm
-	 q+3DJxAzSRQqB+AaXhQCHhnxqKofy8UXVjJui/wKWKPk11U1VYSAhTO1os/oIrmxlWQ==
+	b=S9dhUzYyWBLJaDSA4dt5NEaKMvFREwsOg27D6NEmROoATYczHiOWh7tUdHDopluHa7Qw
+	 wsnNI5OHKelWwItqAkqeKwdg5iz0hNUjFWVYKRDWIQGT5V/xStVmP9uZhG2AaUJIC6DZj
+	 I1/RWhTnsGSr+fes9VuKGaRFkSO2F97zcVCCyZBafCztS7/zZttRYM6GPuIRGDONMnqvk
+	 yNk1+OnmXkhDrabSs6I8ot+4t4p8yZjbEnAyCamDszXa1GaT57jQJrXX1QGLPHZWH1HNq
+	 NCPpjHX85vqwyzAHMWnS/Ckq8P7Nw8lOAc+O7f4FPQpjFMCgWIHydROs1wUSY1D/G0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
-	b=YVtKU5WfTNflw588AWW9aNrDCol+9LcszqKyLxoyC72yoB/O9UCe9aebhijtkbz2kjZo
-	 eNxSh93GMtd/mNtgJ4y8yVSuuiJcM0DTXsE2ERn2Vdv6fhE/PL+IHha155daOXmPnnIp2
-	 Y6weGx6VJi5iQvNO8cV1IgWlFBSyptoyfUdgZ7pYZDaOFGio+/qiIb5e+3gpUrJ5J8bzB
-	 bxjbdp33pgprDWHjbaOI6dvIjbSb9dFkUy33ncajYUU6HvY0SDMW7//B4b+uxG452oDAr
-	 K7H/si/OuQfV3IRtsJhuasVChfXDmK+jMUG0d0UN0Bj4I4wRnNDVcnIJv4HExm5qgXw==
+	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
+	b=sZRSqdOgNk0NDXYChDY5QM6BhCCaIrNzXU5sPO/8+nxO6jya4yiyfLugvsQb9HLCrllP
+	 e33AtwMeMh2dPXHbyrDqWxg70oMUFiAgBh83suFMgMXdaKBps3UkP8VUyWvsc0N7KSH6b
+	 so3Wjl4thf1sPL/9HuKSjJ3KWlmlKxn9gBmlvheOKPnNfbsJaM1RTBTV/HNDFbZ1M2R5U
+	 M/BmI1+lIYq1SPZKfvDYcmOZs+rwKWhjzdp0te7dKm4GBfcrqKAqDtaRSiSUZ+1gp3s7o
+	 U2u+zDnUoTRPUniNe7jjz/w3P+ccx1Hp1EIqWtZNAO1cZ/XX64XP8P88WWsldVhtIwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C7E606BF49;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5425606A6B3;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrOJ9jsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E981F0180C;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1691F01576;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=86iBv2S7b5VAXYPAnvGTRjIgM4APu5PXt+I+hzcoz6Q=;
+	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VrOJ9jsu+IJN9lRXNvRhJqB/3UfAd7c/iePGRTTTkAyoziesFOq0IKZclAnWKHatZ
-	 zovFHw5SzYXFzalU3QqtIRYXwupSp4lrPW/8byAULcKAWQLd3ZxMh4xAZ0xxJ2DXGP
-	 I2K/NJTRzBvnKDTM7VTT1rPHH0Q1SlktqnSVGPCBxgAtzwP34jsVky4MMP1ISrwV+2
-	 /L29pO59ptF6oq6E6GygzNzmV4S+6+1pnGqgVR/0nU+uMoBniaMIBZtgkvRma18KoW
-	 UZhXmGWWGs2frNx9alzg5FPWRs5BUnV5ahe7WBC215bE2b8vUQZTbRxDFIxyoZEBpk
-	 z5LxII+gP3kHw==
-Date: Mon, 14 Dec 2026 10:07:53 +0100
+	b=LTYeng55vQPgy0iL57nWtAo7JzLz4KwAyx3rTEiC9MFrpOZpIOJzHt9Zv/VpX+3po
+	 BS7Y+8narrgFki3mbmBZI+XhVon5yHHdlKVxPyNSjpzPOgucWyQaZUV2AftjXXPVs4
+	 Riyly0gXicEvd6E7PkOWYvRfOUviehZfIqv5hax6fpQNQ60VXPzMN66AmYrxOB0HP5
+	 H4IR8qwbPFyoN3ucSXSNdySKwYIXyffXe6ajyN+AE9KFtl3fGsG0e7mwYAWIMlb3OO
+	 llVVhFFql50gaO29Jk1Ilw4ulpyGMaZkNTmRYnCxJnenjwk0cfw2P4DlVjYQhW9/gB
+	 AfTKJTHe+i98Q==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
-	Eric Dumazet <edumazet@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-parisc@vger.kernel.org
-Subject: Re: [PATCH net] net: tulip: fix NULL deref on early open during probe
-Message-ID: <20261214-organic-amorphous-echidna-9f1aac@quoll>
-References: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Benjamin Fair <benjaminfair@google.com>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
+	Tomer Maimon <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>, linux-kernel@vger.kernel.org, 
+	linux-iio@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Patrick Venture <venture@google.com>, Jonathan Cameron <jic23@kernel.org>, openbmc@lists.ozlabs.org, 
+	stable@vger.kernel.org, Nancy Yuen <yuenn@google.com>, Andy Shevchenko <andy@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>
+Subject: Re: [PATCH] iio: adc: npcm: initialize the wait queue before
+ requesting the IRQ
+Message-ID: <20261214-armored-tarantula-of-contentment-fc3779@quoll>
+References: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,94 +64,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034142.2876402-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:41:41 +0800, Yuanfu Xie wrote:
-> tulip_init_one() registers the net device before it has stored itself in
-> the PCI device, and before it has selected the link-change handler:
+On Sat, 12 Dec 2026 11:48:53 +0800, Yuanfu Xie wrote:
+> npcm_adc_probe() registers npcm_adc_isr with devm_request_irq() at
+> drivers/iio/adc/npcm_adc.c:249, but initializes info->wq with
+> init_waitqueue_head() only at :278.  info comes from
+> devm_iio_device_alloc(), which zeroes it, so throughout that window
+> info->wq is an all-zero wait_queue_head.
 > 
-> 	i = register_netdev(dev);		/* :1693 */
-> 	if (i)
-> 		return i;
+> The interrupt line is live as soon as devm_request_irq() returns, and the
+> window also contains calls that can sleep (devm_regulator_get_optional(),
+> regulator_enable()).  Before :249 the only access to NPCM_ADCCON is the
+> ioread32() at :240, which computes the sample rate; the first writes are
+> the REFSEL updates at :263/:274, still after the request, and they leave
+> the other bits as they are.  ADC_EN and INT_EN are written only at
+> :281-:284, after :278.  An interrupt from the controller in this window
+> therefore needs the ADC and its interrupt to be enabled already, for
+> instance by firmware or the bootloader.
 > 
-> 	pci_set_drvdata(pdev, dev);		/* :1697 */
-> 	...
-> 		tp->link_change = ...;		/* :1710-1715 */
+> If NPCM_ADCCON_ADC_INT_ST is set in NPCM_ADCCON when npcm_adc_isr() runs
+> there, npcm_adc_isr() takes the branch at :106 and calls
+> wake_up_interruptible(&info->wq) at :108.  __wake_up_common() then walks
+> wq_head->head, whose next pointer is still NULL, and follows the
+> resulting pointer in interrupt context.
 > 
-> register_netdev() takes RTNL, calls register_netdevice(), which adds the
-> device to dev_base_head (net/core/dev.c:11789), and drops RTNL again
-> before returning (dev.c:11883).  The probe path itself holds no RTNL, so
-> from the moment register_netdev() returns the device is visible to user
-> space while the two lines above have not run yet.  Bringing it up needs
-> CAP_NET_ADMIN; the probe itself runs when the module is loaded or the
-> device is bound.
+> A trimmed report from an x86_64 KASAN build, with the unmodified driver
+> and an interrupt injected right after devm_request_irq() returned:
 > 
-> Opening it goes through SIOCSIFFLAGS -> devinet_ioctl()
-> (net/ipv4/devinet.c:1199 in the v7.3 test kernel) -> dev_change_flags()
-> -> netif_change_flags() -> __dev_change_flags() -> __dev_open() ->
-> ndo_open, which is tulip_open().  tulip_open() calls tulip_up()
-> (tulip_core.c:514) without any state check, and tulip_up() calls
-> 
-> 	tulip_set_wolopts(tp->pdev, 0);		/* :300 */
-> 
-> unconditionally.  tulip_set_wolopts() starts with
-> dev = pci_get_drvdata(pdev) (:1776), which returns NULL in this window,
-> so netdev_priv(dev) evaluates to NULL + offsetof(struct net_device, priv)
-> and the following read of tp->flags (:1780) dereferences the resulting
-> address.  The thread that opened the interface faults and is killed by
-> the Oops:
-> 
->  BUG: KASAN: user-memory-access in tulip_set_wolopts+0x2d/0xb0 [tulip]
->  Read of size 4 at addr 00000000000018b8 by task busybox/209
+>  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
+>  Read of size 8 at addr 0000000000000000 by task repro/87
+>  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
 >  Call Trace:
->   <TASK>
->   tulip_set_wolopts+0x2d/0xb0 [tulip]
->   tulip_up+0x106/0x1040 [tulip]
->   tulip_open+0x489/0x4f0 [tulip]
->   __dev_open+0x231/0x460
->   __dev_change_flags+0x2e9/0x390
->   netif_change_flags+0x5e/0xc0
->   dev_change_flags+0x64/0x110
->   devinet_ioctl+0x959/0xbe0
->   __x64_sys_ioctl+0xc6/0x110
->   </TASK>
->  BUG: unable to handle page fault for address: 00000000000018ba
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>   <IRQ>
+>   __wake_up_common+0x5f/0x140
+>   __wake_up+0x36/0x60
+>   npcm_adc_isr+0x77/0x90 [npcm_adc]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_simple_irq+0xdf/0x100
+>   irq_sim_handle_irq+0x165/0x170
+>   </IRQ>
+>  RIP: 0010:__wake_up_common+0x5f/0x140
+>  RBP: 0000000000000000 R08: 0000000000000001 R09: fffffbfff0c48714
+>  CR2: 0000000000000000 CR3: 000000000a36f005 CR4: 0000000000770ef0
+>  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> 0x18b8 is offsetof(struct net_device, priv) (0xdc0 in this build) plus
-> offsetof(struct tulip_private, flags) (0xaf8); 0x18ba is the third byte
-> of that int, which is what the generated testb reads.
+> Move init_waitqueue_head() above platform_get_irq(), so the wait queue is
+> usable before the handler can run.  The error paths below that point do
+> not change: init_waitqueue_head() initializes a field of the already
+> allocated info and takes no resource, so no failure exit needs a matching
+> undo.
 > 
-> Store the driver data and pick the link-change handler before
-> register_netdev() instead, so everything the open path touches is in
-> place before the device becomes visible.  Both depend only on pdev, dev,
-> tp->chip_id and tp->flags, all of which are set earlier in the probe.
-> The failure path keeps its behaviour: pci_set_drvdata() cannot fail, the
-> link-change selection is a plain assignment, and a failing
-> register_netdev() still returns before the device is usable.
-> 
-> Found by a static analysis of probe() ordering in network drivers.
-> 
-> Fixes: db6f30078dcb ("tulip: implement wake-on-lan support")
+> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/dec/tulip/tulip_core.c | 18 +++++++++---------
->  1 file changed, 9 insertions(+), 9 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, on the
-> guest's tulip PCI device (QEMU -device tulip, 1011:0019), with the
-> tulip module built out of tree from unmodified v7.3 sources.  The window
-> is a few instructions wide there; a kretprobe held register_netdev() for
-> 3 s so that a second CPU could open eth0 inside it, which gave the
-> report above in four complete runs out of five (the remaining run was
-> cut short after the Oops).  With this patch applied the same setup gave
-> no report in 2/2 runs and the interface came up.  The diff is clean
-> under checkpatch --strict, and tulip_init_one() is unchanged on master
-> b3b75d4f18c4, where this patch applies.
+> Tested in a QEMU guest on Linux 7.4-rc6 with KASAN and lockdep.  The
+> npcm_adc module was built from the unmodified source; a test module
+> provided the device tree node, the clock and reset providers, an irq_sim
+> interrupt controller and a RAM page as the register block, preset
+> NPCM_ADCCON_ADC_INT_ST, and injected interrupts while a kretprobe held the
+> probe for 1500 ms after devm_request_irq().  The report above appeared in 3/3
+> runs.  With this patch applied, the same injection in the same window and
+> again after the window produced no report and the probe completed, in 2/2
+> runs.  checkpatch --strict is clean.  The patch applies to master
+> b3b75d4f18c4, where the order is unchanged.
 > 
 > A reproducer is available privately on request.
+> 
+>  drivers/iio/adc/npcm_adc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
