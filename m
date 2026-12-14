@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254817;
-	b=OHS9Z08QKrfE1E9cpnaBj8s1/KEtFeSVIHdb61Glcui6kr0jOTVkNlcndXVRmj8MJ5GJ
-	 q8Y0XcG3o6cERWZ0cH+oqZVYNYCI+s8iJmFPDSDPwH0htY5LTt/MJPRfEi7eHS0jrZTE/
-	 ycfLD/pJn4vEgRP5FjMuYyypsu/ykKrA3zCK2BxwHaZz+Zqgc05a40BHmmkr1xEh4/tTU
-	 AYnDaOYDPm/IwvCZbGbn4Gqdec73PKzFF3FRg54GmDgROFlZKiWcU9qCDekNFRgjkw/Ux
-	 SL7x52OJCV6DFh5FDdPqtXuUee4CAFZq2lw7WDseWjCodlG31JfJ75aciRGEUCWBOHA==
+	t=1797254830;
+	b=PtfebesLffvPG9NLkSbZlieADQ/rhIOX1j/Weew/dJ3gjWavOQbceN1f5Ve90aRqMg5A
+	 SMi0G9PAHv1WYhMDjeW17Oaz37FsP1qDouHdjvAYc/xA2XNWaisi8M2yG/MWKikafA6cm
+	 ssRyAxWaL2TgyqaHAO9diJZ6wDiEfdGkkXYZAZmADycC/xMY4jW/Ra/Bz8fEmo5UHKtlL
+	 QxaEQAz9c13Kt+R0zZCb5amQ0DWDIrJN71qEq1YVeO1avOi9O4AKv7gN9+RzVlAQxDKsg
+	 foD/OKo4GDWRLaBi7eWU1l9gq1a+D69v6/JP8eVOed2gWMxOg7n9QlgecnM9oWmiWYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254817;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BQVTpfUMaCVodguqAEMNcQM+ediYG+RB6FB/XA3T60Q=;
-	b=VmT6r7EoOYd/72Qtn8PKKPMg4/AuFhF5dN/lj1UlcFPbpEXsC972c7fcK4rhWrQw6QC/
-	 6sftqZXGgO3bYE63hkZMshzLQRbzdLWJS1kzZrEio8JPfNnuM3VAvdYwNoS3s4HtHPyaC
-	 D7Tz76C1O/3SOn5kuwTZnJhQg4z9Ul7NjV2uXnG0ugQ7li0DfNwtPy3/sfvacv/SHFiPu
-	 hW5PkkBmG4VZq69sXGYz3qgPO7B9/aEId2IXpZaA7g12kXSq7HlJAVFEvJmjk9Bnxhpc9
-	 JHajtgsxgppKXAbL0xOPUMLAH97HJE+oy54g1UV5GWK7mdw01foxEuf2lAMyUs5P8Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254830;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mCKRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=;
+	b=MNwh0VoQeW1lUb3G4+KOszlLLPBYwGfmetBTELlCLw8wEP9f0qbl7lsY5l927FKDnVuh
+	 /3e8o/s89ZUMiVzyjHCDsb6w7ZmuysTh4Ks9qGeexjTRhpkP3J2lJuOC5MMmFiaxVCxA3
+	 7BiUbDd7r3O5ZVKSc6rpi/OZo3UePI+SgQYV3bnRX1cVkiUJ6v37tgvHj9bzLgXbwX9aG
+	 HtK+4yLp06f6a5efT85WIvQ+xYlDd2Ubsk2QY2mx8mT/FVt6kcDmkKTi0CDXdACwSFjZW
+	 TfyL/JAxP//qnpwfQBoPF0DGr9dJVZ2HGuWghD3yTuTLI7zXGefkHvXVwlAF0keHcfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C56C2606A31D;
-	Mon, 14 Dec 2026 13:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56C2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42203606A31D;
+	Mon, 14 Dec 2026 13:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42203606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44A12143D;
-	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
-Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CE1A43F632;
-	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797254815; bh=TbEJbL/zIYe4ybOEfnvNsPfe2xR1+15eOTMh60ROUKI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=T6w91KVKoyx1aKw97pcjSREO4bVg/dHkSH3wHqkiuWG3FPStLQUsBJ1b/jvE1l8Tp
-	 O817/3NzlWReagsR03/o1yosisDyxBLQBX1X5Ya5SUWL+peqR3nMFH2nJvsBWiv7rG
-	 5Jckr8PLX19tjlGIHMhHCLqupwNmQ9ZgcCL5JlR0=
-Message-ID: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
-Date: Mon, 14 Dec 2026 13:26:51 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BWz7dp4X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mC
+	KRmZ0v1NpSNZgPckP7ZTyuM/hVpVgPwDIjNn/eH4A=; b=BWz7dp4Xx+dKC/JenY
+	MyEX//1nsQ00x2yRQjx8Teny/5kVtfYc70Q2ywYHTgiCyQk4AsUu50UA699/46Xt
+	d1CSJiGQAiCEsZ1jDYumwy7QzplKZcyU/ECEVwgplVoXUmWZWBJQw3X7SONPtlDn
+	nw1/lzlK34QdSVrs8NxDUN0Q4=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDX_6WZ7h9rRxPiOg--.37400S2;
+	Mon, 14 Dec 2026 21:26:49 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: cancel bad page works before releasing virt RAS data
+Date: Mon, 14 Dec 2026 21:26:47 +0800
+Message-ID: <20261214132647.227888-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,51 +64,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
-To: Yu Zhao <yuzhao@google.com>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261211011419.3785272-1-yuzhao@google.com>
-Content-Language: en-GB
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-In-Reply-To: <20261211011419.3785272-1-yuzhao@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDX_6WZ7h9rRxPiOg--.37400S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw48Cw4kXFWftryDKr45ZFb_yoW5Xw1fpr
+	Z5Xr98A3y8ZFyqgrnrua18Zr1xJrnrWr4xtw4Uuayagw13XF13tw1ktw1FqF9akrW7uF47
+	trZIqFWUZFyvvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jt6p9UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hmE1Gsf7pmJ1wAA36
 
-On 12/11/26 01:14, Yu Zhao wrote:
-> Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
-> reserved memory") rounds each memblock range inward to page boundaries
-> in map_mem(), so that a no-map reserved-memory region that isn't page
-> aligned doesn't end up in the linear map.
-> 
-> However, the sub-page fragments that this leaves unmapped at either end
-> of a range are still free in memblock. An early memblock allocation can
-> then return memory that isn't in the linear map, and the kernel faults
-> on the first access to it. For example, a 128-byte no-map region at
-> 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
-> unmapped but free, and the kernel crashed early in boot when it zeroed
-> memory that alloc_reserved_mem_array() got from there. The page
-> allocator isn't affected, as memblock_free_all() only frees whole pages.
-> 
-> Reserve the unmapped fragments in map_mem(), so that memblock doesn't
-> allocate from them.
-> 
-> Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
-> Cc: stable@vger.kernel.org # v7.3+
-> Signed-off-by: Yu Zhao <yuzhao@google.com>
+On SR-IOV VFs, mailbox interrupt handlers schedule
+virt->req_bad_pages_work and virt->handle_bad_pages_work onto the global
+system workqueue. In particular, handle_bad_pages_work invokes
+amdgpu_virt_fini_data_exchange() and amdgpu_virt_init_data_exchange(),
+which reads and updates virt->virt_eh_data and schedules
+virt->vf2pf_work, while req_bad_pages_work invokes
+amdgpu_virt_fini_data_exchange() and amdgpu_virt_request_bad_pages().
 
-There is another issue with sub-page NOMAP still remains [1] open.
+During teardown, amdgpu_device_ip_fini() calls
+amdgpu_virt_release_ras_err_handler_data() to free virt->virt_eh_data
+without canceling either work item first, allowing a concurrently running
+handle_bad_pages_work item to dereference freed virt_eh_data or re-arm
+vf2pf_work after amdgpu_device_fini_hw() already ran
+amdgpu_virt_fini_data_exchange().
 
-Ard, Mike,
+Cancel both bad-page work items and drain virt->vf2pf_work synchronously
+before clearing ras_init_done and reading virt->virt_eh_data so an
+in-flight handle_bad_pages_work cannot allocate a replacement
+virt_eh_data while teardown is waiting.
 
-It seems that conversation on [1] ended up without any conclusion, or I've
-missed something?
+Compile-tested only on x86_64.
 
-[1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
+Fixes: 5da3d8820dd3 ("drm/amdgpu: Implement Runtime Bad Page query for VFs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Note for stable backports prior to d2fa0ec6e0ae ("drm/amdgpu: refactor bad_page_work for corner case handling"):
+  cancel virt->bad_pages_work instead of req_bad_pages_work and handle_bad_pages_work.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Cheers
-Vladimir
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+index 21a935d9d32d..100e9303287a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+@@ -436,9 +436,19 @@ static void amdgpu_virt_ras_release_bp(struct amdgpu_device *adev)
+ void amdgpu_virt_release_ras_err_handler_data(struct amdgpu_device *adev)
+ {
+ 	struct amdgpu_virt *virt = &adev->virt;
+-	struct amdgpu_virt_ras_err_handler_data *data = virt->virt_eh_data;
++	struct amdgpu_virt_ras_err_handler_data *data;
++
++	if (virt->req_bad_pages_work.func)
++		cancel_work_sync(&virt->req_bad_pages_work);
++	if (virt->handle_bad_pages_work.func)
++		cancel_work_sync(&virt->handle_bad_pages_work);
++	if (virt->vf2pf_work.work.func) {
++		cancel_delayed_work_sync(&virt->vf2pf_work);
++		virt->vf2pf_update_interval_ms = 0;
++	}
+ 
+ 	virt->ras_init_done = false;
++	data = virt->virt_eh_data;
+ 
+ 	if (!data)
+ 		return;
+-- 
+2.43.0
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
