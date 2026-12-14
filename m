@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=tNzKqDugh7fBecrpRq1wIweMLlFA3dFtOXT3oQPmSgCOzH2zsXb/eBlnKXlNT+M6J8Aj
-	 u/2+8l/IdzAOjcIZG2L4ZTiJwQ6RXiJASBICwXpmElwnPBklIvJwiCDdJ0xpcriDJa+JO
-	 4SN0CUKNHhVj+ywbiq11iWFzI5615v8d+JWNWoZPlNBqZSgdEqjUdL9qLOyh0xjR3xKxM
-	 QYZLWoRSgKIfJ6Lg+pcvR0kzb7E1lulEi8LlTEmK1eMIdtQGWEKAzBMfqzXJEUIX4DNzq
-	 5r2vbcLaMEe2ZYPrJhSByMmfb9JAiq11GiFcnZSy2g1Lu7hut6L/9hJD7vCXaVF6sWA==
+	t=1797239278;
+	b=vt9+v6/ogAEiFFh6Vk7NybWSxlHoth8YZ5Ul4CXP4ZwO4xJK6TTnZLA9zX/Foe+MSs04
+	 O7dVz4FKMYNhF7ruN9Omvh3PZtQ077gnN6a4rJN1JRDFz5SWGTxRZVi2w+ejKQhcCtv8D
+	 Eyi9NmD6LQySn/HpNXKP9a810oa8Plhrkfk3YI3TZ+M1hkz3pVjTCt6isxu8L24sd+alJ
+	 t23VkyBqyZ2LnEwULk5A/MemzhYIIV//z8eaCDVZZtMEJnUPudFFZgRr9gTEsajX7pqLH
+	 4D01zysHf3ZOkGFXQhzvJKgGSoLyttHwQGwUkK3bCG6nmj0oDimwZiHk5IiacuKVPpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
-	b=C8KLC7Tk84pCqXxjOZk9YLaEzQur1NCFLpbPk4JRyMBRAFnyqSATH5Y4dpmR6fIsv8OB
-	 H2IE7DOQWbt954FqRStMfTaIFsy4oLVAS4cxGGBdGLTuu5BE5cT8UB4lwAgvmcxxMrQ4h
-	 kU0OLj9QDtSSTiwCcIj/sXQCwd9tGbXm08mZiCXDF4gXNEVHQIE3Z15wtK53lvYn+H8g2
-	 CNpM7E5rJq9+xSa7t8rH5KMJ7w9r3vW10dJLZm9rrghjqeHLQcD8hdvuO7TzXIegRXQR/
-	 y/Q+Dw20B5rwrx0itzaWNWfOyUn8tFhLjnZQc5CHD0tQs/6xi3dCYSkoCPELXEL9g8A==
+	bh=+LYZ0o3JH9k3tzIYUq9qL4xVu2UkcvgAPcO35/zsWKc=;
+	b=3uEL9gYkc3OCtFFkYbS1rwHwTM2YqS8pqa+RxDbF47osFoW6lemm2H3pgRgM5bFt9mPs
+	 qF1FxZnloaCylXovgDWIdX4lsz9Tcbr+GUK8E4eAmcV+scmIlTPrkIjl7LKVcEdhgp2M6
+	 EkVA73GHzKHZzh70rviRZHBRzN3XPJSiVGHkiXBIYLlVnGqm3iOwN5v3+vKwwZjom/PB5
+	 UNScmdZLhKbuMrnj2uDWIbiD17eOaYWrEUVlKTWXDYKgk/yUbegX1fnIUQWyGKQnvGHWp
+	 6xpx1H4EXeE82RX4gm6CmpGNSsMPfFuPnttcrUnFI/n6kd1Y5Ty3OYmy5jOzJ4o88RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFPH4yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841EE606A682;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3631606DD8C;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD5A1F0283C;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFPH4yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00F01F01D67;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
+	s=k20260515; t=1797239278;
+	bh=+LYZ0o3JH9k3tzIYUq9qL4xVu2UkcvgAPcO35/zsWKc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NhOqHT4bsiAlM/+3Af87rfX5yUrA34F/us922YsTg7b3zgbsvAP2wbbwuXEP4LfDg
-	 WHVDE8MB82a+6Ud4MxLNvtfE7zoNamB6VqdSXIPrnXgm61UPaShz6ObvUZNKLvrR77
-	 /3IxjS15E3Rlixe3vHPjVEDAISi9T9y4FHfo9PbjJFecjdlFeBMRLBuybeIPrEQ3lD
-	 AJAzY9Vpb4v2y7JWoE/G/jAIQcBxtVMtnRXxKFMKC2BPP5LbWDsiJaq2JinOIbIij0
-	 W+HwFepku9kZu7oJ299nk25myXYH1JqdiRZY1alH3l3tejNZdErl5jmHpzZMYXXh/G
-	 WPE7TAVzts/eQ==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=gcFPH4ypxGErfq0+GvmIzN6IqeLKys2Djh35E6+AIFSN6R+XJYBHD+I/g7xq79Oh/
+	 DATxuZrKCsTrioqemWv4CNPAM+SjdIOnPqUM6YoVLgzte4/XkkAPCP5mFN4ZpAjx/4
+	 hMaumuMJHq381XhF1uPfMNoD7QeToFwTlc5GpCgUHJVbWjLL7MMY/mR9GCn2ZKprY0
+	 mdLloa2BoGyK0NDsYa7uLvQKOhASmY6ZJri24JVZiRZFlAmOnckuLFPGJdWP6mboS0
+	 m0E8nG1O7v37E0+tRwp15fX+HDP09A2P4pEQEYZXQkaNjlZ7/ttjl2Tz5g7dYPwheU
+	 R+Ii/2/yzgJpA==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Hans de Goede <hansg@kernel.org>, Vadim Pasternak <vadimp@nvidia.com>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH] platform/mellanox: mlxreg-hotplug: fix dwork before
- probe completes
-Message-ID: <20261214-judicious-crafty-hippogriff-6df44d@quoll>
-References: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>, 
+	linux-kernel@vger.kernel.org, Dan Callaghan <dan.callaghan@morsemicro.com>, 
+	Arien Judge <arien.judge@morsemicro.com>, stable@vger.kernel.org, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: mm81x: init rate control before
+ ieee80211_register_hw()
+Message-ID: <20261214-little-swan-of-freedom-da980c@quoll>
+References: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,81 +60,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:41:59 +0800, Yuanfu Xie wrote:
-> mlxreg_hotplug_probe() publishes mlxreg_hotplug_irq_handler() with
-> devm_request_irq(..., IRQF_SHARED, ...) before spin_lock_init(&priv->lock)
-> and INIT_DELAYED_WORK(&priv->dwork_irq, ...) run. __setup_irq() adds the
-> action to the shared handler chain and auto-enables the line before
-> returning, so on a shared line any interrupt from a sibling device during
-> the window between devm_request_irq() and disable_irq() invokes the
-> handler on a priv whose dwork_irq is still all zeroes from
-> devm_kzalloc_obj().
-> The handler unconditionally calls schedule_delayed_work(&priv->dwork_irq,
-> 0), which trips WARN_ON_ONCE(timer->function != delayed_work_timer_fn),
-> WARN_ON_ONCE(!list_empty(&work->entry)) in __queue_delayed_work() and
-> WARN_ON(!list_empty(&work->entry)) in __queue_work(), in hard IRQ
-> context. The work is then refused by __queue_work() so no work runs, but
-> the kernel is tainted by the warnings.
+On Sat, 12 Dec 2026 23:03:05 +0800, Yuanfu Xie wrote:
+> mm81x_mac_register() calls ieee80211_register_hw() and only then
+> mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
+> work and the timer. ieee80211_register_hw() registers the wiphy and
+> creates the default wlan%d interface; once it drops rtnl and the wiphy
+> mutex, a station can be added through nl80211 while mors->mrc is still
+> zeroed.
 > 
-> This was hit with a stub shared IRQ line firing during the window:
+> The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
+> the uninitialized spinlock and inserts a node into the uninitialized
+> list. lockdep reports a non-static key for the lock, and list_add()
+> aborts on the {NULL, NULL} list head: list_add corruption turns into a
+> BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
+> NULL pointer write without either.
 > 
->   WARNING: kernel/workqueue.c:2606 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: mlxreg_stim_fir/83
->   CPU: 1 UID: 0 PID: 83 Comm: mlxreg_stim_fir Tainted: G           O
->   RIP: 0010:__queue_delayed_work+0x1d8/0x1f0
->   Call Trace:
->    <IRQ>
->    queue_delayed_work_on+0x80/0x90
->    mlxreg_hotplug_irq_handler+0x30/0x40 [mlxreg_hotplug]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    </IRQ>
+> Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
+> ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
+> mm81x_rc_deinit(), so the moved initialization is undone there.
 > 
-> Move spin_lock_init() and INIT_DELAYED_WORK() above the
-> devm_request_irq() call. Both initializers are self-contained, have no
-> failure path and touch nothing that is only set up later in probe.
-> 
-> Initializing the work only addresses the warning. If a real hotplug
-> event is latched when the window interrupt arrives, the work is queued
-> and runs; mlxreg_hotplug_work_helper() then reaches
-> mlxreg_hotplug_device_create()/destroy(), which sends uevents through
-> priv->hwmon. priv->hwmon is only registered near the end of probe(), so
-> the work dereferences a NULL priv->hwmon before the driver is ready.
-> Only schedule the work once priv->hwmon has been registered.
-> 
-> Closing the same window with IRQF_NO_AUTOEN does not work for a shared
-> line: commit bee3ecfed0fc ("platform/mellanox: mlxreg-hotplug: move to use
-> request_irq by IRQF_NO_AUTOEN flag") was reverted by
-> commit 701b54bcb7d0 ("platform/mellanox: mlxreg-hotplug: Revert
-> "move to use request_irq by IRQF_NO_AUTOEN flag"") because IRQF_SHARED |
-> IRQF_NO_AUTOEN is rejected with -EINVAL. Moving the initialization and
-> guarding the handler instead leaves the flags untouched.
-> 
-> Fixes: c6acad68eb2d ("platform/mellanox: mlxreg-hotplug: Modify to use a regmap interface")
+> Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/platform/mellanox/mlxreg-hotplug.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
 > 
-> Tested before/after on a shared forensic kernel (Linux 7.3, KASAN +
-> LOCKDEP, x86_64 QEMU) with the unmodified driver.  The window is a few
-> instructions wide naturally, so it was widened to 1200 ms with a kprobe
-> on the return of devm_request_threaded_irq(); the device is emulated
-> (irq_sim virtual shared IRQ line, software regmap, i2c-stub adapter) and
-> a kthread on another CPU raises the interrupt inside the window.  With
-> the unmodified driver the three warnings above appeared in 3/3 runs;
-> with this patch applied and everything else identical, 0/1 runs showed
-> any warning and probe completed normally.  A variant stimulus that
-> asserts a hotplug event makes the residual path visible: a build with
-> only the two initializers moved (no handler guard) faulted in
-> mlxreg_hotplug_udev_event_send() through a NULL priv->hwmon; with this
-> patch the same variant ran 1/1 with no report.  On torvalds/master
-> b3b75d4f18c4 the patch was only git-am'ed and checkpatch'ed
-> (scripts/checkpatch.pl --strict); it was not run there.  No repro steps
-> are included; a reproducer is available privately on request.
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
+> sources built out of tree and a software bus stub around the exported
+> mm81x_core_alloc/init/register() entry points. The unmodified
+> mm81x_core.ko registers under a 40 s kretprobe window after
+> ieee80211_register_hw(), and a kernel thread calls the driver's
+> .sta_state inside the window. Unpatched, 3/3 runs report a lockdep
+> non-static key followed by kernel BUG at lib/list_debug.c:27
+> (list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
+> the same in-window call reaches the driver and returns 0 with no
+> report. The changed object builds with no new warnings (default and
+> W=1) and checkpatch --strict is clean. On master the patch applies with
+> offsets; it was not built there.
+> 
+>  drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
