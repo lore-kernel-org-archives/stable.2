@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239280;
-	b=hVd8C997s2Cw6sxiAXQL3QuM8fC/espJyvpG/Uv3ZASElG5rn/Lh1RuSsT0VBJNz9RN/
-	 SZvcV7dUoBUEYsXcR8WxYetpf+D1MFebOaWC43vfhFaGJfoGDecxPdhnGDyl4gyD5aWR+
-	 ooh8D07hm7CN6G7kvtwC51NO2CFYS4Eq5cLATrAvWOKcc9ZE0W5/Z0MFY6BwQxxaMNoiE
-	 4o/MJCKJd3e9IxO/HYwvT77uZGKklI8x8H7GNitwVSy3b0ynQHvZ9IxWbgcuqaAoP/1Vh
-	 z7p2Z3yZI1krmw0FTJvfOVIss990Q7le33987yqie7BFkPklBBtqbFAF/RHzF4IZr8g==
+	b=R+KERIYVR0tZJTiAs8mFkjDkvEfL5LZNtAqcIELlxxYXfOazvxcRtDIa9+wI6gRkuaRm
+	 7P/k1vDH1mPnw1VPcpEPjdlShXpzcnnuFSGhLvX5VgKpL32yNQ7Zz3YRS5U8BpwPQxnxJ
+	 kaML7fGXXgfAM4wqhwnU2s5mF4Eg8kuE3CsOM1KA3pNGtvc7slZwXkKOJvk6cx2Sv/y3o
+	 2nbtwJarzITcNGxrbIVUk9kdoy9qHkfuFD6uaQ0Iep6Z0x1nKlIXuYKHEA06i+hYs2/OB
+	 OlvqrnFTO2MY+ZPQVJho6U5BjdrO4g+3YMioT3PAkq5PCts9y3BkBR0+ICuGhyOn/7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
-	b=YCDf305sx+1wGJC70GVLhLeU0sCByscwE1PeJj8vcv3dKL/pNN6a49+ybNAUF5lFEEhR
-	 bn8wBhzVmP/mpLsS0LIP8ZkB+vl2JEu0IAcwGJW66eHUKJRMZvgLs57ezrE4mu9pJIPdo
-	 OuQaumReg5zDsl87QW3nSWllt7VQ6YC99poTPVw22YS0QmitcinWoJOZ5DxNuQQu9dUe8
-	 h95CbsbAegwsCZr7gB0XMhMnOdnHi4rQ0u1bBpAkT1AQI4rBAUgPPbTMRcF3YkhH5BKqa
-	 EAwM+Qi5lc4QSI7dCRkWjYiv91Ic+XJgs1Uoc+3+BRfAuEKdn5VVQSAmglxmMVoDaSw==
+	bh=KRK4sDOIbH+vCNYk1840lUK/SIkQk6GpKIH+9y4q5hY=;
+	b=rNcDV1DAF5Il/CEVF6RQDvqLrdfqQI1Sdws6PO4DFK8FE0lm0bV2Kbe07khGBfFl24JC
+	 GqYUFpY4XOofUqnxZ0OtPqQCStJxbPBp+r0Xj1DulIbPSPmBK1kO1qhu+PGd6zHIdqWK3
+	 cP52wF+1AkQoKWh6xmC//NpHFLbvjK8TW9w59MubB2oqPhn5EAIBOk7yorDXsJo2ew3+o
+	 BNlQiz7gBIqRkzGd036YALFsysS58xFTc+MBXV6hYkD/cL4adsE6nEes2M8BrhCF6083f
+	 iaZEenMnxeYw2bNXXtmjrlxwpvQ2M9UIDNzcfuJu82stxGAjK+xm/JohoRvxsNItQ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF4SX0bf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE829606F0E7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE84C606F0E8;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF551F01808;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF4SX0bf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15261F01D64;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
+	bh=KRK4sDOIbH+vCNYk1840lUK/SIkQk6GpKIH+9y4q5hY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nbLjTdBUDUhnKrkx7cT1YwCXgotcjgKUG+F8spRtrdh9O74B94Ux0CV5wnLcW3PCT
-	 siaycAHvgEfZE1M70u7q8N4J1okSd2O/64kaWv3GZtxp8kUEcIZhLA9dBRCOA/n0cr
-	 brRdENYZHWMzEt/rR43ySI/GEIZohJWEuxABht/0or/ojGH7VX11nfQ0oqjwxWYsAB
-	 w16jJl4Ka5Q7fN2fDEaYMDlKoILi2yUXLCw9VSUdu3EQBsRWpR+tAQPeYOMw128KiJ
-	 R/5EQ1JILBmyXBGo3XEUWGml0kH0RmPnDgTfhw2LBnvKzUTOXb4TPtNK2gtXFutYej
-	 NktzwsUhw50zA==
+	b=OF4SX0bf6UetS4dzFYgcvONYa+9l1qBadesjvw8m+vJIhjbS7umCIHf/O73OnBmc6
+	 rrcUI42xKd6lscbWcQTBjVTJz8+gAQ4hnbf/o2/8sBfMXyp2W2p/pTTGyvd9acDa8v
+	 N+YDiPB23vcnpw1Zr13qdfJWAcgsj4WzfyecFv22DQt+w7qkaX8ggMIx2jBR2qVeUZ
+	 mjrGLKeth0UGWqB0oZlatdWvWGyS1xExv9rXE+VDi4EfTzeb7S3sUXK25ktbLcJK91
+	 q720c2aLB+GlhTgGOgN1/U+Q0uwVECmgnzGZxW0gLW5d36ZNMnnT9SC9SIjgdSV4qm
+	 UQ/niotDMbN/A==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
-	Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: mv_xor_v2: fix NULL tasklet on early interrupt
-Message-ID: <20261214-striped-paper-lemming-2c8de6@quoll>
-References: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Sangyun Kim <sangyun.kim@snu.ac.kr>, 
+	Kyungwook Boo <bookyungwook@gmail.com>, Frank Li <Frank.Li@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: k3dma: set up the tasklet before requesting
+ the IRQ
+Message-ID: <20261214-hysterical-zebu-of-support-4ac97f@quoll>
+References: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,52 +60,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:22:47 +0800, Yuanfu Xie wrote:
-> mv_xor_v2_probe() requests the interrupt at drivers/dma/mv_xor_v2.c:757
-> and only then sets up the tasklet the handler schedules at :763.
-> devm_request_irq() activates and starts the MSI line, so the handler can
-> run on another CPU as soon as the call returns, while irq_tasklet is
-> still all zeroes from the devm_kzalloc_obj() at :724.  Nothing in the
-> driver quiesces the engine before that point.
+On Sat, 12 Dec 2026 12:16:20 +0800, Yuanfu Xie wrote:
+> k3_dma_probe() requests the interrupt with devm_request_irq() at
+> drivers/dma/k3dma.c:871, before it initializes what k3_dma_int_handler()
+> and the tasklet it schedules use: d->phy (:885), d->chans (:919), and the
+> tasklet, which is set up by tasklet_setup(&d->task, k3_dma_tasklet)
+> (:953).  d comes from devm_kzalloc_obj() (:838), so d->task.func is still
+> NULL at that point.
 > 
-> mv_xor_v2_interrupt_handler() reads DESQ_DONE and calls
-> tasklet_schedule() at :294 when the engine reports pending descriptors;
-> it consults no software state.  A zeroed tasklet passes both the
-> TASKLET_STATE_SCHED test in tasklet_schedule() and the count test in
-> tasklet_action_common(), whose use_callback is also false, so the
-> softirq calls the NULL func pointer and faults on instruction fetch.
-> The fault happens in interrupt context, so the kernel panics with
-> "Fatal exception in interrupt".
-> 
-> Request the IRQ after the tasklet, the descriptor rings, the lock, the
-> free list and the channel have been set up, right before the engine's
-> interrupt messaging and descriptor queue are enabled.  A failed
-> devm_request_irq() now takes the free_hw_desq path, which frees the
-> coherent descriptor ring and then falls through to free the MSI
-> interrupts; the tasklet has not been scheduled at that point.
-> 
-> Fixes: 19a340b1a820 ("dmaengine: mv_xor_v2: new driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/dma/mv_xor_v2.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> Tested on a v7.3 kernel with KASAN and lockdep, using the driver built
-> from an unmodified v7.3 source as an out-of-tree module (CONFIG_MV_XOR_V2
-> is bool and depends on ARM64) on an x86_64 QEMU guest.  A fake MSI parent
-> domain and a platform device named mv_xor_v2 were used to reach probe();
-> its two register windows are pages of reserved RAM, and the test module
-> preset DESQ_DONE to pending = 1 before probe() ran.  A kretprobe held
-> the probe thread for 3 s right after devm_request_threaded_irq()
-> returned and an irq_work injected the interrupt in that window:
+> request_irq() unmasks the line before it returns, and the handler has no
+> check for a half-initialized device.  If INT_STAT carries a completion
+> bit when an interrupt arrives in the window, k3_dma_int_handler() sets
+> irq_chan and calls tasklet_schedule(&d->task) (:254-255).  Scheduling
+> succeeds on the zeroed tasklet, and the next softirq runs
+> tasklet_action_common(), which loads t->func and calls it
+> (kernel/softirq.c:999): a call through NULL.  The same window also
+> reaches the handler with d->phy still NULL; the dereference is
+> c = p->vchan at :227.
 > 
 >  BUG: kernel NULL pointer dereference, address: 0000000000000000
 >  #PF: supervisor instruction fetch in kernel mode
 >  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
 >  RIP: 0010:0x0
 >  Call Trace:
 >   <IRQ>
@@ -113,14 +94,41 @@ On Sat, 12 Dec 2026 03:22:47 +0800, Yuanfu Xie wrote:
 >   irq_exit_rcu+0xe/0x20
 >   sysvec_irq_work+0x70/0x80
 >   </IRQ>
->  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> This reproduced in 3/3 runs on the unmodified driver.  With this patch
-> applied the same test completed all 60 injections in 1/1 run, the driver
-> bound and probe finished, and the guest shut down cleanly.  The patched
-> driver builds with no new warnings with W=1 and with the default options.
-> The patch applies to master b3b75d4f18c4 and checkpatch --strict is
-> clean; it was not booted on that tree.
+> +0x187 is the return address of the indirect call at +0x182, which
+> dispatches t->func loaded from the zeroed tasklet.
+> 
+> Move the spinlock, the pending list and tasklet_setup() above
+> devm_request_irq(), and move the request, d->irq and the LLI pool below
+> the channel initialization, so that every field the handler and the
+> tasklet touch is ready before the line is unmasked.  The failure paths
+> are unchanged: a failed request still returns before the clock is
+> enabled, and a failure after it releases the IRQ through devres as
+> before.  The same window also covers the d->phy access at :226-227,
+> which alone would still leave d->task.func NULL.
+> 
+> Fixes: 8e6152bc660e69f526c6bf163ff0ebfdab90f6cf ("dmaengine: Add hisilicon k3 DMA engine driver")
+> Reported-by: Sangyun Kim <sangyun.kim@snu.ac.kr>
+> Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
+> Reported-by: Kyungwook Boo <bookyungwook@gmail.com>
+> Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.kr/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/dma/k3dma.c | 35 ++++++++++++++++++-----------------
+>  1 file changed, 18 insertions(+), 17 deletions(-)
+> 
+> Tested on v7.3 with KASAN and lockdep: the module under test was built
+> from the unmodified source, and a test module created the platform
+> device and the interrupt controller and injected one completion
+> interrupt while the probe was held after dma_async_device_register().
+> Without this change the guest died in tasklet_action_common() calling
+> through NULL in 4/4 runs; with this change the same injection produced
+> no report and the probe completed, in 1/1 run.  checkpatch --strict
+> reports no errors or warnings; the two alignment checks are on the moved
+> statements, whose indentation was left as it was.  This patch is the same
+> change as the version tested, applied to master b3b75d4f18c4; on master
+> only git am and checkpatch were run.
 > 
 > A reproducer is available privately on request.
 > 
