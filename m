@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239282;
-	b=C/SPu1I+4v2mhfFwvdjxxhO8YX5py0PQFohvaCyp3jWsQ5hUxFCvq2Jj3rgMLMS0J1Fm
-	 4Jkfndf8oM5EvPD+3WpRvAOD9rXZIaZLff/MygojI2NBRbNRX9fJDX8ky/GR154kIkFcx
-	 imDA0ABS/oiOQVJCsviK0dbYsCJ1UP1I4irSPlHkty2HKyQZzA9EL4JUBXRVCjiQns69t
-	 WpQ4bQ0k9nFu/nDitTAnaAusaiIrCGFJ088Do/JPOvSkn04NJrS/iV3hHAJIxW/a7VmnJ
-	 /MH7wVW69Fg9C1NEfxWB/vqWQJGFxlWs3diSkLVldt/qW7RrDs3W/DTuShRMkVHKrKg==
+	b=ZsQK362Gd2E3ZGqd7e2YSDl+neUneAiD66+XbbENeHuBlhee74zC1tmEtW65vAaSrrXd
+	 vAuarlCiOdrF8ST5KPXKIDi5m5Vp97PMdMb7OcG+/Gswr4ZQ/r11G/nQmSXq8zKnlgxqP
+	 A9klj/uz52O4+dgEs6bF7fYqxn4WxQN4ojdMpu1Cnhvn5Ll45JEf9T7VUKgAkBiwzlnIH
+	 QrOpZLFBw9anww1bMD5HycGr5yLzMnJl0/OLW5EwIdDlbgVQ7Gs3GhLGVuz4XhSbIuaTC
+	 rjm8suquWrb0jAw9zvEYUjCt0ZQOfc2On8hl4Hj2qV2DKtLC+K3eqKFN/IRnN6qmdbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kTFl0rY9vLnprEFnn8l9zZy5uPniMsk/yf+BxQqhfYo=;
-	b=0lGxlvOr2XUqH6SoWyC4iWTcWAQEPA1fM1Dhhc+BLufuHG2vsgr8O4J8/puqQ8hn0AB+
-	 fOZy2251hmZ/htz/4ppdI/uC71cLMnGFndP+4khzemjXLD96i2pEp9fl73/jeN+VMEsAw
-	 3oyqETWCs/Q2F4iZfQKNSjiJjQog8pcC4Audo0WOqmgex9XHHfAUOYGE18tbKw9/uWNNZ
-	 r5/d+TByOww5e565XoG/2LKFHYod3P2e4LAnyy4L4xCNDdL6HgPpPhl58Y0n3olgUNM4b
-	 9XJWoq1qNts/Ds+9xn6pahdXJE1iT6AqqGfX6bR8uVwlqDN1W3gKU/BIlw+sTlpGn9A==
+	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
+	b=j1hGoKL0moKNRgAUHeYLXpKmOr3aOLOYzgNUmdX8hH6Am/IcBBIoJDAHYfi/mMD0LFuc
+	 1JaRLNMWeFcENzZpLxGEd7rqZColqGr3kheJCH2RGIGqDzG7njwTyTb97UA06Xko56Hha
+	 l2O9YHtY840a+eutXGtIamfxu8kzXA2OJuEv9dTrQaLjahJEIMyvTpLuFxTxOgNloN3gx
+	 PDmbxXLAPnX8EoCh01uG9SQs0xlLkDzPDI7qLkyg5oTVm5NDOu+pLBInzj5pRReeACEBa
+	 9Kr7dlpZllEEmqea27CNsL6ntud7UYPEBhoFYM4LEc0YTYkstcDmhlxH4fjY35uYk7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6;
-	arc=none smtp.remote-ip=91.218.175.251
-Received: from mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E14B607041D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E14B607041D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF860A2639;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O8fDHFW6
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TI7gmIyxhWICaE/3y1sDg3tKURJPX1qBB8kJpJAWB0A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797239279; v=1; x=1797844079;
- b=O8fDHFW67g4fLIhTm5hfZvFJaEUCP7HmmBS4emj1U8fJ6nDBROEprpOU3zbs2G9xsjhQfmmW
- 9CAcmJNOKtfl9kyV4lAk9TngpCU2zLAOOe08ky+ODEYFPXXh2G7v+ter7t++fZdHcUioe4URU+j
- OVhQFt31KbET5q1sldeJ6cek=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1001adcd8b9e88b0;
-	Mon, 14 Dec 2026 09:07:59 +0000
-X-Mizu-Trace-ID: 1001adcd8b9e88b0
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 10:07:56 +0100
-From: Richard Leitner <richard.leitner@linux.dev>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Peng Fan <peng.fan@nxp.com>, linux-remoteproc@vger.kernel.org, 
-	Lee Jones <lee@kernel.org>, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, weinshec@holodeck2.de, stable@vger.kernel.org, 
-	richard.leitner@linux.dev
-Subject: Re: [PATCH] remoteproc: imx_rproc: revert channel freeing order in
- imx_rproc_free_mbox
-Message-ID: <ax-xZk8uih_LITbm@bombadil>
-References: <20261110-imx-rproc-free-mbox-v1-1-3e33ff98570d@linux.dev>
- <avMgJNyGez2Eyr3a@nxa18884-linux-1.ap.freescale.net>
- <awPmc_4VFkcpW0C_@bombadil>
- <CANLsYkx=M_TXN10qAcQC0be065TYnzfOae6E8ss-9DTj9MzogA@mail.gmail.com>
- <awaAMLAk8HJz9T7W@bombadil>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EB71F02821;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239282;
+	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lmX5dCwj/k9yk8//5mQWgXZCKpElTaN47D5C1tovPDFI4ahABLRHhadBX9TCs4buY
+	 6dcaXWbKmZRJNAu5kYyHNUcVnHNhmg25JrfxtkYyQkh6IbR/LskGIR2vv255ExmCQC
+	 bvRkxmIv/ca47qncANBsszuB48OptyakxZqic80HVwwn7PBQaJiJf5Z3fwW1Zn/07j
+	 6HIq5VdONcgwJHD6nTPtP9AKc/CL3cRq3Lr4vD6jLneWYOTT2R6BYEB3mRDe2ujiWP
+	 kgLYOIVi7jl/nf0KpVluj1rLWKrF2/hYWX9fRk6EK5PnNpSbuGIc3N/CsZfZ/zlgod
+	 TWcVhC4wpLdgw==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: Re: [PATCH] media: visl: init bitstream state before
+ video_register_device
+Message-ID: <20261214-whimsical-macaque-of-mastery-93bb5f@quoll>
+References: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,106 +60,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <awaAMLAk8HJz9T7W@bombadil>
+In-Reply-To: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
 
-Hi
 
-Just a friendly reminder for this fix. Maybe we could still fit it in the 7.4
-release?
+On Sat, 12 Dec 2026 15:39:00 +0800, Yuanfu Xie wrote:
+> visl_probe() publishes /dev/videoN with video_register_device()
+> (drivers/media/test-drivers/visl/visl-core.c:479) before the bitstream
+> tracing state is initialized.  INIT_LIST_HEAD(&dev->bitstream_blobs)
+> and mutex_init(&dev->bitstream_lock) only run later in
+> visl_debugfs_init() (visl-core.c:501, drivers/media/test-drivers/visl/
+> visl-debugfs.c:20-22), which visl_probe() calls after the device node
+> is already openable by userspace: __video_register_device() sets
+> V4L2_FL_REGISTERED (drivers/media/v4l2-core/v4l2-dev.c:1111) before it
+> returns, so a concurrent open() can reach visl_open() in that window.
+> 
+> With CONFIG_VISL_DEBUGFS=y, the module parameter
+> bitstream_trace_frame_start set to a value >= 0 and
+> bitstream_trace_nframes >= 1 (both default off: -1 and 0), debugfs
+> mounted, and a decode job started in that window so that
+> run.dst->sequence falls into [frame_start, frame_start + nframes)
+> (visl-dec.c:641-644), visl_trace_bitstream() locks the still-zero
+> bitstream_lock and lists onto the still-zero bitstream_blobs head:
+> 
+>   mutex_lock(&ctx->dev->bitstream_lock);        (visl-debugfs.c:68)
+>   list_add_tail(&blob->list, ...);              (visl-debugfs.c:69)
+> 
+> Trace from a v7.3 KASAN + lockdep test kernel with the unmodified visl
+> module (QEMU x86_64; the window between video_register_device() and
+> visl_debugfs_init() was held open by a test module to make the race
+> deterministic):
+> 
+>   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>   WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: visl-run/87
+>   Call Trace:
+>    <TASK>
+>    visl_trace_bitstream+0x1e5/0x2f0 [visl]
+>    visl_device_run+0x8da/0x2760 [visl]
+>    v4l2_m2m_ioctl_streamon+0x9d/0xb0 [v4l2_mem2mem]
+>    __video_do_ioctl+0x317/0x650
+>    </TASK>
+>   list_add corruption. prev is NULL.
+>   kernel BUG at lib/list_debug.c:25!
+> 
+> With CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION this is DEBUG_LOCKS_WARN_ON(lock->magic
+> != lock) followed by "list_add corruption. prev is NULL." (kernel BUG
+> at lib/list_debug.c).  With CONFIG_DEBUG_LIST but without
+> CONFIG_BUG_ON_DATA_CORRUPTION it is only a WARN and the list operation
+> is skipped; without CONFIG_DEBUG_LIST, __list_add() writes through the
+> NULL head pointer.
+> 
+> The same uninitialized state is also reachable without the race:
+> visl_probe() error paths after video_register_device() succeeds call
+> visl_debugfs_deinit() via visl_device_release(), which walks
+> bitstream_blobs with list_empty()/list_for_each_entry_safe().
+> 
+> Split the two initializations into a new visl_bitstream_init() and call
+> it from visl_probe() before video_register_device().  The helper is a
+> no-op static inline when CONFIG_VISL_DEBUGFS is disabled, since the two
+> fields only exist inside that #ifdef in struct visl_dev.
+> visl_debugfs_init() keeps creating the debugfs directories, otherwise
+> unchanged.
+> 
+> Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> 
+> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d, QEMU x86_64,
+> no hardware: visl registers its own platform device), with
+> CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and CONFIG_BUG_ON_DATA_CORRUPTION
+> all enabled. With the unmodified visl module and
+> bitstream_trace_frame_start=0, bitstream_trace_nframes=1, an M2M decode
+> started in the window between video_register_device() and
+> visl_debugfs_init() hits DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+> followed by kernel BUG at lib/list_debug.c:25 in visl_trace_bitstream()
+> (4/4 runs). With only this change applied to the same setup, the same
+> test completes cleanly with no warnings (1/1 run with this patch; 1/1
+> with an earlier equivalent revision of it), and CONFIG_VISL_DEBUGFS=n
+> builds with the patch. Tested on master b83b037f934ea2bca only by
+> git am and checkpatch --strict (no full build there). A reproducer is
+> available privately on request.
+>  drivers/media/test-drivers/visl/visl-core.c    | 2 ++
+>  drivers/media/test-drivers/visl/visl-debugfs.c | 8 ++++++--
+>  drivers/media/test-drivers/visl/visl-debugfs.h | 2 ++
+>  3 files changed, 10 insertions(+), 2 deletions(-)
+> 
 
-Or is there something still blocking this to get merged?
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-Thanks & regards;rl
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-On Wed, Nov 25, 2026 at 07:32:58AM +0100, Richard Leitner wrote:
-> On Mon, Nov 23, 2026 at 08:11:04AM -0600, Mathieu Poirier wrote:
-> > On Mon, 23 Nov 2026 at 01:09, Richard Leitner <richard.leitner@linux.dev> wrote:
-> > >
-> > > On Tue, Nov 10, 2026 at 09:46:12PM +0800, Peng Fan wrote:
-> > > > On Tue, Nov 10, 2026 at 01:29:08PM +0100, Richard Leitner wrote:
-> > > > >The imx_rproc driver is affected by a race condition in the shutdown
-> > > > >ordering in imx_rproc_free_mbox(). A received message might cause a
-> > > > >virtqueue_kick resulting in tx_ch access. When imx_rproc_free_mbox() is
-> > > > >triggered between the if (!priv->tx_ch) check and the mbox_send_message()
-> > > > >call in the imx_rproc_kick() function the mbox_send_message() then tries
-> > > > >to dereference a NULL pointer on the tx_ch (as seen in the call trace
-> > > > >below).
-> > > > >
-> > > > >Therefore fix this behaviour by first freeing the rx channel, so no new
-> > > > >messages are received and therefore no kicking on tx_ch can happen.
-> > > > >Afterwards release the tx channel.
-> > > > >
-> > > > >This problem was encountered on a fleet of i.MX8MP devices on about 1 in
-> > > > >500 system shutdowns, resulting in Oops below. This Oops was recorded
-> > > > >from a v7.3.0 kernel before the work-queue removal.
-> > > > >
-> > > > >    remoteproc remoteproc0: stopped remote processor imx8mp-cm7
-> > > > >    Unable to handle kernel NULL pointer dereference at virtual address 0000000000000008
-> > > > >    Internal error: Oops: 0000000096000004 [#1]  SMP
-> > > > >    CPU: 0 UID: 0 PID: 32710 Comm: kworker/0:1 Not tainted 7.3.0-XXX #1 PREEMPT
-> > > > >    Hardware name: XXX (DT)
-> > > > >    Workqueue: imx8mp-cm7 imx_rproc_vq_work [imx_rproc]
-> > > > >    pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> > > > >    pc : mbox_send_message+0x8c/0x178
-> > > > >    lr : mbox_send_message+0x88/0x178
-> > > > >    sp : ffff8000897f3b70
-> > > > >    x29: ffff8000897f3b70 x28: ffff80007a07b248 x27: ffff0000d90e1a20
-> > > > >    x26: ffff80007a07b328 x25: ffff0000c1d31300 x24: ffff0000d90e1a40
-> > > > >    x23: 0000000000000001 x22: 0000000000000005 x21: ffff8000897f3ba4
-> > > > >    x20: 000000000000000b x19: ffff0000c1b24240 x18: 0000000000000000
-> > > > >    x17: ffff80006a453000 x16: ffff800081ac8000 x15: 0000000000000000
-> > > > >    x14: 0000000000000040 x13: 0000000000000228 x12: ffff0000c115a3e8
-> > > > >    x11: 0000000000000000 x10: 0000000000000001 x9 : ffff800080cd6570
-> > > > >    x8 : ffff8000897f3ba0 x7 : 0000000000000002 x6 : 0000000000000000
-> > > > >    x5 : 000000000000000c x4 : 0000000004400000 x3 : 0000000000000000
-> > > > >    x2 : 0000000000000000 x1 : ffff0000cb268000 x0 : 0000000000000000
-> > > > >    Call trace:
-> > > > >     mbox_send_message+0x8c/0x178 (P)
-> > > > >     imx_rproc_kick+0x50/0xc0 [imx_rproc]
-> > > > >     rproc_virtio_notify+0x3c/0xa0
-> > > > >     virtqueue_kick+0x4c/0x68
-> > > > >     rpmsg_recv_done+0x224/0x658 [virtio_rpmsg_bus]
-> > > > >     vring_interrupt+0xbc/0x158
-> > > > >     rproc_vq_interrupt+0x40/0xb0
-> > > > >     imx_rproc_notified_idr_cb+0x20/0x40 [imx_rproc]
-> > > > >     idr_for_each+0x74/0x100
-> > > > >     imx_rproc_vq_work+0x2c/0x40 [imx_rproc]
-> > > > >     process_one_work+0x194/0x520
-> > > > >     worker_thread+0x19c/0x320
-> > > > >     kthread+0x134/0x148
-> > > > >     ret_from_fork+0x10/0x20
-> > > > >    Code: 37f80574 aa1303e0 97ffff39 f9400a60 (39402001)
-> > > > >
-> > > > >Fixes: 99b142cf7191 ("remoteproc: imx_rproc: Request mbox channel later")
-> > > > >Cc: stable@vger.kernel.org
-> > > > >Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
-> > > >
-> > > > LGTM:
-> > > >
-> > > > Reviewed-by: Peng Fan <peng.fan@nxp.com>
-> > > >
-> > > > BTW: would you plan to fix the other issue that sashiko reported
-> > > > regarding imx_rproc_xtr_mbox_init()?
-> > >
-> > > Thanks for the review and sorry for the late reply.
-> > >
-> > > Sure. Should this be a separate patch or added to a v2 of this series?
-> > >
-> > 
-> > Please send another revision with the fix.
-> 
-> As Peng pointed out, the sashiko finding is handled by a series from Lee.
-> 
-> See: https://lore.kernel.org/lkml/20261123172140.3547896-6-lee@kernel.org/
-> 
-> Therefore I will not send a v2 of this one. Please pick this patch (v1),
-> ideally as a fix for the next 7.4-rc. Thanks! :-)
-> 
-> regards;rl
-> 
-> > 
-> > > regards;rl
-> > >
-> > > >
-> > > > Regards
-> > > > Peng
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
