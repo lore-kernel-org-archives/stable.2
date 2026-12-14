@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278960;
-	b=hcj+incAMrJOFWoYGkkCYtbe+pAz83cFaNSFwPnqlNQwT6p4MigwVZWz1WK2QhEFJvLS
-	 gXYSZqtjEypFU4oRT8u7a0JCQtjpU8iSQi26jw+yXM4jXl/QQDY9WiQ74UxDdHHHyKAIE
-	 PuFP0PPnOcQ+qywuD6IQqcG1Bk0vit75tWvpJnRlg3RCQE+VI/THQqiJX3547TdzBdzOU
-	 +rx7QiHNpw6lItyjy3AbDPujDZQ4dRLBJBjapUEKI9Dk1Zaw89ojci52rucMxnHK30c6d
-	 SjdqnMdHEwPp6KWWER1Hy69qlbIXFO/XWFi12D7AhMpqpfI+QO9xQzwWxmLrwU88bnw==
+	t=1797278965;
+	b=CHWYyXmXP4w+AViNneTRBslaeZ+cXhaEtf9/ClFCTF0JyVASOTw3XOEpLNLN7ZS7F8Sz
+	 h6f6S7U848dPl1EWP1y3ooru5Um+1zIPB+gpJUJzy5SsMAltrOlYInku3jzBZRFSNpZbT
+	 kAA6O7zENsj2iXsvxpGAP0DMWqxTA3Pu4JS4ZEjqy+Q9Z7u4mnv2eRKWBsF/iQFDaaIA7
+	 jimopM5Pe5FSRoD1uXfJnSuxURrkF/2OYYHd4C9pQTD0YkmyIxQ4wS7jfM9OVWu3Mqti9
+	 h6BmRvu/qBJ11/tVZo61I07O5m+HkwcjJSeLryI41XPGriovvd29G+waM6EZcgXoWSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278965;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VyfjRUZR+VH4mrjaKbH7pa9FlwwN94hJi0ucWIwuaDE=;
-	b=JbLB/ECsOh2QWVGE1Vr+XnelpwHaSh2DYl8AZ1xtumwBYd/iBFEYxjg1TFNb1013IGwb
-	 SQtBC8wV46fU5lblQ5O54MDdmUm5OMYNmCv/SdZnnfIFJKPT2hu3C12W2F1HFn0+GAE04
-	 o70pdmLeDpNHoj0valiso7qbwmjzJV0Ia7VRegfwzZe/Btr2dewe8QXGUGygxHRHpcyky
-	 nEDjNgj9sHgvL8FdO5PbFAEmXTBDLCTIt38OLQN++ZVtRPa7b+AXbR2CBPZ6OKAQ1PY1D
-	 H/PBeoWTJQIimdQdjrdb/MDiJSxaJ3QHZMjJkLDqIMJ8RWOFWLyerekk0pwaoIDpfaA==
+	bh=AfeHvKx0saiTLXkaX8GuY02f2JgH1t+oK96N+9UeQjU=;
+	b=PrUCNuuHhsZ13l2EKpH/mFGGjAa8GNHwbOAEAdAat1uueefzkMCqdhvbW1UwTerZQ5aT
+	 pHtt8AlgTdAcUZRIL9/GTZ3uYjlLBiHENiEfRB8mH4OHX3bjOieVfyN3NVnd8VZHJRbyf
+	 gyAMdPlkw89ixyqne9Kke3y98ZVjzzECaAqeKQKlxqNnKmB1HwzcEFyRg/Hf7HQ9LBt9W
+	 ECKeUf+JblnzvZWqjrBGlI82EL64y01fcBgedPMEO5rn1bi0J8LkZNCtvvrjnrM1GVfr4
+	 0pFH8x7dATEDSLKSf4RMEKbrTPNCo0YE14TOAfs7dISMGgerab5cyOZRRG1EupLsvYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahvlv59w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDWmvEyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562F4606A31D;
-	Mon, 14 Dec 2026 20:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7CD606A322
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahvlv59w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134911F01564;
-	Mon, 14 Dec 2026 20:09:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDWmvEyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0041F01565;
+	Mon, 14 Dec 2026 20:09:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278960;
-	bh=VyfjRUZR+VH4mrjaKbH7pa9FlwwN94hJi0ucWIwuaDE=;
+	s=k20260515; t=1797278965;
+	bh=AfeHvKx0saiTLXkaX8GuY02f2JgH1t+oK96N+9UeQjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ahvlv59woFjZXYsxdujEL68i8dvbkJJyIXDb4q/af4db+0XIGY0EXf4TcECnaXFU1
-	 DCTCK3er26lPvxzrNeIdhaU5rAdc71vTHqhbnv1UgiJuhsdaVB7HU6JPQhbM8qk/xb
-	 8MtPA8L3otwm1Y2TFoM7CEC0AH/LS49FQQkE4im+CKlRdIMHkYgthAAEc8qu+zgIP8
-	 cTQ9YjsZidvma/x8rchmPq9OqRwR98pf8qKQuYWls0kkMRwaQdq7251k/6+3OqsvJf
-	 SFiTEiIXU1iH7QTs+1avc6htdM7V2ynEKTHhO4LROkwuKkeo2Za3Vh7av8PnGLXJIW
-	 80/yaooSninlg==
+	b=KDWmvEypcorhdRxnKV3t4Y271Go6x7TMClc79E6d/RJ0Z2JsMAfNygsAAd6QVVu45
+	 vjYhO06D53Le3WdnCiiR4cQebjfNJVp4qiyLII7mkd5QDRqhAJCz8AWfwcfPy//GaK
+	 oJ8gwczWmT4sLorujHuIpE8WlrvnPq3Na3u+EhlnDGnIQdDcPlzDhxwNQbGzMA/vG9
+	 Sp44LDmpgdKe2WPd5WTJ9eBjnCZ6FCyH0TNXKEb7EGdNqhkv1x5tYQntvekKo8doUM
+	 YQAFJNKyJ/VCw9igas7+AxlsYfJD3fs3lb/EZKoR2YBaSi4bmiN1Dym5qh34rCwrjl
+	 lOBX2Z+0PyCGg==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	kvm@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Andreas Ziegler <dev@andreas-ziegler.de>
-Subject: Re: [PATCH 6.6 0/5] KVM: x86: fix CONFIG_KVM_HYPERV=n build failures
-Date: Mon, 14 Dec 2026 15:09:02 -0500
-Message-ID: <2026-12-14-1-daily-reply-0001@kernel.org>
+	maple-tree@lists.infradead.org,
+	"Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: Re: [PATCH 6.1.y 0/3] maple_tree: backport of the rcu reader fix for 7.3
+Date: Mon, 14 Dec 2026 15:09:07 -0500
+Message-ID: <2026-12-14-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797220776.git.dev@andreas-ziegler.de>
-References: <cover.1797220776.git.dev@andreas-ziegler.de>
+In-Reply-To: <20261214151710.1765458-1-liam@infradead.org>
+References: <20261214151710.1765458-1-liam@infradead.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,11 +61,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Linux 6.6.163 and 6.6.164 fail to build on x86 whenever CONFIG_KVM=y/m
-> and CONFIG_KVM_HYPERV=n (still present on linux-6.6.y HEAD 5988c32aec6c,
-> "Linux 6.6.164").
+> This is a backport of the rcu reader fix and its test from the maple
+> tree fixes for 7.3 [1].
 
-Queued the series for 6.6, thanks.
+Queued the series for 6.1, thanks. In 1/3 I moved the upstream commit
+line to the top of the message.
 
 -- 
 Thanks,
