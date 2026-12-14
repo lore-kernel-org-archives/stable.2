@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239283;
-	b=3a0Zd5TJlxi2HkW7Obv9RJ5KbHxg7t5yF2gpS4jcdg6lwLDPtkb9cdURVp4U1qvJtb68
-	 tIzX2HOhhkVDXsicHLECJhHSkYHv8/Ej1GCyXFGGru6LzC4r3xpTxzkoqA0QmKv7N/oXu
-	 /liE0iAfPzQTQCq0EXWfdEIDXf1iYrzawMHP4/ELUvzCshLHXEncod1ILNCfZKEaGwQNf
-	 Ulhwxjb2uZW8KmTgI5IMTaUKn4VtSt6X0+UtFdRKDuqAc5inuoi6631ZxFwKIqWEwvvBd
-	 yROhgHA3Yl2BdUL2IL+VO3Yn3kuWzx+XU7UY6WsxrkrxB77+o+slBKJjOFSdjNbXAfw==
+	b=tNzKqDugh7fBecrpRq1wIweMLlFA3dFtOXT3oQPmSgCOzH2zsXb/eBlnKXlNT+M6J8Aj
+	 u/2+8l/IdzAOjcIZG2L4ZTiJwQ6RXiJASBICwXpmElwnPBklIvJwiCDdJ0xpcriDJa+JO
+	 4SN0CUKNHhVj+ywbiq11iWFzI5615v8d+JWNWoZPlNBqZSgdEqjUdL9qLOyh0xjR3xKxM
+	 QYZLWoRSgKIfJ6Lg+pcvR0kzb7E1lulEi8LlTEmK1eMIdtQGWEKAzBMfqzXJEUIX4DNzq
+	 5r2vbcLaMEe2ZYPrJhSByMmfb9JAiq11GiFcnZSy2g1Lu7hut6L/9hJD7vCXaVF6sWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
-	b=0sY8LJafzsSExRjamXDj7MyjVBBrQz7yaNeiaKadANpj5/k1ubPXLza841sULOMT5mTs
-	 4lKp44EiVwx7iwBjFttxK9ACCbTuH+GGHaFhSNCc0PcC+VxOmxGxY9rGboe77pUNQT/uA
-	 QYJCtg/iOsewI788+apfP+Hi2M89zUyNcd/PqnU/huQYanuf4y40wUGcEDD34orfknpVJ
-	 veCm63eV2tisZCHlKuuFbLoYGHSwavItU1djQKkIy2I5RO5p576Cw/N029f88YYAqQvoK
-	 PK3pCyf6RWJOHxSBjKDTJmO0RTvE+qneAYE9TJMx1nr+AfByA4U+Dk2I9EW0kUULrEQ==
+	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
+	b=C8KLC7Tk84pCqXxjOZk9YLaEzQur1NCFLpbPk4JRyMBRAFnyqSATH5Y4dpmR6fIsv8OB
+	 H2IE7DOQWbt954FqRStMfTaIFsy4oLVAS4cxGGBdGLTuu5BE5cT8UB4lwAgvmcxxMrQ4h
+	 kU0OLj9QDtSSTiwCcIj/sXQCwd9tGbXm08mZiCXDF4gXNEVHQIE3Z15wtK53lvYn+H8g2
+	 CNpM7E5rJq9+xSa7t8rH5KMJ7w9r3vW10dJLZm9rrghjqeHLQcD8hdvuO7TzXIegRXQR/
+	 y/Q+Dw20B5rwrx0itzaWNWfOyUn8tFhLjnZQc5CHD0tQs/6xi3dCYSkoCPELXEL9g8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5C76072C98;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841EE606A682;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CD31F01D63;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhOqHT4b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD5A1F0283C;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239283;
-	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
+	bh=sp8t5abowN2Uwhkgfk0oCGptfF95jpT8zgi0EZjSMNQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YSE5itpwngA+EurEZ0yuQuMVsb5kunFYXtTXpVAa+Zn7k4plztuDPTpd79QECmJT9
-	 a2x0E0Z0ZLEppkaeqxnUvaapILM2bT9WVE1KrACasHTSfzcGpbR0GOey9p0TaQ7ckm
-	 3qpPwDNO+TCLZJ3VU98YAoJXeU8EcUF2c0VKBve2G8aMOtRwHxDEimhbkoVWuKPeD6
-	 okPARDX+u0XO5cGiDjnAOuzEmIBh4b0kShUaIgClN5A56i3DZtntlN6zP6HNfi9Ifw
-	 y8BYL5zTxaeQskxt7HZQf+gCbj9GgMz8vThQVcIPAGaz02A56eRVpHdl3qWce7tHOl
-	 MLsWKpzRzRhWQ==
+	b=NhOqHT4bsiAlM/+3Af87rfX5yUrA34F/us922YsTg7b3zgbsvAP2wbbwuXEP4LfDg
+	 WHVDE8MB82a+6Ud4MxLNvtfE7zoNamB6VqdSXIPrnXgm61UPaShz6ObvUZNKLvrR77
+	 /3IxjS15E3Rlixe3vHPjVEDAISi9T9y4FHfo9PbjJFecjdlFeBMRLBuybeIPrEQ3lD
+	 AJAzY9Vpb4v2y7JWoE/G/jAIQcBxtVMtnRXxKFMKC2BPP5LbWDsiJaq2JinOIbIij0
+	 W+HwFepku9kZu7oJ299nk25myXYH1JqdiRZY1alH3l3tejNZdErl5jmHpzZMYXXh/G
+	 WPE7TAVzts/eQ==
 Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: pl330: initialize the DMAC before the IRQ
- request
-Message-ID: <20261214-influential-honorable-dolphin-434aff@quoll>
-References: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Hans de Goede <hansg@kernel.org>, Vadim Pasternak <vadimp@nvidia.com>, 
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH] platform/mellanox: mlxreg-hotplug: fix dwork before
+ probe completes
+Message-ID: <20261214-judicious-crafty-hippogriff-6df44d@quoll>
+References: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,85 +60,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:33:41 +0800, Yuanfu Xie wrote:
-> pl330_probe() requests the interrupt before it initializes the parts of
-> the DMAC that the handler uses.  The IRQs are requested at
-> drivers/dma/pl330.c:3074 and pl330_add() is only called at :3087; it is
-> the function that does spin_lock_init(&pl330->lock) (:1967) and
-> tasklet_setup(&pl330->tasks, pl330_dotask) (:1986).  pl330 itself comes
-> from devm_kzalloc_obj() at :3027, so until pl330_add() runs the lock is a
-> zeroed spinlock_t and the tasklet has func == NULL.
+On Sat, 12 Dec 2026 12:41:59 +0800, Yuanfu Xie wrote:
+> mlxreg_hotplug_probe() publishes mlxreg_hotplug_irq_handler() with
+> devm_request_irq(..., IRQF_SHARED, ...) before spin_lock_init(&priv->lock)
+> and INIT_DELAYED_WORK(&priv->dwork_irq, ...) run. __setup_irq() adds the
+> action to the shared handler chain and auto-enables the line before
+> returning, so on a shared line any interrupt from a sibling device during
+> the window between devm_request_irq() and disable_irq() invokes the
+> handler on a priv whose dwork_irq is still all zeroes from
+> devm_kzalloc_obj().
+> The handler unconditionally calls schedule_delayed_work(&priv->dwork_irq,
+> 0), which trips WARN_ON_ONCE(timer->function != delayed_work_timer_fn),
+> WARN_ON_ONCE(!list_empty(&work->entry)) in __queue_delayed_work() and
+> WARN_ON(!list_empty(&work->entry)) in __queue_work(), in hard IRQ
+> context. The work is then refused by __queue_work() so no work runs, but
+> the kernel is tainted by the warnings.
 > 
-> The IRQs are enabled as soon as devm_request_irq() returns (flags 0, no
-> IRQF_NO_AUTOEN), so an interrupt delivered in that window reaches
-> pl330_irq_handler().  pl330_update() takes pl330->lock before it looks
-> at anything (:1650).  With pl330->pcfg.num_events still 0, the check at
-> :1676 reduces to "any set ES bit", so a set event bit sets
-> dmac_tbd.reset_dmac and jumps to updt_exit; :1736 then calls
-> tasklet_schedule(&pl330->tasks) on a tasklet that was never set up.
-> When the softirq runs, tasklet_action_common() takes the !use_callback
-> path and calls t->func(t->data), which is NULL (kernel/softirq.c:999).
+> This was hit with a stub shared IRQ line firing during the window:
 > 
-> On a v7.3 test kernel a DMAC that still reports an event bit at probe
-> time gives:
+>   WARNING: kernel/workqueue.c:2606 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: mlxreg_stim_fir/83
+>   CPU: 1 UID: 0 PID: 83 Comm: mlxreg_stim_fir Tainted: G           O
+>   RIP: 0010:__queue_delayed_work+0x1d8/0x1f0
+>   Call Trace:
+>    <IRQ>
+>    queue_delayed_work_on+0x80/0x90
+>    mlxreg_hotplug_irq_handler+0x30/0x40 [mlxreg_hotplug]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    </IRQ>
 > 
->  INFO: trying to register non-static key.
->  ...
->   register_lock_class+0x6ae/0x7a0
->   lock_acquire+0x187/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   pl330_irq_handler+0x41/0x510 [pl330]
->  ...
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
->  Call Trace:
->   <IRQ>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0xf8/0x570
->   __irq_exit_rcu+0xf3/0x150
->   sysvec_apic_timer_interrupt+0x70/0x80
->   </IRQ>
+> Move spin_lock_init() and INIT_DELAYED_WORK() above the
+> devm_request_irq() call. Both initializers are self-contained, have no
+> failure path and touch nothing that is only set up later in probe.
 > 
-> Before f6f2421c0a1c, pl330_update() returned early while pi->pl330_data
-> was NULL (it is assigned in pl330_add()); that commit removed the early
-> return together with the struct merge and left the handler running
-> against a half-initialized DMAC.
+> Initializing the work only addresses the warning. If a real hotplug
+> event is latched when the window interrupt arrives, the work is queued
+> and runs; mlxreg_hotplug_work_helper() then reaches
+> mlxreg_hotplug_device_create()/destroy(), which sends uevents through
+> priv->hwmon. priv->hwmon is only registered near the end of probe(), so
+> the work dereferences a NULL priv->hwmon before the driver is ready.
+> Only schedule the work once priv->hwmon has been registered.
 > 
-> Move the pcfg->periph_id assignment and pl330_add() ahead of the IRQ
-> loop so the handler always finds the lock and the tasklet set up.
-> pl330_add() only needs pl330->base and pl330->ddma.dev, both set before
-> this point.  On a failed request, free the IRQs already requested and
-> then call pl330_del() to undo pl330_add().
+> Closing the same window with IRQF_NO_AUTOEN does not work for a shared
+> line: commit bee3ecfed0fc ("platform/mellanox: mlxreg-hotplug: move to use
+> request_irq by IRQF_NO_AUTOEN flag") was reverted by
+> commit 701b54bcb7d0 ("platform/mellanox: mlxreg-hotplug: Revert
+> "move to use request_irq by IRQF_NO_AUTOEN flag"") because IRQF_SHARED |
+> IRQF_NO_AUTOEN is rejected with -EINVAL. Moving the initialization and
+> guarding the handler instead leaves the flags untouched.
 > 
-> Fixes: f6f2421c0a1c ("dmaengine: pl330: Merge dma_pl330_dmac and pl330_dmac structs")
+> Fixes: c6acad68eb2d ("platform/mellanox: mlxreg-hotplug: Modify to use a regmap interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/platform/mellanox/mlxreg-hotplug.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 > 
-> Tested on a v7.3 x86_64 QEMU guest with KASAN, lockdep and CONFIG_DEBUG_LIST.
-> The test kernel has no CONFIG_ARM_AMBA, so drivers/amba/bus.c was built as a
-> module (its two initcalls folded into one, three symbols stubbed) and a test
-> module registered an amba_device for periphid 0x00041330 backed by a reserved
-> 4 KiB page and a fake IRQ line.  drivers/dma/pl330.c was built from the
-> unmodified tree source (sha256 7241bf8e4258), with -DCONFIG_ARM_AMBA only to
-> work around the #ifdef in include/linux/amba/bus.h on x86_64.  A kretprobe on
-> devm_request_threaded_irq held probe for 1500 ms after the handler was
-> published, and the fake IRQ was raised from a timer/irq_work in hardirq
-> context throughout: 3/3 runs gave the two reports above, and with this patch
-> the same setup completed probe ("Loaded driver for PL330 DMAC-41330 ...
-> Num_Events-1") and powered down in 1/1 run.  Build with W=1 on the same
-> kernel: no new warnings before or after.  checkpatch --strict is clean.  The
-> order in pl330_probe() is unchanged on master, where the patch applies.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/dma/pl330.c | 23 +++++++++++++++--------
->  1 file changed, 15 insertions(+), 8 deletions(-)
+> Tested before/after on a shared forensic kernel (Linux 7.3, KASAN +
+> LOCKDEP, x86_64 QEMU) with the unmodified driver.  The window is a few
+> instructions wide naturally, so it was widened to 1200 ms with a kprobe
+> on the return of devm_request_threaded_irq(); the device is emulated
+> (irq_sim virtual shared IRQ line, software regmap, i2c-stub adapter) and
+> a kthread on another CPU raises the interrupt inside the window.  With
+> the unmodified driver the three warnings above appeared in 3/3 runs;
+> with this patch applied and everything else identical, 0/1 runs showed
+> any warning and probe completed normally.  A variant stimulus that
+> asserts a hotplug event makes the residual path visible: a build with
+> only the two initializers moved (no handler guard) faulted in
+> mlxreg_hotplug_udev_event_send() through a NULL priv->hwmon; with this
+> patch the same variant ran 1/1 with no report.  On torvalds/master
+> b3b75d4f18c4 the patch was only git-am'ed and checkpatch'ed
+> (scripts/checkpatch.pl --strict); it was not run there.  No repro steps
+> are included; a reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
