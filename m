@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262562;
-	b=1hRrXBr7kLSRAOHh5E9AqAohwDdbIotnMKFxGR1OcQu7iLLysWHoWZn9Gs0OXHPiRP1o
-	 ld/XLFsktcri0PdyqAsfajZZDtgH8NCiubazmvG2T3hxvZm+8uiuUE+jtnfWXMnF+aiz4
-	 4XxaFJFPdnjQuhDX/csYt3l/Rv8YnEd+MQZH7a5LLe6/HR3cfe6Y45ghEhvd6iuBoyfTu
-	 fxotn55uICILLZQj3XiMA5AmlzNAA8U8L3MU1e9+EGVRwrir7OrkATc9Y9SVCb4sDHpah
-	 iMG8zmLKhkCqmEnib06ihbTqMMkBwoQaqhYMnUDIqpE43f5KUxXLT+DcVxcPC0I+zWg==
+	t=1797262651;
+	b=jpJ62zNVZM6oD7CdtAz1ZGhD3fjgWDS3lXHH9Bf7ZOvSX6/GRFhF7a04q2ukoMPpXt5E
+	 xe1z2wJ/8Ynsn6JOiziHMeEesl4lRREfWXvvJ5127Fe/QDsVPiIi5arX0vZWDqHwYPTil
+	 j41QLNrP5RmBBZ1d0Zdy8jSakvyiLS/1MF6g5GNh/j0F+oNWO4xutj08pADsOiVfRRKNm
+	 imYv5MR9pX9vwi5gzFr1fw7rm3PTQNFK2EQ5cIt/x8PQpf5WxY9ECocszXJH54JQCxNa3
+	 rjWj9HoejMfnc05yW3hcj2bBdtogpWvzGIVqxAoFXuRqcd8NWbPR4cau60FDgJhfV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
-	b=BgT0Vhi6gJI7cmaOU1PjAcCM4zqNqPBkyCwb6grcz0SqkLSWulgbRdjgclB/Z+9vw9eZ
-	 bC632t/Nvd0aJNkZ9nsd/q62zVTULdypEvAx+pr1gljvxGNhNdQ3L7+mpx79fVBdB2icg
-	 dRxlCTad5NNUiliHG1XO3dchwrltp2arR/5vyEc5MzxgR//6o8a8E+wPHmPjjz9M8idar
-	 LO/VD4YztGK+t68jEH8VBRdbx/2QAteIMgzqr+5LlcThCt2qIb4ruAwjiXIIIfznF2g7O
-	 yGh6lSlMic6atcFY2ry106tJsPtp6sa5ddrpndrYVttRBr7b1U6SyZBCHSxKhM+/bmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262651;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=V0T5dW04YFoPD3yMT2beIHcytcPfWosqmjWF3mP2IhA=;
+	b=M2HFBqUrUyH9uS4NVSQ2AUOrLzmX2qEy8KprMwXiDH6QM1EOqwDdIrXMPl7kxvIgN5Kj
+	 GGnJn4k868kYBbWDYFWxPdy221Pe0Qwj/30bCCDqKKrv66pdDQcYTN7Mbej/9hjwFEbAB
+	 5kUg5ho0ee5nAphyVc4UACMDVDSW2B9Cl8DZbEKGXflXb1gRsRGchlAc6fiqEaWN6g98Q
+	 powKIu3Pxqz+SiiaoX/NkfPIMEPYx20V5zbwF6/c5bVM2GAmdeeJjDDI5PIbUK2/2ceLV
+	 Vnr2Dp0mnSZC3D+Cpm0eRUjA7s/KbZ2wQg9f5I2Dxz0rdJzssjXamjBXXX1B9qXZKqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dgiPciFW;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E4A606A32C
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E4A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAF8606A31D;
+	Mon, 14 Dec 2026 15:37:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAF8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dgiPciFW
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c3c149c535so12237a12.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:36:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797262560; x=1797867360; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
-        b=dgiPciFW+tQm8Fq3ottxDHzoBVvd8HOeK7mquaKliDO3rXlRVOxB/oiPDJt0+b013Q
-         WvYJDDeuPWJqSuwsi8TWI67K9MtTy8h392v6nPmnnG2/TPjZG4/rxUgAit73CmdioQb/
-         qdFYdrgV//7Fna7M4SgihEwzmV2OBXofjziloIUNneeb1xtrx5+PbbWYsKqpILhgfyaL
-         3DooZvAq2Se94YypzoKXakBjuKqBxZS/fK9nPF1/rnh1gs7BFoZ7V+4RyoqfY7SQ/LlP
-         8XTvR5LHJs+4lOKO9TBWSpz1+Ld8A//sBU21d8UpZLVeAQ/1HbZ9j2aoYeHe+ULfzV+m
-         VMVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262560; x=1797867360;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
-        b=JLOxko1ughbKdUkOP1z6k2xyQpvbUgU52fbsOQyepIuDfS2CHPsBr205HBbitZb6TK
-         vL71W0+eQEOVdXPZiJvlC+xWvjQWT/+JE0p5NCZHfIb8u4FVkVLlA77Tii5qSiztM3Y7
-         VTYwJj0K5Sx2Lr06CqdZfjbV7/yhCyhYcnBGSpaBbJt4QO9EbBdtIY25BUMh9xrbCOIl
-         SfcoRRneT72AvgsbcX1mHY+/WLShhPaHn1ggzfUQunFfDTsCq7NLqywoKjR3FylzEpnv
-         6fJRifvGoqLpoIbKdIvtEtTcURU6ikOwAEYSe410MejF367D1/wLFJ6JTKYKGX7ViuvN
-         5GXw==
-X-Forwarded-Encrypted: i=1; AL+hErGjAQW5mUzKlYopyzuhaN3l98ZjvkTfB+x+at6jursTBziOuUYk7k6+uxEfN+2g2185zlFZKDg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqCqYuX2zj/3FS+HXR0tVbZj5izOe8akIo6S4CmXspIR1to3s1
-	WKBNfCPb2ALqjTNVMfsGKwJXCqV+VH/x9POqlkbjfifW8VvGztLchE1zG3JQbFt4jg==
-X-Gm-Gg: AZFdTZeEDzsQWQ95CWBmc93KEF1L+iYxCmeGIqPs8kCXVbxtduZOUxoaRE2j3Ff4adq
-	GkLCMX2rmHWov67MOxZt6zxQq7Kgc1iVjx0m9mdQclOSZxYnDxmso0Sg5iWCx53JCJ/bXvbw2DT
-	8oiy1MqRO2wE2RF0PF7tOYzJkC9DeDIBXDJUNZHqrTRzuryqp8mSYTArMVCbfPUv1iHhIusUSGv
-	vXKI7dfuphSywYEouovNGR8LiK28g5ndXqcyV1kSJ03CRgNnVk1Kkw0lHgvvBJJq6MFd7exjjNT
-	RtBw3qwzK1uDEVZQleHBPlLcRCxjW7vRyXxvsv1WR1sb9+wz2CFauIJRH8qZzFxafnAOvtYx21b
-	PVV5CEdM21tQnXiILZ99EBHjOJEIVia9h6OIFshOHM2igUgjweWkQUbUPL2MIuXZkhqgP0YFtQ/
-	v+mhmd7PsP49i/pup44ln/mSWz8TeFcBaOPmienuifZR4TKyA699arTFPNYZx1I/Y1luq8S0eAe
-	I3EqZ2q18RtH7SdYDD6NoLLOkCrGfz33WSo8PnNfjQ7JiyTHVfbtAGPRbS16rU4i1hx6yRNsTzp
-	S8OCNndTR+8lm18s0TyvmShZJluL/1+3Lf1TrgreNTKsYjwoD3XFwzwGIewNifzSV+oNDQmRhAK
-	GVI6q3j8p3aJ1sLOS
-X-Received: by 2002:a05:6402:a594:20b0:6b1:aa31:a627 with SMTP id 4fb4d7f45d1cf-6c2e07ff70cmr94912a12.4.1797262559435;
-        Mon, 14 Dec 2026 07:35:59 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ce04sm10018156f8f.40.2026.12.14.07.35.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:35:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:35:54 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Seongjun Hong <hsj0512@snu.ac.kr>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mY33S5va
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797262651; x=1828798651;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=x2P9FMshQvTZnfdmXlIrpLYtdOYoVOTsCwU15JNE+X4=;
+  b=mY33S5vaEFMs1HxFHuZRE6mUgEGUJIHCt8GPznwJdRKxq3NXHk9wujeF
+   PjBrwhtUGc+brCz+yEapSwGcBaa0yUrWWbDj+rLq5MChDNpTOE05CIAMg
+   GPThEXCByyXB+nZYPJGfOG7Hw/03ujbCPwiBd+MsTXASCOJEsQ7WDaRwc
+   zJvBZ51Ri+03DpvhiTFpQWDmcbzGZjK/G/dKRnoEe+c0EIVbGPMbd6lzs
+   TBh96R+EonyA74Agw1PIKjzIEsQal1ohya6m0C0JPNCRaIbnbzx65J3RA
+   m4YIRMbF8smWEqvu4JuqAJxoehWUabfOWcikGKWwKLtV6mpY85EwRT4WN
+   g==;
+X-CSE-ConnectionGUID: llU7VqTAT2iFVRmvmCeQhw==
+X-CSE-MsgGUID: Zbi8ttAIRcGoAhpJiquv4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="593201"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="593201"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:30 -0800
+X-CSE-ConnectionGUID: FWha1gzYRLSh16yYI4uw8A==
+X-CSE-MsgGUID: ZBBrv+MMRpKOz3ScEafxqQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18327669"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa012.fm.intel.com with ESMTP; 14 Dec 2026 07:37:29 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id BFB259B; Mon, 14 Dec 2026 16:37:27 +0100 (CET)
+Date: Mon, 14 Dec 2026 16:37:27 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] iommu/io-pgtable-arm: invalidate iotlb on dirty pte
- read_and_clear
-Message-ID: <ayAM2onIBKwhqd5C@google.com>
-References: <20261026-iommu-arm-fix-missing-dirty-pages-v1-0-115b6b1cc0f5@snu.ac.kr>
- <20261026-iommu-arm-fix-missing-dirty-pages-v1-2-115b6b1cc0f5@snu.ac.kr>
+Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in
+ tbstream_dev_make_group()
+Message-ID: <20261214153727.GV210128@black.igk.intel.com>
+References: <20261212040229.44424-1-zihengw03@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,99 +83,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261026-iommu-arm-fix-missing-dirty-pages-v1-2-115b6b1cc0f5@snu.ac.kr>
+In-Reply-To: <20261212040229.44424-1-zihengw03@163.com>
 
-On Mon, Oct 26, 2026 at 01:36:44PM +0000, Seongjun Hong wrote:
-> Use io_pgtable_tlb_add_page() instead of iommu_iotlb_gather_add_range()
-> to prevent the undesirable case where iotlb invalidation cannot be executed
-> because gather->pgsize is not updated before arm_smmu_iotlb_sync().
-> 
-> io_pgtable_tlb_add_page() leads to iommu_iotlb_gather_add_page(), which
-> updates gather->pgsize. It prevents missing iotlb invalidation because
-> arm_smmu_iotlb_sync() invalidates iotlb only when gather->pgsize is not
-> zero.
-> 
-> Update gather iova range only when IOMMU_DIRTY_NO_CLEAR flag is not set,
-> as record_dirty() does.
-> 
-> Since iommu_dirty_bitmap_record() becomes stale, discard it.
+Hi,
 
-That will create an implicit dependency between io-pgtable-arm and
-IOMMU_API, I guess that can break compiling is other configs.
-
-Thanks,
-Mostafa
-
+On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
+> tbstream_dev_make_group() drops sg->lock after adding sdev to
+> sg->dev_list and then calls tbstream_dev_attach_stream(sdev, sg)
+> unlocked, unlike tbstream_group_attach_stream() and
+> tbstream_group_detach_stream() which hold sg->lock.
 > 
-> Fixes: 4fe88fd8b4ae ("iommu/io-pgtable-arm: Add read_and_clear_dirty() support")
+> Without sg->lock, tbstream_group_detach_stream() can concurrently detach
+> and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
+> is reading sg->stream or dereferencing stream->svc in
+> service_update_properties() / tb_service_properties_changed(), causing a
+> use-after-free. Similarly, the misc_register() error path calls
+> tbstream_dev_detach_stream() before acquiring sg->lock.
+
+tbstream_dev_attach_stream() first takes reference to stream and
+specifically uses that reference to access it. Even if
+tbstream_dev_detach_stream() somehow was run in paraller, we still have the
+reference so I don't see how that would cause use-after-free?
+
+> Hold sg->lock across both list_add_tail()/tbstream_dev_attach_stream()
+> and tbstream_dev_detach_stream()/list_del() in tbstream_dev_make_group().
+> 
+> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Okay but things like this, it would be good if you could actually trigger
+it, and then verify that your fix actually fixes it, and does not cause
+unintented side-effects.
+
+> Fixes: 6db21d817b43 ("thunderbolt: Add support for USB4STREAM")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Seongjun Hong <hsj0512@snu.ac.kr>
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 > ---
->  drivers/iommu/io-pgtable-arm.c | 11 +++++++++--
->  include/linux/iommu.h          | 17 -----------------
->  2 files changed, 9 insertions(+), 19 deletions(-)
+>  drivers/thunderbolt/stream.c | 11 ++++++-----
+>  1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-> index 01c3f9cd5d9c..6513dac26e79 100644
-> --- a/drivers/iommu/io-pgtable-arm.c
-> +++ b/drivers/iommu/io-pgtable-arm.c
-> @@ -870,9 +870,16 @@ static int visit_dirty(struct io_pgtable_walk_data *walk_data, int lvl,
->  	if (iopte_writeable_dirty(*ptep)) {
->  		u64 iova = ALIGN_DOWN(walk_data->addr, size);
+> diff --git a/drivers/thunderbolt/stream.c b/drivers/thunderbolt/stream.c
+> index 4f9a57b77..dc3e8412b 100644
+> --- a/drivers/thunderbolt/stream.c
+> +++ b/drivers/thunderbolt/stream.c
+> @@ -1667,10 +1667,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
 >  
-> -		iommu_dirty_bitmap_record(dirty, iova, size);
-> -		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR))
-> +		if (dirty->bitmap)
-> +			iova_bitmap_set(dirty->bitmap, iova, size);
-> +
-> +		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR)) {
->  			iopte_set_writeable_clean(ptep);
-> +			if (dirty->gather)
-> +				io_pgtable_tlb_add_page(walk_data->iop,
-> +							dirty->gather, iova,
-> +							size);
+>  	config_group_init_type_name(&sdev->group, name, &tbstream_dev_type);
+>  
+> -	scoped_guard(mutex, &sg->lock)
+> +	scoped_guard(mutex, &sg->lock) {
+>  		list_add_tail(&sdev->list, &sg->dev_list);
+> -
+> -	tbstream_dev_attach_stream(sdev, sg);
+> +		tbstream_dev_attach_stream(sdev, sg);
+> +	}
+>  
+>  	sdev->misc.name = kasprintf(GFP_KERNEL, "tbstream%d", index);
+>  	sdev->misc.minor = MISC_DYNAMIC_MINOR;
+> @@ -1678,9 +1678,10 @@ tbstream_dev_make_group(struct config_group *group, const char *name)
+>  
+>  	ret = misc_register(&sdev->misc);
+>  	if (ret) {
+> -		tbstream_dev_detach_stream(sdev);
+> -		scoped_guard(mutex, &sg->lock)
+> +		scoped_guard(mutex, &sg->lock) {
+> +			tbstream_dev_detach_stream(sdev);
+>  			list_del(&sdev->list);
 > +		}
->  	}
->  
->  	return 0;
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a36..df57ead2cc3c 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -1106,17 +1106,6 @@ static inline void iommu_dirty_bitmap_init(struct iommu_dirty_bitmap *dirty,
->  	dirty->gather = gather;
->  }
->  
-> -static inline void iommu_dirty_bitmap_record(struct iommu_dirty_bitmap *dirty,
-> -					     unsigned long iova,
-> -					     unsigned long length)
-> -{
-> -	if (dirty->bitmap)
-> -		iova_bitmap_set(dirty->bitmap, iova, length);
-> -
-> -	if (dirty->gather)
-> -		iommu_iotlb_gather_add_range(dirty->gather, iova, length);
-> -}
-> -
->  /* PCI device grouping function */
->  extern struct iommu_group *pci_device_group(struct device *dev);
->  /* Generic device grouping function */
-> @@ -1449,12 +1438,6 @@ static inline void iommu_dirty_bitmap_init(struct iommu_dirty_bitmap *dirty,
->  {
->  }
->  
-> -static inline void iommu_dirty_bitmap_record(struct iommu_dirty_bitmap *dirty,
-> -					     unsigned long iova,
-> -					     unsigned long length)
-> -{
-> -}
-> -
->  static inline void iommu_device_unregister(struct iommu_device *iommu)
->  {
->  }
+>  		/* Calls tbstream_dev_put() */
+>  		config_group_put(&sdev->group);
+>  		return ERR_PTR(ret);
 > 
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 > -- 
 > 2.43.0
-> 
