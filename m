@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=dOJXZCjC9To3W6U+ZnjkYmgntZKJEw3dlf7zunU+D/4pBQ6ojdlyvPQaApACyABV6oN4
-	 JFO3iI/8m704rmUWOOvLJcpdx2bfVBUvt7B9qhQxQiSBeBJygPQkvrTvyH3pYFdLmBNgn
-	 jYOEkl7h8mTMbGqvu0d9HAgfeCvxtHjXsdsbRFBcLjuTrmLke8ejj63QoA55uh36Zdwnj
-	 byfYlAiyjK0QOZ5D1w/QahkEbp9NLFLc9CtIjz/pa8oiTr8k4jDsARlzZEHy38BXQutQu
-	 dypXhzLO2OGTlmcBesS7vemPXkJZpuPJhFVZhQTyHmQweXd600HjDuG+vtGokzV2OCg==
+	t=1797239283;
+	b=JI51b6QRXNDfESJ0ED2uSEY6LLS6easpguNh8wFFjevRQJrEDN8EM1wiY9it2YXCNEvO
+	 a/H6G6jM+NMd68U4F3dIs5aG/VS9Z9KtDVdgw31+UaWA4Lgd7IwR+1lmbDmMRmbIoT9y7
+	 sp/vbVWPrvvFQvP7R6tHHw0sr7y3yyrogEGnOHX5GWynlI4UZN+Xs+16Unkxy7yUCCGW9
+	 O2Snk0MUwaePHVFF6e0CEzZQlCyaGw/B4kE6XgkglD37ZiCihLeKWBb3aK5xdJhRc6KOk
+	 Xg0oBY/pghfSE3STpnHQJTsdpYuk6+5ga9xViLrpBVIs9WGxx8VOnM7vTMoyZJydgXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
-	b=cvfKcy3gREVbQZPHC8A0HDB7NySbPqTUu8RCmDMmNbvdQkPsZAV4dqXi2l/lj2xvDb5h
-	 qmdnEs8JMWhsyK5JYJSzoDJJupqjw8oh86gwmr8cHnZ5rOo7GhHE7IBcwkid5P6pDTZ1q
-	 e3TFNXr7xjKst8ostsrgFPW/jmQFPXZ2f8wJ+oNCIcrCN6tQp3uBXqJ2wT5M4TLbCQ7AK
-	 EKDdcHBH4Qm2m/H+jQFhmNwcFT+MMsqUflz53L3PpRjoC3pFn+Og+GrK2hyX6M0eyjXvt
-	 YGG1Eillg9j/6GyY6HXb3AgjiRFs4qQVgm+oNCNrmEpTiIBSGQDx+Vathe9XCqmiJjQ==
+	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
+	b=d7eal7fY1UggnyzuQu57EN96vvLAITYn4rD4omquTZKKJSGKmvL04DeazUubZoR+p6x2
+	 m6Am9YUtwohA3rIHEp7sH3FKMgPqeeXeVwRMp9TaFuOwjQXmvWB2RhMLZ/9AkAQKVYrsK
+	 Joms9g+NiaNbqtYhOm7EWOpHol2++J1W9IItLc9OGCQ7sR33cLsNCirNijxImdlVn2Lln
+	 QWjoP0kc6eruiTnWqx2BLPH1EpkYpETCWtmoaK963SCbKKGQUAEFbGzDZcyrZq0K51/xp
+	 5bnBntN+otEmtP2Dg5Bf51ktv1LXQJ1dtHwB2DlzIkTG4MLNhUHYfpUun/lREVGF75Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1604C606D226;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC606072C8D;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD301F01576;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7BE1F0282E;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
+	s=k20260515; t=1797239283;
+	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CDrlJCF2Iwq9xEc19FQoCwoL3g01v/ql9D6r3UElQnysNNsuARIudwJYv0+BzOAJX
-	 ebRYehBubpEE7fS/u/ndp5lLf1/DUnaarVxdOpgChEUKKZl5i+z9ikOKXo0AulptfS
-	 rO51rYFUoBwoL2lZHVYXBs0H3emxcJwGiMdCws125plLHd9fKmeKozoYjoZg84ZHiS
-	 mmzA9cYLyUCowo+euPocp0/p9XuTbnNDF4qc8D3t4SuoJHBT4eLGDr/O5Nf0b9Xu3H
-	 CXV3JiqkRhdmd6i9cHtRjsqO2WH+PknRVgIYL0OADho0wt3uBRZy/3NQVlYKf9g4PE
-	 RMfJhu9NR5Bmg==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=WSTKWhhnIELld2CR2CQ2atALgI1EsXB2z216eFHUXtthCfi1gX2ujzqc56Jr6ZRyJ
+	 ZYsyAkpVXAPpVnBmYj34+w53dII8KIOg5AgMfLqVDx1k2v5OOfntVo9NdLLqw3ii+A
+	 a/n3GuZ7pUhs7LeXaN+YvSYbWVk86oDorU32q5zHy+K9jmyO8K/RG0GtcnDTriLOnN
+	 s8/cv33dpsKW2IOG1tW6FJhM/nd4zI3WJbGLnzBgq15iCAMaZ3I96kExMKgDqXtQwM
+	 5Yxg8EdRTphs/eYDrUzMtrPLQrfcpgP2fvIiTWjJxXJbhHWSf//vXBz9bwO37q8ESe
+	 2OJ7JVYCuUAZg==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Christophe Leroy <chleroy@kernel.org>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Kees Cook <kees@kernel.org>
-Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
- misc_register()
-Message-ID: <20261214-terrific-meerkat-of-downpour-ccc999@quoll>
-References: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Herve Codina <herve.codina@bootlin.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Myeonghun Pak <mhun512@gmail.com>, 
+	Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Pan Chuang <panchuang@vivo.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Josef Bacik <josef@toxicpanda.com>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: snps_udc_plat: init drd_work before notifier
+Message-ID: <20261214-fabulous-smooth-eel-e007ad@quoll>
+References: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,60 +61,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:40 +0800, Yuanfu Xie wrote:
-> fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
-> db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
-> device can be opened while both lists are still zeroed .bss.  The
-> first open runs fsl_hv_open(), whose list_add() on db_list trips the
-> NULL next pointer:
+On Sat, 12 Dec 2026 12:40:16 +0800, Yuanfu Xie wrote:
+> udc_plat_probe() publishes usbd_connect_notify() on the extcon notifier
+> chain with extcon_register_notifier() at
+> drivers/usb/gadget/udc/snps_udc_plat.c:169 before INIT_DELAYED_WORK()
+> initializes the delayed work that the callback schedules (:183).  The
+> order is unchanged on master 07aa4b02beee.  udc comes from
+> devm_kzalloc_obj() (:107), so the notifier runs with a zeroed
+> udc->drd_work: timer.function == NULL, work.func == NULL.
 > 
->  list_add corruption. next is NULL.
->  kernel BUG at lib/list_debug.c:27!
->  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> The notifier takes effect immediately (raw_notifier_chain_register(),
+> kernel/notifier.c:507 on master), so an extcon state change arriving
+> in that window calls usbd_connect_notify() (snps_udc_plat.c:95, the
+> same line on v7.3 and master), which runs schedule_delayed_work() on
+> the uninitialized delayed work.  That trips
+> WARN_ON_ONCE(timer->function != delayed_work_timer_fn) in
+> __queue_delayed_work() (:2715 on the 7.4-rc6 tree the trace below
+> comes from; :2720 on master), then
+> WARN_ON_ONCE(!list_empty(&work->entry)) (:2717 on 7.4-rc6; :2722 on
+> master), because the zeroed list head reads as non-empty.  The
+> callback passes delay 0, so the timer is never armed and the middle
+> timer_pending() check (:2716 on 7.4-rc6; :2721 on master) never
+> fires; __queue_work() runs next and bails out at
+> WARN_ON(!list_empty(&work->entry)) (:2527 on 7.4-rc6; :2532 on
+> master), so the work is never queued and the NULL work->func is not
+> called.  The run ends with those three warnings; with panic_on_warn=1
+> the kernel panics.
+> 
+> Trace from a 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with
+> an snps_udc_plat module built from the v7.3 source (the probe order is
+> identical to 7.4-rc6/master).  The natural window holds only the
+> following extcon_get_state() call, so a kretprobe holds probe for 5 s
+> right after extcon_register_notifier() and a kernel thread fires an
+> extcon state change in that window (task names sanitized; ? guess
+> lines dropped):
+> 
+>  WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: repro/85
+>  CPU: 1 UID: 0 PID: 85 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
 >  Call Trace:
 >   <TASK>
->   fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
->   misc_open+0x1a0/0x1f0
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   do_syscall_64+0x116/0x5f0
+>   queue_delayed_work_on+0x80/0x90
+>   usbd_connect_notify+0x46/0x60 [snps_udc_plat]
+>   notifier_call_chain+0x5d/0x1e0
+>   extcon_sync.part.0+0x149/0x360 [extcon_core]
+>   trig_fn+0xd4/0x110 [udc_env_stub]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
 >   </TASK>
 > 
-> Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
-> list head and faults as well.  Move both INIT_LIST_HEAD() calls before
-> misc_register(); they have no failure path and no other initialization
-> depends on their position.
+> Move INIT_DELAYED_WORK() above the notifier registration so the work is
+> fully initialized before the callback can run.  INIT_DELAYED_WORK()
+> cannot fail and only takes the address of the static udc_drd_work, so
+> moving it adds no failure path.
 > 
-> Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
+> Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/virt/fsl_hypervisor.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-> driver was built out of tree from the unmodified v7.3 source, with
-> asm/fsl_hcalls.h supplied as a stub and a test module installing a
-> /hypervisor device tree into of_root; a kretprobe on misc_register()
-> held the load for 1.5 s, and a process on the second CPU opened
-> /dev/fsl-hv in that window:
+> Tested on the 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with an
+> out-of-tree build of this driver from the v7.3 source (the probe order is
+> identical to 7.4-rc6/master): a stub module registers a fake platform
+> device whose of_node carries an extcon phandle and overrides the three
+> DT-only lookups, and a kretprobe on extcon_register_notifier() holds
+> probe for 5 s to widen the window (the natural window was not tried on
+> its own); with an extcon state change delivered inside that window, the
+> unpatched driver warns in __queue_delayed_work() via
+> usbd_connect_notify() (4/4 runs) and the patched driver takes the same
+> trigger with no warning (1/1 run).  The driver compiles with no new
+> warnings on v7.3 with default and W=1 configs.  On master only git am and
+> checkpatch.pl were run (clean).  A reproducer is available on request.
 > 
-> - unmodified driver: list_add corruption and the BUG above, 3/3 runs
-> - with this patch applied: open succeeded, no report, 1/1 run
-> 
-> The source builds with no warnings before and after the patch (powerpc
-> cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
-> checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
-> unchanged and the patch applies.
-> 
-> A reproducer is available privately on request.
+>  drivers/usb/gadget/udc/snps_udc_plat.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
