@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239286;
-	b=RKL/divsjlDjwjUJpyyLGTGZoWcUmnQM2uq74cgBLi+FoIC320emm1/Nkr0Oo51OS/EO
-	 w4+pkRnCUcy3YquODxI7bU0ZaTevnFgfXrkGY6X5+6tlzpaUY7LtNubL/qWvpjh4rUz6t
-	 RFHp3wuuS3IH/MnRO3viFf/hwwHF2xVPtHfZBG4FQjafNzOmq2IyrpxDpBCK16xPzxlet
-	 KKbbGmxIOg1PhesMGYBHndwwHuLiWx+dPx5hRJ7Uy+xjI73gik4wC36c0IdDaGmQjxYGD
-	 IqUxMBBk0Z+vTDKBYooKtKUIO1+mVBYJq2W+HZpibm2O4RqvaB+Vj37qMCNjbe4M/gw==
+	b=W7Bx5ivAK1jS70eP3JxuAeB+XcztPVHGIsjJHIFkUrDA3UAFNMi59iCp3cppv4shxB/C
+	 C+H0rlrHrXBIs1d3Zk6jy9XgWWX1LvfPn0ffmZcBxGkjMZgkh0DOcuajODtIk2pAuoz65
+	 yTZU1tHl9EkRHjjGH7dfrOeCiOAhrrtaYVo2+A9kpgS5HVGUrEdJc4aAPO7iUElDDRGyw
+	 ZgHjvrZGf7mirpT9MK5pgdRVw1dc7A9AtzXCCq3js/1kWqS7NCRhtsNrVwxFNmJo/lfnN
+	 gqxR1r/rhihz+XaF/cb1tBgHP0i2TVotLvWC9qxPYx5TIBKGsKJCjQnyF45qOErUt/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jZ6epEKC9ImV2xHSEmaxRE5/wXHfQUW9QsDKYzNAMpo=;
-	b=b39reyRnkRN9v4yAyD7x5TQMxhOXqYJ+40j+ylWrXNeAu34Q+emoYMAAFvSXWCJGv8OE
-	 X8oEZLjBFRau6tpOdqc2gkyqjLKnVWn3QFcjIXultOBJMhIFQxOIQrRAb3iAQ6cTjmywq
-	 heg5S84TUf40NHPm6wCAU+39RRlllD0zo2t5DR19EqaPWzS6V5WBPweP6z+lGF9uMet10
-	 /dS4D67Wy9Bmb853eUQyFQPDEBIcDOau2kWwBQWETwQb2TCIfzMOinCybSyYzzLr5th7y
-	 Sk9fhCymxfuJj5p0f8rI8qA4fo/wDD3FahBQESqxvtNDUnJZr+VQg1vwUldI6MXQ+hw==
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
+	b=0a4UzN3C19JenA1w+9Gc4H3xJTP7yFRmwUMMzECRgU1otuB/WMCs0Nkbo/TqHmk2ovpr
+	 UB6yRCMVkHiHdcMijxwEyOWJgccp31auenAXi6P5xIVnAwpzswU5Dg4CW1UyyUDhj4V6x
+	 ZOFxu4vB++rLFN99+a4pqBm5tc5VzQzWbG7fg3m7qTq+XIKFllzkQDyUsKrKZlVwtMWYi
+	 ihupXwszW+w5wzYpOna8BZ0epAYshYSz/aqsX+uInaJLiRDpkK6ZZwZqoeX0X/Z5BqcLT
+	 uX5idkVW6024d1Dz9scRQFWzqj6zqIgLmCz9Azj995eb1c9pa0jiKTJ4YzBwcjNJlkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuHFz+DI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E9360A3822;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A560A3821;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuHFz+DI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334AD1F01567;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250281F02813;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=jZ6epEKC9ImV2xHSEmaxRE5/wXHfQUW9QsDKYzNAMpo=;
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BuHFz+DIvk5HP6w5gQFXJClPLlz4DhKcoDEpO1TGk0EjKVZxz+bUQVniJgWaXCdag
-	 xS+0FIpVEdQ6CRe4R/yRx/ZRCMXicm8maOgj923gKPwek2XtxHnlY5+2Snyr2aKsAJ
-	 ms1WkwYJGpT6El/uuxHzUZlgsHJgYDVVSexRScTbDJ1nfi5wCn3a6laMBc1UiHQ0lJ
-	 V9e/IyX9bngH7yJCQ/C2Be6n1o0yNNoFTDqr1KR9QgmyXAFNTlU2wJA1sVmz0MYbU5
-	 jE4k67oj9j0rCieGsY9zVxnEAD3Pha/bRsG8IFPIJ7bhEPxkCSkpcJlOi8p1vxzGxW
-	 k3YEhFzDV8oug==
+	b=If9u01DJOycXgGz5a62ZU1QbQr2pLvO3ba3M3P4gnx0jPlZ0yNyiP3/M+X0P4zNnV
+	 WxC1fOo3gYxy1UszT2I8wOHgSZpOwMmhX694dcvxvtpTPECFiAqbtLSCo5/TWrvtWM
+	 OqjpGbvAHHdDaWnE7PuaOUQFF+lfqKoCHrzJk5Le4OjggyENHagdtffDy1SbuGoELv
+	 ddOMxrSrjOUgRJBjDGVd+n7FG0J/VbearEGN15aa7xO4H/zEfd6RiPBTI/In1WkSjY
+	 lrADBQPzYk8Dw9pYThlrK3IgtVLBHR1UAlhe9OZdU1PJjXlh1CLTjJbRDKX/sJ7FXD
+	 UNtIlr7TwPmbg==
 Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: platform-driver-x86@vger.kernel.org, hansg@kernel.org, 
-	ilpo.jarvinen@linux.intel.com, malattia@linux.it, stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: sony-laptop: publish sonypi after
- cur_ioport is set
-Message-ID: <20261214-juicy-important-bobcat-904c29@quoll>
-References: <20261211152143.1712811-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Dmitry Osipenko <digetx@gmail.com>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH] media: tegra-vde: init m2m before registering the video
+ device
+Message-ID: <20261214-kind-bonobo-from-ganymede-9ec170@quoll>
+References: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,68 +61,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152143.1712811-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:21:41 +0800, Yuanfu Xie wrote:
-> sony_pic_probe() calls sonypi_compat_init(), which registers the
-> "sonypi" misc device, before spic_dev.cur_ioport is assigned in the
-> request_region loop. Once /dev/sonypi exists, an ioctl(SONYPI_IOCSBLUE)
-> reaches sonypi_misc_ioctl() -> __sony_pic_set_bluetoothpower() ->
-> sony_pic_call2(), which dereferences spic_dev.cur_ioport->io1.minimum
-> without a NULL check. During the window between misc_register() and the
-> assignment cur_ioport is still NULL (spic_dev is statically zero
-> initialized), so the ioctl crashes the kernel with a NULL pointer
-> dereference at address 0x3.
+On Fri, 11 Dec 2026 23:24:08 +0800, Yuanfu Xie wrote:
+> tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
+> before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
+> new device node in that window.
 > 
-> Trace from a v7.3 KASAN test kernel with the unmodified sony-laptop
-> module; a kretprobe test module held misc_register() for 1 s so that
-> /dev/sonypi existed while cur_ioport was still NULL, and a user-space
-> program issued SONYPI_IOCSBLUE in that window:
+> tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
+> NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
+> it, so the open succeeds.  When the file is released, tegra_release() ->
+> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
+> m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
 > 
->  BUG: KASAN: null-ptr-deref in sony_pic_call2.isra.0+0x4a/0x1d0 [sony_laptop]
->  Read of size 2 at addr 0000000000000003 by task trigger/80
+> Move v4l2_m2m_init() before the media/v4l2/video device registration and
+> release the m2m device on the error paths that now sit after it.
+> 
+> Trace (v7.3, opening and closing /dev/video0 during the window):
+> 
+>  BUG: KASAN: null-ptr-deref in range [0x230-0x237]
+>  Oops: general protection fault, probably for non-canonical address
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
 >  Call Trace:
 >   <TASK>
->   sony_pic_call2.isra.0+0x4a/0x1d0 [sony_laptop]
->   sonypi_misc_ioctl+0x43e/0x4a0 [sony_laptop]
->   __x64_sys_ioctl+0xc6/0x110
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   __kasan_check_byte
+>   lock_acquire
+>   _raw_spin_lock_irqsave
+>   v4l2_m2m_cancel_job
+>   v4l2_m2m_ctx_release
+>   tegra_release
+>   v4l2_release
+>   __fput
+>   __x64_sys_close
 >   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000003
 > 
-> 0x3 is the offset of io1.minimum in struct sony_pic_ioport (ACPICA
-> pack(1)).  On a kernel without KASAN the same read faults and the task
-> is killed by the Oops.
-> 
-> Move the sonypi_compat_init() call after the request_region loop and the
-> existing !spic_dev.cur_ioport check. Adjust the failure paths: when
-> request_region fails, compat has not been registered yet, so jump to
-> err_remove_input instead of err_remove_compat; when sonypi_compat_init()
-> fails after the regions were requested, release them inline and jump to
-> err_remove_input; the now-unused err_remove_compat label is removed and
-> err_release_region falls through to sonypi_compat_exit(), which is only
-> reached when compat was registered.
-> 
-> Fixes: 015a916fbbf1 ("sony-laptop: call sonypi_compat_init earlier")
+> Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/platform/x86/sony-laptop.c | 17 +++++++++++------
->  1 file changed, 11 insertions(+), 6 deletions(-)
+>  drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
+> calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
+> video_register_device() has returned but v4l2_m2m_init() has not run yet:
+> before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
+> null-ptr-deref), after it the same sequence completes with no report (3/3).
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
 > 
-> Tested on v7.3 (c03c1a14507d, KASAN + lockdep) in QEMU with an SSDT
-> providing a SNY6001 SPIC device and SMBIOS type 1 values naming a Sony
-> VGN-B134P (needed to pass the driver's DMI table): with the unmodified
-> module the NULL dereference above reproduced in 4/4 loads; with this
-> patch applied the same procedure produced no report in 2/2 runs and the
-> ioctl returned normally.  The natural window without the kprobe hold
-> was not attempted.  Both module builds are warning-free (W=1 and
-> default options).  On master b83b037f934e the change was only verified
-> with git am and checkpatch --strict.
-> 
-> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
