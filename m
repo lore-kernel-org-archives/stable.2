@@ -1,96 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246026;
-	b=n9wGpBbbdAvQLXiA7WaCMz6B4NPauMevCIVXabJR92jbINr/3v/mUXeW6TBcS9ubsVhy
-	 mHsMqKtrfjJfea/x765qBLA5E31+zTli2lC1MESwUre3dsvgQZ0GG3+4GVXx07Mrn2yzJ
-	 dl/PWnQB580ub9FRpB+8+WxtKTQRozyXx3lg6/9AZ1p9dy0E4gbGLkutblvVVP2PmV13b
-	 CQH6cmFdD8GC0LGgGDQfQX1P9d0wAiHIXRESkvGrN9tRJGEhmv5m9dDiwizEkuwOvL3Tl
-	 Rqr/1mmXWT0aGebVOc1S0gsvmyE7qhhls1afIuDGzQL8O+B5uTv9dh1hNcXnHRft9Gw==
+	t=1797246034;
+	b=4INOo43W1WbmJZMldvx5WYF4nJAx9EsqReEWxYZYH8EP4PaIZE9cCdULRGfnBiMhSnhp
+	 wWzWJkPxc6dBEZn3YXwcCyE5WecZVGda/lgmue2PWeIOWpE+JujeBk0WVNxdBMIRqSL6g
+	 6mSksL8bLxesVMF158wQtN89+Tyrgian4+bMX6d9TRv9r9+CSLe65k/kFhJUrBm4Y+k2k
+	 6F3SUhH7Z1IjYeUM8+xHJieFpR/rHaiVW7fqtzZgzi8i1v4eNpIVagFwJUAPktXcRYYLZ
+	 N23bFcmiKGYHEDvkP1dEjadAiYwzaEK8ER1gQMDiGZSB4wPr572BC0LUBSfAhuUW6Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OwZBfBc+CLiEFI6my3idQe/dlJmOiRKzYPfkDBRuUBg=;
-	b=4BIGR73wl0f68rSpnS6+ZduuhndGKjNIVqFIP6EmzwiKWiWcahwS+gGtNYGi5GkEyDiY
-	 E2we2qPKVU9PMYO80w2lOSfKmf19UTpGanVQL/dlh+xnHkRzkDKDuksR4Q9TaOF0goAO1
-	 zExBWLfClLphhph6CQ6oZdh/In48lQYIkMBszk1VRLbErqkLQFRPzE2NLqMFrFow656JA
-	 7Oo0K7AG+ZaeuHJxBrgMIqiMtZLAlwPXxqMmkB+sMi22nxgFF3p2pp0coMdUIEj7YzHsm
-	 APHmMYXfTItd0KnlvrG7s+un1X2rIPv0r1I2rIfYdi3ZDB1eVCfaTe7+DX79AUQcWJQ==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
+	b=Io4YNVliHdWsmVjG7iM52UDB+uyfyThkQh7cRSPG5Kk0s8PQAWEq6UF4/IfFoMhBTA+3
+	 TqyqShwm54YoRqBEH/VdF76hx+fDoliSqjq1qVClOFKUpKNOn97oWrGas5PTTSFFb3uLq
+	 ne3QhxIwiAOI3jaQwLquk/y98p3qEkU/tOVEGs2HNNnVC6GbitBkH7601X3Q0KwiD8FXj
+	 5760sseCEJggoWMjmhXN4if9Gkxthky3FRD5Dk6+GRgtMl6tjzMbp6WpY1p8NjrhtHqY9
+	 Bbc7+o/VLJIqB4RSZLLXRhlyoclKFPOf8xCapi8jmmbiJk2OvJFtGWOrjSjt5OvUN0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwKGGZb0;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=L4vXLxKS;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B051606A32F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B051606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54795606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54795606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwKGGZb0
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so5622705e9.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:00:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=L4vXLxKS
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55ca0025c1so580855866b.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:00:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797246024; x=1797850824; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OwZBfBc+CLiEFI6my3idQe/dlJmOiRKzYPfkDBRuUBg=;
-        b=wwKGGZb0GBRTKZoO4syMj5++kNFlKnC7D2A+w/BEP6+mZCDr0vgXm0J5QqxLZKz7r6
-         ALKIWecXhTz4BoHOTqoCrrkgIdGHDmN8xnL29dwXX6NcaKk4SHRhzuHU0PINp5pcY2b8
-         e6CszNks5WVjBT7NY4oGhn+APrPcINjRvTjKkWCT2zpdGgUHqmV46uozCCuUsHGtyfJl
-         BBsinBjdHnCJ1lurfHPcH1+vc/i1DUXgqwXwu+InwW73i+E6yrtNsCWwdsCMTQl/zXh3
-         7cuQADK7tyrgbmPL8lpNiRXAGyJ+0OyLTSQx72Qk1ijRTgVcy958YJqdjtBoJLYE6BqN
-         yqnQ==
+        d=linaro.org; s=google; t=1797246032; x=1797850832; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
+        b=L4vXLxKSYWNTQb0tb0i219zobAbD9b0rLQDiD2CNbVqxGMdkuBOIW1FP424yGrWaaX
+         UJ78VQowrrFL8Z1cicYMarbdaHSa6MUdgTbvILzi50fs5vMRSNiVc6T6Uu3LOsC/LTiF
+         cDQvtBCOQnyuZHDeL+jZcLfg1OoHPB1PCXUZ/9QQS5QW8zEbYQ2gP98acTtkzzgGpPYf
+         n2CazG0fd6wGzH8/JX0f/6FDj3SZGFEOuD2RBQXed7+NmScOH0F/+TgvOw45Ilxg2Kzi
+         ub5bp4zl9Fjs0o1JY0hZCntb3dAdJZf6iJe4aWl3FxaCR1K/TBHcQZNI/1ptDJW5y2Yq
+         e93A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246024; x=1797850824;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OwZBfBc+CLiEFI6my3idQe/dlJmOiRKzYPfkDBRuUBg=;
-        b=gAJIRUNqQgV/Z/qD6nMYx+NPmy/nBaFHFxE0jkZ5oeDBW5GNbqoced7tiXwYwQ4u/d
-         IzMwmNm9TZMH3az+LPkphx6QuS+yDeGvtOQgv2rDN/g/q32cI9AUC22PRfydFzxl1PjA
-         nTwiaus8gw0Ixy03EHFYm2cZ++TPLNaXhJZGd7JSxszNF9LIqTjaA50FdVusfy9onj+K
-         mkTLGu4cNjt+ceSO7EFwHrVjzu4b+KIIT6R9ofZiEw0OqeDWd5fIkeiXkKooDfIcL0SU
-         qdYLMqLkJVbGjhEMwzgUNGb/ZwLdErCLbN5M+wNTZy5yLIXgzbMuDLn4NK7acTuXmUz5
-         D80w==
-X-Forwarded-Encrypted: i=1; AL+hErE1sKnJlXkyXcknIEtSOkJXFfR7kKhrA1OHo4lW9Z3rLFmsbpyhavtLg73+W/ddAdSDW9GbJxw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+u7Zoy379KscuTMmEIftJAjPW8D0cyRgoKhY1r/r7vvv0feHuR
-	59nLIORLlPsuG2rUJYz+ANpYLXKSTCLBvw9TZ9FJ1jlj4x0jX2OMkNHn
-X-Gm-Gg: AZFdTZce9szn7ULTtote4iqJh2EZq2BctMJnyZZIb9evhxgpz+9upk4mxqNg2jYGx6f
-	6O4koKPerryS+Ic4zbphKZMKGZBzVOfzA5sY4m/cc0omU7NpK5HpwLJGpI+H+YM5rqkuRGeOsG3
-	k2WuzLNqcioYWHt969nDg2fJfXBG1XzGs+3uU2rd6EHOn04vs+9AJ3XJnmutOhoIu4TDpZ6+yYf
-	1Uk/B+VuPPbBP5IT2elOpEStWUwz5g7l7Pm3L+tXl+7nMgY6vcUZWNBIbJgaC6ezKg1pfg8cZBY
-	qr/kZMTmlreoWdKs0K84iroXbOTdovRLqRLA8VXUS8hivF5DX8ACbgy6UUf2yoYnPJ+Q4oeNIK0
-	Y2lHs36TRBWRBftPvgRwTB1xx4G5vQEJJtB0aeGvlEjJO74W4A7iy1PCsnMWw4GCpi78qgnc8Cs
-	NtdfX12gwxZZqIUAL1EJLzjQIq+Lyn+8HFMyWP7scFWuGyMqzFpV8Wj74L/js3AT26fRBQ29E1M
-	KASP/+CV394FbPKYokaqJ74Pw2RSBx7chM4TGuupO/v5Udp/uiG1DBvEsywQLS7Yns0cFvC+smt
-	MGpe0K6G7LCBY+j2vql5oyWhA8QXL55lPhqm23NG2qZL0mEw4DnMkUk7PODflK/kpkRkoRdgeg/
-	DyXLQ
-X-Received: by 2002:a05:600c:a00d:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bd813f587emr49743325e9.21.1797246022533;
-        Mon, 14 Dec 2026 03:00:22 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.113.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e876376e9esm247281f8f.1.2026.12.14.03.00.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:00:22 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: linux-cifs@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>,
-	Steve French <smfrench@gmail.com>,
-	stable@vger.kernel.org,
-	Abdifatah Suruur <suruurism@gmail.com>
-Subject: [PATCH v2] smb: client: clamp SMB1 reparse point buffer to the response length
-Date: Mon, 14 Dec 2026 14:00:14 +0300
-Message-ID: <20261214110014.89427-1-suruurism@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-268318@kernel.org>
-References: <sashiko-outbox-268318@kernel.org>
+        d=1e100.net; s=20260707; t=1797246032; x=1797850832;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1GyjC47CPsDKzttbLwCs5hg01wGI7TwMFUBMxDgpdm8=;
+        b=MYZbymHu9mpNn2d2CNQXYNwleNNLg93bEeOxJrzqWyKNn/DfLbI2U/QKbgLXtfzBKm
+         J3/+cit51jXh5VZpeGOe+bGeaKBFekIw2Brs+sigBm0IknlPkAsQmD2pEMJtmWMtOA0K
+         yrBDMzV4Pwjcyk+/SSgrvZ3oP2a0L8MFCrZQnarROhCN4ag90r1Ig4nrasxwMjdRbHRP
+         1hx6yaPyz6KnfbpgUEis9OOBX3ydIRBSHEdVia/PQGSihkDb1F8XG+9UzltsyCbiMuBN
+         E8SwSpzvZkUDB4yQQnv2TIdkJK/H2sjR8+UQmUk1DIJh99diMUiVbn6HQKBFGx5ZYR0W
+         ZOHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGiYjpAnFU0L/dXP860bjflYwcRY1Ol3ecSqzi3ui0gNvDeHNYmqRube+k/za3KkLsYIlnmEow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqmRpKhwbdwtcO8AA1chehmj89aDRISzsphmSeKTJI2rkkVvuS
+	ONG71yxZk3GlGHDwqIYOQ2xCH4UHJU/c05Y5ry6y4ZanKx+2tsCKECjB62TwVDm03ks=
+X-Gm-Gg: AZFdTZfqafrCaVIEfDqYKisCF4UOGYpP8MKidAamvcWrTe1BfZqowojmFod7ZUqjX+C
+	K2rBbpL9DxVLt68bf8J/Mo8pBXNtR/s4FZV63lBNIWW6b/qT64ViI2TyXbX27D4BtlKO5vpgzaI
+	W30Q5DHV2y0khaz8mgTuen42ZYx5FkzY7yZN0dWssPo+esNjFxjHHwxwU9QYyT0vDSyzD7JWujF
+	W0yqJ/H9rW9hGk5LosA0e6lLttr47h4fFH0Z1Xi4ivWdXDgET1jg+ITNg/bnpYP21HCygTzJaj1
+	0PQAjc+YyabkBHKU7T3/cQm9j4/VxvVc1TBYSkBAuscKh2/FKtyUEsF9RrRLz2T19DSWeCbjBZs
+	XBnDo0SKK4AGB8TNAo2nJy3LxoWT351wqOiPNpO+4/fs1tdvI3A3GPC+dOq5oGYe9U+cbjbUuhT
+	5qMBLOpThtjtq/cIy08SzimYqC0aiY8gyZdwnP78Z8yFmMhBm+hKxv4mVKKbuecWN6F79847dob
+	5y5GXfI+vRgyd6AA4FGzOTKD2yJLdD3rv5Mv38C4uYOefZ//tfOQYV7Q69V09JU4xhr5/pn5muC
+	eSMnpuKIkJVnICCgThMfDCdJzxheGucE6jF+WIua7Bh2GqwPgQ/Rdt9iKRERycg=
+X-Received: by 2002:a17:907:7b86:b0:c51:268c:a129 with SMTP id a640c23a62f3a-c55f3981842mr367042366b.25.1797246032482;
+        Mon, 14 Dec 2026 03:00:32 -0800 (PST)
+Received: from [192.168.0.167] ([93.107.68.199])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016814absm162881866b.7.2026.12.14.03.00.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:00:31 -0800 (PST)
+Message-ID: <fc9f15e3-8167-41c7-aba9-1ebc4aa7e9bf@linaro.org>
+Date: Mon, 14 Dec 2026 11:00:28 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,96 +90,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] media: qcom: iris: Fix DCI-P3 color primaries mapping
+To: gollusciolorenzo@gmail.com,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Hungyu Lin <dennylin0707@gmail.com>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261213-iris-pm-irq-fixes-v1-0-f056af12509f@gmail.com>
+ <v9_cNFWcijA9fOdmCQdSkYWFoERxYdDDhW6efuYEe5AkZ2wBtBZEOPTBEKOIo7w6sp36to1uL7Y_Few8T2x5Qg==@protonmail.internalid>
+ <20261213-iris-pm-irq-fixes-v1-4-f056af12509f@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261213-iris-pm-irq-fixes-v1-4-f056af12509f@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-cifs_get_reparse_point_buffer() takes the buffer start from the
-server-provided DataOffset and the buffer length from ByteCount.  The
-only bounds check in cifs_query_reparse_point() is that the fixed 8-byte
-reparse header fits between DataOffset and the end of the response, and
-that end is derived from the fixed response layout.  WordCount is
-server-controlled, so &io_rsp->ByteCount + 2 + BCC can point past the
-bytes actually received; DataOffset can then be up to 512 and ByteCount
-up to 65535.  parse_reparse_point(), and the NFS/WSL parsers which use
-ReparseDataLength and never receive plen, can read past the response and
-past the cifs_request allocation.
+On 13/12/2026 22:59, Lorenzo Golluscio via B4 Relay wrote:
+> From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+> 
+> iris_hfi_get_v4l2_color_primaries() maps HFI primary values to V4L2
+> colorspace constants, but the DCI-P3 branch swapped the case and return
+> values, matching V4L2_COLORSPACE_DCI_P3 and returning
+> HFI_PRIMARIES_SMPTE_RP431_2.
+> 
+> Match HFI_PRIMARIES_SMPTE_RP431_2 and return V4L2_COLORSPACE_DCI_P3.
+> 
+> Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+> ---
+>   drivers/media/platform/qcom/iris/iris_hfi_common.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> index 8c8f5c34a..36a66335c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
+> @@ -27,8 +27,8 @@ u32 iris_hfi_get_v4l2_color_primaries(u32 hfi_primaries)
+>   		return V4L2_COLORSPACE_SMPTE240M;
+>   	case HFI_PRIMARIES_BT2020:
+>   		return V4L2_COLORSPACE_BT2020;
+> -	case V4L2_COLORSPACE_DCI_P3:
+> -		return HFI_PRIMARIES_SMPTE_RP431_2;
+> +	case HFI_PRIMARIES_SMPTE_RP431_2:
+> +		return V4L2_COLORSPACE_DCI_P3;Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 
-Use the received length (io_rsp_len) as the end of the response, clamp
-ByteCount to what is available after DataOffset, and validate
-ReparseDataLength against that clamped length.  Also return a zero
-length from cifs_get_reparse_point_buffer() when DataOffset is already
-outside the response.
-
-This completes the validation started by 56e84c64fc25 ("cifs: Fix
-validation of SMB1 query reparse point response") and the subsequent
-CVE-2026-98168 fix (5f0306e731e2), which only checked the 8-byte header.
-
-Fixes: ed3e0a149b58 ("smb: client: implement ->query_reparse_point() for SMB1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
----
- fs/smb/client/cifssmb.c | 15 ++++++++++++++-
- fs/smb/client/smb1ops.c | 17 ++++++++++++++---
- 2 files changed, 28 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index 2936b38de98f9..fed000e06e672 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3075,7 +3075,12 @@ int cifs_query_reparse_point(const unsigned int xid,
- 		goto error;
- 	}
- 
--	end = 2 + get_bcc(&io_rsp->hdr) + (__u8 *)&io_rsp->ByteCount;
-+	/*
-+	 * Use the length actually received rather than the length implied by
-+	 * the fixed response layout: WordCount is server-controlled, so
-+	 * &io_rsp->ByteCount + 2 + BCC can point past the response.
-+	 */
-+	end = (__u8 *)io_rsp + io_rsp_len;
- 	start = (__u8 *)&io_rsp->hdr.Protocol + data_offset;
- 	if (start >= end || (size_t)(end - start) < sizeof(*buf)) {
- 		rc = smb_EIO2(smb_eio_trace_qreparse_data_area,
-@@ -3084,7 +3089,15 @@ int cifs_query_reparse_point(const unsigned int xid,
- 		goto error;
- 	}
- 
-+	/*
-+	 * ByteCount covers the data area including padding, so clamp it to
-+	 * what is actually available.  ReparseDataLength is then bounded by
-+	 * this length, which matters for the NFS and WSL parsers that do not
-+	 * receive @len themselves.
-+	 */
- 	data_count = le16_to_cpu(io_rsp->ByteCount);
-+	if (data_count > end - start)
-+		data_count = end - start;
- 	buf = (struct reparse_data_buffer *)start;
- 	len = sizeof(*buf);
- 	if (data_count < len ||
-diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
-index c0d0eb0cdd2c5..07e6d104cc5b4 100644
---- a/fs/smb/client/smb1ops.c
-+++ b/fs/smb/client/smb1ops.c
-@@ -1256,9 +1256,20 @@ static struct reparse_data_buffer *cifs_get_reparse_point_buffer(const struct kv
- 								 u32 *plen)
- {
- 	TRANSACT_IOCTL_RSP *io = rsp_iov->iov_base;
--	*plen = le16_to_cpu(io->ByteCount);
--	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol +
--					      le32_to_cpu(io->DataOffset));
-+	u32 offset = le32_to_cpu(io->DataOffset);
-+	u32 len = le16_to_cpu(io->ByteCount);
-+
-+	/*
-+	 * ByteCount covers the data area including any padding, so it can be
-+	 * larger than what is left after DataOffset in the received response.
-+	 * Clamp it so the reparse parser cannot read beyond the response.
-+	 */
-+	if (offset >= rsp_iov->iov_len)
-+		len = 0;
-+	else if (len > rsp_iov->iov_len - offset)
-+		len = rsp_iov->iov_len - offset;
-+	*plen = len;
-+	return (struct reparse_data_buffer *)((__u8 *)&io->hdr.Protocol + offset);
- }
- 
- static bool
