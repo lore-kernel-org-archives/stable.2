@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239276;
-	b=IVt427sVFrFRMd6KZIrtGA5/lRJ1E0sEbhocEZ3mZBF95viJbT/3G1novex4dmqvDf9y
-	 fcM7Zqx0jRNJyNBiSKoHlughhRWtWXDOx65oUifnieU09bd3vjPGC0kunoZlnOtfkZq02
-	 qBKaJ1TILeGhN5HuKQQ16tEsvRTAgFK+rivMvg82lpC1xTTYzsBNZNz0Ppu5NyeYXBW20
-	 kalP+6XPiSCZLBcOXcABaA2vop8yBSdBGOl3XHin1IMHH/n9lV6ROJgikAfG6Nsk759K6
-	 uD3bApo4K+04HN8lqX8V3SV/nJWD/Jhgu8f8ULHWZ5j/5qrrjdYv1mL2pBa43rkf9Dw==
+	b=4N5qE968sNBtlQb37z+MkUwfiYe7qR+VkTA7sF2D5jRfin6jVqtu+XHJ4+V7xYsXBqqf
+	 STp+I+04xPbXUmXGIUVZHCRxRAqLRxfr7xyH/xE/5M765Q+3tK9Q7AQH/9ouo6h9Y4Rnu
+	 FuQjDHgD8bxXDarZY8/XpNgN2XoJqlymbD5Y1kLk0b1OD2mQcgLyGWo1lh5OWrF/Ibvae
+	 XX/iRLWxbY1T4NYO6hIpOp9KHE/+33sCZ80EnnlYlMOnONzaLaTd6dYN+dc8ag4tIgzuL
+	 EqxcmvoV7CeL8X7Q4hkMvrWRUjNwLaPwEIg8t5qNmkb937d9kL3P/cXD19BeL18lZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2onWZ3Jx8BNpDrSzolR33S3hIffCGIBNZ/0I8AM+ZZ4=;
-	b=Nt120FNq0nhjutiYmZN/fTA7+npamJ8prIGXZ2NwzbyvDE9FUSyHbO7HVEWgLr8ljhz7
-	 FVzZg146Zkjl0c7yetQisw0lFY8Ofuf5Cg8aT+2oOkuff3/6JUDZE0eEdz35HCFKajg53
-	 djh7agZLksCjRhX7uwrLqAV8k8E5rVJnq0zs2l+oUFbCnHxnaR6lDKP7tRVEObf37roTl
-	 daS3Dtq/etZ/j7UvCyvKAcfMG3Ez15OxmCPIjOAIBCfycreE+lrvV6FSbbh9zdyclSJoC
-	 yrq2FWcFAKHjxTgKX+zPtu+gj3SmZeq7e9iP7eB/Di6+3wxFo8NgMKt87FxfS9LJ38g==
+	bh=tQIcLfwXuSlpjOO8SsVlnaIRatzbBZSWt/b9BQL8/TA=;
+	b=ruBlE4Aph7HllbaykS1k6O32HFIQSXCHx7RNKs4cUwZ3g5wCLgMpTGvj7gNHFiarzfzw
+	 SAIT6A7taRsKuU4OmGrC5jZqQIJZLtSX8PUMjiPEH0a6r5kzmQLodWwhEcJGzEUbwLp3A
+	 UGqHObqM0O+BMKjCQo0dBWS3DNY5FXumPZ2tXUTdDV+Lskm0sGGCTIZSw35CFJYPcutHn
+	 3VQSr/rhLSYIVBRJLZSv+WfZO5L2t4fStTnakNuqi2ZO2xCZRHy9RWdu9TrRYv/ZxqdJg
+	 1k4YHEf6GdXc3fIZQUTUvQC6BcMKTny+V5GQEkeLC8gGMU1HcWnw+YYRcmFSpHZSLHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQ7T2qBG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlB4qu4q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DF1606B5A4;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431C1606B5A9;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQ7T2qBG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F38B1F01574;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlB4qu4q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838531F01801;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=2onWZ3Jx8BNpDrSzolR33S3hIffCGIBNZ/0I8AM+ZZ4=;
+	bh=tQIcLfwXuSlpjOO8SsVlnaIRatzbBZSWt/b9BQL8/TA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XQ7T2qBGuJCG9ZwM2Xf7dW+Z/rgFHHh/nWI104Kqn358Gl2T3sBsDu2WrIYLb8s6I
-	 8DPLBqoDBfRjDs2BJvp+AuPkfYCuRMBuIv1MXO8iFQHSlSU6dY/0QgwJmsyDUCpYvW
-	 SuTk2dHdVQC4KTvzf/M/YTTL1UKzQgdfvadxOvf01NTVcexQbU/OuZxWvCnfy6++gy
-	 3gJoaAGhQabJjmBJAL4IKwsllZ+DqX158H/BfgkWyaN1S4yiBLJc4dsJwgmkkwt27v
-	 SV701nZ5eiuuBnNUTRRwXLbNACp5qAweJK7Lt5qadLm8Gh68G5+n+XA5l6WzTmL1Sp
-	 QaDVeN/GDJqgQ==
+	b=OlB4qu4qZ6g49f/G59SuX7bSClWfYaXltx/gfIEzBc/o4x1TlCSGm7TVTpeWUpCTm
+	 /YP3A4ldRXdL73kw+FbJHHAa/kYk8XDcHFTd06pF6dAytUKkT0H8yTIHGuRVIhH7sz
+	 WcCXDbf0Bdr+q5Ylr+O6EthI5VpeC7dWtqsJL4g21U9i3BNMW4hohFpQL56JTt6ZXa
+	 FvqQEYu7CzbbRUK+mLDUGpyb8PLf+QYxZmSXb4QwuF3uFZmd1MmvPb+rLtjvmN9YCo
+	 1lSgAg1/7J2griKL1AXp/hS4zPElanNcx6TmS0eAzj43IQH4s2uwtb+vFkgwVe6zt9
+	 766BY6o5nVQaQ==
 Date: Mon, 14 Dec 2026 10:07:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, David Lechner <dlechner@baylibre.com>, stable@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>
-Subject: Re: [PATCH v2] iio: light: st_uvis25: allocate trigger before
- request_irq
-Message-ID: <20261214-chimera-of-mysterious-atheism-9ebb29@quoll>
-References: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+Cc: Jochen Friedrich <jochen@scram.de>, stable@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	Andi Shyti <andi.shyti@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: cpm: request the IRQ after mapping the registers
+Message-ID: <20261214-dolphin-of-subtle-glee-04135d@quoll>
+References: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,22 +59,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+In-Reply-To: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:42 +0800, Yuanfu Xie wrote:
-> The interrupt thread can run as soon as request_threaded_irq() returns
-> and dereferences hw->trig, which is allocated later.  Allocate the
-> trigger first.
+On Sun, 13 Dec 2026 16:21:25 +0800, Yuanfu Xie wrote:
+> cpm_i2c_setup() enables the interrupt before cpm->i2c_reg is assigned,
+> and the handler dereferences that pointer.  Move request_irq() after
+> the register setup.
 > 
-> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
+> Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Allocate the trigger before requesting the IRQ.
+> Request the I2C interrupt after the register mappings are initialized.
 > ---
->  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+>  1 file changed, 9 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
