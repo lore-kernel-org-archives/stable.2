@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239274;
-	b=dKF/qBr7oktLT/Y9MPlJtdzZ89tlcMw3BT81XuvPy8LLr4+udWbIlJnzwfuWfBReea91
-	 jhAOxKM0MIpCKfKIXiSHCf5ijwyzVfdKwTx1mHF2+dT+EnlrW1wZNjR1yiaVdmee2WLPl
-	 A0SpGVaoTHTsxKGg+JOqdYrDipWXpYYXtOYruswZBAeLguhsZgxwqQoW8IPQcDVsH3vkh
-	 cRpdEh1Q2+qH/uOVTi+M4lL48nHvtMQJmooGBhi3/uiN5oE8zlGUjanmVKbzh+hzzutcB
-	 ebTYJ/e+Y/DPtSHtvfZUrldi3VpBL11ZZbRyD2nDbGawgjSCRFrGRL92pL+G2cl7CPQ==
+	t=1797239275;
+	b=kk1FjvxB7PUTk/x6LmYJo2HUMDNqF06+ABTULrpBtavjUsN0f5/XLvdPswpSbOmPmSpo
+	 qaOkhAdRUWgKFNeQd12wVdkM6Gcv76dJ2oQtzPb0Mx7PvesNlaW0lUXE1XZ8wFJXLP5el
+	 gT89evMllggbv+xi+upjsJlnEfXJk4g030X4ecLPZOLaerI3yWY6SFyk9kBr29+sz4R8D
+	 2eArsV5QIo3bdAu6613rdaJTUpsmb2cs9c9W7KHtPphH/Z84qFgk3A7359g2/HAJWlaeI
+	 lONMOoJflXkkfmXul5pYLWAq6gSAyV2iNN7vEzR4dd75r5A2l42N5t/ZIISzezkK+4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zJaTKqnQyjFQk/9efbQgJdgILz3IO0q1Ewneb0QzfXo=;
-	b=KCVRv1n7aGxK4QOUspYw0vp6qk6mbVSFzzwgx3QlpxkyW3HYl0uX7Rf32kUh3VZ6L6Qc
-	 ZgSf79lofZgc4zb4IH9mUsfXzD4RdRDuntI6hGVRd7ArZvlxoIZdIOTwfLPPJvdbFYRdH
-	 aTfkHc+LKzLLtmA4Fg5B96uVlDumYvIJtuXxIyOoLJDeuKk+M7CgdG9DwM/IQwySPbNua
-	 c5gf4Z6HnTZyEjV6GQY7wQvljztTryQgUYq0hyBceLoB58/qhEsIvmbPfaEaaPH3TQyXa
-	 c3xzJNArN7hXU3kFvCKWOa1ri5HHIegxUH0iWDo/ceM+OLZaWF4aDPlXxjkUsZq3B9A==
+	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
+	b=pMDPQXbDYXTtLX5dOvlEF/XC/S2K+vvd72wFNNZOkimafXLt0UrbhjsnJj2agUVh7tk/
+	 Ki71AKRUDbgQTH/VAv/NIQMxJnUx+c3my5iShfnp+9jAPLINYNfoMbuF+Fm217RX0Vwx8
+	 nmq16LhG1VlQ1M/CNyWbPjPhWkF4gjC4nnuYl4eMSqXZxxfznDVXVNbmFfB46lEZ7FuOl
+	 67/mE+5IOQiVOhT6YOExqCP9+eTAaVhBTUbirgdKJd9gHisQO0kdP6yE1dEtRkn6rrUgo
+	 VPiyW3elU3C9YCYNUAipcGpcdf/hYkaD6ni7MMR1342Yrly98o1abbDg6pUt6JwB79g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c25XKoH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB4D60A6F57;
-	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238E5606DF2E;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c25XKoH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A3B61F01812;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFB91F01801;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239274;
-	bh=zJaTKqnQyjFQk/9efbQgJdgILz3IO0q1Ewneb0QzfXo=;
+	s=k20260515; t=1797239275;
+	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c25XKoH+bWhWIVMtf8JMVv7JSnJxO6pD0n0fQo1TZUnOq3IDMOeSMGwgh/NR6BNbe
-	 IoO+OKKiI07LIMUnyfmiimH+BQNwVIX1G4I0DOwsDGdbVYGT0oWZGc65es++mym4mg
-	 8f4DV3U3gmM03bDo10JP1LBLVUKPy/ih+U7UWprhjE2ZxM6F51teFJaRsm2pS3CZVb
-	 9ZwuNOY2iry2q5Yk1VCkDCDb7vorQEgOIamVlubRIOJiTeolud+taX7R55RRsQ6r5F
-	 AqLl24pJiXdOXX53u63AHCZvigqeo3SCMdHrx7fPBN3QKlFY8Z+t2IakGhBEGd4o+b
-	 kfeqp5VjkWSbQ==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=NzHYSSLI1mRvXfkMaiubgyVl+Pwlm0M4ZsAW7zoatfdc6Ql5sJt6IO59t31H6Y1yM
+	 6tqTc6R+IHnevANpPx7mhUgzO4Z9YUK/3U3UXyWvWupkOGtBzRbO+w9vC6SQYXqHj1
+	 R45cXy0otgtZ4gEXMmb9eQ6kD/k0L9xhH0CTyPXxeAQ38jWcdfb4zt4Lb9MD66q8wS
+	 Ns8GWEXByJDiZU6Glw2/CNdN+ji9zXjCzdNwMOc5345XFewpJes8gu5F7/PYsVEUP9
+	 Hv58YJvDWDJEYwxVml2brFO2KbREbHdnmexDCWT16hIvRI0oAHNBbmWFeAtC8BqSH8
+	 H5HHNWc4B8l1w==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Vignesh Raghavendra <vigneshr@ti.com>, 
-	linux-kernel@vger.kernel.org, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	linux-mtd@lists.infradead.org, Richard Weinberger <richard@nod.at>
-Subject: Re: [PATCH] mtd: spear_smi: initialize the wait queue before
+Cc: Andy Shevchenko <andy@kernel.org>, Nancy Yuen <yuenn@google.com>, 
+	openbmc@lists.ozlabs.org, Patrick Venture <venture@google.com>, 
+	linux-kernel@vger.kernel.org, Tomer Maimon <tmaimon77@gmail.com>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+	Benjamin Fair <benjaminfair@google.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, David Lechner <dlechner@baylibre.com>
+Subject: Re: [PATCH v2] iio: adc: npcm: initialize wait queue before
  requesting the IRQ
-Message-ID: <20261214-spry-horse-of-opportunity-e8cbd0@quoll>
-References: <20261213143701.1154661-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-gay-meticulous-stork-214753@quoll>
+References: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,34 +64,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213143701.1154661-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 22:37:01 +0800, Yuanfu Xie wrote:
-> devm_request_irq() starts the interrupt before cmd_complete is
-> initialized, so a pending SMI interrupt left by the bootloader runs
-> spear_smi_int_handler() and wakes an all-zero wait queue.  Initialize
-> the mutex, wait queue and hardware before requesting the IRQ.
+On Sun, 13 Dec 2026 16:21:32 +0800, Yuanfu Xie wrote:
+> The wait queue is initialized after the IRQ is requested, so the handler
+> can wait on it before it exists.  Move init_waitqueue_head() next to
+> mutex_init() at the top of probe.
 > 
-> Fixes: f18dbbb1bfe0 ("mtd: ST SPEAr: Add SMI driver for serial NOR flash")
+> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on an x86_64 v7.3 KASAN+LOCKDEP guest with a synthetic SMI device
-> (MMIO page + virtual IRQ) and the unmodified driver built out-of-tree:
-> a pending SMI interrupt in the probe window crashed 3/3; this patch
-> completed the same probe 2/2 with no report.
-> 
-> Crash signature observed in the window (full log in the private report):
-> 
->   BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->   Read of size 8 at addr 0000000000000000 by task swapper/1/0
->   __wake_up_common+0x62/0x110
->   __wake_up+0x36/0x60
->   spear_smi_int_handler+0x6e/0x80 [spear_smi]
->   Kernel panic - not syncing: Fatal exception in interrupt
->  drivers/mtd/devices/spear_smi.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+> Initialize the wait queue together with the mutex before requesting the IRQ.
+> ---
+>  drivers/iio/adc/npcm_adc.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
