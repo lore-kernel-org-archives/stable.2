@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271966;
-	b=4vK1YY0odAn8ffFqW0MlHbPtiKwVqveoLziBu2DwNki7gjUOsvTrDAioZ9f9X6jUJ+Wg
-	 VFs2MzxJGsopZi6H2x9Fv+xngUzavdAQhGZNm6GnQPqx3+JNfP8RF2XdRjsyZj8OaLYmX
-	 9GDsUEh9rTZ+1GDiE6fhS9d2401J9Es18QQWCZSh3gOZTghgUEeHaxBdashbMQ2f+Z8m7
-	 oaPVHP0kWhqYTaU0JIaBOvGsWESrI3LORqi+8iT58bheijOYyc4fQ3i/lNdBj+zTkc1e6
-	 Qx2xn0XBAkSeCvAHD+SYS7s779vgluqwKx5iDWpP5ut0O3Wu+el22Y+IkqKS8eUgPxA==
+	t=1797271973;
+	b=DKuIL4ivdh3BXxqjvjVlutQv3OMrBs43s9iZgVViq4yI/szNkm21CYhN4UgrMdOISP4G
+	 4jk0fAmjuDZ3CXawwBM0y+gTt6CnIZwJsA7lirZOLA4PeTHPvGrlLIrsTC2WuDRWxyZ8S
+	 VPvCFBABsuBGWb12pANAbHOAv7ygcR/+SR/Z9aVVyxxB47K7NolSSg4DACEWKDgc6+m34
+	 CIPoEJyJUvwyHPJLx5LdC4ogFOqKek+IHGjUeMGPYN7MLX+UnbuJJi0JFBzORiw0/wn+t
+	 LGKUqeX+UmeydfS2Ru0vsfkLzFSMpcowXzXqONnfM+zuUTOok/JEdEfrN+tVlKvrxag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-	b=c8pYyd+O4hcHRfHE2PwehIxtRClUUQoNNjYdEuTZN/zuPFArIajhnPr1hgirQXOzpZG/
-	 eaykjJq5YCduz1BucZBpKDlXBBAeOLyCwA5HL1RzlinAvHl8d0MAWApeN420yfwmRz9s7
-	 85jkkYCqCeYThoJF/G2MbXDX1Y4UxHpzE6jYHS1MwGGHhGe7UsafHIGq5t3DjhzbV5Kaa
-	 FR/rbcqUQwIyiW8CtlI7ykcbnqzECRuOgiczg8oPQ7ws7FB+ttiXpPbmI20EXteRGS2eF
-	 TOpCPqCaycYGh9Jg2s7wANfGn7WhpynyVPGvhdCTL3m1AJ9SCUCPTdSW3WUgw16/QDQ==
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
+	b=egLg9N2iNJhcT+yqEAbHiE2ctRHTHoD5Z0GZeiBdmtO4C7OzcBvxefCwaS9d5Z1fdhoS
+	 Rq94ia7W4iUFoEOPEF3aJOfLvg57vi/85/uYUe3UIObnHZVvjqVGzNlGWM0W31hRQFIlm
+	 ulA0dm7hjycJIe1gV/1LmKMw4a5KZj7h5GQXhZSyYnvYAL97ypKA1gDmJmUHSVqQo/uGv
+	 AZz7xbTwPSys2atODE5pYgghi8lGkBpnx/CX3EKpTpz4INKVah/pSn9xjhwH2bTI3qCEs
+	 +AiX96ITAncmAz8B9KEs/6YdQbyaTu6RGiedIYLvdacC9tmgzQDUGyGiobvDvGBbqow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmo1C91z;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396D1606A321
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396D1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30381606A321
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30381606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71c17d920f9so2558850eaf.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmo1C91z
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38355b03cb8so4602212eec.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271965; x=1797876765; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-        b=O31N4gxGoPNh2P44+PwDIjfuhRiVE+x1jaw6SNMLPpQlqZjm1c5aKMGHW3a+awa5ss
-         rutUVQTHAI6CaCqd8zu3/5OIrrY0liyAVJxDag4bNwgJa7cWMI/k2rifb/WF56JDFpHP
-         +6gXR11d9pGqGQspOFuSfplmEf3+SGZCq73oNj17PBDrdCOBuuKGicQNRLiMpn9VSssS
-         8uLXP+O+lmkSmIgJ4yzgiPWIexnN1hYQVYBFtyUBILPG+iZRDmywDw221lcYWZepELML
-         PZqhn5wnolsJzSDQ9pxKBD74JH9ZeHrSn7497VH+lOidovm12FGO27noB+JO/gjSiX51
-         H9dg==
+        d=google.com; s=20260707; t=1797271972; x=1797876772; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
+        b=dmo1C91zmITYh9JQ3CxAzJl21b9VCS15pT+PABAxrUEMITyBPjlM9zbgWJqhz60M+g
+         st5aA1QrYjjr0lE0Up8IZOB+24eoJUxcBD++CQn9Kkvg2YTTCQ6WMbpt7KDRvR0d1o4d
+         sJPZice4RSWqQo3kzGUPLI6J5xDkdLlvBalut8AkWzhfQIfJ36f+oKazTOmcBd7zF2nv
+         Ebem2maZbnYWUhW7pz0nCjI367Z9dKh3m7vC6WGICH6BZw89VGodQU9Va4nCgc0zgXrR
+         GpqsbHaLqx5BfL1UX88Ulu8hy03XPWvlKUURrSfHPydJonCHXPdkPQVSR2ja0PAtzkur
+         OSQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271965; x=1797876765;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-        b=LaMVn6tPj9CFoYxGgGzlfEZD2eBVk5dD8vPxEsuUp51SvwkckutkfTHlnqghaP1Zvj
-         iFbUCis+YylF/6Hrn1vlVbaxe63LbhzJu+haUlJtnRc3d7o6gMmKbFfH43w4W2jZrEr2
-         jdbA1WxvanrMkYfw1DYtoDXbKFxPP0zKkA0mJPCH2Ejc5rL7RORV6pTrXenxlM5XRG+I
-         Ox5gAQU9JTwU0H8hRCBcMkz9DFV6M16CPagVjal2YBL2/nd1zweGIfOI5ollGqRKAgVK
-         Us4Il/oo4Tjm5Xuu93KAi0Yk0kJWb8OR2XlB2cG5ZNF0jTf6Tei9CU4apIKqqTfjswYR
-         Wfng==
-X-Forwarded-Encrypted: i=1; AL+hErH4HtyxqpeqnT9kIQx56NY8/pYWgBfQrTHU5tiNo92fqBMpGLEZF9Jw41V3HiuFLIfadfy3KA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82SIeyf7I8TMqwdATvtRRpZVZviljiII5d4tE4cxiIT3ueqEHD
-	WgiXM1jpoI3GmiWrqmwxzya080ZICcXtUBF29azPu/yYpAargUngjcvqmguxaP6M4r7rgp6sniK
-	5kTxQvBgKSQ==
-X-Received: from otu9-n1.prod.google.com ([2002:a05:6830:65c9:10b0:864:4e6:2840])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:16a4:b0:71c:2189:a83
- with SMTP id 006d021491bc7-71c62364c0dmr6957560eaf.31.1797271964885; Mon, 14
- Dec 2026 10:12:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:39 -0800
+        d=1e100.net; s=20260707; t=1797271972; x=1797876772;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ypxEU7q3N+llZNGEkIo2jSk1jL7jNl8304m857mCeH0=;
+        b=vII74JmzDgyMx+r/wr4UC9g/bndRiUuB910k2QFafKK3lOqwkTqEq1/Ttu7QX+q0AU
+         DUf0vdEH6Sda2/Mw5zo/sZSZy2LsFUYjw+aMlCG7dVdwjYV6tViZPxVwVEcLgywsw6bv
+         ZkZgU6U/Z9fhGjsQHFvQss+L5fmGeNVp9M+BKTq8k1FGiz2pjKzNycKflF3xJvhbZ9mN
+         lU4cwByYGAlAPRURpotJ3PGvyvk2nCH3ajAc4rbrIMlETNRgmz8R8D3GmejwWM2rgz+y
+         M1jTIFaGmhpKZOhrcZ/H4YfiwWk/One/CC415/KbeTWBsb6SVenxbB3Rxp91bBoDQXe3
+         QMbg==
+X-Forwarded-Encrypted: i=1; AL+hErG4aImvptnH9SDk+yUzk+mmjsPDUmnj+NrYaHlfbkb58IKGSdcDt5C3J78dXcctmdKA/rf1WvA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBF4AGuqB4RpG3gYwSBhctnLuBsQPpB96QlVREhNinxVhMgHCI
+	tS1pQO8eJ8Q52AwpB5Xunv9cSOywYVp4eiZ31wJgh0noVtRroOyX/UTMKCJL6qQCV0j3yRhuC2T
+	GMex97DZmqA==
+X-Received: from dyrp13.prod.google.com ([2002:a05:693c:69cd:b0:389:ae47:750b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6115:b0:389:aca9:1cb8
+ with SMTP id 5a478bee46e88-389fc96b18emr8052978eec.28.1797271971657; Mon, 14
+ Dec 2026 10:12:51 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:45 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,64 +77,284 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181239.526934-1-irogers@google.com>
-Subject: [PATCH wireless] wifi: nxpwifi: Fix out-of-bounds read in nxpwifi_get_coalesce_pkt_type()
+Message-ID: <20261214181245.527551-1-irogers@google.com>
+Subject: [PATCH net] hinic: Fix out-of-bounds read in hinic_get_link_ksettings()
 From: Ian Rogers <irogers@google.com>
-To: Jeff Chen <jeff.chen_1@nxp.com>, Johannes Berg <johannes@sipsolutions.net>
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+To: Cai Huoqing <cai.huoqing@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-nxpwifi_fill_coalesce_rule_info() allocates a 5-byte stack buffer
-`u8 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ + 1]` (where
-`NXPWIFI_COALESCE_MAX_BYTESEQ` is 4): bytes 0..3 hold the coalesce
-pattern bytes and byte 4 holds `valid_byte_cnt` (0..4).
+hinic_get_link_ksettings() builds link mode bitmasks in the 8-byte `u64`
+fields `settings.supported` and `settings.advertising` of `struct
+cmd_link_settings`, and then passes them to linkmode_copy():
 
-nxpwifi_get_coalesce_pkt_type() passes `byte_seq` to
-is_broadcast_ether_addr(), which reads 6 bytes (ETH_ALEN) =E2=80=94 perform=
-ing
-a 1-byte out-of-bounds stack read past `byte_seq[4]` =E2=80=94 and can neve=
-r
-return true because `byte_seq[4]` is at most 4 rather than 0xff.
+    linkmode_copy(link_ksettings->link_modes.supported,
+                  (unsigned long *)&settings.supported);
+    linkmode_copy(link_ksettings->link_modes.advertising,
+                  (unsigned long *)&settings.advertising);
 
-Compare the 4 pattern bytes against `\xff\xff\xff\xff` and check
-`byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4`, matching the multicast
-checks right below it and the original mwifiex implementation.
+Because `__ETHTOOL_LINK_MODE_MASK_NBITS` exceeds 64 bits (currently 125
+bits = 16 bytes), linkmode_copy() reads 8 bytes out of bounds past each
+`u64`:
+- `supported[64..124]` is populated from `settings.advertising`,
+- `advertising[64..124]` is populated from `settings.speed`,
+  `settings.duplex`, `settings.port`, `settings.autoneg`, and struct
+  tail padding, reporting bogus high link-mode bits to userspace, and
+- copying `settings.advertising` overwrites the `Autoneg` bit that
+  hinic_get_link_ksettings() set earlier directly in
+  `link_ksettings->link_modes.advertising`.
 
-Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
+In addition, the `ETHTOOL_ADD_*_SPEED_LINK_MODE` macros shifted `1UL` by
+link mode bits such as `ETHTOOL_LINK_MODE_100000baseKR4_Full_BIT` (36),
+which overflows `unsigned long` on 32-bit architectures.
+
+Remove the intermediate `struct cmd_link_settings` and legacy bitmask
+macros and populate `link_ksettings->link_modes.{supported,advertising}`
+and `link_ksettings->base.port` directly using linkmode_set_bit() and
+ethtool_link_ksettings_add_link_mode(). Also fix the exposed `Autoneg`
+link mode reporting so `Autoneg` is set in `supported` when
+`port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED` and in `advertising`
+when `port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE` (matching
+hinic3_get_link_settings() and the ethtool link-mode contract).
+
+This issue was discovered by GCC 15.2's -Warray-bounds=2 warning on an
+x86_64 allyesconfig build (audited with AI assistance). Huawei HiNIC
+hardware is not available, so it was reproduced and tested in QEMU
+(x86_64 + KASAN/UBSAN) via a temporary KUnit harness with mocked
+firmware getters calling hinic_get_link_ksettings(): before the patch,
+linkmode_copy() populated bogus bits (e.g. bits 74, 77, 83) in
+supported/advertising[64..124] from adjacent struct fields and clobbered
+Autoneg; after the patch, bits 64..124 are all zero and Autoneg is set
+in supported when autoneg_cap is supported and in advertising only when
+autoneg_state is active, with zero KASAN/UBSAN errors (no kernel
+selftests cover this driver path).
+
+Fixes: 01f2b3dac8c4 ("hinic: add link_ksettings ethtool_ops support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by GCC 15.2 (-Warray-bounds=3D2) on an x86_64 allyesconfig build;
 Gemini helped audit the warning and draft the patch.
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling nxpwifi_fill_coalesce_rule_info() with a 4-byte 0xff broadcast
-pattern: before the patch, KASAN reported a stack-out-of-bounds Read of
-size 2 at offset 36 in the 5-byte stack object 'byte_seq' and the call
-failed with -EOPNOTSUPP (pkt_type=3D0); after the patch, it returns 0 with
-pkt_type=3DPACKET_TYPE_BROADCAST and zero KASAN/UBSAN errors.
+ .../net/ethernet/huawei/hinic/hinic_ethtool.c | 112 ++++++++----------
+ 1 file changed, 52 insertions(+), 60 deletions(-)
 
- drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wire=
-less/nxp/nxpwifi/cfg80211.c
-index e42f0f9b61dd..61a4bf1e6c14 100644
---- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-@@ -2970,7 +2970,8 @@ static int nxpwifi_get_coalesce_pkt_type(u8 *byte_seq=
-)
- 	if ((byte_seq[0] & 0x01) &&
- 	    byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 1)
- 		return PACKET_TYPE_UNICAST;
--	else if (is_broadcast_ether_addr(byte_seq))
-+	else if (!memcmp(byte_seq, "\xff\xff\xff\xff", 4) &&
-+		 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4)
- 		return PACKET_TYPE_BROADCAST;
- 	else if ((!memcmp(byte_seq, "\x33\x33", 2) &&
- 		  byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 2) ||
---=20
+diff --git a/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c b/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
+index f75e8563f23a..995f823309c5 100644
+--- a/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_ethtool.c
+@@ -39,17 +39,6 @@
+ #define GET_SUPPORTED_MODE	0
+ #define GET_ADVERTISED_MODE	1
+ 
+-#define ETHTOOL_ADD_SUPPORTED_SPEED_LINK_MODE(ecmd, mode)	\
+-		((ecmd)->supported |=	\
+-		(1UL << hw_to_ethtool_link_mode_table[mode].link_mode_bit))
+-#define ETHTOOL_ADD_ADVERTISED_SPEED_LINK_MODE(ecmd, mode)	\
+-		((ecmd)->advertising |=	\
+-		(1UL << hw_to_ethtool_link_mode_table[mode].link_mode_bit))
+-#define ETHTOOL_ADD_SUPPORTED_LINK_MODE(ecmd, mode)	\
+-				((ecmd)->supported |= SUPPORTED_##mode)
+-#define ETHTOOL_ADD_ADVERTISED_LINK_MODE(ecmd, mode)	\
+-				((ecmd)->advertising |= ADVERTISED_##mode)
+-
+ #define COALESCE_PENDING_LIMIT_UNIT	8
+ #define	COALESCE_TIMER_CFG_UNIT		9
+ #define COALESCE_ALL_QUEUE		0xFFFF
+@@ -62,16 +51,6 @@ struct hw2ethtool_link_mode {
+ 	enum hinic_link_mode hw_link_mode;
+ };
+ 
+-struct cmd_link_settings {
+-	u64	supported;
+-	u64	advertising;
+-
+-	u32	speed;
+-	u8	duplex;
+-	u8	port;
+-	u8	autoneg;
+-};
+-
+ static u32 hw_to_ethtool_speed[LINK_SPEED_LEVELS] = {
+ 	SPEED_10, SPEED_100,
+ 	SPEED_1000, SPEED_10000,
+@@ -193,61 +172,69 @@ static int hinic_get_link_mode_index(enum hinic_link_mode link_mode)
+ 	return i;
+ }
+ 
+-static void hinic_add_ethtool_link_mode(struct cmd_link_settings *link_settings,
++static void hinic_add_ethtool_link_mode(struct ethtool_link_ksettings *ksettings,
+ 					enum hinic_link_mode hw_link_mode,
+ 					u32 name)
+ {
+ 	enum hinic_link_mode link_mode;
++	unsigned long *dst;
+ 	int idx = 0;
+ 
++	dst = (name == GET_SUPPORTED_MODE) ? ksettings->link_modes.supported :
++					     ksettings->link_modes.advertising;
++
+ 	for (link_mode = 0; link_mode < HINIC_LINK_MODE_NUMBERS; link_mode++) {
+ 		if (hw_link_mode & ((u32)1 << link_mode)) {
+ 			idx = hinic_get_link_mode_index(link_mode);
+ 			if (idx >= HINIC_LINK_MODE_NUMBERS)
+ 				continue;
+ 
+-			if (name == GET_SUPPORTED_MODE)
+-				ETHTOOL_ADD_SUPPORTED_SPEED_LINK_MODE
+-					(link_settings, idx);
+-			else
+-				ETHTOOL_ADD_ADVERTISED_SPEED_LINK_MODE
+-					(link_settings, idx);
++			linkmode_set_bit(hw_to_ethtool_link_mode_table[idx].link_mode_bit,
++					 dst);
+ 		}
+ 	}
+ }
+ 
+-static void hinic_link_port_type(struct cmd_link_settings *link_settings,
++static void hinic_link_port_type(struct ethtool_link_ksettings *link_ksettings,
+ 				 enum hinic_port_type port_type)
+ {
+ 	switch (port_type) {
+ 	case HINIC_PORT_ELEC:
+ 	case HINIC_PORT_TP:
+-		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, TP);
+-		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, TP);
+-		link_settings->port = PORT_TP;
++		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
++						     TP);
++		ethtool_link_ksettings_add_link_mode(link_ksettings,
++						     advertising, TP);
++		link_ksettings->base.port = PORT_TP;
+ 		break;
+ 
+ 	case HINIC_PORT_AOC:
+ 	case HINIC_PORT_FIBRE:
+-		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, FIBRE);
+-		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, FIBRE);
+-		link_settings->port = PORT_FIBRE;
++		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
++						     FIBRE);
++		ethtool_link_ksettings_add_link_mode(link_ksettings,
++						     advertising, FIBRE);
++		link_ksettings->base.port = PORT_FIBRE;
+ 		break;
+ 
+ 	case HINIC_PORT_COPPER:
+-		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, FIBRE);
+-		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, FIBRE);
+-		link_settings->port = PORT_DA;
++		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
++						     FIBRE);
++		ethtool_link_ksettings_add_link_mode(link_ksettings,
++						     advertising, FIBRE);
++		link_ksettings->base.port = PORT_DA;
+ 		break;
+ 
+ 	case HINIC_PORT_BACKPLANE:
+-		ETHTOOL_ADD_SUPPORTED_LINK_MODE(link_settings, Backplane);
+-		ETHTOOL_ADD_ADVERTISED_LINK_MODE(link_settings, Backplane);
+-		link_settings->port = PORT_NONE;
++		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
++						     Backplane);
++		ethtool_link_ksettings_add_link_mode(link_ksettings,
++						     advertising, Backplane);
++		link_ksettings->base.port = PORT_NONE;
+ 		break;
+ 
+ 	default:
+-		link_settings->port = PORT_OTHER;
++		link_ksettings->base.port = PORT_OTHER;
+ 		break;
+ 	}
+ }
+@@ -259,7 +246,6 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
+ 	struct hinic_dev *nic_dev = netdev_priv(netdev);
+ 	struct hinic_link_mode_cmd link_mode = { 0 };
+ 	struct hinic_pause_config pause_info = { 0 };
+-	struct cmd_link_settings settings = { 0 };
+ 	enum hinic_port_link_state link_state;
+ 	struct hinic_port_cap port_cap;
+ 	int err;
+@@ -275,8 +261,7 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
+ 	if (err)
+ 		return err;
+ 
+-	hinic_link_port_type(&settings, port_cap.port_type);
+-	link_ksettings->base.port = settings.port;
++	hinic_link_port_type(link_ksettings, port_cap.port_type);
+ 
+ 	err = hinic_port_link_state(nic_dev, &link_state);
+ 	if (err)
+@@ -289,43 +274,50 @@ static int hinic_get_link_ksettings(struct net_device *netdev,
+ 			DUPLEX_FULL : DUPLEX_HALF;
+ 	}
+ 
+-	if (!!(port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED))
++	if (port_cap.autoneg_cap & HINIC_AUTONEG_SUPPORTED)
+ 		ethtool_link_ksettings_add_link_mode(link_ksettings,
+-						     advertising, Autoneg);
++						     supported, Autoneg);
+ 
+-	if (port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE)
++	if (port_cap.autoneg_state == HINIC_AUTONEG_ACTIVE) {
+ 		link_ksettings->base.autoneg = AUTONEG_ENABLE;
++		ethtool_link_ksettings_add_link_mode(link_ksettings,
++						     advertising, Autoneg);
++	}
+ 
+ 	err = hinic_get_link_mode(nic_dev->hwdev, &link_mode);
+ 	if (err || link_mode.supported == HINIC_SUPPORTED_UNKNOWN ||
+ 	    link_mode.advertised == HINIC_SUPPORTED_UNKNOWN)
+ 		return -EIO;
+ 
+-	hinic_add_ethtool_link_mode(&settings, link_mode.supported,
++	hinic_add_ethtool_link_mode(link_ksettings, link_mode.supported,
+ 				    GET_SUPPORTED_MODE);
+-	hinic_add_ethtool_link_mode(&settings, link_mode.advertised,
++	hinic_add_ethtool_link_mode(link_ksettings, link_mode.advertised,
+ 				    GET_ADVERTISED_MODE);
+ 
+ 	if (!HINIC_IS_VF(nic_dev->hwdev->hwif)) {
+ 		err = hinic_get_hw_pause_info(nic_dev->hwdev, &pause_info);
+ 		if (err)
+ 			return err;
+-		ETHTOOL_ADD_SUPPORTED_LINK_MODE(&settings, Pause);
++		ethtool_link_ksettings_add_link_mode(link_ksettings, supported,
++						     Pause);
+ 		if (pause_info.rx_pause && pause_info.tx_pause) {
+-			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Pause);
++			ethtool_link_ksettings_add_link_mode(link_ksettings,
++							     advertising,
++							     Pause);
+ 		} else if (pause_info.tx_pause) {
+-			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Asym_Pause);
++			ethtool_link_ksettings_add_link_mode(link_ksettings,
++							     advertising,
++							     Asym_Pause);
+ 		} else if (pause_info.rx_pause) {
+-			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Pause);
+-			ETHTOOL_ADD_ADVERTISED_LINK_MODE(&settings, Asym_Pause);
++			ethtool_link_ksettings_add_link_mode(link_ksettings,
++							     advertising,
++							     Pause);
++			ethtool_link_ksettings_add_link_mode(link_ksettings,
++							     advertising,
++							     Asym_Pause);
+ 		}
+ 	}
+ 
+-	linkmode_copy(link_ksettings->link_modes.supported,
+-		      (unsigned long *)&settings.supported);
+-	linkmode_copy(link_ksettings->link_modes.advertising,
+-		      (unsigned long *)&settings.advertising);
+-
+ 	return 0;
+ }
+ 
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
