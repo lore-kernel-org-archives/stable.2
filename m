@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239285;
-	b=STfX4xDVZxdLmWxGKhk84xyR79ikcUpBKgHUoQEbeQJ0g2owmbuItwk3y1cXpAYpdX/v
-	 y3FvR6vndPehyY43FTlTSDExY1fLki3uChAzYVBkYPNyXBRkn52M/wcbwg7HOGD2Mc9i5
-	 QT9I+8vdFXa+LVt21PUEZ7/SuCnY+Y6y4SG5WwdbrDRFuD8wp4Hi0jOKGpOfNgQHSN+Rb
-	 0AuVS/iKMeJxCJxEjBfg/Ql+eAsKenASjcvInJw5XCE261i/4d3mooRhfOq/yhKPaIaC1
-	 i/PBnmo7fO+ZV8NsYuJGlGv3aAOiuXXorro+dmMM2VxyLd0HrHYGRzXKmAVAuBBgqUQ==
+	b=qVOA0XalwCTLX4FG0j7xhUxu+pQkKMUAR9kZWhb0FO76YtUIxIWjjIeKgRggdTaQnxbz
+	 5QTEjssva8Ef+HGEYQig4DBWsk8YqetJeQYa+fQzd++pEqP99yozhxp4KwGKXQjW5Fm9C
+	 BaT66SPdk6+CscpMsBWZCaTNSagQ82yPvCbYgW+CJY+KZke6h6tR2j9BzkhVvw2h8Vi4/
+	 CBUfbO3u5SRZvwM7syQ72poE62MgsCDTQvkle6L+DoCuNpX4EfU/DSA14tN0pDh9h27el
+	 Rwn+/z2zUaZcoKYE5D8Vdyl9mO+XjzxUvtT7nV3cV5gQwl6vEfBGJmgfM6OeH9vdCwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
-	b=VKoEFqqz6VlxCMo7Q1U+Wjo6g/QBmF+ClMAKc/BeymubM/tEL7xX9GUYwRLfVGw9ZMVW
-	 KMc2Z4HmnpHkCed2UUcQeGxHuBvfxeoGn3XGaPaJZ8Dm8FqGC58a+BqCrZauOucytDWSc
-	 MwCYpZbFetLk2f3rXpXygMqQN0SVFnjWbSX/OeH/Icb69pmCiG4MhkJxPKoHrKY+gaE7Z
-	 O8QRYNQ20lNlvdRT1YqW9+EAu4Kani5tdN85fo5kTUxe/0uluMfxRW/2fZXX7Vff6/r8i
-	 /Zqzh9wzfTpnXEeZYFvxAhpW4yNqW2T+IKaA0TIIH5F1kM8c/IFrZZGUnszuU2kyC0A==
+	bh=xbrHkZoPS5ZR66WgkJ7NJkMHkHNdmauwzDnsMaq8mFI=;
+	b=RBa9Ba/aRO1VxpvD5BnG79c21r+1BxCWY6WstJ+5q5Q3uLW2fiAyLjc3l3TfAtb7PQkB
+	 bCnLey0pa81M0nVdNiUgdSMIlMPA8u6c2adeBDAoW65FOvee9ovTPf0bTgPNrUyV/azPQ
+	 UjlIBK1/N9/fVmAmAcBqwtLch9TD/cepu3gZ/ZnKwGjAan99oGZzlYPYfQN+njQgNYGR7
+	 NulBLtCvn90jHH8hWih1rGundj47UAwlrgY7P0dknJU9Jz8+bOMJgIjHcH9xZ5WoYWpBo
+	 svZcS9/ZnS+0rbcXnF6psLzkmJT+I1Ip3HYMItadCy0/i65pkRvozxLiwGJntld8LGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5tM2D2I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DC8607407E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D171A60A3810;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D981F01811;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5tM2D2I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAD91F01566;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
+	bh=xbrHkZoPS5ZR66WgkJ7NJkMHkHNdmauwzDnsMaq8mFI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VPLnNW95zmivwZf0h+bJAAkmI6onl1+b+47ykkxCwz7/nmJkXVvNcyMstwHCEGfZW
-	 Yt2BcjE2veJRPN8C8VdWl1PYEJJDgud9lEztTZOokRp3bC9rhbHVtB53qgXJEkF0EC
-	 b677uFx+MAvZ8itnjkpyexGRqfh61CSx8F+kQzFrEeI4JRPmro+pfuMD/rwo0vMH7m
-	 3tkQl06NP7TCxpGCSjCNDyRaESzF5V00Gp0UFA6cP7K+YIfxyH2VFzylK+VcEJr8hY
-	 +cVBy822pdTFlpSykVE0SOKWLdSt7XUCuMueSyxEzhE7N0k6y76beF8rPQOKPzUS9e
-	 HbEyqiZGu7oJA==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=i5tM2D2IChjosk6CSyJ5JpuU5ex3nlf4GmOo82B1ce7wVmloZ+dvMoRjPccOWy4KB
+	 D1Y5berzEU9k0ZZ5hcqCBK7K+QxpZmG051XYgz93ueFnyAsq8Jcue9QMuQNOPqQZ/y
+	 XHAvg/zWIcT90CQyjgj3QGALVC4Lm4wSStuCyYarHa0m6gHtzRic6d34/3Pv0iyfaQ
+	 I1M538nTvJsNOxxMtb7+ajcVsVFqfE6pVSjQTt3HQmwTQx8rnQq0AhWHSTsNYhRJnb
+	 iHmS5tA3HHTM4WePE8KapUgTleLP60mMHHph1dMV1IyDl4uS9hie6CrfHApXBdjKVU
+	 mHpHdDZ5b6odQ==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: fealnx: initialize the timers before requesting
- the interrupt
-Message-ID: <20261214-essential-gaur-from-lemuria-e052cc@quoll>
-References: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	MD Danish Anwar <danishanwar@ti.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	linux-kernel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Roger Quadros <rogerq@kernel.org>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: ti: icss-iep: fix NULL plat_data dereference in
+ the cap_cmp IRQ
+Message-ID: <20261214-rugged-primitive-crow-3fe2ae@quoll>
+References: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,53 +62,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152343.1716509-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:24:33 +0800, Yuanfu Xie wrote:
-> netdev_open() installs the shared interrupt handler with request_irq()
-> and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
-> before timer_setup(&np->reset_timer, ...) runs at the end of the
-> function.
+On Fri, 11 Dec 2026 23:23:42 +0800, Yuanfu Xie wrote:
+> icss_iep_probe() requests the "iep_cap_cmp" interrupt before it sets
+> iep->plat_data from device_get_match_data().  The interrupt is level
+> triggered and request_irq() enables it, so if the IEP block has a pending
+> compare or capture event, icss_iep_cap_cmp_irq() runs while iep->plat_data
+> is still NULL and dereferences it:
 > 
-> The handler must be ready from the moment request_irq() returns: on a
-> shared line another device can raise an interrupt immediately.  If
-> intr_handler() then exhausts its work budget, it calls
-> add_timer(&np->reset_timer) on the zero-initialized timer.  With
-> CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
-> assert_init warning and is faked up with stub_timer; without it,
-> __mod_timer() silently drops the timer, so the "too much work" recovery
-> never restarts the queue.
+>     BUG: KASAN: null-ptr-deref in icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+>     Read of size 4 at addr 000000000000003c by task insmod/79
+>     Call Trace:
+>      <IRQ>
+>      icss_iep_cap_cmp_irq+0x3e/0x100 [icss_iep]
+>      __handle_irq_event_percpu+0x115/0x430
+>      handle_irq_event+0x59/0xc0
+>      handle_fasteoi_irq+0x15f/0x3d0
+>      common_interrupt+0x79/0x90
+>      </IRQ>
+>     BUG: kernel NULL pointer dereference, address: 000000000000003c
+>     Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Move both timer_setup() calls and reset_timer_armed = 0 before
-> request_irq().
+> Assign iep->plat_data before requesting the interrupt.
 > 
-> Found by a static analysis of initialization order in network drivers.
+> Found by static analysis of probe() ordering and validated by injecting
+> the interrupt on a QEMU guest with the unmodified driver.
 > 
-> Trace (v7.3, handler invoked in the getlinkstatus() window):
-> 
->  ODEBUG: assert_init not available (active state 0) object type: timer_list
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
->  Call Trace:
->   <TASK>
->   debug_object_assert_init
->   __mod_timer
->   intr_handler
->   </TASK>
-> 
-> Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
+> Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/fealnx.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
-> module that calls the unmodified netdev_open() and invokes its registered
-> handler inside the getlinkstatus() window: before this change the log shows
-> ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
-> the same sequence arms and runs reset_timer() normally with no report.
-> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+> Tested on v7.4-rc6 (292ac9b693fa) with KASAN + lockdep on QEMU, with
+> icss_iep built as an out-of-tree module from the tree's unmodified
+> source: with a pending compare event and the interrupt delivered while
+> probe() runs, the unpatched driver crashes with the KASAN report above in
+> 4 of 4 boots; with this change the same interrupt is delivered to the
+> handler and no crash occurs in 2 of 2 runs.  Compile-tested with W=1 and
+> default options on v7.3 (c03c1a14507d) and v7.4-rc6; checkpatch clean.
+> Reproducer available on request.
 > 
+> ---
+>  drivers/net/ethernet/ti/icssg/icss_iep.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
