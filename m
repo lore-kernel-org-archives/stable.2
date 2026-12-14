@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270580;
-	b=wXDA7xQNqalOX5oDKtnyr6Dk5XmrxuKX6nvGFQWUG8kZWPfq0MPqZJAuHzPudmCYpWag
-	 bb3GH26Q/twZwirTROOiLQeM9uR8MlErEHQsPAkGO5kysJkixXlXIlfcxVqE8wjbfrxus
-	 y9NGj6diBYmiarqXUab4OviH4jQgMUcZjfhBtssLttTloEP7yXn0S6LxFcRglhcUSyUdJ
-	 UypwogewEyEOjgUgJQLzWXV7SrZ/TS6SMSa0FavEELzAZzwwZqSCWwv3Z2Dt7fHYlo9rT
-	 AHqvS5CMaK6ZhZqYuSVw1bMSRlggau6XjdKmI1c2k0nrZtp7BLsP58JB0WtGWhXD2cQ==
+	t=1797270583;
+	b=tV3zsM2D4UHDDS2TTUD1Xi4AOuCGoaEXXswM4Md7DYNKYYhz2kjOQ3NY+ObyKCktW7F/
+	 Mm0dlpqsWmoC8ulikQtXGPvx6MPxV3TWcImqtbGUm3Di7Loa05U5dDle15QDYxIKkXWRh
+	 J6warPJ3TVgd4bUb18JVjz+VcYaD9jMuH1MRUvlM2JqkxO+jQ9Q3st182uZbGwDXUjCjD
+	 G0mOXKEsEDew9+X87zZEcsEHASwdy4uH5dLx8CjwSYgXEYRZcrTwfL/YYFNzoHVnVduW2
+	 1C7N6M3ZgxopzUjJR8A/TyhxTc3dCJEPauCc5X6JufilmQz8RlCpyIc5iqg2Xpyi/BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270583;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-	b=XqoqpvU2fzhI9C+drxI/uvB2ytDT/fN0h4/YyKPIWtkm96FvsXYY1WjZHnu91JiVxi1P
-	 1pnOyOytxdo1Mptp2l+jy1pQt8eC3gcrxnhGbgrbhgq/JODgmidUASMyEZzVzFQtSW/n0
-	 1yyRpepnLU3xAVNaD9xkhX+Nc8C5eIn5s9Nzs+9QcEarQcXbVeyyoB9LLVXZ/CrrcwDT+
-	 5Q91XCTE8D48bI+Ti0+nTNLsbshQomN6qhXNOXKlKUSa+uFFE+IYpj4HmgL7MYfqtDBy4
-	 uIN6wzP/92he2+ipAkI9gxnQfYNnjxzCCB1Ha3hMyOmXZHlMiXvyy5mv/DjDTw8UJvw==
+	 Sender:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6NRCdnywiDlXY+JVx404Szm2RvuTigRHAlMyCg4aEZw=;
+	b=yq9wRyqJvacp4fQS/dcDqvgcmTJPRkzvpJz3zmJ5+VdIhQaSx6ocOxtvbgUrLGyDKW8C
+	 T7eCzVz6R7PEQqTOGDrc8wT58sbGnjim13SNG9C5oBSh8XykYS0sr0X7WY4+k95rLOvzV
+	 vS9IQ1i08zh3AiXWz00wvJmf6qPjIuotUk1UIZGofqEkmCPLyOkWDyb6ezIR6ccHBDY8O
+	 +8Lv8ad6EfgdJhlpepfsutZ/EIL8x9miCJbFsCHK9SvBF7XB+bCYc5fDlxE09/RyUcVxN
+	 lGjHS8ovz6P9XN1dlFbsfpaSfEV1je3yFlvkLyDQCcwEUrCWuaz5Qoo5LJJdyJnQB1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci1IvRp;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNpCk+8w;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5F0606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C5F0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728A2606A321
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 728A2606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sci1IvRp
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5336a723adso468177466b.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:49:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNpCk+8w
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55ceef2408so511842466b.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:49:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270579; x=1797875379; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-        b=sci1IvRpbwDlL5LDwdtxkvrWHcRnB5NzwBBKfw+IPfzlCLvbpax82aX7U1ZUSTWOOJ
-         93TAmwB+RGMZByuYwzgIiPR2UAH5fJrS9xRvd1avvihXitvrpaDGpRMoNB7r1VDCWcuI
-         fXY/Z2KHUA5B/tL6+Cbi0m6uevE2DsP9Fw38/P07qpkdDrLMxRkcloq4L98JjJMfsjDO
-         zvmSjHy5t5NMZCafNpJH62fBJJ4Y8Fdeov5YMhSoK1zQEeiYFyhbboNt1V2coQKo7Yx1
-         AlO+Z3NJKVREH4lo4Y4j3nQPimVEdfGBBVQxFeGGC4JOOMcCfC3HMuGS+U9hNLls0KA9
-         Tbjw==
+        d=gmail.com; s=20260707; t=1797270582; x=1797875382; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6NRCdnywiDlXY+JVx404Szm2RvuTigRHAlMyCg4aEZw=;
+        b=dNpCk+8wuLFZc9bv1+vHgUnxqtc9O69L3iQedl54WwvifwAhH3Tf5RoOm0gQoGQlMD
+         Xg3vWWBPUkIAfhdoSU7fnTYm+cZyUidYV8eysepw+ky80WOl0ZKP/qT/KP8rtdCq9xKW
+         T8u4KTlhJy7ZNXe6L5KiVVF76nHCeQFMI818p0O1cLsxgU6xC7Qan/nxKRD+ln8rFTNj
+         stH/npXE0xG3c8B36TaBEitoVR+vHSRXCKZzL0/CoEtzHxJ89CarE4XwCvI47KEiiESs
+         QlOe5/AWzVcPjJhOm1BHe2FxqQzsjg8bFc8k79ZmdfjAFP/8Nd2pIw9c/UnlYHJYqCrm
+         67cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270579; x=1797875379;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:sender:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wQ35EzfU4vHOmLyDALP4otuG5kDPr9zGgAmXPleBrVg=;
-        b=BP+z51DHsujcOPQgnj+5HuyitgdGnUj9jjmldAFv5tHhALbQM2GDHYlJ+VT/drTDTe
-         VxUcUR4eCSNhDhcwLIoqTnMz19K+2eLagsQWeCrKk87iQKoyUD6m4g/hTM3joNj9HBWF
-         s1ppZYmstdqAz41xBG/yJ1zIJxV/Mj9szhXAqsf+Z4zeEAMCj6Y8w2tUvCuYFFmpqV8M
-         GYZQYfxnxWjXwGGYz1hL+9mr3gLBVbeurp2ki5uxatz6/G1K5pFPJQSnKOlGVEVuw1Sm
-         2DIWXinvzGiEIscID8gLgM9lXSc3ZITadSTW7SvWKvyDsBeH+mCme4vyrNhfogYuh7N0
-         tPqA==
-X-Forwarded-Encrypted: i=1; AL+hErE9Gep0/R6XpZZnmL8eM0vKUxeW+2Y8bW6VAw2/qizgV1zKUN49GEyAdGb94VaWqQw4to5F+l0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DimgqDBbye42OYbkc3e2mZ2n+KnJLUEoXFzT6U/ol1FooKC3J
-	/v6cIP4W6VyXNDHxQXOkyzJD3jct1X8BN5NvHDfd+/20ioieHcQqVSK/
-X-Gm-Gg: AZFdTZdZKBMP6S7vubtZ+TjKPqpo8Mi+njpwHbpADA8/DufuuejN6X7aRf6siEQ8yjQ
-	MDK5NAa8SQZhTkQYkHufD0V7MVHUG7seFzBxtXzXTDgEDovfzlA4e6hH2vZDhgs3/5fsW1hCN2B
-	nNKfU29/hV5qlKyuEMQJkBPLCoKjhMMRb6uYnGCIqPh98caf+rJlvFzZH8m1bsXwV/F6QawLPyj
-	l9S95ZFe+ZKchx4QRf9J+DzuYfJvnIby/ooH5uAB+1j0DNbm4ZdvEMTtd974DppE+vAc9Jr8fk3
-	FDrH6U+K60aDA76hQK0CCN+7YjeP35nyLbEcm8k1XNvqhdgk0FoIPUmGOz7NiqM/zlhfNewW9/n
-	7oXj3ykJEXlglFPAfMj5uKrAtxPB6BBRW2MaOK4hfcWDosBUgZKOO5oxhyGjp7yyEFqKWw2ejXh
-	dbTImW1DPa3Lnl1xPPSVcSnZSNo2XrXqGgOpDavMEsniZQBBR3gCY1eI/sd7d6motYkmGTqlKhJ
-	o3iMeTPwDHAxevShxI0MRcHWVPRIhIetYgw7MizarTa0uPppY8fLoDKwfoEdHugUKRrv5tAVJE5
-	ssyFgnZPkTSCcSot3QgV8cGJk3apeTyhrgY7
-X-Received: by 2002:a17:907:eb0e:b0:c55:f461:21f0 with SMTP id a640c23a62f3a-c55f4612bd6mr326497766b.30.1797270578733;
-        Mon, 14 Dec 2026 09:49:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797270582; x=1797875382;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6NRCdnywiDlXY+JVx404Szm2RvuTigRHAlMyCg4aEZw=;
+        b=E08WIjgX95ZJFyeQF1L7M1Zd0z1h4SsTUgqFTADHaJ6dUGEv0hUucOuHH0l0KPd/kV
+         DP5uk/7Y3LnwotRJYQPP4FyrfKJCFnsf7AR8gI6EgTLQmPqEd18PxnJLgjmvb64LLxjV
+         q0nYat0LLaVVhMjyMJPHiSF7SnssQiJoUxx3wa+vvcLQJho55IOd+7qjZ2XvNuCLaDzK
+         qKyg15rExOV1cCXavW5OUZYILmK01lhi9QjoUpDtRdQg0FdF2SjezYVUp9TMyF9YlsKN
+         icECfgW47NFUisa5U/8AwtXrj9oCqrsgiY8GsAFO2+xui+icPoIeuzr1AiRglWer73PL
+         XL0w==
+X-Forwarded-Encrypted: i=1; AL+hErEyG0A4+uto7ntvB9gulM+dArU0jH3xRuUyx/3D1JWGIJA34kAVupk6uo2l7cRa3dapJuf0lac=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vQdZaiz9H6E1Ft2jT8DSklup7D7tNLLz2zWtRWQJDQ4Oim5Ga
+	qw6WjgdSKEEDzR9fpiV0rPU5qQ+b5B0UWq3mhmEok3wD+x780EPxtEci
+X-Gm-Gg: AZFdTZehtroAoR+UV0BalcY0oS9QfMWhq9v+WNTtexosiJ0HXeYGo7xeWhWMl1PSfDn
+	uR30nnqP/dJ+d2N8J91Zwi8+7nEml3Te7GJ9cov5jytRh+Ctd2lrY9tsr123a1Iy0gmaGkNRVwn
+	Xu9zZO8KXSA8VRkgKoy/NriloPNpO8MLTpVWzyhFjkafwBTT0QoBGrrlNrENIpaVw/gZuzdpv7M
+	o/cl/I1FQown31P2zLgustdUGpnwOar3UHSRQJK4cNVhURjki6Wv357aCK2hSoYHiDy3NgSCG58
+	tz650WBtszWd4VIQ9AnpnZT31nP81WwgWZE9ppOjv21XGSn+KdU2M+bOhUsKdfh9xi8+TY+8N4Q
+	aQfQoU2hURC6Bb4zTwUBp+2KhdxvmADXIdpqI6jMmvCjT4c55LajPcZM76Iyc35b/r04AQQAmcl
+	rDDPYfO4QaM43QbRv7gOnSLXfhkeyOSXj9zimf9OxfdC0e1GVHOQkMZCv8JNWYc6iRy6wE5OW58
+	U8lRKZoNmAGT7S+m48M9eu+DvvjaJiT9+p8Cs9oGbu3ReP4SmqYBVcPnLhJvDhvvUXw5SU2B9qP
+	EYU38CiSx81kHLufIDxgBW4T+O/9jfwVUs7t
+X-Received: by 2002:a17:907:c392:b0:c52:4d8d:cdd1 with SMTP id a640c23a62f3a-c55f3bf0a9fmr448334366b.41.1797270581780;
+        Mon, 14 Dec 2026 09:49:41 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:799:3a1:9700:e611:a93c:861:3d92])
-        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017a3e86sm208184666b.31.2026.12.14.09.49.37
+        by smtp.googlemail.com with ESMTPSA id a640c23a62f3a-c56017a3e86sm208184666b.31.2026.12.14.09.49.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:49:38 -0800 (PST)
+        Mon, 14 Dec 2026 09:49:41 -0800 (PST)
 Sender: Torstein Eide <torsteine@gmail.com>
 From: Torstein Eide <torsteine+linux@gmail.com>
-Subject: [PATCH 0/4] bcache: fix integer wraps in the congestion and
- writeback rate code
-Date: Mon, 14 Dec 2026 18:49:25 +0100
-Message-Id: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
+Date: Mon, 14 Dec 2026 18:49:27 +0100
+Subject: [PATCH 2/4] bcache: do not wrap a large writeback rate to the
+ minimum
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,62 +96,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2WATgg3+inhItttmBVPZbUUo/
- XcTPb6ZebODkjApXLsdhN6svJQK9tQB5lhmMjxWBte7i3XWm4QRM5mJP6TGTd6HEMZ+GBCq8hL
- 6FdW43f+sW3oQru2jLVJUMkliwdyiRXjmcn5GXUngOL48vHVhkAAAAA==
-X-Change-ID: 20261214-bcache-fixes-2f44888d077c
+Message-Id: <20261214-bcache-fixes-v1-2-03ff58036674@gmail.com>
+References: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
+In-Reply-To: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com>
 To: Coly Li <colyli@fygo.io>, Kent Overstreet <kent.overstreet@linux.dev>
 Cc: Jens Axboe <axboe@kernel.dk>, Michael Lyle <mlyle@lyle.org>, 
- linux-bcache@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>, 
- Zhou Jifeng <zhoujifeng@kylinos.com.cn>, stable@vger.kernel.org
+ linux-bcache@vger.kernel.org, Zhou Jifeng <zhoujifeng@kylinos.com.cn>, 
+ stable@vger.kernel.org, Torstein Eide <torsteine+linux@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797270577; l=1535;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797270577; l=1887;
  i=torsteine+linux@gmail.com; s=default; h=from:subject:message-id;
- bh=D47DjdNVZR6MIaVMKiFbpLqwpFsj2l941IyVwbo2x7s=;
+ bh=aYHIzkuhQlgovj24tuI7KI83nOMnjHz0BxjgZMh5gpc=;
  b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgsfpyQ6/6xYu5ckCOVCuyVpNp+JWsW
  +06rv7xdGhnfB0AAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QBEOayoYlLfmT/NWJ4xcTyepWbNp6lh1hbmePx0dCSz3TtRtz70Yf3GMsi5O80r5IkdfxG1D8tk
- VPdpXdTe/tg0=
+ QF82grWvNcvQn6SVMuBfJZ6BlUYZwv0+CSqpb4bm7QC1wy3u5B8a+3f1Cv9y1ylR3fL5r6SO3mV
+ /IHZJknIicwM=
 X-Developer-Key: i=torsteine+linux@gmail.com; a=openssh;
  fpr=SHA256:DggMlMJPRKf/Qor1XZYXI/W6wDjoRHLgBF+kDBvUizg
 
-Four small fixes in the congestion and writeback rate code. Each one
-applies alone. Patches 2-4 are for stable.
+__update_writeback_rate() clamps the sum of two int64_t terms as
+int32_t.
 
-1. The fract_exp_two() comment gives the wrong maximum. Comment only.
+A sum above INT32_MAX wraps to a negative value. The clamp then gives
+writeback_rate_minimum, so more dirty data can make writeback slower:
 
-2. A writeback rate sum above INT32_MAX wraps to a negative value, and
-   the clamp gives the minimum rate. Coly found this overflow in review
-   of the 2025 "low rate at the tail end of dirty data writeback" patch.
+  sum = 2^31      -> (int32_t) -2^31  -> rate = minimum
+  sum = 2^32 + 5  -> (int32_t) 5      -> rate = minimum
+  wanted                                 rate = NSEC_PER_SEC
 
-3. A congestion threshold above INT_MAX, which sysfs accepts, becomes
-   negative after an (int) cast. Each cache I/O then counts as slow.
+The sum can pass INT32_MAX with a small writeback_rate_p_term_inverse
+or a large writeback_rate_fp_term_high. sysfs allows both.
 
-4. local_clock_us() is 32 bits and wraps every 73.3 minutes. One wrap
-   after a slow I/O, bch_get_congested() sees that I/O as recent.
-   Keep the times as u64. struct bbio stays 152 bytes.
+Coly Li found the same overflow in review of a patch that sets the
+fragment term to INT_MAX.
 
-Tested in QEMU on v7.4-rc7, also upgrading a bcache made on v7.4-rc7
-and going back.
+Clamp as int64_t. The result still fits the uint32_t new_rate.
 
+Fixes: e41166c5c44e ("bcache: writeback rate shouldn't artifically clamp")
+Link: https://lore.kernel.org/all/dwxgw72rv3tehln3yj3f66wg3gl664obbxkvmirh7l5bbw4sgq@62mtjzuxftdi/
+Cc: Zhou Jifeng <zhoujifeng@kylinos.com.cn>
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
 ---
-Torstein Eide (4):
-      bcache: fix typo in the fract_exp_two() comment
-      bcache: do not wrap a large writeback rate to the minimum
-      bcache: compare the congestion threshold as unsigned
-      bcache: keep the congestion times in 64 bits
-
- drivers/md/bcache/bcache.h    | 4 ++--
- drivers/md/bcache/io.c        | 8 ++++----
- drivers/md/bcache/request.c   | 3 ++-
- drivers/md/bcache/util.h      | 8 ++++----
  drivers/md/bcache/writeback.c | 4 ++--
- 5 files changed, 14 insertions(+), 13 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-bcache-fixes-2f44888d077c
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Torstein Eide <torsteine+linux@gmail.com>
+diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+index 4b237074f453..5d264251b267 100644
+--- a/drivers/md/bcache/writeback.c
++++ b/drivers/md/bcache/writeback.c
+@@ -146,8 +146,8 @@ static void __update_writeback_rate(struct cached_dev *dc)
+ 	integral_scaled = div_s64(dc->writeback_rate_integral,
+ 			dc->writeback_rate_i_term_inverse);
+ 
+-	new_rate = clamp_t(int32_t, (proportional_scaled + integral_scaled),
+-			dc->writeback_rate_minimum, NSEC_PER_SEC);
++	new_rate = clamp_t(int64_t, (proportional_scaled + integral_scaled),
++			   dc->writeback_rate_minimum, NSEC_PER_SEC);
+ 
+ 	dc->writeback_rate_proportional = proportional_scaled;
+ 	dc->writeback_rate_integral_scaled = integral_scaled;
+
+-- 
+2.53.0
 
