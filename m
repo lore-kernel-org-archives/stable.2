@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247997;
-	b=RI0MASXqW0v6wAcQs0Jueei5Mumqmp5kIFK+9TlffJjSBB52iwwc2Vha7/NhyLj8J9Jz
-	 VLuqNUCOQMK9JzAvdaRxx2uMGjifAPqItq4fdqzlpnYzL/dDoKG3GRWdpHFCvwir5ujWs
-	 Eb+hNAzbt+d7Yd0JgunacjGvLKUPLIDRbPcSth0XDGMgdYXKdYJLX1AY74W4tIGZYVply
-	 O3gsoJpsUSqYI8gHkFjR1s+jGhNlaueGLz/8FTivIJav1iw0YH913cjXs++I0hZuIVsPh
-	 spIIPHYlfCdO2un6wzq5B/eIBeLxsd60TaQvAcpiVI8zVCKCNKbCu0QaeEbdWt9BYnw==
+	t=1797248085;
+	b=PzGqYByS8NBg1kER3cYlB3h0nH4VsX2GRE8x6xejSBNIvdYqaEU50fO1OW9OO0OzR8BE
+	 oxac7hYZ8J7m3BfJLW3DLM7BvjdNUa34LUqOjiluuv9cF7hNQusUj8g4MXLWtpQ+fo3Yf
+	 kTsOa+YSVAIOp1br977OpsxlInhI2QwiGXEwJr0LragUYEUavp5oi5A1ckK6z7TZHbvNM
+	 EYaJRWwYHFWeug2pyMNLwq+k2Y8q6W13lbXN2J0q6AS91nt2h3OaKlwbEsgtzlaPTqbRv
+	 I2epl0b9GzOfrCjKzdjzEvvW8Ce4UaB1w27wrcidGEZBxIhMCCKwQ32X/8jIescIM4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=k1LIg9XMHiRkT8JKM15WcT00VZMT7pVRenFQl4OJgr4=;
-	b=YvDZkB2qLnEcYhDL5+VsZCpMEbWzwunLa8m6kBbQ0AuBi41HmZupjJNUSvI6KpOmh/lU
-	 IndXLZC1aA2Tg/vMJr+7kiqTFVWmfXYFrg384Sn8HRqwj1+xW5EFBZ6KmRQx/3bplY+wP
-	 os923sa5lZQzQRK9+iFPj2/d8Gla/uWnA1h+mDXurYz/MJFwbXEHYf/dxrMONaGO6jh2h
-	 kP2ZMMldIPldE+fHfIbHmYnEse6nYuD3Ro5QGha/496L8C2AZW22U0EFxuJ6tyUMuN8Zp
-	 U5Mn9iEmPgwlNowgRPgqowNgfUKDoKQYQDRq/OxapmFTBaa16l+m7PCAZ0CcTMZ+Gsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248085;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qhprQ6MLdM+ZxUZ5uME3/h6r5LJ6ZkPs1X0AKSgNXzY=;
+	b=JCGXbNM1CSfZD2X40aF33Bry3QYhb9cMLoOouEdZSM1yX9XTaAwVocCxF7r8w7qZq+tK
+	 NQ06Yjn8cbrNMKlOfYSm18FW72Qu4cYnZBKHG6dsIX8H5sdAiEvoBD95JmCms9V5M2SrK
+	 0lOZzwnMZjybBFTT6HCpM2IPYxb7l4rcdFXHOXO5TS77GyaLjbQlmFiXBwL7RW8D+SCf3
+	 5LHPwgLpydLKjzO58iuuM2OjBDamKnOwXZxj1rxJ3ZoMCb8V8BDscmId4YvtPtWGvTLKw
+	 mKNwqOZelqkNbyuLYhX7BU98A2lm0Et5kT1hMiKEpVAZCUXszNlwDf5LSqCcdXu2CrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=U4eaTKdT;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/A/GQjA";
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61469606A695
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:33:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61469606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD76A606A68F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD76A606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=U4eaTKdT
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2347476f8f.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:33:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/A/GQjA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797247994; x=1797852794; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k1LIg9XMHiRkT8JKM15WcT00VZMT7pVRenFQl4OJgr4=;
-        b=U4eaTKdT02POiA+m30NddGLxw+RRK+V+R3dOAdEs1LPQgHhd7rkmwxwOHA9pxEg2F9
-         bRes+1d9HgSX0QQg1YMtbDJhkYOqCScRdeenY/jtJVFLpZRj2BVqJtMewdPjgvZv91TT
-         S+H0skTX2quWpooiO+ikUMOcWcxiZg0KzCdaAIiClflmkgvAa4H2+VR4qxg7FGkw6iY+
-         LCbkt+zxrw39KECwRK/NuwpWp/CfS1Kb+0sTVVsmxpjXTs0RrKjXz33l/Hedk5MjPZVN
-         84vCE5CkZI9gAVpae9uvziIWY24V0EmEqTawrI130xQs9zaWT7brd9ToWHLwuiaaBeej
-         /rww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247994; x=1797852794;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k1LIg9XMHiRkT8JKM15WcT00VZMT7pVRenFQl4OJgr4=;
-        b=CBqKYYDXhSqtMOtaOx7tunJ0CBfKHKpRjxbhuOtavX9ofDJfuFf3vvwRZqkHD5Q2wQ
-         9q6II8cx6MJUCMY5fk2zM5SIs01ZETSveCn68pFqke0BOovyn16j8Z49XNAa3wRfd/um
-         G+cMOyadL3+gNd+MY98WcVyixk+sKZzSempHoAVJ2XZUdTsIiKn2C65jGCjbWaHtSY6z
-         glRFXxKzxhNlej96N3NbIlw0FJoS5X5ZhzVhOIAUq0f6R4px6W8R6CBwtyuKH8Gxl7rb
-         +wYHPUdEkF6ASEo0SCbowExH3yz9P/R4OXrMXtgFVFJ3IwN1SKDUhIKcmN4PDwy0I01F
-         kKBA==
-X-Forwarded-Encrypted: i=1; AL+hErESBL1B/xiEfv0YPou1YsnMiWtlye2KeYBXPy1+V72O8gp43IVU9v5M6Xn6lJzAD26akgNn5tE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJb/7NwInui3Cz29xvXFVhK9xjfRjvY0j1gKNManviNmLk/8lD
-	rndiyANJLMNdIr+cPoiRAdrHBaiNXToVIH2iK74PcyMXuaC5bUeK7KQfa479bRg9o1M=
-X-Gm-Gg: AZFdTZf/vjK2QiMSaJESAJsQjm9IXaqX1EULK7prnrooMFpbVwVN76GMDO8onhV5zxn
-	Foy8iiL0mEKuO/IevGcb4NMA9/l8+vDxyIMCVQelNRaJBtsoJhztfSin3MvOjG4XfzRIoTd6+Si
-	XsuHQYN01HON58yxb4y4L9dP9q9NCjA7vwMrW7fPscBZL7ZssNgY8UY3qgVmH1VyV/lMJIEnPj6
-	DugHVp3r7lR9LIiImmPAb4DtzNQXT8fMOZEnSooUyMn4xh0bkPsfJNT0BKjYfZlACzSrT46sBB1
-	6yU6LBbNLAZXJbZiqjC+Sn2UKxepmVMvSKX8KaD7ex61A9wZBmH7hgwqzsw2IUUGVmtzSgtaPhy
-	UAro6CUu70nsQhyxjdtrcCwBmgIQ457MskAg/njZnQIXk7ak/lmSQAlC8rBnMwe9SqV/Y9j//i/
-	QgvPD0rFoOAhOcBqNnaHeqlGxawGebAEuM8N0EmwFryNZty2De6EWt0Mf/DNVnOSdd6R/7Z7C30
-	/BM9wz2TB7BGtYux5Z3caBaoEPGJE1mEezyWrniQCfPNMyt4V3+FuVp30HFJc8OSpjOeTLrLvzt
-	Fpcb48igTqUbU3v+C4Byrx08buAyf3FSGeEnm4n8n5w3LIHK/XD/9+ZYUxPvJ8yoCVbtEHlMd1w
-	UZetrwZaJjm2pIKghr7Y2k+aG6acOxxY=
-X-Received: by 2002:a05:6000:268a:b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4e4e23bf647mr11060195f8f.2.1797247993696;
-        Mon, 14 Dec 2026 03:33:13 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209221sm8832981f8f.13.2026.12.14.03.33.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:33:13 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 14 Dec 2026 15:33:03 +0400
-Subject: [PATCH 2/2] usb: typec: hd3ss3220: Clear the interrupt status
- before reading the state
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797248083; x=1828784083;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=qhprQ6MLdM+ZxUZ5uME3/h6r5LJ6ZkPs1X0AKSgNXzY=;
+  b=W/A/GQjAiq8BVj8byZEEggBLNfddI3IN6MSEzNngDKSZUmrBKJI5j4vz
+   0byNMnMzNyMKWe4S9/Awnp0qEVDLK/hV2b5kMdKLyzM/jodkpCXjmqXjh
+   KCn8XwK9F9utR/WRplEd30xpmJNWCtwIVKkaLWRORkTyOg07AyYq7+Eub
+   gfmQbxCVqc9s8TNXfhh8XXJGhVY/LzjEV0iVHXvG5/5Iyon7uRkuiUsqc
+   zx87xD5fZ5TiCyFyA9X2FarswNYhJzwMTPZIqAb0EsZB1B337Mor63YAu
+   eG83ugJDaEAjrKSjNksbeJ4WhSNkBKTBZGbPoTyVZdWnImfaU8GoCuOFY
+   A==;
+X-CSE-ConnectionGUID: x67XM4BuReWSAKbuEksBGw==
+X-CSE-MsgGUID: dg6la7LWRG6estXhEfJ/lQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6288564"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6288564"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:34:43 -0800
+X-CSE-ConnectionGUID: EGperGXRRim7meR4HZ6zNg==
+X-CSE-MsgGUID: s0My15adTEypHwbKRIk5hg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16372234"
+Received: from cyp05.fm.intel.com ([10.36.55.41])
+  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 03:34:43 -0800
+From: Shuicheng Lin <shuicheng.lin@intel.com>
+To: intel-xe@lists.freedesktop.org
+Cc: Shuicheng Lin <shuicheng.lin@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] drm/xe/guc: Don't spin in the VF suspend wait when a signal is pending
+Date: Mon, 14 Dec 2026 03:34:34 -0800
+Message-ID: <71d0e7d61975e3529fee1efd5e824af365a99028.1797239233.git.shuicheng.lin@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797239233.git.shuicheng.lin@intel.com>
+References: <cover.1797239233.git.shuicheng.lin@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,94 +83,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-hd3ss3220-irq-v1-2-47cf854dcb42@flipper.net>
-References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
-In-Reply-To: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Biju Das <biju.das@bp.renesas.com>
-Cc: linux-usb@vger.kernel.org, Alexey Charkov <alchark@flipper.net>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2360; i=alchark@flipper.net;
- h=from:subject:message-id; bh=d+ZF99EZDemDWT7B5ND/Bejz2cQMCZweyGcp3X7ZsFg=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTLX/5+fDuP5Zx1Oyo5ntyzuBT6aZmzrcqEM1v/+s77n
- ed8xONhScdEFgYxLgZLMUWWud+W2E414pu1y8PjK8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
- Z2ikY6xjxMDFKQBTvfcIwz+dI76+5y0nN/Cnvlgkw9iz+kyDzukiJWYnGWWHC7HnPtQy/C++bax
- xq1Ez/9my0iYtxjcTtYW6NVz2/ZwZM2Phi+LCem4A
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Content-Transfer-Encoding: 8bit
 
-The interrupt handler reads the attached state and only then clears
-INTERRUPT_STATUS, and probe does the same. A change that the chip reports
-in between is cleared without being read, so the port keeps the old role,
-and the VBUS state that follows it, until the next change. On a Flipper
-One with a partner switching its Rd on and off, a detach landing while
-the handler switched VBUS on for the preceding attach left VBUS on with
-nothing attached for up to 1.2s, 11 times in 2000 attach and detach
-cycles.
+On a VF, the interruptible suspend wait retries whenever the wait
+condition is still false, to catch vf_recovery() changing around RESFIX
+DONE. That includes the wait being interrupted: with a signal pending,
+wait_event_interruptible_timeout() returns -ERESTARTSYS at once, so the
+wait spins until the suspend completes instead of returning to user
+space.
 
-Clear the status first, so that any later change asserts INT_N again.
-With that, the same test showed no stale VBUS state.
+Only retry when the wait returned with time left.
 
-Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+Fixes: a4dae94aad6a ("drm/xe/vf: Wakeup in GuC backend on VF post migration recovery")
+Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
 ---
- drivers/usb/typec/hd3ss3220.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
-index f8204b4a9c0b..e8b93da9f491 100644
---- a/drivers/usb/typec/hd3ss3220.c
-+++ b/drivers/usb/typec/hd3ss3220.c
-@@ -278,16 +278,17 @@ static irqreturn_t hd3ss3220_irq(struct hd3ss3220 *hd3ss3220)
- {
- 	int err;
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index 2eb2e9ca3464..731189c5fcf7 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -2616,7 +2616,7 @@ static int guc_exec_queue_wait_suspend_done(struct xe_exec_queue *q, bool blocki
  
--	err = hd3ss3220_set_role(hd3ss3220);
--	if (err < 0)
--		return IRQ_NONE;
--
-+	/* Clear first, so that a change from here on asserts INT_N again */
- 	err = regmap_write_bits(hd3ss3220->regmap, HD3SS3220_REG_CN_STAT_CTRL,
- 				HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS,
- 				HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS);
- 	if (err < 0)
- 		return IRQ_NONE;
+ 	if (!ret)
+ 		return -ETIME;
+-	else if (!blocking && IS_SRIOV_VF(xe) && !WAIT_COND)
++	else if (ret > 0 && !blocking && IS_SRIOV_VF(xe) && !WAIT_COND)
+ 		/* Corner case on RESFIX DONE where vf_recovery() changes */
+ 		goto retry;
  
-+	err = hd3ss3220_set_role(hd3ss3220);
-+	if (err < 0)
-+		return IRQ_NONE;
-+
- 	return IRQ_HANDLED;
- }
- 
-@@ -512,10 +513,6 @@ static int hd3ss3220_probe(struct i2c_client *client)
- 	if (ret < 0)
- 		goto err_unreg_port;
- 
--	ret = hd3ss3220_set_role(hd3ss3220);
--	if (ret < 0)
--		goto err_unreg_port;
--
- 	ret = regmap_read(hd3ss3220->regmap, HD3SS3220_REG_CN_STAT_CTRL, &data);
- 	if (ret < 0)
- 		goto err_unreg_port;
-@@ -528,6 +525,10 @@ static int hd3ss3220_probe(struct i2c_client *client)
- 			goto err_unreg_port;
- 	}
- 
-+	ret = hd3ss3220_set_role(hd3ss3220);
-+	if (ret < 0)
-+		goto err_unreg_port;
-+
- 	if (client->irq > 0) {
- 		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
- 					hd3ss3220_irq_handler, IRQF_ONESHOT,
-
 -- 
-2.56.1
+2.43.0
 
