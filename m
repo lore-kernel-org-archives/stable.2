@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239283;
-	b=JI51b6QRXNDfESJ0ED2uSEY6LLS6easpguNh8wFFjevRQJrEDN8EM1wiY9it2YXCNEvO
-	 a/H6G6jM+NMd68U4F3dIs5aG/VS9Z9KtDVdgw31+UaWA4Lgd7IwR+1lmbDmMRmbIoT9y7
-	 sp/vbVWPrvvFQvP7R6tHHw0sr7y3yyrogEGnOHX5GWynlI4UZN+Xs+16Unkxy7yUCCGW9
-	 O2Snk0MUwaePHVFF6e0CEzZQlCyaGw/B4kE6XgkglD37ZiCihLeKWBb3aK5xdJhRc6KOk
-	 Xg0oBY/pghfSE3STpnHQJTsdpYuk6+5ga9xViLrpBVIs9WGxx8VOnM7vTMoyZJydgXQ==
+	b=VK4oOwkLRPVS/ena78kBchSrGo8O0MEm+cCpdQ0SJhHnu61NJ3CM50UfAK3JzIZ1Fxow
+	 9Sl5mfgaPPEy61zO1RTAmgTW7SbyFlr4orwk5OR7wZZQgFAaibZI+zOeT/Ola25U7ZjeV
+	 lqAh1UXgdiy2uWT09H6ixPhm+7kjKLzJ2IOfUuDfIGSQa+8awgn2wmwoLHmR5He7dosPu
+	 +lczjGT2CZeFo44LO5uYaNpps211FKFbStLnb09hzCp2iVwweb9T/HyhPS0Vhj+LOZ+Ap
+	 cGt1e/hY4MgmuU6XDnisKoWjSgYlRBWwFipXs3XKSH8E5XwYSBoDYW206/iBdqvAPRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
-	b=d7eal7fY1UggnyzuQu57EN96vvLAITYn4rD4omquTZKKJSGKmvL04DeazUubZoR+p6x2
-	 m6Am9YUtwohA3rIHEp7sH3FKMgPqeeXeVwRMp9TaFuOwjQXmvWB2RhMLZ/9AkAQKVYrsK
-	 Joms9g+NiaNbqtYhOm7EWOpHol2++J1W9IItLc9OGCQ7sR33cLsNCirNijxImdlVn2Lln
-	 QWjoP0kc6eruiTnWqx2BLPH1EpkYpETCWtmoaK963SCbKKGQUAEFbGzDZcyrZq0K51/xp
-	 5bnBntN+otEmtP2Dg5Bf51ktv1LXQJ1dtHwB2DlzIkTG4MLNhUHYfpUun/lREVGF75Q==
+	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
+	b=wjOFGhVdQjquDE3pGT8ZehSVPbaai4fOQtxjxB52mO9nbjEYmjxHDget1Zq1tEbm5fyo
+	 DH5UuJWLiVkWwW1GOMC5oqFajTaKiOMJzfkcr6oFBh+gs9xwj77oTGRcP65/Cz8L4kgra
+	 5k62NXBikTnautJjUbMH94w+6rNcjMdrPTBNDcoWTaY6xiJL73XZYAXCE4694cGIjgquN
+	 82Yp7wL1L0YAztaXeVM87Q5TvLduH+/kH3aOnUYxqa5ZjeKR/1cJt1fV3d4EE/9eblIFN
+	 tS/8aVfh4pnFNMnsQ20yi1PkGABzkxxYhMBJUNyAP8YKS2uoawasjOkEmoz1BaU+WYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC606072C8D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC9C6072C8E;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSTKWhhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7BE1F0282E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846BC1F0180E;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239283;
-	bh=NeNxLSVgLvmXG5hz7VvF0qgK5BCWIXTIFCZaG6M3hLY=;
+	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WSTKWhhnIELld2CR2CQ2atALgI1EsXB2z216eFHUXtthCfi1gX2ujzqc56Jr6ZRyJ
-	 ZYsyAkpVXAPpVnBmYj34+w53dII8KIOg5AgMfLqVDx1k2v5OOfntVo9NdLLqw3ii+A
-	 a/n3GuZ7pUhs7LeXaN+YvSYbWVk86oDorU32q5zHy+K9jmyO8K/RG0GtcnDTriLOnN
-	 s8/cv33dpsKW2IOG1tW6FJhM/nd4zI3WJbGLnzBgq15iCAMaZ3I96kExMKgDqXtQwM
-	 5Yxg8EdRTphs/eYDrUzMtrPLQrfcpgP2fvIiTWjJxXJbhHWSf//vXBz9bwO37q8ESe
-	 2OJ7JVYCuUAZg==
+	b=eR926PVvxqpvg9PJCln0MTOoCiwAIcBBx3P3t+hRicmCLQY1es1pSrxGmWHwLDWUy
+	 k+YySgXDqKJNoQ42yk5JpXNBQfmz9G6EWlMxF3kSdxqZ1aNOPmOWPJIOeS9zkS0cP3
+	 Jd7lRVxjyvf6lbPwj8RbT2buhLpIvMCfRz6YFW5P3+GLvtqLmc2nNaT6wxlKyXNGJk
+	 WKIuysdXUILhky+zHbfiffV8qKhwoTZ4htlwpNAhFa4gMJCR2lVs/4JDTIF5TPy0L5
+	 CvmG84FkhPtXXEuXXx8m7lPyphNmrTvU4rvZbR7S26gMcMXTKk9FPjcQF5+fRAN0Yo
+	 6hgXRzWp06m0g==
 Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Herve Codina <herve.codina@bootlin.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Myeonghun Pak <mhun512@gmail.com>, 
-	Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Pan Chuang <panchuang@vivo.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: gadget: snps_udc_plat: init drd_work before notifier
-Message-ID: <20261214-fabulous-smooth-eel-e007ad@quoll>
-References: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+Cc: "John W. Linville" <linville@tuxdriver.com>, 
+	Kees Cook <kees@kernel.org>, Solomon Peachy <pizza@shaftnet.org>, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] wifi: cw1200: allocate debug counters before starting BH
+Message-ID: <20261214-meek-quixotic-mosquito-e1bbde@quoll>
+References: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,83 +59,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044017.2934115-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:40:16 +0800, Yuanfu Xie wrote:
-> udc_plat_probe() publishes usbd_connect_notify() on the extcon notifier
-> chain with extcon_register_notifier() at
-> drivers/usb/gadget/udc/snps_udc_plat.c:169 before INIT_DELAYED_WORK()
-> initializes the delayed work that the callback schedules (:183).  The
-> order is unchanged on master 07aa4b02beee.  udc comes from
-> devm_kzalloc_obj() (:107), so the notifier runs with a zeroed
-> udc->drd_work: timer.function == NULL, work.func == NULL.
+On Sat, 12 Dec 2026 15:34:03 +0800, Yuanfu Xie wrote:
+> cw1200_core_probe() starts the BH workqueue at main.c:556, and
+> priv->debug is only allocated much later, in cw1200_debug_init() at
+> :443; cw1200_core_probe() calls cw1200_register_common() at :581.
+> The BH thread runs for that whole span and consumes WSM messages:
+> wsm_handle_rx() hands WSM_MULTI_TX_CONFIRM to wsm_multi_tx_confirm(),
+> which calls cw1200_debug_txed_multi() without any check (wsm.c:393,
+> then debug.h:46).  Unlike the TX and RX data paths, that function has
+> no priv->mode test.  priv comes from ieee80211_alloc_hw() and is
+> zeroed, so priv->debug is NULL and the counter increment writes to
+> offset 0x18, the offset of tx_multi.
 > 
-> The notifier takes effect immediately (raw_notifier_chain_register(),
-> kernel/notifier.c:507 on master), so an extcon state change arriving
-> in that window calls usbd_connect_notify() (snps_udc_plat.c:95, the
-> same line on v7.3 and master), which runs schedule_delayed_work() on
-> the uninitialized delayed work.  That trips
-> WARN_ON_ONCE(timer->function != delayed_work_timer_fn) in
-> __queue_delayed_work() (:2715 on the 7.4-rc6 tree the trace below
-> comes from; :2720 on master), then
-> WARN_ON_ONCE(!list_empty(&work->entry)) (:2717 on 7.4-rc6; :2722 on
-> master), because the zeroed list head reads as non-empty.  The
-> callback passes delay 0, so the timer is never armed and the middle
-> timer_pending() check (:2716 on 7.4-rc6; :2721 on master) never
-> fires; __queue_work() runs next and bails out at
-> WARN_ON(!list_empty(&work->entry)) (:2527 on 7.4-rc6; :2532 on
-> master), so the work is never queued and the NULL work->func is not
-> called.  The run ends with those three warnings; with panic_on_warn=1
-> the kernel panics.
+> The window stays open while a WSM command is in flight: the BH RX path
+> releases one TX buffer for a confirm (bh.c:319-321), and WARNs and drops
+> the message when none is accounted for, so a confirm only reaches
+> wsm_multi_tx_confirm() while the probe-time MIB writes at :576 and :579
+> still hold a buffer.
 > 
-> Trace from a 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with
-> an snps_udc_plat module built from the v7.3 source (the probe order is
-> identical to 7.4-rc6/master).  The natural window holds only the
-> following extcon_get_state() call, so a kretprobe holds probe for 5 s
-> right after extcon_register_notifier() and a kernel thread fires an
-> extcon state change in that window (task names sanitized; ? guess
-> lines dropped):
+> From an unmodified cw1200_core on a KASAN kernel:
 > 
->  WARNING: kernel/workqueue.c:2715 at __queue_delayed_work+0x1d8/0x1f0, CPU#1: repro/85
->  CPU: 1 UID: 0 PID: 85 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   queue_delayed_work_on+0x80/0x90
->   usbd_connect_notify+0x46/0x60 [snps_udc_plat]
->   notifier_call_chain+0x5d/0x1e0
->   extcon_sync.part.0+0x149/0x360 [extcon_core]
->   trig_fn+0xd4/0x110 [udc_env_stub]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
+>   BUG: KASAN: null-ptr-deref in wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+>   Read of size 4 at addr 0000000000000018 by task kworker/0:1H/59
+>   Workqueue: cw1200_bh cw1200_bh_work [cw1200_core]
+>   Call Trace:
+>     <TASK>
+>     wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+>     cw1200_bh_rx_helper+0x24c/0x330 [cw1200_core]
+>     cw1200_bh.isra.0+0x101a/0x1160 [cw1200_core]
+>     process_one_work+0x59e/0xd00
+>     worker_thread+0x30f/0x5b0
+>     kthread+0x1dc/0x220
+>     ret_from_fork+0x3ca/0x530
+>     </TASK>
 > 
-> Move INIT_DELAYED_WORK() above the notifier registration so the work is
-> fully initialized before the callback can run.  INIT_DELAYED_WORK()
-> cannot fail and only takes the address of the static udc_drd_work, so
-> moving it adds no failure path.
+> Without KASAN the same write faults at NULL + 0x18 and oopses the BH
+> worker.
 > 
-> Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
+> Allocate the counters in cw1200_init_common(), before
+> cw1200_register_bh(), so they exist before any callback can run, and
+> release them from cw1200_free_common(). cw1200_debug_init() now only
+> creates the debugfs files, and its allocation failure, whose return
+> value the caller ignored, goes away with the allocation.  The
+> failure path releases wsm_cmd_buf and the other resources already
+> initialized.
+> 
+> Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/net/wireless/st/cw1200/debug.c |  7 +++----
+>  drivers/net/wireless/st/cw1200/main.c  | 14 ++++++++++++++
+>  2 files changed, 17 insertions(+), 4 deletions(-)
 > 
-> Tested on the 7.4-rc6 debug kernel (292ac9b693fa, KASAN + LOCKDEP) with an
-> out-of-tree build of this driver from the v7.3 source (the probe order is
-> identical to 7.4-rc6/master): a stub module registers a fake platform
-> device whose of_node carries an extcon phandle and overrides the three
-> DT-only lookups, and a kretprobe on extcon_register_notifier() holds
-> probe for 5 s to widen the window (the natural window was not tried on
-> its own); with an extcon state change delivered inside that window, the
-> unpatched driver warns in __queue_delayed_work() via
-> usbd_connect_notify() (4/4 runs) and the patched driver takes the same
-> trigger with no warning (1/1 run).  The driver compiles with no new
-> warnings on v7.3 with default and W=1 configs.  On master only git am and
-> checkpatch.pl were run (clean).  A reproducer is available on request.
+> Tested on a v7.3 kernel with KASAN and lockdep, cw1200_core built out of
+> tree from unmodified v7.3 sources and probed through a stub hwbus module
+> (the driver itself is not modified).  The stub fabricates a cut-1.0 part
+> (CONFIG register, DPLL readback, AHB CUT-ID) and a firmware download area,
+> and it deliberately never answers the two probe MIB commands at main.c:576
+> and :579, so the probe thread sits in the command wait until
+> WSM_CMD_TIMEOUT (2 s); the WSM_MULTI_TX_CONFIRM frame (0x041E, count 1) is
+> injected 20 ms after the frame leaves the host and the stub pokes the IRQ
+> line: 3/3 runs reported the KASAN null-ptr-deref above in wsm_handle_rx.
+> With this patch applied to the same sources and the same stub: 0/1
+> reports, the stub's read-side marker shows the confirm was consumed, and
+> probe returned 0.  Both builds are warning-free with W=0 and W=1;
+> checkpatch --strict is clean apart from the missing Signed-off-by.  The
+> patch applies cleanly against master b3b75d4f18c4.
 > 
->  drivers/usb/gadget/udc/snps_udc_plat.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
