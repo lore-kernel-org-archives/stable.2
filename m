@@ -1,66 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266197;
-	b=bRLBTOx3oqdmht61U9l93ykvGwH6XpFLf7Q+fDKEOuuK3hMi/Z5xM/4zRIf2l3zINle7
-	 K95GuH6pNqteP9UT1kfAyBejbZYYQPIXA624EfCpNVBdXwLwO2QB2WGti89Mj4S4y4Rox
-	 zgiHmh2QvWpOYqZftuElHy4Sl4sc9cd9hugwk69Ncsv3R0CeT9MAAe9wEqLT4odGn+Yd2
-	 /KGLI95NNbniGaHOWWB17d4Ti8qM/5nkOsK6wEgzfKdu7r2UQkbWBCHGQ4VTB+wZa/SPW
-	 jp8LMSk96IJ7zbYAx6JCqTcj1nfIPOpYb+EhCjUPENuw1oz34QoFDN5eHaCXqo7vSRg==
+	t=1797266390;
+	b=G7SQqv14221qWKXosh/0bK/NBd+FLP9P1qdr5Pqbk94QjRXWIV/wGAFfaT3nc/fplLj9
+	 qSoKg1khVT+m65c8nPctekQVXAsHWtNjvJUhngquG1F4eiMm+6w+wfdCqExSS5EvA6gHt
+	 9luU+hBMNafDg7w0UIeII0qsg+nXsYF7VIjwilsmKalakmzkVTZEJSIopsZyhcaf3AYq3
+	 hhtlykMHWIqYNFsouPjCsYlquk3r3eQIvm3HEij1ax+TzIYyw28r1JotWEwi8CPAS5Lt/
+	 vIR60scfzoeKBti9WjGyNZ+/JYkVeLzQQHbP3U+Dv9w0o8ZnL+KUVc3S9rIWce3K+7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266197;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2B+9iYRqoKJv1aJGAnoqllpBDAy02C0urNCrVJppJts=;
-	b=rb3LXI8HSKt3kQ0xvyWYYrdxTJ4f4e1ccoQtIXE2vPPkIflaE0rI+hEHtPA70JPslFsV
-	 j9LPIxvWS4EeARvKtBAe+kYaNyPrblx7YWenbvtUaKmMliX8HRzg9opUcdB82GFq4kjOV
-	 4DWCJJwnW/8SWAuy+SnugBLh99IaD79mU2MYkBD1Q7qtHvJHi8aaEA7qDl97uxn0RwiCm
-	 ffCT4UIJuKZGaYnVdkbts/vbMWBSk5vtyiPVBeIAaIUeASWWzjcDqxlrJt6MYhuATD4hk
-	 eVWcwBiOR90xiSQfd0dE0KkYXa6ohs4h5U0nFUiJlQQMk0XT2rXzYfoR2fpDGs/JrVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266390;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T2oJBqoCjq8UZFsmnXtZmErGwk+lxJ4QkYc46CVhAPY=;
+	b=z9c0Tx3jmKucfzm6biUuvED1vGb+wOc3pmmBJlFnOxjQJl9dghFpOLu7tQh2GutuCBX/
+	 PPNTkH+KqHHIVBdAvr+LqX1fMZU08MF44jCpy79cyUxJaUUMmFmNtnChGbWXGklfcAdjb
+	 UBqd7qPMzUgDwCy9+tJEI1qWV9r7pIuFkugyQXvgBX047jhgUXHKsLzw7o5tFhT9EC7W7
+	 2VM1tOPhhNmRDs4hSpkSxr3BbhqkExwKhIGP7qjUWgE7yihAqKOmKhfXe8LcpFvntj3rg
+	 l2NMl/50mDrZ/7G7AoVsfEfH7B6DK96nvbp0JTAYOn63zA//6mvvME4RQArd7tWdSKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqvQheZt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=S8KkIsJB;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09760606A682
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D434A606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D434A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqvQheZt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2EA1F01566;
-	Mon, 14 Dec 2026 16:36:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266196;
-	bh=2B+9iYRqoKJv1aJGAnoqllpBDAy02C0urNCrVJppJts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WqvQheZt+c2h3RWnPLAbD9P4z3Ic3w7isDUfOluGYYcmKaMsmp8gvxGsYQ5sOmTgK
-	 HJ0gphB5ZqosDk9relOo/aLmIgJjN/ygJoTXLdVuS6dJBZfH+IqBXhoLFEN7iOsbX2
-	 0BfxmiHGpKCUKR9g0wR/E94rJt8Utn12gLb4FvLw2Q5BPbazd6RO+FnucmVql/BTHC
-	 3BF1esjRo/kQGNTXASfymVfy2ouiKECmiaqqHgADHjs9TzyjHzz/JdhYlFdC/eFqqv
-	 BPYarTTRZklmBVojDBQDIyKD9OxOhi61Gw43yGypEXQ04wyZhRXcEOIvIGipk1jJF4
-	 SxttH65O+3hbQ==
-Date: Mon, 14 Dec 2026 22:02:30 +0530
-From: Naveen N Rao <naveen@kernel.org>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Nikolay Borisov <nik.borisov@suse.com>, 
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "x86@kernel.org" <x86@kernel.org>, 
-	"mingo@kernel.org" <mingo@kernel.org>, "kees@kernel.org" <kees@kernel.org>, 
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "Annapurve, Vishal" <vannapurve@google.com>, 
-	"kas@kernel.org" <kas@kernel.org>, "dan.j.williams@intel.com" <dan.j.williams@intel.com>, 
-	"suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, "arnd@arndb.de" <arnd@arndb.de>, 
-	"mpe@ellerman.id.au" <mpe@ellerman.id.au>, "stable@vger.kernel.org" <stable@vger.kernel.org>, 
-	Tom Lendacky <thomas.lendacky@amd.com>
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential
- guests
-Message-ID: <ayAW9OtRvSBM5gxp@blrnaveerao1>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
- <aa236d7c-43b8-48f5-9a2c-ebd6b785c3bc@intel.com>
- <a98cf2ebd857de1c5dd95369c4b23379d48ed07a.camel@intel.com>
- <4b945c2a-3d7a-454e-8685-ea3ba2b01aae@suse.com>
- <935c745ef128c732e9965abfcab44696780853d7.camel@intel.com>
- <ccd1d7e6-7a8f-4be0-8e54-48e3717cd0d2@suse.com>
- <ax_B_vvAyFyVFHab@blrnaveerao1>
- <d8959aaa-5567-483f-9127-2b7bd04314e5@intel.com>
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=S8KkIsJB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1797266383;
+  bh=T2oJBqoCjq8UZFsmnXtZmErGwk+lxJ4QkYc46CVhAPY=;
+  h=From:To:Cc:Subject:Date:In-Reply-To:References;
+  b=S8KkIsJBBbyJyKqWn+NXq5RGtpK5pPMtAatZsTkswTGb88BPMn77vaGWNkhZugc5J
+  dxAonp0MBxbKexU7INUvJ9E29LkecLqDtszHG5s5smeXwFBp+12ARbdEgsZNHxwi7Q
+  z8xcEQlOejNo3IzpDnyuicLrf8Jac5241/6JbDyGTYutLaB8vYKu5K6DKM7j79ton+
+  Xn5S+VDXo8NBfugKfxd37BKVjZHA6vdzn5B0B1r1roBLcGmFw99FfeoAZPvjwFP5A4
+  p9RxvUQzi0IYewlTt4ZyWlxSpxRZSC9Rxr9UCocOJPIceF8ns59AeHqpM0yuwSk/pk
+  HFIq4D1PmeWfA==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: idosch@nvidia.com
+Cc: davem@davemloft.net,
+ 	dsahern@kernel.org,
+ 	edumazet@kernel.org,
+ 	horms@kernel.org,
+ 	jhageman@janestreet.com,
+ 	kuba@kernel.org,
+ 	linux-kernel@vger.kernel.org,
+ 	netdev@vger.kernel.org,
+ 	pabeni@redhat.com,
+ 	stable@vger.kernel.org,
+ 	willemb@google.com
+Subject: Re: [PATCH net 0/2] igmp, mld: do not send empty MODE_IS_INCLUDE records
+Date: Mon, 14 Dec 2026 11:39:36 -0500
+Message-ID: <20261214163936.360154-1-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261214142139.GA1213028@shredder>
+References: <20261214142139.GA1213028@shredder>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,32 +71,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d8959aaa-5567-483f-9127-2b7bd04314e5@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:33:11PM +0800, Xiaoyao Li wrote:
-> On 12/14/2026 6:28 PM, Naveen N Rao wrote:
-> >>>> Additionally SEV-SNP also suffers from crashes when the first megabyte
-> >>>> of memory is accessed via /dev/mem. In summary, it is fraught to allow
-> >>>> uncoordinated userspace mapping of confidential memory.
-> >>> But that was fixed? Is it the same private/shared conflict as TDX or something
-> >>> BIOS specific that is now fixed?
-> >> I don't think it's being affected, Naveen can you confirm that without this
-> >> patch reading the first 1 mb of memory still causes problems on SEV-SNP?
-> > Yes, I did mention that in my reply to the v3 patch. Since commit 
-> > 81256a50aa0f, read of a non-RAM page below 1 MB now results in guest 
-> > termination. Access via mmap() still results in a SIGBUS to the guest 
-> > userspace process.
-> 
-> For TDX, the low 1MB addresses are just memory, and BIOS/OVMF accepts them as
-> private memory. When they latter accessed via /dev/mem, they are mapped as
-> private. So the access doesn't cause any problem. I want to understand the
-> differences between TDX and SNP. Can you elaborate why SNP guest terminates?
+On Mon, Dec 14, 2026 at 04:21:39PM +0200, Ido Schimmel wrote:
+> Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 
-On SNP, those pages are not accepted/validated by OVMF and Linux. They 
-used to be validated by Linux, but commit 0f4a1e80989a ("x86/sev: Skip 
-ROM range scans and validation for SEV-SNP guests") changed that.
+Thanks for the review.
 
-- Naveen
+> Do you know if the switch is working in IGMPv2 mode? When in IGMPv2 /
+> MLDv1 mode (the default), the Linux bridge treats IS_IN / TO_IN records
+> with no sources as a Leave. See commit bc8c20acaea1 ("bridge: multicast:
+> treat igmpv3 report with INCLUDE and no sources as a leave").
 
+As far as I can tell it is not. The switch is also the PIM router and
+the IGMP querier for that VLAN, and "show ip igmp interface" reports
+"Current IGMP router version: 3". It sent the Group-and-Source-Specific
+Queries, and the only hosts on the VLAN are four Linux hosts that send
+IGMPv3 reports, so I do not expect any group to be in IGMPv2
+compatibility mode.
+
+What may be related: "show ip igmp snooping" reports "IGMPv2 immediate
+leave: Enabled". We do not configure that, so I take it to be the EOS
+default. I do not know how EOS implements it. My guess is that the
+snooping code takes that path for IS_IN( {} ), like the bridge does in
+the code you quote, and then removes the port without a query. That is
+only a guess. We have not confirmed it with Arista, and we have not yet
+repeated the test with immediate leave disabled.
+
+> So, IS_IN( {} ) shouldn't be treated as a Leave. I will
+> test the following:
+
+That matches my reading of sections 6.4.1 and 7.3.2.
+
+-Eric
