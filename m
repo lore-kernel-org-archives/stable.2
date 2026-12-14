@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797251280;
-	b=nQcZ6q2+oJQBy4U0mqvS1PDVV0ijM1Qstffr8T8eVVqF+DYFbk5clM73/7fDcHLObWY3
-	 OzQBG6oegaFcjGmCSd2ABkh95eOMDYEXwaOyV8lfbJbSV0v3S4i16TAQhHxIlf09ZILvy
-	 8PYUBqaeCi3FJuaSudPGUprRBCCuKDdSEpkfvmsLlXeV1wZKgxycf68tIBAcPGqxpQ8Iz
-	 Tacq7y/eyd6N9ZPr+5YRHrfd3QlS8GVcV7sbvcUMuTwrVef0iS8GHf5XLHNDxSqfv2EXE
-	 +SeqdU90EGYarUil8+ZXk8VzxlK4glzk49Zfx3lkaf+zPZn3HRnwh4ZIvS7BwtBA/VQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797251280;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TQBxNU5XTzkJcI7Z1wgrmJGQI4KbX8m1JZeKchb1tUc=;
-	b=zoMdlnfL4SAq4KBJg3Qf/Te5VOnuB/uzOP/czZJ2f/R55I2KjTWH+JGOyZM35UUyeK5J
-	 YM2/Ai7p4+66H1YKNVxzsVOFNSRgCipOrHB81ft/re4dTXBczhjqTXStohKcxHKcOJOTa
-	 aIlWceSUiYPRMNQt+TaxUx8L9nI2UhNetI/T9V3/nuVfkWPAN1pN7TNboOf/AD2AEEHUt
-	 knm8VveJWLlBQmxpWdweRedfE+1YHKcPBLtEpbZVsWABmkP3ZXrXU7lLzI9dUMRDgLK7E
-	 VQSlxhTbQhGQ/D26HpgrxtaUlQnicPO5Xgo617WW2Itm1icJQ16D0MW+1SiMoi9+k6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=bBJd4eH3;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797251331;
+	b=fRCqDNJ0gc4hKTYJkMbUGsJ2o7wlGb2mXZcUY3Mh0znDcjsNqOU5TbT1uc9y0MZm0e8b
+	 y+ysZqvIikwCsnEQtjWnySc1jf7gPXCAFtbdalrNCVKxKpAgWwObFOBn1VzESJiZV3O9t
+	 RHVX7pjhhD0Y5fsRDqj9EJ25PUkBBi+lpGHuUr0rIvwXNaik2sNeXvjQFeP87cDtdXybs
+	 nljdRCkWV6OQT7+GuwhM2+vhwVHlhubqfy+I4FBrd1ZhiWth1kiH2Ccl0PeGL4UhE87eW
+	 mjdOPsE1WEgbdx4GChnEtZGR+iLDDF3Gtb5XlEOSbST7IvI7GPpvAVGk/82bYpa4Jug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=AIZUItQvB89XUL2gIbZD7InsWZqiCl3TeZ/8bKVrdIU=;
+	b=0Sl0tDngBLVj14Vz9tbbsS12iP3TuBw9zUrFyY3pBgOW0WeN07TUWXDPTL5BWzRKzqzB
+	 n1jxyOpCAK36V0nu9NQSkEG0HNW6N+Kor23ul/8RqW/yCzPLsvst0HOzRAxUcwXVkYYAW
+	 lypmqtqXWtfMWdLP3RZZmut5Hot4BTftiMjjLx9ZWBeTTaVRGNlTIBH8UYnj59uZS4qs/
+	 nyC4D8HmhJTu3bYiS8zy31NSZf+Np+jbxMDsf1LvKCY61LJHWJ4PwUG0abx7pP4wRlQvQ
+	 fIN9tEo/jo7wgDl9FOOVo7x8U6i/7ryCcvNM7X4+MG+09P14gl6qsAT1A9KAayQ6EBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=QWMyrSok;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33820606A31D;
-	Mon, 14 Dec 2026 12:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33820606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5561E606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:28:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5561E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=bBJd4eH3
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 6D7E05340321;
-	Mon, 14 Dec 2026 13:27:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797251276;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=TQBxNU5XTzkJcI7Z1wgrmJGQI4KbX8m1JZeKchb1tUc=;
-	b=bBJd4eH33dRYI3eIEtT/LrHET42fTvPZbeYB1GCYBg7wJ28vcjchU+AKPsmKbD4dKmPIYZ
-	7nMTe2Btze9JXjh29bFHDJDxvRM0c6JYt7hQE4h4JtQnraCyXtd8rt3mFi+wiA3RMdnKjf
-	BhUs6Y4GuffBebM0+uP+2BHx2N5pacM=
-Message-ID: <a9516b94-690f-4c27-992e-7025427928f3@ixit.cz>
-Date: Mon, 14 Dec 2026 13:27:55 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=QWMyrSok
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so2010881b3a.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:28:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797251330; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b0CIfSfHMwrzydazNCd9iRDVs4+vDd1h5BnWkMqt+9gKoilV6Zphok9f8xAT5p8IRO
+         tazzHXCBqazc3cTlPFGeloXkLzkdHTb3vgE2SafwNXAwwRvmGHDJ/h8vAY9IGWliYy1P
+         ZvVIAdGQiastEWJMvCO4ebctEPmYj22dpDCA/AXUZH5qvu18PMzOunViZYNu5GCpcIc0
+         TcCOUjw1oqBpXKJHTykEeE3WrXN5fmr2MmDtSw6nJwgGVkgqRzf/psdFQ880siVU9fPx
+         HxbBYhWrsPhkeIlG4CXPToTBBPLDtCSfKpxpOa+YZ0ae9YyTctq4h2XziweZYE3riyTq
+         fSyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AIZUItQvB89XUL2gIbZD7InsWZqiCl3TeZ/8bKVrdIU=;
+        fh=0TN35tEjLWWIhc9ys5H2GOtYRRbBua23mj/FWc898Uc=;
+        b=A9ZFSLLSCN08awweLXjmRrZV9HMX9ZXNQFXIgpKZxtj9kJ3OsVAPA8hMDCCPq6GHL0
+         9cvCyBskIOvUufic3QMjIaVtSyh2Jo6j+Ez3D7NheIogkomQF+AK3cmgVAeKAo0WfMJ4
+         r40PMKnTENSSJ4B3LmkA3oiEAldvnUMBe/LOcUHMyjTg3O85n4MSvrTq3TMdYW0Vmkv0
+         6HqlC9KcZLMDaY0l2iWUUtk02ujuRH1zXuZzFo8BDrDxFvGbTgecF/shOjMKiwaIhQo4
+         AyF7rSgirUsXYiHtxoyUJDFQlT9KsEam6n8sdwVsB0/LHiIH1zgw+O9xHu3FZc5IS+3G
+         aAdQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797251330; x=1797856130; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AIZUItQvB89XUL2gIbZD7InsWZqiCl3TeZ/8bKVrdIU=;
+        b=QWMyrSokOh7dnldTV+8MFgnVr8khUdORlSag1ow4ZnLjOik7XCmgqQ7AaLzHUhhzmM
+         rf281W0mroLgFam5PHxBJysyjwGlue1CRi8Z7udBRAVZw0JmL+J1Jm5CvX1bRQwFuwyc
+         7gU5N7/QtBqlkwJytpiV1UnNyS18zTpLCgTWg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797251330; x=1797856130;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AIZUItQvB89XUL2gIbZD7InsWZqiCl3TeZ/8bKVrdIU=;
+        b=BM/r0zZ/bLni3G+g/gnCXaPo3eMuDWgRCDKl9wTsNlUaUB+4U7tmBz4XGy4YeZD3qt
+         BTlEL5l9HALtYwtkl7tGxplmlvmD0vXafB8a6AdIv2ZRsrVF3hCkjn8A2Vz8ShoxNVFr
+         RrdYdUcq5q0OsUSFaiJDoWZQst+ZiuQnQsMr7ZcTI5M4LJI1JVwFpDFg6Y2oQsGHLuKv
+         rfSvsl1GeiDG8Lkxx9CGLPuR1Ax7Tee3yeOJYNaXHL0Tq7XKmhgJQ+Ol8nbJfnIbSXOs
+         qlXc+hPoF+PmeCoyWLZwLR/c4Dfx3Io0i4GD2gDXaBeOoQMi4dSdZPuzidLQ98QmSM1E
+         ut5g==
+X-Forwarded-Encrypted: i=1; AL+hErGPoBaWzmkj6rqQzZ1sRVgVn/Jxg7vVPDDkfgYerxIJmpGgw5/Xo9aoRsmHaR1pxL9tnKVeMog=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2q4OqWvwJUAQSDPmPFvW7//G2di5hbjOyTnv8eRUD7cIxB81u
+	i5wa4wMMSnrma+9St6VBQbYigan8ERtUfNG5wfVoxB6+g+X+u4+4u3TbkRVSXSlS9EDVrfcTSZY
+	09OAiEPGCScW3kItA89OZwV1CSLyxGv9LsS73v/FV
+X-Gm-Gg: AZFdTZe4WiDc6YiWji24nRccF8IgYLQN6wAIcvrtf+cObcu+Jhxv/7SsQKVmphc+T3G
+	nt8K0ByAjLeJo6n8P1x5+FVg8ohNZ4t0OI6GOFeQoAR2SzoHjRjvjIXeYWqhy408ixZ+FIuDR5P
+	o/w3Peki5xd2KdxL72IIk3XMKnUy5YqfDKhrmv3alRkoCXOrrUkP8+tqU3+xvG1Ikivan40cg1g
+	NrfKACcI0k8ydp56h7TVmHzFOClJsLEcCBwjggivGXwBJOYZ53LV20ycb4HUKYtrZgOZfT2QFQ6
+	ilkQ/IT/IZB+NXKg4NOCzVW4qtBecN+ifNcEgz3wlUuewHlHyJ32IRDY8FD+YH5fVbtMC0YcfKA
+	vEpQtUtGttICyG7GarsnVX6AJiBfGXxiUu8Av1un6/Bc3GdWtajeTWNB91OPhllwu2fz5R645jd
+	9ZY1weJS/uUOZPmryB95PotvF57weThWmk6pq+O4Cl122yHYIuCFMLq/tNxJRfjnNDQYlBPYg5B
+	1ddP1w=
+X-Received: by 2002:a05:6a00:94f3:b0:8e4:6372:e239 with SMTP id
+ d2e1a72fcca58-8e9e9fed0e8mr4539331b3a.9.1797251330604; Mon, 14 Dec 2026
+ 04:28:50 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,146 +103,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v6 1/1] nfc: digital: fix use-after-free in unregister
-To: Yuqi Xu <xuyuqiabc@gmail.com>, netdev@vger.kernel.org,
- oe-linux-nfc@lists.linux.dev, Simon Horman <horms@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, stable@vger.kernel.org,
- Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com,
- Mark Greer <mgreer@animalcreek.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?=
- <u.kleine-koenig@baylibre.com>, Ian Ray <ian.ray@gehealthcare.com>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Thierry Escande <thierry.escande@linux.intel.com>,
- Samuel Ortiz <sameo@linux.intel.com>
-References: <cover.1797233951.git.xuyuqiabc@gmail.com>
- <20261214154000.318158-1-xuyuqiabc@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261214154000.318158-1-xuyuqiabc@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com> <179724002276.3136.13136276041353052247@kernel.org>
+In-Reply-To: <179724002276.3136.13136276041353052247@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Mon, 14 Dec 2026 07:28:39 -0500
+X-Gm-Features: Aa3M54qlUHA3a7QGl3EyeZNOhuaYPtRvYM8cWObwyJZBOMswXs_dNjk--2qRaC4
+Message-ID: <CAM0EoMnC+rieaiED9quW8OoMk9FfSBFOJ=qOkytOKbzq79Fdcg@mail.gmail.com>
+Subject: Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU re-entrancy
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
+	victor@mojatatu.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 14/12/2026 08:40, Yuqi Xu wrote:
-> nfc_digital_unregister_device() cancels its own workqueue items and
-> then frees every queued digital_cmd. A command already submitted to
-> the driver remains the argument of the async completion.
-> digital_send_cmd_complete() can still assign cmd->resp after that
-> object has been freed, which is a use-after-free.
-> 
-> Abort or quiesce the in-flight driver command before reclaiming the
-> queue, and drain the completion work the driver may schedule from it. Once
-> the nfc device is shutting down, do not queue or submit another
-> command: finishing the aborted one would otherwise hand the next
-> queued command to the driver while it is being freed.
-> 
-> Cancelling cmd_complete_work does not run it, so a response the driver
-> already reported can be left without a consumer. Free cmd->resp in the
-> cleanup loop, and free cmd->req for a command that is still queued and
-> was never handed to the driver, which is the only case where the stack
-> still owns it.
-> 
-> Port100 and nfcsim invoke the digital completion from a private work
-> item, so flush that work before abort returns. trf7970a completes from
-> a delayed timeout work and from its IRQ thread. Suppress the timeout
-> before invoking the callback, so a timeout handler that is already
-> running cannot complete the same command again. The
-> ignore_timeout store in trf7970a_send_upstream() is what protects the
-> abort path; trf7970a_shutdown() sets the flag itself. It also completes
-> a command that abort_cmd() left pending, including one abandoned in
-> RF_OFF/PWR_OFF after abort plus dev_down, and clears cb_arg after each
-> completion. That keeps the digital queue from staying blocked across
-> suspend and stops remove from leaking the command's skbs. Clear the
-> driver's command state when send_cmd() or tg_listen() submission fails,
-> so a stale cb_arg cannot be mistaken for an in-flight command at
-> shutdown, and return from the success path instead of falling into that
-> cleanup. Preserve the original state across that completion so
-> RF_OFF/PWR_OFF do not take an extra runtime-PM put. Cancel the timeout
-> work synchronously after shutdown and before unregister, so a running
-> handler is drained while the command and device are still alive.
-> trf7970a_issue_eof() must return after completing the command on an
-> error: otherwise it issues the next command, re-arms the timeout, and
-> can complete the same digital_cmd twice. trf7970a_shutdown() must also
-> set ignore_timeout unconditionally, including when it is called in
-> RF_OFF or PWR_OFF: a timeout handler that is already running would
-> otherwise move the state back to IDLE and let a new command arm the
-> timeout again after remove has synchronized it. st95hf's IRQ thread can
-> observe that remove already ran and must not call back into the freed
-> command.
-> 
-> An MD listen is completed by the cb_arg handling in shutdown, which
-> then switches the RF off before power_down(); otherwise power_down()
-> sees a state other than RF_OFF and returns -EBUSY. This version adds no
-> MD handling to abort_cmd(): the LISTENING branch keeps only the earlier
-> removal of the redundant cancel_delayed_work()/ignore_timeout store, and
-> remove() calls shutdown() before unregister, so abort_cmd() only ever
-> sees PWR_OFF there. A stop-poll during an MD listen still waits for the
-> command timeout, as before this series. Suspend does change, because the
-> same shutdown path now completes the listen instead of leaving the chip
-> powered. Stable backports should keep that state handling with the rest
-> of the series.
-> 
-> shutting_down is read under cmd_lock but written under the device lock,
-> so mark the accesses with READ_ONCE() and WRITE_ONCE(). Document that
-> abort_cmd() must leave no completion callback running after the command
-> is freed, either in abort_cmd() itself or through the driver's removal
-> serialization.
-> 
-> Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
-> Cc: stable@vger.kernel.org
-> Reported-by: Vega <vega@nebusec.ai>
-> Assisted-by: LLM
+On Mon, Dec 14, 2026 at 4:20=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] On PREEMPT_RT, net/sched/sch_frag.c:sch_fragment() can still
+>   deadlock.
+>
 
-Assisted-by tag is no longer needed. Drop it only if you'll be sending next 
-revision.
+good one.
+pw-bot: cr
 
-@Simon if this version is still good with you, lmk :)
-
-Thanks
-David
-
+cheers,
+jamal
+> --
+>
+> net/sched: sch_frag: guard against same-CPU re-entrancy
+>
+> The patch records the task that owns the per-CPU sch_frag_data_storage in
+> a new owner field. When the owner calls sch_fragment() again, the call
+> skips the bh_lock and saves and restores the per-CPU state around its
+> own fragmentation. Calls from other tasks still take bh_lock as before.
+>
+> Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang=
+@tencent.com/
+> Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezha=
+ng@tencent.com
+>
+> > diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+> > index 75ee527509196..31590401ecb31 100644
+> > --- a/net/sched/sch_frag.c
+> > +++ b/net/sched/sch_frag.c
+>
+> [ ... ]
+>
+> > @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_=
+buff *skb,
+> >
+> >       if (skb_protocol(skb, true) =3D=3D htons(ETH_P_IP)) {
+> >               struct rtable sch_frag_rt =3D { 0 };
+> > +             struct sch_frag_data *data;
+> > +             struct sch_frag_data saved;
+> >               unsigned long orig_dst;
+> > +             bool nested;
+> > +
+> > +             data =3D this_cpu_ptr(&sch_frag_data_storage);
+> > +             nested =3D READ_ONCE(data->owner) =3D=3D current;
+> > +             if (!nested) {
+> > +                     __local_lock_nested_bh(&data->bh_lock);
+> > +                     data =3D this_cpu_ptr(&sch_frag_data_storage);
+> > +                     WRITE_ONCE(data->owner, current);
+> > +             }
+> >
+> > -             local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+> > +             sch_frag_copy_state(&saved, data);
+> >               sch_frag_prepare_frag(skb, xmit);
+> >               dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
+> >                        DST_OBSOLETE_NONE, DST_NOCOUNT);
+> > @@ -111,13 +136,28 @@ static int sch_fragment(struct net *net, struct s=
+k_buff *skb,
+> >               IPCB(skb)->frag_max_size =3D mru;
+> >
+> >               ret =3D ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+>
+> [Severity: High]
+>
+> The commit message says:
+>
+>   "A call from a different task is not the owner: it waits for the lock
+>   and works on its own state"
+>
+> On PREEMPT_RT, can this wait between two tasks still deadlock against a
+> qdisc root_lock on the same CPU? The question applies to both the IPv4
+> branch and the IPv6 ip6_fragment() branch.
+>
+> The owner holds bh_lock across ip_do_fragment(), and the xmit callback
+> takes the root_lock of the redirect target:
+>
+> sch_fragment()
+>   __local_lock_nested_bh(&data->bh_lock)
+>   ip_do_fragment()
+>     sch_frag_xmit()
+>       data->xmit() =3D=3D dev_queue_xmit()
+>         __dev_xmit_skb()
+>           spin_lock(root_lock);
+>
+> The reverse order happens when a classful qdisc such as HTB or prio runs
+> its filters under root_lock, and one of those filters is action ct
+> followed by action mirred egress redirect:
+>
+> __dev_xmit_skb()
+>   spin_lock(root_lock);
+>   dev_qdisc_enqueue()
+>     ... tcf_mirred_forward()
+>       tcf_dev_queue_xmit()
+>         sch_frag_xmit_hook()
+>           sch_fragment()
+>             __local_lock_nested_bh(&data->bh_lock)
+>
+> On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK,
+> __local_bh_disable_ip() only calls migrate_disable(). That allows two
+> tasks on CPU0 to interleave like this:
+>
+> Task A (CPU0)
+>   sch_fragment(): takes bh_lock, owner =3D A
+>   ip_do_fragment() -> dev_queue_xmit(dev2)
+>   <preempted before spin_lock(root_lock)>
+>
+> Task B (CPU0)
+>   __dev_xmit_skb(dev2): defer_list empty, takes root_lock
+>   llist_del_all(&q->defer_list)
+>   dev_qdisc_enqueue() -> act_ct -> mirred -> sch_fragment()
+>   owner =3D=3D A !=3D current, so B blocks on bh_lock
+>
+> Task A resumes
+>   try_cmpxchg() sees first_n =3D=3D NULL because B emptied defer_list
+>   spin_lock(root_lock) blocks on B
+>
+> Would A and B then wait on each other with no way out? After that,
+> every later sch_fragment() on CPU0 and every transmit through the dev2
+> qdisc would hang as well.
+>
+> The owner check covers a task re-entering itself. The per-CPU lock is
+> still held across a transmit path that can take other locks.
+>
+> On non-RT kernels with CONFIG_DEBUG_LOCK_ALLOC, wouldn't these two
+> orders (bh_lock -> root_lock and root_lock -> bh_lock) also produce a
+> lockdep circular dependency report?
+>
+> Could the per-CPU lock be kept out of the xmit callback entirely, instead
+> of adding the owner check on top of it?
+>
+> [ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/QDISC-R0QC.v2.r0.20261210030600-1%40mojatatu.com
