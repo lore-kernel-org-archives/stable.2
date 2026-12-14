@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239286;
-	b=VSL+/41dGlRAE2DewH7xSsYnjZSORahgtP/4qHW/Whe03GrVgypLiOpHWeFvEPVkScKL
-	 h31PH29SisWtZu/hrEnCA5DNfLmtq0wB5/cHD2ksanju9M8phj7Hy5D8E0DDY8JWRYuSH
-	 1PzaN7eN/al4cLV0cfUD63QpwFVUmBnjhOwJBLlZYBUJ1dKhooNET1YOA71cYNshtPuQh
-	 LFxfJX6wNYzYQFOoRAeg72kiQ+4/1CRPHNgEpCQ/SfQuKXtB48gBz2u3AH9MDt/G9AlYY
-	 aMHavu9Dv/5JSwINQGe6jmqwbKyebbUdpvE5av17vl0PxMSsG79oVr+cu0a6Ry37Ymw==
+	b=ESLUzVcRA4R4zqlURsqp1jHPilCEpvyJzsz2VeLMY/QE1bkQ6G4AJEGY4xjf4RvYb3bY
+	 kD7HBkAu9sPx3mXAk6AkJAuxq4eTkJ1MtyNPV1J5FpjNpbq0LtHaI4BumiEzGKQoWLNlj
+	 ZB7udRt4J8RxAmqeHgwIhuzRGrGVaSEWvxr98/HPApB+G1Uy4NBEvSQniZIbv8gQzV7mL
+	 fQ2WXl6nTE1KKl6kfznTgqhe1Q/32n9v3e2Ps45mh8t/V2VHWW/rPl7LtFH70QieCWICL
+	 9ZtohW9jEUAUa0wKDlLAh03YqJZ7MaCYiUageK3JiaIuWiHrIxBpFD+90/ZbkAaygUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
-	b=AQsEpgRrBII1F4QBRztMHsl93QIQCdY7Yxhf63xz6ne32B4yLy3eKebm/3ZRlTiu0EUr
-	 qYAPnbkKi7pVJoHuFEHqZ9xoWe/MGtsWzfpcs1ir8xRYzjeXEDfBR3qvLCaQZsO1fx8Vz
-	 B28fwUPC7qaeak2+Ye3m1eqvyutIPt8mA7N8exex5lbHMakFNLcZbcU7Dq3++8uClpADW
-	 axaqV7qwRuJC78luPmglAwQrg4XDo/8LoHaRf3zCNr1hy7Jiqn/kbOnhUr2VycZJg4eid
-	 mqdhj29eVT9L2wTxx41QmD8KdtwMPFXb172sE071QyjcjgFsvbgXDxjp9928mBGkDSg==
+	bh=HxFl34p3TzQcmlghSuBePCsnYIxJgm6bn11dN/JxRJE=;
+	b=yU7vPDGaeSISwheWFRGCPhwJeH2ZZuOJerj5ijIMW249HeOOpPZ8WrkDE7qzoxxCdga5
+	 dgfpESlQf4Bb/JLjJMTxfEMWSGQiFuECpphIzAxsbvK/rmY8w1eUADnw7JnZsySuz/R+I
+	 ZMF5aECqgRUJoRQxZEJqbuKN49agP43K/glGNHt7hMbl8IoSgbNcGnk87XBAhMxTWQM11
+	 wmhxPNeBM9mvRfkzIuy/tLmPcBPWhb3TnOh6vL8VMF+RuGIzG7inq6R1yw6EY9T+iBUCX
+	 OwBuzLRGG7JDZkqFIKEBsNA5jG0wjgas0EqyuFANaGV68Nt2Hf9iO0tEcCnUWgej53g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KLw/02XN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6L944HD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B27C6074A99;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5A96074AA1;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLw/02XN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B71F01D68;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6L944HD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819011F0180F;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239286;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
+	bh=HxFl34p3TzQcmlghSuBePCsnYIxJgm6bn11dN/JxRJE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KLw/02XNwZ9IC5Y6hhmIIuVhlA02JEcK/VP4W3uzNA+0weWpQPcQo52QfhFjH+mHd
-	 hl2uiJOovXGoBJROCsqACU7vIqWCajeNzE3VtQJLCmtjqO6y7gYkkXjF+JwHgz+TN5
-	 +UMPzl4AkfsaWDdBPkdFOnbM4KN844KOwifoio//9GlzZ/49kM1QFDV+5fJNGkYQus
-	 hY4B5YO0dU8BIn2+NghLNCCm/UPvxV5a6EGnqkT/qqCE77yRolQ0BkDVuXvTxmFYIS
-	 dd/Apt02juY6Uj6Csp7RHcaS7vOrdnaFJBLeC1djqroDp8Di8hB8BSId55t3UTDgsS
-	 uieKDfvxSj6ag==
+	b=R6L944HDUdzZkQNaqRkTPo1shHurp6HdSLESVrTJRUmO4l/ZAZ2Gaa12dPVlHwykH
+	 eH4ejLAI+EBj6fZESY0LrXxV4eLUB7ax2R4yzeqV533pe8znky4npChJs5r8d5OEBo
+	 dc7aVOj/n8sREZBKpNuq9eYUKSNaurH83B9Wh8g3pne+4gLqZriCbO1VrMkZdfH6fw
+	 sW/i9nRh+P7ce4UMYyzbjKxlJG2FDwb1ZYFTmh5WL08+sFGXf1vK+iTXbXH/pDd0B6
+	 mVh/mJymBlt0eqZh7c3bY09l5aB+rrOi1IPqVkna86wnqpZgk8xT1461CnyWgtOBlj
+	 oTP89rQJOkNNw==
 Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, andriy.shevchenko@linux.intel.com, 
-	stable@vger.kernel.org, jakub.turek@elsta.tech, soren.brinkmann@xilinx.com, 
-	kees+treewide@kernel.org, jirislaby@kernel.org, michal.simek@amd.com, 
-	linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org, gregkh@linuxfoundation.org
-Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
- setup
-Message-ID: <20261214-bird-of-strange-imagination-0a7f2b@quoll>
-References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	stable@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: apds9802als: init mutex before publishing sysfs
+ attrs
+Message-ID: <20261214-tricky-robin-of-judgment-f5fb9e@quoll>
+References: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,72 +59,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152008.1710221-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 22:53:42 +0800, Yuanfu Xie wrote:
-> cdns_uart_probe() publishes the clock rate-change callback before the
-> port pointer it uses exists: clk_notifier_register() is called at
-> drivers/tty/serial/xilinx_uartps.c:1754, while
-> 	cdns_uart_data->port = port;
-> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-> driver data with to_cdns_uart(nb) and dereferences the port at once, so
-> a rate change on uartclk delivered in that window runs with
-> cdns_uart->port == NULL.
+On Fri, 11 Dec 2026 23:20:06 +0800, Yuanfu Xie wrote:
+> apds9802als_probe() calls sysfs_create_group() to publish the
+> lux0_input and lux0_sensor_range attributes before it runs
+> mutex_init(&data->mutex).  data comes from kzalloc_obj(), so until
+> mutex_init() runs, data->mutex is all zero.  The attributes are
+> visible in sysfs as soon as sysfs_create_group() creates the kernfs
+> files, so a reader of lux0_input (or a writer of lux0_sensor_range)
+> can reach als_lux0_input_data_show() / als_sensing_range_store() and
+> call mutex_lock() on the uninitialized mutex while probe() is still
+> inside als_set_default_config().
 > 
-> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-> event; that load faults as a NULL pointer dereference at offset 0x1c4
-> (offsetof(struct uart_port, suspended)) and kills the task running the
-> notifier chain.
+> Trace (excerpt; the tail of the trace, including the userspace
+> register rows, is omitted) from a v7.3 test kernel with
+> CONFIG_DEBUG_MUTEXES=y, with the unmodified apds9802als driver built
+> out-of-tree and bound to an i2c-stub device; the reader (cat) read
+> lux0_input while probe() was inside als_set_default_config():
 > 
-> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-> stub clock whose rate is changed in that window:
-> 
->  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->  Read of size 1 at addr 00000000000001c4 by task repro/83
->  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  ------------[ cut here ]------------
+>  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+>  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: cat/82
+>  CPU: 1 UID: 0 PID: 82 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  RIP: 0010:__mutex_lock+0xa49/0x1500
 >  Call Trace:
 >   <TASK>
->   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->   notifier_call_chain+0x5d/0x1e0
->   __clk_notify+0xe4/0x140
->   clk_propagate_rate_change+0xf9/0x110
->   clk_set_rate+0x48/0xa0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
+>   als_lux0_input_data_show+0x3f/0x110 [apds9802als]
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   copy_splice_read+0x2e5/0x590
+>   do_sendfile+0x5a2/0x670
+>   __x64_sys_sendfile64+0x142/0x160
 >   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000001c4
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Move the clk_notifier_register() call after uart_add_one_port() has
-> succeeded, so the callback cannot run before cdns_uart->port is set.
-> The registration only warns and continues on failure, so no later
-> failure path needs to unregister; the err_out_clk_notifier label and
-> its clk_notifier_unregister() are removed, and the two failure exits
-> that previously jumped there now go straight to err_out_clk_disable.
+> On kernels with CONFIG_DEBUG_MUTEXES this hits the
+> MUTEX_WARN_ON(lock->magic != lock) check early in __mutex_lock() and
+> raises a DEBUG_LOCKS_WARN_ON warning; the read races with the
+> still-running probe.  On non-debug kernels the zeroed mutex happens
+> to look like an unlocked mutex, so the lock silently "works" until
+> mutex_init() reinitializes it while a holder may exist.
 > 
-> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+> Move mutex_init(&data->mutex) up next to i2c_set_clientdata(), before
+> sysfs_create_group().  mutex_init() only needs the data pointer, which
+> is already allocated at that point; the probe error paths are
+> unchanged (nothing before sysfs_create_group() can fail after the
+> allocation, and the original code never calls mutex_destroy()).
+> 
+> Fixes: 22d96aa59cf1 ("drivers/misc/apds9802als.c: ALS drivers for the apds9802als")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-> (CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-> unmodified source bound to a stub clock and platform device from a
-> test module; a kretprobe test module holds the probe thread after
-> clk_notifier_register() and the stub module's thread calls
-> clk_set_rate() on the stub clock inside that window: the NULL
-> dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-> with this patch applied, no NULL dereference in 1/1 run (that run
-> still hits a separate bug introduced by the same commit, a division
-> by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-> left for a separate fix).  checkpatch --strict: no errors or
-> warnings, one CHECK on the alignment of the moved block, left
-> unchanged.  The patch applies to master 07aa4b02beee.
+>  drivers/misc/apds9802als.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
+> CONFIG_DEBUG_MUTEXES=y, with the apds9802als module built from an
+> unmodified v7.3 source and bound to an i2c-stub device via new_device.
+> The probe window was widened with a test kretprobe module hooked on
+> als_wait_for_data_ready() (the data-ready poll inside
+> als_set_default_config()): its return handler busy-waits 2 s on the
+> probe CPU.  Reading lux0_input inside that widened window produced the
+> DEBUG_LOCKS_WARN_ON above in 2/2 runs; a third unpatched run, from an
+> earlier variant of the guest script with a shorter delay before the
+> read, triggered in the natural blocking window (the ~330 ms data-ready
+> poll, before the kretprobe widened it) and warned as well, 3/3 in
+> total.  With this patch applied, the same test (window still widened
+> and entered, attributes created, chip init completed) produced no
+> warning in 1/1 run.  The patched driver builds with W=1 with no new
+> warnings.  On master b3b75d4f18c4 the probe order is unchanged and the
+> patch applies; on master I only ran checkpatch --strict (clean apart
+> from the missing Signed-off-by, which comes with sending) and verified
+> the ordering by inspection.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
->  1 file changed, 10 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
