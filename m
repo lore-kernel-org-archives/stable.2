@@ -1,96 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243843;
-	b=RUTzaBTUORzSJVpco/pFL3YXbduiXCm8tEKt6nwAsqGCIkjOmNtQp2uVVqxQTlnjHY+0
-	 AB9XxdjnjJDeISvs/lT54E/mmzknLaBvDRMUGmqq0rcGTTEuFSN1FnFHE96NsRriuRoBO
-	 6vcjYtGiI8yM9cYKKafdHQRYuka3xmikWswLXhwchuNZlEkaJ/Syj/93o1PeCQjXmavmn
-	 P2k+H0nRoRNf3GUtmK4aQfqo9wx2JXohyH6wBmcUrTpUwF7ozdDoOQbF6bQKUr68Xn0PD
-	 isVaAoqGizvnUzs+U/wNsl9xCSvI/quSERWl/OELp9uQLTr26s4Smo/b8RVgQQ1lmfw==
+	t=1797243973;
+	b=TII0oLIljYUgoAxDm3b/gQgXW46LjU+Oi24XJCLevBXQtXsgk6ElHcp/TE2eVpbQDICN
+	 8gZlDJX04aOM9b5k0YCXLh06dn4QZEGoy0X53h7uCnzJhAUADR33VvTYVEEbXQnyE8Q86
+	 JE8/Cq77/ipOTDaKI4cyAesHsr29Q274Lez2yn7p5xKXk9Qmq/DB8OI7/dF2/gejJPdr3
+	 ofQBrTpmjmTwNaBwJX2xVui9YSLWWDTL2JMgrqRMm0lGrMHyZTfxQ8dYExGR782G+m56o
+	 sYNebsmgqd1MHhMj4amnlbG4ixGPOuJc7au8L2lQ4uxknvL1Z8jCtBmmNpDhMkyqBlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-	b=RkQBkFFSE8YMAe59L103kA9FIgVOMR26O1h4jJUTenGym12WJb0ARs+Me/6P8CvXPASQ
-	 kAgftzgs34QPeiYbmHu3BcBWF4KvkOWLOLF7louUMDUEew0MOZqRFmWHh2+24i1qAT8/X
-	 DYtkD5wBvF6NUGOKa9HbHYQmOQk648elmKOtgSIa+mpn2Iz1Jx6hSqrs9klG/hYnB+eF0
-	 Yg5sfIhtdDLyf6joSH7C7UAAgizslzMnbg8U8dXvC40q8iTwiEkxfQZ9LsVuI0S0ASQ4e
-	 m1D6o6q+G81sEzMf1fkKJiF7o78Bl09yJxP1X3ghaRbMA43XbN2bqhO2KKq7kC2XzCw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bLVY5ivTqT8xegYjZtsBi+nUBv8T5GM/M6y2T0MeF7I=;
+	b=p71WegMPrDU2vVf+Cjy4qQATZSbyuiljMpadPt1bu3AaFE8KMyEnx4ZT4ym+aeJcg/ZM
+	 /zDfUVsAzx4OhRiduTG0UMAvm/jzsKedELtueB1NQH4xOFZ1Qf/zj9I2HETFXHDuDx07Q
+	 ZpIKWgUSrwyax6jWvvxs+w+y7cKBiTF6YgdA0eEPbAKrmAygM4GvVYcFVWWAStOLYpapJ
+	 /oshVO6HYNf12B4MfPCqfQlQJrnqPAdnxslSxHGXSIlu0lfXD5paOXp0isgD3PM+AiEmr
+	 w7ng0xn4ajMYoRUp+yd+inLQI9ns1lZT4vyePfuQz5bAXqUbqABX87ijqz04mXZ7gXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZnzxB1m;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dakUkIUF;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A095606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A095606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A37F606A32D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A37F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AZnzxB1m
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd81927addso6859555e9.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 02:24:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dakUkIUF
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so32258915e9.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 02:26:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797243842; x=1797848642; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-        b=AZnzxB1m2GxDHd9KLqrrugzXAxWrapxWwzr4UH+PmhhYaP/o8Nry8GkTHvsU/m8M2w
-         llUZF5mmFzc3LYwU6WK0E/LxxKmtgcIqJ5k+mFwdnI19hZEotJr+qgfhxVvN8kmxZVMw
-         tvyIcQAZEyuM/QWIwOdpJUR4i8jNCTdMTwO1zaWepGK+KAbSn8LEzCpUibbvrf/WBE2Q
-         v0p38Fb4rgvEz/8krXe4m2hBcpYjBT1XXXhozkXDz1pJp6ZwuZV6NbELbzOXw4EQb1Gb
-         arcf1kzDBRek4my3Ekis6jxhBDrV2wEyziW0X/4BGTkXlp/pdb0FuUsWFSz9N46azomA
-         02LA==
+        d=linaro.org; s=google; t=1797243972; x=1797848772; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bLVY5ivTqT8xegYjZtsBi+nUBv8T5GM/M6y2T0MeF7I=;
+        b=dakUkIUFhl7zXukmZxVs8yiqQozBcNSImTtvfxBEtLLMZMVx3kZOb7+yhmoNUTHohK
+         uPqf5j1h29hjxsaHoCcVB2IaCN3DXdpqRqpe4AyU7NWiHb95QjrqadOttfLD1hiAGuwF
+         y80LekdyGbWwwMBUWrqHByTvo3wM/1Iogay1y0qJAg4kMtk0JAdrmSLpIQrAhzZ/hQMa
+         awahF/Vpl7zStL1luQC1TMPvcnMkFI2powQwuXYYIoZI8H6liEnrND0faYqTMZ/sk0xH
+         BTYpPytjyGOC2eRXfYhZ1JmmdAp7f6c4c4BAfKQdt3ULeqGnjSWXaORMdShkSSj+gxcL
+         xPyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243842; x=1797848642;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TW6aHgKky4877fZ2FBAhfeNhRtevBELZJowjfTQOwkk=;
-        b=Fp47JztVp9XMC9ZWYC00c7DsDfWjmH+ahVkvnldQ2DgfbVkdbFT5NWIFvt7xAPlSW3
-         lTrfPUAdsr7S02gDsEdBMnHW9FJU61VFWW8b4Gj+vNOSVdL6kGhJF+csUjrA6oBILGKX
-         4eZj+M377lkerY1Au/lBTFQnn55fD9VXF/yuwDRr4Eln/m2sTvGUtGok9opi7ww4C+qb
-         7QxDBHq9Zq2beHHjQtFj+L3dmYC5BeKrcIWtE/KrZoeh9Fy6tGBWeBnP/rixJrQjxii+
-         OvvBRZD0DqaKnE+kFH7zoFXucprrIEhavqPRdIfRvbRG37KsSHm13GgZRWvoFQcRtut7
-         yNoQ==
-X-Forwarded-Encrypted: i=1; AL+hErG1EYAB+fljZDZUl9ZmofYrMbI5hC/fIeDTljJsZsvFGDuIVMpXdgRTW3tEolM8BshxZWERxeI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9N+rmsePyriUCEK5OvFUMzFRig/52JqeZ+MVpwcVlfd+AhttNk
-	2Vr22QeWhnCTJsYbV8+GELuZMikiO5v3324+c6irTfU0qG+YhFP+QKQs
-X-Gm-Gg: AZFdTZdhbSV9W29Eid+Qse69nV2qboH59h2lcNsrRbpRwS0VxpulaOcTDqQ4cRnclaR
-	0F1ZvMpsfLIazsAWyfv3di2OAE+dG2xCcHXjuqiLlI0J3U/I9YzhPx1GNePoMTWhlI+01tR2bo8
-	wHeVvXgLFASZHgHu/5QcXCAeMr5wFKvGrSpqQb40kI9VCIyukOy3TUmVcDvS8KiO5nWwbfc+ixo
-	RRT2Vzq99fXV9UnRCz7vQidrZY18o+rb0v+taN1KxCVZJNJDtW9mFOPCl8bDdPwvv4JAB/9UqHv
-	c75H0MLVFMXcTp2s3sY5j89yFsOinucu+hwIjZ1Z5bTGnHdOIgZJeYDud+dUmk8JcKfJsty56in
-	Y5GLJPSXQ7QcVIh9PbuvAbVIBwm9YFMuUYuA+VE+mmCElXxqh0aSAKwZefCPMxkd2qOQ94NRFRH
-	8T1v+HXPMJ9ykRYvjw0BcSCJyN0o7PIWRIuMCpQInEw9kMf4PYukaw66k8kztOhwcx247d+2uAK
-	cOorUd5w5vrH49WX5kryjCnPJQqXaTrDJW6i9IogoNMXZCVwIUJoXFytUht1bMq4+nTe5eWiF7E
-	SS0Gb50fTu2EHXBcfdnm2w8MtvaMI5ZS2uFicT+lzxAcOyihYiQ+c2bVDClXA65Ips7s3HVq92V
-	zkMOT
-X-Received: by 2002:a05:600c:468a:b0:4bc:2ae7:6dad with SMTP id 5b1f17b1804b1-4bc34d7c74fmr116530365e9.23.1797243841883;
-        Mon, 14 Dec 2026 02:24:01 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.113.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm302308485e9.3.2026.12.14.02.24.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:24:01 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: linux-cifs@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>,
-	Steve French <smfrench@gmail.com>,
-	stable@vger.kernel.org,
-	Abdifatah Suruur <suruurism@gmail.com>
-Subject: [PATCH 3/3] smb: client: bound SMB1 TRANS2 data area in POSIX ACL query
-Date: Mon, 14 Dec 2026 13:23:52 +0300
-Message-ID: <20261214102352.73068-3-suruurism@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214102352.73068-1-suruurism@gmail.com>
-References: <20261214102352.73068-1-suruurism@gmail.com>
+        d=1e100.net; s=20260707; t=1797243972; x=1797848772;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bLVY5ivTqT8xegYjZtsBi+nUBv8T5GM/M6y2T0MeF7I=;
+        b=PqwQ83ybjVN3jCwrivS6LLOiJq3HxXjTQyH8uP4z/kDgvXc4MXbdnDJRA4gF9ONF7q
+         L2JuMHsgyZTL5jdfaWApq3sfWySom8s0E0OuVVMvvDgGv3KiL92N7da9K7P/lv7jigmJ
+         aCzFcR0PPU4m2RWrNfjb8oS36tusSnAqFrV8pTMEaYQ2Zkg+9dythQxuCC1HFeNrAcAW
+         qLWp/XTCK1SCtxxTPXOYAkP3FYDLmLLlG9OfjIr0UmZTShZzC5auPBd9xqaFqehnh4fk
+         63BevfkUBr0/ybMLS/AYyC5H4PXylCiFtlw8mrYPcQdsX6QSOugtlA+PKdjYyH6NAh0b
+         jRCQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2ARVPTCH43HzN21WiBVRpRNybWF2BGuhS5kb3rwBepT3Qnacov1EzYJDbOzkU5Vr1KxtQpGQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97t8FLHEzoYhEwVz8uNDySfxXD4X4AuGdGZqmq5cdbFdK6WIE4
+	tj4Njv1qrnbgaUF8/yMYAXHvmNwOTRaUQCmZgMD+omn4LhV95D+Sv0N2I9DhJZPPIDk=
+X-Gm-Gg: AZFdTZdw68LIr77n/YUGgNtIcESWJv4mNc3sV6YF7ObpkXkB8tck+TTLRfjukaKW/8s
+	pHKg3jL1+LnqTMl2iPMiVPUI4qg3XAf/57T9PYIuLVPRusHRmlxGinL/pcLVkrengDHQMLao7BH
+	bVG9bZsZ2BoS/z/6vhKuFlqt/YqSzm6YhAvPN9Nab7o51k+PeWry6Xw2sVsoImYqLCQ0Bzj1XDy
+	c6jmbUohVICIPMv/rc7x/wlM/lFpfCH/3hs5xtaB2wQIg9nfiJ+wr6PnZCFJoK57X95Z/y1B3iZ
+	a4VVEX557U4y4u0rTrQ1ya5JoKFSkDKtJxWHgJLZ2FA/bUmuV0PPkoHLZ6/zUAbD9qNRsrNoQYa
+	SynFrhkho8egYR1+q3MObtperShBwnPicrQUBZCvOGN45RWLC9Wci6LeXJ3u+29Bqq0jqC5SrKA
+	lUa49ogNKNYDIGf1d3fB0pu1rWqkw85j/Hwt3U2P5lvepANkPOsyrYTe6IUBpd+g2oqykdKVqhF
+	9Cn1oEsr1cWNHNWVJaAVL7VwxSOmwAq0Ur7tjN2qLmMDM01xgkRtuWlMXB5Xy3dLY/L27isLWq8
+	zU9AdYxJVSOyWQyPcZh3h4/gBl36V1sRMgR5RauhC4EuoODX75qF9Gyvngq8hY4=
+X-Received: by 2002:a05:600c:310f:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bc368a4f9fmr101969255e9.22.1797243971845;
+        Mon, 14 Dec 2026 02:26:11 -0800 (PST)
+Received: from [192.168.0.167] ([93.107.68.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aef2adsm161805695e9.4.2026.12.14.02.26.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:26:10 -0800 (PST)
+Message-ID: <ce86d792-23df-4294-888f-d27fd92467fc@linaro.org>
+Date: Mon, 14 Dec 2026 10:26:06 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,49 +90,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: qcom: camss: Manage shared PM clocks with clk_bulk
+To: gollusciolorenzo@gmail.com,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261213-camss-clk-bulk-pm-v1-1-97b87738f212@gmail.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261213-camss-clk-bulk-pm-v1-1-97b87738f212@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-cifs_do_get_acl() passes the TRANS2 DataCount and DataOffset fields
-straight to cifs_to_posix_acl().  validate_t2() caps DataOffset at 1024
-and requires ParameterCount + DataCount to fit in BCC, but does not
-check that DataOffset + DataCount stays inside the received response.
-The ACL parser reads up to DataCount bytes from DataOffset, so a
-malicious server can make it read up to ~850 bytes past the cifs_request
-allocation and leak heap contents through the returned POSIX ACL.
+On 13/12/2026 22:59, Lorenzo Golluscio via B4 Relay wrote:
+> Commit e4a73365ec8c ("media: qcom: camss: Add PM clock support and
+> integrate with runtime PM") registered shared CAMSS clocks via pm_clk.
+> Because pm_clk_add() prepares branch clocks at probe time and
+> pm_clk_suspend() only calls clk_disable(), the shared camera AHB clocks
+> stay prepared while CAMSS is idle or suspended.
+> 
+> On Qualcomm RPMh platforms (such as Kaanapali and SM8750), keeping these
+> clocks prepared pins parent RPMh oscillator clocks (bi_tcxo) requested
+> across s2idle and blocks XO shutdown and deep sleep states.
+> 
+> Replace pm_clk with clk_bulk_prepare_enable() and
+> clk_bulk_disable_unprepare() in camss_runtime_resume() and
+> camss_runtime_suspend(), with a devm cleanup action and a
+> devm_clk_bulk_get_enable() fallback when CONFIG_PM is disabled. Also roll
+> back previously configured interconnect paths and disable the shared
+> clocks if icc_set_bw() fails in camss_runtime_resume().
 
-Bound the data area against smbCalcSize(), as the POSIX lock path in the
-same file already does.
+Just in terms of a patch this is a classic LLMism - too many things 
+happening in one patch which should be separated into at least two, if 
+not three.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+You're trying to fix two regressions here - so each requires an 
+individual patch and appropriate Fixes: Cc: stable etc.
+
 ---
- fs/smb/client/cifssmb.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index ccda0cefc1022..5c6e3d81210b5 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3546,9 +3546,18 @@ int cifs_do_get_acl(const unsigned int xid, struct cifs_tcon *tcon,
- 		else {
- 			__u16 data_offset = le16_to_cpu(pSMBr->t2.DataOffset);
- 			__u16 count = le16_to_cpu(pSMBr->t2.DataCount);
--			rc = cifs_to_posix_acl(acl,
--				(char *)&pSMBr->hdr.Protocol+data_offset,
--				acl_type, count);
-+			unsigned int rsp_len = smbCalcSize(&pSMBr->hdr);
-+
-+			if (data_offset > rsp_len ||
-+			    count > rsp_len - data_offset) {
-+				cifs_dbg(VFS, "%s: data area offset %u count %u past response length %u\n",
-+					 __func__, data_offset, count, rsp_len);
-+				rc = -EINVAL;
-+			} else {
-+				rc = cifs_to_posix_acl(acl,
-+					(char *)&pSMBr->hdr.Protocol+data_offset,
-+					acl_type, count);
-+			}
- 		}
- 	}
- 	cifs_buf_release(pSMB);
+bod
