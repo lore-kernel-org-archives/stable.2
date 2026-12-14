@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.196.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255444;
-	b=a69e2RrKMfwhsHzl+9Fd4mGjHOpal7uv1OIuEr1/MJypSkxO/EZUHTfAApWgcIGHHYz3
-	 JoiWSQDJAWfcz7xoKTgp5jIMxuR8cJme8Ot7d0KnBYcksQFewBqgJ0mbhSJtEjSUMv/RY
-	 cOYzN99tMjbyoYVs616eapR1qbl/gCmCz3w+tQL3vLBm3136GiFGcDh2ctnAvh04NqJ4t
-	 XdULuhL6JwdPclfwuP/R5o9SZRkIQGPM1uNiaAl+wECR+PQdRT7eriTQwjyA4eKshgs2h
-	 u9cfdXlPmfb/V1W3f+3MLRnKQjBGKzMXyd4qMI6J2007kD6arPoCDEWknXiYGYcK02g==
+	t=1797255933;
+	b=touc46WwBcTwcQk9aVNrndeUZqjvL3Qe6t4lrTeYUSAO7Twg6FEAUFru8m68bWrNLoth
+	 hmx+UAmyKWZF6eX793GJZ6Tqi4JvW+jKxCqA1Y2602CGBWBY4HDieXJ3ya9dDKP4CCKh7
+	 iddncenKIVM0AXyvSh/R8jU4FVbldwX1aqI6LYE1sbXCjxzndJWqJonirHaYQAP8mbbeB
+	 3cVi2oGP7EvMDF4gaoDBIVD74TCOUtjSRZag61IGUAzOrk173lhdmryBFXDm6vF2O/A6+
+	 Qi9VyaLiWmdaLjpyU0UM/PzP1J+s4Muh+Ry9Q36/YR9oTgjmOHknQyZrDNjdjyLBpEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255444;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
-	b=G5T9in5QzTugwr4Kp1nud2mWKPHPy4J4wFFThmxj6m7lsx69rPImEQ9V6UT/2usQXHkQ
-	 RwsdN0Bv7onAc9aNXjh1aC+C+RxNVlIned1XqKqcsqDWUEkrvWFJ/wjgFQ7YxaT/PH6M7
-	 38WQhYD82Poshdzd4flYADcRcxfWH6LE31iXgDkLjTlweUUWDiEsNQt81hjJ6xK46UDdU
-	 PbIYd/JHw9Xe9UC1bvfmtVggcePIhUkg8FOp40m1aTUCkiLV9eFnJzcBADJSuvc4LXnOs
-	 K+rGKJRnS8hOWi4f1SttS6ORXdj8KHx+oPLlSYQ2bLU4bAklL83BgENdw5mR+A5wC8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255933;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-KSMG-AntiPhishing:X-KSMG-AntiSpam-Auth:
+	 X-KSMG-AntiSpam-Envelope-From:X-KSMG-AntiSpam-Info:
+	 X-KSMG-AntiSpam-Interceptor-Info:X-KSMG-AntiSpam-Lua-Profiles:
+	 X-KSMG-AntiSpam-Method:X-KSMG-AntiSpam-Rate:X-KSMG-AntiSpam-Status:
+	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
+	 X-KSMG-LinksScanning:X-KSMG-Message-Action:X-KSMG-Rule-ID;
+	bh=zUJdTHX9rr25adet0Y2mxcA/nlDzF7j7vb0wOdFqwGo=;
+	b=tf9BqM/Lc+LmkKzLfxDV29OSLSNto1vVP3iLbH5dZ73n/hOacq1d7Bw5d1l8NqmODJCr
+	 wwTG8MSv6hLBVaDevVMkg56O05T7Fo2qiJ35Eci9QJkPTdh9NDCMZHhv9lpdh7bFOmqgC
+	 /aCv3pi5bO6q9zoxpuh5VJuWm2Gx6r7FB5BINAkxLFj9iN/j63ZL1TqMeqf8bsABDtoBW
+	 8d2G83iRj+cPXpcaIKSzAE8yQWNr+7Ov488siyzEKf6p4r4cu/vTKqJ1mMJQPRLkS1bb0
+	 Xj6kJ0SLlv51G1YEy73Q8oeog45xPG/Re3+G5SciV0VEgjKI4VafjgC12sSvWbUDMOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CmrfuQy/";
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=astralinux.ru;
+	spf=pass smtp.mailfrom=astralinux.ru;
+	dkim=pass header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=K+jJrdAS;
+	arc=none smtp.remote-ip=37.230.196.243
+Received: from mail-gw01.astralinux.ru (mail-gw01.astralinux.ru [37.230.196.243])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C10606A336;
-	Mon, 14 Dec 2026 13:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C10606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3003606A31D;
+	Mon, 14 Dec 2026 13:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3003606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=astralinux.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=astralinux.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CmrfuQy/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797255443; x=1828791443;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
-  b=CmrfuQy/kQ8+vN/q7pvDjSU43I103gVL9vS4neTNZqCDnrJZIUafd7IK
-   NlN69P00T8qIZlD0gugCaWnr65OF9V2iT9dF39E4l5TuNNjWXy0KZ5IHK
-   eid4wNDbPi712AGUlMUj3Pm9xSy2L75QUmpS7GmWBK8njpWFub0jWxFdo
-   2jrQWl44qOHO/EqGvRnTsyjV2n5TrbMVS0M4H/TcLwlVnoKTOKjjxq4jF
-   mSgSlVJ1MVL0NI5ckb054XSBzKWu91aP05jPeguN/IMAmrpX31mT4uofx
-   WDjz+g9fMlju4o+CPq5hG2r2Bl8jzqmStY4k+qwHGVcq7EFrzBb2nU19j
-   w==;
-X-CSE-ConnectionGUID: 2oWYhN+dQZCsJBNF75HcyA==
-X-CSE-MsgGUID: FhVKV3WIQ+u9YInwJsksbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6156493"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6156493"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:23 -0800
-X-CSE-ConnectionGUID: G3pirWRcRD6qfeZjgNkrGQ==
-X-CSE-MsgGUID: Ow0TqcbGT/m8wRI4kPBHMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16850998"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 05:37:21 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 6228C9B; Mon, 14 Dec 2026 14:37:20 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:37:20 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
-	Fan Wu <fanwu01@zju.edu.cn>
-Cc: linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Huang Wei <huangwei@kylinos.cn>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
- remove
-Message-ID: <ax_xEHWVyUjWEI7t@black.igk.intel.com>
-References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
- <20261211150705.2915536-1-ivanrwcm25@gmail.com>
- <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=astralinux.ru header.i=@astralinux.ru header.a=rsa-sha256 header.s=mail header.b=K+jJrdAS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=astralinux.ru;
+	s=mail; t=1797255921;
+	bh=s6sUCvPcSUBLc14I8PZ5u09SCQYle4AZwAvzoQ4sj+Y=;
+	h=From:To:Cc:Subject:Date:From;
+	b=K+jJrdASdoAr/CVNQIAMP0utospTS6mxJ6pthATF/ncG+4l7YoFh1DE5Pjay3OE0f
+	 2zGhSW1nae3htduA0a4KOtyKL6G+2FQJ4cieUb9xYiQ2Ii3/FhQOXP/pilf21i6u74
+	 GQqcI5FWPWpLQETXLRqYOafIUn+TFwLU4SgBA3Kq/fqoRRIJPmV/974ibPcqZ1Dsif
+	 JCrXnrN+I/8oDoNn3ZmA9/CtaAVkdy3idtEq6owH3Ft4+i0xlnc2+v7NhkOL4nkcaC
+	 AJqpokk0yeczvhe3qw0HIf4QpEOxUVdMDVbBkn6u7ssiIwD6YGK5lFbg+iUvw3rvSc
+	 /9Y4jEn4+xfdA==
+Received: from gca-sc-a-srv-ksmg01.astralinux.ru (localhost [127.0.0.1])
+	by mail-gw01.astralinux.ru (Postfix) with ESMTP id 70C7C2600E;
+	Mon, 14 Dec 2026 16:45:21 +0300 (MSK)
+Received: from mail.astralinux.ru (unknown [10.205.207.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-gw01.astralinux.ru (Postfix) with ESMTPS;
+	Mon, 14 Dec 2026 16:45:18 +0300 (MSK)
+Received: from DESKTOP-D46TNHI (unknown [10.198.50.191])
+	by mail.astralinux.ru (Postfix) with ESMTPA id 4jp1dp2863z1T6M;
+	Mon, 14 Dec 2026 16:45:18 +0300 (MSK)
+From: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH 6.1 v2] minix: avoid overflow in bitmap block count calculation
+Date: Mon, 14 Dec 2026 16:44:53 +0300
+Message-ID: <20261214134454.1373-1-mdmitrichenko@astralinux.ru>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,142 +85,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
+X-KSMG-AntiPhishing: NotDetected, bases: 2026/12/14 09:29:00
+X-KSMG-AntiSpam-Auth: dkim=none
+X-KSMG-AntiSpam-Envelope-From: mdmitrichenko@astralinux.ru
+X-KSMG-AntiSpam-Info: LuaCore: 138 0.3.138 1cb7477389d6c54661f6462440612b22bd165dc4, {Tracking_uf_ne_domains}, {Tracking_from_domain_doesnt_match_to}, mail.astralinux.ru:7.1.1;patch.msgid.link:7.1.1;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2;lore.kernel.org:7.1.1;astralinux.ru:7.1.1, {Tracking_test_seen_ips_negative}, FromAlignment: s
+X-KSMG-AntiSpam-Interceptor-Info: scan successful
+X-KSMG-AntiSpam-Lua-Profiles: 208403 [Dec 14 2026]
+X-KSMG-AntiSpam-Method: none
+X-KSMG-AntiSpam-Rate: 0
+X-KSMG-AntiSpam-Status: not_detected
+X-KSMG-AntiSpam-Version: 6.1.1.29
+X-KSMG-AntiVirus: Kaspersky Secure Mail Gateway, version 2.1.0.7854, bases: 2026/12/14 02:56:00 #29104564
+X-KSMG-AntiVirus-Status: NotDetected, skipped
+X-KSMG-LinksScanning: NotDetected, bases: 2026/12/14 09:29:00
+X-KSMG-Message-Action: skipped
+X-KSMG-Rule-ID: 1
 
-Hi,
+From: Michael Bommarito <michael.bommarito@gmail.com>
 
-On Fri, Dec 11, 2026 at 12:07:05PM -0300, Iván Ezequiel Rodriguez wrote:
-> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
-> handler is gone, so a late notify uses freed memory. Removing the
-> handler first does not work: ucsi_unregister() waits for command
-> completions that only the handler signals.
-> 
-> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
-> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
-> before the wait returns, so a cleared connector-change bit comes
-> back. quiescing is private to this driver. init does not write it.
-> 
-> remove() sets the flag under notify_lock and drops the lock before
-> ucsi_unregister(). The handler stays up: completions still run, and
-> the connector number is masked off so ucsi_connector_change() is not
-> reached. The handler is removed next, which flushes kacpi_notify_wq,
-> and only then is the instance destroyed.
-> 
-> notify_lock publishes the flag to a handler already running. Holding
-> it across ucsi_unregister() deadlocks: that wait is completed by the
-> handler.
+commit fb3e566cafc38fe3ba35e6843a2d529a3748870c upstream.
 
-I think this commit message needs improvement. The whole message is a
-bit confusing to me. You are for example first referring to
-"quiescing" without explaining what it is, and then you are talking
-about a "flag" instead of it. You also use "remove()" and "init"
-instead of the full function names. Etc.
+minix_check_superblock() uses minix_blocks_needed() to verify that the
+on-disk imap and zmap block counts are large enough for the advertised
+inode and zone counts.
 
-Maybe LLM would help here. Perhaps also use some other name for the
-"quiescing" flag?
+The helper currently performs DIV_ROUND_UP() in unsigned int arithmetic.
+A Minix v3 image can set s_ninodes or s_zones near UINT_MAX so the
+addition inside DIV_ROUND_UP() wraps to zero. That makes a zero imap/zmap
+block count look valid, after which minix_fill_super() can dereference
+s_imap[0] or s_zmap[0] even though no bitmap buffers were allocated.
 
-> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
-> Cc: stable@vger.kernel.org
-> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
-> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
+Impact: mounting a crafted Minix v3 image whose s_ninodes or s_zones is
+near UINT_MAX makes minix_check_superblock() accept a zero bitmap-block
+count and minix_fill_super() dereference s_imap[0]/s_zmap[0], panicking
+the kernel.
 
-Fan, do you have time to look at this patch?
+The divisor is the bitmap capacity in bits, blocksize * 8, which is
+always a power of two: minix_fill_super() obtains the block size through
+sb_set_blocksize(), and blk_validate_block_size() rejects any size that
+is not a power of two. Use DIV_ROUND_UP_POW2(), which divides before
+adding the round-up term and so cannot overflow for a power-of-two
+divisor.
 
-> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-> ---
-> Changes in v5:
->   - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
->     f56de278e8ec kept it.
-> 
-> v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
+Fixes: 8c97a6ddc956 ("minix: Add required sanity checking to minix_check_superblock()")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
+Link: https://patch.msgid.link/20260618143922.3066874-1-michael.bommarito@gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[mdmitrichenko: Include DIV_ROUND_UP_POW2() from b16510a530d1
+ in include/linux/math.h as part of this backport, since the
+ helper is missing in 6.1.]
+Signed-off-by: Mikhail Dmitrichenko <mdmitrichenko@astralinux.ru>
+---
+Backport fix for CVE-2026-72369.
 
-Side note. This comment under the commit message is enough IMO. You
-don't usually need a cover letter for a single patch.
+v2: Include DIV_ROUND_UP_POW2() in this patch as a backport
+adaptation instead of carrying a separate prerequisite patch.
+The resulting code is unchanged from v1.
 
-Thanks,
+Link to v1: https://lore.kernel.org/all/20261207164913.893-1-mdmitrichenko@astralinux.ru/
 
->  drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
->  1 file changed, 25 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-> index 9c14f93a9340..9529613d1389 100644
-> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-> @@ -10,6 +10,7 @@
->  #include <linux/module.h>
->  #include <linux/acpi.h>
->  #include <linux/dmi.h>
-> +#include <linux/mutex.h>
->  
->  #include "ucsi.h"
->  
-> @@ -24,6 +25,14 @@ struct ucsi_acpi {
->  	bool check_bogus_event;
->  	guid_t guid;
->  	u64 cmd;
-> +	/*
-> +	 * notify_lock publishes @quiescing to a handler already in progress.
-> +	 * Do not hold it across ucsi_unregister(): that waits for completions
-> +	 * this handler signals. @quiescing itself has to stay set afterwards:
-> +	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
-> +	 */
-> +	struct mutex notify_lock;
-> +	bool quiescing;
->  };
->  
->  static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
-> @@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
->  	u32 cci;
->  	int ret;
->  
-> +	guard(mutex)(&ua->notify_lock);
-> +
->  	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
->  	if (ret)
->  		return;
->  
-> +	/*
-> +	 * Keep command completions. Drop the connector number so
-> +	 * ucsi_connector_change() is not reached.
-> +	 */
-> +	if (ua->quiescing)
-> +		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
-> +		       UCSI_CCI_COMMAND_COMPLETE;
-> +
->  	ucsi_notify_common(ua->ucsi, cci);
->  }
->  
-> @@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
->  		return ret;
->  
->  	ua->dev = &pdev->dev;
-> +	mutex_init(&ua->notify_lock);
->  
->  	id = dmi_first_match(ucsi_acpi_quirks);
->  	if (id)
-> @@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
->  {
->  	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
->  
-> -	ucsi_unregister(ua->ucsi);
-> -	ucsi_destroy(ua->ucsi);
-> +	/* Leave the handler installed: unregister waits for its completions. */
-> +	scoped_guard(mutex, &ua->notify_lock)
-> +		ua->quiescing = true;
->  
-> +	ucsi_unregister(ua->ucsi);
->  	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
->  				   ucsi_acpi_notify);
-> +	ucsi_destroy(ua->ucsi);
->  }
->  
->  static int ucsi_acpi_suspend(struct device *dev)
-> -- 
-> 2.43.0
-> 
+Build-tested only, on v6.1.195 for x86_64 and i386.
 
+ fs/minix/minix.h     |  2 +-
+ include/linux/math.h | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/fs/minix/minix.h b/fs/minix/minix.h
+index 20217336802570e024dc6837c2f67742198877c6..fc612af50e607b958168b8e64e501309277eb706 100644
+--- a/fs/minix/minix.h
++++ b/fs/minix/minix.h
+@@ -90,7 +90,7 @@ static inline struct minix_inode_info *minix_i(struct inode *inode)
+ 
+ static inline unsigned minix_blocks_needed(unsigned bits, unsigned blocksize)
+ {
+-	return DIV_ROUND_UP(bits, blocksize * 8);
++	return DIV_ROUND_UP_POW2(bits, blocksize * 8);
+ }
+ 
+ #if defined(CONFIG_MINIX_FS_NATIVE_ENDIAN) && \
+diff --git a/include/linux/math.h b/include/linux/math.h
+index 439b8f0b9ebd3201b48cfe82c134e379d398dc3d..a0f943e145eb41a207ab1b6696863e34dbb6c9e0 100644
+--- a/include/linux/math.h
++++ b/include/linux/math.h
+@@ -34,6 +34,18 @@
+  */
+ #define round_down(x, y) ((x) & ~__round_mask(x, y))
+ 
++/**
++ * DIV_ROUND_UP_POW2 - divide and round up
++ * @n: numerator
++ * @d: denominator (must be a power of 2)
++ *
++ * Divides @n by @d and rounds up to next multiple of @d (which must be a power
++ * of 2). Avoids integer overflows that may occur with __KERNEL_DIV_ROUND_UP().
++ * Performance is roughly equivalent to __KERNEL_DIV_ROUND_UP().
++ */
++#define DIV_ROUND_UP_POW2(n, d) \
++	((n) / (d) + !!((n) & ((d) - 1)))
++
+ #define DIV_ROUND_UP __KERNEL_DIV_ROUND_UP
+ 
+ #define DIV_ROUND_DOWN_ULL(ll, d) \
 -- 
-heikki
+2.43.0
+
