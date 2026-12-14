@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269667;
-	b=zXCQwG59TTlR0MFpS/KcNKGYLEVdG/fGHyIHppFtSHmTzBU/nNA6OCLu1C4EsuWLb7As
-	 X8KZ0uYX5ZNQJclY7VNZr5I/4ojp7P9h1QWQ86PWhYjpWSVQ93CsogLlteumE60mOC72z
-	 tVaZumxR3UX/FclqMc32nemH7qZrX+obgkKRjlP8D0THjNSTiy0A6twy+kII1GhCbxquR
-	 TZleo2z1i0U36QkmRcRIk+Q/0Nrru+hfp0U2reKEeScWRDXO0a0xiEpuJJvLJf+wz8ymi
-	 PLBbRT42BVPoPK2wy0X1Qu1vCrKfSeBulp/rhCG5UEtIbyapW0QjNL1pK9OjQmC+lUA==
+	t=1797269732;
+	b=I5mavROBAXYfOi69f766y3wUOhZ9zPY1jtE2/IOSk8f4dozrEmoXqHC/dlPEzKs9ugQa
+	 yX7jonq0ousRmscEB4cz9Lot0o9rKfbcQnpHDSv8MKR9f2i92GI3ss0Dr9iOeWy4otDMF
+	 ZebpgNtSttU6l+FlsPuUw9MYQQxkRJ1PpQE4go/YC6usmZOETd+F3pDhfsHVc7wr/G+Uq
+	 CwY5ZclxobCjjMhlulCMd6D9GmnQ2jHIH/dc0xy0BUsHsmzfs6dWyyqYcZzOLbAj+/LuW
+	 UqPe99YY/KQddGsK2ORvZ+54DOTYSuOftDn8ctgeK5XZ6WJ0Xw9PXjdGxRQa8kwFQ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269667;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bhszOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=;
-	b=yEYRN3ef8H3sMkaMXUdiRVz1Ja4sIapDipqP6guL/571EgSuC7SNW+LV+/CbbiD0dvNA
-	 E3+7H0mTThjNSaaLhab4X3U2jD6uk0cBLdYztmBCevYJGC6PHVR9z8yIAZc8fE4IgDt66
-	 HcpzQaQjaXw93sUsPLczKzqAm+JKnV2PAmPxkROn7iGCUPbJBTrE3FXDDDbODOHFzS8dq
-	 UtqceCN82m5NZUpaWNQWb6g4viufyHARxOY2ZnMTgAu+OBXrfPSBCZya4dUXukt2YyXmu
-	 VOynFEUDSHIEFLIZqKeetFha3RRsZb2ejrBSjx0fHqnrFCEiUVHAHLBHBuH4829tthw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=M4Rl+i2xAy2oKRLuf/EayCP7uFGri5q03ZVd6J0LojQ=;
+	b=XAYjXx1tDkbvVhCBCEgmzKZR7xOIRjporHksWwMB5dTWE/pS5K30Z8dZPVx+oz1KWg0g
+	 J643vfbE6JR5P8XWWG9DOb+ZcDyr/X/D9T2GYVLxwqTgmlHTDAuN6O4f7EI2OS7eqOIky
+	 aOJm624GpOf5zX6JHb1TuycenS7NnNFzW9/7SgSS/NCKJTStq5RE1F9go/VZsgo3qggLR
+	 pJ6beXicqBOslxXzG5DEXDvmMFfWcVFiaXkpAuHAsDQafDQqWJDKld4KemKZRWwGzUiUm
+	 cRjz5NlJFIP+bFJxblaZTbYLjCfb08HXV8n1t+TW+nNXxE36WLpHoheMmdmfoZ+D/oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IXXivbOe;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB544606A31D;
-	Mon, 14 Dec 2026 17:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB544606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B15606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72B15606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REkZ75pV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=bh
-	szOkyao41iYzVlzoQHIW7r8UdxnbjHIdK4TugKBr0=; b=REkZ75pVbbGczNchpj
-	q5636vGYWFhl31HBMGM7iry8iNmQKpt60Wif9uF1Qs9KFWtJx5rv3elfyRRh8yDk
-	ETGeprsch0sef8uZT5GcaRYOlZ1Qi4p+P5cZOOC9RPGHEKlM0huzw0lIKnCZUEqV
-	Hz6Mxu8K8Ntk7vyezzIRajtXk=
-Received: from iymb-virtual-machine.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDHl_xsKCBrt2u7OA--.13278S4;
-	Tue, 15 Dec 2026 01:33:33 +0800 (CST)
-From: iymbai@163.com
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bai Yuanming <iymbai@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: hw_breakpoint: Fix single-stepping for per-cpu events
-Date: Tue, 15 Dec 2026 01:33:32 +0800
-Message-Id: <20261214173332.7-1-iymbai@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IXXivbOe
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0578f1d51so51607115ad.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:35:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797269732; x=1797874532; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M4Rl+i2xAy2oKRLuf/EayCP7uFGri5q03ZVd6J0LojQ=;
+        b=IXXivbOeCWbWYDs3YXxu0dpO2qmuB9jsC1nzgbyDEEN5ZqauWy0whi3sIvFvOsgWn2
+         zG1w/T7LMb1Hx1OdqwAwwaAv9wntP7vhS/fjMpxzeIe0YPkD0MwSuPbF8vIdd69ncvP7
+         z3wB1sC5d6yGZFQaVIxGwcth/eNj20a+hAnO0zX3EaI+TqHE6safRUrkUfwRoVaRMoAI
+         XGfnG27TQmGvOu7wcfH3LpXTt0sMevwFSh8RyHXcnmD/mGrXpjX0cA0p1hrUwVzt4NG+
+         W0j2GkhFVokEMgD63uRrUr9tSYl9xy/F1o1Csz2ODnuCz5xEKd03LtrBFXoKzkHnMhiO
+         l3bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797269732; x=1797874532;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M4Rl+i2xAy2oKRLuf/EayCP7uFGri5q03ZVd6J0LojQ=;
+        b=z01TMv46wBvk/hjVRveNFqsLNmYPTYcHTJQR6KVLBfAfak3SqT/XtVneMq6RluGe08
+         iQJ0i+aYZS3FHgxJC9kUvNlakXFLDQ0GmHbxO6PXfoIopgvOXbubM0bg1wGUtsg7Oaxl
+         CKekanSj7inT+hIalhptmISTho7tTzOG5xwgJj2LDJQsMT7XSm7fQAN7sAbTjHtnJI3a
+         Lxm3SOoEfYzpUjGyVKlOjvg98Z8/yra+T0OSSOOl6SLatiAcEqSxl1XXuLMHCdji0/z4
+         astwj8ipuQd+GlOUWM9X/Rq9ZCyuQeSD4gRSBthHgrKlIqZYMPX+lK6J919PJ3xarAux
+         OP9A==
+X-Forwarded-Encrypted: i=1; AL+hErGjiR7gJhXwtHaDfrMyDD7ulw8VvFsS92nnj2eBz7owkCk6t/++HupHGNUsUD/tZ/zarzNIcUg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXtNQafqaO3kff5IUqKi8XWTu/Wg3DttzGQARc+Z7eLCrHoXk0
+	61idtJldxjPwUnHQwKSVCt62V3G+I905DnD6UTY2Obt3J29GezQx3VjFWeEgwX467BDEQE7aoSn
+	w0o7/Hg==
+X-Received: from plhn5.prod.google.com ([2002:a17:903:1105:b0:2f0:3fc0:c08])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:37c6:b0:3b3:ec88:72a6
+ with SMTP id 98e67ed59e1d1-3b8e9d2be7fmr5542952a91.3.1797269731547; Mon, 14
+ Dec 2026 09:35:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:35:30 -0800
+In-Reply-To: <20261213050834.89030-1-rkun422@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,124 +77,67 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHl_xsKCBrt2u7OA--.13278S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr45KF1ktr15CFy8JF47urg_yoW7Zrykpr
-	ZIvrnYyr4DGry29wnIvw1jyF13Cws7ZrW5KF1kt3yFy34Y9ry3WF4kW345JrW5Cr97Xa4Y
-	yrWjqFy8ZFWUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEv38UUUUUU=
-X-CM-SenderInfo: xl1putrl6rljoofrz/xtbC+g0I12sgKG3yVQAA3B
+Mime-Version: 1.0
+References: <20261213050834.89030-1-rkun422@gmail.com>
+Message-ID: <ayAo4rEjNxcpJNa4@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: x86/xen: Don't use the fast path for timer delivery
+ on PREEMPT_RT
+From: Sean Christopherson <seanjc@google.com>
+To: "YuKun.Song" <rkun422@gmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, David Woodhouse <dwmw2@infradead.org>, 
+	Paul Durrant <paul@xen.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H . Peter Anvin" <hpa@zytor.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, kvm@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="us-ascii"
 
-From: Bai Yuanming <iymbai@163.com>
+On Sun, Dec 13, 2026, YuKun.Song wrote:
+> The Xen timer is a hard hrtimer (HRTIMER_MODE_ABS_HARD), so
+> xen_timer_callback() runs in hardirq context even on PREEMPT_RT. Since
+> commit 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer
+> delivery") the callback calls kvm_xen_set_evtchn_fast(), which takes
+> gpc->lock with read_lock_irqsave(). gpc->lock is an rwlock_t, which is a
+> sleeping lock on PREEMPT_RT, so arming a Xen vCPU timer is enough to
+> trigger:
+> 
+>   BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:248
+>   ...
+>   [ BUG: Invalid wait context ]
+>   swapper/0/0 is trying to lock:
+>    (&gpc->lock){....}-{3:3}, at: kvm_xen_set_evtchn_fast
+>   context-{2:2}
+>   Call Trace:
+>    <IRQ>
+>    rt_read_lock
+>    kvm_xen_set_evtchn_fast
+>    xen_timer_callback
+>    __hrtimer_run_queues
+>    hrtimer_interrupt
+> 
+> On PREEMPT_RT, treat the fast path as having returned -EWOULDBLOCK, so
+> the callback takes the existing deferred path: it bumps timer_pending
+> and kicks the vCPU, which delivers the event from
+> kvm_xen_inject_timer_irqs() in process context. This is what the
+> callback did before the commit above. The timer still expires at the
+> same time; only the delivery moves to the vCPU. Non-RT kernels are not
+> affected.
+> 
+> Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
+> Cc: stable@vger.kernel.org
+> Reported-by: syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=e42793f1299e53beb2ee
+> Signed-off-by: YuKun.Song <rkun422@gmail.com>
+> ---
+> Tested on mainline 007722b8211f with the syzbot PREEMPT_RT config and
+> the syzbot C reproducer, in QEMU/KVM with nested VMX and
+> "-cpu host,+invtsc" (KVM refuses to load on PREEMPT_RT without a
+> constant TSC). Without the patch, 3 of 4 VMs hit the splat about one
+> second after the reproducer starts. With the patch, 4 VMs ran the
+> reproducer for 15 minutes each (about 22,700 runs per VM) with no splat.
 
-Per-cpu kernel watchpoints (hw.target == NULL), created via
-perf_event_create_kernel_counter() with a custom overflow handler, receive
-no single-step recovery: every hit re-executes the watched instruction,
-pinning the task in an exception storm. perf_event_alloc() sets hw.target
-only when a task is supplied, so a NULL target marks a per-cpu event.
+Please dedup against lore.kernel.org before posting.  This is a long-known
+issue, and is being addressed by switching away from rwlocks entirely.
 
-do_breakpoint() and watchpoint_report() only take a step for
-is_default_overflow_handler() -- the default overflow handler path, used
-by perf_event_open() and kernel counters without a custom callback.
-watchpoint_report() also steps when a kernel-mode uaccess hits an EL0
-watchpoint, since userspace cannot step that access. A custom overflow
-handler cannot perform the step itself: recovery needs private
-hw_breakpoint.c helpers, and perf core does not single-step breakpoint
-events.
-
-The in-tree samples/hw_breakpoint/data_breakpoint.c registers a per-cpu
-watchpoint via register_wide_hw_breakpoint() with a custom handler. On
-v6.19 (qemu-system-aarch64 TCG, -M virt, 2 CPUs), loading it with
-"insmod data_breakpoint.ko ksym=dirty_writeback_interval" (the default
-ksym=jiffies fails because __symbol_get() only accepts GPL-only symbols)
-and writing the watched kernel unsigned int via
-"echo 600 > /proc/sys/vm/dirty_writeback_centisecs" freezes PID 1: at
-least 14,640 handler reports were visible while printk dropped 6,799,364
-messages; the host timeout reaped the VM at 239.6 s, 208 s after the
-first hit. With the patch, the same write produces 3 hits, each followed
-by a managed single step, and returns.
-
-A per-cpu counter module quantifies this. Unpatched, 1,738,484 watchpoint
-hits make no store progress, and the first "alive" marker appears only
-37.8 s after start--after our harness left its test sequence and entered
-teardown, so it is an artifact rather than recovery. Patched, 100,000
-stores complete in 3.3 s with 100,449 watchpoint hits (about 1.004 per
-store), each followed by a framework-managed single step. The unpatched
-PASS line is likewise a teardown artifact; the userspace default-handler
-control passes in both runs.
-
-The fix extends the default handler's stepping policy to per-cpu events:
-per-cpu events have no userspace/ptrace consumer to manage stepping, so the
-framework steps them. Per-task events (notably ptrace/GDB custom-handler
-breakpoints) keep their existing semantics, and default-handler events are
-unaffected.
-
-do_breakpoint() has the same gate and gets the same change, though it was
-not separately reproduced: hw_breakpoint_arch_parse() rejects per-task EL1
-breakpoints, so for custom-handler EL1 execute breakpoints the per-cpu case
-is the only reachable one and needs the same stepping. In
-do_watchpoint(), a later match overwrites step with '=' rather than OR-ing
-it; that pre-existing limitation is out of scope for this patch.
-
-A 2017 series by Pratyush Anand gated stepping on
-is_default_overflow_handler(bp) ||
-(!user_mode(regs) && bp->overflow_handler). It was not merged because
-changing the handler policy breaks userspace such as GDB, and Mark
-Rutland objected to keying on regs, suggesting an event flag. Keying on
-!hw.target instead keeps GDB's per-task events out of scope. A 2023
-BPF-only fix (d11a69873d9a, "hw_breakpoint: fix single-stepping when
-using bpf_overflow_handler") added uses_default_overflow_handler(),
-removed in 2024 by 76f6d5884582; current kernels are back to the gate
-whose current form (1879445dfa7b, v4.7) is an equivalent rename of the
-original !bp->overflow_handler test.
-
-For custom overflow handlers the gate is unchanged since v3.7. This patch
-is arm64-only; arch/arm has the same gate but is not addressed or
-reproduced here. It applies directly to v6.1 and v6.12; v6.6 still uses
-uses_default_overflow_handler() from the BPF fix, so its backport must
-replace is_default_overflow_handler() with that helper to avoid
-regressing BPF single-stepping.
-
-Fixes: 478fcb2cdb23 ("arm64: Debugging support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bai Yuanming <iymbai@163.com>
----
- arch/arm64/kernel/hw_breakpoint.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index ab76b36..5f6f2e5 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -655,7 +655,12 @@ void do_breakpoint(unsigned long esr, struct pt_regs *regs)
- 		perf_bp_event(bp, regs);
- 
- 		/* Do we need to handle the stepping? */
--		if (is_default_overflow_handler(bp))
-+		/*
-+		 * Per-cpu events (no task target) have no userspace/ptrace
-+		 * consumer to manage stepping, so the framework must step
-+		 * them as it does for the default handler.
-+		 */
-+		if (is_default_overflow_handler(bp) || !bp->hw.target)
- 			step = 1;
- unlock:
- 		rcu_read_unlock();
-@@ -732,7 +737,12 @@ static u64 get_distance_from_watchpoint(unsigned long addr, u64 val,
- static int watchpoint_report(struct perf_event *wp, unsigned long addr,
- 			     struct pt_regs *regs)
- {
--	int step = is_default_overflow_handler(wp);
-+	/*
-+	 * Per-cpu events (no task target) have no userspace/ptrace
-+	 * consumer to manage stepping, so the framework must step
-+	 * them as it does for the default handler.
-+	 */
-+	int step = is_default_overflow_handler(wp) || !wp->hw.target;
- 	struct arch_hw_breakpoint *info = counter_arch_bp(wp);
- 
- 	info->trigger = addr;
--- 
-1.8.3.1
-
+https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
