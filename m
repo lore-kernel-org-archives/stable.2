@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284371;
-	b=hbPnIeiMU11vdqIMTm0zuIH1lpyQxseTd6+Z2pfq5TXJpQ7mqwcBL0kHsAVqVz+q7p6Q
-	 Tgr5JU69wmDVki3qpdSdYnyZrCyh0kaUTZbQl3s6CE0CiXbv/90knclmaA4r1bgm5g9gB
-	 if9gLHW1i19RiXAiRtlp4/ukyvqXVVX/BSTOHkH41lcArYb8LcpDumEIDgTP+2IYSafq1
-	 DUUeNhTOxyF/sC1OQkaIjbbYL3l2jckPNItmKnKOuFdkz6kCxU/9otALSdilTo6t3Dop7
-	 o38CPZVrKZEEjvIAg41Q1Drl9Q3ulSlRpEqskb5p/KzHbUk1mBwkzw4NJSKUSzu8hPw==
+	t=1797284597;
+	b=K/+cVIRNEgtX1d2BZxoTM9BI+zdla50J+7a/xqiqhN8Snwg0l0w0+m9hgH4WZRpmtWy+
+	 oM/CDWt+gVKF77tez66EhVULk/wXPyGPf8RGbTzXoCZ7K5stic+4gG0gUSPxl8lt0S3xh
+	 oHDGL9qQ3XgtaVtK1qmt71vaUCalxXPbekT+WbuARs3W063DPgDN1AUyTnns3iduwZY1l
+	 OASWdOgL72qhLY1ORsauVqUfJ6XDVDnRAgr6Yh46xLi2ZifkXuP1vJEIgXreHQ0eX5coB
+	 F9yXglZOFkO2vaqNH561TwHV28soWE4nTMqBTjMsearpaQQzZ9dxF7aOlo7iemBHkLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284371;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8Hv5ri2KK7ejDO9BKiwltSzXOfRy40SoJlByx34m2GI=;
-	b=0JN1SUW1Osh1KtE+3IcB0v9bOMVs6T13gSWPDB0O1qGILGYXO5hxWUIsuzyFgV6rHeAC
-	 tF9HqpImldrFqk31CETyyY22AT33RvrXmLXUXBFjoTCeNDMxvbx7Qpgqv136uHKkyk3Xe
-	 K7VT/rtGChIZKgBkfPtHqNJ6utfoAShIiSs/9NNdFI5iruZ922NVR4DDKw8OZjyr9Zgq6
-	 mUbtvQc6NjYufQDrdvGzuHScpEREgBYYc8bjP24eSBTkyZL0TiHMAfYUw/+GPgl9v6Rxp
-	 qhrhtD3u4Pzu5JaDwOSJ0AscS3fFgMDQaPShoQvnRyATXjJAIaAk0nTz1aNxG6Jtl+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284597;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
+	b=HzRb9IQN/lA0J4h2s7GnK5ZVHR3ZsV+uV0Zx2GnpWxoln8vcYefzdd/nrtf3NYTv9H5t
+	 lyHmA7fFfZOHuWbIj+O1+Sht4YgKy7C7kCq+tecqDVw/H6px1jlqLasr5EPzmQQA56/Eu
+	 +rsb9e0WXK7bGKpO1KW+xb1bnH011nV8q8Tlpv52IIkdgo2+8cwPEShn3502caOGKmXFl
+	 jy2HlByrTD+CbQVgQanXysVQTif5pX84Z7oST776nkHY8A9MYdwCV5DdStcgQiiYETrOY
+	 gtCzinaq0jKORzsT5KeroqU8Df+xK+hCk29nxdtSX/bZaAGtXwzQrih+mnpcBT7RdgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WNUQS/PZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0F4606A69E;
-	Mon, 14 Dec 2026 21:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202B7606A331;
+	Mon, 14 Dec 2026 21:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNUQS/PZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DEA1F00936;
-	Mon, 14 Dec 2026 21:39:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291941F00936;
+	Mon, 14 Dec 2026 21:43:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284371;
-	bh=8Hv5ri2KK7ejDO9BKiwltSzXOfRy40SoJlByx34m2GI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WNUQS/PZvf4kS/EY6RqfI7GG9X3dy42DU8VeWR3L0LiRd6HyIMtxdmSMrrEYHooW4
-	 NctmdbSbXcX47JQ5ppEO35DqVGTxuuAmdC024+DWQoy5wOzv0omCkQDYCpwKpGz9Dk
-	 ktuyqDvmyCcoK5DUgX++fYHX3my3mhDGc5+3FLkANU4y25Kzv+Nm3myblCAQCkFsM0
-	 U+DtMVyqGevvlY4KKK4DkZre+puYBj69nJa7AhgFxayzLJGDt2xS6GNc4EWXJYM/+V
-	 zfsgZExNXfek4kVcOI0LwXojV996GC4coOjCGeSr4sBUBm+j3OfyJyjeKPKhYoGXMQ
-	 XVL/w8t0FBklQ==
-Date: Mon, 14 Dec 2026 16:39:23 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: linux-hyperv@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	Jake Oshins <jakeo@microsoft.com>, linux-pci@vger.kernel.org,
-	Michael Kelley <mhklinux@outlook.com>,
-	Laurence Oberman <loberman@redhat.com>, stable@vger.kernel.org,
-	Asher Kariv <askariv@microsoft.com>,
-	Mukesh R <mrathor@linux.microsoft.com>
-Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
- PCI_INTERRUPT_PIN to 0
-Message-ID: <94e5647d-3ea0-47e1-9482-a3b1c84fbfe5-hamza@kernel.org>
-References: <20261202144345.275647-1-hamza@kernel.org>
+	s=k20260515; t=1797284596;
+	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=gbpWaXbHD97I3bIDemqXXVD5/r4sL92j1belSOjrTUHVWWKtMIQhLvQ8j+CkbQ/vc
+	 /ZUNPK6NKAs10JzIEP7GYGQl0MJX/lmld9icz7sOtE4nbG3wnfyDwvDB2YCgMULdSU
+	 sPJC6Iuo5FG5PsNTM51THsWWb35qEYwgrC5BM5HsZW74t3Y5Ro+GasP9R4hJL9dWdg
+	 XET6211WzpkIe+1YMgIgb5ApRSv3Lf8UTLvi9TdAIoJMTJp7m1Zu4d6p+1vlTDODrR
+	 bQ2vff8sZaxmxCYZrqkJolD6b85OnNcENI8Xsoy/bv32T/3OszS2x5hs5JI/I6XYFF
+	 xPVofXXR7FvgA==
+Date: Mon, 14 Dec 2026 22:43:13 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Felix Plamper <felix@plamper.org>
+cc: linux-input@vger.kernel.org, regressions@leemhuis.info, bentiss@kernel.org, 
+    edouglas7358@gmail.com, hadess@hadess.net, regressions@lists.linux.dev, 
+    bluearch@t-online.de, erikhakan@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH] HID: logitech-hidpp: map Signature M650 side buttons to
+ BTN_SIDE/BTN_EXTRA
+In-Reply-To: <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
+Message-ID: <pq6p1883-rq3r-8rr3-3q2q-6snn3r866607@xreary.bet>
+References: <80698ae4-fc25-4813-9bd7-ad423a2ddcf8@leemhuis.info> <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,73 +59,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202144345.275647-1-hamza@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
 
-On Wed, Dec 02, 2026 at 09:43:45AM -0500, Hamza Mahfooz wrote:
-> Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
-> interrupts.
+On Wed, 9 Dec 2026, Felix Plamper wrote:
+
+> Diverting the Signature M650 side buttons via HID++ 2.0 mapped controls
+> 0x0053 and 0x0056 to BTN_BACK and BTN_FORWARD instead of BTN_SIDE and
+> BTN_EXTRA, breaking standard Back/Forward navigation in Wayland
+> compositors, GTK, and browsers.
 > 
-> The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
-> reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
-> bit read overlaps these fields, they may be returned as a non-zero
-> value. Fix this by recognizing such overlap, and forcing the
-> PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
-> the adjacent bytes returned by the host/HW.
+> Map them to BTN_SIDE and BTN_EXTRA to =
+> match standard mouse button
+> behavior and USB dongle behavior while =
+> preserving press/release timing.
 > 
+> Fixes: 81a2f7801c11 ("HID: =
+> logitech-hidpp: enable reprogrammable buttons on Signature M650")
+> Reported-by: Felix Plamper <felix@plamper.org>
+> Closes: https://lore.kernel.=
+> org/r/74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com
 > Cc: stable@vger.kernel.org
-> Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsoft Hyper-V VMs")
-> Co-developed-by: Asher Kariv <askariv@microsoft.com>
-> Signed-off-by: Asher Kariv <askariv@microsoft.com>
-> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-> Signed-off-by: Wei Liu <wei.liu@kernel.org>
-> Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+> Signed-off-by: Felix Plamper <felix@plamper.org>
 
-Ping?
+Applied, thanks.
 
-> ---
-> v2:
-> - Fix a compilation error
-> v3:
-> - Capitalize "Hardwire" in the subject. (Michael)
-> - Add description/comment clarifications. (Michael)
-> - Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads. (Michael)
-> - Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and clear
->   the low 16 bits of 32 bit reads instead of writing through a char
->   pointer.
-> ---
->  drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
-> index 824cf27e85e6..05a528df7a51 100644
-> --- a/drivers/pci/controller/pci-hyperv.c
-> +++ b/drivers/pci/controller/pci-hyperv.c
-> @@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
->  		   PCI_CAPABILITY_LIST) {
->  		/* ROM BARs are unimplemented */
->  		*val = 0;
-> -	} else if ((where >= PCI_INTERRUPT_LINE && where + size <= PCI_INTERRUPT_PIN) ||
-> -		   (where >= PCI_INTERRUPT_PIN && where + size <= PCI_MIN_GNT)) {
-> +	} else if (where >= PCI_INTERRUPT_LINE && where + size <= PCI_MIN_GNT) {
->  		/*
->  		 * Interrupt Line and Interrupt PIN are hard-wired to zero
->  		 * because this front-end only supports message-signaled
-> @@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
->  			mb();
->  		}
->  		spin_unlock_irqrestore(&hbus->config_lock, flags);
-> +
-> +		/*
-> +		 * Make sure PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN are
-> +		 * hard-wired to 0, since they may be included in a 32 bit
-> +		 * read, which is skipped by the above emulation.
-> +		 */
-> +		if (where == PCI_INTERRUPT_LINE)
-> +			*val &= ~0xffff;
->  	} else {
->  		dev_err(dev, "Attempt to read beyond a function's config space.\n");
->  	}
-> -- 
-> 2.56.1
+-- 
+Jiri Kosina
+SUSE Labs
+
