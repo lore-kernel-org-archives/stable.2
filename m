@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278971;
-	b=aXeld7Y8SbvZZxcSnN9dT9v8jGTmaRObreYChSjfYgyW/I6CMsMRepgZbaVyFmXg0PZr
-	 kRRhFuDqKDLFADy9bz9oF7mc2SP0/r2uFc0fQxwD/Zf+qJY6NnmXyorI3BQh4g6sSpJki
-	 ARnugTUxGaSWVcP9CE6miYdarO3R0r4shXX4gqAvrV8m2K3znUalvtCw6ZoyI7IKwuy5Z
-	 IsqS1pF4Uj9WeAcIXnB5gqKHZzI1n5AsY51RqkKSIMPCgTTJ+2k8kBhIgqHkSsc5YqbO/
-	 BST+HRZl16EAADuSJSkKZuO7VrnGQXn4el/DIYEVJuMg0D6dAuYMW+2uK0jBHMYzKOQ==
+	t=1797278972;
+	b=UwJp21qZ1z6DKG1TzQtvJAXPTAqTdSXAWvdDGfml33v2m8inTYYzPBpodMvUBloscB8t
+	 Y46rPqy9XJ8018a0qj3aXN88WeL1xbcEhIXGJNiiEy4gHaCPMGg7SSQ9XEKvgsmJcK5p3
+	 3wCZzQteIDSmoONUlfuRLPJo1O4iWkhEOf4WJHkNexmAdGnPLwKv/iQUN4pDKeQaHkDxh
+	 WKcY1Qiw6rJWW0kVjszHKCWwZcl31yjsljILbtIFK/ElkQCni1hF1+RGuNV1z9jdZbEjW
+	 CW26GFbH4PKDFBvE+yZITKSNgmmyUZgemwiR3Di2S4lqsJ4MQUjpm3CjnaEEGxxg8HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nWDil8yCaVatx/s1pvVk4AdzQ7ZjhvjDhebNRbiCwHE=;
-	b=2NvQwZa5BFLlz5genZmahYBK5rDh6BzSVw+4YKei2rAqAFcMsrHKyoHSY6BHmdL4WvrV
-	 deTm4TgGV8rsC0+ZLCQ/qhrVuZz5ziLQbpACQn6l5evspxyLAtEhICAueoJ7r5Soygb4a
-	 uRBSNAwyh9uPoC12Yy/wLtqv8n4Mw7DU4x29F3LT+urjBRhtyud7XPZyr4jvHdakAYvzl
-	 1kL7wk7Vg1hJqLg6fSjjoyF08/HNFqSdan0XlVWzVpj+X87lf1fx9OOaKSsIIOSa+oPr6
-	 t531AsAK6seXT2rAho5chjsYNGb/ls+b+FOQXTBkqqqS7kLBVWpcDN/5Pp8JTIHRpRQ==
+	bh=73E6bbUDrqDEnlT1b/dtNmBAmBLiVkO4n0CeC0aNBFs=;
+	b=Hb6EDOtV5E8iZ16PsyV3rMCBDOD9IXGtlbZpj5ZehD8rko+4OT1wLB5KH9c3Ko0c4uf3
+	 B661vqpiqQlc2bk3gvjn1BpNdQIJauZmrmUQ70edsR1m3CMdhJbOCBtNYMsqVolZf9f44
+	 Xf/etnJECZu4u2PMJ1TEEMXhJXOXQbMTIx8TiBKVXenhvZYB81WWw6ocGiDA/Hiz3laFE
+	 WwYWBIx6aprMpH/dnUuI2qVUqEK92/TtHvZcDH1Z8mB8OTTXuHXq8Ptlq24p60+YeuXAD
+	 cuaAFuaA5OgiAB2omBwJfM5dt/UrAYz2g8lPn1lf4r99gEiyr7TX7d+fDG0LyC7sbZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K7IInx/5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvNuTzMZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBA1606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F810606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7IInx/5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7991F01566;
-	Mon, 14 Dec 2026 20:09:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvNuTzMZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 452881F00936;
+	Mon, 14 Dec 2026 20:09:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278971;
-	bh=nWDil8yCaVatx/s1pvVk4AdzQ7ZjhvjDhebNRbiCwHE=;
+	s=k20260515; t=1797278972;
+	bh=73E6bbUDrqDEnlT1b/dtNmBAmBLiVkO4n0CeC0aNBFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K7IInx/5as8N5cfVHn8v/p+PKcFXeijwFEIyTjUsraVAagHVyWwNaftLcYeNTJnOo
-	 DJfTi22F02WCdYJ2r/HFglCnU0C/sERIrHzVNNPia2fS+HGQhBpzbSKSWo2q/Hniyh
-	 nruZyOHLj6wFWk+YDmtThlXsWkNVkax3Fiy7ViRvVGR1bm18xg9Y2WVSBPcaAj4YP9
-	 cfv5CI9+PgniAytCcWClO4kxIaK1+/zZv9PYkrYEIq8ESlbo73xT3kL1W1Hi4aOxLp
-	 G7zJtiw9BeT+vmohUn6cQvTssCaANpSI+p7fXcA/eZJzrbYu44iLUBLm2oreFt23UH
-	 oQEs6dZucCq8Q==
+	b=JvNuTzMZ9n2nK7uRSnLJ2iYhNhOf0mBIC2rqiRGKDJ4/XEqkWEF2SgmRHepvnC6Zx
+	 ZfKtN81oK6+1TdJjfAvqUZ3fRnFug2g/yjXjDd6inM3GUJwMQzzJhytSQ5tuBiWDFC
+	 HWR7j6zZP+K2wHYhYsW9OL9VvmVInkiR7pXW7O9Wp+ah/Fsmi18mCdM+TjczMpMHBM
+	 YROIpIlg9OI0ZKHN1govKp20iGkkEfAo7R477H31S/C70qm87KUOUP5vACt7acOz1s
+	 ust7oCAJQjRZnepDzzAp7DYzDTfD6w89q64c+5/9s+rdoEGjiJNYgIMcQKlZZ9+Z1+
+	 X9nTJUREsZoTg==
 From: Sasha Levin <sashal@kernel.org>
 To: Gyokhan Kochmarla <gyokhan@amazon.de>
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -47,12 +47,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
 	linux-mm@kvack.org,
 	Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH 7.3.y 0/2] mm/execmem: keep the ROX cache huge-page only
-Date: Mon, 14 Dec 2026 15:09:12 -0500
-Message-ID: <2026-12-14-1-daily-reply-0011@kernel.org>
+Subject: Re: [PATCH 6.18.y 0/2] mm/execmem: keep the ROX cache huge-page only
+Date: Mon, 14 Dec 2026 15:09:13 -0500
+Message-ID: <2026-12-14-1-daily-reply-0012@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayAQSUMuGCka6DRn@kernel.org>
-References: <ayAQSUMuGCka6DRn@kernel.org>
+In-Reply-To: <ayAQZp8EDf1S1dne@kernel.org>
+References: <ayAQZp8EDf1S1dne@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,7 +66,7 @@ Content-Transfer-Encoding: 8bit
 
 > Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-With Mike's ack, queued for 7.3, thanks.
+With Mike's ack, queued for 6.18, thanks.
 
 -- 
 Thanks,
