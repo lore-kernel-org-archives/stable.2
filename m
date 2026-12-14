@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288533;
-	b=BW2bafSyge2rF1LN/QngQcg95iCMnSX9e9DT3Kd/rwey7s+c+gG9aAz8FEWdjjQQ6hBU
-	 dqjHq9F4ZxnD2mX+Xg5RIypvevRLbavizwR7GbdeUsVXStdTn6/mt0whn5IfwklSNGd75
-	 kD2Ytzo6/7XM4N3MKgC8z2iTph75tFLapnpy2R2MUFk/cIfmsyHEiwWLnKQOx7EsqfdGo
-	 UgNKusxuGvE/l8uTKlp9ihybyCQOLrVDr4XPPEcepqlMEjcHHbRjwr65X2pzMIKrei8mM
-	 hqCslyvr95KLN3bQewZoB+Sqa9AmXth6cY3AmoWwHi2zR8200CJHx1KQ3v0K3GKcRxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
-	b=IkMCWYt27XBzv9rqbcwCFAgRbny/WtfB3JDrZ9yaIlykOUpzZ0fCoT7zVbqWGF3qCA57
-	 xJpfXcmntL5B27dT6Y33OhSK1wU7BQy0f8Sp+8cPk20hoKD8XPvClfTAQcsP2DrIUhZT2
-	 sJKAb15pB8Uyd7w00fxJ/ISjiCYslWhu8NytvgCqKQokSIWhEVzrkQt25RfB4U2Pw1moZ
-	 Gy4UjeNwdwa0I38T09N8leeJkB/CAWgO9IjNqm7KxwLgpHKyEwE6Qn/0uxj4K1vi/jKb3
-	 k/7UF3YKyVmVmhk5nJ42v0oj2iwdXONTutG8dZ6etIkbQS3We7kN/a66mCXXL7aNZkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288668;
+	b=vlPPR/wFSf4pWyHpMFxvX/IaSwM2+KuZoCG3vKGGPqsoqmU289B00uz69LwPV+LkXuoP
+	 6lAid3SCO0lV3lspHwal0BpDw3kHQDBXfEYVMCXiS2IXnlckMa9+57xhmoRqk0Q00SFHE
+	 n8n4udBLeH/XSBGy8cwl7XmuAHWY7KIcEhbqgjsQSexlmOahkMS+ENQXIiTC2uRr2DThi
+	 9W7SuKvX196qoCgbgpM/mNPdGZUKsQYjIkogk9YWts7rjgGrLuOjCoWoPsATCIizTS+sl
+	 AJMURxyIn2YItup4wskRsGgmTrhOgB93SP3PSAaucvHyQluGPcb/HmQ+iU2fQYuLNNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288668;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
+	b=wMbhONYlvqHMnQPniu38B/3QecO4Nh9nAG4nzf+5aRL+jSEf2xpyuQi95SxQz/J+CC4R
+	 O6IGZgxOfB0ru82d5rR8NLgR59d6djhiaWt41HB0iQNvnpDoB1Q+02y/8jKpPw8tF+dbl
+	 XmPWiUibZEdCWc95c5lxn0ZCLwLFrXTA3MZmMPdyaWvRR5Pp7GYTBKSpPXa6WjB7xf9F7
+	 FYbgSW9S0f9sKn9fcwpk3l0ibpJ9f/sSSKCK0OlKbafAhpGznJguy2+Kx/3sW87ieWpyy
+	 +Evjlik37PQv4dFaZ1h1Y4xt+lPRsrAnHtCx3ZASYu1zRV4THXbYE85i9k/3n25Wo+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eenmNJEz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DFF606A31D;
+	Mon, 14 Dec 2026 22:51:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eenmNJEz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797288668;
+	b=rU24E1L2T1Jcr//wyFH1oCL+dGPs3JTboupTzCz/G/IbFAFhFXOzPOPiU9Enm7GKb+GC
+	 Y0ddRhzybI7MU9mlbSibCUcPidh7sIZviIoDevgM7IAvtZ50cNX6NLbcQxtabPkStOiWv
+	 76LVCC0ydv4EiSBZC1FiB461ihsnM/tzQ0OerdiFbpQE7nvVEKyBIJb9upWdHT5qTWnU/
+	 B4QjrNNCIKwDBXZTLNDqv+QXgo9lP1njStvPFjAqubViiy05o1eK7dU9Al7xNIqn1Znwt
+	 ILioi9PFl8zewj0GIJAzmWQTOzAESKRfDMxsW4PKKwXuhCgSXzpPzT9OxSWSEkyvAAA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797288668;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
+	b=mQKSJO24kzZudW9QUmsnaA9wmnkOAN7YoPgrV0wyS/447cqsuGMjgOErTphn55SqYL2K
+	 U553Bwr/qdT6qYASTMwD2xBuCKajpfiiQoIDgKgSYQOH7NeR0wuzgX7+ennnf+y/3L5yG
+	 FAGnm/UI89I8c0SzxDTsm2qwmv6BN9vQptCYDlwZZ8Hnai8Avq9FOHA+GLIDyvrsInvrR
+	 fXfOBJZsuGbmwbO9PdZmXe4ZKP/QuvXMOcS5p9b5EbWyZFXiDJXDomhHuQHHDBAYRiBjw
+	 RDaTKbOtHfcN2pfCIAX61OrpgaIXNdG9RX8uA7mKOgE7jgfPTt7DP3fcP/HarGbWjbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850D7606A31F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57fbeb95fe9so138196b6e.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:48:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797288532; x=1797893332; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
-        b=BfBybQGMk1O+tBcdRzcRcbhITNNdHCvTGTRQvJ+ZCHT4qjHw8otJqK4NnRZcHfW9Tb
-         8epgPvywJFkPlHDnvURjvFBG4ePCyAOrG9x0GJxBy6SDerW10q9fslNRJk4vyiKCB5Fm
-         Ad0u8KV3jr5SXLoXtT6ey3gHZV0+0NDI1W+XdnS2dGiRVivbXmiLq5scQm2KlFsDv8yY
-         BHoTEVg3+9YjjW8SMbQAFY/w6IKZQZBUlCMU+mRhQE6QAo7nRbs5Lk3QYRew0Ts/W2++
-         bYvFdT6g57bjwm0oZQGE5CkDizvIavnsQCbYkOnrNXANROuhXXQ8lQS1lPqP0fcUn0uM
-         l3MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288532; x=1797893332;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
-        b=kYTpvXaqtxckhOK3LaXy5wUlJ3lbZ//KCBretpJcz8wk28DsIBVH3r2k9rFifAVMyc
-         gKwqeVUmcv1cX7E9vQ5yIWUStAvHalx2j+oofFyrd8wT2M9BwkxmZBbgZ6Vw3GyesVeo
-         c30MfZAAB1HTYf3ZrrCzaxpJ8YJ8rVuvIwC8T5hVRjx4hvokrCF348zOHwBq+3z3JK3G
-         u/hYvZ4SNfPrjCxaICLWKNKcFlOuIG3EljntoHfu65sDsmz4VKyEFbH26WeP9Kyag54E
-         gbc/ek5N/UhGvU/8AjDMUfMC3qHBQWIFHXb/tC2rVMKNJlFUS1/qRkruj3tJe3O8Oc1g
-         B3lg==
-X-Forwarded-Encrypted: i=1; AL+hErErk0AH77/QuhyY73cI9gR0VwkcoplPCy9HTATrkzA4E86GUeAwm5TP/Wn6AyDF6zjlo0gIudY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z90aCEDNPNve7UJWH0s5dcLUZMVVHqt/DJDYk4GnWjBz7Twlk6k
-	Ch5aLVGnvk3N4zyC4Wtx1y+NKe6DM0Gemep6qo0+y6Gkx/bsnmZJvLcSpq4aL27Pp8WNGZcZP0Q
-	eNQ==
-X-Received: from oihw11.prod.google.com ([2002:a05:6808:90b:b0:534:8e05:a76e])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2227:b0:4e9:7d56:846f
- with SMTP id 5614622812f47-57fedd406f8mr9238584b6e.41.1797288532246; Mon, 14
- Dec 2026 14:48:52 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:48:01 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id BF2E91F00936;
+	Mon, 14 Dec 2026 22:51:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797288668;
+	bh=35daDXXrqaXs9RoLM6GkezEPPhsOPeNT5cchE2FQlEA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=eenmNJEzHiKAbXWczYI4C7oB8gAk4v985Zl9Na2qQUykyINrODoMiIL1tDENw5Tl3
+	 IVEcaH2bmxy0pTEb5bgcmiDQegnzIDEVkAfpntCj1kydNEba4aizSmYNrR853jUll2
+	 45Fj3EhEj3GwgbFREw4tM5auy0XSNEYLLPE/rI3hVrnl7SFTc4pFUqfOhgzqiJ0G2l
+	 F/vg7/ZocCHTDXTof7UCs0Y4o3ZXMnfb201DEtrZOK0WvUzDAINUM8ZovV7yWQSAED
+	 +PocqHOJdsxYK81WaAtLKUhGXgeDrvjnvRRxqj7JIVtrJzXHgcDjL8WcZGscFSRoVz
+	 gu6t1Vh6zASTw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 21EA953D92;
+	Mon, 14 Dec 2026 22:51:07 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Subject: [PATCH 0/2] iio: accel: st_accel: Fix the LIS2DS12
+Date: Tue, 15 Dec 2026 01:50:58 +0300
+Message-Id: <20261215-st-accel-lis2ds12-v1-0-103b50e633f1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,72 +82,86 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214224801.2508494-1-elkin@google.com>
-Subject: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
-From: Elkin Cruz <elkin@google.com>
-To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
-	Vincent Mailhol <mailhol@kernel.org>
-Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
-	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
-	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g2YFB3oVaQLzaQ1IlYmKgXx7
+ o7t8i3+38E1mTo8ih2Sbub2mTLoVoD07fRWtJgNXHJNTBX6gq2Ijjiac3RijPdAzCFUIgy5m5O
+ +7Pt7Ns+/fe0GleUawXGcSDq2ynUAAAA=
+X-Change-ID: 20261215-st-accel-lis2ds12-d37122775cc2
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: Kaustabh Chakraborty <kauschluss@disroot.org>, 
+ linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288666; l=2438;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=pSpYImQPey/38bntUwxK9HnUbKysLQ9wzs+NeCWPiHI=;
+ b=GUb1yPj1mxf9etSTMm0849wn57zAGn4OSg2sIB+pMlp5y5jurHNbwMr2nH9xK3TbtZ3Z87LpB
+ ws52y+wApzLDFwYLHtn6bnvLIvzbwyvI4MYdFajVSrz/HI1R87dU/+o
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
 
-virtio_find_vqs() makes no guarantees about the contents of the vqs[]
-array when it fails: transports such as virtio_pci can leave an
-ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
-failure.
+The LIS2DS12 support added in v6.11 does not work over SPI and reports
+a wrong scale over any bus. Found on a Samsung Galaxy A13 (SM-A137F),
+which has the LIS2DS12 on a bit-banged SPI bus (spi-gpio, mode 3):
 
-If virtio_can_find_vqs() fails during virtio_can_restore(), the device
-remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
-subsequent virtio_can_remove() or virtio_can_freeze() calls
-virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
-ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
+1. The entry sets multi_read_bit, which this chip does not have, so
+   every SPI read addresses the wrong register: "WhoAmI mismatch
+   (0xff)" at probe, and every channel reads -1.
 
-Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
-virtio_can_del_vq().
+2. The entry writes the default axis enable bits, which on this chip
+   are FS0, HF_ODR and BDU in CTRL1: the range becomes +-16 g while
+   the driver reports the +-2 g scale.
 
-Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
-Cc: stable@vger.kernel.org
-Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-Signed-off-by: Elkin Cruz <elkin@google.com>
+With both, CTRL1 keeps FS = 00 and the phone lying flat reads z =
+16424 counts, 9.82 m/s^2 at the reported scale of 0.000598 (before
+the second patch: 1960 counts, 1.17 m/s^2, with CTRL1 = 0x07).
+
+On spi-gpio the very first transfer was also lost, for a reason in
+spi-gpio itself (SCK is not at its idle level when CS first goes
+active); that fix will be sent separately to the SPI list.
+
+Tested over SPI only. Over I2C the first patch changes nothing: the
+datasheet takes only the 7 low bits of the I2C sub-address as the
+register address, and auto-increment comes from IF_ADD_INC on both
+buses.
+
+Datasheet: https://www.st.com/resource/en/datasheet/lis2ds12.pdf
+(SPI protocol in 6.2, I2C sub-address in 6.1.1, CTRL1 in 8.9)
+
+These were tested on v7.3 with our tree for the phone; the series is
+rebased onto next-20261214, where it builds without new warnings with
+W=1 (arm64) and passes checkpatch --strict.
+
+How these patches were made: the fixes come from my port of Linux to
+this phone, whose code Claude (an AI coding assistant by Anthropic)
+and I write together. I decided what to fix and how, and tested the
+fixes on the phone. The versions posted here are Claude's work: Claude
+brought them to upstream standards, rebased them onto linux-next,
+checked the facts against the LIS2DS12 datasheet and wrote these
+messages. I have read the code and I am responsible for them.
+
 ---
+Karp Arabachyan (2):
+      iio: accel: st_accel: Fix register reads over SPI on the LIS2DS12
+      iio: accel: st_accel: Don't write axis enable bits on the LIS2DS12
 
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
+ drivers/iio/accel/st_accel_core.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-st-accel-lis2ds12-d37122775cc2
 
-Thanks,
-Elkin
+Best regards,
+--  
+Karp Arabachyan <karpacho8@gmail.com>
 
- drivers/net/can/virtio_can.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-index f67d0bf09681..bcfa53ef0c02 100644
---- a/drivers/net/can/virtio_can.c
-+++ b/drivers/net/can/virtio_can.c
-@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
- 		{ "can-rx", virtio_can_rx_intr },
- 		{ "can-state-ctrl", virtio_can_control_intr },
- 	};
-+	int err;
- 
- 	/* Find the queues. */
--	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
--			       vqs_info, NULL);
-+	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
-+			      vqs_info, NULL);
-+	if (err)
-+		memset(priv->vqs, 0, sizeof(priv->vqs));
-+
-+	return err;
- }
- 
- /* Function must not be called before virtio_can_find_vqs() has been run */
--- 
-2.56.1.987.g2ec0ab4260-goog
 
