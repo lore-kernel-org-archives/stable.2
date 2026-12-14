@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240030;
-	b=4Lk+fLUZczSc/ecEVMDJXH3svd6soGMDay800Uxa7tuACOXP86b6FJ8I9PFam3jL8xJA
-	 5yHeDEQ9ai/duWwZQrfpmr7kKJqKSYMgZVjjWc8pWHHKj2QZsTCYnjV9VMk7BcDSrmh/r
-	 qRDZB1yAQ4AEbX1u3+wTl5ovFvdltZnACI/9iqzkivsSigwHwOF/q1zROcvuOYbB6swZC
-	 HylO+1Vygj4jun1pCkcs4PF4vC5OqE0U7Kjio0WfgfFjOtj4Qw/0z8NItQsY86ASD51x5
-	 1X/wOi/K8CzseR1RjPyWLe0/WPuh5tcAdTLsp1oHvvLo+yDlDUfrXFKaMwuFRRKT5qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240030;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=qWhV8Ttlqfwm5INStelbaD5bkuIeuoVkOvnlSw/jykk=;
-	b=O6N+lzjalmnNNGNmYbOpcgAXCKVRyh8AqCYFqm0nHuLcG6G9Ng7xjwmWcwuord4AfE8e
-	 MroOUHNIXobdpNLnLSgiZqXn11OG4r5tPmHBNi1oQJcP1x51WEjuBSd+0atVXYvQ6aXJM
-	 oYeENi1/SonUlJGOuqORx9HX6iPbxKBY73iytEnlUTNYa01rYsWY2b3XSw+YgP2T5wNtn
-	 kU4evrpBqODw7Nta3bpJPwAoZkzktX0Z8w6ukIgx7NyAHPdOle3qinds8PIQvGo+A6sM5
-	 M8qfwkRrELFAkPxKjwGEebt0r/F+tkDwmZuAYUhfnOYrNjdx06CDj8VCc6xCPCvI0/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797240162;
+	b=YgIAYA60QZb6DSSxUjywVkDmU1EezhPt06ITFWxYeO+NPlkaQERxKixsoaV9aKVksuV/
+	 9T+Qnl8BnOW1/q0PIbOp+aUIk0adsVh3YMGI6W7NllW6VDfl7EnyYMjs9mf8UiZNdcUtZ
+	 D1AujN8E5YjyVjvtlrN/nt9l7I5HZTVBJQwhBsoNdnhIwLY2t5qSs/9YanhIF9cMS/s8n
+	 pev/2Qfz5V1+rpYud//qqc5YwXaiSBR25zQeDl4lpkuaBc0MYj7Se1hnjoOmxZVm0C4g+
+	 VMOMGQm1AVEzIf/RWZG37WYkMERf5KUCs3G7B0Y3n4VXnuxWbKqCe6t8c4/KvJgaaow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240162;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=;
+	b=ZDJFYDcvQ+JuTdlPp3egeSXNcghWOV495H2Lm/yy3pBrVhWkUxy8teJraEuWgr12yEhq
+	 TjDT5RMQxLjd/rR9kTq4ziH2ar07HP/owP0jmQxSrhKEOAEdcPLHZiLcwZEVuuV+Zw1fy
+	 jI9N8XqdnzBy8Qn5NZHOnCcJKws9OXvq9j1gfvUUic6vCgEm30xXorwTmgszJrwerWKLD
+	 0VnpWJ34YGuVygxkRqe2aWngIOCTtezkNshTv3JGJhX06NrKOOcr/+1U6wwEjG+bb37xc
+	 FGogQr7bS3nOXnbKqK28xjYCetrIHZ6QLkN8OiYKU3lfD7t/vsOltIy5pcxqByUtjhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYRWzD+j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A40606A33E;
+	Mon, 14 Dec 2026 09:22:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYRWzD+j
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797240162;
+	b=3pNREW9CdDyx5Q+yk1HhA9mBTOV0mKfH2elE7CSGJpQiuj+TBDhHkj98JRAWYrVaz22I
+	 Rk4TUZzgxjdXT9zYHsvut14OUI8aTM8RZha/tgc1yIulCiKAOMQlTlYVtsPD7F0IiVtpv
+	 X1UKSkIrV+CpA+T1S8hQEWmvtf7gR1hxJi7B/EnDsiNz+DIKvG6ysT+9tzjkK2u39PFN5
+	 qzuu6k9Wz15XxeCxBhtGloJ/x3HYfCmgcoEbT8n/x2jslowhlV/qh7Hy5BcrJmM8UOlSU
+	 t9a6SgPM6Su6NkNXcwPezvbOzbKrz4i8h5sTNyH7a8qc39+KFMYMgsVuoKyORBfYbEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797240162;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=;
+	b=Q7QPXl216xdv3lG7QUSkNOBk7lia69cvuBuXM0U2UcQfr5drJr4jlOTRKSwAnyY6Z5nQ
+	 ZAUC4frza1ViLPqfuflfMK20f09g4lrGDVSlRs1M63jgGRxJg2Iw4JmMXxxW/M1nYD2gn
+	 DJAzF63Ya3VruyUg91CwBcb8IQcHc3g5CJxvagECpTT/1v/jUqozgWVnMKQcHq1CjyAiD
+	 P2jHIpUTZuX5GkfRm6N4k2LzSkz8aPsZMuIEShSx6SszSsZf4ugUQS+5zEmPCvv8lm2SC
+	 00gXMS3pPa5NB2pzwjer2oIe5G2MViu7WFTkOfWkK7xkuhy/KRsHl7X6gOngOtTT62A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C58A606A32C
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:20:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C58A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86445368e48so2107716a34.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 01:20:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240028; x=1797844828;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qWhV8Ttlqfwm5INStelbaD5bkuIeuoVkOvnlSw/jykk=;
-        b=fNC7va4wbeuPb3lWBq9w9nWH0S6i7+3uEi4rGY7ugpZfT7mb483LBqh1OdoepL3d0/
-         hAm+x15Boki0GjCtAQE3PTdIcn3mXcpU3Vhi5pBo4vlBvrPKyaSehcj3MW0SqwLNWT8b
-         +Gk1VZqYH+zdbEQLTPOfvhT+j8EiVKp1LoqHUUBVphdQVJg+cRiYI85/AwZecNPhOu3a
-         VifpRZcaZjn8rKkYZgRVIrYwxdnrq9pxeka4gqhA2RTS3KAuy3SPuwgTxd2CREiuoWZH
-         VBhqD4GYz8HCUL22d6dDcH0DzctimSnYbwZEAZKFnSWfw3m80i/+pK8qqKDONEaaBgwt
-         Xd9w==
-X-Forwarded-Encrypted: i=1; AL+hErEw0CIYbnBXO4tc1tGlH4pwYI3HWjMXnUbEVJIsUomzLerNXtT+Xg8outaMjxjtauUK12QJ8zk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sL5hzxUuWe71XzCbEj5wVcbQTgIPOVqwHmb9gNQ+6zlX8SfO1
-	iyosGWRLt9EcMoxyT4V0Y+bWwZDTzDohToN+6G7qSZLKajN2BGnZVE9m8W+p8FMmz3Pgm0vPxp9
-	r0lttM8rr75BiM09XcncVxj4eNHGfMa/s6fVPR4+Bbusyj/CSPgK/f3nqXFk=
+	by smtp.kernel.org (Postfix) with ESMTPS id C84C41F01563;
+	Mon, 14 Dec 2026 09:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797240162;
+	bh=eePOg+LatBBf7ws+WYeH2QHWakPRAjQwvoG6qgGN57E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DYRWzD+j5FVFVY+xr77xYyZY06xOLORHrkdCwfF/zOkLt0Qx/mcvgWjlFrhqPbDP8
+	 bxBfdGkm+1gPmvpxS/RZJdfivG4sPEPVEzeFYr7cSuQ7Vnc+D/I/3vSN8U3I+vlp52
+	 wKYJ9K1y+xROs1iJMAXlmhnK/qBa1eduBoVRtplIjWn6j4510F5lr0kVowSypf7n9n
+	 m1qRFCm3GzLnuJJqxh1hEGflyJzfHNQ6ma9XXJUkgeHQjj8SzCkh4Mny3Y0N7xSrLL
+	 xVY1EZUPCuyTRm2cyzmMDQNSvccpIGpU97RU8FiNJy+BwoyOzYE273WHal3Pxl4Gyz
+	 ZJIVZ24aZv8fQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2D1DB53AB4;
+	Mon, 14 Dec 2026 09:22:41 +0000 (UTC)
+From: Minhang Zhang via B4 Relay <devnull+sesame_h.qq.com@kernel.org>
+Subject: [PATCH v5 0/3] KVM: arm64: Require RAS support and fix guest
+ RAS/MTE state
+Date: Mon, 14 Dec 2026 17:22:35 +0800
+Message-Id: <20261214-kvmarm-resend-v2-20261208-v5-0-1c651d25174b@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,240 +84,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:1520:b0:70b:8cd5:8925 with SMTP id
- 006d021491bc7-71c5b34d7a3mr4889284eaf.12.1797240028732; Mon, 14 Dec 2026
- 01:20:28 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:20:28 -0800
-In-Reply-To: <20261207085338.217146-1-dmantipov@yandex.ru>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1fb4dc.c93f39fe.28201d.0060.GAE@google.com>
-Subject: [syzbot ci] Re: wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
-From: syzbot ci <syzbot+ci41bdc2db195c0768@syzkaller.appspotmail.com>
-To: dmantipov@yandex.ru, hqjagain@gmail.com, kvalo@kernel.org, 
-	linux-wireless@vger.kernel.org, lvc-project@linuxtesting.org, 
-	navid.emamdoost@gmail.com, stable@vger.kernel.org, toke@toke.dk
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFy1H2sC/43OQQ7CIBAF0KsY1mIACxRX3sO4oDBYYtoqGKJpe
+ nehiY1uGnd8GN6fEUUIHiI6bEYUIPnohz4Hvt0g0+r+AtjbnBEjTFBGanxNnQ4dDhChtzgxvLw
+ YUNw2lmjHOMr/bwGcf8726ZxzoyPgJujetEVMHJebMtn6+BjCa14isTL/6VMrfflMsOVC1I1VU
+ ih6vN93ZuhQKUv7v5l9Zpzj3ElnqCTqh6m+GErXmCozmoC0UmmhDVmYaZre5pPqQGcBAAA=
+X-Change-ID: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Cornelia Huck <cohuck@redhat.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, James Morse <james.morse@arm.com>, 
+ Ben Horgan <ben.horgan@arm.com>, linux-arm-kernel@lists.infradead.org, 
+ kvmarm@lists.linux.dev, stable@vger.kernel.org, 
+ Minhang Zhang <zhangminhang@kylinos.cn>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797240159; l=2133;
+ i=sesame_h@qq.com; s=20261208-kvmarm-qq; h=from:subject:message-id;
+ bh=W123xVHuxngvkUszRWkFULosIq/qFXaVwucMSV5/71M=;
+ b=ac0XQYcO0G8OPnLo8vbcrxSCIZfhsGz9Q/hBb5ZPcgpHVbSlRfD3PQFwafFaPdA2xNIK764AF
+ n0ShiF52IqeCXOUr77VxYorqQFkTmqjcEzNK5zBPLUfTIksKbtuzWUC
+X-Developer-Key: i=sesame_h@qq.com; a=ed25519;
+ pk=3LJtvnpnyAoAfSPUlwnVpl5KvsgRTVX/LO+lD7i9MMU=
+X-Endpoint-Received: by B4 Relay for sesame_h@qq.com/20261208-kvmarm-qq
+ with auth_id=1795
+X-Original-From: Minhang Zhang <sesame_h@qq.com>
+Reply-To: sesame_h@qq.com
 
-syzbot ci has tested the following series
+This series makes KVM select ARM64_RAS_EXTN, clears the guest's view
+of DISR_EL1 when RAS is hidden, and fixes ID_AA64PFR1_EL1 restore for
+VMs without MTE on hosts that lack asynchronous tag check faults.
 
-[v1] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
-https://lore.kernel.org/all/20261207085338.217146-1-dmantipov@yandex.ru
-* [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+Changes since v4
+- Patch 1 adds a Fixes tag for the commit that gated the TEA and TERR
+  traps on ARM64_HAS_RAS_EXTN and links to the original report. Marc's
+  code and description are unchanged.
+- Patch 2 follows Marc's suggestion to skip VDISR_EL2 accesses for the
+  nVHE host and simplify the nested vSError checks. The Fixes tag now
+  points to 18fbc24707db, which introduced the state selection logic.
+- Patch 3 is unchanged apart from the Tested-by tag.
+- v4: https://lore.kernel.org/r/20261211-kvmarm-resend-v2-20261208-v4-0-a0e7d79a6ac0@qq.com
 
-and found the following issue:
-KASAN: slab-use-after-free Write in sk_skb_reason_drop
+Thanks to Fuad for testing and reviewing v4. His tags are retained on
+patches 1 and 3. They are not carried over to patch 2 because its host
+path has changed. Guest runtime testing of the revised patch remains
+pending.
 
-Full report is available here:
-https://ci.syzbot.org/series/151b89cd-5d61-46cf-a43f-dfc8d381cc30
-
-***
-
-KASAN: slab-use-after-free Write in sk_skb_reason_drop
-
-tree:      wireless-next
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next.git
-base:      9bdf19a2c2479b79c9d11a5390d793f57287cd12
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/b818fce5-f66a-410b-bb6d-210bce28344d/config
-syz repro: https://ci.syzbot.org/findings/193e88c3-0a71-46be-ab01-f5aa6eabb51f/syz_repro
-
-==================================================================
-BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
-BUG: KASAN: slab-use-after-free in atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_sub_and_test include/linux/refcount.h:389 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_dec_and_test include/linux/refcount.h:432 [inline]
-BUG: KASAN: slab-use-after-free in refcount_dec_and_test include/linux/refcount.h:450 [inline]
-BUG: KASAN: slab-use-after-free in skb_unref include/linux/skbuff.h:1306 [inline]
-BUG: KASAN: slab-use-after-free in __sk_skb_reason_drop net/core/skbuff.c:1233 [inline]
-BUG: KASAN: slab-use-after-free in sk_skb_reason_drop+0x37/0x110 net/core/skbuff.c:1262
-Write of size 4 at addr ffff88817b069a64 by task kworker/1:0/25
-
-CPU: 1 UID: 0 PID: 25 Comm: kworker/1:0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-Workqueue: events request_firmware_work_func
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:-1 [inline]
- kasan_check_range+0x264/0x2c0 mm/kasan/generic.c:200
- instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
- atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
- __refcount_sub_and_test include/linux/refcount.h:389 [inline]
- __refcount_dec_and_test include/linux/refcount.h:432 [inline]
- refcount_dec_and_test include/linux/refcount.h:450 [inline]
- skb_unref include/linux/skbuff.h:1306 [inline]
- __sk_skb_reason_drop net/core/skbuff.c:1233 [inline]
- sk_skb_reason_drop+0x37/0x110 net/core/skbuff.c:1262
- kfree_skb_reason include/linux/skbuff.h:1337 [inline]
- kfree_skb include/linux/skbuff.h:1346 [inline]
- ath9k_wmi_cmd+0x34b/0x590 drivers/net/wireless/ath/ath9k/wmi.c:366
- ath9k_regread+0xe7/0x160 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
- ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:288 [inline]
- __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:573 [inline]
- ath9k_hw_init+0x4c4/0x2210 drivers/net/wireless/ath/ath9k/hw.c:701
- ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
- ath9k_init_device drivers/net/wireless/ath/ath9k/htc_drv_init.c:839 [inline]
- ath9k_htc_probe_device+0xb66/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:966
- ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
- ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
- request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Allocated by task 25:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- unpoison_slab_object mm/kasan/common.c:354 [inline]
- __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
- __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
- alloc_skb include/linux/skbuff.h:1398 [inline]
- ath9k_wmi_cmd+0xb8/0x590 drivers/net/wireless/ath/ath9k/wmi.c:329
- ath9k_regread+0xe7/0x160 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
- ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:288 [inline]
- __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:573 [inline]
- ath9k_hw_init+0x4c4/0x2210 drivers/net/wireless/ath/ath9k/hw.c:701
- ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
- ath9k_init_device drivers/net/wireless/ath/ath9k/htc_drv_init.c:839 [inline]
- ath9k_htc_probe_device+0xb66/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:966
- ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
- ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
- request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Freed by task 0:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2780 [inline]
- slab_free mm/slub.c:6637 [inline]
- kmem_cache_free+0x184/0x660 mm/slub.c:6764
- hif_usb_regout_cb+0x10b/0x180 drivers/net/wireless/ath/ath9k/hif_usb.c:89
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2136
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2153
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-
-The buggy address belongs to the object at ffff88817b069980
- which belongs to the cache skbuff_head_cache of size 240
-The buggy address is located 228 bytes inside of
- freed 240-byte region [ffff88817b069980, ffff88817b069a70)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x17b068
-head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x57ff00000000040(head|node=1|zone=2|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 057ff00000000040 ffff888160418c80 dead000000000122 0000000000000000
-raw: 0000000000000000 0000000200150015 00000000f5000000 0000000000000000
-head: 057ff00000000040 ffff888160418c80 dead000000000122 0000000000000000
-head: 0000000000000000 0000000200150015 00000000f5000000 0000000000000000
-head: 057ff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 1, migratetype Unmovable, gfp_mask 0xf2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_MEMALLOC|__GFP_COMP|__GFP_NOMEMALLOC), pid 0, tgid 0 (swapper/1), ts 72210773712
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
- get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
- alloc_slab_page mm/slub.c:3384 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3499
- new_slab mm/slub.c:3550 [inline]
- refill_objects+0x2d5/0x350 mm/slub.c:7554
- refill_sheaf mm/slub.c:2917 [inline]
- __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
- alloc_from_pcs mm/slub.c:4887 [inline]
- slab_alloc_node mm/slub.c:5021 [inline]
- kmem_cache_alloc_node_noprof+0x432/0x600 mm/slub.c:5105
- __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
- __netdev_alloc_skb+0xc2/0x820 net/core/skbuff.c:799
- netdev_alloc_skb include/linux/skbuff.h:3532 [inline]
- dev_alloc_skb include/linux/skbuff.h:3545 [inline]
- __ieee80211_beacon_get+0xcfd/0x1920 net/mac80211/tx.c:5955
- ieee80211_beacon_get_tim+0xbd/0x2c0 net/mac80211/tx.c:6077
- ieee80211_beacon_get include/net/mac80211.h:5954 [inline]
- mac80211_hwsim_beacon_tx+0x378/0x820 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2512
- __iterate_interfaces+0x2af/0x5a0 net/mac80211/util.c:774
- ieee80211_iterate_active_interfaces_atomic+0xdb/0x180 net/mac80211/util.c:810
- mac80211_hwsim_beacon+0xaf/0x240 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2548
-page last free pid 1311 tgid 1311 ts 71923319346 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1415 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2971
- __slab_free+0x269/0x2c0 mm/slub.c:5926
- qlink_free mm/kasan/quarantine.c:163 [inline]
- qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
- kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
- __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4720 [inline]
- slab_alloc_node mm/slub.c:5033 [inline]
- __do_kmalloc_node mm/slub.c:5530 [inline]
- __kmalloc_noprof+0x302/0x710 mm/slub.c:5556
- _kmalloc_noprof include/linux/slab.h:995 [inline]
- usb_alloc_urb+0x46/0x150 drivers/usb/core/urb.c:75
- hif_usb_send_regout drivers/net/wireless/ath/ath9k/hif_usb.c:107 [inline]
- hif_usb_send+0x104/0xb70 drivers/net/wireless/ath/ath9k/hif_usb.c:474
- htc_issue_send drivers/net/wireless/ath/ath9k/htc_hst.c:35 [inline]
- htc_connect_service+0xab4/0x1280 drivers/net/wireless/ath/ath9k/htc_hst.c:286
- ath9k_wmi_connect+0xf8/0x1d0 drivers/net/wireless/ath/ath9k/wmi.c:280
- ath9k_init_htc_services+0xe3/0x680 drivers/net/wireless/ath/ath9k/htc_drv_init.c:146
- ath9k_htc_probe_device+0x298/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:962
- ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
- ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
- request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-
-Memory state around the buggy address:
- ffff88817b069900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff88817b069980: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->ffff88817b069a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fc fc
-                                                       ^
- ffff88817b069a80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff88817b069b00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+The series was built for arch/arm64/kvm/ with ARM64_MTE enabled and
+disabled. Configuration checks confirmed that ARM64_RAS_EXTN is forced
+on when KVM is enabled and can remain disabled when KVM is disabled.
+Local tests using the extracted save and restore helpers with mock
+registers covered 2048 combinations, including host and guest contexts.
+v5 has not yet been run in a guest, and migration has not been tested.
+AI assistance was used for analysis and implementation.
 
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Marc Zyngier (1):
+      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+
+Minhang Zhang (2):
+      KVM: arm64: Clear the guest's view of DISR_EL1 when RAS is hidden
+      KVM: arm64: Only clamp MTE_frac when the VM has MTE
+
+ arch/arm64/kvm/Kconfig                     |  1 +
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 15 ++++++++-------
+ arch/arm64/kvm/sys_regs.c                  |  3 ++-
+ 3 files changed, 11 insertions(+), 8 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261208-kvmarm-resend-v2-20261208-ce95dbd0af25
+
+Best regards,
+-- 
+Minhang Zhang <zhangminhang@kylinos.cn>
+
+
