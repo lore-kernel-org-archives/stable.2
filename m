@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797239341;
-	b=LJoN+nmSCj5vsanQPcfx4oA+0ufzNdm0ERDb00lHmiui2qKfeACqodyvygkFQcA69vT2
-	 hgMvEtp5tTXqDt/5URtzS8UyAXAyauPeOIwmeZweUmiCzQDE0yjmC7iZsccwMMfrJ/4Q4
-	 NyzsUOLDkrGfWvhoylPDS2DZaN6Id+xzaNtnNRmXt5QQIr6T9ehvxmZn5wR53wYyagOv2
-	 dc7P8MyZVMMnn10qviHDJDO57lEZtvWil6qltITSY0QY/HnvKBHJMpWo12hSjaRjmkx2+
-	 o5wCCEyLK4nqddv6tW/nLP6PO/bB0z31kXtv9zriVJt2IruqOmZ8G+wf951Fh/wbv0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
-	b=QHCaE71p1D0mbcHYDN4JxnoH+O73ZQpcVdvvYLTqKPXAor8SRqHM+sA1LvMkmDBqzGOY
-	 o6NESjCGqRwa48YxxNFdHdIraIVFf9ji05i7eJyXW/PUGk8b+U+pWhCsZbYxKsz2ETLWf
-	 5Km+kvRtBHhP50jjBPQMWyhHGmKykd65Z0x5g+H9cNNWTpjWDF3sKFzYdleWryDpTcBuZ
-	 BSc8xrTseo8+qQF7ZGhypFUf26RVQm7c4av0nzyunJ7lzBVTTqfiuGEH7TOqQekcMkrn9
-	 g5HmDurXLngoGvG3vHRKK3K4r4ZlL2SEsBJ4OwAzFHhot2c9qrsp4lDmWNHkgChmn2w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uVDEr50D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797239530;
+	b=a9KZgvBPcRPXbW9GFnujaDl4P7ixeGUs813aG0Wbqi+hceSv254flYGFcBFxpYFMd4Qw
+	 qmhWqPt5uXM5BokzmB0u0UVeKVDzX+owCdtMitH6oRAKbpJVt78OB2DrRuWO+fmKe3QWW
+	 UzKtCUDNFHkD2fOxYwHfQEu19LcHPjKLPSY+zFGg9rNgr8jRsv3AQvYqlv8kAJLU9WMdD
+	 ypKWLk5r1uIPa23iFvfVZyzOOVTx+8GR20rcFsuYLj+5ykAikaFA2zwn7SdPJHk9e0SWD
+	 CiiC2Ygxc1Zy77ncIlUGUcHU55tE4sqrTLuK8R3kNxqAn4IJjvdvBhcxqwJRtkQCR/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239530;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GmZFASx1baUKrGQdE7Ea/bqg9Ww+4WMS/JhOBPAtbBo=;
+	b=MuEK51RobgOqFQl6LyhwwlQ/gGYt+0vKx/6nsvKcUEEHknBVSxtHc7NC43F8kslA7z4g
+	 2/AXH6zHLgFnhvcw+8cI84yxODDP71DyhjxV0/mjQ+PrY8a0J4vNgPEPWRGGo5ogS0qi5
+	 faZEM7wgXzAETbcbDXdDUhiK0VaKoS6ahl35NLCe02U+dgSlHx5B8RkbUFyQIBzOOsqXC
+	 zEuouZMPOUGqe3Lq8QuWibwbIt71DtDe0tkzPh4bJaj0Wa7xVkDPZDgofADm3bHWINZ8c
+	 8jf8rpGDv1zFccM9iTfNzigAI42J+jhFWSobi7urHsM0j2WVT44AjmMcoKFDRCo6CRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IdxIlHLB;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744F6606DDB7
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744F6606DDB7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAE6606A329;
+	Mon, 14 Dec 2026 09:12:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAE6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uVDEr50D
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5365d26ccbdso34164731cf.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 01:09:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797239340; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YKHN/RyKpVaur4QEzH0aVTdy/TGd5jC+QLPC7e+7GzMK78OMfoa8Wj5GOhcGOBmR1g
-         NZ66QWhTokR/rslAp3ytxEHXoWYnIHAY9hdzNUHvCzZ/YLVbfPwMU6GHxHrocrb3blLO
-         38gg6cfTh/i4mxnWuWCwrIjNFJT95oMaSw1RJHMV37tIpc6081LzOykBwJg7v8HOX+8+
-         K+SmLN4p0OTWh3dHzr/Gl8GKu+dVM6tIjrZkURsW3EhFX4HChR9so0m/yx3BzHE5hAt9
-         SMkzOD8d7LHKIom7j+KkzE4MlHC5KIN9F4OWVFXB9ZHfJW77IkY7kxNQZmkC/PxZvN4/
-         WZzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
-        fh=duhzAUVerGAIJhJAz6cFhAXdzRnpBsWsBCWfpuHsU0o=;
-        b=jm8CeuziMbhu/ZrdP2X4JTSifHfxIuECKwJzW5LNtj6bVQFtQ79SP9Kv/UOxv92B+7
-         bYs7eBcb5zEYfVNMJL1ld1yRAHTRmS++7YzGoBhpmEOmRAVB+9RDdIR4r1nHB3hFlvwR
-         Ws9u7kOaudmCSfkWBXk+mN7hCARXFDA79BZUA0mr5gyj9YQfpMzjSUmNdRLnXh/YHyOz
-         RMSjRyOYUUgYxb/p7PLNIBtJJ7hecYkLU5kmgvxLdW1ED1T0NcJV82By7UvzKriVjy0Z
-         HKKNCICS6soLlDYZw6oi6JtE5TPrt4/z6K24Lc+7bv/1VjOzR7pugWZTlRq5munE4ppl
-         pnrw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797239340; x=1797844140; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
-        b=uVDEr50DIpF+vikn+0gj+DLUMsy954q1FPcJQm5E2iADAooryZGzMqAANesmMlN8Dj
-         zE+ywnzTPg8Hue0bJ2y3xk2Vg7sYluUKKhLxFCFsRrhw/3v4HpY3ZPVESE0WBAB7I9QY
-         x5R9mIq3f01HQB7J04p8C4Hg70h931f+MHZUsX/vKN5y6PIspaRcmBNqnw+grtn1ceoF
-         S2MxYax+5wlpf3kuoSj4FQxsCz0GGo2HvQPyK1mC1/L0FZQqttZAkfzlovIweqq50D+9
-         XVm1kfNFEfWlB9PcXzoPjVwnRsssFIxk2I/bg0G12/FZ8d2kxpeGykH5NM+s4Dacflri
-         m7Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239340; x=1797844140;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YJ22O2lm7qS6ce5HLirDLAdJxPFEo23/AK7hrPum1TY=;
-        b=GeNJLwxIg9fVFKw1cyxu/t86rWHDvvug4md/C9Aqtu77B0BrcGbVnZ6o+W1v8onOlA
-         fiQjwQOzkMmyz9YCZRGhnESXcvXx4/CtbmKbO/O04tW1II+KnLImpuhuCX/I5PohGc4d
-         GRcazJqFuyQFwNQP6OEKz8CQDW38E4/eA+XpQyUwrOGyOXsIaVoHro60JSb/Tv9M/FbP
-         0/c+XBhrbMYH0d4ABoDEYbmyR9GlD8Kgv4npTnpkcRsOSCpv6NHb162fgYfjXfiDy273
-         hCO163MNi38Xk0ude1sH9MEPqgzmS0htEmn/8DiZA5gmj+mTLr1neGEAQz73i5WPyN+q
-         4DKg==
-X-Forwarded-Encrypted: i=1; AL+hErFvkPUB29rybagFgGSYZXNNWoem2ncco0rHTfdGnBXuQJXmSJNjSBMLRGPTu8pCmMmm9L4QJC4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZnuAUKg0tHb0qQa2QXW5e99faZz8gtU6TYildY36S8BHlx/FH
-	cHnj8BMxyYIhPy4BqotCb9VP/6DV+I56vv8YRUvjdA+1GqASGtCjhob3r7QF/HDNNwEw88Qyw2E
-	KIBIWOaUZK3owUJzpJwpd17uuk1AII9Y=
-X-Gm-Gg: AZFdTZfY93TUcqVpkupLhWITdg97h828gw5PRyYr/Pf0No4fJEPqkDhWMqcfANkrpRj
-	zAU1TPIjaX9DMkMXhh17CBqn4My9Ipz1qvBinnv2COU279V5+lI8fE4YQ8ce8Y28N8JYoqwd+nu
-	Pf9bw5Uuebg9A9q7iLY/J/vI/mO2WYw4/xglE+kQjYr2luFKoLZd78MLkBih2MDg3/0uP1CBeLC
-	ZwBZsQAJYJArKLvPq4raqqLA3q7/XnutpjIoeXrvW3bBUFotS7KnkloyvrMzn/hmPJCAPIfOxTM
-	gqvJyEc4hJskM5P/6Qb1FSlxe4e5PF1SHQ/Dm5kgtLTdaNyGWJicf0JJEh+fY9u/bkOCHt3Vx3A
-	bo2HQRGGreIlYyZTjf1O+tFfNpxjU3QFcQbaJkuiTiJexkOWC4BnVIasW8WJqZXSaJKH/P9ExPn
-	GuY6ahNmGiFZwSJIg=
-X-Received: by 2002:ac8:5d09:0:b0:536:252a:dbf8 with SMTP id
- d75a77b69052e-55ea9d7232amr119410121cf.14.1797239340468; Mon, 14 Dec 2026
- 01:09:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IdxIlHLB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797239519; bh=GmZFASx1baUKrGQdE7Ea/bqg9Ww+4WMS/JhOBPAtbBo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IdxIlHLBFoWTD+ff69kl00skJhmys2FsFATg5bx7XqjgLiwkMGh0Z1saSaOBzdZdZ
+	 dSfnuUa91VjxMgmz91hIN6Y+mNsUIUK+KqG+xyGXP7cIy1jc2927SA07ZkNDXQ/eKh
+	 Y4JCI1Smx/5L0Wcwkxe1bO2BeF5FeMlIe6ebwn3E=
+Received: from kyz ([202.108.31.47])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 2F708A01; Mon, 14 Dec 2026 17:11:55 +0800
+X-QQ-mid: xmsmtpt1797239516tjofmazy8
+Message-ID: <tencent_1343049835831372F0C71BC1D94F38043809@qq.com>
+X-QQ-XMAILINFO: M+6QKz8nsrJQoqwBaISqdcUgLrhlsU9kQ+hmHJ148HUoQP2ZJ0F7B22fBY5fpY
+	 nHBKs75ijokczx2H6qdnphrBX2TV0K6D4lKzC18fCbMa7f6xQ1ca0RgGR5NTiVPUE0rk86DTFsuW
+	 RlSWdn0MP9VoqWLvusjQpvAKHF6Hpdu81sX3WEDWntlDtMRMzrCsaA8GvBMC/wFRS8MaU8r+S37T
+	 X/9G7r1b7gTLmAHd8OguJS9v5XG72fsx5g64fQVQOFjkoHL9lTN9zvLuGka7urX6JDhkRORjVsRU
+	 4jMHPLDctGqcNgUfg7DXQzaSGqZkLG7dJfUy4Z9b5qW2XKtWViTtz2T4FgRkRzkV19H6r7AZixBB
+	 pIq+iOy3rJmXWO1tkKmIQ6p8MVZwE9jvI3Vao/qHOXIcfj7rR5CvH2A5+NZwDNxAh+jqfnKIEHTp
+	 iExWQ5jDTpo7kD6c/ts9cF9jkInKimpOK7LsMA1vtKTqyMTN6n0Nm0nudAJZ2gkOYFF+HAhHZV5p
+	 ib/HBp0QMIoBwFRiXPCC+PuUsaFyyshMgySvv3uLkjZb1m5rnMm5+CodH8NWb9kN0gQv72ErmpaS
+	 hKdrjuPqVDTxaRqepKaF64X8hVBkG10g/52ay3dTh8BhiDgZseHljWO7eCfuM+vJvKQSpWMJW/UN
+	 OfZX74QaHtvrkgok9UmOT+qk2iJ7kh2OLxizypzuI5rngEYKM2vOGAw2HlV9YCOCF5IMQkGv1qtK
+	 T1N0Q2871riXWkdUcCTwpoOmBGZrs1Yj9HdCH0Yr54vnwwVmgcG9KKMOMW1GKFJTojyl2NXd5Oag
+	 pDgC6kKqjvAdwH61qJwRSiVgI7FPCBQ8+2vk/jWVj5iD3XeAERCLdPKZyaXKXChIFBiPYSVKRxMs
+	 W3wmf481WjdGIplp1lYNujxFGVrFkQQ5M3ryPkYjkv2sQxR7O1XdQgPCcTfMLeffC4PqIuOlIbQW
+	 giSHX/eTQS3AT59f0o3skDuRMyXtzAbKz8C4vPubdfEqTRliC101MFBI2hWWWU1UjBbZJZAwhPPS
+	 QL4zyzAjxTYoB0cSwq9kU8Ebu+8so=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Yunzhi Ke <1578597627@qq.com>
+To: andrea.mayer@uniroma2.it
+Cc: netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/2] ipv6: sr: enforce RFC 8754 Last Entry and Segments Left checks
+Date: Mon, 14 Dec 2026 17:11:53 +0800
+X-OQ-MSGID: <20261214091154.1018-2-1578597627@qq.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261214091154.1018-1-1578597627@qq.com>
+References: <20261214091154.1018-1-1578597627@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,86 +81,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261214082856.2496859-1-yuanfuxie@stu.pku.edu.cn>
-From: Alexey Charkov <alchark@gmail.com>
-Date: Mon, 14 Dec 2026 13:08:51 +0400
-X-Gm-Features: Aa3M54p3bqtkp2wOmTSJ8ktTcpjOg_l2VN-CLE-ilt3ryQRlEE1VckqOGH5UYsY
-Message-ID: <CABjd4Ywq7D3vNeEw1P6x1hpff7KLNaUmzEfWtEn9z3o4FA3tTg@mail.gmail.com>
-Subject: Re: [PATCH] fbdev: vt8500lcdfb: init waitqueue before requesting the IRQ
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Helge Deller <deller@gmx.de>, linux-fbdev@vger.kernel.org, 
-	Thomas Fourier <fourier.thomas@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 12:29=E2=80=AFPM Yuanfu Xie <yuanfuxie@stu.pku.edu.=
-cn> wrote:
->
-> vt8500lcd_probe() requests the LCD interrupt with request_irq() before
-> init_waitqueue_head() initializes fbi->wait, and probe never masks or
-> clears the LCDC interrupt status, so an interrupt left pending by the
-> bootloader reaches vt8500lcd_handle_irq() while the wait queue is
-> still zeroed.  wake_up_interruptible() then treats head.next =3D=3D NULL
-> as a list entry and crashes in hard IRQ context even when no task is
-> waiting.
->
-> Initialize the wait queue before the IRQ is requested; it is embedded
-> and has nothing to release, so the later error paths need no changes.
->
-> Fixes: d6ff7d0fe22c ("ARM: Add support for the display controllers in VT8=
-500 and WM8505")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->
-> Compile-tested with the ARM cross toolchain (gcc 13,
-> vt8500_v6_v7_defconfig with fbdev enabled) in default and W=3D1
-> configurations; the patched object builds without warnings, and the
-> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-> VT8500 hardware was not possible.  checkpatch --strict is clean.
->
->  drivers/video/fbdev/vt8500lcdfb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/video/fbdev/vt8500lcdfb.c b/drivers/video/fbdev/vt85=
-00lcdfb.c
-> index 85c7a99a7d64..d83f85504ef8 100644
-> --- a/drivers/video/fbdev/vt8500lcdfb.c
-> +++ b/drivers/video/fbdev/vt8500lcdfb.c
-> @@ -378,6 +378,8 @@ static int vt8500lcd_probe(struct platform_device *pd=
-ev)
->                 goto failed_free_palette;
->         }
->
-> +       init_waitqueue_head(&fbi->wait);
-> +
->         ret =3D request_irq(irq, vt8500lcd_handle_irq, 0, "LCD", fbi);
->         if (ret) {
->                 dev_err(&pdev->dev, "request_irq failed: %d\n", ret);
-> @@ -385,8 +387,6 @@ static int vt8500lcd_probe(struct platform_device *pd=
-ev)
->                 goto failed_free_palette;
->         }
->
-> -       init_waitqueue_head(&fbi->wait);
-> -
->         if (fb_alloc_cmap(&fbi->fb.cmap, 256, 0) < 0) {
->                 dev_err(&pdev->dev, "Failed to allocate color map\n");
->                 ret =3D -ENOMEM;
+RFC 8754, section 4.3.1.1, S09-S11 requires an SRv6 segment endpoint to
+reject an SRH whose Last Entry exceeds (Hdr Ext Len / 2) - 1 or whose
+Segments Left is greater than Last Entry + 1.
 
-The fix looks correct to me, but it can't be triggered as described in
-the commit message. At power-on reset only the bus error interrupt is
-unmasked (because it always is), and the vendor's bootloader (which is
-the only one this SoC ever had) never unmasks anything. So I'd rather
-drop the Fixes: and Cc: stable here to reduce churn, and adjust the
-commit message accordingly.
+ipv6_srh_rcv() only verifies that Segments Left is smaller than
+Hdr Ext Len / 2.  An attacker in possession of a validly signed SRH can
+therefore set Segments Left outside the signed segment list; the kernel
+then uses 16 bytes from the SRH TLV area as the next segment address and
+forwards the packet to a destination that is not part of the
+HMAC-authorized segment list.  This bypasses the segment list
+authorization provided by the SRH HMAC TLV.
 
-With that,
+Add the missing checks after the HMAC validation and before the segment
+address is used.
 
-Reviewed-by: Alexey Charkov <alchark@gmail.com>
+The pre-existing Segments Left vs Hdr Ext Len / 2 check is kept; for a
+reduced SRH with Segments Left == Last Entry + 1 == Hdr Ext Len / 2 it is
+stricter than RFC 8754, but that is a separate pre-existing behavior.
 
-Best regards,
-Alexey
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+---
+ net/ipv6/exthdrs.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c..d286ba404 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -375,6 +375,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 	struct ipv6_sr_hdr *hdr;
+ 	struct in6_addr *addr;
+ 	int accept_seg6;
++	int max_last_entry;
+ 
+ 	hdr = (struct ipv6_sr_hdr *)skb_transport_header(skb);
+ 
+@@ -423,6 +424,17 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		return 1;
+ 	}
+ 
++	/* RFC 8754, section 4.3.1.1, S09-S11 */
++	max_last_entry = (hdr->hdrlen >> 1) - 1;
++	if (hdr->first_segment > max_last_entry ||
++	    hdr->segments_left > hdr->first_segment + 1) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
++		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
++				  (u8 *)&hdr->segments_left -
++				  skb_network_header(skb));
++		return -1;
++	}
++
+ 	if (hdr->segments_left >= (hdr->hdrlen >> 1)) {
+ 		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
+ 		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
+-- 
+2.43.0
+
