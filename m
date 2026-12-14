@@ -1,82 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243438;
-	b=SYXelrhW76avqzOeWSVHrd7pxh9Xd0LZ1pvGYhVxBfu6ZhAErWAxk1en/J5oS8gKc4cz
-	 kD3GHV5O1/V1a1RZBJQstdpHx2RYxn1vwOm95UEbIzNirnYXqyF1OnRDr9P5oPfblXTEY
-	 7tDLcMRFpCIFooG774Syb7TuEXxZsA79zhRDrGQvG+PksipefcFoHRGJF21+YYRw7HDiq
-	 Misv1caZZOaypqefhwojXBabaDXoHIcA66Mau2ymmNJBQIAu/kBhdM8D7tN5auiu/0Nwj
-	 JfZ6gtt+XFG0HuDpbjq8w1r6VqlOPe/2YYme3h0n6WsMlI8geRh30SiNbZveHMs0+0w==
+	t=1797243537;
+	b=4lLjbAy3d3TEPoAxc6S+czqjNGdW5ryppzYHrdU8hasNP/RT9p9b7HqvmyGqF9hj7/u+
+	 F7NoQ099xqYSKXo4SYFxhp+fVLAyWtDJ0wB6oKTwPVDvKp3CgQKUtVqgGzylOTAEAsF2p
+	 Uce7aSEW7qKJ9nxGmU33kL2ldgXPdRcwCnR74JcAbHp38Lk1SnN5Opt2jRe5a3aPRGj5U
+	 9DfBDyVlYxC/CUMXLh2CCqjKt7FfyylmUx0ZziJAu9DWW84DsXIbYH8GvJyggRBcR1Nhr
+	 md0TC5P5g9N2Vlr3n/JxlkYgukLA56fp4Nx0EkTlkFwtm6PNSDv90zwZe8ui+e6fbkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243438;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=cf5p9IjjTI9ZgAX5S0SHG2vfcLyOtLVAehzydxVATYg=;
-	b=WlF82ohwy7y2ft7+cglbsNaqSEqbeDifG/rc2ztR4AoaW7iEVImAIqliArnzYfddI2IU
-	 Ye3IJhO+62ge6SwhaLSgE79j8zbbCuQQCkApyW+7mkE7yNXbf2tuJzLIHIztuQw1dAHMH
-	 RBIGbx/5RZZlHUuPdNyGxwtFFd6PxP8tMCHi2ahC2+S3YhacjMYM/KZgH02n8YUEFWCLS
-	 dvPviJhrBPct+PSrdKuZsVhTfqDOz6MVRjukPDdwklgbSQ+tIQeLv2J4BuQQ8HKGBXUe/
-	 4dTHO0PReNK89Pcluqqn/wi4kw2HWq7CaFDOYLMIFyh9DfV7imLchZApGPUt5VtHy8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243537;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=OEdN5NQgsFx0LIQwhb2/nTxldsDEnG1Iy78Yfa2Iavk=;
+	b=vd3NU/SfrYjn00YxX2CuCU74mq4/QeTq+tJUd9UCEbD52wYBDF5uRzTdcImS33dj37zz
+	 +4JfUfLhJlq8/mPoZk50MCdCGKZgzUOMbcogyD7F+VoplPM2zWQdJpY+q4W8h4FIaXM0w
+	 ifuFGmW88Etzdb95G6pZkgMfeCLILaMtQyAYHyVE97jium3FVJp/pcerdKo3geEvLJc0q
+	 U9f1X3+niVBf9dtjVk2E41TjVj7Uyo7DY1szzLbm+9vL+uGpsVJCguJdtyYo+0PaHRNS5
+	 +1n92WlRxM643DtN/pynuuhOYS5Cztbz400JSju99zP+/pk35cE0VOYvyuJi5y+D7Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Yy58Jnak;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PjunrY7k;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Yy58Jnak;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PjunrY7k;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C26606A31D;
-	Mon, 14 Dec 2026 10:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C26606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FCD606A31D;
+	Mon, 14 Dec 2026 10:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FCD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797243438; x=1828779438;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=taDeyK6e4wSq4cj4jU4H7bmYtynZLAGDo3fuerLRySE=;
-  b=jzVpRlXCrklaggpUbmDvUKiI3AMYJv7yEMqtAsb7n2hcljVA47CGtBtb
-   6p0d+UlXA+AzWVCBpFoCrBE+Ya/XqebS75qD90IB53AvKSdiW2l8a0bbR
-   1QWxaRvhzkMvrtn3L2smhMpYl888Xg+GLMP46UX7LAx0EgTO5P2xbF0Gb
-   PITNq1y8JaWF0clajkX+J6iqyHnWNau9WAwBr0fIutvUE69a2gz5i7Qgo
-   5mKiNCNAXOoksaAqKBPt3OluqWxmUxhi+4UXU6rtlosCnYcffCS/1Q45E
-   TKYIrLAvskw9Bud6hw9jWfUlys4OTjgvzKD0VlEC+O44QPN2eFJ+2FThA
-   w==;
-X-CSE-ConnectionGUID: j9NPhophQpe8+vXPI74dBg==
-X-CSE-MsgGUID: 9qvhm0TFRFuMI77qtMTlFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="574587"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="574587"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:18 -0800
-X-CSE-ConnectionGUID: SHIR0CsNQECEseWGqT5OTg==
-X-CSE-MsgGUID: jZdklle/Tc+nzz2IdFEVYw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18569509"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:15 -0800
-Date: Mon, 14 Dec 2026 12:17:12 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Yy58Jnak;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PjunrY7k;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Yy58Jnak;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PjunrY7k
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B7C901FF24;
+	Mon, 14 Dec 2026 10:18:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797243534; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEdN5NQgsFx0LIQwhb2/nTxldsDEnG1Iy78Yfa2Iavk=;
+	b=Yy58JnakQRppqAlLm/FwhOmf55eQ73gz5C/xzr6zY28Ubwj+aB5xUnwos4jGfJ271R/GAf
+	Z0yWGvON0JFFf+EsIggwyDEHshToGePKMw2izr/pi8K3Ge/9JHg4D38H2Cv+Qw+9CW20rt
+	nkYJJghixEyIDlcJspAUw9kWe2jupVA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797243534;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEdN5NQgsFx0LIQwhb2/nTxldsDEnG1Iy78Yfa2Iavk=;
+	b=PjunrY7ktpRYcVj+PiPOtPBly+egMkL3v4TItAI0ljQIIJcf638zpfeCAdmzBqDMqH9Tvl
+	e/AQZnkiy3/+I0Cg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797243534; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEdN5NQgsFx0LIQwhb2/nTxldsDEnG1Iy78Yfa2Iavk=;
+	b=Yy58JnakQRppqAlLm/FwhOmf55eQ73gz5C/xzr6zY28Ubwj+aB5xUnwos4jGfJ271R/GAf
+	Z0yWGvON0JFFf+EsIggwyDEHshToGePKMw2izr/pi8K3Ge/9JHg4D38H2Cv+Qw+9CW20rt
+	nkYJJghixEyIDlcJspAUw9kWe2jupVA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797243534;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OEdN5NQgsFx0LIQwhb2/nTxldsDEnG1Iy78Yfa2Iavk=;
+	b=PjunrY7ktpRYcVj+PiPOtPBly+egMkL3v4TItAI0ljQIIJcf638zpfeCAdmzBqDMqH9Tvl
+	e/AQZnkiy3/+I0Cg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 624A21344F;
+	Mon, 14 Dec 2026 10:18:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id CfyIEI7CH2v0IQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Mon, 14 Dec 2026 10:18:54 +0000
+Date: Mon, 14 Dec 2026 11:18:53 +0100
+Message-ID: <87mrq85fn6.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
 To: Lee Jones <lee@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
- for I3C transfers
-Message-ID: <ax_CKEgVoC4Ytgfq@ashevche-desk.local>
-References: <20261213155700.3055130-1-lee@kernel.org>
- <20261213155700.3055130-2-lee@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH] ALSA: pcm: Constrain period_bytes to an integer
+In-Reply-To: <20261213155140.2996081-1-lee@kernel.org>
+References: <20261213155140.2996081-1-lee@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,50 +112,51 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213155700.3055130-2-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[sashiko.dev:url,suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Sun, Dec 13, 2026 at 03:56:33PM +0000, Lee Jones wrote:
-> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
-> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
-> violates DMA mapping requirements for I3C controllers that use DMA.
+On Sun, 13 Dec 2026 16:51:23 +0100,
+Lee Jones wrote:
 > 
-> Move all three transfer buffers to the end of struct mmc5633_data with
-> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
-> transfers are strictly sequential under data->mutex), and read the
-> measurement result out of data->buf while still holding data->mutex.
+> snd_pcm_hw_constraints_init() constrains SNDRV_PCM_HW_PARAM_BUFFER_BYTES
+> to an integer, but omits SNDRV_PCM_HW_PARAM_PERIOD_BYTES.  For 4-bit
+> formats such as SNDRV_PCM_FORMAT_IMA_ADPCM, drivers that only constrain
+> SNDRV_PCM_HW_PARAM_PERIODS can therefore end up with a fractional
+> period_bytes where buffer_bytes exceeds periods * period_bytes, causing
+> drivers such as virtio-snd to index past their per-period message array.
+> 
+> Add an integer constraint for SNDRV_PCM_HW_PARAM_PERIOD_BYTES in
+> snd_pcm_hw_constraints_init() alongside BUFFER_BYTES.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Closes: https://sashiko.dev/#/bug/linux-55523690-71ca-44ff-a615-2ac0d215ba22
+> Cc: stable@vger.kernel.org
+> Suggested-by: Takashi Iwai <tiwai@suse.de>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-...
-
->  	case IIO_CHAN_INFO_RAW:
->  		scoped_guard(mutex, &data->mutex) {
-
-Use guard()() instead. (You will need to make the scope for the whole case with that.)
-
-> -			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
-> +			ret = mmc5633_read_measurement(data, chan->address,
-> +						       data->buf,
-> +						       sizeof(data->buf));
->  			if (ret < 0)
->  				return ret;
-> -		}
->  
-> -		ret = mmc5633_get_raw(data, chan->address, buf, val);
-> -		if (ret < 0)
-> -			return ret;
-> +			ret = mmc5633_get_raw(data, chan->address, data->buf,
-> +					      val);
-> +			if (ret < 0)
-> +				return ret;
-> +		}
->  		return IIO_VAL_INT;
-
--- 
-With Best Regards,
-Andy Shevchenko
+Applied to for-next branch.  Thanks.
 
 
+Takashi
