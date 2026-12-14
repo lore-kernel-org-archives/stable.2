@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239285;
-	b=ORV34XYL0wppsnnAHyTzGXueMIMEgChxfIHHUAG3St8YodjL+xfOihW15wDK4S+S0VSB
-	 lricGA1aU6cNpGWSEVvzMOIZCn0xjsen+gTJucnR7n3pp9eluKGVgLFhVkyLVURLlSeKQ
-	 fNDeDgNzmd/oEnmF7azaFfacNBkr/wMRYg8Ls92jyqkwc9fuLqSrDzVfR1n3MGcZGmgz/
-	 l8yTq0JZ/FXPf2BgVCh/q/iFVmngPJMv7ef5kJqN2grUOcTtCKZMgdCw8jR37L1fSXhoB
-	 KgEU4UUZpv2uLU/QnG4bYo8hz2j+dYL0CAKR42WCQ1bV7c4K+v6N0F8m9q3Tu0I7j3A==
+	b=NNvplGZwI/Rc9bZpDml0bDylWI7Rjz5imI0hlJcuYEf5uVfc8CYlRTXcF9VK3xE/dHDT
+	 F9Pqg0fnJUUJjSnVxMYl6o95Cs8Enm3//J30t1kXhV15V1o2wDkgPkDPP9UXxWn2UE4A/
+	 LX33gqPTyAYCFPbfsXu/j2tpaBN5w2PInL7d6QJjyB0HaZJJdYEDZAu9/IWGLXD37SPEk
+	 Tcvh155orgQD2fXc5qzaoNkwya/9HbI2bubk8R89TmNDkMoT4cGLcIa/AesXqrfDsztHP
+	 5/lPLYA00qs7ItN68pU+rnGXcrQmMo0glbq3rjWK8GjCq/D6YvZoli1iW3XhRMX+k2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
-	b=IZitg/XkcxsJd+WbV2PKpOWcb96zCj5h6CaLRDmW/MxhH83/XsQFXwcr3tq6C0xznTdz
-	 eFvLUxjxYT69T15bzVDRjeTdQBchJBhoaqXse7hBnUPdURhJn5Q8Tpz3KlDgF9Lfkax2O
-	 KA3x0Ljeqv0GOY0MOjI+G1OCt6dkFoP7snAUhVx7S3uGEaHPjkv2T6wpNeWOWMy8V557z
-	 mPrKLo61D2GLoD0k+lXuwVMDkXP+CdbH7qfqwkxAktUYO8d/D58Mis2Scfwhjnl8LxLjj
-	 ++sB9gnRMLVUI2cNbqYFr+W/i/eO9lQbQJQ70WGjsHfUk+7jgJG1FnVg+spCE3unU3A==
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
+	b=xlq9e1sKr/zxyE6RFtkl2h8SfcGheFMggNwdoZ/axYklyPAYm8fug1qxqoPXFLpCnbgg
+	 wNVL+fjUOfZq8FfachvoOxdZCcQy1QFf+up3eRzCmE64QwTg90z9wQlxooA7ynVChpzqY
+	 UvzPQLzA77G/IfFfEzbzA1bAbYm0WW97XX9ZXngOz+1SUnPtp65WH+FVqUqcj/lIXgSN7
+	 yOdx+xUwztPCJV/vz3pbVAr1iAzY+ajeOl0Ct0rlpRlLQHwsquoJToOUTQD5HoznP8wUz
+	 RF8QVAoQYOf8gjvy/3H+D32KgcO/Lyf3b4ohS9xGjx/BpAqozSwvON0ssMktC9W+BbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD95E607407D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9396074041;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zd7oQLbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D671F02809;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58151F01D69;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=zINehFRTrpN9K0tKj+gNcb5LCBWCwUgLo3AhBrRp3z0=;
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zd7oQLbdH55+3cPfLjwDvLoZMsrJeejsDr48yKifyUhpK3pfSevnPpB0ScrSIXytd
-	 HEU55DG+f5SnCumiqeWFebE7eZrVlGQakbeK0GqXapzDcSwaLRYOCoprViWZH4LVg+
-	 XTKrTrkXdkPO5oUA1rzB/j15+wFF0oJgJrYefKT1j6KCQv7dDcCZCh6hVSegECR8+Z
-	 0ivuw7jhpodXggbjb6bF0TiM3x+RAdWTZYjCI+9JeauYYw2Ym1Nqyw2cP/iLkF9bXa
-	 jw9OQc2aTgUwuH6wo03F+tqi/qyjyJkFnsoQZ4q9UNn6vdB1KSdYkihgRZQjKSrwZ3
-	 4Hvc8MMje1+iQ==
+	b=QZOeyViTa4R5IwnZ0/vzC+ky7C9UGxE4BMtjd0A0sX60KUcYQxyDArWNmaN+XrJiJ
+	 Mi5IPEYlk04Zl5CRisCKyUh78UDFwvRdTOsvvanK4Zu9VACciXB0xb6aBLerU89QgI
+	 yKwFcElF2ypJjOW9xtZHMS2uXWiEn+Ly+Bx3aZ8oY2q/NkIlSvL/ZGKvurOAHWMxO5
+	 P5HICH9flYghLToqsTYjxeEi6TRZ2ihZY/f5istP0ur5zkm3/w6AX03NAzdkopBAqw
+	 gDx1Ke1+2DXmWHfqFjOF0k1cVFYSSYVvVDZpuXfJogZ7zstuLNOyfn9/t1eCXW6BPL
+	 WzTDlXhMXfkFw==
 Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Helge Deller <deller@gmx.de>, dri-devel@lists.freedesktop.org, 
-	linux-fbdev@vger.kernel.org, Jingoo Han <jingoohan1@gmail.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] fbdev: s3c-fb: initialize the vsync waitqueue before
- requesting the IRQ
-Message-ID: <20261214-mottled-influential-gorilla-dec4ca@quoll>
-References: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-wireless@vger.kernel.org, Jeff Johnson <jjohnson@kernel.org>, 
+	ath12k@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath12k: init userpd completions before enabling
+ IRQs
+Message-ID: <20261214-subtle-thoughtful-chupacabra-7f2cbf@quoll>
+References: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,56 +59,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211091804.555038-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 17:18:03 +0800, Yuanfu Xie wrote:
-> s3c_fb_probe() requests the frame interrupt and only later, from
-> s3c_fb_probe_win(), initializes sfb->vsync_info.wait.  sfb is
-> kzalloc'ed, so a VSYNC interrupt that arrives between
-> devm_request_irq() and the first s3c_fb_probe_win() reaches
-> s3c_fb_irq() with an all-zero waitqueue and wake_up_interruptible()
-> walks a zeroed list head in __wake_up_common.
+On Sat, 12 Dec 2026 03:20:14 +0800, Yuanfu Xie wrote:
+> ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
+> interrupts in a loop and initializes ab_ahb->userpd_spawned,
+> userpd_ready and userpd_stopped only after the loop. The interrupt is
+> enabled from inside devm_request_threaded_irq(), before it returns, and
+> ath12k_userpd_irq_handler() calls complete() on these completions. The
+> ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
+> that window calls complete() on a completion whose wait.lock and
+> task_list have not been initialized. That reports a non-static lockdep
+> key and then dereferences an invalid list entry through
+> swake_up_locked().
 > 
-> A display controller left running by the bootloader splash or a warm
-> reboot makes the interrupt pending when the IRQ is enabled.
+> Move the three init_completion() calls ahead of the request loop so the
+> completions are initialized before the handler can run.
 > 
-> Move init_waitqueue_head() to s3c_fb_probe() before the request and
-> drop the copy in s3c_fb_probe_win(); the waitqueue is per device, not
-> per window.
+> A reproducer is available privately on request.
 > 
-> The crash seen when a pending interrupt is delivered during the window:
-> 
->  BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
->  Read of size 8 at addr 0000000000000000 by task swapper/1/0
->  Call Trace:
->   <IRQ>
->   __wake_up_common+0x62/0x110
->   __wake_up+0x36/0x60
->   s3c_fb_irq+0xbe/0xd0 [s3c_fb]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   </IRQ>
-> 
-> Fixes: efdc846d2f71 ("s3c-fb: add wait for VSYNC ioctl")
+> Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/video/fbdev/s3c-fb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested on Linux 7.3.0 (x86_64, KASAN + LOCKDEP).  That kernel is
-> built with CONFIG_FB=n, so the run also loads a small module that
-> provides the fbdev core symbols used by the driver; the driver itself
-> is unmodified.  A platform stub with one window and a virtual VSYNC
-> IRQ plus kprobe_widen on devm_request_threaded_irq was used.  Before
-> the patch three runs reported "trying to register non-static key" and
-> then KASAN null-ptr-deref in __wake_up_common (stack s3c_fb_irq);
-> with the patch the same run delivered 143 interrupts in the window and
-> the probe registered window 0 with no splat.  Compile-tested before
-> and after with W=1 and default options, no new warnings; checkpatch
-> --strict clean.
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
+> sources built out of tree. The window was widened with a kretprobe
+> that holds each devm_request_threaded_irq() return for one second,
+> and the interrupt was injected with generic_handle_irq(): the
+> unmodified module then reports a non-static lockdep key and a KASAN
+> out-of-bounds read in complete(); with this patch applied, the same
+> run shows neither. The changed object builds with no new warnings
+> (default and W=1) and checkpatch --strict is clean. On master the
+> patch applies and passes checkpatch; it was not built there.
+> 
+>  drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
