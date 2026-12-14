@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248157;
-	b=tbjVHkYemhVq5WY7d/N5rDQutozIgY5pimWQ5xzOAzhzcO5efZkrVpCzKyku7f651klC
-	 rebVkT6X2VN4jEs3cwxr3Y7aq26G+ka844HtcgGWtNy+VLGUfW6B6FW12rlZf84Xjrd+i
-	 JGWnAVsAMT6mZydUr6MI4DhDe+na38oh5ntJ9KCDiTQamxfB6CoYBPIf6kL6143rsjlln
-	 /gAE+vbxwf5RYTmPXUMjesRV9TwZ8Da1VlJq6RPw8zVOG4Ot+9vZegthmu6pKZ8FzdV6Z
-	 T+Qzjy85Ibepw6IFZ5I5VMADit+CMsTwBiRnbmOq5M0lYkynT8c43KtMqJ8owkkkSxw==
+	t=1797248175;
+	b=Phxjl98x/sV7RYI/nF19IzNgNDUEl+OM+2OHJnepaXbex/zJs0KdhQmBorQi076qLqlk
+	 63L69+SbOjkgucWqrt5d/CnFBnNwuTAyUqN7NJu7rwmZx+1jgZmtcCfz+fLmQq/BKQ6Oi
+	 We4AqYO41p3RLXSmkY0fus8kO6RNkSo629zIV6CdPVmOF3+8ZKUFwze9pliPIBgdsjTVK
+	 50K6WdKaSUhH88wOssf+pmtgVnKWZdcUmefmSdoCoEaPOEqLV7DbidNFheFydvCPyPtmK
+	 pobtJ82dbKRSNNeddCW4ENQJVa4vifPWNCbGWM9biLK4D1LctspfWCdOdRydCClaXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248157;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jxRgZCPsgAoaYZRTWHP3Et55U/6XuCqDmrULn4ckXas=;
-	b=3ibUV3eVB9zU8T2Fp/4ofmABltKg87/2R4wsxZQIAzTcfrO2r5tRR8uD/2HKF8EFFDQ7
-	 on0/O7YPq+8vr/j5INps9bWAV/MGMYpWC3sMVMTa8lTt9erMevODRltYn2v6Fe+0e+rGh
-	 7yWSSys971kI2JV8Wy4spZGmKBdAmypJo3BZQqxr90RCw7jIBVzE0Fws6a9SzsfTel282
-	 Ehg7m5wEZUd5lPHyaqaTjrwMgWyXiMdvBQlGEEUqRJJigvkJiqQg/9af69nG+GEAOW6Lh
-	 VB+ussr7HvkZEZWWxd7/yISRv6zsDRdWClKref0mhg/nazwvpcWkOyYpm0c5jQvv/jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248175;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	b=gck9aNtKSzKyq55mmGgNUsH/XmsucOvifbKYsVqeThHZHeKG406wGaRnXgbRoK7oiaCa
+	 oe3kfWwjj/w9EFuspEI2LSHZ1kzwxoVi8j3I4uSRdmAIdnMBtf4tEbDTbQ26bGKldA4pk
+	 VfIZX4pFicmvVt03o8KHwlLQ365rBPUSPxORhT8OoLH/3L21H07dULoKUx0f5fk0Uc2YL
+	 TAZu3U7X18bYZOiblcrNS7msEtbfYA4rhLk3N4c0T6/PMEgQ+cF+JkEsnqFB1F3rGWRhN
+	 mYvZ6KXdyd9CuZZCpO8DUnEN5eVKiCM6Ot3TDcWRq+SrNIRPFYqNXqVhk9OyJs+YmaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qmr1z4+q;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9AB4606A33E
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9AB4606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD05D606A68C;
+	Mon, 14 Dec 2026 11:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qmr1z4+q
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55f5a373d85so12708391cf.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:35:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797248153; x=1797852953; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jxRgZCPsgAoaYZRTWHP3Et55U/6XuCqDmrULn4ckXas=;
-        b=Qmr1z4+qFACjg/UmzC/57SkbLfRWv+5CYB3u5X5XLwvIqjZakl6MavTi8bPuCR/d49
-         BHIuXepSbNp/93hvcV+feU1JKkIXcJ4G+5QXj7kmsB8f0C5s2otaquzHIRxY++HFSlGS
-         OPdtGLnQOHCJseVqAOjaB3K4NXRZfDxCB3JJ5Zd/uTuotbO1v7jzWHj9tOpcYMs8+ubr
-         8UyrazCbgeaxp5VBEOsIBhXkExawifUKX5+fGPPNP0lqwm28uZUbYseOVqGFZB7AqhDJ
-         uU91a4ZguosPa0E5PowqlzdGf5ZHVQPOEMnhg6RbH0D9GWq1T3GA3Dny1iWdWriEn4gg
-         dX7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797248153; x=1797852953;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jxRgZCPsgAoaYZRTWHP3Et55U/6XuCqDmrULn4ckXas=;
-        b=UfsNUJI+8FMJ/qFVQGuYL/z9o0HJ5p5Q3DzfJ09BQGsDZs2mnJVKohAikaLhPe5OkP
-         5NJGJw71Mxc6oxbHp9OS2b5/BrS5IpyoaeY6dXkejgzXXUwuE9xT9NdQURsGXKGsyvuR
-         RPtZ8Dy9ud77rpHwjSZzbq/6xCWJnrHT9GQQhtleKs+Ml8eEtbtEXu/Xs+m8qIcRDhQT
-         SwXkVli6GGAqI1Awa6DtDlF+c0wX9FtfO6jQtn5lYf8gLMg6+ue4X2nBlmfH9Us4V10n
-         9P7hD3g9bZdTBMDxdeiuyID1SBf94mUY/cKcndq12KoOHIKtTz1dk9MozZBpRbraqR7y
-         MsZA==
-X-Forwarded-Encrypted: i=1; AL+hErF6PrJmrA9yRoZ1vUH5iB8xqV3II2DXJhzQx9stF+l5jHzp2ki3IE/ryj88fMOKx0WUMxVLX2E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XbQKktrDY7/fjSbgMxBpBajNGqY8pGRE8uYlIBaOjpd3vTEZN
-	DvzOukjMljDpGPGTRPidBUsM1veavCKPJqarzvKrng1ItFAlW94W2Kif
-X-Gm-Gg: AZFdTZeGzPmwkYB/9Gd5s+cYn/t+/6sy69vPAXZMTHURbT3ptJpTssZdYwXfL3O3i+K
-	eLy+XKcSv0z4LGxRAFD2peYEMe/89sFzZTWMVnI9bPDk9yT3Jz3xtL0dufSLEBK5P6Kj/Rl7NEI
-	FsXR8axOqi75hDqBhz5XWHoNGu3Ic5pdMat32CCoyUVEuD6ogW/kS64W26IKtDkXcpe0U6603Lg
-	CQz9dz4SCS5ZpEeZEhKwHEmfyknDSmZ05OsAgoPkZEQ4zvAujyw7x9pILMYPDc/e04XhWYHGxrb
-	0IuMNo8ZVsmPdom9y38nk06yQ0YUFde5nG5IYg9cAMtQfSp6n/yCS/kv4YKLsw1rauOFm9IXPc4
-	8j9/aIHXzS4Cpj+XF78wTAZJHLeLMyKTwDH0fCswtBcJzW7QCg+mYm4gX7P5XgGstbWnZNchvIx
-	j92KqnqL55q01rqOjHPfhLcRvVXYP4lLc3xRhTdbxy0z0mWODdH/eRO3kwr0m0djh290+4jYBFD
-	6GFl4gadFNnyPaHg242G4ZnqNNXTVllWpzEtEAQj/ABp6QTlOwCDs+8VL0WkB/LsP2qE7uglQwz
-	PLKgkM8+pbtkYj2qqtlixNWX8CPTTft84hucVw1u6WjjD+qBqRZp7Igv/ul3
-X-Received: by 2002:a05:622a:1923:b0:55b:b758:9c4b with SMTP id d75a77b69052e-55eab57442fmr96456541cf.13.1797248153483;
-        Mon, 14 Dec 2026 03:35:53 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:12::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92407bda661sm33947446d6.19.2026.12.14.03.35.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 03:35:53 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:35:52 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
-	Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, Wei Xu <weixugc@google.com>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/6] mm/mempolicy: respect the size of the last input
- bitmap word
-Message-ID: <20261214113136.500509-2-joshua.hahnjy@gmail.com>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
- <20261211-mempolicy-fixes-v1-1-25d5529aa0d6@gourry.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmaE1CaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032531F00936;
+	Mon, 14 Dec 2026 11:36:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797248175;
+	bh=JO7+qHwnwDw2P5MSOPwBG1k2Qrc8LUJB5yVGqMGJXc0=;
+	h=From:To:Cc:Subject:Date;
+	b=TmaE1CaQZAL3NVV9IDCH2NvLnCYZBvH3FJgByC8xktWMtX4j1c1t1v3A4cEdyx1Xk
+	 NaoeuuNPxFQNWzISg3Kf+B3XERUhe96bdM5iqS9OGudoUDatjLyX+roQBx+LV1o1TA
+	 m8qW2y0n/opIRE+bL8hEKil54FR7K1vairXJs4lkxhysQJrHw7yxVYXS7nHolGDg3O
+	 HKiVVb8xzK04GRdUxaERVV/io9Z1lcIBiWC40mIQeR4tJhUUMCT7WIwBeKa+4RfBw8
+	 3o4nEbHbQKXAkfQfltfub36svV2F/fw2BlTwd0BuFdlw1GgD2pqr40iXnyTfrOIWPQ
+	 GzfWEiz0AAX6Q==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-mips@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
+Date: Mon, 14 Dec 2026 12:36:10 +0100
+Message-ID: <20261214113611.15066-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,33 +58,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-mempolicy-fixes-v1-1-25d5529aa0d6@gourry.net>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:38:37AM -0500, Gregory Price (Meta) wrote:
-> set_mempolicy() and mbind() can return EINVAL for nodemasks with nonzero
-> padding beyond the requested size. On a 64-bit kernel, a compat call
-> with a 1056-bit zero mask ending at a guard page returns EFAULT because
-> it reads four bytes past the mask.
+The port power GPIO is routed to the USB port power signal by
+GPIO_BIT_CFG[OUTPUT_SEL], bits 20:16. The cvmx_gpio_bit_cfgx union
+places output_sel at bits 21:17, so the driver programs the wrong
+field. On a CN70xx board the GPIO stays low, VBUS never turns on and
+no device is ever detected on the port.
 
-I the issue is actually even bigger than is presented, since the window
-is not aligned properly I think this also means some nodes aren't
-checked.
+Program the field through an explicit mask instead.
 
-> Validate only the significant bits in the last word. Keep the backwards
-> walk word-aligned so it also checks unsupported bits on small-node-limit
-> configurations.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-63f6e8fb-3a25-4aa5-94b3-1e1eaacf85f1
-> Fixes: e130242dc351 ("mm: simplify compat numa syscalls")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Fixes: 93e502b3c2d4 ("MIPS: OCTEON: Platform support for OCTEON III USB controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ drivers/usb/dwc3/dwc3-octeon.c | 37 ++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-Looks good to me, have a great day Gregory!
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+diff --git a/drivers/usb/dwc3/dwc3-octeon.c b/drivers/usb/dwc3/dwc3-octeon.c
+index 0c221429f94e..6d5aa0c38818 100644
+--- a/drivers/usb/dwc3/dwc3-octeon.c
++++ b/drivers/usb/dwc3/dwc3-octeon.c
+@@ -187,6 +187,14 @@
+ #define USBDRD_UCTL_ECC				0xf0
+ #define USBDRD_UCTL_SPARE1			0xf8
+ 
++/*
++ * GPIO Bit Configuration Registers
++ */
++/* Output select */
++# define GPIO_BIT_CFG_OUTPUT_SEL		GENMASK_ULL(20, 16)
++/* Output enable */
++# define GPIO_BIT_CFG_TX_OE			BIT_ULL(0)
++
+ struct dwc3_octeon {
+ 	struct device *dev;
+ 	void __iomem *base;
+@@ -208,25 +216,28 @@ static inline void dwc3_octeon_writeq(void __iomem *base, uint64_t val)
+ 
+ static void dwc3_octeon_config_gpio(int index, int gpio)
+ {
+-	union cvmx_gpio_bit_cfgx gpio_bit;
++	u64 gpio_bit;
+ 
+ 	if ((OCTEON_IS_MODEL(OCTEON_CN73XX) ||
+ 	    OCTEON_IS_MODEL(OCTEON_CNF75XX))
+ 	    && gpio <= 31) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x15);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x15);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else if (gpio <= 15) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit);
+ 	}
+ }
+ #else
 
-Orthogonally get_nodes() was pretty dense to understand, a bunch of
-bitwise operations that I didn't really understand :p (but maybe that's
-just all bitwise operations)
+base-commit: 31c91301ab1b102861bc7e7ee422d88fa246b483
+-- 
+2.47.3
+
