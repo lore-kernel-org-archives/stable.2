@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=mF7FdLmefmpzaK76HxMo0JAihmuvCkXPdzyJIXH8w9flSEl1RGWwVpfyYq+ZkJ1NS4GD
-	 a4qJjJMKHFu6RTX2T++LDovTa+z5NeHi+aY4iXLeli46XKcTqGtgi1vTseJvuOTz+i3LK
-	 Fcjc9zGFy2EIhTh8/Bk71WhlaR51/R8OVeKbBjSH7AAKOlPWPLZlh7ZmgKgt0DaLRROO1
-	 mvkkoPKVyXRYUiZBs9h7hpq5MVi5h92jeFNTPM8XsdxZ/EGUfXc7sULN04b7d39652rCk
-	 bTBslaUeagRXWdOo96vujyTokg0cWwExCKX5/Q1aPgy6j1jSfwDnsgXwAIJ3LgtLJ9g==
+	t=1797239279;
+	b=ScWBBBSAdU/6aPmbAag1dweUC5klmoo9cEAiUyN/ADGWtEmOZ6dxfNR2oG7LkOB8yISd
+	 PeuIK//Eub6eudhEGEG9y666mQDJASvpVqfrrFeNtu3zqrPX4HxVV3XNSDFGcquOpIgQQ
+	 GVOUkypbnSMwE4HLbjmI3VBn5SMpFE6aaTsYb+WM/fiYGq9jsbrwdndhNWycnjUb1Xnst
+	 fzqIjUsIZ/LYHnYyQNuB4pv4eN1BWVaNlrWAr4IFQXp76/GgjbOO+0Dvb0bIGJ3/hd6UM
+	 1QhsM6CefKJOi3sqoIem/29//QtgQQHhe2recO9Js3z39D7UtMWZfh+RnotB4H9s5Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
-	b=ZEPnAzdi5imQqdsrt5ZLikizwjBobuqdjUtvNw0TOJu0W9pU4ky6gpNeT9aRtJYDRQWz
-	 +Jx7eyjBt8Vk8AgRzJ4IUqO9PIUYqbvZPwst6Wu8MwFqUhmM5S7Xj7DHG9sw5+HNRkzpb
-	 oEL/6gneFbOlz+WL+BCHUoaD/OG+Kry6w1PTjgocHfXv/B3PCij18FDDZqofn/zqLomWw
-	 tfZOnVnl8UYDYnAR3XU7Uzo7W5E0liJEnZi8YxR0/qYNMkOQP7P3KA6yoMJbI0yaoZ51I
-	 Xy6qP0bWgID34GhSroF6isTGskidpS3OlbnE4XCh8O22dskuD1xdWORi7rquC8p7CjQ==
+	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
+	b=C03JjthssDNt3vHY27Ft/8ufqgTB0pj7ZLF19EsghBGL6PKRPr5ud09AWerz5kEQGzkJ
+	 OsXQi/9ur4omXzq5CfA0N4EZV1TEPhwYQfjSw9b7sz5VNG5qynnljBQymtSlsQ6+s8YAm
+	 6//r2dA9iDWhhHLqtLgPBx27OnAfsAhr5sXpJ58LZ3SFTa8szC849KWZLXKV076TGECLe
+	 QCltKh9U5Qf0Haf9wODqenwuaJuLKs45NYRG4ntjTPtNkrOBuND5qUVHWeolfnTvhqkoo
+	 VzUZDeOZko0uqfC1E7uAzCG7t1r7hUvjhG1MUWgdCp8JaP+/ePweV18J3hSda5bvdOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7EBC606DD9E;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EEE606DDAB;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F346D1F02808;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OscgLwSA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA9C1F01565;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
+	bh=FabkAYaLw+ATq6099YhlEuaIjHHvAP1DRkYL61rrhXE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ouLjTuL5KK425oC09yOcqvMu3Kz5fQTYv23ub9tUJDrsgB9JfNccx0xzrW51ZWRQg
-	 6dQ5PA7hqCmS8aFw1F6pNm3duDj80EJYgI71Tet3A7KjR1fF7rFnUDuHEkuoLgI82Z
-	 1wwoZuvN74Ks9+ByBKrskM51O/ngOWRzYnGh4CHqitFsOlRr0zwxbflxzMxp6rLEI0
-	 6bD/cJ4B+2Y9qkObfwB4Oj8qql0vCr+Qc4QA/mSln2HgyeVR5PHLBBNOgFl+cBtih9
-	 PhYKjqaMGbc8toyRCY2OF+jXpAsy3NtB7Me7nyv96K69VMaxlkJzFC+sbesQN/aOzy
-	 ea+9wVIuDgpsg==
+	b=OscgLwSAHxNljtZzqreE310pUiyF/ayAQbldHNgaIxFdnkQftpHW0EDTYVKVs1zNB
+	 cAIP4zzwRM9RZNNv9xDTDJvPmqJRNLFBmunLk1UB3gy2GG07RgEOsIxAMZM3dDlVYP
+	 nvVo6eGf1P4auKthGnzY/upcf81zN5qEX1rrZ+vc/vSMpa9P9pW5GtLD9mdTvJqkgk
+	 JBifJwN8nRxiOCK5pDAbkrfwp13MVO7RYdbMgQVggVcd2Tdj7rSD3iiOFPwjWyek8W
+	 z2cfE7gTKJt71zbiiNY9xjE59vBH6U3j9zDKmy/WSNBpuKad0KSkhsEm3vK9y3zMRS
+	 h1Z8G+GRaSJiQ==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Christophe Leroy <chleroy@kernel.org>, Kees Cook <kees@kernel.org>, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
- misc_register()
-Message-ID: <20261214-fascinating-chubby-albatross-fee41b@quoll>
-References: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, 
+	Ruben Wauters <ruben.wauters@linux.dev>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
+	stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
+Subject: Re: [PATCH] drm/gud: initialize backlight pointer before it can be
+ used
+Message-ID: <20261214-pretty-solid-rhino-ab5ca3@quoll>
+References: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,60 +61,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212144413.3789915-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:00:32 +0800, Yuanfu Xie wrote:
-> fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
-> db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
-> device can be opened while both lists are still zeroed .bss.  The
-> first open runs fsl_hv_open(), whose list_add() on db_list trips the
-> NULL next pointer:
+On Sat, 12 Dec 2026 22:44:12 +0800, Yuanfu Xie wrote:
+> gud_connector_backlight_register() registers the backlight device with
+> backlight_device_register(). That call creates the
+> /sys/class/backlight/cardN-<connector>-backlight device and sets
+> bd->ops before it returns, so the brightness attribute is writable
+> before gconn->backlight is assigned.
 > 
->  list_add corruption. next is NULL.
->  kernel BUG at lib/list_debug.c:27!
->  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
->  Call Trace:
->   <TASK>
->   fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
->   misc_open+0x1a0/0x1f0
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   path_openat+0x96d/0xe40
->   do_sys_openat2+0xbe/0x160
->   __x64_sys_openat+0xd0/0x140
->   do_syscall_64+0x116/0x5f0
->   </TASK>
+> A write in that window reaches gud_connector_backlight_update_status(),
+> which queues gud_connector_backlight_update_status_work(). The worker
+> reads gconn->backlight->props.brightness while gconn->backlight is
+> still NULL and dereferences address 0.
 > 
-> Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
-> list head and faults as well.  Move both INIT_LIST_HEAD() calls before
-> misc_register(); they have no failure path and no other initialization
-> depends on their position.
+> Store the backlight pointer from the update_status() callback argument
+> before queueing the work. It is the same pointer that is assigned after
+> registration, so the callback and the work always agree.
 > 
-> Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
+>  BUG: KASAN: null-ptr-deref in gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+> Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
+> Workqueue: events_long gud_connector_backlight_update_status_work
+> Call Trace:
+>  gud_connector_backlight_update_status_work+0x173/0x250 [gud]
+>  process_one_work+0x59e/0xd00
+>  worker_thread+0x2d0/0x6c0
+>  kthread+0x1a8/0x1f0
+>  ret_from_fork+0x3f/0x70
+> 
+> Fixes: 40e1a70b4aedf2859a1829991b48ef0ebe650bf2 ("drm: Add GUD USB Display driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/virt/fsl_hypervisor.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+>  drivers/gpu/drm/gud/gud_connector.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
-> driver was built out of tree from the unmodified v7.3 source, with
-> asm/fsl_hcalls.h supplied as a stub and a test module installing a
-> /hypervisor device tree into of_root; a kretprobe on misc_register()
-> held the load for 1.5 s, and a process on the second CPU opened
-> /dev/fsl-hv in that window:
-> 
-> - unmodified driver: list_add corruption and the BUG above, 3/3 runs
-> - with this patch applied: open succeeded, no report, 1/1 run
-> 
-> The source builds with no warnings before and after the patch (powerpc
-> cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
-> checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
-> unchanged and the patch applies.
-> 
-> A reproducer is available privately on request.
+> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
+> the unmodified gud module: writing the backlight brightness attribute
+> while backlight_device_register() was returning produced the KASAN
+> report above 3/3 times; with this patch applied the same trigger
+> produced no report 1/1. Builds with W=1 and the default options add no
+> new warnings. On master this patch was only applied and checked with
+> checkpatch --strict.
 > 
 
 You sent multiple independent patches, to multiple independent
