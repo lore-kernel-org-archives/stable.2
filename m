@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797282450;
-	b=wMooYGe8Gq3xsPS6AQ5ToE7Ds3mJIwciiiwhQUUAFHciT2V6S8jHXp4FyfOrY6FbnD4/
-	 bc77Hgj7y/vglBiKpsK7HdI5JbbOwXyKEC9t2Ejqqahiwem6jnEg88iNJGORbS/BYI1lJ
-	 h/W6JA+uyUaW954LIU6KxJlySntvjS7kERX/1jyfcRQspkp6xnd0ZxL3gXdHblS2p4c5S
-	 E101SbdgIUhAegUMk59Ln62k7nFTxtPfDCJaER/3kIXzVNcgbz2gj8GYJUoJKgblg/YrI
-	 ElNqYHMarm4ccgSNVFcZg1sZSMHGwF0qg61zQzbUhQPSwyFF/DBxqEUujJaqJhjUfxQ==
+	t=1797283539;
+	b=uYa0VtT32WTzEoc9KnByIXgV0KUHqBudgfmI9/dorGbIPP9hVJzwAZ7audFuhNJUZvJ3
+	 OteM+P5Ov/PY6sGV4ZvpkgMeOAV95yTLoH2VDIh0d9dJZtvo1Q4FrUnk1YkQLlblz3ap9
+	 /eYK9ESzRvJ5na5qiFe1A0kSFNMAgWs3Mr+n6yNNwnVO+5JNesQmo3/QVrtUFvPxOUjzk
+	 27e57c9R+Cu7uNGoWP6ircXTn3+tMA4nrvTrvq1ZNIaCegDAccvPT/1np3Yjt1ATvxSrY
+	 qjfCc6GdjwuiBE3QBVgiZeFcZNfiHBB9jof1EA/evkp3eQQgxq6/x2KORUNnb12UapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282450;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7qQyK5SM1MQ7ARlLyqs3vICf5coMwPD208EAQrUkFqk=;
-	b=w9ampFETmAdwrK6RkuWtHv2bGQVOo/2nR1DsjnJGX9PcxmWUFvYQOD4pSpRkIl0xc51P
-	 M8ZcVt1ZUUPOG3YFySPlDTrS0jIUUu+F/9kDw7I+oIlkLDa+S5fQiXZx/QiewEv5oBfh2
-	 yt5D8p7rHmrOr5LCwwrnMKziCBrsV53noHoJ9+MwH31JVuZ7rHcoCmkX136ev0hMIoruM
-	 kefzORlurdewIdcUSD9j+yTNPQk+7fElpPLFh6Ld+LSJS85P17jDhjzjZuF4VBQupWnqW
-	 FUtogWmjg/vfZd7jnaR4ZDzadwyC73mvq0aMHRAEJmRNo164ZIvG8Jqkhz/dLj274ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+	b=szgaA0yzYPzswiBgGj+V9wX0yiQoeJ502W9pGdwf/gTsaLXQYLEXn4j4V0xm+bQlbCrq
+	 He+gnXQZzk4bsca9x2O269a05vY0tVB8meDOjYEAV+f3guGXPWV/iGZEWaTdMcIq9/qKW
+	 poZeYihEyBM/U6SK5Zwkv5RhzrN2LvU1dY5yccczYmVAqcnO4z93HCsHrYCtpU6eJHvNk
+	 EpJEhG/4Kqz7KDidoIjeGKhUjwU2j1ksQ5ZvLR/ERBai0p8b8yN1qdjfRbCUYiT48WGzt
+	 X+z7lmnZYPLikWw/Z3zBcIPCJudg7xZ8AlXS1dzrd+DcYK9lofOmYadDc+0Gbqh7WZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByR90QVr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YaucmJ/D";
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97844606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D082D606A321
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D082D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByR90QVr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BBF1F00936
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:07:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282450;
-	bh=7qQyK5SM1MQ7ARlLyqs3vICf5coMwPD208EAQrUkFqk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ByR90QVr4EofHKy87GskWyGEkT+VaLfSI+C+ifyfsMQgimeqhUpY3f8nbWzgHdPkO
-	 9SWUlZMTz+u9YPAxtDy9kEdDxwDY8bxU+4XzNFMsDnreVeapQb8nclchYgWslMn6yd
-	 y4CpNwx7htD6P11XoWaAlFECv8KHylZc9mcm1NKtQo4un9sV3w3uFM6PPkQ1pDDRf3
-	 ZVr8g5C6P69NZgbH4ncbh+gWpMYAMCmfLxKVchgh6SKBLCLnsnmkV+EfNWL0V9UcDY
-	 vms4elQMb38ELxxkmrLE2FHBh0kFsev5rqKwA/aaNMjqDszyo7K1wgek/q56YwqKtq
-	 jVqTWRVGNdTSQ==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b04277e6f6so808101fa.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:07:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFNyrYF/1s92EiVNTJvvBDk4tR1HCArRfwGrW/awKLszMc/4qoxLaLfXBeKirjz3wG8Lg4w8Q8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsVin0+z63DVF3XPcKAjQNVtuitujRMEVA59XIX1ViQjK2x1Hq
-	htEOnPPh/3+IuKKgPrWq3uv8/O3dBB9lP10xC3l+BzCjcX3JYx+TLYIRDghKSzSTZxpB2jGarKs
-	FjXN38JytDVMj/p5kBlEFGdYofAbtwWI=
-X-Received: by 2002:a05:6512:3e14:b0:5c3:5fb0:8519 with SMTP id
- 2adb3069b0e04-5c5189208bemr2015904e87.27.1797282448845; Mon, 14 Dec 2026
- 13:07:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YaucmJ/D
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso6486eec.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:25:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797283538; x=1797888338; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+        b=YaucmJ/DgJ8Wb9ahF6c3MWheVYFNjyZ3zl9LfPSUVLLgbYienNGlEUr21QN6Xw8GdB
+         OyMN5pjA5U0+cjp6rGuKWuj4AUyubIkXkMoXmgHK1/jQ/RQBKB7cJ50N8YLH05H30Re1
+         ROWGGmA82/ZQ3wBxNpuJZNVFnpC7ag+iQyVM4Lq5WoSx3SjVVA1Yfkb6zVnYStahPLD6
+         Uhh8tuU0q7oaIkNjsRJ+cuiJ8Bipbr6JOmK7NeoeJALrnzZ5TPIBsnSGq8RO2p+lkhNK
+         kq8F5vl7SM8wiL6E6I2iL2fjm3YEVyHhheUooWPQN4yw+2uotgg0UYFlq1VbJxaZyX3o
+         9a+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283538; x=1797888338;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XqR2okn8rdVYP8Isd2C4zXqlf9x0oDXaAwJH4YGLxbI=;
+        b=WEEwla1RCsmAiXJ2yXCVoUU5C44psXpLO+65JyJ5Yija0Xei5SPlqO/3mzICmb7qx9
+         uKfSHJ4j15xJ6bsufYeYDKRAkrv+hqh7AJj79vy9ccGV6qRGMF1MncRwgTZxe+pBjPht
+         sgfcsO91fRX9nD+9QkbfkY3132egsvmGZIZE4k9Q68Ej4H2p+q+CZdE39Xz0LMAKtUDB
+         e2EquqXPGodYA4UnZ4XWCvw/k7p7QpryQycnSyeobII4WLWxEp6P+YZq3YCpbaJYZ/ns
+         XxUhtsocJ37r5YXbUijb8NA7DMN6SuywXtCMxhreaDBmcvW1X/UIVgzVgHm76OOpeVkL
+         qrDg==
+X-Forwarded-Encrypted: i=1; AL+hErFfXE8x9ZMXc4Y8nbLMVa/mqMyJjBg/D/fhgGPJsyZ/lQ5bnYuR51KZ6o+731Oc7BysFh6zxvk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXJs5qB3CeOMky4yuJLaA4KecEA9kMyZxFZM/8U19CPVCbMIpP
+	y0nh5ydMFmaE3I418kFa1MHmGVRlp9oUrRiutFxlN5Sh9LHO93fbqw6fko/LuZvPOjNW6VA++A6
+	zcg/PtTZDnA==
+X-Received: from dlgr13-n1.prod.google.com ([2002:a05:701a:698d:10b0:1b5:717d:2654])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:5f16:b0:389:a95f:28ed
+ with SMTP id 5a478bee46e88-389f6393dbdmr10225631eec.11.1797283537634; Mon, 14
+ Dec 2026 13:25:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 13:25:17 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,76 +75,305 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261212142050.1157446-1-gabrieldesouza@usp.br>
-In-Reply-To: <20261212142050.1157446-1-gabrieldesouza@usp.br>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 22:07:16 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0haDng5PQn7CDz34Drj1WH5cgSQOtgq=CbzEWEsKYQpUw@mail.gmail.com>
-X-Gm-Features: Aa3M54r7YhVoqzuti77W70aR7FRp-DCOFOYHssmnjwBkonXqJ9mcuOr9jZz90-Q
-Message-ID: <CAJZ5v0haDng5PQn7CDz34Drj1WH5cgSQOtgq=CbzEWEsKYQpUw@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: EC: Honor DSDT GPE on Lenovo Ice Lake (*IIL*) laptops
-To: Gabriel Monteiro de Souza <gabrieldesouza@usp.br>
-Cc: rafael@kernel.org, lenb@kernel.org, stable@vger.kernel.org, 
-	linux-acpi@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214212518.1633800-1-irogers@google.com>
+Subject: [PATCH] scsi: hisi_sas: Move ITCT clear completion into struct hisi_hba
+From: Ian Rogers <irogers@google.com>
+To: Xingui Yang <yangxingui@huawei.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: John Garry <john.garry@linux.dev>, linux-scsi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 3:21=E2=80=AFPM Gabriel Monteiro de Souza
-<gabrieldesouza@usp.br> wrote:
->
-> Lenovo Intel Ice Lake laptops built on the LNVNB161216 board ship a
-> broken ECDT. It lists GPE 0x6e for a non-existent \_SB.PCI0.LPCB.H_EC
-> device, while the real EC device (EC0) in the DSDT uses GPE 0x43.
-> Because Linux prefers the ECDT GPE by default, interrupts on GPE 0x43
-> are never acknowledged. That triggers a level-triggered SCI storm
-> (SCI_NOT) until IRQ 9 gets disabled. Once IRQ 9 is disabled, brightness
-> keys, lid detection, and AC adapter events stop working.
->
-> The current ec_honor_dsdt_gpe quirk only matches "Lenovo Yoga
-> S740-14IIL", so other affected Ice Lake models still fail with IRQ 9
-> disabled. The Bugzilla thread has reports for the IdeaPad S145-15IIL
-> (82DJ), V15-IIL (82C5), and IdeaPad 3 15IIL05 (81WE).
->
-> Replace the Yoga S740-14IIL entry with a match on LENOVO and the
-> "IIL" substring in DMI_PRODUCT_VERSION. This uses the same "IIL"
-> product_version match already in arch/x86/pci/acpi.c, so each
-> Ice Lake SKU does not need its own entry.
->
-> Tested on a Lenovo IdeaPad S145-15IIL (82DJ), which only works once
-> matched by this generalized rule. IRQ 9 stays active and EC events work
-> with no extra kernel parameters.
->
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D207749
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gabriel Monteiro de Souza <gabrieldesouza@usp.br>
-> ---
->  drivers/acpi/ec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
-> index b896a77d9f..aa86c686f2 100644
-> --- a/drivers/acpi/ec.c
-> +++ b/drivers/acpi/ec.c
-> @@ -2009,12 +2009,13 @@ static const struct dmi_system_id ec_dmi_table[] =
-__initconst =3D {
->         },
->         {
->                 /*
-> -                * Lenovo Yoga S740-14IIL
-> +                * Lenovo Intel Ice Lake (*IIL*) laptops with broken ECDT=
- GPE
-> +                * https://bugzilla.kernel.org/show_bug.cgi?id=3D207749
->                  */
->                 .callback =3D ec_honor_dsdt_gpe,
->                 .matches =3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-> -                       DMI_MATCH(DMI_PRODUCT_VERSION, "Lenovo Yoga S740-=
-14IIL"),
-> +                       DMI_MATCH(DMI_PRODUCT_VERSION, "IIL"),
->                 },
->         },
->         {
-> --
+clear_itct_v2_hw() and clear_itct_v3_hw() declare a completion on the
+stack with DECLARE_COMPLETION_ONSTACK(completion) and store its address
+in the persistent `sas_dev->completion` pointer without ever clearing
+it. If wait_for_completion_timeout() times out and returns -ETIMEDOUT
+(or if a spurious/late ENT_INT_SRC3_ITC_INT interrupt arrives after
+clear_itct_v{2,3}_hw() returns), fatal_axi_int_v{2,3}_hw() invokes
+complete(sas_dev->completion) from hardirq context on a freed stack
+frame (or on NULL before the first clear_itct call), corrupting kernel
+stack memory.
 
-Applied as 7.5 material, thanks!
+Hardware has a single ITCT_CLR register and ENT_INT_SRC3_ITC_INT bit per
+HBA, and the sole caller hisi_sas_dev_gone() already serializes
+clear_itct() under `hisi_hba->sem`. Replace the per-device `completion`
+pointer with `itct_clr_lock`, `itct_clr_comp`, and `itct_clr_active` in
+`struct hisi_hba`, initialized in hisi_sas_alloc() before IRQs are
+requested. Guard ENT_INT_SRC3_ITC_INT_MSK checking/clearing,
+reinit_completion(), `itct_clr_active`, ITCT_CLR writes, and hardirq
+complete() with `itct_clr_lock`, clearing non-ITC bits in ENT_INT_SRC3
+beforehand and restoring ENT_INT_SRC_MSK3 inside `itct_clr_lock` before
+complete() so back-to-back clears cannot lose their ITC interrupt and
+stale ITC samples cannot cancel or complete a subsequent clear_itct().
+On timeout, clear `itct_clr_active`, ITCT_CLR, and any pending ITC
+interrupt bit and synchronize the fatal AXI IRQ before returning
+-ETIMEDOUT.
+
+Fixes: 640acc9a9693 ("scsi: hisi_sas: service interrupt ITCT_CLR interrupt in v2 hw")
+Fixes: 13cd5ed612da ("scsi: hisi_sas: fix a bug when free device for v3 hw")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Found by GCC 15.2 (-Wdangling-pointer=2) on clear_itct_v2_hw() during an
+x86_64 allyesconfig build, and inspection revealed the identical bug in
+clear_itct_v3_hw(); Gemini helped audit the warning and draft the patch.
+
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+with RAM-backed MMIO for clear_itct_v{2,3}_hw() and
+fatal_axi_int_v{2,3}_hw(): before the patch, both v2 and v3 timed out
+leaving sas_dev->completion pointing to a freed stack frame
+(object_is_on_stack() == true); after the patch, both clear ITCT_CLR on
+timeout, ignore late/spurious ITC interrupts when inactive, and complete
+itct_clr_comp cleanly when active with zero KASAN/UBSAN errors.
+
+ drivers/scsi/hisi_sas/hisi_sas.h       |  5 ++-
+ drivers/scsi/hisi_sas/hisi_sas_main.c  |  2 +
+ drivers/scsi/hisi_sas/hisi_sas_v2_hw.c | 58 ++++++++++++++++++--------
+ drivers/scsi/hisi_sas/hisi_sas_v3_hw.c | 54 ++++++++++++++++++------
+ 4 files changed, 88 insertions(+), 31 deletions(-)
+
+diff --git a/drivers/scsi/hisi_sas/hisi_sas.h b/drivers/scsi/hisi_sas/hisi_sas.h
+index d48ba3747b81..3d72abf7dccc 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas.h
++++ b/drivers/scsi/hisi_sas/hisi_sas.h
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/blk-mq.h>
+ #include <linux/clk.h>
++#include <linux/completion.h>
+ #include <linux/debugfs.h>
+ #include <linux/dmapool.h>
+ #include <linux/iopoll.h>
+@@ -232,7 +233,6 @@ struct hisi_sas_dq {
+ struct hisi_sas_device {
+ 	struct hisi_hba		*hisi_hba;
+ 	struct domain_device	*sas_device;
+-	struct completion *completion;
+ 	struct hisi_sas_dq	*dq;
+ 	struct list_head	list;
+ 	enum sas_device_type	dev_type;
+@@ -423,6 +423,9 @@ struct hisi_hba {
+ 	int n_phy;
+ 	spinlock_t lock;
+ 	struct semaphore sem;
++	spinlock_t itct_clr_lock; /* protects itct_clr_comp and ITCT_CLR */
++	struct completion itct_clr_comp;
++	bool itct_clr_active;
+ 
+ 	struct timer_list timer;
+ 	struct workqueue_struct *wq;
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_main.c b/drivers/scsi/hisi_sas/hisi_sas_main.c
+index 06455c7a9e2a..e0b9503df3b1 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_main.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_main.c
+@@ -2270,6 +2270,8 @@ int hisi_sas_alloc(struct hisi_hba *hisi_hba)
+ 
+ 	sema_init(&hisi_hba->sem, 1);
+ 	spin_lock_init(&hisi_hba->lock);
++	spin_lock_init(&hisi_hba->itct_clr_lock);
++	init_completion(&hisi_hba->itct_clr_comp);
+ 	for (i = 0; i < hisi_hba->n_phy; i++) {
+ 		hisi_sas_phy_init(hisi_hba, i);
+ 		hisi_hba->port[i].port_attached = 0;
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
+index f16896e962fd..f25f152c3480 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_v2_hw.c
+@@ -974,26 +974,39 @@ static void setup_itct_v2_hw(struct hisi_hba *hisi_hba,
+ static int clear_itct_v2_hw(struct hisi_hba *hisi_hba,
+ 			    struct hisi_sas_device *sas_dev)
+ {
+-	DECLARE_COMPLETION_ONSTACK(completion);
+ 	u64 dev_id = sas_dev->device_id;
+ 	struct hisi_sas_itct *itct = &hisi_hba->itct[dev_id];
+-	u32 reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	struct device *dev = hisi_hba->dev;
++	unsigned long flags;
++	u32 reg_val;
+ 	int i;
+ 
+-	sas_dev->completion = &completion;
+-
+-	/* clear the itct interrupt state */
+-	if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
+-		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
+-				 ENT_INT_SRC3_ITC_INT_MSK);
+-
+ 	/* need to set register twice to clear ITCT for v2 hw */
+ 	for (i = 0; i < 2; i++) {
++		spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++		/* clear the itct interrupt state */
++		reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++		if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++			hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++					 ENT_INT_SRC3_ITC_INT_MSK);
++		reinit_completion(&hisi_hba->itct_clr_comp);
++		hisi_hba->itct_clr_active = true;
+ 		reg_val = ITCT_CLR_EN_MSK | (dev_id & ITCT_DEV_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, reg_val);
+-		if (!wait_for_completion_timeout(sas_dev->completion,
++		spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++
++		if (!wait_for_completion_timeout(&hisi_hba->itct_clr_comp,
+ 						 HISI_SAS_CLEAR_ITCT_TIMEOUT)) {
++			spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++			hisi_hba->itct_clr_active = false;
++			hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
++			reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++			if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++				hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++						 ENT_INT_SRC3_ITC_INT_MSK);
++			spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++			if (hisi_hba->irq_map && hisi_hba->irq_map[82] > 0)
++				synchronize_irq(hisi_hba->irq_map[82]);
+ 			dev_warn(dev, "failed to clear ITCT\n");
+ 			return -ETIMEDOUT;
+ 		}
+@@ -3066,6 +3079,8 @@ static irqreturn_t fatal_axi_int_v2_hw(int irq_no, void *p)
+ 	u32 irq_value, irq_msk, err_value;
+ 	struct device *dev = hisi_hba->dev;
+ 	const struct hisi_sas_hw_error *axi_error;
++	bool complete_itct = false;
++	unsigned long flags;
+ 	int i;
+ 
+ 	irq_msk = hisi_sas_read32(hisi_hba, ENT_INT_SRC_MSK3);
+@@ -3098,18 +3113,27 @@ static irqreturn_t fatal_axi_int_v2_hw(int irq_no, void *p)
+ 		}
+ 	}
+ 
+-	if (irq_value & BIT(ENT_INT_SRC3_ITC_INT_OFF)) {
+-		u32 reg_val = hisi_sas_read32(hisi_hba, ITCT_CLR);
+-		u32 dev_id = reg_val & ITCT_DEV_MSK;
+-		struct hisi_sas_device *sas_dev = &hisi_hba->devices[dev_id];
++	irq_value &= ~ENT_INT_SRC3_ITC_INT_MSK;
++	if (irq_value)
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++	if (!(irq_msk & ENT_INT_SRC3_ITC_INT_MSK) &&
++	    (hisi_sas_read32(hisi_hba, ENT_INT_SRC3) &
++	     ENT_INT_SRC3_ITC_INT_MSK)) {
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++				 ENT_INT_SRC3_ITC_INT_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
+ 		dev_dbg(dev, "clear ITCT ok\n");
+-		complete(sas_dev->completion);
++		if (hisi_hba->itct_clr_active) {
++			hisi_hba->itct_clr_active = false;
++			complete_itct = true;
++		}
+ 	}
+-
+-	hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 	hisi_sas_write32(hisi_hba, ENT_INT_SRC_MSK3, irq_msk);
++	if (complete_itct)
++		complete(&hisi_hba->itct_clr_comp);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+index 9391d031f5df..3310b938f3e4 100644
+--- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
++++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
+@@ -927,25 +927,43 @@ static void setup_itct_v3_hw(struct hisi_hba *hisi_hba,
+ static int clear_itct_v3_hw(struct hisi_hba *hisi_hba,
+ 			    struct hisi_sas_device *sas_dev)
+ {
+-	DECLARE_COMPLETION_ONSTACK(completion);
+ 	u64 dev_id = sas_dev->device_id;
+ 	struct hisi_sas_itct *itct = &hisi_hba->itct[dev_id];
+-	u32 reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	struct device *dev = hisi_hba->dev;
++	unsigned long flags;
++	u32 reg_val;
+ 
+-	sas_dev->completion = &completion;
+-
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
+ 	/* clear the itct interrupt state */
++	reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
+ 	if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
+ 		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
+ 				 ENT_INT_SRC3_ITC_INT_MSK);
+ 
+ 	/* clear the itct table */
++	reinit_completion(&hisi_hba->itct_clr_comp);
++	hisi_hba->itct_clr_active = true;
+ 	reg_val = ITCT_CLR_EN_MSK | (dev_id & ITCT_DEV_MSK);
+ 	hisi_sas_write32(hisi_hba, ITCT_CLR, reg_val);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+-	if (!wait_for_completion_timeout(sas_dev->completion,
++	if (!wait_for_completion_timeout(&hisi_hba->itct_clr_comp,
+ 					 HISI_SAS_CLEAR_ITCT_TIMEOUT)) {
++		spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++		hisi_hba->itct_clr_active = false;
++		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
++		reg_val = hisi_sas_read32(hisi_hba, ENT_INT_SRC3);
++		if (ENT_INT_SRC3_ITC_INT_MSK & reg_val)
++			hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++					 ENT_INT_SRC3_ITC_INT_MSK);
++		spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
++		if (hisi_hba->pci_dev) {
++			int irq = pci_irq_vector(hisi_hba->pci_dev,
++						 IRQ_AXI_INDEX);
++
++			if (irq > 0)
++				synchronize_irq(irq);
++		}
+ 		dev_warn(dev, "failed to clear ITCT\n");
+ 		return -ETIMEDOUT;
+ 	}
+@@ -2198,6 +2216,8 @@ static irqreturn_t fatal_axi_int_v3_hw(int irq_no, void *p)
+ 	struct hisi_hba *hisi_hba = p;
+ 	struct device *dev = hisi_hba->dev;
+ 	struct pci_dev *pdev = hisi_hba->pci_dev;
++	bool complete_itct = false;
++	unsigned long flags;
+ 	int i;
+ 
+ 	irq_msk = hisi_sas_read32(hisi_hba, ENT_INT_SRC_MSK3);
+@@ -2244,19 +2264,27 @@ static irqreturn_t fatal_axi_int_v3_hw(int irq_no, void *p)
+ 
+ 	fatal_ecc_int_v3_hw(hisi_hba);
+ 
+-	if (irq_value & BIT(ENT_INT_SRC3_ITC_INT_OFF)) {
+-		u32 reg_val = hisi_sas_read32(hisi_hba, ITCT_CLR);
+-		u32 dev_id = reg_val & ITCT_DEV_MSK;
+-		struct hisi_sas_device *sas_dev =
+-				&hisi_hba->devices[dev_id];
++	irq_value &= 0x1df00 & ~ENT_INT_SRC3_ITC_INT_MSK;
++	if (irq_value)
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value);
+ 
++	spin_lock_irqsave(&hisi_hba->itct_clr_lock, flags);
++	if (!(irq_msk & ENT_INT_SRC3_ITC_INT_MSK) &&
++	    (hisi_sas_read32(hisi_hba, ENT_INT_SRC3) &
++	     ENT_INT_SRC3_ITC_INT_MSK)) {
++		hisi_sas_write32(hisi_hba, ENT_INT_SRC3,
++				 ENT_INT_SRC3_ITC_INT_MSK);
+ 		hisi_sas_write32(hisi_hba, ITCT_CLR, 0);
+ 		dev_dbg(dev, "clear ITCT ok\n");
+-		complete(sas_dev->completion);
++		if (hisi_hba->itct_clr_active) {
++			hisi_hba->itct_clr_active = false;
++			complete_itct = true;
++		}
+ 	}
+-
+-	hisi_sas_write32(hisi_hba, ENT_INT_SRC3, irq_value & 0x1df00);
+ 	hisi_sas_write32(hisi_hba, ENT_INT_SRC_MSK3, irq_msk);
++	if (complete_itct)
++		complete(&hisi_hba->itct_clr_comp);
++	spin_unlock_irqrestore(&hisi_hba->itct_clr_lock, flags);
+ 
+ 	return IRQ_HANDLED;
+ }
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
