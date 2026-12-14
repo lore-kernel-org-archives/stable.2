@@ -1,77 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243280;
-	b=2jt4qFHRA2mWfQJyp9pqvacnx3gXC130ewXj/Q2n2y2JGOp4vkG154cCWErWKyuhpEuA
-	 T92YflX74ZeBQY2b7pGA6+ejJajfsFemrIdPV6J0Ut6EuwmEBUWREgnmkYUEZfeLd5QtE
-	 P3QXkpAmr6DsC5J/WvK7DTsjpwKMjKcZNDWtCeidJpmVQXyDCEUM8eQ14PUQIkCQ82l+/
-	 /Xkid9ZC3z+eo9lQ1AdxUKFUNJVbKpWcl60HfVFk/+dC+LnPKRgzp/SBQFHhcl002dQzR
-	 +8Kt3V4UwVcjQaB1bdyFwZgPlKhEW2hyPt00JBkJ7Q6XMrux5+RSROTSBaC7bdyFyfg==
+	t=1797243291;
+	b=GpAWfol/7bgnBkDogdohMBnz6W+Y2MLSOaPyh/MR4RGRSZMWunUo7Rs7+ZG5U92tm7ux
+	 vcHpDYzbUOtkgXeEj2vXfSq5jV4CM/Mx4wBB/s7Lrg4JNkb5uqdr/VPbOAw9RxSFx/kUF
+	 YCBp7ybbiXoI8IAcMsoyleJFCWBbdnac9Je7pAHQQrAHZxwF/Hs+rZuKs2wnaUbMzgaXz
+	 Bn/KF6qUbO5pw4nP7nD0fyh19ilarhsE/wi8V8fZLAhF6AYQP0yYkHKFNmJQEwmlHSQV6
+	 Urztkvb6qLvfkj97XdcpQEl0DR1gcIL5eTZmgKXnrJDoeSJkr0l6TO5GHnl3pP2JuqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243291;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
-	b=mySlZ8IfJ95EGJW+OzUU74gS2PQu3WDydIcPGmPVWVmGAEQoiJMV+TT4gO5qpnUDoA5S
-	 6f9PdjimQAizrCtKazmWgNerF6UoILofC3WF8yk9hGxcySK0ZX0Vi/hf3EsacqVPoz76k
-	 btuxn6OZlarX8AQLtbNMSTo8xGBa2jsLdPjZv+3wkragqRuzE2tjSFPtvn44AdJdVaK0v
-	 VkFB88UKWC8OGKLyczf43ovUJwNhACqCjfMIiYYLy6erl6qutkmY5Wi59zrMOymveb2Xq
-	 fz3lmZMwbZ/kZQy0fNfEkG6sU8xBwkoA6vG6KrJeuAUmXEnjoTpewcK2TSd+U9UZuXw==
+	bh=wfNvsJVAA7lKIbwIQc49QK0cq9aiymfCOTsxDlRPOnw=;
+	b=Jn0ODzr0G680Df8X5sdlp5IJTkhuhkTiJA4pmi5HmTRLPPwE4c7RBZVMvotap9mHapi3
+	 ZF1hOkTrNKVSykl2OthPt6999pbbCD+O8NhO1yPtXQwutq7gERmAHhkPQ2AyTcivFKlW8
+	 HnH3+n/jXtiiAJSgY3sFPvNcvW5LWkvORWZuPjVNSLIfpe5UtDJdUha9tVv30jLvjNjEa
+	 XVwWbZW44Ywul4fEP9lv5lBuV2SEpzrAdigeocapWufFBj6nbHKh4FPnKymICqhYlgHAq
+	 Ntov8gUuuHyAJBhbCwFIVlvp8ChNi+D1JR6Wxi/kzrKlrYfF8B/xfvbHTEiL294f43w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QCXHBxxo;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AED9606A327;
-	Mon, 14 Dec 2026 10:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AED9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB5D606A327;
+	Mon, 14 Dec 2026 10:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB5D606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=QCXHBxxo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243277; bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
+	t=1797243262; bh=wfNvsJVAA7lKIbwIQc49QK0cq9aiymfCOTsxDlRPOnw=;
 	h=From:To:Cc:Subject:Date;
-	b=ms8t3sy8tRpsQCl1+EfDxPrq1rTc+dsYBgwroTlKNJyGdsEpew09QzOO22p+tAvOM
-	 t/1FbMcABwpLTpMio06xVX/qmWrBbqGKj+D8+EVYzlH2DP4g5yXGSFAP/63eFPBsJx
-	 jaIer/HDhYvXWwra4Zad92vSx81NMo8Mhw/ET6Ik=
+	b=QCXHBxxohpqvaV4I1h3svniJ0Kkpr0eWcAbv3HsP4CAD9WwQJMItCRdNv84DWnkK6
+	 4n1zr6q7nkBXPHongMT6ZlzXRbWk8HV3GTjH5Qp+2yZyn7DY//B8jcm/+dtcEUfEQD
+	 1HZPFW0nEbzXWuvWGhl7G41PdvDHEjOu4BM8IofY=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 39D06AD4; Mon, 14 Dec 2026 18:14:29 +0800
-X-QQ-mid: xmsmtpt1797243269tm2baizwl
-Message-ID: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJ36INDcNSd9uH2l+K/mLoMXM2zy9b8M1DGn+1vs9TbPRvv4rdgv
-	 6b1rUa7vajuACFpzCRIn+/urVCJvQJg0GsskZIKhrosAt8V3hE8E0/Q4exlM+MjW8xrOuupT/AqN
-	 k3nI9QT5d7n+t3GrMD06ZpbkXecV2d/SFoGTzxjih6cSdfPfbyOA7DHtl2VeWRPERzSGWehiyScQ
-	 xNHdo/joyNMp3+QXVb+8pWIOb0D9Q6O9r6964Wv6Yzcwjyv+SIwv84VGJpdhrVBVKEuHxvfRjX94
-	 9THC+A2M+ut5E5CZt874Bx76KlQM8WQdEx9KoFt7m9595zVn9GFQoYrgUi+/0YKTXs8SL4Zzzxdd
-	 6LGUKfbzEy1TpGxh+KDbbT8QY7Q9iVjAUbk5GxwTF6B/l2IgQVUmGgrN1+3zVnHpCwLBw0cLHgjM
-	 42OMRIcjO+em4x5mrvg+h9rlRM82nqCWiXNo9ufepyJMHsI2hr3+MY6A6StlHi8GwpyFFm6sWY+r
-	 +hhDtJG+g7iUqmvmdneRdfh0XXtDmWQeAEvgmjpNje5DxdoUAqTwZEchwo7KsV3auk+zUpZVTG60
-	 GR2IFo+1C0Nvier+sFw58a72wU/nC7jKmkCjknQasAnxsaiHrXmSEAXau/Es+rcynrmldbjT0xaz
-	 JgJuWqdXI20BHhSaCEqODgZTPNg9wDZqD4hID4MsGz048rN90H1eLajuInplLpBAy5/bgbhEzd9U
-	 to4vKWMJuAoKswSMNnWj6wS/1j6t3QT3gAVpB4PyNvLv/JrdFzAa8IB69O6XwG1sasqTXw3tSgLI
-	 1GKYdmlf+HO6q9KIFwvtF7wHnF1kTaN39X4Vepr2RI256rSan1DJWcH0Jjf5ttdJUjfEKRWZY1FG
-	 HaMouUjy4KJCh/JG+AKdEDP7U8xcsPzpYqgJkXZtfBtcOAy5IcXMTu4PEUG1oC4wVqKq2jjk+oHc
-	 d+xA9GbhLMueQ+W0fa9+BlhNnAbvHnsyMUqy5EXm37LJ1H7iBpT2NHIDKSMiaEcg41CoIC4BwH/S
-	 KKOciXKCJjFlR381EWvW2bpZYSWdAN7gRMVazRPxsHMe9aW6+4g7wijOHbrPY/WoG1s9fL7APvRV
-	 ibRent
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 3891C681; Mon, 14 Dec 2026 18:14:09 +0800
+X-QQ-mid: xmsmtpt1797243249twm51nijc
+Message-ID: <tencent_D8D371F7755DB58A56A17CF877349216E407@qq.com>
+X-QQ-XMAILINFO: OQac6g2KrvnWU22YPhADwfoPYHiZbjUwM+ZCkofHhbRmH1p4Yjcw3MYFSOyuLc
+	 /VQW3KUMvfSSmUipHQisidIPu/DJDiB8OcDuLnXstkfrNufqfDDir+GTo7NRRxCszpNUXME9E+yv
+	 lZD7FKP9bGzKS41KhyKLzkCz6mUyA6KY8WAk6iWnveCkHJjgOl/o8Q87nQ2Vqqy8JSGKKCfSnZRo
+	 csOyegM2j8oVXQdJHe/uZZRdGlIptCR3Bsj+uwonmFov4zUoRvJ+RUDgGLby3JwLpt1Mgr9QQ3lX
+	 OF9IPQGv6FOU8jSi/y4eZvXuY57CxlcnByHDKEC6K0u+nCPiUNz+rFZg6gU/TqCAAusA8y6FRROf
+	 oWzIGb33WTJm2lvHz1+EDmLGb/mV4UnX2vSZ5o2ZmenFDDBoB/iwPj5q6q+0EVdaoOcqgubl7k5p
+	 XwVbnrj6McdO76YLaN93U1dYSn/uBp+7x7vLLKucVCkbC5Z5pDIPZCMX6P49kHBXxqERflsIJKNw
+	 EE0vxwcFRAmCEzyu1+VdEyXpf7skwEKoxzIbLyZirGmeQ9UEk9nLV86mSD18DVhnAVblP2NTG5od
+	 0kKQs1P9N6Iim2B/CJCgWCWJQLsGTzSbxf/ug17Ymp0aKxnboTHPnsi/xGqwwB0M1VGyWHJJ1PbR
+	 vNXrq02ym+B2Ano1jGxqJjs/8YRFBNCHl5oknqB9hZWDV0zDSHTpu2tdjACH9XAWj9VrB9KQIXTn
+	 L60tFYsqFFFBkaSC4yKuKKWBIwri8YihMCHKe4u42pSamYBbl+8+QU7psaapPRetJ8M79b1huaTv
+	 7Q6GvFTbSU1TvjBreukqKahxUhh7ss/031DLscxyeQW85vpTrtZ3qD0B6JIw4VnBXAbEAIUFqdaR
+	 MibGHAtZkaxmKaLGHEFDR3Ybv3Xynhbq1OOGczrqu9P7GmW3AEfIE6t5RuHUY9jk6JuIJled/qnB
+	 HjUbkojPxIxZG8GKasAajvOIhG8MwAsSV+SDU29ItF5jpLQCx95mC1HYkcfQM3n9IVYd4MzktKpE
+	 bCSA42l5EDGFmuFiDR22uK2IQAUIKxra88ro4lv1QLfqZWKQrjwMI9J80diAS93WclauPNWw==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 From: Jingyi Sun <1045704958@qq.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] mm/page-writeback: avoid 32-bit overflow in node_dirty_limit()
-Date: Mon, 14 Dec 2026 18:14:26 +0800
-X-OQ-MSGID: <20261214101426.109344-1-1045704958@qq.com>
+Subject: [PATCH] ata: libata-transport: avoid 32-bit overflow in ata_show_ering()
+Date: Mon, 14 Dec 2026 18:14:06 +0800
+X-OQ-MSGID: <20261214101406.109326-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -84,44 +81,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In node_dirty_limit(), when vm_dirty_bytes is set, the expression
-DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) * node_memory /
-global_dirtyable_memory() multiplies two page counts in unsigned long
-arithmetic before dividing.
+In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+HZ=1000) before dividing by HZ.
 
-On 32-bit systems (including single-node UMA machines, since
-node_dirty_ok() is called from get_page_from_freelist()), even modest
-configurations overflow 32-bit unsigned long. For example, with
-200,000 dirtyable pages (~800 MiB) and vm.dirty_bytes = 100 MiB
-(25,600 pages), 25,600 * 200,000 wraps modulo 2^32 and yields 4,125
-pages (~16 MiB) instead of 25,600 pages (and can collapse to 0 when
-the product is near a multiple of 2^32).
+For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+prints 027553597 instead of 500000000.
 
-Use mul_u64_u64_div_u64() to avoid intermediate multiplication
-overflow on both 32-bit and 64-bit architectures.
+Widen rem to u64 and use div_u64() so the sub-second nanosecond field
+is computed accurately on 32-bit architectures.
 
-Fixes: a756cf590853 ("mm: try to distribute dirty pages fairly across zones")
+Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- mm/page-writeback.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/ata/libata-transport.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 0694ec4098f6..e2ee17f18f81 100644
---- a/mm/page-writeback.c
-+++ b/mm/page-writeback.c
-@@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_data *pgdat)
- 	unsigned long dirty;
- 
- 	if (vm_dirty_bytes)
--		dirty = DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
--			node_memory / global_dirtyable_memory();
-+		dirty = mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
-+					    node_memory, global_dirtyable_memory());
- 	else
- 		dirty = vm_dirty_ratio * node_memory / 100;
- 
+diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+index 95862dc34419..a9fae8465201 100644
+--- a/drivers/ata/libata-transport.c
++++ b/drivers/ata/libata-transport.c
+@@ -394,7 +394,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+ 	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+ 	arg->written += sprintf(arg->buf + arg->written,
+ 				"[%5llu.%09lu]", seconds,
+-				rem * NSEC_PER_SEC / HZ);
++				(unsigned long)div_u64((u64)rem * NSEC_PER_SEC,
++						       HZ));
+ 	arg->written += get_ata_err_names(ent->err_mask,
+ 					  arg->buf + arg->written);
+ 	return 0;
 -- 
 2.43.0
 
