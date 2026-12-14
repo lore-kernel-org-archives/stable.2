@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239275;
-	b=kk1FjvxB7PUTk/x6LmYJo2HUMDNqF06+ABTULrpBtavjUsN0f5/XLvdPswpSbOmPmSpo
-	 qaOkhAdRUWgKFNeQd12wVdkM6Gcv76dJ2oQtzPb0Mx7PvesNlaW0lUXE1XZ8wFJXLP5el
-	 gT89evMllggbv+xi+upjsJlnEfXJk4g030X4ecLPZOLaerI3yWY6SFyk9kBr29+sz4R8D
-	 2eArsV5QIo3bdAu6613rdaJTUpsmb2cs9c9W7KHtPphH/Z84qFgk3A7359g2/HAJWlaeI
-	 lONMOoJflXkkfmXul5pYLWAq6gSAyV2iNN7vEzR4dd75r5A2l42N5t/ZIISzezkK+4w==
+	b=M5UxrUquSM33H6TYrKAyv/VDLq0jEGxcAUejyA2b0k2ikSwFS4KdfjsF1tDUKoRrqa8X
+	 KEWpNqpnPXcbbl3qBg31zEYC9emrLc46+YlPNtHRe4GFhNL9LZ9cUf1HJYq8AICs3vP64
+	 bpB8tE/9twQn4jWZZCzMG5FA6dvedTgZ+bn+f/xIV007e7PmkECrm/ZUJMaslgOsBcAGs
+	 I4EmRMdjXuBApaRMFd69P713uZaP6r7gVobvxI1x5GbAgkTLVfJWAAaUIx22VGhNOqKoG
+	 hhaQwxb9FYsyQVgsyFN3Fizbwl2KGR8u5F2IH7LYIc4lctktFn8MncptZyP2r/eY2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
-	b=pMDPQXbDYXTtLX5dOvlEF/XC/S2K+vvd72wFNNZOkimafXLt0UrbhjsnJj2agUVh7tk/
-	 Ki71AKRUDbgQTH/VAv/NIQMxJnUx+c3my5iShfnp+9jAPLINYNfoMbuF+Fm217RX0Vwx8
-	 nmq16LhG1VlQ1M/CNyWbPjPhWkF4gjC4nnuYl4eMSqXZxxfznDVXVNbmFfB46lEZ7FuOl
-	 67/mE+5IOQiVOhT6YOExqCP9+eTAaVhBTUbirgdKJd9gHisQO0kdP6yE1dEtRkn6rrUgo
-	 VPiyW3elU3C9YCYNUAipcGpcdf/hYkaD6ni7MMR1342Yrly98o1abbDg6pUt6JwB79g==
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
+	b=rjP4O5075fOYHannnGrWWTUv3vx+/0uZ1WNhT7SAEPOX4OLKOewUQnwpdPdaGd3ZY6Ot
+	 1EoJfg6DvF4ECOPV15kkbkkO1TShbGbaXZ5RskXM/6JIkbQkp+OA7tJm5B4z7mthNlzHQ
+	 xueR8l4ZxWROafzyO5+RP0XM9Bo3Gi7mqzGazchWQCy4oMvJw/9jy5hJ7Sc4Tuhl0x1j7
+	 hcHeNOa10W2fAa0eFhOOj8yfzNh/xFTo6YMBQXaLwt/obx8uP6vdhKfXxLjaY38lCkJNY
+	 6VE0aAVi7LJcbPV13+116Vgsfc98DIXVUbg0Mp/zRO6OjJOhLqwIhQxo/dfGNq/JTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238E5606DF2E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288C9606DF30;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzHYSSLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFB91F01801;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MaQ44bC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4601F01806;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239275;
-	bh=6JFXy20G+g9eP/zOP107OX6kZAgnVQrpkVDVuTE7Yy0=;
+	bh=KwwsTT+DBlgQCv8+D+tJZa4U7c2/8KQyqt4sN9pSrac=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NzHYSSLI1mRvXfkMaiubgyVl+Pwlm0M4ZsAW7zoatfdc6Ql5sJt6IO59t31H6Y1yM
-	 6tqTc6R+IHnevANpPx7mhUgzO4Z9YUK/3U3UXyWvWupkOGtBzRbO+w9vC6SQYXqHj1
-	 R45cXy0otgtZ4gEXMmb9eQ6kD/k0L9xhH0CTyPXxeAQ38jWcdfb4zt4Lb9MD66q8wS
-	 Ns8GWEXByJDiZU6Glw2/CNdN+ji9zXjCzdNwMOc5345XFewpJes8gu5F7/PYsVEUP9
-	 Hv58YJvDWDJEYwxVml2brFO2KbREbHdnmexDCWT16hIvRI0oAHNBbmWFeAtC8BqSH8
-	 H5HHNWc4B8l1w==
+	b=MaQ44bC33zQQH/1SQK/ymDM7EET6zW6Hv/esVmQP/Fqo6EDPYdCjodi1lWDL9mgdj
+	 g10FewxaylBaOaQuTRJCiFYNNaPbDjGvCmWg8M/98Q2RR+Wea7InbemeTE3DQOOq3Y
+	 ri+MedeoxZUztGOSNmzBnTK2NsDbSwXEBGMDpevqI+HNNO7rQcDN5F/9Q6kUkoz2Lz
+	 6xloPLhBMbQTFDOJaKvlLR2aFgrIynpjUXEEYvUhmWbMNxFZJhwVJWpzog11BX5TnM
+	 VExP6sLpfyATY3td6GLFO2yPjd/WWQgcOTKUWYHjQXC5IuOSqLY74RCS3u913rMp0V
+	 +YHZOyb6MhNCA==
 Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andy Shevchenko <andy@kernel.org>, Nancy Yuen <yuenn@google.com>, 
-	openbmc@lists.ozlabs.org, Patrick Venture <venture@google.com>, 
-	linux-kernel@vger.kernel.org, Tomer Maimon <tmaimon77@gmail.com>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, linux-iio@vger.kernel.org, stable@vger.kernel.org, 
-	Benjamin Fair <benjaminfair@google.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH v2] iio: adc: npcm: initialize wait queue before
- requesting the IRQ
-Message-ID: <20261214-gay-meticulous-stork-214753@quoll>
-References: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
+Cc: tony@atomide.com, linux-sound@vger.kernel.org, lgirdwood@gmail.com, 
+	tiwai@suse.com, jarkko.nikula@bitmer.com, perex@perex.cz, 
+	linux-omap@vger.kernel.org, stable@vger.kernel.org, broonie@kernel.org, sen@ti.com
+Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
+ st_taps
+Message-ID: <20261214-reasonable-herring-of-politeness-c9dab0@quoll>
+References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,22 +60,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b186-v2-v2-1-d8cb7f1621fd@stu.pku.edu.cn>
+In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:32 +0800, Yuanfu Xie wrote:
-> The wait queue is initialized after the IRQ is requested, so the handler
-> can wait on it before it exists.  Move init_waitqueue_head() next to
-> mutex_init() at the top of probe.
+On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
+> omap_mcbsp_st_init() publishes the sidetone attribute group (st_taps)
+> via devm_device_add_group() before assigning mcbsp->st_data.  sysfs
+> attribute callbacks are reachable as soon as the group is created and
+> do not take any lock held by the probing thread, so during that window
+> st_taps_show() and st_taps_store() dereference mcbsp->st_data, which is
+> still NULL.  Writing st_taps then memsets address 0x12 and stores 0 to
+> st_data->nr_taps at 0x114, causing a kernel oops (NULL pointer
+> dereference, Oops: 0002) in st_taps_store; reading it faults the same
+> way in st_taps_show().
 > 
-> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
+> BUG: KASAN: null-ptr-deref in st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+> Write of size 256 at addr 0000000000000012 by task sh/80
+> 
+> Call Trace:
+>  <TASK>
+>  __asan_memset+0x24/0x50
+>  st_taps_store+0xbf/0x1c0 [snd_soc_omap_mcbsp]
+>  kernfs_fop_write_iter+0x1d7/0x280
+>  vfs_write+0x602/0x7d0
+>  ksys_write+0xc9/0x160
+>  </TASK>
+> 
+> BUG: kernel NULL pointer dereference, address: 0000000000000114
+> Oops: 0002 [#1] SMP KASAN NOPTI
+> RIP: 0010:st_taps_store+0xd3/0x1c0 [snd_soc_omap_mcbsp]
+> 
+> Assign mcbsp->st_data before the attributes are published, and clear it
+> again if devm_device_add_group() fails, so the pointer is only non-NULL
+> while the attributes exist, matching the previous error semantics.
+> 
+> Fixes: d912fa925584 ("McBSP: OMAP3: Add sidetone feature")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Initialize the wait queue together with the mutex before requesting the IRQ.
-> ---
->  drivers/iio/adc/npcm_adc.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
+>  sound/soc/ti/omap-mcbsp-st.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+> 
+> Tested on Linux 7.3 with KASAN and LOCKDEP enabled, the driver built
+> out-of-tree for a 2-CPU x86_64 guest.  With the unmodified driver, a
+> write loop racing the McBSP probe hit the window - only a few
+> instructions wide in the in-tree code; the unwidened window was not
+> exercised - widened by a kretprobe that busy-waits 1 s after
+> devm_device_add_group() returns, on a platform-device stub registering
+> the "omap-mcbsp" driver - and faulted in 3/3 runs.  In a negative
+> control, the driver was rebuilt with only this change applied (the
+> kernel, the stub and the kretprobe module unchanged) and the same loop
+> ran 1241 times inside the same widened window with no fault (1/1
+> run).  The addresses and offsets above are from this x86_64 build.
+> No new build warnings with W=1 and with the default options.  The
+> patch was also applied to torvalds/master b83b037f934ea2bc and is
+> clean under checkpatch --strict; it was not runtime-tested there.
+> 
+> A reproducer (the platform-device stub and the window-widening
+> kretprobe module) is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
