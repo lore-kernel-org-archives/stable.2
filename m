@@ -1,68 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258798;
-	b=K5qozXbyMckE7nBRft/hrr7AEvmW73lkaimCFmu/RY8mNjcjYCDAnceficv7dRz6e/UY
-	 8uaBs+xlMDG9la96BqKj7hBqGLDK/BdCC3GoVkLZTDKQDcJQ5ljmjuvrYdPCkS+E5MrjK
-	 FUuQR7naxrpWnTx9DG0eNi41Ge+GWZ2d7jTxw+vDPXXwlfDPJ/sH2GF1Khq33o0FIjMOt
-	 TBWdwNAiI5O8Y/1pFSLATDBCpnnLFh5+NkysOy9fzlBQ9GHs84vRcNgKmU5/3z+kS49v3
-	 R3hNwton6hKuTK4L0QZviLSfrWlKZrQL2BqeKtS8QsH5+eCCznTIQJQmfKXHs5X9VSw==
+	t=1797258800;
+	b=fFQDILE2joTQWCriAwMM2oGwt72wimIuCHeMKBEtQloGjhm3yVmqdP0bngxeCW2PsWFo
+	 CkGusPwQt4bhOLHpZZdHQgfRmTueAPnGVDDrowRe+A26XZHlYGtSFtpyG+LzekKZTF8s4
+	 EXKUZv7L1GC5c3cPt67dwrPxaTXvaLQHrpGm8JdfZuUfYmE0xhJ82duTo2EzxcSZKf2QH
+	 85ev/8TIl2GK8LI1LmsgLzK0Rg4VZiH1fPmAEpL51ZRbqjSjyZ2cgAghPb54Ti4svaE6+
+	 +A4RHzjxhHyVpY0drkVRlrR9FEMn7V+biIzAVprbzpKj1W7Pb5vQ54OQJb7R8KYaZrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258798;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KMKu82Qy+SkRnE01Wx4sVhSgrWEABqwUAG2OXX6KQ+s=;
-	b=0fsvV5O517bqv7p/RPVDut5WQ7uLlupISTgl/UggAg7n95ufc5zGsRxXXaysU3JQlOx1
-	 ulROI+ZJm4JzEoz35XJWwHoYkArAbXuJBxyJKGVzJEkQHSYTMkHFctAjuAWAgqSApMyRx
-	 05A2WxfjiNMbKtg/R8+eIRr434P+26NzoKZLiVMX4GRMngedLV4xeACWq2Hj6QuxqhNGc
-	 E/R0we49SD1lsDijRcaQyrQ5GfmumEmkDzkZWj2vr8irRn8lGEgqfqGaRz19OOoCS21gK
-	 i7maxRFTgDcUOSvIBGUoIkZRy3ensJqVHLXLR9w97BJ0ASmNF8J9mOJMeMNXE6ApJcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258800;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=X155E+/J/Zxmv2TRjCIbSx8MrM26BvrXlBDCMbYTAMk=;
+	b=qm9GEDy0hALEHZdzh3d2E7CrPATCB1RHZvpVj3vCxG1d+REdDCPN9RidUxSY9jDvqZwV
+	 RwzjuSOY0yYwrf8ms/OpTgwJ/t2jyqKD1SL3YUWUWEb9+Ui9LFghmoxzRbxwkWN59+gRI
+	 EqjhKlyf+/nVDXnMS5HtxvJRwpEOTlg8NfP6Tz9+1kF3dm/2WOQXivd3WZ49I1FmKccu6
+	 SAMwsmHtlxsMOL1UDgj5ZcUh19A4EgQBn5Wuu9gSG8GERI5b1xgpga3qeiJ3Bd6mpNH6G
+	 Ttq7D4KSh3csI9bPxmuqdpAd5cNRHyW5sKuUm1Oyie1B88nkREFBANg0riG6Ce2RETg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uq76JPB1;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HioCQhXL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jQTSfdc2;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22D8606A684
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C22D8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A759F606A330
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:33:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A759F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uq76JPB1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HioCQhXL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jQTSfdc2
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDk1B31919682
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:33:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	X155E+/J/Zxmv2TRjCIbSx8MrM26BvrXlBDCMbYTAMk=; b=HioCQhXLQ10kzQqy
+	2lPC2TeJ4Mdzuaiy7f/nuEJNFIylztsx0pc7Jc8/hoMAYfJ+3J6z5IoYVC0Nqsyi
+	4LZfJVwmhTEBPiIaeWh+KHjhuI7Yv8722U/cKE1ivxVIYakCYFRO8jXYv+K/7seY
+	aAFdlyB4DaeizhL/1TuYrpv+ipq1X7aiIu1m9rkNPTATfAk/IKfVIdEAFzX3qioP
+	6BU1mF7JAG9pFXIRAulOeMDERqlBtt5zmmueZSTFteFUR+HTEHE524ZW/IzDRA2O
+	KyTHBJAw7fse924c0YDoPeHPwnNgWeRy4mGZWEGaFD96/KszDkFgTQAC1P8YkyHW
+	k+Mjmg==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jje988ya1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:33:17 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5c9e0f047a6so148638e0c.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:33:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797258798; x=1828794798;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=KMKu82Qy+SkRnE01Wx4sVhSgrWEABqwUAG2OXX6KQ+s=;
-  b=Uq76JPB15cUrGfKemrfNHpeTSt6tjhZdHkZcnc9wo9vpoFsWtNTnOZ5M
-   dPIujGUvNFPtwpSJpQggusS2ltgEQ+p710+d5SYyxCkzSS7DoGxrL/jvb
-   7kRAPcfzUMOSDux3VwHDegIKjGwRbcHHUYwN0oEfPIrZVZj7lviUXkP7G
-   vw2kPa/6PBDAl5ibjXwdWf9XJVJ9BnOg5wY1f6O1xAsaXz/b+k0ZbzT1g
-   eftRnu15MUsBWUKyoY6i9KItYP6cksqwCV780YSSLJFsM7lmEEz3XCddE
-   c/HeGFCZrXyU2sEbRIOGvYEvv7Q8GlMtV1BUJg/7iOrrODSfzs++YFI4M
-   w==;
-X-CSE-ConnectionGUID: RncVB4tQSVibsLuy93J0FQ==
-X-CSE-MsgGUID: 5c+NFIptR7SkSnEmBPkRtg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6164037"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6164037"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:33:18 -0800
-X-CSE-ConnectionGUID: l3GcU0P5SEWTh/ychIiz6A==
-X-CSE-MsgGUID: BreDOrogRuy1XZFM7rGKSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16685642"
-Received: from wanpingl-mobl1.ccr.corp.intel.com (HELO [10.124.240.33]) ([10.124.240.33])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:33:14 -0800
-Message-ID: <d8959aaa-5567-483f-9127-2b7bd04314e5@intel.com>
-Date: Mon, 14 Dec 2026 22:33:11 +0800
+        d=oss.qualcomm.com; s=google; t=1797258797; x=1797863597; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X155E+/J/Zxmv2TRjCIbSx8MrM26BvrXlBDCMbYTAMk=;
+        b=jQTSfdc2ECQm3EcCWyju6Y+jn4f0UaS2tLBwg6rFFXBeXrcwUXzZzW7LksHMMtHY5x
+         lnpv4/6ElplMRepSfdDXG/RYPLBO/1GBknj2lNDGdU0CWz+hs3N6BKxi7XVo33udq4tr
+         bVom4+kBvMuZ+wtwq5YH8P5wasqnRfLFwdHWT6G+mbidra5RAik4eWpibFCxyFXpWURZ
+         tkQr0gluX7lXiMwhYrALvjlnYKkWWgm7IU1A3iuh3ZGbu7mwzk816Yak2gINLD9sF6Co
+         drFQvTeKZSCZGxuTYZYjdFNGuKljflR3kG9shOiAHVwGLKSWs+HG9Umt5daXY71WI7Ts
+         mvbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797258797; x=1797863597;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X155E+/J/Zxmv2TRjCIbSx8MrM26BvrXlBDCMbYTAMk=;
+        b=RfaSGgwVogyJBDqVbEnZ4k/5GF/+5ospsSH/xYX7Aw2AEKW4zhrXzLJRxKtstT+6ua
+         9Z4HPYeF7uFqL+Rp41ppnlfyIoKKmN+PRPmtPZ9fSlyD9g1QM+D21DmQM9JeJ4K/wi/e
+         kYhbND4VYRyqPAjDBsVHvqSJOVXbMcjMYJhcSWfCsk1R1QLQpItVz2kmdmmzF8JkKCG4
+         ++Wxqa8aUUGBviPWrR7+CJ8xoO2jbQZPstjGbnuUt9bO+TnZ1qoK0MATyIX+f+pheuB9
+         oOAOxTRZjPYz7FCFK6O5+TDCpRWonu8n2jzr+1DVdNZ3R1/nWS8hyLt8wRAq+C0+ilyS
+         kXlQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGR01spz5WPvxvb9+N4Ifq9zc60o05GW/sUw3nqQBiw+7N78qjFTyiNI7gJq5cRc6OA4klU0A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyS2IE96WA+2JnLBKZQZLDltWmOANKpsT9ruPJsFLLg+OvXwwC
+	29OoIJZxlg2KfA9YN/LvypeNjwA7MLdALXv5O3J6ENhgalcb0ItaY8ha3ZBkB8k0deeQcRu7NzR
+	WTQlolmqNvhmbui7tENhmyczY2QL74yxIupSFt+YofbCFi1a8QT+SlZk8abk=
+X-Gm-Gg: AZFdTZdhc8je1aLp27jIfPuslSpb2S9QTS/IXThN4tzgJobYTZTSFt810U2NyYG8+7S
+	6BpooEhcEZhpQHYcCfRvlQZzVD65AAWkb/SDZDGnYS/I+hyTQjhvIvP0RKdxpd1/ptVCXFH/mIA
+	H8uuGWVoRVja4Gk/XIokoq3dTg+vZ+Z2tm/EagiR+o913ZQP//I2F99ya5tpkhjQA8etRNQXViY
+	Emyie1rAOPsKq4PNJCIl2jw6ai6mmqNlRiGUq+8y1o4cUWv/wmGsgA6s6X3rGupXyPjreKuFuUl
+	XsLOEIZhM17xDeuugd9j6FZQeytSmtzdwm9PkS+RVQjHEl9ZNlW1kQN8nzPmXqZUOgwni3CvjWX
+	TUUJGSVyiMaeRyXIUP6DPmTOEEUC7rHdxrttWkBsCMWMS2XXLcl1QiUxTWuTKkdmzoLRxw/4=
+X-Received: by 2002:a05:6122:6844:20b0:5f0:6027:a2a4 with SMTP id 71dfb90a1353d-5f06c0b0380mr4760432e0c.4.1797258796585;
+        Mon, 14 Dec 2026 06:33:16 -0800 (PST)
+X-Received: by 2002:a05:6122:6844:20b0:5f0:6027:a2a4 with SMTP id 71dfb90a1353d-5f06c0b0380mr4760371e0c.4.1797258795951;
+        Mon, 14 Dec 2026 06:33:15 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601817e57sm181398166b.83.2026.12.14.06.33.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 06:33:15 -0800 (PST)
+Message-ID: <621aac6f-eb74-461b-afe3-092950b4617d@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 15:33:11 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,52 +116,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential
- guests
-To: Naveen N Rao <naveen@kernel.org>, Nikolay Borisov <nik.borisov@suse.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "x86@kernel.org" <x86@kernel.org>, "mingo@kernel.org" <mingo@kernel.org>,
- "kees@kernel.org" <kees@kernel.org>,
- "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
- "Annapurve, Vishal" <vannapurve@google.com>, "kas@kernel.org"
- <kas@kernel.org>, "dan.j.williams@intel.com" <dan.j.williams@intel.com>,
- "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>,
- "arnd@arndb.de" <arnd@arndb.de>, "mpe@ellerman.id.au" <mpe@ellerman.id.au>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- Tom Lendacky <thomas.lendacky@amd.com>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
- <aa236d7c-43b8-48f5-9a2c-ebd6b785c3bc@intel.com>
- <a98cf2ebd857de1c5dd95369c4b23379d48ed07a.camel@intel.com>
- <4b945c2a-3d7a-454e-8685-ea3ba2b01aae@suse.com>
- <935c745ef128c732e9965abfcab44696780853d7.camel@intel.com>
- <ccd1d7e6-7a8f-4be0-8e54-48e3717cd0d2@suse.com>
- <ax_B_vvAyFyVFHab@blrnaveerao1>
+Subject: Re: [PATCH RFT v2] clk: qcom: clk-alpha-pll: Fix the rate of Zonda
+ PLLs with a negative alpha
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Jonathan Marek <jonathan@marek.ca>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Satya Priya Kakitapalli <quic_skakitap@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        Sashiko <sashiko-bot@kernel.org>
+References: <20261207-clk-qcom-zonda-signed-alpha-v2-1-79b8bc894007@oss.qualcomm.com>
 Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <ax_B_vvAyFyVFHab@blrnaveerao1>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-clk-qcom-zonda-signed-alpha-v2-1-79b8bc894007@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=b9gncdGx c=1 sm=1 tr=0 ts=6b1ffe2d cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=b2FJ1yMV58xJQJOgxtUA:9
+ a=QEXdDO2ut3YA:10 a=vmgOmaN-Xu0dpDh8OwbV:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: 9oYQ6pF68R4kiDrInnqTBiwewvFobfPV
+X-Proofpoint-ORIG-GUID: 9oYQ6pF68R4kiDrInnqTBiwewvFobfPV
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfXxGExAnw6sAh8
+ KbOyIohtW51Zwx7Fp9CNM9xKS28DCI74HIHcAY5ES4ScTdmuigzOGj1sTmAO8yIaHSFw3GQvisA
+ 5IwthUtZ9bzTlc0we2BezOTT13DMOcXz2jazMwRGWz1EH6s7QgBrmeczdj3YEbGB1HXdFJJYzRj
+ l8IJzalGv23S5CYBOtp0xnNkib1RecFrLUJBckmtXC/aneP3w9zPDPAZgWz+kyT+J8A2tWIOz+D
+ fHInB9ZSkTcLS0IHDXHcAIn9RSMOZ+9HFrDz44jnT6cSMyaM2MxOClvuvveoRM3khHxCIkL3R0f
+ OkwlCInXkjLIplnCA/jlSMjp6gTohj1htzfq+3IeyTKNkqXx5ws+cC3fw3Xb9+UkloC8iRlC1i3
+ KOiXgABnisBhQohbi8Bk9rYSHeS4UMk/C46tbK+7R8kihtdZgEn3J4rkLZRamBuEOPsk7ZIXPcE
+ SzwEWZZjuqlUB1OsB/w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NyBTYWx0ZWRfX3ivEOhwCL6kH
+ ZVQyWL0ryIBU17NqYt+2Th/8DV2oCnOoa8+dVPXtuh3k8dW74w1W0P3N5nJmyGI0ENs3gkGdL8O
+ YZJ63s5Hujv0OchiqO2F16DJd8Xa/XA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140057
 
-On 12/14/2026 6:28 PM, Naveen N Rao wrote:
->>>> Additionally SEV-SNP also suffers from crashes when the first megabyte
->>>> of memory is accessed via /dev/mem. In summary, it is fraught to allow
->>>> uncoordinated userspace mapping of confidential memory.
->>> But that was fixed? Is it the same private/shared conflict as TDX or something
->>> BIOS specific that is now fixed?
->> I don't think it's being affected, Naveen can you confirm that without this
->> patch reading the first 1 mb of memory still causes problems on SEV-SNP?
-> Yes, I did mention that in my reply to the v3 patch. Since commit 
-> 81256a50aa0f, read of a non-RAM page below 1 MB now results in guest 
-> termination. Access via mmap() still results in a SIGBUS to the guest 
-> userspace process.
+On 12/7/26 1:12 PM, Abel Vesa wrote:
+> The alpha value of the Zonda and Regera PLLs is a signed fraction.
+> clk_zonda_pll_set_rate() accounts for that by programming L one higher
+> whenever the alpha value has its MSB set, but both PLL types use
+> clk_trion_pll_recalc_rate(), which takes the alpha value as unsigned.
+> For such a configuration, the rate reported to the clock framework, and
+> so to all the children of the PLL, is higher than the actual one by the
+> parent rate.
+> 
+> Add a recalc_rate operation for these PLLs that takes the sign of the
+> alpha value into account. Use the alpha width of the PLL to find the
+> sign bit, so that this also covers the Zonda OLE PLLs with a 28-bit
+> alpha value, which share the Zonda ops.
+> 
+> Fixes: f21b6bfecc27 ("clk: qcom: clk-alpha-pll: add support for zonda pll")
+> Fixes: 0c31f6a3ab7f ("clk: qcom: clk-alpha-pll: Add support for Regera PLL ops")
+> Cc: stable@vger.kernel.org
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-17339f1f-7afb-40a5-96cd-70361917e0f2
+> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> ---
+> Tested on the X1E80100 CRD, which boots without new warnings, but does
+> not exercise this change: the registers of gpu_cc_pll0 read as zero
+> while the GX domain is off, so its rate is reported as 0 either way.
 
-For TDX, the low 1MB addresses are just memory, and BIOS/OVMF accepts them as
-private memory. When they latter accessed via /dev/mem, they are mapped as
-private. So the access doesn't cause any problem. I want to understand the
-differences between TDX and SNP. Can you elaborate why SNP guest terminates?
-(I guess the VMM doesn't report the iomem in low 1MB as RAM, so there are iomem
-and private access to the iomem causes the problem for SNP.)
+You should be able to test that on an x13s if you have one
+(camcc pll2)
 
-> So, this patch is still very much needed (or at least a way to prevent 
-> some of these accesses, if not all of /dev/mem).
+Otherwise this looks reasonable
 
+Konrad
