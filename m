@@ -1,99 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797255177;
-	b=pn2+mmq32po+JTrppenjj7h0g/cQ1fzGZe+9jEzwHRLy2ZEBVsTiRnMr5et5h6JoT3W9
-	 +LXICRBsGPqK0AXH6HulhSQ0QBMy7lOwI9UiLBcsnMZi/zrxcpFs1DU+cQ9qjOCntX93J
-	 r8ppq2r25oN/T/fGBDBF32XvhG33CRk7g3dri2Zv9TXUBLwZ7sLMj1661csaMbzBnv45d
-	 nBUj8f9WvLISN+I3+l9o7/9dpA8pECdz0qatD1Ms7SWQbbnoOMuYoTzOvl0EeQ8WaGB09
-	 FDSbjSJe9pCIvqDz3RqzzyVm2kqMjMgZRDBavlic29gL3FYUfWoTRUolO0ZmTSIjGWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255177;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
-	b=VTO6yCt+yEaJf1SJ7+qL6fxhW3cGXpghXocv9SYXDk9c0z27Wt6qEaITxl/Bao57yPoo
-	 qJ5ZeNgP2QBsvS3bOrIiDGLGmDSHK5YaIc68eExsDKv0pwVSAmy/LoQHPEVKtS2i5Sw/Z
-	 fpyhHc/adOXxlt9emcGkDXP/6Py8c5T8uOSk0Jg/scnSKZfCc6uCDHA//JUC1vHIIgnEK
-	 m5EvDC6DkDG6y6OUbLssGDqcxquduXX7Zw4/7EDGwZYvCqu0dMNns9pgIzySGEp4EPIBQ
-	 LxSudoiHc+hNEGnjXbCEa5vs07o//2XOOq3WSc8CCjeGd4rLfdTuruQrNh/xBfPs0QA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JKOPgvBY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011062.outbound.protection.outlook.com [40.107.130.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797255444;
+	b=a69e2RrKMfwhsHzl+9Fd4mGjHOpal7uv1OIuEr1/MJypSkxO/EZUHTfAApWgcIGHHYz3
+	 JoiWSQDJAWfcz7xoKTgp5jIMxuR8cJme8Ot7d0KnBYcksQFewBqgJ0mbhSJtEjSUMv/RY
+	 cOYzN99tMjbyoYVs616eapR1qbl/gCmCz3w+tQL3vLBm3136GiFGcDh2ctnAvh04NqJ4t
+	 XdULuhL6JwdPclfwuP/R5o9SZRkIQGPM1uNiaAl+wECR+PQdRT7eriTQwjyA4eKshgs2h
+	 u9cfdXlPmfb/V1W3f+3MLRnKQjBGKzMXyd4qMI6J2007kD6arPoCDEWknXiYGYcK02g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255444;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+	b=G5T9in5QzTugwr4Kp1nud2mWKPHPy4J4wFFThmxj6m7lsx69rPImEQ9V6UT/2usQXHkQ
+	 RwsdN0Bv7onAc9aNXjh1aC+C+RxNVlIned1XqKqcsqDWUEkrvWFJ/wjgFQ7YxaT/PH6M7
+	 38WQhYD82Poshdzd4flYADcRcxfWH6LE31iXgDkLjTlweUUWDiEsNQt81hjJ6xK46UDdU
+	 PbIYd/JHw9Xe9UC1bvfmtVggcePIhUkg8FOp40m1aTUCkiLV9eFnJzcBADJSuvc4LXnOs
+	 K+rGKJRnS8hOWi4f1SttS6ORXdj8KHx+oPLlSYQ2bLU4bAklL83BgENdw5mR+A5wC8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CmrfuQy/";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178C8606A327;
-	Mon, 14 Dec 2026 13:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178C8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C10606A336;
+	Mon, 14 Dec 2026 13:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C10606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JKOPgvBY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CwMWKdgv6ebysRCyiBVYFaZFQf4eyGCcaFbC97LsIJYlceAPUrS7ALeEPIKAW07Q9MnQLOTtM4Z2ayP1iZsfjzc3MmU99qapmKdktu91xah3t4P8PPKfJo42Cjj3PyFoaoeqd4adF9LswxcAMU0JRqF27TSAMxI8DZxk5jRnW57mlHji37tyZyYq3zKYXnCYF1hAzhwAoEszFSk6G3qoqWWc2LyHlAmn4XWAIElYm66XsJyZbCbcCbgcnd+vmQJZlIKP9Fi0yUXK5v3giN0Kp1amxp+yYg7FaZSW3lnM0/4PD80Zl1zZ6oxNSzu2nk9gY/IFecSiY3EwCpi8XyW66w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
- b=Q3pRDSV42xWb98BI/EIF557R8mOJvSsyP8Fx8jouPYACTH+AgPgFbbb2e3wrnBL26n9vX/vyqIO1eLW0Kxv77ET88Adt9T+HoVkLMjDGblYHwakJ7pjPdHZ86udhsi4YDxEm704mpjvZ4Ij93raqBIuyFcXBjXETKMaPQhopgdSYDA3/1Z9uAgx0CLenazK6ijjTu7Xf/r4mCjVwMPtYfC+VBpQnuJKjNNPLI3DN80p5//Clmzsh2jMY21GK1judXYthtItonO+LQ2I0YWpq76cQQEkMT7fLgs8DIwlKLGTay6/dmZa2Rsg2dpRJDlakhSiDumIsk6JHYcwhbYx3/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
- b=JKOPgvBYEzCLks+CRzofkvD6Qw9/8dIg2d5p/lp8yNum712y95RjN1Y00F7oLlWc7Fm8qAZxwnDzpMdeSiQyt3QKRGXgfxYf30l9a+fELda+X7pHd/8zu6lWn19SJTt3IiyDIdR+/JKytLFKOEfu9LcGkvXmve9l94Vo2HGWIBCJpJOfBqXCZT+9ukdVbMJLVFKxph9ZG4ypB8hN330eXmSMHdTnmZT+ipfjKtLO88q5NDDnl8HxA3tJ+T7Km0F4ZaFaBh9a2ZxCjVrQTUBrO+W3ls2QmRr3o9a9qyxri7wrDoML1RpjR0f26Gh99uCYag9Jy8I2mU84zCPbgpxz7w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GVXPR04MB12316.eurprd04.prod.outlook.com (2603:10a6:150:2c6::8)
- by GV2PR04MB12679.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 13:32:52 +0000
-Received: from GVXPR04MB12316.eurprd04.prod.outlook.com
- ([fe80::fc6e:ca22:f065:def4]) by GVXPR04MB12316.eurprd04.prod.outlook.com
- ([fe80::fc6e:ca22:f065:def4%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 13:32:52 +0000
-Message-ID: <b4134b6d-70b4-4bb7-8755-91e6630c6cc6@oss.nxp.com>
-Date: Mon, 14 Dec 2026 15:36:07 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] firmware: imx: scu: reset rx_size before sending a new
- RPC
-To: Stefan Ghetu <stefan.ghetu@nxp.com>, Shawn Guo <shawnguo@kernel.org>,
- Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
- Dong Aisheng <aisheng.dong@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
-Content-Language: en-US
-From: Daniel Baluta <daniel.baluta@oss.nxp.com>
-In-Reply-To: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS8PR07CA0052.eurprd07.prod.outlook.com
- (2603:10a6:20b:459::13) To GVXPR04MB12316.eurprd04.prod.outlook.com
- (2603:10a6:150:2c6::8)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CmrfuQy/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797255443; x=1828791443;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=O2PnmsfrGG9H6GZB0IGtehF76XAnXSOeJYGVZlosC14=;
+  b=CmrfuQy/kQ8+vN/q7pvDjSU43I103gVL9vS4neTNZqCDnrJZIUafd7IK
+   NlN69P00T8qIZlD0gugCaWnr65OF9V2iT9dF39E4l5TuNNjWXy0KZ5IHK
+   eid4wNDbPi712AGUlMUj3Pm9xSy2L75QUmpS7GmWBK8njpWFub0jWxFdo
+   2jrQWl44qOHO/EqGvRnTsyjV2n5TrbMVS0M4H/TcLwlVnoKTOKjjxq4jF
+   mSgSlVJ1MVL0NI5ckb054XSBzKWu91aP05jPeguN/IMAmrpX31mT4uofx
+   WDjz+g9fMlju4o+CPq5hG2r2Bl8jzqmStY4k+qwHGVcq7EFrzBb2nU19j
+   w==;
+X-CSE-ConnectionGUID: 2oWYhN+dQZCsJBNF75HcyA==
+X-CSE-MsgGUID: FhVKV3WIQ+u9YInwJsksbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6156493"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6156493"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:37:23 -0800
+X-CSE-ConnectionGUID: G3pirWRcRD6qfeZjgNkrGQ==
+X-CSE-MsgGUID: Ow0TqcbGT/m8wRI4kPBHMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16850998"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa009.fm.intel.com with ESMTP; 14 Dec 2026 05:37:21 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 6228C9B; Mon, 14 Dec 2026 14:37:20 +0100 (CET)
+Date: Mon, 14 Dec 2026 14:37:20 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	Fan Wu <fanwu01@zju.edu.cn>
+Cc: linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Huang Wei <huangwei@kylinos.cn>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 1/1] usb: typec: ucsi: acpi: fix use-after-free on
+ remove
+Message-ID: <ax_xEHWVyUjWEI7t@black.igk.intel.com>
+References: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-1-ivanrwcm25@gmail.com>
+ <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,95 +86,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GVXPR04MB12316:EE_|GV2PR04MB12679:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 18ba4fbb-b33e-4b00-9ebf-da9d50d033c4
-request-id: b194e5f9-edb6-4694-3446-08df59e6c0d6
-X-MS-Office365-Filtering-Correlation-Id: b194e5f9-edb6-4694-3446-08df59e6c0d6
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|11063799006|56012099006|6133799003|18002099003|22082099003|261021121427099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	n8EpOTELE0UyWtxOHksb6TE6aRf+zocbLtzQ5nJG6Sruq/Bc2G9qWmwh3bXk+CZcjVOy5AwAEu1e4TCS1tBkWwmtvRT0eXNU3Mv5RPXfEKGL4ltkhJ5cjq7u97QB3DuoSvZqJzdrv0uZPo54X2uvQTscJD4xOkzhaMo7sZjutBsfdKY+LWFDIjAw3gVYu/ZUhKNON3KwqwCDtilyveQPFQ7oc74iadblJXXp4ShYFWIJTf4hwCtez/4FDmrywBVKZQp+NNhnFeIYs5RAHkOTk1sZFZaSsRqgKEYKXeEmSSDoCjFFDmPPtBoIqFm60Jy74P2wTTqPnoKuXYCEkEHTpxaH8cFYCXooIpr1gxafx1HPHuvKMhO+/BypndTmekVgtkO8UiO+cApwGktCsHPKbO+p/jnhsanZCnX7VbkiDVvgfLum64E6ZhEOTxFJgRoBMEe7i8ozIN1y6zOjJewIzlfiC16+y4fWr1FRKdojktkPrX7fe64Nf+klkCX1QyxV+0ZU7PwvBY0YF5BCk9Qk/mwQQAq2qdCzQkMpiqq+SaI6yehA2m90XxRd3zvHUPXIc7DUgsX/FjNblAVitn16602OjIMlMC/Tbarl1UcZhYrO2BlQTtmrhKAYXIzRiwGsnAIsklzW0M9GYbMPLa624dZqUdbOVWzlPEXhVLneTIQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Rmlrb28raW81RjBTbFdTOXloUU90Y0x6b3o5UGdURlFVWDdUd3piamZBSmk0?=
- =?utf-8?B?TFU5bUlCSzhHODZ5OGVWZ2IrZnFsS0ZKSm43TjJra1ZDUlJER0lTZ1NDTzZ3?=
- =?utf-8?B?Tlhxemt2VloxYmw1a0hNR25yRkVnWk92c1NvZG1kUFN2WjJUWUlqSXlYZUxp?=
- =?utf-8?B?M2lmeWNxRXpCOFdQUmlGTm1Zdi9TN1dqSERpOHhDS3pYY2lSWTk3YTRUUnpz?=
- =?utf-8?B?ZFg5TEhaRUh3K2dXdFFXQkpuR0MyVUd4ejNKVFNKLzVvWVhqZ1IvV3U4Qldm?=
- =?utf-8?B?OUxJM1k4dXRMWmtLeXljYTFRYnZCd0Z4U3F5Mkwyd2pEV0xYL2JuSFpmamdJ?=
- =?utf-8?B?aXZ4UjZ3SUgwTlkyRUgrL3U0QXp4RjhvZHlXMU42LzVWSGw4ZFloY3pBVWtq?=
- =?utf-8?B?T1VDVHdZbFE0WXNVR2dyUWNKR2wxbzdhYXJnQXUwc3daZXBpdWI4ckRVWkx3?=
- =?utf-8?B?eVJjMG1HMTRPTEkwMG5EeE4ydWtLTkE3L0tsVmlpOG1mNXRCVFhqbzROSkpO?=
- =?utf-8?B?OGhMazlTOHV1TlBqdEV4MW1pa3g2RzRHVHJaY3NLQk5mNjlKMFFSYWxQYVlt?=
- =?utf-8?B?M0tBZC83b0Exam1NNWVaYUlJUUNlRm9nYk9zRlk5R0I5OUkzMWRFb0wzSGxm?=
- =?utf-8?B?VnozT3VwTkRWVTJhRDFsUEF5aXEwODJMMEdhdm9pUE1PWmhKVWtDNE50bU5y?=
- =?utf-8?B?cCtFeHFPTWxCVk5xS3ExYzZuMUNOM0tYckYvU1A5M2gvTVp4YkdzTHF4YnJj?=
- =?utf-8?B?R2tpVjFEeGhQYXo2T1ZFbThTN2VMeVlYcEpESVQ5Ry9aSTBRdURwT3ZhQlFp?=
- =?utf-8?B?dVBkTWttelM4TlBabXdFT1V4TEllS0NMdWNKWWc5OEhobnNXL2dXaEtmM3Fm?=
- =?utf-8?B?RTFOVjdrQU9mZldQbnV5L1BObTFxSDNFYXpNYkxabzlBL1E5Wkxiamx1bXhU?=
- =?utf-8?B?RkdRSld4YldjalQ4WVVXOWN3VldiMnVWRmo5Zk9WVVVKWVZOUllKLzZvWnB2?=
- =?utf-8?B?MmVMVGUvR0ZRNFYzS2pDcXBvOXg1ZXdWeWpVbURhQmNvenRwcnFQNjJ4ZTUw?=
- =?utf-8?B?WXd2MGNRMm14T0hjYlJaN21oa0huSXYrMGlad3U2YnpGVE5WRG01VXErNW5G?=
- =?utf-8?B?VkJZQWRoM1lERVJyNmRtL3lWeTZCNTYyYXNTZTBOOU1kVnU0cXcydXoybERZ?=
- =?utf-8?B?WkZKT2dkKzhwTDZwYWdIOWZXM0x3aVZSYjRNenN4VFhQRW11ZXk4Y1phOENM?=
- =?utf-8?B?TjNoWmk2NUNTUmdvdXhVZlFUaFdFelhjTlI5ZGpuT01yQjJ4L3FzUEZxdkp6?=
- =?utf-8?B?YUJTZ2c0WU1jaGg1SmNuU2NRb2tkRkdhdEtyTzJTNW9VOWQvRkpTbkhNY1p4?=
- =?utf-8?B?Z01waTR6d3ZxRkFVNTRMRXRKdGY2TzBnRmpkcW8yZjJyZ3hwdnhRdjM2aFFS?=
- =?utf-8?B?Z0JvTUliZU84MmEvSWdnbVVNZjFMaWdUR1g1Snp6YzlwdERRRlFXUDlLZjJm?=
- =?utf-8?B?ZXI0Q1dkUWdYRzFZelVyWVdFcFVmd3ptMHYxSmcwMmZ2L1hhZ1RweTdIcnd3?=
- =?utf-8?B?R3VDb2Z6V2ZtYW5tVjdsNjBRVU9JTE9PK25VSzJmbG51MTQwc2NYcW14VjhN?=
- =?utf-8?B?SXJHREZNOUxWQkFkNTBUQzhwZmZLc2R2cnVyWnVGSHRBcXJHZHVQTXUycHYz?=
- =?utf-8?B?NjdQMXEvN3B1R0E5VWpWOWtRYUZvZGNDYVoxeVdyV2NCMXJsSUhBY1hOS3RQ?=
- =?utf-8?B?RVBMdzEwTmNQNGFvUi9EOXJzcHJSVVFlWVFmS1NzNUZpTEJRYy85K2dxbTNG?=
- =?utf-8?B?OTZGS1NkblNUa2s5bkU3UVNHSWoyQWJhSTJzc2Y4cFJxVldERm93MU53YjNS?=
- =?utf-8?B?ZHVBa244VTFrU0xnTWRCQ1AyMXpmOUpUVXB3N0JpZzdmWW1DdTdkc2h2dU1T?=
- =?utf-8?B?MWVWMUJ6MG1sOUVzSCtxQk50TWtMbzQrb0ZDMWJBc2NkcFJQS2JDc1gvUUFh?=
- =?utf-8?B?c0ZiWnRqaHlkMnZuODNLS1RjRVF1Nk04RHJDU0hGako4NUVUL3dER3g1bnps?=
- =?utf-8?B?c3czUUhPTk91QWZUR0xSZUVvWVI2K245c3Y3b0lhYXY0RjhsUnR5WTNlSTFr?=
- =?utf-8?B?OHB6WG1paGtuOE9VbmdhbUhDNzVtT0hvbzFGRkRMb2NCU1lZOURXR2IyV0JN?=
- =?utf-8?B?ZnBmMDRudzJTMk1wSUZobG8veVlnU1lZSTlabEV2TCtKWk1qd2JjYXlURUI5?=
- =?utf-8?B?ZU15TEUrZG1YNWU4MDFNaVF5cnRKdDRRNTBSYjlyNWZCV3Bqc3JyendoeDN1?=
- =?utf-8?B?b0lhcm1KZTJiaEh3elh6a2FySUhyRTYrNWRkMEMzVFRSanNCUTErUT09?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b194e5f9-edb6-4694-3446-08df59e6c0d6
-X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB12316.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:32:52.5743
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VvL44zc5N3YCSuK+fo6teFjbzQ+gWl2D+aSaxZIIn0u+K6DA4OCJycR8U1StgCWgugaMbLuw/FUGGf1lnwDQgA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12679
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211150705.2915536-2-ivanrwcm25@gmail.com>
 
-On 12/14/26 15:22, Stefan Ghetu wrote:
-> From: Dong Aisheng <aisheng.dong@nxp.com>
-> 
-> imx_scu_call_rpc() resets sc_ipc->count before each request, but not
-> sc_ipc->rx_size. rx_size is only updated when the header word of the
-> reply is received on RX channel 0, so until then it still holds the
-> size of the previous reply.
-> 
-> In the non-fast IPC path the RX callback completes the request when
-> rx_size != 0 and count == rx_size. With a stale rx_size, this check
-> compares the words received so far for the new reply against the size
-> of the previous one, instead of waiting for the new header.
-> 
-> Reset rx_size together with count before sending the request, so the
-> RX state starts clean for every RPC and the completion check only
-> triggers once the header of the current reply has been seen.
-> 
-> Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
-> Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Hi,
 
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+On Fri, Dec 11, 2026 at 12:07:05PM -0300, Iván Ezequiel Rodriguez wrote:
+> ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+> handler is gone, so a late notify uses freed memory. Removing the
+> handler first does not work: ucsi_unregister() waits for command
+> completions that only the handler signals.
+> 
+> ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
+> via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
+> before the wait returns, so a cleared connector-change bit comes
+> back. quiescing is private to this driver. init does not write it.
+> 
+> remove() sets the flag under notify_lock and drops the lock before
+> ucsi_unregister(). The handler stays up: completions still run, and
+> the connector number is masked off so ucsi_connector_change() is not
+> reached. The handler is removed next, which flushes kacpi_notify_wq,
+> and only then is the instance destroyed.
+> 
+> notify_lock publishes the flag to a handler already running. Holding
+> it across ucsi_unregister() deadlocks: that wait is completed by the
+> handler.
 
+I think this commit message needs improvement. The whole message is a
+bit confusing to me. You are for example first referring to
+"quiescing" without explaining what it is, and then you are talking
+about a "flag" instead of it. You also use "remove()" and "init"
+instead of the full function names. Etc.
 
+Maybe LLM would help here. Perhaps also use some other name for the
+"quiescing" flag?
+
+> Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
+> Cc: stable@vger.kernel.org
+> Reported-by: Fan Wu <fanwu01@zju.edu.cn>
+> Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
+
+Fan, do you have time to look at this patch?
+
+> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+> ---
+> Changes in v5:
+>   - Correct the Fixes: tag. 8243edf44152 introduced the remove order.
+>     f56de278e8ec kept it.
+> 
+> v4: https://lore.kernel.org/linux-usb/20261209014542.1358377-1-ivanrwcm25@gmail.com/
+
+Side note. This comment under the commit message is enough IMO. You
+don't usually need a cover letter for a single patch.
+
+Thanks,
+
+>  drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+>  1 file changed, 25 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> index 9c14f93a9340..9529613d1389 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_acpi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/module.h>
+>  #include <linux/acpi.h>
+>  #include <linux/dmi.h>
+> +#include <linux/mutex.h>
+>  
+>  #include "ucsi.h"
+>  
+> @@ -24,6 +25,14 @@ struct ucsi_acpi {
+>  	bool check_bogus_event;
+>  	guid_t guid;
+>  	u64 cmd;
+> +	/*
+> +	 * notify_lock publishes @quiescing to a handler already in progress.
+> +	 * Do not hold it across ucsi_unregister(): that waits for completions
+> +	 * this handler signals. @quiescing itself has to stay set afterwards:
+> +	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
+> +	 */
+> +	struct mutex notify_lock;
+> +	bool quiescing;
+>  };
+>  
+>  static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
+> @@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
+>  	u32 cci;
+>  	int ret;
+>  
+> +	guard(mutex)(&ua->notify_lock);
+> +
+>  	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
+>  	if (ret)
+>  		return;
+>  
+> +	/*
+> +	 * Keep command completions. Drop the connector number so
+> +	 * ucsi_connector_change() is not reached.
+> +	 */
+> +	if (ua->quiescing)
+> +		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
+> +		       UCSI_CCI_COMMAND_COMPLETE;
+> +
+>  	ucsi_notify_common(ua->ucsi, cci);
+>  }
+>  
+> @@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
+>  		return ret;
+>  
+>  	ua->dev = &pdev->dev;
+> +	mutex_init(&ua->notify_lock);
+>  
+>  	id = dmi_first_match(ucsi_acpi_quirks);
+>  	if (id)
+> @@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
+>  {
+>  	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
+>  
+> -	ucsi_unregister(ua->ucsi);
+> -	ucsi_destroy(ua->ucsi);
+> +	/* Leave the handler installed: unregister waits for its completions. */
+> +	scoped_guard(mutex, &ua->notify_lock)
+> +		ua->quiescing = true;
+>  
+> +	ucsi_unregister(ua->ucsi);
+>  	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
+>  				   ucsi_acpi_notify);
+> +	ucsi_destroy(ua->ucsi);
+>  }
+>  
+>  static int ucsi_acpi_suspend(struct device *dev)
+> -- 
+> 2.43.0
+> 
+
+-- 
+heikki
