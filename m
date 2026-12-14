@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235495;
-	b=rr9UUl6DLe780f9+yz+bOheq0tqK2OxQzCmQYRNNTsSLjE27Ttt7oLly7YQKJDnsBLPd
-	 1NCLNAF7L23FJ3Li/B6GM4+38/poNVT+D+gNWZt8PTuDOLpIGuQFWezqLmibljRS7OY+2
-	 ttr/WsONdLSLvQv59jldnExs3JW/OSE5FeDYdPsz5TZo17PnOENleruPfzAqWQkNZQxOd
-	 wp22/5kgWA1Wz4WjB0ytNdkiJA1gWqBR0OIAZYXrjyvJ4WF/+npUFg9EMkwGgpoZl5RPo
-	 XcEqozbDVm4qmGRkS6H1r3ameMeUs7OLTF9PfBzq6mWx2HmN/xQmAY/ANLNUCMDGSPA==
+	t=1797235621;
+	b=5tF1l9nQa4TP7EjBBUhYrU4nwi/Uyva568XiYbY1OmlqsPl+9FGBn36FgZijc1X/EDV+
+	 8k9HGVowF8bwsNHoyTPkZj0rK8SB44IJqF2HSGAYZVKq665XWk+KN4MPulNbvkc1E9H/0
+	 25fEjuTTiJtpLIW2z/ooUvmWpUVEXW5FKQfVL3dMNAdtkO3snOvxkPvi0nZwAecQ3Ujy5
+	 B/m1qTL+khdeeK+1Kl7dpFvnn32AYPQfgI2w4F1SaC3AVE1eRPM1GDGU7d+5cLxZ7COwD
+	 LbiwXsIK4JxKI2m9jDBsFxYINPUn4u1b9MAt6CxaN9+9De9Ar3VA+iLjBgxp95ySBiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-	b=ucX2Z90gF9kKSxnetUKsgiepuN0Rjyvz7BCNXzgyomlI3mlUFeR6w3ZWwLz9ZQh/P3yK
-	 7FhrcX8TFcnSr00tkVa/IoekslPvvUJ8ZPCljq/vzOCF8gaKhOtfNYhCqlO0dl+95xAjx
-	 N+pedxcI/QyxMRwRr5+CeJ3jrBsoGzDTEFpEa/mDJ8xROuVn1eFqv78cCLnZxugxdw4yF
-	 zBG7qNlrpE9dR2NTtOUyKwyjNRNYtsSMImQBBSIZJrtWwM2lxwdlZArAD7PnQi6cIW6Dg
-	 A0SRW7nbEWZBOheQtYFtTe0OpDHOpLNNFT96LEq68oSBY7fXdwBdEncGrVxSyM9GmMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235621;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MR52wc84pebWDcQO+NgrVvA6Ur398CjCKF35fX+/2vQ=;
+	b=lrfSYLMSqATYG6MXx4EbYf/h1YxCgevZ+AHpe9UR2G6s9o2MInpBP6XbcD3hfdUMz8wr
+	 q221/3c4heC0p6v2yDgvMH2Ry0kgjKshADyR4L/ni1ub/P1RI9f5LkSnlqGVTpf70MYm+
+	 dCJaLRuvkTTq8Xo6YCRTCOCV9T/UKK0kggBd/XBy5dCkf3s49fzTVr1+umOPVSTRbrNuX
+	 PZWclGTeTZxMtY+f69wd6NJP//WW2udAzoQAzWl6VEkumj8YUg6QJgSLs9/utX18N5S4n
+	 1IfKwZBPBwc8al4ltLUnUnwdvvFXaPMLJR4LFIxhCcaI1rjB1rHZjYRwvvi8xQBQhcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MQR+uJeE;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03398606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03398606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D950606A31D;
+	Mon, 14 Dec 2026 08:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D950606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0464dd6b6so14970895ad.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:04:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797235494; x=1797840294; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-        b=Ezmfpp2+T88cqdi1dNr3X5Tkz/NVhGyPhT6ywnx6Mwm97+ESJ3LoXVsdnVZ9jEtJ+Y
-         V30sE2OCUqKZ+hJOFoguQASv6zkzkxzBvnvsQ/o022NkYaSuqfV4EwXLr8JlPzqB+MeP
-         X/mQ+wKg5UTLG8iLmjJ7Z6RonACemmxKY1v7+ZtWOqHFvxDZ1yiKSlraq9hnMN5WXmJA
-         S2iHVzoKwMSBVaU/sxNApqGMR5/QFrGXRG9X0getIzyeOJeE6Ze8HcRBMHLfL17x1dNp
-         U7yG/RsvC3OezVT4Wmbl4vYiFsO4CqsvlCuUWIhpY1eWdWbj6L/7BXZySj0Fi2UeBvHp
-         oAKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797235494; x=1797840294;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
-        b=QaK8Pr28Qi8JE1rIMpL357NAQyI6v3kErGDFstc5i/27FkrVyb2Y7i+JtJaz3buI9n
-         lr4xUa4lRo+kzS/cUn3pkkIoyOWW31ywHmLg6av8m54iUj1aN+ApiyFsYOoOz4Wp1NZj
-         wn9D1xEh8XLXMTTz48PjFLKGUd2hKBHWvKn9J5VCkO2MfwNLXgsDAsS/9SajKQIHpZEE
-         gJbiKUHgQtl6V1SZOMsu7wudGvSNZOmzjVH71aDU9uxTVaJs0unCfcV4dbyZsV+c0KdR
-         s6wWM8h9NKkn+SpEWdZ0oLkC1AzUTbVII1cTIvXSdHYHhOZRmLrqKcisQicxbwQgDjTP
-         o2GA==
-X-Forwarded-Encrypted: i=1; AL+hErF2caIMc7Hc02rjTQPfSxLdYEibY5h3PQVxK7MBoiqapidmO7WMGl96NlhE3Bz6eTOJeK+tKrE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRRL7nJqI1sW+FV2w99zSJiPsw2elnCa+kjFH7W30Oz4u74Ddo
-	5PbDuLEtJQl+3zZGXWX3Krueqo3l/r8+hLU0ktXU8QpyDRhuOLcAah8X
-X-Gm-Gg: AZFdTZdrp9BainounJ+eHAeNXiOwoEg0NHXD8W2+zgfc57w2LybNbMLIhv48lXxCGlF
-	l4O6WXf6NpkdV6wgSoK9PdYnMcsbYy55HZW9mt6h98VaykuDTIMYEkg+OI1WQ1FBn4ivafETwWW
-	TkxBolx8q4I93JxVtRnFfCQzstecsA3qsDHuAve9h6YXiracb6d2h/bzvzbR3hclNSehLFZE8YM
-	nEgbtpnD+CWOxXuov0BGycO8ANpyYhqWvBnWHDpq3Bc4/fc9a2wZDj54Vihrdaq+aZUO0zbUpvc
-	zGzAYeGrzk0TuUrOItOqMNMLb7Dzxoo+oB2IkA7bu3wmuDjOh10EnnmqTLYdcLPMnySN7wQ9sPi
-	ktJ2zl1lXo3LQ+AdsSIW9o/BaO5FQH8GrHOXbQKAK8W9xccV3mI0kzkCWS+j/OVdp2w+SEl9u6+
-	h4qhyU0Ar7eMHH3BuGlwDVdvCJ68TX0LKRIq50bwxQGTGxVlc8KDmhMeoFqvSmLoCbnCzeIjfLX
-	Mub6f93CQ28DW+y10dXyAiNaTpXkOab710MNY8zjtHwyJaMu0vpc/ZQ+FgsLv/z/hJVyJEBFpnE
-	X6S23W42FmRhCjlkooeTQUXr9Pxep63Wx1k1vZuxFtcYXA==
-X-Received: by 2002:a17:903:1207:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f4a92b7c31mr42443685ad.30.1797235494183;
-        Mon, 14 Dec 2026 00:04:54 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba964sm34861465ad.75.2026.12.14.00.04.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:04:53 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH v8] ntfs: zero up to a page that a shared mapping makes writable
-Date: Mon, 14 Dec 2026 16:04:49 +0800
-Message-ID: <20261214080449.2666374-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MQR+uJeE
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UR62900752;
+	Mon, 14 Dec 2026 08:06:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=MR52wc
+	84pebWDcQO+NgrVvA6Ur398CjCKF35fX+/2vQ=; b=MQR+uJeEmX2c/q8ZLbCaQ2
+	EEERAgok3iUvFTPMdPkWa78TG1RHqYkTTVzAFdwQDGvjpBQXL4TmWKpIUYC1yOxX
+	7e/oWtvejksoUGfeXitj4y9GlbCstfoEGeoU0YJCfVDfQfZOXtpIgkFwoKN6ntVa
+	i4VyiYPs3SZDuGsUYS7pXyZ/3O9Hal5n13DMWrCd62mW/d+a+wzyxGlrxatdS/Gq
+	t6xb53hzetE6er7k56SrXqKP1yO9+ifPzqj711+eBqv9uIhJ7a6TCtcE1txwgwcz
+	9JtrT5qIO+IAGz9B3Rr5bMG5WKknQxrrSv/P/sKb/4yGwPxau61iXlpdFChbxdXg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw051b-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:06:56 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YGDS1671464;
+	Mon, 14 Dec 2026 08:06:55 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3guywa-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:06:55 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE86rcJ9962190
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 08:06:53 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9A44B5805E;
+	Mon, 14 Dec 2026 08:06:53 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 35F3C58062;
+	Mon, 14 Dec 2026 08:06:46 +0000 (GMT)
+Received: from [9.39.28.144] (unknown [9.39.28.144])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 08:06:45 +0000 (GMT)
+Message-ID: <31e7d6f6-4516-46b3-aa5b-648dae4771ed@linux.ibm.com>
+Date: Mon, 14 Dec 2026 13:36:44 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,292 +86,188 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net/smc: kill the SMC-D receive tasklet when
+ terminating a link group
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
+        Karsten Graul <kgraul@linux.ibm.com>, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
+        pasic@linux.ibm.com, stable@vger.kernel.org
+References: <20261214075303.39352-2-mjambigi@linux.ibm.com>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261214075303.39352-2-mjambigi@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b1fa3a0 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=vzoaWSAqHvHHLjuV3eEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: KurAeIODGSw3Ol2DUQzqPXuZY8CinnOt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX+4rScUYC6Vxt
+ A7yeHvSWDI093K+dx4U4GRki9rbExEzhtoQqrC+bem/mxKIs5q9Ritfz/M/TTO9x9hbKii3CKM2
+ Ecl/E5OXBjn1DjU7VXf+kVVv8NCqAMk=
+X-Proofpoint-GUID: cKELLeE6N07ryJlQUU_lGEOEFDuzdEW7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX+OpuB14yMZav
+ kYFVUi3uBOm1aCYnavvT4TvyfqsORm7bvmzPesqUgAmKxlus0bUk2+cnxbezEsIErtDClgEI4Jx
+ r7HaQSP7MKmP4X2qVl4I+lJTddvD97izd3CY56Re0IgPkmMdmpl29dPVp7863J+8MRr55QCLnEH
+ ujpl2GPBNjb+EHnmmDQFbUEK99R6brmm9hdmv8J88Rf3WPypgIVjgYu1UxXofqsgGbqgkLyA7m5
+ vme6YAiB5fcmNzasyk+wo1vmqdJ17coaDQhwhHhOB1VC9v+QHe+xY69HXQPIfSe0ah/j0YPJSP3
+ MAzwbqf9llQrfNp5ecKo+LmgZLjp6J198cD0i03tflCTHnmB6d5d4LM6dZEkNmxl8O/FWg+XtbU
+ WkQErRe9wf6eSNWpX325Qu91DwfJkUqNtSERlm1vYV/BrJsWHqEBbOKKTfhgS5JQ5/YBIC91gPG
+ /om77Ik9gkbXgyP30eA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140031
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Thanks Mahanta, the patch looks good to me.
 
-A write fault on a page of a shared mapping moves the initialized size
-to the end of that page.  If the page starts past the initialized size,
-nothing zeroes the range in between.  With clusters larger than a page,
-the allocated tail of the old last cluster then reads back whatever the
-disk held.
+Reviewed-by: Hidayath Khan <hidayath@linux.ibm.com>
 
-For example, with 64K clusters, write 4K to a new file, map it 4M
-MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M.
-After msync() and a remount, [4K, 64K) holds old disk contents.
-
-Zero the gap with ntfs_extend_initialized_size() before the fault, as a
-write does.  The fault does not hold i_rwsem, so an O_DIRECT read could
-read the gap from disk once the initialized size covers it.  Write the
-zeroes back first, and check the writeback error sequence taken before
-the zeroing, since a direct read that writes them back and fails clears
-AS_EIO.  mmap() of a shared writable range extends the initialized size
-without i_rwsem too, so do the same there.
-
-A truncate can lower the file size, and the rollback of a failed write
-the initialized size, after the fault looked at them, so check both
-under the invalidate lock.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
-v8:
-- Wait for the write-back of the zeroes with filemap_fdatawait_range(),
-  which clears AS_EIO and AS_ENOSPC, and take the error from the error
-  sequence (Baolin).  v7 kept those bits, so after a failed write-back
-  the next O_DIRECT read or hole punch of the file failed once with
-  -EIO.  With v8 neither does, and an fd opened before the failure
-  still gets -EIO from its next fsync().
-- Advance the error sequence also when filemap_fdatawrite_range()
-  fails (Sashiko).  v7 skipped it then, so the next fault reported the
-  same error again.
-- Check the initialized size under the invalidate lock and check it
-  again after extending it (Sashiko).  The rollback of a failed write
-  can lower it between an unlocked check and iomap_page_mkwrite(),
-  which then moved it over the dropped range.  If it was lowered again
-  after the extension, return VM_FAULT_NOPAGE so the fault is retried
-  instead of looping.  I have no reproducer for the race; forcing that
-  retry after every extension gives the same test results below.
-- Skip compressed files in the fault, as the write path does, and have
-  ntfs_extend_initialized_size() skip an attribute that a truncate made
-  resident after the unlocked check.
-- Clearing AS_EIO here can hide it from a concurrent
-  filemap_write_and_wait_range() caller, as fsync() can.  fsync() on
-  an fd opened before the failure still reports it through wb_err.
-- Not changed, as answered on v6: the 32-bit torn read, and the
-  write-back under mmap_lock in mmap().
-
-v7: https://lore.kernel.org/all/20261212090157.2034968-1-zhanxusheng1024@gmail.com/
-v6: https://lore.kernel.org/all/20261211072853.1659836-1-zhanxusheng1024@gmail.com/
-v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
-v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
-v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
-v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
-v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
-
-Tested in a VM on ntfs-next b327e561ac1e with the free space filled
-with a pattern first.  With 64K clusters, 0 old bytes for the example,
-for a direct read racing the store or mmap(), and for Baolin's failed
-write-back, where the store gets SIGBUS.  After that failure, with I/O
-working again, in six orders: a direct read, a hole punch, fsync() on
-a new fd and a second store succeed, fsync() on an older fd fails once.
-The truncate race leaves 65536, and 200 gapped writes do no write I/O.
-mmap, fsx, insert and collapse range, aio, partial O_DIRECT and the
-short write cases match the base.  No lockdep or KASAN reports.
-
- fs/ntfs/file.c  | 41 +++++++++++++++++++++++++++++++---
- fs/ntfs/inode.c | 59 +++++++++++++++++++++++++++++++++++++++++++------
- fs/ntfs/inode.h |  4 ++--
- 3 files changed, 92 insertions(+), 12 deletions(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index 5a041108cecf8..599d2cd30ce13 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1164,13 +1164,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		ret = ntfs_expand_for_write(ni, end);
- 		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
- 		    end > old_init_size)
--			ret = __ntfs_extend_initialized_size(vi, pos, end);
-+			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
- 		filemap_invalidate_unlock(vi->i_mapping);
- 		if (ret < 0)
- 			goto out;
- 	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
- 		   end > old_init_size) {
--		ret = ntfs_extend_initialized_size(vi, pos, end);
-+		ret = ntfs_extend_initialized_size(vi, pos, end, false);
- 		if (ret < 0)
- 			goto out;
- 	}
-@@ -1211,6 +1211,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 	struct inode *inode = file_inode(vmf->vma->vm_file);
- 	struct address_space *mapping = inode->i_mapping;
- 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-+	loff_t pos, init_size;
-+	unsigned long flags;
-+	bool extended = false;
- 	int err;
- 	vm_fault_t ret;
- 
-@@ -1229,11 +1232,43 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 		file_update_time(vmf->vma->vm_file);
- 	}
- 
-+	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-+retry:
- 	/*
- 	 * Serialize against truncate/fallocate which hold the lock
- 	 * exclusively while invalidating pagecache and changing extents.
- 	 */
- 	filemap_invalidate_lock_shared(mapping);
-+
-+	/*
-+	 * Making the page writable moves the initialized size up to its end.
-+	 * If the page starts past the initialized size, zero what lies between
-+	 * first, as a write there would, or the tail of the last initialized
-+	 * cluster becomes readable with whatever the disk held.  Check under
-+	 * the lock: the rollback of a failed write can lower the initialized
-+	 * size.  Past the end of the file, iomap_page_mkwrite() fails the
-+	 * fault.
-+	 */
-+	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
-+	init_size = NTFS_I(inode)->initialized_size;
-+	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
-+	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
-+	    pos > init_size && pos <= i_size_read(inode)) {
-+		filemap_invalidate_unlock_shared(mapping);
-+		/* lowered again meanwhile: let the fault be retried */
-+		if (extended) {
-+			sb_end_pagefault(inode->i_sb);
-+			return VM_FAULT_NOPAGE;
-+		}
-+		err = -EIO;
-+		if (!NVolShutdown(NTFS_I(inode)->vol))
-+			err = ntfs_extend_initialized_size(inode, pos, pos, true);
-+		if (err)
-+			goto out_error;
-+		extended = true;
-+		goto retry;
-+	}
-+
- 	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
- 	filemap_invalidate_unlock_shared(mapping);
- 	sb_end_pagefault(inode->i_sb);
-@@ -1271,7 +1306,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 			   from + desc->end - desc->start);
- 
- 		if (NTFS_I(inode)->initialized_size < to) {
--			err = ntfs_extend_initialized_size(inode, to, to);
-+			err = ntfs_extend_initialized_size(inode, to, to, true);
- 			if (err)
- 				return err;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 9ce6d028ebe06..eb3e2e6d7b968 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2608,7 +2608,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
-  * The caller must hold @vi's mapping invalidate lock.
-  */
- int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				   const loff_t new_size)
-+				   const loff_t new_size, bool flush)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
-@@ -2633,20 +2633,58 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		goto out;
- 
- 	if (!NInoCompressed(ni)) {
-+		/*
-+		 * Another flush of the range, such as a direct read, can
-+		 * clear AS_EIO before this one checks it, so check against
-+		 * the error sequence.
-+		 */
-+		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
-+		bool did_zero = false;
-+
- 		/*
- 		 * Zeroing skips holes, so discard cached uninitialized bytes
- 		 * before making them visible to writes or shared mappings.
-+		 * A fault or mmap() makes nothing past @new_size visible, and
-+		 * the page of the fault holds zeroes, so keep it.
- 		 */
--		clear_size = max_t(loff_t, i_size_read(vi), new_size);
-+		clear_size = flush ? new_size :
-+			     max_t(loff_t, i_size_read(vi), new_size);
- 		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
- 
- 		if (old_init_size < offset) {
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
--					       NULL, ntfs_seek_iomap_next,
-+					       &did_zero, ntfs_seek_iomap_next,
- 					       &ntfs_iomap_folio_ops, NULL);
- 			if (err)
- 				goto out;
-+			/*
-+			 * A direct read that is not excluded by i_rwsem and has
-+			 * already flushed the page cache would read the gap from
-+			 * disk once the initialized size covers it.
-+			 */
-+			if (flush && did_zero) {
-+				int err2;
-+
-+				err = filemap_fdatawrite_range(vi->i_mapping,
-+							       old_init_size,
-+							       offset - 1);
-+				/*
-+				 * Report the error through the error sequence,
-+				 * which also catches an earlier one that nobody
-+				 * has seen yet, and mark it seen.  Clear AS_EIO
-+				 * and AS_ENOSPC as well, as fsync() does, or the
-+				 * next flush of the file fails on them again.
-+				 */
-+				filemap_fdatawait_range(vi->i_mapping,
-+							old_init_size, offset - 1);
-+				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
-+								&since);
-+				if (!err)
-+					err = err2;
-+				if (err)
-+					goto out;
-+			}
- 		}
- 	}
- 
-@@ -2658,12 +2696,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- }
- 
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				 const loff_t new_size)
-+				 const loff_t new_size, bool flush)
- {
--	int err;
-+	int err = 0;
- 
- 	filemap_invalidate_lock(vi->i_mapping);
--	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-+	/*
-+	 * A page fault or mmap() looks at the file without the lock, so a
-+	 * truncate may have shrunk it since, or made it resident: don't
-+	 * initialize past the end or a resident attribute.
-+	 */
-+	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi))
-+		err = __ntfs_extend_initialized_size(vi, offset, new_size,
-+						     flush);
- 	filemap_invalidate_unlock(vi->i_mapping);
- 	return err;
- }
-@@ -4189,7 +4234,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 		 * invalidate lock.
- 		 */
- 		ret = __ntfs_extend_initialized_size(vi, pos + count,
--				pos + count);
-+				pos + count, false);
- 		modified |= ni->initialized_size != old_init_size;
- 		if (!ret)
- 			ret = ntfs_attr_fallocate(ni, pos, count, true);
-diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
-index f8bb90376846d..8930a0f3fb10d 100644
---- a/fs/ntfs/inode.h
-+++ b/fs/ntfs/inode.h
-@@ -381,9 +381,9 @@ static inline void ntfs_commit_inode(struct inode *vi)
- 
- int ntfs_inode_sync_filename(struct ntfs_inode *ni);
- int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--				   const loff_t new_size);
-+				   const loff_t new_size, bool flush);
- int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
--		const loff_t new_size);
-+				 const loff_t new_size, bool flush);
- void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
- struct folio *ntfs_get_locked_folio(struct address_space *mapping,
- 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
-
-base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
--- 
-2.43.0
-
+On 14/12/26 1:23 pm, Mahanta Jambigi wrote:
+> smc_conn_kill() waits for the SMC-D receive tasklet with
+> tasklet_unlock_wait() when a link group is terminated immediately, for
+> example when an ISM device is removed. That only waits for a running
+> tasklet and leaves a scheduled one pending. The connection is then
+> unregistered, which clears alert_token_local, so the later
+> smc_conn_free() on socket release skips tasklet_kill(). If the pending
+> tasklet runs after the socket has been released, it reads conn->killed
+> from freed memory.
+>
+> Use tasklet_kill() for the immediate termination as well. It runs in
+> process context under the socket lock, and a tasklet that has not
+> started yet returns immediately because conn->killed is already set. The
+> soft flag selected only between the two tasklet calls, so drop it.
+>
+> Found by manual code inspection, not from a reported crash. The race was
+> not reproduced at runtime and no selftest covers it.
+>
+> Fixes: 5421ec281df9 ("net/smc: abnormal termination of SMCD link groups")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> ---
+> Changes in v2:
+> - Point Fixes: at 5421ec281df9, which introduced the
+>    tasklet_unlock_wait() path, instead of 61f434b0280e.
+>
+>   net/smc/smc_core.c | 28 +++++++++++-----------------
+>   1 file changed, 11 insertions(+), 17 deletions(-)
+>
+> diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+> index a3164201c..9d880c53c 100644
+> --- a/net/smc/smc_core.c
+> +++ b/net/smc/smc_core.c
+> @@ -51,7 +51,7 @@ static DECLARE_WAIT_QUEUE_HEAD(lgrs_deleted);
+>   
+>   static void smc_buf_free(struct smc_link_group *lgr, bool is_rmb,
+>   			 struct smc_buf_desc *buf_desc);
+> -static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft);
+> +static void __smc_lgr_terminate(struct smc_link_group *lgr);
+>   
+>   static void smc_link_down_work(struct work_struct *work);
+>   
+> @@ -712,7 +712,7 @@ void smc_lgr_cleanup_early(struct smc_link_group *lgr)
+>   {
+>   	if (!smc_lgr_claim(lgr))
+>   		return;	/* another context owns the termination */
+> -	__smc_lgr_terminate(lgr, true);
+> +	__smc_lgr_terminate(lgr);
+>   }
+>   
+>   static void smcr_lgr_link_deactivate_all(struct smc_link_group *lgr)
+> @@ -772,7 +772,7 @@ static void smc_lgr_terminate_work(struct work_struct *work)
+>   	struct smc_link_group *lgr = container_of(work, struct smc_link_group,
+>   						  terminate_work);
+>   
+> -	__smc_lgr_terminate(lgr, true);
+> +	__smc_lgr_terminate(lgr);
+>   }
+>   
+>   /* return next unique link id for the lgr */
+> @@ -1537,7 +1537,7 @@ static void smc_sk_wake_ups(struct smc_sock *smc)
+>   }
+>   
+>   /* kill a connection */
+> -static void smc_conn_kill(struct smc_connection *conn, bool soft)
+> +static void smc_conn_kill(struct smc_connection *conn)
+>   {
+>   	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+>   
+> @@ -1559,10 +1559,7 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
+>   	smc_sk_wake_ups(smc);
+>   	if (conn->lgr->is_smcd) {
+>   		smc_ism_unset_conn(conn);
+> -		if (soft)
+> -			tasklet_kill(&conn->rx_tsklet);
+> -		else
+> -			tasklet_unlock_wait(&conn->rx_tsklet);
+> +		tasklet_kill(&conn->rx_tsklet);
+>   		if (smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
+>   			smc->sk.sk_prot->unhash(&smc->sk);
+>   			smcd_buf_detach(conn);
+> @@ -1588,11 +1585,8 @@ static void smc_lgr_cleanup(struct smc_link_group *lgr)
+>   	}
+>   }
+>   
+> -/* terminate link group
+> - * @soft: true if link group shutdown can take its time
+> - *	  false if immediate link group shutdown is required
+> - */
+> -static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+> +/* terminate link group */
+> +static void __smc_lgr_terminate(struct smc_link_group *lgr)
+>   {
+>   	struct smc_connection *conn;
+>   	struct smc_sock *smc;
+> @@ -1625,7 +1619,7 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
+>   		 * link group by a retried handshake in the meantime.
+>   		 */
+>   		if (conn->lgr == lgr)
+> -			smc_conn_kill(conn, soft);
+> +			smc_conn_kill(conn);
+>   		release_sock(&smc->sk);
+>   		sock_put(&smc->sk); /* sock_hold above */
+>   		read_lock_bh(&lgr->conns_lock);
+> @@ -1688,7 +1682,7 @@ void smc_smcd_terminate_all(struct smcd_dev *smcd)
+>   
+>   	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
+>   		list_del_init(&lgr->list);
+> -		__smc_lgr_terminate(lgr, false);
+> +		__smc_lgr_terminate(lgr);
+>   	}
+>   
+>   	if (atomic_read(&smcd->lgr_cnt))
+> @@ -1723,7 +1717,7 @@ void smc_smcr_terminate_all(struct smc_ib_device *smcibdev)
+>   	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
+>   		list_del_init(&lgr->list);
+>   		smc_llc_set_termination_rsn(lgr, SMC_LLC_DEL_OP_INIT_TERM);
+> -		__smc_lgr_terminate(lgr, false);
+> +		__smc_lgr_terminate(lgr);
+>   	}
+>   
+>   	if (smcibdev) {
+> @@ -1788,7 +1782,7 @@ static void smc_conn_abort_work(struct work_struct *work)
+>   	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+>   
+>   	lock_sock(&smc->sk);
+> -	smc_conn_kill(conn, true);
+> +	smc_conn_kill(conn);
+>   	release_sock(&smc->sk);
+>   	sock_put(&smc->sk); /* sock_hold done by schedulers of abort_work */
+>   }
