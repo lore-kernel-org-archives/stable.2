@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797227211;
-	b=R/gODTmoKraahlrIdLFyjQZdfSYlt/VxaUDHTC6iuiK6a1LDhfTXfq2kq997EhOicG9B
-	 vNLa8NblK6IRAeJWBd/Z2t0PEGioNjB8GnXxNtxtzZgSfXQqKTps2tY3X3Bs/qx3BuFA6
-	 fLNoNVEdIThmiZulRvAWUt+vdLAp7ODI4amb9GscIwkp26J8YbE0+k43OVKbbBDcahXEp
-	 R/6O+1rdO/1dyiar4MlRa6fLdBlMZ6NTnWLnOpSZxIX8kqw0e6jTehjUQxXmKybppiTfX
-	 lApMmbPixD//nXaWMNmtTaP/NsjSfGksoCFgv5H4b/XuMfbYWbbnxx2JZc5VQi8dlaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227211;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
-	b=AjpXivruPSoUDbsQml0xLYGZLxr225KSmaFH2lMnj/jfCdAcDm49hMQzM3bsNn+jNDQ2
-	 HSaaoVn/SY1jATCPN0EsTBOJ/31VQZ49uSK1THZu7S5xHC1STkx2q6VK3HcBRG/DTn1zQ
-	 cdnYxoUJaQFOSyUJc2MIwt4VdFyF4LqmIqExODgUBjnmTODv8Sm34k7JNCsZefQ3hqQo4
-	 W9Hl2lRcQ5diBob05COVjaE3t7lzZZF9GczpIjj9TXn02bOV8G2QRLmDzBTyYRUHCRdcH
-	 sa+USswZzsCfnjk5K6Azd7p6kZJeSCg0Gt3zZjGBLyPtrYcgwBlyPXSv1kUriM8BJuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpwEQ0L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24E3606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:46:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpwEQ0L
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797227211;
-	b=nmlTR4mLMR7ZO/1TnzKUR9P8caNfZdekyaaNO8BBFAS8aQwmxeHESNtLmkWXOT+ocsot
-	 222BnoeMGRTEfvoA38cIdxoIwGQDWCitIEGNYCEf6vxPjKYF4QBk9ZX74KpPAnzCB2c1o
-	 xruhYikL/b/MpOmDxvmc7cN6M4OPO6ZAWNuJqhh0aGRSI+Z0T1NYu4yBNYNKIbhWYkX7F
-	 u1Vl1+gMbOItFcCXPWSVkxaxQS+pcc2yrQrkKSjT+KTjIwzCmUroThTZgWsWknhQpBpmT
-	 GVaBV57edoK4shutuXUgdWLPCgpW3R9QVTNjuj3vzLQTYzE3Jf/FjaXE8UjIlObob9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797227211;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
-	b=N9gn2gtLbTl8LmOi3b9OpdTFrODWOWN97B6Pwg1osh9Edus7xwdNv/weHszv9UBrk0gl
-	 zPSaFMxtCYUnF0ZqRF43cF6C5b5zdgonsEoQm3nO6ES4KjdWNsUg9kTYSwjtrxxXkkQiW
-	 xMBsHkEu8mKjr6Rbt6vNcHGYTY4RfnVbPHm0pK6bExKCT97mlSHpMqvDcPj9xne95VzFN
-	 VE7JqOLsknBmFIm/xeDulz3AnxhmitxlWI8wjp35kiSLy6Bo9547J4Db3efHu4F4jKsoe
-	 jEuinkvePALknBGGhhA5qXZAXKzphVM17+dU5MvTav44yz1O6iW4BhwvHrkOsK7yRGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797227271;
+	b=hTTaNFh20u69KPf8UdjWUtnAsqTxkAvvCen1djbMriCCxCAeXwxDi7GmGaRwXduTiGXl
+	 TR5z4h4A1b8i1oAuxd03OlB22/YSFcvZSRqFTT8AaUmZSAorLDaDYfJbfB8F0gvKLvgu/
+	 CA94xt4rwmQ6O5mq1rHrQC7wRXTylcuNL/UW5NDurCnahQ9FxA+djced19jp8lGUyonLs
+	 KrGKmwoqqCNyxomLuSRJOLDfeO9ETUYyhjTm5dXLr/BZ9gS812CsloRJ7BeuyRXGYvrO8
+	 gkziiyGcbcSpcl/cGBKyQUOLsbkmnvnpghTNZ/yMAq84qHoKPGVomfN1uKbohluL3GA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+	b=YqWCq00LQD2+rii7H1Ub1TbugFd92tU7J5fis+pqRCa/PXYyUeiPg6xf5S3alTLa7Uw7
+	 PyR5Pe4glXEHsinEBBkkBH/Vz8ZNKK+DeyQ3Wg0ZIfX4dr2P3AdaBXSf5PfbxzUh3VERw
+	 zEPl38xy5KO1X70coTfCVzRCHJ1R6py2V+W167+zN0lTUHrM/O2mLo2ZhFGmvPp866Syr
+	 96KbqJEDh0beNtcNxxGOuOcZeuiv/JMITJamC/cKUoI0BkxeJmWhyvodFIMvSH6rYtOl3
+	 YG97LkK/+jciG8aVkjXgvXj9snLhEvpLY0rGjJi8KddFa/kGbTUcerg6Jh0Zidx8nVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X8DM9faK;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F29051F00936;
-	Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797227211;
-	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jCpwEQ0LEQ8MJkiJBLziPo1kl3gpI3yQ2PQcFF7QrRBbGtsv+l6tMxdrS47BY1HzR
-	 uUIMLXEnlvgwnvp0Otd5MUEApDroLj+39bcahZeqBZvrLZovSBAB9q0qgu3vBgr2+7
-	 fZfZ/hEv3ggex4Ewey6pLfVtPzS/v4JuU8g6ioCBOxoR1j4UGr51avGj/qe4zNWKEn
-	 ESnhl9mHjhr6JpQqoUlLQMPBilOalQAE4qXiFgerb3Jgjpn3o43TlT0ZNgFmg+e21w
-	 o6BGhT4V1z2cKVITn1yF8+zgv3OxFexh9FurMKOyCXlF17oWGmGd17NdzcrKX/Uyz7
-	 4sTNSwv8x3BEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 81E97537F3;
-	Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Mon, 14 Dec 2026 05:44:59 +0000
-Subject: [PATCH 6.12.y] drm/xe/oa: Zero OA buffer at allocation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0E2606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC0E2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X8DM9faK
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso1411604b3a.3
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:47:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797227270; x=1797832070; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+        b=X8DM9faK+2JfR9M7IwYr0I9zkHnsvXedjp9ZyAUHUop6AjxqkphD9H6072i6/GBraQ
+         KWTtXPFga6XNh01gSaZ5dSmff5p6zQ8opvp/bxa+DCnzMoQj/1ehMrk0hoZtlVuAa63E
+         TMJO25/z65wd6nV0DfpxFeTw9b1S756g4LMgtf/HAOFknEwVM384tJFvWksu7pBjaYY3
+         DCT1HFRCA3oZQPlnmde9o0NivK/OrbzeKZWNQxlVX7unmRTfxBshNYGWgQhuwT3kzM2l
+         fUd/L+W3cPzEo/zZviN2NyDKqbG9l2MK3PGavbKjbJktlPhVsjqCPt+OAxgVBiMJSLBB
+         Jk4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797227270; x=1797832070;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9bx/1AIvqkT71CYHmZhXcNkItGXILQ3szRxA5qBd2VU=;
+        b=ckXsxCCIod3oam61V9ajTjM+oEiUTduA4fMC68zk7gzWuvwvKWCpRaFpBmg3b0bGMp
+         nan3njJ26kMaf3WtHOT6k2imtoSPZso836L8P9g6pQl1aDlqLND+Ag4WV/JByJwmQY63
+         a7OvbfX/kzN8ZDim1RkXLGoGFeX3dVCr5A+iP5bWku20sCuDWZpCU1aKEXO8sujjCO3s
+         jiflgxwHyEz+L5anZarm6n6k3XMGylsaHsz+kpEsRTUqaofxPGSPKWLEg5DkhwwktG7Y
+         uafLGw/j8DZtDWDHRITqGOunXcIzeGAL+3TQPUPKrP7xmnxdgccqyxdc9SI66FVIrzWK
+         0/uw==
+X-Forwarded-Encrypted: i=1; AL+hErHSfhjRH/50qxaJKU9C1hLL9vZHut68ukMfI+9l36uLfzIdk/1Mc3ENrsDJQ+c9ezLS2ovZQ3A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOCJ+pLB1k1Nrv6wp97hv1W5dnWvjFvhHxbmFR5YaZFMxZI4nd
+	ZYvz2QUx0BiqiB+4NdA9ToMKO3SHYzXwTm36/nPDipYHgXDTQnJhqkIu6R1QytW1+q0=
+X-Gm-Gg: AZFdTZc9KhoDLJlcZ0kORa13esEGmmt+f3yWEQ+Ji3lerAp5sNbcM/JUK57VwV687Sc
+	qBD8XN9G3BNi/ZEbd7PZDPM5CNVa4vGHrbIjVcscOMNtHjtn/+7wR0F297mJfxueinBsQf9B7jF
+	w7Bu51T8VaRRPLUT9BQC+PkPhUJst/NxMAW+v1TPnvHplSGD+oHUCdScXMppILaqxg/kJsMAZlr
+	LGom1vXKzDAWow6gaLNpu24YMQ8SrKOueUAZbDWxPx0LCMdkBo0I1CGeN/oTdneP6uO6d8BgNuc
+	i0mxGeOWR+PBigYd4K1yjrWSaAHRx9WdSktZn3MS6pz912X0wp4MYHFYE9L3R5TRTcvE36eOxs8
+	l+wKZmW490ZqDCMLT0r2MaOhtzfEBDmRdko1pakZewByj2tliywXPPotw8T75uvWPefH5O2gopQ
+	TZ1uTOP9LexpGHt4o0HftlOpzxBIFSrmraMA53pDokPolPK//b0koD60UvAZVjAngMjnFUVpxsB
+	zUZ3xttL4+2JTpG9yHBL4v3U/CRs3OvIiaqzrT7WKa+MOHjlmX+EjMiiQwtaSGX6dm02Ha/PwTJ
+	ENKQe7vltUMcfTvWvykaROiM8cijflEFOE2B9JouCadSDWbWNKU=
+X-Received: by 2002:a17:90b:314e:b0:3b4:f260:72c7 with SMTP id 98e67ed59e1d1-3b8e06a150emr4493359a91.31.1797227270237;
+        Sun, 13 Dec 2026 21:47:50 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm11321152a91.11.2026.12.13.21.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 21:47:49 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:17:47 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Junlin Li <junlin_0118@163.com>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	"Rafael J . Wysocki" <rafael@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] cpufreq: apple-soc: release args.np after of_iomap()
+Message-ID: <ax-DA-jZkpQHTfIw@vireshk-B250M-D3H>
+References: <20261212105501.82997-1-junlin_0118@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,101 +99,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-xeoa-612-v1-1-11b5fe7b3906@certik.com>
-X-B4-Tracking: v=1; b=H4sIAFqCH2sC/zWMQQrCMBBFr1Jm7dQmlCJeRVxMkqmNSCKZKpXSu
- zuxuPv/8XgrCJfIAudmhcLvKDEnPebQgJ8o3Rhj0A+2s4OxpseFM6FOpBNTUBT6zoHqz8JjXH6
- pCwytse0HrjuXl7uzn2unmo6E0RVKfqpIOIU55wdWfvz3Ydu+qoI5kp0AAAA=
-X-Change-ID: 20261214-xeoa-612-a8ead121d40b
-To: stable@vger.kernel.org
-Cc: krishnaiah.bommu@intel.com, tejas.upadhyay@intel.com, 
- rodrigo.vivi@intel.com, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227099; l=3050;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=gKTT4urwPjG1Cz3ysL31Z7pbbxmd9vmD3vM3QQ33IVA=;
- b=Xxki5YkfQapmszNDF0TywKcZXgkPwWQ3FNN/CarBVQyYRu3Zh7WOn7zrnFcFo3AdmizdKKkMN
- AizKQyKQxCdBhm7Ve3s05uc40f/LRErLxRY+9s2xlELD9DM5ZBTypii
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212105501.82997-1-junlin_0118@163.com>
 
-From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+On 12-12-26, 18:55, Junlin Li wrote:
+> apple_soc_cpufreq_find_cluster() drops its reference to args.np via
+> of_node_put() right after of_match_node(), then passes the same node
+> pointer to of_iomap(args.np, 0).
+> 
+> Keep the reference until after of_iomap() returns, releasing it on both
+> the !match error path and after mapping.
+> 
+> LLM assistance was used for code review.
+> Runtime testing was not performed due to lack of the required hardware.
+> 
+> Fixes: 6286bbb40576 ("cpufreq: apple-soc: Add new driver to control Apple SoC CPU P-states")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Junlin Li <junlin_0118@163.com>
+> ---
+>  drivers/cpufreq/apple-soc-cpufreq.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-commit fd8662823caa114a63f07222d2aa448f6ac5e864 upstream.
+Applied. Thanks.
 
-ttm_bo_type_kernel BOs are not guaranteed to be zeroed on allocation and
-may contain data from previously freed pages. Since the OA buffer is
-mmap'able by userspace, this can expose stale kernel memory contents.
-
-Streams opened with DRM_XE_OA_PROPERTY_OA_DISABLED allocate the OA
-buffer without calling xe_oa_init_oa_buffer(). Zero the buffer at
-allocation to prevent information disclosure through mmap.
-
-The existing zeroing in xe_oa_init_oa_buffer() remains necessary for
-zero report-id/timestamp detection on enable/re-enable.
-
-Fixes: 392bf22238ff ("drm/xe/oa/uapi: OA buffer mmap")
-Assisted-by: LLM
-Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Cc: Ghimiray, Himal Prasad <himal.prasad.ghimiray@intel.com>
-Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
-Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Reviewed-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-Link: https://patch.msgid.link/20261006020314.2711762-1-krishnaiah.bommu@intel.com
-Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-(cherry picked from commit 126c4c5388f9311a390b9b254a835b0cf0f55331)
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-[ adapted to 6.12.y: use bo->size ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-6.12.y has no xe_bo_size() helper, so the size comes from bo->size,
-which holds the allocation size of this fixed, page-aligned buffer.
-6.18.y took the fix as 21f41b6daf0d.
-
-Tested on v6.12.121: allmodconfig W=1 build of drivers/gpu/drm/xe/,
-base vs patched, no new warnings. x86 QEMU/KVM guests booted with
-CONFIG_DRM_XE_KUNIT_TEST=y; 111 xe KUnit cases passed, 0 failed. There
-was no Xe GPU, so the OA allocation and mmap path was not exercised.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
----
- drivers/gpu/drm/xe/xe_oa.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
-index 58af9556bf2cb..f55cbb52f6dee 100644
---- a/drivers/gpu/drm/xe/xe_oa.c
-+++ b/drivers/gpu/drm/xe/xe_oa.c
-@@ -869,6 +869,13 @@ static int xe_oa_alloc_oa_buffer(struct xe_oa_stream *stream)
- 	if (IS_ERR(bo))
- 		return PTR_ERR(bo);
- 
-+	/*
-+	 * ttm_bo_type_kernel BOs are not zeroed on allocation, so the buffer can
-+	 * hold stale data from previously freed pages. Since the OA buffer is
-+	 * mmap'able by userspace, clear it here to avoid leaking kernel memory.
-+	 */
-+	xe_map_memset(stream->oa->xe, &bo->vmap, 0, 0, bo->size);
-+
- 	stream->oa_buffer.bo = bo;
- 	/* mmap implementation requires OA buffer to be in system memory */
- 	xe_assert(stream->oa->xe, bo->vmap.is_iomem == 0);
-
----
-base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
-change-id: 20261214-xeoa-612-a8ead121d40b
-
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
-
-
+-- 
+viresh
