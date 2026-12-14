@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243308;
-	b=0si0wOXbmqNzyuj3j9TV2fSuKbMA6ycxYxsvWh9UFdN+u6/e8zYyJhaFGobtY7wzgZY8
-	 8twdlqp5Jvi8jSDTQUXSdpYykg5aPEA2uAifZuenWAavcE0IIIhUTNZ4krjeVTwjDCsnB
-	 lYY2i+KPdRHGVkMApuDfAr1w9FycqJNgeJ0zr37ja74QgjoRvwPbekBzjyEOHkEAPNZ+F
-	 4D/6vXJMGjkXy5HKMXtAHxs0wqAzOfhf6vgaJbI8YmgkVqUPuQ+AlriaALnF1crALgBqv
-	 6KDAzfos1ya5ves0NPFKb20LeUiqEFhv3HUZIVesXR+CsKNv8gnaGqmQPoKuBBwVrhg==
+	t=1797243438;
+	b=SYXelrhW76avqzOeWSVHrd7pxh9Xd0LZ1pvGYhVxBfu6ZhAErWAxk1en/J5oS8gKc4cz
+	 kD3GHV5O1/V1a1RZBJQstdpHx2RYxn1vwOm95UEbIzNirnYXqyF1OnRDr9P5oPfblXTEY
+	 7tDLcMRFpCIFooG774Syb7TuEXxZsA79zhRDrGQvG+PksipefcFoHRGJF21+YYRw7HDiq
+	 Misv1caZZOaypqefhwojXBabaDXoHIcA66Mau2ymmNJBQIAu/kBhdM8D7tN5auiu/0Nwj
+	 JfZ6gtt+XFG0HuDpbjq8w1r6VqlOPe/2YYme3h0n6WsMlI8geRh30SiNbZveHMs0+0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243308;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=N8xXNNJGJl+8AfNdcfRs6u/FJnITbasquO5nvYOjYzE=;
-	b=UMq9mHb9jLWFraAo8Tm+gXN0hR7BHkCRnsYozcFJFmXbWiiH8bii3vZcIvmzyClwZRj/
-	 tYRvrfPLdWK06LfnTYtRIOUH1ApOoGj/740ahDp+qDSio8TuSI2kDT5/j0GzWqGQ6hiL1
-	 yPewVmOrrSEwxwf3RnikBd+gIO5F/3qO0h6aawmdnRIsmL3AbTq5MEHfR0d/AIvPD1Bra
-	 2nkVy9jdGzVLRoVCJUBZCE84d1uKEjF50SJEdSi15aWi6WDAH+my7O0j5XlgpvltEg6EC
-	 5g3XykMrlbI2UWMGK2wl/yx6KepnPJ+3C55vzXO/5xuMXSwOJqVD/Q/ZCnWJDa6MCdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243438;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=cf5p9IjjTI9ZgAX5S0SHG2vfcLyOtLVAehzydxVATYg=;
+	b=WlF82ohwy7y2ft7+cglbsNaqSEqbeDifG/rc2ztR4AoaW7iEVImAIqliArnzYfddI2IU
+	 Ye3IJhO+62ge6SwhaLSgE79j8zbbCuQQCkApyW+7mkE7yNXbf2tuJzLIHIztuQw1dAHMH
+	 RBIGbx/5RZZlHUuPdNyGxwtFFd6PxP8tMCHi2ahC2+S3YhacjMYM/KZgH02n8YUEFWCLS
+	 dvPviJhrBPct+PSrdKuZsVhTfqDOz6MVRjukPDdwklgbSQ+tIQeLv2J4BuQQ8HKGBXUe/
+	 4dTHO0PReNK89Pcluqqn/wi4kw2HWq7CaFDOYLMIFyh9DfV7imLchZApGPUt5VtHy8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ngc9spPv;
-	arc=none smtp.remote-ip=43.163.128.54
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AAF606A680;
-	Mon, 14 Dec 2026 10:15:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AAF606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C26606A31D;
+	Mon, 14 Dec 2026 10:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ngc9spPv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243305; bh=N8xXNNJGJl+8AfNdcfRs6u/FJnITbasquO5nvYOjYzE=;
-	h=From:To:Cc:Subject:Date;
-	b=Ngc9spPvFB+QommvRi9uotU0HkYX20bHsO+hrLj9B8tk5sO3rw3DnQpzgjELXNOVa
-	 FpzastA80ze3MGxG+ulOaeCFlq4xa655DKlwC38UJEPZJNTE+G7LiNqlIRHuopOG4z
-	 AVNddbbW0e442agcx+J0wQqEB0nyUARACjw3L+PE=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 3BA0889C; Mon, 14 Dec 2026 18:14:58 +0800
-X-QQ-mid: xmsmtpt1797243298tewra0d23
-Message-ID: <tencent_69A770EE44BA7F15E94255F0D968242DA608@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQb7FOxH2XPzT/nH236Ty9IAu5rQvNgNLsoIdMLniH
-	 Oo2853PMh4sqSE1cQYpdhS9QnJz/ZPfoU5BHblJjw9W+2GIuwdbjBQKuMii8MkgiKEWJ2qvrw6j0
-	 O5GXjhOsfrgVK2fG9m/fZBOkL15hXwJ7TDHq4wP8GXXMVMZ47BYIqMIexN1t64b9xQVPpx3pf5+8
-	 z+C6FO1jkNEjRWl8rEt6x3q4Z93FfIHER9I7RwUcqqYbo4voTndmWUjPKv0tDITN1LZbFE3LsJYk
-	 TeCpwNWzGnedfsx0SpPVyKvlzArOSYn5g6Lp223XjOKae/jUNlLcmZfQU0D2g7agCWTa5f2VKwLN
-	 lzBGHPJ/iSa4tVUcRBTYNEiV2Pg4tFx5sR9HHvJ2xLzW7pMQIBwgWPxyJPc0ygXrcjSGy59VqvET
-	 PKQJccv3ZUudkniqsha06b2NKOk0k+PRXG4iYqdSVPqMjMv2Y41BBYOzIJ/HKwFYUXJo7DYct+h0
-	 TvfclkJx1YmyjxxrR5qdaSMde1CLsCOm/NfS2+k8Sumbj428DYYFVK8kjOQmkItfiLGAIzQ2xcRn
-	 8tsSs7AHbJSwepADx9CfWvul9zIqx3TwMBG5xcpWwarqNlY0KErg9qgN2gJVq86a4dfdOn/TTLgj
-	 5Kcr0OydHnQJLJp4qt5u7LVPUvFeXKUKeR++aKqzqyiWj+mcVw1UN/MYQY+mt+keLzrl28NZ18Gk
-	 5aM4Lt2Nqa7P6tIiiC5iPFpqtK7sWQ9LuPN1rL+4QItLL/SzttLIlIFF8xgrIojPE6uQPrFqCC5b
-	 ba9AMatI1S6tyQ30MtIkBwsJkVgIRGhmb8TLpr3pWcY8y79otZ4b40Ye6YkLXLframDDNJ1D4nN+
-	 +9sl3OVHu17ZFcnyMrw4bbCm5TF8QrMoIeHHm4C1nDvB43CdmgBIjPLI/M2RA3PZ+MNZuvNp2SoQ
-	 c+hnu+m1Bi0EHccGAjQC49saBO6SLrYNQS/OvjBa9jt0RJynWh+QnQMYZ4wQvwSu5y1nIrWLklUw
-	 /YkMjTfHmD/uJzSDyj7nsQnbE/ifrde4z2+LXMkCB+vycOKx0w1eKhuQrxcW2dYWfwctDY5JtmEJ
-	 +PwjsvrZMvkEiNhepVQNOwZdNKwF6NlPW/YnaF
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Jingyi Sun <1045704958@qq.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jzVpRlXC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797243438; x=1828779438;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=taDeyK6e4wSq4cj4jU4H7bmYtynZLAGDo3fuerLRySE=;
+  b=jzVpRlXCrklaggpUbmDvUKiI3AMYJv7yEMqtAsb7n2hcljVA47CGtBtb
+   6p0d+UlXA+AzWVCBpFoCrBE+Ya/XqebS75qD90IB53AvKSdiW2l8a0bbR
+   1QWxaRvhzkMvrtn3L2smhMpYl888Xg+GLMP46UX7LAx0EgTO5P2xbF0Gb
+   PITNq1y8JaWF0clajkX+J6iqyHnWNau9WAwBr0fIutvUE69a2gz5i7Qgo
+   5mKiNCNAXOoksaAqKBPt3OluqWxmUxhi+4UXU6rtlosCnYcffCS/1Q45E
+   TKYIrLAvskw9Bud6hw9jWfUlys4OTjgvzKD0VlEC+O44QPN2eFJ+2FThA
+   w==;
+X-CSE-ConnectionGUID: j9NPhophQpe8+vXPI74dBg==
+X-CSE-MsgGUID: 9qvhm0TFRFuMI77qtMTlFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="574587"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="574587"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:18 -0800
+X-CSE-ConnectionGUID: SHIR0CsNQECEseWGqT5OTg==
+X-CSE-MsgGUID: jZdklle/Tc+nzz2IdFEVYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18569509"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:17:15 -0800
+Date: Mon, 14 Dec 2026 12:17:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] pmdomain: qcom: cpr: avoid 32-bit overflow in cpr_interpolate()
-Date: Mon, 14 Dec 2026 18:14:56 +0800
-X-OQ-MSGID: <20261214101456.109465-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH v2 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
+ for I3C transfers
+Message-ID: <ax_CKEgVoC4Ytgfq@ashevche-desk.local>
+References: <20261213155700.3055130-1-lee@kernel.org>
+ <20261213155700.3055130-2-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,50 +86,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213155700.3055130-2-lee@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-In cpr_interpolate(), temp and temp_limit are declared as u64 and
-divided via div64_ul() and do_div(), but f_diff is unsigned long (in
-Hz) and both (uV_high - uV_low) and fdata->max_volt_scale are int.
+On Sun, Dec 13, 2026 at 03:56:33PM +0000, Lee Jones wrote:
+> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
+> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
+> violates DMA mapping requirements for I3C controllers that use DMA.
+> 
+> Move all three transfer buffers to the end of struct mmc5633_data with
+> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
+> transfers are strictly sequential under data->mutex), and read the
+> measurement result out of data->buf while still holding data->mutex.
 
-On 32-bit architectures where unsigned long is 32 bits, both products
-are evaluated in 32-bit arithmetic before widening to u64 and overflow
-whenever f_diff exceeds ~2.15 MHz (e.g. with f_diff = 100 MHz,
-uV_high - uV_low = 100,000 uV, and max_volt_scale = 2,000 uV/MHz,
-temp wraps to 4 uV instead of 33,967 uV and temp_limit wraps to
-2,431 uV instead of 200,000 uV).
+...
 
-Cast f_diff to u64 before multiplying so both intermediate products
-are computed in 64-bit arithmetic.
+>  	case IIO_CHAN_INFO_RAW:
+>  		scoped_guard(mutex, &data->mutex) {
 
-Fixes: bf6910abf548 ("power: avs: Add support for CPR (Core Power Reduction)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/pmdomain/qcom/cpr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Use guard()() instead. (You will need to make the scope for the whole case with that.)
 
-diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
-index 4e86ffc85a5b..a8aa3d889979 100644
---- a/drivers/pmdomain/qcom/cpr.c
-+++ b/drivers/pmdomain/qcom/cpr.c
-@@ -1005,14 +1005,14 @@ static int cpr_interpolate(const struct corner *corner, int step_volt,
- 	if (f_high <= f_low || uV_high <= uV_low || f_high <= corner->freq)
- 		return corner->uV;
- 
--	temp = f_diff * (uV_high - uV_low);
-+	temp = (u64)f_diff * (uV_high - uV_low);
- 	temp = div64_ul(temp, f_high - f_low);
- 
- 	/*
- 	 * max_volt_scale has units of uV/MHz while freq values
- 	 * have units of Hz.  Divide by 1000000 to convert to.
- 	 */
--	temp_limit = f_diff * fdata->max_volt_scale;
-+	temp_limit = (u64)f_diff * fdata->max_volt_scale;
- 	do_div(temp_limit, 1000000);
- 
- 	uV = uV_high - min(temp, temp_limit);
+> -			ret = mmc5633_read_measurement(data, chan->address, buf, MMC5633_ALL_SIZE);
+> +			ret = mmc5633_read_measurement(data, chan->address,
+> +						       data->buf,
+> +						       sizeof(data->buf));
+>  			if (ret < 0)
+>  				return ret;
+> -		}
+>  
+> -		ret = mmc5633_get_raw(data, chan->address, buf, val);
+> -		if (ret < 0)
+> -			return ret;
+> +			ret = mmc5633_get_raw(data, chan->address, data->buf,
+> +					      val);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+>  		return IIO_VAL_INT;
+
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
