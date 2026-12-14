@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=d8eadJS7h58ILQmA6UgXh61Ofq6BupvDfBxudFZhIOEfUS2tQaj2TAvjFr/6rkZu/NLN
-	 OQC6CZ55p2PIwA4KkjlKOrVWei3gdQZLazTTQl73QvMFyZ7Aogxi8DfK2KKjhgeGJZCdM
-	 Xg/NwKmhkkX36nCoXi5IusPRpe4Ujd+R5S5tDnNFPwyZN9PP9rJQbA0rYWluetZfkOlxC
-	 Hga9YUTl0RakimzrxbQUk/fdRfqdZTDN55zCKnqDuqw17vVXrom/gvSbjetqOEjc84BnM
-	 nG4U2HkAS14EM0BFEUKcpTk/mr2euPFAxd4B46HpcE1HyQlK7Y5RT59e2pivLC6fziA==
+	t=1797239284;
+	b=ChgL54J+3eJIWq7ryycihxUr26xzIMt1xt1bQpwW6rv+4iDhTbexXd9ZPOhljknQ9ER2
+	 wYKZyAhMhnbsUtvtfl1nQ50TO3KY3sy6p6iFaFklyr1NvCYVbYttMpaUUO8L5+A5j0J1j
+	 FpNlu+1Xc7RhnfYytAgUgfVfdqvHdcyiRwEddXZCV1jrzz0pL/Dq66grbLerXAL9QYjfA
+	 0X1jk/+HipGDSgR1i5WMt1RO8vBH53lNXE/JQjo+XiNNu2d8iI5siApjJb9McO3U15Nvo
+	 O2vLmHxkMbF/NrwWHtCUAilgGxqccXsuB//iklAjYuJio6diNoZviiPCJRyi5ls4Msg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
-	b=Kt4GKySES1IdLF8iSXoBe26w8sEOTLqwN9Mm9XOCVYlQUZNRfWlhQSOeLSnvHH1JWNRQ
-	 /sO8mY+QmkNA2Tt1Kr4Oo9iCukOYGSd33D9shILVa0OC18aICfw+tDI/kErYAlV0pJkxK
-	 CXZ6/0Fl9+fz3z8VvRrQl/XvnyOWTIP1qlnBdenVPa+QtU+j34hBB1hrZG/NriNHUiWd9
-	 nityc11gJfmkQCTbq7YOQ/+IrZnmjF8KgC21E/l+qU2v5mGRq6ccJ7Xc1tnhT5cWorBvu
-	 AGAIqBX9G2MMFLuXbrhETD7F94av0tkLdqr29ijkp2x/1lcrF0rfSpO4s4pnAd+Lc6w==
+	bh=toDvj/GY0GQr/crsnN+6p5fIx60LnscmkxoeISq2lJ0=;
+	b=JYeKkhY9m3Sl6hHdmup9LOn2ySxaJ2KKfU2ko4B5wPasF+eu8t6FTIMzJhs8HBBK2NVB
+	 C0UpWW+VlMu0NZHJkse1f4ZDAljWya0Wy3uOcsijKepCr8E9lSrufBrITnw76YwsPs3R9
+	 92deFtCjmIy7XqD+1QDJq6eHCDy/T8UgjXvLO6UixzlxWXdJoLHYE9Di5zbqeoxWo1gdA
+	 y744qH6eCdOWBT1uY3VAXOUzKQ2pxxK/bJYhikdgzQVDLj+6oIGH26cWWLIpsK0pOqrhz
+	 bQIrcKpfef7rTr0MRkza0f6vebkthRP5uXajPhA46jzWx2DJq9jwS9wjgpe1KrAkRFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAbXbNq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90ADC6072CA7;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC13D6074048;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbfazFNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C409D1F02839;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUAbXbNq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8631F0156A;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=+HcOzHWKAXD29XFIKx7JP8fyqTjKyu5Em8d8mPggAqU=;
+	s=k20260515; t=1797239284;
+	bh=toDvj/GY0GQr/crsnN+6p5fIx60LnscmkxoeISq2lJ0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbfazFNi70K/NGg3lkLfN40B62PrZPN+/5wqEAtCfFSKxUkxcR/v5jqklGRGPZLB1
-	 /i/PfzDRW+8xQ3jmZhn+5/jNFFCw1mAVEHOQKOS8AdhVuLjfPbDKxJ+7fOFycEeC1O
-	 sdCjlsIC2GkXeZqpTQKbRgyFF8TWbQfpovLfyHieIbEeuZStVp4nfNQAdQ8Aa+qAeV
-	 2iXu5qlLwxpf8njKiX32wQznoDp3HnKRwoz8fDdUlKJFfCde0giJBR3qV3KAe4hPwx
-	 a10nkIeL4vDiZ9ibd6kc3C8oHO8CBbTAb4meZnD83ioQvfp5MGM7DETnBppH5whXKb
-	 pcXLewS0Bt8Eg==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=VUAbXbNqCx6//mrF1Bj8G9B55JCP716+BawU33Nk8gtZD2yfFNJekSeHslnZY2jtr
+	 /t6mAhHtcTic2RhriEjY8DCwPC7Dka7swo8aYxEuqKLUhJ/pRVeZNXcqkh7bPS2tW/
+	 z2m0DN/GedSFeL4V+j5MlHKeQGI2OmNeTyNvSu2adz15zADUoXhWYtpqmf6r8zUEgR
+	 1DPZ0FEK17n/FZJd4Djm1wHqNEH4y8WVHFcSYL7RwtllUJXZMwJUsfIKucaLGh0xnU
+	 EQEM/zwzDHtUH8BsZ624xYdoqdM9omUzmPak/gm13Rv7lb6gldLVjL+rEzexTcoUi/
+	 6UmRTCM70OtBg==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Paolo Abeni <pabeni@redhat.com>, 
-	Steen Hegelund <Steen.Hegelund@microchip.com>, netdev@vger.kernel.org, 
-	Daniel Machon <daniel.machon@microchip.com>, linux-kernel@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, UNGLinuxDriver@microchip.com, 
-	Quentin Freimanis <quentin@q-lab.dev>, linux-arm-kernel@lists.infradead.org, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>
-Subject: Re: [PATCH net] net: sparx5: set up the injection timer before
- register_netdev()
-Message-ID: <20261214-groovy-bumblebee-of-bloom-0e4861@quoll>
-References: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Takashi Iwai <tiwai@suse.com>, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sound@vger.kernel.org, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Olivier Moysan <olivier.moysan@foss.st.com>, linux-kernel@vger.kernel.org, Jaroslav Kysela <perex@perex.cz>, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] ASoC: stm32: i2s: register mclk after the regmap
+Message-ID: <20261214-enchanted-electric-robin-f41e36@quoll>
+References: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,76 +63,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044129.2936026-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212030004.2796758-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:41:29 +0800, Yuanfu Xie wrote:
-> sparx5_register_netdevs() publishes each port netdev with
-> register_netdev() and only then calls sparx5_port_inj_timer_setup(),
-> which runs hrtimer_setup() on port->inj_timer.  register_netdev()
-> releases the rtnl mutex before returning, so once it has returned the
-> netdev is visible and the port can be brought up and used from
-> userspace while the hrtimer is still all zero: port->inj_timer comes
-> from the zeroed netdev private area and nothing else initializes it.
+On Sat, 12 Dec 2026 11:00:03 +0800, Yuanfu Xie wrote:
+> stm32_i2s_parse_dt() registers the master clock provider as soon as the
+> device tree node has a #clock-cells property:
 > 
-> In that window, a transmit that fills the injection queue hits the
-> QS_INJ_STATUS watermark in sparx5_inject() and calls
-> hrtimer_start() on the uninitialized timer
-> (drivers/net/ethernet/microchip/sparx5/sparx5_packet.c:223).  On a
-> kernel without CONFIG_DEBUG_OBJECTS_TIMERS this dereferences the NULL
-> timer->base in hrtimer_start_range_ns() and oopses; with debugobjects
-> enabled it reports "ODEBUG: assert_init not available ... object type:
-> hrtimer hint: 0x0" and fixes the object up with a stub timer.  The
-> watermark path is only taken with manual injection (fdma_irq <= 0,
-> e.g. no "fdma" interrupt in the device tree).
+>   /* Register mclk provider if requested */
+>   if (of_property_present(np, "#clock-cells")) {
+>       ret = stm32_i2s_add_mclk_provider(i2s);
+>       if (ret < 0)
+>           return ret;
+>   }
 > 
-> Trace from a v7.3 QEMU guest with CONFIG_DEBUG_OBJECTS_TIMERS=y,
-> running the unmodified sparx5 driver as an out-of-tree module: a
-> kretprobe held the probe for 2 s right after register_netdev() while
-> a packet generator drove the xmit path during the hold, and the
-> following appeared in 3/3 runs:
+> stm32_i2s_add_mclk_provider() calls devm_clk_hw_register() and then
+> devm_of_clk_add_hw_provider(), which links the provider into the global
+> of_clk_providers list under of_clk_mutex and returns with that lock
+> released. From that point on any clock consumer can look the mclk up and
+> enable it. i2s->regmap is only assigned later in stm32_i2s_probe() by
+> devm_regmap_init_mmio_clk(), and stm32_i2s_data comes from a zeroing
+> allocator, so regmap is NULL while the provider is already visible.
 > 
->  ODEBUG: assert_init not available (active state 0) object: ...
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, CPU#1: kworker/1:2/58
->  Call Trace:
+> stm32_i2smclk_enable() and stm32_i2smclk_disable() use i2s->regmap
+> directly:
+> 
+>   return regmap_update_bits(i2s->regmap, STM32_I2S_CGFR_REG,
+>                             I2S_CGFR_MCKOE, I2S_CGFR_MCKOE);
+> 
+> A consumer that calls clk_prepare_enable() on the mclk before probe
+> reaches the regmap assignment therefore dereferences a NULL regmap in
+> regmap_update_bits_base(). The trace below is from a 7.4-rc6 KASAN test
+> kernel with the unmodified driver module; a test module held probe at the
+> provider registration for 1.5 s and a kernel thread called
+> clk_prepare_enable() on the mclk in that window, as a device tree
+> consumer would:
+> 
+>   BUG: KASAN: null-ptr-deref in regmap_update_bits_base+0x45/0xf0
+>   Read of size 8 at addr 0000000000000090 by task repro/86
+>   Call Trace:
 >   <TASK>
->   debug_object_assert_init+0x1c2/0x250
->   hrtimer_start_range_ns+0x34/0x110
->   sparx5_port_xmit_impl+0x681/0x6e0 [sparx5_switch]
->   dev_hard_start_xmit+0xd5/0x3a0
->   sch_direct_xmit+0x182/0x420
+>   regmap_update_bits_base+0x45/0xf0
+>   stm32_i2smclk_enable+0x43/0x50 [snd_soc_stm32_i2s]
+>   clk_core_enable+0x110/0x340
+>   clk_enable+0x30/0x50
 >   </TASK>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000090
 > 
-> Move sparx5_port_inj_timer_setup() in front of register_netdev().  The
-> setup only takes the timer address and a static callback, so it does
-> not depend on anything register_netdev() does; the failure path is
-> unchanged because a timer that has not been started needs no
-> cancellation.
+> 0x90 is the offset of lock in struct regmap. The consumer runs on another
+> CPU, and probe holds only the per-device device_lock() while the clock
+> core takes its own prepare_lock and enable_lock, so nothing serializes
+> the two.
 > 
-> Found by a static analysis of probe() ordering in network drivers.
+> Move the provider registration out of stm32_i2s_parse_dt() to the point in
+> stm32_i2s_probe() right after devm_regmap_init_mmio_clk() has succeeded,
+> so the mclk never becomes visible to consumers before the regmap it needs
+> exists. The registration is still devres managed: a failure there returns
+> before probe registers anything else, and the resources taken so far are
+> released by devres as before.
 > 
-> Fixes: f3cad2611a77 ("net: sparx5: add hostmode with phylink support")
+> Fixes: 8a262e614ef8 ("ASoC: stm32: i2s: add master clock provider")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  sound/soc/stm/stm32_i2s.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
-> CONFIG_DEBUG_OBJECTS_TIMERS=y, with the sparx5 driver built from the
-> unmodified source as an out-of-tree module, bound to a test platform
-> device with a hand-built device node and stubbed memory-mapped
-> registers.  A kretprobe held the probe for 2 s right after
-> register_netdev() and a packet generator drove the xmit path during
-> the hold: the ODEBUG report and the WARNING above appeared in 3/3
-> runs.  With this patch applied the same test gave no report in 1/1 run
-> and the injection timer was only started after being set up.  The
-> natural window without the kretprobe hold was not attempted.
-> checkpatch --strict is clean apart from a false-positive unknown
-> commit id warning for the Fixes: tag.  The order is the same on master
-> b3b75d4f18c4, where the patch applies.
-> 
+> Tested in a QEMU guest on a 7.4-rc6 KASAN + lockdep kernel, with the
+> stm32_i2s module built from unmodified v7.3 source: a test module
+> registered a platform device whose node has #clock-cells, held probe at
+> devm_of_clk_add_hw_provider() for 1.5 s with a kretprobe, and called
+> clk_prepare_enable() on the mclk from a kernel thread on the other CPU in
+> that window. The report above appeared in 4/4 runs; with the same change
+> applied to the v7.3 source the test gave no report in 2/2 runs and
+> clk_prepare_enable() returned 0.
+> The patched module built with no new warnings and checkpatch --strict is
+> clean. On master b3b75d4f18c4 only git am and checkpatch were run, not a
+> build or a boot: the hunk context was adjusted there because 1b207c85551f
+> moved the IRQ request out of stm32_i2s_parse_dt(). The 0x90 in the trace
+> is the offset of lock in struct regmap in that kernel's layout; it moves
+> with the config, for example with DEBUG_LOCK_ALLOC.
 > A reproducer is available privately on request.
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
