@@ -1,71 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242406;
-	b=IWcc+m54qWKFye0odni0gxhROg5CwD11pvxceiKVN6KjXKEX5HIV/hAkQwlbNLkgU5XA
-	 QLjhnJt+QKO58RfvY1qCoBGEuNS2JeRj0xfIAOU9GOuJedHJ387Y6XRs2cHNDaU6g1F7T
-	 Nn5lS79Ow6KZdHFTOinqiS8+ObiNDtnD+BqluaZhzePlKcKqT0OXqoZGmoojvE02EiCrP
-	 zEMp3nV+fk42hDTtFQ5wwOTIgnS3/Uy3IFNum1rII2HI1hcefDhu769PT2UQ8ivmfyLyu
-	 Xv41OjsFwcO8f4OKz6FSSu7jUyKUOauJUIYHCuYJfWVxqSl0HjpTQ4waJyqtz78MYPg==
+	t=1797242409;
+	b=b/ZR+i3lgW40aOFu4+jccGGRTUk7OsS2GiI3WZeWYwifMMwzO6DwKfh5DvyG3qvtT6em
+	 rDkORgfdLnVusIH5EhrsbdoW8jMVvlfwtv7UGWlZyDUw+DgcbTf5ljoj4/Ys6qPEzmLfq
+	 5eGRAgLCVP8I1b9EkmyjRL2sGY6tDMPqvvDcvWggtdVta3O1SMqRHg841BsnU+SjHPmEE
+	 v/OXlYFzasTI3ItUxAIgIJrd/BcqXevxjoEYas/BycCC4SPXrZn4AYKM2rODdaSBciZBd
+	 nbShmEFUDqbz+hXcqvhNhAjJDOjp5KOkkC45lkSCvVxXkn5jUsVx1DfyxjMx6OQmUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242406;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NQSFsaAEV74eG8Ftm5398ehdinQYr2s5DQqANvWUDC0=;
-	b=oqjgN9YvjwTkVRxkAdH7CMkPPqS2uihRJGDI4w4hr1UwtuoRGX7pjwo0tUzF/+JknFtG
-	 LIgRjpxQ8jT1jO0XplrdK7U97dNaK1uxm5LZjKdUnVFIb+6VQ7n736Ub2iu99Oz/ARZOH
-	 GDmYPb0OpPABcIQbONvInyV84236qiUJeC4vBlF37h3Sm8L4BHGceD/QLy5abVAUAL5Ml
-	 +eFILwBleNhOTXrSCTOdmQ7muZuK7OgnV/pXl1/HxjQW9ywOEmcxJghJSoT8opX1Ggu/F
-	 pkfk1YBE2hTc0hHjF4JAcaIYVKSM0xwklpOGGuV1L60EP6TKYt8ywBO+aI7sSsJJI6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242409;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QRtaPCvklbgbg33T2eOcnB9E8hfowgIc6Oo74Ww+1fI=;
+	b=QyemwZwAow7+M8emluKLpJzTY8H8VY4G2W9Sa4QMrTVsR77F96RCAHrqbALpSpTYWhkg
+	 5NzlIzyMMrZVkzeoaf2gBQnaNY/ICotHSS8jJLAFQMkbJzbIA5RAUg+drSJdP6onS/Hzx
+	 aVnfp1hKTa6JS2BI3eJBb6WjUpgueG33VBdtsJjJn7uIJcmJ+vrgDDRy0t/SGOJMyAHmP
+	 OFkiwg0R7bc1nAsDULkzd9V42RyaDNIAQE+PcSE5v/BDVqRJGH+rh1FJP8ZJM3K0kNG2a
+	 OF/+lA2mddGsYSi303W0uYJIFGezM2ryC8iBBHV1Obtz07q2EhqfPqJ418A0PL8jnFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg83ZlEK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZBWXP+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169E3606A329;
-	Mon, 14 Dec 2026 10:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C86A606A32E;
+	Mon, 14 Dec 2026 10:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg83ZlEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3FDA1F00936;
-	Mon, 14 Dec 2026 10:00:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242405;
-	bh=NQSFsaAEV74eG8Ftm5398ehdinQYr2s5DQqANvWUDC0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tg83ZlEKkN+gnkW4nFV0y4olLkRhkAKY4LazgC94pzEadXSn3Jq199xIUiVxnTmli
-	 xvwX03zobn+gSa1Pm5sAGhxzrF4NJFRkc3d/dI9hIhRUi+9o1z/R9DQu/GcjqyC9F+
-	 dETv3KaTfcn8dhjbXWFek1orQAFSYuF++z4unWfpMsle87iMX88vsOmMzuNs2F5I5z
-	 YIuLtF6HEOAhH6Bfn+G5yuVVSHc74kXFpYqvRZEqYCz9O4JL1ZyB2uCb67TeV97iFT
-	 gA+jizQOo2AiV/wxa8UKGrK2r4LM5vM6L3JvXWAL213YH167VwZqdSiuN7CPiQJ3nW
-	 corZKBrANKgUA==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: ryncsn@gmail.com
-Cc: akpm@linux-foundation.org,
-	axelrasmussen@google.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	kaleshsingh@google.com,
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZBWXP+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 179A81F0156C;
+	Mon, 14 Dec 2026 10:00:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797242408;
+	bh=QRtaPCvklbgbg33T2eOcnB9E8hfowgIc6Oo74Ww+1fI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FZBWXP+L/uYXRcERDFd4nu2j1ar0EMPjlfrEkckgN7VG6MniibKShFMA6gBBXQsVy
+	 +9G5HU1oF+Jvc7su7oMntnRpBJo2BJSycMWo3tcsD62gtVB8Zwn5lWErsrZjwWvS+Y
+	 gn8eBBjXKpqzpFcWPP+P7vLay8g81w7sWdEgziYs=
+Date: Mon, 14 Dec 2026 10:56:45 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-usb@vger.kernel.org,
+	Kees Cook <kees@kernel.org>, stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	mason@kernel.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	stable@vger.kernel.org,
-	weixugc@google.com,
-	yuanchu@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-Date: Mon, 14 Dec 2026 17:59:56 +0800
-Message-Id: <20261214095956.75498-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
-References: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
+	"Jiangong . Han" <jiangong.han@windriver.com>
+Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Message-ID: <2026121441-gap-mayday-68e4@gregkh>
+References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
+ <20261214-uncovered-aggressive-flounder-ef1142@quoll>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,122 +56,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-uncovered-aggressive-flounder-ef1142@quoll>
 
-On Mon, Dec 14, 2026 at 4:34 PM Kairui Song <ryncsn@gmail.com> wrote:
->
-[...]
-> Hmm, the problem is, we will be allocating under mm_list->lock.
->
-> We will have:
-> mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
-> __alloc_pages_slowpath() -> read_mems_allowed_begin() ->
-> __read_seqcount_begin() -> seqprop_sequence()
->
-> Here mems_allowed_seq is inited as:
-> seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
->
-> And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT, spin).
->
-> So it may grab alloc_lock, on RT I think.
->
-> However, we have alloc_lock -> mm_list->lock in:
-> mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
-> -> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
->
-> Or in kernel_clone().
->
-> So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
-> use cmpxchg() + bitmap_free() for the race instead?
+On Mon, Dec 14, 2026 at 10:07:54AM +0100, Krzysztof Kozlowski wrote:
+> 
+> On Fri, 11 Dec 2026 22:52:40 +0800, Yuanfu Xie wrote:
+> > mon_init() publishes the usbmon character device before it initializes
+> > mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+> > (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+> > while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+> > run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+> > which mon_init() calls at :350, after mon_bin_init() at :347.
+> > 
+> > An open() of minor 0 in that window goes mon_bin_open()
+> > (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+> > (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+> > links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+> > mon_bus0 is a static object (:28) that is still all zero: the lock has
+> > magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+> > __list_add() stores through a NULL pointer.
+> > 
+> > Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+> > unmodified usbmon module, with an open() of minor 0 in that window:
+> > 
+> >  BUG: spinlock bad magic on CPU#1, dd/87
+> >   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+> >  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+> >  Call Trace:
+> >   <TASK>
+> >   do_raw_spin_lock+0x160/0x1b0
+> >   _raw_spin_lock_irqsave+0x48/0x60
+> >   mon_reader_add+0x29/0x1c0 [usbmon]
+> >   mon_bin_open+0x1d0/0x270 [usbmon]
+> >   chrdev_open+0x159/0x370
+> >   path_openat+0x96d/0xe40
+> >   __x64_sys_openat+0xd0/0x140
+> >   do_syscall_64+0x116/0x5f0
+> >   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> > 
+> > Move the three initializations to the top of mon_init(), before the
+> > first call that can expose anything.  They take no resources, so the
+> > failure paths below them are unchanged.
+> > 
+> > Fixes: ecb658d387dc ("usbmon: bus zero")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> > ---
+> >  drivers/usb/mon/mon_main.c | 8 ++++----
+> >  1 file changed, 4 insertions(+), 4 deletions(-)
+> > 
+> > Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+> > lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+> > built as a module from the unmodified v7.3 source.  A test module with a
+> > kretprobe on cdev_add() held the insmod thread for 2 s after that call
+> > returned, and opening minor 0 from the other CPU then reported "BUG:
+> > spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+> > NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+> > and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+> > the same trigger opened minor 0 with no report, in 2/2 runs.
+> > checkpatch --strict is clean, and the patch applies to master
+> > 07aa4b02beee, where the order is unchanged.
+> > 
+> > A reproducer is available privately on request.
+> > 
+> 
+> You sent multiple independent patches, to multiple independent
+> subsystems. The amount of these patches clearly suggest this was
+> AI generated and most likely not tested.
+> 
+> More importantly, you sent all this work without properly organizing
+> relevant patches into patchsets. This makes reviewing difficult
+> and might cause multiple reviewers to address the same issue.
+> Replying to the entire set is impossible and requires handling each
+> patch independently, instead of applying or discarding the set.
+> Maintainers also won't see the bigger picture of your work. Quite
+> worrying.
+> 
+> Please read kernel documentation BEFORE posting more work. It will
+> explain you how to identify subsystems, how to organize your work per
+> subsystem (so a patchset grouping multiple patches with a short cover
+> letter), how to document the issue discovery method and what was
+> or was not tested.
+> 
+> It looks like you are doing the same approach as infamous last try from vulab.
+> To remind: some maintainers marked everything from vulab as spam. Lesson to
+> learn for you (my expectation was that you should NOT repeat known and obvious
+> mistakes, but clearly doing any homework before posting thousands of emails is
+> too much to ask).
+> 
+> Best regards,
+> Krzysztof
 
-I actually went back and forth for a while before sending the patch,
-wondering whether to stick with the original code (allocation under
-the lock) or use cmpxchg(). I eventually concluded that `mm && first`
-is rarely true, so the additional spinlock contention should be
-negligible in practice.
+Thanks for sending all of these out, it's much appreciated from a
+maintainer's point of view to point out just how ineffective and
+annoying this kind of "spam everyone with patches" really is.  So much
+so that I've already just deleted everything from this sender, and
+recommend everyone else do the same for now.
 
-However, the PREEMPT_RT case does seem to be a valid concern.
+thanks,
 
-So this?
-
-From 8a03c2d733abc95a8e9dec2f89506c31b9c260af Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Wed, 9 Dec 2026 12:35:13 +0100
-Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in
- reset_bloom_filter()
-
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
-
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
-
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
-
-Nothing points to walker 2's filter after that, so it is never freed.
-
-Fix the race by using cmpxchg() to install the newly allocated Bloom
-filter and bitmap_free() to free it if another walker has already
-installed one.
-
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-[baohua@kernel.org: Changed the title and implemented Kairui's suggested
- fix using cmpxchg() and bitmap_free()]
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
----
- The patch was originally proposed by Chris and passed on to
- Kairui and Barry by David.
-
- v1 -> v2:
- - Use cmpxchg() and bitmap_free() instead of moving
-   reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
-   This avoids a potential lock ordering inversion on PREEMPT_RT.
-
- mm/vmscan.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..e4847142b566 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
- 	unsigned long *filter;
- 	int gen = filter_gen_from_seq(seq);
- 
--	filter = mm_state->filters[gen];
-+	filter = READ_ONCE(mm_state->filters[gen]);
- 	if (filter) {
- 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
- 		return;
-@@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
- 
- 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
- 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[gen], filter);
-+	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-+		bitmap_free(filter);
- }
- 
- /******************************************************************************
--- 
-2.39.3 (Apple Git-146)
+greg k-h
