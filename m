@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240024;
-	b=SbcAOqJMlkF/x1SpeJ/dVt9QWFrsykE0vF2aBeUC0uU5uFaVCPf/hjjfuzgmHvA6chgG
-	 Kqvf16rIrTt0mHAjebRXUNJjdBVYzGm5B8j8p2nL0dPwrDmcT+rZ/c1Y3cS4aWd5pNIfO
-	 KJ1vmtAbDGevQCNumo0YqIhFp+YcdI1bAyO7vMZ0417Oev9eSqXUlLpJnRj9fJTShj5oh
-	 a2fplidHBESSpJaYj8jDsMQJQ9mD73k1LoOSSFXwRvwG1e4ad/jqrtdcKf+l9jxOvRlIY
-	 vOCcBlw3vQRLjzcQyLFta2W1J6YcMQHTpjryWYH2qblAg5dOzbRGxXbdzzNB0OH4vFQ==
+	t=1797240030;
+	b=4Lk+fLUZczSc/ecEVMDJXH3svd6soGMDay800Uxa7tuACOXP86b6FJ8I9PFam3jL8xJA
+	 5yHeDEQ9ai/duWwZQrfpmr7kKJqKSYMgZVjjWc8pWHHKj2QZsTCYnjV9VMk7BcDSrmh/r
+	 qRDZB1yAQ4AEbX1u3+wTl5ovFvdltZnACI/9iqzkivsSigwHwOF/q1zROcvuOYbB6swZC
+	 HylO+1Vygj4jun1pCkcs4PF4vC5OqE0U7Kjio0WfgfFjOtj4Qw/0z8NItQsY86ASD51x5
+	 1X/wOi/K8CzseR1RjPyWLe0/WPuh5tcAdTLsp1oHvvLo+yDlDUfrXFKaMwuFRRKT5qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240024;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
-	b=buDggI+XoafS78rXUJPn3v2m2mHI8A2kd84f8oR5ivlbYZdASMjI+ZymnLhELF1kMmaq
-	 6irkK9sL5VOfjR1KAP6yPzPETBZvVrhqMGMb1ebrpvHc1ojZr2UhoFl8lGcoQhJCkOGsb
-	 ak8pVaLj+yCb/ZUL4xa+OG02izou54mHodKbmHLPRjAl2oism1iKawabCESfBj+OAoqiH
-	 7HKIlQq7tA0jYs7mW4SPNK9R7g9eZAQkG7IEse6sHzqThpmYsI2zRrCSDcI4cm+78epHS
-	 UoUuZ32uKWbFt4U0ZwaV4gplfb0gzvTsgEYUWNs+O/JLpeBP4qGYbzpeYtgBi3XLhwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240030;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=qWhV8Ttlqfwm5INStelbaD5bkuIeuoVkOvnlSw/jykk=;
+	b=O6N+lzjalmnNNGNmYbOpcgAXCKVRyh8AqCYFqm0nHuLcG6G9Ng7xjwmWcwuord4AfE8e
+	 MroOUHNIXobdpNLnLSgiZqXn11OG4r5tPmHBNi1oQJcP1x51WEjuBSd+0atVXYvQ6aXJM
+	 oYeENi1/SonUlJGOuqORx9HX6iPbxKBY73iytEnlUTNYa01rYsWY2b3XSw+YgP2T5wNtn
+	 kU4evrpBqODw7Nta3bpJPwAoZkzktX0Z8w6ukIgx7NyAHPdOle3qinds8PIQvGo+A6sM5
+	 M8qfwkRrELFAkPxKjwGEebt0r/F+tkDwmZuAYUhfnOYrNjdx06CDj8VCc6xCPCvI0/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KwVW/g3A";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE1606A327;
-	Mon, 14 Dec 2026 09:20:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwVW/g3A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371791F01563;
-	Mon, 14 Dec 2026 09:20:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240024;
-	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KwVW/g3AJ2Bi07gdKzEXFa2ferDqWM/VTKU5/bxo8FWZRyy6linV1gWJGWCNbWJWV
-	 omdHEZAKGAi3INwcmS0ot2cu6PKzZ+p/zKU/yxgHMCqlmuNCoaeGCVaY2w5YkpVvFP
-	 CSEv9uhX99gDRya5rE4+5po0n7JCk6aoCqXAviz01r1AgUDFwrM0oQ4H0HbHZ4m5zb
-	 swiqlwt24Qt9pGwseFdTRQLYbcCST2+YvcgZUjlh3fLBNkXDMKiDqFGxLhw5aCoybc
-	 JVpuhqDEYXQQwx7x1OysTWYaeUvsBrMsXD5hUcqr4sE5/SZAvHlA1nMpcI3KUOlq0A
-	 XgaX0xiDtxZ4g==
-Subject:
- Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU re-entrancy
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- victor@mojatatu.com, sashiko-bot@kernel.org
-Date: Mon, 14 Dec 2026 09:20:22 +0000
-Message-ID: <179724002276.3136.13136276041353052247@kernel.org>
-In-Reply-To: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C58A606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C58A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86445368e48so2107716a34.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 01:20:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797240028; x=1797844828;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qWhV8Ttlqfwm5INStelbaD5bkuIeuoVkOvnlSw/jykk=;
+        b=fNC7va4wbeuPb3lWBq9w9nWH0S6i7+3uEi4rGY7ugpZfT7mb483LBqh1OdoepL3d0/
+         hAm+x15Boki0GjCtAQE3PTdIcn3mXcpU3Vhi5pBo4vlBvrPKyaSehcj3MW0SqwLNWT8b
+         +Gk1VZqYH+zdbEQLTPOfvhT+j8EiVKp1LoqHUUBVphdQVJg+cRiYI85/AwZecNPhOu3a
+         VifpRZcaZjn8rKkYZgRVIrYwxdnrq9pxeka4gqhA2RTS3KAuy3SPuwgTxd2CREiuoWZH
+         VBhqD4GYz8HCUL22d6dDcH0DzctimSnYbwZEAZKFnSWfw3m80i/+pK8qqKDONEaaBgwt
+         Xd9w==
+X-Forwarded-Encrypted: i=1; AL+hErEw0CIYbnBXO4tc1tGlH4pwYI3HWjMXnUbEVJIsUomzLerNXtT+Xg8outaMjxjtauUK12QJ8zk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sL5hzxUuWe71XzCbEj5wVcbQTgIPOVqwHmb9gNQ+6zlX8SfO1
+	iyosGWRLt9EcMoxyT4V0Y+bWwZDTzDohToN+6G7qSZLKajN2BGnZVE9m8W+p8FMmz3Pgm0vPxp9
+	r0lttM8rr75BiM09XcncVxj4eNHGfMa/s6fVPR4+Bbusyj/CSPgK/f3nqXFk=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,136 +58,240 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6820:1520:b0:70b:8cd5:8925 with SMTP id
+ 006d021491bc7-71c5b34d7a3mr4889284eaf.12.1797240028732; Mon, 14 Dec 2026
+ 01:20:28 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:20:28 -0800
+In-Reply-To: <20261207085338.217146-1-dmantipov@yandex.ru>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b1fb4dc.c93f39fe.28201d.0060.GAE@google.com>
+Subject: [syzbot ci] Re: wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+From: syzbot ci <syzbot+ci41bdc2db195c0768@syzkaller.appspotmail.com>
+To: dmantipov@yandex.ru, hqjagain@gmail.com, kvalo@kernel.org, 
+	linux-wireless@vger.kernel.org, lvc-project@linuxtesting.org, 
+	navid.emamdoost@gmail.com, stable@vger.kernel.org, toke@toke.dk
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+syzbot ci has tested the following series
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+[v1] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+https://lore.kernel.org/all/20261207085338.217146-1-dmantipov@yandex.ru
+* [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+and found the following issue:
+KASAN: slab-use-after-free Write in sk_skb_reason_drop
 
-- [High] On PREEMPT_RT, net/sched/sch_frag.c:sch_fragment() can still
-  deadlock.
+Full report is available here:
+https://ci.syzbot.org/series/151b89cd-5d61-46cf-a43f-dfc8d381cc30
 
---
+***
 
-net/sched: sch_frag: guard against same-CPU re-entrancy
+KASAN: slab-use-after-free Write in sk_skb_reason_drop
 
-The patch records the task that owns the per-CPU sch_frag_data_storage in
-a new owner field. When the owner calls sch_fragment() again, the call
-skips the bh_lock and saves and restores the per-CPU state around its
-own fragmentation. Calls from other tasks still take bh_lock as before.
+tree:      wireless-next
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next.git
+base:      9bdf19a2c2479b79c9d11a5390d793f57287cd12
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/b818fce5-f66a-410b-bb6d-210bce28344d/config
+syz repro: https://ci.syzbot.org/findings/193e88c3-0a71-46be-ab01-f5aa6eabb51f/syz_repro
 
-Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
-Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezhang@tencent.com
+==================================================================
+BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
+BUG: KASAN: slab-use-after-free in atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
+BUG: KASAN: slab-use-after-free in __refcount_sub_and_test include/linux/refcount.h:389 [inline]
+BUG: KASAN: slab-use-after-free in __refcount_dec_and_test include/linux/refcount.h:432 [inline]
+BUG: KASAN: slab-use-after-free in refcount_dec_and_test include/linux/refcount.h:450 [inline]
+BUG: KASAN: slab-use-after-free in skb_unref include/linux/skbuff.h:1306 [inline]
+BUG: KASAN: slab-use-after-free in __sk_skb_reason_drop net/core/skbuff.c:1233 [inline]
+BUG: KASAN: slab-use-after-free in sk_skb_reason_drop+0x37/0x110 net/core/skbuff.c:1262
+Write of size 4 at addr ffff88817b069a64 by task kworker/1:0/25
 
-> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
-> index 75ee527509196..31590401ecb31 100644
-> --- a/net/sched/sch_frag.c
-> +++ b/net/sched/sch_frag.c
+CPU: 1 UID: 0 PID: 25 Comm: kworker/1:0 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Workqueue: events request_firmware_work_func
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ check_region_inline mm/kasan/generic.c:-1 [inline]
+ kasan_check_range+0x264/0x2c0 mm/kasan/generic.c:200
+ instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
+ atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
+ __refcount_sub_and_test include/linux/refcount.h:389 [inline]
+ __refcount_dec_and_test include/linux/refcount.h:432 [inline]
+ refcount_dec_and_test include/linux/refcount.h:450 [inline]
+ skb_unref include/linux/skbuff.h:1306 [inline]
+ __sk_skb_reason_drop net/core/skbuff.c:1233 [inline]
+ sk_skb_reason_drop+0x37/0x110 net/core/skbuff.c:1262
+ kfree_skb_reason include/linux/skbuff.h:1337 [inline]
+ kfree_skb include/linux/skbuff.h:1346 [inline]
+ ath9k_wmi_cmd+0x34b/0x590 drivers/net/wireless/ath/ath9k/wmi.c:366
+ ath9k_regread+0xe7/0x160 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
+ ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:288 [inline]
+ __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:573 [inline]
+ ath9k_hw_init+0x4c4/0x2210 drivers/net/wireless/ath/ath9k/hw.c:701
+ ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
+ ath9k_init_device drivers/net/wireless/ath/ath9k/htc_drv_init.c:839 [inline]
+ ath9k_htc_probe_device+0xb66/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:966
+ ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
+ ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
+ request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
 
-[ ... ]
+Allocated by task 25:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x34f/0x600 mm/slub.c:5105
+ __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
+ alloc_skb include/linux/skbuff.h:1398 [inline]
+ ath9k_wmi_cmd+0xb8/0x590 drivers/net/wireless/ath/ath9k/wmi.c:329
+ ath9k_regread+0xe7/0x160 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
+ ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:288 [inline]
+ __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:573 [inline]
+ ath9k_hw_init+0x4c4/0x2210 drivers/net/wireless/ath/ath9k/hw.c:701
+ ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
+ ath9k_init_device drivers/net/wireless/ath/ath9k/htc_drv_init.c:839 [inline]
+ ath9k_htc_probe_device+0xb66/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:966
+ ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
+ ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
+ request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-> @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
->  
->  	if (skb_protocol(skb, true) == htons(ETH_P_IP)) {
->  		struct rtable sch_frag_rt = { 0 };
-> +		struct sch_frag_data *data;
-> +		struct sch_frag_data saved;
->  		unsigned long orig_dst;
-> +		bool nested;
-> +
-> +		data = this_cpu_ptr(&sch_frag_data_storage);
-> +		nested = READ_ONCE(data->owner) == current;
-> +		if (!nested) {
-> +			__local_lock_nested_bh(&data->bh_lock);
-> +			data = this_cpu_ptr(&sch_frag_data_storage);
-> +			WRITE_ONCE(data->owner, current);
-> +		}
->  
-> -		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
-> +		sch_frag_copy_state(&saved, data);
->  		sch_frag_prepare_frag(skb, xmit);
->  		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
->  			 DST_OBSOLETE_NONE, DST_NOCOUNT);
-> @@ -111,13 +136,28 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
->  		IPCB(skb)->frag_max_size = mru;
->  
->  		ret = ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+Freed by task 0:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kmem_cache_free+0x184/0x660 mm/slub.c:6764
+ hif_usb_regout_cb+0x10b/0x180 drivers/net/wireless/ath/ath9k/hif_usb.c:89
+ __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
+ dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
+ __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
+ __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2136
+ hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2153
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
+ irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
+ sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
 
-[Severity: High]
+The buggy address belongs to the object at ffff88817b069980
+ which belongs to the cache skbuff_head_cache of size 240
+The buggy address is located 228 bytes inside of
+ freed 240-byte region [ffff88817b069980, ffff88817b069a70)
 
-The commit message says:
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x17b068
+head: order:1 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x57ff00000000040(head|node=1|zone=2|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 057ff00000000040 ffff888160418c80 dead000000000122 0000000000000000
+raw: 0000000000000000 0000000200150015 00000000f5000000 0000000000000000
+head: 057ff00000000040 ffff888160418c80 dead000000000122 0000000000000000
+head: 0000000000000000 0000000200150015 00000000f5000000 0000000000000000
+head: 057ff00000000001 ffffffffffffff81 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000002
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 1, migratetype Unmovable, gfp_mask 0xf2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_MEMALLOC|__GFP_COMP|__GFP_NOMEMALLOC), pid 0, tgid 0 (swapper/1), ts 72210773712
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1873
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1881
+ get_page_from_freelist+0x22a1/0x22e0 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3499
+ new_slab mm/slub.c:3550 [inline]
+ refill_objects+0x2d5/0x350 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x2c8/0x6c0 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ kmem_cache_alloc_node_noprof+0x432/0x600 mm/slub.c:5105
+ __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
+ __netdev_alloc_skb+0xc2/0x820 net/core/skbuff.c:799
+ netdev_alloc_skb include/linux/skbuff.h:3532 [inline]
+ dev_alloc_skb include/linux/skbuff.h:3545 [inline]
+ __ieee80211_beacon_get+0xcfd/0x1920 net/mac80211/tx.c:5955
+ ieee80211_beacon_get_tim+0xbd/0x2c0 net/mac80211/tx.c:6077
+ ieee80211_beacon_get include/net/mac80211.h:5954 [inline]
+ mac80211_hwsim_beacon_tx+0x378/0x820 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2512
+ __iterate_interfaces+0x2af/0x5a0 net/mac80211/util.c:774
+ ieee80211_iterate_active_interfaces_atomic+0xdb/0x180 net/mac80211/util.c:810
+ mac80211_hwsim_beacon+0xaf/0x240 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2548
+page last free pid 1311 tgid 1311 ts 71923319346 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1415 [inline]
+ __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2971
+ __slab_free+0x269/0x2c0 mm/slub.c:5926
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_noprof+0x302/0x710 mm/slub.c:5556
+ _kmalloc_noprof include/linux/slab.h:995 [inline]
+ usb_alloc_urb+0x46/0x150 drivers/usb/core/urb.c:75
+ hif_usb_send_regout drivers/net/wireless/ath/ath9k/hif_usb.c:107 [inline]
+ hif_usb_send+0x104/0xb70 drivers/net/wireless/ath/ath9k/hif_usb.c:474
+ htc_issue_send drivers/net/wireless/ath/ath9k/htc_hst.c:35 [inline]
+ htc_connect_service+0xab4/0x1280 drivers/net/wireless/ath/ath9k/htc_hst.c:286
+ ath9k_wmi_connect+0xf8/0x1d0 drivers/net/wireless/ath/ath9k/wmi.c:280
+ ath9k_init_htc_services+0xe3/0x680 drivers/net/wireless/ath/ath9k/htc_drv_init.c:146
+ ath9k_htc_probe_device+0x298/0x2370 drivers/net/wireless/ath/ath9k/htc_drv_init.c:962
+ ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
+ ath9k_hif_usb_firmware_cb+0x214/0x4b0 drivers/net/wireless/ath/ath9k/hif_usb.c:1255
+ request_firmware_work_func+0xf7/0x2d0 drivers/base/firmware_loader/main.c:1164
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
 
-  "A call from a different task is not the owner: it waits for the lock
-  and works on its own state"
+Memory state around the buggy address:
+ ffff88817b069900: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff88817b069980: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff88817b069a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fc fc
+                                                       ^
+ ffff88817b069a80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff88817b069b00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
 
-On PREEMPT_RT, can this wait between two tasks still deadlock against a
-qdisc root_lock on the same CPU? The question applies to both the IPv4
-branch and the IPv6 ip6_fragment() branch.
 
-The owner holds bh_lock across ip_do_fragment(), and the xmit callback
-takes the root_lock of the redirect target:
+***
 
-sch_fragment()
-  __local_lock_nested_bh(&data->bh_lock)
-  ip_do_fragment()
-    sch_frag_xmit()
-      data->xmit() == dev_queue_xmit()
-        __dev_xmit_skb()
-          spin_lock(root_lock);
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
-The reverse order happens when a classful qdisc such as HTB or prio runs
-its filters under root_lock, and one of those filters is action ct
-followed by action mirred egress redirect:
-
-__dev_xmit_skb()
-  spin_lock(root_lock);
-  dev_qdisc_enqueue()
-    ... tcf_mirred_forward()
-      tcf_dev_queue_xmit()
-        sch_frag_xmit_hook()
-          sch_fragment()
-            __local_lock_nested_bh(&data->bh_lock)
-
-On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK,
-__local_bh_disable_ip() only calls migrate_disable(). That allows two
-tasks on CPU0 to interleave like this:
-
-Task A (CPU0)
-  sch_fragment(): takes bh_lock, owner = A
-  ip_do_fragment() -> dev_queue_xmit(dev2)
-  <preempted before spin_lock(root_lock)>
-
-Task B (CPU0)
-  __dev_xmit_skb(dev2): defer_list empty, takes root_lock
-  llist_del_all(&q->defer_list)
-  dev_qdisc_enqueue() -> act_ct -> mirred -> sch_fragment()
-  owner == A != current, so B blocks on bh_lock
-
-Task A resumes
-  try_cmpxchg() sees first_n == NULL because B emptied defer_list
-  spin_lock(root_lock) blocks on B
-
-Would A and B then wait on each other with no way out? After that,
-every later sch_fragment() on CPU0 and every transmit through the dev2
-qdisc would hang as well.
-
-The owner check covers a task re-entering itself. The per-CPU lock is
-still held across a transmit path that can take other locks.
-
-On non-RT kernels with CONFIG_DEBUG_LOCK_ALLOC, wouldn't these two
-orders (bh_lock -> root_lock and root_lock -> bh_lock) also produce a
-lockdep circular dependency report?
-
-Could the per-CPU lock be kept out of the xmit callback entirely, instead
-of adding the owner check on top of it?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v2.r0.20261210030600-1%40mojatatu.com
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
