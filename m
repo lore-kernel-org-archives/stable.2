@@ -1,94 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227348;
-	b=LOFHAY9FYKwa4FJYeQaEpDD2oWrGCBrvD31xuzTx/jFQf61U+JFEQ4FP14D/csPm+/Ru
-	 aU7lH3+8uGH935C4JKJV5sS3KEU0NSpfNA6ygUbt70L+Z3TYEM83weNjbtsC+ojcHsAAG
-	 ne2/yPVd2bZ+0kWoUWou73HnQCrbdsC/2gJaX9LCdws5gu/yE8n0dq3ndPvovfLVlLjZA
-	 YbdnGXVqKrILa/B+ZHWQSp6CcrdL29OFbBn5jzpEhbAcRCBcsAqTbTLxgcjb8Dw7YEAcW
-	 yneoHIaLuy1/qKM3sQ8M+vpNnBMtBnCEBWmJIq76k6S+GKttMMIYTWUfFNOQlH9sLXQ==
+	t=1797227448;
+	b=cPN6oWaOFRs76259HptKZMybI3H3CO0kj4M/bCYPHcl8+OGziO6AUHM0tc4cJtPzoZZK
+	 Am1yod0bt8zQO86XAJpK/ZOG0dWPh1/KU+k3FgKWL452EiGJe2aKbTfiuqsfkaJA4xME9
+	 vELMsUUoUUg/yGwdRPi6a29Ai5PLftdtsUVUKD8Exc4E3Jdwaugw/ZInB4hZan5nsEpjy
+	 IqGtTvnaO3P06crRjcyPkM4fNASH5ebafpYnHQvMlq4AiUaOu2TDbKjq5qUVzfux7PmLL
+	 8WZuElhDypjLz5qvf654w5QjT9pY2D6dGQzO0nGCSmOxsJVLSxU/bldDC3WooZVx+lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227348;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/ZouGIoOuV38aWtG4EJZ0S3Z/fAokVZf+0clej1mrG8=;
-	b=kOEQMp5bnZdXhw6X7q0bzAYTtq/9AUcuPbgh9eGC2WoFKCvuBompqwrCAWpLXAeUSjlC
-	 HgJ0TUdLLov/VtqUuLpCIsRJxLckS/jK5lV7AU9NNzLSt7ML4omkO5aMCvss83qaYVJw/
-	 wyAk5XEnDXi508VnjxEn9w0z377Dr2QX7hn0WJgFOnU9DpP2CS30iGl9b9+quqj8Rn/Gw
-	 /Qy8cxBJ/vdav8Uz6iiRLDuPgz14nnSFr3F9ihzuP2n5V687W4BfMWeIPS1D+kWnqiQqv
-	 L2SbLUh5b7/pN3Pg8Zsp4pBo11Bb7r1mze5P5ktv23jL8UQMuxBXEWOFWIciLq8A2WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227448;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ph93Dx0RiOhMn7yJGLfpEz8Pl/9DUUdmPN0CcoBJUkc=;
+	b=Nq5AdJFXzQ8noGaLfNwVyJDBAUFnrsIS/VtJ2TMPFhPUKwAazLOK1JqN5CoONTz7g6Vd
+	 7n4nH96S0WW3/ll4vnOFkPEzz6INOQVTO4BMLUpn13fZX/8F1VLYa6Qio5Co9NovMcUXV
+	 pm0Eo5rJZgrjcftazSQT82CKmTIJurrTpNYdrxlKhxWTqmINYVv0SUxPt+Af1Lh6/11M3
+	 RxdSpL7KV8IdYYP4z4AQlDJUsboHxHBfi7n1F/8+outi+Xt3YHl9DuwdrCz0QiKA9W4jE
+	 98S01CkOnF1LHhw/fmyOishvmXjgbU3heBFTb6pCUX1BVZDF1fRCQ1DDq1v+7mMjz9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFl5qgk6;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=aeFF75aO;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A61606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:49:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A61606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4954A606A31D;
+	Mon, 14 Dec 2026 05:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4954A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TFl5qgk6
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389f28bd89eso271815eec.3
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:49:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797227348; x=1797832148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/ZouGIoOuV38aWtG4EJZ0S3Z/fAokVZf+0clej1mrG8=;
-        b=TFl5qgk6iNLjmokKZoskeuD+Aor49I0EoAIAUbrPimpgg61WAOXl9oW6fTHn22tUso
-         ALHoyHlp/cHEvjLcpIRE+O4QaAIdxxJjEja4ydUVRAQe2t5NA54oMUU9dteoxGJn6CrM
-         4MLsaHq8NZ0rlnEvqUQ2sDc0Q9A8fQf0ByY0jJ+3/7BcL6/F1IjeWvA7OMQthkweF1EI
-         UTVLWn22Tq87Qh3ZGQ5oDAGI+VeTjkzyUZgBruXNa9OvM9uKRWTIYEOmip4HA43sBcPm
-         TLoISiZlvDlvm8zs1ytCLC2DTeHEVWA3d9G2do1a81ZU/tksyGm97XsgW/NT3uZ71Q+N
-         XnjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797227348; x=1797832148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ZouGIoOuV38aWtG4EJZ0S3Z/fAokVZf+0clej1mrG8=;
-        b=f4JIOA8iLJ6zHKuVod975dgsLdO9Fg9VK+hpMf4Plu0+62BuJ3n0MdXC6n7Ph5TVik
-         bVh3HYKGIafDe2YuEaPW6T8KOMnfCg4uqaA42h9nABINaYbiyyvJNOnBbFTraYcxIb85
-         njNOHGuzmU7GBd2JUwl/Qcpkq1bGWH/tz19rcZpii2guTvjZgGnpo09PuPj5wuB7LH2l
-         tjkHh7dIJ4CLMKuvSIWnXb9Asju/ClDv8LcNgTMHYFQnt9KAS8Ox4xWqME+MNB+ENUqi
-         M2bOCkRJCtetNVVlELG5Hd3Uuc+kJYakvsfS0kXUrmMdzHrHrIP61oZJsgL5/yo8W31L
-         z0/w==
-X-Forwarded-Encrypted: i=1; AL+hErEZRWHimrejb1TNR2ZIJqdMEhKNQCul/Z7RqznP74Dbbc/MEyBTtulFPZ+j4bIdzViryeTBWC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxLuRb/InqV00YMM5vT8XOwEk+ocKarTnbDS+h90lbLiDC9xdy
-	VoC88YYWE0RPnk0fh0lFxu4C0YTBF+VErvngz1Q1krzEuvZy7IJ+VRp6
-X-Gm-Gg: AZFdTZeJA8pVfY3fM3+iVSgGuF4zJOs0f4JwkojL4WMRiug1bxI/V9WzHD8l56Wt/f7
-	aPh22dWu4BtobFqKO7VJwNDKuixW/2Ko0CeZVtzL8CanEZrBPneVAU0b1JCeoq2luemi54YvZEh
-	BnT2c9EOIcKfYfnPi80UUgaz5/1GSwfTD2JGdJl8JbqxglPJCbi1/+b4eAQUMAJe7OTUXTF5h7Z
-	b+yuk8TpmLy4CMCYYARB7xWiWd+L50A6YfOpNusCiFnXrmZuWCYwpjRB/G4awMqlmI3XVZ8ZgWR
-	oYoBR8lDEHXAbt8O2zaKypdZ2/3J4GaXUZGO6YgoesWi38aJK1iSat9n7e0bw29YyiqDI4lqLx4
-	fSyavdsnNTAUGy8soCabFD3v6kgHeq19cc7/dsTzRaXHNGoMWgF+C2QwWRA7nghPHgnknWwscH6
-	qiGYViTIjGNHghrc15bxJWU1YtVXQSKGvq7MtAm0P/X0FWZ1Foo4S8Nnd8QCS+0O/81yktuCeI+
-	e4vfHF/DkczYdQbgXWUdw7aupIJujO3NKusNsaDNoHF4fp7bferMT7hCvFf1DHwowYs+pM0XEmo
-	tsQwSYBd8Q8Cf6uMFkq/5BdtOO0DocBsU2TWN1deK+Fvg8VaHpUxnQ==
-X-Received: by 2002:a05:693c:4018:b0:384:a0cb:a6d0 with SMTP id 5a478bee46e88-389f481710amr8774082eec.1.1797227347595;
-        Sun, 13 Dec 2026 21:49:07 -0800 (PST)
-Received: from tdesktop ([2401:4900:1c54:6b29:7656:3cff:fe86:aa33])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm22504156eec.24.2026.12.13.21.49.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:49:07 -0800 (PST)
-From: T Saha <tsaha231003@gmail.com>
-To: gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	T Saha <tsaha231003@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] USB: quirks: add USB_QUIRK_DISCONNECT_SUSPEND for YSPRINGTECH mouse
-Date: Mon, 14 Dec 2026 11:18:37 +0530
-Message-ID: <20261214054837.25070-1-tsaha231003@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CANywZH2Rixcpj_42MNGjo_QvwOZRXfoT=g2xKQSJ7TsVDzYwqQ@mail.gmail.com>
-References: <CANywZH2Rixcpj_42MNGjo_QvwOZRXfoT=g2xKQSJ7TsVDzYwqQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=aeFF75aO
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70cc63a69;
+	Mon, 14 Dec 2026 13:50:42 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: bhelgaas@google.com
+Cc: linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	runyu.xiao@seu.edu.cn,
+	jianhao.xu@seu.edu.cn,
+	stable@vger.kernel.org,
+	Ziwen Wang <ziwenwang@seu.edu.cn>
+Subject: [PATCH] PCI: shpchp: Fix poll timer teardown and cleanup ordering
+Date: Mon, 14 Dec 2026 14:50:35 +0900
+Message-Id: <20261214055035.643728-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,34 +58,165 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2731a701f03a1kunmb7ac207718666f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0JPVh9NGEJCTEsfHx0aTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=aeFF75aOekGjbBzGfcEQ7neEft9Ijd7pbLdG0/hOHO1zG/cNjEMzIYPrzDFkYFKlV0iC8T7yZMoqjMMIH6N8T+k3JMbfMHbsHJewO8J9U4woHlompKFW7mkck0PKW0LjGNV1asRdtDqYguS/sJ/UaBMdlLck+fRJX4nXOgwZjp4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=ph93Dx0RiOhMn7yJGLfpEz8Pl/9DUUdmPN0CcoBJUkc=;
+	h=date:mime-version:subject:message-id:from;
 
-The YSPRINGTECH USB OPTICAL MOUSE (10c4:0005) causes the AMD 400-series
-PTXH xHCI controller (1022:43d5) to abort S3 suspend with -EBUSY (-16)
-when ACPI wakeup is enabled on the controller.
+When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
+calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
+start_int_poll_timer() -> add_timer().  However, shpchp_release_ctlr()
+cancels the timer with asynchronous timer_delete(), which neither waits
+for an in-flight callback on another CPU nor prevents rearming before
+iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
+error paths.
 
-Adding USB_QUIRK_DISCONNECT_SUSPEND resolves the suspend failure and
-allows the device to re-enumerate cleanly on resume.
+In addition, shpchp_release_ctlr() calls cleanup_slots(ctrl) before
+stopping the poll timer or freeing the IRQ (and shpc_probe() also calls
+cleanup_slots(ctrl) before shpchp_release_ctlr() on the sysfs creation
+error path).  A concurrent poll callback or interrupt can therefore
+traverse ctrl->slot_list and access freed slots or destroyed workqueues.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: T Saha <tsaha231003@gmail.com>
+Finally, shpchp_poll_mode is a 0644 writable module parameter; changing
+it between shpc_init() and shpchp_release_ctlr() causes teardown to skip
+poll_timer deletion or run it on an uninitialized timer while leaking or
+falsely freeing the IRQ.
+
+Snapshot ctrl->poll_mode in shpc_init(), use timer_shutdown_sync() to
+synchronously stop and permanently prevent rearming of ctrl->poll_timer,
+move cleanup_slots(ctrl) after stopping the timer or IRQ in
+shpchp_release_ctlr(), and drop the premature err_cleanup_slots step in
+shpc_probe().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org # v6.2+
+Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
+Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Assisted-by: LLM
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/usb/core/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pci/hotplug/shpchp.h      |  1 +
+ drivers/pci/hotplug/shpchp_core.c |  4 +---
+ drivers/pci/hotplug/shpchp_hpc.c  | 22 ++++++++++++----------
+ 3 files changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 90a791268..d6cca6e72 100644
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -501,6 +501,9 @@ static const struct usb_device_id usb_quirk_list[] = {
- 	/* Sony Xperia XZ1 Compact (lilac) smartphone in fastboot mode */
- 	{ USB_DEVICE(0x0fce, 0x0dde), .driver_info = USB_QUIRK_NO_LPM },
+diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
+index a425530e0939..cc5fcbd8df4f 100644
+--- a/drivers/pci/hotplug/shpchp.h
++++ b/drivers/pci/hotplug/shpchp.h
+@@ -86,6 +86,7 @@ struct controller {
+ 	unsigned long mmio_size;
+ 	void __iomem *creg;
+ 	struct timer_list poll_timer;
++	bool poll_mode;
+ };
  
-+	/* YSPRINGTECH USB OPTICAL MOUSE */
-+	{ USB_DEVICE(0x10c4, 0x0005), .driver_info = USB_QUIRK_DISCONNECT_SUSPEND },
+ /* Define AMD SHPC ID  */
+diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
+index 8d6f8eea599d..35827be09c8e 100644
+--- a/drivers/pci/hotplug/shpchp_core.c
++++ b/drivers/pci/hotplug/shpchp_core.c
+@@ -282,13 +282,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	rc = shpchp_create_ctrl_files(ctrl);
+ 	if (rc)
+-		goto err_cleanup_slots;
++		goto err_out_release_ctlr;
+ 
+ 	pdev->shpc_managed = 1;
+ 	return 0;
+ 
+-err_cleanup_slots:
+-	cleanup_slots(ctrl);
+ err_out_release_ctlr:
+ 	shpchp_release_ctlr(ctrl);
+ err_out_free_ctrl:
+diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
+index 183bf43510a1..33f44c318a75 100644
+--- a/drivers/pci/hotplug/shpchp_hpc.c
++++ b/drivers/pci/hotplug/shpchp_hpc.c
+@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
+ 	unsigned long timeout = msecs_to_jiffies(1000);
+ 	int rc;
+ 
+-	if (shpchp_poll_mode)
++	if (ctrl->poll_mode)
+ 		rc = shpc_poll_ctrl_busy(ctrl);
+ 	else
+ 		rc = wait_event_interruptible_timeout(ctrl->queue,
+@@ -552,8 +552,6 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
+ 	}
+ 
+-	cleanup_slots(ctrl);
+-
+ 	/*
+ 	 * Mask SERR and System Interrupt generation
+ 	 */
+@@ -563,13 +561,15 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
+ 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
+ 
+-	if (shpchp_poll_mode)
+-		timer_delete(&ctrl->poll_timer);
+-	else {
++	if (ctrl->poll_mode) {
++		timer_shutdown_sync(&ctrl->poll_timer);
++	} else {
+ 		free_irq(ctrl->pci_dev->irq, ctrl);
+ 		pci_disable_msi(ctrl->pci_dev);
+ 	}
+ 
++	cleanup_slots(ctrl);
 +
- 	/* Action Semiconductor flash disk */
- 	{ USB_DEVICE(0x10d6, 0x2200), .driver_info =
- 			USB_QUIRK_STRING_FETCH_255 },
+ 	iounmap(ctrl->creg);
+ 	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
+ }
+@@ -759,7 +759,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 
+ 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
+ 
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/*
+ 		 * Mask Global Interrupt Mask - see implementation
+ 		 * note on p. 139 of SHPC spec rev 1.0
+@@ -815,7 +815,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+  out:
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask Global Interrupt Mask */
+ 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
+@@ -987,7 +987,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+ 
+-	if (shpchp_poll_mode) {
++	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
++
++	if (ctrl->poll_mode) {
+ 		/* Install interrupt polling timer. Start with 10 sec delay */
+ 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
+ 		start_int_poll_timer(ctrl, 10);
+@@ -1028,7 +1030,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask all general input interrupts and SERR */
+ 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
 -- 
-2.53.0
+2.55.0
 
