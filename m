@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253792;
-	b=AF4i/ShOvqVKxCQi/ovLnlD6JvoZKWVT7E8erP56UYUTjt60exY2FX6rUD0LNyoBpNaI
-	 bqK0oYRz622/vYdjBsmptS7Ty5F8tZprcOsK/PqQuaC2tL64dtPpQviVA/p0aK3BwAFp5
-	 G+Lms7bMHaT+jP21fV8K1zjUVqxB6QixRM2EAIGN+VUDXzgrvPp/pwsSgBYFMlmQRB5DN
-	 fhXyZ0YP0HL7C1F1Tmt8qL/7896yddhR3PhvqgRTE+KlL34mZCou2dS7frFxFzoKoF/Vw
-	 qLzUqOw0RU3QQhGc6tej0vq9enFVnEQ6qEYe1yc+z2l/zbuBpJtFIuc3BZDACI8yW6g==
+	t=1797253828;
+	b=bAhMTGd3aPfVwxQHGZoK6RuMKJRGZQ+Flq10BlT/tsLVyxZJDlsGAyodN1pD20u3c6Wt
+	 FZYBFPzvhArU31ZBhtN+3B65hgStv4ak8iBv9V/nPU0h5v/YFempI00spYit80QuiBHgb
+	 NBjSj6KwInhEdLahiPR1Ze/YPmjoj7UM4tmyNcfocz/ZaXsqCF8Nx+U0tBvAYa0lzk5dm
+	 Be3BzKdDV64D+JGwRTvX4zzFBjzB8QjQo/NGE2AnjZ0nbGT68FUn4ckQbiMzfym7jwOX5
+	 PcR4NgowUXXvijsjc5d8EfaFE0nCn7xL3Ux4HBIwfLNefCP9E36O6ZHJyL126T/pWxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253792;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
-	b=Xbru1Dy+RwHgiyTSziDUcxcdGPuhR4kWrkcQQqcJ5EDZJcEWTET6Kay+lFW2B70g3TxC
-	 6A1HnLRKrGAqwRsDhBXmNqrQ6gZy2bqr1wqDT18GjAj+FUHV8uTbUQk6qIY2+wOC5ULmm
-	 ltM5cZT8VpaqczFbHwK1xqAnYhotKBl5ga9/evIMcGpyXVS4lWvk57gmc03W3z0nERRXH
-	 BLxjuWW52XNo3iW3SqLXJGN5Zh/FiSRYrUUnq0ypJlJv9DlBSi3Af8GtuXvKFs9HuOOqd
-	 53sd7Erb6Wfex+FfucuUEMmllW8B43RZh0TMj4vwfELKYBw0ZmxRz8S2myegJt0JZFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253828;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Eyo04ciubWkTER7Jqry/eNs2Bi3uN5criUDvlSKnepA=;
+	b=Uus2oLETVT5775V0wvneQWlu0wUNxjcbktY6g1dHwfKg0tsBPgCTTysqtfpGG4ls30JG
+	 aYsK7DI9P6Apbz4thrrP24VuFpGSi4q4K+hn0fu4czFiMTyzU1qaDCmWLnIupg1x3rG95
+	 gMdmX4kjxLpTo3oiHnIv/On3UlUG0zQ1UPT/ZpfAHDpGxfNew4pZPHczvuZGsOEJAFPWm
+	 GYHW7pm6CEjeRExdSACCSBUPDvpXgUdAyVVzZeK9FmQZAx+3Pe3lJVIEwyzezzlF/2GWq
+	 atr/W3Kb8I/IaDNFOAaatXdIa96dTe3Xz6a4u7f/PSzTkw8bs7MrT3mPrBOWR0cVnAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwEVQtLH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B1606A31D;
-	Mon, 14 Dec 2026 13:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25B1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EFF606A31D;
+	Mon, 14 Dec 2026 13:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797253792; x=1828789792;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
-  b=WFd6A31IaJeZeAJJ/pLjPEsrPLITWnP2mYLDGRQNOr2LzXgZk5f1iCK1
-   pWsEe9yo4DTG83t7jqwZGjE+Xgu92bNWMni9F6DRGmIodCpWBHpLVR10E
-   b88zXswkSoatSUg+/uQ+HAidsCdiGP7viDWcixMevYM8yew2FU025y9Nv
-   WaU5glkRZ08kvUAK6JhBCfamGDKyIz49IhkSfxnJYWuTSpa3amQVGgc0d
-   5GmdHHhNQ190Xk75UL2la/0ehfictZDPXKVRkvBY1AUzEaUR5iUlrDV9k
-   ubuBVbMj7vJWVE0uehW3qV8SWvJg4I3oCzEo0Bg7HqeRLN8mXbMyRCrHH
-   Q==;
-X-CSE-ConnectionGUID: 0/wdb4UXTp+7xM3HZ9JLVQ==
-X-CSE-MsgGUID: J73EaIEERtyW8wW1Vwcf4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6392874"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6392874"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:52 -0800
-X-CSE-ConnectionGUID: kLvOoivlRnqq1yCxxPPPaw==
-X-CSE-MsgGUID: 5IlJLEpqSIGCjEvcWXMZOg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16836971"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:48 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Hans de Goede <hansg@kernel.org>, Hyunjung Ko <hj351016@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261116122001.3096223-1-hj351016@gmail.com>
-References: <20261116122001.3096223-1-hj351016@gmail.com>
-Subject: Re: [PATCH v3] platform/x86:
- lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
-Message-Id: <179725378344.11961.8601169788727739000.b4-ty@b4>
-Date: Mon, 14 Dec 2026 15:09:43 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwEVQtLH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B90B1F00936;
+	Mon, 14 Dec 2026 13:10:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797253828;
+	bh=Eyo04ciubWkTER7Jqry/eNs2Bi3uN5criUDvlSKnepA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dwEVQtLHYX/RmcQNgtjAyOk8I+InUQfdg7JqZIKK7HbHgx6KgMmCm8igcmcbT8NCY
+	 +WZ7MlMWEHv0xmfCx3pNVRr5CcHxIQ1VbvzsYI+mvQ77EuLP4yFUCDc0ApbHipId5L
+	 Rl7/aFhsFqtVtg/8YszASp78h8hm547lAaSg4Njdf0QoiTITlElg1MxY2nCjwD98mO
+	 iLi0QIq17Nj3+NDQKp4Rw2+CjPLf35ZQQ1dvj0u01/nSOjtFsv/d11UvstEvUsqCAt
+	 3DrhH7fQhVZ5wHYHjMYVqcQ/vj37Ne8VZuf07I413rxWKyAsXUQlXWr+eD1rhflC37
+	 06UbUlG56ROIw==
+Date: Mon, 14 Dec 2026 13:10:23 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Jin Park <jinyoungp@nvidia.com>,
+	Samuel Ortiz <sameo@linux.intel.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
+ device
+Message-ID: <5d99104c-6a47-436f-afde-7a0aa2180de6@sirena.org.uk>
+References: <20261213175227.3606620-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,35 +61,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="c8rrHGxbcomfui3m"
+Content-Disposition: inline
+In-Reply-To: <20261213175227.3606620-1-lee@kernel.org>
+X-Cookie: You buttered your bread, now lie in it.
 
-On Mon, 16 Nov 2026 21:20:01 +0900, Hyunjung Ko wrote:
 
-> fc->work is scheduled from the extcon notifier callback
-> yt2_1380_fc_extcon_evt() (and once from probe), but it is never cancelled.
-> The containing struct yt2_1380_fc and the extcon notifier are both
-> device-managed on the serdev device, and the serdev driver has no
-> ->remove callback, so teardown happens entirely via devres unwinding
-> when yt2_1380_fc_pdev_remove() calls serdev_device_remove().
-> 
-> [...]
+--c8rrHGxbcomfui3m
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+On Sun, Dec 13, 2026 at 05:52:16PM +0000, Lee Jones wrote:
+> aat2870_get_regulator() returns a pointer into the static global
+> aat2870_regulators array and mutates its fields in place, after which
+> aat2870_regulator_probe() stores the parent MFD pointer into that shared
+> entry.  Probing a second AAT2870 device overwrites the first device's
+> state and leads to misrouted operations or use-after-free on removal.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+None of these are v3, they're a set of new serieses that were split out
+of another series.
 
-The list of commits applied:
-[1/1] platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
-      commit: 713a34594e22c8078d64dd9267c5577eacb30fd5
+--c8rrHGxbcomfui3m
+Content-Type: application/pgp-signature; name="signature.asc"
 
---
- i.
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsf6r8ACgkQJNaLcl1U
+h9AjIgf8C4ztA8mpR4sYhohvNXGwj0mimigZPHwupwL6Bk+rZwYSt1EitPDq1GPL
+rIzF2Sp6aPUIE3k8pBWM50QRkCUZxHtJ3TMcCYIjYaCvtpwG2/Ys3Y5YNFQn+jCc
+d1qddnlbPgRM1bsURMgthyy1+bNHddN+j62E6yEUecyY3e1Uiefg+o2+qUaCDnE1
+ZOCJ2aD1/O8dEOnob81svJuT1Sw50NQeH0QJGxkZ59cfjpLd6sXesnvI6XqSfWW3
+wjb1I2mlDKaMwyFaYMA7omHPStYodDucZ1eBznr6AYj82s3eBIlOT2Pqc2Ca05zn
+Jy9E/ayozCOdECgnoaJ3gmniiUGTGw==
+=uQgk
+-----END PGP SIGNATURE-----
+
+--c8rrHGxbcomfui3m--
