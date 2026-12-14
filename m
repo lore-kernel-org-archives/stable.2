@@ -1,111 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246295;
-	b=eWApSLao6yLfVIlUkT52eTCBBmxrNSbvbo/SL0X1cezzn9/QbxAMx3SlS1vhmbYu920W
-	 lkCOpZAdqSiKOop6YEaRDQD1UzFJuKA1uH0LMnd4YUFqahbjGo1A8g9iCV5oLUnt9Kvgk
-	 xLFZO3cmHfOz+UvlBwFUzIR7N4dRd2dCob8GOdkKOES4VLdLVxiAy9PDptuKEmZfhOGZw
-	 HNEjG2qSQ5eBo0FoBhFN8XDzNh/IOWN+vOkLlPwFhber8RQ8rU/DeNY/oO9tSMMltBIUm
-	 GP/5rxPNU/oUqdwTdqTJS+FIb0qPiSyjhR2+ZPVEsLOXHaBa1qZxjop7mPkgRsl4zbA==
+	t=1797246369;
+	b=hFzZhvtYNDNCj/E2hAt5XuYQQlKRBPusiRVNfBBnJaF94j+5VqEBqFINyR2oBiYBPSDv
+	 ObjXBK3Xp379VVNYEF7EEnEQTI2h9HuaPwDXEGFc0y6qvC1cwV+CSI6B7CONORtfXzTX+
+	 onCAuL5BivqQl81gLPMf36akzv94D71q3B3ZKjFMuwqPKhCjh0q5BqcgAh1M8ZHQLLW9s
+	 2WpNRwPAVIzo4qhK3k1kRa6VPeC8nhG7zUVNlwG6k6YuinthtH6vTxfGaztrPjvYpAn0e
+	 MB9gvqj5CkOwoF2YA9dE+h95TcuwFS9C7kNJ/J6zY24AUYiMeWAQHsQOo5NGfkZ2rDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246295;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
-	b=AbpC/0h3duob/LS/5YWPmshyZ4ZkpEesmizXRMyxCtMvK8Bk8YcD0QweBonNQDaC47Wp
-	 q0cmLJ2vFq0A7fFEe+zxsUodTLyYnL8jcwuK+9osd5+iRvOVb8qXrowOTsjpBWgeL/9mA
-	 L/zvoIRnZzYEEtRkvYPNU5yYmUtD7aStSwHZDuLVSLH86g8GBvF1tR83sO7eO3SxlXdYL
-	 vdLMToTDBwBrq6l5XVreWdYSp8353mNWPzPAHz13ZPnRH/EbLXZd0rlQW/OZeNxobBf3O
-	 GEFvxnH9fsswVcLEg4FlHIP2dTlMn11GFWRNhZP3kV9HoBoymKOdQtB7Z0GS3GXlhdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246369;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QR+6DR56WXE16o5yPI5yxVJ7bTTRoVn8Q39Mv0Vh6UA=;
+	b=T1j1faJ/a9t4FEbRSLyoLWwvXLR7vqgOtvgRNcq6AM2Je4B/FZxCRb1w7ZtsLaX6ctF/
+	 0Xnn6WKDWAGmY8kPWiAa0BG6sFxwdFzoKxL4ysPw1t94gmpWvAXFBr0qRSh/isZhadNkr
+	 Egd+XjIGVkwzuErZHxacMLp+bfE/Se7gdT6geWfvrowWDK1oP8Wi0vuxqn0YsaDSRJP+d
+	 l/Xq/tFT54TTUCIpD81Xnztv772Izs89S8lV1VyITf7JXsWpbqYg5dO/CwPGxQuihmhil
+	 Nx+ayvBnI9g5wlX1gHVcu5dvqFpxqFjPVRALc61xwe+QcurSp2vb+Qzvnwzw3SElX7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EcBkezqE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MBVnQYdX;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=dugyDiBC;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6E2606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6E2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861C1606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EcBkezqE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MBVnQYdX
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAh6Mt1918451
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=; b=EcBkezqE0YJUw4cq
-	DI+Z+4kiaUF3X+hrdpU8dFBqtXWpIDMhrmp+mPEXz9GQYgZWWgIXYbTr4vAWSBsO
-	YnaPQmVbbloWEIH5qEq4qSfAWqnMmHVrDXI4Wi6Isz24e1KAlW3fU5znbuONf8lS
-	kBqXkLbrbhtcPdb5+h9VyVhIBMPdhxcOZlLTW72k1A6fdpXnNW5gCKpGSW5ZQK01
-	DbOCkcKIq1E9ufMN6sbphqreqETIbUP4V9n5EbFWUGK+qhAgmEYYvj2SW3EeJMXj
-	zQ9IuelITIMMBMbOhzfQAJhE00nKINJORKRKsTEGYBSwV26iB9l+WLibLcMqJXW4
-	+BDKrQ==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw0nuc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f04ab90a90so74889e0c.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:04:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=dugyDiBC
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so27379995e9.2
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:06:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797246293; x=1797851093; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
-        b=MBVnQYdXbekWAoDKCXXbvOxlaeHqn2dMLWyzOULknEQ6sGAU1DdGuFMV1m+xdQ5V7p
-         2OaWtpEItT9NpAA2qU5FMuFbVpTyYvakBsy40e7k0lYQtqSVB6VxkbNlWRdB69DFTUki
-         pCnHPlhahE7Fg9YRj5AjM74HlyRAo8lDgsOhqZhmhGF4t9MIsbjazTaVbW1u2XnyjfZi
-         VGwbF0zuJs10KQQx/2qrkrsDLhdTmgmPKyWzzOwxI3JyEiinIOLGAZGwf+PohYlG2xD+
-         zNeS8LrNnXgNa4Hxt+6auSDD4S124Y6n3aGktROO6K4WLOBbEPSRJUB//g9TgZNS25v+
-         pZ4g==
+        d=ionos.com; s=google; t=1797246367; x=1797851167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QR+6DR56WXE16o5yPI5yxVJ7bTTRoVn8Q39Mv0Vh6UA=;
+        b=dugyDiBCdeHnBIV7gAjJQtHUtnDd1/zj0dAp7nNLJBEmvWnEWyLilwlP8teYGuUSTF
+         7aW9eLkZVTrbS7SJOtsPwyb3vl+uYuvQPGBfSwx/1ye+XBE/f6syd+W40zCFB2ybz1/G
+         69md5MwTrSBWYIGxye/xbgJpfpW4RJGrnFirpXKCC2lVOpYrlUP7T47VGPASuDyWIk1E
+         JrQO6Rc1QKMIpKisct+dlOur5cwrCBSxFGbcl3kOnV+vtJHLkOwRXkOAPlvsbR4Ob6Q8
+         UdfMHbzxbX6ZR6z/AxgTCikSctwZwTZwwe7FLKvnSoDk3JDPCcUcoHYhXsUXeh8Djvpr
+         Eqvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797246293; x=1797851093;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797246367; x=1797851167;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
-        b=BQv5RQLDSMx7Umt43ozJ5slmRYXCf8Synr0TGVSqhvCqlCGxmjgDGSlJW4K8ciY0iO
-         GHA2dsQqaBZs/paGDN+ZC7YFHEKD+MRS0vu+JhldhSz8UaQJMiHrjSTVXhWp2Z18ou+Q
-         o4ayiUtnMWENmfeQyIrOfvXNJK2YOakrDEWJnjrWqBaQ584yz9Dq1ImyiKuPiiT5v+At
-         3ozXDPrAgGNhJzTTAcBtiiPqLdRPLmQagIhor6Z+yhR3+rH6FUTNetDlDRgrh8SZHK62
-         MQvWlGNkVjK7GKD82dXxaDVSMXxMTIsqZRUHGcah3ykcU1zRIdq2ozM74j2n9/aTE4Fc
-         i1og==
-X-Forwarded-Encrypted: i=1; AL+hErGVGQA0IxbeE2YWI1P3VhMKSWlEdfikBGYN9vvEhaKhUm5zsYp7hit+VTGtqaH73J7Fizyt9XQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGd+i2DfF0QeUQSYWy4P0GCb3Xl8Z+Sc8pct8Pl8gAdzcrza+c4
-	9rZhrR3AB6QLX0Y+nRzFcA3Ap17/JFPJkucY/MNcBvUF2efqIx3+QixVLrzApXU1xdpmzfJ/VM1
-	hRZMU6WOeoGYy3EhySK+6v+AuSjnarcjelNcjZOC57JgaVsjfEE6dAVCi6EU=
-X-Gm-Gg: AZFdTZflWFv2hzz0Jf5QwpiX82UOH4CALJwtkbkrvTSow13GqUSb9LgmNG9GdKUsHbw
-	A8dJP20N/jfatW8NiPXQ5YR7WTnSv00fx3JkHEw9MwZ7ex6MtkNV7IYYn2OSepJ6aeoFL6BVc3L
-	MUR6cGv+h7rEozB1fIbQuV+9pU/I3eHlf0or+p7dbnf0PFfIC7c/wqYYdB21uA3VhY3pwc+yA7x
-	6iKnWJ5B0+5IxwQrN0UJP+6BcA0f8nsZCCucFXy7dZz0fc4WBEEm44L80Fa/UYjGrqcKnR1qW+X
-	z8qKBp4QDkTWN+Ns7bsFSoN+RIxj52icjS43FUvvB1PmpQVn6EkkwrB1xslJyV4n93uFmPGV9He
-	dKi5liAkylzJgxt+EAFsKlM2YRag6fdKlu+PPpYv7yELXjcs+0l4iHx4ra0uGpbwrBvEVOtQ=
-X-Received: by 2002:a05:6122:680b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f17ca1eaebmr3085532e0c.3.1797246293001;
-        Mon, 14 Dec 2026 03:04:53 -0800 (PST)
-X-Received: by 2002:a05:6122:680b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f17ca1eaebmr3085503e0c.3.1797246292534;
-        Mon, 14 Dec 2026 03:04:52 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560178938dsm162057266b.15.2026.12.14.03.04.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:04:51 -0800 (PST)
-Message-ID: <25bbbc2c-8f13-4e43-b871-57431ee7978d@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:04:49 +0100
+        bh=QR+6DR56WXE16o5yPI5yxVJ7bTTRoVn8Q39Mv0Vh6UA=;
+        b=ctS3IzqV6/4vTQxG2byzXsm+DtLiAOm5MLxl6bLvGvrqLoVI+tP8bU4pfp7Hn4nZQ4
+         sYfzEiEEgKkFN5rHhCijIEzFWrkgX+wGvCkqQGGU9/w9xLCuVk1o9Raz+Y89A/7dtOAN
+         vmGrn+yCFP7xZi4IJN/AYXX7FYXs52HR6Eb1W4XqBQv/1tgiKkNEdI4QsEgh9y5MzwV5
+         c64BcFZ4nA2hfqTxdA/FnGJwVowBXC7kqUrEc5Ey14aikDRI3lGt2qHJ/ZMur7RKUi28
+         PH4AOlVAq+FvD9EWOukYwl8GyJrXdBx5GCe9ykZcVaxm7ILyXKC9Me7D3lEvOP8kQDJG
+         JK/A==
+X-Forwarded-Encrypted: i=1; AL+hErEyWx0N71DDbPeWjISvspHjtrQpuKv7AYJGaytzc5GWrn3+kC3K6jdNTni6qLl2fb0JNITyM7o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95YPgUUvQQC4jtuHSKqQsCukLonmZDMqk+aaWHgk/x5Frzozem
+	GFvzZ0E69pE4dhACRWaSb6cOmYNcvL+RZz53NT1Go1PCHdr8ourFO1auRDbBSgyoRk8=
+X-Gm-Gg: AZFdTZfYjeK+f5swH/sAFzFwadVLnr6kSsvr8URyJMNbv9RM0wmXnyF4foizXmOS4l0
+	4KNDBeTT1qLjOuNaDac2ScaQJYPPnnHaUJeZIX2nrY9jPFlRFRyRkP9W/QEMUJQ+wu/7I2IgAM1
+	jrVewM1giSqDXUyIeW3IE9cXL8deDXAjdGqt5382x+1bhCq1wSk3MiNZERiP8dq0QBxh0ANzqg/
+	Ss8O7F/0aRmmnwUs/36ps0egi3hQdFE4xeNPMK4ZI1v6nGpD8u8e9MFQ2ImYINUpi7XLrg5RzWC
+	FBma40RD1IAcZENJoSfrGg9dW3V9p5CgQiWnLBm0IdczPs3mJnVq7iESlOoAFycu8f/REgUflel
+	jbFV8xotArATit4ekUb7lyRe45oKnI79OFZKS4evZ8FzUcQkmvthDyTOELXedzWD6nwqLdF1pVz
+	07xB5MOEtSyfZWfZYCv4FwREYWd1MDMYldkj/4sa/nf9P4I7vRp+d2rFbn+wkJAMwNGuJ9n4XAy
+	Op5Jvj77tyNFOJjC5DsmOU7kQt0onSmYTzitDBP7+CWDrxxrSFsfx+/bDaTyCIhszfLhTKyKrxn
+	7Ikt/g3j0t7UgY3+OkEa4U/yQdIVE4Q3uGXRs+JB7/12C0EhwH+vlRE0thqkDgDq9vz5yszlZ9C
+	VPC1ECvpPbywvpw8iGYzD6IK5Mu8hrg==
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr96723795e9.11.1797246366738;
+        Mon, 14 Dec 2026 03:06:06 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm231559385e9.15.2026.12.14.03.06.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 03:06:06 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] ceph: move the snap client fencing into a helper
+Date: Mon, 14 Dec 2026 12:05:58 +0100
+Message-ID: <20261214110600.3744103-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,68 +99,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] i2c: qcom-cci: Hold a runtime PM reference while
- halting in remove()
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>,
-        Wolfram Sang <wsa@kernel.org>,
-        Guangshuo Li <lgs201920130244@gmail.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        stable@vger.kernel.org
-References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
- <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: BJB3sO47sGBctAMaVAruwZwtZ597GqNS
-X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1fcd56 cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vtxEUVkT7waMBiOsAPUA:9 a=QEXdDO2ut3YA:10
- a=ZXulRonScM0A:10 a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-ORIG-GUID: BJB3sO47sGBctAMaVAruwZwtZ597GqNS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX8xQEFAKAlDvo
- zhjMM1chxe+UlcVwetkcJVdV4J0Xkqm25wJbVlJooVTC7P9xpCwj855Q4fc/fqvpFUKPeCxHNkI
- VraGoZcwcEFSTHi4azSxbtRrUyJd3kxbfYKnDjs/BNiYWi/8Sm2XrIul7TAFBQAmiIvO8+rrvq5
- CDRQVDyWgcjO/RndZXIIQK6op/+XYJgMhioq9I0abRwatujJTJPVh7lkXDGmHcy/Ew2Lz5BQWH+
- Y5TlTT7qIpnINxhz5Glm1qmgWGCppgRy8BaKnoXT5h7/bCb+T5AXFewGi2fsd1EyXVZgvgyR0Up
- cICnIsfdRqaD1iaBWb1fMWD9YnlKXtaRez1pOm/Q1yYhHSM+WPBym4Q8kj4QGaL/lZ3oO4hZFib
- LAsbPq4YfQ1sqAQK8uKNmONsFUOl4bsHiUpBvjZuPpmxtOAjgzPwB5izW2l2LG9jt+z/v/GGtRJ
- WaPJHLbwQRYzwqg7sPQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfXzqPgVwkbeLFc
- QGzp6P2+vk6vasdmNOIYmOBp6T9MaS2O5/yh5y/GdZa/ce3d1X9F8fkL8XxMfwTCyFJXSe5JgU5
- dPbMt7ZDxJNULcBylNeRLlVHLi6VZPo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
- impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 3:16 PM, Loic Poulain wrote:
-> __device_release_driver() drops the runtime PM reference it holds for the
-> device before calling into the driver's remove() callback, so by the time
-> cci_remove() runs the controller may already be runtime suspended with
-> the CCI clocks gated. cci_halt() then does an unclocked write to
-> CCI_HALT_REQ and waits for an acknowledge interrupt that cannot arrive.
-> 
-> Resume the device for the teardown and drop the reference once it is
-> done, skipping the halt altogether if the device cannot be resumed.
-> 
-> Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-> ---
+ceph_handle_snap() needs to fence the client on corrupt split lists
+the same way ceph_update_snap_trace() does on a corrupt snap trace.
+Move the code into fence_client().  No functional change, except for
+the function name in the warning.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
+---
+ fs/ceph/snap.c | 52 +++++++++++++++++++++++++++-----------------------
+ 1 file changed, 28 insertions(+), 24 deletions(-)
 
-Konrad
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968ab6a1f..0f905331dd16 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -769,6 +769,33 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "%p %llx done\n", realm, realm->ino);
+ }
+ 
++/*
++ * When receiving a corrupted snap trace we don't know what
++ * exactly has happened in MDS side. And we shouldn't continue
++ * writing to OSD, which may corrupt the snapshot contents.
++ *
++ * Just try to blocklist this kclient and then this kclient
++ * must be remounted to continue after the corrupted metadata
++ * fixed in the MDS side.
++ */
++static void fence_client(struct ceph_mds_client *mdsc, int err)
++{
++	struct ceph_client *client = mdsc->fsc->client;
++	int ret;
++
++	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
++	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
++	if (ret)
++		pr_err_client(client, "failed to blocklist %s: %d\n",
++			      ceph_pr_addr(&client->msgr.inst.addr), ret);
++
++	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
++	     client->monc.auth->global_id, __func__,
++	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
++	     ret ? "" : " was blocklisted, ",
++	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
++}
++
+ /*
+  * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+  * the snap realm parameters from a given realm and all of its ancestors,
+@@ -787,11 +814,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	struct ceph_snap_realm *realm;
+ 	struct ceph_snap_realm *first_realm = NULL;
+ 	struct ceph_snap_realm *realm_to_rebuild = NULL;
+-	struct ceph_client *client = mdsc->fsc->client;
+ 	size_t snaps_len;
+ 	int rebuild_snapcs;
+ 	int err = -ENOMEM;
+-	int ret;
+ 	LIST_HEAD(dirty_realms);
+ 
+ 	lockdep_assert_held_write(&mdsc->snap_rwsem);
+@@ -910,28 +935,7 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	if (first_realm)
+ 		ceph_put_snap_realm(mdsc, first_realm);
+ 	pr_err_client(cl, "error %d\n", err);
+-
+-	/*
+-	 * When receiving a corrupted snap trace we don't know what
+-	 * exactly has happened in MDS side. And we shouldn't continue
+-	 * writing to OSD, which may corrupt the snapshot contents.
+-	 *
+-	 * Just try to blocklist this kclient and then this kclient
+-	 * must be remounted to continue after the corrupted metadata
+-	 * fixed in the MDS side.
+-	 */
+-	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+-	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+-	if (ret)
+-		pr_err_client(cl, "failed to blocklist %s: %d\n",
+-			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+-
+-	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+-	     client->monc.auth->global_id, __func__,
+-	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+-	     ret ? "" : " was blocklisted, ",
+-	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+-
++	fence_client(mdsc, err);
+ 	return err;
+ }
+ 
+-- 
+2.53.0
+
