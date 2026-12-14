@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239279;
-	b=WEiMmdaLCFQhZ0NQg9d5MccqewLEkx6Zas89aoK1a6WR2eaLkRmrU+C75LwqPWC0jW7h
-	 YyOgVgNyhfkcuDOcPKaqL9/E77oPxnXdTt/oqaohMmZaYiljiapGUotLI5ctyXMx+UIWS
-	 9PvecHTqePGp5dXOG6NMi2SPl52Ebn2QYEbJDLncImMEejskD8llKaGuNgr+zwItAxe7E
-	 7ZL8vLrMl5EMesOzzTL8fiom4daIQcJIry1qYtnZix4UWY8oB3CqricNx7DwQJf57uWlo
-	 xCZRdt7Fx3tS7vX/5qcsEmLp4UyJsIH5GpHY9dKuu0dUEZuPr3HMbeHN6EYcYxq4Z0Q==
+	b=1WgsGVlZKKTCsbcSQloPGBqIoLJp9ne4b2/W1p4w4ncjAybNftT6hzb87mFi8Stj6HML
+	 xUo6cmrgNvC3NqWVaOusOShSEufvDV4DCa02lvcT4N1lHaBN90/LRMVD6eS9tjt6UbnTu
+	 m5UE2iSTjh1slT8zTkP2+ZMB21Vz+pBlIqVt079BY5UaDgoROqzcJjcvDw1y7pRJ+jIoB
+	 DoaRl53xwPyGBVRje0eovBu5MUDgTpFSVO3VriQN4osljy0teCVmzBw4fW3kldA7ZJMzd
+	 b/wNuYCP9aAafnA+H74oPqB3Npmh0ucSeVO1AXUTmuhThKVBMlKW10HcJu1yuAd05Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bHGlifxtOl0kXyOZwozk75p+OBZDsSBN83yvcsk+rZI=;
-	b=uIJFOxvO8rWbyrhlMeXzhX/NS7D2oa26mClRTv8NsVBaGkRjAA+4GU63gAeBoj0DpqVJ
-	 2nmqTTnb9HOsjcgVoMGQz6+D7sx67eBiPy3R0XgzLtMjZCuxmpqs8hkrJ+8wfMbRR0pka
-	 PYhhhaJeRSB+ZTWu16lmXyKv4ODzOAZ2vlYzp9qEe3Cl9hJ0Z9srVrJdoXYSqvuXWiEuN
-	 rRhQp8c4GnYwXB9I+TVuoza7YAmU2TE8I/WGbeFDcUlFnXLWMb3XyQjWUWtt53I/URpS4
-	 EV6Kt7euwvRXYjDTiH5eWblADUWIBDYtALqBkXxSxBI1SSVCl5rd1wOJcC2XLKVkKPQ==
+	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
+	b=IvChtL0jn6y1djwmQu9gfkLnuQ8Ll1hCxjgHjgrIuPR+2JMaRnbqsF9+sHEqX2D+u578
+	 T18yLcq9Uk6JSYN2jGYAns3xezSxsq93sG7WqyH6LJoRephLROQ6jvFGYAPtBxMmGSamT
+	 BwkrKburty5rJAariXMOIRxjtBaUkLjvLYC8bqxHBCzxWpaCrGHUT3vYVx33jlMDC1Yl9
+	 ADuDz7AtP0DnfHmQ6ne5oGyVwvh6irwpgee7QBd4eudgqbrLWLeqJufHU4kLTIXv9eEvd
+	 Lu2JcT1DVdqUx5hQmiiLYUJ5zU3LuG+PYkiHirwqhRfZL5DvdgvMb+JVlE+l++JUfBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhJB6sdK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551F460A260A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF69606F0C3
 	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhJB6sdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C581F01801;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08FE1F01807;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=bHGlifxtOl0kXyOZwozk75p+OBZDsSBN83yvcsk+rZI=;
+	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FhJB6sdKLHVqszTe7I+prtL9powQ6fp2YlniDPC2eRl9SCFe+ZZpMriU76hoO8OAB
-	 qnoDnUuiEVojij31X8AVEozO4RsQ66Fw6zUiJts72iN8pHWDB/znCWUmUNWgg0l5hn
-	 6oJmzh9siiDgc8ZFIcX4xD2IhT+RaPIY3FxgnvdKnoLM25B/j8vzLTamrYYloYnLLE
-	 LBpxKNq/7u6q6u/2H3QDM8QBGgvI8qC8ztkIcTO/Dy8WtSqQV8KDhGSXrPV5tqf8TD
-	 DTY22O6HQ2D++fB0oESssnX+Q05iipqmyPYrqyOmqyxoPTt7mJslkYXQVZC3UQa7Po
-	 xih/QdRTN52CQ==
+	b=ky912eHWuyfAx/jDJWywUQBi0ZQFT42q5lyh1HPftKKCMHWCC2ZLPc6hEnb+ysaLK
+	 LvclAUucHXa/HoLeTxa6NSaO875ST/GY74drQMgNNIU0JvTzinGqtQrQ0fPRYRUMW+
+	 zouiYsg989ADxLJ28nqH0I4lwQ2Mg/P55cWBKhvjx58F5IHwy7XfLGHexBnGDY78cU
+	 YKLTI3CiOkDiMBKLNRdTWkiKnDBs4jsNQx5VjZU2O5+h1O2EUN6xelO4pIp/uzE4bY
+	 3ls65JUr1A9ReXhgd2phkybkZ//fKhwMw1126jdgN+/wdydp0L6VlFdgwlpTEqatOk
+	 czlLxT/4ekJaw==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: mripard@kernel.org, jonas@kwiboo.se, jbrunet@baylibre.com, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, khilman@baylibre.com, 
-	neil.armstrong@linaro.org, tzimmermann@suse.de, simona@ffwll.ch, 
-	maarten.lankhorst@linux.intel.com, dri-devel@lists.freedesktop.org, 
-	martin.blumenstingl@googlemail.com, linux-amlogic@lists.infradead.org, airlied@gmail.com
-Subject: Re: [PATCH v2] drm/meson: dw-hdmi: fix NULL deref in HPD thread
- handler during bind
-Message-ID: <20261214-industrious-muskox-of-warranty-afb5c7@quoll>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+	Jonas Karlman <jonas@kwiboo.se>, linux-arm-kernel@lists.infradead.org, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maxime Ripard <mripard@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, linux-amlogic@lists.infradead.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jerome Brunet <jbrunet@baylibre.com>
+Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
+ during bind
+Message-ID: <20261214-warping-tremendous-kelpie-6f4aea@quoll>
 References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,10 +64,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 21:53:44 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 15:38:12 +0800, Yuanfu Xie wrote:
 > dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
 > meson_dw_hdmi->bridge without checking them, but the handler is
 > runnable long before either is assigned: devm_request_threaded_irq()
@@ -106,43 +107,30 @@ On Sat, 12 Dec 2026 21:53:44 +0800, Yuanfu Xie wrote:
 > HPD handler out until hdmi->bridge.dev is set. A separately posted
 > guard on ->bridge alone does not cover the bridge->dev == NULL crash.
 > 
-> The three pointers are loaded once into locals with READ_ONCE() and
-> the handler works on those snapshots only. dw_hdmi_setup_rx_sense()
-> sleeps, so re-reading ->bridge->dev afterwards could observe the NULL
-> that drm_bridge_attach() stores when the attach callback returns
-> -EPROBE_DEFER, and drm_helper_hpd_irq_event() would oops on it. The
-> READ_ONCE() also marks the load side of the fields that
-> meson_dw_hdmi_bind(), drm_bridge_attach() and drm_bridge_detach()
-> update with plain stores.
-> 
 > Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
-> Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Read dw_hdmi->hdmi and dw_hdmi->bridge once with READ_ONCE(), sample
->   bridge->dev before dw_hdmi_setup_rx_sense() and use only those snapshots
->   afterwards, so an attach rollback that clears bridge->dev cannot reach
->   drm_helper_hpd_irq_event().
-> - Add the Fixes: tag for e67f6037ae1b, which introduced the bridge->dev
->   dereference in the handler.
+> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
+> from unmodified sources. In a QEMU stub environment the window is held open
+> by a kretprobe that busy-waits 3000 ms right after the
+> devm_request_threaded_irq() call in the bind path returns, and a stub
+> module registers a fake platform device for the driver (fake registers on
+> reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
+> and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
+> inside the window. With the unmodified driver and the widened window this
+> crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
+> a page-fault oops). Two further runs crashed at the second consumption
+> point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
+> of them without widening, i.e. the natural window was tried and hit.
+> With only this change applied, the same procedure completes bind() with
+> no report. The patched module build is warning-free with W=1 on the v7.3
+> baseline tree the patch targets. Applied on torvalds/master
+> b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
+> runtime-tested there. A reproducer is available privately on request.
 > 
-> Link to v1: https://lore.kernel.org/r/20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP) with the driver built
-> out-of-tree from unmodified sources and the window held open by a 3000 ms
-> kretprobe right after devm_request_threaded_irq() in the bind path: the
-> unmodified driver crashed in 3/3 widened runs, and two further runs crashed
-> at drm_helper_hpd_irq_event() when ->bridge->dev was still NULL, one of
-> them without widening; with only the v1 change applied the same procedure
-> completed bind() with no report. v2 compile-tested with default and W=1;
-> v2 runtime negative control was not rerun.
-> 
-> A reproducer is available privately on request.
-> ---
->  drivers/gpu/drm/meson/meson_dw_hdmi.c | 19 +++++++++++++++----
->  1 file changed, 15 insertions(+), 4 deletions(-)
+>  drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
 You sent multiple independent patches, to multiple independent
