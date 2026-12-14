@@ -1,82 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263332;
-	b=AmslxDJuVN5fPd689lJCOAQtj7mbwKTX9R5VREYkUrtHhqYGPqMklBmoVTzPCV3Y6FaI
-	 Xw80jtJqNz2i6p3ViJbFXGJdWtkdr45fCLHAk7dSs3NKmCc8K+QyqEhX8vwjL4IwCo2h2
-	 rg4nB9O/zHrkQiy0VcdPU+fsCaImClBxqGwTnyI5knXovQwkUdnbAJCxL8jQiiNqcX/Dc
-	 23x8+yBfxGPh1Rot51ccAS0frWd85cRtSTMY/hXKD7TSpco/oA+1Un9lC860/3Ofb3cB0
-	 eUe8KFpkuWbbrApU15a1OqpWhedu6p/nooVjvsTDgLjSvk5HMs/PiX9+Qq8rbORujqQ==
+	t=1797263438;
+	b=ZrRDcR/cdBYIFkYUTw1DNmS7DZip4EuoObTNFZ5/F4oiPsynScsY4n9jXrwXtYPHKfBA
+	 eaTDImnhwOiJACjHR5jlrDhAfAXCVBfSmoC0XnNMJazIjjVEchjSXS5Anh1qLFV9rst9A
+	 CD3upPdQ5TtkpSqVB4EzL9RvXJe/B7f47eeuBu7dCijzvOguK7SM11mP9xlVz+Gcq9ST+
+	 fLRCah3QgIDs8EhiHU5If7/9xrWjtp0FuTXZNpCJ1zJN8fEGOtM3jn77Kdu8xY5XqtBTg
+	 vt3j1HuFrLNvT8eCW1kyGyHjDX4osINsNXlMWUS1epkhOsyEpZK2MZCb3HMkxCvK2mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263332;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ucQtvAF4BKV+YXQLPi3zjG8PvE7noptKCFLE22MZ3AY=;
-	b=xahGIad+7uND/DQx/uFRq6PF5BIBa5TCJ0+7qeb9pWYVzVkP2WifV74eC2P5mIk2r86R
-	 xfWS32SjJQl6lPGytQumxiFdH6opUrRP8dFdCbhGbozZL1QyHJ9aBa+exA7WtI1/Ie4LS
-	 CFOnych5Hu/DVwNyuzrvmmbopfePwtlNA4YI3ZFQSamD92U/4Bzsy6OrZZURqKMNERSmz
-	 GM0a4OAca7FfiX53OSyxFiAyeRGeIT+xPSIbLSXD1QVGMNeDWnQHke99O21EyImgIoOag
-	 sWgo6TPQGk3kKol3klA3QEEN71iZkoWdv68tcFUioRFwshRErXQmqWGkTId0nMHgYCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263438;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
+	b=SSdSjCDuiXo2KWLJDbWSmMesE2xsBW2GW16ANfQrUY3f1wu6PUfmkmgOL1vZdxNvVEM7
+	 7mnjWbsfVZKWwpsw0aW4Ii/3lc2nqOt5BQ4UsMrhKtjxL2mVZR9oZ3XoYQhburL3kS1oq
+	 idrC5wrAEIqADwD6Ouy8LBHZHVtp7hMHzlvVCelboMtXXTbJC9Fx6dE64WIjQ38wTD9mf
+	 zDxP9/fb3Fq7NCgf8GSgVGd9gvk/Cs+ef8jkOWrDDglLuwdyAQBZDypfbNEnZylrSuBll
+	 +ojQFNwxv1pii3gJaxXlxptGSUW0r392Nmr5TUtzfXkSdV8UfPhJqItpXFsUTTTkiEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gy0uBlWP;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlUN5et+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3357606A31D;
-	Mon, 14 Dec 2026 15:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3357606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4122606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gy0uBlWP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797263332; x=1828799332;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ucQtvAF4BKV+YXQLPi3zjG8PvE7noptKCFLE22MZ3AY=;
-  b=Gy0uBlWPv2i5ay0rKutjaEfJ4/qtSXy91cSs5J/83DHtuD8lIJz+7r9m
-   8euUCcqkPML9mGdxFfn9z7QY3igsr6NmKH5/1+s1kgf5HZkleg8C73zPH
-   jpbUGTeFL+A77PjkhkCKS3kSfjSKEUT0ReJc5HGChNGSaLIO/GJB3ckJw
-   d6/5pZZrkXsGW3N843NyqOZ3GfO2triwNsJmqv2iwbXCGrIDKbAXU7Dnd
-   RdFHskOOBj81+oAUE7wUTspuGES4Jmd5gnReWZuyJITQgoUFWlFv2ufUu
-   NmR0bcJVpioQBjHhxh/PCvClRixWL5yXMr9B+Vq3/r2ArYuvEmYYAodgZ
-   Q==;
-X-CSE-ConnectionGUID: ktNX9yJ2Rmq5MYB7HEyI8g==
-X-CSE-MsgGUID: Eiqas+T9Rq64RYwdR8J2Tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6311665"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6311665"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:48:51 -0800
-X-CSE-ConnectionGUID: Q1iZi7x8REqhQj1v2xg6cw==
-X-CSE-MsgGUID: umzy2wj7Qvi9MGtRpjHRzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16762278"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 07:48:49 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 1A83F9B; Mon, 14 Dec 2026 16:48:48 +0100 (CET)
-Date: Mon, 14 Dec 2026 16:48:48 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>, andreas.noever@gmail.com,
-	westeri@kernel.org, YehezkelShB@gmail.com, Sanath.S@amd.com,
-	linux-usb@vger.kernel.org, stable@vger.kernel.org,
-	Mario Limonciello <superm1@kernel.org>
-Subject: Re: [PATCH v2 4/4] thunderbolt: Defer DP tunnel creation while DPRX
- is pending
-Message-ID: <20261214154848.GW210128@black.igk.intel.com>
-References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
- <20261214104633.2490836-5-Basavaraj.Natikar@amd.com>
- <20261214152546.GU210128@black.igk.intel.com>
- <b7558f88-c555-43cd-80ef-9a0b3182b3b8@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlUN5et+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8921F00936;
+	Mon, 14 Dec 2026 15:50:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797263438;
+	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DlUN5et+2S6qTWFZ5sGbMgS8Bclj/pqteH4RLZyu5K2H1WtwHHKriibq760NmpB3j
+	 tL5m/+k9eh2i+wE/xGR5yeWu/KnRfu4b/D7RmcKcvhjIicNG018lv4z5TxsFnPmEfx
+	 rHWlopLF0YvZM2UeMTlQmmFzmJsgDazdMO6p1l1XJwQ4HdNqPd1LtDYFA8fC4PVGp6
+	 hQ3kVpEJsRrFWaVpXCRF7ku8xOQJ0gecpeKqE/CLYZGwGCRCcCH1qXZwNCQTfRIyQG
+	 NWCq3XN4TA6yS79xIaWbslt6ydxfDaZx5ErLjPbwY91I/ujNZLe25XxfhFtDYLiIqS
+	 vBm+BJPh2OZzA==
+Date: Mon, 14 Dec 2026 17:50:33 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Gyokhan Kochmarla <gyokhan@amazon.de>
+Cc: stable@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+	Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org
+Subject: Re: [PATCH 7.3.y 0/2] mm/execmem: keep the ROX cache huge-page only
+Message-ID: <ayAQSUMuGCka6DRn@kernel.org>
+References: <20261120174745.3785179-1-gyokhan@amazon.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,50 +56,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b7558f88-c555-43cd-80ef-9a0b3182b3b8@amd.com>
+In-Reply-To: <20261120174745.3785179-1-gyokhan@amazon.de>
 
-On Mon, Dec 14, 2026 at 09:37:33AM -0600, Mario Limonciello wrote:
+On Fri, Nov 20, 2026 at 05:47:43PM +0000, Gyokhan Kochmarla wrote:
+> Hi,
 > 
+> Please consider these two mainline commits for 7.3.y:
 > 
-> On 12/14/26 09:25, Mika Westerberg wrote:
-> > Hi,
-> > 
-> > On Mon, Dec 14, 2026 at 04:16:33PM +0530, Basavaraj Natikar wrote:
-> > > Since commit d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel
-> > > activation asynchronously") we do not wait for the DPRX capabilities
-> > > read to complete anymore before the next DisplayPort tunnel is created.
-> > > However, until the read completes the tunnel consumes as much as it
-> > > reserved initially, see tb_dp_consumed_bandwidth(), so a tunnel created
-> > > in the meantime may fail or end up with a reduced rate even though
-> > > there would be enough bandwidth once the first one has settled.
-> > > 
-> > > For example Apple Pro Display XDR has two DP OUT adapters. On a 36000
-> > > Mb/s link the first tunnel reserves 25920 Mb/s (HBR3 x4) and consumes
-> > > 17280 Mb/s (HBR2 x4) after the DPRX capabilities read. The second tunnel
-> > > is created while the first one still waits so there is only 10080 Mb/s
-> > > available and it is reduced to HBR x4. If the monitor ends up using
-> > > that tunnel it cannot be driven in its native 6016x3384 resolution.
-> > > Once the read has completed there is 18720 Mb/s available and the second
-> > > tunnel gets HBR2 x4.
-> > 
-> > This is exactly why bandwidth allocation mode was added - the GPU driver
-> > can then, once it has figured what supports what, dynamically tune these.
+>   d80773cedde2 ("mm/execmem: handle potential allocation errors in the maple tree")
+>   569db54d8b7a ("mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE")
 > 
-> Right.  The patch distinguishes between the two.
-> 
-> If dynamic BW allocation mode is supported by the HW then it's used and
-> bringup of tunnels remains parallel.
+> 7.3.y does not have 4c4b2ed5b783 ("mm/execmem: use
+> VM_FLUSH_RESET_PERMS for ROX cache allocations"), so both patches keep
+> the existing execmem_set_direct_map_valid() handling for cache chunks.
+> The uncached fallback is freed with plain vfree(), so it uses
+> VM_FLUSH_RESET_PERMS like the non-ROX path. Each patch documents the
+> change in a [ 7.3: ] note. Mike, if you would rather have 4c4b2ed5b783
+> backported as well, I can send that version instead.
 
-Hmm, I don't see anywhere in this patch that it differentiates between the
-modes?
-
-> If dynamic BW allocation mode is not supported, then serialize the tunnel
-> bringup.
+There's not need to backport 4c4b2ed5b783, it would pull in set_direct_map
+API changes in all architectures and execmem_set_direct_map_valid() does
+the job.
+ 
+> Gyokhan
 > 
-> We confirmed this on both sets of hardware (HW w/o vs w/ dyn bw mode), and
-> we also confirmed this is how Windows works too.
+> Mike Rapoport (Microsoft) (2):
+>   mm/execmem: handle potential allocation errors in the maple tree
+>   mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE
 
-I thought they only support bandwidth allocation mode, maybe it was
-changed?
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+> 
+>  include/linux/vmalloc.h |   1 +
+>  mm/execmem.c            | 109 +++++++++++++++++++++++++---------------
+>  mm/vmalloc.c            |  15 +++++-
+>  3 files changed, 84 insertions(+), 41 deletions(-)
+> 
+> 
+> base-commit: 988117cc1bb17338c586a4e21ade88b5397eac33
+> -- 
+> 2.50.1
+> 
+
+-- 
+Sincerely yours,
+Mike.
