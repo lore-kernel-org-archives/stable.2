@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269160;
-	b=HCSrSkSUdZ/tkX/aq6WxpFBhs5YB/tAq8U0hkjP4FWoawsSQf5hodyTSFTQ9Eitc7YPs
-	 Tt/2yZZqNH2xQif4lqwmQcUsJiDgnTmCeYQoFs1PhukWAcZtnLleQeEyBSr4kqxzP3LOQ
-	 Cy5q4R5308gWSvVKDaZMgnEdlAIm6GWVjdedt/pcN6ZJuKQIW5BkBvo5xBSZWD8YGZHHQ
-	 fQlCCEDTinyD+1W80MGlFid7wzdrBuL5GC5u32v/QoFzOVWABuvasLVlAZR6jj13mu/2D
-	 y9SDiZQKhXUl4VZPYiAv0zxeGx+vIoETkxmDao5NDyfKMkHgi6W7QZD17QZl23Fh9jA==
+	t=1797269174;
+	b=uICZjYV6AQc4vhdgV//7ewa7k7tMOGbUgP0Xe49E0yekdWQezkSS7DtiDxuWEDwC7jTe
+	 aA0/wC9ZubRaTr13ml7JqjhU0ocSuo6O6PgBcjK0A3+qPph6lFZnv/ngWMkpWnimTxDjS
+	 hDJ0zp7XGlgGQ13XkFG2XYik7oHDlYa4NkITo2RlnCtiJGJwiP+jxdVfwtdOaTQSqJXwy
+	 Zv0g7p9GazgMOtQ4hYn+D2VFiapdjPA1Iqryb1p4b4M/+ohN2P0apL5WooyR9ffcf6pYA
+	 c0kcV1+9zCFUIvqppQFShzgFhRizkRWnUpfOij85xYTLwl6nvIH3ZzQMG4Cc1gxP7Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269160;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MqE8T4nsdwEXLbWsfrfhTFARNxk9SH96B6LKSIrixdM=;
-	b=UhDQSU1THFLAOXklwgvEhPKOELCK7bIuLWEY6JCV+rElKgg+yEicFE7z6Nr6suZ+MJYW
-	 ERwlUxmTypmVdf1dzY1bJZBUZjtgrk9EWiZOCs+dxoY6J7otBvREQFFWccEyangyz0QrM
-	 CjTk5Fy1GiEgta+SleTAKR0CNCqNWXkUB2A/1qEA4A/1ybdw/WshnItn1mcqWL3mkBIVu
-	 J/qXouFFrpdvp6G3nusagXSuP5q9qD65hfF4VH18Bw21M/uOQZ06dtYn8/BNVGfkb71Au
-	 t4EXdWx5g0EpZYNLcbKdZlOP2pTm49koEItFD8ISMbhv+Js1RTR2iHT8fF+vu3K7O3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269174;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=8ZIdBKy6V4I+htHKmhP13Vpo68IHJnN471vxjYV8ujw=;
+	b=RJdPuZPIrRSspbeKL4O2RFwlz/jrqxUWnVJG4RvdM4f+FZCmIFLVil5QDqfO31wl6Afr
+	 TZjkGKZqYDZmh0keswImBkzc/FcSPa54QndkygwJ5qSZfU1xwCWFHcAc/T3h52GBq+fjE
+	 OjPVTRgjmgDw5Tx7+28Mzzid2cgkO6DWTfFDBi7ef9GArzp0sbtRtpgwdd4JJWS49ERF9
+	 qwsFI80JH8BlKcNXbp9gc40LtqDI5R2x6uZikMBRO7ZE4e5YbeuQ5E5mEXGrkdAjnu5KN
+	 +pbFt9HHZdoDNmBfA05P03MSBJI5ClJ02pB2nzX81ySeWf00912F4LGjwR8sI+1D67g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mlc0+5Lp;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B73C606A327;
-	Mon, 14 Dec 2026 17:26:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B73C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I7CGl5/9";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6572606A327;
+	Mon, 14 Dec 2026 17:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mlc0+5Lp
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6DD0143D;
-	Mon, 14 Dec 2026 09:25:56 -0800 (PST)
-Received: from [10.57.95.174] (unknown [10.57.95.174])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0BF613F632;
-	Mon, 14 Dec 2026 09:25:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797269159; bh=B4IpheO2Sq1IHMzgrXHTa/Nh9iC2pUJKDElag6f+B8Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mlc0+5LpIlyGlhoHnockJFHSOKj0xIUvq2O5MhpR4unazzePKAW4V06au0Ya7OXZF
-	 Dr684vUsgUV07KMGyYP3uougfRKQDX6dRV4MPhrc4IR0f1vavLNilLqXAI3Tb3+wQF
-	 w+pAZggVWZLuSyCVISClA+/m6jCZwd0LNl9fIyeo=
-Message-ID: <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
-Date: Mon, 14 Dec 2026 17:25:54 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7CGl5/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850201F0156F;
+	Mon, 14 Dec 2026 17:26:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797269174;
+	bh=8ZIdBKy6V4I+htHKmhP13Vpo68IHJnN471vxjYV8ujw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=I7CGl5/9rsLZbRxs5SUjiilLj3TaqqzANK1eE1tuoTRJKwKVjGYeqpI80ljs+jo3L
+	 WsZupqIq8415jUHcW6sYKgNPgeCVnsTx25fiLj9dBnCfyI3QDBMxhD7t/jyZ01ODYi
+	 8qr3hLDPdeL1rqbjHEsmgdhIpTPetaOY5v9+Bx5aP7r6YBggbn4JqZ1BEmn1EzlFTz
+	 Vl50loXaizKQklUuBJbjhYS8UVXT+oW7nyV25o26lqt38r0bmSIC5Oud/gcoQpzmhs
+	 DeSxIwIAVADV4cfrRH5PTtYUbALs3Vsl0pBc8CgIwjnGdnl2kW64F8uzJ6i7bGuMTs
+	 GoNgq3clU5c9A==
+From: Mark Brown <broonie@kernel.org>
+To: jarkko.nikula@bitmer.com, lgirdwood@gmail.com, perex@perex.cz, 
+ tiwai@suse.com, linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: sen@ti.com, tony@atomide.com, stable@vger.kernel.org
+In-Reply-To: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212043949.2933745-1-yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH] ASoC: ti: omap-mcbsp-st: init st_data before exposing
+ st_taps
+Message-Id: <179725646862.34690.6471976760716775458.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:54:28 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,73 +60,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
- <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=r+BVMWvKqkKroYWlwoUcmEnPtYCmYz9HAI6cQxJnbww=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV1Dbxmco+OnXsvJ3/rD4fC3fpdYHJ0x1yfnB28qdNU
+ V6wJfdrRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZy5z0jw5zeOV83xrBm7L5y
+ 74cRz3zOypqX20XuC5YeWqh98eV0oUZGhvkGDaej1/otvrKiouo/B7+k4uQwPq3zZ2/wPst73nX
+ lKxcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
-> On 12/14/26 17:41, Ryan Roberts wrote:
->> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
->> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
->> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
->> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
->> zero page. Neither operation needs the old shmem folio's lock, so either
->> can complete before reclaim flushes the old translation.
->>
->> On x86 and arm64, a thread can therefore read the old shmem data even
->> after the ioctl has returned and another thread sees the new contents.
->> On arm64, installing the replacement PTE before the old translation has
->> been invalidated can also violate break-before-make requirements.
->>
->> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
->> =======================  =======================  ======================
->>                                                   Cache VA -> A (RO).
->> Clear the PTE for A.
->> Batch the TLB flush.
->> Drop the PTL.
->>                          UFFDIO_COPY takes PTL.
->>                          Find the PTE empty.
->>                          Install VA -> B.
->>                          Drop PTL and return.
->>                                                   Load VA through the
->>                                                   cached mapping to A.
-> 
-> I think I argued somewhere already why we don't really care about it, and why i
-> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
-> that's not how UFFD is used. UFFD users either zap or never fault in in the
-> first place.
-> 
-> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
-> 
-> So I don't think we have to worry about this in the context of this series.
+On Sat, 12 Dec 2026 12:39:48 +0800, Yuanfu Xie wrote:
+> ASoC: ti: omap-mcbsp-st: init st_data before exposing st_taps
 
-Hmm, I think you're saying that if user space does dumb stuff with the API, and
-end up losing coherence, when we don't care? Dev has a reproducer that shows the
-user definitely can do this.
+Applied to
 
-I guess on x86 the user is only hurting themself, but on arm64, this also
-violates BBM requirement, so left unfixed, a rogue user could theoretically
-force amalgamation in the TLB, which would be a security escape.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-I can look into fixing it only for arm64 if that's preferred?
+Thanks!
+
+[1/1] ASoC: ti: omap-mcbsp-st: init st_data before exposing st_taps
+      https://git.kernel.org/broonie/sound/c/3b6a9679f942
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
