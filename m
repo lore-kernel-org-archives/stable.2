@@ -1,53 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253773;
-	b=0F/gKVwrFCrI70/08L2xSgNYHF9d1S71vXTPdZz+v7sTV9GxEVTFoV9dt89VPtHzuHoj
-	 b9AnQJHMQzFEpjCv7HkQwKnWz2qm+r6ngLDnJbL3eEA9kx26MNHMH7byWkOwkxrNLUG5c
-	 fXxu3W/MUC3mkD1HNUgvgsrBvGfK0u0ZhSIsGqZSoJ1EEBJlFaqG5gWD1tvzxIA35bYBb
-	 y9WytgXtTZmFa53p0wPvHI0B/Yd+FFiGJnu1w4c6meG7PLRme1LKMCqSvhEjuCxroKyBE
-	 2twZ67yimyWkK2tueUxWRapxn7vR8gta80mQF0vrUZVf2s+lgDHf+CrwK4s1H6ea0gQ==
+	t=1797253792;
+	b=AF4i/ShOvqVKxCQi/ovLnlD6JvoZKWVT7E8erP56UYUTjt60exY2FX6rUD0LNyoBpNaI
+	 bqK0oYRz622/vYdjBsmptS7Ty5F8tZprcOsK/PqQuaC2tL64dtPpQviVA/p0aK3BwAFp5
+	 G+Lms7bMHaT+jP21fV8K1zjUVqxB6QixRM2EAIGN+VUDXzgrvPp/pwsSgBYFMlmQRB5DN
+	 fhXyZ0YP0HL7C1F1Tmt8qL/7896yddhR3PhvqgRTE+KlL34mZCou2dS7frFxFzoKoF/Vw
+	 qLzUqOw0RU3QQhGc6tej0vq9enFVnEQ6qEYe1yc+z2l/zbuBpJtFIuc3BZDACI8yW6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253773;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/eQeccekeRTZt7LoEHjA8eO6T1Dxk378GERQYWRmMyY=;
-	b=BLJU8WwdqxYpBe1pe2A1FVTz6hoGLfp/eODPU2729zRhk4gflUq+kwbybJPtCg0MBgv/
-	 fvQCIfjzAS1UccgBpr0P6vsZFOtfidAtsy/gx52Q2kR+bDNP+R8jnF4hu3KWfBtsgVZva
-	 BXhSUqIvN0LK7yz3QrPsNDx/5nyeUkxK+3x1ydxTWErJrzoos78LsUEPdyH+R2Wmh16og
-	 Jbk3fSNcnd1tv5bnAu4cIpQ+76QzYI7jakwZWJJH2xbTGwq+QeVyzR5JjHk7WhyPnaEcM
-	 qeyvi1goKGEbA6DRDgRMrocPKokrQSLL/o4kthDaS6es65rYfNAyMVw3TQ+dtbaDSng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253792;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
+	b=Xbru1Dy+RwHgiyTSziDUcxcdGPuhR4kWrkcQQqcJ5EDZJcEWTET6Kay+lFW2B70g3TxC
+	 6A1HnLRKrGAqwRsDhBXmNqrQ6gZy2bqr1wqDT18GjAj+FUHV8uTbUQk6qIY2+wOC5ULmm
+	 ltM5cZT8VpaqczFbHwK1xqAnYhotKBl5ga9/evIMcGpyXVS4lWvk57gmc03W3z0nERRXH
+	 BLxjuWW52XNo3iW3SqLXJGN5Zh/FiSRYrUUnq0ypJlJv9DlBSi3Af8GtuXvKFs9HuOOqd
+	 53sd7Erb6Wfex+FfucuUEMmllW8B43RZh0TMj4vwfELKYBw0ZmxRz8S2myegJt0JZFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OL1yR8EO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B3606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25B1606A31D;
+	Mon, 14 Dec 2026 13:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OL1yR8EO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534291F01563;
-	Mon, 14 Dec 2026 13:09:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797253773;
-	bh=/eQeccekeRTZt7LoEHjA8eO6T1Dxk378GERQYWRmMyY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OL1yR8EOH6+zSW0bXqoZb8SOaSJ5ts8mFOFMeshjyNr2oam4mQtXnEYo6L4xYytiE
-	 GjzlRUBy1IyAxGb4sf4pOR/9DAZQMycKfbnaF0eCJ1p5eN4pOHvP3aLenNi9u7Jd/l
-	 K0VxgV61P3InLfA0514QiIkBK9AFVW/LoEUetWvU=
-Date: Mon, 14 Dec 2026 14:09:24 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Ran Hongyun <ranhongyun1@huawei.com>
-Cc: cve@kernel.org, Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	stable@vger.kernel.org, yangerkun@huawei.com,
-	chengzhihao1@huawei.com, chengzhihao@huaweicloud.com,
-	wozizhi@huawei.com
-Subject: Re: [CVE-2026-98980] Request to reject: fix reverted in mainline
-Message-ID: <2026121449-blip-donation-8174@gregkh>
-References: <20261214115505.3446374-1-ranhongyun1@huawei.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WFd6A31I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797253792; x=1828789792;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=iKz21DA8dCJObchdCtYvrM5EW2V0CMmTG0psmUrIbuE=;
+  b=WFd6A31IaJeZeAJJ/pLjPEsrPLITWnP2mYLDGRQNOr2LzXgZk5f1iCK1
+   pWsEe9yo4DTG83t7jqwZGjE+Xgu92bNWMni9F6DRGmIodCpWBHpLVR10E
+   b88zXswkSoatSUg+/uQ+HAidsCdiGP7viDWcixMevYM8yew2FU025y9Nv
+   WaU5glkRZ08kvUAK6JhBCfamGDKyIz49IhkSfxnJYWuTSpa3amQVGgc0d
+   5GmdHHhNQ190Xk75UL2la/0ehfictZDPXKVRkvBY1AUzEaUR5iUlrDV9k
+   ubuBVbMj7vJWVE0uehW3qV8SWvJg4I3oCzEo0Bg7HqeRLN8mXbMyRCrHH
+   Q==;
+X-CSE-ConnectionGUID: 0/wdb4UXTp+7xM3HZ9JLVQ==
+X-CSE-MsgGUID: J73EaIEERtyW8wW1Vwcf4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6392874"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6392874"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:52 -0800
+X-CSE-ConnectionGUID: kLvOoivlRnqq1yCxxPPPaw==
+X-CSE-MsgGUID: 5IlJLEpqSIGCjEvcWXMZOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16836971"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 05:09:48 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, Hyunjung Ko <hj351016@gmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261116122001.3096223-1-hj351016@gmail.com>
+References: <20261116122001.3096223-1-hj351016@gmail.com>
+Subject: Re: [PATCH v3] platform/x86:
+ lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
+Message-Id: <179725378344.11961.8601169788727739000.b4-ty@b4>
+Date: Mon, 14 Dec 2026 15:09:43 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,36 +82,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214115505.3446374-1-ranhongyun1@huawei.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Mon, Dec 14, 2026 at 07:55:05PM +0800, Ran Hongyun wrote:
-> Hi Linux kernel CVE team,
-> 
-> CVE-2026-98980 points to this fix:
-> 
->   8189ab688f5a "namei: don't reveal overmounted entries in refwalk"
->   Fixes: 8ed936b5671b ("vfs: Lazily remove mounts on unlinked files and directories.")
-> 
-> The fix has since been reverted in mainline:
-> 
->   214897acc8c2 Revert "namei: don't reveal overmounted entries in refwalk"
-> 
-> with the rationale:
-> 
->   "This bug class is bigger than can be fixed with this simple patch.
->    Back out of it and give us some time to fix this properly."
-> 
-> Both are in v7.3, so the fix was only ever in v7.3-rc7 and never active in any
-> released supported tree; the CVE's fix reference is therefore stale. Please
-> move CVE-2026-98980 to REJECTED via the CNA remediation process, or, if the
-> issue is still a valid security bug, tell us so it can be re-pointed to the
-> eventual proper fix.
+On Mon, 16 Nov 2026 21:20:01 +0900, Hyunjung Ko wrote:
 
-Yes, you are right, it needs to be dropped, thanks.  There's a number of
-other cves that also need to be rejected as their commits were also
-reverted, I'll go run the script on the tree again, it's been a few
-months since I last did so.
+> fc->work is scheduled from the extcon notifier callback
+> yt2_1380_fc_extcon_evt() (and once from probe), but it is never cancelled.
+> The containing struct yt2_1380_fc and the extcon notifier are both
+> device-managed on the serdev device, and the serdev driver has no
+> ->remove callback, so teardown happens entirely via devres unwinding
+> when yt2_1380_fc_pdev_remove() calls serdev_device_remove().
+> 
+> [...]
 
-greg k-h
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
+
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[1/1] platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: cancel work on teardown
+      commit: 713a34594e22c8078d64dd9267c5577eacb30fd5
+
+--
+ i.
+
