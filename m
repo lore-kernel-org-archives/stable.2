@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239279;
-	b=rPTOdSTQ3Nzc3c7wDhDFQECKJSu0C5C7YXnTslfd5toaVpyErNbiok9TDdTYRI4dU0hw
-	 EUDg8wjG7Xk2ybOFw2T3+EX7DY3wEIqidEv3g3yuODdArkJ9HeDrr4S0vGElTNY7wFteJ
-	 RDnLuBcSQH7+FGswWttYdigX2KEAi/CrsmLz0iclfwg6l4VAf7i9qQU7mO8g9rmPJKV9E
-	 k5sXvQ5CH+I56Dp6Cw+/uPlisTwejN+HxR3iPE6mqUtDEqEDQhSnK8m5CrMH9v5ENVHUd
-	 65uukKZ2t+wtW0ev5h3Kh/+VWDlioW2XSboNeoM2TRKzMKReh6W4c0QQW2zV1yBhf/g==
+	b=WEiMmdaLCFQhZ0NQg9d5MccqewLEkx6Zas89aoK1a6WR2eaLkRmrU+C75LwqPWC0jW7h
+	 YyOgVgNyhfkcuDOcPKaqL9/E77oPxnXdTt/oqaohMmZaYiljiapGUotLI5ctyXMx+UIWS
+	 9PvecHTqePGp5dXOG6NMi2SPl52Ebn2QYEbJDLncImMEejskD8llKaGuNgr+zwItAxe7E
+	 7ZL8vLrMl5EMesOzzTL8fiom4daIQcJIry1qYtnZix4UWY8oB3CqricNx7DwQJf57uWlo
+	 xCZRdt7Fx3tS7vX/5qcsEmLp4UyJsIH5GpHY9dKuu0dUEZuPr3HMbeHN6EYcYxq4Z0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aWO77xuLTMjmshkB8igYrqQOseJihI/asYbhWfVCEco=;
-	b=zAUEQw5GDQYdjVQzdt6iV9Mb3aXAHsAgQcsulDAvIeJAO0syTH7Ly7u1uywUOXGUt7lF
-	 VndHSJOz/crg3XQSRD+Oip12/ys+3vrGlDRUWE6Qzpx6Ef0W+XnJcppxzrGQ3MdcpvHIs
-	 UezQ25Ealg3bxzmyArBf8cgpGUoky+22klsG0I3pRfi9WgMb/YMyeQfsFJgZmfJC/FxgD
-	 knP+ao4F+Uy22b2TiZiabpc9aird6BU0c7hTO06AvhBWiNGsYAqGOFoNBLVDjyjKTmqXb
-	 cnFAgIvf3a88LTDM7s0ESw3Eud+M/Bf6E9ni0Iffl7k3f7KqWD00yrQKi7MDt5U6c0g==
+	bh=bHGlifxtOl0kXyOZwozk75p+OBZDsSBN83yvcsk+rZI=;
+	b=uIJFOxvO8rWbyrhlMeXzhX/NS7D2oa26mClRTv8NsVBaGkRjAA+4GU63gAeBoj0DpqVJ
+	 2nmqTTnb9HOsjcgVoMGQz6+D7sx67eBiPy3R0XgzLtMjZCuxmpqs8hkrJ+8wfMbRR0pka
+	 PYhhhaJeRSB+ZTWu16lmXyKv4ODzOAZ2vlYzp9qEe3Cl9hJ0Z9srVrJdoXYSqvuXWiEuN
+	 rRhQp8c4GnYwXB9I+TVuoza7YAmU2TE8I/WGbeFDcUlFnXLWMb3XyQjWUWtt53I/URpS4
+	 EV6Kt7euwvRXYjDTiH5eWblADUWIBDYtALqBkXxSxBI1SSVCl5rd1wOJcC2XLKVkKPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1r1Jvbt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhJB6sdK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F323606DDBE;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551F460A260A
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1r1Jvbt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741241F02807;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhJB6sdK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C581F01801;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=aWO77xuLTMjmshkB8igYrqQOseJihI/asYbhWfVCEco=;
+	bh=bHGlifxtOl0kXyOZwozk75p+OBZDsSBN83yvcsk+rZI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l1r1JvbtZHeH21kFuldwGF+OWEBE9jf5sj3qmCuUI7MRAFkmYcidwyQtAjsjFWqXS
-	 +loujqFHUNKekfktDDfLWwD0mQRY5y0qnehRoK0LQNEXEPLcwM9F8RENPFh1jgbATG
-	 ZHMyQoNCfcXVLGywsA7mFlPpd9E1QloZ9pw9u7xocffgszA6sFf2TNQ85LWKaUDkUi
-	 yQut0ec2n38d+HRpJz1xWF2g1ykowVB0Ioe+616az25lgxzUKIb+uFv+cgDBTT8mFB
-	 YMAWetdiAwtMVf773ew3lYduK3dxrgTlC48WdqlQngBbCFWMqRmP7SlLRTXZcYFnrQ
-	 ypKDnIZOK+z7g==
+	b=FhJB6sdKLHVqszTe7I+prtL9powQ6fp2YlniDPC2eRl9SCFe+ZZpMriU76hoO8OAB
+	 qnoDnUuiEVojij31X8AVEozO4RsQ66Fw6zUiJts72iN8pHWDB/znCWUmUNWgg0l5hn
+	 6oJmzh9siiDgc8ZFIcX4xD2IhT+RaPIY3FxgnvdKnoLM25B/j8vzLTamrYYloYnLLE
+	 LBpxKNq/7u6q6u/2H3QDM8QBGgvI8qC8ztkIcTO/Dy8WtSqQV8KDhGSXrPV5tqf8TD
+	 DTY22O6HQ2D++fB0oESssnX+Q05iipqmyPYrqyOmqyxoPTt7mJslkYXQVZC3UQa7Po
+	 xih/QdRTN52CQ==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] media: radio-shark2: initialize usbdev before
- registering the LEDs
-Message-ID: <20261214-tungsten-barracuda-of-leadership-3a152d@quoll>
-References: <20261212144503.3791533-1-yuanfuxie@stu.pku.edu.cn>
+Cc: mripard@kernel.org, jonas@kwiboo.se, jbrunet@baylibre.com, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, khilman@baylibre.com, 
+	neil.armstrong@linaro.org, tzimmermann@suse.de, simona@ffwll.ch, 
+	maarten.lankhorst@linux.intel.com, dri-devel@lists.freedesktop.org, 
+	martin.blumenstingl@googlemail.com, linux-amlogic@lists.infradead.org, airlied@gmail.com
+Subject: Re: [PATCH v2] drm/meson: dw-hdmi: fix NULL deref in HPD thread
+ handler during bind
+Message-ID: <20261214-industrious-muskox-of-warranty-afb5c7@quoll>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,46 +63,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212144503.3791533-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 22:45:02 +0800, Yuanfu Xie wrote:
-> shark_register_leds() is called before shark->usbdev is assigned. It
-> registers the blue and red LED class devices and INIT_WORK()s
-> shark->led_work; the LED sysfs attributes become writable as soon as
-> led_classdev_register() returns for the first LED.
+On Sat, 12 Dec 2026 21:53:44 +0800, Yuanfu Xie wrote:
+> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+> meson_dw_hdmi->bridge without checking them, but the handler is
+> runnable long before either is assigned: devm_request_threaded_irq()
+> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+> when the encoder attaches, so it is NULL even after ->bridge itself
+> is valid.
 > 
-> A brightness write in that window schedules shark_led_work(), which
-> passes shark->usbdev to usb_sndintpipe(). The pointer is still NULL, so
-> __create_pipe() reads dev->devnum at address 0.
+> An HPD event latched inside that window wakes the thread and it
+> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+> and the line is requested IRQF_SHARED, so any other device on the line
+> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
 > 
-> Assign shark->usbdev before the LEDs are registered. The assignment
-> only depends on intf, and none of the error paths use the pointer.
+> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+> after an interrupt raised inside the window:
 > 
-> BUG: KASAN: null-ptr-deref in shark_led_work+0x142/0x1e0 [shark2]
-> Read of size 4 at addr 0000000000000000 by task kworker/1:2/31
-> Workqueue: events shark_led_work
-> Call Trace:
->  shark_led_work+0x142/0x1e0 [shark2]
->  process_one_work+0x59e/0xd00
->  worker_thread+0x2d0/0x6c0
->  kthread+0x1a8/0x1f0
->  ret_from_fork+0x3f/0x70
+>   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+>   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
 > 
-> Fixes: 4faba767c6243b43ad975406fe027be7394e4591 ("[media] shark2: New driver for the Griffin radioSHARK v2 USB radio receiver")
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x104/0x1510
+>    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+>    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+>    irq_thread_fn+0x45/0xb0
+>    irq_thread+0x28f/0x4b0
+>    kthread+0x1dc/0x220
+>    ret_from_fork+0x3ca/0x530
+>    </TASK>
+> 
+> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+> ->bridge->dev are all in place. HPD edges arriving before bind
+> completes are dropped, the same way the Synopsys driver keeps its own
+> HPD handler out until hdmi->bridge.dev is set. A separately posted
+> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+> 
+> The three pointers are loaded once into locals with READ_ONCE() and
+> the handler works on those snapshots only. dw_hdmi_setup_rx_sense()
+> sleeps, so re-reading ->bridge->dev afterwards could observe the NULL
+> that drm_bridge_attach() stores when the attach callback returns
+> -EPROBE_DEFER, and drm_helper_hpd_irq_event() would oops on it. The
+> READ_ONCE() also marks the load side of the fields that
+> meson_dw_hdmi_bind(), drm_bridge_attach() and drm_bridge_detach()
+> update with plain stores.
+> 
+> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+> Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/media/radio/radio-shark2.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> Changes in v2:
+> - Read dw_hdmi->hdmi and dw_hdmi->bridge once with READ_ONCE(), sample
+>   bridge->dev before dw_hdmi_setup_rx_sense() and use only those snapshots
+>   afterwards, so an attach rollback that clears bridge->dev cannot reach
+>   drm_helper_hpd_irq_event().
+> - Add the Fixes: tag for e67f6037ae1b, which introduced the bridge->dev
+>   dereference in the handler.
 > 
-> Tested on Linux 7.3 (c03c1a14507d, KASAN + LOCKDEP debug kernel) with
-> the unmodified shark2 module: writing the blue LED brightness attribute
-> while led_classdev_register() was returning produced the KASAN report
-> above 3/3 times; with this patch applied the same trigger produced no
-> report 1/1. Builds with W=1 and the default options add no new
-> warnings. On master this patch was only applied and checked with
-> checkpatch --strict.
+> Link to v1: https://lore.kernel.org/r/20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP) with the driver built
+> out-of-tree from unmodified sources and the window held open by a 3000 ms
+> kretprobe right after devm_request_threaded_irq() in the bind path: the
+> unmodified driver crashed in 3/3 widened runs, and two further runs crashed
+> at drm_helper_hpd_irq_event() when ->bridge->dev was still NULL, one of
+> them without widening; with only the v1 change applied the same procedure
+> completed bind() with no report. v2 compile-tested with default and W=1;
+> v2 runtime negative control was not rerun.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/gpu/drm/meson/meson_dw_hdmi.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
