@@ -1,119 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246282;
-	b=D7muvrTB5ueVorEIs08xrajv6mLqeg1z+58GmqMXevfHA6M5VXnawuAUM40jdvZ/v5Qa
-	 ulAg1+neNOhURDVxbkMCpaLmV0Vy5QoD/iMuq2vWoXj/yPjYm8BDrTwiEFoTcKjwGyojW
-	 oJ6n//TPdnpYMFANg+gL5SGwphlfTjYPixH6YTTFfX0vo6D2a3ViQKEDwAgiMF/X1wpju
-	 z6iUT/Eg3wBgo8a68BphexjoT2AmuC77pZwhWDazVSeyLutav3EK7SRwHeUiF5JBDFoSy
-	 cxLpTsr8cQVfn/xlJ/FeGg1iItfsxdkxREHp+q4Y3dGdJTRHJJwU9tCfmwpAcOte+Ig==
+	t=1797246295;
+	b=eWApSLao6yLfVIlUkT52eTCBBmxrNSbvbo/SL0X1cezzn9/QbxAMx3SlS1vhmbYu920W
+	 lkCOpZAdqSiKOop6YEaRDQD1UzFJuKA1uH0LMnd4YUFqahbjGo1A8g9iCV5oLUnt9Kvgk
+	 xLFZO3cmHfOz+UvlBwFUzIR7N4dRd2dCob8GOdkKOES4VLdLVxiAy9PDptuKEmZfhOGZw
+	 HNEjG2qSQ5eBo0FoBhFN8XDzNh/IOWN+vOkLlPwFhber8RQ8rU/DeNY/oO9tSMMltBIUm
+	 GP/5rxPNU/oUqdwTdqTJS+FIb0qPiSyjhR2+ZPVEsLOXHaBa1qZxjop7mPkgRsl4zbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246282;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=58gDkJo8N+Yx5OLMdDjX+YWJu1iSNQVKA/E/fDvc+xo=;
-	b=ZG9uJ2NzbymMQs4lNQm4v5SgfCWIsizQLREsUjTwsGNdjRDJAwGKqtY+0K8uPhQIz5r7
-	 0SodNpS5TInS+LwZxGjzc7eWaSSP32v64z6AiALEa0QRPXGTc1IF6DmlBMpFfvtZddDLE
-	 d6t8LmenCdxJIJr3DBdexpXYvvGRq0sgq/Vo81vbTRZAMYqf48a2io9oykoUmSuepLLv8
-	 wclanMzNrPopTJsqpcttnN9XM3Awgd+KaJl2/4Y1t/GKupSTeAmjxFSihwX5sAIpPv/3X
-	 Q8GTyjDGCmUeEG5jLDB8TwBgxJaWGrHlfFajs+Do1+i0SgPAsrBykshm4V/WultIypQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246295;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
+	b=AbpC/0h3duob/LS/5YWPmshyZ4ZkpEesmizXRMyxCtMvK8Bk8YcD0QweBonNQDaC47Wp
+	 q0cmLJ2vFq0A7fFEe+zxsUodTLyYnL8jcwuK+9osd5+iRvOVb8qXrowOTsjpBWgeL/9mA
+	 L/zvoIRnZzYEEtRkvYPNU5yYmUtD7aStSwHZDuLVSLH86g8GBvF1tR83sO7eO3SxlXdYL
+	 vdLMToTDBwBrq6l5XVreWdYSp8353mNWPzPAHz13ZPnRH/EbLXZd0rlQW/OZeNxobBf3O
+	 GEFvxnH9fsswVcLEg4FlHIP2dTlMn11GFWRNhZP3kV9HoBoymKOdQtB7Z0GS3GXlhdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=qU6SdnHf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Dqtl+JZ+;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EcBkezqE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MBVnQYdX;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F3E606A32C
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58F3E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6E2606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6E2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=qU6SdnHf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Dqtl+JZ+
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id A00CCEC027B
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:04:41 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 14 Dec 2026 06:04:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797246281; x=1797332681; bh=58gDkJo8N+
-	Yx5OLMdDjX+YWJu1iSNQVKA/E/fDvc+xo=; b=qU6SdnHfr9O+YOzsVIaP5cu00S
-	Gjcd/onYzYOczr2lMqxM/rjyAYglccndlc64UpvgX6m17YgGsnnZII/8DCjcsvSq
-	5WW4WhTvybgrbPk+L+ZfXxFkLWWuCudo9tA6FvBBMiUL6PjaHix3jVc+eWyt2xY4
-	IOEONfj4BTVsg8oCXzWoIzTSMX9zAFESbMTXFNmJRkIbcfK3NfrFxHj1VkmRy49J
-	6/R1q6+hWz2FOU4xEsSLJzB1ZNmH2t7xSQgweAZ77jNazFqUsWT0n2cVJ161PNsG
-	iDB0wRaDPwdGXv947apmOJfDDCLw0c37B1pKphxisB0tsj4TyufWINVUt+rQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797246281; x=1797332681; bh=58gDkJo8N+Yx5OLMdDjX+YWJu1iSNQVKA/E
-	/fDvc+xo=; b=Dqtl+JZ+1OR1AifijA3Sm0TQmNT3EM1PGH8z8foOTTFvdy2Enaa
-	TY6d7KWQ/OumDjkwpNmXDj+YiWb1uMlmwauxNGHUg95QygrkCeyKQRktZBQz2seY
-	W4qto1GSgN8VUnI12KXokCETNCFBdyx3DVHKI2mGuo/vVSBw/6L/LPILsx0rtGBS
-	4N+0ewmEZRDZ9HK1nhGEDpFlQPPXAZR+nHfFOwuOspmIBK0qS6wW3VkPBphNzXJ0
-	FKTlkJdXkZDZw0R5cgsnI2CdwTFy+KQiUCzNFI8r+EHec6E1/huwhb1CEj7H3tRX
-	XzgkYpX+X161BZ3f6tHarzvS6qxMoSjqXhg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797246281; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:SVs5UnPIGOIwuqu+Mkzp/uKsDXahJ4G/35/5S3R/UeFuAiX
-	qLWfI9W184ldPiu1JDZnFx0e0tJ+8m+wSfOrZdAltA6kOrCu26jfk1yVXeG8Mjkg
-	k3QddLvOdGgJ6k6Zsqcctfz5O7KMhEnXhgQl2QmOUchQTFZ33GgCJj9AceazHjYc
-	RWoV411XnkbAqE1k4l79U1/z+MZvImQGdZLLUyKEf/pxkvbbTIW77fPmyS9cVbK3
-	KMcRauMFpy2NjEvfxwHK96MzmjObHt/kZCkjxc5mHH4uxOhFL7hRA0ag4Sj7nEQ+
-	ltEVqGN6G2dSsvAwYCeGVUMI8dL2T0DXkhsosOg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:lW6HrMEARSupweFv5ehWszGtntO4588bNWX8QD6yjQE=:fN86DxgAhA5zvJvxAVfuRZjhuyX+7VLpUIoYpmN81qI=;
-X-ME-Sender: <xms:SM0fa5AVFcc5O3itvUvD63_WCsCCg20-tvnu1uVLGdfex8jIy2f2Cg>
-    <xme:SM0fayaqFeyHBmz8QU7RGvpWjEDS0xNtE5HgHNDDS20RqR2DzGjVE5YZ3P8WllCF5
-    R2ujTFBk6REYob38841CU5gmNDrIE04_1dWmFd8JkA0vml_ag>
-X-ME-Received: <xmr:SM0fa-zhhZwXoZ_s569Mxj0RyEWVq4E3Fgp3RlqwZuK66pT8iyv1GKZnKn0fz7l_FnZLNY_pM44hagvgbfUEaBEp>
-X-ME-Proxy-Cause: dmFkZTG19Mr39qZRlNFMkNTAjw4D9lB32THO2Utbr6CyFHShwBYWGpS12gCYy2FXz3EDPo
-    +K4hZf8BQJJqieKREGECyL49NLNrq8+jYI5+Y9759ylfOUGqq7gmrwZhPNC7i9cgeTsvzP
-    xMAU+KbKgWJv+N+WsiyCgPF8JX2gwYW4x25WX3oNzySlO8szJGF0vhoujiNhaoK2i/8sf+
-    UCNQ3WdsvcOVDzrzPRpteKVgNn9o7BBCBOA/CpJ7mM2oeQPJDQSjdMbn2RKkvdTEL+a1q6
-    yJiVlP8pJkQ0J4rUKKCCBR+7/fL93fqAW2Za5nEZGoHjcfFp2BYKSK5EQ12sLx3e/RqNTr
-    LWgl+vheFn8zVpm1oXmeaHA9hlGSzaErzZ/P1DbpN26BHs2OlPHM3aXql7Ohm/yJVHoaCU
-    YcAOcO1IgjF5t1ytzjYmtIsU8mQn9e+tV6Sbm+5AIqGuklL6xy/JujkY8YrcTotOlcPCYe
-    LOOOISUBuRXVjRSmRUYII2tNH26fE5hVeKba+9cnKJNBFrouY3jrt/46plIlfiYeOYh3ni
-    3CEaZBekEFQwYpryH7xWLgyjgpGI02+WLzB2UvbhSnEI4NGfcTo3XQj05og628BJBtYNfK
-    tJtwI2u2ySoBYmppASYMn7Vv7qpaVcGzQNstn1gHWpQGjmcSB1dU2P73onnw
-X-ME-Proxy: <xmx:SM0fa1d3iquL6csMsTnS4ICRQwSiTOVC-E93iY9Az40XvFk2WAuO3A>
-    <xmx:SM0fa0J4mSNBTPsccNVUwDaO5ihz_hwe4KQapnijT4E-pbWfGceiuA>
-    <xmx:SM0fa-2F6AFaQdcZTX0xSCtVep87m8gGWQLuJE8BYRZQAKeDZTY_YA>
-    <xmx:SM0fa9a9UWI19YE-8UJvOW5hSF2sT_V7x4fOSlLVpcNCVeO8nZGnqg>
-    <xmx:Sc0fa22_qbE6TdRxf2tHTmBahWWIwtGx0TwnC14WVqdtiXhVP8SCslE_>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 06:04:40 -0500 (EST)
-Date: Mon, 14 Dec 2026 12:01:04 +0100
-From: Greg KH <greg@kroah.com>
-To: dickson.wu@certik.com
-Cc: stable@vger.kernel.org, tz2294@columbia.edu, axboe@kernel.dk,
-	hare@kernel.org, shinichiro.kawasaki@wdc.com, hch@lst.de,
-	linux-block@vger.kernel.org
-Subject: Re: [PATCH 6.18.y] block: unpin all pages of a bvec in
- bio_iov_iter_align_down()
-Message-ID: <2026121432-anatomist-riverboat-7d7e@gregkh>
-References: <20261213-bvecpin-618-v1-1-a0a59e3054de@certik.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EcBkezqE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MBVnQYdX
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAh6Mt1918451
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=; b=EcBkezqE0YJUw4cq
+	DI+Z+4kiaUF3X+hrdpU8dFBqtXWpIDMhrmp+mPEXz9GQYgZWWgIXYbTr4vAWSBsO
+	YnaPQmVbbloWEIH5qEq4qSfAWqnMmHVrDXI4Wi6Isz24e1KAlW3fU5znbuONf8lS
+	kBqXkLbrbhtcPdb5+h9VyVhIBMPdhxcOZlLTW72k1A6fdpXnNW5gCKpGSW5ZQK01
+	DbOCkcKIq1E9ufMN6sbphqreqETIbUP4V9n5EbFWUGK+qhAgmEYYvj2SW3EeJMXj
+	zQ9IuelITIMMBMbOhzfQAJhE00nKINJORKRKsTEGYBSwV26iB9l+WLibLcMqJXW4
+	+BDKrQ==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcqw0nuc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:04:54 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f04ab90a90so74889e0c.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:04:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797246293; x=1797851093; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
+        b=MBVnQYdXbekWAoDKCXXbvOxlaeHqn2dMLWyzOULknEQ6sGAU1DdGuFMV1m+xdQ5V7p
+         2OaWtpEItT9NpAA2qU5FMuFbVpTyYvakBsy40e7k0lYQtqSVB6VxkbNlWRdB69DFTUki
+         pCnHPlhahE7Fg9YRj5AjM74HlyRAo8lDgsOhqZhmhGF4t9MIsbjazTaVbW1u2XnyjfZi
+         VGwbF0zuJs10KQQx/2qrkrsDLhdTmgmPKyWzzOwxI3JyEiinIOLGAZGwf+PohYlG2xD+
+         zNeS8LrNnXgNa4Hxt+6auSDD4S124Y6n3aGktROO6K4WLOBbEPSRJUB//g9TgZNS25v+
+         pZ4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797246293; x=1797851093;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2mFPqE0eHDekiSxVS/084OQHI8jZt6PbIxCn7rdyH7M=;
+        b=BQv5RQLDSMx7Umt43ozJ5slmRYXCf8Synr0TGVSqhvCqlCGxmjgDGSlJW4K8ciY0iO
+         GHA2dsQqaBZs/paGDN+ZC7YFHEKD+MRS0vu+JhldhSz8UaQJMiHrjSTVXhWp2Z18ou+Q
+         o4ayiUtnMWENmfeQyIrOfvXNJK2YOakrDEWJnjrWqBaQ584yz9Dq1ImyiKuPiiT5v+At
+         3ozXDPrAgGNhJzTTAcBtiiPqLdRPLmQagIhor6Z+yhR3+rH6FUTNetDlDRgrh8SZHK62
+         MQvWlGNkVjK7GKD82dXxaDVSMXxMTIsqZRUHGcah3ykcU1zRIdq2ozM74j2n9/aTE4Fc
+         i1og==
+X-Forwarded-Encrypted: i=1; AL+hErGVGQA0IxbeE2YWI1P3VhMKSWlEdfikBGYN9vvEhaKhUm5zsYp7hit+VTGtqaH73J7Fizyt9XQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGd+i2DfF0QeUQSYWy4P0GCb3Xl8Z+Sc8pct8Pl8gAdzcrza+c4
+	9rZhrR3AB6QLX0Y+nRzFcA3Ap17/JFPJkucY/MNcBvUF2efqIx3+QixVLrzApXU1xdpmzfJ/VM1
+	hRZMU6WOeoGYy3EhySK+6v+AuSjnarcjelNcjZOC57JgaVsjfEE6dAVCi6EU=
+X-Gm-Gg: AZFdTZflWFv2hzz0Jf5QwpiX82UOH4CALJwtkbkrvTSow13GqUSb9LgmNG9GdKUsHbw
+	A8dJP20N/jfatW8NiPXQ5YR7WTnSv00fx3JkHEw9MwZ7ex6MtkNV7IYYn2OSepJ6aeoFL6BVc3L
+	MUR6cGv+h7rEozB1fIbQuV+9pU/I3eHlf0or+p7dbnf0PFfIC7c/wqYYdB21uA3VhY3pwc+yA7x
+	6iKnWJ5B0+5IxwQrN0UJP+6BcA0f8nsZCCucFXy7dZz0fc4WBEEm44L80Fa/UYjGrqcKnR1qW+X
+	z8qKBp4QDkTWN+Ns7bsFSoN+RIxj52icjS43FUvvB1PmpQVn6EkkwrB1xslJyV4n93uFmPGV9He
+	dKi5liAkylzJgxt+EAFsKlM2YRag6fdKlu+PPpYv7yELXjcs+0l4iHx4ra0uGpbwrBvEVOtQ=
+X-Received: by 2002:a05:6122:680b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f17ca1eaebmr3085532e0c.3.1797246293001;
+        Mon, 14 Dec 2026 03:04:53 -0800 (PST)
+X-Received: by 2002:a05:6122:680b:20b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f17ca1eaebmr3085503e0c.3.1797246292534;
+        Mon, 14 Dec 2026 03:04:52 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560178938dsm162057266b.15.2026.12.14.03.04.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 03:04:51 -0800 (PST)
+Message-ID: <25bbbc2c-8f13-4e43-b871-57431ee7978d@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 12:04:49 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,70 +115,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213-bvecpin-618-v1-1-a0a59e3054de@certik.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] i2c: qcom-cci: Hold a runtime PM reference while
+ halting in remove()
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>,
+        Wolfram Sang <wsa@kernel.org>,
+        Guangshuo Li <lgs201920130244@gmail.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
+ <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: BJB3sO47sGBctAMaVAruwZwtZ597GqNS
+X-Authority-Analysis: v=2.4 cv=LvoHWXdc c=1 sm=1 tr=0 ts=6b1fcd56 cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vtxEUVkT7waMBiOsAPUA:9 a=QEXdDO2ut3YA:10
+ a=ZXulRonScM0A:10 a=vmgOmaN-Xu0dpDh8OwbV:22
+X-Proofpoint-ORIG-GUID: BJB3sO47sGBctAMaVAruwZwtZ597GqNS
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX8xQEFAKAlDvo
+ zhjMM1chxe+UlcVwetkcJVdV4J0Xkqm25wJbVlJooVTC7P9xpCwj855Q4fc/fqvpFUKPeCxHNkI
+ VraGoZcwcEFSTHi4azSxbtRrUyJd3kxbfYKnDjs/BNiYWi/8Sm2XrIul7TAFBQAmiIvO8+rrvq5
+ CDRQVDyWgcjO/RndZXIIQK6op/+XYJgMhioq9I0abRwatujJTJPVh7lkXDGmHcy/Ew2Lz5BQWH+
+ Y5TlTT7qIpnINxhz5Glm1qmgWGCppgRy8BaKnoXT5h7/bCb+T5AXFewGi2fsd1EyXVZgvgyR0Up
+ cICnIsfdRqaD1iaBWb1fMWD9YnlKXtaRez1pOm/Q1yYhHSM+WPBym4Q8kj4QGaL/lZ3oO4hZFib
+ LAsbPq4YfQ1sqAQK8uKNmONsFUOl4bsHiUpBvjZuPpmxtOAjgzPwB5izW2l2LG9jt+z/v/GGtRJ
+ WaPJHLbwQRYzwqg7sPQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfXzqPgVwkbeLFc
+ QGzp6P2+vk6vasdmNOIYmOBp6T9MaS2O5/yh5y/GdZa/ce3d1X9F8fkL8XxMfwTCyFJXSe5JgU5
+ dPbMt7ZDxJNULcBylNeRLlVHLi6VZPo=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 spamscore=0 lowpriorityscore=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
 
-On Sun, Dec 13, 2026 at 05:47:38PM +0000, Dickson Wu via B4 Relay wrote:
-> From: Tal Zussman <tz2294@columbia.edu>
+On 12/11/26 3:16 PM, Loic Poulain wrote:
+> __device_release_driver() drops the runtime PM reference it holds for the
+> device before calling into the driver's remove() callback, so by the time
+> cci_remove() runs the controller may already be runtime suspended with
+> the CCI clocks gated. cci_halt() then does an unclocked write to
+> CCI_HALT_REQ and waits for an acknowledge interrupt that cannot arrive.
 > 
-> commit b91a661514f3a3ce5add42fc1f2eb17b61eacaca upstream.
+> Resume the device for the teardown and drop the reference once it is
+> done, skipping the halt altogether if the device cannot be resumed.
 > 
-> bio_iov_iter_align_down() drops trailing bvecs with unpin_user_page(),
-> but a bvec built by iov_iter_extract_bvecs() can span several pages of
-> one folio, each with its own pin. All but the first pin leak.
-> 
-> The partially trimmed bvec has the same problem. Shrinking bv_len does
-> not release the pins for the pages cut off by the trim, and
-> __bio_release_pages() only unpins the pages bv_len still covers at
-> completion.
-> 
-> Both issues occur only with a logical block size above PAGE_SIZE and a
-> large folio backing the user buffer. On a device with a 64K logical
-> block size, an O_DIRECT pwritev() from a hugetlb mapping that ends 16K
-> past a block boundary leaks one huge page per call, whether the
-> remainder is its own bvec or the tail of a larger one.
-> 
-> Unpin all pages of a dropped bvec with bvec_unpin(), and unpin the
-> pages trimmed off the last bvec as well. Move bvec_unpin() up and split
-> its page count into a helper so both sites share it.
-> 
-> Fixes: 20a0e6276edb ("block: align the bio after building it")
-> Assisted-by: Claude:claude-fable-5
-> Reviewed-by: Hannes Reinecke <hare@kernel.org>
-> Tested-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-> Link: https://patch.msgid.link/20261009-blkdev-fixes-v6-8-307939c387df@columbia.edu
-> Signed-off-by: Jens Axboe <axboe@kernel.dk>
-> [ adapted to 6.18.y: use range unpin for bvecs spanning several folios ]
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+> Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 > ---
-> 6.18.y has no bvec_unpin() and its bio_add_folio() can merge
-> contiguous pages from different folios into one bvec, so the helper
-> unpins by page range with unpin_user_page_range_dirty_lock() instead
-> of unpin_user_folio() on the first folio. Page arithmetic replaces
-> nth_page(), which this branch lacks. The fix is already in 7.3.y as
-> 2bfdba4243ac.
-> 
-> Tested on v6.18.67: allmodconfig W=1 builds of block/bio.o, base vs
-> patched, no new warnings. Under QEMU/KVM with a virtio-blk disk
-> reporting 64K logical sectors, O_DIRECT write/read round trips at
-> 64K, 256K and 1M pass on both kernels with balanced GUP pin counters,
-> and the gup_test PIN_BASIC_TEST and PIN_FAST_BENCHMARK cases pass.
-> The hugetlb tail-trim leak itself was not reproduced.
-> 
-> The backport and the test runs were prepared with AI coding tools
-> (OpenAI Codex agents, with review by Claude). I went over the result
-> before signing off.
-> ---
->  block/bio.c | 29 ++++++++++++++++++++++++++++-
->  1 file changed, 28 insertions(+), 1 deletion(-)
 
-This has diverged from the original a _LOT_.  Why is this needed in
-6.18.y at all?  What bug does this fix that you are hitting that you
-can't just update to 7.3.y instead?
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-thanks,
-
-greg k-h
+Konrad
