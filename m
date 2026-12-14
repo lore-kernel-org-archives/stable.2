@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254516;
-	b=GhIpLj3/VPSsKjDMv+Ue4KZa7gFMgYDMuRXPxHJ2lRmkKvyySVYi1OWv1wAH914XvbNN
-	 dA0iETURzdXxVwftJPpve2sCBE84W+jgwvy12TgbycgZnxz/RaYIEOR+W71Egc+6WO0in
-	 QivG/WSCEdcvTzqNaWxAJQTLh9dZlsvsaMDpE1JdSKHvtx6FGapIp42iR2eKgOducJqcj
-	 NvOwrskUfJ7DKUE8YSZE8M1yPr/lLBZFmbNMmoRqYIGG26joTzgsWARGd/GoOdbRofZvx
-	 Xz7nqwxx2VlKTclE87Pwta5GxNDGS1N6p24zgmnIbCTqCFnrDPZR4chqtMCVY9oFGiQ==
+	t=1797254558;
+	b=4uZNWvuA942RcqovE1XLyKqbCzvoquQH/IxnCWeYCq/3qFIzTqI5mxDdxXuOTu2mq/I7
+	 3WlpzEO6nqZqgMzlv4Uyvs/n5iqACtc5RQZc1Tc/s7wPiI1X5kd9scLoxZkZLV82ihTQ5
+	 XIrxgcjqXfQ7xPP/dbaddD9OXCvJUQCfiTuF7TMcil8ay4TB18ufyy+PXVkaqyTwahNYb
+	 taUuojCR27K8oiOw+4Mrb6wBexv1jp1vB3MSQErUeEvEz4CIuhXyj2NIoViz12rg7rBRL
+	 GHmem1L2KwvwVTmO5JXLROkzczFz9nMkxdNy7n1vIpjQdY2UKjnDzu/3HAiCcoqJfow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=oHJjxmcDNRP7eQ70husVR6wRXuUq6PiwJtPhR/gYpfU=;
-	b=edPtMTn7nFw15PQ1IwUKuYeQda9MlcYJ7BlRaNEUcMTrFCUWTlYN46PneJvgzJoQCKKC
-	 rqI07QuxKMxUJLwZZoZ3aa/3QN7jo9oQFBhOvmdKJo158IsW+l/yGaVfeUzq/UWoUAOpU
-	 ihc+lI867ZXU+o9uaYEbcMJ8hVt6neqskJJ+oIqWt88fyKCEVbl+VNRm3KeXDOTL9/HFq
-	 H8P150N9jClzMlY85i09YYGeleEfu5FSeSagRRCgLuEwzfS3fmo1BJARHEK6moaSjfii6
-	 YdGN8HrgfhFeYQU1AMjBQjCW75gi6vj5yLpUTew4KIxLM/hFRcO52cwSd2IA2UOs4dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254558;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
+	b=in1b/VmHpVzeIdsi6DULHH3dsHS51602cGw7IfB+JiLCLSnW761wtnt1VkVb4Se4otA9
+	 CuflxyghqED16a0DNhUT6kZeS6uh9/zS++aOJSbqTB/JRNUpZ0ptQgNx+TwRbUNz04z5O
+	 Z+y51oezDeuyMGpeZe7BfV8oQvPlxy/WNdxat4dH2COrSY3NOTGAzTjmJztV42yfNMmyT
+	 jWlwvlOZiV+7d60RcRhGpqf7gYl81cYAzx8FSU9+URqZvj/sDVtcNzU3WMPzA3eqMVdG2
+	 Hsoue9wuxpdU9DvnB00OydqHkpbjqBbWL6o054nn6iq/vQuBk35wqVflj8DWNMJDx9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=e2b.dev;
-	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b="jrTl/ds0";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A10E606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A10E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1222606A32D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=jrTl/ds0
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so34203445e9.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:21:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1797254514; x=1797859314; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oHJjxmcDNRP7eQ70husVR6wRXuUq6PiwJtPhR/gYpfU=;
-        b=jrTl/ds0UnijxcrXbzDFHfnZppYOwZ4wZG4osjlTt0UpouTVU/l+JsQQInsRydEloE
-         GX6Xi2/SC212B6LJ47j895A9+0MrsNwx6qhkNImVaxZE9nl4iOnXSIWZNZjIb93Frp+X
-         g3BdQi+uIga3UNpqXR6j6XR8ECM60edbNc5CCxAm52/oSUbLe5MoGmMEfByxfnMEeKkj
-         9SKw+1shHz9WFAy1t9qhja9mLRO+fXJXU8Erk1jjDwqb+pLhJffcWPjJ0KGfo1CXaR9y
-         AtJUCsr+6L0m9rt1ePd5Nax9KCZ9Sb9fClBxtyxmR5M4ryNrCKQEYg8RWxe2OpHuXrwW
-         2BHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797254514; x=1797859314;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oHJjxmcDNRP7eQ70husVR6wRXuUq6PiwJtPhR/gYpfU=;
-        b=IzJ5FiLsnHXo3iFBLhlGktscdM0V3lbn1LnWqe88uIt1n0/SbixCsEQONAmNlQp52a
-         FFEKPWGkikXrupKDNzWINomUx65TkEFLvMx5517z2EFW5cWzv+Yf0qCw5tjC/NJUNbmQ
-         KHFob5mt6LwrkNf6HjwyHYZLf3R0mCeattFoa2QtjXODP5P1wJ7HvuDQ0WYVJ9dm6hIY
-         KnsP1qJb/eeyGh/aqAzvs9Cx7AAaXbtqgyU03V7Qi6SHLX234hlO7W7ZRCq7WwNiD+x6
-         xUHfZE11g8M1WuftxiiM61F0Ev5/rvvZAbHEmV96G1D8lki8NAzohNxHv5L0cQ7qcnuD
-         o+QA==
-X-Forwarded-Encrypted: i=1; AL+hErGH3Cy6729TsZikH9HUrqK/ll0YuFhFFn60VbnFL9riPhw33VmfLQbAsIHPWE6/JDZmuGeSeiM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vg/xTylm3qqoonb/veX9j7c7PLBk8cf1l3xmJf6o2lobUPJkd
-	NydqEa9+8ryKgMdE+BN4S3vU8nD0Ngg38/1lPh9TDLiF8rDIzyDhuhblxDB/BUJriGk=
-X-Gm-Gg: AZFdTZc8+g6ynQmDOCUVB1ku9fe1bEWMYc/V7q1C9IPg6ULNEfeKxlpP+WrDBXLiZB1
-	Qnv1LeWK3/IaFMLHKEDvS0Gp/vHZrgUnA1HTh+OAgOgMLvN4jWHCErcEZzeoEiGYt0EPBdfNtgf
-	6+rbYUUzuI2yIzwXBtSM5k2SbF/FoBI1jmSGEEih/PWIMpnuHrxe04zrzqtM+wmP15wgwx8yFOx
-	o8RrHO498L0GFh6Mtrps80k/4KQ/gsEOuNk+uheFAETf/fENrwLfeG+j9w9h+ubV4gzf+fK2th/
-	E0grZq+tI95OGK6OQ1CvgmEzmALbyE7Bouwjy89j0t9qlNcrmEfcVul+ONL3VKpSwePW3JJb786
-	nol9enUP23cKzF3mWuCfkj1RqAWdRE2k8lsiJEbf+3Jd227pJfWmtzSYlGmUka0bSISpUa2J0Mc
-	AElqHFrzYoU/+w9YGAlMv7BLnnZm8cHyBDwPnvHeMs1u7ZJiplmK2Tlq+5lhL0o3aCEf7JmIHfw
-	DwS/j8bbKfUVcdfa2sLQKwMa7un+m/vWFYAW4SxLnPJunPgIndlZX/of0agT3OAmaIL62hgH37G
-	uINwR/9kwCe8VYiz1yBgm7Fl
-X-Received: by 2002:a05:600c:4513:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bc368c02acmr120186235e9.31.1797254514449;
-        Mon, 14 Dec 2026 05:21:54 -0800 (PST)
-Received: from fedora ([2001:1ae9:6617:a200:4752:c78a:bea5:1bc3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd858058cesm48179315e9.12.2026.12.14.05.21.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:21:54 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:21:51 +0100
-From: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
-To: Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>
-Cc: Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
-	linux-ext4@vger.kernel.org
-Subject: Re: [PATCH] ext4: retry inline data conversion on -EAGAIN
-Message-ID: <20261214132110-ax_tRiL2rtNNvpti-petr.vanek@e2b.dev>
-References: <20261130094048.1869586-1-petr.vanek@e2b.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwQmbUeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524581F01566
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 13:22:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797254558;
+	bh=mCF4oInSKms4PsH9JP47VM4ULCrds+noY5Ns/zedjHU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dwQmbUeK1YIHgp9TVFPOVLEnKRubqcdK9qxKpj3rTp29tLlN8ME71VEDD/5el+lu1
+	 rVeuKCYoInK+kVX4tGvG1iok1nwKBrTZrNUCr+uTBo1bMCpmlEek/2fu5qGpg8O/PN
+	 4BLLfvuKLDy/fYJs1SbO8nf785BC52hKVejXkHiovvokRqIOaM9+BLydQov/dGOiGq
+	 B6khoT2/C/8XTVtExNSUZ92jS5Ppu9GtVDYL7hoFWekOzrXo6w5fDcFtxzB6UFUvix
+	 RIs2B+lCJ9cAhjr9bU+iPyOu2D0uS4QFtoKe+qEbq9yl7dwFvU5gdXepQVG20XmgXc
+	 nVoLpNtlbukPw==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so28391091fa.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:22:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGrjiTLx2GBOMvsMaXyLgYb8D2ehH8eTpmshQhgW9deaBuRLP4fydn4ibkPG0aJoJV+2Y5nrKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLddHxjROFxfZwDHeZbzonWsvEL6NuDnLkGn25Xxuk7F96Mj7b
+	1pliwVltVzgOQwFOI7QnLQZtAH/nsfFGFl6Dl1wGy0Ze7rrs/+Cpp4B7ZwpZfu5B1vNdYg2NxHQ
+	8IksrG6tMp+tqFDg6t7ML36/IzsUFpUo=
+X-Received: by 2002:a05:6512:3411:b0:5c1:ae60:9b12 with SMTP id
+ 2adb3069b0e04-5c518980588mr1650950e87.60.1797254557049; Mon, 14 Dec 2026
+ 05:22:37 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,25 +59,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130094048.1869586-1-petr.vanek@e2b.dev>
+References: <20261214110600.3744103-1-max.kellermann@ionos.com> <20261214110600.3744103-2-max.kellermann@ionos.com>
+In-Reply-To: <20261214110600.3744103-2-max.kellermann@ionos.com>
+From: Xiubo Li <xiubli@kernel.org>
+Date: Mon, 14 Dec 2026 14:22:25 +0100
+X-Gmail-Original-Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+X-Gm-Features: Aa3M54qGE0bDVWkcsmDGEQwz6zneJArOyta1lEaIARIJZa6Yh1Gcov-M-JtXhN0
+Message-ID: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] ceph: validate the split lists in ceph_handle_snap()
+To: Max Kellermann <max.kellermann@ionos.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, xiubo.li@clyso.com, 
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 10:40:48AM +0100, Petr Vaněk wrote:
-> Commit e2c4c49dee64 ("ext4: restart handle if credits are insufficient
-> during allocating blocks") made ext4_block_write_begin() return -EAGAIN
-> when it cannot extend the handle, and taught its callers in inode.c to
-> retry.  ext4_convert_inline_data_to_extent() was missed and passes the
-> error to write(2).  It always needs the extension, because its handle is
-> sized before the inode has an extent tree, so with nodelalloc a write
-> that converts inline data fails with EAGAIN when a commit starts.
+Hi Max
 
-This is now patch 4/8 of the v2 series, with the same diff, after a
-patch that restores the inline data when mapping block 0 fails, which
-addresses Sashiko's finding:
-https://lore.kernel.org/linux-ext4/20261214130526.1892040-1-petr.vanek@e2b.dev/
+On Mon, Dec 14, 2026 at 12:05:59PM +0100, Max Kellermann wrote:
+> Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
+> for every op, before taking snap_rwsem.  Treat a bad count like a
+> corrupt snap trace: fence the client and close the sessions.  Dropping
+> the message silently would leave the inodes in the old realm, and
+> writes after a snapshot would end up in the snapshot.
 
-Please take it from there.
+Without the series, an UPDATE with num_split_inos overridden to
+0xfffffff0 still gives
 
-Petr
+  BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
+
+With the series every count I tried (num_split_inos 0xffffffff,
+0xfffffff0, 0x7fffffff and 1000000, num_split_realms 0xffffffff, for
+UPDATE and SPLIT) is rejected and the client that got the message is
+blocklisted.  Where that was the client holding a file open across
+the message (all SPLIT cases), the write to that file fails, and the
+snapshot seen from another client keeps the old data.
+No KASAN report.
+
+Two things, though:
+
+1) A SPLIT whose counts are fine but which is cut short right after the
+   two lists still goes to "bad" at
+
+        ceph_decode_need(&p, e, sizeof(*ri), bad);
+
+   and is dropped without fencing, which is exactly the case your
+   changelog describes.  In my test a write after the snapshot then
+   showed up in the snapshot (with and without this patch).  With
+   "bad_lists" there instead the client is fenced and the snapshot keeps
+   the old data.
+
+2) Fencing on a bad count now also reaches ceph_mdsc_close_sessions()
+   from ceph_handle_snap(), and that frees snapid maps that snapshot
+   inodes still use.  With a file in a snapshot held open while the bad
+   message arrives, evicting that inode afterwards gives
+
+     WARNING: fs/ceph/snap.c:... at ceph_cleanup_snapid_map+0x40e/0x660 [ceph]
+     ceph: [...]: snapid map 2 -> 40 still in use
+     BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x1b/0xa0
+     Write of size 4 at addr ffff88813c637128 by task sh/4887
+      ceph_put_snapid_map+0x36/0x2d0 [ceph]
+      ceph_evict_inode+0x59c/0x9a0 [ceph]
+     Freed by task 154:
+      ceph_cleanup_snapid_map+0x3c0/0x660 [ceph]
+
+   This is not new: a truncated snap trace does the same on testing
+   without your series.  But this patch adds a second way to get there,
+   so it should be fixed first, probably as a separate patch.  Leaving
+   the maps that are still in use to the last ceph_put_snapid_map(),
+   which already frees a map that ceph_cleanup_snapid_map() took out of
+   the tree, fixes it in my test (no KASAN report after the same
+   sequence; regular snapshots and umount still work):
+
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -1329,6 +1329,7 @@ void ceph_put_snapid_map(struct ceph_mds_client* mdsc,
+                        /* already cleaned up by
+                         * ceph_cleanup_snapid_map() */
+                        spin_unlock(&mdsc->snapid_map_lock);
++                       free_anon_bdev(sm->dev);
+                        kfree(sm);
+                }
+        }
+@@ -1376,6 +1377,16 @@ void ceph_cleanup_snapid_map(struct
+ceph_mds_client *mdsc)
+                sm = rb_entry(p, struct ceph_snapid_map, node);
+                rb_erase(p, &mdsc->snapid_map_tree);
+                RB_CLEAR_NODE(p);
++               /*
++                * Still used by a snapshot inode (the sessions were closed
++                * on a corrupt snap message, not on umount): the last
++                * ceph_put_snapid_map() frees it.
++                */
++               if (atomic_read(&sm->ref)) {
++                       pr_err_client(cl, "snapid map %llx -> %x still
+in use\n",
++                                     sm->snap, sm->dev);
++                       continue;
++               }
+                list_move(&sm->lru, &to_free);
+        }
+        spin_unlock(&mdsc->snapid_map_lock);
+@@ -1384,10 +1395,6 @@ void ceph_cleanup_snapid_map(struct
+ceph_mds_client *mdsc)
+                sm = list_first_entry(&to_free, struct ceph_snapid_map, lru);
+                list_del(&sm->lru);
+                free_anon_bdev(sm->dev);
+-               if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
+-                       pr_err_client(cl, "snapid map %llx -> %x still
+in use\n",
+-                                     sm->snap, sm->dev);
+-               }
+                kfree(sm);
+        }
+ }
+
+
+And you need to rebase your patches to the upstream testing. The other
+two patches LGTM.
+
+Thanks
+Xiubo
