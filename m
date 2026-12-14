@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239280;
-	b=eaMVr4IUWzOgsZ0G6Fut2Wp03aRSm07QOlt0h7J5+XZOFxe/HmEKDUzEPT+6kzxV8oMn
-	 /+OCvzFrdAPDOUpA38lri8n+2ORx+itTff5TF3ydz0Md5oa3RrsPDXHPsnPLUMrMGSTU/
-	 sx95oKZgFFWm9RJxihljSg9DCriCq/YbEyIE6KnLHaJf3jmFKcWLGr5Yz9XnBmH/WzsAR
-	 sneVbs0GB6IQQXy0WeauYCrg6GMXSSKgGJ3fKO2ws4Y8IELKrhV1tml0RA1/Az9gvcAW2
-	 rhbSgEKWT+FaKV3sOnX7tYJhab/v076UAwmvniFUUp2wvdIblcy1jV3H9ieTC8hcRMg==
+	b=lFQ65ysUnMh/nRUbeu1ndrI4ayo91S6tSUx8wlAU0ZCMSNjC5SsBmWO0a0kMTqq5boFk
+	 uJGywHA4t6BEBHq2Tx+Vo4G1YC9Y+34DwJwlAaUvWKg7H0D8Qy15PkFWLWOYRb82zx6PC
+	 u531ifu7E/s7wQpXyEhv20wLrhSCoyrNMEFgC/b7oXBnhu89MMPecC7Ufp0n/AdSPLC3N
+	 NWWAkUySfwBAqBHOr0rW4iRK133Koahld6HakzPd7Q2nAAa9eIjXDfEtHvJRw8SLuiUl4
+	 Cc4VaWIhpZwrQLU3Bfib63An3H1yq0LQ7n3AOd3ZwgXG72XuHz5tpKVyguUSeWn1psg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=09luYYenNq5J78j9DLFBgAFPR9HmRvDnahJcrrr6WCk=;
-	b=guG+5FnttL2eE3eym8wEqUAZKYAsFE0Nw/RZHDPf3n5AAutaQrUDyphnQIYB4GM3EPzx
-	 ScOeJmOaD53/yeSfWfZiILkmqEoV6VgAUSAH2byOVvEaZHKMThDbckuvvtjxr8cC7jvYk
-	 Mkm0FZHWuEbtMbeCbwJ5Lpt3UloO4IPqKdoGz3T3ebGKVdr6A/TCbCrQGoy+8lAZuuELo
-	 ktCRJdjRJJ8HSFvhLr8QMK2IR4zrKuSt6ROpKNwA/Y0c29TaY2nmQyNnaBfunz5OLQ9PS
-	 7d2jnaLojzCU1vATTR3l0vSxiCV6X6XnW4CMsKz2BNflDblZNAmiQ9cWqRumC/G0BJw==
+	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
+	b=y9KmwOgC+wUM+rBHlaScBBSlxMJgtu7IDWdvg6TKizcJcp+3PT6x15z5xMAr5uCcGLkR
+	 ZJxqtKj6qmtuwow8bhJnnnBKdkf+otADj8RfF1xxIFo4j1CDOtyFMahHcYtHbNq57RQWP
+	 vHlBI2OaC+RE4g+gXx9ZJdBY/oxIcH4GDfcinkrp+U+sU6aB3aVmiaaXEe/ezF2R63HKJ
+	 6joy0VjwrDzXkLRP6vyGrdE7RP4sDyd+s6BAnP736M/S2O/hJqYPDdKpiXi5GF9fWFkwm
+	 jk76kJPg60Fx8ztIiR6KY3xisIbj8bacfJqOakWrY7uphg5WlbTLFHoqUOSS/AhAbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTwKav65;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB34606F0F7
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADD8606F0F5;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTwKav65
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F451F01D7A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzOdW7Om
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6841B1F02807;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=09luYYenNq5J78j9DLFBgAFPR9HmRvDnahJcrrr6WCk=;
+	bh=y3AEhUQDebz9fJomPpM5a4R6jfWCQlo/Qc5Omv8/Vxk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bTwKav65Np6D8AxCaviKAvyLb9SJTr+3Tpy36Ss/FjUocMlC+rn4BX3o/BAVv/AOE
-	 pR17hG8lgDoT580pYG4KmgAmXqtd5QmlDU2pBsqD2MSkl9Z8Yl3arV0VL8L3WLddAM
-	 ZobyJmS3/NUsZIhtoJTEOvTWkwUzd8hTje6KhZekKKFBnRm+FqMtb0hjNVgn0WIr09
-	 UDQVJNiUaCnhMzq3ohtyQbJ21Z6VkBFTLKn/7L4S4eUCjUWoe//75nAgpioOsSYHKB
-	 5trUl1E+L+NGWyBx9TC8Dn5yg3G1Y7WWVm1v8YxU8vA7tS8MzE3qowp0PuCyt+BCni
-	 UqTQJ1HE9Jg6w==
+	b=nzOdW7OmiiDE20qz8D7oi1sxsgAHmcsPZiM8FvJlIE8XyECD8Tke9Rs3yB0LQSo5U
+	 uG/cHv9B3EKTdz67MzRP3ZERlVE+NButlghRugYokGZsyv+EuHbmBeGjsKm76lZtq7
+	 xIJccDAQkoI7bEqeiZMm9TAqja7K/ioSuzhCwDd5FwQH6RAM3sy3v2akpenVVG4HjE
+	 2CaPNM8kakKGDVWnAs+W5VsKLP6m802V3K89bF4lF0jF/atUucTcbAOg7JkVEdI5HU
+	 mDjGoN8akq1QFJddAAa/KGRJVRmP4xVXJ8v6qe+je6KsY+luEQp/5Z7uKrUybfAt6T
+	 acSR072cjWWxQ==
 Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
-	Liviu Dudau <liviu.dudau@arm.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH] drm/arm/komeda: Guard sysfs show handlers against
- unbound device
-Message-ID: <20261214-analytic-ebony-bird-ae696a@quoll>
-References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+Cc: herbert@gondor.apana.org.au, stable@vger.kernel.org, vz@mleia.com, 
+	linux-kernel@vger.kernel.org, davem@davemloft.net, linux-samsung-soc@vger.kernel.org, 
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
+ IRQ
+Message-ID: <20261214-topaz-chowchow-of-finesse-dddecb@quoll>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,70 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:41:51 +0800, Yuanfu Xie wrote:
-> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
-> sysfs attributes from inside komeda_dev_create(), but only assigns the
-> device driver data after komeda_kms_attach() succeeds.  The show
-> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
-> while dev->driver_data is unset or while mdrv->mdev is still NULL
-> (the attributes become visible inside komeda_dev_create(), before the
-> assignment that follows its return).
+On Sat, 12 Dec 2026 21:53:26 +0800, Yuanfu Xie wrote:
+> s5p_aes_probe() requests the feed control interrupt at
+> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+> published inside request_threaded_irq(): __setup_irq() stores it at
+> kernel/irq/manage.c:1796 before the call returns. The natural window is
+> only the rest of that setup and a few assignments, but
+> s5p_aes_interrupt() can run while both tasklets are still zeroed.
 > 
-> A user reading one of these attributes during probe therefore makes
-> the show handler dereference NULL: core_id_show() reads
-> mdev->chip.core_id at NULL+offsetof(struct komeda_dev, chip)+4 and the
-> kernel oopses.  config_id_show() and aclk_hz_show() have the same
-> problem.  Observed on a fabricated Mali-D71 platform device during
-> module probe:
+> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+> is queued and tasklet_action_common() calls t->func(t->data) through a
+> NULL pointer. The fault is in interrupt context, so the oops is followed
+> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+> those status bits set when the line is unmasked, for example left over
+> from a warm reboot, kexec or a rebind.
 > 
->   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
->   Read of size 4 at addr 0000000000000014 by task cat/96
+> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+> delivered in that window produces:
 > 
->   Call Trace:
->    <TASK>
->    core_id_show+0x1f/0x40 [komeda]
->    dev_attr_show+0x3b/0x90
->    sysfs_kf_seq_show+0x129/0x1b0
->    seq_read_iter+0x2a3/0x7d0
->    do_syscall_64+0x11a/0x610
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <TASK>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   run_ksoftirqd+0x33/0x60
+>   smpboot_thread_fn+0x156/0x490
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
 > 
->   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
->   CR2: ...
+> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+> before the interrupt is requested. The hash tasklet and queue are
+> initialised unconditionally: the handler schedules them whenever hx_end
+> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+> branch would still leave them zeroed when the hash algorithms are not
+> registered. Kill both tasklets unconditionally on probe failure and
+> removal for the same reason, but only after the algorithms that can
+> reach them are unregistered: tasklet_kill() does not stop a later
+> tasklet_schedule(), so a request still reachable through the registered
+> ahash algorithms could reschedule the hash tasklet after the kill and
+> the callback would then run after pdata has been freed. The probe error
+> path already unwinds in that order, err_hash unregisters the ahash
+> algorithms before err_algs kills the tasklets.
 > 
-> Return -ENODATA from the three handlers when the device is not yet
-> bound, and set the driver data before komeda_dev_create() so that the
-> wide window between attribute creation and dev_set_drvdata() is closed
-> as well; clear it again on the probe failure path.
-> 
-> Fixes: 26bd43a759963981ad685b3ed917abd9c41c65f8 ("drm/komeda: Build komeda to be a platform module")
+> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Changes in v2:
+> - In s5p_aes_remove(), kill hash_tasklet only after
+>   crypto_unregister_ahashes(), so no hash request can reschedule it between
+>   the kill and the unregister.
+> - Keep the v1 reorder: both tasklets and the hash queue are initialized
+>   before devm_request_threaded_irq().
 > 
-> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP debug kernel, komeda built
-> out-of-tree, driver unmodified, QEMU): probe is triggered by a stub
-> module that fabricates an "arm,mali-d71" device tree node (fixed
-> clocks, pre-written pseudo-MMIO registers) and creates the platform
-> device; the race window is widened with a kretprobe module that
-> busy-waits 1500 ms at the return of komeda_dev_create(), where the
-> attributes are already published but the driver data is not set.  With
-> the unmodified driver, reading core_id in that window hits KASAN
-> null-ptr-deref in core_id_show with CR2=0x14, 3/3 runs; without the
-> widening module the same read also faulted during probe in several
-> runs (the natural window is short and other runs missed it).  With
-> this patch the same read in the same harness returns -ENODATA and
-> probe completes without any warning.  The patch was also git-am'd onto
-> torvalds/master b83b037f934ea2bca81cc159e11e6814bb435ac7; a
-> reproducer is available privately on request.
+> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
 > 
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 13 ++++++++++++-
->  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  3 +++
->  2 files changed, 15 insertions(+), 1 deletion(-)
+> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
