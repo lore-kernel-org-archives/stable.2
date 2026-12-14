@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797280916;
-	b=qwYzKJM5dZxl/4pGTLO7vOW8MZr0sHhKWWAeuySHt4XQbOV9LJZVlWhf/xPWNQWNTpyW
-	 cxnXvhC+mJf9xeV33rQ2fV6uxaoG/jHNLy95gYUj/TGuGeG4xHKoKHkRolRUrSTbMwIvc
-	 zE+YybEGag2E4HLMOkwL3dlewHWvOumKX8v3hJ4QOi0jxI0Mmk4esN8oofJbT2Dhhi1qv
-	 ZvCQrdodvzv+23R3UZ1KX7IiMQDy/6w6DPLXy2q16Xu1kASHCLYS6BOxXT+X2UYP8f9vQ
-	 gsACPFYO7TvfvZsVVkj2LgHoL6PiiH6llwdIbZzNgX+v0cFWne6VkSpySvCwS4ub96w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280916;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yTljGA/E3G+o1AZs70l7CEZt82OK37ja3w59pWGcYtQ=;
-	b=jROxN7q/kOAJYEEwmbUDNPGfNVs7FvZ+hTYe+E5TJoS83ZdSAzrDoazkFbdb9pIWUUJz
-	 YxAtcj9Ct54WeWBbkB62k9y2SFg0azfs5c5PNlQN07Vz4HfNALCLHDXMEFSnI8Bqu8mSE
-	 WNQJ5Y6lizr7P7BF/IhvkdmY4OJ0lmMbqKSOm73cnafAhIaisx7LbTUN4B5k9XXaQq+J5
-	 YAl8bSWG+Wi7VJU38Yyxl6AJYYOuPoOXXc3BtxoMG5ymIpxP/2v1cw0BsCqrWxZQ6lRDj
-	 A9SOhn1KsJM6VNsa9F0k/RMrBjHMxMXb6YYna9M1w85tXl505/8o3derh1bpkXdGp7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="gAWX/kvZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.53
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011053.outbound.protection.outlook.com [40.107.208.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797281526;
+	b=n68XNSJwqiQza9n+KjX5Lz/Ce5mNQF93R4MD3yPrJUmcbWxWutVOqtK0hORWnRtgWB1X
+	 h/3ag2H7KR4ZKPKQpHW5qqmxBuYSz9fwrMY/Zbsml5nn+ob5P+ULf7gCbKZ8l96GQa5aG
+	 2o2xF8ILDOCfjqiqdrxVa0x3mjLeT/op8lBpgwvufqyurTiaOVxzB7G03G6rIz4RRDBsm
+	 E3WIUr+avDpYPLsxDCVC/V9QYOxBZrCSLPuCeO4ToW3Wn8SVBTDXP9npktyy56NK/Z442
+	 B6xdncBEP8CjQlaEQN+T5xxiZCXv6OIebeirg3XmehDpx9HUAKjhGECSi0ywUaALf2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
+	b=N6KFSyRqy67mIfjlhwiWwKth5w+XQq230op/qndqReJWk8CyDlLZRME9eUekKDLH2Yqj
+	 6wb7NEoa/EZhFx8d4kPSbiN8BHCY+ghQt63vUmZZ4gtaJNX4As+utearaeGBj3/KyWSNh
+	 sb1nPgrtBDm15VPKs3ULQchaOk+9iPizvmrsgEHt8FiHnzJjaAajlPstUC7xjeM1195S/
+	 GQvaNEYUqwixnc1ZTrZfBWpmIW28Sb5xEerxNyF6N/KThS6MEGg7QDaH04e7ySAaMJ+ku
+	 D1/nVkJb+g20UXS15NsA0d+HtHrw3x4s88y/iF+jEjJh8gSCU/Tz7adj1YD77YCVlLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Helt1ETY;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB55606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:41:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB55606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850CE606A31F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850CE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gAWX/kvZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xkHUqAOpjQkehPOmkq/EpYi+zIiJO9uf8FV3sp9G4CZxPz5RzPUQtDJAFDqf2TyMIiNXUROaqpXDvR+ts1/t66Huc+ItaRVOaq7xTz6NrbkM6rW98u6eCoLBUAO2NaeX6kGMKOyCDNlAip+Iji7mCWpsCAxU+YYEwuvVy6rxH83LLGg99LSQHEmIQevmc/UPywg5Qiuatu2cq/6Iyjx/JvScbDEtQcfhhkkWo2SBjwNu4S6LVhvagpMmGen2oCGmv6sYskEvwpUMJB8D6EJIyXACpWUEUoqp03fqBgKh7RxsPCrGVegu6hOwP4ftLDIywyD84lURBVswypyJiQ4JfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yTljGA/E3G+o1AZs70l7CEZt82OK37ja3w59pWGcYtQ=;
- b=DoOV0bNgoXFKFNkFDKO9j8JA04aNzfznE+5tp4k/qpN3/ns2lC4O8Cyt6zokgZHGMT69BP1YeE1QKrOB+DNc6bQfuWA8QDh09krt0/w9ITQustkCVhG6IISAtCFUecYwkKmgFC0L3SwJQAfG4hUCMiWpdOKY7esN5J7+QMRsCo/yRiUJxMtvJY9TZD6ssPmoh40XKRJPAIKQ9w9KXwRlT18fyQS2KG0qLsdUswAXvzRE9D5y3CqBkLQBUf/VDdRRm/4PeamkUwDflbZE8v8G34ExK42ahHLv8g0kAlenl6jhBjTCewyBSXSiPN4PpGKTTBeQvsysUhSUxoLphxn9iA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yTljGA/E3G+o1AZs70l7CEZt82OK37ja3w59pWGcYtQ=;
- b=gAWX/kvZNRYEy1ZOoGERyuAzomerLKrgAt0AvBoDX8aj3ggQd7vgwnz0O/4p8UFBADFJoRnOMGdrHRsH/6Lcx18SzHchbmqtsyvJhf948EV+GTie/v4FwQ2x3rBdEB6uxRFyhGkHnTaUy9cn/abBCa91gR0JmHUc8ov0NinsJeI=
-Received: from CH0PR03CA0349.namprd03.prod.outlook.com (2603:10b6:610:11a::33)
- by SA5PPFE494AA682.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Mon, 14 Dec
- 2026 20:41:51 +0000
-Received: from BN7PEPF000000A7.namprd05.prod.outlook.com
- (2603:10b6:610:11a:cafe::66) by CH0PR03CA0349.outlook.office365.com
- (2603:10b6:610:11a::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 20:41:51 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- BN7PEPF000000A7.mail.protection.outlook.com (10.167.245.231) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 20:41:51 +0000
-Received: from yinjiyao-dev24.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 14:41:50 -0600
-From: Yinjie Yao <yinjie.yao@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>, Yinjie Yao
-	<yinjie.yao@amd.com>, <stable@vger.kernel.org>, Ruijing Dong
-	<ruijing.dong@amd.com>
-Subject: [PATCH v2] drm/amdgpu: clear ring backup pointer on init failure
-Date: Mon, 14 Dec 2026 15:41:01 -0500
-Message-ID: <20261214204101.3075607-1-yinjie.yao@amd.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Helt1ETY
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd84544573so494825e9.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:52:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797281525; x=1797886325; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
+        b=Helt1ETY/SVg6jPc32yuWWdibP72YArzBjW1ULBXbmKd9cuczfWkBJzY7s1KxQQZ5p
+         hw6NRR2FEucDPiPNjbxABRN/bbnJC+WbAKVHzp6T8tnypB2TSARiT2sX8nsn4aamf9sf
+         XDKATRqXhEsHiED/S+ymYcpA3JbbD1WVXoRN455Z9OW6dU5Zr7iO1VQZrA7QcBPDt4Z7
+         zBbJN86psuNaoXMiozwTyXLGv8RNrVw453+aylh62N21/UCyOkwSQknG2soRSIdksh4u
+         XTYnqacFCt3NbpeqSU+edK9VU7Gyj/pH9a1sPWSIk+Dgpe8DKZ5IE/F/dQV6SCZ4n8YI
+         +Kpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797281525; x=1797886325;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rmkBp0z1bXy0wXeDe8jM4roWPFf7S5JLSbAyrL6a2Fg=;
+        b=r5a31m2hMNvwuT3pTb+/ej7GTA47vNhG5nFgl/azUG9FFvaVOkt8UxOGJHe6QeVnIA
+         VAkg+SuKxvQxJ+LBUx7j4A8NYc++CIMmoNyxREyZXEGMpepl8Q3h2tztR1Cgpykj5gZL
+         Y6R9XYQIJQFJhr6wxTx7ffpHfXwv4CV9tyvE92wWWAO1GGCYGeAx4OY4zC+NTbOe4vN0
+         +iOgjnCdXstcR01mbaaobYmQvLFNy+ecoV3GwjI0DUC1VPcDixRI44Zd3P//Na/C2B/M
+         mIPg/WCy8UES2gV7N5cBKQd+7JEfqdFq8wjoWvj2wjSrW1hpI/ZBmcaLvKqt6QmcgtwU
+         Bu3w==
+X-Forwarded-Encrypted: i=1; AL+hErGTwlsceEtoJi3+XJcH1edrgsGsNTXiddmeMjbWn3v/blwNvNrjKy6IA7i58JzR5/eve3JdYD8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4Vfd4Vqa0lSqwE9Y8ly7e4XcP1aDTno13WFjucWLlBxvwHLxT
+	kW3L1voGAzxrRcSb9WPmtiWG9z4c3LV6Q3x700gxWmVjFvuYUGMFjjK/
+X-Gm-Gg: AZFdTZcqnwrUFNROo3gSmQ+NVVL9XGlmO2wG+zuDuUgw/c+Z3H1DqywwT+rOJUzYx0e
+	vufz2AYBsCPGJhhUTY1Vdi98KK3rTpObi4H93W9jUnR8xZJIq5HD9ef1h/I7FO4OqDzs4k61z5I
+	Kt13ZwODuVWovIBHbTiHOyj3tJesyC0Hjp5x+SqAu9qSXJeRPhPYLzeVkAVprfPaH/eLCCM8I0t
+	X/sLOAbE8WSQXZBb62JLVe/JRGkotEfOiakj0rB8jDCtjYRJLmXPKCRZnxWj/QcPoFQcd2Ekcp6
+	1uNKjWnO+z5fzXoWk2sRixf3x5D3mg0VWrQXuSi/LIruBVav/NzjM6mtyEhCBPJ2mHHltUMM87l
+	TDHd/xYpOjo04pF7TPZxlp0uL0xOinnVI9xyEa4YTXKmk/ZkGFo1xiH31r+MZtF5J3fdeb/yucW
+	TIRj8fB20xiI5jj4uKMqI+Yma3yld//9rfVXsnTYhRNMxBTe+1ax9IWJp2Ed+yB+/B5slw+SL/J
+	rpkC3BNSv54o5xeGCZ1WRl6f2z4OG23mCVAYra/vLJ9+E1iPazD7NCXJcNecUo1SqHjfclzdo/A
+	xYAffPnvT5JBCh8y9OIcLjOSQfjqJv3U0e5ziiPjrwQTMJ8cO6SiMuQM5G34iVM0a1c=
+X-Received: by 2002:a05:600c:3e0d:b0:4bc:2616:6f91 with SMTP id 5b1f17b1804b1-4bc34d6468amr157131905e9.25.1797281524613;
+        Mon, 14 Dec 2026 12:52:04 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1817sm17608125e9.9.2026.12.14.12.52.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:52:04 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:52:03 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Hans Lin <tsehanlin@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim
+ <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Alexander
+ Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+ <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+ <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] perf/core: Clamp wakeup watermark as unsigned long
+Message-ID: <20261214205203.5c6a6896@pumpkin>
+In-Reply-To: <CACwAPhOpE=xRA_jQqyECDgRmvh1gPLJJRA18+szq8DA4MsKL_A@mail.gmail.com>
+References: <20261211035632.2181390-1-tsehanlin@google.com>
+	<20261211035632.2181390-2-tsehanlin@google.com>
+	<20261211170344.192f0297@pumpkin>
+	<CACwAPhOpE=xRA_jQqyECDgRmvh1gPLJJRA18+szq8DA4MsKL_A@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,63 +107,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A7:EE_|SA5PPFE494AA682:EE_
-X-MS-Office365-Filtering-Correlation-Id: 40963eea-a609-4ae1-c042-08df5a22ae7e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|376014|23010399003|1800799024|10067099003|11063799006|56012099006|261009223027099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|261102123227099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	/ur17faKRR6APrqoj+Az5zcXKgyQkIV90meIUpNd1CTfetkvcLg6Z6rI7ykfc5M4k3f8DNTinxJD7ALiytZ0kV0qkow6ZeryuSMYzWHWFh9vY390av05Mw0lsb7wPD05sB5oEksAMVBnmr/emoG88vgmBKV5CIELehnr6+kWFHbGATKz85psDxpbHYB1c9ploUBeZBe3eV6R5hzbWs0a18KVzHa/HGC66gRhqG+dFNK/I6OntO9ki4iYn53xjUXw973sOuKxww6YOhEE2vjFs4q1LTg0OCFTCOi5E/BdakeZsimV31Eo3zsA/lpEwtz6ORdEYf7heUyQKAV4rLkamfxsfV73uGQ0fAk+UIUMmwOtfPaNeOma6LLK73/DhjnvYPLBjsOSYOEzIMHavbwN7BA3Vi+0pkJNwI3yRo7bDZd6L0NuP2zKKqT9AcAJIfeXUSAx91nkkWQrQHdh4Zs7XdQQA9JbQeGQR1qe2o0rlIWbazpCzuFOVhLdKPRvcp5nb/GHFv+7z3GpHSrZU3xDITXq5vQO34mO4IGgUypm42sypTqkSeVbQW5W7/wa7DuocOyWjGkT1uohksRjRJbAaUXvb9+nj5oCkfNboSHyPZFhU+OaMOlKGF4DWUQEmTGwQ2nuWs16KT7y5aacDAH918DxEhbwL55+au95J0dPebncK6F1a5yP5NRsJXlu7PI01lq8W1TumfmgTJzbRt93PA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(376014)(23010399003)(1800799024)(10067099003)(11063799006)(56012099006)(261009223027099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261102123227099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	sDf9KlTqEZMdVVtOfgvNtwm2GW+b5JAyoUDeFESAUQlANork4+Jf/6VWHGj3cMrbxUPOIcES8q/bg6mmKskWAIU7Qbd8QjjGmihrUWaqbPTlduGs3AGv9hQgIm6h/55RX5Ai7U7ZzjmqSFrbI30DR46Zpv9ZeX0GX196poOs1gsppTAgKafDV4na+M2RGwHYdyqxSfq0D+p7ixAcfezL53+E3SFb0BEPBN0bfkPgRac+FUwU80vgwt1xhDKU2XtVzpXk2w+UkW1zHo1AcpRIf9f5tnoyGmm/x3dir6+4Nk6sqDzrzjEVxEKtN638f+JpbuNpLjsXpo1zJe5U68j2E1MaKpGL1sDArYQpTBs9Wod9CqkHyTgNRMmy4xhcLk3o82S4TlMk2ngKgdUF3/ynfGuqgIlS2vGXSoeZlfMayU7nuHHDgHwq7btgFseRYfYX
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:41:51.2407
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 40963eea-a609-4ae1-c042-08df5a22ae7e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF000000A7.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFE494AA682
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-amdgpu_ring_init() frees ring->ring_backup on error but leaves
-the pointer set. Clear it so a subsequent amdgpu_ring_fini()
-call during error cleanup cannot free the same allocation again.
+On Sun, 13 Dec 2026 21:55:05 -0500
+Hans Lin <tsehanlin@google.com> wrote:
 
-Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
-Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
----
-v2: Add Cc: stable@vger.kernel.org
+> On Fri, 11 Dec 2026 17:03:44 +0000
+> David Laight <david.laight.linux@gmail.com> wrote:
+> 
+> > >  	if (watermark)
+> > > -		rb->watermark = min(max_size, watermark);
+> > > +		rb->watermark = min3(max_size, watermark,
+> > > +				     (unsigned long)LONG_MAX);  
+> >
+> > I don't think you need the cast.  
+> 
+> Good catch, thanks. Indeed, min3() already handles the non-negative
+> signed constant, so the cast is unnecessary.
+> 
+> In v2 I will also tighten the upper bound to LONG_MAX / 2 (so strict
+> signed '>' checks never break even on a 32-bit 2 GiB ring buffer):
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 1 +
- 1 file changed, 1 insertion(+)
+I doubt you can have one of those - there isn't enough kernel VA.
+I'm not entirely sure it makes sense to allocate 2GB to any structure
+even in 64bit - but others will disagree.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 411c74802d20..e5ecf0c0d538 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -356,6 +356,7 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
- 		if (r) {
- 			dev_err(adev->dev, "(%d) ring create failed\n", r);
- 			kvfree(ring->ring_backup);
-+			ring->ring_backup = NULL;
- 			return r;
- 		}
- 		amdgpu_ring_clear_ring(ring);
--- 
-2.53.0
+David
+
+> 
+>   if (watermark)
+>           rb->watermark = min3(max_size, watermark, LONG_MAX / 2);
+> 
+> I'll wait a day or two for any further feedback before sending v2.
+> 
+> Thanks,
+> Hans
 
