@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239271;
-	b=WPCmMSsOBwrjM3n0FS7do5+zzafIrKKnj9X19RmHxrosaezaUjOAefwFbnumuZX0/IXR
-	 hL7nQb34G7t6hGl/QIn0sGKmpSIf+jaXjRi9Q4LcYgXc80L+xUzLf/Q1G0Gz+eEgNgJWr
-	 58UIx10Lh4nlp8cGwg4ZhgPBMqCs57ouvoSeQroqt6pHTaAoQ0UPAlTqa75ONC0F5nord
-	 9qe+c+5DyJ89HuVqZ4u9uDk0Ddf08cE+Yw0PjYXSu5dR/mYlA3jpzYFjgrCvARXBfraCc
-	 B+X7+uewLIeBdNWLFk6jrB5jiyMTNuv4LQ5i7sNBjhoQOfa+VpXJNjFwL7B8EYLY8QA==
+	b=GCOOeqQwbrS6++dX/sjRbiMjMqrGhpp2j7tbvRrnnWcZAiem5mB6hTNj8Q+t26xozaFC
+	 qEhuBxeMYEgExn59CohacDc30wE6YIHrTZxwMN8Fg8+mfxIl480FGZ+U2QTuW+zFaHYw1
+	 /7xQ0cYnqZSSjJwcHDlhJ5gugT657zUbuK8VPPSbZGFFhHiEzQZiMr0Qakc8ja05al8RR
+	 AMRdOxM/ym82YMGk+NU93cs4lTvriB5tf4sDBjhwLJFi+QZszeIc5I/jWP05Ftm8Tel1o
+	 VIbLM1Kwd2HTVDG48evCUP6WDHoQ4Jreq6AZR8e0nQFdKqbAoieDk4HS/71uwTc0Xrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
-	b=w8JZJc94iv5aCcdTzU7MCseXlL0/hCUZHTe5+KKbOMydr6AZy/HOashMFJxu8P394tEE
-	 AQMuDIZk11T+CRtZ3k5cw7QDH7hqYwKB0Jwz27wRah7+AJwOyRciMcHhltrBzJXuYxNG8
-	 PAiwhq0aWAfpjImMQ/0F68f6H4vDkSEb21w/LmTuueEEdOe2kysvZ2o7RQDoA0jiHdtcC
-	 c71zRE0RzjYAMrq5pZbuljXXpj2C/9n4sUHOiac3PxWWFuRkd3US5Mz+isMVf+nWWc+rr
-	 YICY33eFpBXCiKZrJoBzYpkJFaDmAa8oWFFP6/v+yOJhf38D+2qcDYx5EDG0jzVibpg==
+	bh=1x5R13adlIFWUJDyICapeMqdbmTQOUv/rQk1oz5/xf0=;
+	b=qRtRx/EOHJRZkrkSKjIkjiO5iV6H7PQJOQ/ZMgZoTAXToWrIbOKcJPmdqQdJ204Yhrx3
+	 qui+4/+T3YobRjJCWpLagbbnFoDpAkt26gS1sPAk8KVeuo47etWtPkMbgJ8aNObbdLdTq
+	 Nc5HAyIYYMAzrFKevU+Uh/ZdcwvdTdUu8UF0/nXgTS44nZUFEev25JWHRxfJ2uVXVSrCY
+	 QNLIROTHokNg9MrnypsIlHYrIw1uLArnetrxpGbHvMUFFkXBnswssqCstBN/v7R73cZHS
+	 ZhKWQFziPuST6kj41lOR2o+Psj3jLuiKVjsLGfdqUYhIJZF8Cp7HMidtx5mBf8nhzDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WrfN/8Cg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4gdckyB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6FE606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDDA606A33F;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrfN/8Cg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9BF1F01563;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4gdckyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7AC1F01567;
 	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239270;
-	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
+	s=k20260515; t=1797239271;
+	bh=1x5R13adlIFWUJDyICapeMqdbmTQOUv/rQk1oz5/xf0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WrfN/8CgYppMnEo+RfUatVFU2ZzGBTgY/n9FbjzLnqpx7Xm8xurKdcOrt6NqLrBSA
-	 9LNd6I9b8/+wtHEeL3DqQHOVVZ6VohO1qSi9xQlyfFqqXZh1u7IZc0pWdjMBlEGKgZ
-	 nhD8LzP1C2GUVZS0Fo0qZy95vdtC5etPwGfYFvZfZm6sqXrP04a9+E6CHV0NvXR0u6
-	 KAvUrB4lZ+IG0l14E4i04dyOygawmvjQ4tAGXPyjK4/QhqoIaLILCLUQIx/dKcnee4
-	 2C+xKo7f/fNi7W1NQcFLuvXlLZ+9M6d3+mCksBGQUU6qBI3XMTa7o0o2JruXtzz8Hk
-	 grzcR7hCO342Q==
+	b=a4gdckyBdvhOl4ROrmGNuBfnGpCiyVsW409C4Mx+v5TYg1P8IKPjizVWL4UXAQWTF
+	 HJJDmXIok0gB/hRE5Q7eTmVLVuq1sHt6oc1oWHAdog6F5VjJwuLFVo5ResqEpfjjWQ
+	 1d53Z4TnWsxMXX4YZN4IcyjZ1DGoea+jKywKG3pBN3JkSBg9GYWkjdR3jafSCFhv0f
+	 tcCLZ+QXZ9jhbG/JvYay0Gt339t6+NDwd3XzJNZGZ7tTDlbXXQ/jArAmj49yX0n8TM
+	 qQUro4jbWImRWKG6FyuTBQ9357peQQitzjNkqsubcdRxL0SzzV6JFzvfDBczlfiSCX
+	 +6Aln0lyPIAtg==
 Date: Mon, 14 Dec 2026 10:07:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>, 
-	Miquel Raynal <miquel.raynal@bootlin.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Subject: Re: [PATCH] i3c: master: svc: initialize locks before requesting the
- IRQ
-Message-ID: <20261214-psychedelic-serious-vicugna-586738@quoll>
-References: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+Subject: Re: [PATCH] pwm: sti: mask the capture interrupt before requesting
+ the IRQ
+Message-ID: <20261214-glaring-worthy-dove-ba88bd@quoll>
+References: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,31 +59,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082912.2497222-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:36 +0800, Yuanfu Xie wrote:
-> svc_i3c_master_probe() requests the controller interrupt before it
-> initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
-> leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
-> delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
-> the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
-> as well).
+On Mon, 14 Dec 2026 16:29:12 +0800, Yuanfu Xie wrote:
+> sti_pwm_probe() requests the capture interrupt before it initializes
+> pc->dev, probe_regmap and pc->ddata, and it never masks pending capture
+> status.  An interrupt that is already asserted when the line starts runs
+> sti_pwm_interrupt() against a NULL pwm_cpt_int_stat or ddata, in hard
+> IRQ context.  Mask STI_INT_EN, acknowledge PWM_INT_ACK and complete the
+> initialization before requesting the IRQ.
 > 
-> Initialize the queue, locks and IBI slots before devm_request_irq().
-> 
-> Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
+> Fixes: 25eb53809674 ("pwm: sti: Add support for PWM capture interrupts")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-> configurations: no new warnings.  The patch applies cleanly to
-> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
-> window needs a Silvaco I3C controller described in a device tree, which
-> this x86 test environment does not have.
 > 
->  drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+> Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
+> W=1, before and after the change: no new warnings.  The patch applies
+> cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
+> No runtime test was possible.
+> 
+>  drivers/pwm/pwm-sti.c | 21 ++++++++++++---------
+>  1 file changed, 12 insertions(+), 9 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
