@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=ad52zEbZ+3kpKbZudzC57T6sSo0rjTcbP9+5ppq4nbSM3RSKnGkhledPj1YEeRqBgfPR
-	 AyZEhnVjEb/P8G0YjOI6W01Wehn9OUjs7coTCrTm0NL5KN6kPmrnuJaq7ILXbWIl4ck6m
-	 UGVjgurp/G+OUZx5bhTn42s/vtssknN6KbAZAaGcMBzPjlpUah6EBbv2Cy/BhQVSQi/tn
-	 dhv3Tp9AvT+R8+feV3f1OnVfgGBhQRrrKha1btPLuiGVAZbMt3m6OrqFWCYacJnrT/iHF
-	 oo0e1tFE/KFxhZFQBw3uEOjTujdIIQzUYJq7nn6gu8U6WILcqm/oI9xkau7vs2AOPLA==
+	t=1797239284;
+	b=Vywx+Ymc7ZKde6k2pQz/UerLSTv3482MKqT4z4kXcvitEGfNhe3yQhK22Lr5FIedZUK2
+	 bEw/AgfQlFLl92d5ngPF2GyWYgKrXttednaFPXvmj2LZ4ZoTz4g2ArS+zH/gY+9YH1/w2
+	 Bve7V69jIIBLRGThGt/YEp8la2EWbaxPBGqw0LSxR1z7TKrw/7s4iSfyIU7/EH1ABtqVV
+	 IPHtGvIsQbYOnjGXb4Q5r4lGLFT4da82KxI+Eh/I863HUdb5nf+3fwqL3xqsEZK6pcDE8
+	 whanV2mCRODhPJV4lU129Dh/OsbJbqVGJwL3B30ykP9/9NxKNB99I5n79cYL37QvzzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
-	b=lumGi44jpWSNTl6ltGFQpPU93nH3V3Ef/VkKxGFw0c3aAA0Z9ZYhEaxWY+3TOoKjFwPc
-	 k1Sk94GEqpLeYOKAeyiJ40guEqY3+Lcef1ztE4tNdHSZexPZ/B9XIEC8mvmP03jfnr7Mo
-	 edVFSV+78oaU+0weXKE/f5JQ3NlNvbHLyKT3qfUusSEuzgeoWOJJGkMq9hb57SvX1czWJ
-	 4b0eitHaoc0b9/c7/4ODUq/EdyNCZfUwNTvBcaP4cRLlsyZB4HMjmbFLJY7Ke/YYIulL7
-	 am3+rS1OH2IWccL0y/0bpb0E0TK2wqRzQDJVSmahjDBOxUonU/PYuHaW79HenTggz6g==
+	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
+	b=CZZX612qSyLD0tkRe+HWx5uXdxQVBLnHM+8nYLCpO78fpdg+ygTha2jBx3Ve19T6XD2J
+	 azFBI5cnXstL3c3yLWvdBaO7PEHz5OaurPCwK2CSDmVVJDwcxTYs5b2UwiiqIZe5LOIa9
+	 3Qcy9qgrp5nAWSgE7k2zr0Jci6YnTb/SMSMyXxmqrCIhe19HWYny8LVy5ZfDB0NgLO6Q/
+	 5gp5pLE8xFSKa+bJIg3HV7qMnIRY+7h5HUHm9eBHiX3K1gTGTrWWRuE7UDwQjILcUlJtn
+	 EBieoP8lraqC+gRmq2T2oULNGk4TYTZOxczxnm0xWJnvEtrLHGEwBzRr6bNgmE7cSXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E460A2630;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E71D6072CB5;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOl7xHiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0962B1F01D62;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2964D1F02828;
 	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239283;
-	bh=3r/MGNAlHJ2rNjiFautQwz8qDoA6elT2xoRwr7HsG+M=;
+	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iOl7xHiK8pv7F2g22EjDDDwr23yqlbpt5n1FaS05Et0yss/ci0v2rdbOVUg6Itt0A
-	 elfMMeAZLqNmkp2x0Sb+luObr2joT6TBJz98yNbYbBDLOxS+/8NIOyfx8abEQrxHYb
-	 RCHvZzQ0bCrT7Ey0qlGl4aTT/T86bPHbr90IBVJiP7b0w3LAni7/XWCrYkBsYMMEoC
-	 O3SqI0Lq18UPDYKea/+be0Zwid0kVeAyDyn88okP4Z43WQdmFj+OJKWBQCKcmcvL/y
-	 MbBXheEpg5VqxlvCCz/Yu56JGd5VOPEplKnIO7n91hbrk9Z3b9Ay7Hr9AS8WbwjJgt
-	 mZAKdofmnPKBw==
+	b=SsX5fjwmK/3bFre9M+9azArqyzxQC4cDG/2gVyhh8Wt31x58YmHVl+HFLRPGijZ3P
+	 vqrGhgXVErFIa/Y+hwvKNOEdMuvZsX3Z3CqDsZp1+BZ3c3fcNXt1kAHy9M2tEM89LH
+	 JtE9Roau0Ge6pIHI+g5tyzMHZfzjzNF8MkZmNc+R2KjxcYVkgfcoNFzxMMsggrw9dH
+	 JA08c/R2mvMd9kOwE6wa0dXZuUgJR5y5EbpBVhj2Wz486gQYe+79g/BRUU3vrkixss
+	 stqOrLWZhtTXoCiOfA2OocuwtFsEYKTxX4E3ZuHg+BeqjCa/asASLGez+kA6SjnUpt
+	 pxqrLETbsj4Lw==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Magnus Damm <magnus.damm@gmail.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-media@vger.kernel.org, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, stable@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] media: rcar-isp: set driver data before video device
- registration
-Message-ID: <20261214-stylish-hoatzin-of-penetration-f8e4b1@quoll>
-References: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
+Cc: =?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>, 
+	stable@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>, Kees Cook <kees+treewide@kernel.org>, linux-can@vger.kernel.org
+Subject: Re: [PATCH] can: peak_canfd: initialize tx_lock before
+ register_candev()
+Message-ID: <20261214-infallible-formidable-raccoon-9eecf0@quoll>
+References: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,65 +60,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:38:32 +0800, Yuanfu Xie wrote:
-> risp_core_io_create() calls video_set_drvdata() only after
-> video_register_device() has returned. The device node becomes usable
-> for open() inside __video_register_device(), as soon as the
-> V4L2_FL_REGISTERED flag is set and videodev_lock is dropped, which
-> happens before control returns to the caller. An open() arriving in
-> that window makes risp_io_open() obtain a NULL driver data from
-> video_drvdata() and pass it to mutex_lock_interruptible(&io->lock),
-> causing a NULL pointer dereference.
+On Sat, 12 Dec 2026 12:40:36 +0800, Yuanfu Xie wrote:
+> pciefd_can_probe() calls register_candev() before spin_lock_init() on
+> priv->tx_lock. register_netdev() completes the registration of the netdev
+> by the time it returns, so once register_candev() returns the interface
+> can already be brought up and used, while priv->tx_lock is still the
+> zero-filled value from alloc_candev(). In that window a user who sets a
+> bitrate, brings the interface up and transmits reaches
+> pciefd_alloc_tx_msg(), which locks tx_lock under spin_lock_irqsave().
 > 
-> Trace from a v7.3 KASAN kernel with the unmodified module; the
-> registration-to-drvdata window was held open by a test module so an
-> open() could land in it:
+> With CONFIG_PROVE_LOCKING=y (or CONFIG_DEBUG_SPINLOCK=y) the kernel
+> reports the uninitialized lock:
 > 
->  BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->  Read of size 8 at addr 0000000000000060 by task cat/87
->  CPU: 1 UID: 0 PID: 87 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   __mutex_lock+0x109/0x1500
->   risp_io_open+0x3c/0xb0 [rcar_isp]
->   v4l2_open+0x11a/0x250
->   chrdev_open+0x159/0x370
->   do_dentry_open+0x253/0x850
->   vfs_open+0x5a/0x1b0
->   do_file_open+0x17c/0x2a0
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000060
->  Oops: 0000 [#1] SMP KASAN NOPTI
+>   INFO: trying to register non-static key.
+>   CPU: 1 UID: 0 PID: 99 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>   Call Trace:
+>    <TASK>
+>    lock_acquire+0x187/0x2f0
+>    _raw_spin_lock_irqsave+0x3b/0x60
+>    pciefd_alloc_tx_msg+0x66/0x220 [peak_pciefd]
+>    peak_canfd_start_xmit+0x189/0x640 [peak_pciefd]
+>    dev_hard_start_xmit+0xd0/0x3a0
+>    sch_direct_xmit+0x17d/0x420
+>    __dev_queue_xmit+0xaa2/0x1d00
+>    </TASK>
 > 
-> 0x60 is the mutex magic word of &NULL->lock: io is NULL and lock sits at
-> offset 8 of struct rcar_isp_core_io.  On a kernel without KASAN the same
-> read faults and the opening task is killed by the Oops.
+> Without lock class debugging the bug is silent: locking an all-zero
+> spinlock does not dereference anything invalid, it just works on an
+> uninitialized lock.
 > 
-> Move video_set_drvdata() before video_register_device(). The value only
-> depends on the io argument and fields initialised earlier in the
-> function, so it is ready at that point. If video_register_device()
-> fails, the stale driver data is not consumed: risp_core_io_destroy()
-> returns early for devices that were never registered.
+> Move spin_lock_init(&priv->tx_lock) ahead of register_candev(). The
+> statement has no failure path and does not depend on anything set after
+> register_candev().
 > 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
+> Found by a static analysis of probe() ordering in CAN drivers.
+> 
+> Fixes: 8ac8321e4a79 ("can: peak: add support for PEAK PCAN-PCIe FD CAN-FD boards")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on a v7.3 QEMU guest with KASAN and lockdep, running the module
-> built from the unmodified driver source: an open() landing in the
-> registration-to-drvdata window (held open by a test module, as described
-> above) reported the trace above in 4/4 runs; with this patch applied the
-> same trigger produced no report in the negative-control run.  Builds
-> with W=1 and with default options before and after the patch with no new
-> warnings.  The patch applies to torvalds/master b83b037f934ea2bc
-> (git am) and checkpatch.pl reports no issues there beyond the missing
-> Signed-off-by, which the sender adds before sending.
+> Tested on a v7.3 forensic kernel (commit c03c1a14507d, CONFIG_PROVE_LOCKING=y,
+> CONFIG_DEBUG_SPINLOCK=y) in QEMU with a PCI stand-in device (e1000, 8086:100e)
+> bound to the unmodified driver via driver_override; the window was widened by
+> a kretprobe on register_candev() busy-waiting 4000 ms after it returns (the
+> natural window was not tried). Bringing can0 up and sending on it inside the
+> widened window reported "INFO: trying to register non-static key" in
+> pciefd_alloc_tx_msg() with the unmodified driver in 7 of 7 runs; with the
+> module rebuilt with only this change, the same trigger completed with no
+> report in 3 of 3 runs.
+> On torvalds/master b83b037f934ea2bc the patch was only applied ("git am") and
+> checked with checkpatch --strict; it was not compiled there.
 > 
-> A reproducer is available privately on request.
->  drivers/media/platform/renesas/rcar-isp/core-io.c | 4 ++--
+>  drivers/net/can/peak_canfd/peak_pciefd_main.c | 4 ++--
 >  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
