@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244721;
-	b=xCzhpcvpLHJfLNoEGVi8wvrGMjVkyhTofJq3rK7J90oKv1P3ll/ECKuZw/WbndMrLMQF
-	 vtth9JTtSQ77OLe20Gk5W0ykFkTztIlOktDvi20RDWAQXN39kIHubugNqBgQXIK2/9eTU
-	 syYEadohuCqesZbHTRyLqNjniFLgWC5dUvY+E2v+w7WI8ma0VhPrjaxMmZQdKEjzxdQFs
-	 6hYHezJyqCR0DB6V2jhR+Qnl91fj8tA8N25X/vzWzV1UN45F+j9W+MJjPqy8C6Eyh//27
-	 0esA2UlpqEayERcxQ91hISG4aTJrTBczRMJoGj0jUESsOnM1o9rUogUqXIDICkvcz+w==
+	t=1797244809;
+	b=klAR80jsuzO1ycijTDi3uqHvjj9V04r5lfUKuwXt2fIFN6Sd3rLZG3uzZ1Apxcf1ysYD
+	 dlb1JAogmr1GbkT9xb0jgPPFU88jdYcwEny+DYx/I2j/z6wK4ZkFHUtEyY7W+4epOQ/sP
+	 xzIIJDEJMHqMilBocIr2MglVNCFZwwu2+MeGkk1pmp3+FvRk2Wa05TLl6vGWMnQcX9oQ/
+	 unW0ypq9yWhDJR6hqjlaXiaQmybm9jSc9sbVTAev3jui/wv3LILqpX/uxV4Cw3PbqgtU2
+	 RCAgojWghJ4ND0v6Gp5wU3UgC5irVphXe+4exDxemyTYdAOxlYGfbD41grKkHhzpgsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244721;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RwhwIcaBtSMhT5dk3C9RIJBur2ZVo+CsOYBuaC/OG/k=;
-	b=sSog00ga3ob8euZnLx/QIjFHAF7s3oZlWIv912CUyK76o41z6RAKnCvD+XuQQlUHHlnV
-	 xsuVkOwvyvHkMGqkczQnXmq9Dzoocs/K58T++83EjFAu8/oxneX7VemHMRY6ZARnQg3WX
-	 so7OQfmCFeDMhukvdZDUpRDCDgFlLWGji080ejw05ZzYYVGQ6lPBo8JxvBD8zp4lpMWxX
-	 FSedqKzeFWxVoOgR3JysJpaTfQQLOn1W2LUr+k3ZgH5oBGltVprUGq2EH8tRQ1AgPJLaR
-	 tvxBHoW8yuLCW+5b9lTs1StnMQRQbxrSUwbvhHAFOTMU1+eehiFNlhXth4Pdrk7NuzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244809;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zibnovdKZGnYV5b7ihw1y7xTK5LDzoYmuN5/8aSTqbU=;
+	b=y1YDjYEIraSY9uDeGWgOUSfQ8WTIOEWhX3iqullHL1mLj4q0LtQ77T+QsWLhGo7Wulb1
+	 BLgEukUaVuyj6GPzdTrVjxkLWN+/7TMuEWf44AsMYQlwD9WcAEKAl7T6WpGoZrNxP83vu
+	 uc0VWf3GweXqUUCqOlCpkrUHwf3es/nGjGx5T+Q3TzpS6dvoh2T1hUH1VSd3HDLqhIYxe
+	 vKlI+cRWMd2titJO4Io6tPE8FoQUH8+14PeVFxpn+T2UIVXutQQ/6UiGRrpUSGcQ7y7JV
+	 VbULQTUm/6tAzoozdvt8xw1HFDJw7Nydzn6IQFwcK5sIMBQyApyAeKH+m31twvta03A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NWyqORRc;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rFqaZ6cM;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A93606A329;
-	Mon, 14 Dec 2026 10:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A93606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CC606A31D;
+	Mon, 14 Dec 2026 10:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NWyqORRc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797244720; x=1828780720;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RwhwIcaBtSMhT5dk3C9RIJBur2ZVo+CsOYBuaC/OG/k=;
-  b=NWyqORRcdxYlvkgEPvjI4tEKOyM73fMC6Koaefe3ODC8Qr7lDBsBQpye
-   IMjD62kM/emqVGCH7hpQtqfEjnSjvgCYT9tWuyt+pir1+r4GiRIDBZye1
-   sYCL2yv7xcV/Y9jan66DVjEi4UwLd2RXGYHIMD7itfjgGh2OUROdN0/Le
-   Fa3OTrcuXjPnvBczbNRuryUMSPFZfvPoDwAxxvFXmL0K42iMniQWID9mF
-   TL2jSRBrr9SrMXd45y5useLivWJAAZ9hCfVU1TwRk6XFKQXf8sDvQzWJF
-   vLBkAsz4QHrkvg3QZuG1qHClCyws7mSTNDmtzjOHKUZIWs0z1vGBssaBN
-   Q==;
-X-CSE-ConnectionGUID: lI0/QEbESyuRoZDkvKZICA==
-X-CSE-MsgGUID: KPi1vuyURpm9PgVtIpfhXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6331887"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6331887"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:38:39 -0800
-X-CSE-ConnectionGUID: IpGp32VZRySFvp8mzBSMWw==
-X-CSE-MsgGUID: qo38vivKQUKagTyX75mlaw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18319881"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:38:37 -0800
-Date: Mon, 14 Dec 2026 12:38:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <ax_HK_ojbaaqByW8@ashevche-desk.local>
-References: <20261213164134.3360665-1-lee@kernel.org>
- <20261213164134.3360665-3-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rFqaZ6cM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 3137E1A19EB;
+	Mon, 14 Dec 2026 10:40:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F0F5060223;
+	Mon, 14 Dec 2026 10:40:06 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AFEB611ED2C68;
+	Mon, 14 Dec 2026 11:40:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797244806; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zibnovdKZGnYV5b7ihw1y7xTK5LDzoYmuN5/8aSTqbU=;
+	b=rFqaZ6cMuRrmmjuTA717aW7eMp4L0qIMZRosIutQLKR8/oX2+XiWIr5djV2FWXIsQKQpFD
+	8Ou8G4Ob3CtAaFYDHmgE1rlpHXc2IFcbAiydnUw1H91sETyzKZJLyOP+uQxJy9mba4D5z9
+	k66RuEvTsP0Jnn5gYBNS0G2MZS8jmlL+qtq6+iccyaZoEWLZAJzbZRlOaU1eH1sq3NUnDY
+	z1yI/LSKjzV/csf56/5271s9XMYbDwlRbvhM4FaUba+M2q4JhfdnXAIKHWeLTyRALhv1a2
+	3yjKG+ifflp9Nq7i0y1TRxN6+eUK3w/3H2vqUWbO4uZedwi9TnIqyUG9HxP2kA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Xinyu Wang" <xywang2018@pku.edu.cn>
+Cc: "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org,
+  yuanfuxie@stu.pku.edu.cn
+Subject: Re: [PATCH] mtd: nand: mtk-ecc: disable the IRQ before gating the
+ clock
+In-Reply-To: <7a9fd12a.412d4.1a26a6d9c34.Coremail.xywang2018@pku.edu.cn>
+	(Xinyu Wang's message of "Sat, 12 Dec 2026 21:24:58 +0800
+	(GMT+08:00)")
+References: <7a9fd12a.412d4.1a26a6d9c34.Coremail.xywang2018@pku.edu.cn>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 14 Dec 2026 11:39:59 +0100
+Message-ID: <878q1sgn7k.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,29 +75,20 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213164134.3360665-3-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
-> acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> gpio_device reference before returning, a concurrent GPIO controller
-> unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> subsequent descriptor configuration helpers run.
-> 
-> Expose gpio_devices_srcu internally within gpiolib, guard the
-> __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> gpio_device reference via gpio_device_get() before leaving the SRCU
-> read-side critical section.
+On 12/12/2026 at 21:24:58 +08, "Xinyu Wang" <xywang2018@pku.edu.cn> wrote:
 
-Hadn't I given a tag?
+> mtk_ecc_release() disables the ECC clock without disabling or synchronizi=
+ng
+> the interrupt that the ECC platform device requested in mtk_ecc_probe().
+> A pending ECC interrupt from the last operation can therefore run
+> mtk_ecc_irq() after the clock has been gated and read the ECC registers.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Please group all the identical contributions in a single per-subsystem
+series.
 
-
+Thanks,
+Miqu=C3=A8l
