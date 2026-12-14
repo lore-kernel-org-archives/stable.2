@@ -1,96 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.210.214.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252583;
-	b=ErxtGsDWreLBx1tEFA6ovetGOGJR6LYvDlirc9awoIyJkqRu2DWwQJkI70Wo9F8SGXC5
-	 6J+sv8aWDZ8OHyL1WZaNlsMrzdwxFORDHMm7+oDW9HuzMKAWE+Tsu0M7HfZLNaoXuyXl6
-	 Sfz0/lQ4xzBMO2B70sEcXTLSw3q8e4QtOiHcy5oaeCB/kg/NRCxMkIhZNwMMhYiuqsmmC
-	 dyZ8JYfqQWVVwiEFp+1D0s1sUuVzOUBxJxaEQRJ4f34FXpJQKnDMUCVbbonSo0Cj9Ppw+
-	 HzG39tWC/HMAjVGi1ufU6YbpSOZh9WZ6XjaqxME9jJu2cUlqHMyhAoJm8bPI5+nyPrw==
+	t=1797252625;
+	b=P0cJ0bPHyT0cjIkHENxvLXjUG5i+l/vxw6qG4+erQQxOprKcYEGFbHW3d/CoJWnsVIUH
+	 OAP9gJmhNa83ma6IJa7PnE9PStmDxiRhR6HZrxp6eHWDy59Vzg7NGKedzx0kvnfng5Gr9
+	 dOPL9YrHWodMu4oWomoxm4TnGy8jVJW2fZrg8L17dq6XCWoubxeSKOh6DTmC9ht4B92tM
+	 S4Xaka3HF5OreuP9i8BEFNFPN40fWcWBICZdiCPtS+sBB+k94Hpv4D13bKu3nXhV3XWcR
+	 Y0GUVdP5NAJlwWni1WWpYJPXf5BH5IcrRYrItwt6uez8rjT2gsT2zCzqwQ+lz9h702A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
-	b=WYGwSCPU2YgDeCf/pmytI3aWWNpmjZzQcDFqyKcy8kyv5U/uzw0pXrqLhmfkvH9bEeFo
-	 8gVyUvn7uzbJPn66WH7IvWyj9pgu6lDolC4qpPu1wtWLMkMjsdkbUsb+nZ5qji2C0S5Mi
-	 rRIAX+UGY6S0z9odndu9BpVyI+O3fuo4JqAEKoIJZczZbfx4HxlpkqcK0XG5aSKwG9gbB
-	 pXGRkpikCAl7XDk9RaUPWBrCjMdDGl/WV9rkMe4VLgBuNngWVTd+TPhbNsaPX7M8Sn+0+
-	 V+qo/V4QPBgxu7e+zJys4ZxXPAZfBkeZx+OE5VIf+FRSsseBjwcBp+NPmDW90jRKYDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252625;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Zovq4aK1SEPBql5yjXhHeaXEch9omH6+uFpiEHJ1/kY=;
+	b=K8sGTEWQ+Or35j7dTyYTGXcfic7sLeht+4F2lOM7iKfBGggGZmf+gYPsCU3I2fU3Sjpn
+	 a1JZc+4CFsOCwdaJJ32+9UMc1yXS511nzMY6ej+H+hsM7S/VIDEFDz7FTyTydFGBn/RQv
+	 Rskar2/95X5IR2hz4fnFAtnLVzHzoL7kXzTi7BfPyDO4t8qNDQulF/9JpMCeZEkusY+0p
+	 ZMP/Nc0QsUkCeNMOzqRxkk81NZXSeo/LJlv9MvG5eqdK5KUYUzT05Hchbf87COyC1dNQh
+	 3u6e1HkScXYRqxiyKxr0zPwne0xc5gSodgvkqcVRhirZ02t7Uxo22Ho6ZYYV1JmOr4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ag16djSK;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=codewreck.org;
+	spf=pass smtp.mailfrom=codewreck.org;
+	dkim=pass header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=jGv0ef5b;
+	arc=none smtp.remote-ip=62.210.214.84
+Received: from submarine.notk.org (submarine.notk.org [62.210.214.84])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A78A606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A78A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34CF9606A31D;
+	Mon, 14 Dec 2026 12:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34CF9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codewreck.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codewreck.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ag16djSK
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so2025456b3a.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:49:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797252582; x=1797857382; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
-        b=ag16djSKj2/ykczWs4XxHhJnlX04NRix3LGtPv/Zd0Ih9kC18iCxuHKmyuS2byoPMB
-         hS8FsUZfv3Mx4NzUHgedaWmLNkUaGFie2MYv6vkyV3eKwXdnryOcW8WckoyFvjDWjyY4
-         bIQbq2b2lISoj/0056QYu+UIpYA/qhXyv4YS6YUEar3ww7Fcjyl8I4j4bEgjy3iA7puY
-         GFD84NLnEH9RI3P0JQxS57cw+9cpP5OoRjwU4eX13QM0Y1f2YMM3N79QF9J0bGpkQdz9
-         JK0apf/ObviUKAk79Y65UtYPFKUNgvDoooKF3Vd7aqn+xj9bWB15LlH8Uhjwq9uYEkxC
-         Vumw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797252582; x=1797857382;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
-        b=jzpydRcVBcoCrhQh19NHVSVcI6D8z6S57/yAl97bYzulOK6Wbe3dz/mESb9hJjgcxw
-         mAsJ7yRSxCVWZtlHrBX5oRmr4bUFSUYAP6UsJUMbhks/C2f83wkp/U3PHXgeBJxYQuO+
-         AzqpqcDqtrBXGu68CS1LYZ1qLi0/EsrQjFwoM8pRVhsyCH7uxx88Vb1eFivS26LLRgaH
-         R4MBkdbiZYwXCG9oWjEo5OZz02npr236HrCFpXT9t859UB/bXWQLrwwLEb9oxlUYKDpt
-         ny9wychSPBetjRd5foLI0ca6Rk5saYq8kScYv+WdEfd7nlnlvkBtHe3Zv3QqnSkJYOQM
-         q0BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBrzA/VQydB8Xte1fPwBPRfRdkcW4c7rmS43wibUptZBOxiB5MuD4VIwJzzcyr8jfbzAJMFNU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDLl5B5PJDMxk3ByuZ6T02IgPj10OMeJGOhLDjFI/mdprwqc+l
-	/yb7oXlBTs+0HrHNUsWxEVmGX8w3AI3zuN5QIZmSldj9gCKl9G4TxLOqTi4Nx1mo
-X-Gm-Gg: AZFdTZc/mme0CDEveKwSAWLeGIVeBXl4MMW9KgBHyAEBR0szyZMmwbO6yQg0mzL4E8C
-	H0NLZpegF61HKwrcvdg3hQvlmzA/Ut0HEtpTIdSeJdNsRmsHRD2OZJdQvmmC3QEvzj8MpE5nzLS
-	PievH69D8yS1BVIgrix9a2sZLoC4+d8QdHZI15qEfH2CQoER5imy63foUIfBhpFXF0XTDcvCmRb
-	Jd4+58Q9JoyadCDPdmB/dG3IkWiS914UUW9PBWUUWDs+XUd619c7CUu+/vwMCQ+bFU2V1OjoLby
-	SBi3hjoX+d7MlnhDxOa23uqb357ImpoLACKP5cgnDlmNPBABSDLZqQpn0eueTG7SIBBanjKqj8I
-	ux+JsOwo4ciW3SP4c3Sklluq+GjCCB44PcrG6HNvnJPJri54fFhVouyELhXraqJFl6XWubaSfFC
-	6f1j0sG8XByx27IRaL3OuW/2kH5eanE6rxaFPqvYretdqvb/IwMQFKui/q6I3zLSyahYFrjBRM8
-	iOuMz3C3Ps1mNtE0F3LD8jgj6XMawMJ4vq1YQi5mY7cqYoV324zyHv+h8krDjqmao6d3HdkoVa/
-	vBjlTYLMtcELajSYVn2ssLtz0lVdDzrev3Sfwv3uJpDnIdpeSga55SWIFYT7KFA78LaXE6Yu/1l
-	YdGZKZ1DspDCkJjOnHceT
-X-Received: by 2002:a05:6a00:2d29:b0:8e1:bab1:bb7 with SMTP id d2e1a72fcca58-8e9eb49846emr4579793b3a.46.1797252582422;
-        Mon, 14 Dec 2026 04:49:42 -0800 (PST)
-Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4564a883sm3540255b3a.47.2026.12.14.04.49.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:49:41 -0800 (PST)
-From: Jianyue Wu <wujianyue000@gmail.com>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	muchun.song@linux.dev,
-	osalvador@suse.de,
-	david@kernel.org,
-	Jianyue Wu <wujianyue000@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/hugetlb: fix HPAGE_RESV_UNMAPPED race during fork
-Date: Mon, 14 Dec 2026 20:49:38 +0800
-Message-ID: <20261214124938.10926-1-wujianyue000@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=codewreck.org header.i=@codewreck.org header.a=rsa-sha256 header.s=2 header.b=jGv0ef5b
+Received: from gaia.codewreck.org (localhost [127.0.0.1])
+	by submarine.notk.org (Postfix) with ESMTPS id C253A14C2D6;
+	Mon, 14 Dec 2026 13:50:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codewreck.org;
+	s=2; t=1797252609;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zovq4aK1SEPBql5yjXhHeaXEch9omH6+uFpiEHJ1/kY=;
+	b=jGv0ef5bh3Ddv05mykQTkJjKHJ8wKAKHTMsooMn9ZvTVtO8vyrC1FUnYYEekkKDzBUvhSm
+	Con2TAit0a6WbigFwLmcdnKs/MpuNY5f4SnBfJ9n3SljFI7Uuig5X10USSer1X11aWTkCL
+	yA41OU+lEkHeKdPLtgYkupOQFVXR9Pef9iBQxSDuTo3GxE/9mhD6xLI3XVo8uomvMa0N2D
+	bJWwfhEDr0lqJ0EvZVhsdtfWlHHHfDCLBPvdgN6uo1T/dJ1RAP5Px93h7Y4jjZpJFz7NM6
+	H25ZQcPe0+/hVy3wTDShlUh0cVuCVywU5Qb+4wYLBHVuU/UVO4a3RUuiZ3ysHA==
+Received: from localhost (gaia.codewreck.org [local])
+	by gaia.codewreck.org (OpenSMTPD) with ESMTPA id c0717913;
+	Mon, 14 Dec 2026 12:50:03 +0000 (UTC)
+Date: Mon, 14 Dec 2026 21:49:48 +0900
+From: Dominique Martinet <asmadeus@codewreck.org>
+To: Greg KH <greg@kroah.com>
+Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
+	andrii@kernel.org, eddyz87@gmail.com, ast@kernel.org,
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, memxor@gmail.com,
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+	jolsa@kernel.org, emil@etsalapatis.com, dwarves@vger.kernel.org,
+	bpf@vger.kernel.org, Alan Maguire <almagui@kernel.org>
+Subject: Re: [PATCH 5.10-6.18 v2] libbpf: fix cross-endian build with newer
+ libbpf
+Message-ID: <ax_l7KvOdB8nlhda@codewreck.org>
+References: <20261116233301.1531563-1-asmadeus@codewreck.org>
+ <2026112357-corncob-exclude-7266@gregkh>
+ <awQElOwB_C7UzMXF@codewreck.org>
+ <2026121411-implicit-elephant-f3d4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,83 +75,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026121411-implicit-elephant-f3d4@gregkh>
 
-When a reservation owner fails to allocate a HugeTLB CoW folio, it
-unmaps that folio from other private VMAs and sets HPAGE_RESV_UNMAPPED
-on them so later faults fail with SIGBUS.
+Greg KH wrote on Mon, Dec 14, 2026 at 11:59:02AM +0100:
+> > I'm a simple user as far as this part of the tree goes, but the build
+> > system uses two libbpf versions:
+> > - indirectly, whatever was used to build pahole to generate BTF
+> > debuginfos
+> > - directly, what is in the build tree to generate BTFIDs from the above
+> > BTF debuginfos (tools/bpf/resolve_btfids)
+> > 
+> > This build failure happens if pahole uses a newer libbpf version, that
+> > the libbpf version in the kernel isn't able to parse because of a too
+> > strict check in the cross-endian case.
+> > 
+> > Technically resolve_btfids could probably be built with the system
+> > libbpf instead of the one in the kernel tree but then we'd need to
+> > backport potential build failures instead if the libbpf API changes, I'm
+> > not sure it'd be less work in the long run.
+>
+> Just use a newer version of libbpf :)
 
-A concurrent fork() in a non-owner process can cause silent data loss
-in userspace: the child VMA is left without HPAGE_RESV_UNMAPPED, so
-instead of receiving SIGBUS on a page unmapped after an earlier write,
-the child silently faults in a zeroed or page-cache folio and continues
-running with lost data.
+As said above, that's missing the point: the problem comes from using a
+newer libbpf in pahole while the kernel has (and uses) an old version
+for resolve_btfids.
+It's fine if both are old (or new)
+(And there's no way to build resolve_btfids with the system libbpf as
+far as I can see)
 
-Fork copies HPAGE_RESV_UNMAPPED when it duplicates the VMA, before it
-links the child VMA into the file rmap tree and copies the PTEs. If the
-owner unmaps the folio in that interval, it cannot mark the child VMA
-while it is absent from the rmap tree or its PTE is still empty. Fork
-then skips the cleared source PTE and leaves the child VMA without the
-flag.
+> Or if you really want to do this, yes, backport the original commits
+> to the older kernels please, but really, using the latest libbpf,
+> especially for systems that are mixed endian, is the best solution as
+> they are quite rare.
 
-Propagate HPAGE_RESV_UNMAPPED under the file rmap write lock after
-copying the page tables and releasing the PTE locks. Because
-unmap_ref_private() takes the same lock, an unmap either sets the
-source flag before the check or observes the child mapping afterward.
+Sasha already picked up that patch and it's already merged so I'll ask
+again just to make sure: do you want me to send a revert for that patch
+with the upstream *feature* patches that just so happen to also fix the
+cross-endian support for 6.1-6.18, or can I just leave it as it is until
+someone else needs to modify that part of the code?
 
-Tests with widened race windows reproduced the bug in both fork
-windows: without the patch the child read zeroed data instead of
-receiving SIGBUS, and with the patch the fault delivered SIGBUS.
-
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-8d49b487-32a2-4224-a715-3a64aecb3fdb
-Cc: stable@vger.kernel.org
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
----
-Tested on akpm/mm-unstable (06d5d02207fc) with and without the patch.
-Both versions built and booted. The hugetlb-mmap, hugetlb-shm,
-hugetlb-madvise and hugetlb-mremap selftests passed on both versions.
-The mm/cow results were unchanged, including the existing HugeTLB
-vmsplice XFAILs. The basic HugeTLB CoW after fork tests passed.
-
-The widened race tests instrument fork with a 500 ms delay in the two
-windows. Without the patch, the child read zeroed data in both windows
-(10/10 race cases). With the patch, the child received SIGBUS in both
-windows (10/10 race cases). The intact-data controls always read the
-original value (10/10), so data loss appeared only in the race cases.
-
- mm/hugetlb.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 1247da08a90f..2bbba957b10c 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5312,6 +5312,21 @@ int copy_hugetlb_page_range(struct mm_struct *dst, struct mm_struct *src,
- 		hugetlb_vma_unlock_read(src_vma);
- 	}
- 
-+	if (!ret && !vma_test(src_vma, VMA_MAYSHARE_BIT)) {
-+		struct address_space *mapping = src_vma->vm_file->f_mapping;
-+
-+		/*
-+		 * The reservation owner can unmap a source folio after
-+		 * hugetlb_dup_vma_private() and before the child PTE is
-+		 * installed, leaving the child VMA without the flag that
-+		 * makes faults fail.
-+		 */
-+		i_mmap_lock_write(mapping);
-+		if (is_vma_resv_set(src_vma, HPAGE_RESV_UNMAPPED))
-+			set_vma_resv_flags(dst_vma, HPAGE_RESV_UNMAPPED);
-+		i_mmap_unlock_write(mapping);
-+	}
-+
- 	return ret;
- }
- 
-
-base-commit: 06d5d02207fc94884d7412056f4ae1e685d0d886
+Thanks,
 -- 
-2.43.0
-
+Dominique Martinet | Asmadeus
