@@ -1,51 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236974;
-	b=g0vk7R3SPW9liJX+mL/HeCGAduHHftWxK3EGsyyzAUfLuMmrpu6oJ/03EAK6V2ljBun7
-	 ZyOcSkpKInGKZrLiHCVdpbzq9z8ckx+5mjlLwo+HiLRJbX020Eikc6MqttgOHBicjnYr9
-	 +TmG2buaTDhLaSQQBrhLQl73CVbH3l/5XHoa6PaQ/Y/59XgDmOGpc/9w1r7XnrzQHD/z6
-	 hx9YNGqQrecNO5aclkvqI5GUSP6KCu+jAaGkp9PAgkNwrEa7VfcTan5M6Pubhm7OLeZOY
-	 KjneEeS9uXCqhxH09Oji6ZgyHsI1ukDN89Ssk6wJ4SQArJMam1IsPEgLbSydPRVNyAg==
+	t=1797236980;
+	b=N57mQD65kY5+xCnyFoM9xLZdPSlcU8H3CmrqnwxGN3VTDRts/1rTEzFgpzNTA6KMzKso
+	 3Uw3mBcffWG8aOrGoMwf840U6kcXPk+p2zv1wdoLKt18hndyMo0kWVvQj7Go2AgxF86fD
+	 dcDUr7yzBPPBC5sHd3KIcs7+exJd/PqVdMY1T9J6AZBLyzLnujrHsjQPGgvmOCj88s5TE
+	 70Mjtq0lInhaPmvDRJfrggetaVm0sKL4HpDFT9KQZ+NlbcNszX7pGJ+776gBWgfhgkiJl
+	 cN49YzzcHTLvRUNmmA56B8PXfzGlfqIDfusyFR6V64C9zhG30orL3EJpr/SvXip+Bnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236980;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
-	b=rvqpRvZglzWzhTkqAeXAF4o4NmHMCNjNjgq4R5bzUPjsPKi3znfHz4/kGGLJDtBoJjWt
-	 hKeZWAgiQcD8Y9FCxY4arFlhWSCglTTFkm+0y5nCNZIgdlq4tKsBJ+PFtkpjidxdaYz/N
-	 I8WF+FRb6sOtSzviuDdLbtIfOmqePoD2PLzLSMDr/mGZXM5LH7jHhGaioHnHk3TVNsQR5
-	 NaXdNEsupNbtdT4OwKbUbLQ2H+05qTd3rrWbKy04/E+lFYbojHqRGHlVAu5uDRl2YA9WJ
-	 unRzwZpLbROAJ5FOih483eQqZohYG50LiNu7FTKUYoD1BqdEPEk54CjQOH9sLaL8l0A==
+	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
+	b=4/u51bnmfhDTqk/3Q6N656LOv/kRCZZhBD+MLky1l6OVdfPOj0cthAwXkIaQhkHEUhym
+	 4ZQptKDJKKl9nYyresEEDmiKm8n2YKjrEAcn4doo0FyZUQTegjYivz43PrKX4I4m7rQtC
+	 IM2xq0tyImnKeIcL8OrlnlaVYBtFO9g2jMfBFNA4/RXPOVBAiwwyVPVEWdm4DMcGum43g
+	 onejLtd9jiDE2uIDd1AFjBGRsOroNGnYe6WVOUsLsqtJPcaU2yLrg3atfbZm7tPG98Xf9
+	 JnsOXiMZeX7iU7n5z1L/YOcM8wqWAbu2maPuJy2Coez8vhBLGfjtbW9mpqcRrRhEEXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B18606A6B9;
-	Mon, 14 Dec 2026 08:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B18606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB4E606A6A9;
+	Mon, 14 Dec 2026 08:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB4E606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d387f70;
-	Mon, 14 Dec 2026 16:29:29 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389d97;
+	Mon, 14 Dec 2026 16:29:36 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jack Wang <jinpu.wang@cloud.ionos.com>,
-	linux-scsi@vger.kernel.org
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	linux-i3c@lists.infradead.org
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	imx@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] scsi: pm8001: register IRQs after the CCB table is allocated
-Date: Mon, 14 Dec 2026 16:29:29 +0800
-Message-ID: <20261214082929.2497433-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] i3c: master: svc: initialize locks before requesting the IRQ
+Date: Mon, 14 Dec 2026 16:29:36 +0800
+Message-ID: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -57,147 +58,67 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abd1c203a1kunmf17720621902a8
+X-HM-Tid: 0aa273abeb6703a1kunm4f4ec4db1902cf
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh1JVkxKHU9DTkIeGUhCHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk0eVkIdTUpISk5KSBlPT1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=S+UzJoObHLEPbNaXwS8FINHKAJzUInwUNc8zmNZ1Vj6xDTGGxJsBVUc0adG+yTZTxiBrQIjQ6G/OjUMdwRIzpfpSt5XtCbqdUI5abtPubypJRjlevPTXkFBPvn07ARJp+JUj6Iwxk5krZvRPYxzvRyUWvVFLe+8NdeemBLJlT3E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
+	b=NvIQj72R8dEAEQVFhNSF2kACdzKzxXRseb/ojMP9HzVHEe/Mwt/MaX8t8m7lShaC0WlRBFXqrtIfcDbTP2OOCUncT7B5w6rwmuWvl4LQ7f/k8K4SlaWzsINmWOAYoZS+RYaW8NarqH6KWXziJSmoQSbPFqXG3UXq7xR/H2V+iIY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
 	h=date:mime-version:subject:message-id:from;
 
-pm8001_alloc() requests the interrupt handlers before the queue locks
-are initialized, and pm8001_pci_probe() does so long before
-chip_init() and pm8001_init_ccb_tag() allocate the CCB table.  An
-interrupt in that window, on the shared INTx line or from a stale
-MSI-X vector, runs process_oq() on an uninitialized oq_lock and can
-queue IO_FATAL_ERROR work that dereferences the still-NULL ccb_info.
+svc_i3c_master_probe() requests the controller interrupt before it
+initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
+leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
+delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
+the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
+as well).
 
-Split the MSI-X vector setup, which pm8001_alloc() needs to size the
-queues, from handler registration, and request the handlers in
-pm8001_pci_probe() after pm8001_init_ccb_tag() succeeded.
+Initialize the queue, locks and IBI slots before devm_request_irq().
 
-Fixes: 05c6c029a44d ("scsi: pm80xx: Increase number of supported queues")
+Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+configurations: no new warnings.  The patch applies cleanly to
+v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
+window needs a Silvaco I3C controller described in a device tree, which
+this x86 test environment does not have.
 
-Compile-tested (default and W=1) with the patch on v7.3
-(c03c1a14507d); the patched object builds without new warnings.  The
-patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
-b3b75d4f18c4.  Runtime testing was not possible: the shared test kernel
-has no libsas, and there is no PMC-Sierra adapter or MPI model.  The
-resume path still goes through the combined setup-and-register helper.
-checkpatch --strict is clean.
+ drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
- drivers/scsi/pm8001/pm8001_init.c | 51 +++++++++++++++++++++++++++++++------
- 1 file changed, 43 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 5af81c73a8f8..3ba957af8ddd 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -301,6 +301,8 @@ static irqreturn_t pm8001_interrupt_handler_intx(int irq, void *dev_id)
- 	return pm8001_handle_irq(pm8001_ha, 0);
- }
+diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
+index e700392f0801..659332bf7d39 100644
+--- a/drivers/i3c/master/svc-i3c-master.c
++++ b/drivers/i3c/master/svc-i3c-master.c
+@@ -2043,11 +2043,6 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
  
-+static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha);
-+static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha);
- static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha);
- static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha);
+ 	mutex_init(&master->lock);
  
-@@ -322,8 +324,8 @@ static int pm8001_alloc(struct pm8001_hba_info *pm8001_ha,
- 	pm8001_dbg(pm8001_ha, INIT, "pm8001_alloc: PHY:%x\n",
- 		   pm8001_ha->chip->n_phy);
- 
--	/* Request Interrupt */
--	rc = pm8001_request_irq(pm8001_ha);
-+	/* Set up interrupt vectors */
-+	rc = pm8001_setup_irq(pm8001_ha);
- 	if (rc)
- 		goto err_out;
- 
-@@ -1041,10 +1043,10 @@ static u32 pm8001_request_msix(struct pm8001_hba_info *pm8001_ha)
- }
- 
- /**
-- * pm8001_request_irq - register interrupt
-+ * pm8001_setup_irq - set up interrupt vectors
-  * @pm8001_ha: our ha struct.
-  */
--static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
-+static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha)
- {
- 	struct pci_dev *pdev = pm8001_ha->pdev;
- 	int rc;
-@@ -1060,10 +1062,6 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
- 		if (!pdev->msix_cap || !pci_msi_enabled())
- 			goto use_intx;
- 
--		rc = pm8001_request_msix(pm8001_ha);
--		if (rc)
--			return rc;
+-	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
+-			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
+-	if (ret)
+-		goto err_disable_clks;
 -
- 		pm8001_ha->use_msix = true;
+ 	master->free_slots = GENMASK(SVC_I3C_MAX_DEVS - 1, 0);
  
- 		return 0;
-@@ -1076,11 +1074,45 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
- 	pm8001_ha->irq_vector[0].irq_id = 0;
- 	pm8001_ha->irq_vector[0].drv_inst = pm8001_ha;
+ 	spin_lock_init(&master->xferqueue.lock);
+@@ -2063,6 +2058,11 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+ 		goto err_disable_clks;
+ 	}
  
-+	return 0;
-+}
++	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
++			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
++	if (ret)
++		goto err_disable_clks;
 +
-+/**
-+ * pm8001_register_irq - register interrupt handlers
-+ * @pm8001_ha: our ha struct.
-+ */
-+static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha)
-+{
-+	struct pci_dev *pdev = pm8001_ha->pdev;
-+	int rc;
-+
-+	if (pm8001_ha->use_msix) {
-+		rc = pm8001_request_msix(pm8001_ha);
-+		if (rc)
-+			return rc;
-+		return 0;
-+	}
-+
- 	return request_irq(pdev->irq, pm8001_interrupt_handler_intx,
- 			   IRQF_SHARED, pm8001_ha->name,
- 			   SHOST_TO_SAS_HA(pm8001_ha->shost));
- }
+ 	platform_set_drvdata(pdev, master);
  
-+/**
-+ * pm8001_request_irq - set up and register interrupt
-+ * @pm8001_ha: our ha struct.
-+ */
-+static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
-+{
-+	u32 rc;
-+
-+	rc = pm8001_setup_irq(pm8001_ha);
-+	if (rc)
-+		return rc;
-+
-+	return pm8001_register_irq(pm8001_ha);
-+}
-+
- static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha)
- {
- 	struct pci_dev *pdev = pm8001_ha->pdev;
-@@ -1180,6 +1212,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 	if (rc)
- 		goto err_out_enable;
- 
-+	rc = pm8001_register_irq(pm8001_ha);
-+	if (rc)
-+		goto err_out_ha_free;
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
- 
+ 	pm_runtime_set_autosuspend_delay(&pdev->dev, SVC_I3C_PM_TIMEOUT_MS);
 -- 
 2.43.0
+
