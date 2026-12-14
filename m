@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=ZsQK362Gd2E3ZGqd7e2YSDl+neUneAiD66+XbbENeHuBlhee74zC1tmEtW65vAaSrrXd
-	 vAuarlCiOdrF8ST5KPXKIDi5m5Vp97PMdMb7OcG+/Gswr4ZQ/r11G/nQmSXq8zKnlgxqP
-	 A9klj/uz52O4+dgEs6bF7fYqxn4WxQN4ojdMpu1Cnhvn5Ll45JEf9T7VUKgAkBiwzlnIH
-	 QrOpZLFBw9anww1bMD5HycGr5yLzMnJl0/OLW5EwIdDlbgVQ7Gs3GhLGVuz4XhSbIuaTC
-	 rjm8suquWrb0jAw9zvEYUjCt0ZQOfc2On8hl4Hj2qV2DKtLC+K3eqKFN/IRnN6qmdbg==
+	t=1797239277;
+	b=n/aHjd80L3MZrO8uZx28jX6xvVzqvdN8uy/bf911iO1zgZBUF9Y0wcv6uYtdjnT50Rhy
+	 7sEbnbqh2xy8EEWkDM4g3NJN34QiigaGRNTiTRCzReUrT+A0uVN4obQWB/9NcglNhoE4+
+	 AaQw3FOp18ABe+K4QIrRHusdHnj/pDt83lYD/9Ip7hpSHYyBQn8VCHXSrkeOqZ8YXOuQk
+	 8MnAU8ZGhmkkv7zAd0Gm6ObaizapY0abpO83B6DwDtwab8eIQ6NM/+xTMPc16PPc5WlLC
+	 Ygiqbchd7n+3qun5d3rCEANySqd+ik7TKKZDEbZv8pX5+SIxWLVr/pxUQKybZHsrD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
-	b=j1hGoKL0moKNRgAUHeYLXpKmOr3aOLOYzgNUmdX8hH6Am/IcBBIoJDAHYfi/mMD0LFuc
-	 1JaRLNMWeFcENzZpLxGEd7rqZColqGr3kheJCH2RGIGqDzG7njwTyTb97UA06Xko56Hha
-	 l2O9YHtY840a+eutXGtIamfxu8kzXA2OJuEv9dTrQaLjahJEIMyvTpLuFxTxOgNloN3gx
-	 PDmbxXLAPnX8EoCh01uG9SQs0xlLkDzPDI7qLkyg5oTVm5NDOu+pLBInzj5pRReeACEBa
-	 9Kr7dlpZllEEmqea27CNsL6ntud7UYPEBhoFYM4LEc0YTYkstcDmhlxH4fjY35uYk7g==
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
+	b=JFtY6T2fS8H6L/0jzydVs+Fi5rRV8aqkPbmv2Q//G25wb43r0Mz78Wv1rw1Z+v4xxV7n
+	 FQjl96Ghy5Py2k2geLSG3Bi1A1x2aSOed28WfxKu5iTGsk8xXm3fOZQeMeuLSPbIIOR0J
+	 oIH+Tvw2qa+bhPDxmST1GrWji9YMVRB1qJAFn6EBBdbssyLL9Sy/WrETkf2xrRo3d/WBc
+	 9K1V8ctYT6FNUV791FXK4ZvCOmm+qCgyPG536QUGE736TxMTkS0Wl7zQCAZvTUp/jBroc
+	 dfHwuzBFbaP5oi/dA1v9O2cyKTekwXSi2KYOPGSYDuZVSHglcsEe0/4N/+U/pN3Bg3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF860A2639;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5242606A6BC;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmX5dCwj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27EB71F02821;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1141F01829;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=b32SDCNyTYxlPvdPmN0PdA7/d+jyRiUYpapj4cBvrWU=;
+	s=k20260515; t=1797239277;
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lmX5dCwj/k9yk8//5mQWgXZCKpElTaN47D5C1tovPDFI4ahABLRHhadBX9TCs4buY
-	 6dcaXWbKmZRJNAu5kYyHNUcVnHNhmg25JrfxtkYyQkh6IbR/LskGIR2vv255ExmCQC
-	 bvRkxmIv/ca47qncANBsszuB48OptyakxZqic80HVwwn7PBQaJiJf5Z3fwW1Zn/07j
-	 6HIq5VdONcgwJHD6nTPtP9AKc/CL3cRq3Lr4vD6jLneWYOTT2R6BYEB3mRDe2ujiWP
-	 kgLYOIVi7jl/nf0KpVluj1rLWKrF2/hYWX9fRk6EK5PnNpSbuGIc3N/CsZfZ/zlgod
-	 TWcVhC4wpLdgw==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=C7fPOpiCyJC0xOCeVMmRVu2OJzy/J6PLDGQkgrLhqTjT7fvWmqQLLpvLRyyG6B56/
+	 +D1tNRvLxfUbu0Pk+tLXnuV4gn36LR8TxmIu3ZxLxrT31W4wxu+VlaClGl4325MZpu
+	 6jpFnOhWfkJLeKg4xHy4WABB6cn9jwewNTRkeT1/lCsYgKtgNVQx9LVkfeZxIin7ph
+	 fhCDsMX4lOLLyVgehLTacI1YYwu3UKKOntLfbufvIyHiT5aA7B41xwckFa/8d2k2yG
+	 s1hSNghSd4Pvi/6w8T3wfWtcdjak8oe85lyNdnHV5IeB06WIvyXGCTT3MzrrHE2wXS
+	 O/51dicXOvJMA==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>, 
-	linux-media@vger.kernel.org, stable@vger.kernel.org, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Subject: Re: [PATCH] media: visl: init bitstream state before
- video_register_device
-Message-ID: <20261214-whimsical-macaque-of-mastery-93bb5f@quoll>
-References: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
+Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	linux-kernel@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, stable@vger.kernel.org, linux-input@vger.kernel.org, 
+	Benjamin Tissoires <bentiss@kernel.org>
+Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
+ completion before sysfs
+Message-ID: <20261214-loud-delightful-monkey-3a1b0b@quoll>
+References: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,91 +61,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073901.3135279-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:39:00 +0800, Yuanfu Xie wrote:
-> visl_probe() publishes /dev/videoN with video_register_device()
-> (drivers/media/test-drivers/visl/visl-core.c:479) before the bitstream
-> tracing state is initialized.  INIT_LIST_HEAD(&dev->bitstream_blobs)
-> and mutex_init(&dev->bitstream_lock) only run later in
-> visl_debugfs_init() (visl-core.c:501, drivers/media/test-drivers/visl/
-> visl-debugfs.c:20-22), which visl_probe() calls after the device node
-> is already openable by userspace: __video_register_device() sets
-> V4L2_FL_REGISTERED (drivers/media/v4l2-core/v4l2-dev.c:1111) before it
-> returns, so a concurrent open() can reach visl_open() in that window.
+On Sat, 12 Dec 2026 23:05:45 +0800, Yuanfu Xie wrote:
+> hid_go_cfg_probe() creates the gamepad configuration attribute group,
+> registers the multicolor LED class device and adds the RGB attribute
+> group before drvdata.led_cdev is assigned and
+> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+> device are usable as soon as the registration calls return, so a
+> process that reads a top-level attribute or writes the LED brightness
+> in that window reaches the driver callbacks with the fields not set up.
 > 
-> With CONFIG_VISL_DEBUGFS=y, the module parameter
-> bitstream_trace_frame_start set to a value >= 0 and
-> bitstream_trace_nframes >= 1 (both default off: -1 and 0), debugfs
-> mounted, and a decode job started in that window so that
-> run.dst->sequence falls into [frame_start, frame_start + nframes)
-> (visl-dec.c:641-644), visl_trace_bitstream() locks the still-zero
-> bitstream_lock and lists onto the still-zero bitstream_blobs head:
+> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
+> read is reported at offsetof(struct led_classdev_mc, subled_info), and
+> the callback then oopses. mcu_property_out() waits on the all-zero
+> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+> it faults in list_add_tail().
 > 
->   mutex_lock(&ctx->dev->bitstream_lock);        (visl-debugfs.c:68)
->   list_add_tail(&blob->list, ...);              (visl-debugfs.c:69)
+> Assign drvdata.led_cdev and initialize the completion before the first
+> registration. Both only reference the static go_cdev_rgb object and the
+> global drvdata, so nothing else depends on their old position, and the
+> error paths still return directly as before.
 > 
-> Trace from a v7.3 KASAN + lockdep test kernel with the unmodified visl
-> module (QEMU x86_64; the window between video_register_device() and
-> visl_debugfs_init() was held open by a test module to make the race
-> deterministic):
-> 
->   DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->   WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, CPU#1: visl-run/87
->   Call Trace:
->    <TASK>
->    visl_trace_bitstream+0x1e5/0x2f0 [visl]
->    visl_device_run+0x8da/0x2760 [visl]
->    v4l2_m2m_ioctl_streamon+0x9d/0xb0 [v4l2_mem2mem]
->    __video_do_ioctl+0x317/0x650
->    </TASK>
->   list_add corruption. prev is NULL.
->   kernel BUG at lib/list_debug.c:25!
-> 
-> With CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and
-> CONFIG_BUG_ON_DATA_CORRUPTION this is DEBUG_LOCKS_WARN_ON(lock->magic
-> != lock) followed by "list_add corruption. prev is NULL." (kernel BUG
-> at lib/list_debug.c).  With CONFIG_DEBUG_LIST but without
-> CONFIG_BUG_ON_DATA_CORRUPTION it is only a WARN and the list operation
-> is skipped; without CONFIG_DEBUG_LIST, __list_add() writes through the
-> NULL head pointer.
-> 
-> The same uninitialized state is also reachable without the race:
-> visl_probe() error paths after video_register_device() succeeds call
-> visl_debugfs_deinit() via visl_device_release(), which walks
-> bitstream_blobs with list_empty()/list_for_each_entry_safe().
-> 
-> Split the two initializations into a new visl_bitstream_init() and call
-> it from visl_probe() before video_register_device().  The helper is a
-> no-op static inline when CONFIG_VISL_DEBUGFS is disabled, since the two
-> fields only exist inside that #ifdef in struct visl_dev.
-> visl_debugfs_init() keeps creating the debugfs directories, otherwise
-> unchanged.
-> 
-> Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
+> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
+> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Tested on a v7.3 KASAN + lockdep test kernel (c03c1a14507d, QEMU x86_64,
-> no hardware: visl registers its own platform device), with
-> CONFIG_DEBUG_MUTEXES, CONFIG_DEBUG_LIST and CONFIG_BUG_ON_DATA_CORRUPTION
-> all enabled. With the unmodified visl module and
-> bitstream_trace_frame_start=0, bitstream_trace_nframes=1, an M2M decode
-> started in the window between video_register_device() and
-> visl_debugfs_init() hits DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-> followed by kernel BUG at lib/list_debug.c:25 in visl_trace_bitstream()
-> (4/4 runs). With only this change applied to the same setup, the same
-> test completes cleanly with no warnings (1/1 run with this patch; 1/1
-> with an earlier equivalent revision of it), and CONFIG_VISL_DEBUGFS=n
-> builds with the patch. Tested on master b83b037f934ea2bca only by
-> git am and checkpatch --strict (no full build there). A reproducer is
-> available privately on request.
->  drivers/media/test-drivers/visl/visl-core.c    | 2 ++
->  drivers/media/test-drivers/visl/visl-debugfs.c | 8 ++++++--
->  drivers/media/test-drivers/visl/visl-debugfs.h | 2 ++
->  3 files changed, 10 insertions(+), 2 deletions(-)
+> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
+> with a configfs f_hid
+> gadget that presents the gamepad interface. An environment stub sets
+> the IN endpoint address the driver expects and answers
+> hid_hw_output_report() the way the device would; a kprobe holds
+> led_classdev_register_ext() in the publish window for 3 s while a
+> process on the second CPU reads product_version and writes the LED
+> brightness.
+> 
+> - unmodified driver: 5/5 runs with both triggers inside the window;
+>   the read reports spinlock bad magic, "list_add corruption. prev is
+>   NULL." and "kernel BUG at lib/list_debug.c:25" with
+>   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+>   and the write reports "BUG: KASAN: null-ptr-deref in
+>   hid_go_brightness_set" (8-byte read at 0x2c8,
+>   offsetof(struct led_classdev_mc, subled_info)).
+> 
+> - with this patch applied: no report in 3/3 runs; in the two runs that
+>   repeated the completion trigger with the matching fixed module, both
+>   triggers completed inside the window (the product_version read
+>   returns 0, so mcu_property_out() went through the wait; the
+>   brightness write succeeds).
+> 
+> The module builds with no new warnings before and after the patch
+> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
+> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+> patch applies.
+> 
+> A reproducer is available privately on request.
+> 
+>  drivers/hid/hid-lenovo-go.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
