@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254775;
-	b=tJp4mlD2UN1NVuyxzFZ+lGAcPXFsf0JfOmXSYpGuLZuy6ZUG+trJj4aDHffYTlIbhSd2
-	 DJohhBCZOG4NuJaLMfyK4KYfzRgwtyeMvV4WobISqqd0qppk8YGWlWrsNJqWWhwbJzt+8
-	 ViQFko5jgb3NfuLHBioYQ9Ph04rpqNMLkenMyv02FV8O6dC/e8S6A+6LPi3cNDLMD4uQ5
-	 z8lqQ7PUG5OPo1o8zlUk1mRLUrWb8TAm7Prf6lHNfbRmuTa/zWhphHCaFr1CNM+6sYQ6A
-	 w+MHv4igYKnYEX2sv+mzJyh/9hpGTWPJvuUNb4laibUCI0IG92yR22xXV5ubJZk4wGg==
+	t=1797254817;
+	b=OHS9Z08QKrfE1E9cpnaBj8s1/KEtFeSVIHdb61Glcui6kr0jOTVkNlcndXVRmj8MJ5GJ
+	 q8Y0XcG3o6cERWZ0cH+oqZVYNYCI+s8iJmFPDSDPwH0htY5LTt/MJPRfEi7eHS0jrZTE/
+	 ycfLD/pJn4vEgRP5FjMuYyypsu/ykKrA3zCK2BxwHaZz+Zqgc05a40BHmmkr1xEh4/tTU
+	 AYnDaOYDPm/IwvCZbGbn4Gqdec73PKzFF3FRg54GmDgROFlZKiWcU9qCDekNFRgjkw/Ux
+	 SL7x52OJCV6DFh5FDdPqtXuUee4CAFZq2lw7WDseWjCodlG31JfJ75aciRGEUCWBOHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254775;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Z3MmODtaxBZLDcSRp5G6lURiRiU+2WIZb0ApXjiMTkc=;
-	b=FR80zTy6af+hrpw/VAXdhLQXv26IL3vKtVoTScjAHLJvMd13ryKwKExb4W6i2hf2hIfA
-	 cfBQ0DreJBC8cayxsCaDJ+EskTnL/pS5zAcVbIwunx7aLEzOKv7k2Dj+SOlMeQqDptHJY
-	 XwW4fJYiORVWYxeO4b9oa+QJzWQHy348C7pOlrpGfX2HYbMduXLxkmmFpkqr6NYznDBXg
-	 E6cfSDgeBbpQgYWYsmFiCNal7fj0E+BKaW8Q5FHT2vLf01Yd1pmsV8j6cbmuy1POGeCPI
-	 2yHOzqseWA7yotByXI+RL+4AAzivD2GOhbribsiY82AyDv/E9+TmEfPFEv9rih/WgXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254817;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BQVTpfUMaCVodguqAEMNcQM+ediYG+RB6FB/XA3T60Q=;
+	b=VmT6r7EoOYd/72Qtn8PKKPMg4/AuFhF5dN/lj1UlcFPbpEXsC972c7fcK4rhWrQw6QC/
+	 6sftqZXGgO3bYE63hkZMshzLQRbzdLWJS1kzZrEio8JPfNnuM3VAvdYwNoS3s4HtHPyaC
+	 D7Tz76C1O/3SOn5kuwTZnJhQg4z9Ul7NjV2uXnG0ugQ7li0DfNwtPy3/sfvacv/SHFiPu
+	 hW5PkkBmG4VZq69sXGYz3qgPO7B9/aEId2IXpZaA7g12kXSq7HlJAVFEvJmjk9Bnxhpc9
+	 JHajtgsxgppKXAbL0xOPUMLAH97HJE+oy54g1UV5GWK7mdw01foxEuf2lAMyUs5P8Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D5SaEjZq;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FE6606A31D;
-	Mon, 14 Dec 2026 13:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2FE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C56C2606A31D;
+	Mon, 14 Dec 2026 13:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56C2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D5SaEjZq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Z3
-	MmODtaxBZLDcSRp5G6lURiRiU+2WIZb0ApXjiMTkc=; b=D5SaEjZqXHjWwCDmCk
-	g87W6LbnIzPh58kTDSP8cbcoMPaqpXE2E2epjZxja3Nffd/hhybc3lavGR48Zn9n
-	3NrPW7cyERU70t2eOhy1mkBkbWmbFWpw0mLcVZZMLackfvnlKsuZrtA2jkxQ5DP8
-	wN/b53aZmoMBp6ZpSRtVZ71us=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgCXagpj7h9rZyNiLA--.28896S2;
-	Mon, 14 Dec 2026 21:25:56 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: nomadik: fix line label leak in nmk_gpio_dbg_show_one()
-Date: Mon, 14 Dec 2026 21:25:54 +0800
-Message-ID: <20261214132554.227855-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T6w91KVK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44A12143D;
+	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
+Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CE1A43F632;
+	Mon, 14 Dec 2026 05:26:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797254815; bh=TbEJbL/zIYe4ybOEfnvNsPfe2xR1+15eOTMh60ROUKI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=T6w91KVKoyx1aKw97pcjSREO4bVg/dHkSH3wHqkiuWG3FPStLQUsBJ1b/jvE1l8Tp
+	 O817/3NzlWReagsR03/o1yosisDyxBLQBX1X5Ya5SUWL+peqR3nMFH2nJvsBWiv7rG
+	 5Jckr8PLX19tjlGIHMhHCLqupwNmQ9ZgcCL5JlR0=
+Message-ID: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+Date: Mon, 14 Dec 2026 13:26:51 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,48 +53,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgCXagpj7h9rZyNiLA--.28896S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW5uw13Kr1xWF1rCr4Durg_yoW8Gr45pF
-	Wjk34Utw17Ar1ftryDZ3WfZFWSkws7JFW2g3W2k39av3W5tas7Aa9xA342grWUArWrGrWa
-	yrZ8JF1kXa40yrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QR3x2sf7mQR0QAA3n
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+To: Yu Zhao <yuzhao@google.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261211011419.3785272-1-yuzhao@google.com>
+Content-Language: en-GB
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+In-Reply-To: <20261211011419.3785272-1-yuzhao@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-nmk_gpio_dbg_show_one() duplicates the GPIO line label using
-gpiochip_dup_line_label(), which allocates a string with kstrdup(), but
-never frees it on any return path. Repeatedly reading the debugfs GPIO
-file leaks memory on every requested line.
+On 12/11/26 01:14, Yu Zhao wrote:
+> Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> reserved memory") rounds each memblock range inward to page boundaries
+> in map_mem(), so that a no-map reserved-memory region that isn't page
+> aligned doesn't end up in the linear map.
+> 
+> However, the sub-page fragments that this leaves unmapped at either end
+> of a range are still free in memblock. An early memblock allocation can
+> then return memory that isn't in the linear map, and the kernel faults
+> on the first access to it. For example, a 128-byte no-map region at
+> 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> unmapped but free, and the kernel crashed early in boot when it zeroed
+> memory that alloc_reserved_mem_array() got from there. The page
+> allocator isn't affected, as memblock_free_all() only frees whole pages.
+> 
+> Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> allocate from them.
+> 
+> Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> Cc: stable@vger.kernel.org # v7.3+
+> Signed-off-by: Yu Zhao <yuzhao@google.com>
 
-Use __free(kfree) on label so the duplicated string is released on both
-the early IS_ERR(desc) return and normal exit. <linux/cleanup.h> is
-already included and the kfree cleanup handler safely handles
-IS_ERR_OR_NULL().
+There is another issue with sub-page NOMAP still remains [1] open.
 
-Compile-tested only on x86_64.
+Ard, Mike,
 
-Fixes: caf7e135c297 ("pinctrl: nomadik: use gpiochip_dup_line_label()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/gpio/gpio-nomadik.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It seems that conversation on [1] ended up without any conclusion, or I've
+missed something?
 
-diff --git a/drivers/gpio/gpio-nomadik.c b/drivers/gpio/gpio-nomadik.c
-index dfb74a05c965..ebc8a4fe77ee 100644
---- a/drivers/gpio/gpio-nomadik.c
-+++ b/drivers/gpio/gpio-nomadik.c
-@@ -417,7 +417,7 @@ void nmk_gpio_dbg_show_one(struct seq_file *s, struct pinctrl_dev *pctldev,
- 		[NMK_GPIO_ALT_C + 4]	= "altC4",
- 	};
- 
--	char *label = gpiochip_dup_line_label(chip, offset);
-+	char *label __free(kfree) = gpiochip_dup_line_label(chip, offset);
- 	if (IS_ERR(label))
- 		return;
- 
--- 
-2.43.0
+[1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-
+Cheers
+Vladimir
