@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271083;
-	b=TsPirxD8kp4dhot11Xbx6Wt+IX5TvuQs+o0ACM/nA00Gcc7d8SndmLOh7P/ImMkEc0wh
-	 e2UUU9in2T8Df+FDWaGVwVpvWkWoay+KcXbYat0N7gChBA7I4lxIBKnKG938JNW5G/6my
-	 XzLwY6rB/RX8HploYX20HTPM7tWtw4nVlU93DonxWr0DeWGgBZXnuRHbrh2y4reXR9F/K
-	 rCnI4qSz5R8bziFtlmQMZC/qvD4YxEd0rUpfv2YMKnIwBHpK+0/8J/UimJ7zGUQZui+6h
-	 jQTcGx1unoiNILbcf+ypCkAGYiZMlsQYksZf/DXUS34E57pgYV9rMyD/UnW4D/6FPLA==
+	t=1797271894;
+	b=V2yRU6jB91IYr9HrM4Do9s5CczQTCf2ZWpDct7n2GCII5AoN18r1SFM54l/t6fylH/8r
+	 ClD8lz7Dl+B90vg09ZBtYmx4k16+K2BId8Yx0u3KmCARWV0etJWkaJOKUL23RpeKKfYXi
+	 oIYz0VCONPq/L3s664k6KvXx52PvZG9clk63nAIcrTbXF9IMwiqLnIHI3KtLql8Ix0b+4
+	 7sOlxx+x0h8866MmEkh3CB8KIXovT9BXiOMoIXoo6n52NT/YzzprT30k1Rj5JvqMN3Fvl
+	 tZ+mFJ/AO34/X9dyhS8C5mrow58SHSkI2NW80z0RGbx6vUUJXr+rVLactg1WFxMVEKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271083;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=7LbPXbN25w/6NQXmEns2Dn53DzWHTG49siwLaDQ9XdY=;
-	b=e4gN5hNLrn1+UE2ADkB2oGyaq9z41aqd2byDoEXxdiHe9q3R1PN/hLB3qiG9REu5YV6w
-	 Bj2X/e3TUVm4P/eOX58hve1fCCRbfl2mqtetRPxkbl2wg2hfm3RXkhqn5cU/QaTBSc8r0
-	 rrECA30evwKS7TJ/9tP78jL5LeFVTgzR03q9HSU1OdNwQmRVbLL407LPt07OkNOB06KLI
-	 ahlW6UZgoeaV5tuFVsW7NoRKRcq/JzG/yojboF+2fYtwf03jl6nFQtJoCLIEZTsOuUijp
-	 rSpb0GhCGiz4QumOHjALh0yWKFKMisatixQeg/SBg4UhIdEoWVg4W5pp6IXnb/hkZow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271894;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=Gt6t4amSQLj/JxoMNqNjEqLGWx7piBMFNIChfiAWVEo=;
+	b=j9dsaoxEFL5HAaIN3yhudJNkTnR7wVwf1PO572FaKAXmNwc/q9hv+s1O5MV6hfwv15hn
+	 u9SU45kcsbbBRdT+ihrFHn6BXqB0reqGTOgYtXrgeL06VHJkNWxQ/MpCTxdmLmsjmfzVZ
+	 0mfvswg5UxUlybg1eyESX5NKTaVdIRfrVXFUtn28ZRByux3d2iln25yYshdmPkRNM/87o
+	 w6lsfxmnGVlq6XVagJicUOpT47h5obWAUIsffRvNJnHPfC75fCZS0na9JfxUGUOloe5Zf
+	 4retVs+1VVuNdgB42Uw0erSanReIZfy8pYiTe9iXH1BS3pwrVoNP7JiqikURAMjzlKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blMnDTPp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cbdZbGV0;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E899606A31D;
-	Mon, 14 Dec 2026 17:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C21D606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C21D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blMnDTPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ECB91F01564;
-	Mon, 14 Dec 2026 17:58:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797271082;
-	bh=7LbPXbN25w/6NQXmEns2Dn53DzWHTG49siwLaDQ9XdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=blMnDTPpM33EMXJA+O0MxpTeeHOajSiJA2ACXnm0ANwF9O1gPd/mig+YdXNHQDvdd
-	 rcW2rZ5Kkjfz+xTJ/vL3KWt+3BUFbFN2/AJkQmFYuLdxSlyUwiGe71oGDMEjGbCj7y
-	 Lfe2GPdcpLyrdBNeTCdttMlSn+mRdEgRb6qjfce1WYSDyH70NGILjwUHGeYYByFMl/
-	 qwy1ahVVJF81Vx5WwDGgY97ORUg5A/xTxzLTs2KgFH6ClXGmtE7s3q2KJrJrjm+LgU
-	 b/WvCppAjJILMewC6Gqe0aHhc3Ls8D8t9HY8AN4dS7Kxu/CQbbEy6hIDD0inawBGkC
-	 rTJ9tZBWEgBng==
-Date: Mon, 14 Dec 2026 17:57:58 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Jin Park <jinyoungp@nvidia.com>,
-	Samuel Ortiz <sameo@linux.intel.com>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
- device
-Message-ID: <ace4c009-fbe0-48b3-a846-c3f1af42c70b@sirena.org.uk>
-References: <20261213175227.3606620-1-lee@kernel.org>
- <5d99104c-6a47-436f-afde-7a0aa2180de6@sirena.org.uk>
- <20261214152151.GK4353@kernel.org>
- <44b5a299-2cd5-4e12-b703-00c7eff4f7fd@sirena.org.uk>
- <20261214172404.GM4353@kernel.org>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=cbdZbGV0
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9dGM2909759
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:11:33 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=Gt6t4amSQLj/JxoMNqNjEqLGWx7piBMFNIChf
+	iAWVEo=; b=cbdZbGV0KTk55oVFbBMUir68G1Rg0pnIyjlbDGMPUdq7neZ0jEBgI
+	9LCxoJaG3Ekxgz2kmEta5lbJOcs/k3IWPuWiEBHGVRTZoTOUCWbu+XTuK4rbyANd
+	KhJHcLFrukJPdKJ1l7XpXVidtaWtwbSppohtur1SqJfwgEAHqbk6VD2Ezan9ijB3
+	CobUAFyUzwRz8IJy7GTZlBVvwqAAiUall32bh8RC82FqhgpvcaOEZE+px9RixOJ3
+	qbGSChcqCF1F43AU2QwWeXnOBR13kfoxFqLoooG0eiP+seDKPqBBcBHt/Xnx9DGB
+	GRfWG53bpqw6cHDcOJOiD6O6TwPw5zPkA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f231sg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:11:33 -0800 (PST)
+Received: from twshared51487.51.prn1.facebook.com (2620:10d:c085:108::150d) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 18:11:32 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id 2A20C30AC43D5; Mon, 14 Dec 2026 09:51:58 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
+        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
+        Keith Busch
+	<kbusch@kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH 02/11] blk-mq-dma: don't coalesce integrity mappings
+Date: Mon, 14 Dec 2026 09:51:43 -0800
+Message-ID: <20261214175152.2978421-3-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
+References: <20261214175152.2978421-1-kbusch@meta.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,62 +81,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7tVYXnL08xHTCBn/"
-Content-Disposition: inline
-In-Reply-To: <20261214172404.GM4353@kernel.org>
-X-Cookie: You buttered your bread, now lie in it.
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-ORIG-GUID: ZzCR4zp5CpQHmH2Lsq6klrfapFtdVwn_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfXxH/d0zT+TDp1
+ CngskHqvftTyqDyhp6laWUk9Ilyl7UohL1m8z2fHFUkDmPGU4gMKyjZ/ZTcM/xtG1tSnFSPAL86
+ WVW5/j87k9Y89x43iLQsrIB8ajATTg0=
+X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b203155 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=8elwO82fXORLTBIkMd32:22 a=VwQbUJbxAAAA:8 a=rMJywy_Cj2s-HsxYqbEA:9
+X-Proofpoint-GUID: ZzCR4zp5CpQHmH2Lsq6klrfapFtdVwn_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX/rggwv31GoXD
+ cgGwm/U5U8drLFyW8i16wWepRJab3lDmhgsUGcdf9mGHNRDK4UtgVVytT5y0nHR9SBIyoUxz+1K
+ rfS5KK+AXswAkuUqtsAhDTFNgox0Nuq7wbB+KNayq0nvLdgXzH3T1uufm9nquyLmjlRUv/lHfHq
+ oxnkrJ6hny3ruD1PBy4BIHeO14hrupPZnP06iJUTorsrKFUssjQb36HQVPSLOHIC5Aue6rB8mYo
+ Vh0uf2KQRtzQZqY/yn6fTvKT1QaH0/suvAyxSNC4J1QwaCsmJnvKeRAQr3D1fPRlHdub2xt0S34
+ dQqsvmL+9dcNpGDT0+pMcwnD6sN8EouawEh3sjIJfszBSGqhekiVrHmgqCVjTa4YCDJ4be7kStm
+ l27RbWR7npbYC5xia6SkydQlrd2NKSaXGOPvKpiB+DdjHyC6v72xwMN1MtHxEeAcv/H5y8tkn4p
+ zdvdDY4qd3y/2Y4RMUw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+
+From: Keith Busch <kbusch@kernel.org>
+
+The IOVA path requires every segment after the first to start and end on
+the IOMMU merge boundary. The request's gap mask only describes the data
+segments, so integrity segments that aren't aligned fail to link once
+the data allows coalescing. Map integrity segments directly instead.
+
+Fixes: 2f6b2565d43cd ("block: accumulate memory segment gaps per bio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+---
+ block/blk-mq-dma.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/block/blk-mq-dma.c b/block/blk-mq-dma.c
+index aa578d98233bc..5f17d8c2058c9 100644
+--- a/block/blk-mq-dma.c
++++ b/block/blk-mq-dma.c
+@@ -199,7 +199,8 @@ static bool blk_dma_map_iter_start(struct request *re=
+q, struct device *dma_dev,
+ 		return false;
+ 	}
+=20
+-	if (blk_can_dma_map_iova(req, dma_dev) &&
++	/* the request's gap mask describes the data, not the integrity */
++	if (!iter->iter.is_integrity && blk_can_dma_map_iova(req, dma_dev) &&
+ 	    dma_iova_try_alloc(dma_dev, state, vec.paddr, total_len))
+ 		return blk_rq_dma_map_iova(req, dma_dev, state, iter, &vec);
+ 	memset(state, 0, sizeof(*state));
+--=20
+2.52.1
 
 
---7tVYXnL08xHTCBn/
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Mon, Dec 14, 2026 at 05:24:04PM +0000, Lee Jones wrote:
-> On Mon, 14 Dec 2026, Mark Brown wrote:
-
-> > What you've done here is confuse b4 even further, it has figured out
-> > that everything except the multi-patch serieses with cover letters are
-> > competing new versions of the "everything from Lee" series you're
-> > splitting up and each individually superceed the whole thing meaning
-> > it'll take even more time to manually babysit.
-
-> It shouldn't have been split-up in the first place.  Each patch had
-> several things in common and could have easily been treated as a
-> coherent set.
-
-No, they were connected by you having looked at Sashiko - there were a
-bunch of different styles of issue in different drivers.  The first
-three patches I glance at are NULL checks on return values, bounds
-checking on data from DT parse and copying a static table on each device
-instantiation all of which are in different files.  Your cover letter
-for the series pretty much said this.
-
-> I don't know enough of the internal workings of b4 to take this into
-> consideration, but wouldn't it have confused b4 anyway?  They all have
-> identical subject lines as when they were curated as part of a set.
-
-> All that aside, how would you like me to take this forward?
-
-We're in the last week before the merge window and this is behind a huge
-pile of other trivial AI stuff which I'm probably not going to get
-through anyway so I imagine some of them are going to get dropped on the
-floor for this release anyway, resend anything that I don't get round to
-after the merge window.
-
---7tVYXnL08xHTCBn/
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsgLiUACgkQJNaLcl1U
-h9C4uQf+KfptV26yVPXrqo8liwfYbr3xJYRxZ2xQsEx6ZjALI1ae/JP2wBOi1xJm
-Xyzn9eu29sYHzAe7OjLieIbRXPlh6GIbpoqCaZ9X98ISR6LFuNf/tR3ji39YB8J7
-5+H1S8cUU5f6odx9CQMP7738AJ6PLdyIeva8lxgC/p9mPAgL73sHxpCgsGfqBFQc
-FCcOuW8hbJfxV9cUDNClyXNlfafuzYs3KVRDtGwIlN5oAfqme16trobOTuJTTJ1a
-9EgpgLehKOcvi/b8EILQ+KpriJ2eA7ffjdUZWKqHbmX9xItkZ96b0E1I1TPfu6MP
-lB3etDVU+H4eZZeZE0Na2IR+6dU6jQ==
-=oQTB
------END PGP SIGNATURE-----
-
---7tVYXnL08xHTCBn/--
