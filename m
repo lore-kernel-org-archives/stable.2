@@ -1,123 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797265093;
-	b=kWI1DYpcN7Kzr6ZAqQkUlUkxDSmo6mld+BRjBdin8mU5hs1BPk0XetRBE1BxBetiBxSo
-	 dXB30RXv9jr9YlngsTq4Alr2bURBHrZVtYGEOGwFZzMpbJMP6zfPKRsoT2tJILYZxFwlP
-	 /njLXN2OF++65Vvuar0tJdDwzS5mQwxcIuIiwM8rbrVt79l9LYlPBSx+/Rn0s6I9O7W5d
-	 gmFAEAOuQB+iF1YvvnvH7kKguQMLnoCR5UfA0rSkxviaU55SaCR3ZA+/czLxZEljV61UD
-	 +G1W54d3RhhMVbk0yVtT77mFnz/bq3tkaVFLhDz8yThQJE+jw/d5qLehEoGx2q5ZLrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265093;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nXh6QCCN5deW7Sir47hsEXKxqsWMdsO09zzSlj2x/FE=;
-	b=jOShSmqeJ74XzMIofEgoPrJmEv2HBzUD7u8AVI78+brf5ETsJ4XA2kieW+DThlWLVaya
-	 1gcvXFUgxucvEYT/jG5a9p8fWlJET8uhsvzQPmsXBGItRmu9pLdnD08/f8mjiDA5/o8JR
-	 d+Ma/JHzwDzpuKdhpgfAb0DIselWj+4LQfDAZQSVSR21sYn+brjG2D2FWCrsWbV/XkHmy
-	 RM80oSYvAu3lncVQZiIlMZKlmqT+aKinBAo93GxSujg3oMfJCekPd3oA843c1Hga/nQ4u
-	 9Qz9RwmaflbcjrTw6fTMdKR7HASiYcvsJKH9X39rDugHtZfgZh8iawZ5hDL3cLCFWkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DbkPYYp4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jVu5cS0E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797265683;
+	b=ihXnLIcYGE4zbQHA0mcQWkfh+1ZycyOONYGRBA73ykKAdwsge4kOLd/aHBsV8L+kPlHQ
+	 EuBXJmGHXs7Q2EqvMv35TWIDjakL1IQ8XlsC5+WtXz7kJrht0uQV0++iTj6vsUbKTuxtz
+	 Gi0txap72s7cHUEngcYYQIOu+gRAS9Y3+8NHz8euRHKnSL6D06RSPTND+zYAvSkypd9+y
+	 rBX1KkDm697ImaDVI65oEzh7r1m8GsPetgtpMoqnIn2QqyfzRuNCLEZAUTcLPDy69hwaY
+	 z8sn0mf79a3ZCA3K2eMfRnjkfTVEw+kgBkZrX6kpdllPJL4/Tp9u1y1dwp/1p/R2DxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265683;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PsgamPUDLdOUg4fSHcbp5f7IfeDWzVduB68DSfYltXk=;
+	b=s8l51jAIunhBUH+bbTz3q09ZtzdHbBOMXLYz+oQrBB64BZyoiVrDDNKopceZex9fQHvI
+	 fT7qTSE/q5FWE5AH1MQ/kwdZ6MHa33bERmwXeQfLQT0BMs0IaRlhZtcae57KbzEgK9Ufc
+	 /2VQhAj4XOE15h3NH7LzpJK8UoluVbx/on7QAIWZu4n35XbYZm3J24Z02gDwohYwOwSNO
+	 05YseGCmy+y/XCgQxmCX7vYWQc50jWJ6gmK5Jd4yy427Yl+gGcabDF4hibIIthKRsDBST
+	 bcCWENQlJEC32xrLklP/m93afQx8P8t3JNtIiGu1WV8ov3Xr40WiZ17Sl2RolbPmivg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWPjcpyq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC5F606A33C
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC5F606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54246606A33E;
+	Mon, 14 Dec 2026 16:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DbkPYYp4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jVu5cS0E
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGBReV3451202
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:18:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nXh6QCCN5deW7Sir47hsEXKxqsWMdsO09zzSlj2x/FE=; b=DbkPYYp4y+lyo6JJ
-	d3tHToXerGIDZGSHqcqQ+aZmavTGz4moNqubos2UQbhYWfuQ0zsICdl9edEgW3fC
-	YZ/dBzukmuBxJjYDHZcls2dh0tPz7TMxe/PYGOYTn9/Fc+yWNmuqRBMQ+cWt2DK8
-	V6KSw4LvcZZ1qiJla+1Igz8fA/c4wTbb5bRlFvjCTScM4fGGB3QcpyskF5ny9qMq
-	tH015wYnEVwas40lfxcNnvgOy1cHWTCyAdmahN9OAiRoDogG6+bg+GeAs+7svWN1
-	gi9su2GayyVnUBN5agX2w8RqWrYjYB0vrX8nJJP3jZ911CW0CIIaPJs6XmHCdFBe
-	dS3whg==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjgtfgwa6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:18:12 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso1908794a12.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:18:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797265091; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gTZyCkzzHUeqsugvUrbuYu5BNdYyFsPTj25X4D7cM08fL/XAdmOyQKFedyDcqV9eab
-         WlGs0cuVJhDwMWktiDkAVJdMbkAnJN/NDDTBfIaLtq1bUhCUoZfcKdQ1FsbUzzwLvjsL
-         9F1vuZbkQlTtjEzBEMGmQrmOf/1ss1wxxDsrFWFa/yJje3yvQiCFKS9Xo3HLFiNFRxVe
-         JOx5E5UGy+e5ywzSrHJr3+KtclAUN9w/sXwjsu10+BqqeZ9a7soZqbKP+n+TYLGsVSuk
-         LWsyCT4i4fp9LdluJ3IezRlTzV9W66m5EpLDk2S5FFz0oZwhtO82ptdlmbKRLyc9yY15
-         wRuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nXh6QCCN5deW7Sir47hsEXKxqsWMdsO09zzSlj2x/FE=;
-        fh=+Flpb6p2C5skrnMW6ygx902xVs3Jn0aqg+KIRTqrMcM=;
-        b=V2jpYJhaiyEE5zmqdS03Ce8nmoX4G0+Xz77hWaQesMAncVl1C1HHxQVTtIV6b7yJKY
-         kQtQptPaG5R6GgeNbLKGPVn9u1VFguEUjRUVaieSFbPO9diGyoJAQ6YGOcB9DN76/pIE
-         QRxu8HOg7HCgc7lbSLPOy49utgo3jxgwmXe9zfpIuX2nb3zbi1ES/GqeNop0EMr3edBV
-         6OIMCyqiMrgGqJhdqtFLyRCJrnd0Vk+vlAkkkSsmbYPDNdcUPkhgH/cBzuSFt7xkNcc5
-         n14wYwpXGT/sV624VdXs5d1jQr73p3GcdZcy9k1uq1h/YwH3MCUcB2SExmnsZdGlRjM5
-         GOww==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797265091; x=1797869891; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nXh6QCCN5deW7Sir47hsEXKxqsWMdsO09zzSlj2x/FE=;
-        b=jVu5cS0EaN/FxqsDi0YOjSgo76raGF7c+h+KOJ9oHPLoga0fC0LLSy1sjTNbDeE51R
-         8paeBrp/Te/iflnkacbMBmPFltsAIC64Dk9yApNrfZ9tYSx+RNCX9lPhlnoiaTE1hHsS
-         oaKkBmV5+syq34mgigyB3Mn1Gnwnp8xWhzmFfyn7ZsFKX0E0z4AdmXG4d45wHak9kWAW
-         LqgPLf9g1zvF7abxlg0lbIRewk/4zoUttQyEvOYfaw915nxXYaN7pDPd4R3cMVcPUEsw
-         ugzYj2sB6ohr6dWdfJIVrnfAMf7Q9OtSy0vG7vrleKA5EaLsOpPr23XEq2fEsqDicogf
-         it3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265091; x=1797869891;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nXh6QCCN5deW7Sir47hsEXKxqsWMdsO09zzSlj2x/FE=;
-        b=pDq/rU5eltg7LNjPTzRotw/stLTbH3r4wMQCNUqgg2V3Xf5/QIb6Yoy/a2DejXlrCl
-         2YwWT4JBrQvDDa43h3ONWWlBCLdVE6JFt+zYxr783sEP9xpTP3Ej5lbSjoSqWDBf4uiu
-         H3KtDsB5EFtqw15w9wqahLFAYauHr4TlxUFd+dgaUIvunHbQHPTdFZrz4KvZueOiUOYX
-         Me0t7kw8JBmeanh6B0Y27urC7R2IMbge28XaLvlCQKnUTEBskPYvY1emp6KY5WDEPM6f
-         kuROc7POtrMaB6RpPi3rGFi+ADOlRPLUAenpEUMXyOruFxZ2q+RgF+Che47L52z+zlFu
-         GAPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFe5pFekufTsIpH4TcHh0/sHwPujzlTbW2DC8i6YTUzyJ2FcELwDRPTCEBhT7jm6Sh4OPwl0Yg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJACkGEorn2Dhc3M5L8lOm3AAVDQVZR8cBRUrXCIUPjjwT4FhZ
-	wvOpVkOmPRbEsm1FP1xTE4GZdv9o3RH8fJbBRUlMFOJSJhHyoyMmxtORaXU8N0m0CBn0QD9Jp2T
-	glESJitzhEdCbJhalEM3tw2B1dJvDYYQt6L3+xojzIxcP10x69nw8F8LMQEHWlB3F3K0AXPdCc0
-	LPD62+i75T0Bt0cta2JC9BAu+pYMO2X8Us3Q==
-X-Gm-Gg: AZFdTZeGot/qM/0sVVpLdAkDQDGk3PGNekgph4BhwiC/TkZgZdN4PguuaUtVZ7y/RtM
-	qjBM2s1OAA+KwrA1DWNcrd7n9y9zlB81tFW5vAXZMWS//7pGoeRsK5NUnfQeeZ5ZeEgHWuljafh
-	1yWIVq6aUhg4/lFHc9gxtXRHPwP0VVFl6drMREyqcBkff7904sfkJqlmNi8fAEF4pS/YyG
-X-Received: by 2002:a17:90b:33d2:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b8e9d2c240mr4868106a91.4.1797265091007;
-        Mon, 14 Dec 2026 08:18:11 -0800 (PST)
-X-Received: by 2002:a17:90b:33d2:b0:3a8:495b:d64b with SMTP id
- 98e67ed59e1d1-3b8e9d2c240mr4868076a91.4.1797265090414; Mon, 14 Dec 2026
- 08:18:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cWPjcpyq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C60D1F01564;
+	Mon, 14 Dec 2026 16:28:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797265683;
+	bh=PsgamPUDLdOUg4fSHcbp5f7IfeDWzVduB68DSfYltXk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cWPjcpyqOT+8C/UR1orBam/8Zxx+rS8ybcC/YCe8xKvtsly/DyuVNCVrN4+/4XcJl
+	 Oj9twwB0f91Ncjex3MqrI9M/Yof07TVxkFJksxtrOzcZArzOZ0OCcBsJWEuQGYs4xg
+	 k67OJObnNz8jLgPjbQdJFN68qLFOFKTOyJTr3xjLSNe3OlJgpq2vdABXRs5ohQ6I2s
+	 l/DiomQscvXdqG0T5ZwtkGnWy5oA0RSNRGlsZ9IOgGDWhaPrrtK0P1zhXUW92UBT/w
+	 E/BxdAfYqZwJLsy/fYzhKG+oIQn7AnOF/nAwdfGuMJTWLmV54v0+yXZj/2ALPeoWO+
+	 G4RwrfnBqEH5Q==
+Subject: Re: [PATCH net] octeontx2-pf: Do not add headroom to XSK buffers in
+ the CN9K refill
+From: netdev-bot+sashiko@kernel.org
+To: pierpaoloiannelli18@gmail.com
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, sumang@marvell.com, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:28:02 +0000
+Message-ID: <179726568202.3136.2282152950229257696@kernel.org>
+In-Reply-To: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+References: <20261210155502.270174-1-pierpaoloiannelli18@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -127,224 +64,241 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <fab32f0412c96a10668e9c116abc19abc86710fc.1796065294.git.bvanassche@acm.org>
-In-Reply-To: <fab32f0412c96a10668e9c116abc19abc86710fc.1796065294.git.bvanassche@acm.org>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 17:17:59 +0100
-X-Gm-Features: Aa3M54o-HKKALJJgKrxAlT1qmardUElobo4WXScz0S4XV5YpnUPA96qV3L827-A
-Message-ID: <CAPx+jO9XjJRrPO+KPikAiqhteVJ=LGAZ7vdzjp-=LdY6E3Y0mw@mail.gmail.com>
-Subject: Re: [PATCH v2] mmc: block: Wait for idle before switching partitions
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        =?UTF-8?Q?Christian_L=C3=B6hle?= <CLoehle@hyperstone.com>,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: KtEM0UuNSRHSkwKj0arkvL99OuT1cI8R
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NCBTYWx0ZWRfX9I41Po3y1k6W
- Wfrh51fcvTzzEMApQbYi5WM13800IvPoeYiD9Epi364BXEBNgupe5xmWkLYQvO6gFgQM7YuEKXx
- s5/P6nx/pbFwHW013iy1ySkc+YbcYICMxpz0qZ7gcoPJWmhDVIW2ZNKLlTe5EJ1RwSnHnQjv07q
- LOFL6VlI+gNIFBK+8ORvFuaxO+iXeAUtNXt1XF6nKnSYRxfJ0FiNI6GpgpW81TICP+s8PoTlPvU
- TYRDWd+mLdXUNYR5eMFJiOFil43cwpZa7Z8KkvJEAGvKUydDzZ7H/IQ6FaDYQJJoQ8Q3K3avvn6
- i/+hNl7PWzsUFVc6+kGktq0n81lZo9ErETqvvaSPyp1gQriCPILERL7emxzJHnbvo+mNPcSJo5t
- 3LXRLuDrbEAdIQYzc3FLvJqGPoD7nBvLkmIWB9maAgYsm+DiKTz1n0D1nJFPcEsaKGVw/AAeu6b
- ni9EhvYHkSweyBBHGqw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NCBTYWx0ZWRfX1oz3uJcUJzeD
- c5jUH1ldL4lHWnuaYNMtBewHP/jDYJteEe3SKMyEpoCXWM0XB7/KpzQ5LMQxL5I4FUH1xMUu2YP
- 6fAnyMwRXRa/GEA1WhlRvexd8uxXC2Q=
-X-Authority-Analysis: v=2.4 cv=e+GT2qp/ c=1 sm=1 tr=0 ts=6b2016c4 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=3WHJM1ZQz_JShphwDgj5:22 a=N54-gffFAAAA:8 a=VwQbUJbxAAAA:8
- a=sor7TUetkBKymwWrjrcA:9 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-ORIG-GUID: KtEM0UuNSRHSkwKj0arkvL99OuT1cI8R
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140064
 
-On Mon, Nov 30, 2026 at 8:02=E2=80=AFPM Bart Van Assche <bvanassche@acm.org=
-> wrote:
->
-> mmc_blk_mq_issue_rq() calls mmc_blk_part_switch() before it waits for
-> the previous request. That is safe as long as part_curr matches the
-> partition of the request queue since no command is sent in that case.
->
-> Since commit 406e14808ee6 ("mmc: block: Remove error check of hw_reset
-> on reset") mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if
-> resetting the card failed. From then on every request submitted to the
-> same queue sends CMD6 from mmc_blk_part_switch() while the previous
-> request may still be in flight or while the mmc_complete work is still
-> running error recovery for it. Two contexts then use the host at the
-> same time, sdhci_send_command() overwrites host->cmd, the completion of
-> the overwritten command is lost and its submitter sleeps forever in
-> mmc_wait_for_req_done(). This has been observed with kernel v5.15.167:
->
->   WARNING: drivers/mmc/host/sdhci.c:1612 sdhci_send_command+0x7b0/0xf0c
->   Workqueue: kblockd blk_mq_run_work_fn
->    sdhci_send_command
->    sdhci_send_command_retry
->    sdhci_request
->    mmc_start_request
->    mmc_wait_for_req
->    mmc_wait_for_cmd
->    __mmc_switch
->    mmc_switch
->    mmc_blk_mq_issue_rq
->    mmc_mq_queue_rq
->   [ ... ]
->   INFO: task kworker/0:2H:8115 blocked for more than 122 seconds.
->   Workqueue: mmc_complete mmc_blk_mq_complete_work
->    wait_for_completion
->    mmc_wait_for_req_done
->    mmc_wait_for_cmd
->    mmc_blk_fix_state
->    mmc_blk_mq_rw_recovery
->    mmc_blk_mq_poll_completion
->    mmc_blk_mq_complete_work
->   Kernel panic - not syncing: hung_task: blocked tasks
->
-> mmc_blk_reset() also modifies part_curr if resetting the card succeeded:
-> it sets part_curr to the main partition before switching back to the
-> partition of the request queue. Hence the same race can happen briefly
-> for request queues of other partitions, e.g. boot partitions. That
-> variant has existed since commit 81196976ed94 ("mmc: block: Add blk-mq
-> support").
->
-> In addition, if a pipelined or synchronous request passes the initial
-> part_curr check while the previous request is still in flight and that
-> previous request's error recovery subsequently calls mmc_blk_reset()
-> and fails during the wait, mmc_blk_rw_wait() still returns 0 and the
-> waiting request is issued without switching back to the requested
-> partition.
->
-> Fix both issues by:
-> - Waiting for idle before calling mmc_blk_part_switch() inside the
->   part_curr !=3D part_type check in mmc_blk_mq_issue_rq(), so CMD6 is
->   never sent concurrently with an in-flight request or error recovery
->   and the hot path is unaffected.
-> - Calling mmc_blk_part_switch() again after mmc_blk_wait_for_idle() in
->   the MMC_ISSUE_SYNC path and after mmc_blk_rw_wait() in
->   mmc_blk_mq_issue_rw_rq(), so a partition change from the previous
->   request's error recovery is handled before issuing the new request.
-> - Annotating concurrent accesses to part_curr with READ_ONCE() and
->   WRITE_ONCE().
->
-> Fixes: 406e14808ee6 ("mmc: block: Remove error check of hw_reset on reset=
-")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Applied for next, thanks!
+Critical: 0 (1) · High: 1 (2) · Medium: 0 · Low: 1
 
-Kind regards
-Uffe
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [High] The fix assumes the xdp_buff popped from the software stack
+  (`pool->xdp[--xdp_top]`, otx2_txrx.c:1518) is the buffer the NIX…
+- [Low] The commit message understates what the CN9K bug did.
 
-> ---
->
-> Changes compared to v1: fixed Sashiko findings.
->
->  drivers/mmc/core/block.c | 42 +++++++++++++++++++++++++++++++++++-----
->  1 file changed, 37 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-> index a02bb2fee874..e9d355819961 100644
-> --- a/drivers/mmc/core/block.c
-> +++ b/drivers/mmc/core/block.c
-> @@ -947,7 +947,7 @@ static inline int mmc_blk_part_switch(struct mmc_card=
- *card,
->                 ret =3D mmc_blk_part_switch_post(card, main_md->part_curr=
-);
->         }
->
-> -       main_md->part_curr =3D part_type;
-> +       WRITE_ONCE(main_md->part_curr, part_type);
->         return ret;
->  }
->
-> @@ -1062,7 +1062,8 @@ static int mmc_blk_reset(struct mmc_blk_data *md, s=
-truct mmc_host *host,
->          * upon failure it might not be, so set it to MMC_BLK_PART_INVALI=
-D
->          * in that case.
->          */
-> -       main_md->part_curr =3D err ? MMC_BLK_PART_INVALID : main_md->part=
-_type;
-> +       WRITE_ONCE(main_md->part_curr,
-> +                  err ? MMC_BLK_PART_INVALID : main_md->part_type);
->         if (err)
->                 return err;
->         /* Ensure we switch back to the correct partition */
-> @@ -2319,6 +2320,19 @@ static int mmc_blk_mq_issue_rw_rq(struct mmc_queue=
- *mq,
->         if (err)
->                 goto out_post_req;
->
-> +       /*
-> +        * Recovery of the previous request may have reset the card and
-> +        * changed part_curr while we were waiting.
-> +        */
-> +       err =3D mmc_blk_part_switch(mq->card, mq->blkdata->part_type);
-> +       if (err) {
-> +               if (prev_req)
-> +                       mmc_blk_mq_post_req(mq, prev_req, true);
-> +               if (err =3D=3D -EBUSY)
-> +                       err =3D -EIO;
-> +               goto out_post_req;
-> +       }
-> +
->         mq->rw_wait =3D true;
->
->         err =3D mmc_start_request(host, &mqrq->brq.mrq);
-> @@ -2353,17 +2367,35 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_qu=
-eue *mq, struct request *req)
->         struct mmc_blk_data *md =3D mq->blkdata;
->         struct mmc_card *card =3D md->queue.card;
->         struct mmc_host *host =3D card->host;
-> +       struct mmc_blk_data *main_md =3D dev_get_drvdata(&card->dev);
->         int ret;
->
-> -       ret =3D mmc_blk_part_switch(card, md->part_type);
-> -       if (ret)
-> -               return MMC_REQ_FAILED_TO_START;
-> +       /*
-> +        * mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if rese=
-tting
-> +        * the card failed and to the main partition if resetting the car=
-d
-> +        * succeeded. In both cases part_curr may differ from the partiti=
-on of
-> +        * this queue and the partition switch below sends CMD6 to the ca=
-rd.
-> +        * Wait until the previous request has completed and its error re=
-covery
-> +        * has finished before doing so, since the host can only process =
-one
-> +        * request at a time.
-> +        */
-> +       if (unlikely(READ_ONCE(main_md->part_curr) !=3D md->part_type)) {
-> +               ret =3D mmc_blk_wait_for_idle(mq, host);
-> +               if (ret)
-> +                       return MMC_REQ_BUSY;
-> +               ret =3D mmc_blk_part_switch(card, md->part_type);
-> +               if (ret)
-> +                       return MMC_REQ_FAILED_TO_START;
-> +       }
->
->         switch (mmc_issue_type(mq, req)) {
->         case MMC_ISSUE_SYNC:
->                 ret =3D mmc_blk_wait_for_idle(mq, host);
->                 if (ret)
->                         return MMC_REQ_BUSY;
-> +               ret =3D mmc_blk_part_switch(card, md->part_type);
-> +               if (ret)
-> +                       return MMC_REQ_FAILED_TO_START;
->                 switch (req_op(req)) {
->                 case REQ_OP_DRV_IN:
->                 case REQ_OP_DRV_OUT:
+Pre-existing issues:
+- [Critical] In otx2_xdp_rcv_pkt_handler() (otx2_txrx.c), `struct
+  xdp_buff xdp` is declared with no initializer (line 1505).
+- [High] Teardown frees stale XSK buffer slots.
+- [High] The NIX write window is not limited to the AF_XDP frame.
+
+--
+
+octeontx2-pf: Do not add headroom to XSK buffers in the CN9K refill
+
+When the RQ is backed by an xsk pool, this patch makes
+otx2_refill_pool_ptrs() push the raw XSK buffer address into the aura
+instead of bufptr + OTX2_HEAD_ROOM. This matches cn10k_refill_pool_ptrs()
+and otx2_rq_aura_pool_init(). The aim is for the CN9K zero-copy receive
+path to read packets from the address the hardware wrote to.
+
+> The zero-copy receive path ignores cqe->sg.seg_addr and uses xdp->data as
+> the start of the packet, so on CN9K every packet received after the first
+> refill is read 128 bytes before the address the hardware wrote to: the
+> program sees stale UMEM content at the front of the packet and data_end
+> cuts off the tail.
+
+[Severity: Low]
+Does this description leave out part of the pre-fix impact?
+
+Before this patch the NIX was handed xdp->data + 128. Separately,
+otx2_rq_init() tells the hardware each buffer holds DMA_BUFFER_LEN(rbsize)
+bytes, whatever the XSK frame size is:
+
+otx2_rq_init() {
+    ...
+	aq->rq.lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
+    ...
+}
+
+Take a 2048-byte aligned chunk with any non-zero UMEM headroom. xdp->data
+is then at chunk + 384 or later, so the pre-fix write started at
+chunk + 512 or later.
+
+A full-size XDP frame is around 1530 bytes: MAX_XDP_MTU plus
+OTX2_ETH_HLEN, plus an 8-byte timestamp when enabled. So the device write
+could run past the end of the chunk into the next one.
+
+Jumbo MTUs don't trigger this, because otx2_xdp_setup() and
+otx2_change_mtu() cap the MTU at MAX_XDP_MTU while XDP is attached. The
+trigger is UMEM headroom.
+
+Could the commit message mention that the bug also caused device writes
+outside the UMEM chunk? It could also say that this patch reduces that
+overrun by 128 bytes rather than removing it. That would help stable
+triage.
+
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> index 90af9b9044aa0..e0eca3e9126dd 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c
+> @@ -442,7 +442,9 @@ int otx2_refill_pool_ptrs(void *dev, struct otx2_cq_queue *cq)
+>  	while (cq->pool_ptrs) {
+>  		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
+>  			break;
+> -		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
+> +		otx2_aura_freeptr(pfvf, cq->cq_idx,
+> +				  cq->rbpool->xsk_pool ? bufptr :
+> +				  bufptr + OTX2_HEAD_ROOM);
+
+[Severity: High]
+Does this fully fix packets being read from the wrong address? The ZC
+receive path still picks the buffer by popping the software stack, not
+by looking at cqe->sg.seg_addr:
+
+otx2_xdp_rcv_pkt_handler() {
+    ...
+	if (pool->xsk_pool) {
+		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+    ...
+}
+
+otx2_xsk_pool_alloc_buf() tracks buffers only by their position on the
+stack:
+
+	pool->xdp[pool->xdp_top++] = xdp;
+
+The two only stay in step if the hardware consumes aura pointers in
+exactly the order software pops them.
+
+otx2_napi_handler() handles the pend_cqe count that
+otx2_nix_cq_op_status() snapshotted, and only then refills:
+
+	if (rx_cq && rx_cq->pool_ptrs)
+		filled_cnt = pfvf->hw_ops->refill_pool_ptrs(pfvf, rx_cq);
+
+Suppose a packet arrives after the snapshot but before the refill. With
+the same LIFO aura model the test harness uses:
+
+  software stack [A,B,C], aura [A,B,C]
+  pkt1: hardware takes C, NAPI pops C
+  pkt2 arrives after the snapshot: hardware takes B, aura is [A]
+  refill allocates D: software [A,B,D], aura [A,D]
+  next poll: pkt2's CQE pops D, but pkt2 was written into B
+
+D then delivers stale UMEM content to the socket. Its DMA address is
+still posted in the aura, so the NIC can later write into a frame that
+userspace owns. If userspace reposts D through the fill ring, can it end
+up in the aura twice?
+
+Would looking up the xdp_buff from cqe->sg.seg_addr be more robust here?
+After this patch this applies to CN9K as well as CN10K.
+
+[Severity: High]
+This isn't a bug introduced by this patch. Now that CN9K also hands the
+hardware xdp->data directly, is the NIX write window bounded by the XSK
+frame size on either chip?
+
+otx2_rq_init() programs:
+
+	aq->rq.lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
+
+otx2_get_rbuf_size() returns either ALIGN(rbuf_size, 2048) or
+rx-buf-len + 128. So the hardware assumes at least 1920 bytes per buffer,
+and xsk_pool_get_rx_frame_size() is never consulted.
+
+otx2_xsk_pool_alloc_buf() also rounds the start address up by as much as
+127 bytes:
+
+	*dma = OTX2_DATA_ALIGN(xsk_buff_xdp_get_dma(xdp));
+
+xdp_umem_reg() allows UMEM headroom up to roughly 1344 bytes for
+2048-byte chunks. With a headroom of 300, xdp->data lands at chunk + 640,
+which leaves 1408 bytes. A full-size XDP frame is around 1530 bytes.
+
+Can the NIC then DMA past the end of the chunk into the next chunk, or
+past the end of the page or the UMEM? Without an IOMMU that would land in
+an unrelated physical page.
+
+The ZC path also doesn't clamp data_end to the frame:
+
+	xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
+
+Could a BPF program then access memory up to data_end beyond the frame,
+possibly past the end of the UMEM vmap?
+
+[Severity: Critical]
+This is a pre-existing issue on the same ZC receive path. The XSK branch
+of otx2_xdp_rcv_pkt_handler() never initializes the local xdp:
+
+	struct xdp_buff xdp, *xsk_buff = NULL;
+	...
+	if (pool->xsk_pool) {
+		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+		...
+		act = bpf_prog_run_xdp(prog, xsk_buff);
+		goto handle_xdp_verdict;
+	}
+
+The verdict code then uses xdp instead of xsk_buff:
+
+	case XDP_PASS:
+		*metasize = xdp.data - xdp.data_meta;
+		break;
+	case XDP_TX:
+		...
+		xdpf = xdp_convert_buff_to_frame(&xdp);
+
+For XDP_TX, xdp_convert_buff_to_frame() dereferences xdp.rxq and writes
+an xdp_frame at xdp.data_hard_start. Both are uninitialized stack. Can
+this oops, or write to arbitrary kernel memory?
+
+XDP_PASS returns false, and so does a failed xdp_do_redirect() on
+xsk_buff. In both cases otx2_rcv_pkt_handler() goes on to build an skb
+from the UMEM page:
+
+  - otx2_skb_add_frag() calls skb_add_rx_frag() on that page without
+    get_page().
+  - The skb is marked for recycle.
+  - skb_metadata_set() gets the garbage metasize.
+
+The UMEM page isn't a page_pool page, so freeing the skb drops a page
+reference the driver never took. Can repeated XDP_PASS packets underflow
+the refcount of a pinned user page and free it while it is still mapped?
+
+The popped xsk_buff is also never freed or returned, so the UMEM frame
+appears to leak.
+
+XDP_PASS is the usual fallback in AF_XDP programs, for example
+bpf_redirect_map(&xsks_map, idx, XDP_PASS). So once a ZC socket is bound,
+ordinary remote traffic looks able to reach this.
+
+[Severity: High]
+This is also a pre-existing issue. Can teardown free XSK buffers that the
+driver no longer owns? The receive path pops a buffer without clearing
+its slot:
+
+	xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+
+otx2_free_aura_ptr() then frees every non-NULL slot up to xdp_cnt:
+
+	for (idx = 0 ; idx < pool->xdp_cnt; idx++) {
+		if (!pool->xdp[idx])
+			continue;
+
+		xsk_buff_free(pool->xdp[idx]);
+	}
+
+Slots above xdp_top still point at buffers that were already redirected
+to the AF_XDP socket, or already freed. For a redirected buffer,
+xp_free() puts it back on pool->free_list.
+
+The XSK pool stays bound across ifdown/ifup, ethtool -G/-L and MTU
+changes. That gives this sequence:
+
+  otx2_stop()->otx2_free_hw_resources()->otx2_free_aura_ptr()
+  otx2_open()->otx2_rq_aura_pool_init()->xsk_buff_alloc()
+
+which can hand a user-owned chunk back to the NIC. Could the NIC then DMA
+into a frame that userspace is still reading? And if userspace also
+reposts that frame through the fill ring, could it be posted twice?
+
+In unaligned mode the same head might also be handed out twice. Releasing
+it twice could then push free_heads_cnt past the end of free_heads.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210155502.270174-1-pierpaoloiannelli18%40gmail.com
