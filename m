@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239284;
-	b=cNGxX1UecRsbCcJhFNpdecGhdVez4Q85Jz/bUXSSAc9aALI6x6VXQa0RoXxmUtdrAClS
-	 Hi3z8yTfTjAW4hHOSoj3UDbJ9+Ke4aP40oxv6Y6xmTtHP1VAJ9X8MmHauTCLePih07z++
-	 6QpJPBgczuBwAAbubdT/NYhBm9Hy0SeZOPh0didpZqKX32nz64BudjBNQwB6JrlEsMaiQ
-	 puFuh+wZaryA9rs9wg24b1RL7HovRIyytlK39Eo82f5UW3v8LsqD3a6bKE6jiVvbuZXAb
-	 MP4WvGDCpJMvOzkP5Ni+bnSb/Ti+SQk8VHv1aD8NHhJAs9DtYcsdKd4pPt4llKTpD2A==
+	b=S9OrPIEl4u4bDKTzq/VBiLHVkRk5eoUxbDMIqG2QJTDkU1ZB2yIJ+s6rfZEAMOiwsnRH
+	 T0nOTubUorN69oce+BftUgv1JCDkwMekIy+OIQ3+lt8E/sSFnrPJtOuEQOONXuCffKjT7
+	 jp+0rYdGj7toKmuDuZipgK4H3C/xBueVZvRinTzoGUjQjykzQmUe3miT0koJN1HHZEd5R
+	 7W2wu9OxORwaJ60JIkHtUNbJ1YkNlgcE5SvBCbcGD8aGLPotCJit1zyNsUyWO0+0qA+Nd
+	 88bun5MpAYUqFyUaXTjZrtam007oplIcLFVovhkrf8cOPnc8L/GYdIt53Mm28rNdTTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DLEO4Bn8hhNb9eglvdS7ZN/YGzoEDRRVXdLSc0ysnNA=;
-	b=LfvZSGEB61SgQwivijiPVzn1z4yRrvCKq1eP72gf7iXscVPDaiPeXORcA9lrB6Me9Wxo
-	 TQdxWsNdr9Zzh1jdiGZHq0FKwSqHkFNgRnKxLwUGb3oaY9vPvGzkFkMrjBS8EX3J8Kiwd
-	 QECMsiPn0Ivetx1+2DNuFvDfOSPC1NNL42LmL6gpAd1P12XaTk7Ty4g0d7CzZkn9Yktcd
-	 XKC+TyZ5sx3oafMMBRrUZVk7GRcaZl3k3pfU0NeKzN80Mx7PLP3NYOkr/DRaUtyi/PNxz
-	 8nZEQeaD73l4K3Z7S9u26hqMciPddcT8/QOkysKb0Tg1zLaOe4N5Z0DIQCN0ehTk+TQ==
+	bh=7kMvKUdQvEmgliU0hrA17C9L1C2TlZYJb4uV7Mog67c=;
+	b=UNcNkaW1tnR7hIT0CMC44s5GIXBqGtJJhVsXDbdvQU7D+ER2yskcdeCiwM1qHMldaSuX
+	 faqP5DnJM9lwpEqq4z1uNz/eXdfHsKYLr9trzYl15wazkox9Wycv/BNxnmsBfBR4LbgPL
+	 nC5hSic8ms9c/6fhoCHNthkDmTN5QR5OKTaSmXQ8aqOxNqZGx5tHlkdIwy8/Rk1wlkifX
+	 EUsE1VTQavsQxf7JRgZpndCbJElxkJIN5e+RUdy0LflWvzVtK/eEMAfnkGYHydhktaotA
+	 3bDgAvpUWVgJNXfg3N4CfcOlzUREN6b1GVX32wroAJxMPwAheZ5HS990bk55Vp9G38A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dmdkJ/cq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pusz3LFt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABBE6073947;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B56A6073954;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmdkJ/cq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 638961F02833;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pusz3LFt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7DD01F01D7C;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=DLEO4Bn8hhNb9eglvdS7ZN/YGzoEDRRVXdLSc0ysnNA=;
+	bh=7kMvKUdQvEmgliU0hrA17C9L1C2TlZYJb4uV7Mog67c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dmdkJ/cqctMkwu1nfOAAXupjOOeg+OSzVag1Xei8RKpb/MZi2od6CJMYXWpSPVa9c
-	 hnWFvxQh7CbvKZrLkDKh10Edd/SaaHDb0QLQOzXNFQRj9XejHCjm7wt4aFu2TH3xop
-	 /vA77y6x5GEbBgI70kdn4TFwEcUA/C3X/9PdmgQDXh3eyo5y1nGHFJsYQHfk0ThIrD
-	 +0na9xebHD2lDBoYvctDHM6G7nwN87X1lXBhH0yVlbRSVwA0qLNeWKU8XDiudeKgKJ
-	 w0f+X64Fw2YJFoFH9q/MT005M0Svkft6/bREQ+rsyFjCLX40tOdh7erlzRn1MRM01S
-	 s6KFOhHz937Hg==
+	b=Pusz3LFt8LBXrpx8uMnkYdqlrRFS3AENdr9LFiEnyom3B/VCT4Ql6I8go4O/FbTxu
+	 bFPxp/oYgTX0ugNq+X8mDfvegtSoSLfxMNMXIvCUZKZdmPCrMW/UNePGnIh+MUkkph
+	 tU47bT/uVn0ZcDUnaCBpawrZ4tq4fiDB6HA6AMsdgK4LMW92voE32Y5hKLnJJCoR6G
+	 6yLEotbSVl3Yo8sWPoMUXiApabjlIJ0g+kddNJpV9fMV9T1y2JH4PArBt8QxzqZTOt
+	 P0FhnueHvoiVx1zgw44Sy0OJtaw4OrincF+FCI5z0H+ofZi17KyliUqdBD1oS0ucLQ
+	 ECQtZQz9Qrshg==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Marcel Holtmann <marcel@holtmann.org>, stable@vger.kernel.org, 
-	"Ye He stable @ vger . kernel . org" <ye.he@amlogic.com>, linux-bluetooth@vger.kernel.org, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Yang Li <yang.li@amlogic.com>
-Subject: Re: [PATCH] Bluetooth: hci_aml: initialize aml_dev_data earlier in
- probe
-Message-ID: <20261214-industrious-meek-spaniel-9fb1fb@quoll>
-References: <20261211152056.1711456-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org, 
+	"David S. Miller" <davem@davemloft.net>, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: sahara - init dma_completion before the IRQ
+ request
+Message-ID: <20261214-able-skinny-swine-85f7bd@quoll>
+References: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,58 +59,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211152056.1711456-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:20:54 +0800, Yuanfu Xie wrote:
-> aml_serdev_probe() publishes the HCI device with hci_uart_register_device()
-> before assigning amldev->aml_dev_data.  hci_uart_register_device() calls
-> hci_register_dev(), which queues the power_on work before returning, so
-> aml_setup() can run on the req_workqueue while the probe thread is still
-> inside hci_uart_register_device() and aml_dev_data is still NULL.
+On Sat, 12 Dec 2026 11:44:49 +0800, Yuanfu Xie wrote:
+> sahara_probe() requests its interrupt before it initializes the
+> completion that the interrupt handler signals:
 > 
-> aml_setup() reaches aml_download_firmware(), which dereferences
-> amldev->aml_dev_data->iccm_offset with no NULL check once
-> request_firmware() has succeeded and the firmware passes the minimum
-> header size check (sizeof(struct aml_fw_len)), and crashes.  Trace
-> from an unmodified v7.3 kernel with KASAN and lockdep, triggered by
-> binding the driver to a stub serdev device:
+>   err = devm_request_irq(&pdev->dev, irq, sahara_irq_handler,
+>                          0, dev_name(&pdev->dev), dev);
+>   ...
+>   init_completion(&dev->dma_completion);
 > 
->   BUG: KASAN: null-ptr-deref in aml_setup+0x37f/0xa80 [hci_uart]
->   Read of size 4 at addr 0000000000000000 by task kworker/u9:0/82
+> at drivers/crypto/sahara.c:1305 and :1371.
 > 
->   Workqueue: hci0 hci_power_on [bluetooth]
->   Call Trace:
->    aml_setup+0x37f/0xa80 [hci_uart]
->    hci_dev_open_sync+0x23b/0xf60 [bluetooth]
->    hci_power_on+0xb6/0x390 [bluetooth]
->    process_one_work+0x59e/0xd00
+> devm_request_irq() passes no IRQF_NO_AUTOEN, so __setup_irq() starts the
+> line up and unmasks it before it returns.  A device that raises an
+> interrupt, or one left pending by the bootloader, is therefore delivered
+> while dev->dma_completion is still the all-zero object that
+> devm_kzalloc_obj() returned at :1288.
 > 
-> Move the device_get_match_data() assignment ahead of
-> hci_uart_register_device().  It only depends on the serdev device, which is
-> already set up at that point, and the error path after
-> hci_uart_register_device() is unchanged.
+> sahara_irq_handler() (:1209) returns early only when the status register
+> says the engine is busy (:1220); any other state, including the idle
+> state of a device that has not been started yet, falls through to
+> complete(&dev->dma_completion) at :1226.  complete() takes x->wait.lock,
+> which is zero and not a real lock object, and then calls
+> swake_up_locked(): list_empty() compares task_list.next == NULL against
+> &task_list, so the list is taken as non-empty and list_first_entry()
+> turns NULL into 0xfffffffffffffff8.  Reading curr->task from there is an
+> out-of-bounds read; in interrupt context the resulting oops panics the
+> machine.
 > 
-> Fixes: 37bac77e4649 ("Bluetooth: hci_uart: Add support for Amlogic HCI UART")
+> An interrupt delivered after the line is unmasked reaches complete()
+> on the zeroed object:
+> 
+>  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+>  Read of size 8 at addr fffffffffffffff8 by task repro/84
+>  Call Trace:
+>   <IRQ>
+>   complete+0x5f/0xe0
+>   sahara_irq_handler+0x56/0x210 [sahara]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   irq_sim_handle_irq+0x165/0x170
+>   irq_work_single+0xfb/0x110
+>   irq_work_run_list+0x46/0x60
+>   </IRQ>
+>  Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> Initialize the completion before the IRQ is requested, so that any
+> interrupt delivered from the moment the line is unmasked operates on an
+> initialized object.  The initialization only touches dev->dma_completion,
+> which is allocated earlier at :1288, and depends on nothing that is set
+> up between the old and the new position; no failure path in between needs
+> any additional cleanup.
+> 
+> Fixes: c0c3c89ae347 ("crypto: sahara - replace tasklets with kthread")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/bluetooth/hci_aml.c | 4 ++--
+>  drivers/crypto/sahara.c | 4 ++--
 >  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested with an out-of-tree hci_uart build against a stub serdev device
-> that presents the amlogic,w155s2-bt compatible, on a v7.3 forensic
-> kernel with KASAN and lockdep; a test kretprobe module busy-waited
-> 10 s in the return path of hci_register_dev() to hold the race window
-> open (naturally it is microseconds wide; the unaided window was not
-> tried).  On the unmodified driver the NULL dereference above was hit
-> in 4/4 runs.  With this change applied, the same run showed no crash
-> and the serdev device bound; the minimal 16-byte test firmware was
-> then rejected by aml_download_firmware()'s length checks, so the full
-> bring-up was not exercised (1/1 run).  On torvalds/master b83b037f934e
-> only git am and checkpatch.pl were run.
+> Tested against a v7.3 kernel built with KASAN, lockdep and DEBUG_SPINLOCK,
+> with drivers/crypto/sahara.c compiled unmodified as an out-of-tree module
+> (a small stub supplied the crypto_engine API, which that kernel does not
+> build) and a kretprobe holding probe() for 3 s right after
+> devm_request_threaded_irq() returns while a kernel thread on the other CPU
+> raises the interrupt: the report above appeared in 4/4 runs.  With this patch
+> applied to the same tree and the same trigger, 145-146 interrupts landed in
+> the window and no report appeared (2/2 runs).  checkpatch --strict is clean.
+> On master b3b75d4f18c4 the patch applies and the order in sahara_probe() is
+> unchanged; it was not built or run there.
 > 
 > A reproducer is available privately on request.
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
