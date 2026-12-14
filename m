@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239284;
-	b=Vywx+Ymc7ZKde6k2pQz/UerLSTv3482MKqT4z4kXcvitEGfNhe3yQhK22Lr5FIedZUK2
-	 bEw/AgfQlFLl92d5ngPF2GyWYgKrXttednaFPXvmj2LZ4ZoTz4g2ArS+zH/gY+9YH1/w2
-	 Bve7V69jIIBLRGThGt/YEp8la2EWbaxPBGqw0LSxR1z7TKrw/7s4iSfyIU7/EH1ABtqVV
-	 IPHtGvIsQbYOnjGXb4Q5r4lGLFT4da82KxI+Eh/I863HUdb5nf+3fwqL3xqsEZK6pcDE8
-	 whanV2mCRODhPJV4lU129Dh/OsbJbqVGJwL3B30ykP9/9NxKNB99I5n79cYL37QvzzQ==
+	b=xuMWBxtrzqLMYz3zm5pRJgZfeGz8J0YJwy5oDlxV19HUNP4N4Wew2LBk0NyveY/F4bhX
+	 gHM38rbHOWRj8AFk45NHHu+p8RJ01TpBx9B+gYpzWafwW3D/yuzwDUApMsf9Im0p+aBr0
+	 VM4eJZOR/oXaKGUgk1pU+38af/8eGBMQEMsZJVf7/qovE85FI9MXoLdrl2T6uPOkZQs4U
+	 piBGZwyaEZoy8RZ8bSCe8rJTZxFjwdzF82GVu4fcgVy6m6dw01UpTrf7CCv5iMjkgA5P/
+	 d8++Tx1NLV9Rl4H+Z2+xiy7YsdGmnvAmUfi6WBGZ3SH6PigdKc/3LzsvvczHp+1wk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
-	b=CZZX612qSyLD0tkRe+HWx5uXdxQVBLnHM+8nYLCpO78fpdg+ygTha2jBx3Ve19T6XD2J
-	 azFBI5cnXstL3c3yLWvdBaO7PEHz5OaurPCwK2CSDmVVJDwcxTYs5b2UwiiqIZe5LOIa9
-	 3Qcy9qgrp5nAWSgE7k2zr0Jci6YnTb/SMSMyXxmqrCIhe19HWYny8LVy5ZfDB0NgLO6Q/
-	 5gp5pLE8xFSKa+bJIg3HV7qMnIRY+7h5HUHm9eBHiX3K1gTGTrWWRuE7UDwQjILcUlJtn
-	 EBieoP8lraqC+gRmq2T2oULNGk4TYTZOxczxnm0xWJnvEtrLHGEwBzRr6bNgmE7cSXw==
+	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
+	b=ZBpVQdkFBvVJoI4l7ApipZBPOdOXKgPzTcyWZsOIQ76YeD612Upw7uifSOTSG0H9c/gd
+	 xGTbTEKVeR9bznq8t6q/5DdQKoLJbDIkDP9jZETeeqksxAMkdHrdtvz0FBr+Y2/AnzWKU
+	 7kso+MCRuMWgcfZ1a5Q4BmTl+FJzmCclfsa6V/75ZJO7ItDOV0sBsMHmNto2f6zVlpR3M
+	 DJu/g3qb3FkBXWuFI3/mksyxjYXDfn/SX+eZJW/2mFASSen+tIDwf+V7F/fiYGo3AQ4x1
+	 M4DqQZhAxzB7PwdKo5WcaRV4WRC6NHtschSpwKLznBYNyDQT9zoXuINa2SldcwfYm1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E71D6072CB5;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD526073948;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2964D1F02828;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I89Xrtx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6991C1F0283E;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
+	s=k20260515; t=1797239284;
+	bh=MnMebi42bLzzUgDZbI6jsVgjA/4go0uc0nvUjyZoFHs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SsX5fjwmK/3bFre9M+9azArqyzxQC4cDG/2gVyhh8Wt31x58YmHVl+HFLRPGijZ3P
-	 vqrGhgXVErFIa/Y+hwvKNOEdMuvZsX3Z3CqDsZp1+BZ3c3fcNXt1kAHy9M2tEM89LH
-	 JtE9Roau0Ge6pIHI+g5tyzMHZfzjzNF8MkZmNc+R2KjxcYVkgfcoNFzxMMsggrw9dH
-	 JA08c/R2mvMd9kOwE6wa0dXZuUgJR5y5EbpBVhj2Wz486gQYe+79g/BRUU3vrkixss
-	 stqOrLWZhtTXoCiOfA2OocuwtFsEYKTxX4E3ZuHg+BeqjCa/asASLGez+kA6SjnUpt
-	 pxqrLETbsj4Lw==
+	b=I89Xrtx091ZdmxP6zXIiBeJGJEX/CZdIos4FtXY9aZOYr9/HNwL3PNTPHESfoUhBO
+	 6xrkzzxYyefh6MlMSomMR4RHvGq8ilcbCeDki2FbrAOrVqCREmgDJ2eQcwJQ0WQlEr
+	 8ySt81sElkHcHaXOk1dxVgyhxlrX5dTAXUHf3NlwPcbY42v+Je2O0c47U7CtHk5BAe
+	 azzx7z6yTLfIBbDmy02jLVGs0e0ydRG6h/iYr0mMowDiFNfWTfN5CcZgRF4Ch6IV6T
+	 TE09h0/b5NBz1ipAk6TIEj1coPvF/SUuAsvhNVuV3YhaNd0voK4mrXh1TjuN7DX6AJ
+	 qrbgOInYDUJ4g==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: =?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>, 
-	stable@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>, 
-	Vincent Mailhol <mailhol@kernel.org>, Kees Cook <kees+treewide@kernel.org>, linux-can@vger.kernel.org
-Subject: Re: [PATCH] can: peak_canfd: initialize tx_lock before
- register_candev()
-Message-ID: <20261214-infallible-formidable-raccoon-9eecf0@quoll>
-References: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, 
+	linux-media@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] media: ti: vpe: request IRQ after the slice is
+ initialized
+Message-ID: <20261214-zippy-powerful-bull-4e3abf@quoll>
+References: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,62 +60,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212035030.2885262-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:40:36 +0800, Yuanfu Xie wrote:
-> pciefd_can_probe() calls register_candev() before spin_lock_init() on
-> priv->tx_lock. register_netdev() completes the registration of the netdev
-> by the time it returns, so once register_candev() returns the interface
-> can already be brought up and used, while priv->tx_lock is still the
-> zero-filled value from alloc_candev(). In that window a user who sets a
-> bitrate, brings the interface up and transmits reaches
-> pciefd_alloc_tx_msg(), which locks tx_lock under spin_lock_irqsave().
+On Sat, 12 Dec 2026 11:50:29 +0800, Yuanfu Xie wrote:
+> vip_probe_slice() registers vip_irq() with devm_request_irq() before it
+> fills in the slice data that the handler reads:
 > 
-> With CONFIG_PROVE_LOCKING=y (or CONFIG_DEBUG_SPINLOCK=y) the kernel
-> reports the uninitialized lock:
+> 	ret = devm_request_irq(&pdev->dev, dev->irq, vip_irq, 0, ...)  :3502
+> 	...
+> 	dev->shared = shared;                                          :3515
+> 	vip_top_reset(dev);                                            :3518
+> 	dev->parser = parser;                                          :3530
 > 
->   INFO: trying to register non-static key.
->   CPU: 1 UID: 0 PID: 99 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->   Call Trace:
->    <TASK>
->    lock_acquire+0x187/0x2f0
->    _raw_spin_lock_irqsave+0x3b/0x60
->    pciefd_alloc_tx_msg+0x66/0x220 [peak_pciefd]
->    peak_canfd_start_xmit+0x189/0x640 [peak_pciefd]
->    dev_hard_start_xmit+0xd0/0x3a0
->    sch_direct_xmit+0x17d/0x420
->    __dev_queue_xmit+0xaa2/0x1d00
->    </TASK>
+> The IRQ is requested without IRQF_NO_AUTOEN, so __setup_irq() starts it
+> and the handler can run on another CPU as soon as devm_request_irq()
+> returns.  vip_irq() only checks dev->shared (:1189), which is set at
+> :3515, so between :3515 and :3530 the handler passes that check while
+> dev->parser is still NULL.  If the slice status register has the parser
+> interrupt bit set, vip_irq() calls handle_parser_irqs() (:1203), which
+> does reg_read(parser, VIP_PARSER_FIQ_STATUS) at :1090 and dereferences
+> the NULL dev->parser:
 > 
-> Without lock class debugging the bug is silent: locking an all-zero
-> spinlock does not dereference anything invalid, it just works on an
-> uninitialized lock.
+>  BUG: KASAN: null-ptr-deref in vip_irq+0x239/0xe80 [ti_vip]
+>  Read of size 8 at addr 0000000000000000 by task vip_irq_fire/80
 > 
-> Move spin_lock_init(&priv->tx_lock) ahead of register_candev(). The
-> statement has no failure path and does not depend on anything set after
-> register_candev().
+>  Call Trace:
+>   <TASK>
+>   vip_irq+0x239/0xe80 [ti_vip]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   </TASK>
 > 
-> Found by a static analysis of probe() ordering in CAN drivers.
+> Nothing in vip_probe_slice() disables the slice interrupt source or
+> clears its status word, so the handler sees whatever the reset default or
+> the bootloader left enabled and pending.  A parser interrupt that is both
+> pending and enabled when devm_request_irq() returns is delivered to the
+> handler inside the window above.
 > 
-> Fixes: 8ac8321e4a79 ("can: peak: add support for PEAK PCAN-PCIe FD CAN-FD boards")
+> Request the IRQ at the end of vip_probe_slice(), after the parser,
+> scaler and CSC blocks of the slice have been allocated and published, so
+> that the handler cannot run before those are set and the 200-250 us wait
+> in vip_top_reset() no longer overlaps a live handler.  dev->ports[] is
+> filled later, from vip_probe_complete() through alloc_port(), and is not
+> covered by this change.  Earlier allocation failures now happen before
+> the IRQ exists, so probe has nothing extra to unwind; a failing
+> devm_request_irq() returns the error and the driver core releases the
+> devres allocations as before.
+> 
+> Line numbers above are v7.3 line numbers; the same statements sit at the
+> same line numbers on master b3b75d4f18c4.
+> 
+> Fixes: fc2873aa4a21 ("media: ti: vpe: Add the VIP driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on a v7.3 forensic kernel (commit c03c1a14507d, CONFIG_PROVE_LOCKING=y,
-> CONFIG_DEBUG_SPINLOCK=y) in QEMU with a PCI stand-in device (e1000, 8086:100e)
-> bound to the unmodified driver via driver_override; the window was widened by
-> a kretprobe on register_candev() busy-waiting 4000 ms after it returns (the
-> natural window was not tried). Bringing can0 up and sending on it inside the
-> widened window reported "INFO: trying to register non-static key" in
-> pciefd_alloc_tx_msg() with the unmodified driver in 7 of 7 runs; with the
-> module rebuilt with only this change, the same trigger completed with no
-> report in 3 of 3 runs.
-> On torvalds/master b83b037f934ea2bc the patch was only applied ("git am") and
-> checked with checkpatch --strict; it was not compiled there.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> ti-vip.ko built out of tree from the unmodified v7.3 sources.  The device
+> is synthetic: a reserved MMIO page (memmap=64K$0x10000000) holding the
+> VIP PID and a latched parser status bit, two virtual IRQs from
+> irq_alloc_descs(), and a CPU1 kthread raising the slice-0 IRQ through
+> generic_handle_irq().  The stub never writes VIP_INT0_ENABLE0, so the
+> line stands for a source that is both pending and enabled.  The
+> unmodified module produced the report above in 4/4 runs.
 > 
->  drivers/net/can/peak_canfd/peak_pciefd_main.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> Those runs also loaded a 2000 ms kretprobe (max_hits=2) on
+> usleep_range_state().  Hit #1 is the return of its call in
+> vip_top_vpdma_reset() (vip.c:524), before any slice is probed; hit #2 is
+> the return of its call in vip_top_reset() (vip.c:502) inside the window.
+> In all four runs the report came after hit #1 resumed and before hit #2
+> fired, i.e. from the natural 200-250 us wait with no stall active; no run
+> without kprobe_widen.ko was made.
+> 
+> With this patch applied, the same test ran the full IRQ storm with no
+> report in 1/1 run, and hit #2 did fire and stall the rest of the window.
+> Both builds are warning-free with W=1.  On master b3b75d4f18c4 the patch
+> applies cleanly and checkpatch --strict reports nothing for the diff.
+> 
+> A reproducer is available privately on request.
+> 
+>  drivers/media/platform/ti/vpe/vip.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
