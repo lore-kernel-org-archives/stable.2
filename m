@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267024;
-	b=Li/s9+xvtFegthMp4e1HW8d0tLVFGfHn4Da8g3wxu65NeJrqFwRjrzMj51Nx4wPK4ldD
-	 t2WryHVBVTOGQ7YhHIi0MVmWEBzxmK83EYcmwAV6ecxzDJOUhmCm3BsI1f6HlUiG0fQaF
-	 UMzayOzyb5cZkN4iGOwLs3XdU1Cj/I87WtZ9I1GmBmYGD6zOEiGftHPEATcAWwq1LGqdM
-	 SLpMpT5R5uVRFjXNrFR4gbkAwz4wZJSyS0X0DC86ds+mJgV90Aoc+Y2+1Hr041Hv3z4im
-	 gLXOHY8ksVmdoeEXHydRDUmXPew/WrjBj/ic7LsNIWbJJ7BPlTWQamixEL8INlFeRXA==
+	t=1797267179;
+	b=U4DWG7F1LnBsgU16TrBeyGU1iTLjIhaq/2A10Ia0xkhdFNQy/Fi7AM9KCrq40Ly9dhWg
+	 5bdLaagawkZOWjfg1/qB1GWF0/Cq6Nk8g//g4B/ThL+lFWtH69CHE1KD5eZqzvvMCAWH7
+	 pMjSf8RQXRlPGPAriB4kc8uPAeGDB8ZdRXf8Wz5NnJKI64aauusXQB1dAYt2XRYzlvPQO
+	 +QoI082T1+1Vm33SbvGhESMciyyglv9A/hUjTz8NUUE40iqbNAsrFAof6tjGg12fDIJth
+	 QQ5vNylhTAm0TFpbYJGi/5nBCb0G5q2OGvhhMlUtYQTrM4mLPJ7mnR+IzV4/Tt0zpkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267024;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
-	b=GxU82jxa+ExmPtsdvIM6cP0/9dMp+INd1PnxixrOp+0fCp0MqpkgMi62/+UhBWqyAEk9
-	 XKQRoXUgXSCAFSK//Xrlvf4HxHkxxg88ipPr6SoN8+S9QZpn3RK9EeSKYIsVRGA1bkhrs
-	 Cq16pZ/S4aDyTF+AesXN1nbSZMjx1i5BO/g9jWROXfdDt8jnqJo2SlBukKLVF3eSykS6C
-	 ttwx1rHGQONwXMcHu2zH+iIPXFsF3iHLHjUDSBaqK4J5PnwDvSv0zebkWvhoE3V/0hQ0Y
-	 KF8zgEn7IriJfIsWBSZM33x2TxrK/qmO8nj8d/zDrjr2sqBWQpjVScbt92FTlOsxGhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=MAEpDDzW+5oCxReSOPT//km11vHbqWQ7CS75eCVkjwI=;
+	b=braqft+mgil2DhQM9VPOfL4cHTAadji/M9eeGzpHpItJk9dZtzbNcvCf+bSCVc79cVCk
+	 s3CAHhAW3HeVxjAv1+9a0VuMUX7/GK8sD0uclDUUATWNI2uT9x8vPv5yyT0CjD16Z/PpG
+	 nIZr6ZJ44lkzkJpTogED+BKSa1gtP4mfvAlOucHDlpScXhHBrygpD182/YuWQ3kSFS88e
+	 deQDj24p6/PzaR7mY8CwRJzDY5pZpV61sCkMCKVOI3R7LF1VYy0Srx2NetxMRcNkEyvgE
+	 V45vHEJ34Y7moQAdYIEd+M/NI/ap0DAgMWf4k4t68pF2Wc1zQfCT6S3B+nCQMlVLhQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUzNmEG1;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867F9606A33E;
-	Mon, 14 Dec 2026 16:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819D4606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 819D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADE81F00936;
-	Mon, 14 Dec 2026 16:50:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267024;
-	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F59nLQm7ak89zYcc1TbmgmcNPfpXxGllfUPND83mmU3UaetIn9tYU/iSVEbxsLEqk
-	 Sa7t3T/tnNvM71q9mr4dFZTW6WryQgxMZhvoLe+H9VbyY8Olz+0bcDnFRTKI0D0/QR
-	 Mp22BB+DU53aBjOllwv46RHbbgUVUB+/rQW4/34OUAJLA2fWMeiJ697sjZVvThdKGQ
-	 cM6lELu5UgZWyNgMN0s4Kbb472Vt0wVnuP/D6CQVggObpndM86jjAHUVm3wdLd7+HF
-	 a+pSGNB5KbxhUNiiJu3fFnFTQgfInBCCt/PfoyfZbioPcjOWYpTqHfrpVgMD/WE/6o
-	 sYVskuLVET3Lw==
-Message-ID: <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
-Date: Mon, 14 Dec 2026 17:50:16 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GUzNmEG1
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc1ec9e134so19908435e9.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797267178; x=1797871978; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MAEpDDzW+5oCxReSOPT//km11vHbqWQ7CS75eCVkjwI=;
+        b=GUzNmEG1bx+Je/mgtAclyFy4+T9QISHC+YDvCc2uaKLvYYfP4NrNdtFIkopqsA/SM5
+         L6eobdL4MG5fLZ9qHRrtYiIraaakP92JfwpobHEZY0QlnZmoJrzT9J/kUGA9gTauuEF4
+         ZKyndFQPdBtCiHLWo3ZZfM3yn9gR9OPFbVtJhVsErPh55VdZatIBqewnCc6CwD2G15TP
+         XtS8zHG6KLPSjWH2cSSsBHarHYOYSrVx259TyBnw6FKk61G7Ps6khBDHg+4dwCYK7O0a
+         HiUz8ZScTzUPZdU/WEFmCYHy0vAOVKQWnQUUHqr33bJHfkJp7aiiyk0p4W86kXFILrMx
+         5+LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267178; x=1797871978;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MAEpDDzW+5oCxReSOPT//km11vHbqWQ7CS75eCVkjwI=;
+        b=CnGbsr0PjILesrMd0XE9aJifvUVf4XRbhvG18iLTQDwHpy4N4uALCly5B9YjgMz++C
+         IJivjCTNWhofTa3vagApDZitOXiaVgPsR1UOelkIbcopheMLBPOB+QavAh5IjmK0sOSv
+         flsQQz4ZQQMb30vLUknQTLcTUgZVR0YpGExD9usZ/QmuC8elL2lPsWEv501iXXe+njEm
+         7edoHQ7DA2lXvsaRTgrUIlFtgTws2n5sPjBKabjaJsyHHwMUGjNsw8SXeguFc5fpK6at
+         tjxmk+YQ4ozQIot+lv+0We0/z0NMqVrPraKpWMaefMVaX4UOkDnIK6i29V56tJkmsQoq
+         e2Wg==
+X-Forwarded-Encrypted: i=1; AL+hErFFeGZ+59hr/rpPwL4ly301v3UkZBBy3rYCRgqxi01LQRKxuuQ9/4YArdUNoqW0joEaulIt4N8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9J+megNTJsO/hIZUXPB+JDr3C2UwnPoP5Y14qwbNpO2SjvCK2i
+	pZZhLCmsQ15nKFuG3NsaCSl6D2n3Is0xWjw6NwrUUYjSulFqoGwt2SNB
+X-Gm-Gg: AZFdTZe41AUPb5kgjE3fp57HZmSbDojYRXsqWSkaXBvGXKrSHL79q79tvIZpHMtvELH
+	lzLE6GFBanwT0qqfXPFQhEjCsg2Py61W26GCcTE5Jxjx+Qj6WnN/wU1ARfR4FsqfuqugErlJUKJ
+	dsifO9bo7JgScUG2EUqwasbALBsUVU6YyBt4g13My/V2yFFH0jmp8MMGrAPIqDYvZWX1BYBnZ7a
+	Pgz++QB8sHTXIy2eUfOsaRy6snXPvAoI/x3Izk7L6zsjJP9wiygn2vDWCBz/mBbFqdPJeGx1+Sq
+	LJxbJLsNRXN8URwDpZPgQBBhsbdsmo73t3tX7Plgh7aPhElrf9cpbzTF4Ef+lnAc62kx964cnEY
+	qt+JTF2WnxLIHu+bfizL2JfAB8FnWiNZL7chjT39ZDj2q9ZcR/8+PVuJDUi2yomkgMwhZufoIzr
+	ceB3nxYIy0AGhC2uCYncQF1crFY+NfEysGEpuXWB0lK27Yd5r+xSCyCTCuQ8iLZJZRuYliX3+jD
+	ku1Bwg209xfiVp0tNf9ym/16mR0EJRUDqlwZDYEtRYm34SwhsBiKMvg5eP1pQSbGHx1tj/E+3+O
+	wnLV8dMIA1mtrKjp5b5yoe7w6OgpohHnsJK4d93U5NDsf1LWylCMEtt/d4ovgkCgfJ64Pp8HZsV
+	4v5lPGItVHvT8F3N1eJR26bVMMy+MTe5EbOG1Fg==
+X-Received: by 2002:a05:600c:3f0c:b0:4bb:a602:6c8b with SMTP id 5b1f17b1804b1-4bc3689db8fmr123224285e9.14.1797267177645;
+        Mon, 14 Dec 2026 08:52:57 -0800 (PST)
+Received: from torre-GIGABYTE-B550-AORUS-ELITE-V2 (212.pool95-21-2.static.orange.es. [95.21.2.212])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm10019185e9.13.2026.12.14.08.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:52:57 -0800 (PST)
+From: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>
+To: Dave Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>
+Cc: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>,
+	virtualization@lists.linux.dev,
+	spice-devel@lists.freedesktop.org,
+	linux-kernel-mentees@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH 1/1] drm/qxl: ping the host from a delayed work while release fences are pending
+Date: Mon, 14 Dec 2026 17:52:29 +0100
+Message-ID: <20261214165241.150150-2-megia.oscar@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214165241.150150-1-megia.oscar@gmail.com>
+References: <20261214165241.150150-1-megia.oscar@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,109 +103,213 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214164156.176202-3-ryan.roberts@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 17:41, Ryan Roberts wrote:
-> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
-> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
-> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
-> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
-> zero page. Neither operation needs the old shmem folio's lock, so either
-> can complete before reclaim flushes the old translation.
-> 
-> On x86 and arm64, a thread can therefore read the old shmem data even
-> after the ioctl has returned and another thread sees the new contents.
-> On arm64, installing the replacement PTE before the old translation has
-> been invalidated can also violate break-before-make requirements.
-> 
-> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
-> =======================  =======================  ======================
->                                                   Cache VA -> A (RO).
-> Clear the PTE for A.
-> Batch the TLB flush.
-> Drop the PTL.
->                          UFFDIO_COPY takes PTL.
->                          Find the PTE empty.
->                          Install VA -> B.
->                          Drop PTL and return.
->                                                   Load VA through the
->                                                   cached mapping to A.
+QXL is a paravirtual display device: the guest queues drawing commands and
+waits on "release" records (dma_fences) that the host ticks when the work
+is done.  The host drains the rings only while a display client is
+attached; on an unattended VM it stops processing commands, the releases
+are never completed and every wait on them eventually times out:
 
-I think I argued somewhere already why we don't really care about it, and why i
-skipped this (and more similar things, like during UFFDIO_MOVE). In short:
-that's not how UFFD is used. UFFD users either zap or never fault in in the
-first place.
+  [TTM] Buffer eviction failed
 
-Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
+Heavy console/X output fills video memory and keeps the guest waiting on
+those releases, freezing the display; at shutdown the same wait has no
+timeout and hangs systemd in D state.
 
-So I don't think we have to worry about this in the context of this series.
+Since commit 5a838e5d5825 ("drm/qxl: simplify qxl_fence_wait") the only
+kick the host gets is a single QXL_IO_NOTIFY_OOM issued when a waiter
+first enters qxl_fence_wait(), and it is never re-issued because no
+release ever completes to wake the wait queue.
 
+Do what other dma_fence implementations do: have a fallback timer that is
+started as soon as the fence is created and, when it expires, pings the
+host periodically.  A per-device delayed work is armed when a release
+fence is created; every time it expires with releases still outstanding it
+notifies the host (QXL_IO_NOTIFY_OOM) and queues garbage collection --
+with flush=false, exactly like the interrupt handler, so it cannot
+deadlock against the console owner and the worker pool (CVE-2024-36944)
+-- and rearms itself.  Once all releases complete, the work stops on its
+own.
+
+The work runs on a small dedicated ordered workqueue: system_wq is
+deprecated for driver use in recent kernels ("work func ... enqueued on
+deprecated workqueue"), and the ping must keep firing on schedule even
+when the system workqueues are saturated -- a stuck console must not
+starve the very mechanism that unstucks it.  If the allocation fails we
+fall back to system_dfl_wq.
+
+Also move the one-shot qxl_io_notify_oom() out of the wait_event
+condition: the condition is evaluated under the release_event waitqueue
+spinlock, and doing an outb there means a stalled host wedges that lock
+and with it every qxl_fence_wait() waiter.  The periodic ping lives in
+the delayed work; qxl_fence_wait() semantics are otherwise unchanged
+(including MAX_SCHEDULE_TIMEOUT waits).
+
+Fixes: 5a838e5d5825 ("drm/qxl: simplify qxl_fence_wait")
+Cc: stable@vger.kernel.org
+Signed-off-by: Óscar Megía López <megia.oscar@gmail.com>
+---
+ drivers/gpu/drm/qxl/qxl_drv.c     |  2 +
+ drivers/gpu/drm/qxl/qxl_drv.h     |  4 ++
+ drivers/gpu/drm/qxl/qxl_kms.c     |  6 +++
+ drivers/gpu/drm/qxl/qxl_release.c | 61 +++++++++++++++++++++++++++++--
+ 4 files changed, 70 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.c
+index 97df9d3d6957..f1df6ae41ea8 100644
+--- a/drivers/gpu/drm/qxl/qxl_drv.c
++++ b/drivers/gpu/drm/qxl/qxl_drv.c
+@@ -181,6 +181,8 @@ static int qxl_drm_freeze(struct drm_device *dev)
+ 	struct qxl_device *qdev = to_qxl(dev);
+ 	int ret;
+ 
++	cancel_delayed_work_sync(&qdev->fence_ping_work);
++
+ 	ret = drm_mode_config_helper_suspend(dev);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/gpu/drm/qxl/qxl_drv.h b/drivers/gpu/drm/qxl/qxl_drv.h
+index cc02b5f10ad9..6ab46018f136 100644
+--- a/drivers/gpu/drm/qxl/qxl_drv.h
++++ b/drivers/gpu/drm/qxl/qxl_drv.h
+@@ -248,6 +248,9 @@ struct qxl_device {
+ 
+ 	struct work_struct gc_work;
+ 
++	struct delayed_work fence_ping_work;
++	struct workqueue_struct *fence_ping_wq;
++
+ 	struct drm_property *hotplug_mode_update_property;
+ 	int monitors_config_width;
+ 	int monitors_config_height;
+@@ -405,6 +408,7 @@ struct qxl_release *qxl_release_from_id_locked(struct qxl_device *qdev,
+ 
+ bool qxl_queue_garbage_collect(struct qxl_device *qdev, bool flush);
+ int qxl_garbage_collect(struct qxl_device *qdev);
++void qxl_release_ping_init(struct qxl_device *qdev);
+ 
+ /* debugfs */
+ 
+diff --git a/drivers/gpu/drm/qxl/qxl_kms.c b/drivers/gpu/drm/qxl/qxl_kms.c
+index 461b7ab9ad5c..a6431c4b56c9 100644
+--- a/drivers/gpu/drm/qxl/qxl_kms.c
++++ b/drivers/gpu/drm/qxl/qxl_kms.c
+@@ -260,6 +260,8 @@ int qxl_device_init(struct qxl_device *qdev,
+ 
+ 	INIT_WORK(&qdev->gc_work, qxl_gc_work);
+ 
++	qxl_release_ping_init(qdev);
++
+ 	return 0;
+ 
+ release_ring_free:
+@@ -289,6 +291,10 @@ void qxl_device_fini(struct qxl_device *qdev)
+ 	if (!qdev->gc_work.func)
+ 		return;
+ 
++	cancel_delayed_work_sync(&qdev->fence_ping_work);
++	if (qdev->fence_ping_wq)
++		destroy_workqueue(qdev->fence_ping_wq);
++
+ 	for (cur_idx = 0; cur_idx < 3; cur_idx++) {
+ 		if (!qdev->current_release_bo[cur_idx])
+ 			continue;
+diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_release.c
+index 06979d0e8a9f..a21f696bf87b 100644
+--- a/drivers/gpu/drm/qxl/qxl_release.c
++++ b/drivers/gpu/drm/qxl/qxl_release.c
+@@ -21,6 +21,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/jiffies.h>
+ 
+ #include <drm/drm_print.h>
+ 
+@@ -56,6 +57,51 @@ static const char *qxl_get_timeline_name(struct dma_fence *fence)
+ 	return "release";
+ }
+ 
++/*
++ * The host (QEMU/SPICE) drains the QXL rings only while a display client
++ * is attached to the VM.  On an unattended VM it stops processing
++ * commands, so releases are never completed and every fence wait
++ * eventually times out with "[TTM] Buffer eviction failed".  Ping the
++ * host periodically while release fences are pending so it keeps draining
++ * the rings and completing them.
++ */
++static void qxl_release_ping_queue(struct qxl_device *qdev)
++{
++	struct workqueue_struct *wq = qdev->fence_ping_wq ?: system_dfl_wq;
++
++	mod_delayed_work(wq, &qdev->fence_ping_work,
++					msecs_to_jiffies(100));
++}
++
++static void qxl_fence_ping_work(struct work_struct *work)
++{
++	struct qxl_device *qdev = container_of(to_delayed_work(work),
++			   struct qxl_device, fence_ping_work);
++
++	if (!atomic_read(&qdev->release_count))
++		return;
++
++	/*
++	 * Kick the host so it processes the rings and completes releases,
++	 * and queue garbage collection to free them and signal the fences.
++	 *
++	 * The GC work is queued with flush=false on purpose: flushing here
++	 * could deadlock against the console owner and the worker pool
++	 * (see CVE-2024-36944).  This matches what the interrupt handler
++	 * already does.
++	 */
++	qxl_io_notify_oom(qdev);
++	qxl_queue_garbage_collect(qdev, false);
++
++	qxl_release_ping_queue(qdev);
++}
++
++void qxl_release_ping_init(struct qxl_device *qdev)
++{
++	qdev->fence_ping_wq = alloc_ordered_workqueue("qxl-fence-ping", 0);
++	INIT_DELAYED_WORK(&qdev->fence_ping_work, qxl_fence_ping_work);
++}
++
+ static long qxl_fence_wait(struct dma_fence *fence, bool intr,
+ 			   signed long timeout)
+ {
+@@ -65,10 +111,17 @@ static long qxl_fence_wait(struct dma_fence *fence, bool intr,
+ 	qdev = container_of(fence->extern_lock, struct qxl_device,
+ 			    release_lock);
+ 
++	/*
++	 * Notify the host before waiting, outside any lock: the condition
++	 * is evaluated under the release_event waitqueue lock with
++	 * interrupts disabled, and an outb to a wedged host must not happen
++	 * there.
++	 */
++	qxl_io_notify_oom(qdev);
++
+ 	if (!wait_event_timeout(qdev->release_event,
+-				(dma_fence_is_signaled(fence) ||
+-				 (qxl_io_notify_oom(qdev), 0)),
+-				timeout))
++							dma_fence_is_signaled(fence),
++							timeout))
+ 		return 0;
+ 
+ 	cur = jiffies;
+@@ -433,6 +486,8 @@ void qxl_release_fence_buffer_objects(struct qxl_release *release)
+ 		       release->id | 0xf0000000, release->base.seqno);
+ 	trace_dma_fence_emit(&release->base);
+ 
++	qxl_release_ping_queue(qdev);
++
+ 	list_for_each_entry(entry, &release->bos, list) {
+ 		bo = entry->bo;
+ 
 -- 
-Cheers,
+2.56.1
 
-David
