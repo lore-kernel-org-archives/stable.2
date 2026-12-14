@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278970;
-	b=va6QQB51CW1AcyeKZGlP63W0yI06KSgqX8y6VmJQB8qPGloS/x0omWmOr+mcp7r742no
-	 fVjuw3ptOF0Va3LO9SErLzCovKDX7Ke22l50YXX9md3B4Cl/XyK+yGdHibggXbXRLIeQR
-	 5rJeukjaHLPpFuQKF9Nx2x5zWDMRROrhL9YtN+BoTSNciyM87WcsvJXUyQJrZZ0xfelmO
-	 Au9nnpO3B4nC4qCrj5IeqB6jsXsFammvPSh1kCeJuyCN7/jJZpUwkBflE9WOO6sVS6AmG
-	 IS/2J4hyNjGCa4bQ7i/GkcEbXXOidY0gCUv2SjOk5BrXx1awHxk5+hqgymAKfHUvQ/Q==
+	t=1797278971;
+	b=aXeld7Y8SbvZZxcSnN9dT9v8jGTmaRObreYChSjfYgyW/I6CMsMRepgZbaVyFmXg0PZr
+	 kRRhFuDqKDLFADy9bz9oF7mc2SP0/r2uFc0fQxwD/Zf+qJY6NnmXyorI3BQh4g6sSpJki
+	 ARnugTUxGaSWVcP9CE6miYdarO3R0r4shXX4gqAvrV8m2K3znUalvtCw6ZoyI7IKwuy5Z
+	 IsqS1pF4Uj9WeAcIXnB5gqKHZzI1n5AsY51RqkKSIMPCgTTJ+2k8kBhIgqHkSsc5YqbO/
+	 BST+HRZl16EAADuSJSkKZuO7VrnGQXn4el/DIYEVJuMg0D6dAuYMW+2uK0jBHMYzKOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YkkwyDmcQgj5gXZEL8l2p0b/XG5KAZV1/Q0rty0Dclo=;
-	b=mBX2Ik0/DB/LcPQNQ35PD14aIjWUQelfN0cyB4ep8QB+UuByUrwmuMNZ4Dp2Mpobn069
-	 +3OkNb/WjekVjwcxUqriDq/LuOlcPmybIKIABZeAxv/wV/yhBy/+aTz9voDlYHgmz1CYQ
-	 twAT9ZzZa9zNzOBRM72cU0fH97VsdYrXWikXRagEsru1wNsG+86MFKhJTgIFUZo2PX4Hd
-	 FldsXzVSXl0pBlFZ+/d+2V7CRuT8DpbKpnAc25aBGDNcQ8pwr9CUs7VVHdcUBAbErt6/P
-	 Ap9C2mr2oW7HYbgDWbtmk1E4PwnsZOCNR5h0jrINLhR4wn1f2BMF/JhXfzH4T6a1OnA==
+	bh=nWDil8yCaVatx/s1pvVk4AdzQ7ZjhvjDhebNRbiCwHE=;
+	b=2NvQwZa5BFLlz5genZmahYBK5rDh6BzSVw+4YKei2rAqAFcMsrHKyoHSY6BHmdL4WvrV
+	 deTm4TgGV8rsC0+ZLCQ/qhrVuZz5ziLQbpACQn6l5evspxyLAtEhICAueoJ7r5Soygb4a
+	 uRBSNAwyh9uPoC12Yy/wLtqv8n4Mw7DU4x29F3LT+urjBRhtyud7XPZyr4jvHdakAYvzl
+	 1kL7wk7Vg1hJqLg6fSjjoyF08/HNFqSdan0XlVWzVpj+X87lf1fx9OOaKSsIIOSa+oPr6
+	 t531AsAK6seXT2rAho5chjsYNGb/ls+b+FOQXTBkqqqS7kLBVWpcDN/5Pp8JTIHRpRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZ3Y1+Oo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K7IInx/5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAEC606A31F;
-	Mon, 14 Dec 2026 20:09:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBA1606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZ3Y1+Oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097921F00936;
-	Mon, 14 Dec 2026 20:09:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7IInx/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7991F01566;
+	Mon, 14 Dec 2026 20:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278969;
-	bh=YkkwyDmcQgj5gXZEL8l2p0b/XG5KAZV1/Q0rty0Dclo=;
+	s=k20260515; t=1797278971;
+	bh=nWDil8yCaVatx/s1pvVk4AdzQ7ZjhvjDhebNRbiCwHE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZ3Y1+Oojx2COs/3XsHebn5E9rqpxnExioU5wF2XMR91tcslbcEWYFnEGmQWtZcLB
-	 /gvPWcQ0nqqBKKZH0EuWsFvG3WZD4nLPiQixdvyygFgqhyNc+dJHaqdppkPf/HNmGz
-	 wWG2ZM2ft3TtMvPrAc7GMi/lmCm0uzyCjfmVKTZZUrixGxhSu5Lvmc4wcAQZnN7w4z
-	 AOVltJs43am0ilvJ+ns1DfnLL9MECHiijGxpEuPP5BRBK/TCDRutaVSSEFlyV/9JD9
-	 +IMKgYmPt4vF9xo9kkYCNATh5tdknQzI27PnggfKHJvt9ybu/5MBTHcfCFwvT2W+CQ
-	 adzSkYSPhubPw==
+	b=K7IInx/5as8N5cfVHn8v/p+PKcFXeijwFEIyTjUsraVAagHVyWwNaftLcYeNTJnOo
+	 DJfTi22F02WCdYJ2r/HFglCnU0C/sERIrHzVNNPia2fS+HGQhBpzbSKSWo2q/Hniyh
+	 nruZyOHLj6wFWk+YDmtThlXsWkNVkax3Fiy7ViRvVGR1bm18xg9Y2WVSBPcaAj4YP9
+	 cfv5CI9+PgniAytCcWClO4kxIaK1+/zZv9PYkrYEIq8ESlbo73xT3kL1W1Hi4aOxLp
+	 G7zJtiw9BeT+vmohUn6cQvTssCaANpSI+p7fXcA/eZJzrbYu44iLUBLm2oreFt23UH
+	 oQEs6dZucCq8Q==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Gyokhan Kochmarla <gyokhan@amazon.de>
 Cc: Sasha Levin <sashal@kernel.org>,
-	vulab@iscas.ac.cn,
-	tiwai@suse.de,
-	linux-sound@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y] ALSA: ice1712: Fix the card leak at probe error with the auto-cleanup
-Date: Mon, 14 Dec 2026 15:09:11 -0500
-Message-ID: <2026-12-14-1-daily-reply-0010@kernel.org>
+	stable@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	linux-mm@kvack.org,
+	Mike Rapoport <rppt@kernel.org>
+Subject: Re: [PATCH 7.3.y 0/2] mm/execmem: keep the ROX cache huge-page only
+Date: Mon, 14 Dec 2026 15:09:12 -0500
+Message-ID: <2026-12-14-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214-ice1712-61-v1-1-a226ef76dbe0@certik.com>
-References: <20261214-ice1712-61-v1-1-a226ef76dbe0@certik.com>
+In-Reply-To: <ayAQSUMuGCka6DRn@kernel.org>
+References: <ayAQSUMuGCka6DRn@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,12 +64,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> snd_ice1712_probe() performs multiple initialization steps after
-> snd_card_new(), but directly returns on failures from later steps
-> without releasing the ALSA card, causing resource leaks when
-> probing fails.
+> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-Queued for 6.1, thanks.
+With Mike's ack, queued for 7.3, thanks.
 
 -- 
 Thanks,
