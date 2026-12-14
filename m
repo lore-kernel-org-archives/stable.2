@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260986;
-	b=eWeFA7qhrK5L4hIhJ8YFGhmQ6Pb2y+vm/ncPPU2DeGsefpP3+X2gpeC4pZ1CfwhqQhuI
-	 TgQ+JUS/psN8nDXtJEcDNaaQ2Tt4Y9m2G7Q+sE2hzLmfWgm9dRungefdPyZUa28n6G5na
-	 HJmNuZzsPN/BEj3eqsU+/LOsDaR/RZEsgr+Cm+WYq+0j/Mukg0IECoJ1nWpB9CDS1PR88
-	 w34vfudM71wMRBpDS6kL4iBE+tb6M10Wws4mjSTDw0+FcvoqlUfKxdOZbWtpPuCW+1K7E
-	 u0qO0118SiCjAJmcTjzKqapelAUfGm1Y/JU1Zoh+gANwON1a4RF+UC/0SMf0+b5DMhQ==
+	t=1797260988;
+	b=q9jJxBacTfBR2r7LXAg3JBHobyU67KhCwjPrSSS3fwi6xitIHSECPDsbNGCNfm028m9H
+	 csv0eVeS3+77xiyoTBq+qiI5ergq2/Vjb3CXjx870FJi4ZncST6ZKzCE08u4s3gDTuALw
+	 qJ5a+OHbUOL8xnNv1fOpMqYZJbaxHOudbNaSwCz/zpls7wLQ+4n8CdoFGci0q7PGrQT4E
+	 Qj9kpTvSkcrN8xubti8TsQuKA84ljA0NtgNPgsc63VAwx9coDrLkDS/+d8ONRD+5nfw/G
+	 X3+1Co6Aheo+QoBHg2oCFpcDSaqTyXpalpyNNIOq7ptq12yRdyiBoZ6qUAXJYgVFBmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=R8bHw0rObKXsC/NE10VeWcqCHCrE0sfydFpBbYaihUs=;
-	b=F1JbXFFOAnpwle7v9kdEUVS3FBhnijlThk8pzQRO9LSydALCha32+ni3R/NsSjrwMrzZ
-	 LVFTm1WAHuEL8ZTRzhVE5ZnCQx8RqLlf2D3HQ24l2mrTYNsxa4/Ja1GqLyntgriOu/2mc
-	 EU7H43ADTu3Le234h0NC5T77CIkdSywXR/cDOWFmz0Kp3QAFjOhYOCMxcU52b3Pvy1FzQ
-	 2Ciy2jMYrYrVlPzeS7jLte7dQZBGA8DaxBNprqMrIFmN4WmEocNIZakLmo+54EPG34wyp
-	 7/Ml+qg7Y0poFGd6LL3r6aJIJhBl8B2eeezdF08xV3bIkQUwhzuNDjUOFeGPDx+D5uw==
+	bh=CURHerAK0jwtSW0AlaLxxaXJtjG4yGzY61ABx6k89FY=;
+	b=0FFtKWrzme/GtyiG0+LMH+Iy9hIRydmvRLHDXZ79khcjGvlY0RQFU6E1nAzN18OK0pzV
+	 FK3Kr7uB2ZVeN6hQrJWaWQflujQIxLs/Ovw6m0hdZ/k+8l8GuQ2whmU/MDrtzB0J46tF5
+	 5PVzRyJALxJqqIYl8TfH1p8wv9woStKDEQsL3Qij8TjqZ6gQJsAcfHW9FSFQhs/5vJlqA
+	 oVwmqviwIds+1yQLWjsfPN8aVyDYhbzCPPzqox6TCBHhbwy6/ClpaxRsSCKgOGoJgMdgM
+	 T9iE0/qI3cvBMylDoA+5A3yvqx5Nhp3LiDnkh1xgJdfqjZn/fsd5FFbRDPVbXU8xaWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="qAW/ItbK";
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Ahg9ifWD;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0B9606A33A
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0B9606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BAF1606A684
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BAF1606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qAW/ItbK
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55b2b09e44so521426866b.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:09:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Ahg9ifWD
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491846221ffso2430346f8f.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:09:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797260984; x=1797865784; darn=vger.kernel.org;
+        d=flipper.net; s=google; t=1797260987; x=1797865787; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R8bHw0rObKXsC/NE10VeWcqCHCrE0sfydFpBbYaihUs=;
-        b=qAW/ItbKfzFLMYwt0XG02TCn28N+6OW03wBgEP1FZpAuzXfgV8Ed7L8EIsj7Y0OPft
-         BICYjXacwzTfHf0JesC9p9vg0IVArWzObW3hH5DmdRSzkR0/05cB7rePt6sQtmtgJmsV
-         6PJ+RRV8cSYdy7t70ZvsqVq0QhRz9GRcVEPWMlyxmdgYfEzjLoIcSHH8p4ZmcIivyKtJ
-         h5wjvarO3Wa8+gBaAjUEUryR6miN7LWlTxik+y1wgmstCNG5xAZ8C4Tg2fDlOFVVwk83
-         PUiX/oI+d6aJ0/WeksN81Eg7QVY00Wax0E+I11n+JTb9BIYIUz7FwXFK4ZJ3TybmEkuF
-         Wrxg==
+        bh=CURHerAK0jwtSW0AlaLxxaXJtjG4yGzY61ABx6k89FY=;
+        b=Ahg9ifWDrxaG94LTAUYg63pAUmCXGpnp1UDc9FwdqAC/o40vMIOS9kT4oRi6CylNOA
+         Cst2N/BtTUOMC0M4zq6/KrDx+2ikxEB4bNqOIErwVt4qZZsGOC7LdaE9asgW0+jLlNpz
+         x2Q626psUHSfsSFU0kgQnUPHOaHBC4HCDY4H8xR8angtkgEvaVz5ybL+954++M/Y0s1c
+         AXnmef3HMKf5Fd6B6AYmVjT/VVmJCkY7vKDbHqoOtWjE3huZ+qGOJHqnwB00KU82vcU6
+         gYDsdrlHgkHZOEkEasct54arnFaxjKvg1/6GJTnP7npt931VRY3Y80OE4rU2ktEH+JNA
+         Xysw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260984; x=1797865784;
+        d=1e100.net; s=20260707; t=1797260987; x=1797865787;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R8bHw0rObKXsC/NE10VeWcqCHCrE0sfydFpBbYaihUs=;
-        b=xUO+k3PhkQ+9CE8H07u2DgXOUoB2rzT3VrTINUG5IrkOWHEt31OqCRmmxZFV/Uxgm9
-         K95jYc4ktnyM4MOM4nBzouYenywJGZa7n/AcjLLohoHg/TDRWq6TMgddI4gCiSbuX1pN
-         avx440pZgpdW/X/tWpXEDiBn6g/qVNY9wkKQA7X6Jtr+gWOKt982QwlVM8y+TF02/Hxf
-         IluaOE9YLy4VojJn6OfW/cZ8Ih25FR7e0ymDOwNm5t79FxLQ0fwGBQNoUqN3PwnGk6M4
-         fNAYp4wo4lXixCyjLTretyeV3tn+ZlL4iCkU6roQP072g8iOPx8Z574o3OaswWZcxJuH
-         BONA==
-X-Forwarded-Encrypted: i=1; AL+hErF0a78rNcS0uECRK6A64jKr4qSZHXHg2VlM8qumqJqYYqS1Aw3V7UEWJbsuJXUqCAhgA9JojC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVgmKJkAqX49gdGrH3i0MuCtj5DzeA0KywQNCejQc3PuQHOwzI
-	QAMR0NBxvaLVrYJ1Qtc1JWFDHbWF4bL0MmwVT7Xd4cU2mF9cfsGXRGZzPH+mdzLAa4I=
-X-Gm-Gg: AZFdTZeyVZQknvcOMLdUaTlFuCl/LBqF69BsbEMR8D3MUBlWdhfIjh1yprFv9Mi554p
-	Kwv3moqJN4i6/Bbl9Jr9PfzYsT4gDjMWHHgfoMBH611MGYtxgu6aGBP1VfNc9gwvY6aDh2ZQHAN
-	xL1TZGD5w6UL3CBQ6lXl+GEdmX5AepVsttLh08QJOlxHTsxUIxbEG8Rg0fDw7H5+3isnj0GOB9o
-	8L5YUu19+er0WUajsA28hbT3V6ySJcr090+AfS6HRhytOA8Bu5q7TxDTl8/aX5NnGeWR5RiDs9j
-	GB8LRs124ISWjRLK+FKOeStUMgAzxIGg1Eppas9L2iawkKJAqg7slbqKuX0eswhdQp5dJu9Vd7G
-	9cEXbZHLtTFmVYJn+wI+v92Th6iX3hmJ7wR/fo8PTqf0xi/FS+b02M29/IopvtcEeniyuBpFCBu
-	ML/ZQXSYjbNyCT46T9Vla2fcWFQsgFajh5vnG9pS7GMwzoBOtGJA/K2Uz9JrN90iChlGrPsC/XC
-	FcbzmWTUOJJBnPJ97IklSHsVpB/j5b4QKN+DVB/e9KDtGruG3o3IK66+O7h87108wD+2S0UeftO
-	UcgDPVw08tdf7Zrz5vIX1z/GrarKdgiOthei4mF/OTfVEPs179+K1ZJCvNp3zeVr64Qr9zOH6Si
-	xPsLJsc1E0vFDUFp3LdWV6oy0A9GRI2A=
-X-Received: by 2002:a17:907:9620:b0:c55:9359:ee5a with SMTP id a640c23a62f3a-c55f384080dmr411471066b.4.1797260983943;
-        Mon, 14 Dec 2026 07:09:43 -0800 (PST)
+        bh=CURHerAK0jwtSW0AlaLxxaXJtjG4yGzY61ABx6k89FY=;
+        b=D85Wma+aBgjp5WDEtsep00ThLas3PrP/DfjdXCFU4lLiTyuYKbClQZo2uxqvqV0b5A
+         rmFyDstJvkB50oPEkv+YMJ11T5zNM1zXzweJe0PLl3RYFexCKBWqwVW0ENbXFZn63div
+         0EPi2IddLmKNg1RRHNGTVNmzu86JqN4oBPHeUQEdXnfOLy7jkWiS+v91Vf1/qoUzBmMP
+         T75A5AkYRNOCrZAJGKDn8L+WGyOpXVbXSSL2ZejHSFjFshaMZ0nElJ/2S/sCbyNX2EgL
+         9JmAtvL95g5wqG5UK+HyB3kv77mfs7kxs+VSEKstAM+a2I3jNgjyMKe48dj3p+YwmyIT
+         xhTw==
+X-Forwarded-Encrypted: i=1; AL+hErFfu8q3w1pICsfs2TelB0zgy6mLaMF0HuPqHk5KRhHqUhm4YRZBmQjKLZOFOOYXE1wE+BLmDSY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEfpAi3MZvifyGDNsZKd1GUHNvXcyTYGptFNH7ZEqv+3cZivba
+	RklF/KOM0uDMPFgh7rTDjG/JJZtlDatb63nooDvoHN33lMGP6wJR/8GD6VbxVIq8Axg=
+X-Gm-Gg: AZFdTZdyVRl2ZyVUJx6P3I+QEqVCNlNZ0TDy/X73KDM07xzkBvAHhzR/+ntSZMKAHYu
+	/obQ5XLwbTcQsJRIL17H0ax2yIN1A2YfiXq+XImkb52S8PhXMMgxx8OB1STPvCltcYJGy1h0KzT
+	SVr5WutihdarnuMpUglO01F7f57AGbdsw/qIMDh+UaCCt389bFx3L3IEqOq/zbrMj6V4TjtDw6O
+	4V3kNvpbuTbGe8V6NOZpeX4NInns8d9i9gdF6qCEAAdEFzfxKutMS4FVT1KMQLmDAs6WsiUk22J
+	zBXXu/VEknZJG/FYGZXMUoVBmreOynRxRyPdiAHmwEnF8jvGGuyJczpdOqo85V890f+kqQfsM7W
+	DKAjHRhiEY4pC2n9I1r6YhkZbxvQyjJlpF+cL1FiSlEKdVVBBttG1i9rS288n05njR3AByHKDue
+	UeSCjZKGMUnWRmrsRPGbT99ZC72gtcbQ8xiZ6Q10R3pSPyKhOBfcCFkTDM29/20M++y5BQfE7Ra
+	6Ydn2kL2cweYE6zD15Ri8VKQ1BT87uF5R+BIWn5ifmT17edENgIPKiWhFqkfUKCHbPCNkevm6a/
+	6uXGDh0hvV+EALncVm0lYOFLlQov5LJjREdpCFo56qFDCYYOzZwRa+kDabzkde/UCSsWT0PWVtQ
+	YbYQdRr5j3PjmWl8KVrs/3n7Q5CLXi2o=
+X-Received: by 2002:a05:6000:2083:b0:48e:f47:273c with SMTP id ffacd0b85a97d-4e4e23bf6d6mr13534112f8f.8.1797260986708;
+        Mon, 14 Dec 2026 07:09:46 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e873ca1ed7sm1556366f8f.19.2026.12.14.07.09.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e873ca1ed7sm1556366f8f.19.2026.12.14.07.09.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:09:43 -0800 (PST)
+        Mon, 14 Dec 2026 07:09:46 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 14 Dec 2026 19:09:31 +0400
-Subject: [PATCH v4 2/5] gpio: pca953x: Re-check level-triggered lines after
- their handlers
+Date: Mon, 14 Dec 2026 19:09:32 +0400
+Subject: [PATCH v4 3/5] gpio: pca953x: Re-check level-triggered lines when
+ enabled
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net>
+Message-Id: <20261214-pca953x-level-reenable-v4-3-8ad94586bc57@flipper.net>
 References: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
 In-Reply-To: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -110,121 +110,111 @@ To: Linus Walleij <linusw@kernel.org>,
 Cc: linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, 
  Alexey Charkov <alchark@flipper.net>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3581; i=alchark@flipper.net;
- h=from:subject:message-id; bh=7yC1EvIS+jw0MwcX9hKsY0ILEr4owF3KkZr4KdTBwBo=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWQrsK2r/rn4bYVEwN+7LznanQs810ZNPOIm8THhqm1A4
- bmdGv7mHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- oZGOsY4RAxenAEz1x8+MDJe6rrz9fnLjrc/6q0REisKU1Y+Ee5y/9XNO8ao/yUJdk1oY/plfXHD
- wwPVs88uhGQ9v5B8q0JyRqCn668iq1sk6XHuZDRkB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3723; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=O0Wk7GEwSCX6E/lmEZEJ0+JVoPku8IgX8l5W9ev2+Bc=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWQrsK0P5b70xWLfh2tTd65aErnoxmqJrCUbDB/JX+udf
+ WhtopbWlY6JLAxiXAyWYoosc78tsZ1qxDdrl4fHV5g5rEwgQ6RFGhiAgIWBLzcxr9RIx0jPVNtQ
+ z9BIx1jHiIGLUwCmuu8Pw//CwAkdn8xzn+TfsF7ZfuuyedVL+7VMT2QvbGZ6+KJvRpUjI8PUqWv
+ nlYWrvjIx3XYzRWXnFfPVv3M5i+oW9VYl/1T5k8UFAA==
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-The expanders only interrupt when an input changes, so a level-triggered
-line still active after its handler raises no new interrupt, and sits
-unnoticed until another input changes. A FUSB302 behind a TCA6416 that
-handles its interrupt in the IRQ thread stops getting interrupts within
-seconds of a burst of USB PD messages.
+A consumer that disables its interrupt until deferred work has cleared
+the event finds the line active again on enable if a new event came in
+meanwhile, but the expander raises no interrupt for it. A FUSB302 behind
+a TCA6416 loses the source's Accept in most USB PD negotiations this way,
+and the sink keeps issuing hard resets for tens of seconds.
 
-Rescan the inputs from the handler while a handled level-triggered line
-stays enabled, as a level-sensitive interrupt controller would raise it
-again. Stop once the expander's own interrupt is disabled, as
-disable_irq() waits for the handler, and rescan on resume instead.
+Wake the IRQ thread to rescan when a level-triggered line is enabled, or
+an enabled line becomes level-triggered, so that nested handlers stay
+serialized and never run under the locks of whoever enabled it. Hook
+.irq_enable rather than .irq_unmask, as the core disables interrupts
+lazily, without masking them.
 
 Fixes: 417b0f8d08f8 ("gpio: pca953x: Add support for level-triggered interrupts")
 Cc: stable@vger.kernel.org
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- drivers/gpio/gpio-pca953x.c | 46 ++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 37 insertions(+), 9 deletions(-)
+ drivers/gpio/gpio-pca953x.c | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index 9fa9e7349844..977dfb4aea20 100644
+index 977dfb4aea20..a4aa84f93ec9 100644
 --- a/drivers/gpio/gpio-pca953x.c
 +++ b/drivers/gpio/gpio-pca953x.c
-@@ -834,6 +834,12 @@ static void pca953x_irq_unmask(struct irq_data *d)
- 	set_bit(hwirq, chip->irq_mask);
+@@ -232,6 +232,7 @@ struct pca953x_chip {
+ 	DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
+ 	DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
+ 	DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
++	bool irq_level_recheck;
+ #endif
+ 	atomic_t wakeup_path;
+ 
+@@ -840,6 +841,17 @@ static bool pca953x_irq_is_level(struct pca953x_chip *chip, irq_hw_number_t hwir
+ 	       test_bit(hwirq, chip->irq_trig_level_high);
  }
  
-+static bool pca953x_irq_is_level(struct pca953x_chip *chip, irq_hw_number_t hwirq)
++static void pca953x_irq_enable(struct irq_data *d)
 +{
-+	return test_bit(hwirq, chip->irq_trig_level_low) ||
-+	       test_bit(hwirq, chip->irq_trig_level_high);
++	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
++	struct pca953x_chip *chip = gpiochip_get_data(gc);
++
++	pca953x_irq_unmask(d);
++
++	if (pca953x_irq_is_level(chip, irqd_to_hwirq(d)))
++		chip->irq_level_recheck = true;
 +}
 +
  static int pca953x_irq_set_wake(struct irq_data *d, unsigned int on)
  {
  	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
-@@ -1035,18 +1041,24 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
- 	struct pca953x_chip *chip = devid;
- 	struct gpio_chip *gc = &chip->gpio_chip;
- 	DECLARE_BITMAP(pending, MAX_LINE);
-+	bool handled = false;
-+	bool rescan;
+@@ -872,10 +884,11 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
+ 	struct pca953x_chip *chip = gpiochip_get_data(gc);
+ 	DECLARE_BITMAP(irq_mask, MAX_LINE);
+ 	DECLARE_BITMAP(reg_direction, MAX_LINE);
++	bool recheck;
  	int level;
- 	bool ret;
+ 	int ret;
  
--	bitmap_zero(pending, MAX_LINE);
-+	/* The chip only interrupts on input changes: rescan while a level stays enabled */
-+	do {
-+		bitmap_zero(pending, MAX_LINE);
-+		rescan = false;
+-	guard(mutex)(&chip->i2c_lock);
++	mutex_lock(&chip->i2c_lock);
  
--	scoped_guard(mutex, &chip->i2c_lock)
--		ret = pca953x_irq_pending(chip, pending);
--	if (ret) {
--		ret = 0;
-+		scoped_guard(mutex, &chip->i2c_lock)
-+			ret = pca953x_irq_pending(chip, pending);
-+		if (!ret)
-+			break;
+ 	if (chip->driver_data & PCA_PCAL) {
+ 		DECLARE_BITMAP(latched_inputs, MAX_LINE);
+@@ -905,7 +918,15 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
+ 		pca953x_gpio_direction_input_unlocked(&chip->gpio_chip, level);
  
- 		for_each_set_bit(level, pending, gc->ngpio) {
- 			int nested_irq = irq_find_mapping(gc->irq.domain, level);
-+			struct irq_data *d;
- 
- 			if (unlikely(nested_irq <= 0)) {
- 				dev_warn_ratelimited(gc->parent, "unmapped interrupt %d\n", level);
-@@ -1054,11 +1066,24 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
- 			}
- 
- 			handle_nested_irq(nested_irq);
--			ret = 1;
-+			handled = true;
+ out:
++	mutex_unlock(&chip->i2c_lock);
 +
-+			if (!pca953x_irq_is_level(chip, level))
-+				continue;
++	recheck = chip->irq_level_recheck;
++	chip->irq_level_recheck = false;
+ 	mutex_unlock(&chip->irq_lock);
 +
-+			/* Unbinding frees the descriptor under RCU */
-+			guard(rcu)();
-+			d = irq_get_irq_data(nested_irq);
-+			if (d && !irqd_irq_disabled(d))
-+				rescan = true;
- 		}
--	}
- 
--	return IRQ_RETVAL(ret);
-+		/* disable_irq() waits for this handler: leave the rest to resume */
-+		if (irqd_irq_disabled(irq_get_irq_data(irq)))
-+			break;
-+	} while (rescan);
-+
-+	return IRQ_RETVAL(handled);
++	/* The chip only interrupts on input changes: check the levels just enabled */
++	if (recheck)
++		irq_wake_thread(chip->client->irq, chip);
  }
  
- static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
-@@ -1416,8 +1441,11 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
- 	}
+ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
+@@ -925,6 +946,9 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
+ 	assign_bit(hwirq, chip->irq_trig_level_low, type & IRQ_TYPE_LEVEL_LOW);
+ 	assign_bit(hwirq, chip->irq_trig_level_high, type & IRQ_TYPE_LEVEL_HIGH);
  
- 	/* Only once the IRQ thread can read the inputs */
--	if (chip->client->irq > 0)
-+	if (chip->client->irq > 0) {
- 		enable_irq(chip->client->irq);
-+		/* For levels that stayed active */
-+		irq_wake_thread(chip->client->irq, chip);
-+	}
- 
++	if (!irqd_irq_disabled(d) && pca953x_irq_is_level(chip, hwirq))
++		chip->irq_level_recheck = true;
++
  	return 0;
  }
+ 
+@@ -952,6 +976,7 @@ static void pca953x_irq_print_chip(struct irq_data *data, struct seq_file *p)
+ static const struct irq_chip pca953x_irq_chip = {
+ 	.irq_mask		= pca953x_irq_mask,
+ 	.irq_unmask		= pca953x_irq_unmask,
++	.irq_enable		= pca953x_irq_enable,
+ 	.irq_set_wake		= pca953x_irq_set_wake,
+ 	.irq_bus_lock		= pca953x_irq_bus_lock,
+ 	.irq_bus_sync_unlock	= pca953x_irq_bus_sync_unlock,
 
 -- 
 2.56.1
