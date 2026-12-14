@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797233422;
-	b=oiD2HXv7NroC8dHVtcruBAhz20yj8muLEUCUwWzoOm02c6/bZLeIZaSWzj5JXSgINvrf
-	 w3zuesrdRQiO+Duz2oNZ9ihQI0ZU8dw4Hm5HNLKIwZncVf2Vd5NqFftcHXV98wuE9EyAL
-	 OR70c7V/s6IPf1yozFs+eLE6/alhxA7s5q3mHp9gwHBNumaDvr0xc4y+cvsgSULr2Y0Qb
-	 uylXEhEP1ewXUvg5/ZGpka4rlICI1l6Ef0TIJ7AjV+3S0rNqgGqJbU9ffQCQsfJ2LDSUh
-	 l/INjlo5HhAMkiGwiUgNYgZ0xN4bT8gFbOH/IO1EAEYm1PN0FYQBicodpwZduXfy2nQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=w6Iq4TTU2NF2Th7MaeDNTPdXLJ0LH+DzbVxLQPkL9ow=;
-	b=Cq7vewTp2NKHZwAujxYaTdPJrAXSL2/53CmIY0KmSoTXEpIdSAmgHX8TvX+5SCdH1UiU
-	 GgXVaock1dQMXNAc5sToh7oDzYObq2UtEvRi9yPY6Lp4w36Ln7Yd1NShxUcNhcS08neye
-	 2n9FFcfLI7ZSC2pfdaNehcWe+1UTg8j/Bas0SAIZXT86ImjEU2Jw6gLWg5xDKXRB6BuF/
-	 ldrhm5p28ABTJWCHA8qtGL2bznEU1dugwW9dC4ULxqQNpd8Zp2eTjWJAKOhTayyr1fwcw
-	 5rk8vzHtTWvBkfHhu/hMVzbsy5enxLpiILIJDBustIgW6eCo1IXTNmGOzVeXnK3NHCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="MczlOZr/";
-	arc=fail smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.140
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797233471;
+	b=aqNa3WYSinQzVWoceVua8nlf2u2LFPcJGkJL/bDFRhmFWP4bPjPcm3mcnyItO2aPrMIc
+	 Aeeu36leny2R1QDmfo2qjNXJ2ePVT53Xw3a3B94jp+XPqGYWfLoRg0Sev8Yt1JdihU2eq
+	 J6sJ3bO5eLmfgDocB4WZmlNF9ngtOvWXQCeGcaanqusUCFDLgIqEpMv8JW+H8hKUZFnX/
+	 Cz/Xe07FUAVOolkSfDybnPYEEAOBeUWOHzpHbWGFxOs5dC0j3aOqxOa0mECkWlEAbehFu
+	 ESWWIAWu9wczDfTwHG+Fs2+Jx2cE+gTCsTE4G++mxRumYRDquDVNid3+O9pPpGSv8Iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233471;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YXLZlQORz/FcrPTK7j2qnDy0cke7NOypHt7l/0AUKFY=;
+	b=j33kZSaJl9d3rwgEkHaMSvjiSsiGCZm48LDJMBcM29moLMQQQsXtaDqB5op/Ql6DuS53
+	 AE1ytwXDeFdidNgLbVQzMpgTQNSu1ewrzJBRxsPhoatvE2zwuvPBfL2vk9iRXJxRjmADo
+	 ctAvWQ1JiodibnZGb9v7QXLsHSA4GySgHnUS4W6ARdahCHjOJRfDYsfC9zyf5qln/I6io
+	 3Bvztw+raQSBE4siam0NAQNB0+QCA638jbgyF/JfiKwRV3xwAv/QA059tsxwVJmRjGS4c
+	 TAnEMUYU7jSo3F8+qoPqEksW3Yxl01EXirFNI0uRuGKtxibNSbWMUU4q7fo55lQnUMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+XRrlFV;
+	arc=none smtp.remote-ip=95.215.58.140
+Received: from mta1.migadu.com (out-140.mta1.migadu.com [95.215.58.140])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C63E606BD13
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C63E606BD13
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B332606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:31:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B332606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MczlOZr/
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso329300066b.3
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 23:30:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797233419; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bPw+6bwTqHqNx4eSvyxDZM+CKrguPgBiV+mx2gQX/KEK3Oc/AqlJvEig8Wl6IZ8wMx
-         Q6X9zGtub5DP1IZlJylcwBLSFiZDkETNvKvj8HAvOCf8jG3AK5CJDPoI9uG3p9RuoQQ0
-         Lfbm/Idw5MiESbRYS11ThBkGPntVwZ2SJqM+f8h8ReZHl/gdynrrO04KjnIwJ81NqIIK
-         CER8zIqHHoNuQf/Ox4Lwe5sMSlVQkN8XnXcwT8ZySmub13u6dboMs7GC3iFrECe8Wem4
-         MvCtCt4Kn8wCh85f6vFVyA7AyqPeETm1aLHWZN1UCJRTkce1yoXVUOOCQ+nrxXTbRUmK
-         1i6w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=w6Iq4TTU2NF2Th7MaeDNTPdXLJ0LH+DzbVxLQPkL9ow=;
-        fh=F3UGu+djDHsb65LNyNxYBh8CrEeXfYLFXiOSZblQnIU=;
-        b=kj6pbfwMOozP6mLDce3mFUS3VKB379+Ei8A8MyReo3fBkDht+mzvWoyzu8jysKCOSh
-         xq0SycTiBffSHYw9UQ2iyQdFmCrSc03kNxOMJP8f0lvRmXfUT6SBNUWLKqd10yXdKWjq
-         1Ki3I5BMYw5yCjw5BvRjruXrBhRX1oz0dyUbW7wFmwfTtdoCdqqwC+WqO0EkNlg+rGoY
-         4lAkstUiHDdurOPIVNAynOeKSuDLx7uE4jh52M4hfyzMBBJPW4Bst1f20mJsGvmIsNht
-         Ze8MrHL33/qp4jJc54PmdwL77KBjkq40mf3k9+eKwPt64HTtdjOyHqpfNIEOTgBKi0qe
-         2bwQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797233419; x=1797838219; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w6Iq4TTU2NF2Th7MaeDNTPdXLJ0LH+DzbVxLQPkL9ow=;
-        b=MczlOZr/wRYTRo1M+vMkN8//oy7AdmjJiz8zOT5LO4Lm2qfHTKXbqpHdwNSXf/To42
-         +2U1/5rGgP0vcafYCwtZECulLyzzlzISjQoIfqJ37MQBXWTJH73gnHcJ/t4IVFrbeapj
-         Gw0Ie/EvN9lwbmrcYKfW3mtbgz1Y99MifpaFwIfyDDffCiVZKD+b3pZ/hS+wVrErccKL
-         k4FFBXS7ajEk6glkiQkv/cutIU6zchSSjk6Z8BFwvDOttL5ps3l0QHnd5kXpYvuegmFT
-         tlQKUmgszQneP9a8Z7OU7n/10FGmhkvkS74DmJrGKQrtJuFr0woTaT2jlf/VwvLLXJBQ
-         V23A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797233419; x=1797838219;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w6Iq4TTU2NF2Th7MaeDNTPdXLJ0LH+DzbVxLQPkL9ow=;
-        b=ozVfq+rOqeaqpiprNGy2IiqfhPO6ed6VANj9vpAfxwobn7QX5+gBfdDMcUV9h6SUyk
-         3c7gbi+sTt+oduYGC2ogjivG+u7yPrk2GpGe8C1fCG4OjQe4bJdmh5EO+iXZH7V0u1Gk
-         TxW2sTydglGzeelN/edaLzfX3y55oOpptwde8bElgEwt21ShhToUWOHIzzaVwpVjj2JT
-         znrF81g6vffWvtHw9W1Tynjym4s9V7cgTsMu+MuLOEUSVGNtnqxNbMRtitL7E2Dz9+Wn
-         zFM9skj6vKZWXhdXFc3GacQQ/oHm6vbKPWRexyWctVL/T0kj88CNiJYS3TkMosZaAppJ
-         ufKw==
-X-Forwarded-Encrypted: i=1; AL+hErHBjNftOvFsaKr7HFnXIxxtXihAMNZjjvJ0qUfBJFk7xa6d+NDkdMuRLM2KzxSz55KCA5UWmeU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YgxCWrH5t4uZiSrjAGV5dcMlMiVGpOSqNVjPHYEg60Aqnbn/E
-	5YEcar4pXQVbAVbGwI1pyUMkbdNiEkf0BDG/DUpUsH68XWzAj56ltmryFVaTkWyCjbhNSyugce5
-	/Op+XebecuoY5KAEuG+ikMwuRjok9w9AHkDvaYBrgNw==
-X-Gm-Gg: AZFdTZdCvcl2Wj7NnZ81q0Ut/yNKOBpLftlb3/nX6wqbfvNDNJf/e/Itnsu2idnZ+YB
-	VdVogjD0ec7P6R4dP5FHn7oRnBUSklRXKDsr0DoAvkf+W+HmxEueaiaR+rj5GSyVe007BcazICq
-	V49/wXDt8TlKd4PnuQSfhkg9+HPYr+aUCZHOEyv93dd26KpP1LhUHvBfyl5recgcYPnZdCXNpSe
-	tNWZCjPqu5p3T08h4aozGBio5B1s4Z0Yd1JrdWjMO5hb3rFi1d1RpMMjnp+FhETXFjPLkFFNYfX
-	cmrMWQHobmVcqo8u7H+SBNFozRh9qzJaCFdVLWI+Gr6B4EO81sZCwTYrAZu5ZbPgCbAaIgls5et
-	QGG0SLBQS0BPM5ZVyYE/GwJEzneliYpC13oVoe7iFJ1rpHt+fHwyCy6TLKkL61YjiWfxoD6yZkH
-	DVyS8AcyDsXre55Zyrau27hGpkGjk=
-X-Received: by 2002:a17:907:3e8b:b0:c55:a0c9:740f with SMTP id
- a640c23a62f3a-c55f39b6db1mr288343266b.40.1797233419580; Sun, 13 Dec 2026
- 23:30:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F+XRrlFV
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ae9ydRdxvUNT51Kz5a7X3xrw2R8d8V1zKFThk7nUpvk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797233468; v=1; x=1797838268;
+ b=F+XRrlFVcXXKu4NFQ55BbO7hWkYtLEISvUngMu5udoRvJLPD8PRyC3DmrLyyrd80rRh3onDE
+ rj0NzJuQ3/COwv5RyK3pv6/0Z5hk9/z6+eBAf/WqkO4shZikQ1PaQR3FDaqhQZVAGeuM9NzOuqb
+ LWnGPLkUk1MjKWwRKdTmxnpA=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 311ba536f0df7f5c;
+	Mon, 14 Dec 2026 07:31:08 +0000
+X-Mizu-Trace-ID: 311ba536f0df7f5c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <bf10b3a3-b83f-4f22-ba5c-7620294a2ad6@linux.dev>
+Date: Mon, 14 Dec 2026 15:30:58 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,35 +58,309 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
- <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com> <CABjBT5UymmOGD+d=3h3C2A6_MuRmornNvmTQQr30m3kAk_YKUQ@mail.gmail.com>
-In-Reply-To: <CABjBT5UymmOGD+d=3h3C2A6_MuRmornNvmTQQr30m3kAk_YKUQ@mail.gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Mon, 14 Dec 2026 08:30:07 +0100
-X-Gm-Features: Aa3M54rtJDO8_gm1HmDPqzHJiMh0pzekpc7DLCu3QBfk3RJQbLLXYh7ulQbRans
-Message-ID: <CAOJNxR+ruQa-H4WVY_sXVHgrfhyhj0XN3Oq9Q_bdzmjKZxuPAw@mail.gmail.com>
-Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
-To: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: david@kernel.org, liam@infradead.org, vbabka@kernel.org,
+ hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com,
+ linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ akpm@linux-foundation.org
+References: <20261211030041.2301648-1-surenb@google.com>
+ <20261211030041.2301648-4-surenb@google.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261211030041.2301648-4-surenb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Anh,
+Hi Suren
 
-You can wait for Alex's update on this and then do it together then.
+On 2026/12/11 11:00, Suren Baghdasaryan wrote:
+> With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
+> allocation tags. __show_mem() can be reached from any context, including
+> hardirq, NMI and panic, and the locking used for the report is not safe
+> in all of them:
+> 
+> 1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
+>    On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
+>    even with a trylock, from hardirq or NMI context.
+> 
+> 2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
+>    down_read_trylock() and drops it with up_read(). The trylock never
+>    blocks, but if a writer (module load/unload) queues up in the
+>    meantime, up_read() has to take the rwsem's wait_lock and wake the
+>    writer, which takes scheduler locks. From NMI this can deadlock if
+>    the NMI interrupted a holder of one of those locks, and during panic
+>    such a holder might have been stopped on another CPU. On PREEMPT_RT,
+>    __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
+>    raw_spin_unlock_irq(), enabling interrupts for a caller which had
+>    them disabled.
+> 
+> 3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
+>    returning raw struct codetag pointers to __show_mem(). Once the lock
+>    is dropped, a concurrent module unload can free and NULL tag->counters
+>    (and reuse the vm_module_tags slot) before __show_mem() calls
+>    alloc_tag_read().
+> 
+> Replace alloc_tag_top_users() and the printing loop in __show_mem() with
+> alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held
+> across both tag collection and printing. This prevents concurrent
+> module unloads until reporting completes.
+> 
+> Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe
+> in every context.
+> 
+> Skip the report instead of trylocking the alloc_tag_cttype->mod_lock
+> when dropping the lock would not be safe: in NMI, during panic, and on
+> PREEMPT_RT in hardirq context or with interrupts disabled.
+> 
+> As a result the "Memory allocations" section is no longer printed by
+> __show_mem() calls made from those contexts. Reports printed on OOM are
+> not affected, including with panic_on_oom, since dump_header() runs
+> before panic().
+> 
+> Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
+> Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
+> Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> ---
+>  include/linux/alloc_tag.h |  8 +---
+>  mm/alloc_tag.c            | 98 ++++++++++++++++++++++++++++++++++-----
+>  mm/show_mem.c             | 35 +-------------
+>  3 files changed, 91 insertions(+), 50 deletions(-)
+> 
+> diff --git a/include/linux/alloc_tag.h b/include/linux/alloc_tag.h
+> index a13104ece95e..16a9c15b9196 100644
+> --- a/include/linux/alloc_tag.h
+> +++ b/include/linux/alloc_tag.h
+> @@ -77,12 +77,7 @@ static inline void set_codetag_empty(union codetag_ref *ref)
+>  
+>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+>  
+> -struct codetag_bytes {
+> -	struct codetag *ct;
+> -	s64 bytes;
+> -};
+> -
+> -size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
+> +void alloc_tag_show_top_users(void);
+>  
+>  static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
+>  {
+> @@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const voi
+>  #else /* CONFIG_MEM_ALLOC_PROFILING */
+>  
+>  #define DEFINE_ALLOC_TAG(_alloc_tag)
+> +static inline void alloc_tag_show_top_users(void) {}
+>  static inline bool mem_alloc_profiling_enabled(void) { return false; }
+>  static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
+>  static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
+> diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
+> index 7c12053445fe..5483b7439cf9 100644
+> --- a/mm/alloc_tag.c
+> +++ b/mm/alloc_tag.c
+> @@ -6,6 +6,8 @@
+>  #include <linux/kallsyms.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+> +#include <linux/panic.h>
+> +#include <linux/preempt.h>
+>  #include <linux/compat.h>
+>  #include <linux/page_ext.h>
+>  #include <linux/pgalloc_tag.h>
+> @@ -14,6 +16,7 @@
+>  #include <linux/seq_buf.h>
+>  #include <linux/seq_file.h>
+>  #include <linux/string_choices.h>
+> +#include <linux/string_helpers.h>
+>  #include <linux/vmalloc.h>
+>  #include <linux/kmemleak.h>
+>  #include <uapi/linux/alloc_tag.h>
+> @@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
+>  }
+>  EXPORT_SYMBOL(alloc_tag_trace_mem_free);
+>  
+> -size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
+> +/*
+> + * Trylocking the module list never blocks, but unlocking it can: if a writer
+> + * queued up after a successful trylock, up_read() has to take the rwsem's
+> + * wait_lock to wake the writer.
+> + */
+> +static bool alloc_tag_can_trylock_module_list(void)
+> +{
+> +	/*
+> +	 * Not safe from NMI (might have interrupted the lock holder).
+> +	 * Not safe during panic (the lock holder might have been stopped
+> +	 * on another CPU).
+> +	 */
+> +	if (in_nmi() || panic_in_progress())
+> +		return false;
+> +
+> +	/*
+> +	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
+> +	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
+> +		return false;
+> +
+> +	return true;
+> +}
+> +
+> +struct codetag_bytes {
+> +	struct codetag *ct;
+> +	s64 bytes;
+> +	u64 calls;
+> +};
+> +
+> +static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
+>  {
+>  	struct codetag_iterator iter;
+>  	struct codetag *ct;
+>  	struct codetag_bytes n;
+>  	unsigned int i, nr = 0;
+>  
+> -	if (IS_ERR_OR_NULL(alloc_tag_cttype))
+> -		return 0;
+> -
+> -	if (can_sleep)
+> -		codetag_lock_module_list(alloc_tag_cttype);
+> -	else if (!codetag_trylock_module_list(alloc_tag_cttype))
+> -		return 0;
+> -
+>  	iter = codetag_get_ct_iter(alloc_tag_cttype);
+>  	while ((ct = codetag_next_ct(&iter))) {
+>  		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
+>  
+>  		n.ct	= ct;
+>  		n.bytes = counter.bytes;
+> +		n.calls = counter.calls;
+>  
+>  		for (i = 0; i < nr; i++)
+>  			if (n.bytes > tags[i].bytes)
+> @@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sl
+>  		}
+>  	}
+>  
+> -	codetag_unlock_module_list(alloc_tag_cttype);
+> -
+>  	return nr;
+>  }
+>  
+> +void alloc_tag_show_top_users(void)
+> +{
+> +	/*
+> +	 * Prevents concurrent reports from interleaving. Use an atomic instead
+> +	 * of a lock to keep it valid in any context, including hardirq, NMI,
+> +	 * and on PREEMPT_RT.
+> +	 */
+> +	static atomic_t mem_alloc_profiling_busy;
+> +	struct codetag_bytes tags[10];
+> +	size_t i, nr;
+> +
+> +	if (IS_ERR_OR_NULL(alloc_tag_cttype))
+> +		return;
+> +
+> +	if (!alloc_tag_can_trylock_module_list())
+> +		return;
+> +
+> +	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
+> +		return;
+> +
+> +	if (!codetag_trylock_module_list(alloc_tag_cttype))
+> +		goto out;
+> +
+> +	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
+> +	if (nr) {
+> +		pr_notice("Memory allocations (profiling is currently turned %s):\n",
+> +			  mem_alloc_profiling_enabled() ? "on" : "off");
+> +		for (i = 0; i < nr; i++) {
+> +			struct codetag *ct = tags[i].ct;
+> +			char bytes[10];
+> +
+> +			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
+> +					bytes, sizeof(bytes));
+> +
+> +			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
+> +			if (ct->modname)
+> +				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
+> +					  bytes, tags[i].calls, ct->filename,
+> +					  ct->lineno, ct->modname, ct->function);
+> +			else
+> +				pr_notice("%12s %8llu %s:%u func:%s\n",
+> +					  bytes, tags[i].calls, ct->filename,
+> +					  ct->lineno, ct->function);
+> +		}
+> +	}
+> +
+> +	codetag_unlock_module_list(alloc_tag_cttype);
+> +out:
+> +	atomic_set_release(&mem_alloc_profiling_busy, 0);
+> +}
+> +
+>  void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
+>  {
+>  	int i;
+> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> index b938cbcd774a..ae85ff955b41 100644
+> --- a/mm/show_mem.c
+> +++ b/mm/show_mem.c
+> @@ -5,6 +5,7 @@
+>   * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
+>   */
+>  
+> +#include <linux/alloc_tag.h>
+>  #include <linux/blkdev.h>
+>  #include <linux/cma.h>
+>  #include <linux/cpuset.h>
+> @@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
+>  #ifdef CONFIG_MEMORY_FAILURE
+>  	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+>  #endif
+> -#ifdef CONFIG_MEM_ALLOC_PROFILING
+> -	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+> -
+> -	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+> -		struct codetag_bytes tags[10];
+> -		size_t i, nr;
+> -
+> -		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
+> -		if (nr) {
+> -			pr_notice("Memory allocations (profiling is currently turned %s):\n",
+> -				mem_alloc_profiling_enabled() ? "on" : "off");
+> -			for (i = 0; i < nr; i++) {
+> -				struct codetag *ct = tags[i].ct;
+> -				struct alloc_tag *tag = ct_to_alloc_tag(ct);
+> -				struct alloc_tag_counters counter = alloc_tag_read(tag);
+> -				char bytes[10];
+> -
+> -				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
+> -
+> -				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
+> -				if (ct->modname)
+> -					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
+> -						  bytes, counter.calls, ct->filename,
+> -						  ct->lineno, ct->modname, ct->function);
+> -				else
+> -					pr_notice("%12s %8llu %s:%u func:%s\n",
+> -						  bytes, counter.calls, ct->filename,
+> -						  ct->lineno, ct->function);
+> -			}
+> -		}
+> -		spin_unlock(&mem_alloc_profiling_spinlock);
+> -	}
+> -#endif
+> +	alloc_tag_show_top_users();
+>  }
+
+Moving this into the alloc_tag path as alloc_tag_show_top_users() is                                                                                                                                                                                                            
+really nice，this is the right place for it. 
+
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 
 Thanks
-- Xiubo
+Best Regards
+Hao
 
-On Mon, 14 Dec 2026 at 08:06, Anh Nguyen Hoang <anhnh.4work@gmail.com> wrote:
->
-> On Mon, 14 Dec 2026 07:19:22 +0100, Xiubo Li wrote:
-> > So what reaches user space is mostly a kernel pointer; it may be
-> > worth saying so in the changelog.
->
-> Thanks for testing. That should be in the changelog, and since the code
-> wouldn't change, it can be added when applying. I'll send a v3 with
-> that sentence and your tags only if you want one.
->
-> Anh
