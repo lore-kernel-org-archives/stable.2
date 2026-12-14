@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241078;
-	b=moom7sahIth9Kqrad0TWRsH07iFKjsVPJsE2EwFd7iVUHI9VKxlxhF+KX+J92JWPMKn/
-	 GIDI2HbZ4oslYBd+ux68Jg1mtdtTnqbI4+74FoLpLm0FDawVDOyPRqg41+/wwVmuBGp0h
-	 QkAzH/Z7o5n1OecxjteJMiH0YWsZQUPCG49PTkoVT6vJ/Ig82AI9IJyeZPYPZ7yNPCSlf
-	 85FynEbw4DdsuWVy/anxFeXIBFzE06rPwHerTJdGKZ/g8ZXYJYonSOB92dlG5prBh2oq0
-	 ZG3J70arfuGrCqqM21yx1O1emJq+QNbX2zCAao8o2t3T7XvvSZVHFvG1BToYqumZaEg==
+	t=1797241266;
+	b=aOI38vfTKj4Fe5Ey3KDSrQRemIUpRCRg8T/IuaIagLju9oy4614UazgRXZAbqydxSzNC
+	 brsRCRqwgfDzVI4cTPURT5WVCROtBDrIDh+EjbUcgUAjFjAsGe4MbeefKwrN2nBAfuzGz
+	 Y+K/MgQxhgBcF1qUUcJfiVwz880JHXEdM/8IqS7hCpCxrcKY3iutdSf+BhysLYSK8XTpk
+	 uYNUl5UtOO3Pdnpyr/BNPr9rhP3zn/ecglimGSUpRt+1Hcd7ZKINs49wv6RU6fLIIxNKh
+	 pKhUakDF//4c/aEl2q+bgPIPXWm80CeEPYxShXn81U17tMGSwm6BlyW7ua+Tso/g40A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241078;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BWP9uQn5kWlvckI4ueacHJ3vlJW/4nTdw6czSxepwU8=;
-	b=cNrPw3mUxDhgDYyJUdURtJ6FcvW7WhRYOHgigMY+Pe99oRqkL6Eug0DQzYKbbz0owsp7
-	 B8gCBiRqsgRuk0NcWsWIVTOnox/2VzBxTNDMBGzWB+g0B76ZmcK3EHpXtn0UHgHd/4pos
-	 Gi1E5X3qDk5UKPoA0XwO4hvALgmhOKF7GtzTGDEvOTqqFYL2jDUnJcS2pYyDzj9C8fIMs
-	 S97gUe1dsAwvLK3W2bi7hCx5VhHFU0FNKLp5iQfIZE3V9TseUsMcx2/l/ZAO78WKjwqMh
-	 eFHLlS+NRdAiELdMTsZbT6Gnz4Kd2NVMHJv6Yxe4wiatmw5VcXBL/IyykgGLeZqn1gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=prGQtrMymx4nl3wYXZzK521X9J60YRdRdQHS0kKlD9I=;
+	b=uZc/hcrSlLTmSqmsbB93UKrfQScxbbZT2Gbt6pG+bTWcORhywqOuXj7GgFMpCXVshh3V
+	 1/vu2wmF8Iv4kAaBMIlnL6NtEINGAlbqWyXfjrGMhBOs+vvfnsukedkDVzZ1fA+49HFwy
+	 7p9GsNi3ZLZrrScd4bOdkdk7fMnA2PkMy5WeMvhV90JemV7vXnQQtwDPbOB//vvqFT3b/
+	 Xpbe3yWzcAwrUDAgljP+6smxifve/yLXAz8DspbRxeqCm42zhMIRudWpuY9KrM8TvxEyb
+	 j3ac2KK5DNMBTvqgw8NaMrir/BTATHuz9zMu2qT4LbFoybP1OORoKWPbKQyvMWnUcCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW+OboZu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aJS5Ye/w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CE5606A32D;
-	Mon, 14 Dec 2026 09:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66989606A31D;
+	Mon, 14 Dec 2026 09:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW+OboZu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494FA1F01563;
-	Mon, 14 Dec 2026 09:37:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJS5Ye/w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF55C1F00936;
+	Mon, 14 Dec 2026 09:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797241077;
-	bh=BWP9uQn5kWlvckI4ueacHJ3vlJW/4nTdw6czSxepwU8=;
-	h=From:To:Cc:Subject:Date;
-	b=IW+OboZu6Eh+3VvCPdD2ByqFAU0YeyFOKPRERMfcskc+WNgwqjdPzHLNfgmlqgrc/
-	 J5UWizuetNz74YoD+jjJqjaP8yB/lmQHTX0psCCgC++LeUtTj89ieONBOLfQc/WLfw
-	 nSOjRFUFCOvy7jffbrxvm2uqKZv18qsZ+3h29JmMlF1LOclf7qR2mKHCArVMgoz4fe
-	 FFG+gIpgNs3njG4kx/4cAtxlPy/RN3+fQ5YGoe0+FmtIrLMToxXyH75TsTma3YVMJI
-	 dvFW3gEDRnArnc3x4Lpzhwd/MbDxjJLyqWGxU/Aalf+IxqS44PYnGkmErhJKEfdcdq
-	 SHpBws6Rj1DBQ==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-watchdog@vger.kernel.org
-Cc: linux-mips@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] watchdog: octeon-wdt: fix the period on CN30XX
-Date: Mon, 14 Dec 2026 10:37:53 +0100
-Message-ID: <20261214093753.18153-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1797241266;
+	bh=prGQtrMymx4nl3wYXZzK521X9J60YRdRdQHS0kKlD9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=aJS5Ye/whCpBxScfnEY5dq+n7av7eim6S4mBPs+KS5zpPpomEFtkzD4x5FVFFqhrx
+	 P+1M0vE68cZMm36bshCF3jFzxVqPQIpZbSebfxX0tUGSNRGo43xMOlOXnZC2A6JHOF
+	 h1M9RXHgzTtLtCD+0aWf/MvJxi1OPYfauCzjrluyNJKCKWXo+HlEnFRJd+0+S4rp7v
+	 Aqu5IdpNavCXOlAjJo4n805ZnpmrBfSvEDZuyDUuf7n3encM8PwC5XR3+0KKRTJeyh
+	 7I+Q0WVEw+RwuSpHfmTPZOV8EUx90rVhcC2y9rjAhmOT5uemwOhk8SxOHzGybhy/tv
+	 ViXydczdxIa5Q==
+Message-ID: <70bb8d47-df23-4ceb-bb27-7c354c2e2aa9@kernel.org>
+Date: Mon, 14 Dec 2026 10:41:03 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,34 +51,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] iio: trigger: Zero-initialize the pollfunc
+To: Chi-Wen Weng <cwweng.linux@gmail.com>, jic23@kernel.org
+Cc: andy@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+ benato.denis96@gmail.com, siratul.islam@linux.dev,
+ linux-iio@vger.kernel.org, cwweng@nuvoton.com, stable@vger.kernel.org
+References: <20261214025707.2593757-1-cwweng.linux@gmail.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261214025707.2593757-1-cwweng.linux@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The CN30XX watchdog counter decrements every 128 clocks rather than
-256, so each period was half the computed length and the watchdog
-reset the chip at half the configured timeout.
+On 14-Dec-26 3:57, Chi-Wen Weng wrote:
+> From: Chi-Wen Weng <cwweng@nuvoton.com>
+> 
+> The suspend and resume triggering helpers check whether pf->irq
+> is positive before operating on the associated IRQ.
+> 
+> However, iio_alloc_pollfunc() leaves pf->irq uninitialized until
+> the pollfunc is first attached to a trigger. Calling these helpers
+> before the first attachment may therefore operate on an invalid
+> or unrelated IRQ.
+> 
+> Use kzalloc_obj() to zero-initialize the pollfunc. This also avoids
+> potential exposure of uninitialized data if a driver uses
+> pf->timestamp without setting it first.
+> 
+> Fixes: 2837efdc7cef ("iio: trigger: allow devices to suspend/resume theirs associated trigger")
+> Link: https://lore.kernel.org/all/20261129001728.41b338e1@jic23-hlaptop/
 
-Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- drivers/watchdog/octeon-wdt-main.c | 2 ++
- 1 file changed, 2 insertions(+)
+The link should be removed.
 
-diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-index d29a63899847..930c4a218093 100644
---- a/drivers/watchdog/octeon-wdt-main.c
-+++ b/drivers/watchdog/octeon-wdt-main.c
-@@ -538,6 +538,8 @@ static int __init octeon_wdt_init(void)
- 		divisor = 0x200;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
- 		divisor = 0x400;
-+	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
-+		divisor = 0x80;
- 	else
- 		divisor = 0x100;
- 
+Otherwise LGTM.
 
-base-commit: 132681e73aefe274eb369854f6d142f125be5a32
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
+
 -- 
-2.47.3
+Kind regards,
+Joshua Crofts
 
