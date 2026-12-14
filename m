@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257172;
-	b=KOdeYqKsUOEvOEd2NjnZnFLomEd1ve5cdmmh8ialvSKTwXIMF7bh4GiXVVOUWOE/quef
-	 tHtyrJruJA0MY+jPmnR3V2aAnVCunJiiqVcqldtzgnC/LGcfiHAAdSD2dAkL/tgu6KpEZ
-	 kpEUQLFLnYBYle3xRKOpUIYmvuU5D59vwkk+oP6b3VCTEI0ELhInQspN7beTaXaGBDMbQ
-	 hK2kRJaDEEzcjFNL3zZQ6CkrgMltmoiHWnRTjv8JnFMbmWJa8vhjITIlGLtgZZ2zQn0J4
-	 BaH2uGh8Y6DI1ctSCrPGzIzEMwlOsBxJAu2gg9QOukJIAtZlTXj2AOhSU+3MkYwfFyg==
+	t=1797257276;
+	b=olEAZ19oli8uNcqE9R9dmaDH7UMmB7RXLHGtlZ+YLzehf4gQGApV6jaTN04DoqT2ixCy
+	 NCP1dm2bzRWx5zcgSs+fzIvEV2uR+xthczmrbZjShveq0ZkiatE3fGGZ0lziwzwL4znYd
+	 WHkBR+RCQ0zpjxZNOV9Lr4B9oZnTlHNw62JsvS9EAD5B8MMA0YvIdcKYTqXGu0fHixud8
+	 RCoqFVuRUwuOuF8R/5Mi8ou7PNpij341iAnLn2ys+BeDeujj7FE4HZ75JR4qdmWXphlzS
+	 FxN4bq5MbakiDLIHYM0Sbuak8bXjzFhbtxwtdRaROLOJjviXJaNUTom1IyPgVhysZLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257276;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Q6M8HjGx0C0vLEXKe9lCzjhljbvigd7wAm8CcX3GMdo=;
-	b=GqzaebHBgfes1EtZv2tIVdSkITPrAdK+OIPCgw53bG0tNUj3abfYujtYEuw3rA60ROOe
-	 Hpk9ZPun9v111CZjWfxUn6/sBx398aAFrhQe9VMysM0mxRCAkyjV29lz9UOPC4d69asYa
-	 8WTtnwQA1Qeby1o3qDNG44PewkX+fH9sMR+o21VNMVnp0EcTEOXEFGHT2DxlRo99tsDX1
-	 TeOOtGK9zuED4RtGupV2kKPHE6EAOvO6ck5izoXjURIp6A8xb7ecpY/L9AlA1r6d9n6NY
-	 h+Lt6R2gcJ1nToZXiOBcBGmbufEPPMJh6Hf/9+TVC0tAJYHVdismnIaqLp3S492evXg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
+	b=VyPf7uydxuYz0vlvPuOFg9S2I2p5cOPbunLcJKla6T3C76i9skYbfLO65ouj3xFr9vMG
+	 0zkdgEHANtSlI5/AE7nUw/3lsiHpH5YXwQVNi4jVz1EjOojrw5Z8RLJJ9gqgfD8SXxsaY
+	 wIZ5vMPDA2c/6GkFn175WjViIow18Ou1Vkxrvy53wc/TiTATQP9cZ4EW5bd+VWhZziurp
+	 yF+Rlb58JQahslIXw5yD5sZ3qtbUMpqWDaK6HRN2p53CRHlPj3PPdJZPCB2p9nyaPuv8j
+	 IYtlsrfi+JjN8ZdOzGAA6TQiOPMYgSRWSMa3gEqkOgEfqzfWbet+c4UYzN42W1uzNfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OAq87Ya1;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=openvpn.net;
+	spf=pass smtp.mailfrom=openvpn.com;
+	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=QoKIo7aZ;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBAC606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBAC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B89606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OAq87Ya1
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a18d15c4cso1533924eec.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:06:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=QoKIo7aZ
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so556052966b.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:07:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797257169; x=1797861969; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q6M8HjGx0C0vLEXKe9lCzjhljbvigd7wAm8CcX3GMdo=;
-        b=OAq87Ya1iQlaYCdv+TFQqRYWdKjKnyQrXKrBnriFzm5269G1Yh9OABTE0XV7is4Nkl
-         wCsB4p52/QebgY4UANl963FdxgLkqRmOW9Hg4p9WJJC0T8IIg/D50rZuj9OdBc35wz7t
-         eSt1JLvpDLpxSVmXyDoJq67knNdgbgIDFEnF+OdpBVux27Ie9OPkY4GlYjnUlsc4mGnv
-         GHr4ZRIAH3o3sOZDrGfXZaEJVKDHrriKAg+2P9IAC7Z2MwKcnlO8LHsFmcedA22Im5EF
-         9ZfpChSm+uUJ1dyoudNJ4UPq1gumihTppNr7IKNHfRPqcTE4xiBFawejcGSBpLx4fnLX
-         /Q5g==
+        d=openvpn.net; s=google; t=1797257274; x=1797862074; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
+        b=QoKIo7aZc52fLcq112eCnCsr89KtR+qOtYb8pFOq3Watb7+0ArCBUHzm6ALtkO3mdk
+         CQnFWDSY5iaDJt+G2ixeElizfOgyz9BJVu6JVWW/X3R0MA/SIG/lK8yrEvB9s6BPw7Kl
+         XZpLyZ8GG4Fbq2L0AO8msPi9UX8DVhzT090bjCswJyMNt+VrTJ6+ZDHrA8kdPRKSICX2
+         PQ4cxaq1JotjKwxp7ort5x0z1oCfqMf4pX3meDkC0F9D5Eyl8FqXVWBPZyyXXVDaH4xX
+         FfRnzYycUkj7ECJWffuXAu5DT2jTEjaqQ5E0CRv9tST0fjzoKgFnA48CoQ72TGaREdZV
+         M2jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257169; x=1797861969;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q6M8HjGx0C0vLEXKe9lCzjhljbvigd7wAm8CcX3GMdo=;
-        b=oLFwkbJ8mHcjAUyySHsaP/WWp8Y0OXBSIBnp1jEzqfy5i0y02NI22UJLa4AxA4v7ff
-         TbEgjcY4yz6RNyXA0hh+l68eAC+laDMvOgl3BDJtpBcCy9D7DTUZCTbYHWAgLWnkOyS7
-         XzaH8gcyCETHBADbAWZn0jPfHfLrzXkHt6Bo9PZQ4lIXCNFvdFXdRf3UDsuXcVJdtmX8
-         83VK8GhiaZenfGVYqsT2+8pGQra2Z/9yqGP1PEJquZXv50s+y4/KHlgCGWb5mQhFZrRJ
-         dl8GBHFjMqmkTjgEAWQIQQYnQv6XNjiVlZpe+VX+09HeuSeqJxtZBkE44ORU6A4w9N5x
-         Ep4w==
-X-Gm-Message-State: AB4q+uHPSXyj+rf/TctGAZnt4s7R0joM6zZaegllVskh8ceohJNICghw
-	zPmWmpUV3CALa9nF6OTDKNFVwPmRD4vJlmmIvtxgshviy1SVXmQchIP3dTEGHpCoR04=
-X-Gm-Gg: AZFdTZct9+RoAMjqCeWIwvVYSB/qNVMy3/79gpgSqnxwLvBVzS2zZcXenTeA4ojR4+O
-	SUYIRnNJSlYE4Q1O2rpKBalpkz2gMDSxg6r2xwXjYfP8e7uSnvAJxCG/JDmddwPBeB2o32lvnOQ
-	dIBiXgb2epbNmuLVWX5w2Nj9flsyL4XRVaL0yITtZ3/EGv8opqW5iblujdL5iG6HXf+LluCbS2V
-	pnp0dz458xOX9OHhbbXTBeOtT43ukNzn+WMNR+AeH2JsV/cV5hJH9SdVQuZcRzEXLkNe2R+0vBw
-	yoTlGSaeIwePHwG/ceXctrOBj1IXvADBlyDf8vQdTfJR2ujfpUxkhkQiDELTn/hA5+iAfD4EzEc
-	m8pyY/pZ7U9AVpRSUC0zzRIqddXZ2w2q33QMVcaesS9wZDMwQBrIfSt6A/2efQT9/J/SC6OCLun
-	dPBNCT8ud5hn5Hb2Vlxj9xtK5xftNqjHNhJMod/D9dKuFkNDc41wVwUTy6D9w0uxRKAgSeNBg1B
-	QZmdLrCUhz0bECo/ZtsYfRWvFIh+laUv1bpcpjxbQ1SstuW9s2/GdO9nBnyYMFAEOCYIKBOqNO1
-	mCDNXWYDOOVLPzr2Xa9MctSfe/ZfUMHewhoRc843oG3CvQiv0gNX3MUvXzOXzQebg4mMJWcZghz
-	ehP8QN4f/DH21f1vov+lEl2KG3xAYOnV9AqMIAke483sFNN62
-X-Received: by 2002:a05:7300:fd03:b0:386:95e7:8497 with SMTP id 5a478bee46e88-389f644dcb5mr8813900eec.28.1797257169125;
-        Mon, 14 Dec 2026 06:06:09 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76aaae1sm30870019eec.10.2026.12.14.06.06.08
+        d=1e100.net; s=20260707; t=1797257274; x=1797862074;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
+        b=aq2kYi/utX0DFHkk6DHb1X46sARV2momYIxGyn/0WQ45CqTKkZqrZxwYDqMo84u2GD
+         0zAp9VP9Tl+RY7ypHfwDBicKrv2gRNvlhvZj0hPxoHQ5FGtLFSTCpELUHJWNqqssrAZV
+         JPuQKZewLxGHlLxva04xVqbFHm+XTKqTLn3DEXV5kOnWn5/ewCyL3vNj/02nIWzt8Crb
+         EcSrMuzxVNmY1m3QeJWroE5NavNeZQfqlVpSW9Z6TniAaI/phHGrq+AvO1wG1wmKSbw3
+         WD0yrsIkXft03cxGf50uv36mxA9WZ0tsOEICtBi4k/aPQpz8KOO3htOSGgR4Wg1Al108
+         LQFg==
+X-Forwarded-Encrypted: i=1; AL+hErGbAcscZl2bl7Wo2dDwCbaLQh3X0G8Fb52Tp/kewbZHGm3/NaL7TVdhF6T+BrB+rf8mKhoEbUM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86iv+1d6q0Hzs5cTF6Xwk6217VtlNjYonY3yUdLwLhDs74j09+
+	EMdQj3xpdgSkqbBL3GnRwWiMdmhZPTcwCbBDlSSQaC68RuaGyXKoTUOK6jaCxRqkl+6DCKTWdYJ
+	hhCWICafKvnF8oj3rQ0ounEqxLhGYhoUCvGtv0Fr9X0m5vqpOXfg=
+X-Gm-Gg: AZFdTZeREg/UeteefCsQIok27uQDVU1nS4Kb4EEq0vf8KIu6tbr0n98hHviJKEngTRu
+	d5GsQNhdW91BYxPvrKeRNtQkU+Xa8GE4Xkf7md31MV3V1eAf3hSeh4pSekqawU4GL+6vo2Pe8nY
+	5JIjF9EP9mqsWW8Z0zRXlmi737QMkJtjtF3Hidu0OCBjHHjkeZISbTtkJ0NrE91l2DbJG48iFJM
+	KOkmbq44v04Ymh+QJ08T4nnywT+3X2IHRV9E7CBMN3eq0RdRaVmKaO2R71WAL6k8OKZd9XOeIgY
+	WGNPau6uGi8zqSGQGA+uEnP5DFy2YO6Ed4w6lsKW57mgbvz1k4+JtPqEj9c/UA29ubgc6ldQX+9
+	4zUiW6n2YpZ+VoYTC9rbdjJ+oDEyWyOyA5j5EMbMLf2Ls6u2G5YRZkZSe5tbLnWuPTTXpMs1nNQ
+	N6yfwPLRmvBSpqMc7b/uXEpE4ZvrPUL2ii81LQpXyldd1kIR6/WcEr/ryfDeIy9HctF9tb/ee/+
+	nFYd+Mathv92C9LuKZsxQgOyryJznNP1vd4okFb2HODHPnTSnPpjjdo3Et8DlF3TQPlM1FdjHH5
+	TPxwbItoF+BaxKC989KynWWzW3DbmFx8MTAAg4ZJuRgsSiBpqa9UiwDufGZGZssAN7cvsg36x9U
+	zOIoI4YU1Aab5Wg==
+X-Received: by 2002:a17:907:9d19:b0:c55:9198:a0db with SMTP id a640c23a62f3a-c55ed62bbfamr434530166b.0.1797257274095;
+        Mon, 14 Dec 2026 06:07:54 -0800 (PST)
+Received: from ?IPV6:2001:67c:2fbc:1:4624:8675:7d6b:bd66? ([2001:67c:2fbc:1:4624:8675:7d6b:bd66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm10685194f8f.39.2026.12.14.06.07.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 06:06:08 -0800 (PST)
-Message-ID: <06ab693c-9446-4699-a7ad-5b101cfdffbc@kernel.dk>
-Date: Mon, 14 Dec 2026 07:06:07 -0700
+        Mon, 14 Dec 2026 06:07:53 -0800 (PST)
+Message-ID: <eaf8a39f-11ae-482c-8c96-6b80b479f413@openvpn.net>
+Date: Mon, 14 Dec 2026 15:07:52 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,64 +95,85 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.1.y 0/1] io_uring fixes for 6.1-stable
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261213220318.2619562-1-axboe@kernel.dk>
- <2026121432-herald-maker-bb31@gregkh>
+Subject: Re: [PATCH net 1/4] ovpn: avoid nesting TCP transport socket locks
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, Sabrina Dubroca <sd@queasysnail.net>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Ralf Lici <ralf@mandelbit.com>,
+ stable@vger.kernel.org, Ji WANG <jiwangcdi@gmail.com>,
+ Bernhard Schmidt <berni@birkenwald.de>
+References: <20261214135827.1480856-1-antonio@openvpn.net>
+ <20261214135827.1480856-2-antonio@openvpn.net>
+ <179725692758.3294.8815172479724182781@kernel.org>
 Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <2026121432-herald-maker-bb31@gregkh>
-Content-Type: text/plain; charset=UTF-8
+From: Antonio Quartulli <antonio@openvpn.net>
+Autocrypt: addr=antonio@openvpn.net; keydata=
+ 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
+ ifS0+hzvnPVD9wXa9kdjO+0H
+Organization: OpenVPN Inc.
+In-Reply-To: <179725692758.3294.8815172479724182781@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/14/26 4:06 AM, Greg KH wrote:
-> On Sun, Dec 13, 2026 at 10:03:17PM +0000, Jens Axboe wrote:
->> Hi Greg,
->>
->> Here is 1 io_uring fix for 6.1-stable. It went to Linus in
->> io_uring-7.4-20261210, merge commit f6e920828dab ("Merge tag
->> 'io_uring-7.4-20261210' of
->> git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux").
->>
->> The patch applies on top of v6.1.194 plus queue-6.1 at stable-queue
->> commit 9b23eebc5a2d. It also applies to v6.1.194 alone.
->>
->> The patch needed no changes, it is the upstream commit as it is.
->>
->> Testing: the liburing test suite (liburing-2.16-rc1-5-g5215dc71) was run
->> in KVM guests with PROVE_LOCKING on two kernels: v6.1.194, and v6.1.194
->> plus this patch and the io_uring patches in queue-6.1, except
->> "io_uring/io-wq: apply the current cpuset to new workers", which the
->> tested tree did not have. The patched kernel fails exactly the tests
->> that v6.1.194 fails (napi-test times out; cancel-fd-userdata,
->> io-wq-unused-exit, poll, poll-mshot-wake, send-zerocopy and timestamp
->> fail), all from the test environment. No WARNING, BUG, lockdep or KASAN
->> report in dmesg on either kernel. io_uring/ builds without warnings on
->> v6.1.194 plus all of queue-6.1 plus this patch.
->>
->> CVE assessment, by the io_uring maintainer:
->>
->> Should get a CVE:
->>   1/1 io_uring/sqpoll: report an RCU Tasks quiescent state from
->>       the SQPOLL loop
->>
->> Jens Axboe (1):
->>   io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL
->>     loop
->>
->>  io_uring/sqpoll.c | 6 ++++++
->>  1 file changed, 6 insertions(+)
->>
->> -- 
->> 2.55.0
->>
->>
+On 14/12/2026 15:02, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
 > 
-> All patch queues now applied, thanks!
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>   - How the issue was discovered, e.g. hit in production, hit during
+>     development, syzbot report, manual code inspection, LLM or static
+>     analysis tool scan.
+> 
+>   - Whether the issue was actually triggered, or is only theoretical
+>     (e.g. found by LLM and not proven at runtime). If it was triggered
+>     please include the symptoms, like the stack trace or kernel messages.
 
-Thanks Greg!
+As mentioned in the cover letter, patch 1 was discovered by a user and 
+reported to us.
+
+Patch 2, 3 and 4 were pre-existing Sashiko's finding that we confirmed 
+and reproduced locally.
+
+Regards,
+
+
 
 -- 
-Jens Axboe
+Antonio Quartulli
+OpenVPN Inc.
 
