@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269841;
-	b=EtWEcsgibp3RQXOYu2bftdZL0SgYpjBGxarioxor94f9o4tWO7vJA0T4VL3oYG7hElJc
-	 A8iqgU5FBZraPi9MuTdgTGumnHfhMdb/y8I1LM48ETxYiqwso24LmjFBMwfqjTrYKJDHL
-	 sPlRSsCQjylZXqLh9zqbedEq6JXS+7fH7e8vhv8OZ2StYn8RF5HFyiWWfqiCCo1qHzf87
-	 WdqQYJwtH56m1Y8eC6Yn7DXOhD7A8F7qKgE4fD2ULeWp0hafi+h4I6h0ldecAFN+VriMP
-	 iS+/pv7+neLagwySMHjHG69qrHWgfW1/XkcNtbhYJ0N1Z4x2s0ppzi+4G6Wo4bbjtxQ==
+	t=1797269937;
+	b=c2ks9vlikWYVvFlzsaD9RlDadbvoWddXxC+CWZBe5A+iLPUu40FtNHNdImFNnPx+oudL
+	 LmAPnPkeIQfNrAFksI6x9kIPdoDa8psBJ77Zt03G2jmftTDl3tJR2Z6ktZxbB4JYzw+9u
+	 JolYQAv5nBxfKFIMzuBamnDYGJemqXqao1wjrPwQQVz2b4yKfbBG/XuTZ421Q6rJpuXvp
+	 bwMw7VTJKIm+0bTAEtZVdXu9BvWSnf2BvUAumVskl30k91P+SuZwUEUbKm2JQmzSwDIcd
+	 yvdY5zubUuZPT0+XlFks9MXSXAZTGC+6htRQawDIu+IIGjpJzgBHO3P2uYZeMMof6lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269937;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
+	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nk8+GsegqTcZyx81p+XRfinU/djKU3xboCRn8h7YdFQ=;
-	b=V35u7k9sE0xp2YL+EniCUP3nkyazUU+fTYHnDO636QDOdUgVTxpJV85C6xR0bP7XpPiK
-	 ar796kFrIzBgoaH2hIboZlKu4wAoEis6CGtXsiH9W70jhM/VOVcTUQbzr/PlqvvMEGJFr
-	 scWoWjYuJwfgk3U15bD+aj0KrXz2UzX+3+jGS7NjKiUUEIY5mPL1wVvMdeeyEwiHwpXQa
-	 c/V2zCNrC0P4at+1B97rTqIReNxCzgDaTBbYmfacW2S6OfA6qElt194Wge8gM5EyX6a/F
-	 t0NejWteYg7FFo2H3qvsVLasiIIQLLiaECNhoPPXGyGXgJx6ZYbwmXnoq9T+Gh3i3kQ==
+	bh=MQCfRtdZhFy9aYPCPedrKlGf+rVdrzd39cDq1Pkqo9M=;
+	b=DCmUchlEWsQLE5KJQPXmYFCSPVLIG7LM90dZ2C1C+NFK/hmHY5+QOLtZd+iMl5Zw2MMW
+	 Skv+sxfffGguzCyJtSklC2rHDaVeTG/k/CNWkF/gIacMkn5kZEH/hQZ2zF9cBSWEuVmS2
+	 pJc9+FQ+4OgRTIyT5LSFZYi85J48bN4upxDlhTjuMlqL2BNvWoupSo3e/Sdj2VlHe6mZK
+	 24E+RoNjts83qrkMloCfaMzuk4Y5cVP8rl5kBAV86gujP48LLL2hjNw6yWgqc7kc7+fLH
+	 JVoV0QaKdR8jZwQvjK69GjSthuYnwC1TahB/D0RuEstPzyE92/3SNjL1DgSp2/nCFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvSaiC5Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2btiwdb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F084D606A31D;
-	Mon, 14 Dec 2026 17:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BFD606A31D;
+	Mon, 14 Dec 2026 17:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvSaiC5Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D73F1F00936;
-	Mon, 14 Dec 2026 17:37:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2btiwdb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE4E1F00936;
+	Mon, 14 Dec 2026 17:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269840;
-	bh=nk8+GsegqTcZyx81p+XRfinU/djKU3xboCRn8h7YdFQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=DvSaiC5QKXX/rxIZfXWToc1D+J4LK4Es/lEiZVtPB6heyZt6rL+jQuuBjJHceie6U
-	 F5KLaSO02QPoyj4wH2w9LU6lPux2+wGOv3T1MuWXAdsggZ/joNhQ7X0fXVQKhWZ8qf
-	 7+ZRZO9Zec5MNSSBGp/6wtheXXcF033iWDU78bojRcwnHwxzP7VV8J0UBV3un2WeAV
-	 fg0n4jw3Cn4ulwHh1gL2vJncKkLgSFixeiZzuLIPjgTsSQz6l1C2n4DCSnU0zPYv9G
-	 vmRAT6q5+jVDAMH2hGFhcJ6jlBXZQGBDLXy/0dUeSuNIrEhco3Ws5d92Sx2foFEDct
-	 rTV9Dk1SEZL+w==
-Date: Mon, 14 Dec 2026 11:37:19 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Yang Siyuan <hsyysy@163.com>
-Subject: Re: [PATCH 1/1] PCI: Restore resource when firmware address is
- outside bridge windows
-Message-ID: <20261214173719.GA2471756@bhelgaas>
+	s=k20260515; t=1797269936;
+	bh=MQCfRtdZhFy9aYPCPedrKlGf+rVdrzd39cDq1Pkqo9M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=D2btiwdb+DxUtSIYihvnh5oSLKrvvFgMcnhXLPdTDwjlADci5Qoe5zJeT+SMM44XZ
+	 ZPPkE4UapZNZIkgawjUUl+jgi5Z1GxOOrUJmUxmu6HcgujaZ0hoR9epdL0p0RRgKNn
+	 GKZRDB81pemXc9WJmKPEVSuUXhMFge+CfgLvRV/rSc/2FJwUS9z/Y7tmb8wtC9EswJ
+	 370z7l3JzQPkOUFeg+svy7AIXLQ+A0H493uGAiAh9e+sqrnh0+ZvoFsyTGN28PbN0H
+	 qUcWIyaj1QiaPYURo9Rd2VnLuAgDITTyA7UcTYHQNpTQFo+rD8p+qD3fEUztMiUaNJ
+	 63xAL9NkQ3Lqw==
+Date: Mon, 14 Dec 2026 17:38:51 +0000
+From: Lee Jones <lee@kernel.org>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
+ teardown under data->lock
+Message-ID: <20261214173851.GQ4353@kernel.org>
+References: <20261213170910.3500930-1-lee@kernel.org>
+ <20261213170910.3500930-5-lee@kernel.org>
+ <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,82 +64,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209235848.2707-1-ilpo.jarvinen@linux.intel.com>
+In-Reply-To: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
 
-On Thu, Dec 10, 2026 at 01:58:47AM +0200, Ilpo Järvinen wrote:
-> pci_revert_fw_address() moves the resource to the firmware address and
-> clears IORESOURCE_UNSET before looking for a parent resource. When the
-> device is behind a bridge and no bridge window contains the firmware
-> address, it returns -ENXIO and leaves the resource at the firmware
-> address without IORESOURCE_UNSET, although nothing was assigned. Only
-> the conflict path restores the resource.
-> 
-> Restore the original range and IORESOURCE_UNSET on both failure paths.
-> 
-> Fixes: 0e3281839742 ("PCI: Sanitise firmware BAR assignments behind a PCI-PCI bridge")
-> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Cc: stable@vger.kernel.org
+On Mon, 14 Dec 2026, Srinivas Pandruvada wrote:
 
-Applied to pci/resource for v7.5, thank you!
+> On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
+> > sensor_hub_input_attr_read_values() and
+> > sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
+> > data->lock, sleep in wait_for_completion_interruptible_timeout(), and
+> > then clear hsdev->pending.status and consume or free
+> > hsdev->pending.raw_data without acquiring data->lock.� When a wait is
+> > interrupted by a signal or times out while sensor_hub_raw_event()
+> > holds
+> > the same spinlock, sensor_hub_raw_event() can memcpy() into the
+> > caller's popped stack buffer in sensor_hub_input_attr_read_values()
+> > or
+> > race with kfree() and leak kmemdup() allocations in
+> > sensor_hub_input_attr_get_raw_value().
+> > 
+> > Hold data->lock when clearing hsdev->pending.status and detaching
+> > hsdev->pending.raw_data in both helpers, and clear
+> > hsdev->pending.status in sensor_hub_raw_event() when completing the
+> > request so only the first matching report is consumed.
+> > 
+> > Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+> > Fixes: f784fcea4506 ("HID: sensor-hub: Add
+> > sensor_hub_input_attr_read_values() for multi-byte reads")
+> > Closes:
+> > https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> 
+> I already Acked this patch before. I think this is simple rebase.
 
-> ---
-> 
-> Cc: Yang Siyuan <hsyysy@163.com>
-> 
->  drivers/pci/setup-res.c | 19 +++++++++++++------
->  1 file changed, 13 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index 376f09630a4a..0aed0cdca1af 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -206,6 +206,7 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
->  	struct resource *root, *conflict;
->  	resource_size_t fw_addr, start, end;
->  	const char *res_name = pci_resource_name(dev, resno);
-> +	int ret;
->  
->  	fw_addr = pcibios_retrieve_fw_addr(dev, resno);
->  	if (!fw_addr)
-> @@ -222,8 +223,10 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
->  		 * If dev is behind a bridge, accesses will only reach it
->  		 * if res is inside the relevant bridge window.
->  		 */
-> -		if (pci_upstream_bridge(dev))
-> -			return -ENXIO;
-> +		if (pci_upstream_bridge(dev)) {
-> +			ret = -ENXIO;
-> +			goto restore;
-> +		}
->  
->  		/*
->  		 * On the root bus, assume the host bridge will forward
-> @@ -240,12 +243,16 @@ static int pci_revert_fw_address(struct resource *res, struct pci_dev *dev,
->  	if (conflict) {
->  		pci_info(dev, "%s %pR: conflicts with %s %pR\n", res_name, res,
->  			 conflict->name, conflict);
-> -		res->start = start;
-> -		res->end = end;
-> -		res->flags |= IORESOURCE_UNSET;
-> -		return -EBUSY;
-> +		ret = -EBUSY;
-> +		goto restore;
->  	}
->  	return 0;
-> +
-> +restore:
-> +	res->start = start;
-> +	res->end = end;
-> +	res->flags |= IORESOURCE_UNSET;
-> +	return ret;
->  }
->  
->  resource_size_t pci_resource_alignment(const struct pci_dev *dev,
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> -- 
-> 2.47.3
-> 
+Yes, I dropped the ball in a few places in the regard.
+
+b4 should apply them by itself.
+
+If not, I'd be happy to [RESEND] with them applied.
+
+-- 
+Lee Jones
