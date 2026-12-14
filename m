@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266986;
-	b=Os5Ud6CP4UvN2a39n3BVvb3CADgnIo1FVsHoOj8NiyzOARLGg0wYSg0t0gqmmkppEk1H
-	 LkYF+boGS+L0/FD/lm3mrm/I+O7cCkCml53bT+oWtlYtip1eXEV38sxmoGmu08z6ZzGp2
-	 cVmoPrw8JKwvy4BwQNbEmjeFebhQeNOFwCHNSpsYbnm4sO4BhnqeOTiomKpEL8jg0xM/p
-	 xAdKUB5AO1ICaFqtlSmkuXmkgeb/Z5ZGb4hzqZYhACNgnUHUyy3QUiXjEmwQYhkmj9Q1C
-	 +So6aSwQ1+tTHT9U3q/7iVXJck9QM72K6oO/ag7gGPzqZGlcoZ0y+r3TBEAm/3czAww==
+	t=1797267024;
+	b=Li/s9+xvtFegthMp4e1HW8d0tLVFGfHn4Da8g3wxu65NeJrqFwRjrzMj51Nx4wPK4ldD
+	 t2WryHVBVTOGQ7YhHIi0MVmWEBzxmK83EYcmwAV6ecxzDJOUhmCm3BsI1f6HlUiG0fQaF
+	 UMzayOzyb5cZkN4iGOwLs3XdU1Cj/I87WtZ9I1GmBmYGD6zOEiGftHPEATcAWwq1LGqdM
+	 SLpMpT5R5uVRFjXNrFR4gbkAwz4wZJSyS0X0DC86ds+mJgV90Aoc+Y2+1Hr041Hv3z4im
+	 gLXOHY8ksVmdoeEXHydRDUmXPew/WrjBj/ic7LsNIWbJJ7BPlTWQamixEL8INlFeRXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266986;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N9iQjYPJUCbQYMzELIu2dHoatQfaJn+gBhsKqgeck18=;
-	b=3aMGa9XnkVuzSDXhYu03l20X+2FAzaTkuvhHNBfC3KMiaP2vNebo6kg3QaBZQ7hfAqxA
-	 apbuWM1KfYskuQGO5A17RJ0vLfJ5joUPjDw/dO/stfR9zqyP5pbzw4q0uaPkhU+Mbklbb
-	 oM3r+8WJd9vo8F3d25ONV3r4BxOue3wFH/wCEW8YgdjI819IbkU/4dKvXp0MzcwcVBhGE
-	 9zU1armT0cL0ifr/PQdCtvm2dM6n/aCq6pGjOlsGpgFFFejd+/L+2mS7nDw87a2TGoiBm
-	 RJgBE6aYdhaafsl19V41Cr3iiUoZcHHVu0rSD3hP0A8yQEhn5xKiWi5oTqZi+geeGjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267024;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
+	b=GxU82jxa+ExmPtsdvIM6cP0/9dMp+INd1PnxixrOp+0fCp0MqpkgMi62/+UhBWqyAEk9
+	 XKQRoXUgXSCAFSK//Xrlvf4HxHkxxg88ipPr6SoN8+S9QZpn3RK9EeSKYIsVRGA1bkhrs
+	 Cq16pZ/S4aDyTF+AesXN1nbSZMjx1i5BO/g9jWROXfdDt8jnqJo2SlBukKLVF3eSykS6C
+	 ttwx1rHGQONwXMcHu2zH+iIPXFsF3iHLHjUDSBaqK4J5PnwDvSv0zebkWvhoE3V/0hQ0Y
+	 KF8zgEn7IriJfIsWBSZM33x2TxrK/qmO8nj8d/zDrjr2sqBWQpjVScbt92FTlOsxGhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2HCv9RY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3708F606A33E;
-	Mon, 14 Dec 2026 16:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 867F9606A33E;
+	Mon, 14 Dec 2026 16:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2HCv9RY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894A1F01572;
-	Mon, 14 Dec 2026 16:49:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F59nLQm7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADE81F00936;
+	Mon, 14 Dec 2026 16:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266985;
-	bh=N9iQjYPJUCbQYMzELIu2dHoatQfaJn+gBhsKqgeck18=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d2HCv9RY3RS50730mVo4E/3EwHDbDmhQxcKN5JFK0ISokTmzMbEz0i53kulOtUWZY
-	 OX1boUI/Tu6/ozy8kxdjbk6lbPjKJq5wTVumNxGYoLRMj9xuIXj2gpQTzuCfP8e3Fa
-	 dpIeFpB5eHY7bBvUZI7JmBXglMKB+k1pNnT0Bb2U7+h23JHTu0Vzxw1ennazZAyhrD
-	 KFc932pQKgHBURQ2DZTMeveGgtozUZn9dzhpziw/ZjRx7oyZqBYdt4YO+d45ju7m0F
-	 aWMJrssPcVpmqLBWntoY3tTzlVLJy/nD0XkQAMV0hAkKWWH4M/pDchL5wdNOBwlVKZ
-	 7CKg8g61Kd+hQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xd9F9-0000000Bs0t-3CcX;
-	Mon, 14 Dec 2026 17:49:43 +0100
-Date: Mon, 14 Dec 2026 17:49:43 +0100
-From: Johan Hovold <johan@kernel.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] USB: serial: mos7840: fix use-after-free in write path
-Message-ID: <ayAeJ9yVcn1ohAzq@hovoldconsulting.com>
-References: <20261204162226.17678-1-25031212351@stu.xidian.edu.cn>
+	s=k20260515; t=1797267024;
+	bh=R7NWDoHaWS8lVfyfFfmJ81cQm/fdrzQrM8N+pjl+wA4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=F59nLQm7ak89zYcc1TbmgmcNPfpXxGllfUPND83mmU3UaetIn9tYU/iSVEbxsLEqk
+	 Sa7t3T/tnNvM71q9mr4dFZTW6WryQgxMZhvoLe+H9VbyY8Olz+0bcDnFRTKI0D0/QR
+	 Mp22BB+DU53aBjOllwv46RHbbgUVUB+/rQW4/34OUAJLA2fWMeiJ697sjZVvThdKGQ
+	 cM6lELu5UgZWyNgMN0s4Kbb472Vt0wVnuP/D6CQVggObpndM86jjAHUVm3wdLd7+HF
+	 a+pSGNB5KbxhUNiiJu3fFnFTQgfInBCCt/PfoyfZbioPcjOWYpTqHfrpVgMD/WE/6o
+	 sYVskuLVET3Lw==
+Message-ID: <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
+Date: Mon, 14 Dec 2026 17:50:16 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,35 +51,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204162226.17678-1-25031212351@stu.xidian.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
+ before filling private shmem PTEs
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-3-ryan.roberts@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214164156.176202-3-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 12:22:26AM +0800, YuanZhe Liu wrote:
-> The write URB pool is allocated at open() and freed at close(), but the
-> TTY line discipline can still invoke the driver write() callback after
-> close() has returned.  tty_release() calls the driver close() before it
-> cancels the flip-buffer work, so a port that is still processing
-> received data can flush pending echo characters to the driver and
-> dereference the freed URBs.
+On 12/14/26 17:41, Ryan Roberts wrote:
+> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
+> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
+> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
+> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
+> zero page. Neither operation needs the old shmem folio's lock, so either
+> can complete before reclaim flushes the old translation.
 > 
-> A KASAN slab-use-after-free was observed in mos7840_write() while
-> reading the transfer buffer of a freed urb, followed by an "urb
-> submitted while active" warning when the same freed urb was resubmitted.
+> On x86 and arm64, a thread can therefore read the old shmem data even
+> after the ioctl has returned and another thread sees the new contents.
+> On arm64, installing the replacement PTE before the old translation has
+> been invalidated can also violate break-before-make requirements.
 > 
-> Give the write URB pool the same lifetime as the port instead: allocate
-> it at port probe and free it at port removal, after the URBs have been
-> killed.  This matches how usb-serial core manages its own read and write
-> URBs and makes the write callback safe against a racing close().
+> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
+> =======================  =======================  ======================
+>                                                   Cache VA -> A (RO).
+> Clear the PTE for A.
+> Batch the TLB flush.
+> Drop the PTL.
+>                          UFFDIO_COPY takes PTL.
+>                          Find the PTE empty.
+>                          Install VA -> B.
+>                          Drop PTL and return.
+>                                                   Load VA through the
+>                                                   cached mapping to A.
 
-This isn't the right fix either as I/O must not be started after the
-port has been shut down.
+I think I argued somewhere already why we don't really care about it, and why i
+skipped this (and more similar things, like during UFFDIO_MOVE). In short:
+that's not how UFFD is used. UFFD users either zap or never fault in in the
+first place.
 
-> The issue was found by exercising the driver with a virtual USB device
-> during automated testing.  The change has only been compile tested; no
-> physical device was available for runtime testing.
+Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
 
-Don't send untested patches for things like this. If you found this
-during fuzzing you are able to test it as well.
+So I don't think we have to worry about this in the context of this series.
 
-Johan
+-- 
+Cheers,
+
+David
