@@ -1,90 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257276;
-	b=olEAZ19oli8uNcqE9R9dmaDH7UMmB7RXLHGtlZ+YLzehf4gQGApV6jaTN04DoqT2ixCy
-	 NCP1dm2bzRWx5zcgSs+fzIvEV2uR+xthczmrbZjShveq0ZkiatE3fGGZ0lziwzwL4znYd
-	 WHkBR+RCQ0zpjxZNOV9Lr4B9oZnTlHNw62JsvS9EAD5B8MMA0YvIdcKYTqXGu0fHixud8
-	 RCoqFVuRUwuOuF8R/5Mi8ou7PNpij341iAnLn2ys+BeDeujj7FE4HZ75JR4qdmWXphlzS
-	 FxN4bq5MbakiDLIHYM0Sbuak8bXjzFhbtxwtdRaROLOJjviXJaNUTom1IyPgVhysZLA==
+	t=1797257445;
+	b=3ULZ7bztb5g7UgNfqIWkNjYy9v8XZlFXTbiKIKqSeumBbM9T6BRpNNmVWmx+lRJ/6EQ8
+	 DTEqLFdKRkj4hAHFL0843R2CNWjxjmQBHqx9uri+6WxvVGEMc3g4Egey8MNdXsNp63unc
+	 FHpvxIGejsoqRxqJ0o4oXD9Y1KzoZiVVCeIE+2IpvPx6fBRjK29+Ocm4dfWxT4KErjkCP
+	 ruhfSXB/j0SQn4UBijp1C2ZgYqHLK4uqYBClwH2n2hFUUP7yoSs3BB38AYyiZU0dXMxw7
+	 DF1wIL8QdB56dUze+iyeINNYyY2DVibdsYhmjMsSSpnRLTmV0NscHgx+2lF1BsF6ARA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
-	b=VyPf7uydxuYz0vlvPuOFg9S2I2p5cOPbunLcJKla6T3C76i9skYbfLO65ouj3xFr9vMG
-	 0zkdgEHANtSlI5/AE7nUw/3lsiHpH5YXwQVNi4jVz1EjOojrw5Z8RLJJ9gqgfD8SXxsaY
-	 wIZ5vMPDA2c/6GkFn175WjViIow18Ou1Vkxrvy53wc/TiTATQP9cZ4EW5bd+VWhZziurp
-	 yF+Rlb58JQahslIXw5yD5sZ3qtbUMpqWDaK6HRN2p53CRHlPj3PPdJZPCB2p9nyaPuv8j
-	 IYtlsrfi+JjN8ZdOzGAA6TQiOPMYgSRWSMa3gEqkOgEfqzfWbet+c4UYzN42W1uzNfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257445;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=32CoLgibyAzIehyoMxjpqu5VaMk6NsrIR+RHwWwLkU0=;
+	b=XGF0V7cAbbtgfEAbR/6Qgi3Hcme1hr3AFRNJK3RDu6otasWw/9oB/byeaCscdK4g6Mfe
+	 HvbfrBZSte3ib3mtsUv2LJk56cHDqMgg5E4hZo+aOmDR0fNwH3oO4YMB7+Z0QsbWY4vCT
+	 BuETMoHZOiRZ+5Y67WHKzbJxdQygDPGuGOEeM5Je8N2iBtUrrpuy0XHPOXqONHu02r4tR
+	 MpInL8rUna0JpEkvIWJKncdkqkeLPwbOgtRqraoXTjhJDK28zsAJAvzx2vMczZZeZ26d6
+	 hgxI8Mh/dHIGbjdKQTy9fH80F4/ptMwj2ZxWLebcvyMrc9TwtxYsu1PTyHVxtx28hvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvpn.net;
-	spf=pass smtp.mailfrom=openvpn.com;
-	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=QoKIo7aZ;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rIRGUhnK;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B89606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DDB606A31D;
+	Mon, 14 Dec 2026 14:10:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DDB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=QoKIo7aZ
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so556052966b.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:07:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvpn.net; s=google; t=1797257274; x=1797862074; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
-        b=QoKIo7aZc52fLcq112eCnCsr89KtR+qOtYb8pFOq3Watb7+0ArCBUHzm6ALtkO3mdk
-         CQnFWDSY5iaDJt+G2ixeElizfOgyz9BJVu6JVWW/X3R0MA/SIG/lK8yrEvB9s6BPw7Kl
-         XZpLyZ8GG4Fbq2L0AO8msPi9UX8DVhzT090bjCswJyMNt+VrTJ6+ZDHrA8kdPRKSICX2
-         PQ4cxaq1JotjKwxp7ort5x0z1oCfqMf4pX3meDkC0F9D5Eyl8FqXVWBPZyyXXVDaH4xX
-         FfRnzYycUkj7ECJWffuXAu5DT2jTEjaqQ5E0CRv9tST0fjzoKgFnA48CoQ72TGaREdZV
-         M2jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797257274; x=1797862074;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9z4eT4aX2MrrCUgv5G+1hzNztaterFGnhDym+bkN+Lw=;
-        b=aq2kYi/utX0DFHkk6DHb1X46sARV2momYIxGyn/0WQ45CqTKkZqrZxwYDqMo84u2GD
-         0zAp9VP9Tl+RY7ypHfwDBicKrv2gRNvlhvZj0hPxoHQ5FGtLFSTCpELUHJWNqqssrAZV
-         JPuQKZewLxGHlLxva04xVqbFHm+XTKqTLn3DEXV5kOnWn5/ewCyL3vNj/02nIWzt8Crb
-         EcSrMuzxVNmY1m3QeJWroE5NavNeZQfqlVpSW9Z6TniAaI/phHGrq+AvO1wG1wmKSbw3
-         WD0yrsIkXft03cxGf50uv36mxA9WZ0tsOEICtBi4k/aPQpz8KOO3htOSGgR4Wg1Al108
-         LQFg==
-X-Forwarded-Encrypted: i=1; AL+hErGbAcscZl2bl7Wo2dDwCbaLQh3X0G8Fb52Tp/kewbZHGm3/NaL7TVdhF6T+BrB+rf8mKhoEbUM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86iv+1d6q0Hzs5cTF6Xwk6217VtlNjYonY3yUdLwLhDs74j09+
-	EMdQj3xpdgSkqbBL3GnRwWiMdmhZPTcwCbBDlSSQaC68RuaGyXKoTUOK6jaCxRqkl+6DCKTWdYJ
-	hhCWICafKvnF8oj3rQ0ounEqxLhGYhoUCvGtv0Fr9X0m5vqpOXfg=
-X-Gm-Gg: AZFdTZeREg/UeteefCsQIok27uQDVU1nS4Kb4EEq0vf8KIu6tbr0n98hHviJKEngTRu
-	d5GsQNhdW91BYxPvrKeRNtQkU+Xa8GE4Xkf7md31MV3V1eAf3hSeh4pSekqawU4GL+6vo2Pe8nY
-	5JIjF9EP9mqsWW8Z0zRXlmi737QMkJtjtF3Hidu0OCBjHHjkeZISbTtkJ0NrE91l2DbJG48iFJM
-	KOkmbq44v04Ymh+QJ08T4nnywT+3X2IHRV9E7CBMN3eq0RdRaVmKaO2R71WAL6k8OKZd9XOeIgY
-	WGNPau6uGi8zqSGQGA+uEnP5DFy2YO6Ed4w6lsKW57mgbvz1k4+JtPqEj9c/UA29ubgc6ldQX+9
-	4zUiW6n2YpZ+VoYTC9rbdjJ+oDEyWyOyA5j5EMbMLf2Ls6u2G5YRZkZSe5tbLnWuPTTXpMs1nNQ
-	N6yfwPLRmvBSpqMc7b/uXEpE4ZvrPUL2ii81LQpXyldd1kIR6/WcEr/ryfDeIy9HctF9tb/ee/+
-	nFYd+Mathv92C9LuKZsxQgOyryJznNP1vd4okFb2HODHPnTSnPpjjdo3Et8DlF3TQPlM1FdjHH5
-	TPxwbItoF+BaxKC989KynWWzW3DbmFx8MTAAg4ZJuRgsSiBpqa9UiwDufGZGZssAN7cvsg36x9U
-	zOIoI4YU1Aab5Wg==
-X-Received: by 2002:a17:907:9d19:b0:c55:9198:a0db with SMTP id a640c23a62f3a-c55ed62bbfamr434530166b.0.1797257274095;
-        Mon, 14 Dec 2026 06:07:54 -0800 (PST)
-Received: from ?IPV6:2001:67c:2fbc:1:4624:8675:7d6b:bd66? ([2001:67c:2fbc:1:4624:8675:7d6b:bd66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm10685194f8f.39.2026.12.14.06.07.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 06:07:53 -0800 (PST)
-Message-ID: <eaf8a39f-11ae-482c-8c96-6b80b479f413@openvpn.net>
-Date: Mon, 14 Dec 2026 15:07:52 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rIRGUhnK
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEE0OMN540906;
+	Mon, 14 Dec 2026 14:10:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=32CoLg
+	ibyAzIehyoMxjpqu5VaMk6NsrIR+RHwWwLkU0=; b=rIRGUhnKJUWQwegftKfkvJ
+	Fyq3uPQ9LuRrv6FkPlw5g9btt/qkk7YqifFrrun0hYzl0gfUSVLULe0vm5mX53jI
+	pOrGH8HtoXpxR2CKJichyhTiKs/shEkEAkYHpSu56mI9kjkCrESMUsZoPLOIlh6p
+	uM8cxac6g2BQIMaohhK8WesuH8CTfW0ZmCWFfsDYiuoTmsLwvokJ32cn39fglSld
+	cy7gEKBgkKkrVmiyTdrUINV4qwsyF0LRigmOZzonr4XvrRSBSEaJZQZ2Nj9rP/sb
+	mY1sztx3+OjuZZl9gNLDZOmF1rIhDMZQ5yDbs5t3BIwcomAgwN3VWiHFUyjjUpWA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfh3t4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 14:10:43 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDnPfB244675;
+	Mon, 14 Dec 2026 14:10:43 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvd89j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 14:10:43 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEEAgv024707792
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 14:10:42 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1417E58060;
+	Mon, 14 Dec 2026 14:10:42 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4AE315803F;
+	Mon, 14 Dec 2026 14:10:41 +0000 (GMT)
+Received: from [9.61.99.47] (unknown [9.61.99.47])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 14:10:41 +0000 (GMT)
+Message-ID: <4cfa261f-e8ee-4805-ac5c-5d8a871d2264@linux.ibm.com>
+Date: Mon, 14 Dec 2026 09:10:40 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,85 +86,177 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/4] ovpn: avoid nesting TCP transport socket locks
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, Sabrina Dubroca <sd@queasysnail.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Ralf Lici <ralf@mandelbit.com>,
- stable@vger.kernel.org, Ji WANG <jiwangcdi@gmail.com>,
- Bernhard Schmidt <berni@birkenwald.de>
-References: <20261214135827.1480856-1-antonio@openvpn.net>
- <20261214135827.1480856-2-antonio@openvpn.net>
- <179725692758.3294.8815172479724182781@kernel.org>
+Subject: Re: [PATCH v3 3/7] s390/vfio-ap: bound the wait for queue reset
+ verification
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-4-jjherne@linux.ibm.com>
 Content-Language: en-US
-From: Antonio Quartulli <antonio@openvpn.net>
-Autocrypt: addr=antonio@openvpn.net; keydata=
- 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
- ifS0+hzvnPVD9wXa9kdjO+0H
-Organization: OpenVPN Inc.
-In-Reply-To: <179725692758.3294.8815172479724182781@kernel.org>
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261211183954.526982-4-jjherne@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: pBLWCI6zxtsZYuuCykO1okr4T0VZRNis
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1NSBTYWx0ZWRfXwN+y03xLVs5p
+ ktP1mPzyXDZhzrkBeUEx1SDYQsAAJKqwYUIsktpGbmW1lsYakKasFkyzIo+dRUea9X9Ph1huGGC
+ dcfMPndKb2rVlzqfBbpGFL+kBkcQ7NM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1NSBTYWx0ZWRfX+AeH48avCkLV
+ 19eo05dOU6eZfBvg+/nMHzAati6JugZp5QRUR9aDc6o9b/oVPJdMFMzS5ClSHNjT01DuQIr2oXg
+ Q7PLdb2TXhbXnguUNGgh+OyewHSWQnh1Nga5eUtfzZa+BEqksQ4q4+8uU/ZV6IotvuY1YOEHFFu
+ d2aXV1w/oELcN5iqOjWpKjU29WZM62DeH8eOjKWhmlQCF92oyp33DIKbKYL3d6UC07WXErgTkup
+ ZowtxnyqyDbHO2+wNkUrXLNMZAXyCUzCOJSNP8Edy8kNLs9wIUqPjmhEqX9lbZULoK0MHLGHswB
+ i0UwOIbbM/WAwAn/71gFk62c17opq+p1xwJwDWjhka6gPUIoQY6Wgmthm3QMJPC9ZfmqFVL7xkq
+ EbIE3rZCom69Dv6mpeI8dWGe5ahKI9Ug+YAhJoES23gah1V/XirYUallT+hT+awzOV9Hekzg52i
+ dpCapJ7Bpled+93N4pw==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b1ff8e3 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=NDCxoVt-CMrSplM5fGIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: pBLWCI6zxtsZYuuCykO1okr4T0VZRNis
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140055
 
-On 14/12/2026 15:02, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
+
+
+On 12/11/26 1:39 PM, Jason J. Herne wrote:
+> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+> reset to complete") removed the time limit, because the architecture
+> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
+> AQIC resources could let a still-active queue write to a reused NIB page.
 > 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
+> That left the loop with no exit if the reset never completes. This can
+> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+> when the ZAPQ is repeatedly rejected with reset-in-progress or
+> state-change-in-progress (or the queue keeps reporting an asynchronous
+> association failure) and is reissued on every pass. The work item then
+> spins forever, and anything that flushes it, such as
+> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+> forever with it.
 > 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
+> Give up after 2 seconds. A timeout does not confirm the queue was
+> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+> rather than risk a write to memory that has been reused.
+> Record the last TAPQ status in q->reset_status, substituting
+> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+> considered passable and the reset callers report -EIO.
 > 
->   - Whether the issue was actually triggered, or is only theoretical
->     (e.g. found by LLM and not proven at runtime). If it was triggered
->     please include the symptoms, like the stack trace or kernel messages.
+> This keeps the original safety property (never free resources for a queue
+> whose reset is unconfirmed) while removing the hang.
+> 
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 46 +++++++++++++++++++++++--------
+>   1 file changed, 34 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index dfb3928d4dc2..14c2d630d593 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -31,6 +31,7 @@
+>   #define AP_QUEUE_IN_USE "in use"
+>   
+>   #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
+> +#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
+>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+> @@ -2002,6 +2003,30 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   			vfio_ap_free_aqic_resources(q);
+>   			return;
+>   		}
+> +		if (ret == 0 &&
+> +		    q->reset_status.response_code != AP_RESPONSE_RESET_IN_PROGRESS &&
+> +		    q->reset_status.response_code != AP_RESPONSE_BUSY &&
+> +		    q->reset_status.response_code != AP_RESPONSE_STATE_CHANGE_IN_PROGRESS) {
+> +			/* Tapq rc is 0, and the last zapq was accepted. */
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> +				vfio_ap_free_aqic_resources(q);
+> +			return;
+> +		}
+> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+> +			/*
+> +			 * Reset timed out. The queue could still be active so
+> +			 * leak AQIC resources rather than risk wild DMA write.
+> +			 */
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +					    AP_QID_CARD(q->apqn),
+> +					    AP_QID_QUEUE(q->apqn));
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (!q->reset_status.response_code)
+> +				/* Record BUSY status so queue is not passable. */
+> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			return;
+> +		}
+>   		if (ret == -EBUSY) {
+>   			pr_notice_ratelimited(WAIT_MSG, elapsed,
+>   					      AP_QID_CARD(q->apqn),
+> @@ -2009,19 +2034,16 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   					      status.response_code,
+>   					      status.queue_empty,
+>   					      status.irq_enabled);
+> -		} else {
+> -			if (q->reset_status.response_code == AP_RESPONSE_RESET_IN_PROGRESS ||
+> -			    q->reset_status.response_code == AP_RESPONSE_BUSY ||
+> -			    q->reset_status.response_code == AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
+> -			    ret == -EAGAIN) {
+> -				status = ap_zapq(q->apqn, 0);
+> -				memcpy(&q->reset_status, &status, sizeof(status));
+> -				continue;
+> -			}
+> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> -			break;
+> +			continue;
+>   		}
+> +
+> +		/*
+> +		 * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected.
+> +		 * Because ret is now 0, that means whatever condition was
+> +		 * blocking our last zapq has cleared, and we're free to try again.
 
-As mentioned in the cover letter, patch 1 was discovered by a user and 
-reported to us.
+I had to spend a little time thinking about this to understand how/why
+we ended up here. The reason is because the previous (original?) ZAPQ
+was rejected due to the queue being busy processing another reset (could
+have been a RAPQ so another reset is necessary), busy with something
+else or because an async response code needs to be cleared (-EAGAIN).
+Maybe something like this?
 
-Patch 2, 3 and 4 were pre-existing Sashiko's finding that we confirmed 
-and reproduced locally.
+"ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected because
+  the queue was busy and is now available."
 
-Regards,
+or
 
+"The previous ZAPQ was rejected with an asynchronous response code
+  that needs to be cleared or because the queue was busy an is now
+  available"
 
+or
 
--- 
-Antonio Quartulli
-OpenVPN Inc.
+Whatever you feel is more descriptive of why the ZAPQ is necessary here.
+
+Other than that:
+Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+
+> +		 */
+> +		status = ap_zapq(q->apqn, 0);
+> +		memcpy(&q->reset_status, &status, sizeof(status));
+>   	}
+>   }
+>   
 
