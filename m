@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278964;
-	b=pgvYNmXJKtQSHma2iGkUjKRgFfLYOtzeDDJ4szRLnd7M5w5B5uuSGGJO95QCR0wHxBM5
-	 6aRTqzvkljc4ZkNocgx/d2dJgW4KH8XnQVcHWPB8Gf6Jy9WFuC+BNOX4s1QSbW8qO5oN5
-	 qr2UXxQgkwWqQZXwhCidjInkripe0CPglx0u2Wox+fD9xNXj5GIsuHP2iGXEBBVATliFH
-	 qHxcBc9QzWQ8lEUVkP79trSFlT3P41QSGNYlRJSh5BjaAqayy5WtJIFJYdi3rfNiw/d74
-	 hRG4FrALQ9H+4Jjh/hPZM3NzHDxUENOr9mE8Sc7o7KcCkKEPvSBJR/GC8TSYwMPJKAQ==
+	t=1797278960;
+	b=hcj+incAMrJOFWoYGkkCYtbe+pAz83cFaNSFwPnqlNQwT6p4MigwVZWz1WK2QhEFJvLS
+	 gXYSZqtjEypFU4oRT8u7a0JCQtjpU8iSQi26jw+yXM4jXl/QQDY9WiQ74UxDdHHHyKAIE
+	 PuFP0PPnOcQ+qywuD6IQqcG1Bk0vit75tWvpJnRlg3RCQE+VI/THQqiJX3547TdzBdzOU
+	 +rx7QiHNpw6lItyjy3AbDPujDZQ4dRLBJBjapUEKI9Dk1Zaw89ojci52rucMxnHK30c6d
+	 SjdqnMdHEwPp6KWWER1Hy69qlbIXFO/XWFi12D7AhMpqpfI+QO9xQzwWxmLrwU88bnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278960;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=85jhZkRYia9frF54N3u7Fif33R/CKNII+VZ71TvbH8g=;
-	b=bNrrEid+boCIfvhJ1iCp4TWGxHUzSSW6Yk/+lyhf/M+Nw7UU6k+xa+KVyi4AFcMRn1+q
-	 6fXXiYdMmNNeojuii8iQBzUymX3X+p+5zCqjnJ36eT+Rn1JWq+1T6I6A+o7huq3/6RVLE
-	 7W8P/ljyxTP7Du6aYpqMHVkCGeRd/pOavZteQCgbKC8ZXyG0fwyGlkspI0FIoxk3x5PuA
-	 CvBMvwXL8KwmG4QAtK+vVzz6jvso2Aw4yOadKo7HLsRZ5ICXRNw2G/Dne/7xdsaS1/8UH
-	 BJG+ESFzHKF48vb7gPPGFTF0L9LwDmr8gmoDf9gfomiUckLo/31jF0DBF6r7jKof7Mw==
+	bh=VyfjRUZR+VH4mrjaKbH7pa9FlwwN94hJi0ucWIwuaDE=;
+	b=JbLB/ECsOh2QWVGE1Vr+XnelpwHaSh2DYl8AZ1xtumwBYd/iBFEYxjg1TFNb1013IGwb
+	 SQtBC8wV46fU5lblQ5O54MDdmUm5OMYNmCv/SdZnnfIFJKPT2hu3C12W2F1HFn0+GAE04
+	 o70pdmLeDpNHoj0valiso7qbwmjzJV0Ia7VRegfwzZe/Btr2dewe8QXGUGygxHRHpcyky
+	 nEDjNgj9sHgvL8FdO5PbFAEmXTBDLCTIt38OLQN++ZVtRPa7b+AXbR2CBPZ6OKAQ1PY1D
+	 H/PBeoWTJQIimdQdjrdb/MDiJSxaJ3QHZMjJkLDqIMJ8RWOFWLyerekk0pwaoIDpfaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bi3PN5bj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahvlv59w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB563606A31F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562F4606A31D;
+	Mon, 14 Dec 2026 20:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bi3PN5bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90381F01564;
-	Mon, 14 Dec 2026 20:09:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahvlv59w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134911F01564;
+	Mon, 14 Dec 2026 20:09:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278964;
-	bh=85jhZkRYia9frF54N3u7Fif33R/CKNII+VZ71TvbH8g=;
+	s=k20260515; t=1797278960;
+	bh=VyfjRUZR+VH4mrjaKbH7pa9FlwwN94hJi0ucWIwuaDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bi3PN5bjfVk2uMxXrrhjb7MiBA2rdKf4T2J6Vxte98+V3buClgkWvibSd+zmAqHTM
-	 8RNEnAzOwA97Fb5JmgVweoG5C/A/LoMlA1r77uNssFI2QprLzmJSPAlot8pHlppBGn
-	 lzzJC7bcSDd62LjHvLIx9jV3pIl95/OCe62G7+ZmoI5RsaiIFkbi0z1PT/IfUZs/vq
-	 hO1y2EnW4HlX6749PGcD8HrNMCkauJfhWldSJdbqzBYKVhZBdNsiriU2Uyr7dqBnYV
-	 zkxxCfwdOzzbNuytfPIAlifaK559LvyyqmLcypmRiWm08lfCUPbUimbqmrBicWen4D
-	 FkKKPHtFxMkiw==
+	b=ahvlv59woFjZXYsxdujEL68i8dvbkJJyIXDb4q/af4db+0XIGY0EXf4TcECnaXFU1
+	 DCTCK3er26lPvxzrNeIdhaU5rAdc71vTHqhbnv1UgiJuhsdaVB7HU6JPQhbM8qk/xb
+	 8MtPA8L3otwm1Y2TFoM7CEC0AH/LS49FQQkE4im+CKlRdIMHkYgthAAEc8qu+zgIP8
+	 cTQ9YjsZidvma/x8rchmPq9OqRwR98pf8qKQuYWls0kkMRwaQdq7251k/6+3OqsvJf
+	 SFiTEiIXU1iH7QTs+1avc6htdM7V2ynEKTHhO4LROkwuKkeo2Za3Vh7av8PnGLXJIW
+	 80/yaooSninlg==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: stable@vger.kernel.org,
+	kvm@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Bjoern Doebel <doebel@amazon.de>
-Subject: Re: [PATCH 6.12.y] fs/ntfs3: disable readahead for compressed files
-Date: Mon, 14 Dec 2026 15:09:06 -0500
-Message-ID: <2026-12-14-1-daily-reply-0005@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Andreas Ziegler <dev@andreas-ziegler.de>
+Subject: Re: [PATCH 6.6 0/5] KVM: x86: fix CONFIG_KVM_HYPERV=n build failures
+Date: Mon, 14 Dec 2026 15:09:02 -0500
+Message-ID: <2026-12-14-1-daily-reply-0001@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214104257.2787442-1-doebel@amazon.de>
-References: <20261214104257.2787442-1-doebel@amazon.de>
+In-Reply-To: <cover.1797220776.git.dev@andreas-ziegler.de>
+References: <cover.1797220776.git.dev@andreas-ziegler.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,12 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ Backport: the companion rework f35590ee26f5 ("fs/ntfs3: remove
->   ntfs_bio_pages and use page cache for compressed I/O") was backported
->   to 6.12.y in 6.12.119 (b4feb75e4c28) without this commit; reads of
->   compressed ntfs3 files then deadlock in unkillable D state
+> Linux 6.6.163 and 6.6.164 fail to build on x86 whenever CONFIG_KVM=y/m
+> and CONFIG_KVM_HYPERV=n (still present on linux-6.6.y HEAD 5988c32aec6c,
+> "Linux 6.6.164").
 
-Queued for 6.12, thanks.
+Queued the series for 6.6, thanks.
 
 -- 
 Thanks,
