@@ -1,59 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218744;
-	b=IL2i8NI0LASt9GeOMswOh5i3j6boyIgkA/MoM0Moqn2//HlRZtaM/1si4CgxeQVk6J+L
-	 ATz59o4pXytgMWSBYBF/gh/O1btlKumbvpD5yQ7S8hbI8LDhqCfgOedHjH7q0QOZsGJyV
-	 qMIaqA/cwxBfj5Ko/uNJTgw81iCvBhVv4LsiS+lVmlb/2YzN9z3XBZsULlzyQFqoJcAZ9
-	 e0hliZCMO3XQWKvpQILLBexnjLxZPcEhFAKFroeYhnhZPa03FJ9wwwFUyvsYUkSGQCdIc
-	 4d61BaGUqJG0SoZpRtoulCIjc0NYdf1S0uPC/yVNGWnP8wjR9ztpeBrhV9jUcoX6YDQ==
+	t=1797219051;
+	b=OBzrqq1e1l9MiRiCrkR7plcihR/iwYXR+MPPL7NsEEyO7olfZXA2Vs8cm2o6QYqdYIvW
+	 ozDAuUvBMdyYq4gyO80gmcY9PxwLQlXnveS6V8vFY5cYw69TV+yLrqOcm9Odr+DDtxCm5
+	 J+dI01i9URMdshhKsis9Q8gzA5XGFe3O1vwxq/x3+OrLouTRIbhYGXJDXPBDNLGPBq1Y/
+	 poTmLk9GW8QKRZiSJxHriYlKWkA6mpxdpQboNyu1efPFxrgILSgaukOw8H7n8L4NExB9D
+	 uYOLQQkA/eHv4eOoRxe3SZ4FVqxUlkXtVKw9Axmx3k9f/qVBx/7qPFgOxUoxSiwmWrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218744;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
-	b=b5kp5bZqNxzCQpnA+u7BFliQNS9mrdwEQRb9fkLLm9T9HRoaRIXeqzaORJrjFNY2Nm0C
-	 iKOKlrUQSc2p8dSRneelHef2hyKiMG0Fq6oUz/KI2PxagKSUBapbiV+uMJF5CBWMQBbFS
-	 xC0H5QkePxR1VYQSJidWM+3dyvvt30dzBQpaS/K13/IxIV1sboWzJ9jOnySxCAVDhIloO
-	 /xXr0KZSQ2PB86frOuZE7LfKzSex7PkDijrCCarBQsy0q5h+NJx8ZTaEPzPTi+CnPsJh3
-	 RuzRkyEAXeF70HsOEmf5kKySq2LR/e2+kx9vMcu7vhbr6SJkoLl1KibBKFHS0SuXtMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=uHobEzydMs0NRDXyqETyNslLG6NuolTb/R64t5DmVc0=;
+	b=BqtXEJQT9+Gh+HkZSx60B6vx8KXR7Pb5LWRrhKO4ZMeREfVI3HGrjdFXaG3+x5Uko90J
+	 50Y5KMBLPc4SvFM5MnBCekzIpMmFhBsP+EVauDLhSC5oSxgpWohKIIHB1hZVjabd5hf9P
+	 WqZRLtBRBrv0+4wGw8ARTDLHuqJLexadevkWUgijwpAmy21pTIAthh2Cbib6hUVhoxP9q
+	 p57Q3ln5CpAWQYb88nVutwUuKdDxraY5dkcTtnL/61ZA6E42tJ3+4X60jgePXBjmA1pwb
+	 UN04o/B80O+jcePQLut4zmB1b3tFvAYLE3IG6aV7O0uQWH7QHwNTkFToxHv/0n90KcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFTedW6a;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7833606A31D;
-	Mon, 14 Dec 2026 03:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A926606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A926606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BB91F00936;
-	Mon, 14 Dec 2026 03:25:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797218744;
-	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SFYFo1ct9dL0ayRmcEacoFyZ5k6JmzOznz7Zpo6ZC4lenQHGApvuK3y4sEVmWiroX
-	 cvsdsvRCVcUtGfI+wPd9IZ2U2sO2M3OFm3BfP0RGJFjm4wGcJ/dLXnuJbGTQUeMaKF
-	 5XniaoCyHJKwWiBdvgtK9yGMOOAGJrM6brDynanUoVwAry6bMV++rbHvzGSxQtQ8Sw
-	 2iSBf4pQ8qjLr4HYv4Kp4v/O7Y1h6zjuJ+CcXDfP44AKGWCIil0c02ndQ/ZYY1m6nZ
-	 w9lkXwu5Cjp0cBOA/p9Kz/1iW4ufAbe4TJSjw3RXcWvioU+fY5koI7wYmtGv2kSeGX
-	 o1B9u1Ynk1b/Q==
-Date: Mon, 14 Dec 2026 03:25:39 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Shehryar Ahmad <shehryar.amd@gmail.com>
-Cc: radu.sabau@analog.com, Antoniu.Miclaus@analog.com,
- Dragos.Bogdan@analog.com, Michael.Hennerich@analog.com, Nuno.Sa@analog.com,
- Robert.Budai@analog.com, andy@kernel.org, dlechner@baylibre.com,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: imu: adis_buffer: fix buffer ordering for IIO
- core demultiplexing
-Message-ID: <20261214032539.0699f798@jic23-hlaptop>
-In-Reply-To: <20261208173601.40035-1-shehryar.amd@gmail.com>
-References: <20261208173601.40035-1-shehryar.amd@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vFTedW6a
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4cde21f3efcso1567941fac.3
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 19:30:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797219050; x=1797823850; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uHobEzydMs0NRDXyqETyNslLG6NuolTb/R64t5DmVc0=;
+        b=vFTedW6a5G+ddELgp/LTnj5XFskK8GbhDzcsCAagv44kTlekmwA8IN3awFSEAmh7Sq
+         OnXZq+cuvZ70EVj289ODkF3ssPTD1aa4649jjrrQKKmtKH/3QhX2BK1oaTtAYAm/+V7v
+         6PyS6kHVK1Bcj/W61EFLo1yb2kZ5R1/MgqwlJgPCaBhyuR9A2UwkQwZ4nIh2Nlf7YQ8p
+         t5eKYnu+YUHiEavZ+kRPBdAVdYSPFPhjZzZ06HIvm2s+/0ACCSXVxdaC/OgVoxwVvoiw
+         v7OeN1Xe2wWkteQPe0kw/VztkvtQbPm4Fui6X7zV08PibDTaOKOZbs6Gc/knqRqO2Svp
+         4BdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797219050; x=1797823850;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uHobEzydMs0NRDXyqETyNslLG6NuolTb/R64t5DmVc0=;
+        b=zRF2R2W1wC8W6n774IzehgIdwTTa3LaLrkH3yC+Mftj0q2b/kVvlWzkaN7jeWcrgi4
+         1Qas4rheLQzRV8VzStjx94YCdbuluEOSO7v2fK5mmn9LHiTZ8SgWsL3IfbybkWdugx/T
+         tEmVGOA8sfxReorYreBw67FH0RW10NvpJTKBeJaAPcyql7sTq/911rjCG3Oh0TIuPri5
+         fIies7AGNVICLJMj9kTPYYtBbiCjzSjXPNxmvYZrlZBBYKENbHJmgGAUHCUGuLiXlh0E
+         l5I8x8oPUEru+C4zMfEaAuyXMPDRk97HEcT54Q8k7Td2mTnBxeZcVqQajFYTAU2w/5Xu
+         +TtQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWM26ELIwGQBwA/N/99wid24g9eJcu7jAVEtvXgXQSUksF7dMZfueh0K9qQ/knemVq/OFbSCU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2/hIVtATAmTcCbZehk0G9Gsh20lApUXd6goAIqJdSYOQeB6cc
+	IikVRxXtmyG+SUz3BRkOB/0j/X9XFeaV0l8bddz3CwWc0caWPOg+HRh4
+X-Gm-Gg: AZFdTZeRRC06g6zfFZWSg93pCUW4wVuvY1yjG7Trp8Jq/9YwRG10QFrKfF58z0YJIEV
+	0Lw6SqNw8Cq6GbBQLWDD7Mg+IW+6WMPmAGhHLMFQBMAdVRtW3tYxPbPPXWJSQKeeVBNf0GHExF8
+	d6u00Swg8D9fIUGspDaena051fFTZE7ZgUybhVcUr+NAoFhvY4KXTrnzJ5WdmtG3S5jDOGfW6q2
+	jbPnpvx+N+IVmUUf+eb0cpFZmBlvFrqtttmiY0tUFCPZyoefElZMze75Pn06+D5SkLATPI/v9Xm
+	4hrBhjwJoth64Bt4SA9YlKmCkqhe9mrnB1LJVm0BfCBfDYZJ1skqxThsTkYRehBl75xwxACa2se
+	ZI3mnyTuUx0ztOmWQ3susF0Nffls1IA/rnRzg7BJkhJA8EmzApakMO9gJ5Ub7rNbKv7OuMIIXcU
+	L7sqCbMDy+Smr25CgHt/HBk8biUdb2gfqp51YFanlqyvUCKS+PXrySkPLTbtkp3BCwJ5Zh8VWe+
+	LYaRW/EEl9WoBmNm0yY+ntJKNdccWhRyl1L16bJn0ikXB7Es/U9HLQwxmJ32Awf3nsJCAqu7TGj
+	JuXvSK0sUuEyHQ9b7LZ1J9wUn+pbC/Di/VWLMj1ygcgzbPbDl26x2oEo10zD9Ud5Jno4x8QsQoK
+	E6+nuUHi2ughU/ycxkplEC71FplXxytgUFTfZoZdcgZETU6iXH+d4yL3S2lZriHPhNxhiifPxcV
+	GAyZkkmeOt3HjYGq0X+LjPeopvZdXaHicUdyyvVxrMOV3DvCSAmESCop3JUuoE2/EJmJsQLDhGn
+	WFN
+X-Received: by 2002:a05:6870:d207:b0:4ae:6f8d:6260 with SMTP id 586e51a60fabf-4fe2af10529mr5826431fac.21.1797219050058;
+        Sun, 13 Dec 2026 19:30:50 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff5acc8ac9sm4257419fac.7.2026.12.13.19.30.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 19:30:49 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v5 0/2] serial: 8250: match peripheral-controlled TX DMA to
+ the UART block
+Date: Sun, 13 Dec 2026 20:30:43 -0700
+Message-Id: <20261213-submit-serial-8250-dma-tx-length-v1-v5-0-954aa7c4fabf@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,56 +95,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XRS26DMBAG4Ksg1jV+AA7OqveosjBmMG7BpLZBR
+ FHuXjtIbZRVKmAxzPjzSP819+AM+PyYXXMHq/FmtrGo37JcDdJqQKaLdc4I45QwhvzSTiagdEy
+ OqGE1Qd0kUdjQCFaHAa0UtT1nB3ZoKBMyj9LZQW+2+y0fp72OzCeokOg00UoPqHXSqiH9CuGC4
+ 4csbCG1B+PD7C73LVeamP8tFN/4NAqUaoQkQrzrSZqxUPOUp4VW9miWr5ksmqqkhENfdazrn83
+ yz2Skes0so3mQPDaFYG3Hn83qwaTkNbNCBIGoa8lFSTlXj+ZtT8PB9xKjD3tEexrBARyzIYSzP
+ 2KsTSi+wFkYi9lpfF5a7NWER2OXDe+NNIO1A/01pPCKWGa/IZ5utx94OE8pbAIAAA==
+X-Change-ID: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Ferry Toth <ftoth@exalondelft.nl>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Tue,  8 Dec 2026 22:35:16 +0500
-Shehryar Ahmad <shehryar.amd@gmail.com> wrote:
+The Renesas RZ/N1 UART supplies the end-of-block handshake for TX DMA.
+Program it with the length of the transfer about to start, and split a
+wrapped FIFO into transfers that each fit a single DMA block.
 
-> Fix adis_update_scan_mode() to iterate in scan_index order. The adis
-> library constructs the SPI transaction in channel array order, while the
-> IIO core demultiplexes the buffer in scan_index order, causing data to
-> land in the wrong slots.
->=20
-> Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
-> Fixes: aacff892cbd5 ("staging:iio:adis: Preallocate transfer message")
-> Cc: stable@vger.kernel.org
-> Tested-by: Radu Sabau <radu.sabau@analog.com>
-> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-Applied to the fixes-togreg-for-7.5 branch that I'm using to queue stuff
-up during this period just before the merge window.
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v5:
+- Point patch 2’s Fixes tag at the change that first submitted both FIFO
+  segments in one TX DMA descriptor.
+- Link to v4: https://patch.msgid.link/20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com
 
-Thanks,
+Changes in v4:
+- Keep the reviewed length-ordering fix as patch 1.
+- Limit peripheral-controlled TX to one contiguous block per handshake.
+- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
 
-Jonathan
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
 
-> ---
-> Addressing v1 at [1].
-> Added fixes tag, and tags from RFC.
->=20
-> Link: https://lore.kernel.org/all/20261124213118.63979-1-shehryar.amd@gma=
-il.com/ #[1]
->=20
->  drivers/iio/imu/adis_buffer.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffer.c
-> index 9d317b627eb..5a3d054ed5b 100644
-> --- a/drivers/iio/imu/adis_buffer.c
-> +++ b/drivers/iio/imu/adis_buffer.c
-> @@ -112,10 +112,10 @@ int adis_update_scan_mode(struct iio_dev *indio_dev,
->  		spi_message_add_tail(&adis->xfer[j], &adis->msg);
->  	}
-> =20
-> -	chan =3D indio_dev->channels;
-> -	for (i =3D 0; i < indio_dev->num_channels; i++, chan++) {
-> -		if (!test_bit(chan->scan_index, scan_mask))
-> -			continue;
-> +	iio_for_each_active_channel(indio_dev, i) {
-> +		chan =3D iio_find_channel_from_si(indio_dev, i);
-> +		if (!chan)
-> +			return -EINVAL;
->  		if (chan->scan_type.storagebits =3D=3D 32)
->  			*tx++ =3D cpu_to_be16((chan->address + 2) << 8);
->  		*tx++ =3D cpu_to_be16(chan->address << 8);
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
+
+---
+James Hilliard (2):
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+
+ drivers/tty/serial/8250/8250_dma.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+---
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
