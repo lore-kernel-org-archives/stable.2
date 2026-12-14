@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237447;
-	b=xgB51e8PjFHw6JrM+/DUNONRrxnBqH4J4OZKpEDSusf3fJtbmu3lOv942SMWXOqd+qxp
-	 qzndrx2UWqbAQvIgSu29FRM4QuxDcZIys5+7Qq/GyhIkCOwlfBkdFCAfBIo4WyxZ7PB9Z
-	 4LeAdzjpfHFEO3WCUvnoVfuQCPEESPci3x6vRHa3sQtCxdlmTkUn+1cgazSGkSl41AB/f
-	 q0RjdZ9ny+hOk+k/y0Dh8JlSlw0bApXo8EdIv+0LGCxwz7EodTl57B3IvWPVORGX5dggK
-	 Qe9yiGBwOegHgJZjyskkKg9iwv91Ks1xSSz3V8mSfI8xKK4XzTm807eyAq6SV/zNNrA==
+	t=1797237814;
+	b=MKPNnVVAPcE08MDi/3FDkIm8z8yBntjHykhKjP//0P3dUxeDjXcNEKv0jZhnK50L/Q26
+	 fKAOkAsfU3h7+sY3IWuP3Q9wT+SGZ3ltyXHiZHL5VBJ/LLzd9BZcjEXGbd0YXSvXm3CaT
+	 ywUhywaVC1VpbW3GexXMhUMZQQ4HN4nNgd5rFZbBNV/ShCDqMsErgxbja5mUScTtQQgwl
+	 VrgXzCh3RHTOn0Wlslxa0tY0B+XLntCz0nANb897DtugGJrJfZw5LuFb+j5cm8agBQMJj
+	 L/Fh3C3yhHrlV80bloyluvtNE3+uEHbwD7oAIznCyyQ7NETUFbOnoG+e8+S2XlThwgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237447;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=;
-	b=UpF4f5lHp1SIaAYCdGLnxE3C72x1Ooe4jxRmag91LewN7C0gVtvSv9YhjH9JKGHX0hyJ
-	 lzdQmgPty7xuiAn9JL5Axd4373K1B1DV7k8Qlnzo4azjPK57xxznChk2x1aAgo5xtzlEn
-	 C6Lkf8RKBQ5bWr8a1TRFVglvdOgKF1fNCab4s9TURRCdpPyRnnmWRGnvkGsu726x5/N+Q
-	 FzmmuGrjEyRacK0TRFcHODDXMw2oXEcdn4zFvdPVewp6EApN0ogigekx0ktsgHOdGccPs
-	 o7FokRx7immSxVsPXHZtcw4vFALAfYK0HtMATamdH/rTyghQnF/SU5UsqYV7iC7Jbfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237814;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qqEtTdXMODyjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=;
+	b=RLJCfRgoVawpk2vUWFY2cd1N5xDKcGPDFdoiTWbzmw72sP2Y1uOorIKECq92iGwGCVpf
+	 /0HsPNRw0RLeg35XCTpz3pMdTMMtF1Y8z5N4sGflWDDClk9H/slN9u8/JjBNWpjddZuHU
+	 6P5daoBxu5+YBoBQ48+qkTStsANEx6qe6brlaBBKYTrOt5mCkb18NkizWZsK77xyioRHO
+	 YmruAN1UIHSla32D4fxs/ijEXiMzeJs/bYhDWYjDQtWtpWM/0CuUiObYLZk9Ju8Q4xiVn
+	 7pDqMS0SbGzcgc+8S9X0se4w2Y5D0vwsi/CAQzl0Ck63Bi1h9nT4jjVvFLYPA57nbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B31z/c98";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 28B7B606A31D;
-	Mon, 14 Dec 2026 08:37:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B31z/c98
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 529A11F00936;
-	Mon, 14 Dec 2026 08:37:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237447;
-	bh=onQ3pqtgXP3nVjjYLwc4Q3fy9TxL61d8x1LIg+F7ypY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B31z/c98ooMr/vJPrMtO2dJ95l2opJIKcWQxTyExGlxzN+KPK1QEBPe765NTvOojD
-	 zmsMgtZpWiFSNuiL4N9vaJGUf4z+UE2S1rDPLEulwKaC6xQoBJjMXzX1PuuYqACaTD
-	 OpIf9VkaBoCTXr8Z8rFYkLgnNyn1t1IO2iLcw97kbnZSEuqJfCLSWYcSYrt2RGlwub
-	 xDVvJpzoOeVWgB1fcjm17QSyv6c7mB1A7WccGqISgpVdZgDyx8WyimUsPEksSnzVMc
-	 vwEIhn+kPZbaWzLvY+Z7vFVdtzA17mveenajvwy+rjoEMhQwvLXddY8NKkkhD12g/c
-	 UOg6qVh2KkZzQ==
-Date: Mon, 14 Dec 2026 09:37:19 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, 
-	Stanimir Varbanov <svarbanov@mm-sol.com>, Eneas U de Queiroz <cotequeiroz@gmail.com>, 
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Eric Biggers <ebiggers@kernel.org>, 
-	Demi Marie Obenour <demiobenour@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Russell King <linux@armlinux.org.uk>, 
-	Abel Vesa <abelvesa@kernel.org>, Udit Tiwari <udit.tiwari@oss.qualcomm.com>, 
-	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
-	Pankaj Patil <pankaj.patil@oss.qualcomm.com>, Jesse Casco <jesse.casco@gmail.com>
-Subject: Re: [PATCH v17 0/2] crypto: qce - Split the crypto driver into core
- and crypto parts
-Message-ID: <hh4z7dvzfcq6hxqohkooikgwqdq7ows6is3jzxqrottrm5lb6a@hfjuq22ubd5e>
-References: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14319606A334;
+	Mon, 14 Dec 2026 08:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14319606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qqEtTdXMOD
+	yjv1wyhRIwFDYQfjRKJhd69+BBDesUzJE=; b=S+AZhaRh1UapgwjcKtLaPxZTpU
+	A2vtdnMnMdHkoNzYLDaShPIy3UuipU8lxOS6vpb7N+psx2MObcvuDaryr3qWsubF
+	6uQN6zas/n8ZUD72i5pVqofDXu019yQ2PCvkv7fu+ZlNjpEHOxPz8d+L+DD50ki5
+	w3f2htQifvRv1Iqy8=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkA2_cYqrB9rel8_AA--.59870S2;
+	Mon, 14 Dec 2026 16:43:23 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH net] net: natsemi: fix slab-out-of-bounds in dspcfg_workaround
+Date: Mon, 14 Dec 2026 16:43:20 +0800
+Message-Id: <20261214084320.519512-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,32 +60,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-qce-fix-self-tests-v17-0-7845dd46b078@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkA2_cYqrB9rel8_AA--.59870S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXw48Xr4UWr48Gr1xGw1UGFg_yoW5GF4rp3
+	Z8XayqkrWxtrn7Krn8A3yUu34Y9r1rKay3WFn3Kw1Y9w15Wr1kC347KFyjkFnxKFWrCry3
+	AFs7ZFy7KFs5AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU86pB7UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUHBWseseBhHAABsd
 
-On Wed, Dec 09, 2026 at 10:48:42AM +0100, Bartosz Golaszewski wrote:
-> Most users don't want to enable the crypto features of the Qualcomm
-> Crypto Engine driver. However, they still want it to scale down the
-> interconnect votes to 0 when unused. Additionally, more features for
-> this IP will be supported in the future (for instance: for secure media
-> playback use-cases) but this functionality will most likely require a
-> new in-kernel API.
-> 
-> The best course of action in this case is to split the driver into its
-> core part and sub-modules providing additional functionalities
-> registered with different kernel subsystems.
-> 
-> This series contains a single fix followed-up by a commit spanning
-> crypto and soc drivers doing the actual split.
-> 
-> Merging strategy: with Acks from the SoC drivers and ARM-SoC, this
-> should go for v7.5 through the crypto tree.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+The dspcfg_workaround sysfs attribute is attached to the PCI device via
+NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
+passed to natsemi_show_dspcfg_workaround() and
+natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
+Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
+struct pci_dev as a struct net_device and triggering KASAN
+slab-out-of-bounds accesses:
 
-Bjorn, Konrad, Abel: this has cleared sashiko now. Can I get an Ack for
-the SoC part for Herbert to take it through the crypto tree?
+  BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
+  Read of size 4 at addr ffff88800d32cdf8
+  Call Trace:
+   natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
+   dev_attr_show+0x5b/0xe0
+   sysfs_kf_seq_show+0x1fa/0x410
 
-Bart
+  BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
+  Read of size 1 at addr ffff88800d0f8e20
+  Call Trace:
+   _raw_spin_lock_irqsave+0x4b/0x70
+   natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
+   dev_attr_store+0x5c/0x90
+
+Use dev_get_drvdata(dev) to retrieve the struct net_device stored via
+pci_set_drvdata() in natsemi_probe1() before calling netdev_priv().
+
+Observed via KASAN reports on reading and writing dspcfg_workaround and
+confirmed by code inspection; compile-tested (W=1) without physical
+hardware.
+
+Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/net/ethernet/natsemi/natsemi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/natsemi/natsemi.c b/drivers/net/ethernet/natsemi/natsemi.c
+index 35a63b788..c6bddd26f 100644
+--- a/drivers/net/ethernet/natsemi/natsemi.c
++++ b/drivers/net/ethernet/natsemi/natsemi.c
+@@ -669,7 +669,7 @@ static ssize_t natsemi_show_dspcfg_workaround(struct device *dev,
+ 				  	      struct device_attribute *attr,
+ 					      char *buf)
+ {
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
++	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
+ 
+ 	return sprintf(buf, "%s\n", np->dspcfg_workaround ? "on" : "off");
+ }
+@@ -678,7 +678,7 @@ static ssize_t natsemi_set_dspcfg_workaround(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     const char *buf, size_t count)
+ {
+-	struct netdev_private *np = netdev_priv(to_net_dev(dev));
++	struct netdev_private *np = netdev_priv(dev_get_drvdata(dev));
+ 	int new_setting;
+ 	unsigned long flags;
+ 
+-- 
+2.34.1
+
