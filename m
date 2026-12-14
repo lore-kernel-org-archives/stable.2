@@ -1,77 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239531;
-	b=KoJOuDyPNDUmXIhk6Pzqdrl8SBISkBOZHs4nOYW4Tz1ulEEXCGj08DN2K3xZ0cfYOio/
-	 OpyOyiGj48z1Yg0NjNTZQSw7Hn5gEYAp4NfUJ+6dMPQGjkVcn9YYaGVHkEnweokgpY4Fq
-	 hk1dUceLl8lqkgc/1VxIcL+SfqgLt2aZq+EGaha4xpF1J2X1LuZMOmrq/dpuQvblcBV+h
-	 G1vPGEUW52etytyjYpHgBS+Zo41NOEMhRRMO2DlJudp1YZa3jzUZcBLJe65+VGdBttBdk
-	 OXxuwbuB4dWx6VL66+axTgAb9VFTEvoOzUOx4XHYL95T2BoHKhULkq5TKmC5ykiatRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239531;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uBIaYdMuMjbLmSO9uK5uxbjl3P2DBamlaH9NsMl3EXU=;
-	b=eYQX3gJl9Bd11WcASxAK4v7zQVgDwTuvomj3OGVFrtkNFhTsH7W5K2dzZduy5XrGyTrT
-	 OPLQpmhqfmFgvCpsoQJA+RtQUAsK+hs7cMchmEx/6KFxyltB6QStRBz0X+LW4YskVleuS
-	 ZtlGdO2MS9/KaJlGA0CmK9Pi320+rd6kaYWY/1LMv55i6XyyHmjsW/W1+vLE2KBRHfEh4
-	 Mr3rsy9QM7W9hPBFlYv8yVNGGjXXik0R03SFpsGBqb94nY5m+YQ3g1IUbUtEhJ6SY+oVu
-	 xr0sjCjaTM/tbyokbx638ZbJ9AixaB5jUsZFMAhoGgbVLf6tNjXG0m/lG7g2/h1ctpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gyHnhfuk;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797239820;
+	b=D3Lk6h3oN6+ixXlbsa+h6VuZ5FoJkxgXNnW/DoShX7ULXJE5GZuhsUFHsU7PIfm3k++2
+	 XdjrXa2u3lCMGu/ZFbCcBuK8FT2lxdUHEZeguxiQX8/O/BDjIqoYLz6rJtoOYb48ebC/k
+	 P5S+ovMDoJakA+kV4BACYFjKUqn9LcpWVv318DixWQ2+7UpfoCXnCb5/8gcXOG8Lh3Du3
+	 PXY0zfdtDPF4FQ7+9JOb5q34jLShKvbcYdZr4iP8qV9ii7luPZL+9P56lG5FyzqFWB6Tf
+	 +u72BGOJzNab/xVvWI3LeRFy/mn+BbxBZ0paGMc+1FbHcniev8nHIqoQeuNNlPNnqYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239820;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	b=ZamE8EQFEfVkLdx6RQ3AWmy0ofgoXg5AzEx960HRDdgpRWaV4xT5u1FccPYjnEVr5AwU
+	 kxnF8DxkbZe7f/faq6hX/4IBMgeC2yj/xZC6TlUXRcytzZO1SicHiSmDw330f307N5rT4
+	 ODZGKXWc00iZ43o3SnGkFnF+nU5TcRWccpAjtcDFInuIkEUtpLVjPvUv5N/00eXI0otXw
+	 dOpaAnLyaMLgHzMXDs0njuswuyKW0LNB6xdt/2WEISHf/XezYwe+W1SzIr8t10mYb2RmC
+	 GwptMGNJ1+ovbpeKQhWIOoLHoNodAtBteSkOeu3kB4m8B0i9LZVRreIPIB69YOKK4vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEpUc5e1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FBF606A688;
-	Mon, 14 Dec 2026 09:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FBF606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87724606A32F;
+	Mon, 14 Dec 2026 09:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gyHnhfuk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797239519; bh=uBIaYdMuMjbLmSO9uK5uxbjl3P2DBamlaH9NsMl3EXU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gyHnhfukbcxcSIGu6q5/l2OuPFr16XcGzJqlTVX2K9UwzUEhvcXIV47pqRm2oG6rg
-	 6INKiVJxFXJe5OLolMJKo50LLZkpMg/7hKE4J2Sn6JSqKsAYT7OC6ouHzod9m/CNGu
-	 aybnctLGpKhTVOS5igzioTHuzL90DjrQuzNJi1wM=
-Received: from kyz ([202.108.31.47])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 2F708A01; Mon, 14 Dec 2026 17:11:55 +0800
-X-QQ-mid: xmsmtpt1797239518tdwwejfap
-Message-ID: <tencent_DADFAA718BBD8FC3999352E0425323411505@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoeAgQEhxhIkiZT14eX1TOZwXKBWMDrUzM+Z4KSP81he3Dkzi+1R2
-	 ehlWHIDjqX2J9NMApVMT+vQz5J00OAZnPOoE2OgbaNPlVgjDtwZt8Lh09Ar2DTSa7iEQjLbEJKBt
-	 kK7JXp9M8JM21TS0cVi6QK0FWTREiayGDFhpajhHgHDr+TydMfA7I0jYa7flT7foPtyC3w0vHtWG
-	 a60jjgBlrA+CPVO8II6hSm9wWMifnVKn2Rtwr786m85rmGVUt4BbzDPFAhhwuQ72YAySr05xGL2B
-	 nxO5Ph0tw96qTh489nDPnkG5EWBBe4/HMVR/pJqZCmuG+Dn3T9MFaiZYLFTpRPCCIHWHobCwtUD0
-	 +kboYRsPVitkbpA2qiAJd8riNRuAS/tZmptiN/vE3aIAGNR5GxOlSzGo0OWNzyqT2vXQATN57d4U
-	 5eaFgn0o1YwqhDoT147NNav/A6ZLhl+UKbBHF07UhC6xMXiwYkyaZWsuEhuvOQd+CWnksjxqW7Rw
-	 cNaWU4UTYG1h5ogYIRzsW+Jiyu3FePHa3LZSTZA/r09l+DuI7VPHEu/FEzYKcMV2VcFtZZJruh6T
-	 3zfzn68Kl/lTXsYfRDcCLOODquY+5glsOEMc4EmW0nPAiIzW3xPj1+lKjFXjf2RrR+/sxAVmBPeM
-	 kOoeFYTQDgm+yMsDpRK/UdEofz7rN0FlW+qZuJmgQuXptE7H48U1egEhidkOd76s1X/i41hq0aFx
-	 f4byrcD7GNF0pRq4E1bL1LN55M3EPnFal13qfxDnivcNtk0T2T0JG909+fEeTzrCMdUG7Oz9oAJc
-	 TeQmuFE2XWJ3Ed/20rS2bSGrYklnzBFUoA3NahsiUxhn6zf94EFEpR6Rtf8rq6z1WniSkUr+QZg7
-	 EEUlNF17nWDEud88MJI6BXMc/8d7pwO7xJMvH94hW6K5CTbw5pEIPS4EPzl7EPCnWf8rD2UHPnXb
-	 hvGq4fg2CR78arMxsQaKzuBgUyPB0CyWzMXE1RFDX1dXMmYPXlThQiK4NOLt0jZrVr8mZWIxzWe9
-	 RuyB+WJFiYUSvZjQshHbfaUs6Ewmo=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Yunzhi Ke <1578597627@qq.com>
-To: andrea.mayer@uniroma2.it
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] ipv6: sr: check destination address during SRv6 HMAC verification
-Date: Mon, 14 Dec 2026 17:11:54 +0800
-X-OQ-MSGID: <20261214091154.1018-3-1578597627@qq.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261214091154.1018-1-1578597627@qq.com>
-References: <20261214091154.1018-1-1578597627@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEpUc5e1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797239820;
+	b=y0OQZYkYKKEY4hgxr02K8KkwyiXxEnJCHIw6HQhColO3FYuCqnCobz1Yu9PAapfadcKr
+	 Jv1NyDpaouIkNCAVcPkFyUdwHDwp/Jg3kLgJflkY4bCnCCssJbv72wj95xQahElKNrx+L
+	 5CyvlNybRc2aNMNquBHqpLyHntVN74N7UtcW0Q99JGiJSlZ9vbiRUqmDRH6W8hIr8Tucv
+	 zxGe9ZhAEYz828ygRbSqs73lFyxvzk0IWIkcLBRhixabFWJ6zrEGmbXdt+x5BjTkl3o5l
+	 rw9i/vmhTchm0hisYtMINiEo305LZwN0+9hPnxmabUY9IbtNE+NNJjcKzqkBWDESHDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797239820;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	b=TA6zWhpS0ivHZZcpjrBrO+3p4FXCSiG5lSErEuKm0MX+4CHCInhZphmajCmCb/lqpp16
+	 ZNx9QIleiCArPmybNKVEb+PpyUmUvq+o2CeNZPR0Bbh1Z4RbBcMa9sfLjXOkAtsQ36n6r
+	 /YfrrGRdFUDH5gOL3z1KF2JdkQwLzNyT1UCFvdV9RqwwP6GpxJam8xhRuRKx/cwB7Px+9
+	 MQXx449lKjsbxRg6RTjgVWnCcMLGjliKK3jgPOIyt7Qe5J2JGpFpXKqQkJtl8u05baVdS
+	 w8OvttWaM8Pngevt7hXwetu4yI1QTdBIJ7qOcSuetjI86oPtxLhd3TRzSM1ZivQmLGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DF89A1F00936;
+	Mon, 14 Dec 2026 09:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239820;
+	bh=9TvJUTjGuKSFI8nTphwp5uSaYqyW5X9WCsSbJGDBOQA=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=FEpUc5e1drHDCCYqb0R6eknyp5MaTXxqu+G0TMdn7Ko5LSkGoKdVHAF5WxI0KWAIr
+	 5ts6cJQi2DATjKPRgsK5bNiOE2jmNpphuEwlkD1SSnoU3h3+JLJPBDeT5iZJAtyd4e
+	 9Np5rr3aKKxjid923BtBCb87XC/Ik/03VNtVE0zuOTtwE+mIIiaYADlp7Sn0kpWut1
+	 qaR81csTajT17ZA/SIgyoErYdyPhZ21ofLB6R0IodzDulhTEoTGQCFKCWnQNJZM2iS
+	 YTEz57cR8shEkA/2dww/v0bBAvDEI4GdAnTnv3pbz69QZ+B36LdfRKd4OEVvbSkxBX
+	 +roYcWug2SGSA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 410C353AAC;
+	Mon, 14 Dec 2026 09:16:58 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v7] usb: gadget: f_uac1_legacy: fix playback_work and
+ endpoint teardown races
+Date: Mon, 14 Dec 2026 17:16:57 +0800
+Message-ID: <20261214091657.491-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,66 +90,767 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797239817; l=25198;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=AyZpn/X72DFufB339DPkkEaL7KazhssZj1yAs6Oojbg=;
+ b=EYeDnT2r9//2oe0E5eUWjPU96/CXYr1pa6TJ8Ttymo+422NYSXDxjk4btOWWo6iC5tJOsvG1S
+ XA/4jqV+hMJArn0LD1Q7kF2MUxhXJgVvRgtkPEH4GIB/3A7IaTs6YXX
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-RFC 8754, section 2.1.2.1 requires HMAC verification to start by checking
-that the current segment matches the IPv6 destination address: either the
-reduced-SRH D bit is set and Segments Left is greater than Last Entry, or
-Segments Left is at most Last Entry and the destination address equals
-Segment List[Segments Left].
+From: Bin Luo <luob87709@gmail.com>
 
-seg6_hmac_validate_skb() only recomputes and compares the HMAC value.  The
-destination address is not part of the HMAC text, so a captured HMAC TLV
-can be replayed with a modified destination address, or at a different
-segment, and is accepted by both ipv6_srh_rcv() and the seg6local
-decapsulation paths.  This defeats the current-segment authorization
-provided by the HMAC TLV.
+Even after commit 212960cede37 ("usb: gadget: f_uac1_legacy: fix copy_buf
+lifetime on queue handoff and free"),
+drivers/usb/gadget/function/f_uac1_legacy.c still has several lifecycle,
+locking, and request-leak bugs around playback_work, out_ep, and copy_buf:
 
-Linux also does not include the HMAC TLV D/RESERVED 16 bits in its HMAC
-text (seg6_hmac_compute() uses a legacy layout), unlike RFC 8754 2.1.2.1.
-The D bit is therefore not authenticated and must not be used to skip the
-destination address check.  For now, reject reduced-SRH HMAC packets
-(Segments Left greater than Last Entry) instead of trusting the D bit.
-This is a deliberate conservative behavior change for that deployment;
-non-reduced SRH HMAC traffic is unchanged.  A separate RFC-compliance patch
-can add the D/RESERVED bytes to the HMAC text and re-enable the D-bit path
-later.
+1. f_audio_disable() is an empty stub and f_audio_unbind() only frees
+   descriptors without disabling audio->out_ep, draining in-flight OUT
+   requests, or cancelling audio->playback_work.  In f_audio_free(),
+   cancel_work_sync(&audio->playback_work) and the unlocked play_queue /
+   copy_buf cleanup run without first disabling out_ep or waiting for
+   active OUT completions, allowing an in-flight OUT completion to race
+   on audio->copy_buf or re-schedule playback_work after
+   cancel_work_sync() and access the freed f_audio / closed ALSA card.
 
-Add the destination address check before the HMAC computation.
+2. Queued OUT requests completing with a non-zero status (e.g.
+   -ESHUTDOWN) or failing usb_ep_queue() / f_audio_buffer_alloc() leak
+   req->buf and req (and f_audio_set_alt(alt == 1) ignores
+   usb_ep_enable() errors and leaks requests on failure).
 
-Fixes: 9baee83406d6 ("ipv6: sr: add calls to verify and insert HMAC signatures")
+3. In f_audio_set_alt() for alt == 0, audio->copy_buf and
+   audio->play_queue are accessed without holding audio->lock and
+   without disabling out_ep.  Likewise, f_audio_out_ep_complete() reads,
+   copies into, and updates audio->copy_buf outside audio->lock, racing
+   with concurrent f_audio_set_alt() / f_audio_unbind() / f_audio_free()
+   on another CPU.
+
+4. f_audio_out_ep_complete() runs in USB completion context (with IRQs
+   potentially disabled) but uses spin_lock_irq()/spin_unlock_irq()
+   instead of spin_lock_irqsave()/spin_unlock_irqrestore().
+
+Fix these issues by:
+- Introducing a struct f_audio_req wrapper (recording the creation
+  generation), a dedicated f_audio_out_complete() callback for OUT
+  requests, an out_ep_users counter pinning out_ep/descriptors/audio
+  against teardown, an out_ep_submitting counter with deferred
+  out_ep_disable_pending handoff, and an out_reqs_live counter
+  synchronized with wake_up_var()/wait_var_event().  This serializes
+  unlocked usb_ep_queue() against usb_ep_disable() without holding
+  audio->lock across usb_ep_queue() (avoiding recursive lock deadlocks
+  on PIO UDCs that give back requests synchronously), prevents stale
+  completions from adopting a newer generation, and avoids touching
+  audio after out_ep_users or out_reqs_live reaches zero.
+- Pinning out_ep via f_audio_out_ep_get()/f_audio_out_ep_put() across
+  f_audio_set_alt() and f_audio_disable(), setting out_ep_enabled = true
+  and as_alt = 1 under audio->lock only after usb_ep_enable(out_ep)
+  succeeds, protecting audio->as_alt reads in f_audio_get_alt() with
+  audio->lock, returning -ESHUTDOWN from the setup loop if out_ep is
+  disabled concurrently, and clearing audio->out_ep = NULL atomically
+  under audio->lock inside f_audio_teardown_out_ep() during unbind/free
+  (and on the f_audio_bind() error path) before waiting for
+  out_ep_users == 0, disabling out_ep, and waiting for
+  out_reqs_live == 0.
+- Protecting all audio->copy_buf accesses and play_queue insertions
+  with spin_lock_irqsave(&audio->lock, flags) while keeping
+  f_audio_buffer_alloc(), schedule_work(&audio->playback_work) (called
+  before usb_ep_queue() while audio is still pinned), and
+  usb_ep_queue() outside audio->lock, avoiding rollover on oversized
+  packets or empty copy_buf, handling concurrent rollover after unlocked
+  allocation, and backing off GFP_ATOMIC allocation retries for 100 ms
+  on failure so a transient allocation failure neither drains the OUT
+  request pool nor causes a per-packet retry storm.
+- Disabling out_ep in f_audio_disable(), f_audio_unbind(),
+  f_audio_free(), and f_audio_set_alt(), waiting for out_ep_users == 0
+  and out_reqs_live == 0, cancelling/disabling audio->playback_work, and
+  draining remaining play_queue/copy_buf buffers under audio->lock
+  before gaudio_cleanup() and kfree(audio).
+
+Tested in QEMU KVM (v7.4-rc4, KASAN + LOCKDEP + DEBUG_OBJECTS_WORK)
+using usbip-vudc + vhci_hcd + snd-dummy + g_audio across 32 cycles in
+four suites (repeated alt=1/alt=0/alt=0, alt=0 + immediate unload,
+disconnect/unload while out_ep active, and live ISO OUT streaming +
+buffer rollover + disconnect/unload), all passing with 0 KASAN,
+0 ODEBUG, and 0 Lockdep warnings.
+
+Fixes: c6994e6f067c ("USB: gadget: add USB Audio Gadget driver")
+Fixes: 8778eb0927dd ("usb: gadget: function: fix missing spinlock in f_uac1_legacy")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Yunzhi Ke <1578597627@qq.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- net/ipv6/seg6_hmac.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Changes in v7:
+- Drop audio->lock before calling usb_ep_queue() in both
+  f_audio_set_alt() and f_audio_out_ep_complete(), using an
+  out_ep_submitting counter with deferred out_ep_disable_pending handoff
+  so synchronous PIO UDCs (e.g. at91_udc, net2280) cannot recursively
+  deadlock on audio->lock and unlocked usb_ep_queue() still cannot race
+  with usb_ep_disable().
+- Add an out_ep_users counter (f_audio_out_ep_get()/f_audio_out_ep_put())
+  and remove the unlocked audio->out_ep read at the top of
+  f_audio_set_alt(), so f_audio_teardown_out_ep() in unbind/free waits
+  for concurrent f_audio_set_alt()/f_audio_disable()/usb_ep_queue()
+  callers before disabling out_ep, freeing descriptors, and freeing
+  audio.
+- Call schedule_work(&audio->playback_work) before usb_ep_queue() in
+  f_audio_out_ep_complete() so struct f_audio remains pinned by
+  out_ep_users and out_reqs_live.
+- Add a 100 ms alloc_retry_jiffies backoff after a GFP_ATOMIC
+  f_audio_buffer_alloc() failure so sustained memory pressure does not
+  cause a per-packet order-4 allocation retry storm.
 
-diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
-index bd2704d4c..7d393ceb2 100644
---- a/net/ipv6/seg6_hmac.c
-+++ b/net/ipv6/seg6_hmac.c
-@@ -207,6 +207,20 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
- 	if (!hinfo)
- 		return false;
+Changes in v6:
+- Clear audio->out_ep = NULL atomically under audio->lock inside
+  f_audio_disable_out_ep(audio, true) before usb_ep_disable() and
+  wait_var_event() in f_audio_unbind()/f_audio_free(), preventing a
+  concurrent f_audio_set_alt(alt == 1) on UDCs without async callbacks
+  from re-enabling out_ep after unbind waits and hanging f_audio_free().
+- In f_audio_out_ep_complete(), skip rollover when req->actual exceeds
+  audio_buf_size or copy_buf->actual == 0, and roll over a concurrently
+  filled audio->copy_buf when re-acquiring audio->lock after
+  f_audio_buffer_alloc() instead of dropping the packet.
+- Return -ESHUTDOWN from f_audio_set_alt(alt == 1) when out_ep is
+  concurrently disabled during the request submission loop.
+
+Changes in v5:
+- Rebase onto gregkh/usb.git usb-next (above commits ba4bbac98e65 and
+  212960cede37) so the patch applies cleanly with zero fuzz; preserve
+  the bound_here check on the f_audio_bind() error path.
+
+Changes in v4:
+- Hold audio->lock across the out_ep_enabled/out_ep_gen check and
+  usb_ep_queue() so OUT submission is serialized with
+  f_audio_disable_out_ep() without post-queue usb_ep_dequeue() or
+  redundant lock acquisitions.
+- Replace the out_ep_wq waitqueue with wake_up_var()/wait_var_event()
+  on out_reqs_live so f_audio_req_free() never accesses audio after
+  out_reqs_live drops to zero.
+- Clear audio->out_ep = NULL in f_audio_unbind() and on the
+  f_audio_bind() error path so f_audio_free() does not call
+  usb_ep_disable() on a freed endpoint.
+- Track per-request generation (areq->gen) so stale completions cannot
+  adopt a newer alt=1 generation.
+- Break out of the f_audio_set_alt(alt == 1) submission loop if out_ep
+  is disabled concurrently, and protect audio->as_alt with audio->lock.
+
+Changes in v3:
+- Keep f_audio_buffer_alloc() and schedule_work() outside audio->lock,
+  check out_ep_enabled under audio->lock before usb_ep_queue() (with
+  usb_ep_dequeue() rollback on concurrent disable), and re-queue req on
+  transient f_audio_buffer_alloc() failure instead of draining the pool.
+- Only set out_ep_enabled = true after usb_ep_enable(out_ep) succeeds,
+  and protect audio->as_alt reads in f_audio_get_alt().
+
+Changes in v2:
+- Add a struct f_audio_req wrapper and out_reqs_live counter so
+  f_audio_unbind() and f_audio_free() wait for all in-flight OUT
+  requests to complete before cancelling/disabling playback_work and
+  freeing audio, without touching audio after the final request drops.
+- Disable out_ep before re-enabling on repeated alt=1, check
+  usb_ep_enable() errors, and free requests on allocation/queue failure.
+
+ drivers/usb/gadget/function/f_uac1_legacy.c | 455 +++++++++++++++++---
+ 1 file changed, 390 insertions(+), 65 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_uac1_legacy.c b/drivers/usb/gadget/function/f_uac1_legacy.c
+index a376d3c..9ce069b 100644
+--- a/drivers/usb/gadget/function/f_uac1_legacy.c
++++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+@@ -11,6 +11,8 @@
+ #include <linux/module.h>
+ #include <linux/device.h>
+ #include <linux/atomic.h>
++#include <linux/jiffies.h>
++#include <linux/wait_bit.h>
  
-+	/* RFC 8754, section 2.1.2.1: verify the current segment.
-+	 *
-+	 * The HMAC TLV D/RESERVED 16 bits are not part of the HMAC text in
-+	 * this implementation, so the D bit is not authenticated and cannot
-+	 * be used to skip this check.  Reject reduced-SRH packets until the
-+	 * HMAC text is fixed; a separate RFC-compliance patch adds the
-+	 * D/RESERVED bytes to seg6_hmac_compute().
-+	 */
-+	if (srh->segments_left > srh->first_segment)
-+		return false;
-+	if (!ipv6_addr_equal(&ipv6_hdr(skb)->daddr,
-+			     &srh->segments[srh->segments_left]))
-+		return false;
+ #include "u_uac1_legacy.h"
+ 
+@@ -271,6 +273,15 @@ static void f_audio_buffer_free(struct f_audio_buf *audio_buf)
+ }
+ /*-------------------------------------------------------------------------*/
+ 
++struct f_audio;
 +
- 	if (seg6_hmac_compute(hinfo, srh, &ipv6_hdr(skb)->saddr, hmac_output))
- 		return false;
++struct f_audio_req {
++	struct f_audio *audio;
++	struct usb_ep *ep;
++	struct usb_request *req;
++	unsigned int gen;
++};
++
+ struct f_audio {
+ 	struct gaudio			card;
  
+@@ -281,6 +292,13 @@ struct f_audio {
+ 	struct usb_ep			*out_ep;
+ 
+ 	spinlock_t			lock;
++	bool				out_ep_enabled;
++	bool				out_ep_disable_pending;
++	unsigned int			out_ep_gen;
++	unsigned int			out_ep_submitting;
++	unsigned long			alloc_retry_jiffies;
++	atomic_t			out_ep_users;
++	atomic_t			out_reqs_live;
+ 	struct f_audio_buf *copy_buf;
+ 	struct work_struct playback_work;
+ 	struct list_head play_queue;
+@@ -318,12 +336,132 @@ static void f_audio_playback_work(struct work_struct *data)
+ 	f_audio_buffer_free(play_buf);
+ }
+ 
+-static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++static void f_audio_req_free(struct f_audio_req *areq)
+ {
+-	struct f_audio *audio = req->context;
++	atomic_t *live = &areq->audio->out_reqs_live;
++
++	kfree(areq->req->buf);
++	usb_ep_free_request(areq->ep, areq->req);
++	kfree(areq);
++	if (atomic_dec_and_test(live))
++		wake_up_var(live);
++}
++
++static struct usb_ep *f_audio_out_ep_get(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	out_ep = audio->out_ep;
++	if (out_ep)
++		atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	return out_ep;
++}
++
++static void f_audio_out_ep_put(struct f_audio *audio)
++{
++	atomic_t *users = &audio->out_ep_users;
++
++	if (atomic_dec_and_test(users))
++		wake_up_var(users);
++}
++
++static void f_audio_disable_out_ep_atomic(struct f_audio *audio,
++					  struct usb_ep *out_ep)
++{
++	unsigned long flags;
++	bool do_disable;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	if (audio->out_ep_submitting) {
++		audio->out_ep_disable_pending = true;
++		do_disable = false;
++	} else {
++		audio->out_ep_disable_pending = false;
++		do_disable = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (do_disable)
++		usb_ep_disable(out_ep);
++}
++
++static void f_audio_finish_submit(struct f_audio *audio, struct usb_ep *ep)
++{
++	unsigned long flags;
++	bool do_disable = false;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_submitting--;
++	if (!audio->out_ep_submitting && audio->out_ep_disable_pending) {
++		audio->out_ep_disable_pending = false;
++		do_disable = true;
++	}
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (do_disable)
++		usb_ep_disable(ep);
++}
++
++static void f_audio_teardown_out_ep(struct f_audio *audio)
++{
++	struct usb_ep *out_ep;
++	unsigned long flags;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	audio->out_ep_enabled = false;
++	audio->out_ep_disable_pending = false;
++	audio->as_alt = 0;
++	audio->out_ep_gen++;
++	out_ep = audio->out_ep;
++	audio->out_ep = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	wait_var_event(&audio->out_ep_users,
++		       atomic_read(&audio->out_ep_users) == 0);
++	if (out_ep)
++		usb_ep_disable(out_ep);
++	wait_var_event(&audio->out_reqs_live,
++		       atomic_read(&audio->out_reqs_live) == 0);
++}
++
++static void f_audio_free_playback_buffers(struct f_audio *audio)
++{
++	struct f_audio_buf *play_buf, *tmp;
++	struct f_audio_buf *copy_buf;
++	unsigned long flags;
++	LIST_HEAD(to_free);
++
++	spin_lock_irqsave(&audio->lock, flags);
++	list_splice_init(&audio->play_queue, &to_free);
++	copy_buf = audio->copy_buf;
++	audio->copy_buf = NULL;
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	list_for_each_entry_safe(play_buf, tmp, &to_free, list) {
++		list_del(&play_buf->list);
++		f_audio_buffer_free(play_buf);
++	}
++	if (copy_buf)
++		f_audio_buffer_free(copy_buf);
++}
++
++static void f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++	struct f_audio *audio = areq->audio;
+ 	struct usb_composite_dev *cdev = audio->card.func.config->cdev;
+-	struct f_audio_buf *copy_buf = audio->copy_buf;
++	struct f_audio_buf *copy_buf;
++	struct f_audio_buf *new_buf = NULL;
+ 	struct f_uac1_legacy_opts *opts;
++	unsigned long flags;
++	bool schedule_playback = false;
+ 	int audio_buf_size;
+ 	int err;
+ 
+@@ -331,43 +469,121 @@ static int f_audio_out_ep_complete(struct usb_ep *ep, struct usb_request *req)
+ 			    func_inst);
+ 	audio_buf_size = opts->audio_buf_size;
+ 
+-	if (!copy_buf)
+-		return -EINVAL;
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		goto drop_req;
++	}
+ 
++	if (req->actual > audio_buf_size)
++		goto requeue_locked;
++
++	copy_buf = audio->copy_buf;
+ 	/* Copy buffer is full, add it to the play_queue */
+-	if (audio_buf_size - copy_buf->actual < req->actual) {
+-		spin_lock_irq(&audio->lock);
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual) {
+ 		list_add_tail(&copy_buf->list, &audio->play_queue);
+ 		audio->copy_buf = NULL;
+-		spin_unlock_irq(&audio->lock);
++		copy_buf = NULL;
++		schedule_playback = true;
++	}
++
++	if (copy_buf) {
++		if (req->actual <= audio_buf_size - copy_buf->actual) {
++			memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++			       req->actual);
++			copy_buf->actual += req->actual;
++		}
++		goto requeue_locked;
++	}
++
++	if (time_before(jiffies, audio->alloc_retry_jiffies))
++		goto requeue_locked;
++
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback) {
+ 		schedule_work(&audio->playback_work);
+-		copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-		if (IS_ERR(copy_buf))
+-			return -ENOMEM;
++		schedule_playback = false;
++	}
++
++	new_buf = f_audio_buffer_alloc(audio_buf_size);
++	if (IS_ERR(new_buf))
++		new_buf = NULL;
++
++	spin_lock_irqsave(&audio->lock, flags);
++	if (!audio->out_ep_enabled || audio->out_ep_gen != areq->gen) {
++		spin_unlock_irqrestore(&audio->lock, flags);
++		if (new_buf)
++			f_audio_buffer_free(new_buf);
++		goto drop_req;
+ 	}
+ 
+-	memcpy(copy_buf->buf + copy_buf->actual, req->buf, req->actual);
+-	copy_buf->actual += req->actual;
+-	audio->copy_buf = copy_buf;
++	if (!new_buf)
++		audio->alloc_retry_jiffies = jiffies + msecs_to_jiffies(100);
++
++	copy_buf = audio->copy_buf;
++	if (copy_buf && copy_buf->actual &&
++	    audio_buf_size - copy_buf->actual < req->actual && new_buf) {
++		list_add_tail(&copy_buf->list, &audio->play_queue);
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++		schedule_playback = true;
++	} else if (new_buf && !copy_buf) {
++		audio->copy_buf = new_buf;
++		new_buf = NULL;
++	}
++	copy_buf = audio->copy_buf;
++	if (copy_buf && req->actual <= audio_buf_size - copy_buf->actual) {
++		memcpy(copy_buf->buf + copy_buf->actual, req->buf,
++		       req->actual);
++		copy_buf->actual += req->actual;
++	}
++
++requeue_locked:
++	audio->out_ep_submitting++;
++	atomic_inc(&audio->out_ep_users);
++	spin_unlock_irqrestore(&audio->lock, flags);
++
++	if (schedule_playback)
++		schedule_work(&audio->playback_work);
++	if (new_buf)
++		f_audio_buffer_free(new_buf);
+ 
+ 	err = usb_ep_queue(ep, req, GFP_ATOMIC);
+-	if (err)
++	f_audio_finish_submit(audio, ep);
++	if (err) {
+ 		ERROR(cdev, "%s queue req: %d\n", ep->name, err);
++		f_audio_req_free(areq);
++	}
++	f_audio_out_ep_put(audio);
++	return;
+ 
+-	return 0;
++drop_req:
++	f_audio_req_free(areq);
++}
+ 
++static void f_audio_out_complete(struct usb_ep *ep, struct usb_request *req)
++{
++	struct f_audio_req *areq = req->context;
++
++	switch (req->status) {
++	case 0:
++		f_audio_out_ep_complete(ep, req);
++		break;
++	default:
++		f_audio_req_free(areq);
++		break;
++	}
+ }
+ 
+ static void f_audio_complete(struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct f_audio *audio = req->context;
+-	struct usb_ep *out_ep = audio->out_ep;
+ 
+ 	switch (req->status) {
+ 	case 0:
+-		if (ep == out_ep) {
+-			f_audio_out_ep_complete(ep, req);
+-		} else if (audio->set_con) {
++		if (audio->set_con) {
+ 			struct usb_audio_control *con = audio->set_con;
+ 			u8 type = con->type;
+ 			u32 data;
+@@ -603,7 +819,7 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ {
+ 	struct f_audio		*audio = func_to_audio(f);
+ 	struct usb_composite_dev *cdev = f->config->cdev;
+-	struct usb_ep *out_ep = audio->out_ep;
++	struct usb_ep *out_ep;
+ 	struct usb_request *req;
+ 	struct f_uac1_legacy_opts *opts;
+ 	int req_buf_size, req_count, audio_buf_size;
+@@ -630,54 +846,145 @@ static int f_audio_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
+ 		}
+ 		return 0;
+ 	} else if (intf == audio->as_intf) {
++		unsigned long flags;
++
++		out_ep = f_audio_out_ep_get(audio);
++		if (!out_ep)
++			return -ENODEV;
++
+ 		if (alt == 1) {
++			struct f_audio_buf *copy_buf;
++			bool schedule_playback = false;
++			unsigned int gen;
++
++			f_audio_disable_out_ep_atomic(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (!audio->out_ep || audio->out_ep_submitting) {
++				err = !audio->out_ep ? -ENODEV : -EBUSY;
++				spin_unlock_irqrestore(&audio->lock, flags);
++				goto out_put_ep;
++			}
++			spin_unlock_irqrestore(&audio->lock, flags);
++
+ 			err = config_ep_by_speed(cdev->gadget, f, out_ep);
+ 			if (err)
+-				return err;
++				goto out_put_ep;
+ 
+-			usb_ep_enable(out_ep);
+-			audio->copy_buf = f_audio_buffer_alloc(audio_buf_size);
+-			if (IS_ERR(audio->copy_buf)) {
+-				audio->copy_buf = NULL;
+-				return -ENOMEM;
++			copy_buf = f_audio_buffer_alloc(audio_buf_size);
++			if (IS_ERR(copy_buf)) {
++				err = PTR_ERR(copy_buf);
++				goto out_put_ep;
+ 			}
+ 
++			err = usb_ep_enable(out_ep);
++			if (err) {
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++
++			spin_lock_irqsave(&audio->lock, flags);
++			if (!audio->out_ep || audio->out_ep_submitting) {
++				err = !audio->out_ep ? -ENODEV : -EBUSY;
++				spin_unlock_irqrestore(&audio->lock, flags);
++				usb_ep_disable(out_ep);
++				f_audio_buffer_free(copy_buf);
++				goto out_put_ep;
++			}
++			if (audio->copy_buf) {
++				list_add_tail(&audio->copy_buf->list,
++					      &audio->play_queue);
++				schedule_playback = true;
++			}
++			audio->copy_buf = copy_buf;
++			audio->out_ep_enabled = true;
++			audio->out_ep_disable_pending = false;
++			audio->alloc_retry_jiffies = jiffies;
++			audio->as_alt = 1;
++			gen = ++audio->out_ep_gen;
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (schedule_playback)
++				schedule_work(&audio->playback_work);
++
+ 			/*
+ 			 * allocate a bunch of read buffers
+ 			 * and queue them all at once.
+ 			 */
+ 			for (i = 0; i < req_count && err == 0; i++) {
++				struct f_audio_req *areq;
++
+ 				req = usb_ep_alloc_request(out_ep, GFP_ATOMIC);
+-				if (req) {
+-					req->buf = kzalloc(req_buf_size,
+-							GFP_ATOMIC);
+-					if (req->buf) {
+-						req->length = req_buf_size;
+-						req->context = audio;
+-						req->complete =
+-							f_audio_complete;
+-						err = usb_ep_queue(out_ep,
+-							req, GFP_ATOMIC);
+-						if (err)
+-							ERROR(cdev,
+-							"%s queue req: %d\n",
+-							out_ep->name, err);
+-					} else
+-						err = -ENOMEM;
+-				} else
++				if (!req) {
+ 					err = -ENOMEM;
++					break;
++				}
++				req->buf = kzalloc(req_buf_size, GFP_ATOMIC);
++				if (!req->buf) {
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq = kzalloc_obj(*areq, GFP_ATOMIC);
++				if (!areq) {
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					err = -ENOMEM;
++					break;
++				}
++				areq->audio = audio;
++				areq->ep = out_ep;
++				areq->req = req;
++				areq->gen = gen;
++				req->length = req_buf_size;
++				req->context = areq;
++				req->complete = f_audio_out_complete;
++
++				spin_lock_irqsave(&audio->lock, flags);
++				if (!audio->out_ep_enabled ||
++				    audio->out_ep_gen != gen) {
++					spin_unlock_irqrestore(&audio->lock,
++							       flags);
++					kfree(req->buf);
++					usb_ep_free_request(out_ep, req);
++					kfree(areq);
++					err = -ESHUTDOWN;
++					break;
++				}
++				audio->out_ep_submitting++;
++				atomic_inc(&audio->out_reqs_live);
++				spin_unlock_irqrestore(&audio->lock, flags);
++
++				err = usb_ep_queue(out_ep, req, GFP_ATOMIC);
++				f_audio_finish_submit(audio, out_ep);
++				if (err) {
++					ERROR(cdev, "%s queue req: %d\n",
++					      out_ep->name, err);
++					f_audio_req_free(areq);
++					break;
++				}
+ 			}
+ 
++			if (err)
++				f_audio_disable_out_ep_atomic(audio, out_ep);
+ 		} else {
+-			struct f_audio_buf *copy_buf = audio->copy_buf;
+-			if (copy_buf) {
++			struct f_audio_buf *copy_buf;
++
++			f_audio_disable_out_ep_atomic(audio, out_ep);
++
++			spin_lock_irqsave(&audio->lock, flags);
++			copy_buf = audio->copy_buf;
++			audio->copy_buf = NULL;
++			if (copy_buf)
+ 				list_add_tail(&copy_buf->list,
+-						&audio->play_queue);
+-				audio->copy_buf = NULL;
++					      &audio->play_queue);
++			spin_unlock_irqrestore(&audio->lock, flags);
++
++			if (copy_buf)
+ 				schedule_work(&audio->playback_work);
+-			}
+ 		}
+-		audio->as_alt = alt;
++out_put_ep:
++		f_audio_out_ep_put(audio);
+ 	}
+ 
+ 	return err;
+@@ -690,18 +997,33 @@ static int f_audio_get_alt(struct usb_function *f, unsigned intf)
+ 
+ 	if (intf == audio->ac_intf)
+ 		return audio->ac_alt;
+-	else if (intf == audio->as_intf)
+-		return audio->as_alt;
+-	else
+-		ERROR(cdev, "%s:%d Invalid Interface %d!\n",
+-		      __func__, __LINE__, intf);
++	if (intf == audio->as_intf) {
++		unsigned long flags;
++		u8 alt;
++
++		spin_lock_irqsave(&audio->lock, flags);
++		alt = audio->as_alt;
++		spin_unlock_irqrestore(&audio->lock, flags);
++		return alt;
++	}
++
++	ERROR(cdev, "%s:%d Invalid Interface %d!\n",
++	      __func__, __LINE__, intf);
+ 
+ 	return -EINVAL;
+ }
+ 
+ static void f_audio_disable(struct usb_function *f)
+ {
+-	return;
++	struct f_audio *audio = func_to_audio(f);
++	struct usb_ep *out_ep;
++
++	out_ep = f_audio_out_ep_get(audio);
++	if (!out_ep)
++		return;
++
++	f_audio_disable_out_ep_atomic(audio, out_ep);
++	f_audio_out_ep_put(audio);
+ }
+ 
+ /*-------------------------------------------------------------------------*/
+@@ -795,6 +1117,7 @@ f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 	return 0;
+ 
+ fail:
++	audio->out_ep = NULL;
+ 	/* Only tear down the ALSA devices if this bind opened them; the */
+ 	if (bound_here) {
+ 		gaudio_cleanup(&audio->card);
+@@ -952,16 +1275,10 @@ static void f_audio_free(struct usb_function *f)
+ {
+ 	struct f_audio *audio = func_to_audio(f);
+ 	struct f_uac1_legacy_opts *opts;
+-	struct f_audio_buf *buf, *tmp;
+-
+-	cancel_work_sync(&audio->playback_work);
+-	list_for_each_entry_safe(buf, tmp, &audio->play_queue, list) {
+-		list_del(&buf->list);
+-		f_audio_buffer_free(buf);
+-	}
+-	if (audio->copy_buf)
+-		f_audio_buffer_free(audio->copy_buf);
+ 
++	f_audio_teardown_out_ep(audio);
++	disable_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	gaudio_cleanup(&audio->card);
+ 	opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
+ 	kfree(audio);
+@@ -972,6 +1289,11 @@ static void f_audio_free(struct usb_function *f)
+ 
+ static void f_audio_unbind(struct usb_configuration *c, struct usb_function *f)
+ {
++	struct f_audio *audio = func_to_audio(f);
++
++	f_audio_teardown_out_ep(audio);
++	cancel_work_sync(&audio->playback_work);
++	f_audio_free_playback_buffers(audio);
+ 	usb_free_all_descriptors(f);
+ }
+ 
+@@ -993,6 +1315,9 @@ static struct usb_function *f_audio_alloc(struct usb_function_instance *fi)
+ 	mutex_unlock(&opts->lock);
+ 	INIT_LIST_HEAD(&audio->play_queue);
+ 	spin_lock_init(&audio->lock);
++	audio->alloc_retry_jiffies = jiffies;
++	atomic_set(&audio->out_ep_users, 0);
++	atomic_set(&audio->out_reqs_live, 0);
+ 
+ 	audio->card.func.bind = f_audio_bind;
+ 	audio->card.func.unbind = f_audio_unbind;
 -- 
 2.43.0
+
+
 
