@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254911;
-	b=uvEm5ddmgPAcegw0tZwXxQC4uXjmP2ytHw3AUyWPXfJPZXWC8zPt1DAqeyr8O05xwQjx
-	 csohL69pZaWjYpEXuzqLS2JhbSZH1mGCjSkx0LaWhy9co7Avy26S3JMYLC9yn08OCs4+H
-	 qLss+SZ99TFb1kzqy7i2Hfp6hIY72cxUraRufvuDpRGKdjn/ivbKAYMfdWuPOQpDwbXVI
-	 kyE7ruKOgfIxSM+/kuE/PE92chrDYm1K4kEiVtQ1iD3LoH4xWUuFhWy94U9zTYqzU08rf
-	 iuUuyhtD6PD8MleUwh/CsSdY+Z7tCmeS/n6fPPc7DK3W6JEDJZ69eAn6AeyvcG5ijGQ==
+	t=1797254955;
+	b=QyX6pGvTJX0r9nt4xIm/UHJeSO26YpsalR28jkhDqWUHJgcBVRifysU5hNUHUYhCkkCg
+	 i5JVLKxpB/3R8iGfWuUGs5w5l9Rj9wGpSwBbpPzXecWV6CINBhG/Rx4C8cTfRbCPRCMGj
+	 hzR2Ph20I9pTXvrn7gpvQ2nM38JIO3vYTUgF+4BpW2N+ZHF5wK8ldWfcIJfdgVLLhOXUA
+	 eKI9BQARAZu77+oOQ3YD3fZruShmhQubcHvSeIBbm+GeIxyroKtrCgSdIbyKD1cL49oNq
+	 sBfGlsF1Ew5W02SrtNW1sD8k6n1esvKV+E2k/wZbCEKTjCJKrs3zeg4LBFu9CS1IkcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254955;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=UIBkIiG1vK/WEpn1poYfilt0MtOauLegXOLliLVuIOo=;
-	b=Adxq+oZVKs74C7e7DV0SN9tLwpaQhffq2368Ebe+4bxrdfjuj8mOnd8HPcrvME8UbTqH
-	 Y3kJxE/QvpsDmEclDyXSSi7YldRR/SvmAwwg6Lc6ZX5rZXn0RLCuMX9PYbPmjSTIzy8LT
-	 BmKGDAwlHBTqqORFXsznFhnX6VQtj/jfc1yO+izOXDHcOytVmUWMJEAeWwph+1uxPnrV2
-	 0zq+FZutQM4HJcdh0OZhYOgGScbj+ztLTnffmZ5c/B81juHb32lKYixv5wW70UY558pPo
-	 I1RSJq1Vb/7dRwyugcbc5xI2AwYbU+RuCYPNQn/ygLfcu71rQICj7Z2gFkEow7vKzkg==
+	bh=/FmtseDgh2FrJD93mmUW/NnSCe8ORT/B1RLopPUCywE=;
+	b=KBjbH5TGO/2/1Kh4/rW6k+UTs/yhLuz3jGif1tdTj9EegXJyzem+RUWycqTbNnvEB7zs
+	 vk2JmUDNoixqB7U4T9D7XlrxrA/OjX1oDTpazajjsXY/3amnvSPD3TbS1FfoH3mOf4VQd
+	 tL4/DO5jRL8T6UbyA/w7WWMjBcO3CYzYj7ZnlYbOymVUviAcIZqujDsmNmwpbRjd9oaUj
+	 cjN1VejMcAsFkCqQSXrtYKV2SD+NVIUzRRCRHBtPNyuN3fxX6xwLJOriaKPEOskJHrp/w
+	 RW1OsZWR8wFQ8aBxZeiCC4G6+7dGRsFtGXyn/43wnD3Lf5lBh2IMKajULB7fXQRllnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VDKxqP+1;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZU+SQBXF;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572D1606A31D;
-	Mon, 14 Dec 2026 13:28:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572D1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FAD606A31D;
+	Mon, 14 Dec 2026 13:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FAD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VDKxqP+1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZU+SQBXF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=UI
-	BkIiG1vK/WEpn1poYfilt0MtOauLegXOLliLVuIOo=; b=VDKxqP+1mjJp7Ygh/n
-	nT/OlC1JQl+DQKNvhLwIC1ybx7w2e1DeFxu/Kpe1S7gE5/XYFpoMJToxo7/g5OrG
-	OZIV3JvfN79eg+qU314NZZE96JFDzLQplDkdQmy8+y50Zx0FFszC7HedPn6agBMw
-	mdFG7Czt9eLhdgOrOiy+zXprQ=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/F
+	mtseDgh2FrJD93mmUW/NnSCe8ORT/B1RLopPUCywE=; b=ZU+SQBXFV9vLbKfqGI
+	3+Cp4yYXIhfY6LY07IOPAkulBXXFmleHB/FG9avAUNJKcCxqnwRw6fUrKtzZ9XK3
+	eANrMUcdkTF0fwoz5PUyCe49puHlohRjbOfzBeaXZJTtX5sHS40GL4CzdpbLCRs3
+	602yGIWDpCy2vXLNoTlh2pxyY=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wCnj7_o7h9ry4aWOA--.17136S2;
-	Mon, 14 Dec 2026 21:28:08 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBHJSIC7x9rnFbiOg--.4431S2;
+	Mon, 14 Dec 2026 21:28:34 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
+To: Mike Marshall <hubcap@omnibond.com>
+Cc: Martin Brandenburg <martin@omnibond.com>,
+	devel@lists.orangefs.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] ceph: fix xattr leak on decode error in __build_xattrs()
-Date: Mon, 14 Dec 2026 21:28:07 +0800
-Message-ID: <20261214132807.227939-1-zihengw03@163.com>
+Subject: [PATCH] orangefs: free bufmap->folio_array in orangefs_bufmap_free()
+Date: Mon, 14 Dec 2026 21:28:34 +0800
+Message-ID: <20261214132834.228009-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,59 +62,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnj7_o7h9ry4aWOA--.17136S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1kAr4rtF1fKw4xKF4UJwb_yoW8Gw13pF
-	W5Wws5Aan5ZF1UCry3ta48Aa45C3yDtFs8GF47Cr12vrZ5X3WIqrWj9rya9ry8Xry8XrWq
-	vFZ0yFs5ZrWrAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07ji4SrUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QmY6Gsf7ukg8QAA32
+X-CM-TRANSID:_____wBHJSIC7x9rnFbiOg--.4431S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XFyrJFy5GrWUJw4kKF4UJwb_yoWkAFb_u3
+	4Iyw1xWr4UCrW7Jw1jvrs7tr4kW3WrGwsa9rW2q3W3C343Xr93Wrn7Awn5Xas8Xw13Cr4D
+	Cw43trZ5Cr1fAjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnTKZJUUUUU==
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gKe7msf7wKU9gAA3n
 
-In __build_xattrs(), the decode loop starts with while (numattr--) and
-passes &xattrs[numattr] to __set_xattr(). When decoding fails or
-__set_xattr() returns an error after the decrement, control jumps to
-bad:, which only frees xattrs[0 .. numattr - 1] and leaks the current
-entry (xattrs[numattr]) along with any other unconsumed entries when
-decoding fails partway through.
+orangefs_bufmap_alloc() allocates bufmap->folio_array via kzalloc_objs(),
+but orangefs_bufmap_free() frees every other array on bufmap without
+freeing bufmap->folio_array, leaking it whenever a bufmap is torn down.
 
-Loop with while (numattr), index &xattrs[numattr - 1], and decrement
-numattr only after __set_xattr() succeeds so bad: frees every unconsumed
-xattrs entry without touching entries already moved into the rb-tree.
+Free bufmap->folio_array in orangefs_bufmap_free().
 
 Compile-tested only on x86_64.
 
-Fixes: 355da1eb7a1f ("ceph: inode operations")
+Fixes: e61bc5e4d874 ("   bufmap: manage as folios, V2.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- fs/ceph/xattr.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/orangefs/orangefs-bufmap.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ceph/xattr.c b/fs/ceph/xattr.c
-index 84790b560b37..60d43d039820 100644
---- a/fs/ceph/xattr.c
-+++ b/fs/ceph/xattr.c
-@@ -843,7 +843,7 @@ start:
- 			goto start;
- 		}
- 		err = -EIO;
--		while (numattr--) {
-+		while (numattr) {
- 			int names_size, vals_size;
- 
- 			ceph_decode_32_safe(&p, end, len, bad);
-@@ -863,10 +863,11 @@ start:
- 				goto bad;
- 
- 			err = __set_xattr(ci, name, namelen, val, len,
--					  0, 0, &xattrs[numattr]);
-+					  0, 0, &xattrs[numattr - 1]);
- 
- 			if (err < 0)
- 				goto bad;
-+			numattr--;
- 		}
- 		kfree(xattrs);
+diff --git a/fs/orangefs/orangefs-bufmap.c b/fs/orangefs/orangefs-bufmap.c
+index a557e1cf7436..968f868683e1 100644
+--- a/fs/orangefs/orangefs-bufmap.c
++++ b/fs/orangefs/orangefs-bufmap.c
+@@ -193,6 +193,7 @@ orangefs_bufmap_free(struct orangefs_bufmap *bufmap)
+ 		bufmap->desc_array[i].folio_array = NULL;
+ 		bufmap->desc_array[i].folio_offsets = NULL;
  	}
++	kfree(bufmap->folio_array);
+ 	kfree(bufmap->page_array);
+ 	kfree(bufmap->desc_array);
+ 	bitmap_free(bufmap->buffer_index_array);
 -- 
 2.43.0
 
