@@ -1,53 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236977;
-	b=AdTSDIUWfWCCISVMgPa/6tbKEZi3au5MIjmhs4DeL3n1st/QPvf6I/O3Oqg8+1sDJ4qq
-	 /AOiROtHx0jZNWpwuQPhyOkYfJElBHZRpNf5H4YrB0Cb+5a6rQj9ZREtzs4wBpY0DC9je
-	 gNzsQE0VFY7vmZppr3Rk3D0cVYSX1Z0Tzt9Hh7ocoCseh7eKSYFYH9RJ1ttiyc3biGwS3
-	 0CeW9m6vv6Q3PyW1sqwKxwdZYxLEqiesOSWvXoMZx2oH544L96ct8TXJAl8o72r6MkEXy
-	 tvnR6A81twyS3R1ZzIQ7BfMyVgrgdMqZKfe/Rz1dWqBNovS/XCC+66R+1BXh/73HX9g==
+	t=1797236974;
+	b=g0vk7R3SPW9liJX+mL/HeCGAduHHftWxK3EGsyyzAUfLuMmrpu6oJ/03EAK6V2ljBun7
+	 ZyOcSkpKInGKZrLiHCVdpbzq9z8ckx+5mjlLwo+HiLRJbX020Eikc6MqttgOHBicjnYr9
+	 +TmG2buaTDhLaSQQBrhLQl73CVbH3l/5XHoa6PaQ/Y/59XgDmOGpc/9w1r7XnrzQHD/z6
+	 hx9YNGqQrecNO5aclkvqI5GUSP6KCu+jAaGkp9PAgkNwrEa7VfcTan5M6Pubhm7OLeZOY
+	 KjneEeS9uXCqhxH09Oji6ZgyHsI1ukDN89Ssk6wJ4SQArJMam1IsPEgLbSydPRVNyAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236974;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GsXQTKcLt2scQRJQWu782mCo0ngABcvm3Zx2FBjsO28=;
-	b=PvOmD0WDrlBOIZMzTrxIuqcTBFw3yjA6MrMNQXVGa2+OVXYOg2aRaz6iL0+Mmz5GeqSG
-	 sXB4/N7pSbmheZw4k0aU734u2l5HeAHIsP0DPHMNdnBd/T6lcHJyMKob/Wgwh5JyOagJ3
-	 EpZGFc+SieoqbFszpJQ1OHwMlEQ4cc7uexuV3pNI5jExt81J3k/T+Rx1S5AnBdwubg2pH
-	 2nYa9XuJQn9A8Ea5wL2+amTnndR7FTlnCaMTfzg7TcatXw1Pj6P31f8E+ayIDsnbT+qC/
-	 ro0Fda/IYwSm8Uo2V80d3HjIdoPd2b7QOKluuAsq13uBNODtfRdtUwoiYj2WnQYgkAA==
+	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
+	b=rvqpRvZglzWzhTkqAeXAF4o4NmHMCNjNjgq4R5bzUPjsPKi3znfHz4/kGGLJDtBoJjWt
+	 hKeZWAgiQcD8Y9FCxY4arFlhWSCglTTFkm+0y5nCNZIgdlq4tKsBJ+PFtkpjidxdaYz/N
+	 I8WF+FRb6sOtSzviuDdLbtIfOmqePoD2PLzLSMDr/mGZXM5LH7jHhGaioHnHk3TVNsQR5
+	 NaXdNEsupNbtdT4OwKbUbLQ2H+05qTd3rrWbKy04/E+lFYbojHqRGHlVAu5uDRl2YA9WJ
+	 unRzwZpLbROAJ5FOih483eQqZohYG50LiNu7FTKUYoD1BqdEPEk54CjQOH9sLaL8l0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aCmr6L7r;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B2860A2601;
-	Mon, 14 Dec 2026 08:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B2860A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B18606A6B9;
+	Mon, 14 Dec 2026 08:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B18606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aCmr6L7r
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S+UzJoOb
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d3880e3;
-	Mon, 14 Dec 2026 16:29:33 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d387f70;
+	Mon, 14 Dec 2026 16:29:29 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+To: Jack Wang <jinpu.wang@cloud.ionos.com>,
+	linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] qede: publish ptp only after its state is initialized
-Date: Mon, 14 Dec 2026 16:29:32 +0800
-Message-ID: <20261214082932.2497450-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] scsi: pm8001: register IRQs after the CCB table is allocated
+Date: Mon, 14 Dec 2026 16:29:29 +0800
+Message-ID: <20261214082929.2497433-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -59,168 +57,147 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abdea903a1kunma7d230ae1902bb
+X-HM-Tid: 0aa273abd1c203a1kunmf17720621902a8
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTE9JVhoZGR0fHRgeShofSlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQh1JVkxKHU9DTkIeGUhCHlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=aCmr6L7rh7ZrXXzlZrOkdX+bNkYBGocvac8h7GM1k/HTO8KH3K9o8Gmy0YfXHTYqoYPYHcku2z8JaNLuoS8ufazxhn/oLzFVE32QMcUQo87/WPjyjeGAmGXRPik4AC7qYy0yMT7bhUewetlarYW/G/BGK0Nt54cRKVKbRfdxd4U=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=GsXQTKcLt2scQRJQWu782mCo0ngABcvm3Zx2FBjsO28=;
+	b=S+UzJoObHLEPbNaXwS8FINHKAJzUInwUNc8zmNZ1Vj6xDTGGxJsBVUc0adG+yTZTxiBrQIjQ6G/OjUMdwRIzpfpSt5XtCbqdUI5abtPubypJRjlevPTXkFBPvn07ARJp+JUj6Iwxk5krZvRPYxzvRyUWvVFLe+8NdeemBLJlT3E=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=1Z6SNjbk44zRwhme3nKAQmQl/Ys35gQTZNhtf548CQg=;
 	h=date:mime-version:subject:message-id:from;
 
-qede_ptp_enable() assigns edev->ptp before qede_ptp_init()
-initializes the spinlock and the TX-timestamp work, and __qede_probe()
-calls it after register_netdev().  A timestamp ioctl or a timestamping
-transmit in that window passes the NULL check and either takes the
-zeroed lock or schedules the zeroed work, which invokes a NULL
-function pointer.
+pm8001_alloc() requests the interrupt handlers before the queue locks
+are initialized, and pm8001_pci_probe() does so long before
+chip_init() and pm8001_init_ccb_tag() allocate the CCB table.  An
+interrupt in that window, on the shared INTx line or from a stale
+MSI-X vector, runs process_oq() on an uninitialized oq_lock and can
+queue IO_FATAL_ERROR work that dereferences the still-NULL ccb_info.
 
-Split clock registration from qede_ptp_enable().  Initialize the PTP
-state and publish edev->ptp before register_netdev(), then register
-the clock after the netdevice name is finalized.  Disable PTP again
-when register_netdev() fails.
+Split the MSI-X vector setup, which pm8001_alloc() needs to size the
+queues, from handler registration, and request the handlers in
+pm8001_pci_probe() after pm8001_init_ccb_tag() succeeded.
 
-Found by code inspection.
-
-Fixes: 035744975aec ("qede: Add support for PTP resource locking.")
+Fixes: 05c6c029a44d ("scsi: pm80xx: Increase number of supported queues")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
 Compile-tested (default and W=1) with the patch on v7.3
-(c03c1a14507d) using an out-of-tree qed/qede build; no new warnings.
-The patch applies to v7.4-rc6 (292ac9b693fa) and to the master
-snapshot b3b75d4f18c4.  Runtime testing was not possible: the probe
-stops in qed_init_pci() because QEMU has no FastLinQ device, and the
-driver needs the qed firmware.  checkpatch --strict is clean.
+(c03c1a14507d); the patched object builds without new warnings.  The
+patch applies to v7.4-rc6 (292ac9b693fa) and to the master snapshot
+b3b75d4f18c4.  Runtime testing was not possible: the shared test kernel
+has no libsas, and there is no PMC-Sierra adapter or MPI model.  The
+resume path still goes through the combined setup-and-register helper.
+checkpatch --strict is clean.
 
- drivers/net/ethernet/qlogic/qede/qede_main.c |  8 ++++-
- drivers/net/ethernet/qlogic/qede/qede_ptp.c  | 39 ++++++++++----------
- drivers/net/ethernet/qlogic/qede/qede_ptp.h  |  1 +
- 3 files changed, 26 insertions(+), 22 deletions(-)
+ drivers/scsi/pm8001/pm8001_init.c | 51 +++++++++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/qlogic/qede/qede_main.c b/drivers/net/ethernet/qlogic/qede/qede_main.c
-index 7ed17faced54..0e7ffc4db8d7 100644
---- a/drivers/net/ethernet/qlogic/qede/qede_main.c
-+++ b/drivers/net/ethernet/qlogic/qede/qede_main.c
-@@ -1272,6 +1272,10 @@ static int __qede_probe(struct pci_dev *pdev, u32 dp_module, u8 dp_level,
- 	if (rc)
- 		goto err3;
- 
-+	/* PTP not supported on VFs */
-+	if (!is_vf)
-+		qede_ptp_enable(edev);
-+
- 	if (mode != QEDE_PROBE_RECOVERY) {
- 		/* Prepare the lock prior to the registration of the netdev,
- 		 * as once it's registered we might reach flows requiring it
-@@ -1291,9 +1295,8 @@ static int __qede_probe(struct pci_dev *pdev, u32 dp_module, u8 dp_level,
- 
- 	edev->ops->common->set_name(cdev, edev->ndev->name);
- 
--	/* PTP not supported on VFs */
- 	if (!is_vf)
--		qede_ptp_enable(edev);
-+		qede_ptp_register_clock(edev);
- 
- 	edev->ops->register_ops(cdev, &qede_ll_ops, edev);
- 
-@@ -1313,6 +1316,7 @@ static int __qede_probe(struct pci_dev *pdev, u32 dp_module, u8 dp_level,
- 	return 0;
- 
- err4:
-+	qede_ptp_disable(edev);
- 	qede_rdma_dev_remove(edev, (mode == QEDE_PROBE_RECOVERY));
- err3:
- 	if (mode != QEDE_PROBE_RECOVERY)
-diff --git a/drivers/net/ethernet/qlogic/qede/qede_ptp.c b/drivers/net/ethernet/qlogic/qede/qede_ptp.c
-index e3fe6306a85c..e7fc353da6ba 100644
---- a/drivers/net/ethernet/qlogic/qede/qede_ptp.c
-+++ b/drivers/net/ethernet/qlogic/qede/qede_ptp.c
-@@ -408,15 +408,10 @@ void qede_ptp_disable(struct qede_dev *edev)
- 	edev->ptp = NULL;
+diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
+index 5af81c73a8f8..3ba957af8ddd 100644
+--- a/drivers/scsi/pm8001/pm8001_init.c
++++ b/drivers/scsi/pm8001/pm8001_init.c
+@@ -301,6 +301,8 @@ static irqreturn_t pm8001_interrupt_handler_intx(int irq, void *dev_id)
+ 	return pm8001_handle_irq(pm8001_ha, 0);
  }
  
--static int qede_ptp_init(struct qede_dev *edev)
-+static int qede_ptp_init(struct qede_dev *edev, struct qede_ptp *ptp)
- {
--	struct qede_ptp *ptp;
- 	int rc;
++static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha);
++static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha);
+ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha);
+ static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha);
  
--	ptp = edev->ptp;
--	if (!ptp)
--		return -EINVAL;
--
- 	spin_lock_init(&ptp->lock);
+@@ -322,8 +324,8 @@ static int pm8001_alloc(struct pm8001_hba_info *pm8001_ha,
+ 	pm8001_dbg(pm8001_ha, INIT, "pm8001_alloc: PHY:%x\n",
+ 		   pm8001_ha->chip->n_phy);
  
- 	/* Configure PTP in HW */
-@@ -460,14 +455,28 @@ int qede_ptp_enable(struct qede_dev *edev)
- 		goto err1;
- 	}
- 
--	edev->ptp = ptp;
--
--	rc = qede_ptp_init(edev);
-+	rc = qede_ptp_init(edev, ptp);
+-	/* Request Interrupt */
+-	rc = pm8001_request_irq(pm8001_ha);
++	/* Set up interrupt vectors */
++	rc = pm8001_setup_irq(pm8001_ha);
  	if (rc)
- 		goto err1;
+ 		goto err_out;
  
-+	edev->ptp = ptp;
-+
- 	qede_ptp_cfg_filters(edev);
+@@ -1041,10 +1043,10 @@ static u32 pm8001_request_msix(struct pm8001_hba_info *pm8001_ha)
+ }
+ 
+ /**
+- * pm8001_request_irq - register interrupt
++ * pm8001_setup_irq - set up interrupt vectors
+  * @pm8001_ha: our ha struct.
+  */
+-static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
++static u32 pm8001_setup_irq(struct pm8001_hba_info *pm8001_ha)
+ {
+ 	struct pci_dev *pdev = pm8001_ha->pdev;
+ 	int rc;
+@@ -1060,10 +1062,6 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
+ 		if (!pdev->msix_cap || !pci_msi_enabled())
+ 			goto use_intx;
+ 
+-		rc = pm8001_request_msix(pm8001_ha);
+-		if (rc)
+-			return rc;
+-
+ 		pm8001_ha->use_msix = true;
+ 
+ 		return 0;
+@@ -1076,11 +1074,45 @@ static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
+ 	pm8001_ha->irq_vector[0].irq_id = 0;
+ 	pm8001_ha->irq_vector[0].drv_inst = pm8001_ha;
  
 +	return 0;
-+
-+err1:
-+	kfree(ptp);
-+	return rc;
 +}
 +
-+void qede_ptp_register_clock(struct qede_dev *edev)
++/**
++ * pm8001_register_irq - register interrupt handlers
++ * @pm8001_ha: our ha struct.
++ */
++static u32 pm8001_register_irq(struct pm8001_hba_info *pm8001_ha)
 +{
-+	struct qede_ptp *ptp = edev->ptp;
++	struct pci_dev *pdev = pm8001_ha->pdev;
++	int rc;
 +
-+	if (!ptp)
-+		return;
++	if (pm8001_ha->use_msix) {
++		rc = pm8001_request_msix(pm8001_ha);
++		if (rc)
++			return rc;
++		return 0;
++	}
 +
- 	/* Fill the ptp_clock_info struct and register PTP clock */
- 	ptp->clock_info.owner = THIS_MODULE;
- 	snprintf(ptp->clock_info.name, 16, "%s", edev->ndev->name);
-@@ -485,19 +494,9 @@ int qede_ptp_enable(struct qede_dev *edev)
- 	ptp->clock = ptp_clock_register(&ptp->clock_info, &edev->pdev->dev);
- 	if (IS_ERR(ptp->clock)) {
- 		DP_ERR(edev, "PTP clock registration failed\n");
-+		ptp->clock = NULL;
- 		qede_ptp_disable(edev);
--		rc = -EINVAL;
--		goto err2;
- 	}
--
--	return 0;
--
--err1:
--	kfree(ptp);
--err2:
--	edev->ptp = NULL;
--
--	return rc;
+ 	return request_irq(pdev->irq, pm8001_interrupt_handler_intx,
+ 			   IRQF_SHARED, pm8001_ha->name,
+ 			   SHOST_TO_SAS_HA(pm8001_ha->shost));
  }
  
- void qede_ptp_tx_ts(struct qede_dev *edev, struct sk_buff *skb)
-diff --git a/drivers/net/ethernet/qlogic/qede/qede_ptp.h b/drivers/net/ethernet/qlogic/qede/qede_ptp.h
-index 88f168395812..e9a658e52578 100644
---- a/drivers/net/ethernet/qlogic/qede/qede_ptp.h
-+++ b/drivers/net/ethernet/qlogic/qede/qede_ptp.h
-@@ -21,6 +21,7 @@ int qede_hwtstamp_set(struct net_device *netdev,
- 		      struct netlink_ext_ack *extack);
- void qede_ptp_disable(struct qede_dev *edev);
- int qede_ptp_enable(struct qede_dev *edev);
-+void qede_ptp_register_clock(struct qede_dev *edev);
- int qede_ptp_get_ts_info(struct qede_dev *edev, struct kernel_ethtool_ts_info *ts);
++/**
++ * pm8001_request_irq - set up and register interrupt
++ * @pm8001_ha: our ha struct.
++ */
++static u32 pm8001_request_irq(struct pm8001_hba_info *pm8001_ha)
++{
++	u32 rc;
++
++	rc = pm8001_setup_irq(pm8001_ha);
++	if (rc)
++		return rc;
++
++	return pm8001_register_irq(pm8001_ha);
++}
++
+ static void pm8001_free_irq(struct pm8001_hba_info *pm8001_ha)
+ {
+ 	struct pci_dev *pdev = pm8001_ha->pdev;
+@@ -1180,6 +1212,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
+ 	if (rc)
+ 		goto err_out_enable;
  
- static inline void qede_ptp_record_rx_ts(struct qede_dev *edev,
++	rc = pm8001_register_irq(pm8001_ha);
++	if (rc)
++		goto err_out_ha_free;
+ 
+ 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
+ 
 -- 
 2.43.0
-
