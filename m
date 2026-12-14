@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269783;
-	b=iKafcHaTGJg+PjAd2dTLGGpnPPLSLR7Ful2Rw2+59MI7ac1M/bJjDXYkwBTjz9xrey5s
-	 ja4LjGyOnZXfZFaXz0JeIxAP6qvaNpxZV5yuDZE/JnWwlv5n/Af4QiQne6AooH4BZ0d/y
-	 NnJwCMdKDG/t5g/GbQJA4bfDWHGUPdizoz873BekrtlLDUI7bMjTLwHOwtLccLtKUSwyp
-	 I6EOc6VpsqxHXJKtDoEMWLSNiM/35czhFKjRVtLj7iE1qfTFA7THatf3dUD7FSUv0gNzV
-	 gWwo3H8LYx9RhZXV67NusUYC2UqkEMHfzUdfi0X+wyuljdgkl4uHEta7BELmWlsrCNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269783;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VqqI8dtCElJn7SWK+FGqraP0gLK1C3MFtszUSLqYCN0=;
-	b=Qk7pGqOuQSV0oT0lhdsSLe7fnL07mpu3zyUETwHa5kFQTzrr8pSBlvjRnExCltbXNGNT
-	 HbGrzpuCY4Vfj6uNt7/M0g+sQIvh91qz7yEpWFbf2zzk7bkoeDZ85wgp2sQJRFnU283Kb
-	 CNnYg39SislzMv/giUU10b+kgnkLL/CxzLt2luqLT5032ypDhbKrCqJdhBbOLEWbmqtY6
-	 BB543+jmY6WToeNWSoE2cae+1/rUKljhxAF0mCyLcav7DYICmkc1dRD92zqgG8IMrt5nV
-	 YqapoQyqm1oR5wJ02sSQYVHYo35UcqlLrJ/3jumjDsmi+a86vwI1YtTy03Usi7YfrGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejJGBzuO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797269838;
+	b=CrSousqBwZC6vgcyQGoXWu6sSAfzMHkqW/jIgPXHT3gFZs82drJtfd/ihfXdN6zkFH+1
+	 Ulofl1mmvGd6CWcszLVpWar/qm8r8gDTcfVD14fIM28DfFTxQ5mG6a1AD0e8dp2JGEakQ
+	 L9eqjoVLuRwq9MCX4uakP7ozxfdb8TA1Yw93Q2NwkleOHJXumVTkMvvHsQp+2xQcm0VJB
+	 eoK+9r8bqk3wBoGTaAxBIdcFlYPMr/evZufEnbn1dEdZdmGL5xysWqv6pbvPy47VISTwY
+	 oeuDL6x6z11gfaStR8D6VEw344ingcCofUOg7Q8L63uFbkjCgEjW7jtS5krV5YLPjoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269838;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RzOqVX6huhwo+1daauOHMdIKDUNULziCfqqA6mj6Kx8=;
+	b=ivOAbPAXzGedL53TNySPUsd+EidQhsNLSXxsFaVQnHAsV5TdypHuT68I7z7+UOkmuB/E
+	 2qojo3MiIo8AgqaI/u0SO8NbxKv0lVWTzSUFFZ7neIuu1POfRyLfIhEG+5EhzBHebqbOy
+	 9Aoj6n/zYrMF0wb6CzVoBjPrxeWLjYZtUkvsGAV2mIRMfuIk3tWFp3P1OGfrsMXtGylDM
+	 u6sXTQ68tEWBqdie2lVJTsPkvO3g1Fhe5K6UQ9OG29TAKhhzG6KjmoK4Af6wpNnmvQGyZ
+	 8KUBIR2vhhE8nW/HRvyX9uGIhtnnHl9elcTw5G68Tf98XlVdgxipMI72rOFDfIaBK8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=MzmqGWkq;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yCf9rjDw;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321D4606A329;
-	Mon, 14 Dec 2026 17:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7E6606A32E
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE7E6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejJGBzuO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797269782;
-	b=wQVybAGNdi2uVc0G7yi9sdzel5BH+jUvSkHItFx7d5lBXvh1x+qlUFApppvN8aGykfxp
-	 cxEq1hiMthwFmshQlb3YRKsTbCivnNug6crrj2I5VEuRWKP+AXpm3cbJMFn5eK1DiUH2v
-	 zy1t3v9tQBzqSSA9aBFMU06l7WzJpgkXAuSIK/UthOeEtZ4+A6yzJyD1X4+oXJ0bQc5EG
-	 0YAzyyDcSImY6FWPFKqPgy/q1K53eXnUdaCO4GCBw9CFLWYUiMYTyg7StmKzTREnjko/p
-	 jIkGXPmHJ7y0wIIZIkxq+gdw8JPkWWhx7MfFaT35a9cCV290rQDQ6nhvvNBqo2p6tSg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269782;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VqqI8dtCElJn7SWK+FGqraP0gLK1C3MFtszUSLqYCN0=;
-	b=yGyIQZ0NaGl5/he3E/2Eay38ky8nXqdhYyh2xY5fnI1qQJTw8RTVE+mk+cQlkhApLxZO
-	 S4BgcJln+s331gcVwxIFDfBJ9LTAKijluCazxCEwo9lX/chhGLlYIAo7l6IMiw6c+7Fcf
-	 Eno3Y6zrMoV6dcZ/PL71AFjzG3M/qZo4NplCp9fPwD82G6lw6dOefmIxoOQiI+IMNexdR
-	 1/rH5rpGx6x2AohS88jRCkAroZchjFiHW/CfxKTzQaL6lHWNjfWVwJscvzpHA+U2AK71l
-	 rjeLGMqcODc/056n53b056PLNUthacaVZ4GKcpfXe0FvWOEqMBoKMhBlyFakDoVQktw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 65F1B1F0156C;
-	Mon, 14 Dec 2026 17:36:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269782;
-	bh=VqqI8dtCElJn7SWK+FGqraP0gLK1C3MFtszUSLqYCN0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ejJGBzuOnsZF24rh7JPmD7kUNAxtgloJwliGm3EoVLp/WFpOhLebtGoZlJ+USEdKF
-	 0Vqv2y2rc4sKHoX5+zvN8lVxeTv2cDkthUO5Hpmwe1nEYI1DP1qGXivK4s6mmnztFo
-	 FHm36LWiy8DB093/MpyNtlWwDdZjHOXBy30W63ER0+4NCszISeguGEddY1C82DrY/J
-	 9e6gcQPCt/VSgKv3vaHkbc1B261suisg6f79Opsmnhuc7AGH2RFOOG/Cm2ZzyO5nmK
-	 aMT1/oZG1ZuRL1POQkuXhQiNC/Vftc5UFi999V9OxqxWL8DKO/sG5xahYjs04D9H2D
-	 CCLlClM4cYseA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E601653CAD;
-	Mon, 14 Dec 2026 17:36:20 +0000 (UTC)
-From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:36:03 +0700
-Subject: [PATCH net v3 4/4] vhost/vsock: account guest TX skbs to the
- device owner's memcg
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=MzmqGWkq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yCf9rjDw
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 15D597A05F9
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:37:17 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 12:37:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797269835;
+	 x=1797356235; bh=RzOqVX6huhwo+1daauOHMdIKDUNULziCfqqA6mj6Kx8=; b=
+	MzmqGWkqCtiV117UmvsJ9piGIWolgyqLiG/OxwS3ZYrn8twkdc0UFR9zXMUcJMHE
+	+ULAkv2wwjnzRegPZ/A1TbpFVzdjbg/ToMlPNFxtsC9LJ9uX0iIDoNq+zBUraODf
+	7aAVCq+E0FcrjQm/WsiPHwsMyPk4CCqQAYCAeASlboKLJmRGeXjAbMgrGHvCOFNp
+	nhATnBEIvDD6OKMUxaO36a0vTZFAT9cs2yLewVrpPST6S/JES7iJ063UMdx7vI8O
+	Iny+51x1t2Ht2ylNhsOuOCbCmVXPO/jS/nxNYlRdCDOkrVn2T2lFFT3ZypwWrt1F
+	ZlqdthFlqTALP55ovJ9jew==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797269835; x=
+	1797356235; bh=RzOqVX6huhwo+1daauOHMdIKDUNULziCfqqA6mj6Kx8=; b=y
+	Cf9rjDwxBZAxvqvZSktJ+40q03yPBcJXSTaiI3HIFMubIMoTd3GeQCmiat+Vz8v6
+	cyq0cA2YJOyMfMLCYdTH+sM2HbKAEX76vnUmvSaVh+POBIUzFGU4M6/KgLUA7Vsz
+	bTHTi6qeLFqtKkRxYKmqCI5gBPPKNycWWJrvqtarsw8bXNll5Dnl5/gTP1TRt5oz
+	mgZTjb3E7RelT0mTy0ydCy9vQq/yXpF2VTM/imbqZm74YtELo2e2PxW476m7gEy/
+	Mz7TREKFa/op3DF9SGHdrfZPiFtJ9vF8zqSWOW8E2h3xLFiYt8ZC7JcFK7e7roOY
+	Xt6fTLDsHWXeCGYbrAWow==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797269835; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:fwLU3fckp8l+vsyWE4QQcqcURy+32kx9U6C7E2KaYzPA1kn
+	x//ueKqsWQvPedBt/u2S97lkqxQXlhw0jMDYdAoYK1AUM55FvSyqGBdBjet/mzSM
+	4bUnrsV3hwgqzYkmuH/cUafkDbsHpsLI9H2K3eV+GwZfPJPIAcLlat9hsmoY/X2Y
+	kXY3ov4NsNN2L5tB8L9gMPPatowyP8gedZzVPv71bQI0ZfUbrG9BbeffZgWEJJ5B
+	6GfuSXQyHEsaWPUxWrDCK0wpHj4sQEzAJ3tX46Ogxw2LqhF2SjA1xV2PAiFJbVJg
+	rfQK7ulBe8Q96I/KoTRvGmsOao3F3u5DsyDHUgg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:a4bKQcaz/x4OPYHA4WN2lmb8SfY3p54VgHffNi90hIA=:nZ4aYbM5DpeQLZmGMFvaEMr34vey2Kp1LW7P5KIyAkk=;
+X-ME-Sender: <xms:SikgayEfv6qCnawXvAmF9FJqNn0ZHtmWsto2N1l9kBMG8dHgF0CtHA>
+    <xme:Sikgax0lSpn4iHVQq_J-Im_exFKsuvAdcQApdVNKTyT3auvGGsndDUBv7eZ9MCyth
+    XE0tVISzu6eqFfwjFGPlVpkx4DWsYYahUeFXXirrIaBnwksN6Q-p9U>
+X-ME-Received: <xmr:Sikgay_3obTk1R605Y8AhENC-2KjOKJ6saL9gvdh4XGdBPTWG_-vul34PFzxkw>
+X-ME-Proxy-Cause: dmFkZTEcP+ZTZC796AMM2TOw6OQMUfxICFD2Gg2qhYrWrIEeDLCwuOSWQaUfeh5LMT4GWF
+    5IYx0ypft6t6CPojaY2JjCny3dbpRLoZ25xHA1RtH1KDQPYTu34hIaHzrJsT0JAXAnJsMW
+    j15cl6bPuHE/oAb68AKbNgYUGuHTfq0kOgBD5uRMwf72QrTvqLVa67Ldut4i6XeJRO7Yqu
+    0VaeM+0gMm72SlI+/sKTpn+g5ko63apbPpphYDaEECz2Opu+QXR+bnEtAPq6voQ0yWQ/Ym
+    mkMBow84fiz2+hhqjCKSkTXlInDnrQMOh4x4Hx4T5HnmaNb01RDQ0LE8cmlF610yJRa5Ht
+    orIhSqSHFd45xAr1wBEcMTz+EFvzc27von5en+lreo8IfWNvL8jbw1rnmZny9kxLzBicGy
+    1UDyFgQE7ezvajPq7TinwcRvF3zfn7qXqecUuC/VplQBXrqYhId3tRGlmksCA/yWAN28N1
+    C/mNYFrhN9CIRG8SS67bqFgL/beYeYjlKZTYSKLBZIjLOmrFUdsdgzatv3MtkR6ydOaRiP
+    zJGDVi17zeRcUVZbyVqiV9mU59d9xagGJ9gI5HZu3XSNwV/MsRMS9XXLbmVELULpynWWJo
+    srR5MwyRpFd6HSr+si4ryzu9+2W2+k55gFm4OOE1s0qbahXx077tedFLk4qw
+X-ME-Proxy: <xmx:Sikga8HExN9zrMRhYFK2bNOQqvjuhH7D04dKEHiKMSbX1xbbBvPC2w>
+    <xmx:SikgawhqeJ9o6Ucrki3oX-JO3oQGWiNBq6l7SGFEd68fxzgXF8W4-g>
+    <xmx:Sikga5_TIAHpc_4NRGiw38sU3afixt39PIPbaUBRRkXFPJJsq5bQhQ>
+    <xmx:Sikga4b6W9Db0OjsA4BkdxYjE1dVrN1Y_IuG4Dky0_v4-rSFfqrotw>
+    <xmx:SykgazMCfi7b9xxjyLpw29WQQB6gV625zpCoHz747mf8V4tYzdQDmOjI>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 12:37:13 -0500 (EST)
+Date: Mon, 14 Dec 2026 10:37:11 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Mina Almasry <almasrymina@google.com>
+Cc: Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, David Matlack <dmatlack@google.com>, Shuah
+ Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>,
+ Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal
+ <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ alex@shazbot.org
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
+ vmf_insert_pfn_pmd/pud()
+Message-ID: <20261214103711.64a2227b@shazbot.org>
+In-Reply-To: <20261211190049.1029532-2-almasrymina@google.com>
+References: <20261211190049.1029532-1-almasrymina@google.com>
+	<20261211190049.1029532-2-almasrymina@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,176 +133,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-vsock-l2-v3-4-5baf349c006b@gmail.com>
-References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
-In-Reply-To: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>, Cindy Lu <lulu@redhat.com>, 
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org, 
- Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269778; l=5584;
- i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=jvTQc9qk1BpjTwCjwQnfJef+rQIAEAqqIsf9sXbsMio=;
- b=uh81gcz8bL+OTwxkRNnR3OmaFSo1NQa+WNywoLd9mzUZuBChd9diaUd/lr9f9/qfzkrJvCkh9
- ytDSVmrOzqSDJ9oaLq5l346h+pow4VsTH3TDbek2mGYvhLYND+Cs0qk
-X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
- pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
-X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
- with auth_id=1383
-X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
-Reply-To: thamrinjonathan@gmail.com
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+On Fri, 11 Dec 2026 19:00:47 +0000
+Mina Almasry <almasrymina@google.com> wrote:
 
-vhost_vsock_alloc_skb() allocates the skb for every packet the guest
-sends with GFP_KERNEL. Data skbs stay on the host socket's rx_queue
-until the host application reads them, limited only by the receiver's
-buf_alloc, and are not charged to any memcg.
+> vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
+> passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+> 
+> On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> with write=false install a read-only huge entry without calling
+> pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
+> insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+> 
+> In practice, this livelock is triggered with userspace soft-dirty
+> tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> an unprivileged process holding a VFIO device fd writes "4"
+> (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> subsequent huge faults. On architectures with software dirty tracking
+> such as arm64 without hardware DBM, passing write=true also avoids an
+> extra minor fault on initial write insertion (since pmd_mkdirty() clears
+> PTE_RDONLY immediately rather than waiting for a second fault through
+> huge_pmd_set_accessed()).
+> 
+> This bug was found by code inspection while auditing huge_fault handlers
+> and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
+> 
+> Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> dirty and writable.
+> 
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
+> Cc: Ankit Agrawal <ankita@nvidia.com>
+> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: David Matlack <dmatlack@google.com>
+> Reviewed-by: James Houghton <jthoughton@google.com>
+> Signed-off-by: Mina Almasry <almasrymina@google.com>
+> ---
+> v3 -> v4:
+> - Rebased onto vfio/next (no code changes).
+> - Clarified commit message impact for arm64 without hardware DBM (avoids
+>   an extra minor fault rather than livelocking).
+> - Collected Reviewed-by from James Houghton.
+> 
+> ---
+>  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index 511dcb49d2f6..98b9d1f84536 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  				   unsigned long pfn,
+>  				   unsigned int order)
+>  {
+> +	bool write = vmf->flags & FAULT_FLAG_WRITE;
+> +
+>  	lockdep_assert_held_read(&vdev->memory_lock);
+>  
+>  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
+>  
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
+> -		return vmf_insert_pfn_pmd(vmf, pfn, false);
+> +		return vmf_insert_pfn_pmd(vmf, pfn, write);
+>  
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
+> -		return vmf_insert_pfn_pud(vmf, pfn, false);
+> +		return vmf_insert_pfn_pud(vmf, pfn, write);
+>  
+>  	return VM_FAULT_FALLBACK;
+>  }
 
-Allocate data packets (OP_RW, including empty ones) with
-GFP_KERNEL_ACCOUNT. The allocation runs in the vhost worker, which is a
-thread of the device owner (or, in kthread mode, runs with the owner's
-memcg active after the previous patch), so the memory is charged to the
-owner's memcg, usually the VMM's, matching the TX side. Control packets
-are not queued and stay uncharged.
+Seems we're all happy with the actual fix, while the selftest still has
+some refinement.  Given we're at the end of the dev cycle, I'm inclined
+to split the fix here and apply it for v7.5.
 
-The allocation runs with the TX vq mutex held, so it must not reclaim
-hard or invoke the memcg OOM killer there. Use __GFP_NORETRY and
-__GFP_NOWARN. Since __GFP_NORETRY gives up early on high-order pages, a
-linear skb larger than a page that fails is retried with order-0
-frags, so fragmentation alone doesn't fail it.
+Any objection?
 
-If the charge still fails, the packet can't be delivered. Instead of
-dropping it silently, reset the connection, as
-virtio_transport_recv_connected() does when a packet can't be queued:
-send an RST to the guest, and give the host socket an RST in place of
-the data. The descriptor is completed as usual. The host application
-sees this as a reset by the peer (end of stream), not ENOBUFS, since
-that would need a new flag through the common receive path.
+Can I trust we won't abandon the selftest if the fix gets merged?
+Thanks,
 
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-Cc: stable@vger.kernel.org
-Reported-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Closes: https://lore.kernel.org/all/axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com/
-Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
----
- drivers/vhost/vsock.c | 74 ++++++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 68 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 9948cd2314c7a..d9ee9e1c7adfb 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -358,8 +358,49 @@ vhost_transport_cancel_pkt(struct vsock_sock *vsk)
- 	return ret;
- }
- 
-+/* The payload of a guest data packet could not be charged to the device
-+ * owner's memcg. Like virtio_transport_recv_connected() does when a packet
-+ * cannot be queued, reset the connection instead of losing data silently:
-+ * send an RST to the guest and hand the host socket an RST in place of the
-+ * data. Only reply to correctly addressed packets, so a guest cannot make
-+ * us send resets on behalf of another CID.
-+ */
- static struct sk_buff *
--vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
-+vhost_vsock_reset_nomem(struct vhost_vsock *vsock, struct virtio_vsock_hdr *hdr)
-+{
-+	struct virtio_vsock_hdr *rhdr;
-+	struct sk_buff *skb, *reply;
-+
-+	if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
-+	    le64_to_cpu(hdr->dst_cid) == vhost_transport_get_local_cid()) {
-+		reply = virtio_vsock_alloc_skb(sizeof(*rhdr), GFP_KERNEL);
-+		if (reply) {
-+			rhdr = virtio_vsock_hdr(reply);
-+			memset(rhdr, 0, sizeof(*rhdr));
-+			rhdr->src_cid = hdr->dst_cid;
-+			rhdr->src_port = hdr->dst_port;
-+			rhdr->dst_cid = hdr->src_cid;
-+			rhdr->dst_port = hdr->src_port;
-+			rhdr->type = hdr->type;
-+			rhdr->op = cpu_to_le16(VIRTIO_VSOCK_OP_RST);
-+			virtio_vsock_skb_set_reply(reply);
-+			vhost_transport_send_pkt(reply, vsock->net);
-+		}
-+	}
-+
-+	skb = virtio_vsock_alloc_skb(sizeof(*hdr), GFP_KERNEL);
-+	if (!skb)
-+		return NULL;
-+
-+	hdr->op = cpu_to_le16(VIRTIO_VSOCK_OP_RST);
-+	hdr->len = 0;
-+	hdr->flags = 0;
-+	memcpy(virtio_vsock_hdr(skb), hdr, sizeof(*hdr));
-+	return skb;
-+}
-+
-+static struct sk_buff *
-+vhost_vsock_alloc_skb(struct vhost_vsock *vsock, struct vhost_virtqueue *vq,
- 		      unsigned int out, unsigned int in)
- {
- 	struct virtio_vsock_hdr hdr;
-@@ -395,10 +436,31 @@ vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
- 	if (payload_len > len - sizeof(hdr))
- 		return NULL;
- 
--	/* Allocate only for the payload declared in the header. */
--	skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr), GFP_KERNEL);
--	if (!skb)
--		return NULL;
-+	/* Allocate only for the payload declared in the header. Charge data
-+	 * packets, including empty ones, since they can be queued on the
-+	 * receiving socket. Control packets are not charged, as on the TX
-+	 * side. The charge must not reclaim hard or OOM-kill in the owner's
-+	 * memcg while we hold the vq mutex: if it fails, reset the connection.
-+	 */
-+	if (le16_to_cpu(hdr.op) == VIRTIO_VSOCK_OP_RW) {
-+		gfp_t gfp = GFP_KERNEL_ACCOUNT | __GFP_NORETRY | __GFP_NOWARN;
-+
-+		skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr), gfp);
-+		/* A linear skb can need a high-order page, which
-+		 * __GFP_NORETRY gives up on early. Retry with order-0
-+		 * frags so fragmentation alone doesn't reset the connection.
-+		 */
-+		if (!skb && payload_len > SKB_WITH_OVERHEAD(PAGE_SIZE))
-+			skb = __virtio_vsock_alloc_skb_with_frags(VIRTIO_VSOCK_SKB_HEADROOM,
-+								  payload_len, gfp);
-+		if (!skb)
-+			return vhost_vsock_reset_nomem(vsock, &hdr);
-+	} else {
-+		skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr),
-+					     GFP_KERNEL);
-+		if (!skb)
-+			return NULL;
-+	}
- 
- 	memcpy(virtio_vsock_hdr(skb), &hdr, sizeof(hdr));
- 
-@@ -572,7 +634,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
- 			break;
- 		}
- 
--		skb = vhost_vsock_alloc_skb(vq, out, in);
-+		skb = vhost_vsock_alloc_skb(vsock, vq, out, in);
- 		if (!skb) {
- 			vq_err(vq, "Faulted on pkt\n");
- 			continue;
-
--- 
-2.56.0
-
-
+Alex
