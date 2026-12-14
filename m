@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255123;
-	b=sbV1EWgjFOd6mCxBdIDa3acIqle7gyL1+37q2nzOHQXj7TheqatVgVbx5uPEVaQ6tTmb
-	 HD2oCLyUuwW9h76LgBQtqWt2XnKqipU/mxv3139BKA75lPxsDuJOFsyMvbpktD8pZJIgn
-	 Cpb9SaGDgKsPkx1DHFPA0540FRSP4lb2eMsRxHNKkDUx7Tl1USW+01p1omw7KBK6N/xlV
-	 Xhp54QkRS5dgL6/3zK5UVopYh2BjXsN+ZYEuZvybXMYPhVb1Bz1PhUqBBGekWM2zE81tH
-	 e63KwNuu6jeDNkICqbA4MMFT6NfWQiWimwQUhJkc1bjMI3hCmEcV2PxVfn2rfocKrOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255123;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
-	b=D+ftt6X7K76z+PuR5n0Ra5lZkSEWbkG+FlwJ+9WGX96TA7NmL4dV//sIVwPdgsOnjaPs
-	 ioWASEHoVzi+kKEUDz3KD5HvJMN2DyHdI3lKFlWCpwHd1FI7DSG6E7HJoeCYytqqsZVsj
-	 8SoWzXmxNS2mPQ6BouVgqOESsSLOVVfH8nGIY21gDoxpYM6ZgI36MhPuFdTfogJQKxlBY
-	 wqKXn1+9XJY9MncgCaOcMdIy06JMr/nNO36MSlNQ3a+TYJDlGKPblCXa3RICSXe8YnTjJ
-	 QwzG3b5D4Ns9zxzDPb7WZ3EpGDIylctEDE8vDhwlT3U/q5UInZBxaoWV5CJivJsMg3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797255177;
+	b=pn2+mmq32po+JTrppenjj7h0g/cQ1fzGZe+9jEzwHRLy2ZEBVsTiRnMr5et5h6JoT3W9
+	 +LXICRBsGPqK0AXH6HulhSQ0QBMy7lOwI9UiLBcsnMZi/zrxcpFs1DU+cQ9qjOCntX93J
+	 r8ppq2r25oN/T/fGBDBF32XvhG33CRk7g3dri2Zv9TXUBLwZ7sLMj1661csaMbzBnv45d
+	 nBUj8f9WvLISN+I3+l9o7/9dpA8pECdz0qatD1Ms7SWQbbnoOMuYoTzOvl0EeQ8WaGB09
+	 FDSbjSJe9pCIvqDz3RqzzyVm2kqMjMgZRDBavlic29gL3FYUfWoTRUolO0ZmTSIjGWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255177;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
+	b=VTO6yCt+yEaJf1SJ7+qL6fxhW3cGXpghXocv9SYXDk9c0z27Wt6qEaITxl/Bao57yPoo
+	 qJ5ZeNgP2QBsvS3bOrIiDGLGmDSHK5YaIc68eExsDKv0pwVSAmy/LoQHPEVKtS2i5Sw/Z
+	 fpyhHc/adOXxlt9emcGkDXP/6Py8c5T8uOSk0Jg/scnSKZfCc6uCDHA//JUC1vHIIgnEK
+	 m5EvDC6DkDG6y6OUbLssGDqcxquduXX7Zw4/7EDGwZYvCqu0dMNns9pgIzySGEp4EPIBQ
+	 LxSudoiHc+hNEGnjXbCEa5vs07o//2XOOq3WSc8CCjeGd4rLfdTuruQrNh/xBfPs0QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JKOPgvBY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.62
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011062.outbound.protection.outlook.com [40.107.130.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8677606A330;
-	Mon, 14 Dec 2026 13:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178C8606A327;
+	Mon, 14 Dec 2026 13:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178C8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFA81F00936;
-	Mon, 14 Dec 2026 13:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255123;
-	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oKsIVV1Hzl+7jvaU/XNzWz8SfkgfPLUzyZZf2g3yhICtuba/0mBOn2WVXdA+pGXLT
-	 NDfFLoZP94XAo93kwkjE9LDE7pVcsuEKAdUTP8Km9HN0THiQGeYMbsV8RAsfzkz3bz
-	 9ragDMGMA78zKhZuipilUfdBKRxYlE11ea/fHuoKDPNADZ+F9+tdTLKAqYg+N/zyV0
-	 hZcdEjcV6D9UME/kBSGZQBNvSE/BTi2xLINdstvzS+5iqVbWmjUR9Vu0lY48qst8NT
-	 tcEknCxSZhRvIVt6XuPmeUxImYV6viCILDc6V0N3B6pUG2UkkkCG/bqGx/3/58EyqK
-	 JslitVK0RamaA==
-From: Christian Brauner <brauner@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	peterz@infradead.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 01/13] sched/mmcid: Move the execve() hooks into exec_mmap()
-Date: Mon, 14 Dec 2026 14:31:51 +0100
-Message-ID: <20261214-kursrutsch-zeitweilig-betuchte-c948d0597b4e@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com> <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JKOPgvBY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CwMWKdgv6ebysRCyiBVYFaZFQf4eyGCcaFbC97LsIJYlceAPUrS7ALeEPIKAW07Q9MnQLOTtM4Z2ayP1iZsfjzc3MmU99qapmKdktu91xah3t4P8PPKfJo42Cjj3PyFoaoeqd4adF9LswxcAMU0JRqF27TSAMxI8DZxk5jRnW57mlHji37tyZyYq3zKYXnCYF1hAzhwAoEszFSk6G3qoqWWc2LyHlAmn4XWAIElYm66XsJyZbCbcCbgcnd+vmQJZlIKP9Fi0yUXK5v3giN0Kp1amxp+yYg7FaZSW3lnM0/4PD80Zl1zZ6oxNSzu2nk9gY/IFecSiY3EwCpi8XyW66w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
+ b=Q3pRDSV42xWb98BI/EIF557R8mOJvSsyP8Fx8jouPYACTH+AgPgFbbb2e3wrnBL26n9vX/vyqIO1eLW0Kxv77ET88Adt9T+HoVkLMjDGblYHwakJ7pjPdHZ86udhsi4YDxEm704mpjvZ4Ij93raqBIuyFcXBjXETKMaPQhopgdSYDA3/1Z9uAgx0CLenazK6ijjTu7Xf/r4mCjVwMPtYfC+VBpQnuJKjNNPLI3DN80p5//Clmzsh2jMY21GK1judXYthtItonO+LQ2I0YWpq76cQQEkMT7fLgs8DIwlKLGTay6/dmZa2Rsg2dpRJDlakhSiDumIsk6JHYcwhbYx3/A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qeekxPi6BEaZzrv+piLgJ5zODT4eAQvLbnoFupRA7tk=;
+ b=JKOPgvBYEzCLks+CRzofkvD6Qw9/8dIg2d5p/lp8yNum712y95RjN1Y00F7oLlWc7Fm8qAZxwnDzpMdeSiQyt3QKRGXgfxYf30l9a+fELda+X7pHd/8zu6lWn19SJTt3IiyDIdR+/JKytLFKOEfu9LcGkvXmve9l94Vo2HGWIBCJpJOfBqXCZT+9ukdVbMJLVFKxph9ZG4ypB8hN330eXmSMHdTnmZT+ipfjKtLO88q5NDDnl8HxA3tJ+T7Km0F4ZaFaBh9a2ZxCjVrQTUBrO+W3ls2QmRr3o9a9qyxri7wrDoML1RpjR0f26Gh99uCYag9Jy8I2mU84zCPbgpxz7w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GVXPR04MB12316.eurprd04.prod.outlook.com (2603:10a6:150:2c6::8)
+ by GV2PR04MB12679.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 13:32:52 +0000
+Received: from GVXPR04MB12316.eurprd04.prod.outlook.com
+ ([fe80::fc6e:ca22:f065:def4]) by GVXPR04MB12316.eurprd04.prod.outlook.com
+ ([fe80::fc6e:ca22:f065:def4%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 13:32:52 +0000
+Message-ID: <b4134b6d-70b4-4bb7-8755-91e6630c6cc6@oss.nxp.com>
+Date: Mon, 14 Dec 2026 15:36:07 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] firmware: imx: scu: reset rx_size before sending a new
+ RPC
+To: Stefan Ghetu <stefan.ghetu@nxp.com>, Shawn Guo <shawnguo@kernel.org>,
+ Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
+ Dong Aisheng <aisheng.dong@nxp.com>, LnxRevLi@nxp.com, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
+Content-Language: en-US
+From: Daniel Baluta <daniel.baluta@oss.nxp.com>
+In-Reply-To: <20261214132251.2110038-1-stefan.ghetu@nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: AS8PR07CA0052.eurprd07.prod.outlook.com
+ (2603:10a6:20b:459::13) To GVXPR04MB12316.eurprd04.prod.outlook.com
+ (2603:10a6:150:2c6::8)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,146 +103,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5443; i=brauner@kernel.org; h=from:subject:message-id; bh=LtmDoSF/6g4hz62WjLzCShbS5l1lY5j/FXmnxNnIrTo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH+/IVt93NTrA9T6Zrob/fPrp7bJZnnQrGiwXU HduzkpYNs+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/vyAAKCRCOsFbVPuyx LSvLD/kB6LNXsIhGKV785a/MUirkowv9HqUYeOFSpN5yqKBwrzLtjJdx2e1jAQT+6pyO/772Uzc NPcB4au/dPtQBiBG7BvUDDoy6PFsxX36yZArc0kVRe38vJvJxLyTIjxDeA2uRFvm8/xj1THYWY3 mPmguplBNrlcqjFWPsj+PBxhVjPilpzcvHmk4sg2YFnd8djc3vt/vIrle2bxO6Qmuvpr7F5Yl8r PGQqRaY2X8NQj6021JL5Y2ZUwXo9KZz4Dt78ArUjo/Pba/NH8AMgWH8+HC+feLc80nLntUScx5J /BYKkDfMijpModGBrjlPn6zixBe5ZMKWq8HeeIcEltBrCFgJM/sZEc/L+tOwZstJLejWNtPuOgL OWhYzDchwOwjmV1nqwHapigIKivNycGMA4BceDX7oez0BygjWbTgPqbnFBQM8p99ULRSOu8p19a NTl2L0/FL4i/1SO2Miu1y7GEuNyNYLoho1W1h6kxZYz6aWQxj3MV1Zi7Ob9fp/kXttihAUSBPcu DBWzOHYV9Bw8vAp9gzX9DUKuLDbeF4bKQim+ED0YrvStoltLIFYMq43vxkDiZwnTZoD5SKHlEMb ysAew2C3EgpMyl5jtHYa5y+6+YZV/+CMsXVwcuIeYogQxNrad3CpTYErsCNHW/Qs94Ck7NPkgY7 O7MIAmJRxD
- SgQ+g==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GVXPR04MB12316:EE_|GV2PR04MB12679:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 18ba4fbb-b33e-4b00-9ebf-da9d50d033c4
+request-id: b194e5f9-edb6-4694-3446-08df59e6c0d6
+X-MS-Office365-Filtering-Correlation-Id: b194e5f9-edb6-4694-3446-08df59e6c0d6
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|11063799006|56012099006|6133799003|18002099003|22082099003|261021121427099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	n8EpOTELE0UyWtxOHksb6TE6aRf+zocbLtzQ5nJG6Sruq/Bc2G9qWmwh3bXk+CZcjVOy5AwAEu1e4TCS1tBkWwmtvRT0eXNU3Mv5RPXfEKGL4ltkhJ5cjq7u97QB3DuoSvZqJzdrv0uZPo54X2uvQTscJD4xOkzhaMo7sZjutBsfdKY+LWFDIjAw3gVYu/ZUhKNON3KwqwCDtilyveQPFQ7oc74iadblJXXp4ShYFWIJTf4hwCtez/4FDmrywBVKZQp+NNhnFeIYs5RAHkOTk1sZFZaSsRqgKEYKXeEmSSDoCjFFDmPPtBoIqFm60Jy74P2wTTqPnoKuXYCEkEHTpxaH8cFYCXooIpr1gxafx1HPHuvKMhO+/BypndTmekVgtkO8UiO+cApwGktCsHPKbO+p/jnhsanZCnX7VbkiDVvgfLum64E6ZhEOTxFJgRoBMEe7i8ozIN1y6zOjJewIzlfiC16+y4fWr1FRKdojktkPrX7fe64Nf+klkCX1QyxV+0ZU7PwvBY0YF5BCk9Qk/mwQQAq2qdCzQkMpiqq+SaI6yehA2m90XxRd3zvHUPXIc7DUgsX/FjNblAVitn16602OjIMlMC/Tbarl1UcZhYrO2BlQTtmrhKAYXIzRiwGsnAIsklzW0M9GYbMPLa624dZqUdbOVWzlPEXhVLneTIQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Rmlrb28raW81RjBTbFdTOXloUU90Y0x6b3o5UGdURlFVWDdUd3piamZBSmk0?=
+ =?utf-8?B?TFU5bUlCSzhHODZ5OGVWZ2IrZnFsS0ZKSm43TjJra1ZDUlJER0lTZ1NDTzZ3?=
+ =?utf-8?B?Tlhxemt2VloxYmw1a0hNR25yRkVnWk92c1NvZG1kUFN2WjJUWUlqSXlYZUxp?=
+ =?utf-8?B?M2lmeWNxRXpCOFdQUmlGTm1Zdi9TN1dqSERpOHhDS3pYY2lSWTk3YTRUUnpz?=
+ =?utf-8?B?ZFg5TEhaRUh3K2dXdFFXQkpuR0MyVUd4ejNKVFNKLzVvWVhqZ1IvV3U4Qldm?=
+ =?utf-8?B?OUxJM1k4dXRMWmtLeXljYTFRYnZCd0Z4U3F5Mkwyd2pEV0xYL2JuSFpmamdJ?=
+ =?utf-8?B?aXZ4UjZ3SUgwTlkyRUgrL3U0QXp4RjhvZHlXMU42LzVWSGw4ZFloY3pBVWtq?=
+ =?utf-8?B?T1VDVHdZbFE0WXNVR2dyUWNKR2wxbzdhYXJnQXUwc3daZXBpdWI4ckRVWkx3?=
+ =?utf-8?B?eVJjMG1HMTRPTEkwMG5EeE4ydWtLTkE3L0tsVmlpOG1mNXRCVFhqbzROSkpO?=
+ =?utf-8?B?OGhMazlTOHV1TlBqdEV4MW1pa3g2RzRHVHJaY3NLQk5mNjlKMFFSYWxQYVlt?=
+ =?utf-8?B?M0tBZC83b0Exam1NNWVaYUlJUUNlRm9nYk9zRlk5R0I5OUkzMWRFb0wzSGxm?=
+ =?utf-8?B?VnozT3VwTkRWVTJhRDFsUEF5aXEwODJMMEdhdm9pUE1PWmhKVWtDNE50bU5y?=
+ =?utf-8?B?cCtFeHFPTWxCVk5xS3ExYzZuMUNOM0tYckYvU1A5M2gvTVp4YkdzTHF4YnJj?=
+ =?utf-8?B?R2tpVjFEeGhQYXo2T1ZFbThTN2VMeVlYcEpESVQ5Ry9aSTBRdURwT3ZhQlFp?=
+ =?utf-8?B?dVBkTWttelM4TlBabXdFT1V4TEllS0NMdWNKWWc5OEhobnNXL2dXaEtmM3Fm?=
+ =?utf-8?B?RTFOVjdrQU9mZldQbnV5L1BObTFxSDNFYXpNYkxabzlBL1E5Wkxiamx1bXhU?=
+ =?utf-8?B?RkdRSld4YldjalQ4WVVXOWN3VldiMnVWRmo5Zk9WVVVKWVZOUllKLzZvWnB2?=
+ =?utf-8?B?MmVMVGUvR0ZRNFYzS2pDcXBvOXg1ZXdWeWpVbURhQmNvenRwcnFQNjJ4ZTUw?=
+ =?utf-8?B?WXd2MGNRMm14T0hjYlJaN21oa0huSXYrMGlad3U2YnpGVE5WRG01VXErNW5G?=
+ =?utf-8?B?VkJZQWRoM1lERVJyNmRtL3lWeTZCNTYyYXNTZTBOOU1kVnU0cXcydXoybERZ?=
+ =?utf-8?B?WkZKT2dkKzhwTDZwYWdIOWZXM0x3aVZSYjRNenN4VFhQRW11ZXk4Y1phOENM?=
+ =?utf-8?B?TjNoWmk2NUNTUmdvdXhVZlFUaFdFelhjTlI5ZGpuT01yQjJ4L3FzUEZxdkp6?=
+ =?utf-8?B?YUJTZ2c0WU1jaGg1SmNuU2NRb2tkRkdhdEtyTzJTNW9VOWQvRkpTbkhNY1p4?=
+ =?utf-8?B?Z01waTR6d3ZxRkFVNTRMRXRKdGY2TzBnRmpkcW8yZjJyZ3hwdnhRdjM2aFFS?=
+ =?utf-8?B?Z0JvTUliZU84MmEvSWdnbVVNZjFMaWdUR1g1Snp6YzlwdERRRlFXUDlLZjJm?=
+ =?utf-8?B?ZXI0Q1dkUWdYRzFZelVyWVdFcFVmd3ptMHYxSmcwMmZ2L1hhZ1RweTdIcnd3?=
+ =?utf-8?B?R3VDb2Z6V2ZtYW5tVjdsNjBRVU9JTE9PK25VSzJmbG51MTQwc2NYcW14VjhN?=
+ =?utf-8?B?SXJHREZNOUxWQkFkNTBUQzhwZmZLc2R2cnVyWnVGSHRBcXJHZHVQTXUycHYz?=
+ =?utf-8?B?NjdQMXEvN3B1R0E5VWpWOWtRYUZvZGNDYVoxeVdyV2NCMXJsSUhBY1hOS3RQ?=
+ =?utf-8?B?RVBMdzEwTmNQNGFvUi9EOXJzcHJSVVFlWVFmS1NzNUZpTEJRYy85K2dxbTNG?=
+ =?utf-8?B?OTZGS1NkblNUa2s5bkU3UVNHSWoyQWJhSTJzc2Y4cFJxVldERm93MU53YjNS?=
+ =?utf-8?B?ZHVBa244VTFrU0xnTWRCQ1AyMXpmOUpUVXB3N0JpZzdmWW1DdTdkc2h2dU1T?=
+ =?utf-8?B?MWVWMUJ6MG1sOUVzSCtxQk50TWtMbzQrb0ZDMWJBc2NkcFJQS2JDc1gvUUFh?=
+ =?utf-8?B?c0ZiWnRqaHlkMnZuODNLS1RjRVF1Nk04RHJDU0hGako4NUVUL3dER3g1bnps?=
+ =?utf-8?B?c3czUUhPTk91QWZUR0xSZUVvWVI2K245c3Y3b0lhYXY0RjhsUnR5WTNlSTFr?=
+ =?utf-8?B?OHB6WG1paGtuOE9VbmdhbUhDNzVtT0hvbzFGRkRMb2NCU1lZOURXR2IyV0JN?=
+ =?utf-8?B?ZnBmMDRudzJTMk1wSUZobG8veVlnU1lZSTlabEV2TCtKWk1qd2JjYXlURUI5?=
+ =?utf-8?B?ZU15TEUrZG1YNWU4MDFNaVF5cnRKdDRRNTBSYjlyNWZCV3Bqc3JyendoeDN1?=
+ =?utf-8?B?b0lhcm1KZTJiaEh3elh6a2FySUhyRTYrNWRkMEMzVFRSanNCUTErUT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b194e5f9-edb6-4694-3446-08df59e6c0d6
+X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB12316.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:32:52.5743
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VvL44zc5N3YCSuK+fo6teFjbzQ+gWl2D+aSaxZIIn0u+K6DA4OCJycR8U1StgCWgugaMbLuw/FUGGf1lnwDQgA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12679
 
-On Tue, Dec 01, 2026 at 07:27:49PM -0500, Mathieu Desnoyers wrote:
-> @@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm *bprm)
->  	} else {
->  		mmdrop_lazy_tlb(active_mm);
->  	}
-> +	sched_mm_cid_after_execve(current);
->  	futex_exec_done(tsk);
->  	return 0;
->  }
+On 12/14/26 15:22, Stefan Ghetu wrote:
+> From: Dong Aisheng <aisheng.dong@nxp.com>
+> 
+> imx_scu_call_rpc() resets sc_ipc->count before each request, but not
+> sc_ipc->rx_size. rx_size is only updated when the header word of the
+> reply is received on RX channel 0, so until then it still holds the
+> size of the previous reply.
+> 
+> In the non-fast IPC path the RX callback completes the request when
+> rx_size != 0 and count == rx_size. With a stale rx_size, this check
+> compares the words received so far for the new reply against the size
+> of the previous one, instead of waiting for the new header.
+> 
+> Reset rx_size together with count before sending the request, so the
+> RX state starts clean for every RPC and the completion check only
+> triggers once the header of the current reply has been seen.
+> 
+> Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
+> Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-Sorry for being late as this in tip already. The placement is fine but
-this now takes mm_cid.mutex of the new mm with exec_update_lock held for
-writing.
+Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
 
-I have a series that moves most sleeping stuff out from under
-exec_update_lock (cf. [1]) and that I plan to merge for the next cycle.
 
-We've been piling work under that lock for a while and every reader in
-procfs, ptrace, perf and so on waits behind an exec that sleeps there.
-
-I know the mutex can't be contended at that point so this isn't a bug.
-But I'd really like to end up with no sleeping locks under
-exec_update_lock at all at some point so that we can keep it that way.
-
-The join doesn't need the mutex in the first place. A task can only join
-its own mm and the exec'ing task is the only one that has the new mm. It
-has no user yet. So there's no fork(), no exit() and no mm_cid_work_fn()
-it could race with.
-
-The first user doesn't switch the mode either so it never gets to the
-fixups. All that's left is pi_lock and mm_cid.lock for the affinity
-changes. So sm like the below on top of core/rseq?
-
-I don't care if it's done differently. I mostly care that there's no
-additional sleeping locks under exec_update_lock.
-
--- >8 --
-From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH] sched/mmcid: join the new mm after execve() without
- mm_cid.mutex
-
-Commit 0d47f7f041cc ("sched/mmcid: Move the execve() hooks into
-exec_mmap()") moved the join of the new mm into exec_mmap(). It is
-called right after the mm switch and so with exec_update_lock held for
-writing. The join goes through sched_mm_cid_fork() which takes the
-mm_cid.mutex of the new mm.
-
-The mutex is never contended there and exec doesn't need it. A task can
-only join the MM CID management of its own mm and the exec'ing task is
-the only task that has the new mm. The new mm doesn't have a user yet.
-So there's no fork(), no exit() and no deferred mode switch work that
-the join would have to be serialized against. The first user never
-switches the mode either. All the join needs is pi_lock and mm_cid.lock
-to protect against concurrent affinity changes.
-
-Add sched_mm_cid_add_first_user() and let sched_mm_cid_after_execve()
-call it with only pi_lock and mm_cid.lock held. The join stays where it
-is and no sleeping lock is taken under exec_update_lock anymore.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- kernel/sched/core.c | 40 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 32 insertions(+), 8 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index fd441faade46..48b38dfc2515 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -10700,7 +10700,9 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
-  *
-  * mm::mm_cid::mutex:	Serializes fork() and exit() and therefore
-  *			protects mm::mm_cid::users and mode switch
-- *			transitions
-+ *			transitions. Not taken when execve() joins the new
-+ *			MM as its first user because nothing else can get
-+ *			at the MM CID state of that MM yet.
-  *
-  * mm::mm_cid::lock:	Serializes mm_update_max_cids() and
-  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
-@@ -11080,6 +11082,14 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
- 	return mm_update_max_cids(mm);
- }
- 
-+static void sched_mm_cid_add_first_user(struct task_struct *t, struct mm_struct *mm)
-+{
-+	sched_mm_cid_add_user(t, mm);
-+	t->mm_cid.cid = mm_get_cid(mm);
-+	/* Required for execve() as the task is running */
-+	this_cpu_ptr(mm->mm_cid.pcpu)->cid = t->mm_cid.cid;
-+}
-+
- static void sched_mm_cid_fork(struct task_struct *t)
- {
- 	struct mm_struct *mm = t->mm;
-@@ -11103,10 +11113,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
- 
- 		/* First user ? */
- 		if (!mm->mm_cid.users) {
--			sched_mm_cid_add_user(t, mm);
--			t->mm_cid.cid = mm_get_cid(mm);
--			/* Required for execve() as the task is running */
--			pcp->cid = t->mm_cid.cid;
-+			sched_mm_cid_add_first_user(t, mm);
- 			return;
- 		}
- 
-@@ -11234,11 +11241,28 @@ void sched_mm_cid_before_execve(struct task_struct *t)
- 	sched_mm_cid_exit(t);
- }
- 
--/* Reactivate MM CID after execve() */
-+/*
-+ * Reactivate MM CID after execve() switched to the new MM.
-+ *
-+ * A task can only join the MM CID management of its own MM and the
-+ * exec'ing task is the only task which has the new MM. The new MM has no
-+ * user yet. So there is no fork(), no exit() and no deferred mode switch
-+ * work to serialize against and mm_cid::mutex is not required. This is
-+ * invoked with exec_update_lock held and therefore must not take a
-+ * sleeping lock.
-+ */
- void sched_mm_cid_after_execve(struct task_struct *t)
- {
--	if (t->mm)
--		sched_mm_cid_fork(t);
-+	struct mm_struct *mm = t->mm;
-+
-+	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
-+
-+	/* Protect against concurrent affinity changes */
-+	guard(raw_spinlock_irq)(&t->pi_lock);
-+	guard(raw_spinlock)(&mm->mm_cid.lock);
-+
-+	if (!WARN_ON_ONCE(mm->mm_cid.users))
-+		sched_mm_cid_add_first_user(t, mm);
- }
- 
- static void mm_cid_work_fn(struct work_struct *work)
