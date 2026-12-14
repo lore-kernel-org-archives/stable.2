@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218190;
-	b=hT8h4qW3EdD9cWw/fAUShs8T1jndft5ARGl2+8ULibYlbbbKf8aO8BOVffQB/pwISU8j
-	 +ifiBOQZTHU8Kpz/eel4jYw3hjbE96Ir4KOuLqfuHnX/A6oCqkp5PXZJZ2hOOSfCCPnEF
-	 0wtOX0+yfYI8n0IUIFPTZxuBOHyib0aQVyq9/TupIa4Z16oYHmzCkwYxpGQQMzf3hh7wu
-	 loceqS5sdszCoV9V9KgsYG90RFoQKhNsh6G+bTwR6Jde7oLkpKILk3hjBwFZXlZnkfwg1
-	 K4TfYg1DQO5cRwTqOUj6DSuEFsc62PW1bbUR/zm+qjxdt6pRb52ssTCnSbKU0Vja1Gw==
+	t=1797218744;
+	b=IL2i8NI0LASt9GeOMswOh5i3j6boyIgkA/MoM0Moqn2//HlRZtaM/1si4CgxeQVk6J+L
+	 ATz59o4pXytgMWSBYBF/gh/O1btlKumbvpD5yQ7S8hbI8LDhqCfgOedHjH7q0QOZsGJyV
+	 qMIaqA/cwxBfj5Ko/uNJTgw81iCvBhVv4LsiS+lVmlb/2YzN9z3XBZsULlzyQFqoJcAZ9
+	 e0hliZCMO3XQWKvpQILLBexnjLxZPcEhFAKFroeYhnhZPa03FJ9wwwFUyvsYUkSGQCdIc
+	 4d61BaGUqJG0SoZpRtoulCIjc0NYdf1S0uPC/yVNGWnP8wjR9ztpeBrhV9jUcoX6YDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218190;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=eqFy4U6dl/7C3yd9U+L5dE1iS9KgL6P0lSEUpv0JgTE=;
-	b=WwHoESj18NDaDry1HDS2NHB7WucBX8QkDtURhk5n5tp4LP0kB071JEa8jAE6bjTvtMwW
-	 210WbIAuHHsco8wJLetBptJrSz+nBZtJXeRSNs+zYIUJZ/XTTndqDiR8xF8YvmV6AsQW4
-	 Jxvlx2a0jNjT61V2qE1HlFORkKNpEp8Zm9s2UI4b4VWumn11IDfUeb37R1CBxXHchvua/
-	 mq1ZNZ3Den3jX/RFnyTGcm174u30gnsk00afdEZSUnEu40Mj1759HGsiLHl4sMz2Sc983
-	 PabcG0xLIdOWgjxgbY9qwt3Bkr2WhBTV5F5ri+b8ydirPeP4IOMGB8clHPit0/UiRrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218744;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
+	b=b5kp5bZqNxzCQpnA+u7BFliQNS9mrdwEQRb9fkLLm9T9HRoaRIXeqzaORJrjFNY2Nm0C
+	 iKOKlrUQSc2p8dSRneelHef2hyKiMG0Fq6oUz/KI2PxagKSUBapbiV+uMJF5CBWMQBbFS
+	 xC0H5QkePxR1VYQSJidWM+3dyvvt30dzBQpaS/K13/IxIV1sboWzJ9jOnySxCAVDhIloO
+	 /xXr0KZSQ2PB86frOuZE7LfKzSex7PkDijrCCarBQsy0q5h+NJx8ZTaEPzPTi+CnPsJh3
+	 RuzRkyEAXeF70HsOEmf5kKySq2LR/e2+kx9vMcu7vhbr6SJkoLl1KibBKFHS0SuXtMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.177.127.193
-Received: from out-utut-a193.jellyfish.systems (out-utut-a193.jellyfish.systems [198.177.127.193])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE023606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE023606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [64.118.140.61])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jnlgl24xJz8sWP;
-	Mon, 14 Dec 2026 03:16:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1797218167;
-	bh=eqFy4U6dl/7C3yd9U+L5dE1iS9KgL6P0lSEUpv0JgTE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=iXabjCmqFPJkqas5D+ck+ZBVbFJPPFuO8Dj+ur1JzPcbnzMdUMC8HPRP58BIfTiFX
-	 wE/vanHiA3tYB/ovRE07h+ZTqIIBui0LUgs97JmdBB/jorwoj0YJt1GKsgLRIisQMP
-	 gKdxUqNze6PZzLN9rjcqGLic0L6eB83vnCXU1LZ0MdXWvz8GWVlup40QxtUaGZEHpv
-	 /Pb/olRlvjbpbxz371LtpXtdNKPUWxgYbtQ1UWFS1T0Xo9Im4tTo/NAeLO2MzauFFG
-	 06NRh64YIqpBgHlFlB0liOOaAdMam0D7XXPCsQIAddF16w2H7zQ/OTkTCIzODMB9af
-	 OwD5Do1TXJ1LA==
-From: eltavine <me@eltavine.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iommufd: Hold objects lock around iommufd_lock_obj() in unmap notify
-Date: Mon, 14 Dec 2026 11:15:58 +0800
-Message-ID: <20261214031558.26563-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7833606A31D;
+	Mon, 14 Dec 2026 03:25:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFYFo1ct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BB91F00936;
+	Mon, 14 Dec 2026 03:25:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797218744;
+	bh=Mwy+liscgkK2khY1fx/YJO977tN5jciVK3Xz0lpU6Wg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SFYFo1ct9dL0ayRmcEacoFyZ5k6JmzOznz7Zpo6ZC4lenQHGApvuK3y4sEVmWiroX
+	 cvsdsvRCVcUtGfI+wPd9IZ2U2sO2M3OFm3BfP0RGJFjm4wGcJ/dLXnuJbGTQUeMaKF
+	 5XniaoCyHJKwWiBdvgtK9yGMOOAGJrM6brDynanUoVwAry6bMV++rbHvzGSxQtQ8Sw
+	 2iSBf4pQ8qjLr4HYv4Kp4v/O7Y1h6zjuJ+CcXDfP44AKGWCIil0c02ndQ/ZYY1m6nZ
+	 w9lkXwu5Cjp0cBOA/p9Kz/1iW4ufAbe4TJSjw3RXcWvioU+fY5koI7wYmtGv2kSeGX
+	 o1B9u1Ynk1b/Q==
+Date: Mon, 14 Dec 2026 03:25:39 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Shehryar Ahmad <shehryar.amd@gmail.com>
+Cc: radu.sabau@analog.com, Antoniu.Miclaus@analog.com,
+ Dragos.Bogdan@analog.com, Michael.Hennerich@analog.com, Nuno.Sa@analog.com,
+ Robert.Budai@analog.com, andy@kernel.org, dlechner@baylibre.com,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, linux@analog.com,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: imu: adis_buffer: fix buffer ordering for IIO
+ core demultiplexing
+Message-ID: <20261214032539.0699f798@jic23-hlaptop>
+In-Reply-To: <20261208173601.40035-1-shehryar.amd@gmail.com>
+References: <20261208173601.40035-1-shehryar.amd@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,60 +63,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Concurrent iommufd_access_notify_unmap() and iommufd_access_destroy()
-can cause iommufd_object_destroy_user() to fail with -EBUSY:
+On Tue,  8 Dec 2026 22:35:16 +0500
+Shehryar Ahmad <shehryar.amd@gmail.com> wrote:
 
-  WARNING: drivers/iommu/iommufd/iommufd_private.h:241 at iommufd_access_destroy+0x7c/0xb0
+> Fix adis_update_scan_mode() to iterate in scan_index order. The adis
+> library constructs the SPI transaction in channel array order, while the
+> IIO core demultiplexes the buffer in scan_index order, causing data to
+> land in the wrong slots.
+>=20
+> Signed-off-by: Shehryar Ahmad <shehryar.amd@gmail.com>
+> Fixes: aacff892cbd5 ("staging:iio:adis: Preallocate transfer message")
+> Cc: stable@vger.kernel.org
+> Tested-by: Radu Sabau <radu.sabau@analog.com>
+> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Applied to the fixes-togreg-for-7.5 branch that I'm using to queue stuff
+up during this period just before the merge window.
 
-Because iommufd_access_destroy() returns without removing the access, a
-caller freeing access->data afterward can hit a use-after-free when
-iommufd_access_notify_unmap() invokes access->ops->unmap().
+Thanks,
 
-iommufd_lock_obj() increments obj->users before checking obj->wait_cnt
-and requires callers without a reference on obj to hold
-xa_lock(&ictx->objects). iommufd_access_notify_unmap() only holds
-ioas->iopt.access_list, so iommufd_object_remove(REMOVE_WAIT) can
-acquire ictx->objects after zeroing wait_cnt, observe the transient
-users increment, fail refcount_dec_if_one(&obj->users) with -EBUSY, and
-restore wait_cnt to 1.
+Jonathan
 
-Acquire xa_lock_nested(&access->ictx->objects, SINGLE_DEPTH_NESTING)
-around iommufd_lock_obj(&access->obj) in iommufd_access_notify_unmap()
-after skipping internal accesses. ictx->objects is a leaf lock with
-respect to iopt->access_list, and SINGLE_DEPTH_NESTING avoids lockdep
-recursion warnings between the two xarray locks.
-
-Fixes: 6f9c4d8c468c ("iommufd: Do not UAF during iommufd_put_object()")
-Cc: stable@vger.kernel.org
-Signed-off-by: eltavine <me@eltavine.com>
----
- drivers/iommu/iommufd/device.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
-index eb86619bbb..2068a8abd9 100644
---- a/drivers/iommu/iommufd/device.c
-+++ b/drivers/iommu/iommufd/device.c
-@@ -1388,8 +1388,14 @@ void iommufd_access_notify_unmap(struct io_pagetable *iopt, unsigned long iova,
- 
- 	xa_lock(&ioas->iopt.access_list);
- 	xa_for_each(&ioas->iopt.access_list, index, access) {
--		if (iommufd_access_is_internal(access) ||
--		    !iommufd_lock_obj(&access->obj))
-+		bool locked;
-+
-+		if (iommufd_access_is_internal(access))
-+			continue;
-+		xa_lock_nested(&access->ictx->objects, SINGLE_DEPTH_NESTING);
-+		locked = iommufd_lock_obj(&access->obj);
-+		xa_unlock(&access->ictx->objects);
-+		if (!locked)
- 			continue;
- 		xa_unlock(&ioas->iopt.access_list);
- 
--- 
-2.43.0
+> ---
+> Addressing v1 at [1].
+> Added fixes tag, and tags from RFC.
+>=20
+> Link: https://lore.kernel.org/all/20261124213118.63979-1-shehryar.amd@gma=
+il.com/ #[1]
+>=20
+>  drivers/iio/imu/adis_buffer.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/iio/imu/adis_buffer.c b/drivers/iio/imu/adis_buffer.c
+> index 9d317b627eb..5a3d054ed5b 100644
+> --- a/drivers/iio/imu/adis_buffer.c
+> +++ b/drivers/iio/imu/adis_buffer.c
+> @@ -112,10 +112,10 @@ int adis_update_scan_mode(struct iio_dev *indio_dev,
+>  		spi_message_add_tail(&adis->xfer[j], &adis->msg);
+>  	}
+> =20
+> -	chan =3D indio_dev->channels;
+> -	for (i =3D 0; i < indio_dev->num_channels; i++, chan++) {
+> -		if (!test_bit(chan->scan_index, scan_mask))
+> -			continue;
+> +	iio_for_each_active_channel(indio_dev, i) {
+> +		chan =3D iio_find_channel_from_si(indio_dev, i);
+> +		if (!chan)
+> +			return -EINVAL;
+>  		if (chan->scan_type.storagebits =3D=3D 32)
+>  			*tx++ =3D cpu_to_be16((chan->address + 2) << 8);
+>  		*tx++ =3D cpu_to_be16(chan->address << 8);
 
