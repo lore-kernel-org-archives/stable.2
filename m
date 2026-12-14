@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243250;
-	b=ql9U6OIO8oMshR/+ZbIrJuimNcwI//J9jKERoQbetTgSNnVmvmxV0cFKEW4RPAPoLgZQ
-	 UwYdbnFHJ07Xhe0VhJXVs6oGAKbBr0vTeS2WENc57twqJmUlSbYWkb3SBaoHnKT0+hfBb
-	 GDjCBm6UJEH/3eQuMIfhMfzb8AIqc+nE2vATREdSq4TlzksaPK0p92kcBwi744vkCj9v3
-	 8XwcP+XTIVvUQS0hAfOOAXEiHRrkSUHfzdkBJnPtDnb8O88oNLVPYnKg9h0MXQHdUHDVG
-	 VU7oToEqAb12YpKUIfVaT5Y+RFBntvrxvNKvb4ziTE9LIe6kU8cBIeIFH9T2+mT2eMA==
+	t=1797243280;
+	b=2jt4qFHRA2mWfQJyp9pqvacnx3gXC130ewXj/Q2n2y2JGOp4vkG154cCWErWKyuhpEuA
+	 T92YflX74ZeBQY2b7pGA6+ejJajfsFemrIdPV6J0Ut6EuwmEBUWREgnmkYUEZfeLd5QtE
+	 P3QXkpAmr6DsC5J/WvK7DTsjpwKMjKcZNDWtCeidJpmVQXyDCEUM8eQ14PUQIkCQ82l+/
+	 /Xkid9ZC3z+eo9lQ1AdxUKFUNJVbKpWcl60HfVFk/+dC+LnPKRgzp/SBQFHhcl002dQzR
+	 +8Kt3V4UwVcjQaB1bdyFwZgPlKhEW2hyPt00JBkJ7Q6XMrux5+RSROTSBaC7bdyFyfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243280;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TZTy8PSQugdtkKzd4l860NInVxyPkdGzK5ZIA0c3Pes=;
-	b=StFwsUwXj+Bca/TzwEanIiySUF6soJig5QC++2w/rSVUozzlcSsismH8H4ddKEbHYNPo
-	 JtjDVCtl69w8Yv0WruSBBgsUITWG8NUQz/oYeXeOUbQz/T4xjhnJi3c5hdlB+1WQnR5+V
-	 LyJOVDP8JEhv3Y37JxZZ/FF3eAt1Htr/oceCSjDpRIvYq6VZJXRgA/Xrw+v8WL2MRS/CN
-	 5Fq3iwfi8fvVCmVKJJsxxG8RBcgENqQNJURn2bK1dCJKa7z7HTPtCIu0YiBDNisH4Dx8Z
-	 SCRWwB8LJQrJFDUyN+WEPPXDaBWr44JdKbtpkxTL/dvxNob29dVeXWCave1LBfhOmTQ==
+	bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
+	b=mySlZ8IfJ95EGJW+OzUU74gS2PQu3WDydIcPGmPVWVmGAEQoiJMV+TT4gO5qpnUDoA5S
+	 6f9PdjimQAizrCtKazmWgNerF6UoILofC3WF8yk9hGxcySK0ZX0Vi/hf3EsacqVPoz76k
+	 btuxn6OZlarX8AQLtbNMSTo8xGBa2jsLdPjZv+3wkragqRuzE2tjSFPtvn44AdJdVaK0v
+	 VkFB88UKWC8OGKLyczf43ovUJwNhACqCjfMIiYYLy6erl6qutkmY5Wi59zrMOymveb2Xq
+	 fz3lmZMwbZ/kZQy0fNfEkG6sU8xBwkoA6vG6KrJeuAUmXEnjoTpewcK2TSd+U9UZuXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="PQLa/7bC";
-	arc=none smtp.remote-ip=43.163.128.54
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC1A606A327;
-	Mon, 14 Dec 2026 10:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC1A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AED9606A327;
+	Mon, 14 Dec 2026 10:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AED9606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQLa/7bC
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ms8t3sy8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243239; bh=TZTy8PSQugdtkKzd4l860NInVxyPkdGzK5ZIA0c3Pes=;
+	t=1797243277; bh=yNGIkaFZrWwM4LUv90k05hSflE9eZNT1d2Mt2e+MN0M=;
 	h=From:To:Cc:Subject:Date;
-	b=PQLa/7bC96lWNYS0gIwALRYLu3ps5bAfXZ1Bvo/zEGhOCM/SyjDK/YUUnqC2cKI3I
-	 mAfBgp8pkczt8apkKof2w7bj7wTrpvNR8DkM9SBTVAZgpVfuCsEDYhXicXsA76jCNm
-	 mQ0k0rA0uv20+ZG7K1WjuUXsQo89sa6DwI72ZN34=
+	b=ms8t3sy8tRpsQCl1+EfDxPrq1rTc+dsYBgwroTlKNJyGdsEpew09QzOO22p+tAvOM
+	 t/1FbMcABwpLTpMio06xVX/qmWrBbqGKj+D8+EVYzlH2DP4g5yXGSFAP/63eFPBsJx
+	 jaIer/HDhYvXWwra4Zad92vSx81NMo8Mhw/ET6Ik=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 372326E0; Mon, 14 Dec 2026 18:13:50 +0800
-X-QQ-mid: xmsmtpt1797243230tjdm84zer
-Message-ID: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoejPdkWNtWugxKinE2n8J3w5hzW3yjuFJDqQ8II+X/TpkRKO8yGQ
-	 OLg7XIWBaPltNooo8f0B1rDuyPeqY2kYkRJxaQHjP5BymXy7r8Da1s+jMxdp8bn/zP6hxylmvgrN
-	 1KGNwSLmfOTgWWneNZhYYqTl96oGzTymwKL8FCd40X4MNgBLl6wp2BD3hU3hFsOmmDJ9dWX0M8dC
-	 bX9QYPAENJqDv0M1lpG4NVrLmWUsUczSHWPOX7Zz66epWhrWBIDRGabkOPBRdvj5YiLfmvg4E5G2
-	 LcjmDB9LH9HeHi2vq37CXWKWxd26HT3lhJw2nGiBTsH4MRG4fgWoh6FxCZhWXrA7s4p5Tzd7LM4V
-	 A9Iy4z3Cqvo7PQrnSkty0D1VD4zSmNPkjmK2klW5lTtCtTeLhaFiJlFyZySv4lu0qMtRN7KZyVbR
-	 I1QSK0k0vXQ8uij2sIAEtxFMOxV/1IT56+wM0Wj7oY5+KPR7UgpQ6kE63xM6RI0DWB7m8WGNDk5d
-	 mqp7/KtFq9tDVH7KfJ20jsUgIIwb21UkQIu7WG9u70nwSy5WH51rcfYx6hQOHwTzJMl+ESXcaETc
-	 qGs2i1ZBa7ytZAdyYnpvUPAqOIvEASAQrKjv6Uc8IxeU1F2+LYhJMXdN/zxNJTMIvoZc/TyDvRCj
-	 5+5qLVM457ud4J4ghtXSIe5/HxawTTc5NmxhtANu3nmmDi4zGEJrz0cRR4m8dBZtWBThtC+5GEOM
-	 Cu4jtiUqyfEgwcA6wGFB6zvXpEFEL5KNsJ7ZqVZ4fIo3KQi5leSYW4uNI8cM6WKTwumjReZ3PQ5E
-	 WkQpNpShnoN6RFx8T+6JDCeEPiT0lSRLK9Rkyfbno1f18ZH22JL48u49a+1BkczX6lhYn8hcG5hk
-	 ZLPThDn3fEO9YX4ilXHqgJIOumFyXECWRbBnJx7hTL9QQjTyIsUH2xvY40hNJH/9lx0eQybAUEyL
-	 ERdIu6OE7A4bCBoxzN2t895KctdujUlY31IW+sl5kGeJtl+SJB6HmroEh5RbpVzYbWIhKlz/yFUJ
-	 LCHgY1AWeCa9LOLIpBHM73uD4vLT3RX3G2Grk2v0fc+n/wq0oFIpHUkwR+dXw=
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 39D06AD4; Mon, 14 Dec 2026 18:14:29 +0800
+X-QQ-mid: xmsmtpt1797243269tm2baizwl
+Message-ID: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJ36INDcNSd9uH2l+K/mLoMXM2zy9b8M1DGn+1vs9TbPRvv4rdgv
+	 6b1rUa7vajuACFpzCRIn+/urVCJvQJg0GsskZIKhrosAt8V3hE8E0/Q4exlM+MjW8xrOuupT/AqN
+	 k3nI9QT5d7n+t3GrMD06ZpbkXecV2d/SFoGTzxjih6cSdfPfbyOA7DHtl2VeWRPERzSGWehiyScQ
+	 xNHdo/joyNMp3+QXVb+8pWIOb0D9Q6O9r6964Wv6Yzcwjyv+SIwv84VGJpdhrVBVKEuHxvfRjX94
+	 9THC+A2M+ut5E5CZt874Bx76KlQM8WQdEx9KoFt7m9595zVn9GFQoYrgUi+/0YKTXs8SL4Zzzxdd
+	 6LGUKfbzEy1TpGxh+KDbbT8QY7Q9iVjAUbk5GxwTF6B/l2IgQVUmGgrN1+3zVnHpCwLBw0cLHgjM
+	 42OMRIcjO+em4x5mrvg+h9rlRM82nqCWiXNo9ufepyJMHsI2hr3+MY6A6StlHi8GwpyFFm6sWY+r
+	 +hhDtJG+g7iUqmvmdneRdfh0XXtDmWQeAEvgmjpNje5DxdoUAqTwZEchwo7KsV3auk+zUpZVTG60
+	 GR2IFo+1C0Nvier+sFw58a72wU/nC7jKmkCjknQasAnxsaiHrXmSEAXau/Es+rcynrmldbjT0xaz
+	 JgJuWqdXI20BHhSaCEqODgZTPNg9wDZqD4hID4MsGz048rN90H1eLajuInplLpBAy5/bgbhEzd9U
+	 to4vKWMJuAoKswSMNnWj6wS/1j6t3QT3gAVpB4PyNvLv/JrdFzAa8IB69O6XwG1sasqTXw3tSgLI
+	 1GKYdmlf+HO6q9KIFwvtF7wHnF1kTaN39X4Vepr2RI256rSan1DJWcH0Jjf5ttdJUjfEKRWZY1FG
+	 HaMouUjy4KJCh/JG+AKdEDP7U8xcsPzpYqgJkXZtfBtcOAy5IcXMTu4PEUG1oC4wVqKq2jjk+oHc
+	 d+xA9GbhLMueQ+W0fa9+BlhNnAbvHnsyMUqy5EXm37LJ1H7iBpT2NHIDKSMiaEcg41CoIC4BwH/S
+	 KKOciXKCJjFlR381EWvW2bpZYSWdAN7gRMVazRPxsHMe9aW6+4g7wijOHbrPY/WoG1s9fL7APvRV
+	 ibRent
 X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Jingyi Sun <1045704958@qq.com>
-To: Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>
+Cc: linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] serial: amba-pl011: avoid 32-bit overflow in pl011_set_termios()
-Date: Mon, 14 Dec 2026 18:13:45 +0800
-X-OQ-MSGID: <20261214101345.109310-1-1045704958@qq.com>
+Subject: [PATCH] mm/page-writeback: avoid 32-bit overflow in node_dirty_limit()
+Date: Mon, 14 Dec 2026 18:14:26 +0800
+X-OQ-MSGID: <20261214101426.109344-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -82,50 +84,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In pl011_set_termios(), bits is returned by tty_get_frame_size() (at
-least 7 for 5N1 and up to 12 for 8-bit with parity and 2 stop bits)
-and NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
-32 bits, bits * NSEC_PER_SEC always overflows 32-bit arithmetic
-(7 * 10^9 > UINT_MAX) before dividing by baud.
+In node_dirty_limit(), when vm_dirty_bytes is set, the expression
+DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) * node_memory /
+global_dirtyable_memory() multiplies two page counts in unsigned long
+arithmetic before dividing.
 
-For example, with standard 8N1 (bits = 10) at 115200 baud, the product
-wraps modulo 2^32 to 1410065408 and produces 12241 ns instead of
-86806 ns (~7.1x too short); with bits = 9 it produces 3560 ns instead
-of 78125 ns (~22x too short).
+On 32-bit systems (including single-node UMA machines, since
+node_dirty_ok() is called from get_page_from_freelist()), even modest
+configurations overflow 32-bit unsigned long. For example, with
+200,000 dirtyable pages (~800 MiB) and vm.dirty_bytes = 100 MiB
+(25,600 pages), 25,600 * 200,000 wraps modulo 2^32 and yields 4,125
+pages (~16 MiB) instead of 25,600 pages (and can collapse to 0 when
+the product is near a multiple of 2^32).
 
-Use DIV_ROUND_UP_ULL() with a 64-bit multiplication to compute the
-character transmission time without overflowing.
+Use mul_u64_u64_div_u64() to avoid intermediate multiplication
+overflow on both 32-bit and 64-bit architectures.
 
-Fixes: 2c1fd53af21b ("serial: amba-pl011: Fix RTS handling in RS485 mode")
+Fixes: a756cf590853 ("mm: try to distribute dirty pages fairly across zones")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- drivers/tty/serial/amba-pl011.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/page-writeback.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
-index 7b1f99395f6c..37bce32f0de4 100644
---- a/drivers/tty/serial/amba-pl011.c
-+++ b/drivers/tty/serial/amba-pl011.c
-@@ -40,6 +40,7 @@
- #include <linux/pinctrl/consumer.h>
- #include <linux/sizes.h>
- #include <linux/io.h>
-+#include <linux/math64.h>
- #include <linux/acpi.h>
+diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+index 0694ec4098f6..e2ee17f18f81 100644
+--- a/mm/page-writeback.c
++++ b/mm/page-writeback.c
+@@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_data *pgdat)
+ 	unsigned long dirty;
  
- #define UART_NR			14
-@@ -2327,7 +2328,8 @@ pl011_set_termios(struct uart_port *port, struct ktermios *termios,
- 	 * with the given baud rate. We use this as the poll interval when we
- 	 * wait for the tx queue to empty.
- 	 */
--	uap->rs485_tx_drain_interval = ns_to_ktime(DIV_ROUND_UP(bits * NSEC_PER_SEC, baud));
-+	uap->rs485_tx_drain_interval =
-+		ns_to_ktime(DIV_ROUND_UP_ULL((u64)bits * NSEC_PER_SEC, baud));
- 
- 	pl011_setup_status_masks(port, termios);
+ 	if (vm_dirty_bytes)
+-		dirty = DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
+-			node_memory / global_dirtyable_memory();
++		dirty = mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
++					    node_memory, global_dirtyable_memory());
+ 	else
+ 		dirty = vm_dirty_ratio * node_memory / 100;
  
 -- 
 2.43.0
-
 
