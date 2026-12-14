@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239286;
-	b=KJEj63a3tZALdhoaW7pOClawJJP5Jd96bpFtbtNqeh5zlh9jOwxrZIlb/RxR4/K0iz9S
-	 mk0dP7dDvm0p+e+6FQ07pbqWGAj7xNNwwihumb+TAqwrbK4SV1QZnFRIfGKC77j3MQzf2
-	 6YUD/hL5N+dk3MnuU6bG5W2MMZ0JhM/WJUJdCQpOrjjNFrEhJh9wi9aQRdvthQEoy1vdS
-	 X5T4eEgFkKpWuk+HKqofiogiSRXjeZktcBu8+qqH+HEPc35w7cCLP53mTEAAP4oTgJQRo
-	 ZwblfrJVd1lC9reIKEHwnShMp0SDJgkmUhos7/m/EucjqFySdNezXTZ8iuhFBFRHs7w==
+	b=rkbhZhn+LIoyQ0Z4b7PAPGVODdhPeQfkuM7haWH4cE0BDBQnxq77Xx7huNRqtOymbhEX
+	 fBg+HlYSspovgXHDRJ1troOnLwrdXQNntfzs2oIDCJZ2HY1EFJt2Nw7YyF2vixOy6f810
+	 ccyLz+noglx61VeqbTIW1yLjtnO6BddsmG6Mql/Wzkk94MqxOzvpU7De8zpV46SggyD2E
+	 rclzZkEwPFuEv5zDL9JYkL6wbcXFFOmMo1q7r24y0SKpxCwa8+Ds6Lzg2zzv80nNUeDXV
+	 pyAYhibJNKdcuALsGF9QL4N5+QVl4O6AL3p+ma6BMr797AGCLfKR/j1Ut93hIhw51lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
-	b=w1LxGmAh/JdUjllpzjw60OY2XvosGRoGHeGSby/8/5ce8rpv6D1A3iVVnXJdk3BltP1c
-	 2ejf1b8DqRbiFWbAPOm37XPohKtPoAFtZqa2YUl1rZe0bs5XWBbGwl3xe5rlUjWBsx/n3
-	 lo7zVLmOeii7RcwqDxCHHWR5IHErVV2mFELgqm8G3kRySA5SrYvmBNmgAlZxzSH/D2GZp
-	 w+MhAQATpWF3tlS8Rml0+2lkZZtKSBTDggYBpIOttgHw4HRX32VbyO9JWg9FsvHslyMl4
-	 NQa5yLdKShI4pwnnd8nbEnlKZtfX6ymv5QhAAmyOq4hLCKstIhZ2Om1jiUEymTgWoqA==
+	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
+	b=FoKUolwzkoIKT3bblFVCPEudlaOG7bzcROUtHJ8THSnYa8nV6esWLLhpXUU81SFQFGzq
+	 f7TifeQOC1ZWLq3IXTDeJgF0iasXgtrsBiWZIq6KMkIQHkIAabPqNEnlUIfV8Uv6/hBUG
+	 HSGtrkiTSOa9XAaGwZoBd922jTxjnLP1hcoZKSGjqAiu4BNI4mmud3m1+RgAFUZGXx17t
+	 C9QNy2PdqW8XcsSihy+1BxWF01QpgNlrqn1HIgKJNKURzdUc3kciaPFvAVSyu1TYT2yO4
+	 KvC04/g++iDTS3OTr/QY97JzVEoNcp9t83ctjhGW7TDrBpXqZmyBzGZ2xufJl7szGLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB866074AAE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB5F6074AB2;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1l8OqSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F121F01822;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAKkMutd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0C01F02822;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239286;
-	bh=FGKXX/ADaKkoRX5zORGUZk+wPFuR+QZLS3Qgs3LMZn4=;
+	bh=zOZlr996oqY3vJ9QXu89tjYnKlIJ2KI0LNXHibaZ0eU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c1l8OqSa3xrbdJMYv52F/NLHZmZOdmu5JqNlfJnT/ZW1XmfuqylJ8cpPDaxBVhfq0
-	 sSWagRJUnCI3rlk/6y7Ra/0PUwvH2AZajexeAeVpzAts/rKhU/bnP+93WbQSbNWRe+
-	 aofF4ij5cEC7ZPRZ3NsIPzu7xD0/Jaf31oGI2d8Ix89yGnLA6+nkXsnCZS+tuYoVFd
-	 bK9k0Y0oaMyxIZe5HCWF0eBjtUI5OLk0DznBRdMicWGXw5MdFOLQa/QiDH8b+TTnRB
-	 uk8fXvjSW4x0g5714z1DHO3yoGrlw+pRpkWN+6ya8+sRtZx7k9gysiX3tx7pMcnLJH
-	 WYJANQOj+yTWw==
+	b=OAKkMutd9P0FYyGq1FDBFY0ReK/1AWahQOm0tkeImXxP6XMzK+Ez6bBHhpPPTyggp
+	 DvjIyxpBh3a1OlAV/PkvHR6eR/4nlM+5mN1mGxJRJRbWjQqG3pj7IQxlzgH8bIOGs3
+	 nZVevWjzSZ+OivaTO+zppqYj9zusWnmeeBbjL0hJIAnW+3Oy9qMxmkYh1Ivz0C5J5O
+	 1LU6JbUo6rOX+H5qreLBav7a5vc50Mf91u74e4EMHbrbM/Ou/BY+H+ffMrSJ9QxgDG
+	 uYBLVKJur9McTHrFXh+L5NgU++sMhhI//Jh6hKt24BQyhD5vAgsG+AwfyLTRXD+vw/
+	 OY+tLGk2FzD7Q==
 Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>, davem@davemloft.net, 
-	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Alexandre Bounine <alexandre.bounine@idt.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org
-Subject: Re: [PATCH net] rionet: initialize per-net state before
- register_netdev
-Message-ID: <20261214-woodoo-careful-wrasse-d1a4d9@quoll>
-References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	stable@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Richard Cochran <richardcochran@gmail.com>, 
+	linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Jakub Kicinski <kuba@kernel.org>
+Subject: Re: [PATCH net] ptp: pch: init register_lock before registering the
+ clock
+Message-ID: <20261214-eager-snobbish-falcon-c6c1bf@quoll>
+References: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,77 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211145652.1648804-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 22:57:14 +0800, Yuanfu Xie wrote:
-> rionet_add_dev() registers the net_device before it initializes the
-> per-net state that rionet_open() depends on: register_netdev() happens
-> inside rionet_setup_netdev() (drivers/net/rionet.c:527), while
-> INIT_LIST_HEAD(&nets[netid].peers), spin_lock_init(&nets[netid].lock)
-> and the nact/ndev assignments run only afterwards, at
-> drivers/net/rionet.c:590-593.  nets[] is zero-initialized at boot, so
-> in the window between registration and those four lines
-> nets[netid].peers.next is NULL and nets[netid].lock is an unstructured
-> zeroed spinlock.
+On Fri, 11 Dec 2026 22:56:49 +0800, Yuanfu Xie wrote:
+> pch_probe() publishes the PHC device with ptp_clock_register() at
+> drivers/ptp/ptp_pch.c:475 and initializes chip->register_lock only
+> afterwards, at :479.  chip comes from devm_kzalloc_obj() (:455), so the
+> lock is all zero when the device becomes visible to user space:
+> ptp_clock_register() returns only after posix_clock_register() ->
+> cdev_device_add() has added the character device, so user space can open
+> the new clock as soon as its device node appears, and nothing serializes
+> that against the PTP chardev.
 > 
-> register_netdev() releases RTNL before it returns and the device is
-> visible to userspace at that point, so a concurrent dev_open() reaches
-> rionet_open() in that window.  rionet_open() takes
-> nets[netid].lock with spin_lock_irqsave() and walks nets[netid].peers
-> with list_for_each_entry() (drivers/net/rionet.c:354-358): with
-> CONFIG_DEBUG_SPINLOCK the zeroed lock makes the first
-> spin_lock_irqsave() a bad-magic BUG, and the NULL peers.next makes the
-> loop read peer->rdev at address 0x10, a kernel oops on any kernel.
+> A clock_gettime() on FD_TO_CLOCKID() of a descriptor opened on the new
+> device inside that window reaches ptp_pch_gettime(), which calls
+> spin_lock_irqsave() on the zeroed lock (:376).  With CONFIG_PROVE_LOCKING
+> lockdep cannot use the key and shuts itself down:
 > 
-> Found by a static analysis of probe() ordering in network drivers.
+>  INFO: trying to register non-static key.
+>  The code is fine but needs lockdep annotation, or maybe
+>  you didn't initialize this object before use?
+>  turning off the locking correctness validator.
+>  CPU: 1 UID: 0 PID: 325 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   dump_stack_lvl+0x68/0xa0
+>   register_lock_class+0x6ae/0x7a0
+>   __lock_acquire+0xa1/0x1c40
+>   lock_acquire+0x187/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   ptp_pch_gettime+0x3f/0xa0 [ptp_pch]
+>   pc_clock_gettime+0x99/0xf0
+>   __x64_sys_clock_gettime+0xda/0x160
+>   do_syscall_64+0x116/0x5f0
+>   </TASK>
 > 
-> From a v7.3 KASAN + lockdep test kernel with the unmodified rionet
-> module and a test module that holds register_netdev() for 1500 ms and
-> runs dev_open() in that window:
+> On a kernel built without CONFIG_PROVE_LOCKING and CONFIG_DEBUG_SPINLOCK
+> the same call completes without a report: the zeroed raw lock reads as
+> unlocked, so while the window is open the lock excludes nothing.
 > 
->  BUG: spinlock bad magic on CPU#1, repro/78
->   lock: nets+0x18/0x360 [rionet], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
->   rionet_open+0x1db/0x2c0 [rionet]
->   __dev_open+0x231/0x460
->   netif_open+0xba/0x110
->   dev_open+0x5c/0x100
->   trigger_thread+0xf3/0x180 [rio_stub]
->  BUG: KASAN: null-ptr-deref in rionet_open+0x20a/0x2c0 [rionet]
->  Read of size 8 at addr 0000000000000010 by task repro/78
->  BUG: kernel NULL pointer dereference, address: 0000000000000010
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> Move spin_lock_init() before ptp_clock_register() so the lock exists
+> before the device is published.  ptp_clock_register() does not touch the
+> lock, and the new position depends only on chip, allocated earlier; the
+> error path is unchanged.
 > 
-> Move the four initializations before rionet_setup_netdev() so the
-> net_device is never registered against partially initialized state,
-> and clear nets[netid].ndev on the setup failure path so no dangling
-> net_device pointer is left behind.
+> Found by a static analysis of probe() ordering in PTP drivers.
 > 
-> Fixes: 2fb717ec3ec7 ("rapidio/rionet: rework to support multiple RIO master ports")
+> Fixes: 863d08ece9bf ("supports eg20t ptp clock")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/rionet.c | 11 ++++++-----
->  1 file changed, 6 insertions(+), 5 deletions(-)
+>  drivers/ptp/ptp_pch.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 KASAN + lockdep kernel with an
-> unmodified rionet module built out of tree together with the rapidio
-> core (the guest has no RapidIO hardware).  A test module registers a
-> fake rio_mport and rio_dev, which reaches rionet_add_dev(), and holds
-> register_netdev() for 1500 ms with a kretprobe while another thread
-> runs dev_open() on the already registered net_device: the spinlock
-> bad-magic BUG, the KASAN null-ptr-deref in rionet_open() and the Oops
-> above appeared in 5/5 runs without the patch; with this patch applied
-> the same test gave no report in 2/2 runs and dev_open() returned 0.
-> The window in the unmodified code is only the version printk between
-> register_netdev() and the four lines, so without the kretprobe hold
-> the trigger was not attempted; the report above needs
-> CONFIG_DEBUG_SPINLOCK for the bad-magic BUG, the NULL deref and Oops
-> do not.  No rionet selftests exist, so none were run.  Both module
-> builds are warning-free at W=1 apart from two toolchain/pahole
-> environment messages.  The order is the same on master
-> b83b037f934ea2bc, where the patch applies; checkpatch --strict is
-> clean.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
+> the unmodified ptp_pch module built out of tree and bound to an emulated
+> vmxnet3 PCI device with driver_override (the guest has no EG20T).  A
+> kprobe module held ptp_clock_register() for 3 s, and on the second CPU a
+> program opened the new ptp device as soon as it appeared and called
+> clock_gettime(FD_TO_CLOCKID(fd)): the report above appeared in 3/3 runs
+> with the unmodified module.  With this patch applied the same test
+> reached the same window and made the same call, and gave no lockdep
+> report in 1/1 run.  No ptp selftest was run, since the guest has no
+> hardware clock of this type; the gettime path itself was exercised by
+> the trigger above.  Both module builds are warning-free at W=1 and with
+> default options, and checkpatch --strict is clean.  The order is the
+> same on master 07aa4b02beee, where the patch applies.
 > 
 > A reproducer is available privately on request.
 > 
