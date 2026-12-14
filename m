@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214592;
-	b=lD/fNM5lKEbPd6gVljWmQ+p1PCcqT3gc75bnSc46tnniMzxZk5F953y8/ixRoREIYRkz
-	 Bv6CUtNgBF59x4KMaihibJKCIuVgRifZe0/9zHydd4pEFZQx+JC27ciTReIASWJF/F91Q
-	 HfBSw80DTOFuqB+tMMiYskAHZBm0Q0DFwfqdawdVGpBJk3c7zc6PLslK6/HePRnHp5hpW
-	 yK3WiejEoPtSwSkYAgJlabw15Or4Bph3Lhm7Uy9izFhf2xFFkV3644KaAWYothXT0VatD
-	 Gj6fTsy9CoOxtD/FG2cB0bLWYHl6rQv7cH8CJ0WdnRWdajhvI+NilvftiJ/17HpWgyw==
+	t=1797214593;
+	b=aUKW5ZKAZAJScNO2FDTtEgqH5cnnH+m6bgdi6CVmAO30UkNJZt5oRmQgmFDfBJo8B0x2
+	 73TKjTVAN3xMcPVXSd8VygUe8dOhBs0O4ddlX0xd9b6eMXuPA3UFar/MKAU0kzOaDUyZp
+	 +La+5jy5Vpgm7K/igDjXw+tQFBL9UlyXw4QlBq7wzLb+VjdDWm/T9o/k7PES8UJXCdRk0
+	 Jgv1l1xAju/OrPmW1prRf2mILCM6EWDmy7pZ5skJsPXKwqN7REifjKxnfgm5f/zYIgUi9
+	 mnmHM7ejbyZ8W/uiPBmHrMdCY3VNujxvZG/bGwNEFX4jSJPQX3kl01bOC8vW1VPcdRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214593;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mAHObxreDHCUhUGNZ0yc5XGouyxzhqetwXHNljIgx7Q=;
-	b=hy4Jra4jjtYTY+5VUGp8TkhbEYdOx2Iago80Bd4EuuR18h9mJ4KAhrCqBukqcXm6qp6o
-	 +VPBpnyXlXp9lmg3aEHfWYdvLlwZBWHOuBw7Sl84tCsfzxJTS0IZQE1AO3M25yVXHDeL3
-	 vHkXfjXVFlGzwBGeKPKa0gkvyXrbOJLzIXpw+o7DKvBp+9KX/OlB5DUY1T+sjwr4uesVC
-	 oP6QPWt9EsQsDa2I0CkN0mOtqNEWaY/D7ZzD5zmnxt4nNauPAEtNqHIRDMTm22HrePXK1
-	 C9Dia2h748eaCm7A0bprFafcNdazpzullWUP4ufbS/nyxbxF+HDJGe2qORKWIm/fo4g==
+	bh=SCsIXghD3fy1N4AKsju64DfU1bB9a+7VA8UZePJtBwM=;
+	b=ZULCLr/Q7vjMXnZswE2koOqJPKlsAahXlY7OZIb1UhsrPYz/WlDqJlpG3cn+jj5ZehJC
+	 Tez42aJ+0lsv8DW9MpxTQNysM5/u7wqcoGhZtlTqjtASMNh+7J321g2H4AmPDWkVLiXcn
+	 O31/nO7QFYWNzCH7NQoSV9jpJySaFjFFF8LJhZAYH5HRzBB9r3lReaq0y4MVtM9xCDs2X
+	 UqCR1LPwjxscI+crcwJc+THJmUiBJVxgWRywyHcAg1cIzktld8L1dGA0sqwgaYJkBsU8M
+	 v1oUrXzp11ldMXDOBaxp3oXbrQLoTj6DKnz8Yj9nX9gLm3irqPOasv2Q5fqMdnmV5vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kaihong.com;
 	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	arc=none smtp.remote-ip=115.124.28.121
+Received: from out28-121.mail.aliyun.com (out28-121.mail.aliyun.com [115.124.28.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39552606A327;
-	Mon, 14 Dec 2026 02:16:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39552606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD91606A32D;
+	Mon, 14 Dec 2026 02:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD91606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2593471|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00762284-0.000535142-0.991842;FP=16582238924652226469|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzOL0_1797214581;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzOL0_1797214581 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2101424|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14794307250485331621|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kNCzON2_1797214582;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kNCzON2_1797214582 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 10:16:22 +0800
+          Mon, 14 Dec 2026 10:16:23 +0800
 From: Xiaolei Wang <wangxiaolei01@kaihong.com>
 To: andrea.porta@suse.com,
 	linusw@kernel.org,
@@ -48,9 +48,9 @@ Cc: linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 1/2] pinctrl: rp1: use raw spinlocks for the GPIO, RIO and pads regmaps
-Date: Mon, 14 Dec 2026 02:16:15 +0000
-Message-Id: <20261214021616.959177-2-wangxiaolei01@kaihong.com>
+Subject: [PATCH v4 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+Date: Mon, 14 Dec 2026 02:16:16 +0000
+Message-Id: <20261214021616.959177-3-wangxiaolei01@kaihong.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
 References: <20261214021616.959177-1-wangxiaolei01@kaihong.com>
@@ -65,60 +65,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Not all rp1 register accesses are made from sleepable context.
-irq_set_type() programs the interrupt registers with the irq
-descriptor's raw spinlock held, and the driver also takes its own raw
-spinlock around the register writes. The GPIO chip is declared
-non-sleeping (.can_sleep = false), so ->get(), ->set() and
-->get_direction() may be called from atomic context as well; they reach
-the RIO registers through rp1_get_value()/rp1_set_value()/rp1_get_dir()/
-rp1_set_dir(). ->set_config() may be called from atomic context too,
-and rp1_gpio_set_config() forwards it to the pinconf callbacks, which
-program the pads registers.
+The rp1 driver open-codes a dt_free_map callback that frees the config
+arrays of pinctrl maps and the map array itself.  This duplicates
+pinctrl_utils_free_map(), which the pinctrl core already provides for
+exactly this purpose.
 
-All three regmaps are created with the default spinlock_t, which becomes
-a sleepable rt_spin_lock on PREEMPT_RT, so a register access from those
-contexts triggers "sleeping function called from invalid context".
+The local copy only handles CONFIGS_PIN maps.  Because the driver can
+delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
+maps may also be produced, and their config arrays would be leaked by
+the open-coded version.  The core helper handles both types, so using
+it removes the duplicate code and closes that leak at the same time.
 
-Switch the gpio, RIO and pads regmaps to raw spinlocks so that the locks
-match the contexts the registers are accessed from.
-
-Fixes: 4732f079cd19 ("pinctrl: rp1: Implement RaspberryPi RP1 gpio support")
+Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index dd0e85c2ca33..507c6005ed53 100644
+index 507c6005ed53..bf990b9dd7b1 100644
 --- a/drivers/pinctrl/pinctrl-rp1.c
 +++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1693,6 +1693,7 @@ static const struct regmap_config rp1_pinctrl_gpio_regmap_cfg = {
- 	.rd_table = &rp1_gpio_reg_table,
- 	.name = "rp1-gpio",
- 	.max_register = 0xb11c,
-+	.use_raw_spinlock = true,
+@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
+ 		   irq, irq_type_names[pin->irq_type]);
+ }
+ 
+-static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
+-				 struct pinctrl_map *maps, unsigned int num_maps)
+-{
+-	int i;
+-
+-	for (i = 0; i < num_maps; i++)
+-		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
+-			kfree(maps[i].data.configs.configs);
+-
+-	kfree(maps);
+-}
+-
+ static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
+ 				    struct device_node *np, u32 pin, u32 fnum,
+ 				    struct pinctrl_map *maps,
+@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
+ 	return 0;
+ 
+ out:
+-	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
++	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
+ 	return err;
+ }
+ 
+@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
+ 	.get_group_pins = rp1_pctl_get_group_pins,
+ 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
+ 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
+-	.dt_free_map = rp1_pctl_dt_free_map,
++	.dt_free_map = pinctrl_utils_free_map,
  };
  
- static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
-@@ -1702,6 +1703,7 @@ static const struct regmap_config rp1_pinctrl_rio_regmap_cfg = {
- 	.rd_table = &rp1_rio_reg_table,
- 	.name = "rp1-rio",
- 	.max_register = 0xb004,
-+	.use_raw_spinlock = true,
- };
- 
- static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
-@@ -1711,6 +1713,7 @@ static const struct regmap_config rp1_pinctrl_pads_regmap_cfg = {
- 	.rd_table = &rp1_pads_reg_table,
- 	.name = "rp1-pads",
- 	.max_register = 0x8050,
-+	.use_raw_spinlock = true,
- };
- 
- static int rp1_gen_regfield(struct device *dev,
+ static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
 -- 
 2.34.1
 
