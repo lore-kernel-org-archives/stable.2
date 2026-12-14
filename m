@@ -1,61 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234898;
-	b=BicUcu5U2Lq1Ft4JtV7ja3j/YtMP8Ntoc6qQJThCWnELAS5drvJQn87m0mTxKhU5UcIR
-	 UBtjdVSpAGesZb2n7Nj8byYuOQV5X2Wy7z4t9VJ5zBK1RnTtBhSu8tKN95z4rM0BFeAA2
-	 4mCd5yw5/3BHmt9tHQ80ba/QSY8wW+dt/xFjALQ0/EhiOzbxL4iKNMDYRdMXd4zK5W+va
-	 2qpZYsr06TNg7J8wHbAF5F/tOhv1mCaMQH/g9PBDZoLcIAE8RmuMX7HEEaaDVuhtfcrvf
-	 VVdDbo4F7I6t/DBitmKhKu1QCxGy/44L+4qirzlxv1igsQx19KUBpgLTT1fZKBY0ASA==
+	t=1797235495;
+	b=rr9UUl6DLe780f9+yz+bOheq0tqK2OxQzCmQYRNNTsSLjE27Ttt7oLly7YQKJDnsBLPd
+	 1NCLNAF7L23FJ3Li/B6GM4+38/poNVT+D+gNWZt8PTuDOLpIGuQFWezqLmibljRS7OY+2
+	 ttr/WsONdLSLvQv59jldnExs3JW/OSE5FeDYdPsz5TZo17PnOENleruPfzAqWQkNZQxOd
+	 wp22/5kgWA1Wz4WjB0ytNdkiJA1gWqBR0OIAZYXrjyvJ4WF/+npUFg9EMkwGgpoZl5RPo
+	 XcEqozbDVm4qmGRkS6H1r3ameMeUs7OLTF9PfBzq6mWx2HmN/xQmAY/ANLNUCMDGSPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234898;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LieLIWZ0vIIHdFOQc+UTInogGSQfoFXqtpu5vfRGvq4=;
-	b=SS3+gCJOjvNx+HUOxKoVntyN3tuNdXtQ+G/gulFi/1IgM6zDnraGlhmcre660NGpawD0
-	 W9dL+r6ij+sASdKbSYOVKrd+LLQz3mUQjXC49TcDtG3BW+3M28uWj0gf5JK1t5GlxG1k9
-	 2oTWiNj/zWNPzJGGg9V/NwrycGOBAhlHnuqUW1PwR+2O49sBnmeRXu4waJDCveXhmdwSp
-	 2akITg5JsMqCmosNdbn5q0Sd+eqGovrNgMPFdLgCnfDZa0TyN96hQgZjTDU+y5FAoDWOO
-	 3E9i63UjiqZQGAQR9Y24WpmH3BhWshtp94SqNGWGB4clR+5c8jAv25z7q3mwRpAgdVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+	b=ucX2Z90gF9kKSxnetUKsgiepuN0Rjyvz7BCNXzgyomlI3mlUFeR6w3ZWwLz9ZQh/P3yK
+	 7FhrcX8TFcnSr00tkVa/IoekslPvvUJ8ZPCljq/vzOCF8gaKhOtfNYhCqlO0dl+95xAjx
+	 N+pedxcI/QyxMRwRr5+CeJ3jrBsoGzDTEFpEa/mDJ8xROuVn1eFqv78cCLnZxugxdw4yF
+	 zBG7qNlrpE9dR2NTtOUyKwyjNRNYtsSMImQBBSIZJrtWwM2lxwdlZArAD7PnQi6cIW6Dg
+	 A0SRW7nbEWZBOheQtYFtTe0OpDHOpLNNFT96LEq68oSBY7fXdwBdEncGrVxSyM9GmMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXoJnEq4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ADA606A32F;
-	Mon, 14 Dec 2026 07:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03398606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03398606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXoJnEq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A4641F01572;
-	Mon, 14 Dec 2026 07:54:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797234898;
-	bh=LieLIWZ0vIIHdFOQc+UTInogGSQfoFXqtpu5vfRGvq4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hXoJnEq4KkjuIeqxJfoQ+tK87ikreLfnJHQxkEM629VrScss7lbCjb9KPsvamSfLy
-	 M8AKDg2aoO2l34Dt2R7Ll/PChXovCpNrKIeJ40nwOzXo4KRQdvGnrGz7pmhi6+vXg4
-	 3/9P/ORpaIZT+AipNLgVV8Jz2YkwCgKZis13Ak1Vn0v5UE+kkpOCT4iU1G/9jBM/B8
-	 rr3iwMz9B15DW3VJIJSkbCPF+SQ42FWIJNtxe4OXolQhqq5/SJHm5nPuTmp7P9/GvU
-	 GFusjrBzrPaD97Z71MC2GhPxy6uE137hn+e4Z8GsSa+7vQVBY9bYv914e2CK7Jo8Yu
-	 ZI2MoL6W0oH1g==
-Subject: Re: [PATCH net v2 2/2] af_packet: Fix wrong timestamps in tcpdump
-From: netdev-bot+sashiko@kernel.org
-To: khai.wen.tan@linux.intel.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, kuniyu@google.com,
- gerhard@engleder-embedded.com, richardcochran@gmail.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- vinicius.gomes@intel.com, yoong.siang.song@intel.com, hong.aun.looi@intel.com,
- khai.wen.tan@intel.com
-Date: Mon, 14 Dec 2026 07:54:56 +0000
-Message-ID: <179723489695.3136.2814158415167313369@kernel.org>
-In-Reply-To: <20261210072314.3450417-3-khai.wen.tan@linux.intel.com>
-References: <20261210072314.3450417-3-khai.wen.tan@linux.intel.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ezmfpp2+
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0464dd6b6so14970895ad.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:04:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797235494; x=1797840294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+        b=Ezmfpp2+T88cqdi1dNr3X5Tkz/NVhGyPhT6ywnx6Mwm97+ESJ3LoXVsdnVZ9jEtJ+Y
+         V30sE2OCUqKZ+hJOFoguQASv6zkzkxzBvnvsQ/o022NkYaSuqfV4EwXLr8JlPzqB+MeP
+         X/mQ+wKg5UTLG8iLmjJ7Z6RonACemmxKY1v7+ZtWOqHFvxDZ1yiKSlraq9hnMN5WXmJA
+         S2iHVzoKwMSBVaU/sxNApqGMR5/QFrGXRG9X0getIzyeOJeE6Ze8HcRBMHLfL17x1dNp
+         U7yG/RsvC3OezVT4Wmbl4vYiFsO4CqsvlCuUWIhpY1eWdWbj6L/7BXZySj0Fi2UeBvHp
+         oAKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797235494; x=1797840294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cpj1cTon0BNI0q1ysGP88nAzwiBnnUAL/v8lCPJrkYI=;
+        b=QaK8Pr28Qi8JE1rIMpL357NAQyI6v3kErGDFstc5i/27FkrVyb2Y7i+JtJaz3buI9n
+         lr4xUa4lRo+kzS/cUn3pkkIoyOWW31ywHmLg6av8m54iUj1aN+ApiyFsYOoOz4Wp1NZj
+         wn9D1xEh8XLXMTTz48PjFLKGUd2hKBHWvKn9J5VCkO2MfwNLXgsDAsS/9SajKQIHpZEE
+         gJbiKUHgQtl6V1SZOMsu7wudGvSNZOmzjVH71aDU9uxTVaJs0unCfcV4dbyZsV+c0KdR
+         s6wWM8h9NKkn+SpEWdZ0oLkC1AzUTbVII1cTIvXSdHYHhOZRmLrqKcisQicxbwQgDjTP
+         o2GA==
+X-Forwarded-Encrypted: i=1; AL+hErF2caIMc7Hc02rjTQPfSxLdYEibY5h3PQVxK7MBoiqapidmO7WMGl96NlhE3Bz6eTOJeK+tKrE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRRL7nJqI1sW+FV2w99zSJiPsw2elnCa+kjFH7W30Oz4u74Ddo
+	5PbDuLEtJQl+3zZGXWX3Krueqo3l/r8+hLU0ktXU8QpyDRhuOLcAah8X
+X-Gm-Gg: AZFdTZdrp9BainounJ+eHAeNXiOwoEg0NHXD8W2+zgfc57w2LybNbMLIhv48lXxCGlF
+	l4O6WXf6NpkdV6wgSoK9PdYnMcsbYy55HZW9mt6h98VaykuDTIMYEkg+OI1WQ1FBn4ivafETwWW
+	TkxBolx8q4I93JxVtRnFfCQzstecsA3qsDHuAve9h6YXiracb6d2h/bzvzbR3hclNSehLFZE8YM
+	nEgbtpnD+CWOxXuov0BGycO8ANpyYhqWvBnWHDpq3Bc4/fc9a2wZDj54Vihrdaq+aZUO0zbUpvc
+	zGzAYeGrzk0TuUrOItOqMNMLb7Dzxoo+oB2IkA7bu3wmuDjOh10EnnmqTLYdcLPMnySN7wQ9sPi
+	ktJ2zl1lXo3LQ+AdsSIW9o/BaO5FQH8GrHOXbQKAK8W9xccV3mI0kzkCWS+j/OVdp2w+SEl9u6+
+	h4qhyU0Ar7eMHH3BuGlwDVdvCJ68TX0LKRIq50bwxQGTGxVlc8KDmhMeoFqvSmLoCbnCzeIjfLX
+	Mub6f93CQ28DW+y10dXyAiNaTpXkOab710MNY8zjtHwyJaMu0vpc/ZQ+FgsLv/z/hJVyJEBFpnE
+	X6S23W42FmRhCjlkooeTQUXr9Pxep63Wx1k1vZuxFtcYXA==
+X-Received: by 2002:a17:903:1207:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f4a92b7c31mr42443685ad.30.1797235494183;
+        Mon, 14 Dec 2026 00:04:54 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bba964sm34861465ad.75.2026.12.14.00.04.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:04:53 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	ernest.borowski.git@proton.me,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	zhanxusheng@xiaomi.com
+Subject: [PATCH v8] ntfs: zero up to a page that a shared mapping makes writable
+Date: Mon, 14 Dec 2026 16:04:49 +0800
+Message-ID: <20261214080449.2666374-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,224 +99,292 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+A write fault on a page of a shared mapping moves the initialized size
+to the end of that page.  If the page starts past the initialized size,
+nothing zeroes the range in between.  With clusters larger than a page,
+the allocated tail of the old last cluster then reads back whatever the
+disk held.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+For example, with 64K clusters, write 4K to a new file, map it 4M
+MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M.
+After msync() and a remount, [4K, 64K) holds old disk contents.
 
-- [High] The kernel pointer leak can still reach userspace after this
-  patch.
-- [Low] The commit message describes the bug as "wrong receive
-  timestamps" in tcpdump.
+Zero the gap with ntfs_extend_initialized_size() before the fault, as a
+write does.  The fault does not hold i_rwsem, so an O_DIRECT read could
+read the gap from disk once the initialized size covers it.  Write the
+zeroes back first, and check the writeback error sequence taken before
+the zeroing, since a direct read that writes them back and fails clears
+AS_EIO.  mmap() of a shared writable range extends the initialized size
+without i_rwsem too, so do the same there.
 
-Pre-existing issues:
-- [High] The patch dereferences igc's netdev_data in a new place, and in
-  two igc RX modes that pointer refers to memory the skb does not own.
-- [High] pskb_expand_head() (net/core/skbuff.c, the shinfo memcpy up to
-  frags[nr_frags]) copies tx_flags, including SKBTX_HW_TSTAMP_NETDEV,…
+A truncate can lower the file size, and the rollback of a failed write
+the initialized size, after the fault looked at them, so check both
+under the invalidate lock.
 
---
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+---
+v8:
+- Wait for the write-back of the zeroes with filemap_fdatawait_range(),
+  which clears AS_EIO and AS_ENOSPC, and take the error from the error
+  sequence (Baolin).  v7 kept those bits, so after a failed write-back
+  the next O_DIRECT read or hole punch of the file failed once with
+  -EIO.  With v8 neither does, and an fd opened before the failure
+  still gets -EIO from its next fsync().
+- Advance the error sequence also when filemap_fdatawrite_range()
+  fails (Sashiko).  v7 skipped it then, so the next fault reported the
+  same error again.
+- Check the initialized size under the invalidate lock and check it
+  again after extending it (Sashiko).  The rollback of a failed write
+  can lower it between an unlocked check and iomap_page_mkwrite(),
+  which then moved it over the dropped range.  If it was lowered again
+  after the extension, return VM_FAULT_NOPAGE so the fault is retried
+  instead of looping.  I have no reproducer for the race; forcing that
+  retry after every extension gives the same test results below.
+- Skip compressed files in the fault, as the write path does, and have
+  ntfs_extend_initialized_size() skip an attribute that a truncate made
+  resident after the unlocked check.
+- Clearing AS_EIO here can hide it from a concurrent
+  filemap_write_and_wait_range() caller, as fsync() can.  fsync() on
+  an fd opened before the failure still reports it through wb_err.
+- Not changed, as answered on v6: the 32-bit torn read, and the
+  write-back under mmap_lock in mmap().
 
-af_packet: Fix wrong timestamps in tcpdump
+v7: https://lore.kernel.org/all/20261212090157.2034968-1-zhanxusheng1024@gmail.com/
+v6: https://lore.kernel.org/all/20261211072853.1659836-1-zhanxusheng1024@gmail.com/
+v5: https://lore.kernel.org/all/20261208034021.349671-1-zhanxusheng1024@gmail.com/
+v4: https://lore.kernel.org/all/20261205092448.3416486-1-zhanxusheng1024@gmail.com/
+v3: https://lore.kernel.org/all/20261204035543.2835520-1-zhanxusheng1024@gmail.com/
+v2: https://lore.kernel.org/all/20261201125126.1651071-1-zhanxusheng1024@gmail.com/
+v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
 
-This patch changes tpacket_get_timestamp() to resolve raw hardware
-timestamps through skb_get_hwtstamp(). Drivers that use .ndo_get_tstamp(),
-such as igc, then report correct receive timestamps on mmap'ed AF_PACKET
-sockets. SOF_TIMESTAMPING_BIND_PHC is still unsupported on that path.
+Tested in a VM on ntfs-next b327e561ac1e with the free space filled
+with a pattern first.  With 64K clusters, 0 old bytes for the example,
+for a direct read racing the store or mmap(), and for Baolin's failed
+write-back, where the store gets SIGBUS.  After that failure, with I/O
+working again, in six orders: a direct read, a hole punch, fsync() on
+a new fd and a second store succeed, fsync() on an older fd fails once.
+The truncate race leaves 65536, and 200 gapped writes do no write I/O.
+mmap, fsx, insert and collapse range, aio, partial O_DIRECT and the
+short write cases match the base.  No lockdep or KASAN reports.
 
-> The problem was noticed with the igc driver, which uses
-> .ndo_get_tstamp() since commit 069b142f5819 ("igc: Add support for PTP
-> .getcyclesx64()"): tcpdump showed wrong receive timestamps.
+ fs/ntfs/file.c  | 41 +++++++++++++++++++++++++++++++---
+ fs/ntfs/inode.c | 59 +++++++++++++++++++++++++++++++++++++++++++------
+ fs/ntfs/inode.h |  4 ++--
+ 3 files changed, 92 insertions(+), 12 deletions(-)
 
-[Severity: Low]
-Does "wrong receive timestamps" fully describe the old behavior? When igc
-sets SKBTX_HW_TSTAMP_NETDEV, it stores ctx->rx_ts in the
-skb_shared_hwtstamps union. That value is a pointer into the RX page:
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 5a041108cecf8..599d2cd30ce13 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1164,13 +1164,13 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		ret = ntfs_expand_for_write(ni, end);
+ 		if (!ret && NInoNonResident(ni) && !NInoCompressed(ni) &&
+ 		    end > old_init_size)
+-			ret = __ntfs_extend_initialized_size(vi, pos, end);
++			ret = __ntfs_extend_initialized_size(vi, pos, end, false);
+ 		filemap_invalidate_unlock(vi->i_mapping);
+ 		if (ret < 0)
+ 			goto out;
+ 	} else if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+ 		   end > old_init_size) {
+-		ret = ntfs_extend_initialized_size(vi, pos, end);
++		ret = ntfs_extend_initialized_size(vi, pos, end, false);
+ 		if (ret < 0)
+ 			goto out;
+ 	}
+@@ -1211,6 +1211,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 	struct inode *inode = file_inode(vmf->vma->vm_file);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
++	loff_t pos, init_size;
++	unsigned long flags;
++	bool extended = false;
+ 	int err;
+ 	vm_fault_t ret;
+ 
+@@ -1229,11 +1232,43 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+ 		file_update_time(vmf->vma->vm_file);
+ 	}
+ 
++	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
++retry:
+ 	/*
+ 	 * Serialize against truncate/fallocate which hold the lock
+ 	 * exclusively while invalidating pagecache and changing extents.
+ 	 */
+ 	filemap_invalidate_lock_shared(mapping);
++
++	/*
++	 * Making the page writable moves the initialized size up to its end.
++	 * If the page starts past the initialized size, zero what lies between
++	 * first, as a write there would, or the tail of the last initialized
++	 * cluster becomes readable with whatever the disk held.  Check under
++	 * the lock: the rollback of a failed write can lower the initialized
++	 * size.  Past the end of the file, iomap_page_mkwrite() fails the
++	 * fault.
++	 */
++	read_lock_irqsave(&NTFS_I(inode)->size_lock, flags);
++	init_size = NTFS_I(inode)->initialized_size;
++	read_unlock_irqrestore(&NTFS_I(inode)->size_lock, flags);
++	if (NInoNonResident(NTFS_I(inode)) && !NInoCompressed(NTFS_I(inode)) &&
++	    pos > init_size && pos <= i_size_read(inode)) {
++		filemap_invalidate_unlock_shared(mapping);
++		/* lowered again meanwhile: let the fault be retried */
++		if (extended) {
++			sb_end_pagefault(inode->i_sb);
++			return VM_FAULT_NOPAGE;
++		}
++		err = -EIO;
++		if (!NVolShutdown(NTFS_I(inode)->vol))
++			err = ntfs_extend_initialized_size(inode, pos, pos, true);
++		if (err)
++			goto out_error;
++		extended = true;
++		goto retry;
++	}
++
+ 	ret = iomap_page_mkwrite(vmf, ntfs_page_mkwrite_iomap_next, NULL);
+ 	filemap_invalidate_unlock_shared(mapping);
+ 	sb_end_pagefault(inode->i_sb);
+@@ -1271,7 +1306,7 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+ 			   from + desc->end - desc->start);
+ 
+ 		if (NTFS_I(inode)->initialized_size < to) {
+-			err = ntfs_extend_initialized_size(inode, to, to);
++			err = ntfs_extend_initialized_size(inode, to, to, true);
+ 			if (err)
+ 				return err;
+ 		}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 9ce6d028ebe06..eb3e2e6d7b968 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2608,7 +2608,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
+  * The caller must hold @vi's mapping invalidate lock.
+  */
+ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				   const loff_t new_size)
++				   const loff_t new_size, bool flush)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+@@ -2633,20 +2633,58 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+ 		goto out;
+ 
+ 	if (!NInoCompressed(ni)) {
++		/*
++		 * Another flush of the range, such as a direct read, can
++		 * clear AS_EIO before this one checks it, so check against
++		 * the error sequence.
++		 */
++		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
++		bool did_zero = false;
++
+ 		/*
+ 		 * Zeroing skips holes, so discard cached uninitialized bytes
+ 		 * before making them visible to writes or shared mappings.
++		 * A fault or mmap() makes nothing past @new_size visible, and
++		 * the page of the fault holds zeroes, so keep it.
+ 		 */
+-		clear_size = max_t(loff_t, i_size_read(vi), new_size);
++		clear_size = flush ? new_size :
++			     max_t(loff_t, i_size_read(vi), new_size);
+ 		truncate_pagecache_range(vi, old_init_size, clear_size - 1);
+ 
+ 		if (old_init_size < offset) {
+ 			err = iomap_zero_range(vi, old_init_size,
+ 					       offset - old_init_size,
+-					       NULL, ntfs_seek_iomap_next,
++					       &did_zero, ntfs_seek_iomap_next,
+ 					       &ntfs_iomap_folio_ops, NULL);
+ 			if (err)
+ 				goto out;
++			/*
++			 * A direct read that is not excluded by i_rwsem and has
++			 * already flushed the page cache would read the gap from
++			 * disk once the initialized size covers it.
++			 */
++			if (flush && did_zero) {
++				int err2;
++
++				err = filemap_fdatawrite_range(vi->i_mapping,
++							       old_init_size,
++							       offset - 1);
++				/*
++				 * Report the error through the error sequence,
++				 * which also catches an earlier one that nobody
++				 * has seen yet, and mark it seen.  Clear AS_EIO
++				 * and AS_ENOSPC as well, as fsync() does, or the
++				 * next flush of the file fails on them again.
++				 */
++				filemap_fdatawait_range(vi->i_mapping,
++							old_init_size, offset - 1);
++				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
++								&since);
++				if (!err)
++					err = err2;
++				if (err)
++					goto out;
++			}
+ 		}
+ 	}
+ 
+@@ -2658,12 +2696,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+ }
+ 
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				 const loff_t new_size)
++				 const loff_t new_size, bool flush)
+ {
+-	int err;
++	int err = 0;
+ 
+ 	filemap_invalidate_lock(vi->i_mapping);
+-	err = __ntfs_extend_initialized_size(vi, offset, new_size);
++	/*
++	 * A page fault or mmap() looks at the file without the lock, so a
++	 * truncate may have shrunk it since, or made it resident: don't
++	 * initialize past the end or a resident attribute.
++	 */
++	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi))
++		err = __ntfs_extend_initialized_size(vi, offset, new_size,
++						     flush);
+ 	filemap_invalidate_unlock(vi->i_mapping);
+ 	return err;
+ }
+@@ -4189,7 +4234,7 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 		 * invalidate lock.
+ 		 */
+ 		ret = __ntfs_extend_initialized_size(vi, pos + count,
+-				pos + count);
++				pos + count, false);
+ 		modified |= ni->initialized_size != old_init_size;
+ 		if (!ret)
+ 			ret = ntfs_attr_fallocate(ni, pos, count, true);
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index f8bb90376846d..8930a0f3fb10d 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -381,9 +381,9 @@ static inline void ntfs_commit_inode(struct inode *vi)
+ 
+ int ntfs_inode_sync_filename(struct ntfs_inode *ni);
+ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-				   const loff_t new_size);
++				   const loff_t new_size, bool flush);
+ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+-		const loff_t new_size);
++				 const loff_t new_size, bool flush);
+ void ntfs_set_vfs_operations(struct inode *inode, mode_t mode, dev_t dev);
+ struct folio *ntfs_get_locked_folio(struct address_space *mapping,
+ 		pgoff_t index, pgoff_t end_index, struct file_ra_state *ra);
 
-drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
-    ...
-	skb_shinfo(skb)->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
-	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
-    ...
-}
-
-The old tpacket_get_timestamp() passed shhwtstamps->hwtstamp (that pointer)
-to ktime_to_timespec64_cond(). __packet_set_timestamp() then wrote it into
-tp_sec/tp_nsec of the mmap ring, tagged TP_STATUS_TS_RAW_HARDWARE.
-
-Any CAP_NET_RAW process that set PACKET_TIMESTAMP with
-SOF_TIMESTAMPING_RAW_HARDWARE could rebuild the kernel address from
-tp_sec and tp_nsec. The preceding helper commit only mentions the
-pointer leak for failed device lookups.
-
-Since this is Cc: stable, could the commit message say that it also closes
-a kernel address disclosure?
-
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index c93a7ff7bd89b..75ef31e11bcf7 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
-> @@ -461,10 +461,13 @@ static __u32 tpacket_get_timestamp(struct sk_buff *skb, struct timespec64 *ts,
->  {
->  	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
->  
-> -	if (shhwtstamps &&
-> -	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE) &&
-> -	    ktime_to_timespec64_cond(shhwtstamps->hwtstamp, ts))
-> -		return TP_STATUS_TS_RAW_HARDWARE;
-> +	if (shhwtstamps && shhwtstamps->hwtstamp &&
-> +	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE)) {
-> +		ktime_t tstamp = skb_get_hwtstamp(skb, 0, NULL);
-> +
-> +		if (ktime_to_timespec64_cond(tstamp, ts))
-> +			return TP_STATUS_TS_RAW_HARDWARE;
-
-[Severity: High]
-Can a kernel pointer still reach the mmap ring through this branch?
-
-skb_get_hwtstamp() assumes that the device returned by dev_get_by_napi_id()
-is the driver that stored netdev_data:
-
-net/core/skbuff.c:skb_get_hwtstamp() {
-    ...
-	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
-	if (orig_dev) {
-		...
-		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
-    ...
-}
-
-If that device has no .ndo_get_tstamp, netdev_get_tstamp() returns the raw
-union value:
-
-include/linux/netdevice.h:netdev_get_tstamp() {
-    ...
-	if (ops->ndo_get_tstamp)
-		return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
-
-	return hwtstamps->hwtstamp;
-}
-
-This looks reachable when an igc skb with SKBTX_HW_TSTAMP_NETDEV is
-bridged or routed to a veth. skb_scrub_packet() and ____dev_forward_skb()
-leave tx_flags and hwtstamps alone. On transmit, netdev_core_pick_tx()
-overwrites the igc napi_id through the sender_cpu union:
-
-net/core/dev.c:netdev_core_pick_tx() {
-    ...
-	u32 sender_cpu = skb->sender_cpu - 1;
-
-	if (sender_cpu >= (u32)NR_CPUS)
-		skb->sender_cpu = raw_smp_processor_id() + 1;
-    ...
-}
-
-On the receiving veth with GRO enabled, the path is
-veth_xdp_rcv()->napi_gro_receive()->__skb_mark_napi_id(). It stores the
-veth NAPI ID, because the current value is not a valid NAPI ID.
-
-dev_get_by_napi_id() then returns the veth. The veth has no
-.ndo_get_tstamp, so the igc netdev_data pointer comes back as the
-timestamp. The pointer is non-zero, so ktime_to_timespec64_cond() accepts
-it, and tpacket_rcv() writes it into tp_sec/tp_nsec.
-
-A container with CAP_NET_ADMIN and CAP_NET_RAW in its own netns could
-enable GRO on its veth and read this. The recvmsg path through
-__sock_recv_timestamp() uses the same helper and looks affected in the
-same way.
-
-Would it be better to fix this in skb_get_hwtstamp()? It could return 0
-unless the resolved device really provides .ndo_get_tstamp. Another option
-is to clear SKBTX_HW_TSTAMP_NETDEV when the skb is scrubbed or forwarded.
-
-[Severity: High]
-This is a pre-existing issue, but this call adds a new consumer of igc's
-netdev_data. In two igc RX modes, that pointer refers to memory the skb
-does not own. The recvmsg path through __sock_recv_timestamp() has hit
-the same problem since 97dc7cd92ac6.
-
-In legacy-rx mode, igc_construct_skb() points netdev_data into the RX
-page. For frames up to IGC_RX_HDR_LEN, the data is copied into the skb and
-the page is not attached:
-
-drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
-    ...
-	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
-    ...
-	} else {
-		rx_buffer->pagecnt_bias++;
-	}
-    ...
-}
-
-igc_clean_rx_irq() calls igc_put_rx_buffer() before napi_gro_receive().
-If dev_page_is_reusable() is false (a pfmemalloc or remote-node page), the
-page is freed there:
-
-drivers/net/ethernet/intel/igc/igc_main.c:igc_put_rx_buffer() {
-    ...
-	dma_unmap_page_attrs(...);
-	__page_frag_cache_drain(rx_buffer->page,
-				rx_buffer->pagecnt_bias);
-    ...
-}
-
-Later, tpacket_rcv()->tpacket_get_timestamp()->skb_get_hwtstamp()->
-igc_get_tstamp() reads tstamp->timer0 from the freed page and puts the
-result in the mmap ring. If the page is reused instead, it goes back to
-the NIC, and the read can return another frame's timestamp.
-
-In AF_XDP zero-copy XDP_PASS mode, igc_clean_rx_irq_zc() sets
-ctx->rx_ts = bi->xdp->data, which points into the UMEM frame. It then calls
-xsk_buff_free(bi->xdp) right after igc_dispatch_skb_zc().
-
-The comment there says the hardware timestamp was copied into a local
-variable, but nothing seems to copy it. Hardware or userspace can rewrite
-that frame before the skb reaches tpacket_rcv().
-
-Should igc copy timer0/timer1 into storage the skb owns, instead of
-keeping a pointer into the RX buffer?
-
-[Severity: High]
-This is a pre-existing issue, but can netdev_data also be left dangling
-after pskb_expand_head()? The recvmsg path has used the same stale
-pointer since 97dc7cd92ac6, and this patch adds the mmap ring as another
-consumer.
-
-pskb_expand_head() copies shinfo into the new head, including tx_flags
-and the hwtstamps/netdev_data union, and then releases the old head:
-
-	memcpy((struct skb_shared_info *)(data + size),
-	       skb_shinfo(skb),
-	       offsetof(struct skb_shared_info, frags[skb_shinfo(skb)->nr_frags]));
-
-In igc's default build_skb mode, and in tsnep, netdev_data points into the
-old head.
-
-Suppose a generic XDP program without xdp.frags is attached to igc.
-netif_receive_generic_xdp() sees headroom < XDP_PACKET_HEADROOM and calls
-netif_skb_check_for_xdp(). For such programs, skb_cow_data_for_xdp()
-always fails:
-
-	if (!prog->aux->xdp_has_frags)
-		return -EINVAL;
-
-The code then falls back to pskb_expand_head() before the ptype_all taps
-run. napi_id still resolves to igc, so
-tpacket_rcv()->skb_get_hwtstamp()->igc_get_tstamp() reads timer0 from the
-released buffer.
-
-Usually igc has already recycled that half page to the NIC, so the
-timestamp is stale. If the page was not reusable, skb_free_head() returns
-it to the allocator. The read is then a use-after-free, and its result
-reaches userspace.
-
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210072314.3450417-1-khai.wen.tan%40linux.intel.com
+2.43.0
+
