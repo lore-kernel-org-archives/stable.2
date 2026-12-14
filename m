@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291502;
-	b=3QeQKkvMx36VF/J20UaFRYVPvO4jm+SVeTqU3vajJWgMTgixBpRABIdF5iifrbCgz2Zz
-	 GLu75dsh4HaZXtDBHk621clFenDFrlKtQdk0SYTp3qmkQsnR962/yrYUwS950n+lyCTSU
-	 /jyPMqq8SsKWjDxcaTLs4ZprDy2uv+6msGfT91WxQZtH1LU0HG1JCE5YZEEKQN6rvLl2s
-	 SXIflpTXKXl4xzwlxA0K+8/l58rRpkJlEEsNw/AozwRMFSTHuM6aOoC8gCCctz4B69aP9
-	 1y4m1LNEZgH9rhnXp+M+RRuRMbgCH7jCBt1DnlUGtHdrnuSieWoVP/HRhZBsfeyoG1g==
+	t=1797291519;
+	b=moNhEkuuI1Bs5kiDQ1hmyGTvhP8nL6LGH5XZuh8IRw6ZSSql48EykQ6cZIlef4x+scOb
+	 dYkpXX+Wq+rWbAYdXLssc/0bYrTUHxD4CeYPgHACOTay8C1l4yVZO9pe9wl003YTxkbnB
+	 Pd7MmZ8UW/CG6yMW+hHE83zBUgklvLTTGNzcGRVAlTh2nfy/BJG7mi/dNWmIFsn12pnlr
+	 /kchy0rh2K6A19f9YSeMFKRfLny3fwE+xLJiILlDx/MNldiQE/2UCuCNRUCU20163fsyE
+	 HM1790zgbE6J0iDjMxD3oXthjzc/C/GFe43TXSMhNKms0zEweS12pHAKY/6ode+eHPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291502;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Up9FEye0FR+JC5beX3gi7iicPZS/VxiPM3Og9+4ifq4=;
-	b=mVQgEhhfLpyRD0xGWiuzWzx/hN49zD+w7EY1vCo9yfVNgDQd8T7HGCyF00DgpdwjTGVv
-	 AFKH4xSQjkPyvU1YLTSFSZ1bZLjHUjtb+qAzPJWC+C4NS5WZ1kcyfRn87QcMwqGBcZmWt
-	 wHpLBHISiBmuN7DoJjNcCDs26SBmi8i1doZ5/IpgHgJuZsRAvROpik90fOQZqjNFbpZZD
-	 71w2YrMUtke1mQvLLc/zIKY57NJBJTJXgL9WB8s4iT7xMr/dy1+ix0URh6HtfcAjLf1aQ
-	 +Ef8MPf1Gx3yzFV1m1yOtEM+DoaX3kvcDSPzXYZIDlpozGmJYU7tG80YN4y6JHD3WhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291519;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
+	b=wYR1CdYDzs9xBMHvw4JX0FWH5RspRnMdfhiQqO3fTjtn9SfKfeMdCxa9B7VuL13Y0Qig
+	 uojtgTis6Yob9LnzsR0nMd/R+NrFCOAMBmeJOTWGBaGTn7ZB0mkJEx5y01+0wHGnwOIGI
+	 g7K4sAOvHR7FcXlYA5QdtA5FHQ1TIj/JJ6Wae90nw5+9WUiOOMXV6+Nu55M5jTfQBc2Nx
+	 I1DGLuQAHcN8qBI4S6IMzeOAP7ore99WQYTGOuPn/CkBCyFlv3Pl/zkFD0DT2/JuXU/Dk
+	 CTzCyTJv8ojv7SVdD0gKj85Ykga7X67WFhmoac6/UVNhkEyLWOyg+E9EF5IhA6RA0tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="KZTkO/ie";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FgIwAgpQ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1366C606A31F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 23:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1366C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E9E606A326;
+	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E9E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KZTkO/ie;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FgIwAgpQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797291501;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Up9FEye0FR+JC5beX3gi7iicPZS/VxiPM3Og9+4ifq4=;
-	b=KZTkO/ieKDHPsU+zUmEcoSiiPPM3nKcg/YgFy9bsR2uXZpOcrjOe8IfHGr7BG3zV97dk2D
-	MEXUlRr2Ac8pZcNdYp+aqHJ69a0lPqu8bCpivzQGvChSKuQfFEHFVeMBlCyTl0J2uuseAp
-	h8ovvY/5AdSmld0MD7H5ADDT82jgD2U=
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-613-hhjnbTrhNme4tR2wtAhKWw-1; Mon, 14 Dec 2026 23:38:19 +0000
-X-MC-Unique: hhjnbTrhNme4tR2wtAhKWw-1
-X-Mimecast-MFC-AGG-ID: hhjnbTrhNme4tR2wtAhKWw_1797291498
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so126042eec.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:38:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797291498; x=1797896298; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Up9FEye0FR+JC5beX3gi7iicPZS/VxiPM3Og9+4ifq4=;
-        b=FgIwAgpQx6g370azzm6PerlS1mtVH386Oj1M6Ye7Vp1CUI6llTlt/2Xr5gpOLAUVYN
-         /zU71SKjp7YFwyvpxHQatOGVSJ/HclYYmH1Ir7ArdonpXElE6pVBzCw7A1S5Wm0AFPQa
-         /uesDLmauWwDYWWSF9aq1qEsjJfdpNLfGeuj435/QtknlprrI/CFQGb1TsPqZ0bjCzl/
-         /uSDcsq53sx9rgbNxDaNK6jfdD5CNz3wNfBywMvyunQUporu0a5Not+6rL2WHwXgwpMS
-         14hMIV91iZUfHSAIvEby5fkFATXpDwTTbI/zvY4ajNTPMxa7Hv4RT03p+RJiQEHpqyk4
-         DiTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291498; x=1797896298;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Up9FEye0FR+JC5beX3gi7iicPZS/VxiPM3Og9+4ifq4=;
-        b=XwpxorAhYkD9tgiSftZbV1eDzEzYhco8gH4WYGCrWv5aw/Rh6S8YG3IueLJM6OAuAj
-         wOJacvMPVFkYmQHqvM2hEHtxsge4ZOPWYe+BkaiIH6VlsWiYwQ+vHIOIAYe2naiQ/Phi
-         C6WDT3umuKHaf4Z3u8rvgggZwM4/Wd15bJqkSf7HwX3EuQRntzhjbIVkdUeGyNlS4q1r
-         fGpXiTQswJOWYv41fSGujkzK2JX8rL8T6YKvO2J/8e3q34luPW7IfEPZBJ40O2TgWB5R
-         Yby8Fsm3DZ96QnJmTIzVJ1pVboiAS3/7qHz5y6cuctbXt3fAZD1vwk+xTExqdvax2LI/
-         9ZvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgLkSkHa4XF24W6txK7P2Mhn9DMU0zkzb8X+rwQccx7AzkJiV8oRs0VwnLj8ESoCAA8M0ZIKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdJKtrSO3yO3XEQun3gcx/2g80NBW7pGaUoTfNOXgjBHw0m3ip
-	qOuBsRgi8EIzl9i8UOeOZrh753G90r3TH+xYyVaQXOEvkI9G57kX7T8VabWWep8Uh5TMMExZrDa
-	dgTe9zpt7gusXl1XMgnC9uXY5IE38wB8Z5HCDpPh8GjeWnoYOqzs6jLfBkA==
-X-Gm-Gg: AZFdTZe/aqgvZUufDH0XHmKrFfL/AcHGqguZT4OAH53EsqtcHUFGLq1QZjqCQB8a1Oz
-	W4PKOoriz6wmwPSofOkxx6GXjXROLqRUhqPD+F/Z5z1n5JYT7WrClwPMaj9ourX4nutnlYtNXZb
-	xiIviIH7v4FDmPCCvYHoO+Y6veAMeRvqgeV/AbWQ2HO99Xos3TELvIvDfm6d8HwipBA42XRQ/uh
-	X7HTA8ZCdcAsL1RNTkn9wvwQbL/sykEVpY6tr49lcSEt8NsKmo7VeA6IOEkb0yJbN65G0Hd7k37
-	Hyjm0Xmr8RAtJeqAwon3ujv28SD0inDxGr/HbzjKtNud21WNxBS5PAjylGk34paC1tbmXPd9bg+
-	dL8gJO+hmH2AC/01Jk3WIFCCXGf+yITzDhuRyaYq8onyy1Y6WjCAj
-X-Received: by 2002:a05:7301:618f:20b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a3d57141bmr758291eec.0.1797291497573;
-        Mon, 14 Dec 2026 15:38:17 -0800 (PST)
-X-Received: by 2002:a05:7301:618f:20b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a3d57141bmr758275eec.0.1797291497113;
-        Mon, 14 Dec 2026 15:38:17 -0800 (PST)
-Received: from rh-jkangas-kernel ([24.20.139.33])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm276972eec.11.2026.12.14.15.38.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:38:16 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:38:14 -0800
-From: Jared Kangas <jkangas@redhat.com>
-To: Icenowy Zheng <uwu@icenowy.me>
-Cc: Lucas Stach <l.stach@pengutronix.de>,
-	Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Michael Walle <michael@walle.cc>, etnaviv@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/etnaviv: set the 32-bit coherent DMA mask later
-Message-ID: <ayB95mKVnhX4ZmiV@rh-jkangas-kernel>
-References: <20261210-upstream-etnaviv-dma-mask-v1-1-82eb9e1ad8a7@redhat.com>
- <7f60677a680b6189e2256253feb0db5b6b904b28.camel@icenowy.me>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797291518; x=1828827518;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
+  b=hBZKKn6QB65vJFX1zjsqEEGTCFlHt4qDYsLZQF5ads6LsdaYeqbvpwen
+   yDBLvGprE+JPImXmS49KyXQNOkq0MPCtxnOyJsXbNDW0f104xnW94P3i6
+   nFbRiPVXRQzAGE/uPVtjeq0XstvjLKNBHd3F2JkVATD28W2NU5+rIEglf
+   xlYVHFQwVzuocZhvHWAPHQ7NWJRwh1M8e9QcEPPkCcrOVvkERiZYcOgP2
+   2rlKp6bXOH8MxEGOXQkoB8PxGmGhb1Op0BNi/P8cDELnc8gic6q3H5JlA
+   5wnCcWtx1JlzJ1i6QAiuMdrJtMgqdiPh/0WIB2Id+6NmxUgl/nlMRatfs
+   Q==;
+X-CSE-ConnectionGUID: gNm/3PfXS1GEoQ59Ptzc6Q==
+X-CSE-MsgGUID: p9SvGmocTF6LYTZHICkV1A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6270770"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6270770"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:37 -0800
+X-CSE-ConnectionGUID: /nzN0tvAROSaP+0C5CoLGQ==
+X-CSE-MsgGUID: BS98/L2FTzCoarGvyUB/tA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16890232"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.48]) ([10.245.244.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:35 -0800
+Message-ID: <c77b31c9-3a86-4a18-8619-2b45451b3f92@linux.intel.com>
+Date: Tue, 15 Dec 2026 01:38:32 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,57 +72,147 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7f60677a680b6189e2256253feb0db5b6b904b28.camel@icenowy.me>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
+ 2.4G dongle fails with -19, falls back to HID mode
+To: Yiyu Zhou <yiyu@yiyuzhou.io>, Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+ Greg KH <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+ Dennis Wissel <dennis@dsine.de>, stable@vger.kernel.org,
+ patches@lists.linux.dev, linux-usb@vger.kernel.org,
+ regressions@lists.linux.dev, Alan Stern <stern@rowland.harvard.edu>
+References: <20261204100636.290515864@linuxfoundation.org>
+ <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+ <20261213045223.2750860-1-yiyu@yiyuzhou.io>
+ <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
+ <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 07:21:52PM +0800, Icenowy Zheng wrote:
-> [snip]
+On 12/13/26 23:18, Yiyu Zhou wrote:
+> On Sun, 13 Dec 2026 15:44:18 +0500, Saad Ahmed wrote:
+>> I am attaching the logs which are unedited except for my hostname
+>> and MAC address which I masked. There's dmesg, trace and lsusb
+>> for each kernel I tested on.
 > 
-> In fact I think the problem is that PRIME is naturally against the design
-> of SWIOTLB: The former is for zero-copy buffer sharing, but the latter is
-> creating a staging buffer and explicitly handle the copy from/to it. Even
-> if the SWIOTLB is big enough, the data will just not reach the other device
-> because they stay at SWIOTLB bounce buffer.
+> Hi Saad,
 > 
-
-My understanding of the subsystems at play is a little shallow, but I
-think that makes sense. Are you saying that a successful bounce would
-still cause issues because the bounce buffer wouldn't be synced with the
-original buffer?
-
-> DRM PRIME should have some facility to ban SWIOTLB usage to prevent such
-> kind of error.
+> Thanks, the traces answer the question from my last mail.  The dongle
+> really does drop off the bus, on every kernel you tested.  From
+> trace-7.3.8-arch1-1.txt, summarized:
 > 
-> BTW my previous case is more weird: I have etnaviv importing imagination's
-> GEM buffers for compositing then with the 2D accelerator (because 2D
-> performance of PowerVR Rogue is not good even with closed source drivers).
+>    66.150179  GET_DESCRIPTOR(DEVICE_QUALIFIER, 10) queued
+>    66.151886  Stall Error
+>    66.151986  same request queued again by usb_get_descriptor()
+>    66.153747  port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+>    66.155875  USB Transaction Error on the retry
 > 
-> In your specific case, I think the memory is allocated by imx-lcdif, which
-> has a 36-bit DMA mask -- do you have >3GiB DDR memory?
+> The port reports CCS=0 1.9 ms after the STALL, so the -19 from
+> 6895dbdc19d9 is for a device that is really gone.  The traces from
+> 7.3.7, the revert build and 6.18.67 show the same drop, 1.8 to 1.9 ms
+> after the same STALL.
 > 
+> What differs between the runs is what the host does next.  The time
+> below is from the drop to the next "new full-speed USB device":
+> 
+>                    config read   next
+>                    before drop   enumeration   comes back as
+>    7.3.7           no            10.6 s        045e:028e, xpad
+>    7.3.8 + revert  no            10.8 s        045e:028e, xpad
+>    7.3.8           no            0.58 s        3537:1041, HID
+>    6.18.67         no            0.59 s        3537:1041, HID
+>    7.3.8 + :i      yes           0.47 s        045e:028e, xpad
+> 
+> On 7.3.7 and the revert build, the qualifier retry and then the
+> configuration read each waited for the 5 s timeout before the port was
+> reset, and the dongle stayed in XInput mode.  That wait is the hang
+> 6895dbdc19d9 removed.  6.18.67 fails the same way as 7.3.8, so 7.3.7
+> working looks like a side effect of that hang.
+> 
+> In my last mail I guessed that the qualifier request might be what
+> sets this off.  It isn't: with :i there is no STALL, and the dongle
+> still drops, 1.6 ms after the configuration read completes, during the
+> string descriptor read that follows.  Skipping the qualifier read only
+> moves the configuration read ahead of the drop.  Before the drop the
+> dongle reports a 153-byte configuration; after it re-attaches, it
+> reports 105 bytes in XInput mode (matching your lsusb -v) and 98 bytes
+> in HID mode.
+> 
+> Reverting would bring back the hang 6895dbdc19d9 fixed, so I'd rather
+> add 045e:028e to usb_quirk_list with USB_QUIRK_DEVICE_QUALIFIER, the
+> quirk you tested.  045e:028e is the Xbox 360 controller ID that many
+> third-party pads reuse, but the quirk only makes check_highspeed()
+> return early, so those pads would only lose the "not running at top
+> speed" message.  The margin is thin, though: with :i the configuration
+> read finished 1.6 ms before the drop, so it may not hold on every
+> host.
+> 
+> Michal, Mathias, would you take that quirk, or would you rather handle
+> a device that drops off mid-enumeration some other way?  If the quirk
+> is fine, I'll send a patch.
 
-Yeah, the board has 4 GiB memory. Some logs I have on hand from U-Boot:
+I don't think the quirk is the right solution.
 
-    => bdinfo
-    [...]
-    DRAM bank   = 0x0000000000000000
-    -> start    = 0x0000000040000000
-    -> size     = 0x00000000c0000000
-    DRAM bank   = 0x0000000000000001
-    -> start    = 0x0000000100000000
-    -> size     = 0x0000000040000000
+Seems that kernel v7.3.7, and 7.3.8+quirk only work based on luck, relying
+on usb core failing slow enough during enumeration so that the disconnected
+device has time to reconnect and debounce before next port init retry resets
+the device.
 
-It sounds like you've already guessed that the upper bank is the root of
-the problem :)
+I think USB2 devices need something around 100ms debounce before first reset.
 
-I had some difficulties tracing the exact sequence, but I believe what
-happens in my specific case is that Mesa allocates the buffer through
-imx-lcdif's DRM_IOCTL_MODE_CREATE_DUMB ioctl, then later passes the GEM
-FD to etnaviv. Because imx-lcdif has 36-bit DMA/coherent masks, etnaviv
-works fine when it's configured with a 40-bit DMA mask, but if
-of_dma_configure() overwrites the mask to 32 bits, DMA transfers start
-to bounce.
+USB core doesn't really notice the disconnect mid enumeration.
+In kernel v7.3.7 the device had time to debounce until get descriptor URBs
+timed out. (5-10 sec)  before core (re-)reset the port.
+By then the port was already in 0x206e1 (connected, polling, Full-speed,
+  Connect status change) state
 
-Thanks,
-Jared
+In v7.3.8 usb core immediately disables and resets the port as submit_urb()
+returns -ENODEV if link is down. So we try to reset a non-existing port
+3ms after disconnect.
+
+Port disconnect evet:
+   66.153747: xhci_handle_port_status: port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
+Port disable (2ms after disconnect, write PED bit)
+   66.155987: xhci_portsc_writel: port 3-2: 0x000002a2 Speed=0 Link=RxDetect PP PED
+Port reset ( less than 1ms since port disable, 3ms since disconnect. write PR bit)
+   66.156103: xhci_portsc_writel: port 3-2: 0x000002b0 Speed=0 Link=RxDetect PP PR
+
+Notice port  is still in RxDetect while we try to reset it.
+
+I asked Claude for suggestions to fix it, and result looks like something
+worth trying:
+
+diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+index a435912c2c60..042b09019a00 100644
+--- a/drivers/usb/core/hub.c
++++ b/drivers/usb/core/hub.c
+@@ -5617,6 +5617,23 @@ static void hub_port_connect(struct usb_hub *hub, int port1, u16 portstatus,
+  		if ((status == -ENOTCONN) || (status == -ENOTSUPP))
+  			break;
+  
++		/*
++		 * Device disconnected, or disconnected and reconnected, during
++		 * enumeration. Don't retry immediately, a retry would reset the
++		 * port right when a device reconnects, without the connect
++		 * debounce. Leave the connect change pending, and let
++		 * port_event() handle it as a new connection.
++		 */
++		if (!usb_hub_port_status(hub, port1, &portstatus, &portchange) &&
++		    ((portchange & USB_PORT_STAT_C_CONNECTION) ||
++		     !(portstatus & USB_PORT_STAT_CONNECTION))) {
++			dev_dbg(&port_dev->dev,
++				"connection changed during enumeration, status %d\n",
++				status);
++			status = -ENOTCONN;
++			break;
++		}
++
+  		/* When halfway through our retry count, power-cycle the port */
+  		if (i == (PORT_INIT_TRIES - 1) / 2) {
+  			int prr_reset;
+
+Thanks
+Mathias
