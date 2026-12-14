@@ -1,78 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797288787;
-	b=uScEmiFk74dE1SGiN67ssocowd5QqoOW8Gewj2wHRWy/GKd87s3FNHzOL940/NKqVBfm
-	 YnKVgabjRNiA79KD7ByxTJ0E2zNCwoaBMFTHehr8hsbbWabodRkPYvVQQs+HQwyhTQw/t
-	 qkowoHE6WJiaaf81pRGxfUrwn4RXtE1Cut7M36eA8/5kBVh9j4xzKhyMRY+fsMDfVuU9z
-	 VWDvmVVPvPhPfUNqFjGpjaBQhm7hkeo7Xtz4Cr4gaxMcEKyp4PT3C3f2hxLHHj0Y3UdYd
-	 xyt8FEkH1M2K6haKQmnTj1cSBWNpB+aWjXnZjTmm5kRdoIpfh4/kmA1EJcdHS8FTLgA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288787;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	b=Hz1wQKhbYa3lmA9nD3yJGud4Fk/Vew8qNC3cLGmm/vtyslhLC/Ck8aGReWU0ZXNwJYSA
-	 3EBYMvXJloO2TTSRAUeX2E3T4Vz3+j8kAvBodkyjQUPZ6opkA8gq4dClCadAcEUlRbsek
-	 gWO0kNJ5Uyoz9s+tU2Aw+Qvs5E1ylfMCf6xsst5tTCQYot2R9OxnVM6r2AhT8e7xFa+LU
-	 xw/U356CNTVhlfWw89rhN0Z00eU5V8Pqiga9zIaFL+YL6tNnkdO1j5tXNwM2P7pVbpjC2
-	 tyIxPdAhMqmSPqcBcBchCe8dMVlbbPhin4sRP9K8zMaeJB79xUFdwN5Aufi12QJ4fsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX0J8Sbb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3413606A31D;
-	Mon, 14 Dec 2026 22:53:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EX0J8Sbb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797288786;
-	b=vGFTqzEx0ZZUiJc6YnKlKShs8XCIhEbp2qMo946xhgbkz6+shGEHvys8nVUNhM+11XOF
-	 V5kT2iEppzj+qMPQVsK7fMrmOHj+0xW/EMumbsEAdsW1omxV9sIxCS1BhX0ghMlayY/jh
-	 J+jWch831T5Y4tNTYHj3FXn1JHU7wAmVybLCtOIIFsTtZqr6TPAeektaLK/ElHQmLqXR9
-	 dzGGqFuLhfVbN4k1AvvRio9a952N1uN3ZJsxinSXphBdPtO/OvXTSOedIl2ij3PgOmecl
-	 N+u4o2FjRZEAo/L1i+VhHBswZ+R9YMoa5BfKPgyZB6FPQ6eGcTUcN5eJEoTuKAeHBew==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797288786;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	b=o/09UiQkSQY/ZcyWmvATBohWOOEQ8OcTG4ARb9btwScKy0IfBXASkJLl5ah6Q86aj+zI
-	 9tYGaoKE0yuYG+emxu/FrH0RUMkDvwxE8pWDk73rNu+2QT9No+kBQ/xZVDN9JT7mYzLKd
-	 XXMJrN4/P1GoKOW7Z3O3ZxBNeZoNAnzN4dnNU10PqwnqGX2inU8VTXxYoyHw85/c5t7oI
-	 GjxWAA5BWFaJcIPPo37zbWBWXnfo/J6d5QnI9nza/+tuzTHgBTlOofGkctNo2d03PcsfU
-	 9QUarqa7VaEAOze087L0EI/HrC+H1+1JXx7wiuT6UnHoOsfRSpFj6ACfBuOGolipNiQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2DB3D1F00936;
-	Mon, 14 Dec 2026 22:53:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288786;
-	bh=+TEo/bc4Xcj3gQcR+XWJw8j9BBw9Tz/bGhmafrbZClY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EX0J8Sbb9WzOZZWEb6alc4Ex1HGVvoq2s5soPiqTr/+VcDF7TmnjZAPlQ7vHtRhPB
-	 zL0cbKnuZ8kvQQaEMyBxrtvV+dQQknInFaAZt8M36zcxSfBoJooJPTNaI4tFVldAw+
-	 bGabXoAR1hdRg3NB1WAphiVivCi5kfTpYV73rIWosxi/UpZDoZZasm0O2qvi+QfID2
-	 3UaSrqUXO5mKTGV9TXLW29fCI1vDtRW9o32di7X45smDvuRsZ3eXuhtBgBGyjrZi00
-	 pfzab4hCvPeZNIt6WQI5MpF/avFh5Y++hG6hZjExgW378CxhY4VE1/pUs1y4BO1L94
-	 dag5Uqa1Jz7kA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E94653D9A;
-	Mon, 14 Dec 2026 22:53:05 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 01:53:04 +0300
-Subject: [PATCH] iio: magnetometer: ak8975: Fix the scale of the AK09918
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.133.224.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797289127;
+	b=oOKBKmcymbdBFCxyYt2odK3uPolvI7X/q2fypiRb5gjlxoK0SBAHRAuxmOILPxAY2C7U
+	 OTT9fSPUuwtbCPILjP/ChCTEgK0CFAsl7jyuPdFxuMadricjFrSxfk8br3bvpvOwTTlFC
+	 lGDDAaB2VvVpPHvWw1OORphSp5IhvJrf4rzPFcMHApNden33ot5Cr8qw9zlop2wTr+oYs
+	 qI2gsZ/IW/+Tbrcm1oWahZDxQcpWf+K9f2PMYla4Ql6zKrmbW7ffwdzeJvNcf4TWRpQmc
+	 KJayzsxKbfCNsdWZHu0/VDKJGIjo7QQw3Kz52j+6jvmKy2CXxg5myx5zU+57Cnvglkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289127;
+	h=DMARC-Filter:Received:Received:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:User-Agent:MIME-Version:Content-Type;
+	bh=0+u0J0e9WD6XOPD254Lepc5iJSgIk4kMdyApmyQuqAQ=;
+	b=KE5WuNDrNauCL8I9eHNSkv346YyTbMvXGvWdIKKRVP4eDQdzfNjeiwRspV9zvMTeYX36
+	 cfqdNASuErjRkUF8u7+HYnGlsyObudRIbiz8DZoKfiKjZ7ogJBbg9mry/lmV5XSQBCnDA
+	 ocuEfrwyFNn3Cm3u9pfSzA5M6EobW1lTlyePVV67+u3NMJuJCdt6jN9fXsQ32SGBeJVzh
+	 UQ60PrbW9e/nE4vHlZy4+1bkM7iGGZFUOgmH27Kj8esiy1aLalLp/B9+hjSOZbTh7XO6q
+	 a9Anr8v7AX0ZuAVzZw8Kki2EKo9gWi9HGvYC2wEkg89DCUu3fOoa+vyPJ8+PhPQvbhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=orcam.me.uk;
+	spf=none smtp.mailfrom=orcam.me.uk;
+	arc=none smtp.remote-ip=78.133.224.34
+Received: from angie.orcam.me.uk (angie.orcam.me.uk [78.133.224.34])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B6B4606A31D;
+	Mon, 14 Dec 2026 22:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=orcam.me.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=orcam.me.uk
+Received: by angie.orcam.me.uk (Postfix, from userid 500)
+	id 4BB1892009C; Mon, 14 Dec 2026 23:58:44 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by angie.orcam.me.uk (Postfix) with ESMTP id 4468792009B;
+	Mon, 14 Dec 2026 22:58:44 +0000 (GMT)
+Date: Mon, 14 Dec 2026 22:58:44 +0000 (GMT)
+From: "Maciej W. Rozycki" <macro@orcam.me.uk>
+To: Andrew Lunn <andrew@lunn.ch>
+cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S . Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+    Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH net] FDDI: defza: Initialise ring_rmc_tx_size before
+ requesting the IRQ
+In-Reply-To: <7a8377d9-41c3-427b-8020-d0c9bce2b334@lunn.ch>
+Message-ID: <alpine.DEB.2.21.2612142241410.3365@angie.orcam.me.uk>
+References: <20261212044326.2938711-1-yuanfuxie@stu.pku.edu.cn> <7a8377d9-41c3-427b-8020-d0c9bce2b334@lunn.ch>
+User-Agent: Alpine 2.21 (DEB 202 2017-01-01)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,151 +54,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-ak8975-ak09918-asa-v1-1-5232d95399cc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrA04CUbjVaSLUaftVFDJWBHEu
- xvb1eNbvP8A5Sis0GQHRN5EZZ4SMM+gf9P0YiNDMtjCerRYGhrrUN1ThIC1ISXDDh11vnSeK0j
- HJfJT9l+0ffyt3+7D/XqX4DwvVm/6hnYAAAA=
-X-Change-ID: 20261215-ak8975-ak09918-asa-e313ab6536e7
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>
-Cc: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
- linux-iio@vger.kernel.org, Danila Tikhonov <danila@mainlining.org>, 
- stable@vger.kernel.org, Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797288785; l=4175;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=6o+aDC6fnxMIBwihB2O/tEqa1/ZTwUNw9lInb2O5Zho=;
- b=NS/T7XJHLuu2nNNxg/HaUG3C9gJaOzv5pYMGHYFYN58NIesi091qXZb+nFALJJd/yD3yUeJGt
- iJEaR6E3TekCCJrYjlJujAgmg4Qhfn/LAc5K6OcHx7jdeF+UCDLcKek
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Reply-To: karpacho8@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+On Mon, 14 Dec 2026, Andrew Lunn wrote:
 
-The AK09918 is handled like the AK09912, so at probe the driver writes
-the AK09912's fuse ROM access mode (0x1f) to CNTL2 and reads the
-sensitivity adjustment values (ASA) from registers 0x60-0x62. The
-AK09918 datasheet lists neither that mode nor those registers: the
-chip has no fuse ROM, and its sensitivity is fixed at 0.15 uT/LSB. On
-a Samsung Galaxy A13 those registers read 0xff, so the reported scale
-is (255 + 128) / 256 = 1.5 times the true one.
+> > Fixes: 61414f5ec983 ("FDDI: defza: Add support for DEC FDDIcontroller 700 TURBOchannel adapter")
+> > Cc: stable@vger.kernel.org
+> 
+> When did you last see an FDDI controller? Was it in a museum?
 
-Mark the AK09918 as having no fuse ROM, skip the fuse ROM access for
-it and use an ASA of 128, which means no adjustment.
+ I'm fairly sure it's still in use in military and scientific deployments, 
+I had reports from users over the years switching to Linux from whatever 
+legacy control systems they used to use for their dedicated equipment 
+wired over FDDI.  I have my intranet LAN all on FDDI, rock-solid, except 
+for power supplies for some networking equipment that I had to rework due 
+to ageing parts (but that's the case with any SMPS gear there's no drop-in 
+modern replacement for).
 
-Fixes: 89cf93bfb3be ("iio: magnetometer: ak8975: Add AK09118 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
----
-Datasheet: https://www.akm.com/content/dam/documents/products/electronic-compass/ak09918c/ak09918c-en-datasheet.pdf
-(register map in 11.2, CNTL2 modes in 11.3.8)
+> Please do not submit any patches for -net, and stable in general,
+> unless you have a bug report from somebody who has reported it. And
+> consider if it is worth wasting Maintainer time for museum hardware.
 
-The AK09916 may be in the same position, but I have neither the chip
-nor its datasheet, so this patch leaves it alone.
+ FAOD I'm fine handling this stuff as long as it addresses a real issue.
 
-Tested on v7.3 on the phone with an earlier version of this change,
-which skipped the fuse ROM by chip type; this version keeps that
-behaviour in a field of ak_def. Rebased onto next-20261214, where it
-builds without new warnings with W=1 (arm64) and passes checkpatch
---strict.
+ (Of course the submitter may have had no clue in this case, but please 
+consider this my maintainer's stance on future FDDI driver submissions.)
 
-How this patch was made: the fix comes from my port of Linux to this
-phone, whose code Claude (an AI coding assistant by Anthropic) and I
-write together. I decided what to fix and how, and tested the fix on
-the phone. The version posted here is Claude's work: Claude brought it
-to upstream standards, rebased it onto linux-next, checked the facts
-against the AK09918 datasheet and wrote this message. I have read the
-code and I am responsible for it.
----
- drivers/iio/magnetometer/ak8975.c | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/magnetometer/ak8975.c b/drivers/iio/magnetometer/ak8975.c
-index 5e32a61ae..144933eaa 100644
---- a/drivers/iio/magnetometer/ak8975.c
-+++ b/drivers/iio/magnetometer/ak8975.c
-@@ -23,6 +23,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/string.h>
- #include <linux/time.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-@@ -245,6 +246,7 @@ struct ak_def {
- 	u8 ctrl_masks[MASK_END];
- 	u8 ctrl_modes[MODE_END];
- 	u8 data_regs[3];
-+	bool no_fuse_rom;
- };
- 
- static const struct ak_def ak_def_array[] = {
-@@ -400,6 +402,8 @@ static const struct ak_def ak_def_array[] = {
- 			AK09912_REG_HXL,
- 			AK09912_REG_HYL,
- 			AK09912_REG_HZL},
-+		/* Sensitivity is fixed at 0.15 uT/LSB, there is no ASA */
-+		.no_fuse_rom = true,
- 	}
- };
- 
-@@ -602,10 +606,9 @@ static int ak8975_setup_irq(struct ak8975_data *data)
- }
- 
- /*
-- * Perform some start-of-day setup, including reading the asa calibration
-- * values and caching them.
-+ * Read the sensitivity adjustment values from the fuse ROM.
-  */
--static int ak8975_setup(struct ak8975_data *data)
-+static int ak8975_read_asa(struct ak8975_data *data)
- {
- 	struct i2c_client *client = data->client;
- 	struct device *dev = &client->dev;
-@@ -631,6 +634,28 @@ static int ak8975_setup(struct ak8975_data *data)
- 	if (ret < 0)
- 		return dev_err_probe(dev, ret, "Error in setting power-down mode\n");
- 
-+	return 0;
-+}
-+
-+/*
-+ * Perform some start-of-day setup, including reading the asa calibration
-+ * values and caching them.
-+ */
-+static int ak8975_setup(struct ak8975_data *data)
-+{
-+	struct i2c_client *client = data->client;
-+	struct device *dev = &client->dev;
-+	int ret;
-+
-+	if (data->def->no_fuse_rom) {
-+		/* ASA = 128 means no adjustment in raw_to_gauss() */
-+		memset(data->asa, 128, sizeof(data->asa));
-+	} else {
-+		ret = ak8975_read_asa(data);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (data->eoc_gpiod || client->irq > 0) {
- 		ret = ak8975_setup_irq(data);
- 		if (ret < 0)
-
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-ak8975-ak09918-asa-e313ab6536e7
-
-Best regards,
---  
-Karp Arabachyan <karpacho8@gmail.com>
-
-
+  Maciej
