@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268677;
-	b=cuN7fSgHUxSiAxg03yYIbWZft/GFwhR8xfNxVgv+GjdeKdQz6KO17Zi35Y2XhKEkQO8V
-	 GqI6kJfv4pJ8sl/x5rnCDaf9ZihwUWORG7BC8QXlJrryqaZwOanw8sRuwopRO2we5+CvU
-	 zsDMCrTlhBYTsZyyCPA4nZB/GgYiUJefFTrOGEaK6iyf1Wlex4EY9aTx+Cgq+FRyv3Ron
-	 Al7WkAaZcBW/Dv1t10IvYYCaEFgIcr19DasGHu1qdNymlkD8iD8OlAIdT147PrSuRSb0m
-	 xag6H/8ji7+1MIH8L7k0Zuk9q6ZZAKYUu5bqe6N7DlH6jsc6c7rDgOO37pl04AhSKZw==
+	t=1797268704;
+	b=aikuDjRFvLlN9t4e+DthbeitINPGKR2Hdyyj7RBzgoE7Hk40uCqTf0dt/Mnl7SIGuI5i
+	 ntImZcjEjjQgHb1KDMixLhDFSKIapD1p9Dbt0lbPVgw79KyO2EgRh7/s1NaQsg6WckMo6
+	 uC9QkxDZqdsdu/IbblVPO2oaKsBl7sVlh8esSExQDLst2I9lOQulHcdsJ8yeUXnyGTk51
+	 bQXDvxtrBYKQ20EhXFTzXnejBp/7VxVgVXzv/+YbmhMQEzIknlrKAGYinkLsGg1eBofm9
+	 AD/z1z6YTTgxnFDla7g+4BbRe5PJ55yfigoDr3Uifh8p7S9PEYGb0wDw4eIKnxqJECA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268677;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=340w9Gjx+WY6foHJ9SktjNmOjDBHJdWS2wmgTFYRbOc=;
-	b=kEgtikC7MUMe0g4U+xVgDS3o16OWOMDzwNTZhXHzv0v6sFjK0TbOIb+Etv32mGfgqpWc
-	 iOnQKsTe2caLq9gf4ALOafUswPZ2pa0zTlIS6O9oyRKDF08zlO5PZysU8sTK9uXUSaYNo
-	 b+U+uzWTytsakuPSMTK6AXYJGoPn1AjqWOGJ4OIq3bW4dzHzmuALjaN6s7MaIb/yqKGHA
-	 Ee/TxI23BY5QEoifQ9HEKSlcRK3phsJgiVlCca+5/60buAspTcqKD4cSk9ALbaIQ9Jb7O
-	 lJqomKn8W/W08C+ZGpVt/pp2P33HNUONyCn5DTLbtH5qP2x5QG9L/E2IxXqV+IXb/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268704;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
+	b=qIM0VVJUc5xUt0anXoUYTbfUiKp0G5SfuidCYY4kx0x8OLUg0QbUSV1j0NqUtvpRFR1q
+	 uHXLah7kL31v4wpZZ6mm6ntou3kayriNipcfSa6msRyfUCOzpZWgeVa3FdVSXxJ9Ivqt5
+	 3H4rCYKOUt4wqEqB+nkmrhfU5ObeMKWG/LiPUh2tzC0+WP3/uZcCxR3QfPXHctkz0W4nQ
+	 sWQqqUhDAEKAaGzdlv73SpuwkALoOiP0PdxCjbYYYtndZz2jgJX5CCbfLEU4C+wMBewiD
+	 7qmRkdtXilwrd7htvga0uBADPwqdG38qnCRyQTiRSn7TubBJHxhubr5Fgg7hdmBoLNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Hceqk+vx;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07EB1606A31D;
-	Mon, 14 Dec 2026 17:17:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07EB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utv4WrII;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF54606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF54606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Hceqk+vx
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 901442F;
-	Mon, 14 Dec 2026 09:17:53 -0800 (PST)
-Received: from [10.57.95.174] (unknown [10.57.95.174])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2465E3F632;
-	Mon, 14 Dec 2026 09:17:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797268676; bh=LnXCan4s3yLsVe+JkHO2mbs/FXbMbMknV4m3HcDrjZc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Hceqk+vxUGwACXwulROLn9ijB7Irw8fnAa25ucvQfB3sUJVUy/q4E/Po0o7g2Fyd+
-	 eaLQzY0cLup0yB47VRgLIuc5H3wrWNKbpV1obkV1U9xKcTF2J3hrWQ/kMzA++dkwPr
-	 C56XGnyiGvFxxlsh0zdr+DADwIxqIfZXgrW8I3Zs=
-Message-ID: <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
-Date: Mon, 14 Dec 2026 17:17:51 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=utv4WrII
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso2346446a12.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797268703; x=1797873503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
+        b=utv4WrIIj1xdt8Lk8MdV11ABrY9/BAvMmNPRle7H5uz/Pwxa7UwFIJorGfjQ62c4ze
+         uRYqS2AQCFgR5KUjm7FJebfQvM4XjLsin/Cy0IDK/TTT0L3lac91D9cN9gESiasv67uo
+         yP2xTDul/7FhCMCwyLKrJmgHYhgQC3sEmpT4B61/aRzVYeMFSBiECvI1GYbGrAqBk/kE
+         Fj+ntJpc3KTvtebfWq5L0lAS3LgjncEAXAyQ26ehrXY4HD0d7GD2nuWKDtjfOhDyV3+i
+         GQ7mwieRlaKLtS2BnfRM6csOBwf0SO0fEdlkf0duBEipRoSo4vXGxrRJAl5ZOrynAqd6
+         C+Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268703; x=1797873503;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oPSUd4luxXQc3k/JiJmaM3f1iNcLAjb4GXQeNZGKPuA=;
+        b=YykGYe9+jj6DBmJLr2nWMAol49y+2/+JWbFY5hz3LHN9StsGMg6owyI70ALVasv0eQ
+         2t6s8L9acaoxB2z6vTs7jEZN5sWBjz4YlmoiTpdiI+miF4nj/yM+ID1nzYg58SeMpZTO
+         XIn+stUn2psL0LbS3NpNOJlTC9XPghUusmAeLBPCJaet0MJpSl1P+x4LOxqyxjGZ5fvb
+         vcefbV+kwNtpaXNKIomIzqs0Zk86kSd8uu4Oc9J0EY9jEOCzNy+EestHMfd4U+kW5RGM
+         uUe4OWv4lSK1Tc8M4Y4xhA4wDf/N6ZswxLFyaHvKvAI5V1HSTg+sqDvpep2bcljZNgTA
+         429A==
+X-Forwarded-Encrypted: i=1; AL+hErFSV/q2v8K6e5BYFksGtYQiN++fOkk7fv6SZWIHcv4BGpRuJCTT1o8eLR7VY+f4JHTHQWiNq1o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDjBFgM8Twc1H0SQGAYjNpWbQEYdFKpRzUIknxkF6I67FSwz/F
+	wzC7BBT9h0hCn8nlIzYvsL5iYcx6U/bDD2lBgZ295xIeoO9d0X3aQkYj
+X-Gm-Gg: AZFdTZcgI8bqzH00bLUtsR7Vfc35Cf8pffdPJDZp5JovZ5NUDE0TPHu4RMBHUDBgx1u
+	xowe2Hip7of+jK9sxvaOHzYfOWFdcXmRQhneSGE/s6A/vXH29XdH8XA1lqdd3lRfdvI/S8WcVdy
+	4hCsRbkWl/8Tfr3Sdobw5uznpJEwT7lkxeJOP3qwsFPNgHEOtsCDj/3HEscH52TNygwD5NzR1X3
+	05C7RBAIHuCF5fjtYZ0mqP5Gz1TtehFcgu81b+2zjfM/Wq9mRb3J5r1smAbPYwQqaXTb5TIg4I1
+	4VJ1Us+vHq1oWjnb/T4OyMMhDx9XSDpJjvN7ZvMGsDEnsue7wSR+TxJ6Kcs+jVfFdRIkiN4gOjD
+	JXG1MbvK4o62lVKPkhsNRyaGpuFK3squywqnXAEU3AbwSBHHdP7NWIrM+c8jCRL0vI0ksqiiAPK
+	75jMwRpE59KPUYBuvErCrKkh4WeF8OnF0+vx82i4JsH3vwWJCTsieTrg5YYfiZoHDaKqQAHmlhW
+	7pIRsVInbTKt7XN2S+RlUClnUN1XI3YpmEpRAntvMvAs5FhQNsmCXFhNDB2ojRob9eZ2GhY4I9Z
+	s3gYtyQ114yi0pU=
+X-Received: by 2002:a17:902:c948:b0:2ed:1cf0:4cda with SMTP id d9443c01a7336-2f4a91f5c37mr60526685ad.8.1797268703118;
+        Mon, 14 Dec 2026 09:18:23 -0800 (PST)
+Received: from dell ([185.220.238.209])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b30b581bsm48836975ad.38.2026.12.14.09.18.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:18:22 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: wcn36xx@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: wcn36xx: Clear DXE control block pointers on free
+Date: Tue, 15 Dec 2026 01:18:18 +0800
+Message-ID: <20261214171818.68072-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,189 +96,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
- <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 14/12/2026 16:57, David Hildenbrand (Arm) wrote:
-> On 12/14/26 17:41, Ryan Roberts wrote:
->> A PMD may be none while translations through its previous entry are
->> still cached. Zapping a huge PMD can leave its invalidation in an
->> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
->> can similarly clear the PMD and defer the invalidation. Either way,
->> pmd_install() can acquire the lock and link a new PTE table before the
->> old translations have been invalidated.
->>
->> For most architectures, this is not a problem (actually in general it
->> could lead to loss of coherency if different CPUs transiently translate
->> the same VA to different PAs, but I think the only way this particular
->> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
->> doesn't guarantee coherency if user space concurrently accesses the
->> memory the syscall is operating on).
->>
->> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
->> DDI 0487 M.c, D8.17.1).
->>
->> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
->> the arch opts in, flush the mm if it has any pending tlb flushes when we
->> install the table. Apply the same check when linking a PMD table on
->> architectures that can zap a transparent huge PUD.
->>
->> This could have been done more optimally if pmd_install() had the VMA
->> and VA, but it's a lot of churn to add those, so let's live with
->> flushing the whole mm here, on the assumption that installing a PTE
->> table is fairly rare, and racing a concurrent flush is even rarer.
->>
->> Fixes: af07484863e0 ("ARM64: mm: THP support.")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
->> ---
->>  arch/Kconfig              |  8 ++++++++
->>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
->>  mm/memory.c               |  3 +++
->>  3 files changed, 35 insertions(+)
->>
->> diff --git a/arch/Kconfig b/arch/Kconfig
->> index 1163736de1f9..d06e2e264a05 100644
->> --- a/arch/Kconfig
->> +++ b/arch/Kconfig
->> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
->>  	depends on HAVE_ARCH_HUGE_VMAP
->>  	bool
->>  
->> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->> +	bool
->> +	help
->> +	  For architectures like arm64, which require break-before-make
->> +	  semantics when changing a page-table entry. This ensures any pending
->> +	  TLB invalidation is completed before installing a replacement present
->> +	  page-table entry.
->> +
->>  config ARCH_WANT_HUGE_PMD_SHARE
->>  	bool
->>  
->> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
->> index 034575d7c5ea..7009d24f7e1b 100644
->> --- a/include/linux/mm_inline.h
->> +++ b/include/linux/mm_inline.h
->> @@ -11,6 +11,10 @@
->>  #include <linux/leafops.h>
->>  #include <linux/page_idle.h>
->>  
->> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->> +#include <asm/tlbflush.h>
->> +#endif
->> +
->>  /**
->>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
->>   * @folio: The folio to test.
->> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
->>  	return atomic_read(&mm->tlb_flush_pending) > 1;
->>  }
->>  
->> +/**
->> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
->> + * @mm: Address space.
->> + *
->> + * A non-present page-table entry can still have a cached translation if the
->> + * thread that cleared it dropped the page-table lock before flushing. On
->> + * architectures requiring break-before-make, flush the whole mm before setting
->> + * replacement ptes if the mm has a pending invalidation.
->> + *
->> + * Context: The caller must hold the page-table lock protecting the entries
->> + * until the replacement is installed.
->> + */
->> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
->> +{
->> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->> +	if (unlikely(mm_tlb_flush_pending(mm)))
->> +		flush_tlb_mm(mm);
->> +#endif
->> +}
->> +
->>  #ifdef CONFIG_MMU
->>  /*
->>   * Computes the pte marker to copy from the given source entry into dst_vma.
->> diff --git a/mm/memory.c b/mm/memory.c
->> index bf132a3bef2e..20a4b10a374e 100644
->> --- a/mm/memory.c
->> +++ b/mm/memory.c
->> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
->>  	spinlock_t *ptl = pmd_lock(mm, pmd);
->>  
->>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
->> +		sync_tlb_flush_for_bbm(mm);
->>  		mm_inc_nr_ptes(mm);
->>  		/*
->>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
->> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
->>  
->>  	ptl = pud_lock(mm, pud);
->>  	if (!pud_present(*pud)) {
->> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
->> +			sync_tlb_flush_for_bbm(mm);
->>  		mm_inc_nr_pmds(mm);
->>  		smp_wmb(); /* See comment in pmd_install() */
->>  		pud_populate(mm, pud, new);
-> 
-> I don't enjoy us having to throw that in at magical places. Can't we somehow
-> have that closer to where the magic happens? (pud_populate etc)
+wcn36xx_dxe_free_ctl_block() frees every node along ch->head_blk_ctl
+without clearing ch->head_blk_ctl or ch->tail_blk_ctl.
 
-pud_populate() is called from lots of places where the race can't happen and
-given this path has to do a full mm flush (there is no VA), I thought that was
-best avoided.
+If wcn36xx_dxe_alloc_ctl_blks() fails after freeing a channel ring, or if
+wcn36xx_start() fails after a previous wcn36xx_stop() freed the rings, a
+subsequent wcn36xx_dxe_free_ctl_blks() call walks and frees the dangling
+pointers:
 
-> 
-> Same applies to the other patches: Isn't set_pte_at etc the right place for that?
+  BUG: KASAN: slab-use-after-free in wcn36xx_dxe_free_ctl_blks
+  Read of size 8
+  Call Trace:
+   wcn36xx_dxe_free_ctl_blks
 
-I don't love it either, but set_pte_at is defined as set_ptes(..., 1), and as
-per my cover letter, putting it in set_ptes() has a number of drawbacks - the
-main one being that it is circular; mprotect, mremap and split huge page, all
-call set_ptes() while in an mmu_gather section which guarantees that we always
-flush.
+Clear ch->head_blk_ctl and ch->tail_blk_ctl to NULL after freeing the
+chain.
 
-I tried special casing those call sites with set_ptes_bbm_safe() but that's
-pretty ugly too, and still doesn't cover some cases in mremap.
+Fixes: 8e84c2582169 ("wcn36xx: mac80211 driver for Qualcomm WCN3660/WCN3680 hardware")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Notes:
+  Compile-tested with `make W=1 drivers/net/wireless/ath/wcn36xx/dxe.o`
+  (0 warnings). Reproduced the KASAN slab-use-after-free and double-free
+  in QEMU/KASAN across two consecutive cleanup calls, and verified 10/10
+  iterations pass cleanly with head_blk_ctl/tail_blk_ctl NULL after fix.
+ drivers/net/wireless/ath/wcn36xx/dxe.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-I can share that alternative implementation if you want to take a look?
-
-From cover letter:
-  I initially tried burying this in arm64's set_ptes(), but it introduces
-  circular dependencies since there are a number of cases where set_ptes() is
-  called while inside a mmu_gather section. I tried working around that but
-  didn't manage to resolve all the performance regressions.
-
-  So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
-  it removes the circular dependencies, we only do the check (and conditional
-  flush) on paths where it really is needed, and since it takes a vma, we can
-  optimize by tracking pending flushes per-vma. The downside is that the calls
-  need to be sprinkled through the core-mm.
-
-If you have any better ideas, I'm all ears!
-
-Thanks,
-Ryan
-
-
-> 
+diff --git a/drivers/net/wireless/ath/wcn36xx/dxe.c b/drivers/net/wireless/ath/wcn36xx/dxe.c
+index 801f1218ef8..4899fb82195 100644
+--- a/drivers/net/wireless/ath/wcn36xx/dxe.c
++++ b/drivers/net/wireless/ath/wcn36xx/dxe.c
+@@ -64,6 +64,9 @@ static void wcn36xx_dxe_free_ctl_block(struct wcn36xx_dxe_ch *ch)
+ 		kfree(ctl);
+ 		ctl = next;
+ 	}
++
++	ch->head_blk_ctl = NULL;
++	ch->tail_blk_ctl = NULL;
+ }
+ 
+ static int wcn36xx_dxe_allocate_ctl_block(struct wcn36xx_dxe_ch *ch)
+-- 
+2.53.0
 
