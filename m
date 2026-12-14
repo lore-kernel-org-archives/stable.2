@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257492;
-	b=q0+BI3LrNqbDWv6fV0bJH4IEOe1kE4pcxKQowmX+XdCbXhDqE5XO6jmndsfS7dFjw5Z4
-	 ptmzMXOKcpVOOoFMaoPP48XXbPEAuqvg4ogdgYnl4Iul/GIOvxt2oUctUlV1+oIovuzMR
-	 wt77MFIcy/CSBmvRdNFAskqpEbWP9IjRGaRdnfwX9MTD0nmsUR/bSwXJlrRE0JqGUzrvz
-	 YvIiKECzr+tONPcm55opMvDqnoZWD3Wg2OQ/1Sk2uhBAuT/BegCjTocNUlfGi5rLybBZU
-	 WPEDizvuakqboq6AGIBvKGnkxH/yFfSYxTcVxRiaS88K/wK3KLHuINEcL2YhDT22EUA==
+	t=1797257495;
+	b=UenMEOcEaES9rxorGdZ+M6yzV1jmojBBDYo3FscdougPVI4OvqmC0oBsbmOXP6kY81Ee
+	 ItdeRy39ytkB39N4uD9C3mY1EJIM3299Pk6ayv0XxvF2VVPC5ENRhNjOTdP7ie1J3Yz24
+	 uYJebKtdMKZjacld+ArL9gHtNgPsbKRDlXhjXk46UwSGuxOu4btm9ZUltRheHXETeWOp3
+	 QhclrY+H46aRJ8GyyWJuLPttw2uyyn5rmjMhkeyHZFMWRnVop2oo0n0tfdL4TdnI6Xvki
+	 x0CY5nEXleiKD6OD7Ut1i2oIaOIQXekevZ8lK/Uf8WhQ+P0Em9z5XIX7zmQXfWEJeJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257495;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
 	 X-smtpcorp-track;
-	bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
-	b=Gwvj34BHXt3mbcPf548lFOab3g7fazRow6th19mIaKhi5klosIzdPkxJhpYM53SigrWy
-	 YsXugbTbSQLPcKiEGcGj61+2169bJa8XlD4X24R0k0PCX7iYa8naG+8sdY8Y2fbY0TqPS
-	 YEl0m8fNW3VEPq8iJYt91hwKSDKWq/+ueVAL/r0cr8VPoUPXHNcPDlsCv77AjhtS0COY2
-	 wutazIW1nIEQ9Zi+roR0akpztohk3u5ZrBIYiLJOt8pAQyLE2Hae2+VsPf9TkT6lGcM3l
-	 Mn/xuTZOeJQfVQ9F0/zPqeuCV/RwEwCSRDbC0vBGx/h5cOipG6DQpb+x2Tc+ZdufTUg==
+	bh=p8Vw5AHM6MO+fT28kRU79N+BxBqF+BOuJdqVAldC3Bk=;
+	b=zCCIjEuf122I32Ebgro0ITgybeCcI+kpVm2hMrD74IecZbH6kI+2PJRy8Tx/11QrNsWG
+	 yHOfaFc3egxZA9yeSn/r5KeQQtZ7jQoW8l5mvK6vazQc64hn6DwXKh9Mg/RgM8FPsDBW0
+	 +RrTGigA3zsukyVRDV0mCr5YZ+i67zhIB39J8z2UmJTA4MRaZ9YvTIzJUS2/BQuCXhOtZ
+	 rlUSF1J2gwR5vz9rMmYqV0BVSFzKdpRs8SpNruyC+wdsHbrGrr2cnknnpkXTl8BwyhhAE
+	 Vr/XWBxLEQ/hPrnAd+T1F+vetFa6+1LDJ2w04/FEce8gXl+JaFoFld18STflX0wtdhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=marulee.dev;
 	spf=pass smtp.mailfrom=em1321796.marulee.dev;
-	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=KAQ9oRVa;
+	dkim=pass header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=GwpSN1Vr;
 	arc=none smtp.remote-ip=158.120.83.83
 Received: from a4i851.smtp2go.com (a4i851.smtp2go.com [158.120.83.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9535F606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:11:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9535F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90121606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:11:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90121606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marulee.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1321796.marulee.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=KAQ9oRVa
+	dkim=pass (2048-bit key, unprotected) header.d=marulee.dev header.i=@marulee.dev header.a=rsa-sha256 header.s=s1321796 header.b=GwpSN1Vr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marulee.dev;
- i=@marulee.dev; q=dns/txt; s=s1321796; t=1797257490; h=from : subject
+ i=@marulee.dev; q=dns/txt; s=s1321796; t=1797257493; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=+vdYPqT1pnimTiYLtSgIp0glgsbQbJZNM6w7YaHTgwY=;
- b=KAQ9oRVaqfVezSBu+MQK7cBpaSAfZl5zOoL720zlnE1A9QwyUB77eAQT/lvdEIQN/MwVz
- D82GqR2zXXfy9XcdlUCR7i+s05TpSdsXlcIaqqYGUpMuGmRwZ4iPMZ4urLAK3MoKDXa7PFA
- MNAz5B5Nc/G1wza8OfAcfS2ZpNpl59NBQ5HpUnZ74ZQoM6gK+bK331+aR8Xq+mapNO4XvKZ
- WwS0p65Tp4ER550g3WRIPC6ubPBSADg1PGR4CTd2nqRcd0XZIWObV3qPm9uqI3EbFni7PmU
- AQIUguDhAf/16Nv6H5y55JDf1xXFddli2OWUSwZVSTyfpTs5YlfhkNoWAANA==
+ bh=p8Vw5AHM6MO+fT28kRU79N+BxBqF+BOuJdqVAldC3Bk=;
+ b=GwpSN1Vr6A8DnoTgsvK5hR6D0kdouKWHCn03Bt2L4CwmA6f8GOtbDT+ERVOkyTa5i3jYP
+ ekwoFjyUE23sC4eYhszUoaxW2Iuig+7QdeQFlijHvcBM6m74y934xjfGhbQbj03hIgNAgz7
+ fnw3xJVEdzzjGNHh6cbHkZUregxlaC5BcknOWy2y7aVRT7pC/PtiJ2UaGoJN9rzpaomCzyK
+ c1+lUA6PqOHFqx8tGN7xQDmNa4NobLF5vbmuesw9It9qWRGVkBN7FgUHPNI5QvH/Lnc/flI
+ Hbd6ggdXv2tAIvzl8kWRXWpXMPjK5rF2zqeVIZ0oKvRoEuIVIJ517IN91Edg==
 Received: from [10.158.251.100] (helo=localhost.localdomain)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.3)
 	(envelope-from <contact@marulee.dev>)
-	id 1xd6lr-FnQW0hPwvgF-affG;
-	Mon, 14 Dec 2026 14:11:20 +0000
+	id 1xd6lv-FnQW0hPwvgF-b30L;
+	Mon, 14 Dec 2026 14:11:24 +0000
 From: Yongjin Lee <contact@marulee.dev>
 To: stable@vger.kernel.org
 Cc: gregkh@linuxfoundation.org,
@@ -57,9 +57,9 @@ Cc: gregkh@linuxfoundation.org,
 	valentina.manea.m@gmail.com,
 	i@zenithal.me,
 	linux-usb@vger.kernel.org
-Subject: [PATCH 6.18.y 2/3] usb: usbip: validate iso frame actual_length in usbip_recv_iso()
-Date: Mon, 14 Dec 2026 23:10:37 +0900
-Message-ID: <20261214141038.1276-3-contact@marulee.dev>
+Subject: [PATCH 6.18.y 3/3] usb: usbip: fix OOB read/write in usbip_pad_iso()
+Date: Mon, 14 Dec 2026 23:10:38 +0900
+Message-ID: <20261214141038.1276-4-contact@marulee.dev>
 X-Mailer: git-send-email 2.47.1.windows.1
 In-Reply-To: <20261214141038.1276-1-contact@marulee.dev>
 References: <20261214141038.1276-1-contact@marulee.dev>
@@ -74,77 +74,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1321796m:1321796ahC1hyf:1321796sappeat9VP
-X-smtpcorp-track: GjBnOYnN-LqX.iW8zdGFCymd5.aIJYKAgrl3W
+Feedback-ID: 1321796m:1321796ahC1hyf:1321796s8FsJga7Ri
+X-smtpcorp-track: PcBDtdsllyvY.FYkGyddC4oD1.XQ3lgAQGoAg
 
 From: Kelvin Mbogo <addcontent08@gmail.com>
 
-commit 591c1d972d8f19862ecd7279c7ef4df48b0a9b33 upstream.
+commit 74a2287209a858470d15e2996ead2337bd293ff4 upstream.
 
-usbip_recv_iso() sums each frame's actual_length into an int
-accumulator without checking the individual values first:
+usbip_pad_iso() repositions ISO frame data within the transfer buffer
+via memmove().  Neither the source offset (actualoffset, derived by
+subtracting wire-supplied actual_length values) nor the destination
+offset (iso_frame_desc[i].offset, taken directly from the wire) is
+bounds-checked.
 
-    total_length += urb->iso_frame_desc[i].actual_length;
+If a crafted actual_length wraps actualoffset negative through the
+subtraction (see patch 2/3 for the root cause), the memmove source
+points before the allocation - slab OOB read, data returned to
+userspace.
 
-A malicious server can send actual_length = 0xFFFFFFFC for one frame
-and a small value for the other, making the signed sum wrap around to
-match urb->actual_length.  The sanity check passes, and usbip_pad_iso()
-later computes a negative actualoffset, feeding it to memmove() as a
-source pointer - reads before the allocation, leaked to userspace via
-USBDEVFS_REAPURB.
+Independently, iso_frame_desc[i].offset is never validated against
+transfer_buffer_length.  Setting offset past the end of the buffer
+gives a fully controlled OOB write into whatever sits next in the
+slab - confirmed with offset=400 on a 392-byte buffer, 64-byte write.
 
-Reject any frame whose actual_length exceeds transfer_buffer_length
-(one frame can't carry more data than the whole buffer), and widen the
-accumulator to u32 so that many moderately-large frames can't wrap it
-either.
+Add bounds checks for both the source and destination ranges before
+each memmove call.  Use unsigned comparisons after the sign check on
+actualoffset to avoid signed/unsigned conversion surprises.
 
 Signed-off-by: Kelvin Mbogo <addcontent08@gmail.com>
-Link: https://patch.msgid.link/20260325103640.8090-2-addcontent08@gmail.com
+Link: https://patch.msgid.link/20260325103640.8090-3-addcontent08@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Yongjin Lee <contact@marulee.dev>
 ---
- drivers/usb/usbip/usbip_common.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/usb/usbip/usbip_common.c | 36 ++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/drivers/usb/usbip/usbip_common.c b/drivers/usb/usbip/usbip_common.c
-index 9e878b029..f8d1d1167 100644
+index f8d1d1167..a5837c0fe 100644
 --- a/drivers/usb/usbip/usbip_common.c
 +++ b/drivers/usb/usbip/usbip_common.c
-@@ -677,7 +677,7 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
- 	int size;
- 	int i;
- 	int ret;
--	int total_length = 0;
-+	u32 total_length = 0;
- 
- 	if (!usb_pipeisoc(urb->pipe))
- 		return 0;
-@@ -718,14 +718,23 @@ int usbip_recv_iso(struct usbip_device *ud, struct urb *urb)
- 	for (i = 0; i < np; i++) {
- 		usbip_iso_packet_correct_endian(&iso[i], 0);
- 		usbip_pack_iso(&iso[i], &urb->iso_frame_desc[i], 0);
-+		if (urb->iso_frame_desc[i].actual_length >
-+				(unsigned int)urb->transfer_buffer_length) {
+@@ -782,6 +782,42 @@ void usbip_pad_iso(struct usbip_device *ud, struct urb *urb)
+ 	 */
+ 	for (i = np-1; i > 0; i--) {
+ 		actualoffset -= urb->iso_frame_desc[i].actual_length;
++
++		/*
++		 * Validate source range: actualoffset can go negative
++		 * via crafted actual_length values from the wire.
++		 */
++		if (actualoffset < 0 ||
++		    (unsigned int)actualoffset >
++				(unsigned int)urb->transfer_buffer_length ||
++		    urb->iso_frame_desc[i].actual_length >
++				(unsigned int)urb->transfer_buffer_length -
++				(unsigned int)actualoffset) {
 +			dev_err(&urb->dev->dev,
-+				"recv iso: frame actual_length %u exceeds buffer %d\n",
++				"pad_iso: bad src off=%d len=%u bufsz=%d\n",
++				actualoffset,
 +				urb->iso_frame_desc[i].actual_length,
 +				urb->transfer_buffer_length);
-+			kfree(buff);
-+			return -EPROTO;
++			return;
 +		}
- 		total_length += urb->iso_frame_desc[i].actual_length;
- 	}
- 
- 	kfree(buff);
- 
--	if (total_length != urb->actual_length) {
-+	if (total_length != (u32)urb->actual_length) {
- 		dev_err(&urb->dev->dev,
--			"total length of iso packets %d not equal to actual length of buffer %d\n",
-+			"total length of iso packets %u not equal to actual length of buffer %d\n",
- 			total_length, urb->actual_length);
- 
- 		if (ud->side == USBIP_STUB || ud->side == USBIP_VUDC)
++
++		/*
++		 * Validate destination range: iso_frame_desc[i].offset
++		 * is wire-supplied and must not exceed the buffer.
++		 */
++		if (urb->iso_frame_desc[i].offset >
++				(unsigned int)urb->transfer_buffer_length ||
++		    urb->iso_frame_desc[i].actual_length >
++				(unsigned int)urb->transfer_buffer_length -
++				urb->iso_frame_desc[i].offset) {
++			dev_err(&urb->dev->dev,
++				"pad_iso: bad dst off=%u len=%u bufsz=%d\n",
++				urb->iso_frame_desc[i].offset,
++				urb->iso_frame_desc[i].actual_length,
++				urb->transfer_buffer_length);
++			return;
++		}
++
+ 		memmove(urb->transfer_buffer + urb->iso_frame_desc[i].offset,
+ 			urb->transfer_buffer + actualoffset,
+ 			urb->iso_frame_desc[i].actual_length);
 -- 
 2.43.0
 
