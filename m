@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797269781;
-	b=4iXmko8+LWcoSy13a1sDM3FrXwmvIav5vbma94CqvY5nMCyPpx/VunEByuCwox6vuVa3
-	 u957JE4qyL6q2GVkNc+8ymkd7R8x/sQZc1uECa8zR+ScJfwbb6gZf6v1y+8AXT2V9Sb6W
-	 5TCSbasx/9Mj9xSFnAoNiZMw5i4893dTlrchsPY97k7HeYvJNd53KRg1LgQuRxQ1LyipN
-	 6dCRY/xqUKFTJIB+zErmr9v009LjMPKO9VrNl92cNEq6Yzxs9FDh0MkaQwNHeNp68c3gf
-	 dLRrSQzur+Mgb8GJqBRBcOj4/CzoygFoOsUBSZ1cJhsqJF+6TmLXO/wWBIWTd5vreuQ==
+	t=1797269782;
+	b=nk6wQkoFhC7uXg7RDHd4ZraXjFVJQ0LSUbtzqdP5ZznbI9MG47RJVE3I6rj9vzXI/Q3U
+	 EEj17cMVkZDPwI2sc4C9UaxaVy4KrzrkA4BFUNxe6ajfcMpXg0lUf5/KOQp1O648LkeG8
+	 FgdBcxTS+DsF50UYl2CEXFQX1DIgIOyJeFrgZI/WWVVxzfWb9aOk8oaKryx/dwr127UJd
+	 2xCMbz5IQJqeF1Qmh7tmMp1Z04GUVSoUXqChs3roRRdBOWKops7huI83HExkSrJgluBFP
+	 o6KNvUjhefQfNRfyYeZERPCn3FlP1kIdY1NPcftvMGdlcmV8XzFPM21gEdhtVARHyQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269782;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=12cYSIPkJYAZOKu1wdLplqAURMEZsUqU+6HROT1jdPA=;
-	b=fjQTmAyK8OLRVqioZnzdjVIpGTnq7NIyjMvqWzcRgHxB1ZWxqLELJ6kkTAxSPzgJ8Bm0
-	 EGj0pZqLOgTfu+tn3OCjEpNbSFk3WiGkIzBTdpZLNZ4MBJeQHO1F+yc9Fj9cM+cu8v4Ez
-	 tvNdkgF2R9bZdM6fwYL8fg3nZEJdMJJxllKf6JkVGC3urRRBW9C+kSG0QxrDTATUnBOvO
-	 Yr4qOS7JmJA91vsVaMAB4bKxfb1OWxDDPr5gyi2h2UQ45qrS/Vii5mh953kf/BmNZo4m1
-	 7o7oKIAoEJgTdC/kDpW5XC38OMfwuc42u98cmnPCGgCcLkB9gDuyjm5RgvthDJfnkTg==
+	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
+	b=e7nPcXbf0If0GeygTilSbrN5p+wsjuOzS0ZS8L6lWTtiYG93JsIvzysonphWNDbjrBWm
+	 0mc9mQQjEim+9QwKHcQCWBNXQdoawhXQrQSqfKdEIBlRMcEjKLpsMI7dVgSHRwfavAolp
+	 i3UEM260BOF4RjL8y8ASHbJ9etlNfFk8Wv3sNtwTN8gnyb0b7s5CkNrsDxmxrlnxKoY2l
+	 VRPDlTJZ/NuOxg9JDmrmjxjCPzFBBeekeGsgtslS+9ILXt9TQuBeImbu6mi2DYV+Etq2E
+	 1GYyYdGEv9up/OFNfzbtU2m/BXOMmIVFPwT/RajcGYcHs4TqQ7WF8n36oDbIEye88/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6Alte7U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTwNvB6k;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FAB606A31D;
-	Mon, 14 Dec 2026 17:36:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475F3606A336;
+	Mon, 14 Dec 2026 17:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6Alte7U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTwNvB6k
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797269781;
-	b=bxwEWg95CX2+SXL66VEkm23es8jxNHinKwvi3ixwGkiSvntgpiy9A0dfb8yh69cbm+oT
-	 jIxWSMWAljp7iKXrHXtBcx1CSJnONiPrqxy26iO2A5cdwv0jCiu+GX9+QOyNcHC8p3dyk
-	 l0pLUjQjL8l6VvCD35GoH0YGryl8SUruKzYeuAQDck5mGCU2NhVe3+zIlnMmYjhtX9ekB
-	 MC8KCKL4FnTPtcYNnDat0IuSbtQxdW5RpGCIZTwppyebDwekBI/6NjcSiBQoNarRYwM23
-	 orHkrsqA7NCCgSwvBkDxmRB8eN7TlAWR9J4Mh+rsKEq0wz6vraDON2bFy7XP98kUtKw==
+	t=1797269782;
+	b=XfD5ngbRARUke2LY87pPXIRt59y3dcIxauMBtisYuNWqY1Yly0upmdWVwiIn0Vt+l7Z0
+	 8EARmIOcz38F8bCnVqvKq1FvvVMaNalb4Z1m4bSVw0EnU0FCTaS9jBs1PGEXXtzWRpPnX
+	 EnEmqwxyDK8NMuSsgSh25KsWyiANGf3ylliJbnxMKfxPn6UZBVQMXLiHyoOhDWbFd7QTR
+	 VIErIY/byoy0Gl2oDd8hx1NpQPeF4akAiFezA/bqfiM3vdl0dcvzJpSqhNVFnNdJX8vav
+	 Sp+uf6F3ytJpkzT0q3/ZaTD2VW+5lDiIj5ADvF09N4q3Iu+7nWKFt79nsTkiXcwoIqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797269781;
+	c=relaxed/relaxed; t=1797269782;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=12cYSIPkJYAZOKu1wdLplqAURMEZsUqU+6HROT1jdPA=;
-	b=u7LNM7ttoFd+bkrJwuOEQmnzI3vFSIKiUKm7F6U6rH3H2s0E8QEvhKe6hZUHWI8AIcWW
-	 4ASZWpWHt+jsz1qKRklQKY7aWBeHGadNP0Pj033L0VAcWy0Y7Kxr6q6Ni9IRwPfe2Dhw0
-	 OLypVslrcFferQOMGHg3gfVmfXOlX/QgS3GDKk94z0wcv9RRNvuMMeTrL5+TGlBjDmA42
-	 uCMuwRE0I08bWGQYzPfiWcZMJL067iuTCsUPQOTFrIwf7AIIGS11BT+zMc6OGYRCmb5LH
-	 FGDCIp0jZcAwpioQldARnlvbSa1Rd63exDFKdKkKt4jiPE8mLeiJjF7Hs8M+Dm5KggQ==
+	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
+	b=d29M4PioiUI3pBwrPPZ6zo71gP0ifxY4kwYjUNj/L+0wQ3SChjNNYCUX7DmJ1jgBJk7I
+	 6fA1qVjv4Fcdb7Ey1WNgUS8Qej5dLxsUdpExpRM0yWiFo433lWpDzhWmc5GjYJ3sOXK5m
+	 i+LAeATYb1QxdK+T8QHqVHJ76ARrdUp2+nfiSah9g6JG5555BIFGqnS64HngBkwLb2P7r
+	 HKNjbIX9GrSSWIURYJ+aNBJJHSqrRrRf7AFeO9fDTOtHFcg9JoJgF0zMQXiZ4NSn/Kjp2
+	 KjkFiUVg53IEIH/9e/J/FwdfN13J02bvmK0CBgwhvsxORYKIabiD6u0uY8XrTIPWZ3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B563D1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id EBE0F1F01568;
 	Mon, 14 Dec 2026 17:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269781;
-	bh=12cYSIPkJYAZOKu1wdLplqAURMEZsUqU+6HROT1jdPA=;
+	s=k20260515; t=1797269782;
+	bh=urwGT9B7EqXmS/FWwvBcf7hGnhSgEbydt73MoeSM9yE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=B6Alte7Ud0/LVlkGcVEYDzPvEICSC74+J91tBQrB+PJEvgCf8wHwQS3xxmY0txrD3
-	 kBSlQFdoo74qAaMfKkshz95TMX9S1vqbSaJTPBAPaRBLJ0zzNVyQ8FAKsjUsl8qR2R
-	 llckX282BfX9RIIw+6uZJ4IsRwWbjahRbffjzbiHZhhaGDkvJqygUGeR+K93Dm7UwE
-	 vpmI9xpXD1HVExGSWFTl1QFtZLpcceJHlkeBSLOyUq1RL73pk8IfXZTtVRqOls49F4
-	 IJC11uFwmrknFjXJGVy2wp1DXALY0wEr2DxGcuijSVPdP0r/D8PuJstL4Y1mcf0GLd
-	 uJOjW3vUku2xQ==
+	b=WTwNvB6kriBLZHQQm5lRBDR1ACgda4mDzW7wrQTeXr/xfzO8V8Lr6Vi3svxauX2+S
+	 511JktXSRmNHVUhNcH5C11EUgIZnOXwXsDEwoVl0+9eIiLfx2KnCgpDb+aoAXj3tFK
+	 QLjOpeYEIlaciPPDq8IGHOBumzvRM4T3zqiSC+pzkhXw28EVGeFCYfKmrvlyAeRn6N
+	 2LTKvl+RmcZnDIRyN6F70NUjtfQjGbLVqf6ll+f/pT8mzI/n4bClV1kwU92HudcvC1
+	 S+MJdylN/IxK6M31KzIourWoi4loo1i1LslQInJHf8oaU8LOc6DHhcQMaRDYwKsVgE
+	 O23tZY4wuHeiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4234F53CA1;
+	by lkml.kernel.org (Postfix) with ESMTP id 77D8253CA5;
 	Mon, 14 Dec 2026 17:36:20 +0000 (UTC)
 From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 00:36:00 +0700
-Subject: =?utf-8?q?=5BPATCH_net_v3_1/4=5D_vsock/virtio=3A_account_TX_skbs?=
- =?utf-8?q?_to_the_sender=E2=80=99s_memcg?=
+Date: Tue, 15 Dec 2026 00:36:01 +0700
+Subject: [PATCH net v3 2/4] vsock/virtio: charge the skb built by receive
+ queue collapse
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-vsock-l2-v3-1-5baf349c006b@gmail.com>
+Message-Id: <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
 References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
 In-Reply-To: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
 To: Stefan Hajnoczi <stefanha@redhat.com>, 
@@ -101,11 +101,11 @@ Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>, Cindy Lu <lulu@redhat.com>,
  Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269778; l=2259;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797269778; l=2516;
  i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=0N9jmHCpM947iAmZ84v6C1Bx74qXYozj/JXKZ+igSKg=;
- b=5sTjtAfhZgT5/uphXgOLHWkJpNkA2HknZXvZpl+Na7nYTprg0y4OWRPlc24PhoHU0jSVV92jz
- UyOyjvRDcx+CJkr5J+FnuxO9Qinmvznj1nsi5TEaC94Nt+eQs+pusAV
+ bh=tWGsn+GVzoj5eA8rdhVcX58j5Aq86Kgs+biu1gyLHmk=;
+ b=7WPkEwYv4RbylfGJFkJU87deFlxUZVDsWofrXdthbMFfjf7HQswGJhFMT+8fn1P03ZiL+xYYn
+ Z4oyXrq4WQBAyss+KGMQZbf5v9LNNHL2840i66pzay36c+JLM/oCmzM
 X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
  pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
 X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
@@ -116,53 +116,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
-the memory is not accounted to any memory cgroup. A socket's receive
-buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
-SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
-keep sending until the buffer is full. If the receiver never reads, the
-queued skbs stay in kernel memory which the sender's cgroup never sees,
-so an unprivileged task can hold far more memory than its memory.max
-allows.
+virtio_transport_collapse_rx_queue() runs when a socket's receive queue
+reaches buf_alloc / SKB_TRUESIZE(0) skbs. It copies the data of small
+queued skbs into a new linear skb, allocated with GFP_KERNEL, and frees
+the originals. Now that queued data skbs are charged to a memcg, freeing
+them uncharges that memcg while the copy stays in memory uncharged.
 
-Allocate data packets using GFP_KERNEL_ACCOUNT instead, so the memory is
-accounted to the sending task's cgroup and limited by it, as AF_UNIX and
-pipe buffers already do. This fix doesn't add a cap so a task without a
-memcg limit could still queue up to the buffer size per direction.
+Allocate the copy with GFP_KERNEL_ACCOUNT, so it is charged to the
+context delivering the packet. For vhost that is the device owner, the
+same memcg the queued skbs from the guest are charged to. Loopback and
+the virtio guest driver deliver from a kworker, which has no memcg, so
+there the copy stays uncharged as before. That undercounts but doesn't
+get around the limit: collapse frees little more than room for the next
+packet, so the queue stays near its cap, mostly small charged skbs of at
+least SKB_TRUESIZE(0) each, while the copies hold at most the queued
+data, which credit limits to buf_alloc. So they can't grow past roughly
+what the same socket keeps charged.
 
-All data packets (VIRTIO_VSOCK_OP_RW) are charged, including empty ones,
-since any of them can be queued on the receiver. Control packets (credit
-update, shutdown, reset, response) are never queued, and failing them at
-the memcg limit could stall a sender waiting for credit or leave a
-connection half-open, so they stay uncharged.
+The allocation shouldn't reclaim hard or invoke the memcg OOM killer
+while holding the socket lock (and, for vhost, the vq mutex), so add
+__GFP_NORETRY and __GFP_NOWARN. If the allocation or the charge fails,
+collapse stops and the queue is left as it is, as when there is nothing
+to merge: the new packet is queued if it fits, or refused as before.
 
-This issue was found with the help of Claude Code and confirmed with a
-reproducer.
-
-Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+Fixes: 2a12c05aef213 ("vsock/virtio: collapse receive queue under memory pressure")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 ---
- net/vmw_vsock/virtio_transport_common.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/vmw_vsock/virtio_transport_common.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df49..198ddf6765dd1 100644
+index 198ddf6765dd1..cbd69fb8bf4fa 100644
 --- a/net/vmw_vsock/virtio_transport_common.c
 +++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -227,7 +227,12 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
- 	if (!zcopy)
- 		skb_len += payload_len;
+@@ -541,8 +541,15 @@ virtio_transport_collapse_rx_queue(struct virtio_vsock_sock *vvs,
+ 				goto next;
+ 			}
  
--	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-+	/* Only charge data packets. Control packets (credit update,
-+	 * shutdown, reset, response) must not fail because the memcg is full.
-+	 */
-+	skb = virtio_vsock_alloc_skb(skb_len,
-+				     info->op == VIRTIO_VSOCK_OP_RW ?
-+				     GFP_KERNEL_ACCOUNT : GFP_KERNEL);
- 	if (!skb)
- 		return NULL;
++			/* The merged skb replaces charged ones, so charge it
++			 * too, to the context delivering the packet (for vhost,
++			 * the device owner). Failing is fine: the queue is
++			 * just left as it is.
++			 */
+ 			new_skb = virtio_vsock_alloc_linear_skb(alloc_size +
+-					VIRTIO_VSOCK_SKB_HEADROOM, GFP_KERNEL);
++					VIRTIO_VSOCK_SKB_HEADROOM,
++					GFP_KERNEL_ACCOUNT | __GFP_NORETRY |
++					__GFP_NOWARN);
+ 			if (!new_skb)
+ 				break;
  
 
 -- 
