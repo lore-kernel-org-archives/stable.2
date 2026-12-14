@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=LhYWdffkuNOu/1NPTQVGswcUk7HeZW/mmcmXtQFrzekPg2p4113XjTe95eOelW5atEiP
-	 MpOLjkiP/EYsBRD/UfDvD12g4ghryI0m9YbkGOnxHYsi/9jYDkXowulLlJnINb8y9vsnG
-	 2bPnTjDHcYpQFsVbPtg/kJXJOEsiGZTWdelW596JF04lxYodjqJdhQpSTndM/TrxrIiwc
-	 fys2xUFpyN4ZH0++QXhh8MXVFPT9qS0lsEW7rbLtoAFyOdCLJSACNHd2nmqG4mfgkmBHA
-	 vPPswUiPmwsWEhufvlYguT8xL79+by24knU5fy61ohuYLzqCE15kPuZiwvfKcXHjAOw==
+	b=BReK7PUxtpgv8+QE4ThPuimqWyBGvAmC6uj5MHTLfaM8daszGO4gWoA4eb31VXfsNYVZ
+	 qgrhOkUDEnk8sxvuRsiDO5SdnDn9hcqQly8cUXFgG0qUydUOgYaqkkoxORUHagUvVjfS9
+	 zZNmZ80Bd3d9DHjUSCOO8nymetx3M8k83vZhqm5R4cAd0zJtcVWhoNh3GH5siYotLO6lw
+	 L+J2Q3DynXH9xDZZMGkkk6vnSxlSfU7Prj8wi/frjRsRMuL6JhQLgMDjXOMEkZ9CWKrRQ
+	 HTfZujucHCYwqIVwicnV/EwDWxpcNxQC5U1811auxPbktxrf9g0sPrPz/Ebnlq7z8Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
-	b=d1pMfKq/xvTBc3spy+Q2wRzv46DWwet6f7HJtTf4UHupTVaHoK/Dkd8SIoh0lNxaaiYD
-	 oDxj6lL9xGFYRIrpMp4NGEqjV8TTc8vdocLSbRimQ5tS0jndF0mA1DtpSqrc++WK30zKw
-	 QqJLnGEFTHr/9XOpIgpXmzTEl7iqGUUvEbSLQ4DvI/qlMmXgTohv52Y8JOfu4LHMeDmnX
-	 43rqcAeDDZvFu/oFN15j6dMdYvgZn7zf12A82UARgOS6nXgQEv668rGGo3OjmVwlJCu2g
-	 qgm76RJ+tZ5RrVnYJdn/k9QdBUS/BVz14JhCbwSkeRvyNaSJE5PESjcgBSq/vf7BcfA==
+	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
+	b=yKYl7d4x5OL9GCDBbsoUMUKfgrEiE+lAS01mjE0m3RdPElqGp3iVbt4qtDlUAAsZ+E6v
+	 r4qcnDabZHhYMxlsiQtE0AVsmUHD4w4urHykevdX4tFxVlE3nWz3hhiEuUzMYYOC002Vc
+	 wSnjoAbYLSqKZnH0JrxM15aDSpirLcT8Y/a9V4kJVoL1mLK1pn7iwvFOOJ4PvL3kkMXrz
+	 PxoHLMwtrDwM+UaiE+u+vKeWqfk/A7f6F5bP4w6b4fyubtmr4ZBZ66QYHVdfLdh+PHdFe
+	 uI5yqQWOqsrdvyaKmvjzFhQNVNGjV8iZRfMvAZ2BNYZ+6DCxM1NBpFRyPted4TIzFVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="na/q8hcX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F566075CC8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78906075CE5;
 	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na/q8hcX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D991F0180F;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A5D1F01822;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239287;
-	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
+	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=na/q8hcXosdmSKKN4wE2u8HBCWRgWIm5eJBo1zm4LJ3+4ZJQYLEr0Nm3hSPIp+xzD
-	 mM8VnS28FQKmqZyx7BXLOtoQ8SQCAwG2EBp7hL4Fe0tG/dhq/HEXc9THb1RC084eng
-	 fRRaNoBgDDQn20LIMT59SMizFtE0LB9BLz3hn4Hl20Q2iGIwPjwNaL7TNRgNICdKi9
-	 iAFleMeZk9Dy5AkxslCZNXJmqtWzW57dWijmMcgqUUTqcZGSQMID18VPJPtSOS/EvQ
-	 rye903qOZ/qVt3cceYyDIkl1hVUrCemq7XJwCIVwVX7pmPoJxzxtkkd5UU+ASLusFw
-	 nueq9bT1n8cmg==
+	b=hv1H5hth7n3vUH8AOCMV/pxTuAKWadsFAsE48rWWiKl9ylnUIxywCD1Y468884Wy/
+	 ZzeOta67VI3yb2sgF5l8kZrvrWNeCJxL/vMfGrKIjSML1JAhRftw3al6tkbkkQva9t
+	 9y5V5DyuSd3Carybo1Cv+mYf8UWglj8PHOALGwDHxJaCRCpeTPHzk2YGQEFDCPSkZz
+	 42FSZh0NxRxzV+kYsKDBmqAXwWZCJJDClkp402vI63RKex5ZsBNpdTySJfvI+4zOPQ
+	 7Hdx4VPsH9ciKQTw/hUr2Zb/vO1B+BMHwELDcFkN85D/aDEUGnqXKnHMgr5F+nb3s6
+	 CmtUTodDY1aZA==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Fei Li <fei1.li@intel.com>, Shuo Liu <shuo.a.liu@intel.com>
-Subject: Re: [PATCH] virt: acrn: set up the ioreq handler before /dev/acrn_hsm
-Message-ID: <20261214-mellow-rose-hare-71b1d0@quoll>
-References: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
+	stable@vger.kernel.org, Nam Tran <trannamatk@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH] leds: lp5812: fix NULL deref on early brightness write
+Message-ID: <20261214-bold-encouraging-bird-ebd9ec@quoll>
+References: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,75 +59,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
 
 
-On Thu, 10 Dec 2026 05:43:03 +0800, Yuanfu Xie wrote:
-> hsm_init() publishes /dev/acrn_hsm with misc_register() and only then
-> calls acrn_ioreq_intr_setup(), which registers the hypervisor upcall
-> handler (acrn_setup_intr_handler()) and allocates the ioreq_wq
-> workqueue.  ioreq_wq is a file-scope static in drivers/virt/acrn/ioreq.c
-> and stays NULL in between.
+On Thu, 10 Dec 2026 04:38:26 +0800, Yuanfu Xie wrote:
+> lp5812_register_leds() creates the LED class devices one by one via
+> lp5812_init_led(), which calls devm_led_classdev_register() or
+> devm_led_classdev_multicolor_register().  From that point on, a write
+> to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
+> or lp5812_set_mc_brightness(), and both dereference led->chip.  The
+> assignment led->chip = chip only happens after lp5812_init_led()
+> returns, so a write landing in that window dereferences a NULL
+> pointer.  leds comes from a zeroed devm allocation and nothing writes
+> led->chip before the assignment, so the field is NULL in the window.
 > 
-> Once misc_register() has added the device, a process on another CPU can
-> open /dev/acrn_hsm and run the ioctl sequence ACRN_IOCTL_CREATE_VM,
-> ACRN_IOCTL_CREATE_IOREQ_CLIENT, ACRN_IOCTL_DESTROY_IOREQ_CLIENT while
-> hsm_init() is still between the two calls.  ACRN_IOCTL_DESTROY_IOREQ_CLIENT
-> reaches ioreq_pause(), which calls drain_workqueue(ioreq_wq); with
-> ioreq_wq still NULL, mutex_lock(&wq->mutex) dereferences the NULL
-> workqueue and oopses, killing the task that called the ioctl.
+> Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
+> module probing a stub I2C adapter with an OF-described ti,lp5812
+> client; a test module holds the probe for 1.5 s right after
+> led_classdev_register_ext() returns and a write to the new LED's
+> brightness attribute lands in that window:
 > 
-> Trace from the v7.3 KASAN test kernel with an unmodified acrn module; a
-> test module holds hsm_init() for 2 s right after misc_register() and
-> fakes the hypercall returns, so a program on a second CPU can run the
-> ioctl sequence inside the window:
+>  BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+>  Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
+>  Workqueue: leds set_brightness_delayed
+>  Call Trace:
+>   <TASK>
+>   lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+>   set_brightness_delayed_set_brightness+0x4b/0xa0
+>   set_brightness_delayed+0x1d7/0x220
+>   process_one_work+0x59e/0xd00
+>   worker_thread+0x30f/0x5b0
+>   kthread+0x1dc/0x220
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000098
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
->   BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
->   Read of size 8 at addr 0000000000000078 by task repro/81
->   CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1
->   Call Trace:
->    <TASK>
->    __mutex_lock+0x109/0x1500
->    drain_workqueue+0x28/0x1c0
->    acrn_ioreq_client_destroy+0x38/0x260 [acrn]
->    acrn_dev_ioctl+0x9b9/0xed0 [acrn]
->    __x64_sys_ioctl+0xc6/0x110
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
->   BUG: kernel NULL pointer dereference, address: 0000000000000078
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 0x98 is the offset of the led_config member of struct lp5812_chip in
+> the test kernel: the first dereference is the load of chip->led_config
+> in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
+> lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
+> kernel without KASAN the same load faults.
 > 
-> 0x78 is &wq->mutex + 0x58 with wq == NULL: the mutex_lock() at the top
-> of drain_workqueue().  On a kernel without KASAN the same call
-> faults and the ioctl task is killed by the oops.
+> Move led->chip = chip to the top of the per-channel loop, before the
+> lp5812_init_led() call.  The assignment depends only on led and chip,
+> both ready at the top of the loop, and the failure path (err_init_led
+> returns the error; leds and chip are devm resources) is unchanged.
 > 
-> Move acrn_ioreq_intr_setup() before misc_register() so the upcall
-> handler and the workqueue exist before the device node appears.  The
-> failure paths stay correct: when the workqueue allocation fails,
-> acrn_ioreq_intr_setup() releases the upcall handler itself, and a
-> failing misc_register() now rolls both back through
-> acrn_ioreq_intr_remove(), whose destroy_workqueue() is skipped while
-> ioreq_wq is NULL.
-> 
-> Fixes: 72f293de3ff4 ("virt: acrn: Introduce I/O request management")
+> Fixes: a0309dc699bc ("leds: Add basic support for TI/National Semiconductor LP5812 LED Driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/virt/acrn/hsm.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+>  drivers/leds/rgb/leds-lp5812.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
 > 
-> Tested in a QEMU/KVM guest on a v7.3 test kernel with KASAN and lockdep,
-> with the acrn module built from the unmodified v7.3 sources (the two
-> hypervisor upcall helpers the guest kernel does not provide are supplied
-> verbatim from arch/x86/kernel/cpu/acrn.c, since CONFIG_ACRN_GUEST is
-> off).  A test module holds hsm_init() for 2 s right after misc_register()
-> and fakes the hypercall returns, so a program on a second CPU can run
-> the open/ioctl sequence inside the window: the report above came out in
-> 3/3 runs with the unmodified module.  With this patch applied the same
-> test gave no report in 1/1 run and the test program exited normally.
-> The module builds with no warnings before and after the patch (extra
-> kbuild warnings enabled); checkpatch --strict is clean.  The hsm_init()
-> order is the same on master b83b037f934e, where the patch applies.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
+> unmodified leds-lp5812 module built from the v7.3 source probing a stub
+> I2C adapter with an OF-described ti,lp5812 client (the guest has no
+> LP5812 hardware), and a test module holding the probe for 1.5 s right
+> after led_classdev_register_ext() returns: a write to the new LED's
+> brightness attribute inside the window produced the report above in
+> 3/3 runs; with this patch applied the same test gave no report in 1/1
+> run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
+> is clean and git am applies it.
 > 
 > A reproducer is available privately on request.
 > 
