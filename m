@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239285;
-	b=z5cQHxTNpi1vBpL3OB3kbKVpuhOFJ2AMaFHmcJU/O63Orq0D/zTkY1zb1tSMXxupRsC3
-	 gTBu9mfkXT3akm+2JhPJjZhDTXzWbtzR5sQHR+ycXZ+SaBtvEtBjLCEnm/SqeYUalOiii
-	 PdFxPugeRl32u/OlonRsurFaWfEgBMgyEQHd3flFAcYYv4ksuzHrQe0msjB3mfWyykTX5
-	 Dvo5P4ZO16hI15OxvaGjpP5AGgNI16JTbJSA+3tgVwIdcelnDSIFQWJUaom/3juJUrq+t
-	 F2K/hScaJ5wC8d0dlpwHW9peMT5eZeHuvUQTb4xPJFH8B6Bo/gSqrJhdLvN1EuPdd3Q==
+	b=Eh2rH3axiIGsH3IaLWOOuiMBc44TpI8i98JwP4rmtmvi3DfSzd9MWbt5KGAXAGmqKkMN
+	 5m9UIMtK4cfU6ZS83t4Uounaj3KEe+1eMVgJL8lHc0xET6Xc4O/wI96LyxlS6zkWEnNlU
+	 RInL2Eo0MoDqS1fn1wgAqRkAvYULjPtTI8J4jtkx7JANNRqvx27XKuV5yw+0QM3iNK8F4
+	 8pUmjPGLy0M0TJCGUlqbF0B1KG+ss4fCDgsCEXHi7nOtixSrXUETo3nCLHOoe0Je5Xj7X
+	 Wu5r0xIb4eaNGEN6frd7LXlM3vReiH3VaUGxZKlWiUCT02aW3xDPxd1kIy+0Ecfz0qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3tg3tUnxYGMxauDkgBCHAoh8vqtLkPPnqOj0Gsc7y6Y=;
-	b=wDgXIASplqQibnOgyUm3xJ6Z0rvtJAWslnEIQQ5u3xY7aSB/d7fzQgL3Ap5gUAdue5dl
-	 4KQGUCuN37UcbCew+ejy+lNgZmZlhiix9slooSDha8hKAiCsyP0h/fbJPKn58ElApNB4i
-	 3sQSbnB7wKRNAZ9VE00nOxR1+5uCb5ccX2nvmOt2VdG+eJDvb194+ZVz/HnTDcFAnOGKM
-	 7YgpCKULY+fF/I7BalJBHoUSK8QC2+xqUnMlmGaP0whd2hZHeCyTm0s8zWbNdH2+20qRN
-	 Kx3Z/lXpYNdHu+6Ix3qjmcABAcmuCFCnf6Rvrag6V1lHk57BwpbVXCJ8D4La6Y0EtEQ==
+	bh=/yRUfgkYyze7mG4xGpGDRp85fOP8ZvlIlypc6W2wO7M=;
+	b=V13st1Qz94/GVp7knHFTXERVJSomLVFge3sQsxgDhORgUZ7Imn4G3hsdI4pdTgtZ42Lv
+	 GIeB43/lILgLKJopty2GEUAub/cNrgeV6kPkfFYp1n+JaockKBAFtTPMVRWcfhVGLZqxm
+	 h5NIInMiR6uvC2gGqBdo1mqndgaw81O4+ru5NjXUkg+frJuSmh4Z1LkSI2RTW+0lRKZ56
+	 /9f5dnn+p/ejWFsIerxC6TCDX89ef5o2+X7sxqJncCJY5wvCdn7GZRsk8YifZO1nOQF8K
+	 rR1fjHHRX6HzUALRWmDW/0iOBTS8Ph2EyfIyCY4cN3DQycZ0HkA7jAFJSS5veISYA3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXclPB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNZ8beL2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390C3606A685;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D1C606A684;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXclPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40611F01D68;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNZ8beL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042941F01D7D;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=3tg3tUnxYGMxauDkgBCHAoh8vqtLkPPnqOj0Gsc7y6Y=;
+	bh=/yRUfgkYyze7mG4xGpGDRp85fOP8ZvlIlypc6W2wO7M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MiaXclPBshNVrERmpfq6/ihGr39c3PI7iG2jyv+jfLppZjMU/6usjLNpSu7u4u2kP
-	 g4YZsHwy981nhef8hjAtSzaeyI6AtipWVXaZUhZYSYpe+JcR/lZPHBwsPIgvkf6R3s
-	 P03cDOPSz2aL/33TBrGfaWnIh0Gaur9hxSUIjq+BOTkl0jB85POPEvyS9Qhtn7jLjs
-	 O2RG3pSAlxM6m+mSnVLyor0CNp+wwgLzAXyib58hssuq+5w6hmx3c1JyhpLAaJxgVT
-	 PRlaYaa0pIJPIkNsayurUPcTuTE3olejugHOndFaJO50wG9wwFbiBhxKHX/MUvGSxF
-	 MOGaZt/uycusw==
+	b=TNZ8beL2C0fKrg1ZdYtkCL+Kq6dA4jdVeNscQ6kosblDr6e6Tkwhtlu9ofY1FK1RZ
+	 A2ndF9Ma57DUyPTUQMeNp/UiHuJvOLpMlNXQ6gIL2z4wb7s7nO9+Ikrq8Dp1IVpkMR
+	 MycD9PrwZZZUqkS3suWQJzAVdrNqNVidp3ZPlVaQeSJ+c+rY3sDc3IveqRR6KJdgGE
+	 zgJSCJbXZc8f/8Z/KI159ZTnH+SHLmmvUnzopPeECLuprJqiuNP6wd1rV33N5jJ2mB
+	 QSVd7QjlJYUF6TQt666UEhjZvIl7YkMG89dB5ganL1ix476xBOJy37uy0nCMl2G7li
+	 GJHmDqfI/wjSw==
 Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Francesco Dolcini <francesco@dolcini.it>, stable@vger.kernel.org, 
-	Brian Norris <briannorris@chromium.org>, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH] wifi: mwifiex: init channel stats before wiphy_register
-Message-ID: <20261214-fair-invincible-quokka-522e21@quoll>
-References: <20261211192116.2237520-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, linux-kernel@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Paolo Abeni <pabeni@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: 7990: initialize devlock before requesting the
+ interrupt
+Message-ID: <20261214-fantastic-labrador-of-valor-cd5cf0@quoll>
+References: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,72 +61,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192116.2237520-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152502.1720141-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:21:14 +0800, Yuanfu Xie wrote:
-> _mwifiex_fw_dpc() calls mwifiex_register_cfg80211(), which calls
-> wiphy_register(), and only afterwards calls
-> mwifiex_init_channel_scan_gap().  wiphy_register() returns with the
-> wiphy already linked into cfg80211_rdev_list and registered set
-> (net/wireless/core.c:1237, :1258), and with RTNL and the wiphy lock
-> released before it returns, so from that point a user can create an
-> interface on the new wiphy and issue NL80211_CMD_GET_SURVEY.  Line
-> numbers below are from current master.
+On Fri, 11 Dec 2026 23:25:01 +0800, Yuanfu Xie wrote:
+> lance_open() registers lance_interrupt() as a shared interrupt handler
+> and only then initializes lp->devlock, while lance_interrupt() locks
+> lp->devlock as its very first action.
 > 
-> mwifiex_init_channel_scan_gap() stores num_in_chan_stats first and
-> allocates chan_stats afterwards (cfg80211.c:4700-4701).  Until the store,
-> dump_survey() answers -ENOENT because the count is still zero.  From the
-> store until the allocation completes, num_in_chan_stats is non-zero while
-> chan_stats is NULL; the allocation is a kzalloc_objs() that may sleep, and
-> if it fails the state lasts until the wiphy is unregistered.
-> mwifiex_cfg80211_dump_survey() only compares the index against
-> num_in_chan_stats and then reads pchan_stats[idx].cca_scan_dur
-> (cfg80211.c:1632-1635), so the read dereferences the NULL pointer at
-> offset 6.  mwifiex_update_chan_statistics() has the same hole in its
-> memcpy() target (scan.c:2515-2537).
+> A shared interrupt line can deliver an interrupt as soon as
+> request_irq() returns.  lockdep then reports "trying to register
+> non-static key" for the zero-initialized lock (DEBUG_SPINLOCK reports
+> bad magic when lockdep is not enabled); on a production kernel the
+> zeroed lock is silently used and can be re-initialized by
+> spin_lock_init() while the handler holds it.
 > 
-> On the reinit path the exposure is wider than the allocation itself:
-> mwifiex_uninit_sw() frees chan_stats without clearing the pointer or
-> num_in_chan_stats (main.c:1493), and mwifiex_reinit_sw() runs
-> _mwifiex_fw_dpc() again.  From the moment the new wiphy is registered
-> until the reallocation finishes, every GET_SURVEY sees the old positive
-> count and the dangling pointer.
+> Move spin_lock_init(&lp->devlock) before request_irq().
 > 
-> Initialize the channel statistics before registering the wiphy, so a
-> registered wiphy always has chan_stats allocated.  Prepare the failure
-> paths for the new order: a failure in the initialization now jumps to
-> err_init_fw, because the wiphy is not registered yet and
-> wiphy_unregister() must not be called on it (it is NULL on the reinit
-> path); and a failure in mwifiex_register_cfg80211() frees the channel
-> statistics, which are already allocated at that point in the new order.
+> Found by a static analysis of initialization order in network drivers.
 > 
-> Fixes: bf35443314acb43fa8a3f9f8046e14cbe178762b ("mwifiex: channel statistics support for mwifiex")
+> Trace (v7.3, handler invoked after request_irq() returned):
+> 
+>  INFO: trying to register non-static key.
+>  The code is fine but needs lockdep annotation, or maybe
+>  you didn't initialize this object before use?
+>  Call Trace:
+>   <TASK>
+>   register_lock_class
+>   __lock_acquire
+>   lock_acquire
+>   _raw_spin_lock
+>   lance_interrupt
+>   </TASK>
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/wireless/marvell/mwifiex/main.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN and
-> lockdep, with the shipped unmodified mwifiex module loaded in
-> manufacturing mode and a test module calling mwifiex_add_card().  A
-> kretprobe on wiphy_register() and a kprobe after the num_in_chan_stats
-> store in mwifiex_init_channel_scan_gap() widened the two windows; a
-> generic netlink program on the other CPU created an interface and issued
-> NL80211_CMD_GET_SURVEY.  On the unmodified module the GET_SURVEY calls in
-> the post-registration window returned -ENOENT safely, and the report came
-> from the later window after the count store:
-> "BUG: KASAN: null-ptr-deref in mwifiex_cfg80211_dump_survey+0xd9" (read
-> of size 2 at address 0x6, offsetof(cca_scan_dur)) in 3 of 3 runs.  With
-> this patch applied initialization completes before registration, so the
-> same program walked GET_SURVEY through the post-registration window and
-> got the allocated array, with no report in 2 of 2 runs.  The module
-> builds with W=1 and by default with no new warnings, and checkpatch
-> --strict is clean.  The order is the same on master b3b75d4f18c4, where
-> the patch applies with git am.
-> 
-> A reproducer is available privately on request.
+>  drivers/net/ethernet/amd/7990.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_SPINLOCK debug build) with a kick
+> module that calls the unmodified lance_open() on a synthetic net_device and
+> invokes the registered interrupt handler after request_irq() returned: before
+> this change lockdep reports "trying to register non-static key" with
+> lance_interrupt in the stack (3/3); after it the same handler call is clean.
+> Builds with no new warnings vs the unpatched build; checkpatch is clean.
 > 
 > 
 
