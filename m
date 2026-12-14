@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288127;
-	b=XfB0e4dAyUcOuQ+mcEqxeTXzyGaqoI0TwqE0itk8HMAXa7TMlCtYadEAIWKuLfJ0nb7E
-	 h5H1Pbkr45k69oYq7QzTsekPe38hi56OXPFIUL+et1o+ZdS1rDX8vsLr4eAWJcdExfZ7Y
-	 JaNaDn4rbqOXNHtlFGuMyBaZL36bh6uk0lApK+G3jrQfdno6cbl7wWBPV7BvAJwEVi3Mn
-	 RZmMkmSG8mtpHNRxb5KXLbuRLg08I7v57N9ARnc5NECPdPMw2N2/PHCDCv9GfNQ+RjI8p
-	 uA33zi6Dg2d4dqi8QxYI+al3gDb8JC+N4pFrH4a8YVVp6Nd+TF13U3szry5cUxO24Cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288127;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288229;
+	b=HER6M2RPlBR7xZ9qi9cRiyf33EPmWiac1sa3AJop9MUtHeAxi/ljxR9AbIlwm5AfL/Gq
+	 HNv4Fxi6NTsb/dRXjD1Id3psBg0n+urIu543QF3rKOIk4GgnoywzKFsxFliRS7xxi+CtQ
+	 fGzatKYIxyujEUUjWW+ZgC81qg+tBE7v6IyeC3xmsMCKPr+tqOxHJExNOjotAV88tIMAO
+	 0J+fVrIG3aVrX64uKHwni5YiELg+TmmGS/PnnR4kBTg1tuVeiLlEIptES0ykrn2OLneTH
+	 huNzhpC03oR6HPbRjwufwce2i1OdSFkeJrCByVGBHwLO27KQP5FnqoTD1B5AKzhM6Sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=80TpdvwMnHJW6efZTSWUyMKWAetynMD2frUZ0MYE3wk=;
-	b=t5ZVtCKyQaGD39iL5eUgTzuRYOnfp884Zs37CXSr82oXXmFYBPA1dbbePNFqAVbxe4qT
-	 DIJ/Q3yN43PiWnInDQeWNlFODzFBx/7LqM0mradmCcyRMDCW6ag8i/Chu2IycWsOusaG9
-	 MqnKirYMgK16NaIQ1CrZBZsIUP8C5nBeayHGhqS6nB9qsenJK92TmrmvADqci7Px5Aewd
-	 pB3B/1FDcwZw3vqlc2NVxRgD5rc5uSe4UiasYhHrSiM7aAy2r5NAaZG1FMgOhwM69w/2S
-	 koz5dX5U0FTkyUwz4ac3p8bzj2tq2IDSLpiQOBVdpk/fL27/ouRwvgwX4RfHezyMP5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LroO6of0;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
+	b=m45iuardxNhZF5uCrwCW68xfmKy8wjMPNYz0Q34cjn4CRveuVTbdZ6mHIspLcpHuyWfi
+	 lr3YMi+4jUcdrSrPEWgoFi8ZiitSAM9hhp3A0RGSSqJjZPGE3LXE2fsH6Lmi27fHS/IV2
+	 SgkwF8DZYv7VXRBCkKkvrPxPLA3W6PMgkJvyWX3c9EyiWPwkCc9RkpwLoUWl4MPdqBTKM
+	 youEbi4O40XlZLuVjJHNztUSuBxmHXhPC5y3CM5hnK5Kv/tlk8CNfmQNfbuZZ3Ix1g4PH
+	 C4+n/C3k/V29H+veDoGR9gwSg5gtrcfoISlCtKd2nM8SgxGZo+Rjn9qxsK+SFEv1s7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gu4q/FQQ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0B7606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0B7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853F606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:43:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E853F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LroO6of0
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6df538053fcso175830eaf.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:42:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gu4q/FQQ
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c91e29ebaso19093585a.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:43:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797288228; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MZJ6xyPOCC1MfEMYt/hWeTcg7kO0SnwAvMsmgkJ6m4sIvADSnEla1BCZwMxTPtsdWz
+         0izsrRb5jg/UXO1FV7esVHIi9Gq3nxWsn4RBJGaAHqOzMHg155qCHMNS0C5t5iGUY/ay
+         wfDMSals40hrVgExzlrhT5gbfeEBuHEEHmnmOKdyKtWsfGo720LPxSLqW6RpvettbMVo
+         hisWerh9O+G+XmGWagRonVg3i4BipFRYZTvrOSkMKEox4Cqrf7/8ZCYZa62NSQED8q5W
+         1SWXJ7MiAW/kmtt7sTVlEyp0ZBLUOQqakxF2IL8vmgmQdcw6hNKVZJFqaR0jVdvF+hwV
+         Brig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
+        fh=1pTHYCMLn6P0vKBEwP3038iHGm1SqODIqD5on8qV6TQ=;
+        b=YZVL1XJAkjrJq7ey9c1pTCc0XxUf63mF9ccdKhxrFOcKjOZn1KFShG9WaV733H3D8e
+         C0KuKpzCBWrQmwqxj3BHlC7getbuy3GjUXgLY2lLxllNN0NmPMdBCPyHLGlvKTofpooJ
+         JpEOCxCMQwkkPKLwNh0EugID+QqAzsE88gqDZeM9dQ69CzYiBaGVfsYxVmW2b1REwod3
+         c53AkXHjMI2u6iLWZM8KYcoX52ZQvF3GSlq0DC1o6H2W72cITVmozoPOLgBeFEOCkBjX
+         +NHMNhOkD48aju8xollAD14BJzLi05vBoHHry1Hjg/L7EPC++uXniS1lbppzBJnuDKwA
+         pkDw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797288124; x=1797892924; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797288228; x=1797893028; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=80TpdvwMnHJW6efZTSWUyMKWAetynMD2frUZ0MYE3wk=;
-        b=LroO6of0XRilZVP1EOCXl6g7L5ou0O2yVtsRfrsrCeJH+EuWayDzm6rmmsCibxtnpZ
-         4oPXOV45WdwtI+hi1BaAPfRxLeMDK+35hIWIls13I724BN+FP2qUIBiwcFYvuhhdia6s
-         9WGTGA3TnCudFr5cZDP45xl5PDc1lKrjEt4ZRev5GEIAtrjF/1nKqXdkul0Q7TF11/3X
-         OQaHTbTP3+WLZsEKpaXNPGnVyFHg0gI0rozl23hrd1VnABgrp0JK1L3itQVvy48DemD+
-         gA3+U8+VMOGUxvP7KuDuRcybeJOKjelyqCUc6mK1r4XjBpgI0npWeVWv6oSM/VO3fz/K
-         ERRg==
+        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
+        b=gu4q/FQQ+qryCmRdpu8r+1KADy/AHJwfpdKHw8TXW4G+JZkUffrMzsUOuaorEluYSb
+         DEZ+Mr6Wh4FUR1c6IJGEbgpy78blZdKwPvjJoO+BtcmS9uiNvq6JrmpB9p7zvehd0Wd8
+         s8o1IOAL8lBNemZjf2YycvTUjVBtRJssHaqqGpxM2vGyziKsCGrpy+sLQ73JYY+UKuH2
+         Ub0htxSGJ98T8hjGTNsFoNqnM3QQ8KffNA4wXEBI94rEj8maAZvkX9ulvr98+V5yOmUY
+         53SyLHd81SsYIBbSYN+9W4DobBmjl+qktEjfZb/x1lJ/L6jsxJnbFnVxrU3ZEmmTVSqK
+         KRCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288124; x=1797892924;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=80TpdvwMnHJW6efZTSWUyMKWAetynMD2frUZ0MYE3wk=;
-        b=wLmZBrV8wLCaOqsIsV5QwLy4UxQUPkc61WHY37Sy9b9yk6LaqrT4KA4BgMiaekYZHa
-         i4VH58nQYQ/OFE5tdEx9YgIGdXomHSZOgE29PQ5YiTbZT8vWluOSrRUJRQgqtU0duxvs
-         +wp6ND8lv3QZkZXMIdH6rW2DNtgZFx415sganPnAuc1e4uTjupWW68jyIcCK/QeSTDjX
-         ds0Ej9PoF5MUFEyWy+g8t7rP6ztN66/WUHkL4kZvlx+9QAAa/BqYqUWdAxGmhlh/ejoe
-         GMp8NZxtVemjWmwdgKZbL/eqNTd0CKu2uRFglno3e6M5hniya6GWP4BfNodMfaxKs3Xf
-         MNGw==
-X-Forwarded-Encrypted: i=1; AL+hErHX6HooByvocskCTqYHmKHcgH+3OcSfJCaVnS6Fyq45wkJQklRDiduN1gkvdKCL6ox+s60sbZs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AMX5HA3O++6w8/x4WGN84OpmKhLFwFam8IbYWtOkEaEDDcakR
-	rI+K1i6J/9uylUmWpyuj3lBB0vnLkVT5u3r81rQ43jljtgk13N3YzK7AyZO/wSha/l4dhjZ5PJ1
-	tuw==
-X-Received: from oobgt6.prod.google.com ([2002:a05:6820:5606:b0:71c:6a0c:944c])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c2c1:10b0:6da:9dae:a2a
- with SMTP id 006d021491bc7-71dfa1b1b77mr104245eaf.55.1797288124136; Mon, 14
- Dec 2026 14:42:04 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:41:58 +0000
-In-Reply-To: <20261214224159.2498481-1-elkin@google.com>
+        d=1e100.net; s=20260707; t=1797288228; x=1797893028;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6yi89f+cQbTWwmf31Vq6cbrscXSAjF5iuMhGganhxHA=;
+        b=03UPBfZwCDlx47s+KJky0XLYJiYNjjiz+lEkEV6lzZFgcfsVUTxSmHWapxnB49G94Y
+         wJKAx1UdyDWi8JF5O2hnN1wVt5Y//bPiOgm0iyM1aJq+CIC6oIQhGxx/XLANomVHbX0a
+         d44m7uwE5DphhU5Nli/ReG60qEY25z4jjK3GmAHHSAkigE2ipUU4klI/0t/n8ngGhafc
+         qmQPbQ0pcAH3sq87fhyFDQixAUmFiEVl7Tz+N9btejzDfp1Gp29NI128mo9LqMIKhunU
+         NhD+MuNkeVZ4b/5g+kNHTYPEDG+5lPL6FKLJUIul+sVQlbwWZbIgIW6DBgzICOU2I0kv
+         OdiA==
+X-Forwarded-Encrypted: i=1; AL+hErEK5wk+oqh1jOKWNiYH3Aii2E/NIRDhRq1uJCgMqiNcH1IJB8s14wptz3OCwHYu2RASF+35X/c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pcDvj0QUt9MCFRZWVQy7y3Zu1NJKiebbDtEa6e7WSuaCzZCDF
+	yEXu04MC+LYTrHd4UmN61CQpAPOsVD7eTAqptph+OKAvO86yFVDoXNmK+bptDJ1CcRHAT1lG+VS
+	HQgrAKr3CmnrDyfVkHeoezWAV6egQTwM=
+X-Gm-Gg: AZFdTZee5UrWW65/4ZfiSryaQLOwc+YDi/Hs+1P0un0u7LxPZkev9oMJpGdfen6DoRo
+	5gUE4erU9mGJdG6wEFDPSesOjineyM48z3lWrYbR7cZMaA/C5uPVK9Lqnm8RbKybYuIsWZ1EWIx
+	iMj6oT9v2aEqXYY9MGlcuSaib1S01Jwn/r6SMJEIcCebOXF8hpQixvwj7TAB6hn8XSXKRyNsz6b
+	J5/sfv+nPJoYKK7DaIg3nZkLlCEmwuO0wVqPG1ZlHjAZyiJFEEMLxzLhAy3kpWzHmJIBexhi0Yf
+	jImfw4+TQP0PeDxT1txeudIMCWMRLYaKoC+4GuiGfPTZAKE4xX50tMqAd4erg2FMVoEI/PbSb5B
+	+8AljCbM4Hdj9XBzW7FcF/j49xVZau8vA4mmYLV1OE5X944euRJO6ERjR1SJdrOr6mhO4J4AJsY
+	PMx2j3wtTqjpbtliG3hQOLg2M=
+X-Received: by 2002:a05:620a:f04:b0:94c:9c60:bf42 with SMTP id
+ af79cd13be357-94c9c60d207mr576542985a.16.1797288227576; Mon, 14 Dec 2026
+ 14:43:47 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,92 +103,58 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214224159.2498481-1-elkin@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214224159.2498481-2-elkin@google.com>
-Subject: [PATCH v3 1/2] usb: chipidea: udc: clean up bounce buffer and DMA
- mapping on enqueue error
-From: Elkin Cruz <elkin@google.com>
-To: Xu Yang <xu.yang_2@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Peter Chen <peter.chen@kernel.org>, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+MIME-Version: 1.0
+References: <20261214222318.17420-1-mohamedahmedegypt2001@gmail.com> <20261214222318.17420-3-mohamedahmedegypt2001@gmail.com>
+In-Reply-To: <20261214222318.17420-3-mohamedahmedegypt2001@gmail.com>
+From: Dave Airlie <airlied@gmail.com>
+Date: Tue, 15 Dec 2026 08:43:35 +1000
+X-Gm-Features: Aa3M54p89lpWgTDSPnU0T8La53nb3-s6YzHodx2f4qvyWxU5Xxkb0CVEjOz1zl4
+Message-ID: <CAPM=9tyPtsXnmhHW9VqEaZJVHpSc0OqhXO+qqMOXRWEJMu+jOw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper
+ and Blackwell
+To: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>, Mary Guillemard <mary@mary.zone>, 
+	nouveau@lists.freedesktop.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In _hardware_enqueue(), sglist_do_bounce() allocates a bounce buffer and
-scatterlist table in hwreq->sgt and swaps hwreq->req.sg and
-hwreq->req.num_sgs to point at the bounce table. If
-usb_gadget_map_request_by_dev(), prepare_td_for_sg() /
-prepare_td_for_non_sg(), or hw_ep_prime() subsequently fails,
-_hardware_enqueue() returned without unwinding the bounce table, DMA
-mapping, or allocated TD nodes. Because failed requests are never added
-to hwep->qh.queue, _hardware_dequeue() and _ep_nuke() never clean them
-up, leaking the bounce buffer and leaving hwreq->req.sg corrupted.
+> --- /dev/null
+> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
+> @@ -0,0 +1,45 @@
+> +// SPDX-License-Identifier: MIT
+> +#include "gf100.h"
+> +
+> +#include <nvhw/ref/gh100/pri_nv_xal_ep.h>
+> +#include <subdev/gsp.h>
+> +#include <subdev/timer.h>
+> +
+> +static void
+> +gh100_bar_flush(struct nvkm_bar *bar)
+> +{
+> +       struct nvkm_device *device = bar->subdev.device;
+> +       unsigned long flags;
+> +       u32 token;
+> +
+> +       spin_lock_irqsave(&bar->lock, flags);
+> +       token = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH) & 0x7fffffff;
+> +       nvkm_msec(device, 2000,
+> +               u32 done = nvkm_rd32(device, NV_XAL_EP_UFLUSH_FB_FLUSH_COMPLETED);
+> +
+> +               if (!(done & BIT(31)) ||
+> +                   ((token - (done & 0x7fffffff)) & 0x7fffffff) >
+> +                   NV_XAL_EP_MEMOP_MAX_OUTSTANDING)
+> +                       break;
+> +       );
+> +       spin_unlock_irqrestore(&bar->lock, flags);
+> +}
 
-When hw_ep_prime() fails on a control RX endpoint after OP_ENDPTPRIME
-completes, USBMODE_SLOM prevents hardware from auto-flushing EP0 RX on
-SETUP arrival. Flush the endpoint with hw_ep_flush() before freeing
-allocated TD nodes, unmapping the DMA buffer, and calling
-sglist_do_debounce(hwreq, false), and return 0 directly at the done
-label.
+I think I'd like this split out like
 
-Fixes: edfcc455c85c ("usb: chipidea: udc: create bounce buffer for problem sglist entries if possible")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
- drivers/usb/chipidea/udc.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+https://gitlab.freedesktop.org/nouvelles/kernel/-/blob/nouveau-bar-ltc-changes/drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c#L44
 
-diff --git a/drivers/usb/chipidea/udc.c b/drivers/usb/chipidea/udc.c
-index 98658b65b936..a99077434a29 100644
---- a/drivers/usb/chipidea/udc.c
-+++ b/drivers/usb/chipidea/udc.c
-@@ -705,7 +705,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 	ret = usb_gadget_map_request_by_dev(ci->dev->parent,
- 					    &hwreq->req, hwep->dir);
- 	if (ret)
--		return ret;
-+		goto err_debounce;
- 
- 	if (hwreq->sgt.sgl) {
- 		/* We've mapped a bigger buffer, now recover the actual size */
-@@ -719,7 +719,7 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 		ret = prepare_td_for_non_sg(hwep, hwreq);
- 
- 	if (ret)
--		return ret;
-+		goto err_unmap;
- 
- 	lastnode = list_entry(hwreq->tds.prev,
- 		struct td_node, td);
-@@ -790,7 +790,25 @@ static int _hardware_enqueue(struct ci_hw_ep *hwep, struct ci_hw_req *hwreq)
- 
- 	ret = hw_ep_prime(ci, hwep->num, hwep->dir,
- 			   hwep->type == USB_ENDPOINT_XFER_CONTROL);
-+	if (ret) {
-+		hw_ep_flush(ci, hwep->num, hwep->dir);
-+		goto err_unmap;
-+	}
- done:
-+	return 0;
-+
-+err_unmap:
-+	list_for_each_entry_safe(firstnode, lastnode, &hwreq->tds, td) {
-+		dma_pool_free(hwep->td_pool, firstnode->ptr, firstnode->dma);
-+		list_del_init(&firstnode->td);
-+		firstnode->ptr = NULL;
-+		kfree(firstnode);
-+	}
-+	usb_gadget_unmap_request_by_dev(ci->dev->parent,
-+					&hwreq->req, hwep->dir);
-+err_debounce:
-+	if (hwreq->sgt.sgl)
-+		sglist_do_debounce(hwreq, false);
- 	return ret;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+I also don't think we need the spin lock here, the hw design is suck
+that each thread can get it's own token and wait for it independently.
 
+Dave.
