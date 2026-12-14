@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239271;
-	b=Lvd+n92yYm748mw6OHY3Y7TvihyYT0TLbFAN67V0QgivlAx8IIf81a3V9MmjDArihXc0
-	 soOF6gylzntCKDyFI38kE21llPz0/h0eTdQ85gmxYqeZVlzbsGnTxtWL0ISBdLO5TzWvI
-	 EXHUSOTorQC7eamyzffvVY4PeFownWnBI53fcnLdG+gQySob0IkG4yraM24ZDmS9DwRva
-	 xICr9feBa0g8mQAkqGKQ8A5KBOsSaDu1h0tanRMHFv7ZzI3rgncZRst8VkGQmlEAYz4ky
-	 poLkW0vHmOlODbqt9fBnvybmQTXpTbCxcTQQT75FOfpKr7sGh47lprG483ZbaWghRng==
+	b=WPCmMSsOBwrjM3n0FS7do5+zzafIrKKnj9X19RmHxrosaezaUjOAefwFbnumuZX0/IXR
+	 hL7nQb34G7t6hGl/QIn0sGKmpSIf+jaXjRi9Q4LcYgXc80L+xUzLf/Q1G0Gz+eEgNgJWr
+	 58UIx10Lh4nlp8cGwg4ZhgPBMqCs57ouvoSeQroqt6pHTaAoQ0UPAlTqa75ONC0F5nord
+	 9qe+c+5DyJ89HuVqZ4u9uDk0Ddf08cE+Yw0PjYXSu5dR/mYlA3jpzYFjgrCvARXBfraCc
+	 B+X7+uewLIeBdNWLFk6jrB5jiyMTNuv4LQ5i7sNBjhoQOfa+VpXJNjFwL7B8EYLY8QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ONZ63O8ShoJLAWIb2KDU3ga25QBKtz+rygtvlKl4B1g=;
-	b=sSDrZN9+AxrT5h4OkM7Na4USi2ZSV6/+0Nj9yuYJ0+osT/l2edJTOALvx4mJj0gStPWL
-	 XBg0IQabYHW0y5VoiuVCO1odgWVlOvr1iJPLtrH4jVH5+DuE0E1l7ieu9IwmcMEKaTLyq
-	 2A4Um90BrXj6E7j1H4utgpNxWjSemngaGzm59rlJl+vF0WjRrPHlIgJeYp3UohqVCxKod
-	 M0c6+3lV+xC8IukWvymibh0w5SSA/2lJYebF+WRQPoVfRbdsutc+X1gmV3Mx46kVZDBV3
-	 EOZeQ9LYlxlKvETbly9TwA2Ozl4ZwvqhTwSSwFjKDsjxGN5EZpVxWK1g4z67qfk53RQ==
+	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
+	b=w8JZJc94iv5aCcdTzU7MCseXlL0/hCUZHTe5+KKbOMydr6AZy/HOashMFJxu8P394tEE
+	 AQMuDIZk11T+CRtZ3k5cw7QDH7hqYwKB0Jwz27wRah7+AJwOyRciMcHhltrBzJXuYxNG8
+	 PAiwhq0aWAfpjImMQ/0F68f6H4vDkSEb21w/LmTuueEEdOe2kysvZ2o7RQDoA0jiHdtcC
+	 c71zRE0RzjYAMrq5pZbuljXXpj2C/9n4sUHOiac3PxWWFuRkd3US5Mz+isMVf+nWWc+rr
+	 YICY33eFpBXCiKZrJoBzYpkJFaDmAa8oWFFP6/v+yOJhf38D+2qcDYx5EDG0jzVibpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8DRZqxT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WrfN/8Cg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6CF606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6FE606A32D;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8DRZqxT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3331F01564;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrfN/8Cg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9BF1F01563;
 	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239270;
-	bh=ONZ63O8ShoJLAWIb2KDU3ga25QBKtz+rygtvlKl4B1g=;
+	bh=RXVFsMRzvMLcWsxFKlxUzFhCf36cj3MzBCpdJAaDWLc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g8DRZqxTwl3XpIZ4qUlcUyTWcX5A6R/o/ihJKxzTxTgmadQqhv/fO+80kp1+NoGKO
-	 6xldB7XOGhVFIrmg+AW+nLkQFWLOaXxYz4nNdLhnG4F90Og20/MI2wWmjZlvwfQPjC
-	 dg42QTp1CdNS5/O6OYFJ1DR/p0/jYC5BdNilBtPLBJjluHt4cwQ7PbSd7hiWaAPVoQ
-	 xwcZTYv9Ma97+iqFTS9Y5ajkszb2yhqKmr3riEJOAz7NykQjRcQfQF9VTN0vFuO3L4
-	 i1/ECX14hXF+FCiaJwNzFoCIOu/dflXYVse4tcVcDo757qHvGK740dBpwWz+1lZae2
-	 n4PDRuKxUkybg==
+	b=WrfN/8CgYppMnEo+RfUatVFU2ZzGBTgY/n9FbjzLnqpx7Xm8xurKdcOrt6NqLrBSA
+	 9LNd6I9b8/+wtHEeL3DqQHOVVZ6VohO1qSi9xQlyfFqqXZh1u7IZc0pWdjMBlEGKgZ
+	 nhD8LzP1C2GUVZS0Fo0qZy95vdtC5etPwGfYFvZfZm6sqXrP04a9+E6CHV0NvXR0u6
+	 KAvUrB4lZ+IG0l14E4i04dyOygawmvjQ4tAGXPyjK4/QhqoIaLILCLUQIx/dKcnee4
+	 2C+xKo7f/fNi7W1NQcFLuvXlLZ+9M6d3+mCksBGQUU6qBI3XMTa7o0o2JruXtzz8Hk
+	 grzcR7hCO342Q==
 Date: Mon, 14 Dec 2026 10:07:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-kernel@vger.kernel.org, Tyrel Datwyler <tyreld@linux.ibm.com>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, linux-scsi@vger.kernel.org, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Subject: Re: [PATCH] scsi: ibmvscsi: init event pool before registering the
- CRQ
-Message-ID: <20261214-hungry-earwig-of-pizza-3d25a2@quoll>
-References: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
+Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>, 
+	Miquel Raynal <miquel.raynal@bootlin.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Subject: Re: [PATCH] i3c: master: svc: initialize locks before requesting the
+ IRQ
+Message-ID: <20261214-psychedelic-serious-vicugna-586738@quoll>
+References: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,31 +60,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082945.2497672-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:29:45 +0800, Yuanfu Xie wrote:
-> ibmvscsi_probe() registers the CRQ and enables its interrupt in
-> ibmvscsi_init_crq_queue() before initialize_event_pool() allocates the
-> event pool.  The VIOS partner may send VIOSRP_CRQ_INIT as soon as the
-> interrupt is enabled; the tasklet then runs init_adapter() and
-> send_mad_adapter_info(), which find the zeroed pool and hit
-> BUG_ON(!evt_struct) or dereference pool->events before it is allocated.
-> Allocate the event pool before the CRQ is registered, and release it on
-> the later failure paths.
+On Mon, 14 Dec 2026 16:29:36 +0800, Yuanfu Xie wrote:
+> svc_i3c_master_probe() requests the controller interrupt before it
+> initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
+> leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
+> delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
+> the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
+> as well).
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Initialize the queue, locks and IBI slots before devm_request_irq().
+> 
+> Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Cross-compile-tested for ppc64le on v7.3 (c03c1a14507d) with the
-> default and W=1 configurations: no new warnings.  The patch applies
-> cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: triggering
-> needs a PowerVM/VIOS partner that sends VIOSRP_CRQ_INIT right after
-> the CRQ is registered.
+> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+> configurations: no new warnings.  The patch applies cleanly to
+> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
+> window needs a Silvaco I3C controller described in a device tree, which
+> this x86 test environment does not have.
 > 
->  drivers/scsi/ibmvscsi/ibmvscsi.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+>  drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
