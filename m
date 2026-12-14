@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797233093;
-	b=cRzJZugyUJD1fwJ5LvS2TtD9sgtUr0+q5MUSJnWKDppU08enx0mz7umPKHr/ia1qckR6
-	 pkyTHZ04FiKarLAMtYSAf+FvLEjfjHUnyEYboBSaWRb5ZKQVlVO9WIedISR8Cg9OF1c16
-	 vFGkdRoztPqTHBPfExYWdRzLlzKojTkmv+6G1rwduU3kji7+xh1ZnQbdZiwfHgX+9PZ/A
-	 MEErwfMq9KhLT92sdXHNS8qlr63Mcz3zOgZw5IbnVQ5HV2teHmZJVPYw0rM0iYdAbjNtD
-	 G5E5ocaxXcImT9B6OPSwygT+hAFlY/f7nt1ZOtswZixyEk2iJTQmShDploL+8FpmyCg==
+	b=T6mUkxP1indaeRdbqQErcaXKW7ApJJrAmTkTKUGprivNw8YLp2HNrYMb2qXHj5O5vkmT
+	 wTP71gLO4NlnqWsvPnbyzWLir5g6+oIzYd54ubQ/xhWvw/wNjncE8W0ZFt38IZyWUrXZq
+	 QLC+G4QrnbsXl0pZbt1w+p5SMCyLpc2vokJLapuglIdbpD2y5CwD3Ow4qlKqXWjW1gXAO
+	 9h7YgOQ0Sy91TnQ6Y9pIgb9BfD7JA3I5Va6w3Jwt84m38Iwymffd2GFHFTeyJYyn2fxD8
+	 gUB7UJeLM7kv3WWMoT+VbP8h5IYr26dVSrDkX7T6GDLLEdt2X7SR8ygi/pENezOhLhg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797233093;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y16Rkjg+YIxfLtQGied30HzETldeulQwYX8PB7a3tf0=;
-	b=GHDr22s7NRyNXIBYisRa335oHcCTDSs/tKDPlS9vIZQ8ylabe3YCDTA6K55bZZTfIum5
-	 SsG+zUzJ+zLo7cmUot6+/VvSVdZxnvJ8Us5UQRd4O7zkfGlfaDKEZK3/X8qt0+zzIOmJ1
-	 eZzlJMhmTB56jUU0S/XwUkv4ik59G12VI9UIKqE7qoOLfH27JRzCTo1rIGJMoeVxMs8J7
-	 6AbdxLLoSIQsYVeNaAS2W7PDKUvnjYadiIWp0eOFUVQCYhYyE5y9/nMyf4vLAaKoOQ0qX
-	 5GbwaQXrymeGK4J8GdpPQluAgydsiwMr4UwQGkAhYD0srWIghfswjiWDEuh7Uf6UEYw==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+KVyRBs0zFaWCGmwvT8irlUTNCC/xVWU/00hkxZNsTI=;
+	b=RRzOKlibQtREaDG1SbAfoa2/9bx0xoxMjENe+uQV/z2tkhlTKgv8zrn8rHVQcuouVN9v
+	 vwsyscWd8PXSyK9twfNsic6OKKCVqCNshSDSF9JBUmtDYzZAaFrPK718LF/jYq5CMAw/u
+	 mNHZxNYKr2jws+FRVl5UJI4/NDbqydCkB7O2keocn/fHczxpHrqsyGtDXcy9NaYMRjUIe
+	 vHlgDLJmLN2C0dx2FjNTqmTrIjy17NXi7gBfTGWZ5wp4VCcbaKgLovwfATjSfpnQbYKB7
+	 uM6PmhYgR00dTAH8c5NLVVg8ScMvBHwoQYXaFUT6gm4Qrtgqwi1rKj9v7ycC92dBNlw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDX+OIVg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2igDN02;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE09606A331;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A1D606A31D;
 	Mon, 14 Dec 2026 07:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDX+OIVg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2igDN02
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797233093;
-	b=DhBFpNOqEoEQs+W+/MJKRelhXGY3guMO7NlbgcrP2DwdttcHYOUkr90A/H14iOsejJwd
-	 mNTIHUK770M35sHN9lCQ9k9fLyI8soB/V+MviMG7qfAp50GUhZgPUH55GP1HzoiiI6xQk
-	 JUU/zUm7QPUDWUH97nJiVBK0HLRDvUsAbhYOkRhkkXuoYefV9dch2+eEBxTQRo57HFGDR
-	 N2IHG9eChXCOs1pwEYAeS4qP7PHY0/GsSXX27dcPmoKQ1e3HlIJS6qFUiJ+8Gw9LUdQ1d
-	 nVGqvMBFZSDCn9TGi9GJ3bK/iNuaa6n9D75aize/z9k4w0yuJoYBiNsQvOBatbsgxTw==
+	t=1797233092;
+	b=ftdkSato0DQn5D3YxG/rmt9P7qCsm/6tudwVin2+Q/J92ZVHcH7xYRwvTcC6VzirQ7uZ
+	 up1QA/EiPvT4Bs4xS0r3JFXDZyhJm5l3G/CpBI1VV2hHqtU0tNURcrbMpnACchIuCbBsN
+	 PzilCBPeS1m+H6fJ0sH8hn2WkUrDlJZxPANWClEefd3FOxzjNkQijybbvZhMOUVW//Wfi
+	 5loCPaCFdJl+2EvIq3XNDYcyCdWoYoXXjrExj4LDSWn9SwuKPciLS4z/AEG/oWP5rpfSX
+	 O2V9R0A9qWRXsilHrlk/fBs9adNyey+FzDJHTNm/zJuW57G7Hnz0pXr9MRSylX7934A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797233093;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y16Rkjg+YIxfLtQGied30HzETldeulQwYX8PB7a3tf0=;
-	b=jqJz4os3f39t93DuN58GKxFwmLLaQp+3A9kefFdi6Yjz0X5+uCfcPONUK0v/NsLpMI9X
-	 eZ57KP4m4XiKGStNrPHXVzoZQiO/uOHHYPpZK1H0tVmU30sWE5Tsw6pqgMRWYops4xoEb
-	 VR19AN9t/axPJqgddvQgidSOR/aj3LqSzBbje/sHnAJzRrOP+hKfTvx52i7FWQS1mFJz8
-	 IyfNeHjyVmAHhGpcBh05ouiZrtZ7UTd4Q97YpE5JiwUcVw+vYVjP1K4LzPZxXqwIplvFE
-	 ptTokApQs5qwNzmUKfWbriN9MQj8ugoumLOsz6oWlMWMl6hB737xh3DzKoffOxSYKMg==
+	c=relaxed/relaxed; t=1797233092;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+KVyRBs0zFaWCGmwvT8irlUTNCC/xVWU/00hkxZNsTI=;
+	b=3YFVqIH7dLuE/t08Ok0P8+2Q2Ip92dA9jgxsZGmukVmCkqlZdfoxEN14j6LI0vxQu6ad
+	 ms66Dqntw3P/Yl6CWOe6hppMZnVUf1TLNxxqRbmkiTeKTUXvAQhN1gh8xXupgdVI3om1z
+	 4fSyCn2JXOe2O3YW0iwWUDtyaEMYQfH62fpps0/grd6nfiNCzLBjmie/x2LuPBKQW+FiK
+	 8BrZjgaZ/MSnW3CsXF7aY4cGqiw4m+sXnpyddOlE+goDnLdtSQi49TtyqxZ0OGLgpjufU
+	 uf20rfV4v1LgUosFPiWV2ChP947c0X7ZeQjdMvGC24sjZnYL5H1H2ExII34iqlqETmQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2C4E1F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C82A1F01569;
 	Mon, 14 Dec 2026 07:24:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233093;
-	bh=y16Rkjg+YIxfLtQGied30HzETldeulQwYX8PB7a3tf0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZDX+OIVgrj0Ka4hdzytf9V6OLEQIjwLr1UPcB131WlLZPWeMnA0AjJ9pd7la1A+cN
-	 2bhItP8Yk5kM+dawrlUt/t0kmal5ZWn3UKPkae9sZCdLKCu2sN/c2Zg7Ib4TVOeSeY
-	 6MhipvIhI48BATfHZCmDcdEmLU6Rs/PQR6gbOct6D2itFZ5EEMgJPe+o/UC8o9jg/6
-	 0melLd8Ueph4Rip30nkn/sBiV5sB41xUqPeTXKKfYD2UtGJS61uQEnjOFClrHVx98E
-	 eJLrmGrbZT2m9c/pejaoDSV4sZ3/50+OM2JAfGkPqeJmIst//KZJlrNMk+oMdJqJaU
-	 B/FCbFruLh9dw==
+	s=k20260515; t=1797233092;
+	bh=+KVyRBs0zFaWCGmwvT8irlUTNCC/xVWU/00hkxZNsTI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=J2igDN02ONhgL2+YtAdH9j0n8K9VsPnhS69n6zh81uQNNZeDk4Ct+v2r97CZFa1WX
+	 vfTMOFNYZcg5xoO+zIwbfY6d127vzOJnJubtqegEl53JRcSmTNacLAA2ataCTcaJNn
+	 2ssiENZggVyPIblalfBhTqUtnesrGOwDX3Y2JuNHvBep9sRNMBRm4YK3yg1WSA0Cvw
+	 XAc0hfhuQVqZR2ugE+HCWPnFoo3ZvZrMyzNZOQSCG3VVzk+jailIydBh/2BxSVbdv8
+	 U2k2n9Q+WoQlK+OyHfOSBbTp33wMtCQGPLviIHKUCcgvHr/hVGmv0ZCoMe/XM5A2EM
+	 qGOSmC7YOMH3Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6FB2D53A29;
-	Mon, 14 Dec 2026 07:24:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8E86B53A25;
+	Mon, 14 Dec 2026 07:24:50 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:24:45 +0100
-Subject: [PATCH 2/2] ceph: keep the snapdir component when building a path
- from a disconnected snapdir
+Subject: [PATCH 0/2] ceph: fix reconnecting snapshot file handles
+Date: Mon, 14 Dec 2026 08:24:43 +0100
+Message-Id: <20261214-ceph-snapdir-reconnect-v1-0-963eef9d7855@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,97 +84,71 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ceph-snapdir-reconnect-v1-2-963eef9d7855@clyso.com>
-References: <20261214-ceph-snapdir-reconnect-v1-0-963eef9d7855@clyso.com>
-In-Reply-To: <20261214-ceph-snapdir-reconnect-v1-0-963eef9d7855@clyso.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMBCE4VcpezZgghTxVcRDupna9bANuyqF0
+ nc3rccPZv6VHCZwunUrGb7iMmtDPHXEU9YngpRmSufUxxQvgVGn4JprEQsGnlXB75CGnnHNBWM
+ EtXM1jLIc4fvjb/8Mrzbda7RtP0RV/gB6AAAA
+X-Change-ID: 20261214-ceph-snapdir-reconnect-2b6ce8adef1e
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797233087; l=2857;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797233087; l=2046;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=bCNFRtKPigBBbNOD/PLHX4OTaD31lhHwfMcuoTNhIr8=;
- b=1kogko/ke8CMcgrimcV4WhyLL0EQP/qwZsvcYxG57+qpuu9DuRMp+2Dx5l9IK3LglPRxFU4mz
- Pe1PqFL4FrxCfG7a5ZbQIJtC9V5CGcjHzf0DmfrCnrDYGApD28HL1TR
+ bh=h8kAbGTbXbVWATnofVeetQ6cFOCOxi+LyYyWLuw/1vM=;
+ b=mGwU6NdB8yS4Cj1715xve7UAxtOVzMAbCgwREvtVwEsH/UClCnZK2Vi6AjJUroVnuQG9vRs8/
+ eyVzLPEfcC3Dwpj+Vs/owFJAWF8qv0bGkh+BoCSO4l7aN+8qvpaSWwk
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Decoding a CephFS snapshot file handle with open_by_handle_at(), or
+through nfsd re-exporting CephFS, goes through exportfs reconnect:
+ceph_get_parent() hands back the snapdir as a disconnected dentry and
+the names are then looked up under it.  Two bugs on that path crash
+the kernel.
 
-When open_by_handle_at() decodes the file handle of a snapshot (nfsd
-uses the same exportfs code), exportfs reconnects it: ceph_get_parent()
-returns the snapdir of the snapped directory, usually as a disconnected
-dentry from d_obtain_alias(), and the snapshot name is then looked up
-in that dentry.
+Patch 1: when the snapdir inode already has an alias, ceph_lookup()
+and ceph_atomic_open() drop the alias d_splice_alias() returned and
+leak its reference.  The decode of a dir/.snap handle on a fresh
+mount fails with ESTALE, a stat() of dir/.snap racing with it gets
+ENOENT, and umount hits "Dentry ... {n=.snap} still in use" and the
+BUG in generic_shutdown_super().  An NFS client that keeps the handle
+across a server remount triggers it through nfsd.
 
-ceph_mdsc_build_path() stops at the first IS_ROOT dentry.  For a
-connected snapdir the loop skips the snapdir and emits an empty
-component for it, so d/.snap/s1 is sent as "/s1" relative to d.  For a
-disconnected snapdir the loop stops right after "s1", and since the
-snapdir has the same ino as d, the MDS gets "s1" relative to d and looks
-up the name in the head directory instead of its snapdir.
+Patch 2: ceph_mdsc_build_path() drops the empty snapdir component
+when the walk ends at a disconnected snapdir, so the MDS looks the
+snapshot name up in the head directory.  The decode of a
+dir/.snap/<snap> handle then fails with ESTALE or, when the reply
+carries a dentry trace, hits BUG_ON(ceph_snap(dir) != dvino.snap) in
+ceph_fill_trace() from the reply worker.
 
-The lookup then fails with -ENOENT, and exportfs returns -ESTALE.  When
-the MDS adds a null dentry trace to that reply, its dir is the head
-inode while req->r_parent is the snapdir: ceph_fill_trace() warns
-"reply dir mismatch" and then hits BUG_ON(ceph_snap(dir) != dvino.snap).
+Both were found while testing "ceph: do not copy unset bytes into
+snapshot file handles" and are independent of it.  Tested on a KASAN
+build of the testing branch with a vstart cluster: each failure was
+reproduced before and is gone after, with fanotify, NFSv3/v4.2
+re-export and open_by_handle_at() cases all clean at umount.
 
-Emit the empty component when the walk ends at a snapdir dentry, so the
-path is the same whether the snapdir is connected or not.
-
-Reproducer: take the file handle of dir/.snap/snap with
-name_to_handle_at(), then open_by_handle_at() it on a fresh mount.
-
-Tested on a KASAN build of ceph-client testing against a vstart
-cluster: without this patch the decode on a fresh mount hit the
-BUG_ON in two runs and failed with ESTALE in a third; with it the
-path is sent as "/<snap>" relative to the dir, the handle opens on a
-fresh mount, also after .snap was decoded first, and nfsd re-exports
-the snapshot across a server remount, all with a clean umount.
-
-Fixes: 570df4e9c23f ("ceph: snapshot nfs re-export")
-Cc: stable@vger.kernel.org
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
+Xiubo Li (2):
+      ceph: return the existing snapdir alias from lookup and atomic_open
+      ceph: keep the snapdir component when building a path from a disconnected snapdir
+
+ fs/ceph/dir.c        | 10 +++++++++-
+ fs/ceph/file.c       | 13 ++++++++++---
  fs/ceph/mds_client.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ 3 files changed, 34 insertions(+), 5 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261214-ceph-snapdir-reconnect-2b6ce8adef1e
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 1f63ef0736de..d023ddab25b5 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -3055,8 +3055,22 @@ char *ceph_mdsc_build_path(struct ceph_mds_client *mdsc, struct dentry *dentry,
- 		cur = parent;
- 
- 		/* Are we at the root? */
--		if (IS_ROOT(cur))
-+		if (IS_ROOT(cur)) {
-+			/*
-+			 * A disconnected snapdir dentry (from
-+			 * ceph_get_parent() during an NFS or
-+			 * open_by_handle_at() reconnect) is the root of its
-+			 * tree.  It has the same ino as its directory, so
-+			 * the path below it must still start with the empty
-+			 * component that names the snapdir, as it does when
-+			 * the snapdir is connected.
-+			 */
-+			inode = d_inode(cur);
-+			if (for_wire && cur != dentry && inode &&
-+			    ceph_snap(inode) == CEPH_SNAPDIR && --pos >= 0)
-+				path[pos] = '/';
- 			break;
-+		}
- 
- 		/* Are we out of buffer? */
- 		if (--pos < 0)
-
--- 
-2.53.0
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
 
