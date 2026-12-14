@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254261;
-	b=TN0IL9djvGUbED/XuD2zO0YCySrdoY5Tp+yCVksEo6gxwKBFMFzSlSMc33uKM/P8n4Un
-	 HakNpjTRav0n2RuZflSsHUIw3QGzRAZkFSwh8mexjAfeDWby1AGTm+pCv8UZKta80V3Dm
-	 k2I6vcwT0S+WZ0wkvd9ChivxYUuYWZOaybm+CcwwmwCjYXm3365wfL8+2OZKQP4WpsRBe
-	 T3sx1KpZPVyA9JNLI2VzZvlwkXxMTu9+CIUWRqxx1pmocnSMQPqJRhZNUqOODU6xXML4F
-	 ys7D7wIuEJUSjPMQJtz7OcThgucutKnwJc2PCj3ens9r8nf2K8ZS+dg0X+YqCURGvzA==
+	t=1797254282;
+	b=K8maaUonFbfggSw9zn18enWlJ9zjZzrxWwOX6TZX+8+hiBOM3sciJgL1+hHKTNf8dLrt
+	 GLIOMYSsrUuTzllR18qTqNzu475BmA/1HMoWhmOb0rmPFOloBY+khx8oD2CLy/WZlbnjK
+	 Zo0lsHTWpfPt+gbtcaOnKgQoN3dVb344MD4TcX3DLmfDpX4p3Qil7WZHhcOGp1Ivypcz4
+	 YMe5MW9wJ4KhpL7lG9s/DlramDsnmlc25Xa4h9V/8jvHKiZNePd/hGcCOUs7b4O2Z0Sks
+	 JYw0UGIjTLOMC7A+l7/ZZ998RwABG0g4GXxF68ywCkFINQdEfpYjQSSbGEO6IWuzEag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254261;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sBpsb4pw2e0GZUl8wnJDD0adZGqEDaNE4DDAoO12B7o=;
-	b=gfR63y1LhtGqw6k7svKU66IE8cRyVH7MF8JfDHnbgiJr9Ad4XU+qsLPBxwYsoyU4AN2w
-	 N226VXCsOIHIg8TueIahNzRW86hlLBQq9jL/um3nU2tF7ltTdL2222kFfjRjMikb5rkNw
-	 iUl0rEFCnzj/2GMYbFV7Z3eBJEHFzdxSjnb96pxlnvBMxCZKbEZ21uUp1q/jsGgf9kiCH
-	 +KhNQZhJj91wPon91rX6tS/fwSBtuxNo3mYqLczbdSdZ9ae1YO+/ljZWL+R8teLJndkbU
-	 L8I0Jq0iQJDkIi8Asq+GjuSS5CBmnquP/qcuPj25WTlvkOk4XFKcY0xegsD2i5HcLEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254282;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jXHgEjWymTbV4CmiYx4b8giT+QKWzNkxId7HpwM/510=;
+	b=AfE2cM0T88gMHroeV/sRYd6KKmFyk74fVWFMUdP2b1/b1dlYpGYk+Mo/xJogXIH+hOfb
+	 QHF44qi0OipiZN15xc42Cerub03HWbuMHyn0F5/OWZ/bg5eaARRG/Lv6VmWwh75pi0U23
+	 dlHt2wJYAP90qwFnbLdtkwemg9Zj2TUCgpEW2CtDwUYGAFe6CqDCIldkXFdN9xLKK3S+j
+	 DW5m9YH1mT9bjhDF+8IoMrffeGcG9X9aXvNJgKwpCu14D48N+xqckjB1TsI6DtOeQvybo
+	 LgEBJCr+s8hwjC9iualFJBmKy683vCP+HRNssmUQK1/1dkmqjbYIK3qxskfi61/p62w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a9Jyb/d/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kOssdeQD;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1BD606A68E;
-	Mon, 14 Dec 2026 13:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A3F606A31D;
+	Mon, 14 Dec 2026 13:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84A3F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9Jyb/d/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97B81F01565;
-	Mon, 14 Dec 2026 13:17:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797254261;
-	bh=sBpsb4pw2e0GZUl8wnJDD0adZGqEDaNE4DDAoO12B7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a9Jyb/d/gkMxjtapIz/4P3Xu9s7Hh2vyxLH0umtjfPckuLvlDJMyWNpZOyZZo4JQx
-	 KLV3lMydY9Pcf6tzwcgy/Og0i+LA2yMZcMTyUW/+dUDt9tOze1QzRBqk3c4pkOXLDV
-	 tQpxNZNCarn9ocovfopn1jDJWaZLaJzSiGCAMfEIzNTClNl+WcREjs74A/T8+3K4JL
-	 0UyBeB72L9Gu4eANhz3coYV27KTGMfnVhUfkz0hmEURFBd1in/+rpYDoudDQviQj9Y
-	 Bk/c/kvZ4eO1f6VGxLHrxJbJYk17zvkRvH0zDS3pVBtgXXo8amd8CmyUMmSwp9B+Iq
-	 z1AL8NBX2HsWA==
-Date: Mon, 14 Dec 2026 14:17:35 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	hch@infradead.org, djwong@kernel.org, hemanth.selam@gmail.com,
-	shinsj4653@gmail.com,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kOssdeQD
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797254274; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=jXHgEjWymTbV4CmiYx4b8giT+QKWzNkxId7HpwM/510=;
+	b=kOssdeQDCefnE2WJW3841uVwq16xMfy7ZKn+yE3KfgS1dm8Fsa7pWifAixy6JzvjO0B3pLR/kv+R2Z0J7FcQwRxbvqL/lmjF63Z7lmOjHbrEC0IcvwDJFmmo3CYjk2sgpKrQRc9Kan20UumxYJK3pfyvHj380wDxRIIY57ZmrrU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04822898|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00387515-0.000198205-0.995927;FP=12415970336949492293|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNfrtDg_1797254271;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kNfrtDg_1797254271 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 21:17:54 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: miquel.raynal@bootlin.com
+Cc: richard@nod.at,
+	vigneshr@ti.com,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v4 RESEND] xfs: fix slab-use-after-free in
- xrep_newbt_free()
-Message-ID: <ax_sb3Jbvx6vjlpa@cronus.toxiclabs.cc>
-References: <179725308284.18692.16181336781417994929@gmail.com>
+Subject: [PATCH 1/2] mtd: rawnand: diskonchip: size inftl parts[] for the worst-case partition count
+Date: Mon, 14 Dec 2026 21:17:45 +0800
+Message-ID: <20261214131746.53932-2-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214131746.53932-1-fangxy@xiaopeng.com>
+References: <20261214131746.53932-1-fangxy@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,62 +64,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179725308284.18692.16181336781417994929@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 08:58:02PM +0800, Zheng Shuhao wrote:
-> Hi,
+inftl_scan_bbt() declares struct mtd_partition parts[5] on its stack
+and passes it to inftl_partscan().  The callee writes parts[numparts]
+from three sites: an IPL entry when show_firmware_partition is set,
+up to four BDK/BDTL entries from the i < 4 loop, and one Remainder
+entry after the loop -- a worst case of 6.  The tail entry writes
+past the caller's array.
 
-For the next patches, don't write the commit message as if you were
-writing an email. This goes into the commit log.
+Enlarge parts[] to 6.  The overflow is reachable only when
+show_firmware_partition != 0, so the default path is unchanged;
+memset(parts, 0, sizeof(parts)) at the call site scales with the
+array automatically.
 
-I'll get rid of this during commit, so no need to re-send. This is just
-for the next patches
+Fixes: 1a78ff6b4114 ("[MTD] Fixups for the DiskOnChip 2001 Millennium driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Base: mainline v7.4-rc5; inftl_partscan() unchanged since
+1a78ff6b4114 added show_firmware_partition.
 
-> 
-> A failed deferred operation can shut down the filesystem and free
-> deferred items referenced by autoreaps. During repair unwind,
-> xrep_newbt_free() can then call xfs_alloc_commit_autoreap() on a stale
-> pointer from the junkit cleanup path, causing a slab-use-after-free.
-> 
-> Transaction teardown cancels any remaining deferred items, so remove the
-> autoreap commit from the junkit cleanup path.
-> 
-> Fixes: 6bb9ea8ecd2c ("xfs: log EFIs for all btree blocks being used to stage a btree")
-> Suggested-by: Christoph Hellwig <hch@infradead.org>
-> Reported-by: syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=e7f24354da9f7915bc54
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Christoph Hellwig <hch@lst.de>
-> Signed-off-by: Zheng Shuhao <viennaoffh@gmail.com>
-> 
-> ---
-> v4:
-> - Resend the same fix with the missing context line restored; the
->   previous v4 email contained a malformed hunk and did not apply.
-> 
->  fs/xfs/scrub/newbt.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/fs/xfs/scrub/newbt.c b/fs/xfs/scrub/newbt.c
-> index 584076b2a6eed..d7de07296edfa 100644
-> --- a/fs/xfs/scrub/newbt.c
-> +++ b/fs/xfs/scrub/newbt.c
-> @@ -514,12 +514,11 @@ xrep_newbt_free(
->  
->  junkit:
->  	/*
->  	 * If we still have reservations attached to @newbt, cleanup must have
-> -	 * failed and the filesystem is about to go down.  Clean up the incore
-> -	 * reservations and try to commit to freeing the space we used.
-> +	 * failed and the filesystem is about to go down.  Clean up the incore
-> +	 * reservations; transaction teardown cancels any remaining items.
->  	 */
->  	list_for_each_entry_safe(resv, n, &xnr->resv_list, list) {
-> -		xfs_alloc_commit_autoreap(sc->tp, &resv->autoreap);
->  		list_del(&resv->list);
->  		xfs_perag_put(resv->pag);
->  		kfree(resv);
-> -- 
-> 2.43.0
+Boundary: one IPL entry (only at i == 0) + up to four BDK/BDTL
+writes from the i < 4 loop + one Remainder = 6.  New size matches
+the maximum.
+
+Testing: compile-tested against v7.4-rc5 with MTD_DOC2001.  No
+DiskOnChip Millennium board for a runtime reproducer.
+---
+ drivers/mtd/nand/raw/diskonchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/nand/raw/diskonchip.c b/drivers/mtd/nand/raw/diskonchip.c
+index 540b6baf8..361e12627 100644
+--- a/drivers/mtd/nand/raw/diskonchip.c
++++ b/drivers/mtd/nand/raw/diskonchip.c
+@@ -1167,7 +1167,7 @@ static int __init inftl_scan_bbt(struct mtd_info *mtd)
+ 	int ret, numparts;
+ 	struct nand_chip *this = mtd_to_nand(mtd);
+ 	struct doc_priv *doc = nand_get_controller_data(this);
+-	struct mtd_partition parts[5];
++	struct mtd_partition parts[6];
+ 
+ 	if (nanddev_ntargets(&this->base) > doc->chips_per_floor) {
+ 		pr_err("Multi-floor INFTL devices not yet supported.\n");
+-- 
+2.50.1 (Apple Git-155)
+
