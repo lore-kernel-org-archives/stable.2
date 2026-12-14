@@ -1,59 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267587;
-	b=iUZBaaTrnp12wFxaP5loHN2O0ImMikg4cZjLuL4HXhdU1WlDXISHCs/1G94Zs+j/jPhK
-	 RMV3zPfNdt5+AM7JclUvD6YTyysefKtUm9JrFUHRLuUEx8OgVHbKVmRSYbJ7ZHnHY3uGq
-	 UJPomFV/uZYWGpdjdLYQ0ebgTRQAYkK992ge9KObFW7p+RWnVN71OuqAcCRI9+DutokFv
-	 /y0huRYfmwL8S5hK8T0LKyDpqwETyizcZZfLh2ricAapx4890tz97B4EkI0rSjUG+iVQb
-	 A/hvuzAkmkhRR9F4kRRUstf8YrVXc9p/m0i9CY9TDcBTCTRJ5Ir2ZKHNLJVXDyMh+ig==
+	t=1797267592;
+	b=hZihILyLczoqq6u1SzIzG6P+oDqXHI1ZMXz/d2otXEpJDKP28qS4HASgqhBWnnSzG03v
+	 1xXSpEpzT9AdwvRWp3I3yRkAW3q90Ozoc3mJmLfLmvIfrSb+DVOXUwXSGfDL6xB9JZ7Pe
+	 7la5zBS4EJK1vMg/FPLjl1BWhrI6RSiIIpYRuDbXaCYxEMpTB4ZhKjYFDpmEmg1P1bym5
+	 H6snDQQ4VTgecOTjxQiYhQeTVEvmvD3jXwk3FFtkgYJfeFD4VjC6+OIR+VLYshrVoTF6Y
+	 8YUqBHzXYAn7PUSoIgr45cSLM6b6n0aSZHGp91i9gkPArlY34IhW7pT9W9R35WPIo5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267592;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=oNfcR6o/ibVysoiIdPwru0cEXLCWlp84C8B3NpzW0gQ=;
-	b=mwJroOlTF34Uiuq1BpLT2B5wjvBTqG5EsBmtu/uKMZpHLYCd9yMEvcVR9ju/TEkwbYSH
-	 Jpj5u+HC+ibTNbHRtYyKlLoYxBbFlps3wDeIftazIPpw6ambMRw21XzhhSfoVsOV8lyyz
-	 ryWtXPLJ6lWNHJAkPdcvLOLxVop3/r9LIKQmKdC/06ywJwringBseviuMIlmUnmAfubCM
-	 c3IsoZ15hO7oAnCwZp8ladULhl+bDgKJsbaFbKkZ1VupADfM0v8Oe4/g7FAaPYxJgYvWE
-	 Rp7wTv5gbN//Jh6R2VjBEbpblu4zQWtpTcWrrqlldv8FJaciDKQDn4po0okOXKUpfuw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fI9v295sZ5wHD5jE1lnNDQ4TVAfYsi1w0uIP3jUFddA=;
+	b=mNfajuJhtt0yrQeAP4BisPm8Lbyk5JVf+QiqkWyqztE1v2doyJupUwqVot0v27h07dF3
+	 DWfRk+0Z69X1WHkJesimPLtQHo9kjMJtXOJL+PXrsifvD6kykDMOzQB5pco/Eepzjl2Ad
+	 jiYYqyCofDzx35JXVMigvZpOZDzvnHnG47yDqpjWoyDbsBfsFcPsMdYBb8hpejxjkMlJQ
+	 3QXd1LrJOqUlUPe/Zp8WgJFHgX4YqicJDRmcpPiupgFXkutJMhu171THYr9RUqu8MhBX0
+	 DgsaAHbf/ouocdBpeGKQX4UbJoAqzdA19dopYGPLGyOw1Dzbd9gS1KgI6FIJgNV1xlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VNeE4fOW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqeQbECZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DC0606A327;
-	Mon, 14 Dec 2026 16:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88293606A31D;
+	Mon, 14 Dec 2026 16:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VNeE4fOW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA9F1F00936;
-	Mon, 14 Dec 2026 16:59:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqeQbECZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33641F00936;
+	Mon, 14 Dec 2026 16:59:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267586;
-	bh=oNfcR6o/ibVysoiIdPwru0cEXLCWlp84C8B3NpzW0gQ=;
+	s=korg; t=1797267592;
+	bh=fI9v295sZ5wHD5jE1lnNDQ4TVAfYsi1w0uIP3jUFddA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VNeE4fOWtc+JTzEu/I/gZDjVZ6Kw3HCeShbt1Jpvb4sp0noZFl2rIfhWyqqQPmFpQ
-	 ghXWLazx5tskuhO53msAn69M63CH6t7gPlsKKvD+n5g4YJXEiRk+n8zAh+StWuTZKE
-	 2RQ3oG48KMrZy2yZmuSSOOv1CAP9Vf7sPCoWqj3c=
-Date: Mon, 14 Dec 2026 17:47:19 +0100
+	b=OqeQbECZLvlCCgZr4uwTGqNsBaHken1Y9j/Rql+Xehco5EQML29WMyJ76kxPZ50hx
+	 CRjrhPLJPM/ZG2nlOeAw6LQmvxf/EAxjXBy4DZImepVLxckgGw5F9beGH5oREp2drV
+	 n2Sh7E+MFpwsiNpsbIeqerR+S4V25YdqUpUTR+W4=
+Date: Mon, 14 Dec 2026 17:50:40 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Raul E Rangel <rrangel@chromium.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-Message-ID: <2026121411-guru-parted-a57f@gregkh>
-References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
- <2026120446-unmanaged-divinely-cd16@gregkh>
- <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
- <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+To: anubhav.gupta@rubrik.com
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] serial: 8250: always disable IRQ during UART_BUG_TXEN
+ startup test
+Message-ID: <2026121419-emphasis-abreast-807b@gregkh>
+References: <20261211-fix-uart-bug-txen-race-v2-1-eec0cfa10ef6@rubrik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,67 +55,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+In-Reply-To: <20261211-fix-uart-bug-txen-race-v2-1-eec0cfa10ef6@rubrik.com>
 
-On Mon, Dec 07, 2026 at 11:23:54AM -0700, James Hilliard wrote:
-> On Fri, Dec 4, 2026 at 1:12 PM James Hilliard <james.hilliard1@gmail.com> wrote:
-> >
-> > On Fri, Dec 4, 2026 at 3:07 AM Greg Kroah-Hartman
-> > <gregkh@linuxfoundation.org> wrote:
-> > >
-> > > <snip>
-> > >
-> > > Wait, why are you sending multiple patches for 8250 that are NOT in a
-> > > series?  What order are you expecting me to apply these in?
-> >
-> > I posted them separately because the two series that build on them
-> > need different fixes. These independent patches actually do not
-> > depend on each other and can be applied in any order.
-> >
-> > The series that depend on them however do require their listed
-> > dependencies to be applied first.
-> >
-> > >
-> > > Here's how they look in my mbox:
-> > >
-> > >    1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
-> > >    6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release the transmit PM reference on shutdown
-> > >    8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calculate TX length before preparing DMA flow control
-> > >   10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account for partial receive DMA delivery to TTY
-> > >   12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check DMA channel configuration errors
-> > >   13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a closing port
-> > >   15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear RX trigger callbacks when removing a port
-> > >   18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: preserve BUSY-safe fractional divisor programming
-> > >
-> > > What's the odds that's the correct order?  (hint, not likely....)
-> >
-> > The order in your mbox works. I checked the posted patches against
-> > tty-next, and any order gives the same result. It's the two later
-> > series that need some of these fixes first: DMA cancellation [0] uses
-> > six of them, and H616/A523 [1] uses the DW divisor and RX trigger
-> > callback fixes.
-> >
-> > [0] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com/
-> > [1] https://lore.kernel.org/r/20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com/
-> >
-> > > Please send these as patch series.  Think about the reciever of your
-> > > patches please.
-> >
-> > I didn't think the individual patches needed an ordering note, since
-> > none of the eight conflicts with or depends on another.
-> >
-> > In general when I'm sending patches where there are dependencies
-> > or ordering requirements those will appear in the b4 metadata as
-> > prerequisites and/or in a cover letter or patch notes.
-> >
-> > I didn't put the 8 patches in a series because I didn't want to imply
-> > that they depended on each other or imply that they needed to be
-> > reviewed/applied together or in a specific order.
+On Fri, Dec 11, 2026 at 04:50:30AM +0000, Anubhav Gupta via B4 Relay wrote:
+> From: Anubhav Gupta <anubhav.gupta@rubrik.com>
 > 
-> Let me know if you still want me to combine these into a series even
-> though they should apply just fine in any order individually.
+> Commit 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A ports need a
+> helping hand") added the UART_BUG_TXEN startup self-test at a point
+> where port->irq is already registered and enabled. Commit 24b98e8664e1
+> ("serial: 8250: always disable IRQ during THRE test") later added
+> unconditional disable_irq(port->irq) / enable_irq() around
+> serial8250_THRE_test() because the live interrupt handler races with
+> the test's UART_IIR reads on SMP systems.
+> 
+> However, the second startup self-test immediately below it --
+> serial8250_iir_txen_test(), called from serial8250_initialize() --
+> toggles UART_IER_THRI and reads UART_IIR in the exact same way without
+> disabling port->irq:
+> 
+> 	serial_port_out(port, UART_IER, UART_IER_THRI);
+> 	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
+> 	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
+> 	serial_port_out(port, UART_IER, 0);
+> 
+> guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
+> calling open(), while serial8250_default_handle_irq() on the IRQ-owning
+> CPU reads UART_IIR before acquiring port->lock:
+> 
+> 	iir = serial_port_in(port, UART_IIR);
+> 	ret = serial8250_handle_irq(port, iir);
+> 
+> When open() runs on a CPU other than the IRQ owner, enabling
+> UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
+> IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
+> before the startup CPU reads UART_IIR, that read clears the pending
+> THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
+> UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
+> up->bugs |= UART_BUG_TXEN while the port remains open (for /dev/console,
+> the remainder of the boot).
+> 
+> While spurious UART_BUG_THRE merely arms a backup timer, spurious
+> UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
+> AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
+> UART_IIR is read (1,039 / 100,000 [1.04%] guaranteed write-first bursts;
+> 1,872 / 300,000 across all UART_BUG_TXEN test arms, 100% with internal
+> IIR=0xc2 pending, vs. 0 / 150,000 in normal read-first mode) leaves the
+> edge-triggered eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3
+> and blocking PID 1 once the 4 KB console xmit buffer fills.
+> 
+> Empirical hardware verification on Supermicro X11DPT-B / AST2500:
+>   - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
+>   - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
+>   - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
+>   - Full OS reboots (unpatched, normal mode):       0 /  6,026 hangs
+>   - Full OS reboots (UART_BUG_TXEN, nat + forced): 79 /    136 hangs
+>   - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
+>     and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
+> 
+> Guard the scoped_guard(uart_port_lock_irqsave, port) block in
+> serial8250_initialize() with disable_irq(port->irq) / enable_irq() when
+> port->irq is non-zero (since serial8250_initialize() also runs for
+> polled ports with port->irq == 0), matching serial8250_THRE_test() in
+> sleepable open() context.
 
-Yes, they all need to be in a series.
+This wall of text is unreadable.
+
+Please delete it all and write it from scratch in your own words.
+
+thanks,
+
+greg k-h
