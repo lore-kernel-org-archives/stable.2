@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239282;
-	b=DHXHUPFofEX5+2zriUHv3nNRWFhzAEj8WtEyUFNHPa4B4uwzMvPNSRhenk5R9c/hTBqx
-	 H4Jhxl4jyN1zdcd9lbKsqAAW98CugMa56CeQFHdQVT4BJ8dOpjCTTMkkaAg0i/NFlsukK
-	 7CEnrYYvkK2oib/0IDs4Lh6noiGNFNK2RFEZnfxswzc++g2ijeoBWpYlOCfk2GzKkGuMr
-	 NLViX+pSticmeqhKomAm55BRIVsRtUCrMyZ0cp0m5dn0H5ZS/3QakO1oUk/qMrwM3mcnA
-	 zFKF+PWNmC0ho8m53S1T/ibQQViahXVqoH5xCDUKJepGHLY3ppw11ziUWqL9GDnOO9Q==
+	t=1797239278;
+	b=dOJXZCjC9To3W6U+ZnjkYmgntZKJEw3dlf7zunU+D/4pBQ6ojdlyvPQaApACyABV6oN4
+	 JFO3iI/8m704rmUWOOvLJcpdx2bfVBUvt7B9qhQxQiSBeBJygPQkvrTvyH3pYFdLmBNgn
+	 jYOEkl7h8mTMbGqvu0d9HAgfeCvxtHjXsdsbRFBcLjuTrmLke8ejj63QoA55uh36Zdwnj
+	 byfYlAiyjK0QOZ5D1w/QahkEbp9NLFLc9CtIjz/pa8oiTr8k4jDsARlzZEHy38BXQutQu
+	 dypXhzLO2OGTlmcBesS7vemPXkJZpuPJhFVZhQTyHmQweXd600HjDuG+vtGokzV2OCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GoPdGuByAk5k8Qq96+PClBwALOnnl5F6Co4Bb8tB8jI=;
-	b=bfLAlx3f9aGYbdss3OyqHSFB7HJ5IsudOGhxRFVj0mPr1kIXFDPqyM/vouXpcZTsVvVH
-	 hhZ944uTC6oq05I/ncaAmh5FoLZpSkc/S66t0L/B45NA8j9NmzVRf9OfvcWPRu5umC6SK
-	 ZV7iNMg7Y/gvcgV79FtnrUCjFvwvI6U5O1u0fKT0WoVh9L6MDMWAuqDRPVbWD97qj0w+s
-	 ZzZlUxQWpetdhdOF+sW285mbB6gBT3e4lbnrnLI98P5b6Snh8IBKaDyorzJx/FkfJVTrP
-	 Wvj46AGePQ1kNTGHxZuWWoa/9Yg0YjWhQAwfBini2xup7vuiZssTXmasMutBZiCFwqg==
+	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
+	b=cvfKcy3gREVbQZPHC8A0HDB7NySbPqTUu8RCmDMmNbvdQkPsZAV4dqXi2l/lj2xvDb5h
+	 qmdnEs8JMWhsyK5JYJSzoDJJupqjw8oh86gwmr8cHnZ5rOo7GhHE7IBcwkid5P6pDTZ1q
+	 e3TFNXr7xjKst8ostsrgFPW/jmQFPXZ2f8wJ+oNCIcrCN6tQp3uBXqJ2wT5M4TLbCQ7AK
+	 EKDdcHBH4Qm2m/H+jQFhmNwcFT+MMsqUflz53L3PpRjoC3pFn+Og+GrK2hyX6M0eyjXvt
+	 YGG1Eillg9j/6GyY6HXb3AgjiRFs4qQVgm+oNCNrmEpTiIBSGQDx+Vathe9XCqmiJjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Va1cW2/N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04C8607238D;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1604C606D226;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Va1cW2/N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD8C1F02822;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDrlJCF2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD301F01576;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239282;
-	bh=GoPdGuByAk5k8Qq96+PClBwALOnnl5F6Co4Bb8tB8jI=;
+	s=k20260515; t=1797239278;
+	bh=jHCRQa5NGgDCglvL0Q/xNM9B0MqA9U3fxiqcbKfXCRQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Va1cW2/NwdNyjRPy01VYcdQTRLDmpY6x9rtOniqfQMPSw5q6xC6fU3sO6pEmf6lu/
-	 PZ+alGiZSdbXjL7KKkL+sHglH54DMcRPs11O9FCKTVDgB9EQJ+0ed2RCwjnrdPz/vN
-	 ALgZcqLCgWqpkbaklwKDoNy9qtlEoTa2yOGnEdpEdVauvOqHFsaI6T3UGxlEHjr4JS
-	 GJE+bZyl2/RgqWk9rcqLEST21/mqARCvv1hKu93mqHy6m+8uyEhi8FKiE2SQoKEb3N
-	 K8mVBoAGRZv/MXkXgzLkWAcEO3Y2/ooghr6ufDvtYYK9iMVot0rnVZT0h0x+I1y4/t
-	 Jy1N40bHClINg==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=CDrlJCF2Iwq9xEc19FQoCwoL3g01v/ql9D6r3UElQnysNNsuARIudwJYv0+BzOAJX
+	 ebRYehBubpEE7fS/u/ndp5lLf1/DUnaarVxdOpgChEUKKZl5i+z9ikOKXo0AulptfS
+	 rO51rYFUoBwoL2lZHVYXBs0H3emxcJwGiMdCws125plLHd9fKmeKozoYjoZg84ZHiS
+	 mmzA9cYLyUCowo+euPocp0/p9XuTbnNDF4qc8D3t4SuoJHBT4eLGDr/O5Nf0b9Xu3H
+	 CXV3JiqkRhdmd6i9cHtRjsqO2WH+PknRVgIYL0OADho0wt3uBRZy/3NQVlYKf9g4PE
+	 RMfJhu9NR5Bmg==
+Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, David Vrabel <david.vrabel@csr.com>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	linux-bluetooth@vger.kernel.org
-Subject: Re: [PATCH] Bluetooth: btsdio: set drvdata before hci_register_dev()
-Message-ID: <20261214-umber-wildcat-of-renovation-b0cbe8@quoll>
-References: <20261212073940.3135841-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Christophe Leroy <chleroy@kernel.org>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Kees Cook <kees@kernel.org>
+Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
+ misc_register()
+Message-ID: <20261214-terrific-meerkat-of-downpour-ccc999@quoll>
+References: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,99 +59,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073940.3135841-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150540.3853554-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:39:39 +0800, Yuanfu Xie wrote:
-> btsdio_probe() publishes the HCI device with hci_register_dev()
-> (drivers/bluetooth/btsdio.c:332) before sdio_set_drvdata() stores the
-> driver data on the SDIO function (:338).  As soon as hci_register_dev()
-> adds the device it queues the power_on work item, which calls
-> btsdio_open() -> sdio_claim_irq() and enables SDIO interrupt delivery.
-> If an SDIO interrupt is dispatched in that window, btsdio_interrupt()
-> (btsdio.c:167) reads the driver data with sdio_get_drvdata(), gets
-> NULL, and dereferences it: the first load of data->func in the inlined
-> btsdio_rx_packet() reads offset 8 of a NULL pointer, and the kernel
-> oopses.
+On Sat, 12 Dec 2026 23:05:40 +0800, Yuanfu Xie wrote:
+> fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
+> db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
+> device can be opened while both lists are still zeroed .bss.  The
+> first open runs fsl_hv_open(), whose list_add() on db_list trips the
+> NULL next pointer:
 > 
-> Move sdio_set_drvdata() ahead of hci_register_dev().  Clear it again on
-> the hci_register_dev() failure path, before hci_free_dev(), so that the
-> function does not keep a stale driver-data pointer to the
-> devres-managed btsdio_data after a failed probe.
+>  list_add corruption. next is NULL.
+>  kernel BUG at lib/list_debug.c:27!
+>  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>  Call Trace:
+>   <TASK>
+>   fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
+>   misc_open+0x1a0/0x1f0
+>   chrdev_open+0x159/0x370
+>   do_dentry_open+0x253/0x850
+>   vfs_open+0x5a/0x1b0
+>   path_openat+0x96d/0xe40
+>   do_sys_openat2+0xbe/0x160
+>   __x64_sys_openat+0xd0/0x140
+>   do_syscall_64+0x116/0x5f0
+>   </TASK>
 > 
-> Fixes: ddbaf13e3609 ("[Bluetooth] Add generic driver for Bluetooth SDIO devices")
+> Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
+> list head and faults as well.  Move both INIT_LIST_HEAD() calls before
+> misc_register(); they have no failure path and no other initialization
+> depends on their position.
+> 
+> Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/virt/fsl_hypervisor.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> Trace from a v7.3 KASAN test kernel with an unmodified btsdio module
-> and a virtual SDIO function provided by a test module.  The natural
-> window between the two calls is a few instructions; the test module
-> held the probe thread for 1 s right after hci_register_dev() with a
-> kprobe.  The trace below is from a run in which the natural
-> ksdioirqd/mmc0 SDIO IRQ thread dispatched btsdio_interrupt() inside
-> that window:
+> Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
+> driver was built out of tree from the unmodified v7.3 source, with
+> asm/fsl_hcalls.h supplied as a stub and a test module installing a
+> /hypervisor device tree into of_root; a kretprobe on misc_register()
+> held the load for 1.5 s, and a process on the second CPU opened
+> /dev/fsl-hv in that window:
 > 
->  BUG: KASAN: null-ptr-deref in btsdio_interrupt+0xe3/0x280 [btsdio]
->  Read of size 8 at addr 0000000000000008 by task ksdioirqd/mmc0/86
+> - unmodified driver: list_add corruption and the BUG above, 3/3 runs
+> - with this patch applied: open succeeded, no report, 1/1 run
 > 
->  CPU: 1 UID: 0 PID: 86 Comm: ksdioirqd/mmc0 Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Tainted: [O]=OOT_MODULE
->  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->  Call Trace:
->   <TASK>
->   dump_stack_lvl+0x68/0xa0
->   kasan_report+0x96/0xd0
->   ? btsdio_interrupt+0xe3/0x280 [btsdio]
->   btsdio_interrupt+0xe3/0x280 [btsdio]
->   ? __pfx_btsdio_interrupt+0x10/0x10 [btsdio]
->   ? __pm_runtime_resume+0x61/0xc0
->   ? __mmc_claim_host+0x22d/0x440
->   ? __mmc_claim_host+0x3b1/0x440
->   ? __mmc_claim_host+0x128/0x440
->   process_sdio_pending_irqs+0x1d3/0x300
->   ? __pfx_process_sdio_pending_irqs+0x10/0x10
->   ? __pfx_default_wake_function+0x10/0x10
->   ? lock_release+0xc9/0x290
->   ? __pfx_sdio_irq_thread+0x10/0x10
->   sdio_irq_thread+0x19d/0x300
->   ? __pfx_sdio_irq_thread+0x10/0x10
->   kthread+0x1dc/0x220
->   ? kthread+0xcb/0x220
->   ? __pfx_kthread+0x10/0x10
->   ret_from_fork+0x3ca/0x530
->   ? __pfx_ret_from_fork+0x10/0x10
->   ? __switch_to+0x2c4/0x6c0
->   ? __pfx_kthread+0x10/0x10
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  ==================================================================
->  Disabling lock debugging due to kernel taint
->  BUG: kernel NULL pointer dereference, address: 0000000000000008
->  #PF: supervisor read access in kernel mode
->  #PF: error_code(0x0000) - not-present page
->  PGD a442067 P4D a442067 PUD a63a067 PMD 0
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Tested in a QEMU guest on that kernel: with the unmodified driver this
-> setup produced the report above in 4 of 7 runs; the other 3 runs did
-> not land a dispatch inside the window (one was aborted by an early bug
-> in the test environment before the interrupt was ever enabled; in one
-> the test thread never observed the registered interrupt handler before
-> the probe resumed; in the last one the dispatch was still waiting for
-> the SDIO host lock when the probe resumed).  Three of the four hits
-> were dispatched by the test thread and the fourth (the trace above) by
-> the natural ksdioirqd/mmc0 SDIO IRQ thread.  With this patch applied, the
-> runs whose trigger landed in the window completed without the null
-> deref (one fully clean run; two earlier runs showed only warnings
-> caused by an early bug in the test environment itself).  Both driver
-> builds are warning-free with W=1; checkpatch.pl --strict reports only
-> the missing Signed-off-by, which is added before sending.  Applied on
-> top of b83b037f934e (torvalds/master, 2026-12-08) with git am.
+> The source builds with no warnings before and after the patch (powerpc
+> cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
+> checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
+> unchanged and the patch applies.
 > 
 > A reproducer is available privately on request.
->  drivers/bluetooth/btsdio.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
