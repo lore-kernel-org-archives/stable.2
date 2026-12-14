@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797316369;
-	b=vN26ILMzRfh4y5huadJv5gxf+qXzVDHkyLp7AT2popzVW5EXKjXYcwjoBl9Ed/ofaEUN
-	 iv55tEPW1JJL1RqGe6BRKeh7u0UPnVf26eGR65OPneJIiCHbGy8O5v/sHCgBLe+jC8Dgl
-	 5HadAnueMxlMv7GF9rspQz0F1NrA08VQ+vcrbdaASYex/24nvt9cju6G7iXVlODAHQvFB
-	 DhejBwySCPP5b3cpjPkQWv24ZjyjbRF8B5UYywAt+alxg4PCvV1W4ZvxJuehuD1/HywNa
-	 0iabfHYzxoyn1S3goJ4RgBM3lvd6h5nqIWwT64TSwEi/S+H8t76SwQR9oOqr9UcJ4UA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316369;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/Jdt2H/I797MuXn1HTMpnuUtd8Gy1oDItr5JWti6EQU=;
-	b=Q4TnGAMZF/QO1rCK7xqqbVBX2klFXHgc30eRh2pmXmpF4Jn3WDat+bJSIL3qZgkb16tw
-	 Lsb1/b4007EAsOrLHdHrPL7soWnJFFsHBkymV5clxBrRodPJii9pHRnOi5TUdd4Brov0O
-	 MiePwrw9yOio3tUv/pKr+jf+Lkei+qVQlsIyjkTEAcy0sXXPwdWUVKWsrUgUvYEGtHGzA
-	 A/LvXDaVGbuux19HDEJYobjzn0FXxgQw/jV6L42jYslz2DnA38Zw/B4QXTzTw5cBwHIvF
-	 8MzfuRAOGd/4VzI3NTypYkmVIFrNT/iCAXPQtyo+Xgx7xl2PASo1F5RsAQTAz7r6chw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=W5IoKUZM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797316375;
+	b=jZ0tV9Ji+0VVeKNMO8psfi34ThiaEMA4+/JJIdKDlaJVtgFWwnTaHKK1o8h+rzFpFU9O
+	 k3CnsY7+y9CYm7PHm6j6TBP+h1483dLD55BWXxYDPYmj2wWqavhU2xrauDI+a/luShI5Y
+	 ZOCOrvn1VFvwGAfQE+lwC1VtAtsH0eeY5l3GNNCsxXlDka49MhX1LJNDujKrOPl5meKeE
+	 wM7xsa/0Oh7w2hjn4OGORBXtcws6qzPbgbxLUcLc6+O/DPNawcncqM/TdMj/ThQUrIt64
+	 kcs39DyoQUUZsNeyYzLjPXMo01juxQa88QAieGN5wG1NWoP5JLdZRO2TVGM6fSAtUQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=foYJGsFlFtLRw7JWOqBQsDvF9DiAJhJO/GevubUwqa4=;
+	b=0DlE9YHan0vEqC4rtmLKyITeKVIhiLX3mJsGm4zqt/9L0DTMNzytDYvLrFcS4ZqhbuRk
+	 kdQncFoI/eRQX5njgXOmf9bMwah+tBfbDifdK5EMAqk8h7ZsxnxmO0BUxeoFUSkWa73qs
+	 JW2NrcWzD1SZkXfFdAfj9ffp56+4GfQ4csY95iRfh1SGw/oQkIGXsplC9tOl7dLCBI7NO
+	 9+YFn/v780+xHNX2gccG7lyMQb8wXpSbEMe0F78//pHTR8nBfpkUy1k9v9taGnujZgRNA
+	 s5sm5Xb7yvYu6JfMggYy1ZA3rBrS2xsawOa82YIimAf2XFlNIVpwgqhCFZWeG4gq1bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0N+vEuxc;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC0D606A31D;
-	Tue, 15 Dec 2026 06:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC0D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B918606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B918606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=W5IoKUZM
-Received: from pengutronix.de (p20030102af17cb000aa232f5763dc5d2.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:aa2:32f5:763d:c5d2])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A133120295A;
-	Tue, 15 Dec 2026 07:32:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797316365;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/Jdt2H/I797MuXn1HTMpnuUtd8Gy1oDItr5JWti6EQU=;
-	b=W5IoKUZMHzE/PlL4BZpTx/qbf1+iBb9eIZa/kKMTFHM70Ol5NgItXDxv7kYaIWfvu+L01J
-	MM8zcns4FQsO507TngzqCcv9NY1aWh3XC/fStDeP3rGzYgOdFErbeWKjtmnNFGrM2hQM/1
-	UV23g8HDzFpeaxpk8ejCQYwcluGxVQzLnWJHT2Mf5su+jIZy9LLjNQS7AWlR6gr2EnWA51
-	qaQ5g6FeLbBpwvGQD7zuDinbHqI32GA1p2Wbc8Mseu8KHNcvf+9jf3np6REpLar8XJbKIU
-	mMO4nbmEUSz7McL/DKJGfER8M5NOwkvTMtdaMQjcGpQ6scbazjUJ/CHm37jVTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797316365;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/Jdt2H/I797MuXn1HTMpnuUtd8Gy1oDItr5JWti6EQU=;
-	b=e/C4QiBdGO4ilI7hoZu6dixs86zuHKqRlZHTDOAejxiE358gC1NTpkHT5gVjTIZFOGed4J
-	qDw1a7a3R8gK1zLhmDrnqheLu4kdrG5bWDdC5dYNH76yeHEyQP7qfSHeUAI5RWy+9lvqg1
-	SLmldDRthPNYlizWe3Ak9B/Y//P9o40eSR5vSn2EYELJYXCegAeHBa2jse9LrtCyGHr7pv
-	ih5PZmdSS9GF2IBoKio40Ta1VWAZMdHPaLx4Cqt3duocRft1eNraamnWEPwIBBW8IZphuh
-	hcBcF1U4gFROwGGNAvmOq90Ryyu0UH/u2xGLoxbwHiS3ovyjx20tFV3BycU/iA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797316365; a=rsa-sha256;
-	cv=none;
-	b=EvcBvMxpgDSM5igJrVIg9Hy4SbrB7toemC/z3HgLmUg/NUcxVAfHnmfC+3M5X/yX0rTKNF
-	A7NWwJE+b+NUnG31xsajfaI2kK3KANh13dgKWKZu5wIL8btBKAKBMNaXDddLqeKNBtCc7R
-	lHzhXOrNw+1qwEYFMRZdMq5M1jCnvtvrImpJHZHX0R4cWdeKA3DH+RPC36PNeEwYA5+m8+
-	jfHLdF94FNPFuta8osDLUCo7NUR8rfD+fcQOu0CkEb9Q8yZH1eT7TgVfgMDwuF0jba3JtE
-	RBY6UMpMufpPB02T8AHJZ9ZgxX4t3huSj2+8il7zCQlvgrrN9E+j95mFgTJm5A==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH can-next v5 0/8] gs_usb: fixes part2
-Date: Tue, 15 Dec 2026 07:32:30 +0100
-Message-Id: <20261215-b4-gs_usb-fixes-part2-v5-0-17f566434baa@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0N+vEuxc
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-89d6bd67045so204344b3a.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 22:32:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797316375; x=1797921175; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=foYJGsFlFtLRw7JWOqBQsDvF9DiAJhJO/GevubUwqa4=;
+        b=0N+vEuxcdxgc1nW+5UMuXjH3fZ10cBC16wCHSxYlGrBhAFe+9PuvCagWuEGg9jxvAE
+         VG/+ti3IxCZxfkLRxwnhjU9SfwhwFtha5jR5HD/D6/5XSUXEY9Eu0Rkq3XtMtHtB7ZxO
+         xP54MFv+Vbc8Obx8mU1m6fGYS2kbMQWUueQ3InR9mMlTuLtsc/fgWeKov3KKtUSzg5Yr
+         Tvpsy0hVQuUVixHUagz+Jbp1+NM5No5+wySmayX3v4i1Z7eIBj0/azFyp6MSlfHQ3VNb
+         WpEqnZ4tDsw6LnS5SQyamPHX36gRzB6MSl+LMKBrW/42Ii4QZQg5wg8K8qymbCw9USxU
+         +m9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797316375; x=1797921175;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=foYJGsFlFtLRw7JWOqBQsDvF9DiAJhJO/GevubUwqa4=;
+        b=hr4A+Gip7at81Rr6AUXLlKon9w4Lo7c1uYRop5ZnEwiEY2FDXhpegmCm1dRLoyJGw6
+         TPj/cf7fRHFOhOIT/QXxHbZxkILvfpT7f3ywqzKmdKl5IdwXsCoSOPYiWK5aNHVlL9UP
+         w9v0nCkdcthTxWoIt1AJDcI36zXo0HnhSTnMW3PLqEnhIZHxFp8hhkEnmDDzgp6jtUsF
+         DTQVnKYJrbtz8Ky2kTzrgFcfIbzEPmKDzHEjC63i2J4M7uf7A78DrLkH60lqFwVs3yne
+         QcbHrJLM/d8zxcaoGLdZM2PqZq4V9Z+SbQxsOnZK9rweLgZbwD1vIgzajksmN3woUU0B
+         0xAA==
+X-Forwarded-Encrypted: i=1; AL+hErHPciaDgrZieTOvVXtZvFFRhA8HCZE1HX2Ac0j/3zGAlUY17nOg4/63bQU8imhPv3P3klDxuAM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpL7Txhq0DtBSX01qMowKqGcX6ph6At2u6nubgB2X137TyQFVq
+	rgbWKxzUPPubhtNOcCStfC1KZyS1myNzcZSRKmcw8DYW9FzvFTSMiDpCNzl9E3r3
+X-Gm-Gg: AZFdTZe4/kJrIUXgTD4AZSHQEYwyOW0IORhYdOTZK3UmSEP5eBTCZa1FIM1mH7PJ7zU
+	WCnUPuemvfVxILRnUDHsvpPS0buc3EyhTgeAQy9dD8tiVkxlSKTsPPMWeWeNc71DFipyJ8yocMs
+	yWNH5K9G5DE6BgGiKgSCgR1un84DtzzPinjIqV9lWDFRC/PgSmGWGVZM3hQj6ShXfIY/rCG6qTn
+	VFN2C08gNl92v9Tcp5j1vWB6+pQaxpBhYYUuaGEGnorGF+oG1Xvk4fXPyuiAdQCp6jHmKJtiqXq
+	fdwTCpsoHQmK1CjQdvDzmTqMQuWc8Wss7sslYUTnrMbEoDUhvP4j38fcrV494uCxLCO5eyiMqTy
+	LuCQ5ylovfbTx65Y9CITM5pHDdJLz2tSei6GHlTevzAk5PLPkSXJwRYI+leoLk1ZfEC0q1ZJwi5
+	Wn58wS+Y/hjxPEWY0hIBkMm8igC5FTLeuCZqxEPNlLgBilbwbBp+d8ytHVDyBiFmoYg5Ir7iaqo
+	lIx5dGgOy+C7u9j4KX+gSQKBjTuKEpu+CSAaXUqOlZs8bpJNazMt0bp45HdYVg9D85YrXzTpIKF
+	uqpTcCtStD6/IwqTPqEpvAdp/ylRiDoY6q80ORZW8pO21GTW
+X-Received: by 2002:a05:6a00:140a:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8ef3d340889mr836195b3a.31.1797316374550;
+        Mon, 14 Dec 2026 22:32:54 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b5ac1sm832703b3a.42.2026.12.14.22.32.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 22:32:53 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Andrew Morton <akpm@linux-foundation.org>, Donet Tom <donettom@linux.ibm.com>, Nicholas Piggin <npiggin@gmail.com>, Muchun Song <muchun.song@linux.dev>, "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] powerpc/mm/radix: map only the requested vmemmap range with base pages
+In-Reply-To: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
+Date: Mon, 14 Dec 2026 10:09:32 +0530
+Message-ID: <mrq8tr0b.ritesh.list@gmail.com>
+References: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,97 +92,91 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43PTU7DMBAF4KtEXmPwb2i64h4IoXE8SY0UJ7WdK
- KjK3XFNF5VoJJaj8fv85kIiBoeRHKsLCbi46EafB/1UkfYEvkfqbJ6JYKLmXDJqFO3j5xwN7dy
- KkU4QkqCa2U7pRjas5SRnp4BlnaPvpAVPPa6JfPxu4my+sE1X9vY24HnOX6dbwEBE2o7D4NKx8
- phK+mUA5wtxcjGN4bt0XnhJlHqCve7UWzhl1CpeWwkmdxVvE/p+TmH0bn22WNhF3FOHPUpk6oA
- gwFipGtAPKXlHcbVHyUzxg1KAxhpp4SGl/kWp64Ed1xptbU1j/lDbtv0AtB1HXe0BAAA=
-X-Change-ID: 20261130-b4-gs_usb-fixes-part2-50df459390c1
-To: Vincent Mailhol <mailhol@kernel.org>, 
- Maximilian Schneider <max@schneidersoft.net>, 
- Wolfgang Grandegger <wg@grandegger.com>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, kernel test robot <lkp@intel.com>, 
- Dan Carpenter <error27@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3001; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=9lPgRg1D0NAlE4gozvPPw3BxN1vYUsqi1mt30f/dp4k=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWuM8okPsj8PIDPf/ZKUKKzSH2O2fvl4u53+G6IKvh4
- sZlf2vbO0pZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjCRlecZGd5O9wtTvKFWLzLn
- wPVj/R57m3y/K7lOVjvoppvAXSx54zQjw8fKysVn5LNv6ZlPntmbq79xww2FjxGH44/tDWDa5nr
- VkRkA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-Hello,
+Andrew Morton <akpm@linux-foundation.org> writes:
 
-As part of the integration into the mainline branch, the existing "gs_usb:
-fixes" series was split into two parts when moving from version 10 to 11.
+> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
+> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
+> vmemmap allocation fail, and kept failing after the fsdax namespace was
+> destroyed:
+>
+>   WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+>
+> If the PMD_SIZE allocation for a vmemmap block fails,
+> radix__vmemmap_populate() falls back to base pages, starting from the
+> PMD-aligned address rather than start.  That maps vmemmap pages outside
+> the requested range.  A later hotplug overlapping that PMD finds PTEs
+> already present and hits the WARN.  The device DAX namespace then fails to
+> probe.  Skip addresses below start in the base page loop.
+>
+> The rounding came with f5164797284d, before "mm: Generalize HVO vmemmap
+> population", which makes the left-over entries fatal.
+>
+> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start alignment")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: Donet Tom <donettom@linux.ibm.com>
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+> Cc: <stable@vger.kernel.org>
+>
+>  arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
+>  1 file changed, 9 insertions(+)
+>
+> --- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages
+> +++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+> @@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(un
+>  	pmd_t *pmd;
+>  	pte_t *pte;
+>  	unsigned long pfn = page_to_pfn((struct page *)start);
+> +	unsigned long base_start = ALIGN_DOWN(start, PAGE_SIZE);
+>  
+>  	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+>  		return vmemmap_populate_hugepages(start, end, node, NULL);
+> @@ -1149,6 +1150,14 @@ int __meminit radix__vmemmap_populate(un
+>  		}
+>  base_mapping:
+>  		/*
+> +		 * Base pages below the requested range would map the
+> +		 * vmemmap of other sections and would never be freed.
+> +		 */
+> +		if (addr < base_start) {
+> +			next = base_start;
+> +			continue;
+> +		}
 
-This series contains the patches that did not make it into version 11; they
-are fixes for issues discovered by sashiko.
+Agreed with Sashiko review comment that, if we continue from here then
+this can cause a bug on older kernels like v7.3. If next time the allocation
+succeeds in vmemmap_alloc_block_buf(PMD_SIZE,...), then
+vmemmap_set_pmd() can hit a
+bug due to:
+  	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
 
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
-Changes in v5:
-- patch #6: if interface is not ready only increment drop counter for RX'ed
-  CAN frames (sashiko)
-- Link to v4: https://patch.msgid.link/20261214-b4-gs_usb-fixes-part2-v4-0-df155ed6db9b@pengutronix.de
+Instead, I think we should do the following:
 
-Changes in v4:
-- reordered patches
-- patch #4: directly resubmit URB (sashiko)
-- patch #5: directly resubmit URB (sashiko)
-- patch #6: add missing return NULL if interface is not ready (sahsiko)
-- patch #6: directly resubmit URB (sashiko)
-- patch #7: directly resubmit URB (sashiko)
-- Link to v3: https://patch.msgid.link/20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da@pengutronix.de
+ base_mapping:
++               /*
++                * Base pages below the requested range would map the
++                * vmemmap of other sections and would never be freed,
++                * so start at the requested range.
++                */
++               if (addr < base_start)
++                       addr = base_start;
++
 
-Changes in v3:
-- reordered patches
-- patch #2: add fixes tag (sashiko)
-- patch #3: explain why no fixes tag required (sashiko)
-- patch #5: increase stats if interface not read, in case of error check
-  overflow first
-- patch #6: in case of error check overflow first
-- patch #7: rephrase patch description
-- patch #8: don't drop CAN Error frames with wrong DLC (sashiko)
-- Link to v2: https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-0-8ea2abd349a5@pengutronix.de
+Sorry, I missed it earlier since I was focussing on non alloc failure
+path and also on upstream vmemmap_set_pmd() is removed. However Sashiko
+noticed that this could hit a bug on the older kernels, where we still
+have that aligned check.
 
-Changes in v2:
-- patch #1: new
-- patch #7: gs_update_state(): remove unused parameter data_length
-  (sashiko)
-- patch #7: gs_usb_host_frame_header_valid(): fix typo in error message
-  (sashiko)
-- Link to v1: https://patch.msgid.link/20261207-b4-gs_usb-fixes-part2-v1-0-d416d3ab50d2@pengutronix.de
+> +		/*
+>  		 * Not able allocate higher order memory to back memmap
+>  		 * or we found a pointer to pte page. Allocate base page
+>  		 * size vmemmap
+> _
 
-Changes in v1:
-- Link to previous series: https://patch.msgid.link/20261122-gs_usb-fixes-v10-0-7c165c35d04a@pengutronix.de
-
----
-Marc Kleine-Budde (8):
-      can: gs_usb: gs_usb_probe(): fix return value check of gs_make_candev()
-      can: gs_usb: detach all interfaces if usb_submit_urb() fails with -ENODEV
-      can: gs_usb: gs_can_start_xmit(): mask invalid parts of CAN ID before sending
-      can: gs_usb: gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
-      can: gs_usb: gs_usb_host_frame_header_valid(): move gs_host_frame_header::echo_id checks here
-      can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can
-      can: gs_usb: gs_usb_get_rx_data_length(): new function decode the RX'ed data length
-      can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-
- drivers/net/can/usb/gs_usb.c | 233 +++++++++++++++++++++++++++++++------------
- 1 file changed, 168 insertions(+), 65 deletions(-)
----
-base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
-change-id: 20261130-b4-gs_usb-fixes-part2-50df459390c1
-
-Best regards,
---  
-Marc Kleine-Budde <mkl@pengutronix.de>
-
+-ritesh
