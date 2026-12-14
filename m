@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797235942;
-	b=KsyWJD0Xb5P724AtyWT56FXLpzHdyq0QPIhzq8L1PNy2DyqKCBaBFWmukSMJr2cA/V3u
-	 rfCOMRUrWauENaZdbVrc///zJ7dMvQI0LQZEw593LJf9CCNu9LcNWVELoZbaOKCEauygR
-	 fODqqJM68NvBk4h3jnYhKvYTO4jlLgDXCtxk/NbffaCzzA3aanxXuSc1j6Mu2aslHZOYD
-	 l+EphycNaZpr54KYifi6QbNJolJ9+Webr77cByrSN/ySaFYDT7D2bnYfR3p85E9HEaRPp
-	 qRD3DYrjB/MYc6cSFTI/ZpjEZW74ywX/GcNrUBpkUqJWe/7nKdDjlJPQ1ZTqdwiTEdg==
+	t=1797236195;
+	b=u77MpZx0Zwx6vgkVbik9Lb9Hy1LaWAuuKwp9DtleikSU0enYqVlM//mSuZh786unCnzY
+	 WL2XTnem4HcZF3t+naBkDdyWlb9sndfKGNQCLM7WM0qSbX1tMl+DMYQ1wUApuWBhVnN16
+	 yjKLEZbnkUXW3Y1YX8CYVsCkA/jo1NrF99EA3O5SHyvyohZhEQHdt6KRspU9Ct4H+d1mU
+	 9ZVHe5Frq8Fx5wP+zq0WWQPy4nyVPqe/Cym+ZjKxwfjyNLT3nsMUV5TAcNJrzw7HwCf47
+	 ZJCNzJt3YF9Ka5PkyGbPtF+7L26ImMnb2YLjO+P+mHng2/PsmNPlhieWZ/bbWnagWQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797235942;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236195;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
-	b=0Z3RfcZvJOyfjgahYxThHFmRn7L5YiiNGFEUBgNAcWe4WA9+/Yhv9BBLKOXfYAJswuVJ
-	 80fmlL+Lwu7S9DImBq8BDEsGEwysRaTjeaU05BfUuZQfu882q1zFVN5OuAS924gxbAhZz
-	 UusgNab0ga0VfwanAtmG8irN/S4j8RcGp+ogm+c5Y3LySHAhywumQEc0eAvuKEPfgWAzH
-	 YrmILfL1uYCv8QM3ptBaGs+Bw5HpI/LHzPw/fTYBopZSw4b8/0zEhe1WKGPzS43UAk/hY
-	 Db1/WASpB7sSeFCPiGCvJd8uQydXMpCt3uc7XnThifCEDNb3SCwESL/Vy70apTqNwpw==
+	bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
+	b=knVwtu6bq5sCR8ad5EROb/rIpRwGOqcRK7dtCjATSyU4+Y/jEteupJoWYEBm9BAYHc6y
+	 4f5poRqHBHVLboCEM4KsBA5dld84H4PzRYmU8Czy6MQzXxWAS0v4igFbTPuF3EQq1NOFT
+	 onCI5M/VjQPxCAbtPuN45144OxNqItNksQqa+LGoSjEr3nbijoAvwPpykGVFJwb97oyJR
+	 Lj/lElaYfB0Q5j3kFO27jxtfd3ZWnhY/IzJrtAv7SBkGRnLFnjJWhCnvfj0EXQlT0VF4u
+	 5l49A0q40thL2sYjSGzdCbmX0Sk+XsfKdxzuWd4Annj4Wuex2BbPllN6uDvw8BAu/uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jF9ZAc9P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jM8htzX;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB94606A31D;
-	Mon, 14 Dec 2026 08:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB94606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EEF606A31D;
+	Mon, 14 Dec 2026 08:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EEF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jF9ZAc9P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jM8htzX
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797235934;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
-	b=jF9ZAc9P/E8H45BddNkNo3VB/cL6nQwGSwoeAKdafz5w7NWQRhJhfwNnHZ7XszNhwWtDDI
-	VF/2F12KHTNgQyKx54tnHNQ4at6f1csvy14BoPSuyCOIXWuLbX+efdaw/BcbgqlqUjFD94
-	O7RXy5Xng+tRUQrBKKmIl83SWP+m4H3Ewy5n5cRYvgXS0N7PLYl1Hq/C+ADKyXS1QMYBK4
-	1gWNXPDg+08Y7vrcEDkwjWRImYMNOHHVrczmUqglzvChFCimOY+WwIqbbMlS66/5XlOGh9
-	svlRbN9ZoWb1SY7O6lcS3qjWRm1JTmpRnqLVCBfJuYp2Fs0Re9mzXFrbQUekSg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797235934;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=6dDQcZWhyrEViNKcCu5IRDDY4G0DijeTmX1Hlx4HZhU=;
-	b=+jM8htzXIwGER44W1ntDfK7/eWvGNAV44Xxo4GkuWm2zED8QE78/cGPQxhVJcf0xV/c++S
-	/pb4xbHJTbdmj9DQ==
-Date: Mon, 14 Dec 2026 09:12:07 +0100
-Subject: [PATCH] time: Gate the compat gettimeofday() definition behind
- CONFIG_COMPAT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q8gD68tW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797236195; x=1828772195;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=K3oeMewHqHzmhll+8st+uPK5D8Qgnoj22B51R4jO+wo=;
+  b=Q8gD68tWENtVtp1U4vrKzMYMPBeVY1Yz2KfG3JNNwUrFuYzMpmi/br24
+   9Adlnbug4aRKu2tAVkbAEnEgwBn5ktcRvd5nUlEADT5zASPVWbEmHChTo
+   X/F81G5UEGA2b3fmnoE610zUH6uXJ4RJWkEp+7noSxY5prHdIk0UQa2cv
+   HO/2OiPdbLmVnJvSelcGUI6Lz903qJIoo44VLrOXlb9ANI2bDL5t+UDBH
+   yMV7LHi3rniKRNBwi3JbvXSnLMWLwYkXb3avHrdd3B/PMRuZ6s/futM0c
+   qLH4OTyGYvvHIfNS3aXwJYFTD1Eg7vf7GpI3kFC2raCl3Eg2B4/2RgNeI
+   Q==;
+X-CSE-ConnectionGUID: Uql0LyueTzKXiE16HNftpw==
+X-CSE-MsgGUID: 7rGFzElxQ8aWFGg6Cm4H0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282250"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6282250"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:30 -0800
+X-CSE-ConnectionGUID: M2ENkYzoTBuYPzyQEhakow==
+X-CSE-MsgGUID: t6e4VaDPRzOXbKTVJHMmfg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16575214"
+Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 00:16:26 -0800
+From: Alexander Usyskin <alexander.usyskin@intel.com>
+Date: Mon, 14 Dec 2026 10:16:07 +0200
+Subject: [PATCH char-misc] issei: kobject_del() firmware client dirs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,75 +75,73 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261214-time-compat-ifdef-v1-1-3a1e230198f1@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqDMBRG4a3IHfdCE5/tVqQDjX/0FnyQpCKIe
- zfa4Tc4ZycPJ/D0TnZyWMXLPEWoR0JmaKYeLF006aculFYZBxnBZh6XJrDYDpZzpJUuK9u+0oJ
- itzhY2e5n/fnb/9ovTLhGdBwnsfjd7nUAAAA=
-X-Change-ID: 20261214-time-compat-ifdef-5e38278fb936
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Arnd Bergmann <arnd@arndb.de>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- kernel test robot <lkp@intel.com>, stable@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797235928; l=1884;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=yGUX2haSDU4y94Z5uc8/Uono8/gjvlg9CT4vcwGhjeQ=;
- b=VEG1xaE/9fh8993xHcp3lQpwYGa9heBFAmW/zK/sZBTJ1OgGllwgTpXGYKOPrik4qTYjUd9Rl
- wYTeO93lDEqBdI2GQtLBlDzMcqXXWD9uHmUbe/327I63/eoYfw+5/sj
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-issei_kobj_del-v1-1-00c87495935d@intel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSwqAMAwA0atI1hZsLC68iohom2r804AI0rtbX
+ b7FzANCgUmgzh4IdLHwsSfoPAM79ftIil0yYIGVRm0UixB3yzHMnaNVkS1K59GgNwZSdAbyfP/
+ D5jsEtbFYaGN8AYDZ4xBrAAAA
+X-Change-ID: 20261214-issei_kobj_del-ec03df242f44
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Vitaly Lubart <lubvital@gmail.com>, 
+ Karol Wachowski <karol.wachowski@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, Baoli Zhang <baoli.zhang@linux.intel.com>, 
+ stable@vger.kernel.org, Alexander Usyskin <alexander.usyskin@intel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797236186; l=1922;
+ i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
+ bh=NMmfm6qNkAwSwDVjZTGLdL09U1eS7w4Ef91qUuJsOKo=;
+ b=Ayn1raO7AYgf7Hsh/RgiA7UM396hcz9clhE6Tmo69wjvxHpu+Ks1av6+fvuLTk0x+0YkDNVpG
+ hfgSAGajE39CEET/ZiCzHaIl2869zSngDQVma4kgK/1Ge7JxWJv8NPV
+X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
+ pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
 
-Compat system calls do not make sense without CONFIG_COMPAT. While the
-related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
-on CONFIG_COMPAT but can also be used on 32-bit systems.
-On a system with CONFIG_COMPAT=n and CONFIG_COMPAT_32BIT_TIME=y both the
-ENOSYS stub and the actual system call are defined.
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
 
-Clang with CONFIG_LTO_FULL detects this:
-  ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding to STB_GLOBAL
+On a kernel with CONFIG_DEBUG_KOBJECT_RELEASE enabled, we hit scenarios
+in testing where the fw_clients/<id> directories failed to be created
+when the firmware clients were enumerated again after a link reset.
 
-Gate the compat system call behind CONFIG_COMPAT again.
+The cause is that __issei_fw_cl_remove() drops the client with
+kobject_put() only, so its directory is removed only when the kobject is
+released. CONFIG_DEBUG_KOBJECT_RELEASE delays the release by a few
+seconds, the old directory stays around, and the new client with the
+same id clashes with it: kobject_init_and_add() fails with -EEXIST.
+Without the debug option the put drops the last reference, since all
+host clients are disconnected before the firmware clients are removed.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@intel.com/
-Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type functions")
+Fix this by adding the missing kobject_del() call before kobject_put().
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Fixes: 2207e8d48088 ("issei: add firmware and host clients implementation, finish character device")
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 ---
- kernel/time/time.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/misc/issei/fw_client.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/kernel/time/time.c b/kernel/time/time.c
-index 079ab34f61db..9d179ba93111 100644
---- a/kernel/time/time.c
-+++ b/kernel/time/time.c
-@@ -232,6 +232,7 @@ SYSCALL_DEFINE2(settimeofday, struct __kernel_old_timeval __user *, tv,
- 	return do_sys_settimeofday64(tv ? &new_ts : NULL, tz ? &new_tz : NULL);
+diff --git a/drivers/misc/issei/fw_client.c b/drivers/misc/issei/fw_client.c
+index b8e48dbf1c9c..75eb75ed8887 100644
+--- a/drivers/misc/issei/fw_client.c
++++ b/drivers/misc/issei/fw_client.c
+@@ -165,6 +165,11 @@ static void __issei_fw_cl_remove(struct issei_device *idev, struct issei_fw_clie
+ 	dev_dbg(&idev->dev, "FW client %pUb will be removed\n", &fw_cl->uuid);
+ 
+ 	list_del(&fw_cl->list);
++	/*
++	 * Remove the sysfs entry now: the next client enumeration may create
++	 * an entry with the same id before the last reference is dropped.
++	 */
++	kobject_del(&fw_cl->kobj);
+ 	kobject_put(&fw_cl->kobj);
  }
  
-+#ifdef CONFIG_COMPAT
- #ifdef CONFIG_COMPAT_32BIT_TIME
- COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
- 		       struct timezone __user *, tz)
-@@ -253,7 +254,6 @@ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
- }
- #endif /* CONFIG_COMPAT_32BIT_TIME */
- 
--#ifdef CONFIG_COMPAT
- COMPAT_SYSCALL_DEFINE2(settimeofday, struct old_timeval32 __user *, tv,
- 		       struct timezone __user *, tz)
- {
 
 ---
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-time-compat-ifdef-5e38278fb936
+base-commit: fda08e0e718d446ff637878cf3d32d46e6cf35e6
+change-id: 20261214-issei_kobj_del-ec03df242f44
 
 Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+-- 
+Alexander Usyskin <alexander.usyskin@intel.com>
 
