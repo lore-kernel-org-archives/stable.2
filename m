@@ -1,72 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258490;
-	b=tYjt4R01MBH1YfTMT+AjV+e6nitgoMZ15lQvtnE280I/w+yiC/O5PyUSN1xOjnFZQtU7
-	 zOOP6VyWXndoNVs5Doa0PXBSCFsgeSIC56dBJisOHcP6tBwIH52Nxj7lyApQfVW3QyuYi
-	 91HZZznezWhpScqhNbDUNZ4+L37fcYcFwQaJpCJgN+WuCzUGC6msnEy+0pSC4zZnVsIvh
-	 2IK8rCZo4lN7yCn+Ofl5HkHY7flM3IG+t3lnvp6r28av19cl540ZmpwWGkHAlaRFIDpuZ
-	 IriQNLuu8do7RwueMUqQbWFt+eR0ZVob09Xmy+upWJFNR3ojOj+ZvCWquZEJ2Sd6qGg==
+	t=1797258497;
+	b=MFfc0bpEyi4PIG6BQqieKo0BsYP4K458sBmONxnLDOJ0tj+8laJmi/5O2g3Pm50AzegT
+	 jyFV5Nf7NaAlI9IF8Y/TUkn3Msfj7A9gzscFO9H02ddGLINDcp1A3x9m9hn9UgGdmqwRa
+	 73yZqgvtduuM5IFXp76Nf6R2kXq94Am/eClg3OmphNs1qf81Jt8LOHc9dqPvfA6VWqYnX
+	 oIYnN7m+joeARssCCUpL/kAVBbyviTwnarXw8teqtxVP79rJfzFc0/wqWIJ36GfEq71HH
+	 8eGvuYUCt7wDwL/sgwFFEAf4JSihjA5F+7Strrug85QvqfeLwxR87X1HTpksLDN8AeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258490;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-	b=dj4bn6JmT8EcGc+dGNsDD/WZtqGSgPtwqYaLbeyeEAjRms+++IB5D8EkBAULtWpdGk+L
-	 eP9ODdJQEm/DfROI3tWBK8MWMpFSjx/UzmcRdht3G5dgTOAnQeBpNVVcvg11XshJOicrm
-	 Xm9EaJgEBBxSHDfklYxjGH3zB0NPbTzyMOPS50hH4KDzLgxi3nsPKFL5PBATxCN93abSN
-	 bGhLZze1iNVLGaVmi2lv9IvAuBoN9lTU/QzSv3gYi0ChmycZdIhpTBWmI+CAqUhS5SQgI
-	 cf1ow9aawdzg8kV3WyIpuwaJ4ATx/tMjCV6PNhcBrNYhNGDR5XZpzjqZsumwFtsia8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258497;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=WPaY4bI9mmVtDL+tH35pQlW6zQBTFrJXGiQPSICmX6E=;
+	b=2Jkh5sMqOfMfGlsrtQiKnIoQO2kwVREIIeT78WgI3BRHqDun70PgOiUvXIDFLGXPS2FT
+	 uOxqupF9yF4XYJwE3pF9HhD03lckeF7pCblzJlz9KBbQ4YKWJaj4vsoFA+eCxHbrq9azD
+	 amH4r/d83tmSqw1Uq3gguKXci3mUb5KfC0gIW2TaGNGjpPPYC7OFvQT68kPqCyxEWp7GK
+	 U8whnA9Cc2oZzLHp88eg+HvzPDhsEFzk26M7q9JN15cv1JGur1K12iKClBKkCBmk1O2eb
+	 gv6WHUaD9tdNXj+3iFUaeGcnmkaNII/s63c6FIdyCVLTOBO823x+l9/TTy8Pe4w+F+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fFnnpXYj;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vr2764s5;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365BC606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365BC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461A5606A327;
+	Mon, 14 Dec 2026 14:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 461A5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fFnnpXYj
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc070a980bso17614125e9.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:28:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vr2764s5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797258489; x=1797863289; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-        b=fFnnpXYjxVF3ZhGuPFlHqVApo7G/g57JGwINZtvxjos3Ol5d5Hjt9w8eyV6ZnnRmz5
-         Tzm/qF0NGPIfSvQDh2nuFDrqabshIvkduLAtwHJaFaT/+Hbs9a5GT45d9dBnHEU7X4qX
-         DjN1mjxGr50nxNKryY9/4UdxNJxmka5i/lHD1dwVPyf3sRIt44YI978f3GBhqjd0JPog
-         lPSmhfaPj60iVSENPKd+xYMQDtoGveRfjLxjK5OrIpvKs3vmmRwaw6IjHftKA2b4p3K1
-         +qRwO/EtGPCwu40RpWDyFAJZhx1LU3rDBoI1gywJ7VidYPBEUsBirmvT1xuupbQttccN
-         Pp+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258489; x=1797863289;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g11oaW+S+z80pGUpKTT1xfvmT8HI4a8+S7a6e9/By20=;
-        b=pRvGp/H75rI2cFNCBv4c+VCbK+aV7tR6fh0sWjcxVIDCsUgsCoFC71Zx7F5qN2zegs
-         6IDkbbqDkWK7bfi7VqiQYsiG3ZaSKlizZVbBG58TsrZXfJ9TlRifeTM2x87CboSeCArb
-         LeCy8TufwEZWuo/lG8fKOiYRLGXqsj5xkzGslPJpUSfurI0qO69cGXDC4Wr12geMwatp
-         iMOWNBfLl42nqLLa0TgZrs+6+qzFMmS6gbLHDW2a4N5mZ8mUcvVnz5EW+uaeskphuLsp
-         zzCsIh7INoswNIy0SwlPCAdNb8P02QQkPJxTL7/ogciU93OhAwjcNpuhyftDSixuEjMV
-         AOXA==
-X-Gm-Message-State: APuU4Z+261pWz9TJl2owW4ou4nYN8njPuTHU/QQ44jM0u4CK7AUQXD5f
-	uZ2iJ1yFYQPkAW35A4vfFRBUaJ2R55zIrsg1+K1b7hUbcVo/Qfj5W3x0nvo8fNmFChOd5TnnHL/
-	Zm1K01254XMxoGPTWSif8acq1q3PQMldZ1BmU6w2HBevcdjGGFUpR0ZV1JZK5BCQ/xM8404fgIQ
-	SlmH7RaMzti/Uh8U8sGLG2qse0mnn6OoQGH9pWldPK6JRMN4k=
-X-Received: from wmqt13.prod.google.com ([2002:a05:600c:198d:b0:4bd:8131:2517])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:3e0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bc34d3da67mr125879335e9.7.1797258486678;
- Mon, 14 Dec 2026 06:28:06 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:28:05 +0000
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797258497; x=1828794497;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=WPaY4bI9mmVtDL+tH35pQlW6zQBTFrJXGiQPSICmX6E=;
+  b=Vr2764s5ELTaXktR+WPrCwWx+OvX/NESj4zzCnHkwx8q0SDMY7jyz3iP
+   rxdS2hfhpcp0LhkrSHwYI0AHAMAjbUY+yqEp9mMuxABlU0qesNeknh2CJ
+   m4OKwjoW4Vp1wZ5msFFbLCoe3eusE0cmpKGX0754vtvOLECsxL8VwJHYM
+   KkDBn7ciTkYmXhAKqTKMM/A64uOCFpCzTH/Q9/loMKpLHUy8aiaEQZ/8z
+   eXCnQNhBllgCLJhWw4JTSajBNXkJdKbO7AcuIy+fTIunM0YCDKzdgCleY
+   8550ZB0Ak1H7hKaQxpW1CRRYaklazTvmRMX311niSuAFmQezhB2stG3CA
+   w==;
+X-CSE-ConnectionGUID: XDu8jQ4sRsq49CAM4zlrRQ==
+X-CSE-MsgGUID: Wju3X36PStW1ZsRnICoCDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6232606"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6232606"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 06:28:17 -0800
+X-CSE-ConnectionGUID: dvSKveUeSPeeHeSZBm1ITQ==
+X-CSE-MsgGUID: LdhCUKxnR2mxY4HxScreOA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16421469"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa008.jf.intel.com with ESMTP; 14 Dec 2026 06:28:14 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id BC2059B; Mon, 14 Dec 2026 15:28:13 +0100 (CET)
+Date: Mon, 14 Dec 2026 15:28:13 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Andrei Kuchynski <akuchynski@chromium.org>,
+	"Chia-Lin Kao (AceLan)" <acelan@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Benson Leung <bleung@chromium.org>,
+	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
+	Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
+	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] usb: typec: ucsi: Fix deadlock between port
+ unregistration and DP altmode work
+Message-ID: <ax_8_UsjcRtQjQKg@black.igk.intel.com>
+References: <20261211104318.898570-1-acelan@gmail.com>
+ <CAMMMRMfC=eU570b2zofWPNNaE4oFKpyzhH-oX6r2SdBz2mFOPQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,84 +86,34 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214142726.3217537-1-jpiecuch@google.com>
-Subject: [PATCH 6.18.y] sched_ext: Drop unlocked scx_rq_clock_invalidate()
- from scx_root_disable()
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMMMRMfC=eU570b2zofWPNNaE4oFKpyzhH-oX6r2SdBz2mFOPQ@mail.gmail.com>
 
-From: Tejun Heo <tj@kernel.org>
+> > diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> > index cf5d3d2fd17a..ae53c4b0345d 100644
+> > --- a/drivers/usb/typec/ucsi/ucsi.c
+> > +++ b/drivers/usb/typec/ucsi/ucsi.c
+> > @@ -2030,6 +2030,13 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+> >
+> >         if (con->wq) {
+> >                 mutex_lock(&con->lock);
+> > +               /*
+> > +                * Clear the cached connected state so that the
+> > +                * ucsi_con_mutex_lock() callers (e.g. the DP altmode work)
+> > +                * give up instead of spinning while the partner teardown
+> > +                * below waits for them in cancel_work_sync().
+> > +                */
+> > +               clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
+> 
+> I’m not sure we need this block comment here since the commit message and
+> code are already quite clear. Everything else is fine.
 
-[ Upstream commit d44093323131a42a85184315bb9b6da4813cc39b ]
+I agree. Please drop the comment.
 
-scx_root_disable() invalidates each rq's clock before taking the rq lock.
-scx_rq_clock_invalidate() is a plain read-modify-write of rq->scx.flags and
-every other writer of the word runs under the rq lock, so the unlocked
-update can race a concurrent flags update and lose one side's bits.
+Thanks,
 
-The invalidation doesn't matter in the first place. The cached clock is read
-only by scx_bpf_now() from a loaded scheduler's BPF programs, nothing can
-re-validate the clock while sched_ext is disabled as scx_rq_clock_update()
-is gated on scx_enabled() too, and the usual rq lock cycles under the next
-scheduler refresh or invalidate it before it's practically observable. Drop
-the invalidation instead of fixing the locking.
-
-v2: Description and comment updated - the invalidation is unnecessary rather
-    than subsumed by the rq lock cycle below.
-
-Fixes: 3a9910b5904d ("sched_ext: Implement scx_bpf_now()")
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Changwoo Min <changwoo@igalia.com>
-[ jpiecuch: Adapted path from kernel/sched/ext/ext.c to kernel/sched/ext.c.
-  On 6.18.y the for_each_possible_cpu() loop in scx_root_disable() has no
-  dl_server_swap_bw() work and does nothing else, so drop the entire loop
-  and the now-unused local cpu variable. ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
-
- kernel/sched/ext.c | 10 ----------
- 1 file changed, 10 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 793a4e0e509a..ed1a4465b32f 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -4094,7 +4094,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	struct scx_exit_info *ei = sch->exit_info;
- 	struct scx_task_iter sti;
- 	struct task_struct *p;
--	int cpu;
- 
- 	/* guarantee forward progress by bypassing scx_ops */
- 	scx_bypass(true);
-@@ -4165,15 +4164,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	scx_task_iter_stop(&sti);
- 	percpu_up_write(&scx_fork_rwsem);
- 
--	/*
--	 * Invalidate all the rq clocks to prevent getting outdated
--	 * rq clocks from a previous scx scheduler.
--	 */
--	for_each_possible_cpu(cpu) {
--		struct rq *rq = cpu_rq(cpu);
--		scx_rq_clock_invalidate(rq);
--	}
--
- 	/* no task is on scx, turn off all the switches and flush in-progress calls */
- 	static_branch_disable(&__scx_enabled);
- 	bitmap_zero(sch->has_op, SCX_OPI_END);
-
-base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+heikki
