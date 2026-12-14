@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797226084;
-	b=dC2oK7FmXznvonHXhXql/o8Dh+6aVtYmh2nS5UKv84Pv2jZmHYzuLG5ytcyPYb4vRG40
-	 gHZU/bcRx7U/GK2K0jDzZzxBDTWiY/HGLy8Ra2k9hhmidYg34aAI8h2W+moxtxZFyGZmn
-	 n6yPjA4X0q/x9qaMOztFgsJD7+gGtXPyOGPJGDCD4hYpKAyCLocPymM1/kW8nsY2j5xmf
-	 6TzbfIMoMFhxPTLrCRh0zRd9rtTeq7dsgFwFVhFSewUMS54nn7wjRD/5k8GbK+/HGbCXm
-	 mW4FBmoUP6yuyUQmpSlJwRklzTOALw70gqHrfUrgro+yAXnpfL4x36zLW/ZdYD76TPA==
+	t=1797227211;
+	b=R/gODTmoKraahlrIdLFyjQZdfSYlt/VxaUDHTC6iuiK6a1LDhfTXfq2kq997EhOicG9B
+	 vNLa8NblK6IRAeJWBd/Z2t0PEGioNjB8GnXxNtxtzZgSfXQqKTps2tY3X3Bs/qx3BuFA6
+	 fLNoNVEdIThmiZulRvAWUt+vdLAp7ODI4amb9GscIwkp26J8YbE0+k43OVKbbBDcahXEp
+	 R/6O+1rdO/1dyiar4MlRa6fLdBlMZ6NTnWLnOpSZxIX8kqw0e6jTehjUQxXmKybppiTfX
+	 lApMmbPixD//nXaWMNmtTaP/NsjSfGksoCFgv5H4b/XuMfbYWbbnxx2JZc5VQi8dlaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
-	b=yAeKPatnjOz/FbX4SWijWOT2ZhLaSnqB/WzQW6TBd6I7YKrPpwmcM+goZuvfrCT/cYns
-	 ch6Ne1Ps0XY0IBKvNl5a0LbI9tKYo2M/IJ8fIaWtCjsSKORaabsva1TRzB6/xXRyE2KQK
-	 HImw4x9ig2/OVGmUI9Vz3oTKL+L9obn5X9d4OQZhJgcIpxi0c1tgtdVuSawuWvN0QD12Z
-	 oiv608NBrtfCpAztsch3H8m6eq5q5Kkyd5hEBBZ8p/9HqIBTySYVYYnhnw8taRF/br76H
-	 yrpGQgSNF144PJOQTDj2SyituL8b6E9gV9zG2mrmDaUDhonaOL09O50k9ptvjNH3+Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227211;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
+	b=AjpXivruPSoUDbsQml0xLYGZLxr225KSmaFH2lMnj/jfCdAcDm49hMQzM3bsNn+jNDQ2
+	 HSaaoVn/SY1jATCPN0EsTBOJ/31VQZ49uSK1THZu7S5xHC1STkx2q6VK3HcBRG/DTn1zQ
+	 cdnYxoUJaQFOSyUJc2MIwt4VdFyF4LqmIqExODgUBjnmTODv8Sm34k7JNCsZefQ3hqQo4
+	 W9Hl2lRcQ5diBob05COVjaE3t7lzZZF9GczpIjj9TXn02bOV8G2QRLmDzBTyYRUHCRdcH
+	 sa+USswZzsCfnjk5K6Azd7p6kZJeSCg0Gt3zZjGBLyPtrYcgwBlyPXSv1kUriM8BJuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cozIflZM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpwEQ0L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24E3606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:46:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpwEQ0L
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797227211;
+	b=nmlTR4mLMR7ZO/1TnzKUR9P8caNfZdekyaaNO8BBFAS8aQwmxeHESNtLmkWXOT+ocsot
+	 222BnoeMGRTEfvoA38cIdxoIwGQDWCitIEGNYCEf6vxPjKYF4QBk9ZX74KpPAnzCB2c1o
+	 xruhYikL/b/MpOmDxvmc7cN6M4OPO6ZAWNuJqhh0aGRSI+Z0T1NYu4yBNYNKIbhWYkX7F
+	 u1Vl1+gMbOItFcCXPWSVkxaxQS+pcc2yrQrkKSjT+KTjIwzCmUroThTZgWsWknhQpBpmT
+	 GVaBV57edoK4shutuXUgdWLPCgpW3R9QVTNjuj3vzLQTYzE3Jf/FjaXE8UjIlObob9A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797227211;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
+	b=N9gn2gtLbTl8LmOi3b9OpdTFrODWOWN97B6Pwg1osh9Edus7xwdNv/weHszv9UBrk0gl
+	 zPSaFMxtCYUnF0ZqRF43cF6C5b5zdgonsEoQm3nO6ES4KjdWNsUg9kTYSwjtrxxXkkQiW
+	 xMBsHkEu8mKjr6Rbt6vNcHGYTY4RfnVbPHm0pK6bExKCT97mlSHpMqvDcPj9xne95VzFN
+	 VE7JqOLsknBmFIm/xeDulz3AnxhmitxlWI8wjp35kiSLy6Bo9547J4Db3efHu4F4jKsoe
+	 jEuinkvePALknBGGhhA5qXZAXKzphVM17+dU5MvTav44yz1O6iW4BhwvHrkOsK7yRGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54635606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54635606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cozIflZM
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ffcf1681so3617781c88.1
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:28:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797226083; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LffqjFJQrnaO3DgNOmtvXNyXLfwVkKhLfpUyXpAiXsSP+t8+/7GNuauYI0eAOTp9TZ
-         ajeimyuISL/HhDfviWQkAlzeZa57iK8XotIepmo4sR46I4EUXSjr+msWNva9b4iR8R1Y
-         un8ea9YD+3puE6xt9V1ujEFBs6YXsdR554iPTY6ULPjjt2LlezGv58Vbr8Yza2unspJq
-         8xL/eFIZHt/7OYesRpI2O9u1pEcx7Ifxvh5kujciXdOfr0pf6xzuUyyp5WcSh3zZFB0E
-         B9Jh007c1rIFNyS8fhkWAvPBjRmmlhBU+sgh4lmDU2mjiRp+ttPjj6tQidka8Mgr2cHi
-         Qe9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
-        fh=FklKdODI/qDGt8+c7ahSKiv8iwZXnaMbVtE9OdSc5g8=;
-        b=o8I3V1z5oOyJhY2XtNS1eAeEl7Ufhrj98fMJSFUQ97FVASblrnoMK0m45AW5/Ty4V6
-         7fMNPOqlzcLsxWkoJEgIrEATK3oBGTfKtYlwMbWa31T2xK8tfvb7pGefgOJzJH3KdQCa
-         NxmBNZaVFFloKnBKYusXgS0I+HHAZueVSPSfpLDaDgDfGFD7roJ8n8QNmS8b6t7/MTKa
-         At7m+vKTWrguwv+rNgi+yImHmY63Oa5BHcPHWIjzjkPec8gAGj32jinh8Pwlgblr4r/n
-         UZ6fqz23z+IY1ycRjbMI7hUb2EjzQpOw9QeZ2pCcKKknIYsQ1KKpNGSCxDSlkI/JNFYb
-         TgAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797226083; x=1797830883; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
-        b=cozIflZMOAWttKPzjzkC/mrQaI/KgAnjg6H7tp0Pfp504o5D+IlfvtRmpCxoOactod
-         c88yePDym4lFIZT2+thk0XalWD+V99LmKTnWrlc0DSt9mAnBixmSp7U9oci8bPeg2oNe
-         fg1oLSNgOlSCYjwZ8/CQP2r8+WT05nkXsLIpjBstj75JkkVH+6+b++S7QReWvIYXYdTB
-         sS9ZkKJDTHpbTzvsxYa0B7qYuGFt+LRw7vgA5TrtRC5JrJI6lVjf2KvHGadVQiAZnUWz
-         JSn/UfSNthvyn5o06WhEdUE9ZgKpBwdnwVcPkLnZl9hxrBxEp+IzoVvQGBjbdhyjbNRB
-         LPNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797226083; x=1797830883;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/ZCoty5yyRAQUnM/3mqQj3vHCw3pZKWbU762zUnk83o=;
-        b=HazNrosX6U0GBtPnEoq+69UR4bvDcJrG82NbtUPKvQsF1gsiPh6XN7eerC5cGvBVQ6
-         QjwxKWnWoaRFX4kKtYHWEPRCMLPJWVLHSdG8R/in3E2YKI3YeRmS9ml2px1ymWjbWRI1
-         YuoPWv2nPFI/8PNjfH0A2FMr9aeoFbXnAu8qIyhV9K51+5UUy68myVKnsGdW6N54afX3
-         6PwvmRcxHDQBVUL7uqPePOAQhBvmKbKtEqeL+wtGg1Wdb7oDHn5i3Q2i4YnmAAn0lNG2
-         vxLAcSp2o30MGVO1e3RetbkoM34dqfFXFk0tFy5+IyP8/bdIp783Nn97UUQrpds/Y+Xl
-         Xd3A==
-X-Forwarded-Encrypted: i=1; AL+hErEz3Lf7+cqBEKGh77G5yF1nrtUhf7/fUP0RuDooV38XfQQaleeM+6M07dR1BooBrMNufl+gsxE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vyHEXINBRhZR/IeJK6XKtn8IIcGdJvpsFErtiWdU5XbSegsxf
-	A1ijTeMzZgStOwXstVgACUpdwUV9pXzbaddpkCy6aXyPrByGcDOLjWtA9mNeKkKU2+kBxYIRILd
-	eDCWoLLPCDHXefJ0LRhXhYHvPiZWdA6M=
-X-Gm-Gg: AZFdTZdO5RaecRris6F1/G46cPuyXJdaqFR9xNri7IuIdjX1SybZdRVQ7X1L61perU3
-	a1OGO60DCcH+IQWx7f3toSDC7znwfVgrKw7UWjiP04gcLXpWKu/DuIUpkdUMroY4R+DDStzA7wF
-	UbdqNkP288jMJ8W1sd9hiRzgvo3SA+8Vm4t+KuLbuqZB8q/xjZcAZF//2QRxFE7b7LwsEAQVl+H
-	X79IwPKTOsLS3S5wUR2CtWcuNw92py99SXYXFrtHWjyfx1bXBdCnADw6L12R6N4lwBeDOLc5IC7
-	hu+ts78Ukim2yk6xxe5FIfkvNhYOCn8LQZpg1qbaQtAXnraDFIgMUktE9BzkrfFMeGTHjmFIET8
-	rt4wE+/eXksx71rW1fI1I6BPZu3GTzPBt/zB3OgpyJMArFttr0IBBnVCNHz0YLf6hA6Wc2SLyzZ
-	V/nbrA
-X-Received: by 2002:a05:7022:b1a2:20b0:1b6:2f81:a99f with SMTP id
- a92af1059eb24-1b62f81b010mr2469320c88.12.1797226083262; Sun, 13 Dec 2026
- 21:28:03 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 13 Dec 2026 23:28:02 -0600
-From: Uphold Justice <justiceupholdyqm@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id F29051F00936;
+	Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797227211;
+	bh=Y8H31bYdsjE+2quQj44mPfGrZFVmK4FPKd3/5pEBlm0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jCpwEQ0LEQ8MJkiJBLziPo1kl3gpI3yQ2PQcFF7QrRBbGtsv+l6tMxdrS47BY1HzR
+	 uUIMLXEnlvgwnvp0Otd5MUEApDroLj+39bcahZeqBZvrLZovSBAB9q0qgu3vBgr2+7
+	 fZfZ/hEv3ggex4Ewey6pLfVtPzS/v4JuU8g6ioCBOxoR1j4UGr51avGj/qe4zNWKEn
+	 ESnhl9mHjhr6JpQqoUlLQMPBilOalQAE4qXiFgerb3Jgjpn3o43TlT0ZNgFmg+e21w
+	 o6BGhT4V1z2cKVITn1yF8+zgv3OxFexh9FurMKOyCXlF17oWGmGd17NdzcrKX/Uyz7
+	 4sTNSwv8x3BEQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 81E97537F3;
+	Mon, 14 Dec 2026 05:46:50 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Mon, 14 Dec 2026 05:44:59 +0000
+Subject: [PATCH 6.12.y] drm/xe/oa: Zero OA buffer at allocation
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,68 +82,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:28:02 -0600
-X-Gm-Features: Aa3M54r2gzDEJVr0BZ7tNpX1wQ8OfBnPmIK3QSmHC44tx2-kdFKC-ptCnQSopMU
-Message-ID: <CA+TLk-6Gx0Wwty2qHvGSmtnmMFZhPev11PCHaqJLVA8rx3jWeg@mail.gmail.com>
-Subject: [PATCH net] cxgb4: bound the ETHTOOL_GRXCLSRLALL filter walk
-To: netdev@vger.kernel.org
-Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-xeoa-612-v1-1-11b5fe7b3906@certik.com>
+X-B4-Tracking: v=1; b=H4sIAFqCH2sC/zWMQQrCMBBFr1Jm7dQmlCJeRVxMkqmNSCKZKpXSu
+ zuxuPv/8XgrCJfIAudmhcLvKDEnPebQgJ8o3Rhj0A+2s4OxpseFM6FOpBNTUBT6zoHqz8JjXH6
+ pCwytse0HrjuXl7uzn2unmo6E0RVKfqpIOIU55wdWfvz3Ydu+qoI5kp0AAAA=
+X-Change-ID: 20261214-xeoa-612-a8ead121d40b
+To: stable@vger.kernel.org
+Cc: krishnaiah.bommu@intel.com, tejas.upadhyay@intel.com, 
+ rodrigo.vivi@intel.com, intel-xe@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797227099; l=3050;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=gKTT4urwPjG1Cz3ysL31Z7pbbxmd9vmD3vM3QQ33IVA=;
+ b=Xxki5YkfQapmszNDF0TywKcZXgkPwWQ3FNN/CarBVQyYRu3Zh7WOn7zrnFcFo3AdmizdKKkMN
+ AizKQyKQxCdBhm7Ve3s05uc40f/LRErLxRY+9s2xlELD9DM5ZBTypii
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-get_rxnfc() collects ETHTOOL_GRXCLSRLALL locations until the
-caller-provided array is full.  rule_cnt is the array capacity on
-entry, not the number of filters installed in the device.
+From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
 
-A caller that asks for more locations than the port has filters can
-keep the loop running with RTNL held: cxgb4_ntuple_get_filter()
-returns -ERANGE past the filter table, and the loop ignores the error
-while the index wraps around.  The command is available to unprivileged
-users, so this is a local denial of service on cxgb4 ports.
+commit fd8662823caa114a63f07222d2aa448f6ac5e864 upstream.
 
-Walk the filter table once, bounded by nentries, and stop when the
-caller's buffer is full.  Return the number of locations found, and
-do not dereference a filter table that failed to initialize.
+ttm_bo_type_kernel BOs are not guaranteed to be zeroed on allocation and
+may contain data from previously freed pages. Since the OA buffer is
+mmap'able by userspace, this can expose stale kernel memory contents.
 
-Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
+Streams opened with DRM_XE_OA_PROPERTY_OA_DISABLED allocate the OA
+buffer without calling xe_oa_init_oa_buffer(). Zero the buffer at
+allocation to prevent information disclosure through mmap.
+
+The existing zeroing in xe_oa_init_oa_buffer() remains necessary for
+zero report-id/timestamp detection on enable/re-enable.
+
+Fixes: 392bf22238ff ("drm/xe/oa/uapi: OA buffer mmap")
+Assisted-by: LLM
+Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Cc: Ghimiray, Himal Prasad <himal.prasad.ghimiray@intel.com>
+Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Reviewed-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Link: https://patch.msgid.link/20261006020314.2711762-1-krishnaiah.bommu@intel.com
+Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+(cherry picked from commit 126c4c5388f9311a390b9b254a835b0cf0f55331)
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+[ adapted to 6.12.y: use bo->size ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.12.y has no xe_bo_size() helper, so the size comes from bo->size,
+which holds the allocation size of this fixed, page-aligned buffer.
+6.18.y took the fix as 21f41b6daf0d.
+
+Tested on v6.12.121: allmodconfig W=1 build of drivers/gpu/drm/xe/,
+base vs patched, no new warnings. x86 QEMU/KVM guests booted with
+CONFIG_DRM_XE_KUNIT_TEST=y; 111 xe KUnit cases passed, 0 failed. There
+was no Xe GPU, so the OA allocation and mmap path was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/gpu/drm/xe/xe_oa.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
+index 58af9556bf2cb..f55cbb52f6dee 100644
+--- a/drivers/gpu/drm/xe/xe_oa.c
++++ b/drivers/gpu/drm/xe/xe_oa.c
+@@ -869,6 +869,13 @@ static int xe_oa_alloc_oa_buffer(struct xe_oa_stream *stream)
+ 	if (IS_ERR(bo))
+ 		return PTR_ERR(bo);
+ 
++	/*
++	 * ttm_bo_type_kernel BOs are not zeroed on allocation, so the buffer can
++	 * hold stale data from previously freed pages. Since the OA buffer is
++	 * mmap'able by userspace, clear it here to avoid leaking kernel memory.
++	 */
++	xe_map_memset(stream->oa->xe, &bo->vmap, 0, 0, bo->size);
++
+ 	stream->oa_buffer.bo = bo;
+ 	/* mmap implementation requires OA buffer to be in system memory */
+ 	xe_assert(stream->oa->xe, bo->vmap.is_iomem == 0);
 
 ---
-Compile-tested cxgb4_ethtool.o with GCC 11.4 on a v5.15 source tree.
-The patch applies cleanly to net 3caa9b7e43fc and net-next
-a53bed0517b2 as of 2026-12-14.  No cxgb4 hardware is available here,
-so the hang was verified by code inspection only; hardware validation
-is pending.
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261214-xeoa-612-a8ead121d40b
 
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
 
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -1801,19 +1801,24 @@
 
- 	switch (info->cmd) {
- 	case ETHTOOL_GRXCLSRLCNT:
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->rule_cnt =
- 		       adap->ethtool_filters->port[pi->port_id].in_use;
- 		return 0;
- 	case ETHTOOL_GRXCLSRULE:
- 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
- 	case ETHTOOL_GRXCLSRLALL:
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->data = adap->ethtool_filters->nentries;
--		while (count < info->rule_cnt) {
-+		for (index = 0; index < adap->ethtool_filters->nentries &&
-+		     count < info->rule_cnt; index++) {
- 			ret = cxgb4_ntuple_get_filter(dev, info, index);
- 			if (!ret)
- 				rules[count++] = index;
--			index++;
- 		}
-+		info->rule_cnt = count;
- 		return 0;
- 	}
