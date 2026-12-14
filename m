@@ -1,101 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797220018;
-	b=lqgneQhtptKphcodLHxQ482FSn6mEJGrmAvCRhJPcL17lzQKWXzjOInRjqbQmtaViyYv
-	 ivoTgXzGTfv08lMkk1sIicHPJZ//jLBEguOj9dLAV9VSAERbwVBowNeOWpwUTRWRWDlY+
-	 WCYgv0bNzi86p5r+DB2KqYcqdOkjP25Sc/1+xqvV0qwMGrgBsCxlxkmJ2xiPEfIWnd34I
-	 kt21raTqsIN0nBeIKrkSsWbuWjvpPZQvUHEA0Q6uDaecRlUQKp6m21H4ta7yuwUwjED8U
-	 RF1TDqdJKAK4ka+VtArVK7HWIVwb0F5a5pZBnfOOKjL4+4MLqRwSJi6rZkpgkYv/k9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
-	b=yek9Zz9/fpWt9v/qoVLF9QbeVI1mK5jimT80ihHptfiSCZirb5T+ovJ3gtTFZ7GLG3Ij
-	 WUSa24sVcLCZumJoVDrXHsYWI3yBpr85dfQtME3qRWsV2RyQ2Hl6jj97kzgKvwgIhoPUT
-	 oE5bEs/okusjdG2qB3XY2uoomIf3oGFj+6cgGL5pUHLnDMi4ivYbUvBBb4tyvVKHApst9
-	 RYDRdjiDjbjfUefNAJ9BeoaSuFELUvLxvQ2i2JJAoQ8qrrJHu019vyXqmYgBZouI0Biyv
-	 d9YLmvOhQVhgd6vtsF2xJlx2L+O2cZugg5riviIQfuSk5ihEusX5HdUQxMT6MgE3h8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbJOoys8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.172
-Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797220614;
+	b=KaoUdSX8k3MqI75Sd7M7RV37kmhdGrN0DOFhH3sXD7CIAadj3MlvhaCX9VXr3hOKkvor
+	 H4BEjbpk8HpXsK6kOOHqxX+H2lE591PfjPVDuYnTshuahhDYrKHSzdDzGrYcJdKJUf/ex
+	 b2lEH3ykAehJzP53wDw+3E07PckiYijJETGS6nI/pelHXtmp5Th5Te9cVnPl6k3rB+DQI
+	 ZQtUW4iUtXGiLfjwPI9DiyLb4YTcKxfR5ZjVg6JoBsu5K/EIuw5zh5+jZvHXlvXkbP88F
+	 UJNhdhCAz3bCkvcazrQCIctycN0MTAwdWTLJCb4I9DbTs9WjDEqLj85PqUJ4tUdFPVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220614;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=NYCAnlgCaMFwKHRE/CQUEnyRx8RiNCFW29vH5wrjgO4=;
+	b=SlYBXL24+4s76mIeRFj84H5KtNGRsfn1vLP/w2rziOWYx7yocjXU//D3SFMxY1qwLOuw
+	 Okqaju99prFDhfHTBh71slaim/LD0jvu9+kfAhBjyLKZY5ZK7FOfufcKzbUeDAjoXeRlz
+	 aQripvZ7jSNuJGKcpYLl/TZDmosCPJvwMxcwy4yVvIpx926Vunjghwfpe4LlhpHjoG3xd
+	 XwZgWW3up2JicYPqfJt14juabC6qNq97vK7BEC6xl1Bxm/ZJFDd/WvKCXBc1QoCnytYnx
+	 7ktSl0bP2VDvYElTOI4gyUFpZceodcQP3xsxHGGozdDFxhclCMzh4RTEk8gJ5mCaS/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OuWLTHpm;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B0C606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B0C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ABE606A32F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 03:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ABE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbJOoys8
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94b0803169eso122187085a.3
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 19:46:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797220017; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qju/W0QrOH0K8NTGhj8Ia/Cs3hX9HtyLBcqlV2C8pkoBpeCLuaEXy3dvhSWIPbshMo
-         32MSCoPfjCTZqKW5ruCb/3KKD03smoax/W4q4uouGGhOablcZmlbZtK5Ci77cKPqXADv
-         1eJBYgPj1GxpfK0v+fECIePhOQWRTihvKvqmIkD3RFKf+ywKkLxKlsvPIk2JSs2dYwD5
-         QBc1MHQxF4W2utR4Nw2Y+v6QO8LP0KHPs0i7au+3PNSuG7QvKe63eIAntXJOXggvdGU+
-         VCQ+1b4Z5bLts1k4NerfE7HCjiJ0lBR8cPXq78mfggR7Lfl9PdBmNerIQeQK06/xVxX0
-         YRrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
-        fh=tn+oIEfYUQBqA382Zf1B404BctySQx8WknJQ0UGlgsY=;
-        b=otbpoaVxBL2m1S1aSuN7ataSCV3bGQ81Yc/zPmuG77WAEi2FbBDG+kyNMPUBqtuasK
-         QJkNbtpzDWQ/E6+Uqbs++2uQtPYYmoOqBRvmJaJ5Vycorp3so6DZGS8bgiiX7a6Y70X2
-         5reLWcvDrAbUi8n4RagcXGokA7YSacroxhlbVkcnNbz+3qiQc6NqLNjrnCxaXecN+0JF
-         aMWmyDIfIMlHz4OnpA0Pl+j8rgShoBUrcpg5kmUoX/JlofhgbXqaINKLGwq2vLl6/yYo
-         qC4PjDHg1+urSROckXBmjmoUMHZbuTww/hawxjf9k9JY+lBLkuOKo6QKjIOaQjuKDpTl
-         KfRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797220017; x=1797824817; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
-        b=fbJOoys8QMKG+de6d3Bcp/H9wBNlSslW7NR5qiJ2PJPZ8elhbzdSApIlZEyBLILSpJ
-         QreSh03Oq5zXGfRaRn8rIgOKZ4t/6qdXjTERRCrmSMvcg8Vk6U/8hteB/9cjV6Kjk6t1
-         AiExw76QvJ3qXQDmBFz1nev0xL8QgoCc9gP8p1ShNY5tZ2wpiNS0TjhkSdY6lrr/EfhR
-         6mUiV26h736urYNQ7K10w8h7YOIRk83POgptom80aICbcOlKZWtmGeMzlS6mqD7aFrPi
-         bZLVqIvcw1EiumF7fXrf4B5Cc0aS7KJmgagU2IQR1q0VrSjkJMl7Qcfe/IaSzZN1NQXZ
-         gNpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797220017; x=1797824817;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L6+mw0gufv701vsL+xDqvdftg1Y2p9oMZcOY7mMRfOE=;
-        b=ZlhCYsTJqHMt45haseUDZuvDM+BZAWIG2pnQBf36w+SHxpbXs2lSAMCTLBC3WMZdaM
-         d4dSjSh1+WmmdZ9BlASOLBNxBJpzmN1FCsi0EIOOf++9sriNceU44CRirT9eUO+W/BgY
-         KjoegcSnR7wiA6UDqMCzYR7gEcPmGaRkYpIjE9aa9dvzIgV1K1ghL7uXyJ8017Krkng+
-         o6BBQxjDTioTI4Wl+6mi9vg8Nh2jAjE5c7lmJ2jahmlAcqNHTbvDdzfF7+xbQbD3IFYu
-         QE5a78tjZgL+FF2yTXZ79I9ahYato2uH/no/soxAtFVoIjm0+vKMB0YaJjuyVA4D9EnK
-         VHpA==
-X-Forwarded-Encrypted: i=1; AL+hErE31+JklCphz098iDprFv96VGzzULfB1ZBxMJtvWAAdnfiJrXwk0bN+BHSfXBIoq40buUBb50Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bzxcUgGYXJ8JqRPNNmkzf05d3rlgTlAHgbLZRcUAw57P5yMTE
-	mHm8XQdRsfEAzR3Xe7TrEQPgQOzrV9oQy1EYRwxFPno1xeaSlxCurtuXKjYXJv6jyc2//3Rl/Vk
-	pnY0X3S/eMXYYivofUXT68gob6zfYN84=
-X-Gm-Gg: AZFdTZfeXjORDTW0Je8ioZe4RqzCqJR/4PcnXXj5hjxWWVdyoc8r+TmvwmPoImdvvBk
-	oe16EZJkqYdveT1OskunoJ9kq/WrIidr11fZMPEqxRba/8ktSkfsrjPXVtXCzzxExARVqcjqf5+
-	8txaBKnyEiGgA14x1nOQF3LwYW5MurKYCMMtDW3BtsFi77RrgE2ksUBYexowEgGe37tK2mhTnho
-	sSc4EULWnMTVybWkhQ+x9eXkOXzRkoC7BOQjof73XFCliUBBu3jHFP0p9I3BYTvCTuU4yxLIm1n
-	2CvonC66h1vjmNmSgO0IxdSfFLGr0TeqdPKuL7BEncQdnGcl7P58PjRPBKLfl9b3mCp+1xFOQ2H
-	mZ3itoPVD8/Rh9fj1cD5iVRxPOC4Vo/O+uLXlbWkRdZPj51dLxfr7yJ7S0oLZDZ6Sw226d/1Uyo
-	c=
-X-Received: by 2002:a05:620a:7081:b0:94c:985f:d64b with SMTP id
- af79cd13be357-94c985fe92cmr185677385a.62.1797220017351; Sun, 13 Dec 2026
- 19:46:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OuWLTHpm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797220613;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NYCAnlgCaMFwKHRE/CQUEnyRx8RiNCFW29vH5wrjgO4=;
+	b=OuWLTHpm8NLwW35ZbRzGrsJX77Kk06biFi6a//gz4hMCkYpSgK5QF1y3LZgGGvH1ZxyO7y
+	RWwMOWyJTXFthrYeZXxHcI526vhibA+QWr+Sip3/foOkJoDXEiP8K2x/5Ua64SvL84wK/w
+	WTmmNEAEc4yCqrO0RE35XfbrJSYEzGQ=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-302-sQUmss7OMIiho9r-rLyQjQ-1; Mon,
+ 14 Dec 2026 03:56:48 +0000
+X-MC-Unique: sQUmss7OMIiho9r-rLyQjQ-1
+X-Mimecast-MFC-AGG-ID: sQUmss7OMIiho9r-rLyQjQ_1797220606
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 11EE519560AA;
+	Mon, 14 Dec 2026 03:56:46 +0000 (UTC)
+Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 755211800BFA;
+	Mon, 14 Dec 2026 03:56:42 +0000 (UTC)
+From: Augusto Caringi <acaringi@redhat.com>
+To: linux-acpi@vger.kernel.org
+Cc: rafael@kernel.org,
+	christian.poetzsch@kernkonzept.com,
+	mika.westerberg@linux.intel.com,
+	sashal@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Augusto Caringi <acaringi@redhat.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon, 14 Dec 2026 00:56:27 -0300
+Message-ID: <20261214035628.2306816-1-acaringi@redhat.com>
+In-Reply-To: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,28 +85,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213-drm-msm-dsi-phy-s2idle-iface-clk-v1-1-b5069d3abf52@gmail.com>
- <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
-In-Reply-To: <9C524CA4-FE97-46C7-B497-52C16317A028@gmail.com>
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Date: Mon, 14 Dec 2026 04:46:46 +0100
-X-Gm-Features: Aa3M54pfE8PpCQufWfq4_IPd0EhnPf3sKZjRZ0k4XstceRlGkGjtDHIYyhnu4i8
-Message-ID: <CALemegGHab37HuaOQbYy20j-7KQfYt4KYx54FpNCmo-fmJa37w@mail.gmail.com>
-Subject: Re: [PATCH] drm/msm/dsi/phy: Unprepare iface clock across system suspend
-To: Adam Azuddin <azuddinadam@gmail.com>
-Cc: Lorenzo Golluscio via B4 Relay <devnull+gollusciolorenzo.gmail.com@kernel.org>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Thanks, Adam. I tested 5d803e181196 on the OnePlus Pad 3 with my patch
-removed. The DSI AHB clock and bi_tcxo were both unprepared during all
-three s2idle cycles, and the display resumed normally after both
-longer cycles. I=E2=80=99m withdrawing my patch.
+On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
+
+Following up on the SYNA3602 touchpad regression (BZ#2592640):
+
+The revert of 29f3bb41bb31 did not fix the issue as you expected.
+Further testing identified the actual culprit:
+
+  bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active devices
+               [ Upstream commit 55b2b8af704f ]
+
+A revert of this commit on 7.3.8 was tested by the reporter across
+4 consecutive boots, with the touchpad working correctly every time and
+no "irq 27: nobody cared" events in any of the logs.
+
+Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+through a D3cold transition during initialization after this commit,
+at a point where i2c_dw_isr is already registered. The D3cold→D0
+resume appears to generate a spurious interrupt that the driver cannot
+handle, resulting in IRQ 27 being permanently disabled and the
+subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+autosuspend delay set by the driver and the ~1 second gap observed
+between LPSS initialization and the "nobody cared" event in the boot
+logs are consistent with this theory.
+
+We also noticed your patch series on linux-pm ("PM: runtime: Avoid
+suspends without respecting autosuspend delay" and related) which may
+address the root cause. Is the linux-pm series expected to land in
+stable, or would reverting bb77d679bdf6 from 7.3.y be the recommended
+short-term fix?
+
