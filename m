@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239276;
-	b=S9dhUzYyWBLJaDSA4dt5NEaKMvFREwsOg27D6NEmROoATYczHiOWh7tUdHDopluHa7Qw
-	 wsnNI5OHKelWwItqAkqeKwdg5iz0hNUjFWVYKRDWIQGT5V/xStVmP9uZhG2AaUJIC6DZj
-	 I1/RWhTnsGSr+fes9VuKGaRFkSO2F97zcVCCyZBafCztS7/zZttRYM6GPuIRGDONMnqvk
-	 yNk1+OnmXkhDrabSs6I8ot+4t4p8yZjbEnAyCamDszXa1GaT57jQJrXX1QGLPHZWH1HNq
-	 NCPpjHX85vqwyzAHMWnS/Ckq8P7Nw8lOAc+O7f4FPQpjFMCgWIHydROs1wUSY1D/G0Q==
+	t=1797239277;
+	b=hUJmmKdFwGf1Q2ChHGp4BvYFwZVcxV26QJceaPiiLSkjZAqM4q090kc63vEppTPeSNZL
+	 I/O0lY0SA2sYfi/c2YlehRjfm10xQBft8HQ2SJ1AvD1+FB5oyRdHcqPmHOi4WL+MIYMTK
+	 BWL/57APnJQOORhtJGf307qX13qpcp8dcLtDRalWOUTarMgVBpIcgq/7/sv1DGlgngPzS
+	 qNRRla0acYcHP2yEbgHcQA7Pm8tGwNt3V8kCie3EN+t1gtyzjBuspb0nzY4OwUq+XxvCW
+	 ODYzcoX1jqStWD3Pgf+DJokvN0uUJf50UdWxtS0Xy750jRi9ZovoiLOAjqm6bQUs5uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
-	b=sZRSqdOgNk0NDXYChDY5QM6BhCCaIrNzXU5sPO/8+nxO6jya4yiyfLugvsQb9HLCrllP
-	 e33AtwMeMh2dPXHbyrDqWxg70oMUFiAgBh83suFMgMXdaKBps3UkP8VUyWvsc0N7KSH6b
-	 so3Wjl4thf1sPL/9HuKSjJ3KWlmlKxn9gBmlvheOKPnNfbsJaM1RTBTV/HNDFbZ1M2R5U
-	 M/BmI1+lIYq1SPZKfvDYcmOZs+rwKWhjzdp0te7dKm4GBfcrqKAqDtaRSiSUZ+1gp3s7o
-	 U2u+zDnUoTRPUniNe7jjz/w3P+ccx1Hp1EIqWtZNAO1cZ/XX64XP8P88WWsldVhtIwQ==
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
+	b=tbSy+mxyBhpH3phY9p4DpmFZERx0i3W77ENyht1fCJI3UXYCs65HMv9R4gl++GTaqyDl
+	 LPNVEZN3W5rWy2ckgGp8D7GxTC90rB86ZtjTgMsIUx5h2ryre62q/0ZGPb4Ii5DTQEBcx
+	 xtIjnfyuuqdDlEtIf4t8+eO1S9q5cB0aUxL8jdo63cnzAH45Me2kk8Saa2ycqGidudO37
+	 IbkXodkjt8/BPRbKulBk0LpEN55dAVFdupx3rHt1bPpwIluUVKyh3mEE+wSKXTy5AqH2S
+	 R+mRqnFitbz4Hu2YaJmIlXBwXT4+7ckzB+s9m8j5WqoZmGF2Ehub+ed8gmxQK9/CntQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5425606A6B3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E946E606BF6B;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTYeng55
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1691F01576;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZknfCl0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C54E1F01D62;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239276;
-	bh=9FlaywQ/yhp3SJ+JOdqxxGC0mJJHmxEPQchFe75oRaE=;
+	bh=Fil2uKrzja4K4UQZzrE41jximdiYnvD3CVOnPAP6klM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LTYeng55vQPgy0iL57nWtAo7JzLz4KwAyx3rTEiC9MFrpOZpIOJzHt9Zv/VpX+3po
-	 BS7Y+8narrgFki3mbmBZI+XhVon5yHHdlKVxPyNSjpzPOgucWyQaZUV2AftjXXPVs4
-	 Riyly0gXicEvd6E7PkOWYvRfOUviehZfIqv5hax6fpQNQ60VXPzMN66AmYrxOB0HP5
-	 H4IR8qwbPFyoN3ucSXSNdySKwYIXyffXe6ajyN+AE9KFtl3fGsG0e7mwYAWIMlb3OO
-	 llVVhFFql50gaO29Jk1Ilw4ulpyGMaZkNTmRYnCxJnenjwk0cfw2P4DlVjYQhW9/gB
-	 AfTKJTHe+i98Q==
+	b=hZknfCl0We4ohQ7oz8A0HeW209orumge94LOoitf08475m7gGRuOx5lqspo5fTRPW
+	 Thp7/vL0nhbrCcaEW9WNLwYmrtrWG0hKUfT0W5jNg8oOraU48gkNJJs771PqjtTnBr
+	 JLwyKIcjJTjMGABAM2SR3HiaPReB41q1cw7SVjggp6QYHtcyS/zu/485MF/AHpN2bf
+	 s/Pi8beHFbONfzvSdMMuDzGuKlbkXELBJ6ggxWQer/KLBubHBGDa9Xvj4e3OBAwb0r
+	 VfP4UoivVrMY24KvLeDyPqhDTOrYOOYfEVOfsKPGlExCW3e3+8DwYRxoEK22xn1+xu
+	 oj/FgC0qLVKMw==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Benjamin Fair <benjaminfair@google.com>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tomer Maimon <tmaimon77@gmail.com>, Tali Perry <tali.perry1@gmail.com>, linux-kernel@vger.kernel.org, 
-	linux-iio@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Patrick Venture <venture@google.com>, Jonathan Cameron <jic23@kernel.org>, openbmc@lists.ozlabs.org, 
-	stable@vger.kernel.org, Nancy Yuen <yuenn@google.com>, Andy Shevchenko <andy@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>
-Subject: Re: [PATCH] iio: adc: npcm: initialize the wait queue before
- requesting the IRQ
-Message-ID: <20261214-armored-tarantula-of-contentment-fc3779@quoll>
-References: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: adc: berlin2-adc: init waitqueue before requesting
+ IRQs
+Message-ID: <20261214-elite-fluffy-leopard-f0ac33@quoll>
+References: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,78 +61,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034854.2883955-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034811.2883448-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:48:53 +0800, Yuanfu Xie wrote:
-> npcm_adc_probe() registers npcm_adc_isr with devm_request_irq() at
-> drivers/iio/adc/npcm_adc.c:249, but initializes info->wq with
-> init_waitqueue_head() only at :278.  info comes from
-> devm_iio_device_alloc(), which zeroes it, so throughout that window
-> info->wq is an all-zero wait_queue_head.
+On Sat, 12 Dec 2026 11:48:10 +0800, Yuanfu Xie wrote:
+> berlin2_adc_probe() requests the ADC and temperature-sensor handlers at
+> drivers/iio/adc/berlin2-adc.c:319 and :324 but initializes priv->wq only
+> at :329.  __setup_irq() publishes the new action with *old_ptr = new at
+> kernel/irq/manage.c:1796 and releases desc->lock and request_mutex before
+> it returns (kernel/irq/manage.c:1814 and :1816), so the ADC handler can run
+> as soon as the request at :319 returns, with probe still anywhere between
+> :319 and :329, including the remaining steps up to the second request at
+> :324.
 > 
-> The interrupt line is live as soon as devm_request_irq() returns, and the
-> window also contains calls that can sleep (devm_regulator_get_optional(),
-> regulator_enable()).  Before :249 the only access to NPCM_ADCCON is the
-> ioread32() at :240, which computes the sample rate; the first writes are
-> the REFSEL updates at :263/:274, still after the request, and they leave
-> the other bits as they are.  ADC_EN and INT_EN are written only at
-> :281-:284, after :278.  An interrupt from the controller in this window
-> therefore needs the ADC and its interrupt to be enabled already, for
-> instance by firmware or the bootloader.
+> priv comes from the zeroed allocation in iio_device_alloc()
+> (drivers/iio/industrialio-core.c:1755), so during that window
+> wq.head.next is NULL and wq.lock has no lockdep class.  If the handler
+> sees DATA_RDY set, berlin2_adc_irq() calls wake_up_interruptible() at
+> :254, __wake_up_common() (kernel/sched/wait.c:97) walks wq.head at :105
+> and dereferences the NULL list entry.  With lockdep enabled the zeroed
+> spinlock is reported first as "trying to register non-static key"
+> (kernel/locking/lockdep.c:1024); the dereference itself is reported as
+> a null-ptr-deref in __wake_up_common().
 > 
-> If NPCM_ADCCON_ADC_INT_ST is set in NPCM_ADCCON when npcm_adc_isr() runs
-> there, npcm_adc_isr() takes the branch at :106 and calls
-> wake_up_interruptible(&info->wq) at :108.  __wake_up_common() then walks
-> wq_head->head, whose next pointer is still NULL, and follows the
-> resulting pointer in interrupt context.
-> 
-> A trimmed report from an x86_64 KASAN build, with the unmodified driver
-> and an interrupt injected right after devm_request_irq() returned:
+> The report from a KASAN and lockdep kernel with an unmodified module:
 > 
 >  BUG: KASAN: null-ptr-deref in __wake_up_common+0x5f/0x140
->  Read of size 8 at addr 0000000000000000 by task repro/87
->  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+>  Read of size 8 at addr 0000000000000000 by task repro/90
 >  Call Trace:
->   <IRQ>
 >   __wake_up_common+0x5f/0x140
 >   __wake_up+0x36/0x60
->   npcm_adc_isr+0x77/0x90 [npcm_adc]
+>   berlin2_adc_irq+0x14d/0x160 [berlin2_adc]
 >   __handle_irq_event_percpu+0x115/0x430
->   handle_simple_irq+0xdf/0x100
->   irq_sim_handle_irq+0x165/0x170
->   </IRQ>
+>   handle_irq_event+0x59/0xc0
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
 >  RIP: 0010:__wake_up_common+0x5f/0x140
->  RBP: 0000000000000000 R08: 0000000000000001 R09: fffffbfff0c48714
->  CR2: 0000000000000000 CR3: 000000000a36f005 CR4: 0000000000770ef0
->  Kernel panic - not syncing: Fatal exception in interrupt
+>  CR2: 0000000000000000
 > 
-> Move init_waitqueue_head() above platform_get_irq(), so the wait queue is
-> usable before the handler can run.  The error paths below that point do
-> not change: init_waitqueue_head() initializes a field of the already
-> allocated info and takes no resource, so no failure exit needs a matching
-> undo.
+> Move init_waitqueue_head() to just after iio_priv(), before the
+> interrupts are requested.  It only writes priv->wq, needs nothing that is
+> set up later in probe, and allocates no resource, so no error path
+> changes.
 > 
-> Fixes: 9bf85fbc9d8f ("iio: adc: add NPCM ADC driver")
+> Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/iio/adc/berlin2-adc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Tested in a QEMU guest on Linux 7.4-rc6 with KASAN and lockdep.  The
-> npcm_adc module was built from the unmodified source; a test module
-> provided the device tree node, the clock and reset providers, an irq_sim
-> interrupt controller and a RAM page as the register block, preset
-> NPCM_ADCCON_ADC_INT_ST, and injected interrupts while a kretprobe held the
-> probe for 1500 ms after devm_request_irq().  The report above appeared in 3/3
-> runs.  With this patch applied, the same injection in the same window and
-> again after the window produced no report and the probe completed, in 2/2
-> runs.  checkpatch --strict is clean.  The patch applies to master
-> b3b75d4f18c4, where the order is unchanged.
+> Tested on a 7.4-rc6 kernel with KASAN and lockdep in QEMU, with the
+> berlin2-adc module built from unmodified source and the probe held for
+> 1000 ms right after the first devm_request_irq() (the ADC handler at
+> :319) returned, while an ADC interrupt was raised on the other CPU: the
+> "trying to register non-static key" report and the null-ptr-deref in
+> __wake_up_common() appeared in 3/3 runs.  With this change applied the
+> same test gave no report in 1/1 run and probe completed.  The system used
+> lacks a Berlin2 SoC, so the syscon regmap, the two interrupts and the
+> interrupt source come from a test module; only the environment is
+> replaced.  checkpatch --strict reports no style problems (the sign-off
+> is added before sending), and the change applies to master
+> b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
-> 
->  drivers/iio/adc/npcm_adc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
