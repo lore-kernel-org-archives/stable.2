@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262557;
-	b=r0zjRbWw3oXEPkAHhUOvrbiYSiujEErxqfJLGRukc2Kx4ISp8xi3+ag0U39st2dkYGgg
-	 Qb4gWXt4TFi/tS2w2uRS4ffRzGyHVBQ4j95EDgGmrs5D1TzdmSUskZTHii4LBYK3jE3iT
-	 p91AJBe1F0PRCGx/FjyCNqLdzWQejS3uLo8fMnJzgykaL41gsr74FypbDAbpK4n+ewNRs
-	 Oob4TsVC4o2CZemX3IitzX0f9Nt6nTmUAwyx2fWm/LBkwBH0Qxxe1bhMQNDW1eKMMWQt3
-	 QUIivZg9ZR406jIcXZHWsTxjiToO1cskpSULWJYU7RBKbZHhW9v7dJdo/wlR7xRY5Tg==
+	t=1797262562;
+	b=1hRrXBr7kLSRAOHh5E9AqAohwDdbIotnMKFxGR1OcQu7iLLysWHoWZn9Gs0OXHPiRP1o
+	 ld/XLFsktcri0PdyqAsfajZZDtgH8NCiubazmvG2T3hxvZm+8uiuUE+jtnfWXMnF+aiz4
+	 4XxaFJFPdnjQuhDX/csYt3l/Rv8YnEd+MQZH7a5LLe6/HR3cfe6Y45ghEhvd6iuBoyfTu
+	 fxotn55uICILLZQj3XiMA5AmlzNAA8U8L3MU1e9+EGVRwrir7OrkATc9Y9SVCb4sDHpah
+	 iMG8zmLKhkCqmEnib06ihbTqMMkBwoQaqhYMnUDIqpE43f5KUxXLT+DcVxcPC0I+zWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=phr2HeqKToAhfbiwqWwEEycNhKJX7WY2J/7tBi2DHXg=;
-	b=g+AjEkz60fFqWpCusiSRbbTWC+oENJ3kaqaxBufQem1QHgxBL61UXVPOIFyOPAPzf1WC
-	 8TGy+/bEIh/mJ/TQ3oCiTNOT/0OKKzDEdWuF+9Xjdb4JAOIBslN74W6muI9pjeOdl1Bhp
-	 XXdxjvcLgmPvS7yIX1p95jAyzfqU6jDSB7Jx7f/DHakAvIUC8hPwUtraLy0eTbvIOA7dw
-	 NIfmS+6l7ppOJrf93S/P7YZckXXRTEz5WRHqjZFlXOmqFyMdqe8wTkz0Sa9UJq+u/GKRV
-	 sy57wEM1halP5IFKgr5M+SLot4eQZo1+KteAs01lsE4qS1ISnlltB+asx2shzeQJEQA==
+	bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
+	b=BgT0Vhi6gJI7cmaOU1PjAcCM4zqNqPBkyCwb6grcz0SqkLSWulgbRdjgclB/Z+9vw9eZ
+	 bC632t/Nvd0aJNkZ9nsd/q62zVTULdypEvAx+pr1gljvxGNhNdQ3L7+mpx79fVBdB2icg
+	 dRxlCTad5NNUiliHG1XO3dchwrltp2arR/5vyEc5MzxgR//6o8a8E+wPHmPjjz9M8idar
+	 LO/VD4YztGK+t68jEH8VBRdbx/2QAteIMgzqr+5LlcThCt2qIb4ruAwjiXIIIfznF2g7O
+	 yGh6lSlMic6atcFY2ry106tJsPtp6sa5ddrpndrYVttRBr7b1U6SyZBCHSxKhM+/bmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=G1a6EI6P;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dgiPciFW;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B253C606A32E
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B253C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E4A606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E4A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=G1a6EI6P
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eb0cae896so17196361cf.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:35:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dgiPciFW
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c3c149c535so12237a12.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:36:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797262556; x=1797867356; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797262560; x=1797867360; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=phr2HeqKToAhfbiwqWwEEycNhKJX7WY2J/7tBi2DHXg=;
-        b=G1a6EI6PkPI52IXHoe7hMavaG6zF/gy2BHI/cjdM50f5NJK0Lx6ieec/Jw74zT3Fz7
-         +exVlijjMfM8uBVZgZSiYOJ77NKCIO28fyk5NPzJ+dLLt+rnYf8JSABChqujO5Mbj0dP
-         oReF/5Db0eg9muW0+o0jOONqo1JoXkOkg5PmomP5uMeJP1n5W08MgjMS2i/Uya8tSuKl
-         wXPTVhdfTpd5o6W5Qqvli7J4ox8da4nTZeweX5/Utd1sb+mEMkUvxK0UbgXzu7iHKle1
-         iS7DjnSg+08ZYHZQQjfQL2ZH1A9s4ucCCdQpCftz1EafCVUdyN5jmuC3jXoJaeP2oZ2K
-         i6zA==
+        bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
+        b=dgiPciFW+tQm8Fq3ottxDHzoBVvd8HOeK7mquaKliDO3rXlRVOxB/oiPDJt0+b013Q
+         WvYJDDeuPWJqSuwsi8TWI67K9MtTy8h392v6nPmnnG2/TPjZG4/rxUgAit73CmdioQb/
+         qdFYdrgV//7Fna7M4SgihEwzmV2OBXofjziloIUNneeb1xtrx5+PbbWYsKqpILhgfyaL
+         3DooZvAq2Se94YypzoKXakBjuKqBxZS/fK9nPF1/rnh1gs7BFoZ7V+4RyoqfY7SQ/LlP
+         8XTvR5LHJs+4lOKO9TBWSpz1+Ld8A//sBU21d8UpZLVeAQ/1HbZ9j2aoYeHe+ULfzV+m
+         VMVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262556; x=1797867356;
+        d=1e100.net; s=20260707; t=1797262560; x=1797867360;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=phr2HeqKToAhfbiwqWwEEycNhKJX7WY2J/7tBi2DHXg=;
-        b=vxMzd1pXkg0wtgl3UGUfFrb7P6zGmYQKausiAIWYZUMKkuBKARVJ4p+YPX9X0rOHDZ
-         GwDR+QXRFQogQC78yqDw0QFLJlG+hTDwq3/Z9KUFbKaWAHRDiKS0Q6UGGGSVVJ12lrBx
-         WV8VontT8D3z705FtAbFI0zp8zoukoqwD+I1QsbKAfrWu/RQPNZ1YABkvb/UWXApQxjU
-         ZhRKWStILpwNAm43AI93xPzZ4ZQKhkttZF1Kn76VlLjxs/ykNywXDPXjbk3L7MOTganl
-         WsulBn58EwUFbTs51AHi77EV6piLwx6/oQ4+xosHARSoEpNBZkUAGK18YYEkWU1ums+l
-         1r9g==
-X-Forwarded-Encrypted: i=1; AL+hErGQi8gDiGtoOsKlh3Fp3NPsBKGgfe3fnDA7eKymiDy1vw9BKRUMiILoiSBPiR/9e5cadYPiZWs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FT3J4AmKLfwt1PVoZaFIUHNq7Wflt5Tk872xLoIjwAD7w60oU
-	+CT/maWm18ShQln7bqCYnWmce0SyX/Ir0+hwGF5aT3n/5lMNjPQcRx/TYLApGM5zlQ==
-X-Gm-Gg: AZFdTZcePgAMHpJOTn8KDOmtznJp/A4Rh+D+04blBclb6rgAzxIL3183XUMAT1bzmNf
-	OJmVwBEvR2G6PxhCoakoJJwP1eKnnP8dN9o/A8MfGPecHRvCjb06w71lIZ3e8Sezo9h8bywcgTI
-	Kbm+AgCIt29uKWMGXXBtIANgtYct73ncIVtRoCbbLhB+X1xAW3u8pu5y/mfVNbG3hFz+SoFpXl9
-	ioMqDDZyBguE0bvq/nIFfhtXySc6ZoSFrbMgvaVGhc7f9a7oXFGGDsKAvm3vY3NCNRo8+LPgKlE
-	3q33NL+/Ggwllx0GKYNigCoorrvOxYV6eRD77JTdeNoqbWjCAZoCdD1JYUcRopeFQ9rvjIm1gBk
-	yZ744GefR82NKHEPYyQWAi3ZQ/Jvss2W3iOWvmU2SUwJ7a6JM1oQGvDzYBilahf762YDB6PNVWV
-	exMfuXouZ170RJJLlDq0AqI+zIf2LJ8n2qlAn13T89L2kslI1MJMSq8i3AZSptB8Z9QiRp+f58P
-	6m5XsOQd0INbcSJt6DHFRMmvhy+wV7h2q91h0t1dIxzCzjBRN2XFX7lIqGe4ABHvuefpy7GkSY6
-	AE8CFooYZc+6UGjvBRgGtN64ZOze6ul1LXa9OLKLZMNbJoM3AIx9rtxRX7FDJgHJarbb
-X-Received: by 2002:a05:622a:164f:b0:532:d202:3280 with SMTP id d75a77b69052e-55eab58c3ffmr132029211cf.17.1797262555547;
-        Mon, 14 Dec 2026 07:35:55 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd7a5adsm43341191cf.25.2026.12.14.07.35.54
+        bh=ZdHNDBI1mC0HGF8k1zShHj3CxcMycHPZCdjrLpHmxoI=;
+        b=JLOxko1ughbKdUkOP1z6k2xyQpvbUgU52fbsOQyepIuDfS2CHPsBr205HBbitZb6TK
+         vL71W0+eQEOVdXPZiJvlC+xWvjQWT/+JE0p5NCZHfIb8u4FVkVLlA77Tii5qSiztM3Y7
+         VTYwJj0K5Sx2Lr06CqdZfjbV7/yhCyhYcnBGSpaBbJt4QO9EbBdtIY25BUMh9xrbCOIl
+         SfcoRRneT72AvgsbcX1mHY+/WLShhPaHn1ggzfUQunFfDTsCq7NLqywoKjR3FylzEpnv
+         6fJRifvGoqLpoIbKdIvtEtTcURU6ikOwAEYSe410MejF367D1/wLFJ6JTKYKGX7ViuvN
+         5GXw==
+X-Forwarded-Encrypted: i=1; AL+hErGjAQW5mUzKlYopyzuhaN3l98ZjvkTfB+x+at6jursTBziOuUYk7k6+uxEfN+2g2185zlFZKDg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqCqYuX2zj/3FS+HXR0tVbZj5izOe8akIo6S4CmXspIR1to3s1
+	WKBNfCPb2ALqjTNVMfsGKwJXCqV+VH/x9POqlkbjfifW8VvGztLchE1zG3JQbFt4jg==
+X-Gm-Gg: AZFdTZeEDzsQWQ95CWBmc93KEF1L+iYxCmeGIqPs8kCXVbxtduZOUxoaRE2j3Ff4adq
+	GkLCMX2rmHWov67MOxZt6zxQq7Kgc1iVjx0m9mdQclOSZxYnDxmso0Sg5iWCx53JCJ/bXvbw2DT
+	8oiy1MqRO2wE2RF0PF7tOYzJkC9DeDIBXDJUNZHqrTRzuryqp8mSYTArMVCbfPUv1iHhIusUSGv
+	vXKI7dfuphSywYEouovNGR8LiK28g5ndXqcyV1kSJ03CRgNnVk1Kkw0lHgvvBJJq6MFd7exjjNT
+	RtBw3qwzK1uDEVZQleHBPlLcRCxjW7vRyXxvsv1WR1sb9+wz2CFauIJRH8qZzFxafnAOvtYx21b
+	PVV5CEdM21tQnXiILZ99EBHjOJEIVia9h6OIFshOHM2igUgjweWkQUbUPL2MIuXZkhqgP0YFtQ/
+	v+mhmd7PsP49i/pup44ln/mSWz8TeFcBaOPmienuifZR4TKyA699arTFPNYZx1I/Y1luq8S0eAe
+	I3EqZ2q18RtH7SdYDD6NoLLOkCrGfz33WSo8PnNfjQ7JiyTHVfbtAGPRbS16rU4i1hx6yRNsTzp
+	S8OCNndTR+8lm18s0TyvmShZJluL/1+3Lf1TrgreNTKsYjwoD3XFwzwGIewNifzSV+oNDQmRhAK
+	GVI6q3j8p3aJ1sLOS
+X-Received: by 2002:a05:6402:a594:20b0:6b1:aa31:a627 with SMTP id 4fb4d7f45d1cf-6c2e07ff70cmr94912a12.4.1797262559435;
+        Mon, 14 Dec 2026 07:35:59 -0800 (PST)
+Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ce04sm10018156f8f.40.2026.12.14.07.35.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:35:54 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:35:52 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] usb: gadget: net2280: remove sysfs file before
- unmapping registers
-Message-ID: <66291499-6076-49ea-b0f7-fa929082728b@rowland.harvard.edu>
-References: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com>
- <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
- <tencent_DBD88F0D640F9895CE89A80EF6320F73DC06@qq.com>
+        Mon, 14 Dec 2026 07:35:58 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:35:54 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Seongjun Hong <hsj0512@snu.ac.kr>
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] iommu/io-pgtable-arm: invalidate iotlb on dirty pte
+ read_and_clear
+Message-ID: <ayAM2onIBKwhqd5C@google.com>
+References: <20261026-iommu-arm-fix-missing-dirty-pages-v1-0-115b6b1cc0f5@snu.ac.kr>
+ <20261026-iommu-arm-fix-missing-dirty-pages-v1-2-115b6b1cc0f5@snu.ac.kr>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,79 +107,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_DBD88F0D640F9895CE89A80EF6320F73DC06@qq.com>
+In-Reply-To: <20261026-iommu-arm-fix-missing-dirty-pages-v1-2-115b6b1cc0f5@snu.ac.kr>
 
-On Mon, Dec 14, 2026 at 06:09:42AM +0000, Lingfei Cheng wrote:
-> With CONFIG_USB_GADGET_DEBUG_FILES enabled, net2280_remove() unmaps
-> the controller registers before removing the registers sysfs file.
-> A concurrent registers_show() can therefore read from unmapped MMIO.
-> The callback takes dev->lock, but net2280_remove() does not hold
-> that lock across iounmap().
+On Mon, Oct 26, 2026 at 01:36:44PM +0000, Seongjun Hong wrote:
+> Use io_pgtable_tlb_add_page() instead of iommu_iotlb_gather_add_range()
+> to prevent the undesirable case where iotlb invalidation cannot be executed
+> because gather->pgsize is not updated before arm_smmu_iotlb_sync().
 > 
-> This can cause a page fault in registers_show(), as observed on x86:
+> io_pgtable_tlb_add_page() leads to iommu_iotlb_gather_add_page(), which
+> updates gather->pgsize. It prevents missing iotlb invalidation because
+> arm_smmu_iotlb_sync() invalidates iotlb only when gather->pgsize is not
+> zero.
 > 
-> BUG: unable to handle page fault for address: ffffc90001a0002c
-> Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> RIP: 0010:registers_show+0xa5/0x8c0 [net2280]
-> Call Trace:
->  dev_attr_show+0x4d/0xc0
->  sysfs_kf_seq_show+0x159/0x280
->  kernfs_seq_show+0xc7/0x100
->  seq_read_iter+0x34e/0xa00
+> Update gather iova range only when IOMMU_DIRTY_NO_CLEAR flag is not set,
+> as record_dirty() does.
 > 
-> The sysfs file is the last resource created by net2280_probe(), just
-> before usb_add_gadget(). Remove it immediately after usb_del_gadget()
-> so teardown reverses registration order and active reads finish while
-> the registers are still mapped. The same cleanup runs from done when
-> usb_add_gadget() fails.
+> Since iommu_dirty_bitmap_record() becomes stale, discard it.
+
+That will create an implicit dependency between io-pgtable-arm and
+IOMMU_API, I guess that can break compiling is other configs.
+
+Thanks,
+Mostafa
+
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Fixes: 4fe88fd8b4ae ("iommu/io-pgtable-arm: Add read_and_clear_dirty() support")
 > Cc: stable@vger.kernel.org
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> Signed-off-by: Seongjun Hong <hsj0512@snu.ac.kr>
 > ---
-
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-
->  drivers/usb/gadget/udc/net2280.c |    2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/iommu/io-pgtable-arm.c | 11 +++++++++--
+>  include/linux/iommu.h          | 17 -----------------
+>  2 files changed, 9 insertions(+), 19 deletions(-)
 > 
-> Changes in v2:
-> - Move device_remove_file() immediately after usb_del_gadget()
->   to reverse the probe order, as suggested by Alan Stern.
-> 
-> v1: https://lore.kernel.org/r/tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com
-> 
-> Tested on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_USB_NET2280=m,
-> CONFIG_USB_GADGET_DEBUG_FILES=y and KASAN enabled.
-> 
-> The test ran as root in QEMU with a synthetic PCI device and a delay
-> during teardown. Concurrent sysfs reads during unbind triggered the
-> fault shown above in all four runs with the unmodified driver.
-> The fault did not recur with the v2 patch applied.
-> 
-> Testing did not cover real NET2280 hardware, unprivileged access or
-> teardown without the delay. A reproducer is available privately on
-> request.
-> 
-> diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
-> index 7c5f30cfd24d..a796c35aba6b 100644
-> --- a/drivers/usb/gadget/udc/net2280.c
-> +++ b/drivers/usb/gadget/udc/net2280.c
-> @@ -3580,6 +3580,7 @@ static void net2280_remove(struct pci_dev *pdev)
+> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
+> index 01c3f9cd5d9c..6513dac26e79 100644
+> --- a/drivers/iommu/io-pgtable-arm.c
+> +++ b/drivers/iommu/io-pgtable-arm.c
+> @@ -870,9 +870,16 @@ static int visit_dirty(struct io_pgtable_walk_data *walk_data, int lvl,
+>  	if (iopte_writeable_dirty(*ptep)) {
+>  		u64 iova = ALIGN_DOWN(walk_data->addr, size);
 >  
->  	if (dev->added)
->  		usb_del_gadget(&dev->gadget);
-> +	device_remove_file(&pdev->dev, &dev_attr_registers);
+> -		iommu_dirty_bitmap_record(dirty, iova, size);
+> -		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR))
+> +		if (dirty->bitmap)
+> +			iova_bitmap_set(dirty->bitmap, iova, size);
+> +
+> +		if (!(walk_data->flags & IOMMU_DIRTY_NO_CLEAR)) {
+>  			iopte_set_writeable_clean(ptep);
+> +			if (dirty->gather)
+> +				io_pgtable_tlb_add_page(walk_data->iop,
+> +							dirty->gather, iova,
+> +							size);
+> +		}
+>  	}
 >  
->  	BUG_ON(dev->driver);
+>  	return 0;
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a36..df57ead2cc3c 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -1106,17 +1106,6 @@ static inline void iommu_dirty_bitmap_init(struct iommu_dirty_bitmap *dirty,
+>  	dirty->gather = gather;
+>  }
 >  
-> @@ -3607,7 +3608,6 @@ static void net2280_remove(struct pci_dev *pdev)
->  				pci_resource_len(pdev, 0));
->  	if (dev->enabled)
->  		pci_disable_device(pdev);
-> -	device_remove_file(&pdev->dev, &dev_attr_registers);
+> -static inline void iommu_dirty_bitmap_record(struct iommu_dirty_bitmap *dirty,
+> -					     unsigned long iova,
+> -					     unsigned long length)
+> -{
+> -	if (dirty->bitmap)
+> -		iova_bitmap_set(dirty->bitmap, iova, length);
+> -
+> -	if (dirty->gather)
+> -		iommu_iotlb_gather_add_range(dirty->gather, iova, length);
+> -}
+> -
+>  /* PCI device grouping function */
+>  extern struct iommu_group *pci_device_group(struct device *dev);
+>  /* Generic device grouping function */
+> @@ -1449,12 +1438,6 @@ static inline void iommu_dirty_bitmap_init(struct iommu_dirty_bitmap *dirty,
+>  {
+>  }
 >  
->  	ep_info(dev, "unbind\n");
->  	usb_put_gadget(&dev->gadget);
+> -static inline void iommu_dirty_bitmap_record(struct iommu_dirty_bitmap *dirty,
+> -					     unsigned long iova,
+> -					     unsigned long length)
+> -{
+> -}
+> -
+>  static inline void iommu_device_unregister(struct iommu_device *iommu)
+>  {
+>  }
+> 
+> -- 
+> 2.43.0
 > 
