@@ -1,60 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797252763;
-	b=Im4pAtkT8Saug2L2cW1TVEHvixRLbID8RKIsoWrLjCdqyvv4h3ZhPejEhFB8QCR9rekH
-	 FE2DI43b/TifOulqlgYOceP4StlC23w9Up9CDu4SgCI60B4E4/cD8L6i3OX3SnpqSJwcR
-	 5na6xVjZncIaS8AWXXgfnIAG8IIO/33cqkPm7GhH+awgiTcQgqMBJJZPGZvKtco1iYNA7
-	 DRnOl8Fe2/jQBF9tX8QmoaeWy/L0g/3HM9pwlifa+848WsnoWFeDgEIeAzWyKmJKU349F
-	 CnrOSYc8QP/GWuHn6DLpd5kA1h4NcfnQZF9bNKre0RIRL4EHdnuV6U1r/zMmT+jLW9w==
+	t=1797252814;
+	b=JVbNlay6k6VrR19yd1ZUHHeBZ1/KGz1qCgNAmrcNOTVJLBoQLcsJulSicyXZS5FXaPZK
+	 ZPhBzD409+4KI0g0S5ZrJhsbj1in8LxFZFC1+av+1H1LsxVr+IcYCa/Ffvv0ZdIqr/LCr
+	 owMwiFC5zaj6bFpHfsqto3cienNMSdgCissyCqbYgb6rjpUAPyU0DhndE3jsHBe/joiJA
+	 0C6y+tDHwC+Pl14ionrvplaQEJqsCJigkGnBFRlsDF7WExMrEmc+QUIsXBv5RJMYevDpS
+	 +mQDgoHsCiyr+xkbn+SbSNpnMmb3iGClF4UuUcD4OH3r/8S7SowJsr/CWXBjQjHhc5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252763;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=E6wcRDNXkITvyxcShiZutQfj/dQi/J4hGu9480Tka6g=;
-	b=aFg1oNPRbvsUSB+YOK1AzgQ3ayIq8O4Qzyr++giaztY52kdTyJ4NDmOp4VhdiIpCNKJl
-	 KgKuoGgljkDMgjZ03Q87rg0mGRjt1TTJObn3wcKlQbpeR1oC0ri2Vdmot5Qe/OVjGSn+x
-	 wOLsO8AGOShrT8y7WeQATaluwmpyl4kgVXdvUACC3K4IRBmx2FM7SDd9FTQ7fksMaamCb
-	 tEUMcMVsxVlaxKHdYvtIvdcp4bPwD/7PqFs3nbtL0UrUbEeqwERJ68a+ZgbqhATCBcoTA
-	 66vFYUoEpCwemKTTGZcSaSi323XfJmwcewHmv/XOlytieAJcvQBrcDG41ft9sh9ZjxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252814;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=3vHPpwbLSV0xv8MRz+zNiGGGz3E71e62Y71+X8a7wxs=;
+	b=S6/ezTaXyK1xtmv1BEzRbiu9mcl5wuwK1y8RsMJVrzIEbhHkEZS/K0ukIgFgss2R1VHp
+	 HjO+6IOsfatbhuzrRWaxzz5SAdOOp0buGKlduyEsXubff5NVTDK6OtpSf+nXW1kHnFHHc
+	 DSQ5IjrU3J2CjS0/j+DLBC4/5RP62CGVQjIZ7PF0B8GCqx7zS7eW6t93ydiw1V4ZT/mh0
+	 2Ol3bPDH5FGwOrrvUbnLfMvqJhN4Gf5ug9WswAlvcPjaXP6RpvFuk0GPtyscOT5vIa8i7
+	 9YoFW0QFM1R9YZkNxn/TlH40yeBwwno4kQ0JAwxHsYHTawEsvr0XPD/RYN1ZCgx/ZDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wvtyy+8h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DSr4JE7S;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rnYWcbAo;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DSr4JE7S;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rnYWcbAo;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8104606A31D;
-	Mon, 14 Dec 2026 12:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32F1606A31D;
+	Mon, 14 Dec 2026 12:53:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E32F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wvtyy+8h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8951F00936;
-	Mon, 14 Dec 2026 12:52:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797252763;
-	bh=E6wcRDNXkITvyxcShiZutQfj/dQi/J4hGu9480Tka6g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Wvtyy+8hDD79jhPv9h4AamTNKG+JvhRdA+KeDVFM+dvTcbiMnYjrTwxw8vobgC8gs
-	 eIdEVFGweB+FTbZijXmB/Z230SR0G+HHQmIziYGHY0cIe+tFiNXs71smMDIGeE3ntL
-	 9Z2ptieWzrhKu79pbqTXdunmn9Vqej+eVPux3N160zFbUmnlVlHMEWKwD2v2lXR6ub
-	 VVbQNn/HOI/DrO4Gg5VoT0GETjQpIWGrGLDZ3tyxZtvQ2DrTpIvIdnFuI4zE2poGuZ
-	 jmIqeLTgUg5HSo+SbZMpOJLy+d0ziMYmdTTXBRSKAjj+eVPer0FzZ7DK+DeNax/IzH
-	 G8RlHqB+aBkNg==
-Subject:
- Re: [PATCH net] net: phy: micrel: init PTP state before registering the PHC
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
- stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 12:52:42 +0000
-Message-ID: <179725276247.3136.15874756186597466474@kernel.org>
-In-Reply-To: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261210125019.979393-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DSr4JE7S;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rnYWcbAo;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DSr4JE7S;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rnYWcbAo
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id BCD691F78A;
+	Mon, 14 Dec 2026 12:53:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797252811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3vHPpwbLSV0xv8MRz+zNiGGGz3E71e62Y71+X8a7wxs=;
+	b=DSr4JE7SmOKTRLzTJcwb02Zy3rUeum2GWZW/aTjthh3IpSOBXGhwo37Ymg5jysWUMHEd01
+	5WVQ0idYeJsCmCcvlk6JM8pg94r/TiSLCtHRyaeYrG1kjfCSsLjhG48bmca3A/BilXTqNH
+	RDIxrOFTunw/BNMfWvs7ig7vMUNbh+o=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797252811;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3vHPpwbLSV0xv8MRz+zNiGGGz3E71e62Y71+X8a7wxs=;
+	b=rnYWcbAolvYve1JpgeUcHwBa/84tdVTaV8bvo+GesOcAHXDGlfhr55CRoPojQQp+4KftcI
+	P/11XBP3odbnxmCQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=DSr4JE7S;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=rnYWcbAo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797252811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3vHPpwbLSV0xv8MRz+zNiGGGz3E71e62Y71+X8a7wxs=;
+	b=DSr4JE7SmOKTRLzTJcwb02Zy3rUeum2GWZW/aTjthh3IpSOBXGhwo37Ymg5jysWUMHEd01
+	5WVQ0idYeJsCmCcvlk6JM8pg94r/TiSLCtHRyaeYrG1kjfCSsLjhG48bmca3A/BilXTqNH
+	RDIxrOFTunw/BNMfWvs7ig7vMUNbh+o=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797252811;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3vHPpwbLSV0xv8MRz+zNiGGGz3E71e62Y71+X8a7wxs=;
+	b=rnYWcbAolvYve1JpgeUcHwBa/84tdVTaV8bvo+GesOcAHXDGlfhr55CRoPojQQp+4KftcI
+	P/11XBP3odbnxmCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8CC5613353;
+	Mon, 14 Dec 2026 12:53:31 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id patHGcvmH2tuVwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 14 Dec 2026 12:53:31 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 133AFFEF06; Mon, 14 Dec 2026 13:53:31 +0100 (CET)
+Date: Mon, 14 Dec 2026 13:53:31 +0100
+From: Jan Kara <jack@suse.cz>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>, 
+	Matthew Wilcox <willy@infradead.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/page-writeback: avoid 32-bit overflow in
+ node_dirty_limit()
+Message-ID: <q2x2m4rzlchayhfbxhhuixg6yipjsylj6kfooxcs2qerqhgewv@znc5ymc2yov5>
+References: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,156 +113,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[qq.com];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FREEMAIL_ENVRCPT(0.00)[qq.com];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email,qq.com:email];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.cz:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: BCD691F78A
+X-Spam-Flag: NO
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon 14-12-26 18:14:26, Jingyi Sun wrote:
+> In node_dirty_limit(), when vm_dirty_bytes is set, the expression
+> DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) * node_memory /
+> global_dirtyable_memory() multiplies two page counts in unsigned long
+> arithmetic before dividing.
+> 
+> On 32-bit systems (including single-node UMA machines, since
+> node_dirty_ok() is called from get_page_from_freelist()), even modest
+> configurations overflow 32-bit unsigned long. For example, with
+> 200,000 dirtyable pages (~800 MiB) and vm.dirty_bytes = 100 MiB
+> (25,600 pages), 25,600 * 200,000 wraps modulo 2^32 and yields 4,125
+> pages (~16 MiB) instead of 25,600 pages (and can collapse to 0 when
+> the product is near a multiple of 2^32).
+> 
+> Use mul_u64_u64_div_u64() to avoid intermediate multiplication
+> overflow on both 32-bit and 64-bit architectures.
+> 
+> Fixes: a756cf590853 ("mm: try to distribute dirty pages fairly across zones")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+OK, as I've checked the cost of this should be acceptable if the product is
+< 2^64 so feel free to add:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-- [High] The patch is incomplete.
+								Honza
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the clock is
-  never unregistered, which leaves a use-after-free.
-
---
-
-net: phy: micrel: init PTP state before registering the PHC
-
-The patch moves the tx_queue, phydev, ptp_lock and seconds_lock setup in
-lan8841_probe() ahead of ptp_clock_register(). Before this change, a
-userspace call on /dev/ptpN made during the registration window could
-reach lan8841_ptp_gettime64() with a NULL ptp_priv->phydev.
-
-> diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
-> index ac3a12d0e088b..4954e702a186a 100644
-> --- a/drivers/net/phy/micrel.c
-> +++ b/drivers/net/phy/micrel.c
-> @@ -6071,6 +6071,12 @@ static int lan8841_probe(struct phy_device *phydev)
->  		p->func = PTP_PF_NONE;
->  	}
+> ---
+>  mm/page-writeback.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+> index 0694ec4098f6..e2ee17f18f81 100644
+> --- a/mm/page-writeback.c
+> +++ b/mm/page-writeback.c
+> @@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_data *pgdat)
+>  	unsigned long dirty;
 >  
-> +	/* Initialize the SW */
-> +	skb_queue_head_init(&ptp_priv->tx_queue);
-> +	ptp_priv->phydev = phydev;
-> +	mutex_init(&ptp_priv->ptp_lock);
-> +	spin_lock_init(&ptp_priv->seconds_lock);
-> +
->  	ptp_priv->ptp_clock_info = lan8841_ptp_clock_info;
->  	ptp_priv->ptp_clock_info.pin_config = ptp_priv->pin_config;
->  	ptp_priv->ptp_clock = ptp_clock_register(&ptp_priv->ptp_clock_info,
-
-[Severity: High]
-Is the registration window fully closed after this change? The
-commit message says the PTP_EXTTS and PTP_PEROUT paths are out of
-scope. Even so, those paths can still oops the kernel in the same
-window this patch targets.
-
-ptp_priv->ptp_clock is only stored after ptp_clock_register() returns.
-By then posix_clock_register() has already made /dev/ptpN usable.
-Since ptp_priv sits inside the devm_kzalloc'd kszphy_priv, ptp_clock is
-still NULL during that window.
-
-Both lan8841_ptp_extts() and lan8841_ptp_perout() pass it straight to
-ptp_find_pin():
-
-drivers/net/phy/micrel.c:lan8841_ptp_extts() {
-    ...
-	pin = ptp_find_pin(ptp_priv->ptp_clock, PTP_PF_EXTTS, rq->extts.index);
-    ...
-}
-
-ptp_find_pin() dereferences ptp without a NULL check:
-
-drivers/ptp/ptp_clock.c:ptp_find_pin() {
-    ...
-	for (i = 0; i < ptp->info->n_pins; i++) {
-    ...
-}
-
-So the call chain would be:
-
-ioctl(PTP_EXTTS_REQUEST or PTP_PEROUT_REQUEST)
-  ptp_extts_request() / ptp_perout_request()
-    ops->enable() -> lan8841_ptp_enable()
-      lan8841_ptp_extts() / lan8841_ptp_perout()
-        ptp_find_pin(NULL, ...)
-
-Index 0 or 1 passes the n_ext_ts/n_per_out checks, because
-LAN8841_PTP_GPIO_NUM is 2. A second PTP_PIN_SETFUNC on the same pin can
-also get there, since ptp_disable_pinfunc() then calls ->enable(on=0).
-
-Reordering cannot fix this, because ptp_clock does not exist until
-ptp_clock_register() returns. With the Cc: stable tag and a subject that
-reads as closing the window, would it be better to fix these callbacks
-too? One option is for lan8841_ptp_extts() and lan8841_ptp_perout() to
-search ptp_priv->pin_config directly instead of calling
-ptp_find_pin(ptp_priv->ptp_clock, ...). That is the same array that
-ptp_clock_info.pin_config points to.
-
-The sibling __lan8814_ptp_probe_once() has the same ordering:
-
-	shared->ptp_clock = ptp_clock_register(&shared->ptp_clock_info,
-					       &phydev->mdio.dev);
-
-Both lan8814_ptp_perout() and lan8814_ptp_extts() call
-ptp_find_pin(shared->ptp_clock, ...). Should that path be handled as
-well?
-
-> @@ -6084,12 +6090,6 @@ static int lan8841_probe(struct phy_device *phydev)
->  	if (!ptp_priv->ptp_clock)
->  		return 0;
+>  	if (vm_dirty_bytes)
+> -		dirty = DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
+> -			node_memory / global_dirtyable_memory();
+> +		dirty = mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
+> +					    node_memory, global_dirtyable_memory());
+>  	else
+>  		dirty = vm_dirty_ratio * node_memory / 100;
 >  
-> -	/* Initialize the SW */
-> -	skb_queue_head_init(&ptp_priv->tx_queue);
-> -	ptp_priv->phydev = phydev;
-> -	mutex_init(&ptp_priv->ptp_lock);
-> -	spin_lock_init(&ptp_priv->seconds_lock);
-> -
->  	ptp_priv->mii_ts.rxtstamp = lan8841_rxtstamp;
->  	ptp_priv->mii_ts.txtstamp = lan8814_txtstamp;
->  	ptp_priv->mii_ts.hwtstamp_set = lan8841_hwtstamp_set;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but it affects the lifetime
-of the same ptp_priv fields. Is this PTP clock ever unregistered?
-
-ptp_clock_info, pin_config, ptp_lock, seconds_lock and tx_queue all
-live in devm-managed memory. priv comes from kszphy_probe():
-
-	priv = devm_kzalloc_obj(&phydev->mdio.dev, *priv);
-
-pin_config comes from devm_kzalloc_objs(). Nothing in
-drivers/net/phy/micrel.c calls ptp_clock_unregister(). The LAN8841
-entry in ksphy_driver[] has no .remove callback, and there is no
-devm_add_action() teardown either.
-
-Suppose the driver is unbound through sysfs or rmmod. Devres frees
-priv, but /dev/ptpN stays registered with ptp->info still pointing at
-&ptp_priv->ptp_clock_info. A later clock_gettime() or ioctl on an fd
-opened earlier would then go through freed memory. After a module
-unload, the callbacks would point into unloaded module text.
-
-phy_probe() can also fail after drv->probe() has returned 0, for
-example in genphy_read_abilities(), phy_setup_ports(),
-genphy_c45_read_eee_adv() or of_phy_leds(). Those failures go to:
-
-out_remove:
-	if (phydev->drv->remove)
-		phydev->drv->remove(phydev);
-
-For LAN8841 this leaves the registered clock pointing at memory that
-devres is about to free. Skbs left on ptp_priv->tx_queue are never
-purged at teardown either.
-
-Would a .remove callback, or a devm action that calls
-ptp_clock_unregister() and purges tx_queue, be needed here?
-
+> -- 
+> 2.43.0
+> 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210125019.979393-1-yuanfuxie%40stu.pku.edu.cn
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
