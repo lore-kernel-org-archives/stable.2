@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239278;
-	b=HYn90+NtwGLFYBO+I2hs7xGsJEgbh4vaJA14FpbulUJu8U+Nq11FjQLDe+WAxaAMwkDB
-	 iqgnX0cBbMm5S9YWOIk74TU8gdwNiS8Wk0C+DVXGunJMqP+wRhRziom8DMMcZnvkCjhmo
-	 p1QYbu5ympcBLt8FABmDOjcegtImAzG5LxyC+KlzWb/9wZ8wY8w7qJc1XBLwVFwiIQbr2
-	 47aUNIIchNwKyr38PTG0S16YtI78lvYlgr2tmxUf3i6GO4/r1GZHt8PoLgeihTpsRMujE
-	 iKtRVhS569w7P0s3TR4LeBAAwFajMzno4Qb6eEIhl7gArThCSRCc/b/r+2hasQjjUXg==
+	b=AAIdhlgdkG2NgWS7KT0IceWpMQB9FZmL0HKCopl4+hztCSep8gyjnncelzpZUMsN/AYH
+	 zqZj/gqku3xKstAgvLfw3gJ6fQU7bIV5u2jMqSy63GQlN67Y02Ff0TfmU+nh/Ng4jir7x
+	 GDDUESeQb40bDFDQw+6/5UlxbudtUitSo4SyV3bW/pDJ3Vu7wWurYV6ItnQM8ibpLuBpo
+	 rDZB2ttRAHE+Qab7+8nL4ahJJzRYj8qBlgw5Rf6GpG7ABBbJubm+rtS9xkyyWdjlBfPty
+	 HICYhiSKx1Ilr+vm9T46NWpEcOJwy/z5DCZj/aZQrBWZeEYlnBikBCWV3mrEztspqtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
-	b=5NrNiNOqKYpaH4xHMrO7FPx4/+WHBiiLgSGXlNPVpu4YvmObXORcNc1ht+DbkdHBDX6j
-	 argqUYv9s8c6spjwu9wOA+Bx0hqhdNm4hYz3zEWo0o0YjbKu96kp34LdrOjMD6/G6BHPb
-	 9+p0JuTZrjMQx+3yt//Ibrl/yQTd7vaJ0hWd++HMmqbw99ZVIV7hFOOB6FDYswevM81Ih
-	 pCz8dIeXG5eAxyFQpqRECtvENuVaEkbodSOM7nJBJYsfp/zm85ysGWZWwrVSKa52iXx5/
-	 OaNuNKD4Awm8iS4+nivuv9XBnJVyGvOUHxbhwUxpwtjzF34IAFkX9j76QQZPVCJU5ZQ==
+	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
+	b=32S39aLJ/wuCgEGhHj7Mwvlx7BZ9BXaA+/3k09eX2Ir0MEUVjN+K+sogQXAAAuzPlUx3
+	 GX9X/QgzPhMdsPrU5EYn9TTmrd12fZ9BBraORQgEYtuzSD39Fo31GgpERrRs+e0rb7e11
+	 yvDUs0wsE+sNtrlVcXuotWwcgYnTALrRqdh1NxKhUXl7PaK7f8nvJDB+ORyPdtR5dTX/h
+	 AgHmcQS5mCtST96ze+5oGe4uClCz7dRIRaXP91gjR9qlpjaEQBvLxQ+KFYoa63gYrDC6s
+	 ZXfYXJST9Bb6ckXrODCsi7CEizHIYd1rRtHFLQPX8CEVeAodxWkzp+F8GGirNESLHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35BA606DD8A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35E5606DD8B;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6881F01D63;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AB11F01D7A;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
+	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lfpb282cxP/ZwsmVqv7GyCJu7U9xYnSSzbtJN57WbpEsgZhijA1HZg4eju9CZFEMq
-	 +ACW0zmnKY+ctiYa9lF7KFPMwF47WN1swnHYoiqedsekmkoiTt1gsh1cY5EdhexHWq
-	 YVhLvciJr0VJBonIgavulbTGrr9IrZ8ARKuw2wuatAQsjQk0hUrfY3twXLzDw8kHSu
-	 CPMdGizL22k60HXJBZzVgUHUzRPzSRTiY3AUwRIEPno05lVIArDoknn7mQHnkRUR8n
-	 ecNztjBmY+yQIAXjRqDPEVml8U+35ccFaefn/cp1kQXs748qQEaaci1kjreUY08EiH
-	 072SZKwtiqd0A==
+	b=VvME+a0xuMkiiKUJnIdTj2vN1A+2DFbjajpz65VBJp341741je3MD16jw88BKoI52
+	 912oKpB1vyM2sFfuXdH5iqzy/EdjL75hhEZcCDP/MY26Jz0EewWgqH/9jhLj6roSXY
+	 9gdFAlGmTt2NPj3jMl3KFeWU2tSJu3/QcjJ0f6dmi8rehBbFh9SeF+AcIOqr6mL9Jv
+	 /zBwKxdtax2NYD0oDHswsWoCOnISIl8Ch7NbUY8zLTLJ0UkPjz5XxK1bXSfsCGaY6F
+	 nmiOzBmW1lyXTXhwWI4+BP9xyirKqoAZEi7v0RXTyFg/mRRwczMNSmChZ1ctN97rKo
+	 fWugnpm+4mBuQ==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, 
-	Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
-Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
- device
-Message-ID: <20261214-adamant-thoughtful-galago-34bd3d@quoll>
-References: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	stable@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
+ completion before sysfs
+Message-ID: <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
+References: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,65 +61,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:38 +0800, Yuanfu Xie wrote:
-> radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
-> which does not zero the memory, and registers the backlight device
-> before assigning pdata->encoder.  backlight_device_register() creates
-> the sysfs attributes, including actual_brightness and brightness, so
-> userspace can call radeon_legacy_backlight_get_brightness() or
-> radeon_legacy_backlight_update_status() while pdata->encoder still
-> holds uninitialized heap data.  Both callbacks dereference that
-> pointer.  KASAN reports the read, and the same callback then faults
-> on the stale value and kills the accessing task:
+On Sat, 12 Dec 2026 23:03:43 +0800, Yuanfu Xie wrote:
+> hid_go_cfg_probe() creates the gamepad configuration attribute group,
+> registers the multicolor LED class device and adds the RGB attribute
+> group before drvdata.led_cdev is assigned and
+> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+> device are usable as soon as the registration calls return, so a
+> process that reads a top-level attribute or writes the LED brightness
+> in that window reaches the driver callbacks with the fields not set up.
 > 
->  BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->  Read of size 8 at addr ffff888009456000 by task cat/945
->  Call Trace:
->   <TASK>
->   radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->   actual_brightness_show+0x5d/0xc0
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_sendfile+0x5a2/0x670
->   __x64_sys_sendfile64+0x142/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
+> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
+> read is reported at offsetof(struct led_classdev_mc, subled_info), and
+> the callback then oopses. mcu_property_out() waits on the all-zero
+> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+> it faults in list_add_tail().
 > 
-> Move the assignment of pdata->encoder and the backlight level and
-> polarity setup before backlight_device_register().  The setup reads
-> RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
-> path and does not affect error handling: when registration fails,
-> pdata is still freed as before.
+> Assign drvdata.led_cdev and initialize the completion before the first
+> registration. Both only reference the static go_cdev_rgb object and the
+> global drvdata, so nothing else depends on their old position, and the
+> error paths still return directly as before.
 > 
-> Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
+> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-> QEMU's ati-vga device (model=rv100) and the radeon module built from
-> the same tree.  The driver was loaded with backlight=1
-> connector_table=2; a kretprobe on backlight_device_register() held the
-> probe for 1 s after registration, and a reader on the second CPU read
-> actual_brightness during that window:
+> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
+> with a configfs f_hid
+> gadget that presents the gamepad interface. An environment stub sets
+> the IN endpoint address the driver expects and answers
+> hid_hw_output_report() the way the device would; a kprobe holds
+> led_classdev_register_ext() in the publish window for 3 s while a
+> process on the second CPU reads product_version and writes the LED
+> brightness.
 > 
-> - unmodified driver: KASAN use-after-free in
->   radeon_legacy_backlight_get_brightness() and the subsequent NULL
->   dereference in the same callback, 3/3 runs
-> - with this patch applied: no report and the probe completed, 1/1 run
+> - unmodified driver: 5/5 runs with both triggers inside the window;
+>   the read reports spinlock bad magic, "list_add corruption. prev is
+>   NULL." and "kernel BUG at lib/list_debug.c:25" with
+>   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+>   and the write reports "BUG: KASAN: null-ptr-deref in
+>   hid_go_brightness_set" (8-byte read at 0x2c8,
+>   offsetof(struct led_classdev_mc, subled_info)).
 > 
-> The module builds with no warnings before and after the patch (W=1 V=1,
-> x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
-> order is unchanged and the patch applies.
+> - with this patch applied: no report in 3/3 runs; in the two runs that
+>   repeated the completion trigger with the matching fixed module, both
+>   triggers completed inside the window (the product_version read
+>   returns 0, so mcu_property_out() went through the wait; the
+>   brightness write succeeds).
+> 
+> The module builds with no new warnings before and after the patch
+> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
+> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+> patch applies.
 > 
 > A reproducer is available privately on request.
+> 
+>  drivers/hid/hid-lenovo-go.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
