@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261708;
-	b=aNbpteyQa7x/CwHcBZiAKmzpd7n82ZuO0hN33+jc7PWiMJ7HalD57Eb5K9WfdziEqkN7
-	 VqqBBju3GqVEM7cyjaucfvRN+pz97Rj+BuRS3oQX7TCVMDu7TnfmfhlLU552rGRcKEvYa
-	 hcRoPN8dGOZzGIi4AzLwWa4F+bBfwwyoB5FKp4+x3QJ+tdguvtxPhyFyZ1HtLZaK5sQni
-	 eihsF1fx5OMaJU0p5S44jpOcNeBtNIKllIEt9morzVGuB/51HfygW4AD+ETVYFcjgbt0Y
-	 K3X6sNDNqB7Mjq515tby7Ni4XI8n4//ZkPJgA41yvhQWz7uumO5AWWPSjIARrfZihEA==
+	t=1797261716;
+	b=4ItUFZzcAdRVNHY2pGlIpKk7/aH34gPEP7yqCHq5vIko4cH6pPk2kr3mnsgTZQO+6z4U
+	 dd6lHTTMzdjKV0H+/gSEp3DFrnfiaM2PhEatqGbQbpIdrSBZitlLoA919/Zz89ucKZ3bk
+	 UkZYxPJcoDCcJ15FvB4ZpiM6xUV4MjquYQqgDm7V43vnzd0PdwWNF9ZAYBC7J8ngD0eWs
+	 SBPBQ0ltnv4AeKL0vMlfLCObRm5YEzEujgES6iycqwlWHmR7ik/+H8RqYRh/Hf2zRb/I2
+	 p9bnjU4jKIzz5+WMqzIWYq+CNHb/l+2Z7LtFl4EMQGqduHkeuZUC8ppxLxxIGUWC7LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261708;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Z3uKGr5lTHVo9yueDa/MAsp/zNpzcnEiqgOzcgG40Ao=;
-	b=ECDlKSIUJOq5kCQ7JDfAeQsgpnsqYDeCU613JuCvOdFAmtBX5zHut0FsVZgpSiz/SWol
-	 yNdQz9vhcuuwwV7VUZmZJSdI797WK4AxnOV26NshvPTkjtPVbvGuMs81nVr66KRL8v1Cr
-	 8hHtCTO5O3oWVwTIElzQ6YurtEJw8cwrzbNxMNC/7H49EtIKn5/nGMyRtLpot9Xvs2H9E
-	 HM1o/b9/BiN8ZtHzfcZ2v858PBwEIOJkqV7PhvXqyqWu7MHpXbE8HFfQSvACPQySK6FAq
-	 faWwa89nt2qmbJeUZxo6s9RNIEiTFqqGCn5bTt/yFUftFN3fkU0ArYphTHIJP1Yl5ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261716;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/k4//WcrXIhqQSPkDHdSgHfQyVTV6dlhQ2OGzgJeh0Y=;
+	b=jNvTG+24PE9p2/fZbG0sGugk/KvqXZ5JuSBBEptNs5mh6CK0krg713Hu0dciAtOXjApy
+	 EieU+4AmWoDINnAgRv5U+pgP38jjMsabQxS3SJtzogaek25eqddHsRnv9yekuOF1FnSSa
+	 sbdoKd2lst+x2K35dPN1j8Enkv3ovYMkr2UqjgGD3I47B+NlqZmEQZgQuHSXqK6OYVjev
+	 gtojbA7gauHFh1D+IXam1+MG0hmG87XrRQrTxJGRoU8Qg24IB7MaS8VlZNlzSdn9uQCvI
+	 A7aYhREmFj49Uo9Knbnvj8uMc6hbhyhSxC+WLb5vUCrcv13sJtqQG7MqcrAthic5xOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OrEaNxzI;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fbwt/LOj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD2D606A32C;
-	Mon, 14 Dec 2026 15:21:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD2D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6273606A31D;
+	Mon, 14 Dec 2026 15:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OrEaNxzI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797261708; x=1828797708;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Z3uKGr5lTHVo9yueDa/MAsp/zNpzcnEiqgOzcgG40Ao=;
-  b=OrEaNxzIc2FPg7qKpJEtzQRe7LAJIqeGzm5+wVNDAccMlSPg1TVqVgjd
-   1JSBDQeZu1ocS8CXXDrZQwVJ1O73AEgJcdo8rzyMvwJ4crfRZpFfFzegi
-   daDynNLAwzposEuXn/Q2BOzDpmA4sAo0yX5Ex9Yrb9xip/IcN5JTLTtSC
-   tgK3toXDb7hXzMbT/mBv80PaeoAtC4ME0fBfIagJPojfrQ/S1j6pWLycc
-   GpCGk9G2phYAyhHtP6ywxuM3ksfOgUcjU0hyrJ1++6hpPXjMyQBnIPNL2
-   Kf7UekQLLmHYqnpzg2gB/3UdAqrAnO4FmX7BMXCN9DT3ENnQTA+D+F8ma
-   w==;
-X-CSE-ConnectionGUID: cxA10NpORTCNUhv7Usz/2Q==
-X-CSE-MsgGUID: MBMXrK/YQeu+zeG7eCdoJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6408024"
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6408024"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:21:48 -0800
-X-CSE-ConnectionGUID: u2nnmWteQvKf6jVwCida7Q==
-X-CSE-MsgGUID: Hz14NtkhSI6A9gE7dUjeuw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="16697559"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa007.jf.intel.com with ESMTP; 14 Dec 2026 07:21:45 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 94ECF9B; Mon, 14 Dec 2026 16:21:44 +0100 (CET)
-Date: Mon, 14 Dec 2026 16:21:44 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-Cc: andreas.noever@gmail.com, westeri@kernel.org, YehezkelShB@gmail.com,
-	Sanath.S@amd.com, mario.limonciello@amd.com,
-	linux-usb@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] thunderbolt: Do not handle DPRX completion while
- the domain is frozen
-Message-ID: <20261214152144.GT210128@black.igk.intel.com>
-References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
- <20261214104633.2490836-4-Basavaraj.Natikar@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fbwt/LOj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E8181F01563;
+	Mon, 14 Dec 2026 15:21:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797261716;
+	bh=/k4//WcrXIhqQSPkDHdSgHfQyVTV6dlhQ2OGzgJeh0Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fbwt/LOj0VDHPhMe/Z/MJsuon9b+bmx9brrptWWxq/8Nvqthww/Nq+o/QFuUpCmkg
+	 uLGQDLO3cslFmTHfFxcPThDv9ZGlRbMt+8eKI9U7VnISB6rzMATjOK1RQANewxyAsS
+	 KSPF03196oZSp1DP4TY04951JN9YNiDPjAMFcQ3PSLg9wNPr7yt0y3P+38bJYQW+n8
+	 UIZNwcb/kUQYIE3sJigpORfBFisshu8uNbNGjLoJnQvU9Zq/9kMGGo6MwXBXlHVqBN
+	 zCQ11b0FF7sifLyGUSs6NMb2P1HNklEG/jNU7/RXZo5z/kwWeEYU8RN07c4wH3APKP
+	 /gDQyB1FuXpgQ==
+Date: Mon, 14 Dec 2026 15:21:51 +0000
+From: Lee Jones <lee@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Jin Park <jinyoungp@nvidia.com>,
+	Samuel Ortiz <sameo@linux.intel.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
+ device
+Message-ID: <20261214152151.GK4353@kernel.org>
+References: <20261213175227.3606620-1-lee@kernel.org>
+ <5d99104c-6a47-436f-afde-7a0aa2180de6@sirena.org.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,19 +61,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214104633.2490836-4-Basavaraj.Natikar@amd.com>
+In-Reply-To: <5d99104c-6a47-436f-afde-7a0aa2180de6@sirena.org.uk>
 
-On Mon, Dec 14, 2026 at 04:16:32PM +0530, Basavaraj Natikar wrote:
-> tb_freeze_noirq() clears hotplug_active and the control channel is
-> stopped right after it but the DPRX work of a DisplayPort tunnel is not
-> canceled. If the router of the DP IN adapter is USB4 or Titan Ridge the
-> work keeps polling because reading the adapter fails. For the rest it
-> marks the tunnel active and calls tb_dp_tunnel_active() right away, so
-> the callback can run while the domain is frozen and every access to the
-> adapters fails.
+On Mon, 14 Dec 2026, Mark Brown wrote:
 
-What you mean every access to the adapters fail? During the hibernation
-snapshot we briefly stop CM activity but when it is finished continue. The
-hardware is accessible all that time.
+> On Sun, Dec 13, 2026 at 05:52:16PM +0000, Lee Jones wrote:
+> > aat2870_get_regulator() returns a pointer into the static global
+> > aat2870_regulators array and mutates its fields in place, after which
+> > aat2870_regulator_probe() stores the parent MFD pointer into that shared
+> > entry.  Probing a second AAT2870 device overwrites the first device's
+> > state and leads to misrouted operations or use-after-free on removal.
+> 
+> None of these are v3, they're a set of new serieses that were split out
+> of another series.
+
+So you actually want me to resend all of these again for this minor
+infraction?  Despite requesting that they all get split out to avoid
+people receiving too much mail?  =;-)
+
+The version number doesn't even show-up once applied.
+
+I will of course re-submit if you insist; [PATCH] or [RESEND]?
+
+-- 
+Lee Jones
