@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272023;
-	b=uDe7hk7xNfHc+4DY70mV6VPXNeHMhkDgyQLzc1LJhp0uawh61uCGHl1Xjbmr+KGZCLCW
-	 Gdcvexwzt9BlGuNjXiA3jXYghw1Xz+YxaW9mMXmfAONi47ovEuSjc1cMsMJSQt3KEtXZU
-	 DqBhaSghhgx7iY0pyS33/WgmsytaKUzFkjP4E2T7YOAZR80TJlqz3PAWmAaY2KgNiFcRE
-	 F0gDR9xcVqDZkmttxdRjxAvBCjQhs9GqzuG4JxomBEBs2RwZixGM6CAfT4+4jFgvIGK8U
-	 9XQz9aONaWPnhdaElqhTlSGgMhNGu/pBh6uL1OuZmff94iTs3lYHXza5xbmBmsfQpZw==
+	t=1797272026;
+	b=Llj7mJSYNNyptNW3fTEUhtbx5rWu8qwWGls4aHx6m5mOG2Fcbe084SNXkTZFRzNUNDT5
+	 7QFtSHoPL/9iOP+qcuhrCE+sUcbiyI72pWzS4W/nZxcRTfxUCssv9FQGHI5vC9ODdjqP8
+	 HfPKq2vp8N1KoKuUb4QPHpoHnOOL0/K7ERXsQYn6Orla1HtIIW7Xjm2EMLklN904qMiSP
+	 PVX2OpilJhkAXwpujg7GI/f9f2hD+HDeXjpS/8mc1hirle77z2+mRBtHcIimkjP9ld3W+
+	 Dxkvne4uhxls21ucPAgfdn33f1rfXLlu6x3n7/A26oxepsLqQ0npnAm/cY/x7H7L+yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-	b=jIa7KyUEQ/B5Oftu+HoDXZ9XjfebwpI/+i+iO2GpvC/re+oxClLDchDY90o+LtIxUE5Z
-	 W7ARh7bDbNFmwyy1sAk3KyyPUoZwaGR2d7cogfZ0vyKH4TG02EqZtjIshALCaHgReyBaI
-	 Ve0FLEFfRehL/uHcBMxf1a3pZnYQlrs4BmNrLMnx6vVPq5hWbN0WlENGxntPKLT5uL1KQ
-	 98W91/1f/QauAw+hAHkAjG0WSb27v4uw/CEAcQIrUljzTpkgRiNtQxdyRSX1/Yfi8YJck
-	 I3/C+OIgEimjbuQHCU/SN3QfQ/tszmRS54LDYY0kqAowi2MD+mgR7FNp45ikR4TQDlg==
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
+	b=en9jYQTTjpH6kV9d/cRCPqGgf+YPdso234HBSf+NZJJQcJahC7VvlhbThTUNIlGg/UhO
+	 6UmKeRmU8BaD/GvK63StreWXyc76wyhzXcMVQA75bgkyXLnDjeiWLRv8n+JvZBY3YMVVg
+	 EmdCAf7DzIP2sBX4TJvmOHcq/XbMOUvD4082HjKF9feUvkA6l/F9O8r5q2sQsdEFQZxcg
+	 uPOVHjH+0XamOKXw7qcbLVfg3rQ9fYU0z8DMbOgdIj8XkPqsIbjcrHggL1HFwrTvnxvLw
+	 Q/DmEQveBWDhk2RbvPSsWhmHUh1cb6ZSTKsGepeXLlBg4SZXvUwmbHuVYmDfBm2KO4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A9606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:13:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9A9606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F90E606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F90E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KLtMC0Gx
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8255327a28fso3991967a34.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:13:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4dab94dc3e7so4316778b6e.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:13:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272022; x=1797876822; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-        b=KLtMC0GxcNeMUlkDNHbG+MONn+BrVgmGTKePeWk10KldfdBcURCv3LbBgvdcOiuAPi
-         PBpClqt25o+DGR8qFR82NjgJtF0JwD03Up+78SyeSEXS6yGc2+HnZ1vgaWtUwx+0ePWW
-         4ilWkDaPGyKUA5KW0lkaiCadudVD+KH5ZbAb1BUsaFkm5BlEJRWdLfTdOQezDwSMEc8S
-         cbVHnunfQHL8RSovKx2LhltqwPTUMwE4m8CBqKLxAmJrP7F8XB7Sqa5LVXJqcpKng9Yr
-         gl38eL4L7oumpBUyJa1ApL6nU1wh2AZsYr/70j/0jdlI9t7u1RT3TlEi8ZfY5ANnk3rV
-         P6wA==
+        d=google.com; s=20260707; t=1797272025; x=1797876825; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
+        b=AB8YjGMAgubrwd/9h7p1gDeA6VCQFUO6BNWESiGFBIikSrKRFKb3f2iTNUSbjcddTT
+         4HRCvpE06KJIkkF9ZegAPGqoVNeq753xu1lMlozmMOkuurZfODgocQ5yDWZOUnzWlbJP
+         TtO6VQByxFAUegN1pvCzHb+oUB2ZbN9wn42J8KmP3F3pAx8JBdpyIbg+npty7A6WdJfA
+         DlUfUjGoIbJ4iyTF+CO0yRukjZrDUnHFuXX2GNL/waVyIXsNNPZ5+h6aLNNhb6sJHF4O
+         vr+CUCsJ/0g+zrwvWdtpzneKqcKYGQ3U5Aduy9XMT8n76MRcQNTRDFwnicvw+s4vRLv+
+         WmfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272022; x=1797876822;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ZwGUN35+xtKuj/rnTkFLO1ZvrzcYroiN1G6HRkJVak=;
-        b=St2kuNX7p8SrPJWJjfk8DLvuEUURnuqYsCnMFohkJ9c5/IkF+FeGcOwGa+EF7JPAWO
-         aN7BYJACLZsx4sEZLWynSDZCBbpf5KaSjx6R5eDPljAxprmwqY/LSYjt7ZzOeVPrjeUO
-         M/n1a57yxcVcAO38oy1DEo4FVfmIm/QSbVs1QvxJ5ITTW3vRDzmnSpRUWPf3G/82UeZM
-         JWkvcPD/E7nGYo2rWO3tRJ6YIwPKam48E0gjrcPYON48OgK7EPQCmgDmWrzb6Eqz666p
-         uxkHNgchBebel/USRy9tJTtGxJ3Bf8Ti0hIWX6aO5MGL9X82HDs/SrF254tKvocEVA2J
-         ECjQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQBpIwKJAAR2mDE/YFHunM07GqdYGRRC6g8FH80MjBJWHZY1B5yJ1ar/TsG6AFF8dG7CIti3k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1JN3HzxOsO3Ow9JRsexJBh2dFjuLbr2p1j8SioqbyybwAJcSu
-	qXunsZR4q3i8hQinA9Z3+ZldJuIjL7nxk6T6LQ1Q82r+jbDAJbgvyVJa7WHbHAw1gE1/PcCWxE2
-	vItHk0NxIUA==
-X-Received: from oasw1-n2.prod.google.com ([2002:a05:6871:c781:20b0:493:7af2:196e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f006:b0:6fd:4277:16e7
- with SMTP id 006d021491bc7-71c5fb99957mr6276815eaf.23.1797272021921; Mon, 14
- Dec 2026 10:13:41 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:39 -0800
+        d=1e100.net; s=20260707; t=1797272025; x=1797876825;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
+        b=Vq0DdKvj5DGs7XMSk3oXj2Vm5tzmLF2Q88WYld3lU0d/OeNodagBaea3fWJZHL0hHF
+         Tqk6Ec3Iw37tSI2eog8avOF60q1RcOkZcYRGjmTFaVPTdtnvFOqxIs85EFE4+dPsHqll
+         uN2u8mJqQYM8CbL6HJ3SziuJiJXE6GRh8k67J+D0vN0Nqe2GFTM5ljqRMaeKnT0sRUdB
+         n+19VZjZ/X+cqLsr8CVHei1uL0hjEtUU1T5W69VExA2I+TPbQD6+FQJo9lgXdvzzePK/
+         i4qRsqSwStgVoRnZUu/f0xbBhbudIyQiBOJlb4pEtKuPRcu760P3f3v9owrAxIxPBK+7
+         HgtQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvWojfIne5m1yMIDAiFD2Gw3XpBRlj1HoAkICn9OHGUD4P2hp/30Vv04dOcrfMzGnSYXI+nPk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SzKmRsEfiWgAgWP3dRz9WOFw9k53ty+4XIOqpbFkpmE/rjBB3
+	zGmmevcnV3EACUrqSHcKtjQngXWxBYBuCnUZnyioc0LQP6E66YWmaynADoQlPGujG7AGrAcyPQW
+	aqkvPL8Dznw==
+X-Received: from oicul2-n2.prod.google.com ([2002:a05:6809:682:20b0:4f7:c2e1:73f2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c1b9:b0:576:1161:cfeb
+ with SMTP id 5614622812f47-57fedd1e135mr8394591b6e.66.1797272024888; Mon, 14
+ Dec 2026 10:13:44 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:13:42 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,64 +77,55 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181339.532706-1-irogers@google.com>
-Subject: [PATCH] media: zl10039: Copy tuner_ops before setting tuner name
+Message-ID: <20261214181342.532912-1-irogers@google.com>
+Subject: [PATCH] scsi: bfa: Fix FDMI BIOS version attribute length calculation
 From: Ian Rogers <irogers@google.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+To: Anil Gurumurthy <anil.gurumurthy@qlogic.com>, 
+	Sudarsana Kalluru <sudarsana.kalluru@qlogic.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-In zl10039_attach(), `fe->ops.tuner_ops.info.name` is populated with
-strscpy(), and immediately afterwards
-`memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops))`
-overwrites the entire `tuner_ops` structure =E2=80=94 including `info.name`=
- =E2=80=94
-with zeroes because `zl10039_ops.info.name` is not initialized.
+In bfa_fcs_lport_fdmi_build_rhba_pyld(), the `FDMI_HBA_ATTRIB_BIOS_VER`
+block computes `templen = fc_roundup(attr->len, sizeof(u32));` before
+`attr->len` has been assigned (the buffer is zero-initialized, so
+`attr->len` is 0). As a result, `templen` is overwritten with 0,
+encoding `attr->len` as 4 instead of 68 and under-counting the returned
+RHBA payload length by 64 bytes.
 
-Copy `zl10039_ops` into `fe->ops.tuner_ops` before calling strscpy() so
-the tuner name is preserved.
+Pass `templen` rather than `attr->len` to fc_roundup(), matching all the
+other FDMI attribute blocks in the same function.
 
-Fixes: 2ccf5a990656 ("V4L/DVB (12461): Add ce5039(zl10039) tuner support.")
+Fixes: d7cbc3044f2b ("[SCSI] bfa: FDMI enhancements")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by code inspection while auditing a GCC 15.2 -Wstringop-overread
-warning in zl10039.c; Gemini helped audit the file and draft the patch.
+Found by code inspection while auditing GCC 15.2 -Warray-bounds=2 on
+bfa_fcs_lport.c; Gemini helped audit the function and draft the patch.
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling zl10039_attach() with a mock I2C adapter returning ID_ZL10039:
-before the patch, fe->ops.tuner_ops.info.name was overwritten to "";
-after the patch, it is preserved as "Zarlink ZL10039 DVB-S tuner".
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+calling bfa_fcs_lport_fdmi_build_rhba_pyld() with retry_cnt=0: before
+the patch, FDMI_HBA_ATTRIB_BIOS_VER encoded attr->len=4 (64 bytes
+truncated); after the patch, it encodes attr->len=68 cleanly.
 
- drivers/media/dvb-frontends/zl10039.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/scsi/bfa/bfa_fcs_lport.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/media/dvb-frontends/zl10039.c b/drivers/media/dvb-fron=
-tends/zl10039.c
-index 696831d7544b..da7fbb2e4d82 100644
---- a/drivers/media/dvb-frontends/zl10039.c
-+++ b/drivers/media/dvb-frontends/zl10039.c
-@@ -278,6 +278,7 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
- *fe,
- 	state->id =3D state->id & 0x0f;
- 	switch (state->id) {
- 	case ID_ZL10039:
-+		memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(zl10039_ops));
- 		strscpy(fe->ops.tuner_ops.info.name,
- 			"Zarlink ZL10039 DVB-S tuner",
- 			sizeof(fe->ops.tuner_ops.info.name));
-@@ -286,8 +287,6 @@ struct dvb_frontend *zl10039_attach(struct dvb_frontend=
- *fe,
- 		dprintk("Chip ID=3D%x does not match a known type\n", state->id);
- 		goto error;
- 	}
--
--	memcpy(&fe->ops.tuner_ops, &zl10039_ops, sizeof(struct dvb_tuner_ops));
- 	fe->tuner_priv =3D state;
- 	dprintk("Tuner attached @ i2c address 0x%02x\n", i2c_addr);
- 	return fe;
---=20
+diff --git a/drivers/scsi/bfa/bfa_fcs_lport.c b/drivers/scsi/bfa/bfa_fcs_lport.c
+index 8c9d423129c0..21f04bf3d537 100644
+--- a/drivers/scsi/bfa/bfa_fcs_lport.c
++++ b/drivers/scsi/bfa/bfa_fcs_lport.c
+@@ -2093,7 +2093,7 @@ bfa_fcs_lport_fdmi_build_rhba_pyld(struct bfa_fcs_lport_fdmi_s *fdmi, u8 *pyld)
+ 		attr->type = cpu_to_be16(FDMI_HBA_ATTRIB_BIOS_VER);
+ 		templen = sizeof(fcs_hba_attr->bios_ver);
+ 		memcpy(attr->value, &fcs_hba_attr->bios_ver, templen);
+-		templen = fc_roundup(attr->len, sizeof(u32));
++		templen = fc_roundup(templen, sizeof(u32));
+ 		curr_ptr += sizeof(attr->type) + sizeof(templen) + templen;
+ 		len += templen;
+ 		count++;
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
