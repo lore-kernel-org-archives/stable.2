@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=wtydbfT8dthMSOT1EE4arwtguxpH/RqypcVvuP16/rPhsmyqYbzTKaGbXTp0MMFE17+1
-	 9D52hZNFwkYBXyjx4o+XLkrAIlcDBHgKlShGaEG7rvzRiAxOpmaRvHULNRaz3qhgTfz92
-	 KufvqXstugBPIh2GVXJq2KJMaHVRUUeRO99MsHg+R52whBcu40vQyTkj64AxcYkydn7U0
-	 ml2jTW5JsY3jaTe+eI5cves8wTsbbcD6dg+dM90VEnms39djCFm4WsEJSZSVIZkDASn/o
-	 Z3Dp76de7bug5GUyDxJ6IQTFfRqLV8rtQDEApEIQqUGJWunq0Xi03vfzSpSmHDXjyyQ==
+	b=MFr1ikZ9zIj95bMD2SgdB8dDnE65n6aJUi4d0bqKehg5Tqmh25arRelN7RTgSYrKC/4q
+	 rrWPhBEZ5dC1AfaRKkVXel+KX7Sw/XRrKG8uXBAO/gBHw41VsUwgeM6UXpvhXL0JiCfyq
+	 +lSgdrrm1UKXBkqH99qJeycw7q54g+oVEJ8T2p1s2jKkKzVRFMPjLlbjkaShkNb9D7n/K
+	 ushZz1ik0UQ8Uogh08vp1N20rlAe1x8MxtTP9W72d3iFh46QoEVHbiod7PSb6Txq8M5e0
+	 +/kaeHcInGSRymy5u7AkXrEQt6Scy3rZwm3lBOg/lgOVBtWcC7JhmoxA6k9xCp7xKAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c3Qn1fD8/W5KAG1K+3Irgq3SXYhNkINb1IEyTGbQOVA=;
-	b=z8Bxcz2zW7l8rFXbg7uZkQ3BTIvwQ2D54uyPWsrcgfs/sncWlqvb1kxku0yNnn5q8jKS
-	 JtPJOgcp1mj5zscVfdr22yal3/C3ZH82vbWliDm+N4gKBlLfZ6dwXi0DKWNvWNtpb/3IC
-	 BqBmIZupgrHiN3pAPSRvpRTW3Awoe0zwYKk+8v+MozixtqPaYgfEQWgVLmeuIANPCs0xX
-	 uWOvfBqlRlQDahnoX1j9e6LUoUlJt08qMd0YbKn7XlXvuzNBX0Lvz2pTJmteK8kjumwQC
-	 AmMvbUEOqz7iiRIiNpgUjTSeVBh960rbbXNcNy4O5Otk5v4jJvD/x/RKRhsEaOepRzA==
+	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
+	b=JxcpdeJ18//IEnGudK3Pi8WvxtD53y53IdytrSGG8HnGsRO5SoPg6l5DcqEZLZYa5LWo
+	 /ZXlV0JUTr180hsIoscjXG3FMkBe4SdMCQMD7V7BnJtBXJ8V3tbsFcefvt/yL7qielbuI
+	 uzYAWq0ISLJNVXxUx8tt3Iyw52VN8OiOR82qgXz0QLUAKo7vshQyVS3fzYrpYE845BlL+
+	 C3buu3VyNKezqbIBnjHXdp0FpQzUmCwfA29bvoKZ0UiX2oJdVWLVij8px5DL0H5m9vGKs
+	 18eaIE1j42Ps/4wAJnKLV0GeV/PPmAuI+ioQdrgGzM2eAVRi3LCMehgCbIGKVeEAQ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aURjrtOv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65559606C822;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A81606C839;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aURjrtOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72DB1F01577;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB581F01801;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=c3Qn1fD8/W5KAG1K+3Irgq3SXYhNkINb1IEyTGbQOVA=;
+	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aURjrtOv92PnJs9okXJrmTqEjT73UYFYA+Qaa7uZe72Ly0JRBuXTZ7gjd8HjE6HsE
-	 p5EUsUdm6nB4w0Mo5NbLiC500JxGXxTYwJlRkfcnfdYCA+JbM20GYIJjAiWy9SJZPV
-	 qD5VJbPKirZY/3CJbBsoFdeTibKnpO9tFIhAfSGqaMhZxUuBPbDJIE47rktfXR7c1i
-	 w7MK73BIRUfQxglj0YOawKSRg5kd7EWV2DnCv6H0MVwMZDrqunZqwsir6UJcAJlTDQ
-	 8VjZTD4S7LCRH96PwIDun9XkGiGdU1txiS8rzPbpNX9qtMZiUFQgbT8lmKqT4OBWIY
-	 9enXQyT88CB5Q==
+	b=c6dbaXazNY7d2Fh1dAr2EHI+WkV8/e2mz8JYETIdb5IpAJrteWN9EW8EIMd3zVcQR
+	 S3rWhFC3FWhmsVSIwJCntPJNgVJQ6lx3lJQfw3SQyBdzm2dUMyqC6NKCFmfDRIhpDj
+	 1Ee+G2ReS3ACdkWWkTmhVuoUkrbxwPBvazzqzA/Hu0bxRt3HdNzk1pmlVIuBwXHfNF
+	 K5vi7bYR9wiRR2tFhWndzoHP0KrdbKJpmio9/s71kc1goYoioZyRh+VSHHTjHyfU96
+	 sCpyEYeLMWUUC8EDPE/dnCdGy9BDjkL7PPaDEArfki7wDVn2ZAovdrQV1OaYt5lBGx
+	 S1fieE+8/R9cQ==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-bluetooth@vger.kernel.org, Marcel Holtmann <marcel@holtmann.org>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Alex Zhou <alex.zhou@nxp.com>, 
-	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
-	Song Xue <song.xue_1@nxp.com>
-Subject: Re: [PATCH] Bluetooth: btnxpuart: set up power save before
- registering the HCI device
-Message-ID: <20261214-huge-sensible-frog-e29cb6@quoll>
-References: <20261212041846.2913522-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux@roeck-us.net, linux-aspeed@lists.ozlabs.org, 
+	linux-hwmon@vger.kernel.org, andrew@codeconstruct.com.au, 
+	linux-arm-kernel@lists.infradead.org, c_mykolak@mellanox.com, linux-kernel@vger.kernel.org, 
+	ryan_chen@aspeedtech.com, joel@jms.id.au, stable@vger.kernel.org, 
+	billy_tsai@aspeedtech.com
+Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
+ publishing
+Message-ID: <20261214-tan-hornet-of-fragrance-f1ff4b@quoll>
+References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,70 +62,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041846.2913522-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:18:45 +0800, Yuanfu Xie wrote:
-> nxp_serdev_probe() calls hci_register_dev() before ps_setup().
-> hci_register_dev() queues the power_on work
-> (queue_work(hdev->req_workqueue, &hdev->power_on)), so the open ->
-> setup chain starts on a workqueue before the probe thread has returned:
-> hci_init_sync() sends the first command (HCI Reset), nxp_enqueue()
-> queues its skb for btnxpuart_tx_work, and btnxpuart_tx_work() calls
-> ps_wakeup(), which takes mutex_lock(&psdata->ps_lock) while ps_setup()
-> -- which does the mutex_init(), INIT_WORK() and timer_setup() for
-> psdata -- has not run yet. nxpdev comes from devm_kzalloc(), so the
-> mutex is all-zero.
+On Sat, 12 Dec 2026 12:19:15 +0800, Yuanfu Xie wrote:
+> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+> core with devm_thermal_of_child_cooling_device_register() before assigning
+> cdev->priv and cdev->pwm_port.  The registration reaches
+> thermal_cooling_device_add() and completes device_add(), so
+> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+> cdev->priv is still NULL: cdev is a zeroed devm allocation
+> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+> dereferences cdev->priv to store the fan control value and crashes:
 > 
-> With CONFIG_DEBUG_MUTEXES this hits
-> DEBUG_LOCKS_WARN_ON(lock->magic != lock) at
-> kernel/locking/mutex.c:625 from btnxpuart_tx_work. Without it nothing
-> warns: ps_wakeup() -- which has no guard on this path -- simply takes a
-> mutex that mutex_init() has never run on, so the driver's power-save
-> locking is not established. The natural window is about 1 s (the first
-> command goes out after nxp_check_boot_sign()'s 1 s boot-signature
-> timeout); the trace below was taken with a test kretprobe that delayed
-> the return of hci_register_dev() by 8 s:
+>   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+>   Write of size 1 at addr 000000000000004e by task sh/81
 > 
->  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
->  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
->  Workqueue: events btnxpuart_tx_work [btnxpuart]
->  Call Trace:
->   <TASK>
->   btnxpuart_tx_work+0x4d/0x1f0 [btnxpuart]
->   process_one_work+0x59e/0xd00
->   worker_thread+0x30f/0x5b0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
+>   Call Trace:
+>    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+>    cur_state_store+0xe1/0x140
+>    kernfs_fop_write_iter+0x1f3/0x2b0
+>    vfs_write+0x5fd/0x7d0
+>    ksys_write+0xc9/0x160
 > 
-> Move ps_setup() before hci_register_dev(). ps_setup() only uses nxpdev,
-> hdev (allocated earlier by hci_alloc_dev()), the serdev device and OF
-> properties, all available before registration. On failure before
-> registration there is nothing to unregister, so the new
-> probe_fail_cleanup label runs ps_cleanup() and then the common
-> probe_fail path (reset_control_assert() and hci_free_dev()); a
-> hci_register_dev() failure takes the same route.
+> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+> uninitialized priv pointer.
 > 
-> Fixes: e4db90e4eb8d ("Bluetooth: btnxpuart: Resolve TX timeout error in power save stress test")
+> Move the two assignments ahead of the registration call.  They depend
+> only on the function arguments, not on the registration result, and no
+> failure path between them needs to undo them, so this only removes the
+> window without changing any other behavior.
+> 
+> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/bluetooth/btnxpuart.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+> Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
+> driver, a write to cur_state during the probe window crashed in 3/3
+> runs with the null-ptr-deref above; with this patch applied, the same
+> trigger succeeded in 2/2 runs and no splat appeared.  The window is a
+> few instructions of driver code on real hardware, so in the reproducer
+> it was widened to 1000 ms with a kretprobe module on
+> devm_thermal_of_child_cooling_device_register() and the device was
+> injected through a device tree stub; the target driver itself was
+> never modified.  The patch also applies cleanly to torvalds/master
+> b83b037f934e and to the mirror master e844957d (no runtime test
+> there).  A reproducer is available on request.
 > 
-> Tested in a QEMU guest on a v7.3 test kernel with KASAN, lockdep and
-> CONFIG_DEBUG_MUTEXES (CONFIG_BT disabled; the bluetooth core was built
-> out-of-tree from the same v7.3 source), with the btnxpuart module built
-> from an unmodified v7.3 source and bound to a stubbed serdev controller;
-> a test kretprobe delayed the return of hci_register_dev() by 8 s so the
-> power_on work ran within that window, producing the report above in 3/3
-> runs.  With this patch applied the same test gave no report in 1/1 run
-> and probe completed normally.  The order is unchanged on
-> torvalds/master e844957d87c06463, where the patch applies.
-> 
-> A reproducer is available privately on request.
+>  drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
