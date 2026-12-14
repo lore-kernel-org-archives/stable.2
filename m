@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266561;
-	b=qfpDnSvhwH4xoApYpcNROyRgVIZzmkHPZm0D6J+Em64kJ5Ae60b0t2krXoT8hsZHzrWp
-	 YAs83l0CZCKdgiRV55QxGA6hEEY0OSdFPiIAdKcYNUhq+AGgsXm+zFJ+OgporzYbbyDpl
-	 DVqhk1cxzrdDWE+Urpt58Ozfjjc0IUE5CnmuLOuu72fWKFOTCeywPYqNec7blKRmf1X5q
-	 LjloMNhT7kaWZomnvibm35rs9TQAb5mUAlPE+GvUsZasKI01wpRodjVJz1CUl/j2KSHT9
-	 Wf8E2zYoFwj1NNdmhLE1O9AtPjw17OZZhd49rgHo8CoyX8l4v4V0AapXjl8K8ClgNyw==
+	t=1797266564;
+	b=TNxTTFUIwOdnC85gZ375wWRlR5y+ivAEfLPVbX61+fW5XyWsuCuxnh8IPKfVGpvEjQ/9
+	 Q8hw1qhdMwk6u2U0OajvB1tcQ8RonGnKatouL7VFpDS/B30Ablx4Ffgoet9/iaCGgGHcX
+	 Z/dDsWVVdgQiPR52b1bfdosLzov/Dn+DSaAcOCUcfrm1vgoRCgMvdPAByAB6XoXkGppUx
+	 UqpzR2S458WEuglfqEeXvoNPBs6XXYc8anGSSuMjzsK1HYXUvfeL2V1UL4bjt2vbUvAt8
+	 0FLKAskWeCJkZl3GutudFibVZolaM0WxYv4PkP7eEOj/jaAm1cswEMsSEKm+dBTC+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266564;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0qqKE+E5NXPYb+HEImumfAQyvIrgQb4oy4HO9UuqPjM=;
-	b=lZHCC8opgtsqGO6hvYpNRzctogdV69fnVV4eNj/GSHbvXCK06jFSYp8CNZT+6blu9vhV
-	 3Y9a5CQ26zwkhtMInFK7V5mOl6ip2FZykHafEyu1/x48gat2SF5rDDcm8a5MODCiwYWAo
-	 sPyiE5oTTqJKVV79ZISTX1ewxeJfYyL1WVtfWoOMg6AASdfyijg24hCrwSDR+R88CWdPo
-	 81FzEn1++Z7ya71VI7Xz8LMyOM0EnoqbgjnA/Q9bMVhK8R9oRp5r6ynXlkEVOX7md4Q6E
-	 cf8icbmSZpe5Pezd++yTNuxOAxctl8XvSgtGNgsuHc0/N+ZPwoiivReGWozE8VZOcsw==
+	bh=ZLsdT7FnRASmWRiu+PFF3kCA4LSa3A5RIoPWEqnx794=;
+	b=HFQmAUeknDw0j1jKY4WLXtsKHU8PU0gWFi6LmwaNvv04wlbRBGckj3UztEo6vwzEcVR+
+	 9d8oQgK9OEuYUcQFU+pUPokSdN9/HjM5WkjqOBV6IvuR22liJF+8k/X+6KTjDlS9lnvDJ
+	 WaybQBIFx7SePSV6b3OikKE0a6R47Z6NM0XtFFws0vGPpUJwhlFoYqvIuOt7WrBg1ug41
+	 iiq6hQRNlGvY7p9XMfR0uou3s0itKJI4wDvf0pntwb/fid3xPAqa+/QFIiqFrZ37KPs+6
+	 RkZGfRlbaX/8Nj1a5W1e3vyFPSWi07S9gvxxeZzOeSVYb/pthw0CBJUolDGcHt0XB+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SmHTgrsd;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Sg5MLhL0;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3852606A692;
-	Mon, 14 Dec 2026 16:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3852606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87D10606A681;
+	Mon, 14 Dec 2026 16:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D10606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SmHTgrsd
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Sg5MLhL0
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 63847143D;
-	Mon, 14 Dec 2026 08:42:37 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 39B591758;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 869DE3F628;
-	Mon, 14 Dec 2026 08:42:37 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5F7693F628;
+	Mon, 14 Dec 2026 08:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266560; bh=p+HqxHPa+9VpbuHPw9QVVLp8nARIwAjlGbYq5UELna0=;
+	t=1797266562; bh=sim9CiESVIFodaa5VauJYk/eVngkZfnozSZF+G8NNuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SmHTgrsdMk56WeuSuLxyxNqTWSE+hGA+Ygarh9BcVPV91nzrDVyv2h28798/q8kYh
-	 gWVZhjxlMCVkD0XODOyl7M74OHcx8RLvnSu9u7Ee+QKJbUxWIN1ufSxwcy+ialPhW/
-	 Qc/ED5Mg6LnzJodV0j0f+aAeja24E8VdUKn70C78=
+	b=Sg5MLhL0+pud7jsEbpJS+L/dVAwZHGQca/6hhJ6OdNW8IlgQ23bL7cbrkMHkDeE9b
+	 TVgVruK6a69Nk02cM9OjllVjJ5AuCgaz5HfFqqJb0DfBijU7BXyK0caZoV1q+KU8aZ
+	 IeyTOE7LXVjGcSXVD/tgGjHhXMx6N7Xa4DlIlW60=
 From: Ryan Roberts <ryan.roberts@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -63,9 +63,9 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v1 10/14] mm: Introduce restore_ptes() for reclaim rollback
-Date: Mon, 14 Dec 2026 16:41:50 +0000
-Message-ID: <20261214164156.176202-11-ryan.roberts@arm.com>
+Subject: [PATCH v1 11/14] arm64/mm: Preserve contiguous PTE layout on reclaim rollback
+Date: Mon, 14 Dec 2026 16:41:51 +0000
+Message-ID: <20261214164156.176202-12-ryan.roberts@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
@@ -80,81 +80,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reclaim can clear present PTEs and then restore them under the same page
-table lock if unmapping fails. This rollback can leave old translations
-in the TLB, so give architectures a way to restore the original layout
-if the architecture supports multiple layouts (e.g. page vs contpte
-mappings for arm64).
+Reclaim can reinstall an aligned batch of ordinary PTEs as contiguous
+PTEs without invalidating the old translations.
 
-Require restore_ptes() to match the preceding clear and take its
-unmodified return value. Default to set_ptes() and use the new helper
-for present PTEs in the anonymous reclaim rollback path.
+For example, on a system with 4K pages and without BBML3, a task caches
+a 4K translation for one page of an aligned 64K lazyfree folio mapped
+with ordinary PTEs. The system enters reclaim (either via vmscan or
+MADV_PAGEOUT). try_to_unmap_one() clears all 16 PTEs, then rolls back
+because the folio has an extra reference. set_ptes() reinstalls the
+mapping as a contiguous block while the old 4K translation is still
+cached. When the task resumes, a TLB miss on another page in the block
+can fill a 64K translation that overlaps the cached 4K translation.
 
-arm64 will override this new helper in the next commit.
+Preserve the old layout on rollback. After unfolding any partial edge
+blocks, have the clear sample PTE_CONT from the first whole block, if
+one exists. Restore whole contiguous blocks and write ordinary PTEs
+directly for a batch with no contiguous blocks left. The restore can
+then reuse any cached translations without an extra TLB invalidation.
 
 Fixes: 354dffd29575c ("mm: support batched unmap for lazyfree large folios during reclamation")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- include/linux/pgtable.h | 27 +++++++++++++++++++++++++++
- mm/rmap.c               |  7 ++++++-
- 2 files changed, 33 insertions(+), 1 deletion(-)
+ arch/arm64/include/asm/pgtable.h | 10 ++++++++++
+ arch/arm64/mm/contpte.c          | 18 +++++++++++++++++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 8ea9c4b8395c..231567806650 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -930,6 +930,33 @@ static inline pte_t get_and_clear_ptes(struct mm_struct *mm, unsigned long addr,
- 	return get_and_clear_full_ptes(mm, addr, ptep, nr, 0);
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 8bd036b379f1..a7bced9b9b8f 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1713,6 +1713,16 @@ static __always_inline void set_ptes(struct mm_struct *mm, unsigned long addr,
+ 	}
  }
  
-+#ifndef restore_ptes
-+/**
-+ * restore_ptes - Restore a batch of PTEs after clearing them.
-+ * @mm: Address space the pages are mapped into.
-+ * @addr: Address of the first page in the range.
-+ * @ptep: Page table pointer for the first entry.
-+ * @pte: Unmodified PTE returned by the matching clear.
-+ * @nr: Number of entries to restore.
-+ *
-+ * Restore the exact range cleared by get_and_clear_ptes() or by
-+ * get_and_clear_full_ptes() with full set to 0. Pass the same @mm, @addr,
-+ * @ptep and @nr as for the clear. All entries must still be non-present.
-+ * Before the clear, the entries must have been identical apart from their
-+ * PFNs and young and dirty bits.
-+ *
-+ * May be overridden by the architecture.
-+ *
-+ * Context: The caller holds the same page table lock continuously from the
-+ * clear through the restore.
-+ */
-+static inline void restore_ptes(struct mm_struct *mm, unsigned long addr,
-+		pte_t *ptep, pte_t pte, unsigned int nr)
++#define restore_ptes restore_ptes
++static __always_inline void restore_ptes(struct mm_struct *mm, unsigned long addr,
++				pte_t *ptep, pte_t pte, unsigned int nr)
 +{
-+	set_ptes(mm, addr, ptep, pte, nr);
++	if (pte_valid_cont(pte))
++		contpte_set_ptes(mm, addr, ptep, pte, nr);
++	else
++		__set_ptes(mm, addr, ptep, pte, nr);
 +}
-+#endif
 +
- #ifndef clear_full_ptes
- /**
-  * clear_full_ptes - Clear present PTEs that map consecutive pages of the same
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 7fb38703faa2..aff7ab59ebc7 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -2390,7 +2390,12 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
- 		} else if (folio_test_anon(folio)) {
- 			if (!ttu_anon_folio(vma, folio, page, address,
- 					    pvmw.pte, pteval, nr_pages)) {
--				set_ptes(mm, address, pvmw.pte, pteval, nr_pages);
-+				if (pte_present(pteval))
-+					restore_ptes(mm, address, pvmw.pte,
-+						     pteval, nr_pages);
-+				else
-+					set_ptes(mm, address, pvmw.pte, pteval,
-+						 nr_pages);
- 				goto walk_abort;
- 			}
+ static inline void pte_clear(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep)
+ {
+diff --git a/arch/arm64/mm/contpte.c b/arch/arm64/mm/contpte.c
+index be78d8602e51..a00a724c63a0 100644
+--- a/arch/arm64/mm/contpte.c
++++ b/arch/arm64/mm/contpte.c
+@@ -501,8 +501,24 @@ pte_t contpte_get_and_clear_full_ptes(struct mm_struct *mm,
+ 				unsigned long addr, pte_t *ptep,
+ 				unsigned int nr, int full)
+ {
++	unsigned long first = ALIGN(addr, CONT_PTE_SIZE);
++	unsigned long end = addr + nr * PAGE_SIZE;
++	bool cont = false;
++	pte_t pte;
++
+ 	contpte_try_unfold_partial(mm, addr, ptep, nr);
+-	return __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++
++	/*
++	 * Whole blocks in a restorable batch have the same PTE_CONT value.
++	 * Sample the first whole block to record the layout left by unfolding.
++	 */
++	if (first < ALIGN_DOWN(end, CONT_PTE_SIZE)) {
++		pte = __ptep_get(ptep + PFN_DOWN(first - addr));
++		cont = pte_valid_cont(pte);
++	}
++
++	pte = __get_and_clear_full_ptes(mm, addr, ptep, nr, full);
++	return cont ? pte_mkcont(pte) : pte_mknoncont(pte);
+ }
+ EXPORT_SYMBOL_GPL(contpte_get_and_clear_full_ptes);
  
 -- 
 2.43.0
