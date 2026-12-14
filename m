@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271940;
-	b=NePMFBS7nxxXmiv4RIDPQ4KEASR6VZbvOuNcC4YZ/PJUBq+ys4SYES3TXl4qpyVnkCM1
-	 BOyRuOs4UG030QURMlknbRLHnkXgoTsQ/8nv2XiMXeRtvkXUlws4eQzNz56pG8MDLMEnX
-	 jp0tfd3K4cgDm2eIKPEMaGPkhFESMqt5iG7qMrGFVICXRo7DyJWC69sDrRbCwLeJOln3A
-	 PIKpvpBGQ8KfgXl8tQOVCDkKR0jEWNzv6AiHGgGsVdLFw40Gqbs7tty2wqOHi0YR4OBvs
-	 HEd0mfNhjQ1PYBCj+Lu34neQSboSnYX6CgkXEPJtywTVSeYPUiFo2USyi4GiBv+XiOA==
+	t=1797271947;
+	b=b+nrM4ILmTw9L24qSFPEdi/U8Doon5ioilXqGxMVv47zNo+OvbIkyfb54KdzEPsCyy0J
+	 dgXmgbj5Ujc4UsbkGA+21joHP+sinC9yE68n3HugMgtnuIYhJcoxVhLG9pTFqDn2oSv76
+	 jWkwzeAWdQBT0xSl9Ws4HcgU4TLRlZyf1IQ2DMu5ovLx10664Hg3H8HVuknHZ5f68L/9H
+	 25ubHcaOywEhXVnJjFuZO/AKFKr76Ey48itU3rAYOHaqyDwZ+u0eh3O3ZQQbcTtAetcG7
+	 Bq+UPwb1rIiowX923rg9Hn6jehoyYuc9gt28R5524zW62mNFz9Xym8RSlokomxs1Yew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
-	b=W3VeulEyG2aYU/YXAbVxp8428xY8F8F7H6kTMJjPTgxN+LxdM88VwCpgvix3KocjnMLt
-	 BpjI0qkcGHx1tfG1cX1ewNzzp9psDR7qLO909/+8z+DSI1EpM5oui9Wvx+hE4RwcEg0c4
-	 W3Z3c5mC+3NdAMMFsp+AJpk5HppuvyQhQSyLLsKe1icXX2iZt8l0+EoyGlwt7muxaP1JV
-	 GLHsqSA4g9aJM9h+BrNxhrD8lbqPYMjIZGuK1W4fpfdUBp4yRHjsL5ubmzVgrhpIrGsNX
-	 lXwuEfYJmovKP/rPRUpJ3Q2JVkrGRjCe2feztrVzcyavo1jt4DOyugt8XTehjY9yOLw==
+	bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
+	b=SXGBHeetnGleuy0psVSHPXHNd7U4tjFAoDa1R2KyoWV6pLevdqFEIHcUYAJnd83av42C
+	 yQjobWe0m8U9L5EUwiTW9qqHiDKlT81DNCu4S+m2NG8hoGofjmoCkLmcnyAPUnoLRlDI1
+	 xIoO0YQ/4sVWJnzhWUCMVgYxkxiQV4+F7IKONAWybzsGHForwGlsZoqNVd9gn3EdNXrS6
+	 KHc6J4sykV+raUXR8p102n9pMQ9K4frxqfs4xv7T4xAk4VV8vNBaTvM+Pj1Tvk0BVUgqq
+	 +xgNd6LqpyTnTpJ5es3YvkSXYY0NPluxCbpI11XzgLFDV/aYOSyGDKaDm16rWbk6Qfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HqoAlnc6;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p5nu6c/s";
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553B8606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553B8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101AD606A31F
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101AD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HqoAlnc6
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso6694015eec.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p5nu6c/s
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4db3db8687fso4627258b6e.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:12:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271939; x=1797876739; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797271946; x=1797876746; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
-        b=HqoAlnc6yy4uOh2q4D3j3PpB9qxVwBGYhzgC7McD1Vf0yKDeMB3+Hrra1NLmIRcGqN
-         SDtwCHpGlrOg7NmVcoDKpvfbQTc07pSQyyuJCHgKpgexfqHJ4efRYNrzgB3b+UTq1Zbi
-         hYPzLMHpC5e8dlKo2FAwjC6dpfbv4xDYUMiAJ0tgDFmFLaSBtUGSU90QCEIvgCPFVbf0
-         4ZZBTUqjBzHFVHv6V/4cA+f6ET9AI/dXx64da1ws2c75MbEBJDCLb3ZkbS/JvmeVHEDc
-         0wwg4EyPpMgPa97W4r5aD8t+d/+iT1XvPauqknU5gPBR0l4sgz+4F7j+rBn9Hw6hpwD9
-         VcBQ==
+        bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
+        b=p5nu6c/s7bfl/3yWnAFdMT0YkdIR5dq4SgvHxGOMJDVGd/6Soyrb241frPI9nSzVYZ
+         zFPR0lmJ/sQTQOAWKAPMe0IRYzFh+pGzmiYSV6JEB/knMAdnso17Gsn1UOjXy+e3caDk
+         tgXWkd1IeV6UWgBKuvsN6r9OdcJ8EAXOFkTSr+qH8ukR+z7Ym+gUhYY2RHSDotWRFJZp
+         2ahVYSH5AYM1/e77bEGcuN1ZzNqnmYe9ADxGu+sRBol9KfhQHVqSqM+lnXGNha79Yct+
+         hvkft194f7qnNM76DlX8ijG4QX7NPiuxZRGkI8w9+dWdGGYlz7LS7qsWauFiUzahzP7X
+         J0/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271939; x=1797876739;
+        d=1e100.net; s=20260707; t=1797271946; x=1797876746;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MgAMvtKA5cLxAha+nfGsdl47VcnC38ef/Hpl8wRtZNo=;
-        b=sxn3f4m4MxuOW09Oi3pwJiCoVDCF861S7NKPukkUrzcvKE2onhQnnq+ca6s9leZwCg
-         pzeCXo0qLzOw8BE0dbp5ms+Jc/vCp7eEL3fWFWgSAxXBKs7BwfqCWraM4iuspg7/ZDKY
-         8qIA30g0D1qzot7NBo8pF3wUuD47y3u5Js/f2E5QFITXv5daBQ82ytlVKG+13TYXe7sp
-         DRbiULWhEv+zw/p666TcwyYlVrexxK9ZWIIWpkg2QONG55wA5PBWVySP3W0+uGWIXBLF
-         eFV+RFBsE000nFvSXz/iGiSYvbvIBFVZ+jcjYrFR3fC1TNYbOCR22jTEXbE54iDqk5Pl
-         h4yg==
-X-Forwarded-Encrypted: i=1; AL+hErFdisTT9Bf0q9RuFMx2zHQrYMkKC8O4llafPRoI7nJ5QQpGDsrUJJ2FwEFaRw43WiRRaRDDn8c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zo5EwvKLU916fjx1w0heEsLlN3A5zqxc4av9kAp3OOqUJu29z
-	oV75jOv8hpSsWsKJuw5yeoHccs5nHc0B5Gh/rrFzhSOIzKNck6Mhki9l6Jwkou4aYooPZ1Jfm2V
-	/Uxgfu1y5qw==
-X-Received: from dyu28.prod.google.com ([2002:a05:693c:811c:b0:387:55a8:cf49])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2152:b0:381:a3bb:f945
- with SMTP id 5a478bee46e88-389f63830aamr10851738eec.22.1797271939011; Mon, 14
- Dec 2026 10:12:19 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:11 -0800
+        bh=lNjGRwa+oByClRjXNx6qG/ylgJcdqt2AAVz1oAHcJEs=;
+        b=WFcYXzViS7oXgpax3vQCENtWgXRBILgEmO/fOs9ENZRveZUiyFt16aRTj06EPITTcn
+         21b6SNli8//27pbGrUQBx3v4REvSx6ReN8l0eQlXX0ODvDBHP3T3kvdk+9z9FsQ68yEO
+         nFOdFctyul5s9YPiBTKB+scDD8PtTifjKyGUaUNo5nrT/zJesVQlgXToWiTlyJwVfrTM
+         +Zpt+TcZ8pxgVuJBVyJYUFpo1UOVGjGcF7g6bsooZynaPkheSbUX35/aYtyR8PIkQDNf
+         n5hbyN8vZEVV9whKP6KYkxC4MBYkRkonwJ3RFhW+eGvL9dDj+PlsozkWPUXegggxd9rj
+         KGUA==
+X-Forwarded-Encrypted: i=1; AL+hErHbicwTcMDfxM4lmzBupV6ret5LBaec9M2opfwCahNgv4Ylfga11Y03+17XWp/DTNnFh+oFjo0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2e0BDyTkCnwYR0WZQqE1vqh6om2YzFJFTnOEC6UM7onavCZ7N
+	fau0BTpZBeTQYw7cMMewUV5cEtoeiZ8Gmz+FbXOfpYPkDMgNi5eE3LEHQkhi6GUERaWrG7rbyb3
+	A6PYuKeXOlQ==
+X-Received: from oaus7-n1.prod.google.com ([2002:a05:6870:4347:10b0:44a:e407:f031])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:15a9:b0:4f4:6421:5efe
+ with SMTP id 5614622812f47-57fedcc2bc3mr8320071b6e.36.1797271945625; Mon, 14
+ Dec 2026 10:12:25 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:19 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,105 +77,71 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181211.524793-1-irogers@google.com>
-Subject: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in static
- clock descriptor table
+Message-ID: <20261214181219.525367-1-irogers@google.com>
+Subject: [PATCH iwl-net] ice: fix stack-use-after-scope of temp in ice_sched_add_nodes_to_layer()
 From: Ian Rogers <irogers@google.com>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, Baojun Xu <baojun.xu@ti.com>, 
-	Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: llvm@lists.linux.dev, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-aic32x4_register_clocks() writes the addresses of automatic-duration
-compound literals into the static global `aic32x4_clkdesc_array[0]` and
-`aic32x4_clkdesc_array[1]` entries. Once aic32x4_register_clocks()
-returns, those static global fields retain dangling pointers to its
-stack frame, and concurrent probes of multiple TLV320AIC32x4 codecs
-would also race modifying the shared global array.
+In ice_sched_add_nodes_to_layer(), `u32 temp` is declared inside the
+`while (*num_nodes_added < num_nodes)` loop body, but its address is
+stored in the outer-scope `first_teid_ptr` when advancing to a sibling
+parent node:
 
-Make `aic32x4_clkdesc_array` const and pass a local copy of each
-descriptor with local `pll_parents` and `clkin_parents` arrays into
-aic32x4_register_clk(). The CCF core copies `init.parent_names`
-synchronously during devm_clk_register(), so the stack arrays do not
-escape.
+    if (num_added)
+        first_teid_ptr = &temp;
 
-Fixes: 514b044cba66 ("ASoC: tlv320aic32x4: Model PLL in CCF")
-Fixes: fd2df3aeafa4 ("ASoC: tlv320aic32x4: Model CODEC_CLKIN in CCF")
+At the end of the loop iteration, `temp`'s lifetime ends, so on the
+next iteration ice_sched_add_nodes_to_hw_layer() ->
+ice_sched_add_elems() writes through `first_teid_ptr` to an out-of-scope
+stack object, which is undefined behavior under C object lifetime rules.
+
+Hoist `u32 temp;` out of the `while` loop so its lifetime covers all
+iterations of the loop.
+
+This issue was discovered by Clang's -Wlifetime-safety-use-after-scope
+warning on an x86_64 allyesconfig build (audited with AI assistance).
+Intel E800 hardware is not available, so it was validated in QEMU
+(x86_64 + KASAN/UBSAN, with ice_sched.o built with
+-fsanitize-address-use-after-scope) using a temporary KUnit harness
+that mocks AQ add/query helpers to exercise the sibling-parent spill
+path: disassembly confirmed `temp` was 0xf8-poisoned at loop-body exit
+before the patch and stays live across all iterations after the patch,
+with multi-parent node addition passing cleanly (no kernel selftests
+cover this driver path).
+
+Fixes: 7fb09a737536 ("ice: Modify recursive way of adding nodes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by GCC 15.2 (-Wdangling-pointer=2) and Clang
-(-Wlifetime-safety-dangling-global) on an x86_64 allyesconfig build;
 Gemini helped audit the warning and draft the patch.
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling aic32x4_register_clocks() with a mock MMIO regmap: before the
-patch, aic32x4_clkdesc_array[0..1].parent_names pointed into the dead
-stack frame (object_is_on_stack() == true) and was overwritten by
-subsequent stack frames; after the patch, the static const table remains
-intact with zero KASAN/UBSAN errors.
+ drivers/net/ethernet/intel/ice/ice_sched.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- sound/soc/codecs/tlv320aic32x4-clk.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
-
-diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
-index 9ab794de823f..6d82c00cd819 100644
---- a/sound/soc/codecs/tlv320aic32x4-clk.c
-+++ b/sound/soc/codecs/tlv320aic32x4-clk.c
-@@ -399,7 +399,7 @@ static const struct clk_ops aic32x4_bdiv_ops = {
- 	.recalc_rate = clk_aic32x4_div_recalc_rate,
- };
+diff --git a/drivers/net/ethernet/intel/ice/ice_sched.c b/drivers/net/ethernet/intel/ice/ice_sched.c
+index a5c7a4e1ceba..befca4e49377 100644
+--- a/drivers/net/ethernet/intel/ice/ice_sched.c
++++ b/drivers/net/ethernet/intel/ice/ice_sched.c
+@@ -1069,11 +1069,11 @@ ice_sched_add_nodes_to_layer(struct ice_port_info *pi,
+ 	u32 *first_teid_ptr = first_node_teid;
+ 	u16 new_num_nodes = num_nodes;
+ 	int status = 0;
++	u32 temp;
  
--static struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
-+static const struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
- 	{
- 		.name = "pll",
- 		.parent_names =
-@@ -455,7 +455,7 @@ static struct aic32x4_clkdesc aic32x4_clkdesc_array[] = {
- };
+ 	*num_nodes_added = 0;
+ 	while (*num_nodes_added < num_nodes) {
+ 		u16 max_child_nodes, num_added = 0;
+-		u32 temp;
  
- static struct clk *aic32x4_register_clk(struct device *dev,
--					struct aic32x4_clkdesc *desc)
-+					const struct aic32x4_clkdesc *desc)
- {
- 	struct clk_aic32x4 *priv;
- 	struct clk_init_data init = {};
-@@ -482,6 +482,10 @@ static struct clk *aic32x4_register_clk(struct device *dev,
- 
- int aic32x4_register_clocks(struct device *dev, const char *mclk_name)
- {
-+	const char * const pll_parents[] = { mclk_name, "bclk", "gpio", "din" };
-+	const char * const clkin_parents[] = {
-+		mclk_name, "bclk", "gpio", "pll"
-+	};
- 	int i;
- 
- 	/*
-@@ -490,13 +494,16 @@ int aic32x4_register_clocks(struct device *dev, const char *mclk_name)
- 	 * by DT nodes so that the connections can be set up in configuration
- 	 * rather than code.
- 	 */
--	aic32x4_clkdesc_array[0].parent_names =
--			(const char* []) { mclk_name, "bclk", "gpio", "din" };
--	aic32x4_clkdesc_array[1].parent_names =
--			(const char *[]) { mclk_name, "bclk", "gpio", "pll" };
-+	for (i = 0; i < ARRAY_SIZE(aic32x4_clkdesc_array); ++i) {
-+		struct aic32x4_clkdesc desc = aic32x4_clkdesc_array[i];
- 
--	for (i = 0; i < ARRAY_SIZE(aic32x4_clkdesc_array); ++i)
--		aic32x4_register_clk(dev, &aic32x4_clkdesc_array[i]);
-+		if (i == 0)
-+			desc.parent_names = pll_parents;
-+		else if (i == 1)
-+			desc.parent_names = clkin_parents;
-+
-+		aic32x4_register_clk(dev, &desc);
-+	}
- 
- 	return 0;
- }
+ 		status = ice_sched_add_nodes_to_hw_layer(pi, tc_node, parent,
+ 							 layer,	new_num_nodes,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
