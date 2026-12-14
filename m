@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239278;
-	b=pIxVXH+Eqs8PsJtIVusjFNIvhUQWz4J47cNdLl6RIUa/c20NDkM1DS21PyCQ4jJeBNuQ
-	 efCIS4B9b5hFGU79EAuOq/2Egk85QS3jfWviuCyaqbywMnzIJhwES2YRpGDnJ7vpcbQIs
-	 PYTGOBwyQdSUlxZVouVDlsG5XnytQQpc5yKd2QQLANSTYb18xOFzrdYEIMeCp5guDMlVN
-	 LyBBGOZTcEr0/EXPdqgI0RxoumfqwIE9HPm1DMgvk3HAFBCLwtTmUael/WWRcC96XqFCu
-	 9jyTMEucDEiuDlozZq0JVuUwP9iLGpNMxWuZrFk3+4H9yRGoz2H6YojWY4BVqPgdSAw==
+	b=mF7FdLmefmpzaK76HxMo0JAihmuvCkXPdzyJIXH8w9flSEl1RGWwVpfyYq+ZkJ1NS4GD
+	 a4qJjJMKHFu6RTX2T++LDovTa+z5NeHi+aY4iXLeli46XKcTqGtgi1vTseJvuOTz+i3LK
+	 Fcjc9zGFy2EIhTh8/Bk71WhlaR51/R8OVeKbBjSH7AAKOlPWPLZlh7ZmgKgt0DaLRROO1
+	 mvkkoPKVyXRYUiZBs9h7hpq5MVi5h92jeFNTPM8XsdxZ/EGUfXc7sULN04b7d39652rCk
+	 bTBslaUeagRXWdOo96vujyTokg0cWwExCKX5/Q1aPgy6j1jSfwDnsgXwAIJ3LgtLJ9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
-	b=Yvi2dt/digB3qV++j/ziQMv1F0/pl1AL6JAwFQVWpo8yoxW7sAO1jq4OWe5hg7hGvCRG
-	 xA3ulKjlwAbn11Uq1T5PjOs7dm7g5V8nSYaODKW+bol8I88W+LADha0HFxWbEYPr3a0Lt
-	 dhZEHrFOts/ST64Tq6c/iuGJ3/pZznAqrdbyEoE+elgDG2PhEf3nhehKBIJCGGsA2HBuT
-	 DKUwv+PxOUT7UxRFI5CyqQU3N8i1cXG4AX1UGQpp9SF4NyEZYDkTtdrsT1AdGAkTt2jWX
-	 AzqZpxSGJyPPoPq2ZHlbGEmCne6HfVVv/9IgBbRmJcro9lh47id3jWXhLNpNyJ9oW/Q==
+	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
+	b=ZEPnAzdi5imQqdsrt5ZLikizwjBobuqdjUtvNw0TOJu0W9pU4ky6gpNeT9aRtJYDRQWz
+	 +Jx7eyjBt8Vk8AgRzJ4IUqO9PIUYqbvZPwst6Wu8MwFqUhmM5S7Xj7DHG9sw5+HNRkzpb
+	 oEL/6gneFbOlz+WL+BCHUoaD/OG+Kry6w1PTjgocHfXv/B3PCij18FDDZqofn/zqLomWw
+	 tfZOnVnl8UYDYnAR3XU7Uzo7W5E0liJEnZi8YxR0/qYNMkOQP7P3KA6yoMJbI0yaoZ51I
+	 Xy6qP0bWgID34GhSroF6isTGskidpS3OlbnE4XCh8O22dskuD1xdWORi7rquC8p7CjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD12C606BF4E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7EBC606DD9E;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06D41F01D6D;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouLjTuL5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F346D1F02808;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
+	bh=7H3tla+O+dJflKNdNcqui087oKFHI4rOnYxokBAnPVc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GAhVRVSn44wzahr2kJ7gyflww1ug5a+Iq9HEBvs44Smv17Un6Y5DoiiIsD74Vmcon
-	 y5hsl+4ikyFDrDlP8S9PRTAUr7d/zYXRkN0XB8hlHCvwZtqS01KN/CeMSrp5koQ1mP
-	 QAXjFQEbhOMo6d3+wvRPCnC84dbWQ2Qukt0t7V/YmC5dpbZKMlnfggGZM4HKhOtS1M
-	 bLlCr2XXj/n2KyOz0ukORGPbNbQmc8GSPQLFwKLs6n/2EwWr4xOuBUsiAjSRTVUm90
-	 EfnWXbV3yQ9gweLlX/ObU6miIYxuRRFEGcprx0g+he6OPjqf7E+M1P6CCd5BA5Yg/R
-	 PCbyxdGTAs2/w==
+	b=ouLjTuL5KK425oC09yOcqvMu3Kz5fQTYv23ub9tUJDrsgB9JfNccx0xzrW51ZWRQg
+	 6dQ5PA7hqCmS8aFw1F6pNm3duDj80EJYgI71Tet3A7KjR1fF7rFnUDuHEkuoLgI82Z
+	 1wwoZuvN74Ks9+ByBKrskM51O/ngOWRzYnGh4CHqitFsOlRr0zwxbflxzMxp6rLEI0
+	 6bD/cJ4B+2Y9qkObfwB4Oj8qql0vCr+Qc4QA/mSln2HgyeVR5PHLBBNOgFl+cBtih9
+	 PhYKjqaMGbc8toyRCY2OF+jXpAsy3NtB7Me7nyv96K69VMaxlkJzFC+sbesQN/aOzy
+	 ea+9wVIuDgpsg==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Alex Deucher <alexander.deucher@amd.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>
-Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
- device
-Message-ID: <20261214-nonchalant-subtle-ocelot-4eb8dd@quoll>
-References: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Christophe Leroy <chleroy@kernel.org>, Kees Cook <kees@kernel.org>, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] virt: fsl_hypervisor: initialize lists before
+ misc_register()
+Message-ID: <20261214-fascinating-chubby-albatross-fee41b@quoll>
+References: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,63 +59,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150033.3832595-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:00:09 +0800, Yuanfu Xie wrote:
-> radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
-> which does not zero the memory, and registers the backlight device
-> before assigning pdata->encoder.  backlight_device_register() creates
-> the sysfs attributes, including actual_brightness and brightness, so
-> userspace can call radeon_legacy_backlight_get_brightness() or
-> radeon_legacy_backlight_update_status() while pdata->encoder still
-> holds uninitialized heap data.  Both callbacks dereference that
-> pointer.  KASAN reports the read, and the same callback then faults
-> on the stale value and kills the accessing task:
+On Sat, 12 Dec 2026 23:00:32 +0800, Yuanfu Xie wrote:
+> fsl_hypervisor_init() calls misc_register() before INIT_LIST_HEAD() on
+> db_list and isr_list.  misc_register() creates /dev/fsl-hv, so the
+> device can be opened while both lists are still zeroed .bss.  The
+> first open runs fsl_hv_open(), whose list_add() on db_list trips the
+> NULL next pointer:
 > 
->  BUG: KASAN: use-after-free in radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->  Read of size 8 at addr ffff888009456000 by task cat/945
+>  list_add corruption. next is NULL.
+>  kernel BUG at lib/list_debug.c:27!
+>  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
 >  Call Trace:
 >   <TASK>
->   radeon_legacy_backlight_get_brightness+0x35/0x80 [radeon]
->   actual_brightness_show+0x5d/0xc0
->   dev_attr_show+0x3b/0x90
->   sysfs_kf_seq_show+0x129/0x1b0
->   seq_read_iter+0x2a3/0x7d0
->   do_sendfile+0x5a2/0x670
->   __x64_sys_sendfile64+0x142/0x160
+>   fsl_hv_open+0x9b/0x110 [fsl_hypervisor]
+>   misc_open+0x1a0/0x1f0
+>   chrdev_open+0x159/0x370
+>   do_dentry_open+0x253/0x850
+>   vfs_open+0x5a/0x1b0
+>   path_openat+0x96d/0xe40
+>   do_sys_openat2+0xbe/0x160
+>   __x64_sys_openat+0xd0/0x140
 >   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 >   </TASK>
 > 
-> Move the assignment of pdata->encoder and the backlight level and
-> polarity setup before backlight_device_register().  The setup reads
-> RADEON_LVDS_GEN_CNTL and only stores into pdata, so it has no failure
-> path and does not affect error handling: when registration fails,
-> pdata is still freed as before.
+> Without CONFIG_DEBUG_LIST the same list_add() writes through the NULL
+> list head and faults as well.  Move both INIT_LIST_HEAD() calls before
+> misc_register(); they have no failure path and no other initialization
+> depends on their position.
 > 
-> Fixes: 63ec0119d3720034dfd626c9785aefa5a6f972ca ("radeon: expose backlight class device for legacy LVDS encoder")
+> Fixes: 6db7199407ca56f55bc0832fb124e1ad216ea57b ("drivers/virt: introduce Freescale hypervisor management driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/radeon/radeon_legacy_encoders.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  drivers/virt/fsl_hypervisor.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, using
-> QEMU's ati-vga device (model=rv100) and the radeon module built from
-> the same tree.  The driver was loaded with backlight=1
-> connector_table=2; a kretprobe on backlight_device_register() held the
-> probe for 1 s after registration, and a reader on the second CPU read
-> actual_brightness during that window:
+> Tested with a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
+> driver was built out of tree from the unmodified v7.3 source, with
+> asm/fsl_hcalls.h supplied as a stub and a test module installing a
+> /hypervisor device tree into of_root; a kretprobe on misc_register()
+> held the load for 1.5 s, and a process on the second CPU opened
+> /dev/fsl-hv in that window:
 > 
-> - unmodified driver: KASAN use-after-free in
->   radeon_legacy_backlight_get_brightness() and the subsequent NULL
->   dereference in the same callback, 3/3 runs
-> - with this patch applied: no report and the probe completed, 1/1 run
+> - unmodified driver: list_add corruption and the BUG above, 3/3 runs
+> - with this patch applied: open succeeded, no report, 1/1 run
 > 
-> The module builds with no warnings before and after the patch (W=1 V=1,
-> x86_64).  checkpatch --strict is clean.  On master b3b75d4f18c4 the
-> order is unchanged and the patch applies.
+> The source builds with no warnings before and after the patch (powerpc
+> cross build with W=1 V=1, mpc85xx_smp_defconfig, gcc 13.3).
+> checkpatch --strict is clean.  On master b3b75d4f18c4 the order is
+> unchanged and the patch applies.
 > 
 > A reproducer is available privately on request.
 > 
