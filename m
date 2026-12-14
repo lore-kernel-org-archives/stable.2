@@ -1,58 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267235;
-	b=SgHAz9FZqOmUypkR0hNK/9pW2wKxW3IkDhEZuowXKHIa4l3+mLuIp1XJoNXxtOPvsE5N
-	 VmZYYOAJsX5FuV4ydTCCA1//ZPip2mNEKEedS/bM8TpPNtIHm9R6esgP8tARxGWfPSaxD
-	 js+/uQwboFvH1779Ecq0x6O64CugwAF2FqpbUfk2RuYaHXMpV8G98et/Y1OEue+KxDndg
-	 tw3Jx+QfNJYKHQBLsFTRNsDstFzfe6SLE+ZXHFxpxWl8Ut1AsHEkC0ewXBQRZj5Cv855B
-	 kc6EWAg1ClBMI8WwZpIDRBo915EAN0X11veFCZu8kHS5bcwbhWB3OQexwpmVg90ALog==
+	t=1797267276;
+	b=V0fYt9+sFcj1gZQOosojiF8bR1hhHFMcix10ahtg5lN6QTXEftsxb6guEjM+XQSERgoC
+	 dfNl7KpiDPqW5tLK8n+z1NboyNlYNtoTKhx4Mt9eQuZwhQW0QVOcdyA9TdeKzGJXekL70
+	 PwjcgzzHvLVtxGXZdllo/bw0ZQV3l3eGjeA2pU8teJ8yuy3u9jfHLkuZ5yW0aOKGGUviJ
+	 jl9UqUxN0GO92sY6MZccUGeI+4HdU0BIF8Gyk8kVGTKv2F4uk0bqBj0fFrWfb07vGRx0P
+	 cUY9upxytLQq/RIaJamJMDpcWywsznK9BcPDfh1SxdT6vnpimGgrGbR59J/GdV9E5lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267235;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B9zIsGU8S/AH9WKTY18vq5BwfhLLYlBJdXjQJfNfXk8=;
-	b=ToacXIzschFI3QZjmkTSgGrcPvjPgd4xbeeeG67NJ+LfSxrOMLnMaHWJfn+K9k+phzrO
-	 rIy6I+CoInF1PpYeW5q7mYLPdZAcah7t9+vZWkBfL/y5MJ7MsKGC7uma+RTDWeB0ovw/l
-	 NAyoXg0ASQpfK5g2Zr8BE+YnxBeZ/ygb96G56sMngGrCjxTUyBGZ7RxeFfKr9N91tiUCE
-	 OTlNyDrlB/cj/2WhdoquTrAbKG0B5YAfDWm0hqroNJQ8GYVBfpch4fXnt0VHnE1nRaZPD
-	 mdpwypXIujhOHqFRacJ/Y3xeaXsYKlgSvUUp4A9MxlBASqxL34PgrSkGJlqOKTIjP+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267276;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
+	b=Zratqscadp3Z+seXfoRUWeAXeUew/1MG7xs6gt/pyrLuuQFKUpODfZ7tZNE2x/nVTg3k
+	 aL6i3H3zO+447Hvug0LG4hUFeWME6WPlQlzvaUnFOPvRt9pn43MhvUjNkKLxtOfEvA2a2
+	 EeDEG5vju0JemcyNYWArHl/8PkBzbU+i1eivLX4v9A5nvAst9dYqt96rwapC9cMZejiu3
+	 /tmKlV5u9QJ6KDFVeRvMYpGWGHhuu+6BXMFzb9PTNoTcNEzHoxModyjd7flQGULByf4Yf
+	 6LTtcVgvUpiSDD4RROROJkT+eASJNWVR9wTvjp+XlUGuM1DXzOJu9iety0feaOOOPbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzIVSCIi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F84606A31D;
-	Mon, 14 Dec 2026 16:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2996A606A31D;
+	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzIVSCIi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D311F01564;
-	Mon, 14 Dec 2026 16:53:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828A01F01566;
+	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267234;
-	bh=B9zIsGU8S/AH9WKTY18vq5BwfhLLYlBJdXjQJfNfXk8=;
+	s=k20260515; t=1797267275;
+	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XzIVSCIiwxuhqhqA6Usc4eAvg/M/gycX5Zg0HBeb2leG9Q/4pjULWCuMHEkauGO+C
-	 DbGyLLGKBdG15ALI0ACMwDmSO03LTr/8TpxvuzA+033W/Sommkdq/O2Gg8iVO2bIEc
-	 3FvRfS5jmtnTEpT+ARFqmTCcdD4PuGGVlxASyTgnYlhov8PWgwWSd5c8jL8eUlQXHC
-	 dwlFupmB1KLlTysrhF7uqQF2tMSpnsniW+GoVw5qJqMqASSZggBQDgXLN5LidDJ2Z2
-	 4KZRl6sbUYCRoxH1CIOee0ks9jZQiUX7egxOGcXZnfn1RFLUpR6IhS95MLffkVUXiT
-	 n5ARe5aKuFsCA==
-Date: Mon, 14 Dec 2026 17:53:45 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: felixmarti@microsoft.com
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>, 
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Brendan Higgins <brendan.higgins@linux.dev>, Tommy Huang <tommy_huang@aspeedtech.com>, 
-	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
-Message-ID: <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
-References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
- <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
+	b=II+zJywm+uHp3De903WlqcFSnzVSSXuKSTXqv8T+z27eBH/+wIVaKebtp7b9oJsl2
+	 Zn02h1XgishT47zz2xHchDkNqmsdBCRo3SiQR5aMDU52erP9GjlVfwVzoqe4GZo+qy
+	 fV0VseEP+skKWL9fgQDj6NQS/AICU+k6r04Fwc4mVHfdsUH+BfZ2ZAYSfa4rAQ36pY
+	 HeUF2VT/Hni/CB09xYuP0QOgNr6VSSqabGkShi6RA31pP092c1Q1hUdvkEwKhRBVP7
+	 LsGUUI8s1kfrUZkmasswhb02oYqwQF2ufbVjOHcCQ36EfaQ/xguIaDX0+tfWtbDucO
+	 q9pYDUP4VEOpg==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.phl.internal (Postfix) with ESMTP id BEF70F40068;
+	Mon, 14 Dec 2026 11:54:34 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 11:54:34 -0500
+X-ME-Sender: <xms:Sh8gaytqPgTTF_JbKgnsAATfWnMEAoYbzZl124cBSiKE8A2Y9nkC0Q>
+    <xme:Sh8ga_aMkA_We1nbZAFNWAz-wO66gWfJKQoRbUWHSdnauhOVYXeicfaieJIr1tE1B
+    Yr3TU1UbCvziAIse6fb3UJoWuorDXVvfXX09GCkucmWQbxc-FoKr88>
+X-ME-Received: <xmr:Sh8ga08Sn9ujy0id4xo664N_ajKGW-XG9v_PN4XIXcArxDZk3W1k-mVijR2n3jw37P65UoR9hJYYH3fAZFJSgHd0oqpOq6nt>
+X-ME-Proxy-Cause: dmFkZTE+fqRUuftwQdT723OdBB5aLbsBzDjHxSqGk8sNqg1XrZdM4+nZnXAu+czlkobwEc
+    hR+q4SxbxGFJQW2kAuiImg6Bj5X8w0OrDW5mHAA9Mqw0xwraUxAxHLVXCMwSK9KSOPBCaB
+    VaZHNyU8MBfpVPc9ZxEpKk26dzzDLL2NSUXeeUcomIaB0GTY1/uAaO48PcWvNo0TnCQnZJ
+    1Z8BKyM5ixjKAWlzb9p4uadYpZjFS1geM5ULXnyZKktOj9KIHn2zYHlo/eZaJR05HuszBu
+    gf67rUP42Tapo5S+T8v1uhUmIAYO6qeKYBKQ3/P2NIVCQW6nGS9/ohjaWCCyRYrFXX2sXS
+    bnMg57eynhJLVEVQpuUvxF72wj7PEJEY4c0up7b84WnF0Swwc9N0UFDKb9xTZs/mASRkoL
+    X2wf572bYQ05TRjHt/K+OQqF78mY421UC6tVSMfy/dX1DjYV8W+TEdUyy2WT6504GbajED
+    zdhSrEYpnBmSmzVRsLC+L4yG/AVU6Bks1Rez3g72ZYmUQZu3LWX+xc41ERFeWI7tzRS+Z7
+    gHTXu9Ah0DRcaKOr+onKMspVABVcYj4H9m0EU+nCqv3OIY2ZciquIigrDZZUaH7en/E40X
+    VmUke6PesPF5zQBDkQG44IHzdNC0TSOKo81iKhakAuHruniSoiZz8jVavVWw
+X-ME-Proxy: <xmx:Sh8gazoj5eSIF5SZYJFhXZWr-K6p1DJYBTk5AwZbWIC6y4JaCSVluQ>
+    <xmx:Sh8ga_FtncoNvpBVlptBErCID5TtC1i0och-x5yr28GA5XW-otGVfg>
+    <xmx:Sh8ga7mNsDJGqSvWNgZSQF-fgGk6XJ3fLxXOlZ6tF_HIgGuA_18M1Q>
+    <xmx:Sh8gaz-Ca2MzE-SR9sNiI8COxqcm7Auq8pIoTMLes9AqBSlvgq9uDg>
+    <xmx:Sh8ga0nmsBzf-AaZTtE199kNdBEqgA9DpqTGT9BdOWrvXMtryzA8Ma49>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 14 Dec 2026 11:54:34 -0500 (EST)
+Date: Mon, 14 Dec 2026 08:54:33 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Gary Guo <gary@garyguo.net>, Lyude Paul <lyude@redhat.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Wedson Almeida Filho <walmeida@microsoft.com>,
+	Martin Rodriguez Reboredo <yakoyoku@gmail.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
+Message-ID: <ayAfScldC2BpU4qS@tardis.local>
+References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,55 +100,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
+In-Reply-To: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
 
-Hi Felix,
-
-On Sat, Dec 12, 2026 at 10:33:18AM +0100, Felix Marti via B4 Relay wrote:
-> Callers such as i2c_smbus_xfer_emulated() allocate their i2c_msg array
-> and data buffers on the kernel stack. When wait_for_completion_timeout()
-> expires in aspeed_i2c_master_xfer(), bus->msgs is left pointing at the
-> caller's stack frame while bus recovery or controller reset runs
-> unlocked, and bus->master_state is only cleared when it equals
-> ASPEED_I2C_MASTER_PENDING. A racing interrupt on another CPU before
-> recovery/reset masks interrupts can therefore dereference bus->msgs
-> after aspeed_i2c_master_xfer() returns -ETIMEDOUT. In addition,
-> aspeed_i2c_recover_bus() issues ASPEED_I2CD_M_STOP_CMD when bus->msgs is
-> NULL (both at transfer start and after timeout), which previously hit
-> the !bus->msgs error path in aspeed_i2c_master_irq() instead of
-> completing bus->cmd_complete.
+On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
+> When schedule_timeout() returns due to a signal or timeout, you must
+> invoke finish_wait() right away, before invoking any potentially
+> sleeping operations.
 > 
-> Acquire bus->lock first on timeout; if an IRQ already completed the
-> transfer (bus->msgs == NULL), return bus->master_xfer_result directly.
-> Otherwise clear bus->msgs, bus->msgs_index, bus->msgs_count,
-> bus->master_state, and bus->cmd_err under bus->lock, mask any armed
-> master command bits before running bus recovery or controller reset, and
-> allow ASPEED_I2C_MASTER_STOP to complete bus->cmd_complete when
-> bus->msgs is NULL.
+> However, the CondVar will currently relock the lock before invoking
+> finish_wait(), which may sleep in mutex_lock() while the wait queue
+> entry is still queued. For exclusive waiters, a concurrent notify_one()
+> or notify_sync() can then match the task in TASK_UNINTERRUPTIBLE and
+> lose the wakeup for other waiters.
 > 
-> Discovered by an AI code review agent and drafted with assistance from
-> GitHub Copilot (Claude Opus 5.5) during OpenBMC AST2600 I2C timeout
-> debugging; the cross-CPU timeout-vs-IRQ race window was not triggered
-> directly, and the patch was compile-tested (W=1) on i2c/i2c-fixes and
-> regression-tested on 1e78a080.i2c under 2-SMP qemu-system-arm (-M
-> ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical AST2400/AST2500/AST2600
-> silicon attached) using a loadable module inducing timeouts via
-> disable_irq().
+> For non-exclusive waiters or notify_all(), keeping the wait entry queued
+> across relock does not lose wakeups, but it can still cause a spurious
+> wakeup inside mutex_lock() and nests wq_head->lock under the guard's
+> lock.
+> 
+> Thus, have the callback invoke finish_wait() at an appropriate time
+> instead of letting WaitQueue::wait_once*() do it. A token is used to
+> enforce that this method is called.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 19096bce8157 ("rust: sync: introduce `CondVar`")
+> Fixes: 4afe54ecfe50 ("rust: sync: convert CondVar and PollCondVar to use WaitQueue")
 
-Thanks for your work here, but I'm a bit sceptical about
-accepting speculative patches generated with the help of AI.
-From the very first few sentences I could tell that this issue
-had been identified by an LLM, which is not wrong per
-se. The problem is that we end up fixing non-existent issues
-or extremely rare locking scenarios by overcomplicating the
-code and the algorithm.
+We certainly need to fix the issue, hence
 
-I'd like to see fixes for real world scenarios with real, valid
-error logs. Otherwise, if everyone starts accepting speculative
-patches, we'll end up running kernels whose behaviour we no
-longer understand.
+Acked-by: Boqun Feng <boqun@kernel.org>
 
-Anyway, I'll leave it to the aspeed maintainer to ack this.
+However, I have some comments around the WaitFinish design/doc, please
+see below..
 
-Thanks,
-Andi
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> ---
+>  rust/kernel/sync/condvar.rs | 19 ++++++++++++-------
+>  rust/kernel/sync/wait.rs    | 44 +++++++++++++++++++++++++++++++++++++-------
+>  2 files changed, 49 insertions(+), 14 deletions(-)
+> 
+> diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
+> index 89f1a31afb89..d1f9b8d78680 100644
+> --- a/rust/kernel/sync/condvar.rs
+> +++ b/rust/kernel/sync/condvar.rs
+> @@ -109,8 +109,11 @@ fn wait_internal<T: ?Sized, B: Backend>(
+>          guard: &mut Guard<'_, T, B>,
+>          timeout: Delta<Jiffy>,
+>      ) -> Delta<Jiffy> {
+> -        self.wq.wait_once_exclusive(wait_state, || {
+> -            guard.do_unlocked(|| task::schedule_timeout(timeout))
+> +        self.wq.wait_once_exclusive(wait_state, |finish| {
+> +            guard.do_unlocked(|| {
+> +                let ret = task::schedule_timeout(timeout);
+> +                (ret, finish.finish_wait())
+> +            })
+>          })
+>      }
+>  
+> @@ -180,11 +183,13 @@ pub fn wait_interruptible_freezable_nonexclusive<T: ?Sized, B: Backend>(
+>          &self,
+>          guard: &mut Guard<'_, T, B>,
+>      ) -> bool {
+> -        self.wq.wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, || {
+> -            guard.do_unlocked(|| {
+> -                task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT))
+> -            })
+> -        });
+> +        self.wq
+> +            .wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, |finish| {
+> +                guard.do_unlocked(|| {
+> +                    task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT));
+> +                    ((), finish.finish_wait())
+> +                })
+> +            });
+>          crate::current!().signal_pending()
+>      }
+>  
+> diff --git a/rust/kernel/sync/wait.rs b/rust/kernel/sync/wait.rs
+> index 399760e475cc..f378f0b0f110 100644
+> --- a/rust/kernel/sync/wait.rs
+> +++ b/rust/kernel/sync/wait.rs
+> @@ -18,6 +18,7 @@
+>  };
+>  
+>  use core::{
+> +    marker::PhantomData,
+>      pin::Pin,
+>      ptr, //
+>  };
+> @@ -228,27 +229,33 @@ fn wait_event_timeout_internal<F: FnMut() -> bool>(
+>  
+>      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
+>      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
+> +    ///
+> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+> +    /// before returning (e.g. before reacquiring a lock).
+
+I think we should be more accurate about when finish_wait() because of
+its subtlety, we want to make sure 1) it must be called before return,
+and 2) it must be called before the `schedule_fn` doing any thing that
+might be blocked (i.e. we need to restore to RUNNABLE before we go to
+the block path).
+
+I also tried myself a bit to see if I can come up with any type-checking
+solution to capture this "must be called before blocking" requirement,
+but no joy. So I think we can ship with the current design and improved
+documentation, but we might have a choice to rework it a bit in the
+future.
+
+Thoughts?
+
+Regards,
+Boqun
+
+>      #[inline]
+>      pub(super) fn wait_once<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          self.wait_once_internal(wait_state, false, schedule_fn)
+>      }
+>  
+>      /// Performs a single exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
+>      /// in between.
+> +    ///
+> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
+> +    /// before returning (e.g. before reacquiring a lock).
+>      #[inline]
+>      pub(super) fn wait_once_exclusive<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          self.wait_once_internal(wait_state, true, schedule_fn)
+>      }
+>  
+>      fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_fn: F) -> R
+>      where
+> -        F: FnOnce() -> R,
+> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
+>      {
+>          let wait = Opaque::<bindings::wait_queue_entry>::uninit();
+>  
+> @@ -268,10 +275,11 @@ fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_
+>              }
+>          };
+>  
+> -        let ret = schedule_fn();
+> -
+> -        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
+> -        unsafe { bindings::finish_wait(self.wait_queue_head.get(), wait.get()) };
+> +        let (ret, _finished) = schedule_fn(WaitFinish {
+> +            wq: self,
+> +            wait: &wait,
+> +            _invariant: PhantomData,
+> +        });
+>  
+>          ret
+>      }
+> @@ -328,6 +336,28 @@ pub(super) fn wake_up_pollfree(&self) {
+>      }
+>  }
+>  
+> +#[must_use]
+> +pub(super) struct WaitFinish<'a> {
+> +    wq: &'a WaitQueue,
+> +    wait: &'a Opaque<bindings::wait_queue_entry>,
+> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
+> +}
+> +
+> +impl<'a> WaitFinish<'a> {
+> +    #[inline]
+> +    pub(super) fn finish_wait(self) -> WaitFinishCalled<'a> {
+> +        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
+> +        unsafe { bindings::finish_wait(self.wq.wait_queue_head.get(), self.wait.get()) };
+> +        WaitFinishCalled {
+> +            _invariant: PhantomData,
+> +        }
+> +    }
+> +}
+> +
+> +pub(super) struct WaitFinishCalled<'a> {
+> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
+> +}
+> +
+>  /// A wait was interrupted by a signal.
+>  #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+>  pub struct Interrupted;
+> 
+> ---
+> base-commit: 7402dd230f4497954b465145a22cff7a5a488629
+> change-id: 20261125-condvar-finish-wait-453cbda470da
+> 
+> Best regards,
+> -- 
+> Alice Ryhl <aliceryhl@google.com>
+> 
