@@ -1,53 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.97.204.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281977;
-	b=jRjqAcrYQ/4Tn4WfiwoB1IJHJObhf2/CNkWsa4212D1ylkQCigzsd3nJn3a2ElvsaxK/
-	 SzuBR/dVGgCiZREGdosIdg0ifGxOEOqKJJ5bi8ygilkxv9EFztXk6SgRf3y5FQmiVd6HV
-	 /PuhIn1EOc9HEHCdK7V+3ieWoYm+Em2a9TEEEOV/YyDAjkJ8r3gusAoMB3DwRTUD5l7r2
-	 /DwYk5Spx2Ha+llMNldcwELr9f8ZeSunC96LB4NNbXdfGLM0nR5aJiKKnI2fFdpFQV15J
-	 uwZDFHZwqhYY/od4P5E7FPdyANjJJc1qCmPKsWllNC+7v5uR+RKOZWKq3sEZwzi8GtA==
+	t=1797282071;
+	b=OUfFMWL2HXnLLcKiq+TBC7iQYMmlY0ygh+UXoPFokitLmjyrsIoCe4O+B700osqraqAj
+	 IWAHi5KEivD0WEA36CyJSrL4/mHYz6+Qvetqv9uVLfmSA0MapubWSBBhNIuba9+sES89s
+	 Q6EYcC11+e1O9UL1ZHJrOPAP3AwDOy2su6DxKO6Ff7elSCSsYsjSILA3WR6LK7FPIvnOy
+	 kQN+QUZP9PwTYZfW5cBxxHSp4cGpMhibGxIcYyRW+maBPrsPj0Esy+q+nWWbmc9/so3Us
+	 7+BtzMCb/01D+m82cXpMSBs7HwlUfa7AKSFyji++ToWp0Z8pxVOhVKmdxc8u2bnrJSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281977;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=j5gSo98YbqIGbP1+H59Qsfr4dNtjk4pEAaw2siCgGyI=;
-	b=npDCK8JF/VCy89MbFpGjT5DBm28IBaWS2mC7+q80a9J5jpr6y6bOE36k2G0mE2T2YlqP
-	 aJMBp1a0/o084PWImHo7CGmHsFVdGkOQxAZ0JkZp+h/blrWXXQa73pbhryeKOGpWMsgl5
-	 6wfXWrQYYofc8MUjlhD1iz38Ln3rm2VfZ1Xc89zV2n5ZY2YudqZQgfpHBFhwU5adCOcPw
-	 Wv5VqzdZ/GXzEx+sgtixWP2N1TtZXt8WKBGs49F/e47XApYzcVZIy0EYzj47P56vhsGpt
-	 prExu8YCsel93DxgrnoDPH+Q2RNY2wUtc8zMz/Nvm+U+34eJCQGdcEM3SUCn2DWMoPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282071;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:From:To:Cc:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-FN-MUUID:X-Scan-TS;
+	bh=bI+k2DgLuqGn8wsBBt7jpVrCLAv0dahwJpkFYYiJZ2M=;
+	b=C7iRVUaGNhlWg4kkxv+3ObS3cLuwsWgKnzQCawg0bmBzfVixO6jetneM2ZAnh2yCtBPs
+	 g5JM8Rzr3Ukwmy+HGHW9OZXeHcYHxp1RLD4WAhvvjEfpGE0aXlFplPsZlq1/7fIf+SUlC
+	 jsW/NmyzASfRC2IBP2QK8hBAh0ZkKLgHWO+TqqHqpz34nNNzNzUEtZ0D596neXAKMiD1k
+	 bT0/jv1TH97KTx6CnFQhsfEWAw9VIwmCZc5RGDST2UqJ00FK/0hizJTLGHxr24ckT3Sut
+	 kfLc3XsL/KK9qIMmama+72taiF/I+gO2h1+z0XNFCY2S7lu/cWquPU89IBNBsJXkaMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fF4KZRma;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=freenet.de;
+	spf=pass smtp.mailfrom=freenet.de;
+	dkim=pass header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=pZmGyI7f;
+	arc=none smtp.remote-ip=194.97.204.12
+Received: from mout.freenet.de (mout.freenet.de [194.97.204.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A03D606A31D;
-	Mon, 14 Dec 2026 20:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D1C606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 21:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D1C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=freenet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freenet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fF4KZRma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FAD1F00936;
-	Mon, 14 Dec 2026 20:59:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797281976;
-	bh=j5gSo98YbqIGbP1+H59Qsfr4dNtjk4pEAaw2siCgGyI=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fF4KZRmaZ048EPckGoUU906ltwYqslO88WrD/N18rZlo74dsmGs2UGKTJCutletrK
-	 l34r3DBmxY4r9M65jNADu5zXnbRNXSiQOtfv3EI4l7vVMHsyI8eL9buhbxzHVtY6mL
-	 JdYNhcu+Pkn2bMLUwSFbRdLNTKRPOdQcUeyXyOjU=
-Date: Mon, 14 Dec 2026 12:59:36 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	ryncsn@gmail.com,qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,
-	kaleshsingh@google.com,hannes@cmpxchg.org,david@kernel.org,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,mason@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214200839.47372-1-baohua@kernel.org>
-References: <20261214200839.47372-1-baohua@kernel.org>
-Subject: + mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch added to mm-unstable branch
-Message-Id: <20261214205936.D0FAD1F00936@smtp.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=pZmGyI7f
+Received: from [2001:748:400:1319::4] (helo=sub4.mail.fnrz.de)
+	by mout5.mail.fnrz.de with esmtpa (ID viktor.jaegerskuepper@freenet.de) (port 25) (Exim 4.98.2 #2)
+	id 1xdDAM-00000002KqL-09NU;
+	Mon, 14 Dec 2026 22:01:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=freenet.de;
+	s=mjaymdexmjqk; h=Content-Transfer-Encoding:Content-Type:Subject:Cc:To:From:
+	MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References; bh=bI+k2DgLuqGn8wsBBt7jpVrCLAv0dahwJpkFYYiJZ2M=; b=pZ
+	mGyI7f3x99wv3CugGmfslQiqIY+Bq2IXkH+gehzHNflqil8tYr0mIVDqYfXIUCCWFfgxzk24/IyoB
+	NhJXwvSs6d8gkrkd2lmtkcjSNrEKBrGrHMhEbrPekGwN7exRvz8BdyIPPWNoSO6lYbcaVwhTTLzQi
+	TaxUBZfxUR8Elz0F0H7SzzJvjXeV0QnKRZo/X8Dk0ZT8qc39Q/GK3K+7FKZBiIb6wjM/zcLgHZRRY
+	IRHOZ2l/8jtfi7frgi8l3v2WkEtvuMLVSZT2NMcU5NelfYx0kHIY6RpgfiT7/x9n3lC9hd4/+DJCM
+	S+PQMz6I+xwhTMO66+4ByepkRZIWSyHA==;
+Authentication-Results: freenet.de;
+	iprev=fail smtp.remote-ip=2a02:8071:6b15:3140:a9f5:d7bf:8f8b:83e8;
+	auth=pass (PLAIN) smtp.auth=viktor.jaegerskuepper@freenet.de
+Received: from [2a02:8071:6b15:3140:a9f5:d7bf:8f8b:83e8] (port=40292 helo=[127.0.0.1])
+	by sub4.mail.fnrz.de with esmtpsa (ID viktor.jaegerskuepper@freenet.de) (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (port 465) (Exim 4.98.2 #2)
+	id 1xdDAL-00000009H81-3a6s;
+	Mon, 14 Dec 2026 22:01:01 +0100
+Message-ID: <1ab91277-e7cd-4493-b533-92bbce76e0a4@freenet.de>
+Date: Mon, 14 Dec 2026 22:00:55 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,132 +64,37 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+From: =?UTF-8?B?VmlrdG9yIErDpGdlcnNrw7xwcGVy?=
+ <viktor_jaegerskuepper@freenet.de>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, Dan Wheeler <daniel.wheeler@amd.com>,
+ Wayne Lin <Wayne.Lin@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+ Harry Wentland <harry.wentland@amd.com>, James Lin <pinglei.lin@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
+ viktor_jaegerskuepper@freenet.de
+Subject: Backport request for two AMD display commits
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-FN-MUUID: 179728206144A37DB47402O
+X-Scan-TS: Mon, 14 Dec 2026 22:01:01 +0100
 
+Hi Greg and Sasha,
 
-The patch titled
-     Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+please backport the following two commits from mainline to the 7.3 stable kernel:
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+7e3c6322940e drm/amd/display: Add RGBA8888 surface pixel format support
+3024a6cb596a drm/amd/display: Fix DCE crossbar for RGBA8888 surface format
 
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Both have "Cc: stable@vger.kernel.org". They fix an issue which can lead to
+freezes of the KDE GUI under certain conditions and which affects all
+generations supported by the amdgpu driver, see [1].
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Thanks,
+Viktor
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-Date: Tue, 15 Dec 2026 04:08:39 +0800
-
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
-
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock.  lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
-
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
-
-Nothing points to walker 2's filter after that, so it is never freed.
-
-Fix the race by using cmpxchg() to install the newly allocated Bloom
-filter and bitmap_free() to free it if another walker has already
-installed one.
-
-[baohua@kernel.org: Changed the title and implemented Kairui's suggested fix using cmpxchg() and bitmap_free()]
-Link: https://patch.msgid.link/20261214200839.47372-1-baohua@kernel.org
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Kalesh Singh <kaleshsingh@google.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vmscan.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
---- a/mm/vmscan.c~mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter
-+++ a/mm/vmscan.c
-@@ -3170,7 +3170,7 @@ static void reset_bloom_filter(struct lr
- 	unsigned long *filter;
- 	int gen = filter_gen_from_seq(seq);
- 
--	filter = mm_state->filters[gen];
-+	filter = READ_ONCE(mm_state->filters[gen]);
- 	if (filter) {
- 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
- 		return;
-@@ -3178,7 +3178,8 @@ static void reset_bloom_filter(struct lr
- 
- 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
- 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[gen], filter);
-+	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-+		bitmap_free(filter);
- }
- 
- /******************************************************************************
-_
-
-Patches currently in -mm which might be from mason@kernel.org are
-
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
-mm-mglru-reparent-without-aging-the-parent-memcg.patch
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-
+[1] https://gitlab.freedesktop.org/drm/amd/-/issues/5339
