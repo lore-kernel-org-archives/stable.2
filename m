@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239285;
-	b=NNvplGZwI/Rc9bZpDml0bDylWI7Rjz5imI0hlJcuYEf5uVfc8CYlRTXcF9VK3xE/dHDT
-	 F9Pqg0fnJUUJjSnVxMYl6o95Cs8Enm3//J30t1kXhV15V1o2wDkgPkDPP9UXxWn2UE4A/
-	 LX33gqPTyAYCFPbfsXu/j2tpaBN5w2PInL7d6QJjyB0HaZJJdYEDZAu9/IWGLXD37SPEk
-	 Tcvh155orgQD2fXc5qzaoNkwya/9HbI2bubk8R89TmNDkMoT4cGLcIa/AesXqrfDsztHP
-	 5/lPLYA00qs7ItN68pU+rnGXcrQmMo0glbq3rjWK8GjCq/D6YvZoli1iW3XhRMX+k2A==
+	b=STfX4xDVZxdLmWxGKhk84xyR79ikcUpBKgHUoQEbeQJ0g2owmbuItwk3y1cXpAYpdX/v
+	 y3FvR6vndPehyY43FTlTSDExY1fLki3uChAzYVBkYPNyXBRkn52M/wcbwg7HOGD2Mc9i5
+	 QT9I+8vdFXa+LVt21PUEZ7/SuCnY+Y6y4SG5WwdbrDRFuD8wp4Hi0jOKGpOfNgQHSN+Rb
+	 0AuVS/iKMeJxCJxEjBfg/Ql+eAsKenASjcvInJw5XCE261i/4d3mooRhfOq/yhKPaIaC1
+	 i/PBnmo7fO+ZV8NsYuJGlGv3aAOiuXXorro+dmMM2VxyLd0HrHYGRzXKmAVAuBBgqUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
-	b=xlq9e1sKr/zxyE6RFtkl2h8SfcGheFMggNwdoZ/axYklyPAYm8fug1qxqoPXFLpCnbgg
-	 wNVL+fjUOfZq8FfachvoOxdZCcQy1QFf+up3eRzCmE64QwTg90z9wQlxooA7ynVChpzqY
-	 UvzPQLzA77G/IfFfEzbzA1bAbYm0WW97XX9ZXngOz+1SUnPtp65WH+FVqUqcj/lIXgSN7
-	 yOdx+xUwztPCJV/vz3pbVAr1iAzY+ajeOl0Ct0rlpRlLQHwsquoJToOUTQD5HoznP8wUz
-	 RF8QVAoQYOf8gjvy/3H+D32KgcO/Lyf3b4ohS9xGjx/BpAqozSwvON0ssMktC9W+BbA==
+	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
+	b=VKoEFqqz6VlxCMo7Q1U+Wjo6g/QBmF+ClMAKc/BeymubM/tEL7xX9GUYwRLfVGw9ZMVW
+	 KMc2Z4HmnpHkCed2UUcQeGxHuBvfxeoGn3XGaPaJZ8Dm8FqGC58a+BqCrZauOucytDWSc
+	 MwCYpZbFetLk2f3rXpXygMqQN0SVFnjWbSX/OeH/Icb69pmCiG4MhkJxPKoHrKY+gaE7Z
+	 O8QRYNQ20lNlvdRT1YqW9+EAu4Kani5tdN85fo5kTUxe/0uluMfxRW/2fZXX7Vff6/r8i
+	 /Zqzh9wzfTpnXEeZYFvxAhpW4yNqW2T+IKaA0TIIH5F1kM8c/IFrZZGUnszuU2kyC0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9396074041;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DC8607407E;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58151F01D69;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPLnNW95
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D981F01811;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
+	bh=Li0ehwK1q0iK42KLNX64sCPQJ/V761nJ9ctK3hJELRY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QZOeyViTa4R5IwnZ0/vzC+ky7C9UGxE4BMtjd0A0sX60KUcYQxyDArWNmaN+XrJiJ
-	 Mi5IPEYlk04Zl5CRisCKyUh78UDFwvRdTOsvvanK4Zu9VACciXB0xb6aBLerU89QgI
-	 yKwFcElF2ypJjOW9xtZHMS2uXWiEn+Ly+Bx3aZ8oY2q/NkIlSvL/ZGKvurOAHWMxO5
-	 P5HICH9flYghLToqsTYjxeEi6TRZ2ihZY/f5istP0ur5zkm3/w6AX03NAzdkopBAqw
-	 gDx1Ke1+2DXmWHfqFjOF0k1cVFYSSYVvVDZpuXfJogZ7zstuLNOyfn9/t1eCXW6BPL
-	 WzTDlXhMXfkFw==
+	b=VPLnNW95zmivwZf0h+bJAAkmI6onl1+b+47ykkxCwz7/nmJkXVvNcyMstwHCEGfZW
+	 Yt2BcjE2veJRPN8C8VdWl1PYEJJDgud9lEztTZOokRp3bC9rhbHVtB53qgXJEkF0EC
+	 b677uFx+MAvZ8itnjkpyexGRqfh61CSx8F+kQzFrEeI4JRPmro+pfuMD/rwo0vMH7m
+	 3tkQl06NP7TCxpGCSjCNDyRaESzF5V00Gp0UFA6cP7K+YIfxyH2VFzylK+VcEJr8hY
+	 +cVBy822pdTFlpSykVE0SOKWLdSt7XUCuMueSyxEzhE7N0k6y76beF8rPQOKPzUS9e
+	 HbEyqiZGu7oJA==
 Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-wireless@vger.kernel.org, Jeff Johnson <jjohnson@kernel.org>, 
-	ath12k@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] wifi: ath12k: init userpd completions before enabling
- IRQs
-Message-ID: <20261214-subtle-thoughtful-chupacabra-7f2cbf@quoll>
-References: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: fealnx: initialize the timers before requesting
+ the interrupt
+Message-ID: <20261214-essential-gaur-from-lemuria-e052cc@quoll>
+References: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,43 +61,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152435.1719044-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:20:14 +0800, Yuanfu Xie wrote:
-> ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
-> interrupts in a loop and initializes ab_ahb->userpd_spawned,
-> userpd_ready and userpd_stopped only after the loop. The interrupt is
-> enabled from inside devm_request_threaded_irq(), before it returns, and
-> ath12k_userpd_irq_handler() calls complete() on these completions. The
-> ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
-> that window calls complete() on a completion whose wait.lock and
-> task_list have not been initialized. That reports a non-static lockdep
-> key and then dereferences an invalid list entry through
-> swake_up_locked().
+On Fri, 11 Dec 2026 23:24:33 +0800, Yuanfu Xie wrote:
+> netdev_open() installs the shared interrupt handler with request_irq()
+> and enables the chip interrupts (iowrite32(np->imrvalue, IMR)) long
+> before timer_setup(&np->reset_timer, ...) runs at the end of the
+> function.
 > 
-> Move the three init_completion() calls ahead of the request loop so the
-> completions are initialized before the handler can run.
+> The handler must be ready from the moment request_irq() returns: on a
+> shared line another device can raise an interrupt immediately.  If
+> intr_handler() then exhausts its work budget, it calls
+> add_timer(&np->reset_timer) on the zero-initialized timer.  With
+> CONFIG_DEBUG_OBJECTS_TIMERS the untracked timer triggers the ODEBUG
+> assert_init warning and is faked up with stub_timer; without it,
+> __mod_timer() silently drops the timer, so the "too much work" recovery
+> never restarts the queue.
 > 
-> A reproducer is available privately on request.
+> Move both timer_setup() calls and reset_timer_armed = 0 before
+> request_irq().
 > 
-> Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
+> Found by a static analysis of initialization order in network drivers.
+> 
+> Trace (v7.3, handler invoked in the getlinkstatus() window):
+> 
+>  ODEBUG: assert_init not available (active state 0) object type: timer_list
+>  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120
+>  Call Trace:
+>   <TASK>
+>   debug_object_assert_init
+>   __mod_timer
+>   intr_handler
+>   </TASK>
+> 
+> Fixes: 8f1482080104 ("eth: fealnx: bring back this old driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> 
-> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
-> sources built out of tree. The window was widened with a kretprobe
-> that holds each devm_request_threaded_irq() return for one second,
-> and the interrupt was injected with generic_handle_irq(): the
-> unmodified module then reports a non-static lockdep key and a KASAN
-> out-of-bounds read in complete(); with this patch applied, the same
-> run shows neither. The changed object builds with no new warnings
-> (default and W=1) and checkpatch --strict is clean. On master the
-> patch applies and passes checkpatch; it was not built there.
-> 
->  drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
+>  drivers/net/ethernet/fealnx.c | 7 ++++---
 >  1 file changed, 4 insertions(+), 3 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP+DEBUG_OBJECTS debug build) with a kick
+> module that calls the unmodified netdev_open() and invokes its registered
+> handler inside the getlinkstatus() window: before this change the log shows
+> ODEBUG assert_init + WARNING with intr_handler in the stack (3/3); after it
+> the same sequence arms and runs reset_timer() normally with no report.
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+> 
 > 
 
 You sent multiple independent patches, to multiple independent
