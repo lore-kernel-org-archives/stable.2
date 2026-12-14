@@ -1,122 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.240
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276614;
-	b=j7vFk27faMk28UltDLHB8hQ7cFW95yfnexNxkGMrMde8xddluhHYCChAWWp2vbRCr1Qr
-	 fQM6cmhCTry2mcgf8VbwZepkRQd0eq0UK6nO5WbUKa7pTUFKjQ15VfYdUwahbDFQVr9wH
-	 n3EkYH4Liq6PXECf+VT7JQ772KbMEEL1kjV7E3+G96RxDjK39cRZY1L1yz0h5pQtcgo1d
-	 LrZemy0z38wcSKQ3tYHWLfNf+zYQI6qCJ355JssgcTBY6omiwuV30m7F5HQ7A39fk4OOU
-	 yGPnD2jN57arEmB9VElyiPUSEhazyd/VnldsXzSNbwksbD1gCD25+LjQlBjZdLS8aEA==
+	t=1797276685;
+	b=C4u2idjKfBSWDBtN6yMrsk2hJ3EYkgscSscm02mOpe+JlaPFS+yz8qBeN9wyDFO8uUUK
+	 Qn/qE4Ps6OMMzL9tdnfJAghVj/FezYq2dKFbOSNV+H7kzIP8IOH/WmpCA/IKyTRwtvBMA
+	 o6AGn1IG3gUV0ZHz78fb+KxzpznIw19U/YJV/7NMrHNTYyHeSTM6XRA496VVLWWESrlp3
+	 d5zXz7Vk8XtKDp9l3wbfVN/h7B0R/IjJsXO2e28E4dmoBJXrLGUm6axUH8QcDF2w1WyCF
+	 P1i/lCBnkhNMHn3Y0c9nw8lGJi+S11GfjoKs7YP+4cZQz4gfKqDhqqzQXYMtrwxnJiA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276614;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Orig-IP:X-Proofpoint-Spam-Details;
-	bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
-	b=hfLFcLOfILTiFTXMBaMDOclvXafLW/mHIXNjGRokE7McSTlYOfoKOHxIv+fRMnUtk2kP
-	 GgTZI5nH7cgiVgvTyV82FpIRLfTP/YdCmaKWnBPVIAOMXY1Oslw2Bi7mkihGeXbr7+MKZ
-	 ahTwbhSAWFczhYM/N8vCGQynEP8lg0uBsbsnRhJ3vJtsDShJ8v8QSbGf5Ehyirdxwp2le
-	 tSPrKZvf6WOqcmR3T8KxI7Y6lcG7MogQCs1cvuGHvQKLJ/yMbmBNfSy4DlxuYRmWZC487
-	 lZpJWz8ZzuXDgPRMMQeG7tjwj9vrO5RK0ZTpjSiQs4RefJgv2DyitDMem3p7xn4eOZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276685;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gWlPQ1VutPCh8brqnQCxdqLJCYH45BZ+/MIe15gB/Os=;
+	b=ofjjaymIEyGhWuayAi77v0th3rpsACXBQJjMmhKbZJqLPyWPqt+XXqBnr+Fz8ioKyrqV
+	 Km2trUHR81SlXXr0Itxi1jZi/gzPY5IfLV0UMe3pq7FosrazMlPIRqUgrFx4MzbpZBlw7
+	 wAxAn9aJ2O3TuQdbBAifnkefA8sVzve/fvnR2Eu+yXwA4BWNeW6bQUwZWR0AQAeVV+EbD
+	 Bn4SENbxU2NfXax06IAUYGY/6fSQnC969/8r6fEulSVqTTi8hQq/DSWeKBFD/oIG6v6Ac
+	 Zu6PbswJQoP/giirgXZsObDBdfXnePCzRZkfme2DsCe4fMyEk6SIOQb6i8FmzfU4Dfw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nyu.edu;
-	spf=pass smtp.mailfrom=nyu.edu;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=jA14d2Nq;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=bd4eXB4z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.240
-Received: from mx0b-00256a01.pphosted.com (mx0a-00256a01.pphosted.com [148.163.150.240])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xK7KxODf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.68
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013068.outbound.protection.outlook.com [40.107.159.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73DF606A31D
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 19:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D73DF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC489606A31D;
+	Mon, 14 Dec 2026 19:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC489606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=jA14d2Nq;
-	dkim=pass (2048-bit key, unprotected) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=bd4eXB4z
-Received: from pps.filterd (m0094546.ppops.net [127.0.0.1])
-	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJ1ioa3505115
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:30:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nyu.edu; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=20180315; bh=3
-	wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=; b=jA14d2Nqt15+13tc4
-	XOpfcE7BNufX3MYZiIg8dnBUaX85sb5npL/IudtypiybIXp/BqBJk/DeBo8KRe9z
-	dhLLVcvL4IL2BSACVm9aZqHYKxP1dYAqgKFH1M3RTKtnkchj6cdgrMo3m/1B8SMM
-	IUZ6EE67uiA+FmFLFjeUURzHXAkM9kPqfYtc/X4XazHNASp1M1rgKmDctrc2FmJv
-	XTNRFhjz0e1IvKst1R219wVsb5P4n1d/iCR+o3PFY4mc8pJAb0gm+mchMejj85m0
-	4eFJ4ZKfjas2Cstc344q3K0GgLFlXZoaG3Ie3IMLuZkfkNkLXstlQl2HLk+rx97u
-	X01xA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4jjp8ngf11-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 14:30:07 -0500 (EST)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so5335940eec.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 11:30:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276607; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QXba5U3LMYSq/B6JPRSb3w+tEEX2awcewmZE40giBG0K4npGdnm3sLMQw+dOr8gLQn
-         ju6S1Tg1bwvqvByYfl5Mqol5ygajQb4RU+koturg5GGtfT/JRW0qu544Vr9h/gMn/gMb
-         NG8qdzBrp62mkwRcH1g7A0xmNJEjt0P/sS0OCFFLGjPbe1SMH2PhrVBRvEvEnSLFyfuc
-         Sl2Da7RyDBvxvWgVTJGuLv68zG+fJimkyNnlrGJU26dVC7PtE0HkazQnFNyB6ufdwkB9
-         KTrsLaFfU/O2ESbnwW9znVR5DlIJ7a7i0n165Bwqs7oaSNmN9xlKZ8VixGJyxrTfxJEa
-         Zqaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
-        fh=qJOD7TuMjCRxUez+JXJquirjLGxqV2ggD4qFbDPoqN8=;
-        b=PsyNnrhZpk5KsYvccUj7/VMwEtxawfAb61iXOUnlFQA5Jj3SC0I5g8lCNQrt/E0ttB
-         p0/NwkWdtA5FxsoVCgGCHk+uZCgqAsWKcV196S/fQUxPHJ8f8w4sIbGqULnA/IekJ9Wg
-         DrnuNf+lBKlXQp1eIXKXU6Nc+XBWrUUlPW3kwhTkvgWj1X0ALJM8kgNHV9nUyQbWa2ZR
-         etHOHJZ27Thg8ZiN4pH1IVYmvR8YsiHYe3G+ErYfbNmp281mMYYEoNDDA/PwrcBZmUY9
-         MIVpeNqv9ymvuNDBCF9mxskXFwAv2L/a3J0PhtldB1GX0pwSzDqy7S5ibD5PuL219njx
-         CIGQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nyu.edu; s=nyu-googleapps1; t=1797276607; x=1797881407; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
-        b=bd4eXB4zmDNDOIPGj3oCCNuCyiddvgDbuqvSoVEyYT/o2hGVDIiMKRwzd9PFNBwgN/
-         Fqx5OevsFPcMSYF9iByaNfdsirf8EuBNQo1xRx0saY0H9OKTMTIuYlG9UNEVXiiP35Xm
-         oAzkxzbzhjFPMJ9Jsx82TlK/rfPL9z3JHLsCPBC4fg5OWIxw3BRBNrvGBlLnEG0DCR4t
-         ub484zMGi37J3UnRRP/FKB7pS3pSDZ4zK4woE7quJ7MdL01I65x04/rj3+ApkX7rjyAl
-         necDzprsnu3ovwPCa5jS5CYr/qg2vrKuyEqrpZRxRlQC2RXd7LZN2Ly8EFGSvdJBDGjF
-         YHwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276607; x=1797881407;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
-        b=Bm+XGv36MGRSluNYA+NZP/XHrd5EzRXOLQD4pUM+jhWP0TOoU8xibGPL21GMAev6X2
-         i2czuD4QSjAZ+5p8mReAWm1AMyzPlcEu0SHXakxeIlMAcxdkqq5lvJaMmFus6e9hT1p2
-         njbW73Kyllhx9+7YvINP/5ZyElKo5143fK+DCOm7oAOQ4Fsl1EVlTmBP2X1AYEaeiqNC
-         dslDpIOyyBmFtiAaSlcsCpgHas3wh8CxseP5L49bwZBz44gCiGWseL5RBNCVF8+QcUnu
-         l9SSlwk2IKtbBx9ovLcQG95m+7ODhkpOzzH3FTNl0F3al5yo9WBZxvvzz+YnbkIPTMlT
-         kuHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfwyyiVfHa3vzuYHO3sAkzw0tOS3/o6A7amGjGbSEhhX3XJfTlErm/d/w0ZsnPaHRuQEGCACY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9s/652q/TptDvSmi3hGzxWgVtHwA7nwoGqElfc9CMiJk3nTfXd
-	XmfIyTswBtGbbutWrPcUkV97D6SSpF8mOBIZhgbBDyiezU78vA/YHXvupYVwVPU01e9q+FTzhvn
-	0GV5bT9E6CQTmUQn2JoH0om8odcp/XXA3BF1RYftVHEmBhtZTo4hkcHgFDAQkq/qUgo+1VtaJVT
-	y+9VkWGx4w0DQrFps01wFHzMUFI1n6MEOlorwx1bZa
-X-Gm-Gg: AZFdTZfCyPM95hyElUUOxzneD7tmC+0vGHEcY4OuLet4wH1mmCX2C74hGgqFEetTE7T
-	LBNqTXTb76aXzUp2z7MJQ+go1HYGRP5ZXt/vDG/YBxV9jGBgIbdC8t66gX+4/ur07SLArz0PiQ+
-	0FoX0CvC3fX7WaSO9iEdlAwqO8JkUcav/NbUZidNY8zEub3UljohsZ3FX80Q==
-X-Received: by 2002:a05:7300:1485:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-389fc93a7admr7296634eec.16.1797276606465;
-        Mon, 14 Dec 2026 11:30:06 -0800 (PST)
-X-Received: by 2002:a05:7300:1485:b0:381:6b5:56e6 with SMTP id
- 5a478bee46e88-389fc93a7admr7296589eec.16.1797276605676; Mon, 14 Dec 2026
- 11:30:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xK7KxODf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sAHm3clYpBOE4/d0mGhP9nFP3FWR3ffC5wGyuazQdEekeAnZ/BZxPIhj9B5wJr5Xi9XpWahDCL7qzEhmPV6LBQTBUepO8/cTXD7owKdV8T9bKKuGVURqPXkax/gQDLg+o5aeZ3+f/F8ckPpsKC23E0QnB1mBqHoHxh3xNsiibHgZRB0hORad45ojUX13+TvmOVbW778add0kyj/BvhoE4+mxFoeOvw2o5AFdTpDEu3MxnyagZAX5s0yjq3WfHrbjlmUoUU3T9am5VNWgOgwQ+ua3ak1rmysVo4HJg/rnOaGOp6jsfR849tjLdxJ69OGAbYM/ICDCthGLO67lo7bPBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gWlPQ1VutPCh8brqnQCxdqLJCYH45BZ+/MIe15gB/Os=;
+ b=pQnwfgXXaSXUiqz2WJOhIVhOt6/vZs7X9Dba37gCCwe6rZz/enF8ATICBdVLWw9xBHj3OMLVDmRklDGLwb7phnEQisgXw9x6TInYnishacI8OecpiEhT+MsHQJhDIMbggiQ0EXQ9g1VEZUE7CofQkBKOTpYzMb874YcFSMKT3J5yTYQdvW61NEDIUuADwSmf3LEapbnOraZXpdTgVAQkHPfhrNNjA0IM9INTTV66UY+bkZHyf5OVmPpJMM+We6uEfV/K6f+G4IFM49OaoMyT653adwIWPTzPd3Eu5xtgbFVbdH2jR0hhjPd+urKaDuC1JquBa5snKaEF5DQ/PJesmw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gWlPQ1VutPCh8brqnQCxdqLJCYH45BZ+/MIe15gB/Os=;
+ b=xK7KxODfKoDjLEGT5aq6kWVI9HS6Gmy9dI+IH2+qFsV3k8P2CCpl/0g/Y/s8IUmRshjoIdY3G1La4B4F0eVNBpSzRJ8W7DNiQavCYLCkfu7gTfbt9H4qUW3ODn/oB7ZdUo8zGo+rBBtL/LzH2AHTOdRSnKWJRdjaZwwoOiOLeB4Oc+f2aNqaQAUXvUy7/JwWg3xNjusCMtpT/9Rs45sSQsyojlznWU+DDXn+VlWXNpZp8Qy/+qgkLV3vQmd2kF7QiOkTcI1IkdGnP5mzv+5oLRZ04bFLtfgdjukbbqmgafIgAzPd0w3HxbDMsyH/swQwa2nyz690yuB1aqMi13s34w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MI7PR04MB432308.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 19:31:21 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 19:31:21 +0000
+Date: Mon, 14 Dec 2026 13:31:12 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	Dan Williams <djbw@kernel.org>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
+	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/5] dmaengine: add dmaengine_device_channel_add() and
+ _remove()
+Message-ID: <ayBEANn3QttxCHHJ@SMW015318>
+References: <20261211152138.597608-1-daniel1.byrne@intel.com>
+ <20261211152138.597608-3-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211152138.597608-3-daniel1.byrne@intel.com>
+X-ClientProxiedBy: PH8PR02CA0046.namprd02.prod.outlook.com
+ (2603:10b6:510:2da::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -126,130 +100,217 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118003641.1069010-2-kj2864@nyu.edu>
-In-Reply-To: <20261118003641.1069010-2-kj2864@nyu.edu>
-From: Jerry Jiang <kj2864@nyu.edu>
-Date: Mon, 14 Dec 2026 14:29:54 -0500
-X-Gm-Features: Aa3M54pW38lI35cca0MoPPnCOziJYty6yVqBjdqwl5I8t2UObkH0JhIfkTS3KRk
-Message-ID: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
-Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
-To: idryomov@gmail.com, amarkuze@redhat.com, slava@dubeyko.com,
-        Xiubo Li <xiubo.li@clyso.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
-        co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3NyBTYWx0ZWRfX9V2bXSeQMn9N
- tKeuTMcTULE0Wnu9zzKxZVRlSugPhjGTvtvj5yoKDXmHLLn1mWHozQGLSWd482vj5tORjasXBMT
- e8JrUXC4dXNOJmuJsdsNWatotTBKF+s=
-X-Proofpoint-GUID: 4Chp0abIypxShv3OYkh9vtOqQxYIcaij
-X-Proofpoint-ORIG-GUID: 4Chp0abIypxShv3OYkh9vtOqQxYIcaij
-X-Authority-Analysis: v=2.4 cv=DPUacCNb c=1 sm=1 tr=0 ts=6b2043bf cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Se5WoFf3ZZRiLcel0nel:22 a=T67y4n-0JBmO_r8OIWtK:22 a=VwQbUJbxAAAA:8
- a=4CFy9H_cbnzWbeAVNBQA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3NyBTYWx0ZWRfXzzU1ksfcakye
- nPr4qWlCHZahjvsHq3cYF6xGPgV7/pNdc4M4/9DxBCHBDUyxx+QRtC64M2XwIsolNW1NQv8meYX
- DRLLUVqf6n9XQe7uGFD9AV0Lmzqv5bjuOucZHNa/Eit6EXP69U1AsbcUK0z20zR6UUGRgGoJqxw
- tGnlbUnka+3YFBSOlXU2rsd/wgE4ts49Xc+u+75QwVbjpCfSUm/xKX/uWLpxzH/EcQTdBEG//Uw
- Txf83k9mwDKspY6FeKdOlXp2BYh8KLsCo6xZXem83mor5z3vAoPw2capO5vbAdScQJXlhc/Q0Q+
- pBFNezT0ktjfCeC2pocTWBIM3WEzMOfJVnFIoEAeDFrU567NLxy2N+e/nZR3s/6VNNuUmR0dnwm
- O7TCZmy4wy0APJu3UBlwntr3knc3OacLhp50qAuDDzeOqwFXyWV6vx8nj6LxcWpt8l1MwjH+FH8
- fM2IAtUWEZVK1ZHHAfg==
-X-Orig-IP: 74.125.82.197
-X-Proofpoint-Spam-Details: rule=outbound_bp_notspam policy=outbound_bp score=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 impostorscore=0 spamscore=0
- priorityscore=1501 adultscore=0 suspectscore=0 clxscore=1015 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140077
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI7PR04MB432308:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a4bb848d-16a5-48bd-bea3-49fe063c4135
+request-id: bb976624-e446-42d4-8f45-08df5a18d550
+X-MS-Office365-Filtering-Correlation-Id: bb976624-e446-42d4-8f45-08df5a18d550
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|5023799004|261009223027099003|18002099003|22082099003|261028144727099003|261102130727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	VQmO0mg7UGbyv3JimJ6pJnoFIoLxNlAy1Biul7ApNU41U1C+Vppx4aDWJlLxW2JG9Z7vEXUyKHretPdvYy1hqucbSmS8SuzHjcfUAUlv0POzxS3ALRIObu3LndxSRhdg+f/06DBD37qqOg8zp3KvPFVbGnlobi2jnPSRdopKKlgf9imFHSkC+z43GLGtrQuWsFX3JzwfaFJ0fyMav0WMFu+t48D/AEVdaXNVysWMvDFAyi1+52ixbvxw1Nbz/l9Y8DzKAHPPjesZUxXloFmGj1VsMOT7eNJgZH8SjkVIarrzmf9rHsYF7fY5nQki22jy3c8MirQj/jVxf86TLRww0Hxs3rPFsY+vhxg9kOzUAC4VHvkPXBgLRWHQwholmhoplY6493b2VOgGOtR8ssBuvYlbw/amM2Uz6VB7QaJh8GXp0b44u7kH5ORK9pKqYaF+hn0KHVY7k1+jQSuRNrBhyzZNw4b+QaLVCT9Yi6B91CvlLXbDFYcsKdASib9GEgXqhLQYA3Ddicqpkm9sZE2osyaSdDFoPsqq/L2ndj2uFBHsnoNF6mxa0Nte7vcdr9T3zjud818fKHrUpVwp6439KVGpVS1TwlJK+XgSuyaHR5MHU9M15swDuhKhZ5eETph+aOC2Owy43zNnaSpiH+lQOaVZQzdV/T1z7VY+0ZdmXdA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(5023799004)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261102130727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hptQGxw2oLLwd93fxQN1olozhEfGgf5IygbjzyBroEUs7igSkMfyK5Akv3CI?=
+ =?us-ascii?Q?tYnJmSYTPwtQjQrW4d9Hp1xHMzNjqC+WVzV3VLJF3qJSKTiHcFqNJi/IisJm?=
+ =?us-ascii?Q?aUy3lBuTZxFLltDhodZYiKFmfMMH0PVlN0QzxvKhpfQNN5Hq8P+yGFp7VECw?=
+ =?us-ascii?Q?Pn/62+7Xgn72GMbnIoe/ZzpePEYJsMJyPB9tzaCZxtZ7wRGM9i36/Zc8oOio?=
+ =?us-ascii?Q?aNxBVkaWThAvsZ1qsy0HsqnUJubPqIrJAF59oc2dUk0KI3SS6kEXrelGDQO3?=
+ =?us-ascii?Q?wpnHmegVjOto5Izm96Zdqyq3m0vsfPR/E2rm6cAzpPB4IyUP7BoXTWH8GYJ7?=
+ =?us-ascii?Q?92YG+m3UJFrC6+7ssRII0m0RedthEg0xx4+5FWhl37Lw9OV3Ayl4kxNAw3wR?=
+ =?us-ascii?Q?rLbVgK32G2RFNwGgurlI450ko3unsBl00GGHDopTcTXaMBOTAlDsjVKW0EOp?=
+ =?us-ascii?Q?iKKZivk5dONZRLwaUMXhcnQ4F+4IHO+E5w1Iabtveh4iYiCr4uobqKJ2XQVh?=
+ =?us-ascii?Q?HDM0U6jAvlZm25x+KvX0x+Ktip5a2z12aBEYkn4bgPMXfpg9q7ioaBAj+MH3?=
+ =?us-ascii?Q?8OAgj31DoFY7EyOCOUmZ1l4xgfpW85KnB6IcrKUmPZW8+tzp1Duz2M05J0hU?=
+ =?us-ascii?Q?REP9nxAVd8oQha7/C3cC2VmMTXDP4wdrwBhUtnqHK8QBddqbOcP1n0CmtVUm?=
+ =?us-ascii?Q?VeZDE0QVrznrS42T6u85lwHAOxTIuRJjcUKgLr1yKsROFpPOw6Hj5QFOfiJY?=
+ =?us-ascii?Q?81gtm1ilVQT1j8l7v2c4h8A6u0nN+frs/63PMEhrMeT7WjMYiVS04OUusLSv?=
+ =?us-ascii?Q?NkMxa2WgAyud+UXfAfjllR0SxfA0H3VIqIiTWdNt69L0MiSaWK+aFJVuZmZx?=
+ =?us-ascii?Q?tWyY+qW8IaVzZR4qK5/QiadZMd2C6Ca5sHTpNpUoIaLPFrAex+mIWiC8YDJL?=
+ =?us-ascii?Q?I0HAVApDHDb2dvY5hW72geqB7V0D4gjSptTO76qDcXKc/cphxDjDN+cibqBX?=
+ =?us-ascii?Q?Iiiso2QDtfXHctvKL0az0QkeS33LPehfGCxTKUCofzxUy6dRg5KdBHA2Gl10?=
+ =?us-ascii?Q?JJMPf8hpQ0hrLk8b8f3Nh5JWsj6fXfCUANdy+A5NcjfR5kkYo7/1eXkU/qGu?=
+ =?us-ascii?Q?wlPDvM+R3p0/BgbExjK0qurLZdoj9CSeYRVSSH6zfaJ/BaH/l6Jr9OaZ1pRa?=
+ =?us-ascii?Q?ysHOcgHP7Doko60JIKA8WdEepeK2kk+IF6RDoSWRG1/plz0edsLYkWoisHtj?=
+ =?us-ascii?Q?B9gJCpMhdN6mPgwscOAryK7GdJDZ5qne78SPSNyfHImgDh1VELradOXxDjXM?=
+ =?us-ascii?Q?P+6/pJ/tARKLmbja+roWzNRieGODT5YG2Mhj+pgYkbKZ2juLyTmDql2bkpfl?=
+ =?us-ascii?Q?pAwM2i7gLxG/PDnlm0D2tzWGY9JsA293PX2UR0Iv1pOYvmWOmXCvSgv+pLCW?=
+ =?us-ascii?Q?sRw/fozzfWk5WIuBD4egPvHshw3civxDZX6EK2wrhPacok+1u6/lb3ygfPQP?=
+ =?us-ascii?Q?ZvN0Z6KQB0O8PPNZ/Ntxk/DilOVqwE3fC7Jq6QfZ+Ks9Be6C/83vLAm0KDGu?=
+ =?us-ascii?Q?omuR3tVR1zk7XEKnfzyr4Ueshbb617aDQrcAufhdheVkCpviOc3PXcwv3O4l?=
+ =?us-ascii?Q?8ZTcWZrWlZvqpzMngrNfOOA3nBON3JJ5i8/xflfgfvf7f9Zlc2Ixb1L4Gn/W?=
+ =?us-ascii?Q?MJ8WWHE+3qeyo77feQhksATw6rxUwfwxCNOfgEt+PqmkB6cuAt7ZpiBD42G4?=
+ =?us-ascii?Q?CCDtFWnuJIjRD4U0YkhbPdW1u32Ayg7sWjeBX1/vChFHgUcPTWTc?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb976624-e446-42d4-8f45-08df5a18d550
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 19:31:21.6723
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UDI7da+Qmc82J3txmXOc6N5NdyCg/9cI/srYo8jaDdwzgLwtbfK0nIQiAWiwrMP1YoCemb4jpvAf+ImZgmwsYbE4E0+HhgbCehmfx3Dc4c6s8Htj3bHm5sKbVuK7m9wA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI7PR04MB432308
 
-Hi libceph maintainers,
-
-I wanted to ask if anyone has taken a look at the issue? Please let me
-know if any issues arise from my patch and what I need to fix.
-I also want to apologize to Xiubo, I accidentally left you off in the
-email, my apologies.
-
-Sincerely
-Ka Ho
-
-
-On Tue, Nov 17, 2026 at 7:37=E2=80=AFPM Kaho Jiang <kj2864@nyu.edu> wrote:
+On Fri, Dec 11, 2026 at 07:21:35AM -0800, Daniel Byrne wrote:
+> A dmaengine device can gain and lose channels while it stays registered.
+> idxd does that for every work queue that is bound to its dmaengine
+> driver or unbound from it. A channel request walks the channel list of
+> every registered device under dma_list_mutex and may hand out any listed
+> channel that has no client. Such a channel therefore has to be linked
+> only once it is registered, and unlinked before it is unregistered, both
+> under that mutex. A driver cannot do either. The mutex is private to the
+> core, and dma_async_device_channel_register() requires its caller to
+> have linked the channel already.
 >
-> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
-> small for the incoming middle length. The receive path copies that
-> many bytes into the buffer, causing a slab out-of-bounds write.
+> Add two helpers for it. dmaengine_device_channel_add() registers a
+> channel and only then links it into its device's list, under
+> dma_list_mutex. dmaengine_device_channel_remove() unlinks the channel
+> under the mutex first and unregisters it afterwards.
 >
-> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./incl=
-ude/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_=
-iter.h:332 lib/iov_iter.c:197)
-> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
-> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539ee=
-cdf4 #1 PREEMPT(full)
-> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 199=
-6), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> Workqueue: ceph-msgr ceph_con_workfn
-> Call Trace:
->  <TASK>
->  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
->  kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
->  __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
->  _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include=
-/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->  simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
->  __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
->  skb_copy_datagram_iter (net/core/datagram.c:535)
->  tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
->  tcp_recvmsg (net/ipv4/tcp.c:2955)
->  inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
->  sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (dis=
-criminator 1))
->  ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
->  read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messeng=
-er_v1.c:964)
->  ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.=
-c:1245 net/ceph/messenger_v1.c:1417)
->  ceph_con_workfn (net/ceph/messenger.c:1576)
->  process_one_work (kernel/workqueue.c:3495)
->  worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
->  kthread (kernel/kthread.c:436)
->  ret_from_fork (arch/x86/kernel/process.c:158)
->  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
->  </TASK>
-> Kernel Offset: disabled
+> They are new helpers rather than a change to
+> dma_async_device_channel_register() and
+> dma_async_device_channel_unregister(), whose contract leaves the list to
+> the caller. virt-dma's vchan_init() links the channel for stm32-dma3,
+> the only other caller. That driver has the same window between the link
+> and the registration and is left for a follow-up.
 >
-> Release the existing buffer if its capacity is smaller than the
-> incoming middle length, then allocate a new buffer through the
-> existing allocation path.
+> The helpers serve DMA_PRIVATE devices such as idxd's only. The channel
+> list of a public device is also walked under RCU alone, and its channels
+> hold references for the dmaengine_get() users, which the helpers do not
+> take. Unlike the existing pair they do not call dma_channel_rebalance().
+> The channel table holds no channel of a DMA_PRIVATE device, so the call
+> would clear the table and build the same one again.
 >
-> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
-> Cc: stable@vger.kernel.org
-> Reported-by: co+a9f1a2fc804a2921@bugs.sh
-> Assisted-by: LLM
-> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
+> Nothing calls the helpers yet. The idxd fixes that add and remove a
+> work queue's channel with them are for stable, so this one is too.
+>
+> Cc: stable@vger.kernel.org # 5.13+
+> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 > ---
->  net/ceph/messenger.c | 4 ++++
->  1 file changed, 4 insertions(+)
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+> New in v3. It holds the two helpers that patches 2 and 3 of v2 added
+> next to their idxd changes, as Frank Li asked. They are named
+> dmaengine_device_channel_add() and dmaengine_device_channel_remove()
+> now, and were dma_async_device_channel_add() and
+> dma_async_device_channel_remove(). They no longer call
+> dma_channel_rebalance(), after a local sashiko review of v3. They take
+> DMA_PRIVATE devices only, and the channel table holds no channel of such
+> a device. The rest of their code is unchanged.
 >
-> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
-> index 212e7797f9e4..ccb650708663 100644
-> --- a/net/ceph/messenger.c
-> +++ b/net/ceph/messenger.c
-> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *=
-con,
->         }
->         memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
+>  drivers/dma/dmaengine.c | 64 +++++++++++++++++++++++++++++++++++++++++
+>  drivers/dma/dmaengine.h |  4 +++
+>  2 files changed, 68 insertions(+)
 >
-> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->allo=
-c_len) {
-> +               ceph_buffer_put(con->in_msg->middle);
-> +               con->in_msg->middle =3D NULL;
-> +       }
->         if (middle_len && !con->in_msg->middle) {
->                 ret =3D ceph_alloc_middle(con, con->in_msg);
->                 if (ret < 0) {
+> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+> index b1cb466f376f..b923c0ab82a9 100644
+> --- a/drivers/dma/dmaengine.c
+> +++ b/drivers/dma/dmaengine.c
+> @@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
+>  }
+>  EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
+>
+> +/**
+> + * dmaengine_device_channel_add - register a channel and make it available
+> + * @device: the dmaengine device, DMA_PRIVATE and registered already
+> + * @chan: the channel, not on @device's channel list
+> + * @name: the channel's name, or NULL for the default one
+> + *
+> + * Channel requests walk the channel list of every registered device under
+> + * dma_list_mutex and may hand out any listed channel that has no client.
+> + * A channel added to a registered device is therefore linked to the list
+> + * only once it is registered, and under that mutex, so that a request
+> + * never finds it half initialized. The driver's own state behind the
+> + * channel must be complete before the call. A channel that fails to
+> + * register is not linked.
+> + *
+> + * Only a DMA_PRIVATE device may add channels this way. The channel list
+> + * of a public device is also walked under RCU alone, and its channels
+> + * hold references for the dmaengine_get() users, which this function
+> + * does not take. The channel table holds no channel of a DMA_PRIVATE
+> + * device, so there is no rebalance.
+> + *
+> + * Return: 0 on success or a negative errno.
+> + */
+> +int dmaengine_device_channel_add(struct dma_device *device,
+> +				 struct dma_chan *chan, const char *name)
+> +{
+> +	int rc;
+> +
+> +	if (WARN_ON_ONCE(!dma_has_cap(DMA_PRIVATE, device->cap_mask)))
+> +		return -EINVAL;
+> +
+> +	rc = __dma_async_device_channel_register(device, chan, name);
+> +	if (rc < 0)
+> +		return rc;
+> +
+> +	mutex_lock(&dma_list_mutex);
+> +	list_add_tail(&chan->device_node, &device->channels);
+> +	mutex_unlock(&dma_list_mutex);
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_add);
+> +
+>  static void __dma_async_device_channel_unregister(struct dma_device *device,
+>  						  struct dma_chan *chan)
+>  {
+> @@ -1190,6 +1231,29 @@ void dma_async_device_channel_unregister(struct dma_device *device,
+>  }
+>  EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
+>
+> +/**
+> + * dmaengine_device_channel_remove - unlink and unregister a channel
+> + * @device: the channel's device
+> + * @chan: the channel, added with dmaengine_device_channel_add()
+> + *
+> + * The channel is unlinked from the device's list under dma_list_mutex
+> + * before it is unregistered, so that a request that walks the list under
+> + * the mutex cannot hand out a channel whose sysfs device is gone and whose
+> + * memory the driver is about to free, and so that the unlink does not race
+> + * the locked link of another channel. The driver must have quiesced the
+> + * channel. As with dma_async_device_channel_unregister(), a client that
+> + * already holds the channel is not handled here.
+> + */
+> +void dmaengine_device_channel_remove(struct dma_device *device,
+> +				     struct dma_chan *chan)
+> +{
+> +	mutex_lock(&dma_list_mutex);
+> +	list_del(&chan->device_node);
+> +	mutex_unlock(&dma_list_mutex);
+> +	__dma_async_device_channel_unregister(device, chan);
+> +}
+> +EXPORT_SYMBOL_GPL(dmaengine_device_channel_remove);
+> +
+>  /**
+>   * dma_async_device_register - registers DMA devices found
+>   * @device:	pointer to &struct dma_device
+> diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
+> index 42a3cfa7e597..5f36b52b6567 100644
+> --- a/drivers/dma/dmaengine.h
+> +++ b/drivers/dma/dmaengine.h
+> @@ -208,11 +208,15 @@ static inline bool is_slave_direction(enum dma_transfer_direction direction)
+>  int dma_async_device_register(struct dma_device *device);
+>  int dmaenginem_async_device_register(struct dma_device *device);
+>  void dma_async_device_unregister(struct dma_device *device);
+> +int dmaengine_device_channel_add(struct dma_device *device,
+> +				 struct dma_chan *chan, const char *name);
+>  int dma_async_device_channel_register(struct dma_device *device,
+>  				      struct dma_chan *chan,
+>  				      const char *name);
+>  void dma_async_device_channel_unregister(struct dma_device *device,
+>  					 struct dma_chan *chan);
+> +void dmaengine_device_channel_remove(struct dma_device *device,
+> +				     struct dma_chan *chan);
+>
+>  #ifdef CONFIG_DEBUG_FS
+>  #include <linux/debugfs.h>
 > --
 > 2.43.0
 >
