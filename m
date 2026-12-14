@@ -1,120 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268603;
-	b=RXB9glbksiZyNrwWx6mXgSDshHH3626ML4xS2tG+whwt7S225dgYV0d5D+jwS2qPNcH1
-	 4rF9okxZvK+WD1TmJAF/nDKQbJB8wDYKBg1tzwdiHpz4eaJeRCwkDqmBDEtb3Td88+Fu1
-	 3SwDDKXG5YnadphJIgwdIzPXD8xhYNvA5Vy73vi7Gw2F51Q4cWu/OJxnRtjSw9PfQQV8b
-	 YcGQ0sa/cRUygH9RF94DLR0/Scae9Diy54M1mvip08miFhOe9hnMIul+COvQJVi4DW0p7
-	 /g1i/nJbNsToHbin6iaHD5m2Ghv8GgwNY2kItoACTXZ7VvZXWu9Zwg9j8V4cZ1zq/tw==
+	t=1797268677;
+	b=cuN7fSgHUxSiAxg03yYIbWZft/GFwhR8xfNxVgv+GjdeKdQz6KO17Zi35Y2XhKEkQO8V
+	 GqI6kJfv4pJ8sl/x5rnCDaf9ZihwUWORG7BC8QXlJrryqaZwOanw8sRuwopRO2we5+CvU
+	 zsDMCrTlhBYTsZyyCPA4nZB/GgYiUJefFTrOGEaK6iyf1Wlex4EY9aTx+Cgq+FRyv3Ron
+	 Al7WkAaZcBW/Dv1t10IvYYCaEFgIcr19DasGHu1qdNymlkD8iD8OlAIdT147PrSuRSb0m
+	 xag6H/8ji7+1MIH8L7k0Zuk9q6ZZAKYUu5bqe6N7DlH6jsc6c7rDgOO37pl04AhSKZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268603;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tmrLlVKZxJSmnnhcVjN9rQO89gQTSkUQdMlP+0eKUg8=;
-	b=gi+Pqdt9tydS6je+L60CKFildue8q9DibvBr+svEzIag+5xEd98HBXVSTbfh30PCci7w
-	 MnM9qr7JaA+LWPZWvMTYQBjNxjeRq8h5Z55i82XNdQLQR31KIDhxGjCu98zxBAz1kHfdR
-	 DSWdGEeNWcpC1tf7E8JceP8T1BIOL1sNyYbQwahTYi8QrbKZqsv6mYPrYsdiJwlF2mA+u
-	 8G6XbIo7j11Q6O8QgzR0p2S+5wek/DPWbQG265QiYjtY3Bew9obnGr9cig+SoN+jw28J/
-	 gY7BhlEDXBQGgW78WevlpoYApbfyg5I3uiwHeHz2Omg6qL2UlWzihz4Mm+jD+nk1n7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268677;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=340w9Gjx+WY6foHJ9SktjNmOjDBHJdWS2wmgTFYRbOc=;
+	b=kEgtikC7MUMe0g4U+xVgDS3o16OWOMDzwNTZhXHzv0v6sFjK0TbOIb+Etv32mGfgqpWc
+	 iOnQKsTe2caLq9gf4ALOafUswPZ2pa0zTlIS6O9oyRKDF08zlO5PZysU8sTK9uXUSaYNo
+	 b+U+uzWTytsakuPSMTK6AXYJGoPn1AjqWOGJ4OIq3bW4dzHzmuALjaN6s7MaIb/yqKGHA
+	 Ee/TxI23BY5QEoifQ9HEKSlcRK3phsJgiVlCca+5/60buAspTcqKD4cSk9ALbaIQ9Jb7O
+	 lJqomKn8W/W08C+ZGpVt/pp2P33HNUONyCn5DTLbtH5qP2x5QG9L/E2IxXqV+IXb/sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RC+Z718G;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rijG5YSj;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85322606A334
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85322606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Hceqk+vx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07EB1606A31D;
+	Mon, 14 Dec 2026 17:17:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07EB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RC+Z718G;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rijG5YSj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797268601;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tmrLlVKZxJSmnnhcVjN9rQO89gQTSkUQdMlP+0eKUg8=;
-	b=RC+Z718G9BGFCWwvXTwEu6PHR1sgGHukylPEGYdvhrLqrq5jjDJ7KOHK1ImtlU3inuN5Ts
-	wVirC2r85vnIof/cg45Tq0VmE73Waq65GTYUJtJBGiFc2Zi+Y5CU0Z9tjpHpZnkb82HUg8
-	+6DMThAD+JRo+WzeJxZfVrw8azfAFIk=
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
- [74.125.82.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-130-dyapRmU0MPqvt23VO-iWRg-1; Mon, 14 Dec 2026 17:16:37 +0000
-X-MC-Unique: dyapRmU0MPqvt23VO-iWRg-1
-X-Mimecast-MFC-AGG-ID: dyapRmU0MPqvt23VO-iWRg_1797268596
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso193246eec.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:16:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797268596; x=1797873396; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tmrLlVKZxJSmnnhcVjN9rQO89gQTSkUQdMlP+0eKUg8=;
-        b=rijG5YSjivtcKxIHtn4wJBQXedUCapz0cakjfM+IgP7EdgkmNd+e5q/9PRNJmtGbfw
-         jMzKSgi/MizmZjpsIovhOH1hwM7xi6HTcMb9YJqG+3Luwq8VvPrfEWQ35b7hLDlCnO2y
-         bjVuZneY0qZ3vPT1bIFbxRnheQ29p153qeH03AX3KV5X78Mf9KYHbYugHYYdK1R4xH3q
-         Ot2+9//+ghBzzASxZfyILvTLWjaNZpFYggwAaEsIWMFDCWDN/P+f5I5zUd/J++2F85ct
-         kn2q+japT3CxuhXitjHhCCRmq6s6FiO8BMzJevmv2ecwdmdInhI/WKK2H7/6WW9ioW1V
-         XGcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268596; x=1797873396;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tmrLlVKZxJSmnnhcVjN9rQO89gQTSkUQdMlP+0eKUg8=;
-        b=1Deg0/yf1V1hNul9RO7AvlTwYutYpnLjeTBu/YKqY6M2+wfWXlPK719SpcF7wGsNZV
-         LmB9+sOSr1vK/KxvOaqojguVJnVsCgbLAXi/DPKpIVgHDFE4Rw+h2M1tSud75DF4yUtT
-         6t83OhiURSoYbXN31xHZoyC5fjhojtKA14IEFGoQ+FwnrzghgbahIL3dOpssDQrtmVQl
-         Ud02dxucF0Q1mjndLQgFLSlkwgMMUR2HueDogAMv7LIDNlt43/eSf724neMT/fBJqWmB
-         1YAbjeE3n1wNoYf+0lOhXjigkkAGkd3A720Wx1NQRsEfzzpt8Ybmr04rhYUvDOd6RuUs
-         sgZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnMcmk7seFV9CDWLlyoe57xJ8ercA8IkZ3AYmo2IzZ4nruIAQFJJpHw9Sn5Z3EvC+qjJ00WFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNxiQgBOdWaHBD6YfV7C9MFMQyuybfknlv+lIjHhncH33YjNhk
-	IXlqx/kJwT2XPn0Fovo/+dZ/HLvOzmsKSQ7o1NN2Rm3q2iBlKTm9jfQL1GZY/5eSjYjCaRZv3pZ
-	7uJFfmut/2YfGa2w03UeKkyzxPJR8l0ZE4pE4Y7rlloywec9T63+Df53c4A==
-X-Gm-Gg: AZFdTZeWtf3S2fRSEkVWUvmy2XqQqHGmfm4yFBAx9NskeZkBEDMEPcZSjphoZugIhT1
-	Vn0KnOKiSr77YugwH5COoIxl/ZUtk46jjz7EMBeWTIxDfV5fP/9yDCqJUQneq1FCXnQA5GGseAS
-	A9wd2IyIR+XOKUB6+QeWP3ECa6mJI7Rhnf9MWaQPZxfqYDJxJvLnQ+5yzymrtpaQU219eO7l1S4
-	ApZ2uF12c0cYjVVVzfCCv5liS/Y46YE/pjyY2Y+b33yY3VaKKyURqHzLQWKtt7T9HsPNhPnx14B
-	HVRq8jVOOktSuaVRSj4bYtJ7it1oFMzStrX0Q5Z6ijzwjdy/A+34L14gCq8M5P34NSW4sPvw57P
-	6ZnISqd6ebLWVC9dc+WlmILXvFICZ/ariuUCKFdg71TcD
-X-Received: by 2002:a05:7300:cd91:b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-389f5f906b8mr9031581eec.0.1797268595767;
-        Mon, 14 Dec 2026 09:16:35 -0800 (PST)
-X-Received: by 2002:a05:7300:cd91:b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-389f5f906b8mr9031545eec.0.1797268595046;
-        Mon, 14 Dec 2026 09:16:35 -0800 (PST)
-Received: from localhost ([142.188.212.246])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7289021sm27554005eec.2.2026.12.14.09.16.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:16:34 -0800 (PST)
-Date: Mon, 14 Dec 2026 12:16:32 -0500
-From: Peter Xu <peterx@redhat.com>
-To: Mina Almasry <almasrymina@google.com>
-Cc: Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>,
-	James Houghton <jthoughton@google.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org,
-	Ankit Agrawal <ankita@nvidia.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
- vmf_insert_pfn_pmd/pud()
-Message-ID: <ayAkcHX6GzG3hU2a@zhexu-thinkpadt14gen5.rmtcaon.csb>
-References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-2-almasrymina@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Hceqk+vx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 901442F;
+	Mon, 14 Dec 2026 09:17:53 -0800 (PST)
+Received: from [10.57.95.174] (unknown [10.57.95.174])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2465E3F632;
+	Mon, 14 Dec 2026 09:17:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797268676; bh=LnXCan4s3yLsVe+JkHO2mbs/FXbMbMknV4m3HcDrjZc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Hceqk+vxUGwACXwulROLn9ijB7Irw8fnAa25ucvQfB3sUJVUy/q4E/Po0o7g2Fyd+
+	 eaLQzY0cLup0yB47VRgLIuc5H3wrWNKbpV1obkV1U9xKcTF2J3hrWQ/kMzA++dkwPr
+	 C56XGnyiGvFxxlsh0zdr+DADwIxqIfZXgrW8I3Zs=
+Message-ID: <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
+Date: Mon, 14 Dec 2026 17:17:51 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,57 +53,189 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211190049.1029532-2-almasrymina@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
+ installing page tables
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-4-ryan.roberts@arm.com>
+ <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 07:00:47PM +0000, Mina Almasry wrote:
-> vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
-> vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
-> passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+On 14/12/2026 16:57, David Hildenbrand (Arm) wrote:
+> On 12/14/26 17:41, Ryan Roberts wrote:
+>> A PMD may be none while translations through its previous entry are
+>> still cached. Zapping a huge PMD can leave its invalidation in an
+>> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
+>> can similarly clear the PMD and defer the invalidation. Either way,
+>> pmd_install() can acquire the lock and link a new PTE table before the
+>> old translations have been invalidated.
+>>
+>> For most architectures, this is not a problem (actually in general it
+>> could lead to loss of coherency if different CPUs transiently translate
+>> the same VA to different PAs, but I think the only way this particular
+>> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
+>> doesn't guarantee coherency if user space concurrently accesses the
+>> memory the syscall is operating on).
+>>
+>> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
+>> DDI 0487 M.c, D8.17.1).
+>>
+>> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
+>> the arch opts in, flush the mm if it has any pending tlb flushes when we
+>> install the table. Apply the same check when linking a PMD table on
+>> architectures that can zap a transparent huge PUD.
+>>
+>> This could have been done more optimally if pmd_install() had the VMA
+>> and VA, but it's a lot of churn to add those, so let's live with
+>> flushing the whole mm here, on the assumption that installing a PTE
+>> table is fairly rare, and racing a concurrent flush is even rarer.
+>>
+>> Fixes: af07484863e0 ("ARM64: mm: THP support.")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+>> ---
+>>  arch/Kconfig              |  8 ++++++++
+>>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
+>>  mm/memory.c               |  3 +++
+>>  3 files changed, 35 insertions(+)
+>>
+>> diff --git a/arch/Kconfig b/arch/Kconfig
+>> index 1163736de1f9..d06e2e264a05 100644
+>> --- a/arch/Kconfig
+>> +++ b/arch/Kconfig
+>> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
+>>  	depends on HAVE_ARCH_HUGE_VMAP
+>>  	bool
+>>  
+>> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+>> +	bool
+>> +	help
+>> +	  For architectures like arm64, which require break-before-make
+>> +	  semantics when changing a page-table entry. This ensures any pending
+>> +	  TLB invalidation is completed before installing a replacement present
+>> +	  page-table entry.
+>> +
+>>  config ARCH_WANT_HUGE_PMD_SHARE
+>>  	bool
+>>  
+>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+>> index 034575d7c5ea..7009d24f7e1b 100644
+>> --- a/include/linux/mm_inline.h
+>> +++ b/include/linux/mm_inline.h
+>> @@ -11,6 +11,10 @@
+>>  #include <linux/leafops.h>
+>>  #include <linux/page_idle.h>
+>>  
+>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+>> +#include <asm/tlbflush.h>
+>> +#endif
+>> +
+>>  /**
+>>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
+>>   * @folio: The folio to test.
+>> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
+>>  	return atomic_read(&mm->tlb_flush_pending) > 1;
+>>  }
+>>  
+>> +/**
+>> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
+>> + * @mm: Address space.
+>> + *
+>> + * A non-present page-table entry can still have a cached translation if the
+>> + * thread that cleared it dropped the page-table lock before flushing. On
+>> + * architectures requiring break-before-make, flush the whole mm before setting
+>> + * replacement ptes if the mm has a pending invalidation.
+>> + *
+>> + * Context: The caller must hold the page-table lock protecting the entries
+>> + * until the replacement is installed.
+>> + */
+>> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
+>> +{
+>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+>> +	if (unlikely(mm_tlb_flush_pending(mm)))
+>> +		flush_tlb_mm(mm);
+>> +#endif
+>> +}
+>> +
+>>  #ifdef CONFIG_MMU
+>>  /*
+>>   * Computes the pte marker to copy from the given source entry into dst_vma.
+>> diff --git a/mm/memory.c b/mm/memory.c
+>> index bf132a3bef2e..20a4b10a374e 100644
+>> --- a/mm/memory.c
+>> +++ b/mm/memory.c
+>> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
+>>  	spinlock_t *ptl = pmd_lock(mm, pmd);
+>>  
+>>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
+>> +		sync_tlb_flush_for_bbm(mm);
+>>  		mm_inc_nr_ptes(mm);
+>>  		/*
+>>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
+>> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
+>>  
+>>  	ptl = pud_lock(mm, pud);
+>>  	if (!pud_present(*pud)) {
+>> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
+>> +			sync_tlb_flush_for_bbm(mm);
+>>  		mm_inc_nr_pmds(mm);
+>>  		smp_wmb(); /* See comment in pmd_install() */
+>>  		pud_populate(mm, pud, new);
 > 
-> On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
-> this bug because vma->vm_page_prot already has _PAGE_RW set. However,
-> when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
-> with write=false install a read-only huge entry without calling
-> pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
-> write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
-> vma->vm_ops->huge_fault() to upgrade the entry in place. Because
-> vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
-> insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
-> VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
-> and host CPU soft lockup on the next userspace or KVM guest MMIO store.
-> 
-> In practice, this livelock is triggered with userspace soft-dirty
-> tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
-> pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
-> an unprivileged process holding a VFIO device fd writes "4"
-> (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
-> VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
-> vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
-> subsequent huge faults. On architectures with software dirty tracking
-> such as arm64 without hardware DBM, passing write=true also avoids an
-> extra minor fault on initial write insertion (since pmd_mkdirty() clears
-> PTE_RDONLY immediately rather than waiting for a second fault through
-> huge_pmd_set_accessed()).
-> 
-> This bug was found by code inspection while auditing huge_fault handlers
-> and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
-> 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
-> 
-> Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
-> vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
-> dirty and writable.
-> 
-> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-> Cc: stable@vger.kernel.org
-> Cc: Ankit Agrawal <ankita@nvidia.com>
-> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-> Cc: David Matlack <dmatlack@google.com>
-> Reviewed-by: James Houghton <jthoughton@google.com>
-> Signed-off-by: Mina Almasry <almasrymina@google.com>
+> I don't enjoy us having to throw that in at magical places. Can't we somehow
+> have that closer to where the magic happens? (pud_populate etc)
 
-Reviewed-by: Peter Xu <peterx@redhat.com>
+pud_populate() is called from lots of places where the race can't happen and
+given this path has to do a full mm flush (there is no VA), I thought that was
+best avoided.
 
--- 
-Peter Xu
+> 
+> Same applies to the other patches: Isn't set_pte_at etc the right place for that?
+
+I don't love it either, but set_pte_at is defined as set_ptes(..., 1), and as
+per my cover letter, putting it in set_ptes() has a number of drawbacks - the
+main one being that it is circular; mprotect, mremap and split huge page, all
+call set_ptes() while in an mmu_gather section which guarantees that we always
+flush.
+
+I tried special casing those call sites with set_ptes_bbm_safe() but that's
+pretty ugly too, and still doesn't cover some cases in mremap.
+
+I can share that alternative implementation if you want to take a look?
+
+From cover letter:
+  I initially tried burying this in arm64's set_ptes(), but it introduces
+  circular dependencies since there are a number of cases where set_ptes() is
+  called while inside a mmu_gather section. I tried working around that but
+  didn't manage to resolve all the performance regressions.
+
+  So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
+  it removes the circular dependencies, we only do the check (and conditional
+  flush) on paths where it really is needed, and since it takes a vma, we can
+  optimize by tracking pending flushes per-vma. The downside is that the calls
+  need to be sprinkled through the core-mm.
+
+If you have any better ideas, I'm all ears!
+
+Thanks,
+Ryan
+
+
+> 
+
