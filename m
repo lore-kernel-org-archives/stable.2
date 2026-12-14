@@ -1,94 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267276;
-	b=V0fYt9+sFcj1gZQOosojiF8bR1hhHFMcix10ahtg5lN6QTXEftsxb6guEjM+XQSERgoC
-	 dfNl7KpiDPqW5tLK8n+z1NboyNlYNtoTKhx4Mt9eQuZwhQW0QVOcdyA9TdeKzGJXekL70
-	 PwjcgzzHvLVtxGXZdllo/bw0ZQV3l3eGjeA2pU8teJ8yuy3u9jfHLkuZ5yW0aOKGGUviJ
-	 jl9UqUxN0GO92sY6MZccUGeI+4HdU0BIF8Gyk8kVGTKv2F4uk0bqBj0fFrWfb07vGRx0P
-	 cUY9upxytLQq/RIaJamJMDpcWywsznK9BcPDfh1SxdT6vnpimGgrGbR59J/GdV9E5lQ==
+	t=1797267447;
+	b=n2npvThvHk2Ta1E5QtrT8dCgUlv1mbqC2tZlK96V/8hmjN0AfzQD/NkuOEWl7pMzc1ry
+	 cc+sk3Hn2/5cD57BDhlwdvPaORiBhyO12UH8VWm3EUog6kZr9h/uDYu+IMih68BPaXniP
+	 1rCRckTSt5KOrmxf/wu7HW9o/vQmQQ765IPyxPnaacQG/j3IytZ+A1DYjcMDazwyQ4JfU
+	 87IeShMK1OUd76e41BStElpJeXW9KpnRZBqUEvNhWnZdyOL51Lxum1eVv0tPsjfFzFYXs
+	 I7uy4e3L+lDrQNKdIk5/XZZkeR9eAlrdvpKvrHxbkujckLCyPvch9ixzShLjvW7B4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267276;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
-	b=Zratqscadp3Z+seXfoRUWeAXeUew/1MG7xs6gt/pyrLuuQFKUpODfZ7tZNE2x/nVTg3k
-	 aL6i3H3zO+447Hvug0LG4hUFeWME6WPlQlzvaUnFOPvRt9pn43MhvUjNkKLxtOfEvA2a2
-	 EeDEG5vju0JemcyNYWArHl/8PkBzbU+i1eivLX4v9A5nvAst9dYqt96rwapC9cMZejiu3
-	 /tmKlV5u9QJ6KDFVeRvMYpGWGHhuu+6BXMFzb9PTNoTcNEzHoxModyjd7flQGULByf4Yf
-	 6LTtcVgvUpiSDD4RROROJkT+eASJNWVR9wTvjp+XlUGuM1DXzOJu9iety0feaOOOPbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267447;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
+	b=YX86krhAhVzAgbsmfnslTNWguGz5bfaz3EXhqifeoQ369PjOJU33NmH6mEp/0aXyCfkD
+	 rQxOOgCbebwcZ6DuLUEa8YJ9pKm87KC7i10TdvzmsXJBLIQcyPJTxFUmz54l5jyYjW8X3
+	 7Z7YJRH67T319woDBHOeVQJw8nSLfjcsQe4ZzoI+cNFRNLq1j9DAbh5I0E/9QO8JfVPnQ
+	 Q4/QaOpZ3/gOzPC9EnlZdvGgkJ3WbsReu6aHh1ov6rRiSEiCxEgvd03RNPtGvYL/020Vz
+	 w3kOaECKlftfzVmzUOUQdWW3YJSQSUQIkRcSDtJRTxSTUIcdwnEx7qHOmdv9QEWqRBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2996A606A31D;
-	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA85606A687;
+	Mon, 14 Dec 2026 16:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=II+zJywm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828A01F01566;
-	Mon, 14 Dec 2026 16:54:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9y3DeKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24AD1F00936;
+	Mon, 14 Dec 2026 16:57:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267275;
-	bh=HDQZ2o3Bx2RAqf/KMixmS4zFzOHYOubMsy6aRO0skVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=II+zJywm+uHp3De903WlqcFSnzVSSXuKSTXqv8T+z27eBH/+wIVaKebtp7b9oJsl2
-	 Zn02h1XgishT47zz2xHchDkNqmsdBCRo3SiQR5aMDU52erP9GjlVfwVzoqe4GZo+qy
-	 fV0VseEP+skKWL9fgQDj6NQS/AICU+k6r04Fwc4mVHfdsUH+BfZ2ZAYSfa4rAQ36pY
-	 HeUF2VT/Hni/CB09xYuP0QOgNr6VSSqabGkShi6RA31pP092c1Q1hUdvkEwKhRBVP7
-	 LsGUUI8s1kfrUZkmasswhb02oYqwQF2ufbVjOHcCQ36EfaQ/xguIaDX0+tfWtbDucO
-	 q9pYDUP4VEOpg==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.phl.internal (Postfix) with ESMTP id BEF70F40068;
-	Mon, 14 Dec 2026 11:54:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 11:54:34 -0500
-X-ME-Sender: <xms:Sh8gaytqPgTTF_JbKgnsAATfWnMEAoYbzZl124cBSiKE8A2Y9nkC0Q>
-    <xme:Sh8ga_aMkA_We1nbZAFNWAz-wO66gWfJKQoRbUWHSdnauhOVYXeicfaieJIr1tE1B
-    Yr3TU1UbCvziAIse6fb3UJoWuorDXVvfXX09GCkucmWQbxc-FoKr88>
-X-ME-Received: <xmr:Sh8ga08Sn9ujy0id4xo664N_ajKGW-XG9v_PN4XIXcArxDZk3W1k-mVijR2n3jw37P65UoR9hJYYH3fAZFJSgHd0oqpOq6nt>
-X-ME-Proxy-Cause: dmFkZTE+fqRUuftwQdT723OdBB5aLbsBzDjHxSqGk8sNqg1XrZdM4+nZnXAu+czlkobwEc
-    hR+q4SxbxGFJQW2kAuiImg6Bj5X8w0OrDW5mHAA9Mqw0xwraUxAxHLVXCMwSK9KSOPBCaB
-    VaZHNyU8MBfpVPc9ZxEpKk26dzzDLL2NSUXeeUcomIaB0GTY1/uAaO48PcWvNo0TnCQnZJ
-    1Z8BKyM5ixjKAWlzb9p4uadYpZjFS1geM5ULXnyZKktOj9KIHn2zYHlo/eZaJR05HuszBu
-    gf67rUP42Tapo5S+T8v1uhUmIAYO6qeKYBKQ3/P2NIVCQW6nGS9/ohjaWCCyRYrFXX2sXS
-    bnMg57eynhJLVEVQpuUvxF72wj7PEJEY4c0up7b84WnF0Swwc9N0UFDKb9xTZs/mASRkoL
-    X2wf572bYQ05TRjHt/K+OQqF78mY421UC6tVSMfy/dX1DjYV8W+TEdUyy2WT6504GbajED
-    zdhSrEYpnBmSmzVRsLC+L4yG/AVU6Bks1Rez3g72ZYmUQZu3LWX+xc41ERFeWI7tzRS+Z7
-    gHTXu9Ah0DRcaKOr+onKMspVABVcYj4H9m0EU+nCqv3OIY2ZciquIigrDZZUaH7en/E40X
-    VmUke6PesPF5zQBDkQG44IHzdNC0TSOKo81iKhakAuHruniSoiZz8jVavVWw
-X-ME-Proxy: <xmx:Sh8gazoj5eSIF5SZYJFhXZWr-K6p1DJYBTk5AwZbWIC6y4JaCSVluQ>
-    <xmx:Sh8ga_FtncoNvpBVlptBErCID5TtC1i0och-x5yr28GA5XW-otGVfg>
-    <xmx:Sh8ga7mNsDJGqSvWNgZSQF-fgGk6XJ3fLxXOlZ6tF_HIgGuA_18M1Q>
-    <xmx:Sh8gaz-Ca2MzE-SR9sNiI8COxqcm7Auq8pIoTMLes9AqBSlvgq9uDg>
-    <xmx:Sh8ga0nmsBzf-AaZTtE199kNdBEqgA9DpqTGT9BdOWrvXMtryzA8Ma49>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 11:54:34 -0500 (EST)
-Date: Mon, 14 Dec 2026 08:54:33 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Gary Guo <gary@garyguo.net>, Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Wedson Almeida Filho <walmeida@microsoft.com>,
-	Martin Rodriguez Reboredo <yakoyoku@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
-Message-ID: <ayAfScldC2BpU4qS@tardis.local>
-References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
+	s=k20260515; t=1797267447;
+	bh=5VuFoluS1WSSMcaAdVmFzupebNCBgeTts/8PbQCh7n4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=i9y3DeKcGIG0mUTy2UKZVroc9kCguG+HRlqvODGFHtJyD1IdjbzxoljCANDhgMw39
+	 6Igw/9UMfc9F3oRiJa/MUUWvLAWArT2cY3HbK41jW14BZVfIgKbyonL0RNv0dWlAIu
+	 xoVfl3yGpmspL1dMv5iC7h5KBqb8YJlmMdXAIqoGPW3+LScPgIKIJ9BMdJZKoRnjwE
+	 dZ/oRDaXCISNNKUfO0PVgcyc+qWJJKaXc3XCR4Vnj9umTCOdFJC/RP+45Jb2UqcoZY
+	 ng2OO/WgVzJ94lf1YvnGjpKXP1aFk3u5XafGnoXKTqluXJ6FoDXTlDy5LmkrA8ZAbH
+	 xeAqJ5CWEUPJA==
+Message-ID: <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
+Date: Mon, 14 Dec 2026 17:57:20 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,202 +51,199 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
+ installing page tables
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-4-ryan.roberts@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261214164156.176202-4-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
-> When schedule_timeout() returns due to a signal or timeout, you must
-> invoke finish_wait() right away, before invoking any potentially
-> sleeping operations.
+On 12/14/26 17:41, Ryan Roberts wrote:
+> A PMD may be none while translations through its previous entry are
+> still cached. Zapping a huge PMD can leave its invalidation in an
+> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
+> can similarly clear the PMD and defer the invalidation. Either way,
+> pmd_install() can acquire the lock and link a new PTE table before the
+> old translations have been invalidated.
 > 
-> However, the CondVar will currently relock the lock before invoking
-> finish_wait(), which may sleep in mutex_lock() while the wait queue
-> entry is still queued. For exclusive waiters, a concurrent notify_one()
-> or notify_sync() can then match the task in TASK_UNINTERRUPTIBLE and
-> lose the wakeup for other waiters.
+> For most architectures, this is not a problem (actually in general it
+> could lead to loss of coherency if different CPUs transiently translate
+> the same VA to different PAs, but I think the only way this particular
+> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
+> doesn't guarantee coherency if user space concurrently accesses the
+> memory the syscall is operating on).
 > 
-> For non-exclusive waiters or notify_all(), keeping the wait entry queued
-> across relock does not lose wakeups, but it can still cause a spurious
-> wakeup inside mutex_lock() and nests wq_head->lock under the guard's
-> lock.
+> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
+> DDI 0487 M.c, D8.17.1).
 > 
-> Thus, have the callback invoke finish_wait() at an appropriate time
-> instead of letting WaitQueue::wait_once*() do it. A token is used to
-> enforce that this method is called.
+> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
+> the arch opts in, flush the mm if it has any pending tlb flushes when we
+> install the table. Apply the same check when linking a PMD table on
+> architectures that can zap a transparent huge PUD.
 > 
-> Cc: stable@vger.kernel.org
-> Fixes: 19096bce8157 ("rust: sync: introduce `CondVar`")
-> Fixes: 4afe54ecfe50 ("rust: sync: convert CondVar and PollCondVar to use WaitQueue")
-
-We certainly need to fix the issue, hence
-
-Acked-by: Boqun Feng <boqun@kernel.org>
-
-However, I have some comments around the WaitFinish design/doc, please
-see below..
-
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> This could have been done more optimally if pmd_install() had the VMA
+> and VA, but it's a lot of churn to add those, so let's live with
+> flushing the whole mm here, on the assumption that installing a PTE
+> table is fairly rare, and racing a concurrent flush is even rarer.
+> 
+> Fixes: af07484863e0 ("ARM64: mm: THP support.")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 > ---
->  rust/kernel/sync/condvar.rs | 19 ++++++++++++-------
->  rust/kernel/sync/wait.rs    | 44 +++++++++++++++++++++++++++++++++++++-------
->  2 files changed, 49 insertions(+), 14 deletions(-)
+>  arch/Kconfig              |  8 ++++++++
+>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
+>  mm/memory.c               |  3 +++
+>  3 files changed, 35 insertions(+)
 > 
-> diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
-> index 89f1a31afb89..d1f9b8d78680 100644
-> --- a/rust/kernel/sync/condvar.rs
-> +++ b/rust/kernel/sync/condvar.rs
-> @@ -109,8 +109,11 @@ fn wait_internal<T: ?Sized, B: Backend>(
->          guard: &mut Guard<'_, T, B>,
->          timeout: Delta<Jiffy>,
->      ) -> Delta<Jiffy> {
-> -        self.wq.wait_once_exclusive(wait_state, || {
-> -            guard.do_unlocked(|| task::schedule_timeout(timeout))
-> +        self.wq.wait_once_exclusive(wait_state, |finish| {
-> +            guard.do_unlocked(|| {
-> +                let ret = task::schedule_timeout(timeout);
-> +                (ret, finish.finish_wait())
-> +            })
->          })
->      }
+> diff --git a/arch/Kconfig b/arch/Kconfig
+> index 1163736de1f9..d06e2e264a05 100644
+> --- a/arch/Kconfig
+> +++ b/arch/Kconfig
+> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
+>  	depends on HAVE_ARCH_HUGE_VMAP
+>  	bool
 >  
-> @@ -180,11 +183,13 @@ pub fn wait_interruptible_freezable_nonexclusive<T: ?Sized, B: Backend>(
->          &self,
->          guard: &mut Guard<'_, T, B>,
->      ) -> bool {
-> -        self.wq.wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, || {
-> -            guard.do_unlocked(|| {
-> -                task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT))
-> -            })
-> -        });
-> +        self.wq
-> +            .wait_once(TASK_INTERRUPTIBLE | TASK_FREEZABLE, |finish| {
-> +                guard.do_unlocked(|| {
-> +                    task::schedule_timeout(Delta::from_jiffies(task::MAX_SCHEDULE_TIMEOUT));
-> +                    ((), finish.finish_wait())
-> +                })
-> +            });
->          crate::current!().signal_pending()
->      }
+> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +	bool
+> +	help
+> +	  For architectures like arm64, which require break-before-make
+> +	  semantics when changing a page-table entry. This ensures any pending
+> +	  TLB invalidation is completed before installing a replacement present
+> +	  page-table entry.
+> +
+>  config ARCH_WANT_HUGE_PMD_SHARE
+>  	bool
 >  
-> diff --git a/rust/kernel/sync/wait.rs b/rust/kernel/sync/wait.rs
-> index 399760e475cc..f378f0b0f110 100644
-> --- a/rust/kernel/sync/wait.rs
-> +++ b/rust/kernel/sync/wait.rs
-> @@ -18,6 +18,7 @@
->  };
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 034575d7c5ea..7009d24f7e1b 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -11,6 +11,10 @@
+>  #include <linux/leafops.h>
+>  #include <linux/page_idle.h>
 >  
->  use core::{
-> +    marker::PhantomData,
->      pin::Pin,
->      ptr, //
->  };
-> @@ -228,27 +229,33 @@ fn wait_event_timeout_internal<F: FnMut() -> bool>(
->  
->      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
->      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
-> +    ///
-> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> +    /// before returning (e.g. before reacquiring a lock).
-
-I think we should be more accurate about when finish_wait() because of
-its subtlety, we want to make sure 1) it must be called before return,
-and 2) it must be called before the `schedule_fn` doing any thing that
-might be blocked (i.e. we need to restore to RUNNABLE before we go to
-the block path).
-
-I also tried myself a bit to see if I can come up with any type-checking
-solution to capture this "must be called before blocking" requirement,
-but no joy. So I think we can ship with the current design and improved
-documentation, but we might have a choice to rework it a bit in the
-future.
-
-Thoughts?
-
-Regards,
-Boqun
-
->      #[inline]
->      pub(super) fn wait_once<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          self.wait_once_internal(wait_state, false, schedule_fn)
->      }
->  
->      /// Performs a single exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
->      /// in between.
-> +    ///
-> +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> +    /// before returning (e.g. before reacquiring a lock).
->      #[inline]
->      pub(super) fn wait_once_exclusive<F, R>(&self, wait_state: c_int, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          self.wait_once_internal(wait_state, true, schedule_fn)
->      }
->  
->      fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_fn: F) -> R
->      where
-> -        F: FnOnce() -> R,
-> +        F: for<'a> FnOnce(WaitFinish<'a>) -> (R, WaitFinishCalled<'a>),
->      {
->          let wait = Opaque::<bindings::wait_queue_entry>::uninit();
->  
-> @@ -268,10 +275,11 @@ fn wait_once_internal<F, R>(&self, wait_state: c_int, exclusive: bool, schedule_
->              }
->          };
->  
-> -        let ret = schedule_fn();
-> -
-> -        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
-> -        unsafe { bindings::finish_wait(self.wait_queue_head.get(), wait.get()) };
-> +        let (ret, _finished) = schedule_fn(WaitFinish {
-> +            wq: self,
-> +            wait: &wait,
-> +            _invariant: PhantomData,
-> +        });
->  
->          ret
->      }
-> @@ -328,6 +336,28 @@ pub(super) fn wake_up_pollfree(&self) {
->      }
+> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +#include <asm/tlbflush.h>
+> +#endif
+> +
+>  /**
+>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
+>   * @folio: The folio to test.
+> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
+>  	return atomic_read(&mm->tlb_flush_pending) > 1;
 >  }
 >  
-> +#[must_use]
-> +pub(super) struct WaitFinish<'a> {
-> +    wq: &'a WaitQueue,
-> +    wait: &'a Opaque<bindings::wait_queue_entry>,
-> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
+> +/**
+> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
+> + * @mm: Address space.
+> + *
+> + * A non-present page-table entry can still have a cached translation if the
+> + * thread that cleared it dropped the page-table lock before flushing. On
+> + * architectures requiring break-before-make, flush the whole mm before setting
+> + * replacement ptes if the mm has a pending invalidation.
+> + *
+> + * Context: The caller must hold the page-table lock protecting the entries
+> + * until the replacement is installed.
+> + */
+> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
+> +{
+> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
+> +	if (unlikely(mm_tlb_flush_pending(mm)))
+> +		flush_tlb_mm(mm);
+> +#endif
 > +}
 > +
-> +impl<'a> WaitFinish<'a> {
-> +    #[inline]
-> +    pub(super) fn finish_wait(self) -> WaitFinishCalled<'a> {
-> +        // SAFETY: Both `wait` and `wait_queue_head` point to valid memory.
-> +        unsafe { bindings::finish_wait(self.wq.wait_queue_head.get(), self.wait.get()) };
-> +        WaitFinishCalled {
-> +            _invariant: PhantomData,
-> +        }
-> +    }
-> +}
-> +
-> +pub(super) struct WaitFinishCalled<'a> {
-> +    _invariant: PhantomData<fn(&'a ()) -> &'a ()>,
-> +}
-> +
->  /// A wait was interrupted by a signal.
->  #[derive(Clone, Copy, Debug, Eq, PartialEq)]
->  pub struct Interrupted;
-> 
-> ---
-> base-commit: 7402dd230f4497954b465145a22cff7a5a488629
-> change-id: 20261125-condvar-finish-wait-453cbda470da
-> 
-> Best regards,
-> -- 
-> Alice Ryhl <aliceryhl@google.com>
-> 
+>  #ifdef CONFIG_MMU
+>  /*
+>   * Computes the pte marker to copy from the given source entry into dst_vma.
+> diff --git a/mm/memory.c b/mm/memory.c
+> index bf132a3bef2e..20a4b10a374e 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
+>  	spinlock_t *ptl = pmd_lock(mm, pmd);
+>  
+>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
+> +		sync_tlb_flush_for_bbm(mm);
+>  		mm_inc_nr_ptes(mm);
+>  		/*
+>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
+> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
+>  
+>  	ptl = pud_lock(mm, pud);
+>  	if (!pud_present(*pud)) {
+> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
+> +			sync_tlb_flush_for_bbm(mm);
+>  		mm_inc_nr_pmds(mm);
+>  		smp_wmb(); /* See comment in pmd_install() */
+>  		pud_populate(mm, pud, new);
+
+I don't enjoy us having to throw that in at magical places. Can't we somehow
+have that closer to where the magic happens? (pud_populate etc)
+
+Same applies to the other patches: Isn't set_pte_at etc the right place for that?
+
+-- 
+Cheers,
+
+David
