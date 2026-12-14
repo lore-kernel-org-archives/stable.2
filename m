@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264927;
-	b=0SpG3KB9vT+RUjUvgemLQLigM/LwsmHLvQ7lNbWYymsHu00ZWxCtDo8jVPWgZzDtYrW1
-	 eB8tI4M8fHX7oRSHCQXkL2x9GoNOdN6mP/ZThI3RzY0JPqVz52i5kL6U4aaw47SBdNHu7
-	 oYXp6Q/GVoUvebvGqw6XDf/5N2OIiMlVvM3TyvBtIzKNBFw6dBuY/nKbh8q7v8yGsm7Pt
-	 e0xhmcx7YzmCj0TCsYlohUx4JPFWu/PCah7JWvgS/EhmtEG9/6FxSpPQCazI6mqqlKqbc
-	 XhOIERw4pbIUQ35Uzdq4u3kN3wrJeDum9+TzY4UYwaFYhTXPT2WHFP7OlFl43sd8Fhw==
+	t=1797265022;
+	b=RvVqwLNXHAiUqFqK1qV6369Mp46IjsWw4zFaiPeWD6zZpKADgh4cwgVvX30YA9xLIvqS
+	 TtHr8QgAOcQwICAF8RJrqzifSbJ7yOOg6So6NWkasiNxYL/A8W/Umop7PpRvk1HXUqtV7
+	 66aeOK1ae8E4ShqIlWdCphbADfSlPvqv0hPbKRRMjR1+gsfDWkUOvct4vcmpsY0j2aOzP
+	 l59VG3V9ycCY0igxcG4tg9ElJ4P3kx+82m1Qqznv2sC9q2BG1ESV7hfprlzUltTnqZDRV
+	 4KOMAnM9eWGsUAfsq+XeHqAvlgYMicXppyFWdfMnHClB14jSr3kpq4m/8AY4x6UF8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264927;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
-	b=ovt9fqd0tPY8phOVeNZcxusroAIxmEq7ObxE/1SGL5oZRS79ZPKp7XCqCpR1VU7tAJ0H
-	 Sv/ku2DE7omP5dF5attkMuXe3wPUy93DOUnl87IwQ2QI8LG1+dLsvWvBj+ZKXlydMZcYP
-	 SEwJTT9ZNRG5CYe+5SgszVFzA3NTeSMIElm9lVhwq8tPMwzC69I7lZK/mZEf2yBvulvTP
-	 cjkZdmvJAEqMUNPX3szC0BzlXxTV01JDU8IZIsvJfMi7tejc4CCnsfVVyz7lHE4U6lR9X
-	 QuHtzZIh5skSunjSiMKQan2lPe1+Ze+j/bBK6w1kPpGeZ7R4NlY6CsgqIvrz3/kUcPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265022;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=nYJrr9omca2UwtqND3O/HWVDQ2O1oWY1Y5TuLkeDsCQ=;
+	b=tcp9KEnPiTvNt2qdGA6bxs2jn38CZ2iU6Jz9/OU16Mjjn+h1Z8737UvIuZ01UIwZdjpB
+	 EHp7aICtjXrWwESmOejOwTw/Ph/N1Qm7b22pKZJXuYWS3FksFKU2eywMImY0/kwNEjkKM
+	 2rfRmlwiaybJRhbJ0H85FSvybTslHgjIFg9WZJEfTiOYL+mM9M52dDttoP/mTfW7gU60X
+	 WuYcA/Ns/tEgxtTCA8dJGA255XvDq6jQAf952XkBCYS03GMMnx6Sa6Y1p9D/k+lWk1QNJ
+	 4hF82dBj3KdxO7QNCFcYgBGpeqFQeybuDOwoPyAYGBOhhkHi1g1WGcKHOP3cEFw46Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="s/4ku0C8";
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39110606A327;
-	Mon, 14 Dec 2026 16:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C16AF606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C16AF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dkkOwvG+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564511F01568;
-	Mon, 14 Dec 2026 16:15:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797264926;
-	bh=9MOt7twsElrgEeySyaxgTb7qvOGlqRuiRptDN+7eqBM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dkkOwvG+ttMd6fvciJlKZIu55cl2RMu/CDBchsFZfel30GVnxRbju0PvDp3dnvuwV
-	 U8EbIEb575pjE2/Dv9KCxbMY3hK/Yp/L6bPzg0LqN5xFLtSrBEKagFeB+CA+AhQ0wq
-	 ePiVZJqeP3PkhjRM36fSLGQ+r2uRQJmMu6jCKke7SiLaMie67SgLFKM1Qyyd8f0zhF
-	 NXGhG9OK/8AtFqGBxGG7FBKq7rCeMaD/OZoOk3E7XDcUrKJXIxr8Y1+cOV5o0qln2b
-	 b6trWSejF5x8ONMS56haQbn/BrtD6pYkfISvFS7eAz9Egti1H0LuGR4KaoS+XuJ8w2
-	 /gDoTmWkQ4lHg==
-Subject:
- Re: [PATCH net v8 6/6] igb: only allow runtime PM if the device can wake up
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:15:24 +0000
-Message-ID: <179726492490.3136.13972234952777317949@kernel.org>
-In-Reply-To: <20261210153450.1913294-7-antonio@mandelbit.com>
-References: <20261210153450.1913294-7-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s/4ku0C8
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id cz6TxjeTAV16Id8jPxfI2e; Mon, 14 Dec 2026 16:16:55 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id d8jOxVOnfYsqSd8jOx0DSX; Mon, 14 Dec 2026 16:16:54 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b201676
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=HVm2C9QoVLMNsZF-8bcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=nYJrr9omca2UwtqND3O/HWVDQ2O1oWY1Y5TuLkeDsCQ=; b=s/4ku0C8pEO3
+	pC7LqEGhJ4/40vhoaoPPklL+/k2aXSWjmnN06+K6zmA0VhxVUnkdL+sLA+S392/dj6UowerPBmF/g
+	I+Zq+jUmiBh1Vh7+2YGWyj9EqSSFZSMqH2fxeyGh4+mkCV7pFswxTKrFZMcJhDxskBjrU+VRiY+Xa
+	0gjG1CiO/EKu8s495XwsL704ioIuLClexH3cM26yaEMtzg5PMqrpqCwBeQUAc/LENOk5AFuz88Ug2
+	MGTSylflEKwFzQPj3dT/pynWOKEwhqfnj3iuvTYpNl/YG2nredzLOTLocrjxNMmmpn9NsI5sOtMQ/
+	HLRYtxOaDeBvjE/xDwnMDg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49276)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xd8jO-00000002Eyr-0uJK;
+	Mon, 14 Dec 2026 21:46:54 +0530
+Message-ID: <694671de-1cda-49e2-9809-abd17dbf594b@roeck-us.net>
+Date: Mon, 14 Dec 2026 08:16:53 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,89 +75,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>, linux-watchdog@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xd8jO-00000002Eyr-0uJK
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:49276
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 23
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfK5/xgUpCQrmOtQErKEcpEdPevUyMn/Ji3KHfOPAs7CilKr2HIksHRPOk5CLyY263j3+5wGz4P0ygv4P6rEi2YQBZQaevSD/dMEa5abeaARpjuk8Qy8G
+ T5ExSqWe8dDEBrSwkRnCoSyNAn/oiWvfPYhVSucSnHRx/7CH4PUcNIey75kwrmpDFGE+QlRSnKBwYWibh4qPpZ83JeKiWUIjPyDuE6sLNN5PpOn4xUL+wpQa
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 12/14/26 00:28, Yuanfu Xie wrote:
+> keembay_wdt_probe() installs keembay_wdt_th_isr() and
+> keembay_wdt_to_isr() with devm_request_irq() before
+> watchdog_set_drvdata() and the wdt->wdd field setup, so a threshold
+> interrupt left pending by the bootloader reaches the handler with an
+> all-zero watchdog_device.  The handler calls
+> keembay_wdt_set_pretimeout(), which gets NULL from
+> watchdog_get_drvdata() and dereferences wdt->base through
+> keembay_wdt_writel().
+> 
+The interrupts indicate a watchdog timeout. If the watchdog timeout
+ever happens before the driver is able to register itself, there is
+a much more severe problem. I'd suggest to leave this driver alone
+unless you have the hardware to test any changes.
 
-Low priority / nit picks for your consideration:
+Thanks,
+Guenter
 
-- [Low] The comment this patch edited in __igb_shutdown()
-  (drivers/net/ethernet/intel/igb/igb_main.c) says that…
-
---
-
-igb: only allow runtime PM if the device can wake up
-
-This patch adds igb_schedule_runtime_suspend(), which schedules a runtime
-suspend only when pci_dev_run_wake() is true. The watchdog task and
-igb_runtime_idle() now call it. Devices that can't signal a wake-up from
-D3 therefore stay active and still notice the link coming back.
-
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 2907a78b97c9b..8bd2f504be38d 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-
-[ ... ]
-
-> @@ -9612,7 +9620,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->  	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
->  	 * waits for the suspend to end: waiting for RTNL here would deadlock.
->  	 * Only try to take it: -EBUSY keeps the device active, and
-> -	 * igb_rpm_retry_task() schedules a new suspend.
-> +	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
-
-[Severity: Low]
-This isn't a bug, but the comment gives only one of the two conditions
-for rescheduling the suspend. Should it also mention the link state?
-
-igb_rpm_retry_task() doesn't schedule anything itself. It calls
-pm_runtime_get_sync() and pm_runtime_put(), and the put runs
-igb_runtime_idle(), which only reschedules when the link is down:
-
-igb_runtime_idle() {
-    ...
-	if (!igb_has_link(adapter))
-		igb_schedule_runtime_suspend(adapter);
-    ...
-}
-
-If the link comes back up during the retry, no new suspend is scheduled,
-even on a device that can wake up.
-
-The comment above igb_rpm_retry_task(), which this patch also edits,
-gives both conditions ("if the link is still down and the device can
-wake up"), so the two comments now disagree.
-
-Perhaps something like "schedules a new suspend if the link is still
-down and it can still wake up", or just a reference to
-igb_runtime_idle()?
-
->  	 */
->  	if (!runtime) {
->  		rtnl_lock();
-
-[ ... ]
-
-> @@ -9782,13 +9790,13 @@ static int igb_runtime_idle(struct device *dev)
->  	struct igb_adapter *adapter = netdev_priv(netdev);
->  
->  	if (!igb_has_link(adapter))
-> -		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-> +		igb_schedule_runtime_suspend(adapter);
->  
->  	return -EBUSY;
->  }
->  
->  /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-> - * a new suspend if the link is still down
-> + * a new suspend if the link is still down and the device can wake up
->   */
->  static void igb_rpm_retry_task(struct work_struct *work)
->  {
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210153450.1913294-1-antonio%40mandelbit.com
