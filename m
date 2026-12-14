@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278965;
-	b=CHWYyXmXP4w+AViNneTRBslaeZ+cXhaEtf9/ClFCTF0JyVASOTw3XOEpLNLN7ZS7F8Sz
-	 h6f6S7U848dPl1EWP1y3ooru5Um+1zIPB+gpJUJzy5SsMAltrOlYInku3jzBZRFSNpZbT
-	 kAA6O7zENsj2iXsvxpGAP0DMWqxTA3Pu4JS4ZEjqy+Q9Z7u4mnv2eRKWBsF/iQFDaaIA7
-	 jimopM5Pe5FSRoD1uXfJnSuxURrkF/2OYYHd4C9pQTD0YkmyIxQ4wS7jfM9OVWu3Mqti9
-	 h6BmRvu/qBJ11/tVZo61I07O5m+HkwcjJSeLryI41XPGriovvd29G+waM6EZcgXoWSg==
+	t=1797278966;
+	b=JwZUBFmjydqmm5pmIYZw/iZtWhL7ZBCLqjlXPhUmq4JRGqu0tRYsD/pr9TQhOC5H4mgv
+	 YJWdXLbybvffaCIb38RJ8ov6IWszBzDwLCwCe6jZRqIvYN+JBqW8//+u7DP4gH27lCMie
+	 s+vmvAO+FOG5MYLX8uvmrT+dUd5zCTsXFuwSFRsKfbZgCmWPnK/eTDr5v9Qno/VaXPcKY
+	 27YWu26v2ioGfZlBUz+X07o57lmL3pJSwH2x/tAvF6NaI0Ckla3U8VNrjSqpruKtbkvEI
+	 84tjPtlaXVnHsV9x8gZYdD4mhGqc0QNJi3rpmaD5V+dvWsavR7JWJkJuGMA8GeUkgWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AfeHvKx0saiTLXkaX8GuY02f2JgH1t+oK96N+9UeQjU=;
-	b=PrUCNuuHhsZ13l2EKpH/mFGGjAa8GNHwbOAEAdAat1uueefzkMCqdhvbW1UwTerZQ5aT
-	 pHtt8AlgTdAcUZRIL9/GTZ3uYjlLBiHENiEfRB8mH4OHX3bjOieVfyN3NVnd8VZHJRbyf
-	 gyAMdPlkw89ixyqne9Kke3y98ZVjzzECaAqeKQKlxqNnKmB1HwzcEFyRg/Hf7HQ9LBt9W
-	 ECKeUf+JblnzvZWqjrBGlI82EL64y01fcBgedPMEO5rn1bi0J8LkZNCtvvrjnrM1GVfr4
-	 0pFH8x7dATEDSLKSf4RMEKbrTPNCo0YE14TOAfs7dISMGgerab5cyOZRRG1EupLsvYA==
+	bh=W7HzfqryGlN+fGqshgmub40zAA38wZc5yRlPVDOaILc=;
+	b=kRKpZuaFQtE4dmlZXaMIiDWf4ERkr7Oh7G2xXBL+lq9sSOroccTfXOXnq3K9EBv4Nbxq
+	 lsMvK+bspW954xE3jLNgI+UqRcPVN1gUjK5bhyj09oVNp3I2plSi0U5romskG1ujqWNQ1
+	 QrgcfvKj1hlf0BZQk0hQFfq2Ry54cLE2y38nzjudtZ4WtUBWLepKPtLork/oTSvpeoXRq
+	 uxGHxHtOnUlpZegJod4D5Yxwy5SOiiJDxNKzNtUy9dsU1CY9f6b/2WgUJuYWvur5Rhu2C
+	 yR+wEzP8G7G8ivr/PZ6lMC2InyTlSrwaKYAbrvZFdt9gU4oDFBHEisnEthIGuWRNlXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDWmvEyp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJQINkpK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7CD606A322
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDC2606A31F;
+	Mon, 14 Dec 2026 20:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KDWmvEyp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0041F01565;
-	Mon, 14 Dec 2026 20:09:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJQINkpK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972191F01564;
+	Mon, 14 Dec 2026 20:09:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278965;
-	bh=AfeHvKx0saiTLXkaX8GuY02f2JgH1t+oK96N+9UeQjU=;
+	s=k20260515; t=1797278966;
+	bh=W7HzfqryGlN+fGqshgmub40zAA38wZc5yRlPVDOaILc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KDWmvEypcorhdRxnKV3t4Y271Go6x7TMClc79E6d/RJ0Z2JsMAfNygsAAd6QVVu45
-	 vjYhO06D53Le3WdnCiiR4cQebjfNJVp4qiyLII7mkd5QDRqhAJCz8AWfwcfPy//GaK
-	 oJ8gwczWmT4sLorujHuIpE8WlrvnPq3Na3u+EhlnDGnIQdDcPlzDhxwNQbGzMA/vG9
-	 Sp44LDmpgdKe2WPd5WTJ9eBjnCZ6FCyH0TNXKEb7EGdNqhkv1x5tYQntvekKo8doUM
-	 YQAFJNKyJ/VCw9igas7+AxlsYfJD3fs3lb/EZKoR2YBaSi4bmiN1Dym5qh34rCwrjl
-	 lOBX2Z+0PyCGg==
+	b=oJQINkpKYLQsXYDGklyOcCbYeKF2mdwRrSFmWxml2cgB91U8+VLButlc8SA6Y1/Kw
+	 jZY0GlNUu88fDMG7nOHX5Co0BcRQmWMMHiGFiB59XL9xsrf5dzgKbi6N3fhvToJm2A
+	 PoZ6rPyRW00bccZMgfMSZUrrPEJxp2/Z7OEC5+X/bjXLG04DommKfMC4so2edkuftE
+	 oqOcYIIhKJQcWLZfn36q6GKBHD8qU/1m3NPhqkHvdvJRwSwd6tyniUdQ1cMXXCU1Sf
+	 dIvktXCSEaVmn+ZSWrre8/geAC5ecvzjN2ZouFxfRc6YikT0NZp6vi21o+FIU0OScP
+	 P/srWJbusR4zQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	maple-tree@lists.infradead.org,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: Re: [PATCH 6.1.y 0/3] maple_tree: backport of the rcu reader fix for 7.3
-Date: Mon, 14 Dec 2026 15:09:07 -0500
-Message-ID: <2026-12-14-1-daily-reply-0006@kernel.org>
+	dhowells@redhat.com,
+	pc@manguebit.org,
+	brauner@kernel.org,
+	netfs@lists.linux.dev,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.18.y] netfs: Fix readahead synchronisation issues by loading all folios upfront
+Date: Mon, 14 Dec 2026 15:09:08 -0500
+Message-ID: <2026-12-14-1-daily-reply-0007@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214151710.1765458-1-liam@infradead.org>
-References: <20261214151710.1765458-1-liam@infradead.org>
+In-Reply-To: <20261213-netfs-618-v1-1-81ea2f7c2a09@certik.com>
+References: <20261213-netfs-618-v1-1-81ea2f7c2a09@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,11 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This is a backport of the rcu reader fix and its test from the maple
-> tree fixes for 7.3 [1].
+> There are some synchronisation issues that derive from the app thread
+> adding more folios to the rolling buffer whilst the collector thread is
+> looking at them or trying to clear them,
 
-Queued the series for 6.1, thanks. In 1/3 I moved the upstream commit
-line to the top of the message.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
