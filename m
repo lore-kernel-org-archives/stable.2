@@ -1,68 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291519;
-	b=moNhEkuuI1Bs5kiDQ1hmyGTvhP8nL6LGH5XZuh8IRw6ZSSql48EykQ6cZIlef4x+scOb
-	 dYkpXX+Wq+rWbAYdXLssc/0bYrTUHxD4CeYPgHACOTay8C1l4yVZO9pe9wl003YTxkbnB
-	 Pd7MmZ8UW/CG6yMW+hHE83zBUgklvLTTGNzcGRVAlTh2nfy/BJG7mi/dNWmIFsn12pnlr
-	 /kchy0rh2K6A19f9YSeMFKRfLny3fwE+xLJiILlDx/MNldiQE/2UCuCNRUCU20163fsyE
-	 HM1790zgbE6J0iDjMxD3oXthjzc/C/GFe43TXSMhNKms0zEweS12pHAKY/6ode+eHPg==
+	t=1797292797;
+	b=N5G1g7/Ri64Gbe8qrctbocr9Bls+lNM76ABx7mRexs/3psKEkLgv1cdpOhRQ7KZ14SWI
+	 8fr7kkfC+BC+UUyFQZq9gqfO1miRGez8Az3zdCL9K1qKlWtJCp8FmFySOzeeTGim3ArQh
+	 qNwIbi8ZriisTh7uVBdneEVucZQD9skuChAoaUZmMXoFxUfpKEaW0NRdogcaNz4YJND0s
+	 KXC2x5DXVzdUt1czO0d19gUEvUiYHmoxNbg2c2+FckbCh9l20TBflm+wye+nH2836/5Xx
+	 U3VZO2LBkbOhSgjtqC3e/pBfw1hw6hNKsRXf3Zojq5OCMv+nmUZKl4YY2mTNkm495HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291519;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
-	b=wYR1CdYDzs9xBMHvw4JX0FWH5RspRnMdfhiQqO3fTjtn9SfKfeMdCxa9B7VuL13Y0Qig
-	 uojtgTis6Yob9LnzsR0nMd/R+NrFCOAMBmeJOTWGBaGTn7ZB0mkJEx5y01+0wHGnwOIGI
-	 g7K4sAOvHR7FcXlYA5QdtA5FHQ1TIj/JJ6Wae90nw5+9WUiOOMXV6+Nu55M5jTfQBc2Nx
-	 I1DGLuQAHcN8qBI4S6IMzeOAP7ore99WQYTGOuPn/CkBCyFlv3Pl/zkFD0DT2/JuXU/Dk
-	 CTzCyTJv8ojv7SVdD0gKj85Ykga7X67WFhmoac6/UVNhkEyLWOyg+E9EF5IhA6RA0tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292797;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=mTkrlVNyIpsnHoQJWV0/5cty60pqwdlsztOAiCqm3Bs=;
+	b=ek8pWhJyUSFucRaBUrikRIR5t6K+bLWC3PjuYZFmVEWVLziL5hKobDraYAZdyACSy2tU
+	 sDEpoMso3f1CBmBJaBiqrlsQTvsms5jr0mt1yOkQzgbmUJM9oH8selEaU0UxsCbj24x/7
+	 QkfDIG0QXX8YOBiDms3SaFbjb7JtYnPO4S5zND+E+gHZMqwOzDFN7vyW4kIDFL8VHPCxI
+	 UAUzhv3r8+ReP7g7U5rzLTXfacgGs4px5afWhQjQyoW8EfhgWHvEYWqyaSWL/xinaF8T7
+	 tVauimNZZ+554rJE3UTzmo3ZpbwHHuVIQkPY1EPbCUtsy16kYO/m0D11r3DAHUPF5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="HJE1/I+W";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E9E606A326;
-	Mon, 14 Dec 2026 23:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E9E606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6DA606A31D;
+	Mon, 14 Dec 2026 23:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBZKKn6Q
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HJE1/I+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83FBE1F01564;
+	Mon, 14 Dec 2026 23:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797291518; x=1828827518;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qFpC5EvRj7Om8t8xlst0jamUkcKIsVqDvs52oLvxV7o=;
-  b=hBZKKn6QB65vJFX1zjsqEEGTCFlHt4qDYsLZQF5ads6LsdaYeqbvpwen
-   yDBLvGprE+JPImXmS49KyXQNOkq0MPCtxnOyJsXbNDW0f104xnW94P3i6
-   nFbRiPVXRQzAGE/uPVtjeq0XstvjLKNBHd3F2JkVATD28W2NU5+rIEglf
-   xlYVHFQwVzuocZhvHWAPHQ7NWJRwh1M8e9QcEPPkCcrOVvkERiZYcOgP2
-   2rlKp6bXOH8MxEGOXQkoB8PxGmGhb1Op0BNi/P8cDELnc8gic6q3H5JlA
-   5wnCcWtx1JlzJ1i6QAiuMdrJtMgqdiPh/0WIB2Id+6NmxUgl/nlMRatfs
-   Q==;
-X-CSE-ConnectionGUID: gNm/3PfXS1GEoQ59Ptzc6Q==
-X-CSE-MsgGUID: p9SvGmocTF6LYTZHICkV1A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6270770"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6270770"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:37 -0800
-X-CSE-ConnectionGUID: /nzN0tvAROSaP+0C5CoLGQ==
-X-CSE-MsgGUID: BS98/L2FTzCoarGvyUB/tA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16890232"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.48]) ([10.245.244.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 15:38:35 -0800
-Message-ID: <c77b31c9-3a86-4a18-8619-2b45451b3f92@linux.intel.com>
-Date: Tue, 15 Dec 2026 01:38:32 +0200
+	d=linux-foundation.org; s=korg; t=1797292796;
+	bh=mTkrlVNyIpsnHoQJWV0/5cty60pqwdlsztOAiCqm3Bs=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=HJE1/I+W2ZspVo0h5fkl6rZ2VNta+frgCCfiMHnFHiSrzEPmFn4kjln5xnRCxIWaj
+	 tS0FikWVJhp/6S7bAGxr6yRsBbstuuHoduo6Mjq7rrtbg846YVBLGURFb6fDmveaQZ
+	 iZF5M1Q5B1iBgH1F+NCVB7RO31eY8+ErXxAku0So=
+Date: Mon, 14 Dec 2026 15:59:56 -0800
+To: mm-commits@vger.kernel.org,vincenzo.frascino@arm.com,vbabka@kernel.org,
+	stable@vger.kernel.org,ryabinin.a.a@gmail.com,harry@kernel.org,
+	glider@google.com,elver@google.com,dvyukov@google.com,andreyknvl@gmail.com,
+	ptosi@google.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+References: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+Subject: + kasan-fix-resampling-of-mempool-page-unpoisoning.patch added to mm-unstable branch
+Message-Id: <20261214235956.83FBE1F01564@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,148 +54,142 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
- 2.4G dongle fails with -19, falls back to HID mode
-To: Yiyu Zhou <yiyu@yiyuzhou.io>, Saad Ahmed <saadahmedcronos@gmail.com>
-Cc: Michal Pecio <michal.pecio@gmail.com>,
- Greg KH <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
- Dennis Wissel <dennis@dsine.de>, stable@vger.kernel.org,
- patches@lists.linux.dev, linux-usb@vger.kernel.org,
- regressions@lists.linux.dev, Alan Stern <stern@rowland.harvard.edu>
-References: <20261204100636.290515864@linuxfoundation.org>
- <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
- <20261213045223.2750860-1-yiyu@yiyuzhou.io>
- <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
- <20261213211800.2689178-1-yiyu@yiyuzhou.io>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261213211800.2689178-1-yiyu@yiyuzhou.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/13/26 23:18, Yiyu Zhou wrote:
-> On Sun, 13 Dec 2026 15:44:18 +0500, Saad Ahmed wrote:
->> I am attaching the logs which are unedited except for my hostname
->> and MAC address which I masked. There's dmesg, trace and lsusb
->> for each kernel I tested on.
-> 
-> Hi Saad,
-> 
-> Thanks, the traces answer the question from my last mail.  The dongle
-> really does drop off the bus, on every kernel you tested.  From
-> trace-7.3.8-arch1-1.txt, summarized:
-> 
->    66.150179  GET_DESCRIPTOR(DEVICE_QUALIFIER, 10) queued
->    66.151886  Stall Error
->    66.151986  same request queued again by usb_get_descriptor()
->    66.153747  port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
->    66.155875  USB Transaction Error on the retry
-> 
-> The port reports CCS=0 1.9 ms after the STALL, so the -19 from
-> 6895dbdc19d9 is for a device that is really gone.  The traces from
-> 7.3.7, the revert build and 6.18.67 show the same drop, 1.8 to 1.9 ms
-> after the same STALL.
-> 
-> What differs between the runs is what the host does next.  The time
-> below is from the drop to the next "new full-speed USB device":
-> 
->                    config read   next
->                    before drop   enumeration   comes back as
->    7.3.7           no            10.6 s        045e:028e, xpad
->    7.3.8 + revert  no            10.8 s        045e:028e, xpad
->    7.3.8           no            0.58 s        3537:1041, HID
->    6.18.67         no            0.59 s        3537:1041, HID
->    7.3.8 + :i      yes           0.47 s        045e:028e, xpad
-> 
-> On 7.3.7 and the revert build, the qualifier retry and then the
-> configuration read each waited for the 5 s timeout before the port was
-> reset, and the dongle stayed in XInput mode.  That wait is the hang
-> 6895dbdc19d9 removed.  6.18.67 fails the same way as 7.3.8, so 7.3.7
-> working looks like a side effect of that hang.
-> 
-> In my last mail I guessed that the qualifier request might be what
-> sets this off.  It isn't: with :i there is no STALL, and the dongle
-> still drops, 1.6 ms after the configuration read completes, during the
-> string descriptor read that follows.  Skipping the qualifier read only
-> moves the configuration read ahead of the drop.  Before the drop the
-> dongle reports a 153-byte configuration; after it re-attaches, it
-> reports 105 bytes in XInput mode (matching your lsusb -v) and 98 bytes
-> in HID mode.
-> 
-> Reverting would bring back the hang 6895dbdc19d9 fixed, so I'd rather
-> add 045e:028e to usb_quirk_list with USB_QUIRK_DEVICE_QUALIFIER, the
-> quirk you tested.  045e:028e is the Xbox 360 controller ID that many
-> third-party pads reuse, but the quirk only makes check_highspeed()
-> return early, so those pads would only lose the "not running at top
-> speed" message.  The margin is thin, though: with :i the configuration
-> read finished 1.6 ms before the drop, so it may not hold on every
-> host.
-> 
-> Michal, Mathias, would you take that quirk, or would you rather handle
-> a device that drops off mid-enumeration some other way?  If the quirk
-> is fine, I'll send a patch.
 
-I don't think the quirk is the right solution.
+The patch titled
+     Subject: kasan: fix resampling of mempool page unpoisoning
+has been added to the -mm mm-unstable branch.  Its filename is
+     kasan-fix-resampling-of-mempool-page-unpoisoning.patch
 
-Seems that kernel v7.3.7, and 7.3.8+quirk only work based on luck, relying
-on usb core failing slow enough during enumeration so that the disconnected
-device has time to reconnect and debounce before next port init retry resets
-the device.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/kasan-fix-resampling-of-mempool-page-unpoisoning.patch
 
-I think USB2 devices need something around 100ms debounce before first reset.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-USB core doesn't really notice the disconnect mid enumeration.
-In kernel v7.3.7 the device had time to debounce until get descriptor URBs
-timed out. (5-10 sec)  before core (re-)reset the port.
-By then the port was already in 0x206e1 (connected, polling, Full-speed,
-  Connect status change) state
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-In v7.3.8 usb core immediately disables and resets the port as submit_urb()
-returns -ENODEV if link is down. So we try to reset a non-existing port
-3ms after disconnect.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-Port disconnect evet:
-   66.153747: xhci_handle_port_status: port 3-2: 0x000202a0 Speed=0 Link=RxDetect PP CSC
-Port disable (2ms after disconnect, write PED bit)
-   66.155987: xhci_portsc_writel: port 3-2: 0x000002a2 Speed=0 Link=RxDetect PP PED
-Port reset ( less than 1ms since port disable, 3ms since disconnect. write PR bit)
-   66.156103: xhci_portsc_writel: port 3-2: 0x000002b0 Speed=0 Link=RxDetect PP PR
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-Notice port  is still in RxDetect while we try to reset it.
+------------------------------------------------------
+From: "Pierre-Clément Tosi" <ptosi@google.com>
+Subject: kasan: fix resampling of mempool page unpoisoning
+Date: Tue, 01 Dec 2026 16:22:45 +0100
 
-I asked Claude for suggestions to fix it, and result looks like something
-worth trying:
+With CONFIG_KASAN_HW_TAGS and kasan.page_alloc.sample > 1, alloc_pages()
+tags sampled allocations with a random tag while skipped allocations
+are marked with KASAN_TAG_KERNEL.
 
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index a435912c2c60..042b09019a00 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -5617,6 +5617,23 @@ static void hub_port_connect(struct usb_hub *hub, int port1, u16 portstatus,
-  		if ((status == -ENOTCONN) || (status == -ENOTSUPP))
-  			break;
-  
-+		/*
-+		 * Device disconnected, or disconnected and reconnected, during
-+		 * enumeration. Don't retry immediately, a retry would reset the
-+		 * port right when a device reconnects, without the connect
-+		 * debounce. Leave the connect change pending, and let
-+		 * port_event() handle it as a new connection.
-+		 */
-+		if (!usb_hub_port_status(hub, port1, &portstatus, &portchange) &&
-+		    ((portchange & USB_PORT_STAT_C_CONNECTION) ||
-+		     !(portstatus & USB_PORT_STAT_CONNECTION))) {
-+			dev_dbg(&port_dev->dev,
-+				"connection changed during enumeration, status %d\n",
-+				status);
-+			status = -ENOTCONN;
-+			break;
-+		}
+When a page-backed mempool caches an allocation in add_element(),
+__kasan_mempool_poison_pages() already skips unsampled pages. However,
+a later remove_element() ends up rolling kasan_sample_page_alloc() a
+second time, from executing __kasan_unpoison_pages() through
+__kasan_mempool_unpoison_pages().
+
+When remove_element() rolls a "no-sample" on an element previously
+sampled by alloc_pages(), it skips unpoisoning and the region stays
+tagged with KASAN_PAGE_FREE while page_address(page) is tagged with
+the random tag. Any subsequent access to the allocation (or returning it
+to the mempool) triggers tag mismatches and false-positives such as
+
+    "BUG: KASAN: double-free [...] Pointer tag: [fd], memory tag: [fe]"
+
+during mempool_free(), under
+
+    kasan.mode=sync
+    kasan.page_alloc.sample=2
+    kasan.page_alloc.sample.order=2
+
+Note that in this illustration, mempool then drops the element (as it
+should for genuine double-frees) which leaks its pages, permanently
+shrinking the pool's reserve.
+
+Therefore, skip unsampled allocs in __kasan_mempool_unpoison_pages() and
+remove the double-sampling, as likely originally intended.
+
+Link: https://patch.msgid.link/20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com
+Fixes: 44383cef54c0 ("kasan: allow sampling page_alloc allocations for HW_TAGS")
+Fixes: 9f41c59ae316 ("kasan: introduce kasan_mempool_unpoison_pages")
+Signed-off-by: Pierre-Clément Tosi <ptosi@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Alexander Potapenko <glider@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Marco Elver <elver@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/kasan/common.c |   28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+--- a/mm/kasan/common.c~kasan-fix-resampling-of-mempool-page-unpoisoning
++++ a/mm/kasan/common.c
+@@ -137,22 +137,28 @@ asmlinkage void kasan_unpoison_task_stac
+ }
+ #endif /* CONFIG_KASAN_STACK */
+ 
+-bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool init)
++static void unpoison_page_alloc(struct page *page, unsigned int order,
++				bool init)
+ {
+ 	u8 tag;
+ 	unsigned long i;
+ 
++	tag = kasan_random_tag();
++	kasan_unpoison(set_tag(page_address(page), tag),
++		       PAGE_SIZE << order, init);
++	for (i = 0; i < (1UL << order); i++)
++		page_kasan_tag_set(page + i, tag);
++}
 +
-  		/* When halfway through our retry count, power-cycle the port */
-  		if (i == (PORT_INIT_TRIES - 1) / 2) {
-  			int prr_reset;
++bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool init)
++{
+ 	if (unlikely(PageHighMem(page)))
+ 		return false;
+ 
+ 	if (!kasan_sample_page_alloc(order))
+ 		return false;
+ 
+-	tag = kasan_random_tag();
+-	kasan_unpoison(set_tag(page_address(page), tag),
+-		       PAGE_SIZE << order, init);
+-	for (i = 0; i < (1 << order); i++)
+-		page_kasan_tag_set(page + i, tag);
++	unpoison_page_alloc(page, order, init);
+ 
+ 	return true;
+ }
+@@ -527,7 +533,15 @@ bool __kasan_mempool_poison_pages(struct
+ void __kasan_mempool_unpoison_pages(struct page *page, unsigned int order,
+ 				    unsigned long ip)
+ {
+-	__kasan_unpoison_pages(page, order, false);
++	if (unlikely(PageHighMem(page)))
++		return;
++
++	/* Bail out if allocation was excluded due to sampling. */
++	if (!IS_ENABLED(CONFIG_KASAN_GENERIC) &&
++	    page_kasan_tag(page) == KASAN_TAG_KERNEL)
++		return;
++
++	unpoison_page_alloc(page, order, false);
+ }
+ 
+ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
+_
 
-Thanks
-Mathias
+Patches currently in -mm which might be from ptosi@google.com are
+
+kasan-fix-resampling-of-mempool-page-unpoisoning.patch
+
