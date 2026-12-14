@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239274;
-	b=gZLjyFhIWiJYbK6xxbZ7Nk53/PwckA3uESktMM+tVaRQrOoSlm4nEkLg+T4Te7Vmw58q
-	 E6/FXsrn4Do7JVQgQuVLzuIAEyil2SwM3jbsPgvlvaO5DaBX36W6f7UAdcE20bhdnAYVd
-	 9UELIIOD5sUpWZUXDrrsaCA08ALNhmOcZNnZPkWXxKbFZMG4KGPVjbBaK6iQvIZgVnoQv
-	 YCjBHYKZRlY+A/XywQfg5YPlr5kcUZWv7bHGrl/0qHfFyGkQhCdnUklsdT32Rzsl9ziZg
-	 DNccaprHbBq29giQbZD6WOoDPm9vfrEo2XXb162VgfWtgcfgsZBH1QqLnkdJSI7nbgA==
+	b=nwfIvojOjeNYuXpWiuJsl6Cdraq8BDHCBXHYxG0VuyMjkR7wCjw9fr71O/gF/Ve9bkwz
+	 6PlbM10CcJU08ADfo2LCssTWtDA6/ePluZ0eBZvYWYX2MTxxGpi/oYopcbt3cbhgMqf4O
+	 GW3CThQb1jxi9XaZvjA7mdmjUVt11cVg+pUv9l5U5yaXzV5K8RswvqZw/SMzCO0edlIjc
+	 ZZGGok1NsnDZRonR5m0DrW7L6z4ufqTrfT7rKSKhwqAgVRX7+wNwV+bwu0cV+MNZik204
+	 2WPbX0dFENPr20YAMQX9URsvqwORJfHgu9yMrdPUsOhdM4Jd3j2Fpi4hNWghkYakB1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dodfweA0wmQm1VTowvVf9DXIO244rPc4y17T/Voqr7I=;
-	b=eWmF/7XbYEWNUjZGc/rs5BjDkfIV7DkM30oBRb0CnT/0NM6bQjpaWAWLSf9E+nlqHTvn
-	 lMGI82HHYZ2mxQwCXu00SXsVuan9IFm6fxuZQYNOCN2cSZazToPfQu3fbRogmRZ90b5Fk
-	 ZC5lzFz10Dpg9a/Y1/X0MRt35zdDuQ3vsDbBeEgO03Cl045bQBAKzVqd8h549D1C3pC2z
-	 DpHVdYQnr2gJ1+bQaeMBO/MGJSjqsKST3CpqIn3RUE7sEB4TGnuis3WhnOuALNzURCLLA
-	 4ADa+c9j9b65bY73ThkYBLGpppFf5bsQhwWJbqm4gJEpjBQ5h0Jm2tFutVX8pKdkFnw==
+	bh=ADq/EX35Yt5Buthik7X7eXYw/39gS282MJBywyPmOUM=;
+	b=ZioNNTC5qbArjcfcLmZNXOrhdFNfTfCze54YpXZRxHnwK+yiF+QNAsUHA5tsL/WGzjAe
+	 SAslgX14wkBzbqQH2RYf4T/R60nCpjyyHzm1gIGD2CmmdF25dWnb5rUzE6TtRr68ce5YR
+	 jxhXD+AWFa8pPLZpixzEUk2jv+zGR/bhuE/9gt2Dhl8XI1Yoc2/jIZ8nzSrRCLyP+b7cK
+	 FAqnnBu2NMG1A1UMEXTpy0H+sJwHjBtuzMOvlQQzyehebX95b7S/uNljN8g1KgMeS9Itq
+	 +Nq7RZC9FSPyV8yF2KR61JIAK78MkX+KIEg5Pl2hBWwWCJKpFINBQeMJUdHNCLCSPQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="byvC/6W8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mi3DBKg0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F360A5BC4;
-	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B01F60A5BCC;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byvC/6W8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DA41F01566;
-	Mon, 14 Dec 2026 09:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mi3DBKg0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4956F1F0180C;
+	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239273;
-	bh=dodfweA0wmQm1VTowvVf9DXIO244rPc4y17T/Voqr7I=;
+	s=k20260515; t=1797239274;
+	bh=ADq/EX35Yt5Buthik7X7eXYw/39gS282MJBywyPmOUM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byvC/6W8z7K3pVPQE7xNeT+UaUfxcp2ufS8VarwBXmWgkLj4TzUPlnsejoxjaM/O6
-	 3syjJ8dTD+sjHUBdQ40SS9w4utMEltlUfk8NPKL9KwA7N0ZAkFNFOyqmyad/wG+RNA
-	 7t5QD3Bu+YFU6Ee/0snENDZ6xODs+WXn4rE4pt10d6WwSX2/7EBUcRvRakMWHvnKkK
-	 2YUe9apHyFdJdRhuDzXuJp+/Vm81SZFS1XNXMDQyMbyB8Q2td8hB1KUS62a1w8wNRi
-	 PGA2/Qy4qTK/51O7iLGAtcUrSaVeWA4J7vRJKXQ4OQ3LL1OSA8+aedbUFHrsEvdYlv
-	 Pey/guLYoPSpg==
+	b=Mi3DBKg00aHlCYKtqjdwmIoVcaaPki9/lTNWwxazLPgR61iLAqf9n3Fv6KrASMC9h
+	 ydRTRTWuLiOAdvbZ53nHhDuLl8J2DBFMVnrhceUWn0zlukGDdsePHbb9mGFiKJ1dlu
+	 kcxWoJgkRP5xbGgXJ2q1qt4yPt6+YFE9HGheiuO3KfnUy8AEqXMMbUfmqMwmNlolK4
+	 jtX1fF9NUNtc6CDdQ3vGXl6nkl8HP8I6LuU3FXH84TRGlsaih7HzBatheIeKzt4Ioy
+	 q4RfpfamAwQfr8+7gLo0mDBK6oAJLk5a7sv+Cvk0xtc2J0xnCDFdBN8ZxEAINta0Xk
+	 ex83lYchhVOiw==
 Date: Mon, 14 Dec 2026 10:07:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: UNGLinuxDriver@microchip.com, "David S. Miller" <davem@davemloft.net>, 
-	linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Daniel Machon <daniel.machon@microchip.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Horatiu Vultur <horatiu.vultur@microchip.com>, 
-	netdev@vger.kernel.org, stable@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] net: lan966x: set phc->lan966x before
- ptp_clock_register()
-Message-ID: <20261214-comical-chachalaca-of-shopping-aecebe@quoll>
-References: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
+	Scott Branden <scott.branden@broadcom.com>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v2] misc: bcm-vk: create tty workqueue before requesting
+ its IRQ
+Message-ID: <20261214-augmented-nostalgic-orca-afbdbc@quoll>
+References: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,85 +61,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <D896ED83-6D04-406F-A51A-3073B7FF0504@stu.pku.edu.cn>
+In-Reply-To: <20261213171517.1607614-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Tue, 08 Dec 2026 20:26:34 +0800, Yuanfu Xie wrote:
-> lan966x_ptp_phc_init() registers the PTP clock before it stores the back
-> pointer: ptp_clock_register() is at
-> drivers/net/ethernet/microchip/lan966x/lan966x_ptp.c:1027 and phc->index
-> = index / phc->lan966x = lan966x follow at :1031-1032 (master
-> 292ac9b693fa).  The caller lan966x_ptp_init() (:1037, reached from
-> lan966x_probe()) also runs spin_lock_init(&lan966x->ptp_clock_lock) and
-> the other lock initializers only after its registration loop
-> (:1046-1050, initializers at :1052-1054).
+On Mon, 14 Dec 2026 01:15:17 +0800, Yuanfu Xie wrote:
+> bcm_vk_probe() requests up to six MSI-X vectors with IRQF_SHARED up
+> front; the loop that arms bcm_vk_tty_irqhandler is at
+> drivers/misc/bcm-vk/bcm_vk_dev.c:1386-1393 (master b3b75d4f18c4; the
+> file is identical to 292ac9b693fa). vk->tty_wq_thread, the workqueue
+> that handler feeds, is only created by bcm_vk_tty_init(), called at
+> bcm_vk_dev.c:1448, which runs INIT_WORK() and
+> create_singlethread_workqueue() at
+> drivers/misc/bcm-vk/bcm_vk_tty.c:279-280.  The handler itself
+> (bcm_vk_tty.c:52) calls queue_work(vk->tty_wq_thread, ...) with no guard
+> (:56) -- unlike the msgq and notification handlers, it does not check
+> bcm_vk_drv_access_ok() first.  misc_register() at bcm_vk_dev.c:1413
+> additionally publishes /dev/bcm-vk.N before INIT_WORK() (:1419),
+> create_singlethread_workqueue() (:1422) and bcm_vk_msg_init() (:1429),
+> so an open() can reach bcm_vk_open()
+> (drivers/misc/bcm-vk/bcm_vk_msg.c:974) and the spin_lock(&vk->ctx_lock)
+> in bcm_vk_get_ctx() (:218) while that lock and the pid hash lists are
+> still zeroed; they are only initialized in bcm_vk_data_init()
+> (bcm_vk_msg.c:941-953), reached from bcm_vk_msg_init().
 > 
-> Once ptp_clock_register() has returned, the new /dev/ptpN node can be
-> opened and clock_gettime() on it reaches lan966x_ptp_gettime64() with
-> phc->lan966x still NULL: the container object comes from zeroed devm
-> allocation in lan966x_probe() and nothing writes the field in between.
-> The callback takes lan966x = phc->lan966x (:717) and then locks
-> lan966x->ptp_clock_lock (:722), a dereference of the NULL pointer.
+> Once devm_request_irq() has returned, the tty vector is enabled and an
+> interrupt from the card runs bcm_vk_tty_irqhandler() with
+> vk->tty_wq_thread == NULL; vk comes from a zeroed allocation
+> (bcm_vk_dev.c:1292).  queue_work() ends in __queue_work()
+> (kernel/workqueue.c:2416 on master), whose first use of wq reads
+> wq->flags (:2428) -- a read through the NULL workqueue pointer.
 > 
-> Trace from a v7.3 KASAN test kernel with an unmodified lan966x driver
-> module.  The clock_gettime() came from a second CPU while the probe
-> thread was held for 1 s right after ptp_clock_register() by a kretprobe
-> test module:
+> Trace from a v7.3 KASAN test kernel with an unmodified bcm_vk module.
+> The probe thread was held for 1.5 s right after misc_register() by a
+> kretprobe test module -- in this driver misc_register() sits between the
+> tty IRQ request and bcm_vk_tty_init() -- and a test stub kernel thread
+> injected the tty MSI-X interrupt every 20 ms during the hold:
 > 
->  CPU: 1 UID: 0 PID: 249 Comm: trigger Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Oops: general protection fault, probably for non-canonical address 0xdffffc000000062c: 0000 [#1] SMP KASAN NOPTI
->  KASAN: probably user-memory-access in range [0x0000000000003160-0x0000000000003167]
->  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+>  Read of size 4 at addr 00000000000001c0 by task bcmvk_stub_fire/98
+>  CPU: 1 UID: 0 PID: 98 Comm: bcmvk_stub_fire Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
 >  Call Trace:
->   <TASK>
->   __kasan_check_byte+0x14/0x50
->   lock_acquire+0x106/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   lan966x_ptp_gettime64+0x39/0x110 [lan966x_switch]
->   pc_clock_gettime+0x99/0xf0
->   __x64_sys_clock_gettime+0xda/0x160
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
->   </TASK>
+>   <IRQ>
+>   __queue_work+0x96/0x970
+>   queue_work_on+0x7c/0x80
+>   bcm_vk_tty_irqhandler+0x31/0x40 [bcm_vk]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_edge_irq+0x1a1/0x360
+>   handle_irq_desc+0x60/0x80
+>   irq_work_single+0x94/0x110
+>   irq_work_run_list+0x46/0x60
+>   irq_work_run+0x18/0x30
+>   sysvec_irq_work+0x6b/0x80
+>   </IRQ>
+>  BUG: kernel NULL pointer dereference, address: 00000000000001c0
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> The faulting address 0xdffffc000000062c is the KASAN shadow address of
-> 0x3160, which kasan_byte_accessible() computes as (0x3160 >> 3) +
-> 0xdffffc0000000000 and cannot read, because the shadow of an address
-> that low is not mapped; KASAN therefore flags 0x3160 as probably
-> user-memory-access.  0x3160 is the address of the lockdep map of
-> lan966x->ptp_clock_lock with lan966x == NULL.  On a kernel without KASAN
-> the same NULL dereference in spin_lock_irqsave() kills the calling task
-> with an Oops.
+> 0x1c0 is the offset of the flags member of struct workqueue_struct in
+> the test kernel.  The fault is taken in hardirq context and the kernel
+> panics ("Fatal exception in interrupt"); on a kernel without KASAN the
+> same read faults directly.
 > 
-> Found by a static analysis of probe() ordering in network drivers.
+> Request the MSI-X vectors after bcm_vk_tty_init() and the message queue
+> init, and register the misc device last, so that an interrupt or an
+> open() never reaches state that is not set up yet.  The error paths
+> follow the moves: a failed devm_request_irq() or a failed
+> misc_register() unwinds through bcm_vk_tty_exit(), the panic notifier,
+> the workqueue, the name and the ida and then reaches the IRQ loop, which
+> frees exactly the vectors requested so far and, after the handlers are
+> stopped, cancels the pending tty work and destroys the workqueue that
+> bcm_vk_tty_init() created; a failed bcm_vk_trigger_autoload() now
+> deregisters the misc device first; and a failed
+> create_singlethread_workqueue() jumps straight to err_kfree_name,
+> because at that point nothing has been registered.
 > 
-> Set phc->index and phc->lan966x before ptp_clock_register(), so that the
-> callbacks of the published clock always find the back pointer, and run
-> the spin_lock_init()/mutex_init() calls before the registration loop in
-> lan966x_ptp_init(), so that the callbacks also find initialized locks.
-> When ptp_clock_register() fails, the clock is never published, so the
-> fields written before it stay unreachable and the error path is
-> unchanged.
-> 
-> Fixes: d096459494a8 ("net: lan966x: Add support for ptp clocks")
+> Fixes: 91ca10d6fa07 ("misc: bcm-vk: add ttyVK support")
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261213232407.xnawpc78-lkp@intel.com/
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/ethernet/microchip...66x/lan966x_ptp.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
+> Changes in v2:
+> - Guard the tty workqueue cleanup with CONFIG_BCM_VK_TTY, fixing the
+>   kernel test robot build error when tty support is disabled.
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> lan966x-switch module built from an unmodified v7.3 driver source
-> (switchdev stubs are linked into the same out-of-tree module, the test
-> kernel has no CONFIG_NET_SWITCHDEV): a clock_gettime() on the new
-> /dev/ptp1 from a second CPU, inside a 1 s hold right after
-> ptp_clock_register() by a kretprobe test module, produced the report
-> above in 3/3 runs; with this patch applied, no report in 1/1 run and
-> clock_gettime() returned normally inside the window.  checkpatch
-> --strict is clean.  The order in lan966x_ptp_phc_init() is the same on
-> master 292ac9b693fa, where the patch applies.
-> 
-> A reproducer is available privately on request.
+> Tested with CONFIG_BCM_VK=m and CONFIG_BCM_VK_TTY=y/n; both default and
+> W=1 builds pass.  The only W=1 warning is the pre-existing _ttyVK
+> format-truncation warning.
+>  drivers/misc/bcm-vk/bcm_vk_dev.c | 85 +++++++++++++++++---------------
+>  1 file changed, 45 insertions(+), 40 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
