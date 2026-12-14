@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239530;
-	b=a9KZgvBPcRPXbW9GFnujaDl4P7ixeGUs813aG0Wbqi+hceSv254flYGFcBFxpYFMd4Qw
-	 qmhWqPt5uXM5BokzmB0u0UVeKVDzX+owCdtMitH6oRAKbpJVt78OB2DrRuWO+fmKe3QWW
-	 UzKtCUDNFHkD2fOxYwHfQEu19LcHPjKLPSY+zFGg9rNgr8jRsv3AQvYqlv8kAJLU9WMdD
-	 ypKWLk5r1uIPa23iFvfVZyzOOVTx+8GR20rcFsuYLj+5ykAikaFA2zwn7SdPJHk9e0SWD
-	 CiiC2Ygxc1Zy77ncIlUGUcHU55tE4sqrTLuK8R3kNxqAn4IJjvdvBhcxqwJRtkQCR/w==
+	t=1797239531;
+	b=KoJOuDyPNDUmXIhk6Pzqdrl8SBISkBOZHs4nOYW4Tz1ulEEXCGj08DN2K3xZ0cfYOio/
+	 OpyOyiGj48z1Yg0NjNTZQSw7Hn5gEYAp4NfUJ+6dMPQGjkVcn9YYaGVHkEnweokgpY4Fq
+	 hk1dUceLl8lqkgc/1VxIcL+SfqgLt2aZq+EGaha4xpF1J2X1LuZMOmrq/dpuQvblcBV+h
+	 G1vPGEUW52etytyjYpHgBS+Zo41NOEMhRRMO2DlJudp1YZa3jzUZcBLJe65+VGdBttBdk
+	 OXxuwbuB4dWx6VL66+axTgAb9VFTEvoOzUOx4XHYL95T2BoHKhULkq5TKmC5ykiatRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239531;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GmZFASx1baUKrGQdE7Ea/bqg9Ww+4WMS/JhOBPAtbBo=;
-	b=MuEK51RobgOqFQl6LyhwwlQ/gGYt+0vKx/6nsvKcUEEHknBVSxtHc7NC43F8kslA7z4g
-	 2/AXH6zHLgFnhvcw+8cI84yxODDP71DyhjxV0/mjQ+PrY8a0J4vNgPEPWRGGo5ogS0qi5
-	 faZEM7wgXzAETbcbDXdDUhiK0VaKoS6ahl35NLCe02U+dgSlHx5B8RkbUFyQIBzOOsqXC
-	 zEuouZMPOUGqe3Lq8QuWibwbIt71DtDe0tkzPh4bJaj0Wa7xVkDPZDgofADm3bHWINZ8c
-	 8jf8rpGDv1zFccM9iTfNzigAI42J+jhFWSobi7urHsM0j2WVT44AjmMcoKFDRCo6CRA==
+	bh=uBIaYdMuMjbLmSO9uK5uxbjl3P2DBamlaH9NsMl3EXU=;
+	b=eYQX3gJl9Bd11WcASxAK4v7zQVgDwTuvomj3OGVFrtkNFhTsH7W5K2dzZduy5XrGyTrT
+	 OPLQpmhqfmFgvCpsoQJA+RtQUAsK+hs7cMchmEx/6KFxyltB6QStRBz0X+LW4YskVleuS
+	 ZtlGdO2MS9/KaJlGA0CmK9Pi320+rd6kaYWY/1LMv55i6XyyHmjsW/W1+vLE2KBRHfEh4
+	 Mr3rsy9QM7W9hPBFlYv8yVNGGjXXik0R03SFpsGBqb94nY5m+YQ3g1IUbUtEhJ6SY+oVu
+	 xr0sjCjaTM/tbyokbx638ZbJ9AixaB5jUsZFMAhoGgbVLf6tNjXG0m/lG7g2/h1ctpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IdxIlHLB;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gyHnhfuk;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAE6606A329;
-	Mon, 14 Dec 2026 09:12:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAE6606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FBF606A688;
+	Mon, 14 Dec 2026 09:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1FBF606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=IdxIlHLB
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gyHnhfuk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797239519; bh=GmZFASx1baUKrGQdE7Ea/bqg9Ww+4WMS/JhOBPAtbBo=;
+	t=1797239519; bh=uBIaYdMuMjbLmSO9uK5uxbjl3P2DBamlaH9NsMl3EXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IdxIlHLBFoWTD+ff69kl00skJhmys2FsFATg5bx7XqjgLiwkMGh0Z1saSaOBzdZdZ
-	 dSfnuUa91VjxMgmz91hIN6Y+mNsUIUK+KqG+xyGXP7cIy1jc2927SA07ZkNDXQ/eKh
-	 Y4JCI1Smx/5L0Wcwkxe1bO2BeF5FeMlIe6ebwn3E=
+	b=gyHnhfukbcxcSIGu6q5/l2OuPFr16XcGzJqlTVX2K9UwzUEhvcXIV47pqRm2oG6rg
+	 6INKiVJxFXJe5OLolMJKo50LLZkpMg/7hKE4J2Sn6JSqKsAYT7OC6ouHzod9m/CNGu
+	 aybnctLGpKhTVOS5igzioTHuzL90DjrQuzNJi1wM=
 Received: from kyz ([202.108.31.47])
 	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
 	id 2F708A01; Mon, 14 Dec 2026 17:11:55 +0800
-X-QQ-mid: xmsmtpt1797239516tjofmazy8
-Message-ID: <tencent_1343049835831372F0C71BC1D94F38043809@qq.com>
-X-QQ-XMAILINFO: M+6QKz8nsrJQoqwBaISqdcUgLrhlsU9kQ+hmHJ148HUoQP2ZJ0F7B22fBY5fpY
-	 nHBKs75ijokczx2H6qdnphrBX2TV0K6D4lKzC18fCbMa7f6xQ1ca0RgGR5NTiVPUE0rk86DTFsuW
-	 RlSWdn0MP9VoqWLvusjQpvAKHF6Hpdu81sX3WEDWntlDtMRMzrCsaA8GvBMC/wFRS8MaU8r+S37T
-	 X/9G7r1b7gTLmAHd8OguJS9v5XG72fsx5g64fQVQOFjkoHL9lTN9zvLuGka7urX6JDhkRORjVsRU
-	 4jMHPLDctGqcNgUfg7DXQzaSGqZkLG7dJfUy4Z9b5qW2XKtWViTtz2T4FgRkRzkV19H6r7AZixBB
-	 pIq+iOy3rJmXWO1tkKmIQ6p8MVZwE9jvI3Vao/qHOXIcfj7rR5CvH2A5+NZwDNxAh+jqfnKIEHTp
-	 iExWQ5jDTpo7kD6c/ts9cF9jkInKimpOK7LsMA1vtKTqyMTN6n0Nm0nudAJZ2gkOYFF+HAhHZV5p
-	 ib/HBp0QMIoBwFRiXPCC+PuUsaFyyshMgySvv3uLkjZb1m5rnMm5+CodH8NWb9kN0gQv72ErmpaS
-	 hKdrjuPqVDTxaRqepKaF64X8hVBkG10g/52ay3dTh8BhiDgZseHljWO7eCfuM+vJvKQSpWMJW/UN
-	 OfZX74QaHtvrkgok9UmOT+qk2iJ7kh2OLxizypzuI5rngEYKM2vOGAw2HlV9YCOCF5IMQkGv1qtK
-	 T1N0Q2871riXWkdUcCTwpoOmBGZrs1Yj9HdCH0Yr54vnwwVmgcG9KKMOMW1GKFJTojyl2NXd5Oag
-	 pDgC6kKqjvAdwH61qJwRSiVgI7FPCBQ8+2vk/jWVj5iD3XeAERCLdPKZyaXKXChIFBiPYSVKRxMs
-	 W3wmf481WjdGIplp1lYNujxFGVrFkQQ5M3ryPkYjkv2sQxR7O1XdQgPCcTfMLeffC4PqIuOlIbQW
-	 giSHX/eTQS3AT59f0o3skDuRMyXtzAbKz8C4vPubdfEqTRliC101MFBI2hWWWU1UjBbZJZAwhPPS
-	 QL4zyzAjxTYoB0cSwq9kU8Ebu+8so=
+X-QQ-mid: xmsmtpt1797239518tdwwejfap
+Message-ID: <tencent_DADFAA718BBD8FC3999352E0425323411505@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeAgQEhxhIkiZT14eX1TOZwXKBWMDrUzM+Z4KSP81he3Dkzi+1R2
+	 ehlWHIDjqX2J9NMApVMT+vQz5J00OAZnPOoE2OgbaNPlVgjDtwZt8Lh09Ar2DTSa7iEQjLbEJKBt
+	 kK7JXp9M8JM21TS0cVi6QK0FWTREiayGDFhpajhHgHDr+TydMfA7I0jYa7flT7foPtyC3w0vHtWG
+	 a60jjgBlrA+CPVO8II6hSm9wWMifnVKn2Rtwr786m85rmGVUt4BbzDPFAhhwuQ72YAySr05xGL2B
+	 nxO5Ph0tw96qTh489nDPnkG5EWBBe4/HMVR/pJqZCmuG+Dn3T9MFaiZYLFTpRPCCIHWHobCwtUD0
+	 +kboYRsPVitkbpA2qiAJd8riNRuAS/tZmptiN/vE3aIAGNR5GxOlSzGo0OWNzyqT2vXQATN57d4U
+	 5eaFgn0o1YwqhDoT147NNav/A6ZLhl+UKbBHF07UhC6xMXiwYkyaZWsuEhuvOQd+CWnksjxqW7Rw
+	 cNaWU4UTYG1h5ogYIRzsW+Jiyu3FePHa3LZSTZA/r09l+DuI7VPHEu/FEzYKcMV2VcFtZZJruh6T
+	 3zfzn68Kl/lTXsYfRDcCLOODquY+5glsOEMc4EmW0nPAiIzW3xPj1+lKjFXjf2RrR+/sxAVmBPeM
+	 kOoeFYTQDgm+yMsDpRK/UdEofz7rN0FlW+qZuJmgQuXptE7H48U1egEhidkOd76s1X/i41hq0aFx
+	 f4byrcD7GNF0pRq4E1bL1LN55M3EPnFal13qfxDnivcNtk0T2T0JG909+fEeTzrCMdUG7Oz9oAJc
+	 TeQmuFE2XWJ3Ed/20rS2bSGrYklnzBFUoA3NahsiUxhn6zf94EFEpR6Rtf8rq6z1WniSkUr+QZg7
+	 EEUlNF17nWDEud88MJI6BXMc/8d7pwO7xJMvH94hW6K5CTbw5pEIPS4EPzl7EPCnWf8rD2UHPnXb
+	 hvGq4fg2CR78arMxsQaKzuBgUyPB0CyWzMXE1RFDX1dXMmYPXlThQiK4NOLt0jZrVr8mZWIxzWe9
+	 RuyB+WJFiYUSvZjQshHbfaUs6Ewmo=
 X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Yunzhi Ke <1578597627@qq.com>
 To: andrea.mayer@uniroma2.it
@@ -66,9 +66,9 @@ Cc: netdev@vger.kernel.org,
 	dsahern@kernel.org,
 	idosch@nvidia.com,
 	stable@vger.kernel.org
-Subject: [PATCH net 1/2] ipv6: sr: enforce RFC 8754 Last Entry and Segments Left checks
-Date: Mon, 14 Dec 2026 17:11:53 +0800
-X-OQ-MSGID: <20261214091154.1018-2-1578597627@qq.com>
+Subject: [PATCH net 2/2] ipv6: sr: check destination address during SRv6 HMAC verification
+Date: Mon, 14 Dec 2026 17:11:54 +0800
+X-OQ-MSGID: <20261214091154.1018-3-1578597627@qq.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261214091154.1018-1-1578597627@qq.com>
 References: <20261214091154.1018-1-1578597627@qq.com>
@@ -83,63 +83,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RFC 8754, section 4.3.1.1, S09-S11 requires an SRv6 segment endpoint to
-reject an SRH whose Last Entry exceeds (Hdr Ext Len / 2) - 1 or whose
-Segments Left is greater than Last Entry + 1.
+RFC 8754, section 2.1.2.1 requires HMAC verification to start by checking
+that the current segment matches the IPv6 destination address: either the
+reduced-SRH D bit is set and Segments Left is greater than Last Entry, or
+Segments Left is at most Last Entry and the destination address equals
+Segment List[Segments Left].
 
-ipv6_srh_rcv() only verifies that Segments Left is smaller than
-Hdr Ext Len / 2.  An attacker in possession of a validly signed SRH can
-therefore set Segments Left outside the signed segment list; the kernel
-then uses 16 bytes from the SRH TLV area as the next segment address and
-forwards the packet to a destination that is not part of the
-HMAC-authorized segment list.  This bypasses the segment list
-authorization provided by the SRH HMAC TLV.
+seg6_hmac_validate_skb() only recomputes and compares the HMAC value.  The
+destination address is not part of the HMAC text, so a captured HMAC TLV
+can be replayed with a modified destination address, or at a different
+segment, and is accepted by both ipv6_srh_rcv() and the seg6local
+decapsulation paths.  This defeats the current-segment authorization
+provided by the HMAC TLV.
 
-Add the missing checks after the HMAC validation and before the segment
-address is used.
+Linux also does not include the HMAC TLV D/RESERVED 16 bits in its HMAC
+text (seg6_hmac_compute() uses a legacy layout), unlike RFC 8754 2.1.2.1.
+The D bit is therefore not authenticated and must not be used to skip the
+destination address check.  For now, reject reduced-SRH HMAC packets
+(Segments Left greater than Last Entry) instead of trusting the D bit.
+This is a deliberate conservative behavior change for that deployment;
+non-reduced SRH HMAC traffic is unchanged.  A separate RFC-compliance patch
+can add the D/RESERVED bytes to the HMAC text and re-enable the D-bit path
+later.
 
-The pre-existing Segments Left vs Hdr Ext Len / 2 check is kept; for a
-reduced SRH with Segments Left == Last Entry + 1 == Hdr Ext Len / 2 it is
-stricter than RFC 8754, but that is a separate pre-existing behavior.
+Add the destination address check before the HMAC computation.
 
-Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Fixes: 9baee83406d6 ("ipv6: sr: add calls to verify and insert HMAC signatures")
 Cc: stable@vger.kernel.org
 Assisted-by: LLM
 Signed-off-by: Yunzhi Ke <1578597627@qq.com>
 ---
- net/ipv6/exthdrs.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/ipv6/seg6_hmac.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 843f78d2c..d286ba404 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -375,6 +375,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 	struct ipv6_sr_hdr *hdr;
- 	struct in6_addr *addr;
- 	int accept_seg6;
-+	int max_last_entry;
+diff --git a/net/ipv6/seg6_hmac.c b/net/ipv6/seg6_hmac.c
+index bd2704d4c..7d393ceb2 100644
+--- a/net/ipv6/seg6_hmac.c
++++ b/net/ipv6/seg6_hmac.c
+@@ -207,6 +207,20 @@ bool seg6_hmac_validate_skb(struct sk_buff *skb, struct ipv6_sr_hdr *srh)
+ 	if (!hinfo)
+ 		return false;
  
- 	hdr = (struct ipv6_sr_hdr *)skb_transport_header(skb);
- 
-@@ -423,6 +424,17 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 		return 1;
- 	}
- 
-+	/* RFC 8754, section 4.3.1.1, S09-S11 */
-+	max_last_entry = (hdr->hdrlen >> 1) - 1;
-+	if (hdr->first_segment > max_last_entry ||
-+	    hdr->segments_left > hdr->first_segment + 1) {
-+		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
-+		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
-+				  (u8 *)&hdr->segments_left -
-+				  skb_network_header(skb));
-+		return -1;
-+	}
++	/* RFC 8754, section 2.1.2.1: verify the current segment.
++	 *
++	 * The HMAC TLV D/RESERVED 16 bits are not part of the HMAC text in
++	 * this implementation, so the D bit is not authenticated and cannot
++	 * be used to skip this check.  Reject reduced-SRH packets until the
++	 * HMAC text is fixed; a separate RFC-compliance patch adds the
++	 * D/RESERVED bytes to seg6_hmac_compute().
++	 */
++	if (srh->segments_left > srh->first_segment)
++		return false;
++	if (!ipv6_addr_equal(&ipv6_hdr(skb)->daddr,
++			     &srh->segments[srh->segments_left]))
++		return false;
 +
- 	if (hdr->segments_left >= (hdr->hdrlen >> 1)) {
- 		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
- 		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
+ 	if (seg6_hmac_compute(hinfo, srh, &ipv6_hdr(skb)->saddr, hmac_output))
+ 		return false;
+ 
 -- 
 2.43.0
 
