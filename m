@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797233093;
-	b=yDRvPh0pNhJMz34LxtSnP+AY8DxEfYWh/tgKqcLeiHFTF7MtvCADY6RvFozIo7z6iz/1
-	 j+4BE6Uvb4UtICUhqyhVbL+iYptQJBOGP+eHnjsbTFe2EsYp/JuiHIP3uTgL3cIyX4ga7
-	 /Sw3EfIUaavhQE5blqctZ/kQBLM4EdHfQ7qxL9YxEMoFuMBlel7s6fRsTVcanRto/URuj
-	 Df7zA8SZBXVvSbwqNFhNCQNbR7zqOyjq2Od0Wk9/1zY6wkr6OylaCcQFfBLEpCOUOv3SL
-	 MrsLAgDuufliV9kb9d/GT2l13Pa0MwFS2U6NBZ23K7rYbBnyIPtJFa1d1QfFWYtgf0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233093;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=315naglYg/iRY2kLy/T9LU1Z3CflQ1k+ViIC1vO+8eA=;
-	b=jrUz3vN0M6DmblsS5ruiLNbBmYGw4jwALybfiQGQBGQE677z0I3L9iruu+gt6FGu/rJi
-	 zvgenBqIvNUG6d+MtoET7eJgq7jvLxRhJ7T9G+T+CnKh/b/MGHlYslwQWHQj7tnJPujkh
-	 pvk5hzTo4IMj1sQcQEeZNMNhHG1BkQeRLUPJS1usCQjzeTbDsZmtmpQwoW0Tkauujegwi
-	 hukyY8NHijUfmpks0yiQFyqFGTSsUMex9RwGzKZoPmCroxNklbfg62H1Cw3g15iuIfcMb
-	 gBPN6K2bTimHlNpjqZGLEeJwROUx0UiU9iisc5tLf3xz2/FTdB3mT07x3mJ2uw6PgAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYyiR8P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797233406;
+	b=fGwnBu/Vzjpcm3vkH5ahOEA3TFNgspQHMB1ZpUbKs/7eXIrK9KpXP9ywDkQzcfmSFoNq
+	 MdxJxJCFIkzWyY2JJj7fn8twDHVK7vZNod6L8SIs+PgwZyQT+yw3mqRUKqMk2Qlve+nd2
+	 fEMg8rR0T2G+k6/1jAmPQWIAFg0h29YRUVCMUz4UrhYnC2prbb62Pr/b+MB9/bOTWRAEc
+	 adXUz7905k8T/qlKAbQ/EqW0hbH9ycrf5VaZhlHIFyDMOqxhreLqWKLhACVJnG9r3rQ8E
+	 VWrU3/dh3vTXCq5p4MrRuQSPgajjEjQZIa5TqptS0Crxd9RHebS0H9TVtzk9QTtJuGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233406;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H7aS5kN83TDjn2jzGURZAMUnoSrb1m0YDAqWAJKl2lY=;
+	b=GuIPYoyy5BM3R00TsD+6ORvaiM6hj1t3IVRVQ3oJV8avss6SR7/hic00hxS3pLE91/Wv
+	 Ol8Lna/Avm1HAK7tB732PqkmVJ+36cAPIvCyfkDSvjVnj8JW0UJrPGQbxRYppka//ou/W
+	 +jRL7Hdg/yIK6qOTvFpnhX4u3hKjpzeNuHDoio/YLE9uhRd+Parb/wFXJuaU2Pq7S7DHb
+	 VEOYwS+3qczU+omTWMvESHHM+dOs6abJeJct2fFadhys3PKmrKAsLIqG3Hvb1bt/eVUSK
+	 9CS5wE4c7KLfcOyr++kXfe+dAqXPVNodMbNb3TWHKNvnRWgtRqWN6oaDTlxuW4qNoQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=aaxpYRdw;
+	arc=none smtp.remote-ip=203.205.221.192
+Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12E8606A334;
-	Mon, 14 Dec 2026 07:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DE5606B338;
+	Mon, 14 Dec 2026 07:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DE5606B338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYYyiR8P
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797233093;
-	b=nM0tYc8X8QRp9Ll+f5ODO/kYUvDcDwlEBlhULfc4HVKcrtKD5cQsq8bgpSUb1AX9q+Ym
-	 8WNt88WRMUIIJBnXplxrhyu0dkVZEQ0VxQGQNEKDLekmRU/G/SsH+7mxM+s5FNDs8/0GZ
-	 44f9HxmnCKMnJb1obL73M7pZMkK4Y20UDfHGW00ryjvvjzifVnIIovt3c7mo2st3w/e0u
-	 vBy40stpJU7VOfnkkKa7ELZu2Oarud/ghP8FGa5ZMgkHvEVWkpEQW0LUKQbGMzViF3JnV
-	 f7boAAJbQph17AsRN2epGQDTkQtpastIksFmqAMuqLQXj/dCumvcYB0Sf51PQNidk2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797233093;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=315naglYg/iRY2kLy/T9LU1Z3CflQ1k+ViIC1vO+8eA=;
-	b=ZY5tmlZoUoXvqRXcCSJl4p10EjcHXy19PV1oMtJBoIFjZzpOrJL7hSc4kTR+8mL+tUnk
-	 yNQe0KWDgTP2Cdho1cIMwCPQ2Kne5W1FyH0hvHc49jpkwHGxwnqe2lY/sJunODaaDievm
-	 6u36zRsv18221a/huw5ug4zCtPrFVu7E2NYiqoNHp3gegbkHtta7GO/McPYABwK1wG4h+
-	 bE37+5MWcG0jDlGZKYrOjLV4GzE2tc1DoL+2EiDqe8kjw11IAp2E+kG+7NflQcUTduCpc
-	 BpJ3i2HApSd6GbP80old7j+31bC47MAezbLnVgEe+VCeap9SueZHpoa/KSnP00W2SNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B36ED1F0156A;
-	Mon, 14 Dec 2026 07:24:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233093;
-	bh=315naglYg/iRY2kLy/T9LU1Z3CflQ1k+ViIC1vO+8eA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZYYyiR8Ph4yiXc5A4TdhdRpNf+3SpMhxxujC+4g7F/FaNzHaGjPPiMhoUsgSNao9y
-	 WC4Q6ZQSQkuC2L+UsW8eifNyXs87JgxIwZcn0MthZipHOIsq9fxqmD1G5B381ZcNXS
-	 NovQm+NMIrj4YQEhlnAQkJFcCLCV/L1Hmh/5CJWZKDjwzUue71oCZvxiN3XrXYu6Zy
-	 Fi25wWvilcOIfWeyGkcm7HooEMzbzqjEL0utzAkw+fCZEsq4C/lGES+gguRzDHa57b
-	 i/5W/N73KNndPBBgWKzeSKEGfCBOkzfK0hjnent9AGO73p0jfHKLiTT/0mc3t6lXgR
-	 EfFU1CbEI8TlA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D98053A1B;
-	Mon, 14 Dec 2026 07:24:51 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 08:24:44 +0100
-Subject: [PATCH 1/2] ceph: return the existing snapdir alias from lookup
- and atomic_open
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=aaxpYRdw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797233396;
+	bh=H7aS5kN83TDjn2jzGURZAMUnoSrb1m0YDAqWAJKl2lY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aaxpYRdwElc9867IsYW3vOAECaSkZaXiWto9bP6B66jKItfIC7tdoq3nAqZ6f2iJ1
+	 RGnTW2jgQvp/fc4qTMsq5WwxxOm2OzwDqX5cBmrdrWUkT5FOOHCV/beNEi/cO9q8uT
+	 RTX8uuALxn9MNqEvgVJ0or/M/bBr1G+Mr0/W93vg=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 77625633; Mon, 14 Dec 2026 15:29:54 +0800
+X-QQ-mid: xmsmtpt1797233394t7hvwlk2n
+Message-ID: <tencent_68263C1571353F31903860E03AB0A233D808@qq.com>
+X-QQ-XMAILINFO: MaaIYtAFx2QD1idM3eE0Z7iVo20DcY4Q7iAxbOVj7wxTuUwQUmHp9liVmBDQZI
+	 1g5n2/2F4NUPTxmNyGoVovo4d2U4MiPHLsHpi2/9SOIwuv6OfxuexBvW4E+A476BIYKjv+JE9NG3
+	 4o8T+TZB9DmxSB3RfAX7+Cfts6G5yPJKt0PQhZ13Jm0JYY87tvNBP9JQ2aFcsjTjS+AwXEk8gnoY
+	 D+yunuQx+KNzTd9Zk5oSw90UH6OVwlw6oKw5fnR4eGEEFxDj8/O5OhbA1ReeDYwb9ZhB0OTHSMFB
+	 yFKPtZT1FvgX5ueyTwdQLSSP00hYW7vTxOv8j5qp4p9X64qWL41UVJp85SNjt70RtNqXrmJ8PITc
+	 SQAE9DmCs74gXphgS9ZPzJpACeTcMeQAPHBkKE9c8MA2yM8ynl+BNXhPhb+EEw8wGf8FGpsaXdx3
+	 U3qiJa35ft8INaghsU0o/QBTx64OnAulpB94PXHliu9DQfLNH1kUVmJCA9N2MpjQ+fp3vgKDisZl
+	 84szDt7O48Gf7wDEcjnriqnfhX88xJixZU6xGgo4V1+DHUfMX154T2ryp9UhXq71WY+WNRoDSlHe
+	 QZQvxPq6ef/O7wNWkKU9NTvnTsVAO43AeBSJDZGnvy34BUQaupGlI9g4P02euggIsqypDwpjwc19
+	 XrH9tP+QlaGqmWHfVQlu03BNUZ7CI89DGl4Ushh/ThF/iasX6X7ejsA/arizKIj5+c54kajiQWwp
+	 O39gfz1VD7rMP9D/fpBNDDUdjYrhAwMsb0b6o0VcqjQaORTJ+NrSehGlP09+gryUdm8vPsyVicsg
+	 Y6bwf42mHBqWnqqhgX2S8/Ora9+9tDUOKyTaHa1J36gI4tQ8obX4YzVjXvvhwTrhKNo/JYleao/D
+	 xLgpfSaKEb8/io7GpZzHB8EJkt7kHL06MghltLshg8N93bwaPQrwSvLbaNWTVrVbqLlsG2IlTjjQ
+	 F4T84CiQRLrnm0FECpVHi4ygk33W4d6ZNzg+Iuox75OKMcFwyc0CPQtXcCMqOzr+7lqeoym5MAL8
+	 bXJcMjck/8Ay0Yf3hCkrd1++AjkyrH6eov8nv9hsbusxygrDbA4CTSWuz7SXicNr8e1XKie37/2V
+	 Vb8Q2VW85FEBrnApFB8jfwQBh25lSYzuzLITHo58dDQ69MNU0=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-usb@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH v2] usb: gadget: udc: renesas_usb3: free IRQ before EP0 and PRD cleanup
+Date: Mon, 14 Dec 2026 07:29:52 +0000
+X-OQ-MSGID: <20261214072952.1473282-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-265588@kernel.org>
+References: <tencent_E871791CE3147F7820FDC18474844511B009@qq.com> <sashiko-outbox-265588@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,134 +85,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-ceph-snapdir-reconnect-v1-1-963eef9d7855@clyso.com>
-References: <20261214-ceph-snapdir-reconnect-v1-0-963eef9d7855@clyso.com>
-In-Reply-To: <20261214-ceph-snapdir-reconnect-v1-0-963eef9d7855@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797233087; l=4154;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Y1dMCKvUg2EIcpATdFPP+SmKUEN7D+oOl97Bkd1DF7w=;
- b=dj9DUksA6mVm/FJ/LXPCq0RiK3ZSz+U/3CaTo2EYN+F3jn/zzoSte3cYzupHQM5bE1kThxRLH
- 5h/hUDCmS7UBvHaV6438y1CquSeMG5+XFAAivBoSl9bxOEpbHDpShmv
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+renesas_usb3_remove() frees the DMA PRDs and the internal EP0 request
+before devres releases the primary IRQ. An IRQ handler that was already
+running when the gadget was unregistered can still access the freed
+request. The probe error paths have the same ordering problem, including
+when renesas_usb3_dma_alloc_prd() frees PRDs after a partial allocation
+failure.
 
-When the MDS answers a lookup of ".snap" with -ENOENT,
-ceph_handle_snapdir() splices the snapdir inode with d_splice_alias().
-If that inode already has an alias, for example a disconnected dentry
-that open_by_handle_at() or nfsd got from ceph_fh_to_dentry(),
-d_splice_alias() moves that alias into place and returns it with a
-reference.
+KASAN reported the following during an instrumented bind/unbind test:
 
-Neither caller uses it correctly:
+  BUG: KASAN: slab-use-after-free in usb3_read_pipe+0x3b/0x240 [renesas_usb3]
+  Read of size 4
+  Call Trace:
+   usb3_read_pipe
+   usb3_p0_xfer
+   renesas_usb3_ep_queue
+   usb3_irq_epc_pipe0_setup
+   ...
+   usb3_irq_epc_int_2
+   renesas_usb3_irq
 
- - ceph_lookup() passes the alias to ceph_finish_lookup(), which sees
-   that it differs from req->r_dentry and returns
-   dget(req->r_dentry), the negative dentry the VFS handed in.  The
-   alias reference is leaked and the caller gets the wrong dentry: a
-   stat() of dir/.snap racing with the decode of its file handle fails
-   with -ENOENT, and on a fresh mount exportfs reconnect_one() fails
-   with -ESTALE.  The leaked reference makes umount complain
-   "Dentry ... {n=.snap} still in use" and hit the BUG in
-   generic_shutdown_super().
+  Allocated by:
+   __renesas_usb3_ep_alloc_request
+   renesas_usb3_probe
 
- - ceph_atomic_open() opens the alias with finish_open(); the VFS takes
-   its own reference to the opened dentry, so the one returned by
-   d_splice_alias() is leaked as well.
+  Freed by:
+   renesas_usb3_remove
 
-Return the alias from ceph_lookup(), and pass it to finish_no_open()
-from ceph_atomic_open(), so that the VFS gets the reference that
-d_splice_alias() returned.
+Call devm_free_irq() on removal and on probe failure to wait for the
+primary IRQ handler to finish before freeing the PRDs and the internal
+EP0 request. Cache the primary IRQ obtained in probe and use it in both
+cleanup paths. Move cleanup of partially allocated PRDs to the common
+probe error path so it follows the same ordering.
 
-Reproducer: take a file handle of dir/.snap with name_to_handle_at(),
-open_by_handle_at() it on a fresh mount, then umount.  Before this
-change open_by_handle_at() fails with ESTALE and umount BUGs; with it
-the handle opens and umount is clean.  An NFS client that keeps the
-handle of dir/.snap while the exported CephFS is remounted on the
-server leaks the dentry the same way through nfsd.
-
-Tested on a KASAN build of ceph-client testing against a vstart
-cluster, each case on a fresh mount, without -> with this patch:
-
-  case                                   without        with
-  open_by_handle_at(dir/.snap)           ESTALE, BUG    ok, clean
-  stat(dir/.snap) during that decode     ENOENT, BUG    ok, clean
-  open(dir/.snap) during that decode     ok, BUG        ok, clean
-  NFSv4.2 client across a server         ok, BUG        ok, clean
-  remount (nfsd decodes .snap cold)
-
-"BUG" is the leaked .snap dentry found at umount.  The two "during
-that decode" cases widened the window with a test-only msleep() in
-ceph_get_parent(); the logs show the alias returned on both paths.
-
-Fixes: aa60cfc3f7ee ("ceph: don't use d_add in ceph_handle_snapdir")
+Fixes: 746bfe63bba3 ("usb: gadget: renesas_usb3: add support for Renesas USB3.0 peripheral controller")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- fs/ceph/dir.c  | 10 +++++++++-
- fs/ceph/file.c | 13 ++++++++++---
- 2 files changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
-index 232e9089543a..d911ad0591ab 100644
---- a/fs/ceph/dir.c
-+++ b/fs/ceph/dir.c
-@@ -891,8 +891,16 @@ static struct dentry *ceph_lookup(struct inode *dir, struct dentry *dentry,
- 		res = ceph_handle_snapdir(req, dentry);
- 		if (IS_ERR(res)) {
- 			err = PTR_ERR(res);
-+		} else if (res != dentry) {
-+			/*
-+			 * The snapdir inode already had an alias, which
-+			 * d_splice_alias() returned with a reference: hand
-+			 * that one to the VFS, not req->r_dentry.
-+			 */
-+			ceph_mdsc_put_request(req);
-+			doutc(cl, "result=%p (snapdir alias)\n", res);
-+			return res;
- 		} else {
--			dentry = res;
- 			err = 0;
- 		}
+Changes in v2
+- Cache the primary IRQ in renesas_usb3_probe() and use the cached
+  value in renesas_usb3_remove() and the common probe error path. A
+  remove-time platform_get_irq() call can fail, for example when a DT
+  overlay is removed before the device is removed.
+
+Link: https://lore.kernel.org/r/tencent_E871791CE3147F7820FDC18474844511B009@qq.com
+
+Tested on Linux 7.4.0-rc6, built from local tree commit
+292ac9b693fa0ccb541abb54c60a8507507ce364, with KASAN enabled.
+
+Both unpatched bind/unbind runs reproduced the EP0 use-after-free.
+It did not recur with v2. With a remove-time platform_get_irq() failure
+injected (-ENXIO), the patched remove made zero lookups, released the
+IRQ before the PRDs and hit no devres warning; v1 under the same
+injection hit WARNING: kernel/irq/devres.c:191 in devm_free_irq().
+
+Tests used a synthetic platform device and IRQ as root. Real hardware,
+unprivileged execution and natural timing without probes were not tested.
+A reproducer is available privately on request.
+
+ drivers/usb/gadget/udc/renesas_usb3.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/usb/gadget/udc/renesas_usb3.c b/drivers/usb/gadget/udc/renesas_usb3.c
+index 0ebea52cbf2f..0243f7bf66cf 100644
+--- a/drivers/usb/gadget/udc/renesas_usb3.c
++++ b/drivers/usb/gadget/udc/renesas_usb3.c
+@@ -337,6 +337,7 @@ struct renesas_usb3 {
+ 	void __iomem *reg;
+ 	void __iomem *drd_reg;
+ 	struct reset_control *usbp_rstc;
++	int irq;
+ 
+ 	struct usb_gadget gadget;
+ 	struct usb_gadget_driver *driver;
+@@ -1532,10 +1533,8 @@ static int renesas_usb3_dma_alloc_prd(struct renesas_usb3 *usb3,
+ 	usb3_for_each_dma(usb3, dma, i) {
+ 		dma->prd = dma_alloc_coherent(dev, USB3_DMA_PRD_SIZE,
+ 					      &dma->prd_dma, GFP_KERNEL);
+-		if (!dma->prd) {
+-			renesas_usb3_dma_free_prd(usb3, dev);
++		if (!dma->prd)
+ 			return -ENOMEM;
+-		}
+ 		dma->num = i + 1;
  	}
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index b3e6da844762..3a5450170539 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -963,9 +963,16 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 	new_inode = NULL;
- 	err = ceph_mdsc_do_request(mdsc, (flags & O_CREAT) ? dir : NULL, req);
- 	if (err == -ENOENT) {
--		dentry = ceph_handle_snapdir(req, dentry);
--		if (IS_ERR(dentry)) {
--			err = PTR_ERR(dentry);
-+		struct dentry *res = ceph_handle_snapdir(req, dentry);
-+
-+		if (IS_ERR(res)) {
-+			err = PTR_ERR(res);
-+			goto out_req;
-+		}
-+		if (res != dentry) {
-+			/* existing snapdir alias: make the vfs use it */
-+			doutc(cl, "finish_no_open on snapdir alias %p\n", res);
-+			err = finish_no_open(file, res);
- 			goto out_req;
- 		}
- 		err = 0;
-
--- 
-2.53.0
-
+ 
+@@ -2669,6 +2668,7 @@ static void renesas_usb3_remove(struct platform_device *pdev)
+ 	usb_role_switch_unregister(usb3->role_sw);
+ 
+ 	usb_del_gadget_udc(&usb3->gadget);
++	devm_free_irq(&pdev->dev, usb3->irq, usb3);
+ 	reset_control_assert(usb3->usbp_rstc);
+ 	renesas_usb3_dma_free_prd(usb3, &pdev->dev);
+ 
+@@ -2851,6 +2851,7 @@ static int renesas_usb3_probe(struct platform_device *pdev)
+ 	if (!usb3)
+ 		return -ENOMEM;
+ 
++	usb3->irq = irq;
+ 	usb3->is_rzv2m = priv->is_rzv2m;
+ 
+ 	usb3->reg = devm_platform_ioremap_resource(pdev, 0);
+@@ -2903,7 +2904,7 @@ static int renesas_usb3_probe(struct platform_device *pdev)
+ 
+ 	ret = renesas_usb3_dma_alloc_prd(usb3, &pdev->dev);
+ 	if (ret < 0)
+-		goto err_alloc_prd;
++		goto err_add_udc;
+ 
+ 	/*
+ 	 * This is optional. So, if this driver cannot get a phy,
+@@ -2969,9 +2970,9 @@ static int renesas_usb3_probe(struct platform_device *pdev)
+ 	reset_control_assert(usb3->usbp_rstc);
+ 
+ err_add_udc:
++	devm_free_irq(&pdev->dev, usb3->irq, usb3);
+ 	renesas_usb3_dma_free_prd(usb3, &pdev->dev);
+ 
+-err_alloc_prd:
+ 	__renesas_usb3_ep_free_request(usb3->ep0_req);
+ 
+ 	return ret;
 
