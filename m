@@ -1,71 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227887;
-	b=0fpmDAKn67AbfZOnBfLuTZga9CiXYq7pHawefH29w/4CD+0hAdmsaV3RcocQPk1YrMEC
-	 ZoO7YHbX2RjahLHVjxgOV/KomZw+es0K6PDhnbx6VwyTBKtHbmNHw2Bh/UQlBzBOgH4AE
-	 Q3UwOKPfs3++Gq8FhSgRkJCEFndrKp6sY9IAM9mURpGQWmn59vdEVyjnDioSHhiOuof6o
-	 gBWQG05jofhF+n7NINIXX/JsEuJVpm8bTuKsnhwQAAtXE/Z0tm0dmf6fDilPj/ORvUq9/
-	 IS4DAIKL4K+LlUUTWNAAxEj1AZltaiTQBKWtKxWFqiJNXjrn7eS5XfDX6/MW7z8rgZw==
+	t=1797228598;
+	b=XWV46KCObbdjpKf23EhER950MoswdvEvxT5StVpx6xdPNQAhF9ZizEOdCi3xicFd8vEQ
+	 /oCddtZZUr7OSOjVaNb1DxNiU1djXJgcFWiQrxF6UO8QFVYtorC/HQRuLYxxLljd49LZp
+	 he7aZamKVWNzDhfYX9/kCPGy+m6JBy0vJ8+w+r0eqczRz3cypjZPHvziVtmaHPNynUhBm
+	 rRT4CiVRDQasDpp1enkwY8rNvLOsbxE7Z8mGq5XwDtAAZw4/9+Nna8uOakhyIWzy1lrQZ
+	 CsibBnnmXRTEcjZyz7mm7ope03E+Fk3LpV0RVTQXgFwZpMRq/oPDuQt8JfU6o2KmBkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227887;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	b=3+5EyuvwmZGlTTr92OBW3thkfiK5xm/HZaq4GTo0JPwjSHL7oldhSQm7TwHYd17uJiHF
-	 fCibCOxMhPHXnK6NcK709GjZF7nH9KA2uO67bI/f4uLLTA3MXxAiWWH0m4sVga2Lq23+j
-	 dl9oq5M7h2paBEpZoW0T2if6diB/NO4x9NlWrGrpR+zQex6871UZ13ze9+t4dNtWP5EvO
-	 ut4AKGvglsd7JFRBqrGQmr0PzufcK39V94tK5+2i1mdsqmY8wg+1lhLAjlRUVAAGVAqu8
-	 HCh0aLupaZFe11aYKm3zuj/LdehUx3XOpv2tEa+ZkaRAt/ian2n8yOF/ZQkgIdEOCXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228598;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tj4j/2afopAp3Gr3qkSBeUvu1walVeWlE5v2dKFRTtw=;
+	b=w5cmmASXwD9Vp52lpWivGaTYdAxFyBLdp8B7Fa2fGDnISMB+I4Isucw6I6Vk7FPeizuV
+	 +XcGmMT9IWCAqe5mR1S0QqBzyjekH6h1AF80wCqG8XsNFAYFfARtRKPdhp5TQ1GacrkFN
+	 KMYQYzjuyyZXcHYulAMvPrCw8vgNDLPRelMG5MOaHMD4zLJxHawzZWViT5CuaGhD6H13H
+	 eOP/b2ULBjEdcpkUjythqVdqDbkgDEnXRDGA+ZDrQuXqdz2wKKmOG1TNdJi3rhb2CBYyr
+	 HcWqa0GWcdH12NrF4hVANDLxhSTjF5DKLyl2xitNy2bwUhihBwxfPxSwIkcHo+13YPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7EFB606A327;
-	Mon, 14 Dec 2026 05:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EFB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d9sCechn;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B024A606A31D;
+	Mon, 14 Dec 2026 06:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B024A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LYxvpbj6
-Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6644B20B7168;
-	Sun, 13 Dec 2026 21:57:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6644B20B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797227880;
-	bh=3KwzYwLHiCSBjSzhJ69ONDe/GHwWhlnutgSB5P2KjiM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=LYxvpbj63m40OSnYknlBZZngIDkUQUrdmS4qD/gsPg0RBFq9VI7MpTQpbnwjnD6wO
-	 4hLzpTJ2bl6oMEgWAq4F72hx9lhEcRY9rT5GrkyYZQ/3QlwABFRPjp5u2gbyDTTCzU
-	 9Yk2AZvcts+tPFY4gEqEoAsrHpbhm+8hgPxhmKq8=
-From: Naman Jain <namjain@linux.microsoft.com>
-To: hch@lst.de,
-	david@kernel.org,
-	axboe@kernel.dk,
-	akpm@linux-foundation.org,
-	viro@zeniv.linux.org.uk
-Cc: osalvador@suse.de,
-	logang@deltatee.com,
-	leon@kernel.org,
-	kbusch@kernel.org,
-	ssengar@linux.microsoft.com,
-	mkp@kernel.org,
-	dlemoal@kernel.org,
-	johannes.thumshirn@wdc.com,
-	anuj20.g@samsung.com,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d9sCechn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797228594;
+	bh=tj4j/2afopAp3Gr3qkSBeUvu1walVeWlE5v2dKFRTtw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=d9sCechnBKX58Rnp7exrOlCzGKB5BsTFfaj0Dxc3JxS5E9wCzG7CTh6IktoDWLaPC
+	 sB7JE3aJFzViirAWLXzbl/EG40g0gfxdnQuu5ZANKxRccJt36n+4cR8ckPHrX845G7
+	 0Dlesnv+uIAE5vRGjxfhxLYnQWT4HARVvj4VLXkU=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 2738907A; Mon, 14 Dec 2026 14:09:51 +0800
+X-QQ-mid: xmsmtpt1797228591tvglkjemo
+Message-ID: <tencent_DBD88F0D640F9895CE89A80EF6320F73DC06@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeDXU+O4yvvU8kj2PuSjYxxyOz5GEJICad/U811HtfeSoSuhVXwL
+	 5pQtrpDmZBqV9bR4yVDAqIzt4EY4ZnBGlUVdrci9tx+g/MlOPinmX0Pb6v5Voh7RgIiWL1mTAx1i
+	 SCt0xOpWcSEnW7dmk8ogOe5/AaPo4g/bVpaJA0tHenueCmpTnlEQ/zHTVA73ENq6tA9PFEnAJV9n
+	 uWzmJeC79iG/332Ap9B7W8i5wFgQfH73nyY9EaqG+s+cVcWtcCbUKMBpsVyX1GtfSLhF383aVVZ+
+	 4CsgTq/fLBfcWG+xqgEw25b7Y7KVFpuOhKW+SfLFZZTNaeziqGkgwU0yKfAF+B9YZmonhloRbFh4
+	 DkmfaYPBAetAQXPGCXvM1EDyRL4hmHYet5e6/FjI/sdBbQRX+NHiUundHhwpV7qEfRRAGkohEWMt
+	 m4VAcktDBz2OKoaQTOJ8aC9JG8nfDhr1akE2tsPv4AkKYGmYVnqbvMU6mjD77mxokutVVRJiciL2
+	 1PxXXzJYOesYLXX2FqEuEicF7ZX2yFbrP6p1GI6tcgHUn5ku8c49BdFDKENf8xnJs4pIsW2UH1cF
+	 fBdNDO39WDG+0Y6I99Ulbvxbh4WZiHv2l6CArM5KUu9SQKvuLAqfv8o2Q/806jX7EV+riGgBh4o3
+	 wvA/cgCUmT3RQUzhiSabQpjprskaLzw55xfiul/uMTEW9jnAP0P8LJbXza3K80jxFLXO7Zt70uhZ
+	 +fLoz6utyf/0ozOmRulpVxI8LlolwBpDeyAroKKztoGviz0bsGmg9zQq4ch59NavWpP/1k00fR1q
+	 noHagMywRv8tpC8ptLOoubH8JPuwXhZDEbD2L1DwKJ7bNlpYxRzDQEXZYnraX7Xvntu5btZqQiS3
+	 kFQ3v0A18Mb74tdB1AImOULaMnc0W+lyd42m6yoOklu4RI4kxrczKChsuMuvw5DXmodxfFtmaeW/
+	 uVABBVXLQHbzUudNaPDRsHmICXoIZTNqAmd4NJGUNIgNvZLPiQZbxlntTnda+tFQabO5Jx92T91n
+	 iaNRjju0rLmJGThJ4E+ObMe3W/qbNuotc50mUNPML+C9TXQhAvICDO3pnFxzlE519JET0MbVV/Gp
+	 izGzNCsA9QSzD8rXfy+2PLfTcUwInWKipu/Vm5m/sIg/qkYKA=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	linux-usb@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] iov_iter: Allow DMA-compatible device pages in bvec extraction
-Date: Mon, 14 Dec 2026 05:57:51 +0000
-Message-ID: <20261214055751.104062-1-namjain@linux.microsoft.com>
+Subject: [PATCH v2] usb: gadget: net2280: remove sysfs file before unmapping registers
+Date: Mon, 14 Dec 2026 06:09:42 +0000
+X-OQ-MSGID: <20261214060942.1410213-1-chenglingfei@foxmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
+References: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com> <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,174 +87,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-in a single bio") made bio_add_page() reject pages from different
-dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
-with compatible DMA mapping requirements.
+With CONFIG_USB_GADGET_DEBUG_FILES enabled, net2280_remove() unmaps
+the controller registers before removing the registers sysfs file.
+A concurrent registers_show() can therefore read from unmapped MMIO.
+The callback takes dev->lock, but net2280_remove() does not hold
+that lock across iounmap().
 
-Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
-compatible zone device pages") allows these pages in separate bvecs.
-Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
-prevents physically contiguous bvecs from different pgmaps from being
-merged into one segment.
+This can cause a page fault in registers_show(), as observed on x86:
 
-But iov_iter_extract_bvecs() still rejects pages from different pgmaps
-without checking their DMA compatibility. Direct I/O uses this helper,
-so a non-atomic request submitted as a single bio transfers only the
-data before the pgmap boundary and returns fewer bytes than requested.
+BUG: unable to handle page fault for address: ffffc90001a0002c
+Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+RIP: 0010:registers_show+0xa5/0x8c0 [net2280]
+Call Trace:
+ dev_attr_show+0x4d/0xc0
+ sysfs_kf_seq_show+0x159/0x280
+ kernfs_seq_show+0xc7/0x100
+ seq_read_iter+0x34e/0xa00
 
-Fix this by moving zone_device_pages_compatible() from blk.h to
-memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
-zone_device_pages_dma_compatible() to make its purpose clear.
+The sysfs file is the last resource created by net2280_probe(), just
+before usb_add_gadget(). Remove it immediately after usb_del_gadget()
+so teardown reverses registration order and active reads finish while
+the registers are still mapped. The same cleanup runs from done when
+usb_add_gadget() fails.
 
-Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of mismatching P2P ranges")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-Changes since v2:
-https://lore.kernel.org/all/20261203084315.3776182-1-namjain@linux.microsoft.com/
-- Correct the Fixes tag to 12da89e8844a ("block: open code bio_add_page
-  and fix handling of mismatching P2P ranges"), which introduced the
-  pgmap check in the page-extraction loop, as noted by sashiko-bot.
-- Add Christoph's Reviewed-by and David's Acked-by.
-- Rebase onto next-20261211. No code changes since v2.
 
-Changes since v1:
-https://lore.kernel.org/all/20261126053433.88531-1-namjain@linux.microsoft.com/
-Address David and Christoph's comments:
-- Rename the helper to zone_device_pages_dma_compatible() and update
-  all callers.
-- Convert the comment to kernel-doc and explain DMA mapping compatibility.
-- Reword the subject and commit message around DMA compatibility, with
-  direct I/O as an example of the failure.
-Other changes:
-- Correct the kernel-doc: COHERENT pages can appear in bios and use the
-  normal DMA mapping path.
+ drivers/usb/gadget/udc/net2280.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- block/bio-integrity.c    |  2 +-
- block/bio.c              |  2 +-
- block/blk.h              | 19 -------------------
- include/linux/memremap.h | 28 ++++++++++++++++++++++++++++
- lib/iov_iter.c           |  3 ++-
- 5 files changed, 32 insertions(+), 22 deletions(-)
+Changes in v2:
+- Move device_remove_file() immediately after usb_del_gadget()
+  to reverse the probe order, as suggested by Alan Stern.
 
-diff --git a/block/bio-integrity.c b/block/bio-integrity.c
-index aaea5802ecd5d..56a01980502dd 100644
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -231,7 +231,7 @@ int bio_integrity_add_page(struct bio *bio, struct page *page,
- 	if (bip->bip_vcnt > 0) {
- 		struct bio_vec *bv = &bip->bip_vec[bip->bip_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_hw_page(q, bv, page, len, offset)) {
-diff --git a/block/bio.c b/block/bio.c
-index 0bf72f7b9f4dc..42440be5b39d1 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1081,7 +1081,7 @@ int bio_add_page(struct bio *bio, struct page *page,
- 	if (bio->bi_vcnt > 0) {
- 		struct bio_vec *bv = &bio->bi_io_vec[bio->bi_vcnt - 1];
- 
--		if (!zone_device_pages_compatible(bv->bv_page, page))
-+		if (!zone_device_pages_dma_compatible(bv->bv_page, page))
- 			return 0;
- 		if (zone_device_pages_have_same_pgmap(bv->bv_page, page) &&
- 		    bvec_try_merge_page(bv, page, len, offset)) {
-diff --git a/block/blk.h b/block/blk.h
-index a6bc24c83135c..6e4fa080e3453 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -141,25 +141,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
- 	return true;
- }
- 
--/*
-- * Check if two pages from potentially different zone device pgmaps can
-- * coexist as separate bvec entries in the same bio.
-- *
-- * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
-- * state from the first segment and applies it to all subsequent segments, so
-- * P2PDMA pages from different pgmaps must not be mixed in the same bio.
-- *
-- * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
-- * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
-- */
--static inline bool zone_device_pages_compatible(const struct page *a,
--						const struct page *b)
--{
--	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
--		return zone_device_pages_have_same_pgmap(a, b);
--	return true;
--}
--
- static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
- 		struct bio_vec *bprv, unsigned int offset)
- {
-diff --git a/include/linux/memremap.h b/include/linux/memremap.h
-index b5e5e626c7a59..9fe04b15ec151 100644
---- a/include/linux/memremap.h
-+++ b/include/linux/memremap.h
-@@ -201,6 +201,34 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
- 		folio_is_pci_p2pdma(page_folio(page));
- }
- 
-+/**
-+ * zone_device_pages_dma_compatible() - Check DMA mapping compatibility
-+ * @a: First page
-+ * @b: Second page
-+ *
-+ * Check whether two pages have compatible DMA mapping requirements.
-+ * The block DMA iterator determines the P2PDMA mapping state from the
-+ * first segment and reuses it for subsequent segments. If either page
-+ * is P2PDMA, both must belong to the same pgmap.
-+ *
-+ * FS_DAX, GENERIC and COHERENT pages use the same dma_map_phys() path
-+ * as normal RAM and may belong to different pgmaps. DEVICE_PRIVATE
-+ * pages are not CPU-addressable and are not valid inputs to this helper.
-+ *
-+ * Pages from different pgmaps must still remain in separate physical
-+ * segments.
-+ *
-+ * Return: %true if the pages have compatible DMA mapping requirements,
-+ * otherwise %false.
-+ */
-+static inline bool zone_device_pages_dma_compatible(const struct page *a,
-+						    const struct page *b)
-+{
-+	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
-+		return zone_device_pages_have_same_pgmap(a, b);
-+	return true;
-+}
-+
- static inline bool folio_is_device_coherent(const struct folio *folio)
- {
- 	return folio_is_zone_device(folio) &&
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index 0d8d279d69bb0..af174dc4b6cb2 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -4,6 +4,7 @@
- #include <linux/fault-inject-usercopy.h>
- #include <linux/uio.h>
- #include <linux/pagemap.h>
-+#include <linux/memremap.h>
- #include <linux/highmem.h>
- #include <linux/slab.h>
- #include <linux/vmalloc.h>
-@@ -2198,7 +2199,7 @@ ssize_t iov_iter_extract_bvecs(struct iov_iter *iter, struct bio_vec *bv,
- 		unsigned int nr_to_add;
- 
- 		if (*nr_vecs > 0 &&
--		    !zone_device_pages_have_same_pgmap(bv[*nr_vecs - 1].bv_page,
-+		    !zone_device_pages_dma_compatible(bv[*nr_vecs - 1].bv_page,
- 				pages[i]))
- 			break;
- 
+v1: https://lore.kernel.org/r/tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+Tested on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_USB_NET2280=m,
+CONFIG_USB_GADGET_DEBUG_FILES=y and KASAN enabled.
+
+The test ran as root in QEMU with a synthetic PCI device and a delay
+during teardown. Concurrent sysfs reads during unbind triggered the
+fault shown above in all four runs with the unmodified driver.
+The fault did not recur with the v2 patch applied.
+
+Testing did not cover real NET2280 hardware, unprivileged access or
+teardown without the delay. A reproducer is available privately on
+request.
+
+diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
+index 7c5f30cfd24d..a796c35aba6b 100644
+--- a/drivers/usb/gadget/udc/net2280.c
++++ b/drivers/usb/gadget/udc/net2280.c
+@@ -3580,6 +3580,7 @@ static void net2280_remove(struct pci_dev *pdev)
+ 
+ 	if (dev->added)
+ 		usb_del_gadget(&dev->gadget);
++	device_remove_file(&pdev->dev, &dev_attr_registers);
+ 
+ 	BUG_ON(dev->driver);
+ 
+@@ -3607,7 +3608,6 @@ static void net2280_remove(struct pci_dev *pdev)
+ 				pci_resource_len(pdev, 0));
+ 	if (dev->enabled)
+ 		pci_disable_device(pdev);
+-	device_remove_file(&pdev->dev, &dev_attr_registers);
+ 
+ 	ep_info(dev, "unbind\n");
+ 	usb_put_gadget(&dev->gadget);
+
