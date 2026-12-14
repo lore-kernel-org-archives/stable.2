@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797253995;
-	b=gXkx5Cg7ZoTz427YZSWKI0a2VePbkXUAuIqEaElgKljE1QlmDo5ZWI7Qb0u435rdWkYD
-	 g/vIb3QTKcBbPK+FQqLCqcclcBn+cRtXXQoYRLhUFiwtBfyC3JhWJEqJlJ0MtdQ8lMh5s
-	 BmIGwxyv+JXJK64pBjAPmT8PdyVXLhDk/4eqIzc1nzWX61WIwY75N9SdSbaWCxhSH+2d/
-	 bQCC6K6EYz8S9JOrUPvsrz7BiqwF5jyE/H3T65ian2HgSx1vUHX8/E9BFf6EOyoNUabgc
-	 MigSGK1mLau61K1w7fXmqj+BywpOovEYofh2dpAFv1ykCkNFixvlxnaoFzrT3lqNoGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253995;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=;
-	b=qFyum1FrwWT+F7om7Zzu+dV5ipomHGHDPo7RKnXfTo72TCre49mDoRDXlMsfieNDJP1b
-	 V0Wpg+1ZQSt5ZmT6eX4B4lOQWa9IUB6EHQ/aM283XX9mgwEMJ07XYYDSi7a4PWzEeBRkE
-	 8c/mEH7g5TtMS3kDcRf3UCpF/neOGyrIkDUtd/ro45F6M90CkoUB/pr6vUgp+Y3s+a/tH
-	 ZERfUZQ7f/spkgxyGnuJ2WbCVM/7LMiYapLF3noTInbKsd3E2dUY8YYdVak/IQPmpFmNo
-	 i72U71gzODYJLExcJGP+QSFkrZqqlENuoweX89SH1oR7Hb+p8+sEg86WTFgfHsaR5+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cviL/Qqg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797254012;
+	b=1t615ymbOksPze885jZMce7H1aaeLBhd3Omv9xo3+9upIEzuQU1OeCK4D32qMUE6uPAB
+	 jj+IED5a3xJpmPiJ+SDIHP/0H2cNd7ZT58Ztq0de/56Hd7g68RuRAtNkHMiJ9D8gqgfdl
+	 CSpj19g/JstL+O4Gy2yriDsraE9H0yccTkkJ6NloszFCruV0WVx9lYh0v7JlWXmj4U77t
+	 IFH7nhoAqmg2X0ELt58XWSDGPp0Et7RS9TQQt1NaemLhs39Lyd7506dIIVgubnuZVI/UT
+	 OiIB07cmu45eZBXjgjTNbQzQ+9KgzJANSUGOtaZV7wG8EwwM2Fty6FtjiIPBB81tvSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797254012;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WMeQdJDjFdScaBFrvphIjByUHcLDu9O5GH9OQ7hWH2k=;
+	b=Qd0VD+oG1F9KVaLT3wb9SRwvp3FaSBvuS/TMlgmaPzBaH+h8Zv6ez13OaE8RsOdeJTDO
+	 gtg+j4MEVNjg0x0qBcv+BpqbqzSCJZxQTlv5Z7j1LJNHIYqlo6S2FKiDs6LIKE1APUV5w
+	 pzJJ/z0roLs7NtUavQUfiiDYhhpQhvO+OPnJIXoOVuqV7mI4khvn68IBXx/N1iiEQkye7
+	 NalR7YUrhKadqPlm6A+KHS/qQyGfKf8zldCxAr1lEQALDGucpSfAD2IPXnwmYuirjAlB1
+	 gI9kq19i1kOa6kaQsrQDDl80H8SsRAtVfJMhdD6Bp23GY4Z/QpOYbFnPr9sZ6Gb9NiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BwpN8s7e;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0C3606A33C;
-	Mon, 14 Dec 2026 13:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4CC606A327;
+	Mon, 14 Dec 2026 13:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A4CC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cviL/Qqg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797253995;
-	b=BG+tvKjwiODHOiDtlXRux9p860baTSFhf81W/1pTqq8CRIqc0QAhnDETEX9oqhqZ3fcu
-	 0xCE8Q+gVzHxlzDnmMFyTPD3Oh9DZoWm5tkPMSNy3FpMO8zyN8rECSGctEs+se6uayi/W
-	 86vr2MkNgNgHxFgu27zhNWOmPSEK/oVONX272kiphnjRZm4eUCBhHCZpFAjfYfysW+tvN
-	 WNy7pMTkFR9snU+E6oLajhfF6b1LJtSu26ldQsAa3DDL0sRl/0FBcCnWp0Ko397T+ks3z
-	 XA4SgsNgNcmCKS6IBeaPE2ZNStBkr5WVsu1qg4V9rYCZXmvcybcKZB4PVXGupp8nSQA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797253995;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=;
-	b=PPEIEug8TiP4oAqprO/DGhqBesFjHP+yF/Re/ZWWWS7bN2pPsxaM1B4GfkOiR6yrcWJC
-	 8g9nAXSKY8z0JkHoSfJCArXltGwzQAKsGaj+TlunSm32ENO4NyfNO8VmDaqoWMQ5DV4Br
-	 p6MVqFUufCln4OfJaxAfXYhYKdyiBq3cwVOMmKPNhr7T0rIQGy6LZj/rfcPc5g3LaOrCK
-	 bCNui73OiJTGzmRdhFVUhqcGiBm2lve77+evT4dAPw83hTvxD3QOiSs1Ex1kzHS4cJbZw
-	 ocsxZc1g/QBXzIk3mqUm8E0Drzmn3KsNHAJlHjkG8rbyljNIr8QJp+zOfyrEZBXKQVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 50B9E1F01564;
-	Mon, 14 Dec 2026 13:13:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253995;
-	bh=S1gwuo9tpWR3UN3YYDqF8OHfHKM1PvbkX866xQvy4+A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cviL/QqgPqp9BZ416ZVih3swolzpz0P1K78xXyydoUk52BOfsCshDw1JKlp6sCGsF
-	 tve4KP8ew7OduyHljRnXH/DbEke4BXajNJ5bmjA+lhuIqEap04kT0fQ/BlxKuk/yqs
-	 4IA17wUUXyzGmXcR1uj22qLnwcV0xEGxaRUBJst14kbjIFbMqNxjcex5eAtPPpRUFm
-	 KFcRspj7nG2KLu9O50ndL3J3v2LLlw1IXJdc4JBGZAtcoERuWlVwBc8YL0uOZ4x6kp
-	 1XJXCUwK0P4BPXw+3j1cDOqbiyEP1VS3iVLfKzWBPGIGJxtVYuufDAZTnCE9xrJLtN
-	 i2iG30ObhkMbg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCFAA53BA2;
-	Mon, 14 Dec 2026 13:13:13 +0000 (UTC)
-From: Keno Fischer via B4 Relay <devnull+keno.chroniton.ai@kernel.org>
-Date: Mon, 14 Dec 2026 14:12:51 +0100
-Subject: [PATCH 2/5] arm64: hw_breakpoint: Don't report the breakpoint
- step-over as a single-step
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BwpN8s7e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797254005; bh=WMeQdJDjFdScaBFrvphIjByUHcLDu9O5GH9OQ7hWH2k=;
+	h=From:To:Cc:Subject:Date;
+	b=BwpN8s7ebKcYtExC4r+YDg3FyKnSxoOiQdNntduJMaqekpa/5iIRiMZg2bRy2iTFa
+	 91UfLB8DpPhXtpDL50YpT5W3Wars+WXXJuqAPWyi91ekykCPo4V8ExXDqry80FGdRm
+	 05Beu2D3fwYgnpZcSZ0+nW6KLJM6/6IvqymRp4xs=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 351BA62F; Mon, 14 Dec 2026 21:13:17 +0800
+X-QQ-mid: xmsmtpt1797253997t5biczw93
+Message-ID: <tencent_A897533577555DD70A2D2126783CB4D91607@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XVGkyX4rN4H53KDLryxX8xQDJxls3Uy9UmqgsYfBxZXSme75Fem
+	 4Mk2m0W2MmLWctLkDbDU+myVS2Q+Ay6TTLFEMWvdR9VsBd4lyDPG2FCwixGYPGpbQv2Wvh6rU9gm
+	 RaEELMI47c4jgsOVFIiP8xHqSChhgdLmNG1f0oUDutayHyY8btphGF1rCuDAiOSA8zpS9xnQrkAx
+	 cRl4ghGhm9NCDgjuQWsHSpRU04wU0NI955dvS7bT1P6gMxCtLVQ8akLraj0hJAYKt403t7XUGyAd
+	 tej3Bb1MLAOk6EpkD3S+tDawevY3z421B9lhd6o9wGdsJCmiew3Vqn7Jyk0EGnX1shnHX9C7levm
+	 M2QfDnidmnNg2JYx8CbuE8B4POAM6eM4O3DzsZ5pTgM1Qfi98zUzrqKAB7zzXB9O22z0XGjAQt/U
+	 Ee2G9h8GubIt0yxxDOPs938JPiPrcIQ6crqOVSl+b0YJEbhmexcDnmjgARKnoxIf1QWbJVjawQ+3
+	 qEoN35XetwkAhvBC9c5KkUwFsBSbO3VI7dumstzjNg6JYB+3XfchyBW+Eazv5+fNDHi4hlx+MlhJ
+	 Y6xybaKYFIIRz3JLTjC5FKFxU9vqyt+9JIOQLEx80feiwhiPL+NB0E/iDjFZMhK32DXqTcsAanS1
+	 3AIcxYTWRayJYfG8NoTFN7CPV05R7WW2w1JixoAr9IoRZ1QIjmzywRt0SyhQCYmnkhlhH20brrO1
+	 fqpozhAmHnOEiY3BuNOV0faAHbD/UZGzyrYbp1fj3Ol8RyAlJF82rXFBjyHP9CCEYlw2h3DrzRYd
+	 xIbmCmPmY+u+ZqS8HsJMvSVmIg3kyDMOnVItT/wPkJV/UCDokaiec2smZqSnHRo4syiCw7cf5B30
+	 M2TyzQeQBT6/YlgVvZbjpNBR+lZ+c/Tn0ozZKT4zbHS89FOkWFDxvTq4Jif6S+AaABOFlNL60Rc+
+	 C6mbxQv/u9SAbjQ9s+j21rxFZWCfS+zLTUIDKOolWaMeV62Kt5Y2VndykooL30WmVhpyR/VgaLSZ
+	 KdHfiSQyobyE1w+oUzDLK25KbwpazsUbSpaj2YI1F8UsGypudJJhV6YxLTHuGGgeGK4ceuJPQ6x6
+	 E/F6PwqukyZP1jhNg=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Jingyi Sun <1045704958@qq.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ata: libata-transport: avoid 32-bit overflow in ata_show_ering()
+Date: Mon, 14 Dec 2026 21:13:15 +0800
+X-OQ-MSGID: <20261214131315.697-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,129 +80,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-arm64-hwbp-stepover-v1-2-2f2edb5d42d7@chroniton.ai>
-References: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
-In-Reply-To: <20261214-arm64-hwbp-stepover-v1-0-2f2edb5d42d7@chroniton.ai>
-To: Oleg Nesterov <oleg@redhat.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ada Couprie Diaz <ada.coupriediaz@arm.com>, 
- Robert O'Callahan <robert@ocallahan.org>, Yichao Yu <yyc1992@gmail.com>, 
- =?utf-8?q?=E6=AF=9B=E5=87=A1?= <tybb1992@gmail.com>, 
- Keno Fischer <keno@chroniton.ai>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797253992; l=3686;
- i=keno@chroniton.ai; s=20261214; h=from:subject:message-id;
- bh=kzfHQTkZlBCIrU8X9cF62U94zkbxAWmMxbnJxCtWWbw=;
- b=lnByUlcXdnIpcdqb/Yge+0C+idCTPhoTu2BZH2z5vz+Wz0nRoz8BQdxqp6yEWwDbgRV2sb/il
- XbVwKU9I38RDB8+cO9t7NiQ1CVBrjQ297kYEPfIRhe+Cw+E7klWw2Pk
-X-Developer-Key: i=keno@chroniton.ai; a=ed25519;
- pk=KjEiwaNJgeWLS1gEXqQYLmnszRyj3qni2eUBY9tlSNo=
-X-Endpoint-Received: by B4 Relay for keno@chroniton.ai/20261214 with
- auth_id=1871
-X-Original-From: Keno Fischer <keno@chroniton.ai>
-Reply-To: keno@chroniton.ai
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Keno Fischer <keno@chroniton.ai>
+In ata_show_ering(), rem is a u32 remainder in [0, HZ - 1] and
+NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
+32 bits, rem * NSEC_PER_SEC overflows 32-bit arithmetic for every
+rem >= 5 (95% of timestamps at HZ=100, 98% at HZ=250, and 99.5% at
+HZ=1000) before dividing by HZ.
 
-Several places in the kernel assume that TIF_SINGLESTEP means a ptrace
-singlestep. However, this is not true. The perf subsystem single-steps
-over instructions that triggered break- and watchpoints. The result
-is unexpected behavior.
-For example, a perf breakpoint on an svc instruction would trigger
-an unexpected ptrace stop (for traced children) or potentially
-kill the process with an unhandled SIGTRAP (for untraced children).
-Guard the appropriate conditions to only trigger when the single
-stepping is done for ptrace reasons.
+For example, at HZ=100 with rem=50 (0.500000000 s), the wrapped value
+prints 027553597 instead of 500000000.
 
-Fixes: ac2081cdc4d9 ("arm64: ptrace: Consistently use pseudo-singlestep exceptions")
+Widen rem to u64, use div_u64(), and update the format specifier to
+"[%5llu.%09llu]" so the sub-second nanosecond field is computed and
+printed accurately on 32-bit architectures.
+
+Fixes: f3f99d37e668 ("ata: fix "ering" sysfs time printing")
 Cc: stable@vger.kernel.org
-Signed-off-by: Keno Fischer <keno@chroniton.ai>
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- arch/arm64/include/asm/debug-monitors.h |  6 ++++++
- arch/arm64/kernel/hw_breakpoint.c       | 12 ++++++++++++
- arch/arm64/kernel/ptrace.c              |  2 +-
- arch/arm64/kernel/signal.c              |  4 +++-
- 4 files changed, 22 insertions(+), 2 deletions(-)
+Changes in v2:
+- Change format specifier to "[%5llu.%09llu]" and drop the
+  (unsigned long) cast as suggested by Damien Le Moal.
 
-diff --git a/arch/arm64/include/asm/debug-monitors.h b/arch/arm64/include/asm/debug-monitors.h
-index 8d5f92418838..64c6a1d4f20c 100644
---- a/arch/arm64/include/asm/debug-monitors.h
-+++ b/arch/arm64/include/asm/debug-monitors.h
-@@ -79,11 +79,17 @@ void kernel_fastforward_single_step(struct pt_regs *regs);
- 
- #ifdef CONFIG_HAVE_HW_BREAKPOINT
- bool try_step_suspended_breakpoints(struct pt_regs *regs);
-+bool hw_breakpoint_step_only(struct task_struct *tsk);
- #else
- static inline bool try_step_suspended_breakpoints(struct pt_regs *regs)
- {
- 	return false;
- }
-+
-+static inline bool hw_breakpoint_step_only(struct task_struct *tsk)
-+{
-+	return false;
-+}
- #endif
- 
- bool try_handle_aarch32_break(struct pt_regs *regs);
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index 32b38967433e..6b4891efd8f3 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -926,6 +926,18 @@ bool try_step_suspended_breakpoints(struct pt_regs *regs)
- }
- NOKPROBE_SYMBOL(try_step_suspended_breakpoints);
- 
-+/*
-+ * Is @tsk single-stepping only to step over a breakpoint or watchpoint that
-+ * do_breakpoint() or do_watchpoint() suspended?
-+ */
-+bool hw_breakpoint_step_only(struct task_struct *tsk)
-+{
-+	struct debug_info *debug_info = &tsk->thread.debug;
-+
-+	return (debug_info->bps_disabled || debug_info->wps_disabled) &&
-+	       !debug_info->suspended_step;
-+}
-+
- /*
-  * Context-switcher for restoring suspended CPU-bound breakpoints.
-  *
-diff --git a/arch/arm64/kernel/ptrace.c b/arch/arm64/kernel/ptrace.c
-index 673db7aa0141..5951b87ec19e 100644
---- a/arch/arm64/kernel/ptrace.c
-+++ b/arch/arm64/kernel/ptrace.c
-@@ -2494,7 +2494,7 @@ void syscall_trace_exit(struct pt_regs *regs)
- 	if (flags & _TIF_SYSCALL_TRACEPOINT)
- 		trace_sys_exit(regs, syscall_get_return_value(current, regs));
- 
--	if (flags & _TIF_SINGLESTEP)
-+	if ((flags & _TIF_SINGLESTEP) && !hw_breakpoint_step_only(current))
- 		report_syscall_exit_step(regs);
- 	else if (flags & _TIF_SYSCALL_TRACE)
- 		report_syscall_exit(regs);
-diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-index 80398ac83c3b..b8f736cb39d1 100644
---- a/arch/arm64/kernel/signal.c
-+++ b/arch/arm64/kernel/signal.c
-@@ -1597,7 +1597,9 @@ static void handle_signal(struct ksignal *ksig, struct pt_regs *regs)
- 	ret |= !valid_user_regs(&regs->user_regs, current);
- 
- 	/* Step into the signal handler if we are stepping */
--	signal_setup_done(ret, ksig, test_thread_flag(TIF_SINGLESTEP));
-+	signal_setup_done(ret, ksig,
-+			  test_thread_flag(TIF_SINGLESTEP) &&
-+			  !hw_breakpoint_step_only(current));
- }
- 
- /*
+ drivers/ata/libata-transport.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/ata/libata-transport.c b/drivers/ata/libata-transport.c
+index 95862dc34419..368d98ce5be1 100644
+--- a/drivers/ata/libata-transport.c
++++ b/drivers/ata/libata-transport.c
+@@ -393,8 +393,8 @@ static int ata_show_ering(struct ata_ering_entry *ent, void *void_arg)
+ 
+ 	seconds = div_u64_rem(ent->timestamp, HZ, &rem);
+ 	arg->written += sprintf(arg->buf + arg->written,
+-				"[%5llu.%09lu]", seconds,
+-				rem * NSEC_PER_SEC / HZ);
++				"[%5llu.%09llu]", seconds,
++				div_u64((u64)rem * NSEC_PER_SEC, HZ));
+ 	arg->written += get_ata_err_names(ent->err_mask,
+ 					  arg->buf + arg->written);
+ 	return 0;
 -- 
-2.53.0
-
+2.43.0
 
