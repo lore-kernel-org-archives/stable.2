@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249608;
-	b=fg44Ou8X3kKhB2UV7t1iADRzuCKvmhu9fHGEwyS0oPOu89xP5osH4UuF7a2J3gzHyz0T
-	 d3s13zvDQhnPyaX45fT1hj9v4bz+UuI1soviFkzhIowkeIaV+r6l56IRjGt7eHJSlFcVV
-	 m+YkkQPhbQEuDfLrUb+2iEgIbw1X52ODp1Af0nETCueyfDI/XhXL6tHRQC2czyhJ3Qt6w
-	 Rxs0LNeoF1CiP6icgmJ+bim062Yo4gMmcsGAhBx2plKby/B8kP/NcomFAcGOa23HpM+m2
-	 iFb0AFysNgN02/V3hu9FNRJD53rgxIeus6Lighb8350AKigRjNy5OJTu/JqRVtkU3CA==
+	t=1797249687;
+	b=nr0GIinXXjQ/LBypQv2yMOCFjAWJWUrl1I/2bjxub4EH6Bh1VAbReH+fre2NU9via/6o
+	 7he5QQK0owxK3fk2XvQCZsXuSWb8g3KKAD9zpB/APCOBiJMqxC5gyDj3aQ1ZDpKNB9n6l
+	 8UgHQ2CIiz63YL66RAc1GzOKzL2Lfrf7TTW1SorY6sHemOYep+LLaQ4Sh5+nwLuhgQbsF
+	 ZhGhuy1+A/hEOrMXELPxINkEgT+++SX13aM5IylPn2lBBLv4159XHqVaz1pzDafYOoiA1
+	 w/LA67QduRNYF9C0VAv2U5ogF1aBB1Gt9Rcfz+5ZnWHJlvCchKzWvXFA2FNdHFHZU1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=c0hAX+ItKQW5PuZgBK1+Ihol24ENE2P32F+B2n7Nk38=;
-	b=HB/4QYO9OCWcxW7oZh0aMHsDGqeTFw9GHsI6mZtM6Pkx5fl5BeNl6v34Uj+9A7x4UmsN
-	 h4pEz6MYex7fqphyCQePJCoUcSVJ8c0RMjYXmEA8MdL7hvISXkHiMphKbvrH/nIXXXyAJ
-	 lhMOwE5xY9IJLVZHzJlNbtt/derHTXgWsb+w2DM8OyvO2gPOgkgxQVXBcldVXLvMKi3LK
-	 ltIZFtodYYb6B2poJiNUTBlL8vAWV1oXJuZANDJSU7VO73Q20hB4GYB0q1jtA2DhAk8L6
-	 u/mhbfgNQ3yeA7G/FqBmM6kHj5NV3jdJcZTTu8NBcdIGAwy6EYZNC2lwSRZdOF3OHuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249687;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=mVFxd1AuthozrXj0PrhP65Sx6UUVAHbTfBS96yOBtm0=;
+	b=WE5PIXm6fJSTWNkpdTN8LdUe+/PXd/o/KUcoy4sIVbiTJOV3trWhO239ExlB/dFoS+o7
+	 nvizuDqvyqmaYWiDHOmg4CVbSQHyl9r70PeK0yatuWD3tgGAD8sep7SHN/Deatb+/1/5S
+	 6bNYw7gw2Xm6fSkWA00HHaG7ZJk5GcfryYiqnmoX6VtHvQ09yfFJ69I1a7R7I95bSktjI
+	 ouayxkxtJJC/q2jFb8S3Ic0POgUVogHHtoIk+iHJNB785+L+CLYp8U/4KxkA1KJoeN4GR
+	 ELKC2knpSasTGia+1nbYoM7cojm9qjltUGfhvSfkWVBmLlpzu4THSgUC8+vVa8ETGJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUb4/yr8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UKQ2WSmf;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BE3606A336;
-	Mon, 14 Dec 2026 12:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696A5606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 12:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUb4/yr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3E5B1F01563;
-	Mon, 14 Dec 2026 12:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249607;
-	bh=c0hAX+ItKQW5PuZgBK1+Ihol24ENE2P32F+B2n7Nk38=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=UUb4/yr8VDh2DdSAX6rt6fd3znahHUaBJ0cZYLcb4o3qkIAUn4/Od8Mfj5bgRreSa
-	 P0+VkpnforQComXFKqGIZHp7jD/fIEi+LfQuTHZf6Qoe59e9FcUZcXpZYqSHs0biyN
-	 9/Tp/GGiWaq3cMtu+RfzVqcuuf9LLjKcqi0o+qubLz8rzyqEx6N2fcmjmUwR3IrSmN
-	 P6UMsrBkb3HhpPnht2X4uo+ebpD62QT+t1Arvd9imxnpvPeLiLNbvmyMt5LEuyfvmN
-	 Jv1PjPWPbO/jFYrQ8mF7UTtiL4444O+2pyz5DEKy8ewbFEg2mVpv///HnZMf1w1DlM
-	 gWk9juewBhIMg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B173808236;
-	Mon, 14 Dec 2026 12:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UKQ2WSmf
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5F8104E4199B;
+	Mon, 14 Dec 2026 12:01:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1B37560223;
+	Mon, 14 Dec 2026 12:01:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8FB3311ED037D;
+	Mon, 14 Dec 2026 13:01:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797249679; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=mVFxd1AuthozrXj0PrhP65Sx6UUVAHbTfBS96yOBtm0=;
+	b=UKQ2WSmfjy8B4DjbbbNESolfqVBOcQTfJz1Vp6WTEkyhNizAKwUVWWwXIZhwmh4P31pNsy
+	nATzOh1dKzu2eN7wl8+eMqI1VBMT+NH2cusZyfGMNnBdnL5TyR1TCpeC/bBdO/CmkeGG5t
+	csL9XDYkOkmvi+sEMuw9G+NGEEw4xkebwT3b/ICgO1+BtWIiyfj3YhK5Zuu7vBY1AnVWhk
+	L9lg9XPmiZCsarOJALNAZwbpNhsCZb5ohVyfM5Wp+Olsm27rmQt0GZnYywt2VWmrH6E4cO
+	5+qXUEv8hKpANbjwQsWXNVUop2O9M+WEc7mA0Or2UALxa47wHFFxMIRifYJCBA==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Julien Chauveau <chauveau.julien@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
+References: <20261105-drm-ite-it66121-fix-reset-v2-1-02039d66af29@bootlin.com>
+Subject: Re: [PATCH v2] drm/bridge: ite-it66121: fix silent probe
+ regression due to reset timing
+Message-Id: <179724967233.103646.17187286516430141972.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:01:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,45 +81,32 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 1/2] can: gw: reject frame format changes in UID
- updates
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179724960640.2874686.11372505102645840963.git-patchwork-notify@kernel.org>
-Date: Mon, 14 Dec 2026 12:00:06 +0000
-References: <20261211183209.55813-2-mkl@pengutronix.de>
-In-Reply-To: <20261211183209.55813-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, dennylin0707@gmail.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
 
-This series was applied to netdev/net.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
-
-On Fri, 11 Dec 2026 19:28:34 +0100 you wrote:
-> From: Hungyu Lin <dennylin0707@gmail.com>
+On Thu, 05 Nov 2026 09:52:46 +0100, Luca Ceresoli wrote:
+> Commit e02b5262fd28 ("drm/bridge: it66121: acquire reset GPIO in probe")
+> rightfully added code to make the reset pin really work instead of being a
+> no-op, but that change introduced a regression making probe fail most of
+> the times, at least on some hardware.
 > 
-> UID updates replace only the modification rules of an existing gateway
-> job. The job keeps its original flags and hop limit, while cgw_parse_attr()
-> selects modification functions using the flags supplied with the update.
-> A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
-> operations on a Classical CAN job.
+> On a BeagleBone Black rev.D the IT66122 silently fails probing >90% of the
+> times. This is because:
 > 
 > [...]
 
-Here is the summary with links:
-  - [net,1/2] can: gw: reject frame format changes in UID updates
-    https://git.kernel.org/netdev/net/c/0fba90969c68
-  - [net,2/2] can: j1939: fix "struct j1939_ecu" refcount leak
-    https://git.kernel.org/netdev/net/c/9b66149381eb
+Applied, thanks!
 
-You are awesome, thank you!
+[1/1] drm/bridge: ite-it66121: fix silent probe regression due to reset timing
+      commit: 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135
+
+Best regards,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
 
