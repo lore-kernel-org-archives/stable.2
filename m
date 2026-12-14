@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239922;
-	b=ai2C5x2k2DXQgIUIEwWzwjvpW6tchlTgfSu2etedsfOIVrShR1EVCN7NXzyjGOnOJEp5
-	 AYNf/1X+/N30NXWJyeBkjFwnqyE+KufsIuSLUfPLgsig5BsRKTsLJicZHEiHng5bebGOn
-	 d5YTTzfYcQ8/KV9jwQVVQEO4+FvXogCiG1GfcipghzET87DEnrWqP7CWuv/0yy5q0POVg
-	 2PUoMvlwN1M25ET2zE3IBf6h9yO3xy0h/+9lZ3Rvrx7hMDMOLhpnLE12sIJZWbygwY2aD
-	 rInPSVlYFu/jIOz+n2g8Ewib56NTxlY2ndibOn6j6NP4m1dq8aAMBRARQVFfcAGbgvA==
+	t=1797239930;
+	b=gOyAKNV5x4fOtsqgoIJjj8jde3NnFQXqcQRagiUjT+zV5t5gd/z9J/gNs2pJcnEjLNUW
+	 YeQkRCiEPbQMr3m/xM8jrjUFp2CNuy8MBQlLNnN+AL1SeYhCzjNU9llYQ4hSIaUGQTgV/
+	 zPPESRCXR7l6WT+okjUm36E7yIgS2v0Kb+C/lIJ3ke+sqZI1GMS3JmheXh9vNjjna6kfg
+	 qavHMGEkBlJ/SxBEj27yF8ClBACXCa3/NzHk6PQWcWKQXoX3nxMMvcZvMI1LXoSkvrtSj
+	 kWvEOznx36kgdLPhLaf8ZdAYmHx6ZiM1noPA/R4euNX2LnDPGRmhh+coYWl7Vbc9VKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239922;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-	b=4awE3Ydew22IuNaA5SWPDqYLkcEHw5mRBMK1CLtoB2cSAxptp+HUZ2jdPUJefpuoE5QE
-	 CiTrJaELxi9toHk37CBpkT+t75gwmwDvp0DLZKBAspz5f0X7czekVlZYfLnLUHdQF3gde
-	 12tQe/fT/Uz+DGAXi/0Yi0sAQtqmHilkoX3C+/iJUOAZlM7JSUSOPseYOwoqmbBRtK6w4
-	 Wt/ur1t70t2fxhQ87vSr9OT+bwQwlfBDlWCW7Swc7rbKz5yIhYNiqGhS4sw3r1Ly84Ezx
-	 i6EQ0nNl34dceMnvcoZStrxbAOC4VVwfNgkdUPYfj6iY1i1tmNuXlAcl9ikAOD3d2HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239930;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=vwtRuLaB3+lZ47EkOsoMS3nrd/6Bf3Wro9H3sXjtzmY=;
+	b=gO42fyO2/iZNPSTKDsHVhaopbCjwqx9hLW6tIKK8vZfas+Rr28oA6SK8QGbJTYm+inNl
+	 3D0x0JvAztZfTFC7u5FsB69Tcvm/yuCzt6dXCQzU6/LOPeeIQrpAnYc69aiJCWan09P/m
+	 q5yd9jJhlEd3xx+bLPpWPo4ZknGHkp2tM6P+hjfgkUQ8Xw+FCdmtC3QjEh9ne5TIFqQWs
+	 A6DQrTbZNCr980GKsCZ0trrlOz5QXA0rUcwjwCp7DZkUFjS9ngDZSrJV2dnQp/Azx8mjJ
+	 MeXdYRak0SLSR669/uqjIMWiwhpUIIFoNnlWB8Q9UfW7qkO505l3Gd0RpF/J0tK1m9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L1LuXug+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="HicB1G/M";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="e6X6/PKW";
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6624D606D18B
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6624D606D18B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D2D606D18B;
+	Mon, 14 Dec 2026 09:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D2D606D18B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L1LuXug+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HicB1G/M
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V8UH115298
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=; b=L1LuXug+f8nAHcDJ
-	wuS0qy8jHgOsOVrz2ch0zb1yge6Ap+mOsQe5DhKjdujB3JYsktIadIFg6tv7gRNV
-	pgIYSbWrrWyLLcjD9mU5J3ry6lLlp3IM1IdIzay+NK3eAAO8js/6lw2cFOX6F0Ii
-	r/FUjiNSBFm1F2VEF1tOSUJ/GrIK715q0WK7XtN7zK9RZHSpIz9IVNTkvcigzqcW
-	9TKBWXJoInPMV6zVodSC3TJiP8LAso9qNWi7jT+Xi6hihTbGgIFyCnV/tFOYs95E
-	CJyhMp+kvRdexAiHCRHFhMj6jrkzwMSw8ezgteohVXwzsJPo4CXHxAzh9wH+q+O0
-	NstWUg==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vshffd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55ece5baa1eso4915591cf.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 01:18:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797239920; x=1797844720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-        b=HicB1G/MIJm25b2ABV+972ZvZ5x114NDx8B2HjboTta7A3xoNJXQbNaovDIQky6lDr
-         ant1bcEhyAh5peGei0o0ci42BQeMxwrq3UZKV05nn40KlatHtmugcU+CdNaHMzvCoAlC
-         xazIYxE+NH/4oBxB7g4f+eEUYHd/2IuXZtAIevKmvi/ohNvgsPrWs8MqjVm+CNkVEkfo
-         7w8BbRUWNJqLHmsU9CDwBb+qgn9QWiC1EZTgQRYUufZVMOTEXgxBE1M4YJI5L52uPJc2
-         feKGP5Q1zq9C3/zqQAe+4osLdD+Gjdgun2mze4ZVquRIhiui8o/LZA1lifTPYLD9p12R
-         T9PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239920; x=1797844720;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i1bNukOXTzevLwsaiktabuCYoRQ+F1V88fWzM1zpedc=;
-        b=oBZLbqW99qApXsmiZLX4L+3AAIqNkvZIoCGGwFAY5MPsvHZOvsTDZ89oRd9Fea8NlZ
-         UrOb1C5+1QR5xBCaG/YqqfZi/LV+a28P28MQWrlH7A1/fw/+wHXX5FWSocYspwNc5cdb
-         tUg9CVyYoe16FDzjm8YWRJCuenweyJdtYA4ZqUcVMvjJXa9sz4LBuFaaJdhxBBrv/yWA
-         VmqCU8asahPYwtXazQQduumd50YZKnt2ADqxMSPRh+do7dpdALF6n1gYpTLEmjxo4dVu
-         GR29zNrxfKu84E6BGP89VPOQspvCcpVJMFMxua8A5/VM4PzGp8HP4Ba1KrSjh5CiKO7o
-         viTA==
-X-Forwarded-Encrypted: i=1; AL+hErFH3mq71v3Ue54WRK6jeIvJHt0SFOpx85x1Pjkjg/plAEmxcUtN2+aanYbNKYgUHhJRO+HFzuU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dOFslg8d5nQ/mzFY8DQO4NjARdhtIPmabZU7d4v6K5kCromas
-	B1PhokL8Ir2KlafFqbUlNrYElVGcwTcj5dXlWBuDW90+TjK61CpZxHYmOczAgHfLEy9XFbGAe3/
-	fBJbCmkN/0HvXFb4OBWblaQWJk3FwkUVFeiLRo5QpFI28ofJIO9qrMHqV1aE=
-X-Gm-Gg: AZFdTZcjb0kgUyBjoXW4C00FcRndNA9Cp8UCvzzEud2sHJ+Axdlvmal4KuTuqvNnaB+
-	kyWZpp++Umx5XGTjN8cH6CCE+EZxnmC0sN3Bb7Jq2gZADKVq/6WtE1fZ2bICHTzMdJBWo5u2++N
-	JliXe+4R1cgv6bj2cbD64/aKwxt8R8HxVsfZd+rJT6RmOY/O/A68dTlwY745UAzM/YTpnO0y6yR
-	0Mx7mDiaXFt3ZPeHguL2FO+xUfrFj4Z94jUPIgXMY3GmPeF6VFI+eC7kr5snbodh7nuyGEp7h/r
-	V9mVy8SeEGzTj+Wrna0M2Ran2cUEtIdye1fZOhGA3H/NT53ILTWHjAOnZJttXMCISj3boFjTsUS
-	3iI4d3OYsebdVdTqprYfCd9EfJQIr7pYJ0+jIYSHVqBM0lEg+Eu6je95vwhv8IiWL7xsbviA=
-X-Received: by 2002:a05:622a:8082:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-55eadc4a210mr108329391cf.3.1797239919655;
-        Mon, 14 Dec 2026 01:18:39 -0800 (PST)
-X-Received: by 2002:a05:622a:8082:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-55eadc4a210mr108329111cf.3.1797239919196;
-        Mon, 14 Dec 2026 01:18:39 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56017b6d35sm159064366b.52.2026.12.14.01.18.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:18:38 -0800 (PST)
-Message-ID: <96bcc996-e43f-463e-a8fd-b99121bafba4@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 10:18:36 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=e6X6/PKW
+Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 65ABFC59;
+	Mon, 14 Dec 2026 10:15:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797239753;
+	bh=fMn89/XusJfaa2lD4fISVD8lqF4Gb+/2uqbakvynauQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=e6X6/PKWoiuL3iWy5hrtEca5HW3zAC//x1zQ+NY7JczeQuKhTZ/O4ILFqVowEbp+R
+	 72/6KgglgzjgJM6mzVR6NDNz1saBpKCGl7vUf+KYdiIf7Ur96epYfSKMcikSOA2zhf
+	 kWtrryv8dH8aZNQ+QkNypM0buctuPRGUkaPLH2+4=
+Message-ID: <d8fe4bc970be4d819fa6b7c06ed95049@killaraus.ideasonboard.com>
+From: laurent.pinchart@ideasonboard.com
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ dri-devel@lists.freedesktop.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
+Date: Mon, 14 Dec 2026 18:18:24 +0900
+In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+References:  <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,72 +68,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sdm845-oneplus: Enlarge CDSP memory
- region to 9 MiB
-To: david@ixit.cz, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Casey Connolly <casey.connolly@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        phone-devel@vger.kernel.org, stable@vger.kernel.org
-References: <20261213-oneplus-cdsp-mem-v1-1-c386559e11a0@ixit.cz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261213-oneplus-cdsp-mem-v1-1-c386559e11a0@ixit.cz>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfXyODQjGLqFGWM
- MiITskIRrjj3WlNjI5pJvsSELcRNs79P9tzfNZfCuJLFbYcTcvs5hGwAIQSrWMWGaWb7f8HsPQH
- IOXBv7isKJZwxz6yY9yB8kTu8K3lwsk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNiBTYWx0ZWRfX6xfUVe7vzT0o
- fGCgil+X6MdB4qvA7/F0DochSCVyLShvxUu/3DX07Ua94Kiri506T6j2SKqdLwhFz6ldANg60AE
- LrlkkZJneEDhZZHsvbW5AmYC/E8VpYy2on7gUBSq7PDWRXXU0VtjmrD3XC/EjZ2t0ogk+cwuEi/
- T7Uz8J2RhyZcf5iUws2fkuMnQjTrRBlS5asOayQPY7gkZ3Isq2/nL8mBom05z8XJNZCc7KG5xYW
- Ho/elLR+E7peIWmP4oWHN52nVDgB+CcaPNy2oTwljusrtFoktHUlVEOISPt6Hd6BRj+PKVhFAuQ
- wQSExFkzflCBjuLErXgLOrM3fJmj7gR8dR7QUZK1MDS7t9I1apfW+rIPPhigyiBxo0tLcLgyFGd
- bV02HxQRtsgYro4H9pqFcMWUo3kDikprbP31dRkYLFh/9PHpuZYx88WkeVXClXUMg7pJVvrU0kz
- e7OWYnuiNsJ9nnm/UxA==
-X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fb470 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=2i8-H42JEvHh9WZyvNoA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: fqlCBFW_1Z0L4ZEs_RLCWltlW5Vajy4U
-X-Proofpoint-GUID: fqlCBFW_1Z0L4ZEs_RLCWltlW5Vajy4U
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140036
 
-On 12/13/26 9:36 PM, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
-> 
-> The OnePlus 6/6T CDSP firmware (cdsp.mbn) has LOAD segments spanning
-> 0x95d00000..0x96600000 (9 MiB), which exceeds the 8 MiB cdsp_mem region
-> inherited from sdm845.dtsi and causes CDSP boot to fail with:
-> 
->   qcom_q6v5_pas remoteproc-cdsp: segment outside memory range
->   remoteproc remoteproc1: can't start rproc cdsp: -22
-> 
-> Override cdsp_mem to 9 MiB (0x95d00000..0x96600000) and shift the
-> following mba_region (0x96600000), slpi_mem (0x96800000), and spss_mem
-> (0x97c00000) regions by 1 MiB to match the downstream OnePlus 6/6T
-> reserved-memory layout.
-> 
-> Fixes: 288ef8a42612 ("arm64: dts: sdm845: add oneplus6/6t devices")
+Hello,
+
+This is an automated reply.
+
+You have sent a patch or bug report that appears to have been generated
+by an LLM. The commit message, code and/or problem description show
+little to no real understanding of the issue and changes being proposed,
+and lacks adequate testing on real hardware.
+
+Such patches or reports require a large amount of work to handle. They
+rely on maintainers to propose - and often even implement - a proper
+design. The probability that the author will learn from the experience
+to improve their future contributions is close to zero.
+
+As a result, to make good use of maintainer time and keep the kernel
+development process sustainable, your contribution has been rejected.
+
+If you believe the change you proposed is important, take time to study
+the problem, learn, and develop a solution without AI assistance.
+Answering this e-mail or generating a new version of a patch by feeding
+this reply to an LLM will only result in your e-mails being ignored.
+
+Please note that if your patch attempted to address an important
+problem, maintainers or other contributors can submit and merge a
+similar or entirely different fix without crediting you.
+
+Your contributions to the Linux kernel will be welcome if you genuinely
+desire to invest your time and learn. If you however persist wasting
+maintainer and reviewer time, your e-mail address will be added to my
+block list.
+
+Thank you,
+
+Laurent's mail bot
+
+On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wro=
+te:
+> snd_soc_register_card() overwrites the DP device's driver data with the
+> snd_soc_card while it exposes the ALSA control and PCM devices, so the
+> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
+> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
+> wrong object while the card is being registered.
+>=20
+> Store the dpsub backpointer in the card's private data and read it back
+> from component->card and rtd->card in the callbacks instead.
+>=20
+> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
+>=20
+> Compile-tested (default and W=3D1) with the patch on v7.3
+> (c03c1a14507d), with the required ASoC and clock options enabled; no
+> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
+> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
+> shared test kernel cannot link the module, and reaching
+> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
+> DMA.  checkpatch --strict is clean.
+>=20
+>  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c b/drivers/gpu/drm/xlnx/=
+zynqmp_dp_audio.c
+> index 1a46a046103f..afc5c6801bf1 100644
+> --- a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> +++ b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
+> @@ -31,6 +31,7 @@
+> =20
+>  struct zynqmp_dpsub_audio {
+>  	void __iomem *base;
+> +	struct zynqmp_dpsub *dpsub;
+> =20
+>  	struct snd_soc_card card;
+> =20
+> @@ -102,9 +103,8 @@ static int dp_dai_hw_params(struct snd_pcm_substream *s=
+ubstream,
+>  			    struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+>  	int ret;
+>  	u32 sample_rate;
+>  	struct snd_aes_iec958 iec =3D { 0 };
+> @@ -194,9 +194,8 @@ static int dp_dai_hw_free(struct snd_pcm_substream *sub=
+stream,
+>  			  struct snd_soc_dai *socdai)
+>  {
+>  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
+> -	struct zynqmp_dpsub *dpsub =3D
+> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
+> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -262,8 +261,8 @@ static const struct snd_kcontrol_new zynqmp_dp_snd_cont=
+rols[] =3D {
+>  static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
+>  				       unsigned int reg)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	return audio->volumes[reg];
+>  }
+> @@ -271,8 +270,8 @@ static unsigned int zynqmp_dp_dai_read(struct snd_soc_c=
+omponent *component,
+>  static int zynqmp_dp_dai_write(struct snd_soc_component *component,
+>  			       unsigned int reg, unsigned int val)
+>  {
+> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
+> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
+> +	struct zynqmp_dpsub_audio *audio =3D
+> +		snd_soc_card_get_drvdata(component->card);
+> =20
+>  	guard(mutex)(&audio->enable_lock);
+> =20
+> @@ -313,6 +312,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  		return -ENOMEM;
+> =20
+>  	dpsub->audio =3D audio;
+> +	audio->dpsub =3D dpsub;
+> =20
+>  	mutex_init(&audio->enable_lock);
+> =20
+> @@ -414,6 +414,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
+>  	 * HACK: devm_snd_soc_register_card() overwrites current drvdata
+>  	 * so we need to hack it back.
+>  	 */
+> +	snd_soc_card_set_drvdata(card, audio);
+>  	dev_data =3D dev_get_drvdata(dev);
+>  	ret =3D devm_snd_soc_register_card(dev, card);
+>  	dev_set_drvdata(dev, dev_data);
