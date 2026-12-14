@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236599;
-	b=IPAAN/YuV6IHsJxCM15WpHYQluDPFiYycRxHAFcu2LVcxXmKKq9CxBTu2dvwRq62qYf0
-	 TfDeSKJI6fTqKl3LBC0NqoNDqCZ8o6YB0ki9uHTc1IuEqZ/5Gqz44zShtArkozBDFjyyd
-	 oRv/vzij6/HMMl9+JGkAgn3G80rj84FNaA29zNeegf3JSLYeSRRk/L/Y/DncDXwQsMkgw
-	 cew8oYdyhsy9kNnpSNU33r6KjR9UEsVMZcSccEQEuFl7G9KnTrphmce8LOXRki3oa2jaL
-	 xwdQpezfsxjstvbltdQ4DX3n2FV6h72cABMJI2jYj1U37npJiQbdQGX/VShPIHigwjQ==
+	t=1797236611;
+	b=nTsiLZ0HILK6g8psrWywyF3PXvO2ihuRVSlnj3Vma+Yfsr0pKqVG2rgeVcOGDWDkK4HM
+	 bvGQnd/pu05Ph13P49RtAQVm/Uc3TQ/9jOEZJ0B0nDbFEgqXfl0HMUH3z0lFytpKcBk7/
+	 d/82GFjvsBtoup0i6BZAeGXLG12Ljm5t2iI3LL+Ige3C/G51XEV+lHFPo9o0JoFpfBIBk
+	 hWXsglZTQkEFSnuy/XaidGbwmoR+/lcZTotLI+2gIGXYNOukP//OeHm/uj1U8ZsVjsVYc
+	 PHbC6BjONCqOdn6t9uLDiT/ZjHDNoXFu3MyjwkXxMcoIfLwosAXQkBnm+uSsmmzS6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236611;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=snPGZkv6eqhJjeY9r5u6bnxOPZEIrQp0e8u/UYijl10=;
-	b=sl4CXzHPDepE8RsAz/BTZ8+JdnudinFYiqFtNV96gy3Qo6W7YIQtNQN2dwWHSOJ8wE9n
-	 OeWidxEgvOkr6a5Q3FJIrEs7qmckjOd3pMzBNDO0OgTOuVY1KThep8m25hjVKlPqCt3io
-	 rfYPYCKrHeolwhP5zlEpLKHuDhDtJDIuh/6H9z2HwdlKa/jXRtqJYMViO9tUbKktJdpqH
-	 tQtUv42fuvxf9a9LI/hosxDMuD7DI0ufcD3u0BN2akzcAX84oRW38dUMvllTMX4F8Wd0l
-	 YkxZ31TNESEcLik7igjRFY1wetKu0D7O9JfBUSvVOvHiyjv6SVG5lmlm+HYIYbJPXYQ==
+	bh=B4qN3ZXivGUz/AVWWIswyxDODpK7b6s7pY6tsqLLm8Y=;
+	b=4wOVENL/MgsqPIm5z3M8uHtlYe8/kItR4yOqaz8350RZww5N0tIjZsnx2908mGlk00Jd
+	 3I8VqMgOU4fG1Rblb//e2/4018ESuibeEZoqxWb9j5hUpWP6VjaYZ1kf2selOZSKHGdkW
+	 UVH++49FuxuNxTes+HnAO4WTcc4ndQQFMqOxXwIyR6BgoJ7xJr9+PjrUSS2r528tKjy+P
+	 3B03nNQVn6C57Ddq9cWZd0fIyC8NUSZS1CViEQeSQ5813f5g1Rg/fz92XIpEpkVcBLy2o
+	 OfrF3rIa5wW2ZJgNHSAVmLxb1hzhi4FPuRNq4md8igpfSnKq8MYhxzaEieN2pLDG16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dg6MhgYX;
-	arc=none smtp.remote-ip=115.124.28.77
-Received: from out28-77.mail.aliyun.com (out28-77.mail.aliyun.com [115.124.28.77])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="WW7J/uk8";
+	arc=none smtp.remote-ip=115.124.28.101
+Received: from out28-101.mail.aliyun.com (out28-101.mail.aliyun.com [115.124.28.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829CB606A32E;
-	Mon, 14 Dec 2026 08:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829CB606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F177606A6A9;
+	Mon, 14 Dec 2026 08:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F177606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dg6MhgYX
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WW7J/uk8
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797236593; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=snPGZkv6eqhJjeY9r5u6bnxOPZEIrQp0e8u/UYijl10=;
-	b=dg6MhgYXf9oB/+g8WWW9oK1JVgCB+5O98Q9RND+Kbtu3pknGhuS39YnliioPmFGgv5lMxpc6UlWV40Gt84DUsiMkcDIuHCr3o+ext6yBEnKqNFRoUnDMgR32ga+YgBjy2LQDbA/guGNjLV1kRSuOzw7gcvu4viPodEnmo6z0V+A=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07834268|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00367224-0.00318045-0.993147;FP=13794200097784546738|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNLEjjg_1797236592;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNLEjjg_1797236592 cluster:ay29)
+	t=1797236599; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=B4qN3ZXivGUz/AVWWIswyxDODpK7b6s7pY6tsqLLm8Y=;
+	b=WW7J/uk8lT15dr1RcjDV2u25P27uE9JRWohUZnW8AAbZq0Bfy1HET0g2jXKK5WhJqRLXj1XCibUXwtnA1i4DHUs6/9Rr8f5r8vLSmBA1zfRAOFK4qcpVd0JMLg9AmPcNYD3cgOjvRJ5WXWL5Yb2a89oDKu6ZfBup/XRGZNu6XUg=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.080122|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00857914-0.00195349-0.989467;FP=16507317679743952518|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kNWIF1d_1797236598;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kNWIF1d_1797236598 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:23:13 +0800
+          Mon, 14 Dec 2026 16:23:19 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Andreas Larsson <andreas@gaisler.com>,
-	linux-gpio@vger.kernel.org,
+To: Max Filippov <jcmvbkbc@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Michael Turquette <mturquette@linaro.org>,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] gpio: grgpio: compare the irqmap size with the number of entries used
-Date: Mon, 14 Dec 2026 16:23:11 +0800
-Message-ID: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+Subject: [PATCH] clk: cdce706: reject a divider rate that has no usable parent
+Date: Mon, 14 Dec 2026 16:23:18 +0800
+Message-ID: <20261214082318.3538175-1-guozh23@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,53 +66,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-grgpio_probe() reads the irqmap property and checks its length against the
-lines of the chip:
+cdce706_divider_determine_rate() searches the dividers that bring the PLL
+frequency into its supported range:
 
-	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
-	if (irqmap) {
-		if (size < gc->ngpio) {
+	unsigned long best_diff = rate;
+	unsigned long best_div = 0;
+	...
+	for (div = CDCE706_PLL_FREQ_MIN / rate; best_diff &&
+	     div <= CDCE706_PLL_FREQ_MAX / rate; ++div) {
+		...
+		if (diff < best_diff) {
+			best_diff = diff;
+			best_div = div;
+		}
+	}
 
-size is the length of the property in bytes, while ngpio counts entries,
-and each entry is 32 bit wide.  A property that holds at least one byte
-per line but fewer than four passes the check, and the loop that follows
-reads irqmap[i] for every line, past the end of the property.  The values
-read this way are used as interrupt indices.
+	div = best_div;
+	hwd->div = div;
+	...
+	req->rate = req->best_parent_rate / div;
 
-Compare the property length against the size the entries occupy.
+best_div is only written when the loop finds a candidate.  A rate above
+CDCE706_PLL_FREQ_MAX makes both bounds of the loop zero, so the loop makes
+no usable iteration, best_div stays zero, and the rate request divides by
+zero at the end.
 
-A userspace copy of the probe, given an eight-byte irqmap property for a
-chip with eight lines, is reported by AddressSanitizer:
+Return an error when no divider was found.
 
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 8-byte region
+A userspace copy of the function, asked for 400 MHz, is reported by UBSan:
 
-Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+  runtime error: division by zero
+
+A request for 1 MHz picks divider 100 and is unaffected.
+
+Fixes: 0c7665c35602 ("clk: TI CDCE706 clock synthesizer driver")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
- drivers/gpio/gpio-grgpio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/clk/clk-cdce706.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
-index e4fa84e22726..82d9c70fd563 100644
---- a/drivers/gpio/gpio-grgpio.c
-+++ b/drivers/gpio/gpio-grgpio.c
-@@ -387,10 +387,10 @@ static int grgpio_probe(struct platform_device *ofdev)
- 	 */
- 	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
- 	if (irqmap) {
--		if (size < gc->ngpio) {
-+		if (size < gc->ngpio * (int)sizeof(*irqmap)) {
- 			dev_err(dev,
- 				"irqmap shorter than ngpio (%d < %d)\n",
--				size, gc->ngpio);
-+				size, gc->ngpio * (int)sizeof(*irqmap));
- 			return -EINVAL;
+diff --git a/drivers/clk/clk-cdce706.c b/drivers/clk/clk-cdce706.c
+index 828125a8610b..b6c4b54f2426 100644
+--- a/drivers/clk/clk-cdce706.c
++++ b/drivers/clk/clk-cdce706.c
+@@ -343,6 +343,8 @@ static int cdce706_divider_determine_rate(struct clk_hw *hw,
  		}
  
+ 		div = best_div;
++		if (!div)
++			return -EINVAL;
+ 
+ 		dev_dbg(&hwd->dev_data->client->dev,
+ 			"%s, altering parent rate: %lu -> %lu\n",
 -- 
 2.50.1
 
