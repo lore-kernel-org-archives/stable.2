@@ -1,63 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278978;
-	b=WdDOQ6EcHX8vmldlV9YTwY82Osi7g0HnRt+1Oiv546L20nimaQbUc8dyfqQe7wFrlPRK
-	 nDCljmrDIF0o29yeTlcauHWCzfL0yc+ItPRsQOB0LFE9HpuWBZQMjdbEVkDJkGojd4V01
-	 oqqXsQjoCVFan156u4XWNu63tCZpkr2FG5T/3VKDs1YtrHiZ2u7Tpz4Oh3cvRcAuRTtWk
-	 zk45Wh8tVrCoWTchA9BaERkcwujseHl57m3S5ZwxN95mJutsQO6e4+lTURsLDHrwOn8PO
-	 rsOrYOoEhg0y209qMf4MVyMXv4R/pzMEGjarGA/KVGevx2pKKBR8EUpC/EmL7pEdIMw==
+	t=1797279264;
+	b=lF6npB/XPBQlusCyAOJrQI+SeivCXYLTL6YGEC8BZDsPBZPw5hHmmvUpQZDH8qfri4aI
+	 k3Y9pAlBJffx7YyZ86+kLjlYs8ujqY++AWzZdygP0yMtoyYF24gacbnPdo+oCnQZVVcA4
+	 iszGN4QR07NXyjsQ6IknuzHGReb3G40ttBE/G01UMngn81x5049NRcCHqMt7LWDjhSNIZ
+	 oWkc6/r809bsFaJpJD7TBR5MFQpso4wIwVjodAFnwbSz4nrNx32aEknBrCAOnbfxqL2JT
+	 Uq4U+cRoJgd/ihkZtHJwNYvjCoJGqtuHmlHKAZj/VIYQwlrLViKl0OaxQKc/lV8uzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278978;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dgxV6wXC5VozonxId7BGkIzke8LyUbyEWstqSTZbrUU=;
-	b=DdKfTfDGrpa4FVPmGgvcElFYHc1ZNLd8I07HuXV7ypc8/jiu8dTABFqxAlBmML58m4VN
-	 w2oklZxnq+NUWKTehQkvraU39ip2xwdGqR9IH8z8B9L9SJZXyR9xJE3hHAHdBAEtM2IYm
-	 JBySLKc5KetgcnWIxREAx8uFMMFBgInzveqapxV1Arg+bPaJ2cvKj/QaAHjOkcLV0Xj45
-	 fC6dhuS87J0vEluDDHgfcTcXqmUXptG0g4BI8cYbC95/kLQiAJZ9c2Lck9LLlW5Kb4tJz
-	 n6NJazfHNzY1t68VHsBxk4XioikVHxAD0t7CtCufmrvjUWgkSQe2G5o5YUxgUGdIgRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279264;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	b=cenUoNdCRqXc6g08ch7Ul+ITNUmY48kw6rc5mTOCA8UV0ITaIgPtropSt0lyJ3pM5c04
+	 RJhEn8iZU/+drayHs2SCifJ2padjBs/lYW8qnrS6iZxnRIdohOQHcQWUDlPV1WPCbBw7G
+	 rNDKdFH4l+JW1nV0axWOUyC0pILC2BkLBLOzojACtN4qCAfDRHNsoDWZgrOkkE89gZ/Tk
+	 9D6s1rtXExuq4ep7m9uulSaHzpOiuVe2s15Xo3XJvneICN9a/GHwfmQqiChHATV8cV/Uc
+	 ToEn3wX/yqGA/KXTTEdrZC5thkkgCtGkVG9CnIn9T0tbHLXRHyeiK/Ybfz5brZlk3Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SulSwZvj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C734606A327;
-	Mon, 14 Dec 2026 20:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA6606A31D;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SulSwZvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F211F01566;
-	Mon, 14 Dec 2026 20:09:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgBvn7vo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9421F00936;
+	Mon, 14 Dec 2026 20:14:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278978;
-	bh=dgxV6wXC5VozonxId7BGkIzke8LyUbyEWstqSTZbrUU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SulSwZvj/YSAKDaNUVBFzKJm6ut2D0Y1i7jS7xR4rRRnpx1HHH+B8IqBoaZs6Pf20
-	 pl90oM6oZlyoHr5qFeY0faZfLRn1kJ4PvUv19jsUq37UZ6886cDqFKi6v2v2P4PcvX
-	 eHuloBAvvLQ/OyiFldKhalTpHt3HjK+2WohcAHMb1DgTkv4Sbl3XQlrR7dDtWp0BxR
-	 etVSQg4idQ9YuPinMxskz3EJhFvIKS2+fTcM9rHf716T4uGa1MDm7itwgJReIUUKUu
-	 RTfKOQ3Kt2+p2+mcVSAq+MVcVgVm1kNKoNL/jDrRpYprZ0mFvWNvNfRTYWEosJN6ZE
-	 dlZWck50uZj9A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	SJ Park <sj@kernel.org>,
-	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@suse.cz>,
+	s=k20260515; t=1797279264;
+	bh=4JNv/fc1ZDrAmufg5wzgleXcODEt0el1He0fuaYnrJ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DgBvn7vo2T/tGEPrm4bEr3pJUGeVa7H5eq71QjqzHDWecj4xQhNLZrGhzlOZInRi2
+	 F4prs5lC/Y2UyauJytKtrkyW18hc+Gi3CBEEK0Qf405piBTPfgTHZzFfjzlQcjPPV9
+	 51j2q6vJXwcecCb+UG98WVPoZywO4lr+xfBdu7bdVcAsV0pMqdw2iQURS72LVBMzDa
+	 w/YzHqTrkQQ7o+AL71LocLzKIcrqij1bOqbWsC/EYgcOyqz232XVb80a74YAnxTDKm
+	 IEfhmNJ2Gb3NjYpDywqEmmSWsPYkgPcRw7mJ69qSQdi63IStNSfvGxPbwAfbkO7GCA
+	 nKALR8iFkJLCQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdCRC-0000000BNTb-2go2;
+	Mon, 14 Dec 2026 20:14:22 +0000
+Date: Mon, 14 Dec 2026 20:18:18 +0000
+Message-ID: <875wwvobud.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yanan Wang <wangyanan55@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-Date: Mon, 14 Dec 2026 15:09:17 -0500
-Message-ID: <2026-12-14-1-daily-reply-0016@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213220142.7760-1-sj@kernel.org>
-References: <20261213220142.7760-1-sj@kernel.org>
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+In-Reply-To: <ax_5V6wh9zQuTesm@gremlin>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+	<ax_5V6wh9zQuTesm@gremlin>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,16 +85,28 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: ljs@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, christoffer.dall@linaro.org, jintack.lim@linaro.org, leo.bras@arm.com, weilin.chang@arm.com, wangyanan55@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, usama.arif@linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-> Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-> vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
-> unset, like below:
+On Mon, 14 Dec 2026 14:39:11 +0000,
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+> 
+> A gentle ping on this one! :)
+> 
+> There's an existing bug fixed here (and no measurable cost), and Usama's
+> patch [0] relies on this (it happens to make the bug that this fixes far
+> easier to hit).
 
-7.3 has the same link failure, so I've queued this for 7.3 as well,
-thanks.
+Please see [1], and specially the last paragraph. I mean every single
+word of it.
+
+	M.
+
+[1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
 
 -- 
-Thanks,
-Sasha
+Jazz isn't dead. It just smells funny.
