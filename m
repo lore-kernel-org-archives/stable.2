@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234800;
-	b=SWtsLOk0ip3IMECN9h0W71DZYVeNYDZv+cxi0KeiODgapFJBGfHpboCCzps/Yw2+PY0V
-	 5wh10VMsUgzxc18pp7gvXk5ZY0gZKuRQ2dFEXVOl/d72GYlPCpd+Ud2iT+Me6kloiao5x
-	 QahCuOTf53/V2CgK+VRUcuWMKVd1hJ+DLtM9f/QrcCSFEkd1dV8QwdJX+Je+0KxHHTdYO
-	 T561gp11lMpCXDKJEgA+L0IOqzc+bv5i7gT2nMRxXCdnFco8PHsjax9ur1LgC5gukw0ev
-	 yVDhY30MGdSOwqlR/eLPGXEAzHKXD9eBYWOK5usk74GqMcL/S5tOH1DqCAU9Yl47soA==
+	t=1797234897;
+	b=Clu3f41Jt5FMZkopyi/NREv+sIEbelJtpBAmBymoOvSJZTsCBGYTkubF/WSHbjzZQJ6H
+	 pfzRTM1n6erghcd6PKiMUqfWd761bZSQZ2GL7PTgFpOQk+KCu5VqwZWe8NWJ6COlUWCEO
+	 tVa7SIm8GKEN6dZoOCTB63qTNYYVN0lLtMdDnrwEI4kP/qlzegf2Rkn8nOcB5CfaoBZmj
+	 fjiZYK0j3RfNzwpK9wWM7fzxz8ARYuFzWDnA3DJisiyx21zYtHD1F2YaSZjRDqBKbrGHf
+	 HlfYporuqVyUNET8E7hJ4v5Lbo1Xq81y2e1YwKQ1VyDabu2ZNAxtH5ASGRemdSyCN8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234800;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hpWMQZDrEd6XzpRNwpXBUtf5+VJQoIJnz5f0GX6NkRI=;
-	b=vFVT37BM9WPbLkbFalyDe3SQRRi9hQUi/M8Mccbkfd1l6Bn9zibAsEmlDXk2ODti/TpC
-	 1pukpys6ttEBrqaYhXhqYQ2fcsp3xnlDCXjTCOY2M7lpdzHR+JiSTNVeDtFzcqhrphiDV
-	 otvlFB7JZX06ZaLUfJkLf6rX+2oZ5bXBPtkrz1PPu12SW5wiSev0xQEKcHL1MKo+Ulvfm
-	 CXl1fHwihEw6uIzpKKaQ7bp51x5kMpla9Yt8tPCk+u4bHsuoqhk2TEsv1WvkoryuoptLs
-	 jkgqzipHKzBvhKrXbHIRd/t8b3juL7NRQatvChsTkr/+ErT8yRl170ptYV8nciqQPog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234897;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=NccJnu+CsliQ7jpPTynBl4upl1NqylvfDxNs7AtGP9Q=;
+	b=P5XWGtm/i7WmOHRRaKJkDHGPfpF0zglaXM4Ce3BprR65bLnrX0SMnpy8oDOD82jebLMW
+	 rENp1atgrzOUYPDOYMbM3mQDsdTPfnxcy9o70RZZtLACz3CQ8qtBgs57IFEI7FFfQDj7X
+	 h8ebZdrJmuXrTn2l9xToqGuqodUzv2/tdayiX57kUuGemajaM4RSSWEcR1NCaa9tM44oQ
+	 JBDFamKbtEciz5nOU0oU83jnRi82TIy+Tu5Z9Q9rhXxFg6kBoD+sp0POtBizuposQMFdd
+	 EJQdi4+bPo3aO2RhMQxR6RVsAoCIEd0sIgjU9YEaTtZx93+FkfRnfjoVRzmYyibYOvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EhjhbEm0;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zhjwa9EM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8E8606A329;
-	Mon, 14 Dec 2026 07:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8E8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28F1606A327;
+	Mon, 14 Dec 2026 07:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EhjhbEm0
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UReu1042519;
-	Mon, 14 Dec 2026 07:53:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=hpWMQZDrEd6XzpRNwpXBUtf5+VJQoIJnz5f0GX6Nk
-	RI=; b=EhjhbEm0pirAnGwrWNkRd9Z7tUFFNghdNtQo/KeoXdAQr665C9z5/0dwh
-	tiyYtxX0rsCfAQsWYUGzV+edzE09YnLRLayPRlfu44B28T+8ByLBfakD0ZtY5Xr1
-	BiVmoxa2lONVacLtpYehk75ogejHsRvZQhIIlOdOboEr2jjQvQL06/XNaJxDQl3z
-	eI1sdp7+O61wcCvniCWYzUeir8NTXDZk/VB7xMVqs2Bb/744mV5yZKWQGkPI3k0Q
-	O9ixiORA7ScmNfjXc6n6GUuORb5KGQ4lttnrF8lVS+GvnS61ZRTSgFmjmRp813Qn
-	bHRHAcBHrE06cJOgXGDhw8Ic1Sd9A==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpcjyr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 07:53:15 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YGva569211;
-	Mon, 14 Dec 2026 07:53:14 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ybsdh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 07:53:14 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE7rBTk3343196
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 07:53:11 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7B03E58051;
-	Mon, 14 Dec 2026 07:53:11 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E0CC25805C;
-	Mon, 14 Dec 2026 07:53:04 +0000 (GMT)
-Received: from dhcp-9-123-8-4.bl1-in.ibm.com (unknown [9.123.8.4])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 07:53:04 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
-        Karsten Graul <kgraul@linux.ibm.com>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        hidayath@linux.ibm.com, pasic@linux.ibm.com,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>, stable@vger.kernel.org
-Subject: [PATCH net v2] net/smc: kill the SMC-D receive tasklet when terminating a link group
-Date: Mon, 14 Dec 2026 13:23:04 +0530
-Message-ID: <20261214075303.39352-2-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zhjwa9EM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D62471F0156C;
+	Mon, 14 Dec 2026 07:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797234896;
+	bh=NccJnu+CsliQ7jpPTynBl4upl1NqylvfDxNs7AtGP9Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Zhjwa9EM4SVqlVpOSa5h+M6/y5EeWgyoVuJ4EdjLWb4K6mr6lfaAxdw6nBx3nZ+fd
+	 T6ra0ORw+5EToFHolkV3XbnhfI4Pc0zkP9kUO+8LcNBr3bQf3oSeUGj0Tq2/x0hid6
+	 5IgAmIzGo2AXtq6xFzz4Q6/ut29vsNAB5hesFaJXLRuk/x7LTqGpJZ6VM7572OdkPK
+	 dhSFuCwe5yvUr0tnl33uULHVcuTF0o/wI5YeW5boY1kB0KUsb0ULUE907L4bacl1XL
+	 sOldpg5vLENyQ0QxUm9pEU+heumoeEgpAJexwDbdhR5tAwuBILyAxizynFr7ECUeSP
+	 lG7Mo3yX/+DWg==
+Subject: Re: [PATCH net v2 1/2] net: introduce helper to resolve hardware
+ timestamps from skb
+From: netdev-bot+sashiko@kernel.org
+To: khai.wen.tan@linux.intel.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, kuniyu@google.com,
+ gerhard@engleder-embedded.com, richardcochran@gmail.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ vinicius.gomes@intel.com, yoong.siang.song@intel.com, hong.aun.looi@intel.com,
+ khai.wen.tan@intel.com
+Date: Mon, 14 Dec 2026 07:54:55 +0000
+Message-ID: <179723489538.3136.13792339446721464993@kernel.org>
+In-Reply-To: <20261210072314.3450417-2-khai.wen.tan@linux.intel.com>
+References: <20261210072314.3450417-2-khai.wen.tan@linux.intel.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,166 +66,209 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: HpwDXRp3DS46DIFTsRexR_Pk2TAu83aP
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b1fa06b cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=4EU2zI419xdqVbnCCxwA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfX40+Cvq4IIKDg
- TgWSEOH6KM/wJGoH8bd+19fNre6TQr/mEydPZkE2VoxknWqLj8JCJBK4b5hX8s8PtEzs4R6jm2g
- K+EIsAZDO6neOKemS0eQELGxt4IyWo0=
-X-Proofpoint-ORIG-GUID: 0LmoSITbG4RsEAXEtpnUkaUhrtR4ZqN4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfX37lmkSlulFWl
- nUxer/VzUGR/PAdkTwdMW80FRnb0eNKjQjc3x5MN1B7jEnIlmEsqanL7j+UGvCg+JkLN+eCA8J+
- 4GEuKQOroLYl+/bbu5zALAk8NCIg1LlbFHXKRCtrNOsI6EwWhvdZevidt8z43eD+m9uFAHBhi/V
- C0aykBTXJtVU6LbPvtiNw7O2zHg3SZuXHkeF1t7PNp370HSkFYARusElAKO9rbXjdM44w3sTj0g
- VL4oVdWkQaK3raFKAwXxoX8RXABdcibAk6ggd2vQGdiyy127DRy6mOdwpxlnFE/iAYTLolVpn1X
- cBspW4Z1d6IIpZltVL5ZsgB2zdaFiRkCzCOi1S0lStP8k0LhnH1GJzCtVPoluCVGrS1pe+btl1e
- Y+3AbEUoT13fGIeO7HgNkt88g017OqvYxmlIiq2azZAi9CQ+s2dIFvYdsQVn0X0it7pla0Q2h+Z
- 5FIti6paKN8TvsAaFzw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140029
 
-smc_conn_kill() waits for the SMC-D receive tasklet with
-tasklet_unlock_wait() when a link group is terminated immediately, for
-example when an ISM device is removed. That only waits for a running
-tasklet and leaves a scheduled one pending. The connection is then
-unregistered, which clears alert_token_local, so the later
-smc_conn_free() on socket release skips tasklet_kill(). If the pending
-tasklet runs after the socket has been released, it reads conn->killed
-from freed memory.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Use tasklet_kill() for the immediate termination as well. It runs in
-process context under the socket lock, and a tasklet that has not
-started yet returns immediately because conn->killed is already set. The
-soft flag selected only between the two tasklet calls, so drop it.
+Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
 
-Found by manual code inspection, not from a reported crash. The race was
-not reproduced at runtime and no selftest covers it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 5421ec281df9 ("net/smc: abnormal termination of SMCD link groups")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
----
-Changes in v2:
-- Point Fixes: at 5421ec281df9, which introduced the
-  tasklet_unlock_wait() path, instead of 61f434b0280e.
+- [High] The fix is incomplete: TCP still exposes the netdev_data kernel
+  pointer as a hardware timestamp.
+- [High] skb_get_hwtstamp() (net/core/skbuff.c:5929-5934) zeroes the
+  result only when dev_get_by_napi_id() returns NULL.
 
- net/smc/smc_core.c | 28 +++++++++++-----------------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the late-
+  timestamp resolution path that this patch exports as a general helper…
 
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c..9d880c53c 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -51,7 +51,7 @@ static DECLARE_WAIT_QUEUE_HEAD(lgrs_deleted);
- 
- static void smc_buf_free(struct smc_link_group *lgr, bool is_rmb,
- 			 struct smc_buf_desc *buf_desc);
--static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft);
-+static void __smc_lgr_terminate(struct smc_link_group *lgr);
- 
- static void smc_link_down_work(struct work_struct *work);
- 
-@@ -712,7 +712,7 @@ void smc_lgr_cleanup_early(struct smc_link_group *lgr)
- {
- 	if (!smc_lgr_claim(lgr))
- 		return;	/* another context owns the termination */
--	__smc_lgr_terminate(lgr, true);
-+	__smc_lgr_terminate(lgr);
- }
- 
- static void smcr_lgr_link_deactivate_all(struct smc_link_group *lgr)
-@@ -772,7 +772,7 @@ static void smc_lgr_terminate_work(struct work_struct *work)
- 	struct smc_link_group *lgr = container_of(work, struct smc_link_group,
- 						  terminate_work);
- 
--	__smc_lgr_terminate(lgr, true);
-+	__smc_lgr_terminate(lgr);
- }
- 
- /* return next unique link id for the lgr */
-@@ -1537,7 +1537,7 @@ static void smc_sk_wake_ups(struct smc_sock *smc)
- }
- 
- /* kill a connection */
--static void smc_conn_kill(struct smc_connection *conn, bool soft)
-+static void smc_conn_kill(struct smc_connection *conn)
- {
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
-@@ -1559,10 +1559,7 @@ static void smc_conn_kill(struct smc_connection *conn, bool soft)
- 	smc_sk_wake_ups(smc);
- 	if (conn->lgr->is_smcd) {
- 		smc_ism_unset_conn(conn);
--		if (soft)
--			tasklet_kill(&conn->rx_tsklet);
--		else
--			tasklet_unlock_wait(&conn->rx_tsklet);
-+		tasklet_kill(&conn->rx_tsklet);
- 		if (smc_ism_support_dmb_nocopy(conn->lgr->smcd)) {
- 			smc->sk.sk_prot->unhash(&smc->sk);
- 			smcd_buf_detach(conn);
-@@ -1588,11 +1585,8 @@ static void smc_lgr_cleanup(struct smc_link_group *lgr)
- 	}
- }
- 
--/* terminate link group
-- * @soft: true if link group shutdown can take its time
-- *	  false if immediate link group shutdown is required
-- */
--static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
-+/* terminate link group */
-+static void __smc_lgr_terminate(struct smc_link_group *lgr)
- {
- 	struct smc_connection *conn;
- 	struct smc_sock *smc;
-@@ -1625,7 +1619,7 @@ static void __smc_lgr_terminate(struct smc_link_group *lgr, bool soft)
- 		 * link group by a retried handshake in the meantime.
- 		 */
- 		if (conn->lgr == lgr)
--			smc_conn_kill(conn, soft);
-+			smc_conn_kill(conn);
- 		release_sock(&smc->sk);
- 		sock_put(&smc->sk); /* sock_hold above */
- 		read_lock_bh(&lgr->conns_lock);
-@@ -1688,7 +1682,7 @@ void smc_smcd_terminate_all(struct smcd_dev *smcd)
- 
- 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
- 		list_del_init(&lgr->list);
--		__smc_lgr_terminate(lgr, false);
-+		__smc_lgr_terminate(lgr);
- 	}
- 
- 	if (atomic_read(&smcd->lgr_cnt))
-@@ -1723,7 +1717,7 @@ void smc_smcr_terminate_all(struct smc_ib_device *smcibdev)
- 	list_for_each_entry_safe(lgr, lg, &lgr_free_list, list) {
- 		list_del_init(&lgr->list);
- 		smc_llc_set_termination_rsn(lgr, SMC_LLC_DEL_OP_INIT_TERM);
--		__smc_lgr_terminate(lgr, false);
-+		__smc_lgr_terminate(lgr);
- 	}
- 
- 	if (smcibdev) {
-@@ -1788,7 +1782,7 @@ static void smc_conn_abort_work(struct work_struct *work)
- 	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 
- 	lock_sock(&smc->sk);
--	smc_conn_kill(conn, true);
-+	smc_conn_kill(conn);
- 	release_sock(&smc->sk);
- 	sock_put(&smc->sk); /* sock_hold done by schedulers of abort_work */
- }
+--
+
+net: introduce helper to resolve hardware timestamps from skb
+
+This moves hardware timestamp resolution, including late resolution via
+netdev_get_tstamp(), out of net/socket.c and into a new exported helper,
+skb_get_hwtstamp(). It also changes the lookup failure case. When late
+resolution is requested and the device lookup fails, the helper now
+returns 0 instead of the stored netdev_data pointer.
+
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 8ac7ad1378a12..74cf3f771bb04 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
+> @@ -5916,6 +5916,35 @@ void skb_tstamp_tx(struct sk_buff *orig_skb,
+>  }
+>  EXPORT_SYMBOL_GPL(skb_tstamp_tx);
+>  
+> +ktime_t skb_get_hwtstamp(struct sk_buff *skb, u32 sk_tsflags, int *if_index)
+> +{
+> +	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
+> +	bool cycles = sk_tsflags & SOF_TIMESTAMPING_BIND_PHC;
+> +	struct net_device *orig_dev;
+> +	ktime_t hwtstamp;
+> +
+> +	if (!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP_NETDEV))
+> +		return shhwtstamps->hwtstamp;
+
+[Severity: High]
+Is this fix complete for TCP and MPTCP? The commit message says the stored
+value "may be driver data rather than a timestamp, so returning it could
+expose a kernel pointer". TCP receive timestamps, however, never pass
+through __sock_recv_timestamp() or this helper:
+
+include/net/tcp.h:tcp_update_recv_tstamps() {
+	tss->ts[0] = skb->tstamp;
+	tss->ts[2] = skb_hwtstamps(skb)->hwtstamp;
+}
+
+This reads the hwtstamp/netdev_data union without checking
+SKBTX_HW_TSTAMP_NETDEV. tcp_recv_timestamp() then passes tss->ts[2] to
+userspace via put_cmsg_scm_timestamping{,64}(). __mptcp_recvmsg_mskq() in
+net/mptcp/protocol.c calls the same tcp_update_recv_tstamps().
+
+On igc, igc_construct_skb() sets both the flag and the pointer for every
+timestamped RX frame:
+
+	if (ctx->rx_ts) {
+		skb_shinfo(skb)->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
+		skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
+	}
+
+igc maps any RX filter other than NONE to HWTSTAMP_FILTER_ALL. tsnep does
+the same thing with rx_inline. On these NICs, every TCP segment therefore
+carries the pointer.
+
+Would an unprivileged TCP or MPTCP socket using SO_TIMESTAMPING with
+RAW_HARDWARE then receive a direct-map address encoded as tv_sec/tv_nsec,
+and never a real timestamp? This needs RX_HARDWARE as well, or no
+OPT_RX_FILTER.
+
+Later in the series, "af_packet: Fix wrong timestamps in tcpdump" converts
+the af_packet consumer, tpacket_get_timestamp(). The TCP path is still not
+converted by the end of the series.
+
+Since this is tagged for stable, should tcp_update_recv_tstamps() also use
+skb_get_hwtstamp() or an equivalent check?
+
+> +
+> +	rcu_read_lock();
+> +	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
+> +	if (orig_dev) {
+> +		if (if_index)
+> +			*if_index = orig_dev->ifindex;
+> +		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
+
+[Severity: High]
+Can this still return the netdev_data pointer when the lookup finds a
+device without ndo_get_tstamp? Only igc and tsnep implement it, and
+netdev_get_tstamp() otherwise falls back to the raw union:
+
+include/linux/netdevice.h:netdev_get_tstamp() {
+	...
+	if (ops->ndo_get_tstamp)
+		return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
+
+	return hwtstamps->hwtstamp;
+}
+
+Here is one way this can happen. An igc or tsnep RX skb, carrying the flag
+and the pointer, is bridged or routed to a veth. With CONFIG_XPS,
+netdev_core_pick_tx() overwrites the shared napi_id/sender_cpu field:
+
+	if (sender_cpu >= (u32)NR_CPUS)
+		skb->sender_cpu = raw_smp_processor_id() + 1;
+
+veth_forward_skb() and skb_scrub_packet() keep skb_shinfo()->tx_flags and
+the hwtstamps. If the receiving veth uses NAPI (GRO, XDP or threaded
+mode), the skb goes through veth_poll()->veth_xdp_rcv()->napi_gro_receive().
+Then __skb_mark_napi_id() replaces the now-invalid id with the veth NAPI
+id:
+
+	if (!napi_id_valid(skb->napi_id))
+		skb->napi_id = gro->cached_napi_id;
+
+Next, a UDP, raw or AF_PACKET socket in the container that uses
+SO_TIMESTAMPING with RAW_HARDWARE reaches
+__sock_recv_timestamp()->skb_get_hwtstamp(). dev_get_by_napi_id() returns
+the veth, and netdev_get_tstamp() returns the raw igc pointer. Because
+"if (hwtstamp)" is true, the pointer ends up in tss.ts[2].
+
+After "af_packet: Fix wrong timestamps in tcpdump", tpacket_get_timestamp()
+also uses this helper, so tcpdump on the veth would see the pointer too.
+
+Should the helper return 0 whenever SKBTX_HW_TSTAMP_NETDEV is set and the
+resolved device has no ndo_get_tstamp, rather than relying on the raw
+fallback in netdev_get_tstamp()?
+
+> +	} else {
+> +		/* hwtstamps holds netdev_data, a kernel pointer; return
+> +		 * nothing to prevent leak when device lookup failed in
+> +		 * dev_get_by_napi_id().
+> +		 */
+> +		hwtstamp = 0;
+> +	}
+> +	rcu_read_unlock();
+> +
+> +	return hwtstamp;
+> +}
+> +EXPORT_SYMBOL_GPL(skb_get_hwtstamp);
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. Still, the
+late resolution path exported here dereferences a pointer whose lifetime
+the skb does not guarantee.
+
+In igc_clean_rx_irq(), "ctx.rx_ts = pktbuf" points into the RX ring page.
+igc_construct_skb() stores that pointer in netdev_data. Some frames fit
+entirely in the copied header, for example PTP event messages and TCP
+ACKs. For those, no frag is attached:
+
+drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
+	...
+	size -= headlen;
+	if (size) {
+		skb_add_rx_frag(skb, 0, rx_buffer->page,
+				(va + headlen) - page_address(rx_buffer->page),
+				size, truesize);
+		igc_rx_buffer_flip(rx_buffer, truesize);
+	} else {
+		rx_buffer->pagecnt_bias++;
+	}
+	...
+}
+
+In that case the skb holds no reference to the page, and the page half
+goes back into the ring without a flip. A later refill DMAs another
+frame's inline timestamp over it, and an ifdown or reconfiguration frees
+the page.
+
+At recvmsg() or error-queue read time, the path is
+skb_get_hwtstamp()->netdev_get_tstamp()->igc_get_tstamp(), which does:
+
+	tstamp = hwtstamps->netdev_data;
+
+	if (cycles)
+		timestamp = igc_ptp_rx_pktstamp(adapter, tstamp->timer1);
+	else
+		timestamp = igc_ptp_rx_pktstamp(adapter, tstamp->timer0);
+
+Could this return another packet's timestamp? Could it read a freed page
+that may have been reallocated, and pass the converted result to
+userspace? With DEBUG_PAGEALLOC, the read might also fault.
+
+This patch exports the dereferencing path, and "af_packet: Fix wrong
+timestamps in tcpdump" adds another caller. More consumers now depend on
+this lifetime assumption.
+
+tsnep does not seem to be affected, because its rx_inline lives in the
+skb's own build_skb head.
+
+[ ... ]
+
 -- 
-2.50.1 (Apple Git-155)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210072314.3450417-1-khai.wen.tan%40linux.intel.com
