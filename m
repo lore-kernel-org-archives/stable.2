@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239279;
-	b=1WgsGVlZKKTCsbcSQloPGBqIoLJp9ne4b2/W1p4w4ncjAybNftT6hzb87mFi8Stj6HML
-	 xUo6cmrgNvC3NqWVaOusOShSEufvDV4DCa02lvcT4N1lHaBN90/LRMVD6eS9tjt6UbnTu
-	 m5UE2iSTjh1slT8zTkP2+ZMB21Vz+pBlIqVt079BY5UaDgoROqzcJjcvDw1y7pRJ+jIoB
-	 DoaRl53xwPyGBVRje0eovBu5MUDgTpFSVO3VriQN4osljy0teCVmzBw4fW3kldA7ZJMzd
-	 b/wNuYCP9aAafnA+H74oPqB3Npmh0ucSeVO1AXUTmuhThKVBMlKW10HcJu1yuAd05Ew==
+	t=1797239280;
+	b=JYJ0PKcxmjjESjtuwh63LVO/+WYLxG0RSh84QU6DEJk7lfYGF23YZZGFCo0wQ2XzYYn5
+	 llh5aYWOECM1WWFc0rJHhqhaKC8hC36egi/ZJO9S5oMQJjHbV6UCWMMNtpFAP41vLykoz
+	 tUhDJ8cCJBqpB9lMY8EQ0GdEBcYYmwZRBhotINiunYT5hzE8DNrvyTGaMBokJ8f8nAr4K
+	 9he4UgrHDShmrLi47VDvx/PbkVZoZecZY9z/lrC/6cxfZpZeO9h3DvfKTWIta72Kj0VqH
+	 lSDuxuk2PGjKUrjEsjAiw0aZw8rIGXg3lZPVo7P95JMCg0qxrNBsSL+ZhzcOLHjGGHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
-	b=IvChtL0jn6y1djwmQu9gfkLnuQ8Ll1hCxjgHjgrIuPR+2JMaRnbqsF9+sHEqX2D+u578
-	 T18yLcq9Uk6JSYN2jGYAns3xezSxsq93sG7WqyH6LJoRephLROQ6jvFGYAPtBxMmGSamT
-	 BwkrKburty5rJAariXMOIRxjtBaUkLjvLYC8bqxHBCzxWpaCrGHUT3vYVx33jlMDC1Yl9
-	 ADuDz7AtP0DnfHmQ6ne5oGyVwvh6irwpgee7QBd4eudgqbrLWLeqJufHU4kLTIXv9eEvd
-	 Lu2JcT1DVdqUx5hQmiiLYUJ5zU3LuG+PYkiHirwqhRfZL5DvdgvMb+JVlE+l++JUfBQ==
+	bh=cqPgkCcivdi21+RELwpdrqnxDtm6ZZ4XWlMv0DrCUzU=;
+	b=DwxRdwQ4hbgj3j2SCiIm361oUwMc4IzY/dEPjbW+NBt2ZxK5gQOP5y07CX8vOolOx7Nv
+	 P9a8lEAfW0C7buJEGzKbrP0DF6Eyi4Kx51NCJG/VbdOGQ+FfJZJt82vJn5p9/OEEXIX+E
+	 I1ictMLDkj7yDHfUZQuoggizMQqBohUWdO/00nJrlOKF/zXSJV7xRhOg8mA8OmsIRbHrt
+	 MCQOHkZq4IBbiYgLkmKn1kGrBKJZ8PIzoCJfg3S7M0Ptnuo/OTZDrou7XOVWE1PG/dctP
+	 Zzd5LvON3g1yeUiYiXTzmc7k4wyueD51UTtKPp6rkcanq4BYGf4SuiOXPGcj2gdi+7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcFoSXST;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF69606F0C3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7D8606F0E5
 	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky912eHW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08FE1F01807;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcFoSXST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DD71F01823;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=71cRiSX+nLtLfRDO2lCGZXmLn2bXHRvb2YLkkjTSmT8=;
+	bh=cqPgkCcivdi21+RELwpdrqnxDtm6ZZ4XWlMv0DrCUzU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ky912eHWuyfAx/jDJWywUQBi0ZQFT42q5lyh1HPftKKCMHWCC2ZLPc6hEnb+ysaLK
-	 LvclAUucHXa/HoLeTxa6NSaO875ST/GY74drQMgNNIU0JvTzinGqtQrQ0fPRYRUMW+
-	 zouiYsg989ADxLJ28nqH0I4lwQ2Mg/P55cWBKhvjx58F5IHwy7XfLGHexBnGDY78cU
-	 YKLTI3CiOkDiMBKLNRdTWkiKnDBs4jsNQx5VjZU2O5+h1O2EUN6xelO4pIp/uzE4bY
-	 3ls65JUr1A9ReXhgd2phkybkZ//fKhwMw1126jdgN+/wdydp0L6VlFdgwlpTEqatOk
-	 czlLxT/4ekJaw==
-Date: Mon, 14 Dec 2026 10:07:56 +0100
+	b=UcFoSXST0ERN1gDCVjF8deyY8G+XGejpiAhXtCj2OTsFvIlxSZQVuwvNXmTlFtzV5
+	 D7EZIXXYGaaG3Dsae4SzEdYkLXgIKcvG1bSK7yyVA1Xjfx9VN4urX1sTSJt1u58+lw
+	 tMLRNRWgNTdOm391d36Lt4LxSU6g9uMuq/fL53k4YFECFH7UXfwij5+lu6eibUMJkF
+	 sH5QkjTn6Xa7EDV7lPaalZIJ+9qEwlyBOYf5LAG1khaaWXC6a0hG6rlX/bGrXwtajV
+	 w2OeR+UXpJRFbh5qAckwVbRsQRM1TyMC3a5RA1Oi+/i1REjLltEMOUnQgk/J8dmIpK
+	 3MqAkHPESLo4A==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
-	Jonas Karlman <jonas@kwiboo.se>, linux-arm-kernel@lists.infradead.org, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maxime Ripard <mripard@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, linux-amlogic@lists.infradead.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Simona Vetter <simona@ffwll.ch>, Jerome Brunet <jbrunet@baylibre.com>
-Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread handler
- during bind
-Message-ID: <20261214-warping-tremendous-kelpie-6f4aea@quoll>
-References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+Cc: liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, 
+	airlied@gmail.com, tzimmermann@suse.de, stable@vger.kernel.org, simona@ffwll.ch, 
+	dri-devel@lists.freedesktop.org, mripard@kernel.org
+Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
+ probe succeeds
+Message-ID: <20261214-daft-rustling-rat-9e4b54@quoll>
+References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,73 +61,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:38:12 +0800, Yuanfu Xie wrote:
-> dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
-> meson_dw_hdmi->bridge without checking them, but the handler is
-> runnable long before either is assigned: devm_request_threaded_irq()
-> in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
-> dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
-> end of bind(). bridge->dev is set later still, by drm_bridge_attach()
-> when the encoder attaches, so it is NULL even after ->bridge itself
-> is valid.
+On Sat, 12 Dec 2026 21:53:42 +0800, Yuanfu Xie wrote:
+> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+> sysfs attributes from inside komeda_dev_create(), but only assigns the
+> device driver data after komeda_kms_attach() succeeds.  The show
+> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+> while dev->driver_data is unset, so a user reading one of these
+> attributes during probe makes the show handler dereference NULL:
+> core_id_show() reads mdev->chip.core_id at
+> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
+> config_id_show() and aclk_hz_show() have the same problem.  Observed on
+> a fabricated Mali-D71 platform device during module probe:
 > 
-> An HPD event latched inside that window wakes the thread and it
-> dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
-> and the line is requested IRQF_SHARED, so any other device on the line
-> can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
-> NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
-> reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
-> 
-> Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
-> after an interrupt raised inside the window:
-> 
->   BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
->   Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+>   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+>   Read of size 4 at addr 0000000000000014 by task cat/96
 > 
 >   Call Trace:
 >    <TASK>
->    __mutex_lock+0x104/0x1510
->    dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
->    dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
->    irq_thread_fn+0x45/0xb0
->    irq_thread+0x28f/0x4b0
->    kthread+0x1dc/0x220
->    ret_from_fork+0x3ca/0x530
+>    core_id_show+0x1f/0x40 [komeda]
+>    dev_attr_show+0x3b/0x90
+>    sysfs_kf_seq_show+0x129/0x1b0
+>    seq_read_iter+0x2a3/0x7d0
+>    do_syscall_64+0x11a/0x610
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
 >    </TASK>
 > 
-> Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
-> ->bridge->dev are all in place. HPD edges arriving before bind
-> completes are dropped, the same way the Synopsys driver keeps its own
-> HPD handler out until hdmi->bridge.dev is set. A separately posted
-> guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+>   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+>   CR2: ...
 > 
-> Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+> Register the group through the driver's dev_groups, the way
+> malidp_drv.c does, so that the driver core adds the attributes only
+> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
+> removes them again before ->remove() runs.  No sysfs read can observe a
+> half-initialized komeda_drv any more, and the attributes are no longer
+> created and removed on every -EPROBE_DEFER retry.
+> 
+> Set the driver data right after allocating mdrv, before
+> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
+> callbacks find it, and drop the now duplicate store at the end of
+> probe.
+> 
+> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
+> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (KASAN + LOCKDEP) with the driver built out of tree
-> from unmodified sources. In a QEMU stub environment the window is held open
-> by a kretprobe that busy-waits 3000 ms right after the
-> devm_request_threaded_irq() call in the bind path returns, and a stub
-> module registers a fake platform device for the driver (fake registers on
-> reserved RAM with the HPD bits pre-armed, fake clocks, reset controller
-> and device tree node); writing to /dev/ttyS0 raises the shared IRQ line
-> inside the window. With the unmodified driver and the widened window this
-> crashes 3/3 runs (KASAN user-memory-access in __mutex_lock() followed by
-> a page-fault oops). Two further runs crashed at the second consumption
-> point, drm_helper_hpd_irq_event(), when ->bridge->dev is still NULL; one
-> of them without widening, i.e. the natural window was tried and hit.
-> With only this change applied, the same procedure completes bind() with
-> no report. The patched module build is warning-free with W=1 on the v7.3
-> baseline tree the patch targets. Applied on torvalds/master
-> b83b037f934ea2bc (applies cleanly, checkpatch --strict clean); not
-> runtime-tested there. A reproducer is available privately on request.
+> Changes in v2:
+> - Register the sysfs group through .dev_groups, so the attributes appear
+>   only after ->probe() succeeds and are removed before ->remove(); the v1
+>   NULL guards are dropped as dead code.
+> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
+> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
+>   sysfs group and the aclk_hz attribute.
 > 
->  drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 ++++
->  1 file changed, 4 insertions(+)
+> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
+> out-of-tree from unmodified sources and the window widened by a 1500 ms
+> kretprobe at the return of komeda_dev_create(): reading core_id in that
+> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
+> widening also faulted in several runs; with the v1 patch the read returned
+> -ENODATA and probe completed without warnings. v2 compile-tested with
+> default and W=1; v2 runtime negative control was not rerun.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
+>  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
+>  3 files changed, 12 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
