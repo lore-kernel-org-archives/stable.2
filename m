@@ -1,98 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225665;
-	b=QY+TR3x3N5fCynYEnz2K3SGvx+UoE+LSUKnXnsQG/oL/pRZa21E9b5j1DjcMl2f3oBe8
-	 Mjq0a3jXGb5vWR2xCZAVdvroC4XwLndHBpaJBzL7ZTZzEpnCF63FtECF8aTzBcALkIw0o
-	 NELbsLHpRrfiiG1DclzgoAoMU3oolP3GjZwTb/4ZzuvU02R60gpGlH1ZwpRHpD2iUpYE3
-	 D4vKKyn1MvqyhOO8BXijbIGD39C0At34UpKfTN25zb+yRcjftpbtYRqN8oJHOP3JlFwCk
-	 7BqFuT7IzxU/PilwNcr1Ltwztl6kRM4Widhh9X+nVrVTj24eSgWuEA/zQSgRhSncHkA==
+	t=1797225734;
+	b=ZnGaVMNAlIFzYYeQC2jMnCF90lVx24iJJmOriUa6LX3zJfdldnhQkcpfQTz3gYNPlUoG
+	 0JeH9V3OUuPkHhKjnPtlC94y1HXkoz1W6Lja49OVwovbdB/FP/eggqbYUK0HYRoA3u3Th
+	 gtulVc6k5R6gUCJFDGXXKOsKyXnm3JqygS4L0NSkS/fFOuN4jH7LsxWgC91rFvZCPcAX9
+	 w8Geqn1jnhAyRA2wzG4DIu+1/JIkm4lCTgjsHcTHxE+uunFrkGFhVkd8rOriccRVoRK9H
+	 Egocfobn2Mkug3j66Nh9PvaKxSWS9n0f0XgyBV/oWBYHI5yicyixvA++p0a4/xDGL1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=MU1nq8+7ZhcNHxj9ytrquAQTzadyiTo/qoDB1EfaIZY=;
-	b=MNvaDMuJHr3ItXLl3GPURR6kOBlq0YJ70HampmGftnUd2Fl7NRlq7ZpjdmO97JFuzEZv
-	 XAO0acxoUCtRNBxSohAJIUcFsrAHU1vqhwVsVP1kEe4LQhHvyMl0RgeDcmbC5qdOdwB8i
-	 1EPzYVlV6/2vf5z1cQo/WpTnO+PdVqwRdsdzXV26GRREgGmdvjeh0XQcO2kFRUclktz3t
-	 dfwRiPkLSWu8v05aSGkJ0v6h+z6KiJMx839xjujwvhxnUWURZ5KwmwX8rYp1zdmdwKEh9
-	 lNE2oOVjz5Dya1+Yta+DFuUZ0iMGMp82O/GliwB/+G7ImfA4E3s5G1EL9Vk8OD6goWA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+	b=IjigVSB4cimbys1xoHqR/iXrSY4G33RVI+kNEleiAD9yqfv10qF3BF2VvzgyAgydOFhj
+	 FwjJvXxsstmFsWpYwlFF408AHAqS4QLAb5fP6rR6g94nf2bhCoqaMCfvY/g6WTlFUDTkZ
+	 9qWAKMoj0ICwrmauaRypxxwldbugVtmvdsc5HxZezm/CGSLGBxPOXUC6qmZJSb4h9J+lB
+	 kr5C+AnFoRAMiM3cuxdObYpAUpMu7VbkDkinewm2Zk0QUWt/b+RaLRbaHyUbUv/vASUjh
+	 2FwcR03ami1GPrqo1N0QZU52ZJtmaxHPVwfMGhHgflwqv7UQWVb3HkBIwG7uj56jyLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYl8jys7;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtEVrTg;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68350606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68350606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0B0606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 05:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A0B0606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gYl8jys7
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so8103115e9.0
-        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:21:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtEVrTg
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso1469652a91.3
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 21:22:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797225664; x=1797830464; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797225733; x=1797830533; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=MU1nq8+7ZhcNHxj9ytrquAQTzadyiTo/qoDB1EfaIZY=;
-        b=gYl8jys7CUC6nWSF7a/F+qb4GQ7zDWFWL2eOlJ5laHnhiAgB1MxEj12c0rGRtxN+lU
-         2FNoIGMVWshIpBbEGk1lLA67+b5HEhqzRxD0xFRRDv6sYoJdYXMehUak5TjhUHvbbPpf
-         Ff1YLCf7yok7suhkZSjGab6njNKotbkWjrMa7BzJbse/30zSEk2vsF+02FAhBkswu+6A
-         shnd5HJpckn8dhcqWLqpIsl1XOfbwLCPeJWQDvOhzQL5960TJ/c6tGQVq5dysQG9STJ9
-         6yZkZhLwBrupBQn4095GVHgfKsOlxC94Inf+2Sv39YR18ZE5SKzfKOolZKnhaDOwc7Me
-         R7+A==
+        bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+        b=oPtEVrTgoZYqTcDzY7QQaw6/n0J5wm1kqvyr9MA5w2B+2b5n2BsMeaBqm518+Vf3Xv
+         U0CU6dRW9mHqNaJ8Swp/pi/OxeMSvInmYnUsm+zw+5JVEyof1CJeCP9EjtHHzXWR1YAH
+         THCfDwdYZi34GlIw/3+wrrSySEvoILnVrhh3xGAceLVQi/zl7YJgIZ5H/mqrxJYcLdoP
+         1ewHFkexV7vdOzqkJ3JBC3v1FeqCxPbacX4bpgBEtgtWOY2yeuj9hfTA3j9+8Z4v1ayB
+         NTBsdLLi3PovkRrq1l5qZ4MPXxzQ0UuT22v/HMQJ7eX9J1wHtUqLEaudEVXGpedHrEPS
+         SeSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225664; x=1797830464;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797225733; x=1797830533;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MU1nq8+7ZhcNHxj9ytrquAQTzadyiTo/qoDB1EfaIZY=;
-        b=wrDIdvmZnT+FCTy9CB6iNVA23pU78a50EekQQkRSmo0cOf/nAQjXWI55killsSgP4e
-         +NDiS7rK5WQ6LzMaeouYxEjqz4qoGN0LMv6h4THTabmZiKPs2jRA/M/DFU0U+EJsyG+A
-         +qw8aPDKvOs+PrWFFIe+pPBP/hRcqNfsyd2cRMvCv52nh+B7hNiIAjqqZJFZxn+lE6bF
-         s/N1HD45QoJw1PnVOoSfu1IwkP7amJR/iz0tervMQI4gW2MN408dgL5TYJVm8BOUAMDR
-         AY7fbMEbPl7KBq2b5SfgPKL3cyF948FBVQaF8Vg9Mf6k3Wk8RhJ4vyTkhNDt6W8/dzNs
-         v1zA==
-X-Forwarded-Encrypted: i=1; AL+hErGwYc1MjXaA2cqXxKS6TlwdwdbixRh/SOQ253kuOwUJtLqsPI9NeuI2QJbkwT0vLNRta6pNQiA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gNdnu9bIppHOXh5IRAwuq+3Xm2Cbfud7UuqN8lmhwdnegq6Cz
-	P20w847b7779okaGytq1e4nFO3E1vtOCS0GTzzKIU2oq+DfPDmnnVxrz
-X-Gm-Gg: AZFdTZeHakWAazHrgSrR6chhzMQzJsL7XX6CJj7ytzbKIgFUc+Bqi+t3u1JULrV8IjC
-	ET4I0d4eboyTaJzWu46OBB8aEO+HsVDlrkFiE40v86E8+f4RR3Zm1SgBOJ2gpcmTjpBeoc18QH5
-	FL3GD4bDtBZVLw45CQcCtMNOfFDlemsbWdfe2ci+Z5VYfdnhrgG9Xnofg4JatPcWB9ODtCbtBcx
-	0x4dUmTOygloOLqewULG++rcJotsOOA4VX/TbvK6NXDlA5SZWE49CuladLEckl9LPo9+PQPKuEA
-	2K1PsiLDcEJcAkN9sdkKtm2gOwwIHs3MmzrkIT1VGV66ZgyJ5CuaoDQ7m+G/5OEMV+xt7yNZgoG
-	HTsAZv93zEtgS83ZUHJOIIheI96/MIayDzgrIUQhXpqQ2UO2l/kXEImwnJOxx2hMaQA64BK+cm0
-	absrOJiW/l+B66cNOmSr9hgutgMqRfEi5+dEt3O/omxEhUqBgl3yQ+vdldjYHMZBP8CJkYOj13c
-	CVVjHolu10N5T6FksoTBjWe+HtWgnwzjUzqOBevwGAWZ6oDTs0oYMmYAjc9BzJ4wLcP2ngkzkxk
-	WMlokDYaQ5PMKiHwM6sND84cuH7629vz+VHJ+DVWMsBBRwusM9p99if4AZuMUeiKKB+WpzP1Ywa
-	J5eqYjPa7GiDoK5PY6tBykW0WiCNpB3H/Nt6i3OTSP+3RDJ1KBDIugepjM9RbjcC7ugdsB/sx27
-	fiER66VN6GsuIjlA==
-X-Received: by 2002:a05:600c:6296:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bc31c25086mr118327085e9.6.1797225663600;
-        Sun, 13 Dec 2026 21:21:03 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm327426845e9.8.2026.12.13.21.21.02
+        bh=QfMDj3UYSvjOHq+I/RWm+oXsfSYwFiLAKYyqV0HyELM=;
+        b=lqcuB/02IV15yavwNoulyIvAyrRZkMq1apfjwMUi4SyABB+hvhL4engc86o9onSL32
+         oAb3YUk2hS7xleNBcGqGC9Q+NyZEL+Vh9hLHHaAkVEO+6FaDCsTcmICI1/XXvW/WnL8Y
+         jc6Pkw6d4DAgZ4sV5wy4Z9HRoL4tdS3C3DbWy9PHKJlvOxaum6xcrU67wqEjGwKi9IEE
+         kjPtn8HkWKxKpQu7G3SbsU5nB/o9z1MntVFdAVnyqu0bDx88HRH+TsaGpdlcXMl9yY8e
+         MF/N3PxvH71TCZmpArDemMH0gInwWpTiguRBSyUfJqXhTi+Nng5qqVnfkhXpK1C+quCQ
+         BirA==
+X-Forwarded-Encrypted: i=1; AL+hErHuHXlovAMZtzZTuJOYur95JR+0pL5TyMSQ6UwKZ5jUk18LaEpvywW75GbOTNBvnPm3lh/OqaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdsU+ns0qnrMXmB8JHSF8crQ4RnZp+HDjACzUDc561uzGUA5eO
+	hjJ8kClnq6yeto/ghNbbj6eLgDvfI6B30Sk7KpphnTGF9gwdTvBRCK1F
+X-Gm-Gg: AZFdTZcpvzE0YKOhXbMZ4ytNS4Oq0JCJx2Wl+/KBHKVixlxi1KeX5FHXq8bxeEOXJ/Z
+	wnjTpCWRCwbi4Gt5MB8b4QgUHYCtmtfN+E0ZiBfUn3qJG4Y3OqXEWiM5FhPoMJeutrucU61nwpD
+	P98KCXt2WYGL3wu6gS7zG7NjeicvtcdrlOi4eak2t/P7jBJEcQwdm2LpMh1DzCPEaUGbLaXbqIC
+	yXC4c1QP8kniPeK9nG8pzqCujtek3uGhrNL2TS4SHVkBqq+RiUN4kOldT5fIPQOzRKZUeA3lBAb
+	8dXz6gJFmXuqiVH7Mec+UcyJVtECENvt+9Wz0EO2CnrBbZq451A90YU6qYnfZwDOfXe/3EemiAS
+	FVKJbbAoPAv8SGbi4qTWj3RSpe1luaDmI6FPlDyufoTFNexTnW6eiZNvnJk+TI01pfWo6a7AV/u
+	903EO8eMVrogmO2abVRhe1DGxxKeqY1cXypFTuAOxc+z/3gjalC45BZQgJj59O205s0lLxshIc+
+	+8uiN9RSDHVBbJR5Mw/iebi1Yuq/2twiObIMNDAB8TwD3sOfxifa28OvG+JHjhuPe6FDfy/HE+O
+	sMhs9hOYVAhg9JvfTbP6oVQ2zjQeXfK5+dRXQDkQ/5avSlVHlzf081Af8OuPoVWpUWC1LiZgGEA
+	D+pLgFVgPMRl64ZU=
+X-Received: by 2002:a17:90b:2d4b:b0:3b8:d698:3d42 with SMTP id 98e67ed59e1d1-3b8e04295bcmr4275103a91.9.1797225733315;
+        Sun, 13 Dec 2026 21:22:13 -0800 (PST)
+Received: from WR5220G5-Peking-BMC.labs.lenovo.com ([103.244.59.5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm11176452a91.11.2026.12.13.21.22.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:21:03 -0800 (PST)
-Date: Mon, 14 Dec 2026 08:20:58 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: James Kim <james010kim@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Matt Porter <mporter@kernel.crashing.org>,
-	Alexandre Bounine <alex.bou9@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] rapidio: mport_cdev: fix use-after-free on failed
- RIO_MAP_INBOUND
-Message-ID: <ax98uorMFgvkPoE2@stanley.mountain>
-References: <20261214021935.1451944-1-james010kim@gmail.com>
+        Sun, 13 Dec 2026 21:22:12 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	sam@mendozajonas.com,
+	fercerpav@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	xuyq21@lenovo.com,
+	lvsr1@lenovo.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net 1/1] net/ncsi: hold the command skb across the response timer
+Date: Mon, 14 Dec 2026 13:21:04 +0800
+Message-ID: <20261214052201.3512329-1-xuyuqiabc@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179722352943.3136.13202794743542277558@kernel.org>
+References: <20261210042756.3044177-1-xuyuqiabc@gmail.com> <20261210042803.3044594-1-xuyuqiabc@gmail.com> <179722352943.3136.13202794743542277558@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,69 +110,21 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214021935.1451944-1-james010kim@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 11:19:35AM +0900, James Kim wrote:
-> diff --git a/drivers/rapidio/devices/rio_mport_cdev.c b/drivers/rapidio/devices/rio_mport_cdev.c
-> index 40d2953a9a7f..ae5187b2ddf4 100644
-> --- a/drivers/rapidio/devices/rio_mport_cdev.c
-> +++ b/drivers/rapidio/devices/rio_mport_cdev.c
-> @@ -1230,6 +1230,10 @@ rio_mport_create_inbound_mapping(struct mport_dev *md, struct file *filp,
->  	return ret;
->  }
->  
-> +/*
-> + * Returns 0 if a new mapping was created, 1 if an existing mapping with the
-> + * same RapidIO address and size is reused, or a negative error code.
-> + */
->  static int
->  rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
->  			      u64 raddr, u64 size,
-> @@ -1248,7 +1252,7 @@ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
->  		if (raddr == map->rio_addr && size == map->size) {
->  			/* allow exact match only */
->  			*mapping = map;
-> -			err = 0;
-> +			err = 1;
->  			break;
->  		} else if (raddr < (map->rio_addr + map->size - 1) &&
->  			   (raddr + size) > map->rio_addr) {
-> @@ -1282,7 +1286,7 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
->  
->  	ret = rio_mport_get_inbound_mapping(md, filp, map.rio_addr,
->  					    map.length, &mapping);
-> -	if (ret)
-> +	if (ret < 0)
->  		return ret;
+On Mon, Dec 14, 2026 at 04:45:29AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> The local skb_get() keeps the skb object alive, but it does not protect
+> nr itself.
 
-It would be better to introduce a variable here like:
+Thank you for pointing this out. You're right. I focused on keeping
+the skb alive and overlooked the transmit error path. If dev_queue_xmit()
+fails, ncsi_xmit_cmd() still calls ncsi_free_request(nr).
 
-	if (ret < 0)
-		return ret;
+I'm sorry for the misleading statement in the commit message. I'll
+rework the error path in v2 and explain who owns the request after the
+timer is armed.
 
-	new_mapping = !ret;
+Thanks for the careful review,
+Yuqi
 
->  
->  	map.handle = mapping->phys_addr;
-> @@ -1290,8 +1294,9 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
->  
->  	if (unlikely(copy_to_user(arg, &map, sizeof(map)))) {
->  		/* Delete mapping if it was created by this request */
-> -		if (ret == 0 && mapping->filp == filp) {
-> +		if (ret == 0) {
-
-Then this becomes:
-
-		if (new_mapping) {
-
-regards,
-dan carpenter
-
->  			mutex_lock(&md->buf_mutex);
-> +			mapping->filp = NULL;
->  			kref_put(&mapping->ref, mport_release_mapping);
->  			mutex_unlock(&md->buf_mutex);
->  		}
-> -- 
-> 2.34.1
+pw-bot: cr
