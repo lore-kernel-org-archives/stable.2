@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239271;
-	b=z/Z6nWVWjnb8ogB6tSlLmAAXInt0RozVA1SMlilvKBYS1hj4O23gjrwi+GLbK+GDoVKb
-	 k+zivenAjuw9HpGv7NEaVnXBQKnw8Eee1lerTFUCcmmM9jHzTNFQMfmwzG7KmltakrXtm
-	 8qwZBXQtsbiqI1XDmbAI1Hv2j8y6UITi56HDFiBRMBYPyFxSJr41pWf8/4KnFxFyNlxut
-	 hId9H31mW1j2BdvjIIaxJioh74952eTm2iV39w3iIl4o00YPtjzLuDQownq8/9q2jHJ0I
-	 cQVOYv4MYuufg13B2rVEkoa/9YiYCTKxILn3Z7hqVodpynjF4Qn30N1vw65v+awWJMA==
+	b=gg32IgXLEn4QoS3Jx4Z8Eaj4x73zpt9ql+fcx9iGGbgVWT0aCoRY9+IjNB4o8Xz+hZr8
+	 64M18VG7MwqVyGBxiSjTHab8D3l6/nrirZojXxx/6AwQ2/jjQTR5K4yyjxU3uWtS7IARe
+	 H0TVjuNi/IZzjM8kVzdLNbgoZysAO3Ap34P4JZp8fQskGSIiVodOyA4QxgxJUHf3mTiDa
+	 U1FTtg9aogatRTPyltw5YcVRNCrdHiCYJnnjtR8+BTDjzKpxxNmxgqWfQWbA8DZRvisJt
+	 WLQcm3YfqV3fMcEL2qBEwAFTzMeGCCJYXPvuvKMGtqYfMHccVzNmP8Lzo2Hv1+IOUVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239271;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yrr9kkuSnsheOItCk9wd5ZgUOsIbcUZsN82AA5PcSzM=;
-	b=0HnKyoht5REhVmK1TPYIbHLNo7u6irIJv5Efj6/RQSIuPyyzU9sR/+z/xhVE+6fgy4PE
-	 qa1McFesVnC0YN26An/2bxbyRljXEP92hPqt2HWtKROZYEe6Jec67k5g7Qb4hKyfIoGu4
-	 TDIbKcUTC+A6wohB7Y6Mt8IcygvB3AeQ17QKSPd+Yz01dyLOsR8y2FKlWnpGkQRBmANPB
-	 bxD1Lq3Cm9MfudoIGbO24913fMdGS4xspLnSXl1sNJzwhCXxSTeMwyYe30/3tJu2Gf4rz
-	 31Ww2W5EpEFfV17qQZzxGCCioi4zOrMb/eKKRk+83+oJt3dtpkqijld8MCFw5gS7/xQ==
+	bh=1SCrYoSif9bcAdQt2mv+uYALAj7KsVa0ZAKOVNP2pgY=;
+	b=IvHHjSMVXtgkJxFmDsKCuSr3ZWYD/ojX9o9odDOgRWx+0VoQ1j4S2tdAwoARFiIIkTg0
+	 iFIfZbdTIr6FR5Ilm1q2yGWUKcnsXC46g8ri8J2ZxJ117kRLZmrasUOcfubjtFqKjLSg9
+	 EcsU6Tfc+m77eidf8t6+sQqGPbd3fqhLSJJQGVFbimW8AsnSmJtqCl22XA0S5tcXaYMs6
+	 ShOUc/nvFUvJVsSDLYfcgTLUmd1C5FijWQLeB169p88cPLkt2pUsM3Z7AvyZmmByoWuwe
+	 zGxbWOrHDiFAGt5vfykAMvM+cHp3ZBNfYAMCRW08sRRziNH9x2oo0TOQoAUtG58Lb6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QY5J0o90;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5smvQ7p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A8E606A68C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A4D606A68D;
 	Mon, 14 Dec 2026 09:07:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QY5J0o90
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05B61F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5smvQ7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6771F01568;
 	Mon, 14 Dec 2026 09:07:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239271;
-	bh=yrr9kkuSnsheOItCk9wd5ZgUOsIbcUZsN82AA5PcSzM=;
+	bh=1SCrYoSif9bcAdQt2mv+uYALAj7KsVa0ZAKOVNP2pgY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QY5J0o90xhktOlyHMmfRt0uiEXZZ+hi1xm1TO4KTugaa71S3/uQgDaOR+Au5lOsSt
-	 IW1A+wizk60HsEcM7CluwIy0YTS3XFeslKEA7daCILVRz6ebM3yScNc3rhijQB3qw7
-	 1olSckcDCJLLVuRRT2G2lNWSXehVVl8NKDzqFgVDGznpe77dIZSlQz+mPOo9Hc510z
-	 rcyXEURtzqZKHCv+Tk2CsNEaFny+kRV0iTjKySVpToiktVZxgQ+ZPG/jBiu+JxBme4
-	 tI58PgCCKcDx3uu9pMmGmpICvRNHbeDuqjrQh9waUkQ1V3G9ORHlv4+k3BYTf74jdt
-	 rxUxqfwf4+3CA==
+	b=M5smvQ7pTgAxFMGm5Q7kI6xhuBMp69Im3/ipb8qd1+sNpZbyRuSuz16U14kByaQBe
+	 Bzf2sj0RNgBRCjeCFK/fNQhYpKO0kwIvFY2MlHbGmczi6ojUdci1luPq9ZbKu0uRds
+	 EgT4SOGrUaCV9DeLGMv+xXSECuYjV75Iqfo3tESvxS8RM+qaWyDjfv9xy3jh/2YahH
+	 06d42EcvjsZNAtcDDjVEoPia7dCQsLs9lenS16f5YFiy+47qPuq11T7zj8ZRxADmTw
+	 1ngcbU6P6NpzPn0g3PrBYRCrJUk/2bO8y3hn+pxXcrSmuoxvObbDu9Hyw3QuRSlGeu
+	 OYfoYThnzinbQ==
 Date: Mon, 14 Dec 2026 10:07:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Guenter Roeck <linux@roeck-us.net>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, linux-watchdog@vger.kernel.org, stable@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] watchdog: keembay: init wdd before requesting the IRQs
-Message-ID: <20261214-musical-skua-of-abracadabra-d50aae@quoll>
-References: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, 
+	stable@vger.kernel.org, netdev@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	Lorenzo Bianconi <lorenzo@kernel.org>
+Subject: Re: [PATCH net] net: ethernet: mtk_wed: init queues before
+ requesting IRQ
+Message-ID: <20261214-unbiased-majestic-puma-58d8c5@quoll>
+References: <20261214082942.2497652-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,35 +60,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214082859.2496930-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214082942.2497652-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Mon, 14 Dec 2026 16:28:59 +0800, Yuanfu Xie wrote:
-> keembay_wdt_probe() installs keembay_wdt_th_isr() and
-> keembay_wdt_to_isr() with devm_request_irq() before
-> watchdog_set_drvdata() and the wdt->wdd field setup, so a threshold
-> interrupt left pending by the bootloader reaches the handler with an
-> all-zero watchdog_device.  The handler calls
-> keembay_wdt_set_pretimeout(), which gets NULL from
-> watchdog_get_drvdata() and dereferences wdt->base through
-> keembay_wdt_writel().
+On Mon, 14 Dec 2026 16:29:42 +0800, Yuanfu Xie wrote:
+> mtk_wed_wo_hardware_init() requests the level-triggered CCIF interrupt
+> before mtk_wed_wo_queue_alloc() fills in wo->q_rx.n_desc and the queue
+> buffers.  If an RX-channel interrupt is already pending when
+> devm_request_irq() returns, the tasklet runs mtk_wed_wo_dequeue(), which
+> computes (q->tail + 1) % q->n_desc with n_desc == 0 and dies with a
+> divide error.  Allocate the TX/RX queues before requesting the
+> interrupt.
 > 
-> Move the wdd initialization and watchdog_set_drvdata() ahead of the
-> IRQ requests.
+> Found by static analysis; compile-tested only (no runtime test on
+> hardware).
 > 
-> Fixes: fa0f8d51e90d ("watchdog: Add watchdog driver for Intel Keembay Soc")
+> Fixes: 799684448e3e ("net: ethernet: mtk_wed: introduce wed wo support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
+> configurations: no new warnings.  The patch applies cleanly to
+> v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the driver needs an
+> MT7988 device tree and the WED/WLAN attach path, which this test
+> environment cannot provide.
 > 
-> Compile-tested with the AArch64 cross toolchain (gcc 13, defconfig +
-> COMPILE_TEST with KEEMBAY_WATCHDOG=m) in default and W=1
-> configurations; the patched object builds without warnings, and the
-> patch applies cleanly to v7.4-rc6 (292ac9b693fa).  Runtime testing on
-> Keem Bay hardware was not possible.  checkpatch --strict is clean.
-> 
->  drivers/watchdog/keembay_wdt.c | 19 ++++++++++---------
->  1 file changed, 10 insertions(+), 9 deletions(-)
+>  drivers/net/ethernet/mediatek/mtk_wed_wo.c | 18 ++++++++----------
+>  1 file changed, 8 insertions(+), 10 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
