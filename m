@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=L2QcdoJev4dx4skCB1ieVW8ZJ4aCEVUtwwFVQ7znswEKcmYkynyyp+4S8Dztu48ktwER
-	 H7bk1vBRd9o8pgLrbE/HjUtDWKwXBSQfen/02rd/o/Ek/WcIlyX37OjdMpbYOolbjTpWS
-	 /5yNoIDlvLlE63rIJ4l7qID7rmx2BHrdnDZ4cZQLKxUFpcgADyHhJdwMsjPhugpD3tmvB
-	 CRq0i3BYlCC6/LwdheUIQuPnsREo2dno0DmCkOw0K6y28EIQofTlQSHMlW1HNnpWoM3JC
-	 ZYRgHvWWrcdrNX/sYmfPkE6NdX17LIDYQjzNGQCkci/jojx6mxjPK/H/1ALVQTHGczg==
+	t=1797239280;
+	b=EAcXX70gIn+NvH3zkOhiQI68Aku31pmMAVrScbN+sC9+2+cuth7tLiqZKRZaaRReEmIe
+	 5taezoqzPpoFT8pwpcOQZPPX2Npoim75ArDiTWezzwHj/DR9nC5HMGapEBHvp3G9KJZdk
+	 dUKp3XmgCcMF/I8y2cLYnnkLHSLWg43jIbjU+ihtJd77VGRZWKrR+Kz5phOGg/qN9iD4W
+	 +7GWfzFN1UxTtS984G/cspq7AeVi/dshtCDjrQsRyBN1D4pmRuob2zNtJqrpZEvICp7Vy
+	 C6UoI3kFy3B80VicoBoQHTeX/Pi14DIf+ip5qd11EHSnbcEjBGbs5bOANqK3iuqqSfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8eoP2rnnqB6p3TKhNyFfQhO4O1XHQlfq0yychlHqAxY=;
-	b=O4fWHrgmFH4cZTsPkINT9Nyk0rLg6brYDwzaR/oJxH5IwSzV2UBEXzQNoo7LbcPhVjj4
-	 IGjR7nBhBLRGvqg0F+6I4luZnrVtRdQleQkGSj498djn+vFqArHhpY3SFPFlSquamJrWU
-	 ws7qcrnZWdpcH27ouqEqeCOpQtEDr64AYHEEeGTOWMDbyVniQ39U+2DIN+BxJlYFPHaqi
-	 2gyrC9EB5qnkZ9KsDX5ip0/FpyOsMBaqkB/NoE4f0PialNFvjmqm3CvFf4Po59bUXtwuG
-	 KpnmVM+2PuEOTeyEQyKa921jNGvptatqppFnlrpZ56Niix8Olrg5ctrmWIKxLv9g3Tw==
+	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
+	b=BGEhyLmbEvtD2xs3etTvXNryXl7cqp6/gnHo4RyqcY8ZbBU0Oanv+h9rfBHwKi+hAE9x
+	 AoUm5AZgux0/m4S8vJCBVePOKoRFAWSIEFBVb56qTQPU1wKJS3JHSKblIvjVf+HcQ9hVL
+	 gR3fkcRND+C6rhzxMlBd3djjuZWxmX6rP3NTnogDcsoOIwHf6PKMH1b9G6jPpXxz7qOAw
+	 Widv0iP9/i/tX9tWQwZnoJ1/1uWknhGFvrwLuw/KwZ9GgjyQrBZHpC36StUiJRy0arsxF
+	 e82jWVDqeLPHRFKMqsp9J3PYIoJvJBHy+5mG6B/fqaf4dFXkam+AAZD67J35CtuO0VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4Gsdf7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F27607404E
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEF4606F0FA;
+	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW4Gsdf7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3322B1F031C7;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ms08GLv5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6241F02808;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239284;
-	bh=8eoP2rnnqB6p3TKhNyFfQhO4O1XHQlfq0yychlHqAxY=;
+	s=k20260515; t=1797239279;
+	bh=OB5TID4LQ6ftxvKclPg31Xjhn12qllqESg/Jds89kwI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IW4Gsdf7FvJzv6pJaaSshNkQC7+1WkkujEwBsYn1ij/3eO9kG3WEQ7XJCHgCL6Y43
-	 WfIybQZDPDWgHAlR8kyNVAE8ZNMaFc6PuasA20bFJlei78hAq9iZGTbWqb+sNvGWrZ
-	 quJUbHvCJALA7POw4ErcilKpxRs4kF+1YDPY0V25QP/xivvwWISSDdDkbR/ifeeQFY
-	 p9lOauxVqErlj9iYSoprwKKMfZyuvaqhxm/zg+QCWq4vvKcaRBDkW28dF/4oWso6nl
-	 z0HPYsvzHy+9qcQcVmhGTEu4ByxV8EYW0s6nmFle4iCiCa/QXs7A5wiANkTaKkBfX4
-	 ZaeJGq7J8r9+g==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=Ms08GLv5BNaqHcXhKkuDSJm0Uh7jTGQhd6tBOgWIM5TsD+Dby+j82tMBVc9HyYbqB
+	 Kv6SjfQbYisuGxkVwNGPdxMYcfVZNd1DUqfabAeFhVV8aZKeLnKrjMEd1Pn/nx17vH
+	 pBl00RnFCtBwIOMWLvp5lfBBHo//zj9xYSYGP3OAAXSYlNCMGSF6O4X8ka5+eY3HSl
+	 gRr+pXdXmudRmwhUvVRN5yuyNxM01DmG3ii7T8D5zbtw5HKz3iI08whwMH0TCsc9Wh
+	 y+lNwAJF+90jOMMxPv+mVjxsrR0EDrth1ao87Er4QdqLqSUrkn9rpcYxapLXQYoqir
+	 pBaXYUZpa7o4Q==
+Date: Mon, 14 Dec 2026 10:07:57 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	linux-rockchip@lists.infradead.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Andy Yan <andyshrk@163.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	Sandy Huang <hjc@rock-chips.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	linux-arm-kernel@lists.infradead.org, Maxime Ripard <mripard@kernel.org>, stable@vger.kernel.org, 
-	Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>
-Subject: Re: [PATCH] drm/rockchip: vop2: register the IRQ after the CRTCs
- exist
-Message-ID: <20261214-burrowing-macho-gorilla-6fdb7c@quoll>
-References: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-crypto@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Vladimir Zapolskiy <vz@mleia.com>, stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Herbert Xu <herbert@gondor.apana.org.au>, linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] crypto: s5p-sss: init tasklets before requesting the IRQ
+Message-ID: <20261214-smoky-judicious-caracara-ef8d7b@quoll>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,78 +59,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212030030.2797084-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:00:29 +0800, Yuanfu Xie wrote:
-> vop2_bind() requests the IRQ before vop2_create_crtcs() has made the data
-> vop2_isr() consumes valid. devm_request_irq() at
-> drivers/gpu/drm/rockchip/rockchip_drm_vop2.c:2900 passes IRQF_SHARED, so
-> the handler is on the interrupt line as soon as the call returns, and
-> that line is also used by the IOMMU. The fields the handler reads are
-> still zero at that point: vp->id (:2525), vp->dsp_hold_completion (:2645)
-> and vp->crtc.dev, set inside drm_crtc_init_with_planes() (:2629), are all
-> written by vop2_create_crtcs() at :2904.
+On Sat, 12 Dec 2026 11:44:26 +0800, Yuanfu Xie wrote:
+> s5p_aes_probe() requests the feed control interrupt at
+> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+> published inside request_threaded_irq(): __setup_irq() stores it at
+> kernel/irq/manage.c:1796 before the call returns. The natural window is
+> only the rest of that setup and a few assignments, but
+> s5p_aes_interrupt() can run while both tasklets are still zeroed.
 > 
-> The handler's only guard is
-> if (!pm_runtime_get_if_in_use(vop2->dev)) at :2386. pm_runtime_enable()
-> runs at :2947, so inside this window disable_depth is 1 and
-> pm_runtime_get_if_in_use() returns -EINVAL. !(-EINVAL) is false, the
-> guard does not return, and the handler runs on with the uninitialised
-> data: when the status word has VP_INT_DSP_HOLD_VALID set it calls
-> complete() on the zeroed vp->dsp_hold_completion, which follows
-> wait.task_list.next == NULL and reads NULL - 8; when it has
-> VP_INT_FS_FIELD set it dereferences the NULL crtc->dev. Both happen in
-> interrupt context. With neither bit set the handler still drops a
-> runtime-PM reference it never took (pm_runtime_put() at :2441), which
-> underflows the usage count. From a KASAN test kernel, with the driver
-> built from the unmodified source as a module:
+> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+> is queued and tasklet_action_common() calls t->func(t->data) through a
+> NULL pointer. The fault is in interrupt context, so the oops is followed
+> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+> those status bits set when the line is unmasked, for example left over
+> from a warm reboot, kexec or a rebind.
 > 
->  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->  Read of size 8 at addr fffffffffffffff8 by task repro/84
+> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+> delivered in that window produces:
+> 
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
 >  Call Trace:
->   <IRQ>
->   complete+0x5f/0xe0
->   vop2_isr+0x4c7/0x520 [b155_vop2]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
->   </IRQ>
+>   <TASK>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   run_ksoftirqd+0x33/0x60
+>   smpboot_thread_fn+0x156/0x490
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
 > 
-> Register the handler after vop2_create_crtcs() has run, and make both
-> pm_runtime_get_if_in_use() callers (:2336 in rk3576_vp_isr(), :2386)
-> treat a negative return like the disabled state they test for, so a
-> handler that does run in the window returns IRQ_NONE. A failed
-> devm_request_irq() now goes to err_crtcs, which vop2_destroy_crtcs()
-> already provides, so the CRTCs are torn down before the component
-> devres group is released.
+> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+> before the interrupt is requested. The hash tasklet and queue are
+> initialised unconditionally: the handler schedules them whenever hx_end
+> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+> branch would still leave them zeroed when the hash algorithms are not
+> registered. Kill both tasklets unconditionally on probe failure and
+> removal for the same reason.
 > 
-> Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
+> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 10 +++++-----
->  1 file changed, 5 insertions(+), 5 deletions(-)
+>  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
 > 
-> Tested on 7.4-rc6 (292ac9b693fa, KASAN and lockdep) with the driver built
-> from the unmodified source as an out-of-tree module, bound to a stub
-> platform device whose register window is reserved RAM.  A kretprobe on
-> devm_request_threaded_irq() held the probe thread for 2.5 s while the
-> stub's timer raised the shared interrupt every 100 ms and the fake
-> VP_INT_STATUS word was 0x60; the unmodified module reported
-> "BUG: KASAN: out-of-bounds in complete+0x5f" with vop2_isr()+0x4c7 on
-> the stack in 4 of 4 runs, each ending in a panic in interrupt context.
-> Without the kretprobe the window runs from devm_request_irq() returning
-> at :2900 to the per-port init_completion() at :2645 near the end of
-> vop2_create_crtcs(): vp->id is set at :2525, devm_clk_get() runs at
-> :2529, the OF graph is walked at :2534 and :2541, the planes are
-> initialised at :2574 and :2615, and drm_crtc_init_with_planes() at
-> :2629 sets crtc->dev.  That covers most of vop2_create_crtcs().  Whether
-> an IOMMU interrupt arrives anywhere in that interval on real hardware
-> has not been measured.
-> With this patch applied the same test bound the driver with no report in
-> 1 of 1 run. checkpatch --strict is clean, and the patch applies to
-> master b3b75d4f18c4.
+> Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
+> with s5p-sss built unmodified from that tree and bound to a stub platform
+> device that reports HDONEINT. The natural window is a few instructions
+> wide; a kretprobe on devm_request_threaded_irq stretched it to 2 s so the
+> interrupt could land in it, and no run without the kretprobe was tried.
+> The unmodified module oopsed and panicked in tasklet_action_common() in all
+> five runs: four with CONFIG_CRYPTO_DEV_EXYNOS_HASH forced on for the build,
+> one with it off. With this patch applied the test raised 11 interrupts in
+> each of two runs, three of them in the window with the option on and four
+> with it off; both completed with no report. The unpatched and patched
+> modules built without new warnings on 7.4-rc6, with W=1 and with the
+> default flags; checkpatch --strict is clean. The patch applies to master
+> b3b75d4f18c4 and the order is unchanged there.
 > 
 > A reproducer is available privately on request.
 > 
