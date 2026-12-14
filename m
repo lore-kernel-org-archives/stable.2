@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=MFr1ikZ9zIj95bMD2SgdB8dDnE65n6aJUi4d0bqKehg5Tqmh25arRelN7RTgSYrKC/4q
-	 rrWPhBEZ5dC1AfaRKkVXel+KX7Sw/XRrKG8uXBAO/gBHw41VsUwgeM6UXpvhXL0JiCfyq
-	 +lSgdrrm1UKXBkqH99qJeycw7q54g+oVEJ8T2p1s2jKkKzVRFMPjLlbjkaShkNb9D7n/K
-	 ushZz1ik0UQ8Uogh08vp1N20rlAe1x8MxtTP9W72d3iFh46QoEVHbiod7PSb6Txq8M5e0
-	 +/kaeHcInGSRymy5u7AkXrEQt6Scy3rZwm3lBOg/lgOVBtWcC7JhmoxA6k9xCp7xKAg==
+	b=fMQJ829X4E3grRKf5awrA9SOPFd20jSGZOwwC+hEzzd4lq751SbIPCcMn9W+4Fy2ASGn
+	 0rw6NuZP93Lp+uav2L03WOvJ8MEHWIWH/WVv0Vs0jHtqfuEi7ctqfpTLWNRXLtH9Wymc/
+	 a2FTcgHf08x4/1wcJ9G/IIrFjU7kt/K8QRBnflnxAhYsxX/+Kq1Lt1hsavMJPbOre6OS/
+	 +St2utjCe2UyBiQ5FMwNLQ+EOUcKaAy8CHtQAjaCyXtiuC1dzrDxeTvFRDBSV1aeUkIOE
+	 8IvpFZckyJYZsHW/SVWybWHZlWVGyTMoAQU60UIOX+y17gDO6ez0ARayy+5hdKEnpiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
-	b=JxcpdeJ18//IEnGudK3Pi8WvxtD53y53IdytrSGG8HnGsRO5SoPg6l5DcqEZLZYa5LWo
-	 /ZXlV0JUTr180hsIoscjXG3FMkBe4SdMCQMD7V7BnJtBXJ8V3tbsFcefvt/yL7qielbuI
-	 uzYAWq0ISLJNVXxUx8tt3Iyw52VN8OiOR82qgXz0QLUAKo7vshQyVS3fzYrpYE845BlL+
-	 C3buu3VyNKezqbIBnjHXdp0FpQzUmCwfA29bvoKZ0UiX2oJdVWLVij8px5DL0H5m9vGKs
-	 18eaIE1j42Ps/4wAJnKLV0GeV/PPmAuI+ioQdrgGzM2eAVRi3LCMehgCbIGKVeEAQ+A==
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
+	b=ipEW23gOKsDhcWDviNVVw4l6calhfPQq/gEwLB9JGpIfrwva7+AhvtpZ+O2mNL+V8H/2
+	 AQUGXdxCjpg6dmRKb9Ivh+GY11GYNPmoe8l3bXPkocP+tVv7tTf0eLgmUzZzBIm3daspr
+	 WqRt4HM2u+WF4fWIgQaciCKlpXl1nWxl5P1pGqnFM8hk41smzUHg7ctA7bRLIyeiTPG2P
+	 NmhuaIg4n9FWibnAbJc36/qlekWnnfyXEvt/44eG+z02CJR9QHlEakqOe4YfFRcg2oiC9
+	 ZkMCiXmfUio2pVHdJ0qMGl+uz04w72tI2yMX9EF8T3oorxvkNw41uPZe3aSJIPolOwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A81606C839;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25D606C83D;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB581F01801;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894D1F0156D;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
+	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c6dbaXazNY7d2Fh1dAr2EHI+WkV8/e2mz8JYETIdb5IpAJrteWN9EW8EIMd3zVcQR
-	 S3rWhFC3FWhmsVSIwJCntPJNgVJQ6lx3lJQfw3SQyBdzm2dUMyqC6NKCFmfDRIhpDj
-	 1Ee+G2ReS3ACdkWWkTmhVuoUkrbxwPBvazzqzA/Hu0bxRt3HdNzk1pmlVIuBwXHfNF
-	 K5vi7bYR9wiRR2tFhWndzoHP0KrdbKJpmio9/s71kc1goYoioZyRh+VSHHTjHyfU96
-	 sCpyEYeLMWUUC8EDPE/dnCdGy9BDjkL7PPaDEArfki7wDVn2ZAovdrQV1OaYt5lBGx
-	 S1fieE+8/R9cQ==
+	b=BcciwZvSOluDwKZUxdbKy7qNwXA6wlze8gu2FuHV8B6/eSmsKc1HR+E8M9vGGIyFi
+	 oYVrNshKk+BAIGcdtxGhxtpkUGdSFJ6osk1s11vGmrlHp27/JtbH9XjnoaQ++a57VC
+	 QNcWVw6AwrQpnuhyroHYjJJkvAswZr26HkhwD9QYN7jHeGdsNVtHOIt3g7bwjVm7zD
+	 get+KcipZRN8injL1uc5CPPiYK1qJ1e5SCPnU3pDCGrY/ZFBOIKRcS0ooVN86r3gDe
+	 gBw1tlakDYEV+a9nSwqVPzynZxbMs1jda2VIsevDYHih0VIzzZCaG5Oi5tQKU5vZBb
+	 fTd/VbX/xsBlg==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux@roeck-us.net, linux-aspeed@lists.ozlabs.org, 
-	linux-hwmon@vger.kernel.org, andrew@codeconstruct.com.au, 
-	linux-arm-kernel@lists.infradead.org, c_mykolak@mellanox.com, linux-kernel@vger.kernel.org, 
-	ryan_chen@aspeedtech.com, joel@jms.id.au, stable@vger.kernel.org, 
-	billy_tsai@aspeedtech.com
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Message-ID: <20261214-tan-hornet-of-fragrance-f1ff4b@quoll>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-usb@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org, "Jiangong . Han" <jiangong.han@windriver.com>
+Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
+Message-ID: <20261214-uncovered-aggressive-flounder-ef1142@quoll>
+References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,57 +59,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 12:19:15 +0800, Yuanfu Xie wrote:
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
+On Fri, 11 Dec 2026 22:52:40 +0800, Yuanfu Xie wrote:
+> mon_init() publishes the usbmon character device before it initializes
+> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
+> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
+> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
+> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
+> which mon_init() calls at :350, after mon_bin_init() at :347.
 > 
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
+> An open() of minor 0 in that window goes mon_bin_open()
+> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
+> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
+> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
+> mon_bus0 is a static object (:28) that is still all zero: the lock has
+> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
+> __list_add() stores through a NULL pointer.
 > 
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
->    cur_state_store+0xe1/0x140
->    kernfs_fop_write_iter+0x1f3/0x2b0
->    vfs_write+0x5fd/0x7d0
->    ksys_write+0xc9/0x160
+> Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
+> unmodified usbmon module, with an open() of minor 0 in that window:
 > 
-> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-> uninitialized priv pointer.
+>  BUG: spinlock bad magic on CPU#1, dd/87
+>   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
+>  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   do_raw_spin_lock+0x160/0x1b0
+>   _raw_spin_lock_irqsave+0x48/0x60
+>   mon_reader_add+0x29/0x1c0 [usbmon]
+>   mon_bin_open+0x1d0/0x270 [usbmon]
+>   chrdev_open+0x159/0x370
+>   path_openat+0x96d/0xe40
+>   __x64_sys_openat+0xd0/0x140
+>   do_syscall_64+0x116/0x5f0
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 > 
-> Move the two assignments ahead of the registration call.  They depend
-> only on the function arguments, not on the registration result, and no
-> failure path between them needs to undo them, so this only removes the
-> window without changing any other behavior.
+> Move the three initializations to the top of mon_init(), before the
+> first call that can expose anything.  They take no resources, so the
+> failure paths below them are unchanged.
 > 
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
+> Fixes: ecb658d387dc ("usbmon: bus zero")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
-> driver, a write to cur_state during the probe window crashed in 3/3
-> runs with the null-ptr-deref above; with this patch applied, the same
-> trigger succeeded in 2/2 runs and no splat appeared.  The window is a
-> few instructions of driver code on real hardware, so in the reproducer
-> it was widened to 1000 ms with a kretprobe module on
-> devm_thermal_of_child_cooling_device_register() and the device was
-> injected through a device tree stub; the target driver itself was
-> never modified.  The patch also applies cleanly to torvalds/master
-> b83b037f934e and to the mirror master e844957d (no runtime test
-> there).  A reproducer is available on request.
+>  drivers/usb/mon/mon_main.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
 > 
->  drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
+> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
+> lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
+> built as a module from the unmodified v7.3 source.  A test module with a
+> kretprobe on cdev_add() held the insmod thread for 2 s after that call
+> returned, and opening minor 0 from the other CPU then reported "BUG:
+> spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
+> NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
+> and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
+> the same trigger opened minor 0 with no report, in 2/2 runs.
+> checkpatch --strict is clean, and the patch applies to master
+> 07aa4b02beee, where the order is unchanged.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
