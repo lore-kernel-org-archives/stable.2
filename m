@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.207.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221312;
-	b=qPakaeXdRvJtCQSDnNxSsDhTYTj9rzqf4dhYqCr5v56YZsnYIKAXrA3nrbv/lLE7Hvqj
-	 PyAR/Gi9m+F4uZg9+An5U5BZr5LPdaG/GP/CyFS9tt5Qw5dcRGMHo5ARq2kJiMiqicIlU
-	 NeV/qKC3qR00az0Ay6sTYrHlscXV6OLmySpguhKTB7aYKZHbnn95RKww8KR0QZwK2Rz+n
-	 YD9++fMTIxarB0iEt68pIJgBm5PRvH9IifnB3DvqOzz9M5cNmez3CmJO5NdJQC2AhAWYO
-	 ySmjtFEPcMC3gay2LSQWq5K1ThNhj/LlMpBuvpwhHbdg6WC04CO1vnU7L/mE7AdOIEQ==
+	t=1797221539;
+	b=PLR70NGoiTD205A3Lzw4dk9eAlkY38wvBHfISIlsYZghUa/V7lnIpvwsF2Wk0D6FY1GN
+	 Q6TBWez+0sQ3wRQvCtAw/mof7HMuvG/SjZQXAOUN3nHPdW2Z7kUimfHVNSimdbE6chOzm
+	 w7ETsfq9iDlsG+/gXLT06bm8kl5l3r2b80jPRQ9RLCLgOY/pZiiWmwkLVkLJO6DlH0QzD
+	 21mCRxQWdffXWMRJnciaLSfmKAeCMgmVg7J0XW8ADMikrAGKzXx/axFeL/CJFdnyXbPnF
+	 /4B1PnuZabOthbJnhWFbKQglsih5Op1bBKjBecuHdB1AoguAimrqP5r38+LI9JWhQSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221312;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=0UytGlO6BGvsfzZsLN4ExuTRoXYGfHPPBB7eVn8O1b0=;
-	b=DoBPBsJkheuED/dFTGJZqZeZiYkLdpVzkB7A+HdBasntg8IXE7tGEBpg+XQOM9tPdPpY
-	 YcsisdxwrvYOqWvbdgzsJNXI4WBxf0beu4FUHK7OGUybf4WVvRX+0poCbBqJ0zlhjsRRf
-	 UexCIjursbLCqoO5Vd9fhGC8d83q3DMR6eTu+LlsLl9+8vRkvTderRjJJQOy8j/wzbnAc
-	 y36niGPCGNIADv53Oe9PLdrzwRDhFjhsuf3Rx/vjO6+BvsPDX4QR9W0QG4RoI9+CWCy5+
-	 6os6AnRSI+C4tX+Cf/YHUfgYsdE1nndoDQC7s8foAfWMnimzQoHqiT7+ifiotn++Ksg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221539;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AgyZBFnXHEfK8IpfwsQ8dx31DdvzsqrMftLQZ5Hizbg=;
+	b=RB6Xfr9Y5YmtlzaG0kImoOJthOgbYvPzxE/rk/dCb4CBgH5xaiFCFUgCKBgqKtYNMx8n
+	 kaT2ttfWmsav8kVnZ9YiQiXePilb6BCbO0LrcqZX8CBsBz9xjhq020kWavMDUGQj8ezo1
+	 5e1Wd5U0tPdY4gJqypE6/70x2sfM6knVBBtzrjQ3M4Q4lazpU7b3WCqjD5htDSHe+B691
+	 S8g7OXP9mG0T6OVPXpKBD/Ex3ZnAjeW7YbezkymaHN/k6luekT7HdftjV6zThp3kiVKdd
+	 IAg8jttfVoXFzWIm0hZ0U6Dadvk7kqPoLrnTzeYe0uR/uYoo/L1hx8WlLqNO/IslMdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andreas-ziegler.de;
-	spf=pass smtp.mailfrom=andreas-ziegler.de;
-	dkim=pass header.d=andreas-ziegler.de header.i=@andreas-ziegler.de header.a=rsa-sha256 header.s=default header.b=hdKEgD0w;
-	arc=none smtp.remote-ip=213.95.207.39
-Received: from l5m.de (l5m.de [213.95.207.39])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fnhS+B75;
+	arc=none smtp.remote-ip=109.224.244.28
+Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83253606A31D;
-	Mon, 14 Dec 2026 04:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83253606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=andreas-ziegler.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andreas-ziegler.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB85606A32C
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 04:12:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB85606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=andreas-ziegler.de header.i=@andreas-ziegler.de header.a=rsa-sha256 header.s=default header.b=hdKEgD0w
-Received: from localhost (localhost [127.0.0.1])
-	by l5m.de (Postfix) with ESMTP id 080CD10F996;
-	Mon, 14 Dec 2026 05:08:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=
-	andreas-ziegler.de; h=content-transfer-encoding:mime-version
-	:references:in-reply-to:x-mailer:message-id:date:date:subject
-	:subject:from:from:received:received; s=default; t=1797221302;
-	 bh=/cCXO7Jm1/wST2n/9FXMBEbxRwVXhLTCXGoG0OGLb9E=; b=hdKEgD0wUeOs
-	YQegA/e8yaj+PcgqYb2tU/q5AxzVetDib35yHT3+Av6TXyQsYgbI2+sQueto+Edu
-	TmZPLMcCVWKtO0c9z3cx1AvZ5l5wCQw8gXMpel1DKccYAVnqXl0wzRr1iBpDPcXJ
-	3+n9XwSzlNpCh0mXCI/IMHdoaybg/Dk=
-X-Virus-Scanned: Debian amavis at l5m.de
-Received: from l5m.de ([127.0.0.1])
- by localhost (l5m.de [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u_a0eAql2l67; Mon, 14 Dec 2026 05:08:22 +0100 (CET)
-Received: from andreas-6a (unknown [IPv6:2001:9e8:3347:a800:fcb:4bf1:dc6c:67eb])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (secp384r1) server-digest SHA384)
-	(No client certificate requested)
-	by l5m.de (Postfix) with ESMTPSA id 5F21710F93F;
-	Mon, 14 Dec 2026 05:08:22 +0100 (CET)
-From: Andreas Ziegler <dev@andreas-ziegler.de>
-To: stable@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Jeremi Piotrowski <jpiotrowski@linux.microsoft.com>
-Subject: [PATCH 6.6 1/5] KVM: x86: Move Hyper-V partition assist page out of Hyper-V emulation context
-Date: Mon, 14 Dec 2026 05:08:01 +0100
-Message-ID: <9916b1e02988857a5ae63c205fc17551991315d6.1797220776.git.dev@andreas-ziegler.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797220776.git.dev@andreas-ziegler.de>
-References: <cover.1797220776.git.dev@andreas-ziegler.de>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fnhS+B75
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797221536; x=1797480736;
+	bh=AgyZBFnXHEfK8IpfwsQ8dx31DdvzsqrMftLQZ5Hizbg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=fnhS+B75tPNyMCZMlFaIJkmT2DhB2q2RbYcUoBHoXT6cMNkFa76RLZlHz1gvBH2bi
+	 mrI1QrMVLz0Dz/33PsWmuJCNV6LYMHOkzwUSbGV/CSJ0yhg7bbHk+yQB488+VS+BTM
+	 II9QmvnRqzrwxXNNQMqN70LDP6pc26kfVfprvOTlHvw8q8+UY/BIODCGgksCEUzPpc
+	 glF6R3IJL+mrcgGlwGrrb/HlyU88MsFo3YbCFnnrMXorp/rjBppNtgvsIX4TZyNRW3
+	 gZ/5cWjw9uiSiWeboIR9isJMxDJtys01nLUtTJpBE9Z0S2zxy/4tSPnGypCn6d550y
+	 TSRESZlk+U3jg==
+Date: Mon, 14 Dec 2026 04:12:13 +0000
+To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+From: "matt.doerr" <matt.doerr@proton.me>
+Cc: "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "macro@orcam.me.uk" <macro@orcam.me.uk>
+Subject: Regression due to e9e726107170
+Message-ID: <fspGJefcb1lIGeuOswT1bKIsloYOL0r-wtq3O1oIGggfjtvuhW1J-9EYjkxRWmU12W-BgDRKYNTyGoTZNHpPu0DFb0GaCLuYmaVMaUFey6o=@proton.me>
+Feedback-ID: 241567555:user:proton
+X-Pm-Message-ID: cb818ac8e4a5ab313555c0d3f72193bc35b9bde0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,163 +61,147 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Vitaly Kuznetsov <vkuznets@redhat.com>
+Hello all,
 
-commit cfef5af3cb0e57501dcac2816ab11a20c074866d upstream.
+I started having an issue with two of my Dell Optiplexs starting with one o=
+f the recent stable kernel updates and finally had some time to dig into it=
+ and report it.
 
-Hyper-V partition assist page is used when KVM runs on top of Hyper-V and
-is not used for Windows/Hyper-V guests on KVM, this means that 'hv_pa_pg'
-placement in 'struct kvm_hv' is unfortunate. As a preparation to making
-Hyper-V emulation optional, move 'hv_pa_pg' to 'struct kvm_arch' and put it
-under CONFIG_HYPERV.
+* Dell Optiplex 790, Intel i5-2400, 4GB RAM
+* Dell Optiplex 390, Intel i3-2100, 2GB RAM
 
-While on it, introduce hv_get_partition_assist_page() helper to allocate
-partition assist page. Move the comment explaining why we use a single page
-for all vCPUs from VMX and expand it a bit.
+I can confirm that linux-image-6.12.95+deb13-amd64 works just fine, while l=
+inux-image-6.12.96+deb13-amd64 through at least linux-image-6.12.121+deb13-=
+amd64 fail to boot.
 
-No functional change intended.
+After grub, it begins loading the kernel, and before anything gets printed =
+to the screen it locks up (no screen, no keyboard, nothing). I went through=
+ the process of bisecting the kernel changes between v6.12.95 and v6.12.96 =
+using Debian's kernel config.
 
-Reviewed-by: Maxim Levitsky <mlevitsk@redhat.com>
-Tested-by: Jeremi Piotrowski <jpiotrowski@linux.microsoft.com>
-Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
-Link: https://lore.kernel.org/r/20231205103630.1391318-3-vkuznets@redhat.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-[ Context adjustment in arch/x86/include/asm/kvm_host.h: commit
-  51383f32fe9e ("KVM: x86: Make Hyper-V emulation optional") is already
-  applied in 6.6.y and wrapped struct kvm_hv in #ifdef CONFIG_KVM_HYPERV. ]
-Signed-off-by: Andreas Ziegler <dev@andreas-ziegler.de>
----
- arch/x86/include/asm/kvm_host.h |  2 +-
- arch/x86/kvm/kvm_onhyperv.h     | 20 ++++++++++++++++++++
- arch/x86/kvm/svm/svm_onhyperv.c | 10 +++-------
- arch/x86/kvm/vmx/vmx.c          | 14 +++-----------
- arch/x86/kvm/x86.c              |  4 +++-
- 5 files changed, 30 insertions(+), 20 deletions(-)
+The issue starts with this patch: e9e726107170
 
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 5d0433d41..741ab9040 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -1122,7 +1122,6 @@ struct kvm_hv {
- 	 */
- 	unsigned int synic_auto_eoi_used;
- 
--	struct hv_partition_assist_pg *hv_pa_pg;
- 	struct kvm_hv_syndbg hv_syndbg;
- };
- #endif
-@@ -1446,6 +1445,7 @@ struct kvm_arch {
- #if IS_ENABLED(CONFIG_HYPERV)
- 	hpa_t	hv_root_tdp;
- 	spinlock_t hv_root_tdp_lock;
-+	struct hv_partition_assist_pg *hv_pa_pg;
- #endif
- 	/*
- 	 * VM-scope maximum vCPU ID. Used to determine the size of structures
-diff --git a/arch/x86/kvm/kvm_onhyperv.h b/arch/x86/kvm/kvm_onhyperv.h
-index f9ca3e743..eefab3dc8 100644
---- a/arch/x86/kvm/kvm_onhyperv.h
-+++ b/arch/x86/kvm/kvm_onhyperv.h
-@@ -10,6 +10,26 @@
- int hv_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, gfn_t nr_pages);
- int hv_flush_remote_tlbs(struct kvm *kvm);
- void hv_track_root_tdp(struct kvm_vcpu *vcpu, hpa_t root_tdp);
-+static inline hpa_t hv_get_partition_assist_page(struct kvm_vcpu *vcpu)
-+{
-+	/*
-+	 * Partition assist page is something which Hyper-V running in L0
-+	 * requires from KVM running in L1 before direct TLB flush for L2
-+	 * guests can be enabled. KVM doesn't currently use the page but to
-+	 * comply with TLFS it still needs to be allocated. For now, this
-+	 * is a single page shared among all vCPUs.
-+	 */
-+	struct hv_partition_assist_pg **p_hv_pa_pg =
-+		&vcpu->kvm->arch.hv_pa_pg;
-+
-+	if (!*p_hv_pa_pg)
-+		*p_hv_pa_pg = kzalloc(PAGE_SIZE, GFP_KERNEL_ACCOUNT);
-+
-+	if (!*p_hv_pa_pg)
-+		return INVALID_PAGE;
-+
-+	return __pa(*p_hv_pa_pg);
-+}
- #else /* !CONFIG_HYPERV */
- static inline int hv_flush_remote_tlbs(struct kvm *kvm)
- {
-diff --git a/arch/x86/kvm/svm/svm_onhyperv.c b/arch/x86/kvm/svm/svm_onhyperv.c
-index 7af8422d3..3971b3ea5 100644
---- a/arch/x86/kvm/svm/svm_onhyperv.c
-+++ b/arch/x86/kvm/svm/svm_onhyperv.c
-@@ -18,18 +18,14 @@
- int svm_hv_enable_l2_tlb_flush(struct kvm_vcpu *vcpu)
- {
- 	struct hv_vmcb_enlightenments *hve;
--	struct hv_partition_assist_pg **p_hv_pa_pg =
--			&to_kvm_hv(vcpu->kvm)->hv_pa_pg;
-+	hpa_t partition_assist_page = hv_get_partition_assist_page(vcpu);
- 
--	if (!*p_hv_pa_pg)
--		*p_hv_pa_pg = kzalloc(PAGE_SIZE, GFP_KERNEL);
+Specifically, this change in control-flow (L110-111 on v6.12.96):
+
+```
++ pcie_capability_read_dword(dev, PCI_EXP_LNKCAP, &lnkcap);
++ if ((lnkctl2 & PCI_EXP_LNKCTL2_TLS) =3D=3D PCI_EXP_LNKCTL2_TLS_2_5GT &&
++    (lnkcap & PCI_EXP_LNKCAP_SLS) !=3D PCI_EXP_LNKCAP_SLS_2_5GB) {
+```
+
+and this call within that if-block (L115 on v6.12.96):
+
+```
+                pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, lnkctl2);
+```
+
+I had used print-debugging to narrow things down a bit. With the old functi=
+on, one of the PCI devices in this machine would pass over the first if-blo=
+ck at the top of the function, and fall-through to the final ret. With the =
+`e9e726107170` patch, the device enters the revised if-block copied above a=
+nd fails on the `pcie_capability_write_word()` call.
+
+I can confirm commenting out the `pcie_capability_write_word()` call does f=
+ix the issue, as I am currently typing most of this email from a patched v6=
+.12.96 on one of the affected machines. I tested v6.12.121 with the same `p=
+cie_capability_write_word()` call commented out, however it fails to boot. =
+I have not looked yet to see what else changed in this area of the codebase=
+ in versions >6.12.96.
+
+The device, if I interpret my dmesg/ lspci correctly, is:
+
+```
+00:1c.2 PCI bridge: Intel Corporation 6 Series/C200 Series Chipset Family P=
+CI Express Root Port 3 (rev b4) (prog-if 00 [Normal decode])
+        Subsystem: Dell Device 04ad
+        Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr-=
+ Stepping- SERR- FastB2B- DisINTx-
+        Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=3Dfast >TAbort- <T=
+Abort- <MAbort- >SERR- <PERR- INTx-
+        Latency: 0, Cache Line Size: 64 bytes
+        Interrupt: pin C routed to IRQ 18
+        Bus: primary=3D00, secondary=3D02, subordinate=3D02, sec-latency=3D=
+0
+        I/O behind bridge: 2000-2fff [size=3D4K] [16-bit]
+        Memory behind bridge: e1000000-e19fffff [size=3D10M] [32-bit]
+        Prefetchable memory behind bridge: e0000000-e09fffff [size=3D10M] [=
+32-bit]
+        Secondary status: 66MHz- FastB2B- ParErr- DEVSEL=3Dfast >TAbort- <T=
+Abort- <MAbort- <SERR- <PERR-
+        BridgeCtl: Parity- SERR+ NoISA- VGA- VGA16- MAbort- >Reset- FastB2B=
 -
--	if (!*p_hv_pa_pg)
-+	if (partition_assist_page == INVALID_PAGE)
- 		return -ENOMEM;
- 
- 	hve = &to_svm(vcpu)->vmcb->control.hv_enlightenments;
- 
--	hve->partition_assist_page = __pa(*p_hv_pa_pg);
-+	hve->partition_assist_page = partition_assist_page;
- 	hve->hv_vm_id = (unsigned long)vcpu->kvm;
- 	if (!hve->hv_enlightenments_control.nested_flush_hypercall) {
- 		hve->hv_enlightenments_control.nested_flush_hypercall = 1;
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index 81aa80a8e..711175b87 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -538,22 +538,14 @@ module_param(enlightened_vmcs, bool, 0444);
- static int hv_enable_l2_tlb_flush(struct kvm_vcpu *vcpu)
- {
- 	struct hv_enlightened_vmcs *evmcs;
--	struct hv_partition_assist_pg **p_hv_pa_pg =
--			&to_kvm_hv(vcpu->kvm)->hv_pa_pg;
--	/*
--	 * Synthetic VM-Exit is not enabled in current code and so All
--	 * evmcs in singe VM shares same assist page.
--	 */
--	if (!*p_hv_pa_pg)
--		*p_hv_pa_pg = kzalloc(PAGE_SIZE, GFP_KERNEL_ACCOUNT);
-+	hpa_t partition_assist_page = hv_get_partition_assist_page(vcpu);
- 
--	if (!*p_hv_pa_pg)
-+	if (partition_assist_page == INVALID_PAGE)
- 		return -ENOMEM;
- 
- 	evmcs = (struct hv_enlightened_vmcs *)to_vmx(vcpu)->loaded_vmcs->vmcs;
- 
--	evmcs->partition_assist_page =
--		__pa(*p_hv_pa_pg);
-+	evmcs->partition_assist_page = partition_assist_page;
- 	evmcs->hv_vm_id = (unsigned long)vcpu->kvm;
- 	evmcs->hv_enlightenments_control.nested_flush_hypercall = 1;
- 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 08db68c29..a571d3e78 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -12500,7 +12500,9 @@ void kvm_arch_sched_in(struct kvm_vcpu *vcpu, int cpu)
- 
- void kvm_arch_free_vm(struct kvm *kvm)
- {
--	kfree(to_kvm_hv(kvm)->hv_pa_pg);
-+#if IS_ENABLED(CONFIG_HYPERV)
-+	kfree(kvm->arch.hv_pa_pg);
-+#endif
- 	__kvm_arch_free_vm(kvm);
- }
- 
--- 
-2.56.1
+                PriDiscTmr- SecDiscTmr- DiscTmrStat- DiscTmrSERREn-
+        Capabilities: [40] Express (v2) Root Port (Slot+), IntMsgNum 0
+                DevCap: MaxPayload 128 bytes, PhantFunc 0
+                        ExtTag- RBE+ TEE-IO-
+                DevCtl: CorrErr- NonFatalErr- FatalErr- UnsupReq-
+                        RlxdOrd- ExtTag- PhantFunc- AuxPwr- NoSnoop-
+                        MaxPayload 128 bytes, MaxReadReq 128 bytes
+                DevSta: CorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr+ T=
+ransPend-
+                LnkCap: Port #3, Speed 5GT/s, Width x1, ASPM L0s L1, Exit L=
+atency L0s <512ns, L1 <4us
+                        ClockPM- Surprise- LLActRep+ BwNot- ASPMOptComp-
+                LnkCtl: ASPM L0s Enabled; RCB 64 bytes, LnkDisable- CommClk=
++
+                        ExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-
+                LnkSta: Speed 2.5GT/s, Width x1
+                        TrErr- Train- SlotClk+ DLActive+ BWMgmt+ ABWMgmt-
+                SltCap: AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Su=
+rprise+
+                        Slot #2, PowerLimit 10W; Interlock- NoCompl+
+                SltCtl: Enable: AttnBtn- PwrFlt- MRL- PresDet+ CmdCplt- HPI=
+rq- LinkChg-
+                        Control: AttnInd Unknown, PwrInd Unknown, Power- In=
+terlock-
+                SltSta: Status: AttnBtn- PowerFlt- MRL- CmdCplt- PresDet+ I=
+nterlock-
+                        Changed: MRL- PresDet- LinkState-
+                RootCap: CRSVisible-
+                RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna-=
+ CRSVisible-
+                RootSta: PME ReqID 0000, PMEStatus- PMEPending-
+                DevCap2: Completion Timeout: Range BC, TimeoutDis+ NROPrPrP=
+- LTR-
+                         10BitTagComp- 10BitTagReq- OBFF Not Supported, Ext=
+Fmt- EETLPPrefix-
+                         EmergencyPowerReduction Not Supported, EmergencyPo=
+werReductionInit-
+                         FRS- LN System CLS Not Supported, TPHComp- ExtTPHC=
+omp- ARIFwd-
+                         AtomicOpsCap: Routing- 32bit- 64bit- 128bitCAS-
+                DevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- ARIF=
+wd-
+                         AtomicOpsCtl: ReqEn- EgressBlck-
+                         IDOReq- IDOCompl- LTR- EmergencyPowerReductionReq-
+                         10BitTagReq- OBFF Disabled, EETLPPrefixBlk-
+                LnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- Speed=
+Dis-
+                         Transmit Margin: Normal Operating Range, EnterModi=
+fiedCompliance- ComplianceSOS-
+                         Compliance Preset/De-emphasis: -6dB de-emphasis, 0=
+dB preshoot
+                LnkSta2: Current De-emphasis Level: -3.5dB, EqualizationCom=
+plete- EqualizationPhase1-
+                         EqualizationPhase2- EqualizationPhase3- LinkEquali=
+zationRequest-
+                         Retimer- 2Retimers- CrosslinkRes: unsupported
+        Capabilities: [80] MSI: Enable- Count=3D1/1 Maskable- 64bit-
+                Address: 00000000  Data: 0000
+        Capabilities: [90] Subsystem: Dell Device 04ad
+        Capabilities: [a0] Power Management version 2
+                Flags: PMEClk- DSI- D1- D2- AuxCurrent=3D0mA PME(D0+,D1-,D2=
+-,D3hot+,D3cold+)
+                Status: D0 NoSoftRst- PME-Enable- DSel=3D0 DScale=3D0 PME-
+        Kernel driver in use: pcieport
+```
 
+My other optiplex has the same device inside. I am not knowledgeable enough=
+ of PCI nor this part of the kernel to attempt a proper patch. I can howeve=
+r provide more information about the machine/ command output upon request a=
+nd I can test fixes if someone is able to put one together.
+
+Thanks, Matthew
