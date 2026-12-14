@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239287;
-	b=rsyLYXCJr6ufHiCvrPrA07A2nrbScQWPtXJfQC9FS2/FMn/dOCfTiPArJ7h3mNvA/Nex
-	 e5HUtXLHke8eew69rZorBSir1hhdCnekRs0C2lgHxyzfafaIA+UA1B7n685wfDI4rOjfY
-	 +pnx0qUVWiAj3iiGkBfd5fOw9jEtoDM3sUk8ToUOrHdtHDoNj62+xRpIXmjtQjf8vqhmC
-	 6kaGdeANgD14lhBAEnyFLtg2HKA9XEltyCORnc9md1ySF7PPdbgEqf6s/jRu9cVyN8Pn7
-	 MJVGyu4nolt3ZQ9x+bZfW1On+vl1SD1/J0t36tlHCFawn8AYd63AJnkV/FIlC6AIrCA==
+	b=LhYWdffkuNOu/1NPTQVGswcUk7HeZW/mmcmXtQFrzekPg2p4113XjTe95eOelW5atEiP
+	 MpOLjkiP/EYsBRD/UfDvD12g4ghryI0m9YbkGOnxHYsi/9jYDkXowulLlJnINb8y9vsnG
+	 2bPnTjDHcYpQFsVbPtg/kJXJOEsiGZTWdelW596JF04lxYodjqJdhQpSTndM/TrxrIiwc
+	 fys2xUFpyN4ZH0++QXhh8MXVFPT9qS0lsEW7rbLtoAFyOdCLJSACNHd2nmqG4mfgkmBHA
+	 vPPswUiPmwsWEhufvlYguT8xL79+by24knU5fy61ohuYLzqCE15kPuZiwvfKcXHjAOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
-	b=hurrbRqUxuSE0IsFIfB+2mIW/7sDoIaRPvOFCFPGtO5hm0+2/V9LO0a4fTlMBz9HIy5N
-	 3X8wC+nPMmRfMCYy/TJhVWCRTycULWaT/y1oK3BAL3HTp+WfmLwvzDxLj41mmw+BIcjx2
-	 JnzGzm08TkCQtMSJplxRhKHWWxiSUZ44fBKgfFWYyeQSpjz48qSLniK+0k4nPNkr76pZS
-	 KVaP0J2c543/nrVSFnXuCbd0CyEc8NuUXoVBOPusREdemRiILuhaWNuUFwjh5taT/MvaZ
-	 c+WobIjOUrRTREEkPj0N2W+0jPCybkrqvT/iDUrI8dXycpdD4k4wA3iBDs+Xqk+U4UQ==
+	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
+	b=d1pMfKq/xvTBc3spy+Q2wRzv46DWwet6f7HJtTf4UHupTVaHoK/Dkd8SIoh0lNxaaiYD
+	 oDxj6lL9xGFYRIrpMp4NGEqjV8TTc8vdocLSbRimQ5tS0jndF0mA1DtpSqrc++WK30zKw
+	 QqJLnGEFTHr/9XOpIgpXmzTEl7iqGUUvEbSLQ4DvI/qlMmXgTohv52Y8JOfu4LHMeDmnX
+	 43rqcAeDDZvFu/oFN15j6dMdYvgZn7zf12A82UARgOS6nXgQEv668rGGo3OjmVwlJCu2g
+	 qgm76RJ+tZ5RrVnYJdn/k9QdBUS/BVz14JhCbwSkeRvyNaSJE5PESjcgBSq/vf7BcfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="na/q8hcX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A20260753E3;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F566075CC8;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4471F01811;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=na/q8hcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D991F0180F;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
+	s=k20260515; t=1797239287;
+	bh=DbK0UcyaN/vv9DIBbZIakoEOqBkGyaVjlP1yr38Px5w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NJ0ACT6OTNLVo5Q87TXQjX+jQdomq/v9fElsNa517DbnXcDHz7JD0djNeFjVrjDDn
-	 Favo4yNR9yw77vDzd5Yhp7NgPJXfLDKTWBXqDZzmuxwVtNMhX7OUHVYm4tniH+tXIX
-	 K6zC1P2X36yKbO9g08KW9xYmAlf9JRG2xTzPgw/96Yko+aBvlOPVk9zHEU3yMwONkO
-	 6hx+DGJ+5PfIie3I1N3l7f5BgLjPaT0pIvx3KNXHSwsMOsXN2neClS7L+2ibDKdYyT
-	 aR8bveG8kr+CG9LyKNeGt41WuSrD3qC9k9HZQdTxv7q/dn5Tj2O43BcriVfQVtudyf
-	 hp1ZkAS28y5sg==
+	b=na/q8hcXosdmSKKN4wE2u8HBCWRgWIm5eJBo1zm4LJ3+4ZJQYLEr0Nm3hSPIp+xzD
+	 mM8VnS28FQKmqZyx7BXLOtoQ8SQCAwG2EBp7hL4Fe0tG/dhq/HEXc9THb1RC084eng
+	 fRRaNoBgDDQn20LIMT59SMizFtE0LB9BLz3hn4Hl20Q2iGIwPjwNaL7TNRgNICdKi9
+	 iAFleMeZk9Dy5AkxslCZNXJmqtWzW57dWijmMcgqUUTqcZGSQMID18VPJPtSOS/EvQ
+	 rye903qOZ/qVt3cceYyDIkl1hVUrCemq7XJwCIVwVX7pmPoJxzxtkkd5UU+ASLusFw
+	 nueq9bT1n8cmg==
 Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Dave Jiang <dave.jiang@intel.com>, 
-	stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>, dmaengine@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: idxd: initialize perfmon before setting up
- interrupts
-Message-ID: <20261214-dynamic-agile-raccoon-67f3dc@quoll>
-References: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Fei Li <fei1.li@intel.com>, Shuo Liu <shuo.a.liu@intel.com>
+Subject: Re: [PATCH] virt: acrn: set up the ioreq handler before /dev/acrn_hsm
+Message-ID: <20261214-mellow-rose-hare-71b1d0@quoll>
+References: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,52 +58,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261209214304.1045803-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 21:25:33 +0800, Yuanfu Xie wrote:
-> idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
-> The former registers the MSI-X handler with request_threaded_irq(),
-> which enables the interrupt immediately. idxd_misc_thread() calls
-> perfmon_counter_overflow() when a performance-monitor overflow
-> interrupt is reported, and that function dereferences idxd->idxd_pmu,
-> which is only assigned by perfmon_pmu_init(). A pending perfmon
-> overflow that survives a device reset, or any overflow reported
-> during probe, crashes the kernel with a NULL pointer dereference in
-> perfmon_counter_overflow().
+On Thu, 10 Dec 2026 05:43:03 +0800, Yuanfu Xie wrote:
+> hsm_init() publishes /dev/acrn_hsm with misc_register() and only then
+> calls acrn_ioreq_intr_setup(), which registers the hypervisor upcall
+> handler (acrn_setup_intr_handler()) and allocates the ioreq_wq
+> workqueue.  ioreq_wq is a file-scope static in drivers/virt/acrn/ioreq.c
+> and stays NULL in between.
 > 
-> Initialize the perfmon PMU before the interrupts are set up, and tear
-> it down on the error path after that point.
+> Once misc_register() has added the device, a process on another CPU can
+> open /dev/acrn_hsm and run the ioctl sequence ACRN_IOCTL_CREATE_VM,
+> ACRN_IOCTL_CREATE_IOREQ_CLIENT, ACRN_IOCTL_DESTROY_IOREQ_CLIENT while
+> hsm_init() is still between the two calls.  ACRN_IOCTL_DESTROY_IOREQ_CLIENT
+> reaches ioreq_pause(), which calls drain_workqueue(ioreq_wq); with
+> ioreq_wq still NULL, mutex_lock(&wq->mutex) dereferences the NULL
+> workqueue and oopses, killing the task that called the ioctl.
 > 
-> The crash seen when the interrupt arrives during the window:
+> Trace from the v7.3 KASAN test kernel with an unmodified acrn module; a
+> test module holds hsm_init() for 2 s right after misc_register() and
+> fakes the hypercall returns, so a program on a second CPU can run the
+> ioctl sequence inside the window:
 > 
->  BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
->  Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
->  Call Trace:
->   <TASK>
->   perfmon_counter_overflow+0xb1/0x240 [idxd]
->   idxd_misc_thread+0x525/0xac0 [idxd]
->   irq_thread_fn+0x45/0xb0
->   irq_thread+0x275/0x470
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
+>   BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+>   Read of size 8 at addr 0000000000000078 by task repro/81
+>   CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1
+>   Call Trace:
+>    <TASK>
+>    __mutex_lock+0x109/0x1500
+>    drain_workqueue+0x28/0x1c0
+>    acrn_ioreq_client_destroy+0x38/0x260 [acrn]
+>    acrn_dev_ioctl+0x9b9/0xed0 [acrn]
+>    __x64_sys_ioctl+0xc6/0x110
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000078
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
+> 0x78 is &wq->mutex + 0x58 with wq == NULL: the mutex_lock() at the top
+> of drain_workqueue().  On a kernel without KASAN the same call
+> faults and the ioctl task is killed by the oops.
+> 
+> Move acrn_ioreq_intr_setup() before misc_register() so the upcall
+> handler and the workqueue exist before the device node appears.  The
+> failure paths stay correct: when the workqueue allocation fails,
+> acrn_ioreq_intr_setup() releases the upcall handler itself, and a
+> failing misc_register() now rolls both back through
+> acrn_ioreq_intr_remove(), whose destroy_workqueue() is skipped while
+> ioreq_wq is NULL.
+> 
+> Fixes: 72f293de3ff4 ("virt: acrn: Introduce I/O request management")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/dma/idxd/init.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
+>  drivers/virt/acrn/hsm.c | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
 > 
-> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-> driver bound to a QEMU virtio-serial-pci device through a dynamically
-> added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
-> interrupt right after request_threaded_irq() dereferences the NULL
-> idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
-> change applied the same injection produces no warning. Both the
-> unmodified and the patched module build with W=1 without new warnings;
-> checkpatch --strict is clean.
+> Tested in a QEMU/KVM guest on a v7.3 test kernel with KASAN and lockdep,
+> with the acrn module built from the unmodified v7.3 sources (the two
+> hypervisor upcall helpers the guest kernel does not provide are supplied
+> verbatim from arch/x86/kernel/cpu/acrn.c, since CONFIG_ACRN_GUEST is
+> off).  A test module holds hsm_init() for 2 s right after misc_register()
+> and fakes the hypercall returns, so a program on a second CPU can run
+> the open/ioctl sequence inside the window: the report above came out in
+> 3/3 runs with the unmodified module.  With this patch applied the same
+> test gave no report in 1/1 run and the test program exited normally.
+> The module builds with no warnings before and after the patch (extra
+> kbuild warnings enabled); checkpatch --strict is clean.  The hsm_init()
+> order is the same on master b83b037f934e, where the patch applies.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
