@@ -1,81 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228598;
-	b=XWV46KCObbdjpKf23EhER950MoswdvEvxT5StVpx6xdPNQAhF9ZizEOdCi3xicFd8vEQ
-	 /oCddtZZUr7OSOjVaNb1DxNiU1djXJgcFWiQrxF6UO8QFVYtorC/HQRuLYxxLljd49LZp
-	 he7aZamKVWNzDhfYX9/kCPGy+m6JBy0vJ8+w+r0eqczRz3cypjZPHvziVtmaHPNynUhBm
-	 rRT4CiVRDQasDpp1enkwY8rNvLOsbxE7Z8mGq5XwDtAAZw4/9+Nna8uOakhyIWzy1lrQZ
-	 CsibBnnmXRTEcjZyz7mm7ope03E+Fk3LpV0RVTQXgFwZpMRq/oPDuQt8JfU6o2KmBkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228598;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tj4j/2afopAp3Gr3qkSBeUvu1walVeWlE5v2dKFRTtw=;
-	b=w5cmmASXwD9Vp52lpWivGaTYdAxFyBLdp8B7Fa2fGDnISMB+I4Isucw6I6Vk7FPeizuV
-	 +XcGmMT9IWCAqe5mR1S0QqBzyjekH6h1AF80wCqG8XsNFAYFfARtRKPdhp5TQ1GacrkFN
-	 KMYQYzjuyyZXcHYulAMvPrCw8vgNDLPRelMG5MOaHMD4zLJxHawzZWViT5CuaGhD6H13H
-	 eOP/b2ULBjEdcpkUjythqVdqDbkgDEnXRDGA+ZDrQuXqdz2wKKmOG1TNdJi3rhb2CBYyr
-	 HcWqa0GWcdH12NrF4hVANDLxhSTjF5DKLyl2xitNy2bwUhihBwxfPxSwIkcHo+13YPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d9sCechn;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797229179;
+	b=LBKIBX/X7alM1xxags1jRI3mlcRGB1jzGl1yFtek/glFG605UWPq+CIu3Wu6jip4C2my
+	 pIlye5l/+ka5qNKwYHBB+BvZtcrKOC8qHqaDN2JnbB5P094lJmLSQ2sNnTEIF3UpGR6XJ
+	 2Y5/ebA0kuGfZRfhrp0VrlNOES2DGeJdCQV3h7Jvrx7a9cT30wTv/CcxaK1huUQg+PoTO
+	 t8X2NOiCIsOrwZ9k85ebXg+4HAenvvIcdwlYxfOF9ohtJIhXMq18YeRdALTRwJQ6fJZzc
+	 Jg5/ldOOLKYEiqWwUc0j7l0INfoHLyM0ahFEk8QYHAOmEvO1GgZi6DRIinDfJ7bOgMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+	b=5qPSH5kSm8odDZmDKTBiZNMmoveDhz2EoVZIG/qrhitTdj5P9qNL2q5hGq9hoqznJOzO
+	 OzZaarI6G6OKtm4eDGVgQ2vKQGjagFZqMGKQiBvCgG+OzIHAxsd4UozS3NpUruHA2hYTf
+	 YXWHoigGoCPllFTP/vzQ74NtuA8Kn3OzPDwCvNDgVgmu+FepcPa3xaL1dDXz8HvOzKtx7
+	 a+ZyiziUCLeHujUdQDTnQWbQLOwdcPTTWPBdgHrRVCxijQ2Jj8aJG4D+9zF3N1G/Qc7Hu
+	 svFcygRnu/h1O1FuG7XNPq0YjuDBeSxl1rDJ+9ogAx4RTxpHEca6Bzf9mY8bF3r09RA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B024A606A31D;
-	Mon, 14 Dec 2026 06:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B024A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B942606A329
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 06:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B942606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=d9sCechn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797228594;
-	bh=tj4j/2afopAp3Gr3qkSBeUvu1walVeWlE5v2dKFRTtw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d9sCechnBKX58Rnp7exrOlCzGKB5BsTFfaj0Dxc3JxS5E9wCzG7CTh6IktoDWLaPC
-	 sB7JE3aJFzViirAWLXzbl/EG40g0gfxdnQuu5ZANKxRccJt36n+4cR8ckPHrX845G7
-	 0Dlesnv+uIAE5vRGjxfhxLYnQWT4HARVvj4VLXkU=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 2738907A; Mon, 14 Dec 2026 14:09:51 +0800
-X-QQ-mid: xmsmtpt1797228591tvglkjemo
-Message-ID: <tencent_DBD88F0D640F9895CE89A80EF6320F73DC06@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoeDXU+O4yvvU8kj2PuSjYxxyOz5GEJICad/U811HtfeSoSuhVXwL
-	 5pQtrpDmZBqV9bR4yVDAqIzt4EY4ZnBGlUVdrci9tx+g/MlOPinmX0Pb6v5Voh7RgIiWL1mTAx1i
-	 SCt0xOpWcSEnW7dmk8ogOe5/AaPo4g/bVpaJA0tHenueCmpTnlEQ/zHTVA73ENq6tA9PFEnAJV9n
-	 uWzmJeC79iG/332Ap9B7W8i5wFgQfH73nyY9EaqG+s+cVcWtcCbUKMBpsVyX1GtfSLhF383aVVZ+
-	 4CsgTq/fLBfcWG+xqgEw25b7Y7KVFpuOhKW+SfLFZZTNaeziqGkgwU0yKfAF+B9YZmonhloRbFh4
-	 DkmfaYPBAetAQXPGCXvM1EDyRL4hmHYet5e6/FjI/sdBbQRX+NHiUundHhwpV7qEfRRAGkohEWMt
-	 m4VAcktDBz2OKoaQTOJ8aC9JG8nfDhr1akE2tsPv4AkKYGmYVnqbvMU6mjD77mxokutVVRJiciL2
-	 1PxXXzJYOesYLXX2FqEuEicF7ZX2yFbrP6p1GI6tcgHUn5ku8c49BdFDKENf8xnJs4pIsW2UH1cF
-	 fBdNDO39WDG+0Y6I99Ulbvxbh4WZiHv2l6CArM5KUu9SQKvuLAqfv8o2Q/806jX7EV+riGgBh4o3
-	 wvA/cgCUmT3RQUzhiSabQpjprskaLzw55xfiul/uMTEW9jnAP0P8LJbXza3K80jxFLXO7Zt70uhZ
-	 +fLoz6utyf/0ozOmRulpVxI8LlolwBpDeyAroKKztoGviz0bsGmg9zQq4ch59NavWpP/1k00fR1q
-	 noHagMywRv8tpC8ptLOoubH8JPuwXhZDEbD2L1DwKJ7bNlpYxRzDQEXZYnraX7Xvntu5btZqQiS3
-	 kFQ3v0A18Mb74tdB1AImOULaMnc0W+lyd42m6yoOklu4RI4kxrczKChsuMuvw5DXmodxfFtmaeW/
-	 uVABBVXLQHbzUudNaPDRsHmICXoIZTNqAmd4NJGUNIgNvZLPiQZbxlntTnda+tFQabO5Jx92T91n
-	 iaNRjju0rLmJGThJ4E+ObMe3W/qbNuotc50mUNPML+C9TXQhAvICDO3pnFxzlE519JET0MbVV/Gp
-	 izGzNCsA9QSzD8rXfy+2PLfTcUwInWKipu/Vm5m/sIg/qkYKA=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: net2280: remove sysfs file before unmapping registers
-Date: Mon, 14 Dec 2026 06:09:42 +0000
-X-OQ-MSGID: <20261214060942.1410213-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
-References: <tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com> <2f6395fa-e9dd-4c30-8066-68c10b3b2477@rowland.harvard.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so3264926a12.2
+        for <stable@vger.kernel.org>; Sun, 13 Dec 2026 22:19:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797229177; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F378cmsn4ExNpFLQW2UdIibYrvOvVdN+pHvGLYFgROgrlfmKXgWOEg4F2UqPLwP6YU
+         hRWfaO2TDStQJVl2Ylgb7KTzFGwRs+Ifi2fcD6kFXEDBWWdda6D7j8fsrAHg0S7om1Bn
+         YG8vqDUR/ngmX9w6sx/SXbuHx+AwOSv8Fc5skYxHqFT8Sx/tfyj2z9XDjZ/KPtm3sBl4
+         E7xD+Qthq3y3/cJwsozXl5aGY3SmtiuJNKZHWYK8BhIO30JjF/sRNmyB3f2tSmPsH330
+         UW4mMr4j/qTiBwL+7iE5CF0ZerKGx0txSi5JdRBVvkB8MGrpe7Q3mVduRNTTtImWMXrm
+         rwlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        fh=EG7Qkjq1SF0tBDXl/PUp89f5fA3V1kQH+9aNRnjutog=;
+        b=VD/XdJzwPN2mwcLAe/+JOUMLRe6Mnv0JQJofgeSD2Oig2sSz7Kbs150UUs4ZyrrSPW
+         ilcOUkkvn2M/2FTCQQR+fTXQC2zk5W1Jcl90LJiJBDvESyOFfB9pI5lRkZEAzJCsSLs2
+         uRtSJVxUMXkTLVtrZO8KLqfKePSMxpIMVUhe4pmF/CEz4wnEg1OeSO4FbR2+cUq2OROS
+         KUpf5+YQ5grh4L3jR9Rlsvh6tCWfsRXAyhpEjCq4pjPzCNIKklq1MJEccetUl81T8WUj
+         ql/fenqOLj5RmvyNH0Ny1kxFQIP9+jTbKTqIWJwnQhHk5N9XC3PXczo0zX4xlLfjYQWU
+         my1w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797229177; x=1797833977; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        b=R5NwBCBLV2hF3k/B7IWNIFgPtTbTFmlZ7NbN+NVglnI0s+1q80UaZtB/rD4KynmTaY
+         Ogauk0W52MEihdNGZki8gCdwr9cXObLXag9Ijk5iVh29HOY5raj2+mVgA1xfLKBM7FCl
+         KFid+Zg5pymMf+RjNraRlM0jdoNAuCPzzz+UIdPQaDwvH0I/RnfOJ2mexAjw7xu4wIn4
+         tzOWetD3NPb0IuUV1XpCYeuWbwxFSbcZ7MAbqxgQSWYlGEbQ/tdp8kYLVCFSo+nG20QK
+         LKQmx+hf2vEoId/jvSUx1Z9SDAaywuaAZh7/M9E4rC0j6U3HCU62AKpznDtoIjpOe7RQ
+         IhDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797229177; x=1797833977;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
+        b=y9WK/a8WcV+BA9gSd2y0OowcL8vhFBE+0RatlwqaAx8pgmBo0QO+dNiojLrg82Y8GM
+         JO6fsuo8F0HqlPAzYF9JgIys9j1WSz4LPWn5YedmdGr7zVKvEyQapr3Rycvio0TR0o0i
+         4ogCnyu12aS7O/77RddDFnHyWtuCP8/bBHbuDMSlGMpvZuXSGjNdvG6Txzuel6Yd1Dzm
+         gWZyb1vICqN01VQ2Y+aZswl6zwF8AC0FGSHnWwvePxzKzjoYceL/eOemExakGG3+h7fG
+         i3+VtAXqLiT6VIw9BsIcQt5BtgB/IxhO84fmgr68rDrcGp1F+8F6x/PpaLFE9IoREB7K
+         yTpA==
+X-Forwarded-Encrypted: i=1; AL+hErF6aC5fGa6FFuYPRoW5gxCyIdsX2BrrjmOuX2Y+TXShBU+4fbKOtby06dvHi3umVlfJD7S4zFk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5Z9TWV5ZZpcE9Eued12uxhOTpEfrLxZoO9IkKzWssZlapqGs4
+	+3oq4VMp6t67UaVSMlqBTzPLL2TBE4//bF26gxgUARVQC5GB71AmxYd/z9AoK+KBTcVsrQI0Wcv
+	bdjYjAOLSLRVCPtvgaYAfLoIJZSjAQRVuvaq1hoRenWdab5YKiuF72uGFC8z8
+X-Gm-Gg: AZFdTZcoabFd5e605acG04w90l8sPLmenkrapHpse7WYpO+04mwVz1yKqt9vnvTCCO9
+	vULGIc5CdrQ8+kN9/3vPdCutVz+nsuqdJ1fVbfwmtsLSBhdqSRJrZxBAfi64re5w5GOFKk7BDXq
+	i1BC/BWBfiNWoBJpwWBoAc9RYzKPJpo2ZoHM3Me6FKEGAkwvG1U2354DZlkJw8BddgoV+/dbfHs
+	wuvF7Pu/9cS1rCB0Orixy+Hj4oUyMtK0PNcV/ElA6yDtlxOUqKO3uGOvp5DjUfkXg9mtWzzwbmV
+	FmwCpHW3GHeDQ/7e3eMBHTMXxJtcflOZiEPMvIIbYPW4ADOf3ufW1xBcs29BsmmnkUcwparyzLu
+	WUj/90m/hpR+JNj1MHzP6mO4FMhK/r2bTQdpDWm5jwE8dR0wlnJSMZoRvyU/4Zu6K9zMZEZyRFR
+	5NuEUk4RyRkq+2hBpYMuVAdZpw3es=
+X-Received: by 2002:a05:6402:c74f:b0:6bc:2073:15d5 with SMTP id
+ 4fb4d7f45d1cf-6c36887744amr2607547a12.3.1797229176874; Sun, 13 Dec 2026
+ 22:19:36 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,76 +104,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
+In-Reply-To: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Mon, 14 Dec 2026 07:19:22 +0100
+X-Gm-Features: Aa3M54pK7bMx0i8TJ_j2UUGymW0X7n5eknbJn9nsTokNiHaNmPqOmza9e_gpkCY
+Message-ID: <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
+To: anhnh.4work@gmail.com
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-With CONFIG_USB_GADGET_DEBUG_FILES enabled, net2280_remove() unmaps
-the controller registers before removing the registers sysfs file.
-A concurrent registers_show() can therefore read from unmapped MMIO.
-The callback takes dev->lock, but net2280_remove() does not hold
-that lock across iounmap().
+Hi Anh,
 
-This can cause a page fault in registers_show(), as observed on x86:
+On Thu, Dec 10, 2026, Anh Nguyen Hoang wrote:
+> fanotify allocates its buffer for this 28-byte handle with kmalloc()
+> and does not clear it. A FAN_REPORT_FID event for such a directory
+> then carries 8 bytes of old kernel memory in parent_ino and copies
+> them to user space.
 
-BUG: unable to handle page fault for address: ffffc90001a0002c
-Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-RIP: 0010:registers_show+0xa5/0x8c0 [net2280]
-Call Trace:
- dev_attr_show+0x4d/0xc0
- sysfs_kf_seq_show+0x159/0x280
- kernfs_seq_show+0xc7/0x100
- seq_read_iter+0x34e/0xa00
+I tested this with and without the patch, KASAN kernel booted with
+init_on_alloc=0, CephFS from a vstart cluster, nfsd in the same VM.
 
-The sysfs file is the last resource created by net2280_probe(), just
-before usb_add_gadget(). Remove it immediately after usb_del_gadget()
-so teardown reverses registration order and active reads finish while
-the registers are still mapped. The same cleanup runs from done when
-usb_add_gadget() fails.
+Without the patch, 20 FAN_OPEN events each for d/.snap and d/.snap/s1,
+as root and as uid 1000 with an inode mark: in 70 of the 80 events
+parent_ino held a kernel direct-map address, in the other 10 some
+other leftover heap bytes:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
+  ino=10000000001 snapid=ffffffffffffffff parent_ino=ffff888109242800
+  ino=10000000001 snapid=2                parent_ino=ffff888109130d00
 
- drivers/usb/gadget/udc/net2280.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+So what reaches user space is mostly a kernel pointer; it may be
+worth saying so in the changelog.
 
-Changes in v2:
-- Move device_remove_file() immediately after usb_del_gadget()
-  to reverse the probe order, as suggested by Alan Stern.
+With the patch, parent_ino and hash are 0 in all 80 events, and the
+handle equals the one name_to_handle_at() returns.  A handle with a
+parent (d/.snap/s1/sub) is the same with and without the patch.
 
-v1: https://lore.kernel.org/r/tencent_C40A515AEC1E1EA1B8B81F3EC80D307E9D07@qq.com
+> This changes the handle that NFSv4 LOOKUP returns for these two
+> directories. [...] After a server update, a Linux
+> client gets a different handle from its next LOOKUP, drops the
+> dentry and detaches any mount on it, once.
 
-Tested on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_USB_NET2280=m,
-CONFIG_USB_GADGET_DEBUG_FILES=y and KASAN enabled.
+Confirmed as described.  Without the patch an NFSv4.2 LOOKUP returned
+parent_ino == ino for d/.snap and d/.snap/s1, READDIR on d/.snap
+returned 0 for s1, and "ls -l d/.snap" detached a mount on
+d/.snap/s1; NFSv3 returned 0.  With the patch all of them are 0 and
+the mount stays.
 
-The test ran as root in QEMU with a synthetic PCI device and a delay
-during teardown. Concurrent sysfs reads during unbind triggered the
-fault shown above in all four runs with the unmodified driver.
-The fault did not recur with the v2 patch applied.
+I also tried the case you did not test: an NFSv4.2 client stays
+mounted while the server goes from the unpatched to the patched
+ceph.ko (nfsd stopped, cephfs remounted, nfsd started, dentries
+dropped on the server).  The client's old handle (parent_ino == ino)
+still worked: stat of d/.snap/s1 succeeded and the mount on it was
+still there.  The next "ls -l d/.snap" switched the handle to 0 and
+detached the mount, once; a new mount on it then stayed.
 
-Testing did not cover real NET2280 hardware, unprivileged access or
-teardown without the delay. A reproducer is available privately on
-request.
+=========================
 
-diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
-index 7c5f30cfd24d..a796c35aba6b 100644
---- a/drivers/usb/gadget/udc/net2280.c
-+++ b/drivers/usb/gadget/udc/net2280.c
-@@ -3580,6 +3580,7 @@ static void net2280_remove(struct pci_dev *pdev)
- 
- 	if (dev->added)
- 		usb_del_gadget(&dev->gadget);
-+	device_remove_file(&pdev->dev, &dev_attr_registers);
- 
- 	BUG_ON(dev->driver);
- 
-@@ -3607,7 +3608,6 @@ static void net2280_remove(struct pci_dev *pdev)
- 				pci_resource_len(pdev, 0));
- 	if (dev->enabled)
- 		pci_disable_device(pdev);
--	device_remove_file(&pdev->dev, &dev_attr_registers);
- 
- 	ep_info(dev, "unbind\n");
- 	usb_put_gadget(&dev->gadget);
+Not caused by this patch, but found while testing it: decoding a
+handle of a .snap directory on a cold cache fails and leaks a dentry.
+On a fresh mount, open_by_handle_at() with the handle of d/.snap
+(the bytes name_to_handle_at() returns) gets -ESTALE, and the umount
+then hits
 
+  BUG: Dentry ...{i=10000000001,n=.snap}  still in use (1) [unmount of
+ceph ceph]
+  VFS: Busy inodes after unmount of ceph (ceph)
+  kernel BUG at fs/super.c:731!
+
+This happens the same way without and with the patch.  The debug
+log shows where the dentry goes:
+
+  ceph_handle_snapdir: ENOENT on snapdir 000000009facd9c7 '.snap', linking to
+    snapdir 00000000ea6015a7 10000000001.ffffffffffffffff. Spliced
+dentry 0000000084356b83
+  ceph_lookup: result=000000009facd9c7
+
+d_splice_alias() in ceph_handle_snapdir() returns the existing
+(disconnected) alias of the snapdir inode that fh_to_dentry made, but
+ceph_finish_lookup() then returns req->r_dentry instead of that alias,
+so the alias's reference is never dropped and the lookup does not
+return the dentry exportfs expects.  nfsd gets there too: after the
+server update above, the client's GETATTR on the old handles left the
+same .snap dentry in use, and the server's cephfs umount hit the same
+BUG.  I will look at that one separately.
+
+For this patch:
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+Xiubo
