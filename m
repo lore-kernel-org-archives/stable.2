@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236980;
-	b=N57mQD65kY5+xCnyFoM9xLZdPSlcU8H3CmrqnwxGN3VTDRts/1rTEzFgpzNTA6KMzKso
-	 3Uw3mBcffWG8aOrGoMwf840U6kcXPk+p2zv1wdoLKt18hndyMo0kWVvQj7Go2AgxF86fD
-	 dcDUr7yzBPPBC5sHd3KIcs7+exJd/PqVdMY1T9J6AZBLyzLnujrHsjQPGgvmOCj88s5TE
-	 70Mjtq0lInhaPmvDRJfrggetaVm0sKL4HpDFT9KQZ+NlbcNszX7pGJ+776gBWgfhgkiJl
-	 cN49YzzcHTLvRUNmmA56B8PXfzGlfqIDfusyFR6V64C9zhG30orL3EJpr/SvXip+Bnw==
+	t=1797236984;
+	b=iB13kbxhnSAmuQTjanhVmjG0RhTGx/McOldyjnbhzQHT5An6djOUSUCDsMCH/0spy8EY
+	 ike5+l3Xjb1ljQ7fsBJTyUlXeqTyzrk6Rrbo8aUciNNhOi1+7IYpDx1TjQ+K6xThq+MYW
+	 tLXesgPyDTC8CeYwfJV/sunGg0HcL6t4aJMHqrczWWxe71mznfbMS21cPMYW8V3si1Y+a
+	 JOzuxZaKz+aNxLvDCLEsl40dePblUDK7hJ8o7YNxtC4OGPoWFhbmzk8SDM0/zCAeEtd3A
+	 ETuI3pWp9A27xaytCgpJfsaG7H9xwXSA2WrqzJssN1hIndVAllrJlpml0lLG94IByMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236984;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
-	b=4/u51bnmfhDTqk/3Q6N656LOv/kRCZZhBD+MLky1l6OVdfPOj0cthAwXkIaQhkHEUhym
-	 4ZQptKDJKKl9nYyresEEDmiKm8n2YKjrEAcn4doo0FyZUQTegjYivz43PrKX4I4m7rQtC
-	 IM2xq0tyImnKeIcL8OrlnlaVYBtFO9g2jMfBFNA4/RXPOVBAiwwyVPVEWdm4DMcGum43g
-	 onejLtd9jiDE2uIDd1AFjBGRsOroNGnYe6WVOUsLsqtJPcaU2yLrg3atfbZm7tPG98Xf9
-	 JnsOXiMZeX7iU7n5z1L/YOcM8wqWAbu2maPuJy2Coez8vhBLGfjtbW9mpqcRrRhEEXw==
+	bh=o51yB0vZg18ee2HT1GJngFB87COHdT2ObyxKp5pOIQk=;
+	b=OoyjmAohGTbNP446m5xEOB21RUUuxd4B87Nhe7sjlJeQf74xjvn9ORGoYqqrdbDd3D9/
+	 yHwXMrBge980whF2t7mUiieW0M5VYKqaUBSQ34xQs9ndRTc4Os8p4wXOOKMLOouFMczVr
+	 LFesprHwPMN66Xy/5Ro7mU04rRxY3AZ0UN6kD/xumQXe5UPXds85QlgqYCHX2ajdfyRtJ
+	 453A9L/AHQXeLi63oYXinJt01cDFr/bOOJ0irGQO+0b9hnU7sf8AAmL0s9t5aQT0mkcWk
+	 jdy4x+WFqCUbeSkcNL5M7UUVeqcyespJxC5ogA3Hifo9uT1K5kI2Qi8ae0p7w0puoHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=V38xDq+h;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB4E606A6A9;
-	Mon, 14 Dec 2026 08:29:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB4E606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB70260A260F;
+	Mon, 14 Dec 2026 08:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB70260A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NvIQj72R
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=V38xDq+h
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389d97;
-	Mon, 14 Dec 2026 16:29:36 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d389484;
+	Mon, 14 Dec 2026 16:29:39 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	linux-i3c@lists.infradead.org
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	imx@lists.linux.dev,
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Cc: Richard Cochran <richardcochran@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] i3c: master: svc: initialize locks before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:29:36 +0800
-Message-ID: <20261214082936.2497467-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH net] ixgbe: ptp: init timecounter before registering the clock
+Date: Mon, 14 Dec 2026 16:29:39 +0800
+Message-ID: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,67 +58,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273abeb6703a1kunm4f4ec4db1902cf
+X-HM-Tid: 0aa273abf7ae03a1kunmadddab6b1902ed
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk0eVkIdTUpISk5KSBlPT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTE5IVkofH0JCQ0hMHhhNH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
 DKIM-Signature: a=rsa-sha256;
-	b=NvIQj72R8dEAEQVFhNSF2kACdzKzxXRseb/ojMP9HzVHEe/Mwt/MaX8t8m7lShaC0WlRBFXqrtIfcDbTP2OOCUncT7B5w6rwmuWvl4LQ7f/k8K4SlaWzsINmWOAYoZS+RYaW8NarqH6KWXziJSmoQSbPFqXG3UXq7xR/H2V+iIY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Y8BtHnxrv5D/Ah4LIcb+heaurlx2zIwTnaWrWJYq+2U=;
+	b=V38xDq+hsZTsiwrxDCzOZrR6LolQP0pxYUOATm6I1cqvvnKjfx+N1RFGx+DHBB75oCqmZUhtBVXhO/7w722+YYwaVF4Axw17nTps2fctdmCuwI0zED3+Zab3VcEiR5qlPBXHRhoJLPFiaAHXqoFGtwRLgpEeuYdqk1sQSv0g4jI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=o51yB0vZg18ee2HT1GJngFB87COHdT2ObyxKp5pOIQk=;
 	h=date:mime-version:subject:message-id:from;
 
-svc_i3c_master_probe() requests the controller interrupt before it
-initializes master->xferqueue.lock and the IBI slot bookkeeping.  A
-leftover SLVSTART interrupt from the bootloader, or an IBI from a slave,
-delivered in that window reaches svc_i3c_master_ibi_isr(), which locks
-the zeroed xferqueue spinlock (the IBI bookkeeping is initialized later
-as well).
+ixgbe_ptp_init() registers the PTP clock, and thus exposes /dev/ptpN,
+before ixgbe_ptp_reset() initializes adapter->hw_cc and adapter->hw_tc.
+A process with access to the clock device that reads it in that window
+reaches timecounter_cyc2time() with tc->cc == NULL, and clock_settime()
+calls through the zero cc->read pointer.  Initialize the timecounter and
+ptp_tx_work before ptp_clock_register().
 
-Initialize the queue, locks and IBI slots before devm_request_irq().
+Found by static analysis; compile-tested only (no runtime test on
+hardware).
 
-Fixes: dd3c52846d59 ("i3c: master: svc: Add Silvaco I3C master driver")
+Fixes: 1a71ab24914b ("ixgbe: (PTP) refactor init, cyclecounter and reset")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Compile-tested on v7.3 (c03c1a14507d) with the default and W=1
-configurations: no new warnings.  The patch applies cleanly to
-v7.4-rc6 (292ac9b693fa).  Not runtime-tested: reaching the interrupt
-window needs a Silvaco I3C controller described in a device tree, which
-this x86 test environment does not have.
+Compile-tested on v7.3 (c03c1a14507d) at the object level with the
+default and W=1 configurations: no new warnings.  The patch applies
+cleanly to v7.4-rc6 (292ac9b693fa).  Not runtime-tested: the PTP clock
+is only registered on 82599/X540/X550 hardware, which is not available
+here.
 
- drivers/i3c/master/svc-i3c-master.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
-index e700392f0801..659332bf7d39 100644
---- a/drivers/i3c/master/svc-i3c-master.c
-+++ b/drivers/i3c/master/svc-i3c-master.c
-@@ -2043,11 +2043,6 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+index 6885d2343c48..43f2ced4031d 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
+@@ -1375,8 +1375,10 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+ 	long err;
  
- 	mutex_init(&master->lock);
+ 	/* do nothing if we already have a clock device */
+-	if (!IS_ERR_OR_NULL(adapter->ptp_clock))
++	if (!IS_ERR_OR_NULL(adapter->ptp_clock)) {
++		ixgbe_ptp_reset(adapter);
+ 		return 0;
++	}
  
--	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
--			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
--	if (ret)
--		goto err_disable_clks;
--
- 	master->free_slots = GENMASK(SVC_I3C_MAX_DEVS - 1, 0);
- 
- 	spin_lock_init(&master->xferqueue.lock);
-@@ -2063,6 +2058,11 @@ static int svc_i3c_master_probe(struct platform_device *pdev)
- 		goto err_disable_clks;
+ 	switch (adapter->hw.mac.type) {
+ 	case ixgbe_mac_X540:
+@@ -1436,6 +1438,8 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
+ 		return -EOPNOTSUPP;
  	}
  
-+	ret = devm_request_irq(dev, master->irq, svc_i3c_master_irq_handler,
-+			       IRQF_NO_SUSPEND, "svc-i3c-irq", master);
-+	if (ret)
-+		goto err_disable_clks;
++	ixgbe_ptp_reset(adapter);
 +
- 	platform_set_drvdata(pdev, master);
+ 	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+ 						&adapter->pdev->dev);
+ 	if (IS_ERR(adapter->ptp_clock)) {
+@@ -1472,16 +1476,12 @@ void ixgbe_ptp_init(struct ixgbe_adapter *adapter)
+ 	 */
+ 	spin_lock_init(&adapter->tmreg_lock);
  
- 	pm_runtime_set_autosuspend_delay(&pdev->dev, SVC_I3C_PM_TIMEOUT_MS);
++	INIT_WORK(&adapter->ptp_tx_work, ixgbe_ptp_tx_hwtstamp_work);
++
+ 	/* obtain a PTP device, or re-use an existing device */
+ 	if (ixgbe_ptp_create_clock(adapter))
+ 		return;
+ 
+-	/* we have a clock so we can initialize work now */
+-	INIT_WORK(&adapter->ptp_tx_work, ixgbe_ptp_tx_hwtstamp_work);
+-
+-	/* reset the PTP related hardware bits */
+-	ixgbe_ptp_reset(adapter);
+-
+ 	/* enter the IXGBE_PTP_RUNNING state */
+ 	set_bit(__IXGBE_PTP_RUNNING, &adapter->state);
+ 
 -- 
 2.43.0
 
