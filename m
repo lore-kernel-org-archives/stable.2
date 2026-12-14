@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236620;
-	b=OudfKDxP3LCokhtGzQXvQVrGDld3UoFZqqcRUMWXLcOO33cCQetywiA6WP5ypMU6oQjA
-	 JFMKCoQpX8mhP1bfYrwbHaJOYMuA0NKyLfNcHi2xDeolLO8nOyf095tsDWdfdcf4uGtrv
-	 ubEACz+cHLVkplurp5XzJJRn8huU82/79mujUKu7aIdE/Lt+BX5Ng+qnom4wGmc6wsx1T
-	 5tJvxFxfC1KMCpnA0AGzU7yIIu+YSX/9DjYBba67M1VfoE4GdC+zTfvqri63UltC03qBv
-	 CpT/HIWtozCI1DE4fGRoNAikavQvc63kVJ8F0VpNw59t2CZqrbwpu/1EwADCurOdtJw==
+	t=1797236646;
+	b=GmBX+Q458XMtM5NizcQ5mI1yf7mQ7jwGoNkhVofiB1w22BoZcpAsmVfknTJK4JnOV6qU
+	 PuP7sbx3zObQGMHXc902BgqUEqKecrH7IT1UkAdQci30F+JRtxSKM3iwTdqqkTiP3/Wod
+	 fJJzRDF+bWhXK4dMdmA/U8UIcMMwhUiaDPxxy8ofXSEL4VFR46MoubLA5ohPYx1oW92Ri
+	 V5zkI96UCslQWMjS0tlpcrh1eYiMQN3x5PjAZbXCfmUAajLy0sQiUgQ0hgFw3oFbyduyd
+	 XWNqzHGED9JXRof0pndY+/0hyXGXQSmCcrX5B2X1PFz8wiHGo6eLA2iyk4/sIUbuKfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236646;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:From:Subject:To:Cc:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZpfQyvqfI0xaDJUzOT8/lZoj+ANspXe7kw530CcAzRs=;
-	b=ho59+NFWCPNW8I2WFWGBd2+Pt+Dfl8m1X96otULm+uf1WmXt4ddoJGZ/HnTGol0vBtC2
-	 2Zz0WbIzmenfM/Bu+Xs0Q1vcQri/R75AU8MrqYyTb2WEIfpta9/Ye78AvAOeHNCMiQ7bN
-	 3q1VrWY3JkX8DS8OPbO7QzvR0MRKyr1xQ6Yp67fCyqKuUaKi1UM+B+abntolDnCfZ8E7J
-	 +PQPku/kgiPyIEEyfPdYshGl9ud0+A3w8BPt7/XUT7YETNW189Jm7Jut8Z6ko9W+1G1yY
-	 Klyx+1SyRWRvoX5+Ypv8gL1ykPNcHB2IEIrdYCte/JeABF0ASFCS73MPRQo0HzfK2ug==
+	 From:Subject:Message-ID:In-Reply-To:References:To:Cc:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HmWj5pdBzO+WrBJzDYdsJac4IDvNnN0HISfcCrLpQaM=;
+	b=WyxKd3Q7SAlNgjwJgUlEDT5sLfneFoINyAAVN/OHHP+WnrwTk8B7KD+4qj7SVGB1h9qM
+	 Vg80/v5jyDPXdd41wKi8eLZxpxvtahRABeG5R9xZRAGX+6LqBaPGGhf3tcdkCF4Fg25gr
+	 tJK5Xk7vBunKRWp+PYqYVJBC0XmrI0/lnzcwBLGGUR0XvyDVtuZKJfelnmSTDlioC18k8
+	 9jHu3leuH8gumKQt13FKV1tWBdOHmyp3bPOPO5KNbRw7qOYD9jORJtutfHMIs+S/xB4LD
+	 SKBNfRTBm3kcjGqKhfS4IkHC/SlZHAfj8shcTvYtKjFBPNskbXemAO3pNcURHkcMg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIJyXzku;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LU1B9ZWO;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B34606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B34606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049EA606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049EA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIJyXzku
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0414c1062so17377795ad.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:23:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LU1B9ZWO
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1ded16011so242724a12.1
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:24:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797236619; x=1797841419; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797236645; x=1797841445; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:cc:to
-         :subject:from:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZpfQyvqfI0xaDJUzOT8/lZoj+ANspXe7kw530CcAzRs=;
-        b=DIJyXzkuNn1NU7FvLK+uFh2fU7YFNIf+KIONcQxQ8CEeo7cFJom9cwQnk+bmDA3pYC
-         0OpWcl1wNrXUSSguwvUH9WmgYo8V+LIMQA+VyrI8HdiwiZA2qHWyFyu9ByC2JRGW2x1c
-         kzFzGxChpQDT1TrwVMnoZlPSiY+nAh4tRIghnFDsld+6oZYd0FegMiUmH5W0V50UoxgY
-         9EkS4HCENd4X6j+b+Envo+0vEt/TlIohMUoRXQEXKvZqM87IAaU9gkEwed7T0+bygQRW
-         ydg28xI1vWa08AC+MgF31enQvy1VgizyaVPfPap+N9qIq0iAX/hSe6jOA1oK5kly0K8x
-         numA==
+         :references:in-reply-to:message-id:subject:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HmWj5pdBzO+WrBJzDYdsJac4IDvNnN0HISfcCrLpQaM=;
+        b=LU1B9ZWON3FhWnaOTb9U5VuKH+AJkHy2NUub0YNwz0mpH/aFgVdC63TCQi81p+EUQd
+         ohhEtl2oZVIovxO78Na9uqSfkf7eGs5/OnQWPcI5N2ckG6/eQLzyp3FfSLWfvD1ymDtG
+         rK5+8qYoOm8Q+wJ/hh7Xe6qLuMKIGvrKhtw9hkh4DjkuQhY79Nk82+NtRK73/KRqD2CU
+         gFd0hu7+3rzHEvf3SK6HpNDgjktaquo9OUNFWXPxHtUEiWWaRwtVnQMWN0ZGMA0DYTCJ
+         bgZ0QX0nvdkvNHIQ9xRYlTs00tF3YVZp6gUKebNdZBBvdSPpHR7+T8F+YGz+t/xDONaS
+         ayRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236619; x=1797841419;
+        d=1e100.net; s=20260707; t=1797236645; x=1797841445;
         h=content-transfer-encoding:content-type:mime-version:date:cc:to
-         :subject:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZpfQyvqfI0xaDJUzOT8/lZoj+ANspXe7kw530CcAzRs=;
-        b=eYKX1GVFQbkt8+etEBS/VkR346Wrc7xy87Dz0E6AQdUcORnqoFaW9ppqYM1l9i0RoZ
-         Ltv27QIUtjZ8Ld+b0gKMiNJlfVZTlRTm9zdHnSfg0uYs/PWCX97jE12vrf111wNj88NE
-         2BZx9YJoLhVRVm3Jvatdqn25kn4OW71wqG5xV3z16v4yklZ+iu3oz1mv7YKV7CIetmPm
-         6tCFKWhNeYPN3pZlK6hBOKQiaUdB2RGKvT08MthEAtpmR5ttL29IX+Z7OWxr4uTcAb4s
-         aMHPgLyR0477H8FgtTquiINDPP8RevCm8A8nrlJ3XO1pSLfKmKiFqpKYYTX8npUAYNza
-         zt2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHe+E54tHzup8+gTR+uLuGI+Tx166q2+QAjQRsWTMeeOft24tgr0CbCZH8Ir9nBQZkKO+oCkbU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF09XSdOzkXXTlXGp/ZIESKDlkxQ5AM3A+840FgJOcr7GVAU1F+
-	szmaFY0q6izhb9iwSQ+nacOKZj4K6bblDtIacyNsJxTMhpVhEXf+6Fen
-X-Gm-Gg: AZFdTZf76W3a2ODnNit8gENjtXz7Pc0ZXZamaLN1hTzJh77c5yysu6Wpw0b5BWkiEhK
-	WoKKNUJUzSxqLvF2Tgfux1ZK124ogujP8db3Gh01UYjYg42EKfoANrmMUs+HsbL/4tqr8++Q+kc
-	t++bS1FBtRFujqwYBu2GMubHRJNUGcidUqPimbsKDYTG2iP4jvLZcobTop+FLajvev0Z46jFkc8
-	QzmpRMyyXaUCR8SkXm3qgn+rpWToFg8RED5soGpXShp0cI/kJzRqVKOvwwnhOStg/Ne5e2KSF1v
-	r4lD0W17AgS0N2qr0XppAzZVy3AAu5/OVHPrgTU3k7n9WeXdte4qmHFUYDvonBQfIZ/2C0kSD+x
-	44BCzPbU+zu2AWjGsaYLRnvqHrWnqdh1Ud5bNzHmuLH389EWZ5nFxq7iq0IMjiJUbY9ObpE0Jt0
-	zbSf3lPRVLG7N6RnHxDOIaz3m82QZCdSlONThu43AtTc0nmwaQNifKa7tF+ELvo2uHiNryxPe7a
-	2cnvcVEoHYFC0unJiM5aw7G8ILWjgAzdtz29Zo9en3USRbapjhU99tX+Ym4GiK/ysA9dTFSatwO
-	KtIooM48zpvCFhRN8eH/N7dOQNXJzpB2rER5emDmx1HkwT6up2GBGbj73GJxG/ntKE99Eck/wa4
-	b7qfRvUErUJ+pt0k5yOMooEwRLaAlaA==
-X-Received: by 2002:a17:903:13d0:b0:2f3:fc8e:25ba with SMTP id d9443c01a7336-2f49f587293mr47133845ad.71.1797236619129;
-        Mon, 14 Dec 2026 00:23:39 -0800 (PST)
-Received: from cover.eml (awork078051.netvigator.com. [203.198.250.51])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9cf9csm35661765ad.58.2026.12.14.00.23.30
+         :references:in-reply-to:message-id:subject:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HmWj5pdBzO+WrBJzDYdsJac4IDvNnN0HISfcCrLpQaM=;
+        b=YbI9YXXnGk43QwpdEhgA4tzPE8sdmrg/aVry3C9ww/9+PnqJSRL1PscGIoGtVvuB7U
+         7uTmaJiovd+ULzQqwMuuTV3fbg2cqtGbRFsEh/Qi/DE9S+Ld7IUFrdNA7/OS05G/trcX
+         OflbTmBypAjCXQDVwU5JfEVnZrSC5XubThmUJ7jpleDdDArh85p9BID6k9NHgcOpGPw/
+         6trpCVpjwuMeO0JAP9Wh3hd0N2PK4UJAsshuDmKtwllI5iS/z2Q07qmLXdLdgygUpvqS
+         d1AZzefi2o309CFrZbEgSUUAB6aNwh0wXY/mDGpmjxZkUNOHPGsh7gDaMYmuJ9cFcGXC
+         vz9g==
+X-Forwarded-Encrypted: i=1; AL+hErH1QBdtHseg2EWDEgKHZpFw9ZHxxrvhglsuJU+rNA/duj/oT7660AG+UL6c4KbHylLhWVPAubA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPqrSyRF4nyq3rgU07kiV9LL/rzRhvhS/MKAtCCxOg/nei4LR6
+	iul5gFcsEqd6eGeqQmefREeimxYkcwlzdd5kuJ9KlPNFA7erro1NhjDU
+X-Gm-Gg: AZFdTZdfdT/7FyCSAZO1dir+G/P29SSxscYo+UISBe7uh16/iByvzZJ7UclyyrvKnvz
+	8kmWr96hVLeTfvkoNJlEu1VUFT64Cd2ocbVKk2lFD55nod9nbN6o7WJK/1p/oVufwNH6Hujx9Rl
+	ScbRDSKRQyE8wG6lh8bzEBMeYJBrUefItbvcy/kN937VVJ9TlggHyZOAnn/y4RDGGRSwMq6uDcD
+	0pLucydmIdWHtLl0n4oJgoRLqL+SQFdZPlVAkeqzkl1Bbk/s26IjTFvmzl404pZWmFCxTC7prdi
+	3pRhXJH+ZXB9YX4HTYPNgp71IjStZ34y5MggNtcvUadmrnuJoh5hsyx1+7JGF2/i6SAr8gKnBqH
+	sM32Xt+orUJUNqWJbY4ZcbnyjbCilDXfh2l3B2PVg5hOnEgVbB4+WyTAYrbkzPmmLZ/ITCIAA/v
+	KgTbdyzmd2Yt5VFOZ5ifRVGti2UB0/ZvpCW6NK1d20U27a7pJSPnoi3IYzo4TU78EHYCC7bDCo2
+	S3gM2Cl4Tr1y1BGKNwaI6mSU4NUXa59KDl0OjPmN2ctB+PVXINVqNpDAFfBFZG/EJWqs7HULvi3
+	gTGkH6Vp5lVYDSy+0THqUsrP+MfNR+3t0ojg/yxr4ly/8DSlCy1WWjftUmuS4hRIaF+3I2eIfZi
+	N3+zZxj/5
+X-Received: by 2002:a17:90b:2d84:b0:3b5:728d:2d1f with SMTP id 98e67ed59e1d1-3b8e06a8092mr4346511a91.35.1797236645223;
+        Mon, 14 Dec 2026 00:24:05 -0800 (PST)
+Received: from patch.eml (awork078051.netvigator.com. [203.198.250.51])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf003da1sm16274753a91.6.2026.12.14.00.23.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:23:38 -0800 (PST)
-Message-ID: <cover.1797233951.git.xuyuqiabc@gmail.com>
+        Mon, 14 Dec 2026 00:24:04 -0800 (PST)
 From: Yuqi Xu <xuyuqiabc@gmail.com>
-Subject: [PATCH net v6 0/1] nfc: digital: fix use-after-free in unregister
+Subject: [PATCH net v6 1/1] nfc: digital: fix use-after-free in unregister
+Message-ID: <20261214154000.318158-1-xuyuqiabc@gmail.com>
+In-Reply-To: <cover.1797233951.git.xuyuqiabc@gmail.com>
+References: <cover.1797233951.git.xuyuqiabc@gmail.com>
 To: netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev
 Cc: David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
@@ -106,1222 +109,484 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 
-Hi Linux kernel maintainers,
-
-We found an issue in net/nfc/digital_core.c. The reproducer requires
-root: it uses raw-gadget and driver unbind, which fail from an
-unprivileged user and from a user namespace. Command submission and
-completion on a live device are unchanged by the fix; the only
-behaviour change is that an MD listen is completed on suspend instead
-of leaving the chip powered.
-
-This bug is tracked at: https://bugtracker.nebusec.ai/f/822
-
-We will provide detailed information about the bug
-in this email, along with a PoC to trigger it.
-
-Changes in v6:
-- Clashiko (Low): an MD listen is completed by shutdown, not by
-  trf7970a_abort_cmd(); remove() calls shutdown() first, so abort_cmd()
-  only sees PWR_OFF there. Drop the added LISTENING_MD case; a stop-poll
-  during an MD listen therefore still waits for the command timeout, as
-  before this series.
-- v5 Link: https://lore.kernel.org/all/cover.1796826345.git.xuyuqiabc@gmail.com/
-
-Changes in v5:
-- Sashiko/Clashiko (Medium): set ignore_timeout unconditionally in
-  trf7970a_shutdown(), including the RF_OFF/PWR_OFF default path, so a
-  running timeout handler cannot move the state back to IDLE and let a
-  new command re-arm the timeout after remove synchronized it.
-- Complete a command that abort_cmd() left pending in shutdown, clear
-  cb_arg after completion, and guard duplicate completions. This avoids
-  a queue blocked across suspend and skb leaks on remove.
-- Clear a failed send_cmd()/tg_listen() submission so a stale cb_arg is
-  not treated as in-flight, and preserve the original state across the
-  shutdown completion to keep runtime-PM balanced.
-- v4 Link: https://lore.kernel.org/all/cover.1796731134.git.xuyuqiabc@gmail.com/
-
-Changes in v4:
-- Simon Horman: return from trf7970a_issue_eof() after completing the
-  command on an error, so it cannot complete the same digital_cmd twice
-  and re-arm the timeout for a completed command (High).
-- Simon Horman: drop the redundant cancel_delayed_work()/ignore_timeout
-  stores from abort and shutdown; the store in
-  trf7970a_send_upstream() is what protects those paths (Low).
-- v3 Link: https://lore.kernel.org/all/cover.1795253714.git.xuyuqiabc@gmail.com/
-
-Changes in v3:
-- Preserve ignore_timeout when a timeout handler is already running:
-  shutdown and abort must not clear the flag set by the IRQ path (High).
-- Mark the command complete before invoking its callback, and cancel the
-  timeout work before unregister (earlier than v2), so a running timeout
-  handler cannot deliver a second completion into a freed command (High).
-- Document that abort_cmd() may rely on the driver's removal
-  serialization; describe the MD listening behaviour changes for stable
-  backports (Low).
-- v2 Link: https://lore.kernel.org/all/cover.1793112510.git.xuyuqiabc@gmail.com/
-
-Changes in v2:
-- Fix a trf7970a timer/remove race reported by Sashiko and Clashiko
-  (High): the delayed timeout work is now stopped after
-  nfc_digital_unregister_device() instead of before taking trf->lock,
-  so an IRQ or command path cannot re-arm it after shutdown and before
-  the device is freed.
-- Free cmd->resp for a command whose completion work was cancelled, and
-  cmd->req for a command that was never submitted to the driver
-  (Medium).
-- Use READ_ONCE()/WRITE_ONCE() for nfc_dev->shutting_down, which is
-  read under cmd_lock but written under the device lock (Low).
-- Document the unregister-time requirement that abort_cmd() must not
-  leave the completion callback armed or running (Low).
-- v1 Link: https://lore.kernel.org/all/cover.1791172164.git.xuyuqiabc@gmail.com/
-
-This version no longer carries Simon's Reviewed-by from his review of
-v1, because the trf7970a behaviour changed since then. Simon, could you
-review this version?
-
----- details below ----
-
-Bug details:
-
-nfc_digital_unregister_device() cancels the poll, command, and
-completion work items, then frees every digital_cmd still queued. It
-does not abort a command the driver has already accepted.
-
-Weiming Shi posted a fix for the workqueue re-arm half of this bug in
-July. Sashiko's review of that patch noted that the driver's asynchronous
-completion can still write cmd->resp after the command is freed. This
-version also aborts or quiesces the in-flight driver command and drains its
-completion, so both halves are covered.
-
-digital_wq_cmd() passes that object to the driver as the completion
-argument. digital_send_cmd_complete() later stores the response with
-cmd->resp = resp. Once unregister has freed cmd, that store is a
-use-after-free.
-
-On Port100 the URB handler does not call into the digital stack
-itself. It queues port100_wq_cmd_complete. Disconnect then returns,
-and devm frees struct port100 while that embedded work_struct is
-still active. The log below is the resulting ODEBUG warning, with
-panic_on_warn set; it is trimmed before the middle frames. That work
-would call back into the freed command, which is why keeping it
-active across the free is the first half of the problem.
-
-trf7970a has the same problem through a delayed timeout work and its
-IRQ thread. Its MD listening state was handled by neither abort_cmd()
-nor shutdown(), so shutdown() now completes the pending command through
-cb_arg and switches the RF off, and remove() cancels the timeout work
-before unregister frees anything.
-
-Reproducer:
-
-  make
-  # as root in the guest
-  ./poc.sh
-
-Build the static binary with gcc -O2 -static -o poc poc.c; poc.sh
-loads dummy_hcd and raw_gadget, enables panic_on_warn, and runs it as
-root. It emulates a Sony Port100 on dummy_hcd, brings the NFC device
-up, starts a poll, withholds the in-flight IN_COMM_RF response, and
-unbinds drivers/port100. The log below is from that run, on
-6.6.113-gae5e8e39e063 in a QEMU guest with panic_on_warn=1; we did not
-re-run the reproducer on the base tree of this series.
-
-------BEGIN poc.c------
-#define _GNU_SOURCE
-#include <arpa/inet.h>
-#include <dirent.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/genetlink.h>
-#include <linux/netlink.h>
-#include <linux/nfc.h>
-#include <linux/usb/ch9.h>
-#include <pthread.h>
-#include <sched.h>
-#include <stdbool.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/socket.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <time.h>
-#include <unistd.h>
-
-#ifndef ARRAY_SIZE
-#define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
-#endif
-
-#define UDC_NAME_LENGTH_MAX 128
-struct usb_raw_init {
-	uint8_t driver_name[UDC_NAME_LENGTH_MAX];
-	uint8_t device_name[UDC_NAME_LENGTH_MAX];
-	uint8_t speed;
-};
-
-enum usb_raw_event_type {
-	USB_RAW_EVENT_INVALID = 0,
-	USB_RAW_EVENT_CONNECT = 1,
-	USB_RAW_EVENT_CONTROL = 2,
-};
-
-struct usb_raw_event {
-	uint32_t type;
-	uint32_t length;
-	uint8_t data[0];
-};
-
-struct usb_raw_ep_io {
-	uint16_t ep;
-	uint16_t flags;
-	uint32_t length;
-	uint8_t data[0];
-};
-
-#define USB_RAW_IOCTL_INIT _IOW('U', 0, struct usb_raw_init)
-#define USB_RAW_IOCTL_RUN _IO('U', 1)
-#define USB_RAW_IOCTL_EVENT_FETCH _IOR('U', 2, struct usb_raw_event)
-#define USB_RAW_IOCTL_EP0_WRITE _IOW('U', 3, struct usb_raw_ep_io)
-#define USB_RAW_IOCTL_EP0_READ _IOWR('U', 4, struct usb_raw_ep_io)
-#define USB_RAW_IOCTL_EP_ENABLE _IOW('U', 5, struct usb_endpoint_descriptor)
-#define USB_RAW_IOCTL_EP_WRITE _IOW('U', 7, struct usb_raw_ep_io)
-#define USB_RAW_IOCTL_EP_READ _IOWR('U', 8, struct usb_raw_ep_io)
-#define USB_RAW_IOCTL_CONFIGURE _IO('U', 9)
-#define USB_RAW_IOCTL_VBUS_DRAW _IOW('U', 10, uint32_t)
-
-#define USB_MAX_PACKET_SIZE 4096
-struct usb_raw_control_event {
-	struct usb_raw_event inner;
-	struct usb_ctrlrequest ctrl;
-	uint8_t data[USB_MAX_PACKET_SIZE];
-};
-
-struct usb_raw_ep_io_data {
-	struct usb_raw_ep_io inner;
-	uint8_t data[USB_MAX_PACKET_SIZE];
-};
-
-#define NLA_ALIGNTO 4
-#define NLA_ALIGN(len) (((len) + NLA_ALIGNTO - 1) & ~(NLA_ALIGNTO - 1))
-
-static uint16_t le16_checksum_rule(uint16_t value)
-{
-	uint8_t low = (uint8_t)(value & 0xff);
-	uint8_t high = (uint8_t)((value >> 8) & 0xff);
-	return (uint8_t)(~(low + high) + 1);
-}
-
-static uint8_t sum_checksum_rule(const uint8_t *data, size_t len)
-{
-	uint8_t sum = 0;
-	size_t i;
-
-	for (i = 0; i < len; i++)
-		sum += data[i];
-
-	return (uint8_t)(~sum + 1);
-}
-
-struct port100_ctx {
-	int fd;
-	int ep_in;
-	int ep_out;
-	volatile bool configured;
-	volatile bool running;
-	volatile bool saw_in_comm_rf;
-	pthread_mutex_t lock;
-	pthread_cond_t cond;
-};
-
-struct hog_ctx {
-	volatile bool run;
-	int cpu;
-};
-
-static const uint8_t ack_frame[6] = {0x00, 0x00, 0xff, 0x00, 0xff, 0x00};
-
-static int raw_ep0_write(int fd, const void *data, uint32_t len)
-{
-	struct usb_raw_ep_io_data io;
-
-	memset(&io, 0, sizeof(io));
-	io.inner.ep = 0;
-	io.inner.flags = 0;
-	if (len > sizeof(io.data))
-		len = 0;
-	io.inner.length = len;
-	if (len)
-		memcpy(io.data, data, len);
-
-	return ioctl(fd, USB_RAW_IOCTL_EP0_WRITE, &io);
-}
-
-static int raw_ep0_read(int fd, uint32_t len)
-{
-	struct usb_raw_ep_io_data io;
-
-	memset(&io, 0, sizeof(io));
-	io.inner.ep = 0;
-	io.inner.flags = 0;
-	if (len > sizeof(io.data))
-		len = sizeof(io.data);
-	io.inner.length = len;
-
-	return ioctl(fd, USB_RAW_IOCTL_EP0_READ, &io);
-}
-
-static int raw_ep_write(int fd, int ep, const void *data, uint32_t len)
-{
-	struct usb_raw_ep_io_data io;
-
-	memset(&io, 0, sizeof(io));
-	io.inner.ep = ep;
-	io.inner.flags = 0;
-	if (len > sizeof(io.data))
-		len = sizeof(io.data);
-	io.inner.length = len;
-	if (len)
-		memcpy(io.data, data, len);
-
-	return ioctl(fd, USB_RAW_IOCTL_EP_WRITE, &io);
-}
-
-static int raw_ep_read(int fd, int ep, uint8_t *buf, uint32_t *len)
-{
-	struct usb_raw_ep_io_data io;
-	uint32_t in_len = *len;
-	int rv;
-
-	memset(&io, 0, sizeof(io));
-	io.inner.ep = ep;
-	io.inner.flags = 0;
-	if (in_len > sizeof(io.data))
-		in_len = sizeof(io.data);
-	io.inner.length = in_len;
-
-	rv = ioctl(fd, USB_RAW_IOCTL_EP_READ, &io);
-	if (rv < 0)
-		return rv;
-
-	if (io.inner.length > *len)
-		io.inner.length = *len;
-	memcpy(buf, io.data, io.inner.length);
-	*len = io.inner.length;
-
-	return 0;
-}
-
-static int send_ack(struct port100_ctx *ctx)
-{
-	return raw_ep_write(ctx->fd, ctx->ep_in, ack_frame, sizeof(ack_frame));
-}
-
-static size_t build_port100_response(uint8_t cmd, const uint8_t *payload,
-				     size_t payload_len, uint8_t *out,
-				     size_t out_sz)
-{
-	uint16_t datalen;
-	size_t total;
-	uint8_t dsum;
-
-	datalen = (uint16_t)(2 + payload_len);
-	total = 8 + datalen + 2;
-	if (out_sz < total)
-		return 0;
-
-	out[0] = 0x00;
-	out[1] = 0x00;
-	out[2] = 0xff;
-	out[3] = 0xff;
-	out[4] = 0xff;
-	out[5] = (uint8_t)(datalen & 0xff);
-	out[6] = (uint8_t)((datalen >> 8) & 0xff);
-	out[7] = (uint8_t)le16_checksum_rule(datalen);
-	out[8] = 0xd7;
-	out[9] = (uint8_t)(cmd + 1);
-	if (payload_len)
-		memcpy(&out[10], payload, payload_len);
-	dsum = sum_checksum_rule(&out[8], datalen);
-	out[8 + datalen] = dsum;
-	out[8 + datalen + 1] = 0x00;
-
-	return total;
-}
-
-static int send_port100_response(struct port100_ctx *ctx, uint8_t cmd,
-				 const uint8_t *payload, size_t payload_len)
-{
-	uint8_t frame[128];
-	size_t len;
-
-	len = build_port100_response(cmd, payload, payload_len, frame,
-				     sizeof(frame));
-	if (!len)
-		return -EINVAL;
-
-	return raw_ep_write(ctx->fd, ctx->ep_in, frame, (uint32_t)len);
-}
-
-static bool is_out_control_request(const struct usb_ctrlrequest *ctrl)
-{
-	return !(ctrl->bRequestType & USB_DIR_IN);
-}
-
-static void fill_string_desc(uint8_t idx, uint8_t *buf, uint16_t *len)
-{
-	static const uint8_t lang0[] = {0x04, USB_DT_STRING, 0x09, 0x04};
-	const char *s;
-	size_t i;
-	size_t n;
-
-	if (idx == 0) {
-		memcpy(buf, lang0, sizeof(lang0));
-		*len = sizeof(lang0);
-		return;
-	}
-
-	switch (idx) {
-	case 1:
-		s = "Sony";
-		break;
-	case 2:
-		s = "RC-S380";
-		break;
-	case 3:
-		s = "0001";
-		break;
-	default:
-		*len = 0;
-		return;
-	}
-
-	n = strlen(s);
-	buf[0] = (uint8_t)(2 + n * 2);
-	buf[1] = USB_DT_STRING;
-	for (i = 0; i < n; i++) {
-		buf[2 + i * 2] = (uint8_t)s[i];
-		buf[3 + i * 2] = 0;
-	}
-	*len = buf[0];
-}
-
-static int handle_control_event(struct port100_ctx *ctx,
-				const struct usb_ctrlrequest *ctrl)
-{
-	uint16_t w_value = le16toh(ctrl->wValue);
-	uint16_t w_index = le16toh(ctrl->wIndex);
-	uint16_t w_length = le16toh(ctrl->wLength);
-	uint8_t desc_type = (uint8_t)(w_value >> 8);
-	uint8_t desc_idx = (uint8_t)(w_value & 0xff);
-	uint8_t resp[256];
-	uint16_t resp_len = 0;
-	int rv;
-
-	static const struct usb_device_descriptor dev_desc = {
-		.bLength = sizeof(struct usb_device_descriptor),
-		.bDescriptorType = USB_DT_DEVICE,
-		.bcdUSB = 0x0200,
-		.bDeviceClass = 0,
-		.bDeviceSubClass = 0,
-		.bDeviceProtocol = 0,
-		.bMaxPacketSize0 = 64,
-		.idVendor = 0x054c,
-		.idProduct = 0x06c1,
-		.bcdDevice = 0x0001,
-		.iManufacturer = 1,
-		.iProduct = 2,
-		.iSerialNumber = 3,
-		.bNumConfigurations = 1,
-	};
-
-	struct {
-		struct usb_config_descriptor config;
-		struct usb_interface_descriptor intf;
-		struct usb_endpoint_descriptor ep_out;
-		struct usb_endpoint_descriptor ep_in;
-	} __attribute__((packed)) cfg_desc = {
-		.config = {
-			.bLength = sizeof(struct usb_config_descriptor),
-			.bDescriptorType = USB_DT_CONFIG,
-			.wTotalLength = sizeof(cfg_desc),
-			.bNumInterfaces = 1,
-			.bConfigurationValue = 1,
-			.iConfiguration = 0,
-			.bmAttributes = USB_CONFIG_ATT_ONE,
-			.bMaxPower = 50,
-		},
-		.intf = {
-			.bLength = sizeof(struct usb_interface_descriptor),
-			.bDescriptorType = USB_DT_INTERFACE,
-			.bInterfaceNumber = 0,
-			.bAlternateSetting = 0,
-			.bNumEndpoints = 2,
-			.bInterfaceClass = USB_CLASS_VENDOR_SPEC,
-			.bInterfaceSubClass = 0,
-			.bInterfaceProtocol = 0,
-			.iInterface = 0,
-		},
-		.ep_out = {
-			.bLength = sizeof(struct usb_endpoint_descriptor),
-			.bDescriptorType = USB_DT_ENDPOINT,
-			.bEndpointAddress = 0x02,
-			.bmAttributes = USB_ENDPOINT_XFER_BULK,
-			.wMaxPacketSize = 512,
-			.bInterval = 0,
-		},
-		.ep_in = {
-			.bLength = sizeof(struct usb_endpoint_descriptor),
-			.bDescriptorType = USB_DT_ENDPOINT,
-			.bEndpointAddress = 0x81,
-			.bmAttributes = USB_ENDPOINT_XFER_BULK,
-			.wMaxPacketSize = 512,
-			.bInterval = 0,
-		},
-	};
-
-	if ((ctrl->bRequestType & USB_TYPE_MASK) == USB_TYPE_STANDARD) {
-		switch (ctrl->bRequest) {
-		case USB_REQ_GET_DESCRIPTOR:
-			switch (desc_type) {
-			case USB_DT_DEVICE:
-				memcpy(resp, &dev_desc, sizeof(dev_desc));
-				resp_len = sizeof(dev_desc);
-				break;
-			case USB_DT_CONFIG:
-				memcpy(resp, &cfg_desc, sizeof(cfg_desc));
-				resp_len = sizeof(cfg_desc);
-				break;
-			case USB_DT_STRING:
-				fill_string_desc(desc_idx, resp, &resp_len);
-				break;
-			default:
-				resp_len = 0;
-				break;
-			}
-			break;
-		case USB_REQ_SET_CONFIGURATION:
-			if (w_value == 1 && !ctx->configured) {
-				struct usb_endpoint_descriptor ep;
-				uint32_t power = 250;
-
-				ioctl(ctx->fd, USB_RAW_IOCTL_VBUS_DRAW, power);
-				ioctl(ctx->fd, USB_RAW_IOCTL_CONFIGURE, 0);
-
-				memset(&ep, 0, sizeof(ep));
-				ep.bLength = sizeof(ep);
-				ep.bDescriptorType = USB_DT_ENDPOINT;
-				ep.bEndpointAddress = 0x81;
-				ep.bmAttributes = USB_ENDPOINT_XFER_BULK;
-				ep.wMaxPacketSize = htole16(512);
-				ctx->ep_in = ioctl(ctx->fd, USB_RAW_IOCTL_EP_ENABLE, &ep);
-
-				memset(&ep, 0, sizeof(ep));
-				ep.bLength = sizeof(ep);
-				ep.bDescriptorType = USB_DT_ENDPOINT;
-				ep.bEndpointAddress = 0x02;
-				ep.bmAttributes = USB_ENDPOINT_XFER_BULK;
-				ep.wMaxPacketSize = htole16(512);
-				ctx->ep_out = ioctl(ctx->fd, USB_RAW_IOCTL_EP_ENABLE, &ep);
-
-				if (ctx->ep_in >= 0 && ctx->ep_out >= 0)
-					ctx->configured = true;
-			}
-			break;
-		case USB_REQ_GET_INTERFACE:
-			resp[0] = 0;
-			resp_len = 1;
-			break;
-		case USB_REQ_SET_INTERFACE:
-			break;
-		default:
-			break;
-		}
-	}
-
-	if (is_out_control_request(ctrl))
-		rv = raw_ep0_read(ctx->fd, w_length);
-	else {
-		if (resp_len > w_length)
-			resp_len = w_length;
-		rv = raw_ep0_write(ctx->fd, resp, resp_len);
-	}
-
-	(void)w_index;
-	return rv;
-}
-
-static void *bulk_thread_fn(void *arg)
-{
-	struct port100_ctx *ctx = arg;
-	uint8_t inbuf[USB_MAX_PACKET_SIZE];
-	uint8_t payload[16];
-
-	while (ctx->running) {
-		uint32_t len = sizeof(inbuf);
-		int rv;
-		uint8_t cmd;
-
-		rv = raw_ep_read(ctx->fd, ctx->ep_out, inbuf, &len);
-		if (rv < 0) {
-			if (ctx->running)
-				fprintf(stderr, "ep_read failed: %d (%s)\n", errno,
-					strerror(errno));
-			break;
-		}
-
-		if (len < 10)
-			continue;
-		cmd = inbuf[9];
-		fprintf(stderr, "[usb] cmd 0x%02x len=%u\n", cmd, len);
-
-		if (cmd == 0x04) {
-			pthread_mutex_lock(&ctx->lock);
-			ctx->saw_in_comm_rf = true;
-			pthread_cond_broadcast(&ctx->cond);
-			pthread_mutex_unlock(&ctx->lock);
-			fprintf(stderr, "[usb] saw IN_COMM_RF, withholding ack/resp\n");
-			continue;
-		}
-
-		if (send_ack(ctx) < 0) {
-			fprintf(stderr, "send_ack failed: %s\n", strerror(errno));
-			break;
-		}
-
-		switch (cmd) {
-		case 0x28: {
-			uint64_t mask = htobe64(0x3);
-			if (send_port100_response(ctx, cmd, (const uint8_t *)&mask,
-						 sizeof(mask)) < 0)
-				goto out;
-			break;
-		}
-		case 0x20: {
-			uint16_t fw = htole16(0x0101);
-			if (send_port100_response(ctx, cmd, (const uint8_t *)&fw,
-						 sizeof(fw)) < 0)
-				goto out;
-			break;
-		}
-		default:
-			payload[0] = 0x00;
-			if (send_port100_response(ctx, cmd, payload, 1) < 0)
-				goto out;
-			break;
-		}
-	}
-
-out:
-	return NULL;
-}
-
-static int choose_udc(char *out, size_t out_sz)
-{
-	DIR *d;
-	struct dirent *de;
-
-	d = opendir("/sys/class/udc");
-	if (!d)
-		return -1;
-
-	while ((de = readdir(d)) != NULL) {
-		if (de->d_name[0] == '.')
-			continue;
-		if (strncmp(de->d_name, "dummy_udc.", 10) == 0) {
-			snprintf(out, out_sz, "%s", de->d_name);
-			closedir(d);
-			return 0;
-		}
-	}
-
-	closedir(d);
-	return -1;
-}
-
-static int setup_raw_gadget(struct port100_ctx *ctx)
-{
-	struct usb_raw_init arg;
-	char udc_name[128] = {0};
-	int rv;
-
-	ctx->fd = open("/dev/raw-gadget", O_RDWR);
-	if (ctx->fd < 0)
-		return -1;
-
-	if (choose_udc(udc_name, sizeof(udc_name)) < 0)
-		snprintf(udc_name, sizeof(udc_name), "dummy_udc.0");
-
-	memset(&arg, 0, sizeof(arg));
-	strncpy((char *)arg.driver_name, "dummy_udc", sizeof(arg.driver_name) - 1);
-	strncpy((char *)arg.device_name, udc_name, sizeof(arg.device_name) - 1);
-	arg.speed = USB_SPEED_HIGH;
-
-	rv = ioctl(ctx->fd, USB_RAW_IOCTL_INIT, &arg);
-	if (rv < 0)
-		return -1;
-	rv = ioctl(ctx->fd, USB_RAW_IOCTL_RUN, 0);
-	if (rv < 0)
-		return -1;
-
-	fprintf(stderr, "raw gadget running on %s\n", udc_name);
-	return 0;
-}
-
-static int wait_until_configured(struct port100_ctx *ctx, int timeout_sec)
-{
-	struct timespec start;
-
-	clock_gettime(CLOCK_MONOTONIC, &start);
-
-	while (!ctx->configured) {
-		struct usb_raw_control_event event;
-		struct timespec now;
-		int elapsed;
-		int rv;
-
-		memset(&event, 0, sizeof(event));
-		event.inner.length = sizeof(event.ctrl) + sizeof(event.data);
-		rv = ioctl(ctx->fd, USB_RAW_IOCTL_EVENT_FETCH, &event);
-		if (rv < 0)
-			return -1;
-
-		if (event.inner.type != USB_RAW_EVENT_CONTROL)
-			continue;
-
-		if (handle_control_event(ctx, &event.ctrl) < 0)
-			return -1;
-
-		clock_gettime(CLOCK_MONOTONIC, &now);
-		elapsed = (int)(now.tv_sec - start.tv_sec);
-		if (elapsed > timeout_sec)
-			return -1;
-	}
-
-	fprintf(stderr, "raw gadget configured: ep_in=%d ep_out=%d\n",
-		ctx->ep_in, ctx->ep_out);
-	return 0;
-}
-
-static int scan_nfc_indices(int *out, int max)
-{
-	DIR *d;
-	struct dirent *de;
-	int n = 0;
-
-	d = opendir("/sys/class/nfc");
-	if (!d)
-		return 0;
-
-	while ((de = readdir(d)) != NULL) {
-		if (strncmp(de->d_name, "nfc", 3) != 0)
-			continue;
-		if (n < max)
-			out[n++] = atoi(de->d_name + 3);
-	}
-
-	closedir(d);
-	return n;
-}
-
-static int wait_new_nfc_index(int baseline_max, int timeout_sec)
-{
-	int i;
-	for (i = 0; i < timeout_sec * 20; i++) {
-		int idx[64];
-		int n = scan_nfc_indices(idx, ARRAY_SIZE(idx));
-		int j;
-
-		for (j = 0; j < n; j++) {
-			if (idx[j] > baseline_max)
-				return idx[j];
-		}
-		usleep(50000);
-	}
-	return -1;
-}
-
-static int find_port100_iface(char *out, size_t out_sz)
-{
-	DIR *d;
-	struct dirent *de;
-
-	d = opendir("/sys/bus/usb/drivers/port100");
-	if (!d)
-		return -1;
-
-	while ((de = readdir(d)) != NULL) {
-		if (de->d_name[0] == '.')
-			continue;
-		if (!strchr(de->d_name, ':'))
-			continue;
-		snprintf(out, out_sz, "%s", de->d_name);
-		closedir(d);
-		return 0;
-	}
-
-	closedir(d);
-	return -1;
-}
-
-static int unbind_port100(void)
-{
-	char iface[128];
-	int fd;
-	size_t len;
-
-	if (find_port100_iface(iface, sizeof(iface)) < 0)
-		return -1;
-
-	fd = open("/sys/bus/usb/drivers/port100/unbind", O_WRONLY);
-	if (fd < 0)
-		return -1;
-
-	len = strlen(iface);
-	if (write(fd, iface, len) != (ssize_t)len) {
-		close(fd);
-		return -1;
-	}
-
-	close(fd);
-	return 0;
-}
-
-static int set_thread_realtime(int prio)
-{
-	struct sched_param sp;
-
-	memset(&sp, 0, sizeof(sp));
-	sp.sched_priority = prio;
-	return sched_setscheduler(0, SCHED_FIFO, &sp);
-}
-
-static void *hog_thread_fn(void *arg)
-{
-	struct hog_ctx *hog = arg;
-	cpu_set_t cpus;
-	struct sched_param sp;
-
-	CPU_ZERO(&cpus);
-	CPU_SET(hog->cpu, &cpus);
-	pthread_setaffinity_np(pthread_self(), sizeof(cpus), &cpus);
-
-	memset(&sp, 0, sizeof(sp));
-	sp.sched_priority = 90;
-	pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
-
-	while (hog->run)
-		asm volatile("" : : : "memory");
-
-	return NULL;
-}
-
-static int nl_sock_open(uint32_t *seq_out)
-{
-	struct sockaddr_nl addr;
-	int fd;
-
-	fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_GENERIC);
-	if (fd < 0)
-		return -1;
-
-	memset(&addr, 0, sizeof(addr));
-	addr.nl_family = AF_NETLINK;
-	addr.nl_pid = (uint32_t)getpid();
-	if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-		close(fd);
-		return -1;
-	}
-
-	*seq_out = 1;
-	return fd;
-}
-
-static int nla_put(struct nlmsghdr *nlh, size_t maxlen, uint16_t type,
-		   const void *data, uint16_t len)
-{
-	size_t offset;
-	size_t attr_len;
-	size_t total_len;
-	struct nlattr *attr;
-
-	offset = NLMSG_ALIGN(nlh->nlmsg_len);
-	attr_len = sizeof(struct nlattr) + len;
-	total_len = offset + NLA_ALIGN(attr_len);
-	if (total_len > maxlen)
-		return -1;
-
-	attr = (struct nlattr *)((uint8_t *)nlh + offset);
-	attr->nla_type = type;
-	attr->nla_len = attr_len;
-	memcpy((uint8_t *)attr + sizeof(struct nlattr), data, len);
-	memset((uint8_t *)attr + attr_len, 0, NLA_ALIGN(attr_len) - attr_len);
-
-	nlh->nlmsg_len = total_len;
-	return 0;
-}
-
-static int nl_send_recv_ack(int fd, struct nlmsghdr *nlh)
-{
-	struct sockaddr_nl nladdr;
-	uint8_t buf[8192];
-	struct iovec iov;
-	struct msghdr msg;
-	uint32_t seq = nlh->nlmsg_seq;
-
-	memset(&nladdr, 0, sizeof(nladdr));
-	nladdr.nl_family = AF_NETLINK;
-
-	iov.iov_base = nlh;
-	iov.iov_len = nlh->nlmsg_len;
-
-	memset(&msg, 0, sizeof(msg));
-	msg.msg_name = &nladdr;
-	msg.msg_namelen = sizeof(nladdr);
-	msg.msg_iov = &iov;
-	msg.msg_iovlen = 1;
-
-	if (sendmsg(fd, &msg, 0) < 0)
-		return -1;
-
-	for (;;) {
-		ssize_t ret;
-		struct nlmsghdr *h;
-
-		ret = recv(fd, buf, sizeof(buf), 0);
-		if (ret < 0)
-			return -1;
-
-		for (h = (struct nlmsghdr *)buf; NLMSG_OK(h, ret);
-		     h = NLMSG_NEXT(h, ret)) {
-			if (h->nlmsg_seq != seq)
-				continue;
-			if (h->nlmsg_type == NLMSG_ERROR) {
-				struct nlmsgerr *err = (struct nlmsgerr *)NLMSG_DATA(h);
-				if (h->nlmsg_len < NLMSG_LENGTH(sizeof(*err)))
-					return -1;
-				if (err->error) {
-					errno = -err->error;
-					return -1;
-				}
-				return 0;
-			}
-		}
-	}
-}
-
-static int genl_get_family_id(int fd, uint32_t *seq_io, const char *name)
-{
-	uint8_t buf[8192];
-	struct nlmsghdr *nlh = (struct nlmsghdr *)buf;
-	struct genlmsghdr *ghdr;
-	struct sockaddr_nl nladdr;
-	struct iovec iov;
-	struct msghdr msg;
-	uint32_t seq = (*seq_io)++;
-
-	memset(buf, 0, sizeof(buf));
-	nlh->nlmsg_len = NLMSG_LENGTH(sizeof(*ghdr));
-	nlh->nlmsg_type = GENL_ID_CTRL;
-	nlh->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
-	nlh->nlmsg_seq = seq;
-	nlh->nlmsg_pid = (uint32_t)getpid();
-
-	ghdr = (struct genlmsghdr *)NLMSG_DATA(nlh);
-	ghdr->cmd = CTRL_CMD_GETFAMILY;
-	ghdr->version = 1;
-	ghdr->reserved = 0;
-
-	if (nla_put(nlh, sizeof(buf), CTRL_ATTR_FAMILY_NAME, name,
-		    (uint16_t)strlen(name) + 1) < 0)
-		return -1;
-
-	memset(&nladdr, 0, sizeof(nladdr));
-	nladdr.nl_family = AF_NETLINK;
-	memset(&msg, 0, sizeof(msg));
-	iov.iov_base = nlh;
-	iov.iov_len = nlh->nlmsg_len;
-	msg.msg_name = &nladdr;
-	msg.msg_namelen = sizeof(nladdr);
-	msg.msg_iov = &iov;
-	msg.msg_iovlen = 1;
-
-	if (sendmsg(fd, &msg, 0) < 0)
-		return -1;
-
-	for (;;) {
-		ssize_t ret = recv(fd, buf, sizeof(buf), 0);
-		struct nlmsghdr *h;
-		if (ret < 0)
-			return -1;
-
-		for (h = (struct nlmsghdr *)buf; NLMSG_OK(h, ret);
-		     h = NLMSG_NEXT(h, ret)) {
-			if (h->nlmsg_seq != seq)
-				continue;
-
-			if (h->nlmsg_type == NLMSG_ERROR) {
-				struct nlmsgerr *err = (struct nlmsgerr *)NLMSG_DATA(h);
-				if (err->error) {
-					errno = -err->error;
-					return -1;
-				}
-				return -1;
-			}
-
-			if (h->nlmsg_type == GENL_ID_CTRL) {
-				struct genlmsghdr *gh = (struct genlmsghdr *)NLMSG_DATA(h);
-				int rem = h->nlmsg_len - NLMSG_LENGTH(sizeof(*gh));
-				struct nlattr *attr = (struct nlattr *)((uint8_t *)gh +
-							       sizeof(*gh));
-				for (; rem >= (int)sizeof(*attr);
-				     attr = (struct nlattr *)((uint8_t *)attr +
-							NLA_ALIGN(attr->nla_len))) {
-					if (attr->nla_len < sizeof(*attr) || attr->nla_len > rem)
-						break;
-					if (attr->nla_type == CTRL_ATTR_FAMILY_ID) {
-						uint16_t id;
-						memcpy(&id,
-						       (uint8_t *)attr + sizeof(*attr),
-						       sizeof(id));
-						/* consume pending ACK */
-						nl_send_recv_ack(fd, nlh);
-						return id;
-					}
-					rem -= NLA_ALIGN(attr->nla_len);
-				}
-			}
-		}
-	}
-}
-
-static int nfc_genl_simple_cmd(int fd, uint32_t *seq_io, uint16_t fam_id,
-			       uint8_t cmd, uint32_t dev_idx,
-			       bool include_im_proto, uint32_t im_proto)
-{
-	uint8_t buf[1024];
-	struct nlmsghdr *nlh = (struct nlmsghdr *)buf;
-	struct genlmsghdr *gh;
-	uint32_t seq = (*seq_io)++;
-
-	memset(buf, 0, sizeof(buf));
-	nlh->nlmsg_len = NLMSG_LENGTH(sizeof(*gh));
-	nlh->nlmsg_type = fam_id;
-	nlh->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
-	nlh->nlmsg_seq = seq;
-	nlh->nlmsg_pid = (uint32_t)getpid();
-
-	gh = (struct genlmsghdr *)NLMSG_DATA(nlh);
-	gh->cmd = cmd;
-	gh->version = NFC_GENL_VERSION;
-	gh->reserved = 0;
-
-	if (nla_put(nlh, sizeof(buf), NFC_ATTR_DEVICE_INDEX, &dev_idx,
-		    sizeof(dev_idx)) < 0)
-		return -1;
-
-	if (include_im_proto) {
-		if (nla_put(nlh, sizeof(buf), NFC_ATTR_IM_PROTOCOLS, &im_proto,
-			    sizeof(im_proto)) < 0)
-			return -1;
-	}
-
-	return nl_send_recv_ack(fd, nlh);
-}
-
-static int retry_nfc_genl_simple_cmd(int fd, uint32_t *seq_io, uint16_t fam_id,
-				     uint8_t cmd, uint32_t dev_idx,
-				     bool include_im_proto, uint32_t im_proto,
-				     int attempts, int delay_ms)
-{
-	int i;
-	int rc;
-	int saved_errno = 0;
-
-	for (i = 0; i < attempts; i++) {
-		rc = nfc_genl_simple_cmd(fd, seq_io, fam_id, cmd, dev_idx,
-					 include_im_proto, im_proto);
-		if (!rc)
-			return 0;
-
-		saved_errno = errno;
-
-		if (i + 1 < attempts)
-			usleep((useconds_t)delay_ms * 1000);
-	}
-
-	errno = saved_errno ? saved_errno : EIO;
-	return -1;
-}
-
-int main(void)
-{
-	struct port100_ctx ctx;
-	pthread_t bulk_thr;
-	pthread_t hog_thr[8];
-	struct hog_ctx hogs[8];
-	int hog_count = 0;
-	int baseline[32];
-	int baseline_n;
-	int baseline_max = -1;
-	int port100_idx;
-	uint32_t nlseq = 1;
-	int nlfd = -1;
-	int fam_id;
-	int i;
-
-	memset(&ctx, 0, sizeof(ctx));
-	ctx.fd = -1;
-	ctx.ep_in = -1;
-	ctx.ep_out = -1;
-	ctx.running = true;
-	pthread_mutex_init(&ctx.lock, NULL);
-	pthread_cond_init(&ctx.cond, NULL);
-
-	baseline_n = scan_nfc_indices(baseline, ARRAY_SIZE(baseline));
-	for (i = 0; i < baseline_n; i++) {
-		if (baseline[i] > baseline_max)
-			baseline_max = baseline[i];
-	}
-	fprintf(stderr, "baseline nfc max idx=%d\n", baseline_max);
-
-	if (setup_raw_gadget(&ctx) < 0) {
-		perror("setup_raw_gadget");
-		return 1;
-	}
-
-	if (wait_until_configured(&ctx, 15) < 0) {
-		perror("wait_until_configured");
-		return 1;
-	}
-
-	if (pthread_create(&bulk_thr, NULL, bulk_thread_fn, &ctx) != 0) {
-		perror("pthread_create");
-		return 1;
-	}
-
-	port100_idx = wait_new_nfc_index(baseline_max, 15);
-	if (port100_idx < 0) {
-		fprintf(stderr, "failed to find new nfc device index\n");
-		goto out;
-	}
-	fprintf(stderr, "port100 nfc index = %d\n", port100_idx);
-
-	nlfd = nl_sock_open(&nlseq);
-	if (nlfd < 0) {
-		perror("nl_sock_open");
-		goto out;
-	}
-
-	fam_id = genl_get_family_id(nlfd, &nlseq, NFC_GENL_NAME);
-	if (fam_id < 0) {
-		perror("genl_get_family_id");
-		goto out;
-	}
-	fprintf(stderr, "nfc genl family id = %d\n", fam_id);
-
-	if (retry_nfc_genl_simple_cmd(nlfd, &nlseq, fam_id, NFC_CMD_DEV_UP,
-				      port100_idx, false, 0, 60, 100) < 0)
-		perror("NFC_CMD_DEV_UP");
-	else
-		fprintf(stderr, "NFC_CMD_DEV_UP ok\n");
-
-	if (retry_nfc_genl_simple_cmd(nlfd, &nlseq, fam_id,
-				      NFC_CMD_START_POLL, port100_idx,
-				      true, NFC_PROTO_JEWEL_MASK, 60, 100) < 0)
-		perror("NFC_CMD_START_POLL");
-	else
-		fprintf(stderr, "NFC_CMD_START_POLL ok\n");
-
-	pthread_mutex_lock(&ctx.lock);
-	if (!ctx.saw_in_comm_rf) {
-		struct timespec ts;
-		clock_gettime(CLOCK_REALTIME, &ts);
-		ts.tv_sec += 10;
-		pthread_cond_timedwait(&ctx.cond, &ctx.lock, &ts);
-	}
-	pthread_mutex_unlock(&ctx.lock);
-
-	if (!ctx.saw_in_comm_rf) {
-		fprintf(stderr, "did not observe IN_COMM_RF command\n");
-		goto out;
-	}
-
-	fprintf(stderr, "trigger point reached, unbinding port100\n");
-
-	for (i = 0; i < 2 && i < (int)ARRAY_SIZE(hogs); i++) {
-		hogs[i].run = true;
-		hogs[i].cpu = i;
-		if (pthread_create(&hog_thr[i], NULL, hog_thread_fn, &hogs[i]) == 0)
-			hog_count++;
-	}
-
-	set_thread_realtime(95);
-
-	if (unbind_port100() < 0)
-		perror("unbind_port100");
-	else
-		fprintf(stderr, "unbind requested\n");
-
-	/* give kernel some time to run disconnect path */
-	sleep(2);
-
-out:
-	for (i = 0; i < hog_count; i++)
-		hogs[i].run = false;
-	for (i = 0; i < hog_count; i++)
-		pthread_join(hog_thr[i], NULL);
-
-	ctx.running = false;
-	if (ctx.fd >= 0)
-		close(ctx.fd);
-	if (nlfd >= 0)
-		close(nlfd);
-	pthread_cancel(bulk_thr);
-	pthread_join(bulk_thr, NULL);
-	fprintf(stderr, "done\n");
-	return 0;
-}
-
-------END poc.c--------
-
-----BEGIN crash log----
-[  146.906029][    T8] usb 3-1: new high-speed USB device number 2 using dummy_hcd
-[  147.096700][    T8] usb 3-1: New USB device found, idVendor=054c, idProduct=06c1, bcdDevice= 0.01
-[  147.128607][    T8] port100 3-1:1.0: NFC: Sony NFC Port-100 Series attached (firmware v1.01)
-[  147.257864][    C1] port100 3-1:1.0: NFC: Urb failure (status -108)
-[  147.264911][ T9678] port100 3-1:1.0: NFC: A command is still in process
-[  147.266168][ T9678] port100 3-1:1.0: NFC: Sony Port-100 NFC device disconnected
-[  147.267189][ T9678] ------------[ cut here ]------------
-[  147.267880][ T9678] ODEBUG: free active (active state 0) object: ffff88801fdc50e8 object type: work_struct hint: port100_wq_cmd_complete+0x0/0x330
-[  147.270533][ T9678] WARNING: CPU: 1 PID: 9678 at lib/debugobjects.c:515 debug_print_object+0x19e/0x2a0
-[  147.272216][ T9678] CPU: 1 PID: 9678 Comm: poc Not tainted 6.6.113-gae5e8e39e063 #2
-[  147.295908][ T9678]  device_unbind_cleanup+0x19/0x1b0
-[  147.296551][ T9678]  device_release_driver_internal+0x4bf/0x610
-[  147.297317][ T9678]  unbind_store+0xf2/0x110
-[  147.317382][ T9678] Kernel panic - not syncing: kernel: panic_on_warn set ...
-[  147.372780][ T9678] Rebooting in 86400 seconds..
-
------END crash log-----
-
-Best regards,
-Yuqi Xu
-
-Yuqi Xu (1):
-  nfc: digital: fix use-after-free in unregister
-
- drivers/nfc/nfcsim.c      |   8 +++-
- drivers/nfc/port100.c     |   7 ++++
- drivers/nfc/st95hf/core.c |  13 ++++--
- drivers/nfc/trf7970a.c    | 104 ++++++++++++++++++++++++++++++++++++++---------
- include/net/nfc/digital.h |  10 ++++-
+nfc_digital_unregister_device() cancels its own workqueue items and
+then frees every queued digital_cmd. A command already submitted to
+the driver remains the argument of the async completion.
+digital_send_cmd_complete() can still assign cmd->resp after that
+object has been freed, which is a use-after-free.
+
+Abort or quiesce the in-flight driver command before reclaiming the
+queue, and drain the completion work the driver may schedule from it. Once
+the nfc device is shutting down, do not queue or submit another
+command: finishing the aborted one would otherwise hand the next
+queued command to the driver while it is being freed.
+
+Cancelling cmd_complete_work does not run it, so a response the driver
+already reported can be left without a consumer. Free cmd->resp in the
+cleanup loop, and free cmd->req for a command that is still queued and
+was never handed to the driver, which is the only case where the stack
+still owns it.
+
+Port100 and nfcsim invoke the digital completion from a private work
+item, so flush that work before abort returns. trf7970a completes from
+a delayed timeout work and from its IRQ thread. Suppress the timeout
+before invoking the callback, so a timeout handler that is already
+running cannot complete the same command again. The
+ignore_timeout store in trf7970a_send_upstream() is what protects the
+abort path; trf7970a_shutdown() sets the flag itself. It also completes
+a command that abort_cmd() left pending, including one abandoned in
+RF_OFF/PWR_OFF after abort plus dev_down, and clears cb_arg after each
+completion. That keeps the digital queue from staying blocked across
+suspend and stops remove from leaking the command's skbs. Clear the
+driver's command state when send_cmd() or tg_listen() submission fails,
+so a stale cb_arg cannot be mistaken for an in-flight command at
+shutdown, and return from the success path instead of falling into that
+cleanup. Preserve the original state across that completion so
+RF_OFF/PWR_OFF do not take an extra runtime-PM put. Cancel the timeout
+work synchronously after shutdown and before unregister, so a running
+handler is drained while the command and device are still alive.
+trf7970a_issue_eof() must return after completing the command on an
+error: otherwise it issues the next command, re-arms the timeout, and
+can complete the same digital_cmd twice. trf7970a_shutdown() must also
+set ignore_timeout unconditionally, including when it is called in
+RF_OFF or PWR_OFF: a timeout handler that is already running would
+otherwise move the state back to IDLE and let a new command arm the
+timeout again after remove has synchronized it. st95hf's IRQ thread can
+observe that remove already ran and must not call back into the freed
+command.
+
+An MD listen is completed by the cb_arg handling in shutdown, which
+then switches the RF off before power_down(); otherwise power_down()
+sees a state other than RF_OFF and returns -EBUSY. This version adds no
+MD handling to abort_cmd(): the LISTENING branch keeps only the earlier
+removal of the redundant cancel_delayed_work()/ignore_timeout store, and
+remove() calls shutdown() before unregister, so abort_cmd() only ever
+sees PWR_OFF there. A stop-poll during an MD listen still waits for the
+command timeout, as before this series. Suspend does change, because the
+same shutdown path now completes the listen instead of leaving the chip
+powered. Stable backports should keep that state handling with the rest
+of the series.
+
+shutting_down is read under cmd_lock but written under the device lock,
+so mark the accesses with READ_ONCE() and WRITE_ONCE(). Document that
+abort_cmd() must leave no completion callback running after the command
+is freed, either in abort_cmd() itself or through the driver's removal
+serialization.
+
+Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Assisted-by: LLM
+Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
+Reviewed-by: Ren Wei <weir@nebusec.ai>
+---
+ drivers/nfc/nfcsim.c      |   8 ++-
+ drivers/nfc/port100.c     |   7 +++
+ drivers/nfc/st95hf/core.c |  13 +++--
+ drivers/nfc/trf7970a.c    | 104 +++++++++++++++++++++++++++++++-------
+ include/net/nfc/digital.h |  10 +++-
  net/nfc/core.c            |   4 +-
- net/nfc/digital_core.c    |  33 ++++++++++++++-
+ net/nfc/digital_core.c    |  33 +++++++++++-
  7 files changed, 152 insertions(+), 27 deletions(-)
 
+diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
+index f8e5c4da3b13d..52d1fbf8e5325 100644
+--- a/drivers/nfc/nfcsim.c
++++ b/drivers/nfc/nfcsim.c
+@@ -239,9 +239,15 @@ static int nfcsim_send(struct nfc_digital_dev *ddev, struct sk_buff *skb,
+ 
+ static void nfcsim_abort_cmd(struct nfc_digital_dev *ddev)
+ {
+-	const struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
++	struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
+ 
+ 	nfcsim_link_recv_cancel(dev->link_in);
++	/*
++	 * recv_work blocks in the link wait and then calls the digital
++	 * completion. Wake it and wait so the callback cannot run after
++	 * abort_cmd() returns.
++	 */
++	flush_work(&dev->recv_work);
+ }
+ 
+ static int nfcsim_switch_rf(struct nfc_digital_dev *ddev, bool on)
+diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
+index d1873d7af3a8e..30933a80dbb6b 100644
+--- a/drivers/nfc/port100.c
++++ b/drivers/nfc/port100.c
+@@ -968,6 +968,13 @@ static void port100_abort_cmd(struct nfc_digital_dev *ddev)
+ 
+ 	/* cancel the urb request */
+ 	usb_kill_urb(dev->in_urb);
++
++	/*
++	 * The URB completion handler only queues cmd_complete_work, which
++	 * is what calls back into the digital stack. Run it before
++	 * returning so that callback cannot outlive abort_cmd().
++	 */
++	flush_work(&dev->cmd_complete_work);
+ }
+ 
+ static struct sk_buff *port100_alloc_skb(const struct port100 *dev, unsigned int size)
+diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
+index dcc9e53815cae..e9131d521d0c9 100644
+--- a/drivers/nfc/st95hf/core.c
++++ b/drivers/nfc/st95hf/core.c
+@@ -856,9 +856,16 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
+ 	kfree_skb(skb_resp);
+ 	wtx = false;
+ 	cb_arg->rats = false;
+-	skb_resp = ERR_PTR(result);
+-	/* call of callback with error */
+-	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
++	/*
++	 * remove() frees the digital command before dropping rm_lock.
++	 * The completion argument is then gone; do not write it.
++	 */
++	if (!stcontext->nfcdev_free) {
++		skb_resp = ERR_PTR(result);
++		/* call of callback with error */
++		cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg,
++				    skb_resp);
++	}
+ 	/* up the semaphore before returning */
+ 	up(&stcontext->exchange_lock);
+ 	mutex_unlock(&stcontext->rm_lock);
+diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
+index 001748d91ec1c..c5dabfc987a48 100644
+--- a/drivers/nfc/trf7970a.c
++++ b/drivers/nfc/trf7970a.c
+@@ -649,9 +649,18 @@ static int trf7970a_mode_detect(struct trf7970a *trf, u8 *rf_tech)
+ 
+ static void trf7970a_send_upstream(struct trf7970a *trf)
+ {
++	if (!trf->cb_arg)
++		return;
++
+ 	dev_kfree_skb_any(trf->tx_skb);
+ 	trf->tx_skb = NULL;
+ 
++	/*
++	 * A timeout handler may already be running and waiting for trf->lock.
++	 * It must not deliver another completion after this one.
++	 */
++	trf->ignore_timeout = true;
++
+ 	if (trf->rx_skb && !IS_ERR(trf->rx_skb) && !trf->aborting)
+ 		print_hex_dump_debug("trf7970a rx data: ", DUMP_PREFIX_NONE,
+ 				     16, 1, trf->rx_skb->data, trf->rx_skb->len,
+@@ -673,10 +682,14 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
+ 	trf->cb(trf->ddev, trf->cb_arg, trf->rx_skb);
+ 
+ 	trf->rx_skb = NULL;
++	trf->cb_arg = NULL;
+ }
+ 
+ static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
+ {
++	if (!trf->cb_arg)
++		return;
++
+ 	dev_dbg(trf->dev, "Error - state: %d, errno: %d\n", trf->state, errno);
+ 
+ 	cancel_delayed_work(&trf->timeout_work);
+@@ -687,6 +700,16 @@ static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
+ 	trf7970a_send_upstream(trf);
+ }
+ 
++static void trf7970a_clear_pending_cmd(struct trf7970a *trf)
++{
++	kfree_skb(trf->rx_skb);
++	trf->rx_skb = NULL;
++	/* tx_skb is the core-owned req; the caller frees it on error. */
++	trf->tx_skb = NULL;
++	trf->cb = NULL;
++	trf->cb_arg = NULL;
++}
++
+ static int trf7970a_transmit(struct trf7970a *trf, struct sk_buff *skb,
+ 			     unsigned int len, const u8 *prefix,
+ 			     unsigned int prefix_len)
+@@ -1030,12 +1053,16 @@ static void trf7970a_issue_eof(struct trf7970a *trf)
+ 	dev_dbg(trf->dev, "Issuing EOF\n");
+ 
+ 	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
+-	if (ret)
++	if (ret) {
+ 		trf7970a_send_err_upstream(trf, ret);
++		return;
++	}
+ 
+ 	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
+-	if (ret)
++	if (ret) {
+ 		trf7970a_send_err_upstream(trf, ret);
++		return;
++	}
+ 
+ 	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
+ 
+@@ -1512,6 +1539,8 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
+ 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
+ 	u8 prefix[5];
+ 	unsigned int len;
++	bool rx_allocated = false;
++	bool cmd_started = false;
+ 	int ret;
+ 	u8 status;
+ 
+@@ -1546,6 +1575,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
+ 			ret = -ENOMEM;
+ 			goto out_err;
+ 		}
++		rx_allocated = true;
+ 	}
+ 
+ 	if (trf->state == TRF7970A_ST_IDLE_RX_BLOCKED) {
+@@ -1568,6 +1598,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
+ 	trf->cb_arg = arg;
+ 	trf->timeout = timeout;
+ 	trf->ignore_timeout = false;
++	cmd_started = true;
+ 
+ 	len = skb->len;
+ 
+@@ -1599,12 +1630,19 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
+ 		goto out_err;
+ 
+ 	ret = trf7970a_transmit(trf, skb, len, prefix, sizeof(prefix));
+-	if (ret) {
++	if (ret)
++		goto out_err;
++
++	mutex_unlock(&trf->lock);
++	return 0;
++
++out_err:
++	if (cmd_started) {
++		trf7970a_clear_pending_cmd(trf);
++	} else if (rx_allocated) {
+ 		kfree_skb(trf->rx_skb);
+ 		trf->rx_skb = NULL;
+ 	}
+-
+-out_err:
+ 	mutex_unlock(&trf->lock);
+ 	return ret;
+ }
+@@ -1767,6 +1805,8 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
+ 			       bool mode_detect)
+ {
+ 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
++	bool rx_allocated = false;
++	bool cmd_started = false;
+ 	int ret;
+ 
+ 	mutex_lock(&trf->lock);
+@@ -1793,6 +1833,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
+ 		ret = -ENOMEM;
+ 		goto out_err;
+ 	}
++	rx_allocated = true;
+ 
+ 	ret = trf7970a_write(trf, TRF7970A_RX_SPECIAL_SETTINGS,
+ 			     TRF7970A_RX_SPECIAL_SETTINGS_HBT |
+@@ -1826,6 +1867,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
+ 	trf->cb_arg = arg;
+ 	trf->timeout = timeout;
+ 	trf->ignore_timeout = false;
++	cmd_started = true;
+ 
+ 	ret = trf7970a_cmd(trf, TRF7970A_CMD_ENABLE_RX);
+ 	if (ret)
+@@ -1836,7 +1878,16 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
+ 
+ 	schedule_delayed_work(&trf->timeout_work, msecs_to_jiffies(timeout));
+ 
++	mutex_unlock(&trf->lock);
++	return 0;
++
+ out_err:
++	if (cmd_started) {
++		trf7970a_clear_pending_cmd(trf);
++	} else if (rx_allocated) {
++		kfree_skb(trf->rx_skb);
++		trf->rx_skb = NULL;
++	}
+ 	mutex_unlock(&trf->lock);
+ 	return ret;
+ }
+@@ -1903,7 +1954,6 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
+ 		trf->aborting = true;
+ 		break;
+ 	case TRF7970A_ST_LISTENING:
+-		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
+ 		trf7970a_send_err_upstream(trf, -ECANCELED);
+ 		dev_dbg(trf->dev, "Abort process complete\n");
+ 		break;
+@@ -2011,21 +2061,30 @@ static int trf7970a_startup(struct trf7970a *trf)
+ 
+ static void trf7970a_shutdown(struct trf7970a *trf)
+ {
+-	switch (trf->state) {
+-	case TRF7970A_ST_WAIT_FOR_TX_FIFO:
+-	case TRF7970A_ST_WAIT_FOR_RX_DATA:
+-	case TRF7970A_ST_WAIT_FOR_RX_DATA_CONT:
+-	case TRF7970A_ST_WAIT_TO_ISSUE_EOF:
+-	case TRF7970A_ST_LISTENING:
++	enum trf7970a_state saved_state = trf->state;
++
++	/*
++	 * A timeout handler may already be running and waiting for trf->lock.
++	 * It must not resurrect the device after shutdown, for example by
++	 * moving PWR_OFF back to IDLE and letting another command arm the
++	 * timeout again.
++	 */
++	trf->ignore_timeout = true;
++
++	/*
++	 * Complete a command that abort_cmd() left pending, including one
++	 * abandoned in RF_OFF/PWR_OFF after abort plus dev_down.  Otherwise
++	 * the digital queue stays blocked across suspend, and remove leaks
++	 * the command's skbs.
++	 */
++	if (trf->cb_arg)
+ 		trf7970a_send_err_upstream(trf, -ECANCELED);
+-		fallthrough;
+-	case TRF7970A_ST_IDLE:
+-	case TRF7970A_ST_IDLE_RX_BLOCKED:
++
++	if (saved_state == TRF7970A_ST_RF_OFF ||
++	    saved_state == TRF7970A_ST_PWR_OFF)
++		trf->state = saved_state;
++	else
+ 		trf7970a_switch_rf_off(trf);
+-		break;
+-	default:
+-		break;
+-	}
+ 
+ 	pm_runtime_disable(trf->dev);
+ 	pm_runtime_set_suspended(trf->dev);
+@@ -2229,6 +2288,13 @@ static void trf7970a_remove(struct spi_device *spi)
+ 
+ 	mutex_unlock(&trf->lock);
+ 
++	/*
++	 * shutdown() leaves the chip powered off, so no IRQ or command path
++	 * can arm the timeout again.  Wait for a handler that was already
++	 * running before unregister frees the commands it may complete.
++	 */
++	cancel_delayed_work_sync(&trf->timeout_work);
++
+ 	nfc_digital_unregister_device(trf->ddev);
+ 	nfc_digital_free_device(trf->ddev);
+ 
+diff --git a/include/net/nfc/digital.h b/include/net/nfc/digital.h
+index bb3e8fdc06929..ca6b96571a514 100644
+--- a/include/net/nfc/digital.h
++++ b/include/net/nfc/digital.h
+@@ -131,7 +131,15 @@ typedef void (*nfc_digital_cmd_complete_t)(struct nfc_digital_dev *ddev,
+  * @switch_rf: Turns device radio on or off. The stack does not call explicitly
+  *	switch_rf to turn the radio on. A call to in|tg_configure_hw must turn
+  *	the device radio on.
+- * @abort_cmd: Discard the last sent command.
++ * @abort_cmd: Discard the last sent command. When called from
++ *	nfc_digital_unregister_device(), the command is freed after this
++ *	returns, so the driver must ensure that no completion callback for
++ *	that command can run afterwards. The driver may do this in
++ *	abort_cmd() itself, or by serializing removal before calling
++ *	nfc_digital_unregister_device() (for example, by shutting the
++ *	device down and flushing its completion paths). Any completion
++ *	path started before that point must have finished before the
++ *	command is freed.
+  *
+  * Notes: Asynchronous functions have a timeout parameter. It is the driver
+  *	responsibility to call the digital stack back through the
+diff --git a/net/nfc/core.c b/net/nfc/core.c
+index f521669293f05..af2c9bd1fadb8 100644
+--- a/net/nfc/core.c
++++ b/net/nfc/core.c
+@@ -1133,7 +1133,7 @@ int nfc_register_device(struct nfc_dev *dev)
+ 			dev->rfkill = NULL;
+ 		}
+ 	}
+-	dev->shutting_down = false;
++	WRITE_ONCE(dev->shutting_down, false);
+ 	device_unlock(&dev->dev);
+ 
+ 	rc = nfc_genl_device_added(dev);
+@@ -1167,7 +1167,7 @@ void nfc_unregister_rfkill(struct nfc_dev *dev)
+ 		rfk = dev->rfkill;
+ 		dev->rfkill = NULL;
+ 	}
+-	dev->shutting_down = true;
++	WRITE_ONCE(dev->shutting_down, true);
+ 	device_unlock(&dev->dev);
+ 
+ 	if (rfk) {
+diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
+index 18236221d8988..cf36b19af25fa 100644
+--- a/net/nfc/digital_core.c
++++ b/net/nfc/digital_core.c
+@@ -162,7 +162,11 @@ static void digital_wq_cmd(struct work_struct *work)
+ 
+ 	cmd = list_first_entry_or_null(&ddev->cmd_queue, struct digital_cmd,
+ 				       queue);
+-	if (!cmd || cmd->pending) {
++	/*
++	 * Unregister has already handed an in-flight command to the driver
++	 * and will free whatever is still queued. Do not submit another one.
++	 */
++	if (READ_ONCE(ddev->nfc_dev->shutting_down) || !cmd || cmd->pending) {
+ 		mutex_unlock(&ddev->cmd_lock);
+ 		return;
+ 	}
+@@ -244,6 +248,11 @@ int digital_send_cmd(struct nfc_digital_dev *ddev, u8 cmd_type,
+ 	INIT_LIST_HEAD(&cmd->queue);
+ 
+ 	mutex_lock(&ddev->cmd_lock);
++	if (READ_ONCE(ddev->nfc_dev->shutting_down)) {
++		mutex_unlock(&ddev->cmd_lock);
++		kfree(cmd);
++		return -ENODEV;
++	}
+ 	list_add_tail(&cmd->queue, &ddev->cmd_queue);
+ 	mutex_unlock(&ddev->cmd_lock);
+ 
+@@ -846,9 +855,31 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
+ 	cancel_work_sync(&ddev->cmd_work);
+ 	cancel_work_sync(&ddev->cmd_complete_work);
+ 
++	/*
++	 * A command with pending set has been given to the driver as the
++	 * completion argument, so freeing it here would let a late
++	 * digital_send_cmd_complete() write cmd->resp into freed memory.
++	 * abort_cmd() drops that exchange; the driver may schedule
++	 * cmd_complete_work before it returns, so drain both works again.
++	 */
++	digital_abort_cmd(ddev);
++	cancel_work_sync(&ddev->cmd_complete_work);
++	cancel_work_sync(&ddev->cmd_work);
++
+ 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
+ 		list_del(&cmd->queue);
+ 
++		/*
++		 * A command that was never submitted still owns its request.
++		 * A command whose completion work was cancelled above may
++		 * have a response that nobody consumed.
++		 */
++		if (!cmd->pending)
++			kfree_skb(cmd->req);
++
++		if (!IS_ERR_OR_NULL(cmd->resp))
++			kfree_skb(cmd->resp);
++
+ 		/* Call the command callback if any and pass it a ENODEV error.
+ 		 * This gives a chance to the command issuer to free any
+ 		 * allocated buffer.
 -- 
-2.55.0
+2.56.1
 
 
