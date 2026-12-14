@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239275;
-	b=yOK0iHZucxeMX2m2kdZxyIFxBcQphcag9stdfU2I82xSfFEne5T7bp7Dl1CFlPPUnmGm
-	 SfyO9h2jNzYJeQLXcegMZ2DS3f3G3Yuc5OV71XbySfCFSHyPcPrEaAQhFl3xOdqpKx7Nf
-	 i43sdaO7G9YqS0WdobzogfGlQkJ/XjyzmJh8pzs5kialt+wlJBFHe9XfcJ3AKI+Sc3QY6
-	 ZD9xlZgdQFGUEmpKep2iNilfZ1EepnE98Gn01MExn4/X6bTtH+V8SrkXKud3qALE0k/26
-	 A3ceWn2qzqg6LWB9qiZQCPj01oMiUwV8TbOUE32j9bacWfeE67dQa4s+xemMe01Rtag==
+	b=hUBYlCH7QLaAXcmss3qdjZng1pWQChEv7Wt00dP5kl9gY/MSE4BIETvcbm1fIoNCjOa5
+	 U6tdYqEebRzcDPvZ7iZjhTeSJckI4hUAyzwghULwepRUl6rNwTYdPMW4CdUvGS/BAKZgr
+	 +7kme98oFd5I2NXsFd0Kh3WaT5cJ5zQdrY/XLKL2Q/Le+UtuWYMGwj7oWuD3Dqe+DNf3C
+	 8T1aUElbmsY1oMnM0NrRsL86mAcH0xzsU+D73wki6v8NiAVtkjB2eU5biWHKT2bm8GjAZ
+	 OcropDWKU8FyNSYzknHhKOEMQjQTJ0Qn4iqncsiO4DOeDA6gPzeN8c9iIAI1qwm1nvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
-	b=QIz0xh6RP4cQ+ctYOJGTGOPuX43fEadnGabZLiqL2jJ76oZlXeQpVeBTTErVjOyW85B2
-	 rt/Rc28JodTb6rbil/Zo/IKmY0OhfjkRTwu070MQweokPeLN830RNYPw6meNaN+fHALLf
-	 z6qk/3woUGth0/B5cOAdilBeDYJfyYrAaPNmwi5E83T2h/awzoHjfOWi0ArFcIpQCnvuw
-	 VUwOpullKf88FbRtP1rTieC+CHVpEeB4tj9sDdB271slclIWtasbA5D57AivPFkJh6iBc
-	 R6pH1vnfPrRrjAKUenDDgo0fZWDNt1mAGCCfr+NG4kJlMcdVtw9UB2BS7tahHCIIRMA==
+	bh=mApKmrUtXXOfTKgndUUItNv9DczJkTlMEqWMDpe5zEU=;
+	b=uAnZ0ZSSuS+0CtCArIPlhXp339f9ZD/UGQkcoT1Gj0dd4l4E+QuTjGqldHthDwYrS6Ur
+	 YggfWgnrmZR0zZ5+2+PxN3BGVXb+C4N5vZ+xCFDzLaGvRUY+vY0F9Zl7F2fW4cfwbo5kF
+	 GzY3dkszUzfioVGuD4ZanP0ufDVqhtMyQuNoIHIPEDG125v8rWpTY+ZBOTMz3rnVfDHZf
+	 Dh5bA+1fda6c00dDt5vRiCILy57G2MUf3x+gbCHc0Flof6v4JM6U/kWcqkKrpWkiBFLUy
+	 zvejgtMsrQ2tW/7L/yRyDyoCMxaqHYZj4a+pepYtjeRkpqIjcB/MgcnrGuYfv4+bvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PI75Yg5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673B2606AF10;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6C1606AF16;
 	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A755F1F01824;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PI75Yg5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26441F01823;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239275;
-	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
+	bh=mApKmrUtXXOfTKgndUUItNv9DczJkTlMEqWMDpe5zEU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zjwd+dI4TxC82myKtQQuJvnyPkF2U39z1thxzUtFJvPGikhzGpMtTVtqkK6HAFzp6
-	 9IRqqUoFF1EUTMX/TLL9fjWHO70lKxUILutc735pBhwFFRKeB7kU7JsTtJH7u0lr66
-	 YTlGkqutfhM23n7RYgZEjJ5D0eWbdKyg1Kt4plsvzadJ7+vDB6rCBVHts9UASqFiTG
-	 L+Mm0KGJydvXx3pHGUOFVncNoTu1mV38pocLvGetKOflE2j3FGNJK3w53Cf/hIYIO4
-	 +kQt7cb40f/oTsysj/hSaCrXWnPvVhmuZhyXJ5xNDqLv/fTTiXNdzz3oRR4h8MFqii
-	 pk3vSEWohX0kw==
+	b=PI75Yg5/csfA69lkcicE96asSEFoDW8lFwjOEO1uhn6+ToowHOvhxyJ9xxH3DRnzI
+	 +7Xs4W6kd4pHvJLrBfAhvtsmgypWO6gBdWRHnDLDttlwFtpbTcdkq4uIggNuc/9RTB
+	 EcS84Ix+OlLwWT0PxukZMdBUiD78lieyNZBxg5X2/bNkKHj29BrCYryVkqcySQfYOz
+	 TtQRaolrFUD5avQrz+ErhcKMRbcdUCup41rCQRy3f8FeZcj/50n+F/dKkRWq++FFq1
+	 V83AacAROCU3kuundGpgI1CU96go+lBhf2GIu+IkXxQ5z7ot8UIA44fNxWpd0PcnGn
+	 e+ditDyiTaD7Q==
 Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: jakub.turek@elsta.tech, stable@vger.kernel.org, 
-	kees+treewide@kernel.org, linux-serial@vger.kernel.org, gregkh@linuxfoundation.org, 
-	soren.brinkmann@xilinx.com, jirislaby@kernel.org, linux-kernel@vger.kernel.org, 
-	andriy.shevchenko@linux.intel.com, linux-arm-kernel@lists.infradead.org, michal.simek@amd.com
-Subject: Re: [PATCH v2] serial: xilinx_uartps: register clk notifier after
- port setup
-Message-ID: <20261214-cherubic-rousing-rook-4317a7@quoll>
-References: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>, 
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v2] iio: adc: berlin2-adc: initialize wait queue and lock
+ before IRQs
+Message-ID: <20261214-blazing-garnet-coot-bb4f8e@quoll>
+References: <20261213-b185-v2-v2-1-b433a0ded4a2@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,23 +60,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
+In-Reply-To: <20261213-b185-v2-v2-1-b433a0ded4a2@stu.pku.edu.cn>
 
 
-On Sun, 13 Dec 2026 16:21:17 +0800, Yuanfu Xie wrote:
-> clk_notifier_register() can run the rate-change callback before
-> cdns_uart->port is assigned, so a clock change in that window
-> dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
-> after the port is set up.
+On Sun, 13 Dec 2026 16:21:30 +0800, Yuanfu Xie wrote:
+> The wait queue and mutex are initialized after both IRQs are requested,
+> so a spurious interrupt can use them uninitialized.  Move both
+> initializations next to the private data setup.
 > 
-> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+> Fixes: 70f1937911ca ("iio: adc: add support for Berlin")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Register the clock notifier only after the uart_port is set up.
+> Initialize the wait queue and mutex before requesting the ADC IRQs.
 > ---
->  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
->  1 file changed, 10 insertions(+), 14 deletions(-)
+>  drivers/iio/adc/berlin2-adc.c | 5 ++---
+>  1 file changed, 2 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
