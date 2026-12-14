@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=n/aHjd80L3MZrO8uZx28jX6xvVzqvdN8uy/bf911iO1zgZBUF9Y0wcv6uYtdjnT50Rhy
-	 7sEbnbqh2xy8EEWkDM4g3NJN34QiigaGRNTiTRCzReUrT+A0uVN4obQWB/9NcglNhoE4+
-	 AaQw3FOp18ABe+K4QIrRHusdHnj/pDt83lYD/9Ip7hpSHYyBQn8VCHXSrkeOqZ8YXOuQk
-	 8MnAU8ZGhmkkv7zAd0Gm6ObaizapY0abpO83B6DwDtwab8eIQ6NM/+xTMPc16PPc5WlLC
-	 Ygiqbchd7n+3qun5d3rCEANySqd+ik7TKKZDEbZv8pX5+SIxWLVr/pxUQKybZHsrD0g==
+	t=1797239282;
+	b=ggRY9Jjhhaxl8tQ8XrmgxTe/yIjA6KMyGq90rjuoaId0QiJ6JJqd+5jKnp8oRe5ZX5OP
+	 JdwS7Uggc34LQTJFN3dlK5LVv+lvyFyCJYK2NhjNkiPAlW37LKU2fGJW0KSzPfuc9GhxS
+	 YJsxobdzaLfZ2m3GF5iBNP//GbIdXt8Gmw6d3lUIOkyZMl8B+85Yqu3uuWI2wOhoTjHoM
+	 L+mbuFrbybKc8TpCAiDI0FZujcjdkoQvjssKF8iIbz8/9KqtntiL60CugO/SU6+LeAzaS
+	 E/36YC7x2Jw3e9aa9eyilmY6UGluMhm1dDa+inEyXsNXAO+zqE50Z0pVMebYBwFWK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
-	b=JFtY6T2fS8H6L/0jzydVs+Fi5rRV8aqkPbmv2Q//G25wb43r0Mz78Wv1rw1Z+v4xxV7n
-	 FQjl96Ghy5Py2k2geLSG3Bi1A1x2aSOed28WfxKu5iTGsk8xXm3fOZQeMeuLSPbIIOR0J
-	 oIH+Tvw2qa+bhPDxmST1GrWji9YMVRB1qJAFn6EBBdbssyLL9Sy/WrETkf2xrRo3d/WBc
-	 9K1V8ctYT6FNUV791FXK4ZvCOmm+qCgyPG536QUGE736TxMTkS0Wl7zQCAZvTUp/jBroc
-	 dfHwuzBFbaP5oi/dA1v9O2cyKTekwXSi2KYOPGSYDuZVSHglcsEe0/4N/+U/pN3Bg3g==
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
+	b=UataSdItZRz68UPcPamcDXXMd/q0AUt60MsLXuqyWhlK+9FnLe8E0N0iH0gOpPrP2jJA
+	 rSAEW9sI5iWpsuGYp/z4m8JLz1cQ9kwaa3BLMJgPkhSDtnPhzah3HqumWxTccQNp7LUJs
+	 6TihNlc+JSeF4E01W8rIndBzeWT6mlmUobMzgsBUVkTvckUXkqescUiNS4MPSIB3yaSpB
+	 Ejf90Mh+Yp8znv2u4DZLw4tMhsFLvqiYIQHeZ97J+P03kAGNgmNkyBdtaUEEL6sNZ6nPL
+	 UL2ydfGtthEOQ1a8ZCDyb+ue/pylgE+wdVv42tdGgBqvcvh+F2R1rSDCsrsCvuzeQ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5242606A6BC;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D8660A263D;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1141F01829;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKlEj0Bs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8C71F02833;
+	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
+	s=k20260515; t=1797239282;
+	bh=1bpFAZpJEmY3+lYV71bWkZcbq94ZYRs2km7PSJ5f9Yo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C7fPOpiCyJC0xOCeVMmRVu2OJzy/J6PLDGQkgrLhqTjT7fvWmqQLLpvLRyyG6B56/
-	 +D1tNRvLxfUbu0Pk+tLXnuV4gn36LR8TxmIu3ZxLxrT31W4wxu+VlaClGl4325MZpu
-	 6jpFnOhWfkJLeKg4xHy4WABB6cn9jwewNTRkeT1/lCsYgKtgNVQx9LVkfeZxIin7ph
-	 fhCDsMX4lOLLyVgehLTacI1YYwu3UKKOntLfbufvIyHiT5aA7B41xwckFa/8d2k2yG
-	 s1hSNghSd4Pvi/6w8T3wfWtcdjak8oe85lyNdnHV5IeB06WIvyXGCTT3MzrrHE2wXS
-	 O/51dicXOvJMA==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
+	b=kKlEj0BsS5djiVJig8Duq1tT/Han/ztaqSbHQDkOcJUAe5JJ1f81alF88reMcQXXk
+	 zdfJpMjLDulX1iPLEva7dMytGeCuR2AC0HD3MSxETrF/bbMAAVz3lU5e/lc6GFuvp1
+	 LZ55CaSWK5HY7XcSefXM4ekiCiPmNOp4bZCbb4jBJLJW5wr/WAHt1UW0Qn4gykpHlc
+	 YaumT0Kpvyh0FTSvx7bn2NUlUiZzJ0BcRQTgPKA6dTzLygd/0raH/nHKXchJ0h2E1B
+	 LK9gP/nsFvvQwdvCRp+eshQDiY/cPm5cjqoUfOTzaIB5s1y1/sEZXf5daEF7Fz/jvW
+	 0VfxLQPPTCzlQ==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	linux-kernel@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, stable@vger.kernel.org, linux-input@vger.kernel.org, 
-	Benjamin Tissoires <bentiss@kernel.org>
-Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
- completion before sysfs
-Message-ID: <20261214-loud-delightful-monkey-3a1b0b@quoll>
-References: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
+Cc: hansg@kernel.org, stable@vger.kernel.org, jorge.lopez2@hp.com, 
+	linux@weissschuh.net, linux-kernel@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, ilpo.jarvinen@linux.intel.com
+Subject: Re: [PATCH] platform/x86: hp-bioscfg: allocate password data before
+ publishing
+Message-ID: <20261214-amazing-serpent-of-serendipity-7cfedf@quoll>
+References: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +60,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212074003.3136197-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:05:45 +0800, Yuanfu Xie wrote:
-> hid_go_cfg_probe() creates the gamepad configuration attribute group,
-> registers the multicolor LED class device and adds the RGB attribute
-> group before drvdata.led_cdev is assigned and
-> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
-> device are usable as soon as the registration calls return, so a
-> process that reads a top-level attribute or writes the LED brightness
-> in that window reaches the driver callbacks with the fields not set up.
+On Sat, 12 Dec 2026 15:40:02 +0800, Yuanfu Xie wrote:
+> hp_init() publishes the string, integer, enumeration and ordered-list
+> attributes to sysfs before the password attributes are populated.  The
+> current_value store callback of a published attribute calls
+> hp_set_attribute(), which dereferences bioscfg_drv.password_data in
+> hp_get_password_instance_for_type(); the same store callback then calls
+> hp_clear_all_credentials(), which dereferences the same pointer.
 > 
-> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
-> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
-> read is reported at offsetof(struct led_classdev_mc, subled_info), and
-> the callback then oopses. mcu_property_out() waits on the all-zero
-> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
-> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
-> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
-> it faults in list_add_tail().
+> hp_alloc_password_data() runs after the other attribute types, outside
+> the mutex taken by hp_init_bios_attributes(), and sets
+> bioscfg_drv.password_instances_count before assigning
+> bioscfg_drv.password_data.  A write that lands between the two
+> assignments iterates over a non-zero instance count with a NULL
+> password_data pointer and crashes in strcmp():
 > 
-> Assign drvdata.led_cdev and initialize the completion before the first
-> registration. Both only reference the static go_cdev_rgb object and the
-> global drvdata, so nothing else depends on their old position, and the
-> error paths still return directly as before.
+>   BUG: KASAN: null-ptr-deref in strcmp+0x21/0x60
+>   Read of size 1 at addr 0000000000000000 by task sh/77
 > 
-> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
-> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
+>   Call Trace:
+>    <TASK>
+>    strcmp+0x21/0x60
+>    hp_get_password_instance_for_type+0x5d/0x90 [hp_bioscfg]
+>    hp_set_attribute+0x32/0x140 [hp_bioscfg]
+>    current_value_store+0xfc/0x1c0 [hp_bioscfg]
+>    kernfs_fop_write_iter+0x1d7/0x280
+>    vfs_write+0x602/0x7d0
+>    ksys_write+0xc9/0x160
+>    do_syscall_64+0x116/0x5f0
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+> 
+> On a kernel without KASAN the same access is a NULL pointer dereference
+> oops.
+> 
+> Allocate the password data before the first hp_init_bios_attributes()
+> call and drop the HPWMI_PASSWORD_TYPE case from
+> hp_alloc_attributes_data() so the data is not allocated twice.  On
+> allocation failure, unwind through the existing
+> err_release_attributes_data path.
+> 
+> That path calls hp_exit_sure_start_attributes(), which passed
+> bioscfg_drv.sure_start_attr_kobj to sysfs_remove_group() without a NULL
+> check.  At that point the kobject is still NULL and sysfs_remove_group()
+> dereferences kobj->sd.  Guard it the way
+> hp_exit_secure_platform_attributes() already does; this also covers the
+> pre-existing error path taken when kset_create_and_add("authentication")
+> fails.
+> 
+> Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+> Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+> Tested on Linux v7.3 (KASAN + LOCKDEP) as an out-of-tree build of the
+> v7.3 sources, verbatim.  The natural race window is a single kzalloc()
+> inside hp_alloc_password_data(); the runs below widen it, using a kprobe
+> module that stalls inside that allocation, and an ACPI table providing
+> the HP WMI GUIDs so that module load reaches the point where attributes
+> are published.  With the unpatched driver, a concurrent write to a
+> published current_value attribute during module load crashed the kernel
+> in strcmp() via hp_get_password_instance_for_type() on every run (3/3);
+> with this patch applied, the same setup runs clean (no KASAN report, no
+> oops).  On torvalds/master e844957d87c0 the patch applies with git am
+> and passes checkpatch --strict; it was not runtime-tested there (the
+> runtime evidence was gathered on v7.3, c03c1a14507d; b83b037f934e and
+> e844957d87c0 carry identical blobs for the touched files).  A
+> reproducer is available privately on request.
 > 
-> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
-> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
-> with a configfs f_hid
-> gadget that presents the gamepad interface. An environment stub sets
-> the IN endpoint address the driver expects and answers
-> hid_hw_output_report() the way the device would; a kprobe holds
-> led_classdev_register_ext() in the publish window for 3 s while a
-> process on the second CPU reads product_version and writes the LED
-> brightness.
-> 
-> - unmodified driver: 5/5 runs with both triggers inside the window;
->   the read reports spinlock bad magic, "list_add corruption. prev is
->   NULL." and "kernel BUG at lib/list_debug.c:25" with
->   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
->   and the write reports "BUG: KASAN: null-ptr-deref in
->   hid_go_brightness_set" (8-byte read at 0x2c8,
->   offsetof(struct led_classdev_mc, subled_info)).
-> 
-> - with this patch applied: no report in 3/3 runs; in the two runs that
->   repeated the completion trigger with the matching fixed module, both
->   triggers completed inside the window (the product_version read
->   returns 0, so mcu_property_out() went through the wait; the
->   brightness write succeeds).
-> 
-> The module builds with no new warnings before and after the patch
-> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
-> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
-> patch applies.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/hid/hid-lenovo-go.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
+>  drivers/platform/x86/hp/hp-bioscfg/bioscfg.c              | 7 ++++---
+>  drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c | 5 +++--
+>  2 files changed, 7 insertions(+), 5 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
