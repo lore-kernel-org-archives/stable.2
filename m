@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797282166;
-	b=wToGqEl5ZapFmsq53J0IrF7/KdizRyF2DV8GBWrEK3qOPDO5wjUbWAPDmnWrBoStujvT
-	 fkA601/xj08KuM9C+pTvXkbbvecvKXHPrtu1rqBvoqzpAzQtbWxiz+h3+11v4NU1/7p9S
-	 H89Ni0MQ1tTt7F1FFvlz39hHeyrD4IBUodQHUh/4RlsD1y5q4h8qLa+Eiwrcxyrd7ZFuw
-	 tu/o3p2BPZ+wqOZpmQShTsSIgEFplh/pXGZk/5CW/NutftJRY4dfVHoMn+fib6Lm1koSe
-	 L0oM+rUE/bWJex/c64hiKVak7mciKy162TJOc6N67oicqMV+LWmcJcK5WKUDgtcnRmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797282166;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	b=ofpGmvMxk+MllCm8MnPrAUZ5PaYNSk1WnOwmmHd5DmID/1Km1ij8fvjp9PnNqdrJt3cr
-	 /rr5nEtUR2vOjAsIocMBZnCVaAV6UNdiwKBXGUbHUhBLBaPKo5YVwDwtRq5h5RWPRT7Dk
-	 35e6dp/MeNbjye/tMshjkFmKeyYMEs1NtbXz2kftZQK4UD+aFWJbnzy1dDAUesxdmwJ0h
-	 cEddmhnSLhZ2VKE/49KcAj+MmwFcaQlnay0QR0zcKV+3sAsYtUQ0ivrht3NRCULpo094A
-	 sokVRID+PpCw3mU7FISSZMu9fu+OcpOftBKi68HAunHK9uJnn5aREafAtDlBV2aI79Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797282247;
+	b=nkWjrVo/9pLSJH7Im6TsuHAxfdcO7lTR0kzXDNKO7gcJsGHNpg2gDZ93sBVXvKSkOkAI
+	 3VugXL8iLZOZFcOFGKYkdSrk0AJNeDxi0yPR8lmpn5VEIcVrC92JtNA6ALBJeGLyDTHmG
+	 LMW6WZuZ7YYmg6AsavwpQQxHCtxkGIgMNe8AysFJ8RsKpSeplMdPpXCZ0WMN5pWsUxeav
+	 +HZtKnusU1uwFo+7/sh7faC1AzfqFyHEk9W5johU+GtlRl3BF4qHyLOlr/CVGyYC3jPpA
+	 qt+6PKYyKIwaCTLLgnHRcAyEJe77Nn8MLZ3fwDsDVz68onMpsNLtHoxoE4wQDhEVU1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282247;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=Ejx59eODRVfRCMaJKSrnaltXUxLZhqmaNu1tbnLutG8=;
+	b=FCmbaq567BIRpSMxTpWApyFs2Hf3flNmCsd48T2qJYDT1Iu/0WsRGhRs97oenJSwrLaT
+	 AHU/AFPJI7mjPj7h9n2fyUWfg8EzWAcBjFLKxQGopdSls9dDfd62ftIz053dYaJOApCjb
+	 S2f/F5dVBHAuAf1SJ96fKkA6yGluOM0I7yv/R4DGwVBdTIvok612em+OExQLvfLJTCrlp
+	 TgjTCiIE1T87B9UqHXPtVoeXTH/ArjogcFdLUE0hg0IxufRgFsZZ/0f6NfYA3KmWThzIq
+	 LyTCQvSVgoiTXzlyF97lIwQE+6ZW4ETh7Wt0u7VmLYvjgm+gBr169BG1cg4vNskt2JQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WiuONqY5;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA4E606A31F;
-	Mon, 14 Dec 2026 21:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966F1606A31D;
+	Mon, 14 Dec 2026 21:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282166;
-	b=WZ4cgICtYCFQXrr/SgFT1cckzxBrPdw9TX5TMkv6Koj9rKRzBAGutXfId6GXZpKevVMu
-	 Oyp7mHbYlVu0cLPGl4d6bMexMNlm5C+k1hWlCZuikEoKax/STCAAUP/9PBe54hQTFECzx
-	 pNodAMPPkhAarOfI1bbCr6ojZ5hSPWWu7u0NhzogYHzsL05xnX8Ezv9aqyo3Dr/ZKDLBb
-	 RmjMM2l/2Y8HY/bf+ncukTkURrHT8uWrocZHi0dSDSWtTbsMBXnvBUFsFDpJTxVjFeS+X
-	 Errf6m+MhciBOi/RpJPRXz0spGB1/w6G/QLqCflol6Hx3qqQReKDmEhEbin88IFj03A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282166;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	b=fwogY9JwCiwDZaQZcH+JjjhwARQnhCILftaZ+8/TWYotQ2tnLEV8gBmp4sCAj5PvnyBH
-	 mfpTuTAYsTJsZEuFwLzk3UZ6nujz5QuItPgGR6o26woA+rAVmbbHMuSmBAPVxCsMFYEJS
-	 8MirkGfehIlo1GZg0BDGGCALgHDfQnfaQk5PJbvZGKUmeNSDpZ+GuEVt3YxffHNKYroHQ
-	 YZRrIugH1RoJvffE4YeOOGBpVFZ8Ztl0FuBjnIYIyHEarcGoNE43rK1ZBS2JmlRjZEjIu
-	 HiBRW0EkF20BnzFkqzGNWzCrMUPhxHCQMGFCI91BMU0NEMBP5VK3U6U6BGTKAFTeccg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE0071F00936;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282166;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XtqedDcqt/Y8ONihocK57eZfBPQy5GrHsLHv8wyjV7AG2W/G8tE/C1PlAZtG9ccEQ
-	 Pz3MFuyu3hCfn4uPGeT4jZxdAdZDySerhLtWWgE7/V8QR/jwPZVLAy45shOjHgSs+L
-	 3c6DIjyBKy7+o4VMb1Ad8Pco+2zlOljHjGPkLG7/98fNcRaxphWTYaFJPuUxQSvW3B
-	 nE/IzHPGSS84yKEDA2wQn9r4g0DtutxSbMWG/N4BYYJlqONsr8e8rmsdIn57buTCKL
-	 ZAYrVlNnGKesC7uzOTCbASbh4/gfg9RXS8WsNR3Nbs4ej7Ukg48aSJt76CFV9RT7Jx
-	 0fVo5/xO75aLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E5D553D1D;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:02:45 -0600
-Subject: [PATCH] media: meson-ge2d: Limit bytesperline to avoid sizeimage
- overflow
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WiuONqY5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016451F00936;
+	Mon, 14 Dec 2026 21:04:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797282247;
+	bh=Ejx59eODRVfRCMaJKSrnaltXUxLZhqmaNu1tbnLutG8=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=WiuONqY5fb9RYREuWmunyFlt3Ebl+IRQ3B22Di7OdRgglo/iAp2OkdEssnowPbHSN
+	 Tw/IzfyaCc2JMpS3dzLy/C9uIb2GBVOV7mi4HIh/s1DYSoPIqqXUbBKyO5i4y3lpEO
+	 oFBbZpOqe9Uv/eWHEyM9NvZkD7GRhLGpAfXOGgW0=
+Date: Mon, 14 Dec 2026 13:04:06 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,vbabka@kernel.org,
+	usama.arif@linux.dev,stable@vger.kernel.org,rppt@kernel.org,
+	nphamcs@gmail.com,mhocko@suse.com,liam@infradead.org,kernel-dev@igalia.com,
+	kasong@tencent.com,david@kernel.org,chrisl@kernel.org,baoquan.he@linux.dev,
+	baohua@kernel.org,alex@ghiti.fr,cascardo@igalia.com,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+Subject: + mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch added to mm-unstable branch
+Message-Id: <20261214210407.016451F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,127 +55,127 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l2265-v1-1-0f12a5c627a2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHRZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMjM1PdlNRkQ2NzQwtLI6NEJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAAtwpaxuAAAA
-X-Change-ID: 20261214-kbug-l2265-dec13718922a
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-media@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282165; l=3518;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=B1IqG7sCcuZZA7IueEe7054uNJEqlK+3R1+cR5pi90k=;
- b=r3WN+iUuXCT/QVmtpxSU7QBVCpzgCesFBrgeypia9vQeqhFdvUNnYOTpcsE/LXpFVn4u3DBqJ
- E/lu0LBYoDNB2V7OkXzu05DZ6ykEd5tvX2fjfgx2qQPA7g3BAm0HOxP
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
 
-TRY_FMT/S_FMT accept any bytesperline from user space and compute
-sizeimage as height * bytesperline in 32 bits. With a large stride the
-product wraps, so the vb2 plane is allocated much smaller than the area
-described by the stride and height programmed into the GE2D, which then
-reads or writes past the end of the buffer.
+The patch titled
+     Subject: mm: swap: do not try to swapin large folios on non-THP_SWAP configs
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
-Limit bytesperline on both queues to what the stride register can hold
-and to the largest value whose product with the height fits sizeimage,
-and round it up to the 8 byte unit the stride is programmed in.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
-Found by a static analysis tool.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/amlogic/meson-ge2d/ge2d.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/platform/amlogic/meson-ge2d/ge2d.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-diff --git a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-index c5dc03905ce0..efbfbf3d00f9 100644
---- a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-+++ b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-@@ -35,6 +35,7 @@
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Subject: mm: swap: do not try to swapin large folios on non-THP_SWAP configs
+Date: Mon, 14 Dec 2026 17:15:30 -0300
+
+On a 32-bit non-PAE x86 system, CONFIG_THP_SWAP is disabled and
+SWAPFILE_CLUSTER is less than HPAGE_PMD_NR.  That means that attempting to
+swapin a huge page would try to allocate a swap cache folio larger than a
+cluster, which is not allowed.
+
+That would trigger a WARNING like the one below and an unresolved fault
+that will loop until the process is killed.
+
+[   51.828467] ------------[ cut here ]------------
+[   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
+[   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0x88/0x5c0, CPU#0: swap/49
+[   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #239 PREEMPTLAZY
+[   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
+[   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00  0
+[   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
+[   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
+[   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
+[   51.832762] Call Trace:
+[   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
+[   51.832762]  swapin_sync+0x5b/0xc0
+[   51.832762]  do_swap_page+0x223/0x12f0
+[   51.832762]  ? madvise_do_behavior+0x190/0x4f0
+[   51.832762]  ? folio_add_lru_vma+0x2d/0x70
+[   51.832762]  handle_mm_fault+0x790/0x16c0
+[   51.832762]  exc_page_fault+0x35d/0x7b0
+[   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
+[   51.832762]  ? __common_interrupt+0x44/0xd0
+[   51.832762]  ? doublefault_shim+0x160/0x160
+[   51.832762]  handle_exception+0x12f/0x12f
+[   51.832762] EIP: 0x4f2278
+[   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe ff ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45  7
+[   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
+[   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
+[   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010286
+[   51.836781]  ? doublefault_shim+0x160/0x160
+[   51.836781] ---[ end trace 0000000000000000 ]---
+[   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+[   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+
+As large folio swapout on such systems will be split into 0-order folios,
+and those will rarely lead to aligned contiguous slots being used, such
+mTHP swapins will rarely happen.  That means that checks for such
+alignments will also waste CPU time, so just not try to attempt such large
+swapins in those systems.
+
+Running thp_swap_allocater_test shows no such large swapins happen.  That
+is due to the splitting of folios leading to a reverse order swapout of
+the 0-order folios.  But even with that fixed, large order swapins rarely
+happen.
+
+Link: https://patch.msgid.link/20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com
+Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Barry Song <baohua@kernel.org>
+Acked-by: Barry Song <baohua@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: <kernel-dev@igalia.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/memory.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
+--- a/mm/memory.c~mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs
++++ a/mm/memory.c
+@@ -4903,6 +4903,9 @@ static unsigned long thp_swapin_suitable
+ 	pte_t *pte;
+ 	int order;
  
- #define MAX_WIDTH	8191
- #define MAX_HEIGHT	8191
-+#define MAX_STRIDE	(FIELD_MAX(GE2D_STRIDE_SIZE) * 8)
- 
- /*
-  * Missing features:
-@@ -560,6 +561,20 @@ static int vidioc_s_selection(struct file *file, void *priv,
- 	return ret;
- }
- 
-+/*
-+ * The stride is programmed in units of 8 bytes and sizeimage must be able to
-+ * hold height lines of it.
-+ */
-+static u32 ge2d_stride(u32 stride, const struct ge2d_fmt *fmt, u32 width,
-+		       u32 height)
-+{
-+	u32 min_stride = ALIGN((width * fmt->depth) >> 3, 8);
-+	u32 max_stride = round_down(min(MAX_STRIDE, U32_MAX / max(height, 1U)),
-+				    8);
++	if (!IS_ENABLED(CONFIG_THP_SWAP))
++		return 0;
 +
-+	return ALIGN(clamp(stride, min_stride, max_stride), 8);
-+}
-+
- static void vidioc_setup_cap_fmt(struct ge2d_ctx *ctx, struct v4l2_pix_format *f)
- {
- 	struct ge2d_frame *frm_out = get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT);
-@@ -582,8 +597,8 @@ static int vidioc_try_fmt_cap(struct file *file, void *priv, struct v4l2_format
- 
- 	fmt_cap.pixelformat = fmt->fourcc;
- 
--	fmt_cap.bytesperline = max(f->fmt.pix.bytesperline,
--				   ALIGN((fmt_cap.width * fmt->depth) >> 3, 8));
-+	fmt_cap.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					   fmt_cap.width, fmt_cap.height);
- 
- 	fmt_cap.sizeimage = max(f->fmt.pix.sizeimage,
- 				fmt_cap.height * fmt_cap.bytesperline);
-@@ -654,8 +669,9 @@ static int vidioc_try_fmt_out(struct file *file, void *priv, struct v4l2_format
- 	if (f->fmt.pix.height > MAX_HEIGHT)
- 		f->fmt.pix.height = MAX_HEIGHT;
- 
--	f->fmt.pix.bytesperline = max(f->fmt.pix.bytesperline,
--				      ALIGN((f->fmt.pix.width * fmt->depth) >> 3, 8));
-+	f->fmt.pix.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					      f->fmt.pix.width,
-+					      f->fmt.pix.height);
- 
- 	f->fmt.pix.sizeimage = max(f->fmt.pix.sizeimage,
- 				   f->fmt.pix.height * f->fmt.pix.bytesperline);
+ 	/*
+ 	 * If uffd is active for the vma we need per-page fault fidelity to
+ 	 * maintain the uffd semantics.
+_
 
----
-base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
-change-id: 20261214-kbug-l2265-dec13718922a
+Patches currently in -mm which might be from cascardo@igalia.com are
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
