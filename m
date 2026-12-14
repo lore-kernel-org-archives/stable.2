@@ -1,112 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262864;
-	b=gwBYJrzDZlO5MRqsjcdXv5V8Rqv91XQPM1CvedRcJpl4TQ9lrYZGGHKZKf4EQDbOSXYC
-	 wao70/mOFonOHt52N4WjqynHxUW4TGx/vnFhW61zzYJpe29YBWfRoeal1uJ6gPvFvO/va
-	 dHgDL2tVw1KB0tmDPkXoIyX6ZxxtBv2GvJr6gI9iLWbNPDmVncpNBcUyZZ8SYhNdrRTQT
-	 M/ueY6JNnU8NTSx5st0hMPGw3P29bilHvqhqPBPU9Vn8Ih1Wi5OuWG0RFFtSpJwUej4rd
-	 EM+gx2ErAWtCUVXdG4ZE+MN0UsUH8Rwb08BaTdCxnAYgH7N9qVig3E966jOi3CBUFcw==
+	t=1797263211;
+	b=Wtg08IAnbjtqVsU07ANY6Z9NFgFw+RIPdGwHtxTyvH9CA+oMRI4zb1UFgRhflkw52Nxu
+	 0PL/M70TO3056GmKpi3Hiom6RJLnFx0gCyZS0+MDb7ZIFNA7dqqz/0yahACpNCIua7VqK
+	 q+aVDKjyAtqQmkWyUTu9WUulX14zNKcF3fIjiaZ5zye5F4QvhWUL5lQLTZxh+ASeenwU7
+	 og8lF5bLmLrRCxgQtsTnL72HOPAaUfnvNp/yU8MNOkfOkc3JJii1gDxb0IBPY9sG/OrIa
+	 /Q3tirKpYqztraEM+S1hQuAeuNYOX4mZ+Yn9YoLqV4azTHjpf5PZAVL546pYdXSCE+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262864;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uaaTZKNfVsGNFdigz167TzEkOVPY+xSkdxwUfqwdpME=;
-	b=gsB1rDd85yMDc1fJd7l0Zw/XStPmEoLpKWs5p8885w5kVi9ozC7HS7mpnt013jdmnQyv
-	 +8UxmrbEk+C4vX8Mm3hHFBIzt0Ry1kr5qeQskTlArxaTdnT87Up5psmK7C6N3mqBQq84p
-	 jIdorgulzN9o3FrUvXfrlnAvHDHTLlczMUeMjR8Y5BsUQ3/9MfIWYlj+wTjBGeSZZnXVN
-	 Bzh48kekv9MHYDl7/KeQE0BAzRqhKSaNfIX5e3dnhLjn2gaHAKyBr5zLKV4sEPWRjv0kx
-	 plf7GM1tQI9XFI//VFmr9Pb75/mGWOnPrVlS5S+FE0V3NOdjS1g+xmR/+PKrBFHWTbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263211;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=FU5I4GCGGCeavKNMW+NadDTiHf6aAOOynV6eNwQwTtU=;
+	b=mGTL6QlKbOSZv4R8sb0HdRdk7RgZ56bh9Q6jm0FuRRtabPHa9mrrgjLkwhO+Md2DvvTO
+	 lZGicZ9W//y1jHUjd/Zc8IzHxxxP7V4etvPMPNogSAbeAOM5dfv0t21xqdn6qbg11EmaA
+	 WHzMR6RCBhO5iIM6ibHiMl+PjaELGu24ErNnJQ6yqcPd5vPP8RS6asE8jxjMOT5Oh/7dn
+	 zy3Rr9Y22kO6r2VY0GhpA8Sz7xjLKPKqsGdDq4a01BJOxH44f1Koma7cSX7ip8fiFCLET
+	 ruzuvgYJ169LhZM5RAjTcSaW2OibNSzx4jAC/glPeGfs/jxFh8Mtw1TOsNU4xUMxrwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TkHbkmm+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkPBG2e3;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=prophecytech.org;
+	spf=pass smtp.mailfrom=prophecytech.org;
+	dkim=pass header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=lOtlKqeB;
+	arc=none smtp.remote-ip=185.70.43.99
+Received: from mail-4399.protonmail.ch (mail-4399.protonmail.ch [185.70.43.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1BF606A327
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1BF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847AF606A32D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 847AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=prophecytech.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=prophecytech.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TkHbkmm+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkPBG2e3
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjvGr2297348
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:41:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=uaaTZKNfVsGNFdigz167Tz
-	EkOVPY+xSkdxwUfqwdpME=; b=TkHbkmm+aTFCoQ5S/7Wz5jZuyr7Ll5/fbp8bql
-	bXCW5b++gzgRZLr+AjJzDfRvCtyFh8iYNFLiS7X1edpm+p/J68JEYOlALwpU+AXs
-	bXLDHUhv9NkkjtoraS7Jn6OpJTuSle4EyTBSF61a/qOG7VKXoiBtICRScBLhC4ln
-	YZRzs+PHFJ++Jh1S020mZ9tmady8gXzqC+Dm7BtgtyWfF93qw+PqQjAnSdBXTlzm
-	SqDi1n9Cufg5d6h1XbTwHUj1DGm595fJratMQn28P06qLWc3Ff1iL7S4LeQYD5Jj
-	eeDPIP61/buBA2Q5ZeV7mxfj8a7O6o6/1o1+iq1h1qYaPsWQ==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu9g2j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 15:41:02 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-536778a8137so61624691cf.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 07:41:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797262862; x=1797867662; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uaaTZKNfVsGNFdigz167TzEkOVPY+xSkdxwUfqwdpME=;
-        b=QkPBG2e3m8r6QVCjvkM44H4JOWZ4gmUupbH5jBYiTwALFqLPqBLRUu2HmAi7w1o3yA
-         XNw6CH4/thzJJiXVcD9Npj0l7M4GRlU1S6c1FZqn4m5zT/0YCnT5hgfUygdAkrY3HWc3
-         PhcbaaH5kKgdk1VGRwfjC/Wwr51DKmcZQGTm3grgwOCwsQdHnHX/YcpDGrRUmuezAE/x
-         ndB04B8uZhnEDuAmmzd0RVXHIwQQvz9UENXXxK3LbbcWNXh9m85KjrsKPGl0BcHaqd1U
-         HCRNMI6fWsVuFTpQQS2XCAIS/7x7XIxTEE+phgieEHiPbf1gcCVZeb9v4h22sKGPAgdp
-         ZvrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797262862; x=1797867662;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=uaaTZKNfVsGNFdigz167TzEkOVPY+xSkdxwUfqwdpME=;
-        b=waQCORY4NKKPZ6kjyNQqC2JVYbXClW5HkHUyME2WBigyke5tN5Ji6Omhkj0BRisNz4
-         vEVYVijm/ZWfmT5XQCs/n4CFx44G5fj8fm09pvJ6b6gxGZLqGd0UW0apBtrfZ4za+Jyx
-         4/eymlrSyCy+MYo99UBNgdSNtcf9druSf8TQqaO7E0V4hFmIL/BMyQy0DF4DykKjuXKZ
-         onczlnIMlfYe/jDQj4xb55hFRC4jMxqRMvcNcQsAMhvODK88xJGo6Ky0SfBi3UMUJt2B
-         /hoFGrkbHOTFH7SnGpq78R0+EoITxGnz3gxEMKX9sZsio39BiydoGgnXJrFIZ8uk2uGv
-         gc5A==
-X-Forwarded-Encrypted: i=1; AL+hErHBN/thm7rwOlbNQDQCwXnpJb4mQhk/JjrzeQnw3L63abQi7nV1AN6BS3wkfj3wN2KEW1ubGKw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88rKUO/8jWtuDpwtFuvi3ZagBnEItJvf1fk2KCqf+0qvTsX51b
-	9vvzM4rBmbhVYE8kvbM0LA5AJmEOKl3JMe/DuDi6TqBnU5HvS3shSwQ4EnqplYPPjYhHHqF9n3s
-	lt+NstzNIYB3vf2nbheJOmRCdpjEa2WHSG4TfBnG7Jn1DeGHqgqJtBhORJrI=
-X-Gm-Gg: AZFdTZc9S67acmwVsVVyTy3lVVUCX4DDSmHU75AV0GDmzZ/Uxp7lkVey4BSdMsmNuss
-	m5iysx6aS/NKKNlxP3rBw89PixGsOkm6yKGmW4+GEKob+sxyt7/kkWX28qkvjhrTR/VZtAdmZ3d
-	znoj2dDAsEdV5LUO31z+sVSOWMrjOj1o3jxWb76u5LmC+4wHuVkrchOxYq70snaPO5rbx6Trumz
-	z8CjmTZu9VE3cbs7vb6tT44/hXYvyJZSszOF3+arUl8ApJgTYa71R35Oehc6qo3yjmKfLRebQtS
-	Yh7w9e5Zz4c3akM/aA8TvaOgXFmH8wc7vzrvza5qG6X1JFILyUMWlU4gOEIExkK1VfuKkSHz98k
-	WiBzaJMvKYGXxpWBYD26A1cktWID1P8PgDbYV/nCtvZK6Z5mYEEqWOXc+Qa+z5Eo1/sse5fQPMj
-	A8c2CukQAcG4X5qZI3T/7mVpPObO9wfZPMw50EMYZJfY/xjCRZb2C+ikBO9mL/e/zXtxuvCb0dN
-	Q==
-X-Received: by 2002:a05:622a:1386:b0:55f:62f7:6260 with SMTP id d75a77b69052e-55f62f76539mr78556541cf.66.1797262862033;
-        Mon, 14 Dec 2026 07:41:02 -0800 (PST)
-X-Received: by 2002:a05:622a:1386:b0:55f:62f7:6260 with SMTP id d75a77b69052e-55f62f76539mr78556061cf.66.1797262861438;
-        Mon, 14 Dec 2026 07:41:01 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm323545915e9.3.2026.12.14.07.40.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:41:00 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 16:40:55 +0100
-Subject: [PATCH] misc: fastrpc: hold a user reference for exported DMA
- buffers
+	dkim=pass (2048-bit key, unprotected) header.d=prophecytech.org header.i=@prophecytech.org header.a=rsa-sha256 header.s=protonmail2 header.b=lOtlKqeB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prophecytech.org;
+	s=protonmail2; t=1797263193; x=1797522393;
+	bh=FU5I4GCGGCeavKNMW+NadDTiHf6aAOOynV6eNwQwTtU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=lOtlKqeB9/8WQq/p13xeTimfw20Vj4kYKkXDOZ38RYyXvi4xyUt97Mvq6S48m6hoN
+	 MToVxobSHid5gYu89kByHVm6dCMxke/nA7WXgSw4kzcyMNCRJTMPzEpY/NDw2gmVJw
+	 p9ixJvUD48KZ/tOfDD97poAkHH3Z0TdkerfS6Y20oNuLfzrEV7lLf5sdrYTYdNhkru
+	 9fziPGU9unsL1fFvFjJHSdc4YVUAmxOs5QKbcLIVHTmqk4s+UCIxvVCxnhjLqlY1dJ
+	 N4jdqQl/E8hf2ts16PUWp5KHn1uw+hFo8oegRqHgeOWzo2iWxOu+M5TRnMKU7Ogg12
+	 KN2Y9z9f7pv+g==
+Date: Mon, 14 Dec 2026 15:46:25 +0000
+To: Bjorn Helgaas <helgaas@kernel.org>
+From: Daniel Walker <daniel@prophecytech.org>
+Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, Bjorn Helgaas <bhelgaas@google.com>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Lukas Wunner <lukas@wunner.de>, "Maciej W. Rozycki" <macro@orcam.me.uk>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state persists across warm reboot
+Message-ID: <NDNktz1AKq7HBowBVQKaDglTkShXDUXucz_Kn2owZID07aR_jSiXOP1oDwmM-tZAdTUnrVwO5J_h4ewpdTuMQwBFht1XII2mxMiLBUMNDYc=@prophecytech.org>
+In-Reply-To: <20261206235501.GA1296680@bhelgaas>
+References: <20261206235501.GA1296680@bhelgaas>
+Feedback-ID: 123246021:user:proton
+X-Pm-Message-ID: f96cef9d41819676387134e7e2e3009ad639283d
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,116 +64,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-fastrpc-uaf-v1-1-336423ccd663@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAYOIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3bTE4pKigmTd0sQ0XVNTEyMzc2MTMwNjAyWgjoKi1LTMCrBp0bG
- 1tQB3+/ReXQAAAA==
-X-Change-ID: 20261214-fastrpc-uaf-554267346030
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        stable@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1693;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=AZ7lxEhz503ANzsQ3CWMm985WKoEomd7WMjOOHZ89Hs=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIA4L/MvajXCYyBslXaoh+RKf1NTs44o+j5q/T
- rXQILQegAGJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayAOCwAKCRAFnS7L/zaE
- wzf7EACXzRYc/RVDJZPuMfVZ3x4TZLUYPUG08ZabukVUSXDzaWu1rGiE2XjzqO8jZ8UL49QXA4N
- 0aSTOpuTEiw9IaBWnToiKDYeIxw4qByJGjT2bgsURUYd9IvQ8tPpo71znVoLZKN0J0uCBmV7Ei5
- pRr3ZxlJu2r7VmktZ+9s+DTEyEIigGuMfjKiKsUO+5CZwETDPV0KBTPnsHOW4MeIH7S8jO4hIda
- 4g2YY/aEoZHXw1sLPl7uEN3qBIUhxAcl7rAJ4f6geYKndbjySOHh/THLkhh6hp4R+bAuMz5gOYo
- ltw3lw4VqDQC9x9dPWHOg15IDj7uWkZiknNtqKX0lty2612W9J5h/BuXtxTTLIC62hRHb+PRd8G
- eGcBfYmUD9Ly3e+p1ZHmjq9HIodBE6JA9Ln7I+YN8KOD/axuiS3DII4A9HLjBuo+u0cQJIiYD2C
- S09AxBA51InW/JKIT8zRilPvWuVyqsiEex7lDxZpqpL6c3eZ+/BbP8vrATvkqGy2C8toolhMW1u
- uzAIvTeiNMQox5v+VzTRt8GoeYVFs0411IitlXIfB73WVqXw+Pr7uddTMo9vbL/xmkewLOdpjKl
- sEQDHeQdsN58+KfLDUvFwWSKnB+WPj+zRef2Ty4/H6yyIIySxwEjZZavydLS8+TNBYggAwxn2fh
- uLWNXs7S5PYpFMg==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MiBTYWx0ZWRfX8Pu2vB5DoI37
- vl5barO680o/xFsmVZ5EefU6vZoDaxlr/9J6LD+HqLqmEE2J+bb1SmC0snYRgQ92fq+/EQGvWsC
- lHH9Xd8GfrnbRBMWhapWcz+u7tSCA2UfTIS08JSoewI274di0bznTUw7kHF7iCgHcJpRNhec7tm
- YupNiDQJc3mgDNhFhZhLrlCMSKJNnr/GVYauuSC8F1/0BC3hpj5r2VR4At90NWWItYgElPReS5u
- WX0NsBUFHfp0zajFOwbN/NM6IBt9FdWflDQI1J0w0Vl6zpW7E8Jp8ml+hOZwrxWddPpqnGbyK1a
- fkvq7ewoy/rQW0CL8gncnx5lvByKDSrmZ7OXI0UjJ9K2Bi9YJeZ/RJJG534yr2OSCTNEU81ntYO
- R8MzL1V89oeNfLriwVJnKprdkcCmF9SBpIi6cadewX/5wRBRLxcK9e4BrmhpMqEKdOccoxiaekX
- kUbmBXbJ+4FlwW9JLjw==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b200e0e cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=dZ6x-4DbMTBakphxtDkA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-ORIG-GUID: n88sCJCv31qen7gfarS8iM7le235Rhkv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MiBTYWx0ZWRfX9gzaSup7A3T0
- xHbSsuL4GIDU5t6xc7FQ61Mw21Qki5CXZ3606cEn1wHDAMQh7QkkDZl5RV8mxGzoA6v9gJhM+Fn
- /zRcpK9lTTZ2wKPbM05x4TGuhVzL76c=
-X-Proofpoint-GUID: n88sCJCv31qen7gfarS8iM7le235Rhkv
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140062
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0"; charset=utf-8
 
-Buffers exported with FASTRPC_IOCTL_ALLOC_DMA_BUFF dereference
-buf->fl->cctx on attach(), mmap() and release() but don't hold
-a reference to buf->fl itself.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0
+Content-Type: multipart/mixed;boundary=---------------------f1538143f85a4eddeba99a596a9cef18
 
-If the device file is closed first, the dma-buf release results in a
-use-after-free. On Seca this oopses in fastrpc_release() when a CDSP is
-stopped with cdsprpcd running.
+-----------------------f1538143f85a4eddeba99a596a9cef18
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-Take a reference to the user for every exported buffer and drop it on
-release.
+Agreed, the GPU isn't behaving well here. My guess is the 2.5 GT/s
+retrain resets it, so it answers with power-on defaults until its own
+init finishes. Linux never writes the ReBAR control; it goes from 0x801
+to 0xc01 by itself.
 
-Cc: stable@vger.kernel.org
-Fixes: 1d94ce8996d7 ("misc: fastrpc: Add support for new DSP IOVA formatting")
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
----
- drivers/misc/fastrpc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+The quirk also reads the device too early, though. PCIe r6.0 sec 6.6.1
+says to wait 100 ms after link training before config requests below a
+port faster than 5 GT/s. Here the first read comes ~30 ms after the
+retrain. Before ff8a969f7dc8, the timeouts on the empty 00:1d.0 port
+hid that.
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ea0adc8f8d7501db44e7441613c61c63b6e42147..7ac72ed57c729badbb279ddceb4e0bcf8751dfa7 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -871,8 +871,10 @@ static void fastrpc_unmap_dma_buf(struct dma_buf_attachment *attach,
- static void fastrpc_release(struct dma_buf *dmabuf)
- {
- 	struct fastrpc_buf *buffer = dmabuf->priv;
-+	struct fastrpc_user *fl = buffer->fl;
- 
- 	fastrpc_buf_free(buffer);
-+	fastrpc_user_put(fl);
- }
- 
- static int fastrpc_dma_buf_attach(struct dma_buf *dmabuf,
-@@ -1937,6 +1939,8 @@ static int fastrpc_dmabuf_alloc(struct fastrpc_user *fl, char __user *argp)
- 		return err;
- 	}
- 
-+	fastrpc_user_get(fl);
-+
- 	bp.fd = get_unused_fd_flags(O_ACCMODE);
- 	if (bp.fd < 0) {
- 		dma_buf_put(buf->dmabuf);
+Would you take a 100 ms wait after a successful retrain in
+pcie_failed_link_retrain()? With that wait, 10 of 10 test boots were
+good, and I've used it as my daily kernel since Dec 3. Happy to test a
+patch.
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261214-fastrpc-uaf-554267346030
+Daniel
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+
+On Sunday, December 6th, 2026 at 3:55 PM, Bjorn Helgaas <helgaas@kernel.or=
+g> wrote:
+
+> On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
+> > #regzbot introduced: ff8a969f7dc8
+> > #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB sin=
+ce empty-port Target Speed quirk skip removed an incidental 2 s delay
+> >
+> > Hi,
+> >
+> > Follow-up with a cause and a tested workaround. Two corrections to my
+> > report first:
+> >
+> > - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
+> >   far as I can tell; the failing kernels are the stable releases that
+> >   carry this backport:
+> >
+> >     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
+> >     with no link")
+> >     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
+> >     linux-6.18.y: a3048a0145db, first in 6.18.63
+> >
+> > - I said the timing around the GPU port looked the same on good and
+> >   bad kernels. That came from journald receive timestamps, which
+> >   compress early boot. The real kernel timestamps differ by ~2 s.
+> >
+> > The commit itself looks correct. What it changed on this machine is
+> > how long the kernel waits before it first reads the GPU. With the
+> > real timestamps (7.2.15 vs 7.3.4, representative boots):
+> >
+> >   7.2.15:
+> >     0.5518  00:01.0: removing 2.5GT/s downstream link speed restrictio=
+n
+> >     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restrictio=
+n
+> >     1.5788  00:1d.0: retraining failed
+> >     2.5828  01:00.0: [10de:25e0] ...
+> >     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
+> >
+> >   7.3.4:
+> >     0.5341  00:01.0: removing 2.5GT/s downstream link speed restrictio=
+n
+> >     0.5641  01:00.0: [10de:25e0] ...
+> >     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
+> >
+> > 00:1d.0 is an empty PCH root port that happens to be scanned between
+> > the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
+> > retrain timeouts gave the GPU about 2 s after its own link retrain
+> > before the first config read. With the commit, the read comes ~30 ms
+> > after the retrain. Across my journal, every kernel without the commit
+> > (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
+> > and 6.18.63 was bad once.
+> >
+> > The GPU changes its own ReBAR size during that window. With an
+> > instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
+> > ReBAR control):
+> >
+> > - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
+> >   retrain was 0x00000801 (256 MiB). On a failing boot it was still
+> >   0x00000801 at BAR sizing, and the sizing mask agreed (low
+> >   0xf000000c, high 0xffffffff).
+> > - With only 6ef8cc5c3441 reverted, the first readable value was
+> >   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
+> >   sizing, after the 00:1d.0 timeouts. Linux did not write it.
+> >
+> > So the endpoint (or its firmware) moves from the 256 MiB default to
+> > the 4 GiB size some time after the link comes up, and 7.3.4 sizes
+> > BAR 1 before that happens.
+> =
+
+
+> I don't have any ideas, but this doesn't sound right to me.  I don't
+> think it's legit for a device to autonomously change its BAR size
+> after it starts responding to config accesses.
+> =
+
+
+-----------------------f1538143f85a4eddeba99a596a9cef18--
+
+--------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmsgD0QJEIxG5w4adFS3RRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmfBTQ+mb/2F9PGi0Qr6l1g5cI+thIHbHFhZnzxn
+yGXO2BYhBKmw+ejqL4ahTyV+vYxG5w4adFS3AADMngEArFYjKAjKFtHYHl5M
+UwRk7Xz2opQOzcnclqeAN7LoP/8BAO+xQemsTqm8XX6Jy6j0iXij+DzMX3hB
++XsgZH7ivMED
+=FmUt
+-----END PGP SIGNATURE-----
+
+
+--------98215b9a3c1efe18cdfd709fe994e9dc70753548e1b10b825cd4b9999399bca0--
 
