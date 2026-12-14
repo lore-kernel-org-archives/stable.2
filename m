@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237814;
-	b=SPoNJFyFioTBnHZBDI8FuzjVXxBymqrayHUr2kM5/d7z7uEUZw6eMlO1gbG7xWgXNIoV
-	 RQD8i+eXkal60w3zHPJ3u3ZfbLUSzyil+9YYVQEIyO2zebuEOqclKAm4/s0aDKLKd7Y6h
-	 K7hCUnzls2iKHTnMH/UbcKYpHgJ67xpAplGNbGBo0RXahUm9uNyT12BABG6TBucUUnwH4
-	 AMv3bba2RLtx0QaVui6S6GA7YkoC2j6n5MgzkK+bVjykh4KhGRWxK2PUHzvlZa8BW2XAQ
-	 Oi4PMpxahJ1l6ERkb2voWj58blSX2Sd1DVFoECCNmeZHp88ixn4J+gB4WYcxFLkFvhg==
+	t=1797238532;
+	b=t21SplKqr1tREJU4aKFx0qqFRbK0M0kw8rZ0PrE79xWqTTu0sBccY5bW0zgwMHHAb7TS
+	 XGB/wAAIG4mg4mm/cT1psbnS5lklTme20/7U/yg/YF4nF9MVkpkGG7s4Agkz81/BHypZK
+	 SX6Cb9/HDlFIgAKOkG2e8kM+KL/6pDZLHEX7KvHhdgFx6+9Nk65CyMoowZ6l/JnhtdJ+j
+	 RlYvUG9NNojNDRwoCJWbPzceTm7IUaB8SOzWPVnGfDLUvgXTHSPCkR8cL6uMNmHWGgRkY
+	 Kyn1AJsbWwsYLnn9HWFy1q3Rk59e5dvqNYac2oP63z712Dcw7YVDC42RpCJ4HF2IIeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237814;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=IptWbnK5UwrUjRn3YNAWgMmP9tNdKeeHxcQ8P3kQxlw=;
-	b=BBUCpUJN282yDUSiaxA7iOcOtIYBZmCaw0kbvO0Q5bewajX4yLYNtiLp0LBCnXAnwVmt
-	 uv5gg1vhAw1YvjSobYBnLGCuYGZLfDlGBVjZpIKbJ4QfzWwnFlv71f1Hqxj11BWDOeTsi
-	 zYHTOVqj3LMvsdQcoSnIkHtf6lqt2MH8qK2u7p+kqYIxiHx/pg2CkIbWsnbzpRL4TYSHh
-	 fg0XrsZPNyhzdnfbj1dJ/Q2859EeujVMgEtCEhcU6R1YQOs/1DljJhh0p8uOHo+hC29F+
-	 ggZ68Mxq2zIxdWJl7odyit4r54lMCGzhE9F023SyLCCxH71RWxdrOQLQ6nOuOQO66YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+	b=LlrWO96QbK5G8Ws87bv2bOKiywQmQgjAg42LqVSaU0ePM1443RjpmiazTX2D4dc3YN+d
+	 YXjsn/SEC8mr5OVC4qrERntQwlc5s7OLER+uqYY6A6w1e1vAng8BiT7cA7J9x+p6DuqQb
+	 xnKXv9Rwp61e1ypAiAej1EIUg5yZY6DZVeZAKw4QdXhxRP4xOdfkbjHKCxljopXD/dybc
+	 HjvrSmULLuhcoz2lXd+Bu1SMz9WiFWeqsXmbSnMHVnJI4h+D0EnCAAFysnI3ZDAmoUPMY
+	 zmMynA11tOJgc4iwyHu65wtMW04Sd5UGqGB7t5uPpjhLSgipjaVPyHjH4aUXR4tI1yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEEC0606A327;
-	Mon, 14 Dec 2026 08:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEC0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWrTlH1Q;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94590606A327
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:55:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94590606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWrTlH1Q
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1901932a91.3
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 00:55:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=IptWbnK5Uw
-	rUjRn3YNAWgMmP9tNdKeeHxcQ8P3kQxlw=; b=YhRADRB7sISd9+rdOk2Et7ztl5
-	lJ/+Q/zSbb6lBy16B1ezp/AMsP4aV1SSLY5SjDAHqkrNgo5j/KFSOKVPvrsp/pDv
-	zJhhwzBXrU8y62vSF+QHI99/0ZHIiL6PP58NsGa6VNbkjXpx/O2QM9pYRoPnmuGc
-	gVnxckRtofuOHJfuc=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmL8knrB9rVF8_AA--.60052S2;
-	Mon, 14 Dec 2026 16:43:19 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH net] net: ksz884x: remove __init from netdev_init()
-Date: Mon, 14 Dec 2026 16:43:03 +0800
-Message-Id: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797238532; x=1797843332; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=UWrTlH1QNuPvM1knWiPRM67eOUsc3T8tmh3j+ep+3O4IOthLW4BBlGnAirkfcuGrLK
+         P2gQYJ49JsfLuAPswUgUcLZqBRhAFesABWHq/yyYjsQcRGFzAa8CdOt8isVhzgdGkQes
+         JOZYcKH0lk4S6rDLgDuOsbPU7q3PY1FL6xKaQSbNcNbTBoiIa8qVvZOJST07QeoYI3fv
+         NbNo4PGc95TAQWn+0ILloSUXymYYYNRhJncVJuzGgkVjNnWDz6u/Nda1irj4c/bBLiEQ
+         dH6gYwlk0wuS7oGUgcNnfe18waX+syx29DJjoSLKWYMbAdiZWsl1YfnUsPcb3aOhu+VO
+         ddVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238532; x=1797843332;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=wBEGsbIUMZClJrIinArLQQOt9fyN0ZL4gmDHk9Twbdyh/Zo9AUrqNw6MoHISEb2JYa
+         eJI53ZZEHVA4tHQhNgyzFvKN1qK33xizyJeF+fwFEW5qeN62djzc3OYXjCEz6glKtWOK
+         r3GRwENOer+rTYKuSDfClXx3k/eqo06N7JhbwVcuwTyZeoqsacd4ghpj9bdVF3ZpmUIy
+         q1GHdqKwOwLxtol8UGz/Ja2dnKrlS9+vSPmCXSWKUYR6hXrKeuCNowzmRPZp0tc/FqNY
+         DT96DJQ1o5EaXrSwdFckjf4M5CKLNibROyKRFkw5ky3VOXXVI/CCLDRBaNbWZvG8zCD5
+         icxA==
+X-Forwarded-Encrypted: i=1; AL+hErExlfk/tgf3cZ0Yt+vIJ6I9hAH0c9AXg7LYi2HqdmtsFzOnTO0Vi+f27Xnpr4qkV1zWwW+gTfc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZqQzuyIl8MxxD92dmHzSMJGlN+SJsjSS0nd4tdxG0EZGvTRRo
+	ZlN0kU4kb81+xceZwI7Jfz2fRe3Zz8dXGWrT5wUjmmZEFBxS4T4iiD3Z
+X-Gm-Gg: AZFdTZcWLhi/bvP4eqBIQV0BMoaxu9hhnIvb8/30OpdIx++4wUu02V8PDVXg/kDGhlg
+	YQ7kvZxbaSg63Wj+7HIWQ1SdNHYa+RCOuCgS78gTdVH7rgfXYIIBYHzo8Y4rQRpiFDihZIVlE73
+	NRVIwLLVP8z4FpBWlDgSXMYFxPWwCBioNszqYoilZPhyQCgr2zYxI+/EqdZULRgol9GD67Du+l3
+	Wic8BGbe6Ko6GCNILdbjHWXt7Tp7fsmfNkJNwrvdClvuusev/nQggIJCmnI8XpadB5pITieolFE
+	6Cmtz3S3eGnqr/jr8piUz1PJkxTPZmNnv1Cs/lB10jIqvRzE8T3aOLp7MuOlnqwazt/wTM85Tb4
+	HBSUaJUJ4rYip+1NfhGj97mAPPH3+u0sc4fHnex9YG5hD58DT7egd6DKsOQKwcZn+NIGnbi8Y8l
+	Tpa/k/cf9WuEUWhsDXiCmkkrioClvTT/oWkvyJb4X46QC/EC/swxV5hEgDzA+wIX/yNNFCyeDlO
+	YYiWNMNaWGNB0rt7FMzHe+XH0hZ0KFdi0kNsOTrnEMOt+cvel80D8YI8seUJ/HvSVWokoZ0+8Vu
+	84Tbx5s6GLu/xzux79dGEuAL28MNM+xF0DzDH9lH8U2LQpXr8A/+Q2gsJqFc9nHccuzjrpJByr2
+	J9w+Tjh5kT5dk8Q==
+X-Received: by 2002:a17:90b:3f8f:b0:3ad:6090:a190 with SMTP id 98e67ed59e1d1-3b8ea0198a7mr4898592a91.41.1797238531826;
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+Received: from ping1137.eml (n058152022233.netvigator.com. [58.152.22.233])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f1f9sm16321385a91.14.2026.12.14.00.55.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+ Simon Horman <horms@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, stable@vger.kernel.org,
+ Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject:
+ Re: [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+Date: Mon, 14 Dec 2026 16:54:52 +0800
+Message-ID: <20261214165452.342750-ping-xuyuqiabc@gmail.com>
+In-Reply-To: <1792999447.107874-1-xuyuqiabc@gmail.com>
+References: <cover.1791171477.git.xuyuqiabc@gmail.com>
+ <1792999447.107874-1-xuyuqiabc@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,70 +105,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBmL8knrB9rVF8_AA--.60052S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZFyUtFy7tFy8Jr4UtFykuFg_yoW8Ary7pa
-	yDGay5urW8tFsFvay0q3yxWFyrGa1xKry3uF9ay34F9wnIkr1qkw1rtFW3Cr1UWrW5AFyf
-	Xrn0v34j93Z8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5pVbJUUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUHBWseseBhHAAAsc
 
-netdev_init() is assigned to netdev_ops.ndo_init and invoked from
-pcidev_init() via register_netdev(). Because it is marked __init, its
-code is discarded once module initialization completes. A subsequent
-PCI rescan, hotplug, or driver rebind then jumps into freed .init.text,
-triggering an Oops:
+Hi David,
 
-  Oops: int3: 0000 [#1] SMP KASAN PTI
-  RIP: 0010:0xffffffffa0020051
-  Call Trace:
-   register_netdevice+0x635/0x2370
-   register_netdev+0x3b/0x60
-   pcidev_init+0x2fd5/0x46a0 [ksz884x]
-   local_pci_probe+0xde/0x1b0
-   pci_rescan_bus+0x31/0x40
-   rescan_store+0xf9/0x130
+A gentle ping on this one.
 
-Remove the __init annotation from netdev_init() so it remains resident
-for the lifetime of the driver.
+  [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+  https://lore.kernel.org/all/1792999447.107874-1-xuyuqiabc@gmail.com/
 
-Observed via kernel Oops traces on PCI rescan and confirmed by code
-inspection; compile-tested (W=1) without physical hardware.
+It holds Reviewed-by from Simon, and the two AI reviews (Sashiko and
+Clashiko) came back without findings. Patchwork still shows it as
+"awaiting upstream", and it has not appeared in net.git or in the NFC
+tree, so I wanted to check whether it is in your queue or whether
+something is missing from my side.
 
-Fixes: 8ca86fd83eae ("net: Micrel KSZ8841/2 PCI Ethernet driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/net/ethernet/micrel/ksz884x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If it needs a rebase or a different subject prefix for the NFC tree, say
+so and I will repost it.
 
-diff --git a/drivers/net/ethernet/micrel/ksz884x.c b/drivers/net/ethernet/micrel/ksz884x.c
-index 773fdd215..8ed79a084 100644
---- a/drivers/net/ethernet/micrel/ksz884x.c
-+++ b/drivers/net/ethernet/micrel/ksz884x.c
-@@ -6398,7 +6398,7 @@ static int fast_aging;
-  *
-  * Return 0 if successful; otherwise an error code indicating failure.
-  */
--static int __init netdev_init(struct net_device *dev)
-+static int netdev_init(struct net_device *dev)
- {
- 	struct dev_priv *priv = netdev_priv(dev);
- 
--- 
-2.34.1
+Thanks,
+Yuqi Xu
 
