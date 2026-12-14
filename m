@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239277;
-	b=fMQJ829X4E3grRKf5awrA9SOPFd20jSGZOwwC+hEzzd4lq751SbIPCcMn9W+4Fy2ASGn
-	 0rw6NuZP93Lp+uav2L03WOvJ8MEHWIWH/WVv0Vs0jHtqfuEi7ctqfpTLWNRXLtH9Wymc/
-	 a2FTcgHf08x4/1wcJ9G/IIrFjU7kt/K8QRBnflnxAhYsxX/+Kq1Lt1hsavMJPbOre6OS/
-	 +St2utjCe2UyBiQ5FMwNLQ+EOUcKaAy8CHtQAjaCyXtiuC1dzrDxeTvFRDBSV1aeUkIOE
-	 8IvpFZckyJYZsHW/SVWybWHZlWVGyTMoAQU60UIOX+y17gDO6ez0ARayy+5hdKEnpiw==
+	b=PBqyFae0VX09XEXGuEfuxxabGHQ109oqe3hq9kZuTEfDRzQAFEGPojDSgC+j1bwCz2tZ
+	 Wy1AstApVS0Saj+G1MhAKpzzmmh4gB0Lsy2418bDF86F1aduLWUoyBHLCxCBbnaIzlQIA
+	 VlCNeEENezq+wUWTFcJw3tH8uW8AROh/+dvFCD0VMcNIw2JNuT1iq5KWQgS9rVCdIcetV
+	 IlAKssUXOdWuS6kg0sKzL1x3agjbnqObnLiU/hVuczEHdXMznlPphsAkH1PHkH4DtbpnN
+	 bVIfe1ewmkI51S+Y7YvgrfkcxJLiXolMm3qLTOWd6JnSi840A2bBwHXQGVm8Ou/g4Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
-	b=ipEW23gOKsDhcWDviNVVw4l6calhfPQq/gEwLB9JGpIfrwva7+AhvtpZ+O2mNL+V8H/2
-	 AQUGXdxCjpg6dmRKb9Ivh+GY11GYNPmoe8l3bXPkocP+tVv7tTf0eLgmUzZzBIm3daspr
-	 WqRt4HM2u+WF4fWIgQaciCKlpXl1nWxl5P1pGqnFM8hk41smzUHg7ctA7bRLIyeiTPG2P
-	 NmhuaIg4n9FWibnAbJc36/qlekWnnfyXEvt/44eG+z02CJR9QHlEakqOe4YfFRcg2oiC9
-	 ZkMCiXmfUio2pVHdJ0qMGl+uz04w72tI2yMX9EF8T3oorxvkNw41uPZe3aSJIPolOwA==
+	bh=5Ark9RJUWgm8HdxAB8iBQ7KvgSFPQoJFFAgxJNPOph8=;
+	b=yMBTrc57m+k6yVWzY7zqLwiOSxd3bBpAaDG7uSAdS+n0aFqCzaknwIkqQul3PCN+lNPN
+	 Z+syFyS/hq1tq1akqyJ43nNrWHF3vjPBp/QKSdHdSFdz0DyJYw4RUaJctwZJzHqLOJSFL
+	 Kuax+CHCVo9Gwzv1ROks+IQKBqTYOqBOq+RZAxcNQou150eWHWf1EuFX54iLh60B9i65b
+	 knVC8yNWtx8iN3vhkmsjZn5v4Kj5AfIlo9MlQ+Aj32W0yYrTDqJnJRruTfPaXYsNbTlmR
+	 S4TdrRDhMjCgjZt3B6DzjtryNI9qSY65GQfz7KonuLOIHOyBvgvsbYz6r4TP2PRo7Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfj4wQ9q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25D606C83D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CAA606D200;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcciwZvS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D894D1F0156D;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfj4wQ9q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9BD11F01824;
 	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239277;
-	bh=N+UJTZGXzz9U5mJEdgPpB/szcRgxXcpiidyweBeKbxU=;
+	bh=5Ark9RJUWgm8HdxAB8iBQ7KvgSFPQoJFFAgxJNPOph8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BcciwZvSOluDwKZUxdbKy7qNwXA6wlze8gu2FuHV8B6/eSmsKc1HR+E8M9vGGIyFi
-	 oYVrNshKk+BAIGcdtxGhxtpkUGdSFJ6osk1s11vGmrlHp27/JtbH9XjnoaQ++a57VC
-	 QNcWVw6AwrQpnuhyroHYjJJkvAswZr26HkhwD9QYN7jHeGdsNVtHOIt3g7bwjVm7zD
-	 get+KcipZRN8injL1uc5CPPiYK1qJ1e5SCPnU3pDCGrY/ZFBOIKRcS0ooVN86r3gDe
-	 gBw1tlakDYEV+a9nSwqVPzynZxbMs1jda2VIsevDYHih0VIzzZCaG5Oi5tQKU5vZBb
-	 fTd/VbX/xsBlg==
+	b=Pfj4wQ9qLo8cb9zk2s3yr1T+AASTw1aGk1pGPqgItCFEH0o/vVX8vXCjjb3+De1st
+	 WMmn1QuOrnT7V63xRjNlrHYQNKEYfanDvJ2+tXvr7jrU1WjoTPiD5fI6VECKTzNV5y
+	 tlaL4eMhKOwSPHOKoIIvjFgzSVjImj4+y4ewM49EkZ1FJb+nRFidT3KpdFyf14IAgt
+	 fLu6QBt1mJEC26XlfRjZfJfg5bq4Dy5aIPpgXUmHA8DWscI5Kg4EvzF14P6nfbbkyV
+	 QmvxC/4zCbUraPsRpd2ya2IDzcJKg0JzTYnbtBdrJX8/uJ42Q5q3MqC1GtvwK2Q6IQ
+	 ubmI7ywhtGcCQ==
 Date: Mon, 14 Dec 2026 10:07:54 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-usb@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-kernel@vger.kernel.org, "Jiangong . Han" <jiangong.han@windriver.com>
-Subject: Re: [PATCH] USB: usbmon: initialize mon_bus0 before cdev_add()
-Message-ID: <20261214-uncovered-aggressive-flounder-ef1142@quoll>
-References: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, linux-kernel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: ethernet: sunplus: set mac->comm before
+ register_netdev
+Message-ID: <20261214-glistening-carp-from-heaven-84cb5d@quoll>
+References: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,65 +61,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211145241.1633984-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <B4F737B7-AFFE-40F4-BA72-A5A85D40C8D7@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 22:52:40 +0800, Yuanfu Xie wrote:
-> mon_init() publishes the usbmon character device before it initializes
-> mon_bus0.  mon_bin_init() registers the device region with cdev_add()
-> (drivers/usb/mon/mon_bin.c:1425), and minor 0 becomes openable there,
-> while kref_init(), spin_lock_init() and INIT_LIST_HEAD() for mon_bus0
-> run in mon_bus0_init() (mon_main.c:305, the three calls at :309-311),
-> which mon_init() calls at :350, after mon_bin_init() at :347.
+On Wed, 09 Dec 2026 00:00:48 +0800, Yuanfu Xie wrote:
+> spl2sw_probe() publishes the port before it fills the per-port data:
+> spl2sw_init_netdev() registers the net device -- register_netdev(ndev)
+> at drivers/net/ethernet/sunplus/spl2sw_driver.c:286, reached from
+> spl2sw_probe() at :451 -- and the mac fields, including mac->comm = comm
+> (:460), are only stored after that call returns (:455-464, master
+> 292ac9b693fa).  The net device comes from devm_alloc_etherdev() (:272),
+> whose priv is zeroed, so mac->comm is NULL in between.
 > 
-> An open() of minor 0 in that window goes mon_bin_open()
-> (mon_bin.c:678) -> mon_bus_lookup(), which returns &mon_bus0 for 0
-> (mon_main.c:330) -> mon_reader_add(), which takes mon_bus0.lock (:41),
-> links into mon_bus0.r_list (:54) and takes mon_bus0.ref (:57).
-> mon_bus0 is a static object (:28) that is still all zero: the lock has
-> magic 0, and list_add_tail() adds to a head whose prev is NULL, so
-> __list_add() stores through a NULL pointer.
+> Once register_netdev() (net/core/dev.c:11870, which holds RTNL only
+> around register_netdevice() (:11878) and releases it before returning
+> (:11880)) has returned, the port can be brought up and
+> spl2sw_ethernet_open() runs with mac->comm still NULL.  It is the
+> .ndo_open of this driver
+> (drivers/net/ethernet/sunplus/spl2sw_driver.c:197); it reads mac->comm
+> (:28) right away, and its first use, comm->enable |= mac->lan_port
+> (:33), is a read and write through the NULL pointer.
 > 
-> Observed on a v7.3 test kernel with CONFIG_DEBUG_SPINLOCK and the
-> unmodified usbmon module, with an open() of minor 0 in that window:
+> Trace from a test kernel -- a v7.3 KASAN build with
+> CONFIG_RESET_CONTROLLER=y (see the test notes) -- with an unmodified
+> sp7021_emac module.  The open() came from a second CPU while the probe
+> thread was held for 1 s right after register_netdev() by a kretprobe
+> test module:
 > 
->  BUG: spinlock bad magic on CPU#1, dd/87
->   lock: mon_bus0+0x10/0xe0 [usbmon], .magic: 00000000, .owner: <none>/-1, .owner_cpu: 0
->  CPU: 1 UID: 0 PID: 87 Comm: dd Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  BUG: KASAN: null-ptr-deref in spl2sw_ethernet_open+0x2f/0xc0 [sp7021_emac]
+>  Read of size 1 at addr 00000000000006b0 by task insmod/79
+>  CPU: 1 UID: 0 PID: 79 Comm: insmod Tainted: G           O        7.3.0-dirty #1 PREEMPT(lazy)
 >  Call Trace:
 >   <TASK>
->   do_raw_spin_lock+0x160/0x1b0
->   _raw_spin_lock_irqsave+0x48/0x60
->   mon_reader_add+0x29/0x1c0 [usbmon]
->   mon_bin_open+0x1d0/0x270 [usbmon]
->   chrdev_open+0x159/0x370
->   path_openat+0x96d/0xe40
->   __x64_sys_openat+0xd0/0x140
->   do_syscall_64+0x116/0x5f0
->   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>   spl2sw_ethernet_open+0x2f/0xc0 [sp7021_emac]
+>   __dev_open+0x231/0x460
+>   netif_open+0xba/0x110
+>   trig_init+0x3b0/0xff0 [net_open_trig]
+>   do_one_initcall+0xbb/0x3c0
+>   do_init_module+0x18f/0x490
+>   load_module+0x32dc/0x34e0
+>   init_module_from_file+0x15d/0x180
+>   idempotent_init_module+0x26a/0x3b0
+>   __x64_sys_finit_module+0x84/0xd0
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 00000000000006b0
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 > 
-> Move the three initializations to the top of mon_init(), before the
-> first call that can expose anything.  They take no resources, so the
-> failure paths below them are unchanged.
+> 0x6b0 is the offset of the enable field, the last member of struct
+> spl2sw_common; with mac->comm still NULL the read faults at NULL + 0x6b0
+> and the task that opened the interface dies with the Oops.
 > 
-> Fixes: ecb658d387dc ("usbmon: bus zero")
+> Found by a static analysis of probe() ordering in network drivers.
+> 
+> Move the register_netdev() call out of spl2sw_init_netdev() into
+> spl2sw_probe(), after mac->comm and the other mac fields are stored, so
+> that an open() after registration always finds the per-port data in
+> place.  The port enters comm->ndev[] only after it is registered, so a
+> register_netdev() failure unwinds through out_unregister_dev with
+> comm->ndev[i] unset for this port: the loop skips it, and the old code's
+> unregister_netdev() on a device that was never registered goes away with
+> it.
+> 
+> Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/usb/mon/mon_main.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
+>  drivers/net/ethernet/sunplus/spl2sw_driver.c | 19 ++++++++-----------
+>  1 file changed, 8 insertions(+), 11 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN,
-> lockdep, DEBUG_SPINLOCK, DEBUG_LIST and BUG_ON_DATA_CORRUPTION, usbmon
-> built as a module from the unmodified v7.3 source.  A test module with a
-> kretprobe on cdev_add() held the insmod thread for 2 s after that call
-> returned, and opening minor 0 from the other CPU then reported "BUG:
-> spinlock bad magic" for mon_bus0+0x10, "list_add corruption. prev is
-> NULL." and "kernel BUG at lib/list_debug.c:25", with mon_reader_add()
-> and mon_bin_open() in the stack, in 3/3 runs.  With this patch applied
-> the same trigger opened minor 0 with no report, in 2/2 runs.
-> checkpatch --strict is clean, and the patch applies to master
-> 07aa4b02beee, where the order is unchanged.
+> Tested in a QEMU guest with the sp7021_emac module built from an
+> unmodified v7.3 driver source.  The kernel is a v7.3 KASAN build from a
+> private worktree with CONFIG_RESET_CONTROLLER=y (the shared forensic
+> kernel has that option off, which makes the probe fail before the net
+> device is registered); it reports 7.3.0-dirty and the exact provenance
+> of that build was not archived.  The test has no SP7021 hardware: a test
+> stub provides the platform device with a synthetic OF subtree, a fake
+> reset controller and register memory on a reserved RAM page.  The probe
+> thread was held for 1 s right after register_netdev() by a kretprobe
+> test module and a second CPU opened the interface (netif_open()) inside
+> the window: the report above came out in 3/3 runs.  The negative
+> control, 1/1 clean, was run with an earlier version of this patch that
+> made the same ordering change and additionally kept a now unused
+> variable declaration in spl2sw_init_netdev() and an explanatory comment;
+> in the patched order after mac->comm is set, so the trigger -- it only
+> opens the interface while mac->comm is still NULL -- skipped the open
+> and the probe completed normally.  The module builds without new
+> warnings with this patch and checkpatch --strict is clean.  The order in
+> spl2sw_probe() is the same on master 292ac9b693fa, where the patch
+> applies.
 > 
 > A reproducer is available privately on request.
 > 
