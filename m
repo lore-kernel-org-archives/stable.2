@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212987;
-	b=Cammd7U8gFFtijF84j87gvNn6CFyjtGdh2YLj6VtKFPVqZrwVaJmIV6mJjkbP2pczeBV
-	 kIPWRKQsp5rr4kuLsVWrtUHlhunFmYwyMFlhecWkOcKSkDBD6G7mehYWNPcQ1rvbxBeST
-	 lKbXCP6XBnaFio0CGSGZLU4KRe/Aq9MynV/Wots3W00JesClxRrVims2TbO+yhKkSMp+D
-	 VUePfbmuT3h4K282W096fx4yY6qLgewzQ1bOHAzIFbpz5Cuc5dIvtW/j1KvQY2+767kT4
-	 Rt7ObD8FybNsZEzkrMe1akjaVs0jQPXW/Bsr9bhkcJXGmhYDxM9x9nktWoDsX3lbgPA==
+	t=1797213161;
+	b=EPj+zpUtw4ICszFH/JdURmuRl2b/xzLWhEpCMGa70BhG4AeHoKgzllNOjcfwekAvzyvG
+	 71vBvmlYAKF3CjtCySHoRWASXlhlzh5RK9fHpTNEG0OD5USQV9t8ivzTGVWSxlPM6k2wD
+	 GkdoO4MCc8vlje0ogHUElIHnubU8JqBAAuCqnTNRNOZHeK05qbp/MS82D1i9P3dBmseQs
+	 aepbkDsYFxbM0CAB1QSvj2Rs2/UnerZ9M0zUkxLYDm5cFOiwu30NWH0xwihqZJAmYFuRr
+	 Xw0OQOeV83qbY0RlQfG2eCXe83r9cEQNlZmog75sh04v/riBOjMfDt7TDyiO/+iS8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212987;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lhPzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=;
-	b=givioMYADGqWssGM9YluihREmuPzqfRJ2zTfXo3z1zwwoNjW79nlKH00eiF0NB17YblZ
-	 YNCOlfCmlIEPvibYC0GXYU9SkpGV/hRZgmrO/Yi8FZbCmCxhXA+bjcAFU3AAjkRi1/7y6
-	 m+DzPTChKcudpMSbFs1g68n5d4WP9d6S5h35g0ze4VA615krKoaPtjffNfo87F+psI0+A
-	 nDlh5EhAMvETQaAu0QkEeiF1DddoXH+U7etH07frtZP0ATu6TZuDCDAefTbmUsvSVkDeI
-	 AI1Iq2VbDzK1FdI7GniwnSTpf1le6SyAz49LUYZ/2lHFthVOtRnYpF+5BoINPq/EAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H6SCVMxaeTOOeIw+shqlb8xbfwYz4CCb+cfVcPQl2IA=;
+	b=hb3lpcCOf9p7jiSrVjqyweqSEB1/urrdE6Al5lsSuB/bK6yBpLKJm0kMuswtygzKkXU3
+	 ijRV/K2IJPXasnPvUjvJEtXdVAKOkNuVOCrQU3p30lLJC8Rr05jNyd8RzYUmjGYDrrwoH
+	 4mtdG+vzEpcKccX3DWzwgK8oSS64TQGzMIq13BC3Lgeme6hEpVaRVJ3NbMOXV0IEI4+x7
+	 WycDW7yaJcOtqlTmg1oREWjXLj6Q+SAYmELBSgLMolAyhiOlUZ5Oz7QCNrNW4HxR81JMS
+	 T2FVLS6EXRSt2s+88hS3U+Hq7NiMO5j5c2KAntFTNzqFeZQNRPlJp5lyZwi3e3qCuMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8MSzgoN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81AC606A31D;
-	Mon, 14 Dec 2026 01:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C81AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC07606A31D;
+	Mon, 14 Dec 2026 01:52:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lxOR2Jzp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lh
-	PzBnAIoen68J+fvvMTU8X010BxX6rRxuG2f1MT/Jw=; b=lxOR2JzpJY38Ejhopw
-	iHlt21QRWq5Wc1I6xzjh+3b8TFGJgRfcXuwzMkk+4YYYMfSxQ3VicxbE7iK4bvd2
-	if16I3ltKtYGwif2YC/RVWbEm9QKd7dDsCw26+BTSbfk5Sh2MDQ2JgLmfoAYkFDo
-	laAbA3/c00G9msjjLiviAoKAY=
-Received: from q.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBnQyAESx9reXhdOg--.39377S2;
-	Mon, 14 Dec 2026 09:48:53 +0800 (CST)
-From: XinCheng Wang <guomin16600@163.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
-Date: Mon, 14 Dec 2026 09:48:52 +0800
-Message-Id: <20261214014852.27651-1-guomin16600@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8MSzgoN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996D11F00936;
+	Mon, 14 Dec 2026 01:52:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797213161;
+	bh=H6SCVMxaeTOOeIw+shqlb8xbfwYz4CCb+cfVcPQl2IA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Y8MSzgoNwuN3QR1UO1NsV8R8ooVRmbFqwkPzDhTTwdeuPvgtw+YycT8NpyF0TQPkP
+	 IqfSX8YHReqcUMhenpO2gWuQLgeXZF2QsygcCkptMackhTFZxczI/oSn7095C28+8o
+	 4cuqWR1bPEqB3imnvD9oGWhDrH//RbTySK6CvdFojOTygLTFep2Fi/BuCA8xbTT1s8
+	 3gFQ7Z5iAJt9fu3KpCx0rdoSzpqHAcheBvs8cfjJusRz1q1j8NP6wI3aG/cUKaOstF
+	 Tx5TOTnYESQ9W2XDinkqQAj/PdpCvuvyMotBtAFdQGm9PtOgOtiF0v6jREQNRAo+uU
+	 ydX/0B3xq4kTQ==
+Date: Mon, 14 Dec 2026 01:52:34 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
+ linux-iio@vger.kernel.org, petre.rodan@subdimension.ro,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data
+ fails
+Message-ID: <20261214015234.31a429e0@jic23-hlaptop>
+In-Reply-To: <20261213104937.232440-1-vineet789thakran@gmail.com>
+References: <20261213104937.232440-1-vineet789thakran@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,88 +61,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnQyAESx9reXhdOg--.39377S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXw13Gr43XrWrGr43tw1kZrb_yoW5AFW7pF
-	1DXrn5WrZ8Wr4YkF45J3WUGF1jkF9xCw43Wr98W3sxCF43XrWvga17trWUCFWrGrW8C3WS
-	va4rAay7J398ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UiBMNUUUUU=
-X-CM-SenderInfo: 5jxrzxbqrwliqq6rljoofrz/xtbC7AV2PGsfSwVgcQAA3I
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The LNL, PTL, WCL and NVL descriptors use sof_mtl_set_ops() to
-allocate IPC4 firmware data. Since this allocation is no longer
-device-managed, the driver must free it explicitly. Without an
-ops_free callback, sof_ops_free() leaves the allocation behind on
-probe failure and device removal.
+On Sun, 13 Dec 2026 10:49:37 +0000
+Vineet Thakran <vineet789thakran@gmail.com> wrote:
 
-Use hda_ops_free as on MTL. This also covers PTL-H, which shares the
-PTL descriptor, and NVL-S, which has its own descriptor.
+> If regmap_bulk_read() fails, bma220_trigger_handler() returns IRQ_NONE
+> without calling iio_trigger_notify_done(). The trigger's use_count then
+> never drops back to zero, so iio_trigger_poll() and
+> iio_trigger_poll_nested() ignore every later trigger event, and buffered
+> capture stops after a single failed bus read.
+> 
+> Skip pushing the sample on error, but still notify the trigger and
+> return IRQ_HANDLED, as the handler did before the conversion to regmap.
+> 
+> Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 
-Fixes: 9b6896538ea7 ("ASoC: SOF: Intel: Do not use resource managed allocation for ipc4_data")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <guomin16600@163.com>
----
- sound/soc/sof/intel/pci-lnl.c | 1 +
- sound/soc/sof/intel/pci-nvl.c | 2 ++
- sound/soc/sof/intel/pci-ptl.c | 2 ++
- 3 files changed, 5 insertions(+)
+Some recent discussion (look for a thread with Matti and I)
+There are advantages to returning IRQ_NONE.
+We were also discussing more about when iio_trigger_notify_done
+should be called (the case here falls into that discussion).
 
-diff --git a/sound/soc/sof/intel/pci-lnl.c b/sound/soc/sof/intel/pci-lnl.c
-index acb4429df9ecf64f26f49d107e88fd4ea94c6c4e..5e212b6b3acd3a7190211cc1bc796353066a7412 100644
---- a/sound/soc/sof/intel/pci-lnl.c
-+++ b/sound/soc/sof/intel/pci-lnl.c
-@@ -56,6 +56,7 @@ static const struct sof_dev_desc lnl_desc = {
- 	.nocodec_tplg_filename = "sof-lnl-nocodec.tplg",
- 	.ops = &sof_lnl_ops,
- 	.ops_init = sof_lnl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-nvl.c b/sound/soc/sof/intel/pci-nvl.c
-index bb3c29ef547773a2b598c0f7afb44bc178667212..b292b2568f323ce5fdfbca5a615ecda5610f5e2a 100644
---- a/sound/soc/sof/intel/pci-nvl.c
-+++ b/sound/soc/sof/intel/pci-nvl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc nvl_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc nvl_s_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc nvl_s_desc = {
- 	.nocodec_tplg_filename = "sof-nvl-nocodec.tplg",
- 	.ops = &sof_nvl_ops,
- 	.ops_init = sof_nvl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
-diff --git a/sound/soc/sof/intel/pci-ptl.c b/sound/soc/sof/intel/pci-ptl.c
-index 9cb785ef763f635ea8508165d0a5a8d8964ac636..ef140f0cec76b0e789103804c11064c5a56b777d 100644
---- a/sound/soc/sof/intel/pci-ptl.c
-+++ b/sound/soc/sof/intel/pci-ptl.c
-@@ -54,6 +54,7 @@ static const struct sof_dev_desc ptl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- static const struct sof_dev_desc wcl_desc = {
-@@ -84,6 +85,7 @@ static const struct sof_dev_desc wcl_desc = {
- 	.nocodec_tplg_filename = "sof-ptl-nocodec.tplg",
- 	.ops = &sof_ptl_ops,
- 	.ops_init = sof_ptl_ops_init,
-+	.ops_free = hda_ops_free,
- };
- 
- /* PCI IDs */
--- 
-2.34.1
+So I 'almost' agree with your fix, but not completely.
+
+> ---
+> 
+> Notes:
+>     This is the same bug as the vl6180 one fixed in
+>     https://lore.kernel.org/linux-iio/20261129-messing-fixes3323-v1-3-f01aa73aa628@oss.qualcomm.com/
+>     
+>     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
+>     BMA220 hardware.
+> 
+>  drivers/iio/accel/bma220_core.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/accel/bma220_core.c b/drivers/iio/accel/bma220_core.c
+> index 23eff578158c..f1855643d6ab 100644
+> --- a/drivers/iio/accel/bma220_core.c
+> +++ b/drivers/iio/accel/bma220_core.c
+> @@ -235,10 +235,11 @@ static irqreturn_t bma220_trigger_handler(int irq, void *p)
+>  			       &data->scan.chans,
+>  			       sizeof(data->scan.chans));
+>  	if (ret < 0)
+> -		return IRQ_NONE;
+> +		goto done;
+>  
+>  	iio_push_to_buffers_with_ts(indio_dev, &data->scan, sizeof(data->scan),
+>  				    iio_get_time_ns(indio_dev));
+> +done:
+>  	iio_trigger_notify_done(indio_dev->trig);
+>  
+>  	return IRQ_HANDLED;
+> 
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 
