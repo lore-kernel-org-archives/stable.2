@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239930;
-	b=gOyAKNV5x4fOtsqgoIJjj8jde3NnFQXqcQRagiUjT+zV5t5gd/z9J/gNs2pJcnEjLNUW
-	 YeQkRCiEPbQMr3m/xM8jrjUFp2CNuy8MBQlLNnN+AL1SeYhCzjNU9llYQ4hSIaUGQTgV/
-	 zPPESRCXR7l6WT+okjUm36E7yIgS2v0Kb+C/lIJ3ke+sqZI1GMS3JmheXh9vNjjna6kfg
-	 qavHMGEkBlJ/SxBEj27yF8ClBACXCa3/NzHk6PQWcWKQXoX3nxMMvcZvMI1LXoSkvrtSj
-	 kWvEOznx36kgdLPhLaf8ZdAYmHx6ZiM1noPA/R4euNX2LnDPGRmhh+coYWl7Vbc9VKQ==
+	t=1797240024;
+	b=SbcAOqJMlkF/x1SpeJ/dVt9QWFrsykE0vF2aBeUC0uU5uFaVCPf/hjjfuzgmHvA6chgG
+	 Kqvf16rIrTt0mHAjebRXUNJjdBVYzGm5B8j8p2nL0dPwrDmcT+rZ/c1Y3cS4aWd5pNIfO
+	 KJ1vmtAbDGevQCNumo0YqIhFp+YcdI1bAyO7vMZ0417Oev9eSqXUlLpJnRj9fJTShj5oh
+	 a2fplidHBESSpJaYj8jDsMQJQ9mD73k1LoOSSFXwRvwG1e4ad/jqrtdcKf+l9jxOvRlIY
+	 vOCcBlw3vQRLjzcQyLFta2W1J6YcMQHTpjryWYH2qblAg5dOzbRGxXbdzzNB0OH4vFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239930;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:From:To:Cc:Subject:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=vwtRuLaB3+lZ47EkOsoMS3nrd/6Bf3Wro9H3sXjtzmY=;
-	b=gO42fyO2/iZNPSTKDsHVhaopbCjwqx9hLW6tIKK8vZfas+Rr28oA6SK8QGbJTYm+inNl
-	 3D0x0JvAztZfTFC7u5FsB69Tcvm/yuCzt6dXCQzU6/LOPeeIQrpAnYc69aiJCWan09P/m
-	 q5yd9jJhlEd3xx+bLPpWPo4ZknGHkp2tM6P+hjfgkUQ8Xw+FCdmtC3QjEh9ne5TIFqQWs
-	 A6DQrTbZNCr980GKsCZ0trrlOz5QXA0rUcwjwCp7DZkUFjS9ngDZSrJV2dnQp/Azx8mjJ
-	 MeXdYRak0SLSR669/uqjIMWiwhpUIIFoNnlWB8Q9UfW7qkO505l3Gd0RpF/J0tK1m9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240024;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
+	b=buDggI+XoafS78rXUJPn3v2m2mHI8A2kd84f8oR5ivlbYZdASMjI+ZymnLhELF1kMmaq
+	 6irkK9sL5VOfjR1KAP6yPzPETBZvVrhqMGMb1ebrpvHc1ojZr2UhoFl8lGcoQhJCkOGsb
+	 ak8pVaLj+yCb/ZUL4xa+OG02izou54mHodKbmHLPRjAl2oism1iKawabCESfBj+OAoqiH
+	 7HKIlQq7tA0jYs7mW4SPNK9R7g9eZAQkG7IEse6sHzqThpmYsI2zRrCSDcI4cm+78epHS
+	 UoUuZ32uKWbFt4U0ZwaV4gplfb0gzvTsgEYUWNs+O/JLpeBP4qGYbzpeYtgBi3XLhwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b="e6X6/PKW";
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KwVW/g3A";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D2D606D18B;
-	Mon, 14 Dec 2026 09:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D2D606D18B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CE1606A327;
+	Mon, 14 Dec 2026 09:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=e6X6/PKW
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 65ABFC59;
-	Mon, 14 Dec 2026 10:15:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797239753;
-	bh=fMn89/XusJfaa2lD4fISVD8lqF4Gb+/2uqbakvynauQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=e6X6/PKWoiuL3iWy5hrtEca5HW3zAC//x1zQ+NY7JczeQuKhTZ/O4ILFqVowEbp+R
-	 72/6KgglgzjgJM6mzVR6NDNz1saBpKCGl7vUf+KYdiIf7Ur96epYfSKMcikSOA2zhf
-	 kWtrryv8dH8aZNQ+QkNypM0buctuPRGUkaPLH2+4=
-Message-ID: <d8fe4bc970be4d819fa6b7c06ed95049@killaraus.ideasonboard.com>
-From: laurent.pinchart@ideasonboard.com
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- dri-devel@lists.freedesktop.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] drm: xlnx: zynqmp_dpsub: fix the audio drvdata lookup
-Date: Mon, 14 Dec 2026 18:18:24 +0900
-In-Reply-To: <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
-References:  <20261214082922.2497339-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwVW/g3A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371791F01563;
+	Mon, 14 Dec 2026 09:20:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797240024;
+	bh=+VJEISK5yEqTeTuyM4Pt1UmSCSlkDZDqIn+6wxDC89c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KwVW/g3AJ2Bi07gdKzEXFa2ferDqWM/VTKU5/bxo8FWZRyy6linV1gWJGWCNbWJWV
+	 omdHEZAKGAi3INwcmS0ot2cu6PKzZ+p/zKU/yxgHMCqlmuNCoaeGCVaY2w5YkpVvFP
+	 CSEv9uhX99gDRya5rE4+5po0n7JCk6aoCqXAviz01r1AgUDFwrM0oQ4H0HbHZ4m5zb
+	 swiqlwt24Qt9pGwseFdTRQLYbcCST2+YvcgZUjlh3fLBNkXDMKiDqFGxLhw5aCoybc
+	 JVpuhqDEYXQQwx7x1OysTWYaeUvsBrMsXD5hUcqr4sE5/SZAvHlA1nMpcI3KUOlq0A
+	 XgaX0xiDtxZ4g==
+Subject:
+ Re: [PATCH net v2] net/sched: sch_frag: guard against same-CPU re-entrancy
+From: netdev-bot+sashiko@kernel.org
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ victor@mojatatu.com, sashiko-bot@kernel.org
+Date: Mon, 14 Dec 2026 09:20:22 +0000
+Message-ID: <179724002276.3136.13136276041353052247@kernel.org>
+In-Reply-To: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
+References: <QDISC-R0QC.v2.r0.20261210030600-1@mojatatu.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,144 +66,135 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This is an automated reply.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-You have sent a patch or bug report that appears to have been generated
-by an LLM. The commit message, code and/or problem description show
-little to no real understanding of the issue and changes being proposed,
-and lacks adequate testing on real hardware.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Such patches or reports require a large amount of work to handle. They
-rely on maintainers to propose - and often even implement - a proper
-design. The probability that the author will learn from the experience
-to improve their future contributions is close to zero.
+- [High] On PREEMPT_RT, net/sched/sch_frag.c:sch_fragment() can still
+  deadlock.
 
-As a result, to make good use of maintainer time and keep the kernel
-development process sustainable, your contribution has been rejected.
+--
 
-If you believe the change you proposed is important, take time to study
-the problem, learn, and develop a solution without AI assistance.
-Answering this e-mail or generating a new version of a patch by feeding
-this reply to an LLM will only result in your e-mails being ignored.
+net/sched: sch_frag: guard against same-CPU re-entrancy
 
-Please note that if your patch attempted to address an important
-problem, maintainers or other contributors can submit and merge a
-similar or entirely different fix without crediting you.
+The patch records the task that owns the per-CPU sch_frag_data_storage in
+a new owner field. When the owner calls sch_fragment() again, the call
+skips the bh_lock and saves and restores the per-CPU state around its
+own fragmentation. Calls from other tasks still take bh_lock as before.
 
-Your contributions to the Linux kernel will be welcome if you genuinely
-desire to invest your time and learn. If you however persist wasting
-maintainer and reviewer time, your e-mail address will be added to my
-block list.
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
+Closes: https://sashiko.dev/#/patchset/20260827092345.2301937-1-fouriezhang@tencent.com
 
-Thank you,
+> diff --git a/net/sched/sch_frag.c b/net/sched/sch_frag.c
+> index 75ee527509196..31590401ecb31 100644
+> --- a/net/sched/sch_frag.c
+> +++ b/net/sched/sch_frag.c
 
-Laurent's mail bot
+[ ... ]
 
-On Mon, 14 Dec 2026 16:29:22 +0800, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wro=
-te:
-> snd_soc_register_card() overwrites the DP device's driver data with the
-> snd_soc_card while it exposes the ALSA control and PCM devices, so the
-> volume read/write callbacks and dp_dai_hw_params()/hw_free(), which
-> fetch the zynqmp_dpsub pointer with dev_get_drvdata(), operate on the
-> wrong object while the card is being registered.
->=20
-> Store the dpsub backpointer in the card's private data and read it back
-> from component->card and rtd->card in the callbacks instead.
->=20
-> Fixes: 3ec5c1579305 ("drm: xlnx: zynqmp_dpsub: Add DP audio support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->=20
-> Compile-tested (default and W=3D1) with the patch on v7.3
-> (c03c1a14507d), with the required ASoC and clock options enabled; no
-> new warnings.  The patch applies to v7.4-rc6 (292ac9b693fa) and to the
-> master snapshot b3b75d4f18c4.  Runtime testing was not possible: the
-> shared test kernel cannot link the module, and reaching
-> zynqmp_audio_init() needs a ZynqMP DP device with clocks, resets and
-> DMA.  checkpatch --strict is clean.
->=20
->  drivers/gpu/drm/xlnx/zynqmp_dp_audio.c | 21 +++++++++++----------
->  1 file changed, 11 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c b/drivers/gpu/drm/xlnx/=
-zynqmp_dp_audio.c
-> index 1a46a046103f..afc5c6801bf1 100644
-> --- a/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
-> +++ b/drivers/gpu/drm/xlnx/zynqmp_dp_audio.c
-> @@ -31,6 +31,7 @@
-> =20
->  struct zynqmp_dpsub_audio {
->  	void __iomem *base;
-> +	struct zynqmp_dpsub *dpsub;
-> =20
->  	struct snd_soc_card card;
-> =20
-> @@ -102,9 +103,8 @@ static int dp_dai_hw_params(struct snd_pcm_substream *s=
-ubstream,
->  			    struct snd_soc_dai *socdai)
->  {
->  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> -	struct zynqmp_dpsub *dpsub =3D
-> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
-> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
-> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
-> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
->  	int ret;
->  	u32 sample_rate;
->  	struct snd_aes_iec958 iec =3D { 0 };
-> @@ -194,9 +194,8 @@ static int dp_dai_hw_free(struct snd_pcm_substream *sub=
-stream,
->  			  struct snd_soc_dai *socdai)
->  {
->  	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
-> -	struct zynqmp_dpsub *dpsub =3D
-> -		snd_soc_dai_get_drvdata(snd_soc_rtd_to_cpu(rtd, 0));
-> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
-> +	struct zynqmp_dpsub_audio *audio =3D snd_soc_card_get_drvdata(rtd->card);
-> +	struct zynqmp_dpsub *dpsub =3D audio->dpsub;
-> =20
->  	guard(mutex)(&audio->enable_lock);
-> =20
-> @@ -262,8 +261,8 @@ static const struct snd_kcontrol_new zynqmp_dp_snd_cont=
-rols[] =3D {
->  static unsigned int zynqmp_dp_dai_read(struct snd_soc_component *component,
->  				       unsigned int reg)
->  {
-> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
-> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
-> +	struct zynqmp_dpsub_audio *audio =3D
-> +		snd_soc_card_get_drvdata(component->card);
-> =20
->  	return audio->volumes[reg];
->  }
-> @@ -271,8 +270,8 @@ static unsigned int zynqmp_dp_dai_read(struct snd_soc_c=
-omponent *component,
->  static int zynqmp_dp_dai_write(struct snd_soc_component *component,
->  			       unsigned int reg, unsigned int val)
->  {
-> -	struct zynqmp_dpsub *dpsub =3D dev_get_drvdata(component->dev);
-> -	struct zynqmp_dpsub_audio *audio =3D dpsub->audio;
-> +	struct zynqmp_dpsub_audio *audio =3D
-> +		snd_soc_card_get_drvdata(component->card);
-> =20
->  	guard(mutex)(&audio->enable_lock);
-> =20
-> @@ -313,6 +312,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
->  		return -ENOMEM;
-> =20
->  	dpsub->audio =3D audio;
-> +	audio->dpsub =3D dpsub;
-> =20
->  	mutex_init(&audio->enable_lock);
-> =20
-> @@ -414,6 +414,7 @@ int zynqmp_audio_init(struct zynqmp_dpsub *dpsub)
->  	 * HACK: devm_snd_soc_register_card() overwrites current drvdata
->  	 * so we need to hack it back.
->  	 */
-> +	snd_soc_card_set_drvdata(card, audio);
->  	dev_data =3D dev_get_drvdata(dev);
->  	ret =3D devm_snd_soc_register_card(dev, card);
->  	dev_set_drvdata(dev, dev_data);
+> @@ -98,9 +112,20 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
+>  
+>  	if (skb_protocol(skb, true) == htons(ETH_P_IP)) {
+>  		struct rtable sch_frag_rt = { 0 };
+> +		struct sch_frag_data *data;
+> +		struct sch_frag_data saved;
+>  		unsigned long orig_dst;
+> +		bool nested;
+> +
+> +		data = this_cpu_ptr(&sch_frag_data_storage);
+> +		nested = READ_ONCE(data->owner) == current;
+> +		if (!nested) {
+> +			__local_lock_nested_bh(&data->bh_lock);
+> +			data = this_cpu_ptr(&sch_frag_data_storage);
+> +			WRITE_ONCE(data->owner, current);
+> +		}
+>  
+> -		local_lock_nested_bh(&sch_frag_data_storage.bh_lock);
+> +		sch_frag_copy_state(&saved, data);
+>  		sch_frag_prepare_frag(skb, xmit);
+>  		dst_init(&sch_frag_rt.dst, &sch_frag_dst_ops, NULL,
+>  			 DST_OBSOLETE_NONE, DST_NOCOUNT);
+> @@ -111,13 +136,28 @@ static int sch_fragment(struct net *net, struct sk_buff *skb,
+>  		IPCB(skb)->frag_max_size = mru;
+>  
+>  		ret = ip_do_fragment(net, skb->sk, skb, sch_frag_xmit);
+
+[Severity: High]
+
+The commit message says:
+
+  "A call from a different task is not the owner: it waits for the lock
+  and works on its own state"
+
+On PREEMPT_RT, can this wait between two tasks still deadlock against a
+qdisc root_lock on the same CPU? The question applies to both the IPv4
+branch and the IPv6 ip6_fragment() branch.
+
+The owner holds bh_lock across ip_do_fragment(), and the xmit callback
+takes the root_lock of the redirect target:
+
+sch_fragment()
+  __local_lock_nested_bh(&data->bh_lock)
+  ip_do_fragment()
+    sch_frag_xmit()
+      data->xmit() == dev_queue_xmit()
+        __dev_xmit_skb()
+          spin_lock(root_lock);
+
+The reverse order happens when a classful qdisc such as HTB or prio runs
+its filters under root_lock, and one of those filters is action ct
+followed by action mirred egress redirect:
+
+__dev_xmit_skb()
+  spin_lock(root_lock);
+  dev_qdisc_enqueue()
+    ... tcf_mirred_forward()
+      tcf_dev_queue_xmit()
+        sch_frag_xmit_hook()
+          sch_fragment()
+            __local_lock_nested_bh(&data->bh_lock)
+
+On PREEMPT_RT without CONFIG_PREEMPT_RT_NEEDS_BH_LOCK,
+__local_bh_disable_ip() only calls migrate_disable(). That allows two
+tasks on CPU0 to interleave like this:
+
+Task A (CPU0)
+  sch_fragment(): takes bh_lock, owner = A
+  ip_do_fragment() -> dev_queue_xmit(dev2)
+  <preempted before spin_lock(root_lock)>
+
+Task B (CPU0)
+  __dev_xmit_skb(dev2): defer_list empty, takes root_lock
+  llist_del_all(&q->defer_list)
+  dev_qdisc_enqueue() -> act_ct -> mirred -> sch_fragment()
+  owner == A != current, so B blocks on bh_lock
+
+Task A resumes
+  try_cmpxchg() sees first_n == NULL because B emptied defer_list
+  spin_lock(root_lock) blocks on B
+
+Would A and B then wait on each other with no way out? After that,
+every later sch_fragment() on CPU0 and every transmit through the dev2
+qdisc would hang as well.
+
+The owner check covers a task re-entering itself. The per-CPU lock is
+still held across a transmit path that can take other locks.
+
+On non-RT kernels with CONFIG_DEBUG_LOCK_ALLOC, wouldn't these two
+orders (bh_lock -> root_lock and root_lock -> bh_lock) also produce a
+lockdep circular dependency report?
+
+Could the per-CPU lock be kept out of the xmit callback entirely, instead
+of adding the owner check on top of it?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v2.r0.20261210030600-1%40mojatatu.com
