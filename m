@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268720;
-	b=W0ZN2CSYK+zDMDmLbKOfzvUOzF055mFj7OCwXGf8+NMj2erUcvr1AQvtgqe/WrY1apbk
-	 80qqdcAOQ8+BkSCe2mU/aVOlejhCgB8CXTkdYTPgt2kZiTOrm0nSH6F9kk7avyeyw6GKo
-	 CyRHOQMsmwcaMFajZ2QvCc2WV1R7spJeqlZc/7jeBllkpE3Nm8+Ee8gUyVYh3cnX/kEvK
-	 pW+sDiXNB++Z/a1xV3J3zk4J/k/yzSJJifHO2f6C7dbdwSXbV6cshGCVT6UowcbWcVrYN
-	 ZG0SUNWj/fu28dp/K/imvhrQgyXYGHq1TRTfynDgTZH87nfpGosTWVJPT0smi/P5KuA==
+	t=1797268739;
+	b=HMoCZc+CKQI704y5dtLxpbuWwkMo+Su16DC1Od5zyd9YWuaVk6qnIhrfXRdAmkJnK4Pi
+	 1A8G+fVjB+Cz1VCaiLFX65OmzunX3dUfZVlPxXA7P7QkZssLEK4y47YfIXEr/L20/RiPp
+	 totiwcj0SXpi2PfXkNdiTmmnZh3NKN3+a6tPqrxHEG8so9RSuwZRYEyf/XfuzqbYzbjxR
+	 YoC/Tih3ODiHOvvx8KmWDiabh3L8VJFOHWSQB6wxPAHYkPpEZlTtF7P7yrIT++hO1JRXv
+	 ujvGcWysD2WVHUf1qgmsiHoMtmHDrQa2RsSqi+3eUgVg6g91nEwrhSjeEFCvzHsFl+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
-	b=hgQ+lx6hGneWrt40BFZpwbt+Tq5akECnds7RWucnJHwmjPLwCpSK5Re6U+h/z1nOJC92
-	 6sHZUp4ZbZjTdVzO3hgE1QThkpTwGyOHl/rW9bcDIKtShXceZBPMRqd00VkBjx1Rrz9e2
-	 jpopIF2w1OiVdcuKLsE9msCQ6kx74wE0UX4Q5RVtKXq0fwYFZEJy8xMq5q1fEdy1kDh4F
-	 Wm7owOnINwyEScSbsJnLnZWJDxj5uDsgLY2CpXfy3/4jbKS73t2Jem7IUGxP1EMa0SnT7
-	 cXPRzwSnYxBE6FJRPq5uRUuLGgqlbk5sO7KbFrht0fnEpWlPcT8pmUuzH1Xsoojz/DA==
+	bh=Q7VejzluahB413sTrWWLnYe2BsaXRdEWSjCUH8Ei98M=;
+	b=dBUqu9WRlEIuxziD/0KByjgSmECCGReNDKbqP/IQ+frhy8kjCTlZLGtS1EUxLQli86J4
+	 HRX/ERuVaoddcZY9E5re55Y6PZQC9b7StZjDvunTHkkGKBY2s4hSC/GTrQ9jgoNU3ur08
+	 gcPvz1WDj7sA2XTOn2hRjOvkYyIme6Oe/Dlzu9u7oXiCtoEBEoASBGDn+fb6M1zNIfDum
+	 cz0XBDUXYNqZoeqsg4j2eI24+mFsJYhjdj2z1oKQk2V2Uf39f8M34yWc6idVbB3//SsfK
+	 oK1iYWnwwnLgsG04HxF7Fo1AY/6y9sKoE2dDCWEesjtoB4dtjTxxkrtHcNSbf6sy0Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0b3nraz/";
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nr691y8O;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336FD606A32F
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336FD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5DC606A33E
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B5DC606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0b3nraz/
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so2693886b3a.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nr691y8O
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso2408515b3a.2
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 09:18:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797268719; x=1797873519; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797268738; x=1797873538; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
-        b=0b3nraz/AJ1A6I8g2hlDaGWlcqhD4rIeo+AKThGeHXVGsW2KzjYgSDdXpUxIFSOKDr
-         9NaD6naUPj34a2w2VBoAZACA4gTrpVXXpNiWNLr+if/gZd7z4XTZtR8zcRT1/drAQam6
-         h/zxAdQyusjNAT+H7eAEDrQ6RBuK4D9h9Drt78sqGKZq4nvFqO9U9SLAD+B46GNlVRW0
-         L68vw4Auzjx7xCbrybHUaKxUiMWcUCY70FHEqkGzOIBndmV3EO5opRYZ+ZMB+Z9BmMiP
-         xd9UsRlCnkQh2Jpail1JydyLp88sTF1ZrgY+vLY5NgPKeKKhR1HSiGHa8tMKVo16rlKH
-         ThyQ==
+        bh=Q7VejzluahB413sTrWWLnYe2BsaXRdEWSjCUH8Ei98M=;
+        b=nr691y8O+FmqNCLFnMUDzIftR7j5CfeAtFa5xLpdOHHTZUgyTNd4sbwIU+YLPBFvm4
+         +zt7WGChpSA5Ti7gvVmG2RYsHKF9V2iC3qwQkUB4MKJY8VOD0QgQViNFojOhCugO9gBR
+         RR+g35PBjoW5qu7kAD0AoiS+PiisL6GteCwP7dRMa2LWj1evqlvkade4DOZqR/8Nve5w
+         jYR81xX68f89YkJAVvpTwE4JkraESmMBAvcwFUb4HsDD8ge+ykkr/pUa0fjaUhuFkWQL
+         Yi9jNMXAzZ6+/P5S1ZY3F07yCNBAyxfiif0/keW4X5gBKWnNGhH3LddTFjBY4Btx9kLc
+         ugBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797268719; x=1797873519;
+        d=1e100.net; s=20260707; t=1797268738; x=1797873538;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AR5/Lp5eCVO6aHYUWkBD3932vxwZEQaa51EkEgQa95o=;
-        b=RR9ghdJBLtGQVZKM6+aKX4DMR+ZAe7WCB6M3oFbHO+F6o9IZKaIBZ9BQ4z8YkKLVgl
-         FeZAbEbMHn+jc/2iZme6D9W6NUHAimo6dGMw4c2JiwfPDC+HVvZjcBNFx/fJw/MzAjco
-         WPWjch7rHH5KE9t9D8Endod6yC76Ncvg/N+uXyQIbs3S1Db8+P5izRjvSfR8jWz35Wkd
-         7HjHKGDptz9C6VzEfbIUL3xK0asXN1HdAhHHkzDEwOZIW1h9KkMd/xF2AzReoj/ux/tt
-         wt3jTx5cRyA+WRccoZGVx4Hgwe10o69KMSkWlrlI18fsZkYag12078umGiKjzBES+pm4
-         Pheg==
-X-Forwarded-Encrypted: i=1; AL+hErFlMEMxqy6ntnBpeUmoVjDE6wB7FtqoRMAZqN9zit4VavaKYLbS7AJyDkaIpCbjL4q9OuqxWas=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEareV2r/pXm+aGzUCje9OzJwnB2eepcamxazomRGwFTbpg22ZY
-	UbUAw0tg5yHMyV1F3zHQLklRBcaSe+my3Yxz6ywE3tJCNJkubkwJZBCK
-X-Gm-Gg: AZFdTZedNam0kPPPYjA6eYeVorYq/V2q31djFrVcLkrxZanZy3nCJc58vl10eLbWrSS
-	psMBt8Tcea0m3RHTHixAIZjKz61b/1K2rouA9Pb9Kbo+/vJsJhK3F+lhiZR4nlGAOXUmzet5tw5
-	y4TIv7KWycF9inqjIPLQESRP2D/uFnbGNIRiDkG0UlOt47mV1WRF0K8GZuj6uIEyzebnNzXHs8C
-	oF7tDXSMj00PXWWPB+SCEo7bhLx7Cm3r04AA7XGrjaDFWVCtC57nQRYpBV5VQgnD6hprmjrGAIL
-	7gSQIJzs4GEzXA5IjO8GEk1QqtXWok+w835coAUE2lkIiCmnE5MgROuxyv7b92U01bTyZ/gwsjf
-	GD2k7Zi+hyzv/9yRWoopGYdwhlWOD0Nx4jtqCbjX1Bk+yQDdBj3Zm/kLcSNHop3vt2kRZra+Ez5
-	fGnqR/GbO9KxN2MNrDzGZEXB/rvFlt5agv23FQTochIHypSPhsfEyLx425PzPqkS1rT3K9VmPS+
-	/Ce/ujaYFklOCSfHfPE4rmbumBBE7qyQeOrr1eL4CDhVh3J5cYSlKLd8BiHsMscWT9r8FmP3WPU
-	bJzi55IEjy1eCSBV
-X-Received: by 2002:a05:6a00:2993:b0:8a0:70ff:ab2c with SMTP id d2e1a72fcca58-8e9eb095543mr4702763b3a.57.1797268719426;
-        Mon, 14 Dec 2026 09:18:39 -0800 (PST)
+        bh=Q7VejzluahB413sTrWWLnYe2BsaXRdEWSjCUH8Ei98M=;
+        b=gTiGlWfGfgZg9cHA4gNCxjb/PZZXoYOeYhXmjYv79qQG3ku7f36Xnrg36+ASk2QEBj
+         GbLPXk3LwA0z0T70cms+4L3A7EQcyYXFH1b76PMhDxha1HOt6zu9EKBtxDjaSFb+clKI
+         akvcEFvciwxT4NQba2u5wAhgGfQ6MHxigNQXSDSmXyt7soWkOVUoJrr2A4miPnkNoEk8
+         ELhGLd0r7VQDEcC91hHV3ITa0sfv0M7DY/B27jEqvbYO/Ca8b1u7gXpntGXJjzBJICSd
+         pudu44pxga8cwgwDHTbkfmsx3tFY+639gEGfcAKSWc1FZGAyuEr13IkkSXfCWxUh9ZYh
+         p/mg==
+X-Forwarded-Encrypted: i=1; AL+hErGd6JuHWwcDWXOKNysUJzugZwS/32hE1K/XYbRnjXFhvOLCYiYLYEy9A5ezMICzdNET3OkvZw4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQJ3VT6aDuA+jGdXZ46DuGdWP8ClCDZDgtnh5n9zl3CwnQzXyb
+	QM/2Jn+KoZ/f3U2ZSIaw4dAV1vwN+c7rgUCop32lIyzTNd/eYXudMkPi
+X-Gm-Gg: AZFdTZcBp/LvhT1K9Xl/WgJCbvNNjGYIFN2JP1YY8cmGfnFCuv0jX05l/UOEGdAsoud
+	LffIjUBPRM9cW1hTbDsWlup/h0fuDkAXZve5F8BM4kTomvRhbWSX2HXxIl0fvFLjrles6OqIg1f
+	X4E3hsE/3M21eUhAk4uk/DbHAUakcpiElVBWOVK+BcCChS6BP+gou1IJLTk5Vm+N7dpeBNfKMYl
+	P6SRS/IhizH3tePWkfCAymrdaapUdWVu500tgwc5euoDseqOfSzJhmv+C9+Yxia1fqx+qPzt/EH
+	cKfEw2iDRKZN5/uXnviKuExuBCvtbKTjMGhPEU/6dpJaEaeW3PpdDzAdgoLa8IIXI8Y66hRhBg7
+	j7fxO/Rw1f8zN+aAKD9t0jWypFSX6hfiZlQW7JstJI6xUXkenwy+S0AV7UuPTGh4NLCmTWLB/9J
+	MsJTsWptBqP1ECusszlylbKjEkGmKAt991Ji+Us/sfGwHZ6IL0Ep1ciUMznhaDXNGhY5NJEGxK/
+	WHAz2Dxz5tRhG61Un6IJYJpw63nyN4Q9XV3kku9Uq2WbmRFZ/1k/nBqR6JqNSKTlbO0WgWPHU6h
+	WTiNJgsIvu8qTEc6
+X-Received: by 2002:a05:6a00:8c05:b0:887:1bcc:3c25 with SMTP id d2e1a72fcca58-8e984bdc80bmr6566186b3a.51.1797268738388;
+        Mon, 14 Dec 2026 09:18:58 -0800 (PST)
 Received: from dell ([185.220.238.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448ad753sm4013877b3a.9.2026.12.14.09.18.36
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff157sm4155584b3a.1.2026.12.14.09.18.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 09:18:39 -0800 (PST)
+        Mon, 14 Dec 2026 09:18:58 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>
-Cc: Dawei Feng <dawei.feng@seu.edu.cn>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: kernel-list@raspberrypi.com,
 	bcm-kernel-feedback-list@broadcom.com,
 	linux-media@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: bcm2835-unicam: Fix refcount underflow and double DMA free
-Date: Tue, 15 Dec 2026 01:18:34 +0800
-Message-ID: <20261214171834.68328-1-0xbeac@gmail.com>
+Subject: [PATCH] media: raspberrypi: pisp_be: Avoid double teardown on probe failure
+Date: Tue, 15 Dec 2026 01:18:54 +0800
+Message-ID: <20261214171854.68608-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,85 +103,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-unicam_async_complete() does not take a reference on struct unicam_device,
-yet its unregister error path calls unicam_put(unicam) after
-unicam_unregister_nodes(). Dropping the baseline reference acquired in
-unicam_probe() frees unicam prematurely while the async notifier and
-platform device remain active, causing immediate use-after-free accesses
-in async unbind and unicam_remove():
+When pispbe_init_devices() fails, it already unregisters any created
+nodes and subdev, unregisters the V4L2 device, and calls
+media_device_cleanup() before returning an error.
 
-  BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
-  Read of size 8
+Jumping to disable_devs_err in pispbe_probe() then calls
+pispbe_destroy_devices() on the partially initialized and already cleaned
+up device, locking a destroyed mdev->graph_mutex and calling
+vb2_queue_release() on uninitialized queues:
+
+  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
   Call Trace:
-   __v4l2_async_register_subdev
-   v4l2_async_nf_try_complete
+   mutex_lock
+   media_device_unregister
+   pispbe_destroy_devices
+   pispbe_probe
 
-In addition, both unicam_register_node() on video registration failure and
-unicam_unregister_nodes() call dma_free_coherent() on
-node->dummy_buf_cpu_addr without clearing it to NULL, leading to a second
-free when unicam_unregister_nodes() or unicam_remove() runs:
-
-  DMA-API: device driver tries to free DMA memory it has not allocated
+  KASAN: null-ptr-deref
   Call Trace:
-   check_unmap
-   debug_dma_free_coherent
-   unicam_unregister_nodes
-   unicam_async_complete
+   __wake_up_common
+   __vb2_queue_cancel
+   vb2_core_queue_release
+   pispbe_destroy_devices
+   pispbe_probe
 
-Remove the unbalanced unicam_put(unicam) from unicam_async_complete() and
-reset node->dummy_buf_cpu_addr to NULL whenever it is freed.
+Skip pispbe_destroy_devices() on pispbe_init_devices() failure and jump
+directly to pm_runtime_suspend_err. Also destroy node_lock and
+queue_lock in pispbe_init_devices()'s err_unregister_nodes rollback loop to
+match pispbe_destroy_devices().
 
-An earlier unmerged patch addressed only the dummy buffer double-free;
-this patch retains that fix and also removes the extra unicam_put() on
-the unicam_async_complete() error path.
-
-Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
-Link: https://lore.kernel.org/all/20260515152529.1007540-1-dawei.feng@seu.edu.cn/
+Fixes: 12187bd5d4f8 ("media: raspberrypi: Add support for PiSP BE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Notes:
-  Compile-tested with `make W=1 drivers/media/platform/broadcom/bcm2835-unicam.o`
-  (0 warnings). Reproduced the DMA-API double free and KASAN UAF in
-  QEMU/KASAN using a DT overlay and kprobe failure on unicam-embedded,
-  and verified 10/10 iterations pass cleanly with this fix.
- drivers/media/platform/broadcom/bcm2835-unicam.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+  Compile-tested with `make W=1 drivers/media/platform/raspberrypi/pisp_be/pisp_be.o`
+  (0 warnings). Reproduced the DEBUG_LOCKS_WARN_ON and null-ptr-deref
+  crash in QEMU/KASAN on pispbe-tdn_input registration failure, and
+  verified 10/10 iterations return -EINVAL cleanly with this fix.
+ drivers/media/platform/raspberrypi/pisp_be/pisp_be.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
-index e7c708cdd7f..2832fce0ff5 100644
---- a/drivers/media/platform/broadcom/bcm2835-unicam.c
-+++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
-@@ -2362,6 +2362,7 @@ static int unicam_register_node(struct unicam_device *unicam,
- 	dma_free_coherent(unicam->dev, node->dummy_buf.size,
- 			  node->dummy_buf_cpu_addr,
- 			  node->dummy_buf.dma_addr);
-+	node->dummy_buf_cpu_addr = NULL;
- err_entity_cleanup:
- 	media_entity_cleanup(&vdev->entity);
- err_unicam_put:
-@@ -2381,10 +2382,12 @@ static void unicam_unregister_nodes(struct unicam_device *unicam)
- 			node->registered = false;
- 		}
- 
--		if (node->dummy_buf_cpu_addr)
-+		if (node->dummy_buf_cpu_addr) {
- 			dma_free_coherent(unicam->dev, node->dummy_buf.size,
- 					  node->dummy_buf_cpu_addr,
- 					  node->dummy_buf.dma_addr);
-+			node->dummy_buf_cpu_addr = NULL;
-+		}
+diff --git a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
+index 8fb72302997..e87d55554ee 100644
+--- a/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
++++ b/drivers/media/platform/raspberrypi/pisp_be/pisp_be.c
+@@ -1578,6 +1578,8 @@ static int pispbe_init_devices(struct pispbe_dev *pispbe)
+ 	while (num_regist-- > 0) {
+ 		video_unregister_device(&pispbe->node[num_regist].vfd);
+ 		vb2_queue_release(&pispbe->node[num_regist].queue);
++		mutex_destroy(&pispbe->node[num_regist].node_lock);
++		mutex_destroy(&pispbe->node[num_regist].queue_lock);
  	}
- }
+ 	v4l2_device_unregister_subdev(&pispbe->sd);
+ 	media_entity_cleanup(&pispbe->sd.entity);
+@@ -1739,14 +1741,12 @@ static int pispbe_probe(struct platform_device *pdev)
  
-@@ -2510,7 +2513,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
+ 	ret = pispbe_init_devices(pispbe);
+ 	if (ret)
+-		goto disable_devs_err;
++		goto pm_runtime_suspend_err;
  
- unregister:
- 	unicam_unregister_nodes(unicam);
--	unicam_put(unicam);
+ 	pm_runtime_put_autosuspend(pispbe->dev);
  
- 	return ret;
- }
+ 	return 0;
+ 
+-disable_devs_err:
+-	pispbe_destroy_devices(pispbe);
+ pm_runtime_suspend_err:
+ 	pm_runtime_put(pispbe->dev);
+ pm_runtime_disable_err:
 -- 
 2.53.0
 
