@@ -1,72 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272026;
-	b=Llj7mJSYNNyptNW3fTEUhtbx5rWu8qwWGls4aHx6m5mOG2Fcbe084SNXkTZFRzNUNDT5
-	 7QFtSHoPL/9iOP+qcuhrCE+sUcbiyI72pWzS4W/nZxcRTfxUCssv9FQGHI5vC9ODdjqP8
-	 HfPKq2vp8N1KoKuUb4QPHpoHnOOL0/K7ERXsQYn6Orla1HtIIW7Xjm2EMLklN904qMiSP
-	 PVX2OpilJhkAXwpujg7GI/f9f2hD+HDeXjpS/8mc1hirle77z2+mRBtHcIimkjP9ld3W+
-	 Dxkvne4uhxls21ucPAgfdn33f1rfXLlu6x3n7/A26oxepsLqQ0npnAm/cY/x7H7L+yw==
+	t=1797272118;
+	b=p26mSkgBqVeeuEVtxfwJn6FO+cKGb62FKZF1K6un71d7aUnSFNWozr9pPpDtEEbGwOzo
+	 Rx2ZIc83kC9qjlnM802lQbfLtKf2AOaJ2Ez7Nj8MWRuLsztVV4r7ffD7GR3cLmSgudU/7
+	 e+sp3l0E7dW2i0nnLmK8Mak3NuHp49VwzeyohOIDXpr6hYpFF49F75uDswp6bBUH9xD/R
+	 R8DbQMEycYV0xwQg/NbhAJLaGIQQqTxJC3NBLKdd2UIPw280Wq8Ed+4N9ILlTEEkwcX0R
+	 I9A8DDK+sbRxwSyYJz0UQPyZbSehUy/eDeCPTkJKOAm+t61YwIhQ+TBqoLgrSo/IoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272026;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-	b=en9jYQTTjpH6kV9d/cRCPqGgf+YPdso234HBSf+NZJJQcJahC7VvlhbThTUNIlGg/UhO
-	 6UmKeRmU8BaD/GvK63StreWXyc76wyhzXcMVQA75bgkyXLnDjeiWLRv8n+JvZBY3YMVVg
-	 EmdCAf7DzIP2sBX4TJvmOHcq/XbMOUvD4082HjKF9feUvkA6l/F9O8r5q2sQsdEFQZxcg
-	 uPOVHjH+0XamOKXw7qcbLVfg3rQ9fYU0z8DMbOgdIj8XkPqsIbjcrHggL1HFwrTvnxvLw
-	 Q/DmEQveBWDhk2RbvPSsWhmHUh1cb6ZSTKsGepeXLlBg4SZXvUwmbHuVYmDfBm2KO4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272118;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=YRN0XKTeHCef7o1Ea9VZZsyw0HU7Rakd9sbIVaMouGU=;
+	b=pJj/wAGwJUCe671G7fM0KShEQqvXL8putU8vcgeVgyHs78FdD3xcYOzM/puch8E++KSo
+	 CA/8fxhpDVBmGw0t+g7lz66u6ZU/TY1u4wf/fx2rsUPRtH+ZXXzSIC34g+hHxOuJUE6aD
+	 hDTJm3ajFKlIoBbDDrq4gmlcI+ARK7rRlfr+WBslsZVXNiVdDrqcyrzgWSlsJBw0QY9SL
+	 qBI2RYFb+dpg+5WUy7QvYukvC4hGKMxU3JfZPXYFQqfmp/bF7ZAPr0Z3diKIsyW6D01AD
+	 J2+MafJ+NLD63GwPeGXEb+mariI0t/tBfrNcpF1RMruz8zh8RhAohQaFffnIm9xTFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bdyl0vhw;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F90E606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F90E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41BC606A31D
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AB8YjGMA
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4dab94dc3e7so4316778b6e.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:13:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797272025; x=1797876825; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-        b=AB8YjGMAgubrwd/9h7p1gDeA6VCQFUO6BNWESiGFBIikSrKRFKb3f2iTNUSbjcddTT
-         4HRCvpE06KJIkkF9ZegAPGqoVNeq753xu1lMlozmMOkuurZfODgocQ5yDWZOUnzWlbJP
-         TtO6VQByxFAUegN1pvCzHb+oUB2ZbN9wn42J8KmP3F3pAx8JBdpyIbg+npty7A6WdJfA
-         DlUfUjGoIbJ4iyTF+CO0yRukjZrDUnHFuXX2GNL/waVyIXsNNPZ5+h6aLNNhb6sJHF4O
-         vr+CUCsJ/0g+zrwvWdtpzneKqcKYGQ3U5Aduy9XMT8n76MRcQNTRDFwnicvw+s4vRLv+
-         WmfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272025; x=1797876825;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FhoyDF8kFmk2fjG8LoRCyGRIAr1dXgd8gIXESoHtSpY=;
-        b=Vq0DdKvj5DGs7XMSk3oXj2Vm5tzmLF2Q88WYld3lU0d/OeNodagBaea3fWJZHL0hHF
-         Tqk6Ec3Iw37tSI2eog8avOF60q1RcOkZcYRGjmTFaVPTdtnvFOqxIs85EFE4+dPsHqll
-         uN2u8mJqQYM8CbL6HJ3SziuJiJXE6GRh8k67J+D0vN0Nqe2GFTM5ljqRMaeKnT0sRUdB
-         n+19VZjZ/X+cqLsr8CVHei1uL0hjEtUU1T5W69VExA2I+TPbQD6+FQJo9lgXdvzzePK/
-         i4qRsqSwStgVoRnZUu/f0xbBhbudIyQiBOJlb4pEtKuPRcu760P3f3v9owrAxIxPBK+7
-         HgtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEvWojfIne5m1yMIDAiFD2Gw3XpBRlj1HoAkICn9OHGUD4P2hp/30Vv04dOcrfMzGnSYXI+nPk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SzKmRsEfiWgAgWP3dRz9WOFw9k53ty+4XIOqpbFkpmE/rjBB3
-	zGmmevcnV3EACUrqSHcKtjQngXWxBYBuCnUZnyioc0LQP6E66YWmaynADoQlPGujG7AGrAcyPQW
-	aqkvPL8Dznw==
-X-Received: from oicul2-n2.prod.google.com ([2002:a05:6809:682:20b0:4f7:c2e1:73f2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c1b9:b0:576:1161:cfeb
- with SMTP id 5614622812f47-57fedd1e135mr8394591b6e.66.1797272024888; Mon, 14
- Dec 2026 10:13:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:13:42 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bdyl0vhw
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9foV1287212
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:15:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=YRN0XKTeHCef7o1Ea9VZZsyw0HU7Rakd9sbIV
+	aMouGU=; b=bdyl0vhw9zX6d5qGfC3W+vqmQK/onsrD9zvb1qGEOdEOQu4GljVX5
+	Lo3q8MqrVOdRupVj75DxngacB3xLWDXP8McSdOsUFgsKNtWI8FmEFlD2NL8qElw8
+	AnTErDvMGcKPXgK6jvX/Affq+t72wToCDKAn8f7FNCk/V1R3ZRMqSuNhue7aVES2
+	iAmyYq3ICfKGQHylZt7Qzep0+TRZ0HqguvEFSr4Zvo4wvZm+oKQaE8uoCjBi1gbx
+	Bey0XwFTPWfXrwbHDkTeC+X8CosT4PgnmSRG1DKtWhtxBzKHyW6Cg6tZv0PpRtw2
+	L81y4XK9bz5pQy8gCu7mOCFIDSll9qNQQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6ekjeb1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 10:15:17 -0800 (PST)
+Received: from twshared98031.17.frc2.facebook.com (2620:10d:c0a8:fe::f072) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 18:15:15 +0000
+X-ThriftRelayHost: devbig197.nha3.facebook.com
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id 73DEB30AC43DD; Mon, 14 Dec 2026 09:52:00 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+CC: <linux-nvme@lists.infradead.org>, <hch@lst.de>, <mkp@kernel.org>,
+        <joshi.k@samsung.com>, <anuj20.g@samsung.com>,
+        Keith Busch
+	<kbusch@kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH 03/11] nvme-pci: fall back to the DMA iterator for a multi-vector MPTR payload
+Date: Mon, 14 Dec 2026 09:51:44 -0800
+Message-ID: <20261214175152.2978421-4-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261214175152.2978421-1-kbusch@meta.com>
+References: <20261214175152.2978421-1-kbusch@meta.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,57 +80,67 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181342.532912-1-irogers@google.com>
-Subject: [PATCH] scsi: bfa: Fix FDMI BIOS version attribute length calculation
-From: Ian Rogers <irogers@google.com>
-To: Anil Gurumurthy <anil.gurumurthy@qlogic.com>, 
-	Sudarsana Kalluru <sudarsana.kalluru@qlogic.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX8gPcw/judPpQ
+ x/YGq+QlxB0GS3Onrkprk2Wy5DrH1BEWBrL0Ds93eoE3TwUP0/kccoRJDR2WGGy6TXNB0s6TmdV
+ 2hJ24s4uZaXiCJ5HsHmPBvo4z98fxyc=
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b203235 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=crHB47gyY4rKiduisYu9:22 a=VwQbUJbxAAAA:8 a=JgwBFJ4kb2DjPBQR328A:9
+X-Proofpoint-GUID: 54amHt84kvOuRZJ0Ti3fhmUU3QTCzi44
+X-Proofpoint-ORIG-GUID: 54amHt84kvOuRZJ0Ti3fhmUU3QTCzi44
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX++NhtVYF6Q5G
+ E3CPAtuOQ3IP2qD/am5JHGv9c36LUcrEq+xINprDjr+0P1PZXruiTSIKFRJ5wZVihpSBNOgNyuv
+ JIPTIwfZwArQWgsKhDfSawx5oCY+E/OPduQcQNAmgkHbf5IhmvdrJmmxDb5gIj3HjHafcREjb5h
+ XC9nCGUDn9nlFFIxOCXCQwHUPSauz70n8mrKOVW4aOy9q2IRY8EEWN+KIyem5Ve1tnzTippro9k
+ VML6nh5RdmpdxW2kk7yj0JI+BaOy5rZNi/kcUMYIGlceVgHidUIj35gBden6cz7ePewyAdPtJJZ
+ KnrOTiFK7udchTp+TDvoFzoO0bS+rAOiK9afPuy6ToYvGwKFSeZxviiEkUlGFpLDg/2SAUgg4gr
+ ONyYFghiYoMzMaNFo5rFSt2pCzrhhgvdGxw6i4jFPOp6WjNxlltru0mpl0tm7inSKDmr5Qjk9hy
+ 4LhOMLl1AOqYQPFISlA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-In bfa_fcs_lport_fdmi_build_rhba_pyld(), the `FDMI_HBA_ATTRIB_BIOS_VER`
-block computes `templen = fc_roundup(attr->len, sizeof(u32));` before
-`attr->len` has been assigned (the buffer is zero-initialized, so
-`attr->len` is 0). As a result, `templen` is overwritten with 0,
-encoding `attr->len` as 4 instead of 68 and under-counting the returned
-RHBA payload length by 64 bytes.
+From: Keith Busch <kbusch@kernel.org>
 
-Pass `templen` rather than `attr->len` to fc_roundup(), matching all the
-other FDMI attribute blocks in the same function.
+The single metadata pointer fast path maps only the first integrity
+vector, but a single integrity segment can span several physically
+contiguous vectors, or several bios in a request recounted for a stacked
+queue. The controller then transfers metadata beyond the DMA mapping.
+Use the coalescing DMA iterator whenever the first vector doesn't cover
+the command's metadata.
 
-Fixes: d7cbc3044f2b ("[SCSI] bfa: FDMI enhancements")
+Fixes: 3d8b5a22d4043 ("block: add support to pass user meta buffer")
+Fixes: 2c6e6a18a37b9 ("block: recompute nr_integrity_segments in blk_inse=
+rt_cloned_request")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 ---
-Found by code inspection while auditing GCC 15.2 -Warray-bounds=2 on
-bfa_fcs_lport.c; Gemini helped audit the function and draft the patch.
+ drivers/nvme/host/pci.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
-calling bfa_fcs_lport_fdmi_build_rhba_pyld() with retry_cnt=0: before
-the patch, FDMI_HBA_ATTRIB_BIOS_VER encoded attr->len=4 (64 bytes
-truncated); after the patch, it encodes attr->len=68 cleanly.
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 72c95342afeb1..f4a6c6105ae29 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -1602,7 +1602,10 @@ static blk_status_t nvme_pci_setup_meta_mptr(struc=
+t request *req)
+ 	struct nvme_queue *nvmeq =3D req->mq_hctx->driver_data;
+ 	struct bio_vec bv =3D rq_integrity_vec(req);
+=20
+-	if (is_pci_p2pdma_page(bv.bv_page))
++	/* the payload may span multiple vectors or bios */
++	if (is_pci_p2pdma_page(bv.bv_page) ||
++	    bv.bv_len < bio_integrity_bytes(&req->q->limits.integrity,
++					    blk_rq_sectors(req)))
+ 		return nvme_pci_setup_meta_iter(req);
+=20
+ 	iod->meta_dma =3D dma_map_bvec(nvmeq->dev->dev, &bv, rq_dma_dir(req), 0=
+);
+--=20
+2.52.1
 
- drivers/scsi/bfa/bfa_fcs_lport.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/bfa/bfa_fcs_lport.c b/drivers/scsi/bfa/bfa_fcs_lport.c
-index 8c9d423129c0..21f04bf3d537 100644
---- a/drivers/scsi/bfa/bfa_fcs_lport.c
-+++ b/drivers/scsi/bfa/bfa_fcs_lport.c
-@@ -2093,7 +2093,7 @@ bfa_fcs_lport_fdmi_build_rhba_pyld(struct bfa_fcs_lport_fdmi_s *fdmi, u8 *pyld)
- 		attr->type = cpu_to_be16(FDMI_HBA_ATTRIB_BIOS_VER);
- 		templen = sizeof(fcs_hba_attr->bios_ver);
- 		memcpy(attr->value, &fcs_hba_attr->bios_ver, templen);
--		templen = fc_roundup(attr->len, sizeof(u32));
-+		templen = fc_roundup(templen, sizeof(u32));
- 		curr_ptr += sizeof(attr->type) + sizeof(templen) + templen;
- 		len += templen;
- 		count++;
--- 
-2.56.1.987.g2ec0ab4260-goog
 
