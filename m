@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239280;
-	b=AiREdgcRC0ldoSO506gSlYlc839ur2VqgIS+rjFoYg7JsxrXtt9NokxpaxC+/o6RbqYu
-	 nhkSV7cmjcIXod+EJr3AYwhX9hVAMDhPZe9Q0zTjq7xKpD70a9fbYtnxcp0pMnazQk8V7
-	 LnSIk28t0MB6sIPTuz0n1wcBkWkQ1YnJobBeL5DsVGi6+7ZkAc3gO6Yp8EQyiF7sZb15g
-	 WAHN++socNQUUeteENwM6dHCaBDYGY7KZnIqT07rQ84Fxr5c6zaQlUkoTpXVZ3250/1TU
-	 CVlI6Z7fmoEQsu+3v3MzrQYQHNJrgEfE5jAoMPKUMPiWgJnMnqkDa0RUid2HKDQmzgA==
+	b=hVd8C997s2Cw6sxiAXQL3QuM8fC/espJyvpG/Uv3ZASElG5rn/Lh1RuSsT0VBJNz9RN/
+	 SZvcV7dUoBUEYsXcR8WxYetpf+D1MFebOaWC43vfhFaGJfoGDecxPdhnGDyl4gyD5aWR+
+	 ooh8D07hm7CN6G7kvtwC51NO2CFYS4Eq5cLATrAvWOKcc9ZE0W5/Z0MFY6BwQxxaMNoiE
+	 4o/MJCKJd3e9IxO/HYwvT77uZGKklI8x8H7GNitwVSy3b0ynQHvZ9IxWbgcuqaAoP/1Vh
+	 z7p2Z3yZI1krmw0FTJvfOVIss990Q7le33987yqie7BFkPklBBtqbFAF/RHzF4IZr8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uNXzcbXU4pBHVSh4SX+6Lb3FBfaZpMFxPtPYh3L/qvA=;
-	b=Rvl2zDdLDxhMO/CNI/QaqTjKJNtkBoFpv60Yt6TDwv7XXQ9hgEQ71wbiTFjIG6l/ViCJ
-	 2TGaaeKnoGcNjEeYXguZCBobEZh7Numc2zC2gRCC6AkShP+ZPd3z3NwxR7R55YK9di475
-	 rUW9x+urC9QmQRNmsVFnAy1AoLpLwFCYxa74UTughhntjVykNfkKgFMOdaRjjWk9XKQrI
-	 Ea1dRHK/jEmb9ictsy7wKNw0ffl1DUfREd4ty5QG87fZp1ulxJF8ypG3BJsBh06S41pqv
-	 2tzVU8qKxB/3E67REIpD2KUaUpmwdH4wB30OeCbMghlb4/MJbMsZEAeKGXyEPBbEMZg==
+	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
+	b=YCDf305sx+1wGJC70GVLhLeU0sCByscwE1PeJj8vcv3dKL/pNN6a49+ybNAUF5lFEEhR
+	 bn8wBhzVmP/mpLsS0LIP8ZkB+vl2JEu0IAcwGJW66eHUKJRMZvgLs57ezrE4mu9pJIPdo
+	 OuQaumReg5zDsl87QW3nSWllt7VQ6YC99poTPVw22YS0QmitcinWoJOZ5DxNuQQu9dUe8
+	 h95CbsbAegwsCZr7gB0XMhMnOdnHi4rQ0u1bBpAkT1AQI4rBAUgPPbTMRcF3YkhH5BKqa
+	 EAwM+Qi5lc4QSI7dCRkWjYiv91Ic+XJgs1Uoc+3+BRfAuEKdn5VVQSAmglxmMVoDaSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EeaTdu/b";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE88B606F0E9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE829606F0E7;
 	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EeaTdu/b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66131F01579;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF551F01808;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239279;
-	bh=uNXzcbXU4pBHVSh4SX+6Lb3FBfaZpMFxPtPYh3L/qvA=;
+	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EeaTdu/bI3ZrmLB+kB2JiVxIrCG5jvf/EJ904MlC4v86q9wSUMe785H2f0WO+kTM2
-	 oj1rPYSTq3UoeCxILcm362AjPDUtO6qvKS9gfBCChuEjjRBezUlkdiisDG3PS1EMQT
-	 XAAvxROYgaWkuQT8zIY+vHfyGYjedeDR2zBUvW4Y4H33p0NL0h5xQOpYg7RaIdv9x4
-	 jW5+gWELX4pQ+A9eTAVoc8y5XvvDNSbvEJ8Ah5pusNOhDE9+UJG3XUYRYoHzNFejtt
-	 WMmbKxBHFnUys3mmiblHLoUQ3P0tcX3oUkRm7ie2cBN60W6tFU8QDlbtNaXfkxfah6
-	 jrd+L9HFD9Ptg==
+	b=nbLjTdBUDUhnKrkx7cT1YwCXgotcjgKUG+F8spRtrdh9O74B94Ux0CV5wnLcW3PCT
+	 siaycAHvgEfZE1M70u7q8N4J1okSd2O/64kaWv3GZtxp8kUEcIZhLA9dBRCOA/n0cr
+	 brRdENYZHWMzEt/rR43ySI/GEIZohJWEuxABht/0or/ojGH7VX11nfQ0oqjwxWYsAB
+	 w16jJl4Ka5Q7fN2fDEaYMDlKoILi2yUXLCw9VSUdu3EQBsRWpR+tAQPeYOMw128KiJ
+	 R/5EQ1JILBmyXBGo3XEUWGml0kH0RmPnDgTfhw2LBnvKzUTOXb4TPtNK2gtXFutYej
+	 NktzwsUhw50zA==
 Date: Mon, 14 Dec 2026 10:07:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: adouglas@cadence.com, bhelgaas@google.com, 18255117159@163.com, 
-	a-garg7@ti.com, linux-pci@vger.kernel.org, kwilczynski@kernel.org, 
-	mani@kernel.org, linux-kernel@vger.kernel.org, kishon@kernel.org, robh@kernel.org, 
-	stable@vger.kernel.org, kees+treewide@kernel.org, lpieralisi@kernel.org
-Subject: Re: [PATCH v2] PCI: cadence: Allocate ep->epf before publishing the
- EPC device
-Message-ID: <20261214-straight-affable-lemming-dbb5be@quoll>
-References: <20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b139-v2-v2-1-e2a51222052c@stu.pku.edu.cn>
+Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
+	Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: mv_xor_v2: fix NULL tasklet on early interrupt
+Message-ID: <20261214-striped-paper-lemming-2c8de6@quoll>
+References: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,77 +58,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212-b139-v2-v2-1-e2a51222052c@stu.pku.edu.cn>
+In-Reply-To: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 21:53:40 +0800, Yuanfu Xie wrote:
-> cdns_pcie_ep_setup() publishes the EPC device, together with its
-> configfs group, to userspace in devm_pci_epc_create(), and only then
-> reads "max-functions" and allocates ep->epf, the array that the
-> epc_ops callbacks index by function number. Once epc->max_functions
-> is set, a concurrent pci_epc_set_bar() call passes the func_no check
-> in pci_epc_function_is_valid() and reaches cdns_pcie_ep_set_bar()
-> while ep->epf is still NULL; the callback takes &ep->epf[fn] and
-> writes epf->epf_bar[bar], dereferencing address 8 (the offset of
-> epf_bar in struct cdns_pcie_epf).
+On Sat, 12 Dec 2026 03:22:47 +0800, Yuanfu Xie wrote:
+> mv_xor_v2_probe() requests the interrupt at drivers/dma/mv_xor_v2.c:757
+> and only then sets up the tasklet the handler schedules at :763.
+> devm_request_irq() activates and starts the MSI line, so the handler can
+> run on another CPU as soon as the call returns, while irq_tasklet is
+> still all zeroes from the devm_kzalloc_obj() at :724.  Nothing in the
+> driver quiesces the engine before that point.
 > 
-> The trace below was taken on 7.3.0 (QEMU x86_64, KASAN + LOCKDEP)
-> with the unmodified driver, while a concurrent pci_epc_set_bar()
-> reached cdns_pcie_ep_set_bar() during the window:
+> mv_xor_v2_interrupt_handler() reads DESQ_DONE and calls
+> tasklet_schedule() at :294 when the engine reports pending descriptors;
+> it consults no software state.  A zeroed tasklet passes both the
+> TASKLET_STATE_SCHED test in tasklet_schedule() and the count test in
+> tasklet_action_common(), whose use_callback is also false, so the
+> softirq calls the NULL func pointer and faults on instruction fetch.
+> The fault happens in interrupt context, so the kernel panics with
+> "Fatal exception in interrupt".
 > 
->     BUG: KASAN: null-ptr-deref in cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
->     Write of size 8 at addr ...
->     CPU: 1 UID: 0 PID: 82 Comm: insmod Tainted: G        W  O        7.3.0 #1 PREEMPT(lazy)
+> Request the IRQ after the tasklet, the descriptor rings, the lock, the
+> free list and the channel have been set up, right before the engine's
+> interrupt messaging and descriptor queue are enabled.  A failed
+> devm_request_irq() now takes the free_hw_desq path, which frees the
+> coherent descriptor ring and then falls through to free the MSI
+> interrupts; the tasklet has not been scheduled at that point.
 > 
->     Call Trace:
->      <TASK>
->      cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
->      pci_epc_set_bar+0x19b/0x210 [pci_epc_core_mod]
->      cdns_trigger_init+0x114/0xff0 [trigger_r1]
->      do_one_initcall+0xbb/0x3c0
->      do_init_module+0x18f/0x490
->      load_module+0x32dc/0x34e0
->      init_module_from_file+0x15d/0x180
->      </TASK>
-> 
->     BUG: kernel NULL pointer dereference, address ...
->     RIP: 0010:cdns_pcie_ep_set_bar+0x1b8/0x2b0 [pcie_cadence_ep_mod]
-> 
-> Move the "max-functions" read and the ep->epf allocation ahead of
-> devm_pci_epc_create(), and store epc->max_functions together with
-> epc_set_drvdata() under epc->lock. Every epc_ops callback runs under
-> that lock, so a concurrent pci_epc_set_bar() that passes the
-> lockless func_no check in pci_epc_function_is_valid() either blocks
-> until both stores are visible or acquires the lock after them, and
-> never calls into cdns_pcie_ep_set_bar() ahead of epc_set_drvdata().
-> The allocation depends only on the device node and the element size,
-> and the new -ENOMEM exit happens before any device is added, so devm
-> cleanup is unchanged.
-> 
-> Fixes: 3ef5d16f50f8 ("PCI: cadence: Add MSI-X support to Endpoint driver")
+> Fixes: 19a340b1a820 ("dmaengine: mv_xor_v2: new driver")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
-> Changes in v2:
-> - Do the epc_set_drvdata() and max_functions stores under epc->lock, so a
->   pci_epc_set_bar() that passes the lockless function check either blocks
->   until setup completes or fails validation with -EINVAL.
-> - Add the linux/mutex.h include, now used directly.
+>  drivers/dma/mv_xor_v2.c | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
 > 
-> Link to v1: https://lore.kernel.org/r/20261212074209.3139790-1-yuanfuxie@stu.pku.edu.cn
+> Tested on a v7.3 kernel with KASAN and lockdep, using the driver built
+> from an unmodified v7.3 source as an out-of-tree module (CONFIG_MV_XOR_V2
+> is bool and depends on ARM64) on an x86_64 QEMU guest.  A fake MSI parent
+> domain and a platform device named mv_xor_v2 were used to reach probe();
+> its two register windows are pages of reserved RAM, and the test module
+> preset DESQ_DONE to pending = 1 before probe() ran.  A kretprobe held
+> the probe thread for 3 s right after devm_request_threaded_irq()
+> returned and an irq_work injected the interrupt in that window:
 > 
-> Testing: v1 was tested on the shared 7.3 forensic kernel (7.3 tree,
-> x86_64 QEMU, KASAN + LOCKDEP) with the 7.3-baseline form of the change,
-> using a 3000 ms kprobe delay at the ep->epf allocation: with the
-> unmodified driver a trigger calling pci_epc_set_bar(fn=0, BAR_0, 4K) on
-> the published EPC hit the null-ptr-deref in 3/3 runs; with the fix the
-> same trigger completed set_bar successfully in 2/2 runs with no
-> BUG/Oops/WARNING. v2 compile-tested with default and W=1; v2 runtime negative control was not rerun.
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <IRQ>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0xf8/0x570
+>   __irq_exit_rcu+0xf3/0x150
+>   irq_exit_rcu+0xe/0x20
+>   sysvec_irq_work+0x70/0x80
+>   </IRQ>
+>  Kernel panic - not syncing: Fatal exception in interrupt
+> 
+> This reproduced in 3/3 runs on the unmodified driver.  With this patch
+> applied the same test completed all 60 injections in 1/1 run, the driver
+> bound and probe finished, and the guest shut down cleanly.  The patched
+> driver builds with no new warnings with W=1 and with the default options.
+> The patch applies to master b3b75d4f18c4 and checkpatch --strict is
+> clean; it was not booted on that tree.
 > 
 > A reproducer is available privately on request.
-> ---
->  drivers/pci/controller/cadence/pcie-cadence-ep.c | 19 ++++++++++++-------
->  1 file changed, 12 insertions(+), 7 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
