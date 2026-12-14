@@ -1,78 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266042;
-	b=38Cih5V+WWx+1ss+V15LzZ0k/7O5sp9koJbCxk+l2rnAXSUNj9ALXaAHrLp78dj0ud9G
-	 jci2rnfjG2kHE6cDkyljLHCsD/E1/115HoT6rERh1NwkNJUZGSKTwKcKVAVjus244nmUs
-	 z6DDrqTNChp2eAw17RAsmwakb3ArsFJEMlhJL1fVm8b0BPk0hFs+dzCZ6sMDnqthffR8B
-	 8Qc/MkoqY8CtS2s2mo/iflxWiJhqRIRfd/p+6xQN5tF63hbZJLBB6RMwNgp03HGUtScRJ
-	 FlL0X5CtxjNWdvFKg6L2wVm6pfnvCi52WhGZoGqNfPBwrJDyxvrYmMRaNkHM8M0Qufw==
+	t=1797266163;
+	b=aQFMU1ebYN8CiGYp3IGJEkz2VrIrZLDKZOo6AIu/1VayvDdIeQSwE8HGwMxycbX7KvT1
+	 LXEVlL7ArnvRJJs3xCPz9rOUTWX9U7xvtLfes9YjiMfWcFWhA1WZeT1QiJJBS4EM2CMlZ
+	 zVydzTJXWZltDx3JRlHNm2hvN9G3A94gj9swPRWmCyekUSWuniKE3l9mf0yEOC0XHJW1z
+	 vZWooPjL+X9Dv3Es6cN/UgVjjVMAkiuS8anLk2APnGb6//Al+zHlpvzDI2c5IvAlUT953
+	 HcOJdQHqERCHpiFOY4yWBuukgDeVkl38GUmyaje0/b1QIJU+PFYmKFNbp0StBO1ANCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266042;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=KtEexPAgY6ovF1tV2CjEHIdwznCh9RlmH52WQ5c6GIw=;
-	b=Q/rr6NZHU+CscdcM+B6xohwJAZwcFDAyeKdlSIE5gen4og+tcLylqS093jSLV9jlOUeR
-	 /O5rQ40hwf4LVDcZfJwRpJgwuVKNXRQGbmbKGSDoAmwXsL+rFwl34tyQzdzyIlxA8tRq1
-	 ZYc+Vofi4OGFQKTe5sS9O4x9Od6RvROESlVUgSALA8xyEUlWCTUNGgxWOOsl+vc80NkSG
-	 tv004w1csiKdDKCD7aGnYyibmO6wgzr5qWwK3xQSKrG85JfKJgk9cnYEXpmewEJOY1qHP
-	 1Kdl1AFoF/csekNpS3sCqRmnRmwglkIa2u5Litc97wTdVR4GjKjMtGTBpZruxUXmYpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266163;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=heU4TkNjZg+kKgtXD5R13OfaZi5pNEZpFivqooIcr9s=;
+	b=x8G6/JTI3uRK5UoWdU19BH4Gf4iPJK7fyfqv+yHik6QJZ6IzLV7jixlN9Jka9Wd5ep0H
+	 t1gr4JOv+SCtW3lYVrtDJTM60sVyoGY7Ywe4G24i8AFS0JeON9YpCBFtsxupxkPUawDOV
+	 K+O2eBoFN/eIvf1stCWQseGeCxcdX1sPJuPJUmLjdY4aEHc72Vlx6fxFZMVzJD6kDSvcg
+	 NHmV/rHG/RSo5U89c5RmgwO24OV9OmV5xkqROrjN42D/0wXVyY5Xv0oPRpiQbWDeOFgsp
+	 1v7B2M6iFhr95WN1DbNpsmpnZx88qtFwiyajVJuwp+r8yUa2Sl4tA3z2OUuzS2E2X2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FjWlIQ2H;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dk+mGLsK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19E7606A329
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 16:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E19E7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805D7606A334;
+	Mon, 14 Dec 2026 16:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FjWlIQ2H
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BEGA9lN938896
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:34:00 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=KtEexPAgY6ovF1tV2CjEHIdwznCh9RlmH52WQ
-	5c6GIw=; b=FjWlIQ2HaiHhMGPV0FXWw34UIULwvWPCKGzdqCMmnZEOss/uhRDuX
-	uB8Buq0NQvajTzVt1lQXd2xlq2eZ4IdulP4lWnxdTLay9/zoWggqoilpi8HS1LNT
-	xzndCPT97bHw8cPKZDId3Z+pURR6187csLmvcvcV3QzLj7pB7ZLnz1ClytinD1Qf
-	WvYmZCYoFx8Ki0ootWfr4Jqt86yy9NySvKOK9kJSKBP3dK7qOYsj5GNUxOWaz3oT
-	xJmxofAM1fDYWQylgRu/KlS9askCXe0jgzUZiyODF5SHndLMm6WQG704bhna3I2T
-	shHDpUoGm4N+JJSWDVhVVbn2lsaS/Vu0g==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jjd3ajndh-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 14 Dec 2026 08:34:00 -0800 (PST)
-Received: from twshared98031.17.frc2.facebook.com (2620:10d:c0a8:1b::30) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:34:00 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 9AF7130AA4AA2;
-	Mon, 14 Dec 2026 08:33:46 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <linux-nvme@lists.infradead.org>,
-        jingtao.liang
-	<jingtao.liang@easystack.cn>
-CC: <hch@lst.de>, <sagi@grimberg.me>, <kch@nvidia.com>,
-        <stable@vger.kernel.org>
-In-Reply-To: <20261211081148.1726460-1-jingtao.liang@easystack.cn>
-References: <20261211081148.1726460-1-jingtao.liang@easystack.cn>
-Subject: Re: [PATCH] nvmet-rdma: avoid use-after-free in discovery address
- lookup
-Message-ID: <179726602663.2108814.875231213658152918.b4-ty@meta.com>
-Date: Mon, 14 Dec 2026 08:33:46 -0800
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dk+mGLsK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00471F0156A;
+	Mon, 14 Dec 2026 16:36:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797266163;
+	bh=heU4TkNjZg+kKgtXD5R13OfaZi5pNEZpFivqooIcr9s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dk+mGLsK6ZsKl6qGX76bPDsWaUQKw70kApC2N22BtWTbYgn6g3Iwb9j8ig/1Y7MOW
+	 8Y9CyrP/VxJBA9KkujLUrcH3dvk/L8vp9bfEblLUFbmRCME2q3HpRO+WRlc0cTwYnD
+	 so+qMHPw39kqDBStj4h8YENKe7MlaQI6kk5NarnY=
+Date: Mon, 14 Dec 2026 17:31:22 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Hugo Villeneuve <hugo@hugovil.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] serial: max310x: transmit path fixes
+Message-ID: <2026121408-reggae-cruelty-7b91@gregkh>
+References: <20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com>
+ <1b948244-06be-43a9-af5a-aa53ec0f5c71@vaisala.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,49 +55,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfXyaTvaWI8pJor
- R5Hnvq0IqLc52tqwbaUDO/C1lbK5v5zW40akiR5BELj5MK29kIKG6mHHEJ11y6pWDQgDG8y1Atf
- 4oNDu0oYrXLdy4Z/aLOZUlUQtPHTeqomNVWYTSCdDt7hFxxPEcd3Eq9WFEWktlrUEV7CRCZNIk2
- B0z/rn8H/lmORlYNqjDWb411NFybXcQLpOsyzcNDBbPR5+I+Qv/OjfcF0T06xXk7Z9ChigzF4Ci
- DNEi6GlmoKEGbM1JCqTd5GrGwBIquEsDIuULe3IpMv5hX0MFn+9si5zP+qbjTq/rnUKE1pUehbl
- /humMjaBs2YoW4hBqg9eZmAF2x/rouHBuSj9VTpVkNXClIACgp4qiD0YPXQJClgUNwsJ1m4qAta
- NKl3YQ1L67bKDZE6CBLq47YZSJrXlX7FJXY5UHES9nbuFY181YOZ5x91Z1pNSGWJgqzyvyA4/e6
- acnR01B0J59IoQNv2hA==
-X-Authority-Analysis: v=2.4 cv=DL8acCNb c=1 sm=1 tr=0 ts=6b201a78 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22
- a=VwQbUJbxAAAA:8 a=PH407EuKhPcQsCQTZAcA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-GUID: RIY4oYdNEqb3gPCcnsPaKp0jjoSJ-4su
-X-Proofpoint-ORIG-GUID: RIY4oYdNEqb3gPCcnsPaKp0jjoSJ-4su
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX9XKPHRYiEM3B
- ZOZ+qGInDNb+42wCqMNQIQLteM1tDbEkD0sTixPH1wI1O71MOwKYja+eXb0gzbxUX8Ai2NsdagO
- BWGUZsB88mIS/J8KIhUbXPGwJHqW3x4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1b948244-06be-43a9-af5a-aa53ec0f5c71@vaisala.com>
 
-On Fri, 11 Dec 2026 16:11:48 +0800, jingtao.liang wrote:
-> Removing a listening RDMA port disconnects its queues asynchronously and
-> frees the transport-private port without waiting for outstanding
-> requests. A Discovery Get Log Page request can still be executing on one
-> of those queues after nport->priv has been freed.
+On Mon, Dec 14, 2026 at 08:34:17AM +0200, Tapio Reijonen wrote:
+> Hi Greg, Jiri,
 > 
-> nvmet_rdma_disc_port_addr() dereferences that private port and its
-> listening CM ID to check whether the listener uses a wildcard address.
-> This can access freed memory or a cleared CM ID while building the
-> discovery log.
+> A gentle ping on this series of four max310x transmit path fixes:
 > 
-> [...]
+>   1/4 stops the transmit work from advancing the TX fifo past a
+>       flush, after which tcdrain() never returns. Cc stable.
+>   2/4 to 4/4 fix 33632215e1bb ("serial: max310x: drive RTS in
+>       software when hardware delays are too short"), which is new
+>       in v7.4: data could leave after RTS was released or before
+>       it was asserted, and a flush could leave RTS asserted.
+> 
+> There has been no review since v2 was posted on 2026-11-17.
+> 
+> The series still applies to tty-next as of today (9fad79584d4d). It
+> and the max310x teardown fixes v2 of 2026-12-12 touch the same file
+> and apply in either order.
+> 
+> Is anything else needed from my side?
 
-Thanks, applied to nvme-7.5.
-
-[1/1] nvmet-rdma: avoid use-after-free in discovery address lookup
-      commit: 378c9b623aa08cfdb22f80261ea8440471c3261e
---
-Keith Busch <kbusch@kernel.org>
-
-
+Yes, handle all of the issues that sashiko found with this series.
