@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236942;
-	b=iFyEAi7HATpcf2QXbQ8yoqyiUFGVspVLJohkRYHUww8IdF3+zZw8HyZoR4zQ+7bYI0u3
-	 +hsiPkCjB68QngzD8nljg0Un7SUmBf9HB8Mq7+epkUmmqItCYRYZxufiGW6TXS5Y1HUNl
-	 bi5N7p17BGGtQXCMc2xj++KfAtDlzZcuREI3JWtIEcCzVicoAGRof0kNxIGbZ/UpcmUPL
-	 oB1hLAEa67SAuqnCBMeGD7P2IZbMJrFbQQ1LNumo/zXJheKBgqPJtXGv0EovtVJ2ZhTto
-	 G/8KOgEny1dol/BEKY7nWQFGfMt3aO3q5VeV2Bd0n3SMrdhVw9Va8ZRH5zU1ggMMGSQ==
+	t=1797236948;
+	b=nTi9YXL5U88rcMGLlsYuRi5imREoG3NVMrMqHwVIxCp2vCywDO362YHhCcOpi0WEhaZY
+	 B4xm8CkH5ARd7D2SiKxpiJ/hIVRbWoPsg+9BE7J+ud4QX9CxDXWOJB1tef+94sAaro4PX
+	 1KNKBPV2YSw3bYQl3Y0EwrLN8c0yv1KPZMN04NifyOdkAFc/vjfniCLzxd3TlZdHdzyXR
+	 8o1k/W4Brbihnz1xHVptpYW/tvtvyZLSizBu6Xc7MD2A+NhuL+R7tPySqRAG0AOKEjidX
+	 /CE/eUtZpzH2US0QX1pMnn8sQDGLdmejnNtiHAQaSH3On+po8DNBC/fwt2UPID81HYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236948;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
-	b=gmrlXZBxyUlFK+YMkU5r5gee7lb/cOVgVQnXuerYR4FLJMV7a26u849np69pDiq6dqej
-	 5Nxfwq5OddufPKP+B29tqFDPgLCLCwQwzMjDWupgf8pg+BrcdIMa8788d8j66D2PvGurn
-	 RKwGd/ljbLV4pUNAEZUnYmu141YArfrczQieCuTSLbbxLwbwY8Z4jTXMeM/y0rTnM8VHW
-	 hAaaovCy8INWsr+6Tn+h/NEm4upFeiXMh8gjaebfaUClBFcsUhwjjUjIfgviMnoMuzNkA
-	 AXMugd2nC3cn49BAhSSl+GthKlUf5UfvhF+br0gN8HMxC7LxF2rRRjBstMn2EwHkZvA==
+	bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
+	b=L53rMuePgdyRArismHcTmmCmb/9XyVBzgg5RLPs0VNEChRioevhKOVEZewbeT06ZUCif
+	 DfOQi83F/e3mrX66++s2rGJgjTyoGrywtzmW5bkz90k4mjVinyPBtqgMsgG2YWrZIETMt
+	 LrtjMWP1CtaznwHnkrj5LVRYVPxdnTNBFo/nClYO+II8rehqO2wu5eoGchA1++l7P4ZW0
+	 yGCLEL0iSwOC5Tfi56r8/ovYuN+vJc9lmel80iw9V3HNMsPAazb9hqiVUHIksX9SYS9AB
+	 gIq0OKwu46FuMLghxP9yDQJEWzIuabSjWEioIUxneSDTtwjm9r+FgZOdEIwSvLN8mwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=er8tAXWy;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D24A606A33E;
-	Mon, 14 Dec 2026 08:29:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D24A606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B6606A695;
+	Mon, 14 Dec 2026 08:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9B6606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=er8tAXWy
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UTzqDk8a
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d380219;
-	Mon, 14 Dec 2026 16:28:50 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d382e6c;
+	Mon, 14 Dec 2026 16:29:03 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] ice: add the NAPI instances before registering the netdev
-Date: Mon, 14 Dec 2026 16:28:49 +0800
-Message-ID: <20261214082849.2496810-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] drm/verisilicon: request the DC IRQ after vblank initialization
+Date: Mon, 14 Dec 2026 16:29:02 +0800
+Message-ID: <20261214082902.2496948-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -62,91 +60,140 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab367a03a1kunmd9f0a0ff1901d3
+X-HM-Tid: 0aa273ab69e703a1kunmb19195f519021b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTk9JVk8aSkJOQxpKH0pJT1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDS0lNVkxLTUsaH00fTUhJGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=er8tAXWy7/5jRXbaYTTgwChkpDtQvyK2ccYZpgytdI83eZNSeafuPcQ3Sh1A1r04ru+vcmmf4TjuF48P0mtTtn2Q3djSQVUNgUFzVYJGXw6totNQNsPmJOMHbRvLH6+5xd3BGFjfeCo9dOu3MuFfPT14mqITlxjI3RuI6aKNNtM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=yqxGxxwQZsbUcOgqb/NEy2B8Ld5uylR09XHBpEEUvsc=;
+	b=UTzqDk8am4aM7fnNmBf4ejf5+zbY+0PIZpprUI8rvoQCHcTX/5ninbgK8kieNTndcNDCjbx+kotXC2AWBo+Lyzjt4Cs3ytQiaQaIp6vM0x6dzk3AL6Gx0RDgO6Y0JkrZptLT1MdjqoKTzJ+6iwQIYpMOVs3eoPgMWoNPlbij+Uo=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Chwpy5I7aY6pzIfVAvBWqriSHaic/5UcK51pxgZYbQM=;
 	h=date:mime-version:subject:message-id:from;
 
-ice_load() registers the netdev and only then calls ice_napi_add();
-ice_sf_cfg_netdev() does the same for subfunction netdevs.  Once
-register_netdev() returns, user space can open the device: ice_open()
-then consumes q_vector->napi while napi->config, napi->dev and
-NAPI_STATE_SCHED are still unset, which ends in a NULL dereference in
-the XPS path, then in libeth, then in the napi_enable() BUG_ON.
+vs_dc_probe() requests the display interrupt before vs_drm_initialize()
+assigns dc->drm_dev and creates the CRTCs.  A VSYNC interrupt left active
+by the bootloader runs vs_dc_irq_handler() in that window, and
+vs_drm_handle_irq() dereferences the still-NULL dc->drm_dev.
 
-Move ice_napi_add() ahead of register_netdev() in both paths;
-free_netdev() on the failure paths releases the NAPIs again.
+Pass the IRQ into vs_drm_initialize() and request it after
+drm_vblank_init() and drm_mode_config_reset(), but before
+drm_dev_register() and drm_client_setup(), so dc->drm_dev and the CRTCs
+are ready before the handler can run while vblank interrupts remain
+available for initial client modesets.
 
-Found by static analysis; compile-tested only (no runtime test on
-hardware).
-
-Fixes: 5b246e533d01 ("ice: split probe into smaller functions")
-Fixes: 8f9b681adb44 ("ice: implement netdev for subfunction")
+Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
 
-Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
-W=1, before and after the change: no new compile warnings; the modpost
-unresolved-symbol warnings from the missing LIBETH/LIBIE/PACKING/PLDMFW/
-DPLL libraries are identical before and after.  The patch applies cleanly
-to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.  No runtime
+Compile-tested on v7.4-rc6 (292ac9b693fa) with the default flags and
+with W=1: no new warnings.  checkpatch.pl --strict is clean.  No runtime
 test was possible.
 
- drivers/net/ethernet/intel/ice/ice_main.c   | 4 ++--
- drivers/net/ethernet/intel/ice/ice_sf_eth.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/verisilicon/vs_dc.c  | 11 ++---------
+ drivers/gpu/drm/verisilicon/vs_dc.h  |  3 +++
+ drivers/gpu/drm/verisilicon/vs_drm.c | 10 +++++++++-
+ drivers/gpu/drm/verisilicon/vs_drm.h |  2 +-
+ 4 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 9644b25..d005700 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5065,6 +5065,8 @@ int ice_load(struct ice_pf *pf)
+diff --git a/drivers/gpu/drm/verisilicon/vs_dc.c b/drivers/gpu/drm/verisilicon/vs_dc.c
+index f912da6..2043693 100644
+--- a/drivers/gpu/drm/verisilicon/vs_dc.c
++++ b/drivers/gpu/drm/verisilicon/vs_dc.c
+@@ -28,7 +28,7 @@ static const struct of_device_id vs_dc_driver_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, vs_dc_driver_dt_match);
  
- 	SET_NETDEV_DEVLINK_PORT(vsi->netdev, &pf->devlink_port);
- 
-+	ice_napi_add(vsi);
-+
- 	err = ice_register_netdev(vsi);
- 	if (err)
- 		goto err_register_netdev;
-@@ -5073,8 +5075,6 @@ int ice_load(struct ice_pf *pf)
- 	if (err)
- 		goto err_tc_indir_block_register;
- 
--	ice_napi_add(vsi);
--
- 	ice_init_features(pf);
- 
- 	err = ice_init_rdma(pf);
-diff --git a/drivers/net/ethernet/intel/ice/ice_sf_eth.c b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-index a730aa3..3b39a53 100644
---- a/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-+++ b/drivers/net/ethernet/intel/ice/ice_sf_eth.c
-@@ -60,6 +60,8 @@ static int ice_sf_cfg_netdev(struct ice_dynamic_port *dyn_port,
- 	netdev->netdev_ops = &ice_sf_netdev_ops;
- 	SET_NETDEV_DEVLINK_PORT(netdev, devlink_port);
- 
-+	ice_napi_add(vsi);
-+
- 	err = register_netdev(netdev);
- 	if (err) {
- 		free_netdev(netdev);
-@@ -146,8 +148,6 @@ static int ice_sf_dev_probe(struct auxiliary_device *adev,
- 		goto err_netdev_decfg;
+-static irqreturn_t vs_dc_irq_handler(int irq, void *private)
++irqreturn_t vs_dc_irq_handler(int irq, void *private)
+ {
+ 	struct vs_dc *dc = private;
+ 	u32 irqs;
+@@ -152,16 +152,9 @@ static int vs_dc_probe(struct platform_device *pdev)
+ 		}
  	}
  
--	ice_napi_add(vsi);
+-	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
+-			       dev_name(dev), dc);
+-	if (ret) {
+-		dev_err(dev, "can't request irq\n");
+-		goto err_rst_assert;
+-	}
 -
- 	devl_register(devlink);
- 	devl_unlock(devlink);
+ 	dev_set_drvdata(dev, dc);
  
+-	ret = vs_drm_initialize(dc, pdev);
++	ret = vs_drm_initialize(dc, pdev, irq);
+ 	if (ret)
+ 		goto err_rst_assert;
+ 
+diff --git a/drivers/gpu/drm/verisilicon/vs_dc.h b/drivers/gpu/drm/verisilicon/vs_dc.h
+index ed1016f..5159ec7 100644
+--- a/drivers/gpu/drm/verisilicon/vs_dc.h
++++ b/drivers/gpu/drm/verisilicon/vs_dc.h
+@@ -10,6 +10,7 @@
+ #define _VS_DC_H_
+ 
+ #include <linux/clk.h>
++#include <linux/irqreturn.h>
+ #include <linux/regmap.h>
+ #include <linux/reset.h>
+ 
+@@ -35,4 +36,6 @@ struct vs_dc {
+ 	struct vs_chip_identity identity;
+ };
+ 
++irqreturn_t vs_dc_irq_handler(int irq, void *private);
++
+ #endif /* _VS_DC_H_ */
+diff --git a/drivers/gpu/drm/verisilicon/vs_drm.c b/drivers/gpu/drm/verisilicon/vs_drm.c
+index fd259d5..083bc8c 100644
+--- a/drivers/gpu/drm/verisilicon/vs_drm.c
++++ b/drivers/gpu/drm/verisilicon/vs_drm.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/aperture.h>
+ #include <linux/dma-mapping.h>
++#include <linux/interrupt.h>
+ #include <linux/platform_device.h>
+ #include <linux/module.h>
+ #include <linux/regmap.h>
+@@ -82,7 +83,7 @@ static void vs_mode_config_init(struct drm_device *drm)
+ 	drm->mode_config.helper_private = &vs_mode_config_helper_funcs;
+ }
+ 
+-int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
++int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct vs_drm_dev *vdrm;
+@@ -132,6 +133,13 @@ int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev)
+ 
+ 	drm_mode_config_reset(drm);
+ 
++	ret = devm_request_irq(dev, irq, vs_dc_irq_handler, 0,
++			       dev_name(dev), dc);
++	if (ret) {
++		dev_err(dev, "can't request irq\n");
++		goto err_fini_poll;
++	}
++
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret)
+ 		goto err_fini_poll;
+diff --git a/drivers/gpu/drm/verisilicon/vs_drm.h b/drivers/gpu/drm/verisilicon/vs_drm.h
+index 6063382..bbbf6d2 100644
+--- a/drivers/gpu/drm/verisilicon/vs_drm.h
++++ b/drivers/gpu/drm/verisilicon/vs_drm.h
+@@ -20,7 +20,7 @@ struct vs_drm_dev {
+ 	struct vs_crtc *crtcs[VSDC_MAX_OUTPUTS];
+ };
+ 
+-int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev);
++int vs_drm_initialize(struct vs_dc *dc, struct platform_device *pdev, int irq);
+ void vs_drm_finalize(struct vs_dc *dc);
+ void vs_drm_shutdown_handler(struct vs_dc *dc);
+ void vs_drm_handle_irq(struct vs_dc *dc, u32 irqs);
 -- 
 2.43.0
-
