@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278896;
-	b=p3yJIOxAHR9VqSfDCzs5oMhpK96d9gMawwp8A5j9lP4itDCl+CXPIKQNHXXmVuXvJ0Ry
-	 fFCc+T6DSljtbmAKLF3+911oAZZSwzV+tMb5vyDLoU6g7K+0kd+mAKxA/T9T39CXZXdOh
-	 0qOdAGUdDazfv+9myRMi0JTb94Sieqw9u4SguryLBIlpj1j7bd0HFalAaTzTMQI/0A2Pz
-	 6P0pNRYLx881qof5pxSkNrnuADP/3hM5hB3EZL2pzkXyY6+VOeCQl5UFnUARBNhVY8CZa
-	 oPiFo8EfDnUWfQYcyvvbzttLnQZegCEEd2r+usF56Bl91h3IcTJjWycxI6vfYX14mdg==
+	t=1797278931;
+	b=DhWd6EXV9qnarl6Ew064fBOZidB6Up276o2WLLeVYRoSXg9Fws4dUwPkUYkOV6QW7Hm/
+	 A3S9Zll5O7Sk47qU4bNkCnW0oktOudHzRnFGBFYDeUfRvqwQ3mapab+tZxI9qeOuNojeP
+	 33R7SaR0QAxn6eqol6lK1YzE/wzOg8t4iqazZnod82WdUD9cIHe4G4FJcmZ0oqdwBBPGg
+	 zH6flWGbBnKlsWxKdOl6tNYU3QQvddxCeIks70oIsVxeBVjZvkCQkxoJxEbjbjPJRWOTV
+	 t8FVkxBilLU9BtH16oFnuQXqPKg22oucxtm7skGWRn7bcYTjpFTlRlYhYKFL9HrpB1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278896;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=;
-	b=kYVlAhOTtwuQNaMKQe69s5MfsnR0IODqlNz8afNf+mEzajdp1RGOQRSA9wLxQD6G1qEo
-	 n+LRb2KkHq0/P5ZQ4+6y+cQW3WV9rctvk9TXRBpESPPUhPnwBIAim46GQoSQv4utJV/N8
-	 chfIyqoi2BMx5uRztBvyd7PE4pVWceC+WPYqlzysQnjmBk14GAW4/qYN5iuAiO7iub8/c
-	 muNpxxPQDkDgay7D6PfHzjNm5cXPev5jdqGGoREvi2Pxo+/SccFko1sRc93BLApwVGM2c
-	 B6U9IN1nkyeadVFIuXO8QCRgzOEaGk7AVZzginStb9J7g7zUkUi2ou6HpIeivmotM1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278931;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=euTUGYMCjb135h4utXpo8HfjpvQVaCIqYp/+RHoCFf8=;
+	b=cRPYijTcM47+jighNk6Oh3M9LIjjvE5nVSW8qs6LA5iQvtbHQRragpcJaST2BNm4wH38
+	 uleYSPgHlJvVt7C8mXYgVWl9SI+/NnkQkIFYHfELj54AB1j4vaxhyuFVKEqrRy5TUGbBX
+	 qQ2BvQ4pqU2N8PLfx10WOgWHLBgfSuvrbUoLLWLozvXhcqQwEuM8U8o0vAd2n8VF5zzr3
+	 aN1Qk0ZJ+hb6VGwl0gHet044F9iqy42cluAakegTvuuNZ9bsF9KlRfCgrByLshdz5yU5B
+	 fwEDZm/afyYBoCA6+NEzdxCGDw1ES0qFBZan2bmIoGQbotszMcfiBYN/oX7zly7mY/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lx0zrbHu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ABA606A31D;
-	Mon, 14 Dec 2026 20:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32ABA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A524B606A687;
+	Mon, 14 Dec 2026 20:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=UB4wVqny
-Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 9BA4E1F939;
-	Mon, 14 Dec 2026 21:08:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797278885;
-	bh=myVhKDyn1HPZ9qinV9M2UBf4BewsUETsTK4NSZtfneE=; h=From:To:Subject;
-	b=UB4wVqny3WPtTiEpWnuFqfYPqBvn5xk1BrnwlG9WdE5z7juwHM72MLRwnPifXM4la
-	 C07GHCwOnBBHtmy+WfuflhuABqc35IuCMNDvLsYCBoFkgXDc/clbD7m6sBE22tUxfP
-	 sYklxDdkfEo1rxumBtON48A6B8UVNmZjqtjWDezV0CZ6KDCpkOtM1bqYVvBRWpr0MQ
-	 i2ZBwzHxmG/WI0BkojBzVoUImG0Q+CJwLkciyz5ZaFGeNem2SzJsvsiQgSFvq8Cg+X
-	 gLPZdFs5wfb3BfKyoiXQOH/xoSL2NQlskEWDD/BK3fuiqG1dbWP4kc2woFIrB6rY96
-	 SpYlwDRrhgDRg==
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Xu Yang <xu.yang_2@nxp.com>,
-	Peter Chen <peter.chen@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1] usb: chipidea: fix race between probe and role switch requests
-Date: Mon, 14 Dec 2026 21:07:58 +0100
-Message-ID: <20261214200759.6759-1-francesco@dolcini.it>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lx0zrbHu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBCB1F00936;
+	Mon, 14 Dec 2026 20:08:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278931;
+	bh=euTUGYMCjb135h4utXpo8HfjpvQVaCIqYp/+RHoCFf8=;
+	h=From:To:Cc:Subject:Date;
+	b=lx0zrbHuMvnmupi6OUw4KJUkW31+j2V3Otw3Bs2dvIVlb06Yi91y2ewiUwMv1TVMh
+	 hGeYIbccnc0aYVzdEl8E21r3mz7DIfxmBZ4dVQOCscfCEInbzq1L9Arpm5bKLVh87A
+	 GgY0lyStciSeUo91K1IvBn8QwcZ6ICoAtpXu8BM8dH9auKLZYhKRwSnTBSXzYYom1B
+	 cgPn2VLwePxGQDSJjXO/SEHnJpiGL1QuQLy3b6G2BNz33WTglBbmQTUoSLOJJ7+Mys
+	 Cy0YThj1eVIv9P1GeQBgjvb12JDhWy7Svi189TwEuWRpXXVFzDWuOlbeAyXfyKkeL2
+	 YffxyLR69T+Hg==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org,
+	david@kernel.org,
+	kasong@tencent.com
+Cc: baohua@kernel.org,
+	axelrasmussen@google.com,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	hannes@cmpxchg.org,
+	kaleshsingh@google.com,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	mason@kernel.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	stable@vger.kernel.org,
+	weixugc@google.com,
+	yuanchu@google.com,
+	yuzhao@google.com,
+	Kairui Song <ryncsn@gmail.com>
+Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in reset_bloom_filter()
+Date: Tue, 15 Dec 2026 04:08:39 +0800
+Message-Id: <20261214200839.47372-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,216 +75,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
+From: Chris Mason <mason@kernel.org>
 
-ci_hdrc_probe() registers the USB role switch before the initial role is
-started and the interrupt is requested. From that moment a consumer,
-e.g. usb-conn-gpio, can call usb_role_switch_set_role(), and
-ci_usb_role_switch_set() runs the interrupt handler on a controller
-that is not ready for it:
+reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+to allocate it for the same lruvec.
 
-  ci_hdrc_probe()
-    usb_role_switch_register()
-    |                              <- (A)
-    ci->role = ci_get_role()
-    |                              <- (B)
-    devm_request_irq()
+iterate_mm_list() picks the first walker of an iteration under
+mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+in between, which makes the next walker the first one too:
 
-(A) ci->role is still CI_ROLE_HOST from the zeroed allocation and the ID
-and VBUS events are not enabled yet, so the handler falls through to
-host_irq() with ci->hcd being NULL:
+    walker 1                          walker 2
+    ========                          ========
+    iterate_mm_list()
+      spin_lock(&mm_list->lock)
+      first = true
+      spin_unlock(&mm_list->lock)
+      reset_bloom_filter()
+        filters[gen] == NULL
+                                      iterate_mm_list()
+                                        first = true
+                                        reset_bloom_filter()
+                                          filters[gen] == NULL
+                                          filters[gen] = bitmap_zalloc()
+        filters[gen] = bitmap_zalloc()
 
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000138
-  pc : usb_hcd_irq+0x8/0x4c
-  lr : host_irq+0x1c/0x28 [ci_hdrc]
-  Call trace:
-   usb_hcd_irq+0x8/0x4c (P)
-   ci_irq_handler+0x74/0x150 [ci_hdrc]
-   ci_usb_role_switch_set+0x58/0x70 [ci_hdrc]
-   usb_role_switch_set_role+0x4c/0xa8
-   usb_conn_detect_cable+0x78/0x13c
+Nothing points to walker 2's filter after that, so it is never freed.
 
-(B) The event is handled and ci_otg_queue_work() disables the not yet
-requested interrupt. devm_request_irq() then resets the disable depth,
-and the enable_irq() in ci_otg_work() is unbalanced:
+Fix the race by using cmpxchg() to install the newly allocated Bloom
+filter and bitmap_free() to free it if another walker has already
+installed one.
 
-  Unbalanced enable for IRQ 218
-  WARNING: kernel/irq/manage.c:776 at __enable_irq+0x5c/0x78, CPU#0: kworker/u4:0/12
-  Workqueue: ci_otg ci_otg_work [ci_hdrc]
-
-Register the role switch after the interrupt is requested. The code
-running before that point (initial role selection, OTGSC emulation, MSM
-glue) only needs to know that a role switch is used: make it check a
-new flag, set from the usb-role-switch property, instead of
-ci->role_switch.
-
-Fixes: 05559f10ed79 ("usb: chipidea: add role switch class support")
+Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Suggested-by: Kairui Song <ryncsn@gmail.com>
+[baohua@kernel.org: Changed the title and implemented Kairui's suggested
+ fix using cmpxchg() and bitmap_free()]
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 ---
-The oops was first hit on a downstream v6.18 kernel. On v7.4 it
-reproduces on a Lino iMX93 only with an artificial delay, and no longer
-does with this patch applied. The unbalanced enable warning was seen on
-an unmodified v7.4-rc4 PREEMPT_RT kernel on a Colibri iMX6ULL.
----
- drivers/usb/chipidea/ci.h          |  2 ++
- drivers/usb/chipidea/ci_hdrc_msm.c |  2 +-
- drivers/usb/chipidea/core.c        | 34 ++++++++++++++++--------------
- drivers/usb/chipidea/otg.c         | 10 ++++-----
- 4 files changed, 26 insertions(+), 22 deletions(-)
+ The patch was originally proposed by Chris and passed on to
+ Kairui and Barry by David.
 
-diff --git a/drivers/usb/chipidea/ci.h b/drivers/usb/chipidea/ci.h
-index f0151b471154..58f49cc2f877 100644
---- a/drivers/usb/chipidea/ci.h
-+++ b/drivers/usb/chipidea/ci.h
-@@ -209,6 +209,7 @@ struct hw_bank {
-  * @supports_runtime_pm: if runtime pm is supported
-  * @in_lpm: if the core in low power mode
-  * @wakeup_int: if wakeup interrupt occur
-+ * @use_role_switch: ID and VBUS state come from a USB role switch consumer
-  * @rev: The revision number for controller
-  * @mutex: protect code from concorrent running when doing role switch
-  */
-@@ -227,6 +228,7 @@ struct ci_hdrc {
- 	unsigned			enabled_otg_timer_bits;
- 	enum otg_fsm_timer		next_otg_timer;
- 	struct usb_role_switch		*role_switch;
-+	bool				use_role_switch;
- 	struct work_struct		work;
- 	struct work_struct		power_lost_work;
- 	struct workqueue_struct		*wq;
-diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
-index cec8474d7a95..0c17c662c7d1 100644
---- a/drivers/usb/chipidea/ci_hdrc_msm.c
-+++ b/drivers/usb/chipidea/ci_hdrc_msm.c
-@@ -114,7 +114,7 @@ static int ci_hdrc_msm_notify_event(struct ci_hdrc *ci, unsigned event)
- 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
- 					HS_PHY_ULPI_TX_PKT_EN_CLR_FIX, 0);
+ v1 -> v2:
+ - Use cmpxchg() and bitmap_free() instead of moving
+   reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
+   This avoids a potential lock ordering inversion on PREEMPT_RT.
+ v1 link:
+ https://lore.kernel.org/all/20261212091933.58467-1-baohua@kernel.org/ 
+
+ mm/vmscan.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 5f95176f7969..e4847142b566 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+ 	unsigned long *filter;
+ 	int gen = filter_gen_from_seq(seq);
  
--		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->role_switch) {
-+		if (!IS_ERR(ci->platdata->vbus_extcon.edev) || ci->use_role_switch) {
- 			hw_write_id_reg(ci, HS_PHY_GENCONFIG_2,
- 					HS_PHY_SESS_VLD_CTRL_EN,
- 					HS_PHY_SESS_VLD_CTRL_EN);
-diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-index 9d2e478340a9..97e5977bfda5 100644
---- a/drivers/usb/chipidea/core.c
-+++ b/drivers/usb/chipidea/core.c
-@@ -1172,19 +1172,7 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- 		}
- 	}
+-	filter = mm_state->filters[gen];
++	filter = READ_ONCE(mm_state->filters[gen]);
+ 	if (filter) {
+ 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+ 		return;
+@@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
  
--	if (device_property_read_bool(dev, "usb-role-switch")) {
--		ci_role_switch.set = ci_usb_role_switch_set;
--		ci_role_switch.get = ci_usb_role_switch_get;
--		ci_role_switch.allow_userspace_control = true;
--		ci_role_switch.fwnode = dev_fwnode(dev);
--		ci_role_switch.driver_data = ci;
--		ci->role_switch = usb_role_switch_register(dev,
--					&ci_role_switch);
--		if (IS_ERR(ci->role_switch)) {
--			ret = PTR_ERR(ci->role_switch);
--			goto deinit_otg;
--		}
--	}
-+	ci->use_role_switch = device_property_read_bool(dev, "usb-role-switch");
+ 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+ 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+-	WRITE_ONCE(mm_state->filters[gen], filter);
++	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
++		bitmap_free(filter);
+ }
  
- 	ci->role = ci_get_role(ci);
- 	if (!ci_otg_is_fsm_mode(ci)) {
-@@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto stop;
- 
-+	if (ci->use_role_switch) {
-+		ci_role_switch.set = ci_usb_role_switch_set;
-+		ci_role_switch.get = ci_usb_role_switch_get;
-+		ci_role_switch.allow_userspace_control = true;
-+		ci_role_switch.fwnode = dev_fwnode(dev);
-+		ci_role_switch.driver_data = ci;
-+		ci->role_switch = usb_role_switch_register(dev,
-+							   &ci_role_switch);
-+		if (IS_ERR(ci->role_switch)) {
-+			ret = PTR_ERR(ci->role_switch);
-+			ci->role_switch = NULL;
-+			goto stop;
-+		}
-+	}
-+
- 	ret = ci_extcon_register(ci);
- 	if (ret)
- 		goto stop;
-@@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
- stop:
- 	if (ci->role_switch)
- 		usb_role_switch_unregister(ci->role_switch);
--deinit_otg:
- 	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
- 		ci_hdrc_otg_destroy(ci);
- deinit_gadget:
-@@ -1318,12 +1320,12 @@ static void ci_extcon_wakeup_int(struct ci_hdrc *ci)
- 	cable_id = &ci->platdata->id_extcon;
- 	cable_vbus = &ci->platdata->vbus_extcon;
- 
--	if ((!IS_ERR(cable_id->edev) || ci->role_switch)
-+	if ((!IS_ERR(cable_id->edev) || ci->use_role_switch)
- 		&& ci->is_otg &&
- 		(otgsc & OTGSC_IDIE) && (otgsc & OTGSC_IDIS))
- 		ci_irq(ci);
- 
--	if ((!IS_ERR(cable_vbus->edev) || ci->role_switch)
-+	if ((!IS_ERR(cable_vbus->edev) || ci->use_role_switch)
- 		&& ci->is_otg &&
- 		(otgsc & OTGSC_BSVIE) && (otgsc & OTGSC_BSVIS))
- 		ci_irq(ci);
-diff --git a/drivers/usb/chipidea/otg.c b/drivers/usb/chipidea/otg.c
-index 8ac8969a45f0..bb18fc827bad 100644
---- a/drivers/usb/chipidea/otg.c
-+++ b/drivers/usb/chipidea/otg.c
-@@ -36,7 +36,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
- 	 * detection overwrite OTGSC register value
- 	 */
- 	cable = &ci->platdata->vbus_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (cable->changed)
- 			val |= OTGSC_BSVIS;
- 		else
-@@ -54,7 +54,7 @@ u32 hw_read_otgsc(struct ci_hdrc *ci, u32 mask)
- 	}
- 
- 	cable = &ci->platdata->id_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (cable->changed)
- 			val |= OTGSC_IDIS;
- 		else
-@@ -85,7 +85,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
- 	struct ci_hdrc_cable *cable;
- 
- 	cable = &ci->platdata->vbus_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (data & mask & OTGSC_BSVIS)
- 			cable->changed = false;
- 
-@@ -99,7 +99,7 @@ void hw_write_otgsc(struct ci_hdrc *ci, u32 mask, u32 data)
- 	}
- 
- 	cable = &ci->platdata->id_extcon;
--	if (!IS_ERR(cable->edev) || ci->role_switch) {
-+	if (!IS_ERR(cable->edev) || ci->use_role_switch) {
- 		if (data & mask & OTGSC_IDIS)
- 			cable->changed = false;
- 
-@@ -191,7 +191,7 @@ void ci_handle_id_switch(struct ci_hdrc *ci)
- 
- 		ci_role_stop(ci);
- 
--		if (role == CI_ROLE_GADGET && !ci->role_switch &&
-+		if (role == CI_ROLE_GADGET && !ci->use_role_switch &&
- 		    IS_ERR(ci->platdata->vbus_extcon.edev))
- 			/*
- 			 * Wait vbus lower than OTGSC_BSV before connecting
+ /******************************************************************************
 -- 
-2.47.3
+2.39.3 (Apple Git-146)
 
