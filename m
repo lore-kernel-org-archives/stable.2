@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347100;
-	b=FDieZeWlqV1yZmtEGSzrDvcZQXKS2tj08pcGpSEUiemabO3Gr2uxeYmTq+sWbtCokvM7
-	 MWE3gXbPhpHfDfLxv9TjLxUF+aAGT/f/kNVRknvzjgApaC/RdsB6aK95tDUcPAiNsj/mz
-	 BeG8WiAdmOPihGCia3TJBFBGo1PEOxJi0B4/t1ax1hEIPIgPCALa43xayKsrcKauzfLE3
-	 8tZ7qvanBE2+9Xl+03jAWcVchmscYSaOrTxm7FowCY0TmQrTeUENMxvYAOwC1mX21q1Zp
-	 gYtU4O/xR/+w4/Vn6HlubFQ8Nmqc+XQCiDLc+2OvrHk12xL80GG4zVN42YD5lTINEqA==
+	t=1797347103;
+	b=uJW4RY5+40xWUD9+reAH1hbjj+qgHk9OxwC7Q3DjKO/RDrQU+0FQRkeXXA8+xpJajYK+
+	 sD5SS5BkqgDQZomuLmz7bG1HhqdIjREBJw6tBtAzNPmXtYcRWnqvHWKUupQxMaRlbSTye
+	 AO/gugLJ536fqGKVNO1+/Mj233Sn7ga3TP1Roz6znSdsEcobtLKIJPTtw6PnHQr8vFJzX
+	 mKS5MyvqK5CsHC+MEK3QdqxnEEuf1Y6UZ1MLy5i+LrI5g+XefxRbHOeW6nop2/XCb9wnI
+	 EfF86zjoDJS0RYdQcTfaIUNYPXnC/0CcC6tstWfWHVC7bDLNkpOybC/geXPinA67+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347103;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MOFY3QfH7i146yKwQFhb5/67Z9WuFofkOGbAJ8oGQoQ=;
-	b=eoME/1NG6LZp7mRf1jKvjJZ8iTok4q3JqfSU63yqkvVX+IP2ExnAqaWPDs0ma5o/WHVw
-	 MQFwkYjnLrjlBPgodcH/RbedX3Po2uX6dhm5vR8r4dsD2YuDKnHOnH6W3GVZgCfus6dOS
-	 rrzb2ecanULINjIU6wYsjzKYt8oPem+Liz75AhHYlvxccgexI4RKM9ZEU9HWo7nBhyElx
-	 Na9g20xxpmgU0jONJtJvbSEHQdphIOn6+Ea5HSJa5pO2SAkvcdnL0rHX0qqyoNi7qyViN
-	 tuYrPrlTaHe2EKVfyyqlA112vljAQeQVFhjzLOrTJKo2YAPozEa3nzivH8I5sDn5TQg==
+	bh=p+UmbEvnNiStcwq8unK9ZoGEd8w6Ei25vhiA+YjKsnM=;
+	b=5jB28hND2NE3VZ32CwMP5ABKfQ0yvwTRNMm6SfnF3ptnfQaIVgVDY06/ogJhieWIMPTh
+	 QjviOmBzwjci34asewEUHyQq5dJMUtCoLG+G9kC6xx75CiUC4hZKFyhD52+Q1CHk1lg2n
+	 SEIozk1dOarKk0lc8VNtthsoxIa/JuZrii5wwFWSTgAigV8iO4mFwjaVYHmS5TjgDGgqL
+	 Rs3hkc2wc+yE575JsCt/NDfHorgyWIRwq+uWot4yMGTz4l8GIaBXHQK1O08Oz2fVAP5i1
+	 0QzYGPwsJqsOrxaV5VbJMy7RfZM1RU0buMPge2xcdjKklOMy5T2zNEA8nCf7BLWmJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZJClFZQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uv1q6EH+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CDA606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:05:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32412606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:05:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZJClFZQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83651F01567;
-	Tue, 15 Dec 2026 15:04:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uv1q6EH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872061F01564;
+	Tue, 15 Dec 2026 15:05:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347100;
-	bh=MOFY3QfH7i146yKwQFhb5/67Z9WuFofkOGbAJ8oGQoQ=;
+	s=korg; t=1797347103;
+	bh=p+UmbEvnNiStcwq8unK9ZoGEd8w6Ei25vhiA+YjKsnM=;
 	h=Subject:To:Cc:From:Date;
-	b=KZJClFZQybBW2UKLPK6gPjur1XQVVsma8+igAKZmOupj+jz3TOsnzewTX3A3t5fJI
-	 RW9c1SW7aukOHbqeT0zFEO8kyeoai3jxn6T8fGG9KF1gfF3lX2bI0lcpLtOgtO64BV
-	 bsLpfNkpV4eK4881uFjO7iriVNtCxMQ8Tnblee30=
-Subject: FAILED: patch "[PATCH] drm/xe/vm: restore userptr invalidations on VMA op unwind" failed to apply to 6.18-stable tree
+	b=uv1q6EH+G1f4Qymz7SvsP9i+s2Eb91QpNRA14LXZRm9DOLkrKrmYzIaeUYdJxDDa0
+	 3q9/pvvnFsGr/ArV+Bme/ejmRHbVlwg/FsnpTPv8a6/W3Emr+EaTBVulHViqQrZJXN
+	 qq2rl/yH/2V67CtZvCy5m8x/QEVa3+QtoXUCsQ+4=
+Subject: FAILED: patch "[PATCH] drm/xe/vm: restore userptr invalidations on VMA op unwind" failed to apply to 6.12-stable tree
 To: matthew.auld@intel.com,himal.prasad.ghimiray@intel.com,matthew.brost@intel.com,thomas.hellstrom@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:59:09 +0100
-Message-ID: <2026121509-sitter-apply-28c6@gregkh>
+Date: Tue, 15 Dec 2026 15:59:10 +0100
+Message-ID: <2026121510-crisply-polka-6851@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9f2f8677e35a3542cb35270fefffc4742a65f056
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-sitter-apply-28c6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-crisply-polka-6851@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
