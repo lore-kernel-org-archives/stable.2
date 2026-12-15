@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327916;
-	b=i+VGxCxaPFhn5iZ5plVxOtz2FlIJQ/VLNMgUesDI8cP/jbi6uLQkDvH8K7AMsxDJH34o
-	 J3mT/9RcPKjMEBMVmejTYwWnMSjuNuSQNKYmAhoNp0aTVdB8m127iHJzT50xDPJI8tmS3
-	 5+03qqowj6BtkcPG3aCu3AzfE1pSKjLai6eRBptd4T0KvUxbcIZ6EsNLUls8stUp1YVd9
-	 2pMkaKWPWvPbzJLYtunZIaNfTP5Mkj2WKdJY6BoSmdFAkPc4djlW22h6dKLIq9St5VRz2
-	 SPvbaDMGLyCIG7b2tZEabA+YYshhnfVVk0pAygttZjFW5SKU+zXat8tm0VoTnNvT1/g==
+	t=1797328062;
+	b=2ebB99agiJNAfpNcrjGWO7x8MPNvuSIdT8BnpjZBVEtFTcdJo23BBDMB69PUESp8vvL4
+	 K2dO2raLj2PPRGL+qPNu110J+GJ6vM/x/7NsYVhP+8Aj5LOcBMUlN+WgY5ANdZ2kM83UB
+	 lwU1A1aPRu0SmFSePCnPb3C0BjShvMNTbwjkJBt1QiCioSNxTqfvH5KDgFDHn2rRfIPMq
+	 7N4paLtShAnCELt18/oiGZg7nqpHl8YRXXDLtE0iSgYTXkpn8knyDrud9B8piQibY1RzT
+	 pyXfZcEyCUHifOJv1TZGEqg0ZcUsp0z8ys0NeS5pHW19LInr9N6RRgvm/GzfMIqPeag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327916;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
-	b=R8hIO8eAvK+iVk0OH11PjUNWGi6ZgTsFLCu0GzwenRqE7mVwvb/Yk9yzxViMiufhYzjO
-	 +3rce5WlBeUHavVlBChrAmW6PhhS/I81qEYMaElFs7biY45zvssdYTS5g+jLl5vc3y+im
-	 hiJFs6uL4Uy9azBgV6gBJ5K3pa/7D/ukEo3rpBN1i6WHio7iqa7ogwhDRs9FlWdt34WBc
-	 fWyJtjPVzz3dZY/b9ttKIJBHYXpx+0wQZcZwD5z6ixG10TvqNyup/bjEc0Uw1PiZuYR+S
-	 mgjq7R4brqjDMaA24jQERmLVObAchPMogYk4RQyNBARpLwWnKMEA9HgIjd1Jsl2Hh+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328062;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=ZDafENlDnH2bjTdwExTf+RugrMqEuSZ3wIQTaGrqr6rmVV8dXzu01r1104Lez772SixE
+	 QyVHJY++vnqYN5S5/gggopS28t43ZKhdACDm+fIvPdifLN23kdccoANDGdA9IQXMGnhsX
+	 FaoIA/yzDbZkJj+I9kFwrLgtvYpSloO5v9Pdn5vwSB5VsJHMW7gcqjvHd3HsvsaJtZljH
+	 9ibQu5l8q0TWoCfcqx1ruDFjvATmBIWVWMla4O5/yhrlOA+04gDrf9RT2XMe43aUBBsUi
+	 rDr/Qq1jbaYqFYC+BZNpWQhkSKqGfwITNEEicRO1UARawfBBLlvXIz9VuYhSPh6PcdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KbhmKsW7;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40D0606A322;
-	Tue, 15 Dec 2026 09:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40D0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB30606A31D;
+	Tue, 15 Dec 2026 09:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB30606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797327913; x=1797587113;
-	bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=u3lwlCsLTWGmomjafvmQ0oxnMxw77Rfq9uh7OeCVxowfrpe9gi3BruVdaFIhZS/dy
-	 DhdN43spwnW6OPBWEp5Uob5wqmgAQJhuiggiDkZsUVbUjJlNSQM1k0DcNHQfwiRBVo
-	 Fi2LRGSOsF/72jks61/vhkrHZ2VNtUSz3QDjoyI5J4q0KGjK7CxfMAdnsLPQcfxKA+
-	 A+Qn3gXNjj7e54iqZ6yDtw7l5WABhiIqzGm15cA/kaSm9JnHjnGVBR9nJ6ckKPR6hK
-	 ztTB8a5wa1jD3kYEtkSSmYRr5HUlokmgPuNzF6bgIdM0RKBV0zqS1MYwTjX+2vesNW
-	 XvAbCh369476Q==
-Date: Tue, 15 Dec 2026 09:45:07 +0000
-To: karpacho8@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
-Message-ID: <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5d5b966728222a6dd2c426eda99eeb9639723d7b
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=KbhmKsW7
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797328058; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=2juiCvGyPk2CzV3EQ0zIl42AueeldyseNgy1Xlrhi6s=;
+	b=KbhmKsW71mvrItU426nLpD4t5AEEJpWmKX/swoymwKJmaMqtcFo4pifranN3F8I29t0PtcHvZgZwPeutd5xbSfuN/9b0kJdNckxHH0S1RRoJ6W3TQGQ80BNVJn6CjbyADVxySnASbzP+4qw+R8fGZstKvoMWM1NHr8ehvJtdBFU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNLM_1797328057;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNLM_1797328057 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 17:47:37 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: stable@vger.kernel.org
+Cc: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	linux-raid@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y 00/17] md/dm-raid: fix reshape/suspend regressions
+Date: Tue, 15 Dec 2026 17:47:20 +0800
+Message-Id: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,40 +70,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tuesday, December 15th, 2026 at 11:11 AM, Karp Arabachyan via B4 Relay <=
-devnull+karpacho8.gmail.com@kernel.org> wrote:
+6.6.y picked up the md sync-thread and suspend/resume reworks on
+2026-10-21 as stable dependencies (a17d1bca5aba, 2284eab166f2,
+2ad6c244d65a, 863b9b7be824). These bring the dm-raid456 reshape IO hang
+and the related suspend/stop deadlocks that upstream fixed in a series
+tagged "Cc: stable # v6.7+". 6.6.y was skipped then for lack of the
+prerequisites; now that they are present, backport the fixes.
 
-> Two crashes in mtk_drm_bind() and the crtc it creates, found while
-> bringing up the display of the Samsung Galaxy A13 (SM-A137F, MT6768),
-> whose bootloader keeps its splash screen up when it starts Linux:
->=20
-> 1. The OVL interrupt is left as the bootloader set it until vblank is
->    first enabled, while the vblank callback is already registered
->    before the crtc is initialized.
->=20
-> 2. The bind goes on when the mutex device exists, whether or not its
->    driver has bound.
->=20
-> Both were in our tree for the phone on v7.3, where the display binds
-> from the bootloader's state. The OVL patch is the same code there. The
-> mutex check ran there together with a second check in mtk_mutex_get(),
-> which is not part of this series. The series is rebased onto
-> next-20261214, where it builds without new warnings with W=3D1 (arm64)
-> and passes checkpatch --strict.
->=20
-> The MT6768 display support itself will come as a separate series.
+17 patches in upstream order: the fix series plus the 2026 follow-ups
+(suspend wakeup, UAF, dm requeue, stale bi_status). 6.6 adaptations are
+noted per patch; patch 17 takes only the bi_status clearing from the
+llbitmap feature commit 661102bb87e4, as 6.6 has no bio split
+infrastructure.
 
-There's an active mt6768 effort [1] for more than a year, with initial
-support already on the list [2], and display support in the fork.
-Before sending any mt6768 patches, please coordinate with us instead
-of duplicating work.
+Tested on 6.6.165 + this series vs vanilla 6.6.165 (QEMU, KASAN,
+LVM2 2.03.31): shell/lvconvert-raid-reshape.sh hangs on baseline and
+passes with the series; a freeze-reshape + cross-position IO probe fails
+with -ENOMEM without patch 17 and completes with it; the
+STRIPE_WAIT_RESHAPE path is exercised with no KASAN reports.
 
-[1] https://github.com/mt6768-mainline
-[2] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
-447e@protonmail.com/
+Thanks,
+Yunye
 
-Best regards,
-Roman
+Benjamin Marzinski (3):
+  dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
+  md/raid5: Fix UAF on IO across the reshape position
+  dm-raid: only requeue bios when dm is suspending
+
+Yu Kuai (13):
+  md: cleanup pers->prepare_suspend()
+  md: Don't ignore suspended array in md_check_recovery()
+  md: Don't ignore read-only array in md_check_recovery()
+  md: Make sure md_do_sync() will set MD_RECOVERY_DONE
+  md: Don't register sync_thread for reshape directly
+  md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
+  md: export helpers to stop sync_thread
+  md: add a new helper reshape_interrupted()
+  dm-raid: really frozen sync_thread during suspend
+  md/dm-raid: don't call md_reap_sync_thread() directly
+  dm-raid: add a new helper prepare_suspend() in md_personality
+  dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io
+    concurrent with reshape
+  md: wake raid456 reshape waiters before suspend
+
+Yunye Zhao (1):
+  md/raid5: clear bio status after waiting for reshape
+
+ drivers/md/dm-raid.c |  98 +++++++++++++++++++++++++-------
+ drivers/md/md.c      | 130 +++++++++++++++++++++++++++++++++----------
+ drivers/md/md.h      |  34 ++++++++++-
+ drivers/md/raid10.c  |  16 +-----
+ drivers/md/raid5.c   |  92 +++++++++++-------------------
+ 5 files changed, 244 insertions(+), 126 deletions(-)
+
+-- 
+2.19.1.6.gb485710b
+
