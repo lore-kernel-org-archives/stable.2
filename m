@@ -1,95 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341619;
-	b=oxU+2Ooh+uIH68LTJsU/J267Jnx8LrSP1bEv5p+QzBDYEpXph/xitqsxhS6+m9olQdlO
-	 85x6aonP2qasfe8xP+HekAaP8IIfqViVqv6OGSFb1jERwFEimfoGZS/d6ZcG935oUr4w1
-	 1pqINDuZkzzeLx0XNvTmhOaoLD9IlsZ6EN55TOPEBsfWlNLP+ijbVw8IQRnHNDVaX68Kq
-	 OYeX2rDj5V4SuuAE/r6nkw1o6EKaeWrpDUX0IInJy8beQ54cLz1mxQK3J1bJs4o7s0/vS
-	 tnsHB6m+M93Qn+W3SBNfZX194VOlVegG4e3mZHYVyTFEMQYV/tbA7aw81M3FG9hSXXA==
+	t=1797341658;
+	b=oxRUArrJQ78YgvxPakd17228bNvhLfqVETT1vRg7Sqmfx/XrN0ZMqyOz5ugMRcAWnJPq
+	 5FQuWGXgZRuMIj0AJuqVEOYuz28CWDvJhnmFfcGj8lqh2Eg/+nrs6JqV3mJ1QW494FPCU
+	 J2U93XoLm30RyDYfJNf5V5zuOYx6+2v4OcU3Vd3YQ0buFMLf1l2WqZVFto/YVX66UdkRq
+	 zGeY/5QYFN25+nWI7QBs4gPZ0d3LMZ7LmYZOCOefjSFhqGQzriPKT1Y7rV1jdMoUCWz4s
+	 BG1JrT1nvgvHBaSzpTvyVPspTJK0PvUVNK5eeduoIkiY3PAeBVBmoiB1jwcefAu9UXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341619;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=apVCHBFxIIYkcpkkVAfpJIPUbnswquXHpQAJaWvon0E=;
-	b=Z8FqW9LhweAolUPaSQjI7AUnq1c3Fp0GmJisYT2Aa2fzxlAhWJBSIaJAtTsyMGH6OKIA
-	 31W5RMWSwnLCybkkVmZsLt15ROIXlK0WdudJm+oBf0/ZAQ/VheJzaHtgIYElajVlYEvJ/
-	 e6CUVmz0EIczzKTP5N5tPFgUpTE3pXdDjQi53yo/f0EaJC1P3c/zKhMVtewJuHrX3zyot
-	 t4eS8z0p6jRpZL+RZjnLcGqRyfPkDRq+ZD35SIA1wrDiUCtBiU0VM+UR3qi3HvSyEzEwa
-	 CcLdSAcuAwWda7EDz0SRQ3MMA1fA0r6rLjEei4xEQdjqIc8HcfgPPqJ15GzouFHik+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341658;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
+	b=ScflyoT6isfDzCN2s/uAyb606AZbiZgxJytuMGkgwtux8TouEsokzIPmmyiPAjc++BPv
+	 o0LeDwYu2JDnVqgqs/IS7mUHysH1aWtTKILnqlDm+fu85qXmoH9GIlq8+k/ezJTGxe7Mh
+	 hHw+q3sht3clVp8VUrx4ZhgCyTvBr4HnidU5NsM2pgrPwJHK2JDR+bY+4HVOSSsm0r+oi
+	 p2vf2UTukkFEsrlwwiB3S0yr+qpIwwV9Ww0sep+c1cPaA8Qy2SZBhpoFZ9+Rhp8ovwIXQ
+	 Cd4PocqZ/lR1GIfPddxrcy3RtYccEgh74bVhNyAFbYHN0chLTCG1RZSFcQ2vkk6XEyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkfyKOvu;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hAa+vn2r;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=blfCNus1;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D624606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D624606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF58606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF58606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TkfyKOvu
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4e8d74d9b51so61491f8f.3
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 05:33:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hAa+vn2r;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=blfCNus1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797341656;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
+	b=hAa+vn2rKzqnij2NaCm0d0fnxlB+0vgpCgyyO3Tmusephczj0uGMOfB42pzaeAopcLi/1a
+	ovogaPaZtxZ3kaRxRb0EV/msbRSWtXxieKrX1+4Xu/hcsA8+TSt6d72F6hptY1bPx5OBxU
+	UGtS8vKjZwhgj8Iam/v43O9rowpJKqg=
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-93-soYbrF70NxmMG9HB3JhYRg-1; Tue, 15 Dec 2026 13:34:14 +0000
+X-MC-Unique: soYbrF70NxmMG9HB3JhYRg-1
+X-Mimecast-MFC-AGG-ID: soYbrF70NxmMG9HB3JhYRg_1797341654
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so227812585a.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 05:34:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797341617; x=1797946417; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=apVCHBFxIIYkcpkkVAfpJIPUbnswquXHpQAJaWvon0E=;
-        b=TkfyKOvuW5jKxABjl/SVQAbXNIn4VXmhX+LYiIQudn8HcK7FtfGRRopm1fJcMmKdFO
-         cGniFmWQhYymEPHTyQOMpci/BRdwEZcKWNWVU4RQPSiyYuaAsgCx0TyHr3NG3j3eL/MR
-         hV+pY0nhRB8iWDD3LuZhjphDrtITP2ioU+/Ja3d5rx6PfcW7SxMyDoF+IDhCGKFzQJ+1
-         LWqjD/XKp+V1f2Jj/VJoDacTCSYO6pfrASiPl6nbJtV+XyVzlffk0iR2Cq/IOcdEYlOr
-         fhhlm+QY7V6Sq7fMFDKCPnwOFo1kNta8uxHIeNzcK1wI3SOJBSzmTezwzPCuMBaXIq5r
-         SvDg==
+        d=redhat.com; s=google; t=1797341654; x=1797946454; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
+        b=blfCNus1GVgFTVUBZlX8PhUSLJjd4qL8c6zRlQQxMZIBwBGC9zOnenFBRrXhR2Qi3N
+         JlEK4g/PqYK2F7Sct/jd1EFi+5AP3cWpv6phiBZnimyM/0o6NgC8RXk4ReJJ586pQWQZ
+         DbhuACpC8ftRoF5NKXY3nc1x1FGrLNVwIhzGQoPA63QdVz5xMpY/1asr+5jKV7sGLJ+M
+         Y4M+S46pIlffvC4WpuePK01a/z+Z37sd9gwPZw3p/3lfoy+nAGc7Oki9dLVcMD6zpfn+
+         2gwNgVhwSVG/v5x2Pfk354yv63z7vJEtwDskrY6Q/w8KiINgHxPQqcAqwWtrWBxylWN2
+         Wg6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341617; x=1797946417;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=apVCHBFxIIYkcpkkVAfpJIPUbnswquXHpQAJaWvon0E=;
-        b=TCrbYbDH5oefiMau2rzoz6sRGy0IatklypSwMdEc8P+mDJ/WRq4mjHtWAxTy0iCj+p
-         pmIfcsTgSkaxcfz7ongZ0e/1ZajvFEJpaJSynDcBh1AvwsECHPk2Gl3llnkdrQ9HZEwg
-         MZaIFtYGla7TCu7fU7UP4T+KVuQz0kzVrSzIrq6y/IFT3zhgHIylIrxvPq87GaGizKof
-         eqraJQ4NVsC5c8sueG1egZFelJ+OOsS0t30bo1totU074Znq2nngSOLx0HtslTpOJAxZ
-         7p7bv2UfUOtkeurGLbUOMusxZInnGNVgviKBwfHZcepXp0aT/QyBiuE5V9m9lM2608SK
-         brNw==
-X-Forwarded-Encrypted: i=1; AL+hErHE5udQv4NkyRbzt74nWUo+W3Yd1URdyQgu3RAZW/kTx1LODgun1vAL2Q0lFj/tnRzk4l7m2Xo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyQpPV3aSRjEiGCcY+y3E9DwHSBWeSirtHynUXUNZtvEeAbUHp
-	Zw3IZybSeb7U1shnaJ634pbG8cKw05pZcVadWciqzBcTqAUJYanRqJfi
-X-Gm-Gg: AZFdTZeZZHzTSdgZn/OOiu+Fr59BfVLi1Zt0UbzVgTYi11dTBcd+GTSKdfQqUX2uYtR
-	3lpVln0X+/BkLWa2ox0HPbF79VkImJ+3tHUwSHUNN8UBMkyrEnGQgUKibR4Bde5fPss0cMobDvJ
-	IEbHXYmPT0AnSkSw4BhilZ25InCnuwPbZnRv2Vdeme2SvS9uBRZXxAh5/yZNta/XEskgseKBq/D
-	hP5IQc7+tEtoCBdYgWlKq79+sZVxxUUIAJDjq7KuXQg+nK2GhGJ5DbQJxXSQ49gyX2mttc2S/Fc
-	e6YucQODnoe4wH02QbwTxsVDxUEdIOXblffQaXdcAhFuVIBby3mB2TvSBRN9iIS24E6e3nhxOmr
-	QyZlHlPs2zvaPFPBhgn3WYK3No+Il9tBEuWg+gXx4m1beRzvmuBWgAtu3lRXZguJG5eh4kI6GVi
-	mcXitEZwvZESlRvJ1g7tvRPFKKY6FRuWhuyWf11bbXAxvW4hgnh8rK+5eDBJhNTFGZtSh2MvtEc
-	7kAYBxIgIFHUWDPpO+xJtRuCOakxYYOSQ8dLBzU620SI+VBkYx/qATvCFVtXW4jU4fIyZRXlxyd
-	fTmkMeciuh6tjEsYYWodmXltjgBY2lFSqGy4s/pvuNc05difERT50X8eshN09MPlMtmGijXHBeg
-	qOAg=
-X-Received: by 2002:a05:600c:2d81:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bc2e5c2de0mr162167205e9.1.1797341617375;
-        Tue, 15 Dec 2026 05:33:37 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm56272175e9.0.2026.12.15.05.33.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 05:33:37 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: Sean Young <sean@mess.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1797341654; x=1797946454;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
+        b=Z6vtB6D7D1MSUpmrnDEyV/3LGYifJNWr2caXpwHwiXiJmX2QuireI+0LaU+Pi0z0mO
+         eGtRwmEC6lcazINDqYJl61GA7LTXt0FFUf+wfE9rqQsT6Ko2TkoL3a3EI8UQcolkDPqB
+         +yDErtXJcW/NFB0e8q0atlebooxfQW5vg7dqjLIlHHhUuI2MiH6aROXwg6mzebzOAxYM
+         koCqJGg9nf4Vve0Mue/EC3+xDam9oxShayqHDft9Id85NBwRXYbYlkxpA4KNNFWNAdyK
+         qFjmPvfiFRrxnPBuNW0Em/AlbA3qrzhqVY8V9wCeZzOYa8qzpXI+vGtlwgIlcN/alHKr
+         pWIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwBRDgMFtuKwTbgfatcvueOuOjmRhoDTppeKrst0hMRDxqfpHgsW/x19/QB6DpAjj7HHk5x+8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKnnS9SOXQ2l6xbccoQiJtEQgWB7bPLp4KgLJbHtEzidMhGAVw
+	hEpvv2/PR0qLmg3H+nrdpsIxWoN9tV0s0YkaH0bVXqhrQd+w4519L1FRcfvXBscmVEgrnPd4El2
+	lqDMunQvtEiU5vDNMKFZhgoF/wL3e2yzVUksdFGFhprrtcIQi3xEb1jU/mw==
+X-Gm-Gg: AZFdTZcRlCOaBuYDb4X05CfkXzvDD4dhSAx4mfovXWxArtzsRuMGiSAXWPFiexmsDAs
+	rMXDeSabRxpOev3BY77CGlze0UUPwlKF7w1Jcg+m2cuLPRuXvzRvKJuI/wbV9e11hDYXcfnOvqZ
+	nVdQqN059hl9uLsDVDk4rOyH3pM06JSKkKN1/4MPqCNcdNJo3KPpkmJ/ccggoUdKZgT7H/GlApB
+	181jiBZhggkHC17lUSzLcbRy7YSOn8nWsa1WoqxoYMKERBJ9HHakSrTb6RtUM/4yJzR/xTHpJ7y
+	7K4/NwHN/f2T7cIGFI/st26TnFc9kkOqfMsAhgszVyy21WQ6RORxH62/4VNaD8ZIRZML8Y0XIV+
+	4xd4qN9lhcaEpQ9bjVt2lIjuSR6SC3NtMw8AxsoC3XCfCybDuyCrBdW4SI7/f4D9ymdU0ApAkNq
+	eyipf6utrAQxwMTvhBMucLalq43mx36KxT73kW+e50uPi5TsRQI7wSqCGimjX/QXQ1UqGyl80ud
+	4NjKz89Qt/IRiiPiVKwd9Yd4emW8XXgxvasJrd9sf0QT0h9stNS
+X-Received: by 2002:a05:620a:4626:b0:939:f49c:1b30 with SMTP id af79cd13be357-94b002d331fmr1827589885a.13.1797341654236;
+        Tue, 15 Dec 2026 05:34:14 -0800 (PST)
+X-Received: by 2002:a05:620a:4626:b0:939:f49c:1b30 with SMTP id af79cd13be357-94b002d331fmr1827585685a.13.1797341653862;
+        Tue, 15 Dec 2026 05:34:13 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2b4d698sm120074585a.0.2026.12.15.05.34.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:34:13 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: James Sawyer <james@jamessawyer.co.uk>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	ceph-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] media: lirc: drop the lirc_dev reference in lirc_unregister()
-Date: Tue, 15 Dec 2026 16:33:33 +0300
-Message-ID: <20261215133333.66860-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+Subject: Re: [PATCH v3] ceph: bound the split lists in a snap message before skipping them
+Date: Tue, 15 Dec 2026 13:34:08 +0000
+Message-Id: <20261215133408.3654392-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210-ceph-snap-split-bound-v3-1-369459ed2abf@jamessawyer.co.uk>
+References: <20261210-ceph-snap-split-bound-v3-1-369459ed2abf@jamessawyer.co.uk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,61 +123,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lirc_register() initializes dev->lirc_dev and takes a reference on
-dev->dev, which is dropped by lirc_release_device(). However,
-lirc_unregister() calls cdev_device_del() without dropping the
-reference from device_initialize().
+Hi James,
 
-This prevents both lirc_release_device() and rc_dev_release() from
-being called, leaking the rc_dev structure, raw event state, device
-names and the raw event thread's task_struct.
+Thanks for addressing my concern from v2. When the lists don't fit in
+a non-split message, setting p to e makes ceph_update_snap_trace()
+reject the trace, so the client still fences I/O and closes the MDS
+sessions.
 
-Restore the put_device() after cdev_device_del(). It was removed by
-commit 7e45d660e4d4 ("media: lirc: allow lirc device to be opened more
-than once"). Open files keep the lirc device alive through the cdev,
-and lirc_open() holds a separate reference on dev->dev, so the device
-is not released prematurely.
+Reviewed-by: Alex Markuze <amarkuze@redhat.com>
 
-I found the leak with kmemleak during repeated unbind/bind cycles of an
-RTL2832U USB stick (dvb_usb_rtl28xxu), using tests scripted with the
-help of Claude Code.
-
-Tested on media-next with KASAN, kmemleak and kprobes. Before the
-fix, five unbind/bind cycles resulted in five calls to
-lirc_unregister() and rc_free_device(), but no calls to
-lirc_release_device(), rc_dev_release() or ir_raw_event_free().
-With the fix, all three release functions were called five times.
-
-Also tested unbinding with /dev/lirc0 held open and ir-ctl blocked
-in read(). The reader was woken with ENODEV, subsequent read() and
-ioctl() calls on the stale fd returned ENODEV, and the release
-occurred on close. No KASAN reports were observed.
-
-Fixes: 7e45d660e4d4 ("media: lirc: allow lirc device to be opened more than once")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
----
-v2: use the full commit description style for 7e45d660e4d4 (Media CI)
-v1: https://lore.kernel.org/linux-media/20261215120845.56327-1-ahmetbilalyazicioglu@gmail.com/
-
- drivers/media/rc/lirc_dev.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index f7b8f1f66d9b..34f0dfec2ae1 100644
---- a/drivers/media/rc/lirc_dev.c
-+++ b/drivers/media/rc/lirc_dev.c
-@@ -790,6 +790,7 @@ void lirc_unregister(struct rc_dev *dev)
- 
- 	cdev_device_del(&dev->lirc_cdev, &dev->lirc_dev);
- 	ida_free(&lirc_ida, MINOR(dev->lirc_dev.devt));
-+	put_device(&dev->lirc_dev);
- }
- 
- int __init lirc_dev_init(void)
--- 
-2.56.0
-
+Alex
