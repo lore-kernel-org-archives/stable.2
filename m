@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340957;
-	b=lNVqsmHXYsNMkWD/ROTIRcUPxuHWI3YGmMJK4jr5FzN+xg9T5+OOF2umU1owtbt2ohEv
-	 e481EZZL0VTayRajbITvh4WPZ/nAZ88cPvngsxKbv4KfYTvQ13jdKH//ONGDiJeEZ3bmB
-	 ahd6iqpiI17DEU59E1ZvYJfsRRzoydajXwqyoUxyt4BRgXIf5+Gs1sLiNhczbgi1kHusi
-	 1SsrkTBKuOYGRqK76+q+JzQR8xAKOssD+VELEQ0yH21fjlivWuefRreU85VWCiHLVGm4l
-	 CogbP4nGMMrhXUaA0xh6vPi+A2k6d9FXWdS4m3F5Hpyj+0tGwRwoBJVtt6BlAL6n52Q==
+	t=1797340960;
+	b=bRbWHAoHXNh2yODr6MF9U3vDMDojP2VLEldw76b0bRbs1Knqo111MI9YQl/UWt3KoRRr
+	 +EYK9C8qsDzngu9HwDWUe5vowCO564NdlGYeH5cC/7gNdFrwehbve/B461IUYDcXdEqNi
+	 qIByqN89bVv/jrvVADsjCXHIjT+HqBrWU1pVw9pyrCJ4DAFGvu1WJNUAy0L/UP6ai+/NG
+	 Sx7Ys5RU6T4dUwRm0tLVgqWcF0w3sg8TS6/OBdU6mQIdwnNgJLaX1d0Dm0Xzv+n9jq36t
+	 iOZFXm/KVKiuhkga7GPNwpKKx4CYoVOmxJ70HQPH1vF7OyFqxo6PAX9aUIPEE/UgVqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340960;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AO7ixoFtVWCyczOqFj6nCJ28eGQ4Y34jf+2kCtbcxt4=;
-	b=KgZhGu/3dHtvOrMagcNhX/JGpDiDLzYh0mmF6GiPcZBCuAHzisyC8SM8DsUJ0pJqk+Yx
-	 4w9tWbuCJ8HE4qosE2FkuLeD0OOtOYeuP4pAX1G2pNLp4FyMs/S/1hdkC5x+wU/EZRXdH
-	 V3zaKmUR/9aUiJq+fPu2KfnYFEfgL55kosh6SUE4mQbd1y7n3EjOE+q3HJio0/y5MpGlL
-	 rXCwn3xKkYJHl1khKppnXX2OkCmupq2X+nAZih3frm7kX36vUdO5pUH1Nf62UkvstTiKT
-	 cltRP+WRjQWMWbeGB3vKahbKn4KhSKyzfEgsE4+vPSRB4r1Dov2PB/6D7LdVMOYT6bQ==
+	bh=fCgNy5sh4RFEnOOwqAr7BQeS7+7v6OgWa0jtS1aWdUc=;
+	b=n5LoChTCKx30gikblQr9yXU4yS2EuZ/wDUPEJnHy/mPLGaLwIGrrafXgpmJll0C3wIF7
+	 1CcWgFS+2z4rPwoY87ICXorvu2aoPTZY68rOQMfidMt6tUWoJDVYFzVUfL2Yp8PmukQAV
+	 t5rPvRnbqcejM2PbUfxTUdoq3KpjXxLVzDq8nr06d3oQqXubsIWOQgGIe+hCjDn/eNbOl
+	 TBSUGvo1ZYxVVGDv6Z7tgAQZMUgff8mBBlhd0gfhSH92vkjC0Nxb7gUTIK5+ji/WMJ3I7
+	 MrJq5HH/HJqcEPHlbeJ+qbmFN1JWenuCSoA5oNLdwLOOWodmyfpZdETiLBb1Y0nCHlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC+cf6Vu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q6uCIP6D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C536606A32E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4DA606A338
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC+cf6Vu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E19C91F01569;
-	Tue, 15 Dec 2026 13:22:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q6uCIP6D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B211F01569;
+	Tue, 15 Dec 2026 13:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340957;
-	bh=AO7ixoFtVWCyczOqFj6nCJ28eGQ4Y34jf+2kCtbcxt4=;
+	s=korg; t=1797340960;
+	bh=fCgNy5sh4RFEnOOwqAr7BQeS7+7v6OgWa0jtS1aWdUc=;
 	h=Subject:To:Cc:From:Date;
-	b=EC+cf6Vuf2cqj3VAcWf3RRYxpu2tNP6L2vPG01mvC6yA1E8C4Uk7tmyQL04iGhhTh
-	 jtfB/+RjFuEYadaPRsw1x7eSP1FLOozKhZa1AAUJXQpMJJfAmpgj0ADrnPxYZbCfEX
-	 e0fJgCXo/FsnbsHcIcWj48PYNDpx/TJtGFTlM7rI=
-Subject: FAILED: patch "[PATCH] ionic: limit TSO segments to the minimum Tx ring size" failed to apply to 6.12-stable tree
+	b=Q6uCIP6D6FLC3hjlr8TnuQfwC08QkNeKJY9r2EzWD0HAlXumNWiYX97D0ZB+OgiJZ
+	 wZfm383ZtZHyKWng7duaLQVVPIdFj+NWlcMj2IBGm2Uozdc4YCTs6sxtDR1+feAV/1
+	 +gHRXFWjI057lhexHKSY24sdsyO20LVmlRZ05PpQ=
+Subject: FAILED: patch "[PATCH] ionic: limit TSO segments to the minimum Tx ring size" failed to apply to 6.1-stable tree
 To: nikhil.rao@amd.com,brett.creeley@amd.com,kuba@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:16:42 +0100
-Message-ID: <2026121542-reverb-probable-83f2@gregkh>
+Date: Tue, 15 Dec 2026 14:16:43 +0100
+Message-ID: <2026121543-skipping-bash-4f64@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0778833b9602b2f1b331e2a2d69243847aea95d0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-reverb-probable-83f2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121543-skipping-bash-4f64@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
