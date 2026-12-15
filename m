@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350495;
-	b=PyXrWZbe3e42hg5zHLmRXuSCMtxAZeFfDWgjS9HzBMQmeOTtuvX/UanNWNDCa5tDeH6y
-	 utue6QJQgFpkhzWDGAZkyfbGYQjzuYHs6mVnLW+R2Cbt0hoJiNDeSLpxhnAiuJ9faXq0Y
-	 UrkLuh2Pqps4aWn/jUO26MgrRi8PoWbRji79OSLS5nTIm9hC/xGDzP2NllW7Jh9b9zCM+
-	 TaJJDvzuEZsNVAcUBZ2BtnDWV6a+nvDnfEtsbvinqfgZ394H8yhq7KDnQ+U25vPYopPEG
-	 cyT2+5keI7j0dM0cVI6z7gfAT09QvGmKqIimar51pqgmZG3MU7MrK8S3GoG8DDXAQYQ==
+	t=1797350498;
+	b=NuF6mZlqO6jsbIj4dPwOZyO+vFcSHKJJ0X6sUbXnip/onODueU/r7myVqqFz/cnE0BXY
+	 IRGZztUweEx01W9jq6e/fiwEsLlcA5yLOjH6bH0Tj9WE7E58B4MDesBVNqzNJr/G0jQJ2
+	 14FRxZBtqEhfrtfk3Gg3QepMkWpe6mMFBk+WmvKQXUg6BCFdAzybYUzsC432CXRwUIbfb
+	 5xzDOPz2zKgWbqJsEhpg8+mh101BL64gD6YAKk7DCyzn0DXRE4iclX2fUx1nH8XHASRGH
+	 RxvS6sw4FEOkMBnVDfeXbWZ2qsC0Xu8CSPK+ZOZ/vOXLYzn003tq0h1XwzGMYhdW+fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350498;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=slOkAzgkbctxIOt2rfB+8kqKpQsSC1jJodQ5CkAMUTE=;
-	b=viT9DqWqQRRF+9lfol7lkbawlcsY5PbDylnVviFpJ9lzmF/DNa8kof03Wa2h1g+GqGQF
-	 WGaJJ0seU2dzuSkoVTnjVJM3Floou77Dsn5CixUPRcZtFTFdW/ums3j/cu8gQfDaQeQoF
-	 UncuAklbb5Sr3esASoQtHkgD6kD+WnwlyAh9rIoYL7WpAh/7Zt6zz+bQxA23e9QKCh/4d
-	 iVMVrICgtCab/F+RhUnsjO9NIWyN2IDWW+qFh4n9b5ReUFGJ7ahHPxDNOPzyVpee7E3RN
-	 My6FxXWGnvWMkKDEdLQuJaQUaaVG8NyMo7Wysb5ARF/SK0fTOsgBQ19rnLUDX2aMgng==
+	bh=xnCqG0+iD7Oe23LK4alpXbTsr+Y/jjTmW3btLiSI+Vw=;
+	b=WmJxjuoPwa0oSmEo3z4pdAPVuiwJEj+c+9yP5FeCAFmbfiNkVMJ+OOymQ9so3On1MEIR
+	 gh+N8GKjhwDPqf8OXZTGQPXBI+e6oKa4kMksgHZ+mCuu9URnDIw9xr6eRSMMVrgk1aTq5
+	 fFv2p/Aua2xpkEDFJrLr6qJyfz/s3zAakhveDh1RjY9QXzDpOEeVOpVlcMIPCBrPbkv4e
+	 VM+VDN5I7ZZ/H8pqXDu+Af4XjgjxVciqjP3xhkGnzo/F0lFM/ajuOwGdiTqPzvu19Sxns
+	 6TWKfqA3RyKfBh5wyDvIghUYqBqMjQP8vS0XucA4GYkgEOSyAh2ObsmRzVZXDrcQ65A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2ptc6d0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmJW+b5R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51E2606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8766606A68B
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2ptc6d0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F061F01565;
-	Tue, 15 Dec 2026 16:01:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmJW+b5R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0A381F01564;
+	Tue, 15 Dec 2026 16:01:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350495;
-	bh=slOkAzgkbctxIOt2rfB+8kqKpQsSC1jJodQ5CkAMUTE=;
+	s=korg; t=1797350498;
+	bh=xnCqG0+iD7Oe23LK4alpXbTsr+Y/jjTmW3btLiSI+Vw=;
 	h=Subject:To:Cc:From:Date;
-	b=L2ptc6d0psr1rSkVC5Xm5rKHv9axfXjPzy4UtUo3hD2V+PmLRx/5TwECG5R+P7ZEh
-	 McPTvvh9EecVFGkb2Cnf8smwqzXAFnPwwFKMN5AZY0rJBJNdgXUUTfAVQjhUo4nPb5
-	 3x1Bqnbw/hhrbNli5AxJ25fAkPMfxrvZvm+KxQy8=
-Subject: FAILED: patch "[PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length" failed to apply to 6.6-stable tree
+	b=CmJW+b5RIuup/9jJ0cXvQFEVL7qP06SnUzN29jVDBdCZmpwxqSBuxAmcErXaZYE9A
+	 /+aVN+ROGUJZMOC/H/IsV5USUFu/7mQYcDxg2ybvT54+ucBjEv+5o4Pewh7utY/EPq
+	 I/Rp+PR1J1kyOOzAnKjPraj3E+RKc5uYIbQ3yEfQ=
+Subject: FAILED: patch "[PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length" failed to apply to 6.12-stable tree
 To: somesh.dey@oss.qualcomm.com,broonie@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:45:15 +0100
-Message-ID: <2026121515-scrubbed-resonant-0a1f@gregkh>
+Message-ID: <2026121515-reattach-mushy-fb39@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5bb070e3f968b58901b5899b6a8970042ecf2882
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121515-scrubbed-resonant-0a1f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121515-reattach-mushy-fb39@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
