@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350546;
-	b=SucVzu0Rmk7txPuGZnLvk6Uev0jYi/iBOEU4nQCwGNMysZ3aH4khG7MtBdTNMQo/1jcf
-	 7BIbRRy6NjUeaAaFNIC26AAwU/qnyh8a6hxCN3zWd70v9+MUm4wzPz82GzWIdWIUUZlBs
-	 ab0EyTI1EUP9k2qXIROMjlkCSAFFYlp9Fduo+kUnD2BBvnl1CPyafvmq7TiLcWJmWA6Mp
-	 CMkPR4kLZCKkLB/Wvf+l8N/CD4mqqbaHGOIzciyG0mqmJeiwHIyM4SoxCYdDibc29lQt4
-	 NDAVw1EhUUyslM4n/4QqnYr8mPpWVuLsL4ELyni2sd4SUM9pZST2QTbHuCdfRcKkLVQ==
+	t=1797350549;
+	b=y7iI7Z0rpBQ7/a/TzcnAyINY4WYestz8ywn4q16e3hG1nlTfVkUbhnMmwvRLXElhHNSP
+	 rTDN9xLKTXoTNJ83dOrAn/zKnYbIKqiZc9cuOh189MCqeokThpN46b3XRA/mq9Dc0YPDq
+	 j2d0b/cSCcXR5UXSOCLo9M0fHfZswe1TvaWOw0FADIHUhcSQCDwEvWy2yXPifztAWbNOj
+	 19iQLat8a2+Pwts4gYYqRoqG+w+xBxeqST0M0ETU04iq9w+q3toOW9gwqkEdZkzQ/XOwu
+	 l5wtWltNblh4PaV84JqEHoKMqpwCG1csj2l9laM/SujsR2NqyJ0mddPL5esuMVhNMnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350549;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=C1sFbU/kjwKtOtZe7jyE1BNHQyp0I+6B1xVsrTKIFAc=;
-	b=ee7QYkIIZflHwMHNA4MISA+1+m+ukhOqkdpJMriYVr3S53psLqORqI9zk0Qtjj5d4rUh
-	 tHlpm8HgJiUrSB6mWQhdwr+Yj0I1RL8TQaXgN75o0Do+Ju3grURVS5f94IxRNecbOMv9n
-	 Iq14VUcR0zLCmFssqsaZwcJ7PbIW+Y/bUWtdC+/AE4GozDQ6UeOVI3kHweZ5Jg5lIBZCX
-	 pUH8pIMk4H8g3C5gE/+17Znw7k5TdUbrFF9xJHgo2qHNARgSt0PHtGuAgMfZIT7vifVit
-	 +Q2JSMqSnxYDS4UmB7KMJAFW87MnZDHnfZgqvfwTuzk44e9X2KCzR0cw+aoy4iSzlxg==
+	bh=tig7cWRJnoL0oWrnb8g6EpXMGihnPoqFQ3FCVTSTKGA=;
+	b=PjE9++eeWKtd8hu2dXafYYSnYjOc/CjJkMMToVBbOKuKti2b+1a8ROHFR/A0CSAQv6zR
+	 q7Nki1OWRi5hBOCdTtUpg8E0oXRHoKMDxO9yDBP54Y0Afy+U805Ul+pYdJkR5eDKe0KxZ
+	 5VXc6roNEE8LSUmwS/fnGY4aYKvl4/LSFau9kEPKJOxGXiIe19FtENgHdPEHWa3+nsk0Q
+	 7m+1bINv18ezN4G1keqfX3f+mMcLiLM30trpF7TJnhgni4PNgh/eZRO3NvjcCMxuz/5yp
+	 WLUS+IG+NZQbiyNwYGO52D4ML6FWOz/TA8KplXz9m2qzCl9ub/Ox5vGFFL699CG21Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ji18MHIJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wnbef/MP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D39B606A33B
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF7DA606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ji18MHIJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCF01F01564;
-	Tue, 15 Dec 2026 16:02:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wnbef/MP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536CC1F00936;
+	Tue, 15 Dec 2026 16:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350546;
-	bh=C1sFbU/kjwKtOtZe7jyE1BNHQyp0I+6B1xVsrTKIFAc=;
+	s=korg; t=1797350548;
+	bh=tig7cWRJnoL0oWrnb8g6EpXMGihnPoqFQ3FCVTSTKGA=;
 	h=Subject:To:Cc:From:Date;
-	b=ji18MHIJnIq11c6xit9FCrz3WxUyVy1GDDIuhw+fGMwGBrlx5m2+RFzI+BttsCFWD
-	 qd2BR5fKzGvAYydMIjm32ZduVz/5zD/IpaZ0+ckbQY/UiTSt7VfF+Jv2uHIAxux3Vc
-	 E0wnJO3+RWUc6ItNHtZpabdLa9Wfg/ZYlSxZoKgE=
-Subject: FAILED: patch "[PATCH] fprobe: Use unique IDs to tell fprobes apart" failed to apply to 6.18-stable tree
-To: mason@kernel.org,mhiramat@kernel.org
+	b=wnbef/MPtOePyj/0AHE2DSHCAaR80zAkIe/uvHI3Kq7GLfF7FWXR0UBR1Gw5lLse9
+	 wSrWTmlv0sWEzRmAhmVOZepAQy/dH6/M4x7CLK68QAPJ6GxJCp/21QruoRybkFp6Nq
+	 sowpPImZ23zNNIIQLdik9jySOZSU8Yqd/ma9ChLw=
+Subject: FAILED: patch "[PATCH] fuse: don't truncate under a shared inode lock in" failed to apply to 6.12-stable tree
+To: mszeredi@redhat.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:49:04 +0100
-Message-ID: <2026121504-punctual-crock-95a5@gregkh>
+Date: Tue, 15 Dec 2026 16:49:16 +0100
+Message-ID: <2026121516-dynasty-enduring-b605@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 9b053c350a4ab17ac9d7a8da91ad2d0742e4488b
+git cherry-pick -x 19a98978259e6b447d1eb2eaba35d897762b4ab5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121504-punctual-crock-95a5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-dynasty-enduring-b605@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,281 +79,129 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 9b053c350a4ab17ac9d7a8da91ad2d0742e4488b Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Sun, 13 Dec 2026 19:59:45 +0900
-Subject: [PATCH] fprobe: Use unique IDs to tell fprobes apart
+From 19a98978259e6b447d1eb2eaba35d897762b4ab5 Mon Sep 17 00:00:00 2001
+From: Miklos Szeredi <mszeredi@redhat.com>
+Date: Mon, 23 Nov 2026 17:08:58 +0100
+Subject: [PATCH] fuse: don't truncate under a shared inode lock in
+ fuse_direct_IO()
 
-fprobe_return() can call the wrong fprobe's exit_handler, or a NULL
-pointer, if an fprobe is unregistered while the traced function sleeps.
+On a failed write fuse_direct_IO() rolls back the i_size extension done
+by a partially completed extending write.
 
-fprobe_fgraph_entry() stores a pointer to the fprobe on the shadow stack.
-If that fprobe is freed and a new one reuses the memory, fprobe_return()
-can't tell them apart:
+	/* For extending writes we already hold exclusive lock */
+	if (ret < 0 && offset + count > i_size)
+		fuse_do_truncate(file);
 
-    traced function             tracefs
-    ===============             =======
-    fprobe_fgraph_entry()
-      write_fprobe_header(old)
-    schedule()
-                                unregister_fprobe(old)
-                                register_fprobe(new)  /* same memory */
-    fprobe_return()             /* other fprobes still need it */
-      fprobe_registered(old)    /* true, finds new */
-      new->exit_handler()       /* NULL if new is entry-only */
+The comment states the safety argument: if the write extends past EOF,
+then fuse_dio_lock() must have taken the inode lock exclusively, so
+fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is
+serialized against other truncates.
 
-The fix used here is to store an ID instead of the pointer. Each
-registration gets a new one.
+That argument does not hold, because the two sides test different
+snapshots of i_size.  fuse_dio_wr_exclusive_lock() decides on the lock
+mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads
+i_size_read() afterwards.  i_size is not protected by the inode lock in
+fuse, only by fi->lock, so it can shrink in between.
 
-fprobe_return() can find an earlier tracer's timestamp where it expects an
-ID. To tell them apart, IDs are stored with the top bit set.
+Fix this by only rolling back when the inode lock is held exclusively,
+which is what fuse_do_truncate() requires.  Pass that down from
+fuse_direct_write_iter(), which already knows; the ->direct_IO instance
+is only reached for writes through generic_file_direct_write() from
+fuse_cache_write_iter(), which always holds the lock exclusively.  It is
+also reached for reads from generic_file_read_iter() with no inode lock
+held at all, but the rollback is write-only, so the flag is ignored
+there.
 
-If an fprobe is registered again while the traced function sleeps, it no
-longer sees that function return.
+Skipping the rollback in the shared case is correct: the write was
+non-extending when the lock mode was decided, so there is nothing to roll
+back.  Should a concurrent shrink have left i_size larger than the
+server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already
+been called and the next getattr resyncs it.
 
-Link: https://lore.kernel.org/all/20261208213303.15984-2-mason@kernel.org/
-
-Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
+Fixes: 153524053bbb ("fuse: allow non-extending parallel direct writes on the same file")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-dd214614-11a0-4836-a4f8-d013da3d86b7
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
-diff --git a/include/linux/fprobe.h b/include/linux/fprobe.h
-index be1b38c981d4..25105a04f40e 100644
---- a/include/linux/fprobe.h
-+++ b/include/linux/fprobe.h
-@@ -38,6 +38,7 @@ struct fprobe_hlist_node {
-  * @hlist: The hlist node for existence checking hash table.
-  * @rcu: rcu_head for RCU deferred release.
-  * @fp: The fprobe which owns this fprobe_hlist.
-+ * @id: The ID of @fp.
-  * @size: The size of @array.
-  * @array: The fprobe_hlist_node for each address to probe.
-  */
-@@ -45,6 +46,7 @@ struct fprobe_hlist {
- 	struct hlist_node		hlist;
- 	struct rcu_head			rcu;
- 	struct fprobe			*fp;
-+	u64				id;
- 	int				size;
- 	struct fprobe_hlist_node	array[] __counted_by(size);
- };
-@@ -57,6 +59,7 @@ struct fprobe_hlist {
-  * @entry_data_size: The private data storage size.
-  * @entry_handler: The callback function for function entry.
-  * @exit_handler: The callback function for function exit.
-+ * @id: The unique ID of this registration.
-  * @hlist_array: The fprobe_hlist for fprobe search from IP hash table.
-  */
- struct fprobe {
-@@ -67,6 +70,7 @@ struct fprobe {
- 	fprobe_entry_cb entry_handler;
- 	fprobe_exit_cb  exit_handler;
- 
-+	u64			id;
- 	struct fprobe_hlist	*hlist_array;
- };
- 
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 47d565a1e2c5..7b34a0fc8e6c 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -15,8 +15,6 @@
- #include <linux/slab.h>
- #include <linux/sort.h>
- 
--#include <asm/fprobe.h>
--
- #include "trace.h"
- 
- #define FPROBE_IP_HASH_BITS 8
-@@ -29,7 +27,7 @@
- 
- /*
-  * fprobe_table: hold 'fprobe_hlist::hlist' for checking the fprobe still
-- *   exists. The key is the address of fprobe instance.
-+ *   exists. The key is the address or the ID of fprobe instance.
-  * fprobe_ip_table: hold 'fprobe_hlist::array[*]' for searching the fprobe
-  *   instance related to the function address. The key is the ftrace IP
-  *   address.
-@@ -124,18 +122,38 @@ static bool fprobe_registered(struct fprobe *fp)
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 993a1d2b3151..545d29dedcd7 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1825,14 +1825,15 @@ static ssize_t __fuse_direct_read(struct fuse_io_priv *io,
+ 	return res;
  }
- NOKPROBE_SYMBOL(fprobe_registered);
  
-+/* Find the registered fprobe with this ID, see add_fprobe_hash() */
-+static struct fprobe *find_fprobe(u64 id)
-+{
-+	struct hlist_head *head;
-+	struct fprobe_hlist *fph;
-+
-+	head = &fprobe_table[id & (FPROBE_TABLE_SIZE - 1)];
-+	hlist_for_each_entry_rcu(fph, head, hlist) {
-+		if (fph->id == id)
-+			return READ_ONCE(fph->fp);
-+	}
-+	return NULL;
-+}
-+NOKPROBE_SYMBOL(find_fprobe);
-+
- static int add_fprobe_hash(struct fprobe *fp)
+-static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter);
++static ssize_t __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
++				bool exclusive);
+ 
+ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
  {
-+	static u64 next_id;
- 	struct fprobe_hlist *fph = fp->hlist_array;
--	struct hlist_head *head;
-+	unsigned int bucket = hash_ptr(fp, FPROBE_HASH_BITS);
+ 	ssize_t res;
  
- 	lockdep_assert_held(&fprobe_mutex);
+ 	if (!is_sync_kiocb(iocb)) {
+-		res = fuse_direct_IO(iocb, to);
++		res = __fuse_direct_IO(iocb, to, true);
+ 	} else {
+ 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
  
- 	if (WARN_ON_ONCE(!fph))
- 		return -EINVAL;
+@@ -1856,7 +1857,7 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
  
--	head = &fprobe_table[hash_ptr(fp, FPROBE_HASH_BITS)];
--	hlist_add_head_rcu(&fp->hlist_array->hlist, head);
-+	/* The low bits of an ID are its bucket in fprobe_table */
-+	fp->id = next_id | bucket;
-+	fph->id = fp->id;
-+	next_id += FPROBE_TABLE_SIZE;
-+
-+	hlist_add_head_rcu(&fph->hlist, &fprobe_table[bucket]);
- 	return 0;
+ 		task_io_account_write(res);
+ 		if (!is_sync_kiocb(iocb)) {
+-			res = fuse_direct_IO(iocb, from);
++			res = __fuse_direct_IO(iocb, from, exclusive);
+ 		} else {
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -2774,8 +2775,13 @@ static inline loff_t fuse_round_up(struct fuse_conn *fc, loff_t off)
+ 	return round_up(off, fc->max_pages << PAGE_SHIFT);
  }
  
-@@ -151,85 +169,44 @@ static int del_fprobe_hash(struct fprobe *fp)
- 	if (!fprobe_registered(fp))
- 		return -ENOENT;
- 
--	fph->fp = NULL;
-+	WRITE_ONCE(fph->fp, NULL);
- 	hlist_del_rcu(&fph->hlist);
- 	return 0;
- }
- 
--#ifdef ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--/* The arch should encode fprobe_header info into one unsigned long */
--#define FPROBE_HEADER_SIZE_IN_LONG	1
 +/*
-+ * An fprobe's header on the shadow stack has its ID and the size of its data.
-+ * The top bit tells it from the times that other tracers leave there.
++ * @exclusive tells whether the inode lock is held exclusively.  Only then is
++ * it allowed to truncate the file in the error path below.  It is only looked
++ * at for writes, so read callers may pass anything.
 + */
-+#define FPROBE_HEADER_FLAG		BIT_ULL(63)
-+#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(u64))
- 
- static inline bool write_fprobe_header(unsigned long *stack,
- 					struct fprobe *fp, unsigned int size_words)
+ static ssize_t
+-fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++__fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
  {
--	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD ||
--			 !arch_fprobe_header_encodable(fp)))
--		return false;
--
--	*stack = arch_encode_fprobe_header(fp, size_words);
--	return true;
--}
--
--static inline void read_fprobe_header(unsigned long *stack,
--					struct fprobe **fp, unsigned int *size_words)
--{
--	if (!*stack) {
--		*fp = NULL;
--		*size_words = 0;
--		return;
--	}
--	*fp = arch_decode_fprobe_header_fp(*stack);
--	*size_words = arch_decode_fprobe_header_size(*stack);
--}
--
--#else
--
--/* Generic fprobe_header */
--struct __fprobe_header {
--	struct fprobe *fp;
--	unsigned long size_words;
--};
--
--#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(struct __fprobe_header))
--
--static inline bool write_fprobe_header(unsigned long *stack,
--					struct fprobe *fp, unsigned int size_words)
--{
--	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
--
- 	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD))
- 		return false;
+ 	DECLARE_COMPLETION_ONSTACK(wait);
+ 	ssize_t ret = 0;
+@@ -2869,14 +2875,31 @@ fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
  
--	fph->fp = fp;
--	fph->size_words = size_words;
-+	*(u64 *)stack = FPROBE_HEADER_FLAG | (fp->id << FPROBE_DATA_SIZE_BITS) | size_words;
- 	return true;
- }
- 
--static inline void read_fprobe_header(unsigned long *stack,
--					struct fprobe **fp, unsigned int *size_words)
-+static inline bool read_fprobe_header(unsigned long *stack, u64 *id,
-+				      unsigned int *size_words)
- {
--	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
-+	u64 header = *(u64 *)stack;
- 
--	if (!*stack) {
--		*fp = NULL;
--		*size_words = 0;
--		return;
--	}
--
--	*fp = fph->fp;
--	*size_words = fph->size_words;
-+	*id = (header & ~FPROBE_HEADER_FLAG) >> FPROBE_DATA_SIZE_BITS;
-+	*size_words = header & MAX_FPROBE_DATA_SIZE_WORD;
-+	return header & FPROBE_HEADER_FLAG;
- }
- 
--#endif
--
- /*
-  * fprobe shadow stack management:
-  * Since fprobe shares a single fgraph_ops, it needs to share the stack entry
-  * among the probes on the same function exit. Note that a new probe can be
-- * registered before a target function is returning, we can not use the hash
-- * table to find the corresponding probes. Thus the probe address is stored on
-+ * registered before a target function is returning, we can not use the IP hash
-+ * table to find the corresponding probes. Thus the probe ID is stored on
-  * the shadow stack with its entry data size.
-  *
-  */
-@@ -651,8 +628,8 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
+ 	if (iov_iter_rw(iter) == WRITE) {
+ 		fuse_write_update_attr(inode, pos, ret);
+-		/* For extending writes we already hold exclusive lock */
+-		if (ret < 0 && offset + count > i_size)
++		/*
++		 * Rolling back a failed extending write needs the exclusive
++		 * inode lock.  The i_size read above may have raced with a
++		 * concurrent shrink by the server, in which case this is not
++		 * an extending write after all and there's nothing to roll
++		 * back; the attributes were invalidated above anyway.
++		 */
++		if (exclusive && ret < 0 && offset + count > i_size)
+ 			fuse_do_truncate(file);
  	}
  
- 	/* Terminate the list, fgraph_reserve_data() does not clear it. */
--	if (used && used < reserved_words)
--		fgraph_data[used] = 0;
-+	if (used && used + FPROBE_HEADER_SIZE_IN_LONG <= reserved_words)
-+		*(u64 *)&fgraph_data[used] = 0;
+ 	return ret;
+ }
  
- 	/* If any exit_handler is set, data must be used. */
- 	return used != 0;
-@@ -668,6 +645,7 @@ static void fprobe_return(struct ftrace_graph_ret *trace,
- 	struct fprobe *fp;
- 	int size, curr;
- 	int size_words;
-+	u64 id;
- 
- 	if (!rcu_is_watching())
- 		return;
-@@ -681,12 +659,12 @@ static void fprobe_return(struct ftrace_graph_ret *trace,
- 	guard(rcu_sched_notrace)();
- 
- 	curr = 0;
--	while (size_words > curr) {
--		read_fprobe_header(&fgraph_data[curr], &fp, &size);
--		if (!fp)
-+	while (curr + FPROBE_HEADER_SIZE_IN_LONG <= size_words) {
-+		if (!read_fprobe_header(&fgraph_data[curr], &id, &size))
- 			break;
- 		curr += FPROBE_HEADER_SIZE_IN_LONG;
--		if (fprobe_registered(fp) && !fprobe_disabled(fp)) {
-+		fp = find_fprobe(id);
-+		if (fp && !fprobe_disabled(fp)) {
- 			if (WARN_ON_ONCE(curr + size > size_words))
- 				break;
- 			fp->exit_handler(fp, trace->func, ret_ip, fregs,
++/*
++ * Writes only get here through generic_file_direct_write(), which is always
++ * invoked with the inode lock held exclusively.  Reads also get here from
++ * generic_file_read_iter() without any inode lock, but @exclusive is not
++ * looked at in that case.
++ */
++static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++{
++	return __fuse_direct_IO(iocb, iter, true);
++}
++
+ static int fuse_writeback_range(struct inode *inode, loff_t start, loff_t end)
+ {
+ 	int err = filemap_write_and_wait_range(inode->i_mapping, start, LLONG_MAX);
 
