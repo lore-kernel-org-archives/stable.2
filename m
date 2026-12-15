@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348810;
-	b=ltbkWO2tERPFUowofj7G6COwcgknnVDPuSf7+0on4DPX3e4wdwiFruqNguiajAZ2JeZh
-	 lGlYRVuxIi35Y9/mwNlQ5ApDQCeG8+1M2gCrE/xqytdz5/Yl9Krsekl516A7+xuhAapjy
-	 YuiB2gibptDUX59S5UAYdsRvUDOJjBkKnZQSuRB0CuLhR26pgTUX26FYcbM8arwoVhH3R
-	 WCLp8IDn0r2onKcTKkfSJeq3xBPwP3/OU3EcQyPoSqsYYowiU4R6GJyxjHJGR7o19H2ZR
-	 3l0/69F/cB5bDa4fimVTAEtmto3Xf3anGxbLXgk3NHavmpnuzCx1bPlECWVnxo4SLfA==
+	t=1797348851;
+	b=JGW73eFKtGTPON6lCRlnmr2lZmjpjYj6o2wl+kLR2/I3t+RcjOvbdCU3oS6gUXZQb4T7
+	 kSLZJlSTkT9P8AlqYFAnKYhl8FKiNUrMTb3y0SA6jePQOOIVRapclMwaMP2ofMU3B85z7
+	 +HtMYBjCjMPT6OSRyJo1UoNvpDsQmmjNEIFUxDPAIleuEJerLM9Yob2L5dJZQm7EaFWxL
+	 cr+M24aUMsShRggLIX+/2wh4lBqiLtvnEj6jJa5vHJO+pbozwjUs0uEjOet4q0qDHTPrk
+	 Fd0oJoDwFNYiGJ+RTpe2tyx5Qu5wtQbYjfv7bKjgx4mHCWUNJ31SNmHkolc22KFg5Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JXwUEVLHgRjxozK+/JBYRJ5Zaims0UuXfS/TNtZtLk0=;
-	b=3i9xbiZCerQbSC9Xr9SCF+J0dEgUazLKqMcwRmE8N4GpkrYxvvz6LFMkFqGcLShnt2ZE
-	 WDwJfhdpByShRgBbpFCfFdmtb4REt96FTXaXnIBJ3BmNR/Q0xZ5Medyu+pGpto2SD8qnN
-	 N+Z9juD/qS5j30od9/DzCZG4XReRuqqNaUO/Wa/l9b1KQW8d0P8BjAkneNGRjI6DO9UV5
-	 TIRuWaevCEff/8S/oPD5IexlhKM/uz00B75RS70s6X5ForNrgnTmhHxLCfEv/akqh1SbR
-	 Y9/VTmrp/1hPVf8R4HU8xmVMuYXDhEo3oIfEzyeyvNbqBaww4LIBY6Y04+dhFtutp0w==
+	bh=2Vfu2PBiGX/H3v32c/RdK4DaT2RkZqtGoJVXu4S3KQQ=;
+	b=M3WPDaS2Bpg5hJX7Vg30mCVIvfDUk8KXdO9IcJVhK54/jlYwymkaLeWqtbge4NZWAme5
+	 BCdlIpwEmaVxoLEr3pEd7O7APY3OZ2NMU87tXuyYE4tKfwdyhA0TQlC3LhLkqFBBJI7yZ
+	 tpQWao9kEL4Wd+bMP6aJ06zX2xEuNXP2mc+K5k/CnJ7cA6dZhN8EUKglhEL+2ff26zHai
+	 6P08nSORX6QfCJFDkhhliDiVe8hGuN3eGl+jctRmLXTBPars9csFoGm0rSz0Z5A6IOnmi
+	 Vyjm1v3DOlSn3ssAwCyVylblgLqe8TTVjmQ38vbS+HC5d3/kdwv1RPWKAx+LG2GEsUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83hoGVo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlKNwTWg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F0A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB41606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83hoGVo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04B91F01564;
-	Tue, 15 Dec 2026 15:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlKNwTWg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BF631F01565;
+	Tue, 15 Dec 2026 15:34:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348810;
-	bh=JXwUEVLHgRjxozK+/JBYRJ5Zaims0UuXfS/TNtZtLk0=;
+	s=k20260515; t=1797348850;
+	bh=2Vfu2PBiGX/H3v32c/RdK4DaT2RkZqtGoJVXu4S3KQQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V83hoGVoLUHH/FfLxlS8CgAAQ0InkZC0R2DilbN2lMg+52MA7/JI71XlY0xUkcT5l
-	 oHeQ05zjkinKbH7OcOwh4mOhP8gIBUx9e01dSWKWQV/R5WSbg+ZvY06AyKBNyh5HVi
-	 OhPRT8EHw/KK6+XTl0njex6TUmCRDcS77AZ6E7dG2qNZF9TIdjn2rRzYjTATKOFto6
-	 62GsA1tAfZXb5tyTbBR/9AVSd58fvqEypjOEbN0OMV6bl0oxjmzKOqt8krGx0437sO
-	 EcJndLfde+JtTvwxE/iivYZI7duH9m9T6nMZI9lcuBg9oI0EjNDEd4zdai11EB2ztW
-	 dpVsc3Y8U97eQ==
+	b=KlKNwTWgmfuljSle8Aaa7yzTmf9agZtmp8Aol215matSKu63IJ8bXpf+m3fq40rvf
+	 ErbhIzRI6Zdl0K2pfN42XDq+wElU8bOgNvXiRjZbDpbV4K2xpF8NOCxJZOptpUyG8q
+	 3HdzIK0Vs5Ci0U+i00g43dYIgELvkAzawQJGu3hWUmGmJQ8Dx1D+0Nr/gMywQ8YmGH
+	 8bDIVtQNGC0N1viro0ocYzmS8NP9mdpHLXwGXdzKZFewc6rQTqYvLQjxJfKA6YpO3N
+	 Og9aXdAq8t9hzbkmblT45PNq5BL4Mrc8lq6UAqmHm7eNmRd/ykRZMZzEixWpby5AoG
+	 113XduNrtgHMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Matthias Goergens <matthias.goergens@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] btrfs: don't wait for ordered extents in nowait buffered writes
-Date: Tue, 15 Dec 2026 10:33:28 -0500
-Message-ID: <20261215153244.3811663-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] ext4: drop extra ea_inode ref in cached-block reuse path
+Date: Tue, 15 Dec 2026 10:34:09 -0500
+Message-ID: <20261215153319.3807580-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121558-untangled-jailer-41f0@gregkh>
-References: <2026121558-untangled-jailer-41f0@gregkh>
+In-Reply-To: <2026121538-upgrade-hazard-b52a@gregkh>
+References: <2026121538-upgrade-hazard-b52a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,120 +62,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e ]
+[ Upstream commit 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc ]
 
-lock_and_cleanup_extent() honours @nowait when taking the extent lock,
-but then waits for an overlapping ordered extent regardless of it:
+ext4_xattr_block_set() takes a reference on the ea_inode via
+ext4_xattr_inode_lookup_create() before it builds the new xattr block.
+The new-block path drops that reference once
+ext4_xattr_inode_inc_ref_all() has counted every entry in the block.
+When a separately built block is discarded in favour of an identical
+cached block, the cached block already counts its entries and the
+lookup reference is left unbalanced.
 
-  btrfs_start_ordered_extent()
-    wait_event(entry->wait, BTRFS_ORDERED_COMPLETE)
+Each affected reuse leaks one on-disk reference, and the ea_inode and
+its data blocks stay allocated after the last xattr referring to them
+is gone.  Setting the same xattr on two files is enough when the value
+needs an EA inode and the entry does not fit in the inode body: the
+second set reuses the first file's block and leaves the ea_inode at
+refcount 2, and removing the xattr from both files leaves it at 1.
 
-BTRFS_ORDERED_COMPLETE is only set by btrfs_remove_ordered_extent(),
-which runs from the ordered extent completion work, so this sleeps
-uninterruptibly until that work gets to run, and it starts a
-transaction.  A pwritev2(RWF_NOWAIT) buffered write must not block like
-that.
+Drop the reference when the entry was not written into the old block in
+place.  new_bh != bs->bh is not the right test: the in-place path can
+reach 'inserted' and match a different cached block, and there the
+reference belongs to the old block and ext4_xattr_release_block() drops
+it, so dropping it here too would under-count.  Conversely, new_bh ==
+bs->bh with a cloned s->base (re-setting an unchanged external value on
+a shared block) leaks the reference as well, so the check follows both
+branches.
 
-This used to be limited to writes starting below i_size, because the
-ordered extent lookup was guarded by a start_pos < i_size test.  Commit
-ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-dropped that guard so that appends also wait for the ordered extent left
-behind by a short direct write whose i_size was reverted, which made the
-wait, and the blocking with it, unconditional.
+If the decrement fails the filesystem is already broken: report the
+error and return it without rolling back, putting and clearing ea_inode
+first so that cleanup does not retry the decrement.  The reused block
+keeps its incremented refcount and its block quota charge; e2fsck
+corrects the refcount.
 
-btrfs_write_check() rejects a NOWAIT write with -EAGAIN unless the inode
-has BTRFS_INODE_NODATACOW or BTRFS_INODE_PREALLOC, so the inode has to
-have one of those: a chattr +C file, a preallocated file, or a nodatacow
-mount.  Those are the usual setups for database files and VM images,
-which is also where NOWAIT writes get used.
+Found by the Sashiko AI review bot while reviewing commit 54b6bd40898d
+("ext4: stop retrying saturated xattr cache entries"):
+https://sashiko.dev/#/patchset/20260802065941.1726052-1-matthias.goergens@gmail.com?part=1
 
-Given such an inode, an append write does reach the wait.  With i_size S
-and a direct write of L bytes of which only W get submitted:
-
-  task A: O_DIRECT append, short write  task B: pwritev2(RWF_NOWAIT) append
-  ------------------------------------  -----------------------------------
-  btrfs_split_ordered_extent() gives
-  the submitted part [S, S+W) its own
-  OE, so dio_data->ordered is left
-  covering [S+W, S+L)
-  btrfs_dio_iomap_end():
-    i_size_write(max(S, S+W))
-      <- i_size reverted
-    btrfs_mark_ordered_extent_truncated()
-    btrfs_finish_ordered_extent()
-      btrfs_queue_ordered_fn()
-        -> endio_write_workers
-      <- the OE is still in the tree
-  iomap_dio_complete()
-  btrfs_inode_unlock()
-                                        btrfs_buffered_write() at S+W
-                                          btrfs_inode_lock(BTRFS_ILOCK_TRY)
-                                            <- succeeds, A dropped it
-                                          btrfs_write_check()
-                                            <- passes
-                                          copy_one_range()
-                                            lock_and_cleanup_extent()
-                                              btrfs_try_lock_extent()
-                                                <- succeeds
-                                              btrfs_lookup_ordered_range()
-                                                <- finds A's [S+W, S+L)
-                                              btrfs_start_ordered_extent()
-                                                wait_event()
-                                                  <- blocks here
-  endio_write_workers eventually runs
-  finish_ordered_fn()
-    btrfs_finish_ordered_io()
-      btrfs_remove_ordered_extent()
-        <- sets BTRFS_ORDERED_COMPLETE,
-           B finally wakes up
-                                        -EAGAIN propagates back through
-                                        copy_one_range() to userspace
-
-Because i_size was reverted to S+W, start_pos equals i_size, which is
-exactly the case the dropped start_pos < i_size guard used to skip.
-
-Return -EAGAIN without starting the ordered extent instead.
-copy_one_range() passes that straight back and btrfs_buffered_write()
-returns it to userspace when nothing was written yet, so a nowait caller
-retries from a blocking context without IOCB_NOWAIT and takes the
-waiting branch then.  btrfs_try_lock_ordered_range(), which
-btrfs_check_nocow_lock() uses for the same purpose, already behaves this
-way.
-
-Fixes: ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-CC: stable@vger.kernel.org
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Adjusted context in lock_and_cleanup_extent() to account for an array of pages instead of a single folio. ]
+Fixes: 0a46ef234756 ("ext4: do not create EA inode under buffer lock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260916071046.2182813-1-matthias.goergens@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+[ sashal: Replaced the unavailable ext4_put_ea_inode() with iput(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/file.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ext4/xattr.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 87b8e4a2f9ac9..8580e43cc50e7 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -1018,7 +1018,14 @@ lock_and_cleanup_extent(struct btrfs_inode *inode, struct page **pages,
- 			unlock_page(pages[i]);
- 			put_page(pages[i]);
- 		}
--		btrfs_start_ordered_extent(ordered);
-+		/*
-+		 * Waiting for the ordered extent blocks uninterruptibly, which
-+		 * a nowait caller must not do.  Leave it alone and let the
-+		 * caller retry where blocking is acceptable, like
-+		 * btrfs_try_lock_ordered_range() does.
-+		 */
-+		if (!nowait)
-+			btrfs_start_ordered_extent(ordered);
- 		btrfs_put_ordered_extent(ordered);
- 		return -EAGAIN;
- 	}
+diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+index 60dd19b1dbdeb..f6ba9ead222ec 100644
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -2121,6 +2121,24 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
+ 			mb_cache_entry_touch(ea_block_cache, ce);
+ 			mb_cache_entry_put(ea_block_cache, ce);
+ 			ce = NULL;
++			if (ea_inode && !(bs->bh && s->base == bs->bh->b_data)) {
++				/*
++				 * The cached block already owns its EA inode
++				 * references.  For an in-place update the lookup
++				 * reference belongs to the old block and is
++				 * dropped when that block is released.
++				 */
++				error = ext4_xattr_inode_dec_ref(handle,
++								 ea_inode);
++				if (error) {
++					EXT4_ERROR_INODE(inode,
++							 "dec ref error=%d",
++							 error);
++					iput(ea_inode);
++					ea_inode = NULL;
++					goto cleanup;
++				}
++			}
+ 		} else if (bs->bh && s->base == bs->bh->b_data) {
+ 			/* We were modifying this block in-place. */
+ 			ea_bdebug(bs->bh, "keeping this block");
 -- 
 2.53.0
 
