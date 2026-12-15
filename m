@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348257;
-	b=r5KuCn9WWwKV0UxB7gj5cONv2uwWEGhfrAm2ZErrvaNOANhgKBr7R2+WGfZ6DkeqL8Qf
-	 TOHRDh+a9vocSDfh5z1vvSWW2E63U8rC7IAB77zX2XflComZJRUGnSfV66c0LSzrLzhkN
-	 XawRqvFYWNMtFzrSH+afwIDB597lVTyayjBvqUJbM0zA0rrrprWV8eFF7mwyH4Jylw2A9
-	 mS89LmnDLUzVMhwsOGGjWSixIoR75ATQGQr9yjk47CJNGQDS+mcoAzhnnEME+qwVaSgOK
-	 Q5UigKozje/lza6rW/3RL9VV278IewR0TYyhzb62eIDqzD7rAyR+IHjttOebhElkjqA==
+	t=1797348354;
+	b=gYsH++b8XXj1h9ys9MFYkVCNBcrURvIkbVPi/lLjM+Ic6n0Jt5j+hFoTBRTnWSuhH5UT
+	 hEABC6a9xguUFXcJAc7TAw/BwaHrJNafCeYWQzKQiIzvwnfs9TQefeGmIqm9OhLfbnPLZ
+	 /9vVi80STMDIt1XUh9lT6Bnwj10DMCT6VJnRvcIeOFp1geNvrkNLy8/ssBZl63uzTODRL
+	 sMajnhQHQCfRo5THS3SY+RhTYvugjRboLt5ARHdFgZGWRgnOs05G8FjIBDJVPRTtXURRb
+	 Q4D5mlO6dSH0fRXM82zSSrgIguQEIWJaYWPJ5ZJnhroJgzgCZXhLb5UTpkDMK0z81rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348257;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=McWd2Yk1s15JbrfVXMQwXcizu6Ti0W0GlAGVWKcsz7s=;
-	b=jk+ByNiaDdn1nSzfwwQbRpdPM3knJqCnTXx6BPFJztGoC2LEA7wdmUkvHy/o7otcdjAc
-	 i5TDREiQq4TJn8yggon/kOOzkrM2Q5kkE3GNrgbYoPqUslzpNY77r9025JonZy3RAHHSI
-	 h7SfabTIGrxJdIJ5bkeMN4YEhpQFUqQBUxSlweO8ayJ1LmXaU+AGZTQtTn42ZBtsOtPhW
-	 has7nC2TaJUdIkzvWkO/+6DUqJ8e5PdsI05E+k9v/qJctKT70j1tKu+DsGbBohbeMv9wd
-	 WI2GKcUij0bb2z1wkIQJGKmJXlxEqIQ9lzSj+fsN1WR4t6k0SJRD0nIx9x1eMwyXy+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348354;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xl+hPG03v2wBTz33N8YqnVSEpFjjrnv9mwAP0jIPiKo=;
+	b=LIWg/uh33XEXmWLxxBr+pEROw+HlIM8EEZa0PyfPh7PAAYETZSTy/q6B4/UmQiU4cvbW
+	 cXQZ8x0+iFAXGHDVJCeVLRpdw/t1SWOGiFpH9HT0VkxxxIU0kMnbPtu2rAoERo4GKy11r
+	 4Yqubt2RnXttm41GA5lWGjGRWx/p3qSLCqRVxOzlMmaCqLTDO5DFTwWjLKqB0PGLcouF/
+	 Nwa13Yt8O/sSlv7zXHS7J3tlCzfI/jsTm+8d0fFlKGxRyl7FuVIqo1qf98gReLG5vQnpR
+	 7QMJDOhoz6+qgPstgXtG4onWkIcScPw2tFiRK/lNSeY0QhE9plWj9m+q/HcHHxauExw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/h40jx3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4JXolMj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3A7606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A16606A31D;
+	Tue, 15 Dec 2026 15:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/h40jx3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60A691F00936;
-	Tue, 15 Dec 2026 15:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348256;
-	bh=McWd2Yk1s15JbrfVXMQwXcizu6Ti0W0GlAGVWKcsz7s=;
-	h=Subject:To:Cc:From:Date;
-	b=a/h40jx3OHP6WSCLT2mjW0J0sinP9s8llBaQ8f9OY+X8cQkwFc4qIHGgHv3Nfbr8R
-	 JYu4Ys8iGb0mgGOPvcGm3x31kX1nT4OGeYmDRua3pgqlwDs2DatR5er+Crt7NYttCc
-	 IVqjtMMFPxzkOPlcTcqq57Ilt6tnB5WKpifVgUOU=
-Subject: FAILED: patch "[PATCH] xhci: sideband: check virt device under xhci lock when" failed to apply to 6.18-stable tree
-To: mathias.nyman@linux.intel.com,akash.m5@samsung.com,gregkh@linuxfoundation.org,selvarasu.g@samsung.com,wesley.cheng@oss.qualcomm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:19:49 +0100
-Message-ID: <2026121549-unmixable-marina-78a4@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4JXolMj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280081F01564;
+	Tue, 15 Dec 2026 15:25:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797348353;
+	bh=xl+hPG03v2wBTz33N8YqnVSEpFjjrnv9mwAP0jIPiKo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=W4JXolMjFr+wLztAlk7S/lxc6FstRHdm2F0icxjRC6+k2NUGAsaeBDApi8c+f3C44
+	 6KPZdl29EggZrICN0gLl1gsxCZU6o4Ipb/jxW35Hq503FpioRyaMmyJ7MBiTfpN4yf
+	 H0pVsVHLXpLQm8zIx8Z0+hPkLBnRCA7V017nbkxTAJ3Heafyol/NaLllMliH1IkyEz
+	 Eqbek0/VHkVTyyH6Luv4sQQZ9vZaWYFbTScaJW1x0aVyu86we8hZjfvI6I++ducDaB
+	 OrnCIkFvp3x+1TJ2el5/RdipNH97FUNSOYtZX+gNdXMENCiobCanSP7mdJ4hOIuz39
+	 m4m2b7tXUlP7A==
+Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt
+ enable on resume
+From: netdev-bot+sashiko@kernel.org
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com,
+ xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:25:52 +0000
+Message-ID: <179734835269.3136.6403872952382996258@kernel.org>
+In-Reply-To: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,326 +64,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-To reproduce the conflict and resubmit, you may use the following commands:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x b40b739367e87f7758be421c64edb09bd9137b5b
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121549-unmixable-marina-78a4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+- [Medium] The fix does not cover RTL8211F-VD, which uses the same
+  interrupt code.
+- [Medium] The Fixes: tag points at f151c147b3af ("net: stmmac: Enable
+  mac_managed_pm phylink config"), but the patch only works around one…
 
-Possible dependencies:
+--
 
+net: phy: realtek: restore the RTL8211F interrupt enable on resume
 
+This patch changes rtl8211f_resume() so it writes the saved interrupt
+enable (priv->iner) back to INER on every resume. Before, it did this only
+when the PHY may wake the system. The goal is to recover from a PHY reset
+during sleep when the MAC uses MAC-managed PM (stmmac). In that case
+phylib never calls phy_init_hw() or config_intr() on resume.
 
-thanks,
+> diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+> index a39ad18382f25..b7863b682fcba 100644
+> --- a/drivers/net/phy/realtek/realtek_main.c
+> +++ b/drivers/net/phy/realtek/realtek_main.c
+> @@ -1411,13 +1411,10 @@ static int rtl8211f_resume(struct phy_device *phydev)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	/* If the device was programmed for a PME event, restore the interrupt
+> -	 * enable so phylib can receive link state interrupts.
+> +	/* rtl8211f_suspend() may have left only the PME event enabled, and a
+> +	 * reset of the PHY during sleep clears the register.
+>  	 */
+> -	if (device_may_wakeup(&phydev->mdio.dev))
+> -		ret = phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
+> -
+> -	return ret;
+> +	return phy_write_paged(phydev, 0xa42, RTL821x_INER, priv->iner);
 
-greg k-h
+[Severity: Medium]
+Does RTL8211F-VD still lose INER the same way?
 
------------------- original commit in Linus's tree ------------------
+The RTL8211F-VD entry in realtek_drvs[] uses the same interrupt code as
+RTL8211F, but it has the common resume callback:
 
-From b40b739367e87f7758be421c64edb09bd9137b5b Mon Sep 17 00:00:00 2001
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-Date: Fri, 27 Nov 2026 14:17:51 +0200
-Subject: [PATCH] xhci: sideband: check virt device under xhci lock when
- stopping endpoints
+	PHY_ID_MATCH_EXACT(RTL_8211FVD_PHYID),
+	...
+	.config_intr	= &rtl8211f_config_intr,
+	...
+	.resume		= rtl821x_resume,
 
-Start work to protect sideband API functions against the xhci driver
-freeing or reallocating the virt device (vdev) in the middle of an API
-call.
+rtl8211f_config_intr() programs INER and saves it in priv->iner for both
+entries. rtl821x_resume() only calls clk_prepare_enable(),
+genphy_resume() and rtl8211f_config_rgmii_delay(). So the new write in
+rtl8211f_resume() never runs for VD.
 
-Make the following sideband API calls hold xhci->lock while validating
-the vdev and its endpoint, and while queueing the stop endpoint command:
+The sequence in the commit message is the same for either variant:
 
-xhci_sideband_unregister()
-xhci_sideband_stop_endpoint()
-xhci_sideband_remove_endpoint()
+- a reset during sleep clears INER
+- mdio_bus_phy_resume() returns early under mac_managed_pm
+- phylink_resume()->phy_start() only calls __phy_resume()
+- phylib does not poll a PHY with a valid IRQ
 
-Locking changes are still needed in several xhci 'core' driver vdev free
-paths before the above calls are fully serialized against vdev free.
-Cases involve xHC reset in resume, enumeration retry, and reset-resume.
+A stmmac board with an RTL8211F-VD on an interrupt line would then lose
+carrier after hibernation restore, or after a GPIO reset in
+stmmac_mdio_reset().
 
-Move the stop endpoint code from xhci_stop_endpoint_sync() in xhci.c to
-a new sideband_stop_endpoint_sync() helper in xhci-sideband.c.
+The note after the --- line mentions this gap. priv->iner is valid for
+both entries. Would moving the write into rtl821x_resume(), next to the
+RGMII delay restore, cover both parts?
 
-xhci_stop_endpoint_sync() has no other users, so remove it.
+[Severity: Medium]
+The commit carries this tag:
 
-Also take sb->mutex in xhci_sideband_stop_endpoint(), and keep holding
-it in xhci_sideband_unregister() until the sideband is detached from the
-vdev.
+  Fixes: f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config")
 
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
-Cc: stable@vger.kernel.org
-Reviewed-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Tested-by: Akash M <akash.m5@samsung.com>
-Tested-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-7-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Does this patch fix the regression from that commit, or only one register
+in one PHY driver?
 
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index e4dd298b80f1..6f7712f95033 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -91,20 +91,78 @@ sideband_to_vdev(struct xhci_sideband *sb)
- 	return NULL;
- }
- 
--/* Caller must hold sb->mutex */
--static void
--__xhci_sideband_remove_endpoint(struct xhci_sideband *sb, struct xhci_virt_ep *ep)
-+/*
-+ * Synchronous xHCI stop endpoint helper. Issues a stop endpoint command and
-+ * waits for the command completion before returning. This does not call
-+ * xhci_handle_cmd_stop_ep(), which has additional handling for 'context error'
-+ * cases, along with transfer ring cleanup.
-+ *
-+ * Caller must hold sb->mutex
-+ */
-+static int
-+sideband_stop_endpoint_sync(struct xhci_sideband *sb, unsigned int ep_index,
-+			    bool remove)
- {
-+	struct xhci_virt_device *vdev;
-+	struct xhci_command *cmd;
-+	struct xhci_virt_ep *ep;
-+	struct xhci_ep_ctx *ctx;
-+	unsigned long flags;
-+	int ret = -ENODEV;
-+
- 	lockdep_assert_held(&sb->mutex);
- 
--	/*
--	 * Issue a stop endpoint command when an endpoint is removed.
--	 * The stop ep cmd handler will handle the ring cleanup.
--	 */
--	xhci_stop_endpoint_sync(sb->xhci, ep, 0, GFP_KERNEL);
-+	cmd = xhci_alloc_command(sb->xhci, true, GFP_KERNEL);
- 
--	ep->sideband = NULL;
--	sb->eps[ep->ep_index] = NULL;
-+	spin_lock_irqsave(&sb->xhci->lock, flags);
-+
-+	vdev = sideband_to_vdev(sb);
-+	ep = sb->eps[ep_index];
-+
-+	/* validate that xhci didn't reallocate vdev during reset or resume */
-+	if (!vdev || !ep || ep->sideband != sb)
-+		goto out_unlock;
-+
-+	if (remove) {
-+		ep->sideband = NULL;
-+		/* endpoint is removed, not running is not an error */
-+		ret = 0;
-+	}
-+
-+	if (!ep->ring)
-+		goto out_unlock;
-+
-+	/* Stop the endpoint if it's running */
-+	ctx = xhci_get_ep_ctx(sb->xhci, vdev->out_ctx, ep_index);
-+	if (GET_EP_CTX_STATE(ctx) == EP_STATE_RUNNING) {
-+		if (!cmd) {
-+			ret = -ENOMEM;
-+			goto out_unlock;
-+		}
-+		ret = xhci_queue_stop_endpoint(sb->xhci, cmd, vdev->slot_id,
-+					       ep_index, 0);
-+		if (ret)
-+			goto out_unlock;
-+
-+		xhci_ring_cmd_db(sb->xhci);
-+		spin_unlock_irqrestore(&sb->xhci->lock, flags);
-+		wait_for_completion(cmd->completion);
-+
-+		if (cmd->status == COMP_COMMAND_ABORTED ||
-+		    cmd->status == COMP_COMMAND_RING_STOPPED) {
-+			xhci_warn(sb->xhci, "Timeout while waiting for stop endpoint command\n");
-+			ret = -ETIME;
-+		}
-+		xhci_free_command(sb->xhci, cmd);
-+		return ret;
-+	}
-+
-+out_unlock:
-+	spin_unlock_irqrestore(&sb->xhci->lock, flags);
-+	if (cmd)
-+		xhci_free_command(sb->xhci, cmd);
-+
-+	return ret;
- }
- 
- /* Caller must hold sb->mutex */
-@@ -212,21 +270,17 @@ int
- xhci_sideband_remove_endpoint(struct xhci_sideband *sb,
- 			      struct usb_host_endpoint *host_ep)
- {
--	struct xhci_virt_ep *ep;
- 	unsigned int ep_index;
-+	int ret;
- 
- 	guard(mutex)(&sb->mutex);
- 
- 	ep_index = xhci_get_endpoint_index(&host_ep->desc);
--	ep = sb->eps[ep_index];
- 
--	if (!sideband_to_vdev(sb) || !ep || ep->sideband != sb) {
--		sb->eps[ep_index] = NULL;
--		return -ENODEV;
--	}
--	__xhci_sideband_remove_endpoint(sb, ep);
-+	ret = sideband_stop_endpoint_sync(sb, ep_index, true);
-+	sb->eps[ep_index] = NULL;
- 
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_remove_endpoint);
- 
-@@ -234,16 +288,13 @@ int
- xhci_sideband_stop_endpoint(struct xhci_sideband *sb,
- 			    struct usb_host_endpoint *host_ep)
- {
--	struct xhci_virt_ep *ep;
- 	unsigned int ep_index;
- 
-+	guard(mutex)(&sb->mutex);
-+
- 	ep_index = xhci_get_endpoint_index(&host_ep->desc);
--	ep = sb->eps[ep_index];
- 
--	if (!sideband_to_vdev(sb) || !ep || ep->sideband != sb)
--		return -EINVAL;
--
--	return xhci_stop_endpoint_sync(sb->xhci, ep, 0, GFP_KERNEL);
-+	return sideband_stop_endpoint_sync(sb, ep_index, false);
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_stop_endpoint);
- 
-@@ -489,24 +540,26 @@ xhci_sideband_unregister(struct xhci_sideband *sb)
- 
- 	xhci = sb->xhci;
- 
--	scoped_guard(mutex, &sb->mutex) {
--		vdev = sideband_to_vdev(sb);
-+	mutex_lock(&sb->mutex);
- 
--		for (i = 0; i < EP_CTX_PER_DEV; i++)
--			if (vdev && sb->eps[i])
--				__xhci_sideband_remove_endpoint(sb, sb->eps[i]);
--
--		__xhci_sideband_remove_interrupter(sb);
--
--		sb->udev = NULL;
-+	for (i = 0; i < EP_CTX_PER_DEV; i++) {
-+		if (sb->eps[i]) {
-+			sideband_stop_endpoint_sync(sb, i, true);
-+			sb->eps[i] = NULL;
-+		}
- 	}
-+	__xhci_sideband_remove_interrupter(sb);
- 
- 	spin_lock_irq(&xhci->lock);
--	sb->xhci = NULL;
-+	vdev = sideband_to_vdev(sb);
- 	if (vdev)
- 		vdev->sideband = NULL;
-+	sb->udev = NULL;
-+	sb->xhci = NULL;
- 	spin_unlock_irq(&xhci->lock);
- 
-+	mutex_unlock(&sb->mutex);
-+
- 	kfree(sb);
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_unregister);
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index d55c8b7058ce..fa6f8b879a18 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -2895,61 +2895,6 @@ static int xhci_reserve_bandwidth(struct xhci_hcd *xhci,
- 	return -ENOMEM;
- }
- 
--/*
-- * Synchronous XHCI stop endpoint helper.  Issues the stop endpoint command and
-- * waits for the command completion before returning.  This does not call
-- * xhci_handle_cmd_stop_ep(), which has additional handling for 'context error'
-- * cases, along with transfer ring cleanup.
-- *
-- * xhci_stop_endpoint_sync() is intended to be utilized by clients that manage
-- * their own transfer ring, such as offload situations.
-- */
--int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep, int suspend,
--			    gfp_t gfp_flags)
--{
--	struct xhci_command *command;
--	struct xhci_ep_ctx *ep_ctx;
--	unsigned long flags;
--	int ret = -ENODEV;
--
--	command = xhci_alloc_command(xhci, true, gfp_flags);
--	if (!command)
--		return -ENOMEM;
--
--	spin_lock_irqsave(&xhci->lock, flags);
--
--	/* make sure endpoint exists and is running before stopping it */
--	if (ep->ring) {
--		ep_ctx = xhci_get_ep_ctx(xhci, ep->vdev->out_ctx, ep->ep_index);
--		if (GET_EP_CTX_STATE(ep_ctx) == EP_STATE_RUNNING)
--			ret = xhci_queue_stop_endpoint(xhci, command,
--						       ep->vdev->slot_id,
--						       ep->ep_index, suspend);
--	}
--
--	if (ret < 0) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		goto out;
--	}
--
--	xhci_ring_cmd_db(xhci);
--	spin_unlock_irqrestore(&xhci->lock, flags);
--
--	wait_for_completion(command->completion);
--
--	/* No handling for COMP_CONTEXT_STATE_ERROR done at command completion*/
--	if (command->status == COMP_COMMAND_ABORTED ||
--	    command->status == COMP_COMMAND_RING_STOPPED) {
--		xhci_warn(xhci, "Timeout while waiting for stop endpoint command\n");
--		ret = -ETIME;
--	}
--out:
--	xhci_free_command(xhci, command);
--
--	return ret;
--}
--EXPORT_SYMBOL_GPL(xhci_stop_endpoint_sync);
--
- /*
-  * xhci_usb_endpoint_maxp - get endpoint max packet size
-  * @host_ep: USB host endpoint to be checked
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index ec4bfeb4887c..6201b6b24252 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1963,8 +1963,6 @@ void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
- void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
- unsigned int count_trbs(u64 addr, u64 len);
- unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
--int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
--			    int suspend, gfp_t gfp_flags);
- void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
- void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
- 			      struct xhci_interrupter *ir,
+stmmac_phylink_setup() sets config->mac_managed_pm = true, so phylib
+skips phy_init_hw():
 
+drivers/net/phy/phy_device.c:mdio_bus_phy_resume() {
+    ...
+	if (phydev->mac_managed_pm)
+		return 0;
+    ...
+}
+
+On the non-WoL path, stmmac_resume() calls stmmac_mdio_reset(priv->mii).
+When DT provides snps,reset, this toggles the reset GPIO. After that the
+PHY is restarted only through:
+
+stmmac_resume()->phylink_resume()->phy_start()->__phy_resume()
+
+Neither stmmac nor phylink calls phy_init_hw() or config_intr() on this
+path. mdio_bus_phy_pm_ops is SIMPLE_DEV_PM_OPS, so hibernation restore
+also returns early.
+
+Consider a hibernation power cycle, or any s2idle/deep resume on a board
+with snps,reset. Wouldn't every interrupt-driven PHY behind stmmac come
+back with its interrupt enable cleared and its config_init() state lost?
+That covers:
+
+- other PHY drivers
+- RTL8211F-VD
+- the rest of the RTL8211F config_init() state (ALDPS, SSC, CLKOUT, LEDs,
+  disabling autonomous EEE)
+
+Would a more complete fix re-run phy_init_hw() (config_init plus
+config_intr) at the MAC or phylink layer, either after the MAC resets the
+PHY or on restore?
+
+If the per-register approach stays, could the commit message say that the
+regression from the commit in the Fixes: tag can still occur for other
+PHYs and registers?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac%40iav.lv
