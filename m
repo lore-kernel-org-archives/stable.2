@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326229;
-	b=HgOpQwlfB8qG5oAqLegb0r33sGiPMZapO6kq5wsEiDaKHYMz2E1HnhSdEZVdeOM2sAQn
-	 qDk+7Jmg/xrTy1M036E9X/1OkmbJoQWV0KU+vtc2Y45LA5dH7PwX6MZnh17FViAubVh6s
-	 x/f/r+gKSu0VQw1zyU+UJMQM5hPdxFrktApBS4hQLhG4rYT2DMunGKsknFuQgjrskfy+d
-	 Pj21hHl92hJ/r8SVY80Z3dhueXlIkO0WctDSuQI1djjT1zL4k/90ABRTefxo1yXkR7umO
-	 EjYpmi+ZQLruxiHA7ZuZwj+eDpJiTgvY/Bg8v1dwHeEAedtYPrdyOuGUSOZtYAyGTdA==
+	t=1797326309;
+	b=rdJXz2wef/6BMux3ZSU+QqzcIZaAQyLnAaXvYZGt7hvzgGPgm+ayBC1SYwaP4vg24bkK
+	 X3McFNRgNs0sUBihSSOH6G/PHZqgB8DnZsAsF/a2Aucu45vG635JlGvkGA3DL/s4K13ct
+	 QjAGsy0pd447GUFVP+IHV7LseSAQnWHLKr71ysuKLjtz5u7LVqw+IrXVjrKYjop7Xsaa7
+	 c/SgqbRp4OBBTRmCwF6JwJ7NG18A5IqDsKdrVXKBACv1BwUF01Rb4cEnwY4PUg8OsX7MR
+	 8d6jTp1ETXp95gDASUQPBTvwBph7VKc+SSohMF68FYolU1ymMAVepaPLEtyZNFskS9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326229;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h9aIBuCP15DWbAfuFfeQ9ACOo2k3e8LW1PP2ar5ao64=;
-	b=WwnwwhpVSBbKAtc1cOA3FrJd/jk+RQHW6NEwOeX7AArOWT21CL1xVW88nr4+dLUfQ35j
-	 0Gw5A6v0KNMVisEvJKC53Q/J4TUjiux8y5yh/EV2gtjCXM4qZxOS/SoJt1TlUUDxrywFP
-	 h85p/dxVSVR3IRVSWnHZ/1wr5bgST2u4ZbNdsd9AwKqca43zEeSSRR5HPqGnz/Y7OGGF9
-	 CM3QwOsg2vuFG8vxdPSq0La6ySo7COpExswoKI8jaU/mGLAt8WCFDhVdegQiuRn6rPlSA
-	 OEn4lilD6fUKSCs9lZr9BkQym/C2N+UgeuCkLQ/Q52IVPW7t9tHKLlvK4Q8geAXr6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326309;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=Y0a3IA8VST+kgwJvOIDIwtnnYqitzlgDDpzgOer8Sr4=;
+	b=ye9/pm1i0/Q/YjXw9bThLyP/aIAkPGIiG+mKEr1zsG4txKi45MPeH8PZ+OoHDaD30/e4
+	 spy3cNb06/+KR8f1iBtpiD9X+JTzaJHf20ieXDVoTEpvvBlYTeyoY8UEtAhaxqYF9ekR3
+	 X2nYH4cCv3L5eYJb0wH58EXQ7Vi7sCAeazP8rHzk2sbuU401y7DKYtZT4CVho2Csu9KFh
+	 BkV73cTJT66Bq61UT9t7Nxlj/9kfdSctZK7VmQ2/h0rluKwNpM8V1ihL8AYZGbMYHXMVc
+	 vlI4g8EU0LsS/9cQSFFB7Jcg2nRdR4f2W8zer24KoV9pfiiNy/38uGFRYYOsZ4IObFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc0XwQTe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rpsFkyf6;
+	arc=none smtp.remote-ip=91.218.175.132
+Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5841606A322;
-	Tue, 15 Dec 2026 09:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9254606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:18:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9254606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc0XwQTe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34191F00936;
-	Tue, 15 Dec 2026 09:17:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326229;
-	bh=h9aIBuCP15DWbAfuFfeQ9ACOo2k3e8LW1PP2ar5ao64=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bc0XwQTeDrFLhLnc6TbgrRAfBY386EHsBqzrCpBdKLvFTKye9noK0dd3Hohw8N+Kc
-	 QorrulC1n8zUt2c8gWwcrevlBHPhoFoYTxcZXaAsf791w3x2bj/ukoEm6MNf9EDBKG
-	 LDeoa3YAU0DleQqOYMw62jT6SPY6m8ttTDtF+lsbmNY4OEgE+SMZQlm92tDfA5N3D4
-	 rFIFrJt06xxXMKieGNvMja7KsGExsl/CDhnxpzqJ7GbaOyd2do3rsZOMuxuKDCmyCW
-	 IW/G6JIjSrN0EIAH3t+jiNjxQEc3Px4ypkMx3ZHXiLMMlg3zXCgQenu+Aye3p1gT9B
-	 nOHRs8BAV5Jnw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xdOeh-0000000C7oq-1zH9;
-	Tue, 15 Dec 2026 10:17:07 +0100
-Date: Tue, 15 Dec 2026 10:17:07 +0100
-From: Johan Hovold <johan@kernel.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb resubmission
- at open
-Message-ID: <ayEFk0OAXKOP8Mgo@hovoldconsulting.com>
-References: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rpsFkyf6
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9zFP9l33Z6xXMA3twEzlOCBYBRUBxIztSxiHK6P5li8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797326306; v=1; x=1797931106;
+ b=rpsFkyf6CPmxsEbslyASqXL+QFYm0zU+IbuuJmcbyH1k8PxPLHmFoU/WT5WDPwCZpnU0BdJL
+ aQNNtDKL43unhzG4MpIxz8I+iAKE9z9/ZIcULs6K9xh5iM99NCAwGouym0qsvf2UkBWxGaXPGMn
+ ySGAvVOGr9OsKS02lVV2V31I=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7895f1d9db8f1e75;
+	Tue, 15 Dec 2026 09:18:26 +0000
+X-Mizu-Trace-ID: 7895f1d9db8f1e75
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,64 +57,201 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] powerpc/mm/radix: map only the requested vmemmap range
+ with base pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <mrq8tr0b.ritesh.list@gmail.com>
+Date: Tue, 15 Dec 2026 17:18:09 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ linuxppc-dev@lists.ozlabs.org,
+ Donet Tom <donettom@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <BE6E9BB1-3A0D-45CB-898E-5E670A4430B0@linux.dev>
+References: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
+ <mrq8tr0b.ritesh.list@gmail.com>
+To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Mon, Nov 30, 2026 at 11:01:17PM +0800, YuanZhe Liu wrote:
-> A port that has been throttled keeps TI_READ_URB_STOPPED across close as
-> the read urb state is never reset.
-> 
-> During the next open(), ti_set_termios() is called before the port has
-> been started and would therefore restart the read urb, which is then
-> submitted a second time at the end of open():
-> 
-> 	URB 00000000b0fe02b4 submitted while active
-> 	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0x14c5/0x1790
-> 	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
-> 
-> The failed submit also leaves the read urb running after open() returns
-> and, as the port is never marked initialized, close() will not kill it.
-> 
-> Fix this by resetting the read urb state before termios is applied so
-> that the read urb is only submitted once, after the port has been
-> started.
 
-This looks correct, but again, you need to mention how this issue was
-found and fixed, and whether the patch has been tested at all.
 
-If you using an LLM to generate patches, this needs to be mentioned too.
-
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org	# 2.6.12
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> ---
->  drivers/usb/serial/ti_usb_3410_5052.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
-> index b3f00e315815..c71f1feac588 100644
-> --- a/drivers/usb/serial/ti_usb_3410_5052.c
-> +++ b/drivers/usb/serial/ti_usb_3410_5052.c
-> @@ -653,6 +653,12 @@ static int ti_open(struct tty_struct *tty, struct usb_serial_port *port)
->  	if (mutex_lock_interruptible(&tdev->td_open_close_lock))
->  		return -ERESTARTSYS;
->  
-> +	/*
-> +	 * The read urb is only submitted after the port has been started;
-> +	 * make sure termios processing below does not restart it.
-
-s/./if the port was closed when throttled./
-
-> +	 */
-> +	tport->tp_read_urb_state = TI_READ_URB_RUNNING;
+> On Dec 14, 2026, at 12:39, Ritesh Harjani (IBM) =
+<ritesh.list@gmail.com> wrote:
+>=20
+> Andrew Morton <akpm@linux-foundation.org> writes:
+>=20
+>> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
+>> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
+>> vmemmap allocation fail, and kept failing after the fsdax namespace =
+was
+>> destroyed:
+>>=20
+>>  WARNING: mm/sparse-vmemmap.c:268 at =
+vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+>>=20
+>> If the PMD_SIZE allocation for a vmemmap block fails,
+>> radix__vmemmap_populate() falls back to base pages, starting from the
+>> PMD-aligned address rather than start.  That maps vmemmap pages =
+outside
+>> the requested range.  A later hotplug overlapping that PMD finds PTEs
+>> already present and hits the WARN.  The device DAX namespace then =
+fails to
+>> probe.  Skip addresses below start in the base page loop.
+>>=20
+>> The rounding came with f5164797284d, before "mm: Generalize HVO =
+vmemmap
+>> population", which makes the left-over entries fatal.
+>>=20
+>> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start =
+alignment")
+>> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+>> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+>> Cc: Donet Tom <donettom@linux.ibm.com>
+>> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+>> Cc: Michael Ellerman <mpe@ellerman.id.au>
+>> Cc: Nicholas Piggin <npiggin@gmail.com>
+>> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+>> Cc: Muchun Song <muchun.song@linux.dev>
+>> Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+>> Cc: <stable@vger.kernel.org>
+>>=20
+>> arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
+>> 1 file changed, 9 insertions(+)
+>>=20
+>> --- =
+a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-radix-map-only-the-r=
+equested-vmemmap-range-with-base-pages
+>> +++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+>> @@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(un
+>> 	pmd_t *pmd;
+>> 	pte_t *pte;
+>> 	unsigned long pfn =3D page_to_pfn((struct page *)start);
+>> + 	unsigned long base_start =3D ALIGN_DOWN(start, PAGE_SIZE);
+>>=20
+>> 	if =
+(vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+>> 		return vmemmap_populate_hugepages(start, end, node, =
+NULL);
+>> @@ -1149,6 +1150,14 @@ int __meminit radix__vmemmap_populate(un
+>> 		}
+>> base_mapping:
+>> 		/*
+>> +	 	 * Base pages below the requested range would map the
+>> +	 	 * vmemmap of other sections and would never be freed.
+>> +	 	 */
+>> + 		if (addr < base_start) {
+>> + 			next =3D base_start;
+>> + 			continue;
+>> + 		}
+>=20
+> Agreed with Sashiko review comment that, if we continue from here then
+> this can cause a bug on older kernels like v7.3. If next time the =
+allocation
+> succeeds in vmemmap_alloc_block_buf(PMD_SIZE,...), then
+> vmemmap_set_pmd() can hit a
+> bug due to:
+> 	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
+>=20
+> Instead, I think we should do the following:
+>=20
+> base_mapping:
+> +               /*
+> +                * Base pages below the requested range would map the
+> +                * vmemmap of other sections and would never be freed,
+> +                * so start at the requested range.
+> +                */
+> +               if (addr < base_start)
+> +                       addr =3D base_start;
 > +
->  	tport->tp_msr = 0;
->  	tport->tp_shadow_mcr |= (TI_MCR_RTS | TI_MCR_DTR);
+>=20
+> Sorry, I missed it earlier since I was focussing on non alloc failure
+> path and also on upstream vmemmap_set_pmd() is removed. However =
+Sashiko
+> noticed that this could hit a bug on the older kernels, where we still
+> have that aligned check.
 
-Johan
+Whenever I see powerpc implementing its own vmemmap populate logic, I =
+always
+wonder why it can't reuse the general implementation. So, I tried using =
+AI to
+make some modifications today, and the results turned out pretty =
+satisfying.
+
+The trade-off is that PMDs crossing the device boundary are now backed
+by system memory as a whole, including vmemmap outside the requested =
+range.
+Later ranges in the same PMD reuse that ordinary mapping, and small =
+devices or
+memory_on_memory blocks may no longer use the altmap for their vmemmap. =
+I'm
+just not sure if this aligns with the expectations for powerpc =
+maintainers.
+
+Use a general-purpose implementation so we don't have to run into these =
+potential
+issues caused by conditional logic again. If there is an issue, it is =
+most
+likely in the general layer.
+
+The final implementation of radix__vmemmap_populate() became the =
+following (much
+simple).
+
+  int __meminit radix__vmemmap_populate(unsigned long start, unsigned =
+long end, int node,
+                                      struct vmem_altmap *altmap)
+  {
+        /*
+         * The altmap decision is per PMD: a PMD-sized vmemmap mapping =
+can
+         * cover more than one section, and the range may span multiple =
+PMDs.
+         */
+        for (unsigned long addr =3D start, next; addr < end; addr =3D =
+next) {
+                int ret;
+
+                next =3D pmd_addr_end(addr, end);
+                /*
+                 * Only a PMD-aligned mapping that stays entirely inside =
+the
+                 * device may use the altmap.  Back the others with =
+system
+                 * memory.
+                 */
+                if (IS_ALIGNED(addr, PMD_SIZE) && altmap &&
+                    !altmap_cross_boundary(altmap, addr, PMD_SIZE)) {
+                        ret =3D vmemmap_populate_hugepages(addr, next, =
+node, altmap);
+                        if (ret =3D=3D -ENOMEM)
+                                ret =3D vmemmap_populate_basepages(addr, =
+next, node, altmap);
+                } else {
+                        ret =3D vmemmap_populate_hugepages(addr, next, =
+node, NULL);
+                }
+                if (ret)
+                        return ret;
+        }
+
+        return 0;
+  }
+
+>=20
+>> + /*
+>>  * Not able allocate higher order memory to back memmap
+>>  * or we found a pointer to pte page. Allocate base page
+>>  * size vmemmap
+>> _
+>=20
+> -ritesh
+
+
