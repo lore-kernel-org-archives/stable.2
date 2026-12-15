@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347097;
-	b=NJfeXXrv05s/9kFJ+tS4ploB3ySA0rOwL9sntpREavr/tH11jbw16hROrE9RoQgIBppM
-	 XvhLBcqYRWIJh5MPpwpJIXAWvwadmuHiksWBwkl4NXaY9JFsCUlY6syYSMJnc7YavqkEZ
-	 I9YfJU+D7BuNSGK3bFDSUrk3brZIrubJiqPktyhgScpR5aI3sLBmmCw6y6FUedtn5nBYa
-	 Jun/cZ728YotHegT+H3fIjbiZe/4j7xBWl8gCofAvvPedsZUO/5+43+IEZQrT3CkkXT63
-	 pFJ/T7qnwzEU2Zw17ttzNWtu+FZLbFVOHveABicoQcKP+zxdtK9VAsKZmOO2vFUjyOQ==
+	t=1797347100;
+	b=FDieZeWlqV1yZmtEGSzrDvcZQXKS2tj08pcGpSEUiemabO3Gr2uxeYmTq+sWbtCokvM7
+	 MWE3gXbPhpHfDfLxv9TjLxUF+aAGT/f/kNVRknvzjgApaC/RdsB6aK95tDUcPAiNsj/mz
+	 BeG8WiAdmOPihGCia3TJBFBGo1PEOxJi0B4/t1ax1hEIPIgPCALa43xayKsrcKauzfLE3
+	 8tZ7qvanBE2+9Xl+03jAWcVchmscYSaOrTxm7FowCY0TmQrTeUENMxvYAOwC1mX21q1Zp
+	 gYtU4O/xR/+w4/Vn6HlubFQ8Nmqc+XQCiDLc+2OvrHk12xL80GG4zVN42YD5lTINEqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347100;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6ZNefE7ibL/A81OvPh4dmCncZKpWWkg61xYk/ANOahM=;
-	b=kPjoSBKarleO3ZzQmsm1mma9htuliQK/nVMmMvIWUNK9657K509vB79Q5W+1ag3R2g8g
-	 e8PNi18DxMb/Jfcfk+ET+ZfVDOLQfYECspgjRY6r4+VRKpZza6055mig8hC1HHi8IuzO0
-	 f2qq94+fpW5lk6283nrv3pGrISfwaE2SogCNRfSo4zKTBxBHKKpyH61FDV3evKXGfj7gh
-	 cqZEIIAuSNKUT7JEVSbvuYgAxhAdjXUYnlF+ipmXcQv/+C/OliapmW7L9QINjklJdArSg
-	 CZ0/pibrmQ4hbThREcJtM0NhLgN42mn9khx0vnnl7JnIIwU57u/n5Us+f9C1WCEcZFg==
+	bh=MOFY3QfH7i146yKwQFhb5/67Z9WuFofkOGbAJ8oGQoQ=;
+	b=eoME/1NG6LZp7mRf1jKvjJZ8iTok4q3JqfSU63yqkvVX+IP2ExnAqaWPDs0ma5o/WHVw
+	 MQFwkYjnLrjlBPgodcH/RbedX3Po2uX6dhm5vR8r4dsD2YuDKnHOnH6W3GVZgCfus6dOS
+	 rrzb2ecanULINjIU6wYsjzKYt8oPem+Liz75AhHYlvxccgexI4RKM9ZEU9HWo7nBhyElx
+	 Na9g20xxpmgU0jONJtJvbSEHQdphIOn6+Ea5HSJa5pO2SAkvcdnL0rHX0qqyoNi7qyViN
+	 tuYrPrlTaHe2EKVfyyqlA112vljAQeQVFhjzLOrTJKo2YAPozEa3nzivH8I5sDn5TQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNUFPEin;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZJClFZQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E630606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CDA606A327
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:05:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNUFPEin
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA551F00936;
-	Tue, 15 Dec 2026 15:04:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZJClFZQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83651F01567;
+	Tue, 15 Dec 2026 15:04:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347097;
-	bh=6ZNefE7ibL/A81OvPh4dmCncZKpWWkg61xYk/ANOahM=;
+	s=korg; t=1797347100;
+	bh=MOFY3QfH7i146yKwQFhb5/67Z9WuFofkOGbAJ8oGQoQ=;
 	h=Subject:To:Cc:From:Date;
-	b=iNUFPEinS+wyqo1bT+ZxVlN4AwLWE8xq6EzbgBdpgcc6hGAl1kxK158rJSsQBnq5+
-	 ZqV+xyVNKvKWwNIXc9QHKlOExV9EiIlrlNd88oI8x9PkjPwdqavBCbaYHuss5/D2eS
-	 LLNmX0lnZItKomWoiEf6uJEgyytIPigeuvm4flmQ=
-Subject: FAILED: patch "[PATCH] drm/xe/sa: allow callers to specify interruptible" failed to apply to 6.18-stable tree
-To: matthew.auld@intel.com,matthew.brost@intel.com,thomas.hellstrom@linux.intel.com
+	b=KZJClFZQybBW2UKLPK6gPjur1XQVVsma8+igAKZmOupj+jz3TOsnzewTX3A3t5fJI
+	 RW9c1SW7aukOHbqeT0zFEO8kyeoai3jxn6T8fGG9KF1gfF3lX2bI0lcpLtOgtO64BV
+	 bsLpfNkpV4eK4881uFjO7iriVNtCxMQ8Tnblee30=
+Subject: FAILED: patch "[PATCH] drm/xe/vm: restore userptr invalidations on VMA op unwind" failed to apply to 6.18-stable tree
+To: matthew.auld@intel.com,himal.prasad.ghimiray@intel.com,matthew.brost@intel.com,thomas.hellstrom@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:58:57 +0100
-Message-ID: <2026121557-outsell-grunge-96fd@gregkh>
+Date: Tue, 15 Dec 2026 15:59:09 +0100
+Message-ID: <2026121509-sitter-apply-28c6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x e825028ae19d6cf6af47ee2105c6a7611fc68bf9
+git cherry-pick -x 9f2f8677e35a3542cb35270fefffc4742a65f056
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-outsell-grunge-96fd@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-sitter-apply-28c6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,180 +79,135 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e825028ae19d6cf6af47ee2105c6a7611fc68bf9 Mon Sep 17 00:00:00 2001
+From 9f2f8677e35a3542cb35270fefffc4742a65f056 Mon Sep 17 00:00:00 2001
 From: Matthew Auld <matthew.auld@intel.com>
-Date: Fri, 27 Nov 2026 12:14:11 +0000
-Subject: [PATCH] drm/xe/sa: allow callers to specify interruptible
- suballocator waits
+Date: Fri, 20 Nov 2026 13:02:16 +0000
+Subject: [PATCH] drm/xe/vm: restore userptr invalidations on VMA op unwind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__xe_sa_bo_new() currently hardcodes intr=true when calling
-drm_suballoc_new(), making every suballocator wait interruptible even
-when the caller cannot tolerate -ERESTARTSYS.
+When xe_vma_op_commit() commits DRM_GPUVA_OP_UNMAP or
+DRM_GPUVA_OP_REMAP, prep_vma_destroy() sets XE_VMA_DESTROYED while the
+old VMA's GPU page tables remain live. If a subsequent step fails and
+unwinds (for example splitting a userptr VMA where new_vma() fails, or a
+later op in an array of binds failing), a concurrent MMU notifier
+invalidation is lost on non-fault-mode VMs:
 
-Plumb a bool intr parameter through __xe_sa_bo_new(), xe_sa_bo_new(),
-and __xe_bb_new(), while defaulting xe_bb_new() to false for
-kernel-internal callers.
+  CPU0 (VM_BIND / MADVISE)            CPU1 (MMU notifier)
+  ------------------------            -------------------
+  down_write(&vm->lock)
+  xe_vma_op_commit()
+    prep_vma_destroy(vma)
+      flags |= XE_VMA_DESTROYED
+  ...
+  /* later step fails */
+                                      xe_vma_userptr_invalidate_start()
+                                        down_write(&notifier_lock)
+                                        mmu_interval_set_seq()
+                                        /* XE_VMA_DESTROYED set: skips
+                                         * vm->userptr.invalidated
+                                         */
+                                        drm_gpusvm_unmap_pages()
+                                        up_write(&notifier_lock)
+  xe_vma_op_unwind()
+    flags &= ~XE_VMA_DESTROYED
+    xe_vm_insert_vma(vm, vma)
+  up_write(&vm->lock)
 
-v2:
-  - Add Fixes/stable tags (Thomas)
+Once vm->lock is dropped, the VMA remains in the VM with live GPU PTEs
+pointing at unmapped pages, while neither exec nor the rebind worker
+knows to repin and rebind it.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: stable@vger.kernel.org # v6.12+
+Add unprep_vma_destroy() to check xe_vma_userptr_check_repin() while
+clearing XE_VMA_DESTROYED under the notifier lock and queue invalidated
+non-fault-mode userptr VMAs onto vm->userptr.invalidated.
+
+Fixes: b06d47be7c83 ("drm/xe: Port Xe to GPUVA")
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: stable@vger.kernel.org # v6.12+
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Link: https://patch.msgid.link/20261127-migrate-bb-optimise-v2-1-808d0d520ddb@intel.com
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-(cherry picked from commit b4f12bf43927241e8e1fa406e8322c18009f8256)
+Link: https://patch.msgid.link/20261120-userptr-repin-v2-1-65e1f6e582ef@intel.com
+(cherry picked from commit a26465d2077e8a92e1bda9823e2957d8bf10a9d9)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-diff --git a/drivers/gpu/drm/xe/xe_bb.c b/drivers/gpu/drm/xe/xe_bb.c
-index b896b6f6615c..6308a1dca464 100644
---- a/drivers/gpu/drm/xe/xe_bb.c
-+++ b/drivers/gpu/drm/xe/xe_bb.c
-@@ -28,7 +28,7 @@ static int bb_prefetch(struct xe_gt *gt)
- 		return SZ_512;
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index 6bc320f7caf4..e47fbdc7c94e 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -43,6 +43,7 @@
+ #include "xe_tile.h"
+ #include "xe_tlb_inval.h"
+ #include "xe_trace_bo.h"
++#include "xe_userptr.h"
+ #include "xe_vm_madvise.h"
+ #include "xe_wa.h"
+ 
+@@ -2360,6 +2361,26 @@ static void prep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
+ 		xe_vm_remove_vma(vm, vma);
  }
  
--struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
-+struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr)
- {
- 	struct xe_tile *tile = gt_to_tile(gt);
- 	struct xe_bb *bb = kmalloc_obj(*bb);
-@@ -44,7 +44,7 @@ struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
- 	 * requirements.
- 	 */
- 	bb->bo = xe_sa_bo_new(!usm ? tile->mem.kernel_bb_pool : gt->usm.bb_pool,
--			      4 * (dwords + 1) + bb_prefetch(gt));
-+			      4 * (dwords + 1) + bb_prefetch(gt), intr);
- 	if (IS_ERR(bb->bo)) {
- 		err = PTR_ERR(bb->bo);
- 		goto err;
-diff --git a/drivers/gpu/drm/xe/xe_bb.h b/drivers/gpu/drm/xe/xe_bb.h
-index 231870b24c2f..66fcc40c0b00 100644
---- a/drivers/gpu/drm/xe/xe_bb.h
-+++ b/drivers/gpu/drm/xe/xe_bb.h
-@@ -6,6 +6,8 @@
- #ifndef _XE_BB_H_
- #define _XE_BB_H_
- 
-+#include <linux/types.h>
-+
- #include "xe_bb_types.h"
- 
- struct dma_fence;
-@@ -15,7 +17,12 @@ struct xe_exec_queue;
- struct xe_sa_manager;
- struct xe_sched_job;
- 
--struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm);
-+struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr);
-+
-+static inline struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
++static void unprep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
++			       bool post_commit)
 +{
-+	return __xe_bb_new(gt, dwords, usm, false);
++	xe_svm_notifier_lock(vm);
++	vma->gpuva.flags &= ~XE_VMA_DESTROYED;
++	if (IS_ENABLED(CONFIG_DRM_GPUSVM) && !xe_vm_in_fault_mode(vm) &&
++	    xe_vma_is_userptr(vma) &&
++	    xe_vma_userptr_check_repin(to_userptr_vma(vma))) {
++		struct xe_userptr_vma *uvma = to_userptr_vma(vma);
++
++		spin_lock(&vm->userptr.invalidated_lock);
++		list_move_tail(&uvma->userptr.invalidate_link,
++			       &vm->userptr.invalidated);
++		spin_unlock(&vm->userptr.invalidated_lock);
++	}
++	xe_svm_notifier_unlock(vm);
++	if (post_commit)
++		xe_vm_insert_vma(vm, vma);
 +}
- struct xe_bb *xe_bb_alloc(struct xe_gt *gt);
- int xe_bb_init(struct xe_bb *bb, struct xe_sa_manager *bb_pool, u32 dwords);
- struct xe_sched_job *xe_bb_create_job(struct xe_exec_queue *q,
-diff --git a/drivers/gpu/drm/xe/xe_guc_buf.c b/drivers/gpu/drm/xe/xe_guc_buf.c
-index 11f77decd8d1..cdb3b3e31c94 100644
---- a/drivers/gpu/drm/xe/xe_guc_buf.c
-+++ b/drivers/gpu/drm/xe/xe_guc_buf.c
-@@ -95,7 +95,7 @@ struct xe_guc_buf xe_guc_buf_reserve(struct xe_guc_buf_cache *cache, u32 dwords)
- 	struct drm_suballoc *sa;
++
+ #undef ULL
+ #define ULL	unsigned long long
  
- 	if (cache->sam)
--		sa = __xe_sa_bo_new(cache->sam, dwords * sizeof(u32), GFP_ATOMIC);
-+		sa = __xe_sa_bo_new(cache->sam, dwords * sizeof(u32), GFP_ATOMIC, false);
- 	else
- 		sa = ERR_PTR(-EOPNOTSUPP);
+@@ -3052,13 +3073,8 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
  
-@@ -117,7 +117,7 @@ struct xe_guc_buf xe_guc_buf_from_data(struct xe_guc_buf_cache *cache,
- {
- 	struct drm_suballoc *sa;
+ 		xe_vm_assert_write_mode_or_garbage_collector(vm);
  
--	sa = __xe_sa_bo_new(cache->sam, size, GFP_ATOMIC);
-+	sa = __xe_sa_bo_new(cache->sam, size, GFP_ATOMIC, false);
- 	if (!IS_ERR(sa))
- 		memcpy(xe_sa_bo_cpu_addr(sa), data, size);
- 
-diff --git a/drivers/gpu/drm/xe/xe_page_reclaim.c b/drivers/gpu/drm/xe/xe_page_reclaim.c
-index da1ed99cd3f8..921f30ffb4cb 100644
---- a/drivers/gpu/drm/xe/xe_page_reclaim.c
-+++ b/drivers/gpu/drm/xe/xe_page_reclaim.c
-@@ -76,7 +76,7 @@ struct drm_suballoc *xe_page_reclaim_create_prl_bo(struct xe_tlb_inval *tlb_inva
- 
- 	/* Maximum size of PRL is 1 4K-page */
- 	prl_sa = __xe_sa_bo_new(tile->mem.reclaim_pool,
--				prl_size, GFP_ATOMIC);
-+				prl_size, GFP_ATOMIC, false);
- 	if (IS_ERR(prl_sa))
- 		return prl_sa;
- 
-diff --git a/drivers/gpu/drm/xe/xe_sa.c b/drivers/gpu/drm/xe/xe_sa.c
-index f32045f40b7a..e8908c2973ff 100644
---- a/drivers/gpu/drm/xe/xe_sa.c
-+++ b/drivers/gpu/drm/xe/xe_sa.c
-@@ -164,12 +164,14 @@ void xe_sa_bo_sync_shadow(struct drm_suballoc *sa_bo)
-  * @sa_manager: the &xe_sa_manager
-  * @size: number of bytes we want to suballocate
-  * @gfp: gfp flags used for memory allocation. Typically GFP_KERNEL.
-+ * @intr: whether to wait interruptibly if space is not immediately available
-  *
-  * Try to make a suballocation of size @size.
-  *
-  * Return: a &drm_suballoc, or an ERR_PTR.
-  */
--struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size, gfp_t gfp)
-+struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size,
-+				    gfp_t gfp, bool intr)
- {
- 	/*
- 	 * BB to large, return -ENOBUFS indicating user should split
-@@ -178,7 +180,7 @@ struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size,
- 	if (size > sa_manager->base.size)
- 		return ERR_PTR(-ENOBUFS);
- 
--	return drm_suballoc_new(&sa_manager->base, size, gfp, true, 0);
-+	return drm_suballoc_new(&sa_manager->base, size, gfp, intr, 0);
- }
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_sa.h b/drivers/gpu/drm/xe/xe_sa.h
-index 50218b0d1404..e24ed5ceb7dc 100644
---- a/drivers/gpu/drm/xe/xe_sa.h
-+++ b/drivers/gpu/drm/xe/xe_sa.h
-@@ -17,7 +17,8 @@ struct xe_tile;
- #define XE_SA_BO_MANAGER_FLAG_SHADOW	BIT(0)
- struct xe_sa_manager *__xe_sa_bo_manager_init(struct xe_tile *tile, u32 size,
- 					      u32 guard, u32 align, u32 flags);
--struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size, gfp_t gfp);
-+struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size,
-+				    gfp_t gfp, bool intr);
- 
- static inline struct xe_sa_manager *xe_sa_bo_manager_init(struct xe_tile *tile, u32 size, u32 align)
- {
-@@ -28,14 +29,16 @@ static inline struct xe_sa_manager *xe_sa_bo_manager_init(struct xe_tile *tile,
-  * xe_sa_bo_new() - Make a suballocation.
-  * @sa_manager: the &xe_sa_manager
-  * @size: number of bytes we want to suballocate
-+ * @intr: whether to wait interruptibly if space is not immediately available
-  *
-  * Try to make a suballocation of size @size.
-  *
-  * Return: a &drm_suballoc, or an ERR_PTR.
-  */
--static inline struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size)
-+static inline struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager,
-+						u32 size, bool intr)
- {
--	return __xe_sa_bo_new(sa_manager, size, GFP_KERNEL);
-+	return __xe_sa_bo_new(sa_manager, size, GFP_KERNEL, intr);
- }
- 
- struct drm_suballoc *xe_sa_bo_alloc(gfp_t gfp);
+-		if (vma) {
+-			xe_svm_notifier_lock(vm);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			xe_svm_notifier_unlock(vm);
+-			if (post_commit)
+-				xe_vm_insert_vma(vm, vma);
+-		}
++		if (vma)
++			unprep_vma_destroy(vm, vma, post_commit);
+ 		break;
+ 	}
+ 	case DRM_GPUVA_OP_REMAP:
+@@ -3076,9 +3092,6 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
+ 			xe_vma_destroy_unlocked(op->remap.next);
+ 		}
+ 		if (vma) {
+-			xe_svm_notifier_lock(vm);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			xe_svm_notifier_unlock(vm);
+ 			if (post_commit) {
+ 				/*
+ 				 * Restore the old va range, in case of the
+@@ -3090,8 +3103,8 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
+ 					op->remap.old_start;
+ 				op->base.remap.unmap->va->va.range =
+ 					op->remap.old_range;
+-				xe_vm_insert_vma(vm, vma);
+ 			}
++			unprep_vma_destroy(vm, vma, post_commit);
+ 		}
+ 		break;
+ 	}
 
