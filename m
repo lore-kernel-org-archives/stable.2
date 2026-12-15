@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340218;
-	b=vyoA8G65RbkwZNJOtCmDTP3b8rJATqGVLBefciBza8q1jXLjo8AtvzBrrDn4Yla7emZC
-	 KLqmBe/0xpgyCLKuF3B61Cey7NHPZ4/V9RYtuv4dCyct64aRRQC4GJA8ITbbv0v8H4ak5
-	 XaMdbFUFCXjUS+xJf6u6f4KYE3lAoz7jTPVp9AXxpA4lbqzFsgBgtBVYjSpQSdHdH16se
-	 xXhJWJRDiZY2kJTMEmENTFV18B5zeZjRMPXKzg6mi6QdQ7YAvYroMdy383DrhnPLscZR9
-	 RRWKF43HZpfUdC+LACKrXbp70wckAwF3SIyLsPX15vOlNT5tiiAONQ9PzK7PVKym5og==
+	t=1797340308;
+	b=a8LeLtEdopj30m/j5QjHmPbU8hSWitRT52dzI0Jx32hGt6jAhwuxh1mljLnIQoc1HVsi
+	 jnGZxqdKyLlFXG9HkCkNouVJok1trTx9QrgxDUWJASTQBBjk1CborsMcw0iLYgo9FfJit
+	 I74crvFnwCHUl66o2Sohxmi17fPSqpgzGzoLO/TDxM9/yaimRnUzoal6HpCAxVH7sKYHT
+	 VV3JwUycvJ1AVL36nMkuAlnptuN/+HsfabGjw0TPlK8Vz8Nfa8cY3sTCvD6mL/mgA9Tab
+	 ogMs7sPHDnUYWs3FNayRvi1cIASgv6/mRALl0G2QN/UqmligZBy2GjlFOPieDWdSyFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340308;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cVAwxMk1v9P7BYeOWyB+r/J/PTkyBxMyEViKwOKeS1g=;
-	b=NPh08GesBbDVgZk/YR7qDIJJvH913pIo5AwAzj78b2ZC3P6p3Q02jzMjeLfkfhp6U6yA
-	 648T837dGj3Eu9kEJWi8s/EiP7k2iu2bGGVlVJJFzhSTDL0SngoTO7OBLyYegIR8HQUUY
-	 8Fa/W1LGQG7Gkm0tN03j5/D7BYPWY/FWusC8V3kPDcTQBA+O/yJNY/pGdHjj3kBPaxAtc
-	 dVb7fflj4b9rUxF+Mza0nqdrJ8LegrSOVF5WAO72I+jBDfzHcpzwK8r4MKHo4IVtFVWQJ
-	 FX2tGfujSkBtRJNtGH/QOr0Cd1jxVFkkqW3pbpMNk8fFaxNS4cVnSwHsgij0534k1TQ==
+	bh=IqEpwrcTYnMvYvMX2DIy8EgG9XUAjayg2kXDEOSUA48=;
+	b=1AfrwavrdQTiaT0XZCcwq6GgIs/umj3ZIWBlfSTmTcPMapyha/YgU2J47or3NkSKq+Fy
+	 KLbvMGYRRlE6lEYuDAca+APHoWGGLy0UuLs229DwGsc6AeOuDdE1xErTg2GI7chQUXrdP
+	 7J0n9HH0kfoPE1uEN99Xg4WfDSyJF7t3DEcymeHt06WJozQrGoAApzO7rBUIGPjhI0xrW
+	 bOBIv7RDdivJFYZ5cpyj0cleootIbOxjxhLM4ldpJPUQRvJJ3Gv7U6oTWX1bRVVo53WA6
+	 OLedRToGOLLRZm3+1wz/MMNsLFmM1SpNmZ42PFc5BOjC9AYwRBXCBWeM+ITzhylUZ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yvym8Wa0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g7yWb/Si";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D7F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2C4606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yvym8Wa0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9F21F00936;
-	Tue, 15 Dec 2026 13:10:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7yWb/Si
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6CF1F00936;
+	Tue, 15 Dec 2026 13:11:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340218;
-	bh=cVAwxMk1v9P7BYeOWyB+r/J/PTkyBxMyEViKwOKeS1g=;
+	s=korg; t=1797340308;
+	bh=IqEpwrcTYnMvYvMX2DIy8EgG9XUAjayg2kXDEOSUA48=;
 	h=Subject:To:Cc:From:Date;
-	b=yvym8Wa0y/qkIM1QgZRYINrQxHB8jZEEFjpGcmQmqmGbvvG2i6sQpQDUV8twSdQMA
-	 w9FcPlwtv99kuLAHdodhwTwgXTuBInZMTdcN3KgF+EfD/mzQ5Z8lZog3Bq1/Lx3JcV
-	 ejXZxeOwcXmqq4Zs22O48rI0xRbUuLMuUcxi09tM=
-Subject: FAILED: patch "[PATCH] btrfs: fix double release of data space on failed direct IO" failed to apply to 6.1-stable tree
-To: boris@bur.io,dsterba@suse.com,fdmanana@suse.com
+	b=g7yWb/Si4iV+YFAtbnroAZ7WtBhL6F92HKrNMrR81AuF5hKmgyLZ94mcTA+ghma2/
+	 b4LVxtPkBjpb38N6muikMdLC73bn+81iWuM36Ryk0e+hFK5D6I5vkwyS3xo5zXeuf4
+	 +jXbSn3w+r+yiPt9HJlEOTepbvwciKOUeOP6b03I=
+Subject: FAILED: patch "[PATCH] ARM: dts: samsung: exynos4412-p4note: allow powering off the" failed to apply to 6.1-stable tree
+To: thesame.personal@gmail.com,krzk@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:57:27 +0100
-Message-ID: <2026121527-impulsive-retake-045f@gregkh>
+Date: Tue, 15 Dec 2026 14:01:54 +0100
+Message-ID: <2026121554-styling-construct-482b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3
+git cherry-pick -x 41fb0e8f340f5b883b67786549a48ff60bcecca0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-impulsive-retake-045f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121554-styling-construct-482b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,104 +79,42 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3 Mon Sep 17 00:00:00 2001
-From: Boris Burkov <boris@bur.io>
-Date: Fri, 13 Nov 2026 15:09:19 -0800
-Subject: [PATCH] btrfs: fix double release of data space on failed direct IO
- COW write
+From 41fb0e8f340f5b883b67786549a48ff60bcecca0 Mon Sep 17 00:00:00 2001
+From: Artem Utkin <thesame.personal@gmail.com>
+Date: Mon, 26 Oct 2026 17:09:14 +0100
+Subject: [PATCH] ARM: dts: samsung: exynos4412-p4note: allow powering off the
+ wifi card
 
-btrfs_dio_iomap_begin() reserves data space for the whole range
-(data_alloc_len) before locking it. For a COW write,
-btrfs_new_extent_direct() then converts len of that reservation into a
-reserved extent: btrfs_reserve_extent() -> btrfs_add_reserved_bytes()
-moves it from bytes_may_use to bytes_reserved. If
-btrfs_create_dio_extent() fails after that (ENOMEM allocating the extent
-map or the ordered extent), btrfs_new_extent_direct() frees the reserved
-extent, which only drops bytes_reserved, and the error propagates to the
-err label of btrfs_dio_iomap_begin(), which releases all of
-data_alloc_len from bytes_may_use. The len the extent consumed is
-released twice.
+sdhci_3 serving BCM4334 was missing cap-power-off-card.
+On my N8000 this resulted in the following messages after sleeping:
+[305.759883] PM: suspend entry (deep)
+[306.514698] brcmfmac: brcmf_ops_sdio_suspend: Failed to set pm_flags 1
+[306.671504] brcmfmac: brcmf_sdio_htclk: HT Avail request error: -110
+[307.127267] PM: suspend exit
 
-The success path knows the extent consumed len and releases only
-data_alloc_len - len. Make the error path do the same: record in
-dio_data how much btrfs_reserve_extent() consumed and release only the
-rest from bytes_may_use. The qgroup reservation is still freed for the
-whole range: alloc_ordered_extent() either had not released it yet, or
-released it and freed it on its own error path, and
-btrfs_qgroup_free_data() frees only what is still reserved.
+The regression was triggered by commit 8c3170628a9c ("wifi: brcmfmac:
+keep power during suspend if board requires it").
+Midas already has a fix in commit 2ff147fdfa99 ("ARM: dts: samsung:
+exynos4412-midas: turn off SDIO WLAN chip during system suspend").
+exynos4412-p4note.dtsi does not include exynos4412-midas.dtsi,
+so p4note did not automatically inherit the Midas fix.
 
-On an otherwise idle filesystem the second release underflows
-bytes_may_use at once and btrfs_space_info_update_bytes_may_use() warns
-and clamps it to zero. With other reservations outstanding nothing
-underflows; the extra release takes len out of another reservation and
-the deficit surfaces only when that one is released.
+Fixes: 8c3170628a9c ("wifi: brcmfmac: keep power during suspend if board requires it")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Utkin <thesame.personal@gmail.com>
+Link: https://patch.msgid.link/20261026-exynos4412-p4note-brcmfmac-v2-1-14b372972163@gmail.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 
-Reproduced with fail_function injecting -ENOMEM into
-btrfs_alloc_ordered_extent() for one O_DIRECT 1M write to a new file on
-a fresh filesystem, where data bytes_may_use is 0 before the write:
-
-  WARNING: fs/btrfs/space-info.h:282 at btrfs_free_reserved_data_space_noquota+0x218/0x290 [btrfs]
-  Call Trace:
-   btrfs_free_reserved_data_space+0x47/0x70 [btrfs]
-   btrfs_dio_iomap_next+0x7f7/0xd80 [btrfs]
-   iomap_iter+0x57/0x3f0
-   __iomap_dio_rw+0x24b/0x930
-   btrfs_direct_write+0x258/0x530 [btrfs]
-
-The error path this patch changes was rewritten in v5.19 by
-commit f5585f4f0ef5 ("btrfs: fix deadlock between concurrent dio writes when low on free data space")
-so this patch can apply to stable kernels later than that.
-
-I was inspired to notice this by:
-Link: https://lore.kernel.org/linux-btrfs/20261113170926.1468850-1-vlad.wing@gmail.com/T/#u
-
-Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
-CC: stable@vger.kernel.org # 6.1+
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Boris Burkov <boris@bur.io>
-Signed-off-by: David Sterba <dsterba@suse.com>
-
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index d77a96cf0ee3..f354c0a5b5e9 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -12,11 +12,13 @@
- #include "volumes.h"
- #include "bio.h"
- #include "ordered-data.h"
-+#include "qgroup.h"
- 
- struct btrfs_dio_data {
- 	loff_t old_isize;
- 	struct extent_changeset *data_reserved;
- 	struct btrfs_ordered_extent *ordered;
-+	u64 data_space_consumed;
- 	bool data_space_reserved;
- 	bool nocow_done;
- 	bool updated_isize;
-@@ -195,6 +197,7 @@ static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
- 	}
- 	if (ret)
- 		return ERR_PTR(ret);
-+	dio_data->data_space_consumed = ins.offset;
- 
- 	file_extent.disk_bytenr = ins.objectid;
- 	file_extent.disk_num_bytes = ins.offset;
-@@ -610,9 +613,13 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 			       EXTENT_LOCKED | EXTENT_DIO_LOCKED, &cached_state);
- err:
- 	if (dio_data->data_space_reserved) {
--		btrfs_free_reserved_data_space(BTRFS_I(inode),
--					       dio_data->data_reserved,
--					       start, data_alloc_len);
-+		const u64 consumed = dio_data->data_space_consumed;
-+
-+		if (consumed < data_alloc_len)
-+			btrfs_free_reserved_data_space_noquota(BTRFS_I(inode),
-+						data_alloc_len - consumed);
-+		btrfs_qgroup_free_data(BTRFS_I(inode), dio_data->data_reserved,
-+				       start, data_alloc_len, NULL);
- 		extent_changeset_free(dio_data->data_reserved);
- 	}
+diff --git a/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi b/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
+index 8d52aa13b862..03b514a82b8a 100644
+--- a/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
+@@ -1232,6 +1232,7 @@ &sdhci_3 {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	non-removable;
++	cap-power-off-card;
+ 	bus-width = <4>;
+ 	mmc-pwrseq = <&wlan_pwrseq>;
  
 
