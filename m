@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.216.189.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350668;
-	b=nCzHdH3UuhjPgd8/SPnR1Om710aVoYGNrU4+bP9rsJ+InNNmuXtasJgGPyCqqy3X8i3N
-	 QWvcNmsr8Wg/sXEGpQn8fZVN+ULzmpXEU8hSVmu00QjttZlERMtfqLBP4ZQhvYc1CW31U
-	 FGUwCAyoaB98Rl6yPS4RJmbrbDDrJDkpz3u9TmMmYYKOPfCRup7LkiXIoaYivstqYKWRL
-	 HVG4Dbg9RT72+oqaRmUr/075mBLt5Fv47fPFnfLoqUYnYNu6CNvtskmGXNinQ4fhu9LAg
-	 NOpbfn9XyXSyijp9IB0HiBdjEQtfxxSjGBGRN4cYEsxRjOsyh/vTySooqS1shuCEIuA==
+	t=1797350703;
+	b=ujJkGkOWRfgHRVjlpxAQVPTRd6rldqpWEGZxqxQ7bA3nGysE4RKgofqbpaYZoUfUR0t8
+	 3Do4nbHtjlXejmheX0KqnpbDViwem3tcRuCtBZKYQHnrYshBa1/TeqYw05CgiS4LuRPuW
+	 8/USmQP5CiuyswXhBPOyl+gMx8DF+J4/cgPZLAaoitYSEGLTez1NHZxSoLdiUGDIBc4C0
+	 54uQvNXO31kAdlC2YdaqhnGja5MbY2I7CfwJUueOCrA2lQ4Zft2gE5p91SqDsGvUxrStT
+	 7/qbCJc2kBo2/2QAk6RfBf+gC5TR76XmCoWSAuO6U21NdyaAJBdg7pRSuPLVfvB2uaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350668;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kHZru5Gq0AqR3l40CoI1o1sAp6D/ejh60d4Z29Ado8I=;
-	b=0trySAKgnt7/eBOO8SmT9qTu+mFOwhtIwxsnzu43FmqAhgE/Dzd/aa1iCd3H9xo/KDn5
-	 zG8lYQ2eiUxU51HF8bZ7AEs7KQkQ6L1PgYmxnJ/bB3+D4nGRW9WdlZJdL28GcBMotjBWS
-	 tEyqda/FBhr2fXAdR04/ovXiHqYv9VXqtcD3GH9qjqjV8yTSm3nZiNoVjrCi4MFdaWfY2
-	 l5FsZZkZNj7BaUxracWwCQh3oj4173TC7ZcBZ9fKf7u4cS6ifApro+QXZorIfLRVprvyB
-	 kvTTB1//d8ZR34xyqpQaUBIrRaJBA3xAPKdlbWJdjXTh0u3IkPfVrIXAW05a/wkt/lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350703;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:Mail-Followup-To:X-Mailer:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=UFgc+SV3jxECdMyU3uOcwFh7Ab2moztjFqlk4coV628=;
+	b=CZnOkus5pK7I7GxD7htXrr4HvqB2nMcbjGFe8EKM55K0aX7kdRhJWEXxpwoByu7mSLkp
+	 5Zga4Zt7zvshxACXi8qsi6yhHV0RhBBA9Ppu7b9kc1Pvk9hAvHS0XDMAoC/LD7Jhfwtx0
+	 fKxib840+VLUtCzpLte1wzt6hJ+Bflx0rCxsRZc7Hf67wtDt6HzAbS2zZmKt2EURR+8so
+	 MTPomr1WCX16MfeetKQ94Mr4HF4prOggl89wZ2D7PT4YerWt1vkK40M9KnMyEo2E8twbd
+	 7ukOj2MI1wAkS9z1+nfIoVyq99sNLm5H1C/ZQbaEfeyeEcvdrxHm4bugxcHQ87msBJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtGsENfo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=archlinux.org;
+	spf=pass smtp.mailfrom=archlinux.org;
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=rsa-sha256 header.s=dkim-rsa header.b=PKYthS3N;
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=ed25519-sha256 header.s=dkim-ed25519 header.b=vt0gO0KE;
+	arc=none smtp.remote-ip=95.216.189.61
+Received: from mail.archlinux.org (mail.archlinux.org [95.216.189.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D540D606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DC0606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3DC0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=archlinux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archlinux.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtGsENfo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA051F01569;
-	Tue, 15 Dec 2026 16:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350668;
-	bh=kHZru5Gq0AqR3l40CoI1o1sAp6D/ejh60d4Z29Ado8I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZtGsENfo88i/c6z2uaAJZvsJsuEGe6sZeTfCRrgMfR3GiGOerqodLC+zq3kQB9V90
-	 nseR8tNnivbiN95nvSl3gJiB08M4iYnQqzcIjFmvGRBFS8PawMEp+WTNEhSEeEmaTx
-	 RyjbPl//XFdrPLy4viCLBbISKQJlSJ2FrhmZ7v1WvJeKXBmiSi4cz5Cblx1dpi6Q1y
-	 ZfamxLATojU9nUmOkmGltvdXcpGCjr4hlm6fvkuxP0hL2bUyZhVr+Uoi59k3BTDh06
-	 s7FKWbkxKZAYzizb2Jajb68mlt9mruVuRGAXKL6L0lBV+hRGD+pzoHtN56Ujm8Sfgk
-	 yjyVPngMbMpXQ==
-From: Sasha Levin <sashal@kernel.org>
+	dkim=pass (4096-bit key) header.d=archlinux.org header.i=@archlinux.org header.a=rsa-sha256 header.s=dkim-rsa header.b=PKYthS3N;
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=ed25519-sha256 header.s=dkim-ed25519 header.b=vt0gO0KE
+Date: Tue, 15 Dec 2026 17:04:54 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=archlinux.org;
+	s=dkim-rsa; t=1797350697;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UFgc+SV3jxECdMyU3uOcwFh7Ab2moztjFqlk4coV628=;
+	b=PKYthS3Nq3PEqx7wCdOPT/Xm4NM7GgeNPSX5iwgddajVmcaoeDTuPzyn7NXncZY7owM9am
+	8zx9R+PHV8rdP+/DqKftyoiEc7FrkFR0WrH8keOdf/vzlvVEDftNoApJjQ/yT1kL0HRm0K
+	G1dLt1Z2uTdypF0YF9oGTZ9MIjRj/hUCCh14fhFPttjIssdcjW7H6uePSg7mX/Th+L/3yG
+	yM47RrqwYZ+olXCnOmU9Wgx4V3vS0h6ayp0drNukegoYwSNmF8rh2pDHHlrzoEjVEDZZZo
+	X8nwKE5dv5rulhFo7O/X4V8LANGWqTts6Jn1lkJZMylCVi9P7oWyQFfi8vQHAX8vo2C666
+	PpZauOt+Xkq5vl/q/AzvYMPt2KLC/R2APvwXgAKuRZqi42HqqT5jTpQuSBMzoH+U/4McUu
+	lSToYh3wa864c3Icz/DXvyUN1+CpR6qrA+tLgP9tSlYauA8cb3AutkPXarsTxZBmNvoxbz
+	ILx6yOQB39mGgRM3R4P7g2+qmhmmlnh4aRdj19Ngse+8Ma50o+3MweD/YCotQpichtwhGf
+	umJDWm8JKY1o8wX3SUmLCz2nEIJF3OCn+qG/PEOwilegnt6eEIaVB8AA5oFYds9BOn9fqT
+	5eV3gRyy4naRudweo5J/9NEJVQgqFkIztRH//DGMInHaH3RznCumw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=archlinux.org;
+	s=dkim-ed25519; t=1797350697;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UFgc+SV3jxECdMyU3uOcwFh7Ab2moztjFqlk4coV628=;
+	b=vt0gO0KE3TW3m93ihTkNaJ9/4wEuBsbAclxbLtFWO5CLSqXFCaKmC8Kx47LR0Bp+0XK8uz
+	utr7tyBbRgu/NVAg==
+Authentication-Results: mail.archlinux.org;
+	auth=pass smtp.auth=freswa smtp.mailfrom=freswa@archlinux.org
+From: Frederik Schwan <freswa@archlinux.org>
 To: stable@vger.kernel.org
-Cc: Kuba Piecuch <jpiecuch@google.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Tao Cui <cuitao@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] sched_ext: Don't route tasks to SCX before __scx_enabled is fully patched
-Date: Tue, 15 Dec 2026 11:04:26 -0500
-Message-ID: <20261215160326.46600-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121530-promptly-valley-53e1@gregkh>
-References: <2026121530-promptly-valley-53e1@gregkh>
+Cc: Frederik Schwan <freswa@archlinux.org>, 
+	Ronald Rechenmacher <ron@fnal.gov>, Imre Deak <imre.deak@intel.com>, 
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Subject: [PATCH 6.12.y] drm/i915/dp: Fix source PHY updates for UHBR links
+ with LTTPRs
+Message-ID: <20261215160441.201746-1-freswa@archlinux.org>
+Mail-Followup-To: stable@vger.kernel.org, 
+	Ronald Rechenmacher <ron@fnal.gov>, Imre Deak <imre.deak@intel.com>, 
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
+References: <2026121527-sweep-chivalry-6835@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,109 +84,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026121527-sweep-chivalry-6835@gregkh>
 
-From: Kuba Piecuch <jpiecuch@google.com>
+commit c68fd850e226fc93a41d92cdf8dcc397766cc079 upstream.
 
-[ Upstream commit 8e156b9218f9f1f8b866d8e253145afdb01cf289 ]
+128b/132b links use LTTPR-transparent training even when LTTPRs are
+present. The DPRX is trained directly in a single phase, without first
+training each LTTPR PHY separately. The source must therefore program
+its FFE parameters during this DPRX training phase.
 
-scx_root_enable_workfn() sets scx_switching_all and calls
-static_branch_enable(&__scx_enabled) before switching tasks, and
-task_should_scx() gates only on scx_enabled(). static_branch_enable()
-patches jump-label sites in address order rather than atomically:
-task_should_scx() may be patched before __schedule().
+The source signal-level update is currently guarded by
+intel_dp_phy_is_downstream_of_source(). With LTTPRs present, this only
+accepts the source-adjacent LTTPR PHY and rejects DP_PHY_DPRX. That is
+appropriate for non-transparent 8b/10b training, but skips the source
+FFE update during 128b/132b training. This affects legacy and DP-alt
+port modes; in TBT-alt mode the Thunderbolt subsystem owns and programs
+the source PHY.
 
-If a concurrent fork or sched_setscheduler() runs in that window,
-task_should_scx() observes scx_enabled() and moves the running task
-from fair_sched_class to ext_sched_class, setting need_resched on the
-class degradation. The following __schedule() can still observe
-!scx_enabled() in next_active_class(), skip ext_sched_class, and pick
-rq->idle while the runnable SCX task is still rq->donor:
+Program the source signal levels for UHBR regardless of the detected
+LTTPRs. Also make the per-lane capability check used by
+intel_dp_get_lane_adjust_tx_ffe_preset() use the source PHY's capability
+for UHBR, rather than treating the DPRX as a separately trained
+receiver behind an LTTPR. Preserve the existing 8b/10b behavior.
 
-  WARNING: kernel/sched/ext/ext.c:3840 at put_prev_task_scx+0x405/0x7a0
-  Sched_ext: enq_select_cpu (enabling+all), task: runnable_at=+0ms
-  Call Trace:
-   __schedule+0x5cc/0x1100
-   preempt_schedule_common+0x12/0x40
-   preempt_schedule_thunk+0x16/0x40
-   __sched_setscheduler+0x8d8/0x920
+Enabling UHBR tunneling exposed this older bug on a ThinkPad P1 Gen 8
+with a ThinkPad Thunderbolt 5 Smart Dock 7500. Updating the source FFE
+presets restores four-lane UHBR20 training and both DP displays.
 
-Gate task_should_scx() on a scx_task_switch_enabled flag that is set with
-release semantics only after static_branch_enable(&__scx_enabled) has
-finished patching all call sites and scx_switching_all is updated, and
-cleared on disable alongside scx_switching_all.
+[Backport to 6.12: Keep the existing intel_display/i915 split and
+IS_BROXTON() check. Adapted and validated with Codex assistance.]
 
-This bug was found and the patch was written with the help of an AI
-coding assistant.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: adjusted context for the combined enabled and disabling checks in task_should_scx() ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: a421d8a99216 ("drm/i915/dp: rewrite DP 2.0 128b/132b link training based on errata")
+Cc: stable@vger.kernel.org # v5.18+
+Link: https://lore.kernel.org/regressions/40e2af4139b94eaeecd41fcdccb4ec1ef3dc098a@intel.com/
+Assisted-by: Codex:gpt-6
+Signed-off-by: Frederik Schwan <freswa@archlinux.org>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17848
+Reported-and-tested-by: Ronald Rechenmacher <ron@fnal.gov>
+Link: https://lore.kernel.org/all/DS5PR09MB1353241C0DFC9781B60E696C2DC442@DS5PR09MB13532.namprd09.prod.outlook.com
+Acked-by: Imre Deak <imre.deak@intel.com>
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+Link: https://patch.msgid.link/20261123120954.1115838-1-imre.deak@intel.com
+(cherry picked from commit 2ce1acf5ecdb445fa3bc9b4ccb96f349d08216e6)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 ---
- kernel/sched/ext.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ .../drm/i915/display/intel_dp_link_training.c    | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index ed1a4465b32f1..27b519edbe4ee 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -36,6 +36,7 @@ static atomic_t scx_enable_state_var = ATOMIC_INIT(SCX_DISABLED);
- static int scx_bypass_depth;
- static bool scx_aborting;
- static bool scx_init_task_enabled;
-+static bool scx_task_switch_enabled;
- static bool scx_switching_all;
- DEFINE_STATIC_KEY_FALSE(__scx_switched_all);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+index e112f9b4a89e..19403a27f361 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -384,12 +384,15 @@ static u8 intel_dp_phy_preemph_max(struct intel_dp *intel_dp,
+ }
  
-@@ -3803,6 +3804,16 @@ bool task_should_scx(int policy)
+ static bool has_per_lane_signal_levels(struct intel_dp *intel_dp,
++				       const struct intel_crtc_state *crtc_state,
+ 				       enum drm_dp_phy dp_phy)
  {
- 	if (!scx_enabled() || unlikely(scx_enable_state() == SCX_DISABLING))
- 		return false;
-+
+ 	struct intel_display *display = to_intel_display(intel_dp);
+ 	struct drm_i915_private *i915 = to_i915(display->drm);
+ 
+-	return !intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy) ||
++	/* UHBR training always adjusts the source PHY, even with LTTPRs. */
++	return (!intel_dp_is_uhbr(crtc_state) &&
++		!intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy)) ||
+ 		DISPLAY_VER(display) >= 10 || IS_BROXTON(i915);
+ }
+ 
+@@ -402,7 +405,7 @@ static u8 intel_dp_get_lane_adjust_tx_ffe_preset(struct intel_dp *intel_dp,
+ {
+ 	u8 tx_ffe = 0;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 		tx_ffe = drm_dp_get_adjust_tx_ffe_preset(link_status, lane);
+ 	} else {
+@@ -425,7 +428,7 @@ static u8 intel_dp_get_lane_adjust_vswing_preemph(struct intel_dp *intel_dp,
+ 	u8 voltage_max;
+ 	u8 preemph_max;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 
+ 		v = drm_dp_get_adjust_request_voltage(link_status, lane);
+@@ -623,7 +626,12 @@ void intel_dp_set_signal_levels(struct intel_dp *intel_dp,
+ 		       TRAIN_SET_PREEMPH_ARGS(intel_dp->train_set));
+ 	}
+ 
+-	if (intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
 +	/*
-+	 * static_branch_enable(&__scx_enabled) patches call sites one by one.
-+	 * Wait until all sites are patched before routing tasks to SCX, so
-+	 * __schedule() never sees !scx_enabled() when a task is on SCX. Pairs
-+	 * with smp_store_release() in scx_root_enable_workfn().
++	 * UHBR links use transparent training, so the source PHY must be
++	 * programmed during the DPRX training phase even with LTTPRs present.
 +	 */
-+	if (unlikely(!smp_load_acquire(&scx_task_switch_enabled)))
-+		return false;
-+
- 	if (READ_ONCE(scx_switching_all))
- 		return true;
- 	return policy == SCHED_EXT;
-@@ -4121,6 +4132,7 @@ static void scx_root_disable(struct scx_sched *sch)
++	if (intel_dp_is_uhbr(crtc_state) ||
++	    intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
+ 		encoder->set_signal_levels(encoder, crtc_state);
+ }
  
- 	static_branch_disable(&__scx_switched_all);
- 	WRITE_ONCE(scx_switching_all, false);
-+	WRITE_ONCE(scx_task_switch_enabled, false);
- 
- 	/*
- 	 * Shut down cgroup support before tasks so that the cgroup attach path
-@@ -4982,11 +4994,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	percpu_up_write(&scx_fork_rwsem);
- 
- 	/*
--	 * All tasks are READY. It's safe to turn on scx_enabled() and switch
--	 * all eligible tasks.
-+	 * All tasks are READY. Finish patching all scx_enabled() sites before
-+	 * opening task_should_scx() and switching eligible tasks.
- 	 */
--	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	WARN_ON_ONCE(scx_task_switch_enabled);
- 	static_branch_enable(&__scx_enabled);
-+	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	/* pairs with smp_load_acquire() in task_should_scx() */
-+	smp_store_release(&scx_task_switch_enabled, true);
- 
- 	/*
- 	 * We're fully committed and can't fail. The task READY -> ENABLED
 -- 
-2.53.0
+2.56.1
 
