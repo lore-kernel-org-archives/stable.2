@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343753;
-	b=3D2TN5FN9WcUnko7FPhhSjmuNZeYQ1ensHwt33jMrs4VF7UjDEuQCiYrWohxzss11N3K
-	 8btlXcn2YzQNhUxFHdA/JvV2fYZQreB5lNJT2Pn+GgThdMxIH7Y2brou7j5ElanD2NOl4
-	 5A3GP+wDcq8dfawfcSHkASwEy7ZAfc3gz1h/GP1+FGvCpOKuXiSN5eCXy5ABXn0IJ40hy
-	 JeRQXcR0EN14tqnzVU5yS8bE73ZQrtSQkGI6ZR9IE+9WgSyzq354ldHOhCC853NGqDUFN
-	 XZsXuyWPjoJVh15hwTKZtvokBU5qUD64ySufswtjix3Pr7AIRsbUou8I4b9r2P0Bq/w==
+	t=1797343756;
+	b=p4q7PPUDYoCLCGtQLkGujqsDKq2OYNQBuNjf4bYdhgAsyvZL3errntnQ8QQfqQH0h9Ie
+	 +lKiqWSC2VSkShEeaagn8WP/la2Bt0IpdcpuYPO5OUdvAHt60LRKlnM3amB0jdDcXJMDe
+	 A/Heu+6IS4btmKHRUsH620QvC9MbfbFsqogI5bExOpqFgohwVKmAEKqbWsyfMiCFyT3Wv
+	 bNHTQ7dsO91BEJ3lTUZ21Fg7YejFoaQv7Q6WzIaBP7gf6Vm1emqUm1XBLkKA+07Cwtoij
+	 QL88os6rppWXfWfWJCU96Kg+r1rRDVE/ux+28ysRpMCfUl9m1B2BOVJ/20Ssu/QBheg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343756;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a2fofxd7IRp/zfr8Ujg9hD+k08hDMfNKXXWxywJLJdk=;
-	b=tyPLTZss2Nx/cq+DSxEpfLTBRaqmh/kReblMnl4FgsDSfAW3j8d5/XIX0bDFk4LQfDn2
-	 POuHSJbVgc2qJ5YW7TxEht7LSCCVE5xw1Ph43Z8v4RuUsUzXKLZutTk9NX0cARQQDASpa
-	 oQpvS3S90SdNI7RLkbxJyyOQrlHSckJWWOChrPnxbycDm8bDBNK9KAS1duCNMkrXfVqPb
-	 pnwmBsBpgd/EcWGH95yfevyleEVBz0QIbejNkd5NF9HvZ9qCUGijhnDuL7fN1UepSNzYJ
-	 VFo8UMORKzAbyXxk8YqWwQA/nVUsojykavBySlFTBcvSYvFFRbckxj2IuG5vATT+13Q==
+	bh=nH+9VfHojtp8PbkRFvKv2W4XvNDbGdtO0+1xMQm4M9c=;
+	b=4+GqN+lssg1Gex2iRKErpHT8e9PooCcRl4aY0l0Vs7wv3xLy8+R0KrZbYejO2O4zZGgf
+	 UguPgsyqXujZel9E4AqVBjUgG07LF1vwiFa8shTqNRCxtAWJacnTH0skckFVwRTmy6ndN
+	 GH2QSzhXCFzaIzIfURTMIa7wbn3uX9kb5WwS4M4eL8vBu4Q9NnGxje5YsAhVSRHIQA1qD
+	 LRx746A1Ni9Bfk+FK0rzpIkQSPHIxMxYnnkDMX9V0WYjEdNeR8urJarA7HTlgdrLwZutR
+	 olUcwO/xmUNB2Ua7ihyRF7lkG7VaKbkXHKCBPxY4B+fX10zre66uQFnaVM944ieyJow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axd5j6dJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/fAsKmS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5F8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B2E606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axd5j6dJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44711F00936;
-	Tue, 15 Dec 2026 14:09:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/fAsKmS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DA621F00936;
+	Tue, 15 Dec 2026 14:09:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343753;
-	bh=a2fofxd7IRp/zfr8Ujg9hD+k08hDMfNKXXWxywJLJdk=;
+	s=korg; t=1797343756;
+	bh=nH+9VfHojtp8PbkRFvKv2W4XvNDbGdtO0+1xMQm4M9c=;
 	h=Subject:To:Cc:From:Date;
-	b=Axd5j6dJUzghMo2tG63T3WbBqMF/t0a1ZE5wCWlbenA8lZP8HswK4vnsSkb0fbPWu
-	 99dQb6jLDA5vyM1nbyrrafonQLqLgrNC3db0Tm6SGJdvwoOzB002lOyeGKG6yRzGQV
-	 adFaMu43dBpxnwv8PNU10KAVt5gFm8NaB4sJhoUE=
-Subject: FAILED: patch "[PATCH] gpiolib: cdev: don't sleep in the SRCU read section in read()" failed to apply to 6.6-stable tree
+	b=a/fAsKmSI5Ca03LhqPTVE+jGClx4yVPqH7KElAph2MZj40ifHanynH3d2nDAUjsbN
+	 FddJZM0PHpH/SQXdiyJySNZ4kDfU9ORx7PclE2fynKo+ObfRtakOLKkRTZ6MFl+NFd
+	 Du2BToFBhkLLbjuWnQlk9K+2bp8CWHKkzYRyLg6c=
+Subject: FAILED: patch "[PATCH] gpiolib: cdev: don't sleep in the SRCU read section in read()" failed to apply to 6.1-stable tree
 To: aambrozewicz@nvidia.com,bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:01:01 +0100
-Message-ID: <2026121501-naturist-voting-01b0@gregkh>
+Date: Tue, 15 Dec 2026 15:01:02 +0100
+Message-ID: <2026121502-pushover-baggage-0e0f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a3a1dbaf7460ad69d3c8d01d42832411531bc4d8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121501-naturist-voting-01b0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-pushover-baggage-0e0f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
