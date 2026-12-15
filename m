@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346064;
-	b=5NmC4EnQ0eibBcxoajlnPhi2KBVoA4j8Sy+i5BaTBsRozMP9IrtdM9zzWHjss9l2o/8Y
-	 vPvEmxjOGtZCdazN+KKz3cCdB4cBwdE9Qufveds6G2aYvGLNOEA3ZzpEx7KE6csDCBllB
-	 4/9Vu8ocxzyl/iX7uBm37p+KsAU61tQME220iq+oN9uUdcaigB9+qmZe3T68GWPoglY3+
-	 n+jAq5SMg9hwjlCY8zYMK+jKQ7EY5pwgNbTYYurtwG3i9G69xQu4fZOAg9QsTU4OqwQ9r
-	 JsaflxnK5m8csrgC0kdSdYkGsJjqhzrLhnH4VwQtnPjrrE17Nkja+CQ6RK6aYeuRI6g==
+	t=1797346067;
+	b=g27ohDYb/eM0W/o2fvAtyevw0Nsa8QBbpqrPmLabfcVLQH/bhfkfrBOzhZAliPxb0PDk
+	 0cm+HJt1x3dS3I1dzDpig+aSEh1YGHqWPLxVR8/RMBVHLKYHD3bxYh+jbeI1ZiuRPV9pP
+	 36qVvTWL7A1KXtxPwVR67qIeq0CiDDKIDAvOT+qw2dl6d0ck1Y2A/SQMhBn4a6oJHLvhA
+	 HkiDYgrDMgVa2af/cq41oPQrA5Hkf0TeIN7ihIKlmz5molW+ATcpdc0FNNZHy9BMU/fLZ
+	 BJ8inCBJLdXtncmVa9Zw1O5xGOkNulJphajR6i1vTISfQmXFkHkonocjR30hQh5vSRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346067;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RRL7CsgA3ArB9WQlFWPJ8qBYBThMalC98+slK7oiZAU=;
-	b=MTcKopgeZBdtUHua8IH39iT/ScSESUea9N+pn9k9FoFaKhVxn9KtXiNVq0zSDMq0cmiQ
-	 Uz8uHURvzEENch9muElPQwoG0uDg4F1uJyYnQbG/9nYuI60n9n3s8E6E0Oan5GncNeYKX
-	 +MvbvT9efPPURPVlS+lex6VwtvKlEINs+rV08qBx+gN9wC6rv5x08LCCajsrJRlbsEKjl
-	 rz0/65P+Rqb+hCL5JRpTib63pZhd+zVfsStpO5Nlz47yQfavQn0q3unefi/za5oEzURI3
-	 eW6Zt5X/h5q+S5fC25afFg4ckVqsHCF5mcCZZJVXq3aqcRB1Sq0oBqNsPdSVeRJM3NA==
+	bh=ya0fNlnEdWwRtG00EKbjNB+yezlMN1hZfmovA71t6ZA=;
+	b=u5y2wcgY804IjI+BBVX5mXwlyp2//PipII3egG0sFCEZ3GCwEy+IG7ZDqcnEBQ6NTxXy
+	 CjQsXr/pNUgUZ/LtS0ZJDy1pwJN8dOIBQg/5CMDJrIN/odm4vzbHPFcUG+DfTK8ydx0Gk
+	 Qlxpxz9qsNm2Ae1ZYzVG5m2osAQkcuH/+2OmHR0l75MDXDfDW6wEVcs6FWm7HKP2gRqF/
+	 QbUj+qGRjm7NZU/cgMN1Qcu6RLvjQBnY7hCBeW6J1FTQpQZdZ3OchLTgeloGHQy7DFLd1
+	 z+oU5Mtu94jmJWr8nplzJlL7UBxCovMF7GJYlhEgB2w14SEgDm3KCBA3s4MXxW6Ou+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hErD4Tsg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6xZPK3J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC62E606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9878606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hErD4Tsg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7231F00936;
-	Tue, 15 Dec 2026 14:47:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W6xZPK3J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B0E1F00936;
+	Tue, 15 Dec 2026 14:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346064;
-	bh=RRL7CsgA3ArB9WQlFWPJ8qBYBThMalC98+slK7oiZAU=;
+	s=korg; t=1797346067;
+	bh=ya0fNlnEdWwRtG00EKbjNB+yezlMN1hZfmovA71t6ZA=;
 	h=Subject:To:Cc:From:Date;
-	b=hErD4Tsg3oNuKvVSuwydi9JvubxZ/0ajxzSid+zddU+Ad/jlgm26Ja7Ynf0F/jVKL
-	 lSoFCnpzlr0b7FEwSHnqpzFoWxWEvpn1DtSiI0BwExLa39nUzIfcjr13sB5WYz3RQT
-	 yScMOwOlAhq8gdRMR/aFSsJXrrsjtQqKlUmkv5EU=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: fix use-after-free in create_process() error path" failed to apply to 6.6-stable tree
-To: getshell@seu.edu.cn,alexander.deucher@amd.com,felix.kuehling@amd.com
+	b=W6xZPK3JO4UGApKLbF68Dl3dBkiNmkKGSWSInFO0CJRHEpoNYwqozSx36LADyakZY
+	 IBRsM/BGOZcCPZ6s5nzOgXq4qvukoPGMyAgkecrdTs1OVVzxJ8QvOJTdQTQUyXLCas
+	 mfROSw0c1g5gyf2pbe2i57lRwWlmqA5U4LDwiRYI=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: preserve the byte address when removing retry" failed to apply to 6.12-stable tree
+To: jm5905938@gmail.com,alexander.deucher@amd.com,felix.kuehling@amd.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:44:45 +0100
-Message-ID: <2026121545-cupid-resend-5870@gregkh>
+Date: Tue, 15 Dec 2026 15:44:59 +0100
+Message-ID: <2026121559-buckle-dining-0ed9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 389ce3e5088d5156921fba809f759dc778d834b4
+git cherry-pick -x f37d2c36832eb335b96c29cf41a1b5ac3e86de0a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-cupid-resend-5870@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121559-buckle-dining-0ed9@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,128 +79,99 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 389ce3e5088d5156921fba809f759dc778d834b4 Mon Sep 17 00:00:00 2001
-From: Hongyan Xu <getshell@seu.edu.cn>
-Date: Sun, 8 Nov 2026 18:56:17 +0800
-Subject: [PATCH] drm/amdkfd: fix use-after-free in create_process() error path
+From f37d2c36832eb335b96c29cf41a1b5ac3e86de0a Mon Sep 17 00:00:00 2001
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sun, 8 Nov 2026 20:15:39 +1100
+Subject: [PATCH] drm/amdkfd: preserve the byte address when removing retry
+ faults
 
-create_process() publishes the process in kfd_processes_table before its
-last failing call (alloc_notifier() must find it there), and its error path
-frees it with a bare kfree(), ignoring the refcount.  find_process() takes
-its reference inside the sRCU critical section but callers use the process
-after leaving it, so synchronize_srcu() misses them, and the error path
-cannot unref once either: it holds two (kref_init() and the one keeping
-free_notifier() from starting kfd_process_wq_release()).
+svm_range_restore_pages() receives a CPU page number, but passes it
+unchanged to amdgpu_gmc_filter_faults_remove() when recovery is deferred
+or returns -EAGAIN. The software fault filter uses a byte address and
+PASID as its key, so this can leave the fault filtered until the entry
+ages out.
 
-Release the process as soon as it is visible: take the lead thread
-reference right after lead_thread is assigned, run ida_init() before
-mmu_notifier_get(), so the release work is safe on a half-built object.
-The published error paths unlink with hash_del_rcu(), synchronize_srcu()
-and drop both references, so the last one runs kfd_process_wq_release().
-Both labels hold exactly two references, so nothing is freed early and no
-path falls into the unwind the unpublished labels keep, now with
-put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
-pqm_init()'s 128 byte queue slot bitmap leaked per failure.
+Pass the original byte address to svm_range_restore_pages() and derive
+the CPU page number locally for range operations. Use the original
+address for both filter removals. This also preserves the GPU subpage
+offset when CPU pages are larger than the 4 KiB GPU page size.
 
-Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
-Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Fixes: b3dc91f97317 ("drm/amdkfd: enable subsequent retry fault")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-203586@kernel.org
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
 Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
+(cherry picked from commit 1686421350c18d4943a72e795846d114ea78bf05)
 Cc: stable@vger.kernel.org
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index ee1381174b97..46f70ed1d551 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1692,6 +1692,11 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- 	mutex_init(&process->mutex);
- 	process->mm = thread->mm;
- 	process->lead_thread = thread->group_leader;
-+	/*
-+	 * Take the reference on the lead thread before the process can be
-+	 * released through kfd_process_wq_release(), which drops it again.
-+	 */
-+	get_task_struct(process->lead_thread);
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 298623e14b4d..9ca861df1f6f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -3097,7 +3097,7 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 		drm_exec_fini(&exec);
  
-@@ -1741,13 +1746,17 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- 	 */
- 	if (primary) {
- 		process->context_id = KFD_CONTEXT_ID_PRIMARY;
-+		/*
-+		 * Must be initialized before the process can be given to
-+		 * kfd_process_wq_release(), which destroys it.
-+		 */
-+		ida_init(&process->id_table);
- 		mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
- 		if (IS_ERR(mn)) {
- 			err = PTR_ERR(mn);
- 			goto err_register_notifier;
- 		}
- 		BUG_ON(mn != &process->mmu_notifier);
--		ida_init(&process->id_table);
+ 		if (!svm_range_restore_pages(adev, pasid, vmid,
+-					     node_id, addr >> PAGE_SHIFT, ts, write_fault))
++					     node_id, addr, ts, write_fault))
+ 			return true;
+ 
+ 		/* Re-acquire the VM lock, could be that the VM was freed in between. */
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 2835c1d73d63..7bbe4247f4de 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -3125,8 +3125,9 @@ svm_fault_allowed(struct vm_area_struct *vma, bool write_fault)
+ int
+ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+ 			uint32_t vmid, uint32_t node_id,
+-			uint64_t addr, uint64_t ts, bool write_fault)
++			uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
++	uint64_t addr = fault_addr >> PAGE_SHIFT;
+ 	unsigned long start, last, size;
+ 	struct mm_struct *mm = NULL;
+ 	struct svm_range_list *svms;
+@@ -3244,7 +3245,7 @@ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+ 	mutex_lock(&prange->migrate_mutex);
+ 
+ 	if (svm_range_skip_recover(prange)) {
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
+ 		goto out_unlock_range;
  	}
+@@ -3348,7 +3349,7 @@ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
  
- 	err = kfd_process_alloc_id(process);
-@@ -1757,7 +1766,6 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 	if (r == -EAGAIN) {
+ 		pr_debug("recover vm fault later\n");
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
  	}
+ 	return r;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+index c7d7adae4476..38744e716f74 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+@@ -178,7 +178,7 @@ int svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
+ 			    bool clear);
+ void svm_range_vram_node_free(struct svm_range *prange);
+ int svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+-			    uint32_t vmid, uint32_t node_id, uint64_t addr, uint64_t ts,
++			    uint32_t vmid, uint32_t node_id, uint64_t fault_addr, uint64_t ts,
+ 			    bool write_fault);
+ int svm_range_evict_svm_bo(struct amdgpu_bo *bo);
  
- 	kfd_unref_process(process);
--	get_task_struct(process->lead_thread);
- 
- 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
- 
-@@ -1766,8 +1774,39 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- err_alloc_id:
- 	kfd_process_free_id(process);
- err_register_notifier:
-+	/*
-+	 * The process is already in kfd_processes_table, so find_process()
-+	 * may have handed it out with a reference taken on it.  Unlink it
-+	 * and wait for the readers that are still walking the table before
-+	 * dropping the references held here: afterwards no new reference
-+	 * can be taken and the ones already taken keep the process alive.
-+	 * The memory is then freed by kfd_process_wq_release() when the
-+	 * last reference is dropped.
-+	 */
- 	hash_del_rcu(&process->kfd_processes);
--	svm_range_list_fini(process);
-+	synchronize_srcu(&kfd_processes_srcu);
-+
-+	/*
-+	 * kfd_process_wq_release() frees the memory, but it does not
-+	 * destroy the queue manager: on the normal path that is done by
-+	 * kfd_process_notifier_release_internal(), which neither of these
-+	 * two error paths can reach, because no mmu notifier was
-+	 * registered for the process.  The process is unlinked and no
-+	 * reader can reach the pqm any more, so destroy it here, before
-+	 * the references are dropped.
-+	 */
-+	pqm_uninit(&process->pqm);
-+
-+	/*
-+	 * Drop the reference that keeps a failing free_notifier() from
-+	 * starting kfd_process_wq_release() and the one taken by
-+	 * kref_init().
-+	 */
-+	kfd_unref_process(process);
-+	kfd_unref_process(process);
-+
-+	return ERR_PTR(err);
-+
- err_init_svm_range_list:
- 	kfd_process_free_outstanding_kfd_bos(process);
- 	kfd_process_destroy_pdds(process);
-@@ -1777,6 +1816,7 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
- 	kfd_event_free_process(process);
- err_event_init:
- 	mutex_destroy(&process->mutex);
-+	put_task_struct(process->lead_thread);
- 	kfree(process);
- err_alloc_process:
- 	return ERR_PTR(err);
+@@ -230,7 +230,7 @@ static inline void svm_range_list_fini(struct kfd_process *p)
+ static inline int svm_range_restore_pages(struct amdgpu_device *adev,
+ 					  unsigned int pasid,
+ 					  uint32_t client_id, uint32_t node_id,
+-					  uint64_t addr, uint64_t ts, bool write_fault)
++					  uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
+ 	return -EFAULT;
+ }
 
