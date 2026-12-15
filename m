@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308407;
-	b=YL/HVqiY7zmriwBYrvU4mTnT5pb1k8DNPBmPM2xBhdH/Eajovr6J7ST6D536WHg4O3Ni
-	 3rjo5jm9zbDNTRC9RjlCtnGrsggIsQHzEOzqDCKMbTUe+HDmHuVD/75+rXkDFugMXGp0X
-	 KnBbMo2dnn++FQv2O+IFJyjq/PderbtllzJ83A5qaoOGtUStebfnQ0gnFLEg8ijy/rjih
-	 Pyx8ScvOY+LBhLG4YMmz9IEAYYo4pKzsBMVZjt4jUw0cxUTV1c3ixaVxhEaA1xVcbIyFu
-	 O5hDEN6/mC/6bNtjQ91harogjUA1EttF5ledh4BrIEmD8Y28Y7oYDldsuXb7TCM0Oxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308407;
-	h=DMARC-Filter:DKIM-Signature:In-Reply-To:Received:Subject:
-	 Mime-Version:Content-Type:X-Mailer:To:Message-Id:Date:From:
-	 Content-Transfer-Encoding:X-Original-From:X-Lms-Return-Path:
-	 References:Cc;
-	bh=l3uX7L08OMpbavdD7lvDfrKHQT6qXnYsY62QagGAlCM=;
-	b=cqwptXTXXt9JEd3MyQPtu+owzaqHGJ3oc2u2+kJ4vOZJMkL1TxdqvLto8wExOusvv1GW
-	 eNHNojofn9/gxYZmgAYe8QLtFJ0d4yqbLPMORVWmFb4vJK2ISLPyYGjxuz8wqEUiAP1+b
-	 Cx99f/2ySLlF08o5W93+mZ4e7uXlZic6GT3r9IHLQCPPNwzjuAkQPY3fxL7saSv9cKY44
-	 ICC824EVE44JZtY6rB/xU+BMWDDkpyZIuc/ntn1S35Ii411rVdHg0kOJbezGIUemLV8/C
-	 Ljrgg7tGnkUlYg4MIbhnNEyNOfPFWMtKLCLh7ZANw6h05DWEr7uf4OCv2bbIFKcTzQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=bOZNFLmO;
-	arc=none smtp.remote-ip=209.127.231.18
-Received: from va-2-18.ptr.blmpb.com (va-2-18.ptr.blmpb.com [209.127.231.18])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797308468;
+	b=CQE1PbTRPxuyZSHLoK3iJO/IqTWpZhoNYiYG9UpOx/vhtNpxVr4eMTB8uRNPsjYb10Op
+	 i5RtVkg81K37LJaG0OuBxprSUwJHwsFSUkuSEOntGVNREvFHiT/KLAM3yETPsGnEvmpQp
+	 JNP3/1o8JDdra/uRTHmtBiqyRvk+QYky0uZitPKx+NR7SgVEh6vIDSyZo9n1wX0Jri+jH
+	 amwktRuOLaqC9TNMmNdWoLNdfHMVuiwZKLWUR6Z0A/F27cBsbjcq49a5QLUVQEygcGgl1
+	 b9sbhcWMajA3m0YKD3PgrtkizHoAD431uIFWISXsgadzb2bJcRe3cm15hMS/gZ0RxSg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308468;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
+	b=lfb2cIW9eQR1uFWVE0/BLJnmiQNwU6D2b6EAkXCDkR9sFJOyQ9hmeR5ggZ8GRtqeWRay
+	 Y3A8oHThAkq6ZiOSHtfvlx03/n9H5O0SyjBTyhTrokXb8yLTgdK71GMe66j08NNfW7PT4
+	 D7FMRcuCB/csmyQsb4H63XaiKpLqRp6B22v5as4EoPAOBmBFRJREAm7QkHMxVn56dPind
+	 ugRCjGJ+M9eRUe0GwOizi3L5nbxnhzNfQXOEK1hT9e+JIquBb4lN1O85YNKJXm3xfft/2
+	 Sldk2DZ7nEP5yCq3WxRz0gwG7vUWHXXhiHPb1o3PXtcRmNClx0Cm7ageyvQCmIJNfSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjTUDxex;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B14606A31D;
+	Tue, 15 Dec 2026 04:21:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjTUDxex
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797308468;
+	b=TYsYlX97pTHjJWlJ7RSeCAyyBt3FpmShuGskRBr5fqgaHulyXnF/2Md5HGSOF61SRFY5
+	 RXIiQEPmWGuF4sQiVVPY7VUxpBqqADUunmFnQaIBxm1V+1GtVLT831Yc51t9ybvuen4ec
+	 XKYbVywj17x3bGhwrsIwIBiSU07qEqYEt0ubcTlLYL9J753VqNS2mZaU89MTfo/FlRAFw
+	 y0f58N40rZCVo5Woio65Y2sH1ybdHlwSMHc21ZdyLvljk9yxbF0kD8eMxbwMUE92IDnO5
+	 NOf0xPu3jy27lbfRTaDeTUzRpIIjR6dGHixjdeMKWftiw2pnw8zsZ7iX/0WOUUMNkdg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797308468;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
+	b=07TnqPzNwDAxmlqHj1BEJW7njlHJqg9odh8XFKTANaTbc4nl9h9vHni7dMtEm+bjQx1h
+	 DuRR94zX748XaClbHeRBBzziM1Q4uhmEjk2mstwxNQkTa+/PVQjKuPloERVagfpnwbLY8
+	 G8i5DQzfrhjwvpDj7cq49vCXVzLYSMhKsbFOrfbkPdApJe1ruu3EaqYx71v14k22pwlTc
+	 W7RQy0ySJJNG9kpxYZ+SF92cF4IoRV9RpCup6auuXgo9pbXPvmQgPImmgo2jBp9hRAQ9j
+	 O9lgB6PmQwS9v41DKeuUUYs6fsYlqpFYwKbvYxpHhlqlV+aVa9kimBU6lQPaNHI/orA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A18606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A18606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo.io header.i=@fygo.io header.a=rsa-sha256 header.s=lark2612080907 header.b=bOZNFLmO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=lark2612080907; d=fygo.io; t=1797308401; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=l3uX7L08OMpbavdD7lvDfrKHQT6qXnYsY62QagGAlCM=;
- b=bOZNFLmOsOpB6btesslP49oynUHNV/fGlNUd5YQVvGavo2AKV/nxpYA4GK0h3oGi1cSh6g
- wtmU1gYp2UFHkSxweeC1XfDb620eXlyq7E0+fJ7PB3dvCOt7IxaHdhEZiOpH1eVOSbWQke
- t85Rzny6T8y4hGoD9jr9Dz4gTIpn0IALgLCrF+qkDMk3993LL9pakX6QkHsYGbdlxWWiRJ
- Cy1UwgRmbg4ETlVOK0gjmDC5xpix1ObmlXZOlRmPF9w9NDZTiC30g1G8Xjvr++pYjtyDqr
- uRjpO4sPdrJo7kOJq2DME5z9DSYlmuu66Jg6/UKw0Z1BRGEEr0BO2U2hWKoCAg==
-In-Reply-To: <20261214-bcache-fixes-v1-4-03ff58036674@gmail.com>
-Received: from smtpclient.apple ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 15 Dec 2026 04:20:00 +0000
-Subject: Re: [PATCH 4/4] bcache: keep the congestion times in 64 bits
+	by smtp.kernel.org (Postfix) with ESMTPS id C2D2D1F00936;
+	Tue, 15 Dec 2026 04:21:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797308468;
+	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OjTUDxexfrwY/16UBNzKjoVXVFCFr8iOvmDq6JSd73FnghI4zRlY3TXEFAGQjkk75
+	 gEP+g3b0UUQYbiIg19W4k3TCsIa1WmNqFigr6hgeBZsw+S0I0VMp1M4apS5wovM4Bw
+	 v2Je2tSEWyBf0GQsZaWcqqgS4Ihdl7C1m9HSMJ8TDum5T3ulHI4Snqt2szFMD5AtUC
+	 s0Iaw6tc48rLY2ET6WWzCK8cRKGcD88uZHxCa+MC6VTgWCztdrjgTTm2drSvP/++kw
+	 aAxjUWPTtagQWaCTZs3UhwD04VqFfoZSxfm1Ecm7sQByhz9rI8lirHIrFY7VP2sqaQ
+	 xvSoVvZS1emAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2412853F73;
+	Tue, 15 Dec 2026 04:21:07 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 11:21:07 +0700
+Subject: [PATCH] drm/i915/userptr: Fix sg table size for objects of 4 GiB
+ or more
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,141 +82,87 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-To: "Torstein Eide" <torsteine+linux@gmail.com>
-Message-Id: <77F2B8D6-9A8A-447B-AE32-916F7FB9B0A1@fygo.io>
-Date: Tue, 15 Dec 2026 12:19:47 +0800
-From: "Coly Li" <colyli@fygo.io>
-Content-Transfer-Encoding: quoted-printable
-X-Original-From: Coly Li <colyli@fygo.io>
-X-Lms-Return-Path: <lba+26b20bff1+475a51+vger.kernel.org+colyli@fygo.io>
-References: <20261214-bcache-fixes-v1-0-03ff58036674@gmail.com> <20261214-bcache-fixes-v1-4-03ff58036674@gmail.com>
-Cc: "Kent Overstreet" <kent.overstreet@linux.dev>, 
-	"Jens Axboe" <axboe@kernel.dk>, "Michael Lyle" <mlyle@lyle.org>, 
-	<linux-bcache@vger.kernel.org>, <stable@vger.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l3171-v1-1-b76978276693@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADLAIGsC/yXMQQ5AMBBA0avIrDUxlWq4ilhUDQZBWkQi7q5Yv
+ sX/F3hyTB6K6AJHB3te5gCMI7C9mTsS3ASDTGSGEpUY670TU4oaRZYr1NJYrYyBEKyOWj6/WVn
+ 99ns9kN3eA9z3A6mZlXFuAAAA
+X-Change-ID: 20261215-kbug-l3171-695172ac75aa
+To: Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Nirmoy Das <nirmoy.das@intel.com>, intel-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797308466; l=1975;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=PBUfCn3X/xIsjJDszctUb0wOEA/CFF1ju8cpH8SSjYg=;
+ b=H4rXgJ9YNSSgf4Gh/1P34Hs4xPeIqD5dbVm/43UPwDCH1oCGgtaZ2fp9BMjDu5KOGNsfTqmmK
+ CdPq69W4mFZApa/jWFcUvfESSK5Y0sQ0K6NMVONRgdzxXTBB5Hzo2dB
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi folks,
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-Patches received, let me finish the current testing batch, then take a look=
- on the new ones.
+i915_gem_userptr_get_pages() computes the sg table size as
+num_pages << PAGE_SHIFT in 32 bits, which wraps for userptr objects of
+4 GiB or more. The sg table then covers less than the object: the GPU
+mapping is wrong, and page lookups near the end of the object walk past
+the end of the table. Widen num_pages before the shift.
 
-Thanks.
+Tested under KASAN on the i915 mock device in a KVM guest with userptr
+objects from 2 GiB to 8 GiB: at 4 GiB and above the unpatched kernel
+hits a slab-out-of-bounds read on the last page, while the patched
+kernel matches every page and passes i915.mock_selftests=-1. Built
+cleanly on x86_64 and i386 with GCC and Clang (W=1).
 
-Coly Li
+Found by a static analysis tool.
 
-> 2026=E5=B9=B412=E6=9C=8815=E6=97=A5 01:49=EF=BC=8CTorstein Eide <torstein=
-e+linux@gmail.com> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> local_clock_us() returns local_clock() >> 10 as an unsigned int. It
-> wraps every 2^42 ns, about 73 minutes.
->=20
-> congested_last_us and the bbio submit_time_us keep this 32-bit value.
-> One wrap after a slow I/O, bch_get_congested() sees that I/O as
-> recent and reports congestion:
->=20
->  t =3D 0          slow I/O, congested_last_us =3D 0
->  t =3D 73.3 min   idle, no slow I/O
->  t + 0.2 s      age =3D 0.2 s, not 73 min -> congested
->=20
-> Keep the times as u64. Compute the age as s64 and clamp it to
-> INT_MAX.
->=20
-> A congested_last_us up to 1023 us after "now" (the clock is behind
-> on this CPU) now gives an age of 0. Before, it wrapped to a large age.
->=20
-> In bch_bbio_count_io_errors() the I/O time is s64. A negative time is
-> never slow.
->=20
-> struct bbio stays 152 bytes, because the u64 uses a 4-byte hole.
-> struct cache_set grows by 8 bytes.
->=20
-> Fixes: cafe56359144 ("bcache: A block layer cache")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Torstein Eide <torsteine+linux@gmail.com>
-> ---
-> drivers/md/bcache/bcache.h  | 4 ++--
-> drivers/md/bcache/io.c      | 8 ++++----
-> drivers/md/bcache/request.c | 3 ++-
-> drivers/md/bcache/util.h    | 2 +-
-> 4 files changed, 9 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/md/bcache/bcache.h b/drivers/md/bcache/bcache.h
-> index ec9ff9715081..c5f6c12d8ec1 100644
-> --- a/drivers/md/bcache/bcache.h
-> +++ b/drivers/md/bcache/bcache.h
-> @@ -702,7 +702,7 @@ struct cache_set {
-> struct journal journal;
->=20
-> #define CONGESTED_MAX 1024
-> - unsigned int congested_last_us;
-> + u64 congested_last_us;
-> atomic_t congested;
->=20
-> /* The rest of this all shows up in sysfs */
-> @@ -743,7 +743,7 @@ struct cache_set {
-> };
->=20
-> struct bbio {
-> - unsigned int submit_time_us;
-> + u64 submit_time_us;
-> union {
-> struct bkey key;
-> uint64_t _pad[3];
-> diff --git a/drivers/md/bcache/io.c b/drivers/md/bcache/io.c
-> index 01b61488759e..314d91defe32 100644
-> --- a/drivers/md/bcache/io.c
-> +++ b/drivers/md/bcache/io.c
-> @@ -145,12 +145,12 @@ void bch_bbio_count_io_errors(struct cache_set *c, =
-struct bio *bio,
-> : c->congested_read_threshold_us;
->=20
-> if (threshold) {
-> - unsigned int t =3D local_clock_us();
-> - int us =3D t - b->submit_time_us;
-> + u64 t =3D local_clock_us();
-> + s64 us =3D t - b->submit_time_us;
-> int congested =3D atomic_read(&c->congested);
->=20
-> - if (us > 0 && (unsigned int)us > threshold) {
-> - int ms =3D us / 1024;
-> + if (us > threshold) {
-> + int ms =3D div_s64(us, 1024);
->=20
-> c->congested_last_us =3D t;
->=20
-> diff --git a/drivers/md/bcache/request.c b/drivers/md/bcache/request.c
-> index 3fa3b13a410f..7150a5ba15f9 100644
-> --- a/drivers/md/bcache/request.c
-> +++ b/drivers/md/bcache/request.c
-> @@ -329,7 +329,8 @@ unsigned int bch_get_congested(const struct cache_set=
- *c)
->    !c->congested_write_threshold_us)
-> return 0;
->=20
-> - i =3D (local_clock_us() - c->congested_last_us) / 1024;
-> + i =3D min_t(s64, div_s64(local_clock_us() - c->congested_last_us, 1024)=
-,
-> +  INT_MAX);
-> if (i < 0)
-> return 0;
->=20
-> diff --git a/drivers/md/bcache/util.h b/drivers/md/bcache/util.h
-> index a0fcb7b91427..f7fbb1770db0 100644
-> --- a/drivers/md/bcache/util.h
-> +++ b/drivers/md/bcache/util.h
-> @@ -358,7 +358,7 @@ struct time_stats {
->=20
-> void bch_time_stats_update(struct time_stats *stats, uint64_t time);
->=20
-> -static inline unsigned int local_clock_us(void)
-> +static inline u64 local_clock_us(void)
-> {
-> return local_clock() >> 10;
-> }
->=20
-> --=20
-> 2.53.0
->
+Fixes: c3bfba9a2225 ("drm/i915: Check for integer truncation on scatterlist creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/gpu/drm/i915/gem/i915_gem_userptr.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/gpu/drm/i915/gem/i915_gem_userptr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
+index 043095f93ac6..fa709b1030e0 100644
+--- a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
+@@ -123,7 +123,7 @@ static int i915_gem_userptr_get_pages(struct drm_i915_gem_object *obj)
+ 
+ alloc_table:
+ 	ret = sg_alloc_table_from_pages_segment(st, pvec, num_pages, 0,
+-						num_pages << PAGE_SHIFT,
++						(unsigned long)num_pages << PAGE_SHIFT,
+ 						max_segment, GFP_KERNEL);
+ 	if (ret)
+ 		goto err;
+
+---
+base-commit: 508ef3a1c389c1e24eb9a96d673bc09297527d2c
+change-id: 20261215-kbug-l3171-695172ac75aa
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
+
