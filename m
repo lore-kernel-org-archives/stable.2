@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307360;
-	b=YCD01cnaXANwumVpYckUbrhQmn2Qz8fGhHDKVccfbZzhzLhKrrLFxxuuDJ6MWAcumFtw
-	 vc2rLpPmTZv/hjbrEBKuujs2NW178orXGqT4J8JE8Vb/Az4pbpSYed88anQNSrry8Jlzk
-	 pM8KJb7VWFDNCrdEnwkzMsN7WYPai07AZm3i980pHghKZ6wpsoRepidJWmwGydUzdup7T
-	 xxriYQiI8uVDe0cBAn2znaP1G1+zUlSiooofFTmT1pzW7VyxdHBFCCvsZ7OEsLg/R3LDt
-	 ev7TE4sLNbvGlmZSMTeAJHAF9HQkfj8tqPw19nnY77U8lFwyt1FEMGXU/HcE2Ed1H2Q==
+	t=1797307526;
+	b=qj6u4xaAb0/YFs2HdEP9HqU5WWS1JD9muPM2exy/emcyWrNhXAyisFcXCIvzRPtABx8n
+	 7SP8Z/R/V73xfHHEA37fYEj45wk6tV658hPR9ZDBOzugTefP9j23c44ALiripTKG8PU/7
+	 NbvNeYt1EOk/oCMbYoijCujMgsdt4RVYpABBAZxMvdEYj/ZMGgI/dZP0D+ti/ypK/fZjE
+	 j6ycqhQQoTWUzpVi11SFOwVvvGRGU7OQ2XJD+wmW9tm965zgH/dkFUG5b1p86n/IbJpfa
+	 qSvhJn/35+Xs3I8oCeNWGSyKmQihBWq6s7ecDdXfKRrbqy6kCCrb/Whc1YjyiLPmt6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aMz8scuMc7S2q1BpE41kYsZnAQvGT1dMKDJ3Ed4729k=;
-	b=vLLel3DGSUPj05W3OtU57EUPmW8BVzifBzfu6SljlZIwRDrsjefT8P7vvQ7Z+33xjzUf
-	 7caJDUSMS/NYotROCdlSSfAeYZJ2saiXqPtZ8pCgI54DIGDWdnzsFdZiLbhgKwYhlQSft
-	 uX2mBMsDywg0/NyA+V9TPoiylEfPA9K9flWyPmtBrDjSIF2CNhDzjnfR3Qsu/fJ62TGYE
-	 /umlyunvoLwHtXz6Z2F7r86pCoJK2vo8I8uXxWs8ig0sT0y1M9x/0ZEZ+ViSW107sVBV3
-	 up06ODuvWewbU1lmceKjARyktjsu4s8N3JOKuxjSXOQP5cUxT6HL1zqPLVBSNb+wjKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307526;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=cT4ZnxSnuhZh7rIq4A4Rme3XuqXnZuEHMtF4Em1A/NE=;
+	b=FKoAnur2gOrn29WDKD0Dkw/kCUsFI/Suy6XjGjSO+wVZSpE5+8Um6k40UxDxQo4/6eNv
+	 vXUT8EtE8tXvi2Xxf3dtH3wV5AeDbpJkizwEaJ7RZrgeiHcYynEt+jPtrn22tYj037svD
+	 maYxy34spmN+U+fNEzUUcrB6/2weMC6d0vyS7G23FZDD7jlpXCVQhfdeFOFP0lwA0L5Xl
+	 X3CG8W8YL+eQpeMrtR4FBLXjoep5vgxK8A4G0NS9FgDTBjMVWH/Hr9n/5yJRzNb3PtJyl
+	 KzZJoUnRqUktChR781/Es0nPGGeTJYqswh+KkkpElTiswWp3dBCOIJYE7k0YpxOCn4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyT4Jeo;
-	arc=none smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTTobsD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5168606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5168606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE14606A31D;
+	Tue, 15 Dec 2026 04:05:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeyT4Jeo
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67be9601f31so322403d50.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 20:02:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797307359; x=1797912159; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aMz8scuMc7S2q1BpE41kYsZnAQvGT1dMKDJ3Ed4729k=;
-        b=jeyT4JeoXiT0ZwWVmNCIK3hNJLjnc3wWdXQl+p+6U0VJiDCvEWvTaR3JlZxwXdvSzz
-         b2ig8LE1HeaNVhv2xVwT8AiZqiiIMcXRh+lq6uYEG7xMZYuGXF87eUIgVsXLAh+QK5xN
-         4YLAXO0MQXhrQWCk92Eu2uL6GJDJKmL4aTc1mSmTnpT5deGboQU8fpOW+WtNLKQDTM6J
-         HBec/VfQhY23T/dn9drXNWUke8R/ZUbuFmoztjNiKKSameffmLcAehwJKz98huddwlvg
-         7Qj7r2e9SO5dnS8o6oIaAd3sSV59ACUnRkNpQBX8o7csslTuaMKh5ReGMpav6OLnOMIQ
-         kebg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797307359; x=1797912159;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aMz8scuMc7S2q1BpE41kYsZnAQvGT1dMKDJ3Ed4729k=;
-        b=Mpw4MaV4gfcqlCzwL3RXyMMomvgNKt0F1XS1+355BTWJdzTImpFGp956KgY/PSBahc
-         W1/+cY8MuNq5LnGETlXp+pe2mz/fcYNp32dTnHil03DKJvM8gkYn8vcgUfz8Dh25z8Wl
-         czkRKWhCmCIK3cOviX4OJJZ5EBjAd/Uj6uiqJ718muJTaBXxRfzzsap/v7eFFPlvVxHr
-         MqPLi0fJ1KplP5Hh/bw8pSdtkSjzACa5/lmM9y5AQ0AGscGWtmMBN8AzA63NIfo9N8xM
-         TCrtkPCpO/El04ioyIxzVYcVXmVylEjJV4NgAU/2tI+RIh2bY3ufZ7lnYOqDCywfF14g
-         6eJA==
-X-Forwarded-Encrypted: i=1; AL+hErHPGTpsqVzGYYq7/4PASm4dmYG8xapCjeet9/7r+CSiudEcEeCsiZrnkKUCPqn/GklMX5wzS1s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj/qBNKIz5edIhCtYzT7kjeTBVeat7NZIwS0JuSRv8KipnV0l2
-	QmTcuFn/Dzj+hDhqkuL0dSEITo9WiEHu/NsQtJHKulFeQm24yweAFVOc
-X-Gm-Gg: AZFdTZcen+vTEnLFlq6izSlPDHfU++o/2uJl3n5dPi/NDm39nSTeZM1woTHUZxZ51g4
-	ipaBlLlc3uV970Vn+v1bY5F2gN2mNIvvlE24XndLdqskYEP51+CcWF3pOs/O917zhqEAnHYNB7Z
-	JAR/23vrcvJAk37zsnTVRWx9L+jWjnKz5CECoHC3KxUqGbV/ntoRpcquQKzDPt36USjDIAsaC38
-	l/b0Hdh/DiOUuG0DXbeGEfbbFe2SKUCIOz27v1vMVRipaPj6a0lxruztSyqY2ppuZedktU2gNIx
-	eEU37x4N6q5n9ry/pXIc9CKjgQWk8IradG+F7g+jqMQygenCy8Kj0lzAQPAcUAfCt9xKBC/DJQg
-	jPIlwWidOjMnpv6aIOsCoXcwPhJUroA2kmLZ/KvH119m55VWUVR2INidk0OhiutI8DHUAi3k8r4
-	oHKzZO8B2H0W4tpoq9f0A+lC8a2TC+Elgb3xzlwqq7IOGevMqvrNookOJeiqTMSedNVyOf4soSB
-	IOk7Ale+SaSCvDK8M79E2HEKUP8rUXNUxXEV1M0Abgk3y6PBASbNZB+mURxy2Xt2s7uH7s0kHea
-	8NfLUwt7uA5GMXhK4Gn8o8NCTUj/FxfNc1mL2wkwPBh8Urxbx0Y3ByT5q4B2evq0E8is0XfM0xP
-	p1IAflEGiOq1CItfvH4rKHG8/TqLZfN+ywWnYc7pkQnUViZOH6MkIVcSJ5ZFexM1DY+0eKfIm7x
-	ewj40HxIEqoWhVd5DxqM2YOm23wrWQHuI7pZeLCvO65Ce2xFiAR2gYzsJ3MSmERvQyGqcIuQTpj
-	0mLynea6YfrH3/dEgEqxZewFKs+DjUqRSFbVA==
-X-Received: by 2002:a05:690c:86:b0:8b4:f6c0:c80a with SMTP id 00721157ae682-8b7775ffff7mr37507517b3.79.1797307358687;
-        Mon, 14 Dec 2026 20:02:38 -0800 (PST)
-Received: from tokyo ([2601:c2:b00:663::c746])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8482d70sm3361167b3.36.2026.12.14.20.02.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:02:37 -0800 (PST)
-From: 0xAtharv <atharva.a.vartak@gmail.com>
-To: perex@perex.cz,
-	tiwai@suse.com
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: timer: re-evaluate read unit size after sleeping
-Date: Mon, 14 Dec 2026 23:02:02 -0500
-Message-ID: <20261215040202.165948-1-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTTobsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013E21F01564;
+	Tue, 15 Dec 2026 04:05:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797307526;
+	bh=cT4ZnxSnuhZh7rIq4A4Rme3XuqXnZuEHMtF4Em1A/NE=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=JWTTobsDMZfUwk5WiEBlaWGRw0oFj5F5ohwsbzWrZGj7SvmhzRnCQEsXpBCndc8Hb
+	 hAZ8As9r26FqJwrVEDIeJuuJcIS9LvWykkq4ehCsSQxP+WIj/qqPpBhrtYaMd2ky7/
+	 wWq/5rsJHSQiFzvX4Kwnhsduh+ZceYfRbJnafYoyYIaycFcTeMsbH7+aa+u57iEO8+
+	 yvBcgGW9wa6g4rwmYGfA+gVCFzkAYHm9odT7MuZEhyhPg0WRlUjbyTifARQoGgi+IU
+	 JdenzTdOSThXYuYR0OAAuz4Vgxn8uxHAioGVBhWxi3aDzYKJDQe3lqGOEBSRB8HalB
+	 EG23flinkpT7A==
+To: Ian Rogers <irogers@google.com>
+Cc: Nilesh Javali <njavali@marvell.com>,  Manish Rangankar
+ <mrangankar@marvell.com>,  GR-ETH-Storage-Upstream@marvell.com,  "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin K.
+ Petersen" <mkp@kernel.org>,  linux-scsi@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH] scsi: bnx2i: Copy isid_lo and isid_hi separately in
+ bnx2i_process_login_resp()
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261214181252.528192-1-irogers@google.com>
+Message-ID: <yq1ecbj429z.fsf@mail.kernel.org>
+References: <20261214181252.528192-1-irogers@google.com>
+Date: Mon, 14 Dec 2026 23:05:24 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,99 +61,17 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
 
-snd_timer_user_read() computes the record size from tu->tread once,
-before taking any lock, and keeps using it after dropping ioctl_lock to
-sleep.  A TREAD ioctl issued in that window switches the record format,
-so the reader wakes up and copies a record larger than the size its
-buffer was checked against, writing past the end of the user buffer.
+Ian,
 
-Compute the unit under the locks and re-evaluate it every time they
-are re-taken.
+> bnx2i_process_login_resp() copies the 6-byte iSCSI ISID from the login
+> response CQE with:
+>
+>     memcpy(resp_hdr->isid, &login->isid_lo, 6);
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
----
- sound/core/timer.c | 44 +++++++++++++++++++++++++++-----------------
- 1 file changed, 27 insertions(+), 17 deletions(-)
+Applied to 7.5/scsi-staging, thanks!
 
-diff --git a/sound/core/timer.c b/sound/core/timer.c
-index 50e31827d9ff..3357a020b81e 100644
---- a/sound/core/timer.c
-+++ b/sound/core/timer.c
-@@ -2434,6 +2434,21 @@ static int snd_timer_user_fasync(int fd, struct file * file, int on)
- 	return snd_fasync_helper(fd, file, on, &tu->fasync);
- }
- 
-+static long snd_timer_user_read_unit(struct snd_timer_user *tu)
-+{
-+	switch (tu->tread) {
-+	case TREAD_FORMAT_TIME64:
-+		return sizeof(struct snd_timer_tread64);
-+	case TREAD_FORMAT_TIME32:
-+		return sizeof(struct snd_timer_tread32);
-+	case TREAD_FORMAT_NONE:
-+		return sizeof(struct snd_timer_read);
-+	default:
-+		WARN_ONCE(1, "Corrupt snd_timer_user\n");
-+		return -ENOTSUPP;
-+	}
-+}
-+
- static ssize_t snd_timer_user_read(struct file *file, char __user *buffer,
- 				   size_t count, loff_t *offset)
- {
-@@ -2445,25 +2460,19 @@ static ssize_t snd_timer_user_read(struct file *file, char __user *buffer,
- 	int err = 0;
- 
- 	tu = file->private_data;
--	switch (tu->tread) {
--	case TREAD_FORMAT_TIME64:
--		unit = sizeof(struct snd_timer_tread64);
--		break;
--	case TREAD_FORMAT_TIME32:
--		unit = sizeof(struct snd_timer_tread32);
--		break;
--	case TREAD_FORMAT_NONE:
--		unit = sizeof(struct snd_timer_read);
--		break;
--	default:
--		WARN_ONCE(1, "Corrupt snd_timer_user\n");
--		return -ENOTSUPP;
--	}
--
- 	mutex_lock(&tu->ioctl_lock);
- 	spin_lock_irq(&tu->qlock);
--	while ((long)count - result >= unit) {
--		while (!tu->qused) {
-+	for (;;) {
-+		/* tu->tread can change whenever ioctl_lock is dropped below */
-+		unit = snd_timer_user_read_unit(tu);
-+		if (unit < 0) {
-+			err = unit;
-+			break;
-+		}
-+		if ((long)count - result < unit)
-+			break;
-+
-+		if (!tu->qused) {
- 			wait_queue_entry_t wait;
- 
- 			if ((file->f_flags & O_NONBLOCK) != 0 || result > 0) {
-@@ -2491,6 +2500,7 @@ static ssize_t snd_timer_user_read(struct file *file, char __user *buffer,
- 				err = -ERESTARTSYS;
- 				goto _error;
- 			}
-+			continue;
- 		}
- 
- 		qhead = tu->qhead++;
-
-base-commit: c283b6cbdd9cc1c8e658d629297abf7a8a309273
 -- 
-2.56.1
-
+Martin K. Petersen
