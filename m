@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322200;
-	b=H9je5xjHUtGESx1jWaNmODwAG5ke/RJuaYB+KMKdkWRXtiO2+GE3kaczhNJ0w/BHRJgb
-	 NXncwe+kkXR1KXfGBdG+FQxEk1pyOP9TJvDLFOR8qc7kDP35xWky8v5/ojb7fEUQ0hPXZ
-	 rUAEQTyRNK/KU6M4VS6mtqIfBw0P5C0XkgMal0JU6jq7+hOPAwdCJiKfPpjD41os8oZad
-	 E095GbhnzsNQg4z/gd3Lj/Lqivvge2Nb9COrFhMUNhA9WE5dlhW7HmiPT5CNADoDDs5+7
-	 5lI+h04nEvw4pgqbdgmdkF8bkSeohohlU78fyQsNaKZ7BsEWby9+y6M702tqnJ76wGQ==
+	t=1797322315;
+	b=xEOAx+N4K3lmRMXfwsIIRoKy8u00YLzBcMontikiBpn7aaZauD2twANK7peUw6uwgSVb
+	 Q4etfYeQb571Js2wJniBQnnqVJYxRQkMjPob6/h0kugUmPeI+qxsPf59Lby5LDyXnuD8N
+	 KTCcRiDpIHTTb4yoa3Le5+4XoOdx3ed8zwT0SrJj5Q54UCYnT/h+DBgdnS9ccKUbLPRNH
+	 pe8qdVRC9dzxIXOa7AjLIHlkNn7mCUl7QO0suKw7GGZedQVQEB/MLsgGfU89HBqZwCy7X
+	 1/fgsJjCXWoeQx089v0yfwzI/Wu2TgcXpwNBJ5ZKwW1OHcMNAtXZIhMnS8dYqXaXz2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322200;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
-	b=sj2LJUQ8+D+OLnE2JRRiekSZ5DBdbzcyUAvSq5/eUXVBeq4GipGvhTnjSPFpPmiNKlPC
-	 Nv2BO3cTCoXW0NA1so+IB5OjaXOieIntkKkiDiklzpbPF+kRnruXpomf8hb3D2Cpj8EAL
-	 OP2OSy9GVklwrFRKL/GNGZ+voleu17v9KkTO0k7KqpYITtfrubdwkCfdNTI2euhnHNedr
-	 ONMvsuk3wbr703xkRBrB8JIVXI1k0OLTOGSnIMOq885UpLQpew/akwlKX3DTOVMrv7zuh
-	 JA8chaeMHaySGHC/PkhwgLD+7+3Eo3OWZgASABZGJfOaQvZaZ8XSa/gpity1A3kFp9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322315;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5oAtWIj+wLN4icFsONL6CKe+0mvvNu3Owvbs4gcIRek=;
+	b=dbw7dJN8BHoQ4ujxaN4GTAS8624Case3AEvLrKEfAMFlBSXyzzWI1hX+mI9Y9w3zbpKx
+	 fKoMYK7xedAlkTENG0XMMZdOz6YJ/tS6gj2/R2uM5ECWZnAwwDvCNxPSk3gyl4fg6gj5c
+	 Ib65nNm8nk2OjBKpokCgw4M0K44fOdaLei5Q373lIHgJSZETds9XEbFeHHeT+hqbqQdNC
+	 KVKpSnM47tosworAqCQIo08McK7fuIW8UDujH7tcBC3ctG60ZkrcE1uCdYE3VKLXGcGS/
+	 o35MNCxDZvr78LpvNxEZHfH4CbOx0mayDvVGlp/etkakzP2DvpKR94W109yLm9+EPGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m8mIO/oo";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC35606A691;
-	Tue, 15 Dec 2026 08:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC35606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1050606A31D;
+	Tue, 15 Dec 2026 08:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
-	b=omkLsqE74VEOFGz/pSDKMz5iN/QC2gsLG4IYpL76FiW7aZIcr7QldjsaPPXxya
-	rBqZg8XkvFAQvg/etWpshf+x8n22OYCky2tulnT5oEbagMa3Kk+vO+cxoqUyEEb6
-	ryzqbfvh2r+o/DeZqUzpAyhd/2fUN9cf74ISvO8e94RJg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnzxHE9SBrbMbuNw--.41355S2;
-	Tue, 15 Dec 2026 16:09:41 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in tbstream_dev_make_group()
-Date: Tue, 15 Dec 2026 16:09:39 +0800
-Message-ID: <20261215080939.364044-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214153727.GV210128@black.igk.intel.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8mIO/oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1C81F01564;
+	Tue, 15 Dec 2026 08:11:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797322315;
+	bh=5oAtWIj+wLN4icFsONL6CKe+0mvvNu3Owvbs4gcIRek=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m8mIO/ooYq7EHyAS1ETrgLaNwc7WMu5S3Xwk6Xxk1uAxlpJ2WkHijXyKwZFev6JzF
+	 pVRR+we9WmWfbVlMDVBCfBIMS+Fboif6H6txqeNl++g8akuigrhkd21MIQBbUTBjtP
+	 Pi9ech0RJwvvkLQHZ55vRnlzzV0FqEmCzwxn58Ew5oS+2Qvg7q5MF239U4LReYmMvM
+	 TFANzCLckzCshEmPhalvMwQtdWJmOhvJxYOnMV8pUwB+5MZ/yKlpqxBadDcs3+OcrS
+	 LW6xqu9Iwlcfs9IwCGXm/M8a3SqfR9opCrr61fdjQlpaWkrYjoUSRlG57CTAA43L8z
+	 heWXriZMvTcIg==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xdNdY-0000000C4gD-3DoS;
+	Tue, 15 Dec 2026 09:11:52 +0100
+Date: Tue, 15 Dec 2026 09:11:52 +0100
+From: Johan Hovold <johan@kernel.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Ji-Ze Hong <hpeter+linux_kernel@gmail.com>
+Subject: Re: [PATCH v2] USB: serial: f81534: fix write urb reuse while still
+ in flight
+Message-ID: <ayD2SI0vkIah-kM4@hovoldconsulting.com>
+References: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,73 +64,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnzxHE9SBrbMbuNw--.41355S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr17Jry7tw4kGr4kXw4DCFg_yoW5CFWfpr
-	W093Wrtr1DXFyvvF48Jw1agr1F9r1Fq3s5Kr15G3WayrZYgryrAF1UK3y0kryrCrn7X3yj
-	yw4UXan5Zr1DAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRW7KfUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gWR4Wsg9cUNRwAA3q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
 
-Hi Mika,
+[ +Cc: Ji-Ze ]
 
-On Mon, Dec 14, 2026 at 16:37:27 +0100, Mika Westerberg wrote:
-> On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
-> > Without sg->lock, tbstream_group_detach_stream() can concurrently detach
-> > and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
-> > is reading sg->stream or dereferencing stream->svc in
-> > service_update_properties() / tb_service_properties_changed(), causing a
-> > use-after-free. Similarly, the misc_register() error path calls
-> > tbstream_dev_detach_stream() before acquiring sg->lock.
+On Mon, Nov 30, 2026 at 06:39:50PM +0800, YuanZhe Liu wrote:
+> The driver uses the device's TX_EMPTY notification as the only gate for
+> reusing the single bulk-out urb.  That notification only tells that the
+> device transmitter has drained; it does not guarantee that the host has
+> retired the previous transfer, which is completed asynchronously.
 > 
-> tbstream_dev_attach_stream() first takes reference to stream and
-> specifically uses that reference to access it. Even if
-> tbstream_dev_detach_stream() somehow was run in paraller, we still have the
-> reference so I don't see how that would cause use-after-free?
+> When a TX_EMPTY block is received while the tty layer is submitting the
+> next transfer, the block is parsed in the bulk-in completion handler and
+> f81534_submit_writer() submits the same urb again:
 > 
-> > Found by LLM-assisted static analysis. Compile-tested on x86_64.
+>   URB 00000000f03a9f3b submitted while active
+>   WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
+>   ...
+>   f81534_submit_writer
+>   f81534_process_read_urb
+>   ...
+>   f81534_submit_writer
+>   f81534_write
 > 
-> Okay but things like this, it would be good if you could actually trigger
-> it, and then verify that your fix actually fixes it, and does not cause
-> unintented side-effects.
+> usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
+> rewritten while the controller may still be using it.
+> 
+> Take the write urb from port->write_urbs_free under port->lock before
+> consuming the notification, and leave the notification pending when the
+> urb is still in flight.  The completion handler releases the urb and
+> submits the pending transfer.
 
-Thank you for the review. You are right that once tbstream_get() takes the
-reference, service_update_properties() is safe.
+Given your other patches, I assume you have only hit this with an
+emulated device and not with a real f81534 device?
 
-Looking closer at the locking and testing this in QEMU (KASAN + LOCKDEP,
-mock tb_xdomain/tb_service against configfs), there is a real but narrow
-race window *before* tbstream_get() takes the reference:
+Has the patch been tested at all?
 
-- configfs_mkdir() holds subsys->su_mutex across tbstream_dev_make_group(),
-  which adds sdev to sg->dev_list under sg->lock, drops sg->lock, and then
-  calls tbstream_dev_attach_stream(sdev, sg).
-- tbstream_group_detach_stream() acquires and immediately releases
-  su_mutex inside tbstream_group_find() before taking sg->lock.
+These things need to mentioned in the commit message.
 
-If tbstream_group_detach_stream() is preempted right after dropping
-su_mutex and resumes to take sg->lock while tbstream_dev_make_group() is
-in tbstream_dev_attach_stream() (with sg->lock dropped), it can see
-sdev->stream == NULL, drop sg->stream, and free stream before
-tbstream_get() increments stream->kref (or leave sdev attached to the
-removed stream if tbstream_get() ran first).
+The patch looks correct based on a quick look, but for an issue that you
+probably won't ever hit with a real device it really needs to have been
+tested.
 
-In QEMU:
-- A 10s un-delayed stress run (19,090 mkdir/rmdir cycles and 42,288
-  service register/unregister toggles on 4 vCPUs) did not trigger the race.
-- Artificially widening both sides of that window with msleep() triggered
-  `BUG: KASAN: slab-use-after-free in tbstream_get.part.0+0x1f/0x80`
-  (freed via device_unregister() -> tbstream_put.part.0+0x6f/0xa0), and
-  holding sg->lock across tbstream_dev_attach_stream()/detach eliminated it
-  with 0 LOCKDEP circular-locking warnings.
+Keeping the rest as context for Ji-Ze if he wants to take a look.
 
-That said, because triggering it in practice requires root configfs mkdir
-to coincide with hot-unplug preemption in the tiny window between
-releasing su_mutex and acquiring sg->lock, the real-world impact appears
-negligible. I'd like to withdraw this patch so I don't add unnecessary
-churn — just wanted to leave the exact trace on the record in case you
-ever want to tighten it later.
+> Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> ---
+> v2: Use the existing write_urbs_free bitmap instead of a driver-private
+>     flag, and decide under port->lock whether to consume the TX_EMPTY
+>     notification.
+> ---
+>  drivers/usb/serial/f81534.c | 40 +++++++++++++++++++++++++++++--------
+>  1 file changed, 32 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
+> index 8fc60c4d6166..60ff4c9eff81 100644
+> --- a/drivers/usb/serial/f81534.c
+> +++ b/drivers/usb/serial/f81534.c
+> @@ -506,16 +506,25 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+>  	/* Check is any data in write_fifo */
+>  	spin_lock_irqsave(&port->lock, flags);
+>  
+> -	if (kfifo_is_empty(&port->write_fifo)) {
+> -		spin_unlock_irqrestore(&port->lock, flags);
+> -		return 0;
+> -	}
+> +	if (kfifo_is_empty(&port->write_fifo))
+> +		goto unlock;
+>  
+> -	spin_unlock_irqrestore(&port->lock, flags);
+> +	/*
+> +	 * The TX_EMPTY notification only tells that the device drained its
+> +	 * transmitter; the write urb may still be owned by the HCD.  Keep the
+> +	 * notification pending in that case and let the completion handler
+> +	 * submit the transfer.
+> +	 */
+> +	if (!test_and_clear_bit(0, &port->write_urbs_free))
+> +		goto unlock;
+>  
+>  	/* Check H/W is TXEMPTY */
+> -	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
+> -		return 0;
+> +	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty)) {
+> +		set_bit(0, &port->write_urbs_free);
+> +		goto unlock;
+> +	}
+> +
+> +	spin_unlock_irqrestore(&port->lock, flags);
+>  
+>  	urb = port->write_urbs[0];
+>  	f81534_prepare_write_buffer(port, port->bulk_out_buffers[0]);
+> @@ -523,7 +532,11 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+>  
+>  	result = usb_submit_urb(urb, mem_flags);
+>  	if (result) {
+> +		spin_lock_irqsave(&port->lock, flags);
+> +		set_bit(0, &port->write_urbs_free);
+>  		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
+> +		spin_unlock_irqrestore(&port->lock, flags);
+> +
+>  		dev_err(&port->dev, "%s: submit failed: %d\n", __func__,
+>  				result);
+>  		return result;
+> @@ -531,6 +544,10 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+>  
+>  	usb_serial_port_softint(port);
+>  	return 0;
+> +
+> +unlock:
+> +	spin_unlock_irqrestore(&port->lock, flags);
+> +	return 0;
+>  }
+>  
+>  static u32 f81534_calc_baud_divisor(u32 baudrate, u32 clockrate)
+> @@ -1270,6 +1287,11 @@ static void f81534_process_read_urb(struct urb *urb)
+>  static void f81534_write_usb_callback(struct urb *urb)
+>  {
+>  	struct usb_serial_port *port = urb->context;
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&port->lock, flags);
+> +	set_bit(0, &port->write_urbs_free);
+> +	spin_unlock_irqrestore(&port->lock, flags);
+>  
+>  	switch (urb->status) {
+>  	case 0:
+> @@ -1287,8 +1309,10 @@ static void f81534_write_usb_callback(struct urb *urb)
+>  	default:
+>  		dev_dbg(&port->dev, "%s - nonzero urb status: %d\n",
+>  				__func__, urb->status);
+> -		break;
+> +		return;
+>  	}
+> +
+> +	f81534_submit_writer(port, GFP_ATOMIC);
+>  }
+>  
+>  static void f81534_lsr_worker(struct work_struct *work)
 
-Thanks,
-Ziheng
-
+Johan
