@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329777;
-	b=rsjeUr6iSGMymz6eK2jopdKQjD33x/wNPMLTkuK753WzR0NmvEzHeNf6I3TgQQBE169l
-	 pP6IHEA7tsC+8JPs4ZqVOz5dJHDnFhCOiEcHsbJNSbxyg350yue8QeOA/2mAOPQDu7fYn
-	 WXwy4uWV8II5YjxN7UK20dSALhUl5bRpVo0FCCF/h67FUQggZyZ2bSq3zMXphQQ9XP6ly
-	 Ya3aqOia1HncKcuqg2ia2IqUou/IP4ytrBQYgEcrHt41yn+d7F6WLTySt3nWZ83L6Dl5d
-	 iG5yTqD0zZxB/NCzAkTEs6gPMsIuPv767q6K/D+JCrl92lXmSH7T7HzKnlcv5JJHuYQ==
+	t=1797329860;
+	b=p4mhItGK0aBRMbX3Zb20J+3DCEcv4EhFCTM1i2NtnQ/5Lx8+hyXGl9cjCWIoN1rjpJBG
+	 cyODHuM+m8/j2YsW2EmgTHdxTLvm2vZcIsinfmOSQKBv2QLt/cwah6fCiPJ6xvz90i5ZM
+	 I8Gm4GEJwMAbYAIg5oa0roX6l1qrL9yl8o5sDbttICICzSmsP61+R11da79L0E7BBsU2E
+	 xE74M98EScQ38C9MO9LpIWztGTVN5xCqu5PmPo4Yu0kE24KfrnW8giCi0A1AaCk+Obw8g
+	 EFjuQ2QumYdr/xiuhfRToDa7khl8bpCHPR6rvfIJfwg0szbG8sBbxoxc3dFIIcZcszQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329777;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Xfjlb6JJKknEiPzWscZdSdnPgoP96Us2As/ZxURHCRk=;
-	b=ZcoVWZPejt3Eb7M1J9R4sr1zsR2jNVmjJ7ouDECXwbc0f8qb8G3daAeYjwqCsq0Tz1z2
-	 94BB02tIBK15R4efn936879a7OpMXe9OwnEp5Flq49a6qLYi2Gm9GyNhnEIMm6cOGYoL3
-	 MDiaWpPyTnknR0gk5X90ceo/MvSKQw170lnP+jpbRWTuppSkyjTm1VkMWd83RXLNbs/5Y
-	 guT8d5AVsXxRC5by+51rVxQ6sF96T8oCJqFq2z7JE67x3MbK6C7nH7cniKTwTXMCnfKRO
-	 XrMk5cXzN316hN7luK1yqHcPhllndGLKcYKkKEd0gKBYzl9Qs2xhIX6CejTs36ZiILQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329860;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=ricEzVRisJEaJ58UJ3L1msKMhu0I7ZTS3HiVfNajTxU=;
+	b=4F0QvJAxJEAQKBhslZSuIe+I81VXFyHHrTM3Po0+atFjlSua6O+fKemYLd8atT5cagv1
+	 /v1t1CmtNoiGcoHtOVuBbmtNnxksUdpfBtVHrg7NSII7kK3aUJn1keOTAUpTJY1A+wW5B
+	 qxXDSv7xIQgTcPuX8RHAC9uV8SL8iGERhHvwWpBpCSC56Ce8/I3BrptimuVTMds6FB/Pi
+	 fKXZ6Ii7GEFuTWNZlZMniSyZRocsGZ38yOqMMIlg7QdO9clmXIU+qOEeiHk1bimHGUZWH
+	 hEzGdNtTeEtOm6SSPmUE0CG8zihodTRrPhvvmj33WSkMkkQCyYxVbqR7LssNt1RqNcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=b1K1Bsqk;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XyW1BhjG;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF6A606A31D;
-	Tue, 15 Dec 2026 10:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF6A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B0E606A326;
+	Tue, 15 Dec 2026 10:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B0E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=b1K1Bsqk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797329772;
-	bh=Xfjlb6JJKknEiPzWscZdSdnPgoP96Us2As/ZxURHCRk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b1K1Bsqk3x1qrWNH8GxV+SR6KS5m2qFOU5qCYkzuDDEbCP5Vkhtqr4gNaOSe/LV0i
-	 w2Wy7LCRni1dMBQDOYhm7UZ7e++eYQhrrgDNAQ/xgrjquCrsQ2XFeJlYsC/ZD4UN+P
-	 ul5Z+FcRyw+uXLcMiMdHA+QC1DKAWgyVRngKQaAs=
-Received: from localhost.localdomain ([107.173.101.132])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 40699A49; Tue, 15 Dec 2026 18:16:06 +0800
-X-QQ-mid: xmsmtpt1797329766troiszlm7
-Message-ID: <tencent_DB41EE30E15ECF30D466201682CD5BA3B507@qq.com>
-X-QQ-XMAILINFO: NU8eBzUWfc8FzANAbuJSn/28WhhC8CWOOTpzB2lcKVWYefKInLZ6JCW4j9UxEp
-	 DABnpGoQbZ4djnsuRdqLe/dAnQU3OK08XszOLufQ8/Cq3JBFQ/pvB/OntM05ROwOgza+TXY1LFSp
-	 uD2x8L+QlCskHMbV411mJ6Jn0/xNs6ILcdvJKfRUXC8IDjq7AV39kiFElm2NsnH96XHcQSlYgHLP
-	 Qhd2UpqghzCeES7mgVDC2jmo5MX6eDfOXhJiC6yxZPINF09q6v8vmOSKHOGn3topfZ13b8w0eT2Q
-	 uXVCZIkLW+kDs3itqG7dNwictVGG1djI09kJkIhW2rCmAsNi/iIVF3yzDLko+Yn4Nd/tvNOiQc6v
-	 y2P05FDjtyN5qMqVpl8rbuATnfvFSFozBIzWShDGSkkuFgDxVFcOMs01YuH5713oEj6fGy0qLW31
-	 Z34G36r/GB8FQx7t200yeibHcBKk/7XqQTtkJwmb35sWZ9LZybC2BqXi6OlVbMwfmkJl7u91OqkJ
-	 n/gJFciImDHGzrNqdh6jtxsNoI1+n2D2Nlu2C+/seqIR7l9Hee3gOPrMhH3ZLFjhEKPO429HwqsU
-	 Iyd0qzjO5yDENNo3a4uIWeVORwkD0FGuksBF64wsdq+0PykXvC1/kME6W6BAZzKFEuCEXM6UfRTP
-	 78BMrI9Zcon+MCRTiKn21ynp9d3awBoZcIZp17UIrv5vJVggQylhJRZiN07VwNivsms/xSiOGnKn
-	 7CfHtbe1tYmjc9laXMSIMe8Mp18560DhyDUhLb7Bg22z29NLtQqjeoajTnTF3zES2sup2PqlFFNK
-	 P1fpBL4U98D3EOb8SgDd0+LNz1fBbQOIVf+RNs5rKXBZhswgD4mOJ7Vte8BUZIPjTNkGmUkadep3
-	 0ICti4IZZKL7uiEQT6d43nhgyBtky0pzA1wF/FCWIaqs2n7WL3/rfKgzC67aVrya8dlcp1Qp1Hvs
-	 x5KSltJFtyj5nq9DNNjcRNEBvqeJ8c2u91vPZryBDxZ57MUWjSYnyPN+BMp5NojpZfZX8D3aTZT+
-	 sNBJ74wZEHC2c/wHn8JWVg4rP6tdI=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: "Ziyou Wang (Lenovo)" <ziyou.dev@foxmail.com>
-To: lukas@wunner.de
-Cc: bhelgaas@google.com,
-	brett.creeley@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	sathyanarayanan.kuppuswamy@linux.intel.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] PCI/DPC: Increase recovery timeout to 60 seconds
-Date: Tue, 15 Dec 2026 18:16:05 +0800
-X-OQ-MSGID: <20261215101605.2546314-1-ziyou.dev@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
-References: <tencent_646202B910D8DCC6ADF5705708D37A8EA20A@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XyW1BhjG
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF8TA7A348499;
+	Tue, 15 Dec 2026 10:17:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=ricEzVRisJEaJ58UJ3L1msK
+	Mhu0I7ZTS3HiVfNajTxU=; b=XyW1BhjGqwVbb8VDyb1tuBdORFsNkg36PNfeqf+
+	YU1rvpvltgqU/HIpEnbgu0DYvy1DLeCo8jmQ1CTeZIiTX2NibPsWo0lbGbgbinid
+	+IDnKPIzwhFb4ungvWoeHm34KBRmuSnZA7/OrAmnXV+PtNFKfxJzYcJ/3w3oaF9Y
+	q8nk87In2YOYrquGEJFO3s978XYHp8fFVD40b4joq2C0c29D8zT7XSULPy0XjLdQ
+	Usrdh7Xk85JdPcN9zK4OKNBZ1VynEL/JuRnOktt15E9l31VfbeeB6Cr5CJWVNmPh
+	7z3l1VppJvx4uGpRlLlJwJOweVVx8vvtH1AYUS3E2xb5wig==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80aj9b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 15 Dec 2026 10:17:21 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 10:17:17 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Subject: [PATCH 0/2] drm/imagination: Relax padding field requirement for
+ output only IOCTL
+Date: Tue, 15 Dec 2026 15:47:05 +0530
+Message-ID: <20261215-output_only_ioctl-v1-0-dfcbee9db8cc@imgtec.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,12 +70,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKETIWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NT3fzSkoLSkvj8vJzK+Mz85JIc3eQkI8vEZMMUM4skUyWgvoKi1LT
+ MCrCZ0bG1tQBtpRvsYwAAAA==
+X-Change-ID: 20261215-output_only_ioctl-cb29ac1d68b5
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=962;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=8P9KOhP/7BA6cogt4J3YiVI86/jXUzt2eoX6gyrFsOs=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrIROswkWCSDbzyuo/FP5FfosmaiYvNWxJcVJG/
+ K0a2n/DIGeJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayETrAAKCRDQJndZfgLx
+ cDNiEACcWbQxnmv9ZxmVklM592x9EyN8tbFtk4k12R5l3VmF/p//0X0Ler5/FchYsGBk57Tz7Vg
+ RleHf+0FhKrzip44vsrIdPpsOaOUcjhRF4iI2krNXLHbeE2kyewgl2N2AwBFMx9/fH8+IDtNk+C
+ ivYHX6xFkeCvBZVTL8fDpLzDm2sHKSIvCxG0VCPEEui/bV4+smL3IdpXl2OkRj1rBUNg9KK+zLa
+ a+ORBS4KJqpyB1OYq4qu4JCbY+xnelDZl3vy0nDmrvdl8iFr0h3zYy+L0d5YnPP+yGsUFY5AFJz
+ 4wtp1liu/07hydfyf5oe37SC+jhIC7hDvf+lywvdJu8oCyctd2qU51GugsohMnFGwGG8kXf+8do
+ QlyWFidLC62ixx/wCxSjdiwxvw3NXckj0AQuy9Cj8XvH3e7byRWPizmg912CQcMw7okNETF+d3R
+ RDYRJpczRSEf+kKEo+dURX/ypd6Zg3JXC9ZY+G+WgiYCeuFyQIc/nj5IHwq1vYZWZYhZp+F+ybd
+ kGUefnPJPBwsmDNUZqGEQF5tBkuhgLr7gZp8cqWo0vv38Lshq6MwSXfzCcgoI8aVP/qWLp1UcWL
+ il7QLkpibcxb3fGrvcHbJZmfIjYmwa7FExpwDL2/nmMWSONCqHl8fcU+D2aN1eKhExB1FNE2CCC
+ Gl9w7E5ZK3LhCjg==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b2113b1 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=VwQbUJbxAAAA:8 a=r_1tXGB3AAAA:8 a=THlvDosI4x8bb12dancA:9 a=QEXdDO2ut3YA:10
+ a=ZXulRonScM0A:10 a=zZCYzV9kfG8A:10 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: ZMEBJqULD0XAOyTjk-EqBNBfqyeaCTFY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX36Pcz5AhO8A7
+ rsqNKF6Sj5Z3aMYLEtosvY2LFvy40no0Dbvg/vTIhSW1GjW7JLPO+xJ35YneDEPmpHv4F05kgYP
+ u8y35+xXmL5Ch/ZbSLxMwyVWg4j0JBBgPSYcg1iopzi56gTd6EjMAF++wZfL9v1WEeL4Ux8nTTk
+ ojnHiCtZpgu3hn/WQJHWh/ha1LOuEl2NHhYL6aEu1SnweGqXCGV5w4K6BcM7yltn177tluDtj0k
+ pcTMpyocnO89csGN4JaX6sFbOGi3xIsgR19koquEghxQodiEi5I+f/TnuF4cJb7kHraVjPnRkYC
+ XGHTtpl+OjyHFgUy+j9D3sONwRvnHRoaDfKbWh+LSkRiV/2x2kJ/vN4wqSdAotAKKP+s3ZwVHJ3
+ gXZzIc5wGwvICN7gF3f7eOxItvJaGyI3etyEc2sSwSJHgzVk3SaAbbjPc53mEGwycoOqQya4LTv
+ seG8E4bVw3jfBWw5U4g==
+X-Proofpoint-ORIG-GUID: ZMEBJqULD0XAOyTjk-EqBNBfqyeaCTFY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX9uc7MaOJtXOz
+ ejqUYiXMi/I/Wwd3wlKRW/saVZvMgTuNRvIYmx/FC/r7Sfzwbw8s0mI3g0NLMxZVUYQcrFyzfm/
+ lbVBRCzm4ZTfiVHMPsi5CYMCYrWORgs=
 
-Hi Lukas,
+Update zero-initialized padding field requirement on input params for
+output only IOCTLs.`
 
-Gentle ping on v3.
+FW info query is not included in any released kernel yet.
 
-Thanks,
-Ziyou
+Reference to an earlier attempt to enfore zero padding field
+requirement for all cases is in
+https://lore.kernel.org/dri-devel/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com/.
+
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+Brajesh Gupta (2):
+      drm/imagination: Relax zero-padding requirements for output-only IOCTL
+      drm/imagination: Relax padding expectation for FW info query IOCTL
+
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c  | 6 ------
+ include/uapi/drm/pvr_drm.h            | 6 +++---
+ 3 files changed, 4 insertions(+), 10 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261215-output_only_ioctl-cb29ac1d68b5
+
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
