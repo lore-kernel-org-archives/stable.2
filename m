@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349031;
-	b=bSfD7LRyAbG0R4+3L0e5pDIhsL6laPYCl2SilZC42Qo8ToIqnvICE+3R8anmCKGeyMKM
-	 YbDFveUn2EIrdCdA9gcD5kx73Hp96VZBbzzjMBmy7qrJK85RQU6NAP6rj0wo8v4D6DHtw
-	 zU4kP3MShMn2PzfhGnOvM/kBsHI/lb/8RkSU/XNomjsWPjyBLEinJ1tWp9It2GP6O0rWq
-	 X54oQQlf9njxDNMxtksDJfKhLdrA6ZJdHeOIJ2lRu41uezwLZ1TDIDu83P6WL5MmNVrQ7
-	 17v0KY/lIF9JOQ5CVtBavhp20GGj9jA8kvSyT+zRKgHDA8f/7BhTd0plYXKaCd29igA==
+	t=1797349111;
+	b=PQdvMYx709PKlEQoJ5952p7CXWusyfB25Wexs1+bKyvqBPHExBC4UQqtRf1hqrQp/o/y
+	 jT8z3f8vD1+/rVZ0+0rgnKPZuH14m9otXTvVop9VACrFyJmpKGpAgwGUs8/hNCjb6JuGA
+	 r5O8x4TvLQ8eIAZIKnhtjzcYFYXYL1jrTZqY5onwULllSd5qsiUwKdnRwPi2pa3xcApKT
+	 usw8mdoE9ddPo1HXhNMCIu85+WCnuv3Gcz/B6pvAxgY/aiBhXWBw/Q/5hHvtE+za7CaLM
+	 O1KI6j9YHZ8qau4pVUbGjvM/aYbVV/O9yz24IGmzLpJykm4lMrddZu0OCPIreBIGGpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l25dpW8JjSe23EsNObIoBl3nnJ+f9cVye7dXrkMySZo=;
-	b=Zyo6jS6UN91ViG78PNqK7hU7KQrrmMaeVUUWQJeh2nUOjbBvqJLn86eR3Py0Hhnnr5Gl
-	 WU1p2IHCs4A4vjoZ2aeuTRirpRITHnf0HKZgmqvPGFil67bZm0+8UUa6j8qfEKv9DS8qV
-	 Z6Iz61v0HJMwko/2m4S0imIYehbl8qKHtppFxPTCHJdZx1W900ri9j+1eBg5JUKvKlLKU
-	 TEgIwmufUKtEJkOWdQ0us+ahCpKA+OV4UPqsynl5oWBbkfXXUaZe2OLwmdzur9b1quCSV
-	 zUtuPirbVCaWIamV0vfFGuOG/PNQmZk2GhFNFmpA7L6mNzOurWanHeSVAH8Uph71yaQ==
+	bh=4M1a6kdrtS7dU1FLt9fnBDmeADLX8c8Ud6WzzKw9Q9I=;
+	b=zShLEJTGBkUaQa2Wvp9RusOlXAbJRCMNGI7oVPQ8DOAfsb9TaLU9t1foiJsa2ja/6Rco
+	 SuHGOU3Z1+QnE51aXIiNTG7hGS+yDf/K1BiRzRdia75p9NKumxpoFlS+wQyge/tcPmT2c
+	 A76C4d72N9W+ScAOdmrjnfhXyL9V1thjhoAVDCqqxxjE9gts98ucOANd2QN2ujUm3ABoe
+	 HVhIcbR8Yib6p4Q/moDPRpEkfzzLRRR78cASOiCSGShEDtfnMMwKrG+GsLWEdqVeFrI1w
+	 c1cefbWaCPEM0F/BmMIKm0PHCRSFzlKJIW0VHlryfHcKZi315RHVzfLAbS6ntOZLx8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiBWj97Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqv0j3wN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C46606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B93606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiBWj97Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6891F00936;
-	Tue, 15 Dec 2026 15:37:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqv0j3wN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D681F00936;
+	Tue, 15 Dec 2026 15:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349031;
-	bh=l25dpW8JjSe23EsNObIoBl3nnJ+f9cVye7dXrkMySZo=;
+	s=k20260515; t=1797349111;
+	bh=4M1a6kdrtS7dU1FLt9fnBDmeADLX8c8Ud6WzzKw9Q9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XiBWj97ZhdA7kOZB/j9UDQFfX+mNaa+DJootcxC2gxkhZ+5H+kGiepK0RD6eyLwAq
-	 ZRLJaWd33qDWsr2iHMjDVh21vEdYC5kWJxLY0e20cpFTBXaXkhb6Jw87TiHgIp5ZZB
-	 7AVqpJJOqRkHxPbgN5N6mS8fsrh62ZIcF5ckTIES5/eaj7ofiod857PWyAg09MZWEu
-	 Y+oWEznp3Di4GEtHijaMZciVrDjqUS8f65eXFRvZezi+EYtfgxhHVhwtiauJgFWW7W
-	 eq8bEIHKbmFuEyXgeQyLZDy8rYlN7Xwa7ZYTfabPUkc4Bi6R2TZoLCgUq0GljuHBOO
-	 UEjuwKkH84j0w==
+	b=kqv0j3wNInZWIFDLRdqR+CV27zAUANnfFm0J4lA9zoGqxTCjarIreypKEXgf4VcbL
+	 zACbzjs3JaB3UyPp8XUglffs7ghodOK5XPiBqrJ1KQ//xz4TEleCG5VAc0LnTors13
+	 DHmetvbQH/iZMBqZPb61ZnZvFyPr5zihoS1i3NgOITJW0v7QEf0GLp3uRmgyB2TqBz
+	 DknCwp0bXaZOwSOioaUsnGXPWSUY7VVWvIrCs+lbggiD2Zmba5FklxI/xDxx0jrFa8
+	 gexi3mSDgkNj+TloNy6i6N3u1eLwlpEHi3BsI1nTEbVgslsnuDfwU+HThUoB/uk6TN
+	 AELweb5W8KP3g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Joseph Qi <joseph.qi@linux.alibaba.com>,
+Cc: Boris Burkov <boris@bur.io>,
 	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] btrfs: don't wait for ordered extents in nowait buffered writes
-Date: Tue, 15 Dec 2026 10:37:09 -0500
-Message-ID: <20261215153643.3914474-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] btrfs: fix double release of data space on failed direct IO COW write
+Date: Tue, 15 Dec 2026 10:38:29 -0500
+Message-ID: <20261215153802.3929062-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121559-lurk-rare-9733@gregkh>
-References: <2026121559-lurk-rare-9733@gregkh>
+In-Reply-To: <2026121525-frostily-trustful-4725@gregkh>
+References: <2026121525-frostily-trustful-4725@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,120 +62,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
+From: Boris Burkov <boris@bur.io>
 
-[ Upstream commit 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e ]
+[ Upstream commit 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3 ]
 
-lock_and_cleanup_extent() honours @nowait when taking the extent lock,
-but then waits for an overlapping ordered extent regardless of it:
+btrfs_dio_iomap_begin() reserves data space for the whole range
+(data_alloc_len) before locking it. For a COW write,
+btrfs_new_extent_direct() then converts len of that reservation into a
+reserved extent: btrfs_reserve_extent() -> btrfs_add_reserved_bytes()
+moves it from bytes_may_use to bytes_reserved. If
+btrfs_create_dio_extent() fails after that (ENOMEM allocating the extent
+map or the ordered extent), btrfs_new_extent_direct() frees the reserved
+extent, which only drops bytes_reserved, and the error propagates to the
+err label of btrfs_dio_iomap_begin(), which releases all of
+data_alloc_len from bytes_may_use. The len the extent consumed is
+released twice.
 
-  btrfs_start_ordered_extent()
-    wait_event(entry->wait, BTRFS_ORDERED_COMPLETE)
+The success path knows the extent consumed len and releases only
+data_alloc_len - len. Make the error path do the same: record in
+dio_data how much btrfs_reserve_extent() consumed and release only the
+rest from bytes_may_use. The qgroup reservation is still freed for the
+whole range: alloc_ordered_extent() either had not released it yet, or
+released it and freed it on its own error path, and
+btrfs_qgroup_free_data() frees only what is still reserved.
 
-BTRFS_ORDERED_COMPLETE is only set by btrfs_remove_ordered_extent(),
-which runs from the ordered extent completion work, so this sleeps
-uninterruptibly until that work gets to run, and it starts a
-transaction.  A pwritev2(RWF_NOWAIT) buffered write must not block like
-that.
+On an otherwise idle filesystem the second release underflows
+bytes_may_use at once and btrfs_space_info_update_bytes_may_use() warns
+and clamps it to zero. With other reservations outstanding nothing
+underflows; the extra release takes len out of another reservation and
+the deficit surfaces only when that one is released.
 
-This used to be limited to writes starting below i_size, because the
-ordered extent lookup was guarded by a start_pos < i_size test.  Commit
-ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-dropped that guard so that appends also wait for the ordered extent left
-behind by a short direct write whose i_size was reverted, which made the
-wait, and the blocking with it, unconditional.
+Reproduced with fail_function injecting -ENOMEM into
+btrfs_alloc_ordered_extent() for one O_DIRECT 1M write to a new file on
+a fresh filesystem, where data bytes_may_use is 0 before the write:
 
-btrfs_write_check() rejects a NOWAIT write with -EAGAIN unless the inode
-has BTRFS_INODE_NODATACOW or BTRFS_INODE_PREALLOC, so the inode has to
-have one of those: a chattr +C file, a preallocated file, or a nodatacow
-mount.  Those are the usual setups for database files and VM images,
-which is also where NOWAIT writes get used.
+  WARNING: fs/btrfs/space-info.h:282 at btrfs_free_reserved_data_space_noquota+0x218/0x290 [btrfs]
+  Call Trace:
+   btrfs_free_reserved_data_space+0x47/0x70 [btrfs]
+   btrfs_dio_iomap_next+0x7f7/0xd80 [btrfs]
+   iomap_iter+0x57/0x3f0
+   __iomap_dio_rw+0x24b/0x930
+   btrfs_direct_write+0x258/0x530 [btrfs]
 
-Given such an inode, an append write does reach the wait.  With i_size S
-and a direct write of L bytes of which only W get submitted:
+The error path this patch changes was rewritten in v5.19 by
+commit f5585f4f0ef5 ("btrfs: fix deadlock between concurrent dio writes when low on free data space")
+so this patch can apply to stable kernels later than that.
 
-  task A: O_DIRECT append, short write  task B: pwritev2(RWF_NOWAIT) append
-  ------------------------------------  -----------------------------------
-  btrfs_split_ordered_extent() gives
-  the submitted part [S, S+W) its own
-  OE, so dio_data->ordered is left
-  covering [S+W, S+L)
-  btrfs_dio_iomap_end():
-    i_size_write(max(S, S+W))
-      <- i_size reverted
-    btrfs_mark_ordered_extent_truncated()
-    btrfs_finish_ordered_extent()
-      btrfs_queue_ordered_fn()
-        -> endio_write_workers
-      <- the OE is still in the tree
-  iomap_dio_complete()
-  btrfs_inode_unlock()
-                                        btrfs_buffered_write() at S+W
-                                          btrfs_inode_lock(BTRFS_ILOCK_TRY)
-                                            <- succeeds, A dropped it
-                                          btrfs_write_check()
-                                            <- passes
-                                          copy_one_range()
-                                            lock_and_cleanup_extent()
-                                              btrfs_try_lock_extent()
-                                                <- succeeds
-                                              btrfs_lookup_ordered_range()
-                                                <- finds A's [S+W, S+L)
-                                              btrfs_start_ordered_extent()
-                                                wait_event()
-                                                  <- blocks here
-  endio_write_workers eventually runs
-  finish_ordered_fn()
-    btrfs_finish_ordered_io()
-      btrfs_remove_ordered_extent()
-        <- sets BTRFS_ORDERED_COMPLETE,
-           B finally wakes up
-                                        -EAGAIN propagates back through
-                                        copy_one_range() to userspace
+I was inspired to notice this by:
+Link: https://lore.kernel.org/linux-btrfs/20261113170926.1468850-1-vlad.wing@gmail.com/T/#u
 
-Because i_size was reverted to S+W, start_pos equals i_size, which is
-exactly the case the dropped start_pos < i_size guard used to skip.
-
-Return -EAGAIN without starting the ordered extent instead.
-copy_one_range() passes that straight back and btrfs_buffered_write()
-returns it to userspace when nothing was written yet, so a nowait caller
-retries from a blocking context without IOCB_NOWAIT and takes the
-waiting branch then.  btrfs_try_lock_ordered_range(), which
-btrfs_check_nocow_lock() uses for the same purpose, already behaves this
-way.
-
-Fixes: ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-CC: stable@vger.kernel.org
+Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
+CC: stable@vger.kernel.org # 6.1+
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Adjusted the context in lock_and_cleanup_extent() for a page array instead of a single folio. ]
+[ sashal: Passed fs_info instead of BTRFS_I(inode) to btrfs_free_reserved_data_space_noquota(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/file.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/btrfs/direct-io.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 7cb539a63e4a1..43850f886fd14 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -1005,7 +1005,14 @@ lock_and_cleanup_extent(struct btrfs_inode *inode, struct page **pages,
- 			unlock_page(pages[i]);
- 			put_page(pages[i]);
- 		}
--		btrfs_start_ordered_extent(ordered);
-+		/*
-+		 * Waiting for the ordered extent blocks uninterruptibly, which
-+		 * a nowait caller must not do.  Leave it alone and let the
-+		 * caller retry where blocking is acceptable, like
-+		 * btrfs_try_lock_ordered_range() does.
-+		 */
-+		if (!nowait)
-+			btrfs_start_ordered_extent(ordered);
- 		btrfs_put_ordered_extent(ordered);
- 		return -EAGAIN;
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index df664c41c2b73..06eeb62abcb9c 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -10,12 +10,14 @@
+ #include "fs.h"
+ #include "transaction.h"
+ #include "volumes.h"
++#include "qgroup.h"
+ 
+ struct btrfs_dio_data {
+ 	ssize_t submitted;
+ 	loff_t old_isize;
+ 	struct extent_changeset *data_reserved;
+ 	struct btrfs_ordered_extent *ordered;
++	u64 data_space_consumed;
+ 	bool data_space_reserved;
+ 	bool nocow_done;
+ 	bool updated_isize;
+@@ -195,6 +197,7 @@ static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
  	}
+ 	if (ret)
+ 		return ERR_PTR(ret);
++	dio_data->data_space_consumed = ins.offset;
+ 
+ 	file_extent.disk_bytenr = ins.objectid;
+ 	file_extent.disk_num_bytes = ins.offset;
+@@ -611,9 +614,13 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 			 EXTENT_LOCKED | EXTENT_DIO_LOCKED, &cached_state);
+ err:
+ 	if (dio_data->data_space_reserved) {
+-		btrfs_free_reserved_data_space(BTRFS_I(inode),
+-					       dio_data->data_reserved,
+-					       start, data_alloc_len);
++		const u64 consumed = dio_data->data_space_consumed;
++
++		if (consumed < data_alloc_len)
++			btrfs_free_reserved_data_space_noquota(fs_info,
++						data_alloc_len - consumed);
++		btrfs_qgroup_free_data(BTRFS_I(inode), dio_data->data_reserved,
++				       start, data_alloc_len, NULL);
+ 		extent_changeset_free(dio_data->data_reserved);
+ 	}
+ 
 -- 
 2.53.0
 
