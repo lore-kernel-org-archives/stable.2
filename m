@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340198;
-	b=GavX2F5Cy1bdZenryG6n/CZaW3jhKfMeSUN0pW8VbFgMhOAis7/kF9npcfshXw6k1S+1
-	 t6QLTDZrxT9ma+CNNzgDlKI5vZGo1lO1AqPYWCqd09Yp+XjxyjtDaBlmQWqgVpwIRuVo0
-	 bXj8Dg3U+Gmx1VfRiLToP1E3w3xQCsybG4q3/1wZ7bqFXL/vQvHvXHyLgVs6ViwjurXTw
-	 bygjN0rovD+T5BzId9FKPXbzOyig1Mt8PiXX6tA/aKX56c3MuO7J2cssS3fva/ia7Hr8H
-	 s25cFrsGgy8LDv7bS/vAFZkOdaIV7A/U2RdmBvzOWEAD8CUcIWanoJqSpwuBoj8kzCw==
+	t=1797340201;
+	b=ZnwgKjqYwwAJ63ObZIy/mzZNlI7WmhJwH7GvghqxO8ax8vaHV1AooVd4e9RK0gZuHPBR
+	 BVzA2AqzuDxgrGtFRYVU0y0sNM507K8K5pquSkD2zmPa+YjHE26CjgieU0nx2Hfeo5pGe
+	 DaBkUnDrDhHELPE2tUjv4xkmNy2PvwmFA9ZwOhwhWBvrl5QX/bjujb1W59KaJ2SYa3Z0e
+	 1Qxq9Ab2HPk3w837XlIcAwpkTU9S1NUZUrEEASQCe4+xbW2oLHBvqZx+TSLyjViV6PB3c
+	 qrMCUnnvwrFc1EeQBzwuo8uaHa+rOM8iztD4b/5Nko9IEkL4OdtphVKkfHwZtpn3UHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340201;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NmaqsSHvfrrMxjP9Ef+5wCOV4Pt1rEIIbM0+tjAVmK4=;
-	b=KDktMLtIbjVfjod5kpLXdP3P/GPfvw5ZjWL4sVptGzimBz51ylhlEjCVXW0n4FLI19d3
-	 IJHh1s2EPILoHdqfVClCn+o6nxFLXXG9mUKJg+3MOKbd/TmKbeM44oZJATN/4VR5YQzgK
-	 DcVB+pWYKR6mqTAAeHpTqDPI5VpBgKTBajcdJ9/TC6csGdC5lAbum0tbHrnxPyUTBaaoG
-	 pboIbWRLCKP+NiZRFnFVkzw2YkoMycFhzVWRefhVEjr5ERwg6c2YPNWrOXmC2PqZ0wYCA
-	 JS4g/RyFnjkwzxY/BYst8hFf51yRlR38sxdL6svp/AReXFHPe9Zk+s59UcjM8pq/0gA==
+	bh=XKuqJ9zmhOAMvkSYlarRCncNsDdIqWZ7kafWo6j0iyg=;
+	b=QysUy2t06UulODLfkxx+VgQE+HEqD7C0ZBTdQOdO9JytrPZ7twzR8InwuCluf/EbEQzs
+	 XXT+Qbqk25ucgic+D18HazCQXxpGTdnR/YrMQw/zovJCu7L25sWPAVzx0PhycoAbGD9pv
+	 lsUFctL9eXOy/yR9Z29goFkMZiooJjBLfhgoU4LcAL9BcLDrD12lWSRZE3hjZDQ/e9RhP
+	 Ce/Tfxk8+EX99xo/deWiYr/ArmOTw15BCgaOZv7PyHgoVco0rrzzIgk3TdJRU3uICWpYl
+	 4baBSd3h3Z9iO9liYzFtA2FgUc/W2v5wKnYJp40aj9kCOdWlj1VptMKGJBe21d78vag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCwCRw9J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SEVq6pzb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1210606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD52606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCwCRw9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F051E1F01566;
-	Tue, 15 Dec 2026 13:09:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SEVq6pzb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459C81F00936;
+	Tue, 15 Dec 2026 13:10:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340197;
-	bh=NmaqsSHvfrrMxjP9Ef+5wCOV4Pt1rEIIbM0+tjAVmK4=;
+	s=korg; t=1797340200;
+	bh=XKuqJ9zmhOAMvkSYlarRCncNsDdIqWZ7kafWo6j0iyg=;
 	h=Subject:To:Cc:From:Date;
-	b=YCwCRw9J0DlNJzjRnY/lalJpJIY7LIpavFn+gD1HbZadJr9cBTv6PyRZ6YfkzpiRQ
-	 ceqvLUyt+0Q036sudV8a8Z+3s/9I2j+EbBRXmQu242vDwAlAXnBc1A1Sou4Vj44aU1
-	 BsZ3IqveeShYg5I+E4fh08blnKdYMMwJigyxS1QU=
-Subject: FAILED: patch "[PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT" failed to apply to 6.12-stable tree
+	b=SEVq6pzb0R50lzZn9ebeP3J42b/61gqcxqvizdu4KnokVDHaiMxsvJgXqKoOViZVq
+	 cWQmLn8TW7OY8+hW7byHnMvuS4cODuhI506GlmsrUIngKi5i6h6ZX3tYGsk5yUChEn
+	 9W6PFx7qp846ceQsjQZxeH74Quo2vHCPAhk1XpCg=
+Subject: FAILED: patch "[PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT" failed to apply to 6.6-stable tree
 To: neelx@suse.com,PeterNaulls@eaton.com,dsterba@suse.com,wqu@suse.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:57:13 +0100
-Message-ID: <2026121513-creative-circus-9015@gregkh>
+Date: Tue, 15 Dec 2026 13:57:14 +0100
+Message-ID: <2026121514-nearly-rasping-e41c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6b456f4640f5319f1f3223cba5faddb5970ae809
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121513-creative-circus-9015@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-nearly-rasping-e41c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
