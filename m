@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339558;
-	b=Ay9n+IdixhbwPYvVa+F3fBlUpGKRODbIETd2u6DQHbizMLvjBJOehzsFIzAMahs5+SnG
-	 1/mNariHA7eFHZfmF4to35UFt+nMjhaJlDRKJlygxVdNeKg8rm2MLGepWx2b2mb1VujuU
-	 4TA5w6kmSVBc8VUXf1S/6uP9s6eIV7cQpupMMKXeX46v9i8HBxfuL9NyCSi8PuFBHaTkp
-	 XbEX+b0yv5KJlttrCCPJk3jc63ksUxhkzcrFtB7WO54vHkUn/kA/1w3Cziic1Tdezz4Du
-	 Whbj2bm1X6qh5N6qimv3dPSEti27EHEPb+tSctO0EMYAc3fpstpSMi2QYIPhdabw2sA==
+	t=1797339561;
+	b=hbU/+EuHsQ9rzKi90TLs0rXr//P82XEZ+mGmEVfiLZC1mhrK6+aDzIpy8J3yONGiajfg
+	 Fo0/5u8byzqdHfhsQoNbAXf+jff5TanNkuiJrj1pNgKkh0MYBSNkX3upkNZluu6v3CeX1
+	 XtJeYNnyDvPQlDd5NwClZmyK4zLE8aTdeDnx/2nKyt/WAOrxAXphCgxEaa9DqONc5nOwy
+	 +EjX4JAMDtKzZXeqPuTL02dCmE0Khn5e0frY3ZULaXiB+kpnrDLyAGom06jBNikUOKM8S
+	 yva3wFKd5E1Tz89KS2EQNGBGLHcHewlZBs06JWQDMxuHgVWUeq41mCT/kHonsal5sSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339561;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B69gNvaCk30lfhBQ10PF/g3jUzYjTrrzUW2mWcIrhOo=;
-	b=u1Zt9C8zt+Kf3oaE5yzNwt21QCsCKJB8PjnGPBCY4SGoCMDk7B+jbLAnX41rCNzENb0Y
-	 qPLyuqG5zJWPm7dV4dclLY4sjrqSohXHCm9InNBlvayck6a0myuQ4Wa3n/GMZS3nl/Iu8
-	 jy2cb7EdBIYJtW31xeTo41jqGsn3VfpAcw767ABhSPKaH21RQ1FSOCGnZVcHXDc2ih6uS
-	 LwQRlbiaoAk5zGeF9StshfgT16RbSwmyrnoKEcJzJ0ALL6jbjD1aTPlKqSMrHsfw0cPaT
-	 gEps8q00RYufTHalbCguf/3KR4LAHvG13+3Bdz0KCumhkg+b57UAYrVhPncAe5HpSjg==
+	bh=EsWw/ovO6ofGSRSUUT5bTht/7xgIbVM1ENCyRmtYDCM=;
+	b=LvDKpZ0QGzLhK02YEMLN3Zob24hSyn9zuScjLhv2yNbMNVzB9YRtQNR3EDt/3rA9bq2G
+	 8icU1Brafc7YtAIckb5S8el4YpbrLM0sjraj/nVrTJmI+RxwGrWBxMtmzR0j3xCge/3bx
+	 4dfU6DVzmtbDh5S/HKQDW45Q0jV9zdO9nVexFMRbyvQRRjfIpUjgqbNdIuzawfzLC9XlO
+	 fvmIhI8khBHyLG/PEGB6Z3j83DFBf6XSkHNXSvv5WSe3LPcFFXFburtV7kj1gx5qy065M
+	 Ob+mo1rg2Or+ky6+QQRz0Skwcc3Z1F49AgbTtLw+5Rk6OgBzt8xaKVulrG5Uzo+RhMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="n/SEZac4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bxL1CakZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F9606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC64E606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n/SEZac4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2431F0156B;
-	Tue, 15 Dec 2026 12:59:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bxL1CakZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A7F1F00936;
+	Tue, 15 Dec 2026 12:59:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339558;
-	bh=B69gNvaCk30lfhBQ10PF/g3jUzYjTrrzUW2mWcIrhOo=;
+	s=korg; t=1797339561;
+	bh=EsWw/ovO6ofGSRSUUT5bTht/7xgIbVM1ENCyRmtYDCM=;
 	h=Subject:To:Cc:From:Date;
-	b=n/SEZac4W8C5QWeSDRQG/kyOPmWyijuQ/MbMNihjYq8QC+3DFVGtVTCQRrvcVO60J
-	 zrxeOusLwqALV4Rc1Vmemy/5apAdWNT1WKbNKPDCuFisoiZdV19SHJghDaJ19nPJev
-	 9QXqF16X++8mTPO/spXwnrBw4MxumetBgbHiSo04=
-Subject: FAILED: patch "[PATCH] ext4: propagate errors from fast commit i_blocks replay" failed to apply to 6.1-stable tree
-To: 781735889@qq.com,jack@suse.cz,tytso@mit.edu
+	b=bxL1CakZ3cHi+WJW440yYJqiAT3NT1PRYFxdr4ajgF8E+dpnaAUM+TuTy15obR/Oj
+	 82cxHf256Wn9eqdK7TdSaqClFZ8xJZyN04zUwj+xDJxep8pq4ay/nt05+B/xxs4iON
+	 gl/vD7t+q2gqEs8L33KD8g639j4oNarhnJxd7Vak=
+Subject: FAILED: patch "[PATCH] ext4: fix WARNING in ext4_journalled_invalidate_folio" failed to apply to 6.1-stable tree
+To: 1289151713@qq.com,farhad.alemi@berkeley.edu,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:44:33 +0100
-Message-ID: <2026121533-coffee-amaze-42e1@gregkh>
+Date: Tue, 15 Dec 2026 13:44:45 +0100
+Message-ID: <2026121545-heading-overtly-f194@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x b28443aa879b2b5aefe8fb5b3f9b65c31233f5d7
+git cherry-pick -x 263f338d312a7a57ce50591142e743e5782c628f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121533-coffee-amaze-42e1@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-heading-overtly-f194@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,106 +79,44 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b28443aa879b2b5aefe8fb5b3f9b65c31233f5d7 Mon Sep 17 00:00:00 2001
-From: lty <781735889@qq.com>
-Date: Tue, 15 Sep 2026 09:57:46 +0800
-Subject: [PATCH] ext4: propagate errors from fast commit i_blocks replay
+From 263f338d312a7a57ce50591142e743e5782c628f Mon Sep 17 00:00:00 2001
+From: shuo chen <1289151713@qq.com>
+Date: Tue, 15 Sep 2026 00:41:44 +0800
+Subject: [PATCH] ext4: fix WARNING in ext4_journalled_invalidate_folio
 
-ext4_ext_replay_set_iblocks() breaks out of its mapping loop when
-ext4_map_blocks() fails, but then continues with a partial block count
-and unconditionally returns success. The fast commit replay caller also
-ignores the helper return value.
+Call the ext4_wait_for_tail_page_commit() helper before
+ext4_truncate_failed_write() from ext4_journalled_write_end(),
+which avoids invalidating the folio while it is being committed.
 
-Stop the count immediately on mapping errors, leave i_blocks unchanged,
-and propagate the failure to abort inode replay.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Signed-off-by: lty <781735889@qq.com>
+Closes: https://lore.kernel.org/linux-ext4/CA+0ovCgxFN3TLpdS_O_Z48sARuQ-WR-JLDCqQWEmd9ELtkzddA@mail.gmail.com/T/
+Suggested-by: Jan Kara <jack@suse.cz>
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Signed-off-by: shuo chen <1289151713@qq.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_ECF4DA918377A7A0D8863B860B0F3025C106@qq.com
+Link: https://patch.msgid.link/tencent_87F5A404ED65B0B1349C60E830C485716705@qq.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 3fa93db7e7ee..0bb135f8b661 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -6322,7 +6322,7 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
- 		map.m_len = end - cur;
- 		ret = ext4_map_blocks(NULL, inode, &map, 0);
- 		if (ret < 0)
--			break;
-+			goto cleanup;
- 		if (ret > 0)
- 			numblks += ret;
- 		cur = cur + map.m_len;
-@@ -6338,15 +6338,19 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
- 	cur = 0;
- 	ret = skip_hole(inode, &cur);
- 	if (ret < 0)
--		goto out;
-+		goto cleanup;
- 	path = ext4_find_extent(inode, cur, path, 0);
--	if (IS_ERR(path))
--		goto out;
-+	if (IS_ERR(path)) {
-+		ret = PTR_ERR(path);
-+		goto cleanup;
-+	}
- 	numblks += path->p_depth;
- 	while (cur < end) {
- 		path = ext4_find_extent(inode, cur, path, 0);
--		if (IS_ERR(path))
--			break;
-+		if (IS_ERR(path)) {
-+			ret = PTR_ERR(path);
-+			goto cleanup;
-+		}
- 		ex = path[path->p_depth].p_ext;
- 		if (!ex)
- 			goto cleanup;
-@@ -6355,11 +6359,13 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
- 					ext4_ext_get_actual_len(ex));
- 		ret = skip_hole(inode, &cur);
- 		if (ret < 0)
--			break;
-+			goto cleanup;
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index f3c3e6d03f52..6cfd22874b1f 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -57,6 +57,7 @@ static void ext4_journalled_zero_new_buffers(handle_t *handle,
+ 					    struct inode *inode,
+ 					    struct folio *folio,
+ 					    unsigned from, unsigned to);
++static void ext4_wait_for_tail_page_commit(struct inode *inode);
  
- 		path2 = ext4_find_extent(inode, cur, path2, 0);
--		if (IS_ERR(path2))
--			break;
-+		if (IS_ERR(path2)) {
-+			ret = PTR_ERR(path2);
-+			goto cleanup;
-+		}
- 
- 		for (i = 0; i <= max(path->p_depth, path2->p_depth); i++) {
- 			cmp1 = cmp2 = 0;
-@@ -6380,7 +6386,7 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
- cleanup:
- 	ext4_free_ext_path(path);
- 	ext4_free_ext_path(path2);
--	return 0;
-+	return ret;
- }
- 
- int ext4_ext_clear_bb(struct inode *inode)
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 0cac890cf370..8110b01e36c1 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2002,8 +2002,11 @@ static int ext4_fc_replay_inode(struct super_block *sb,
- 	 * crashing. This should be fixed but until then, we calculate
- 	 * the number of blocks the inode.
- 	 */
--	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA))
--		ext4_ext_replay_set_iblocks(inode);
-+	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA)) {
-+		ret = ext4_ext_replay_set_iblocks(inode);
-+		if (ret)
-+			goto out_brelse;
-+	}
- 
- 	inode->i_generation = le32_to_cpu(ext4_raw_inode(&iloc)->i_generation);
- 	ext4_reset_inode_seed(inode);
+ static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
+ 			      struct ext4_inode_info *ei)
+@@ -1723,6 +1724,7 @@ static int ext4_journalled_write_end(const struct kiocb *iocb,
+ 	if (!ret)
+ 		ret = ret2;
+ 	if (pos + len > inode->i_size && !verity) {
++		ext4_wait_for_tail_page_commit(inode);
+ 		ext4_truncate_failed_write(inode);
+ 		/*
+ 		 * If truncate failed early the inode might still be
 
