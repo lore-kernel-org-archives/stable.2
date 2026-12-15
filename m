@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340348;
-	b=hZ2S8PIwOd57PB4gnSlfcfpYTi0i74bfh0SbDpyYMRAefXHImQXnKMEnnLy78NgJT/SY
-	 Ja/ISVGZSAz/+FJay7auwD4czirLHfJFtNJhD1qBJXIdVotxwFHGhTjUaoZinevKHTDnb
-	 k+uenVcV7u0yoCXe8dGHkAxMdgZnRDd+hQVzeBNvRxil2Ba4KxYRO66XsjpHYoyFKo08O
-	 MIkbBcwsiZwAp97QILHObYmMf22iEuV26RTGlUBvucnGwfcmU9SE7WvxY6+k2Sbil7ecf
-	 5+2DhGj0KhR+fu5tq262IMLn4Q9QUV2nW+aD5/9t5bX7WBsi+uhOfQsyKwujTT/61nw==
+	t=1797340351;
+	b=DSOFToCE1McRhkp9FbwwNFbmpQ2fWYLGSFrTXSx5lY5te3iWgq1nZrGjxnp1ue1bkIJA
+	 l9G4iYLg1+k1vpBs3PV74o9Mq+mIX4Pj+IKrWMIo12xqoa1tt1xUkUAgT7Ijlz4UeQrpJ
+	 Y4PvlX3R38d6JUqigUoa13AHr7n9WFARMf1FAl54XcleuFq2LrKPGn3gHqxS38J/i4wyF
+	 G2aaqlUpukNwI9RrnXkRGnkXULVqm1HAe6EF+bPvun/1dacNJDC30qzvpLlbW4NZmi2eo
+	 0NC+LBj92cGYdDpfALMDiLQuX1AUNs7PLQ3ia3TjfIT4T8nPCFYHjX0IUqLJBxMyO2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340351;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bIuAI1nMMJ9kt2zLK2WEDGECAieojFMLmzj4ysZVU2o=;
-	b=RjGbT1X1oh6E37GoR8qXFflMMl3DgrVrkYgsoUC6LhcUc8RRGKNQwKS+S/TA9ptI4N70
-	 5ZauTlbmUfmjDYvqUKttXvIql+jm63tIQmvCfI1nTwuWdLkKJV5DPtyKFwN+O+ZymCy6h
-	 t75RO5zC+ZNZDpgVDXReCMW/XRepVb5HvArJq8KP1EoXdaNnOBwEGr5SS6UjfIp8XOUV/
-	 8mVGoIWK1lNn4gkQpe4jnjDkSnbLeP/KOSQcTSnBCAAaS0xXyY8ytzS7yLDeBsEZIo9wT
-	 2rVAJRRTWZXEHzfarWqSrfH/lIBoxfeZtRTBI2NYCDFCZ9+3wlDgyiXPsEUGfNZEmyg==
+	bh=nZiHd1VIV2ITlI44ZPmHvAb66qf3/BGCG/TJnYR0PtA=;
+	b=SJS+PgAj6x3Owf1WLLFvCMs38GKFZohA7IhgOxa3DOxcfbdMAnFuHm+HgNxzFyxK35Bz
+	 Dh5ORFTyDAnbk/txKLTa+e4GwbopO6iDXACpEZmpLN9tCDk/b++oYcZiFkDy8+qQv8w89
+	 YBAi6aqWDMPGstP2oSs48GxbFDn+njdg+TCQwZYkpKveXhdABrYHLJBTZblZHnSVsXFE7
+	 EAH4MYBcc21m7EG/sbaU04tqG5wmkZH7b7nVin3+a+qS8HGLZ1oR+zty1yDNZQgIw1kTx
+	 jdne53DicpK+a6SNd8E3937cKeIbNWX1rtgXd5XPlCJu8xevHPrk1/OokpIoJ4pzMfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdXUXDBT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btcSxdkU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A013606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A960606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdXUXDBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391BA1F00936;
-	Tue, 15 Dec 2026 13:12:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=btcSxdkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7C31F00936;
+	Tue, 15 Dec 2026 13:12:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340347;
-	bh=bIuAI1nMMJ9kt2zLK2WEDGECAieojFMLmzj4ysZVU2o=;
+	s=korg; t=1797340351;
+	bh=nZiHd1VIV2ITlI44ZPmHvAb66qf3/BGCG/TJnYR0PtA=;
 	h=Subject:To:Cc:From:Date;
-	b=gdXUXDBTKe/kVvUqtSL7VWC02saIvtC9V5OENC5q0wyNU9hr+/gtGPdBcdiPy9MWo
-	 +7KE1kAda0qqTCgHeQ4QWjzHjVPw5JwivwDoNOjptqPmQ+zUTjKIiN2TAjCuIEpQIE
-	 jf8APjhY2m9CSS2t+W0b8LicvbFefcQX+ez/4euI=
-Subject: FAILED: patch "[PATCH] sched_ext: Don't route tasks to SCX before __scx_enabled is" failed to apply to 6.12-stable tree
-To: jpiecuch@google.com,arighi@nvidia.com,cuitao@kylinos.cn,tj@kernel.org
+	b=btcSxdkUApvs+1tT4+qSZyvUW8/jgP6kXyLiA+UvgsPFqnSiJSppU7ddltjIs0M23
+	 Szxa6wDr58cpnipi/Yb7LBNBnId4qLnaPxE4pp6S6tyVacI68J3OWSGCcFCJLjar8y
+	 14kvdsGVNJce+Nm4rcmf69lXvdwCdwOTi2GaSIek=
+Subject: FAILED: patch "[PATCH] sched/core: Pass ENQUEUE_RQ_SELECTED on initial enqueue" failed to apply to 6.12-stable tree
+To: cuitao@kylinos.cn,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:02:31 +0100
-Message-ID: <2026121531-rare-obsessive-7cd6@gregkh>
+Date: Tue, 15 Dec 2026 14:02:46 +0100
+Message-ID: <2026121546-lance-postcard-31f0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 8e156b9218f9f1f8b866d8e253145afdb01cf289
+git cherry-pick -x 2f7928516314f37d7cb334675656b4412edc8be3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121531-rare-obsessive-7cd6@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121546-lance-postcard-31f0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,101 +79,53 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 8e156b9218f9f1f8b866d8e253145afdb01cf289 Mon Sep 17 00:00:00 2001
-From: Kuba Piecuch <jpiecuch@google.com>
-Date: Wed, 18 Nov 2026 10:24:52 +0000
-Subject: [PATCH] sched_ext: Don't route tasks to SCX before __scx_enabled is
- fully patched
+From 2f7928516314f37d7cb334675656b4412edc8be3 Mon Sep 17 00:00:00 2001
+From: Tao Cui <cuitao@kylinos.cn>
+Date: Thu, 12 Nov 2026 22:49:34 +0800
+Subject: [PATCH] sched/core: Pass ENQUEUE_RQ_SELECTED on initial enqueue
 
-scx_root_enable_workfn() sets scx_switching_all and calls
-static_branch_enable(&__scx_enabled) before switching tasks, and
-task_should_scx() gates only on scx_enabled(). static_branch_enable()
-patches jump-label sites in address order rather than atomically:
-task_should_scx() may be patched before __schedule().
+select_task_rq() sets WF_RQ_SELECTED and ttwu_do_activate() maps it to
+ENQUEUE_RQ_SELECTED so enqueue_task_scx() knows whether ops.select_cpu()
+ran. wake_up_new_task() also calls select_task_rq() but activates the
+new task without the flag, so on the fork path ops.enqueue() never sees
+SCX_ENQ_CPU_SELECTED and SCX_EV_SELECT_CPU_FALLBACK never counts a
+fork-path fallback: a misbehaving select_cpu() leaves no trace in the
+counters, and schedulers testing SCX_ENQ_CPU_SELECTED run a redundant
+select_cpu_dfl() on tasks select_cpu() already placed.
 
-If a concurrent fork or sched_setscheduler() runs in that window,
-task_should_scx() observes scx_enabled() and moves the running task
-from fair_sched_class to ext_sched_class, setting need_resched on the
-class degradation. The following __schedule() can still observe
-!scx_enabled() in next_active_class(), skip ext_sched_class, and pick
-rq->idle while the runnable SCX task is still rq->donor:
+Set ENQUEUE_RQ_SELECTED on the initial enqueue when select_task_rq() was
+called, matching the wakeup path. Only sched_ext consumes the flag.
 
-  WARNING: kernel/sched/ext/ext.c:3840 at put_prev_task_scx+0x405/0x7a0
-  Sched_ext: enq_select_cpu (enabling+all), task: runnable_at=+0ms
-  Call Trace:
-   __schedule+0x5cc/0x1100
-   preempt_schedule_common+0x12/0x40
-   preempt_schedule_thunk+0x16/0x40
-   __sched_setscheduler+0x8d8/0x920
-
-Gate task_should_scx() on a scx_task_switch_enabled flag that is set with
-release semantics only after static_branch_enable(&__scx_enabled) has
-finished patching all call sites and scx_switching_all is updated, and
-cleared on disable alongside scx_switching_all.
-
-This bug was found and the patch was written with the help of an AI
-coding assistant.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Fixes: 9b671793c7d9 ("sched_ext, scx_qmap: Add and use SCX_ENQ_CPU_SELECTED")
 Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 10de6bd865e8..e8c30a21e03e 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -134,6 +134,7 @@ DEFINE_PERCPU_RWSEM(scx_fork_rwsem);
- static atomic_t scx_enable_state_var = ATOMIC_INIT(SCX_DISABLED);
- static DEFINE_RAW_SPINLOCK(scx_bypass_lock);
- static bool scx_init_task_enabled;
-+static bool scx_task_switch_enabled;
- static bool scx_switching_all;
- DEFINE_STATIC_KEY_FALSE(__scx_switched_all);
- static DEFINE_STATIC_KEY_FALSE(__scx_tid_to_task_enabled);
-@@ -6493,6 +6494,15 @@ bool task_should_scx(int policy)
- 	if (!scx_enabled())
- 		return false;
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 04b62c16fa8c..f7a452123ef5 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -5016,6 +5016,7 @@ void wake_up_new_task(struct task_struct *p)
+ 	struct rq_flags rf;
+ 	struct rq *rq;
+ 	int wake_flags = WF_FORK;
++	int en_flags = ENQUEUE_NOCLOCK | ENQUEUE_INITIAL;
  
-+	/*
-+	 * static_branch_enable(&__scx_enabled) patches call sites one by one.
-+	 * Wait until all sites are patched before routing tasks to SCX, so
-+	 * __schedule() never sees !scx_enabled() when a task is on SCX. Pairs
-+	 * with smp_store_release() in scx_root_enable_workfn().
-+	 */
-+	if (unlikely(!smp_load_acquire(&scx_task_switch_enabled)))
-+		return false;
-+
- 	/* scx is taking over all SCHED_OTHER and SCHED_EXT tasks */
- 	if (READ_ONCE(scx_switching_all))
- 		return true;
-@@ -7568,6 +7578,7 @@ static void scx_root_disable(struct scx_sched *sch)
- 
- 	static_branch_disable(&__scx_switched_all);
- 	WRITE_ONCE(scx_switching_all, false);
-+	WRITE_ONCE(scx_task_switch_enabled, false);
- 
- 	/*
- 	 * Shut down cgroup support before tasks so that the cgroup attach and
-@@ -8965,11 +8976,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 	percpu_up_write(&scx_fork_rwsem);
- 
- 	/*
--	 * All tasks are READY. It's safe to turn on scx_enabled() and switch
--	 * all eligible tasks.
-+	 * All tasks are READY. Finish patching all scx_enabled() sites before
-+	 * opening task_should_scx() and switching eligible tasks.
+ 	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
+ 	WRITE_ONCE(p->__state, TASK_RUNNING);
+@@ -5029,11 +5030,13 @@ void wake_up_new_task(struct task_struct *p)
  	 */
--	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	WARN_ON_ONCE(scx_task_switch_enabled);
- 	static_branch_enable(&__scx_enabled);
-+	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	/* pairs with smp_load_acquire() in task_should_scx() */
-+	smp_store_release(&scx_task_switch_enabled, true);
+ 	p->recent_used_cpu = task_cpu(p);
+ 	__set_task_cpu(p, select_task_rq(p, task_cpu(p), &wake_flags));
++	if (wake_flags & WF_RQ_SELECTED)
++		en_flags |= ENQUEUE_RQ_SELECTED;
+ 	rq = __task_rq_lock(p, &rf);
+ 	update_rq_clock(rq);
+ 	post_init_entity_util_avg(p);
  
- 	/*
- 	 * We're fully committed and can't fail. The task READY -> ENABLED
+-	activate_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_INITIAL);
++	activate_task(rq, p, en_flags);
+ 	trace_sched_wakeup_new(p);
+ 	wakeup_preempt(rq, p, wake_flags);
+ 	if (p->sched_class->task_woken) {
 
