@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347148;
-	b=dfAPUyu1JICONOs+BtTpPThB0HALdzSSH89SheFS7r+QQML9KxPrAZ1qRWfcrpX/H8Aj
-	 jppW37PtF0lh9N6s58HtoroPncxAt/LofmY9vK94juvGb+XRvs2tskG1YSBPEYXf/Mg6p
-	 jBYGTz6meXBlwjVZoZSQxKsBMjdlrNx0pCFLKc2VK/iectVC1wdlrat9iIAjIbhF6WGfI
-	 QCRFjzB1foz0EzDeESRZbRDIvXqkqGYWzbki8Q188NQ+9evq4CV09xuevVJ1p2jEQ9A/+
-	 mCrFDx9ryUVxkUoRBUbK2WgBeKcr9RfYo1jn7EAMEHO/Ki/tGJ/xFsQ46m5k6JMVF3g==
+	t=1797347199;
+	b=pQl6+5qQOMl9ENG/ZEEbzhnX4/XWN8M/O8q3JOblmMex5/IQ/jZl5cMF6sdfD8QOatEZ
+	 rCK+tMJVSgV7tEfrfLCtUAuoKZ39fyTlM/Ba5nWuLowpRkW5aZN0yExPsDNTBX09JQUYC
+	 X8YT7XfR2INfu4ApgBRJN5WEh/mYkMlWRxnGVgKNlZg09RBE904N0t6kjg/mGyNl9I1th
+	 v/b2queuQV80kQtxhsmPEjvTHy1ZU+1ZTOYrtPOunXXtU51NCcWWSmAeTeEDgy7njUcwe
+	 eZ58PzrtvoRw5K8VDV0NIiDqy3w3xqfkuJNLKGrUdBEasUN3Qs/WGMBCykweKg1vk8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347148;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D1wgLA6526dLoYeu5FYo4mt2rmoTbAmvvj+WKsLWchI=;
-	b=0KSiFpoOB/ZS4jP3YrMbJA3MQcIuK6mX+aBm87GlfNaB8EuaUrD78RIiGQmvjboZBvh+
-	 ymSgcg5turQtCaUt6uSTZw+7v0EcwWXO+wJqeMPqD/bkdHmzqPcSfxgXnh2rYxvxSSaYW
-	 Rohbluzdpwq75P92xNi1STifenKOVg7VnDFrl5ATwNH7ZAeWmAA3DOuKK7PTjoPkFl3qM
-	 fcybx3XOhshwyk37OL7X0k6NuJvZpQ5UMt2F8gENytlPOm1WHRuVaHSNi78YCvpTvK/LT
-	 kAWxzVmOquSC9TWgdIbEPuw+ZD8iPm/SUlOmh8fJ9MD7tgq2XnWXzsMb1yIThJultiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347199;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K2eaO5KthBm6xqXpWKBCvrCFiONFqgpc2DtBPnCprW8=;
+	b=l+drqRbSflrdMxKUYlw/5shQlYSWajemoPnWcgMLdDZOnOxJV/KMTDsvxkG0V1zrmRyR
+	 lV6JhRb6cLbzsYNFeH6NF/O4wpNhPGLyBJHM6hFeMEse7JcUJFNImrNKTpY2rjchQ+hEM
+	 x3yyDxVTC2EwKgMKQcCv6zJmYlMhFfx1d6EFUFaIGz4j9b+Cn31qmol5GaYPLi/+dkfgl
+	 rj5sQcG2pIdQSEPO9MJToaZp8ELU+WBRM97ItvjAP1UDhluUMq9UP5eb4COrLTxOoc3k3
+	 tMiJxmCg/L+D9OGSKOCcmwS71y6E92Pb3M6I/V1ZRQGd9qb4pmtI+H7HOlIMDCGruCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUAFj16a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Huqfi2zE;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C72606A338
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:05:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCD9606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCD9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUAFj16a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72B51F01566;
-	Tue, 15 Dec 2026 15:05:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347148;
-	bh=D1wgLA6526dLoYeu5FYo4mt2rmoTbAmvvj+WKsLWchI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EUAFj16aZG36FMVtmuYWLjXnt/RCuKzJQYrR5k9IMOmbm9qzf/rx5xSR9MaWdhF/N
-	 aHuBg+YZz9PXPhoSdrujYz6G10Y3fSD4KA3YyHbAKqDhsJvOeLybVJitrIvhkfuz3d
-	 7wbZu5qe5nG/HqELquyZF+Pa0O8IMQO3aiMi/13+mUbE6pUBXAIjbkPm8L8NsOLrUs
-	 JP1yz14vub62iS1VoKLRhW+Od/AKMk7oxkKFFCl7BTk8V7tml1zxkL9fKNvD6um47i
-	 nnSDqJRNi7dVotzP+RG1P74a6ryF/pGRIFZxXlgfLmjgX5WFKKPsXjH02xv5ZiY9kN
-	 iTBwjFk5vrwPQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Lukas Czerner <lukas@czerner.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
-	stable@kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ext4: free fast commit replay state on failed mounts
-Date: Tue, 15 Dec 2026 10:05:46 -0500
-Message-ID: <20261215150520.3511026-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121541-neurosis-tingly-7d3f@gregkh>
-References: <2026121541-neurosis-tingly-7d3f@gregkh>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Huqfi2zE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797347198; x=1828883198;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=K2eaO5KthBm6xqXpWKBCvrCFiONFqgpc2DtBPnCprW8=;
+  b=Huqfi2zE55/t9yIwgcOU0cNyy9EppqiJDB5obm5Nr+nJjBh69q+69pJK
+   H/pPVVOJQ4P3ls76yfqEyOTFfowy+co0lCPPEmi13Yog5QXhGBBuqjO8G
+   SNsW3KL08Z0Qoqb2K95uQg0xyXzV4esOE8Y+TmhFiYZrnVsIu0QQVJl/F
+   GUVnXWHAFu6Eea3j/q6Zj+jDroqKB6oJsFhhV+O0Q30+eaFORgpPC9Lrg
+   sRqRZttTD2FDQoCb6N/6W4zlKKic/EOJJZzVr3Aq8rxvlloANgD2jv+oz
+   IYo1wxkdKfjkpyRGCniv2EnRgX+fqXDcr5D57X/MclwHPPyYJEJrnXsza
+   w==;
+X-CSE-ConnectionGUID: MKBn1smrS26Ezze2MSj/0A==
+X-CSE-MsgGUID: ATLEJU+SQa+/cJJbe8NOAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6395901"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6395901"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:06:23 -0800
+X-CSE-ConnectionGUID: 7RZbJoakQEW220aXokWlWA==
+X-CSE-MsgGUID: V2kIt717QYOqDYVZoARD0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17698863"
+Received: from newjersey.igk.intel.com ([10.102.20.203])
+  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:06:22 -0800
+From: Alexander Lobakin <aleksander.lobakin@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH iwl-next v5 1/4] idpf: always reserve one empty descriptor on XDPSQs
+Date: Tue, 15 Dec 2026 16:05:20 +0100
+Message-ID: <20261215150523.1754126-2-aleksander.lobakin@intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
+References: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,63 +84,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lukas Czerner <lukas@czerner.cz>
+idpf-powered HW requires at least one Tx descriptor to be always
+free, so that head and tail are never equal, otherwise the HW will
+deadlock. This is already taken into account in the XSk xmit code,
+however, not in regular XDP Tx, xmit, and XSk Tx -- these are much
+slower and are in fact almost unable to trigger that.
 
-[ Upstream commit f62b22b69aefa031ab65b46794a64e448edaa9ae ]
+Either way, be better safe than sorry and always reserve one empty
+Tx descriptor by passing `free - 1` (this can't underflow since
+`free` is always at least 1 due to this reservation).
 
-ext4_fc_replay_cleanup() is only ever called on the success path of
-__ext4_fill_super(). Fast commit replay runs from jbd2_journal_load(),
-so a mount that fails after that point leaks the fc_regions and
-fc_modified_inodes allocated during replay.
+Found by Sashiko.
 
-Call ext4_fc_replay_cleanup() from the failed_mount3a error path, which
-every failure after jbd2_journal_load() goes through. Do it after
-draining deferred EA inode iputs, so evictions still run with
-EXT4_FC_REPLAY set. On paths where no replay happened both are NULL so
-this would be a no-op.
-
-Failures after the success path ext4_fc_replay_cleanup() call fall
-through failed_mount3a as well, so set both pointers to NULL after
-freeing them to avoid a double free.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Signed-off-by: Lukas Czerner <lukas@czerner.cz>
-Link: https://patch.msgid.link/20261024104407.1037354-1-lukas@czerner.cz
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-[ sashal: Adjusted context at failed_mount3a due to the missing flush_delayed_work() call. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: cba102cd7190 ("idpf: add support for XDP on Rx")
+Fixes: 9705d6552f58 ("idpf: implement Rx path for AF_XDP")
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Alexander Lobakin <aleksander.lobakin@intel.com>
 ---
- fs/ext4/fast_commit.c | 2 ++
- fs/ext4/super.c       | 1 +
- 2 files changed, 3 insertions(+)
+ drivers/net/ethernet/intel/idpf/xdp.c | 2 +-
+ drivers/net/ethernet/intel/idpf/xsk.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index c8b8e90f24b06..de848695a0003 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2036,7 +2036,9 @@ void ext4_fc_replay_cleanup(struct super_block *sb)
+diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
+index cbccd4546768..1d8ed7ac3e17 100644
+--- a/drivers/net/ethernet/intel/idpf/xdp.c
++++ b/drivers/net/ethernet/intel/idpf/xdp.c
+@@ -351,7 +351,7 @@ static u32 idpf_xdp_tx_prep(void *_xdpsq, struct libeth_xdpsq *sq)
+ 		.xdp_tx		= &xdpsq->xdp_tx,
+ 	};
  
- 	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
- 	kfree(sbi->s_fc_replay_state.fc_regions);
-+	sbi->s_fc_replay_state.fc_regions = NULL;
- 	kfree(sbi->s_fc_replay_state.fc_modified_inodes);
-+	sbi->s_fc_replay_state.fc_modified_inodes = NULL;
+-	return free;
++	return free - 1;
  }
  
- static bool ext4_fc_value_len_isvalid(struct ext4_sb_info *sbi,
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index a43a66d7f41c0..4125dfcc3ed12 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5675,6 +5675,7 @@ failed_mount8: __maybe_unused
- 		ext4_journal_destroy(sbi, sbi->s_journal);
- 	}
- failed_mount3a:
-+	ext4_fc_replay_cleanup(sb);
- 	ext4_es_unregister_shrinker(sbi);
- 	ext4_es_destroy_stats(sbi);
- failed_mount3:
+ LIBETH_XDP_DEFINE_START();
+diff --git a/drivers/net/ethernet/intel/idpf/xsk.c b/drivers/net/ethernet/intel/idpf/xsk.c
+index 5a0a1d8a7a86..ef079d2cfaa5 100644
+--- a/drivers/net/ethernet/intel/idpf/xsk.c
++++ b/drivers/net/ethernet/intel/idpf/xsk.c
+@@ -294,7 +294,7 @@ static u32 idpf_xsk_tx_prep(void *_xdpsq, struct libeth_xdpsq *sq)
+ 		.xdp_tx		= &xdpsq->xdp_tx,
+ 	};
+ 
+-	return free;
++	return free - 1;
+ }
+ 
+ static u32 idpf_xsk_xmit_prep(void *_xdpsq, struct libeth_xdpsq *sq)
 -- 
-2.53.0
+2.56.1
 
