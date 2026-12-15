@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797362198;
-	b=wmI6KsARu9DqhfSXNfZAdfB2rZ8JS25URJ4Mo7TVYanj5SyL00e7F03e8loNbynihfgM
-	 7yH3+/Jg+C0QEkdIXsw1nsXpzCiOMfIeJ2jZJOk1YVcg4MfbTVy2Oom2mgi7HmUGgCNks
-	 xZioepcAapG2L4dYQBT5u051nJfKi/EwziHqp7QUkufyn2nkDePOp1of6+LjRf/5FtsYv
-	 QlFIHnFW1zPw/SPS516ZMQcejXonc5iqxrZlFEK701lUKG+OtoPGrulbgJW5d6/upySRu
-	 EXKgyWNpBjM3tsM14kutcKk7Ngg2UK3hhlyiYxjcXGZDFfuZ1iKTniHzPk7P/DZrTuQ==
+	b=mogYW5kKb9dC5gJpaD87xvLnWM+Igq33K8DJacp0kaqYOmDBoFiZPtfGGl51ygw2UQoE
+	 FJ0GcEu/DpQ8jWxB87x9/QVjRBuuIyPcxG28cPQDY/s8R85r4yvuohLSQGt9hkr2JcP4V
+	 l+M7h6Yv2t+NWdVQt9mO5cOy1BO29FHazpCURlzxHDTb7HYx16F9OcLgvqxdkfbRiR3zi
+	 /Z6Kj89suGdZ54loi4ZAzZvuXEJetaKigqfE5wYCfIFBZipH4JhzeE8RehpET5kxKwGWZ
+	 UeIPNdXLhzVYcGtkpKVKYPXhjizTskn8bXMpA9XQPW1ey+tHIHebPt+3bXzLC6RNLbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797362198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SIvHS5CJwLudSmhI49IBDuYHD3HfRqSv2GNcV9DMxbk=;
-	b=oL4bCNQsgrtAPlmzLUYBe97oq6PtQJYVYn5kSmXwvkThtbOlkrVTjICDH9XAj8O4hjCu
-	 PjchoqCg6YDpuVrMtFlXRqxoFfygqB4Aot6Z+cOerQaOjL+xal3+7iYg31xveRjTdgsp2
-	 Mkl5JSOcYx8OZPcWj2QURsOXaPqKf3EaNswdFld/Gwt/583EP7YX5Jjm7804HU20JwXT8
-	 HnQXNuPnZKjUszjlBNQKUxj8fPxdzsRRhBm89nXEsGCk+t/CE3I3/6agZ2u5wyJN38sxH
-	 F0meJeBV1JgE1R+i03A9JUiiE5DRtbUgUzVK8DxRHFI7/An4IpXyO+ZWPJqsMhvsqYQ==
+	bh=0JSoPDCHq9KnkGN8qx8D2NDFlRjIEwrTWlNXnFHp0U0=;
+	b=KvMQe2mVxNrBcceLgRVpHvaYYNfaTXu1jPeSJ12Rerg+lnLJ8LIRktYQN4wKlddlyjTM
+	 OcDslC2D9dgrefaCSeOl2DCwm53/t6syyVeS//r8mcLzm/zqXl5Z+9/Vfq/WF3WEsumtV
+	 L9twRqAZH3NlyKZkWaYaLRYKGbdVhdTzt0bZkcXwDBVLaSBhomKlUJO2PG3lr8PM+uC1O
+	 nMnGnXNBefVNLE87g/z8Wao5waXJQ8maURx/ctqd+e32gFGpm0eKZ53rt2JRCIkGG0sE6
+	 nhYQL1FxhCCn12RX+q9DqViwA+L6Cxyj+3nzmFmPD+Sg809oBcHKdtxttDIy/SZR9rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ihYHFXZ/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8wlUiml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BC9606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF8A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihYHFXZ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338491F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8wlUiml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB66A1F01565;
 	Tue, 15 Dec 2026 19:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362197;
-	bh=SIvHS5CJwLudSmhI49IBDuYHD3HfRqSv2GNcV9DMxbk=;
+	s=k20260515; t=1797362198;
+	bh=0JSoPDCHq9KnkGN8qx8D2NDFlRjIEwrTWlNXnFHp0U0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ihYHFXZ/jpApMpUoybSluNGpggjfWM11g6cRdUaYbmCiaOOkLFlzn42sM2aSZLfHr
-	 E1hH4TNytbJWoPD++A2WAVTWBprS6mtUJAw6Za5Ov2NUJgIJwFJOETpnUZay9Dy0Li
-	 EzVDHyeCbHdYwGo/zx63r7FkSCkCxOPx9ap/AX/cw0q+HAHd09b0h6Hd/pAaEdfeTf
-	 re50vkI2YSnP0oai9+7E8DugfcuiRa9tSYR5JnSLfFiNAJvYKqiMpQbws5PcDi9Zuz
-	 0zP/QeGUSAisdMFzTegEJtkYj1vFvASEGyHiZccBrga/uNyLu4bKs1Cwf7SnnVCKtn
-	 AswO1Uuc/jt3w==
+	b=g8wlUimlgbpqrB8emetJtzghsMYAn7kAI06Mt69DRcPz1atWbH8UhU6NUIwMNSVT3
+	 VZCHdgQTNf4Et5LQ15+vksupfcyAL10WlPAyVrRm7OXnLXTwpU/4lrfF9fgyrlvCB9
+	 D1RflaS9IzbcoIkOGHCxxDdnUOuPl3cnvDvElRKt2VhPyYV52UPMgjSOEiF3a4IEYJ
+	 l+NLDWUiHh+lZxC4tiN7bamqzv9x836ndUT1yECsH/Kxlbunuo+QDWa8DD4XuT7Ddr
+	 ZQHL3QdxZCTEzxZVjvq8Q0eeMm+9M2Sh5slTBNE87PvKyRk64l8TZcHcLL20dlXzua
+	 2Bm+Ve2uaOnDg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Sergio Melas <sergiomelas@gmail.com>,
+Cc: Navon John Lukose <navonjohnlukose@gmail.com>,
+	Sergio Melas <sergiomelas@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] Documentation: hwmon: (yogafan) Update model reference table and contributors
-Date: Tue, 15 Dec 2026 14:16:35 -0500
-Message-ID: <20261215191626.1515096-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] hwmon: (yogafan) Fix fan paths for Yoga Pro 7 14IAH10
+Date: Tue, 15 Dec 2026 14:16:36 -0500
+Message-ID: <20261215191626.1515096-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121513-sliceable-pavement-abf3@gregkh>
+In-Reply-To: <20261215191626.1515096-1-sashal@kernel.org>
 References: <2026121513-sliceable-pavement-abf3@gregkh>
+ <20261215191626.1515096-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,120 +63,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Sergio Melas <sergiomelas@gmail.com>
+From: Navon John Lukose <navonjohnlukose@gmail.com>
 
-[ Upstream commit 6c2437800da2f0b19b06990e60f4828cde83f040 ]
+[ Upstream commit 03699c24d1ca308e117c5500dc4360b884719412 ]
 
-Add the new IdeaPad 3 15ALC6 Ub model and Yoga 740-15IML, update existing
-model entries, include corresponding contributors, and adjust the
-reStructuredText table layout and column separators to accommodate the
-longer strings and prevent Sphinx build warnings.
+The Yoga Pro 7 14IAH10 entry names \_SB.PC00.LPCB.EC0.FANS, which this
+machine's DSDT does not have, so probe matches on DMI, fails to resolve the
+path and returns -ENODEV. The EC exposes its two fan tachometers as FA1S
+and FA2S, and loq_15iax9_8bit_dual_cfg already describes that layout. Point
+the entry at it, and update the reference table row to match.
 
-Signed-off-by: Sergio Melas <sergiomelas@gmail.com>
-Link: https://patch.msgid.link/20260910184322.1816996-1-sergiomelas@gmail.com
+Fixes: 9c110a467686 ("hwmon: (yogafan) Add support for new Lenovo models")
+Cc: stable@vger.kernel.org
+Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+Link: https://patch.msgid.link/20260913214713.205208-1-navonjohnlukose@gmail.com
+Acked-by: Sergio Melas <sergiomelas@gmail.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-
-Give the Yoga Pro 9 16IMH9 its own row and document why neither
-existing dual-fan layout for 8-bit counters fits it. The reference
-table describes firmware, so listing a model does not imply that
-the driver has a dedicated DMI entry for it. This also preserves
-the context for the Yoga Pro 7 14IAH10 fix without adding a new
-quirk.
-
-Stable-dep-of: 03699c24d1ca ("hwmon: (yogafan) Fix fan paths for Yoga Pro 7 14IAH10")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/hwmon/yogafan.rst | 49 +++++++++++++++++++--------------
- drivers/hwmon/yogafan.c         |  7 +++++
- 2 files changed, 35 insertions(+), 21 deletions(-)
+ Documentation/hwmon/yogafan.rst | 3 ++-
+ drivers/hwmon/yogafan.c         | 8 +-------
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
 diff --git a/Documentation/hwmon/yogafan.rst b/Documentation/hwmon/yogafan.rst
-index 6395c94f4a6b0..a1c89a0f30300 100644
+index a1c89a0f30300..afe9a07e3a827 100644
 --- a/Documentation/hwmon/yogafan.rst
 +++ b/Documentation/hwmon/yogafan.rst
-@@ -83,29 +83,35 @@ immediately to ensure the user knows the fan has stopped.
-                  LENOVO FAN CONTROLLER: MASTER REFERENCE DATABASE (2026)
- ====================================================================================================
- 
-+The table records firmware layouts, including models for which the driver
-+has no dedicated DMI entry.
-+
- ::
- 
-- MODEL (DMI PN) | FAMILY / SERIES  | EC OFFSET | FULL ACPI OBJECT PATH          | WIDTH  | MULTiplier
-- ----------------------------------------------------------------------------------------------------
-- 82N7           | Yoga 14cACN      | 0x06      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-- 80V2 / 81C3    | Yoga 710/720     | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-- 83E2 / 83DN    | Yoga Pro 7/9     | 0xFE      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-- 82A2 / 82A3    | Yoga Slim 7      | 0x06      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-- 81YM / 82FG    | IdeaPad 5        | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-- 82JW / 82JU    | Legion 5 (AMD)   | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS (Fan1) | 16-bit | 1
-- 82JW / 82JU    | Legion 5 (AMD)   | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FA2S (Fan2) | 16-bit | 1
-- 82WQ           | Legion 7i (Int)  | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS (Fan1) | 16-bit | 1
-- 82WQ           | Legion 7i (Int)  | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FA2S (Fan2) | 16-bit | 1
-- 82XV / 83DV    | LOQ 15/16        | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS /FA2S  | 16-bit | 1
-- 83AK           | ThinkBook G6     | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-- 81X1           | Flex 5           | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-- 83KF           | XiaoXinPro 13ARE | 0x06/0xFE | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-- 82KU           | IdeaPad 3 15ALC6 | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-- 83RU           | Legion Pro 7 16  | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-- 83KF           | Yoga Pro 7 14IAH | 0x06      | \_SB.PC00.LPCB.EC0.FANS        |  8-bit | 100
-- 83BS           | Yoga 7 16ARP8    | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-- *Legacy*       | Pre-2020 Models  | 0x06      | \_SB.PCI0.LPC.EC.FAN0          |  8-bit | 100
-- ----------------------------------------------------------------------------------------------------
-+ MODEL (DMI PN) | FAMILY / SERIES     | EC OFFSET | FULL ACPI OBJECT PATH          | WIDTH  | MULTiplier
-+ -------------------------------------------------------------------------------------------------------
-+ 82N7           | Yoga 14cACN 2021    | 0x06      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-+ 81TD           | Yoga 740-15IML      | 0x06      | \_SB.PCI0.LPCB.EC0.FANS        |  8-bit | 100
-+ 82KU           | IdeaPad 3 15ALC6 Ub | 0x06      | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-+ 80V2 / 81C3    | Yoga 710/720        | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-+ 83E2           | Yoga Pro 7          | 0xFE      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-+ 83DN           | Yoga Pro 9 16IMH9   | 0x06/0xFE | \_SB.PC00.LPCB.EC0.FANS/FA2S   |  8-bit | 100
-+ 82A2 / 82A3    | Yoga Slim 7         | 0x06      | \_SB.PCI0.LPC0.EC0.FANS        |  8-bit | 100
-+ 81YM / 82FG    | IdeaPad 5           | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-+ 82JW / 82JU    | Legion 5 (AMD)      | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS (Fan1) | 16-bit | 1
-+ 82JW / 82JU    | Legion 5 (AMD)      | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FA2S (Fan2) | 16-bit | 1
-+ 82WQ           | Legion 7i (Int)     | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS (Fan1) | 16-bit | 1
-+ 82WQ           | Legion 7i (Int)     | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FA2S (Fan2) | 16-bit | 1
-+ 82XV / 83DV    | LOQ 15/16           | 0xFE/0xFF | \_SB.PCI0.LPC0.EC0.FANS /FA2S  | 16-bit | 1
-+ 83AK           | ThinkBook G6        | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-+ 81X1           | Flex 5              | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-+ 83KF           | XiaoXinPro 13ARE    | 0x06/0xFE | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-+ 82KU           | IdeaPad 3 15ALC6    | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-+ 83RU           | Legion Pro 7 16     | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-+ 83KF           | Yoga Pro 7 14IAH    | 0x06      | \_SB.PC00.LPCB.EC0.FANS        |  8-bit | 100
-+ 83BS           | Yoga 7 16ARP8       | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-+ *Legacy*       | Pre-2020 Models     | 0x06      | \_SB.PCI0.LPC.EC.FAN0          |  8-bit | 100
-+ -------------------------------------------------------------------------------------------------------
- 
- METHODOLOGY & IDENTIFICATION:
- 
-@@ -158,6 +164,7 @@ Contributors & DSDT Providers:
- - **Sarbajit Sarkar** (Lenovo LOQ 15IAX9)
- - **HinataKato** (XiaoXin Pro 13ARE 2020 - 83KF)
- - **PenPenIsGod** (IdeaPad 3 15ALC6 - 82KU & Legion Pro 7 16AFR10H - 83RU)
-+- **wizard-28** (IdeaPad 3 15ALC6 Ub - 82KU)
- - **unlockxiaom** (Legion Pro 7 16AFR10H - 83RU, Yoga Pro 7 14IAH10 - 83KF, ThinkCentre M80q)
- - **Phani Pavan K** (Yoga Pro 7 14IAH10 - 83KF)
- - **Splarkszter** (Yoga 7 16ARP8 - 83BS)
+@@ -108,7 +108,8 @@ has no dedicated DMI entry.
+  83KF           | XiaoXinPro 13ARE    | 0x06/0xFE | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
+  82KU           | IdeaPad 3 15ALC6    | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
+  83RU           | Legion Pro 7 16     | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
+- 83KF           | Yoga Pro 7 14IAH    | 0x06      | \_SB.PC00.LPCB.EC0.FANS        |  8-bit | 100
++ 83KF           | Yoga Pro 7 14IAH    | 0x104     | \_SB.PC00.LPCB.EC0.FA1S (Fan1) |  8-bit | 100
++ 83KF           | Yoga Pro 7 14IAH    | 0x137     | \_SB.PC00.LPCB.EC0.FA2S (Fan2) |  8-bit | 100
+  83BS           | Yoga 7 16ARP8       | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
+  *Legacy*       | Pre-2020 Models     | 0x06      | \_SB.PCI0.LPC.EC.FAN0          |  8-bit | 100
+  -------------------------------------------------------------------------------------------------------
 diff --git a/drivers/hwmon/yogafan.c b/drivers/hwmon/yogafan.c
-index 278cb089b0fd1..195051479b78e 100644
+index 195051479b78e..303d103aad253 100644
 --- a/drivers/hwmon/yogafan.c
 +++ b/drivers/hwmon/yogafan.c
-@@ -90,6 +90,13 @@ static const struct yogafan_config yoga_pro_7_14iah10_cfg = {
- 	.paths = { "\\_SB.PC00.LPCB.EC0.FANS", NULL }
+@@ -84,12 +84,6 @@ static const struct yogafan_config xiaoxin_8bit_dual_cfg = {
+ 	.paths = { "\\_SB.PCI0.LPC0.EC0.FANS", "\\_SB.PCI0.LPC0.EC0.FA2S" }
  };
  
-+/*
-+ * Lenovo Yoga Pro 9 16IMH9 (83DN) uses the PC00 namespace and has two
-+ * 8-bit fan tachometer fields.
-+ * Its FANS/FA2S pair differs from both 8-bit dual-fan layouts above.
-+ * The LOQ uses FA1S for the first fan and the XiaoXin uses PCI0.
-+ */
-+
- static void apply_rllag_filter(struct yoga_fan_data *data, int idx, long raw_rpm)
- {
- 	ktime_t now = ktime_get_boottime();
+-static const struct yogafan_config yoga_pro_7_14iah10_cfg = {
+-	.multiplier = 100,
+-	.fan_count = 1,
+-	.paths = { "\\_SB.PC00.LPCB.EC0.FANS", NULL }
+-};
+-
+ /*
+  * Lenovo Yoga Pro 9 16IMH9 (83DN) uses the PC00 namespace and has two
+  * 8-bit fan tachometer fields.
+@@ -234,7 +228,7 @@ static const struct dmi_system_id yogafan_quirks[] = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+ 			DMI_MATCH(DMI_PRODUCT_FAMILY, "Yoga Pro 7 14IAH10"),
+ 		},
+-		.driver_data = (void *)&yoga_pro_7_14iah10_cfg,
++		.driver_data = (void *)&loq_15iax9_8bit_dual_cfg,
+ 	},
+ 	{
+ 		.ident = "Lenovo Yoga 7 16ARP8",
 -- 
 2.53.0
 
