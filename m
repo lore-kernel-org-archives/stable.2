@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341581;
-	b=Ct2ocaZNVLTQ55rcdEhwg+Oxwwot1wYCrW98eHeuG/iCk0ChGK2DiNWMXZ6LvoN7vuOb
-	 SHEQ0GWwwKStsRkLS2ZtavsRpT0Cf6J5JbbNNl69ReoW0I9mOVCqeuTsHi3wMtOT9G8Z4
-	 KunuL1HvyD41x4z950kjnhRAvN7NOvke2Uk72L+j/IJSy2gnMRsh7x/nT1I7gozGQCfWK
-	 ryPVhIeJjyfIvyE9uY5cH7iSTr8gsdZ62lCzpxMWpv7VdGa0U0OlSpE0mLJl6gFLq7Fme
-	 pDfDZRmSA58mFSl9vqgQos9/9z0QhwpmH2mC7yLjGwdY2wsXjmOzlPxB7EYwdoeVJaw==
+	t=1797341584;
+	b=YjhrfgMV1kamoPq44J5pfQdbrm4QAB6jUKhKFHpEWBq6oQRJHH6H4tNA7GZ8SpbrKCEL
+	 GzgWNyq62GxzKh6b8n3UEwfj1QIsa34AAa2wfoyJHYHSsz9e3cn5QSJx8WgduFb6O6fmj
+	 1zlLtNrHO6thmOc3QZsuAak9tSMjJLVAl1sBM2Xyu2TmmLjFipYaR0AFfY9StS9GTefrL
+	 Fkeif+CQ00Q4QutasomXXLn/PPAmadiwahou2eCvcl99Qt5DHt7Z4u54VW5uzGJPDb9sL
+	 1E4K7ENlVXyi5WSEkhvU2pyd8vRt6MnCuCML6d00HvYBHkUcyX4YVfStdEdy2WlpCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341584;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cdmGiugezg28NKorJs+SkGlEmhCqP5qGdSuFNatVGpg=;
-	b=xCFQBq5mty8wc/kM6csdSzeCMvwhdL0DFJ0UIqpbHu6zqJis2scgmEi2UdvZuqoXoNeJ
-	 3iff+4yanfgAKmtOXEh26PPOEpEGmyGl3q9mFI7iJGLbQSANbsaNyRaAnimA4m8kEX5aY
-	 f6Wd+exQcc2DxLNfLzSUvSvEqVI9rLTLk87ofvKzPtgAezOJ4IDOPS9F+B0BDj1bQgH4k
-	 N5hSIXFsJO//d6pFFn6SEw3a9pUFmidjjGWW/v2nH/dnqzqWmOD1FKZaRAlnQi/ju4BpR
-	 +/eQmgP15ku+CRmkg4hpOAqMEDDCWwnfZILMzlvsV3Kf4qVPtd80idmbINW5JLb8uXw==
+	bh=/6UGLtQquf7Wj9DreC20PuFLF45fLCj27jy5xdGM9OQ=;
+	b=Xhd00dnZ1VWpLmO84WUnsb4JbOHBL/KLmoKrQ705AibVsHETDE08crxaJ/SDZEa87Uuq
+	 iAVq/aN3KPwJkzyyEcwfXI1dRHVYn46xS112edfJXyPtCknUruRk6Cft9IsHv5yX1z2Sy
+	 AASIB7UGy4x9Rxor5N9M76R8Mdj2eXm2CVCCc2I1SAnxF6r8t0R+yLCowI6ZA8UtxhpU4
+	 BN+QoShrhQCJ0AdIXRdf2J+JGLHbeiYgY2/HvUBCNYf2TyKl3NEVwyLC1x38t/HGVtZeX
+	 HzwVvGDc40rxqnUJQc1zqBaICf89iLoxHKi6e4xsPL3Squm95UVWdo8EfdddngDp3tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9Xdku1h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lpd1lTKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6FD606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2EF9606A338
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9Xdku1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1B11F00936;
-	Tue, 15 Dec 2026 13:33:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lpd1lTKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047CE1F00936;
+	Tue, 15 Dec 2026 13:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797341581;
-	bh=cdmGiugezg28NKorJs+SkGlEmhCqP5qGdSuFNatVGpg=;
+	s=korg; t=1797341584;
+	bh=/6UGLtQquf7Wj9DreC20PuFLF45fLCj27jy5xdGM9OQ=;
 	h=Subject:To:Cc:From:Date;
-	b=h9Xdku1h7mMteGCs1qlO1J6c+Ga5SOnsITYSW7yrARou75LJ8nG4IsTf3kqCitFwT
-	 lygYtK50Zkm7TgBsu+D/Xs6g64BAWow17FXvMQ6jCBO20e0G2m0AIC4Uy8+s3X8DPH
-	 BzHJUh2TKRKutX95fkCypYEABm8nzJV/hzyhltqg=
-Subject: FAILED: patch "[PATCH] wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW" failed to apply to 6.6-stable tree
+	b=Lpd1lTKm34mJp+XSHvHM2ugf+rXuPw19sehDtkn7BLtzWP+idIT0i5HWgqIQaLGZB
+	 IQx4s1adc+c16FqKyHWRXld/olK5d5LW15+jTHI6ZRB6/HGcZBGF8Qeru7GPPUEqXX
+	 xiB7eFe+3GkYXU2bISOCzbT9C+2fvNuuJJkCbJvY=
+Subject: FAILED: patch "[PATCH] wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW" failed to apply to 6.1-stable tree
 To: emmanuel.grumbach@intel.com,miriam.rachel.korenblit@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:26:10 +0100
-Message-ID: <2026121510-sitter-impale-7f28@gregkh>
+Message-ID: <2026121510-semicolon-tyke-dfcb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b1d515352b88395fa7401468e1a60087d55359ff
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-sitter-impale-7f28@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-semicolon-tyke-dfcb@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
