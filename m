@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336531;
-	b=4tmEOhqC+sPEVmMmFTP7hiURdu4eeGqnWClI2VPURw0M7F7hg+vsfTiBYSHlLMzHcMPR
-	 wzZLrTuA2OtQLZzQ5XLwWnRS9jNh+Wi3SI7EquU7mMcPs5Qo/7Vocw7FtAjdDiqSpAiTb
-	 FCTN2ZP4bsAT9J5HYf53AvgW0yU2M2Jr7R4xnOevyz5jGcMmEiGT/e61X3tvXPvCjr+xr
-	 aFt9sK6FDKLxkgj1rxmRI/ciBoeX2PmwvJXGkzbk77qEgjWvLFHi1enBWNfDTEl1XUl2v
-	 2bRvi+Epgzk34vF6Ew49/hNHSaHUzF1H5lvtZW1nqG9BtPwxznTcQOKyIIT09ZJvJ3w==
+	t=1797336672;
+	b=hiRXpyT0prZb8cz7xZ1SbRiwIGB2BAZrJ792JfhS6Jm8r4hr+L7QeE4S+2UoC2ZhV2VC
+	 ooBjSbw+C/1MZ5meerhg5oput7BfOm5DNbC1rzLBSU8tsrPqk92o2A57taUECl7vVeLbx
+	 tjNDHqyTuWzADk84v5s1/xWHpDQl0opGg6OjHoYBXA/nG/gQMF4XBKzuAFKnNQtwvqaTb
+	 19tim/kODOU+zbeKmSzNFc/RiuBURwfQY0f6pyiWkH68tng0LvFkw0JozBUBvvcSeGnqp
+	 Vit9rM14COtDcLRZBKl7ChkRNIHvdrfeYjLDjFj2GTuwWRQDGgplOD1sDRqd13JdmoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-	b=Zf4iLsCXfwjCzm+ezXfDrtFeZ5s+AC9blJpu4Y7eWdGdi7pOzC9vJuj08BrUqDEVEjQw
-	 bW8j49SP1BF01jFb+47sk4ckYjLN8ov4MoGpARly/wJm9BhbwIOrSUOi3MXKbEyL0oizq
-	 d2+9mhPCTKb5a7/0tmLZuDZTvKJl5Tj95gGkl7r71oaKMqJnTjthsKAfC+uiCbED89VEF
-	 5Kri/3nvvrX6egNrBjUOYN7SKWYDXc21PA9obWuyHdLNIeTBMkPLLYASYLLG12Qlsz7+N
-	 BF431xTLYlgdRhFHmRxXOhdShnWefx5rLqPx2i/NLztXf9QuUr+FaYDVoYNd0SDVw3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336672;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WmCmJwQzYIng0WNvun60ISQDyeDMTXWH5nq+Vm/bed0=;
+	b=d4uOYeAL1ERaUJ0tBfCUheSIG+ZPg/KelTLNh+YsuCAb1I03YD9r05mFjrtfQdwhWckJ
+	 dBkk0Xrmy7+CGpYOQpjOfNHvVth2Hjajv0hDg6WcfKI6sk5OBRFzwjsuimjRGSoLU4vqK
+	 giOI0Ry1TL3bA/xoj8+sJ1tX/+50X77I8qcqEyd6lBBzknCxTQWYKq0EGEWSQJvtpUcQ7
+	 /WxyvAPCdA4wUdD3MeEckb3Itb69ZY/oLwFl21g9GhxJuZCJko/buYdf4K01sGlztny9D
+	 BVMHcFZj5kTdl3fwrowZCdY38O9XBkM6ZKuaJ2JYy6hkcFpozO58Tj3wAOmSvbN/0/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xca+j4ws;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5AC606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E5AC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C6C606A31D;
+	Tue, 15 Dec 2026 12:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI2RiDa3
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so560865e9.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:08:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336530; x=1797941330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-        b=YI2RiDa3WnsISrLpsQGx/fpOt/VaE+id4zKtSI3fPfCihQ9noV7rUDAtB+QrKvDyiU
-         fzKe5lCWThTNbUcmUoeZAovsDXdsAJIQXJJ/ExKAb1CDIW6iygD23Ln3H1vogv+sAYJF
-         GGTXh44VXYQcJrYnlBybhUyuhoEOwlqy8JOqUgRAXhT1xHHeFo9ZlYh/wFi+rnQuVdER
-         666VBymcSkiBazQruh68jjepdhz36MmkcrPlw9Ip71VWwIUMjNwNzEJ4eVaWu7mYhd+p
-         WR9RakCGw/3cVJnOv4u8TEK3giH/vb8e9Jkn/5r4iLec2AsbVerOYsmimwXiRRuxQEwa
-         sfFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336530; x=1797941330;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J6ded8Nq2GMWxbG4fHd7WiWYmh6oPW9Lh0Z6EHMv0Fg=;
-        b=gPvVaPL+9KBNxinPafxinY9GC2qUAJyOxopS30i32pylxxCo1JAfT8xIguRRIQwYjy
-         UydGmPHlKQoPPrq1VK7jE6GdslpB64497y48d7FsCjnDOvFjVelMf2QNxDHP7/p7BNAu
-         Z234DDYBfrMwZrcBukBceD0OO3MTV9hBl/VYlPAOUyZkymcpmjloPhqk0jk1ySHHNo6W
-         kGSs0Ml1A386tWHrB9odPvi7HY4WaCur3KHCEFHkDB5SopTzpfz0BEV3myWIcDGa96YD
-         bLKtjqLMudansXE52SpSuEquTQ9aTGz7QxJesiv07+ifCUVbcUZWDvTQYLWYx6IbmRzv
-         JSdw==
-X-Forwarded-Encrypted: i=1; AL+hErE9KDAIwHMwpaTkyLjQHQWrtiIwAv1b1fXHifhyclxzR8dY3QLhs6j0H2yFLo2XJ1bBAVP034M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYjhVBUVHXvIAaV71zxMXk8cOKH3+EbF63Rn21XEp9RNrFl8uB
-	5EYBxfqxqTvuhx1TvKDM5LSqfxCjWCtv7ObvIdCDktWTUFGT2XCfzQL0
-X-Gm-Gg: AZFdTZdp+ZJEPZXnhLFPlcjqQiKxS4EiJRrYQhsDqL/n+OD25Np42njAkeWRJRSrV2G
-	FhibLaVrJ6gCdejYKr7mprV9H7PNqySoycLCdR7ag1NybzfpXrLMXaAkSygAZBnEcIP1tc0upiN
-	F9CxtFj6eJGi5u/cwSMh0GghriBUgfEij9Q5DX5cZ+SqRWduRg5n03yBzh+rTh9WIjcuQnHI940
-	0DcgIBDWz/XpAnpUK5t+srhx9JBALxtobmAlvxgv+J8KvA/Ze1yKMlo7WMwsgy6ChU2urzvrLKi
-	4NjIoIywWYrCcLV5azcqG4AwpzUUArMEFkhpBnBy+FvSYR+vA5KgQvnlZXK7eu/+hKWesYUjpEu
-	q66uaoWnGDEFkhUMfhYvaJ4woDWfKwdYYDIj+MNoaLsFVKfRmJ13DBxfRpQljj+fxAxdJYmSXtg
-	7TPP0Vpi9o0D8S97OZVSdQrYYbFBz+WLElV9GDyEkEeLNkfZM2RWU4aqyE54J40T6igiTDzWOD7
-	sGrwnHLas90XYF9ro/qTKafI9AFG+fHySh4KUcCIVn6CZxzhbwp7/bWaMcU5WOWC/t5BhRE2atM
-	yfZSWXtl1yFhTQOMsuCQWjOBPBPNsz2K+haYuewijyvO0X9i4B4o9IzNrrulUkD0XnqKHyZy+VO
-	dvlU=
-X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr155671235e9.2.1797336529761;
-        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm59243655e9.1.2026.12.15.04.08.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 04:08:49 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: Sean Young <sean@mess.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: lirc: drop the lirc_dev reference in lirc_unregister()
-Date: Tue, 15 Dec 2026 15:08:45 +0300
-Message-ID: <20261215120845.56327-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xca+j4ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A251F00936;
+	Tue, 15 Dec 2026 12:11:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797336672;
+	bh=WmCmJwQzYIng0WNvun60ISQDyeDMTXWH5nq+Vm/bed0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Xca+j4wssWfWAdNDvuXkLc7MrwwNet2Eo+pPiJtoirCwdg7mkxYjyvBOUbkykBOFw
+	 /+plrIcU1mjYsnC0l8MIV+/Rp/QZwqUUWtJ4L+007VJqWLYL5A9XcnyPPCmYGtcHIU
+	 pszPEY1iEMvr77/IHWZBjN6VOrns5LYd0y2+0fcCpHd0ZQG1O1m00xaABgN2Pm5gDB
+	 NqROZVByCt5xrzpvU64LlNQpcLqE0DEYtQTPmuVMGxClsgBbEwLim7KDWM4HCG1cqd
+	 ZJd/IWm2A6QGzd++jugwRDWec+Q21lDzIbmPCbDpmxuJp3OazRMbCw+xFPadBZvdHC
+	 vMv44CAYdDtqw==
+Message-ID: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+Date: Tue, 15 Dec 2026 13:11:05 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,57 +51,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: Dev Jain <dev.jain@arm.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-lirc_register() initializes dev->lirc_dev and takes a reference on
-dev->dev, which is dropped by lirc_release_device(). However,
-lirc_unregister() calls cdev_device_del() without dropping the
-reference from device_initialize().
+On 12/15/26 11:07, Dev Jain wrote:
+> 
+> 
+> On 15/12/26 1:42 pm, Ryan Roberts wrote:
+>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>> level (block mapped).
+>>>
+>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>
+>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>> use flush_tlb_range() for all arches.
+>>
+>> I was the one who added the optimisation to the arm64 implementation. From the
+>> generic docs at Documentation/core-api/cachetlb.rst:
+>>
+>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>
+>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>         TLB...
+>>
+>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>> there previously because we dropped the PTL before flushing, so we have to use
+>> flush_tlb_range().
+>>
+>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>> I've misinterpreted the spec, then we should improve the spec and fix
+>> flush_tlb_page() to conform.
+> 
+> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
+> private-file mapping. A concurrent zap can come, then we write on this mapping,
+> CoW will install a PTE mapped page.
+> 
+> So we should use flush_tlb_range().
 
-This prevents both lirc_release_device() and rc_dev_release() from
-being called, leaking the rc_dev structure, raw event state, device
-names and the raw event thread's task_struct.
+That's not a scalable approach. What if we had PUD-sized folios, should we zap a
+PUD range?
 
-Restore the put_device() after cdev_device_del(), which was removed by
-commit 7e45d660e4d4. Open files keep the lirc device alive through the
-cdev, and lirc_open() holds a separate reference on dev->dev, so the
-device is not released prematurely.
+Simply because of a corner case scenario?
 
-I found the leak with kmemleak during repeated unbind/bind cycles of an
-RTL2832U USB stick (dvb_usb_rtl28xxu), using tests scripted with the
-help of Claude Code.
+There must be a better way ;)
 
-Tested on media-next with KASAN, kmemleak and kprobes. Before the
-fix, five unbind/bind cycles resulted in five calls to
-lirc_unregister() and rc_free_device(), but no calls to
-lirc_release_device(), rc_dev_release() or ir_raw_event_free().
-With the fix, all three release functions were called five times.
-
-Also tested unbinding with /dev/lirc0 held open and ir-ctl blocked
-in read(). The reader was woken with ENODEV, subsequent read() and
-ioctl() calls on the stale fd returned ENODEV, and the release
-occurred on close. No KASAN reports were observed.
-
-Fixes: 7e45d660e4d4 ("media: lirc: allow lirc device to be opened more than once")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
----
- drivers/media/rc/lirc_dev.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
-index f7b8f1f66d9b..34f0dfec2ae1 100644
---- a/drivers/media/rc/lirc_dev.c
-+++ b/drivers/media/rc/lirc_dev.c
-@@ -790,6 +790,7 @@ void lirc_unregister(struct rc_dev *dev)
- 
- 	cdev_device_del(&dev->lirc_cdev, &dev->lirc_dev);
- 	ida_free(&lirc_ida, MINOR(dev->lirc_dev.devt));
-+	put_device(&dev->lirc_dev);
- }
- 
- int __init lirc_dev_init(void)
 -- 
-2.56.0
+Cheers,
 
+David
