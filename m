@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339530;
-	b=Nywtl8Wxu/VxMJ+ffgstl+LYIEosszTHbwpHCygzjCyCCLJ1++elhasmHs2aXapMu332
-	 6etOm0p6OPAvrG+eFuwIuV/2GPynBcOnwxrl4ivk3XiHPPnQZF9LWQD/u8zasEx6+5Yh/
-	 QEqrNj3qs6jHM/F8qbIEXWaJtM3xVT0fehsjgpWBZOY3bWyPZUcg1cmItjNH2KTSz84KX
-	 Vh4CJywksXMhKYzcymdu7CIvQgnXhi9riNMS/It/dPEQ2PkJNxYb/WBXsZzYCANIS11FE
-	 Y+mI7VSrRweEu1uDnHLgeebgHsXAuHmmkkYPHfhfQjMQKnYtiXv9Yk7wDThaWgLsOBQ==
+	t=1797339534;
+	b=JlMygnfrvsdjngtkSwefnvxs1ArWMlVjDlNWUDsrmXbJhW0yhTUI//0tagAVGe4tdxKB
+	 k7bkVZxVx4s7Quen/Zybko6M0x7Ey4XHxmhtVkMRxbjEBJ9c7hq4oIylTS8pu/FwQWkMW
+	 eC6r15Flr69XxEAVjagyHeJuPdcOdJ80u3gAPmn5yWBd45T6k67bplEHQyHw5+lnd1zQk
+	 bi8jEbRuObvIJKvEQNqcktBVHxoTwlxWCauWNPTwV/U7HsJTbfRpGRWRaUvpC42+JS+EM
+	 7RzqITK5fHnCLIZUwduKgB6jGQcCqvy0Js94+tgO3D2jsYfvlJHPOFSEwOoAy29KIwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339534;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jfZJqj9atRdOsMGJng3ERL3ZoVUpvfEuLtrMMci5wE8=;
-	b=PjsEMV9aDvd7qKp/s00v1igOttan3HcRoQtH8i6In4q0fwm3TPKw9IPETnxnjW9xFDdB
-	 xprRfDW6hRcMm1lpnrEWNfwtfaz/lFKTFsubgEcJ7O5lPSdzg5LF5twEUtJoq9Z+Enelb
-	 CP768MNV3IVgcPbwkM+oY/Jz+9k8wbtbdXnzKu7K5CO+KWsAjBv0rBO5il4aTRH8LAewS
-	 /nAmZpRlFJjKO/dflXimJELAvo2R2OpZ49CTbIOwhT62gQGboejUW7HmjxF/HMziuRK9b
-	 9wddImWLy8BV1O8iG+oZEZZUO39CmsUprfUtdZUbJlo385sLIkKE9dOSqXm+MOk55sQ==
+	bh=xRmN3jjizJpU17ENQzFdkK9k1KtnwvDr/6L+mjY48fg=;
+	b=L98EeBPwSvZhfx8648UWP4KkSBSFsJregLckfNNbdawlH1l680CfL4U2CaNro96Fnx+f
+	 6Yd+y3X3BJYfiGnW723mUJKxidktf6gvNvXjVMPBLg8cnmpNbWz+o95V2cnWwj9LCccKn
+	 0vgAILO5QaZkEuhE5V4rrHUDweONfz8d38+D+lNrpcriUwb6DY8Lgtl5YjrNPGgmgyhCA
+	 9QUxuVJHDNolvzCiDESWOexdUDuQTJsuEDAO2nZU+8bMIjynWZx8o3mSnPlN882WpHBsY
+	 Fhtw9jKIB5uK3h4JOuDCvJVdrZt8TH5pPhqZ1zZcjMZj3nzqMoOjdAl3/cjQORgz1BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l0IT9oi6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gayUKIog;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C598606A32E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09ED1606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l0IT9oi6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAB541F01564;
-	Tue, 15 Dec 2026 12:58:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gayUKIog
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F157B1F01567;
+	Tue, 15 Dec 2026 12:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339530;
-	bh=jfZJqj9atRdOsMGJng3ERL3ZoVUpvfEuLtrMMci5wE8=;
+	s=korg; t=1797339533;
+	bh=xRmN3jjizJpU17ENQzFdkK9k1KtnwvDr/6L+mjY48fg=;
 	h=Subject:To:Cc:From:Date;
-	b=l0IT9oi661FSKtTvFCpSDlz7Kr+dlXJyLMvgrfjrpFvpR99zXio6u8coOkSgLc+aH
-	 Zg4XvaAbPaLoWuh1sGbKuXliWn+18t/uSu+Sph5HgdQk1Wf7TSAS3vVXtaKFz2jBZB
-	 WZqQmEdt1+LPSKxqEzkB4Zoo0XSz1fktOUHNJbu8=
-Subject: FAILED: patch "[PATCH] ext4: return an error when a journal block is not mapped" failed to apply to 6.18-stable tree
+	b=gayUKIogQDuORZ34pWzf2nm+HBzrV/XXmDl4KQCWx2thHQ5YV+2vZYO/XyWGBT71Y
+	 kzg2AZlDnLFhbUSEDGbbV8Ql9X7/bH3b0RqIhraXG2FxfST7vunThB4S9q2KCtSskj
+	 R2S24Cx30QJ1jmxnsJg8JjXsQvRIeUte2rKOGYzc=
+Subject: FAILED: patch "[PATCH] ext4: return an error when a journal block is not mapped" failed to apply to 6.1-stable tree
 To: kmehltretter@gmail.com,jack@suse.cz,tytso@mit.edu,yi.zhang@huawei.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:43:21 +0100
-Message-ID: <2026121521-pulsate-unreached-34fb@gregkh>
+Date: Tue, 15 Dec 2026 13:43:22 +0100
+Message-ID: <2026121522-qualify-rejoicing-c2d3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2cfcd9fa8734c1c526de8a17bda00db0a454e276
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121521-pulsate-unreached-34fb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-qualify-rejoicing-c2d3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
