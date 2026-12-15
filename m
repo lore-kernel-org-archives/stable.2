@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339561;
-	b=hbU/+EuHsQ9rzKi90TLs0rXr//P82XEZ+mGmEVfiLZC1mhrK6+aDzIpy8J3yONGiajfg
-	 Fo0/5u8byzqdHfhsQoNbAXf+jff5TanNkuiJrj1pNgKkh0MYBSNkX3upkNZluu6v3CeX1
-	 XtJeYNnyDvPQlDd5NwClZmyK4zLE8aTdeDnx/2nKyt/WAOrxAXphCgxEaa9DqONc5nOwy
-	 +EjX4JAMDtKzZXeqPuTL02dCmE0Khn5e0frY3ZULaXiB+kpnrDLyAGom06jBNikUOKM8S
-	 yva3wFKd5E1Tz89KS2EQNGBGLHcHewlZBs06JWQDMxuHgVWUeq41mCT/kHonsal5sSg==
+	t=1797339565;
+	b=1WtE4qnBquUGV5bduDxqkTXv/VN8hofNQkuye8GOK63I/w/w2cO5Pnyzl7ce8zSRxSl2
+	 rTok1Gor7/2Y7Q+m0IkZ836nDaw1tKLxaUEJ4JUxgvyoj72WKcKrxohyOmvjU7hd/0Vib
+	 EAilsY4HyeEJp5Y8ARADbPtXVQyL7c66BZtJ5ixZ/v/gdn7ZHTHIM8Mt+Bw44Ap2YO7Ei
+	 S/x8CPL5hPypzpkc6me+LcjexbNUzA6OJFpUSjhUoIi03vA7ug86dXdoptz3pOYGCECtd
+	 rNgGNyx72cIQB4veN8WpmWUe1PxuvK5IAL0AgPlrfi0ZrNLjPetCfdm271sDFbpk6XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339565;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EsWw/ovO6ofGSRSUUT5bTht/7xgIbVM1ENCyRmtYDCM=;
-	b=LvDKpZ0QGzLhK02YEMLN3Zob24hSyn9zuScjLhv2yNbMNVzB9YRtQNR3EDt/3rA9bq2G
-	 8icU1Brafc7YtAIckb5S8el4YpbrLM0sjraj/nVrTJmI+RxwGrWBxMtmzR0j3xCge/3bx
-	 4dfU6DVzmtbDh5S/HKQDW45Q0jV9zdO9nVexFMRbyvQRRjfIpUjgqbNdIuzawfzLC9XlO
-	 fvmIhI8khBHyLG/PEGB6Z3j83DFBf6XSkHNXSvv5WSe3LPcFFXFburtV7kj1gx5qy065M
-	 Ob+mo1rg2Or+ky6+QQRz0Skwcc3Z1F49AgbTtLw+5Rk6OgBzt8xaKVulrG5Uzo+RhMg==
+	bh=QjnS5QaDY9k74MTGWbi5Og2nHHU7KuvfHd9yWp8rj2E=;
+	b=SgYhRKg5jDJD0XAJgwR2k4eNez9nJUPLQ6JIKXws0gpfpHM7jcbumrZKRGM9FXTt2aJ8
+	 Nu51AwPgU1Kqk3mM/RrYBPq43GruNz5iXpcTXZG/qNC5EWOc90caRiHriktAsoE0rgX1M
+	 MMx7nZn/O4ge3BRjN03yHPKDYPMpy9r4n01E5CI/SQH3dHS3Qb+70ieea/dmuKP/Pgnun
+	 IsR30AIa90A+5V4pooYyxYbXis2rjc999LwhXNhrbMScATLW7pgEAJlNoXb7KOjVwYrh3
+	 h+82aXzeywJP5byPEhm2Aw8kRo7fSAHfy3msJMZTYGA/GT1TlS/vvHRaeFxG2eHHQ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bxL1CakZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DZFp9LRl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC64E606A32E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F3606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bxL1CakZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A7F1F00936;
-	Tue, 15 Dec 2026 12:59:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DZFp9LRl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39B561F00936;
+	Tue, 15 Dec 2026 12:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339561;
-	bh=EsWw/ovO6ofGSRSUUT5bTht/7xgIbVM1ENCyRmtYDCM=;
+	s=korg; t=1797339564;
+	bh=QjnS5QaDY9k74MTGWbi5Og2nHHU7KuvfHd9yWp8rj2E=;
 	h=Subject:To:Cc:From:Date;
-	b=bxL1CakZ3cHi+WJW440yYJqiAT3NT1PRYFxdr4ajgF8E+dpnaAUM+TuTy15obR/Oj
-	 82cxHf256Wn9eqdK7TdSaqClFZ8xJZyN04zUwj+xDJxep8pq4ay/nt05+B/xxs4iON
-	 gl/vD7t+q2gqEs8L33KD8g639j4oNarhnJxd7Vak=
-Subject: FAILED: patch "[PATCH] ext4: fix WARNING in ext4_journalled_invalidate_folio" failed to apply to 6.1-stable tree
+	b=DZFp9LRlbcHmJVPoEJdgX6UDj717kplbj0z+J+SwaGz31OC9i6plOUb8nMtFFrhQ0
+	 Szzh+Sqk1nYiq77txrx4Bzx7zWb9DbEualmVgF0EUlRrjkIUo05/aWnRsC+YH/Lwx5
+	 0qIFy3qMn2oMCPTIbhLQpIC13zBpNLhQ20k3WsoM=
+Subject: FAILED: patch "[PATCH] ext4: fix WARNING in ext4_journalled_invalidate_folio" failed to apply to 6.6-stable tree
 To: 1289151713@qq.com,farhad.alemi@berkeley.edu,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 13:44:45 +0100
-Message-ID: <2026121545-heading-overtly-f194@gregkh>
+Message-ID: <2026121545-falcon-pampered-8037@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 263f338d312a7a57ce50591142e743e5782c628f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-heading-overtly-f194@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-falcon-pampered-8037@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
