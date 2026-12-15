@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340935;
-	b=y+xfSgl9mC1dnR5d8gc1+RxpgMUVSh8syBc+rzUkLEXNB18nJ2nRcWIi8qqaPDqrzSVu
-	 12KltdqoiePgNPUeEh3ScOxbEYk3J61kgmU7Oc8PKqzmJ5/wLYf9fSNB95/ot3xvUTDJE
-	 7PM+YqkeeGDULMp5Ar1ndtHoYF6vJPv3vZaYEEqP4tZZ96gh/O4gQmHpWXiaWwbstbx89
-	 mmHg9vxuNwvS4uTeGQihShTFUa9Uh/11XzCtYRJN+jO2XWNzQMTKbAIxAHyCUPHgMEMww
-	 ts0NrGZwfm6yQYd72/Jg6YrI73tZqd+oxJ6KAdwBDfGC7gtmWKSsrwJmay+s8Gf8NWg==
+	t=1797340938;
+	b=a9XNg7tOUCx/dMXFvuaWZ5rGqwL9QaWm8MoHCWbPFl1UqnOgGbL78+WoFAlMQUAcq1IJ
+	 99mbhJhx7UZ3LUr0mbws5ds7zXVQDKdBoBEt7Lmf+gA/JsN3lcA0xG7BT23jfggMyYNd9
+	 QsyaaygsM6atZUlGI5Z1SWMGLix5qCvvYYbKdHmYGP95brmLTiiBky53oVJsDYFSGYMMH
+	 XUksiblCeaBCpFSc2W6FTy7LZDxXxx7NiA8QYX7p+KQHAwlpvl2S8AonIXQXMgGtT2szp
+	 KhN7EDTRXim31aL0kiMBu2EQ8+btM1lFhjmZN0MCmr4UekUIGPKa8Z3y78UL47UrJqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340938;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=t+8ZKEfvXnrHpeiwuO1jgXKvhjcCTmP0K9Ul+t/xrW0=;
-	b=Ikq+HVXr5pZpoVBHmjnaZMQBudIyIBW36UYbrFxcScfZkSh3LEHTWL0LVYc9I2CXH3/7
-	 eukbn9oXCYVugU1mv9s+/VEljJoDMkRUbfeDO2WMj38fv7Q7/z7XOU63BSSRi7112ZHj+
-	 A4og1C+bm/WgbTa2xuEkn32HX78ZO7TK4A5lO3YcrT1z2a6hQ22HGBs+Qukho3FhwE2wq
-	 bVWT4DMNiFmT/KMDysoVbjWHtnxjwe6cx1UgTUeHxMN3M/+aL9I514tXDkNO08t5VBaUF
-	 HAPt866UIgJlP7nzP+ZokZjtwMxpFVIu54cY63rlGZf5zG8lL3svQbWOn3FmwDmCiQg==
+	bh=/4q2eO/IQa2NteGtbejx9JVrR0Fz/BO03fMeWgZviYk=;
+	b=0rGOeVq80oUcUa4U//ZmgF+PGCyHYNaE8p7KGi/pPltuSTbpJrfECNrSlBu0xT/ah36Z
+	 jYnNYuGyIkdbQDG4enDpnxOHlv0MQGtNK7jGqZK0S6BAjugGUt9w8d0cEYC1kwZXGstX8
+	 7osDQGmTA3SVh0sgpAUsClHFX2KTkXsx+bsjt5lYNVp2qFgJkLuDbMX3CV8JJzQwkd3EP
+	 c9YuRXkmDB99gObqNi3FFPXDwGqmEHg3Zc0dCjp/CdqOHa7QfMbXUeZXoGkj7UTcDiBdY
+	 IFcAsUVi3UBo+Y9H+4iSV/FOG+VDHwIw2rk5NyTkUB/2g+KqN/2m/XO5WTPacDryJsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OlF4xtk1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFy9R0qm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D1A606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC45606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OlF4xtk1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6631F00936;
-	Tue, 15 Dec 2026 13:22:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tFy9R0qm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726441F00936;
+	Tue, 15 Dec 2026 13:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340935;
-	bh=t+8ZKEfvXnrHpeiwuO1jgXKvhjcCTmP0K9Ul+t/xrW0=;
+	s=korg; t=1797340938;
+	bh=/4q2eO/IQa2NteGtbejx9JVrR0Fz/BO03fMeWgZviYk=;
 	h=Subject:To:Cc:From:Date;
-	b=OlF4xtk1zU3+0Ee6e9bNjGpUvFNUGrep08bR1ptuRSD5h6q+vS9sYUZ1SArrdkww5
-	 hj1wdclwt4me+JAzS7wDbl01CegTSm7Cmd/gtwlsBKX/8aAQyzfivXkjN5yYXanFv1
-	 jCYaozQc8YWECPegSSICjs1qMEeLWstQidoKr6i8=
-Subject: FAILED: patch "[PATCH] can: bcm: use a private mutex instead of lock_sock()" failed to apply to 6.1-stable tree
+	b=tFy9R0qmsRuxy07OxtUufGkApTWKeNNs4znZILse08CpXJPgTfilnlsMfbHXVAGts
+	 IXoCto0+6ICcrTOfQGBWM74noJWflNzIVtj+nYmtrZ1HPLLrVTt+3RLkMAh5/e205Z
+	 Htd9rzxDyOzNrW7UExI9T/BqCiVqZxcV5POnq9Sg=
+Subject: FAILED: patch "[PATCH] can: bcm: use a private mutex instead of lock_sock()" failed to apply to 6.6-stable tree
 To: socketcan@hartkopp.net,mkl@pengutronix.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:15:32 +0100
-Message-ID: <2026121532-moneyless-portly-5319@gregkh>
+Message-ID: <2026121532-amusable-hurray-941f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x bcea265a4c045c9119e5623d0959b27bb2a74340
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-moneyless-portly-5319@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-amusable-hurray-941f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
