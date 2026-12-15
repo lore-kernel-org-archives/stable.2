@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346946;
-	b=l6FnUebIJoQcBep+vPr1csbTCfyAARaWqcxpo0BKcy3H3KPIHoaQjpeYy7mS+G8YKhqF
-	 oSMKLVumuARa4cQAz2/zwsjlzawEaPcBJ1JAwxUmuxzaWI625iekIEKt6wpwNBeZoVhqu
-	 H9a+YQUEsjO89hrAyea2JluyFmD/RzbYUqpDzLC+ckj8/Yhq/CdF+UpHJRhNFBt5yk0Hm
-	 ulNo79naENn/CqO8RSOXINfUhdqZZS2icQtPer3P2ztzqoG2DDlnWMviOp3+Fql/qV/x5
-	 ngdzXPmgGRuWlb49g3Lw6f8KaVsAlNgQNRlGk3kSIf1lBoLWvdlUJi8n2YoQXE5AqDg==
+	t=1797346999;
+	b=Uq5l1TORZaPShXRvgQndrEGdtmysQ4Prz76af9FLF27mL6S9TdoEAbph4U7c4yXG2irE
+	 J6P0YxyOmONfu09RAfwUWH0U5MHaw+kAU+tgYeDj4DA2LI3q2AbbjSxBQLAnljZn1OBkl
+	 TQRpDjoGVh9uphkXBg7mgXlbID4lfkUCcz+HNcaHMFt2XlSPtkDzB5ztW7cqrCDnznYcK
+	 nSqIlOp/1rYWTy8wQBHPKP7APFLCiA0WD6anWvJSJ01E0HygqnbgJn55HuXmfgZmD6jZv
+	 imk5PgSDrInFoW+rPTxeHq06AJgkBhgaXOLJjCDOJPMgK4vQDpRVBirka0JsBioltug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346999;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lc8DM16uIPgHyMI7gqsz54Evj6JA6pv2bB0qM6oXhJ0=;
-	b=dTWTVkkSkahMVIh63jpwBsjAvL+DGCnpmsK3hhnRkhxNqWRr7l8/XJxm5+OOvP/pySqD
-	 5LYeOdLEEY77rCpcYUrKuP7GMXllJfoIZ5mB/l2DiDqB601NUWkJzLSRFmH3jaxX5f0bs
-	 oR+C4jo9dG14Uq1ASgQFm9gXwfEfaalo4SdlML0PKJtzLTPzwiUTZnER/Kh6OUs2YksNO
-	 39GiJo79eMRi/34IFPDMAqpTJj3hUoCYQ3XRagC4wO83xn6OYKQ7rbYyKIY0tqf5Lpv5w
-	 en1x1Wq5FqarRt702NiiQ5X4VB8bnMCDBaU5WsCtn984TI22lTSqftywmFI5pEee/IQ==
+	bh=HNFk3JcW6LYCLP27S9ff32nxEO6d9WxbGi7DcsMCULw=;
+	b=mm4E8154606K2eUlWSrUcFsGLQyyZIA76nVr06eZyjeBFbP1ykLQ3K/etOODtJIKZC3l
+	 PZislx/gXepitM/DFDTKg7knOh+NwLhBOkYj61UjJ/qiRLGAHChxrTtDDrrRoSZY0MyPx
+	 B7z7RXBdFwUb11vjEVjYuY0XYgIs2BInKaRngUHtSFUdAZLfUjrvFSZ9fMB39Z7AVXxp2
+	 ZMRkk1wlG2W0qntkQL7nNbhSANQEyzhNqXYEacYPWmlkbH4sdk3XyAC7uUP+mE6DTHran
+	 KBlOJ1Rs0bYiJ97HEyZUJQ0vnapZi7bktp5enjw2k0i1GqX8c+aAw/TTrU/dgkmHpVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNaMQfxz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDnLi9vp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E8A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B493606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNaMQfxz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92FAE1F00936;
-	Tue, 15 Dec 2026 15:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDnLi9vp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4670E1F01566;
+	Tue, 15 Dec 2026 15:03:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346946;
-	bh=lc8DM16uIPgHyMI7gqsz54Evj6JA6pv2bB0qM6oXhJ0=;
+	s=k20260515; t=1797346999;
+	bh=HNFk3JcW6LYCLP27S9ff32nxEO6d9WxbGi7DcsMCULw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jNaMQfxzi5Kk6vmRAPX4TlcGzd7C+XkJ5tebLplNER9a9WfP3baM1tRFA0qA2dQXx
-	 Egq34eq7E6r5dOQjCJI/FjfaQ1VpfzDZh6MIIQCde1YwTT4r4OUZIYirFyNxdek9Yy
-	 Fu0z56u8THHBuL9NbFZvKQG1o4k5tPeNMfm0QeBDfM8oA6dnR1atltq54ND/xyynLx
-	 Rqb2FhU0prCgGbdioY9XTWPH2pi3t5xrFH+le4jHX8774KVTuVTdp7E1vCV+Vc/mOh
-	 0ZIeUzYwooToWKCk+OJro5FFv2a8PSpD3JWPkTcz3+5DYQsAJ2kRuOgHJARGCskFEB
-	 M7c8Ni9DEPPgw==
+	b=hDnLi9vpBcW0BpSjaq1FZKa8LNNkETO4pAfJYMoJp/c+/g02zG1mbElzVdyyyrAG3
+	 zC8INzplm1RgMFaIMDdzkaqT3NUYxCkyyrgvDuljLn5weGDpPatRLRleK8lA9VWxdE
+	 nOmWRFVIxrjZO28XxMx5cRoliGzm8fh8I6mFCtiiJo4BwqAI/Qw6vx/2odn+9PyZzQ
+	 lSYzFOarEdA5YzMSLmX6ImbEze7PC3kI0muV9ThJHO6Bb7Tmz7oIoj0S2HkSh9oyts
+	 9xVoXXe+DtEANYDG4vznumqBOpdacH2VrkkPaS1rUqBPXE91r5Ns/C9FjhEvuDJZ8x
+	 0zFc65IbfC+qQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Lukas Czerner <lukas@czerner.cz>,
+Cc: Zhang Yi <yi.zhang@huawei.com>,
+	syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>,
+	Jan Kara <jack@suse.cz>,
+	syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com,
 	Theodore Ts'o <tytso@mit.edu>,
 	stable@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] ext4: free fast commit replay state on failed mounts
-Date: Tue, 15 Dec 2026 10:02:24 -0500
-Message-ID: <20261215150144.3445494-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] ext4: fix extent status cache clearing when truncating inline data
+Date: Tue, 15 Dec 2026 10:03:17 -0500
+Message-ID: <20261215150236.3426510-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121541-groom-turbofan-0b99@gregkh>
-References: <2026121541-groom-turbofan-0b99@gregkh>
+In-Reply-To: <2026121529-uncouple-wife-1cd7@gregkh>
+References: <2026121529-uncouple-wife-1cd7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,63 +65,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lukas Czerner <lukas@czerner.cz>
+From: Zhang Yi <yi.zhang@huawei.com>
 
-[ Upstream commit f62b22b69aefa031ab65b46794a64e448edaa9ae ]
+[ Upstream commit d5fd7d0564d800d42302c6750b74b78f655fe81d ]
 
-ext4_fc_replay_cleanup() is only ever called on the success path of
-__ext4_fill_super(). Fast commit replay runs from jbd2_journal_load(),
-so a mount that fails after that point leaks the fc_regions and
-fc_modified_inodes allocated during replay.
+ext4_inline_data_truncate() clears the whole extent status tree of the
+inode when it truncates the inline data, with
 
-Call ext4_fc_replay_cleanup() from the failed_mount3a error path, which
-every failure after jbd2_journal_load() goes through. Do it after
-draining deferred EA inode iputs, so evictions still run with
-EXT4_FC_REPLAY set. On paths where no replay happened both are NULL so
-this would be a no-op.
+	ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
 
-Failures after the success path ext4_fc_replay_cleanup() call fall
-through failed_mount3a as well, so set both pointers to NULL after
-freeing them to avoid a double free.
+It does that when the inode still carries inline data while the
+EXT4_STATE_MAY_INLINE_DATA state bit is already cleared.  This is the
+case once an inline-to-extent conversion has been initiated, which is
+triggered by a delalloc buffered write larger than the inline space in
+ext4_da_convert_inline_data_to_extent().
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Signed-off-by: Lukas Czerner <lukas@czerner.cz>
-Link: https://patch.msgid.link/20261024104407.1037354-1-lukas@czerner.cz
+The clear is meant to drop stale extent status entries of such an inode
+to prevent stale extents and stale reserved space after the conversion,
+but the range is too wide.  It also drops the entries of the blocks
+below the new end of file, that is the blocks that stay in the file.
+
+When writeback of these blocks starts later, the lookup of such a block
+misses the extent status tree, falls back to the extent tree and caches
+a hole entry for it.  Those blocks then have dirty, mapped and delayed
+buffers together with a hole extent status entry.  This is an
+unexpected inconsistency.
+
+This problem has been hidden so far because we allocate blocks and new
+extents for them during writeback.  But once '244392197bb9 ("ext4: skip
+block allocation for holes in the data submission path")' is merged
+during the iomap conversion, the writeback behavior will be normalized,
+and it will no longer allocate blocks for holes, thus exposing this
+problem.
+
+Therefore, restrict the range to the blocks that are actually truncated
+away, and pass EXT_MAX_BLOCKS minus lblk as the length.
+
+Reported-by: syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>
+Closes: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
+Fixes: 0add491df4e5 ("ext4: remove extent cache entries when truncating inline data")
+Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reported-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
+Tested-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-ext4/20261009103033.2920530-9-yi.zhang@huaweicloud.com/
+Link: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
+Link: https://patch.msgid.link/20261030021338.1768292-3-yi.zhang@huaweicloud.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
-[ sashal: Adjusted context at failed_mount3a because deferred EA inode cleanup is absent. ]
+[ sashal: Inlined the missing EXT4_B_TO_LBLK() calculation within the existing ext4_es_remove_extent() retry and error-handling logic. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/fast_commit.c | 2 ++
- fs/ext4/super.c       | 1 +
- 2 files changed, 3 insertions(+)
+ fs/ext4/inline.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index a6e86835c906a..f2d0a96c15db4 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2034,7 +2034,9 @@ void ext4_fc_replay_cleanup(struct super_block *sb)
- 
- 	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
- 	kfree(sbi->s_fc_replay_state.fc_regions);
-+	sbi->s_fc_replay_state.fc_regions = NULL;
- 	kfree(sbi->s_fc_replay_state.fc_modified_inodes);
-+	sbi->s_fc_replay_state.fc_modified_inodes = NULL;
- }
- 
- static bool ext4_fc_value_len_isvalid(struct ext4_sb_info *sbi,
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index def6baeb6506e..357ada2de1faa 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5716,6 +5716,7 @@ failed_mount8: __maybe_unused
- 		ext4_journal_destroy(sbi, sbi->s_journal);
- 	}
- failed_mount3a:
-+	ext4_fc_replay_cleanup(sb);
- 	ext4_es_unregister_shrinker(sbi);
- 	ext4_es_destroy_stats(sbi);
- failed_mount3:
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index 26b22235c44c9..8ce9387802527 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -2038,8 +2038,12 @@ int ext4_inline_data_truncate(struct inode *inode, int *has_inline)
+ 		 * behind stale delayed allocated extent entries
+ 		 */
+ 		if (!ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
++			ext4_lblk_t lblk = round_up(i_size, i_blocksize(inode))
++					   >> inode->i_blkbits;
++
+ retry:
+-			err = ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
++			err = ext4_es_remove_extent(inode, lblk,
++						    EXT_MAX_BLOCKS - lblk);
+ 			if (err == -ENOMEM) {
+ 				memalloc_retry_wait(GFP_ATOMIC);
+ 				goto retry;
 -- 
 2.53.0
 
