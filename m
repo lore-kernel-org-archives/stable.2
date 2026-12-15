@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343777;
-	b=hlhJswZV1wvibRByrNfgALPf3gXp4yJmAc2wsdTF4TKVvz/O8heL9bDCS8pkGFNZBmq9
-	 5mOeGKWQvKQX8eNUYW++SOaHDfQa8hn6eGW6iNr49SrRbDQzu1h+Vl74mCiYkwF1EZfyU
-	 GiktdI3RrZn+ryDqiP7IiUEir/e74XKBYz3CP/OkrB3UqQyyPVKdPfjrl6khBPDgGZusK
-	 v4NB/yeCWVOmyt5OOx8Hb/gBMi+4iKArmMT1qmpioIF4SZmoUtt5VzmjpR/rl18+aJfsI
-	 g9mzcdzq0krxlhnvO1pYO4pxuimK1STPTa0O+9HwBVyOarmQLboHr1f0ilBSmw50xWw==
+	t=1797343779;
+	b=oeyLasEtS0SaVKfax+U1FMYWQX/2qoAEQVtSfityLXmrObGnFGekRmDVbY1YaLLoMUcI
+	 kqGKBNRf2gPOt5sVgbkqInghX7WxSQGI+bn9AEoePbItPTZC51mwrslnVjJoz1nKrZGQ2
+	 KjlYJitsUl0ZsSl80499Xf33HSjHekOI7biOlmtBDBf9+W/GhkK9ZUPWyE59V+KM66Xet
+	 7bNWhwVCnGZcEMcmsuunnV6o61CZeZSx1zhfNQ2mGSdYEBZ3RUV2xkTJIrZbklKrV3BbW
+	 9DxX4TuZOydDVGYxwqYzgLVmLcRWow7jKkvgTVt7fD938kKRT1rPQFqAMLMUlH6mqVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343779;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aOCNghelG1Z/m64euoMRFt7KtfuzGBQ7zuLl9Rte19E=;
-	b=iRwToPh2xEchjbEdfFbzaZbQ0fizCjawXyfSOwbR36NIEf8LSxCINqTBNmAGNaObcLOg
-	 fWDxvqs7Ls7KCmDE8IkKyk3gNCvgWzBIC4EaDOZnu+XMBFW2kbW0bDPp3EDBLHjg1JOd4
-	 +SJKuVELp3q1zyY6oVURYCQc0xNDbRSev9/bpqvAzjiFCz3TizPoRqivhR8Kv9lZuoKle
-	 yqnQofXOi42j7+QDD5rbfSpcgGrmRZZUeCk+y6M6gmMb/h52d5IsrApXBgtn2Y4rV5e7n
-	 5YlNWN48/s0EgeGv23DMUba5hCBliq0JLZRbyFDFKDeY7OlemEb203PanI5OK64qPfQ==
+	bh=9oXQtCqXGS1hi12hvIQwKzJ6jMapk7tV5kw19f/VKGQ=;
+	b=HDUHUewqLQGYt+xrtkTPN1GkuEaQvG7RBXDKpvmXw4Ogpp0IUAGM0I5t1Ri16Av2u0Rl
+	 6rhzTm1AGNw9khvCLbIETxs7SIyBxi0DGybEWsyygR3YAdNrsYXEdhKq0DzyErEVBctWn
+	 IrRGkDkZz0sRCrvYt8FIpjNLqRSLCEhyFe/dEpvxc34rC53a0uivYcf6F26x9Z6gApa6D
+	 saMP1FxQ03yXIxESnIikH2k4RmKWZqjSe7CucPSbYXRl4dTQAigKM7UNfxDw0P2FNGETm
+	 5CCovchzctg/oTz1BN6MY7g7cMVaZghbRrFn+BQSt16dPiDSktcsuXXR4L0c6U2bQ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls6RZZiC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4h0vMD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC201606A32F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC55E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls6RZZiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C77E1F00936;
-	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4h0vMD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DAF71F00936;
+	Tue, 15 Dec 2026 14:09:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343776;
-	bh=aOCNghelG1Z/m64euoMRFt7KtfuzGBQ7zuLl9Rte19E=;
+	s=korg; t=1797343779;
+	bh=9oXQtCqXGS1hi12hvIQwKzJ6jMapk7tV5kw19f/VKGQ=;
 	h=Subject:To:Cc:From:Date;
-	b=ls6RZZiCZZjPXkJlf4/rz63G+cfC5aEt8r/ZKWa72SEzdjUoD7xFS+C+9LNAygoDc
-	 tuBEQ3U+ferLvoyPo17KFy/z/beRvgmOuNG9A1gjQSFW+r/dAKj+kjfXX23AFEQ4Fo
-	 3rOuEbi96ILu2wZVMoz8uEgYem7f/Wsv/dmTDfFY=
-Subject: FAILED: patch "[PATCH] gpio: wm831x: Fix firmware node reference count underflow" failed to apply to 6.12-stable tree
+	b=J4h0vMD8adcvOrxYVCq+I8G+LNJP0+U0k7mf8mXjJDkR/OCGT2ohlANNR4XUFU9Ty
+	 kSap6fihEfTmVPfuGyh33UFAxd22EOwpjg+9+HmasXB5eYlkfZzPhxWSULMoU63Gvb
+	 zfGOJImEGN2opMGvIVYqOL8/Q6cXhCqn64CUb3ts=
+Subject: FAILED: patch "[PATCH] gpio: wm831x: Fix firmware node reference count underflow" failed to apply to 6.6-stable tree
 To: dmitry.torokhov@gmail.com,andriy.shevchenko@linux.intel.com,bartosz.golaszewski@oss.qualcomm.com,ckeepax@opensource.cirrus.com,tzungbi@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:04:37 +0100
-Message-ID: <2026121537-bakery-sibling-146d@gregkh>
+Date: Tue, 15 Dec 2026 15:04:38 +0100
+Message-ID: <2026121538-pregame-greedily-43c6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6c1b116560b1173598d32418526df872fc77c861
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121537-bakery-sibling-146d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121538-pregame-greedily-43c6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
