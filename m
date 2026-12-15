@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342262;
-	b=K2g2Rhv9GQ8baYRiA1v8pSIK/P16saBJBnoPFbZ7UdpoZZkdxpH4DdKa+zKhNI9BsxkV
-	 NPffvy48M/4im0t8lVj2Buyo3r+HgY7FW/H2amLc5SoMmtkl8uwcuPqOhdQgtsZiuTgN4
-	 MIOzKSm2CJKSwNwULgJKVx6oiooSXQ1lXM9MS7JZ4cZwbxVC39Y0ooB7wfXyReZcE93Ix
-	 yeMZ5RGf3V9soZqiVRRA1q5iBXBQbIBk5jJMrsCzoE8bNp/hUu1Um3RMngz/sehfXU3cr
-	 RyHuwoUg6eEmNXCF33nmEp6zPNKHVqQ9F6U8NUE7lbEuM3MDJq04JRScztaLlWA03/Q==
+	t=1797342265;
+	b=5Tjp/cPmSl5yc8I7kWW4IPgeA/LykoFP6r1dXD0HeagaAaTSCUY/DYLJ2LSwRDLF6fan
+	 Dh1aDd8wUZO7qsYHsLnwYpi7K1jI9RLPZwS3UE4B8rqWAbY38WkJnEmorg53LoYYED+lX
+	 tk9gHINWae0sJoahrGirxZhISlD0mnouy5U1qgjJOYJBBrAtd1tM09wOnGnhFc7AslKsu
+	 nh1qE66sWF3AUUJf+YC9eFAb2+ABdjY4HR+y8WgdELjfWU2XaIuNOyjZMROJJrrXuzz04
+	 SkuSJG2VG6yGF2XnaBPF+2Hmtl2U8HOsEpeiQr3oY4au1vlQDPpVLg7ql+5d8Ipkbcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342265;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fnX4xg9LgG9VT8rjeJik+LN5eHNLNwC/e9YAjT9aZYw=;
-	b=v37EB/zNTHNttaXRy7VnTiqyQKHa7f36vx7mhWi9msFgxCcTjx7w7YFSldAdzl1mytLE
-	 o71hsGx0vtJ7bQGVpqBwTH3A4KRPElKiAAL84p5A09IG5pYUfoQRhvXRUCvbD01Luxv+c
-	 MUt8T1sgJq2sE2w43sZBi+3SFfZHIkRMeZEaVNsBq3LAqJvfvIGICeDAePgXhgDPUQXlN
-	 +qdNSf46xdvHMG662llRgQ15ZAX8KieHBDRT7HnfJJ5dUNNp6JKENtU6d+gYXBt/hOP74
-	 Xn/2qZh6BZeDF+mpFe0jzLv5NdAXMWXDArNTL9YMGa4JTjC83BX6UDvUZ6Hzbm1exbA==
+	bh=uhsHD/WXO67XuhPUx/hlvUISe4rKItAgEGbRwwM8yqI=;
+	b=b5NViZgTA6HN9sExJafGaHgyqURGKajAFUQLnK4ATQtLK63LvC7LwExuEO4Ls8uJ6Jd6
+	 tK8Juko8yJ+oIRUC5pm9OuFMZK0spiePPw5t+y/c4C08QrYftXoMByj2ULJpKIOPOerlP
+	 iyDiVbip3w55L/n1rh2UeHidCkiNtBzORn4E6ua/yMckd8g77jNRSUp4YxgslE6o6qhax
+	 VY+6sTOCvSUZ3JPjNS1DJzqzNf+RMHLBdDMG+ZH4IqqX6Vr0kZbElpAwhH7tirL5RaEHh
+	 OQ9aXVlVzks42yarhs4/IRnbCNiGo/waOw72UPV9dG9r0zbDy76DI26T0gaUt+4YC6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4q1pMyp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jw6esb+H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A459606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BBC606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4q1pMyp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2581F00936;
-	Tue, 15 Dec 2026 13:44:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jw6esb+H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7747B1F01564;
+	Tue, 15 Dec 2026 13:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342262;
-	bh=fnX4xg9LgG9VT8rjeJik+LN5eHNLNwC/e9YAjT9aZYw=;
+	s=korg; t=1797342265;
+	bh=uhsHD/WXO67XuhPUx/hlvUISe4rKItAgEGbRwwM8yqI=;
 	h=Subject:To:Cc:From:Date;
-	b=W4q1pMypmWwjfWZ8G/PSyQqZ9YeL5duSxNQK0vFVJij0fGVwi3sqbmOw0DGp4eb8O
-	 OhFb152tDgrcwpHS3F4pF3qgDeJWUfbeZu6tpn7Mm+tpPeGivwzyxCoQ8OyiYuXtKy
-	 axMdv7BS58sl8dEM2aUOhTnbAHcV7UlKI76cGawg=
-Subject: FAILED: patch "[PATCH] tee: shm: sync DMA memory for the device before it is lent" failed to apply to 6.18-stable tree
-To: tyler.baker@oss.qualcomm.com,jens.wiklander@oss.qualcomm.com,sumit.garg@oss.qualcomm.com
+	b=Jw6esb+HE2CDRKREOJX3CGx+KGlPoSOofoFGmPS7YcqAcLVO8030e0PgBbDyoTeaY
+	 AVV6s4/r3herkgj7XuiQ3tY3JEKfDl+4DtxVjz+Oa0SFG1OoIfgHjDmhjlwXJyUTsv
+	 8JR+UAIuqtG6BB4AzRtkwiL3b77sAUpmh85H8hRk=
+Subject: FAILED: patch "[PATCH] tee: shm: don't warn on an oversized page array in" failed to apply to 6.18-stable tree
+To: g.osokin@auroraos.dev,jens.wiklander@oss.qualcomm.com,sumit.garg@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:40:13 +0100
-Message-ID: <2026121513-gullible-crane-7f86@gregkh>
+Date: Tue, 15 Dec 2026 14:40:19 +0100
+Message-ID: <2026121519-scabby-celibacy-f904@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 6a03553ffeb58e618b8938b11f59b8c8729f278c
+git cherry-pick -x e4284bb8eb05d78cd1d79f618bd4c931d9ad33d5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121513-gullible-crane-7f86@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121519-scabby-celibacy-f904@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,45 +79,41 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 6a03553ffeb58e618b8938b11f59b8c8729f278c Mon Sep 17 00:00:00 2001
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Date: Fri, 13 Nov 2026 08:22:46 -0500
-Subject: [PATCH] tee: shm: sync DMA memory for the device before it is lent
+From e4284bb8eb05d78cd1d79f618bd4c931d9ad33d5 Mon Sep 17 00:00:00 2001
+From: Georgiy Osokin <g.osokin@auroraos.dev>
+Date: Sat, 24 Oct 2026 00:02:38 +0300
+Subject: [PATCH] tee: shm: don't warn on an oversized page array in
+ register_shm_helper()
 
-tee_shm_alloc_dma_mem() returns dma_alloc_pages() memory without the
-dma_sync_single_for_device() that the DMA API requires before a device
-uses it. dma_alloc_pages() zeroes the pages through the cacheable
-linear map, so the zeroes can still be dirty in the cache when the
-optee protected memory pool lends the pages and a Secure Data Path TA
-writes them through its secure mapping. A later eviction of those
-lines overwrites the TA's data.
+register_shm_helper() sizes shm->pages from the length passed to
+TEE_IOC_SHM_REGISTER and allocates it with kzalloc_objs(). A length above
+2 GiB makes the array larger than the page allocator can serve in one
+block (MAX_PAGE_ORDER), so it trips its order warning; on a panic_on_warn
+kernel that is a panic.
 
-On an Eliza EVK with OP-TEE as the FF-A SPMC, a TA decrypts into a
-protected buffer, a read of all RAM through /proc/kcore evicts the
-lines, and the TA's digest of the buffer no longer matches:
+The size comes from userspace and the request fails with -ENOMEM anyway,
+so pass __GFP_NOWARN. kvzalloc_objs() would not help since kvmalloc
+warns above INT_MAX as well.
 
-  frame 0: 0e534d8c..., reference d98ddba1...
-
-Sync the allocation for the device before returning it.
-
-Fixes: ab09dd6d9201 ("tee: add tee_shm_alloc_dma_mem()")
+Fixes: 033ddf12bcf5 ("tee: add register user memory")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Cc: lvc-project@linuxtesting.org
+Signed-off-by: Georgiy Osokin <g.osokin@auroraos.dev>
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 
 diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
-index daa4af1e089e..73f977e25e71 100644
+index daa4af1e089e..eecf9f6fdb3f 100644
 --- a/drivers/tee/tee_shm.c
 +++ b/drivers/tee/tee_shm.c
-@@ -297,6 +297,9 @@ struct tee_shm *tee_shm_alloc_dma_mem(struct tee_context *ctx,
- 	if (!page)
- 		goto err_put_teedev;
+@@ -442,7 +442,8 @@ register_shm_helper(struct tee_context *ctx, struct iov_iter *iter, u32 flags,
+ 		goto err_free_shm;
+ 	}
  
-+	dma_sync_single_for_device(&teedev->dev, dma_addr,
-+				   page_count * PAGE_SIZE, DMA_BIDIRECTIONAL);
-+
- 	dma_mem = kzalloc_obj(*dma_mem);
- 	if (!dma_mem)
- 		goto err_free_pages;
+-	shm->pages = kzalloc_objs(*shm->pages, num_pages);
++	shm->pages = kzalloc_objs(*shm->pages, num_pages,
++				  GFP_KERNEL | __GFP_NOWARN);
+ 	if (!shm->pages) {
+ 		ret = ERR_PTR(-ENOMEM);
+ 		goto err_free_shm;
 
