@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350565;
-	b=nPq3LkcKFxtYnouVxYwqvcjF9zafT+Epkdz/J8dBFTr882o0o9Hh3pQDYr7olGhJTjys
-	 Vvj8yu+z/WFnTPuf5ct4vqZKnstm3D9+cso2YR651XbKFCvbv8JIK8aq92FcoBnEy/TU8
-	 YkjISS30+zpLYc/l1z+5BfSm9m4EICZyZINDMl6Uihv4M7Q1bpmwuwLgS83dUKDZD7bXl
-	 tNF6liQTN9gowvFIXFvc7juPb4XlZGfBkI4bpxPD8zQFMedsmzAZAyDsk9+yE8vQqHRqg
-	 woNx7Fo5Blsh9K5kFASUtdQgBCZtnMSHdofchh1vvB2wqOul2W+b9mcDqqjU5fG7ouQ==
+	t=1797350568;
+	b=G73vnKwLUD/Wk6W4FZ+JJJ/EVMoi40CfvoCrF5l0PXqKz3IegfzCrjrMgfg9eyhb52Z1
+	 9xQtbBvGOxLEWIu+gMLw4RDK9z3wSaxXK/IZS/+Gh1NC6bRZdHd0Wu+Iuqvu2yR/BsrsZ
+	 0s+QEhsxLpr4lilfvxn8htgEGk9Gr4u1GcavrnpXvCWTgk5AdnAGZItnx5jdL+NAFonim
+	 lCX7lyPXlKoZyP0Rj6V2wzUCHdJEwp2pgr+NI6eL9MDyP5fPP64r/JyYE9N5tfPoCA/Pf
+	 q41ecaVvFs0zwzjKIqNribXzEnLgLBvqWw5Xvhy7FZowo+VS6IPrJE1ywHegScjjemw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350568;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qXjuHNaQU0h+cOtv0Eo+i/a1TuY+VNAFsOtHY91O/qo=;
-	b=rMRmBTEA5BIcQQtInLrG9JdW5qCfX6MrNDDHB61CCWvX1NOwvadhO8sJO2u41fLiX8zb
-	 +5ySL/ki9jVXcw+myxuBIFqfmiJ4E/L20Z//oDyyvI1iHf5dIt0YkcT0Yde7hOLiaa+9j
-	 Ju4yVdS8BJe8AEUt4XM2Q7/nNb+jb5S2+WTvCloujVScbPGpQ0/J0XkmMbY2z8+UK335E
-	 SVFX5Ha6f+WhhUyc0/O/8NUBbyYwMTpORUM1+wIzicaywRquU9U9EQiCzLsF+pIC6Vfq3
-	 VvR9NtkSiOltf0/Uqgj/bKUeAKFbnVPKcFHmV1e+CSuvFRBuOole3sypS5bfrDrRp3w==
+	bh=L5PbGHNWQ20fOoqmEcsVLuw8oTS5t2Lrf+4mRTjE3FU=;
+	b=hRKZ9LNxK1lgthwFYAj9APfLLhBd/I8jtfbTXYAgej5B3MAvFLeBtppfCqe7g8NDNob/
+	 IJh3bBgCtSpJ3/12VhOsEksWpqtDPB9WD0NqbgZ8kJ8T0Zhj0A93G0rtE3oDSwhMeNJVm
+	 n5CycXZgt8DlOwtisy5mYYwSnAiWouxZuy5hEAw06sLHxStsg6TgAxmn4m6DgjqUHekLf
+	 aobUDS6qY3JpIOADMQ1boHp7zPr1chn0MgrNCXkUeOFr9XBSEkxutgEam8TCE8oxgVScx
+	 d4j6zOQMCcHsCF9lYbt9Dn6UpqQxS6n1ThXNgCDREjO7zmKVMGR1LS/jbc2ZQKHNsxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E0mfz9l5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn0FYBIr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81337606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E38606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E0mfz9l5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5BD91F01565;
-	Tue, 15 Dec 2026 16:02:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn0FYBIr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D3A1F00936;
+	Tue, 15 Dec 2026 16:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350565;
-	bh=qXjuHNaQU0h+cOtv0Eo+i/a1TuY+VNAFsOtHY91O/qo=;
+	s=korg; t=1797350568;
+	bh=L5PbGHNWQ20fOoqmEcsVLuw8oTS5t2Lrf+4mRTjE3FU=;
 	h=Subject:To:Cc:From:Date;
-	b=E0mfz9l5D/zcHzSM93LRiKHfMwqeCch62wmZSaNARUfejIBym5a1f5hWXAne8Vt5t
-	 IxRg6Y0t7nngaBnrf+yB21AAMrhNIhT+a/GQX59xW/81Q/cKQKUL0TuWarsRi+ojtv
-	 6elU59IpTW7em6I+EZ3mAk81irsIHHhXjoBpkuRw=
-Subject: FAILED: patch "[PATCH] fuse: fix readdir cache size overflow on 32-bit" failed to apply to 6.6-stable tree
+	b=Sn0FYBIrLrfsk0I2x4CEzgPnkpvh6Bsmh1CnTzfOMuChOlgzr6KziGiu+G+Rn3qkC
+	 G11aOweI4gvnBhyFFGw5m0ZP1J/spVK0rr1HyzFJBtUIiuxYW0N9D6ylrbGs/D4/DK
+	 DYds4Kt2OoEVn/WIVpMhBXtHtlsocPp4/8MzuPtc=
+Subject: FAILED: patch "[PATCH] fuse: fix readdir cache size overflow on 32-bit" failed to apply to 6.18-stable tree
 To: mszeredi@redhat.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:49:46 +0100
-Message-ID: <2026121546-narrow-oil-c7b0@gregkh>
+Message-ID: <2026121546-nutshell-bagginess-f09f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0c3202996b79d2c9fa55e95cc821cee1b37df3df
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121546-narrow-oil-c7b0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121546-nutshell-bagginess-f09f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
