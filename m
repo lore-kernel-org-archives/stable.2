@@ -1,120 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341482;
-	b=SyQLah8pHXAnWMXok7yMcJh4QZCqxsHI8qbVjfmsjwGpF6oo1xFWxwxsUeNvSP+a7MAP
-	 J0LKzUpImnhPMWLAO7BcLyfM6z+iCMvM4MZkbwGMq0hbcH1mWOrwAiopX3vj7RUqO9OYG
-	 6R7EPn0gEW/PKQVK5CP/2ApLvhusgJlQsYAbgKM5TgaBs5yA5uRYZdRJ0NcrDQjy51AGj
-	 BL0jPAASpd18urSl44Jd8agv+Ek42NDuR5yebEz/dUQpip9fVTC5FZAKzeGeNKy0V85G/
-	 Zfzx20DJM5Hbg2zs3+gsQ3MvasL9oRs86O2xYYYBIH16xrh/qBroL4mfcA76b3D8vWw==
+	t=1797341576;
+	b=a0nxmhFR191FYDhY3TKtf0x5OYS1p1G3F406TI7L1M2oitq9TSODjq+wZav3lDqnhb2l
+	 +7WxQgfOWM9yw++bIgA5BLXTFtAi9FVW8puza4Bhb2ycmfvuRM8VGy2tM0K2Bf2ctAaTo
+	 Kn8zTaMdRnilzumQUIxEx2+hC9XPIqn4g6sRXZ7lfYbsj0Jx4FdJ3ef89ARSPZDDRwyXf
+	 AFY07iZaId3/xLw+JxUprloJBMu4+BOLd8pPGdhjq8Wx39Cht//o/Dbr34cRpqU5KegU1
+	 p536iasQmwgkbitPrrDd3LhTMJSbz/xRIPfzJCo33ddvAh9X/PD42z+avBXVqpsUlXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341482;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JLLdMMMPkkaiQQnuT3MFut1vXEyiHubr77MsmV52kjQ=;
-	b=4y5pjQbCznDek2dS5Eafr+yTqrBHC1jgvugaICQ4aPHCHJKyu6kBt7Z7w4LmU7tHoM6/
-	 YU/nDHmtn4MGxyOVBrSjcbXGnSK1UlBZPCNjii26QE1nS91RftXHA9GUDeqoBqTGcgQZq
-	 8vLAXgLrUseflpng4zKijMeIrZ64MAa52EPqhUWSH+fi39De49BFlRqUjI3E/si/Q4ZUr
-	 7EqT7+YBOwWXACNHwIuKFv9Mhauko5i/MZsHByFPZNinIknlseLHr42zjnOO94mfG6HZ5
-	 l7AEmZZC6Uv64EMQ4LwzHQ8hsFkMgBgw4PSB+7j9ZUto5pRN67lt+VBxZiERoBybsvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341576;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JsoPV2SQ8lXxNA5yzsY48xrzHuqnUEgu8L2yFOrt/Eo=;
+	b=RlDe5sAW/4xrx2j/LopkijvSCvFnPMg/X6HgDQ/hFqtNbEOup9zrR5KR816LUrO+5/Uz
+	 DTuKYKO8U6y0sS2NHhv/ToJyeUykJryj2aoiKFk7GXC+xY4OMBUhr7ayQcm4jRDt+0JP+
+	 KPvkLO2aCG5cfDF5Y/aKl17oZ5bwKe9zMQfMa9+9vPSiBR0Kif3wdmqodx89BGAicGSGZ
+	 iXxoGMM3IP75xvXAEwcNqjGNxcKp08MQsTzwzbIQ40LXUHXGCkpmUIYUVnGPYOhsaXuvB
+	 QfmL2UyNPkK9AExr6rqve1fwDSVHChLPeY8cN9UEkTGXBvrmrlTMtC4PzWfQ9VSkecg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YcvasTho;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HWceWdvk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FA9QBQrf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB9D606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB9D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DAF606A322
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YcvasTho;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HWceWdvk
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1ZVL1263478
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:31:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JLLdMMMPkkaiQQnuT3MFut1vXEyiHubr77MsmV52kjQ=; b=YcvasThoMSOsDafR
-	3TMDsZg21+PdJycFM2zpn9cFxKfghyXyFeCwccDDb1qoRMtqm7eoCFzZPxYtLnHA
-	5GFTAKczKU1ZC2D9TBa3Lq0o6ziFFtU+VFdreV37kMzihN3WJdH7szlVoaWQEguy
-	u7V9dcPlUAOtuS0n7v3fnTI7vfSw7ANe1xn2hlx5Oq/8QNpFAI1WOPW1c+pMo5FC
-	g05PiN7mn1aPwYOsiWFz0VXUUplOvu/YCCANov2z+F9pt091xYXi/H0PXqzqyYpj
-	ngPqHdl7ohqygpmS9u+YFGco/GwEP6aHDY3dK9iKzh/qgU0CdsW5FXew7V/GXk2j
-	lbp0+g==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf319a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:31:21 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7db29d66e9eso112524137.3
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 05:31:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797341480; x=1797946280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JLLdMMMPkkaiQQnuT3MFut1vXEyiHubr77MsmV52kjQ=;
-        b=HWceWdvkeZAJlhcCi1p26/lt5k5X4VrAmbWNHDiG7GWOCrcWtrTXP/bxaVg/qoj6Q8
-         6QhtWU+FyddFKBKCbsDuszI7qePmsypqkUJ41sZL3f/QataNWCwWjrvZHZFJAPrBMjtd
-         BhMav/DTfS09o7m9LL8es4PV+IECWlToMCizPINlXBMVdUXXLPt3Z/fC6Tp1oz3VMkbm
-         q5CFp6b3LKJnkaeFWzNX807IWTfiBMCs+L0T0WVQgQ7Tl0IhY4HJSSGoGBlI+3uiOc8T
-         R7BJBhyIdAMiAAj1tHzw50eQpSGtToa9m7v8K2uoAXo0z0WcEjyazdjFtJuMszAL6eXF
-         gz7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341480; x=1797946280;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JLLdMMMPkkaiQQnuT3MFut1vXEyiHubr77MsmV52kjQ=;
-        b=OHAyiYj3XG8WRK7BkB/EcAqM2kOKeQbaKZzomXyTPFbGdWoA1f3Y17GIU9vWV1OBws
-         RKk8Grwips0Xzi4hvlCEtXbgVBW2NdNKCiHi3mJfyfAKQGOrUklOmvr6qvxZXa7yqrtK
-         7VCx9DR+rl8nBaqubWc5D+WSNSiCzretH8O3TYBbYOgbtkK/5JSxL0UhdljDaGj8l7VW
-         B1th4EOv3z60yrPNTZkCKF6zbXW/fVvMyEQ7O4kuYIvZqBYsAkIDft535++tvNjxO+i3
-         dzMqKKhZixK8/tsJkOKUoIA2ufKGlHigqYcIqzZD0lRFx9vA5tE31TwWv+lrfICe7Vk6
-         nieg==
-X-Forwarded-Encrypted: i=1; AL+hErGkEcWa8jDr9JJi3qaavFJvvb2pUW+MVvp8+o08wBHun7wYl5y/X0lFnPQfIDxblzNJZEOLcvQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9s1bxhoiZFB08p5kTUaMbyBdN5fNGazOUxrO+n0+aNtGwblNX
-	49NtJdv3+uVrBX2GnPjdoKy3BdW+3cbKAfP8qmLeAksgNycVp2RTdfX/2TPMJ5CA2SqFvTrTmkX
-	mHIx6tzKkfBAMTyCQp1H2wjVis3sOWg2Kg8lywhk7qW0M4gY1TT5VyOCPhpCspioKwZU=
-X-Gm-Gg: AZFdTZep1dUSurq4EeN/m555DeCW4tMU8Ei2n3/8G60+WyMI6YhwWbCHrLPuhngvrtO
-	IZu1D/wa2Z9TnK/7O02zRcbr1yYRJLY4Tyw6iSOmIjD/DQ7XVYS8MYHcKK7Uiz9Z6NfRKej2u3u
-	cG4tZ3PmMqexuP0VEgZ+2uz6sYOAoM2YKKWYQ30TOJsg5FlJLmrorVxWKbKePbNubL0/Ap/r5d+
-	8YdOvUN1kM62UoS90S2SfbCTb/9p7+vxMPRnXdg06/Nly8v2OEXGpjBOXabyN9hktr1u58RqTFn
-	oCIB2xyOglUfsh5tMkaqpkz8zjFyiK6iiwTsGWxWjWQocZ2oNqBQw3MGSPp1dVcWPEUb6lXVmJd
-	fjOlvH+QcprMaQzZWy+Sw5As5w+NyZFpEtzX9rlNPnigaagxDO4hXYb93vwGhQCJ9nbr5WczsZ5
-	nXRnz2Po9vtlTR4CpORjJESYpfsCgxTgH9WVMWu4V4CIKiOXG2ygm3ebaLudSOHj+lvCUmxiF6
-X-Received: by 2002:a05:6102:a1d6:10b0:7db:c2bf:368d with SMTP id ada2fe7eead31-7dbc2bf3c61mr259164137.6.1797341480154;
-        Tue, 15 Dec 2026 05:31:20 -0800 (PST)
-X-Received: by 2002:a05:6102:a1d6:10b0:7db:c2bf:368d with SMTP id ada2fe7eead31-7dbc2bf3c61mr259128137.6.1797341479636;
-        Tue, 15 Dec 2026 05:31:19 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm80829625e9.8.2026.12.15.05.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:31:18 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Guo Zihao <guozh23@xiaopeng.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Andreas Larsson <andreas@gaisler.com>, linux-gpio@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] gpio: grgpio: compare the irqmap size with the number of entries used
-Date: Tue, 15 Dec 2026 14:31:16 +0100
-Message-ID: <179734147408.45380.16209080109841402552.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215121136.1731486-1-guozh23@xiaopeng.com>
-References: <20261214082312.3537528-1-guozh23@xiaopeng.com> <20261215121136.1731486-1-guozh23@xiaopeng.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FA9QBQrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5EF1F01567;
+	Tue, 15 Dec 2026 13:32:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797341576;
+	bh=JsoPV2SQ8lXxNA5yzsY48xrzHuqnUEgu8L2yFOrt/Eo=;
+	h=Subject:To:Cc:From:Date;
+	b=FA9QBQrfC7X1JxSuCAJZLn0oEIm8FX6qgSwoHYNS1QxeKCvO1kjSg4Z6VALYn14nv
+	 cbU1uS9JB+gPySD2peIXroelcya1rDWBSuYIbzyn2pVRRzQ/3txSuqx9zmACSmTdKS
+	 K392PUpffYLyP5huNmHxKXrkfoWKLYpGhzaCDcz0=
+Subject: FAILED: patch "[PATCH] can: netlink: fix static FD-NON-ISO mode validation" failed to apply to 6.18-stable tree
+To: zhuling0805@qq.com,mkl@pengutronix.de,socketcan@hartkopp.net
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 14:25:22 +0100
+Message-ID: <2026121522-chunk-flavored-2037@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,55 +51,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b214129 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=flARMFLHyp-X8DGL:21 a=xqWC_Br6kY4A:10
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=FHB-i-210PcLyM8bCx8A:9 a=QEXdDO2ut3YA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-GUID: rDtqm6efX9FZaK5qt_heHXY2SjSR8Enr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX5kzVODbzrtsN
- RnUb4rxTlfi+zgEdj10Y7OcMq/Uvcuhewn+IsfDKh/0X7j4xZU9hRdl9s4jhSD4DACmzMt3j/NI
- LuQaOTf8mKR6+BBD7k0hRHVoJ6fX6b70E56ZYK61+C070KqYxzcUhMOyXy3tUGi5Obbm8qPNDQ3
- wwloiAa1+X7WST+4S8Xo20L8csge1AFMqjbUUqL+kXIP55JCYfilIIwlyCjz6lBeMrzJkwqmP/b
- h1prX5iMIvl24OdUgUSjXRkwU4PGuJ/O57x4A8CPQwyC8ryxrbCZbev/c1Vyx9ivgeAYUuf2IZQ
- lsJgWS2VxXkLW/JyOLL4FTj8uUuPAlMmizuAMYujaFWnmAPK64YUOsOKJpqahOXv/7kogBnPs8Z
- EYcy/kLO9Naw0ZMt/2FK7fV8OCYCt5d6copknRRt+42kEKcKXkm3burfoUxIOkYt5TKBO3/kPJ/
- Gsmj/CiNNpoEszdxzWQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX27IqhgWL7Kl/
- en5Jm4kWwbUGh2WsaQF9OZ85VREkoSYux6LlXCAbgDz/nY+Ap0bpMoqGgnuhbwKloopjBTAWIJD
- nd39ibyMqo9u+nk1ypCgoCva4S5+I2E=
-X-Proofpoint-ORIG-GUID: rDtqm6efX9FZaK5qt_heHXY2SjSR8Enr
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150053
 
 
-On Tue, 15 Dec 2026 20:11:35 +0800, Guo Zihao wrote:
-> grgpio_probe() reads the irqmap property and checks its length against the
-> lines of the chip:
-> 
-> 	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
-> 	if (irqmap) {
-> 		if (size < gc->ngpio) {
-> 
-> [...]
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Applied, thanks!
+To reproduce the conflict and resubmit, you may use the following commands:
 
-[1/2] gpio: grgpio: compare the irqmap size with the number of entries used
-      https://git.kernel.org/brgl/c/1538059fcfef8b81de9595a6171172b83b818ffa
-[2/2] gpio: grgpio: reject irqmap values outside the uirqs array
-      https://git.kernel.org/brgl/c/d001dd2545e790e3c193cd96899c611b7ac3ed53
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 36da93199869c9a04091f2000efa24d5fa18aff8
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-chunk-flavored-2037@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 36da93199869c9a04091f2000efa24d5fa18aff8 Mon Sep 17 00:00:00 2001
+From: Zhu Ling <zhuling0805@qq.com>
+Date: Fri, 20 Nov 2026 12:29:02 +0100
+Subject: [PATCH] can: netlink: fix static FD-NON-ISO mode validation
+
+Controllers with a static CAN_CTRLMODE_FD_NON_ISO mode (M_CAN v3.0.x and
+v3.1.x, PEAK pcan_usb_fd with firmware < 2.x) do not require the
+'fd-non-iso' option to be provided when CAN FD is not switched on by the
+IFLA_CAN_CTRLMODE request.
+
+Since commit 6742ca18cb41 ("can: netlink: add userland error messages")
+ctrlstatic_missing is calculated before this exception is applied to
+ctrlstatic, which is not evaluated afterwards. As a result every
+IFLA_CAN_CTRLMODE request on such controllers that does not contain
+'fd-non-iso on' is rejected with -EOPNOTSUPP and "missing required
+FD-NON-ISO static control mode", e.g. 'fd off', 'loopback on' or
+'one-shot on', regardless of the current CAN FD state.
+
+Apply the exception to ctrlstatic_missing instead.
+
+The exception must only relax the requirement to *provide* the static
+FD-NON-ISO mode. It must not allow to *switch off* a static mode: before
+the above mentioned commit a request like 'fd-non-iso off' passed the
+check and removed the static CAN_CTRLMODE_FD_NON_ISO bit from
+priv->ctrlmode. As can_get_static_ctrlmode() derives the static modes
+from priv->ctrlmode, this information was lost permanently. Therefore
+reject any request that explicitly switches off a static control mode
+with a dedicated error message. With this check in place a static mode
+can never be cleared by the 'priv->ctrlmode &= ~cm->mask' operation as
+every static bit in cm->mask is also set in maskedflags.
+
+The request is rejected independent of the resulting CAN FD state, as
+accepting it while CAN FD is switched off would remove the static mode
+from priv->ctrlmode as well.
+
+Older kernels without the above mentioned commit do not need this fix.
+They can lose the static FD-NON-ISO mode by an explicit 'fd-non-iso off'
+too, but this only changes the reported control mode while the hardware
+keeps using non-ISO CAN FD.
+
+[Hartkopp: reject switching off static control modes instead of restoring
+ them, extend the commit message (Sashiko review)]
+
+Fixes: 6742ca18cb41 ("can: netlink: add userland error messages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Link: https://lore.kernel.org/all/tencent_3A964832542399A780E646D6A6246335C409@qq.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261115095746.709371-1-mkl%40pengutronix.de
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-8-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+
+diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
+index 081dfddda000..521e2496e2cc 100644
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -330,9 +330,17 @@ static int can_ctrlmode_changelink(struct net_device *dev,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	/* static control modes can not be switched off */
++	if (deactivated & ctrlstatic) {
++		NL_SET_ERR_MSG_FMT(extack,
++				   "static control mode %s can not be switched off",
++				   can_get_ctrlmode_str(deactivated & ctrlstatic));
++		return -EOPNOTSUPP;
++	}
++
+ 	/* do not check for static fd-non-iso if 'fd' is disabled */
+ 	if (!(maskedflags & CAN_CTRLMODE_FD))
+-		ctrlstatic &= ~CAN_CTRLMODE_FD_NON_ISO;
++		ctrlstatic_missing &= ~CAN_CTRLMODE_FD_NON_ISO;
+ 
+ 	if (ctrlstatic_missing) {
+ 		NL_SET_ERR_MSG_FMT(extack,
+
