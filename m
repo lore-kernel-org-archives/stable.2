@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350473;
-	b=gg1VUfWyBTObkXs0eIs99iZVcADgG5eFmEv7vGhm//W/3w81Ihxb8439Kmhqzb6oZxJq
-	 LIqCzg08473lxBKfsa8sWzZpb2eCcd3+XYyHNsfq5nw9vgFGLJETD9f13mjx929bCi2Co
-	 ahEDn/4qLLcdmzo6+nbNmoIc5J2g5L2oLLX87dhnzcsrG/kD0uz3bZiUCPKX/pnGAgeew
-	 i/CYC2JS6p4qdl6qSOD1p1m0Gp9p8jh0hoPlstHrg1qjzo4uyQOtPjl8iCQm+/ET4yiHp
-	 krgfrDw2oIba8WrmsjN8OhIuazK6uR1DUf4BVZyiULXVLI3n/JaaVOKfy19zHMGbqzw==
+	t=1797350476;
+	b=OohPEP6dib+JLaZ/QssV1mYKe4P6H2BfMErNCq0cCwYZjnT8suvcx1Q11kw2DnFClPi5
+	 jRcVKIHtrTqtKu0oLuoggRO3wbjqre6UPmAlefgcXueyLeVUiYUAxz/CtjzTLUqAvv/uP
+	 yMNd/xx480mxLmZMfMGgR2GG9yK3yV3fRzO55h7d07j7WUoSYCq1bgXwmZsDav/ZZz11N
+	 7tHvVscTd+Dt/6upvzTLIAe/c5aUSd6r9+z/UitlX1oyFbAj3IIUUbBiI1Ga9j6jVzNY5
+	 4Dgym8Mc+pjcxI6fgHT1aJ6w+EOO+kGD8AqLuo3yH03eeHbRqBF5AWosCquDZ9mSvVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350476;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pQQaKojLASCbhRoc/h1GLhTk4gfxvsSn9ktKP4AgZVY=;
-	b=Crz4/sROiykwkO84zo8VxXmxsoDsxxdw9fDLuZ2fgWm5eCPkxC9yXp5wWXB4ImI7mGZG
-	 9Xtbl3ycCE99ZgomsckOW27RWmJ5e4JSciqmxeRogFcpTDIOLVW0JTdGqpF/edti0Wxwp
-	 /7+jHzMWlD9jcOLpQ6fNVK9a2CP5NdfzRvZ1y25UPDHZcvFOUf/ZZPpokAiXNzKr5t1QO
-	 UnZDNTgMa7WAmuqvUqnU6RlnwwxZSdG59WKa6HxSzoKeVA40YYy8bRT4RrgBkctYN8RCV
-	 U7ZthAexr1T58wmiv0EsgYRdprvUZ/SgcDt+mNDz0xtioro1MJYIRdjN3am09vTWhGQ==
+	bh=H35RdI4JKZLpRFJej4ZCen4r3UdZHROzAl5+B5Ffo+A=;
+	b=dBFM/Avh91OQCAGlWOBnh0jS8VTDMHfUOJI02Gc9Ja/e5um3VWgncNtg0++qW86MLdbd
+	 4B9W2CTfSYlaygy/n9HaMUTROMiH+jpVTUdYRJrL/rO9Wx8/ZhsVmZ2HvKhUPn20H5t/7
+	 ekJ5m8uHPX42iUM+tksKSBYl45FMVrk9xfN/aXzqsWHPMx8BdfsFrBvkGv3RhBZEtRJvU
+	 KVD8KFIMNAj1pEZLGw1sIyuocaMzqqp1ouIMs70ITQndecj/VKAHNw53/UE2khY5mGjsX
+	 9dN0GDFZDkeRDaX3YkXYT0L9RlHofOnamL2mLTsyeTGi9BKlIaw67+F4jTg2NXC7u/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aw7uiSeV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0FWC1ofr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131BD606A338
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07912606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aw7uiSeV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E83E1F01565;
-	Tue, 15 Dec 2026 16:01:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0FWC1ofr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441BF1F01565;
+	Tue, 15 Dec 2026 16:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350472;
-	bh=pQQaKojLASCbhRoc/h1GLhTk4gfxvsSn9ktKP4AgZVY=;
+	s=korg; t=1797350475;
+	bh=H35RdI4JKZLpRFJej4ZCen4r3UdZHROzAl5+B5Ffo+A=;
 	h=Subject:To:Cc:From:Date;
-	b=aw7uiSeVNVj2SDmN+K/paUA+pZJ9Pw9UkvvSiAHd/eGzpAZqDHHy84sHJQNklIMP5
-	 /yoaNo1X9RxSbG2VYmawRdiPIAxBQxYNraH2RDLgvA19ePdl2PEvx1hTm6trVfUWCJ
-	 du2Ol1T2Daof+UJ8KNWtzlZt4AFSfWlLRkgYgUJ4=
-Subject: FAILED: patch "[PATCH] phy: rockchip: inno-hdmi: Fix potential stale clock provider" failed to apply to 6.12-stable tree
+	b=0FWC1ofrSwIHlVKBb1uutY/3ypQHV1LW8CBlKBFCjYfCDFn7pzBHH5zZzJE/Zv6B+
+	 Nmpps6wvtl7oG41+PnkkRm+6i5w3fqnZMDUjm6MaaEIR+V17f8L1AmbE+oLdGS6dZL
+	 oEBu52tCuEeO9jUT4Si7KcuWl+GXzAwXRjLDEREw=
+Subject: FAILED: patch "[PATCH] phy: rockchip: inno-hdmi: Fix potential stale clock provider" failed to apply to 6.1-stable tree
 To: liguangshuo@mail.sdu.edu.cn,heiko@sntech.de,vkoul@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:44:21 +0100
-Message-ID: <2026121521-calibrate-discharge-442c@gregkh>
+Date: Tue, 15 Dec 2026 16:44:22 +0100
+Message-ID: <2026121522-monologue-squiggly-e286@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x e7d2f93a4426ea6b33dbca1ce585a9876e3a7344
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121521-calibrate-discharge-442c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-monologue-squiggly-e286@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
