@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352856;
-	b=jwnxUZ+je90K/rl+ws0eVXcwA/t8yBBoV8EdqsnWrAq5D1PaxWsyNKSb8Uhy5jJHVgzN
-	 CPJn5C9+LlJTLQaqrNocsqeVnDRz7Rv4S/ImqXEVz1SwVAw/ZbnOyCnKzwEHpiCraHAqN
-	 IFmYQ45jyeuxm1VdJQTZ3OUPeALLhox7+A1eVSA0tLtfg8iev7OpVUz6V9edwpzKP9obV
-	 IVBD9l+1qUDXlN8PgMy4Vb2m5fz1ynQ2RN9U1IgDrRUzaBXJxCsYQTIMhMKittwZhVmnd
-	 JmehktJ52MoYXR61n7XosGnvPghCbrLXM5EZurRsvHKSsUuRMWt9T1TjM//xJyGRmCw==
+	t=1797353045;
+	b=W+tTbvBE0rR87WwpVprTcjVX8IQyBZQrWeMcH3C++GJ+GMUgFkfROIDCIRYdz0ouWCGS
+	 e2vXyRYqakRDgQnYq5XDpboa/EEOJ2XLAr7thBiIeMVGCMhocsEdFqO+yRtBQcB4KBzjv
+	 hPrC1rHhpZJAy2S6lLiIijkIT4c4GF6/nX+66ObNUkuXPjGHGHZ9e5XtJsfWDDHmD8uoe
+	 eApFF0Bi0XJ4rtJ2Awp/MVtdHn7vV7Q606T8gkyZioRKyTaxzbvfuhgf4fXwpQXYM+LOC
+	 sRR6BQUba5kKw1yxQc4ZZ/+FapoyKA3VFqaL+c+XTlf48jEFZdAJ6jsxzGWxq3CxAFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352856;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oiXKPuNol2Upw/070NMsPZn4sk6klTIRiKdj/5LMjgg=;
-	b=Km6wxsuYBH5qVJO5pCy5zTHuY8s5KtDUwb18cgKMI2OsVSGT4WxI26jBRzMReLugw5QH
-	 IkTBOwh0zhnn6EqAxHtVHFZ9QWDgihTPIYsfjHGQHIxOJ3fCjsjqb9NQulimM66DKhY3o
-	 lyzFnzsWn+GHuUy+VH9IY/2K4I5bESAl3OIE4ZgoTFyk06onUgsvpEHgVqCZ3R1FNowuo
-	 Z4a6QUORAEawXG3bt8oiUNTnqpHACzJcNr1gUK6Fr3qdiOPs0nMxhNQnSxqn0bPJPOZHN
-	 we477S/LeWl98AAwjOQbCLfXYPz5NkzCsf9l3SBBOt9qpyJhlsJqGMMsJaMbEi7JCyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353045;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+HGLo2clsUi7J90m+UZ5haUJmOuu51MVjFT2O7CIQJU=;
+	b=qhWJKfb65W+lh6zGSYPMRxttu+0wWCqu81zlRx7xFe8oS+IOlOCUOLWiVL4iyFW6CkiY
+	 Yl9zQaL9nU4hauqizDCJng0jV89TCAoS0POCCwtvu7QdFXF+GclxCBexlQS6t9/fPm3Ly
+	 jeEvhXm9zqf72yFXhx/hb0emhPcC/l1cDR8euqUhx/N/4oEiiuEMsY9aeK90d40F3di8s
+	 O5E/DJqaSSf1qNwLrSHqjnebsmLAOBBDoxBE4/I7JcpqLVHxqMPxF/xTay5KAck0rfsCK
+	 mqYdRbkTuRYrsAB20XmWvjwpRwGe7xcbzdmOzT0kiciw3EbjgI41k83Emszj8pB+txQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDdQPK1B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6681606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:40:56 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="WYuE/aVT";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16F0F606A31D;
+	Tue, 15 Dec 2026 16:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F0F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDdQPK1B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF721F00936;
-	Tue, 15 Dec 2026 16:40:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352856;
-	bh=oiXKPuNol2Upw/070NMsPZn4sk6klTIRiKdj/5LMjgg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XDdQPK1BQ7KsuusNt70Cv8YC5pdJHCvNaKL0//9rXUO07TewQvMLCEoOSNDXs+uFP
-	 dgSuazLeu1toXWxd7QbIEzAC6ldh17oLNduaB21TVLaByoyK1LCKEJMqn4X1eC4JGC
-	 2gG0Q8VSQdnt2cWry8mXd3w+H/x2TBhRCIh3Cf+SO+nlQ++n9Y2USaqbTivqvdtnzh
-	 quysv1QzwZwjn1xmr8lxF1HIXwdMq8Tsd2I/W04ghxwrDr3k19Vos6fHlk8pQkYoFz
-	 ce9V0ZjK16Ug5NsAV8AuL+Y4Ck9JTFjRN+8c+S2I6IOz7NLIl5cSPrsX2NmkmhSFUo
-	 7bp3qXn1arOuA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs
-Date: Tue, 15 Dec 2026 11:40:53 -0500
-Message-ID: <20261215164038.518266-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215164038.518266-1-sashal@kernel.org>
-References: <2026121504-hardly-antler-da71@gregkh>
- <20261215164038.518266-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYuE/aVT
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84F67497;
+	Tue, 15 Dec 2026 08:44:01 -0800 (PST)
+Received: from [10.57.22.48] (unknown [10.57.22.48])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 93B193F632;
+	Tue, 15 Dec 2026 08:44:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797353044; bh=Fu33jsmQpK7Di7t9X3HxLJ3TQ5mDXr/ErEkkbDGgyLM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WYuE/aVTdaC1jr6+On3y7vrZweeDsG/U85Hcc2ju7a/rM3e2y3dCVlXZkIK9eulhS
+	 /kWMTue2IBsdf0OEcP/RDzGemxVo+9A5cR1CN475MnXHOIAlSRsPmxGU74bRWVTdJC
+	 22Sw50fU0hk8ybJEmgdBFrJ3Ygv0TAGzjEIuTuIo=
+Message-ID: <eb04d8a4-4b5a-4359-8a11-f154fb94f587@arm.com>
+Date: Tue, 15 Dec 2026 16:43:59 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,82 +53,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: dietmar.eggemann@arm.com, rostedt@goodmis.org, juri.lelli@redhat.com,
+ peterz@infradead.org, mingo@redhat.com, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, rafael@kernel.org,
+ vincent.guittot@linaro.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <3f50d8e7-5071-4dbc-82f3-87c16b000d2a@arm.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <3f50d8e7-5071-4dbc-82f3-87c16b000d2a@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 78d082e4eb600de4a28e36db89cc528712b2e928 ]
 
-BT_REG_ON (BT_EN) line of the BCM4330 WLAN/BT combo chip is connected to
-the XMMC1CMD pad (GPK1[1]), while the XMDMADDR_4 pad (GPE1[4]) is
-connected to BT_RST (BT_nRST). The Bluetooth node however used GPE1[4]
-as shutdown-gpios and left the real BT_REG_ON line undriven, so it was
-kept low by the default SoC pull-down.
+On 12/15/26 16:22, Christian Loehle wrote:
+> On 12/15/26 15:05, Lukasz Luba wrote:
+>> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+>> waking task on a CPU by comparing the energy of the performance domain
+>> (PD) with and without the task.
+>>
+>> Each call to em_cpu_energy() looks up the Energy Model (EM) table
+>> independently. RCU keeps the table alive, but a concurrent EM update
+>> can replace it between the baseline and candidate estimates.
+>>
+>> If the update lowers the cost of a performance state, the estimated
+>> energy with the task can fall below the baseline without the task.
+>> find_energy_efficient_cpu() interprets this as a change in CPU
+>> utilization and stops evaluating candidates.
+>>
+>> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+>> look up the EM table once per PD. Pass the same table through
+>> compute_energy() to em_cpu_energy() for the baseline and all candidate
+>> placements in that PD. The existing RCU read-side critical section in
+>> the wakeup path keeps the table valid throughout the comparison.
+>>
+>> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+>> ---
+>>   include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
+>>   kernel/sched/fair.c          | 20 +++++++++++------
+>>   2 files changed, 50 insertions(+), 13 deletions(-)
 
-This worked only by accident: the internal regulators of the BCM4330 are
-enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
-was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
-toggling GPE1[4] only released it from reset. Once 'cap-power-off-card'
-was added to the SDIO node, the MMC core started to power off the WLAN
-part (asserting WL_REG_ON low) whenever it was idle, what cut off the
-Bluetooth power as well and resulted in HCI command timeouts.
+[snip]
 
-Fix this by using GPK1[1] as shutdown-gpios and describing GPE1[4] as
-active-low reset-gpios. While touching this, move the GPE1[4] pin
-configuration to the pinctrl_0 node, as GPE1 bank belongs to that pin
-controller, what fixes the following error:
+>> +
+>> +		/* Get snapshot of EM table data for computing energy */
+>> +		em_table = em_perf_state_from_pd_all(pd->em_pd);
+> 
+> Given that we still may end up comparing deltas of different EMs across pds and therefore
+> the result not being reasonable, we could also just bail-out (i.e. return prev_cpu?) in
+> case the EM changed within our feec() call.
+> 
 
-  samsung-pinctrl 11000000.pinctrl: does not have pin group gpe1-4
-
-Fixes: 4e7787929854 ("ARM: dts: exynos: Enable Bluetooth support for Universal C210 board")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261102125826.3111447-1-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/arm/boot/dts/exynos4210-universal_c210.dts | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/arch/arm/boot/dts/exynos4210-universal_c210.dts b/arch/arm/boot/dts/exynos4210-universal_c210.dts
-index 3f0ecacb0c7ed..0f7c1693ed22f 100644
---- a/arch/arm/boot/dts/exynos4210-universal_c210.dts
-+++ b/arch/arm/boot/dts/exynos4210-universal_c210.dts
-@@ -534,7 +534,7 @@ &ohci {
- 
- &pinctrl_1 {
- 	bt_shutdown: bt-shutdown-pins {
--		samsung,pins = "gpe1-4";
-+		samsung,pins = "gpk1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 	};
-@@ -569,6 +569,12 @@ i2c_ddc_bus: i2c-ddc-bus-pins {
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
-+
-+	bt_reset: bt-reset-pins {
-+		samsung,pins = "gpe1-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+	};
- };
- 
- &pwm {
-@@ -637,9 +643,10 @@ bluetooth {
- 
- 		max-speed = <3000000>;
- 
--		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
-+		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
--		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
-+		shutdown-gpios = <&gpk1 1 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&gpe1 4 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
- 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
- 	};
--- 
-2.53.0
-
+No, we cannot make such assumption. EMs for different PDs are not
+guarantied to be updated/modified one after another. It can be that
+only one EM PD is updated. Let's not over-complicate this.
