@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797377458;
-	b=an1el6UZEbc8q2Xgn5gXYgjR5nFBzUtf3eFaI9XazwXv+rZ0iGZTyED6/vdqT4RL4KU6
-	 XzxXg2u1INUKWPLAUCUmcQcuhIrv0z1ccqLYErwjqcbFO797/S++4w1HkYUJVh+ns4ZYP
-	 gz6u9KCf96UIIvaP8OcMKXk9QnbXHLc1vQmmHPXsNjokhxTwKGLEptbokwtUAGeT/QJKU
-	 DxpqhfTSdsSQjJqoOol0QHgIY+yN4WP8NA8VjqDmaV5VH5ThIXo2ogUOUCAm0rwtKLulI
-	 7tjrSIflT2u4skNA6AeeEStsS/TtWbS49XxajNA/Uf0dzhQFdIawwHS5/zronYp2XJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377458;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
-	b=twlUUd8Dw8l0GgXhJdgfEJFGAgzyJo21IAkf2NHCGeTEYrzBa4ghLhfHBx64yuu8uheG
-	 EPY7sUIfEbyeUYI2m0imB1vbPFahWIlQ0bhe8+sMU7WS+T7sxbhZ9nP5GxlStQ6SGJ8J3
-	 hpOinoMU5Vu7RCIMgfd281Oxkhv9eC8m8hXNdxFTrptQESvKTsgDS3YLdCvwyIlKItXRX
-	 N789VhE1baiwynNrGAS4PYwmhJoZDa07hIqAqNvu68iO9itG1fqu5loAp30NlIv3YHye5
-	 J4d+lTj0zy63EOiPYYSEdcgaWCIH55oEf739ZeQU2qSrwtKH7SU7V4QY3JUZEvv24JA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWIUvX/Z";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797377595;
+	b=VjfE+PTJYNrG7ZuBt4J5mAMVW6IOscmtX5vnMnGufUj+eI9yWcnnC2Q3hVyybAuiYH3B
+	 rYRN1aNQn9gYCI51oS565n7zGiWv9YJCDGwkWQscVmtUeviLLxhfDw9F0+EfaWeO/Eug0
+	 a23x9zChDRHE3zgo1DxYxa0Srr7k0p/6jKbNHDTIM6ytZFEDAWiAl9sIjSD/Dt+aDw2Vp
+	 qPyasorjZK51z4c+JCbXuAjEEk/iSMFe8q1RcYvybVyepiH63F4db/THHI3uKUB7+v3Zj
+	 4l92t1gL8ubXM6qyQWHDmvbSvkR1voyd0lYRnamSW2JYe3JYobVK6mwVQNua3dZdf8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377595;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=oM3mbGcqSRsgPXSrB4OI3oRuEiDgwr2DwIVn9wRRIoY=;
+	b=xZvXTsntzv3EXxXhN3dOAmWfcAZFMq9wXaZly8IgLPto4g4ZEpxuXz4/ToYD3UybEwbB
+	 SNZEDdW5y9vzIseaf0dEuRSwibNAOVDd64oosYMUjZHn+d/o/KllRJ3lJtXzNkjRGB6uM
+	 9GBpwd3/W1pn/gHa43SMoUnkjNZ/0m8TeEL3PlWPDzcWgmTgeVOGlXtjFU5bOhogHYKca
+	 d00U++7+XhpQ8sPcG4ZEtEfh9t6Ty1x3sGn4ToF43Rlv6WENamxHHN5BN1XOH02fK+Qj/
+	 rcFXW4rqz4jMNgiUTKl+MR/zfp19hZATzUnEgvLwcOQHvWDu2/88oYWKaDsxi6igjTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht+cIjPC;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C5C606A33D;
-	Tue, 15 Dec 2026 23:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C085C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWIUvX/Z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797377458;
-	b=Jhup1D0kQ9UIqFE+lHD6Rvf5MGSyeLcB4FfgT6xSQZ5ZzqDULHYNHrJ4kJm9Wp4ePLhc
-	 Q46rnWkVbaAhG6KshIQRiHcwdEGPSHdIove//8prBNH2PcE+rbgHw+ytDbK3ZEc0Tp77b
-	 p11bxVUK8oXmBaDuYCwefSl/8qRevBPrTYGI1C1Jsnr84odEhCVk4aL5Y63DclHzdhxXd
-	 DsXRH3VweP/kSG1q/GypApOOB2yn6wJdKkJzz0OZqVfQ2fqCophhqr/5/25f3Yokfz/If
-	 LE85hh9+vCgYNIpXjrZQeFxHl1B4X0CMdXZmwxzBVPRAAvQYox4pMUnnkO6B8957euQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797377458;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
-	b=O6bFN+qa0U+WyEgbUev6T+3d3/IVpSPeM6m5MPxp3D3ZksCokYEOZxOLS37lJgaaUm1P
-	 tIYRjgHf+7PtooxbtH4G7lE0DCDRl3+GB7bskZrlUowGHg7cpw+n9c5NQyvIMI5k0ZMSd
-	 LiAkfhupWLpF7821polydsDuUFUNJtaV+OY07SxqfN163AmF+DvMdfo2TVKQ9n31KOUUm
-	 JNVv4WDfOlDx96fz9rctct8sF1ESaRZgjSAK1DwFxt5ILkCDuZEcNdNQGp955YFdK5fHQ
-	 JXaRBK8/xz2mH9T3cRf8Og5dmMdXTIYoyqyCtPup1sKJQPzd9Wf2CcGUeufEoqLNhTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2D321F01566;
-	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ht+cIjPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063B21F00936;
+	Tue, 15 Dec 2026 23:33:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377458;
-	bh=7DSjIzaSrg4Oe587gDpeB4RXEBcZJdp+rj6E3zALJ4M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WWIUvX/Z5qnCSbupae+fY8HW3PPeAsUmx+//nxaFR8Ybhsdd+hrgZrh34nbv1GgHX
-	 TyWLCNNZ1vPpQSOCfmBJ6yPbrPITLsKgvexB6g1gVJt2hov35RDfxW2mwrpg8vHmaV
-	 7UyODH//rd5iisqC3VviHbUqF5iexaV+zSWX5iFCNfpBnlAR3eErdFfVsTEmPm9so8
-	 Ew2jVbk1w7hrZSj62DdjKiGkX9xSiBN5JlEHivNL9eBuDnhqgbswYzgf6T8e59vdSb
-	 n94pkNjSCSJFDDUZnFAEqGQd0iHzznZqfTKt9u9H9QvCrpP9ZXLQeAq3/uZj2JNlFt
-	 rFH0+AjlV0Vbg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70B8D543D3;
-	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
-From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 23:30:58 +0000
-Subject: [PATCH 3/6] sh: fpu: Take the rounding mode from FPSCR.RM
+	s=k20260515; t=1797377595;
+	bh=oM3mbGcqSRsgPXSrB4OI3oRuEiDgwr2DwIVn9wRRIoY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ht+cIjPCypm0HV+YjZsKvXWx+7SXwHmeewPpz2S9jvBOP6HVRLaMAThVqQRi6BrDD
+	 1DXWP+yXL4t3BTToA/2HiFlt6jMWuBZSTRACjLQTEafxbgUfAKQOhN70wmMfD991/b
+	 Stg71BKIY2Sn8irUBielCLJ30ZsY69Su11WdZsUCrXESXIOltfPLriNzcvXhhjo4g7
+	 RHylwT7dDiio842/MLsW0nNNumxLrwvm/daStwmMpBpDnBWxukMwmOVNzLxqv61i+3
+	 cKaKMbj3lDEw2AUOs1GKL/bZzFQzJ5vmWuiBGTKDqSC+xt3kTeWODGVxHzN1EhMZcz
+	 gBNe2ESK8nNXw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Hongyan Xu <getshell@seu.edu.cn>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] drm/amdkfd: fix use-after-free in create_process() error path
+Date: Tue, 15 Dec 2026 18:33:13 -0500
+Message-ID: <20261215233047.229535-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121545-cupid-resend-5870@gregkh>
+References: <2026121545-cupid-resend-5870@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,100 +60,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-upstream-sh-fpu-emu-v1-3-1700e70bfe12@gmail.com>
-References: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
-In-Reply-To: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
-To: linux-sh@vger.kernel.org
-Cc: Yoshinori Sato <ysato@users.sourceforge.jp>, 
- Rich Felker <dalias@libc.org>, 
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- Colton Pawielski <colton.pawielski@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=3068;
- i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
- bh=rEqYVuau2Tlyso9bfpvNfZA+epQW2ul6ql24dSlGmrw=;
- b=7JOYmwdsbesuTzZMaldXWu77AaikXamd1wAMaWR9HraQk1/NbITt3tkaZJfDlaiG9lSxWQ/qv
- 7e3vA+R6/ZkAODC+OJthdGIKefuNSU5dHmslOifymwmz9SWWDb+h+HQ
-X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
- pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
-X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
- with auth_id=1266
-X-Original-From: Colton Pawielski <colton.pawielski@gmail.com>
-Reply-To: colton.pawielski@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Colton Pawielski <colton.pawielski@gmail.com>
+From: Hongyan Xu <getshell@seu.edu.cn>
 
-The SH-4 FPU error emulation rounds according to
-float_rounding_mode(), which reads FPSCR_ROUNDING_MODE(fpscr). That
-macro extracts bits 21:20, which are FPSCR.FR and FPSCR.SZ; the rounding
-mode, FPSCR.RM, is bits 1:0. FR and SZ are normally 0, so every
-emulated instruction (fadd, fsub, fmul, fdiv, fcnvds, ...) rounds to
-nearest even when the task has selected round to zero, and the result
-is then one ulp larger in magnitude than the hardware and IEEE 754
-give.
+[ Upstream commit 389ce3e5088d5156921fba809f759dc778d834b4 ]
 
-Read bits 1:0. With the rounding mode read correctly, the sign of an
-exact zero difference in subFloat64Sigs() and subFloat32Sigs() would
-change: they return -0 when the mode is FPSCR_RM_ZERO, a value
-carried over from SoftFloat's float_round_down when the code was
-ported. IEEE 754 gives +0 for x - x in every mode except rounding
-toward negative infinity, which the SH-4 FPU does not have, so return
-+0 unconditionally.
+create_process() publishes the process in kfd_processes_table before its
+last failing call (alloc_notifier() must find it there), and its error path
+frees it with a bare kfree(), ignoring the refcount.  find_process() takes
+its reference inside the sRCU critical section but callers use the process
+after leaving it, so synchronize_srcu() misses them, and the error path
+cannot unref once either: it holds two (kref_init() and the one keeping
+free_notifier() from starting kfd_process_wq_release()).
 
-Tested on an SH7751R (I-O DATA LANDISK): for 2000 subnormal operands
-each of fadd, fmul, fdiv (single and double), fcnvds and fcnvsd, in
-both rounding modes, the emulated results and IEEE exception flags now
-match QEMU's SH-4 FPU, which computes subnormals directly; before,
-about half of the inexact round-to-zero results were one ulp too
-large. x - x of a subnormal gives +0 in both modes.
+Release the process as soon as it is visible: take the lead thread
+reference right after lead_thread is assigned, run ida_init() before
+mmu_notifier_get(), so the release work is safe on a half-built object.
+The published error paths unlink with hash_del_rcu(), synchronize_srcu()
+and drop both references, so the last one runs kfd_process_wq_release().
+Both labels hold exactly two references, so nothing is freed early and no
+path falls into the unwind the unpublished labels keep, now with
+put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
+pqm_init()'s 128 byte queue slot bitmap leaked per failure.
 
-Fixes: c8c0a1aba9fa ("sh: Support denormalization on SH-4 FPU.")
+Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
 Cc: stable@vger.kernel.org
-Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
+[ sashal: Adapted create_process() cleanup to the single notifier failure path, omitting the ida_init() move and pqm_uninit() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/sh/include/cpu-sh4/cpu/fpu.h  | 2 +-
- arch/sh/kernel/cpu/sh4/softfloat.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 29 ++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/arch/sh/include/cpu-sh4/cpu/fpu.h b/arch/sh/include/cpu-sh4/cpu/fpu.h
-index 29f451bfef19b45db322296b21595ed7f4055aa1..4ed83a0c1015cb664495240d594d8cd3eb8cf4a7 100644
---- a/arch/sh/include/cpu-sh4/cpu/fpu.h
-+++ b/arch/sh/include/cpu-sh4/cpu/fpu.h
-@@ -23,7 +23,7 @@
- #define FPSCR_CAUSE_ERROR 	(1<<17)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index b860598d86f22..caaf66d5fbb12 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -1491,6 +1491,11 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	mutex_init(&process->mutex);
+ 	process->mm = thread->mm;
+ 	process->lead_thread = thread->group_leader;
++	/*
++	 * Take the reference on the lead thread before the process can be
++	 * released through kfd_process_wq_release(), which drops it again.
++	 */
++	get_task_struct(process->lead_thread);
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 	INIT_DELAYED_WORK(&process->eviction_work, evict_process_worker);
+@@ -1550,15 +1555,34 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	BUG_ON(mn != &process->mmu_notifier);
  
- #define FPSCR_DBL_PRECISION	(1<<19)
--#define FPSCR_ROUNDING_MODE(x)	((x >> 20) & 3)
-+#define FPSCR_ROUNDING_MODE(x)	((x) & 3)
- #define FPSCR_RM_NEAREST	(0)
- #define FPSCR_RM_ZERO		(1)
+ 	kfd_unref_process(process);
+-	get_task_struct(process->lead_thread);
  
-diff --git a/arch/sh/kernel/cpu/sh4/softfloat.c b/arch/sh/kernel/cpu/sh4/softfloat.c
-index ef90928b592dd67c9448d75ffa3ae281423526a2..0e101d44f84d88d772e686e108fbdac9814e65f5 100644
---- a/arch/sh/kernel/cpu/sh4/softfloat.c
-+++ b/arch/sh/kernel/cpu/sh4/softfloat.c
-@@ -246,7 +246,7 @@ static float64 subFloat64Sigs(float64 a, float64 b, flag zSign)
- 		goto aBigger;
- 	if (aSig < bSig)
- 		goto bBigger;
--	return packFloat64(float_rounding_mode() == FPSCR_RM_ZERO, 0, 0);
-+	return packFloat64(0, 0, 0);
-       bExpBigger:
- 	if (bExp == 0x7FF) {
- 		return packFloat64(zSign ^ 1, 0x7FF, 0);
-@@ -476,7 +476,7 @@ static float32 subFloat32Sigs(float32 a, float32 b, flag zSign)
- 		goto aBigger;
- 	if (aSig < bSig)
- 		goto bBigger;
--	return packFloat32(float_rounding_mode() == FPSCR_RM_ZERO, 0, 0);
-+	return packFloat32(0, 0, 0);
-       bExpBigger:
- 	if (bExp == 0xFF) {
- 		return packFloat32(zSign ^ 1, 0xFF, 0);
-
+ 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
+ 
+ 	return process;
+ 
+ err_register_notifier:
++	/*
++	 * The process is already in kfd_processes_table, so find_process()
++	 * may have handed it out with a reference taken on it.  Unlink it
++	 * and wait for the readers that are still walking the table before
++	 * dropping the references held here: afterwards no new reference
++	 * can be taken and the ones already taken keep the process alive.
++	 * The memory is then freed by kfd_process_wq_release() when the
++	 * last reference is dropped.
++	 */
+ 	hash_del_rcu(&process->kfd_processes);
+-	svm_range_list_fini(process);
++	synchronize_srcu(&kfd_processes_srcu);
++
++	/*
++	 * Drop the reference that keeps a failing free_notifier() from
++	 * starting kfd_process_wq_release() and the one taken by
++	 * kref_init().
++	 */
++	kfd_unref_process(process);
++	kfd_unref_process(process);
++
++	return ERR_PTR(err);
++
+ err_init_svm_range_list:
+ 	kfd_process_free_outstanding_kfd_bos(process);
+ 	kfd_process_destroy_pdds(process);
+@@ -1570,6 +1594,7 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	kfd_event_free_process(process);
+ err_event_init:
+ 	mutex_destroy(&process->mutex);
++	put_task_struct(process->lead_thread);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 -- 
-2.47.3
-
+2.53.0
 
