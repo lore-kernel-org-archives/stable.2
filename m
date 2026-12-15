@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344568;
-	b=qEVwHIw+SOFAFCAzXFjMaOH0/Pd/H4WtmKitvJH8280VjQVPC4matpV0o1MF5ysA7A0g
-	 rVNU6IRvHesKaFYDIS6Hxr0+pO0bDV7lDJZgfF8e3IP4aZCm5NPtYnFRlw7c/Qniq+bnF
-	 1LN8PNN0EsjO3oFCVZiPP6uE1izgiNxhyNsuXgNLDU+mCDzHpNMiJUyl0vumhiu3b7TSG
-	 PzGlx0p3p3wOIYxiDZTVviw12tKdAifm5y1usX1QL8hdXRBLaaZjDD4EpoBzVfM1lnrgZ
-	 2setLc9RVk9n+IOOqEJYMUKd2vHRjWQBMwoQKo5Icewu5Cg0w/RVMGEhHfyFvHmIJ6g==
+	t=1797344637;
+	b=ycecEIZ1MDi7g8M1TISWD51+KXK7zJs0tZVHsJKLZptlAAF9xrUSzgad6zk69ddfdL/p
+	 UVaS5U1Byi2uhydJ1Si7YWMK6df2doA1TWBNpjAJUo4WOagN6ibVoND3dRdW7jgnGBh+/
+	 P9Q/cbJ9tG5skATcmDxEchQBkIWPi00TVUr5QaSLorlTNGqgdbqX+rnx/4Av1UkUoKSnL
+	 lhq2DfS9fw5/qqHvkZtvawAqvbHcNyTmCQAc/Xp3lONQbEBC9cE9lsRsYze2pk7uQ4S2X
+	 cE8ON11htyCNnnc5OkgXm3bmpxwp7Yj81VjUfrK6OyitDiH5f4YBzN4FbzpSf1Yz92A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344568;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5L9hZISpT7Qcokx8F/QFYNLpEsvm8Tnx6mss8kNcOME=;
-	b=CqBoBzW0Jj+tO/0MioZJPVq898DWSLANz8P3pfSZPeeH1RpcW5bV/lTJgqMBw3zGSsDL
-	 PX/xWSkIPvzjoqnup1kG5d0/zSXZyA2NRAKvAX0KgDQFGLQfZ0Vz+01VadL3esuas2R89
-	 mboEh1rSicrk4UzZKRp2/CmegIy+i/hxW0QvJgdINLl0K3KdBH9P8SMC2ISgB63g92n+H
-	 tHg0EYAneP3kWyL3pyAu6CVnYdK16UH/L2ObiGoBJ6cZZAo+Rh1P4S3RuNEcEZ+1MQENd
-	 Y7BCS+PK8EjElXsZJS+qlQt7K6/Xgm2YlkrDBUZGjWVzJv6pSYuYtCHOxyZ0YzE+U4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344637;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
+	b=RAFERug1rv+/98DqdIOlDXG9e/7ZExtUKeX7BXbQwEESV3SekGpUV7NBGk5JeUeVftdt
+	 en0KoG953zwqv/Zo/XYcjPQYNbuwCv1LQvylJSH+oA6XAiMZ3v3lRyGp8v+xIFWgfujiS
+	 YqIhZHMsICIvojKPvGkEBYoSEdr4SM9LimavBQRC/Nui92YFlnMSBV2jFVODb2wuBcQ3E
+	 VUJ3yJRdfUdL42RujNlMe6RwNK7bdYoLIMW9wcQnGF+0uDU+7wmkiNqO4sG+cnC5yPi75
+	 Skr4kZZjriq1T0pI8CNhcXsyc5c7TdYYcIqpeBigz7hcTCmAnLCM9ZYuwLOZJPEAWjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xi1EMJ8n;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC4606A31D;
-	Tue, 15 Dec 2026 14:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAC4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A47606A31D;
+	Tue, 15 Dec 2026 14:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xi1EMJ8n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797344567; x=1828880567;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5L9hZISpT7Qcokx8F/QFYNLpEsvm8Tnx6mss8kNcOME=;
-  b=Xi1EMJ8nSsgVemnKLhMVs7cwRYPjvBiVZLC0rmRyJLH5K2CJIxZUYR/C
-   wNAgwKiW/q2x3bIOXeE30V1KX2GYa/Uuti6NpW71eYu/z82DxBKLLy5aH
-   kOq1wnmT/iOZqsuinNb96jLEHKfvUU21+xplcNum9LRonB4b9VLX+AhB6
-   0yF/HdV/S+pq824jw6M6gHDgKQdMU8EwYGurztrBElt3XoCc6xDGhu/8k
-   Ml+y2WAOc/R7S3KvakKtgp2ZoKRHDS/yLnaz286JyHtVr46nV24tk/2Ic
-   DNIeZA9OUmndXK0A9HZ86kNPim3piv5Kb/b0fyh10iaHk/z3gqkKRe0AJ
-   A==;
-X-CSE-ConnectionGUID: XQAa/RXmQKyO+Y36YNV6CA==
-X-CSE-MsgGUID: vcWoVq9uRhWa5389mTXQgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6331034"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6331034"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:22:47 -0800
-X-CSE-ConnectionGUID: mQRituPsTZWJIEjE6npQVg==
-X-CSE-MsgGUID: 5yexl6jDSR2yZ6uNQwiTKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16813501"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 06:22:45 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E4D909D; Tue, 15 Dec 2026 15:22:43 +0100 (CET)
-Date: Tue, 15 Dec 2026 15:22:43 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>, Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] usb: typec: ucsi: Fix deadlock between port
- unregistration and DP altmode work
-Message-ID: <ayFNMwSs7oguOCrk@black.igk.intel.com>
-References: <20261215010559.1800104-1-acelan@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXOmWeDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070851F00936;
+	Tue, 15 Dec 2026 14:23:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344636;
+	bh=Patjl2LJ5qibv2ZILRafv7PDllBadQ1MNI3Aw9DgOoE=;
+	h=From:Subject:Date:To:Cc;
+	b=NXOmWeDXa3O1zEth2tAACiYXUbTjhig9Ntpwyg+WrNaCjdVpuVgWDQ+E/C4c6lUDB
+	 p8FryMrXf6F2x6Z8pEafc5tk49oPEJLRko+cgRsBf85B5I0qoq4018EbLu5cLtM6HT
+	 ktn55is1XEzyHma4IJLcV4CNnMjjGm6mI9wuquba8f3R1YpJ11jr3Kaf8QTvkUg4MP
+	 nY5xeebF9PDc2o8mtXVUH4CM/WtXoxyB6CiVw5Vvo++qeQx0s6jOySf1+jj38VuPax
+	 +MZZ3swjef8ytQha6GV3NVksZv8BnUFyEeNg1TS9QrYAQG6PkZd/PS53GUumXsYdag
+	 C7oiG51/1gHaQ==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: [PATCH 0/4] mm: various sashiko bug report fixes
+Date: Tue, 15 Dec 2026 14:22:46 +0000
+Message-Id: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,79 +53,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215010559.1800104-1-acelan@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AE43WXEW6UDvRoaCSwSKId
+ xd8B3gnTLKKIdKJLH81XRdEcgVhnPtlEtYvIsG/fO28C2y9zfpbedgnTnrsm3GZmrqVNoR3NaI
+ gbFmSHk/afa7rBt1RSNJkAAAA
+X-Change-ID: 20261215-sashiko-bug-fixups-3f769e95584c
+To: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1164; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=sgOP9tQKJwinpM9daymSgJjNy5Oc5dYhhzqDHq73mJk=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUsKgoPZRJ88zBb7eWDzaa6P5Wu+ccYdVd7utbenb
+ w3D15oJHaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhItyfDbzaHy9mWx1zUGP7c
+ nCTP/7NZ59qc3kP/w2Nmea56tPDFlHuMDNtvf/s45dcVD3+ZadIWrw3mbVfolOv/07G98MXkqjU
+ RsRwA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-On Tue, Dec 15, 2026 at 09:05:59AM +0800, Chia-Lin Kao (AceLan) wrote:
-> From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
-> 
-> Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-> ordering in port unregistration"), ucsi_unregister_port() holds
-> con->lock while it unregisters the partner and its alternate modes.
-> Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-> which does cancel_work_sync(&dp->work).
-> 
-> If dp->work is running at that point, it is waiting in
-> ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-> up when the connector reports disconnected. With a monitor still
-> attached the connector stays connected, so the work spins on
-> mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
-> 
->   INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
->   Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
->    cancel_work_sync
->    dp_altmode_remove
->    device_release_driver
->    device_del
->    typec_unregister_altmode
->    ucsi_unregister_altmodes
->    ucsi_unregister_partner
->    ucsi_unregister_port
->    ucsi_init
->    ucsi_init_work
-> 
-> The altmode work itself does not show up in the hung task report
-> because the trylock/msleep loop keeps scheduling.
-> 
-> This is hit when ucsi_init() fails after the ports were registered (for
-> example on a PPM command timeout) with a DP sink connected. The stuck
-> worker also holds the device lock, so a later poweroff hangs in
-> device_shutdown().
-> 
-> Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-> before tearing down the partner, so ucsi_con_mutex_lock() sees the
-> connector as disconnected, the altmode work bails out and
-> cancel_work_sync() can complete.
-> 
-> Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-> Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> ---
-> v3: Removed the comment from the code, since the commit message is detailed enough.
-> v2: Drop the new 'unregistering' flag; clear the cached
->     UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
->     as suggested by Andrei Kuchynski.
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index e117bd7a1e61..ba5aff80276c 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
->  
->  	if (con->wq) {
->  		mutex_lock(&con->lock);
-> +		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
+A miscellaneous set of sashiko bug report fixes, various edge case stuff,
+probably the most interesting one is that I seem to have accidentally
+broken nommu with the mmap_prepare work and seemingly nobody noticed
+again :)
 
-I think that you now need to use test_bit(UCSI_CONSTAT_CONNECTED, ...)
-instead of UCSI_CONSTAT(con, CONNECTED) in that ucsi_con_mutex_lock()
-function.
+But that is fixed here.
 
-Thanks,
+That one is probably the only one worth sending out sooner rather than
+later.
 
+But since the merge window is literally around the corner, maybe
+easier to just take all together then?
+
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+Lorenzo Stoakes (ARM) (4):
+      mm: support PFN remap mmap actions on nommu
+      mm/mprotect: do not add error to page count on page table alloc failure
+      fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
+      fs/proc/task_mmu: do not read young/dirty bits of non-present PMDs
+
+ fs/proc/task_mmu.c | 12 +++++++-----
+ mm/mprotect.c      | 25 +++++++++++++++++++------
+ mm/util.c          | 13 +++++++++++--
+ 3 files changed, 37 insertions(+), 13 deletions(-)
+---
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+change-id: 20261215-sashiko-bug-fixups-3f769e95584c
+
+Cheers,
 -- 
-heikki
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
