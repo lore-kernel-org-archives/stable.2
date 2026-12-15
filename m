@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334031;
-	b=3y0VtK+K8LKXL15jH99dr3FMCDFC8AF/2GGUxKS3jJtNwP8b/0FArJYt/lSDjQ+rRKE7
-	 2sEkJRv3OYgiLsqEz1uaAyDFEGxQ0WTy2io6rZFXE3eGNcDBIiFI/1+VZohxtDzD+9YJh
-	 a+3rqkd74+4tufXqKyaRYGMYmG+zavPlzEOFgYHYGJpee1pxh+LUpYF6Scd8da2IQqcJr
-	 Q0vx5mspoLiSolz84aoJHYHz6ElpYGTxBorOWNrlI9MUjaqcfN+8+sibhGTt00fdJ+m4c
-	 w6vg24wAvR4tvfF9EHT+AmN5xinb3mjCNAd1TiroqnHRU/OTrt9mz9w24Yr6Gw8VRrg==
+	t=1797334051;
+	b=EqeLYIUZ49jagejyweR3ssJ/9ph4LVaCkdha8pnTS6wdjRd/gMnhNKX8fZwwpGHNgyzu
+	 oz9TAekn0ZbpjXcsX37hNpEBQgIJZK7RlFSPrXksT1i5D+0ggdwNkX2Rei6d0by2Yl8Lg
+	 v6HrkfQymYLuYhAfyv2vd7noN2Sm/SEtFywocinkPlLK73rFPyjODw08q+nFrqoHZGjBo
+	 pUwvZAgF7hLXfFicqCHiClw9HVkOa1Dyz19/Ls1G/RaC7NXDKdFPifw5Ef3zAG8M6IXlu
+	 QcU6l7/d29mwEYkBCU1jz0oiqImouWBeNbeDWGfcukvxjEMwThDlZd4Q7vJxpb4n+rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334031;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=6Uktou2V6PbtsTXi6d0eZjkEXhFCsMG65OSzoRdw2KA=;
-	b=Rrtj/7iQTH9GyncPG30J6zIghJ5igUH65/n8rX/EN3c1C1HXs6T3VEvIl/6ckf0gMvkp
-	 OlDGl0jpw2yBpV2GXUXJa+/FbVeZ6OfXQIfT/Z4GCwB+RC6Jz1y9Rd1DZSuGamrxfZxtk
-	 Bdx0XLxEQWcgMwiTNyE4fz0Nh4f44ejX0iJemTMLwWMYtKUXFMtFlbHocK6EZ1ketl7Hl
-	 FfPU5H6m2BnzroK73f10zpzr9RWl7t5fveM9cu0ehDPNG8l1vG8KkAtQXlRIZqogT0gun
-	 tiYJui0gPgt/5GUoon8Yp6Ow2zHrmuA1dLJCVOZBDrJ+qakRvrA4H4fK98vkwWTqsBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334051;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
+	b=vqEmTgrYoK5n6CnZX1mwjyligl+JfkAoocbZKhr+u7hFNVsv6K6tEifQ0gYZxcdZZ6yk
+	 WvFArH7ySVNKrj288nrCqdQGJxfGKu+yFl33RAhwr+ohuq2PU9EmjVWZVokSmq0HP8GgR
+	 L9KEeAPhU+KsVH67ruTH402y0N4AWn+7WtAFvtD6xVVysrNC9KU3T/Wjxn+ml/mzAz1+0
+	 EtAcSDndV1ZHtF9NFhglh6/R5ast85dPFKkNuNFHsrfsx8nSnWwY82nImbmRr1UvD0Tks
+	 Bh6ugSYiAnMaX1CFc5hCSRNbDikFIwQOXUwKsCdQeZTMKGGjzWk693N9fc1YW3HiMMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="nIg/orHl";
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=a1oNHMlg;
+	arc=none smtp.remote-ip=203.205.221.240
+Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1267606A31D;
-	Tue, 15 Dec 2026 11:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1267606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF02606A31D;
+	Tue, 15 Dec 2026 11:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF02606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nIg/orHl
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=6Uktou2V6PbtsTXi6d0eZjkEXhFCsMG65OSzoRdw2KA=;
-	b=nIg/orHlaimyovEVosRy6HVHLwWKeKARuJMv4C4V/k19GcTXPPeEjekp0C/N1xnyc7klgIhdK
-	Xhjrt75/B9Z7OeJPQOZnlffcjtI/SEV8TP+8t4Cje7djjzc336oblw7q5O3AjO5yAZ17jYe4ly6
-	DacRjHS41V0vODFutfQ2AWs=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jpZTz49n7z1prLp;
-	Tue, 15 Dec 2026 19:25:27 +0800 (CST)
-Received: from dggpemr100006.china.huawei.com (unknown [7.185.36.155])
-	by mail.maildlp.com (Postfix) with ESMTPS id 65E6C4057D;
-	Tue, 15 Dec 2026 19:26:59 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr100006.china.huawei.com (7.185.36.155) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 19:26:59 +0800
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 19:26:58 +0800
-Message-ID: <d80d98a4-4563-469e-9a88-ee970797e74a@huawei.com>
-Date: Tue, 15 Dec 2026 19:26:57 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=a1oNHMlg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797334020;
+	bh=TVfbkkqGL3Q2R4PKBSLZitPZVtAD9h2fO0BpPfJnb+I=;
+	h=From:To:Cc:Subject:Date;
+	b=a1oNHMlgXz+QvWZoyHjh5w5Rp75PEA34PZBtFnSWeEj/EbVz/i6GfV5ZBHx0b06YW
+	 1A0Gh0iyOcEJ7r3BY4Xd3l1sOUBMqp7qaNMspmAUjPy1O+Nu2fg3Aw7+hb1ERqGHiM
+	 UBu/DZa1niyNytBR2JMx37WWTgNqYmhjPHvORaIE=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 6B8B82CA; Tue, 15 Dec 2026 19:26:56 +0800
+X-QQ-mid: xmsmtpt1797334016tk2ivoe0e
+Message-ID: <tencent_C609B6078F489CCC0F13E435189C8E89A806@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4Ag5rsWAg9kMnML5w4I68gkuEXaUNsVq0McjKXTZ6tJKQ17zzA7K3
+	 QtOph6cPzbhcTlRRhqfldXtvRifudBaISZM87GONvFGi5iJu/KzK8Tnls0NwLyMurGp/UXv2wm8Q
+	 fZh/5/fg9KbSdsOVOew5dEiort1soEsBCyQTRTOcXd0tHzXDjwbgtoeyeCt6J/XmahkubTP8mA+O
+	 quDXVaPdI27+zhk1RJzM8U2/KrdJ37FhKRnZf0W2EjTvOpSV1ARLvMZeeod+mzgPgctKW4Ir55AN
+	 OSNi3fKt0uM1P/7IxDOWrb0Xc3aSO6MDoEprlgMX8EfS++lcHO+PxM6vSD0DXUzSOql9ZlQP0lYY
+	 5GCSSsxrV/F2H7tZAymZVzsnwlHarG6zlPkxNTqpt6c2ZzrdMQldqapxDO3zs8QXXi8wKG1WNuDs
+	 /H251UygFGliSadY33mo8KqBbK5xmuJCwZumLatVBLywOjoVoCLEP9+kk8bH8hWw9o/GYHnc4Qwp
+	 adyOZnirMtc0Gwn6DW4YDQtnG3ceQCdzPf41Ambn0LF0rz4GMNcpUOHTRz9+aJj/5YlYRVt0F46v
+	 62mgKbfD/MwTkZT/GPDWTSOFjDLDDjlhihQZUEzlC81fWlz1sFQ2gYHPwkIWKEt/yPJNS74UNbMT
+	 7Akfzv/g7hNHJ16IOc0WEC0sFgygFonK7iwxoSWitbl+vJKckSSE8LFsx5M+RzJVggRbhSQ48dS9
+	 Vcx4qNefNhrMuBtkNtahhl11j9pjL7GoWSd5v0es4w4denPZqietsObAa7uC5LGvY2ExCCM2ykmk
+	 IJDlMv/yv2KG80hhpxYXctZg4fWkpCP4nfJn4366DdaVtJ8HZBeNK9wNYsIyN7xyokiUD2UCpDad
+	 76RP0jFzLsZd/TTF8ZgXWyblr2ZZNnt+RSC8GdurzPA9saRJDuP9Cy0LMSv9PGIgoTNwmi5jrFxJ
+	 YR1/7wlVWSyr9AmK9+JhRC0gMpVuP0AHKYjfDOF52FhpcKpOCgNPAEUM7B0ZY/nZCOHtAarZAXQE
+	 Vx9fRVI+siVXK+mwnse7f/SwdEYppHIvCVJS2n5L/rl6XB2hIcBm4r/hd2PZ8LZ6DS6/hRx/0ES2
+	 Q58oAVjYK1qNTxZQVMkYeOqWnYL94K2TLXKaSjvaNTvuowYSxsMyAL/HDp7Q==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 RESEND] ASoC: amd: yc: free the parent IRQ before removing children
+Date: Tue, 15 Dec 2026 11:26:53 +0000
+X-OQ-MSGID: <20261215112653.2728536-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,353 +85,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing
- mount resources
-To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261215080713.363876-1-zihengw03@163.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261215080713.363876-1-zihengw03@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
 
+snd_acp6x_remove() unregisters the PDM child devices before
+acp6x_deinit() disables the interrupt sources, and the managed IRQ is
+released only later by devres_release_all(). An IRQ in that window
+reaches acp6x_irq_handler(), which reads the child drvdata through
+adata->pdev[0] as the teardown frees the data and clears the drvdata.
 
+Request the IRQ with request_irq() instead of devm_request_irq() and
+release it with free_irq() in remove before unregistering the children.
+acp6x_disable_interrupts() turns the enables off before clearing the
+status and reads the status back, so the posted writes have reached the
+device when free_irq() detaches the handler. Clearing the status after
+the enables are off removes any PDM bit latched while the DMA was still
+active, and free_irq() waits for in-flight handlers, so the teardown
+cannot race with a handler. acp6x_deinit() only polls MMIO and does not
+need the IRQ.
 
-在 2026/12/15 16:07, Ziheng Wei 写道:
-> Hi Zhihao,
-> 
-> On Tue, Dec 15, 2026 at 11:37:31 +0800, Zhihao Cheng wrote:
->> Hi Ziheng,
->> I think the problem can theoretically happen in ubifs authentication
->> mode, and there is only one place ('ubifs_recover_size(c, false)') could
->> trigger aysnc journal write. And I hope you can provide a reproducer to
->> verify it.
-> 
-> Thanks for confirming the exact authenticated-mode path and reviewing!
-> 
-> I verified this in QEMU (KASAN + LOCKDEP + DEBUG_OBJECTS) using a 64 MiB
-> nandsim device (writesize=2048 so wbuf->no_timer is 0), mounted with
-> auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none:
-> 
-> 1. Create 3 files, fsync + sync(), append 8192 bytes of incompressible data
->     to each, and flush only their data pages with sync_file_range() without
->     calling fsync(), leaving the DATA_NODEs on flash while the on-flash
->     INO_NODEs remain at size 0 until unclean unmount/detach.
-> 2. Snapshot the MTD flash image, restore it on each iteration, and mount
->     the authenticated UBIFS volume under failslab
->     (task-filter=Y, ignore-gfp-wait=N, times=1, fail-nth=310..430).
-> 
-> During recovery mount, ubifs_recover_size(c, false) fixes inode 65 via
-> ubifs_jnl_write_inode() (arming the BASEHD wbuf.timer) and then
-> ubifs_iget() fails with -ENOMEM on inode 66. On an unpatched kernel,
-> free_wbufs() triggers:
-> 
->    UBIFS error (ubi0:0 pid 82): ubifs_iget: failed to read inode 66, error -12
->    UBIFS (ubi0:0): background thread "ubifs_bgt0_0" stops
->    ------------[ cut here ]------------
->    ODEBUG: free active (active state 0) object: ... object type: hrtimer hint: wbuf_timer_callback_nolock+0x0/0x150
->    WARNING: lib/debugobjects.c:629 at debug_print_object+0x189/0x2a0, CPU#0: test_ubifs/82
->    ...
->    free_wbufs.part.0+0x16c/0x250
+Fixes: cc0deaa2dc7300bb33e44e52cde0b6947a5d3a5d ("ASoC: amd: add acp6x irq handler")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+ sound/soc/amd/yc/pci-acp6x.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Good, thanks for providing that.>
-> While testing, failslab also hit ubifs_iget(UBIFS_ROOT_INO) (-12) in
-> ubifs_fill_super() right after mount_ubifs() succeeded, which tears down
-> through ubifs_umount() -> free_wbufs() and hit the same active hrtimer
-> warning until ubifs_umount() was covered as well.
-> 
-> Below is the standalone reproducer (test_ubifs.c).
-> 
-> Required kernel options:
->    CONFIG_UBIFS_FS_AUTHENTICATION=y
->    CONFIG_CRYPTO_SHA512=y
->    CONFIG_MTD_NAND_NANDSIM=y
->    CONFIG_FAILSLAB=y
->    CONFIG_FAULT_INJECTION_DEBUG_FS=y
->    CONFIG_DEBUG_OBJECTS_TIMERS=y
->    CONFIG_DEBUG_OBJECTS_FREE=y
-> 
-> Build and run in QEMU with a 64 MiB nandsim kernel cmdline:
->    gcc -O2 -static test_ubifs.c -o test_ubifs
->    nandsim.first_id_byte=0x20 nandsim.second_id_byte=0xa2 \
->      nandsim.third_id_byte=0x00 nandsim.fourth_id_byte=0x15
-> 
-> --- test_ubifs.c ---
-> #define _GNU_SOURCE
-> #include <errno.h>
-> #include <fcntl.h>
-> #include <linux/keyctl.h>
-> #include <mtd/mtd-user.h>
-> #include <mtd/ubi-user.h>
-> #include <stdint.h>
-> #include <stdio.h>
-> #include <stdlib.h>
-> #include <string.h>
-> #include <sys/ioctl.h>
-> #include <sys/mount.h>
-> #include <sys/stat.h>
-> #include <sys/syscall.h>
-> #include <unistd.h>
-> 
-> static char g_mtd_path[32];
-> static int g_mtd_num = -1;
-> 
-> static int write_str(const char *path, const char *s)
-> {
-> 	int fd = open(path, O_WRONLY);
-> 	if (fd < 0)
-> 		return -1;
-> 	int n = write(fd, s, strlen(s));
-> 	close(fd);
-> 	return n < 0 ? -1 : 0;
-> }
-> 
-> static int ubi_attach(int mtd_num)
-> {
-> 	int fd = open("/dev/ubi_ctrl", O_RDWR);
-> 	if (fd < 0)
-> 		return -1;
-> 	struct ubi_attach_req req = { .ubi_num = 0, .mtd_num = mtd_num };
-> 	int rc = ioctl(fd, UBI_IOCATT, &req);
-> 	close(fd);
-> 	return rc;
-> }
-> 
-> static int ubi_detach(void)
-> {
-> 	int fd = open("/dev/ubi_ctrl", O_RDWR);
-> 	int32_t num = 0;
-> 	if (fd < 0)
-> 		return -1;
-> 	int rc = ioctl(fd, UBI_IOCDET, &num);
-> 	close(fd);
-> 	return rc;
-> }
-> 
-> static int ubi_mkvol(void)
-> {
-> 	int fd = open("/dev/ubi0", O_RDWR);
-> 	if (fd < 0)
-> 		return -1;
-> 	struct ubi_mkvol_req req;
-> 	memset(&req, 0, sizeof(req));
-> 	req.vol_id = 0;
-> 	req.alignment = 1;
-> 	req.bytes = 16LL * 1024 * 1024;
-> 	req.vol_type = UBI_DYNAMIC_VOLUME;
-> 	strcpy(req.name, "vol0");
-> 	req.name_len = strlen(req.name);
-> 	int rc = ioctl(fd, UBI_IOCMKVOL, &req);
-> 	close(fd);
-> 	return rc;
-> }
-> 
-> static int restore_mtd(const uint8_t *img, size_t total_sz, uint32_t erasesize, uint32_t writesize)
-> {
-> 	int fd = open(g_mtd_path, O_RDWR);
-> 	if (fd < 0)
-> 		return -1;
-> 	for (uint32_t off = 0; off < total_sz; off += erasesize) {
-> 		struct erase_info_user ei = { .start = off, .length = erasesize };
-> 		if (ioctl(fd, MEMERASE, &ei) < 0) {
-> 			close(fd);
-> 			return -1;
-> 		}
-> 	}
-> 	for (size_t off = 0; off < total_sz; off += writesize) {
-> 		int nonzero = 0;
-> 		for (uint32_t i = 0; i < writesize; i++) {
-> 			if (img[off + i] != 0xff) {
-> 				nonzero = 1;
-> 				break;
-> 			}
-> 		}
-> 		if (nonzero) {
-> 			if (pwrite(fd, img + off, writesize, off) != (ssize_t)writesize) {
-> 				close(fd);
-> 				return -1;
-> 			}
-> 		}
-> 	}
-> 	close(fd);
-> 	return 0;
-> }
-> 
-> int main(void)
-> {
-> 	mkdir("/mnt", 0755);
-> 	mkdir("/sys/kernel/debug", 0755);
-> 	mount("none", "/sys/kernel/debug", "debugfs", 0, NULL);
-> 
-> 	write_str("/proc/sys/vm/dirty_writeback_centisecs", "6000");
-> 
-> 	struct mtd_info_user mi;
-> 	int mfd = -1;
-> 	for (int i = 0; i < 4; i++) {
-> 		char path[32];
-> 		snprintf(path, sizeof(path), "/dev/mtd%d", i);
-> 		int fd = open(path, O_RDONLY);
-> 		if (fd < 0)
-> 			continue;
-> 		if (ioctl(fd, MEMGETINFO, &mi) == 0 && mi.writesize >= 512 && mi.size >= 32U * 1024 * 1024) {
-> 			mfd = fd;
-> 			g_mtd_num = i;
-> 			strcpy(g_mtd_path, path);
-> 			break;
-> 		}
-> 		close(fd);
-> 	}
-> 	if (mfd < 0)
-> 		return 1;
-> 	printf("Using %s size=%u erasesize=%u writesize=%u\n", g_mtd_path, mi.size, mi.erasesize, mi.writesize);
-> 
-> 	uint8_t key[64];
-> 	memset(key, 0x42, sizeof(key));
-> 	if (syscall(__NR_add_key, "logon", "ubifs:testkey", key, sizeof(key),
-> 		    KEY_SPEC_SESSION_KEYRING) < 0) {
-> 		perror("add_key");
-> 		return 1;
-> 	}
-> 
-> 	if (ubi_attach(g_mtd_num) < 0 || ubi_mkvol() < 0)
-> 		return 1;
-> 
-> 	const char *opts = "auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none";
-> 	if (mount("ubi0:vol0", "/mnt", "ubifs", 0, opts) < 0) {
-> 		perror("initial auth mount");
-> 		return 1;
-> 	}
-> 
-> 	const int NFILES = 3;
-> 	int fds[3];
-> 	for (int i = 0; i < NFILES; i++) {
-> 		char fn[32];
-> 		snprintf(fn, sizeof(fn), "/mnt/f%d", i);
-> 		fds[i] = open(fn, O_CREAT | O_RDWR, 0644);
-> 		if (fds[i] < 0)
-> 			return 1;
-> 		fsync(fds[i]);
-> 	}
-> 	sync();
-> 
-> 	static uint8_t buf[8192];
-> 	uint32_t x = 0x12345678;
-> 	for (size_t j = 0; j < sizeof(buf); j++) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; buf[j] = (uint8_t)x; }
-> 	for (int i = 0; i < NFILES; i++) {
-> 		if (write(fds[i], buf, sizeof(buf)) != sizeof(buf))
-> 			return 1;
-> 		sync_file_range(fds[i], 0, sizeof(buf),
-> 				SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-> 	}
-> 
-> 	uint8_t *snap = malloc(mi.size);
-> 	size_t got = 0;
-> 	lseek(mfd, 0, SEEK_SET);
-> 	while (got < mi.size) {
-> 		ssize_t r = read(mfd, snap + got, mi.size - got);
-> 		if (r <= 0)
-> 			break;
-> 		got += r;
-> 	}
-> 	close(mfd);
-> 	for (int i = 0; i < NFILES; i++)
-> 		close(fds[i]);
-> 	printf("Snapshot captured %zu bytes\n", got);
-> 
-> 	umount("/mnt");
-> 	ubi_detach();
-> 
-> 	write_str("/proc/sys/vm/dirty_writeback_centisecs", "10");
-> 	write_str("/sys/kernel/debug/failslab/task-filter", "Y");
-> 	write_str("/sys/kernel/debug/failslab/ignore-gfp-wait", "N");
-> 	write_str("/sys/kernel/debug/failslab/probability", "100");
-> 	write_str("/sys/kernel/debug/failslab/verbose", "0");
-> 
-> 	int consec_ok = 0;
-> 	for (int nth = 310; nth <= 430; nth++) {
-> 		if (restore_mtd(snap, mi.size, mi.erasesize, mi.writesize) < 0)
-> 			return 1;
-> 		if (ubi_attach(g_mtd_num) < 0)
-> 			return 1;
-> 		write_str("/sys/kernel/debug/failslab/times", "1");
-> 		char nbuf[32];
-> 		snprintf(nbuf, sizeof(nbuf), "%d", nth);
-> 		write_str("/proc/self/fail-nth", nbuf);
-> 		int rc = mount("ubi0:vol0", "/mnt", "ubifs", 0, opts);
-> 		int saved = errno;
-> 		write_str("/proc/self/fail-nth", "0");
-> 		if (rc == 0) {
-> 			consec_ok++;
-> 			printf("nth=%d mount SUCCEEDED (consec=%d)\n", nth, consec_ok);
-> 			umount("/mnt");
-> 			ubi_detach();
-> 			if (nth > 400 && consec_ok >= 15)
-> 				break;
-> 		} else {
-> 			consec_ok = 0;
-> 			printf("nth=%d mount failed errno=%d\n", nth, saved);
-> 			ubi_detach();
-> 			usleep(180000);
-> 		}
-> 	}
-> 	free(snap);
-> 	return 0;
-> }
-> --- end test_ubifs.c ---
-> 
->> I think a better solution looks like the error handling path in
->> ubifs_bg_wbufs_sync, how do you think?
->> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
->> index 38972786817e..7f4a64ae800b 100644
->> --- a/fs/ubifs/super.c
->> +++ b/fs/ubifs/super.c
->> @@ -1198,7 +1198,7 @@ static int check_free_space(struct ubifs_info *c)
->>     */
->>    static int mount_ubifs(struct ubifs_info *c)
->>    {
->> -       int err;
->> +       int err, i;
->>           long long x, y;
->>           size_t sz;
->>
->> @@ -1578,6 +1578,13 @@ static int mount_ubifs(struct ubifs_info *c)
->>    out_master:
->>           kfree(c->mst_node);
->>           kfree(c->rcvrd_mst_node);
->> +       for (i = 0; i < c->jhead_cnt; i++) {
->> +               struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
->> +
->> +               mutex_lock_nested(&wbuf->io_mutex, wbuf->jhead);
->> +               cancel_wbuf_timer_nolock(wbuf);
->> +               mutex_unlock(&wbuf->io_mutex);
->> +       }
->>           if (c->bgt)
->>                   kthread_stop(c->bgt);
->>    out_wbufs:
-> 
-> Agreed — locking wbuf->io_mutex and calling cancel_wbuf_timer_nolock()
-> is much cleaner. Note that if mount_ubifs() fails at out_orphans: or
-> ubifs_remount_rw() fails at out: (the authenticated ubifs_recover_size()
-> error paths), c->bgt should stop before freeing mount/LPT state, because
-> an already-woken c->bgt or wbuf timer sync can run bud_wbuf_callback() ->
-> ubifs_update_one_lp() on freed LPT state. In addition, ubifs_umount()
-> (for post-mount_ubifs() failures in ubifs_fill_super()) already stops
-> c->bgt first, but still needs wbuf timers canceled before free_wbufs().
-> 
-Agree.
-> I extracted ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
-> out_timers path and called it before kthread_stop(c->bgt) at
-> out_orphans:, in ubifs_umount(), and at ubifs_remount_rw() out:.
-> Re-running the same QEMU failslab test (including -12 on inodes 65, 66,
-> 67, and root inode 1) passed with zero ODEBUG, KASAN, or LOCKDEP
-> warnings.
-> 
-> I will send v2 shortly with the updated fix and corrected Fixes tag.
-> 
-> Thanks,
-> Ziheng
+Changes in v2
+- Use request_irq() and free_irq(), as suggested by Mark Brown.
+- Mask interrupt sources before clearing the status and read back
+  the status register to flush posted MMIO writes.
+
+v1: https://lore.kernel.org/r/tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com
+
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index baf2bae..59b81ad 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -76,10 +76,11 @@ static void acp6x_enable_interrupts(void __iomem *acp_base)
+ 
+ static void acp6x_disable_interrupts(void __iomem *acp_base)
+ {
++	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
++	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
+ 	acp6x_writel(ACP_EXT_INTR_STAT_CLEAR_MASK, acp_base +
+ 		     ACP_EXTERNAL_INTR_STAT);
+-	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_CNTL);
+-	acp6x_writel(0x00, acp_base + ACP_EXTERNAL_INTR_ENB);
++	acp6x_readl(acp_base + ACP_EXTERNAL_INTR_STAT);
+ }
+ 
+ static int acp6x_init(void __iomem *acp_base)
+@@ -260,8 +261,8 @@ static int snd_acp6x_probe(struct pci_dev *pci,
+ 		}
+ 		break;
+ 	}
+-	ret = devm_request_irq(&pci->dev, pci->irq, acp6x_irq_handler,
+-			       irqflags, "ACP_PCI_IRQ", adata);
++	ret = request_irq(pci->irq, acp6x_irq_handler, irqflags,
++			  "ACP_PCI_IRQ", adata);
+ 	if (ret) {
+ 		dev_err(&pci->dev, "ACP PCI IRQ request failed\n");
+ 		goto unregister_devs;
+@@ -355,6 +356,8 @@ static void snd_acp6x_remove(struct pci_dev *pci)
+ 	int ret, index;
+ 
+ 	adata = pci_get_drvdata(pci);
++	acp6x_disable_interrupts(adata->acp6x_base);
++	free_irq(pci->irq, adata);
+ 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
 
