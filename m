@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355671;
-	b=RFAQu1x/sMn22HJixGR77NxuRk3Bff17F58f3+3NioVtZXuTflSRhyJmojNGvwz6w4wQ
-	 CvBo1s4go/91jK4Yz7pbwOV1Cn4++lcpAlCbsMcDiHNMykqM4OoVA0g8a0mCPlJ0gmOwz
-	 0LJ/lt4TsW41YhcZHZYb1/7+bf6LfuVW0Ni2NyMYWNczZD4wDRLvYBWWoQmmD2leCZeSB
-	 t65YXe0IwdFMI0XjDWAmxBV0KYA5xf+dvwp4C3w4nIX7W+NTRGYnAz8lFvfjgBxL8K+C4
-	 prX9AGdIe7W/jW4mw7bpqUbkW3vKbzugRuuI2jDezgTp4lZQl0u0IRFRdwO87TACPlQ==
+	t=1797355674;
+	b=3qykVwj3d9Pbk/8huOat162TDAp95g/RRP1Gn/ue+wEvBWJmcPVlb3w9a2bsiDWiRlE0
+	 9rzji5P1935+URPy7AHcm0KUHDh/ZqctaKsQGMW4ucrAgYJXP//CFta4gte0LbR6wZ4af
+	 B8P8bnj8mKvz0A62C4mlKcMlAi4hYphh/hzoT9fiauS/3STyrN68kwTXDoL8OhmuhYQ+v
+	 cWYwxBLEh02BH54BIRpQqLlZ/q3sYfbbsEtgZGXOXJ9uu5BaTMWDI1zDcHHZnnVR8Wmyu
+	 fYBU+tbwbR41ULy3JaPz1H34Frcr1j/lpmiRdsK7EKCzifKDEL+9VNSmDhR8nWIe6ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355674;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pmKPgk1O7CGiK1iesvHjkXU4g9KimWqvtLClFRBmDyI=;
-	b=qYZ3UO8AQPLTkteHW7y5x4kzHxHNNW3MGrHanqyIM41PEozF+UmnL4H5ik+qG7AoNSBz
-	 MCAfMi+3lpr3csgjjJp9avRp81dP9QfQqQ1k0vQIZURsA7TCb28Dirf+WYNb3DydUzuDM
-	 gvGrBdMjmNHHJOeFdUt59eV3V9Y2+gLF1b+5kEyTB1jk3Afai4rvPaFgasB207/WXsJ+L
-	 /duilw2MYBvfPeDqfTMP0W35i6pDCUjf58/OPl5Sz+IyVQ7bwv4nlRdT12bzzl5d+8oQ+
-	 CCsnwUQwwlPj6Pe6OQkR6BbSawWQBTKlxHTI+e8h/H7ClGPleqZAumiNCRTsNEQS/5g==
+	bh=1KssKjoV9DSbeHhqoV+dyGhBcR/+BVsjJ4u6yTX+tFU=;
+	b=EcZ6Biiq3ZSHxPnmdc+RHjY3EJLBQXUlmBTMz/EMYWCEfiMo4L+SpB+9VnFECqt062dX
+	 fatkV2tvKYF3ZKfgySnkTTDwL+7Oeay6dYqtgRtv++OkKNZQw80GGhGTwbpx8d99ht0At
+	 QUkt2tzS43iQKVvwLZKLIHBXK86CO/r2hs5DN/cAggcZhPc5FZY+paI9Jf3ZxWWSoQlVc
+	 Z2fJsvp3jVZTOWsj3AR2pRN76wp8LYgHowTlEohoELPNuNfiTYcc1bzudCNMRwyNYOb5x
+	 dbEM5aD3Cnfg7/UFP64Eo+ds439YHMnrsYLf0cLkZH7WeMJwQAYMEobFcWz8Yi7OO5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vIJEjUxH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s7sRhbUX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BD5606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68325606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vIJEjUxH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7391F01564;
-	Tue, 15 Dec 2026 17:27:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s7sRhbUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851B71F00936;
+	Tue, 15 Dec 2026 17:27:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355671;
-	bh=pmKPgk1O7CGiK1iesvHjkXU4g9KimWqvtLClFRBmDyI=;
+	s=korg; t=1797355674;
+	bh=1KssKjoV9DSbeHhqoV+dyGhBcR/+BVsjJ4u6yTX+tFU=;
 	h=Subject:To:Cc:From:Date;
-	b=vIJEjUxH0XryA4Uo8CUpUnfF1nMzX9U4dXr4V7V+ODnT/90lbfMPAEddLxa0ZsJNd
-	 O4qBMax+yNFaoVNPUA833ZGaFWDGZkGE1IWuyXHXiE2Q9794GEgs3kRyGm3BnENDwh
-	 8WP9yOoUDoB2CjOOgAj3PFurfUX2x/6MIWigTqmY=
-Subject: FAILED: patch "[PATCH] mm/rmap: avoid reusing batched TLB flush generations" failed to apply to 6.1-stable tree
-To: david@kernel.org,akpm@linux-foundation.org,azpijr@gmail.com,harry@kernel.org,swidowski@google.com,ying.huang@linux.alibaba.com
+	b=s7sRhbUXSd+VpkNS1o0aNTua0p8Ukm/G6SDH5Vp+ppGKD/djIGt+7kZQDQxALiM1I
+	 TZyvyJvQSNIm1gqHB/+xjEAT5r6uuf0m0QfWZ0UkoohrrAK43NwcZrMkld9P3/1Yqw
+	 DnVNaH1dJRXQyVmpMzgiHSa7g9DHz9OfjAHUW5MI=
+Subject: FAILED: patch "[PATCH] mm/slab: don't queue the page cache work under krcp->lock" failed to apply to 6.12-stable tree
+To: zhanxusheng@xiaomi.com,harry@kernel.org,urezki@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:21:11 +0100
-Message-ID: <2026121511-taps-providing-084a@gregkh>
+Date: Tue, 15 Dec 2026 18:21:21 +0100
+Message-ID: <2026121521-magical-corporate-ae35@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 40e0fcedf9c39c3a4a0100323c101506b4206394
+git cherry-pick -x 0983f88e2d6d734dc35cd9ba4f4c3b4082555024
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121511-taps-providing-084a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121521-magical-corporate-ae35@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,231 +79,78 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 40e0fcedf9c39c3a4a0100323c101506b4206394 Mon Sep 17 00:00:00 2001
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 25 Nov 2026 10:34:46 +0100
-Subject: [PATCH] mm/rmap: avoid reusing batched TLB flush generations
+From 0983f88e2d6d734dc35cd9ba4f4c3b4082555024 Mon Sep 17 00:00:00 2001
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Date: Fri, 20 Nov 2026 16:37:07 +0800
+Subject: [PATCH] mm/slab: don't queue the page cache work under krcp->lock
 
-mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
-counter into one atomic_t, and resets both once pending gets large.
-flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
-value it read before flushing.
+Commit 56292e8609e3 ("rcu/tree: Defer kvfree_rcu() allocation to a
+clean context") deferred page allocations to a workqueue. To avoid
+deadlocks with the scheduler, it used hrtimer to queue the work instead
+of queueing it directly.
 
-If the counters get reset and reach that same value again while
-flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
-happened in the meantime are considered flushed. A later zap can then
-skip the flush and leave stale writable TLB entries behind.
+Commit d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory
+pressure") later added a backoff mechanism under memory pressure, but
+did not consider that queue_delayed_work() with delay = 0 immediately
+queues the work and introduced the deadlock commit 56292e8609e3 tried to
+avoid.
 
-Use two separate counters, never reset pending, and let the flusher
-simply store the pending value it read before flushing. To keep pending
-from wrapping around to flushed, pull flushed to pending - 1 once
-pending is more than INT_MAX ahead.
+run_page_cache_worker() runs under krcp->lock, from kvfree_call_rcu()
+callers that may hold more, such as set_cpus_allowed_force() under
+pi_lock, so it kicks the refill work from an hrtimer. Under memory
+pressure it instead queues the work with a delay of
+rcutree.rcu_delay_page_cache_fill_msec, which may be 0, and a zero delay
+queues it at once, taking pool->lock under krcp->lock.
 
-Preventing the wrapping is primarily required because
-try_to_unmap_flush() as called from migration and reclaim code does
-*not* go through flush_tlb_batched_pending(), as it does not iterate
-MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
-would be a problem.
+With the delay set to 0, calling kvfree_rcu() on vmalloc memory under
+pi_lock after a drop_caches makes lockdep report:
 
-As the separate counters are no longer read atomically together, we must
-read "flushed" before "pending" (acquire/release), so a reader can never
-pair a just moved-forward "flushed" value with an older "pending" value.
+  Chain exists of:
+    &pool->lock --> &p->pi_lock --> krc.lock
 
-We'll leave the barrier() between clearing the PTE and incrementing
-"pending" alone for now: it should be a smp_mb__before_atomic(), but
-existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
-TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
-barrier. This should be cleaned up or documented separately.
+A zero delay also defeats the backoff, which is there to defer the
+refill under memory pressure.  Clamp the delay to [1:100000] ms, so that
+queue_delayed_work() always arms a timer, and update the documented
+range.
 
-As dup_mm() copies the counters using memcpy() while they can get
-updated concurrently, a newly forked child could end up with "flushed"
-being "pending + 1" and we could skip a later flush in the child. In
-theory, this might have been possible before (load tearing), but two
-separate counters make that easier to trigger. So let's just reset them to
-0 during fork(). Put it into the existing init_tlb_flush_pending() and
-rename the function to make the name better match the wider scope.
-
-Note: if a flusher stalls between reading "pending" and storing it,
-while "pending" advances by an exact multiple of 2^32, the counters
-could compare equal and we could miss a flush. The same applies to a
-writer that stalls while moving "flushed" forward.
-
-That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
-they cannot get preempted, and wrapping within the ~20s soft lockup and
-RCU stall timeouts would require more than 200 million batched unmaps
-per second on a single mm, which is impossible in practice. Even with
-PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
-refault churn while the stalled task stays off the CPU, which is highly
-unlikely and not a realistic attack vector.
-
-This effectively adds 4 bytes to mm_struct. However, on common 64-bit
-configs it fits into the existing padding, leaving the size unchanged.
-
-[ david: use atomic_t instead of atomic64_t, reset counters during fork(),
-         adjust description ]
-
-Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
+Fixes: d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory pressure")
 Cc: stable@vger.kernel.org
-Reported-by: Kirk Swidowski <swidowski@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Link: https://patch.msgid.link/20261125-rmap-v2-1-0ba817662eac@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Link: https://patch.msgid.link/20261120083707.296481-2-zhanxusheng1024@gmail.com
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index ab69b9930893..71fa0596ff6f 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -551,9 +551,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 0b3c140babd9..0d1d76a6af70 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -5763,7 +5763,7 @@ Kernel parameters
+ 	rcutree.rcu_delay_page_cache_fill_msec= [KNL]
+ 			Set the page-cache refill delay (in milliseconds)
+ 			in response to low-memory conditions.  The range
+-			of permitted values is in the range 0:100000.
++			of permitted values is in the range 1:100000.
  
- void pfnmap_track_ctx_release(struct kref *ref);
+ 	rcutree.rcu_divisor= [KNL]
+ 			Set the shift-right count to use to compute
+diff --git a/mm/slab_common.c b/mm/slab_common.c
+index 41dea01a8c1f..6fb453118641 100644
+--- a/mm/slab_common.c
++++ b/mm/slab_common.c
+@@ -2262,12 +2262,12 @@ void __init kvfree_rcu_init(void)
+ 			WQ_UNBOUND | WQ_MEM_RECLAIM, 0);
+ 	WARN_ON(!rcu_reclaim_wq);
  
--static inline void init_tlb_flush_pending(struct mm_struct *mm)
-+static inline void mm_init_tlb_flush(struct mm_struct *mm)
- {
- 	atomic_set(&mm->tlb_flush_pending, 0);
-+#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
-+	atomic_set(&mm->tlb_flush_batch_pending, 0);
-+	atomic_set(&mm->tlb_flush_batch_flushed, 0);
-+#endif
- }
+-	/* Clamp it to [0:100] seconds interval. */
+-	if (rcu_delay_page_cache_fill_msec < 0 ||
++	/* Clamp it to [1:100000] milliseconds interval. */
++	if (rcu_delay_page_cache_fill_msec < 1 ||
+ 		rcu_delay_page_cache_fill_msec > 100 * MSEC_PER_SEC) {
  
- static inline void inc_tlb_flush_pending(struct mm_struct *mm)
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 1ed35d258d2e..9f51a0ec6745 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1407,7 +1407,8 @@ struct mm_struct {
- 		atomic_t tlb_flush_pending;
- #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
- 		/* See flush_tlb_batched_pending() */
--		atomic_t tlb_flush_batched;
-+		atomic_t tlb_flush_batch_pending;
-+		atomic_t tlb_flush_batch_flushed;
- #endif
- 		struct uprobes_state uprobes_state;
- #ifdef CONFIG_PREEMPT_RT
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 77d6c8fc38c6..63014f5fef42 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1109,7 +1109,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
- 	mm_pasid_init(mm);
- 	RCU_INIT_POINTER(mm->exe_file, NULL);
- 	mmu_notifier_subscriptions_init(mm);
--	init_tlb_flush_pending(mm);
-+	mm_init_tlb_flush(mm);
- #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
- 	mm->pmd_huge_pte = NULL;
- #endif
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 65646ed6fc45..038435994b99 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -731,22 +731,12 @@ void try_to_unmap_flush_dirty(void)
- 		try_to_unmap_flush();
- }
+ 		rcu_delay_page_cache_fill_msec =
+-			clamp(rcu_delay_page_cache_fill_msec, 0,
++			clamp(rcu_delay_page_cache_fill_msec, 1,
+ 				(int) (100 * MSEC_PER_SEC));
  
--/*
-- * Bits 0-14 of mm->tlb_flush_batched record pending generations.
-- * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
-- */
--#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
--#define TLB_FLUSH_BATCH_PENDING_MASK			\
--	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
--#define TLB_FLUSH_BATCH_PENDING_LARGE			\
--	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
--
- static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
- 		unsigned long start, unsigned long end)
- {
- 	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
--	int batch;
- 	bool writable = pte_dirty(pteval);
-+	unsigned int pending, flushed;
- 
- 	if (!pte_accessible(mm, pteval))
- 		return;
-@@ -755,23 +745,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
- 	tlb_ubc->flush_required = true;
- 
- 	/*
--	 * Ensure compiler does not re-order the setting of tlb_flush_batched
-+	 * Ensure compiler does not re-order the pending count update
- 	 * before the PTE is cleared.
- 	 */
- 	barrier();
--	batch = atomic_read(&mm->tlb_flush_batched);
--retry:
--	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
--		/*
--		 * Prevent `pending' from catching up with `flushed' because of
--		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
--		 * `pending' becomes large.
--		 */
--		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
--			goto retry;
--	} else {
--		atomic_inc(&mm->tlb_flush_batched);
--	}
-+	atomic_inc(&mm->tlb_flush_batch_pending);
-+
-+	/*
-+	 * If no flusher ran for a long time, "pending" could wrap around and
-+	 * catch up with "flushed". Move "flushed" forward to prevent that.
-+	 */
-+	pending = atomic_read(&mm->tlb_flush_batch_pending);
-+	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
-+	if (unlikely(pending - flushed > INT_MAX))
-+		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
-+		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
- 
- 	/*
- 	 * If the PTE was dirty then it's best to assume it's writable. The
-@@ -805,25 +793,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
-  * if required. This will cost one additional flush per reclaim cycle paid
-  * by the first operation at risk such as mprotect and mumap.
-  *
-- * This must be called under the PTL so that an access to tlb_flush_batched
-- * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
-+ * This must be called under the PTL so that an access to the batch counters
-+ * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
-  * via the PTL.
-  */
- void flush_tlb_batched_pending(struct mm_struct *mm)
- {
--	int batch = atomic_read(&mm->tlb_flush_batched);
--	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
--	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
-+	/*
-+	 * Read flushed before pending. Pairs with atomic_set_release() in
-+	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
-+	 */
-+	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
-+	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
- 
--	if (pending != flushed) {
--		flush_tlb_mm(mm);
--		/*
--		 * If the new TLB flushing is pending during flushing, leave
--		 * mm->tlb_flush_batched as is, to avoid losing flushing.
--		 */
--		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
--			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
--	}
-+	if (pending == flushed)
-+		return;
-+
-+	flush_tlb_mm(mm);
-+	/*
-+	 * Only set "flushed" equal to "pending" after flushing the TLB.
-+	 * Racing flushers that store an older value can only cause an extra
-+	 * flush.
-+	 */
-+	atomic_set(&mm->tlb_flush_batch_flushed, pending);
- }
- #else
- static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+ 		pr_info("Adjusting rcutree.rcu_delay_page_cache_fill_msec to %d ms.\n",
 
