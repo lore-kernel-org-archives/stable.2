@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344964;
-	b=ezwi/g/IRWoZU12zMSCanMGD1QfXMUeAloNnp2n2gx9jiMdizkt5cQc8VG8llJ8vr2+i
-	 rnREkiWmIl74ndCsVhlqsgE9bdCkRuINy6tWAa4+1/CmGVA90vmcoSxUJyTnY4BpeJLgQ
-	 PtULSUZTDFtcGIJMZQlkKK2RHLrNch1N12gzeg1wNB+i0JUQYqKckgzKn0R/Q35QMgSAv
-	 SKKTGkOpBU01HtDT+QONSXh6qdNkng16FBrBshUQuMk9mjIXJ/Hv7nJ/PRqBUo+FLCDOE
-	 eMFLLE15C56ZjQ3baVHPYNp9ycr8BdDbEMgh3YEFCCDtMaK8AWaYQrvGIv6SXG5pQbw==
+	t=1797344967;
+	b=Z1RAh60GDGaKErF3tXmYhoLPLsvn/giXlBTRiPKBnywr1OdEhFABVB5tc+NLNnnRs1Sx
+	 1Tly5MidcCXqF5P+053NZ/1C8vT+o/wjU3Qyg4b0al7O7hnVOOgdrfWo79nZmznpfUVDj
+	 LzUtsyjDq8yHWnjguca3Thv15v/qZe3S3A0HciqYaruMoCYuCYUPfmXgPLVF2NuOAAxlQ
+	 iN0gsVbeFmLp+lC3VwMY42PwnCiP+eAKbzJSHQ9u2jnj83WymgZnopPY8b2ETpeLoK9Tc
+	 OuBimGIJNIOOyNB67PSEDL1s+SHDwosaSgBgHoEg9qfNmSIFw4dtaRXwEh5GpFSZ4Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344967;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=lBQ9IH+X0K7MJpZPo0+xmO0C2uCvxSwsMfiuPA2jD+0=;
-	b=evS4oKiq7/cOmY8dBIQIKTKpm3N578jMhGx1f2l4NWBoPoOwSnIDLshbWrnB8CYF1/o7
-	 32eTSA//B4ILiDYxJF327PPy6J7L3dfgEYn68N59i8ILmzGonFd9QoqGpmcaL6RmaF2nd
-	 qvhwdTkyy067r6kmFKql9WSCym1rwg+OzxkYJPklvdTTT+CiWkxxU8g1DB6DOs1E0Z4CE
-	 tOOtIP4vJnT1fnPVGA/npoYvFacHtQGjbE8N77iiZjGMksaq2jX0Zn24Ey7lDGJ2CijkT
-	 bkLqt3OvhsbMUE/mS15rwjSjG9nQTK90tTIduUWWKOpowh3C+thNP2sQQYBlt54lk6w==
+	bh=CBuSDu+mTGabsxcR8YitLsPFtSPhpND53cqbd7GpDrU=;
+	b=ZlB66qj1wCijNT9TcXgcKoCnfERkm6AWmeXOYcxm570q/Td7diHRyBCCq9ccmfd3Cuno
+	 m2wd+CDo83bas6c+7kaagx0G0VOz2nVlGutBv/F12FrCSnc/8Oedz8IbEghAwtlmZeYJN
+	 FaOb4pVeiE4cg0ZHDvjPtRYDPPEfwWxwoPLiPj1MmQtA3TrGIDVwi+gsZBaPmKundvdCP
+	 YgUXekAaA2FJVLE+ylJyNDHjoRTQWIgoSFK32lOg09Zt9NEbBbsP8BupNDvRuhRAxd7Qu
+	 JA+dZRjQt3vbfaX5no+0F0gpYGPsV0ypQ2CqkEgoQ2I1uWUoxeEoiBnWQkG5wf1KZOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ilpB4K84;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RflZ+DSB;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F87F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F87F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097CE606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097CE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ilpB4K84
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RflZ+DSB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797344963;
+	s=mimecast20190719; t=1797344966;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=lBQ9IH+X0K7MJpZPo0+xmO0C2uCvxSwsMfiuPA2jD+0=;
-	b=ilpB4K84k8inRSxCWlFOowLEzdPMXy3qxYW3D4mZ1qWnDMpAA/eyPrO2msmbCci0a1JoFy
-	yW2Z2cvn6O8b+pZTFIOaoBGBO8tQmqcg+LgzFNW2aBo2WlL+AExXuWzN6EJNZuuz2lnyta
-	HyA/rfqL61lbqa3ww1lCTbDl1vNCh6o=
+	bh=CBuSDu+mTGabsxcR8YitLsPFtSPhpND53cqbd7GpDrU=;
+	b=RflZ+DSBRPLuwfuylQSzXxikfqpR5Xcb1rLvgN8Ky83Yy3uLiwIdSSeQot7r4Aj/mr0Tf8
+	O/iKc//Xe6rZ5O/Jq+bBbgKV5UTTdG89/U1M75FsKqFeYJ7/4NQb4LzfKH+BpXuGJOit/Y
+	zR373BCjUyOQ71Or+YQEJ3KijhH1kts=
 Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-263-vw3jc1wqMoOpO4L37_wuZg-1; Tue,
- 15 Dec 2026 14:29:19 +0000
-X-MC-Unique: vw3jc1wqMoOpO4L37_wuZg-1
-X-Mimecast-MFC-AGG-ID: vw3jc1wqMoOpO4L37_wuZg_1797344958
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-578-0O-9cDBtM1CXS0EMhaia-g-1; Tue,
+ 15 Dec 2026 14:29:22 +0000
+X-MC-Unique: 0O-9cDBtM1CXS0EMhaia-g-1
+X-Mimecast-MFC-AGG-ID: 0O-9cDBtM1CXS0EMhaia-g_1797344961
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2A31D1965637;
-	Tue, 15 Dec 2026 14:29:18 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 84BA119560A2;
+	Tue, 15 Dec 2026 14:29:21 +0000 (UTC)
 Received: from loberman-thinkpadp16gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5DE8F18001FD;
-	Tue, 15 Dec 2026 14:29:17 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C0F9918001FD;
+	Tue, 15 Dec 2026 14:29:20 +0000 (UTC)
 From: Laurence Oberman <loberman@redhat.com>
 To: stable@vger.kernel.org
 Cc: njavali@marvell.com,
 	mkp@kernel.org,
 	Sashiko <sashiko-dev@google.com>
-Subject: [PATCH 6.6.y] scsi: qla2xxx: Take the port from ISP control/status
-Date: Tue, 15 Dec 2026 09:29:15 -0500
-Message-ID: <20261215142915.2570544-1-loberman@redhat.com>
-In-Reply-To: <2026121547-isolating-amply-ba3e@gregkh>
-References: <2026121547-isolating-amply-ba3e@gregkh>
+Subject: [PATCH 6.1.y] scsi: qla2xxx: Take the port from ISP control/status
+Date: Tue, 15 Dec 2026 09:29:18 -0500
+Message-ID: <20261215142918.2570568-1-loberman@redhat.com>
+In-Reply-To: <2026121547-palpable-certainly-3939@gregkh>
+References: <2026121547-palpable-certainly-3939@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,7 +107,7 @@ Tested-by: Laurence Oberman <loberman@redhat.com>
 Reviewed-by: Laurence Oberman <loberman@redhat.com>
 Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ loberman: 6.6.y has no ISP29xx support; dropped the IS_QLA29XX() check
+[ loberman: 6.1.y has no ISP29xx support; dropped the IS_QLA29XX() check
   and the 29xx portnum hunk. ]
 Signed-off-by: Laurence Oberman <loberman@redhat.com>
 ---
@@ -115,7 +115,7 @@ Backport notes: stable trees before 7.3 have no ISP29xx support, so the
 IS_QLA29XX() check and the 29xx portnum hunk are dropped; the rest is
 unchanged.
 
-Testing: compile-tested on 6.6.y. The same change, backported to a
+Testing: compile-tested on 6.1.y. The same change, backported to a
 5.14-based RHEL kernel, was tested on an ISP2281 (28xx) on bare metal
 and with Hyper-V DDA simulated (PCI_INTERRUPT_PIN and PCI_FUNC() forced
 to 0): ctrl_status restores ports 0/1 and the correct WWPNs.
@@ -126,7 +126,7 @@ to 0): ctrl_status restores ports 0/1 and the correct WWPNs.
  3 files changed, 76 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
-index 37a308c..a7f415d 100644
+index 487172f..af2af84 100644
 --- a/drivers/scsi/qla2xxx/qla_dbg.c
 +++ b/drivers/scsi/qla2xxx/qla_dbg.c
 @@ -10,7 +10,7 @@
@@ -136,8 +136,8 @@ index 37a308c..a7f415d 100644
 - * | Module Init and Probe        |       0x0199       |                |
 + * | Module Init and Probe        |       0x019b       |                |
   * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
-  * | Device Discovery             |       0x2134       | 0x2112-0x2115  |
-  * |                              |                    | 0x2127-0x2128  |
+  * | Device Discovery             |       0x2134       | 0x210e-0x2115  |
+  * |                              |                    | 0x211c-0x2128  |
 diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
 index e7ded95..cb342da 100644
 --- a/drivers/scsi/qla2xxx/qla_fw.h
@@ -155,10 +155,10 @@ index e7ded95..cb342da 100644
  #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
  #define PBM_PCI_33MHZ		(0 << 8)
 diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index d343bda..25d32fc 100644
+index d1d42e0..663c5e4 100644
 --- a/drivers/scsi/qla2xxx/qla_os.c
 +++ b/drivers/scsi/qla2xxx/qla_os.c
-@@ -2648,6 +2648,68 @@ static struct isp_operations qla27xx_isp_ops = {
+@@ -2643,6 +2643,68 @@ static struct isp_operations qla27xx_isp_ops = {
  	.initialize_adapter	= qla2x00_initialize_adapter,
  };
  
@@ -227,7 +227,7 @@ index d343bda..25d32fc 100644
  static inline void
  qla2x00_set_isp_flags(struct qla_hw_data *ha)
  {
-@@ -2819,7 +2881,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+@@ -2814,7 +2876,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
  		/* Get adapter physical port no from interrupt pin register. */
  		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
  		if (ha->port_no == 0) {
@@ -242,7 +242,7 @@ index d343bda..25d32fc 100644
  			ha->port_no = PCI_FUNC(ha->pdev->devfn);
  		} else {
  			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
-@@ -3182,7 +3250,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -3180,7 +3248,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
  		ha->mr.host_info_resend = false;
  		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
  	} else if (IS_QLA27XX(ha)) {
@@ -250,7 +250,7 @@ index d343bda..25d32fc 100644
  		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
  		ha->mbx_count = MAILBOX_REGISTER_COUNT;
  		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3199,7 +3266,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -3197,7 +3264,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
  		ha->nvram_conf_off = ~0;
  		ha->nvram_data_off = ~0;
  	} else if (IS_QLA28XX(ha)) {
@@ -258,7 +258,7 @@ index d343bda..25d32fc 100644
  		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
  		ha->mbx_count = MAILBOX_REGISTER_COUNT;
  		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3236,6 +3302,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -3234,6 +3300,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
  	if (ret)
  		goto iospace_config_failed;
  
