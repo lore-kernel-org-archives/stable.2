@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351202;
-	b=cs+rYodn8olB/T1WZNJu4mP4iRj53a7IqrfxivjdPR6BCb60pymcwOmzxlURMF610X8e
-	 +jHnYCwm75oVW4JKVh002GUsQC/n9LdlYinuSuDxQosipGKzAmC1GOIQ0UjYtOtvZZO1q
-	 EnnL80Sf+Uv9GbGXW/furqypQc8SuqXRYy4Qk+qIfgFQkxWfvphc/AJuwlfpeRTAUieAY
-	 ecwku/a+76v50kf/3243Lw8NNLvCL/qAiyfjNSCSiTVQ7v95c8TzCLTO/ygeC8jdPhgRl
-	 8Hkr3+IuAk7dC/AozyWpKASPy4nsRj3qQAJah/kdkqgu39NgMuqJFnmusHDBXcMQ62Q==
+	t=1797351222;
+	b=T98a9RPDIgT9WDXmxKeg5zQVFIATIqpfEuvZ4r5qBqZFyQ4V7Iu80aXoUnhAHVNj5V1n
+	 yO3CF+FlUW9jU/0Yuk8ggDrZSp5vjs163aJdamelD5VQKoJE9VW8/5efpWrWG6nVEeaJq
+	 MaECg+4b45ZSenCcSxN4A3JYC9CbbtC4pH+hZIXIiuL9RnfLy3Sex9G15/Cdvip7ADUnf
+	 V6YHm7SmVxr106qN5JiyXdYWkZZL7RKPAanptJd467d3O6vfOfrorE5eKkFoFSf1YBCEu
+	 UAPU9ovzKwFlx6lhdgak1K86at4Lu/J0VgBgdXhFKg8b/OkKYWut1wGLLArtULMF6wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351202;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=CBfUtOs2AgiaP82q7zI1DJR/fZCQhed+S+dggRIDgvM=;
-	b=sFXjDRiwq8tc5dPEkOhga6ZApg5/AjJoa/iSRgvPbvqlYZGEpYSz3+FikhJEQlKoUpYi
-	 zI13BNBHCCmCVHu28cvERUZPnQ4l686g6TBrjCVWcb1iOvODAhGaAqQtA30RGvEm+iGCU
-	 TvGKR88RRsY1IQ6VDwyrMDJ/sP7IVsPzj983vD9eS/HOdafDPkZerpimtLdrKWfZ5jYFX
-	 GZ3/S6X5Xh0LLqjm0sSx6mHsSxtdPwPXxpw0Ys/EHUnCUALmJDPPlN3WtZm6LqNUNFEcV
-	 PCuPmK73tYZ359ABI2yv6cXxD7yBYV+wZCJ4NtN2E1fj/dj99RdbQu/ef76SIx8ZTvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JRDdtsZCXeDfRYirGnstUcpKkKP3c7reXr53jOkUrJ0=;
+	b=0Vgh+OfhpZYEoKO4vrFAOLE8bVSaDAPlUdorEBhTuXCX6mPrf2Io7DTH4nmVpC4o2hfd
+	 9qG8+g25FwJ7GNUAefDRGg4eFx6BNwLkYivxCdignpZAMwHVjZqiK0AlU1b427Sv1NAYu
+	 Ep01Wgks/eVPR07P2VZ8styhZQIkXeV+A0dwvcIOsQdTs52BzMFQqM3f750Z8WWI/8swk
+	 NnrS4JlIy8avInwdRF7cECB1m72hvmO9whksq2Cd8WoprdDwp6zaunnICaULxLCxrqKHJ
+	 67f9MS6nZGgHogz5LV+JwRd0A1eDwEEn6mwvbn56MLDgahWFQD9ca6oofhw/WvbvLwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vincentlarkin.com;
-	spf=pass smtp.mailfrom=vincentlarkin.com;
-	dkim=pass header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=WJOB+D71;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=uN2JDP+n;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF078606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF078606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vincentlarkin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vincentlarkin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vdfYVKS9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF6DE606A31D;
+	Tue, 15 Dec 2026 16:13:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=WJOB+D71;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=uN2JDP+n
-DKIM-Signature: a=rsa-sha256; b=WJOB+D716Dacxx0N9yyO1Db8JOIfphBDaud7NHKC79nXz7wmMrDXgLhO4hdHi72bdO54vV/YIKL25sD9hthZoSR/x4m1uCZnXcl2px2PpF8wjAvf1j4hA0+caFR6HwsK6ej+XppmAG/cUqMITIFjJnmflbZDg8LSGOCJ4nuXPk07JdxPGQCByP/5dzLcStEE+lDcOCFTpBFevjD+JYQ/T5IkKQLDe8PxLgqZbkkJXQ3Q0a8FkTJHOQe0uoKQTEJaiYSEMcXFw3xzSrCrqhshW0Ix0bZp8OIUgvbeI+TlbplaCuF7UxuTXgF21Xw8vrZL+s3SfC8ru0fbcxuOVvhmOA==; s=purelymail2; d=vincentlarkin.com; v=1; bh=vQZ5SKBVW4QBnd+MhkBW1YJK0Ql6a4/yG2miSZ1kdxs=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=uN2JDP+niDSkwfHbX6DVAYFci6jZoCnxoBKfMwLXSJELe3Jk3GmDcXuLNvfdLAiXBdOAHDXAe3xIncxSpibGNAfwjRmK/RYV0MyZidd+IKm8l0yKMczAMN5NYlKzr5amxkRPCmBzLHVhFVoPnSWmGGyB9nLHvD/aKyJ1Dqd9Xhc59GfymlH9okQacUJ6mncIz1eFh0wCa0PqFAw27QnA7UvCDqIz0k64hNfKuKyxQnvJpWAO/R+uihWVJbI3eFQIHAugG2AyTxgjktBDRdyLWTdFbU1ZpL/txlHfVsN1sYbZtkOQi/xn1tMWl2ev+dBHEBzmzC2GvqjIgRobLQ59kg==; s=purelymail2; d=purelymail.com; v=1; bh=vQZ5SKBVW4QBnd+MhkBW1YJK0Ql6a4/yG2miSZ1kdxs=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 378115:29859:null:purelymail
-X-Pm-Original-To: stable@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1082298841;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 15 Dec 2026 16:13:14 +0000 (UTC)
-From: Vincent Larkin <vincent@vincentlarkin.com>
-To: stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3.y] ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite webcam
-Date: Tue, 15 Dec 2026 10:12:57 -0600
-Message-ID: <20261215161257.22889-1-vincent@vincentlarkin.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026121550-eggshell-ditto-8757@gregkh>
-References: <2026121550-eggshell-ditto-8757@gregkh>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vdfYVKS9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7547A497;
+	Tue, 15 Dec 2026 08:13:38 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 251CC3F632;
+	Tue, 15 Dec 2026 08:13:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797351221; bh=FVb5e+j1S5UOKei1zvFYIT38m8/KNk9zcIT209uSZ8g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=vdfYVKS9figsWbVp4McWdVXNX6nx5TnEB1C3tf3X5yont39bp2V4JzQ1WPgDByONl
+	 qGxQcAV69nm08vgia/ocMtOe61QaYPk6fHvTaHFe2xh/LkdnyRj3uenDLMRsXr/XDT
+	 uo64cuI68whJG7b3l6Z8gEm0YfkW6udcLZNDtw6E=
+Date: Tue, 15 Dec 2026 16:13:35 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Vladimir Murzin <vladimir.murzin@arm.com>
+Cc: Yu Zhao <yuzhao@google.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	liulhong617 <liulhong617@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+Message-ID: <ayFnLzHvpB8I-nyc@arm.com>
+References: <20261211011419.3785272-1-yuzhao@google.com>
+ <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,58 +64,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
 
-The NexiGo HelloCam Lite (USB ID 3443:e972) exposes its microphone as
-a UAC1 capture device, but every captured sample is zero. The stream
-runs at the expected rate and the mixer controls respond, yet the data
-is pure digital silence at every supported sample rate and volume
-setting, with or without video streaming.
+On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
+> On 12/11/26 01:14, Yu Zhao wrote:
+> > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> > reserved memory") rounds each memblock range inward to page boundaries
+> > in map_mem(), so that a no-map reserved-memory region that isn't page
+> > aligned doesn't end up in the linear map.
+> > 
+> > However, the sub-page fragments that this leaves unmapped at either end
+> > of a range are still free in memblock. An early memblock allocation can
+> > then return memory that isn't in the linear map, and the kernel faults
+> > on the first access to it. For example, a 128-byte no-map region at
+> > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> > unmapped but free, and the kernel crashed early in boot when it zeroed
+> > memory that alloc_reserved_mem_array() got from there. The page
+> > allocator isn't affected, as memblock_free_all() only frees whole pages.
+> > 
+> > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> > allocate from them.
+> > 
+> > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> > Cc: stable@vger.kernel.org # v7.3+
+> > Signed-off-by: Yu Zhao <yuzhao@google.com>
+> 
+> There is another issue with sub-page NOMAP still remains [1] open.
+> 
+> Ard, Mike,
+> 
+> It seems that conversation on [1] ended up without any conclusion, or I've
+> missed something?
+> 
+> [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
 
-Applying the same flags as the sibling NexiGo N930AF (1bcf:2283) and
-N930W (3443:930d) entries fixes it. Tested on 7.3.4 via the
-quirk_flags module parameter, each case after a physical replug:
+I'd rather go with Ard's suggestion of rounding outwards in
+memblock_mark_nomap(). IIUC it fixes both this crash and the
+pfn_is_map_memory() problem. With the rounding in place, I think we
+could also revert 7ace06a01efa.
 
-  no flags                                         -> all-zero samples
-  QUIRK_FLAG_GET_SAMPLE_RATE                       -> all-zero samples
-  QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16 -> real audio
-
-The resolution flag is the one that matters here: GET_SAMPLE_RATE
-alone does not help, and unlike the N930W this device never logs
-"cannot get freq". MIC_RES_16 alone was not tested; both flags are
-kept to match the sibling entries. Re-enumerating the device in
-software after changing the flags was not enough; a physical replug
-was needed.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
-Link: https://patch.msgid.link/20261129025538.1177602-1-vincent@vincentlark=
-in.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-(cherry picked from commit 052a737e3ac2ec487f8e85b08f973779354b34fe)
-[ Context adjusted: the MOONDROP DAWN PRO2 (35d8:011d) entry that
-  follows in mainline is not present in 7.3.y ]
-Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
----
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index ee08b4dfb..a3e6415aa 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2571,6 +2571,8 @@ static const struct usb_audio_quirk_flags_table quirk=
-_flags_table[] =3D {
- =09=09   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- =09DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
- =09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
-+=09DEVICE_FLG(0x3443, 0xe972, /* NexiGo HelloCam Lite */
-+=09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
- =09DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- =09=09   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- =09DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
---=20
-2.56.1
-
+-- 
+Catalin
