@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364205;
-	b=x/xUxmVoUHTft6mq5/1qfRlay6e/ksCPVv4xn1DM8S8PK/+mnIc8DDYZwTDhPQ5v4B/G
-	 jol4DZ5TlLIfxCIKZAUFoXYWdiLqJGn9c0cG/3miJWCm2xsOLXG6B3R3qPUg2nUTr73YB
-	 GX69mvLvAKOwSUtG9NSyGR8F8VZL5/i4kUdFPNdyba30axGveFHKc6mkrsKALdDp0cUzh
-	 ccaV1dJpWyom+J8+TRbritfcxacQZ1bDdGHdkZ33Enn3b+RQwbVGkrp2wNfCiozVr4qBM
-	 lplhH/wpc7e6i9CUDOpUNVHO/ze5ivc6kBsozVpYrUMxnEB3FO8PdSGdSkIjd3aJb1A==
+	t=1797364212;
+	b=1iTVSwSMh9kquHcLIdndzViMwrkZxNbc4XikfEorbgQWLxkllQbAbW7c/q3kZCEMzfH4
+	 bG5zVHKTX8SX/tB+cjsBQfHU4TW/E6brD6eRoeWnZMRvs9C+BrJTVYwFbHPVy9XTLjQNE
+	 HfhrnbyrSTN1PjpCmygV17mSdKFv0kwhvs7P1E9YgN78+Yq8EoAMTtIOdgO2t83Wr7gXn
+	 0vJl8HoGqUj4WYOelpGo2OjrjM/3JNhfxTAVu6CJjLeYcilvHU2Fvqkgn2h79jMyD3Rq4
+	 QnHqRktK+ViVuwwr6XlYikszlkBym5IEf3QCiQ3MC99Bqpi7r92aJ8hz7J59JTuS6+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364205;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2DXbrYSS32aawsKgyLvCBsug35boGPMNIhxeJm5LzCQ=;
-	b=0pqMPbSSIm9VqlrzkakwjFyEhhoq36MD7vzuAl9OzNKrwoCLZpceinsFpKTKyLzmE3ny
-	 pr7J8mX2v+PBRe4S7jCr4u+Tvzcbzs8ip0jotDTTeGkBkRpvHBQibdNe0oz6JxhCyMU/m
-	 P1lvVy5acI7DGMUQ9b1XbdV8fdj8Lvb5tgmHQHZIf6auGWkqbn0ckHTojuMDA8l36wDXD
-	 NsfoZRltoDqKQNLB93OKcJkJTCpVJSRPB3ZJ0v83Wud/zQoKwyLBCL7QL0BDGYA9nLlR+
-	 pK/qYc0nsyycbCSq8PksMAjRKhwvOLv5I97zBwZsdXdoft8vNIVvrqMikSyT5MD74fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364212;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=vE0WpVZE/WBnfx/9WD2hu8SmNA55yUqLe9gxGKypkys=;
+	b=M0LOvM5VPWXgzBeQQZdk68IWC6QEQGsTmO/4Or5YgC512kr8D+dTuyi+5yNNylJ+Qomq
+	 bOxGPCkCxNCaBxSUx3Ew9/+PctK9qzDRKhWKeIdWwgvoUFRk9BUmjVSy0wG+J2cuvmzLK
+	 FAxdjDq/ZFuaICc/hMrgoRF+piXVLPDFYOF65rB59NncbkswKzDDMPSC35tRucXv7ixjH
+	 WB9bviZqtHtpFPPVdbTVShOjSj3KszIJjSC1iw3gE8lb18mv7mwXAfnlkltq6aH13qg8m
+	 qOQ+Xr05U1moamPu7QhrPmZQZ+XkFr/3lY9hk2c3ppyIjnsNKoS7KTK+rGzKZvPFpbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TogXjxLH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Y3/uKVXL";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C89606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7D0606A31D;
+	Tue, 15 Dec 2026 19:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TogXjxLH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E071F00936;
-	Tue, 15 Dec 2026 19:50:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364205;
-	bh=2DXbrYSS32aawsKgyLvCBsug35boGPMNIhxeJm5LzCQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TogXjxLHwjfvwt7ATNLvu9/exlHDSRyotREYxj3XXNQPRrCuEdjGaNWHWC0YKlrjs
-	 6gVRnH5TuJPirHkCnhmjQ8no8gT7k/vshohKyThbZJ7iLS0AhapGfgcuy7n5TkKXNp
-	 MBDDtrsF5Rin/SwOklljhMMxBZ7UA5n/ImA+RZploAX4MczxB8LrgFL7ZkMUkIzchs
-	 gg5VRdNbMaNP3M9w7fJogaMn3mJslRDcGphg+XRZh7RyfY7orhhfBXeGGAvclt1NBY
-	 cqkjx67O0VfXJWFLf+zfSQPlhY7uou+CVl1Hhsuu5CajqVlV2rU5/j8w7Q0D0SsUdb
-	 cpPTRXOSUf0+A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "William A. Kennington III" <william@wkennington.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as MAX34451ETNA6+
-Date: Tue, 15 Dec 2026 14:50:03 -0500
-Message-ID: <20261215194842.1687818-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121544-grafted-daughter-5a7d@gregkh>
-References: <2026121544-grafted-daughter-5a7d@gregkh>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3/uKVXL
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH0bQL3677706;
+	Tue, 15 Dec 2026 19:49:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=vE0WpVZE/WBnfx/9WD2hu8SmNA55yUqLe9gxGKypk
+	ys=; b=Y3/uKVXLuIA6SrikYn2A7rlPvY1B9ZaP8pfyHI6hRbe7auVIpcSpF+jgp
+	E5kEMl/JBAjltR+1cYLcFhOZBy4w+JkdtErEOjiKXHTl52ugbgKpvAMsTd0lxu8L
+	Lq6rgIjc+ZNuSCdMxROaEurPIP9KOfrEhYrsWGoFvrwTCjk1xa3/yMp1W7/jBcMW
+	Q0DJKwsNks9A6UplL5FKdYsY5X1XD1aPYOP9uv/d21fFPbP+rRWfCR4Jfl+1y0G7
+	mvZ3auT5JALkXNRBdsE90/JrR5tn7l9ckH71yPi5wMrUd6hpQi75xZVVa4Hvdk0B
+	LxJ4eG39u4W5ABiTBAtIES7Jp3gSg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemhtf4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 19:49:51 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFJk01L3889772;
+	Tue, 15 Dec 2026 19:49:50 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h36ft-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 19:49:50 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFJnn4I14877276
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 19:49:49 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 257685803F;
+	Tue, 15 Dec 2026 19:49:49 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7BB1C5805A;
+	Tue, 15 Dec 2026 19:49:45 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.29.62])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 19:49:45 +0000 (GMT)
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
+To: Anna-Maria Behnsen <anna-maria@linutronix.de>,
+        Frederic Weisbecker <frederic@kernel.org>,
+        Thomas Gleixner <tglx@kernel.org>
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>,
+        Anushree Mathur <anushree.mathur@linux.ibm.com>,
+        Gautam Menghani <gautam@linux.ibm.com>, stable@vger.kernel.org
+Subject: [PATCH] timers/migration: Size the hierarchy for uneven NUMA CPU distribution
+Date: Wed, 16 Dec 2026 01:19:38 +0530
+Message-ID: <20261215194938.27061-1-amachhiw@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,57 +96,169 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfX9LUsdE4RaaA8
+ 864DGhOvB3W2rFFkBdGlCTh3ZIFDRkzjjVedMx0wkpBi1bNHYaE5ueljQAadYxGBqmPs/5ycPuh
+ OSjXT7DteTHw3XL2VWFavs9y/lMqezc=
+X-Proofpoint-GUID: d2wduEJCZo50h2B2F9BGRjBLTHMSKNmk
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2199df cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=7FGrlDcDUbapXiNsixcA:9
+X-Proofpoint-ORIG-GUID: d2wduEJCZo50h2B2F9BGRjBLTHMSKNmk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfX21kDiUk2Vyu5
+ /P61dp3iFgt2tnuSDtETKm0bqh1uMJ0wJz87y2oBOr1Y5G4kRcaylgPrB3kWV93fd4yWPzYMiz8
+ D/hlK0rvEYcoxfDr8/8XJ1qi7VWhTLiL9Fe0mXXFQ6qmrDjIKaW/diEtwuq15SMApIcdeM764ZH
+ 3D7tyPG11OZ7C960/tr98uSQXeNzrser6TfxhVxsdKMti6iWSmj56AffDBidrmJnCqDQSvUbcu3
+ W3RYIuDK3Lsl0H0mtDcxTL+SRE2qBEtv92KIh8ww1eBAhC4bQzZodZ9qY0LdwRmExSnJzwWuIup
+ zLZGb7R7ugfrBNepJCWq+PHfN37KfXu0MGdadNi/tkoqDzoS++QdWAjQsd4Tq9ha81Io1QimdxV
+ NqlXRPEs5IAD6oF7hZoagoujVEmAX5ZrDQ9/zWxdNtBeHX4S4vwHZUfBGuxVjZKAD8vqynDpkFJ
+ kpmNWP5EeyIyP6J91ww==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150077
 
-From: "William A. Kennington III" <william@wkennington.com>
+tmigr_init() computes the number of hierarchy levels once, at early
+boot, from the number of possible CPUs and possible nodes.  It assumes
+that CPUs are spread evenly across nodes: the node-local levels (cpulvl)
+are sized for DIV_ROUND_UP(ncpus, nnodes) CPUs per node, and the levels
+that connect the nodes (nodelvl) are sized from nnodes alone.
 
-[ Upstream commit 11815f8f5b3200e209d495e796b0d600110bab53 ]
+Groups below tmigr_crossnode_level are never shared between NUMA nodes,
+so each node rounds up on its own and may leave a partially filled group
+behind at every node-local level.  When nodes have different sizes, the
+number of groups at the last node-local level can exceed what a single
+crossnode group (TMIGR_CHILDREN_PER_GROUP children) can take, although
+nnodes alone suggests that one level above is enough.
 
-Per the MAX34451 datasheet, legacy MAX34451 parts return two ISO/IEC
-8859-1 characters in MFR_REVISION (0x9b). On an NPCM730 BMC, both
-MAX34451 devices (MFR_ID 0x4d, MFR_MODEL 0x59) return 0x3236.
+This was seen on a ppc64le KVM guest with 512 possible CPUs, 64 CPUs
+online at boot and 8 NUMA nodes of very different sizes, when the guest
+is grown to 512 CPUs with CPU hot-add.  The same topology fails the same
+way on x86_64 (QEMU Q35, ACPI CPU hot-add), so this is not specific to
+the architecture or the hotplug driver:
 
-Comparing rv >= MAX34451ETNA6_MFR_REV (0x0012) and rv >=
-MAX34451ETNA8_MFR_REV (0x0014) without checking the upper byte
-misidentifies these legacy chips as MAX34451ETNA8+. That switches
-PSC_VOLTAGE_OUT from 1 mV/LSB to 8 mV/LSB, reporting every voltage
-rail 8x too high, and exposes unsupported VIN channels reading -8 mV.
+  node:  0  1  2  3    4    5   6    7
+  CPUs:  8  8  8  8  169  101  99  111
 
-Require rv < 0x0100 before applying the ETNA6+/ETNA8+ quirks. Tested
-on that hardware: the voltage rails read 1x again and the bogus VIN
-channels disappear.
+  cpus_per_node = 64 -> cpulvl = 2, nodelvl = 1, 3 levels, crossnode = 2
 
-Fixes: 19932f844f3f ("hwmon: (pmbus/max34440) Fix support for max34451")
-Fixes: 596f410c05b1 ("hwmon: (pmbus/max34440): add support for newer version of max34451")
+but the topology needs 66 groups at level 0, 13 at level 1, 2 at level 2
+and one root at level 3, which does not exist.  The single crossnode
+group at level 2 takes 8 level-1 groups: one each for nodes 0-3, three
+for node 4 and one for node 5.  CPU 265 is the 65th CPU of node 5, needs
+a 9th level-1 group, and the setup runs out of levels in
+tmigr_setup_groups():
+
+  WARNING: kernel/time/timer_migration.c:1850 at tmigr_setup_groups+0x6d0/0x820
+  Workqueue: pseries hotplug workqueue pseries_hp_work_fn
+   tmigr_setup_groups+0x1a0/0x820
+   tmigr_add_cpu+0xec/0x4f0
+   tmigr_cpu_prepare+0x8c/0xd0
+   cpuhp_invoke_callback+0x1e0/0xa00
+   ...
+   dlpar_online_cpu+0x210/0x290
+   dlpar_cpu_add+0x218/0x660
+  pseries-hotplug-cpu: Failed to online cpu PowerPC,POWER11, rc: -22,
+  drc index: 10000109
+
+The WARN_ON_ONCE(i >= tmigr_hierarchy_levels) fires and the function
+returns -EINVAL from the CPUHP_TMIGR_PREPARE callback.  The CPU hotplug
+operation fails, and so does every following CPU (265 to 511 here), so
+the guest stays at 265 CPUs instead of the requested 512.  Kernels
+without this check (added by commit 6c181b5667ee ("timers/migration:
+Convert "while" loops to use "for"")) do not fail the CPU hotplug
+operation: the hierarchy ends up with a second parentless top level
+group.  Depending on the version this is reported by the single root
+assertion added by commit 868c9037df62 ("timers/migration: Fix
+off-by-one root mis-connection") and by a follow-up WARN in
+__walk_groups(), as observed with a RHEL 10.2 guest, or not at all.
+
+Fix this by sizing the crossnode levels from a bound on the number of
+groups at the last node-local level instead of from nnodes.  Per-node
+CPU counts are not available at this point, because CPUs that are
+possible but not yet present have no meaningful node, so the bound can
+only use ncpus and nnodes: ncpus divided by the number of CPUs a group
+at that level can hold, rounded up, plus one partially filled group for
+every node but one.
+
+For the topology above this gives 4 levels (cpulvl = 2, nodelvl = 2).
+For evenly distributed systems the tree built at runtime is unchanged,
+because tmigr_setup_groups() stops at the first level with a single
+group.  At most one level is added, which costs one more entry in
+hier->level_list[] and in the temporary stack array.
+
+The bound is conservative and not tight: it may allocate one level more
+than strictly needed for some layouts.
+
+Tested on KVM guests with the topology above, 64 CPUs at boot and
+hot-add to 512 CPUs:
+
+  ppc64le (v7.4-rc7)
+    without this patch: "Timer migration: 3 hierarchy levels", WARN at
+                        CPU 265 as above, nproc stops at 265
+    with this patch:    "Timer migration: 4 hierarchy levels; 8 children
+                        per group; 2 crossnode level", all 512 CPUs come
+                        online, no warning in the kernel log
+
+  x86_64, QEMU Q35 (v7.4-rc7)
+    without this patch: 3 hierarchy levels, same WARN at line 1850 from
+                        online_store(), nproc stops at 288 (nodes 0-7
+                        have 8/8/8/8/128/64/64/0 CPUs online)
+    with this patch:    4 hierarchy levels, all 512 CPUs come online,
+                        no warning in the kernel log
+
+Fixes: 7ee988770326 ("timers: Implement the hierarchical pull model")
 Cc: stable@vger.kernel.org
-Signed-off-by: William A. Kennington III <william@wkennington.com>
-Link: https://patch.msgid.link/20261128025223.2680033-1-william@wkennington.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: omitted the data->id == max34451 guard to match the existing revision check ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
 ---
- drivers/hwmon/pmbus/max34440.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ kernel/time/timer_migration.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hwmon/pmbus/max34440.c b/drivers/hwmon/pmbus/max34440.c
-index e14be8ebaad30..1a26cb8b4061a 100644
---- a/drivers/hwmon/pmbus/max34440.c
-+++ b/drivers/hwmon/pmbus/max34440.c
-@@ -246,7 +246,14 @@ static int max34451_set_supported_funcs(struct i2c_client *client,
- 	if (rv < 0)
- 		return rv;
+diff --git a/kernel/time/timer_migration.c b/kernel/time/timer_migration.c
+index f920e73fff51..d3903a7ecd1b 100644
+--- a/kernel/time/timer_migration.c
++++ b/kernel/time/timer_migration.c
+@@ -2109,7 +2109,7 @@ static int tmigr_cpu_prepare(unsigned int cpu)
  
--	if (rv >= MAX34451ETNA6_MFR_REV) {
+ static int __init tmigr_init(void)
+ {
+-	unsigned int cpulvl, nodelvl, cpus_per_node;
++	unsigned int cpulvl, nodelvl, cpus_per_node, ngroups;
+ 	unsigned int nnodes = num_possible_nodes();
+ 	unsigned int ncpus = num_possible_cpus();
+ 	int ret = -ENOMEM;
+@@ -2141,8 +2141,20 @@ static int __init tmigr_init(void)
+ 	cpulvl = DIV_ROUND_UP(order_base_2(cpus_per_node),
+ 			      ilog2(TMIGR_CHILDREN_PER_GROUP));
+ 
+-	/* Calculate the extra levels to connect all nodes */
+-	nodelvl = DIV_ROUND_UP(order_base_2(nnodes),
 +	/*
-+	 * Legacy MAX34451 parts report MFR_REVISION (0x9b) as two ISO/IEC
-+	 * 8859-1 characters (e.g. 0x3236), whereas MAX34451ETNA6+ / ETNA8+
-+	 * use single-byte binary revisions 0x0012 / 0x0014. Require a zero
-+	 * upper byte so legacy parts keep 1 mV/LSB scaling and do not
-+	 * expose unsupported VIN/IIN channels.
++	 * Groups below the crossnode level are never shared between NUMA
++	 * nodes, so every node may leave one partially filled group behind at
++	 * the last node-local level. When the CPUs are not spread evenly, a
++	 * node can also need more groups than a single crossnode group can
++	 * take as children. Bound the number of groups at the last node-local
++	 * level and calculate the extra levels needed to connect them.
 +	 */
-+	if (rv >= MAX34451ETNA6_MFR_REV && rv < 0x0100) {
- 		max34451_na6 = true;
- 		data->info.format[PSC_VOLTAGE_IN] = direct;
- 		data->info.format[PSC_CURRENT_IN] = direct;
++	ngroups = DIV_ROUND_UP(ncpus, 1U << (ilog2(TMIGR_CHILDREN_PER_GROUP) * cpulvl));
++	if (cpulvl)
++		ngroups += nnodes - 1;
++
++	/* Calculate the extra levels to connect all groups */
++	nodelvl = DIV_ROUND_UP(order_base_2(ngroups),
+ 			       ilog2(TMIGR_CHILDREN_PER_GROUP));
+ 
+ 	tmigr_hierarchy_levels = cpulvl + nodelvl;
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-2.53.0
+2.54.0 (Apple Git-157)
 
