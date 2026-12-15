@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307526;
-	b=qj6u4xaAb0/YFs2HdEP9HqU5WWS1JD9muPM2exy/emcyWrNhXAyisFcXCIvzRPtABx8n
-	 7SP8Z/R/V73xfHHEA37fYEj45wk6tV658hPR9ZDBOzugTefP9j23c44ALiripTKG8PU/7
-	 NbvNeYt1EOk/oCMbYoijCujMgsdt4RVYpABBAZxMvdEYj/ZMGgI/dZP0D+ti/ypK/fZjE
-	 j6ycqhQQoTWUzpVi11SFOwVvvGRGU7OQ2XJD+wmW9tm965zgH/dkFUG5b1p86n/IbJpfa
-	 qSvhJn/35+Xs3I8oCeNWGSyKmQihBWq6s7ecDdXfKRrbqy6kCCrb/Whc1YjyiLPmt6g==
+	t=1797308059;
+	b=eEe/wfWPDtO+wcRWUIQonl1JazD3829jUfJ7toe2bG45GKsA3j4aajNSvhx9WobKROis
+	 A51TucvoUeXj3WS8erD1hZMO8xaCfN++ooA3xre0C0J0DVMLvA0/6hR7G5Tgil4naaCc3
+	 iEIUFSl6GfgLOpZlg0AqZNSAynATXnLzOT8KGB2YoYLX1pfxKQJnfFQzW9epdNxVFnzzr
+	 /Se5XJeyDPGpYrnrIPGqpwmbCbKktRrV69Fj6hrGlDeOFWc4PF610/vdiUMeYex60AeyZ
+	 pxcgdA+ZK9DW1S85UaQQu32AdZMrY0HxjYaObIi6sEZMrkD2EH35/BSeuXkTbdj9G9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307526;
-	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
-	 References:Date:MIME-Version:Content-Type;
-	bh=cT4ZnxSnuhZh7rIq4A4Rme3XuqXnZuEHMtF4Em1A/NE=;
-	b=FKoAnur2gOrn29WDKD0Dkw/kCUsFI/Suy6XjGjSO+wVZSpE5+8Um6k40UxDxQo4/6eNv
-	 vXUT8EtE8tXvi2Xxf3dtH3wV5AeDbpJkizwEaJ7RZrgeiHcYynEt+jPtrn22tYj037svD
-	 maYxy34spmN+U+fNEzUUcrB6/2weMC6d0vyS7G23FZDD7jlpXCVQhfdeFOFP0lwA0L5Xl
-	 X3CG8W8YL+eQpeMrtR4FBLXjoep5vgxK8A4G0NS9FgDTBjMVWH/Hr9n/5yJRzNb3PtJyl
-	 KzZJoUnRqUktChR781/Es0nPGGeTJYqswh+KkkpElTiswWp3dBCOIJYE7k0YpxOCn4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308059;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ce42gi/A8HyUZrHAbUUjuY07/Lw6DuWtps+tVYSLt3c=;
+	b=rZ3JoFY1Vud9pBeIru01XsFSR3avYsqlkR+gaXKGJa71eUxP8N510IVSp//wMwVc720H
+	 dz5EO5BflAqZQZegvXgn/zD4Lw+wPA5kOY7taxHh3qt3cDFha9RgbOd5HJM2W1klKCx6u
+	 QQ91uQFcerINI4eVvLuh+6W+U41Wk68GG8riSAcVYEtWXBCA9ucK+48FXGEr3utnZ+131
+	 CAc7GRcYAiwmZnXfileWGD/HcripfSL+PAj8otMeWMK0ZjZp7oGTx1kYyyiGGTn0rE3kx
+	 pamMHv0IGs5G8dn/rX2XHbsZW3/+R84QjvXPMd5I8/zNMz11pSdkkN4anBvUi4IQapw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTTobsD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3foURfk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE14606A31D;
-	Tue, 15 Dec 2026 04:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAC7606A68F;
+	Tue, 15 Dec 2026 04:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTTobsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013E21F01564;
-	Tue, 15 Dec 2026 04:05:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3foURfk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B1A1F01565;
+	Tue, 15 Dec 2026 04:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797307526;
-	bh=cT4ZnxSnuhZh7rIq4A4Rme3XuqXnZuEHMtF4Em1A/NE=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=JWTTobsDMZfUwk5WiEBlaWGRw0oFj5F5ohwsbzWrZGj7SvmhzRnCQEsXpBCndc8Hb
-	 hAZ8As9r26FqJwrVEDIeJuuJcIS9LvWykkq4ehCsSQxP+WIj/qqPpBhrtYaMd2ky7/
-	 wWq/5rsJHSQiFzvX4Kwnhsduh+ZceYfRbJnafYoyYIaycFcTeMsbH7+aa+u57iEO8+
-	 yvBcgGW9wa6g4rwmYGfA+gVCFzkAYHm9odT7MuZEhyhPg0WRlUjbyTifARQoGgi+IU
-	 JdenzTdOSThXYuYR0OAAuz4Vgxn8uxHAioGVBhWxi3aDzYKJDQe3lqGOEBSRB8HalB
-	 EG23flinkpT7A==
-To: Ian Rogers <irogers@google.com>
-Cc: Nilesh Javali <njavali@marvell.com>,  Manish Rangankar
- <mrangankar@marvell.com>,  GR-ETH-Storage-Upstream@marvell.com,  "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin K.
- Petersen" <mkp@kernel.org>,  linux-scsi@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
-Subject: Re: [PATCH] scsi: bnx2i: Copy isid_lo and isid_hi separately in
- bnx2i_process_login_resp()
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261214181252.528192-1-irogers@google.com>
-Message-ID: <yq1ecbj429z.fsf@mail.kernel.org>
-References: <20261214181252.528192-1-irogers@google.com>
-Date: Mon, 14 Dec 2026 23:05:24 -0500
+	s=k20260515; t=1797308059;
+	bh=Ce42gi/A8HyUZrHAbUUjuY07/Lw6DuWtps+tVYSLt3c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A3foURfkfAJJwK2lWHxmAvcKD9cgMfSzhnjeiPRCW4yI51triUmZSykh4N5BpyJ+A
+	 BD1VZ9tF5/lDXleWScou1y9Po5r2Bs/69N/XijsNIHiO6YkGpUqtmWjph0dm7yxEZj
+	 1wHDPjGSFGRM8B/3+MVy+KUoBD7BxSlR1k6iAMLNCNPi01MBhiA5DBmfJ+z+n/4gut
+	 6lKCipb67kNs+DmZyZ6bjWpZvJ8zObIBwzy/4wLNHjiO5EgRW8Wl3ct6AFXk8vsf/V
+	 dweb2jw1GJqa9uGPGI/c9SQI2n2xFw5TbzBoJ5w9WTHv2Ym19m///FTxbj0yN55Bux
+	 v3Z1uDKECRpiA==
+From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	Mike Christie <michael.christie@oracle.com>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] scsi: target: alua: Hold tg_pt_gp_lock across the RTPG size check
+Date: Mon, 14 Dec 2026 23:13:57 -0500
+Message-ID: <179730176506.1442515.4302314029424472060.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111-bug-target-rtpg-oob-v1-1-1c6b9cfb6831@linux.dev>
+References: <20261111-bug-target-rtpg-oob-v1-1-1c6b9cfb6831@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,17 +63,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
+On Wed, 11 Nov 2026 09:27:19 -0500, Qiliang Yuan wrote:
 
-Ian,
+> target_emulate_report_target_port_groups() checks that each target port
+> group, with one descriptor per member port, fits in the allocation
+> length, and then writes a descriptor for every LUN on the group's list.
+> 
+> The size check reads tg_pt_gp_members without tg_pt_gp_lock, which is
+> only taken for the list walk. A LUN attached to the group in between,
+> e.g. by a LUN created through configfs, adds a port the check did not
+> account for, and its descriptor can be written past cmd->data_length.
+> 
+> [...]
 
-> bnx2i_process_login_resp() copies the 6-byte iSCSI ISID from the login
-> response CQE with:
->
->     memcpy(resp_hdr->isid, &login->isid_lo, 6);
+Applied to 7.5/scsi-queue, thanks!
 
-Applied to 7.5/scsi-staging, thanks!
+[1/1] scsi: target: alua: Hold tg_pt_gp_lock across the RTPG size check
+      https://git.kernel.org/mkp/scsi/c/7af18ae6b84c
 
 -- 
 Martin K. Petersen
