@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350532;
-	b=3+QHfy7SLYso7AfFW4MxcfgFZX3ldrTUYOgzaH4O+M44+FYvSYEQCdpXd4t41EJgHWTQ
-	 ekPWUUMMF2MNGK8lwGwbmtzwjPsG01201A71HN8uCEjLIZ6/vOjY6iUh5SOQAWZtYOdYo
-	 5+3q890r10sbR0TxF24OUBGpnxPIGAQo3NAK3w3aG7MSP/1gfGF8+jlhvs5SId4H2QUIT
-	 rcGAF9Z9j5TMLMV994tH1ee4FAwLSnlMsTSoG8pHYausoITR0r9W+EzS9CVG11/KTI3yz
-	 OgtcEpYN1/5xU2KKa9hFWG04EhDjta26j9vlG9IU1x130BvV3aF+0HOpxwOoJnhWtjQ==
+	t=1797350535;
+	b=m+V4idzGtM1S2Wl0s/jXQAp+eRcyRWz6/qiEj/2lMyRsEMBNiKTcEV0Qpxc4UjnSlYv1
+	 InGt7RMVAYe6QukRv7LWENgY9hgcgBatQlHo7jxW/WvG7eHvornBZSoaW/SRMokLuXwEk
+	 84j56DEpwLcoZ5etitAOikaItshyW1M158uhp+gqRFn/EmB0+bm4+zPPUrtmBu3rkdM3l
+	 +AA3bFG2skeFL61KckgBU0cUrtvLmbUqG+PebCUKjZVzZyMCDxKHJ59T7NkEjGxH/5Fwd
+	 /i1ip+ZeZFgozcq9w+OfsMn/OoM9/HDfpShmj8G6ItMjH0xZMi6WGFuJCtnUcxXDA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350535;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L5RTB+YK6pl9MCHVqZtHbrQ79EeIyN7XHsmSDcRQP74=;
-	b=jE7zADHyAoZBlWIGgybn/+jZ1hlOqLg3fmAp2UOHsBYJ8bxbU+9CU4H6/N0eYqDxcYKr
-	 uJK4w/lSn37HD8tDGRh8Ukc1Udy+7kGGrs8DCCqdWD5+b9fcUJib3bLHtDcso4a2hvFTs
-	 smoaNmJODiKHiwX8TN+3f9BlQ3TaPGXP3wADkqsGIsSP/viGdHLcBzl8pl+1+Vn0uZLKv
-	 XpccjZ84WbAZr3dFPNXEWfm62OVAa72wNI2tjyQiqiVAoJbCyYfRIovlRMu8XLukcb73h
-	 SAkMm41jMxMQcUz8pYr4bufrDbD18/wiEdlqYQimhiewSk7GeXRhFXAleCFF3G5oifg==
+	bh=6Q9SI7K3KjL61bvtD6akfe7pD/XXHYPQ54fMDWuoNek=;
+	b=XjkDYpObUTF8O5VRpuLFSKyfoZwpHc+pr6pbWwIUf4DCav8ZM6Q93sWkW8j7T/RQN4z8
+	 OSbb8feyuabq1BWuSKb7KHYw4ieFuGd3eP5nsNMUcWRz4RnvU6Zj15OIn1i19tIoJyiQn
+	 UNjL2f0pskoib9iDB8u/7HnMA1Sm7DiXUHGn6vRV5RvFbE6vXvoEIrjP/eranCorMI1JK
+	 xlUQt5/osxh4rtZ5eaOgwsj8k2fIh3BFeHjDR0+NwBdsilfvCeL311MbyEp03oYCf4PyR
+	 l4mA0OlGCepp8HZ7dcfbmWhaiwDLMQIdAiWnKISiJKCGT1lorPWgmbi/LXtFVSeJ3yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hsVG5OYk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DRGLGGc/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D053606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B06E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hsVG5OYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF601F01564;
-	Tue, 15 Dec 2026 16:02:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRGLGGc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8D41F01564;
+	Tue, 15 Dec 2026 16:02:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350532;
-	bh=L5RTB+YK6pl9MCHVqZtHbrQ79EeIyN7XHsmSDcRQP74=;
+	s=korg; t=1797350534;
+	bh=6Q9SI7K3KjL61bvtD6akfe7pD/XXHYPQ54fMDWuoNek=;
 	h=Subject:To:Cc:From:Date;
-	b=hsVG5OYkiFSDU8Q+YpB/wKKcNOjOMHMTm31JumV30xcYmdl+Z9iuoaphmIUZJ0Wgg
-	 dwRXLunUGObaUDHRTfzgOWZYRGc1a6UmkUBO1dNoNDIfWmwkUICs+EOK78nqODFCm+
-	 WfyfsL5t0MBnqj+ABXr9t/wUlU2KKJbtpBUQhxuM=
-Subject: FAILED: patch "[PATCH] cgroup: Preserve sign for fractional input" failed to apply to 6.6-stable tree
+	b=DRGLGGc/aw1MBC/A2nZy1KxkgiDgbA471kQYvI0lc1Ze5leizSH0Yhj5kFkajMa8/
+	 ZxIcckwMJsVasl7ehgtJdJmyEg7o8oMkgvOWvKNwnFxyJ/P0AcMBiRD/Dm8jVu+M5T
+	 T2EEdF61D69E93jZfHpHazCuJZDaEhszsiPKv6I8=
+Subject: FAILED: patch "[PATCH] cgroup: Preserve sign for fractional input" failed to apply to 6.12-stable tree
 To: zhiqizhangg@gmail.com,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:48:20 +0100
-Message-ID: <2026121520-upcountry-smog-725c@gregkh>
+Message-ID: <2026121520-clump-islamic-083c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x f7d2a428108d90a4e3fdd2c4d7e4660e780855ff
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121520-upcountry-smog-725c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121520-clump-islamic-083c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
