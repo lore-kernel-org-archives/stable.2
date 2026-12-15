@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355691;
-	b=LlkvW1/DDlgmYBmwI0rkFEx+Zd209tgYRcMBcsca2N8y/1tO7izWYPdNmMVb4+AP9Vi5
-	 D+nKvWg/+bzjaB7xrBZLkODKxhVf3WtYRnzqzP0X0Rz2WD4y/Lr1uEUkFpz3YFRKA0dSR
-	 zHUstPYY6d2l34Mt+wh2HMwc7gfLE2Gq1sB8O/q//+2pj+Xcr5rFPZtc/3Mc+xXJ65vT5
-	 bsT2DRtQF1rWbSFMT7TF0Cg+eSxYjH9TD3XUR43r4LsPtiA5jO6o6t4PZF9/EQ2/sI4/v
-	 1awMi1umzVr3fN0dals2j5sEJAHV9yI470Z7lkCYv7YRYma4UDqAQsoTsk0kojuGxKg==
+	t=1797355799;
+	b=0uQqQZ0BkKxloD9s+IHXVuircLdLUM5EJAWINIqBBKjHVXlcuvt8qZU9UDf7foe4XsOJ
+	 Ternr9+N/YJarOMVey2B4jwvGkPjXLRfVC6uHIdpHoZ6l8/uhuauVZEhxh1D3ndCkcs7V
+	 wrlB9ccHPI9XSj0svxL4BIkKPdwtciUaMFxD5i0NvyoU3hSOp2efikZsheW8nuA0yMhFu
+	 L4f4yfGnmnsqkFq6erudR78LCF1YV/xOymHWuuiPr7G4K21stF6fomyHRrRrIOOU6yFXl
+	 qD8Q8kuOgVPkvFWwNYeXTZO9ulDAsNEfiJ0jKFGaFMMLVVB54t4wxA/2G0ZrTH6vQDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355691;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=p2aXqo5VXdWqLFsWO1qdcK4AHjX3PV4B4VbIphw3h9w=;
-	b=WCk8fj5Qqh8cIyWkVVoomGZrYsc5FGtpr11oA5x+50bUZUq2mFFe38yLZZIzWA7EmwpO
-	 K7aXN8D+gk5UaOHWNTuln/PB5Y9DUrrbzxDvcig7Ey2rWmcZJRHyYFM6md2r8Zz43H7zY
-	 eQJrNtikJTagXbOL9h9B4eXz2xcSIRJa8GOCU3f9zQOfgE22vOrB5uRjShva6tg6/S+0A
-	 QdZZwU5kyEuF4hE3WFCaqdyUYKZ2mpX6p6AANtt5u0GSK3dklAqgYkZKkqws8vaweJGdO
-	 qc985hWef8arVH33OAxhAF4wMdLjQtYFumL0rG0jUc49CKWzkfqnEM4/UXIv22fGYUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355799;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=QamuVzJgpx+V8xceaF2PeBFosE3/SIrsD6E1Fdis1Dg=;
+	b=t+s2FoLxHnPPnRYfW8ZG4p/iCP8d4A8MRLbzMISEgTVDOlG87EiiBONTMfshKvdu9T92
+	 ImtBn2SmurepoUr+PrAaRuQZV13wRCc0cPMMjgnthXCisGcntSGRrN8JBnEbPof916u9S
+	 P2qX6DdG5oeNq6cz5tIF2wf5Wrcskv0oA4G2oCEBPtzsnZg4ZqUFsIFbdPOh3W3ANceEW
+	 fAsIK9uRdnY1TGhALfQx1pT18SUclRDjHlsHowi5Z7GZFEwjSWrPeiww+SKiSIDMJzxOp
+	 tUqbre+Qmt28gelsm86pl9KFGAB+ISKdHiNUJzFFhtwfKSZiZO5T/x+X/9BLDUslgzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvmKWx1M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ujrH+zAD;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30004606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0DA606A322
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D0DA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvmKWx1M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2870C1F00936;
-	Tue, 15 Dec 2026 17:28:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355690;
-	bh=p2aXqo5VXdWqLFsWO1qdcK4AHjX3PV4B4VbIphw3h9w=;
-	h=Subject:To:Cc:From:Date;
-	b=uvmKWx1M4VywPz6kIZLpspMK6YUBq2zk4CvjXZpsLHBk180fl8ESDz6Wiyu/dneOW
-	 e+QC1NXxi7Q0cOWPTsyAWTgcW11c1jGPqFL8pUP9QLrI05oEgZwzi6YjpgVXZ78mUX
-	 hJwYw02/GYFKB0uh92cyodkdVoc1Urw/VWZfPw+I=
-Subject: FAILED: patch "[PATCH] EDAC/versalnet: Fix use-after-free in remove_one_mc()" failed to apply to 6.18-stable tree
-To: shubhrajyoti.datta@amd.com,bp@alien8.de,radhey.shyam.pandey@amd.com,stable@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:23:13 +0100
-Message-ID: <2026121513-visa-spotless-a8e0@gregkh>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ujrH+zAD
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id dUEXxrvj44vCDdWLexB7xw; Tue, 15 Dec 2026 17:29:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dWLdxgzaTDPUgdWLexU6or; Tue, 15 Dec 2026 17:29:58 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b217916
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=8AirrxEcAAAA:8
+ a=r0K1Fs9XUto5O090RI4A:9 a=CjuIK1q_8ugA:10 a=ST-jHhOKWsTCqRlWije3:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=QamuVzJgpx+V8xceaF2PeBFosE3/SIrsD6E1Fdis1Dg=; b=ujrH+zAD31G5sJMY21XXOUZgYE
+	v/nM2BR7wLhcTqf6MIO2wiAqGixWk5PUAIpVhfGR9zOdTnxQgyyinO08r4tiPTEuPzAZzUq4nt7MC
+	1zb6SC855rYbrzAeS1fpNowUG0iPiu5wAmzrjc/EQMJTVr7P2TBfHTc8fZFA1rfBGJ5DD65L9F8sC
+	jED1QgrNttTmrrz/KkZJwHOVXkVyALlPWwztPIJIGUb5HPPnHrKYGaJt/xzswhvIWtnJ6uxqEV6A8
+	Q+5YzgasfiNQ1saPoLkVN5cTiO59rusABpXhMI5K5S/juft4qQWN0uocmi81/a3jzztBW44/uQqWp
+	fs7OtQQA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49846 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdWLa-00000001LCE-26Sf;
+	Tue, 15 Dec 2026 22:59:54 +0530
+Date: Tue, 15 Dec 2026 09:29:51 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Frank Li <Frank.Li@nxp.com>,
+	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
+	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] watchdog: imx2_wdt: Use dev_err_probe() for the
+ clock lookup
+Message-ID: <6599fea2-1b39-44af-ac98-057cdbb264ff@roeck-us.net>
+References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
+ <20261215125024.2253228-2-stefan.ghetu@nxp.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,75 +89,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215125024.2253228-2-stefan.ghetu@nxp.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdWLa-00000001LCE-26Sf
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:49846
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 22
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfIx3QRtbofQoa+wCIXVA31aqMKKdjEtA3mZKvW1vKZP+7FF0j/rqC37nC/HCVzFnt03AFnLnfk61rPh7uxIdcUqP5XNSS2mtpF7piCLjOo7U19zQobcO
+ e/uKCSJZrwIR+aQaH6NNgbVL/mzRu6SOrh2cgSpHlcECD5y2/G4z9RPGreoVfaRo8m+6YRVkA+G4+EgagHcos69Snm8z+S9UAf6VGfMBVf2TesH62tb7Pkkt
 
+On Tue, Dec 15, 2026 at 02:50:22PM +0200, Stefan Ghetu wrote:
+> devm_clk_get() can return -EPROBE_DEFER when the clock provider is not
+> yet available. Use dev_err_probe() so that this case is not logged as an
+> error and the deferral reason is recorded instead.
+> 
+> This is a preparation for allowing deferred probe of the driver.
+> 
+> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Applied.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x a95cfe28d0d96b68826498aab90e494b9f6bd22c
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121513-visa-spotless-a8e0@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From a95cfe28d0d96b68826498aab90e494b9f6bd22c Mon Sep 17 00:00:00 2001
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Date: Wed, 18 Nov 2026 19:50:27 +0530
-Subject: [PATCH] EDAC/versalnet: Fix use-after-free in remove_one_mc()
-
-device_unregister() drops the last reference on the device and invokes
-versal_edac_release() which calls kfree(dev). The subsequent call to
-edac_mc_del_mc(mci->pdev) then dereferences the freed pointer.
-
-Save the device pointer, call edac_mc_del_mc() and edac_mc_free() first, then
-device_unregister() last so the device is freed only after all users are done
-with it.
-
-  [ bp: Massage commit message. ]
-
-Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261118142213.100581-4-shubhrajyoti.datta@amd.com
-
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 9dcb38cf3ba9..729cf66c5c79 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -765,11 +765,14 @@ static void versal_edac_release(struct device *dev)
- static void remove_one_mc(struct mc_priv *priv, int i)
- {
- 	struct mem_ctl_info *mci;
-+	struct device *dev;
- 
- 	mci = priv->mci[i];
--	device_unregister(mci->pdev);
--	edac_mc_del_mc(mci->pdev);
-+	dev = mci->pdev;
-+
-+	edac_mc_del_mc(dev);
- 	edac_mc_free(mci);
-+	device_unregister(dev);
- }
- 
- static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-
+Thanks,
+Guenter
