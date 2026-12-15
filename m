@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340194;
-	b=IEt+ubuBK1xNcD981Vp6jXWbYRqxUomqgDAmt6wIv10BXI1RPusaYHZv6J5ispT63Xsf
-	 ihVOkRI1BPFQBBo2U1D8oBBLUzWSVj7aEQTx7vGS3NL9xLB8oIhdGOkzZdVQhxo5TSiXA
-	 jkiQGu5PhO5E3ElE1iyVxOFmZb+FBmz7mJjdVbcGJwsKH+fzZx3xR7K0G30XR3gviZ/8e
-	 CXQt2AeEY8t/52DQ/7ydyb/gRfH58LHMUdcZjKrUm6IHAqzxSrV6fuihcav2keSsAoHed
-	 JV4ZkENyIuO1MZ4QyN4SnloASCBugh4daaO8pHOUBoAyvEy8SQk+aAFYxA+ytz3FROg==
+	t=1797340198;
+	b=GavX2F5Cy1bdZenryG6n/CZaW3jhKfMeSUN0pW8VbFgMhOAis7/kF9npcfshXw6k1S+1
+	 t6QLTDZrxT9ma+CNNzgDlKI5vZGo1lO1AqPYWCqd09Yp+XjxyjtDaBlmQWqgVpwIRuVo0
+	 bXj8Dg3U+Gmx1VfRiLToP1E3w3xQCsybG4q3/1wZ7bqFXL/vQvHvXHyLgVs6ViwjurXTw
+	 bygjN0rovD+T5BzId9FKPXbzOyig1Mt8PiXX6tA/aKX56c3MuO7J2cssS3fva/ia7Hr8H
+	 s25cFrsGgy8LDv7bS/vAFZkOdaIV7A/U2RdmBvzOWEAD8CUcIWanoJqSpwuBoj8kzCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340198;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ug9DECAxUOWbOLjYFYeb2brl0FEF/ne/Ym6yA0SsJSw=;
-	b=OtB9CDMGGlm4WHYhD0xG1czllJrneC89vBFLj/kACKehK1Uy+E8UnN5A55rU8b2Ax+d2
-	 6tOg6kHpVdVx1ToQBcdEOqen0V+R6me2mKAle8B4RBPGLctzI75LyIEIZmk4rObkx2Wq6
-	 nv0IK8dBUTf01cNRo0i5+sFyxNkGFQabUjym8XRNr3wE+sNh+pmsGdVORjO+UOCyuGTcI
-	 w6QoXPbgWypH8qXieHjhIlcW22VFkU3bJJlizOnfV9P0BvYLWs88zcyjw6EMHzmM61mhp
-	 Z3nyfn+VyHairSrumiu9zEyHZaaJFcYIeK/IWMq26SslFw+txL0XvqjMK8tQkpN993A==
+	bh=NmaqsSHvfrrMxjP9Ef+5wCOV4Pt1rEIIbM0+tjAVmK4=;
+	b=KDktMLtIbjVfjod5kpLXdP3P/GPfvw5ZjWL4sVptGzimBz51ylhlEjCVXW0n4FLI19d3
+	 IJHh1s2EPILoHdqfVClCn+o6nxFLXXG9mUKJg+3MOKbd/TmKbeM44oZJATN/4VR5YQzgK
+	 DcVB+pWYKR6mqTAAeHpTqDPI5VpBgKTBajcdJ9/TC6csGdC5lAbum0tbHrnxPyUTBaaoG
+	 pboIbWRLCKP+NiZRFnFVkzw2YkoMycFhzVWRefhVEjr5ERwg6c2YPNWrOXmC2PqZ0wYCA
+	 JS4g/RyFnjkwzxY/BYst8hFf51yRlR38sxdL6svp/AReXFHPe9Zk+s59UcjM8pq/0gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6FTljfJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCwCRw9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB06606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1210606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6FTljfJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32331F01576;
-	Tue, 15 Dec 2026 13:09:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCwCRw9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F051E1F01566;
+	Tue, 15 Dec 2026 13:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340194;
-	bh=ug9DECAxUOWbOLjYFYeb2brl0FEF/ne/Ym6yA0SsJSw=;
+	s=korg; t=1797340197;
+	bh=NmaqsSHvfrrMxjP9Ef+5wCOV4Pt1rEIIbM0+tjAVmK4=;
 	h=Subject:To:Cc:From:Date;
-	b=n6FTljfJNJlWmIL0Y//tkgwgj0kNBLbFDR2+g8cAmaXcU1fdk0yQOfsF+2gu4hoeJ
-	 PvP+YuIDnkVyUngk/pVD0rHW1X+vGVrP551+MQJ50Mul685VY1gslBj+bEdfO6mual
-	 eIqSjfXjmKULfdVXNyX9y9vTtjA6dfUhe5jz0eqo=
-Subject: FAILED: patch "[PATCH] btrfs: don't wait for ordered extents in nowait buffered" failed to apply to 6.6-stable tree
-To: joseph.qi@linux.alibaba.com,dsterba@suse.com,fdmanana@suse.com
+	b=YCwCRw9J0DlNJzjRnY/lalJpJIY7LIpavFn+gD1HbZadJr9cBTv6PyRZ6YfkzpiRQ
+	 ceqvLUyt+0Q036sudV8a8Z+3s/9I2j+EbBRXmQu242vDwAlAXnBc1A1Sou4Vj44aU1
+	 BsZ3IqveeShYg5I+E4fh08blnKdYMMwJigyxS1QU=
+Subject: FAILED: patch "[PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT" failed to apply to 6.12-stable tree
+To: neelx@suse.com,PeterNaulls@eaton.com,dsterba@suse.com,wqu@suse.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:57:00 +0100
-Message-ID: <2026121559-lurk-rare-9733@gregkh>
+Date: Tue, 15 Dec 2026 13:57:13 +0100
+Message-ID: <2026121513-creative-circus-9015@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e
+git cherry-pick -x 6b456f4640f5319f1f3223cba5faddb5970ae809
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121559-lurk-rare-9733@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121513-creative-circus-9015@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,115 +79,123 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e Mon Sep 17 00:00:00 2001
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Date: Wed, 11 Nov 2026 20:41:52 +0800
-Subject: [PATCH] btrfs: don't wait for ordered extents in nowait buffered
- writes
+From 6b456f4640f5319f1f3223cba5faddb5970ae809 Mon Sep 17 00:00:00 2001
+From: Daniel Vacek <neelx@suse.com>
+Date: Fri, 30 Oct 2026 15:28:03 +0100
+Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
 
-lock_and_cleanup_extent() honours @nowait when taking the extent lock,
-but then waits for an overlapping ordered extent regardless of it:
+Peter reported [1] that running multiple RR tasks doing sync() on fully
+preemptible kernel may starve other/normal sync() tasks due to
+fs_info::trans_lock turned into rt_mutex.
 
-  btrfs_start_ordered_extent()
-    wait_event(entry->wait, BTRFS_ORDERED_COMPLETE)
+This is caused by RR tasks contending over the mutex with priority over
+other tasks, which in turn lack progress and they are no longer able to
+remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
 
-BTRFS_ORDERED_COMPLETE is only set by btrfs_remove_ordered_extent(),
-which runs from the ordered extent completion work, so this sleeps
-uninterruptibly until that work gets to run, and it starts a
-transaction.  A pwritev2(RWF_NOWAIT) buffered write must not block like
-that.
+The offenders start looping in wait_for_commit() expecting the completed
+transactions to get off the trans_list but since they're bouncing the
+trans_lock the tasks with other/normal priority which are about to delist
+such transactions never get a chance to do so due to lower priority.
 
-This used to be limited to writes starting below i_size, because the
-ordered extent lookup was guarded by a start_pos < i_size test.  Commit
-ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-dropped that guard so that appends also wait for the ordered extent left
-behind by a short direct write whose i_size was reverted, which made the
-wait, and the blocking with it, unconditional.
+A simple reproducer can be found in the mentioned email thread [1].
 
-btrfs_write_check() rejects a NOWAIT write with -EAGAIN unless the inode
-has BTRFS_INODE_NODATACOW or BTRFS_INODE_PREALLOC, so the inode has to
-have one of those: a chattr +C file, a preallocated file, or a nodatacow
-mount.  Those are the usual setups for database files and VM images,
-which is also where NOWAIT writes get used.
+The situation can be resolved by boosting the priority of the starved
+tasks or dropping priority of the offenders. Thought this fix prevents
+the situation from happening in the first place. We simply delist the
+transactions before changing them to completed state. That breaks the
+loop condition.
 
-Given such an inode, an append write does reach the wait.  With i_size S
-and a direct write of L bytes of which only W get submitted:
+[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
 
-  task A: O_DIRECT append, short write  task B: pwritev2(RWF_NOWAIT) append
-  ------------------------------------  -----------------------------------
-  btrfs_split_ordered_extent() gives
-  the submitted part [S, S+W) its own
-  OE, so dio_data->ordered is left
-  covering [S+W, S+L)
-  btrfs_dio_iomap_end():
-    i_size_write(max(S, S+W))
-      <- i_size reverted
-    btrfs_mark_ordered_extent_truncated()
-    btrfs_finish_ordered_extent()
-      btrfs_queue_ordered_fn()
-        -> endio_write_workers
-      <- the OE is still in the tree
-  iomap_dio_complete()
-  btrfs_inode_unlock()
-                                        btrfs_buffered_write() at S+W
-                                          btrfs_inode_lock(BTRFS_ILOCK_TRY)
-                                            <- succeeds, A dropped it
-                                          btrfs_write_check()
-                                            <- passes
-                                          copy_one_range()
-                                            lock_and_cleanup_extent()
-                                              btrfs_try_lock_extent()
-                                                <- succeeds
-                                              btrfs_lookup_ordered_range()
-                                                <- finds A's [S+W, S+L)
-                                              btrfs_start_ordered_extent()
-                                                wait_event()
-                                                  <- blocks here
-  endio_write_workers eventually runs
-  finish_ordered_fn()
-    btrfs_finish_ordered_io()
-      btrfs_remove_ordered_extent()
-        <- sets BTRFS_ORDERED_COMPLETE,
-           B finally wakes up
-                                        -EAGAIN propagates back through
-                                        copy_one_range() to userspace
-
-Because i_size was reverted to S+W, start_pos equals i_size, which is
-exactly the case the dropped start_pos < i_size guard used to skip.
-
-Return -EAGAIN without starting the ordered extent instead.
-copy_one_range() passes that straight back and btrfs_buffered_write()
-returns it to userspace when nothing was written yet, so a nowait caller
-retries from a blocking context without IOCB_NOWAIT and takes the
-waiting branch then.  btrfs_try_lock_ordered_range(), which
-btrfs_check_nocow_lock() uses for the same purpose, already behaves this
-way.
-
-Fixes: ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-CC: stable@vger.kernel.org
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
+Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
+CC: stable@vger.kernel.org # 5.15+
+Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Daniel Vacek <neelx@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index f978c6524aa0..e84e9e129169 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -916,7 +916,14 @@ lock_and_cleanup_extent(struct btrfs_inode *inode, struct folio *folio,
- 				    cached_state);
- 		folio_unlock(folio);
- 		folio_put(folio);
--		btrfs_start_ordered_extent(ordered);
-+		/*
-+		 * Waiting for the ordered extent blocks uninterruptibly, which
-+		 * a nowait caller must not do.  Leave it alone and let the
-+		 * caller retry where blocking is acceptable, like
-+		 * btrfs_try_lock_ordered_range() does.
-+		 */
-+		if (!nowait)
-+			btrfs_start_ordered_extent(ordered);
- 		btrfs_put_ordered_extent(ordered);
- 		return -EAGAIN;
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index 4356e0b3368c..86788234d186 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4367,10 +4367,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
+ 			   trans->transid, dirty_bytes);
+ 		btrfs_cleanup_one_transaction(trans);
+ 
+-		if (trans == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&trans->list);
+-
+ 		btrfs_put_transaction(trans);
  	}
+ 	ASSERT(!found);
+@@ -5043,7 +5039,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
+ 				     EXTENT_DIRTY);
+ 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+ 
+-	cur_trans->state =TRANS_STATE_COMPLETED;
++	spin_lock(&fs_info->trans_lock);
++	if (cur_trans == fs_info->running_transaction)
++		fs_info->running_transaction = NULL;
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
++
++	cur_trans->state = TRANS_STATE_COMPLETED;
+ 	wake_up(&cur_trans->commit_wait);
+ }
+ 
+@@ -5079,12 +5081,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
+ 		}
+ 		btrfs_cleanup_one_transaction(t);
+ 
+-		spin_lock(&fs_info->trans_lock);
+-		if (t == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&t->list);
+-		spin_unlock(&fs_info->trans_lock);
+-
+ 		btrfs_put_transaction(t);
+ 		spin_lock(&fs_info->trans_lock);
+ 	}
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index 8df7b47b09e0..684382b51403 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -2154,12 +2154,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
+ 
+ 	spin_unlock(&fs_info->trans_lock);
+ 
+-	btrfs_cleanup_one_transaction(trans->transaction);
+-
+-	spin_lock(&fs_info->trans_lock);
+-	if (cur_trans == fs_info->running_transaction)
+-		fs_info->running_transaction = NULL;
+-	spin_unlock(&fs_info->trans_lock);
++	btrfs_cleanup_one_transaction(cur_trans);
+ 
+ 	if (trans->type & TRANS_SB_INTWRITER_MASK)
+ 		sb_end_intwrite(fs_info->sb);
+@@ -2677,6 +2672,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 		btrfs_clear_space_info_full(fs_info);
+ 
+ 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
++
++	spin_lock(&fs_info->trans_lock);
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
+ 	/*
+ 	 * We needn't acquire the lock here because there is no other task
+ 	 * which can change it.
+@@ -2686,10 +2685,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 	wake_up(&cur_trans->commit_wait);
+ 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
+ 
+-	spin_lock(&fs_info->trans_lock);
+-	list_del_init(&cur_trans->list);
+-	spin_unlock(&fs_info->trans_lock);
+-
+ 	btrfs_put_transaction(cur_trans);
+ 	btrfs_put_transaction(cur_trans);
+ 
 
