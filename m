@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340872;
-	b=4QnnXYwoU15FyqVqXPQdiZRc07idWStO4Oy/BK0ALE7rrUpvaf5U59J0ROSDqEoGjH43
-	 LmQxPGEogerC9F/Yd0sOuc/Soq38/6aBwT2MzlojF0jIf7splGllqw1pHNJPCnPJx/xtn
-	 5vlmeh4TwqCkM5cpNkmvciZaSWGw5I6bb/w/tJMxQX1KCXSDz/wgKZ5ArI6T5jvMIEwHh
-	 Mbu3EzaW3l6bOldV9+CVgnEwbrFPGSVQEWNGBJoY60Jjaujr9ki/B4auYt3CYcmhYG/w7
-	 YxACnl18R9ya6GrV0EO91xEK7zaMnA3xJJzf7s9eNL67Ol7MAyr+Pp3PYtLfWlE9WPg==
+	t=1797340875;
+	b=UqeDngwaR+6XfIFe9P0lkdYhouZEBvPM5PvAmDJf1u9jJ8rszhE4Mk57ZfSecHRm6kaR
+	 TpE4sUbRnIhGbOE3xgWG9uv65nNXoph8IT7T+ddEujk7hUdeAVuJS9gtU9ckgVGMm3Vcb
+	 iDl85C3/47Qbe/A+dxULvpTuxkxBjC9C/NkiZWvp8tD/FR4oZioewsB5GtTT0/jPH+L//
+	 geiIeqNGL232u8tFFxTm07+Ltpx4PHb55nGcGuNfhLeo6vjMcoozPQJd3dfKfw65mvg5e
+	 XO8sem1rok4XbgIZGPoPvGJ2jV+6gSO+IlAiYPeV7s5bwhTTz3bvvQyWCORwexggTzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340875;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=amyFEFj6DUGcV7ZNz7KFGyn86TnWEnNTIJwAmRtoKa4=;
-	b=x+cyKhGFiziZSWIuIAe9jbRGjt5J/Dk+SkRWm+8DX2F0Gz5fvVVXBREg/0Bi1lCZbCdU
-	 FTfrccoqzhlTf2LZnZk4aLvv33vleCWRgRzmPX99+KvC3fylY2q/RCV9aDztpaeF8bklC
-	 +3YllWMofA6Gjj44CKkWTla3cYZPT9TlwF1yMjiRa3t2ljj0GbGm7Ao+qSICQ+d+TeFMf
-	 mMKN2sfG55Ti8nfKow3qc/WWEQLLtnR6CFDWOmyUKBoxfanLfzB74sYt5cg/OvyRikbDF
-	 UjJYbZvVcsqOiI5m9bzyajiDb+FKOeG7jQ/Da+w0V2DVHJ5MTxxEtfxl3Bwgn8XERHQ==
+	bh=MLLeZBCtig7Jh4yfaljZq3rZh3wXTrlmW4XV0SynXZc=;
+	b=lHjNCNKDX8hC2ZcdqNtOzPImAwvsAgR4TFAQH5frJgydSPedRgZHhfIKHtnxO6didFAW
+	 YFcRg5riz0BHhTNFFz6qxL/vLGKbDVQAt8e8aOPo9yy7XRiuTdO3u8xpFTXhNswN4s8+5
+	 4n8Ba5xtlM5g9/OkN+ibJpvAlRwa5NV64ORxXWkBauhB6h6ju+KGsZwNsFemqAvFoNI6O
+	 GqyGq+pjwuj4NIe+M422ALThs2j+YoTM1Js9GgmkgFvrx+DwSGXjSS2g1iNj3vRpzaHHn
+	 0XVDCZFPk7SZcv5aDDzSL5akmyK/CD8ft9S5spekVLzsIuUSwYUl2cOS8ZTblJXfpZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZvZql+h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q0A38eK5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB906606A329
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A099E606A338
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZvZql+h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10BA1F01568;
-	Tue, 15 Dec 2026 13:21:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q0A38eK5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08B21F0156C;
+	Tue, 15 Dec 2026 13:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340872;
-	bh=amyFEFj6DUGcV7ZNz7KFGyn86TnWEnNTIJwAmRtoKa4=;
+	s=korg; t=1797340875;
+	bh=MLLeZBCtig7Jh4yfaljZq3rZh3wXTrlmW4XV0SynXZc=;
 	h=Subject:To:Cc:From:Date;
-	b=yZvZql+hDoJIrazva+eNjtuENekN+RR92cw1nilV7v7HL0PucencXpJkUDOxVZ41Z
-	 olWF6LyKC8+3teTUKQZRBtSdvgUhDNHkF4Rvx0fY/p44c9kbV3grMwcWC1VRUH9w3B
-	 5oB7oMfD54I9yZDUqTCTKqwoKpogP8Fod+dpQX48=
-Subject: FAILED: patch "[PATCH] Bluetooth: RFCOMM: Fix slab-use-after-free in" failed to apply to 6.6-stable tree
-To: leicheng.dev@gmail.com,luiz.von.dentz@intel.com
+	b=q0A38eK5MoRD/KUE1nzsUiKeoa9oZiyCiL6Q37ujrzNmcHKyJmHT1YIXvYJ0V+lnG
+	 60TftCPst+xNQZ71b0tic5If5Ztanx1c0Uan/S9FnclK3sWa9cnvAFuqqRRyrDg24d
+	 KzJpAQrdb2Ko0P1k6LjT25swMVuuPQwJjMEEm14A=
+Subject: FAILED: patch "[PATCH] Bluetooth: hci_serdev: stop write_work before closing the" failed to apply to 7.3-stable tree
+To: enderaoelyther@gmail.com,loic.poulain@oss.qualcomm.com,luiz.von.dentz@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:10:23 +0100
-Message-ID: <2026121523-epilepsy-uniformed-c131@gregkh>
+Date: Tue, 15 Dec 2026 14:10:34 +0100
+Message-ID: <2026121534-snitch-landline-110b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x cc0b0a62cbdec439eb67fd94dd6e7e2c061c62eb
+git cherry-pick -x 62fd917f6d2df1a399a453138c2b7cbd563f8f95
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121523-epilepsy-uniformed-c131@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121534-snitch-landline-110b@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,83 +79,106 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From cc0b0a62cbdec439eb67fd94dd6e7e2c061c62eb Mon Sep 17 00:00:00 2001
-From: Leicheng Xie <leicheng.dev@gmail.com>
-Date: Sun, 22 Nov 2026 17:33:29 +0800
-Subject: [PATCH] Bluetooth: RFCOMM: Fix slab-use-after-free in
- rfcomm_dev_add()
+From 62fd917f6d2df1a399a453138c2b7cbd563f8f95 Mon Sep 17 00:00:00 2001
+From: Zhao Li <enderaoelyther@gmail.com>
+Date: Sat, 21 Nov 2026 23:56:48 +0800
+Subject: [PATCH] Bluetooth: hci_serdev: stop write_work before closing the
+ port
 
-__rfcomm_dev_add() inserts the newly allocated struct rfcomm_dev into
-rfcomm_dev_list and releases rfcomm_dev_lock while holding only the
-initial tty_port reference. Back in rfcomm_dev_add(), the device is
-registered with tty_port_register_device() and further initialized
-(dev->tty_dev assignment, reparenting, drvdata, sysfs attributes, and
-reading dev->id).
+With HCI_QUIRK_NON_PERSISTENT_SETUP, hci_uart_close() closes the serdev
+port without keeping write_work off. The hci_uart_flush() call right
+before closing re-enables write_work and may replay a recorded wakeup,
+and hci_uart_tx_wakeup() queues it from any caller that passed the
+HCI_UART_PROTO_READY test, such as the serdev write_wakeup callback.
+write_work can then call ttyport_write_buf() while ttyport_close()
+releases the tty, so it writes through a released tty.
 
-When RFCOMM_RELEASE_ONHUP is set, a concurrent task can open and close
-the RFCOMM TTY device as soon as it becomes visible on rfcomm_dev_list.
-rfcomm_tty_install() takes over the initial reference by setting
-RFCOMM_TTY_OWNED, and rfcomm_tty_cleanup() drops it to zero, freeing
-dev via rfcomm_dev_destruct() while rfcomm_dev_add() is still running:
+Move the flush into __hci_uart_flush() with a resume_tx argument.
+hci_uart_close() passes false when it is about to close the port, so
+write_work stays disabled and HCI_UART_SENDING stays set after the
+flush. It then clears HCI_UART_PROTO_READY under percpu_down_write(),
+which waits for any hci_uart_tx_wakeup() already past its
+HCI_UART_PROTO_READY test, and closes the port. Only then does it clear
+HCI_UART_TX_WAKEUP, re-enable write_work and clear HCI_UART_SENDING: the
+next open reuses hu and does not reset tx_state, and a stale SENDING
+would stop every later wakeup from queuing write_work.
 
-  BUG: KASAN: slab-use-after-free in rfcomm_dev_add
-  Write of size 8 at addr ffff88800e85b3e0 by task rfcomm_uaf_poc/179
+Found by code review. Compile-tested with W=1.
 
-Hold an extra tty_port reference in __rfcomm_dev_add() before dropping
-rfcomm_dev_lock, and release it at the end of rfcomm_dev_add() after
-caching dev->id. On the tty_port_register_device() failure path, use
-test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status) before dropping the
-initial reference to match __rfcomm_release_dev() and prevent a leak or
-double-put if a concurrent open took ownership.
-
-Fixes: 5b899241874d ("Bluetooth: Release RFCOMM port when the last user closes the TTY")
-Reported-by: syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=11542ff1d167fdffa1fc
+Fixes: de8892df72be ("Bluetooth: hci_serdev: Close UART port if NON_PERSISTENT_SETUP is set")
+Suggested-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Leicheng Xie <leicheng.dev@gmail.com>
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 198c7dd1a95b..3a61c45b5b51 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -303,6 +303,9 @@ static struct rfcomm_dev *__rfcomm_dev_add(struct rfcomm_dev_req *req,
- 	   holds reference to this module. */
- 	__module_get(THIS_MODULE);
+diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
+index 194f11251cc5..9f038ab65a73 100644
+--- a/drivers/bluetooth/hci_serdev.c
++++ b/drivers/bluetooth/hci_serdev.c
+@@ -91,7 +91,7 @@ static void hci_uart_write_work(struct work_struct *work)
+ /* ------- Interface to HCI layer ------ */
  
-+	/* Hold an extra reference for rfcomm_dev_add() until setup completes */
-+	tty_port_get(&dev->port);
-+
- 	mutex_unlock(&rfcomm_dev_lock);
- 	return dev;
- 
-@@ -316,6 +319,7 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ /* Reset device */
+-static int hci_uart_flush(struct hci_dev *hdev)
++static void __hci_uart_flush(struct hci_dev *hdev, bool resume_tx)
  {
- 	struct rfcomm_dev *dev;
- 	struct device *tty;
-+	int id;
+ 	struct hci_uart *hu  = hci_get_drvdata(hdev);
  
- 	BT_DBG("id %d channel %d", req->dev_id, req->channel);
- 
-@@ -328,6 +332,8 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- 	tty = tty_port_register_device(&dev->port, rfcomm_tty_driver,
- 			dev->id, NULL);
- 	if (IS_ERR(tty)) {
-+		if (!test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status))
-+			tty_port_put(&dev->port);
- 		tty_port_put(&dev->port);
- 		return PTR_ERR(tty);
+@@ -112,11 +112,19 @@ static int hci_uart_flush(struct hci_dev *hdev)
+ 		hu->proto->flush(hu);
  	}
-@@ -342,7 +348,10 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- 	if (device_create_file(dev->tty_dev, &dev_attr_channel) < 0)
- 		BT_ERR("Failed to create channel attribute");
  
--	return dev->id;
-+	id = dev->id;
-+	tty_port_put(&dev->port);
++	if (!resume_tx)
++		return;
 +
-+	return id;
- }
+ 	/* Resume TX and replay a wakeup recorded while it was stopped. */
+ 	enable_work(&hu->write_work);
+ 	clear_bit(HCI_UART_SENDING, &hu->tx_state);
+ 	if (test_bit(HCI_UART_TX_WAKEUP, &hu->tx_state))
+ 		hci_uart_tx_wakeup(hu);
++}
++
++static int hci_uart_flush(struct hci_dev *hdev)
++{
++	__hci_uart_flush(hdev, true);
  
- /* ---- Send buffer ---- */
+ 	return 0;
+ }
+@@ -150,22 +158,34 @@ static int hci_uart_open(struct hci_dev *hdev)
+ static int hci_uart_close(struct hci_dev *hdev)
+ {
+ 	struct hci_uart *hu = hci_get_drvdata(hdev);
++	bool close_port;
+ 
+ 	BT_DBG("hdev %p", hdev);
+ 
+ 	if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
+ 		return 0;
+ 
+-	hci_uart_flush(hdev);
++	close_port = hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++
++	/* Keep write_work disabled until the port is closed. */
++	__hci_uart_flush(hdev, !close_port);
+ 	hdev->flush = NULL;
+ 
+ 	/* When QUIRK HCI_QUIRK_NON_PERSISTENT_SETUP is set by driver,
+ 	 * BT SOC is completely powered OFF during BT OFF, holding port
+ 	 * open may drain the battery.
+ 	 */
+-	if (hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP)) {
++	if (close_port) {
++		/* Drain wakeups that passed the PROTO_READY test. */
++		percpu_down_write(&hu->proto_lock);
+ 		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
++		percpu_up_write(&hu->proto_lock);
++
+ 		serdev_device_close(hu->serdev);
++
++		clear_bit(HCI_UART_TX_WAKEUP, &hu->tx_state);
++		enable_work(&hu->write_work);
++		clear_bit(HCI_UART_SENDING, &hu->tx_state);
+ 	}
+ 
+ 	return 0;
 
