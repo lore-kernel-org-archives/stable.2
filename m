@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340208;
-	b=mVStFVw2Ol2cg1Z9TOjgMPBPwcvXAE0GLMgXhZjQLcxJosuGovtkpvMVlTr4V2TORTaL
-	 Rn+gZpmDSjZCGQdV3ElymWN0dyIxTvp6dz9ZW1+MccmU+gUepGDXK04I3tR9FzpFIB/sa
-	 AfXUTxBIuhEJZ7g+JnCTCGrlfopLPcdcRFK/TcFcs3AA4bfe11SxohopiGQ9FHZj94bjf
-	 T4iLeI89l2Zz6fLRllS8XWUHn8h5vcJdzEyJninIfVkz7ywJ28G9gzRHyOSWQ3YF6wZ+N
-	 BmHJoja/M0IrNF3e3Kfo2HTXloWhHdNxGscv1Sun9DoJsJgScwunTnjsJ7bejGCD8bg==
+	t=1797340211;
+	b=0OOnayIbt2K1N3MIXSB2jQyMSK9gCb1DKIEKGr18c8qI5nkmp+StdZ8wsYzv2oe0+liQ
+	 f34fN9FyRCH/xthPljxTICTGBGeP6XbxHV9NQRbFoZCXCMwfhsMoHvIBfYJZuQ51OGL+4
+	 aV3o+Ui78YFkQMfWMYK+iyIPN6X1ZbMeZjw87/beiD9ibeiaQw9KZSF44CXo5aTHpSeog
+	 /+20n8MiAriWrcRnjDlkgroGvfHNq2PcvX1HHO/cngOJhDj9w9NxbLl8iYFREr2mvbEOd
+	 6BjgP1ElHSxHyru0/GccK9IGOPYcmH9WuBO9vgc23ihW5KtChJk8vrnHCYiKD7h5nzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340211;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2Cgdw0zpwJQ0q1NlU6PNWSDX+3Dq7QUu23J8OutBi/A=;
-	b=YWYWnPCIm0lMOBN7eImbNn35AhQLJnWhV8yjgQ5OknI2FZ50A2ZlRUKhyO4f67aWMPi0
-	 soz2yAmmGyNt8h++WFWtSTHf5BZFAJZUVK4n+f+GyiEPb4J15Cm0nWlWQfVRKvsc45H+O
-	 8faFShNp08Da+kv1fkH9JmlaHXiS0uLA5gMRR8QCTqobqjvEmV2omEz/ScX1lnB6/hJNO
-	 ZJ/Dr9HCkp7rVxuWHP6dXwb5drAtwkh+5fvksT57ItytjdMNPx4QBJx1R1ZJtnaIHYNzK
-	 CFUKZgQXRMKe6sONlWs+YSWY7FXVn3canp+JYnpjLJBCtvACiW4zzGHyxt6R2wRh/Jw==
+	bh=ggOutIfacPgGmkzSCH4YNWFSNZMAPeM5mzRZKVZeh2w=;
+	b=NgZLzhEoOfZSQjBc9ZvIO1Es+MU5d2jUaxTx8LHnzQT3kogJQwHq5odeSteuPPaoEEVS
+	 svKKIUPfLJuSbV0pHZTqr1B1NX7GM1qT1TjIR0+bBcYi7KWQeuqFQ2cLTQ2gob/54LlLn
+	 gkyKfFoonmLV+pTRPA5R/aJ4mkXkKNdDPnbF/eEt1i47ET96zWAddBD5a6ZAhkZJLzWQ1
+	 ibY/g5vLMG5dr/WVXFzaJy3Dx81wzQUSwsliSksZtknjrmsmScl4Td8kAph+tYHnQbuCx
+	 iwEcvnUfrbEXpBhO22f5S4N9Q0wlsdd81GApNs02swEGMX7pmOrkLakxgw7KrMVpwYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qp7WEg92;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h35vqLJ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E129606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58192606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qp7WEg92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530D01F01565;
-	Tue, 15 Dec 2026 13:10:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h35vqLJ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96AAB1F00936;
+	Tue, 15 Dec 2026 13:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340207;
-	bh=2Cgdw0zpwJQ0q1NlU6PNWSDX+3Dq7QUu23J8OutBi/A=;
+	s=korg; t=1797340211;
+	bh=ggOutIfacPgGmkzSCH4YNWFSNZMAPeM5mzRZKVZeh2w=;
 	h=Subject:To:Cc:From:Date;
-	b=qp7WEg926iqBmJGmLJFvFTZkTO+KlPt4HSJGpAAbX+irihoqz8YF2PaTCbvbiTpO1
-	 OJdMPIlBJZMeFripbfqIqYNeNs51ikuujCGVGf/yFTZuMBeNLBrWsE+oUX74OnS0AO
-	 7cIeItkRkUo31dYuxtywC4+I7Tuh2WDVtI5t6RKY=
-Subject: FAILED: patch "[PATCH] btrfs: fix double release of data space on failed direct IO" failed to apply to 6.18-stable tree
+	b=h35vqLJ6cFDYZC+UmfZoL78u8Np6np0C4vGe/vY1m634xaeL1alBZlUPWZGqxBJ7s
+	 btfu6IBIRqdoMFUhh0bUireRlq/q60vEuq8sQu3Os1m5ie2O4q0OfbTGO2TZpBXSUH
+	 2LbMQuTcx9MIjS15GylBVXhJCmXcRez49lBj0gF4=
+Subject: FAILED: patch "[PATCH] btrfs: fix double release of data space on failed direct IO" failed to apply to 6.6-stable tree
 To: boris@bur.io,dsterba@suse.com,fdmanana@suse.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:57:24 +0100
-Message-ID: <2026121524-pending-junkie-08d5@gregkh>
+Date: Tue, 15 Dec 2026 13:57:25 +0100
+Message-ID: <2026121525-theme-stereo-c6ef@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121524-pending-junkie-08d5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121525-theme-stereo-c6ef@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
