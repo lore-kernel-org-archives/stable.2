@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349226;
-	b=1+z8jmai4pkewJuMhjjqADviqsVGNNa4Mmwz8n7ymTcfs2nm59/IhUIHksEIhk8ibV7v
-	 TraVIkCQMfbF/oFRKPG7DtCU7VSKb0FiEEYngesrHwk569Jo8Lz/xkf7w3vvkmdRUgq/W
-	 qw2Gue6zod2X1212Znnb+Cs9W6N3M+ra5TQELLFOEWoJMDFpPLAoNUPR7ytni8Hvirvpb
-	 598wPL2tG4i/8AO/3sV6i1ut1ET484UcB4ADrd3L4ZKz3nPR67jl6lsdtfrcLlDW6z3Jq
-	 zsmWMTQ55I2BEweew/8YBCudZx5OWb4Qh4H/LG3VUA0khutFZGqyyHnfnO3IzEewRaA==
+	t=1797349388;
+	b=HZGjirD372I9T5yw4pA9W4gbLk91GFpOG0flYvOYsXXXRD5C50wt46efA+9IQF5SnndV
+	 uYYAGoD4AI0dPSXMSdu3nCS2MN9Vw+9cswVMPxN7pofzrdb8HUc6+ndt7h6I8oyWTQ2L+
+	 u65proQAx8yqAPICZH7xyj2eyLlvgUIG0h8VGNSyqJq0fSC1vVNcEguodX9x/JY8XWrfI
+	 ydZ0k6yS4H1qOPUgnYUDpy22bkPJLhkQmRoGLW9k2wkui8nZWIxMQP1B3h0tYrKSCspg7
+	 2w2XqgocxhLB4JXQ9oCPCcLxoU7bwAkyAGNSrEEL1IDFH7gSJ9JUiiY9TjV/8X/qfCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QmulWdJB62+9qDYTSS5d3uhL+/r6nZSV/V/dfQbVMwY=;
-	b=X9RKVPX4dUlEa5syrfz1K8pjQj7sC5OAsnZ+cYtFy3K94JtmMlOS5xMP1RRV1pDSIwfO
-	 18e3AoaNTafXyD4SoWRohbMxxLNJji7kUTH+/a0sfDVjPyRGzxuczWoYCxr33KElOea2Y
-	 DD7Rkh9x+LdzOgTwzAkACC3C+T/qTtVwQHfN2TQYlOhNMR/9iVQiju/X7dv0RJKjSr+8e
-	 v8m4hmJgOhisCYY5YYMXw9w9UZY+h9KWDVJ42fxNU09OTdrfAH6/XOtGLgaGh+n7arfPm
-	 qMfwEWmmCbLzuMC+aWCu84QHhSJ2xktfgDlvDKWDxtYHRxTu4VrZThXYVku+94HvElA==
+	bh=UHs7LbkzD847uF2atcPRU7YRID6oz6uPh3q+wjubQJg=;
+	b=VSDQyGZQCi7PjlBn4wSnF0gtRfqDjaaenCUR3rWPK6BbjbxxJN8Ap1WtgjX+p7P1zS+d
+	 20cAzqAASDfYS0rwhuZs76XnH/eTGf6qjdsSuzOgKNQnc0Uew8W8NcEudPawo0xpGf034
+	 Kz1yYD/uson34eiWdaimO+BPJr95tHyV00fbT6415KxQr2/qTSlwLijkshf9XDO0pydEl
+	 FJzbtpRBhAGXgzES3yLxNx50/Rf0o2UbZL9oaDexCCmK11Edw1cnOCOqKSUpr7ylsO1uI
+	 3VBHVQNcRvanxJXpQrZi0vxCE6s/CC8fF4RQFrJk6aW5SL8N4Ew3iZWEHbvXO2QjvKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcaaqaUl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaRUQhzI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5D4606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449EF606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcaaqaUl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18BFB1F00936;
-	Tue, 15 Dec 2026 15:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaRUQhzI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F2E1F01566;
+	Tue, 15 Dec 2026 15:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349226;
-	bh=QmulWdJB62+9qDYTSS5d3uhL+/r6nZSV/V/dfQbVMwY=;
+	s=k20260515; t=1797349387;
+	bh=UHs7LbkzD847uF2atcPRU7YRID6oz6uPh3q+wjubQJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RcaaqaUlL/vD9FDjM5j6A6FhGn8oTHG1VpIYuiHwdzYdYTR2GQpwjRrjIpWDjx9Vz
-	 kWGYHiIfLKEvECQz9r3i9hEtS0IzxRGhq5BU6m/Dpqjo3xG2qeWVyJoFdFDo+qYZSg
-	 J1I59XTv1yaYeMW2DSSgN2A7hw/6hNDZI+8ndFtI7F7e+L9Cobl22wf0y7jY1DLNsE
-	 cHy+DbdXjd2bVktRzAvmStcCvnT8xZtkdzRxf9HU0fhc8OEHiweiXUEk+/hxIKGuS/
-	 F42K7ZxEj4MUkTxHzk3hv9DTfgldwHrc4sjOBza1iBtkdNkk39b8zZWoxiFVCgZMoV
-	 LxbRVayvMguAA==
+	b=aaRUQhzIu2jLX4FjUbycW8qAQsKfOtu4KqescTA2+fbvQ2R4qfXrf1xzPfZngB8Lc
+	 mxMv4d7PeDmUpA9y3sQOZyawwXHDsrCMQdDJ8b32hkjA+qUUyl5JfOzfhrBF6DKvzd
+	 D06Edq9KKnorKha7ZBw3eFXKpKP7KPM02/ZYR1vSQcq9xLKWMTsVy0bxDWE8OgCSbB
+	 6oJcU49olpShQUWQUy2DkLUw4eGnPZdwbZycN6It5+g5faYVi0OeISNjHGT94ENhf4
+	 CJrQ8jecwcQ7C1K78qmQoeyNu4QJd/BTpkuEMVG9LBiM9el2m6C1xvSzhyMpM6d95w
+	 4gYu40Xw5bjdA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Matthias Goergens <matthias.goergens@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
+Cc: Boris Burkov <boris@bur.io>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ext4: drop extra ea_inode ref in cached-block reuse path
-Date: Tue, 15 Dec 2026 10:40:24 -0500
-Message-ID: <20261215153947.3924765-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] btrfs: fix double release of data space on failed direct IO COW write
+Date: Tue, 15 Dec 2026 10:43:06 -0500
+Message-ID: <20261215154239.4039679-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121538-stick-fraction-60e4@gregkh>
-References: <2026121538-stick-fraction-60e4@gregkh>
+In-Reply-To: <2026121525-theme-stereo-c6ef@gregkh>
+References: <2026121525-theme-stereo-c6ef@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,85 +62,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Matthias Goergens <matthias.goergens@gmail.com>
+From: Boris Burkov <boris@bur.io>
 
-[ Upstream commit 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc ]
+[ Upstream commit 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3 ]
 
-ext4_xattr_block_set() takes a reference on the ea_inode via
-ext4_xattr_inode_lookup_create() before it builds the new xattr block.
-The new-block path drops that reference once
-ext4_xattr_inode_inc_ref_all() has counted every entry in the block.
-When a separately built block is discarded in favour of an identical
-cached block, the cached block already counts its entries and the
-lookup reference is left unbalanced.
+btrfs_dio_iomap_begin() reserves data space for the whole range
+(data_alloc_len) before locking it. For a COW write,
+btrfs_new_extent_direct() then converts len of that reservation into a
+reserved extent: btrfs_reserve_extent() -> btrfs_add_reserved_bytes()
+moves it from bytes_may_use to bytes_reserved. If
+btrfs_create_dio_extent() fails after that (ENOMEM allocating the extent
+map or the ordered extent), btrfs_new_extent_direct() frees the reserved
+extent, which only drops bytes_reserved, and the error propagates to the
+err label of btrfs_dio_iomap_begin(), which releases all of
+data_alloc_len from bytes_may_use. The len the extent consumed is
+released twice.
 
-Each affected reuse leaks one on-disk reference, and the ea_inode and
-its data blocks stay allocated after the last xattr referring to them
-is gone.  Setting the same xattr on two files is enough when the value
-needs an EA inode and the entry does not fit in the inode body: the
-second set reuses the first file's block and leaves the ea_inode at
-refcount 2, and removing the xattr from both files leaves it at 1.
+The success path knows the extent consumed len and releases only
+data_alloc_len - len. Make the error path do the same: record in
+dio_data how much btrfs_reserve_extent() consumed and release only the
+rest from bytes_may_use. The qgroup reservation is still freed for the
+whole range: alloc_ordered_extent() either had not released it yet, or
+released it and freed it on its own error path, and
+btrfs_qgroup_free_data() frees only what is still reserved.
 
-Drop the reference when the entry was not written into the old block in
-place.  new_bh != bs->bh is not the right test: the in-place path can
-reach 'inserted' and match a different cached block, and there the
-reference belongs to the old block and ext4_xattr_release_block() drops
-it, so dropping it here too would under-count.  Conversely, new_bh ==
-bs->bh with a cloned s->base (re-setting an unchanged external value on
-a shared block) leaks the reference as well, so the check follows both
-branches.
+On an otherwise idle filesystem the second release underflows
+bytes_may_use at once and btrfs_space_info_update_bytes_may_use() warns
+and clamps it to zero. With other reservations outstanding nothing
+underflows; the extra release takes len out of another reservation and
+the deficit surfaces only when that one is released.
 
-If the decrement fails the filesystem is already broken: report the
-error and return it without rolling back, putting and clearing ea_inode
-first so that cleanup does not retry the decrement.  The reused block
-keeps its incremented refcount and its block quota charge; e2fsck
-corrects the refcount.
+Reproduced with fail_function injecting -ENOMEM into
+btrfs_alloc_ordered_extent() for one O_DIRECT 1M write to a new file on
+a fresh filesystem, where data bytes_may_use is 0 before the write:
 
-Found by the Sashiko AI review bot while reviewing commit 54b6bd40898d
-("ext4: stop retrying saturated xattr cache entries"):
-https://sashiko.dev/#/patchset/20260802065941.1726052-1-matthias.goergens@gmail.com?part=1
+  WARNING: fs/btrfs/space-info.h:282 at btrfs_free_reserved_data_space_noquota+0x218/0x290 [btrfs]
+  Call Trace:
+   btrfs_free_reserved_data_space+0x47/0x70 [btrfs]
+   btrfs_dio_iomap_next+0x7f7/0xd80 [btrfs]
+   iomap_iter+0x57/0x3f0
+   __iomap_dio_rw+0x24b/0x930
+   btrfs_direct_write+0x258/0x530 [btrfs]
 
-Fixes: 0a46ef234756 ("ext4: do not create EA inode under buffer lock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260916071046.2182813-1-matthias.goergens@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-[ sashal: Replaced the unavailable ext4_put_ea_inode() helper with iput(). ]
+The error path this patch changes was rewritten in v5.19 by
+commit f5585f4f0ef5 ("btrfs: fix deadlock between concurrent dio writes when low on free data space")
+so this patch can apply to stable kernels later than that.
+
+I was inspired to notice this by:
+Link: https://lore.kernel.org/linux-btrfs/20261113170926.1468850-1-vlad.wing@gmail.com/T/#u
+
+Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
+CC: stable@vger.kernel.org # 6.1+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Passed fs_info to btrfs_free_reserved_data_space_noquota() to match the existing helper signature. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/xattr.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ fs/btrfs/inode.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index c09d8bb6168c6..19a6cee3b2afe 100644
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -2121,6 +2121,24 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
- 			mb_cache_entry_touch(ea_block_cache, ce);
- 			mb_cache_entry_put(ea_block_cache, ce);
- 			ce = NULL;
-+			if (ea_inode && !(bs->bh && s->base == bs->bh->b_data)) {
-+				/*
-+				 * The cached block already owns its EA inode
-+				 * references.  For an in-place update the lookup
-+				 * reference belongs to the old block and is
-+				 * dropped when that block is released.
-+				 */
-+				error = ext4_xattr_inode_dec_ref(handle,
-+								 ea_inode);
-+				if (error) {
-+					EXT4_ERROR_INODE(inode,
-+							 "dec ref error=%d",
-+							 error);
-+					iput(ea_inode);
-+					ea_inode = NULL;
-+					goto cleanup;
-+				}
-+			}
- 		} else if (bs->bh && s->base == bs->bh->b_data) {
- 			/* We were modifying this block in-place. */
- 			ea_bdebug(bs->bh, "keeping this block");
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index b99f485ce0516..4d1737640ca20 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -83,6 +83,7 @@ struct btrfs_dio_data {
+ 	loff_t old_isize;
+ 	struct extent_changeset *data_reserved;
+ 	struct btrfs_ordered_extent *ordered;
++	u64 data_space_consumed;
+ 	bool data_space_reserved;
+ 	bool nocow_done;
+ 	bool updated_isize;
+@@ -7204,6 +7205,7 @@ static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
+ 	}
+ 	if (ret)
+ 		return ERR_PTR(ret);
++	dio_data->data_space_consumed = ins.offset;
+ 
+ 	em = btrfs_create_dio_extent(inode, dio_data, start, ins.offset, start,
+ 				     ins.objectid, ins.offset, ins.offset,
+@@ -7882,9 +7884,13 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 		      &cached_state);
+ err:
+ 	if (dio_data->data_space_reserved) {
+-		btrfs_free_reserved_data_space(BTRFS_I(inode),
+-					       dio_data->data_reserved,
+-					       start, data_alloc_len);
++		const u64 consumed = dio_data->data_space_consumed;
++
++		if (consumed < data_alloc_len)
++			btrfs_free_reserved_data_space_noquota(fs_info,
++						data_alloc_len - consumed);
++		btrfs_qgroup_free_data(BTRFS_I(inode), dio_data->data_reserved,
++				       start, data_alloc_len, NULL);
+ 		extent_changeset_free(dio_data->data_reserved);
+ 	}
+ 
 -- 
 2.53.0
 
