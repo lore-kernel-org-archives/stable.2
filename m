@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340438;
-	b=UR0SrY5asD5qwHUAq95uDyF5SBLoBR7qsQ9dA7WvHv3Xp8Hr+EqxJIwuDk0wfUL7tYhU
-	 +nupDqrEkwkWVMtiap2nNafHKGBRmQfTanpXcSNE120jn2A/vpV3lrxuyS6x12Hf3HgFF
-	 +IzzCsA7fysfpWoMYqQrPdq3cvMxrVJGSLW31A4rfjr/3gvW54gyXeaoopLZD7QTd9vx3
-	 qZwwA4zVEPNjoLfckkwp7GOG0j+C9cbfRal8irI5kzMg7Pa8MwsLYryt5ueX50u61RuzQ
-	 1HtagasbsnuRX2wvJrv9ujZc/14ICbfINPboTvfDUd0t2PokOudibZ2wKE1nqO4zTDw==
+	t=1797340442;
+	b=SGHu3aXtiqMkEKfckC93eoV1lZ30hfhGwWTgsLOEsQSbnJ+2GqKZNRHug3ACmvH0flTC
+	 /+9V/xNmye+aDYmCyWDKTGxOKjG4R09enl2xYHfSqkROUGMf+l80zk0G18xIQno0E+rRj
+	 iNerLbSEGnIprg22i4K43SHFDJz0CRmiaq77R1S6mIGnC8mET6pOInHlbp7cm1y5kItvI
+	 F7d7qeR96TesAIbTPvlbrxl8AkADWfRvfiig6OcJGSTwfFOXWEfFI0jbf4d5zeEfP/2xD
+	 xdKYfvVOcv/Xel9SfIu9SrX4B+uxMdJ+eC48qmO1I29XNUuKwu7GCQt3z8bc+eh5vqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340442;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9AtKmxvroJLkuA80zkqQ4aQZiPjydGDroEWJDTZm6NU=;
-	b=F01MMPKrNFYBOP7yCnbgLrGk+epzqMgrxN3lxyncojYVQxWLBcyiyEA01bMvmazTipCz
-	 3nNzH8qecAEu8JL79GHP6v1NMwJQugNO33H5EMS2lhgvbl3qnFVDCdlNPBfQEufAjEERT
-	 rkp16HMUrPVVUufLAT6stj82l5RZ3jZtwf+WUMFSuaI5M6oWDsTU+U47lZnqehV5zVp9U
-	 1KVl8VN2uihA1f81+Qy6JfO/WW/fQYIKJPio9KpzVocppcYvgUp8Oy1i+we/SYMUhAU5c
-	 KFYodu7sUnqYW/IsolTKzvLLpCfNT5sycXL0CcoeSTNOXfFRQh5Bu+UYtb5TaOywjqw==
+	bh=7K+c8dUn2P4Jo2nwIC/D6QULwJQNAa2hcniOnrBqsVg=;
+	b=UyLbN5bMlw96PpECQWYyH08DRu3MZ+oxkpjiFtBOyaF1uL49Zc15/+7uNZIHQjl6Jr5X
+	 j86dcuThKGqVAQwkMKZzJ8JPUCFbesTN7pdNiTWTwZDTDN4Yp1u53rWlpXBgmp+YSod6+
+	 w3lLkawPfHYiNf1dWuboMwM2qiiP17PgQRZwXw34UXB1EXXfktIJMP4ZcFgOCZzBZDfHW
+	 T9Q49iEL9LnJ3SgNZzqog3mfX2cgjFJu+kz6cPQ5Q3MPBN9RciwMotV/pu6Q6M4Kh34lC
+	 xAJmIyAPOugaiiGcUNvR95fnegfVoWMB6wgWgd+gJD8SN/xTn4hNDf7BWFKy51X1x9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zmW8lgou;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMLPehmX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF742606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2530E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zmW8lgou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40991F01567;
-	Tue, 15 Dec 2026 13:13:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMLPehmX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60A2D1F01565;
+	Tue, 15 Dec 2026 13:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340438;
-	bh=9AtKmxvroJLkuA80zkqQ4aQZiPjydGDroEWJDTZm6NU=;
+	s=korg; t=1797340442;
+	bh=7K+c8dUn2P4Jo2nwIC/D6QULwJQNAa2hcniOnrBqsVg=;
 	h=Subject:To:Cc:From:Date;
-	b=zmW8lgouAUMJKGbyFKZQjlgOZGAAG4eEepaRItavbo6LIZrTNkXZewdSVRmtaKaN9
-	 P3F0vi+qF/N0RAtL8eg0Q6cu0ptI63rS2vqWn1GV8Ify8mgp5cOAwIYx0nOJmPdaMI
-	 NATQw0nWV913HG0HSMcNndNY5brboPb9NbxfUXsU=
-Subject: FAILED: patch "[PATCH] udp: only quit inuse scan early on identical SO_REUSEPORT" failed to apply to 6.12-stable tree
+	b=hMLPehmX2/zP8IuPIsWbllBojSzboO27Qji4A7fJLo5Ek7Bbz/iGVuz83uinYVjoC
+	 /bjj9yw4dk+qk7uB+PFfpsxXy1Tk5SGAFj2V8noOJHIUobAUV2dxFoD81CmBHGSR7d
+	 ReMtjas8H5kGvzQ9dUs34nXQzgNUsVInU53bWz3k=
+Subject: FAILED: patch "[PATCH] udp: only quit inuse scan early on identical SO_REUSEPORT" failed to apply to 6.6-stable tree
 To: dmnk@google.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:08:05 +0100
-Message-ID: <2026121505-wrecking-thigh-72f4@gregkh>
+Date: Tue, 15 Dec 2026 14:08:06 +0100
+Message-ID: <2026121506-tapioca-broadly-7570@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x d77700039d09479f81f0bc8b73002af8ec95d3f7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121505-wrecking-thigh-72f4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121506-tapioca-broadly-7570@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
