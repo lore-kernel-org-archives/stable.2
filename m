@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347203;
-	b=KpHHS+COZ9bYc4UR69tnJsCq1FmFexXAvrIPn7QCm4Pt6eOFdq/b8H+Scnj05EvcL6Ad
-	 54YQzicOBb0i1cuZIzpJGQjyVo8MI1Wq4igXDceG/renkLj6J9y6Z1bm1lbF24EFCHo20
-	 A0Q3wAjyOAJPsHZAY8Zhv9ZGwnAZucMYLs/GQULdnVPtDsPRwTHg/kf9HXu7BFom8b32N
-	 +KOtUZ4UZ1KxS8w2QJDe3Piz8I3NsOBON+ehezy/9awEirwyyCMtv43N6AywATqPhsycJ
-	 fu7SRmujsTwUHi/FPg9Jr5O6h1fglATnhQxjlx9BE78xKv98HUyFBBUoTKCcq1iiMwg==
+	t=1797347269;
+	b=vhUciU2bwqETdHwQ/jfJXaaOn4Etk1vXQB/56Fd/WccprSsyqDPnrjXzCHMgKjDXEmMm
+	 v3gIme+ibadKWm7n4RciTjTMXkP7N/vy9ub5oi9zG904lNel/rtX88w/dzi4lzyCuWxZ2
+	 AKqfsM26TFEnfck+BEvu5LKKz8hcQAzVkDI7U6TE/eC4rI7WcsJDPR88B1I/cy0Jm6kKF
+	 9Qc0has0a0yfU/99o4CG5LtgQKkBQdYj05l0MVJcLR9B/ywC5g57oi3atJJ0Czqr96356
+	 F06OGTNDSOeLvPjJNTnm+g/BhuPK9rrW9On1p7C89Xtm05I8DtTowKZrknfklLq/Hmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347203;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nofz481UpHuBTXmPm3Gjnhw3Xl8Zs+Vl64g6+DzC2vc=;
-	b=SGWu3uDIfVtTo7mQtR16xw7EjrE+Qdo+le/in6TArySds1Gv+AObS6VOvNAiAJ2KqnJa
-	 s+xLQX+ruOyUtTd6iw6/dZvKT8t/oKBQ7R6FwlB3nWzFfOYhcX5CClnOJD1D3RX+ItToL
-	 d0gogy6cTEr51Q3K12CbgDwodX/CalxkRmnjoA6L4T8qR89tFgL8aWCT+OsJU1t35SDNY
-	 g3Va5odwHrQf5jPdMXRqLjKmJJD5M2GbgJxnlZdAtr6/ENjcpwazeKeeqaoDCo/BAYkm1
-	 ZcllV9xNBOdHKSU2i1tiy4kuJmTW16tIGNDMR/MIOUnrokcVFI4n7KCKJTNDKTXKlUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347269;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=chaBUVVKxqRGmWFtP6PtKvwtQ1X/Q+0ZfgaWhf5kR7c=;
+	b=v1QJi7A/ohb991DYKff6HKgc8FFJdUoNMJllhPgcmmh9U59UbiPbAqNlbTVmNzFd+6+V
+	 rthAurD3XbEqVj+Y+d31A6uDq1flW/1PTas/lXTjigtVbsX26o+Hx0pf3sJvnurCh8I8U
+	 Z8YIgjTlFnbgwmF2ODzuBmMJaUgR3JdDhGuxpYRrh5MS5HHm84XxgW+ZQ974oUyHybGZO
+	 BJNUU5HuQHQ+lLrNfQdNUprRRo1ol2joPRcg8qX+MFq9kTMaoiFFiB6sJX2EK+zRDuUb7
+	 Ns1UMJbQIwmjNzL4ouVqGB52b8UKIQKCOAKcMbk6YRvjXe3nwS64Sg0L5zTOAHISY2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a73+OLLl;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Q5b/Xt+A";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7887606A331
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7887606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B1B606A33D;
+	Tue, 15 Dec 2026 15:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B1B606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a73+OLLl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797347201; x=1828883201;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=nofz481UpHuBTXmPm3Gjnhw3Xl8Zs+Vl64g6+DzC2vc=;
-  b=a73+OLLlDcwAIZV2RBGoe3h51CS6ZvDu/E8VUhyJAeUdIfsNsQhx92Kl
-   Ejdgc0+kVCzSnA/DWSF/4RRx48/UjJ8awNHkup+P58tsQ/FQnWfjMtCQ3
-   OAmUXRa95d8MlNUHZxcJZKapOrWpLtACCKFOsiUnr9B0T4S61tLpuFtvK
-   b49aW/ZPoS7ACKKCcE6Nhkzo6rJHCYgMAp+lANuD64KKQTf2os/Z76qZ4
-   ybu+kWGPnWOrxp6uqKR70S+wy7lO4TWjdhCM7jFUVMrAII8BI88FEvO2U
-   s1Rg+vyMR7ixyL8C6YYg1TyzpX5rfEIjz1iflEhmuRooxoSERDMfsvxgq
-   g==;
-X-CSE-ConnectionGUID: GeSeD4mnRl2rv9dLwWo4YA==
-X-CSE-MsgGUID: Viwfg7ARTFek/1Se8boPxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6395906"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6395906"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:06:26 -0800
-X-CSE-ConnectionGUID: u9WlFTh7SnGfQhRgqR2jZg==
-X-CSE-MsgGUID: RApBDMPAS7Sse8eHc5OQsg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17698885"
-Received: from newjersey.igk.intel.com ([10.102.20.203])
-  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:06:25 -0800
-From: Alexander Lobakin <aleksander.lobakin@intel.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH iwl-next v5 3/4] idpf: robustify optimal NUMA node ID picking when configuring XDPSQs
-Date: Tue, 15 Dec 2026 16:05:22 +0100
-Message-ID: <20261215150523.1754126-4-aleksander.lobakin@intel.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
-References: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Q5b/Xt+A
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0ALb3134661;
+	Tue, 15 Dec 2026 15:07:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=chaBUV
+	VKxqRGmWFtP6PtKvwtQ1X/Q+0ZfgaWhf5kR7c=; b=Q5b/Xt+AwGN8/qA1EubaFb
+	1TXqW8/dAMTToMiYiaXerXG7v9p5tlNDqXLOzO/8Icp84ixmILcaL46EjjGVRCvZ
+	JXMIM3RkDjCNR3Lkk77Q92Ke4FMTV8u3pJTqskqO0MX+Z+cu/tpqbpb3vkvC40JF
+	RqJ3d3vWdVygKhALKyShkFLvyaBGPd+2dLZuGoXnStuSMg98RyyfyDX7vWfZJJ1w
+	t8vmY9cbsOkLb5OuPVz7YB/0cSQkYgmwQTbVGCL5EeEPJeFrFwZPYliAmRZge7s3
+	Za94cKG+UgP+LHh8xgXN8KiviBxETysMhtvUN2Hs/TosjqGTVfVNPGKYWjbBva/A
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemg2xk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:07:46 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4L5v1379055;
+	Tue, 15 Dec 2026 15:07:46 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtghr4d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:07:46 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFF7iop26346128
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 15:07:44 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BEF625805E;
+	Tue, 15 Dec 2026 15:07:44 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C94358045;
+	Tue, 15 Dec 2026 15:07:43 +0000 (GMT)
+Received: from [9.61.48.250] (unknown [9.61.48.250])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 15:07:43 +0000 (GMT)
+Message-ID: <de65499e-1b10-4584-9610-ecb4a03b72f7@linux.ibm.com>
+Date: Tue, 15 Dec 2026 10:07:43 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,84 +85,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/7] s390/vfio-ap: Re-filter the shadow APCB when a
+ guest is attached
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-3-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Matthew Rosato <mjrosato@linux.ibm.com>
+In-Reply-To: <20261211183954.526982-3-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXzr5Rvz98mKv+
+ b4WJeOOw79m0Kqp2zfluFfoipODvYnBTwB+qb1hiW9BEkDpQAUtm/nEwz/U/ZgUfLZ2s1MTmxYy
+ jNeYI0K5l96jrCUTHr/5oGk4TLLxoe4=
+X-Proofpoint-GUID: Oqovko2P8ItpanyHV5h-YFZe8kLpc9Qp
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2157c2 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=_zktLtGPTbP3E2KA:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=3ACDWcLBB9VNUGnJh7wA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Oqovko2P8ItpanyHV5h-YFZe8kLpc9Qp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX2Wxl7zLBXJRn
+ NjH0W7xiLkRyp4CwCJcC4vcaHTwF1G1jIxsf9yPJjkF/3NH7kY56ODv7FNh+nMPOIPx0sYJBOQE
+ CjNrH5OwAn2/psaVNEesZ4EWSjupAW9DLDXBSnPGoGi4fKIpbC7Li4KRCfxN2tkwDvaZE/m8C3V
+ DD14rCvU0LJapE876qWS6SBHtcUoqeux7oQPeV6rZ1wCi4ZpWvPPPTZDSmaz1aoLVCBen/LbpLr
+ 0E2oEyIyCzlGXyqtznm9j6tLAlOYxBW3QFdFpI73L/EspK6LaWDlwICHHi+U0fEUAwlhoSFsupr
+ XGGwNtWKKv8PZtFf/hKSaqGzpkuMW72qyIm2D9Xt2sLBtZrzAjOuFz2I0uY93q9ShgsXl0vblzR
+ AJjNPtH8wjr7A86GfMoj+W2ZVuNbCEFsGaw0f1sSv1l/DfGszOmjHw+1+v9dx/hybNzqFMBFi/z
+ 2bfo4x9XHoE+BwF4ThA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 
-The current code wants to allocate per-queue structures according
-to 1:1 mapping of XDPSQs and CPUs, picking the closest node with
-memory. There are two issues with passing the queue ID directly
-to cpu_to_mem(), however:
+On 12/11/26 1:39 PM, Jason J. Herne wrote:
+> vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
+> without recomputing it. The shadow APCB is only updated by
+> vfio_ap_mdev_filter_matrix(), which runs when the configuration
+> changes, not when a guest is attached. A queue whose reset was not
+> confirmed during the previous guest's teardown (reset_status is not
+> AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
+> unreset, to the next guest that opens the mdev, breaking guest-to-guest
+> isolation.
+> 
+> Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
+> a queue that is not passable is never made available to the new guest.
+> 
+> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
+> Fixes: 51dc562af09d ("s390/vfio-ap: allow hot plug/unplug of AP devices when assigned/unassigned")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-1. The number of XDPSQs can be bigger than nr_cpu_ids if the number
-   of RQs is bigger than the latter -- to map RQs to XDPSQs 1:1 for
-   XSk. This is a straight out-of-bounds.
-2. cpu_to_mem() is reliable only for online CPUs, not for anything
-   below nr_cpu_ids.
+Reviewed-by: Matthew Rosato <mjrosato@linux.ibm.com>
 
-Fix both right away by wrapping the queue index around nr_cpu_ids
-and check if resulting CPU is online before calling cpu_to_mem().
-If it's not, but the queues are shared (less queues than CPUs),
-try other CPUs that will be using this queue. Pick the closest
-online CPU if none found -- we don't have a better option.
-
-Fixes: ac8a861f632e ("idpf: prepare structures to support XDP")
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Alexander Lobakin <aleksander.lobakin@intel.com>
----
- drivers/net/ethernet/intel/idpf/xdp.c | 29 +++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
-index 48320ea004df..93d337cd2e24 100644
---- a/drivers/net/ethernet/intel/idpf/xdp.c
-+++ b/drivers/net/ethernet/intel/idpf/xdp.c
-@@ -149,22 +149,43 @@ void idpf_xdp_copy_prog_to_rqs(const struct idpf_q_vec_rsrc *rsrc,
- 
- static void idpf_xdp_tx_timer(struct work_struct *work);
- 
-+static int idpf_xdpsq_nid(u32 cpu, u32 num)
-+{
-+	int nid = NUMA_NO_NODE;
-+
-+	cpus_read_lock();
-+
-+	for (u32 i = cpu % nr_cpu_ids; i < nr_cpu_ids; i += num) {
-+		if (cpu_online(i)) {
-+			nid = cpu_to_mem(i);
-+			break;
-+		}
-+	}
-+
-+	cpus_read_unlock();
-+
-+	if (nid != NUMA_NO_NODE)
-+		return nid;
-+
-+	return cpu_to_mem(cpumask_local_spread(cpu, NUMA_NO_NODE));
-+}
-+
- int idpf_xdpsqs_get(const struct idpf_vport *vport)
- {
- 	struct libeth_xdpsq_timer **timers __free(kvfree) = NULL;
-+	u32 sqs, num_xdp_txq = vport->num_xdp_txq;
- 	struct net_device *dev;
--	u32 sqs;
- 
- 	if (!idpf_xdp_enabled(vport))
- 		return 0;
- 
--	timers = kvzalloc_objs(*timers, vport->num_xdp_txq);
-+	timers = kvzalloc_objs(*timers, num_xdp_txq);
- 	if (!timers)
- 		return -ENOMEM;
- 
--	for (u32 i = 0; i < vport->num_xdp_txq; i++) {
-+	for (u32 i = 0; i < num_xdp_txq; i++) {
- 		timers[i] = kzalloc_node(sizeof(*timers[i]), GFP_KERNEL,
--					 cpu_to_mem(i));
-+					 idpf_xdpsq_nid(i, num_xdp_txq));
- 		if (!timers[i]) {
- 			for (int j = i - 1; j >= 0; j--)
- 				kfree(timers[j]);
--- 
-2.56.1
 
