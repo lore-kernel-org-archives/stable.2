@@ -1,72 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797299569;
-	b=ImadR8fr/DURwjvL+i15y0xigcGhs2anIF91ZwRwXY8hFODK9TNaBSHOBt5WY6YIjhfh
-	 Fkzh7gJBq/Nq96MPFNwQEHIgiskiQOSRA87amP83r0W+YZFP0XG+ALBH0ucU5tJVt8Om8
-	 xsbmUC2TNz9PPhjLB3wu4jHUTuD29B6+RIkjtAxWS3VewffzsPBmk/Zqf7Rh5LYPEksY4
-	 /XnDFNiJvIUW+DLDxs2JHr0FtXF6Uo9RphN9MOcz4/tQ3gxAvBMxLyODYcv8PGrWsuKw7
-	 vG2fzNbQlNs1lhLfH42ann7tgw1gYa36R6BSGtVMkw0Vocf8MKVqEfRlrOQviVet5eg==
+	t=1797299871;
+	b=vXUA8D/2umPPOxq3jM2PGvFMdy13bKbnvw4t5HC52o9np1lCTJXU9+PeTy9K8By9gtkx
+	 tlIhA32Wi6IMkcl0rCRkfS0z57LBrB92cJjMaSkNJim/s/NyrEekfyR4GdGuTQqbXglZU
+	 mK8rKbIgC0BChYPLgfA17R+0lhBgmfQE34SpkB79lu80lc/iqDhkIR/DuixYnV4MUHcCP
+	 r4N5id7//dreTmMW3ZNnCQK0iwTmCeEPdRYzBa4w9o5L8Es0KolsqkffDUYRA1tpv5Rr1
+	 zYQH9N14Vh8aHHvxG8bVT80GQFvHgnQE8+0iARMjJCxmnhdX8+5JequGbzwg6/4No+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797299569;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=M/6Wt407NtFoF3oFQrk4wTOQxHydOXwaQT8wFWiKXug=;
-	b=vQpqSl1B5xht/NWdv9YrD74L9x3MY22cnAqtJUuE7Msv8ScGbTL6bhf1q8xFFfUKvjl3
-	 27uPOVUB5FmpvOmZ+p7gR7YjAGKHnElD9UdQEC1A8Hcndn6hwmpk5eaEwawS28di4fJMU
-	 UGYEj/oKhAflKf7JdfhwONlZut80i6jR47LWySfv6pTZjRe3/RV2I2SF+SBRqZhpFKzbS
-	 z9vquE/B4C2uVqIwuTyPXSBsBUYQi18PRnEc86PSauzB+uDGbcNumTf/5aNbBhaodd/MN
-	 V3LCoPakoo2NHUyRtNR8KL2UH4X7piqpVOa5LEe52PWTPIE9uUzkXpsGaVQVtT8FYuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797299871;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B7YuvH9wgNtfbkJDj8VN1W4/b/vcoaI16wHYYh3R44g=;
+	b=NqjjvDHKLrFyHJsCnBz/CilVpSmpaDLjnL4xKb6cNHlw1Rgf0YH8CXMCdmZVvrlV/mty
+	 1aQ4MZYG8RZRuBAK2D7j6ikwmUZ8y+dl8iXM7NRWScJEIXDd08HsOgZhX+cThP9UDWTaO
+	 d4YNRQHgtm18HiWbnAzyGrXt68hiObnyIBzLxwVZ2987rI4OE6GvHS5m94AjsylNrv+LL
+	 8pD8X4cOMWzAlTNnA77tiLlxocYTncJ96MYkgfoPx079HeeUedmFLNh+HsZ4faDSb8FJ+
+	 1O0Ac20h1zVFX7XzIBo2jEXxWTbuVcusCM7U8FwKN+ktXrCLr9fBZrgYd9tajno9lzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CWnD4O99;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lSfXLrnj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627BE606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:52:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 627BE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF000606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CWnD4O99
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso350573c88.0
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:52:48 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lSfXLrnj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C881F00936;
+	Tue, 15 Dec 2026 01:57:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797299567; x=1797904367; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M/6Wt407NtFoF3oFQrk4wTOQxHydOXwaQT8wFWiKXug=;
-        b=CWnD4O99LkDy2weRMmZqi/GHiBTAdczG2s5Xiqtq/gV6yfk7zMdRhiwZ9P1M6DUqb1
-         lwoQ3Nlri9uMi0Sw8dtiqHNj7CR7wxfUyjb1zszlbJBKB7k866O+HCBsDKWREjvf61KU
-         p/n5NCssjcGWEB3L+kmHmeQvnAevKZ94KQLOhBSQLHYca7BPTjECp6sf/YmkNx4J5x/H
-         2RgWkCv58NT1i5UK/hlae0bGdjZibUoMo3CHDym2DlLjZBKekVHJPyiN44uDfqHzCm6x
-         86zefCm/qkc5PKpcIjaC0tOOMdGxU4+VYSNeq5vnCCbiMNeNdXh9hi3Qms4Y0JOoB8Lx
-         yCmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797299567; x=1797904367;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M/6Wt407NtFoF3oFQrk4wTOQxHydOXwaQT8wFWiKXug=;
-        b=k81DtnLmSx+uRnsp2Ahxto/gE0z/V5O5zUFJqtelC9zwY8Y92dgQf9DDVM34UAQ7ua
-         KiPGLk7EBxGs/cC4NcfiniK4RGbwjjQTTOojVU17Y74vsgki1lWTzpkdqocoU4r4+Nz6
-         eGmVrsu1MlJ8Y7RSngSJPrPgSUOWZ68CtDUScDB1jhEAYmqkGGnHNiO6Wp5mpcyTLFVX
-         jr7PFTnVgTuo+nGFE9ZrH0H2JLDHZBsXX7IwwUTLbQQ6TBGDNJIELhsRAjwsUMboYUUu
-         EMqLRBDJQr4YtWv+oTg4K5RWTE0z0RbLDpwZg8POMwcGFh3kX7wG2vkW9uJqWrc2uijg
-         V07Q==
-X-Forwarded-Encrypted: i=1; AL+hErHSfirS/E4jH4kbk4sIMz1l9YJ/Biu3Jljn/raD9E/k6N73NiIJUnsfFKerkaogzxoQbuaACbY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81da6wcdQg6LBJbkRwTS4T8BFjw4hO8IqSpNkQI4BShldJbQVU
-	LFMXsebXroybEym9BgohwFae6UfuXrvZqSJnBn3KlIlR3/7tPOi04wole4pUavZ+NfyOkEZ0p4e
-	uiq0XGw==
-X-Received: from dlbsn7.prod.google.com ([2002:a05:7022:b907:b0:1b5:2d3d:de79])
- (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:e43:10b0:1b7:732f:f18
- with SMTP id a92af1059eb24-1b7732f117emr3611111c88.11.1797299567057; Mon, 14
- Dec 2026 17:52:47 -0800 (PST)
-Date: Tue, 15 Dec 2026 01:52:44 +0000
+	d=linux-foundation.org; s=korg; t=1797299870;
+	bh=B7YuvH9wgNtfbkJDj8VN1W4/b/vcoaI16wHYYh3R44g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=lSfXLrnj/Opg+8k+odhfnoU5KoYnflR1LYGzEG5kHxVaCtrV/Axb8FZH+9DPFHe80
+	 KFxfkSde+CLISHZUtp2rjgFOznK802zDcE2xKLhiXzk3EeolLxxjIj/sKnloggxDq0
+	 u41vJTMcS+1eHVaL1b7b3teZ3HV/MjxYwcRRd7vo=
+Date: Mon, 14 Dec 2026 17:57:49 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Baoquan He <baoquan.he@linux.dev>, Thadeu Lima de Souza Cascardo
+ <cascardo@igalia.com>, Chris Li <chrisl@kernel.org>, Kairui Song
+ <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, Youngjun Park
+ <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko
+ <mhocko@suse.com>, linux-mm@kvack.org, Usama Arif <usama.arif@linux.dev>,
+ Alexandre Ghiti <alex@ghiti.fr>, kernel-dev@igalia.com,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
+ non-THP_SWAP configs
+Message-Id: <20261214175749.ebc6f1c6d22949abf97855f8@linux-foundation.org>
+In-Reply-To: <CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+	<ayCZHK6C5jnW9yf9@fedora>
+	<CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,81 +66,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215015244.962018-1-weihsu@google.com>
-Subject: [PATCH] mm/mglru: set PG_referenced when restoring refs in lru_gen_refault()
-From: Wei-chung Hsu <weihsu@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>
-Cc: Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, 
-	Barry Song <baohua@kernel.org>, David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Kensuke Miyagi <kemiyagi@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, weihsu@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Commit 4d5d14a01e2c ("mm/mglru: rework workingset protection") defines
-LRU_REFS_MASK as valid only when PG_referenced is set: folio_lru_refs()
-returns 0 whenever PG_referenced is clear, and lru_gen_inc_refs() clears
-LRU_REFS_MASK and sets PG_referenced (resetting refs to 1) whenever
-folio_lru_refs() is 0.
+On Tue, 15 Dec 2026 09:38:21 +0800 Barry Song <baohua@kernel.org> wrote:
 
-However, the non-workingset branch of lru_gen_refault() restores
-(refs - 1) into LRU_REFS_MASK without setting BIT(PG_referenced):
+> On Tue, Dec 15, 2026 at 9:34 AM Baoquan He <baoquan.he@linux.dev> wrote:
+> [...]
+> > >
+> > > As large folio swapout on such systems will be split into 0-order
+> > > folios, and those will rarely lead to aligned contiguous slots being
+> > > used, such mTHP swapins will rarely happen. That means that checks for
+> > > such alignments will also waste CPU time, so just not try to attempt
+> > > such large swapins in those systems.
+> > >
+> > > Running thp_swap_allocater_test shows no such large swapins happen. That
+> >            ~~~~~~~~~~~~~~~~~~~~~ typo?
+> >
+> > [~]git grep thp_swap_allocator_test
+> > tools/mm/.gitignore:thp_swap_allocator_test
+> > tools/mm/Makefile:BUILD_TARGETS += thp_swap_allocator_test gup_bench
+> > tools/mm/Makefile:      $(RM) page-types slabinfo page_owner_sort page_owner_filter thp_swap_allocator_test gup_bench
+> > tools/mm/thp_swap_allocator_test.c: * thp_swap_allocator_test
+> >
+> 
+> Good catch! I guess Andrew could update the changelog accordingly?
 
-	set_mask_bits(&folio->flags.f, LRU_REFS_MASK,
-		      (refs - 1UL) << LRU_REFS_PGOFF);
+done.
 
-As a result, for any recently evicted non-workingset folio that refaults:
-
-1. folio_lru_refs() reads 0 instead of the restored refs count.
-2. The next folio_mark_accessed() (either from a subsequent read() or
-   from folio_add_lru() on a page fault after commit 6cbdd9726fb5
-   ("mm/mglru: use folio_mark_accessed to replace folio_set_active"))
-   invokes lru_gen_inc_refs(), which sees folio_lru_refs() == 0 and
-   wipes the restored LRU_REFS_MASK back to 0.
-3. lru_gen_folio_seq() places refaulted non-workingset file folios into
-   the oldest generation instead of the second oldest generation because
-   PG_referenced is not set.
-
-Set BIT(PG_referenced) alongside the restored LRU_REFS_MASK bits via
-LRU_REFS_FLAGS so folio_lru_refs() returns the restored refs count and
-subsequent accesses advance it properly.
-
-Fixes: 4d5d14a01e2c ("mm/mglru: rework workingset protection")
-Cc: stable@vger.kernel.org
-Suggested-by: Kensuke Miyagi <kemiyagi@google.com>
-Signed-off-by: Wei-chung Hsu <weihsu@google.com>
----
-Notes:
-- Based on mm-hotfixes-unstable / v7.4-rc7 (also applies cleanly to
-  linux-7.3.y and linux-6.18.y).
-- Uses set_mask_bits(&folio->flags.f, LRU_REFS_FLAGS, ...) rather than
-  folio_set_lru_refs() so the fix backports cleanly to 6.18.y and 7.3.y
-  stable trees, which predate folio_set_lru_refs().
-- Kairui Song's MGLRU-FG series in mm-unstable replaces this block with
-  folio_set_lru_refs() for the next cycle; this minimal fix is intended
-  for v7.4 and stable kernels (6.18.y / 7.3.y).
-
- mm/workingset.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 1504f91..d07acac 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -329,7 +329,8 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 		folio_set_workingset(folio);
- 		mod_lruvec_state(lruvec, WORKINGSET_RESTORE_BASE + type, delta);
- 	} else
--		set_mask_bits(&folio->flags.f, LRU_REFS_MASK, (refs - 1UL) << LRU_REFS_PGOFF);
-+		set_mask_bits(&folio->flags.f, LRU_REFS_FLAGS,
-+			      BIT(PG_referenced) | ((refs - 1UL) << LRU_REFS_PGOFF));
- unlock:
- 	rcu_read_unlock();
- }
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+--- a/patches/mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
++++ b/patches/mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
+@@ -49,7 +49,7 @@ mTHP swapins will rarely happen.  That means that checks for such
+ alignments will also waste CPU time, so just not try to attempt such large
+ swapins in those systems.
+ 
+-Running thp_swap_allocater_test shows no such large swapins happen.  That
++Running thp_swap_allocator_test shows no such large swapins happen.  That
+ is due to the splitting of folios leading to a reverse order swapout of
+ the 0-order folios.  But even with that fixed, large order swapins rarely
+ happen.
 
