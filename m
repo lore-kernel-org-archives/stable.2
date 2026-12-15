@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797377804;
-	b=w+pVd7ZE7L7qYmCN/BXYtah9DuuOwwYJX/v9cbBWE47DLlc6NB8kzmlV628YK0M0nr3L
-	 ehJlplmfKO6QzXM1xPOWok/id3IXIh3WcrZg+EO4bE9BOiLaoaYiRk6qssj/iQMiCCxNo
-	 /G7RB0TYrRIAj4FBrSnndbOLOIwkrVYS9bCNj5w40jaY1bGoT5ZSBK4kAMREjjKj4nz+Q
-	 u8DG96h50/Zh7ahkwH4jrOYPzOBz+TvDmhhVq8gVQP+sUorpf+prodwz74mSfXrDvAIUo
-	 FxJsD1C7u5xyBPxmT00csI4jT7alhEQWkEIz0NdQ8bLN7cMjKvJ8DjYwuW/S8RY2mVg==
+	b=bz13FOH5hpqZEVeLAQ5WQZsGG8KIdK8TaASxgFJG8hdXmj/rmBIFhw4agkSgAbsAYTXR
+	 xUJZA292DA9Cll82DKu36Cg36k7fNpUnMSjlD+5oxNWCGmk56j35bHogYlPZCUsnqAjMb
+	 O6UjTlPmlrIR5dI3pv0fNiNd5r21IJfq8GsoQVImRv7L34lDJYgrtGUTB5HUSZpL7jFE3
+	 5ztirdJIeDZmODcSzVL6Yst9/Q1fNq+tU2EN9ZYxOmNvRiuMgwZftP+pQIi+TyHs8OH5l
+	 Wik8qSDjJv3PWzySfl6t0LZjfZD8xCJ+Timzr7RTKgKKlYSeIknvzwCocuhdv2xcurQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797377804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gEi82zZPDOQ5bAdRkXzE8Ai2zzji0brp4pgZNiqevBM=;
-	b=r23VvMrZjqA9SEmYGHWattGtxyKPvog0lOyqWQnKXTHiEK/EfH3oAVNbVi1bXRHR6YyP
-	 H8kY4r3XE2j91/rm58IReZigHJ1SsNQHygfFI/b3WUFX4vU9YFhNnHYYixoBGzRz4TSlu
-	 M3Yz/oyNRciE6CWbhjYjF8g3UnCU5o3S7arOD9stv1/D1WqyaHBJ/TYNEhGZbkbItAAX6
-	 J0vivklm3PtP0nZqefATEMbbzXWPjE+Fr1s6fW6YxQuqL3nugaBDF0OCd4aOqQkrEDvVP
-	 UtC/xGE/N8NCt29T2IPr9GvYh1s96R68mkAQ2QyCiHm024aHGn+geCDGHtmSkr1ZYTg==
+	bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
+	b=IDXNSR0YRseTtK7Uq04BgXMi8yIFHq3uC2xRVqgvP/En/t9fd1XYbzsQQ4EUe6yyWi6v
+	 Fl625RGNsGPdxDaePFy5B9SimkIg+AGVqVPBZo/q5dphVTjAwS48Ce+gv60mp3Kyvi3ll
+	 tYgy8YQZUD9d/qhTXi2AriYSDtcL0iZiN6IEH3vUr7rWJYpdxtX+h2euY5r2vvDlGCOIU
+	 T451tCyRacXoV3kloBu6Q9EyfGyzWUT72RRwVzmxrvU7hFNvx4rtHfZwIENUNHjlMQ+bt
+	 PfdF58o7IPuhMf3eZjIBUMURa9A4zmj41yICA71SHPYd3ghAA8980u1IOoP3vcRFjlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXhdzW2T;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCtqhwb9;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB08606A689
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB08606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3BC606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3BC606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hXhdzW2T
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d60183f9so1422647c88.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:36:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCtqhwb9
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so1886207c88.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:36:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797377803; x=1797982603; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gEi82zZPDOQ5bAdRkXzE8Ai2zzji0brp4pgZNiqevBM=;
-        b=hXhdzW2TvPgz0NaSO1+sfN+vUHADFxe9qWAEulZPwEEghiMwWPHL3EuR3TqQkekMAx
-         AJzT829TCm2J/Izuv0f8NA5DOY6Ej94o7MIuolVDWa+H4nsGmt3qlzRwmbH0V2iPkkc4
-         l0RXjNlQF36PSWNb+iCs6KZ2UPMvqbl0Gs/lTS5XBL+GsK03ujhZ5K4kHg5lL0ap11ys
-         aCVgkAdoLuh1nz6dM/47mEuNvNIqmmyeIFlNAUU/thyq0W03cHf+ncON0CfU5/hwFy3E
-         mxORUD8PcwT1q8F17QPEKGJg1EwizP5oGyWn9bNyTAUuPjmQJQ7OYb6KzjxSHvcUc6Xs
-         e4Ew==
+        bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
+        b=wCtqhwb9WRiDpgu9OYiD2SA33NsbHs7/zfwWzYe50AxHzwnUhUgdtWNGvkT87qlPqK
+         hhpJUTGUcHb66wjRb6BWDGGzHftmhMd/dWWtW1ZFdjXnpakQjuZNsb9j0b5Wriv8xJNE
+         kJXcztSpcC0yqVfiKr6W3FPyipkISGW2YwSz8lxzOiqEh8G1bUrTTxQ9M9GWiKVa0KTP
+         dSF7+oflNEAt3zwXViqsOtvS9pYo1IQ1Z+YNZ8DBm/EjPjSi2Icecgq8VHg/sUh4Xwro
+         Gsms454koP08Uhj379KxA+/NRNTx1Pdbj8qq5PFVfzGZJSe8HiZSBQyAk+9GRg5igh/d
+         /wkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797377803; x=1797982603;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gEi82zZPDOQ5bAdRkXzE8Ai2zzji0brp4pgZNiqevBM=;
-        b=fBM9ae97PLZhVbVt5jM41DxupXCF1q/cqvt1drvdmWK/MrXdOgcJNNPw9j9wXvtrnC
-         EbyR+xnme52V9HkBFeHaPWRQYlw6YlsbkM3bgZBiHYYp7H6RQ9u16GEGfr3U71/yMLSM
-         cMl8R+tE0rxRWjOw5dNgQLNVtVAXBLUTHGCvQIrY09ca5aINR87Gda/SmkdCodgh+eqH
-         5+oPVUsCC4KkIdiKZHIauSMIWQiob6dWRAJUopwT2WVmKwh0c7ygLK4dovUL6xheu5jO
-         jHxuCK13ln67HJ/yHftRHU/FXSODte8tE2IT9WTIAvxqE88NxH6maxyOoIRwSU61/HRw
-         /zYg==
-X-Forwarded-Encrypted: i=1; AL+hErHw2zxJF8OUNryRx7zgku0qApmsadC56VTXy76Rab2F3yCt6QwD5eIdnYP7YwkPXafc0ATObuc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0kHYJAb13suEcSlX8r0hGPpRCW/u8EHVWj7cz+MzsBNCr3mDr
-	mS1VEDwMpg/pGohIE1lCbdmekOJP0nJjGPiR4ceYe5IfijOtuQ/dFldc
-X-Gm-Gg: AZFdTZcVzbsApdt9kK1+zDylhmpWxn3K5RBAgJRNzFY+FCElmePiTiyx1ZWF7Z5oy1+
-	+iJDZQL40WNpmh8xwyiihNEf9/mdjMryJD4HTFIyS2AKb9qvLBVdkz4FQ1/al0nAFkbWTtnD1Pb
-	6/rZ4a3RGYcKb8RnUZhNqVx7tADaAiKNSNcCAJmSh1D9EZh8PMNJoZxQ9s6PWglTL2iGAEPXmPC
-	3tjKxSoSoza6V+miLHwVCtqrxX+KddENvpKbFG7ECVqP2AhjAQWX2ImgbUKyzj1/RhDr9IoNik3
-	T1TbQRMKHV8fACH+UZxMxGegukF7MPso1O4o8vI8ynV0eBh/QiMTGEdOPEmomiaSlFFP/j+3Uba
-	v8wX9iIf454TrTyaMPCW+emjTjemB5tsYivcFeMxmLCxYA4/ODbHKy486S+oJ+eaV/F7zqQELgJ
-	4aawS3i6rWEySmfzLGAUdOGw4GoP9vHGVOI+ts2xmBtr5dgTDiBVWomzNQ2HWuzMRAq9pA/NB73
-	TvIulpUdaI8CF7uiu79SH7QZTg8u3gxTVwZNxU1Ihay3XTlAPVFicJqkcS7LQxFYz2+i6VzKDCa
-	5YWognC903iM0aqg52RRaYv5EISrW0nCge66GRROVxwFwxIELJ+XC2j9H/S7u4K84H8TRZWNDjK
-	/CangKmpq3JRHrjm3wRK0MTqqftRNug==
-X-Received: by 2002:a05:701a:8148:10b0:1b5:2746:8cee with SMTP id a92af1059eb24-1b85913770fmr1028381c88.18.1797377802647;
-        Tue, 15 Dec 2026 15:36:42 -0800 (PST)
+        bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
+        b=AucVqNkHPfX4+uhokoB5kDfoXoJVnB48wVq5kF8Pv3cPV7vCK5D2sDESQhAXKiJICH
+         x1ETTvo7Jqh1BP7xLGLvPdB0qFEM9OG8y4jJDTj8SiwV7LT5y0A/TkSs4h9Z+/gi3HyQ
+         h8xnGErz2ou9uOanMU3mJ5Mq1uc2kf6P5kj44XPndCIYUmvMcvwinRtS5LmZmwHWZvqJ
+         DwkuX6iLHwZSvtP4M2NqlUXUQX/Vq/q6vLjUvbouPM9E5uszsKzVozdONqUxB4XmbaI8
+         ne6c33BkPFM+QcuxEKGfLeL9T4hXmWFjfMNhxw6FgS1R6hpuyVvszGRwi4YO07w2yKz9
+         XnNg==
+X-Forwarded-Encrypted: i=1; AL+hErFFEq3gT7+sEj+es5L3nai0GSjoMR6IFf8ngAPO0S2+kbL9mk0bddlHqsf64JtJB3IGNxTN/NU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGj/HfTsAa8DYUKjk+EhO1c20qvMwgvo8/O/ysLt54L/bZ3IO8a
+	4gWNXdkfQqs3Hskp19Z1WgMbS6FgVMVPm67dv5ifsgw3zANgoHAy8rD1
+X-Gm-Gg: AZFdTZeKLQxqCGcGOg+7KVl0ats0XU02cYqsHb5HEyU21I7wOlM40AvTKiFQ7X4z7fe
+	IdI3sZj5yH4tcq53LmHl6NISE+BKKxEWbzbGLQ5wIUKhkXr7qtv1vyaaOgyPHRUJra/hVCraHhK
+	WO0It790CrCsRkRKIfBlGvHFHjN6JEtUmdnNBPfPk9XXal5IU6rw7zyYHDdICLnWwkaT4oN59Ct
+	SR1Xe8s++dcKTGWYw28u3hcmPsh+xnN1sqNitBFZAiE/7kh2HedAwvSNCYeDWsmnVY3W+PME6rA
+	1FE0LDk6yG7QIwWk6mfCDo443Uyu7BY+rVwHHUMW1uWHq/DgXcMwyyWSfw5kn7T6kLzxC8Er6mi
+	lp/ZrJ3FQgj6B4mOmFbpDVgySAC6uRUFIXKtb6mDTrZaHK1a8U35rO1BtD6kgyKSdMEDizPw59r
+	kDflll1JTBwFu3z7iHbiWMt6L0gK2bXlY8if3m1Yqx/8CFMF8lNrkuc5W6iM5sMSoTiIWhwpitf
+	SotbFwte2SmB2pv6Tna0xY/9Gh3iHjWaHG/sonNgg5RsXmNffLSwRqeY4WCKLTz1upS+CuEJpwI
+	O6bS3KgO9dvkN0PpBAtuuivwT0mEAvEoCtVvrYVx10FhiNGguEJXT/MMrZXGeWiYOYoBlGJkukT
+	wO0rnSqIxms4prhc6snthyEwuc20+XtiLpZPfoVi0VbdpC4OAMHY=
+X-Received: by 2002:a05:701a:cbc7:20b0:1b5:d170:5d37 with SMTP id a92af1059eb24-1b8ec89a7damr372646c88.14.1797377803261;
+        Tue, 15 Dec 2026 15:36:43 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
         by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm7088865c88.11.2026.12.15.15.36.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:36:42 -0800 (PST)
+        Tue, 15 Dec 2026 15:36:43 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -88,9 +88,9 @@ Cc: linux-input@vger.kernel.org,
 	pgriffais@valvesoftware.com,
 	derekjohn.clark@gmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2 5/6] HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
-Date: Tue, 15 Dec 2026 15:36:33 -0800
-Message-ID: <20261215233634.1433248-6-derekjohn.clark@gmail.com>
+Subject: [PATCH v2 6/6] HID: hid-lenovo-go-s: Retry the device query when setup fails
+Date: Tue, 15 Dec 2026 15:36:34 -0800
+Message-ID: <20261215233634.1433248-7-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
 References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
@@ -105,264 +105,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RGB brightness callback takes cfg_mutex, allocates with GFP_KERNEL
-and waits up to 5 ms for the MCU reply, but brightness_set must not
-sleep. Register it as brightness_set_blocking so the core defers the
-call to workqueue context. The sysfs store returns before the MCU
-reply arrives, and the core reports failed writes, so the callback
-returns the error instead of logging it. The -ENODEV reply during a
-switch to IAP and the -ENOSYS reply during module removal are expected
-and are reported as success.
+cfg_setup() runs six MCU queries, and any single failure skips
+registration. The gamepad configuration attributes and the RGB LED then
+stay missing for as long as the device is bound.
 
-The workqueue path needs its own gates. Drop all MCU writes while
-suspended and drain queued work before the transport stops. There is
-no replay, so a dropped write leaves sysfs and the MCU apart for one
-suspend cycle. Hold led_access across the profile composition in the
-callback and in both stores, so a queued write never reads a
-half-updated color. The lock order is led_access then cfg_mutex. Clamp
-brightness above the maximum and publish the applied value.
+The MCU is not ready the moment probe ends. hid_gos_cfg_probe() defers
+the first query for that reason, and a query can still fail on the
+first attempt.
 
-Clear rgb_registered and unregister the classdev before closing the
-transport, so a worker past the flag check cannot write after usbhid
-freed the output URB. Both are skipped when setup never registered the
-classdev, and the later devm action is a no-op.
+Move the queries to cfg_query_device() so they return an error code
+and let cfg_setup() re-queue the work item up to
+GO_S_MAX_SETUP_RETRIES times with a growing delay. A successful
+sequence clears the count, and a resume clears it too, so a device
+that suspended before setup finished gets a fresh set of five
+attempts.
 
-Fixes: be6d7dbb368ba840d7f7624d90e93d0acb2a1e94 ("HID: hid-lenovo-go-s: Add RGB LED control interface")
+Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device query")
 Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- drivers/hid/hid-lenovo-go-s.c | 144 +++++++++++++++++++++-------------
- 1 file changed, 90 insertions(+), 54 deletions(-)
+ drivers/hid/hid-lenovo-go-s.c | 53 ++++++++++++++++++++++++++---------
+ 1 file changed, 40 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index 3692d6d5d23b..70b94649f7db 100644
+index 70b94649f7db..6e0bb9b7f4d6 100644
 --- a/drivers/hid/hid-lenovo-go-s.c
 +++ b/drivers/hid/hid-lenovo-go-s.c
-@@ -39,6 +39,7 @@ struct gos_cfg_drvdata {
- 	struct delayed_work gos_cfg_setup;
- 	struct hid_device *hdev;
- 	bool orphan_ack_pending;
-+	bool suspended;
+@@ -32,6 +32,7 @@
+ 
+ #define GO_S_CFG_INTF_IN	0x84
+ #define GO_S_PACKET_SIZE	64
++#define GO_S_MAX_SETUP_RETRIES	5
+ 
+ struct gos_cfg_drvdata {
+ 	/* MCU General Variables */
+@@ -42,6 +43,7 @@ struct gos_cfg_drvdata {
+ 	bool suspended;
  	struct mutex cfg_mutex; /*ensure single synchronous output report*/
  	int cmd_status;
++	int setup_attempts;
  
-@@ -472,6 +473,12 @@ static int mcu_property_out(struct hid_device *hdev, u8 command, u8 index,
- 	if (header_size + len > GO_S_PACKET_SIZE)
- 		return -EINVAL;
- 
-+	/* The transport is closed while suspended and writes are not replayed.
-+	 * Pairs with smp_store_release from hid_gos_cfg_suspend
-+	 */
-+	if (smp_load_acquire(&drvdata->suspended))
-+		return -EBUSY;
-+
- 	guard(mutex)(&drvdata->cfg_mutex);
- 
- 	/*
-@@ -997,19 +1004,23 @@ static ssize_t rgb_effect_store(struct device *dev,
- 		return ret;
- 
- 	effect = ret;
--	index = drvdata->rgb_profile + 2;
--	u8 rgb_profile[6] = { effect,
--			      led_mc->subled_info[0].intensity,
--			      led_mc->subled_info[1].intensity,
--			      led_mc->subled_info[2].intensity,
--			      led_mc->led_cdev.brightness,
--			      drvdata->rgb_speed };
--
--	ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
--	if (ret)
--		return ret;
-+	/* Compose, write, and publish the effect as one step. */
-+	scoped_guard(mutex, &led_cdev->led_access) {
-+		index = drvdata->rgb_profile + 2;
-+		u8 rgb_profile[6] = { effect,
-+				      led_mc->subled_info[0].intensity,
-+				      led_mc->subled_info[1].intensity,
-+				      led_mc->subled_info[2].intensity,
-+				      led_mc->led_cdev.brightness,
-+				      drvdata->rgb_speed };
-+
-+		ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
-+		if (ret)
-+			return ret;
-+
-+		drvdata->rgb_effect = effect;
-+	}
- 
--	drvdata->rgb_effect = effect;
- 	return count;
+ 	/* Gamepad Variables */
+ 	u8 gp_auto_sleep_time;
+@@ -1533,50 +1535,43 @@ static struct mc_subled gos_rgb_subled_info[] = {
+ 	},
  };
  
-@@ -1076,19 +1087,22 @@ static ssize_t rgb_speed_store(struct device *dev,
- 	if (val < 0 || val > 100)
- 		return -EINVAL;
- 
--	index = drvdata->rgb_profile + 2;
--	u8 rgb_profile[6] = { drvdata->rgb_effect,
--			      led_mc->subled_info[0].intensity,
--			      led_mc->subled_info[1].intensity,
--			      led_mc->subled_info[2].intensity,
--			      led_mc->led_cdev.brightness,
--			      val };
--
--	ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
--	if (ret)
--		return ret;
-+	/* Compose, write, and publish the speed as one step. */
-+	scoped_guard(mutex, &led_cdev->led_access) {
-+		index = drvdata->rgb_profile + 2;
-+		u8 rgb_profile[6] = { drvdata->rgb_effect,
-+				      led_mc->subled_info[0].intensity,
-+				      led_mc->subled_info[1].intensity,
-+				      led_mc->subled_info[2].intensity,
-+				      led_mc->led_cdev.brightness,
-+				      val };
-+
-+		ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
-+		if (ret)
-+			return ret;
- 
--	drvdata->rgb_speed = val;
-+		drvdata->rgb_speed = val;
-+	}
- 
- 	return count;
- };
-@@ -1256,8 +1270,8 @@ static ssize_t rgb_profile_range_show(struct device *dev,
- 	return sysfs_emit(buf, "1-3\n");
- }
- 
--static void hid_gos_brightness_set(struct led_classdev *led_cdev,
--				   enum led_brightness brightness)
-+static int hid_gos_brightness_set_blocking(struct led_classdev *led_cdev,
-+					   enum led_brightness brightness)
+-static void cfg_setup(struct work_struct *work)
++static int cfg_query_device(struct gos_cfg_drvdata *drvdata)
  {
- 	struct led_classdev_mc *led_mc = lcdev_to_mccdev(led_cdev);
- 	struct gos_cfg_drvdata *drvdata = container_of(led_mc, struct gos_cfg_drvdata, led_mc);
-@@ -1268,34 +1282,34 @@ static void hid_gos_brightness_set(struct led_classdev *led_cdev,
- /* Pairs with smp_store_release from gos_cfg_setup */
- 	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
- 	if (!rgb_registered)
--		return;
--
--	if (brightness > led_cdev->max_brightness) {
--		dev_err(led_cdev->dev, "Invalid argument\n");
--		return;
--	}
-+		return 0;
+-	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+-	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
+-						       gos_cfg_setup);
+-	bool gp_registered, rgb_registered;
+ 	int ret;
  
--	index = drvdata->rgb_profile + 2;
--	u8 rgb_profile[6] = { drvdata->rgb_effect,
--			      led_mc->subled_info[0].intensity,
--			      led_mc->subled_info[1].intensity,
--			      led_mc->subled_info[2].intensity,
--			      brightness,
--			      drvdata->rgb_speed };
+-	if (!drvdata)
+-		return;
 -
--	ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
--	switch (ret) {
--	case 0:
--		led_cdev->brightness = brightness;
--		break;
--	case -ENODEV: /* during switch to IAP -ENODEV is expected */
--	case -ENOSYS: /* during rmmod -ENOSYS is expected */
--		dev_dbg(led_cdev->dev, "Failed to write RGB profile: %i\n",
--			ret);
--		break;
--	default:
--		dev_err(led_cdev->dev, "Failed to write RGB profile: %i\n",
--			ret);
-+	/* The early-return path of led_set_brightness queues an unclamped value. */
-+	brightness = min_t(enum led_brightness, brightness,
-+			   led_cdev->max_brightness);
-+
-+	/* Compose and write as one step against multi_intensity stores. */
-+	scoped_guard(mutex, &led_cdev->led_access) {
-+		index = drvdata->rgb_profile + 2;
-+		u8 rgb_profile[6] = { drvdata->rgb_effect,
-+				      led_mc->subled_info[0].intensity,
-+				      led_mc->subled_info[1].intensity,
-+				      led_mc->subled_info[2].intensity,
-+				      brightness,
-+				      drvdata->rgb_speed };
-+
-+		ret = rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6);
-+		switch (ret) {
-+		case -ENODEV: /* during switch to IAP -ENODEV is expected */
-+		case -ENOSYS: /* during rmmod -ENOSYS is expected */
-+			dev_dbg(led_cdev->dev, "Failed to write RGB profile: %i\n",
-+				ret);
-+			return 0;
-+		default:
-+			if (!ret)
-+				led_cdev->brightness = brightness;
-+			return ret;
-+		}
+ 	/* MCU */
+ 	ret = mcu_property_out(drvdata->hdev, GET_MCU_ID, FEATURE_NONE, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU ID: %i\n",
+ 			ret);
+-		return;
++		return ret;
  	}
- }
  
-@@ -1644,7 +1658,7 @@ static int hid_gos_cfg_probe(struct hid_device *hdev,
- 	drvdata->led_mc.led_cdev.brightness = 0x50;
- 	drvdata->led_mc.led_cdev.max_brightness = 0x64;
- 	drvdata->led_mc.led_cdev.color = LED_COLOR_ID_RGB;
--	drvdata->led_mc.led_cdev.brightness_set = hid_gos_brightness_set;
-+	drvdata->led_mc.led_cdev.brightness_set_blocking = hid_gos_brightness_set_blocking;
- 	drvdata->led_mc.num_colors = 3;
- 	drvdata->led_mc.subled_info = devm_kmemdup(&hdev->dev, gos_rgb_subled_info,
- 						   sizeof(gos_rgb_subled_info), GFP_KERNEL);
-@@ -1673,6 +1687,12 @@ static void hid_gos_cfg_remove(struct hid_device *hdev)
+ 	ret = mcu_property_out(drvdata->hdev, GET_VERSION, FEATURE_NONE, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU Version: %i\n", ret);
+-		return;
++		return ret;
+ 	}
  
- 	disable_delayed_work_sync(&drvdata->gos_cfg_setup);
- 	sysfs_remove_groups(&hdev->dev.kobj, top_level_attr_groups);
-+	/* Drain queued LED work while the transport is still open. */
-+	if (smp_load_acquire(&drvdata->rgb_registered)) {
-+		/* Pairs with smp_load_acquire in hid_gos_brightness_set_blocking */
-+		smp_store_release(&drvdata->rgb_registered, false);
-+		devm_led_classdev_multicolor_unregister(&hdev->dev, &drvdata->led_mc);
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_MFR, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve Touchpad Manufacturer: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_VER, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve Touchpad Firmware Version: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_IMU_MFR, NULL, 0);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve IMU Manufacturer: %i\n", ret);
+-		return;
++		return ret;
+ 	}
+ 
+ 	ret = mcu_property_out(drvdata->hdev, GET_GAMEPAD_CFG, FEATURE_OS_MODE,
+@@ -1584,9 +1579,40 @@ static void cfg_setup(struct work_struct *work)
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+ 			"Failed to retrieve OS Mode: %i\n", ret);
++		return ret;
 +	}
- 	hid_hw_close(hdev);
- 	hid_hw_stop(hdev);
- 	hid_set_drvdata(hdev, NULL);
-@@ -1694,6 +1714,9 @@ static int hid_gos_cfg_resume(struct hid_device *hdev)
- 	if (!drvdata)
- 		return -ENODEV;
- 
-+	/* Pairs with smp_load_acquire from mcu_property_out */
-+	smp_store_release(&drvdata->suspended, false);
 +
++	return 0;
++}
++
++static void cfg_setup(struct work_struct *work)
++{
++	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
++	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
++						       gos_cfg_setup);
++	bool gp_registered, rgb_registered;
++	int ret;
++
++	if (!drvdata)
++		return;
++
++	ret = cfg_query_device(drvdata);
++	if (ret) {
++		/* The MCU may answer late right after enumeration. */
++		drvdata->setup_attempts++;
++		if (drvdata->setup_attempts < GO_S_MAX_SETUP_RETRIES) {
++			schedule_delayed_work(&drvdata->gos_cfg_setup,
++					      msecs_to_jiffies(75 * drvdata->setup_attempts));
++			return;
++		}
++
++		dev_err(&drvdata->hdev->dev, "Giving up on device setup after %d attempts\n",
++			drvdata->setup_attempts);
+ 		return;
+ 	}
+ 
++	drvdata->setup_attempts = 0;
++
+ /* Pairs with smp_store_release from below */
+ 	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+ 	if (gp_registered)
+@@ -1716,6 +1742,7 @@ static int hid_gos_cfg_resume(struct hid_device *hdev)
+ 
+ 	/* Pairs with smp_load_acquire from mcu_property_out */
+ 	smp_store_release(&drvdata->suspended, false);
++	drvdata->setup_attempts = 0;
+ 
  	if (cfg_registered(drvdata))
  		return 0;
- 
-@@ -1714,6 +1737,9 @@ static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
- 	if (!cfg_registered(drvdata))
- 		return hid_gos_cfg_resume(hdev);
- 
-+	/* Pairs with smp_load_acquire from mcu_property_out */
-+	smp_store_release(&drvdata->suspended, false);
-+
- 	os_mode = drvdata->os_mode;
- 
- 	ret = mcu_property_out(drvdata->hdev, SET_GAMEPAD_CFG,
-@@ -1830,7 +1856,17 @@ static int hid_gos_cfg_suspend(struct hid_device *hdev)
- 	if (!drvdata)
- 		return -ENODEV;
- 
-+	/* Drop queued LED writes before the USB core ceases I/O. There is no
-+	 * replay protocol, so a write lost here stays out of the MCU until
-+	 * userspace writes it again.
-+	 */
-+	smp_store_release(&drvdata->suspended, true);
- 	cancel_delayed_work_sync(&drvdata->gos_cfg_setup);
-+	/* Not initialized until the LED is registered. Pairs with
-+	 * smp_store_release in cfg_setup.
-+	 */
-+	if (smp_load_acquire(&drvdata->rgb_registered))
-+		flush_work(&drvdata->led_mc.led_cdev.set_brightness_work);
- 
- 	return 0;
- }
 -- 
 2.56.1
 
