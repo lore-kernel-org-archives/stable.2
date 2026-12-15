@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349671;
-	b=r8eY+6PIt5bfBTDDDsZOJK1lsL9YbhNu0oj8E5Q8Nz4KKRPiWGHF88gEx06uDtq17oER
-	 BEPHmJ86pQhOEfO3t4O1WPkvRgm9c2P/xzzlU6DwCX1/5c8D69dGpt/e+nfGoHrBcNMe2
-	 LFjn++RIn5FgQtRh2qNkURuWH8WQ60cu0t0xQRR4epB63amCh6tMoDqSoRkW64j8lTVtm
-	 zVap7P/nzpi+t2g8RRdfwuEM6m1qY432hbDrykf/H8J3fVBdSUZmTlGeP5byZmhR+Fuse
-	 UMMsD7SNhJVrrIrmAs03oAlcCL34mO1J2qUQsTKfaG6svryw+yEhSpqV4f0bcHUiQQw==
+	t=1797349668;
+	b=akr409L8hihE3tz35XYchX8xLH2c3yyMdp8Uuj5xXLeDvuebG8kBFBuM/Aa5uY6sib/+
+	 73QTGjw71yQRS796was+22I7d5QhmqJA69Y3fztxpwQl8AN9AhIc4ZJM2o6KyHpoIHi11
+	 ZjrHQ7VARowoQ8632szb7KmsnwOxMATKaWNOWBq5oEKXgd/f7ZGlbh01V4kMJ/cq9JdSn
+	 wb3Ss/l+e86ImLIpGwr+eLIkvcH/JZN5OOpgAFCBSZEFT1ysqLaygY4/FQ7OMkNVXYxd5
+	 6TAr0XTLcr3nDVT30NtCggRUSISIGvU+wW8xcNstdrQU+BgR7sJ+cP5Vcv0kNgRS5nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349671;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QjE7ONIlw2XpIffhCvUZ6MAXw6HwOwjPlwIqFIAk130=;
-	b=Xvi+UJoxT8bHt8JT+akZx4RgQsZKcg0vnMl0gAIvQeK+7mtHweHu0ipOWzlk3qLRiMIO
-	 9StBPTZW3vm8iUl/q568w1TqNZSZX7nNbYwp4AbiW3gt9tp2dhSBBG0etm9pGrWtnXnkf
-	 sYCdgeJNHGYS/+gbAAhh1i0H5ALRzNf1qxhla5O3QCWIufR9ZczIP4MhPLyNn0jtb8T6S
-	 R8ycHvvxsk2xLZLcKiQ1I2yXzipz6dni0OiJYDnbEyyQjfnMfUXuRY9hy9EqXW7Eb7Z6m
-	 TvI26i3FeObxC0K0TlDfIKuVlhvv0Q/eBrMoR9p0qeTkxdq66M29uHtIwx1gjaOlCuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349668;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BzlFynHwKmd51l6r7T2JVIu7U/VPvCCDDkyOfZXkB2M=;
+	b=UVJrinWeyUqHAZA6g5igi3Ml5qF+Wgdf8Xf8iE+B6l5m2gUZro64/QEbueIY94ZgMRo5
+	 uebirJCu3XmiHa7et5ZQ1IwBn4F4P39nGR8kUWwFFO0IyLkh11C5l0ZHgebxS94vu2Huk
+	 10jrD3rWal7cte3rIicojXoplq9tV9pXnnjfV2/hLwq6z4z0WCIukZDLuQtJt0M/tF+Zk
+	 1ZaCCwe57YvIVA9E0djr7YWFNnrjrMGBBDWS76D8UkuBu4+6B5ysRuw0QlB/qj/r8kpXQ
+	 baD+/P5TcfBbqllUqXJ8EPIKt59zfY9uN3XPW7rpbt3/PKtbe4EMtD3XeC+/ezuiiUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S75oW9rY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKN94hbr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12839606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652F3606A31D;
+	Tue, 15 Dec 2026 15:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S75oW9rY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C2D1F01565;
-	Tue, 15 Dec 2026 15:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKN94hbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C937F1F01564;
+	Tue, 15 Dec 2026 15:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349670;
-	bh=QjE7ONIlw2XpIffhCvUZ6MAXw6HwOwjPlwIqFIAk130=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S75oW9rYhKSSYZj8UDxXvUUMSxRTmzt4NgcYW5qNXwbax5sj2Rx0ISIQqMy6uS/56
-	 0zEhcfGA5cxU3JcgSfMeS10uttMrIU9MiGKW78lyyUo2v7jqPobPq6phlSsoB7Jsg9
-	 wdERgtV7ThB97r9rhRLuAMkXKVzvvkz+4N2LXXBTDCtYqKC72rJrtMhOeHryMMG/Us
-	 kuNuINGVKwS+Au62SDn8YfeIFeKQM0ss2y+2iSIiKEMV4ejcs/gJm43hHGOO1H7ox5
-	 6BjtZVhhR8II2JSFMzXLj8Bnk6hczq6KBThvZdB20+2UsQPM0sXvv+djpYpQ7IvqdQ
-	 PtkwX0K/5HtFQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Boris Burkov <boris@bur.io>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] btrfs: fix double release of data space on failed direct IO COW write
-Date: Tue, 15 Dec 2026 10:47:49 -0500
-Message-ID: <20261215154725.4127124-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121527-impulsive-retake-045f@gregkh>
-References: <2026121527-impulsive-retake-045f@gregkh>
+	s=k20260515; t=1797349668;
+	bh=BzlFynHwKmd51l6r7T2JVIu7U/VPvCCDDkyOfZXkB2M=;
+	h=From:Subject:Date:To:Cc;
+	b=KKN94hbr07t5VsBWL3/vaVMMjvdaWqcoaqwoxZG5jCRo6301o+TK+74/Kndq19XqB
+	 Cuu9TFXndSf8QeJTuXN5ybHTkFymtAgE+gGnfrsY+HPDN2O952V0AqjDGkYnefLHQT
+	 /otlCjg51Pn3bwUofjAxJLCyZKjH34w7CAMhOXkT8OjDKlgTQW2NsH/cwDKr3VIqiZ
+	 EmYxsrX4R0pWrjIw1i7sbqtDb0Ojh6xxDao81OhNUoNDcXpV39KB8SQ7lPTKkbhkFa
+	 wcxW/nPQpzbFW1aQ3a3dNyAFHSXgCTjPynOCwAclLgqtg+2POLBIpCXa/QRkF0nfVv
+	 Ji7VKBhlxO7cw==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: [PATCH 0/4] mm: yet further AI fixes
+Date: Tue, 15 Dec 2026 15:47:34 +0000
+Message-Id: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,122 +53,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3JQQqDMBAF0KsMf+2ACURirlJcSPuts9CUDIgg3
+ l3o274LzmZ0FLnQeJhb3VEkdIL3Ou9fqn1QBLGPQ4ghqdeNutVGnU0XO+mamPOS4zCm0KMT/Br
+ /gSKv6b4fJKMvWmQAAAA=
+X-Change-ID: 20261215-some-more-ai-fixes-5e88f8269510
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Hugh Dickins <hughd@google.com>, 
+ =?utf-8?q?J=C3=A9r=C3=B4me_Glisse?= <jglisse@redhat.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1552; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=xuDcl3ZqWHC/ELXMqgdz5K92MgsfJLB638T3uyeHfF8=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVE2XunX4ZNqHPPsFmgodc99/QR7NvrmPhXPKwS3E2w
+ zLHv1syO0pZGMS4GGTFFFmefxHfHyQSNq/zgr8bzBxWJpAhDFycAjCRT1mMDKveZu3dw+R4huHv
+ J557Tz6sP70wi7O6p/PPycx0vxdsTZqMDNfSmns/3K9sNJ+i6L/jgm1oyNnmj0aPZ596we/9qts
+ 6iBcA
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-From: Boris Burkov <boris@bur.io>
+The usual deal - some more fixes found by our algorithmic overlords,
+filtered and beat into shape for your viewing pleasure.
 
-[ Upstream commit 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3 ]
+I filtered 11 patches down to 4 (!), and we're left with:
 
-btrfs_dio_iomap_begin() reserves data space for the whole range
-(data_alloc_len) before locking it. For a COW write,
-btrfs_new_extent_direct() then converts len of that reservation into a
-reserved extent: btrfs_reserve_extent() -> btrfs_add_reserved_bytes()
-moves it from bytes_may_use to bytes_reserved. If
-btrfs_create_dio_extent() fails after that (ENOMEM allocating the extent
-map or the ordered extent), btrfs_new_extent_direct() frees the reserved
-extent, which only drops bytes_reserved, and the error propagates to the
-err label of btrfs_dio_iomap_begin(), which releases all of
-data_alloc_len from bytes_may_use. The len the extent consumed is
-released twice.
+* mlock (~medium priority) - per-CPU mlock batching could race in such
+  a way that folios are left mlock()'d even after being munlock()'d.
 
-The success path knows the extent consumed len and releases only
-data_alloc_len - len. Make the error path do the same: record in
-dio_data how much btrfs_reserve_extent() consumed and release only the
-rest from bytes_may_use. The qgroup reservation is still freed for the
-whole range: alloc_ordered_extent() either had not released it yet, or
-released it and freed it on its own error path, and
-btrfs_qgroup_free_data() frees only what is still reserved.
+* mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
+  ever munlocks, leaving the Mlocked count too high.
 
-On an otherwise idle filesystem the second release underflows
-bytes_may_use at once and btrfs_space_info_update_bytes_may_use() warns
-and clamps it to zero. With other reservations outstanding nothing
-underflows; the extra release takes len out of another reservation and
-the deficit surfaces only when that one is released.
+* madvise (low priority) - don't hold zapped pages while waiting for
+  uffd.
 
-Reproduced with fail_function injecting -ENOMEM into
-btrfs_alloc_ordered_extent() for one O_DIRECT 1M write to a new file on
-a fresh filesystem, where data bytes_may_use is 0 before the write:
+* madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
 
-  WARNING: fs/btrfs/space-info.h:282 at btrfs_free_reserved_data_space_noquota+0x218/0x290 [btrfs]
-  Call Trace:
-   btrfs_free_reserved_data_space+0x47/0x70 [btrfs]
-   btrfs_dio_iomap_next+0x7f7/0xd80 [btrfs]
-   iomap_iter+0x57/0x3f0
-   __iomap_dio_rw+0x24b/0x930
-   btrfs_direct_write+0x258/0x530 [btrfs]
+None really need to be prioritised for 7.4, can send all for the 7.5 merge
+window.
 
-The error path this patch changes was rewritten in v5.19 by
-commit f5585f4f0ef5 ("btrfs: fix deadlock between concurrent dio writes when low on free data space")
-so this patch can apply to stable kernels later than that.
+Please take a look and make sure it all makes sense. Thanks!
 
-I was inspired to notice this by:
-Link: https://lore.kernel.org/linux-btrfs/20261113170926.1468850-1-vlad.wing@gmail.com/T/#u
-
-Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
-CC: stable@vger.kernel.org # 6.1+
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Boris Burkov <boris@bur.io>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Passed fs_info to btrfs_free_reserved_data_space_noquota() to match the older API. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- fs/btrfs/inode.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Chris Mason (2):
+      mm/mlock: don't mlock ZONE_DEVICE folios
+      mm/madvise: stop MADV_GUARD_INSTALL on a fatal signal
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 1c0486591c44f..68178d306cbdf 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -65,6 +65,7 @@ struct btrfs_dio_data {
- 	ssize_t submitted;
- 	loff_t old_isize;
- 	struct extent_changeset *data_reserved;
-+	u64 data_space_consumed;
- 	bool data_space_reserved;
- 	bool nocow_done;
- 	bool updated_isize;
-@@ -7330,6 +7331,7 @@ static struct extent_map *btrfs_create_dio_extent(struct btrfs_inode *inode,
- }
- 
- static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
-+						  struct btrfs_dio_data *dio_data,
- 						  u64 start, u64 len)
- {
- 	struct btrfs_root *root = inode->root;
-@@ -7351,6 +7353,7 @@ static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
- 	}
- 	if (ret)
- 		return ERR_PTR(ret);
-+	dio_data->data_space_consumed = ins.offset;
- 
- 	em = btrfs_create_dio_extent(inode, start, ins.offset, start,
- 				     ins.objectid, ins.offset, ins.offset,
-@@ -7751,7 +7754,7 @@ static int btrfs_get_blocks_direct_write(struct extent_map **map,
- 			goto out;
- 		space_reserved = true;
- 
--		em = btrfs_new_extent_direct(BTRFS_I(inode), start, len);
-+		em = btrfs_new_extent_direct(BTRFS_I(inode), dio_data, start, len);
- 		if (IS_ERR(em)) {
- 			ret = PTR_ERR(em);
- 			goto out;
-@@ -8032,9 +8035,13 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
- 		      &cached_state);
- err:
- 	if (dio_data->data_space_reserved) {
--		btrfs_free_reserved_data_space(BTRFS_I(inode),
--					       dio_data->data_reserved,
--					       start, data_alloc_len);
-+		const u64 consumed = dio_data->data_space_consumed;
-+
-+		if (consumed < data_alloc_len)
-+			btrfs_free_reserved_data_space_noquota(fs_info,
-+						data_alloc_len - consumed);
-+		btrfs_qgroup_free_data(BTRFS_I(inode), dio_data->data_reserved,
-+				       start, data_alloc_len, NULL);
- 		extent_changeset_free(dio_data->data_reserved);
- 	}
- 
+Lorenzo Stoakes (ARM) (2):
+      mm/mlock: cap mlock_count at 1 for batched mlocks
+      mm/madvise: don't hold zapped pages over a uffd wait
+
+ Documentation/mm/unevictable-lru.rst |  5 ++--
+ mm/internal.h                        |  3 +-
+ mm/madvise.c                         |  7 +++++
+ mm/mlock.c                           | 53 ++++++++++++++++++++++++++----------
+ 4 files changed, 50 insertions(+), 18 deletions(-)
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261215-some-more-ai-fixes-5e88f8269510
+
+Cheers,
 -- 
-2.53.0
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
