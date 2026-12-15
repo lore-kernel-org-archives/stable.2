@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322056;
-	b=E9EbeGQpUfIH4rSryMx+UzB20DdKU3CX8+/uTheGtSK1/uZH6/y2lcEs1FcQWa832RWU
-	 BpP7Wc/nDd59XBFZw2DW763jKUvuWvFwTtE6WxV1AJou1H8YTRUL7qhpXyi6KWq3by+5t
-	 kWHvH661+yauOWtGZbVnZ4kOzNxFH4c5SnAoep61ysxMhd/ZoBE9TVegI0ErdLne1QQsJ
-	 RO+udtn2CBjUWQETt/qJuDc9CqVlGp8w3jpppbKmzlb+FQNRQBKs5KVK5KOu6sFjmui6t
-	 1+FZBRy+BVvOvxvuAhsZGwg3a9M+yDjUBYFLme6f0MtAnUsnTu8glmoeeXfhSfGhWMA==
+	t=1797322152;
+	b=ckJry4Us73CUb+B1k8KjKbkcTv/PmfkfYhAILVL8DFBmNSwU+q8jfZlsCvJWkkRMSTzK
+	 75W244DK220/eMi33bf2yet4gqGurw7apd1H1+wupN4hot0MT56ctDM/Xjonrg62+ACpF
+	 Ssx0GnGsqeANQNpezwSlbaxDAwBDr7ni03jUPQlusx+b57WP3v8m55o1GzXgiecbDBsFw
+	 XbKe/dGZAlQBA+CejOeUWetvk6la+SKAZMObbQ24Ol0W5au4bEd2DlyL6YUf6ajBorpNj
+	 w60CgP0xp2ilHVThP0qh2O4xeqt8Cl6uSlWqgEGXE2XOwADU7mMIJlYBRX+WwZr6Xzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322152;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=N3BGP2/8tdOOcjR1WB0vxi7xASx1OHd0DYkCDa7lCSY=;
-	b=sNtXDu6/ndnPpypfnMdeorfORq9sQI1+hMYWpR0BVOHTdlwcPGmFd2PN7GZqFmPFS1m3
-	 TIKWcGJPCCRZ8fP784yk123HM9MrCl3giU3Da1kmKka8pw+oi5ZSPixW13HyAcm4g/c87
-	 BiXqjl0N5GY4pHYAHt0I7Mp23Th8mOr3FTobIyzh+sbDQvDkTUo4nztU6p4labGXXENm4
-	 X0OJfhCV5WOug56EGvlyneTL83PEiYuXJy5q+3E+HxQ6BX28V2J/XHZoa42Qlk5HGXSCv
-	 SbeuqkbfrmYozlHYhfGb76faZGlYxZm4Ug2J+YPRvfyKR/VlAty4TlnZS23IuPWqQUg==
+	bh=pw2wwPwOD+71aWjQnL1RwMGqdDQeTncwNUAOGLLkKac=;
+	b=ZdBrcgg/1gsxMnoJ3bSSbQnu5liOh0kBI3ML6wTn0VY9IPOS6gmwVinE8QZO9aIq/BVv
+	 JuAX1r15yDcLdkfYZW7L1Bfcdg352USAO27ZZMp5S1e0fd3ji3s8yNAgRtupeVKJ/IDjU
+	 xGUgXhkVbiFse6WCMytYGQ7uaE6xwDTB/kUkqihqR2nZISBle/lHfETJmDaoa0LSRWIM+
+	 emfcyBKy5GYXhzdtoqVXEzC80DS6MgKTUYrbQv8MaAs1p0/tRSINssCU5QQg60X6aU06+
+	 8KBpv9Rx2pg4HvXH03C4bjXV00Qo5HsvjIvn5LuWG5/wkQVDWfKxTAtOS5uEbZE0fyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Mdyh4ubO;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FPOdQaoq;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2CE606A31D;
-	Tue, 15 Dec 2026 08:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2CE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873CC606A31D;
+	Tue, 15 Dec 2026 08:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873CC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Mdyh4ubO
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FPOdQaoq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=N3BGP2/8tdOOcjR1WB0vxi7xASx1OHd0DYkCDa7lCSY=;
-	b=Mdyh4ubOagBr4xARGiCXHSSaIm+AYV7lAvBrbFArf9Beh9rjKLY73kE3BSjhCF
-	jETdjnU2WAQiKuLi6AnIOOqaBT5intwJRC5uvCyY1urR0d/G6mAILe1Xky0BvAgD
-	j7Q/9l4WXgGer30JNKokY/JwBaKvpDNgeLPL2KuDSYv+M=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=pw
+	2wwPwOD+71aWjQnL1RwMGqdDQeTncwNUAOGLLkKac=; b=FPOdQaoqY/BLmsNXQ0
+	Bz3fcl1aWTMYDxArJeCAiYgKmy1xItXjXD6ubbKoMc35rwGV9VeGQ1aCf6aiBKK7
+	KYoEdqEXnkhxbxcSXV5xiIv64ErPVdfYNgcoPa+I5pNe5i8TL4lwowwjMx+STACa
+	vw+Usi7AUHgfcp+/6ET1M9MG8=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgCHDuYz9SBrTyXGKg--.61529S2;
-	Tue, 15 Dec 2026 16:07:16 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAH5A+T9SBrG_JqOw--.34137S2;
+	Tue, 15 Dec 2026 16:08:52 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Zhihao Cheng <chengzhihao1@huawei.com>,
-	Richard Weinberger <richard@nod.at>
+To: Richard Weinberger <richard@nod.at>,
+	Zhihao Cheng <chengzhihao1@huawei.com>
 Cc: linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing mount resources
-Date: Tue, 15 Dec 2026 16:07:13 +0800
-Message-ID: <20261215080713.363876-1-zihengw03@163.com>
+Subject: [PATCH v2] ubifs: cancel write-buffer timers before stopping background thread
+Date: Tue, 15 Dec 2026 16:08:50 +0800
+Message-ID: <20261215080850.363967-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
-References: 
+References: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,343 +64,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgCHDuYz9SBrTyXGKg--.61529S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWDKr15WFyrur1xZrWrXwb_yoWDJF15pa
-	y0kFy7XF95tr4UKFZxZ3Z5Ca4SyrsrZa13GrW8Ww1fZF4Syr42qFW09FyF9F4UKrZ3W3WY
-	9an3Wryavw4qqw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UIFAXUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRtvWsg9TT0VwAA3A
+X-CM-TRANSID:_____wAH5A+T9SBrG_JqOw--.34137S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw43Aw4xCw17Cw4fJF43Jrb_yoWrKw13pF
+	y8try3tF18Gay09Fn5Wa1rC3W5tr4vka43Gr4UJ3WSv3yayF12qayrKr1FvF4UGF4xAa12
+	9r4kWwnxAFWUZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnKsUUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hWF1Wsg9ZUCmAAA3a
 
-Hi Zhihao,
+During an authenticated read/write recovery mount or remount,
+mount_ubifs() and ubifs_remount_rw() call ubifs_recover_size(c, false)
+after ubifs_rcvry_gc_commit(). Writing updated inode nodes to the journal
+arms the BASEHD write-buffer hrtimer, whose callback wakes c->bgt.
 
-On Tue, Dec 15, 2026 at 11:37:31 +0800, Zhihao Cheng wrote:
-> Hi Ziheng,
-> I think the problem can theoretically happen in ubifs authentication 
-> mode, and there is only one place ('ubifs_recover_size(c, false)') could 
-> trigger aysnc journal write. And I hope you can provide a reproducer to 
-> verify it.
+If ubifs_recover_size() fails on a subsequent inode, mount_ubifs()
+(out_orphans:) and ubifs_remount_rw() (out:) currently free orphans,
+journal state, and LPT structures (which bud_wbuf_callback() updates via
+c->bgt) before stopping c->bgt, and free c->jheads in free_wbufs() without
+canceling armed write-buffer timers. Likewise, if ubifs_fill_super() fails
+after mount_ubifs() succeeds (for example, in ubifs_iget(UBIFS_ROOT_INO)),
+ubifs_umount() stops c->bgt but still calls free_wbufs() without canceling
+armed write-buffer timers.
 
-Thanks for confirming the exact authenticated-mode path and reviewing!
+Extract ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
+out_timers path and call it before stopping c->bgt at mount_ubifs()'s
+out_orphans label, in ubifs_umount(), and at ubifs_remount_rw()'s out
+label before freeing recovery/mount structures.
 
-I verified this in QEMU (KASAN + LOCKDEP + DEBUG_OBJECTS) using a 64 MiB
-nandsim device (writesize=2048 so wbuf->no_timer is 0), mounted with
-auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none:
+Found by LLM-assisted static analysis. Verified in QEMU with nandsim,
+UBIFS authentication, failslab, KASAN, LOCKDEP, and DEBUG_OBJECTS.
 
-1. Create 3 files, fsync + sync(), append 8192 bytes of incompressible data
-   to each, and flush only their data pages with sync_file_range() without
-   calling fsync(), leaving the DATA_NODEs on flash while the on-flash
-   INO_NODEs remain at size 0 until unclean unmount/detach.
-2. Snapshot the MTD flash image, restore it on each iteration, and mount
-   the authenticated UBIFS volume under failslab
-   (task-filter=Y, ignore-gfp-wait=N, times=1, fail-nth=310..430).
+Fixes: 1e76592f2c32 ("ubifs: Do not update inode size in-place in authenticated mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- Extract ubifs_cancel_wbuf_timers() using wbuf->io_mutex and
+  cancel_wbuf_timer_nolock() instead of calling hrtimer_cancel() directly
+  (Zhihao Cheng).
+- Cancel wbuf timers and stop c->bgt at mount_ubifs() out_orphans:, in
+  ubifs_umount() (hit when ubifs_fill_super() fails on root inode after
+  mount_ubifs() succeeds), and before tearing down mount state in
+  ubifs_remount_rw().
+- Fix the Fixes tag to 1e76592f2c32 ("ubifs: Do not update inode size
+  in-place in authenticated mode") and add QEMU authentication-mode
+  reproducer verification results.
 
-During recovery mount, ubifs_recover_size(c, false) fixes inode 65 via
-ubifs_jnl_write_inode() (arming the BASEHD wbuf.timer) and then
-ubifs_iget() fails with -ENOMEM on inode 66. On an unpatched kernel,
-free_wbufs() triggers:
+v1: https://lore.kernel.org/r/20261214132501.227820-1-zihengw03@163.com
+ fs/ubifs/io.c    | 16 +++++++++++++++-
+ fs/ubifs/super.c | 13 ++++++++++---
+ fs/ubifs/ubifs.h |  1 +
+ 3 files changed, 26 insertions(+), 4 deletions(-)
 
-  UBIFS error (ubi0:0 pid 82): ubifs_iget: failed to read inode 66, error -12
-  UBIFS (ubi0:0): background thread "ubifs_bgt0_0" stops
-  ------------[ cut here ]------------
-  ODEBUG: free active (active state 0) object: ... object type: hrtimer hint: wbuf_timer_callback_nolock+0x0/0x150
-  WARNING: lib/debugobjects.c:629 at debug_print_object+0x189/0x2a0, CPU#0: test_ubifs/82
-  ...
-  free_wbufs.part.0+0x16c/0x250
+diff --git a/fs/ubifs/io.c b/fs/ubifs/io.c
+index 6c6d68242..3d1c4c0d6 100644
+--- a/fs/ubifs/io.c
++++ b/fs/ubifs/io.c
+@@ -706,6 +706,21 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+ 
+ out_timers:
+ 	/* Cancel all timers to prevent repeated errors */
++	ubifs_cancel_wbuf_timers(c);
++	return err;
++}
++
++/**
++ * ubifs_cancel_wbuf_timers - cancel write-buffer timers for all journal heads.
++ * @c: UBIFS file-system description object
++ */
++void ubifs_cancel_wbuf_timers(struct ubifs_info *c)
++{
++	int i;
++
++	if (!c->jheads)
++		return;
++
+ 	for (i = 0; i < c->jhead_cnt; i++) {
+ 		struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
+ 
+@@ -713,7 +728,6 @@ int ubifs_bg_wbufs_sync(struct ubifs_info *c)
+ 		cancel_wbuf_timer_nolock(wbuf);
+ 		mutex_unlock(&wbuf->io_mutex);
+ 	}
+-	return err;
+ }
+ 
+ /**
+diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+index 389727868..ad162cf1f 100644
+--- a/fs/ubifs/super.c
++++ b/fs/ubifs/super.c
+@@ -1570,6 +1570,11 @@ static int mount_ubifs(struct ubifs_info *c)
+ 	list_del(&c->infos_list);
+ 	spin_unlock(&ubifs_infos_lock);
+ out_orphans:
++	ubifs_cancel_wbuf_timers(c);
++	if (c->bgt) {
++		kthread_stop(c->bgt);
++		c->bgt = NULL;
++	}
+ 	free_orphans(c);
+ out_journal:
+ 	destroy_journal(c);
+@@ -1618,6 +1623,7 @@ static void ubifs_umount(struct ubifs_info *c)
+ 	list_del(&c->infos_list);
+ 	spin_unlock(&ubifs_infos_lock);
+ 
++	ubifs_cancel_wbuf_timers(c);
+ 	if (c->bgt)
+ 		kthread_stop(c->bgt);
+ 
+@@ -1800,13 +1806,14 @@ static int ubifs_remount_rw(struct ubifs_info *c)
+ 	return err;
+ 
+ out:
+-	c->ro_mount = 1;
+-	vfree(c->orph_buf);
+-	c->orph_buf = NULL;
++	ubifs_cancel_wbuf_timers(c);
+ 	if (c->bgt) {
+ 		kthread_stop(c->bgt);
+ 		c->bgt = NULL;
+ 	}
++	c->ro_mount = 1;
++	vfree(c->orph_buf);
++	c->orph_buf = NULL;
+ 	kfree(c->write_reserve_buf);
+ 	c->write_reserve_buf = NULL;
+ 	vfree(c->ileb_buf);
+diff --git a/fs/ubifs/ubifs.h b/fs/ubifs/ubifs.h
+index b85b45a05..e55d37cec 100644
+--- a/fs/ubifs/ubifs.h
++++ b/fs/ubifs/ubifs.h
+@@ -1760,6 +1760,7 @@ int ubifs_io_init(struct ubifs_info *c);
+ void ubifs_pad(const struct ubifs_info *c, void *buf, int pad);
+ int ubifs_wbuf_sync_nolock(struct ubifs_wbuf *wbuf);
+ int ubifs_bg_wbufs_sync(struct ubifs_info *c);
++void ubifs_cancel_wbuf_timers(struct ubifs_info *c);
+ void ubifs_wbuf_add_ino_nolock(struct ubifs_wbuf *wbuf, ino_t inum);
+ int ubifs_sync_wbufs_by_inode(struct ubifs_info *c, struct inode *inode);
+ 
 
-While testing, failslab also hit ubifs_iget(UBIFS_ROOT_INO) (-12) in
-ubifs_fill_super() right after mount_ubifs() succeeded, which tears down
-through ubifs_umount() -> free_wbufs() and hit the same active hrtimer
-warning until ubifs_umount() was covered as well.
-
-Below is the standalone reproducer (test_ubifs.c).
-
-Required kernel options:
-  CONFIG_UBIFS_FS_AUTHENTICATION=y
-  CONFIG_CRYPTO_SHA512=y
-  CONFIG_MTD_NAND_NANDSIM=y
-  CONFIG_FAILSLAB=y
-  CONFIG_FAULT_INJECTION_DEBUG_FS=y
-  CONFIG_DEBUG_OBJECTS_TIMERS=y
-  CONFIG_DEBUG_OBJECTS_FREE=y
-
-Build and run in QEMU with a 64 MiB nandsim kernel cmdline:
-  gcc -O2 -static test_ubifs.c -o test_ubifs
-  nandsim.first_id_byte=0x20 nandsim.second_id_byte=0xa2 \
-    nandsim.third_id_byte=0x00 nandsim.fourth_id_byte=0x15
-
---- test_ubifs.c ---
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/keyctl.h>
-#include <mtd/mtd-user.h>
-#include <mtd/ubi-user.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/syscall.h>
-#include <unistd.h>
-
-static char g_mtd_path[32];
-static int g_mtd_num = -1;
-
-static int write_str(const char *path, const char *s)
-{
-	int fd = open(path, O_WRONLY);
-	if (fd < 0)
-		return -1;
-	int n = write(fd, s, strlen(s));
-	close(fd);
-	return n < 0 ? -1 : 0;
-}
-
-static int ubi_attach(int mtd_num)
-{
-	int fd = open("/dev/ubi_ctrl", O_RDWR);
-	if (fd < 0)
-		return -1;
-	struct ubi_attach_req req = { .ubi_num = 0, .mtd_num = mtd_num };
-	int rc = ioctl(fd, UBI_IOCATT, &req);
-	close(fd);
-	return rc;
-}
-
-static int ubi_detach(void)
-{
-	int fd = open("/dev/ubi_ctrl", O_RDWR);
-	int32_t num = 0;
-	if (fd < 0)
-		return -1;
-	int rc = ioctl(fd, UBI_IOCDET, &num);
-	close(fd);
-	return rc;
-}
-
-static int ubi_mkvol(void)
-{
-	int fd = open("/dev/ubi0", O_RDWR);
-	if (fd < 0)
-		return -1;
-	struct ubi_mkvol_req req;
-	memset(&req, 0, sizeof(req));
-	req.vol_id = 0;
-	req.alignment = 1;
-	req.bytes = 16LL * 1024 * 1024;
-	req.vol_type = UBI_DYNAMIC_VOLUME;
-	strcpy(req.name, "vol0");
-	req.name_len = strlen(req.name);
-	int rc = ioctl(fd, UBI_IOCMKVOL, &req);
-	close(fd);
-	return rc;
-}
-
-static int restore_mtd(const uint8_t *img, size_t total_sz, uint32_t erasesize, uint32_t writesize)
-{
-	int fd = open(g_mtd_path, O_RDWR);
-	if (fd < 0)
-		return -1;
-	for (uint32_t off = 0; off < total_sz; off += erasesize) {
-		struct erase_info_user ei = { .start = off, .length = erasesize };
-		if (ioctl(fd, MEMERASE, &ei) < 0) {
-			close(fd);
-			return -1;
-		}
-	}
-	for (size_t off = 0; off < total_sz; off += writesize) {
-		int nonzero = 0;
-		for (uint32_t i = 0; i < writesize; i++) {
-			if (img[off + i] != 0xff) {
-				nonzero = 1;
-				break;
-			}
-		}
-		if (nonzero) {
-			if (pwrite(fd, img + off, writesize, off) != (ssize_t)writesize) {
-				close(fd);
-				return -1;
-			}
-		}
-	}
-	close(fd);
-	return 0;
-}
-
-int main(void)
-{
-	mkdir("/mnt", 0755);
-	mkdir("/sys/kernel/debug", 0755);
-	mount("none", "/sys/kernel/debug", "debugfs", 0, NULL);
-
-	write_str("/proc/sys/vm/dirty_writeback_centisecs", "6000");
-
-	struct mtd_info_user mi;
-	int mfd = -1;
-	for (int i = 0; i < 4; i++) {
-		char path[32];
-		snprintf(path, sizeof(path), "/dev/mtd%d", i);
-		int fd = open(path, O_RDONLY);
-		if (fd < 0)
-			continue;
-		if (ioctl(fd, MEMGETINFO, &mi) == 0 && mi.writesize >= 512 && mi.size >= 32U * 1024 * 1024) {
-			mfd = fd;
-			g_mtd_num = i;
-			strcpy(g_mtd_path, path);
-			break;
-		}
-		close(fd);
-	}
-	if (mfd < 0)
-		return 1;
-	printf("Using %s size=%u erasesize=%u writesize=%u\n", g_mtd_path, mi.size, mi.erasesize, mi.writesize);
-
-	uint8_t key[64];
-	memset(key, 0x42, sizeof(key));
-	if (syscall(__NR_add_key, "logon", "ubifs:testkey", key, sizeof(key),
-		    KEY_SPEC_SESSION_KEYRING) < 0) {
-		perror("add_key");
-		return 1;
-	}
-
-	if (ubi_attach(g_mtd_num) < 0 || ubi_mkvol() < 0)
-		return 1;
-
-	const char *opts = "auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none";
-	if (mount("ubi0:vol0", "/mnt", "ubifs", 0, opts) < 0) {
-		perror("initial auth mount");
-		return 1;
-	}
-
-	const int NFILES = 3;
-	int fds[3];
-	for (int i = 0; i < NFILES; i++) {
-		char fn[32];
-		snprintf(fn, sizeof(fn), "/mnt/f%d", i);
-		fds[i] = open(fn, O_CREAT | O_RDWR, 0644);
-		if (fds[i] < 0)
-			return 1;
-		fsync(fds[i]);
-	}
-	sync();
-
-	static uint8_t buf[8192];
-	uint32_t x = 0x12345678;
-	for (size_t j = 0; j < sizeof(buf); j++) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; buf[j] = (uint8_t)x; }
-	for (int i = 0; i < NFILES; i++) {
-		if (write(fds[i], buf, sizeof(buf)) != sizeof(buf))
-			return 1;
-		sync_file_range(fds[i], 0, sizeof(buf),
-				SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-	}
-
-	uint8_t *snap = malloc(mi.size);
-	size_t got = 0;
-	lseek(mfd, 0, SEEK_SET);
-	while (got < mi.size) {
-		ssize_t r = read(mfd, snap + got, mi.size - got);
-		if (r <= 0)
-			break;
-		got += r;
-	}
-	close(mfd);
-	for (int i = 0; i < NFILES; i++)
-		close(fds[i]);
-	printf("Snapshot captured %zu bytes\n", got);
-
-	umount("/mnt");
-	ubi_detach();
-
-	write_str("/proc/sys/vm/dirty_writeback_centisecs", "10");
-	write_str("/sys/kernel/debug/failslab/task-filter", "Y");
-	write_str("/sys/kernel/debug/failslab/ignore-gfp-wait", "N");
-	write_str("/sys/kernel/debug/failslab/probability", "100");
-	write_str("/sys/kernel/debug/failslab/verbose", "0");
-
-	int consec_ok = 0;
-	for (int nth = 310; nth <= 430; nth++) {
-		if (restore_mtd(snap, mi.size, mi.erasesize, mi.writesize) < 0)
-			return 1;
-		if (ubi_attach(g_mtd_num) < 0)
-			return 1;
-		write_str("/sys/kernel/debug/failslab/times", "1");
-		char nbuf[32];
-		snprintf(nbuf, sizeof(nbuf), "%d", nth);
-		write_str("/proc/self/fail-nth", nbuf);
-		int rc = mount("ubi0:vol0", "/mnt", "ubifs", 0, opts);
-		int saved = errno;
-		write_str("/proc/self/fail-nth", "0");
-		if (rc == 0) {
-			consec_ok++;
-			printf("nth=%d mount SUCCEEDED (consec=%d)\n", nth, consec_ok);
-			umount("/mnt");
-			ubi_detach();
-			if (nth > 400 && consec_ok >= 15)
-				break;
-		} else {
-			consec_ok = 0;
-			printf("nth=%d mount failed errno=%d\n", nth, saved);
-			ubi_detach();
-			usleep(180000);
-		}
-	}
-	free(snap);
-	return 0;
-}
---- end test_ubifs.c ---
-
-> I think a better solution looks like the error handling path in 
-> ubifs_bg_wbufs_sync, how do you think?
-> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-> index 38972786817e..7f4a64ae800b 100644
-> --- a/fs/ubifs/super.c
-> +++ b/fs/ubifs/super.c
-> @@ -1198,7 +1198,7 @@ static int check_free_space(struct ubifs_info *c)
->    */
->   static int mount_ubifs(struct ubifs_info *c)
->   {
-> -       int err;
-> +       int err, i;
->          long long x, y;
->          size_t sz;
-> 
-> @@ -1578,6 +1578,13 @@ static int mount_ubifs(struct ubifs_info *c)
->   out_master:
->          kfree(c->mst_node);
->          kfree(c->rcvrd_mst_node);
-> +       for (i = 0; i < c->jhead_cnt; i++) {
-> +               struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
-> +
-> +               mutex_lock_nested(&wbuf->io_mutex, wbuf->jhead);
-> +               cancel_wbuf_timer_nolock(wbuf);
-> +               mutex_unlock(&wbuf->io_mutex);
-> +       }
->          if (c->bgt)
->                  kthread_stop(c->bgt);
->   out_wbufs:
-
-Agreed — locking wbuf->io_mutex and calling cancel_wbuf_timer_nolock()
-is much cleaner. Note that if mount_ubifs() fails at out_orphans: or
-ubifs_remount_rw() fails at out: (the authenticated ubifs_recover_size()
-error paths), c->bgt should stop before freeing mount/LPT state, because
-an already-woken c->bgt or wbuf timer sync can run bud_wbuf_callback() ->
-ubifs_update_one_lp() on freed LPT state. In addition, ubifs_umount()
-(for post-mount_ubifs() failures in ubifs_fill_super()) already stops
-c->bgt first, but still needs wbuf timers canceled before free_wbufs().
-
-I extracted ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
-out_timers path and called it before kthread_stop(c->bgt) at
-out_orphans:, in ubifs_umount(), and at ubifs_remount_rw() out:.
-Re-running the same QEMU failslab test (including -12 on inodes 65, 66,
-67, and root inode 1) passed with zero ODEBUG, KASAN, or LOCKDEP
-warnings.
-
-I will send v2 shortly with the updated fix and corrected Fixes tag.
-
-Thanks,
-Ziheng
+base-commit: 4d95f1aff55cea527f723fd1df8cec0c8eaa7ec7
+-- 
+2.43.0
 
