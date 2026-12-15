@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376110;
-	b=KxdzM4SiP0r4keaXbhXhn/Llr/3oL9reyq0UlTLgQpEpO4w0SKXfRBrD4E9hUvUg8DYR
-	 COxnzDSLkaOlLDHpThGP+/povrBLIccJAMMO7NVe8K1bpoAMHd/AF8hm0kzD7Qsh/6qKq
-	 VwPee4OqufF+ewHzrQ42PoQN083aFmqQ0tkYKYs6hmfkYKPX/eIHY+BsNkcT7JC5J9JHY
-	 EWXA21890Ke7Q+Cj1BpngTClz67QFMTRMRMYyA9L8ICB45rMN1KELs5YChvZc1usk2mgg
-	 32EHokEu3/hL+8KKA2lVKCN42LJoc5Uc3clirZhbLjGNQU/l6pz1UD2TOVoOI8AoSzQ==
+	t=1797376111;
+	b=wuRcqsXnwciPaW1qvw+WgzMul+r3WsVsX8yVYfAe/3GSZHdz055PX4+dWw5tb0230WKO
+	 h9Vlz9lVelzIgypPXIjUngXSc/9/A6hGETdgwuHTg7FPjT3/QNaO7nZB5JVYNmzo1L3GX
+	 J7+Ig6upeuaZ/z/n6MyzDWeJllReT1qRRsqIOhuN6tKTgXhV1tLzaUF6uFgkUiP4t8NtV
+	 P7Fbdgj+OJ4O+Mu3KMTjFcdjpNzlSFnMIrml2CNjEMfK2EYHcWISbX8HI391+BFi0KjS4
+	 /GtWVHH/sxI7iBsKs8qw+Rmhu5v+kt+0U/np0cAKO3aOGuwLB2mILI6Ak1+7CEa0H6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cXy5siomUTP5DrkcUFSAxFF6x0DYlRDVxOYlG5ZT9D0=;
-	b=3dZeCHX28NSaRKVIcprkyYUtP1kFT7nDkJkrJRA6kJn3ODbghZq4aSuQ7z8ELi6vOgRx
-	 5Tp5c/qsx436lUsmAWGt7trc2XN7Eew2ePFxeBiW0TGoHDr2fImTTMAVmZO9ty7DVh9rU
-	 g1nvt58RBE5d1MWHsiyPiMQuh/ISk9r7XqwaZTpTJd2A3O2gR9slRyr6pWKeygce7uReB
-	 j6eQBdie6vvp2QHX69tSoGSoVAoGuYQH98QHQH0E3PuJ5ox75HPHN8apQg4frRUT8HeE0
-	 7oETxtt0iZCPF3KTPkwkZJfj3k6HV+x840MFuL4tk8kZs28r1kgccvvHOjxvYLfkSYA==
+	bh=vgS+LLwLzaW781IxZ6Vf65w34P8D2tHwsIEdLrnb2tU=;
+	b=Wym9YkUsSPk39rNHc1DggCcqGXZgyBgXia46o/b5uI5lAzgkzNiA3HKsEG6sdBIhX67m
+	 tX36qkhx5UFnTQKZ94fgTvdDA9ZcuvCWpIxxDhFNn8v8f8sl6AroDRR2eANyxjOWLRPmL
+	 8nNk7svlYGOqvSkzMMxPn7BxGRvxa1cBFvBCs628+6DXrsgcqVKvOMP/CFW02puhE1ziX
+	 u5SKvtiQgapSJl/YL77D7D3ama3Q5GQQ1/H+AYGwDrXgZAgSJO9zE2LYcFh+dOqGu4por
+	 CdQmpz9xcSbSqvu62rh18hQG2NoxGk4GvTHVAB0QT0VbBFPZ+RDskpwO6s1Mo6ElZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQgW07JF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkq4RftR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2950606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C739606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQgW07JF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421751F01567;
-	Tue, 15 Dec 2026 23:08:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkq4RftR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6C41F00936;
+	Tue, 15 Dec 2026 23:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376109;
-	bh=cXy5siomUTP5DrkcUFSAxFF6x0DYlRDVxOYlG5ZT9D0=;
+	s=k20260515; t=1797376110;
+	bh=vgS+LLwLzaW781IxZ6Vf65w34P8D2tHwsIEdLrnb2tU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQgW07JFPsxVByeKbaT/kjZQryGDDx2SdZdO6WfxYShaCHUJiGyb77Eis+8roDCSJ
-	 50U//emxMbV1QzkCa9eRdMvOAriqc/f4Vr2v5ZUz4uSxqHgDCtX6exWW4aL+Qtjyu+
-	 rPErdmopmOCnCQVywRPGe6R1iRa5vwM30nu3PeUH0pkS4ZmoqmkQ/9HIDBO/1JwGUr
-	 WAomXZfrSzR81Ax3oiTEc/u6Q6zeNcqkfsUg6wb2COO5CzG2CBT4eJPzqIXTa/avdd
-	 KY38aM6TRWMe+hQjG3aKrnVpT6y7KQN2qCEmfz2ua3FsDpt7whiaVEdxJZMCQw4b3d
-	 UZxClT8TbF4WQ==
+	b=Vkq4RftRFSS7N/OthhoV6QsnlNeQX76lYwSiSfkoIcefHHZ2iz+rLgiYsYmSjjTYl
+	 ZD31x4JF3sszB0zn+YeLfeqROkDPWvYWmBX7j1K0wqjqdy6jXcdBNTTZ+Ay09ln4em
+	 LCupd2ko5tX648zuD83DmSGZzKa5IiGFQjt78xI+h6qf+SPF5llW1OMeAiAH2Z6ziF
+	 hj6ZMf/Ex4MmviLpLx2Hkl97ZC4E0pmtKJKinF4OihRPuCRIsifbC+TKd3G5pL0r4Y
+	 65o6mLn9Di9HYATzVgUWcH77qFF7SvD3xf0AcY3Y1cAWQcSF6YkEcc146GG8N91GRv
+	 5H50WUvzm3Ecg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zhu Lingshan <lingshan.zhu@amd.com>,
+Cc: Hongyan Xu <getshell@seu.edu.cn>,
 	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/4] amdkfd: Introduce kfd_create_process_sysfs as a separate function
-Date: Tue, 15 Dec 2026 18:08:25 -0500
-Message-ID: <20261215230715.4005127-3-sashal@kernel.org>
+Subject: [PATCH 6.18.y 4/4] drm/amdkfd: fix use-after-free in create_process() error path
+Date: Tue, 15 Dec 2026 18:08:26 -0500
+Message-ID: <20261215230715.4005127-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215230715.4005127-1-sashal@kernel.org>
 References: <2026121544-knelt-subdued-3d2b@gregkh>
@@ -63,124 +63,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhu Lingshan <lingshan.zhu@amd.com>
+From: Hongyan Xu <getshell@seu.edu.cn>
 
-[ Upstream commit 4cd255b9694647b784f085ae144b727b6ffdfbfc ]
+[ Upstream commit 389ce3e5088d5156921fba809f759dc778d834b4 ]
 
-KFD creates sysfs entries for a kfd_process in
-function kfd_create_process when creating it.
+create_process() publishes the process in kfd_processes_table before its
+last failing call (alloc_notifier() must find it there), and its error path
+frees it with a bare kfree(), ignoring the refcount.  find_process() takes
+its reference inside the sRCU critical section but callers use the process
+after leaving it, so synchronize_srcu() misses them, and the error path
+cannot unref once either: it holds two (kref_init() and the one keeping
+free_notifier() from starting kfd_process_wq_release()).
 
-This commit extracts the code creating sysfs
-entries to a separate function because it
-would be invoked in other code path like
-creating secondary kfd contexts (kfd_process).
+Release the process as soon as it is visible: take the lead thread
+reference right after lead_thread is assigned, run ida_init() before
+mmu_notifier_get(), so the release work is safe on a half-built object.
+The published error paths unlink with hash_del_rcu(), synchronize_srcu()
+and drop both references, so the last one runs kfd_process_wq_release().
+Both labels hold exactly two references, so nothing is freed early and no
+path falls into the unwind the unpublished labels keep, now with
+put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
+pqm_init()'s 128 byte queue slot bitmap leaked per failure.
 
-Signed-off-by: Zhu Lingshan <lingshan.zhu@amd.com>
+Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 389ce3e5088d ("drm/amdkfd: fix use-after-free in create_process() error path")
+(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
+Cc: stable@vger.kernel.org
+[ sashal: Skipped the ida_init() relocation because id_table is absent and left pqm_uninit() in the release worker. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  1 +
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 66 +++++++++++++++---------
- 2 files changed, 42 insertions(+), 25 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 29 ++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 6b78f1abd623e..3ab18a8fb231b 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1070,6 +1070,7 @@ int kfd_process_create_wq(void);
- void kfd_process_destroy_wq(void);
- void kfd_cleanup_processes(void);
- struct kfd_process *kfd_create_process(struct task_struct *thread);
-+int kfd_create_process_sysfs(struct kfd_process *process);
- struct kfd_process *kfd_get_process(const struct task_struct *task);
- struct kfd_process *kfd_lookup_process_by_pasid(u32 pasid,
- 						 struct kfd_process_device **pdd);
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index c76ddd5ce081d..f5606522b8b62 100644
+index f5606522b8b62..bf65fd9f7088b 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -825,6 +825,44 @@ static void kfd_process_device_destroy_ib_mem(struct kfd_process_device *pdd)
- 	kfd_process_free_gpuvm(qpd->ib_mem, pdd, &qpd->ib_kaddr);
- }
+@@ -1544,6 +1544,11 @@ static struct kfd_process *create_process(const struct task_struct *thread, bool
+ 	mutex_init(&process->mutex);
+ 	process->mm = thread->mm;
+ 	process->lead_thread = thread->group_leader;
++	/*
++	 * Take the reference on the lead thread before the process can be
++	 * released through kfd_process_wq_release(), which drops it again.
++	 */
++	get_task_struct(process->lead_thread);
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
  
-+int kfd_create_process_sysfs(struct kfd_process *process)
-+{
-+	int ret;
-+
-+	if (process->kobj) {
-+		pr_warn("kobject already exsists for the kfd_process\n");
-+		return -EINVAL;
-+	}
-+
-+	process->kobj = kfd_alloc_struct(process->kobj);
-+	if (!process->kobj) {
-+		pr_warn("Creating procfs kobject failed");
-+		return -ENOMEM;
-+	}
-+	ret = kobject_init_and_add(process->kobj, &procfs_type,
-+				   procfs.kobj, "%d",
-+				   (int)process->lead_thread->pid);
-+	if (ret) {
-+		pr_warn("Creating procfs pid directory failed");
-+		kobject_put(process->kobj);
-+		return ret;
-+	}
-+
-+	kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
-+			      "pasid");
-+
-+	process->kobj_queues = kobject_create_and_add("queues",
-+						process->kobj);
-+	if (!process->kobj_queues)
-+		pr_warn("Creating KFD proc/queues folder failed");
-+
-+	kfd_procfs_add_sysfs_stats(process);
-+	kfd_procfs_add_sysfs_files(process);
-+	kfd_procfs_add_sysfs_counters(process);
-+
-+	return 0;
-+}
-+
- struct kfd_process *kfd_create_process(struct task_struct *thread)
- {
- 	struct kfd_process *process;
-@@ -874,31 +912,9 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 		if (!procfs.kobj)
- 			goto out;
+@@ -1601,15 +1606,34 @@ static struct kfd_process *create_process(const struct task_struct *thread, bool
+ 	}
  
--		process->kobj = kfd_alloc_struct(process->kobj);
--		if (!process->kobj) {
--			pr_warn("Creating procfs kobject failed");
--			goto out;
--		}
--		ret = kobject_init_and_add(process->kobj, &procfs_type,
--					   procfs.kobj, "%d",
--					   (int)process->lead_thread->pid);
--		if (ret) {
--			pr_warn("Creating procfs pid directory failed");
--			kobject_put(process->kobj);
--			goto out;
--		}
--
--		kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
--				      "pasid");
--
--		process->kobj_queues = kobject_create_and_add("queues",
--							process->kobj);
--		if (!process->kobj_queues)
--			pr_warn("Creating KFD proc/queues folder failed");
--
--		kfd_procfs_add_sysfs_stats(process);
--		kfd_procfs_add_sysfs_files(process);
--		kfd_procfs_add_sysfs_counters(process);
-+		ret = kfd_create_process_sysfs(process);
-+		if (ret)
-+			pr_warn("Failed to create sysfs entry for the kfd_process");
+ 	kfd_unref_process(process);
+-	get_task_struct(process->lead_thread);
  
- 		kfd_debugfs_add_process(process);
+ 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
  
+ 	return process;
+ 
+ err_register_notifier:
++	/*
++	 * The process is already in kfd_processes_table, so find_process()
++	 * may have handed it out with a reference taken on it.  Unlink it
++	 * and wait for the readers that are still walking the table before
++	 * dropping the references held here: afterwards no new reference
++	 * can be taken and the ones already taken keep the process alive.
++	 * The memory is then freed by kfd_process_wq_release() when the
++	 * last reference is dropped.
++	 */
+ 	hash_del_rcu(&process->kfd_processes);
+-	svm_range_list_fini(process);
++	synchronize_srcu(&kfd_processes_srcu);
++
++	/*
++	 * Drop the reference that keeps a failing free_notifier() from
++	 * starting kfd_process_wq_release() and the one taken by
++	 * kref_init().
++	 */
++	kfd_unref_process(process);
++	kfd_unref_process(process);
++
++	return ERR_PTR(err);
++
+ err_init_svm_range_list:
+ 	kfd_process_free_outstanding_kfd_bos(process);
+ 	kfd_process_destroy_pdds(process);
+@@ -1619,6 +1643,7 @@ static struct kfd_process *create_process(const struct task_struct *thread, bool
+ 	kfd_event_free_process(process);
+ err_event_init:
+ 	mutex_destroy(&process->mutex);
++	put_task_struct(process->lead_thread);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 -- 
 2.53.0
 
