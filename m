@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355677;
-	b=Gz5qLHCk0oImHG5BjLJAtTeLNzkpoWs6dKDXIw3jkwSUmNb4j0cy7qeGPhbs2SOTv2H5
-	 xXiHmMp2kduOCyMVh4u4at9RdcEUCJFP8NJJtFpkezHZb1GxlWP1hIc+H9yqfyuTOopSi
-	 dt+lv02TZHh1GXuG0G+hno50J+DW9ryhhU3BiJx0MBm30xGKWfX7M6ppfmEreyFZtk0Cf
-	 8dzfEiuYKGBL4F8YnPhUZvXS5mOdWLS8hQ6Q5xLRam3Y1W3e1uGq67nFZ3noONotiUZcw
-	 M/gXsOxwA/V4GFCRcHBEpDGi+2LaSrajXVT4VWMnnqNyFwDmg6JblosKld8MDC5U43Q==
+	t=1797355680;
+	b=btNx+dWl9VUNeDh1Rj1xKKUchJabUl3CHJ9nvzssivWvoM1hS/JF38lwL/azAfMjjwOW
+	 PMTnMdxyKUvMZogox2yJm5uZI6MeL9OOsmwBIGP9RIEZg+2MzxglEzdangcFjffeYC/Ny
+	 U5VsLT+iz8E7dsWnis77VPhyuzYE6zReGiKDF1c/WXukOz+3QWR/Q0hyHkfEhIubioIsu
+	 w0tpFFdj7QlbjzhN3IeP6bmkw5689Z6bf+OVcb5Oyy4TUs0E9QmeOhRORSokOUcm05/uO
+	 9IaEG5duFPQ1yTNLOTLkQXu5qAipCz87ZM2/3LOgoU3bA4qE/8+fQMVn5P30uyg3bCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355680;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c60ZCn7z9xTdDcNo6Uoqen0WVSmVCGZHOj4QSHKLj/o=;
-	b=10JKSLJlANcDkRrpGfYYl/EjzO2bVLcW085oMfzQb+s4VSSUCx5NMt51MdGctJqVc2KT
-	 ZBAy1L53TKwcAyhPOvYmeD5h67sUoQfW0Ls0gvl7txAlORyZbTaP9/5WjIeqoKJweR93R
-	 7nHq5lZRzhFGJpNgIviV6EBmP4Aru/JYPx47g9iLe2uXgNvoUCDeHTyplOQ6l+2fDEr7Z
-	 bZS4Ujv9z8qeMSfQmbmQ8xk40ROqOOMmm8kwzqaL7B1kDTrFZEd/1Q48HI5WA9Jffxzh4
-	 8LFszAPc7n70u9ZTYbO30IhCXSWAAk5nHGtJinSw8786WuCoBbUVntbphiuMS1Pssew==
+	bh=bdl+JogLi6xsklD4dTIF7/qIsh1yV5f0ZSMTJsNWhAU=;
+	b=RNGcU718p1kPcatE3CkHolJaloibDpCvLkoBZDS9OmEmsRzLQh8aZ9K+wHJ+Ay9IiSDK
+	 JPgX53pBZiJH2pnCUx48VEVEKfeYpg2jtUm1MMeJvG56adBN3DaEn1hRHskfWjMyr41pi
+	 8RrnrKtu7pH+f03pFpWe+L6jHBdHwvPTVx3UtwPPq9KWf1L30uF4zuzZS35IhXvOOH+U/
+	 bSZUz+fzFoNeIwv2i7toBsMlzpA4cOz8J2LOjC6kSk2e3+RnlaMgc/i/GHuHJD5sVZFXN
+	 3GeOmSUBrFIR1o7roWZYlunVXlC5GzBzS5mYCAJEvB2/yH4Hf6XXiqbS4lCZti4BlJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nTKKyZWe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yANJx2Cx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B24606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B4C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nTKKyZWe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499CA1F00936;
-	Tue, 15 Dec 2026 17:27:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yANJx2Cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7BB1F00936;
+	Tue, 15 Dec 2026 17:27:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355676;
-	bh=c60ZCn7z9xTdDcNo6Uoqen0WVSmVCGZHOj4QSHKLj/o=;
+	s=korg; t=1797355679;
+	bh=bdl+JogLi6xsklD4dTIF7/qIsh1yV5f0ZSMTJsNWhAU=;
 	h=Subject:To:Cc:From:Date;
-	b=nTKKyZWe41YdxA57thrH4zbTyql4Ef+8ZUNEQkroG+woQo8GGqaaZT3HbZ6eyekyN
-	 XNOwDrNecc9sUQnyNFyaN8AflqhXRVZUek/k57ERsuVM0jL9U8TYoIOyRdxVl5uwOF
-	 hAGsKKCOhLBrbcybWfWtPxu0FTwSkCJ/QMxDPr30=
-Subject: FAILED: patch "[PATCH] mm/slab: don't queue the page cache work under krcp->lock" failed to apply to 6.6-stable tree
+	b=yANJx2CxAvmOkj210+0w57JH2ewPD60/3SJhbbylzdZaRIH6BDUGPhRogecNy4cgq
+	 6sF/Jy5OhHLMJY7kybXUUGFDVILj3Tfa5ujN1M9NdcYb4zQpF5bi8m+7jM14xlLsyV
+	 8hwTJcKz0qaBgZWpo/GiLdOA5Y9BQAU7wKdKExho=
+Subject: FAILED: patch "[PATCH] mm/slab: don't queue the page cache work under krcp->lock" failed to apply to 6.1-stable tree
 To: zhanxusheng@xiaomi.com,harry@kernel.org,urezki@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:21:22 +0100
-Message-ID: <2026121522-book-why-53ce@gregkh>
+Date: Tue, 15 Dec 2026 18:21:23 +0100
+Message-ID: <2026121522-kerchief-zesty-5bd1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0983f88e2d6d734dc35cd9ba4f4c3b4082555024
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-book-why-53ce@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-kerchief-zesty-5bd1@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
