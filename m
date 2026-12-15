@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325027;
-	b=WaHgNDuM4QlQhwx51CCciXjyuMPnNJFWiFbAhnLzeEvNAtl4IGPtodPppM7K79R39yqG
-	 ceqZCS5KOUdlPILRURXjM8Ds4YOAiuM8wQkUGm3+n2giov3CdAeOcVbBBmlBXH+ZOEsSF
-	 wpZM8WoeV24r7RatDEQNiRXeJdGIQAnidDSQAXkxBifIyIdadiCt1nX7tx8Xm3Fe7t91/
-	 fEr/G2EIelHhJkKT6icPREC1TIogf6bqKuR03zryA5LfRn65WRyQzRph18+rutk3uY5Yr
-	 RjXu3tV0Ikxx7nIz5n6K+BYIriBAiidnkjWtcRuhKbiHbVziqdgpkNs8G+Go0JW0LgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325027;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CE1M+ez85m+Oa6g6MuzfNN8Fjq87gAqlNfJ9thaBn88=;
-	b=lMR/JsOeaQYzcP1Y4UXL3mEFFFTM6ZYoKKKqU8rWWQOHvYQ0IvLjCiQP/sIppPwpHwQJ
-	 F5+5NKL9Mgm8ZHdZ4tDXzHmBnRCX5GX1wQ34HdThvUKM9zSqe3vNssfEvfL/sXC1sQU9g
-	 iyGcvRwBv4bIcWdSBk8rwzejCoRAQOGbe4LJc5AX/OrwdfH3WPDsUwj1sPX6LLsuvCZIm
-	 qR8chJPOw8P5/TYIImfX57tYIMCpI/j1actP9qdvsrmuqbTjEf7yusEJLVaQczL8jYW6+
-	 B+WRFSRZEDIurZzGnva03vVkyE25Qcxgyx7f9MP53iLZEtCijZLG1dcbWhz3KHHk/Bg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ppcNPl4h;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29F84606A31D;
-	Tue, 15 Dec 2026 08:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F84606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ppcNPl4h
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9F24B143D;
-	Tue, 15 Dec 2026 00:57:03 -0800 (PST)
-Received: from localhost (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 922823F86F;
-	Tue, 15 Dec 2026 00:57:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797325026; bh=WmNMX4fkoaplSwAgxdIU0bzSxz3ARqd1lMkJsmqRbgM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ppcNPl4hpoGulBHQGbrTtBRQfeVxC59xu0SW26QzeEt/TVCTlDQBki3EHD0aXuuZ3
-	 LM23/yaNZ1LEa9h5EwbHZc5nqiwP6o15LtsBdc9phlY5MJ1pG3WsU1wQFDZRxtaej7
-	 iA9R62gt95GpGsnUwhrp1suRVuBu8R5iABv5VAMI=
-Date: Tue, 15 Dec 2026 14:27:02 +0530
-From: Linu Cherian <linu.cherian@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-Message-ID: <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
- <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797325047;
+	b=KGMN+HuGezpza7vF2SyIVlrKGFX4nRALmGPn1CrbL7OCRcN+bre32KPjDNHmDqTuHM2D
+	 Emi9KhgT+A+gMP/Q+hTOt70efpX1u0rHJIH4pl4eMC/0dV7HTCYlhGoXH4wAQ0m/py4EM
+	 wkgTzRiGmfxekldbewPBJVxNpAt+G1ZsgPkmdBs2YmNERhu3brANi3j/I3mJQnJPwDBXP
+	 Xat44hvJKOzKwIPYVYHL5F+OVB1QqR+XMiMCOc9CJDaOCv1/9qq/3wrFHL1CCQxW+zhwJ
+	 bTFUVeq/rBJ/VbNa+8TMpqL+4v8hEYQNS8YiZjC3wK22PRcN7e5yPKJ97OP7jFQ6N8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+	b=DLxc2v/LSQzprYLLE4zpnHNNbMFyOvAjQO6SHKUZU7VeB8PbDUQ3HCSDgOglwA2G7WRg
+	 Rsu8EQ4HBJ70FO8vazVf4vXCBELFHCUt5hiOP8uFKb2NHpZNYnsc/Eb4/V5StysvLGh+N
+	 aBE9jgMwt+QlUYgvy6FLvredhBb/SIj8S54XoS2XisQViiErUQFksWh8xFjV3L8v2PCAy
+	 QytBgWBx/Hg7LN8npxiSZaQshzcsh6zYNCWVKpbnnY/NioYY/hm5gEXSX9+pBsNScPWhF
+	 19YYzR204phkXmf2WKjW1vNMCH/TPGFDAffUjbMWu9JmFKpR3+wTDYx8nP44aV/d9SQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035A3606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 035A3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5588e01920so155820966b.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 00:57:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797325040; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FLhADMNJvLTLWgMvca175ft9GMH+fWbaKJE6KeYVff4dkNGg6hKdJBwD5asMyoA1su
+         whMAYPN+nH8NmfsbOpCjZccZp/OAmceAyjQeOl4j4TodY9CKbYeC1tLIKfX0cF9FUmGw
+         koS3FUvC+NeYxi4cJeCGLAG4zgwdWtA7HR9AP752uDLCZbOuWPbLun3NonnlNF/V6tu/
+         ypxvmXhACQ882/0o048yZncKJoZyHEcTcZbypNq80TMzV0EZcyJ3FHkMJNtoH+QEjIEd
+         u+mKuZjNGkCaMhJHdZSkfJI+cxG3910vzumKazVbngPAiyVNnWWRyM7RsirTJDa35eUK
+         fPEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        fh=ZHtT/UmSNzc1hcAgApKgme6qP+xrSAGfJsNtP0bkAaQ=;
+        b=BFm18BcOskuj2UAwmANwG8txGcc4kC0IeD+JbQABH/mppjFonGx///NEmhYftIC8k+
+         dAME+ZIHSCdBgKm87rNwWI4yrO8M3sRfJhksuc6UXDPedhlmc94I95WUw8L6TAxNzbeD
+         vMld5Ie1TmLx5dZYAbfdDqqAJLYmDZ+Em4DaCunKvHeCdIuZRlMgylZAq/Tn5gLTFJxn
+         wijMskEwwkNnwisrpZGuJdCAuX++yqBQ5M3nizYDU5pj2lknvw9nSWDjh+kHrY+bi2d3
+         UauurSzQyx0vALjdqnoNsIh6cxtkpljTMXZkJcUbk4lZnRZWoVXFtczhXuRgIHcY04AR
+         yYSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797325040; x=1797929840; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        b=OkYAkWrhWfgI3E0WnpkMojN6uFIeulfKi9CvZdLJLCfeP6b/l8VMehgbXFVaU5eDG2
+         DLU0uq5Mu/ixiPo0jVrLPMgfnQ4QYXz506+1VR3X7PyR3sqRe0r+bu0PB6fwR2HhE8UJ
+         fA3CWYjoDM9C3Do7W9gMvmRoMwFOImUOStARlVxo4/qOwYwyHhCC8EWWu0UbGY4NhAo4
+         8y2UepcRRXF523D397kclKFu9O/bR8mTcSbTAXGw+ZfAWqlR2t1B/jYz1NiBGrK3/zk+
+         n4FGd25NoTkz597AIjoGJun6CMyWQ5RA/BEeNl2IZyg6T8WRbDsthr4dd9f2Yr/e2vfw
+         N7Vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797325040; x=1797929840;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ySXAfrBXa1cZq/3886ima8XVkkbFE0JJB4Czt5AXks8=;
+        b=Oy5haxOL0XpP2MfmbofLISIdenJxGFnZSkdbQC3reylwE8T1S1FahtnOyr7pBufQ3M
+         4hqJ+2cH2ayWnaRCufIUdWMgghKyRy83c7Frhvvzys5BPoamyUytvIrcmbS3sGPL/pxJ
+         lzznrEgPkBTAheLlRyQhheHtsX2XkEUra6A8KjKAgEBUjrJ/JDdF/VWqpSUZ9srYmLk1
+         yeiNbNpJ1rqVOhfmhwCbHtf9dXnJ/ENxhjJg6G3UizPkmTrR7OhhH//z/lmG9f+S2OQn
+         pIrKh8UmhsUj4RsPF6yCzYRaaqM8idDICUj5ceIOwFu4ASRd2Ax8o8XtOvjlTYSeASSJ
+         i0JQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6ipx8hLHuG8CUCOaWDqJopt3My2iMO762vUi+WS7XNCYcho7qSUu7NofRGfDKaeB73PFA+Ac=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9792yIHxSaxb6DWBfujLLeFZA33hxyVovFk2IoTOIRvKFD/Hef
+	2WcasEn+MlH2kbfp6HXcqeQi0rTIUNt/Ddg0N5NpFGNO1mtYDm67EYnXnC1HeTGgA19NDlgVys5
+	elbvRrvV8GnHPGh8k5u/Hys++6MaoCBLH0LF+Z8tYQA==
+X-Gm-Gg: AZFdTZepG8UapfToNRAsnjLqApD6YDOG6pcP3pnY0X60sYXfw2daZgfujvA+AjY+RPR
+	f9iL5LVn4HQxyPCCitUQ094YH5P5Q/VunLiiQkYtSo9+iRGtlb1j/I9wl+SXgWCNyymT5k/f6Gm
+	XFCCAmEOaL7DiGgbymdQsCSrZMurzYBynKzMp8qMGucqDNQbpi2P2/0fezDlJl3Y9klGIhZ95dr
+	BqAabmwQx/bQN1/plP38dEHMJ8q/J4uXPyabyqR5g7XOl8AdB/7h6KUqoiCvckpWgdlMloDVXJL
+	XWkKMvybwXBLp1qERjpUhYeAYNSOf2KLDTakS3fZJEnWR+GVdphYxMQFg2t7zd9LLUbU9MFh0C/
+	L7MYDzNPIVdwxI3iy69g/GDqN6RjrkagOuhmkbvy7Xg3Osz8fmr9qWWc+BmPHVas7xYRB9uqoj/
+	O8wSQv0Raksg3Tsmw=
+X-Received: by 2002:a17:907:1303:b0:c56:2d8b:e701 with SMTP id
+ a640c23a62f3a-c564b36c697mr80814566b.9.1797325040348; Tue, 15 Dec 2026
+ 00:57:20 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,111 +102,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+References: <20261214-pca953x-level-reenable-v4-0-8ad94586bc57@flipper.net>
+ <20261214-pca953x-level-reenable-v4-2-8ad94586bc57@flipper.net> <ayBEa72RIKTqoOkb@ashevche-desk.local>
+In-Reply-To: <ayBEa72RIKTqoOkb@ashevche-desk.local>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 15 Dec 2026 12:57:11 +0400
+X-Gm-Features: Aa3M54pSRsm7zzKQmen97xQj9L1hMr-PqSs_2VKBof7YyLs5fxRBQgn51xAtilg
+Message-ID: <CAKTNdwFtBM5h9kO0SR4qmAeeS1g9_+VWAuMsrKT6vAPOt5tEWQ@mail.gmail.com>
+Subject: Re: [PATCH v4 2/5] gpio: pca953x: Re-check level-triggered lines
+ after their handlers
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, bui duc phuc <phucduc.bui@gmail.com>, 
+	Potin Lai <potin.lai.pt@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-gpio@vger.kernel.org, linux-doc@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 02:23:07PM +0530, Linu Cherian wrote:
-> Hi,
-> 
-> On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
-> > On 15/12/2026 06:56, Linu Cherian wrote:
-> > > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > > flushes pending TLB invalidations before installing a CoW folio, but
-> > > uses flush_tlb_page. On arm64, that issues an invalidation with
-> > > a level 3 TTL hint. This can go wrong if the old entry was at the L2
-> > > level (block mapped).
-> > > 
-> > > Use flush_tlb_page_any_level for this fault path, which defaults to
-> > > flush_tlb_page for other architectures and flush_tlb_range for arm64.
-> > 
-> > No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
-> > implementation is wrong, or it is incorrectly spec'ed for this job and we must
-> > use flush_tlb_range() for all arches.
-> > 
-> > I was the one who added the optimisation to the arm64 implementation. From the
-> > generic docs at Documentation/core-api/cachetlb.rst:
-> > 
-> >   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
-> > 
-> >         This time we need to remove the PAGE_SIZE sized translation from the
-> >         TLB...
-> > 
-> > So my interpretation is that we can only use flush_tlb_page() when we know the
-> > TLB translation is PAGE_SIZE. In this case we have no idea what might have been
-> > there previously because we dropped the PTL before flushing, so we have to use
-> > flush_tlb_range().
-> > 
-> > I vote for changing this to flush_tlb_range(). Alternatively, if others think
-> > I've misinterpreted the spec, then we should improve the spec and fix
-> > flush_tlb_page() to conform.
-> > 
-> > Thanks,
-> > Ryan
-> 
-> 
-> Would like to add some additional context why its done this way.
-> A possible regression on x86 was flagged during LLM review,
-> ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
-> single page invalidation and also that flush_tlb_page
-> would correctly invalidate the page address even if its part of large page.
-> Please correct me if iam wrong here.
+On Mon, Dec 14, 2026 at 11:33=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Mon, Dec 14, 2026 at 07:09:31PM +0400, Alexey Charkov wrote:
+> > The expanders only interrupt when an input changes, so a level-triggere=
+d
+> > line still active after its handler raises no new interrupt, and sits
+> > unnoticed until another input changes. A FUSB302 behind a TCA6416 that
+> > handles its interrupt in the IRQ thread stops getting interrupts within
+> > seconds of a burst of USB PD messages.
+> >
+> > Rescan the inputs from the handler while a handled level-triggered line
+> > stays enabled, as a level-sensitive interrupt controller would raise it
+> > again. Stop once the expander's own interrupt is disabled, as
+> > disable_irq() waits for the handler, and rescan on resume instead.
+>
+> > +             scoped_guard(mutex, &chip->i2c_lock)
+> > +                     ret =3D pca953x_irq_pending(chip, pending);
+> > +             if (!ret)
+> > +                     break;
+>
+> This tempts to get some issues in the future as it's fragile against movi=
+ng the
+> piece inside the scoped_guard(). The better approach is to have a wrapper=
+ that
+> issues guard()() and calls pca953x_irq_pending.
 
-But then if this race is considered to be race, probably that doesnt
-matter as well.
+Sure, can do that - thanks for the pointer!
 
-> 
- > 
-> > > 
-> > > Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> > > ---
-> > >  arch/arm64/include/asm/tlbflush.h | 3 +++
-> > >  include/linux/pgtable.h           | 4 ++++
-> > >  mm/memory.c                       | 2 +-
-> > >  3 files changed, 8 insertions(+), 1 deletion(-)
-> > > 
-> > > diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-> > > index a05520d3a013..d318a1d4cf7b 100644
-> > > --- a/arch/arm64/include/asm/tlbflush.h
-> > > +++ b/arch/arm64/include/asm/tlbflush.h
-> > > @@ -66,6 +66,9 @@
-> > >  #define TLBI_TTL_TG_16K		2
-> > >  #define TLBI_TTL_TG_64K		3
-> > >  
-> > > +#define flush_tlb_page_any_level(vma, addr)			\
-> > > +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
-> > > +
-> > >  static inline unsigned long get_trans_granule(void)
-> > >  {
-> > >  	switch (PAGE_SIZE) {
-> > > diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> > > index b920984c4c4b..727967ce2613 100644
-> > > --- a/include/linux/pgtable.h
-> > > +++ b/include/linux/pgtable.h
-> > > @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
-> > >  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
-> > >  #endif
-> > >  
-> > > +#ifndef flush_tlb_page_any_level
-> > > +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
-> > > +#endif
-> > > +
-> > >  /*
-> > >   * When walking page tables, get the address of the next boundary,
-> > >   * or the end address of the range if that comes earlier.  Although no
-> > > diff --git a/mm/memory.c b/mm/memory.c
-> > > index 7a0ed3a9ed2d..b0d84acd5e22 100644
-> > > --- a/mm/memory.c
-> > > +++ b/mm/memory.c
-> > > @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
-> > >  		 * the TLB yet. Flush before installing a new folio.
-> > >  		 */
-> > >  		if (mm_tlb_flush_pending(vma->vm_mm))
-> > > -			flush_tlb_page(vma, addr);
-> > > +			flush_tlb_page_any_level(vma, addr);
-> > >  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
-> > >  		folio_add_lru_vma(folio, vma);
-> > >  	} else {
-> > 
+> ...
+>
+> > +                     /* Unbinding frees the descriptor under RCU */
+> > +                     guard(rcu)();
+>
+> Oh, this looks like a hack.
+
+I had to take Sashiko's word on this, as RCU is black magic to me.
+Having to do this in a driver, though, _might_ be pointing at some gap
+in the core. I'm happy to dig deeper into this, but that will probably
+take a while, as I've never dealt with RCU before.
+
+> > +                     d =3D irq_get_irq_data(nested_irq);
+> > +                     if (d && !irqd_irq_disabled(d))
+> > +                             rescan =3D true;
+> >               }
+>
+> ...
+>
+> So, do I understand correctly that the same issue is basically for any I=
+=C2=B2C
+> expander that emulates level triggered interrupts?
+
+Yes, I think so. The expander only reacts to input changes, so it
+doesn't natively keep its interrupt output asserted for a
+level-triggered input, as a "proper" level sensitive interrupt
+controller would. Add on top the sleeping I2C bus, which forces
+threaded interrupt handlers for the expander itself, and the level
+emulation then can no longer enjoy the benefits of a hard interrupt
+context which would have kept a lot of things out of the way. Thus the
+rescan inside the handler itself, and early drop-out on a consumer
+disable_irq() call to avoid it spinning while the handler rechecks
+inputs it had just been told to disable.
+
+Best regards,
+Alexey
