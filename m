@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344730;
-	b=qVDpw4u9bkcsLts50neeCLXnZ1NdmoQuPUe2avE8FVgn8eRJsb/n+q5TDr+XzflL7fZb
-	 qfRFK8VhKYJOajeU25XgC7QlplyD5oTo+GbqWF5Lw/ITq14EHgpOMdmEtrVBKCrYZN5sp
-	 msD/UC05lfFArc1WdO4eXf5yZ75royzQSJKSLvliJvGquSkuUhFBgkHRT3KvrTA0pFN5B
-	 F4dV1OpVygvd3WHnUkqTOdkCthm4qMZrb7l+kSMu9gTfu7cOGW6SJ+PxdWMlgig+eHkpF
-	 n1+o/JTpUwguE125I9POxSmbQx9DlXvUZlhaCnGxZ7zAzVVeThNHBA7k4IDXW0hLO9A==
+	t=1797344732;
+	b=TuKAG61v8xtttOJc1uBnxJFBacLdcWPsgBmDvpBjWYO74Cn1TdcZHSVSV/sajjzysYrC
+	 zejPOWqkzfi+uCfYXu24iUk13X3eaw4qlWtlD8YVnSxDlQyP3b4yv3tfYqZR5+QcrYUaa
+	 W2iCrNTAyUKejnd67aQgu5hb4Khwwl5GajLOAvvxHGZ0HcjVTSf3c8c0bOleoF2/lq2TZ
+	 xm122R2B7scRI0kXNWpWJnBTC6eh3pyDqZzStPFmxuawselOD5HlhyU5nAdIZvOcczyi5
+	 EC7H4x3Vx1Zn7qnOiYNhDpYMRmhWMiG7qYj2oY6yxdfcsGYTwsOfDjS87sGBMPzMI4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344732;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=R2Mia4tXjXvuniFO8fc9N+Wq9gBa4XKXZZSuLo/qQnU=;
-	b=JeeQRxLR6997qJ/Xe1ft3AOJdPD/wxHMK79coLy7wenfjjVjIUE4DR2V1LJkM6RK/xZd
-	 OD4l65kFJs6+NWTspN+m+JnOoAHUVeD4SYcfyk+09Z+q0vJ4JOYot+ns7J76uDerPVq9G
-	 zLIwXarbToDqfaEN8oY0eToeh3qdQgwhw+baeJuegtsj4Zr/jTf7wZvKVR/uFnXSuQMOj
-	 abl4UZqN2GngD/TCdQ/Heg67Tp82oXFPy/CbFkDCJst9V/d57+zJoaPFCz9SsQajAgYbg
-	 QuQc7oUIDRHp8Xizy/sVEU9/Al1S8l7HKIJeGAsV20CBfblbEoCzMnDIHqsnHi3jjaw==
+	bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
+	b=42eZ0MYAuVteufWAtaI9B/VtT9kUx5tpn53jnNgNMFo16vC16LkQdGX7MDac12mVYA1s
+	 lOZs6AksCKPs0f86827X+qCeeWfmy9T5XZHvPLD11tEAN93foYx+3NnTISMhi2hfXJcpA
+	 KuiOGm/UeDnnh+U2VCbhqufQ8q+6S5igPRuAmv96OaZq4kiI2tWW8lJ3bCFRhBB2pcrbD
+	 sFV1j04oIkyNuniKKgPSLwvLNEE54xmjzBhI46wEwxnjJJec6qZNtt2YEteBqIvTJkGDg
+	 npyDUDAJJdB0sjthNyuOig1aKz6xZdBo6LYff4MEzOIQLEPsGqyWpw1d5OBBdtjLpXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pHX2TdHm;
-	arc=none smtp.remote-ip=209.85.218.71
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNLeF1PW;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56672606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56672606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF39606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF39606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pHX2TdHm
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c56552ae03eso75271466b.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:25:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNLeF1PW
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4903fc8537aso640293f8f.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:25:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797344729; x=1797949529; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797344730; x=1797949530; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R2Mia4tXjXvuniFO8fc9N+Wq9gBa4XKXZZSuLo/qQnU=;
-        b=pHX2TdHmIzUQQTpLHtwc+/LqxIU6kEbYgZHmuqkagA24R+gQXhwAGVFoqyzniCmhGT
-         PtCIEnIPU+lS0unRoM5Bk0oxpOUMOcXuMopXwSgwKhsM8Nlp/1PrRGENlX14fx8OWpRM
-         YAJcjzV7I4s6A9bZxsu1OdtjRXx62SXDaxabi8OrqxH/QlyiMf9TaC/8McF/yTJPM4wb
-         mr8xpu+u+u6nPQnl0x0Vh5IJXatXu40QnAAcRjbyH4Oj+SK881RmA7JumIAxIHSyn00p
-         vzVIEg9R+l6NfIYfTf8RbbNvNXRbl7sv4vviYb+kbz+D4SuDDzzJw0AfEpIB0NmKI9Sb
-         szqA==
+        bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
+        b=aNLeF1PWkVRtQIfo5nwn6EgYw3sbJx6r4IknwN6qGQ4WJRexQI/EVRmtnAuIRMA33y
+         3LlrMAO9yaVdZyQRRhIDZqMExI9vzDpTol5bXNcPKO6B0DHJw9SukvYsvY7atJ3CbxdM
+         O4si8hqkxF5KOXHNK4Z8HLHPgpxsfqDoxu3r/3Yf3TNZ43aXCUxS1tlHoKh6maB5Kmag
+         D15wkHh8PrI9cE3Y2qnd9B7ayjyGWMEjmCnvceffTgxNCAIkIMeYzGz32l5oRFntI2MX
+         U8d1vF8ohaiT/7rQLmHDzntcPT4YT1y6LsAyjcdqfBcQgVXOmaKz64UIAbe7JqFJKqo0
+         3I0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344729; x=1797949529;
+        d=1e100.net; s=20260707; t=1797344730; x=1797949530;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R2Mia4tXjXvuniFO8fc9N+Wq9gBa4XKXZZSuLo/qQnU=;
-        b=igheoF47RYJo8GDjyv1XMCX3MngPnq6ENK+mKPlvHHBC4ld7IgoxlQVrubjjDozQA+
-         8sz1k0oqIcWbwcaXqTYruAQMj0wPWrr2rQkGSSjQ7mt4MaggPSSgswNmgckUP+Yo2j4e
-         O+tPK/by32OpLx80V2S5Ln+8Qah/AuaP0Bn+kpCCm6g7UJEvpdnsM3b5t1uZkza4mGrG
-         Hmsw2SJUPTm2z1/eBOrVr1ShGzQ6vALo5Dc3Ec4f68Ope8IgT3yVp2waQgTxYWDDPuIZ
-         aXAWr15tO8VYjLV6PBh1LCRzdROhQFTISZ3BNb+V2pQ7qcLduH3h6k78mpLVlEfYmtoQ
-         6ncw==
-X-Gm-Message-State: AB4q+uGPn6U0/DtAxU3K1gq2Fs0RiqRCNzg1pvoI02mJopgdIMQKMKZG
-	gGgc0oO2gPAgQLf4hN3MDafQAqsMfFcyXMwK/JuSv7Dm2A5tB+m5F+WYGfzEu3RnGwNVLkfgL4w
-	wB21FvMZA+YABy0u2OAs2Il2HRsrjJoB+OLnwZ+J85xorOTEP5h0cXINvhAXN95uMay7Q7wRqIS
-	dFBfMnE2pqRZuKL15ll0vugv2o1ujfLvABp4oY6S30yDfrcfAWl6xt
-X-Received: from ejgv15.prod.google.com ([2002:a17:906:b4f:b0:c50:594b:c9e6])
+        bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
+        b=Is/LLV2IQPxkbKhG32/qgn8OdJospxlnp1PFDmXGIClkaW7VzS29PfmPwcPKTK2a21
+         A/AHxWjX09bi4t3fzJcKfkJw2iLogff2kFG23whdry5Em+70Cey+DzlbhPzL/T/E/ZEp
+         5/mOzsMKca7OvvF/DFoPFZ8Hm8mGGsRt2PpZGLoDf8OVnSHAd8KYohGW7DnqBtvy0p4z
+         PZ3w+xM7lyjVhNJ1z+pvSyEZ9+q/229wHjNOdkkU96tqx8KdIE+5H5B8buf5lb3kPeXS
+         apltjxHMQctXTjvBE8M4sYXCyfWT89NdYSkadNkNQ7zVn2/T+K+R5AsJvp3FCMY/gHK/
+         dOgA==
+X-Gm-Message-State: AB4q+uFRtjWHeXAXcKvubxwUGaHI9hAYRBOYex21lxbz7ReX+WK9ou3m
+	7ZrJbvZyV/vmI1YzN0bWwzO/e9L4HTweBsdBDEwpKEPWWiLNjC7JnAwJkoFd1lveVA7YiZFjFM5
+	NViqMFxIvbZKh9kZ8EjpzTyhCNnmcvDrR/X/3lwoOWp7PXYR0cemTNT7MXxtgavThSsZz6soknJ
+	i1H0sdaGmr2zAZR4N00/n9qGutiHkbLCwq+jNHQYJDvLnjXXzotKRq
+X-Received: from wrjn17.prod.google.com ([2002:adf:e351:0:b0:48d:f857:4141])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:d54e:b0:c55:f1d2:b10e with SMTP id a640c23a62f3a-c564b36c704mr207213166b.41.1797344728530;
- Tue, 15 Dec 2026 06:25:28 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:25:27 +0000
-In-Reply-To: <2026121535-scrooge-pension-4839@gregkh>
+ 2002:a05:600c:1d2a:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bd8c4ec38cmr39981085e9.23.1797344730072;
+ Tue, 15 Dec 2026 06:25:30 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:25:28 +0000
+In-Reply-To: <2026121541-possibly-kiwi-299e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,87 +79,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <2026121535-scrooge-pension-4839@gregkh>
+References: <2026121541-possibly-kiwi-299e@gregkh>
 X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2599; i=aliceryhl@google.com;
- h=from:subject; bh=fJbBVxhxbDSqv8d7TNFDK7nFBgjB4qHcqXm1DRPd1uE=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU2CXsZmDGpze9P19N+Z5VVY9dvL1QUDXoEin
- jN3r7XL2W2JAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFNggAKCRAEWL7uWMY5
- RgvqD/9/D0QZ6tmIsEUCKGJZDwSHmXaLd8Ic4YST5PCmj9OD13k04FUyyFxYnu4/g6XG2fy7hHp
- VNu8SqqPwJg8wj6j+uIgVqOEiVaBinIWNobC/dF2UfTxJEbcNbOP2IWs55egqK/wRGMzaR1Y/gY
- p/b/a4AAmPw2jVBnU3YJT+M6krjqRYwg2Y2uf+3KAfu0y7l8xEQDSOC00M4qD87TVhYJ/FTxI9X
- F3ohGC99+U+bhm6ZlpJHmivbRQIsImqMpuhV+xfXLXBBieOKriRTMwkYPEfay6ZBNflCYTPSKnx
- +6ffrpmMHKJgDLKAHGEC4wstxMhBxevzaX/bY1Fbj8D4jSfEVPfS+MnGnsn0tL3ypJrkhsMs0YD
- y6oAUhFLFJ8LH+BJM/5kq1bmYeqqOPr0J3kfnSEQGvPQCFr+x6B3dwZ2as7mqmKUhbASg/uarV8
- H2lH1awmgAxypixgN26w8ADnRQtFOMfZTBZHMK9X/VZiUntDcciy6ORNIB9xJQGPplkIJFBJ8xt
- DuUPnej8TYFqBFYwAFm6cBVmZgahcLitFkgSPWie07DqjLy3I5tVjiIg+vwzGgRx8tbA8TJtOzv
- upBBdy5Dmv5tRvJ1iZByeVcF+HXRpSa91DOnr5z1QJhCD8jI6ddVkjVBhoMjopG8lkjT035ZyBB Cf2DbHjPsM4TYFg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4928; i=aliceryhl@google.com;
+ h=from:subject; bh=SsD+5Ux7WObVWqy6a4MUqRAOt/jn11fSMCwtQY9X2N0=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU2HpoRM12ltkZpcAfMkWQbTsp+tAnlfMQO1x
+ FrABZBy7ZKJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFNhwAKCRAEWL7uWMY5
+ RlCmD/9KHxTIIG6Hhv9YMmWsNosOuVjHaeXt/7BoUeVMBCo/l3PGKJ0JDXsP41USu2pojrz4nsk
+ 2GQtaH+eFwvoQQNpVN/1fCVKa6AgezGwO7dQ6DG2XSp0zOmtYbxemwwF5OC70fnbjtPa6cLcduy
+ dXi8fkfx0ArckyZX57dPOvZ93/4Jvefc7AOA5hh1fjkfVqP3WeS/bhbxghSm+085bDqQTYC+IQ1
+ xwzMNW+LMlvzLPRu1fthcxw1QJOjJUgNpgdbNGGrtA1gtfdfEDGLZCXi5iDlZNJB/5N32EBNait
+ 3asA0FKi4HymmVAnt1KMyW/SiXKRksXaP63zo4C+ijr/En2i63+SulgB5gIstYv2tiSeDHC1CL5
+ PrE7tJ4x6E90rGJRPVXemOYuIZAeTiP9OTd2DDp+lVJo6iVpZ6SC7+OO+fcTXB7U4ncin+k3Yug
+ RuaWWCWSa2OMv29eVUuYQrnDlibgKbJ/RYmYVzE58/gymOAUPTCbkCkw+4LKIQ81ckD5VWge2ro
+ H742TcipylCtuCNwfRIc4jKyy1I6d0QWdRcY8GmpJfdADj+dOgx16JnBDU2x+DYpOqNKaGluEP8
+ f0poaXoUgYv0WKRJXv3L5XwDtWhV0Ua//LGxRWZ+Vt5GAfFhONJRA6IwdDF/crHMzmaWVzsxgR8 qhQH2tu0+wPGq1g==
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215142527.3132666-1-aliceryhl@google.com>
-Subject: [PATCH 6.18.y] rust_binder: align scatter-gather buffers to u64
+Message-ID: <20261215142529.3132797-1-aliceryhl@google.com>
+Subject: [PATCH 6.18.y] rust_binder: use u64 for node and handle reference counts
 From: Alice Ryhl <aliceryhl@google.com>
 To: stable@vger.kernel.org
 Cc: Alice Ryhl <aliceryhl@google.com>, gregkh@linuxfoundation.org, sashal@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-commit b426d7e0314b379b45669e169ac52aa9a2fbc142 upstream.
+commit 89f33682b2c34b12b3a7a549ba94a808f0c7c98d upstream.
 
-Currently, claim_next() aligns scatter-gather buffer lengths using
-ptr_align(), which is 4 bytes on 32-bit systems. However, when userspace
-computes the buffers_size, it assumes the kernel will always use 8-byte
-alignment. Thus, to align with userspace and C Binder on 32-bit
-platforms, update this code to use 64-bit alignment always.
+On 32-bit platforms, node and handle reference counts currently use
+usize, so an unprivileged process can overflow them using repeated
+BC_ACQUIRE or BC_INCREFS commands. This triggers an overflow panic when
+overflow checks are enabled, or wraps around and corrupts reference
+counts when they are disabled. Thus, use u64 for node and handle
+reference counts to prevent overflow, and saturate the UAPI counts
+reported via BinderNodeInfoForRef at u32::MAX.
 
 Cc: stable@vger.kernel.org
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-4-22fc21baf6f8@google.com
+Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-5-22fc21baf6f8@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve minor import conflict in thread.rs and use core::mem::size_of in rust_binder_main.rs]
+[aliceryhl: resolve minor conflict in node.rs due to `as _` vs `as u32`]
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- drivers/android/binder/rust_binder_main.rs | 5 +++++
- drivers/android/binder/thread.rs           | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/android/binder/node.rs    | 22 +++++++++++-----------
+ drivers/android/binder/process.rs |  4 ++--
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/android/binder/rust_binder_main.rs b/drivers/android/binder/rust_binder_main.rs
-index 2b04e83835f6..91f1bde8a034 100644
---- a/drivers/android/binder/rust_binder_main.rs
-+++ b/drivers/android/binder/rust_binder_main.rs
-@@ -276,6 +276,11 @@ fn ptr_align(value: usize) -> Option<usize> {
-     Some(value.checked_add(size)? & !size)
+diff --git a/drivers/android/binder/node.rs b/drivers/android/binder/node.rs
+index ee798e9d6c69..2220688660c3 100644
+--- a/drivers/android/binder/node.rs
++++ b/drivers/android/binder/node.rs
+@@ -126,7 +126,7 @@ fn did_push_strong_zero2one_wrapper(&mut self) {
+ 
+ struct CountState {
+     /// The reference count.
+-    count: usize,
++    count: u64,
+     /// Whether the process that owns this node thinks that we hold a refcount on it. (Note that
+     /// even if count is greater than one, we only increment it once in the owning process.)
+     has_count: bool,
+@@ -371,7 +371,7 @@ pub(crate) fn update_refcount_locked(
+         self: &DArc<Node>,
+         inc: bool,
+         strong: bool,
+-        count: usize,
++        count: u64,
+         owner_inner: &mut ProcessInner,
+     ) -> Option<DLArc<Node>> {
+         let is_dead = owner_inner.is_dead;
+@@ -468,7 +468,7 @@ pub(crate) fn incr_refcount_allow_zero2one_with_wrapper(
+         }
+     }
+ 
+-    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: usize, strong: bool) {
++    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: u64, strong: bool) {
+         self.owner
+             .inner
+             .lock()
+@@ -481,8 +481,8 @@ pub(crate) fn populate_counts(
+         guard: &Guard<'_, ProcessInner, SpinLockBackend>,
+     ) {
+         let inner = self.inner.access(guard);
+-        out.strong_count = inner.strong.count as _;
+-        out.weak_count = inner.weak.count as _;
++        out.strong_count = u32::try_from(inner.strong.count).unwrap_or(u32::MAX);
++        out.weak_count = u32::try_from(inner.weak.count).unwrap_or(u32::MAX);
+     }
+ 
+     pub(crate) fn populate_debug_info(
+@@ -771,15 +771,15 @@ fn debug_print(&self, m: &SeqFile, prefix: &str, _tprefix: &str) -> Result<()> {
+ pub(crate) struct NodeRef {
+     pub(crate) node: DArc<Node>,
+     /// How many times does this NodeRef hold a refcount on the Node?
+-    strong_node_count: usize,
+-    weak_node_count: usize,
++    strong_node_count: u64,
++    weak_node_count: u64,
+     /// How many times does userspace hold a refcount on this NodeRef?
+-    strong_count: usize,
+-    weak_count: usize,
++    strong_count: u64,
++    weak_count: u64,
  }
  
-+fn u64_align(value: usize) -> Option<usize> {
-+    let size = core::mem::size_of::<u64>() - 1;
-+    Some(value.checked_add(size)? & !size)
-+}
-+
- // SAFETY: We call register in `init`.
- static BINDER_SHRINKER: Shrinker = unsafe { Shrinker::new() };
+ impl NodeRef {
+-    pub(crate) fn new(node: DArc<Node>, strong_count: usize, weak_count: usize) -> Self {
++    pub(crate) fn new(node: DArc<Node>, strong_count: u64, weak_count: u64) -> Self {
+         Self {
+             node,
+             strong_node_count: strong_count,
+@@ -820,7 +820,7 @@ pub(crate) fn absorb(&mut self, mut other: Self) {
+         }
+     }
  
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 87d4d73052f0..88304499a949 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -31,7 +31,7 @@
-     ptr_align,
-     stats::GLOBAL_STATS,
-     transaction::{Transaction, TransactionInfo},
--    BinderReturnWriter, DArc, DLArc, DTRWrap, DeliverCode, DeliverToRead,
-+    u64_align, BinderReturnWriter, DArc, DLArc, DTRWrap, DeliverCode, DeliverToRead,
- };
+-    pub(crate) fn get_count(&self) -> (usize, usize) {
++    pub(crate) fn get_count(&self) -> (u64, u64) {
+         (self.strong_count, self.weak_count)
+     }
  
- use core::{
-@@ -215,7 +215,7 @@ impl UnusedBufferSpace {
-     /// into the buffer is returned.
-     fn claim_next(&mut self, size: usize) -> Result<usize> {
-         // We require every chunk to be aligned.
--        let size = ptr_align(size).ok_or(EINVAL)?;
-+        let size = u64_align(size).ok_or(EINVAL)?;
-         let new_offset = self.offset.checked_add(size).ok_or(EINVAL)?;
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 7e2e8427c5fa..7f534599ba6f 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -219,7 +219,7 @@ pub(crate) fn update_node_refcount(
+         node: &DArc<Node>,
+         inc: bool,
+         strong: bool,
+-        count: usize,
++        count: u64,
+         othread: Option<&Thread>,
+     ) {
+         let push = node.update_refcount_locked(inc, strong, count, self);
+@@ -551,7 +551,7 @@ pub(crate) fn debug_print_stats(&self, m: &SeqFile, ctx: &Context) -> Result<()>
  
-         if new_offset <= self.limit {
+         {
+             let mut refs = self.node_refs.lock();
+-            let (mut count, mut weak, mut strong) = (0, 0, 0);
++            let (mut count, mut weak, mut strong) = (0usize, 0u64, 0u64);
+             for r in refs.by_handle.values_mut() {
+                 let node_ref = r.node_ref();
+                 let (nstrong, nweak) = node_ref.get_count();
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
