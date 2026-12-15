@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336025;
-	b=Ec7FB8QDrS/2ibK/8LjHtmSxjHgIbqAmPLY9PKD7L5nnmGuLlMGqyOaPOHVpwPeHP5Lt
-	 Aa2KcroVLV3k3njU7KP62nIW1tkN0+58dzxa0Bqqt0HKg7vFkwdANBg2mRhisgCx0xcIf
-	 e9QYnuZEToADecCeYtUqLYiYO+XD6Ujj/1euLbZMew1nyNni3mBuv5+TJXRDM05HdNqOV
-	 uxs0rXGAzggEKzKzKm7cQF6wf3CnY5mtC2gJnVmooYgvevw8urNqZfB/wsmUcnh6rBRZE
-	 M+ZjGDArvUXmi4GncyY5x1I8eCLoBAkWyzOUCmvggo9ad8RTgccfxs0/IDGnC/Y5m1g==
+	t=1797336028;
+	b=xwl2VD9+cU3yg7AGLO+Rx27kAOZLa9ZP+oZOHjA7DKaO2ci2gBNW4Vma1VMRS7YcIutJ
+	 WF4olEePKA6qK/4uU9dfWRLJB0gB+U8EawY622dA4I704Xp4Osds7b5FhOpI8vzzZ1FvP
+	 i8Mf/RCDqoiq1EA9WCy1R0pBnSCtjPTah4swZljnLZFOPn2xOQjzCzesjx9bTrrpn/PJT
+	 qtfZ35hDadoXpSUFYf0cIn9SOlBxANtSdQCVtLFWXoTYbn5dJbmRNTFXeUBzHXmd0+hCI
+	 7BCI37PeqSzJRx28gmEh6QKXH0Jh57hHqfjuxjhez5BzL9KFnP7hvvA9DaYS8BFPerg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=;
-	b=FMwz2FCAF+JLHaFGLk6FV9O1GUfcRFCE78OT5YH0cxb0DC/PO0dbg+ZxA6a+Uuie9fr8
-	 X7pqBXWyJFeet9+HYZh2UQk/BLiCS7k3DejYxY1+aaQunM8WIO1CY6poYcREsrgG6oAWA
-	 B0d3J1Y6w7kjcc/XxFG//080vbE/B5Pw6Ox/sjVOPStf7uy0DjQqPiTs7gBF13fDM/La3
-	 vIvmh5g+4sKq8SbmaUvupKyJO4SEc7dPxhK5rWexxn4BJOK4CGOTEFXlNfpW9H6oYVh1V
-	 clQzGjZChjtAu1mDq68V/s/9sTsUtgprq3TWwjs7CZWTbogf+zeM3frMnSmcGDI21yg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=fEFB1QQrOlfFInMm0mqfjNklZVuiktSO+ny5Uw1Eoog=;
+	b=2m6ovtgHSQEAkJvkCI/nb8exT+u9e4iDASPDbFqnBypUXU53pkceX5e9AsweQkSA9AuM
+	 5rF4ukQiVBA4EcJqbvv9dt/ndwn/3cWexJp14oDeJ4V777S0VegRDvixIg2vj8Y3chO+i
+	 BMuOx1fK5shQk6ZEgANFBlX4RzL6GT8MFq38SJDaXoJcW+xANIO4w9vlC0U0oILCxgl8o
+	 oJOfYwDEcxgadmUZ+EEI2j9z7JbUi/83fhIfWjEN+dbskGdc5f42faquW+vJxAou/ou5l
+	 9qNtFsoYkD2rERHBfrZB7oH9DhuC4qHvW67PsChhO2bkxesu8i8J0IY2aekxJgLMpwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=bV3Q5wY2;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Ag8vqHFu;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FBB606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FBB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D109606A689
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D109606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=bV3Q5wY2
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso6595765e9.3
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:00:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Ag8vqHFu
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a357b1c649so498342f8f.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:00:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797336022; x=1797940822; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=;
-        b=bV3Q5wY2ocAZtLdsywhtBNC2svfXsHW2K6QEB50+NQrdWVZoLQb6+TTs3c09Wn93af
-         +dfBq6tuHyc+xSuLq9MaYHkFsR0af+WGEegXRQAOt5ZgJrB82UjxDcucpgiEa5KG/1fy
-         D72cZ6ukWhoQlG1RKQ99bWB/YvWz3YLWlwS7YkiavPgR/9B90w83l7N2U7hl3gNDF8U1
-         Ei5Si9ZUjDJAjolkzADaXojna8YOoK0nYNhcC6vZyPRCQMssJnDx8rBVsGgGqZvT0pvF
-         /cWBxgoi4wp9NkpT5ebgafsOdcJhWNRu2TkaX8yuJH05m9WQrsJeXFd5cVbNS30CZYlH
-         WmmA==
+        d=pereq.eu; s=google; t=1797336026; x=1797940826; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fEFB1QQrOlfFInMm0mqfjNklZVuiktSO+ny5Uw1Eoog=;
+        b=Ag8vqHFu16DL8dm2pJRXa4ogrEH/RF45ZIeTPf0ThF1YtA4rt6l4scuxFXWLbmfOIW
+         XETGlz8iwgGxHKRizTPg7IZaVtUk9dBbBXgPeMCwd+9v6A4O+z7ABddNgTIX3VCCCAmX
+         lmYDZOCeyWQqx9byX1Uod5vN462XX1yXK4ryGYd4aI0FPb+Y+q6N0ieMLQBCAjQf/LGY
+         5K3OC+i321gowOCFq5A8oU6BXyyQBMIMnrtxlfT1vk9H2ISTZtAr2kdDINAzCLW8Ucga
+         1kUaVQNaJSwLnI5Q2+V9czFgTpg747vN7ejy2OeL0W/E4g2ndPYXXXCnbj2SKcSO3P2f
+         FPgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336022; x=1797940822;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X+u87euJWlSCWM04zFig1VN5FJpRiSIprjyXDB2cw6Y=;
-        b=mc+u+xd7H+SJaKUvIvRczbNaNy92GILVz15HE1It+G8cLBvQ1b4rFb/BSR3+B7Tg+e
-         z9Irl+zhmBREgXuQakzY0HfvvSeaoqk83IopIBLwWYvDZ01k1OGq4yi+Mu86SRop2i1N
-         Exlf8Jw3wcN2IvNKabWg5L6G4rtt1VslbZIapsfaLYTvlR7MZbcx5SjBJr4Z285Mnuok
-         FW6PKcSx/iC209pniqjzEKr0mZPEr91lG81K9HDst1mWSdVIq0XINu0fdpU7fHC47cBa
-         MZ4m143q2cWJFpBv7M9ewwzaTCn/ojhQO6bMYHc6dPX7v6+tRU737lAq4sccxojEiT+9
-         lZAg==
-X-Forwarded-Encrypted: i=1; AL+hErEq3XDHGzQ6uq8r5GbC7L+nvBppgVrWiv7QN+EAi66DnpMt8RRXlwBtCWnvmv/rgKtqltU3W/Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBk3JrptrPGMRxlECyzCrkUXlvNNN666b0KOJC4JGjdV11spd7
-	0rHvzewznkjuwpfBpDDWge1k2zB1X8t7uOMMbwLqyqXaUzFstdm6yoINXsUeePCYXwk=
-X-Gm-Gg: AZFdTZcnqc2f6SiualQtOVfCtIqI7K4fWL6LaGSS1EtYDNWFrfwcCeJ4WNA2c3s2iyb
-	Ui8lX6iFUI1Wfj0Eews66eqVeWNHVBDV+5BK5WdoS8rUv7rpqYb/OwxhWmMi9swcd1O4hVxXgb/
-	LZhjIrTah/4anLsUeiFi94XLubdG351lhHDaGe/vbx52vAhO0h5/UUvq+aNSryiyfq/z5B9odrA
-	AZZkMs93NNvAP+r86FpEUslfW5M03Vp6xlJHuKT/sYaqNm6YA82jzAycsNEM8blbDTMRz6zpF2s
-	DQUVE+v8gQPCQZ8w8Nkt2j3q5DH71ZYziZQTO+phOepnRS/1iimhZSKq1t9KMWZcXZWU2F2UuHM
-	YWW8augdFqZiXGaU6wrlfAFOkxguTi4Qougxg+hOWuTrgSGtHDqL/ZiAtK1Btekz9U0WL24CT+C
-	u3br31j1qAIo9Djuk/gkIOe6yxt65KPgMZVBX0sWVRa1MKIWtmVcnJyXgxl8K72fuzY7pJ8EAZM
-	1sur/+d3vgf7r3A6ZUl5Y99mVQd5MW+Q5zqU9DMxJ0n6fnB/+J3jKhAcJHVsOujuz6nMfN5V79t
-	OzGk/1J+A43oxl9xLmKyEwHeSKGD7n+xpbf/8SUBVA==
-X-Received: by 2002:a05:600c:c172:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bd8c1cf282mr34537525e9.6.1797336021782;
-        Tue, 15 Dec 2026 04:00:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797336026; x=1797940826;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fEFB1QQrOlfFInMm0mqfjNklZVuiktSO+ny5Uw1Eoog=;
+        b=dTlcnoCK9OeWzy37HDIGKZF6X6bQalXrrHjoj8fyHr2KP/Av4bgSlebSFMMJlS1phh
+         FANwk5AUDx97rz6kaPC7KFPWvkJtn3V7mQp6AfY0AuZfxohMz7Ta7FKuZK9r+JqZkeNx
+         KOzU5MFcjoQCZFZznkHXjU3g5oRG8QqfgvN9iGRqUKVG7L3TsNF2lcrPIQU8GreJlABC
+         x0hKenJDjOBtYMdDLTisziE338BRPx6q1ul4GB99RX1xmT4m73V5uh6SuS0ULvy9TaEP
+         WYeiSrS+uYlkAq2Kdz2Hyf1uN0+xPISxe/T3WeRV+617+fm7Ezns9VEQwdyTzgkTGC2w
+         mrvA==
+X-Forwarded-Encrypted: i=1; AL+hErEzdXANyiC30uUGhAtBT95kxXnOFofUC4x6wXV3CueFtp1oTD6YmtbBv398aYcm9hfNYpFmf3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiYG4AH0Sw7QgwK9GkkXX7eN6PXGMMTjlLAZLcjvIIts4VsYem
+	I3mMzFjpSD3ScMRor0euao+7Pr9AcBbKstWBex0LhIr1eigUtoDWkVXxtLoRf7M5W4g=
+X-Gm-Gg: AZFdTZd6aZD0XCEX4uL0pn2G1VJtDzBvZpVuNNQtbuJWxowFLZwH8avRE5pDQ7mvd3i
+	yuwD8KG9mbFTNcoaIbVeXOQ57BlapwDnJO4qul3ZKOFBemhMGHgNJBQbjhM4W9esctgB/xfKwRT
+	0GBFf1Fe2Lvao+DfMHT5p8E8Wmp0X0FDxdwiEUcivq7d19d+Hb17vN2YYy0mWdLxXluEE23iNR8
+	ZAAeiCuBGMCvg4EinuEEmjIfVXRflcuo/0vY+9lWQCFrVaSqkUz2q7Zt9yBcyCzHbHbTYff6WS5
+	1iV+vG37izidzHJqQJLF0dTAtqKfx+Kxx9cMfaIOr3TSZUKkaACLj9zVp+733R+DjXqqe/Djyka
+	zsW9AvO0NW4e0kKgBFW6+EDVVoqxg6BhGWLCN5P7lGkoL/CDr/mUEWuxMgTOUO2iGZYDyT9Kxhk
+	S/hJVzK/wLf8EGMoVjIzZ5SigOlLjDlsn9bA5P3J2/M+nTwtHZbITU3nNXxoGlQS3emjlI0Vd2u
+	Y6cVcgATPER8YnV+mbHKtwSGSD2WnPmMXB15Di7XoF4A3k4ZpBwiLCm0791uq9L/1ECS/U7L6TV
+	1rdW6UQoNHuWqC1jgLmmSuYnPDg7UeSZMxGjJB1xnGRFJfIbtspZE4N8x2u6J/E=
+X-Received: by 2002:a05:6000:4907:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4e924c51b39mr3517666f8f.9.1797336026269;
+        Tue, 15 Dec 2026 04:00:26 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaeaasm41227155e9.10.2026.12.15.04.00.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29684esm3439111f8f.56.2026.12.15.04.00.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:00:21 -0800 (PST)
+        Tue, 15 Dec 2026 04:00:25 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Subject: [PATCH 0/2] KVM: arm64: nv: Fix a race in stage-2 TLBIs
-Date: Tue, 15 Dec 2026 15:00:13 +0300
-Message-Id: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
+Date: Tue, 15 Dec 2026 15:00:14 +0300
+Subject: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MywrCMBBFf6XM2oFmJIr+ikjJY2JHSpRMLULpv
- 5vo1uW5nHtWUC7CCuduhcKLqDxyBbPrIIwu3xglVgbq6WCot6iESaYJiws8KOc4LIQhkjN7Ph2
- TtVCvz8JJ3t/s5fpjffk7h7m1muGdMvrichjb9LfaHNi2D4bSw06kAAAA
-X-Change-ID: 20261205-s2-fill-race_send_v2-cd2a13e97f55
+Message-Id: <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
+References: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
+In-Reply-To: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
  Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
  Steffen Eiden <seiden@linux.ibm.com>, 
@@ -113,23 +113,148 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-Pereq found a race in nested virt TLBI.  Fix the race and add a selftest.
+There is a race condition between a stage-2 TLBI from the guest
+hypervisor and a shadow stage-2 fault.  How these faults are supposed to
+work is that when we do an unmap we increment ->mmu_invalidate_seq,
+then on the fault side we try to fault some memory in, take the
+kvm->mmu_lock and check if the ->mmu_invalidate_seq is the same as when
+we started.
 
+This code had two bugs.  First, on the unmap side, KVM wasn't
+incrementing ->mmu_invalidate_seq when it unmaps the shadow stage-2 for a
+guest hypervisor's TLBI.  To fix that, do the increment in
+kvm_stage2_unmap_range().
+
+Then on the fault side, the snapshot of ->mmu_invalidate_seq needs to
+happen earlier.  It should be before the call to kvm_walk_nested_s2()
+because the walk reads the guest hypervisor's stage-2.  Move the snapshot
+earlier to kvm_handle_guest_abort() or __pre_fault_s2() and save it in
+the kvm_s2_fault_desc struct.
+
+The fault change affects normal KVM, but it's safe to do the snapshot
+earlier.  At worst, we do another retry.  The only thing we have to
+consider is the performance implications.  In normal usage it shouldn't
+make a difference.  I also benchmarked it on QEMU with about 2300 MMU
+notifier invalidations per second on another memslot, and faults were
+5% slower.
+
+Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
+Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-Dan Carpenter (2):
-      KVM: arm64: nv: Make a shadow stage-2 fault retry after a stage-2 TLBI
-      KVM: arm64: selftests: Race a stage-2 TLBI with a shadow stage-2 fault
+ arch/arm64/kvm/mmu.c | 38 +++++++++++++++++++++++++-------------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
- arch/arm64/kvm/mmu.c                               |  38 +-
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/arm64/nv_s2_fill_race_test.c     | 567 +++++++++++++++++++++
- 3 files changed, 593 insertions(+), 13 deletions(-)
----
-base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-change-id: 20261205-s2-fill-race_send_v2-cd2a13e97f55
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 099b9d04a217..9b593788c26e 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -406,6 +406,13 @@ void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 	WARN_ON(size & ~PAGE_MASK);
+ 
++	/*
++	 * A parallel shadow stage-2 fault may have walked the guest
++	 * hypervisor's stage-2 before it was changed: make it retry.
++	 */
++	if (kvm_is_nested_s2_mmu(kvm, mmu))
++		kvm->mmu_invalidate_seq++;
++
+ 	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
+ }
+ 
+@@ -1457,6 +1464,7 @@ struct kvm_s2_fault_desc {
+ 	unsigned long		hva;
+ 	unsigned long		esr;
+ 	struct kvm_s2_mmu	*mmu;
++	unsigned long		mmu_seq;
+ };
+ 
+ struct kvm_s2_fault_vma_info {
+@@ -1776,9 +1784,7 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 
+ 	VM_WARN_ON_ONCE(write_fault && exec_fault);
+ 
+-	s2vi.mmu_seq = kvm->mmu_invalidate_seq;
+-	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+-	smp_rmb();
++	s2vi.mmu_seq = s2fd->mmu_seq;
+ 
+ 	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, canonical_gfn, &s2vi.pfn, NULL);
+ 	if (ret) {
+@@ -1993,7 +1999,6 @@ static int kvm_s2_fault_get_vma_info(const struct kvm_s2_fault_desc *s2fd,
+ 				     struct kvm_s2_fault_vma_info *s2vi)
+ {
+ 	struct vm_area_struct *vma;
+-	struct kvm *kvm = s2fd->vcpu->kvm;
+ 
+ 	mmap_read_lock(current->mm);
+ 	vma = vma_lookup(current->mm, s2fd->hva);
+@@ -2018,15 +2023,7 @@ static int kvm_s2_fault_get_vma_info(const struct kvm_s2_fault_desc *s2fd,
+ 
+ 	s2vi->is_vma_cacheable = kvm_vma_is_cacheable(vma);
+ 
+-	/*
+-	 * Read mmu_invalidate_seq so that KVM can detect if the results of
+-	 * vma_lookup() or __kvm_faultin_pfn() become stale prior to
+-	 * acquiring kvm->mmu_lock.
+-	 *
+-	 * Rely on mmap_read_unlock() for an implicit smp_rmb(), which pairs
+-	 * with the smp_wmb() in kvm_mmu_invalidate_end().
+-	 */
+-	s2vi->mmu_seq = kvm->mmu_invalidate_seq;
++	s2vi->mmu_seq = s2fd->mmu_seq;
+ 	mmap_read_unlock(current->mm);
+ 
+ 	return 0;
+@@ -2418,6 +2415,7 @@ int kvm_handle_guest_sea(struct kvm_vcpu *vcpu)
+ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm_s2_trans nested_trans, *nested = NULL;
++	unsigned long mmu_seq;
+ 	unsigned long esr = kvm_vcpu_get_esr(vcpu);
+ 	struct kvm_s2_mmu *mmu = vcpu->arch.hw_mmu;
+ 	struct kvm *kvm = vcpu->kvm;
+@@ -2474,6 +2472,15 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 
+ 	idx = srcu_read_lock(&kvm->srcu);
+ 
++	/*
++	 * Snapshot mmu_invalidate_seq so that KVM can detect if anything it
++	 * looks up from here on becomes stale before it takes kvm->mmu_lock:
++	 * the guest hypervisor's stage-2, vma_lookup() and the pfn.
++	 */
++	mmu_seq = kvm->mmu_invalidate_seq;
++	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
++	smp_rmb();
++
+ 	/*
+ 	 * We may have faulted on a shadow stage 2 page table if we are
+ 	 * running a nested guest.  In this case, we have to resolve the L2
+@@ -2578,6 +2585,7 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 		.hva		= hva,
+ 		.esr		= esr,
+ 		.mmu		= mmu,
++		.mmu_seq	= mmu_seq,
+ 	};
+ 
+ 	ret = kvm->arch.vm_s2_ops->vm_mem_abort(&s2fd);
+@@ -3038,10 +3046,14 @@ static long __pre_fault_s2(struct kvm_s2_mmu *mmu, struct kvm_vcpu *vcpu,
+ 		.hva		= hva,
+ 		.esr		= PRE_FAULT_ESR(level),
+ 		.mmu		= mmu,
++		.mmu_seq	= vcpu->kvm->mmu_invalidate_seq,
+ 	};
+ 	struct kvm_s2_fault_result result = {};
+ 	long ret;
+ 
++	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
++	smp_rmb();
++
+ 	if (kvm_is_error_hva(hva))
+ 		return -EFAULT;
+ 
 
-Best regards,
---  
-Dan Carpenter <dan@pereq.eu>
+-- 
+2.53.0
 
