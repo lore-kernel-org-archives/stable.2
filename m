@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377285;
-	b=ZeOE4fcxq69m2vDXybcarb087h5ZeIX7UKgkukl3mneZIKqUxgoBIzOtGUe3Wpu8LWkQ
-	 14drwc3btnrpwsASNP9/a8ywmctNmhcM8PyXCitlG74Kd4RFuAlkDRdsVvr0eRqSby3aG
-	 gSMU+h1FefVpNC72BjkOSAw9HypHFP++ReEF4TeUKmrOFcdxJ1rjpo4tIInaFabE5aGkG
-	 5ymFIwl3ks0izBDrDFejQNt6Jz2Wx2f+gpI9hGxvYu3dqMqwLbydb906zw1Z45rWcPmNz
-	 EsGLcr8tbmNh8CCC6gZ44RGMA2pXzinGFe+eeOmd5qCUsO7Xh6yzZm1Glfq9rt4GRig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:
-	 In-Reply-To:References:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=z2F2NrLsPWhDwbYhGzzjlCfFqVERjDhsTTHyFCdSui0=;
-	b=seBq5bm0DLmckOgjW409mLVgsl14ypOOXZ2IDTSuJornAif43F9kk9wdXG9erTZUEmZN
-	 SV0J5/vXD9Uf8ZjO0j+h8bocmDxie0hBB4qYZDMGPNmCVtZ6yoOwXGGGlyhhVy+A9qUIZ
-	 hmmq5p/oRpP7e7/hzLmEMh9i0DyNZ9Mwdb/iQouXiYGySq09pBMf3jCLe4NP9ztk6vO+r
-	 rJtlV4Q718IpvYrBvGUJRASB5pte3NPOwxhJIxHU7OJS4sZXm7ODiSGRFk4UB6BmSuZR5
-	 SOC7FdKRqwWUNxu/9zHNxhEeygVC9t3ShhZu4iwSYOTV/e+It4Zw/l4YhY89mSOnsCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmqxfKp+;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797377457;
+	b=QrzhEfaI3E5/PYBs013kI4ruL4TgRGEq9Sty+0oSGYZiJEc7cGVpsSc5A9ytCBXru7+G
+	 h5ek9sQgngBwyRe2KvtBrf5dlS9pub6Qpd5XSCO44BgDr/00z+9wDgXd3l/qLsL5Mxk66
+	 4j44HQ/S12dyPdsZ4B2+4liCX0OdrN0Q4PXqJJVT3obofVJd8tAczSoim4cqvDY7E06tl
+	 o5WxYUy1fZC1p6muovvqNSZ22jRzJHi0r4XF0im1EF6UWhYPj/lM0WJTwF7VurRk/ESMI
+	 l6BoTO0KCr28qlZ6XOdU0GRgE3beDvSfFnb7lZSEEDPQJdFmLSMiGGcJVvEZFrbYQrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377457;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jPKBpMlRZkwfLHDGjqu2H2z0NfJbecQZRQ5c6DtjCO4=;
+	b=0tzdeK1ztehjbag8HPCx1fMBOKXUw9jNtIS5UqdScUGCX3vuqeNYadBseh2KeDXTWJid
+	 8ov+DvKCjhmmTLGcTNDFUksZbgpF5F/d8Nchw4Nc4YPEO8MtIIBmmBg+ROHEcPWNI0fIT
+	 t9qk6gpRspQDuIU5NIKJN1bIncsoyNfnnUQOoumMm4rLOL9AHLPf59pH/SxHIuvIWe0U1
+	 Fm1QaEBIo8SOGqMC5de/Jz2JZxkPPfeWFqOcaXECA9vNel72ej+Ty6HvHxLF9Uvi9wnN4
+	 dwvy9ulUGXxJ5nbTcZnFLanNXjV6H+XChgqN7XGgF49GP6F/V/WSIbYXCNR8bQchYHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dE14wfgs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B433606A31F;
+	Tue, 15 Dec 2026 23:30:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dE14wfgs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797377457;
+	b=TrNu6Iyeb+HnooyvVyLclTyo9PCBqjRYNM1rBv/GXkU6o5fvc51uo8AgvS9Go7zcajKc
+	 05Z8vOl6YPQ2gstvbBZ5Hu7vMB+/g9tjoSXj3wyTXtTXzLAoDIRo3uPgp70qZ4eddug8z
+	 unPOKx1Cftk0knkcsfv+2Lp/NeIpo2Yr8c8moysQgXnkvBgZ8Y5689xFIoM6AhEC1qxwc
+	 3s7uT65CAZ+D1purasTmh+vQU/RhKwpvRZYeN3/My76d1rY6/Vy+nNTFeS1FZ8mKn43ko
+	 ytvJObutNIGw2kihn16yC3HRaqIdEIscsPi10HsPn021dpSr2rjLOYzQVNuXY4GY32w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797377457;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jPKBpMlRZkwfLHDGjqu2H2z0NfJbecQZRQ5c6DtjCO4=;
+	b=TpLPZNUeNLo2VZNilibwxkirnEdSC47Ag3F5wUF38JtjHVlgvh90SXw6qJlLdVyw8HOG
+	 OW30fseUSqb3ebSls+1Njko+Ec3PuaU9fEbrOxtb55af7n4mTWMfgQyi37xbt1T2XVuJ3
+	 BcSMBRNBsQDfTmwNzSFrEQSWp2mo4831xOhtsrqwyrgWUF1Ed4rwr0qdfNN2Qpd5NYzvV
+	 SlKupcLcPv4DrevmRbcnTP8ADnByO09ig7zHv2RQVNQrfCfrVp/azMc7Dbl0C0Mt9PcUT
+	 MYibbCfNVUcHxz76bAf6pmq4+3De6kZCPGvdLOk57TqzYmyG14J7j+746XaK9hs0gRw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C27C606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C27C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmqxfKp+
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so3289078eec.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:28:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377284; x=1797982084; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:to:from:sender:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z2F2NrLsPWhDwbYhGzzjlCfFqVERjDhsTTHyFCdSui0=;
-        b=mmqxfKp+4J5VHmt+/p0MJpSqKUTg6sv+oKBCbhmmJMSsWaxVHQYtl8V/EJQy94QK78
-         RKDu2Dr1nOEp6VoPiayMxWabhW859uK7LiwrFF+4Qg71u85AaDR/rcxIea3dXR4vt+bR
-         S5hm1LfyytFppsjUTK4qrDMTKZVr7nomHK4qvxzAz7PipsOv6/mCTC2b0UMfQr8SUn73
-         faMBFWHHnebZ9E6V5Wv06ZsiSTwxAefqe2QVjTMTbynbqSmGamUIO955sUsbnVdPGiA0
-         Pg9UZEspN0gMoGHlrkpW2eL5L3+p29+SzKbce1xZ6Svk282ZphkzbUy8BvIvWyZPxCD1
-         2YZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377284; x=1797982084;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z2F2NrLsPWhDwbYhGzzjlCfFqVERjDhsTTHyFCdSui0=;
-        b=BeGJwYNvoV/YGGzzoGK4QQCofKbLHjO4voHYsrJE4tSlfliwelbFVQBE7tmSb1kYIg
-         Olv2q4dItwwt91UnNPOYthbKqFKbpJeP2GLIWps2rH/Jv5k7/FaYAv5FEC3sqWRJ4Qmw
-         WDeB4eWY5RCvnwO5+kxTHeCsp/jqDSRZIZiQ/WWQ5lgSYt/HOHXisFZSEBm0BDPcPP2z
-         BJn7Udp/YjZal61aCu9zO91ceBuAvtNxGLiaZGSVFaW+VydNsS1TGnTd1PLYbaIeV2qo
-         ssr+cQkaf56FMnWkj66hDFfRbRv6lx0/BYl/0j1alFA4mSXMLIvGei5hZoOH8OsVk6Us
-         nPvA==
-X-Gm-Message-State: AB4q+uEr03DgE+o0krhVXb59I1yWVviRkYIPrXaCHMwdLC4To5ote44o
-	qxSv8qtKL2wHwWQ6PRKi3K17vvP2BCgU8jp70Qhk6ZW4DNS4MuOo+PJP/ybUjJmD834=
-X-Gm-Gg: AZFdTZd9bCk98wHZ7Zk+kxRZUtCAdWATTZe7RHE2TnYbDkBvhzWK/p/Q0wI99w/Llsj
-	A1AAUNDkFwWsf3hNwXJjtIgG5MGz1E/a+8miehYoAHCemgJoggKmbHb9a9TOnNPebrQbho6vp+T
-	6lg4yF720D+GlFYsMtPmNTI40ab07knnfpm8fW+cgIJLVP8TsTufQxvxus/RlWOfRXIos9lw6tU
-	YshNPXqU9LX5eGm2KsXtyOcFWaOeGE5sCSGKa60xTWOIqVMuqSvTyhlHwcbm8OUeaP+j7DWF5kD
-	sFVXC2d6YyBu7g8ZiXsotd0DHD2ao1MpcBw7gP8E7WXAs5kLwIxyuMaTrdtvbs3zLdyAEN9L4im
-	8Iho6Jf0LwaVfFUcg1NzsNM1lIbl5t0FRf2MsVBtkhTODUvAeVTSXrK1HJG5mIY/OEOn1bQ4tWv
-	imntTtAUZA8ePBuZa/XsdBXvOMJBq2xEYMojevZAkeUbSvPWq75JYSBr7sEhsWAXTp+YUCVK/3Y
-	1sJw9dfYt8cqTbb6CzOdwaqys80M9yGZk3gBMksTzvjInsLNaaU1HVTtlzRKralB4+nnwqHPjnC
-	NyMXsDeujB4mJ6Hgb+BOxWVfaCWePciAKdiK2DabZCXUFLtTchfvXG/SKEs/zb7fOhjCsDgAxQ5
-	oUY3Wk3pdpoPtRaVzOw==
-X-Received: by 2002:a05:693c:88da:10b0:36a:1709:458 with SMTP id 5a478bee46e88-38a577d65d8mr173686eec.27.1797377284049;
-        Tue, 15 Dec 2026 15:28:04 -0800 (PST)
-Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm7317661eec.28.2026.12.15.15.28.03
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:28:03 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: stable@vger.kernel.org
-In-Reply-To: <2026121501-tannery-paragraph-d7e3@gregkh>
-References: <2026121501-tannery-paragraph-d7e3@gregkh>
-Subject: [PATCH 6.1.y] scsi: target: core: Compare all six ISID bytes when identifying a nexus
-Date: Tue, 15 Dec 2026 20:22:29 -0300
-Message-ID: <46d70063-f82f-41c7-8e65-957c2c80f5c7@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 424EC1F00936;
+	Tue, 15 Dec 2026 23:30:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377456;
+	bh=jPKBpMlRZkwfLHDGjqu2H2z0NfJbecQZRQ5c6DtjCO4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dE14wfgseTP/1i2lvVxRDGEviQwx5KGW9liQhhubDYxcDubUNwy1pi/mu9e5abhpB
+	 TzOC3tUWSb8JGB7hC7tMYsmm2/E3U8aqqv9IxThi4ZOFiPYeU6UWqP5LIqAJCJjYMF
+	 fxL6pdNoPOYAXuXYKXILPVZx6SjvzK2j1Q1LAEUcpB8fhFA1+q844Dxer2RQwilZZy
+	 e9jKjd8yBUeukc0KikULriI3z+YKmUOkt46roVRQeT3cXsNKhcG0rCySMP+l0rdQHp
+	 wICphG21qKELU9V8bxRpDj7i1B96np96DKq4w5dXxAiMgeVnG0d8NdmmgDuwMAiFRY
+	 h+QpWo2/VJ8oA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 99B83543CB;
+	Tue, 15 Dec 2026 23:30:55 +0000 (UTC)
+From: Colton Pawielski via B4 Relay <devnull+colton.pawielski.gmail.com@kernel.org>
+Subject: [PATCH 0/6] sh: fpu: Fix SH-4 FPU error emulation
+Date: Tue, 15 Dec 2026 23:30:55 +0000
+Message-Id: <20261215-upstream-sh-fpu-emu-v1-0-1700e70bfe12@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,212 +83,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAK/NIWsC/x3MQQ5AMBBG4avIrE3SVpC4ilg0/JgFmo6KRNxdY
+ /kt3ntIEQVKXfFQxCUqx55hy4LG1e8LWKZscsY11tmaU9Azwm+sK88hMbbElWkN4NsGVU25DBG
+ z3P+1H973AxAUbixlAAAA
+X-Change-ID: 20261215-upstream-sh-fpu-emu-3070eea76e35
+To: linux-sh@vger.kernel.org
+Cc: Yoshinori Sato <ysato@users.sourceforge.jp>, 
+ Rich Felker <dalias@libc.org>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+ Colton Pawielski <colton.pawielski@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797377455; l=5967;
+ i=colton.pawielski@gmail.com; s=20261021; h=from:subject:message-id;
+ bh=RAlnYnnWj1nSJ9xBc1auYgUKVUECnT0wrTOAYswJbjM=;
+ b=PBh2Gr2PryFIK1nUWaFHPkg6gm7hpoUDFElTdB6E3Lc563aoWhlAi6+hFCEv4ro2J03KxTxIO
+ 4fSeFggx4iyCGwKeUabXvBkAl6TnGIUBWhMNC3PncrHXNcaeCMov7kl
+X-Developer-Key: i=colton.pawielski@gmail.com; a=ed25519;
+ pk=QFoKkkRiV70QY509+evUr/DtmgPqjU3fLV0TaScMuE4=
+X-Endpoint-Received: by B4 Relay for colton.pawielski@gmail.com/20261021
+ with auth_id=1266
+X-Original-From: Colton Pawielski <colton.pawielski@gmail.com>
+Reply-To: colton.pawielski@gmail.com
 
-lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
-iSCSI TransportIDs carry the same digits. __transport_register_session(),
-__core_scsi3_do_alloc_registration() and
-core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
-pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
-characters, i.e. the first four ISID bytes.
+With FPSCR.DN = 0, as glibc runs the FPU, an SH-4 FPU instruction with
+a subnormal operand raises the FPU error exception, and
+ieee_fpe_handler() emulates the instruction. This series fixes what
+goes wrong there:
 
-open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
-the last two bytes, so every session of one initiator gets the same binary
-ISID. target_scsi2_reservation_check() and
-target_scsi3_pr_reservation_check() then treat any session of the
-reservation holder's initiator as the holder:
+1. fcnvds DRm,FPUL decodes DRm with a 3-bit mask, so for DR8..DR14 the
+   handler looks at DR0..DR6. Depending on what that register holds,
+   the task gets SIGFPE, or FPUL and the flags come out wrong.
 
- - after RESERVE(6) on one session, another session of the same
-   initiator can still write;
+2. fmul of a subnormal and an infinity raises overflow and inexact,
+   and would return the largest finite number in round-to-zero mode
+   once patch 3 is applied, instead of an exact infinity.
 
- - with a Write Exclusive persistent reservation, another session that
-   is not registered, or registered but not the holder, can still write.
+3. The emulation reads the rounding mode from FPSCR bits 21:20 (FR and
+   SZ) instead of RM in bits 1:0, so it always rounds to nearest. In
+   round-to-zero mode, inexact emulated results are often one ulp too
+   large.
 
-Reproduced with two open-iscsi sessions (ifaces default and if2) to a
-ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
-test sent from the second session completed with GOOD, under RESERVE(6) and
-under each persistent reservation type, whether or not that session was
-registered.
+4. The handler clears the sticky FPSCR flags after emulating, losing
+   every exception raised earlier.
 
-Convert all six bytes. Text that is not exactly twelve hex digits keeps the
-old conversion of its first eight characters, now copied into a zeroed
-buffer so that a shorter string, such as an initiator_sid written to
-res_aptpl_metadata, is not read past its end.
+5. The check for enabled exceptions compares the enable bits with the
+   wrong cause bits, so an exception raised by the emulation never
+   delivers SIGFPE, even when the task enabled its trap.
 
-An all-zero ISID now converts to 0, which
-target_scsi2_reservation_reserve() took to mean "no ISID". Set
-DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
-Also update the TransportID parser comment that referred to the
-get_unaligned_be64() read.
+6. fsqrt is not emulated at all, so fsqrt of a subnormal kills the
+   task with SIGFPE, in single and double precision.
 
-With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
-isid_mismatch for the holder initiator's other sessions, and
-core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
-DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
-initiator share, so it cannot tell them apart. A session that registered
-its own key would then get RESERVATION CONFLICT for writes under a
-Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
-RELEASE. Look up that session's own registration with
-core_scsi3_locate_pr_reg() instead.
+None of this shows up under QEMU: its SH-4 model never raises the FPU
+error exception and computes subnormal results directly, so this code
+only runs on real hardware. That also makes QEMU a useful reference:
+for every case below that the FPU handles itself (no emulation), the
+hardware and QEMU agree.
 
-With this patch, TEST UNIT READY and WRITE(10) from the second session
-under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
-WRITE(10) from the second session conflicts whether or not it is
-registered, and READ(10) is allowed. Under the Registrants Only and All
-Registrants types, WRITE(10) from the second session conflicts until it
-registers, as does READ(10) under the Exclusive Access types; once
-registered it has access and can PREEMPT the holder.
+Patches 1-5 are fixes for stable; patch 6 adds emulation that never
+existed. Single-precision fmac with a subnormal operand is not emulated
+either and still raises SIGFPE; this series does not address it. The
+emulation also leaves the FPU error cause bit set in FPSCR after an
+emulated instruction; that is unchanged.
 
-Initiators that relied on the old behaviour, reserving through one session
-and writing through another without registering it, will now see
-RESERVATION CONFLICT, as SPC requires.
+Testing, on an SH7751R (I-O DATA LANDISK) with v7.4-rc6+
+(e1a93c191830) plus this series:
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+- The reproducers below raise SIGFPE before the series and give the
+  expected results after it.
+- fcnvds of a subnormal from each of DR0..DR14 gives +0.0 in FPUL with
+  the inexact and underflow flags set.
+- fsqrt was compared bit for bit with the hardware fsqrt of the same
+  operand scaled exactly into the normal range, for all 2^23-1 single
+  precision subnormals and 1,000,000 random double precision
+  subnormals: no mismatches.
+- The same static binaries were run on the board and under qemu-sh4
+  (QEMU 10.0.13), and the results, IEEE flags and signals compared:
+  - 2000 random subnormal operands each of fadd, fsub, fmul, fdiv
+    (single and double), fcnvds, fcnvsd and fsqrt, in both rounding
+    modes: 56000 cases, no mismatches (5814 before patch 3);
+  - fadd, fsub, fmul and fdiv of subnormals with 0, -0, +-inf, NaNs,
+    the largest and smallest normals and other subnormals, both
+    orders, both rounding modes, with the flags clear and all set
+    beforehand: 5120 cases, no mismatches (2280 before the series).
+- With feenableexcept(), emulated instructions raising inexact,
+  underflow, overflow, invalid and divide-by-zero deliver SIGFPE (the
+  first three did not before patch 5), and one raising no enabled
+  exception does not.
+- An emulated fsqrt or fcnvds in the delay slot of bra, bsr, jmp, jsr,
+  rts, braf, bsrf, bt/s and bf/s (taken and not taken) gives the right
+  result and continues at the right place.
 
-(cherry picked from commit fb8fd1da808feef6af8686986fedcfe45c693dc8)
-[ Ciro: drop the <linux/hex.h> include; this tree has no such header and declares hex2bin() in <linux/kernel.h> ]
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+The bugs were reproduced and the fixes written with the help of an AI
+coding assistant (Claude). I have reviewed the changes, and the testing
+above was run on the hardware.
+
+fcnvds reproducer (gcc -O2), "./a.out 0 3ff0000000000000":
+before: Floating point exception
+after:  other in dr0=3ff0000000000000: ok 0 fpscr 000a300c
+
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <string.h>
+  static unsigned fpscr(void) { unsigned v; __asm__ volatile("sts fpscr, %0" : "=r"(v)); return v; }
+  static double mk(unsigned long long b) { double d; memcpy(&d, &b, 8); return d; }
+  int main(int argc, char** argv) {
+    double sub = mk(1), other = mk(strtoull(argv[2], 0, 16));
+    float f;
+    int k = atoi(argv[1]);
+    register double r8 __asm__("dr8") = sub;
+    if (k == 0) { register double o __asm__("dr0") = other; __asm__ volatile("fcnvds dr8, fpul\n\tfsts fpul, %0" : "=f"(f) : "d"(r8), "d"(o) : "fpul"); }
+    if (k == 2) { register double o __asm__("dr2") = other; __asm__ volatile("fcnvds dr8, fpul\n\tfsts fpul, %0" : "=f"(f) : "d"(r8), "d"(o) : "fpul"); }
+    printf("other in dr%d=%s: ok %g fpscr %08x\n", k, argv[2], f, fpscr());
+    return 0;
+  }
+
+fsqrt reproducer (gcc -O2):
+before: Floating point exception
+after:  fsqrt ok 2.22276e-162
+
+  #include <stdio.h>
+  #include <string.h>
+  int main(void) {
+    volatile double d; unsigned long long b = 1; memcpy((void*)&d, &b, 8);
+    double x = d, r;
+    __asm__ volatile("fsqrt %0" : "=d"(r) : "0"(x));   /* PR=1: fsqrt DRn */
+    printf("fsqrt ok %g\n", r);
+    return 0;
+  }
+
+Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
 ---
- drivers/target/target_core_fabric_lib.c |  9 ++---
- drivers/target/target_core_pr.c         | 45 ++++++++++++++++++++++---
- drivers/target/target_core_pr.h         |  1 +
- drivers/target/target_core_transport.c  |  2 +-
- 4 files changed, 48 insertions(+), 9 deletions(-)
+Colton Pawielski (6):
+      sh: fpu: Decode the source register of fcnvds correctly
+      sh: fpu: Return an exact infinity from float32_mul() and float64_mul()
+      sh: fpu: Take the rounding mode from FPSCR.RM
+      sh: fpu: Keep the sticky FPSCR flags across an emulated instruction
+      sh: fpu: Signal enabled exceptions raised by an emulated instruction
+      sh: fpu: Emulate fsqrt with a subnormal operand
 
-diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
-index be92cd880..928365830 100644
---- a/drivers/target/target_core_fabric_lib.c
-+++ b/drivers/target/target_core_fabric_lib.c
-@@ -371,10 +371,11 @@ static bool iscsi_parse_pr_out_transport_id(
- 			return false;
- 		}
- 		/*
--		 * The registration code reads the ISID as a C string,
--		 * and its first 8 bytes with get_unaligned_be64(), so
--		 * require 8 bytes after the separator and a NUL inside
--		 * the rest of the descriptor.
-+		 * The registration code reads the ISID as a C string, so
-+		 * require a NUL inside the rest of the descriptor.  Keep the
-+		 * existing minimum of 8 bytes after the separator: a valid
-+		 * ISID is twelve hex digits, and target_isid_to_bin() falls
-+		 * back to the first eight characters of anything else.
- 		 */
- 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
- 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 2a201841a..3a33ffb80 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -29,6 +29,28 @@
- #include "target_core_pr.h"
- #include "target_core_ua.h"
- 
-+/*
-+ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
-+ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
-+ * bytes: reading the first eight digits as a big-endian u64 keeps only the
-+ * first four ISID bytes, so two sessions of one initiator that differ only
-+ * in the qualifier, the usual case, would compare equal.  Text in any other
-+ * format keeps the old conversion of its first eight characters, without
-+ * reading past the end of a shorter string.
-+ */
-+u64 target_isid_to_bin(const char *isid)
-+{
-+	u8 bin[6];
-+	char raw[8] = {};
-+
-+	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
-+	    !hex2bin(bin, isid, sizeof(bin)))
-+		return get_unaligned_be48(bin);
-+
-+	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
-+	return get_unaligned_be64(raw);
-+}
-+
- /*
-  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
-  */
-@@ -284,7 +306,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
- 
- 	dev->reservation_holder = sess;
- 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
--	if (sess->sess_bin_isid != 0) {
-+	/*
-+	 * An all-zero ISID converts to 0, so test whether the fabric has
-+	 * ISIDs rather than the value.
-+	 */
-+	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
- 		dev->dev_res_bin_isid = sess->sess_bin_isid;
- 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
- 	}
-@@ -322,7 +348,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
- 			 * RESERVATION CONFLICT on some CDBs */
- 
- 	if (isid_mismatch) {
--		registered_nexus = 0;
-+		struct t10_pr_registration *pr_reg;
-+
-+		/*
-+		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
-+		 * is shared by all of its sessions, so look for a registration
-+		 * made through this one.
-+		 */
-+		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-+		if (pr_reg) {
-+			registered_nexus = 1;
-+			core_scsi3_put_pr_reg(pr_reg);
-+		}
- 	} else {
- 		struct se_dev_entry *se_deve;
- 
-@@ -672,7 +709,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	 * save it to the registration now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-@@ -864,7 +901,7 @@ int core_scsi3_alloc_aptpl_registration(
- 	 * SCSI Initiator Port, restore it now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
-index b793c9963..4debfe4be 100644
---- a/drivers/target/target_core_pr.h
-+++ b/drivers/target/target_core_pr.h
-@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
- 					     struct se_node_acl *);
- extern void core_scsi3_free_all_registrations(struct se_device *);
- extern unsigned char *core_scsi3_pr_dump_type(int);
-+u64 target_isid_to_bin(const char *isid);
- 
- extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
- extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index f4e3ba173..9d2ca43de 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -419,7 +419,7 @@ void __transport_register_session(
- 			memset(&buf[0], 0, PR_REG_ISID_LEN);
- 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
- 					&buf[0], PR_REG_ISID_LEN);
--			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
-+			se_sess->sess_bin_isid = target_isid_to_bin(buf);
- 		}
- 
- 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
+ arch/sh/include/cpu-sh4/cpu/fpu.h  |   2 +-
+ arch/sh/kernel/cpu/sh4/fpu.c       |  46 ++++++++--
+ arch/sh/kernel/cpu/sh4/softfloat.c | 169 ++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 205 insertions(+), 12 deletions(-)
+---
+base-commit: e1a93c1918306748a44cba93fdb3acc0cbfc2c68
+change-id: 20261215-upstream-sh-fpu-emu-3070eea76e35
+
+Best regards,
 -- 
-2.47.3
+Colton Pawielski <colton.pawielski@gmail.com>
+
 
