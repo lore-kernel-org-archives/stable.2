@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321644;
-	b=eVR7WbrIWFoFNX3ERrT+YermDVOzwkNR5D5ibhrO5S0p2STpGz9MgGsXEYqgJmWYspo+
-	 S0GmVRoEmPCpeD9El+0RG/i/goRYsgWurb12pvQkdo5JJTAgarhijyLW1fU1B7gzZHWV8
-	 niPfnebJSxAvbV7jV1KEkh9DaRQcnBrXhIn6qW5Guu49vdFXBdr2Bdlz6yHg+F9i6N1ZF
-	 lMC2Vt2FcuHAjU6kpg1EYuPBzPML+ulcXj9evQJMLp3Q+qYbeDLj5mBKaq9Jy97iIQGCl
-	 0uaOG3dtWTSvRKOSq4JcTk6IOyA8ciOIiWVrw07nYZeOHGfX7yzCV6KIvkOV6lKdprA==
+	t=1797321647;
+	b=IAhUSC+VeA9MLko5WyUhWOV77U+/q62xU3KcvKBjzqxbr3f+NJfYR4is3rclEYr6s3v9
+	 AR6+06Hwmq+bsjw/u4IFZGDLrIFvooUQDGwqGmlYhjBAi00mSbV1ebTDh8VZirKt9kEaj
+	 yVadwHecDHRDN9oW1b3juHXrq3nNWeIVK5+Z73bDjkOGiuuUwiFS8mP+9Xu0/cj7gh6Yx
+	 dy/Ksn1fwHSreDsILZh4rhv6vtz0VARysXAof8KBPxLdILiHkc2pNuOZDex9VmF8IZx/I
+	 +drtte5hvD8ENsLsEMIqSnFTr5GJznCGEBPZgdXTElRbsILVLIn1d5n1yhOlSCX+16w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
-	b=INSnf5i2M0jyWnwataPEz7Dl0haasRoUOJW+D5bYlhc9TnI+Ml8XatQxnUqtxZ980BYd
-	 3S8VAiGdXp7QXxqs1imq9zLh469AA3JUeCWq3c9Pi+/vcfwhR/2FJ6VJUtRy4mFc40aM7
-	 EVZ6czRjNMX6Q30tMXwMI4EjIr9AhCT08k+KjCdE2sl+z0K99woJH4rBXPYhrQenyQj7s
-	 0bKneshBv5j1Qo/0O4ZpZnly3G2TCnSiPOAYBxxQj+GG2nb7fUooALerB4cyfLKL9rC3A
-	 WOz6fVQcfyGm8mVEWFB3Nl4/hK6zjLaYLJT/ybAfcRwbWQI0J/EToHUmm+h7e6Rl+/Q==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=zA/83JT1LSgQqMK6uPSQkr83mrZXzr0n/5xGsd+G/EY=;
+	b=DykyeadKWfdYlZSObknNvJ60eVaMYMNiCVMhyXyNRQja3oPTglKM0+TNnqYkpyZHmCTj
+	 9iLM3HtM2DD6idpmI0b6k8epLmIsiB4jhgqRBJXFp6HJ9bEoNHrph30JD1+7Ul2o03Npl
+	 /k90E/ZzSH76aARYJSECMEHf+P7oam3JX7IQecBaAxITqeOHDlO4QuwZ8oX561QBBGgvE
+	 GwVYb/WSJPE3gc8/u4ZbwBAMdHEMNWwhmPYKn5GbengWmvwpbMt4eMWCZmiIxVS7AS+0+
+	 UaXc3EdPhpN21v6IqSAdW+i5eh2d8gvQaJ57cum5TfyoDovnEyaOYTVYs23zLrGU89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi;
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZ5a72di;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FB3606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:00:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FB3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ABB606A68C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ABB606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b45386310so316976eaf.3
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 00:00:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZ5a72di
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70059e4dab6so250789eaf.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 00:00:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797321643; x=1797926443; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
-        b=zehajRsiB+j5ri6JSN9oaVTQIzRxbw7BHEvtdAJJbXmS4QoI6UQFICV+XjKy3DFsKS
-         a8pz8ju14mtBJ8qwmu5NrJBmh8quHcxrhikML/e3q2JNFgSAcuzbvcI07KVouTVtOiPn
-         Hg5Rbu6FZPII4p2C4XeiLb06+W2z/zQ5okEzc5zyml4ObXt4V03pVuED1zTkvckBlxLy
-         tYsw+h5KoAOFcJtU9gCgfC2YeEyOu2orui//Kymf5EdN2iebHNQazywh7dWCPurkcNyV
-         8iQ/Hx8mus4hFdxR7U6qnC/fD+XrdsecKFy0zXFi6hF8sZTO/N2xACsGUE+I9//PJw2I
-         dl1A==
+        d=gmail.com; s=20260707; t=1797321646; x=1797926446; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zA/83JT1LSgQqMK6uPSQkr83mrZXzr0n/5xGsd+G/EY=;
+        b=XZ5a72dihYOmFGPw5ARNiq1Ux/VO09zxFgeHSmGFgc2ji/GgKKUyt4kLOFIj3YggdL
+         8FwSdd3AAVBKk79MWvEJxEC2TP2QRzMicNSZYUGYprHR2uFVfEjsLJGklv/Bt9hc1L+Q
+         +Ffvy6bu9TJZgaBzX2Z6Y/6ah3iDQrfP8Bo3eQosH7mcGlsqhDlKUS2QmhWV8j2u85e0
+         KUjzZxjem/yJXcqvkZB19QvMVGeE7AE7g6UNtULEg0LelyBU9lWvTTvrTjuVjzb7tnQr
+         4OH86tXfOpj8aE1FBvsQZZZEPGtZq8IeNUoMNZypMPhy2zAtZA8peSMpVGuTbqnEQXL6
+         gExQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797321643; x=1797926443;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
-        b=mzU83YxdbJtzzZf5MKqlLYdEjx/DoYW1FDG9wIKlRh/h3Wb+SjBcmEvX7BUEktbyHp
-         8g4fBE6EjUiVGEkT7ju+rfjPfuMGtTcZzhSAPI9YbPCoeUJJBrqlFrGjklDrHHn+x76f
-         +Pzlk3t93ugUH8BaNf475AFOH32BY5M/BDOFNa2Gv5n/Er/WRUgwmcgF8QPBoilYBHcZ
-         3fh9OeteuTM1802LxPdYCDi4Ju4UjSftO21extyM4g+dLrhPrIWO9pb4vNhD4zQHg0ks
-         tzi4wBvMaFD8K3syYtJVoz6VYvfriwDIH0B6IuFrifPC0CQyM4EJkxFI4U2xDMnV1SkM
-         61Xw==
-X-Forwarded-Encrypted: i=1; AL+hErFQfc44ZlunquOB+z7DGbgVDF3yiPhFfHU2pG9b5YQHK5+o6gTIW8rlKpVQp9bQQTmd0hY1PKA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//NCKicxuwVBQjp33lmH51ClziwaoGGS8BI4D5wHHuBjX4OzoZ
-	26F6q7smpL+BkhJo+ZAlHmFSrkGjA82L9i0/bdM+ZlYiTNp3aIC4KMwJ
-X-Gm-Gg: AZFdTZc4fJoTtUxAcq4+CvvisSvF/T/psCRlaO+g/k6DFjZHP3v/ACCI+obQO5lVsts
-	lKZLQLB1MjCdrhK+lRVQ0IJoiYYgdliCZtVV5xN8GJYEI/DtbyM/TvbtwcgD+8qUEuuz4hAlnUM
-	3aIZ02cpMrfYjBsiaDZK07CSi11+r41oofABh7seRRbMLl68d2K+RxJC+NqA6sg5kX/MOpQ75cT
-	d2QSHD7dCGQ8rn1YeuU9q2nPl9hfmTSfoT9CORhx+y8tuJNdseiHK2jp2kEwldnWcCblj3xA++B
-	dwgBX8hAJGQK/k1D4gu8QLrVla4jkZMDEILpD6iLUf5hmF9174M7cT1kiVwM5JJBCYiLYr7pS3x
-	7PHdB2kVtXUd075Q7sH2ljEBum+3BwbUXCMmpGOHtDtWr0aECui3xGW8aKr7uYj4AQ8nMMLJZUb
-	Di2tNNGx2bvrXd99v9Am72F0bIvydbT3VSrOgke+UCyIqk8pEdm1BRfYxBezUGRP/R9v+0udX7X
-	62YAWAx7Yi3XrplSfiHIq4whYW6S5VgoNlZM40U5zMkuis2QYkyZJmk4I4c0atwekgMxdSl2HIT
-	aKSIx0O7EuBjyDlheLsRDc5b110/KbwdsfGJRf9F7GwgnUUYFyGJjU1NKx2w21Y44NQS5BRILvg
-	uYHb/DtV9qodNPrdChoeUxtHBQn1E1OY7L9SP4mLvITzJLk0AS8TaZ9J3w2bBO1pGe/kqKvFQyV
-	Irz5kHr8YjKmrGhyRpItIMSiySB2RzEDsUpZt2fii+ezgo5m9ek2dg6X2fo6lFI+TYDzK2m6cMA
-	Utf
-X-Received: by 2002:a05:6820:e007:b0:71b:911c:9d6c with SMTP id 006d021491bc7-71c623939d9mr6294220eaf.26.1797321642661;
-        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797321646; x=1797926446;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zA/83JT1LSgQqMK6uPSQkr83mrZXzr0n/5xGsd+G/EY=;
+        b=aQO5oXUbfkMWPC+kcpRjl11jZ4CJssC3hQ2Tc8Bo17c6vNUM5JgmUkXHohQ0ZBccfj
+         c5iypBdaiOSKPKxknN6gI7yW1z8fYblK5vwDqgrbzbEJraJ3TCzcL/jjApePbHgFccnZ
+         1D9XB8h3KralS34QdifLMmTBeCXVsjGsP395vuANy6j39OYXzW7N4Y/Wl5TCnGs+Vcnl
+         K68z2sfDbTlYIzM6wkfRhGk5W/9C0y1TnbdtBjoEatKK2E8yzxSDm1Au8oui/soqomPM
+         hNwgJmjZMqTP3ZDXrRRQtXfDZ6yHUSGTwnECQ+5mww0gYm3kKoHgCLg0nZ4h2jwrMw5R
+         NKjA==
+X-Forwarded-Encrypted: i=1; AL+hErG7Gd+69purpmXFlOHVSXJ7euDEOP20MzCJrOdni6ctJwiPKXmwc/2FAjY2P21WKktI4bprIw0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GXG+WosxkZKc54h3YQsD4iV54GoO2pvbP6AKNjJHw46F7Nf4T
+	QkbIMBlPNxGQVFHcCS9z75fwE5VNgLjwzABePqIS4/lkkVVfsHdVYtuj
+X-Gm-Gg: AZFdTZeCkCZyxewn+BbIwBsQXb1kSYpOp5NxlLPF34Z3c33dVQwkj0+7vJcKUkbpCxF
+	QO52K+2bxBh7+weDi9Fu7ZEg9GoxKfCKmAEls1OWpSwbAhSKllvtBnCeH9xYw8ylNoLUM93I+ET
+	fqQJAEkfx3qJoXfcjeRZ5t9vd7OAXxzVoj6Kbe/4QFFFuuipn0yrQnP4vOv5xY1krSmFOc6tBEA
+	6OWsSj+JpDxJ//gwKutPgzsMCoGRdptycxYofYA+CHQOubw4zGcz+PCJFlTOhtOaMVBA7CNNSM+
+	FlrogLZU+w1gj858Qo2zq/1Kx0YU/PSraTBzu+2RQMl5Tt0pfYEkzwOZPsTKNgQeFf2aV+4W1KE
+	M4lM3fCk60jd3oBxyC8WD9ac68EYSvk2+rIDZeLb8rGQjhmAiq+NI+ikTH88QQYm8iHztcSNaFJ
+	xIx0Ic9YwePg0nycyqVGELbLM+vk0OJRjrK9rKIiNm7eJAKVSQmS0L5RN5gNTsH8u4cOHpWNxXM
+	ty1bNjkXy23DI5JhG/gHnbMYUNCYS0YXOmjjfqCCSpP+GLS2tLF2TglU0lxS2VrbEXyk2lDOJth
+	5fZXz+AhuoS/3o+7NriFsxIHY3nAMvsZRluLrRhgvaT1E9fLzse+AoBw2jszUu/vX2D0G5grEiO
+	B2VymLoPccMPDGfJ2zPwb509bSOpJxPlzpzHf34fs5JE+XrNRKllqLoVSlGfw3zuVEWj1vMq7XF
+	M+J2R60cioieQrHDf3vrZ14RJLNSb5U+NlZrDvwsgXAZ+6hzeSH21Q+mTZyEN906UkFQYaY4NXj
+	LtR
+X-Received: by 2002:a05:6820:1391:b0:71a:cdb1:2f9 with SMTP id 006d021491bc7-71dfa1f0182mr1043803eaf.67.1797321646388;
+        Tue, 15 Dec 2026 00:00:46 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2d0271sm1076671eaf.9.2026.12.15.00.00.40
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2d0271sm1076671eaf.9.2026.12.15.00.00.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+        Tue, 15 Dec 2026 00:00:45 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH 00/16] serial: 8250: fix port reuse, runtime PM and DMA
- handling
-Date: Tue, 15 Dec 2026 01:00:25 -0700
-Message-Id: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
+Date: Tue, 15 Dec 2026 01:00:28 -0700
+Subject: [PATCH 03/16] serial: 8250_dw: preserve BUSY-safe fractional
+ divisor programming
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,244 +97,295 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBBFr0K6dqiggnAVw6LFoVSgYDslGMLdL
- eJq8vLf/7Myh1ajY2W0Mouzdno0AZJTxOpWGIWgn4FZek6zJE2u4LwcNMFeEz3c09sZGr2ggzm
- BIhN5fcllUzTIwsJk8ZeFgUd1cKi/sKZ98m9YfPvwlg6NSeEQyCKWUUs0uZJzpSnu0Brs49EqP
- nnJXT3wXhu/8CPYHa4sqq7lRJ84YBQuGFyIVdv2BWUsT6zoAAAA
-X-Change-ID: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+Message-Id: <20261215-submit-serial-8250-fixes-v1-v1-3-3bdc9adf25a1@gmail.com>
+References: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Jisheng Zhang <jszhang@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, stable@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
  Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
  Raul E Rangel <rrangel@chromium.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
- "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Ferry Toth <ftoth@exalondelft.nl>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- John Keeping <jkeeping@inmusicbrands.com>
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>
 X-Mailer: b4 0.17-dev
 
-This series combines eight previously posted 8250 submissions and
-applies directly to tty-next.
+On DesignWare UARTs with a fractional divisor, changing the baud rate
+while the UART is busy can write divisor bytes to TX and IER instead
+of DLL and DLH if the LCR write fails to set DLAB.
 
-Patches 1-5 prevent a reused port from calling the previous driver's
-divisor or RX trigger handlers and fix baud rate changes on busy
-DesignWare UARTs.
+dw8250_setup_port() replaces the platform divisor setter when it finds
+a fractional divisor latch. The library setter writes DLF before trying
+to set DLAB and writes both integer bytes without checking that the
+register bank has switched.
 
-Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
-account for dropped input and fall back to PIO if DMA setup fails.
+Check DLAB before writing any part of the divisor. On fractional ports,
+try to set DLAB without forcing the UART idle. Forcing idle on every
+update would flush receive data and interrupt DMA even when the UART
+accepts the write.
 
-Patches 9-10 program the Renesas RZ/N1 UART with the length of the
-current DMA block, including when the transmit buffer wraps.
+If the write fails, keep the UART in loopback for the whole retry,
+including the return to the normal register bank. Keep the original
+idle sequence on integer-only ports. On the fractional fast path let
+the caller restore LCR so a rejected restore triggers only one BUSY
+recovery.
 
-Patch 11 accounts for completed transfers and stops DMA callbacks
-from restarting a closing port. Patch 12 lets serial core shut down
-OMAP ports on removal so shutdown cannot race the first open.
+Atomic console restore can run under console ownership with interrupts
+temporarily masked in hardware. Save the live interrupt enables while
+draining the UART and restore them in loopback before changing banks.
+If DLAB is already set, leave the mask alone: the same offset selects
+the high divisor byte.
 
-Patches 13-15 keep software RS-485 direction changes in sync with
-the transmitter across timer expiry, DMA flushes and live changes
-to the port configuration.
+Keep the fractional divisor calculation in dwlib. Share the DLF write
+and its capability check with the platform setter.
 
-Patch 16 blocks late TX starts during shutdown, honors the RS-485
-post-send delay and releases the transmit runtime PM reference.
-
+Fixes: a7b9ce39fbe4 ("serial: 8250_dw: Ensure BUSY is deasserted")
+Cc: stable@vger.kernel.org
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Tested-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
+Cc: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: Raul E Rangel <rrangel@chromium.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes since the separate submissions:
-- Clear stale divisor callbacks on removal and direct replacement.
-- Pick up Leo's Tested-by for the DesignWare divisor fix. Try DLAB
-  first on fractional ports, retry the full update on BUSY and
-  preserve the console's interrupt mask.
-- Split RX trigger cleanup on removal from replacement on registration.
-- Keep a full aligned RZ/N1 buffer in one DMA block and synchronize
-  the buffer and arm the UART before submitting the descriptor.
-- Account for completed TX DMA blocks during shutdown on both generic
-  8250 and OMAP so resume does not retransmit them. Preserve RX data
-  from completed transfers and paused timeout flushes, and serialize
-  the final OMAP RX flush with its callback. Let an in-flight MediaTek
-  RX callback finish copying data without submitting another transfer.
-- Separate OMAP removal, RS-485 timer expiry, DMA flushes and live
-  configuration changes from the TX runtime PM fix.
-- Mask THRI and clear pending DMA retries when blocking TX at shutdown.
-  Honor the RS-485 post-send delay even when shutdown precedes the
-  final TX interrupt. Keep the original deadline if already armed.
-- Consume the RS-485 start timer before synchronous TX and ignore
-  stale callbacks when either timer has been rearmed.
+ drivers/tty/serial/8250/8250_dw.c    | 98 ++++++++++++++++++++++++------------
+ drivers/tty/serial/8250/8250_dwlib.c | 13 ++++-
+ drivers/tty/serial/8250/8250_dwlib.h |  1 +
+ 3 files changed, 80 insertions(+), 32 deletions(-)
 
-Previous submissions and their revision histories:
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index a5e893e45959..b4ed52965bd3 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -78,7 +78,7 @@ struct dw8250_data {
+ 
+ 	unsigned int		skip_autocfg:1;
+ 	unsigned int		uart_16550_compatible:1;
+-	unsigned int		in_idle:1;
++	unsigned int		skip_lcr_retry:1;
+ 
+ 	u8			no_int_count;
+ };
+@@ -112,13 +112,12 @@ static void dw8250_idle_exit(struct uart_port *p)
+ 	if (up->capabilities & UART_CAP_FIFO)
+ 		serial_port_out(p, UART_FCR, up->fcr);
+ 	serial_port_out(p, UART_MCR, up->mcr);
+-	serial_port_out(p, UART_IER, up->ier);
+ 
+ 	/* DMA Rx is restarted by IRQ handler as needed. */
+ 	if (up->dma)
+ 		serial8250_tx_dma_resume(up);
+ 
+-	d->in_idle = 0;
++	d->skip_lcr_retry = 0;
+ }
+ 
+ /*
+@@ -126,25 +125,34 @@ static void dw8250_idle_exit(struct uart_port *p)
+  * !uart_16550_compatible, the writes to LCR, DLL, and DLH fail while
+  * BUSY is asserted.
+  *
+- * Context: port's lock must be held
++ * Context: port lock held or console owned for atomic console restore
+  */
+ static int dw8250_idle_enter(struct uart_port *p)
+ {
+ 	struct dw8250_data *d = to_dw8250_data(p->private_data);
+ 	unsigned int usr_reg = d->pdata ? d->pdata->usr_reg : DW_UART_USR;
+ 	struct uart_8250_port *up = up_to_u8250p(p);
++	unsigned int ier = 0;
+ 	int retries;
+ 	u32 lsr;
+ 
+-	lockdep_assert_held_once(&p->lock);
+-
+ 	if (d->uart_16550_compatible)
+ 		return 0;
+ 
+-	d->in_idle = 1;
++	/* Atomic console restore relies on console ownership instead. */
++	if (!uart_console(p))
++		lockdep_assert_held_once(&p->lock);
++
++	d->skip_lcr_retry = 1;
+ 
+-	/* Prevent triggering interrupt from RBR filling */
+-	serial_port_out(p, UART_IER, 0);
++	/*
++	 * Mask interrupts while draining the UART. The console may have
++	 * masked them already, and with DLAB set this offset selects DLH.
++	 */
++	if (!(serial_port_in(p, UART_LCR) & UART_LCR_DLAB)) {
++		ier = serial_port_in(p, UART_IER);
++		serial_port_out(p, UART_IER, 0);
++	}
+ 
+ 	if (up->dma) {
+ 		serial8250_rx_dma_flush(up);
+@@ -178,6 +186,10 @@ static int dw8250_idle_enter(struct uart_port *p)
+ 		up->lsr_saved_flags = 0;
+ 	}
+ 
++	/* Restore the live mask in loopback, before changing register banks. */
++	if (ier)
++		serial_port_out(p, UART_IER, ier);
++
+ 	/* Now guaranteed to have BUSY deasserted? Just sanity check */
+ 	if (serial_port_in(p, usr_reg) & DW_UART_USR_BUSY) {
+ 		dw8250_idle_exit(p);
+@@ -187,40 +199,61 @@ static int dw8250_idle_enter(struct uart_port *p)
+ 	return 0;
+ }
+ 
+-static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
+-			       unsigned int quot, unsigned int quot_frac)
++static bool dw8250_set_dlab(struct uart_port *p)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(p);
+-	int ret;
+-
+-	ret = dw8250_idle_enter(p);
+-	if (ret < 0)
+-		return;
+ 
+ 	serial_port_out(p, UART_LCR, up->lcr | UART_LCR_DLAB);
+-	if (!(serial_port_in(p, UART_LCR) & UART_LCR_DLAB))
+-		goto idle_failed;
++	return serial_port_in(p, UART_LCR) & UART_LCR_DLAB;
++}
+ 
++static void dw8250_write_divisor(struct uart_port *p, unsigned int quot, unsigned int quot_frac)
++{
++	struct uart_8250_port *up = up_to_u8250p(p);
++
++	dw8250_set_divisor_dlf(p, quot_frac);
+ 	serial_dl_write(up, quot);
+-	serial_port_out(p, UART_LCR, up->lcr);
++}
++
++static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
++			       unsigned int quot, unsigned int quot_frac)
++{
++	if (dw8250_idle_enter(p) < 0)
++		return;
+ 
+-idle_failed:
++	if (dw8250_set_dlab(p)) {
++		dw8250_write_divisor(p, quot, quot_frac);
++		serial_port_out(p, UART_LCR, up_to_u8250p(p)->lcr);
++	}
+ 	dw8250_idle_exit(p);
+ }
+ 
+-/*
+- * This function is being called as part of the uart_port::serial_out()
+- * routine. Hence, special care must be taken when serial_port_out() or
+- * serial_out() against the modified registers here, i.e. LCR (d->in_idle is
+- * used to break recursion loop).
+- */
++static void dw8250_try_set_divisor(struct uart_port *p, unsigned int baud,
++				   unsigned int quot, unsigned int quot_frac)
++{
++	struct dw8250_data *d = to_dw8250_data(p->private_data);
++	bool latched;
++
++	/* Retry the whole update in loopback if the UART rejects DLAB. */
++	d->skip_lcr_retry = 1;
++	latched = dw8250_set_dlab(p);
++	d->skip_lcr_retry = 0;
++
++	/* On success the caller restores LCR, as for the dwlib setter. */
++	if (latched)
++		dw8250_write_divisor(p, quot, quot_frac);
++	else
++		dw8250_set_divisor(p, baud, quot, quot_frac);
++}
++
++/* Called from serial_out(). Do not recurse when retrying an LCR write. */
+ static void dw8250_check_lcr(struct uart_port *p, unsigned int offset, u32 value)
+ {
+ 	struct dw8250_data *d = to_dw8250_data(p->private_data);
+ 	u32 lcr;
+ 	int ret;
+ 
+-	if (offset != UART_LCR || d->uart_16550_compatible)
++	if (offset != UART_LCR || d->uart_16550_compatible || d->skip_lcr_retry)
+ 		return;
+ 
+ 	lcr = serial_port_in(p, UART_LCR);
+@@ -229,9 +262,6 @@ static void dw8250_check_lcr(struct uart_port *p, unsigned int offset, u32 value
+ 	if ((value & ~UART_LCR_SPAR) == (lcr & ~UART_LCR_SPAR))
+ 		return;
+ 
+-	if (d->in_idle)
+-		goto write_err;
+-
+ 	ret = dw8250_idle_enter(p);
+ 	if (ret < 0)
+ 		goto write_err;
+@@ -651,7 +681,6 @@ static int dw8250_probe(struct platform_device *pdev)
+ 
+ 	p->set_ldisc	= dw8250_set_ldisc;
+ 	p->set_termios	= dw8250_set_termios;
+-	p->set_divisor	= dw8250_set_divisor;
+ 
+ 	data = devm_kzalloc_obj(dev, *data);
+ 	if (!data)
+@@ -768,6 +797,13 @@ static int dw8250_probe(struct platform_device *pdev)
+ 	if (!data->skip_autocfg)
+ 		dw8250_setup_port(p);
+ 
++	/*
++	 * Try DLAB first on ports where dwlib installed a fractional
++	 * setter. Forcing idle on every write would discard pending RX.
++	 * Integer-only ports retain their unconditional idle sequence.
++	 */
++	p->set_divisor = p->set_divisor ? dw8250_try_set_divisor : dw8250_set_divisor;
++
+ 	/* If we have a valid fifosize, try hooking up DMA */
+ 	if (p->fifosize) {
+ 		data->data.dma.rxconf.src_maxburst = p->fifosize / 4;
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 9bb02a4ab11f..d10282a667a5 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -36,10 +36,21 @@ static unsigned int dw8250_get_divisor(struct uart_port *p, unsigned int baud,
+ 	return quot;
+ }
+ 
++void dw8250_set_divisor_dlf(struct uart_port *p, unsigned int quot_frac)
++{
++	struct dw8250_port_data *pd = p->private_data;
++
++	if (!pd->dlf_size)
++		return;
++
++	dw8250_writel_ext(p, DW_UART_DLF, quot_frac);
++}
++EXPORT_SYMBOL_GPL(dw8250_set_divisor_dlf);
++
+ static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
+ 			       unsigned int quot, unsigned int quot_frac)
+ {
+-	dw8250_writel_ext(p, DW_UART_DLF, quot_frac);
++	dw8250_set_divisor_dlf(p, quot_frac);
+ 	serial8250_do_set_divisor(p, baud, quot);
+ }
+ 
+diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
+index 39fcb1b323ad..ec3043cad899 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.h
++++ b/drivers/tty/serial/8250/8250_dwlib.h
+@@ -97,6 +97,7 @@ struct dw8250_port_data {
+ 	int		srbr;
+ };
+ 
++void dw8250_set_divisor_dlf(struct uart_port *p, unsigned int quot_frac);
+ void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios, const struct ktermios *old);
+ void dw8250_setup_port(struct uart_port *p);
+ 
 
-1. DesignWare fractional divisor (v5)
-https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
-
-Changes in v5:
-- Rebase on current tty-next for resubmission.
-- Add Andy's Reviewed-by.
-- Link to v4: https://patch.msgid.link/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com
-
-Changes in v4:
-- Leave fractional-divisor calculator selection in dwlib, removing the
-  platform driver's DLF capability check and getter assignment.
-- Preserve dwlib's existing getter callback through a static wrapper
-  around the shared calculator, as requested by Andy.
-- Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
-
-Changes in v3:
-- Move the fractional-divisor support check into the shared DLF setter,
-  allowing the BUSY-safe platform setter to call it directly, as requested
-  by Ilpo.
-- Rebase onto current tty-next.
-- Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
-
-Changes in v2:
-- Share the fractional-divisor calculation and DLF write through exported
-  dwlib helpers, and use them in the platform driver as requested by Andy.
-- Select the fractional calculator only when DLF is implemented, preserving
-  the existing core calculation for integer-only ports.
-- Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
-
-Previously included in the DMA cancellation series v4:
-https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
-
-Changes in DMA cancellation v4:
-- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
-  discovery, writing DLF and DLL/DLH only after confirming DLAB.
-- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
-
-2-3. RX trigger callbacks (v3)
-https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
-
-Changes in v3:
-- Rebase on tty-next after c7f84eab214a, keeping its GPIO cleanup
-  before clearing the RX trigger callbacks.
-- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-rxtrig-lifetime-v1-v2-1-86264f63cefa@gmail.com
-
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Explain why access through sysfs does not require an open port.
-- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-rxtrig-lifetime-v1-v1-1-731b78d5003d@gmail.com
-
-4. Intel MID receive timeout (v2)
-https://lore.kernel.org/r/20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com/
-
-Previously included in the DMA cancellation series v4:
-https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
----
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-mid-rx-lock-v1-v1-1-2b9afdf869d7@gmail.com
-
-5. RX DMA accounting (v2)
-https://lore.kernel.org/r/20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com/
-
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-rx-accounting-v1-v1-1-c11795914ab4@gmail.com
-
-6. DMA channel configuration (v2)
-https://lore.kernel.org/r/20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com/
-
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-config-errors-v1-v1-1-c067587d1ef2@gmail.com
-
-7-8. TX DMA length and flow control (v5)
-https://lore.kernel.org/r/20261213-submit-serial-8250-dma-tx-length-v1-v5-0-954aa7c4fabf@gmail.com/
-
-Changes in v5:
-- Point patch 2’s Fixes tag at the change that first submitted both FIFO
-  segments in one TX DMA descriptor.
-- Link to v4: https://patch.msgid.link/20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com
-
-Changes in v4:
-- Keep the reviewed length-ordering fix as patch 1.
-- Limit peripheral-controlled TX to one contiguous block per handshake.
-- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
-
-Changes in v3:
-- Rebase on current tty-next for resubmission.
-- Add Miquel's Reviewed-by.
-- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
-
-Changes in v2:
-- Correct the Fixes tag to the kfifo conversion, as pointed out by
-  Miquel Raynal.
-- Add Cc: stable@vger.kernel.org.
-- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
-
-9. DMA shutdown (v2)
-https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
-
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
-
-10. TX runtime PM (v4)
-https://lore.kernel.org/r/20261213-submit-serial-8250-tx-pm-shutdown-v1-v4-1-5047034d69be@gmail.com/
-
-Changes in v4:
-- Restore the RS-485 idle direction after masking IRQs and releasing DMA,
-  before the final FIFO reset.
-- Stop late TX interrupts and DMA callbacks from refilling the transmitter.
-- Link to v3: https://patch.msgid.link/20261210-submit-serial-8250-tx-pm-shutdown-v1-v3-1-4b7771301ee2@gmail.com
-
-Changes in v3:
-- Drain software RS-485 timers before generic or OMAP shutdown.
-- Serialize the final TX PM put with CTS changes and allow TX on reopen.
-- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com
-
-Changes in v2:
-- Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
-
----
-James Hilliard (16):
-      serial: 8250: clear divisor callbacks when removing a port
-      serial: 8250: replace both divisor callbacks on registration
-      serial: 8250_dw: preserve BUSY-safe fractional divisor programming
-      serial: 8250: clear RX trigger callbacks when removing a port
-      serial: 8250: replace both RX trigger callbacks on registration
-      serial: 8250_mid: lock RX DMA timeout flushing
-      serial: 8250: account for partial receive DMA delivery to TTY
-      serial: 8250: check DMA channel configuration errors
-      serial: 8250: calculate TX length before preparing DMA flow control
-      serial: 8250: limit peripheral-controlled TX DMA to one block
-      serial: 8250: prevent DMA callbacks from restarting a closing port
-      serial: 8250_omap: let serial core shut down the port on removal
-      serial: 8250: ignore stale RS-485 timer expiries
-      serial: 8250: keep RS-485 direction through TX DMA completion and flush
-      serial: 8250: serialize live RS-485 changes with transmission
-      serial: 8250: release the transmit PM reference on shutdown
-
- drivers/tty/serial/8250/8250.h       |  75 ++++++++++-
- drivers/tty/serial/8250/8250_core.c  |  26 ++--
- drivers/tty/serial/8250/8250_dma.c   | 101 ++++++++++----
- drivers/tty/serial/8250/8250_dw.c    |  98 +++++++++-----
- drivers/tty/serial/8250/8250_dwlib.c |  13 +-
- drivers/tty/serial/8250/8250_dwlib.h |   1 +
- drivers/tty/serial/8250/8250_mid.c   |   6 +-
- drivers/tty/serial/8250/8250_mtk.c   |   3 +-
- drivers/tty/serial/8250/8250_omap.c  | 112 ++++++++++------
- drivers/tty/serial/8250/8250_port.c  | 249 ++++++++++++++++++++++++++++-------
- drivers/tty/serial/serial_core.c     |  72 +++++++---
- include/linux/serial_8250.h          |   1 +
- include/linux/serial_core.h          |   4 +
- 13 files changed, 580 insertions(+), 181 deletions(-)
----
-base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
-base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
