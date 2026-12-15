@@ -1,43 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339400;
-	b=10BYgZ7NCJKjvJ5HTJQU7vatT1IFBOy3CZF6HtV24F7P2JcupImFCNobDY16OM5ul9eE
-	 0BrYi4si9QWVY40zYUbqTs2wr+PG2AD8sgCuxd3JB3YdunMTGBgR826wPfBYZAdSf57RJ
-	 0HXYcazoTEak8jVmJVlLwYLr/fvuAUnxFHiLPUQD/SmN0ysOn/eFDdXCJ3eNh+BFtKJeV
-	 w9sdvdJUECiXu3lEgucrait+mKv/DFyxftWi5mGRwn4o+JUy4V+1y+c6luQ9yEdnXBGCu
-	 ZKzQTbxth1JIfVXMa9QKKfDryysarU7TgNrQY0o5xhgDqLGjHE1RUBrV7GM62eMQlYA==
+	t=1797339403;
+	b=EHAP3Eh29ua54B295KDQoQgFWqr3Sxf8xH+luJAL0d5legdG22aU48atV6AQg2npZFQv
+	 f5RLKbSwavTNE4ExDArECw0mi86th1MmhKY4GCtQ8t0zXmprSHHbMAQXUv40EnqYrQVI0
+	 l776NgyrJnC1emeq3fUHqS7u42grkt0SJOS0rrsD4fvxUOxQ7GGwWXmpbJWcxqpNrvqRu
+	 BI8V61WnWNe8dj7vZlkqUKVDaG2rCdf4jD5XOxfjfWpxou0Yv7cmMShZGmFPbqVzk/7KT
+	 ElXFX5Rw0nD6Syd93AEiFVUMkNP9iCv5zZxwVWcOuI7Aoey4gxc4cv1dZMsJOOn5oSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339403;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 DKIM-Signature;
-	bh=A9bihN066cqFwDfPT7qi+UJtnlAvVyRSEM1I9eVZzDg=;
-	b=JvbOcvpHq35f3ulDOaYlSu2G5cJC7WJvaOenOh3tCRYmT76ivWuedCTglZGEG9+fwBCq
-	 6FxCelvkkOP9B3MFY4UpR5mmE1+dDn4DGPK+1qVuf3bG0//3peVp2jP68t7xiyqIIUdL6
-	 zWXLcGNne0H/gp+fJduxS5PB60sIvojWgu288dI8AwTj6seXTUVwashSQ/xt8BGRd1STq
-	 S29PTe+Meih5gMGj64IUTrBWHbExO50RgGX013jU99HYgtAEzbVkreY4e2l0i4ikLK8z3
-	 f2GNVl98Cpx5Larhxd69T5vhx2kq4XsQCUXcK5fPWdUTeq1PuhbJzwj631eDVT482HA==
+	bh=Wu+lUk830zXJPShSw7o8aXYKtYWMZSu0bukE4WYyOfQ=;
+	b=qUnNPsYdmAd4brI2gJojs4KjMld9EnHtHElb1Ue72/FrJcLU6Sv0rkY6O76ocy4ysfeO
+	 LEdAApqurwfLFHnkjMfFFh6zZDAEuoZA1f0AuQ4luDMF6L0oV2mHZeGbxOkpyfaawhdYX
+	 5BdX72QodDWnRnVxlduu5Q5iJJFcJiuDvSM4jJHEJ5kQwKAJUgNTlcN3bmq48VuPpzD7T
+	 ujUF6I4QTCnGfbtMmF9o4iB55S9Y87GK9PaNr38XUNTu2vCprATOo06BcHez8s9443Agl
+	 fnKUeSWODE37uVxA4ddAdON1uJB2NUAfTid5q31KRrLgvBeQk/Oub/g2WD84zvtLmOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=poczta.fm;
 	spf=pass smtp.mailfrom=poczta.fm;
-	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=efFSwuUX;
-	arc=none smtp.remote-ip=217.74.67.75
-Received: from smtpo75.interia.pl (smtpo75.interia.pl [217.74.67.75])
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=fScP3N4q;
+	arc=none smtp.remote-ip=217.74.67.49
+Received: from smtpo49.interia.pl (smtpo49.interia.pl [217.74.67.49])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E720606A32C
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E720606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C4B606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:56:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C4B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=efFSwuUX
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=fScP3N4q
 Received: from localhost (unknown [80.68.231.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
 	(No client certificate requested)
 	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
-	Tue, 15 Dec 2026 13:56:34 +0100 (CET)
+	Tue, 15 Dec 2026 13:56:38 +0100 (CET)
 From: Slawomir Stepien <sst@poczta.fm>
 To: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -76,9 +76,9 @@ Cc: bpf@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Slawomir Stepien <sst@poczta.fm>,
 	stable@vger.kernel.org
-Subject: [PATCH net v10 3/6] veth: use the frame mem type when running XDP on an xdp_frame
-Date: Tue, 15 Dec 2026 13:56:13 +0100
-Message-ID: <20261215125616.908046-4-sst@poczta.fm>
+Subject: [PATCH net v10 4/6] veth: use the page_pool mem type when running XDP on an skb
+Date: Tue, 15 Dec 2026 13:56:14 +0100
+Message-ID: <20261215125616.908046-5-sst@poczta.fm>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215125616.908046-1-sst@poczta.fm>
 References: <20261215125616.908046-1-sst@poczta.fm>
@@ -93,95 +93,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
-	t=1797339397; bh=A9bihN066cqFwDfPT7qi+UJtnlAvVyRSEM1I9eVZzDg=;
+	t=1797339401; bh=Wu+lUk830zXJPShSw7o8aXYKtYWMZSu0bukE4WYyOfQ=;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=efFSwuUXOoYZ+/PUQ0VyyVlrSfl6BGhxvrsQfjfTEtNUDWzLyHCQZ/ZLpthUxAcqh
-	 ZHY81AfzmH4+h9fmHHi5ZVtTzlHQ8q4KkFW8Ye+gf454mv0H7F+HZPbv7aglwCpEq1
-	 mpt2SZ1CpyMGJ9aKsIMCIwEgCWEY5T0g1PGO6kos=
+	b=fScP3N4qt7bjEcrOur/yrnOPErpyPI0EE8dUlXPFN/80c50Oh1mSZsUfR0mFIH2s8
+	 96AhKZBgniylBba4p1OIrVnc0SjERNFNJHUz2tdjuZdHkx3fP2U3YtAH4cXWnfvfpV
+	 t7eOH9vE4cdiU0nyRetEIXUINZXgwIVKaJz9Qil0=
 
-veth_xdp_rcv_one() runs the program on an xdp_frame with rq->xdp_rxq,
-whose mem type is MEM_TYPE_PAGE_SHARED, and copies the frame's mem type
-into it only for XDP_TX and XDP_REDIRECT, after the program ran. That is
-too late: the program itself can free frags, and bpf_xdp_shrink_data()
-frees them according to xdp->rxq->mem.type. When the program shrinks a
-frag of a page_pool frame away, bpf_xdp_shrink_data() frees the
-page_pool page with page_frag_free(). The mem type stored for XDP_TX and
-XDP_REDIRECT also stays in rq->xdp_rxq, so later packets on the queue,
-skbs and frames, run with the mem type of that frame.
+Since commit 0ebab78cbcbf ("net: veth: add page_pool for page
+recycling") veth_convert_skb_to_xdp_buff() copies the skb into pages
+from rq->page_pool when the program cannot run on the skb as it is, for
+example when the skb is non-linear or has too little headroom. The
+program still runs with rq->xdp_rxq, whose mem type is
+MEM_TYPE_PAGE_SHARED, so when it shrinks a frag away,
+bpf_xdp_shrink_data() frees the page_pool page with page_frag_free():
 
-Do not store into rq->xdp_rxq. Run the program with an rxq info on the
-stack of veth_xdp_rcv(), and set its mem type to the frame's one before
-the program runs. The queue index is the one veth_enable_xdp_range()
-registers rq->xdp_rxq with.
+  BUG: Bad page state in process ping  pfn:6aa02
+  page dumped because: page_pool leak
 
-Fixes: 718a18a0c8a6 ("veth: Rework veth_xdp_rcv_skb in order to accept non-linear skb")
+Run the program with the rxq info on the stack of veth_xdp_rcv() and
+set its mem type to MEM_TYPE_PAGE_POOL. The program can free only frags
+and they always come from skb_pp_cow_data(). On XDP_TX and
+XDP_REDIRECT, veth_xdp_get() takes plain page references and the skb is
+consumed, so the buff holds plain page references from then on: set the
+mem type to MEM_TYPE_PAGE_SHARED there, which the frame keeps, as it
+does today. rq->xdp_rxq is not changed any more, so rq->xdp_mem, which
+restored it, can go.
+
+The program can see frags only if skb_shinfo(skb)->nr_frags is set, but
+since commit d0d641596304 ("veth: convert frag_list skbs before running
+XDP") the skb is copied only if skb_is_nonlinear(). The two differ for
+an skb whose frags are all empty: it would not be copied, and the
+program would free frags that are not from rq->page_pool as page_pool
+memory. Copy the skb when it has frags too, as veth did before that
+commit.
+
+Fixes: 0ebab78cbcbf ("net: veth: add page_pool for page recycling")
+Reported-by: Alexei Starovoitov <ast@kernel.org>
+Closes: https://lore.kernel.org/bpf/CAADnVQ+bBofJDfieyOYzSmSujSfJwDTQhiz3aJw7hE+4E2_iPA@mail.gmail.com/
 Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Link: https://lore.kernel.org/all/DN3QVHST3PUQ.3NINFUW0FL9IW@gmail.com/
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 ---
- drivers/net/veth.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/net/veth.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index faa837acea7b..cce253b58c2b 100644
+index cce253b58c2b..c96f9b297457 100644
 --- a/drivers/net/veth.c
 +++ b/drivers/net/veth.c
-@@ -642,6 +642,7 @@ static int veth_xdp_tx(struct veth_rq *rq, struct xdp_buff *xdp,
+@@ -63,7 +63,6 @@ struct veth_rq {
+ 	struct napi_struct __rcu *napi; /* points to xdp_napi when the latter is initialized */
+ 	struct net_device	*dev;
+ 	struct bpf_prog __rcu	*xdp_prog;
+-	struct xdp_mem_info	xdp_mem;
+ 	struct veth_rq_stats	stats;
+ 	bool			rx_notify_masked;
+ 	struct ptr_ring		xdp_ring;
+@@ -746,6 +745,9 @@ static void veth_xdp_get(struct xdp_buff *xdp)
+ 	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+ 	int i;
+ 
++	/* the buff holds plain page references from here on */
++	xdp->rxq->mem.type = MEM_TYPE_PAGE_SHARED;
++
+ 	get_page(virt_to_page(xdp->data));
+ 	if (likely(!xdp_buff_has_frags(xdp)))
+ 		return;
+@@ -755,6 +757,7 @@ static void veth_xdp_get(struct xdp_buff *xdp)
  }
  
- static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
-+					  struct xdp_rxq_info *rxq,
- 					  struct xdp_frame *frame,
- 					  struct veth_xdp_tx_bq *bq,
- 					  struct veth_stats *stats)
-@@ -657,7 +658,8 @@ static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
- 		u32 act;
- 
- 		xdp_convert_frame_to_buff(frame, xdp);
--		xdp->rxq = &rq->xdp_rxq;
-+		rxq->mem.type = frame->mem_type;
-+		xdp->rxq = rxq;
- 		vxbuf.skb = NULL;
- 
- 		act = bpf_prog_run_xdp(xdp_prog, xdp);
-@@ -669,7 +671,6 @@ static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
- 			break;
- 		case XDP_TX:
- 			orig_frame = *frame;
--			xdp->rxq->mem.type = frame->mem_type;
- 			if (unlikely(veth_xdp_tx(rq, xdp, bq) < 0)) {
- 				trace_xdp_exception(rq->dev, xdp_prog, act);
- 				frame = &orig_frame;
-@@ -681,7 +682,6 @@ static struct xdp_frame *veth_xdp_rcv_one(struct veth_rq *rq,
- 			goto xdp_xmit;
- 		case XDP_REDIRECT:
- 			orig_frame = *frame;
--			xdp->rxq->mem.type = frame->mem_type;
- 			if (xdp_do_redirect(rq->dev, xdp, xdp_prog)) {
- 				frame = &orig_frame;
- 				stats->rx_drops++;
-@@ -914,6 +914,11 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
- 			struct veth_xdp_tx_bq *bq,
- 			struct veth_stats *stats)
+ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
++					struct xdp_rxq_info *rxq,
+ 					struct xdp_buff *xdp,
+ 					struct sk_buff **pskb)
  {
-+	struct veth_priv *priv = netdev_priv(rq->dev);
-+	struct xdp_rxq_info rxq = {
-+		.dev = rq->dev,
-+		.queue_index = rq - priv->rq,
-+	};
- 	int i, done = 0, n_xdpf = 0;
- 	void *xdpf[VETH_XDP_BATCH];
+@@ -762,7 +765,7 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	u32 frame_sz;
  
-@@ -928,7 +933,7 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
- 			struct xdp_frame *frame = veth_ptr_to_xdp(ptr);
+ 	if (skb_shared(skb) || skb_head_is_locked(skb) ||
+-	    skb_is_nonlinear(skb) ||
++	    skb_is_nonlinear(skb) || skb_shinfo(skb)->nr_frags ||
+ 	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
+ 		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+ 			goto drop;
+@@ -773,7 +776,9 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	/* SKB "head" area always have tailroom for skb_shared_info */
+ 	frame_sz = skb_end_pointer(skb) - skb->head;
+ 	frame_sz += SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
+-	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
++	/* the prog can free only frags and they came from skb_pp_cow_data() */
++	rxq->mem.type = MEM_TYPE_PAGE_POOL;
++	xdp_init_buff(xdp, frame_sz, rxq);
+ 	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
+ 			 skb_headlen(skb), true);
  
- 			stats->xdp_bytes += xdp_get_frame_len(frame);
--			frame = veth_xdp_rcv_one(rq, frame, bq, stats);
-+			frame = veth_xdp_rcv_one(rq, &rxq, frame, bq, stats);
- 			if (frame) {
- 				/* XDP_PASS */
- 				xdpf[n_xdpf++] = frame;
+@@ -794,6 +799,7 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ }
+ 
+ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
++					struct xdp_rxq_info *rxq,
+ 					struct sk_buff *skb,
+ 					struct veth_xdp_tx_bq *bq,
+ 					struct veth_stats *stats)
+@@ -815,7 +821,7 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	}
+ 
+ 	__skb_push(skb, skb->data - skb_mac_header(skb));
+-	if (veth_convert_skb_to_xdp_buff(rq, xdp, &skb))
++	if (veth_convert_skb_to_xdp_buff(rq, rxq, xdp, &skb))
+ 		goto drop;
+ 	vxbuf.skb = skb;
+ 
+@@ -830,7 +836,6 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	case XDP_TX:
+ 		veth_xdp_get(xdp);
+ 		consume_skb(skb);
+-		xdp->rxq->mem = rq->xdp_mem;
+ 		if (unlikely(veth_xdp_tx(rq, xdp, bq) < 0)) {
+ 			trace_xdp_exception(rq->dev, xdp_prog, act);
+ 			stats->rx_drops++;
+@@ -842,7 +847,6 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 	case XDP_REDIRECT:
+ 		veth_xdp_get(xdp);
+ 		consume_skb(skb);
+-		xdp->rxq->mem = rq->xdp_mem;
+ 		if (xdp_do_redirect(rq->dev, xdp, xdp_prog)) {
+ 			stats->rx_drops++;
+ 			goto err_xdp;
+@@ -948,7 +952,7 @@ static int veth_xdp_rcv(struct veth_rq *rq, int budget,
+ 			struct sk_buff *skb = ptr;
+ 
+ 			stats->xdp_bytes += skb->len;
+-			skb = veth_xdp_rcv_skb(rq, skb, bq, stats);
++			skb = veth_xdp_rcv_skb(rq, &rxq, skb, bq, stats);
+ 			if (skb) {
+ 				if (skb_shared(skb) || skb_unclone(skb, GFP_ATOMIC))
+ 					netif_receive_skb(skb);
+@@ -1154,9 +1158,6 @@ static int veth_enable_xdp_range(struct net_device *dev, int start, int end,
+ 						 NULL);
+ 		if (err < 0)
+ 			goto err_reg_mem;
+-
+-		/* Save original mem info as it can be overwritten */
+-		rq->xdp_mem = rq->xdp_rxq.mem;
+ 	}
+ 	return 0;
+ 
+@@ -1185,7 +1186,6 @@ static void veth_disable_xdp_range(struct net_device *dev, int start, int end,
+ 	for (i = start; i < end; i++) {
+ 		struct veth_rq *rq = &priv->rq[i];
+ 
+-		rq->xdp_rxq.mem = rq->xdp_mem;
+ 		xdp_rxq_info_unreg(&rq->xdp_rxq);
+ 
+ 		if (delete_napi)
 -- 
 2.56.1
 
