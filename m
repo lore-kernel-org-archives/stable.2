@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351869;
-	b=wn27IIg2PxHwGSeTJMhbxqA6AwpMcqPS+KGkHaYEjGHO7XGhyh3RShl2cxRtIyJ0NkWr
-	 v7UG7sPbVD/8TVnNHstfOyWP2+Es9NzfWDfxHeIcj4YiPufaKJR9eY5hdPjq7bw+Fc3xu
-	 1imzN3PYLn91/NBZDPRqnQQYDSdXdgrwdk+8vGq284RJVkrp/qqQiXwbWMRE4rlJ4R0v1
-	 ULx0Nlq9g18yhU+v+Cr6qDyqEO0FCETJMNvaCb/9bcwWM27G3EFRu3oEFD8DRMT5oomtm
-	 qv6BWt51oEjpdKhkwY3rYgoR/rVmscln5OsL9N2hpnsesllVlH9PJym/bBgiUokgiug==
+	t=1797352030;
+	b=iEppAln1HxT7FEVwu/9w54pOsu3454eqXCGE7NUTPHW9nyYnhu9TBv208w8xS06WdH5U
+	 48V/VAIbp+dEaFd+aRAGMzYx6ABLwee9CCPRNmcVfHTxjcDhwBN3/TsibRm6XLsWCJqbF
+	 LdTNuHEWH8wBKQLhSgMmro2RhWAJJxpEI7hUqf2l516YaweT29h76j/+51Tnn7YWnH6a3
+	 XZ5RIo8ubWeJB0tiQCj0riIXrGk3dXMQnlsErTia4M03TWf8U4/bKDGzUspqJZZUf4KdD
+	 b6+NL8W7Y7zn4HjsY4RFS9ruJIbjqOsOtDCT+hc6fOgjUF/V6k+kCtvZe5lKjBHRENw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351869;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nT43EPT3UGqatmhRkyjm5tPELth3rflb/isbCGlhr6E=;
-	b=Mrx1trE07mtAy362MwsFPlzBGd8wJWVvz8ZfN/IMZZSK1u9t+2vOG5EJ3aqTWQ5nlxtL
-	 wOjm5u+0XpSl8bVn2CD0aDimTHVgmsCgQ250b1Pn5a9EBWSeFxgoU+Vs/PDcB5mBR/rb+
-	 Y5+CacN7XbRHyNUWWTQJy/EQdtCNmMQTCP6KLLwbfZI5OHQEill9LC+I/ARVnaQOv1ckW
-	 2zCHHu/uHVWBkjPL6/P4N3lyrm+VDWpMwYBAHkAHy8UbSCQthHM5Pk9ew/TAudW5bQ5zh
-	 V5pz3mu+cri6SRkTSka+wVXMfqPymrQJHvU/88DIX6q85G6XHZY42J0jAhTvBpL8EOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352030;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=uiFsffRSOc0VgMpiMWFCQJtspFmnRZM/S65ilOm+jYo=;
+	b=xPohOrG66j0w8Qw6YFeaoMAGpsVexqbj+jqbqsPJrw4vk+fm1YsLO6qSBCk9oVIFXjqg
+	 yUdTNxfoYQqRxu3Ldbb0XYenuFxBjQKVOBqg6EQtvt37JRR/aroA1CXkaVBFKX5v/UEn1
+	 g1fZ/w7+6dwjIE3Xb17hx7GA2dA4Znpo8G7xAOgSQJS41oFfSgmQTvqZvTrNsSYc5H1nv
+	 sQP6+qSrNa3eyGhJA+AhiSCpCEaOEht4sj2oJzxsjEfOXC+VpfEvLOev8i3UOKQnem0cb
+	 942BgAv91/BcsXnRoUefdEvMFE+LY1Gf0Tt7aDggMgDJX1I3I4aREqFQmx0Ej9JPRIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YEji5CE9;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otpn7Ad0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE11606A31F;
-	Tue, 15 Dec 2026 16:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81077606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YEji5CE9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797351869; x=1828887869;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nT43EPT3UGqatmhRkyjm5tPELth3rflb/isbCGlhr6E=;
-  b=YEji5CE9ZyFBpnyWnOMwDogSicCb7DwlDnYNhdE4uSzU/G2i8vagfdeP
-   AwDX1a+pROQZ78KvqTJL6jX2MMsEjVOxFg60+bkhoeLmrZk+sE6tVWxPP
-   f6N0R2ivp/QxAozfTuLvFdtiuCeXJ4U3SHCwbTEoZVGqV2sESd8z3Prb9
-   dW5OG2NbvOo97GWdY5jlYojvSyIQk9qCKoANsUnSH2HuT/Xbp/qtNkFS2
-   1ohyPgm9dZq8KMQkNx5PA7Riz2Iqlr37Ekbd2bmWaRo7QRZ0+2GE/2Bnm
-   P1OfZfUAk0N8gtPzkbPVmemn1kPIzMgTGII8k3kIQUOC/xUzjSRHACKpD
-   Q==;
-X-CSE-ConnectionGUID: X7pQA0LrT2Kr4As0QYHkrA==
-X-CSE-MsgGUID: QRFpDowFQEOXVwoBHt3XFQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6305905"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6305905"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 08:24:28 -0800
-X-CSE-ConnectionGUID: JCzBeFd+RkyS6zzKE3iPgA==
-X-CSE-MsgGUID: dYyg23tlSiyttWt1md/wog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17541088"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 08:24:25 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdVKA-00000000JNH-3UyX;
-	Tue, 15 Dec 2026 16:24:22 +0000
-Date: Wed, 16 Dec 2026 00:24:11 +0800
-From: kernel test robot <lkp@intel.com>
-To: Harshal Dev <harshal.dev@oss.qualcomm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Matt Fleming <matt@codeblueprint.co.uk>,
-	Sylvain Chouleur <sylvain.chouleur@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-efi@vger.kernel.org,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Harshal Dev <harshal.dev@oss.qualcomm.com>
-Subject: Re: [PATCH] efi: efivars: Use uninterruptible down() in
- efivars_unregister()
-Message-ID: <20261216001105.R2UEWgPz-lkp@intel.com>
-References: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otpn7Ad0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46431F00936;
+	Tue, 15 Dec 2026 16:27:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797352030;
+	bh=uiFsffRSOc0VgMpiMWFCQJtspFmnRZM/S65ilOm+jYo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=otpn7Ad0gEodwC5OfuW47Mmz4VtvA62TzCe4YXC0CyWAtHNNMf7wlGcuv2yyec8dy
+	 hN8Y4UiZIz0LS8EAy6rbVvpX3oOLGVWLxoJXhnEiI6zQPgGGIwx8pgrIbLR2WIeyWS
+	 QSRfIEmzUu8rDSAWbeR5qFDId1QgpZeONTr+1jJ1gpynCnexnz8EKYZeLB1hoKkIHk
+	 k62F8c1R8qCzhqqO/+GqPTO8cOw2ir/MDuDjG5zbq4vmHqvIT67RwrdxzjwxmlFZe4
+	 t+BR/GTQKiBSLtJjwupKy52bDw4H/ISF5XGqFNgCo8yjC/BCDj5+K0SBUATOAOTQDi
+	 c7mrCImwgGdHA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Paul Cercueil <paul@crapouillou.net>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] ARM: dts: samsung: exynos4210-*: Fix Bluetooth nodes
+Date: Tue, 15 Dec 2026 11:27:07 -0500
+Message-ID: <20261215162649.319749-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121503-oblivious-fifty-b0df@gregkh>
+References: <2026121503-oblivious-fifty-b0df@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,76 +59,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Harshal,
+From: Paul Cercueil <paul@crapouillou.net>
 
-kernel test robot noticed the following build errors:
+[ Upstream commit b47faa6004d86ade16b90d24fa1e1f179e6f7230 ]
 
-[auto build test ERROR on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+The BCM4330 Bluetooth chip is capable of doing 4 Mbps over UART. The
+Exynos 4210 however, can only do a maximum of 3 Mbps. Add this
+information to the Bluetooth nodes using the 'max-speed' property.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Harshal-Dev/efi-efivars-Use-uninterruptible-down-in-efivars_unregister/20261215-153405
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261215-efi-null-and-lock-fix-v1-1-f53be10a348d%40oss.qualcomm.com
-patch subject: [PATCH] efi: efivars: Use uninterruptible down() in efivars_unregister()
-config: riscv-allnoconfig (https://download.01.org/0day-ci/archive/20261216/20261216001105.R2UEWgPz-lkp@intel.com/config)
-compiler: riscv64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216001105.R2UEWgPz-lkp@intel.com/reproduce)
+This fixes extremely choppy audio when connected to external Bluetooth
+speakers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216001105.R2UEWgPz-lkp@intel.com/
+The BCM4330 is connected using CTS/RTS too, so add the 'uart-has-rtscts'
+property. The driver does not seem to check for it but that still should
+be there.
 
-All errors (new ones prefixed by >>):
+Signed-off-by: Paul Cercueil <paul@crapouillou.net>
+Link: https://patch.msgid.link/20260918212923.148505-1-paul@crapouillou.net
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Stable-dep-of: 78d082e4eb60 ("ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/arm/boot/dts/samsung/exynos4210-i9100.dts          | 4 ++++
+ arch/arm/boot/dts/samsung/exynos4210-trats.dts          | 5 +++++
+ arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts | 5 +++++
+ 3 files changed, 14 insertions(+)
 
-   drivers/firmware/efi/vars.c: In function 'efivars_unregister':
->> drivers/firmware/efi/vars.c:108:13: error: void value not ignored as it ought to be
-     108 |         if (down(&efivars_lock))
-         |             ^~~~
-
-
-vim +108 drivers/firmware/efi/vars.c
-
-    96	
-    97	/**
-    98	 * efivars_unregister - unregister an efivars
-    99	 * @efivars: efivars to unregister
-   100	 *
-   101	 * The caller must have already removed every entry from the list,
-   102	 * failure to do so is an error.
-   103	 */
-   104	int efivars_unregister(struct efivars *efivars)
-   105	{
-   106		int rv;
-   107	
- > 108		if (down(&efivars_lock))
-   109			return -EINTR;
-   110	
-   111		if (!__efivars) {
-   112			pr_err("efivars not registered\n");
-   113			rv = -EINVAL;
-   114			goto out;
-   115		}
-   116	
-   117		if (__efivars != efivars) {
-   118			rv = -EINVAL;
-   119			goto out;
-   120		}
-   121	
-   122		pr_info("Unregistered efivars operations\n");
-   123		__efivars = NULL;
-   124	
-   125		rv = 0;
-   126	out:
-   127		up(&efivars_lock);
-   128		return rv;
-   129	}
-   130	EXPORT_SYMBOL_GPL(efivars_unregister);
-   131	
-
+diff --git a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+index 0394b948443b3..3d7982f934e0d 100644
+--- a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
+@@ -877,9 +877,13 @@ &serial_0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&bt_en>, <&bt_res>, <&uart0_data>, <&uart0_fctl>;
+ 
++	uart-has-rtscts;
++
+ 	bluetooth {
+ 		compatible = "brcm,bcm4330-bt";
+ 
++		max-speed = <3000000>;
++
+ 		shutdown-gpios = <&gpl0 4 GPIO_ACTIVE_HIGH>;
+ 		reset-gpios = <&gpl1 0 GPIO_ACTIVE_LOW>;
+ 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
+diff --git a/arch/arm/boot/dts/samsung/exynos4210-trats.dts b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
+index 6bd902cb8f4ad..20fe148387fc2 100644
+--- a/arch/arm/boot/dts/samsung/exynos4210-trats.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
+@@ -541,8 +541,13 @@ &serial_0 {
+ 	pinctrl-0 = <&uart0_data &uart0_fctl>;
+ 	pinctrl-names = "default";
+ 
++	uart-has-rtscts;
++
+ 	bluetooth {
+ 		compatible = "brcm,bcm4330-bt";
++
++		max-speed = <3000000>;
++
+ 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
+ 		pinctrl-names = "default";
+ 		shutdown-gpios = <&gpl1 0 GPIO_ACTIVE_HIGH>;
+diff --git a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
+index 91490693432b6..744039068e8f3 100644
+--- a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
+@@ -634,8 +634,13 @@ &serial_0 {
+ 	pinctrl-0 = <&uart0_data &uart0_fctl>;
+ 	pinctrl-names = "default";
+ 
++	uart-has-rtscts;
++
+ 	bluetooth {
+ 		compatible = "brcm,bcm4330-bt";
++
++		max-speed = <3000000>;
++
+ 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
+ 		pinctrl-names = "default";
+ 		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
