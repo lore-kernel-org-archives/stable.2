@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355617;
-	b=R9MFxLYg9K7siYHtUyT1+RXBHcGLZ55Y4lHzxe5yBK2yCf3L9LrOpRERqM5+FaIU9Q+m
-	 SFdsFyoTIgpozaKgtzojclTsHdT1GhcyLipuLSMLrV/cnm+1kMTKCbEQvJHiodkLtHug/
-	 GL2eScytAQYM+FbQodRE6ly6AdP3mD725W60y8C7ku88pwSaqnga/lgVHapG6ry+C7u7t
-	 cvWFJywQvzh/3PaxR6+k9YOAPnFn21ZNoV3Rl+5in8kXGcd7UO04B7d/RJc5NN6I6TwkQ
-	 ZNcQZxTm52mPCpWkjH/NDUbkwZThRQk/UDLR5It24XLdtxdt6A7YPdQlUdqS9ZlCceA==
+	t=1797355620;
+	b=HK1V8Ct/JWt5EKu3SU2QbO/b0ER8MAYbaqKeQzfm7j7iQqDrWvhgUgtTewQITLjTUy6p
+	 Zyfotku+WyFqY1w9ZFTN4btzg56+rUTQjtUxTxq1IBmLV8pxnR6Y859iU48x0cI6+pMc+
+	 uDKparUv9ee2/HuFh+vyxq37FiHld3cV8Jy2Qc+Qy3sOv6UYcLIAgjpDVsPmIQ1/lroV7
+	 PMNlTRp6kW0kgpa200QbPcAZpa1xEYK5nF8IxRNrusYpzIWWJ5zho468qJ1d42BVeb8sd
+	 dsxIUzVHuHphW2ukLmwIYx8Ht12cdjPhYbxYLBSs1lI7XKzonhtdIVHi2rfl+yP2Tow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355620;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Npi3QXp0d2dJWMLj2MR05I8eeFYSl6mgBeRyVpdOTDA=;
-	b=YtTIEw/fLIXmcrgEusJ1e/T5JQd1TJxEZX3UdNHkgbmz6uBq2SnKZzSgfpAa9mZEix36
-	 TYMshmYd38WirKN+usAcICOqPVOemOTDViy8YTvXoTi/MOmFDjiaFZnAQdOsVb9qCrsyH
-	 ND8+BOiYXZ8ds6WxVktpNnK7VBNdGs0rOBIXmnHidwfUt8yvLfw8uvpIb/Z0N6/r/3ax0
-	 Y6LY9ezgJwzCtYcLPI+4kLh5lFVbDsrzgib/0Fkxo7ZTmovPXipCpzb7rp6TQtzXl+V0c
-	 dLayIi8zmpTJ2XiFtcSgIPnPGYqKY3tUep1e72lOxeUwuHdiYcKxZByZeIg5D/13j3A==
+	bh=oNW41LKER69y0uh98y6apTw+mBe17TRLfbUD/hKiz2s=;
+	b=Pie2tBhG3sTmO5JnT8aVOAxsFrZTxWU++MDr/+r4niwRh83c21VAf/mQgRa59NlEGdhC
+	 Uzimo3bM1gc5fYvSeGu43Egr6P1oqqsxoORuWXpV8zB8S2tSb3R4ets2LtnuvEOvbJRpj
+	 CPI5LeByZVFCLj0Ook4TcNJwn/gGRcJodAjPoADWfM2H9Tf2TCmg/dZvpG0wltNfjavnI
+	 uSmDgw6Xv/17tmRDJvat+4qEYjoX/2cElGJ+OGe1ZzhzRq07nGWqeCgwRTV1NXAaCESBG
+	 /LO4mcj3vxBKTKNhvv1t4R05YQu1vfTqw4dYPN1+jQe979gPwoGRBl0luSFUPygZiDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rQO/2fGC";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srEpCW7t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98521606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F565606A681
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQO/2fGC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6BA1F00936;
-	Tue, 15 Dec 2026 17:26:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srEpCW7t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7B71F01564;
+	Tue, 15 Dec 2026 17:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355617;
-	bh=Npi3QXp0d2dJWMLj2MR05I8eeFYSl6mgBeRyVpdOTDA=;
+	s=korg; t=1797355620;
+	bh=oNW41LKER69y0uh98y6apTw+mBe17TRLfbUD/hKiz2s=;
 	h=Subject:To:Cc:From:Date;
-	b=rQO/2fGC/D+Qe4+nRct8qEnd7owPE3XxbeyPXqjsAeWQmF3aMuXlUQQrsv4VCMJix
-	 mk+m+mgRVV1CDMLCzz5lJzUlDJH2pi2bTd6zdj4VC0ng/zcCuDcFrjaxsG9xRe+t6O
-	 rxxWEZvXybraV2npKBJ7Sa0R8srZ9JRrldtyxS0k=
-Subject: FAILED: patch "[PATCH] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not" failed to apply to 6.12-stable tree
+	b=srEpCW7t6cR82s3J2h4k9FrtPUEUEe26lKChqL57x4XkEvmEltEi2dAOYxjJ3DFb7
+	 uNcEX4pToCFfnaMkHAhO3Js3cZNLVvh8NvSa65hOEfuZsl3hu3g/sG03OdTpIGBiqA
+	 5A8SciRo387j494TMrvaQ4ZMEqwX9t93oZxgtAz0=
+Subject: FAILED: patch "[PATCH] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not" failed to apply to 6.6-stable tree
 To: mhiramat@kernel.org,oleg@redhat.com,peterz@infradead.org,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:16:44 +0100
-Message-ID: <2026121544-autograph-coat-a6d3@gregkh>
+Date: Tue, 15 Dec 2026 18:16:45 +0100
+Message-ID: <2026121545-maturely-concur-15e0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 26ad5e531d98f084752eca22494ebcd320b9ba04
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-autograph-coat-a6d3@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-maturely-concur-15e0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
