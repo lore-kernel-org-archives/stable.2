@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378823;
-	b=To7s/rKMN+GTpd5zIlw3mRHNWuvLLPOV2+WvA4lTuSzco1a8I9BEBkGwyBYQT2D/lzsM
-	 TFfuGr6j5GK2SnWA/gKQlR5vG6rbKk5TFDkeSBm+mbIaK8m0LZ1/lazNr0uEPMjh4NOsd
-	 iv4/r9wFS/LGqrE5aiDz/oSC8e7wtBbMjJQ/z6GfqOVMdOCWGhJUwmcFmaIGf4wzXebRU
-	 gK452AUwmbnePyFBzfOXoQKm0NrxEz83bukWtxNSpSutXtgQ44bAnO70ndmru1dTTwnEz
-	 nL1Hyoi7OfzIUYYiE1QAPlfvZm9BHEY298YLJIkMOmzSsVkNVST1s6zTdfVrCIkORGA==
+	t=1797378831;
+	b=nvJO5L6PEJ++NNQyoPasf/XwiSQ4X92BLdMBDihRVIMuf/Pg6AGcJBLw5aQFifFadfdh
+	 9QDA8YjeR3JWqwoWHc23nHwxgrm+ti2kCafqUkcabws64t+eV5QJ7k8r3rwDTNVaNsnll
+	 M+pBuHreDBDebrdcHZZlmnMOPGNuOu3jZXKLQb0iQqPljgVgo+ZtHUzAZGOzBVWH3HqmA
+	 z/QzNqmbXzUSLgnaozEijyUZZ/DnpJEai0Bg0dJPjGepAtsqdnM6Q3XQIS49BNADfd+1J
+	 7wP8Mrb2rwB3SMVCDoQ4qnox+euAhf/FHyAfsgSvd0sx8jp3FIZr1kDS2YhaUA0H4hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V3oCetmbNYtcFgAgn0gBnc+ZoXENLfdKg5uFuEX6Xkg=;
-	b=GBz3QB+6vRmy/F9IhkbfSxedCQ6nZVIgn2z/J64BhCrXnDYKIKQ+tqlXYuTg1H6iGYK2
-	 DKx/QiMfGqNUOVHRhPTjKfxlvf6F4Mihpm/laxr9IaQQ9SIFzGbBY5EzUKEGV6wc1aftb
-	 iNx8GWvwLbUtOGit0g3XQHKeCnbhd+UQKaDgXQDeS21tP+/eC8AI+l6l9VE/+jAum8VpD
-	 m98sdBt5XxAEBknGB+jQsye2lvcCHzlGuiMYdXFlWQsTVvcUEZ6+70wdoTwn00W5+d36l
-	 a9Gt3+mFuZ59Wa8ZfiLFTwvsOlWor6EhWWYGzt3Q1IkrSBayLqlSUGVdi6m8GQzq9CQ==
+	bh=buw2NNAWztYO2z7QwAuCWtr8IdOG1u8UIDicw7KpahA=;
+	b=icrSq1SdWxv7TGabDRdnHBEqytXWx+2UQs5KI3YE5uuQ11awRFHJo0SFONSZ22sgi819
+	 JZylHSeHQJBzT0hhees4B9+7ny78xcBH8P5HMN2NBNzRMRu2W7ofnXLc6kfp+FeF+rquA
+	 s/qj+cIIwuFxbnFZZsA5E/CHFMTfCARrAJB12PtFeBKnX0z07BD3Pk7IfkiUAfDahvjN4
+	 BvR82gXejY/06EbL2rmCXv9WAaoBJOg0B55cTC6UZz7lYxPsECkEM4fgH3uM60j86INjC
+	 zYq6E5lPdNnK0cp8S5EO6KECuhq/WwYRrDnmvs4gkC+2HGdeJFlXijwwXJxEMxzJX6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSl08H5h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhersH9k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E734606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99302606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSl08H5h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0681F00936;
-	Tue, 15 Dec 2026 23:53:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhersH9k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDCAD1F00936;
+	Tue, 15 Dec 2026 23:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378823;
-	bh=V3oCetmbNYtcFgAgn0gBnc+ZoXENLfdKg5uFuEX6Xkg=;
+	s=k20260515; t=1797378831;
+	bh=buw2NNAWztYO2z7QwAuCWtr8IdOG1u8UIDicw7KpahA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RSl08H5h5u4vBS4vBrEWyTUhmPH8j+NTTbioLQ6Zqf7lZl2TkGc1107RPyimGxks5
-	 yRKab7rBzG33LlE1nWCyvyT2ZcVUP8H856RZV8y1u2cf8mNNomNnybfjLjiQjowuxr
-	 snx5x1MrQndjguPDYSqak0bYPlkG1y1Lx3h5QeHviyNQEUiFSCbb/lI6bvL53cutp/
-	 YvwDYZ1v6xe1N1bQAoTQlbpVnqEWxrDDClNVSt1SMyOjaOEVmILM9J29dY2FY8jdW2
-	 oi6NvYVe/HxsT1ApKkl9b0/989nE9wSJNTGSJROf3G31jUP33tmW9Ahoh5XUebAJLB
-	 6ybCEAbkjj2MQ==
+	b=dhersH9kUfxKa2IutvAHxlSbLj2Cm4hKGRPwkmmPsH42ucTdEC7lt0uEgI//pjtbq
+	 P6WYAkO87EjR/55WEAN400ahcQMAp7sA1dZx/qSbjFNLGu3p+fyGA5WAlVzyW+4U7p
+	 x46rlQ2aJsFizCZReaKzn3vf30ZqtkTZToJ6toWV+XiBNCKNnV2YUsybIbt76etHgc
+	 XPeEPQMP/+p2tS5DmIBX0thviPFOAHzxwYMgFOFqc1ao0ruLGiKtR3hLJ1Le8puepb
+	 Jzx9d4eTpL86QkXThiUwzF2zb0exMepjntypG8nEbiCpl/1OkFD2pnNklAExsaENmZ
+	 mzzJ11+rryhcA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
+Cc: Egor Vorontsov <sdoregor@sdore.me>,
 	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Jani Nikula <jani.nikula@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG Strix SCAR 18
-Date: Tue, 15 Dec 2026 18:53:41 -0500
-Message-ID: <20261215235328.405412-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] drm/edid: Refactor DisplayID timing block structs
+Date: Tue, 15 Dec 2026 18:53:48 -0500
+Message-ID: <20261215235331.370501-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121514-protegee-luckiness-76b8@gregkh>
-References: <2026121514-protegee-luckiness-76b8@gregkh>
+In-Reply-To: <2026121506-purify-enticing-10d7@gregkh>
+References: <2026121506-purify-enticing-10d7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,111 +62,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+From: Egor Vorontsov <sdoregor@sdore.me>
 
-[ Upstream commit 202103f76df364623ef3f64303f4ed070d41476b ]
+[ Upstream commit d2310f047d70fcf7f7602dbb49d2eca345d31932 ]
 
-On Arrow Lake, VBT defaults the eDP pipe joiner enable bit to
-disabled, and commit 650471948e49 ("drm/i915/dp: Avoid joiner for
-eDP if not enabled in VBT") made the driver honor that default.
+Using le16 instead of u8[2].
 
-On the ASUS ROG Strix SCAR 18 (G835LXG), the bit in VBT is left to
-the platform default instead of enabling it, even though the
-3840x2400@240Hz panel requires the joiner to reach its native
-mode. As a result the mode is pruned and the panel is limited to
-120Hz.
-
-Since the VBT bit cannot be relied upon globally for ARL (it is
-needed to block the joiner on at least one other machine), add a
-machine-specific quirk, to bypass the VBT restriction and allow the
-joiner on this machine.
-
-v2: set panel->vbt.edp.pipe_joiner_enable directly in intel_bios.c
-(Jani)
-
-Fixes: 650471948e49 ("drm/i915/dp: Avoid joiner for eDP if not enabled in VBT")
-Cc: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: <stable@vger.kernel.org> # v7.1+
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16854
-Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Link: https://patch.msgid.link/20261113121106.3241899-1-ankit.k.nautiyal@intel.com
-(cherry picked from commit 6d00cec4c9becea6540f75820bc0837d14ea7611)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Suggested-by: Jani Nikula <jani.nikula@linux.intel.com>
+Signed-off-by: Egor Vorontsov <sdoregor@sdore.me>
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Link: https://lore.kernel.org/r/a7967d7884d48b15ca08ae78d687e73124f0ba04.1744708239.git.jani.nikula@intel.com
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Stable-dep-of: 8de994c733c0 ("drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_bios.c   |  5 +++++
- drivers/gpu/drm/i915/display/intel_quirks.c | 13 +++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
- 3 files changed, 19 insertions(+)
+ drivers/gpu/drm/drm_edid.c  | 28 ++++++++++++++--------------
+ include/drm/drm_displayid.h | 18 +++++++++---------
+ 2 files changed, 23 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_bios.c b/drivers/gpu/drm/i915/display/intel_bios.c
-index 97cbae2e547e2..3bfdcf5df6a03 100644
---- a/drivers/gpu/drm/i915/display/intel_bios.c
-+++ b/drivers/gpu/drm/i915/display/intel_bios.c
-@@ -40,6 +40,7 @@
- #include "intel_display_types.h"
- #include "intel_display_utils.h"
- #include "intel_gmbus.h"
-+#include "intel_quirks.h"
- #include "intel_rom.h"
- #include "intel_vdsc.h"
- 
-@@ -1570,6 +1571,10 @@ parse_edp(struct intel_display *display,
- 	if (display->vbt.version >= 261)
- 		panel->vbt.edp.pipe_joiner_enable =
- 			panel_bool(edp->pipe_joiner_enable, panel_type);
-+
-+	/* Some machines need the joiner regardless of what VBT says */
-+	if (intel_has_quirk(display, QUIRK_ALLOW_EDP_JOINER))
-+		panel->vbt.edp.pipe_joiner_enable = true;
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index dbeae02c76d6a..0d5d69c0a15e2 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -6629,23 +6629,23 @@ static void update_display_info(struct drm_connector *connector,
  }
  
- static void
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index e3303d5146e89..ec3a79c87e73d 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -108,6 +108,16 @@ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp)
- 	drm_info(display->drm, "Applying Enable DPCD Backlight quirk\n");
- }
+ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
+-							    struct displayid_detailed_timings_1 *timings,
++							    const struct displayid_detailed_timings_1 *timings,
+ 							    bool type_7)
+ {
+ 	struct drm_display_mode *mode;
+-	unsigned pixel_clock = (timings->pixel_clock[0] |
+-				(timings->pixel_clock[1] << 8) |
+-				(timings->pixel_clock[2] << 16)) + 1;
+-	unsigned hactive = (timings->hactive[0] | timings->hactive[1] << 8) + 1;
+-	unsigned hblank = (timings->hblank[0] | timings->hblank[1] << 8) + 1;
+-	unsigned hsync = (timings->hsync[0] | (timings->hsync[1] & 0x7f) << 8) + 1;
+-	unsigned hsync_width = (timings->hsw[0] | timings->hsw[1] << 8) + 1;
+-	unsigned vactive = (timings->vactive[0] | timings->vactive[1] << 8) + 1;
+-	unsigned vblank = (timings->vblank[0] | timings->vblank[1] << 8) + 1;
+-	unsigned vsync = (timings->vsync[0] | (timings->vsync[1] & 0x7f) << 8) + 1;
+-	unsigned vsync_width = (timings->vsw[0] | timings->vsw[1] << 8) + 1;
+-	bool hsync_positive = (timings->hsync[1] >> 7) & 0x1;
+-	bool vsync_positive = (timings->vsync[1] >> 7) & 0x1;
++	unsigned int pixel_clock = (timings->pixel_clock[0] |
++				    (timings->pixel_clock[1] << 8) |
++				    (timings->pixel_clock[2] << 16)) + 1;
++	unsigned int hactive = le16_to_cpu(timings->hactive) + 1;
++	unsigned int hblank = le16_to_cpu(timings->hblank) + 1;
++	unsigned int hsync = (le16_to_cpu(timings->hsync) & 0x7fff) + 1;
++	unsigned int hsync_width = le16_to_cpu(timings->hsw) + 1;
++	unsigned int vactive = le16_to_cpu(timings->vactive) + 1;
++	unsigned int vblank = le16_to_cpu(timings->vblank) + 1;
++	unsigned int vsync = (le16_to_cpu(timings->vsync) & 0x7fff) + 1;
++	unsigned int vsync_width = le16_to_cpu(timings->vsw) + 1;
++	bool hsync_positive = le16_to_cpu(timings->hsync) & (1 << 15);
++	bool vsync_positive = le16_to_cpu(timings->vsync) & (1 << 15);
  
-+/*
-+ * VBT on some machines defaults the eDP pipe joiner to disabled even though
-+ * the panel requires it to achieve its native mode, so allow it regardless.
-+ */
-+static void quirk_allow_edp_joiner(struct intel_display *display)
-+{
-+	intel_set_quirk(display, QUIRK_ALLOW_EDP_JOINER);
-+	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
-+}
-+
- struct intel_quirk {
- 	int device;
- 	int subsystem_vendor;
-@@ -271,6 +281,9 @@ static struct intel_quirk intel_quirks[] = {
- 	/* Xiaomi Book Pro 14 2026 */
- 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
- 	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
-+
-+	/* ASUS ROG Strix SCAR 18 G835LXG */
-+	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
- };
+ 	mode = drm_mode_create(dev);
+ 	if (!mode)
+diff --git a/include/drm/drm_displayid.h b/include/drm/drm_displayid.h
+index bc1f6b378195f..ddfd669095455 100644
+--- a/include/drm/drm_displayid.h
++++ b/include/drm/drm_displayid.h
+@@ -113,20 +113,20 @@ struct displayid_tiled_block {
+ struct displayid_detailed_timings_1 {
+ 	u8 pixel_clock[3];
+ 	u8 flags;
+-	u8 hactive[2];
+-	u8 hblank[2];
+-	u8 hsync[2];
+-	u8 hsw[2];
+-	u8 vactive[2];
+-	u8 vblank[2];
+-	u8 vsync[2];
+-	u8 vsw[2];
++	__le16 hactive;
++	__le16 hblank;
++	__le16 hsync;
++	__le16 hsw;
++	__le16 vactive;
++	__le16 vblank;
++	__le16 vsync;
++	__le16 vsw;
+ } __packed;
  
- static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index 4996419ae76bd..c64d0fc39905e 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -24,6 +24,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
-+	QUIRK_ALLOW_EDP_JOINER,
- };
+ struct displayid_detailed_timing_block {
+ 	struct displayid_block base;
+ 	struct displayid_detailed_timings_1 timings[];
+-};
++} __packed;
  
- void intel_init_quirks(struct intel_display *display);
+ #define DISPLAYID_VESA_MSO_OVERLAP	GENMASK(3, 0)
+ #define DISPLAYID_VESA_MSO_MODE		GENMASK(6, 5)
 -- 
 2.53.0
 
