@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346053;
-	b=mBcBCFGnUBjKgW2MkL+RV3U6YqYMT0PD7I1Z5mIMkbokV8YLGIRSNkobpb18ipizCEfV
-	 01ecfA+IuT/1b7MYyeb0mgOKPJ2ukUqi2txhCGZwFwLJITVoiHJi9ta7Wh34HBFwYEY0l
-	 qbefSxTSSajzOhXOGB6JdZ2fGjC9IwluTh2Dq9ez9vmSSrKtx0MOJx7Pcc4dgTJYqLUo2
-	 F6Ut1qwoMOfzLrYrKt1rjUc3DxDeKu+PlIULjG21UD5A/efUU0JqRMTpFMWvcc72mkyG+
-	 ODNCLAu17yF8cBDO5lJurJTllztnB54VVnjjCFNSWxF/o0jPVgg+dkgRlihEHb06yrA==
+	t=1797346056;
+	b=OFhgN9MQkjtvEPR7BFT+BVnQEEOepZIwkRQm1BePHGp3+fsXCejAPo8cJvUV49ms/1P7
+	 eFcWlAFpP0/7yg3LNQ50jeJFwPI6fpQ4Ve7DmL7wgRfIFfNhC/wdBsXbTdWlTM8P+JF+4
+	 y5fNmhE9QF2nCH0lKsR8v4vhI6GmSLDJm2fxXGELdQRTuI3LBxXMs7NVagWm0rKcfsyKb
+	 WZH+8nOct9Z3+A1zZTkb6MCPtcaGOW88XfCELWovxvpaSX7au47YOmxD2kc1k2QIxj5+d
+	 OZsZaro/lK38F8+VDeFzrbSlR4x0rn61s3J6OOjYYy3jhjPB4iMoBJ50wBbBzagAV5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346056;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NNI62wr2Ipa0/xejD29Go99wxx0Dj1cA0Q6uYkDh2Bk=;
-	b=N2hg2SxfZl3+nGzH4vye/Vtw0YC3/cxt7iXLo2+VHaeqrbLYJasI0+14EHI0XlFOIz6l
-	 4fprKV55v0dq6tBDM+gmbMhXOx+ojEqDk7VekGDUdY5j9dm4guLtqhyhCt6Rj2G4isRun
-	 82l/PGj9P6af+AwNQCSk01lPrVfBpmE9gIaOsVYI3aWVTkvjN8z7AqTPmOzJFQs4ToEVq
-	 K+9gntUgA+PhnSrq9Jd2oTUr1fL2WEv4NApUceygTWMNZ3Hh1DkiklaaeSDrn/onHljwu
-	 86DGA90YfDfZitZ3uX8BjzvSn4KOp0xEXjctmDculScSudQyth/bsFmHkMwnmJgg3bQ==
+	bh=qNj8VD/d9rtI1QPcJ9dWTYaS30lU8qH8PjFtD/4TOM0=;
+	b=SF5K1ABYvt7ykrxjd0WQmEEA+4yQfvhZ4pgHSz+E0NzP2vd7sqm1wwOhVTkCEWhGnmki
+	 mleuF0dVEEskUPCEaAJl8c6r2ol+56IfGNpaE+6J58kA4MnwC1AwXH/iH0oU2hgHHXwto
+	 qZsofkyZid6jtOVyCwdmFuVoc+mGCSJuE1woZwJcuZpZjTv5FmRBVnsmnUebP7kGppe+Z
+	 2AU8LnCv/nF1GndO5Tveb1NCEgKaPKtgnIw/8GzCM12nqsBn0d2+WH2vA5nsrvVvuHFJk
+	 4OeRP/00QdjPQhInxm7Q6gDk2MNeMU2amVerAXuOZ4Bj+Kny+TNs9Erftm9Ibx+e5ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JsmpVOuM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gi+J9o8T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A1D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD5606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JsmpVOuM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 813391F00936;
-	Tue, 15 Dec 2026 14:47:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gi+J9o8T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 668F51F00936;
+	Tue, 15 Dec 2026 14:47:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346053;
-	bh=NNI62wr2Ipa0/xejD29Go99wxx0Dj1cA0Q6uYkDh2Bk=;
+	s=korg; t=1797346055;
+	bh=qNj8VD/d9rtI1QPcJ9dWTYaS30lU8qH8PjFtD/4TOM0=;
 	h=Subject:To:Cc:From:Date;
-	b=JsmpVOuM74mt/Fw2YH7jD1MmYgcEyOMZqBh4vMMDONZs6Rf2LRjIYW1fWbsJ6U7Yi
-	 VB/nP4AJ9xb45Vvg7dG+1v/wfo1AmJz+zysj5lBL2rm4tueWzQd3GrzzLa0ut40o1b
-	 YjtNL0CegQJz/cghwhyOqCOqrxNU4+2Fuuu+5110=
-Subject: FAILED: patch "[PATCH] drm/amdgpu: preserve userqueue WPTR BO relative offset" failed to apply to 6.18-stable tree
-To: kevin.wang@amd.com,alexander.deucher@amd.com
+	b=Gi+J9o8TQ5aHLdOCwlpwLhy2m3KSIFetsPPUDISime+RMHDahdZ9FzqowRgePGWvu
+	 7V/1wWOv4Wev/qVV3irfM1N9j9kSry9lDcsg2sDbNA6f5CNRvkHqfyUDIQ0CYvLtzr
+	 2Lut+FcCPs5lT11zmLyFuVKVWz80FJSaCeDdJU58=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: fix use-after-free in create_process() error path" failed to apply to 6.12-stable tree
+To: getshell@seu.edu.cn,alexander.deucher@amd.com,felix.kuehling@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:43:33 +0100
-Message-ID: <2026121533-puma-baggie-105f@gregkh>
+Date: Tue, 15 Dec 2026 15:44:44 +0100
+Message-ID: <2026121544-smile-thursday-efa2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x e78ada799a1bb8b459054c0337e874cfcae80318
+git cherry-pick -x 389ce3e5088d5156921fba809f759dc778d834b4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121533-puma-baggie-105f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-smile-thursday-efa2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,72 +79,128 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e78ada799a1bb8b459054c0337e874cfcae80318 Mon Sep 17 00:00:00 2001
-From: Kevin Wang <kevin.wang@amd.com>
-Date: Wed, 2 Dec 2026 16:41:30 +0800
-Subject: [PATCH] drm/amdgpu: preserve userqueue WPTR BO relative offset
+From 389ce3e5088d5156921fba809f759dc778d834b4 Mon Sep 17 00:00:00 2001
+From: Hongyan Xu <getshell@seu.edu.cn>
+Date: Sun, 8 Nov 2026 18:56:17 +0800
+Subject: [PATCH] drm/amdkfd: fix use-after-free in create_process() error path
 
-The WPTR producer word may live at a non-zero offset inside its backing BO,
-e.g. when the user shares the BO with RPTR or the queue buffers.
-MES polled the start of the BO instead of the actual producer word,
-so pending work incorrectly appeared idle.
+create_process() publishes the process in kfd_processes_table before its
+last failing call (alloc_notifier() must find it there), and its error path
+frees it with a bare kfree(), ignoring the refcount.  find_process() takes
+its reference inside the sRCU critical section but callers use the process
+after leaving it, so synchronize_srcu() misses them, and the error path
+cannot unref once either: it holds two (kref_init() and the one keeping
+free_notifier() from starting kfd_process_wq_release()).
 
-Track the offset of the producer word in the queue and apply it
-when computing the WPTR GPU address at mapping and restore time.
+Release the process as soon as it is visible: take the lead thread
+reference right after lead_thread is assigned, run ida_init() before
+mmu_notifier_get(), so the release work is safe on a half-built object.
+The published error paths unlink with hash_del_rcu(), synchronize_srcu()
+and drop both references, so the last one runs kfd_process_wq_release().
+Both labels hold exactly two references, so nothing is freed early and no
+path falls into the unwind the unpublished labels keep, now with
+put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
+pqm_init()'s 128 byte queue slot bitmap leaked per failure.
 
-Fixes: 5fb2f7fc21a3 ("drm/amdgpu: map wptr BO into GART")
-Signed-off-by: Kevin Wang <kevin.wang@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1e3f8ba397302173d1642805b2da535fe0717856)
+(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
 Cc: stable@vger.kernel.org
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 9fc8e9e97595..ad9ecc76f8d6 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -1223,7 +1223,7 @@ amdgpu_userq_vm_validate_and_restore_queue(struct amdgpu_userq_mgr *uq_mgr)
- 			goto unlock_all;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index ee1381174b97..46f70ed1d551 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -1692,6 +1692,11 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 	mutex_init(&process->mutex);
+ 	process->mm = thread->mm;
+ 	process->lead_thread = thread->group_leader;
++	/*
++	 * Take the reference on the lead thread before the process can be
++	 * released through kfd_process_wq_release(), which drops it again.
++	 */
++	get_task_struct(process->lead_thread);
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 
+@@ -1741,13 +1746,17 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 	 */
+ 	if (primary) {
+ 		process->context_id = KFD_CONTEXT_ID_PRIMARY;
++		/*
++		 * Must be initialized before the process can be given to
++		 * kfd_process_wq_release(), which destroys it.
++		 */
++		ida_init(&process->id_table);
+ 		mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
+ 		if (IS_ERR(mn)) {
+ 			err = PTR_ERR(mn);
+ 			goto err_register_notifier;
  		}
- 
--		queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset(bo);
-+		queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset(bo) + queue->wptr_offset;
+ 		BUG_ON(mn != &process->mmu_notifier);
+-		ida_init(&process->id_table);
  	}
  
- 	ret = amdgpu_evf_mgr_rearm(&fpriv->evf_mgr, &exec);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-index 488dc21d7c81..e3c14e784f24 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-@@ -62,6 +62,8 @@ struct amdgpu_usermode_queue {
- 	struct amdgpu_userq_obj	db_obj;
- 	struct amdgpu_userq_obj fw_obj;
- 	struct amdgpu_userq_obj wptr_obj;
-+	/* Byte offset of the producer word in the retained WPTR BO. */
-+	u64 wptr_offset;
- 
- 	/**
- 	 * @fence_drv_lock: Protecting @fence_drv_xa.
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-index 1b76c10d1ac2..9e4bd88044f9 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-@@ -72,6 +72,8 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
- 		ret = -EINVAL;
- 		goto fail_map;
- 	}
-+	queue->wptr_offset = wptr - (wptr_mapping->start << AMDGPU_GPU_PAGE_SHIFT);
-+	queue->wptr_offset += wptr_mapping->offset;
- 	/* Keep WPTR BO under eviction-fence control instead of pinning. */
- 	ret = amdgpu_evf_mgr_attach_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr, wptr_obj->obj);
- 	if (ret) {
-@@ -85,7 +87,7 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
- 		goto fail_map;
+ 	err = kfd_process_alloc_id(process);
+@@ -1757,7 +1766,6 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
  	}
  
--	queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset(wptr_obj->obj);
-+	queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset(wptr_obj->obj) + queue->wptr_offset;
+ 	kfd_unref_process(process);
+-	get_task_struct(process->lead_thread);
  
- 	drm_exec_fini(&exec);
- 	return 0;
+ 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
+ 
+@@ -1766,8 +1774,39 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ err_alloc_id:
+ 	kfd_process_free_id(process);
+ err_register_notifier:
++	/*
++	 * The process is already in kfd_processes_table, so find_process()
++	 * may have handed it out with a reference taken on it.  Unlink it
++	 * and wait for the readers that are still walking the table before
++	 * dropping the references held here: afterwards no new reference
++	 * can be taken and the ones already taken keep the process alive.
++	 * The memory is then freed by kfd_process_wq_release() when the
++	 * last reference is dropped.
++	 */
+ 	hash_del_rcu(&process->kfd_processes);
+-	svm_range_list_fini(process);
++	synchronize_srcu(&kfd_processes_srcu);
++
++	/*
++	 * kfd_process_wq_release() frees the memory, but it does not
++	 * destroy the queue manager: on the normal path that is done by
++	 * kfd_process_notifier_release_internal(), which neither of these
++	 * two error paths can reach, because no mmu notifier was
++	 * registered for the process.  The process is unlinked and no
++	 * reader can reach the pqm any more, so destroy it here, before
++	 * the references are dropped.
++	 */
++	pqm_uninit(&process->pqm);
++
++	/*
++	 * Drop the reference that keeps a failing free_notifier() from
++	 * starting kfd_process_wq_release() and the one taken by
++	 * kref_init().
++	 */
++	kfd_unref_process(process);
++	kfd_unref_process(process);
++
++	return ERR_PTR(err);
++
+ err_init_svm_range_list:
+ 	kfd_process_free_outstanding_kfd_bos(process);
+ 	kfd_process_destroy_pdds(process);
+@@ -1777,6 +1816,7 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 	kfd_event_free_process(process);
+ err_event_init:
+ 	mutex_destroy(&process->mutex);
++	put_task_struct(process->lead_thread);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 
