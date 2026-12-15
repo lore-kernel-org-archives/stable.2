@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355660;
-	b=l6yFPCLkgRD1R9sZ4jC1mIpcXI9SvPOBv9KrvH0I+GKhtbfIdVEKOxrYm7/LIWxqL3Zs
-	 mWAimqI7bgXnexkaFkdLNBaC6te9iJinnSiUPMsljygDU64Zh2sLgOXC29j1yNq7EVowe
-	 gtORZigG2dJzV3XB3MQhsSVfA7sFMVu7TG+VuAyJxXBTB7F99Xn0D613lG1KXnFqeGnRy
-	 g91gzED7EV36d5AQCeCwCI/GcLkyOL9RklCe4441dg3sY3wyUkdbmdXlTrhtbIvXtaPbA
-	 /9cxMeZTvJlAYFTA/6XhKL/icnYf93D80fu+t8Pim9VModhMmvANUFF37pU3ZXyKEaA==
+	t=1797355663;
+	b=v+Ce7wRBFaNFUvyOEu1KSJ3Id0oiUVboD7VCfrOftIqJBbITdw5cZf+95X6wBLSht7rH
+	 4kCGzoZVYEtrOLywR/uIj0bCVn6Igfqggt6LYuVf/3JSvjZwY5aC7oG2fu/V4FhsESzzA
+	 dRjdK1pjhR7kwbw+B+syT640kBLIusFQfW/wfj2kxNlr9Jo8r55lj0lE9ehtjblDb7coj
+	 rlEhr2X1IxeQUUD5HxFrkoctpsxFgtz62g43FxDLHJ5N/TjMagTSNgM8Hjmfb+TLqDFBZ
+	 gXUSrzUt4XigzKuK3FedC8lf1Vh5hl/VaUNj4QCGnCi4dGjXrH9iHYGXBthc6ZCRXXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355663;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=utfC7BkJCru2ra501K4++qoG9OhegYImofMZxPZl26c=;
-	b=X3O6v1ocv1/3OaFYBtFBH8QQe3lnxFQnA7kAOinx+HBjARF21aK8AE4f04ZSL68GCTr5
-	 VQckLy3pvNDni5FehgEDOE34+yR0OA/JXKuWTfRPEQEYSeAfhmZSLGz6f5ElKcPg0eMx7
-	 nzwSespWcUC/0TKdVheiCGkns55m/SYudL30PM8z8P/UK/PqgZIRiuVCRLhJjWPhTr7YB
-	 9FXFF+l61Sqzik5knThfdRxNy7Pl1chSqBhY3fTwgu5Ex7ELhCo9GzgmWkBdYc9amlPuD
-	 kxKmx9dHJJYA2aW0y7XF+AcGcc10dCebTZ0xCv+lYBL0xjFVJnIDsoVed8A/bqYKv7g==
+	bh=MwclgE/KCr+fOiQXlaiCLjOSL+6N6XdFYrOIW+L5qAw=;
+	b=LuaIEbgJtGf+oRsKCoS/cu3y/UxH8L4wV05rAjzhCsCgf5BadjRhSrcu75urFaT5Jofs
+	 SGHWEHywYPtLK80ShCW5hrcP3r06TCztdYRfoIb+9Us4diE8ohbPToawwsSVPsS97JJix
+	 vHyw6L1Tzsoztk9Wd1GrHGXGo09tRGwWmCEoD/4rUtOf9vetYbYZTRx9tZJLiA0p302rJ
+	 0BVt08LZOD0rwCLeH7tfdXxp8r/5h4DYKpYMW0nLKSb8obpYhPeyMzW18WxzbGaxjE0cb
+	 KqfwP5N4AyC/r6wY7Bom4DQyHPhmKhzVsZEz7rkJMAEKIiTj750cTGt3jND5Obx+aEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wGUWYe8/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0m17BX4n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3765A606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12222606A33D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wGUWYe8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526361F00936;
-	Tue, 15 Dec 2026 17:27:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0m17BX4n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 347F91F0156E;
+	Tue, 15 Dec 2026 17:27:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355659;
-	bh=utfC7BkJCru2ra501K4++qoG9OhegYImofMZxPZl26c=;
+	s=korg; t=1797355662;
+	bh=MwclgE/KCr+fOiQXlaiCLjOSL+6N6XdFYrOIW+L5qAw=;
 	h=Subject:To:Cc:From:Date;
-	b=wGUWYe8/0iHODwffjFnW8diQQTX1HmqW+CSAag9OWw+sg1tjqH0PBAsSS/eIfV8rS
-	 zgyiJgKnLP0B0Qq5wgxD1VF6j63OjPB3ZYZXiEmy3lttjO/Umy6JuZBSa/e1jb9n+l
-	 0AHGBDXBf+ZZvyKT2Y26p0JEVSO1oc+PAGdfCpAU=
-Subject: FAILED: patch "[PATCH] net: ethernet: mtk_eth_soc: reset dma_addr for every RX" failed to apply to 6.6-stable tree
-To: sandeeph@loljews.com,eugene@fiftyone-percent.net,pabeni@redhat.com
+	b=0m17BX4nXW31OGRTnGy2Na/TsbhgmGQcbQKkuAC7j7jtq5j+yyrkQtjhEgcYJ1mwq
+	 yh00nz514f1iq6Pv+BRwJc2wkDqmJXjF6PBFRmauQWdHbskQqFSnX6rHYD/mnnTMu7
+	 j4ehRKAh/GmuWH8B367tAhXUiaa9kO0hSI4P/JpM=
+Subject: FAILED: patch "[PATCH] mm/hmm: account for subpage offsets in device-private PMDs" failed to apply to 6.18-stable tree
+To: jm5905938@gmail.com,airlied@gmail.com,akpm@linux-foundation.org,apopple@nvidia.com,balbirs@nvidia.com,christian.koenig@amd.com,francois.dugast@intel.com,jgg@ziepe.ca,leon@kernel.org,ljs@kernel.org,matthew.brost@intel.com,mpenttil@redhat.com,patchwork@emeril.freedesktop.org,sj@kernel.org,stable@vger.kernel.org,thomas.hellstrom@linux.intel.com,vbabka@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:20:01 +0100
-Message-ID: <2026121501-boasting-program-8917@gregkh>
+Date: Tue, 15 Dec 2026 18:20:58 +0100
+Message-ID: <2026121558-crushable-barricade-eb91@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 62a62abea3150f4ada4bda942e5b520a3c54dad1
+git cherry-pick -x 66553146ef02aecf683bdca922a92e5471f8ffdd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121501-boasting-program-8917@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121558-crushable-barricade-eb91@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,81 +79,81 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 62a62abea3150f4ada4bda942e5b520a3c54dad1 Mon Sep 17 00:00:00 2001
-From: Sandeep Haemoon <sandeeph@loljews.com>
-Date: Tue, 1 Dec 2026 01:16:10 +0200
-Subject: [PATCH] net: ethernet: mtk_eth_soc: reset dma_addr for every RX
+From 66553146ef02aecf683bdca922a92e5471f8ffdd Mon Sep 17 00:00:00 2001
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sat, 31 Oct 2026 15:07:58 +1100
+Subject: [PATCH] mm/hmm: account for subpage offsets in device-private PMDs
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-mtk_poll_rx() keeps one dma_addr_t across the whole poll loop and only
-refreshes it when a replacement buffer was mapped for the descriptor
-being processed.  The paths that jump straight to release_desc (no
-netdev for the source port, MTK_RESETTING set, or a refill allocation
-failure) re-arm the descriptor with the buffer it still holds.  The
-address written back must therefore come from the descriptor's own
-rxd2, and the release path relies on dma_addr being DMA_MAPPING_ERROR
-to select those bits.
+When a query starts inside a device-private PMD owned by
+range->dev_private_owner, hmm_vma_handle_absent_pmd() still fills the PFN
+array from the folio's first page.  The returned PFNs therefore refer to
+earlier pages rather than the requested subrange.
 
-The declaration was moved to function scope and initialised to
-DMA_MAPPING_ERROR by commit e10a35abb3da ("net: ethernet: mtk_eth_soc:
-fix uninitialized variable"), which also added the first check for
-that sentinel on the release path.  The check was later replaced with
-the FIELD_GET(rxd2) fallback below by commit 6e0490fc36cd ("net:
-ethernet: mtk_eth_soc: fix SER panic with 4GB+ RAM").  Because the
-sentinel is
-only still true before the first successful mapping in a poll, that
-fallback has only ever been taken before that point.  From the
-second iteration on, the previous descriptor's high address bits are
-combined with the current descriptor's low bits in rxd1.  With
-MTK_36BIT_DMA and DRAM above 4 GiB the hardware then DMAs the next
-frame into kernel memory the driver does not own, silently corrupting
-it, and the driver passes the stale contents of the untouched buffer up
-the stack.  mtk_rx_clean() unmaps the same mismatched address during a
-SER, which is the panic that commit was fixing.
+Nouveau's GPU fault path can query one page of a device-private PMD at a
+time.  Xe's SVM fault, prefetch and userptr mapping paths can also query
+subranges of their own device-private PMDs.  An unprivileged process with
+access to the GPU render node can reach these paths on hardware supporting
+device-private THP migration.  Xe can read the wrong application data or
+silently overwrite earlier pages of the same process's device-private
+folio.
 
-Eugene Markus reports that on an MT7988 board with 8 GiB of RAM,
-misdirected frames corrupted page-cache and page-table pages.
+Nouveau aligns a one-page GPU fault to the PMD head by subtracting the
+fault offset from the returned page.  The faulty HMM PFN already refers to
+the head, so this subtraction can select a page before the folio.  If the
+preceding page belongs to another allocation, GPU access can expose or
+overwrite unrelated userspace data; an invalid page can also fault the
+kernel during its address conversion.  This worst case follows from the
+source, but has not been demonstrated on a real GPU.
 
-Reset dma_addr to DMA_MAPPING_ERROR at the start of every iteration,
-so a descriptor that is released without a new mapping keeps its own
-address bits.
+Add the query's PMD-relative page offset to the initial PFN, as the
+present PMD path already does.
 
-This change depends on the FIELD_GET(rxd2) fallback, so that commit or
-its stable backport has to be present: on a tree without it the
-release path would clear the high bits instead of preserving them.
+The device-private PMD migration machinery first shipped in 6.19.
+Backport this fix to the maintained 7.3.y stable series; the HMM path
+exists in 6.18.y but cannot be reached through an in-tree PMD-producing
+device-private migration path there.
 
-Fixes: 2d75891ebc09 ("net: ethernet: mtk_eth_soc: support 36-bit DMA addressing on MT7988")
-Cc: stable@vger.kernel.org
-Reported-by: Eugene Markus <eugene@fiftyone-percent.net>
-Link: https://lore.kernel.org/all/17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net/
-Tested-by: Eugene Markus <eugene@fiftyone-percent.net>
-Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
-Link: https://patch.msgid.link/patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/179342234355.4.16705453209886955762@gmail.com
+Fixes: 10b9feee2d0d ("mm/hmm: populate PFNs from PMD swap entry")
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261121160037.1a479f3c8b4e860bc23c106d@linux-foundation.org
+Reviewed-by: Mika Penttilä <mpenttil@redhat.com>
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Francois Dugast <francois.dugast@intel.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Patchwork <patchwork@emeril.freedesktop.org>
+Cc: SJ Park <sj@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: <stable@vger.kernel.org>
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 21abeccfe094..6c8b039fad41 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -2210,7 +2210,7 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 	u8 *data, *new_data;
- 	struct mtk_rx_dma_v2 *rxd, trxd;
- 	int done = 0, bytes = 0;
--	dma_addr_t dma_addr = DMA_MAPPING_ERROR;
-+	dma_addr_t dma_addr;
- 	int ppe_idx = 0;
+ mm/hmm.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 9871d3c3cd07..2b307992f86c 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -355,7 +355,8 @@ static int hmm_vma_handle_absent_pmd(struct mm_walk *walk, unsigned long start,
+ 	    range->dev_private_owner) {
+ 		unsigned long cpu_flags = HMM_PFN_VALID |
+ 			hmm_pfn_flags_order(PMD_SHIFT - PAGE_SHIFT);
+-		unsigned long pfn = softleaf_to_pfn(entry);
++		unsigned long pfn = softleaf_to_pfn(entry) +
++			((start & ~PMD_MASK) >> PAGE_SHIFT);
+ 		unsigned long i;
  
- 	while (done < budget) {
-@@ -2219,6 +2219,12 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 		u32 hash, reason;
- 		int mac = 0;
- 
-+		/* The release paths below hand the descriptor back with the
-+		 * buffer it still holds, so only overwrite its address when
-+		 * a new buffer was actually mapped for it.
-+		 */
-+		dma_addr = DMA_MAPPING_ERROR;
-+
- 		ring = mtk_get_rx_ring(eth);
- 		if (unlikely(!ring))
- 			goto rx_done;
+ 		if (softleaf_is_device_private_write(entry))
 
