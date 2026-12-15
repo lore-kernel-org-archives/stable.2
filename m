@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352855;
-	b=W1hlwVeL5Dg9kLCNwoGPhCs08sT5f6Ip1ONy3gPAoMW0+D4Xtug58kULeDbGo6Poj2zs
-	 g77o06i34tjmP75ff6cd+h/C0VFOaOm+MenVUh+LQ94yWFpUdoUuvDkezd7RWtzwL/jyu
-	 /xXhPi0/Dy1w3++rHMCPJy/+EsVXLMuu65rgfOVnzScU3Nf0m0SKjYOttZ/DQeIfO82Rh
-	 BiV6yZbgmSw7YVp5my6EPHSSgn2SXkMe309PB+YGDclvNBruugoBSEBbkHv/xKm0rRthg
-	 d1CwhB4Z7rBm88dH4E9X4vqRW3ju2JQQWHS6MLKNeyaqJ2KBUPvEjj6SJvg/SR199dw==
+	t=1797352856;
+	b=jwnxUZ+je90K/rl+ws0eVXcwA/t8yBBoV8EdqsnWrAq5D1PaxWsyNKSb8Uhy5jJHVgzN
+	 CPJn5C9+LlJTLQaqrNocsqeVnDRz7Rv4S/ImqXEVz1SwVAw/ZbnOyCnKzwEHpiCraHAqN
+	 IFmYQ45jyeuxm1VdJQTZ3OUPeALLhox7+A1eVSA0tLtfg8iev7OpVUz6V9edwpzKP9obV
+	 IVBD9l+1qUDXlN8PgMy4Vb2m5fz1ynQ2RN9U1IgDrRUzaBXJxCsYQTIMhMKittwZhVmnd
+	 JmehktJ52MoYXR61n7XosGnvPghCbrLXM5EZurRsvHKSsUuRMWt9T1TjM//xJyGRmCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YYNXQeCI+FVdEGqnh8zAZgRetHSWG0RwYjVylXl1XQk=;
-	b=28qkRZbC/FpjINDVLMt6rvKSzVjRKYgw4YeoVcB0r3JmmXNwYUBxKIKsb0OUl3wdW/FB
-	 nv82H7nqdFY+Rc60LX82Wpp18OyJuufragVzTyk3ScEJct3pIJpD5rA3LfaZ+z4sJGIq9
-	 XEcE3Huh2hgEblQUgl8qJBT+PYM/MI8CKRtvC9DPe+DrLXbuAjlq4Mm+uxvG6syZq7Yxs
-	 y24KX7jx7kDsEDXHr2XquFJkmkd5xM0qeZsTngmo2CLrqsQkD5qPi/cc/weGqP2wNP63j
-	 THCOypuOCUeampsqzrJd5hCXuNGRqxEGmquAH1v7OGs5g4pgDEdv+feGgopDZsUaSkg==
+	bh=oiXKPuNol2Upw/070NMsPZn4sk6klTIRiKdj/5LMjgg=;
+	b=Km6wxsuYBH5qVJO5pCy5zTHuY8s5KtDUwb18cgKMI2OsVSGT4WxI26jBRzMReLugw5QH
+	 IkTBOwh0zhnn6EqAxHtVHFZ9QWDgihTPIYsfjHGQHIxOJ3fCjsjqb9NQulimM66DKhY3o
+	 lyzFnzsWn+GHuUy+VH9IY/2K4I5bESAl3OIE4ZgoTFyk06onUgsvpEHgVqCZ3R1FNowuo
+	 Z4a6QUORAEawXG3bt8oiUNTnqpHACzJcNr1gUK6Fr3qdiOPs0nMxhNQnSxqn0bPJPOZHN
+	 we477S/LeWl98AAwjOQbCLfXYPz5NkzCsf9l3SBBOt9qpyJhlsJqGMMsJaMbEi7JCyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtvYixzo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDdQPK1B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04E1606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6681606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtvYixzo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302081F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XDdQPK1B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF721F00936;
 	Tue, 15 Dec 2026 16:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352855;
-	bh=YYNXQeCI+FVdEGqnh8zAZgRetHSWG0RwYjVylXl1XQk=;
+	s=k20260515; t=1797352856;
+	bh=oiXKPuNol2Upw/070NMsPZn4sk6klTIRiKdj/5LMjgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtvYixzoj5EDdXldkTd5+n4pyP8meZh+D8U/nAyQZjncGgXsGY3nLKtEZqXWn+xoq
-	 1SkFc4vh+pdOHWr67pE3AOJw3SIU0b7AFtAyWW2MuC75v5ExozPsaVOFZYSeIZoJQr
-	 pF4Auu0jHbaIw8LGhAGxqRelvjgeCipK4E28/7mmYL9QRUawg83z4ejT1KQ8Bg2I0N
-	 Pwq4VP5RZin3zrqfOwlRlf72rWaoIH22zBAiU0fR9P81Nkru6/mMcXn7CCH8E459M5
-	 k5UKslSXAVAtzM490lewW11V9l+m1JvkBGOmrcTJ8rnoHjQrKg322UrtyrBSwPIvdk
-	 pHZCreYgOegyQ==
+	b=XDdQPK1BQ7KsuusNt70Cv8YC5pdJHCvNaKL0//9rXUO07TewQvMLCEoOSNDXs+uFP
+	 dgSuazLeu1toXWxd7QbIEzAC6ldh17oLNduaB21TVLaByoyK1LCKEJMqn4X1eC4JGC
+	 2gG0Q8VSQdnt2cWry8mXd3w+H/x2TBhRCIh3Cf+SO+nlQ++n9Y2USaqbTivqvdtnzh
+	 quysv1QzwZwjn1xmr8lxF1HIXwdMq8Tsd2I/W04ghxwrDr3k19Vos6fHlk8pQkYoFz
+	 ce9V0ZjK16Ug5NsAV8AuL+Y4Ck9JTFjRN+8c+S2I6IOz7NLIl5cSPrsX2NmkmhSFUo
+	 7bp3qXn1arOuA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Paul Cercueil <paul@crapouillou.net>,
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] ARM: dts: samsung: exynos4210-*: Fix Bluetooth nodes
-Date: Tue, 15 Dec 2026 11:40:52 -0500
-Message-ID: <20261215164038.518266-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs
+Date: Tue, 15 Dec 2026 11:40:53 -0500
+Message-ID: <20261215164038.518266-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121504-hardly-antler-da71@gregkh>
+In-Reply-To: <20261215164038.518266-1-sashal@kernel.org>
 References: <2026121504-hardly-antler-da71@gregkh>
+ <20261215164038.518266-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,86 +62,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Paul Cercueil <paul@crapouillou.net>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit b47faa6004d86ade16b90d24fa1e1f179e6f7230 ]
+[ Upstream commit 78d082e4eb600de4a28e36db89cc528712b2e928 ]
 
-The BCM4330 Bluetooth chip is capable of doing 4 Mbps over UART. The
-Exynos 4210 however, can only do a maximum of 3 Mbps. Add this
-information to the Bluetooth nodes using the 'max-speed' property.
+BT_REG_ON (BT_EN) line of the BCM4330 WLAN/BT combo chip is connected to
+the XMMC1CMD pad (GPK1[1]), while the XMDMADDR_4 pad (GPE1[4]) is
+connected to BT_RST (BT_nRST). The Bluetooth node however used GPE1[4]
+as shutdown-gpios and left the real BT_REG_ON line undriven, so it was
+kept low by the default SoC pull-down.
 
-This fixes extremely choppy audio when connected to external Bluetooth
-speakers.
+This worked only by accident: the internal regulators of the BCM4330 are
+enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
+was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
+toggling GPE1[4] only released it from reset. Once 'cap-power-off-card'
+was added to the SDIO node, the MMC core started to power off the WLAN
+part (asserting WL_REG_ON low) whenever it was idle, what cut off the
+Bluetooth power as well and resulted in HCI command timeouts.
 
-The BCM4330 is connected using CTS/RTS too, so add the 'uart-has-rtscts'
-property. The driver does not seem to check for it but that still should
-be there.
+Fix this by using GPK1[1] as shutdown-gpios and describing GPE1[4] as
+active-low reset-gpios. While touching this, move the GPE1[4] pin
+configuration to the pinctrl_0 node, as GPE1 bank belongs to that pin
+controller, what fixes the following error:
 
-Signed-off-by: Paul Cercueil <paul@crapouillou.net>
-Link: https://patch.msgid.link/20260918212923.148505-1-paul@crapouillou.net
+  samsung-pinctrl 11000000.pinctrl: does not have pin group gpe1-4
+
+Fixes: 4e7787929854 ("ARM: dts: exynos: Enable Bluetooth support for Universal C210 board")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261102125826.3111447-1-m.szyprowski@samsung.com
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Stable-dep-of: 78d082e4eb60 ("ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm/boot/dts/exynos4210-i9100.dts          | 4 ++++
- arch/arm/boot/dts/exynos4210-trats.dts          | 5 +++++
- arch/arm/boot/dts/exynos4210-universal_c210.dts | 5 +++++
- 3 files changed, 14 insertions(+)
+ arch/arm/boot/dts/exynos4210-universal_c210.dts | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/boot/dts/exynos4210-i9100.dts b/arch/arm/boot/dts/exynos4210-i9100.dts
-index b4c7b642e4562..1617d828b5d49 100644
---- a/arch/arm/boot/dts/exynos4210-i9100.dts
-+++ b/arch/arm/boot/dts/exynos4210-i9100.dts
-@@ -832,9 +832,13 @@ &serial_0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&bt_en>, <&bt_res>, <&uart0_data>, <&uart0_fctl>;
- 
-+	uart-has-rtscts;
-+
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
- 
-+		max-speed = <3000000>;
-+
- 		shutdown-gpios = <&gpl0 4 GPIO_ACTIVE_HIGH>;
- 		reset-gpios = <&gpl1 0 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
-diff --git a/arch/arm/boot/dts/exynos4210-trats.dts b/arch/arm/boot/dts/exynos4210-trats.dts
-index b8e9dd23fc512..8739c40046bc6 100644
---- a/arch/arm/boot/dts/exynos4210-trats.dts
-+++ b/arch/arm/boot/dts/exynos4210-trats.dts
-@@ -536,8 +536,13 @@ &serial_0 {
- 	pinctrl-0 = <&uart0_data &uart0_fctl>;
- 	pinctrl-names = "default";
- 
-+	uart-has-rtscts;
-+
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
-+
-+		max-speed = <3000000>;
-+
- 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
- 		shutdown-gpios = <&gpl1 0 GPIO_ACTIVE_HIGH>;
 diff --git a/arch/arm/boot/dts/exynos4210-universal_c210.dts b/arch/arm/boot/dts/exynos4210-universal_c210.dts
-index 62bf335d5bedc..3f0ecacb0c7ed 100644
+index 3f0ecacb0c7ed..0f7c1693ed22f 100644
 --- a/arch/arm/boot/dts/exynos4210-universal_c210.dts
 +++ b/arch/arm/boot/dts/exynos4210-universal_c210.dts
-@@ -630,8 +630,13 @@ &serial_0 {
- 	pinctrl-0 = <&uart0_data &uart0_fctl>;
- 	pinctrl-names = "default";
+@@ -534,7 +534,7 @@ &ohci {
  
-+	uart-has-rtscts;
+ &pinctrl_1 {
+ 	bt_shutdown: bt-shutdown-pins {
+-		samsung,pins = "gpe1-4";
++		samsung,pins = "gpk1-1";
+ 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
+ 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+ 	};
+@@ -569,6 +569,12 @@ i2c_ddc_bus: i2c-ddc-bus-pins {
+ 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
+ 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
+ 	};
 +
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
-+
-+		max-speed = <3000000>;
-+
- 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
++	bt_reset: bt-reset-pins {
++		samsung,pins = "gpe1-4";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++	};
+ };
+ 
+ &pwm {
+@@ -637,9 +643,10 @@ bluetooth {
+ 
+ 		max-speed = <3000000>;
+ 
+-		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
++		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
  		pinctrl-names = "default";
- 		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
+-		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
++		shutdown-gpios = <&gpk1 1 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&gpe1 4 GPIO_ACTIVE_LOW>;
+ 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
+ 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
+ 	};
 -- 
 2.53.0
 
