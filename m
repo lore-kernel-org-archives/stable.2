@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355643;
-	b=bFm2OTNnm7G/xjRkd9rtMgUjEETR/eK3d8sO0tnAaVvm8OhbL8XWdzyU5dZa8eci2Xce
-	 QxPRV8JX/tijQx5/t51pA6bcLbd7pKAG5kh1oWlu5VslWVCoFljPuhOxBP9LbM8P2zksR
-	 JEFza3cU81DYv8bdcaNB0GT40XppipgvnMeLtO+WqL7MfuDT3KBUDBrOd9OI70ss8ELiH
-	 ShAcrnOhQJkHQrR0jNZJ7ymcKfpfzeFwWdNIUfLfpaVMtxCQW4bhRKjaLoLkzG+4tti2z
-	 t4bPij3ViaaRB5uq9rr418vn2EuObxxVzgXCNRMScQ/ycBd4+Zj07xd9fmhyM/FJ5lw==
+	t=1797355646;
+	b=GZQ1tdkmJy1BbQg7DVlRmpB0ajL/3Njzh2fkYwZnoEvTyBm2VpHrvCxp8HSKchUwIWQJ
+	 5U9OEYcoBfSyD4HUjg/d39sCxC1loWBb78rOhDgjfwcfOhky+v91cVQTjCixGkrV/3lmk
+	 +yXrunPh/fK6sj19yDrOa+jtf3SmPMsDw6hi4Whk17stbCZeS4q0zs0s5D66LmNaqsN/P
+	 bBpzpe1hMfAcIuZoNefrdxyVhJLoU7u2dkYHaFDDNFdxIznh1Jflkm/iOxl6XZk0ClPoF
+	 2cvQtDihUr3E+QvrwKGLmKYqodFBARoz/wfY585Jr+r1e3iZ787Vp2+zFCEksgRPKLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355646;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xCXHaIW6BjNGF5WJr2c9Dz9nxfDFI5f3Je0C8I2wngI=;
-	b=ACwx27FNgttItgqU9Vh/OWsUcc0+UMVPkXCmyshEknDPsxkLpAcmHa2W9FEAHqCDSubg
-	 O5ehAY8dE+qSsqbyytIm2Sbo1fu7EKnTKZWr2tVkSaLA/yaCvYF9WyFEm2Tn5fskhD5EH
-	 PX2VPTv3AGvhT2ITsDBvnD8HwhSFYNzyBaK1paT+IxGJ8oBnza9oS+CznBz4NeMmr4gvP
-	 VatJ+Hq5KBgOdYZQGKlsiuK6g+w3vcP/0ZzuSUaEk6az4ycMUcxlC3/qo0xM7EZDdmQnM
-	 JNptLukHDTs4pN0do4zhTFwJlQnSBr72SGUWpB1arFNWtANMxTvExAvzAEfALswQgnA==
+	bh=eb593SjU0EE/7DY76HDDSJ0WPIsHz08LAtyGtoevfb4=;
+	b=j5tnIYPx7opqnLy65cd2zx9P54bzJZkrIuSq7dVbDk1svE5FbEXLT5+KK9zRyFv8d5ty
+	 hGDuZfFX9FoNq5i9/jmWVU+hJuQhON0deoE0Mw+asGj4YZRXEseruPDld0Na76wk2Nn9L
+	 E/owBNSKZCUW/C2psM/QdPDssBgZvfEQc+hUrn6V85RcTtySkJLuBpn5bc5dasilNV3pq
+	 QWEkvDkrH+s88aaWdP8eyuYGwpVwzlnHE48T2ugpS9Syx+/s75jNBOrDyHNosD4agx8kp
+	 n7I0KVJdd6VII5yx7ql2rd5KNal5xR9YSUAWcMSHsxOxHTbUCl9tfAbxO56jn4MUHGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZfK66Ur;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=02ZLQN3V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FEC606A332
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4353D606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZfK66Ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50BF1F0156A;
-	Tue, 15 Dec 2026 17:27:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=02ZLQN3V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FBDC1F0156A;
+	Tue, 15 Dec 2026 17:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355643;
-	bh=xCXHaIW6BjNGF5WJr2c9Dz9nxfDFI5f3Je0C8I2wngI=;
+	s=korg; t=1797355646;
+	bh=eb593SjU0EE/7DY76HDDSJ0WPIsHz08LAtyGtoevfb4=;
 	h=Subject:To:Cc:From:Date;
-	b=gZfK66UrrKqYpsu3Tr6LEAomft3Gj7rKnfmjc/o8kV+a/aiXK6jBNA3zDM0o45OD1
-	 Ac54yH4pmCWKrKaXKE8VqeHl0VA63RHBahnIHPLF5VzoiNHBm52n9wxde1lW9afQ4v
-	 796thU3KiLdnWNVbkB3SRHCUnyuQwFoa6X3D/z7s=
-Subject: FAILED: patch "[PATCH] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB" failed to apply to 6.18-stable tree
+	b=02ZLQN3VMEOqQjgIVWxBD5H5xvVjhC/5RGrFLUuXrpQocrnUwBKufjYw7LAx2VdkH
+	 quiMJEtoqNmkURqtLYf2dqMAWQ0vi/4LjTQbkymt8uvleNQrnBwG9Qehi/Igsh5cH7
+	 cA4jNMu6rfOEeC3X/tsYZsRmWqHjffEySN36+fY4=
+Subject: FAILED: patch "[PATCH] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB" failed to apply to 6.6-stable tree
 To: selvarasu.g@samsung.com,alim.akhtar@samsung.com,andre.draszik@linaro.org,kernel@lvkasz.us,manivannan.sadhasivam@oss.qualcomm.com,peter.griffin@linaro.org,vkoul@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:18:09 +0100
-Message-ID: <2026121509-machinist-hatbox-20a1@gregkh>
+Date: Tue, 15 Dec 2026 18:18:10 +0100
+Message-ID: <2026121510-tamer-bats-06a6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x ba6618a1e7c02f384069f7817133ff8cb5c793b8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-machinist-hatbox-20a1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-tamer-bats-06a6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
