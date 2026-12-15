@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797366582;
-	b=zoHKAZFt0Ytb08P/9qebSejqEWX1Z7l9NnMzY0Yq3YvUc3Xhz//FDHjS4xHkAM7zkfvI
-	 JPvHU3luvlMja4L+IQK6pptaokMpt+yhHZ7qQ5p/5Fpa7+cSVKTraQQMj1u/v19JfqQ/4
-	 3NBjMJurVlcZf+AsKG8vOelfE8HS1Qg5dNTjft+nwQXnG2gAYXcb6xhRI41yWKsZOdIXs
-	 hCanYSSBygxCkvhEcyjXk6yZDGg2UpkAOxRoQT78owdq+eY6Pk2v+5D5yi1kmFGj8dmPt
-	 cOEoRNe2GGNohtcp6KXT/IWEhaYrwuia4H/Ji0E0FguzNZ7c1h8yQ8/CPoDMT2ixiyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366582;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
-	b=NU2nQMmxN6FyA6FjTbE8Mqo+hpOkuj9KtuIdIxo7jsZ9WwzL1oKDs/U7cfvJTQfDgj2E
-	 snM3dZ64/0NgX5zhVPiewlFAAOFT2tXlysTN/esW6Dj96+NtWOCOMMG9yrA26IlaDG4+y
-	 Zv+M+lx3DTqYXYOl+6a/kBvyE01A5eP66nnZVrG4VFRmv9S50jSzMDdVUWUOlJonUqEUG
-	 pPzH+od7eNCw1zVfJrpFtibr0tP8Jqhpi0UTFSRVmWmE7kJB61t3Em/pBRJaSv5yIXBv8
-	 ZUiox/tN+pzWQIkhurW72/2e22aEsg/fyLM/l+FGBzC2vPErPJjZERqD5A/c3mTEslA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E018B606A31D;
-	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797366581;
-	b=EB0RirlCeaFASv+FfQu0EaavxYRVVytQiWcltqR+iZpzxBS1V4X+pBS2GDz0y8s0ITrf
-	 L+5+b7RXDWkQ6RWX1rTe9gYUrTdtzuDSI/u0D4Fpch/y5pRBSkfOExRIpeOxpAef5woN/
-	 EBo98CZ2r42j5bvH00gq9qXH1IaEj9eCOuPFa1mtR4cklwfnrGkEacl/LUznsaIdI8aVW
-	 HHowDN6bpvJ0XpApy4wjGH9ZUco3AS/1r0qlUKswiRFYgGRBPU9yIgoaT8DTwdziGBdtI
-	 TqhMPezdk/Z4EJ+uT5rJlaWtp3KluEfKgZE40N/LTktNSLVrzZsf3MPYYLB9Hfqw5WQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797366581;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
-	b=ERyloCnWtUzscEQUHIN83N4OtTFbb0gEqCNvnQybORCPKES+USDyEVPhg+BZeMCCilbr
-	 DQzJi3S3lCxipHY/yIrl8vvP4+GHEfYW8/iPmht0EbIUl+hEbv8y+SW9UEFepn5+iV19k
-	 0cZjiOBg0o+QUOQtxOfnjJ1cIbfCiprfv42QBHbij2maEcYuZPaQsRHNL47BkZFH1tYfQ
-	 oGMQPLVh1FTX4FwmcPpCQd93UoA7dJWMbnS1eh+Nd4oYXZJfE0CHR1qlmM6aFuRIF/VbB
-	 Y8KnDppUYCPXHnX/v7tn/HmeKpkPJqpC3mdcJ2eWZYpyoOg9R+Vh9SE9SQIlg1zG8og==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797366588;
+	b=Kr+kSAHF3HfR8zrwB3+Ee2s1g/RUbJCBTV+b+50rGb86BRBPbTPOsTphcrxJb1DGihmV
+	 /mQ2Zkoorc6MsDxRzxu/oQCFOgYmqB2uSTj49o+HTEizJJwj+Gxftgnir1ko9Dz++qFfq
+	 BBdTfT7I03Rbc8r8BzFYueZrwiob98ddTdx+WeJ2OHelA6MWNQ6eJRT8B8GlYyCAPJn/7
+	 AeNEFj6rhlo/nvXvgNcEEpdWe0aWYjBVYwNS8xN6tg1iqKpAEl7JWjxTEt+8QhR35eSR7
+	 u/r6h5O8IcJwJvNZUETLWmSxHpVljGVwi2Oq37Pd4luq58jtG3abE50V8PhcfcmlmeQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
+	b=FEELtVyCBxgB4yCHwpQkl7VqPXE3DbylyP6ddKIujkSCrqwoumq43KB3CBXIOu5IVI10
+	 zuwbnluzM5a6DRRnOW5ITAYxxy+eW+eOjNLHchesQxeBcNribh9Ee0mXjMOn7nh71wrpJ
+	 SArjWjXwDjz/Q4VhLLXD5P+/fG1iPK2swK6XN4aM+wdYX51UtyyewL3OLozXLMToWWI9R
+	 +MvWpEYfpFUYuqe1NfBs96TSPES0Ib3V+O43UH4VuqhLdjxoCYFfOzGbERVuXI1PD8jmd
+	 W9vcR0WETuvGElN+sNLzPl97VWXAsTUH+0EEoZg5d0GqKPviNADQ2SEBqZCEbHPGFXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f8r3NsTZ;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 224771F01565;
-	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366581;
-	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=fSWkDXaZamoxv7JYQ24UEY3kUrV6f9xDyj/gFB6I/i38Ahj5oV3IEZVh7M0R74d/4
-	 eFSo2IzYO2k78shdGlPslH7ZPtT3AmbdmD4iv6fsmhky3uw0ARg8n6dnmCmoGUb+Qc
-	 85Ls/O5Nc7azik8PbPboGdzUlp2U+lOX7UA4y7f218LdypyGS1vKIgQg/n1CXDoicF
-	 iBgGqsM5Slg5eN2xQJHjFWS+IGSS5WYq/QtqcD+hRCp5pRDu+F+08+pv5Oyyplp/oq
-	 SbIgjqFNwIjdZ+qYs1P2NN16WuU0UFJBD+VjxL54oR+dvAE+K1nA3lfNpTWq8hZAli
-	 dwCQX2JVvZsXg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9012554335;
-	Tue, 15 Dec 2026 20:29:40 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:29:41 -0600
-Subject: [PATCH] drm/radeon: Bound the IB size of non-VM command
- submissions
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B3C606A322
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B3C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f8r3NsTZ
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71df9c43302so1317150eaf.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:29:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797366587; x=1797971387; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
+        b=f8r3NsTZz0Y48VJT/nHgUoca2Bu6BMwI497hB6OuS5xnOEReqtuNUCUSjjXlGBHwAu
+         pUkKLE2E7PduJPZSDHllhn9DwlzmF3CqXyDcrYT4FtEnd9CV9jw5B3oHXetqau1YaeoY
+         PmXXLYs7K6P3ytiHTClIXDSlDgeML2X0BrEJ4Th0Ky/0MbLZmUJ2ynEyMsETgqT0txFk
+         a/JzoedN0JZ03b1S8wSxFE1nWBZl/LqFmatkka6jcGgcM+HDC3Y9nAvc4Cr9kPBMKxgb
+         Xk8fWac+0yilvhSYd13yoBss9VKNmm9ifvn/laS7eRBQILDsZwacMJf4OIBAFTz5eDHT
+         U6pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797366587; x=1797971387;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C6ryLzVlIFmItJGFS6PZm0bTdqpMfDhb1YAQvqyGikE=;
+        b=nLRJeFjPqPysUb2TDoW6TwoqUMuMbsgWrp4sc5e9tELdZSx0u5v/rlnLnwiQcvLoFQ
+         T/bjifzsIqMGGsc769F2pmXZ4KYBBNtXeI1sDWffoZUiGgEemDmtrr40rOWVBcwSO01c
+         qDrE7u9AOj43ASFjsrK/2vrnwwMrlmxPACFcn3nfVxayWi2lpsR3Gf7nR9/bPVAy8GD6
+         QflmVAayBoK1kHPPpQSsZr/FF7+jjGivDO4rOZu37WbC8cJfrBnhlxQfrmQJfpFF2LIi
+         88W3gaXKuzuQQsn/AjhCQm+KtsFZdFQZxbA7zDVSk55KIigmcB55hbKhnjoJceP3wupM
+         Lelg==
+X-Forwarded-Encrypted: i=1; AL+hErF/K/1lRoovG8izLy2fnmSH4uOp5hYq02gI9oqJpRItfj4Jzer/F0x3FEuy7CF7C81piXntgt8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDSMvvu0IBwCW40bQpIoqf5IQXwSbBXbHG0mBN+wNBQKfhS8FU
+	GZ7vVKGVhLQbAeCLh3dROkXJyZqY1pu13UwlarbMgg6WLZLaC5MmKAauRAv6heUdgRqvkgHwfnM
+	Uj24Ghi8PYxnFaQdv9CnjcSsr5g==
+X-Received: from ioit15-n2.prod.google.com ([2002:a05:6602:89cf:20b0:9eb:369f:34e7])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:2204:b0:6dc:7513:c06d with SMTP id 006d021491bc7-71dbae69803mr2634668eaf.50.1797366587074;
+ Tue, 15 Dec 2026 12:29:47 -0800 (PST)
+Date: Tue, 15 Dec 2026 20:29:46 +0000
+In-Reply-To: <86cxr3ufm8.wl-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,82 +78,41 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l2846-2-v1-1-c5fb026c7e34@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADSjIWsC/yXMQQqDMBBA0avIrB1oBo1Dr1JcNHHUqWJLokUQ7
- 27U5Vv8v0GUoBLhmW0Q5K9Rv1OCyTPw/XvqBLVJBnqQNWRKHNzS4UhcWCQUJ9xaZuLKQ0p+QVp
- dr92rvh0X9xE/nw/Y9wNzmIszcAAAAA==
-X-Change-ID: 20261215-kbug-l2846-2-ebe8f688287c
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797366580; l=1756;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=2GATG+EQfcVNh9uUwYVn6a+Q1XLL5Yz/5rbnBlvNJOU=;
- b=w6rqnSMI25uZpSM4+SDZnhcEhZf8oRP1Y+GcqWnF1iV2ca8Ghewiz3dcsxqXy5/4fNt8YbBAO
- 8C0yFOsST8dA5M7LrjV4sVth+FTYxTuRN+uD01j/TkN1qgRXwku2Cdd
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261214231716.2552730-1-coltonlewis@google.com> <86cxr3ufm8.wl-maz@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215202946.2364608-1-coltonlewis@google.com>
+Subject: Re: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Marc Zyngier <maz@kernel.org> writes:
 
-radeon_cs_ib_fill() only limits the IB length for VM submissions since
-the non-VM check was dropped. Without it, length_dw * 4 can wrap and
-radeon_ib_get() returns an IB smaller than length_dw, so the command
-stream checker reads and patches memory past its end.
+> The architecture doesn't know what a kernel address is. I can run my
+> kernel from TTBR0 if I so decide (and some do).
 
-Reject IBs larger than the IB pool. They could never be allocated, so
-no valid submission is affected.
+Fair point. I will reword the commit message to refer to addresses with
+VA[55] == 1 instead.
 
-Found by a static analysis tool.
+> Please give an example. Please quote the existing pseudocode, and show
+> that what is implemented doesn't match what is required.
 
-Fixes: 28a326c592e3 ("drm/radeon: fixup locking inversion between, mmap_sem and reservations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+I will quote the Auth() pseudocode and add a worked example.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/gpu/drm/radeon/radeon_cs.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/gpu/drm/radeon/radeon_cs.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> It needs to be. I've seen enough bugs in QEMU to not trust it. And to
+> test it we need a selftest that compares an ERETAx at EL1 with one at
+> EL2, both passing and failing.
 
-diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/radeon_cs.c
-index 2b3a2e3377ff..04f88bc7e291 100644
---- a/drivers/gpu/drm/radeon/radeon_cs.c
-+++ b/drivers/gpu/drm/radeon/radeon_cs.c
-@@ -655,6 +655,10 @@ static int radeon_cs_ib_fill(struct radeon_device *rdev, struct radeon_cs_parser
- 		}
- 	}
- 	ib_chunk = parser->chunk_ib;
-+	if (ib_chunk->length_dw > RADEON_IB_POOL_SIZE * 64 * 1024 / 4) {
-+		DRM_ERROR("cs IB too big: %u\n", ib_chunk->length_dw);
-+		return -EINVAL;
-+	}
- 
- 	r =  radeon_ib_get(rdev, parser->ring, &parser->ib,
- 			   vm, ib_chunk->length_dw * 4);
+I will test on bare-metal hardware and include a selftest.
 
----
-base-commit: 9d51c9ed1cd033a1aa7318dee554635ca4a6661e
-change-id: 20261215-kbug-l2846-2-ebe8f688287c
+> Is that deviation from the pseudocode comment still accurate?
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+No, I'll drop that comment.
