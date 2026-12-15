@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370456;
-	b=b1hl7HhlNzAiYgH23rzcm9EIHmB+0rsj6FrlhyEUhcsaWp8rYrpToEtq5G+1c61kfHUF
-	 MfLfaLwW/XgLObGr3/M3UW4R/MyVoiYZfObLWcjR008MEJFSbeG36hxoeBcfYSkrs3Hop
-	 GqKulCCwj7jaI3zfIJeOkZa546KXZCrNMoJXRXB8SHPPL1UAcqs5w7rtbeJiroxV68vTn
-	 wn5AZS+wnGdYSCv0ivB/+MUXlDFz5BiCxcWb72rCc8+uubEylYQLHUoZn857L9iNQBVRA
-	 kzmfvYF/4ICYqrfoeZur9FbCTnE3TsysGwK+qBvdOSBjErFbQHuzLFyxTxUaVbpftyQ==
+	t=1797370559;
+	b=mHGoaeDl1f7b99raXfG/t3Kktjtp7utI8npOHazOO40lBHkVCfjoRZ30rybJ3oqFyP+R
+	 7+1eczxbMzhuQrUbvbIGn3RyvZH/AcCH3IJhcCB23UUjt+y5ISJ1EZmeHZZXABzUbH115
+	 75AoWJLj8jPZR8x1BXsuq9YbpvTt4utCuodGg4o3/0Gl/2XWEQeQUP59VGjYYJ7ZcnhR5
+	 r2uJDBGLbN7ViXAGt0xiU+VyZytlfDtJnKXuMc6bOfUVe0Xrx9jzHB2+SrZ2RZXt6qbXk
+	 DH4hQD3EOk/EBVRVNjkP6zr5zHuLSzsi9QJkkNPDpcPvzuOS9L/MwuXDzXeXiDGbJeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370559;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mNpULqr+DKebW/72IqT6zJGvNrHxpCuzT6YQaRbxErE=;
-	b=c9PcQdiWPxgFNPuzW4YifponpuemqbP0IZvzeMXpOvikU3tfpiSLN0A9ZY7UqZvklIfP
-	 pEJ96Q0MgbLdIk/4ZOaPNlBQi4JA1QsfGSXbrTOuq9IRBctdrcmoZUiEe1sKAKKUKhVsO
-	 tEH9WZUYdahliBjbVQRnvPPdkws0ZBIfNLgBvbMh+2F6tTXqIE4rQTKS5AyfLnl5jHcri
-	 BEjyznb7q35wW6vVn71MPcl0HOBzZoO5zT0AkRlkDlC8Zg3n3Ty6R8VCFmKna0BQw8wBd
-	 6BPRhQU/QeWTRx6kjGm9XVcL0KyPV2BoNCktgmx9QB0p6WaSncLe+kISKhahQFy2bjQ==
+	bh=t0wG+NxDuy3URMMsXHprApD/4nhSszy/edYm4pEwyAs=;
+	b=ySBlO/5z9PKYnSiD5faDhSJROBWdqNO1JbYPN5nKh9+XZEUGa9p4SZyijlwxPdW+OXJj
+	 gjqki+x+W1rsYIXXa13LOkQ8cV7fg3DglEKmrOEb/mtU9n2SliGROPZHIxuilXQoRdWem
+	 3hhxR70k0d+mvZGlkU8Fh7yR/zdk+sAx1mGEcUgth7m5gbWKaFhRKK8fooJOygV3kCxS/
+	 g+IpH3bbFF7wlqkizuiqLincF8dkAxBnjDZDvwDuSShTH/vWPtVrGoMzDAaINiIeSNl/N
+	 6XX8XENUSavks0pIv/YMNkysqBmOG3xWdxidfT6Cbxmq36ecsnjAI07OG/GiX5ggYzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mM9nFtUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaLQ4ECx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B5A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2907606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mM9nFtUU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D571F00936;
-	Tue, 15 Dec 2026 21:34:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaLQ4ECx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C301F00936;
+	Tue, 15 Dec 2026 21:35:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797370456;
-	bh=mNpULqr+DKebW/72IqT6zJGvNrHxpCuzT6YQaRbxErE=;
+	s=k20260515; t=1797370559;
+	bh=t0wG+NxDuy3URMMsXHprApD/4nhSszy/edYm4pEwyAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mM9nFtUUXfU1giGxGYD9yvnpG2GOjctilPkpuUhX65MBd1Xc9X7IJlAQl5Gyua2p+
-	 tWEBK9guBOVs+lbo5ykk72bslaKYdXD44Fo2uya4liQfLfxeUDl/Gn7Q+fdqkoe4MT
-	 u9MXHbuxM+YV/TlHtE2Z/Cho5XrMRkzKQE2r2d3DKLQZ0wX0Uy9Vt8Md9j4JS8cDm/
-	 Ek6b1huW/cy1QSVuC/bdqldBdAfGfpdtk4SgjCN8k1NSiaegsp4pMtbmapA7hLDBXA
-	 RvkKmCk/+5T6h0AMIystgPNl9hwdIhx3kDej2uX7AlqMd4a3fEf5f/hhXK+tw4IPis
-	 HSCTHTTB5iPAg==
+	b=FaLQ4ECxLj18Zg3dpvt0Q0n3LyrSJXkXr/o2WZW0oGLT1PMqfTZMBa5AHweu4+dRr
+	 rSho3DjFGq4ujxl28GL6D5FHggrrXRwoqxDyKwNJLNA9UI82Ai6Z9CLtqSD6qrawgD
+	 utzEcQTCZr8oYq3d1Xo8Uo9xJTMp9e3gV+eTK0xOOb7Ek5itGTm5E0OwDAcsnOgmiq
+	 UczMM72PGYN1Hfzn48h99dpladB9sRptsqK/uXxxz6ukQjsC1x+drG0J8WJOTNJzBI
+	 e8fNPK6rraha4RLhCqQ2zj6w1XKMVlOJ6mHGPZ2fTRYWM8wlV1GJ3PDbtk1pR0fxia
+	 oUuZ7rZfyxm1A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Ciro Iriarte <ciro.iriarte+software@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] scsi: target: core: Compare all six ISID bytes when identifying a nexus
-Date: Tue, 15 Dec 2026 16:34:14 -0500
-Message-ID: <20261215213335.2389589-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] efi: Don't destroy runtime workqueue on efisubsys_init() failure
+Date: Tue, 15 Dec 2026 16:35:57 -0500
+Message-ID: <20261215213541.2597780-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121501-tannery-paragraph-d7e3@gregkh>
-References: <2026121501-tannery-paragraph-d7e3@gregkh>
+In-Reply-To: <2026121557-subsonic-askew-f1d7@gregkh>
+References: <2026121557-subsonic-askew-f1d7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,219 +60,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-[ Upstream commit fb8fd1da808feef6af8686986fedcfe45c693dc8 ]
+[ Upstream commit 7fdccfe74edc8fed4d11bd9d8e23d6442df393a4 ]
 
-lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
-iSCSI TransportIDs carry the same digits. __transport_register_session(),
-__core_scsi3_do_alloc_registration() and
-core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
-pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
-characters, i.e. the first four ISID bytes.
+Commit 98086df8b70c ("efi: add missed destroy_workqueue when
+efisubsys_init fails") added a destroy_workqueue(efi_rts_wq) call to the
+error cleanup path of efisubsys_init() without clearing
+EFI_RUNTIME_SERVICES in efi.flags, leaving __efi_queue_work() passing a
+freed workqueue pointer to queue_work() on any subsequent runtime
+service call (for instance via the rtc-efi device registered right
+before efi_kobj is created).
 
-open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
-the last two bytes, so every session of one initiator gets the same binary
-ISID. target_scsi2_reservation_check() and
-target_scsi3_pr_reservation_check() then treat any session of the
-reservation holder's initiator as the holder:
+Furthermore, since commit 13c6da02e767 ("efi: Allocate runtime workqueue
+before ACPI init"), efi_rts_wq is no longer allocated by
+efisubsys_init() at all, as efipostcore_init() allocates it earlier for
+consumers such as ACPI PRM that do not depend on /sys/firmware/efi.
 
- - after RESERVE(6) on one session, another session of the same
-   initiator can still write;
+Drop the bogus destroy_workqueue() cleanup from efisubsys_init().
 
- - with a Write Exclusive persistent reservation, another session that
-   is not registered, or registered but not the holder, can still write.
-
-Reproduced with two open-iscsi sessions (ifaces default and if2) to a
-ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
-test sent from the second session completed with GOOD, under RESERVE(6) and
-under each persistent reservation type, whether or not that session was
-registered.
-
-Convert all six bytes. Text that is not exactly twelve hex digits keeps the
-old conversion of its first eight characters, now copied into a zeroed
-buffer so that a shorter string, such as an initiator_sid written to
-res_aptpl_metadata, is not read past its end.
-
-An all-zero ISID now converts to 0, which
-target_scsi2_reservation_reserve() took to mean "no ISID". Set
-DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
-Also update the TransportID parser comment that referred to the
-get_unaligned_be64() read.
-
-With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
-isid_mismatch for the holder initiator's other sessions, and
-core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
-DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
-initiator share, so it cannot tell them apart. A session that registered
-its own key would then get RESERVATION CONFLICT for writes under a
-Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
-RELEASE. Look up that session's own registration with
-core_scsi3_locate_pr_reg() instead.
-
-With this patch, TEST UNIT READY and WRITE(10) from the second session
-under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
-WRITE(10) from the second session conflicts whether or not it is
-registered, and READ(10) is allowed. Under the Registrants Only and All
-Registrants types, WRITE(10) from the second session conflicts until it
-registers, as does READ(10) under the Exclusive Access types; once
-registered it has access and can PREEMPT the holder.
-
-Initiators that relied on the old behaviour, reserving through one session
-and writing through another without registering it, will now see
-RESERVATION CONFLICT, as SPC requires.
-
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Fixes: 98086df8b70c ("efi: add missed destroy_workqueue when efisubsys_init fails")
+Fixes: 13c6da02e767 ("efi: Allocate runtime workqueue before ACPI init")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: used kernel.h instead of the missing hex.h for the hex2bin() declaration ]
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+[ sashal: Adjusted context in efisubsys_init() due to the missing efi_kobj = NULL assignment. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/target_core_fabric_lib.c |  9 ++---
- drivers/target/target_core_pr.c         | 46 ++++++++++++++++++++++---
- drivers/target/target_core_pr.h         |  1 +
- drivers/target/target_core_transport.c  |  2 +-
- 4 files changed, 49 insertions(+), 9 deletions(-)
+ drivers/firmware/efi/efi.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
-index be92cd880d207..92836583033d1 100644
---- a/drivers/target/target_core_fabric_lib.c
-+++ b/drivers/target/target_core_fabric_lib.c
-@@ -371,10 +371,11 @@ static bool iscsi_parse_pr_out_transport_id(
- 			return false;
- 		}
- 		/*
--		 * The registration code reads the ISID as a C string,
--		 * and its first 8 bytes with get_unaligned_be64(), so
--		 * require 8 bytes after the separator and a NUL inside
--		 * the rest of the descriptor.
-+		 * The registration code reads the ISID as a C string, so
-+		 * require a NUL inside the rest of the descriptor.  Keep the
-+		 * existing minimum of 8 bytes after the separator: a valid
-+		 * ISID is twelve hex digits, and target_isid_to_bin() falls
-+		 * back to the first eight characters of anything else.
- 		 */
- 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
- 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 2a201841aa943..161cd33f8ada3 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -18,6 +18,7 @@
- #include <linux/file.h>
- #include <linux/fcntl.h>
- #include <linux/fs.h>
-+#include <linux/kernel.h>
- #include <scsi/scsi_proto.h>
- #include <asm/unaligned.h>
- 
-@@ -29,6 +30,28 @@
- #include "target_core_pr.h"
- #include "target_core_ua.h"
- 
-+/*
-+ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
-+ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
-+ * bytes: reading the first eight digits as a big-endian u64 keeps only the
-+ * first four ISID bytes, so two sessions of one initiator that differ only
-+ * in the qualifier, the usual case, would compare equal.  Text in any other
-+ * format keeps the old conversion of its first eight characters, without
-+ * reading past the end of a shorter string.
-+ */
-+u64 target_isid_to_bin(const char *isid)
-+{
-+	u8 bin[6];
-+	char raw[8] = {};
-+
-+	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
-+	    !hex2bin(bin, isid, sizeof(bin)))
-+		return get_unaligned_be48(bin);
-+
-+	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
-+	return get_unaligned_be64(raw);
-+}
-+
- /*
-  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
-  */
-@@ -284,7 +307,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
- 
- 	dev->reservation_holder = sess;
- 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
--	if (sess->sess_bin_isid != 0) {
-+	/*
-+	 * An all-zero ISID converts to 0, so test whether the fabric has
-+	 * ISIDs rather than the value.
-+	 */
-+	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
- 		dev->dev_res_bin_isid = sess->sess_bin_isid;
- 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index a7b7216a17fe9..dfe4cd1b88022 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -403,8 +403,7 @@ static int __init efisubsys_init(void)
+ 	efi_kobj = kobject_create_and_add("efi", firmware_kobj);
+ 	if (!efi_kobj) {
+ 		pr_err("efi: Firmware registration failed.\n");
+-		error = -ENOMEM;
+-		goto err_destroy_wq;
++		return -ENOMEM;
  	}
-@@ -322,7 +349,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
- 			 * RESERVATION CONFLICT on some CDBs */
  
- 	if (isid_mismatch) {
--		registered_nexus = 0;
-+		struct t10_pr_registration *pr_reg;
-+
-+		/*
-+		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
-+		 * is shared by all of its sessions, so look for a registration
-+		 * made through this one.
-+		 */
-+		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-+		if (pr_reg) {
-+			registered_nexus = 1;
-+			core_scsi3_put_pr_reg(pr_reg);
-+		}
- 	} else {
- 		struct se_dev_entry *se_deve;
+ 	if (efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE |
+@@ -452,9 +451,6 @@ static int __init efisubsys_init(void)
+ 		generic_ops_unregister();
+ err_put:
+ 	kobject_put(efi_kobj);
+-err_destroy_wq:
+-	if (efi_rts_wq)
+-		destroy_workqueue(efi_rts_wq);
  
-@@ -672,7 +710,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	 * save it to the registration now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-@@ -864,7 +902,7 @@ int core_scsi3_alloc_aptpl_registration(
- 	 * SCSI Initiator Port, restore it now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
-index b793c99637ab9..4debfe4be4d69 100644
---- a/drivers/target/target_core_pr.h
-+++ b/drivers/target/target_core_pr.h
-@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
- 					     struct se_node_acl *);
- extern void core_scsi3_free_all_registrations(struct se_device *);
- extern unsigned char *core_scsi3_pr_dump_type(int);
-+u64 target_isid_to_bin(const char *isid);
- 
- extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
- extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index f4e3ba173dbe3..9d2ca43de158e 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -419,7 +419,7 @@ void __transport_register_session(
- 			memset(&buf[0], 0, PR_REG_ISID_LEN);
- 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
- 					&buf[0], PR_REG_ISID_LEN);
--			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
-+			se_sess->sess_bin_isid = target_isid_to_bin(buf);
- 		}
- 
- 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
+ 	return error;
+ }
 -- 
 2.53.0
 
