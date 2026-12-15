@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360449;
-	b=KlEMetKIT3iD8yoQKtvPkSjdwmXUTq9iSzd/7qfEAH+AeoS3JpmUpXjLbpvx9v/ZvJz0
-	 ExJNAMZITeJE5pxNDGEohILv7C2kE4lXHXL+3QjKlFQo0HngN3ggZ9LriQGiT5BnIR/IN
-	 MWd/71UD1YwcAPE1oNpseCLkCjzrAVGcyEBXJrtPRMe3mWJ8+HNoOTggGEC5u+2YzxyHK
-	 IkTiDh3qT0DkzTOIVPaTpsmNY6nkkIHLmv2+VifHKMWzVoSvlMD7e9HDEpVNye6Jj/0vt
-	 sCIYenry9en2kwRyxs4TX5pT73uwQx5IrdDoxeo5ib/h/kbJLir9CK0G3X0/X7/OaSw==
+	t=1797360497;
+	b=T0pm/qbz92h4HoDLD6RdVR9Npl+Dc2AKC8wnDgu+OO+dTZb3dGutkIOUe5d7FbcMXYpg
+	 4fUpw2sx/PaBEWSv1JriOBAUfb6DDHeypxnqZDh4lP5iF0vWfoAJATPbqDO9Eb7txOplT
+	 bzMuQtFAAmYmRNDojVnyCNn6u9u+h51yk0cbMybBt4/ktST0nl7CFa6F7dD5VcpXMdezd
+	 KITk651DS8EGXyDxTh+tRDqcIxdVdkyAV7mvyMGU/e/vy4lyhLxPpQ7kzycKmVFL+LVx/
+	 P5gXj7WiuisvBOnPz9LLTDZEwN+A4Hf5EdTjqMcwVuU3OuDcnl3DbmlnvFqUQ88EikQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pqGmltYt+VIvOQSvEZQX9uPf+zbns/ZXB3NCAVKTap0=;
-	b=rGUmqmZfNc0AbMZFnFovUCU9GNP7eBESDgD/Vv77//GNNsoEZ/cRkqbOzwz1TyRnmORc
-	 DREkkVsgMed4UxQ9VrFYROC/4CMPUaCGgpxDMV4heNJwrZWQKhBuicdbvkndXVtv5T/88
-	 V5M1gQeKog8Mmlhst597bpZP/blDNVvB2rdlYapLi92A+AerhMRobO2LVE1A6UD1CeQi5
-	 3kGybshju/hdeVLi/wWhpgUMqxn6mE9b0o/Q7oHzmt1WqQzeitDWcP1WjfpkQwhk8+07J
-	 m9wkAkGFgqNqLgYAYB7YgkVCZh5RF8DpKIEeRyfpjQN2zLSPIojNCEtHNJH9lHdZC/A==
+	bh=NuktGfv57nc7Ks5uJYBPfSUGI99nkeBQB+0/CVkCB5I=;
+	b=bfLPWneQncETaNJQ/6n+kaErNQ9S0pfN4p610NLM+1ezKHpWh33/KGMPLJyRlPSfGufd
+	 XczGhnTd3CHfnjsLJZQUUrgIKpafh3QKUl+ZEj/5mefToNJxKG9CE/hA17oguo2BbxE6n
+	 cS1dJ6ltttqb3jrDrn4/4clrgajeRLC1koGZcpAMYARvgEhIvHBwBAqELVFqQX/YDWP+b
+	 canUzKKWxILdMqObHvIguCVxv13PiM3nE6JQwYnTCglNepL4AXHVPRaaOoe2b/TQMK6KE
+	 AvbuLulb7bzajXyas+ZO7qqHQMAA7crUdVbMVvgJw2zP1xTMGiR0UzMZXzu5uYpiDow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LReP7yNB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqqOeqB9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BA8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B664606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LReP7yNB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F128A1F00936;
-	Tue, 15 Dec 2026 18:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqqOeqB9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62E711F00936;
+	Tue, 15 Dec 2026 18:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360449;
-	bh=pqGmltYt+VIvOQSvEZQX9uPf+zbns/ZXB3NCAVKTap0=;
+	s=k20260515; t=1797360496;
+	bh=NuktGfv57nc7Ks5uJYBPfSUGI99nkeBQB+0/CVkCB5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LReP7yNBcWTXYHTp65RXm3QuPRDCCT7CjDtAfmfa7EIWTdOcoZJlEhUH2RUL6O8Lh
-	 ilYAWe04RGhoDMEmDfk7oPiWHi37I/ir0LetcJSetP8rPSM047U7vY72SsDResaBF6
-	 f1v9cGIMJ7iYUM4euEzSnFEkWw72wnlLzCoyOqrj2cqaQy8+42CDH9NiJTdOQDOQlK
-	 3pxyF9MndSJl0vqYrTWUL6sry1IEaKlrz/M0koWiZbTRVML826HL5i3CjI2eC7IhO/
-	 MhisOUCp2/neibJZiRNY4etoFpKH90ccjfaxxwqVKtyi6TEx07DvV8fIKX9DCRhtDu
-	 +vpXxHASSlEzQ==
+	b=UqqOeqB94q/jTMsbtyzCSy0Yb0QNo+i3LkDx3o8Wszl6bLgtroR92NkpXqLZ8Zw7k
+	 2ri6Ixq2YHDw+D5Mh07CrobHlVIHAgOpQr13xSGEvLuMxRkZj5sRJf/z++iHlTskjV
+	 ZDv9vWFd5tjzlwrnkKO5xPmn7Jd5Sj/o6sMbzjj0FWgDCtZ3D7pUEihVMjO8VUKZqI
+	 uqmG+qJ3Fl1c01XS1QgzG7qEs/wL6OQvtD8GGe9OTOTwugCRAYqHb6NstUfwbs/S0J
+	 yrkzL3tiKqKcbHMjtaiWKW0XsSvm9LU/snpocMs24uXSk8S26UYnjD4CXv21AauYlF
+	 OOfQtbgJUBXTA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] can: raw: use a private mutex instead of lock_sock()
-Date: Tue, 15 Dec 2026 13:47:27 -0500
-Message-ID: <20261215184702.1471538-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] can: bcm: use a private mutex instead of lock_sock()
+Date: Tue, 15 Dec 2026 13:48:15 -0500
+Message-ID: <20261215184752.1473437-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121502-cottage-photo-c6e5@gregkh>
-References: <2026121502-cottage-photo-c6e5@gregkh>
+In-Reply-To: <2026121532-amusable-hurray-941f@gregkh>
+References: <2026121532-amusable-hurray-941f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,220 +63,178 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-[ Upstream commit f7c5b6e1968449bf4c9ca7f25b1d70b385c313e3 ]
+[ Upstream commit bcea265a4c045c9119e5623d0959b27bb2a74340 ]
 
-raw_notify() takes lock_sock() of the sockets that are bound to a
-vanishing CAN device while holding RTNL. Any path that holds the socket
-lock while accessing user space can therefore block RTNL. Since
-commit 43c973a0887d ("can: raw, isotp: copy socket options outside of
-lock_sock()") the CAN_RAW specific socket options copy their values
-outside of the socket lock, but the generic SOL_SOCKET options in
-sk_setsockopt() and sk_getsockopt() still access user space under
-sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER, SO_LINGER or SO_TXTIME.
-A stalled copy, e.g. on a FUSE backed mapping, then blocks raw_notify()
-and RTNL on the unregistration or namespace change of the bound CAN
-device.
+bcm_notify() takes lock_sock() of every CAN_BCM socket in the namespace
+of a vanishing CAN device while holding RTNL. Any path that holds the
+socket lock while accessing user space can therefore block RTNL. With
+"can: bcm: copy the CAN frames outside of lock_sock()" the CAN frames
+of bcm_sendmsg() are copied outside of the socket lock, but the generic
+SOL_SOCKET options in sk_setsockopt() and sk_getsockopt() still access
+user space under sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER,
+SO_LINGER or SO_TXTIME.
 
-CAN_RAW only uses lock_sock() to serialize its own state: the binding,
-the filters and the CAN_RAW socket options. It does not use the socket
-backlog, as raw_rcv() queues the frames directly to the socket.
+CAN_BCM only uses lock_sock() to serialize the binding and the bcm_op
+lists. It does not use the socket backlog, as the BCM messages are
+queued directly to the socket.
 
-Replace lock_sock() with the mutex conf_lock in struct raw_sock. The
+Replace lock_sock() with the mutex conf_lock in struct bcm_sock. The
 generic socket options do not take this mutex, so they can not block
-raw_notify() anymore. No user space access happens while the mutex is
-held. The memory allocations for the CAN receivers in can_rx_register()
-are still done under the mutex, as they have been under lock_sock()
-before.
+bcm_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the bcm_ops and the CAN receivers are
+still done under the mutex, as they have been under lock_sock() before.
 
-Sashiko suggested to hold not only the filter copy in raw_getsockopt()
-under the new conf_lock mutex but to also protect ro->raw_vcid_opts.
-This change will be addressed in a follow-up patch as it goes beyond a
-simple lock replacement intended for stable.
+bcm_release() removes the procfs entry before taking the mutex, as
+remove_proc_entry() waits for readers that may stall in their copy to
+user space. The socket has already left the notifier list at this
+point.
 
-Fixes: c18ce101f2e4 ("[CAN]: Add raw protocol")
-Cc: stable@vger.kernel.org # depends on "can: raw, isotp: copy socket options outside of lock_sock()"
+Fixes: ffd980f976e7 ("[CAN]: Add broadcast manager (bcm) protocol")
+Cc: stable@vger.kernel.org # depends on "can: bcm: copy the CAN frames outside of lock_sock()"
 Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-3-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-5-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-[ sashal: adapted locking to individual filter cases in raw_setsockopt() because raw_setsockopt_locked() is absent ]
+[ sashal: Shortened the comment in bcm_notify() to remove the obsolete claim that lock_sock() protects bo->ifindex. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/can/raw.c | 42 ++++++++++++++++++++++++------------------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ net/can/bcm.c | 36 +++++++++++++++++-------------------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/net/can/raw.c b/net/can/raw.c
-index d3c8bf057ccee..a6ac4966757b5 100644
---- a/net/can/raw.c
-+++ b/net/can/raw.c
-@@ -99,6 +99,7 @@ struct raw_sock {
- 	struct can_filter *filter; /* pointer to filter(s) */
- 	can_err_mask_t err_mask;
- 	struct uniqframe __percpu *uniq;
-+	struct mutex conf_lock; /* protects bind, filters and err_mask */
+diff --git a/net/can/bcm.c b/net/can/bcm.c
+index cfc7cb05f5836..f70502b244a6d 100644
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -141,6 +141,7 @@ struct bcm_sock {
+ 	unsigned long dropped_usr_msgs;
+ 	struct proc_dir_entry *bcm_proc_read;
+ 	char procname [32]; /* inode number in decimal with \0 */
++	struct mutex conf_lock; /* protects bind and the bcm_op lists */
  };
  
- static LIST_HEAD(raw_notifier_list);
-@@ -290,7 +291,7 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
+ static LIST_HEAD(bcm_notifier_list);
+@@ -1618,8 +1619,8 @@ static int bcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	if ((size - MHSIZ) % cfsiz)
+ 		return -EINVAL;
  
- 	/* Lockless fast path, ro->bind_dev covers a concurrent bind().
- 	 * Read it before ro->dev, pairs with smp_store_release() in
--	 * raw_bind(). A stale ro->bind_dev only costs a lock_sock().
-+	 * raw_bind(). A stale ro->bind_dev only costs a mutex_lock().
+-	/* Copy the CAN frames from user space before lock_sock(), so a
+-	 * stalled copy can not block bcm_notify() waiting for lock_sock()
++	/* Copy the CAN frames from user space before taking bo->conf_lock, so a
++	 * stalled copy can not block bcm_notify() waiting for bo->conf_lock
+ 	 * under RTNL. Only the frames the opcode handler reads are copied.
+ 	 * The handlers keep their checks and read the frames from fmsg.
  	 */
- 	bind_dev = smp_load_acquire(&ro->bind_dev);
- 	if (READ_ONCE(ro->dev) != dev &&
-@@ -299,9 +300,9 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
- 
- 	switch (msg) {
- 	case NETDEV_UNREGISTER:
--		lock_sock(sk);
-+		mutex_lock(&ro->conf_lock);
- 		if (ro->dev != dev) {
--			release_sock(sk);
-+			mutex_unlock(&ro->conf_lock);
- 			break;
- 		}
- 
-@@ -322,7 +323,7 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
- 		sk->sk_err = ENODEV;
- 		if (!sock_flag(sk, SOCK_DEAD))
- 			sk_error_report(sk);
--		release_sock(sk);
-+		mutex_unlock(&ro->conf_lock);
- 		break;
- 
- 	case NETDEV_DOWN:
-@@ -372,6 +373,7 @@ static int raw_init(struct sock *sk)
- 	ro->ifindex          = 0;
- 	ro->dev              = NULL;
- 	ro->bind_dev         = NULL;
-+	mutex_init(&ro->conf_lock);
- 
- 	/* set default filter to single entry dfilter */
- 	ro->dfilter.can_id   = 0;
-@@ -420,7 +422,7 @@ static int raw_release(struct socket *sock)
- 	list_del(&ro->notifier);
- 	spin_unlock(&raw_notifier_lock);
+@@ -1659,12 +1660,12 @@ static int bcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	kv.iov_len = flen;
+ 	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
  
 -	lock_sock(sk);
-+	mutex_lock(&ro->conf_lock);
++	mutex_lock(&bo->conf_lock);
  
- 	/* remove current filters & unregister
- 	 * the tracked reference ro->dev keeps the device's receive lists
-@@ -443,11 +445,11 @@ static int raw_release(struct socket *sock)
- 	ro->dev = NULL;
- 	ro->count = 0;
+-	/* Re-validate under the socket lock: a concurrent bcm_notify()
++	/* Re-validate under bo->conf_lock: a concurrent bcm_notify()
+ 	 * may have unbound this socket (device removal) after the
+ 	 * lockless fast-path check above. bo->ifindex is only ever
+-	 * mutated under lock_sock(), so reading it here - instead of
++	 * mutated under bo->conf_lock, so reading it here - instead of
+ 	 * before taking the lock - guarantees it can't be observed
+ 	 * torn against bo->bound.
+ 	 */
+@@ -1764,7 +1765,7 @@ static int bcm_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	}
  
-+	mutex_unlock(&ro->conf_lock);
+ out_release:
+-	release_sock(sk);
++	mutex_unlock(&bo->conf_lock);
+ out_free:
+ 	if (frames != &sframe)
+ 		kvfree(frames);
+@@ -1788,7 +1789,7 @@ static void bcm_notify(struct bcm_sock *bo, unsigned long msg,
+ 	switch (msg) {
+ 
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&bo->conf_lock);
+ 
+ 		/* rx_ops: remove device specific receive entries */
+ 		list_for_each_entry(op, &bo->rx_ops, list) {
+@@ -1822,17 +1823,13 @@ static void bcm_notify(struct bcm_sock *bo, unsigned long msg,
+ 				bo->bcm_proc_read = NULL;
+ 			}
+ #endif
+-			/* Paired with the lockless fast-path check in
+-			 * bcm_sendmsg(); bo->ifindex itself is only ever
+-			 * accessed under lock_sock() so it needs no
+-			 * annotation.
+-			 */
++			/* pairs with the lockless check in bcm_sendmsg() */
+ 			WRITE_ONCE(bo->bound, 0);
+ 			bo->ifindex = 0;
+ 			notify_enodev = 1;
+ 		}
+ 
+-		release_sock(sk);
++		mutex_unlock(&bo->conf_lock);
+ 
+ 		if (notify_enodev) {
+ 			sk->sk_err = ENODEV;
+@@ -1884,6 +1881,7 @@ static int bcm_init(struct sock *sk)
+ 	bo->ifindex          = 0;
+ 	bo->dropped_usr_msgs = 0;
+ 	bo->bcm_proc_read    = NULL;
++	mutex_init(&bo->conf_lock);
+ 
+ 	INIT_LIST_HEAD(&bo->tx_ops);
+ 	INIT_LIST_HEAD(&bo->rx_ops);
+@@ -1923,15 +1921,14 @@ static int bcm_release(struct socket *sock)
+ 	list_del(&bo->notifier);
+ 	spin_unlock(&bcm_notifier_lock);
+ 
+-	/* bcm_notify() can not access this socket anymore */
+-	lock_sock(sk);
+-
+ #if IS_ENABLED(CONFIG_PROC_FS)
+ 	/* remove procfs entry */
+ 	if (net->can.bcmproc_dir && bo->bcm_proc_read)
+ 		remove_proc_entry(bo->procname, net->can.bcmproc_dir);
+ #endif /* CONFIG_PROC_FS */
+ 
++	mutex_lock(&bo->conf_lock);
++
+ 	list_for_each_entry_safe(op, next, &bo->tx_ops, list) {
+ 		list_del_rcu(&op->list);
+ 		bcm_remove_op(op);
+@@ -1966,10 +1963,11 @@ static int bcm_release(struct socket *sock)
+ 		bo->ifindex = 0;
+ 	}
+ 
++	mutex_unlock(&bo->conf_lock);
 +
  	sock_orphan(sk);
  	sock->sk = NULL;
  
 -	release_sock(sk);
--
  	sock_put(sk);
  
  	return 0;
-@@ -468,8 +470,8 @@ static int raw_bind(struct socket *sock, struct sockaddr *uaddr, int len)
- 	if (addr->can_family != AF_CAN)
+@@ -1987,7 +1985,7 @@ static int bcm_connect(struct socket *sock, struct sockaddr *uaddr, int len,
+ 	if (len < BCM_MIN_NAMELEN)
  		return -EINVAL;
  
--	/* lock_sock() serializes the binding with raw_notify() */
 -	lock_sock(sk);
-+	/* ro->conf_lock serializes the binding with raw_notify() */
-+	mutex_lock(&ro->conf_lock);
++	mutex_lock(&bo->conf_lock);
  
- 	if (ro->bound && addr->can_ifindex == ro->ifindex)
- 		goto out;
-@@ -550,7 +552,7 @@ static int raw_bind(struct socket *sock, struct sockaddr *uaddr, int len)
- 			sk_error_report(sk);
- 	}
+ 	if (bo->bound) {
+ 		ret = -EISCONN;
+@@ -2037,7 +2035,7 @@ static int bcm_connect(struct socket *sock, struct sockaddr *uaddr, int len,
+ 	WRITE_ONCE(bo->bound, 1);
  
+ fail:
 -	release_sock(sk);
-+	mutex_unlock(&ro->conf_lock);
++	mutex_unlock(&bo->conf_lock);
  
- 	return err;
+ 	return ret;
  }
-@@ -588,6 +590,10 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
- 	if (level != SOL_CAN_RAW)
- 		return -EINVAL;
- 
-+	/* Copy the option values from user space before taking ro->conf_lock,
-+	 * so a stalled copy can not block raw_notify() waiting for
-+	 * ro->conf_lock under RTNL.
-+	 */
- 	switch (optname) {
- 	case CAN_RAW_FILTER:
- 		if (optlen % sizeof(struct can_filter) != 0)
-@@ -608,11 +614,11 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
- 				return -EFAULT;
- 		}
- 
--		lock_sock(sk);
-+		mutex_lock(&ro->conf_lock);
- 
- 		/* The reg_state check is only a shortcut: On a concurrent
- 		 * unregistration or namespace change raw_notify() waits for
--		 * lock_sock() and removes the filters set here.
-+		 * ro->conf_lock and removes the filters set here.
- 		 */
- 		dev = ro->dev;
- 		if (ro->bound && dev &&
-@@ -656,7 +662,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
- 		ro->count  = count;
- 
-  out_fil:
--		release_sock(sk);
-+		mutex_unlock(&ro->conf_lock);
- 
- 		break;
- 
-@@ -669,7 +675,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
- 
- 		err_mask &= CAN_ERR_MASK;
- 
--		lock_sock(sk);
-+		mutex_lock(&ro->conf_lock);
- 
- 		/* lockless shortcut, see CAN_RAW_FILTER */
- 		dev = ro->dev;
-@@ -697,7 +703,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
- 		ro->err_mask = err_mask;
- 
-  out_err:
--		release_sock(sk);
-+		mutex_unlock(&ro->conf_lock);
- 
- 		break;
- 
-@@ -781,7 +787,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
- 		struct can_filter *filter = NULL;
- 		int fsize = 0;
- 
--		lock_sock(sk);
-+		mutex_lock(&ro->conf_lock);
- 		if (ro->count > 0) {
- 			fsize = ro->count * sizeof(struct can_filter);
- 
-@@ -792,7 +798,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
- 			} else {
- 				if (len > fsize)
- 					len = fsize;
--				/* copy to user space after release_sock() */
-+				/* copy to user space after mutex_unlock() */
- 				filter = kmemdup(ro->filter, len, GFP_KERNEL);
- 				if (!filter)
- 					err = -ENOMEM;
-@@ -800,7 +806,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
- 		} else {
- 			len = 0;
- 		}
--		release_sock(sk);
-+		mutex_unlock(&ro->conf_lock);
- 
- 		if (err == -ERANGE) {
- 			if (put_user(fsize, optlen))
 -- 
 2.53.0
 
