@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359250;
-	b=5igs7LnFpBsl8BDs9MCg6f+3HhCZoaTcP/tNbXdixPwrBW7IlMW6JEHTFKNZrYkQgudJ
-	 EvpH+qd8iFMpv7cgIbhiJ07kJRtFo23BjooHubWXCiVLLDZQS281fJpDVx2AIgCVZDTd/
-	 qaDsj5P+HpcgSFS4/XeUlxv5Q8V9Yhlhb690PVf1WLKzl0EH4OiYSRz3KKqpocEa4oK+K
-	 w4AeGbtStsVxSk0oot+X4RvuZpSkUBJK1m36qjqt1Qa7yoqScVxZOqSX/Rt4x28/HEWX7
-	 CqF6DwyDLaraYtQ8brcbJJq1Q03mWEl1jXm5pBh/gKzMaNP9LwIQIEcff+jLpiWr7Nw==
+	t=1797359295;
+	b=17OlbdWxdQF05azfuljYanefuvON18W/P+2AA7UYoFSBfo6NeSBqC/VaQ6d+fFjE0OpC
+	 O1tyNPJVNuPPXDVB5AgM/8y7p4Q1oOczmlVF1M3YGEoo9L+zUsgKuwLTve39z2uksHDYK
+	 +ShONDsjByHuPvbX1AGns+L3Spk7Yr2x4+EuqssOQd9BXgnnJJ+IVk5JN6U0hqtwGFgTS
+	 IDjgOPcJHGq40aZsyaKZ76qgpUq765lVtmvYxHXRw5YiYBXOnC4r84EHm6/DKdZ1WNHCP
+	 sTB6LiEh0JwO3+tBo9v1+5YpSyNbwrPf4rY3FJR2qvCMJB7bf7pRgb96VD2pZlw16yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359250;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A2MQorbicnryW90qip5TZMFGJcqlwybB0vb6DvSqK9E=;
-	b=sOd1tYotH+7mFGLLFChrZ+9S1DYjq+4OcQujAH4tIadA+7FGjwJQdxD2viguF1Jiltjs
-	 QVPzKTS3qnsV9HCVM4VEffvTAnBusBwrquagOIHMKslkw5h2xRF7ZVKoEeEka1oBPM2IV
-	 ScEuhu7LCeKIv8LUmw/S/YRxv3ZK7xsA2lhN3SJRU/gABdAWZZz1dzZDe4bXI3iP5Y0Q0
-	 4X5TIQnRdXSMRUqnS3/OgQLc2MmdBXPp+4AdghbUQUp0u1YxEHQ1PyAhj5QhLQLD3/mfE
-	 cv0JOBhiFVzpxORvKx31Jk+BBpeixDUR1uILDobtKz6Gm85J4SZcDmdWG/V0YPm9fBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359295;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=aHmWXnwuckGqEZK9EEUbGxCdGMX2KYZJS8rlZ2FycyI=;
+	b=AO1Id+OyzmmqyMTdCwy5PdgbfBLOgw1IKRTYYtYeZlT5Bw8o2i47j7qoec8QBsMcQGw9
+	 70Ta13jad3N6ciRMnwxZ0mnTArBPcJlsag5f307dSptOswUtlx5kYaFeq7XW7H34eylI1
+	 7pzT2ByxZH17hvweJ0OS/qmvhrKAHKcZQDHmloF9SGxv1oSnSEVmopdF7LYtgUUMMwKrh
+	 ukeVLSYt82EHYXxTZ/AMnjdYV5UpG6gTpqlhejH07k4u/wHtqvv9hG/wZRZ1CC5h9RdgJ
+	 cM1CgL42cU1BQgB05zG9CdTfR9SxeH+pCP0Jv6pEq3cRy/2X4pE39vxb+DtII1rzXHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfB1DGG3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jLKIzlKd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D67606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678AD606A31D;
+	Tue, 15 Dec 2026 18:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfB1DGG3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75EA61F00936;
-	Tue, 15 Dec 2026 18:27:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359250;
-	bh=A2MQorbicnryW90qip5TZMFGJcqlwybB0vb6DvSqK9E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MfB1DGG3IWbjadII+shkkJnFWQDvRcFpFuYjpSpaiRuPI7h2RxKyo3dilAdURLjx6
-	 7qW0HJOVS/4OQ1/0M01vsW7p0sTQsw8slPzKMIRKTegovcfQi1B9CgvALzLJuvR5qQ
-	 SeBxm/SjhlMgq9Y2bI1/r0dbETgHBeASSywfrFpRdAbRuDyaKJQAgiZRMP7b/6IG6f
-	 J69a+NvnQjtRPtCqrUjU0ccD5bpH+KAgvJvPfFmjX7pN6W6VqtUQBW5naDnZUGb5i8
-	 iaEqNPmo58MWrWcc6DstKRA7Nv6iZzaeH5KQhP5jaZO1CWuSy6L2r13AnvhoC9sPcK
-	 G0hdckZoqiuWQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Masanori Suto <suto@geek-masa.com>,
-	London grad <londongrad@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
-Date: Tue, 15 Dec 2026 13:27:28 -0500
-Message-ID: <20261215182610.1347664-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121543-graveness-friend-1262@gregkh>
-References: <2026121543-graveness-friend-1262@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jLKIzlKd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82E31F00936;
+	Tue, 15 Dec 2026 18:28:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797359295;
+	bh=aHmWXnwuckGqEZK9EEUbGxCdGMX2KYZJS8rlZ2FycyI=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=jLKIzlKdQe9+cfdf8j5Uwmt67oTFLtHrbvPre9mi7zAYbUOlNHvmbnxmrsE35n6xm
+	 +PnCzNyIQLSFThKN4Cust0TacTKYQ0oc54CubrX94RHkvGh/XEPK9I2+vTnzLuwzpj
+	 D+uIu6nobnLHGOvYqY/s7Qshybyx9m+UnPwhJ29Q=
+Date: Tue, 15 Dec 2026 10:28:14 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,riel@surriel.com,
+	pfalcato@suse.de,liam@infradead.org,jannh@google.com,hughd@google.com,
+	hang.zhengyang1010@gmail.com,david@kernel.org,baolin.wang@linux.alibaba.com,
+	ljs@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+Subject: + mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch added to mm-new branch
+Message-Id: <20261215182814.D82E31F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,112 +55,238 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Masanori Suto <suto@geek-masa.com>
 
-[ Upstream commit 322021fca80d71464fc49df9d46227383fd55845 ]
+The patch titled
+     Subject: mm/mincore: use correct swap entry for large swapped out shmem folios
+has been added to the -mm mm-new branch.  Its filename is
+     mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
-Commit 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback
-packet sizes") rejects a device at probe time when a capture packet of
-wMaxPacketSize bytes would carry more frames than fit into a playback
-packet.  It assumed that genuine hardware declares proportional packet
-sizes, but the UA-1000 does not:
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
-  capture  EP 0x81: 12 ch x 4 bytes, wMaxPacketSize 720 -> 15 frames
-  playback EP 0x02: 10 ch x 4 bytes, wMaxPacketSize 560 -> 14 frames
+This patch will later appear in the mm-new branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-so the UA-1000 now fails to probe with
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
 
-  playback packet size 560 too small for 15 capture frames
+The mm-new branch of mm.git is not included in linux-next
 
-In practice the device sends about rate/8000 frames per packet at high
-speed (6 at 48 kHz, 12 at 96 kHz), which always fits the playback
-packet.
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
-The out-of-bounds write has a single source: capture_urb_complete()
-stores the received frame count in rate_feedback[], and both
-start_usb_playback() and playback_work() take their packet sizes only
-from that FIFO.  Clamp the value there to what fits into one playback
-packet, so the playback URB buffer cannot be overrun whatever the
-descriptors say, and relax the probe check to require only that one
-packet at the nominal rate fits.
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Tested on a UA-1000 (0582:0044): the device probes again, and playback
-and capture both work.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-Fixes: 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback packet sizes")
-Cc: stable@vger.kernel.org
-Reported-by: London grad <londongrad@gmail.com>
-Closes: https://lore.kernel.org/all/CANd6Td+b6ituLFzkhvX09vricCY541fQapNOk3rTa=74zWA5LA@mail.gmail.com/
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222261
-Signed-off-by: Suto, Masanori <suto@geek-masa.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/010101a21bc150d7-627da1ea-4ebf-499d-9ae0-edf88db3e063-000000@us-west-2.amazonses.com
-[ sashal: Adjusted indentation to match the shallower nesting in capture_urb_complete(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/usb/misc/ua101.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
-index 430dac0b00820..3a4352016de43 100644
---- a/sound/usb/misc/ua101.c
-+++ b/sound/usb/misc/ua101.c
-@@ -371,7 +371,7 @@ static void capture_urb_complete(struct urb *urb)
- 	struct ua101 *ua = urb->context;
- 	struct ua101_stream *stream = &ua->capture;
- 	unsigned long flags;
--	unsigned int frames, write_ptr;
-+	unsigned int frames, max_frames, write_ptr;
- 	bool do_period_elapsed;
- 	int err;
+------------------------------------------------------
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: mm/mincore: use correct swap entry for large swapped out shmem folios
+Date: Tue, 15 Dec 2026 16:46:04 +0000
+
+A swapped out large shmem folio is stored in the page cache as a single
+multi-index entry, which however contains the swap entry of its first page
+only.
+
+mincore_page() as a result incorrectly looks up this entry for every page
+in the folio's range and checks the swap cache for the first entry only,
+thus misreporting residency.
+
+This is an issue as the swap cache may contain only some of the folio's
+pages if it is partially swapped in.
+
+For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+of a folio, after which mincore() reports the entire range as resident.
+
+Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+
+This function looks up the entry and its order under the i_pages lock and
+offsets the swap entry to that of the page at the specified index.
+
+While here, de-duplicate shmem swap sub-entry lookup with
+shmem_swapin_folio() in shmem_swap_sub_entry().
+
+Link: https://patch.msgid.link/20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org
+Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: <stable@vger.kernel.org>
+
+ include/linux/shmem_fs.h |    1 
+ mm/mincore.c             |    5 ++
+ mm/shmem.c               |   66 ++++++++++++++++++++++++++++++++++---
+ 3 files changed, 66 insertions(+), 6 deletions(-)
+
+--- a/include/linux/shmem_fs.h~mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios
++++ a/include/linux/shmem_fs.h
+@@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct
+ #endif
+ extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 						pgoff_t start, pgoff_t end);
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
  
-@@ -403,6 +403,21 @@ static void capture_urb_complete(struct urb *urb)
- 			goto stream_stopped;
- 		}
+ /* Flag allocation requirements to shmem_get_folio */
+ enum sgp_type {
+--- a/mm/mincore.c~mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios
++++ a/mm/mincore.c
+@@ -107,9 +107,12 @@ static unsigned char mincore_page(struct
+ 		return 0;
  
-+		/*
-+		 * The playback stream reuses this packet size, but its
-+		 * URB buffers hold only playback.max_packet_bytes.  The
-+		 * capture packet size comes from the device, so clamp it
-+		 * to what fits into one playback packet.
-+		 */
-+		max_frames = ua->playback.max_packet_bytes /
-+			     ua->playback.frame_bytes;
-+		if (unlikely(frames > max_frames)) {
-+			dev_warn_ratelimited(&ua->dev->dev,
-+					     "capture packet of %u frames clamped\n",
-+					     frames);
-+			frames = max_frames;
-+		}
+ 	if (xa_is_value(folio)) {
++		softleaf_t entry;
 +
- 		/* append packet size to FIFO */
- 		write_ptr = ua->rate_feedback_start;
- 		add_with_wraparound(ua, &write_ptr, ua->rate_feedback_count);
-@@ -1046,12 +1061,17 @@ static int detect_usb_format(struct ua101 *ua)
- 	ua->playback.usb_pipe = usb_sndisocpipe(ua->dev, usb_endpoint_num(epd));
- 	ua->playback.max_packet_bytes = usb_endpoint_maxp(epd);
- 
--	if (ua->capture.max_packet_bytes / ua->capture.frame_bytes *
-+	/*
-+	 * capture_urb_complete() clamps the packet sizes passed to the playback
-+	 * stream to playback.max_packet_bytes, so only the nominal rate must
-+	 * fit here.  wMaxPacketSize of the capture endpoint may legitimately
-+	 * be larger (e.g. UA-1000).
-+	 */
-+	if (DIV_ROUND_UP(ua->rate, ua->packets_per_second) *
- 	    ua->playback.frame_bytes > ua->playback.max_packet_bytes) {
- 		dev_err(&ua->dev->dev,
--			"playback packet size %u too small for %u capture frames\n",
--			ua->playback.max_packet_bytes,
--			ua->capture.max_packet_bytes / ua->capture.frame_bytes);
-+			"playback packet size %u too small for %u Hz\n",
-+			ua->playback.max_packet_bytes, ua->rate);
- 		return -ENXIO;
+ 		if (!shmem_mapping(mapping))
+ 			return 0;
+-		return mincore_swap(radix_to_swp_entry(folio), true);
++		entry = shmem_swap_entry(mapping, index);
++		return mincore_swap(entry, true);
  	}
- 	return 0;
--- 
-2.53.0
+ 	present = folio_test_uptodate(folio);
+ 	folio_put(folio);
+--- a/mm/shmem.c~mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios
++++ a/mm/shmem.c
+@@ -1239,6 +1239,66 @@ static bool shmem_free_swap(struct addre
+ }
+ 
+ /*
++ * A large swap entry is that of the first page in its range, so if index points
++ * to the middle of it, offset it to get the sub entry.
++ */
++static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
++		int order)
++{
++	pgoff_t offset;
++
++	if (!order)
++		return swap;
++
++	offset = index - round_down(index, 1 << order);
++	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
++}
++
++/* Get raw softleaf entry at specified index, and the order of the entry. */
++static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
++		pgoff_t index, int *order)
++{
++	softleaf_t softleaf = softleaf_mk_none();
++	XA_STATE(xas, &mapping->i_pages, index);
++	void *entry;
++
++	*order = 0;
++
++	xas_lock_irq(&xas);
++	entry = xas_load(&xas);
++	if (xa_is_value(entry)) {
++		softleaf = radix_to_swp_entry(entry);
++		*order = xas_get_order(&xas);
++	}
++	xas_unlock_irq(&xas);
++
++	return softleaf;
++}
++
++/**
++ * shmem_swap_entry() - Look up the softleaf entry backing a page of a
++ * swapped out shmem mapping.
++ * @mapping: The shmem mapping.
++ * @index: The page offset within @mapping.
++ *
++ * Large swapped-out folios comprise single entries in the mapping spanning the
++ * folio's range, so account for this by offsetting into the entry as necessary.
++ *
++ * Return: The swap entry of the page at @index, a swapin-error marker if one is
++ * present there, or an empty entry if it is not swapped out.
++ */
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
++{
++	int order;
++	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
++
++	if (!softleaf_is_swap(entry))
++		return entry;
++
++	return shmem_swap_sub_entry(entry, index, order);
++}
++
++/*
+  * Determine (in bytes) how many of the shmem object's pages mapped by the
+  * given offsets are swapped out.
+  *
+@@ -2538,7 +2598,6 @@ static int shmem_swapin_folio(struct ino
+ 	struct swap_info_struct *si;
+ 	struct folio *folio = NULL;
+ 	int error, nr_pages, order;
+-	pgoff_t offset;
+ 
+ 	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
+ 	index_entry = radix_to_swp_entry(*foliop);
+@@ -2562,10 +2621,7 @@ static int shmem_swapin_folio(struct ino
+ 	}
+ 
+ 	/* index may point to the middle of a large entry, get the sub entry */
+-	if (order) {
+-		offset = index - round_down(index, 1 << order);
+-		swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
+-	}
++	swap = shmem_swap_sub_entry(swap, index, order);
+ 
+ 	/* Look it up and read it in.. */
+ 	folio = swap_cache_get_folio(swap);
+_
+
+Patches currently in -mm which might be from ljs@kernel.org are
+
+mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
+mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
+mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
+percpu-fix-contig-hints-that-are-too-low.patch
+percpu-search-the-whole-reserved-chunk.patch
+mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
+mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
+mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
+fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
+fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
+uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
+perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
+apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
+maintainers-remove-inactive-per-cpu-maintainers.patch
+maintainers-remove-inactive-memory-failure-reviewer.patch
+maintainers-remove-inactive-gup-reviewers.patch
+maintainers-remove-inactive-migration-reviewers.patch
+maintainers-remove-inactive-mglru-reviewers.patch
+maintainers-remove-inactive-swap-reviewer.patch
+maintainers-remove-inactive-ksm-reviewer.patch
+maintainers-remove-inactive-slab-reviewers.patch
+maintainers-remove-inactive-zswap-reviewer.patch
+maintainers-remove-inactive-kho-reviewer.patch
+maintainers-remove-inactive-thp-reviewers.patch
+maintainers-remove-inactive-vma-reviewers.patch
+maintainers-remove-inactive-rmap-reviewer.patch
+mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
