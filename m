@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356087;
-	b=2Q5psvtqUZI4II2ilkyKJL5aj7Eqc8rEF7NHIZFRL1SoMopyClR25304EteyjH+aRwgq
-	 b1GiPI7w8fXDmOtsi835SjMYmfmlnLbW+dOhSGU9gWwLHk+iyX37fDBMzn28gFNJ5so5l
-	 nlLy9Z7e6zlr+j4BkAwMMDeuFjw1qdecKIA1mJCL4GGjPlDIWzpb4gIvfFOoMgXNx894I
-	 m405lHjyyZ1HdZ/0roUzNgcGZwFHPqtBhWYrGNe7u9tDUn5fdeANhKGu5BbELkcsHxo2A
-	 H/8sq4KQyNRZcoDoey1+60mW6CnUWKfCgDG9HSli4OKfIQ4JmMpv9FfO7ERIr3QmUhQ==
+	t=1797356095;
+	b=S40yazHoogSO8tAZU7H5pyhXsrSa3EFQsraDHcvdfSwyIUjFr6TrhFPAFjgwXWIA4is5
+	 Wg2KGt6x+WfxajbV/3uxLo2MeOxB5fR8LdkPeiakjC5ZTSOET3JtJtLvidbsZPFtiKDba
+	 15dQi+lMygQ0V9i08mHNICCm3E/rqqWjj73TYUVKCTJ8WDdJHqO1zSlJbrBsCpF45D1xv
+	 JIS/M32AHAa08GsRsnATVuWH+H7G3wxFM0HSmArBhR6toFv43tpFTMYep8CcAwykgxEXn
+	 bxaoXCBoIA8YaeTjHJ+SIp5qkgKOOgsZzDpneyjYwB5DMslcRq+YPS+bYEZGoIGK0Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356087;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Sl6d9V/KCTIO0v5FPFMcMyqLLt+6v24QD1jH/Ydmi18=;
-	b=Z2yRO3n0K0w3/ndLFUOh+y16zfsABHfQs0TkTNvOSdZzpuJaws/HGcv7cBx69rbXlOWZ
-	 63TdfDh8pXFmhs0L5r3wbS76yl6Kf558I2H0G+xnGouoWtvcUblMtJssfE4acnXoeHN5M
-	 fgIgf+bPX363YAPqY6YYQTnLjayOZDeXbQ59o2kp9k6Qe2Vuwx1jgPe5p/vFJx3uDQn6u
-	 qfMNwyXt8SlaYsVSPqFINMrFDdp5ZcxYBSzgqq7weLeuAohvkAoIlm0aYslczOOmgrD/j
-	 wPZG8l9f/jRMNs3Bp7yxOKQ7ImT+B6/+dmNDCxibnWqmno5afol/mxC1XfCOx2H1YQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356095;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L2u7Pmqc2WjknJ6HyrAH4ID8aBmcweUMcmnpf9hqQjs=;
+	b=Q23utp1DeM6nA09uV2HrhkIJNEThqdfiVFAk4lnl/D1ksK/pf6p6U7vXBkeQ/6j9cUEQ
+	 EdmJQgJrCd9WAShXM1KbX1hD0sEJxwkx6Uxg9juLSWsPrR/uqYXLDllK0frhDIvx7vzVD
+	 r3T5fKKJI3qcHrdWqUQi4mEZONTfIS5tzejd1z6IzQpoHrNaLzoMtVmmHz+MyCUB0oPDH
+	 vQrpIcck38h8BQ5e1qC846NQCtlNWA/B7G7P61JDZVcCVJFNh13sMebe9nxjgFx3fezF6
+	 LZ393csrykexKfKbKUc6wq89RvViW64GYAN8/PMfGzHPHNkwQExgmFf13uwL08jooeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="iQORK/JU";
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcXl70gD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A12F606A31D;
-	Tue, 15 Dec 2026 17:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A12F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB8A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=iQORK/JU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797356075;
-	bh=Sl6d9V/KCTIO0v5FPFMcMyqLLt+6v24QD1jH/Ydmi18=;
-	h=From:To:Cc:Subject:Date;
-	b=iQORK/JUg1nV8t4O+MuUG8SAJKVeMax6N2GRsCgIoq3sCv3xVPbbIKTnLDX3d/OLE
-	 nmYhpL5VjhJb6FaM9MlKRUWKDBlgCxfRpzN8tQYDbOKfAIZbjt3XY//ELYpy4swj0C
-	 iKfBcHfIj1LT2dkq0bx8xn323wIAKdvYrOU+tj8A=
-Received: from DESKTOP-Q6DHU79 ([61.242.135.17])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 89F36C8C; Wed, 16 Dec 2026 01:34:31 +0800
-X-QQ-mid: xmsmtpt1797356071t5sgsskis
-Message-ID: <tencent_BF18E02D69DDCAFEA56A8228BC99FA366D09@qq.com>
-X-QQ-XMAILINFO: Mk/FYBttBrlY3c0kWQouKKu52yaYTeJC4Sb/fewB+AfEpM82LNhpFTfmMSv5JW
-	 Uy7i9BARdnc02EmY0CGVWQmhBKZlaf3Iq0dt/1Hpc43Kg67ZFKu9JNsRnvjMDIgGGxhGLUnVJxEO
-	 Y2p+jch4zKHocqT1TPcVmbC+UMc0AHaTHuPP/c0VLyWAd16SVyCbso7IGaKBr8CZGSKWSUxhkaxi
-	 0kbttvRnRXXp1YOLVIsmM36Fln32yc1QWoISDtZ4UY2tx1HbfXVPoF+x84rANstjTvzLImbJu+Wb
-	 w9Vhh/2knzlGpGmPuwjjXqR79kIAAvhgwCZcK+5nX1SnClfHQF5x+GEYWQVtXVjD71MKvfW9xiul
-	 ZHOyqWplDGQ/ZPzp8nhZ2FENURrzH8cdn7CjnqXxW3/ir2/YNgDOUYgR+yXR7FSbxPaYiu1NCgRv
-	 boXocjIETM64XvIVFqrAVz29cTOUAjoT1NXqiTx9C/Yh+g+BlA6pljw170PBXcilTpox1SYdcwAG
-	 V6J+aDPfyWwAX3SHXBWN1L65v4FrPT0v33LVgAiRw+Mk9c3lAF0dKKS5ddEGzY67arcHGOGtPPeU
-	 RtpV2UJbQPJ7kcWfFc2IURPzRFQBRN/q4cQM7jza/kuOeHVvkqz1MnP5dZD6x1I5XUOm/QfTju4k
-	 H8d42goHMg/1AATonAEcPoZbE4pk2oU+o5Rq/Ahzyz1K7iejm/K4VJ4AIPG6fzfMSdZAsGiaMbxg
-	 NyZndIYwL52RUfEFxho8xrRcObgZgbpuvyW9Yxsdshb1I8tbr9FKkqa+8W4uIqRsNXhGKzGZnwzF
-	 /okxj5eopEM3AzbajtACEy3KFDYt92wMZE775/PN7EvNB1LIwzrdf9RGpNPsH4sEw5oXvivJBIpD
-	 Jo5HESYdwehSdGvFCukvANdDoPbjfBG3wM+44Rad4OaO83KHkoCqAst5ZGMOqMbRozbvWzGytjOG
-	 Er56r1+h5u4jm9+ZTPw7Xa3ksc/bie0m5vZoMkycerORY5+JFbDElfWz2fZu/3lNoU3WRC45Hr7t
-	 Tc+g6BmfCRaiAXSyOaFp1qsrhSfoA2yFLQ1RutXBJrzQQVRxZhz5/MQG4WE1pk/acEed8wqTV911
-	 OqbtoSkWeszwRnKYGvYEB9vmkv0zcf6k75wwKUI3cH7gOalwEnuDf6fFQX9Q==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Xiaobo Jin <jinxiaobo25@foxmail.com>
-To: Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shuaisong Yang <yanghuaisong@h-partners.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	stable@vger.kernel.org,
-	Xiaobo Jin <jinxiaobo25@foxmail.com>
-Subject: [PATCH net] net: hns3: fix copper link down on skipped MAC config
-Date: Wed, 16 Dec 2026 01:34:31 +0800
-X-OQ-MSGID: <20261215173431.106-1-jinxiaobo25@foxmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcXl70gD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CF561F00936;
+	Tue, 15 Dec 2026 17:34:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797356095;
+	bh=L2u7Pmqc2WjknJ6HyrAH4ID8aBmcweUMcmnpf9hqQjs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hcXl70gDTTPTQOTcPds5Ni7WrmdDv04vziopmfrZ/TtPAfSbkLj8mXr4IWj/5W8ZP
+	 fT+FVjSaRymIbXfqCxfw1lQbBe1wqqJCyhirokRoDdLtuiSxKYDcqs2QC55AKXoWIM
+	 cc0oeqSKFG5JQOSsp5FzoieAFdpe39JgSVjaWf8bidlNR7HRq6JywXhRNaA9j4hTty
+	 xdunP46v3iHffYSQ4B7lggqGB6ImvUtkpkijvifULYPNcsJBogsAxj7meVD0X5ceRx
+	 KK4+4DJKGeXwgXkb5DQxw/sMY2T9eYj0X4tXRA7+Hgnk5HR1NcyD8P5Eh/SKy/cO7k
+	 mBCyC8xNI3yfQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+Date: Tue, 15 Dec 2026 12:34:53 -0500
+Message-ID: <20261215173412.995764-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121511-washcloth-caterer-9076@gregkh>
+References: <2026121511-washcloth-caterer-9076@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,69 +60,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after
-reset") changed the explicit MAC speed/duplex configuration condition from
-"!mac.autoneg" to "!mac.req_autoneg", so that the user-requested autoneg
-state is used instead of the hardware state read back from the firmware.
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-For copper ports, however, the new condition is never true:
+[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
 
- - hclge_configure() initializes req_autoneg to AUTONEG_ENABLE, and
-   hclge_init_ae_dev() only re-syncs it from the firmware for non-copper
-   media, since autoneg on copper is handled by the external PHY;
- - support_autoneg is only reported by hclge_get_sfp_info(), which
-   hclge_update_port_info() never reaches for copper media, so it stays 0.
+Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-As a result hclge_cfg_mac_speed_dup_hw() is never called, the IMP
-firmware reports the MAC rate as unconfigured and keeps the port link
-down.
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-The link-up path cannot recover either. hclge_mac_adjust_link() calls
-hclge_cfg_mac_speed_dup(), which returns early when the requested speed
-equals the cached mac->speed. Since the cache is pre-populated with
-cfg.default_speed, a PHY that negotiates exactly that speed results in
-the command being silently dropped, and tx_timeout storms follow.
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
 
-Fix this by additionally requiring support_autoneg, so that ports whose
-MAC does not do autoneg always get their MAC speed/duplex configured
-explicitly. Fiber behavior is unchanged, as support_autoneg is set for
-those ports.
+[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
+  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
 
-Tested on a 4-PF HNS3 NIC (19e5:a224) with a YT8521 copper PHY: f0 and
-f2 both link up at 1000Mb/s and tx_timeout stops increasing.
+  For reference, the error looks like:
 
-An AI coding assistant (Claude Code 1.2.2, glm-5.2) helped analyze the
-root cause and draft this changelog; the fix was reviewed and tested by
-the submitter.
+    module flag identifiers must be unique (or of 'require' type)
+    !"indirect_branch_cs_prefix"
+    llvm-link: error: linked module is broken!
+    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
 
-Fixes: c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after reset")
-Cc: stable@vger.kernel.org # 7.2+
-Closes: https://atomgit.com/openeuler/kernel/issues/9784
-Signed-off-by: Xiaobo Jin <jinxiaobo25@foxmail.com>
+      - Miguel ]
+
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
+
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
+[ Reworded for typos. - Miguel ]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+[ sashal: Targeted the sole RETPOLINE_RUSTFLAGS assignment because indirect-branch prefix support is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/x86/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-index e6af939c1c19..a33401c565f3 100644
---- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-+++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-@@ -9488,7 +9488,12 @@ static int hclge_set_autoneg_speed_dup(struct hclge_dev *hdev)
- 			return ret;
- 	}
+diff --git a/arch/x86/Makefile b/arch/x86/Makefile
+index 9574356174524..e733badc357a0 100644
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -26,7 +26,7 @@ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
+ RETHUNK_RUSTFLAGS	:= -Zfunction-return=thunk-extern
+ RETPOLINE_CFLAGS	+= $(RETHUNK_CFLAGS)
+-RETPOLINE_RUSTFLAGS	+= $(RETHUNK_RUSTFLAGS)
++RETPOLINE_RUSTFLAGS	:= $(RETHUNK_RUSTFLAGS)
+ endif
  
--	if (!hdev->hw.mac.req_autoneg) {
-+	/* Copper ports have their autoneg handled by the external PHY, so
-+	 * support_autoneg is 0 and the MAC speed/duplex must always be
-+	 * configured explicitly, regardless of req_autoneg. Otherwise the
-+	 * firmware reports the port link down and tx_timeout storms follow.
-+	 */
-+	if (!hdev->hw.mac.support_autoneg || !hdev->hw.mac.req_autoneg) {
- 		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
- 						 hdev->hw.mac.req_duplex,
- 						 hdev->hw.mac.req_lane_num);
+ export RETHUNK_CFLAGS
 -- 
-2.52.0.windows.1
+2.53.0
 
