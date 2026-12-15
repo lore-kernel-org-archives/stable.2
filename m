@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355611;
-	b=hw6Bxh60kURhI7Xg5WyzSQ0+jznXuuTYboeMDsnl+zC2rdEpVN85e57glONdwNvoWrJ8
-	 zf3flhBWeNomt73tsjKZ3Lgp2x66FWXM1PYOhc0fHmCJ0F//4erAaNMTcOvmqNpWOyhcY
-	 vtkvYquges00BloecsgCGWQCqDvVLiL4vC3UidfnPbrHFn19g5dxbHAjiM6sdRUf2TruP
-	 Af9mcKRaktdMSJA0Vb1jQZ49WYV135VTC8zcGusOSy3FoP9MZyU29/ukI6DaiWIWExtCy
-	 hCk+LBKMQz/9VvcgwbHWTd230shcP8S7FXC/yqcQBooNDqbaDtOGQFSfdgKt4iqWXtQ==
+	t=1797355614;
+	b=c+HDnhHHOes5Eu/pO0vxdf4a37HRUzGHoqiSbAEG4DsIRWTn1ELjUflr7huzHAQ34GYc
+	 D8WKsHc5/oQNGiGIv77W2GRfkYMulh6J9Msb8lDBSTu3Dy/s+o7IJ2bf483YsKlBd10W2
+	 6UPhUX/7Q+NN0xsYfHckUPfDYJY4AlqKARY2GshLraBoaN2umo68LY89jcESoPguedreu
+	 jprDarA74vZkZgG9KDSfZqecWAv33rU/iHQyhuoqiAxEwB/RGcvyC3hpMzTOiaoUwndan
+	 vDk8xRlGWSxoVNbkgSdNJRstHQ69N/93cjiLWmTDTB5FXUk2qoNzbfXADWHRpSuiwRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355614;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6gK2WhF019VQ2s0Fp/kOCoInytvLuw7V2/w50YeihfY=;
-	b=oZrA6/r2BRE5+pq/KZwFdvtUyT4StMJ+Utxj9hMzCbr7Gv3kF2EzJXvx8VzjM7vxMxmW
-	 eutKraft98N3d04J8QFFt33vmg8eHLv7bgH8YkrzfuI4sZulgLXWKKZqf95F+K63IUeqE
-	 kN4HsSIohhAkCagtB5oTucWzWhknE224WqzZCVRzeR2n3VZS3kggjVwnYjNDvkSxWAW7z
-	 TWtT6n5OsZdvLWoZL2coqz2fw3OohlWShtjFyWoheNaVcW3yzEXSvzV7T0TYiwfXMDXDe
-	 PgzZWwMR3G0/8EBp4oOKUDaeJAoI9XRZ1ch2QmLyC66AIX90pcc7V42TM1QGSydto5g==
+	bh=IIjxS2fmimP0k31k1e+amAjiu1+HSLigL2CpRce/jw0=;
+	b=SiO3re6BHh4vOhXfqmcOJmp4SdeygnGoi23xZU+ulXu7OxTjIjCoitEnDQcY9vsa/HDA
+	 M/I8/BHAYmMLV5e5f9g5NSuB9MQ9/fmqIPo5/OwCnLn75M2TKhfUOEhlRZWglhk71ovFA
+	 NtVg+S/hHgx/QKh32oetQAofvo5GOatyMCcaoLjgbTVk6t7zsgSLLwdcReFnjltT2BXe5
+	 FSbEIsXNK+eqM7m+z/hUeiRAkxn/qpei783FR4Jv946V7I7CeTT+SMITHdsThsik4790T
+	 m15/STR2IkawXwHDsW/HHoM0X00TK0aHtgqA/4b6ZO2azXKRY92ZKbA7HVA/xzn9xew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HXF/WoNV";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruOpKTgn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DC5606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BB7606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HXF/WoNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB091F01564;
-	Tue, 15 Dec 2026 17:26:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ruOpKTgn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9111F00936;
+	Tue, 15 Dec 2026 17:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355611;
-	bh=6gK2WhF019VQ2s0Fp/kOCoInytvLuw7V2/w50YeihfY=;
+	s=korg; t=1797355614;
+	bh=IIjxS2fmimP0k31k1e+amAjiu1+HSLigL2CpRce/jw0=;
 	h=Subject:To:Cc:From:Date;
-	b=HXF/WoNVexq6vTCea17jBHjGSniD5No/fUMoXTLKy3wMygZctwR78d1uYT0gEMVCh
-	 y7fykNMXVBmc8G8Eguia7sah+7e3zq6xtqcsT8e4n3qHB6Z90PhruPBtdNElcEN9Tx
-	 VTZjorNX5cXa3YExdMxymupRbbNa1pxRGyKhL1oo=
-Subject: FAILED: patch "[PATCH] tracing: Sync and disable fsnotify_work before removing trace" failed to apply to 6.12-stable tree
+	b=ruOpKTgndIgjnANiYwX0DJokkdB8qkKHO7ATkc/QVgXz5OpN5c7v39DO4OUknXahq
+	 3r5cWgnefB+bAOnalIk+KkGrsI5Ii+JGA3VJ9WnT7Ah24XN4m35dFicyFLsb+/pznY
+	 ZzGQRHA5sqPYi3tWjjOz6eCwOkawT9PcQoud+xvg=
+Subject: FAILED: patch "[PATCH] tracing: Sync and disable fsnotify_work before removing trace" failed to apply to 6.1-stable tree
 To: luob87709@gmail.com,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:16:29 +0100
-Message-ID: <2026121529-john-album-4896@gregkh>
+Date: Tue, 15 Dec 2026 18:16:30 +0100
+Message-ID: <2026121530-gleeful-occultist-e3ef@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a559f93c571944445902b4da4e08ddf7c4f94e3b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121529-john-album-4896@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121530-gleeful-occultist-e3ef@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
