@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340394;
-	b=QTy/xEyoUQDhqVJCmVSh7+f+dN8u3/Qns01BChfNdvi97yE22lT1ZzUN89EAY55VkyF9
-	 500FBreMiHPCtjJYs5a1WidVWk4SPqZjUiQftbSkOW9EJXXuVq4rJqca4yt6/FJEyjW13
-	 il3Ipffam8wGEnXE0R4JB0eIWhMdVOXdgIBCE6gg+BFi3+GP0KJ3IIrbBvbPKd5+AHqBo
-	 7N5mHqthYPdyKjwTiKT6B+JSKypCzOJEYnWju3wed+6HPevIodQhQqKqnEpLvW1EeiJdX
-	 CHXZF2Z7sQihCbL+F/YuYdPfzVWfcirYVqjGITgkLM9HwNK71SG+xtCBzItlxLZR1ZQ==
+	t=1797340398;
+	b=wJcjpSLyznJ+AVgXUJCyxkcixPUJUFic+B62RYWHAer8vK+vsncfyaag+lDOPHZpOTls
+	 Nw0WxLE9AjNt81in580tkzefVz2KkDlYuqPrBuGHReXoy6tXSdVSCcQgX6WI2heZEm1a8
+	 4T55tHdyk715sf96iNp89fx4cmutWNb08gm4VCCOu2u78xL2A61Dkpgvy4+f5vSOIoxtH
+	 2WAt+iwDhYpxuYAdeOrimMcNkBVQm6Fk+dtPLJTO445i4aVJgRp5OEj1Yuutcb9JoIEHd
+	 26JAf9h0nad0k3gVguHNcqfNxyWe5a/VFhtJ+K5OKcTuXnqbnUlPsDiik9o+TxHu9wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340398;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8NaXuv2ahKtTvSpore9y7Hj65Y5IlGe7VYGAYAzU7pY=;
-	b=IVKUAzjM38n+71kA/ot2bkYGjaNDCsQkyOk0nUWHm/ZctcKv3Jg2Ido2E4HLDK++P25Z
-	 TyeaOlzvcFwr0kmGTEWo4arCKhvlxMTXX7VjXc6d2NYnAH4mYB2yY7X/mu4b4YQ3AoyXE
-	 meh0UdalK/S1DpH0jijklmpO/UMks8Rm7ubRasd1cIqw05fbLM1kVkXGQ4wL/v00ChvJe
-	 7k1NlBNRhgMwgpYy3byWBKv0xLAKLogb9BpDtTP9Vjn2T0XfOeT0ARNVMlfBdlmGXHNSz
-	 UT46ceReAiQd/VSHWSrBchQ+9rBFZGLWkp90lRi7MxxUIACgZhx+ESyefSv3MqJIqxQ==
+	bh=CUi3xtPOiZ/0/Z4cgY8P2pFAgbZB0COvk11a4OvwePk=;
+	b=fZ/V5yNqrUrZ0k/j7d3T3qfCSMeQXil2iAvwh2vDeLF+ELxOw2ndFspaqU/+9SISS2ET
+	 zKBZD3QEgjuQG7MxqeRo35foyooAd8eKlBnNFfhKtLL624U6+wHN43aOY4oeigeCpQGIR
+	 w0UxQqdkuZ17P5ueSxNCk/LhJSIMv+g9W89vcZsD+y27R1g1oHfoRsTo1Rf0u2fkdVzNr
+	 8xSQRmbn784LIrYVta7uk6dwbnSGy8TByIq9gg2VjV7w/d7A9AZEd8l3GbsTqWxmHIERK
+	 jA15sF6yCpCvBO2TsuXtzpvutxKKYc2b0gNloBEr1JtXu0L/PylJF/3EvW5OsPbjPgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sLU0/ydh";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sS3Wk7xQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93B8606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A14606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sLU0/ydh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53161F00936;
-	Tue, 15 Dec 2026 13:13:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sS3Wk7xQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603261F00936;
+	Tue, 15 Dec 2026 13:13:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340394;
-	bh=8NaXuv2ahKtTvSpore9y7Hj65Y5IlGe7VYGAYAzU7pY=;
+	s=korg; t=1797340398;
+	bh=CUi3xtPOiZ/0/Z4cgY8P2pFAgbZB0COvk11a4OvwePk=;
 	h=Subject:To:Cc:From:Date;
-	b=sLU0/ydhxd3LynNWCQToPXDqmOB/4c6vbqh+E2XsGCvHmXsyazQMsxZWBHTfGb++6
-	 ouU86ncK9p4MVafpG8VNis8XRkc2yarXxFiMMiEhF1psYfRY+8K8H7vfC/HX7C6SHX
-	 lqQB5MIPE+0eeHxbbNWywiZggogBMGW4w+2poNf4=
-Subject: FAILED: patch "[PATCH] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in" failed to apply to 6.18-stable tree
+	b=sS3Wk7xQe6QsVz0HSrHe852OyYYnnAz3w8JtO6nmsIfqPubOiUZpeEOjojduB4Uq9
+	 h+SZHebHBVSxICTT2AMvhWRaOxlH7qMMzg7pHIjnQcZplleoxaHf+LPh1HqliVcENx
+	 db4HHJyis0YYlu6X/yNmKc9rnogtpmdI/MBN5BNg=
+Subject: FAILED: patch "[PATCH] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in" failed to apply to 6.12-stable tree
 To: linux@weissschuh.net,ojeda@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:05:10 +0100
-Message-ID: <2026121510-reviving-employer-31dd@gregkh>
+Date: Tue, 15 Dec 2026 14:05:11 +0100
+Message-ID: <2026121511-washcloth-caterer-9076@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x b21a7b379e7c9cfc9b8683f35f146ef52d580611
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-reviving-employer-31dd@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121511-washcloth-caterer-9076@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
