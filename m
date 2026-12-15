@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797325853;
-	b=WutXzz6Y+Lz1PeptRMbNdV36G43BE2kXVPLEQHBCAAdIvFHZaGMpbyjtB0lwfiBKw6v6
-	 LVeNTMD7D6XE/ZqB9A1MSl7yBO13oY42oPGJBahg/VVXflCF69+iDCpyxV1o4w1amwokc
-	 PO80KqiolqtFRWfR7OhldTkiF+Rnasf1DnJChqYEbLjRROS1jyYEUg2SVslddWaB876KV
-	 o2b+Ei+DogpbIJi0Nqh1/5gqHkOFIKR4w2ywI0/JzTNUp4Zw3m1Hxeci25ZeRAhbyIK7I
-	 cejTUPXEa7g7Xxc/szQ63XfMAA7YumSTnKYOmj2PZ4vykkGi+3xRDVVrCA48B2TkGUw==
+	t=1797325852;
+	b=g3HgkxJl51yt/TTdBoR0tnvyk9RAQwih9T8fXc9YeI3fQtr8SG2N8Ud7w/jIpBSEiG0O
+	 a2Nx9t5bBmfQjPH83b5+VHFK1zJVSX/BYUMtAGWlTg1wudJhiaDjSVKEAw2IGHpKzslZf
+	 OVlW5u5pSebPFVmgFHbLadFdWBW6W3F2N8mSKXIAEZ3LiWisvAI9/woj0ag9LmiU/q6BF
+	 9S2uCaNp2NtqhHC+pIEKXJsRVV2iCqsZE8omiSYBJ2XLkEK3JNhF3ZiW6XhzUewFM2HM/
+	 q+60UdWOFj9VhFudObP/wwCEs8I0exusmzcvj2G+lDLCswEp3hC1hPq1gUlSc8mReEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325853;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=;
-	b=Su2SOO3jAbmsI++ZeyFJacg80SrkK+lYlVL86uMnEu1LYrJyGNsTH8woMNjIt4XL6NDD
-	 yarDz3oPDqOoockjuAQSRYikCc6CTakxjr3akkHm0bvW9T1WtRuqsTtjLiuCZY/9R2YoE
-	 M+j6qXhz2IniNGHJJ2TPY0A3SnlC4/XN0OGRjWGcuA1j3PZi2zix+5EMsiXRLedYYvQba
-	 fUVei0i2tKMFFJuAITAjZHqxwOywP6tV2ZJmBkBu91e2Zfa2JeKtxJOmecFHwhAOMtorm
-	 dUppWaAqnDC8G0s64/pZp8E4vzJ/AEBIfl5M3ckMBAkUDE9Obn+5Yp534WJJVqPwrtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325852;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Sw3eczC3gPYlDAxtJ1xMmnSP1oODBIAIrPp0lY1IED4=;
+	b=dMNgIortFCl+dBjLJzkeOogDYFkY6Q0kMPUxPUmx8+q5i194sNLNU6TmwOYf3rzer+pW
+	 8cSZk3krZETj/9yVSp/PmL7hX3g4bDGFnJ/eC84rQQFdonZaLghKpQMqnXIXWxXRwxSt8
+	 q8JBVBwiqt8wEfe51eX0EMpozX+yNCLrG++AvG9C6nduHEB5xhTNkLB+zDwWeL7q6dlmZ
+	 k7eh7BLfSHd2myGGwTbr6B0M7BLuDyiGc4MiNQyz6DT0f08ENH608DAyQsEaNIIv0bC5d
+	 LR1OOcckgDFCXsgH8iF2OB85KWv+asYrvBAljqMQYodz8Vs4PrKBSn9Y6n4I34+1gVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7pU9sUq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo528q0d;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F29606A33C;
-	Tue, 15 Dec 2026 09:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598B4606A31F;
+	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7pU9sUq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo528q0d
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797325853;
-	b=miSb8knd+lNbXg3eYzH2z+JUdxM+ThcZwS+eNRHkCShVhS3JXraFaNlNCAJm7tbsA2np
-	 gAFudJFT/LWBDuOeeWEGlVaRw/kFxma9mWXHkyXDi/2eCHNv+6/SDmj3OVelrcXi7jyLC
-	 MO+kDNTG1nV4BZOH1pGPyZCCeI9Xm+rpzOLWSF2BB6Cu5R6aB+9CQT/lbzo1BlfFIeCl0
-	 F9d2nae7X2Nh+RmLh047NiRDl9EU5m+CPGv5QkEIdUR/+0lsU9qZdcuEmUwjkyAwBwbk0
-	 PpIQdAP7jUgagcllKXlVMtTkRGZ1rzN7LgzRpL5zjBI4OcGdKrWSPkFDY/k7Izl2FXQ==
+	t=1797325852;
+	b=UdoukbHxI/rkJUHrzTHwl0DpAiGaopiRaqkYcuod55uTTAtFrihAmn58Q9LV5jQ0pK2K
+	 9FXLqIStNQHUImrQM86l+ZvPObO5NpIupfzwe+IV88ni8AGMsa4UQXrvkXcuzDG73UM3g
+	 /kb2PFfxx/f9Y6J4OZnwyYCtSAGSaUhIPNjb+TB4gjD0KF9RkLer9yEn0FDIwg3poA5ls
+	 OTPae3Z9H86+kLlj42xYwUgjRX4XTjRxCSc/NTADJTzBLUjBPPVu4H5M9ooKOkZbbGcja
+	 VlQ4XHc5Ph9dzLRrGeMwVLpti3XVNED0JeN457kLGEbEVp6AXW+/cBUqOYlNaSnswoA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797325853;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=;
-	b=w7YvlkWTVGNWb1HcOLHZsEyW3qGVqBZUeDWER8vPvp81ztVp3Gg130OY9E+0Imm69nu8
-	 wl6nMpIcsMOs1JeklLjdL8xcR3vmzxZG+rawwaiHyhzpEtY3mzeV4Brk4YUGtZoKKt69h
-	 WraNiS0l3E9NRhO+UNtY7LLu/eKd8CvxH5mwUJWvXAg7AIkICn+yAQZduPMRfRkWCR45Q
-	 OwOOVtblaRfLGavc7YT1kGSHQ5CuM7qVCu5eqdJRQvo4inEfJmlK7Lop/cU7EOFlJbUFm
-	 069GLoba85bh2b82jYzZQDI22iaErahVm3Ta1kkyliCfw2/PcS8hxGnnGCE8vG8xOYw==
+	c=relaxed/relaxed; t=1797325852;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Sw3eczC3gPYlDAxtJ1xMmnSP1oODBIAIrPp0lY1IED4=;
+	b=bLm8FRQm8EFghjwo+k7Dbz2r25BjHhNj55GyaxXY8CTMw9KTUjCj+hzaQ51Vxa6N0uzR
+	 QPFm1+qBzXpOj1PCdR7XinFjhoPKQyOcL0kr6QuqcKMKNi6hQVDsLUM/16yMhQWQ+zlWX
+	 NOmE/T2b2yAo+haEmRuRkuJxWj0RYpBCKU59S23Oyv6njWuJ+3K7crE/v/b/bT0SDxBA1
+	 psMsFgWA/edPp4YWO3HyH3kNoqhQ+NWzgH0aMxElDJC9UlLOCDdXSQEX3UtY91OYyjvTJ
+	 NpeEsNDbTkycxqU6rm69Oqeqm1yQMFkD5BmSIDI63oXnEbG/9umVKte+PbY7/gOjvTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 37A341F01567;
-	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797325853;
-	bh=hgpPhXIdSAuuemT1rVXP6r6ZEIJX3VNpg3VuNcMkl3w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N7pU9sUqYD2Nn8f160MyBLgDfUSK3nyPkVHIO5ky1Th3pSngaunD0NL9gDwhZ3gcF
-	 v/VwWmugo5QYOEypgKqjio/DiJlGUE/35XlhS2d/YIE5hkCK4FrA/xLiiRhQtgNfMn
-	 9QQRrYS/ahVmOcTismu0DQLsjR6t0Y7yJgd2DcbyUWwnE1m1KHa2A3E//j6cWIpY+u
-	 LNo98yzmrn2E41pBJxqnsPQQe+iIH+Bx2NLtwCFBHXDJcdjmTVD91Mf0b6mZ4DhGRc
-	 aU425RJttkNpFeIfSLhnZIdUrhGRHHBghDqNr0GwdSxVamvKg250EgwF3cMGn1lOSc
-	 lgTO9itHx3RSw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B415854074;
+	by smtp.kernel.org (Postfix) with ESMTPS id 74CB71F01564;
 	Tue, 15 Dec 2026 09:10:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325851;
+	bh=Sw3eczC3gPYlDAxtJ1xMmnSP1oODBIAIrPp0lY1IED4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bo528q0deU6FiGJZe9E+CKTlzlXosYSd4KbMTDrdtrLJ8BRO2Jb7Y7MdxEahstlpO
+	 /2d7Q0hQ5kjtZXFluTlzHHjLE64PhHaY7DMG3oFp1ol+GuhmqtzCgSaUFr6+OUlJAO
+	 tG1TDEl7U6RxDB3vve18BC/GK91mrkvmkRKVo7dd/pb6MI4yTcxEi15uniiMd4iMmj
+	 dy7IIT4vAg9Ddpluhc/dJOiWzX8047DvKYh+fMbpA85Lt0fETri8OTg/x30fPwpUdq
+	 XnekPs/qw42Q76LUdAepyjA1YuHpeNBLvaXuiIyh5hMo+cvP22WpvqGG7zQ1nJ1ieS
+	 hGBMK3YkG19uA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C6B885406D;
+	Tue, 15 Dec 2026 09:10:50 +0000 (UTC)
 From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 12:10:49 +0300
-Subject: [PATCH 2/2] drm/mediatek: Wait for the mutex driver to bind
+Subject: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
+Date: Tue, 15 Dec 2026 12:10:47 +0300
+Message-Id: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mtk-drm-probe-order-v1-2-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWTtJwbRBr2JcFBjtaApkoKZJ0
+ 7sXdfkW/29QSJgKXNUGQh8unGKDPinw0xifhByawXRm0Eb3ONc3BpkxS3KESQIJ9mdrL0bbMQw
+ WWpmFHrz+rrf732VxL/L1u4J9PwACvJHEdwAAAA==
+X-Change-ID: 20261215-mtk-drm-probe-order-53889218ad68
 To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
  Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -95,59 +98,60 @@ Cc: Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org,
  linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
  Karp Arabachyan <karpacho8@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1420;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1854;
  i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=yrXrOFRkaFXCmZ5y0L+BTxDlq7KMm03jhJZoBouSoeg=;
- b=+mxbjC6VsPZX5a0vgsAEMtzKe2kOt6scg86bhoHRVW9Nnt5EaFkv4w/q0e3Pr/gut6Imz/qlY
- LjQTW+IE/HTBWEnmYLxxV+SOGgC9YG68ZMnKCRfI0OBIfXJVWVLxEzY
+ bh=ytv2DBlsQEpJU1x/JTSUsXptJvxfLstPzpBAgeY5zv0=;
+ b=m37v/ly7pRlyr9j0jJWh2x7mGnrITOUaMksgKHxbs9TP12f8N7jsv76fIVtgy9IbnEeeZpakj
+ +eM3G5ukbBgA+uwdTVOBZmlKQajKn7pnnjUh3xm0D39xmmdL10bO3cC
 X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
  pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
 X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
  auth_id=1881
 X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
 Reply-To: karpacho8@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+Two crashes in mtk_drm_bind() and the crtc it creates, found while
+bringing up the display of the Samsung Galaxy A13 (SM-A137F, MT6768),
+whose bootloader keeps its splash screen up when it starts Linux:
 
-mtk_drm_bind() looks the mutex up by its device node and goes on as
-soon as the device exists. The mutex is not a component, so its driver
-may not have bound yet: it may be still to come in the probe order or
-have deferred its own probe. mtk_crtc_create() then calls
-mtk_mutex_get() on it, which dereferences the driver data the mutex
-driver has not set yet.
+1. The OVL interrupt is left as the bootloader set it until vblank is
+   first enabled, while the vblank callback is already registered
+   before the crtc is initialized.
 
-Defer the bind until the mutex driver is bound, as it is already
-deferred until the mutex device exists.
+2. The bind goes on when the mutex device exists, whether or not its
+   driver has bound.
 
-Fixes: e1e4f7fea375 ("soc / drm: mediatek: Move mtk mutex driver to soc folder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+Both were in our tree for the phone on v7.3, where the display binds
+from the bootloader's state. The OVL patch is the same code there. The
+mutex check ran there together with a second check in mtk_mutex_get(),
+which is not part of this series. The series is rebased onto
+next-20261214, where it builds without new warnings with W=1 (arm64)
+and passes checkpatch --strict.
+
+The MT6768 display support itself will come as a separate series.
+
+How these patches were made: the fixes come from my port of Linux to
+this phone, whose code Claude (an AI coding assistant by Anthropic)
+and I write together. I decided what to fix and how, and tested the
+fixes on the phone. The versions posted here are Claude's work: Claude
+brought them to upstream standards, rebased them onto linux-next,
+checked when each problem came in and wrote these messages. I have
+read the code and I am responsible for them.
+
 ---
- drivers/gpu/drm/mediatek/mtk_drm_drv.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Karp Arabachyan (2):
+      drm/mediatek: ovl: Disable the interrupt at probe
+      drm/mediatek: Wait for the mutex driver to bind
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-index b2bceab41..26417856c 100644
---- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-+++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-@@ -639,6 +639,14 @@ static int mtk_drm_bind(struct device *dev)
- 		return -EPROBE_DEFER;
- 	}
- 
-+	/* The mutex is not a component: its driver may not be bound yet */
-+	if (!device_is_bound(&pdev->dev)) {
-+		dev_dbg(dev, "Waiting for disp-mutex driver %pOF\n",
-+			private->mutex_node);
-+		put_device(&pdev->dev);
-+		return -EPROBE_DEFER;
-+	}
-+
- 	private->mutex_dev = &pdev->dev;
- 	private->mtk_drm_bound = true;
- 	private->dev = dev;
+ drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c  | 8 ++++++++
+ 2 files changed, 16 insertions(+)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-mtk-drm-probe-order-53889218ad68
 
--- 
-2.53.0
+Best regards,
+--  
+Karp Arabachyan <karpacho8@gmail.com>
 
 
