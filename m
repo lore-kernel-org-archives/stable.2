@@ -1,60 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322315;
-	b=xEOAx+N4K3lmRMXfwsIIRoKy8u00YLzBcMontikiBpn7aaZauD2twANK7peUw6uwgSVb
-	 Q4etfYeQb571Js2wJniBQnnqVJYxRQkMjPob6/h0kugUmPeI+qxsPf59Lby5LDyXnuD8N
-	 KTCcRiDpIHTTb4yoa3Le5+4XoOdx3ed8zwT0SrJj5Q54UCYnT/h+DBgdnS9ccKUbLPRNH
-	 pe8qdVRC9dzxIXOa7AjLIHlkNn7mCUl7QO0suKw7GGZedQVQEB/MLsgGfU89HBqZwCy7X
-	 1/fgsJjCXWoeQx089v0yfwzI/Wu2TgcXpwNBJ5ZKwW1OHcMNAtXZIhMnS8dYqXaXz2w==
+	t=1797322354;
+	b=Uqzuc0zCXC6lZyl4GKXOR5SW4nxlvyATXlrRnGpu/5y+lcAkJt6zIRC1lurZUhvuqpRS
+	 pX5iFlg3bV8cuWZu1sIeSyzmRRNgYnHuMgxXqaxaN9rbBXAMQUKDd4qbDhN+t3uLr1d2M
+	 5t6G1l6qoxzSBHF876XHWwvpkeypdd/HqoL3txFbfsemcEYNes+0ueom47S8CMUDnPjF6
+	 aDM098PUMzgGVKL+27fbhDFu50Hw6qfD/YWVpkpH9S6rSle8IQRew+G3tWi+be/eGEgu+
+	 r7hc8swNc/OpWLkiOkBDR3DpEEX87f3C8PjgOn/5jhAGdXmzWMeNMJ9mv30SdbskB5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322315;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5oAtWIj+wLN4icFsONL6CKe+0mvvNu3Owvbs4gcIRek=;
-	b=dbw7dJN8BHoQ4ujxaN4GTAS8624Case3AEvLrKEfAMFlBSXyzzWI1hX+mI9Y9w3zbpKx
-	 fKoMYK7xedAlkTENG0XMMZdOz6YJ/tS6gj2/R2uM5ECWZnAwwDvCNxPSk3gyl4fg6gj5c
-	 Ib65nNm8nk2OjBKpokCgw4M0K44fOdaLei5Q373lIHgJSZETds9XEbFeHHeT+hqbqQdNC
-	 KVKpSnM47tosworAqCQIo08McK7fuIW8UDujH7tcBC3ctG60ZkrcE1uCdYE3VKLXGcGS/
-	 o35MNCxDZvr78LpvNxEZHfH4CbOx0mayDvVGlp/etkakzP2DvpKR94W109yLm9+EPGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322354;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=XDp/CT1e/G4dzFGeLkIyZmfRcW3oZQODfVsx7U2U2Y4=;
+	b=YOFLRrbjmxQnVrdr0E0e40NMeluQiLKmnwj0TnTlhJX+Okjnhao2EBcdC2BCdjIFnSb1
+	 /X+w/LLssabdoEeEP+H30beldcmeEDTgdV4URhdmZsq1NXc0W0x8b5rL7CGQp7Z8jm7cU
+	 AsIxBZ8ICT+REA7fhI1lVi4FKFjqDYNLmyd/mtkYFuiPXIgCs/qKuiY+eSGHFGI7fPecd
+	 gMILtWE4QLk+qNFxfdyb9a3Tnu+fohDpTpC+7FM+a4q8J4jAyB13FtBCIseHB6tmTJKN0
+	 bHk01s+V3jYpic8pGSzf3KhQOWNtUdi56SOiI+Lt7EL7vyypFhcBJ7uBj0M30gXUW1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m8mIO/oo";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMWNhqRt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1050606A31D;
-	Tue, 15 Dec 2026 08:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE618606A329;
+	Tue, 15 Dec 2026 08:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8mIO/oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A1C81F01564;
-	Tue, 15 Dec 2026 08:11:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMWNhqRt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385171F01565;
+	Tue, 15 Dec 2026 08:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797322315;
-	bh=5oAtWIj+wLN4icFsONL6CKe+0mvvNu3Owvbs4gcIRek=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m8mIO/ooYq7EHyAS1ETrgLaNwc7WMu5S3Xwk6Xxk1uAxlpJ2WkHijXyKwZFev6JzF
-	 pVRR+we9WmWfbVlMDVBCfBIMS+Fboif6H6txqeNl++g8akuigrhkd21MIQBbUTBjtP
-	 Pi9ech0RJwvvkLQHZ55vRnlzzV0FqEmCzwxn58Ew5oS+2Qvg7q5MF239U4LReYmMvM
-	 TFANzCLckzCshEmPhalvMwQtdWJmOhvJxYOnMV8pUwB+5MZ/yKlpqxBadDcs3+OcrS
-	 LW6xqu9Iwlcfs9IwCGXm/M8a3SqfR9opCrr61fdjQlpaWkrYjoUSRlG57CTAA43L8z
-	 heWXriZMvTcIg==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xdNdY-0000000C4gD-3DoS;
-	Tue, 15 Dec 2026 09:11:52 +0100
-Date: Tue, 15 Dec 2026 09:11:52 +0100
-From: Johan Hovold <johan@kernel.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	Ji-Ze Hong <hpeter+linux_kernel@gmail.com>
-Subject: Re: [PATCH v2] USB: serial: f81534: fix write urb reuse while still
- in flight
-Message-ID: <ayD2SI0vkIah-kM4@hovoldconsulting.com>
-References: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
+	s=k20260515; t=1797322354;
+	bh=XDp/CT1e/G4dzFGeLkIyZmfRcW3oZQODfVsx7U2U2Y4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iMWNhqRtrJ0+MMzHc4oKnjZhSbQ2ScMt5H3qD4HpNOi9pHCw6TdMPoJ8udwyXttdk
+	 ny9Te2JN0dEZBckWXDgaEZX9j4Qv+eNJ/E2yDZ+9ADJYIfZbgc5/PLXOS1mv6cM6/w
+	 JOMYdIeZsBY5/f5g6m/EXKZCKs3fjd6zDS5hqr67KMe1it/6Lb2s9H/CrFHys5CjGb
+	 aqmGhtbeNjssnGhlYPNFmbo2c9qT4R65FrRnw6b6p/z1vDUHEvq3ZAHjLbAeb1jBlc
+	 0SwGTDTK430OXSpROE9goekPNLl+d8ePH5GDJ0mmXVs1M9p7ynbEWwHiZevmP/it+t
+	 sZYdBs6JFrCZQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdNeB-0000000BY7T-45Ln;
+	Tue, 15 Dec 2026 08:12:32 +0000
+Date: Tue, 15 Dec 2026 08:12:31 +0000
+Message-ID: <86cxr3ufm8.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Colton Lewis <coltonlewis@google.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: nv: Use FEAT_PAuth2 XOR semantics in kvm_auth_eretax()
+In-Reply-To: <20261214231716.2552730-1-coltonlewis@google.com>
+References: <20261214231716.2552730-1-coltonlewis@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,151 +78,109 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: coltonlewis@google.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-[ +Cc: Ji-Ze ]
-
-On Mon, Nov 30, 2026 at 06:39:50PM +0800, YuanZhe Liu wrote:
-> The driver uses the device's TX_EMPTY notification as the only gate for
-> reusing the single bulk-out urb.  That notification only tells that the
-> device transmitter has drained; it does not guarantee that the host has
-> retired the previous transfer, which is completed asynchronously.
+On Mon, 14 Dec 2026 23:17:16 +0000,
+Colton Lewis <coltonlewis@google.com> wrote:
 > 
-> When a TX_EMPTY block is received while the tty layer is submitting the
-> next transfer, the block is parsed in the bulk-in completion handler and
-> f81534_submit_writer() submits the same urb again:
+> With FEAT_PAuth2, pointer authentication signs and authenticates
+> pointers by XORing the PAC into the upper bits rather than replacing
+> them. For kernel addresses (bit 55 == 1), a valid signed pointer has
+
+The architecture doesn't know what a kernel address is. I can run my
+kernel from TTBR0 if I so decide (and some do).
+
+> the bitwise inverse of the PAC in the masked bits, while a canonical
+> address has all ones.
+>
+> kvm_auth_eretax() checks (pac & mask) == (ptr & mask) unconditionally
+> before checking for FEAT_PAuth2. On FEAT_PAuth2 hosts, this rejects
+> legitimate kernel ERETAA/ERETAB returns with an authentication failure
+> and accepts a forged bitwise-inverted PAC.
+
+Please give an example. Please quote the existing pseudocode, and show
+that what is implemented doesn't match what is required.
+
 > 
->   URB 00000000f03a9f3b submitted while active
->   WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
->   ...
->   f81534_submit_writer
->   f81534_process_read_urb
->   ...
->   f81534_submit_writer
->   f81534_write
+> When kvm_has_pauth(vcpu->kvm, PAuth2) is true, compute
+> *elr = ptr ^ (pac & mask) and succeed only if the result matches the
+> canonical address cptr.
 > 
-> usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
-> rewritten while the controller may still be using it.
-> 
-> Take the write urb from port->write_urbs_free under port->lock before
-> consuming the notification, and leave the notification pending when the
-> urb is still in flight.  The completion handler releases the urb and
-> submits the pending transfer.
-
-Given your other patches, I assume you have only hit this with an
-emulated device and not with a real f81534 device?
-
-Has the patch been tested at all?
-
-These things need to mentioned in the commit message.
-
-The patch looks correct based on a quick look, but for an issue that you
-probably won't ever hit with a real device it really needs to have been
-tested.
-
-Keeping the rest as context for Ji-Ze if he wants to take a look.
-
-> Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
+> Fixes: 6ccc971ee2c6 ("KVM: arm64: nv: Add emulation for ERETAx instructions")
 > Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
 > ---
-> v2: Use the existing write_urbs_free bitmap instead of a driver-private
->     flag, and decide under port->lock whether to consume the TX_EMPTY
->     notification.
-> ---
->  drivers/usb/serial/f81534.c | 40 +++++++++++++++++++++++++++++--------
->  1 file changed, 32 insertions(+), 8 deletions(-)
+> Tool-generated content:
+> - Initial bug discovery: automated LLM-assisted audit of arm64 nested
+>   virtualization code.
+> - Patch, commit message, and QEMU verification test drafted with Gemini.
+>
+
+Where is my selftest?
+
+> Testing:
+> - Verified under QEMU 11.1.3 TCG (arm64 VHE+NV2, FEAT_PAuth2/FPACCOMBINE,
+>   CONFIG_PROVE_LOCKING=y, kvm-arm.mode=nested) with KVM selftests
+>   (hello_el2, nv_vncr_abort, at) and a targeted ERETAA/ERETAB test
+>   covering valid and forged inverted PACs on bit55=1, bit55=0, TBI1=1
+>   tagged VAs, and VHE vEL2->vEL2 fast path. Fix not yet tested on
+>   bare-metal arm64 hardware.
+
+It needs to be. I've seen enough bugs in QEMU to not trust it. And to
+test it we need a selftest that compares an ERETAx at EL1 with one at
+EL2, both passing and failing.
+
 > 
-> diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
-> index 8fc60c4d6166..60ff4c9eff81 100644
-> --- a/drivers/usb/serial/f81534.c
-> +++ b/drivers/usb/serial/f81534.c
-> @@ -506,16 +506,25 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
->  	/* Check is any data in write_fifo */
->  	spin_lock_irqsave(&port->lock, flags);
+>  arch/arm64/kvm/pauth.c | 17 +++++++----------
+>  1 file changed, 7 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/pauth.c b/arch/arm64/kvm/pauth.c
+> index bb6c42e780583..299f44deaab12 100644
+> --- a/arch/arm64/kvm/pauth.c
+> +++ b/arch/arm64/kvm/pauth.c
+> @@ -182,6 +182,11 @@ bool kvm_auth_eretax(struct kvm_vcpu *vcpu, u64 *elr)
 >  
-> -	if (kfifo_is_empty(&port->write_fifo)) {
-> -		spin_unlock_irqrestore(&port->lock, flags);
-> -		return 0;
-> -	}
-> +	if (kfifo_is_empty(&port->write_fifo))
-> +		goto unlock;
+>  	pac = compute_pac(vcpu, cptr, ikey);
 >  
-> -	spin_unlock_irqrestore(&port->lock, flags);
-> +	/*
-> +	 * The TX_EMPTY notification only tells that the device drained its
-> +	 * transmitter; the write urb may still be owned by the HCD.  Keep the
-> +	 * notification pending in that case and let the completion handler
-> +	 * submit the transfer.
-> +	 */
-> +	if (!test_and_clear_bit(0, &port->write_urbs_free))
-> +		goto unlock;
->  
->  	/* Check H/W is TXEMPTY */
-> -	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
-> -		return 0;
-> +	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty)) {
-> +		set_bit(0, &port->write_urbs_free);
-> +		goto unlock;
+> +	if (kvm_has_pauth(vcpu->kvm, PAuth2)) {
+> +		*elr = ptr ^ (pac & mask);
+> +		return *elr == cptr;
 > +	}
 > +
-> +	spin_unlock_irqrestore(&port->lock, flags);
->  
->  	urb = port->write_urbs[0];
->  	f81534_prepare_write_buffer(port, port->bulk_out_buffers[0]);
-> @@ -523,7 +532,11 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
->  
->  	result = usb_submit_urb(urb, mem_flags);
->  	if (result) {
-> +		spin_lock_irqsave(&port->lock, flags);
-> +		set_bit(0, &port->write_urbs_free);
->  		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
-> +		spin_unlock_irqrestore(&port->lock, flags);
-> +
->  		dev_err(&port->dev, "%s: submit failed: %d\n", __func__,
->  				result);
->  		return result;
-> @@ -531,6 +544,10 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
->  
->  	usb_serial_port_softint(port);
->  	return 0;
-> +
-> +unlock:
-> +	spin_unlock_irqrestore(&port->lock, flags);
-> +	return 0;
->  }
->  
->  static u32 f81534_calc_baud_divisor(u32 baudrate, u32 clockrate)
-> @@ -1270,6 +1287,11 @@ static void f81534_process_read_urb(struct urb *urb)
->  static void f81534_write_usb_callback(struct urb *urb)
->  {
->  	struct usb_serial_port *port = urb->context;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&port->lock, flags);
-> +	set_bit(0, &port->write_urbs_free);
-> +	spin_unlock_irqrestore(&port->lock, flags);
->  
->  	switch (urb->status) {
->  	case 0:
-> @@ -1287,8 +1309,10 @@ static void f81534_write_usb_callback(struct urb *urb)
->  	default:
->  		dev_dbg(&port->dev, "%s - nonzero urb status: %d\n",
->  				__func__, urb->status);
-> -		break;
-> +		return;
->  	}
-> +
-> +	f81534_submit_writer(port, GFP_ATOMIC);
->  }
->  
->  static void f81534_lsr_worker(struct work_struct *work)
+>  	/*
+>  	 * Slightly deviate from the pseudocode: if we have a PAC
+>  	 * match with the signed pointer, then it must be good.
 
-Johan
+Is that deviation from the pseudocode comment still accurate?
+
+> @@ -192,15 +197,7 @@ bool kvm_auth_eretax(struct kvm_vcpu *vcpu, u64 *elr)
+>  		return true;
+>  	}
+>  
+> -	/*
+> -	 * Authentication failed, corrupt the canonical address if
+> -	 * PAuth2 isn't implemented, or some XORing if it is.
+> -	 */
+> -	if (!kvm_has_pauth(vcpu->kvm, PAuth2))
+> -		cptr = corrupt_addr(vcpu, cptr);
+> -	else
+> -		cptr = ptr ^ (pac & mask);
+> -
+> -	*elr = cptr;
+> +	/* Authentication failed, corrupt the canonical address. */
+> +	*elr = corrupt_addr(vcpu, cptr);
+>  	return false;
+>  }
+> 
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
