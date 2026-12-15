@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343819;
-	b=c0o6xlyFe66BKNY+6iRaFuQL9v1o2r+WlOPoEyaJ4cKdXUhmBfAB6+gqsFk6cS46ybU1
-	 mpNXxA+CC4slKwpIJjmHzDcEPHI1PQDBVTmrtsJjspsKZ01WDSeOMOURjpdIy8t+792/r
-	 pkb1Lt4HJA7lS3f890wTIHNm2OU014tMuExJ+VqWS1U+3cW0exrK+u1HuDyb0XgL+zVa4
-	 HPfHlB46d7/l7AzgaDzhLlzA/6P30/0zm7eE1LX5o5L/Smi/oQz/tAlVVSy7BxW4XBnbT
-	 ndojN/0DXQ1iseaNPpFWYyQ0CwK5wbcPBB5fIbTwLwjeIkWrs50D7cpjhPoI+YS3y4g==
+	t=1797343821;
+	b=NAClHYKwJdSNdPKA+dFwWUiMy1cAW1CP/qW7BwRztMv54G/w1/kyUqP/IJG6h8ERo7Fb
+	 sYoKoPEgBXORLzSwMimAt6QBJ3ESkhOaeUtZiBgWqjbVHe/l/2bdd31BIHb4U2javhSR1
+	 ZShaomHwNhJt9wOYoXdxhyqKF+KIXaQj5boqu0VFumtK14NlX+wQy3smkR9YgKJ8ShD9o
+	 xqWWlntbxSAVtqfmT7P3ysiRXjc0gtnwkZSWwOqXuriLfSCWqZb9DGOHaKKfmdDRxFbqZ
+	 WDFuV1D6ITFuYh39Yy+jPafDCH0m9NPnhXXOJP7uLexy6U1KTIEEGK1QwLG+zsIX1ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343821;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vYnfDK3IyfSb3rZx+dFG6sUL8JxtFx+Taaj+x8KN9CQ=;
-	b=EOVORXZcl2GC4q344HqEwwKC/RXvCliikJotUyFyXgajekU0rmEBE6h1Sbjt/mYU5jAI
-	 wtkefUomKLF2fAeuU/vA1IqMxtpt+xKj9G8Oi87OeYJHt/akKKUWaRCKiVrODTGDvidlv
-	 2j/s599PzwW+7mvxX+UUBZZoZ5qSDsNtkzzgX6K5Rv+UUs3cgBmJMwykUPIgisR1i6TsD
-	 KXWpai9szavPVIQmJVrYj8iU7n0faNYv3BxCPO4DV5qHdJd79K6HsgXzXu0FgBGfG+C2v
-	 NYScecGnsrkqNjbpJ6NBlzL1H3tkpOXW+0ABTHDjry84OZcbY8O7xlhCbvCBiaNCWAw==
+	bh=vwn2v228zNN9e0tWjY/9K6UYLxtwb1+4ItixxGIsKAI=;
+	b=29WK3S9LV/37t23emXzsbLN/y71yH871/Hwrxg2mhnl9JS/JXE6YwKtx6XmY5VnIxh9D
+	 OrmHMQxrLT12OOXgCo6MEvQz8xT6+MKPYNFJMgR1F4iFvxauMZIDwblXzldnOSsUi8B0p
+	 CgMNEQDw4eujBFoThWV49h5m9ar+AFJM9XFXddGeO/Tniv7+e/DeVqowAvW6aSrkGFL5L
+	 vmQba6Ze+oxtaqaUvN1qzklefqwY0JjPQ3eCv/UnJd8xOc45HXOfbD96s3qtr1fpQb5lR
+	 IKPkYPpdLPtGHiGG15ufVtyxsvoFobUA19PlVZ2Um5sj0OHtXo0aqK8DKXrnVwr9rkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgEXd5+P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bh/dNp35";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2193606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E22C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgEXd5+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D131F01564;
-	Tue, 15 Dec 2026 14:10:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bh/dNp35
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CBE1F00936;
+	Tue, 15 Dec 2026 14:10:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343818;
-	bh=vYnfDK3IyfSb3rZx+dFG6sUL8JxtFx+Taaj+x8KN9CQ=;
+	s=korg; t=1797343821;
+	bh=vwn2v228zNN9e0tWjY/9K6UYLxtwb1+4ItixxGIsKAI=;
 	h=Subject:To:Cc:From:Date;
-	b=qgEXd5+Pu7J0hEsvr7Igzrqjrya3gGgwc7erDArphHWZ0bQiOlGTC2X6pQZHb+bQI
-	 HGair5WhYHCiHj23OIIiIuUUMPacPE37eS8WMTU5BquRXXRd+UnxIBLQEObceEqFA2
-	 CBvATKJmG+bRDWK54p7ndHngTbcHyAIIUTF4/h6M=
-Subject: FAILED: patch "[PATCH] drm/v3d: Fix double free of query arrays on parse failure" failed to apply to 6.18-stable tree
+	b=Bh/dNp35ur9EBJxTVcbuArdL0zwiljQAxOcyvItsA8ipFabvECx/OxsJRloadV+7j
+	 rBJyk/DgnW8OwDCW3KZ8Wmc4BgVZepI3BSvPluBDNFidn1HDigP1PGp9zPvAHRhxZw
+	 yFArdziYv4AAJXnEb6Q420ISD+aFhfgtLwSZyVzc=
+Subject: FAILED: patch "[PATCH] drm/v3d: Fix double free of query arrays on parse failure" failed to apply to 6.12-stable tree
 To: wangxiaolei01@kaihong.com,mcanal@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:06:53 +0100
-Message-ID: <2026121553-educator-crescent-f109@gregkh>
+Date: Tue, 15 Dec 2026 15:06:55 +0100
+Message-ID: <2026121555-crusher-embolism-f9a0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 1c986bc5918cbbb438eb57211c9d0b3de2878cd0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121553-educator-crescent-f109@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-crusher-embolism-f9a0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
