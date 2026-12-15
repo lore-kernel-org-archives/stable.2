@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797313560;
-	b=U1mhUfMoW324RUq+BYtjumWzC4GOf2LpaeFveJS7xRHXUf5ERHLXvYE3UUb1XfIahnPP
-	 +sV5dSWHm0Fmf/T1ciOiO4spbjB8Gf8tC9ikL5/agTUTllFh35C08EJ47tez1cWywgTGf
-	 T4lxuIb0cw5pVabS3yAWrnONU9sY578ruXn55x4A7Vbia0epgebqWCOMK7kdlC4CqfdEC
-	 S2LUsWKuv4JvVzT2n7N2zg85KE3EOn8eqMxnV+UQGmXM6x1gqvPthfsTAaWbSVKumLOb6
-	 +sco0U2FWnbT6N5JSPKwVdyWunbDzkH8vvqJe9rw5Kk2IUGTCHCEcFh1U4cbXur8qSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313560;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yEMB63x5rV9aAwJu0OIZfo89myxBwLKL7IBthmChyAE=;
-	b=C7b0COnZWWCKlujtBM7JVGhZb/yrr+8NX6yTHpzrhbZE8uAQu2vDV6FYTwcni+xoY3LF
-	 GvrpKAeFtYKHppPhaEO3MO/XHotOx9gqgKtvquyLnuQnuduG0QXfO3pdD31jyah9EFzOU
-	 4P2DT18DtjwaQiOsex5FQPspA/SG9jPW9mYLnvahV1wyW8aEv5+1NS62PAuUDRt2fv2/+
-	 ACgvucLiz/iEVddCK3GsqEOAif4KPKJEJdJ+Rus5xByHGk0gGsha+wXaT04PBzGAj6iHT
-	 nwy2Il9x4WchNeMDWMD32ojGc3FY/Ovs3Iw3KQ9ysSmKkNxw+ueju87GHly4PX8g2jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=C4g8tCLd;
-	arc=fail smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797313577;
+	b=ndShH39Q7VYvhj8x/VP6kq4D5zqzCYwl/tpQyaCLFyZpiBn+C5bbHUHeiTzodcLTk3MH
+	 UiTHj7w12Nago0GCxmtBfPqwGq2frjlA3rQDATqLUpzlUO76y/2YWxt/U92ZPXxC9bJZZ
+	 +uT+KR+jMaxGf0IplB1XepVjMC2XGBkY/U9jSqowfAj+CUlU8Zo0iT36CxyHMG+Ztteda
+	 XfsHm14pr0fNKS6QT2JcdryycEJYR2TJ6BlJ4rbfdiO1/aAJ6AKtwq5xtoO2tchcdHp7x
+	 V4ViYCDPdTqpuwFA1YZT8Ml0NPnggUYKQJLYWaU+xz7pJuMhlBNFZLachxkKFXze/iQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313577;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=mXFa2PFL5xl0cqI3T6AULsprYxKXPZVbOF30zsFEdkw=;
+	b=XjTe3i+Kuxt7dvuW3FzcBuN7ych885xd4NVNC52LyRSgMg+Zmsb0xMdE1rFdjS5HFcjS
+	 NsFMbC6vkI0OTK8nj3XYWiFxXd1CAhVQdVHv9lIIDsVX58UC3RuqNtOc359n5xK77yrxq
+	 cTZnwewaJAjvZBFZitfETcY0JF061zHDK0medf0BPSIDWPExWWhU8bwB1YOnEEyc022xo
+	 6JiYHNWQ/2CyDqNX+l0J8pMupd66eaaS1+RADMjInyNXlCUG7Zimi2s1eWgZJGWjCbFAE
+	 cLphPvKx49IO+auh77lRtTbmFtmPlnyFjjmsvIiQ3LZ1QtC6qWEv2Z+655yDiBvjQKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jm36oX46;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E03606A324;
-	Tue, 15 Dec 2026 05:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E03606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D561C606A31D;
+	Tue, 15 Dec 2026 05:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=C4g8tCLd
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C4C9A201F44;
-	Tue, 15 Dec 2026 06:45:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797313556;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yEMB63x5rV9aAwJu0OIZfo89myxBwLKL7IBthmChyAE=;
-	b=C4g8tCLd+qpLvrTVtD2ogk6JwOlYrplsugg7WwEJ+Z5DaxZ4Vn2WKJVulZxeT7maGsA3Pl
-	FDMQEkONIQ1koc0M/01bEU+8xb4gyZHgGVDqA0BdOaShsGOqvVvHFpjYNaGq0MKpO9K2kV
-	myU3tFLN7IS9outtX8vqJ43+nQcDAkbyNEon9MMJjCQslOAGzRhszy9P5SPuCmelueeo4Z
-	3I1lK5Cv5kEmkxVbVE9lo1Z6XsZJjtPvHJGeJcCsglwmN2/38wwpilv8F/RGqi7jK4T3Ef
-	8vbkMWoBZ93Zr0bDPrtNviCnkJ9E6FMGvVpTBUX/e9mra4u1NyEp1QHuldPBdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797313556;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yEMB63x5rV9aAwJu0OIZfo89myxBwLKL7IBthmChyAE=;
-	b=Qd2oq8o+gVlPQ64zE63vp7XvZ50z3twVkVbAul9K1sSfkesYw8sUgGB/1I2Cs0rUwznYxM
-	GKH04O+aN8wbdDFJN8LXS4+73M3sJuNGIsRskbro1E0ZhdBuqGWoivEnmImJlFGxWo3/B7
-	mKj/xMPjqf1W5pb0d/1/H2jG3gCio/yMJ6ZZf6OP/z6pbOPon9hltSoT7/qxEyD3d/Lxwb
-	g5NhhdcuM8jW3Ababgim0RrJLt70S33Av5xYkIFLJ5Yy9QJ9Qw9dHrhWz7tAxlitLGBquQ
-	3J+YLd5PBUOWL6/mZmr/XM9d5rMXA8oiZKVW8Q6wr4eRBJcBy0XKwxD7d/xEww==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797313556; a=rsa-sha256;
-	cv=none;
-	b=A6mZPME+OOV8VTYMT8tz++vawZbpp01H11yD7MW2a9CD964BbiCvC8R5rbHHN8HfdUBkBv
-	Xivucw1tl4jX6XJlVo2GA2X2CQLANnuaLpNHfY0leOTh9ISGV0M01bV01NbGMdxO6n/mTp
-	xUdIM9VjrgWLQzOPIOxjvx9gIFyS3nhz6RGNAvdALfh2JqRsrRLy2dM2dCrVDxCFAxG/ie
-	cYaF9uGFwDYrhFID77eYCoVuT48sTdI/txFXC71fZ5dKfbCUUyHNKq898zOhS25Qf8kyg5
-	cddYMFmlqBjHNeRWYxj8FXjwkpRkM+aPQcaLwa1LwL/QA0sVUUTaLFwqa5CjGg==
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id A88E83809ED; Tue, 15 Dec 2026 06:45:56 +0100 (CET)
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 15 Dec 2026 06:45:53 +0100
-Subject: [PATCH can 1/4] can: j1939: transport: do not complete a receive
- session before the data
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jm36oX46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B9E1F01565;
+	Tue, 15 Dec 2026 05:46:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797313576;
+	bh=mXFa2PFL5xl0cqI3T6AULsprYxKXPZVbOF30zsFEdkw=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=jm36oX46eNybW9kp8fiMLx2ONVnWQ9X1CMQ5lc+bpNyMJ5kWbjLXhP8JcSQ31+owe
+	 D4G098E2XBywgJlFSzJi0ccarqt/8JwfLiEUQ31+HM5V70gCtXKD5EDzoead98oees
+	 bFB2ZtimOmI6jI06BS8jnaA1JEoef0eOhxRxFhC0=
+Date: Mon, 14 Dec 2026 21:46:15 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,phillip@squashfs.org.uk,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261209235049.821595-2-phillip@squashfs.org.uk>
+References: <20261209235049.821595-2-phillip@squashfs.org.uk>
+Subject: [merged mm-nonmm-stable] squashfs-fix-regression-in-squashfs_copy_cache.patch removed from -mm tree
+Message-Id: <20261215054616.33B9E1F01565@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,71 +52,249 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
-References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de>
-In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Robin van der Gracht <robin@protonic.nl>, 
- Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: Bastian Stender <bst@pengutronix.de>, 
- Elenita Hinds <ecathinds@gmail.com>, 
- Kurt Van Dijck <dev.kurt@vandijck-laurijssen.be>, 
- Maxime Jayat <maxime.jayat@mobile-devices.fr>, 
- kbuild test robot <lkp@intel.com>, linux-can@vger.kernel.org, 
- kernel@pengutronix.de, stable@vger.kernel.org, 
- Oleksij Rempel <o.rempel@pengutronix.de>
-X-Mailer: b4 0.14.2
 
-Ignore an EOMA while a receiving session has fewer packets than
-announced.
 
-j1939_xtp_rx_eoma_one() completes a receiving session on any EOMA, even
-when no data packet has arrived. The kernel sends its EOMA only after
-all packets have arrived (j1939_xtp_txnext_receiver()), and it receives
-that EOMA back as a loopback frame. A bus frame with a local source
-address takes the same path, because j1939_can_recv() sets
-J1939_ECU_LOCAL_SRC for it.
+The quilt patch titled
+     Subject: Squashfs: fix regression in squashfs_copy_cache()
+has been removed from the -mm tree.  Its filename was
+     squashfs-fix-regression-in-squashfs_copy_cache.patch
 
-A peer can send an ETP.CM_RTS and then an EOMA with a local source
-address. A socket then receives a message of the announced size that no
-node sent. The data is zeros, because commit eb96c5890792 ("can: j1939:
-transport: j1939_session_fresh_new(): initialize receive buffer")
-initializes the receive buffer.
+This patch was dropped because it was merged into the mm-nonmm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
----
- net/can/j1939/transport.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+------------------------------------------------------
+From: Phillip Lougher <phillip@squashfs.org.uk>
+Subject: Squashfs: fix regression in squashfs_copy_cache()
+Date: Wed, 09 Dec 2026 23:50:27 +0000
 
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index fa30273df326389c05c0c8684190b22f39f18064..fc9316a16f98c3d547bcc2eddb5ba65cd47767df 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -1426,6 +1426,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+Patch series "Squashfs: fix a lot of AI issues and AI style issues", v5.
+
+This is the v5 patch-set taking into account AI driven feedback
+(Sashiko and Claude Fable) from the previous v3 and v4 patch-sets.
+
+The AI driven changes to this patch-set are as follows:
+
+1. Sashiko on the v4 patch-set.
+
+v4 issues:
+
+https://sashiko.dev/#/patchset/20261125014737.347231-1-phillip%40squashfs.org.uk
+
+1.1 Complaints about lack of Fixes: tags
+
+Andrew Morton asked me to remove the Fixes: tags from all patches that
+were not destined for stable.  Hence I removed them all from the
+intermediary v4 patch-set as none were destined for stable.  This
+patch-set has added a Fixes: tag for patch [01/23] which is intended
+for stable.
+
+1.2 SQUASHFS_INVALID_BLK being used as a no-xattrs sentinel.
+
+The code has been updated to use an inode flag.
+
+1.3 Incomplete sanity checking against squashfs_i(inode)->xattr_size
+
+This has been rejected for the reasons that the Claude Fable AI later
+raised.  There is no guarantee that Squashfs filesystems generated using
+third-party implementations are 100% correct here, and more explict
+checking may break these.
+
+2. Claude Fable on the v3 patch-set
+
+2.1 Tightening of fragment index table sanity check to not allow padding
+
+Due to the previously mentioned reasons that filesystems generated using
+third-party implementations may not be 100% correct, the tightening of
+the sanity check has been removed.
+
+2.2  Rejection of full size compressed blocks
+
+If a block compresses to be equal to the uncompressed size there isn't
+any data saving using the compressed data.  But again filesystems
+generated using third-party implementations may not be 100% correct,
+and so this sanity check has been removed.
+
+2.3 Removal of checking every index entry with its neighbour if a cache
+    is used
+
+Extra commit message comments added to patches [19/23] - [21/23]
+describing why this is now unnecessary. This is:
+
+When a 4 page cache is used, the index table is not fully scanned for
+correctness. This is because there are now sanity checks within the
+code which do the same thing, and the fact that memory is limited to a
+maximum of four pages make it unnecessary.  Previously, the scan of the
+index table was part of the mount time checks to ensure malicious
+alteration of the table entry count within the super-block couldn't on
+its own force the code to make a large memory allocation, because the
+entire index on disk also had to match the table entry count, which is
+much more difficult to achieve.
+
+2.4 Move regression fix patch
+
+Regression fix patch [22/23] has been moved to [01/23], and it is now
+independent of the other patches.
+
+2.5 [01/23] squashfs_compressed_size() isn't a pure conversion of
+    SQUASHFS_COMPRESSED_SIZE()
+
+The conversion of the SQUASHFS_COMPRESSED_SIZE macro also removes some
+obsolete code which was used only by Squashfs v1.x filesystems.
+
+A commit message comment has been added.
+
+2.6 [10/23]'s reproducer says fragment_table_start is at offset 72
+
+Reproducer comment fixed.
+
+2.7 [20/23] has "Read fragment indexes into memory" in the xattr code.
+
+Comment fixed.
+
+2.8 Patches [19/23], [20/23], [21/23] Introduce variables of the same
+    name holding different values
+
+Variables renamed to avoid confusion, for example
+msblk->lookup_table_start renamed to msblk->lookup_blocks_start.
+
+3. Additional changes
+
+3.1 Patch [15/23]
+
+Add commit comment that the reproducer needs a 64-bit architecture using
+4K pages to create the exploit.
+
+3.2 Patch [16/23]
+
+Rewrite reproducer so that it doesn't rely on the removed sanity check
+to produce the exploit.
+
+3.3 Patches [19/23], [20/23], [21/23]
+
+New functions renamed to avoid confusion, for example
+squashfs_inode_lookup_start() renamed to squashfs_get_lookup_block().
+
+4. Patch-set description
+
+This large patch-set is inspired by the recent spate of AI generated
+code reports.  Four of the patches directly fix AI reported issues, and
+the rest have been found manually by a read-through and testing of the
+code.
+
+In all cases (except patches 2 - 9, 19 - 21) the patches deal with
+over-sights relating to variable overflow, arithmetic overflow, variable
+signedness or just lack of sanity checking of data read from disk.
+These can cause the code to fail, and which could be used as a potential
+exploit.
+
+Patches 19, 20, and 21 fix potential excessive memory use exploits.  The
+code in question was written in the early days when Squashfs filesystems
+were small, but with very large filesystems it could try to allocate
+memory in excess of 4 MiB, and up to 64 MiB.
+
+The patches can be broken down as follows:
+
+Patch 1 is a fix for a regression introduced in folio conversion.  It
+is independent of the other patches, and it is targetted for stable.
+
+Patches 2 - 6 are preparatory patches.  They convert old fashioned
+#define macros into inline functions.  These being typed make widths and
+signedness explicit, and allow additional checking to be added in later
+patches.
+
+Patch 8 fixes an incorrect offset value in TRACE statements in
+squashfs_read_inode().  This was new to the v2 patch-set.
+
+Patch 9 was new to the v3 patch-set.  The patch is an attempt to stop
+Sashiko from getting stuck in logical contradictions when some
+sanity checks are introduced later.
+
+Patches 10 - 18 fix various issues relating to variable overflow,
+arithmetic overflow and add additional sanity checking to prevent these
+issues from occurring.
+
+Patches 19 - 21 remove the excessive allocation of memory by introducing
+caches, which limit the maximum usage to 4 pages.
+
+Patch 22 was new to the v2 patch-set.  It deals with some issues Sashiko
+reported in the original patch-set.
+
+Patch 23 was also new to the v2 patch-set.  It adds an additional belts
+and braces sanity check.
+
+Patches 10 - 22 have reproducers which show how the existing code faults
+can be exploited, in some cases which can allow a Squashfs filesystem
+to be tampered with to make files readable by unprivileged users.
+
+
+This patch (of 23):
+
+In a recent commit updating the code to use folios, the bytes variable
+was changed from signed to unsigned in squashfs_copy_cache().
+
+The bytes variable is used in a loop where PAGE_SIZE bytes are
+subtracted from it each time around the loop, and where the loop
+terminates once bytes is less than or equal to zero.
+
+The effect of the change in signedness is bytes no longer becomes
+negative when it is not a multiple of PAGE_SIZE, and the loop does not
+terminate when it should do, and instead folios are created and filled
+after file EOF.
+
+These beyond EOF folios are not visible to user-space and hence this is
+a silent regression.
+
+This commit fixes the code to only subtract the minimum of bytes or
+PAGE_SIZE, and which ensures the variable does not underflow.
+
+Link: https://lore.kernel.org/20261209235049.821595-1-phillip@squashfs.org.uk
+Link: https://patch.msgid.link/20261209235049.821595-2-phillip@squashfs.org.uk
+Fixes: 5641371fd0b3 ("squashfs; convert squashfs_copy_cache() to take a folio")
+Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: <stable@vger.kernel.org>
+
+ fs/squashfs/file.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+--- a/fs/squashfs/file.c~squashfs-fix-regression-in-squashfs_copy_cache
++++ a/fs/squashfs/file.c
+@@ -398,6 +398,7 @@ void squashfs_copy_cache(struct folio *f
+ 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+ 	int i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
+ 	int start_index = folio->index & ~mask, end_index = start_index | mask;
++	size_t avail;
  
- 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ 	/*
+ 	 * Loop copying datablock into pages.  As the datablock likely covers
+@@ -405,12 +406,13 @@ void squashfs_copy_cache(struct folio *f
+ 	 * grab the pages from the page cache, except for the page that we've
+ 	 * been called to fill.
+ 	 */
+-	for (i = start_index; i <= end_index && bytes > 0; i++,
+-			bytes -= PAGE_SIZE, offset += PAGE_SIZE) {
++	for (i = start_index; i <= end_index && bytes; i++,
++			bytes -= avail, offset += avail) {
+ 		struct folio *push_folio;
+-		size_t avail = buffer ? min(bytes, PAGE_SIZE) : 0;
+ 		bool updated = false;
  
-+	/* The kernel sends its own EOMA only after every packet has
-+	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
-+	 * completes on the loopback copy of it, but a bus frame with a
-+	 * local source address also reaches this code.
-+	 */
-+	if (!session->transmission && session->pkt.rx < session->pkt.total) {
-+		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u packets, ignored\n",
-+				 __func__, session, session->pkt.rx,
-+				 session->pkt.total);
-+		return;
-+	}
++		avail = min(bytes, PAGE_SIZE);
 +
- 	session->pkt.tx_acked = session->pkt.total;
- 	j1939_session_timers_cancel(session);
- 	/* transmitted without problems */
+ 		TRACE("bytes %zu, i %d, available_bytes %zu\n", bytes, i, avail);
+ 
+ 		push_folio = (i == folio->index) ? folio :
+@@ -424,7 +426,7 @@ void squashfs_copy_cache(struct folio *f
+ 		if (folio_test_uptodate(push_folio))
+ 			goto skip_folio;
+ 
+-		updated = squashfs_fill_page(push_folio, buffer, offset, avail);
++		updated = squashfs_fill_page(push_folio, buffer, offset, buffer ? avail : 0);
+ skip_folio:
+ 		folio_end_read(push_folio, updated);
+ 		if (i != folio->index)
+_
 
--- 
-2.47.3
+Patches currently in -mm which might be from phillip@squashfs.org.uk are
+
 
