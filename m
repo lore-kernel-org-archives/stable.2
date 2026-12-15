@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378831;
-	b=nvJO5L6PEJ++NNQyoPasf/XwiSQ4X92BLdMBDihRVIMuf/Pg6AGcJBLw5aQFifFadfdh
-	 9QDA8YjeR3JWqwoWHc23nHwxgrm+ti2kCafqUkcabws64t+eV5QJ7k8r3rwDTNVaNsnll
-	 M+pBuHreDBDebrdcHZZlmnMOPGNuOu3jZXKLQb0iQqPljgVgo+ZtHUzAZGOzBVWH3HqmA
-	 z/QzNqmbXzUSLgnaozEijyUZZ/DnpJEai0Bg0dJPjGepAtsqdnM6Q3XQIS49BNADfd+1J
-	 7wP8Mrb2rwB3SMVCDoQ4qnox+euAhf/FHyAfsgSvd0sx8jp3FIZr1kDS2YhaUA0H4hg==
+	t=1797378832;
+	b=FLu4Y+qy6PvIegEa+fJVCclPjXNZ8PDCqtEK0svGfg7VREeu96RqlbpSvYIePlG27RI8
+	 Gt8syV5h0DhPZK/31+qnUz/EhHuyK/nq7z0GyuangIKxrIglnJLuA14AHwqhXVtplRzJ0
+	 5vD8BnXK5XmH33TKQtAbychC1qEy5Gmlgr7968my6cW9YRiwLGqKl1DGHJtN7obnNwyKp
+	 Jm9tjKKmkJ8uzGgImCJT3sgHWKLCSqF50SatIkXnZHI2zt5Hp3c7iFznrkGijNQK3LjxR
+	 1srXdFniu+2WMNsx9iUGE9TXMeKKO7NcZbKbxZSsDcAIq9S1yZueZkTyfSaaP3Snz1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=buw2NNAWztYO2z7QwAuCWtr8IdOG1u8UIDicw7KpahA=;
-	b=icrSq1SdWxv7TGabDRdnHBEqytXWx+2UQs5KI3YE5uuQ11awRFHJo0SFONSZ22sgi819
-	 JZylHSeHQJBzT0hhees4B9+7ny78xcBH8P5HMN2NBNzRMRu2W7ofnXLc6kfp+FeF+rquA
-	 s/qj+cIIwuFxbnFZZsA5E/CHFMTfCARrAJB12PtFeBKnX0z07BD3Pk7IfkiUAfDahvjN4
-	 BvR82gXejY/06EbL2rmCXv9WAaoBJOg0B55cTC6UZz7lYxPsECkEM4fgH3uM60j86INjC
-	 zYq6E5lPdNnK0cp8S5EO6KECuhq/WwYRrDnmvs4gkC+2HGdeJFlXijwwXJxEMxzJX6g==
+	bh=AMSyA63H4e0SFYk8cPcX4zge3KV/oUttTR2Yt7H+v7I=;
+	b=t2WWZUHKX7mB4IRquV6b0noJnSwfctWt8+T43qheK88BADX7UfOol2L7lk7jPYq65x52
+	 z/G/j01iq8WxQiEf/y99xGUElHghtylb0bMwq7y+bg8NRK8up537+eGWtugQ+u+xf77iZ
+	 DdEOMvCnPiIaJRLGf3tvTHVv6cPwN+PvM8y+8mZzI2gxLR8Mt0OIsfFTGtwCNOsmUufb/
+	 LcABQ6IM7GFXMoqTYeFwLDdN9DS854XotpNh4glsG31mujF6DFHyZVg1ed1vlMR6U1DVj
+	 6znCo6tSKnZ2kdBqKElxElUc6/hXmk6BAjhxDabZeNgSIMkUpQf7TtyHcSzjDrYdQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhersH9k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHH9MEFc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99302606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD640606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhersH9k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDCAD1F00936;
-	Tue, 15 Dec 2026 23:53:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHH9MEFc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA2A1F01564;
+	Tue, 15 Dec 2026 23:53:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378831;
-	bh=buw2NNAWztYO2z7QwAuCWtr8IdOG1u8UIDicw7KpahA=;
+	s=k20260515; t=1797378832;
+	bh=AMSyA63H4e0SFYk8cPcX4zge3KV/oUttTR2Yt7H+v7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dhersH9kUfxKa2IutvAHxlSbLj2Cm4hKGRPwkmmPsH42ucTdEC7lt0uEgI//pjtbq
-	 P6WYAkO87EjR/55WEAN400ahcQMAp7sA1dZx/qSbjFNLGu3p+fyGA5WAlVzyW+4U7p
-	 x46rlQ2aJsFizCZReaKzn3vf30ZqtkTZToJ6toWV+XiBNCKNnV2YUsybIbt76etHgc
-	 XPeEPQMP/+p2tS5DmIBX0thviPFOAHzxwYMgFOFqc1ao0ruLGiKtR3hLJ1Le8puepb
-	 Jzx9d4eTpL86QkXThiUwzF2zb0exMepjntypG8nEbiCpl/1OkFD2pnNklAExsaENmZ
-	 mzzJ11+rryhcA==
+	b=UHH9MEFctH82Hw9Q/FMe0jy1kY4ohbuxTLg89DjY/uvsYyU8BZ7aqHL6MHtIyyx5c
+	 Nx2nzgigkqIydfcSG0nN6xTHSpgwShsmjI+iWRrDlHGoAXNbdjR9FtmU+dWXqWRMRe
+	 PKhoKK8dO7Fqcra+VIIOHWNUHuG1E5fBcQjuyf5nzqKO3AYFt0Cyizp3rIRNAUEAgR
+	 eU/5eOsJrRFgvgasnHEo+mzngQr71a02F0iJDhcmqKoD+h5jlRs5eYZwWHEpVY2diU
+	 u2posGjBT884l8DZhSTk/L98uqgc+AySUfw2LdiFHk/65SbIa8VL4I4uymQBWeRMYD
+	 yKJaT9SzKTdtg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Egor Vorontsov <sdoregor@sdore.me>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
+Cc: Arun Iyengar <aiyengar1990@gmail.com>,
 	Jani Nikula <jani.nikula@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] drm/edid: Refactor DisplayID timing block structs
-Date: Tue, 15 Dec 2026 18:53:48 -0500
-Message-ID: <20261215235331.370501-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/2] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred
+Date: Tue, 15 Dec 2026 18:53:49 -0500
+Message-ID: <20261215235331.370501-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121506-purify-enticing-10d7@gregkh>
+In-Reply-To: <20261215235331.370501-1-sashal@kernel.org>
 References: <2026121506-purify-enticing-10d7@gregkh>
+ <20261215235331.370501-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,100 +62,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Egor Vorontsov <sdoregor@sdore.me>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-[ Upstream commit d2310f047d70fcf7f7602dbb49d2eca345d31932 ]
+[ Upstream commit 8de994c733c0674466056c8aa8530143ea0e5a96 ]
 
-Using le16 instead of u8[2].
+In a DisplayID Type VII timing data block of revision 2 or later, bit 7
+of the timing options means YCbCr 4:2:0 support, not preferred timing.
+Only treat it as preferred in Type I and older Type VII blocks.
 
-Suggested-by: Jani Nikula <jani.nikula@linux.intel.com>
-Signed-off-by: Egor Vorontsov <sdoregor@sdore.me>
+Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
+Cc: stable@vger.kernel.org # v5.18+
 Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Link: https://lore.kernel.org/r/a7967d7884d48b15ca08ae78d687e73124f0ba04.1744708239.git.jani.nikula@intel.com
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
-Stable-dep-of: 8de994c733c0 ("drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_edid.c  | 28 ++++++++++++++--------------
- include/drm/drm_displayid.h | 18 +++++++++---------
- 2 files changed, 23 insertions(+), 23 deletions(-)
+ drivers/gpu/drm/drm_edid.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index dbeae02c76d6a..0d5d69c0a15e2 100644
+index 0d5d69c0a15e2..473a746aac079 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -6629,23 +6629,23 @@ static void update_display_info(struct drm_connector *connector,
- }
+@@ -6630,7 +6630,7 @@ static void update_display_info(struct drm_connector *connector,
  
  static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
--							    struct displayid_detailed_timings_1 *timings,
-+							    const struct displayid_detailed_timings_1 *timings,
- 							    bool type_7)
+ 							    const struct displayid_detailed_timings_1 *timings,
+-							    bool type_7)
++							    bool type_7, int block_rev)
  {
  	struct drm_display_mode *mode;
--	unsigned pixel_clock = (timings->pixel_clock[0] |
--				(timings->pixel_clock[1] << 8) |
--				(timings->pixel_clock[2] << 16)) + 1;
--	unsigned hactive = (timings->hactive[0] | timings->hactive[1] << 8) + 1;
--	unsigned hblank = (timings->hblank[0] | timings->hblank[1] << 8) + 1;
--	unsigned hsync = (timings->hsync[0] | (timings->hsync[1] & 0x7f) << 8) + 1;
--	unsigned hsync_width = (timings->hsw[0] | timings->hsw[1] << 8) + 1;
--	unsigned vactive = (timings->vactive[0] | timings->vactive[1] << 8) + 1;
--	unsigned vblank = (timings->vblank[0] | timings->vblank[1] << 8) + 1;
--	unsigned vsync = (timings->vsync[0] | (timings->vsync[1] & 0x7f) << 8) + 1;
--	unsigned vsync_width = (timings->vsw[0] | timings->vsw[1] << 8) + 1;
--	bool hsync_positive = (timings->hsync[1] >> 7) & 0x1;
--	bool vsync_positive = (timings->vsync[1] >> 7) & 0x1;
-+	unsigned int pixel_clock = (timings->pixel_clock[0] |
-+				    (timings->pixel_clock[1] << 8) |
-+				    (timings->pixel_clock[2] << 16)) + 1;
-+	unsigned int hactive = le16_to_cpu(timings->hactive) + 1;
-+	unsigned int hblank = le16_to_cpu(timings->hblank) + 1;
-+	unsigned int hsync = (le16_to_cpu(timings->hsync) & 0x7fff) + 1;
-+	unsigned int hsync_width = le16_to_cpu(timings->hsw) + 1;
-+	unsigned int vactive = le16_to_cpu(timings->vactive) + 1;
-+	unsigned int vblank = le16_to_cpu(timings->vblank) + 1;
-+	unsigned int vsync = (le16_to_cpu(timings->vsync) & 0x7fff) + 1;
-+	unsigned int vsync_width = le16_to_cpu(timings->vsw) + 1;
-+	bool hsync_positive = le16_to_cpu(timings->hsync) & (1 << 15);
-+	bool vsync_positive = le16_to_cpu(timings->vsync) & (1 << 15);
+ 	unsigned int pixel_clock = (timings->pixel_clock[0] |
+@@ -6668,7 +6668,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
+ 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
+ 	mode->type = DRM_MODE_TYPE_DRIVER;
  
- 	mode = drm_mode_create(dev);
- 	if (!mode)
-diff --git a/include/drm/drm_displayid.h b/include/drm/drm_displayid.h
-index bc1f6b378195f..ddfd669095455 100644
---- a/include/drm/drm_displayid.h
-+++ b/include/drm/drm_displayid.h
-@@ -113,20 +113,20 @@ struct displayid_tiled_block {
- struct displayid_detailed_timings_1 {
- 	u8 pixel_clock[3];
- 	u8 flags;
--	u8 hactive[2];
--	u8 hblank[2];
--	u8 hsync[2];
--	u8 hsw[2];
--	u8 vactive[2];
--	u8 vblank[2];
--	u8 vsync[2];
--	u8 vsw[2];
-+	__le16 hactive;
-+	__le16 hblank;
-+	__le16 hsync;
-+	__le16 hsw;
-+	__le16 vactive;
-+	__le16 vblank;
-+	__le16 vsync;
-+	__le16 vsw;
- } __packed;
+-	if (timings->flags & 0x80)
++	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
++	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
+ 		mode->type |= DRM_MODE_TYPE_PREFERRED;
+ 	drm_mode_set_name(mode);
  
- struct displayid_detailed_timing_block {
- 	struct displayid_block base;
- 	struct displayid_detailed_timings_1 timings[];
--};
-+} __packed;
+@@ -6692,7 +6693,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+ 	for (i = 0; i < num_timings; i++) {
+ 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
  
- #define DISPLAYID_VESA_MSO_OVERLAP	GENMASK(3, 0)
- #define DISPLAYID_VESA_MSO_MODE		GENMASK(6, 5)
+-		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
++		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
++						      block->rev & 0x7);
+ 		if (!newmode)
+ 			continue;
+ 
 -- 
 2.53.0
 
