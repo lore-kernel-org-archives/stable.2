@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340462;
-	b=X4yrtI2WwgbaG1C4TIp58VIBaNtEvpiyPicEcDSwJ42kmjVV3XV3DAL1J6vLzY2K3SXJ
-	 u+JodtFttoiHgUiQFvvcaXHghcZGvQ2KqmqdOdzTdPHXvcJoPtGK8T3oxNfrLcApaEhiA
-	 lVPRB4O4FhyC+wGIrwdupTqeCO7WGyWqd7C/i3QUOGVyfVkDjaoGKPpfZd5arhfc8AR0i
-	 5uMuWbnXywLB/mMzc1v2Uc62d7HEHIIs6OefwfoeeTC+scR0aI83Lj/3+SSsejJl95J6T
-	 7DIuVlidG0PcFbFTghpw0K1olA4CyxZjmUXCG8GeDZhDu8k4ak2d3b6XSIv1fofUryA==
+	t=1797340465;
+	b=qF6n4rE1UGijHdketDFiCKE0pm3FnRcDOzLl+G+DiYyQeyqMOJ/y7vAcbH45gv15OBKL
+	 Jr+ADm4Yj/F7Qo5H0ktxFtZmfrZDkCn/WxaB9ZxSrB2/EhVU4s60/ImDSVb54DyXV7A4m
+	 VY9RIsdLUxc5jdSmdLu4zMVZUAK1TtpiQ0BR8wLkNoPZgedUq6bNGCHQteAICyLk/rpNy
+	 InszxQh0HML95OrEryaVBgcIet8/W7SkfTg7B1Aim9sKjmlIqHevyh9+cFBOajNnj/3rW
+	 nsmJm+MNSxC2w6G48bvdxv7xvyF0272UYSCCfB8kZzXqWIYeeYxrEkKR692ad47/0iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340465;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sx03sqQWb355CeL2LDbqvm/uHu3zKb3WtOZiyzf440A=;
-	b=LB4PhSUrJO1Lozh3WPCxcFUF9zJd7z8/IrzhKlAGERIZ70mHvotqo2s8gCS1jnqO8sq9
-	 4TXWkb8o89zgmURSZygBhP63/h8iFVDjBIUDIn8qG3HuP/UU2lK0sIJEPD0MfUqX4Ghrd
-	 b6wPddQlvWFF3/L0KrDZcX+rdxrj1zhBEHD4lAaFdt7Sbouz0fGToqqpLkUj5YSXH1m+u
-	 HL8OvEoOK3mjMyspSLj4hQ2fGP9GrGmEtGP2WHIXAiP8SgLwmSSB9TgWWj1ukfbk5gRvs
-	 EsdAeddr9/A9oQeGaZG+Tl7KGTFYE1dtX9sRqRbTiaZhtR+fkGycoi+RetBpwaHN1Zg==
+	bh=InxIeboTDJjb6N0lGH7H0lJBZeJGQ0qAXNiU+nom34M=;
+	b=aD0QkeuiPLMkTYNP5eeGGcz0wMq/dkwzzCXy32kHB3XvPpRtngSV66Zg/NK2xMfJzEHJ
+	 yPw0nKV8WtdznddASvw3wKGGvMvfomOTYoEGbgLHmVtdoEMlt0xn2Yv0OaJzZJ2D/LDRM
+	 ML1O+EWzZIL/d0IME7KoHXx89zlXJAeR5JGy2H4zqc3kCBhkNShVS47AE+BcKp5JKraov
+	 8hZ8tCVunsdmGgiKb7dnWm7axOBTFg4iyDbJfskywQPZ+M1coVzW1uOIeLKVh9CETK354
+	 Ytky5NtvYjaw2CRPhfd4izBkIwKxjB9TaVmfDEsfsHOP/da/vP0oO94RDDBGVomsTKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UjwcwUrO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qycGN1jJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C57606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36748606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UjwcwUrO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336361F00936;
-	Tue, 15 Dec 2026 13:14:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qycGN1jJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758721F00936;
+	Tue, 15 Dec 2026 13:14:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340461;
-	bh=sx03sqQWb355CeL2LDbqvm/uHu3zKb3WtOZiyzf440A=;
+	s=korg; t=1797340465;
+	bh=InxIeboTDJjb6N0lGH7H0lJBZeJGQ0qAXNiU+nom34M=;
 	h=Subject:To:Cc:From:Date;
-	b=UjwcwUrOEcgze+GgTvhLFxFdZVFevxzSx8H3siOjq5nIrF7NwZCozCBmJKGB0Nhwu
-	 w+ilYe1VUUmHHFv4vqeLtqQWCZuS9ty5UkPiO86IKyi5k/otOAlbqvz6YJYQdFVo85
-	 Z+p5bpq/UXoF4BXF5ywHs4GSva9x6239kUwF1jGI=
-Subject: FAILED: patch "[PATCH] gve: do not verify the XDP configuration on program or pool" failed to apply to 6.12-stable tree
+	b=qycGN1jJEMiNeOEjvH5WGxyEuOuziNAg9Kp8Q+3RQfqAzIjG0rzHsa4a/x5zZTQxb
+	 mm9Kt4ss441l0jWPbdmO/opQJVun4etWBvNovusXZefYcE6YEnSSy+XUFYWG1qLJg3
+	 H1kIeXyUg53ACaTdLdrT15Sfi2eNjWsCHdyb9osE=
+Subject: FAILED: patch "[PATCH] gve: do not verify the XDP configuration on program or pool" failed to apply to 6.6-stable tree
 To: amaan.cheval@gmail.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:09:38 +0100
-Message-ID: <2026121538-fantastic-secluding-0082@gregkh>
+Date: Tue, 15 Dec 2026 14:09:39 +0100
+Message-ID: <2026121539-tutu-showman-4d4e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x e6df06398b2c6f5ceff6c825bcf3b79794575af7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121538-fantastic-secluding-0082@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121539-tutu-showman-4d4e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
