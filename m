@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360526;
-	b=NM9cV/6pbTfppQqc5umpAxVLx7bO1vhlsbB7JiknAQyI8Mpa0EWtEwNdPRdGgIUsnwLJ
-	 rQzzcIN41M7SFJWrBs7BJLF0s7iXkQMI+6KgEtoaIQjz5oyeqMwzh8gj/kcpzQtEnIRHH
-	 wzGha7b7SqiegM0zCwomY6BKRWnUzIjyJO7MlZNhY1QvzvdYVsXuTTvfijarv9nJZXg5K
-	 i089rFDOXZsxNmKFKGvWWcXqTtAk+RnidJ+bizGPotmVSfcVEhpKhvlxrHETMJebrLWac
-	 /856t+tb/ejPHvFjn1uo+ObfSs2L7VIYahaZZigFeMI0yKrEY/C/+EIxJYPHT++5g3Q==
+	t=1797360620;
+	b=URfhHYX33w1VgN4q2eA0CANVjV4ZBBrLWFebYE/bFlkyrTpJ77B8buNM+FiIOJUv0Rbw
+	 fZU4pUXmoflQOeT+JJMYso9DWsek7szq50NscDeuDmcXTvvQnpVLEMzvV884n6sh76XkG
+	 zIU8g2+F2zGi1zl1RWO+5IiT53Ar7l1a3SCAjDzyCyE4vCwq9Sm77Ivy+957KKPZB5Ica
+	 t3tDeZp/J8rjkk4j+0y5V5pIxqwHpBznQYZJdoBsAl4g7OKAhwF0G+GfhrU/0/3rWYaP0
+	 5ENsFbZZDz+rAa4LHNeyytlm2fZJ50fvOs4gflZgHwUN29wLAcmROkPswZPm3FypcLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dJ/KV1Dn19U5oKLF/Je6xcU1ndvq10UK/1LwUi3lQhk=;
-	b=dciHOIPi8OaXp42xfQYMYh51sANn+wWRaAQxxrXk1Erykf65f8o2IDzcgX9bH3ME+VS0
-	 QRHv5i2gRBLofNgFFv5iM9PKAazAx9hSzLj/dzamLfK1XRw1FnebCpKFRSoE4dVC/CAeB
-	 rUmMBrN3FozYczY1X6q7iigzK19WmtX+jAxENT3PcYjvZLIqjMSLjh6REgJhGsp3X0XIC
-	 qcTU0C/7phwUVfnG7gP0o7XuUEtPff4ECYCkm+KgMx0ZWTuy0c4zOfSmTZmc8ZJQ37FV8
-	 PgPsoJldWg9V12DmEzYshVOPlfzMPV5pVMCPc9+dElCSWpX7NlvEgw3pNCOEeuQQWpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360620;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mOldzRSDG0/CEQdDGFqoHzJu8+3khCo4Bf87rvPFsP8=;
+	b=CctwRUyjDjeFg+VDYOaiqyu7fnVuyDJeLmHo0H1l9hWhd3OZ9RA035G1ocNI7BupmgjT
+	 7MCvstmr6sBO4p9c+JdUptI60r0OYFOzaDJxLtj+0Us0h26sIZrTFYKk2rHcwZJkqR0HX
+	 hsOG8lV+thnyuoG7/zaMZe5pkrbBz8/+PbzCjJucZ2O7yE5eAYnFveXQvlA0JqH42QOUu
+	 7cPUZKNDlP+nNf+nm7AJqYWDDK7wcIEWqp2CCWLKQ345tJK4FERsxwtJNuCgwsWXo4W+A
+	 fz28qW2Cfh5JEspJYHbtadAOoPuXvYoMpvAD1ifIQW1zzWQShu+EuEPu4tFlTzTo+KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qG4XMMX4;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5P+FFOC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9DC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA9DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42084606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qG4XMMX4
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso11543841fa.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:48:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797360524; x=1797965324; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dJ/KV1Dn19U5oKLF/Je6xcU1ndvq10UK/1LwUi3lQhk=;
-        b=qG4XMMX4Gdch6NzII0gANTUkpji6ybM6g+5x6GTxzU3AEq6gzmrb4md0yk9vnsWbSq
-         WqoYBfD26p2eeE2a+2VTk+t2JMiuDc9Zh/gyxULm+rNsWK14b78S4SN9wBFcHolx3GZk
-         CnMzhkzsP1E1oPgr/RE87+iRm0D8Mi0Y3B+TiCbKkPcrlb7J9fJ0YXB9+blF7wkNt7c9
-         8+syiLdzM1Ig+tjG9fW6YWJiPSIIrq8AcrH7h2sHSXM+zeJJ6t1umbQ7Eux7Dx0bamAn
-         LZiVK8i0/XMEYt9SVAXYaPqPutCCZYk7aigbWrZIvu84oACUMI8Bn8XN355ZWwIiQHUz
-         Gifg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797360524; x=1797965324;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dJ/KV1Dn19U5oKLF/Je6xcU1ndvq10UK/1LwUi3lQhk=;
-        b=LBaSNTL4dbUbAY28dWI+itl9nYQbuEi/VHEmz93hjV0xerJDscyNIvYspax/cfqKBy
-         BTuJaFmxBtkcBQNNfjwBKfIsQHVvbIxQuVLFOX7D+MivcEL4Bszi2qfTsSFFPhO7+Icz
-         nNTAaJbHuq2A0AissM+9iWjvXMJDZOpCZeMDJmnd/OMmam1XIzsuF4PWx2kP8sdGpLX7
-         FmAQ2YBSwxtUHOycA3Vhh5NJBwmWNoIYvIrXv1mTLKtr1ahjoYxN64E2raiZdS1v6BLO
-         I3ReoKxCAmAdJyXK+NdxjDQfhALUvOhSvSkCy3EYg6icH5z4ZxFowIkzkBoaNkoR3dpH
-         rFvw==
-X-Gm-Message-State: AB4q+uF+HqjQJQIKjTN/WUReNEQfJxCb/EOnzKXo109lIOF56TP+LawC
-	lzG4XhWpIHZygKiSWXl9wve/nTZIfbztQdz10J2Os/I4gO1Ng+ONqmVDoFKraA==
-X-Gm-Gg: AZFdTZfMv/vOWtDLyij3ey1ymspidBPh2cIifYjDe1f1V4t1h5jr8CzlkzLdq5tBQUX
-	Ummh6I0bBH2nvnPogVE2w6jj868ZDp8iAP+YlcoRgd6vVy07a9HCW8h9CobVtMsHMZK3FmOp273
-	LKp+IVPqVBG/4C7r1sUhsh6wHjgj2bO67AincrtoskI/V0fFLp+PsBopEdvQNYE1fEM+jaZAxcx
-	itj3KTmXbh4UJ9QIAyQW0vAo30YqKDq4X7qIKWy5CcofnB/YomXBgYpXjPlyvTkAAP1+20YzEzY
-	g9Fbr0m+TL6jQts7RPWInnnGooeDWAtEmMDVmlkUvGyq//PHQLV2DAoi1KiEiPkIn/A3MZPMgsk
-	jjoJKgBs2iBnOn0Hd7j26Clz4Td11thXc+Bd5HqAz+Ta0lfRWWBoTUJktCXTDoCu9Za3fNn9GsQ
-	R6AI8FhxL7GQ1Jx1FzOgzPA2l83locEQZW2wsJB29WyAvLamDZ4eSaR119RjFDpg+XV7A6f0n4H
-	ir56ADTQhquzM+2vuZ5B7Z740o1a+oQjTkVAKYtRgTSZGfmvhEn3ctwmwTHrObTDxvZpLysektm
-	MXQkPZwTj8/EVZT0KUmc+V9ToXKlRjXs4psZAxXf5OpBPABVTGFCyWPH4Dta9J9Ty2ze5txnzQH
-	uvW7l7mqMsuiigzhuV8dFmwTp
-X-Received: by 2002:a05:6512:64a2:b0:5c1:56f2:fdb0 with SMTP id 2adb3069b0e04-5c54bee2a91mr25385e87.34.1797360523893;
-        Tue, 15 Dec 2026 10:48:43 -0800 (PST)
-Received: from Thor.lan (nb6bp2luucgh1ubvhqb-1.v6.elisa-laajakaista.fi. [2001:99a:a58:9b00:9119:221d:45f0:de83])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043b238sm642223e87.70.2026.12.15.10.48.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:48:42 -0800 (PST)
-From: "Maxin B. John" <maxin.john@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5P+FFOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935731F01566;
+	Tue, 15 Dec 2026 18:50:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360620;
+	bh=mOldzRSDG0/CEQdDGFqoHzJu8+3khCo4Bf87rvPFsP8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=I5P+FFOCKuBn5aCKA4u5Qv4BU15e01lOkLpNZTXogNKzGlwCl/TchwuFNJb2Uddn3
+	 o/qL/ZlKwWTLGZww3qRuPVR7mXmzz/lP6htRGn4kRTJ9cVpCuEqCH4FB8ZRZHek6X/
+	 9eQ7OZ0G93S3Ghk87lF5KTzH+c+0o8eJW8lGJDyo8hBTt3MgYjI8u4DOLUbfr1rKPW
+	 PlusDEDI0hjjjWXdnS8hr7Zcx/Qp0xUm7KaX0i/EAbKcSQHZY0uUIhY7LUazTcGNzv
+	 j3rQw2K72XZ6jhJfh9vsE4GuzEREwjdn1ZjrXg4WUT4fiuy3gELXSQqI0RwJfS9oQk
+	 9Gfzlpt4DWhRw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.12.y] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
-Date: Tue, 15 Dec 2026 20:48:41 +0200
-Message-ID: <20261215184841.180662-1-maxin.john@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121519-whimsical-buffalo-e63a@gregkh>
-References: <2026121519-whimsical-buffalo-e63a@gregkh>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] can: raw: use a private mutex instead of lock_sock()
+Date: Tue, 15 Dec 2026 13:50:18 -0500
+Message-ID: <20261215184952.1478615-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121503-lusty-tasting-785d@gregkh>
+References: <2026121503-lusty-tasting-785d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,68 +61,222 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-commit 78fe71a32cce ("gpiolib: fix kfree() of an error pointer in
-for_each_hwgpio_in_range()") upstream.
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails
-to allocate memory for a line label.
+[ Upstream commit f7c5b6e1968449bf4c9ca7f25b1d70b385c313e3 ]
 
-In for_each_hwgpio_in_range(), the loop increment unconditionally passes
-_label to kfree(). When an allocation fails, _label holds an error
-pointer, resulting in a crash as the iterator advances. Because
-for_each_hwgpio() and for_each_requested_gpio*() are both implemented on
-top of this helper, callers of both macro families are affected.
+raw_notify() takes lock_sock() of the sockets that are bound to a
+vanishing CAN device while holding RTNL. Any path that holds the socket
+lock while accessing user space can therefore block RTNL. Since
+commit 43c973a0887d ("can: raw, isotp: copy socket options outside of
+lock_sock()") the CAN_RAW specific socket options copy their values
+outside of the socket lock, but the generic SOL_SOCKET options in
+sk_setsockopt() and sk_getsockopt() still access user space under
+sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER, SO_LINGER or SO_TXTIME.
+A stalled copy, e.g. on a FUSE backed mapping, then blocks raw_notify()
+and RTNL on the unregistration or namespace change of the bound CAN
+device.
 
-This was reproduced by forcing the kstrdup() to fail with CONFIG_FAILSLAB
-while a pinctrl driver using for_each_hwgpio() dumped its GPIO lines.
+CAN_RAW only uses lock_sock() to serialize its own state: the binding,
+the filters and the CAN_RAW socket options. It does not use the socket
+backlog, as raw_rcv() queues the frames directly to the socket.
 
-Commit dae739137441 ("gpiolib: don't report -ENOMEM for a requested line
-without a label") fixed the case where unlabelled lines returned an error
-pointer, but a genuine kstrdup() failure under memory pressure can still
-return -ENOMEM.
+Replace lock_sock() with the mutex conf_lock in struct raw_sock. The
+generic socket options do not take this mutex, so they can not block
+raw_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the CAN receivers in can_rx_register()
+are still done under the mutex, as they have been under lock_sock()
+before.
 
-Don't pass an error pointer to kfree() in the loop increment.
+Sashiko suggested to hold not only the filter copy in raw_getsockopt()
+under the new conf_lock mutex but to also protect ro->raw_vcid_opts.
+This change will be addressed in a follow-up patch as it goes beyond a
+simple lock replacement intended for stable.
 
-[Backport note: 6.12 does not have for_each_hwgpio_in_range(), which was
- introduced in v6.15 by commit 8893516000b2 ("gpiolib: Deduplicate some
- code in for_each_requested_gpio_in_range()"). Apply the same IS_ERR()
- guard directly to the two open-coded iterators in this tree:
- for_each_hwgpio() and for_each_requested_gpio_in_range(). ]
-
-Fixes: 6fd9c9933475 ("gpiolib: use gpiochip_dup_line_label() in for_each helpers")
-Cc: stable@vger.kernel.org # v6.8+
-Signed-off-by: Maxin B. John <maxin.john@gmail.com>
-Link: https://patch.msgid.link/20261206192201.389134-1-maxin.john@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: c18ce101f2e4 ("[CAN]: Add raw protocol")
+Cc: stable@vger.kernel.org # depends on "can: raw, isotp: copy socket options outside of lock_sock()"
+Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-3-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Applied conf_lock separately in the filter and error mask cases because raw_setsockopt_locked() is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/gpio/driver.h | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/can/raw.c | 42 ++++++++++++++++++++++++------------------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
 
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index 22a4857c8751..012d8cbbeb7a 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -570,7 +570,8 @@ DEFINE_CLASS(_gpiochip_for_each_data,
- #define for_each_hwgpio(_chip, _i, _label) \
- 	for (CLASS(_gpiochip_for_each_data, _data)(&_label, &_i); \
- 	     *_data.i < _chip->ngpio; \
--	     (*_data.i)++, kfree(*(_data.label)), *_data.label = NULL) \
-+	     (*_data.i)++, kfree(IS_ERR(*(_data.label)) ? NULL : *(_data.label)), \
-+	     *_data.label = NULL) \
- 		if (IS_ERR(*_data.label = \
- 			gpiochip_dup_line_label(_chip, *_data.i))) {} \
- 		else
-@@ -586,7 +587,9 @@ DEFINE_CLASS(_gpiochip_for_each_data,
- #define for_each_requested_gpio_in_range(_chip, _i, _base, _size, _label)		\
- 	for (CLASS(_gpiochip_for_each_data, _data)(&_label, &_i);			\
- 	     *_data.i < _size;								\
--	     (*_data.i)++, kfree(*(_data.label)), *_data.label = NULL)			\
-+	     (*_data.i)++,								\
-+	     kfree(IS_ERR(*(_data.label)) ? NULL : *(_data.label)),			\
-+	     *_data.label = NULL)							\
- 		if ((*_data.label =							\
- 			gpiochip_dup_line_label(_chip, _base + *_data.i)) == NULL) {}	\
- 		else if (IS_ERR(*_data.label)) {}					\
+diff --git a/net/can/raw.c b/net/can/raw.c
+index 9138fbcd0027c..f8334b1e45ac1 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -99,6 +99,7 @@ struct raw_sock {
+ 	struct can_filter *filter; /* pointer to filter(s) */
+ 	can_err_mask_t err_mask;
+ 	struct uniqframe __percpu *uniq;
++	struct mutex conf_lock; /* protects bind, filters and err_mask */
+ };
+ 
+ static LIST_HEAD(raw_notifier_list);
+@@ -290,7 +291,7 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
+ 
+ 	/* Lockless fast path, ro->bind_dev covers a concurrent bind().
+ 	 * Read it before ro->dev, pairs with smp_store_release() in
+-	 * raw_bind(). A stale ro->bind_dev only costs a lock_sock().
++	 * raw_bind(). A stale ro->bind_dev only costs a mutex_lock().
+ 	 */
+ 	bind_dev = smp_load_acquire(&ro->bind_dev);
+ 	if (READ_ONCE(ro->dev) != dev &&
+@@ -299,9 +300,9 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
+ 
+ 	switch (msg) {
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 		if (ro->dev != dev) {
+-			release_sock(sk);
++			mutex_unlock(&ro->conf_lock);
+ 			break;
+ 		}
+ 
+@@ -322,7 +323,7 @@ static void raw_notify(struct raw_sock *ro, unsigned long msg,
+ 		sk->sk_err = ENODEV;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+ 			sk_error_report(sk);
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 		break;
+ 
+ 	case NETDEV_DOWN:
+@@ -372,6 +373,7 @@ static int raw_init(struct sock *sk)
+ 	ro->ifindex          = 0;
+ 	ro->dev              = NULL;
+ 	ro->bind_dev         = NULL;
++	mutex_init(&ro->conf_lock);
+ 
+ 	/* set default filter to single entry dfilter */
+ 	ro->dfilter.can_id   = 0;
+@@ -420,7 +422,7 @@ static int raw_release(struct socket *sock)
+ 	list_del(&ro->notifier);
+ 	spin_unlock(&raw_notifier_lock);
+ 
+-	lock_sock(sk);
++	mutex_lock(&ro->conf_lock);
+ 
+ 	/* remove current filters & unregister
+ 	 * the tracked reference ro->dev keeps the device's receive lists
+@@ -443,11 +445,11 @@ static int raw_release(struct socket *sock)
+ 	ro->dev = NULL;
+ 	ro->count = 0;
+ 
++	mutex_unlock(&ro->conf_lock);
++
+ 	sock_orphan(sk);
+ 	sock->sk = NULL;
+ 
+-	release_sock(sk);
+-
+ 	sock_put(sk);
+ 
+ 	return 0;
+@@ -468,8 +470,8 @@ static int raw_bind(struct socket *sock, struct sockaddr *uaddr, int len)
+ 	if (addr->can_family != AF_CAN)
+ 		return -EINVAL;
+ 
+-	/* lock_sock() serializes the binding with raw_notify() */
+-	lock_sock(sk);
++	/* ro->conf_lock serializes the binding with raw_notify() */
++	mutex_lock(&ro->conf_lock);
+ 
+ 	if (ro->bound && addr->can_ifindex == ro->ifindex)
+ 		goto out;
+@@ -550,7 +552,7 @@ static int raw_bind(struct socket *sock, struct sockaddr *uaddr, int len)
+ 			sk_error_report(sk);
+ 	}
+ 
+-	release_sock(sk);
++	mutex_unlock(&ro->conf_lock);
+ 
+ 	return err;
+ }
+@@ -587,6 +589,10 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 	if (level != SOL_CAN_RAW)
+ 		return -EINVAL;
+ 
++	/* Copy the option values from user space before taking ro->conf_lock,
++	 * so a stalled copy can not block raw_notify() waiting for
++	 * ro->conf_lock under RTNL.
++	 */
+ 	switch (optname) {
+ 	case CAN_RAW_FILTER:
+ 		if (optlen % sizeof(struct can_filter) != 0)
+@@ -607,11 +613,11 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 				return -EFAULT;
+ 		}
+ 
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 
+ 		/* The reg_state check is only a shortcut: On a concurrent
+ 		 * unregistration or namespace change raw_notify() waits for
+-		 * lock_sock() and removes the filters set here.
++		 * ro->conf_lock and removes the filters set here.
+ 		 */
+ 		dev = ro->dev;
+ 		if (ro->bound && dev &&
+@@ -655,7 +661,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 		ro->count  = count;
+ 
+  out_fil:
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 
+ 		break;
+ 
+@@ -668,7 +674,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 
+ 		err_mask &= CAN_ERR_MASK;
+ 
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 
+ 		/* lockless shortcut, see CAN_RAW_FILTER */
+ 		dev = ro->dev;
+@@ -696,7 +702,7 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 		ro->err_mask = err_mask;
+ 
+  out_err:
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 
+ 		break;
+ 
+@@ -780,7 +786,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 		struct can_filter *filter = NULL;
+ 		int fsize = 0;
+ 
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 		if (ro->count > 0) {
+ 			fsize = ro->count * sizeof(struct can_filter);
+ 
+@@ -791,7 +797,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 			} else {
+ 				if (len > fsize)
+ 					len = fsize;
+-				/* copy to user space after release_sock() */
++				/* copy to user space after mutex_unlock() */
+ 				filter = kmemdup(ro->filter, len, GFP_KERNEL);
+ 				if (!filter)
+ 					err = -ENOMEM;
+@@ -799,7 +805,7 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 		} else {
+ 			len = 0;
+ 		}
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 
+ 		if (err == -ERANGE) {
+ 			if (put_user(fsize, optlen))
 -- 
-2.47.3
+2.53.0
 
