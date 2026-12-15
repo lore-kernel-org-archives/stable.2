@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342239;
-	b=vs3fU4oQYRAOu9vWkf/S61So2ovzJubkOFtER3oIXQONU3ecdH/Mg8QmPukLov4PBrFF
-	 XfaZcS3vnJb4PYWlckA23Sow+ZhJDSvK2x6lGK4hpJvRAacMZqtU2nWgvO1xr+KHiYhdK
-	 fEWD+DoaE/G4rWviXsohcFt+Y1aYrW6cdvSPO9smZIi0P/pomyQc0w3Dmfs5ERrAFBVRk
-	 XFi6Le7gnUYoLmxq0fqPnIsn57jGUefr+E2jZ3P4o7Efn7Z/N1/DLtolTKib2Y5mDamCt
-	 u6wjYACWTp/VjsTXjTr7xn7qdEcIghl6o/MR8tEOPF/1SkaZuNvULwl6z+puGAmIPOQ==
+	t=1797342242;
+	b=V3UxTeXW932vqhD08MrwXVbnb8FbE52WmHzGofvtpjhayf79ikP8xOboaiARCrlj2zvW
+	 7vlrB+r5ZW+iw6ZgmicsyzBmSF2yVW5hM0qxiRmwCoHJUtvLYbQtULuz8pMI1IgHw7Xsy
+	 9E+MubT4Ch8wy5ReDqQvQQ6qyZ1AHZZq7grKeKaZvNRZm9RxSSx5Ke709Do0yR88neUOu
+	 8E3J7yT4JB6xtzk51vy1KYIWzoZkJM1b12Ozis38MQJ1ZAI/2AaekPFZinPpAqjsmdJ2S
+	 P3LDuuuWyRtyijwXKkGhUCs4n0C36bnurm+Ip9WEkgmixvN9bbGRa+3R7LxVeSgydpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342242;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8am0adjsK+aLgaplOouAKFms35CBq8SwUlwxAbv6BNE=;
-	b=5CNRUtrhooejvPaDTS7cPJ072fxf5uVvnxjRm1A6VUdbmfoDxPs/+XygrWOenoNU4OTr
-	 tILNakQEtNfUPe/NMpP6a+HpItmHKHRfXVq4AKBXWm2XqK6NKPyzsBgl/ZWnxXXICqlTT
-	 FBu6PX/bc9VV2pbK4yAt8+486YW7D0hs2j2qY8fja0zNdO4/ji3pRS5LksthEUc8DTN1x
-	 cVlaubWMntmsugBwJbirPUl/cKGQgOFhcY4Bck5j6i4wwLjCnW74ilvVrXTcKi4boySQK
-	 dWzada7NlJ5p0PVFM0GnJ9MxGDCiAtYwZRJaRqMMKjVIhpA4nKhCL1dhJERLF1NFFmw==
+	bh=bPHVS/sJBLZOLNeCetPJSfXPNtKPp00hJhnwoHt6UIo=;
+	b=nePlTlYHoGWw3jtsUmlnUrL6ATZEiJQ9wTYld+ZMQB63wwQfAm6MKHqv4pCm2ZkdrRhQ
+	 z8ngfx7flOlB1nAIJefIs8T7NErj5bQaz075AiUM9hXXOO5e8jie4RON1LQojg8DyO/Ia
+	 Xlw14P8X2FGjltwm/4lvML1Pp9B4V6f5cygfEks9AuY9jSqGrhJQzp4Nr1prix3JWrkD8
+	 X7NLXWQqmL/PnqheQ7+JEyC53V+hpKgH7JdkmfQ6pQqmA82WUhafbAnFJEZD6vJ/qnuds
+	 zNzfj7uueP6DzPD4IBVmVs4eu6soRdC/rogYABVRP1SqPK8FR/cera1/AyJHruK98NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SGWRBMbK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Hbc/+ZLl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0D1606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63336606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SGWRBMbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CD81F01564;
-	Tue, 15 Dec 2026 13:43:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hbc/+ZLl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B838F1F01564;
+	Tue, 15 Dec 2026 13:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342239;
-	bh=8am0adjsK+aLgaplOouAKFms35CBq8SwUlwxAbv6BNE=;
+	s=korg; t=1797342242;
+	bh=bPHVS/sJBLZOLNeCetPJSfXPNtKPp00hJhnwoHt6UIo=;
 	h=Subject:To:Cc:From:Date;
-	b=SGWRBMbKSpwcH08OglwaW33jTl4ZMV0ZMW5kqJmHtgQJsmQPO+v5eu6JtHZz2aFXh
-	 pJthKg6fBkP0ouBAyvZHuaoeZ+WrYO0Tvxug68bsa6JaeC1umk5p5fSyIKfdICAH9M
-	 pvCONDMKq0aKxCWjJB8TxGKRkrnpOSTe7THpmXhQ=
-Subject: FAILED: patch "[PATCH] arm64: fixmap: fix missing break-before-make in" failed to apply to 6.12-stable tree
+	b=Hbc/+ZLlk2m1LNtee8fQbxeWJdntNvuCrB9o51bx8zR5aQ2pxIyQgeNasMaUdqc6W
+	 rtQ+qzxrE4wX2zPqXLGXhHA9YH/ARUmWaMfTLDckV1cHrvVwTVfnOSyPEg9ERvf77l
+	 PlNqopWtcimBg8Im7QGkuRd3Ds6fKKJS8801+CD8=
+Subject: FAILED: patch "[PATCH] arm64: fixmap: fix missing break-before-make in" failed to apply to 6.6-stable tree
 To: yadong.qi@linux.alibaba.com,catalin.marinas@arm.com,ying.huang@linux.alibaba.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:37:57 +0100
-Message-ID: <2026121557-unburned-finishing-ad20@gregkh>
+Date: Tue, 15 Dec 2026 14:37:58 +0100
+Message-ID: <2026121558-trespass-morale-faf2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 18817028301de963a3a25f6d7d652d1d3b79f570
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-unburned-finishing-ad20@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121558-trespass-morale-faf2@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
