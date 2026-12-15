@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346091;
-	b=ln/dlCVvsfRh79ziEhTBehQ5R5um77QqvwRsmuykGHq4SwUzHfQB8jHZtcXEGWAQ06HC
-	 YXQEJbWB7zSd1s2EuVml09qyicRVfQV40vYIzxHX8wlleGgi4vReopzamYnms8cGhiSyw
-	 lB2A74z5deu7O06K/KejMb9P9dZQExtvr1dAUJ7fFtWbNYKYkYrdNcGXGNFcXH8T4kKv+
-	 Vt1OrFDWih0oWX31OXCgcRKi//b2XUR2uaQtULOKzYiNDQ9vF0UexCjnbdrdPB7g758bi
-	 eOhiXKgpxGoLRYe8hakSIBHYQvgN03OxayWPoK9dXvKGIrGz2Kz8MQAsymcoQD+rzgA==
+	t=1797346093;
+	b=AcIdvoqlG+wTN7APbpVPJkY9MddY7twbWn+b/+W1MZMhhEBicX2Y8OtBurzybnbX7D3z
+	 4LCuK2Oepukz3PG+BLavN1kjrCO3NhhbVs+acfgGOzVshXNruAsz6guHA6kQvYh5/EdK2
+	 hCxDcyxpKrcB3e2akVyVfmr1LOwbtl8s/4gSA/7fvPm0B6lY2Sclr2XCuJ5Jm2BzVm5vM
+	 yGwjMsVp2bXfPhm2+4uyuRBF5r7aC71BQEfC2cffKK8Ot1ICF4Qsv6/LqULhbFK6F1mS7
+	 U6hKLViLCDh0gjK2b+k2VOKg+HYS1xmXx8NONVTq8VFmTAiZ4eo9M5cQGJzueDyvdPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346093;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NC2uMy/tpYB/bzHSGrQ6jW5Yejr3dl3Zh+FO5Oma5FU=;
-	b=v0ccm6mcrsVWDb6K9fkJteR4YR/p5uW471YBRejWVtF2uKq3Xv/lHRSHHWqj+t4g2R+3
-	 h2WQh9V5IwL1DBYoAKYYX3HasPzx1Hyyfqpmz1VVivNIyJlAHL9w/bA3aqlT3Cikqt0Qr
-	 UHrAhS8O56KwhYac5Fi9V6kKEj6YKkdgu8M6jM6ZvC9rATbLjJWQxs9tTnnNddfXuyWBq
-	 frYUta6b0M9Pddf6FROyy7eRNeCK1u1O4xN6oiL2Z7Nhf8qkAye7VRkR/j80SnreZ670E
-	 GiWp+qyv757RPdlNzG4ni/IFUX53Ltrkt2WMge8U1B/G6X5aLqoUMG/mF7+j2MB2Fbg==
+	bh=JegLUy6OJMndealDkVAZSNLZlkH3MfyUgMs2v7xBH4Q=;
+	b=m4I/shK+2iJcszIh6aWRT1a0zYjTzOSHvUmihK/NLBGsnmKAd0ELRMo4A/6UkSYpA/vE
+	 XbEMxuYis8cjCCCuf8lYfvZNsehiMef/ca3mChldYD1OjpS1LF1YUefz3+32W51kH16e1
+	 mW/ABM9aiI7DVa9+oJbeXrFS3HQJTFX3PuejKqXRWHejv6CbX79VpinH10PXV4ya98MWP
+	 1WxyR9YER24sMFXaMysj1RwyVOoYEsmgJSKL0g+5hxYC1rycLcLfKpGkqvgVWGrOnIqwi
+	 lWpq5SIemB2P1EZwY1sDOPMQ1DBrUXPtlaVKx5PPZawu+VdOmA9mnB0Fwnte4CprZiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgzg41oF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYBjkgUN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB69606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D627C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgzg41oF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1171F00936;
-	Tue, 15 Dec 2026 14:48:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYBjkgUN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35CED1F00936;
+	Tue, 15 Dec 2026 14:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346090;
-	bh=NC2uMy/tpYB/bzHSGrQ6jW5Yejr3dl3Zh+FO5Oma5FU=;
+	s=korg; t=1797346093;
+	bh=JegLUy6OJMndealDkVAZSNLZlkH3MfyUgMs2v7xBH4Q=;
 	h=Subject:To:Cc:From:Date;
-	b=fgzg41oFxSTSNRg+ttpXp0YmZ0bob3g9XqGDizKkXsIM6VYmIpgBfDCPMqQ0v03Tx
-	 fvxwsu6CpVR/4Lk+xYsR9wc2t3zsY7DA1mTHYTDW73XR9zAmrmZckr6FJ+c4qr89hY
-	 PHZxmi8wMmfhHK1ks1SplIYI35MwYzVF6ICl+Pd8=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: invalidate destroyed events and track all active" failed to apply to 6.12-stable tree
+	b=dYBjkgUNsXf9LmMWFGe0bSW8wsajYUjaCjgU7MBBQg+1K/KroeTfX1dAy/cUnkmWh
+	 Z2tNiS1IQtz6/qRT3sGF4UlqTzMJmuzvZUqL75EP2DhDHyJXoq1wBkWA5pikXLk1Ho
+	 1oZ+kFC9LxXCZCV7yw1BpzQOBrArOTQpA41uyv+g=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: invalidate destroyed events and track all active" failed to apply to 6.1-stable tree
 To: shunsheng1218@gmail.com,alexander.deucher@amd.com,felix.kuehling@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:46:05 +0100
-Message-ID: <2026121505-gauze-jaws-ab14@gregkh>
+Date: Tue, 15 Dec 2026 15:46:06 +0100
+Message-ID: <2026121506-handclasp-extent-988c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5935007cb10431d878b45a9406c2aae23ae1f199
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121505-gauze-jaws-ab14@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121506-handclasp-extent-988c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
