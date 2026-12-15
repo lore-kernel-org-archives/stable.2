@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347847;
-	b=tmrW2A0qAubitPhtdHXFwtOqLMeCCp390/phLdo2VAslg2KSZGoDCTkh+kWYX1Yp4ziD
-	 z30sIeCt2OCJshBiirzE2fsET5Aj05RGugGGDxdoNGLLf1el6MlRu185KDfu/Y2tZd+0V
-	 bpzvyBQS/FjaiqEyBaPoRJCtweH67rq/gRDIrJ3B9IQqmZtzwbSpyBngfscSemGVixFiJ
-	 eysUrzp772/QKj0AguTfxJ8t4pc0mQZficdpYX1Y1uXM+AFHv5V+s2ohbdtObi6WuYrHO
-	 2QbEBY+abzpXCIZ+JR6X/hrMy8tOyxMWEgQxyfHOQJaa69YN/j08GkwXxv+bAps5fkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347847;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k4bn8yNMjhLt6mGRcTRFW3aG/EbExlgGo4C5Fvf2E+w=;
-	b=R2XcVJ+pWDyKN/7KvYHrYgCZHOL6JZGuUBZGOaNUSNsGl5GFaBibuTNaQFlv9plz7kce
-	 RQ+54lkJ/t95fmKGmNuHJo/zUGgydQXSdb2/hf2oUPpBpZijeTT+WHTI9kbCUxA2dhoDI
-	 h/XM+Kku0Ee15f4as4DaaQsx3pAv+q4AeX4+c/NlLBzecVSAmXUoH62LIiIfzzZXw2Gya
-	 EqeRPD9vEOKzpFhuQwH7L1ZqP2GwZak+/vC3SjjpDBfXzLJ9NCNaIubHe2G73v76eG6k5
-	 ujE+xyPx1n+o33VzwxqngYJlACmyv9QcSgOS7UjM4tvyYuizZHENoZ4PV2ig1vLds5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tj3iKQz7;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797347904;
+	b=YE0HTH8QsnTEeybC0x1lBGHMGr7wlIqKRStxzHh4FPsPKerRmPkWJldTZGO0lLsKYNr4
+	 LZnRNaD32ItLPwz7vQ29AE2nv/zX3WXOa2hDBveH3KXm4pzRn7YGzNzv5h1gJdymIkKRV
+	 5NQlSx8J3hO6jFf+wFNrdNqNLwdKx9jbmnGhd+ByVwd6QSosM73yQVv5RoX3SsyAnqtQ6
+	 Jc2ll4USyaVw/d5HtODx283HTQ1GbmQvo+HGsbMDunHJKiSWGMJ82CX1J8rc5jvAdCblk
+	 XvrmvkN/cHyTq0XfE9uKwK6eVfvzgsCcLIyXcLC4Hu11p4Q+BtwvnBDRZH8YlvOT7GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347904;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	b=HoE+BFtCD2APwre3XCeFGnuI1jhJhob6yyLUnisT4xjF4JlERRWEqNiVHhcougSbxtdV
+	 FQavzNOPDU/Mczc0Tssw4N5A6vZwn7JnZMOfpUXkdDdpJgOKPRPleeP+8rNei28L8SvFg
+	 1lZ1yPWImJ0KzCDB6KQolhqlf3031e1mV8toETEW4rB78JvIDjSSlUqDdZoDdkE5LC2gJ
+	 VlhQ5V1M5zYIh3ftZpbXUlOGZi56Q2lsRVhZcEQ2hlfQ6ImRdbNPzDpfezyo1caY1ktpS
+	 o7cACh4DG+/VCFGe3il3jwSrDgBQgBCpAGBbQfP373efqT9LoRpem8YNNNm3J3f2XCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DibP+z/w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DAF606A31D;
+	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DibP+z/w
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797347904;
+	b=l6ia8F5lQzMx4htbyw4mgA6qjN0UrwhkWqqocDFTadinJWV7nblaIt1WT2c+draRVkZH
+	 jwx5VxK6mFBlx5eyLBIXKZ8ixcB+MhQOD/JfIZCpzeal3OLcBDL0xeaMWInfESOFGsYts
+	 QFj9nH6qLZqKUg4O7SCAPL6vRTHJlYsTjpGlMOxMfNpcENPiwiDqCGZjaNjNzEKKzzo3t
+	 l+8VHBVA9MY7yqfJuyU2TIkMXHUgBqquPKk2Lk1JIy1MwgMM8URK/c9iOuumjLogWewHd
+	 ENatdOp+uEehw4D62IbDSz6e1gr8syeG/YwmU8YWRxUn1rRbbOyu2Cw3nC659X+IvZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797347904;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	b=Rmp8cVMiyXtYxny8Ggwt4IlO/Bl9Az25KmaeBm9kLJ2v3BpTU6J8ywu/DczTRVZWlchn
+	 mT47LlZVZKm5X6U6qV0ku0pHe0RU26X3U4s+azwodg2vCZ3/cOHxatv2cGNUGO8uw3FIr
+	 skOBWxXB1t71VkThQQnMAUQ9U5NnMP5AcOTD3p1Dxj6JkS2C9g8gdUukn5sSIKf9Xb0cF
+	 pYTXgIbnOw39/Ya6nkhuAva8FMhI0lfYkVTC85VnK3LiGFL0/kKeJbSZ6t1qBKLjwrnEB
+	 zGtA11eSrLIislNXmOV0YvgB51ybhDeZ9P/+qmCdtglZkBo1rNC3uIHLzDOL7BfKdOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AE7606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AE7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tj3iKQz7
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso8286555e9.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 07:17:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797347846; x=1797952646; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k4bn8yNMjhLt6mGRcTRFW3aG/EbExlgGo4C5Fvf2E+w=;
-        b=tj3iKQz77Rjr/iGPtH72VAi3MaHciGLhlkhkvVgwBM3j/xky1ec48ta90cKE51v4pK
-         citrynSQ3Gwjbiw6KTbSl90AQsHlL2BikRfVVnyF0roLkY2cSYihDQ6Czr2V9ZUIlAaq
-         CUmlq/qFsrMH6U8+NpVpgkgbEFQxjpTQZo/tQhD+IMzxGm99sbrVqbhvHtHKhMkQ1Gbg
-         ep5qks7ioAgCSON8uQp8Diu/vkuvtLAfzG5GDYf6a041YDK5OaJcQUVMr+c5K4ikhnFr
-         kn4fw3duvLq0yD75m9z2rFApDZHmhScFWMBF8obiXhCnM5nAMVBXrAEsebcQJ7bUcuI8
-         Ci9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347846; x=1797952646;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k4bn8yNMjhLt6mGRcTRFW3aG/EbExlgGo4C5Fvf2E+w=;
-        b=Vm5kgO3QKZ7MADx+3QLJoEAvNnBCoNxmZCeIHaE8Rvf6a1hjPlPSmlS7zc7pE1A5P6
-         iuqmov4pjimfjHhbDk44C4tOhQH/Bxn807uiQZMs3cO+Ufqkh5+fPn+noIkNNbmb6D5/
-         Priz0z2axNPkbHQke5vC8MCjBtBqc5lRUItHbGNnCl176ZLwzb34BAQqAwARnumvMHA4
-         ZSq28tDnZfFSkClJQ+q/zEOUzCOBKBK1psN0iRc4SSOtv77ZmLtlpmZgJ1ZGKigIVtS4
-         M4qj7lJwQRgt4V9ladvd4jP2d7gRiJl6jZE8jsgxq0JOCGr2dkvjU/8IvYdBDSbznwlI
-         W51A==
-X-Forwarded-Encrypted: i=1; AL+hErGOxnofIVHdH+UYtPrAhh5BUh5Bht07apyGa0SCKxbeu4H7u7bXHgWjhFn7J0UtCg1QvPAjnu0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgFoe1Fwd2A5fajANrgTqeb/T/BpdL1AGGY0d3kcPBl+dqe5f+
-	yWXUYu853eT/1XDaEuUf/woI7yadjabTavqQO3em5JIkWe9YGGAJBA8+
-X-Gm-Gg: AZFdTZfuTOH6Ns8Fy5g+yU2Q9sHzkS3DgCA8KTff+hSfVFaRbe7QiGhm55nzD8/EtW1
-	HERKDiX2iSbWkpCVAORQxb1bF3JPDlmsYI6uThYxh5pS3OIBVN45gblR2CP0jOBLyI4CjrBdUvR
-	+mbvlWFiIv6kPYLqr9FHkVel8KMbaMc6Ezt8sJMgSm6DxgR8DmKZ6pWol3cL3hjU21s7wwTQyy3
-	Y+h9KlJIcFU3ouE9/p/r4gunJUBxxb6s4l0mplwL1/rAeN8WQLAO8IJY5IbK/Ss9kAiOzC8PbGE
-	Ukmylngcxc3rCi+Xj03ZCmHLd259tbhWZS6BJ624Yfq29lj+kLyc7oLfF+DIia/SPGXewDDNry/
-	CAIh9vkAjz7gHgs6x0ib5nD7z6Ar1pD2U01Dj9SIjNH9RLYriNuobcD7SG9Hl+wQ1+kwKfFP7o8
-	RS62U8Ls8ptKKwNZwHWSLXCgTjNyKOYKOBdUW2OwzvsM76xtVFrnkjuctL7AQ4+2n7lmvFFUhNU
-	lPjFod7Lp7BgCudkVXjPiz0K/YXBoFMfkBLDm8GkNY8Sc3Iumr8m/OJTeYdaOesimIAnm7UbD5x
-	XuM5w8uDj2yeM5jUUIdYCMr9N99f4VRJcZyT+eWpcVlVmjSP2UTHweuy
-X-Received: by 2002:a05:600c:3e17:b0:4bc:316f:8cb4 with SMTP id 5b1f17b1804b1-4bd8c4fbc79mr44673645e9.30.1797347845637;
-        Tue, 15 Dec 2026 07:17:25 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm4624770f8f.10.2026.12.15.07.17.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:17:25 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v4 0/4] i2c: imx: fixes for a DMA write that is not acknowledged
-Date: Tue, 15 Dec 2026 16:17:23 +0100
-Message-ID: <20261215151724.2641702-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <ayCKnCdU0C2ftGDB@zenone.zhora.eu>
-References: <20261208181036.1795541-1-mehmet.fide@gmail.com> <ayCKnCdU0C2ftGDB@zenone.zhora.eu>
+	by smtp.kernel.org (Postfix) with ESMTPS id B6CDA1F01564;
+	Tue, 15 Dec 2026 15:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347904;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DibP+z/wyEVGF2iuiJSKadolL+pQ3/t4w2oX2th5GL1jbb/1zsqGiPZkRH8L08Mwp
+	 jJ3dDLosr2EEBULb4vhmWfOIeqfooZjYATTDqvrdB98RmhlfEZDvpGEKGL4daxVt++
+	 2B8M/5M/al9xstbONt1EFhzIQQH3ZG6wT+MfE7KmrKrSBkQl8pJQh5WQ+pWUxWUno1
+	 WY2+tVQeLNGNzY8GfZ0Jyaq8YDt+6KH1QbkAUJQ/tj8i3wT1pQJYqNDuxyIs9xNRHl
+	 +HROXZ3F5QWV7zXb5S25Up3AONv5zdL28wwlF2HxmimMoys2Sz/jXdMAcO4Wq9290Z
+	 wG47J2uTl6Cgg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 45225541F3;
+	Tue, 15 Dec 2026 15:18:23 +0000 (UTC)
+From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
+Date: Tue, 15 Dec 2026 16:18:02 +0100
+Subject: [PATCH v11 01/15] can: peak_usb: fix use-after-free on PCAN-USB
+ disconnect
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,13 +83,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-canfd_check_channel_idx-v11-1-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
+ Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tristan Madani <tristmd@gmail.com>, 
+ Tristan Madani <tristan@talencesecurity.com>, 
+ =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
+ Joas Antonio dos Santos <joasantonio108@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=2009;
+ i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
+ bh=WJc45xAjjRgoOFTZsJgsqtJ9RLysgRyeQezcXLmkRz0=;
+ b=GpL0NYNF+0b/MW1nlNdt+3RdG8CGVXt7skWoajlMa5TtAK+LkeD4eA05SPqoCfVR/mixL/rwQ
+ ZNE1HyxOdJyD32qKnoePE/Qy8wfYZe5k20OHTQw9YkIuUD/u04u8tHc
+X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
+ pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
+X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
+ with auth_id=1250
+X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
+Reply-To: s.grosjean@peak-system.fr
 
-Hi Andi,
+From: Tristan Madani <tristan@talencesecurity.com>
 
-> Sashiko's review here looks legit. Can you please check it?
+The PCAN-USB adapter uses a restart_timer for bus error recovery
+but does not define a dev_free callback.  When the device is
+unplugged, peak_usb_disconnect() frees the candev without cancelling
+the timer.  If the restart URB completion handler
+pcan_usb_restart_pending() has armed the timer and USB disconnect
+races with the timer callback, the timer fires on freed memory.
 
-Yes, it is. v5 of this patch will make i2c_imx_stop() wait for a
-pending interrupt with synchronize_irq().
+Add a pcan_usb_free() callback that calls timer_shutdown_sync() on
+the restart_timer and register it as the adapter dev_free handler so
+that peak_usb_disconnect() drains the timer before freeing the
+device.
 
-Mehmet
+Found by code review.
+
+Fixes: 46be265d3388 ("can: usb: PEAK-System Technik PCAN-USB specific part")
+Cc: stable@vger.kernel.org
+Reviewed-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+---
+ drivers/net/can/usb/peak_usb/pcan_usb.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 8fd058c32856..0926e9affa95 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -882,6 +882,13 @@ static int pcan_usb_start(struct peak_usb_device *dev)
+ 	return pcan_usb_set_ext_vcc(dev, 0);
+ }
+ 
++static void pcan_usb_free(struct peak_usb_device *dev)
++{
++	struct pcan_usb *pdev = container_of(dev, struct pcan_usb, dev);
++
++	timer_shutdown_sync(&pdev->restart_timer);
++}
++
+ static int pcan_usb_init(struct peak_usb_device *dev)
+ {
+ 	struct pcan_usb *pdev = container_of(dev, struct pcan_usb, dev);
+@@ -1051,6 +1058,7 @@ const struct peak_usb_adapter pcan_usb = {
+ 	.dev_decode_buf = pcan_usb_decode_buf,
+ 	.dev_encode_msg = pcan_usb_encode_msg,
+ 	.dev_start = pcan_usb_start,
++	.dev_free = pcan_usb_free,
+ 	.dev_restart_async = pcan_usb_restart_async,
+ 	.do_get_berr_counter = pcan_usb_get_berr_counter,
+ };
+
+-- 
+2.53.0
+
+
