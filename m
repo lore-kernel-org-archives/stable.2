@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316746;
-	b=y/iHfowdeNLGqssOzsyML338ZinychUmmuhTyPlOJ0h19/Yoi3pT+5qsZiUvQ2pisIYq
-	 TW92FMiA42Gyy5U2b9FzJinqxTKRrwe76WJXwGsytQr4yyRFrp56cX0hbv2sDCJyumgC8
-	 bxxao/xZy3RuUWh+I9EosfTZnsz/moy4IsLzUazHmfkX5qTfakBz0yqNn+tEFOyGHIQks
-	 /CGdCiWqlVsdgPyLOx28G6HquLjvEpySnfQzeYxtPiVyOrNSnrEqbuQKESoRpQUs2c2rN
-	 VVoFlq46NRqKEZ0LeqH3QsMAmoFBvYSovPjskyVwnzad0woiqPzRQuyqQdJC5LEUvBA==
+	t=1797316742;
+	b=lLeHHQ73Ebd/8d/hCG2Eb+nZhjyOzhV3I5a9YPpZyUV1PgyY5fiXP7FxAkwa1te0AMap
+	 8tZ98cl6VWdZx1lB0/0eaK38Vsh+TPQ+n46DKcO9a/EezRno6LmDt0dGE7gGXV2FS/2Hx
+	 60dPNRTf+VZSvYf+CLUaYkfIDxXBjlU98Tbw03C2RahKa0Bbct/CUcix+ayw8h1WAxP+N
+	 FRUH/wAh76wkw3h1QR5yMenYZvWMmYrmXrRak2y/2Hs635xuz+kPxXrYyLonqKLqSzs/9
+	 Bv3LOh9SGYJqLOv4EBZGNAPiPKoNywansRuXKqq9YdHY2m5pvCsmNGqctuV+zUPfNqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316742;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
-	b=VPeuuFfz1CdJhnD1HJ5aJ3hlF25vvSn+HaTS+d8+uocUmP/xGmoZJVar7asvls21rmzt
-	 1aNHHfIRnRK1Z573fziwUIbw66iU3CPbBunbEoJ9aTJ2ntu90b8pBcII0BN9HID30I6OK
-	 lHXdHFPbpsuJ62lxuzy+eJum6DkM0aKi0kJKi/+VkoLAbta1F9k1h+5GiDByeSEcdu5nf
-	 tE1MX3aOMAK7bi7W9nd3NBgxfbu/y9oiuEuqHjbjCD/87aMLNB/ZvWV+gZbxTMK2PSciB
-	 3wz1rsgsTwSNdZsw8xKOYN+eyzvfFaGobbKEKB3jAA03xhf3tmNbbN91T8qUZCRBsAg==
+	bh=ddv5BhdVpYVEEe3UVbCkosvhj686T8/+RgZRKTv7Qj0=;
+	b=OIuc7SoTtd6uVXWoAZoGvc++VARb9oNw87vgzQK6iJlfEU1DfxAKyFWT2X2WV9h3kwt3
+	 M1lXkM++H65uOFxi8ZqKpWIzFH5nar9EOUV234A6VYVAeuGKI2Ayp6W/MfkFFfiYCONr1
+	 ZnuUTABXOJr6fN5BET4rSxqQXk0aDkATUZW35oPPN8h8zL7/k2l9pjiHCE5GnyCMd18dR
+	 PKF1/Y2nsBF842ny1WKS3oh1xJZpoJZTjTzQ1yUpxhGcYswgRnfCNfLGJ6P1ftoBXjpF7
+	 iDklFXq98bGfcjTXnnG+BnTm6nX2oO9cVUZBIHbd07s+TcYg3Idpt/+rX19Eh8tb3yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBuhQAUp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39D8606A681;
-	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DAF606A31D;
+	Tue, 15 Dec 2026 06:39:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCC91F01565;
-	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBuhQAUp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D231F00936;
+	Tue, 15 Dec 2026 06:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316745;
-	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
+	s=k20260515; t=1797316741;
+	bh=ddv5BhdVpYVEEe3UVbCkosvhj686T8/+RgZRKTv7Qj0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gPjqeT7Hl+W3dtmOR8WV7XQB9q57OpI6ui82q34piUBLQ97xfACzJNbGEIFnl0d8j
-	 kq7vazWJX99XdR0R2CIv9G8Z5GKsLeWXr8/Xu9ajrTsbU/92Xkfw9jwfzADEQjvs2X
-	 DnFA9p4moen1Mn+0u+r1os4ZAG2bDYvOCqSf314jhq2H0NiNKi5JJNRAFLIKTKJuqW
-	 /tj4UKZIyrsvJu0aTNzSGCk8Q3CG7hWA/iyZJnGfTMzTc2eYOxCpvPJvIOvmfG1tJu
-	 cNsUlGphhkVas2nCSO5vF+BRfW3rnh/9JbJ3/qVTCHJY2DFUuQk3KYAdzwZFWARxAo
-	 kSYgY2S5JW+2g==
-Subject: Re: [PATCH v2 08/10] can: ucan: Validate error and RTR frame lengths
- in ucan_rx_can_msg()
+	b=NBuhQAUpnRUCmnykSEDiIltgXMyZkHntiYkfdO8P1KKlSidjGy/fBxAlGO+68e5Pu
+	 5HIcY+oRnRTEbeTgT5X1HGyPBGT4XUOUq6JWwSQsGFDIYVCkPraZqtS8oMHrZ7Jisk
+	 Tl4SmbOojxvGJuUAFhwCXKMbpMA/VpeG/wdEhf74zEL+S0GLnMkkik4NgmwxbmDfHt
+	 PSTENsBlOzETakKQclRI3Cl6OBInj/rCQ8Kk/mY0jpOEqVG5qhJVKNPpwKUIY9gofP
+	 KnAITkyKxqk4Hxz760qoXcchhxGHjJmLRNNEyFrOJCleOeqVGvhtB7ugtm3lUQHqT2
+	 aa1uRF016xHDA==
+Subject: Re: [PATCH v2 02/10] can: can327: Validate DLC and skip payload copy
+ on RTR frames
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 15 Dec 2026 06:39:04 +0000
-Message-ID: <179731674469.3133.8201625167847430394@kernel.org>
-In-Reply-To: <20261213172231.3533738-9-lee@kernel.org>
-References: <20261213172231.3533738-9-lee@kernel.org>
-X-sashiko-severity: Medium
+Date: Tue, 15 Dec 2026 06:39:00 +0000
+Message-ID: <179731674081.3133.10567573761197924096@kernel.org>
+In-Reply-To: <20261213172231.3533738-3-lee@kernel.org>
+References: <20261213172231.3533738-3-lee@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,97 +65,65 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new error-frame length check in ucan_rx_can_msg()
-  (drivers/net/can/usb/ucan.c:588-593) drops more frames than the out-…
+- [Low] The commit message for "can: can327: Validate DLC and skip
+  payload copy on RTR frames" understates the bug.
 
 --
 
-can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+can: can327: Validate DLC and skip payload copy on RTR frames
 
-This patch adds length checks to ucan_rx_can_msg(). Error frames must now
-carry at least CAN_ERR_DLC payload bytes, and RTR frames must carry the dlc
-byte before it is read. Error frames also always get cf->len set to
-CAN_ERR_DLC.
+This patch changes can327_parse_frame() to reject a DLC character that
+hex_to_bin() cannot decode, and to clamp the DLC with can_cc_dlc2len().
+It also skips the payload copy for RTR frames, so frame->data[] can no
+longer be overrun.
 
-Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
+Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
 
-> diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
-> index a50e2e7e48a91..79d283e953f83 100644
-> --- a/drivers/net/can/usb/ucan.c
-> +++ b/drivers/net/can/usb/ucan.c
-> @@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
->  	/* handle error frames */
->  	canid = le32_to_cpu(m->msg.can_msg.id);
->  	if (canid & CAN_ERR_FLAG) {
-> -		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
-> +		bool busstate_changed;
-> +
-> +		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
-> +		    CAN_ERR_DLC) {
-> +			netdev_warn(up->netdev,
-> +				    "invalid error frame len: %d\n", len);
-> +			return;
-> +		}
-> +
-> +		busstate_changed = ucan_handle_error_frame(up, m, canid);
+> In can327_parse_frame(), elm->rxbuf[datastart - 2] may be a space
+> character (causing hex_to_bin() to return -1, which wraps to 255 in
+> u8 frame->len) or a hex digit above 8.  Because RTR frames bypass the
+> subsequent line-length check, the payload loop then writes up to 255
+> bytes into the 8-byte frame->data array, overflowing the skb.
 
-[Severity: Medium]
-Is this check stricter than the out-of-bounds fix needs? It returns
-before ucan_handle_error_frame() runs. An error frame with m->len between
-8 and 15 now loses its state handling, not just its payload copy.
+[Severity: Low]
+Does this description cover all of the overflow? It reads as though only
+RTR frames could overrun frame->data[]. Before this patch, non-RTR frames
+could overrun it as well.
 
-Only two branches in ucan_handle_error_frame() read the payload:
+Non-RTR frames get only one length check in can327_parse_frame():
 
-	if (canid & CAN_ERR_CRTL) {
-		u8 d1 = m->msg.can_msg.data[1];
-	...
-	if (canid & CAN_ERR_PROT) {
-		u8 d2 = m->msg.can_msg.data[2];
+drivers/net/can/can327.c:can327_parse_frame() {
+    ...
+	if (!(frame->can_id & CAN_RTR_FLAG) &&
+	    (hexlen < frame->len * 3 + datastart)) {
+    ...
+}
 
-The CAN_ERR_LOSTARB, CAN_ERR_BUSERROR, CAN_ERR_ACK and CAN_ERR_BUSOFF
-handling uses only canid. The existing len check already covers canid:
+can327_parse_rxbuf() treats a line as garbage only when
+len == CAN327_SIZE_RXBUF (1024). A single line can therefore be up to
+1023 characters long and still reach can327_parse_frame().
 
-	if (canid & CAN_ERR_BUSOFF)
-		new_state = CAN_STATE_BUS_OFF;
+With a DLC nibble of 'F', a non-RTR line of 15 * 3 + 6 = 51 hex and space
+characters passes this check. The payload loop then writes 15 bytes into
+the 8-byte frame->data[].
 
-Before this patch, a short error frame without CRTL, PROT or RTR set was
-handled safely. The state change happened, and cf->len came from
-can_cc_dlc2len(len - 8), so the memcpy() into cf->data stayed in bounds.
+When the DLC position holds a space, frame->len becomes 255. A non-RTR
+line of 255 * 3 + 6 = 771 characters fits in rxbuf and passes the same
+check. The loop then writes 255 bytes into frame->data[].
 
-With this patch, a short bus-off error frame only produces a
-netdev_warn(). can_bus_off() is never called, so restart handling does
-not run. The bus_off, arbitration_lost, bus_error and tx_errors counters
-are not updated either.
+The new i < 0 reject and the can_cc_dlc2len() clamp already fix both
+non-RTR cases, so the code looks complete. The open question is the
+wording.
 
-The UCAN protocol documentation says errors are encoded as CAN error
-frames, but it does not give a required m->len for them. The previous
-code treated the error frame length as variable. It is not clear whether
-real firmware ever sends shorter error frames.
-
-Would a narrower check close the same out-of-bounds read? For example,
-require len >= 10 only when CAN_ERR_CRTL is set, len >= 11 only when
-CAN_ERR_PROT is set, and a minimum length when CAN_RTR_FLAG is set on an
-error frame. Then copy min(len - 8, CAN_ERR_DLC) bytes into the already
-zeroed cf->data.
-
-If the stricter check is intended, could the commit message say that
-state handling for shorter error frames is dropped too? Right now it
-only says:
-
-  "Check that error frames carry at least CAN_ERR_DLC payload bytes"
-
-[ ... ]
+Could the commit message say that non-RTR data frames were affected too?
+Stable and CVE triage may rely on this description to judge which frames
+were exposed.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213172231.3533738-1-lee%40kernel.org
