@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346523;
-	b=lYJX+dHXhtFLCz4S0FuINLnZv+oDFNjUB13CFLfsazJ0c+g5didVw3SVXD98SkPdqg9t
-	 2v6YImeA7XtpEmNWdJRzqPbwXZEIgbMG5jzbJGIO0nri6acq7PiEtBwXOml/yRC/Gu9Pp
-	 1u87M1093Ojd1WzIaeBR3kw/7X67putRPBv8dZxIz27xGTKNzfbgLqpSi6BfmACywQzM+
-	 bbshmb9vwDBlNjeyo2DfQthPgDNEY6oSHJs6K/RqwcGnurlhzvc0NdxO6OzCgk199m53v
-	 sxFD8UyFX3XlBolFhEWHM6gffHS9KIL7Bk6cd2ykLDn4laaEJvSxR+CrfZgYp4z5bKw==
+	t=1797346530;
+	b=juUCcPl+69wqSS7gQZY1vc4rdY/1J3Iq3xOXEoJfMWjVg5nJCxLUxHaSS9IipGKa3WEX
+	 mMjWLob28PdQLAJOJN5BYLoz3+auB/7sOliAMIrz0QASfkE1YU59nS8moDkjlzz6SNHxU
+	 ZI0bgn71J0dHqedcavOT53PfiUOP0wB6x3JLmFVSIR4zE1Q4S+76EaWzzfRg3mC0tV3Ma
+	 iWxSLhYNYTHPSaMNx1SwFNnxDmt03uzvlo+l8dVBWBPKjXZfF5IgMHmMVpLttH4BHkCUW
+	 YlqztUeKqMDgwFRFDrO6C6yrRuq5zEy5rJtEfqCHIG9bx2D8uqWPItFkHeYYw0Bjjdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346523;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346530;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -24,74 +24,81 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tPDWzQ+3Knvc27OrXeKDkIaxgpuNqClJh1OpL0fgt8M=;
-	b=W1tu2nogYv+TVnig4Ta7i5oaz3WlYjU+k7TB23ku2pBjgmtiizJUTifvRNBTk8XqbJ+O
-	 XUA1q7lJFZ2kJ9ObzaAaLuhE6NiMmpJF2apI2V2mpKJUPbhJooBX4paLhJDbyU46ur20w
-	 xAes33Uy+1NaJbNWmyTfeB4+dhPIeQYrgt2LYCcI0UbCKo80Ec8Zd+IGoSYgNJziRswt/
-	 OzAn6QaveXmCw7tkcblZqaJBDK50ct+6qkftUjif280Rt0Gw2iCTTNGQL4dJE5tKjIh/5
-	 Xl2DbwoTIyuxG7LHOkQSbNCPrJN5zw9YT2DHzRHx9YKPIRKA/egaErY8I1tAkABlz0A==
+	bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
+	b=wNG9SmU8SZfH8a8Zqi9QBk9pe4mFuOw1spUGg4+7EwTMP8gkmfiL+1TkooYbqIK0sVO6
+	 NRODxyxmlp7XtJ3NkReey9arn5p0LH/43F3RXj81yl0cAbuc5Mh9+w2fKfvp3GBPnnqws
+	 fMeA/MYt/Iv9CwaSKd7E0MXyC9rQ3W3K+nH0ivLYYQhVI0IZdNGz2PYfY3bvJ5zyUidkQ
+	 NIDqpVgD6W4f4pA2xhdv/+f8KsnN5tOGDS3r0pVgOdG1u6uhwQy1baIPxmAvd6Rq+7cu1
+	 tN0bEFdZvz43AS9RzSs4HZuNz9pIg4GYl3NwB+cJxhNSyQxCsRivAhgDH+IAqpF3teQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tMLhcmhx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.63
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013063.outbound.protection.outlook.com [40.107.162.63])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2bMa8BfC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.47
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012047.outbound.protection.outlook.com [40.107.200.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F41D3606A31D;
-	Tue, 15 Dec 2026 14:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F41D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FBF606A33C;
+	Tue, 15 Dec 2026 14:55:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FBF606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tMLhcmhx
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2bMa8BfC
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PuDbdei6yZLx9G3SyDKu4wMYZ07H6eNRwPUzH3V7EEFL7/MmaF6n7tHuHV3FataZUFR3hs2ISd45a8b3o9Atp24SHhTdWrFc/RSE3EZVDgsCWDs8xBxIPki5/qvZVYikkBq7UrSfBJlhbd/+5KXaaPqi84HHaJWNr7IHx26VxI6P4ceU7Y5yzFkYkyz0YIYCz2BRVZRbNvxR/LQjjoOow0NaZXdjlTUltYFW1VX/Yxnm3GFRWj/L4LAw7ZPHl1IZ7Q8JXMCFyTCD5tOItDOvZx7ONo8bkHeRqPkYFfQ3YiRg10VWnDxPpZv6MdmQLvytIhrPLsCUzMoQ5Wf9jQpC+g==
+ b=H0ZijAfLr7nRyu90s5s7ZpOEqA6kZ6Lnu2Nb/++/d6Y34oKABA5a5RS2h1mYh6t+7QBw0Q67gJrLMlOrP6q5ZY75s3bNbu5rOBdxH0RouHrENxf0dMERDuLpuGOlDuani0Fs1i3I4OlHLvKX6vBj4KCMTimnWzlGa2I+vDH3zH9V0hF5umFJqi7cJs/3/OWnO89i2Vbsxc5zEpNXpeDKtDC3Gg7Z9Tv9tKmLykPyPsSHD14bB96csnPGXneNRjqTofmNw2mMezDq/TGz4s0j9PIN2diVYKUVA3w6x6INJgoSAYXIHd7kvJe/sF+U/9Ad9EBxy3Slcsrucs7FnR9zUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tPDWzQ+3Knvc27OrXeKDkIaxgpuNqClJh1OpL0fgt8M=;
- b=mSSvo4igXCgxRN4ZljTjeMGv09gXiXpvlZWQb9R2CZmFzqVFKYIW+cXfPnJcu0Lvxb26rJv83S13h8ScPRLjWMQ4YdCW1bUYd1fMAR2qrqKUXSQZlYPDYK7kz1EGTnVW7mSD9feDnvNyZT2ky+YL2M0sffZ4aDL8VxZEwCm9KGnyOGMCmmhceYVdihPoGNq/G9SBD6eDQqyJwvMIXApVvvsTWbnx74iyLSJSNpCfwRhFDJ2E4dgfpedz+AbthlCNgZnixUQdnhRPtSJSZv9Cn9r+CrX9VDTRPCNGoZgePr1xJxiNaCkvKTYCdGdqHuK7j/7w5oRZ6MaNsECblRRadQ==
+ bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
+ b=CfEIfEUxRilOxEavVIrA0gRPvwDEHU7KTmM+nt0wxyCbUCwuKL6/Hy3DTUFGDTmh/ICam1Kx878v6gYU+508xZ8wL5JLuU5iCgmKhKOVC/oi2UPALMZgvhGGP7FdfJt7fpTiYPopGF1Waqq9w9Aggct4DmWmWoqMR0CFsmfgUfeYIhl3px/+vchS6N8DlSXFb/kdJdgzMDzJc0xBCaLk2qv9wruZNn7MPBn8f1cvZOQ3bTpMvV+1byvTA0yeZwSEhPFO0mdgr8qCUJl6a+1CG21Ppiuju7hOe9gqBinzddJ8+JXYOQk+DEoLH/xejgL3WJTDQmkiQPJzaI5cB/VOFQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tPDWzQ+3Knvc27OrXeKDkIaxgpuNqClJh1OpL0fgt8M=;
- b=tMLhcmhx0SDfXCYPql2Kwa9789m48Os6bueYiYaOOlvvzMvvoBvEHlDbV1uG/kECvWnapWfsdi7Eh5DeSVNPJyJ43CPu6imNYwTUVp820odoMxS28lsxCf7rRuhYW08v3A2WE34mGfrjJjSOAR5GZfsUinPfNucvw1DsQ/chldYqHc/H0n56sZlWW2Bs58urlkiVlIM4N6fvIqIBTs/KTTulMsn2Jz4rXVvW6RRjZ/aPQT+OIbhTQ6/nLnHY2PA4YFdoiNhaRBLE+Mr1suKdE0KigpFtLgZ+k5tEa8ysTm+onESpRv9K7f1k1A5Y+mM2DINX9JvfwG97jOw82MkKjA==
+ bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
+ b=2bMa8BfC3R7Qxu1rEqTamaDzqBWnkYAyHJxw0aTHAVy9eRApPhDkUmVQF76xHfkdobf4fH/zHtPr0fwTKYjQFRANGV7BQjY81RfSvDWZstQPd7c4drGeATqpr/OsNJC/sWUh/Lp+uM/mSc+/tvqCNwKS+kTMXydmAxsuM1RRw8o=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DB8PR04MB7129.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 14:55:19 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 14:55:19 +0000
-Date: Tue, 15 Dec 2026 08:55:08 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
-	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
-	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] watchdog: imx2_wdt: Request the pretimeout IRQ
- after setting driver data
-Message-ID: <ayFUzF9AOwuGcjmI@SMW015318>
-References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
- <20261215125024.2253228-3-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215125024.2253228-3-stefan.ghetu@nxp.com>
-X-ClientProxiedBy: PH2PEPF00003848.namprd17.prod.outlook.com
- (2603:10b6:518:1::65) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by PH0PR12MB999087.namprd12.prod.outlook.com (2603:10b6:510:38f::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 14:55:24 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
+ 14:55:24 +0000
+Message-ID: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
+Date: Tue, 15 Dec 2026 15:55:16 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
+To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
+ <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
+ Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+ Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215142008.23424-1-dingf3ng@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261215142008.23424-1-dingf3ng@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0263.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e8::10) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,120 +108,327 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB8PR04MB7129:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: fada4361-c724-4744-aa14-d9f54c962008
-request-id: 801ba045-3f77-4e86-af4f-08df5abb6fcb
-X-MS-Office365-Filtering-Correlation-Id: 801ba045-3f77-4e86-af4f-08df5abb6fcb
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB999087:EE_
+X-MS-Office365-Filtering-Correlation-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|23010399003|366016|7416014|376014|56012099006|4143699003|11063799006|3023799007|22082099003|18002099003|261021123027099003|261026121527099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|11063799006|5023799004|6133799003|261009223027099003|13003099007|18002099003|22082099003|261102130727099003|56012099006|261022075727099003|261026140227099003|261028144727099003|261102123227099003|261026121527099003|261022115727099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|261022113327099003|261026130827099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	gz2CL1UmHclpu0LZyNnc2OcLOIHbaOOFFbVLZYermBvdHjpb4oYL6ge9T1Lg3WGcRUdDjI0CJ7KDqDbhnXF4hqNi/dRKq/plsSE9YZWM5+oap1N5rcnbaf5Y7m/seohGG1QeyRqxtzdw9FrQR9eo4tOXV7c/j7wADDGOFjSaDhdoyxoPDfyydBqDzX3Uj/Wn03PEj+gF7g6Y88HvFXki7YMa3aHwKXBi97Ne+QvO2kq1iqXmuI0wilQjNWWmX0ltOiUF4x+Ps5lshcYnJA3LqWFCbJLuSsKBDFXp8UYIsdLfMJX5sh5ookgc8guH2Lbi27pes6MYgm+6d5qb/TSPrUZ0lanAKunQvANb/CFOeWZw4Ib2JDcleuGuEMz1X9whmjeOMBaRLRAj+XoG63XNnm4hAgP4TiVIqmu8TLxpwKTaFQXzSFpdH+iAmRQVzDk69q6FGD8m/pvAlGL4HlTQv9dfiWYUBVqZaBGiltCmQVRk4+bg4jWYB6c9A+pQqI1AbPx4XwaVh6MzPPg2N8R12kg2+kvic77zjtWwSbBqA9EN514pykuNK2+k1N+AxEwR+AT9zJqYQ8isXubMoB1ygbEZGRilCdq3THi2AkpTCz6zIw7eJ0XIagslaaE1G1Evrdi6gZIgKGjPGP93vYflXlBKBiKy1W6IAu3wo6PnxOM=
+	3FSAQiKugBgbF4gup/tfRw14oGXLRPeQIm4LyS1vmGHKZTf+AtS3iPY010NmO+TnQlZe7xEFEypZ3q3aQj7V9wSIRQmjcBJoGlIXhXo0MBdeKoF68kxBNeNpx2uwf/tYPQcIwGtt/JDPdBMJ8O/1p3PRdngBq3OLfE0MV6twubYD/7VluNPKfqrXs+EinKAvhi4YW/j1wwl34Bl0JZCENF/mCZ6Tje/947bhtb8dBaIpOdkfXUz3whkzujFw92AmDLcNn11gcUDcIyaquAuA7ZdCsPpSd5Xyo3q7uwcFjOVQN8sGGjlSc04/4d/7ICN5eenfclv4UJjAT/TgdM0V7OSbBU2tRw3Lj/o2dv4pZ4dDukoVtRUk+CgHhuv6oUvLjosH2AlLbmRwYeaomU5OrBHWFqjqkNTx+F2eBTj4/bIiFHtWO6U5N5bLQigMVhrArqwSkmz1sKYhEefoKdkV9SWbigXGiNpQjH4vd8XcqQFZQYc1F7nbL9vQXFtW4ChWDeGFzStrdKW6ia4kUYxJ05OfqjfzMqyFmDCHGQvnBGzqsSk2/HbLFRgB9BIOY0Dnakl767k33JUNp6mY25b3sggvksrC8ARFeKwSf5flGSM=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(366016)(7416014)(376014)(56012099006)(4143699003)(11063799006)(3023799007)(22082099003)(18002099003)(261021123027099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(13003099007)(18002099003)(22082099003)(261102130727099003)(56012099006)(261022075727099003)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(261022113327099003)(261026130827099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Ac8UUIQEJ2DiBUYG7wub6Rq+4/uYCkxluziJXPippng2cmixpUUsE9PV/vl/?=
- =?us-ascii?Q?ty33JPslFjYd2L/Z601gPWQuZj4+U9+oG4ZouP1dbt0Ue2kX+tQm+WKgDN9o?=
- =?us-ascii?Q?As/LTnYGkP5VV9sSkR9ThduaWw6Cq7eu2DtJGYKdtlOd3/lSs4nO23IT8VEp?=
- =?us-ascii?Q?bKdOX8m0aSjY63NWsRV/f8cFHCpbjEsJuvhtCDt1Q+FEC1RNDgnmHqJlH/lI?=
- =?us-ascii?Q?KtyxIhvH51yrAEDnS0h9Bl9I1Yn/Kv1mbacoB3NwDbAVutK5bsoCK799Lz85?=
- =?us-ascii?Q?5eBmgXs9o4iIc6vH2Cum7a8HLJVpzlklLbntPqcnVMFD6Bcw+yLzjp3rKmL3?=
- =?us-ascii?Q?qRW52YQhqyOgOW4OQRksm2l+/sRXLjm2BTuUMzOMVwk8ANssN0E8zDw0/sF0?=
- =?us-ascii?Q?JrMogMJjB6OJZxIuqecSMnw7WQx/4/dUbK0wGSS0CmaIMH8kuwxyJjRjWQQP?=
- =?us-ascii?Q?U2PEDihje9UcbUZByKDL/oe2tm70UElibrYVYsdpw32oydPhh9VUY8tCt3Oc?=
- =?us-ascii?Q?u0aYvcEOGGe1LkaQ0RCFEhePhGPGz0BlCoyGNFNnyvBR2GY5HBFMXw1WCJgh?=
- =?us-ascii?Q?Z/y+1+XY8uWLh4hBhrhFkAQ+nJBo/mtqV0/peYEXFtEt5hqFGG05wDoAVa9Q?=
- =?us-ascii?Q?gnh9hEIa2VvWlmn4boM1x2eiMedUPhf7Wcx5GJ06ygswQYFQIGosq7+Qlu6X?=
- =?us-ascii?Q?HMVLmKIxrFXiQabUa5ao3AdVfLx3JQT7s1KF4FGerBYF6nVugum5Kta0W6/9?=
- =?us-ascii?Q?JU+rRO5wFWuoSd/A1viY/RTEF1lDCxWTDVA9iJCQcvAUfcRn6LmuPDOz+Zgn?=
- =?us-ascii?Q?DssEe5f6RxFdXSMZ0uIdLIhAmzBAITTLJnYwqUJgcuu3A+ooXogztYN4HtM9?=
- =?us-ascii?Q?8iIxQCLJSUriR7KSEMoasfO/SCQGG9xJ2qGtOzRAnHGbmYpUu4hjMLzCRECZ?=
- =?us-ascii?Q?OunaGGnVZABIFkQrNzV8VLlnOQtO6qJC2JgaAe/Z6OxpWoBKadFYodbDuOZI?=
- =?us-ascii?Q?UjRHBKcz06iCypMS7loiXwufpAgzEMDuHH4cZTJof63fxf8E+G0F1GQvlICm?=
- =?us-ascii?Q?l/Al3dNh6aV0Hr6gfrQ22IpID+2QOIQz2DAGAvmnFSd3SfNjMDYWyHJrAuqv?=
- =?us-ascii?Q?srDPng1kBgkd3y+kQK94IEGAh6OuBzmYMEn8l5c/QR0Eer/KOAp0zuudao3X?=
- =?us-ascii?Q?TWYXrteJsBVZXL/UjdLio+2QYHRfUfTcQICxcvlICTD0l2snXxs9JVpK5/nK?=
- =?us-ascii?Q?MvhWtdryjRPtAuHAa+o5GQvKt52JBHRUMhfcJv7zTuePbD9U39IeEcGCVc7t?=
- =?us-ascii?Q?3RC2tgyFzvX7rZDVEj9IZZKQX7CrR/O7UKPQTqAaAmDVgXeqtT3ks7nDSiOC?=
- =?us-ascii?Q?Zu+b6DyliXESvvT/etyOY6N0P0Zkw3oElM5lsf3rNRDnOltvme5mRGudmySX?=
- =?us-ascii?Q?KbcyitEAs2z9sG7Hsdl1vDIqKv2C1FFNK6md7kTQm/2zMqQgRr5Fs56YfVjQ?=
- =?us-ascii?Q?p89Ka+e/2yQstUEX6JSj1Q147mekNJa0hnpruoflMoU1LxFn/TEspvWKjiCN?=
- =?us-ascii?Q?/9VIi7PNgKtQTZ61smCXGOu7p7RYHc7DqlgIK9VW/IR1RkdQ+OTAlrNdv46J?=
- =?us-ascii?Q?h/tJAuWkjjLIVNKZPl98LC90P8mYRIr2yOK5kiGQxI/BpsUdCbHxWIS9pVe/?=
- =?us-ascii?Q?/Gimv44nFI22VrqtdjcjzxWsGBcvNmiWp3QthxheRTbrrdR+OBKonK5uSvBM?=
- =?us-ascii?Q?WUyC+Lp7twHRIfNvIU8VKbPNqtta0srOdJ69y2PUc+Q4IC9Iskj8?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 801ba045-3f77-4e86-af4f-08df5abb6fcb
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+	=?utf-8?B?TCtnUEdpZldFM0ZHS2g1bFpzcHgrUDFEakRJaWkrQ0hYZEhuVFBOUXdNVnBI?=
+ =?utf-8?B?c0tGRU8xTFM1MzkwN2d3V0NFanZqNVNYK0s2ay83S1JveGtSTkgvc0o3QTdJ?=
+ =?utf-8?B?RFpCc2piUG9hWFNtUFQxQnBzaWNuLzhtdVFLM3dlaTlTUlQyc1RVUE5pTlNk?=
+ =?utf-8?B?d1JVZEpodlBOa29oWEtXL1FCUHZlU2QzWkh5L0hGSWJ6Z3R6NG0xTHFwQ1hV?=
+ =?utf-8?B?RG8wMThtYitxM1JLQXZ2UG1wOHg4bGVGOEZvd0FFM2Z1VkZuTi8xTk9BdzRn?=
+ =?utf-8?B?eENVeUs0MzlMeXc4ZVQ2MzRUWEJ0TjlVSlZ1TUNEZEV0WTJJdjAyQkRxL0NT?=
+ =?utf-8?B?ZEFKUENMc0hrTzJmd2xTOW5hMGg1M1J5Y1p4dUxmVkVpNFBVTXpRYk5ITkVq?=
+ =?utf-8?B?dWFrSUFQZzNBbW1Ma2IzRHVHSjZVZFJqblFQZXNwb0syZzdibnlzcUc3Y1cy?=
+ =?utf-8?B?Tms5ZituUlNUTWpZeGNVSld1eTlHZXFoczhueS9md2FMUG1BclNjU0JWN0Jm?=
+ =?utf-8?B?M0c0czlqeTFGY0dNUUpVclRacDFKczhjSjhweHJCZERpeEVtcjV0TmIwZTRo?=
+ =?utf-8?B?ZjYraVNWcDhZRXgzbTQxNGJIb1FtVmNnamtURnNOZm5mTERHbzZxUTB2TWRn?=
+ =?utf-8?B?b0w4SHdnbHlucS9QT3lSZFBnRE5wVzNEV1paOURqc0pHbFZvRHRCUzJyRHpP?=
+ =?utf-8?B?YUJSTFhwRFhIendpc08rTXNxdnpXSk1vTmdMWllpN2xPVjlFdFJjbkw5YnE4?=
+ =?utf-8?B?U2hDcEo1eGUzVVowRWpSc2FPSXJLOTlKM2ZYSUs3enpWeVBBVmlJN2NOZ3By?=
+ =?utf-8?B?ajNmN3pWUlZNVmd5SjdTM0VMTi9jb3ZUY3Z2UmczK25Vb1Z6MVJ4bW9UelFh?=
+ =?utf-8?B?Mk9UUm1PbjM1WDB1TzM0cndScDNZcndDb3dwQ2hpRXhDcmt0UWEzdjhOeGRw?=
+ =?utf-8?B?ZElaUEtLYVBETEZHOFZOY1lWd2JmbkV3ektkRVc5cm80WlArMWdsSS9BNDRW?=
+ =?utf-8?B?bnh4amRkSUJWb09FVC82dVVEb29aVjJXSkNCb0RQelUwS2NXcG5ZS1JrWnc4?=
+ =?utf-8?B?Mi9EbUp2eGpUdE9uNHJyUlRNeU9lalVHeURCdDN2bGZhWVczQjhEUW5qZGF6?=
+ =?utf-8?B?UUc4R2ViSmZrOFdmMWJjMlErRTVyMXZpRC9Od2w1Z0h6OHNaUEExOXZQR2Ny?=
+ =?utf-8?B?TDlDSE5vMzB3SEFSUXF2STlaOG9LNXhxYWFGNHFtUE9zR2ljL1J4eWNzaVR3?=
+ =?utf-8?B?SUxPQS9ibjFFQXllRDZQdG0wRU9YOVdZZ1BteEozcTFpMlVYSVVwQzMvU2VG?=
+ =?utf-8?B?TUVUSmhFZWJlTUNpSnFEU0IyK1BjYklrQkhrR0dWenRWQWtQSURzb0tNNk5v?=
+ =?utf-8?B?ejFmWURKZ2lwbkNrL203OVprcnVYcndvODRDTVRRMnlzNUp5YytQNkZ0Uis4?=
+ =?utf-8?B?ZTVQOE83clRRSU1QMXBHVEVZMUgvQWpvb1JSbkxMWUN1eS83aGUzd0RjUHRr?=
+ =?utf-8?B?NEU5WUlCZDBlQnJrTFcxdXNtVFB5NjlCc1NIN2dpWGZzeU01dmlleEo5NGI4?=
+ =?utf-8?B?b2t5QnU1OTZIUXF2eXBZWitCcnlPOFdwa0lHUEt5SFc4UnRraUt6SWF6WUly?=
+ =?utf-8?B?S0FUSnIwdEdzL082YkdxVkxZNFVKZWp6V3FDMFJZcHlYd0Vhbko5cFJqMjVv?=
+ =?utf-8?B?azJFQ0RCcnJUbjBMVmhsVW5MMlpYd3JaRXUzbTFjZjlTc1ZSQ0ttUFpFdnlM?=
+ =?utf-8?B?RDBWK3B2cDYwYlNZN1QrQjJXSGVLUjJac1FBVGJyazAyT29KUzF2VWw2UTZv?=
+ =?utf-8?B?TzU3Vkdhb2pMU0tGb0x4UmdENWhrQUxuV05qU2RXWk04YlV6ZCtxNnh4U2Nw?=
+ =?utf-8?B?U3lVSzhVU3NKTGczV1IwWHU0OGJ3UEN6THhrNHUvU1c3RVhBV1hoSU1hNm1u?=
+ =?utf-8?B?SVRVS3p5N0NmeWg2U3BseEJEUWQ5RW02b2J3NXZYQWRMUTQyTmdWUkp3VlNq?=
+ =?utf-8?B?S0RmZThPeWl6NHN5RDVkL0ZPUXBvM1FMdWUxeGJHZktFQlViZFdpSFF1VkV2?=
+ =?utf-8?B?Z2RZcVBybWJFUHAyWkdLMExTYzEwNm5UaFpPQThjTTBUUjJ1Vml1K3oxb09O?=
+ =?utf-8?B?ek5OVDhtN0RXSkU3V3FLRmRCOHdjM1BnQVQ4blVWd1NpMTVrM2htRHpBODha?=
+ =?utf-8?B?NXVlcXhpSWJvOUE2bWloU0RGeXE3Z1djVzFIZmZ5OTFpQVBoUzQ4UHpwYnlH?=
+ =?utf-8?B?MzBvK3NTcjBQbk5rRUd4M1ZEUG9ZMzErcHA0OEFwejM2Q3NGVlROaGhMMUhr?=
+ =?utf-8?Q?3dI9GIADJcVjhxF1aE?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:19.2526
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:24.1724
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fx4/+nTVQSn80golZYUJYyjW41Z4Aj3h0J6fSM6YCuyI/h/O2J88wMD4pDBRCQHSxGbuRYtShePnzKD3oCqSFMbuj2ErmATgoNwm6BnLOQ7QnREZUf8+d4DB04mlRPjq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB7129
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3LoGw7yiCLSwdZXXXxKPgRoNM+JHyyS/FpFh4rvAiayCZkZguFdfUwnd2P3JCUpZ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999087
 
-On Tue, Dec 15, 2026 at 02:50:23PM +0200, Stefan Ghetu wrote:
-> The pretimeout interrupt is requested before the watchdog clock is
-> enabled and before watchdog_set_drvdata() is called. If the interrupt
-> is already pending when it is requested, for example because the
-> bootloader enabled the pretimeout interrupt, imx2_wdt_isr() runs with
-> a NULL driver data pointer and dereferences it.
->
-> Request the interrupt at the end of probe, once the clock is enabled
-> and the driver data is set. This also means the interrupt is freed
-> before the clock is disabled when the devres actions are released.
->
-> Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+On 12/15/26 15:20, Ding Feng wrote:
+> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+> know whether its caller is going to write to them. udmabuf does, and so does
+> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+> file is open for writing, and iommufd does not check the write seals.
+> 
+> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+> new shared writable mapping apply: the call fails with EACCES if the file is
+> not open for writing, and with EPERM if it is sealed against writing.
+
+I think we should just always assume that the pinned memory will be written.
+
+At least currently I can't see any use case for read-only pinning.
+
+Regards,
+Christian.
+
+> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
+> before the folios are pinned. After that, memfd_add_seals() sees the pins.
+> 
+> Both users now refuse a file that is open read-only. iommufd still accepts
+> one for a mapping that is only readable.
+> 
+> memfd_luo_preserve_folios() does not call memfd_pin_folios(). It takes its
+> own references to hand the contents to the next kernel, and nothing writes
+> to the file through them.
+> 
+> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
+> In that thread Jason Gunthorpe asked for the check to be in
+> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
+> 
+> The udmabuf part was found with the AI coding assistant Claude. Claude was
+> also used to write the patch and this text.
+> 
+> Fixes: fbb0de795078 ("Add udmabuf misc device")
+> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+> Reported-by: Yiming Qian <yimingqian591@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Reported-by: Keenan Dong <keenanat2000@gmail.com>
+> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
-> Changes in v3:
-> - New patch (Sashiko).
->
->  drivers/watchdog/imx2_wdt.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-> index 5edb9ef8c7cd6..1ffe693f832b6 100644
-> --- a/drivers/watchdog/imx2_wdt.c
-> +++ b/drivers/watchdog/imx2_wdt.c
-> @@ -303,12 +303,6 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
->
->  	wdev->data = of_device_get_match_data(dev);
->
-> -	ret = platform_get_irq(pdev, 0);
-> -	if (ret > 0)
-> -		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-> -				      dev_name(dev), wdog))
-> -			wdog->info = &imx2_wdt_pretimeout_info;
-> -
->  	ret = clk_prepare_enable(wdev->clk);
->  	if (ret)
->  		return ret;
-> @@ -358,6 +352,16 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
->  	 */
->  	regmap_write(wdev->regmap, IMX2_WDT_WMCR, 0);
->
-> +	/*
-> +	 * Request the pretimeout interrupt only after the clock is enabled and
-> +	 * the driver data is set, as the interrupt may already be pending.
-> +	 */
-> +	ret = platform_get_irq(pdev, 0);
-> +	if (ret > 0)
-> +		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-> +				      dev_name(dev), wdog))
-> +			wdog->info = &imx2_wdt_pretimeout_info;
+> v2:
+> - memfd_pin_flags_t, a __bitwise type for the flag (David)
+> - the comment on MEMFD_PIN_WRITE says "may be written to" (David)
+> - the checks are in memfd_pin_writable(); the pinning code is unchanged,
+>   renamed to __memfd_pin_folios(), and memfd_pin_folios() wraps it. The
+>   kernel-doc moves down to the wrapper (David)
+> - the commit message says why memfd_luo needs no change (David)
+> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
+> 
+> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
+> selftests. With the selftests as they are, the results are the same with and
+> without the patch: udmabuf passes tests 1 to 5 and then stops in the hugetlb
+> test, and iommufd passes 236 tests, including all that map a file, and fails
+> 5 (area_auto_iova in four variants and reserved_overflow).
+> 
+> I also have tests, which I can send to the maintainers privately. A read-only
+> file is refused with EACCES by udmabuf and, for a writable mapping, by
+> iommufd; iommufd still maps it readable. iommufd refuses a file with
+> F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM for a writable mapping and maps
+> it readable, and F_SEAL_WRITE fails with EBUSY while a writable mapping pins
+> the file. All pass with the patch; without it, the read-only cases fail.
+> 
+> The check runs when the folios are pinned. From reading the code, an
+> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
+> read-only file, and the error comes when a domain is attached. If you prefer
+> the error in the ioctl, iommufd needs a check of its own as well.
+> 
+> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+> different patch there.
+> 
+>  drivers/dma-buf/udmabuf.c     |  3 +-
+>  drivers/iommu/iommufd/pages.c |  6 ++-
+>  include/linux/mm.h            |  8 ++-
+>  mm/gup.c                      | 98 ++++++++++++++++++++++++-----------
+>  4 files changed, 83 insertions(+), 32 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index 0189374..b77ad3c 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
+> 
+>         pgcnt = size >> PAGE_SHIFT;
+>         end = start + (pgcnt << PAGE_SHIFT) - 1;
+> -       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
+> +       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
+> +                                    MEMFD_PIN_WRITE);
+>         if (nr_folios <= 0)
+>                 return nr_folios ? nr_folios : -EINVAL;
+> 
+> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+> index 7187a3f..dff0f04 100644
+> --- a/drivers/iommu/iommufd/pages.c
+> +++ b/drivers/iommu/iommufd/pages.c
+> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>         struct page **upages = user->upages;
+>         unsigned long end = start + (npages << PAGE_SHIFT) - 1;
+>         long nfolios = user->ufolios_len / sizeof(*user->ufolios);
+> +       memfd_pin_flags_t flags = 0;
 > +
->  	return devm_watchdog_register_device(dev, wdog);
+> +       if (user->gup_flags & FOLL_WRITE)
+> +               flags |= MEMFD_PIN_WRITE;
+> 
+>         /*
+>          * todo: memfd_pin_folios should return the last pinned offset so
+> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+>          * if upages == NULL.
+>          */
+>         nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+> -                                  nfolios, &offset);
+> +                                  nfolios, &offset, flags);
+>         if (nfolios <= 0)
+>                 return nfolios;
+> 
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index f5c9519..c719aa3 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>                     struct page **pages, unsigned int gup_flags);
+>  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+>                     struct page **pages, unsigned int gup_flags);
+> +
+> +typedef unsigned int __bitwise memfd_pin_flags_t;
+> +
+> +/* The pinned folios may be written to. */
+> +#define MEMFD_PIN_WRITE                ((__force memfd_pin_flags_t)(1 << 0))
+> +
+>  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+>                       struct folio **folios, unsigned int max_folios,
+> -                     pgoff_t *offset);
+> +                     pgoff_t *offset, memfd_pin_flags_t flags);
+>  bool file_is_memfd_compatible(struct file *file);
+>  int folio_add_pins(struct folio *folio, unsigned int pins);
+> 
+> diff --git a/mm/gup.c b/mm/gup.c
+> index ace9e68..1b98aa9 100644
+> --- a/mm/gup.c
+> +++ b/mm/gup.c
+> @@ -3598,35 +3598,9 @@ bool file_is_memfd_compatible(struct file *file)
 >  }
->
+>  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+> 
+> -/**
+> - * memfd_pin_folios() - pin folios associated with a memfd
+> - * @memfd:      the memfd whose folios are to be pinned
+> - * @start:      the first memfd offset
+> - * @end:        the last memfd offset (inclusive)
+> - * @folios:     array that receives pointers to the folios pinned
+> - * @max_folios: maximum number of entries in @folios
+> - * @offset:     the offset into the first folio
+> - *
+> - * Attempt to pin folios associated with a memfd in the contiguous range
+> - * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+> - * the folios can either be found in the page cache or need to be allocated
+> - * if necessary. Once the folios are located, they are all pinned via
+> - * FOLL_PIN and @offset is populatedwith the offset into the first folio.
+> - * And, eventually, these pinned folios must be released either using
+> - * unpin_folios() or unpin_folio().
+> - *
+> - * It must be noted that the folios may be pinned for an indefinite amount
+> - * of time. And, in most cases, the duration of time they may stay pinned
+> - * would be controlled by the userspace. This behavior is effectively the
+> - * same as using FOLL_LONGTERM with other GUP APIs.
+> - *
+> - * Returns number of folios pinned, which could be less than @max_folios
+> - * as it depends on the folio sizes that cover the range [start, end].
+> - * If no folios were pinned, it returns -errno.
+> - */
+> -long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+> -                     struct folio **folios, unsigned int max_folios,
+> -                     pgoff_t *offset)
+> +static long __memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+> +                              struct folio **folios, unsigned int max_folios,
+> +                              pgoff_t *offset)
+>  {
+>         unsigned int flags, nr_folios, nr_found;
+>         unsigned int i, pgshift = PAGE_SHIFT;
+> @@ -3753,6 +3727,72 @@ err:
+> 
+>         return ret;
+>  }
+> +
+> +/*
+> + * Checks what a new shared writable mapping of @memfd would check. On success,
+> + * i_mmap_writable is raised, so F_SEAL_WRITE cannot be added until the caller
+> + * lowers it with mapping_unmap_writable(). Once the folios are pinned,
+> + * memfd_add_seals() waits for the pins instead.
+> + */
+> +static int memfd_pin_writable(struct file *memfd)
+> +{
+> +       int seals = memfd_get_seals(memfd);
+> +
+> +       if (!(memfd->f_mode & FMODE_WRITE))
+> +               return -EACCES;
+> +       if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
+> +               return -EPERM;
+> +       return mapping_map_writable(memfd->f_mapping);
+> +}
+> +
+> +/**
+> + * memfd_pin_folios() - pin folios associated with a memfd
+> + * @memfd:      the memfd whose folios are to be pinned
+> + * @start:      the first memfd offset
+> + * @end:        the last memfd offset (inclusive)
+> + * @folios:     array that receives pointers to the folios pinned
+> + * @max_folios: maximum number of entries in @folios
+> + * @offset:     the offset into the first folio
+> + * @flags:      MEMFD_PIN_WRITE if the folios may be written to, or 0
+> + *
+> + * Attempt to pin folios associated with a memfd in the contiguous range
+> + * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+> + * the folios can either be found in the page cache or need to be allocated
+> + * if necessary. Once the folios are located, they are all pinned via
+> + * FOLL_PIN and @offset is populatedwith the offset into the first folio.
+> + * And, eventually, these pinned folios must be released either using
+> + * unpin_folios() or unpin_folio().
+> + *
+> + * It must be noted that the folios may be pinned for an indefinite amount
+> + * of time. And, in most cases, the duration of time they may stay pinned
+> + * would be controlled by the userspace. This behavior is effectively the
+> + * same as using FOLL_LONGTERM with other GUP APIs.
+> + *
+> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
+> + * @memfd must be open for writing (-EACCES) and must not be sealed against
+> + * writing (-EPERM).
+> + *
+> + * Returns number of folios pinned, which could be less than @max_folios
+> + * as it depends on the folio sizes that cover the range [start, end].
+> + * If no folios were pinned, it returns -errno.
+> + */
+> +long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+> +                     struct folio **folios, unsigned int max_folios,
+> +                     pgoff_t *offset, memfd_pin_flags_t flags)
+> +{
+> +       long ret;
+> +
+> +       if (!(flags & MEMFD_PIN_WRITE))
+> +               return __memfd_pin_folios(memfd, start, end, folios, max_folios,
+> +                                         offset);
+> +
+> +       ret = memfd_pin_writable(memfd);
+> +       if (ret)
+> +               return ret;
+> +       ret = __memfd_pin_folios(memfd, start, end, folios, max_folios, offset);
+> +       mapping_unmap_writable(memfd->f_mapping);
+> +       return ret;
+> +}
+>  EXPORT_SYMBOL_GPL(memfd_pin_folios);
+> 
+>  /**
 > --
-> 2.53.0
->
+> 2.56.1
+> 
+
