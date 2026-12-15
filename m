@@ -1,73 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416692;
-	b=MNTNc7UkxWeE2RvTcQ3SMmr5zwJzMvPs2rAdSnpBB/dsR4ObsogFstY9lrzum4cKwuid
-	 OZH+Ur8+M6yY245x4owklx34hS+HSCI6PeDxmi6ZCxdaEPDW6CB1DBRzXRbVL63H9+SvE
-	 JnWzDKMPSxx0V9gmhI8kwM2YKlJ2VRvDPhI/sKMCOJhVb25P1iw/RIgbnAhp3k2+wSiIz
-	 LJXUcMhaacs4ZR6e+P0dw6eglCqJCiZWItcQx/h+OfLrBId//8uKtz5wDkdNDznVpAo4C
-	 O+FM/FN+UmpNhXVGZ02ltVjd+Zhxb+qFa9ue9tNLEJh8fnyj5gdZbdzCsUipSfph7xg==
+	t=1797416811;
+	b=ZyKQtDsbFYY/cv+fJ0KRh65VHAhVgmxl/aL4I10p5gHqHBbnxRNiyrsBhn1pDeAiTykj
+	 8iH9be8npcLDfZnMqsm+cCNBR/3useqQFfg4O8blXaabPP8ypZft8kxYykCQK3kxbsWm2
+	 9mfcG5J+yJSgi/v5UCYxwjkc0zV4nH50ynRc3Zqz9f36MnyxNh9crgvJauGdb+tfVJQhi
+	 1TAyIxawqr29M4zdTvBoH33xA6JYYgm8uDViLIcjLPK9YEGKTeHW1+Y/FOa82Xza6S8FF
+	 zSt3F/GoO7W1Y+K352yC1cm4+or2qsmaJ29JUu84zsQbfrbQHm33Ls1Kyd9fvgu7wkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416692;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=VN9sb8KAWys8KOKZl9MP22WZnRYpMB8QKgaPvrxu6bM=;
-	b=NBuiWhwJjeBmW8Fs1Kf0g8U7n9226wxQgsIKMbVB8SwfCsczk3swUU4u3ssQp/aAZhWl
-	 txzo9yjg3AfVgFVQwdReREQ42VYSaGIkHhp0DOGeG/bUaRgc3MN6wVtJZihTmvWEKwEtn
-	 CnqXKGoyejyY09iaJ2DAlKdB11xZ9XOLF9MiI55/qwDYTshsRTBiOMfmPjb9La+ASm0Av
-	 hBg9CTPoStHlX+3y5pP8WrR9GhOT3ti9hz4z93e86d4+zJNw4ej30KpCKBkR0j3yX+xIo
-	 nQUprcpM5Lxvze9A6dAR3jfkeQ/d4QugySybAZjVR7Nr9/yphfzEkLr+rdST34rpisA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416811;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
+	b=22+OPxheqQAZ69IFXis7mhOU1khNYjnXLVoIwUWMN26N2dPVr226pSMwMPQIg6bzeN3X
+	 9r171gQLQ6J9n90XRua2AsWtrX7YdUwJXLMT0wSheMjwb43rOHb0IiWCX8DNJZE+1hz/a
+	 P7M5DepYM85fT6yq9yQinHD5ljwF/bylHs/N6Q1Ks98OGVuF04Hn18Gk2o4+MHvS9oOIR
+	 GEDQXhpcggXmbZqMxffoNr3AQ/klnoXx+f7VuOOTWUYzs8+82S7sDlGDrkcv7MS6dFNJu
+	 HG7EKS6GI0UEpeNjMqyxGAX5Wyo0Ks3t8O0BxJpjvM15cmn/Eph0tqpYyVhKZjt4dDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiKSedRM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1304F606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0664606A321;
+	Wed, 16 Dec 2026 10:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UiKSedRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EAB1F00936;
-	Wed, 16 Dec 2026 10:24:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6ysnhSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC551F01562;
+	Wed, 16 Dec 2026 10:26:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416691;
-	bh=VN9sb8KAWys8KOKZl9MP22WZnRYpMB8QKgaPvrxu6bM=;
-	h=Date:From:To:In-Reply-To:References:Subject;
-	b=UiKSedRMR47OoiJUlkqL4cZ5SMRBnc89hzdzchrMOWr0HCysIvJKKmFJRZTPDe3Ui
-	 M53HEO5V/G2D67Uh7WA54SvxbKjvh+Z1hRMWbzCXPV5KEZ96KFHIt6pAeTbw2G7CgY
-	 Gn6wDR0JMMRY8EwOXGcLXqtCQywVLesF0AXy8nIxWdLblOYNxUmNOqeuZpN0WrVpdX
-	 i8RwMcYqCyCIkJdJmhz+IWl68IA+Ayqn+hm5k8cAQwlaA7STr2nufUcQepHJdo7+Fm
-	 4MA2hR3Y9XQ+t1kMlz6YfHtN3FarmdgPKZF/EJ8HtpZK8qbFEcHypEVFmT++4Bj/NW
-	 UCmgx8mDaRnsg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 86A38198003A;
-	Wed, 16 Dec 2026 05:24:49 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 05:24:49 -0500
-X-ME-Sender: <xms:8GYia1Y3nBUHP9XSo-7vq6Z1lNhwwrddL86vmdTX8pG_BEFHROF90Q>
-    <xme:8GYia3OnEQANnufwdxwBoPGvDoDeZiVtPbJsGbqNFZMm616GaH6k4KHyGdmCgMLLm
-    p49K6jagF1j4EaTro7rvpadvUkjv2RvCROgx_JYmaL0gFzFnmOlna0>
-X-ME-Proxy-Cause: dmFkZTFeEToqCP65ZaUzKDsm9lDYd7hIU/YFKbzoj7r8gshhMw2F62puWPp4cEaUGf4XvX
-    B1oJuOLSyhzZyvTjfDOODXxOn5ml9g54clPvMD8H1BpyKmVCU0ct8j7fl+u6ceRQsz6EHI
-    uGYUiKgIdR+3itnCPULGTTxTs7fTP41STZeBAnm8JsEI1cRuMd77BQrnnlvOPDSFNKYTe/
-    VPABHbxz/e0sLvX6p3438P35zue+q1H1Qdz+14tXG8xqEgbsXsmw0gRsQxN0psksd9tZpK
-    LHXEgovKVI6noajMWDL2rqkuxr9wIvE1/EI26Vn62pvGmliorNWk1KG1ZqmtfN9ATl+EBK
-    nIJxBYKN8qWjupIYV7TSe70Z7QO9gHz6TEnz5Qbbu8ksQFWWkel/VIVngp0FXD7QKZjMAW
-    hfveOIMNlib1TA5NXHd8RhFtm6KnFNUJxK8inDEVba+d7LpEpQ4wekkmAdejXiOjjac95r
-    dxhlFGiATjSYqRZ2I5UmtETrSxfsBYRiR3CHS4xnTHPV9EhK3finR7EKsz+MVhGDhuIpHC
-    YvtwuhLFHmbz/5EP9vSodf0Xag8EYWyFbRKUTriQNThdzD7usxLcmFnOsnOMc0oBCQz5fA
-    uf5fmHiQcV1pRrOKb5NaoGJbExOplnCvtcGMqvmiRusaa5lL8D/2WSpB4RnQ
-X-ME-Proxy: <xmx:8WYiawEgWwNcLkDfD3g8SUjljEi5kV8A6L7rnz9oHbmZwExHeYaT5A>
-    <xmx:8WYia3TPU9OcC794fTbIj3gDgWK5aozUG8WUfaaF3e-4gwPndja6QA>
-    <xmx:8WYiaxsKyAehXu4pdR648AbjlYsKXoju7jUF3qAmS7RH7AmQd4X-iQ>
-    <xmx:8WYia-x6vGEFRGwv8JV4-ZD9okbIX1DITCfhxSLHqLXin6S0eBRULA>
-    <xmx:8WYiaz4R1cig8Ua6yfRW3Ajn60gmUVHPjAk7AefZDWa4GOQPINY_cfSF>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 6AAB4F80093; Wed, 16 Dec 2026 05:24:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797416811;
+	bh=7qb3HjMiB1SHmsbwNqgM2M40q6tO5UcvnsFYGi1JjXQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=P6ysnhStY7my8O3vj0Q8w5ue7+GFwhFhLz1k1BfuZoPC2Y+iLxaxvr+YBYBCYZmmd
+	 GfpzQgzYZDXARbPqDwwu4fawhe2/5dNK15P0oJwKSeVgo/24BZ7tL7OUC8KVoDlHVi
+	 387nVKAPQ1mVsR4lD5xfEB32ugFB0WrEUt6b8iXVJd/VRmWWXA6zRkm+nt+g6Id/51
+	 pw4K2cHdgICIcjTLf0bzddMjjJ6tCaF6IVwCZlPlYFK335blIaKaQ2gUFRLayiXji/
+	 teVMiWubTo0XjtrMDsuvYOfHhCmJC3y7upx2+nBHBxvau2ZWsPuW65MkEbbUh/IPZG
+	 xqCSvgqa1IhEw==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bard Liao <yung-chuan.liao@linux.intel.com>, 
+ Daniel Baluta <daniel.baluta@nxp.com>, XinCheng Wang <guomin16600@163.com>
+Cc: Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org, 
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
+In-Reply-To: <20261214014852.27651-1-guomin16600@163.com>
+References: <20261214014852.27651-1-guomin16600@163.com>
+Subject: Re: [PATCH] ASoC: SOF: Intel: Pair platform ops initialization
+ with cleanup
+Message-Id: <179735555150.5619.11510198907421244250.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:25:51 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,47 +67,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AFjz3ZuJ39Bo
-Date: Wed, 16 Dec 2026 11:24:26 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Sasha Levin" <sashal@kernel.org>, stable@vger.kernel.org
-Message-Id: <a184fed3-1689-4145-9428-eefef7739134@app.fastmail.com>
-In-Reply-To: <20261215213541.2597780-1-sashal@kernel.org>
-References: <2026121557-subsonic-askew-f1d7@gregkh>
- <20261215213541.2597780-1-sashal@kernel.org>
-Subject: Re: [PATCH 6.1.y] efi: Don't destroy runtime workqueue on efisubsys_init()
- failure
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1145; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=xRBbVT7wbk5/gHq0zhjDgIu/W6WfkcGtgzYRb/1hlUM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV0tNu/9C2ULZ5Fs949f3+rJwVP+QaVS+qhD1xWm9+Y
+ 3Lxhu7ijlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwk7RMjwz2zT6yZh+YFbPI8
+ ezCV5c/7EvfmjGu573zDfvwPlZzo9YuR4fjmOIWQTvOr3Uvm31SRE3n52jvKep53F//Ui2LZPY+
+ j2QE=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Mon, 14 Dec 2026 09:48:52 +0800, XinCheng Wang wrote:
+> ASoC: SOF: Intel: Pair platform ops initialization with cleanup
 
+Applied to
 
-On Tue, 15 Dec 2026, at 22:35, Sasha Levin wrote:
-> From: Ard Biesheuvel <ardb@kernel.org>
->
-> [ Upstream commit 7fdccfe74edc8fed4d11bd9d8e23d6442df393a4 ]
->
-> Commit 98086df8b70c ("efi: add missed destroy_workqueue when
-> efisubsys_init fails") added a destroy_workqueue(efi_rts_wq) call to the
-> error cleanup path of efisubsys_init() without clearing
-> EFI_RUNTIME_SERVICES in efi.flags, leaving __efi_queue_work() passing a
-> freed workqueue pointer to queue_work() on any subsequent runtime
-> service call (for instance via the rtc-efi device registered right
-> before efi_kobj is created).
->
-> Furthermore, since commit 13c6da02e767 ("efi: Allocate runtime workqueue
-> before ACPI init"), efi_rts_wq is no longer allocated by
-> efisubsys_init() at all, as efipostcore_init() allocates it earlier for
-> consumers such as ACPI PRM that do not depend on /sys/firmware/efi.
->
-> Drop the bogus destroy_workqueue() cleanup from efisubsys_init().
->
-> Fixes: 98086df8b70c ("efi: add missed destroy_workqueue when 
-> efisubsys_init fails")
-> Fixes: 13c6da02e767 ("efi: Allocate runtime workqueue before ACPI init")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> [ sashal: Adjusted context in efisubsys_init() due to the missing 
-> efi_kobj = NULL assignment. ]
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Thanks, looks fine to me.
+Thanks!
+
+[1/1] ASoC: SOF: Intel: Pair platform ops initialization with cleanup
+      https://git.kernel.org/broonie/sound/c/fb79f7e11a77
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
