@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340374;
-	b=wgrrvNOlC7ZnrT2v1swIpIe5BXdvauWyMEeE5zOEbjhJHdqZoxoV9VpQds+OfGf0tlWK
-	 6BE63MV/zQ+nLeyZkXQzr+pLORX6z3Khe14WTkYB6gZDFrxi4OyCdTdDpOngRZsWVFZzm
-	 P3Wt6UvVI+AeWsNqP80WiDKVxbJw3+KnJQD6cToWTUxOotWISP7v7GurrM9xXR0ZFOy/4
-	 VDizMc6PuzyfVX/giMXE6ZJlSWBUDW4ZYVTcT5RJmlsbHVZYH8eL224+y5zb7WV0gDaCi
-	 jek6kkIEVetKOxCOq+BlcyuYxEPLsiPrkMfDqkcbA91I6tN99f7yv+lruKzpK8xLr9w==
+	t=1797340378;
+	b=I8bwU52hp9ofQPVavCupM4OZQmByJ5nZf5yQ+E/ujm+4t5CQicj9SupRR3athHrjkFtt
+	 NXJCKRqjbLJuzmY3RaODCV4LlM39Z4D/qvsxvJjtH74TvhhKB+WF1aQpQ+x80CW+kyU61
+	 EQSQvQ+cHPkezQFz1V9+p9yZCpLlBZ1AJZvj66Uv/WOWeivXZhPnciTLXxwuQfURumqAw
+	 yZRHob/QVQuWV+2jqcbAV5wiM7XaQW7ykcH39SnVHufVFAw0onUXVe+4tOGzLuBhaLEhx
+	 oaniFl2DNlRPcmQ6mi4X57YEi1WJNlz1zvqtJ1TalAO5fDwuXUwFa3sNNabA49+Ro9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340378;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WsanRF1E6CdacyaphVVVupPKZz7PucLSEGj4U/ke/UU=;
-	b=FmSIuoeFddhfBnnK4NpSohcKyKOpdE18o56uXdHuBjL+xSN44vKh794n17vREcLm5xPG
-	 UIEdISxZ1xjGwUCn+w+t72akttXj3izK93V95Uks8+vzb+9ILEM20LJtDqxJ/UVFJw0jE
-	 ZDz5VG9XHXj3UBe2d4Q5ZDdW8/V54voxGdo1nPKj5MFgy+9GfPjgbNLNgZWcbtAeXvmQB
-	 FgJdJztnFL5ukxp4cpBvi+AYvb4IVaHSE5+/aH8/4z4S1RM1IATEsJ88/GBjjy9HwZ0ur
-	 1mAn5/mqRf3MhllEtS8QJeyV7+/be/WWi02i4zVzd1SkM0vvQpP9AZPPD5C+0jGi+EA==
+	bh=LEPFlIR7aLLeN/ICn90sxnnK7Jz0MGkB/v//p6izwK8=;
+	b=T+/5AqcFzwa8qYtFdKQ8yQrTXYzF0/XvtjuJHxc+sOQnDcDt6MkhyFQSnybVejh9cYSs
+	 QJSqzXSoWvY6S1vfBLnJY+XfSGGepU0HY/u9gHqvUY8e+gRbfZGS9GOYS34wzEL00NZOi
+	 WXVTK0UcAM/fCrjcLNX4d9rdZibDlIv8fWZiY/2626WsiC5BhQ5rumE3EDN9l9p3Rc+wj
+	 rUu9CIcuEe0/hHNaVOvsxEZdaoGp4wxW7lx90+pXb8yegevQOcItvyXUUR7Dv/DfJ9823
+	 5yzMl+ZthlnI1NgEYMPPLWX7O0bexh659nY2N1mVzzCgtvFc6leIdXsr8B2dGBFIaNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a6Eoe4H1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzzSA5vy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BFD606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2F4606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a6Eoe4H1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0A11F00936;
-	Tue, 15 Dec 2026 13:12:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzzSA5vy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247DF1F00936;
+	Tue, 15 Dec 2026 13:12:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340374;
-	bh=WsanRF1E6CdacyaphVVVupPKZz7PucLSEGj4U/ke/UU=;
+	s=korg; t=1797340377;
+	bh=LEPFlIR7aLLeN/ICn90sxnnK7Jz0MGkB/v//p6izwK8=;
 	h=Subject:To:Cc:From:Date;
-	b=a6Eoe4H19XYRAshFYDFFY4Hpy4HpjrqUoWSBh9JP+W1I+SK+ZSWesWf3LI9Vc8fkG
-	 fTorElV3m1RwSm5IJ5wPpJyCTxpLw7WCbAv2gmRqntD5p9PwPRsokwd4zjAdMQDtjF
-	 ZwLVJFcmcsNcFj1GhJ5T+UgCNwWJpWPwNhPNChSs=
-Subject: FAILED: patch "[PATCH] sched_ext: Don't enable a task twice when it migrates during" failed to apply to 7.3-stable tree
+	b=OzzSA5vycUBu+DEq288OeHvle9kjfI9HRkKCLZJyT6meRryLdR+PIcbwDeyJbbTMu
+	 7W8SpFVmf93emHidB1OuzatozBjUXmnal049HgLCS/oOWHoHc5exMZidn+A9H5gZXK
+	 neOVP3cGkjT9YY4jo3ThcC1ghgRsjx629RfhVJ1g=
+Subject: FAILED: patch "[PATCH] sched_ext: Don't enable or disable a task being forked on" failed to apply to 7.3-stable tree
 To: hang.zhengyang1010@gmail.com,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:04:19 +0100
-Message-ID: <2026121519-unabashed-victory-1d77@gregkh>
+Date: Tue, 15 Dec 2026 14:04:23 +0100
+Message-ID: <2026121523-passport-coauthor-db60@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x c65f28c86c4b80643df67e5835c2f6fc3e9dbefa
+git cherry-pick -x 8c8dc4ec717f2ec7cb883b691f67c715e7d2b02a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121519-unabashed-victory-1d77@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121523-passport-coauthor-db60@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,95 +79,113 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c65f28c86c4b80643df67e5835c2f6fc3e9dbefa Mon Sep 17 00:00:00 2001
+From 8c8dc4ec717f2ec7cb883b691f67c715e7d2b02a Mon Sep 17 00:00:00 2001
 From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Date: Sat, 5 Dec 2026 03:04:27 +0000
-Subject: [PATCH] sched_ext: Don't enable a task twice when it migrates during
- fork
+Date: Sat, 5 Dec 2026 03:04:26 +0000
+Subject: [PATCH] sched_ext: Don't enable or disable a task being forked on
+ class changes
 
-A cgroup.procs write can migrate a new task between cgroup_post_fork()
-and scx_post_fork(), while it is still in SCX_TASK_INIT. If the new
-cgroup belongs to another scheduler, scx_rehome_task() sets the task
-READY there and, on the ext class, enables it. scx_post_fork() then does
-the same again, so ops.enable() runs twice, or the state check warns
-about READY -> READY.
+A new task is visible by PID before scx_post_fork() runs and stays in
+SCX_TASK_INIT until then. If another task moves it to or off the ext
+class with sched_setscheduler() in that window, switching_to_scx()
+enables it or switched_from_scx() disables it, and scx_post_fork() then
+makes its own transition. ops.enable() runs twice, or ops.disable() runs
+for a task that was never enabled, and the state check warns:
 
-Leave such a task at INIT in scx_rehome_task() and let scx_post_fork()
-finish it under the rq lock, as the previous patch made it do.
+  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
 
-Fixes: bf9dee58ab56 ("sched_ext: Re-home tasks on cgroup migration")
-Cc: stable@vger.kernel.org # v7.3+
+Leave such a task to scx_post_fork() in both callbacks, and make
+scx_post_fork() set READY and check the class under the rq lock that
+the callbacks hold.
+
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
 Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 4750b73c2e59..2fed78e6928e 100644
+index 3bfeb35b002b..4750b73c2e59 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -4970,10 +4970,10 @@ void scx_post_fork(struct task_struct *p)
- 		 * Enable @p now if it is on the ext class. Otherwise,
- 		 * switching_to_scx() enables it if it ever switches over.
- 		 *
--		 * A class switch before this point leaves enabling @p to us.
--		 * Set %READY and test the class under the rq lock it holds, so
--		 * that it can't run between the two and enable @p twice or not
--		 * at all.
-+		 * Only we move @p from %INIT to %READY. Until then, a class
-+		 * switch or a re-home leaves enabling @p to us. Set %READY and
-+		 * test the class under the rq lock they hold, so that neither
-+		 * can run between the two and enable @p twice or not at all.
+@@ -4963,21 +4963,23 @@ int scx_fork(struct task_struct *p, struct kernel_clone_args *kargs)
+ void scx_post_fork(struct task_struct *p)
+ {
+ 	if (scx_init_task_enabled) {
+-		scx_set_task_state(p, SCX_TASK_READY);
++		struct rq_flags rf;
++		struct rq *rq;
+ 
+ 		/*
+-		 * Enable the task immediately if it's running on sched_ext.
+-		 * Otherwise, it'll be enabled in switching_to_scx() if and
+-		 * when it's ever configured to run with a SCHED_EXT policy.
++		 * Enable @p now if it is on the ext class. Otherwise,
++		 * switching_to_scx() enables it if it ever switches over.
++		 *
++		 * A class switch before this point leaves enabling @p to us.
++		 * Set %READY and test the class under the rq lock it holds, so
++		 * that it can't run between the two and enable @p twice or not
++		 * at all.
  		 */
- 		rq = task_rq_lock(p, &rf);
- 		scx_set_task_state(p, SCX_TASK_READY);
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index 7c069a289766..ac4743e5f610 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -1638,16 +1638,27 @@ void drain_descendants(struct scx_sched *sch)
-  * @to: sched taking over @p, @p's init on it already complete
-  * @p: task to re-home
-  *
-- * Exit @p from its current sched and switch it over to @to, overriding the
-- * state to %SCX_TASK_READY to account for the already completed init. A task
-- * on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root, stays
-- * %READY and is enabled by switching_to_scx() if it switches over.
-+ * Exit @p from its current sched and switch it over to @to, normally overriding
-+ * the state to %SCX_TASK_READY to account for the already completed init. A
-+ * task on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root,
-+ * stays %READY and is enabled by switching_to_scx() if it switches over.
-+ *
-+ * The exception is a task still being forked, which a cgroup migration can
-+ * reach between cgroup_post_fork() and scx_post_fork(), at %SCX_TASK_INIT.
-+ * scx_post_fork() makes @p %READY on @to and enables it if it is on the ext
-+ * class, so leave @p at %INIT. Making @p %READY here too would enable it twice
-+ * or trigger a READY -> READY validation failure.
-  */
- static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
+-		if (p->sched_class == &ext_sched_class) {
+-			struct rq_flags rf;
+-			struct rq *rq;
+-
+-			rq = task_rq_lock(p, &rf);
++		rq = task_rq_lock(p, &rf);
++		scx_set_task_state(p, SCX_TASK_READY);
++		if (p->sched_class == &ext_sched_class)
+ 			scx_enable_task(scx_task_sched(p), p);
+-			task_rq_unlock(rq, p, &rf);
+-		}
++		task_rq_unlock(rq, p, &rf);
+ 	}
+ 
+ 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
+@@ -5114,7 +5116,15 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 	if (task_dead_and_done(p))
+ 		return;
+ 
+-	scx_enable_task(sch, p);
++	/*
++	 * A task being forked is %INIT until scx_post_fork(), which enables it
++	 * if it is on the ext class by then. Enabling it here as well would
++	 * call ops.enable() twice. Root enable and re-homing take other tasks
++	 * through %INIT without dropping the rq lock, so no other task can be
++	 * %INIT here.
++	 */
++	if (scx_get_task_state(p) != SCX_TASK_INIT)
++		scx_enable_task(sch, p);
+ 
+ 	/*
+ 	 * set_cpus_allowed_scx() is not called while @p is associated with a
+@@ -5127,6 +5137,8 @@ static void switching_to_scx(struct rq *rq, struct task_struct *p)
+ 
+ static void switched_from_scx(struct rq *rq, struct task_struct *p)
  {
 +	u32 state;
 +
- 	lockdep_assert_held(&p->pi_lock);
- 	lockdep_assert_rq_held(task_rq(p));
- 
-+	/* the exit and re-init below overwrite it, read it first */
+ 	/*
+ 	 * A class change of the running task: sched_change_begin() put @p with
+ 	 * no successor, which leaves rq->scx.sched set.
+@@ -5144,10 +5156,16 @@ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
+ 	 * NONE -> READY validation failure.
+ 	 *
+-	 * Either way, reset @p after ops.disable() has seen the final values. A
+-	 * %NONE @p can still be a rescuee under the parent.
++	 * %INIT means @p is being forked and hasn't been enabled.
++	 * scx_disable_task() would WARN and call ops.disable() without a
++	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
++	 * and leave it %READY.
++	 *
++	 * In all cases, reset @p after ops.disable() has seen the final values.
++	 * A %NONE @p can still be a rescuee under the parent.
+ 	 */
+-	if (scx_get_task_state(p) != SCX_TASK_NONE)
 +	state = scx_get_task_state(p);
-+
- 	scx_prepare_task_sched_change(p);
- 	scoped_guard (sched_change, p,
- 		      DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK) {
-@@ -1655,9 +1666,11 @@ static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
- 		scx_set_task_state(p, SCX_TASK_INIT_BEGIN);
- 		scx_set_task_state(p, SCX_TASK_INIT);
- 		scx_set_task_sched(p, to);
--		scx_set_task_state(p, SCX_TASK_READY);
--		if (p->sched_class == &ext_sched_class)
--			scx_enable_task(to, p);
-+		if (state != SCX_TASK_INIT) {
-+			scx_set_task_state(p, SCX_TASK_READY);
-+			if (p->sched_class == &ext_sched_class)
-+				scx_enable_task(to, p);
-+		}
- 	}
++	if (state != SCX_TASK_NONE && state != SCX_TASK_INIT)
+ 		scx_disable_task(scx_task_sched(p), p);
+ 	scx_reset_task_fields(rq, p);
  }
- 
 
