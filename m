@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346933;
-	b=Um5a+64uo8m5nGL+jDRXINtOFTm4BPc5A1lNx8U1bVYV+0wF6XONudLMGyP3waH4ejr/
-	 Xn2raue+Kq1YsVg3DrLZ2jvAqXIwi9EbarCuoMe2f/DVEBqukosBiDWR6dwkWN1XhFsaT
-	 jjqdSDvcHA1msevwxsHghc7GH15QgkCD/XZrbG8oWGVV77S6WARkIff3LcDDnr2azOFx3
-	 /2QAhgTZU3Pj6XqURvOKMB8gQwEnYZGh4UFeLMbHkrxwnOVCb1Igc0+xi5r/ie3d/xOru
-	 6XytrGTHng9LWLlP1QOXMe1xBXtAsxgYSHzH6yfoV3rVP64GArvIzyWQ/35JHWqxSQA==
+	t=1797346934;
+	b=kRDQ8UgzpRkpBNlTgjgm++dwt+jnhfIHvTZZDZSfI9NCEeA9amLHWniRODbXTwTA0sXM
+	 aqbnnMjSdjhN0tn5Yxpz9ALFQ7mkrIgg8e30D1l5tEbkNoGj1oEHPxl9ckwhgg89mgfmr
+	 QulnhybvR7VLOhYcF+GkSAayhJyH9FG5khP58Xz8G9UrrheGBZ7W1GsOjldVNFx1xOYyL
+	 OIIIbhAVmZJMAX4mqQnnvlrJiM3I06eIVv4DP6FQn1HkMqcYrjZINJO5Kqgmk9aRdS7h5
+	 O1/XjeU/jRvpqGohMgFyZv8X0iZ3gOHbMSBDg6No0JkzOUrgMmutBXHJJ9Sbc4cPX2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9MjfqbOLt5/SQW8DU4isn6hBGq5MrAkqqslLZrbOrtI=;
-	b=ztTN9kTfejof5Hf3UWIa9KNDG+kukw/8yJSYCIc136gsIuJUAatILD4bbfEYIAdV/XD0
-	 v1wYm3JK11WojbtKgFuvL17gsW0k70wqczKzJott25xiTEO9CM8r8lRHNEBjfYXRNXEYD
-	 /5+mHbQ5KOG66mSC7RcCP47zir++q/p+r3Fh7IazYZrWNCLsW6nkHquORz+peRnNKMSai
-	 +N8g7SBLdh71C09kgqVj8haM7Sz9VlIILKMlHoEsBUjkNLX3bm39/oiPoBEjshzgfvklL
-	 lMMtu7ggZFf6eFXsreaaoH8SLjZIRkCx9W9v1iOQu3eF1kFQEWLn338C8p+P4YcQ3JA==
+	bh=DACVKPY1SxMD1m5ymmqWcezC8GVIUlWnwIgor2/pT6s=;
+	b=NQN5nAlST7CgLYj7qFJMXajsJEdY37YyV4t4ElbeH9D1jtyLs4hXKPYSXPC7ulGzrSsW
+	 Bu8LvrucWCKKZ019/q0SC/E0kdEw9IcbcXwd+SNMVWsekpNolYky+1FLRmXs0IN3vINGp
+	 Z39Alt7WA2pDFZ+cv62UkeYU10+QFYyGOU4CoPIRDQ/8NRDS2pGUpzxg74keYdz9RUw8i
+	 iImjHCdTlvjDlQR5dQYWjKmlvz5VBJRkec7ndgSmQUg1IbHUE5NvT9xP81hu4eoQ6z3TT
+	 hjVlz3GkKc1lbHe8dz2jKN5WLLslQws8ugKBNWp7OaeCStT2BMBr8Ug1xtap0PcCD3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McpNPcxy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSL3VlRv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42806606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83181606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McpNPcxy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88D221F01564;
-	Tue, 15 Dec 2026 15:02:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSL3VlRv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607CE1F01565;
+	Tue, 15 Dec 2026 15:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346933;
-	bh=9MjfqbOLt5/SQW8DU4isn6hBGq5MrAkqqslLZrbOrtI=;
+	s=k20260515; t=1797346934;
+	bh=DACVKPY1SxMD1m5ymmqWcezC8GVIUlWnwIgor2/pT6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=McpNPcxy+1YuQezP1nruZPHRkRkO8bwP7sSm+DUyNn60Q1mi1107jfivlodQYHYFZ
-	 l+1Zp6EPs6R8+cXTtoc1+ZIKFUQHCQMGVFJwpyXo3sGBrb5FygTO+Ut5uK1oHl/x3G
-	 qQOcx1y3LVpA8mFQ6vdzbppR/U9S3SIOPZemGBgTGVsTIYDeJL374+NGChtMcp/PjH
-	 NXAZldzjHfdcYT6snzF15q6eWXG9mKJPfocHsS/NN1jY2WA7a25uVsFMEHpRXU3wmc
-	 AK+g27yVv2NnjLiC5Bqv0lEkNtja4Z5dY/fwqJamiSiKseScMM9Lqc6NrSOrZI+uiu
-	 Tz3ZPgu8dPj5w==
+	b=NSL3VlRvo5mA3uc4qIsSmZs/CegAsvG92dlfe8JQTESRsh5XZ0p9D+MXTu7Ip08Sz
+	 E9mfl+eONF5M4uT0IlaJNHl7HgH/7F259KbDPhQVg6W+kKh0usfZFwVImig7irdgGj
+	 0kubJoRsdzHHDuBgqxm8D0BlVU0bzfuJXRvcnzQaBNLgqv95gtjzSUYX5rsDkujZd0
+	 t5t8YTCgcIeePf0mXg3USOv/Lmtm4bFMRTEgEFWTkh8qzGJPDtRGCFK8FUM7th7XO7
+	 eCbz+tqcWsRjQ8thjIbOCXO7x9wDnuo+QFbW/I8qzAygQRQfNbtv2sIjnscAker+cP
+	 MEpkGwMoJCGFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Wengang Wang <wen.gang.wang@oracle.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/2] jbd2: store more accurate errno in superblock when possible
-Date: Tue, 15 Dec 2026 10:02:10 -0500
-Message-ID: <20261215150156.3438477-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] ext4: return an error when a journal block is not mapped
+Date: Tue, 15 Dec 2026 10:02:11 -0500
+Message-ID: <20261215150156.3438477-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121521-pulsate-unreached-34fb@gregkh>
+In-Reply-To: <20261215150156.3438477-1-sashal@kernel.org>
 References: <2026121521-pulsate-unreached-34fb@gregkh>
+ <20261215150156.3438477-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,130 +64,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wengang Wang <wen.gang.wang@oracle.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 80d05f640a51f94b88640db7f1551f8e8fee44b9 ]
+[ Upstream commit 2cfcd9fa8734c1c526de8a17bda00db0a454e276 ]
 
-When jbd2_journal_abort() is called, the provided error code is stored
-in the journal superblock. Some existing calls hard-code -EIO even when
-the actual failure is not I/O related.
+If the internal journal inode contains a hole, ext4_map_blocks() returns
+0. ext4_journal_bmap() logs "journal bmap failed" and aborts the
+journal, but also returns 0 and leaves *block unchanged.
 
-This patch updates those calls to pass more accurate error codes,
-allowing the superblock to record the true cause of failure. This helps
-improve diagnostics and debugging clarity when analyzing journal aborts.
+jbd2_journal_bmap() takes that as success and uses the unchanged logical
+journal block number as a physical filesystem block number. Journal I/O
+can then overwrite filesystem blocks outside the journal despite the
+abort.
 
-Signed-off-by: Wengang Wang <wen.gang.wang@oracle.com>
+Return -EFSCORRUPTED for a hole, matching the error passed to
+jbd2_journal_abort(). Keep propagating negative mapping errors.
+
+Fixes: 62913ae96de7 ("ext4, jbd2: add an optimized bmap for the journal inode")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Message-ID: <20251031210501.7337-1-wen.gang.wang@oracle.com>
+Link: https://patch.msgid.link/20261016103726.98553-1-kmehltretter@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Stable-dep-of: 2cfcd9fa8734 ("ext4: return an error when a journal block is not mapped")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/super.c       |  4 ++--
- fs/jbd2/checkpoint.c  |  2 +-
- fs/jbd2/journal.c     | 15 +++++++++------
- fs/jbd2/transaction.c |  5 +++--
- 4 files changed, 15 insertions(+), 11 deletions(-)
+ fs/ext4/super.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index def6baeb6506e..4946c87e23a9c 100644
+index 4946c87e23a9c..3b4f0d9e723da 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -698,7 +698,7 @@ static void ext4_handle_error(struct super_block *sb, bool force_ro, int error,
- 		WARN_ON_ONCE(1);
- 
- 	if (!continue_fs && !ext4_emergency_ro(sb) && journal)
--		jbd2_journal_abort(journal, -EIO);
-+		jbd2_journal_abort(journal, -error);
- 
- 	if (!bdev_read_only(sb->s_bdev)) {
- 		save_error_info(sb, error, ino, block, func, line);
-@@ -5874,7 +5874,7 @@ static int ext4_journal_bmap(journal_t *journal, sector_t *block)
+@@ -5874,7 +5874,9 @@ static int ext4_journal_bmap(journal_t *journal, sector_t *block)
  		ext4_msg(journal->j_inode->i_sb, KERN_CRIT,
  			 "journal bmap failed: block %llu ret %d\n",
  			 *block, ret);
--		jbd2_journal_abort(journal, ret ? ret : -EIO);
-+		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
+-		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
++		if (!ret)
++			ret = -EFSCORRUPTED;
++		jbd2_journal_abort(journal, ret);
  		return ret;
  	}
  	*block = map.m_pblk;
-diff --git a/fs/jbd2/checkpoint.c b/fs/jbd2/checkpoint.c
-index c29c519c28463..9bbce4c8cadb6 100644
---- a/fs/jbd2/checkpoint.c
-+++ b/fs/jbd2/checkpoint.c
-@@ -113,7 +113,7 @@ __releases(&journal->j_state_lock)
- 				       "journal space in %s\n", __func__,
- 				       journal->j_devname);
- 				WARN_ON(1);
--				jbd2_journal_abort(journal, -EIO);
-+				jbd2_journal_abort(journal, -ENOSPC);
- 			}
- 			write_lock(&journal->j_state_lock);
- 		} else {
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 7145ca5c84974..c8fcfad0a67cf 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -949,8 +949,8 @@ int jbd2_journal_bmap(journal_t *journal, unsigned long blocknr,
- 			printk(KERN_ALERT "%s: journal block not found "
- 					"at offset %lu on %s\n",
- 			       __func__, blocknr, journal->j_devname);
-+			jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
- 			err = -EIO;
--			jbd2_journal_abort(journal, err);
- 		} else {
- 			*retp = block;
- 		}
-@@ -1883,8 +1883,9 @@ int jbd2_journal_update_sb_log_tail(journal_t *journal, tid_t tail_tid,
- 
- 	if (is_journal_aborted(journal))
- 		return -EIO;
--	if (jbd2_check_fs_dev_write_error(journal)) {
--		jbd2_journal_abort(journal, -EIO);
-+	ret = jbd2_check_fs_dev_write_error(journal);
-+	if (ret) {
-+		jbd2_journal_abort(journal, ret);
- 		return -EIO;
- 	}
- 
-@@ -2194,9 +2195,11 @@ int jbd2_journal_destroy(journal_t *journal)
- 	 * failed to write back to the original location, otherwise the
- 	 * filesystem may become inconsistent.
- 	 */
--	if (!is_journal_aborted(journal) &&
--	    jbd2_check_fs_dev_write_error(journal))
--		jbd2_journal_abort(journal, -EIO);
-+	if (!is_journal_aborted(journal)) {
-+		int ret = jbd2_check_fs_dev_write_error(journal);
-+		if (ret)
-+			jbd2_journal_abort(journal, ret);
-+	}
- 
- 	if (journal->j_sb_buffer) {
- 		if (!is_journal_aborted(journal)) {
-diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index 653ee540c4a1b..dca4b5d8aaaa3 100644
---- a/fs/jbd2/transaction.c
-+++ b/fs/jbd2/transaction.c
-@@ -1219,7 +1219,8 @@ int jbd2_journal_get_write_access(handle_t *handle, struct buffer_head *bh)
- 		return -EROFS;
- 
- 	journal = handle->h_transaction->t_journal;
--	if (jbd2_check_fs_dev_write_error(journal)) {
-+	rc = jbd2_check_fs_dev_write_error(journal);
-+	if (rc) {
- 		/*
- 		 * If the fs dev has writeback errors, it may have failed
- 		 * to async write out metadata buffers in the background.
-@@ -1227,7 +1228,7 @@ int jbd2_journal_get_write_access(handle_t *handle, struct buffer_head *bh)
- 		 * it out again, which may lead to on-disk filesystem
- 		 * inconsistency. Aborting journal can avoid it happen.
- 		 */
--		jbd2_journal_abort(journal, -EIO);
-+		jbd2_journal_abort(journal, rc);
- 		return -EIO;
- 	}
- 
 -- 
 2.53.0
 
