@@ -1,119 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341658;
-	b=oxRUArrJQ78YgvxPakd17228bNvhLfqVETT1vRg7Sqmfx/XrN0ZMqyOz5ugMRcAWnJPq
-	 5FQuWGXgZRuMIj0AJuqVEOYuz28CWDvJhnmFfcGj8lqh2Eg/+nrs6JqV3mJ1QW494FPCU
-	 J2U93XoLm30RyDYfJNf5V5zuOYx6+2v4OcU3Vd3YQ0buFMLf1l2WqZVFto/YVX66UdkRq
-	 zGeY/5QYFN25+nWI7QBs4gPZ0d3LMZ7LmYZOCOefjSFhqGQzriPKT1Y7rV1jdMoUCWz4s
-	 BG1JrT1nvgvHBaSzpTvyVPspTJK0PvUVNK5eeduoIkiY3PAeBVBmoiB1jwcefAu9UXg==
+	t=1797341799;
+	b=LzXGwA7v9BmnlUWM6DuaKIABFLysPlqGPTzCdScJ8KDDdqHKmKIpBKOmJiZIe1eHiEnW
+	 LA3Bl34R9VCf5p5/6LBArUB4PhSWqBVrN9BQPCmnHHmZYFfmJTuYSbMng6bRxDBPpHRsy
+	 0sBWnxg+5YZjNwPHuR/aybqwumC/rezj9/wMxMsO4EXGSEWOOIdoJskcmML5Oy+dALhuT
+	 o6p2a1ZiHENxyOIMXH6Shhja9zeeDyA0La9dbXSYNOK6fJc9uq5JlmuiU0hR5U7eR6Ah4
+	 +aya8KyYcgYM0+rQERcG/iVe13mGEC3VKSUbS9BfDGqn1Rtq3CF0CBMZNySMD9xSc+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341658;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
-	b=ScflyoT6isfDzCN2s/uAyb606AZbiZgxJytuMGkgwtux8TouEsokzIPmmyiPAjc++BPv
-	 o0LeDwYu2JDnVqgqs/IS7mUHysH1aWtTKILnqlDm+fu85qXmoH9GIlq8+k/ezJTGxe7Mh
-	 hHw+q3sht3clVp8VUrx4ZhgCyTvBr4HnidU5NsM2pgrPwJHK2JDR+bY+4HVOSSsm0r+oi
-	 p2vf2UTukkFEsrlwwiB3S0yr+qpIwwV9Ww0sep+c1cPaA8Qy2SZBhpoFZ9+Rhp8ovwIXQ
-	 Cd4PocqZ/lR1GIfPddxrcy3RtYccEgh74bVhNyAFbYHN0chLTCG1RZSFcQ2vkk6XEyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341799;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YQ1PPaxtUdcGzo7w3yIHXY2c8NHFFTs5+EwedTZ64iA=;
+	b=aKlaBNkbd98/haMAM9sjwt/dIcG13MmIb2DImOLCmTbw+NUtyle4SXpXDz0eHVCuuYp2
+	 b9cl/k/QBut1iQBUAJi3YCv5ozfQB+5zyWAmxedvra+m5JWxAD1XRllb2cRymC+PnmXPo
+	 MJUnwynNrZegByfNYhUa6QcpXxHMWWxNX+lydQRWBWpN8CO9o3W3btmFvJjrbKA/oaGm0
+	 ew5Ak6Zlf7dCiS8G5T4kNqz6hNMBFHoQTbJ1UJEN+9WN6E07B0iSsZrvEolA8DjotXV9v
+	 THkRX5SoK46IgG/iczd1oBiH9M6irRhuTPV8Hd4Rc92t7oLzUsotez78m6X/NPuoA2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hAa+vn2r;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=blfCNus1;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEuJcyU8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF58606A32E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF58606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E64A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hAa+vn2r;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=blfCNus1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797341656;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
-	b=hAa+vn2rKzqnij2NaCm0d0fnxlB+0vgpCgyyO3Tmusephczj0uGMOfB42pzaeAopcLi/1a
-	ovogaPaZtxZ3kaRxRb0EV/msbRSWtXxieKrX1+4Xu/hcsA8+TSt6d72F6hptY1bPx5OBxU
-	UGtS8vKjZwhgj8Iam/v43O9rowpJKqg=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-93-soYbrF70NxmMG9HB3JhYRg-1; Tue, 15 Dec 2026 13:34:14 +0000
-X-MC-Unique: soYbrF70NxmMG9HB3JhYRg-1
-X-Mimecast-MFC-AGG-ID: soYbrF70NxmMG9HB3JhYRg_1797341654
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f32050e72so227812585a.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 05:34:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797341654; x=1797946454; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
-        b=blfCNus1GVgFTVUBZlX8PhUSLJjd4qL8c6zRlQQxMZIBwBGC9zOnenFBRrXhR2Qi3N
-         JlEK4g/PqYK2F7Sct/jd1EFi+5AP3cWpv6phiBZnimyM/0o6NgC8RXk4ReJJ586pQWQZ
-         DbhuACpC8ftRoF5NKXY3nc1x1FGrLNVwIhzGQoPA63QdVz5xMpY/1asr+5jKV7sGLJ+M
-         Y4M+S46pIlffvC4WpuePK01a/z+Z37sd9gwPZw3p/3lfoy+nAGc7Oki9dLVcMD6zpfn+
-         2gwNgVhwSVG/v5x2Pfk354yv63z7vJEtwDskrY6Q/w8KiINgHxPQqcAqwWtrWBxylWN2
-         Wg6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341654; x=1797946454;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8k2zgr00R6qFqEsXU5IBPRK3dVvRvbb3jwfqxFer67w=;
-        b=Z6vtB6D7D1MSUpmrnDEyV/3LGYifJNWr2caXpwHwiXiJmX2QuireI+0LaU+Pi0z0mO
-         eGtRwmEC6lcazINDqYJl61GA7LTXt0FFUf+wfE9rqQsT6Ko2TkoL3a3EI8UQcolkDPqB
-         +yDErtXJcW/NFB0e8q0atlebooxfQW5vg7dqjLIlHHhUuI2MiH6aROXwg6mzebzOAxYM
-         koCqJGg9nf4Vve0Mue/EC3+xDam9oxShayqHDft9Id85NBwRXYbYlkxpA4KNNFWNAdyK
-         qFjmPvfiFRrxnPBuNW0Em/AlbA3qrzhqVY8V9wCeZzOYa8qzpXI+vGtlwgIlcN/alHKr
-         pWIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwBRDgMFtuKwTbgfatcvueOuOjmRhoDTppeKrst0hMRDxqfpHgsW/x19/QB6DpAjj7HHk5x+8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKnnS9SOXQ2l6xbccoQiJtEQgWB7bPLp4KgLJbHtEzidMhGAVw
-	hEpvv2/PR0qLmg3H+nrdpsIxWoN9tV0s0YkaH0bVXqhrQd+w4519L1FRcfvXBscmVEgrnPd4El2
-	lqDMunQvtEiU5vDNMKFZhgoF/wL3e2yzVUksdFGFhprrtcIQi3xEb1jU/mw==
-X-Gm-Gg: AZFdTZcRlCOaBuYDb4X05CfkXzvDD4dhSAx4mfovXWxArtzsRuMGiSAXWPFiexmsDAs
-	rMXDeSabRxpOev3BY77CGlze0UUPwlKF7w1Jcg+m2cuLPRuXvzRvKJuI/wbV9e11hDYXcfnOvqZ
-	nVdQqN059hl9uLsDVDk4rOyH3pM06JSKkKN1/4MPqCNcdNJo3KPpkmJ/ccggoUdKZgT7H/GlApB
-	181jiBZhggkHC17lUSzLcbRy7YSOn8nWsa1WoqxoYMKERBJ9HHakSrTb6RtUM/4yJzR/xTHpJ7y
-	7K4/NwHN/f2T7cIGFI/st26TnFc9kkOqfMsAhgszVyy21WQ6RORxH62/4VNaD8ZIRZML8Y0XIV+
-	4xd4qN9lhcaEpQ9bjVt2lIjuSR6SC3NtMw8AxsoC3XCfCybDuyCrBdW4SI7/f4D9ymdU0ApAkNq
-	eyipf6utrAQxwMTvhBMucLalq43mx36KxT73kW+e50uPi5TsRQI7wSqCGimjX/QXQ1UqGyl80ud
-	4NjKz89Qt/IRiiPiVKwd9Yd4emW8XXgxvasJrd9sf0QT0h9stNS
-X-Received: by 2002:a05:620a:4626:b0:939:f49c:1b30 with SMTP id af79cd13be357-94b002d331fmr1827589885a.13.1797341654236;
-        Tue, 15 Dec 2026 05:34:14 -0800 (PST)
-X-Received: by 2002:a05:620a:4626:b0:939:f49c:1b30 with SMTP id af79cd13be357-94b002d331fmr1827585685a.13.1797341653862;
-        Tue, 15 Dec 2026 05:34:13 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2b4d698sm120074585a.0.2026.12.15.05.34.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:34:13 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: James Sawyer <james@jamessawyer.co.uk>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] ceph: bound the split lists in a snap message before skipping them
-Date: Tue, 15 Dec 2026 13:34:08 +0000
-Message-Id: <20261215133408.3654392-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210-ceph-snap-split-bound-v3-1-369459ed2abf@jamessawyer.co.uk>
-References: <20261210-ceph-snap-split-bound-v3-1-369459ed2abf@jamessawyer.co.uk>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEuJcyU8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0901F00936;
+	Tue, 15 Dec 2026 13:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797341799;
+	bh=YQ1PPaxtUdcGzo7w3yIHXY2c8NHFFTs5+EwedTZ64iA=;
+	h=Subject:To:Cc:From:Date;
+	b=YEuJcyU8N9/78FiHqdRQJ1g/KvpfT9rRuxDjmGwXkifCeOXgle0ZEuDjMbgCvVOSp
+	 BQn2JfNmvhf8VZSyMr68KsN7+bcF9xV3pbef36m9bw59cgNDMNxp+nVcx3MRM+8BQn
+	 Di7Y6elXjiVwSGHj/jj9m4ftok7igN8TnG/7n2NU=
+Subject: FAILED: patch "[PATCH] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices" failed to apply to 6.12-stable tree
+To: emmanuel.grumbach@intel.com,johannes.berg@intel.com,miriam.rachel.korenblit@intel.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 14:27:40 +0100
+Message-ID: <2026121540-unsecured-plod-2c90@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -123,15 +51,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-Hi James,
 
-Thanks for addressing my concern from v2. When the lists don't fit in
-a non-split message, setting p to e makes ceph_update_snap_trace()
-reject the trace, so the client still fences I/O and closes the MDS
-sessions.
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Reviewed-by: Alex Markuze <amarkuze@redhat.com>
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Alex
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x f77034f1f5b11fa4b2312d21668655fc8bb54145
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-unsecured-plod-2c90@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From f77034f1f5b11fa4b2312d21668655fc8bb54145 Mon Sep 17 00:00:00 2001
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Date: Wed, 30 Sep 2026 12:25:07 +0300
+Subject: [PATCH] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices
+
+iwl_mvm_rx_rx_mpdu() and iwl_mvm_rx_handle_tcm() parse the rate_n_flags
+they get from struct iwl_rx_phy_info, which is in the version 1 format.
+There, the number of spatial streams minus one is encoded in bits 4-5,
+i.e. RATE_VHT_MCS_NSS_MSK, but both of them used RATE_MCS_NSS_MSK.
+
+This used to work by accident: RATE_MCS_NSS_MSK was BIT(4), which
+overlaps the low bit of the version 1 field, and that is enough for our
+2x2 devices. Since the version 3 rate format was introduced,
+RATE_MCS_NSS_MSK is BIT(5), which is always 0 in a version 1 rate, so
+every received VHT frame is now reported as single stream.
+
+On an 8260 this shows up as half the actual rate being reported:
+
+	rx bitrate: 390.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 1
+
+instead of 780.0 MBit/s with VHT-NSS 2.
+
+Devices using the multi-queue RX path are not affected, they convert the
+rate to the version 3 format before parsing it.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221685
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260930122439.67a780de1fc6.Ia9429e120ea269c781a36d5fa2fe601c7deb1a39@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+index 8c197a090c2b..0be307ae92f6 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+@@ -257,7 +257,7 @@ static void iwl_mvm_rx_handle_tcm(struct iwl_mvm *mvm,
+ 				ARRAY_SIZE(thresh_tpt)))
+ 			return;
+ 		thr = thresh_tpt[rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK];
+-		thr *= 1 + FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags);
++		thr *= 1 + FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags);
+ 	}
+ 
+ 	thr <<= ((rate_n_flags & RATE_MCS_CHAN_WIDTH_MSK_V1) >>
+@@ -502,7 +502,7 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *mvm, struct napi_struct *napi,
+ 		u8 stbc = (rate_n_flags & RATE_MCS_STBC_MSK) >>
+ 				RATE_MCS_STBC_POS;
+ 		rx_status->nss =
+-			FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags) + 1;
++			FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags) + 1;
+ 		rx_status->rate_idx = rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK;
+ 		rx_status->encoding = RX_ENC_VHT;
+ 		rx_status->enc_flags |= stbc << RX_ENC_FLAG_STBC_SHIFT;
+
