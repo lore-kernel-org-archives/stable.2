@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326309;
-	b=rdJXz2wef/6BMux3ZSU+QqzcIZaAQyLnAaXvYZGt7hvzgGPgm+ayBC1SYwaP4vg24bkK
-	 X3McFNRgNs0sUBihSSOH6G/PHZqgB8DnZsAsF/a2Aucu45vG635JlGvkGA3DL/s4K13ct
-	 QjAGsy0pd447GUFVP+IHV7LseSAQnWHLKr71ysuKLjtz5u7LVqw+IrXVjrKYjop7Xsaa7
-	 c/SgqbRp4OBBTRmCwF6JwJ7NG18A5IqDsKdrVXKBACv1BwUF01Rb4cEnwY4PUg8OsX7MR
-	 8d6jTp1ETXp95gDASUQPBTvwBph7VKc+SSohMF68FYolU1ymMAVepaPLEtyZNFskS9g==
+	t=1797326454;
+	b=BqbBFp/B0Y9skNKugo0Q6S1cCNUZNB7XjL94uFvFGw8K+2WMzZB24Dea5B6WBDBC17vX
+	 pRwKVaDzTSTfDjCKhHoCFk/kALlBdhDHBryS/NX/JP/6vh6LBZSwntm11MnzV695vFR3F
+	 S5GnAttH69b1z6bU91MNi6VtHnayJRUzLrtF97SNkcIzeE2sYmYm+cKtPzIgKfMsAP8wD
+	 AD/V0QXIaWVEwTAqKf7U8H6Xe6aA5b761G+QBssXo8tLR3yabNtv/Fc3manPEO619pYkW
+	 4sDcZZKbkmeB7X1FW1zbvvg/jeER20D2LgNq/apoMr/kxrJN1/ZnRzsyryTMfC10Wig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326309;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=Y0a3IA8VST+kgwJvOIDIwtnnYqitzlgDDpzgOer8Sr4=;
-	b=ye9/pm1i0/Q/YjXw9bThLyP/aIAkPGIiG+mKEr1zsG4txKi45MPeH8PZ+OoHDaD30/e4
-	 spy3cNb06/+KR8f1iBtpiD9X+JTzaJHf20ieXDVoTEpvvBlYTeyoY8UEtAhaxqYF9ekR3
-	 X2nYH4cCv3L5eYJb0wH58EXQ7Vi7sCAeazP8rHzk2sbuU401y7DKYtZT4CVho2Csu9KFh
-	 BkV73cTJT66Bq61UT9t7Nxlj/9kfdSctZK7VmQ2/h0rluKwNpM8V1ihL8AYZGbMYHXMVc
-	 vlI4g8EU0LsS/9cQSFFB7Jcg2nRdR4f2W8zer24KoV9pfiiNy/38uGFRYYOsZ4IObFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326454;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BWuIbSQBzHky2GQFIxHlTylOTAu7H/kbr8BmK5QqPtU=;
+	b=z7HZhJ81X6VPmBbB/+PmTSzw4t2QQHdoOWUeHr9rg6TonzK823MHTWpBKI3ZH4Mz7GzQ
+	 wLSe77ndN8LH/sNMY/ptv42OWsO42tU33YIL4/o7LcoNj1INT6RvUZG90YNXoQnzJaLs1
+	 Pa/UD3N0BUHAa/ZID0IYnJZ4AUQD7NOPFJeew4IMlsb2LgofE6Lc3azZVkH4Xkz61AGzM
+	 hCfvBeI9/r+FGgsBAfSeSb7xfz4CrHyAMrRXBiNwao8ieFiZ1pwB8yP8RbJ+6VBg912oj
+	 Ysl9MYs96jaCYBvCgiVwgGV7iSVI7Lnd9dpuOa3hi82qC24UrmiGVcVfPA5ZA/v9kUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rpsFkyf6;
-	arc=none smtp.remote-ip=91.218.175.132
-Received: from mta0.migadu.com (out-132.mta0.migadu.com [91.218.175.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=mcvksiSb;
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9254606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:18:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9254606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FAE606A31D;
+	Tue, 15 Dec 2026 09:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FAE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rpsFkyf6
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9zFP9l33Z6xXMA3twEzlOCBYBRUBxIztSxiHK6P5li8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797326306; v=1; x=1797931106;
- b=rpsFkyf6CPmxsEbslyASqXL+QFYm0zU+IbuuJmcbyH1k8PxPLHmFoU/WT5WDPwCZpnU0BdJL
- aQNNtDKL43unhzG4MpIxz8I+iAKE9z9/ZIcULs6K9xh5iM99NCAwGouym0qsvf2UkBWxGaXPGMn
- ySGAvVOGr9OsKS02lVV2V31I=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7895f1d9db8f1e75;
-	Tue, 15 Dec 2026 09:18:26 +0000
-X-Mizu-Trace-ID: 7895f1d9db8f1e75
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=mcvksiSb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797326451; x=1797585651;
+	bh=BWuIbSQBzHky2GQFIxHlTylOTAu7H/kbr8BmK5QqPtU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=mcvksiSbJ9zU3uq7meU0VmIMwDXLR8i5NXBJntr2yviLq5qGuiX6Bmi/SOY/bP0GQ
+	 brvI6LCLl7U6OtXF0pJg9wf9Nvd2r6Uf6KVOVbI97f2G83xOkSRf5XJ+45imPo+DoV
+	 hgZM3Whqupg7E/B2bcUI2RhLKUfmJMjDZH3HfeO4oTBhJ7IhA/s5y6kzv8IzpRQN+F
+	 NgfjQbXvhotXoulFR5m76FA9224O0kJbREQfxYAgF29+1Lo7OozHGQPoZuD3ZhKnEi
+	 x8QvPdNDwV7eF54YLD7fVQP1E1aUPfsTWatLJZVmsALLRMcw/jLPiEcX6nirEUS2s/
+	 zXDN5sFN5JPRw==
+Date: Tue, 15 Dec 2026 09:20:47 +0000
+To: "marton@martontoth.dev" <marton@martontoth.dev>
+From: mobrodykares <mobrodykares@protonmail.com>
+Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, "luiz.von.dentz@intel.com" <luiz.von.dentz@intel.com>, "patches@lists.linux.dev" <patches@lists.linux.dev>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "sashal@kernel.org" <sashal@kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "thomas.zeitlhofer+lkml@ze-it.at" <thomas.zeitlhofer+lkml@ze-it.at>, "zijun.hu@oss.qualcomm.com" <zijun.hu@oss.qualcomm.com>
+Subject: Re: [PATCH 7.3 0291/1005] Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
+Message-ID: <OjoBytfrecrMubsFXfp6DmQH7eaj0PZ9Bb9dNQQTFt1MvCzPw0EcnuPqIMrMAO7_gQgEhDB4nHF3Kkat5OBDRyiZzvm_spSAL6cN5D1zjNQ=@protonmail.com>
+Feedback-ID: 43179369:user:proton
+X-Pm-Message-ID: f504e5285f88c0e853446130dc9405b00146ba02
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,201 +60,57 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] powerpc/mm/radix: map only the requested vmemmap range
- with base pages
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <mrq8tr0b.ritesh.list@gmail.com>
-Date: Tue, 15 Dec 2026 17:18:09 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- linuxppc-dev@lists.ozlabs.org,
- Donet Tom <donettom@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>,
- stable@vger.kernel.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <BE6E9BB1-3A0D-45CB-898E-5E670A4430B0@linux.dev>
-References: <cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org>
- <mrq8tr0b.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
+In reply to:
+https://lore.kernel.org/stable/1796755965.e9e408db17dc@martontoth.dev/
 
+Hi,
 
-> On Dec 14, 2026, at 12:39, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> Andrew Morton <akpm@linux-foundation.org> writes:
->=20
->> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
->> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
->> vmemmap allocation fail, and kept failing after the fsdax namespace =
-was
->> destroyed:
->>=20
->>  WARNING: mm/sparse-vmemmap.c:268 at =
-vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
->>=20
->> If the PMD_SIZE allocation for a vmemmap block fails,
->> radix__vmemmap_populate() falls back to base pages, starting from the
->> PMD-aligned address rather than start.  That maps vmemmap pages =
-outside
->> the requested range.  A later hotplug overlapping that PMD finds PTEs
->> already present and hits the WARN.  The device DAX namespace then =
-fails to
->> probe.  Skip addresses below start in the base page loop.
->>=20
->> The rounding came with f5164797284d, before "mm: Generalize HVO =
-vmemmap
->> population", which makes the left-over entries fatal.
->>=20
->> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start =
-alignment")
->> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
->> Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
->> Cc: Donet Tom <donettom@linux.ibm.com>
->> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
->> Cc: Michael Ellerman <mpe@ellerman.id.au>
->> Cc: Nicholas Piggin <npiggin@gmail.com>
->> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
->> Cc: Muchun Song <muchun.song@linux.dev>
->> Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
->> Cc: <stable@vger.kernel.org>
->>=20
->> arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
->> 1 file changed, 9 insertions(+)
->>=20
->> --- =
-a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-radix-map-only-the-r=
-equested-vmemmap-range-with-base-pages
->> +++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
->> @@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(un
->> 	pmd_t *pmd;
->> 	pte_t *pte;
->> 	unsigned long pfn =3D page_to_pfn((struct page *)start);
->> + 	unsigned long base_start =3D ALIGN_DOWN(start, PAGE_SIZE);
->>=20
->> 	if =
-(vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
->> 		return vmemmap_populate_hugepages(start, end, node, =
-NULL);
->> @@ -1149,6 +1150,14 @@ int __meminit radix__vmemmap_populate(un
->> 		}
->> base_mapping:
->> 		/*
->> +	 	 * Base pages below the requested range would map the
->> +	 	 * vmemmap of other sections and would never be freed.
->> +	 	 */
->> + 		if (addr < base_start) {
->> + 			next =3D base_start;
->> + 			continue;
->> + 		}
->=20
-> Agreed with Sashiko review comment that, if we continue from here then
-> this can cause a bug on older kernels like v7.3. If next time the =
-allocation
-> succeeds in vmemmap_alloc_block_buf(PMD_SIZE,...), then
-> vmemmap_set_pmd() can hit a
-> bug due to:
-> 	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
->=20
-> Instead, I think we should do the following:
->=20
-> base_mapping:
-> +               /*
-> +                * Base pages below the requested range would map the
-> +                * vmemmap of other sections and would never be freed,
-> +                * so start at the requested range.
-> +                */
-> +               if (addr < base_start)
-> +                       addr =3D base_start;
-> +
->=20
-> Sorry, I missed it earlier since I was focussing on non alloc failure
-> path and also on upstream vmemmap_set_pmd() is removed. However =
-Sashiko
-> noticed that this could hit a bug on the older kernels, where we still
-> have that aligned check.
+Adding another affected Intel controller to this regression.
 
-Whenever I see powerpc implementing its own vmemmap populate logic, I =
-always
-wonder why it can't reuse the general implementation. So, I tried using =
-AI to
-make some modifications today, and the results turned out pretty =
-satisfying.
+Hardware: Intel Wireless-AC 3168 Bluetooth (USB 8087:0aa7)
+          "Legacy ROM 2.x revision 5.0 build 25 week 20 2015"
+Headsets: Sony WH-1000XM6 (HFP fails); Sony WH-1000XM5 works on the good ke=
+rnel
+Distro:   CachyOS (Arch-based)
 
-The trade-off is that PMDs crossing the device boundary are now backed
-by system memory as a whole, including vmemmap outside the requested =
-range.
-Later ranges in the same PMD reuse that ordinary mapping, and small =
-devices or
-memory_on_memory blocks may no longer use the altmap for their vmemmap. =
-I'm
-just not sure if this aligns with the expectations for powerpc =
-maintainers.
+Good: 7.3.6, 6.18.65
+Bad:  7.3.7, 7.3.8, 6.18.66, 6.18.67
 
-Use a general-purpose implementation so we don't have to run into these =
-potential
-issues caused by conditional logic again. If there is an issue, it is =
-most
-likely in the general layer.
+Bisected with btrfs snapshots to the update that moved 7.3.6 -> 7.3.7 and 6=
+.18.65 -> 6.18.66; the only relevant hci_conn.c change between those is "Bl=
+uetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path".
 
-The final implementation of radix__vmemmap_populate() became the =
-following (much
-simple).
+btmon shows the controller rejecting Enhanced Setup Synchronous
+Connection (CVSD, HCI data path). The 59-byte commands are identical except=
+ for the transport unit size fields:
 
-  int __meminit radix__vmemmap_populate(unsigned long start, unsigned =
-long end, int node,
-                                      struct vmem_altmap *altmap)
-  {
-        /*
-         * The altmap decision is per PMD: a PMD-sized vmemmap mapping =
-can
-         * cover more than one section, and the range may span multiple =
-PMDs.
-         */
-        for (unsigned long addr =3D start, next; addr < end; addr =3D =
-next) {
-                int ret;
+  good: ... 02 02 00 00 00 00 10 10 0a 00 80 03 01
+  bad:  ... 02 02 00 00 00 00 00 00 0a 00 80 03 01
 
-                next =3D pmd_addr_end(addr, end);
-                /*
-                 * Only a PMD-aligned mapping that stays entirely inside =
-the
-                 * device may use the altmap.  Back the others with =
-system
-                 * memory.
-                 */
-                if (IS_ALIGNED(addr, PMD_SIZE) && altmap &&
-                    !altmap_cross_boundary(altmap, addr, PMD_SIZE)) {
-                        ret =3D vmemmap_populate_hugepages(addr, next, =
-node, altmap);
-                        if (ret =3D=3D -ENOMEM)
-                                ret =3D vmemmap_populate_basepages(addr, =
-next, node, altmap);
-                } else {
-                        ret =3D vmemmap_populate_hugepages(addr, next, =
-node, NULL);
-                }
-                if (ret)
-                        return ret;
-        }
+  7.3.8:
+  < HCI Command: Enhanced Setup Synchronous Connection (0x01|0x003d) plen 5=
+9
+  > HCI Event: Command Status (0x0f) plen 4
+        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
+        Status: Invalid HCI Command Parameters (0x12)
 
-        return 0;
-  }
+  7.3.6:
+        Status: Success (0x00)
+  > HCI Event: Synchronous Connect Complete (0x2c)
+        Link type: eSCO (0x02)  Air mode: CVSD (0x02)
+  (followed by normal SCO RX/TX traffic)
 
->=20
->> + /*
->>  * Not able allocate higher order memory to back memmap
->>  * or we found a pointer to pte page. Allocate base page
->>  * size vmemmap
->> _
->=20
-> -ritesh
+Userspace sees this as PipeWire "Failure in Bluetooth audio transport" and =
+falls back to A2DP; the headset mic never works.
 
+Happy to test the v2 btusb fix (20261213-fix_hfp-v2-2-2c796cdbe391@oss.qual=
+comm.com) on this hardware and report back, and can provide full btmon capt=
+ures if useful.
 
+Thanks,
+
+John
