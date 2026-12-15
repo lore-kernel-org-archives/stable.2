@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316744;
-	b=tC64bQ6CYQFQu4G3Eaf5j+wTIpnDCl0R2HvSo2ZhF4P7QcsFAu0aoytwShemXOjTCW+x
-	 84DEazif/Ub2X2qfELEKhqyBoZTQ2jGHx9w36xWrVLAZ75VTUT5upDqENWbG4EPllYGn0
-	 7vbv/xZeWEq1BFZ+npxAy/EusiU38OHTmSVbNu+f9wjMThJ1LfkgU9HuR42kWvhYzo64l
-	 iPPHdTJtviiY4GFzuGCjSij3NjGfKxwbCrF3sXCwPGPZdbgdRN2IQ2Y5mgnzXROqvKYDI
-	 UfQ7NcZi9gz3tpZMckb9iM+aHJ13RZHcmeIQ+tcIiMhkZlnprXbkf/AtgIU519WISaw==
+	t=1797316746;
+	b=y/iHfowdeNLGqssOzsyML338ZinychUmmuhTyPlOJ0h19/Yoi3pT+5qsZiUvQ2pisIYq
+	 TW92FMiA42Gyy5U2b9FzJinqxTKRrwe76WJXwGsytQr4yyRFrp56cX0hbv2sDCJyumgC8
+	 bxxao/xZy3RuUWh+I9EosfTZnsz/moy4IsLzUazHmfkX5qTfakBz0yqNn+tEFOyGHIQks
+	 /CGdCiWqlVsdgPyLOx28G6HquLjvEpySnfQzeYxtPiVyOrNSnrEqbuQKESoRpQUs2c2rN
+	 VVoFlq46NRqKEZ0LeqH3QsMAmoFBvYSovPjskyVwnzad0woiqPzRQuyqQdJC5LEUvBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316746;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=guZG2Kn9J8eN9YR91lND1aKNlo8S98YuIaPRUawwcJc=;
-	b=IY9hepgt/nAuro3DaSa229Snd8BeayTfuCDSEIUX35erV4w5ihjO/d61FWLoPETrZcgD
-	 j2A17ie+5P+a48XczmI2ChDvhc4B7ucc7OXkCbP5Y6prIejpwJVas/6kylBM0YKugf2JQ
-	 xVwXXyoIOsGHZAbVfg063lILlekFHgm8e2PoTYDO4KpNHIR8Lv79fjggert7AqL5VklMP
-	 THtHpLwvv3pcWC4V/Dzw0Fx/dZWEck2HCmVFsy4ajed8tRuOlqoTORBtTxu/Cshs6crLf
-	 8n3IePlkKwl6TPD/U2GrRMo45CTad+h8hGIkfHo48GMYpy/q+hPLRQ2O8k05saF3Flw==
+	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
+	b=VPeuuFfz1CdJhnD1HJ5aJ3hlF25vvSn+HaTS+d8+uocUmP/xGmoZJVar7asvls21rmzt
+	 1aNHHfIRnRK1Z573fziwUIbw66iU3CPbBunbEoJ9aTJ2ntu90b8pBcII0BN9HID30I6OK
+	 lHXdHFPbpsuJ62lxuzy+eJum6DkM0aKi0kJKi/+VkoLAbta1F9k1h+5GiDByeSEcdu5nf
+	 tE1MX3aOMAK7bi7W9nd3NBgxfbu/y9oiuEuqHjbjCD/87aMLNB/ZvWV+gZbxTMK2PSciB
+	 3wz1rsgsTwSNdZsw8xKOYN+eyzvfFaGobbKEKB3jAA03xhf3tmNbbN91T8qUZCRBsAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXvGpjyn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F51606A332;
-	Tue, 15 Dec 2026 06:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39D8606A681;
+	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXvGpjyn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D185F1F00936;
-	Tue, 15 Dec 2026 06:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCC91F01565;
+	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316744;
-	bh=guZG2Kn9J8eN9YR91lND1aKNlo8S98YuIaPRUawwcJc=;
+	s=k20260515; t=1797316745;
+	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OXvGpjynimdwcOu3NXHdf0vaJTs/GLWlj9/8OlHKDLgLRQolvegXQqoCNNZHbUgW7
-	 nlpX0Q+I6P3EqG5+HuNhth14X9OTpK5+n5eaTbrg1juYDn+Y2Gp1inlaUA6tky9Mal
-	 M3Ja06s8BzTB9+BZh/BoM8gzfOBbakfMesifiEcmPuN3scMwzDiZRkBRgGoV3cD4Oj
-	 pgUwUpKdGLr3C/LYIk7HT7RGgG9f9MxSk+BMX9y61CTQrH6E39QyTyHocdnf7MIkLk
-	 7m05RlDPuimSNicnHEhTqdbd6yI0eKdm71SEqW16yxs+COdAY1E/gXvQPDrHLsMQEj
-	 sxm6/j0GF0ffg==
-Subject: Re: [PATCH v2 07/10] can: kvaser_pciefd: Bound DMA word index against
- DMA buffer size
+	b=gPjqeT7Hl+W3dtmOR8WV7XQB9q57OpI6ui82q34piUBLQ97xfACzJNbGEIFnl0d8j
+	 kq7vazWJX99XdR0R2CIv9G8Z5GKsLeWXr8/Xu9ajrTsbU/92Xkfw9jwfzADEQjvs2X
+	 DnFA9p4moen1Mn+0u+r1os4ZAG2bDYvOCqSf314jhq2H0NiNKi5JJNRAFLIKTKJuqW
+	 /tj4UKZIyrsvJu0aTNzSGCk8Q3CG7hWA/iyZJnGfTMzTc2eYOxCpvPJvIOvmfG1tJu
+	 cNsUlGphhkVas2nCSO5vF+BRfW3rnh/9JbJ3/qVTCHJY2DFUuQk3KYAdzwZFWARxAo
+	 kSYgY2S5JW+2g==
+Subject: Re: [PATCH v2 08/10] can: ucan: Validate error and RTR frame lengths
+ in ucan_rx_can_msg()
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 15 Dec 2026 06:39:03 +0000
-Message-ID: <179731674336.3133.12228087034655184152@kernel.org>
-In-Reply-To: <20261213172231.3533738-8-lee@kernel.org>
-References: <20261213172231.3533738-8-lee@kernel.org>
+Date: Tue, 15 Dec 2026 06:39:04 +0000
+Message-ID: <179731674469.3133.8201625167847430394@kernel.org>
+In-Reply-To: <20261213172231.3533738-9-lee@kernel.org>
+References: <20261213172231.3533738-9-lee@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,105 +76,84 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch changes how kvaser_pciefd_read_packet()
-  (drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c) parses valid…
+- [Medium] The new error-frame length check in ucan_rx_can_msg()
+  (drivers/net/can/usb/ucan.c:588-593) drops more frames than the out-…
 
 --
 
-can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
 
-The patch bounds the DMA word index in kvaser_pciefd_read_buffer() by
-KVASER_PCIEFD_DMA_SIZE / sizeof(__le32) rather than by the byte size. It
-also makes kvaser_pciefd_read_packet() check that the header, timestamp
-and payload words fit in the DMA buffer before reading them.
+This patch adds length checks to ucan_rx_can_msg(). Error frames must now
+carry at least CAN_ERR_DLC payload bytes, and RTR frames must carry the dlc
+byte before it is read. Error frames also always get cf->len set to
+CAN_ERR_DLC.
 
-Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
+Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
 
-> diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-> index d8c9bfb202304..6cf04d4bf1a67 100644
-> --- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-> +++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
-
-[ ... ]
-
-> @@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
->  	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
->  	switch (type) {
->  	case KVASER_PCIEFD_PACK_TYPE_DATA:
-> -		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
->  		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
-> +			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
-> +					   p->header[1]);
->  			u8 data_len;
-> -
-> -			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
-> -							    p->header[1]));
-> -			pos += DIV_ROUND_UP(data_len, 4);
-> +			int nr_words;
+> diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
+> index a50e2e7e48a91..79d283e953f83 100644
+> --- a/drivers/net/can/usb/ucan.c
+> +++ b/drivers/net/can/usb/ucan.c
+> @@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+>  	/* handle error frames */
+>  	canid = le32_to_cpu(m->msg.can_msg.id);
+>  	if (canid & CAN_ERR_FLAG) {
+> -		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
+> +		bool busstate_changed;
 > +
-> +			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
-> +				data_len = can_fd_dlc2len(dlc);
-> +			else
-> +				data_len = can_cc_dlc2len(dlc);
-> +			nr_words = DIV_ROUND_UP(data_len, 4);
+> +		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
+> +		    CAN_ERR_DLC) {
+> +			netdev_warn(up->netdev,
+> +				    "invalid error frame len: %d\n", len);
+> +			return;
+> +		}
+> +
+> +		busstate_changed = ucan_handle_error_frame(up, m, canid);
 
 [Severity: Medium]
-This changes how kvaser_pciefd_read_packet() parses valid Classical CAN
-frames. Should the commit message describe that?
+Is this check stricter than the out-of-bounds fix needs? It returns
+before ucan_handle_error_frame() runs. An error frame with m->len between
+8 and 15 now loses its state handling, not just its payload copy.
 
-Before this patch, a non-RTR data frame with FDF clear and a raw DLC of
-9..15 advanced pos by DIV_ROUND_UP(can_fd_dlc2len(dlc), 4), which is 3..16
-words. With this patch the same frame advances pos by 2 words.
+Only two branches in ucan_handle_error_frame() read the payload:
 
-These frames are a real input. The driver advertises CC_LEN8_DLC in
-kvaser_pciefd_setup_can_ctrls():
+	if (canid & CAN_ERR_CRTL) {
+		u8 d1 = m->msg.can_msg.data[1];
+	...
+	if (canid & CAN_ERR_PROT) {
+		u8 d2 = m->msg.can_msg.data[2];
 
-    CAN_CTRLMODE_CC_LEN8_DLC |
+The CAN_ERR_LOSTARB, CAN_ERR_BUSERROR, CAN_ERR_ACK and CAN_ERR_BUSOFF
+handling uses only canid. The existing len check already covers canid:
 
-At the end of kvaser_pciefd_read_packet(), this check uses pos:
+	if (canid & CAN_ERR_BUSOFF)
+		new_state = CAN_STATE_BUS_OFF;
 
-    if (unlikely((*start_pos + size) != pos))
-        return -EIO;
+Before this patch, a short error frame without CRTL, PROT or RTR set was
+handled safely. The state change happened, and cf->len came from
+can_cc_dlc2len(len - 8), so the memcpy() into cf->data stayed in bounds.
 
-So only one of the two strides can match how the hardware lays out these
-frames. With the other stride, each such frame returns -EIO, and
-kvaser_pciefd_read_buffer() drops the rest of that DMA buffer.
+With this patch, a short bus-off error frame only produces a
+netdev_warn(). can_bus_off() is never called, so restart handling does
+not run. The bus_off, arbitration_lost, bus_error and tx_errors counters
+are not updated either.
 
-The TX path in kvaser_pciefd_prepare_tx_packet() writes the raw CC DLC
-into the header but copies only cf->len (at most 8) bytes of payload:
+The UCAN protocol documentation says errors are encoded as CAN error
+frames, but it does not give a required m->len for them. The previous
+code treated the error frame length as variable. It is not clear whether
+real firmware ever sends shorter error frames.
 
-    can_get_cc_dlc((struct can_frame *)cf, can->ctrlmode));
-    ...
-    packet_size = cf->len;
-    memcpy(p->data, cf->data, packet_size);
+Would a narrower check close the same out-of-bounds read? For example,
+require len >= 10 only when CAN_ERR_CRTL is set, len >= 11 only when
+CAN_ERR_PROT is set, and a minimum length when CAN_RTR_FLAG is set on an
+error frame. Then copy min(len - 8, CAN_ERR_DLC) bytes into the already
+zeroed cf->data.
 
-That suggests the new 8-byte stride is correct. If so, this patch also
-fixes a separate RX parsing bug. Could that fix be described in the commit
-message, possibly as its own patch with its own Fixes: tag?
+If the stricter check is intended, could the commit message say that
+state handling for shorter error frames is dropped too? Right now it
+only says:
 
-If the hardware does pad CC frames with DLC 9..15 to the FD length,
-wouldn't this instead be a regression for those frames?
-
-The only mention of this change is the v1 => v2 note below the "---"
-line, which git am drops. The commit message describes only bounds
-checking:
-
-  Bound pos by KVASER_PCIEFD_DMA_SIZE / sizeof(__le32) in the loop and
-  validate that the header, timestamp, and data payload words fit within
-  the DMA buffer before reading them.
-
-Since this is marked for stable, would it help to spell out the change in
-behaviour there?
-
-> +			if (pos + nr_words > max_pos)
-> +				return -EIO;
-> +
-> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
-> +			pos += nr_words;
-> +		} else {
-> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
->  		}
->  		break;
+  "Check that error frames carry at least CAN_ERR_DLC payload bytes"
 
 [ ... ]
 
