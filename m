@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797303722;
-	b=FSVnUbek2YxxK0CJ9ouO8Wf9NSh2h4OBVdUyQg+shRdIz1dsVV7JjexlxE/CfhBMZVbZ
-	 V4BP+XjGyN1MXILf2GU0LzIufhkLjFxnSdiQ2+UEYp68VuZyU5a42J3cuCZ/RUwufjwSi
-	 uMl20+9QgkVO6MuPEG1NxWK0Ato5jYgM5CpZwacNMLVrWuKjBtnypZ7cNV2rLl0ncij54
-	 KEbe0Ep/kwkBP0dVfqfg6Q39E/RRC4RFD0YLAKuE3YNgZWagMsXe8fJzFMfcz0F5KazfK
-	 K72KvPQpKFSL6x8vJNpPji5ki9uk985zqylgoKTtjh7KQ7eA8DVSKAQsRjO58W0yIxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303722;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NbeMOzb0InqrXpuvjmbEGgjNHOeQJCLKzH3cM7xEIP8=;
-	b=gIUb/jpv1SXIF/js56J8Ac6XW6C+5qPDi9a9LrQE9Xv0BMXh3XLbd5dhHU0vOJrgPnBb
-	 2kJlNJR2Olm8a+xT2earfHquMuFwN7ueDI2KejC6zN7DXo/G4DqhrGEUZzpigslHD5wG6
-	 6PRsP9aNDDenmE2kvXKTasv5h2IMmOe56hmHYjs2ACp0MBwtkUnQicKKpPx9KhHa6vzJU
-	 cs8oSRQmZKGMiOprLMcSuYWwMmyKmiVlwc63mUkF7VRGYk2POcrca+UJlz2gM/Qyr7dhj
-	 Mn/nerVGumsAYKKlc1ooNA+7Q3zVC6PJ2R0CS4vfcyLaMQPshGFxe/e+uvXD0Kz9yEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at1KdSDF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6EA606A31F;
-	Tue, 15 Dec 2026 03:02:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797303865;
+	b=Wb0i8lKL61HZcjf+/A+kdmDm1qmXbO2e78ALouxW+34KDfegb9tvT4mfzCItvTz2b2MH
+	 I8qfWR0j/RBFixsN7a2XiqLKYI71Yp5D4li4WAtJQiG4dTrkgs3IKM5td1Wn9kvOTusti
+	 7E6GikGdiyd4//b4TYq+tcDCrpaY06tLIVt+Fwl6JR7+4uY2Sg9doVbMyq82pEVc6Q23o
+	 HwV65Szuq7Vq4kvahxfbsbdtx289YOYrhJllnSKiAN3I/L33aLXU8Cu+waUEiRkDF8fGi
+	 ThP4gMXX56inoqJTnx+YWAiUZ3mpjxRi+jGqXWGn4SwHeemkrzxJVyMTl9pyb177KQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303865;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aMcSBXA1LMp82FMfGdFX/NZtvtIpbf1LbjXDC4Vnw6E=;
+	b=OPUweNIaCdfp+nOQ303qZ6yMjnRahNUyQYgJBmp9SJxKmLFFWji5p9/MjIXlvRMofqoF
+	 zugIBRzk01gqlRu0ZQAMoHrtLxcHut0y7rABZxMQ30Cr/8ivLQKhIgmkdiX+7ZRy49kjV
+	 EB1r5YM8vcTh88ixarZ9t4qHr/T8QmXv1jdVjlVTyK/M9TpDHLPcmqOu22bUJbeVBo6d/
+	 7+9JjkelqlWAx3J9U8GygoY6zMTJ/4O4+M6YPXcZC/GPxzv5HdJpZgm3m5M7ko/LWVI9t
+	 zpKR6azQWHz2pwFZJqwI33yIiNrTDHRzyD3Y7q9i/IvDzi2JziC9xO3m5USv1+8E0FQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="Ga/XcljC";
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AD20606A31F;
+	Tue, 15 Dec 2026 03:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD20606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at1KdSDF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797303722;
-	b=p3JwT5jb3i0pAJL9EY5VswuhEGBVBjGxwTDZ7RWPiKzxs3P91+/gtzThzRaxCTcFJUyz
-	 4uA9+og5mXPtjgj8fP+VDMfjtSgGJqRSfyKjrd6JgH+8woYi4HBT/ZLKYDXDixxiJBxcc
-	 JSlTJH6F2JtgT8ya2t4qdZiHgraODLhBcXCGy7JvvpNxxcCIB62xU4QRXYvxjBLwWTQlH
-	 32wd47BosWP+Q4WutrrYUZDHSYL0rafo8a95pu5VpKepGplDONOjddjPERDbYGoIllmR4
-	 p/GroBEoKa+oI7cERVkr+BcjBsof/mljy4489V3HU564nhIvlk7qQpi1+v1iolD/+4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797303722;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NbeMOzb0InqrXpuvjmbEGgjNHOeQJCLKzH3cM7xEIP8=;
-	b=kSYyeV+1Zwxon4HUckSzXlLxj2KFBgiC+AxzeZxiz9CZ4KzIsAapcG473t2gNUd+EBCy
-	 BkjNey9LEYzSbM/ujKllQbUPNjrdefhhhbn9Q2BThxIsA/s7wApxlDr/nVtCRCUbx3DPB
-	 BqMxeGb8ZOs9NVeajAerkoh5Pp6jS1hRIFjxKu+5nDFv8JG3muORBFbm5pGyhGGjsoUZr
-	 wab9yUNZ36BV7tBDzs/XOTaRslxbrzZySY1n6ScpGhqeO+MBycasC+8S5uINswzKrl6ex
-	 9q/wHRrLWHStbCzgT6t/r/eIC0BQNRsDfba3ePCQwnaBeVf8CHpz+yY5Br9VqSJ0nHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 744C51F01566;
-	Tue, 15 Dec 2026 03:02:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303722;
-	bh=NbeMOzb0InqrXpuvjmbEGgjNHOeQJCLKzH3cM7xEIP8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=at1KdSDFw+HqWCnqPEuzEE2mqE9PxoB01Csot/TGV4UoBHJn38MQ6IHhZbZGnPLMv
-	 tkSBMFjnS6Fm2MDQO/q4Vbl6+M3QgxIjEr7BFSw9g221M1rrVQEe2lrfzJdB4CTXpN
-	 K6F9WzP+aMEMJousFLOxLPolWZ/ElZZkwpJfqvhb+bfKrFqtuOd6Ffsgm0XnANqYxm
-	 290LBaXFQ6JEtqvrzYKQROTJ4uIVM06jEj8FJgPxzgb9d4MDK3PB7Vu2XbWAgW1wod
-	 J2PuCwvwoHR2aHjZN1SV99Df0JhXTF7wVidkVe99Vydw4aS58ONi2XkcTRluCi5ocJ
-	 RKWhfgwGgmupA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C490853F43;
-	Tue, 15 Dec 2026 03:02:00 +0000 (UTC)
-From: =?utf-8?q?Tom=C3=A1s_Senart_via_B4_Relay?= <devnull+ts.perfloop.ai@kernel.org>
-Date: Tue, 15 Dec 2026 04:02:00 +0100
-Subject: [PATCH] io_uring/net: don't append bundle recv after dropping ring
- lock
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Ga/XcljC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Ga/XcljCLUztY7QinLZIQp0JGBS4fViyPviipoldO9qEx3q0QoV4iw6MxbkFEtFGVtWI2+axro4hP
+	 e7bb0hFREMjP99JVjAjabLOBc8vevuFLkQfMgbDqfSZXUEJUrKOEoNOSadLmPDN+BkSGOGsTisCdRV
+	 P+5Nw0M1cIUjKVHE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b20ae351b9-ce224;
+	Tue, 15 Dec 2026 11:04:21 +0800 (CST)
+X-RM-TRANSID:2ee36b20ae351b9-ce224
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b20ae33cb2-423dc;
+	Tue, 15 Dec 2026 11:04:21 +0800 (CST)
+X-RM-TRANSID:2eea6b20ae33cb2-423dc
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: Amit Shah <amit@kernel.org>
+Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	"Jiaming Fan" <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] virtio_console: treat the ports as unplugged after a
+Date: Tue, 15 Dec 2026 11:04:06 +0800
+Message-ID: <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
+References: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,154 +76,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-gx7q-bundle-recv-contig-v1-1-cfd479eecfe6@perfloop.ai>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQ6CMBAFr0L221ULCuJVjDFtWcoas9UtEBLC3
- QX9nJc3M0MiZUpwzWZQGjlxlBXMLgPfWQmE3KwM+TEvTW7OGKbqg26Q5kWo5Ef0UXoOWDtzaV1
- JRVt4WO23UsvTr3y7/zkN7km+33Lbw9lE6NSK77YpKgeWA8fHoCwBq/0JluULV3q4IKEAAAA=
-X-Change-ID: 20261215-gx7q-bundle-recv-contig-9b18fb6e3f3c
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797303720; l=5357;
- i=ts@perfloop.ai; s=linux-zswap-send; h=from:subject:message-id;
- bh=jZurMg2CEkW/RZFM6WY/LattpGVBCokXOk5t/EWsQF8=;
- b=xyq5DS5zrM3Tx2tFj0f7Kk9qWTbBOCNIRAT8XtqhnjJtmbJim6Dmthp9AcuwDU2/eA2r3+2Qi
- wPAPJlVuwEVDcSCFrveZ7nYAeiXDwaBxGiyt+qNp6qk3uOKk/5u5Hwt
-X-Developer-Key: i=ts@perfloop.ai; a=ed25519;
- pk=b+DBayzsW8pO9vRMlsrjlegfP4eogiqFEXM4mEKusH8=
-X-Endpoint-Received: by B4 Relay for ts@perfloop.ai/linux-zswap-send with
- auth_id=1492
-X-Original-From: =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>
-Reply-To: ts@perfloop.ai
 Content-Transfer-Encoding: 8bit
 
-From: Tomás Senart <ts@perfloop.ai>
+virtcons_freeze() frees the virtqueues, but the ports keep their
+in_vq/out_vq pointers.  If virtcons_restore() then fails in
+init_vqs(), the driver stays bound and those pointers dangle.
 
-A bundled receive completion reports a single starting buffer ID and
-total byte count, so every buffer appended onto that completion must be
-contiguous in the provided buffer ring.
+Mark the ports unplugged in the restore error path, like unplug_port()
+does: the buffer paths already bail out on !port->portdev.  Plug them
+back in on a later successful restore, make remove_vqs() idempotent,
+skip the freeze() teardown when it has already run, and guard the paths
+that dereference port->portdev unconditionally (unplug_port(),
+resize_console(), splice_write -- the latter even on a plain unplug).
 
-In io_recv_finish(), the IORING_RECV_RETRY append path does not check
-whether the ring buffer list is still held under the current uring_lock
-(sel->buf_list != NULL). After a partial MSG_WAITALL receive commits its
-initial buffer in io_net_kbuf_recyle() and suspends, or after an
-unlocked io-wq selection commits its buffer and drops uring_lock,
-another request sharing the same buffer group can consume the next ring
-slot. When the first receive finishes its buffer with msg_inq > 1,
-io_recv_finish() loops to select a later, non-contiguous buffer and
-emits one combined CQE starting at the first buffer ID. Callers walking
-contiguous buffers from that ID read another socket's buffer and never
-see the appended buffer, leaking it.
-
-The same break in contiguity occurs in io_recv() if the follow-up pass
-of an active IORING_RECV_RETRY receives -EAGAIN: recycling the unused
-second buffer and returning IOU_RETRY drops uring_lock while the first
-buffer is already committed, allowing a non-contiguous selection on
-resume.
-
-Require sel->buf_list to be non-NULL before starting a bundle-append
-retry in io_recv_finish(). When an active IORING_RECV_RETRY pass
-recycles its uncommitted buffer on -EAGAIN, complete immediately with
-sr->done_io instead of suspending (leaving multishot requests armed for
-poll), and preserve the first pass's IORING_CQE_F_BUF_MORE flag when
-the retry pass consumes no bytes.
-
-Single-pass contiguous bundle aggregation and ordinary non-bundled
-MSG_WAITALL receives are unchanged. IOSQE_ASYNC and legacy
-IORING_OP_PROVIDE_BUFFERS bundle receives now complete with one buffer
-per CQE, which is required to keep buffer IDs contiguous.
-
-This patch was drafted and tested in QEMU with Perfloop.
-
-Fixes: 7c71a0af81ba ("io_uring/net: improve recv bundles")
-Fixes: 41b70df5b38b ("io_uring/net: commit partial buffers on retry")
-Fixes: ed46f39c47eb ("io_uring/net: inherit IORING_CQE_F_BUF_MORE across bundle recv retries")
+Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
 Cc: stable@vger.kernel.org
-Assisted-by: Perfloop
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
+Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 ---
- io_uring/net.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+The bot review of v2 found the holes this closes: unplug_port() and
+resize_console() dereference port->portdev unconditionally, and a
+later successful restore never plugged the ports back in (in_intr()
+NULL deref).  The unplugged store is now WRITE_ONCE, to match the
+READ_ONCE in __send_to_port().
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 1da762f68..562098d1f 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -858,8 +858,7 @@ int io_recvmsg_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+ drivers/char/virtio_console.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 69046ae583ba..9cc7dd98165b 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+ 	};
+ 	unsigned int occupancy;
+ 
++	if (!port->portdev)
++		return -ENODEV;
++
+ 	/*
+ 	 * Rproc_serial does not yet support splice. To support splice
+ 	 * pipe_to_sg() must allocate dma-buffers and copy content from
+@@ -1205,6 +1208,8 @@ static void resize_console(struct port *port)
+ 	/* The port could have been hot-unplugged */
+ 	if (!port || !is_console_port(port))
+ 		return;
++	if (!port->portdev)
++		return;
+ 
+ 	vdev = port->portdev->vdev;
+ 
+@@ -1522,9 +1527,11 @@ static void remove_port_data(struct port *port)
+  */
+ static void unplug_port(struct port *port)
+ {
+-	spin_lock_irq(&port->portdev->ports_lock);
+-	list_del(&port->list);
+-	spin_unlock_irq(&port->portdev->ports_lock);
++	if (port->portdev) {
++		spin_lock_irq(&port->portdev->ports_lock);
++		list_del(&port->list);
++		spin_unlock_irq(&port->portdev->ports_lock);
++	}
+ 
+ 	spin_lock_irq(&port->inbuf_lock);
+ 	if (port->guest_connected) {
+@@ -1962,6 +1969,9 @@ static void remove_vqs(struct ports_device *portdev)
+ 	struct virtqueue *vq;
+ 	bool multiport = use_multiport(portdev);
+ 
++	if (!portdev->in_vqs)
++		return;
++
+ 	virtio_device_for_each_vq(portdev->vdev, vq) {
+ 		struct port_buffer *buf;
+ 		unsigned int len;
+@@ -1987,6 +1997,8 @@ static void remove_vqs(struct ports_device *portdev)
+ 	portdev->vdev->config->del_vqs(portdev->vdev);
+ 	kfree(portdev->in_vqs);
+ 	kfree(portdev->out_vqs);
++	portdev->in_vqs = NULL;
++	portdev->out_vqs = NULL;
  }
  
- /* bits to clear in old and inherit in new cflags on bundle retry */
--#define CQE_F_MASK	(IORING_CQE_F_SOCK_NONEMPTY|IORING_CQE_F_MORE|\
--			 IORING_CQE_F_BUF_MORE)
-+#define CQE_F_MASK	(IORING_CQE_F_SOCK_NONEMPTY | IORING_CQE_F_MORE)
+ static void virtcons_remove(struct virtio_device *vdev)
+@@ -2188,6 +2200,9 @@ static int virtcons_freeze(struct virtio_device *vdev)
  
- /*
-  * Finishes io_recv and io_recvmsg.
-@@ -898,8 +897,13 @@ static inline bool io_recv_finish(struct io_kiocb *req,
- 		size_t this_ret = sel->val - sr->done_io;
+ 	portdev = vdev->priv;
  
- 		cflags |= io_put_kbufs(req, consumed, sel->buf_list, io_bundle_nbufs(kmsg, consumed));
--		if (sr->flags & IORING_RECV_RETRY)
--			cflags = req->cqe.flags | (cflags & CQE_F_MASK);
-+		if (sr->flags & IORING_RECV_RETRY) {
-+			if (consumed > 0)
-+				cflags = (req->cqe.flags & ~IORING_CQE_F_BUF_MORE) |
-+					 (cflags & (CQE_F_MASK | IORING_CQE_F_BUF_MORE));
-+			else
-+				cflags = req->cqe.flags | (cflags & CQE_F_MASK);
-+		}
- 		if (sr->mshot_len && sel->val >= sr->mshot_len)
- 			sr->flags |= IORING_RECV_MSHOT_CAP;
- 		/* bundle with no more immediate buffers, we're done */
-@@ -907,9 +911,12 @@ static inline bool io_recv_finish(struct io_kiocb *req,
- 			goto finish;
- 		/*
- 		 * If more is available AND it was a full transfer, retry and
--		 * append to this one
-+		 * append to this one. Only do so while the ring buffer list is
-+		 * still held under the current uring_lock; after a partial
-+		 * retry or unlocked selection, a new selection may not be
-+		 * contiguous.
- 		 */
--		if (!(sr->flags & IORING_RECV_NO_RETRY) &&
-+		if (sel->buf_list && !(sr->flags & IORING_RECV_NO_RETRY) &&
- 		    kmsg->msg.msg_inq > 1 && this_ret > 0 &&
- 		    !iov_iter_count(&kmsg->msg.msg_iter)) {
- 			req->cqe.flags = cflags & ~CQE_F_MASK;
-@@ -1284,8 +1291,14 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 	ret = sock_recvmsg(sock, &kmsg->msg, flags);
- 	if (ret < min_ret) {
- 		if (ret == -EAGAIN && force_nonblock) {
--			io_kbuf_recycle(req, sel.buf_list, issue_flags);
--			return IOU_RETRY;
-+			if (!io_kbuf_recycle(req, sel.buf_list, issue_flags) ||
-+			    !(sr->flags & IORING_RECV_RETRY))
-+				return IOU_RETRY;
-+			kmsg->msg.msg_inq = 0;
-+			mshot_finished = false;
-+			consumed = 0;
-+			sel.val = sr->done_io;
-+			goto finish;
- 		}
- 		if (ret > 0 && io_net_retry(sock, flags) &&
- 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
-@@ -1322,6 +1335,7 @@ int io_recv(struct io_kiocb *req, unsigned int issue_flags)
- 		io_kbuf_recycle(req, sel.buf_list, issue_flags);
++	if (!portdev->in_vqs)
++		return 0;
++
+ 	/*
+ 	 * Block TX paths (put_chars, __send_to_port) before resetting the
+ 	 * device and tearing down virtqueues.  This prevents races with
+@@ -2245,12 +2260,18 @@ static int virtcons_restore(struct virtio_device *vdev)
+ 	portdev = vdev->priv;
  
- 	sel.val = ret;
-+finish:
- 	if (!io_recv_finish(req, kmsg, &sel, mshot_finished, issue_flags, consumed))
- 		goto retry_multishot;
+ 	ret = init_vqs(portdev);
+-	if (ret)
++	if (ret) {
++		list_for_each_entry(port, &portdev->ports, list)
++			WRITE_ONCE(port->portdev, NULL);
++		portdev->in_vqs = NULL;
++		portdev->out_vqs = NULL;
+ 		return ret;
++	}
  
+ 	virtio_device_ready(portdev->vdev);
+ 
+ 	list_for_each_entry(port, &portdev->ports, list) {
++		port->portdev = portdev;
+ 		port->in_vq = portdev->in_vqs[port->id];
+ 		port->out_vq = portdev->out_vqs[port->id];
+ 
+-- 
+2.53.0.windows.1
 
----
-base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
-change-id: 20261215-gx7q-bundle-recv-contig-9b18fb6e3f3c
-
-Best regards,
---  
-Tomás Senart <ts@perfloop.ai>
 
 
