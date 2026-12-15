@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360981;
-	b=Uvsao+UQg2MPmeQ6jRQW1+1VneEkQVu1+FAH+pk/BXRrVbHTVt725XAz+i/r1I/nlXBQ
-	 m8kEcz8UT1gRerJQaV/EDJNyg/eSaYsj7lkzjmf5PIrBGj9grIHxmxTomrGnNATfD4Fla
-	 UT/q5bDglOXtzAkn1Yutwk2KabdrziZcslQayUibKWZQDQEeI7/HUv6loqEatEvjsuCTr
-	 QTwMIyXIR8zqSh3pbuobkFMr1A2sEn79OYyuyKDQsH8IXtCPXRvJ/ORTMQVNigk1wzbxc
-	 JwO3DYMiE1+v02iJ8OSC0piydngBP7HWeDkKKHybNe5FsYPFumbRG7ewoEc7NgG4zQQ==
+	t=1797360982;
+	b=zKj/dYEOoD7xLqbdMr6+dtFty6i0cCyHDpb2CeHcrwfQvbBxdgH4y42WpZU1FpPMFZ+U
+	 Fc+9vGn02uTkR91C2BiwXh8al5ALjXb/q2oBAZi+rsQgmuaZH2KuwWjUc04tz1vQxG+U7
+	 GKO8Gw/7nGwy8yQyMFTEui92YQH+Vsd/pRQW24HT6KmW6OQTKuznggpA6xowqXnynIFay
+	 iquXNye4r6qRrPWLjgQMrh4vubDWD4CJA6ASxisClqRybGGuwCGjdkyTfC3e4F81F4X9W
+	 DvUtTlwOgkKKHK8s+dGZ34eYTuIzrSipmksYU6PYGSam+b7SlwJ+x5eAAhkduu+vnYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1nmXy8EalIpAjSoiKto7x8zaJhoS3ZgF5pxOWEAuAHI=;
-	b=3oo8Xn5hkxozUFr47KaGhWDfKVrUb3JZIwdqdnLsDVHW6NxpdELR65R4f/TwQY1d1IL+
-	 493BlFQ0s1QZJRzeu//ZtvYt3uWe+jN0cjmGBuCIcJN9TnScztms4t+/Dr9EWkGyiopVa
-	 J3MxUlcCjM+kUfc+vJVUBjgt3gDJ0JgburwExBiNj5IorLIDwuFaHGAqdH4Ku5uqd1Db4
-	 NOBh98IeDIR6Zak+40YjLrhutNLZ5SVuPxlJPtxM0sEVnZSB+6y4JC+MOoV8iE/6eU5Ed
-	 rgYKCIrDrm4BWKCLRohii3IEvrWa55YlADWtXSnqxnZqcJNZ3Au9loJedPTQfQ3MjJA==
+	bh=js5MocxleknkGG4WayYg5tQ4wnEyS3aDkoKBZGJRAKA=;
+	b=vxmj95KRNe7I5kOUx8KnfElO7BqxH9C5X9DTzE/qVgIWVFu0O2hC8UnSVUNWsC0jnXdG
+	 Si5F9J+P0pf8hVhMNDdKPOn8sOLXVfWzmaBukpKU8WTOOVBHhxg/zzgOIsnBG3ZkbU6PG
+	 uuifyQufN3JuO9YCMsNEnavrOrX2DVvRNaolthoxupTDl4aavysmXyuFgrcTuygti5zFx
+	 T6gXJ3cjm4VgZPEcTLSjxbqBrIaWwJC/Dj6+b0d/d8B9ELi7zQLCk1Lh/HZjKin6247JU
+	 tJNwGj4IHe22sqJ170Z12oGkazRbtzo7CxhGV5jubpnaGzuGGXz8+eARimp1LTSrYOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9junzEw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYWfh3EN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E936B606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3962B606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9junzEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A30B1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYWfh3EN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134B81F01564;
 	Tue, 15 Dec 2026 18:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360980;
-	bh=1nmXy8EalIpAjSoiKto7x8zaJhoS3ZgF5pxOWEAuAHI=;
+	s=k20260515; t=1797360981;
+	bh=js5MocxleknkGG4WayYg5tQ4wnEyS3aDkoKBZGJRAKA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F9junzEwSBiVrNX11aAoAoftpIDkARD6gRGm925m35lKMLDn9D6ZriK5FEUJGHD5/
-	 Ql2Qn+QusKv/qSYatDsCFvKDZw2KExffWVvHhtYPFlm76K20KTYn2JLOFYX4r+BYZB
-	 /jHMImMfJPrRvj2AChRifXsU0IK252B/aMW/1c1WCUBUcVPsTbSYDajOK8ZZw0AdUA
-	 5RQwVLPOJtEpg620Jk0ZS+J6sR/+MVr3t84gXnwnYP/OKqf6bhHT+4h0AHAhy86JzE
-	 WivKInZhOrzXOgsaNbo5CTnBAdMhB9OAcrDikcUEARts6QRVg5CMcPGAxfFqABzKRi
-	 PRztjDXDXX3fQ==
+	b=nYWfh3ENnLqK4l0O0UZd2WPzBE3kc8rxbfX91q2Pq9nkU8wkoZydfJrfW2F8UfmuG
+	 7nZbhaU6NnoYYNmzW9dMXU+RmdrgNsEYbIPyqiOHe+6UDbcgd35r6cRxI7gkQrMwdm
+	 v8B2h26iM0uQWSYIPTFD/JgVct2xKddJfnmCjdhN7LQk5OW+Kyq0RanepN1JIKGUSK
+	 gjkK/J6u+VqlkfaTUtU/n+b2cXpdo933pY8rX86e5C3wJIAjkpoYwiWI+d8RYaeinQ
+	 pngSzdSPYiBif2KHRbGmsA52g65g30bCKtSn0WO4Er+rwD6Ys5zWCnAmZBIAoygVNO
+	 M9r8LkqdH5CAA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>,
-	Shannon Nelson <shannon.nelson@amd.com>,
-	"David S. Miller" <davem@davemloft.net>,
+Cc: "Nikhil P. Rao" <nikhil.rao@amd.com>,
+	sashiko-bot@kernel.org,
+	Brett Creeley <brett.creeley@amd.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/3] ionic: Change default number of descriptors for Tx and Rx
-Date: Tue, 15 Dec 2026 13:56:17 -0500
-Message-ID: <20261215185600.1486459-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/3] ionic: reject Tx ring sizes below the minimum
+Date: Tue, 15 Dec 2026 13:56:18 -0500
+Message-ID: <20261215185600.1486459-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121543-devious-gestation-08b9@gregkh>
+In-Reply-To: <20261215185600.1486459-1-sashal@kernel.org>
 References: <2026121543-devious-gestation-08b9@gregkh>
+ <20261215185600.1486459-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,35 +64,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Brett Creeley <brett.creeley@amd.com>
+From: "Nikhil P. Rao" <nikhil.rao@amd.com>
 
-[ Upstream commit 4d140402c6e8b58c6ab76f716ae38c558bf5b080 ]
+[ Upstream commit c5aabb4fcbec182ac6e27fb04430d56780d0935a ]
 
-Cut down the number of default Tx and Rx descriptors to save
-initial memory requirements.
+ionic_tx_cq_service() wakes a stopped Tx queue only once
+IONIC_TSO_DESCS_NEEDED (44) descriptors are free. The threshold is
+sized for a 64 KB TSO skb at a 1500 byte MSS and assumes the ring can
+have that many free; a Tx ring of 32 or fewer descriptors cannot, so a
+stopped queue is never woken and the netdev watchdog fires.
+ionic_set_ringparam() only checks that the size is a power of 2, and
+the ethtool core only checks the maximum, so such sizes are accepted.
 
-Signed-off-by: Brett Creeley <brett.creeley@amd.com>
-Signed-off-by: Shannon Nelson <shannon.nelson@amd.com>
-Signed-off-by: David S. Miller <davem@davemloft.net>
+Reject Tx ring sizes below IONIC_MIN_TXRX_DESC.
+
+The stall was confirmed from the wake and stop thresholds, not
+reproduced. Tested on an AMD Pensando NIC: "ethtool -G <dev> tx 32" is
+rejected and leaves the ring unchanged, and "ethtool -G <dev> tx 64" is
+accepted.
+
+Fixes: 061b9bedbef1 ("ionic: Rework Tx start/stop flow")
+Cc: stable@vger.kernel.org
+Reported-by: sashiko-bot@kernel.org # Running on a local machine
+Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
+Reviewed-by: Brett Creeley <brett.creeley@amd.com>
+Link: https://patch.msgid.link/20261117-b4-ionic-tso-max-segs-v2-1-f9792566c5d5@amd.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 0778833b9602 ("ionic: limit TSO segments to the minimum Tx ring size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/pensando/ionic/ionic_dev.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/pensando/ionic/ionic_ethtool.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.h b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-index 23f9d3b8029a9..eef4e733b9547 100644
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-@@ -14,7 +14,7 @@
- #define IONIC_MAX_TX_DESC		8192
- #define IONIC_MAX_RX_DESC		16384
- #define IONIC_MIN_TXRX_DESC		64
--#define IONIC_DEF_TXRX_DESC		4096
-+#define IONIC_DEF_TXRX_DESC		1024
- #define IONIC_RX_FILL_THRESHOLD		16
- #define IONIC_RX_FILL_DIV		8
- #define IONIC_LIFS_MAX			1024
+diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+index 38c2695bc529e..6bc9671382885 100644
+--- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
++++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+@@ -654,6 +654,13 @@ static int ionic_set_ringparam(struct net_device *netdev,
+ 		return -EINVAL;
+ 	}
+ 
++	if (ring->tx_pending < IONIC_MIN_TXRX_DESC) {
++		NL_SET_ERR_MSG_FMT_MOD(extack,
++				       "Tx descriptor count must be at least %d",
++				       IONIC_MIN_TXRX_DESC);
++		return -EINVAL;
++	}
++
+ 	/* if nothing to do return success */
+ 	if (ring->tx_pending == lif->ntxq_descs &&
+ 	    ring->rx_pending == lif->nrxq_descs &&
 -- 
 2.53.0
 
