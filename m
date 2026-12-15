@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350481;
-	b=UIxMU2Lt/q0IS+J5oMFEmPdW8pZqnRFl8K2BIzPJeaZfahkB9zkCjNj5+kr/abgmh+uV
-	 Gqn0Arlw0xfR06InWmz6fgQYa4WMNdI7d5BEzK8pVDazYcBVj5U6l7kjGUHjHJvLl1em8
-	 JYy4wxRLRaZwdjWIUYoLMQ8+bzfcvXBhnqoA6qxj9HXcAobYdH1hPDhkkCrzgRmEiUj3k
-	 iboqxnsFathZANmP1gGydYT0168u+p9iXZL5bJGg6ZZCaqeOncvcfe4yZtUCe2LeNO85M
-	 Wni4h+GtP/7szKy/qxMewe0GSs9NyXwKy4H7wmXJKxRxM7883cFgOOvPibW9PW/4SrQ==
+	t=1797350484;
+	b=d0OLz6QunolR/+qLQ4wPxHZjeOT/ZCukSdtz0L+uh9jrmtGHaozrzdO0pf8B5CEo2C+h
+	 x0fKvOfkFCeNMPYzFVDDo+XopnWwooouzKTPBmh18CyS8/juzLjuMiWYNteYYbCKjJJqJ
+	 uuvRrkOVAqNm1c/8gWc4kgC6dKG1aLJ1DdPXs6c4lgKs3RXk4AYdo5T/7XXLDOogXCpxp
+	 jMs4wRaLDjUxVyfhgBQBv8TGZ0uD25lJa4bxHlc0SEtShCjaC0qY40d8+CVvANBv49Qav
+	 lZvAWLBbuZcttEEt2+4e3OQdZXnc3CruBtIHgKaeER2+jISlXmKDUVd5N4MmvzcBzwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350484;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UVB4PXjdDtyxw3dfddNC/kQ6HsJkBthG4sxFQlLMuEA=;
-	b=qAPgcC5fEwvhHxnEhF4/Qte1ieKpRFtvF9O5gtELc9xNrjKtOYVi8XeCVmc3nceJFZYh
-	 fuqVPwdN/8HRdpLLr16X5x/mW2dGNrS6t+BA1gE1nOA/e6cKx3SD5pIKZltxkHdla9UfO
-	 QeHEgtA1iso8yvCNgJl9+YuZAAp0fsF0lvBKisnc4TX30QqWWxJ9iEjyjr8PVEU+N9NeX
-	 F4jWkhGUQHbtKTvTtDD7rleX5q3Ys9S77GB4RGD9BG1X7HF19mSrwVYZkIOGbzqWBsi1+
-	 w1LbvodnIwiITCEaslO5sYZ2p4AqZiOF+AYcM+2LcNBPPsL4nHyglVIyy+9BAh/COHw==
+	bh=9sJXqi30m7QGuX0+0XU4aR7AYevwpHySqDJWwRwScfI=;
+	b=y5Aci1utEvwmN7mNlmQwE96yuV+C7twUL+ozBed2Xlupm2jWDukUDH7ZHkwW9zcmnV2s
+	 1ZVUHxPHikqdqyi5h+pDbYQG+E9mRH+k64cJ8n345wUrlEbrCR4PxvpiFrVk20PYKP+a8
+	 PnyAcoQ8UFILlEl0LmOF4+OzfM5e5ZnelugWxT5J94mqs2UxxsYi32Ab7kyUwHfmNk1WT
+	 mKm0XVl1znePNwIIweuUbZRujnJHuFVCknxo5VVhhezjENw21vxmtxdc5MRu3eF+wagyd
+	 OdCJDChsYJCzkAmBF998Y0wIFr14kcctjlZSo8mR7Id5zBUMMv6Mp+W7GoDwXjaniaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FMDDH16V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hHTGHGIO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D99606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74728606A334
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FMDDH16V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7DC1F0156F;
-	Tue, 15 Dec 2026 16:01:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hHTGHGIO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B411F01564;
+	Tue, 15 Dec 2026 16:01:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350481;
-	bh=UVB4PXjdDtyxw3dfddNC/kQ6HsJkBthG4sxFQlLMuEA=;
+	s=korg; t=1797350484;
+	bh=9sJXqi30m7QGuX0+0XU4aR7AYevwpHySqDJWwRwScfI=;
 	h=Subject:To:Cc:From:Date;
-	b=FMDDH16VUYlLXIUwzuOco3Xl7zaTykhWiT62lPv9ceM4g5YwtAZQOWZ837F5crNHO
-	 UDfm1XToO4CuLQAXrxibdY4YkaV+17XzXjbgxUeTvAk5AckRD/xB5U9mvKDNN745Mb
-	 H5NIRjJ0u7UXlsuxGLbXgGHhoaCTTeIyjk73Vg/A=
-Subject: FAILED: patch "[PATCH] thunderbolt: Keep the USB4 port when component_add() fails" failed to apply to 6.12-stable tree
+	b=hHTGHGIOJXtk0sZPnJWZwcuoeHqGrWeJHKtq5w4w/3aANpKgrDO3JzX3V/7uEpcLX
+	 5O4ue9VLrocaz/eeQV+qQ8vT8Mvv2DaswDYiUa1FTTLnu2C08Q9IyQcX0llMUlXYsG
+	 X0fWmGCik8wBWMZpP+SHQqnZWFaSlmr1bOZ+IGnw=
+Subject: FAILED: patch "[PATCH] thunderbolt: Keep the USB4 port when component_add() fails" failed to apply to 6.1-stable tree
 To: stevewong@hust.edu.cn,alok.a.tiwari@oracle.com,kaixuan.li@ntu.edu.sg,mika.westerberg@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:44:43 +0100
-Message-ID: <2026121543-unblessed-ramp-6828@gregkh>
+Date: Tue, 15 Dec 2026 16:44:44 +0100
+Message-ID: <2026121544-atypical-childhood-6cf2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 65f634533c8eacd6e6e8acb38cd905ce11e765ef
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121543-unblessed-ramp-6828@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-atypical-childhood-6cf2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
