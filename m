@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375426;
-	b=mOUHq0diM01D68virI0j77aYHRVlYrKh65AabVK7RDqSXHgp9i5HIOuJ+r0ymuYVBA2O
-	 6nKRVLZI08jr3VVpAhl+qoB1paWasumXzBfA+5EILbdL1Hn1jy0nB7OHitSaRl1N9W5CO
-	 CLEJ55jEvFTvDpFOhYh08HMYZtKwy64obNuilwYp6OEBWelfgPWsVD0wjDZt8YzZ4aQJP
-	 jQkJMPxAluHxauEkc5jTZBRf/U21GiCtJUXvbH1RkNcD3fIP16TEup6A3WeqOqdmrRywM
-	 MMJjE/ucKc+YSl6Bqc4TptmZTsfWDLd0ExOW78Gf47BzJl3jy+6wRhcYhEc+RoncyJQ==
+	t=1797375478;
+	b=OsKdFhvr/tUs7B2/S5wW2URRavWIWJ/MR8+7AJt699BhBDlFWev8T/6Yf1MGPYT0bada
+	 SiVeZZqfgGcXAbf41Wgkf3h1jytYeoeCYcaNfM7aJ6GGylnpg+mvS+lVHIkjhjakd+U3T
+	 VZ/ZcoD0QCN+cNWAiSsyBC8EJwe1xqie5NaWxy7rn9Otvl/dj+sgCJyT4hxJQqKyw4oX9
+	 wwfFgyKjxaFZB5+EzadxxjEY4qOh29iscUt3Jo9muTykwYO6NsW1Ucvk+i4F3AZwL2MwA
+	 D6vBJ2jS/LsQdrf1Dq7nKLwlD7fiE0LFn9bk0uW/tyhK6DVbIroH3BECtEQyFcyTz4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=h9Mq7XpKHb2vrfRWziTNYoYxYcNg8fP2r75uladOrmE=;
-	b=vtwysZGGQRx2T/QSgN40OOUe5KWZfA7pbvIenr568ZNLxIGXNF0wt7jlPo3AjbyMY4hv
-	 PjnmPIqmhMFGNAOIti8fs2F0m/oO7d38vR7orf7xqO+N/kt14UKkn4VsBGlQRjr4NsOCr
-	 IQ7lIsLLpaDlGEPkUkxaa47eiWL6NUmz8J3SV2If8vo2stx8IXd3mjiaUDqoiVb6ErPfp
-	 zV2NAQgew7vNgaqMbPmvQRQ6CC82Axyk0kq1OfS4gbVIyaVgyXk/VboqsoF6YBj7DCJXi
-	 UkBHqDqi0Vzs/RqKhHlDSeYqYfKcqyOLRClORFEgd1J/nqYlu0j3ogAMyrR6s04hFiA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0rXvL15u3cy3JIG1BGhz97j++jIBo3VsZp6JjcWIXfc=;
+	b=3xyO2dkcDhEmJqDcc+k4L8CXJD3o1EAypMyHIcFNk9U71S9fEnwTFzkGWGQCBdgF83IS
+	 OLByR/QbV6E6krkkx2fCXrRBA0XAAEQ4u8RNQDm6QlDMN4//VLuVFACIgfisApwVFImZv
+	 CJEuUb7cTmImPDor3ok8ZRt0lqeGDOBB0j7+u6UwNOBrZf6VG8cDs010rh0wPbnxPLCvN
+	 fgnRAFcZmyXL8PLhwrvIgT8hpauFzOZ3RHEKUtDOu9Pgbk9l6KmBkOUqnHrQFSY3A7tS7
+	 2+Qm7dexLWTBxIV0yKUhOP10cKd28BhdhRLEAKWfH+zSQKOwRGNAqIYMRFIf2SVdRlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZTNa5dv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKq1Hdk6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A5E606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E66C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZTNa5dv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E361F00936;
-	Tue, 15 Dec 2026 22:57:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKq1Hdk6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237321F00936;
+	Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375426;
-	bh=h9Mq7XpKHb2vrfRWziTNYoYxYcNg8fP2r75uladOrmE=;
+	s=k20260515; t=1797375477;
+	bh=0rXvL15u3cy3JIG1BGhz97j++jIBo3VsZp6JjcWIXfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lZTNa5dvVkmp8RjfAZRipKVHUPYUkdICLHa5KNhp5DmIG5aSP/59MTo13PfwyHHA6
-	 ssLydmrlXklcFjdFATp3DI5mIwvKno/PhnZGrpuqceaklzY9Qtb69O/3mOw4CxcdQU
-	 8p9WciO15WbLAqorJlnwcgFA/1eZqb+F82j/VVzoIGVcdFQUNVoUD0Q1xGSc8qziFy
-	 HqlxkQmtecGvOIQYSyT/uGTcy2NBTPgiCcun7Q3bEJShQrNTK2UqBu7gR7zs+bJO9t
-	 AK1oQH6zlyDoxM93hSzxcSLA/tW+emmSKwRqVXmIZVP9ngkVRXYBk0UEzTnRKB4DkI
-	 SKZoU9MWmpacg==
+	b=eKq1Hdk6gcV2/y6T7tcpWEvWZVdVc+/VvvcteT/AnwC3nJIsBycDGE03xrbGGqKqE
+	 +uMo8S4X6XwucpUmR/46la0rgprohVeae2J7E099WG3BmLQmULNwaVLvfYJsOxR/8K
+	 L6wOaGNKB0oxZ6PiRdbkxJ3VtuOeJ6QwZBv+1suQ1VwSAYjuEF44pkGUh50oCnRQgx
+	 srLb2k/W1yOqpxT7uwv55me7Fjct1geH4Uq+yboXSzqa79UOUD0dQ5yKWVzboKwEwe
+	 IQROhauno69ly8gQiw37ANcMoxi3pZv2fiSeljGWg+1+WAJ6NG2G5EOSIx2h/APRPH
+	 h1ikhjTgmTbXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Xiaolei Wang <wangxiaolei01@kaihong.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+	superm1@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/v3d: Fix double free of query arrays on parse failure
-Date: Tue, 15 Dec 2026 17:57:04 -0500
-Message-ID: <20261215225629.3872820-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/amdgpu: add helper for determining removable devices (USB4, TB)
+Date: Tue, 15 Dec 2026 17:57:55 -0500
+Message-ID: <20261215225739.3931987-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121555-crusher-embolism-f9a0@gregkh>
-References: <2026121555-crusher-embolism-f9a0@gregkh>
+In-Reply-To: <2026121542-legibly-uplifting-3447@gregkh>
+References: <2026121542-legibly-uplifting-3447@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,503 +59,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+From: Alex Deucher <alexander.deucher@amd.com>
 
-[ Upstream commit 1c986bc5918cbbb438eb57211c9d0b3de2878cd0 ]
+[ Upstream commit 5ea445d4ac85931fc73a6f65a307a1de3cfd328b ]
 
-On a parse error the timestamp and performance parsers free the query
-array, and the job release path then frees it again: query_info->count
-had not been set yet, so no syncobj was put twice, but the stale array
-was handed to kvfree() a second time.
+Apparently some Intel TB ports don't set dev_is_removable() on attached
+devices and thus the current check fails.  Add a helper to check both
+dev_is_removable() and TB attached.
 
-Make the job the only owner: the parsers just fill the array and record
-how far they got. count is set before the parse loop, the arrays are
-zero allocated, and the free helpers stop at the first entry that was
-never set up, which keeps put-count equal to find-count. That also
-removes the inline kvfree() of kperfmon_ids and the count arguments of
-the free helpers.
-
-Tested on Raspberry Pi 5 (v3d).
-
-Cc: stable@vger.kernel.org # v6.8+
-Fixes: 9ba0ff3e083f ("drm/v3d: Create a CPU job extension for the timestamp query job")
-Fixes: bae7cb5d6800 ("drm/v3d: Create a CPU job extension for the reset performance query job")
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Link: https://patch.msgid.link/20261124113723.3055530-1-wangxiaolei01@kaihong.com
-Reviewed-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Called v3d_cpu_job_free() directly on early failures because extension parsing precedes scheduler job initialization. ]
+Cc: superm1@kernel.org
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6163
+Fixes: d9b3a066dfcd ("drm/amd: Exclude dGPUs in eGPU enclosures from DPM quirks")
+Fixes: 7b1c6263eaf4 ("drm/amdgpu: don't use pci_is_thunderbolt_attached()")
+Fixes: 432e664e7c98 ("drm/amdgpu: don't use ATRM for external devices")
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit b11c2bd60f0bba17c14a91b208ccb3071dc07520)
+Cc: stable@vger.kernel.org
+[ sashal: Adjusted patch context for the missing amdgpu_device_reinit_after_reset() declaration and direct CPU vendor and model checks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/v3d/v3d_drv.h    |   6 +-
- drivers/gpu/drm/v3d/v3d_sched.c  |  40 ++++---
- drivers/gpu/drm/v3d/v3d_submit.c | 172 +++++++++++--------------------
- 3 files changed, 86 insertions(+), 132 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c   |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 24 ++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c     |  4 ++--
+ 4 files changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
-index cf2b8f24b96cc..347d70e73e0d4 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.h
-+++ b/drivers/gpu/drm/v3d/v3d_drv.h
-@@ -568,10 +568,8 @@ void v3d_mmu_insert_ptes(struct v3d_bo *bo);
- void v3d_mmu_remove_ptes(struct v3d_bo *bo);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 06b80396c6c96..b3715e0fa1bbe 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -1263,6 +1263,8 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
+ int amdgpu_do_asic_reset(struct list_head *device_list_handle,
+ 			 struct amdgpu_reset_context *reset_context);
  
- /* v3d_sched.c */
--void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
--				   unsigned int count);
--void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info,
--				     unsigned int count);
-+void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info);
-+void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info);
- void v3d_job_update_stats(struct v3d_job *job, enum v3d_queue queue);
- int v3d_sched_init(struct v3d_dev *v3d);
- void v3d_sched_fini(struct v3d_dev *v3d);
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index d5e48ad63f159..add48568286c8 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -74,33 +74,41 @@ v3d_sched_job_free(struct drm_sched_job *sched_job)
++bool amdgpu_device_is_removable(struct amdgpu_device *adev);
++
+ int emu_soc_asic_init(struct amdgpu_device *adev);
+ 
+ /*
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
+index f28dec3630de5..781dc7ef854ac 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
+@@ -303,7 +303,7 @@ static bool amdgpu_atrm_get_bios(struct amdgpu_device *adev)
+ 	bool found = false;
+ 
+ 	/* ATRM is for on-platform devices only */
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		return false;
+ 
+ 	while ((pdev = pci_get_base_class(PCI_BASE_CLASS_DISPLAY, pdev))) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 7c2e019e1f95f..fbefbd8bdd00b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -378,8 +378,7 @@ void amdgpu_device_detect_runtime_pm_mode(struct amdgpu_device *adev)
+ 	dev = adev_to_drm(adev);
+ 
+ 	adev->pm.rpm_mode = AMDGPU_RUNPM_NONE;
+-	if (pci_is_thunderbolt_attached(adev->pdev) ||
+-	    dev_is_removable(&adev->pdev->dev)) {
++	if (amdgpu_device_is_removable(adev)) {
+ 		dev_info(adev->dev,
+ 			 "Runtime PM disabled for externally attached device\n");
+ 		return;
+@@ -1743,6 +1742,16 @@ bool amdgpu_device_seamless_boot_supported(struct amdgpu_device *adev)
+ 	return amdgpu_ip_version(adev, DCE_HWIP, 0) >= IP_VERSION(3, 0, 0);
  }
  
- void
--v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
--			      unsigned int count)
-+v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info)
++bool amdgpu_device_is_removable(struct amdgpu_device *adev)
++{
++	/* older TB systems don't set dev_is_removable so check both here */
++	if (dev_is_removable(adev->dev) ||
++	    pci_is_thunderbolt_attached(adev->pdev))
++		return true;
++
++	return false;
++}
++
+ /*
+  * Intel hosts such as Rocket Lake, Alder Lake, Raptor Lake and Sapphire Rapids
+  * don't support dynamic speed switching. Until we have confirmation from Intel
+@@ -1756,8 +1765,8 @@ static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device
+ #if IS_ENABLED(CONFIG_X86)
+ 	struct cpuinfo_x86 *c = &cpu_data(0);
+ 
+-	/* eGPU change speeds based on USB4 fabric conditions */
+-	if (dev_is_removable(adev->dev))
++	/* eGPU change speeds based on USB4/TB fabric conditions */
++	if (amdgpu_device_is_removable(adev))
+ 		return true;
+ 
+ 	if (c->x86_vendor == X86_VENDOR_INTEL)
+@@ -2691,7 +2700,7 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
+ 	    (amdgpu_is_atpx_hybrid() ||
+ 	     amdgpu_has_atpx_dgpu_power_cntl()) &&
+ 	    ((adev->flags & AMD_IS_APU) == 0) &&
+-	    !dev_is_removable(&adev->pdev->dev))
++	    !amdgpu_device_is_removable(adev))
+ 		adev->flags |= AMD_IS_PX;
+ 
+ 	if (!(adev->flags & AMD_IS_APU)) {
+@@ -4194,9 +4203,8 @@ static void amdgpu_device_set_mcbp(struct amdgpu_device *adev)
+ static bool
+ amdgpu_device_should_register_switcheroo(struct amdgpu_device *adev, bool px)
  {
--	if (query_info->queries) {
--		unsigned int i;
-+	unsigned int i;
- 
--		for (i = 0; i < count; i++)
--			drm_syncobj_put(query_info->queries[i].syncobj);
-+	if (!query_info->queries)
-+		return;
- 
--		kvfree(query_info->queries);
-+	for (i = 0; i < query_info->count; i++) {
-+		if (!query_info->queries[i].syncobj)
-+			break;
-+
-+		drm_syncobj_put(query_info->queries[i].syncobj);
- 	}
-+
-+	kvfree(query_info->queries);
+-	return !pci_is_thunderbolt_attached(adev->pdev) &&
+-	       (px || (!dev_is_removable(&adev->pdev->dev) &&
+-		       apple_gmux_detect(NULL, NULL)));
++	return !amdgpu_device_is_removable(adev) &&
++		(px || apple_gmux_detect(NULL, NULL));
  }
  
- void
--v3d_performance_query_info_free(struct v3d_performance_query_info *query_info,
--				unsigned int count)
-+v3d_performance_query_info_free(struct v3d_performance_query_info *query_info)
- {
--	if (query_info->queries) {
--		unsigned int i;
-+	unsigned int i;
+ /**
+diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
+index 739fce4fa8fdf..220f6be78f890 100644
+--- a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
++++ b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
+@@ -358,7 +358,7 @@ static void nbio_v2_3_enable_aspm(struct amdgpu_device *adev,
  
--		for (i = 0; i < count; i++) {
--			drm_syncobj_put(query_info->queries[i].syncobj);
--			kvfree(query_info->queries[i].kperfmon_ids);
--		}
-+	if (!query_info->queries)
-+		return;
+ 		data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
  
--		kvfree(query_info->queries);
-+	for (i = 0; i < query_info->count; i++) {
-+		kvfree(query_info->queries[i].kperfmon_ids);
-+
-+		if (!query_info->queries[i].syncobj)
-+			break;
-+
-+		drm_syncobj_put(query_info->queries[i].syncobj);
- 	}
-+
-+	kvfree(query_info->queries);
- }
+-		if (dev_is_removable(&adev->pdev->dev))
++		if (amdgpu_device_is_removable(adev))
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 		else
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+@@ -477,7 +477,7 @@ static void nbio_v2_3_program_aspm(struct amdgpu_device *adev)
  
- static void
-diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
-index 41615f41ac0da..c13bb10f408ec 100644
---- a/drivers/gpu/drm/v3d/v3d_submit.c
-+++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -124,11 +124,9 @@ v3d_cpu_job_free(struct kref *ref)
- 	struct v3d_cpu_job *job = container_of(ref, struct v3d_cpu_job,
- 					       base.refcount);
- 
--	v3d_timestamp_query_info_free(&job->timestamp_query,
--				      job->timestamp_query.count);
-+	v3d_timestamp_query_info_free(&job->timestamp_query);
- 
--	v3d_performance_query_info_free(&job->performance_query,
--					job->performance_query.count);
-+	v3d_performance_query_info_free(&job->performance_query);
- 
- 	if (job->indirect_csd.indirect)
- 		drm_gem_object_put(job->indirect_csd.indirect);
-@@ -479,7 +477,6 @@ v3d_get_cpu_timestamp_query_params(struct drm_file *file_priv,
- 	struct drm_v3d_timestamp_query timestamp;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!job) {
- 		DRM_DEBUG("CPU job extension was attached to a GPU job.\n");
-@@ -499,44 +496,34 @@ v3d_get_cpu_timestamp_query_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_array(timestamp.count,
--					     sizeof(struct v3d_timestamp_query),
--					     GFP_KERNEL);
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
-+					    timestamp.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = timestamp.count;
-+
- 	offsets = u64_to_user_ptr(timestamp.offsets);
- 	syncs = u64_to_user_ptr(timestamp.syncs);
- 
--	for (i = 0; i < timestamp.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 offset, sync;
- 
--		if (get_user(offset, offsets++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(offset, offsets++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].offset = offset;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = timestamp.count;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- static int
-@@ -548,7 +535,6 @@ v3d_get_cpu_reset_timestamp_params(struct drm_file *file_priv,
- 	struct drm_v3d_reset_timestamp_query reset;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!job) {
- 		DRM_DEBUG("CPU job extension was attached to a GPU job.\n");
-@@ -565,38 +551,30 @@ v3d_get_cpu_reset_timestamp_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_RESET_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_array(reset.count,
--					     sizeof(struct v3d_timestamp_query),
--					     GFP_KERNEL);
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
-+					    reset.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = reset.count;
-+
- 	syncs = u64_to_user_ptr(reset.syncs);
- 
--	for (i = 0; i < reset.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 sync;
- 
- 		query_info->queries[i].offset = reset.offset + 8 * i;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = reset.count;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- /* Get data for the copy timestamp query results job submission. */
-@@ -609,7 +587,6 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 	struct drm_v3d_copy_timestamp_query copy;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!job) {
- 		DRM_DEBUG("CPU job extension was attached to a GPU job.\n");
-@@ -629,38 +606,32 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_COPY_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_array(copy.count,
--					     sizeof(struct v3d_timestamp_query),
--					     GFP_KERNEL);
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
-+					    copy.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = copy.count;
-+
- 	offsets = u64_to_user_ptr(copy.offsets);
- 	syncs = u64_to_user_ptr(copy.syncs);
- 
--	for (i = 0; i < copy.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 offset, sync;
- 
--		if (get_user(offset, offsets++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(offset, offsets++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].offset = offset;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = copy.count;
- 
- 	job->copy.do_64bit = copy.do_64bit;
- 	job->copy.do_partial = copy.do_partial;
-@@ -669,73 +640,51 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 	job->copy.stride = copy.stride;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- static int
- v3d_copy_query_info(struct v3d_performance_query_info *query_info,
--		    unsigned int count,
- 		    unsigned int nperfmons,
- 		    u32 __user *syncs,
- 		    u64 __user *kperfmon_ids,
- 		    struct drm_file *file_priv)
- {
- 	unsigned int i, j;
--	int err;
- 
--	for (i = 0; i < count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		struct v3d_performance_query *query = &query_info->queries[i];
- 		u32 __user *ids_pointer;
- 		u32 sync, id;
- 		u64 ids;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
--		if (get_user(ids, kperfmon_ids++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(ids, kperfmon_ids++))
-+			return -EFAULT;
- 
- 		query->kperfmon_ids =
- 			kvmalloc_array(nperfmons,
- 				       sizeof(struct v3d_performance_query *),
- 				       GFP_KERNEL);
--		if (!query->kperfmon_ids) {
--			err = -ENOMEM;
--			goto error;
--		}
-+		if (!query->kperfmon_ids)
-+			return -ENOMEM;
- 
- 		ids_pointer = u64_to_user_ptr(ids);
- 
- 		for (j = 0; j < nperfmons; j++) {
--			if (get_user(id, ids_pointer++)) {
--				kvfree(query->kperfmon_ids);
--				err = -EFAULT;
--				goto error;
--			}
-+			if (get_user(id, ids_pointer++))
-+				return -EFAULT;
- 
- 			query->kperfmon_ids[j] = id;
- 		}
- 
- 		query->syncobj = drm_syncobj_find(file_priv, sync);
--		if (!query->syncobj) {
--			kvfree(query->kperfmon_ids);
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query->syncobj)
-+			return -ENOENT;
- 	}
- 
- 	return 0;
--
--error:
--	v3d_performance_query_info_free(query_info, i);
--	return err;
- }
- 
- static int
-@@ -763,14 +712,13 @@ v3d_get_cpu_reset_performance_params(struct drm_file *file_priv,
- 	job->job_type = V3D_CPU_JOB_TYPE_RESET_PERFORMANCE_QUERY;
- 
- 	query_info->queries =
--		kvmalloc_array(reset.count,
--			       sizeof(struct v3d_performance_query),
--			       GFP_KERNEL);
-+		kvzalloc_objs(struct v3d_performance_query, reset.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = reset.count;
-+
- 	err = v3d_copy_query_info(query_info,
--				  reset.count,
- 				  reset.nperfmons,
- 				  u64_to_user_ptr(reset.syncs),
- 				  u64_to_user_ptr(reset.kperfmon_ids),
-@@ -778,7 +726,6 @@ v3d_get_cpu_reset_performance_params(struct drm_file *file_priv,
- 	if (err)
- 		return err;
- 
--	query_info->count = reset.count;
- 	query_info->nperfmons = reset.nperfmons;
- 
- 	return 0;
-@@ -812,14 +759,13 @@ v3d_get_cpu_copy_performance_query_params(struct drm_file *file_priv,
- 	job->job_type = V3D_CPU_JOB_TYPE_COPY_PERFORMANCE_QUERY;
- 
- 	query_info->queries =
--		kvmalloc_array(copy.count,
--			       sizeof(struct v3d_performance_query),
--			       GFP_KERNEL);
-+		kvzalloc_objs(struct v3d_performance_query, copy.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = copy.count;
-+
- 	err = v3d_copy_query_info(query_info,
--				  copy.count,
- 				  copy.nperfmons,
- 				  u64_to_user_ptr(copy.syncs),
- 				  u64_to_user_ptr(copy.kperfmon_ids),
-@@ -827,7 +773,6 @@ v3d_get_cpu_copy_performance_query_params(struct drm_file *file_priv,
- 	if (err)
- 		return err;
- 
--	query_info->count = copy.count;
- 	query_info->nperfmons = copy.nperfmons;
- 	query_info->ncounters = copy.ncounters;
- 
-@@ -1310,7 +1255,7 @@ v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
- 		ret = v3d_get_extensions(file_priv, args->extensions, &se, cpu_job);
- 		if (ret) {
- 			DRM_DEBUG("Failed to get extensions.\n");
--			goto fail;
-+			goto fail_free_cpu_job;
- 		}
- 	}
- 
-@@ -1318,23 +1263,21 @@ v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
- 	if (!cpu_job->job_type) {
- 		DRM_DEBUG("CPU job must have a CPU job user extension.\n");
- 		ret = -EINVAL;
--		goto fail;
-+		goto fail_free_cpu_job;
- 	}
- 
- 	if (args->bo_handle_count != cpu_job_bo_handle_count[cpu_job->job_type]) {
- 		DRM_DEBUG("This CPU job was not submitted with the proper number of BOs.\n");
- 		ret = -EINVAL;
--		goto fail;
-+		goto fail_free_cpu_job;
- 	}
- 
- 	trace_v3d_submit_cpu_ioctl(&v3d->drm, cpu_job->job_type);
- 
- 	ret = v3d_job_init(v3d, file_priv, &cpu_job->base,
- 			   v3d_cpu_job_free, 0, &se, V3D_CPU);
--	if (ret) {
--		v3d_job_deallocate((void *)&cpu_job);
--		goto fail;
--	}
-+	if (ret)
-+		goto fail_free_cpu_job;
- 
- 	clean_job = cpu_job->indirect_csd.clean_job;
- 	csd_job = cpu_job->indirect_csd.job;
-@@ -1412,6 +1355,11 @@ v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
- 	v3d_job_cleanup((void *)cpu_job);
- 	v3d_job_cleanup((void *)csd_job);
- 	v3d_job_cleanup(clean_job);
-+	goto fail_post_deps;
-+
-+fail_free_cpu_job:
-+	v3d_cpu_job_free(&cpu_job->base.refcount);
-+fail_post_deps:
- 	v3d_put_multisync_post_deps(&se);
- 
- 	return ret;
+ 	def = data = RREG32_PCIE(smnPCIE_LC_CNTL);
+ 	data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 	else
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
 -- 
 2.53.0
 
