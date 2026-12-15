@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342236;
-	b=d5rs5GhPUNQqk/i+JDnGLI6pOGOs3H11QpwIXSqc/2LVp+od/fsioO36d9sWQonBUWy6
-	 yCKC6ulr8wtZY6+Ybo2jQsMTfki4KhBgbWPQm+4iDUvPZ3p4+Q6W2MI+55sDVQ30zu7WM
-	 UsmMZejR3YTzz2KEUPx8+OUG4reKKoTutC4vJdbt9rF11ULcF/L6JjTCjBvjQyKOGrUdP
-	 msHVKwSjFnMtRZ/BvrODeTM1ute45nOGTMMhs79gWEQUiKPNdyWeDuIHk6LJo6slLDSQb
-	 jHODygcFvOBmGzCKIaxO/hYqnWQkJHvQXsG6rnl/6tv2pSvAmdi5tYaBk8qHSb/+JJA==
+	t=1797342239;
+	b=vs3fU4oQYRAOu9vWkf/S61So2ovzJubkOFtER3oIXQONU3ecdH/Mg8QmPukLov4PBrFF
+	 XfaZcS3vnJb4PYWlckA23Sow+ZhJDSvK2x6lGK4hpJvRAacMZqtU2nWgvO1xr+KHiYhdK
+	 fEWD+DoaE/G4rWviXsohcFt+Y1aYrW6cdvSPO9smZIi0P/pomyQc0w3Dmfs5ERrAFBVRk
+	 XFi6Le7gnUYoLmxq0fqPnIsn57jGUefr+E2jZ3P4o7Efn7Z/N1/DLtolTKib2Y5mDamCt
+	 u6wjYACWTp/VjsTXjTr7xn7qdEcIghl6o/MR8tEOPF/1SkaZuNvULwl6z+puGAmIPOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342239;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+Cr6Hff6iZkT6szOvE4dBWzeKVc7PAW5p4k/kEFWxJw=;
-	b=OdHWV1CIBB5PJxwd7yOAaEmpD/bMIJbY3EcurMA/aWcfUJQ/xeGaE/QrZ+5n0C0Chri8
-	 hawOx3LkA5PYngcK3xnrDiNIGBposlFkn2Qy8kXCvpSZ364/LvYrh2to6zXAC8RXcM0dV
-	 guyujtF0kid3pnuN5zpIDhB+pnb83EwvASy4Udw66T+q2zEda5/T2aNCP+f3WPfdOzGSs
-	 v0TZCls7/UEOFpOKWluUxfqPChFLd9aseXTl1Of9u9uzcTt7Z+xb2V+K/RLdfMhF40vmp
-	 JgKV2RG9+ko5Qfw9c3D89VexiiGwcDUbKTHRzAjHMrKA5JLu3V6q7A/gweDc/DIqvGQ==
+	bh=8am0adjsK+aLgaplOouAKFms35CBq8SwUlwxAbv6BNE=;
+	b=5CNRUtrhooejvPaDTS7cPJ072fxf5uVvnxjRm1A6VUdbmfoDxPs/+XygrWOenoNU4OTr
+	 tILNakQEtNfUPe/NMpP6a+HpItmHKHRfXVq4AKBXWm2XqK6NKPyzsBgl/ZWnxXXICqlTT
+	 FBu6PX/bc9VV2pbK4yAt8+486YW7D0hs2j2qY8fja0zNdO4/ji3pRS5LksthEUc8DTN1x
+	 cVlaubWMntmsugBwJbirPUl/cKGQgOFhcY4Bck5j6i4wwLjCnW74ilvVrXTcKi4boySQK
+	 dWzada7NlJ5p0PVFM0GnJ9MxGDCiAtYwZRJaRqMMKjVIhpA4nKhCL1dhJERLF1NFFmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHQGenTS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SGWRBMbK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4908606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0D1606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHQGenTS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16D2F1F01564;
-	Tue, 15 Dec 2026 13:43:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SGWRBMbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CD81F01564;
+	Tue, 15 Dec 2026 13:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342236;
-	bh=+Cr6Hff6iZkT6szOvE4dBWzeKVc7PAW5p4k/kEFWxJw=;
+	s=korg; t=1797342239;
+	bh=8am0adjsK+aLgaplOouAKFms35CBq8SwUlwxAbv6BNE=;
 	h=Subject:To:Cc:From:Date;
-	b=BHQGenTSCxFkb8dEG8tmM5P66qS7mqT324oFQXqwQioq7DDhOltfZxpfjVF7h72Oh
-	 P8R7ez0Di3YxHl/b5/qWkp5jFkLqcY9PhXgvvNJqtHo+Uwwy92gecuhgoXY4EiqHo5
-	 JQeRx+oOVngcNNgtRtPXrKqaLEmxo2HhsaXGsNbM=
-Subject: FAILED: patch "[PATCH] scsi: target: core: Reject emulated data-in commands with a" failed to apply to 6.1-stable tree
-To: zakaria.belkadi@inria.fr,michael.christie@oracle.com,mkp@kernel.org
+	b=SGWRBMbKSpwcH08OglwaW33jTl4ZMV0ZMW5kqJmHtgQJsmQPO+v5eu6JtHZz2aFXh
+	 pJthKg6fBkP0ouBAyvZHuaoeZ+WrYO0Tvxug68bsa6JaeC1umk5p5fSyIKfdICAH9M
+	 pvCONDMKq0aKxCWjJB8TxGKRkrnpOSTe7THpmXhQ=
+Subject: FAILED: patch "[PATCH] arm64: fixmap: fix missing break-before-make in" failed to apply to 6.12-stable tree
+To: yadong.qi@linux.alibaba.com,catalin.marinas@arm.com,ying.huang@linux.alibaba.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:37:03 +0100
-Message-ID: <2026121502-debtless-unimpeded-de44@gregkh>
+Date: Tue, 15 Dec 2026 14:37:57 +0100
+Message-ID: <2026121557-unburned-finishing-ad20@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 5024fac61bb1733f07a930ccfda9526be45fc849
+git cherry-pick -x 18817028301de963a3a25f6d7d652d1d3b79f570
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-debtless-unimpeded-de44@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-unburned-finishing-ad20@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,209 +79,94 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 5024fac61bb1733f07a930ccfda9526be45fc849 Mon Sep 17 00:00:00 2001
-From: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Date: Mon, 23 Nov 2026 18:04:51 +0100
-Subject: [PATCH] scsi: target: core: Reject emulated data-in commands with a
- data-out buffer
+From 18817028301de963a3a25f6d7d652d1d3b79f570 Mon Sep 17 00:00:00 2001
+From: Yadong Qi <yadong.qi@linux.alibaba.com>
+Date: Thu, 26 Nov 2026 10:22:27 +0800
+Subject: [PATCH] arm64: fixmap: fix missing break-before-make in
+ __set_fixmap()
 
-Some SCSI commands are answered by the target core itself, for example
-INQUIRY, MODE SENSE and READ CAPACITY. Their handlers copy the reply into
-the command's data buffer. They do not check whether that buffer was
-submitted as data-in or data-out.
+__set_fixmap() installs a new PTE with __set_pte() but never invalidates
+the TLB; only the clear path calls flush_tlb_kernel_range(). The
+dsb(ishst)/isb that __set_pte() emits makes the new PTE visible to the
+table walker but does not invalidate stale TLB entries. Overwriting a
+still-valid slot therefore leaves the old translation cached and
+violates break-before-make: accesses may keep hitting the old output
+address, and changing the attributes of a cached entry can trigger TLB
+conflict aborts or CONSTRAINED UNPREDICTABLE behaviour.
 
-With vhost-scsi, the guest chooses the direction, and the host takes the
-pages of a data-out buffer for reading only (no FOLL_WRITE). A guest can
-therefore send INQUIRY with a data-out buffer, and the host writes the
-reply into pages it was only allowed to read.
+Two in-tree callers overwrite a valid FIX_EARLYCON_MEM_BASE slot:
 
-Fail such a command before the handler touches the buffer. The check is
-added to every handler that writes a reply. pscsi_complete_cmd() cannot
-return an error, so it skips its MODE SENSE fix-up instead. Handlers that
-only read the buffer (MODE SELECT, UNMAP, ...) are not changed.
+ - earlycon: earlycon_map() maps the UART before match->setup() runs.
+   If setup fails, con->write is unset, or the DT reg-io-width is
+   unsupported, the slot stays valid but no console is registered. The
+   console_is_registered() guard only blocks successful registrations,
+   so a later attempt (e.g. a failed DT earlycon followed by earlycon=
+   on the command line) remaps the slot to a different UART.
 
-This is analogous to CVE-2026-99587, which was fixed for libata by commit
-a4845f077415 ("ata: libata-scsi: reject data-in commands with a data-out
-buffer").
+ - samsung_tty: apple_s5l_early_console_setup() overrides the
+   just-installed entry from PROT_DEVICE_nGnRE (FIXMAP_PAGE_IO) to
+   PROT_DEVICE_nGnRnE on the normal successful boot path.
 
-Tested on v7.4-rc3 with a vhost-scsi LUN. Before the patch, the INQUIRY
-succeeds and the buffer is overwritten. After the patch, it fails with
-CHECK CONDITION and the buffer is unchanged. Normal use of the LUN still
-works.
+Both are valid-to-valid changes (different output address or memory
+type), which arm64 requires to be break-before-make.
 
+Fix this in __set_fixmap() by invalidating any existing valid mapping
+up front: clear the old PTE and flush the TLB, then install the new PTE
+only when setting. The old translation is gone before the new one is
+created, so the two can never coexist in the TLB. A first-time mapping
+(old entry invalid) skips the invalidation and pays no extra cost, and
+clearing a slot is handled by the same step.
+
+A clear (!flags) always clears and flushes, even when the PTE is already
+invalid. An invalid PTE does not imply an invalid TLB: another CPU may
+have cleared the PTE but not yet completed its TLB flush, leaving a stale
+entry cached locally. Take KVM arm64 VNCR unmap path as example: in
+this_cpu_reset_vncr_fixmap(), a CPU that loses the atomic_xchg_relaxed()
+ownership race in unmap_l1_vncr() still calls clear_fixmap() on its own
+slot. Gating that flush on pte_valid() would let vcpu_put() return while
+the winner's TLB flush is still in flight, so a vCPU from another VM
+could remap the slot with the old translation still cached. The
+unconditional flush preserves clear_fixmap()'s TLB shootdown guarantee.
+
+This belongs in the callee, as on x86: __set_fixmap() there calls
+set_pte_vaddr(), which flushes the TLB unconditionally after writing the
+PTE. x86 can flush after the write because it has no break-before-make
+requirement; arm64 must invalidate and flush before installing the new
+valid entry to avoid TLB conflict aborts.
+
+Fixes: bf4b558eba92 ("arm64: add early_ioremap support")
 Cc: stable@vger.kernel.org
-Fixes: 05d1c7c0d0db ("target: Make all control CDBs scatter-gather")
-Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Reviewed-by: Mike Christie <michael.christie@oracle.com>
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
+Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 
-diff --git a/drivers/target/target_core_alua.c b/drivers/target/target_core_alua.c
-index 17386c96de13..59ed713f4346 100644
---- a/drivers/target/target_core_alua.c
-+++ b/drivers/target/target_core_alua.c
-@@ -63,6 +63,10 @@ target_emulate_report_referrals(struct se_cmd *cmd)
- 	unsigned char *buf;
- 	u32 rd_len = 0, off;
+diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
+index 951004ad700c..c8a0d008cf2a 100644
+--- a/arch/arm64/mm/fixmap.c
++++ b/arch/arm64/mm/fixmap.c
+@@ -126,13 +126,20 @@ void __set_fixmap(enum fixed_addresses idx,
  
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
+ 	ptep = fixmap_pte(addr);
+ 
++	/*
++	 * Break-before-make if the slot holds a valid mapping. Always
++	 * flush on clear since another CPU may have cleared the pte
++	 * without completing its TLBI yet.
++	 */
++	if (pte_valid(__ptep_get(ptep)) || !pgprot_val(flags)) {
++		__pte_clear(&init_mm, addr, ptep);
++		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++	}
 +
- 	if (cmd->data_length < 4) {
- 		pr_warn("REPORT REFERRALS allocation length %u too"
- 			" small\n", cmd->data_length);
-@@ -144,6 +148,10 @@ target_emulate_report_target_port_groups(struct se_cmd *cmd)
- 	u32 rd_len = 0, off;
- 	int ext_hdr = (cmd->t_task_cdb[1] & 0x20);
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * Skip over RESERVED area to first Target port group descriptor
- 	 * depending on the PARAMETER DATA FORMAT type..
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 0f2ff9d42150..7b0a32876610 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -4167,6 +4167,10 @@ target_scsi3_emulate_pr_in(struct se_cmd *cmd)
- 	u8 sa = cmd->t_task_cdb[1] & 0x1f;
- 	sense_reason_t ret;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * Following spc2r20 5.5.1 Reservations overview:
- 	 *
-diff --git a/drivers/target/target_core_pscsi.c b/drivers/target/target_core_pscsi.c
-index fd1b82fc7290..399deddbcafe 100644
---- a/drivers/target/target_core_pscsi.c
-+++ b/drivers/target/target_core_pscsi.c
-@@ -600,9 +600,10 @@ static void pscsi_complete_cmd(struct se_cmd *cmd, u8 scsi_status,
- 
- 	/*
- 	 * Hack to make sure that Write-Protect modepage is set if R/O mode is
--	 * forced.
-+	 * forced. A data-out buffer may contain pages taken without write
-+	 * access: leave it alone.
- 	 */
--	if (!cmd->data_length)
-+	if (!cmd->data_length || cmd->data_direction == DMA_TO_DEVICE)
- 		goto after_mode_sense;
- 
- 	if (((cdb[0] == MODE_SENSE) || (cdb[0] == MODE_SENSE_10)) &&
-diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
-index 560e62cef7dd..d50be66d32b9 100644
---- a/drivers/target/target_core_sbc.c
-+++ b/drivers/target/target_core_sbc.c
-@@ -38,6 +38,10 @@ sbc_emulate_readcapacity(struct se_cmd *cmd)
- 	unsigned char buf[8];
- 	u32 blocks;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * SBC-2 says:
- 	 *   If the PMI bit is set to zero and the LOGICAL BLOCK
-@@ -82,6 +86,10 @@ sbc_emulate_readcapacity_16(struct se_cmd *cmd)
- 	unsigned char buf[32];
- 	unsigned long long blocks = dev->transport->get_blocks(dev);
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, sizeof(buf));
- 	put_unaligned_be64(blocks, &buf[0]);
- 	put_unaligned_be32(dev->dev_attrib.block_size, &buf[8]);
-diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index b70e81af867e..a32dfd4ca42f 100644
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -761,6 +761,10 @@ spc_emulate_inquiry(struct se_cmd *cmd)
- 	int p;
- 	int len = 0;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	buf = kzalloc(SE_INQUIRY_BUF, GFP_KERNEL);
- 	if (!buf) {
- 		pr_err("Unable to allocate response buffer for INQUIRY\n");
-@@ -1052,6 +1056,10 @@ static sense_reason_t spc_emulate_modesense(struct se_cmd *cmd)
- 	int ret;
- 	int i;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, SE_MODE_PAGE_BUF);
- 
- 	/*
-@@ -1230,6 +1238,10 @@ static sense_reason_t spc_emulate_request_sense(struct se_cmd *cmd)
- 	bool desc_format = target_sense_desc_format(cmd->se_dev);
- 	u16 sense_code = NO_ADDITIONAL_SENSE_INFORMATION;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, SE_SENSE_BUF);
- 
- 	if (cdb[1] & 0x01) {
-@@ -1266,6 +1278,10 @@ sense_reason_t spc_emulate_report_luns(struct se_cmd *cmd)
- 	u32 lun_count = 0, offset = 8;
- 	__be32 len;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	buf = transport_kmap_data_sg(cmd);
- 	if (cmd->data_length && !buf)
- 		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
-@@ -2266,6 +2282,10 @@ spc_emulate_report_supp_op_codes(struct se_cmd *cmd)
- 	if (!cmd->se_dev->dev_attrib.emulate_rsoc)
- 		return TCM_UNSUPPORTED_SCSI_OPCODE;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	rbuf = transport_kmap_data_sg(cmd);
- 	if (cmd->data_length && !rbuf) {
- 		ret = TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
-@@ -2375,6 +2395,10 @@ spc_emulate_report_id_info(struct se_cmd *cmd)
- 	u8 *cdb = cmd->t_task_cdb;
- 	sense_reason_t rc;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	switch ((cdb[10] >> 1)) {
- 	case 2:
- 		rc = spc_fill_pd_text_id_info(cmd, cdb);
-diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
-index 9e5e94f3aa5d..62d42944c07b 100644
---- a/drivers/target/target_core_xcopy.c
-+++ b/drivers/target/target_core_xcopy.c
-@@ -1016,6 +1016,10 @@ sense_reason_t target_do_receive_copy_results(struct se_cmd *se_cmd)
- 		return TCM_UNSUPPORTED_SCSI_OPCODE;
+ 	if (pgprot_val(flags)) {
+ 		/* The slot must be usable on return, even in lazy MMU mode. */
+ 		__set_pte_nosync(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
+ 		emit_pte_barriers();
+-	} else {
+-		__pte_clear(&init_mm, addr, ptep);
+-		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
  	}
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (se_cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	pr_debug("Entering target_do_receive_copy_results: SA: 0x%02x, List ID:"
- 		" 0x%02x, AL: %u\n", sa, list_id, se_cmd->data_length);
+ }
  
 
