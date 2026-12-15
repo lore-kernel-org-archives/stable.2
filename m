@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369881;
-	b=04u0GsP7jp9ELe3dUxDbuWjqVFdoUKVfVHSaS26n5mvXMjeJ4sMyvS6YxkinDfMPDzUA
-	 cPe+vC0s4mrtcyLHft6EkDqVcA7gdCHFyrKlwrAHt/+bJkR1xaitdWKM4Rq/UdJ3oSJgk
-	 RWNafmzh7CKLF2h29xyYPAjVps0qOqGnwNgD9QZDg6VgQrKCheRZbx93pcb8d4Pta1u4F
-	 xKHup5V3ke2qSLs5an3wBk2fXZ8nfHboVzRDAja4QKOWkmkS1Ew+e3miUWWKBw50xqh2P
-	 /wZVUd3K0TrxQC3YMMoiqv+kpciv7E9tnhBZBj08G+k75tjQWtVRXj3Jd1SnQYAIRDw==
+	t=1797370175;
+	b=GiMgNfRvhl5rzdYLDxxvdxOaEfnTw7H3kljevSzlRPT28Yr+6doNzQ7XWgtZmAZCxlJg
+	 WevzrOpRIbFlFiEsFkJN5npidh58quaiDYAtQdNx39d5fHmF8cYhTo1ztu7Zt4ZLIuSQG
+	 jgc+EVY2FhPJPlRWwbUmsNCH2PoeIoCXMlkTtRmg2dkKDz9cU37sd0Pe+Nt9jVb24VOtM
+	 140I2kVgJIQj2sBn4jASAsPZnKTexvG+osX3w3ROegv+n2anwKYpCSZsnHO+8s8C91L8V
+	 s6m6q7+/YVvMowccgULyA1yEUKOwqTO6kJ7XIOYKj6b3CeGPBAmywsGmQav4x/wBQ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W3D9bfNBKyd6LbTiyNn4RZb9c5yGgOP6JT2PF+omwts=;
-	b=racOPovNBV+wx+k8xmTi4ThYK/1HLYHN6KuQA30R3BKpalnuGntEOSe2+lddpTVtcND+
-	 /6q8z+FjkO0sKx+7iFFPfpb+oAnJoX6aFl4hA6Pbd7kFr68hpiXv+7XyQhfIMORmVOZPm
-	 Ix30apDyOoPe3NinDKOuG0YPexH1p1WYT9LPjXX+rMG+SVAj7RQVNWzN7k7RAfFNZKRDy
-	 bfulqLZrWvCRdziKVYrlwMpBfp61f/v0m/pB8KuaNKGY0/GQ9jvpH+NzM+9ulkEr5l4q9
-	 GRnbVPSpt3U2eGEA8TiTlL8fIRiIgULTR7WC9L14PcxxcSB0w5mNxDtnHTBGUkuc1YQ==
+	bh=D/1Yb9teTU5GFmLsxkCAFD3sl+2jk32gZ5ZjBguPZrI=;
+	b=acxVGSROXmEIj4+RN9lICnhgSq/znm4XJt3h+rv+N+uHzMqvh47c/dA/zoojH/aeJsOH
+	 xbNZGfnmeOatCQ0DABeyuygojqxi6B5a8H1H8w626UzgV8S84X8wwn3H/KEhZYDzJMEV/
+	 VSqrAJuXeyyREHuE8LmKuhcgCSgEwIkYo8Wh3UshWvkY3WdxTkKjxgf2I7fK9MemhT0Us
+	 dAhbAtjihrsJGz1v6pI/OOazPJaL/nPNznsp+iWIHIetS0+fnIuTHkkbjfxeOIjWDX4EA
+	 Td8GIHsla4YBtjQznJh8gO5vt44d7gKyXlGXtFRFcGwFMMY3KoX2vVCbl9WPHT7T00g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHjWRUzm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfyzV6tH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D39606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:24:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E787606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHjWRUzm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A26A1F00936;
-	Tue, 15 Dec 2026 21:24:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfyzV6tH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E171F00936;
+	Tue, 15 Dec 2026 21:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797369880;
-	bh=W3D9bfNBKyd6LbTiyNn4RZb9c5yGgOP6JT2PF+omwts=;
+	s=k20260515; t=1797370174;
+	bh=D/1Yb9teTU5GFmLsxkCAFD3sl+2jk32gZ5ZjBguPZrI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KHjWRUzm9KzXo79NZpN/4eD7hFVFWyZkiGmj7Px5oRtSwq+7qL5zK7yiaBiWJ0q9S
-	 lTYug8PUljkVREjKzKKixkfa73zSKYAPbpQh8Om/mBWv/7l5/EQme4svwmUJMLdqh6
-	 Ce17rlTMk4/h9LsMl+UZ560AyrXuExbyPypbaW3LuW0HPftmQ25MypOiOHph3k/nER
-	 nQPRh9p+gc46bH3NWz342S9H6NFj2YLEoAvvjbpCdNk47154YXISkuH2kBEtyUd+w9
-	 uYlGlibdNJQlmBgHgnpy+cCIh9inkEUEZxGruw+XMau6/MXib1FDwTyA2auisl78J6
-	 nfWyyrS4iKeAg==
+	b=dfyzV6tHJ3zdBboy7GoSQpYwf21kTNfVSBwuS4JySXKlW5vQF+d5HRZYdZqR6jBa7
+	 4/AIAfI6b/dGvtEjWL96CqYo7zrRmgM9iEXpR5j81XVjTqnSI4cyUoqQXGmCmHF7p3
+	 uZ9AK1DtsRHPzRRyKVkL/ilaFCccuRuNbP1z6BJf90QIR8Zl84bV1Za9X3GQ4TmCAa
+	 VZn8miyo/t3QfQk2ZZafYS5NKoW9LuNNxLILQTOxI/9jT7wnyi6bqZTSPINqIK85XG
+	 7VQuhQEPpZsee57gVzNTHVTyJ1DfYU1G+gnXS8od+mQCgldX4eYefP8Y/Ca0wWndaF
+	 HRuubKJrWa/mQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Yadong Qi <yadong.qi@linux.alibaba.com>,
 	Huang Ying <ying.huang@linux.alibaba.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] arm64: fixmap: fix missing break-before-make in __set_fixmap()
-Date: Tue, 15 Dec 2026 16:24:39 -0500
-Message-ID: <20261215212408.2375821-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] arm64: fixmap: fix missing break-before-make in __set_fixmap()
+Date: Tue, 15 Dec 2026 16:29:32 -0500
+Message-ID: <20261215212852.2519082-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121558-trespass-morale-faf2@gregkh>
-References: <2026121558-trespass-morale-faf2@gregkh>
+In-Reply-To: <2026121559-armless-enjoyable-807c@gregkh>
+References: <2026121559-armless-enjoyable-807c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,17 +121,17 @@ Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
 Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
 Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Replaced newer page-table helpers with ptep_get(), pte_clear() and set_pte(), which already provides the required barriers. ]
+[ sashal: Adapted the change to the original __set_fixmap() implementation using the existing PTE helpers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/mm/fixmap.c | 14 ++++++++++----
+ arch/arm64/mm/mmu.c | 14 ++++++++++----
  1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
-index c0a3301203bdf..06e82846528c3 100644
---- a/arch/arm64/mm/fixmap.c
-+++ b/arch/arm64/mm/fixmap.c
-@@ -120,12 +120,18 @@ void __set_fixmap(enum fixed_addresses idx,
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index fb6a731970028..04316d12f425e 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -1385,12 +1385,18 @@ void __set_fixmap(enum fixed_addresses idx,
  
  	ptep = fixmap_pte(addr);
  
