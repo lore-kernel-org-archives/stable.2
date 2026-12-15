@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359505;
-	b=yOlHGfsdMSKn/MgRodQ3vutkuzhXClCPdhXBTMKhrz3Ync07g7MMnD9ahWYVWc3Dli7N
-	 gEl9LFVPsCqnN0Dsn4cbjIyYqcF5/nsz18RcTQ2JzVQsfVD+KbWQoTJoGZmCDjgnkACyv
-	 cDoEGsag/iflj4cyQlYrPTgcmew9b/y+EfBrq0mSlddLQDIYkWtB2AIZI80UJtsMjMUmh
-	 QIC5q99dOPqhWL7axE0rGUZR3I0UnyYqp82YBsoCXN9nX+EBMR9Y/dfwLGMcFyYVSwcO3
-	 v8o+43l/raKV3IuOkasXd7Y2/QJ8ZL1AaC0HlK8bOA36UBP04c7gSL4z8buT0GU/Oyg==
+	t=1797359529;
+	b=GgvFIW/Bi5TA4qGDEHLbIlz8cXmIVvN3wpM4TVY5RYTJxl9eaHb7ztLDvP6f3D5szwn0
+	 AvfIFtUzpWDg8i1I6cmbQuLjs0OlZpiyGKFZB2/3kGf5u+j1WNs0RjEkrj5YW4F9XbOhN
+	 ly59PzL7NaiwLrQOFvqw3jwRmwKU2DmA62+L9ZbNameiAH141SxouHtkL9tUj+TcAuC+M
+	 4pKDfRhtMkFmdvXR8MTJFN3idTPPSd5NbXGNCYI7nEXdHV+o0U0VE6jHnE+8bfpxtw17K
+	 DFxfuUzcqUVl6tXqvlnHjoNh3xtIXSiB52ATeCp35W2/AB7CKBLdw1br9FA/O1rwf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AMZxAFztCGSPuuCIpj62OXyU6Lrvs3iOKSX155AVZxk=;
-	b=YWH1Vk25yr75Xrq1mkiWZ0fR5OkY7pj96OFMLGJM1pTxwk/+Qpb/j+4StQS83pWsPnkW
-	 IQtG4015N01NOCyBvBOeM7ZmLJzw7rfCcbdibXW8Ehxliyb+vrw9JWE87wOEViVp/PvU3
-	 w940E/xOXB5fd/+FyJx69Gko4bCcJpdrV3JRNhn/GMsLtfep3qJPpOfuveU9hwQuLK1E9
-	 GAOm+NT0NVqDb2mxIxVX72VUxXjAb/raVqVQPsAPZfL9VBEUChzMeMdILqHAAYvyYZ6tX
-	 V4298UYykkxWMCU9VK5tvLMHY1F6wnaMeqeKeFswK9a01dlwpg64Lo9NR/NZOztxDxg==
+	bh=mvuwB1Oo/NkjQITFMFn8Bh66bCOmUFyigCyO52pf/m4=;
+	b=lXcJUY6pZ0YDJoR/7+FMmQoTQMaClc8Pxu+pp9BDiCcYKbsywWxSA62JS1KSf5u7N2Ez
+	 KHO6xHHPwJOUKJodWIicRXAlDWeYmEq1IRwR4TQ7rUwlSouwhT6hoBZsyxyi4SPk/+qk2
+	 GiCOuFZ0gSqcPGNhCh4Lfn3DkbaVKYZcrE/6MvIiG/d/YoUTxh+OHMLdtgM/c8q7MCc4U
+	 /q+z/4XRwt5Y+DhQpXi8YjBHLDpM4/wD880Cn89AHOvFs37f1eYzxlbq6EzI6BxMGe/Ev
+	 4xn4+ChW/Avs12M/WvfhR/7pYXCva3DtW4Rk5mRJn7gp8s5GpNrnz0K7cesWQdmVddg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aic2N860;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgodqT3e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD6C606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4A4606A336
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aic2N860
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267081F00936;
-	Tue, 15 Dec 2026 18:31:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgodqT3e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C811F01565;
+	Tue, 15 Dec 2026 18:32:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359505;
-	bh=AMZxAFztCGSPuuCIpj62OXyU6Lrvs3iOKSX155AVZxk=;
+	s=k20260515; t=1797359528;
+	bh=mvuwB1Oo/NkjQITFMFn8Bh66bCOmUFyigCyO52pf/m4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Aic2N860X/dZQrVy8e2VJoMwjuepyrVyCiGRBF1nTnUTjlMBxQl5ro948nWiaPACD
-	 iibc4pmDRSypBsDJpYsWc3Zxo3oxZaQOqP/vzmL7abrzutwWAJPJWp0y1vnuvpUb4Y
-	 h4KON9XUHRfkuZ+QWLaK7hhT7GnJDE0IgHe0GiS90aceV75aURiaKaWam2o12/P5F2
-	 dys8sxY4ex584EwlW27HvITLjWVoONUzSocz/liLSAvfBIUWpHVSAy5OIyY27nprD1
-	 Yu4BE4HPdP7pDXuOZdbVqoo/+Rt9CFY+3qftVQb2OK9oW8OabN0J7Dgu/q0FtZNjmo
-	 C4HPiEN+cWzZQ==
+	b=VgodqT3eh8sdrfVxKaMVcr2FbOcotMN1BZHDtalzqzIrb+wuHpq0TBtmVdHuFAhUM
+	 BvnUjJeRLoJhGe0evem5CLYFgdpZTEWCKNC2Nj3MKuwCx3pKdnbpY5whAsp5fdWbJo
+	 WSnU93Vdj33D0LAhvERuc2EA+vyGlMmxnGb/bvKv3vUTC0eGgSRZJ+jn1wk9BuAjeH
+	 L+vVQtFelhptLYFFv25v2SxYMSOTYo+FMo80RmAJXfUMquUjIQToScIXLIzpWvKWgV
+	 LPNkxb11euKweZ5pr3ordAosSSwdxoGJBia+Qkw2DHK4/4HCqCLzIammHMald+ofBz
+	 i0Yx9C3a1YajQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+Cc: Masanori Suto <suto@geek-masa.com>,
+	London grad <londongrad@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] can: gs_usb: gs_can_start_xmit(): don't leak uninitialized memory over USB
-Date: Tue, 15 Dec 2026 13:31:43 -0500
-Message-ID: <20261215183134.1353224-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y] ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
+Date: Tue, 15 Dec 2026 13:32:06 -0500
+Message-ID: <20261215183034.1353021-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215183134.1353224-1-sashal@kernel.org>
-References: <2026121510-wound-bauble-bf85@gregkh>
- <20261215183134.1353224-1-sashal@kernel.org>
+In-Reply-To: <2026121543-arming-fascism-d425@gregkh>
+References: <2026121543-arming-fascism-d425@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,39 +62,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marc Kleine-Budde <mkl@pengutronix.de>
+From: Masanori Suto <suto@geek-masa.com>
 
-[ Upstream commit 4dfaa1160683505334c7c1ea5959099679d7dc42 ]
+[ Upstream commit 322021fca80d71464fc49df9d46227383fd55845 ]
 
-The driver allocates the transmission buffer using kmalloc(), which means
-the memory remains uninitialized. Then various headers are filled and, but
-only the actual CAN frame data payload (of length cfd->len or cf->len) is
-copied into the buffer, leaving the remaining buffer uninitialized.
+Commit 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback
+packet sizes") rejects a device at probe time when a capture packet of
+wMaxPacketSize bytes would carry more frames than fit into a playback
+packet.  It assumed that genuine hardware declares proportional packet
+sizes, but the UA-1000 does not:
 
-Fix this information leak, allocate the buffer with kzalloc().
+  capture  EP 0x81: 12 ch x 4 bytes, wMaxPacketSize 720 -> 15 frames
+  playback EP 0x02: 10 ch x 4 bytes, wMaxPacketSize 560 -> 14 frames
 
-Closes: https://sashiko.dev/#/bug/linux-0a8c0e8a-c623-426a-8db3-f55111f6cd84
-Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+so the UA-1000 now fails to probe with
+
+  playback packet size 560 too small for 15 capture frames
+
+In practice the device sends about rate/8000 frames per packet at high
+speed (6 at 48 kHz, 12 at 96 kHz), which always fits the playback
+packet.
+
+The out-of-bounds write has a single source: capture_urb_complete()
+stores the received frame count in rate_feedback[], and both
+start_usb_playback() and playback_work() take their packet sizes only
+from that FIFO.  Clamp the value there to what fits into one playback
+packet, so the playback URB buffer cannot be overrun whatever the
+descriptors say, and relax the probe check to require only that one
+packet at the nominal rate fits.
+
+Tested on a UA-1000 (0582:0044): the device probes again, and playback
+and capture both work.
+
+Fixes: 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback packet sizes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Reported-by: London grad <londongrad@gmail.com>
+Closes: https://lore.kernel.org/all/CANd6Td+b6ituLFzkhvX09vricCY541fQapNOk3rTa=74zWA5LA@mail.gmail.com/
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222261
+Signed-off-by: Suto, Masanori <suto@geek-masa.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/010101a21bc150d7-627da1ea-4ebf-499d-9ae0-edf88db3e063-000000@us-west-2.amazonses.com
+[ sashal: Adjusted context and indentation to match the shallower nesting in capture_urb_complete(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/can/usb/gs_usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/misc/ua101.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 936eb00dc3a88..b28f772293955 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -822,7 +822,7 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff *skb,
- 	if (!urb)
- 		goto nomem_urb;
+diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
+index 430dac0b00820..3a4352016de43 100644
+--- a/sound/usb/misc/ua101.c
++++ b/sound/usb/misc/ua101.c
+@@ -371,7 +371,7 @@ static void capture_urb_complete(struct urb *urb)
+ 	struct ua101 *ua = urb->context;
+ 	struct ua101_stream *stream = &ua->capture;
+ 	unsigned long flags;
+-	unsigned int frames, write_ptr;
++	unsigned int frames, max_frames, write_ptr;
+ 	bool do_period_elapsed;
+ 	int err;
  
--	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
-+	hf = kzalloc(dev->hf_size_tx, GFP_ATOMIC);
- 	if (!hf)
- 		goto nomem_hf;
+@@ -403,6 +403,21 @@ static void capture_urb_complete(struct urb *urb)
+ 			goto stream_stopped;
+ 		}
  
++		/*
++		 * The playback stream reuses this packet size, but its
++		 * URB buffers hold only playback.max_packet_bytes.  The
++		 * capture packet size comes from the device, so clamp it
++		 * to what fits into one playback packet.
++		 */
++		max_frames = ua->playback.max_packet_bytes /
++			     ua->playback.frame_bytes;
++		if (unlikely(frames > max_frames)) {
++			dev_warn_ratelimited(&ua->dev->dev,
++					     "capture packet of %u frames clamped\n",
++					     frames);
++			frames = max_frames;
++		}
++
+ 		/* append packet size to FIFO */
+ 		write_ptr = ua->rate_feedback_start;
+ 		add_with_wraparound(ua, &write_ptr, ua->rate_feedback_count);
+@@ -1046,12 +1061,17 @@ static int detect_usb_format(struct ua101 *ua)
+ 	ua->playback.usb_pipe = usb_sndisocpipe(ua->dev, usb_endpoint_num(epd));
+ 	ua->playback.max_packet_bytes = usb_endpoint_maxp(epd);
+ 
+-	if (ua->capture.max_packet_bytes / ua->capture.frame_bytes *
++	/*
++	 * capture_urb_complete() clamps the packet sizes passed to the playback
++	 * stream to playback.max_packet_bytes, so only the nominal rate must
++	 * fit here.  wMaxPacketSize of the capture endpoint may legitimately
++	 * be larger (e.g. UA-1000).
++	 */
++	if (DIV_ROUND_UP(ua->rate, ua->packets_per_second) *
+ 	    ua->playback.frame_bytes > ua->playback.max_packet_bytes) {
+ 		dev_err(&ua->dev->dev,
+-			"playback packet size %u too small for %u capture frames\n",
+-			ua->playback.max_packet_bytes,
+-			ua->capture.max_packet_bytes / ua->capture.frame_bytes);
++			"playback packet size %u too small for %u Hz\n",
++			ua->playback.max_packet_bytes, ua->rate);
+ 		return -ENXIO;
+ 	}
+ 	return 0;
 -- 
 2.53.0
 
