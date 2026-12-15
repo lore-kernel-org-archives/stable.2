@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303489;
-	b=W0n4kyXzRPG0Wdh0Zh5FDyRm3VxouA2LcI/g5VqcDC3O9pZjpnYvCmvRoC29rzDNZenY
-	 80VnB71C+0yWWmwGGo9yoR1StrrbMh/uZWDC60SbVThxjXdMmIb1aNSqiFICqb/69EIWy
-	 zeunWLUoLAXrpdnTOKU9avRPUBSqAzjO1rpepnqi2hW3RskL67vwN7zidVYAFytHSeQH3
-	 CD4FRteB6FPKk7MykaggcLO2M+xxi/Z1E2abxGnS13+663+JY7gpPIdYs8URFUQPRCXvL
-	 ++xXKLXK0FcokL6PcDr2aGc/I1IqX+zMX1obFHRprEnqorUuCJuo4DiSN4gysaJ4Mjw==
+	t=1797303667;
+	b=OZbfMLvYMzd+FDmNZceBpLW7ByN3HvoRR/9gu4cozVVaT+KoPvNwfMvkol0UGkRuR+pU
+	 dvRRJG1XSTO/rZ8UznSqqn8fJAJ5UUV9AZKU2PBmtAsPRsKXJspu4EHsyl3Ik4gelZHhR
+	 uPVdZRvIS4MGKXh0g4aENOJV1nufsE4cd084pv086wg6xaEFzGD+kQ5X4SyT5CxD9Msuz
+	 RSp6DvtPGTgnkFpom+ucwJPjzYzSZyw0qw4Z4aSbLbN5M8C1U2VuRu1v/b5qzcynEdobW
+	 Momq38FYeA6Ay+yF3NxKDuOjxkKQJS6/AnzNEtQx5v131iehpgvnn5Himc9kgCCK4Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303667;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-	b=bUpFZlY6kiH7pgXUYpjENayoQKiO6SigqiNZ371Pzm3eH8Nfgt/vbFkmfWMl9m9S6PT1
-	 GKYBpENBP0fGAMYh0ptajNd6QhZr9HgG9nmk8TYwknAtuWWZ+pY6QntEEUXYr/UW+0I1m
-	 Naz1ywD56epd0zN+d9ykrhOj3kj12gAR7DTIYfrb2pySJAEwd4ONLhkC+zgUGqdswwAh3
-	 H74JPVghFqqqElaCM9e7T8VYprcBKHM5PG9aRaCHWHfqWmjUkavTt1THw9+WbiyJaBpVt
-	 uyKyfmJ8wbaPsW6ZCSOeZQRKX59uOAynRdcs2x+xwq7zMnwK59C6B3iw4jT8vTrgdnA==
+	bh=HePh8Ib5/T6f9m4S6heW9vGI6NMDBx+s56YS0Yw10FI=;
+	b=gBqViKXp05bySB835I+no25MUtZE7xgR3rpdS7wz6up7zKX/4i65kcTIqik9QmlrOIvt
+	 1fpzs68dbkv9XPVXSh0RBZ+d+mjYgX29JBu8iCy6qeU79fDa9Rw9yIpsyWCLZmV6fiwHv
+	 Wa8ZQHyPjul/3Op978c43y58z3fqi2gvKob4HCyExCaKHIZwi8zdQyB0Vecfb1gmYH/k7
+	 F2CkOwGUILPMU4zqvah/pgC6F9KmrUw4CpR6X+gYOEY7YbNZAtMDZKUIrd4nzX8Ncghse
+	 gFCOC9UywGU3ZAfXxVcL55uA/UlgWCgTsIqXO9m8Y/OJMm5OOAH0gyzT/LNTzR2f7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k;
+	arc=none smtp.remote-ip=95.215.58.86
+Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A10606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 02:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A10606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436D1606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 03:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 436D1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so542015e9.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 18:58:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797303486; x=1797908286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=fL7eZTT+F1xwfvgAbBV1arYRHRjUzWBlF3vkQI1x4P0ke2ZgzIia2bsRcwq/YBeX9i
-         +5iuJseCvAgOYoqyrv/ao+mSVaqpjRacEpGKMfrxWXGm2gZq8ir9LAdWCcR5D0O4WnLs
-         cbuW7FeQEcdt+mqjFgR1HGsQKiKL9Kzu05UlP0SG4tvUStTtKhIjMGjI0+cKRaUZXxEB
-         A5rsOfcHZrRsScwSMZvENaUfS+NIQTG5g8nqACuwIp9Bhs9w83uQ3Yk1iq1Xr43T/KIa
-         ZKu5YcFiqSZajqg89cIbT59j3wEfWcIvU3qyY6hpuWT7DgRQrmvD4eVu0JqA6pbzirQE
-         UWxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303486; x=1797908286;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=liKJFo5EcMVhv4/RasMWG48jIFooqJu6JSipTxRs+js/prUAoEXT4UPy8pnS73QNVG
-         0kRp769ae+cHK8INICklA+6S3DBq6mBHKSbzvyDUKre6PAUNh2FzhAh+obq8hnUFKi38
-         61aawP03IOjdlOjp8WIrR0YPn01sLhu3ElltatdNgUTDGP6icIGzPUWEf4sUlnYRGUZ1
-         M9EtnYybbq/+MkrNmWQifsl+gDCcenfcDlnJFC39ovHyPwPZRIOZWYLDgzdBw8n2PUFl
-         GAueQSYxr5cyDFUXClcKOaVRwYSyOkt/7XSa6qTEg9CBKeiIj5Iu+yTO0xOawUTWOqN/
-         I78g==
-X-Forwarded-Encrypted: i=1; AL+hErEUFruk3e6c0YjnAUAxmOGzuls6HYw3eDOsn1A2gHWHAAzOZ6cSNsBLyK61Swc6YxJPLXZ8jiI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8smH8SY5/z3zd9VjiO61NqizL3gUOh5YobeFCD4ikoQf/c6LsY
-	yxFP1pE7jJyuJp2T71Oy5jGfjsNkeAu1n2P729+dej3m15bT8Pl7sjXWGCOsrt2N1GA=
-X-Gm-Gg: AZFdTZeJ7eWoTdLAl5Jvmqoc7oDg/mtfxJMw/BLZxuhqmBEfZg0mA8xEdbfOXIgB2MK
-	i/w6sveFbjgn6/uCH03UeQoc6Qe8Jg2rHlqfJkUXzOJ2DwqZK/CjpYCIk3aQmNyzV5QuzuYduRR
-	1pbPaH1zHvBlXvUj+Dk1Sw6A2CHga2UwEdo9kF4+yQNEsHnivIh7BwdsLEQkEz4cluEEKel8wgs
-	aL5B48NKcFn+CSb41F9QMdTpDnUFCfgwOijRqLlgVvqY9m0kNSEDspQqH0Es2GBUbSpBnD/cQbu
-	1m+OF6B878StDmtRaVa2GNtdEcrocZHsKM5ttPumZaJ/wAoUqz9/0FnGyc9ySXT7HBTGkQq76nV
-	xA3DeL9rEoSFmKEwLS9Z8fLjQT6Hs3x2/JAXsgGRtZIoTOj6pGCmVNLALCv5Reqi615ugzSR0/u
-	ih/fvG8hgJMLi7wz/qXDilbqWXgDicejZEbeOM6TGjKh7wLAMvbUpJq25NViyUP2j9e6SHi2GVI
-	M8DSK7SDjDPw35t8mpaZMq8GfuOILOvgJ7y08/414RXOUrc4OoISQX3ZchqQvojqR1ooBFcfBvG
-	aw93Zc/yRJvhRVs8s19ODnOfcKxaYGhx8KNutfE/qfmszb2cVkeGZJPWQZZCoa8RBW2Rg8q0nWR
-	3cjk/jpfrAM5DD+VeFkG4iwifQS5GCJzxQMeM5QKb+IzMpARd4tMGsPqURmXWsg==
-X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr155066965e9.19.1797303486349;
-        Mon, 14 Dec 2026 18:58:06 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm12176852a91.0.2026.12.14.18.58.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 18:58:05 -0800 (PST)
-Message-ID: <259f855b-a05c-4683-981d-4c4aa63b16ca@clyso.com>
-Date: Tue, 15 Dec 2026 03:57:55 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WR5/mfYv2Mjh9kQ8MfxGennqSn8vHZ8zbZwCKLb4foI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797303664; v=1; x=1797908464;
+ b=MNLHrg0koA8KmZEi3synatydHEIg8n5OGNtqd/f7lrYdue3ccuc6BSrALGbP/x5GJANxC4tK
+ +6qagNjkg1Rqa4oyj+HYz9Q3otjKe3FOTkW8VofZe3TLJIlDFEx4SK8dgkzQWBUZsYR37XMJgHJ
+ MCtBnm0cIW16ZU7sB0OI/D/8=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 98adb9f5047d0c37;
+	Tue, 15 Dec 2026 03:01:04 +0000
+X-Mizu-Trace-ID: 98adb9f5047d0c37
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb457f62-c8c9-40a5-83bf-ad315d67eafe@linux.dev>
+Date: Tue, 15 Dec 2026 11:00:51 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,143 +59,105 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
-To: Jerry Jiang <kj2864@nyu.edu>, idryomov@gmail.com, amarkuze@redhat.com,
- slava@dubeyko.com
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
-References: <20261118003641.1069010-2-kj2864@nyu.edu>
- <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
-Hi Ka Ho,
-
-On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
- > ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
- > small for the incoming middle length. The receive path copies that
- > many bytes into the buffer, causing a slab out-of-bounds write.
-
-Thanks for the report and the patch, and no worries about the Cc.
-
-The bug is real. I reproduced it with a fake msgr1 monitor that sends
-two AUTH_REPLY messages, the first with a 64-byte middle segment and the
-second with a 4096-byte one. The mon client reuses monc->m_auth_reply
-for every AUTH_REPLY, so the second middle is received into the 64-byte
-buffer allocated for the first one:
-
-   BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x96a/0x1950
-   Write of size 4096 at addr ffff88810254d600 by task kworker/1:2/2520
-   ...
-   The buggy address is located 0 bytes inside of
-    allocated 64-byte region [ffff88810254d600, ffff88810254d640)
-
-However, the same issue is already fixed in the ceph-client testing
-branch by
-
-   5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
-
-which carries the same Fixes: tag and Cc: stable, and makes the same
-change: when the reused message's middle buffer is smaller than
-middle_len, it is put and a new one is allocated. Your patch does not
-apply on top of the testing branch because of that commit.
-
-For the record, I ran your patch on a mainline-equivalent base (the
-testing branch with 5d2e1e3b4ae8 reverted) with a KASAN kernel against
-the fake monitor, with middle sizes 64 -> 4096, 4096 -> 64 -> 4096,
-64 -> 0 -> 4096 and 1 -> 65536. It removes the out-of-bounds write in
-all four cases and every middle segment passes its CRC check, the same
-as with 5d2e1e3b4ae8. Without either fix, the first case gives the
-KASAN report above.
-
-So I think this one can be dropped in favour of 5d2e1e3b4ae8.
-
-Thanks,
-- Xiubo
+Subject: Re: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in
+ tcp_rcv_state_process()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
 
-On 12/14/26 8:29 PM, Jerry Jiang wrote:
-> Hi libceph maintainers,
+On 12/14/26 2:20 PM, Xuanqiang Luo wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 > 
-> I wanted to ask if anyone has taken a look at the issue? Please let me
-> know if any issues arise from my patch and what I need to fix.
-> I also want to apologize to Xiubo, I accidentally left you off in the
-> email, my apologies.
+> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+> past it.
 > 
-> Sincerely
-> Ka Ho
+> tcp_rcv_state_process() currently only ignores segments with
+> !before(seq, tp->rcv_nxt) in these states and falls through to the
+> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
 > 
+>   after(end_seq - th->fin, tp->rcv_nxt)
 > 
-> On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
->>
->> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
->> small for the incoming middle length. The receive path copies that
->> many bytes into the buffer, causing a slab out-of-bounds write.
->>
->> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
->> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full)
->> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->> Workqueue: ceph-msgr ceph_con_workfn
->> Call Trace:
->>   <TASK>
->>   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->>   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
->>   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
->>   __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
->>   _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->>   simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
->>   __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
->>   skb_copy_datagram_iter (net/core/datagram.c:535)
->>   tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
->>   tcp_recvmsg (net/ipv4/tcp.c:2955)
->>   inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
->>   sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (discriminator 1))
->>   ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
->>   read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messenger_v1.c:964)
->>   ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.c:1245 net/ceph/messenger_v1.c:1417)
->>   ceph_con_workfn (net/ceph/messenger.c:1576)
->>   process_one_work (kernel/workqueue.c:3495)
->>   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
->>   kthread (kernel/kthread.c:436)
->>   ret_from_fork (arch/x86/kernel/process.c:158)
->>   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
->>   </TASK>
->> Kernel Offset: disabled
->>
->> Release the existing buffer if its capacity is smaller than the
->> incoming middle length, then allocate a new buffer through the
->> existing allocation path.
->>
->> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
->> Cc: stable@vger.kernel.org
->> Reported-by: co+a9f1a2fc804a2921@bugs.sh
->> Assisted-by: LLM
->> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
->> ---
->>   net/ceph/messenger.c | 4 ++++
->>   1 file changed, 4 insertions(+)
->>
->> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
->> index 212e7797f9e4..ccb650708663 100644
->> --- a/net/ceph/messenger.c
->> +++ b/net/ceph/messenger.c
->> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
->>          }
->>          memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
->>
->> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->alloc_len) {
->> +               ceph_buffer_put(con->in_msg->middle);
->> +               con->in_msg->middle = NULL;
->> +       }
->>          if (middle_len && !con->in_msg->middle) {
->>                  ret = ceph_alloc_middle(con, con->in_msg);
->>                  if (ret < 0) {
->> --
->> 2.43.0
->>
+> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+> tcp_data_queue() then treats it as a partial overlap, queues it after
+> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+> 
+> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+> non-zero after EOF and causing __tcp_close() to see unread data and send
+> an RST (LINUX_MIB_TCPABORTONCLOSE).
+> 
+> Per RFC 9293 section 3.10.7.4, also ignore segments with
+> after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
+> (seq < tp->rcv_nxt and end_seq <= tp->rcv_nxt, such as retransmitted
+> FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
+> after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
+> tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK and
+> an immediate ACK.
+> 
+> Note that overlapping segments carrying new payload past tp->rcv_nxt in
+> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+> seq >= tp->rcv_nxt segments.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> ---
+> Changes:
+> v2:
+>   - Keep the fallthrough to TCP_FIN_WAIT1/TCP_FIN_WAIT2 instead of
+>     duplicating tcp_data_queue(), and update the commit message
+>     accordingly. (Suggested by Jiayuan Chen.)
+> 
+> v1: https://lore.kernel.org/all/20261208085242.826100-1-xuanqiang.luo@linux.dev/
+> 
+> This issue was flagged by Sashiko as a pre-existing bug when reviewing
+> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+> 
+> Reproduced on an unmodified kernel and verified fixed with the packetdrill
+> selftest in patch 2.
+> 
+>  net/ipv4/tcp_input.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index 61f42203dd29..deaab2efb6be 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>  	case TCP_CLOSE_WAIT:
+>  	case TCP_CLOSING:
+>  	case TCP_LAST_ACK:
+> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
+> +		/* A FIN has already been received; ignore segments at or
+> +		 * extending past tp->rcv_nxt.
+> +		 */
+> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
+> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+>  			/* If a subflow has been reset, the packet should not
+>  			 * continue to be processed, drop the packet.
+>  			 */
+> 
+> base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
 
