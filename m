@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371258;
-	b=BeTKSFEC4eYjK0DBMjNbZo/C0tkc4QU5EhQTm2F9G/ZyLjS/ZYTwe9n2hOfrOFPs5BTy
-	 OFzSIZDazV9Al+vmzrkK58/PwdDjw9811oOa+iLge6t7sfDO9/fLBz/jzW4EtX0Ye+NrZ
-	 WSFLVpNlBkoe7ZACVr04cc3KqT/yZY3Wwv3XIsEfH95t4dzfNAP1Ytw81RBd3Jp01txIa
-	 2d7scXnMwdpPWBinVOcV+EK+odQuYRus5YA7ab4/aQLNFIzcTL1UDywQylkMUUwMhENLp
-	 QcjO3LcbXcXHhhSfqaBGcZKvOQU5YMnZKZ6g5geXgC3W/32arH+hD2l1CSS4q2aDIVg==
+	t=1797371286;
+	b=SRNm8M//PWXYGXw9FrNKRa4y+5SDdEY3Hp8wv9kwdFSlu09YUoY4ZrmqnMAUezo0+JkX
+	 Ho44lLVklLXBG7vwsFUPHJLIeJ16mqrC6IkrK779ShNqXzxD5507WX04ksHxo/cJYXAgH
+	 PlzLXaAL6mpZsSaKKK2cie7CiZsuK5mXtNv2socl+RXdjreLCZ5pG3ab/TaO8o5kQuOxc
+	 3JbDZJeKqhdXwXJXK2L3Rd60sQk2mf0E/a5lMiMKahuTJpIzs7D1dECk37wGm1BaAAkWh
+	 UB83ojowGn/3k8LSIuWqo2c+1lgwCjoaBYbJpZTM06Ur1CdFU6awO5YsidMwxaCI96Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iArDmSf4lIfMRePEMtjNJQLrugKsSUQPuarGgiDD/cE=;
-	b=OxHkDrWDcaw2byGQuXqYmPlxvZilK/3P25HYmhl5hWWys9vmbqZngt+jZyEZomR/24BZ
-	 veNQ5YiRBLRwedmPW0d04t5EeDB/BmvB7UezyfnMMw91lftvZfXPJdzxS+KzPHCWaaU+X
-	 kpD57XzdTPUnQdUSokmTw4BuicLzMZAsphntvWkRCqXgj6zODDBia02HD1CusqKKbWJ2p
-	 98CgpN1/gxIhNoZnecVCoUf173UkLt9jmegOc6bJZnEbPFiSTrWMxpbf/gN8kbi4Pmogb
-	 dD4j/cT2nrqiDbgtCSJ1Dk529Fau5cBv6jLjjhdkmt5o++PEXvjZeojOixBxtDrDdPA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IvI//1u8IBCjTZ9NsnNgNQ5dwkWoa282i7cA1y2mLlg=;
+	b=k8Fksl9PZFa6XJR1FZP7OjaSNSnxbWa6WPySyvJTFqiBPlR0TZrbKBJeVBZnsfD0QzIO
+	 21rPXiavRjnEn4anlRqizaz7zuJ0fGOhHHAGRzslLjxulDkD6WG12Oai8lP+ZmOkOJ/9i
+	 6PWPBF/xCtvaXFA9bLrvez+X9sun3rb/7e8IbyVfSlVj90AFEh2g37KliptFYeXsXB4zT
+	 qyZstlvs5HAGTM/6gfKwu1gPCqS1n13SCBzgtBq8xaTxW0CgPyygcL2aYKCVzPMJ3OeIW
+	 +OBjSfAv1Yc4JW9uxWsbmqNZiMx7qVi3Jn9H1Sp4a0QZ7uyIm1NPmIN2q8tUV8R0n9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW7LXt6Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOYnZH9Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E21D606A6B2
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3FC60A2601
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW7LXt6Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39B9C1F01803;
-	Tue, 15 Dec 2026 21:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOYnZH9Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52DD1F00936;
+	Tue, 15 Dec 2026 21:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797371257;
-	bh=iArDmSf4lIfMRePEMtjNJQLrugKsSUQPuarGgiDD/cE=;
+	s=k20260515; t=1797371286;
+	bh=IvI//1u8IBCjTZ9NsnNgNQ5dwkWoa282i7cA1y2mLlg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZW7LXt6YRsvZbG5tu+OHFI0YbWfX+9dfXpKSc3JRr+WuHn22pfza9fsGRFFUeNGD9
-	 OxQKzk2vkBv85/EPrZTGSkhbDFTU6k6AGhf1VDSLKqT74m4ZuW5buAKb6VTuvUSrYk
-	 pYvG810MhXyzct92m5B1fDaRPg9t47CAoa4Xr6VuHovJMd74IFKsQGjf3ZlEvVt5SA
-	 I0uOsk09GkNj76JPWU9YKAY6KeGr/ZM5etQndSwmVAL7p+LOchqmHfOQfgm4+U22dK
-	 5gmTcJXXDaJViiTwkZyzV5h038sYUEz0v2AGoaBTxjkgmoDx+kZHyB4uf+O+R9BrdH
-	 qSPjcNkpQh0pQ==
+	b=LOYnZH9Y3r+9yXosfS926+xTWoJk57fr48CmMcXp5O2wxpP5c4PGGZywYQvDK0chi
+	 8sfaZT0B7ZSLchlmEE+Tj8nPLudYwqge1hSVSMcA7qRnLT9v7nQQ6CCbc/eFiC8dR9
+	 3rjuWickYCiAqG6PwTvtNKZ9a9zMmfT6ushjElFnvJtvZy4iU47+jRQ3A/QgkDo60Y
+	 HeBlSlnpwPRiS60dZBHfS3TDfjbILnnBDuX0C4K1AJcGbbUgYj+q5TLSCEM1EuBjM+
+	 ELGbFJoT29X+EX9Bj6Kg9pSuDZRrVuYr5Brj8OZLCvxhLUHcIuWKSe3EKAdF4QNlJF
+	 zvdt4fBFno+Hg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Georgiy Osokin <g.osokin@auroraos.dev>,
-	lvc-project@linuxtesting.org,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+Cc: Philipp Stanner <phasta@kernel.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] tee: shm: don't warn on an oversized page array in register_shm_helper()
-Date: Tue, 15 Dec 2026 16:47:36 -0500
-Message-ID: <20261215214705.2865432-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] dma-buf/dma-fence: Prevent misordering for error checks
+Date: Tue, 15 Dec 2026 16:48:04 -0500
+Message-ID: <20261215214731.2862361-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121519-scabby-celibacy-f904@gregkh>
-References: <2026121519-scabby-celibacy-f904@gregkh>
+In-Reply-To: <2026121539-coveted-tabby-43ed@gregkh>
+References: <2026121539-coveted-tabby-43ed@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,48 +60,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Georgiy Osokin <g.osokin@auroraos.dev>
+From: Philipp Stanner <phasta@kernel.org>
 
-[ Upstream commit e4284bb8eb05d78cd1d79f618bd4c931d9ad33d5 ]
+[ Upstream commit 878c885830ef004a32e8974c4d1ae14e2ea30c5a ]
 
-register_shm_helper() sizes shm->pages from the length passed to
-TEE_IOC_SHM_REGISTER and allocates it with kzalloc_objs(). A length above
-2 GiB makes the array larger than the page allocator can serve in one
-block (MAX_PAGE_ORDER), so it trips its order warning; on a panic_on_warn
-kernel that is a panic.
+Many users of dma_fence do things like:
 
-The size comes from userspace and the request fails with -ENOMEM anyway,
-so pass __GFP_NOWARN. kvzalloc_objs() would not help since kvmalloc
-warns above INT_MAX as well.
+// Thread A
+dma_fence_set_error(f, -EINVAL);
+dma_fence_signal(f); // <- test_and_set_bit() orders against the above.
 
-Fixes: 033ddf12bcf5 ("tee: add register user memory")
+// Thread B
+if (dma_fence_is_signaled(f)) // <- Does test_bit(), no ordering.
+	pr_info("err: %i\n", f->error); // <- Can be loaded first.
+
+There is no memory ordering between reading of the signaled-bit and
+reading of the error code. This can result in outdated, wrong error
+codes being evaluated by the user. That's a significant bug when we
+consider that fences' purpose is to propagate the state of jobs running
+on hardware.
+
+dma_fence_get_status() does take the fence lock, presumably to ensure
+ordering, but it is broken, too, because the read misordering can simply
+happen within the critical section.
+
+It's not entirely clear since when this bug exists, but at least since
+dma_fence_get_status() was added, which is why its birth commit is
+marked as the Fixes commit here.
+
+Ensure ordering for everyone evaluating the error code centrally by
+using test_bit_acquire() in dma_fence_test_signaled_flag().
+
 Cc: stable@vger.kernel.org
-Cc: lvc-project@linuxtesting.org
-Signed-off-by: Georgiy Osokin <g.osokin@auroraos.dev>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-[ sashal: Replaced kcalloc() with kzalloc_objs() in register_shm_helper() to match upstream. ]
+Fixes: d6c99f4bf093 ("dma-fence: Wrap querying the fence->status")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20261120111615.2940647-2-phasta@kernel.org
+[ sashal: Updated eight direct test_bit() calls because dma_fence_test_signaled_flag() is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tee/tee_shm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/dma-buf/dma-fence.c | 12 ++++++------
+ include/linux/dma-fence.h   |  8 ++++++--
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
-index a9c85a79fe3de..c11bcfc0c0bba 100644
---- a/drivers/tee/tee_shm.c
-+++ b/drivers/tee/tee_shm.c
-@@ -442,7 +442,8 @@ register_shm_helper(struct tee_context *ctx, struct iov_iter *iter, u32 flags,
- 		goto err_free_shm;
- 	}
+diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
+index 14426a93b29a0..a50e3df04887e 100644
+--- a/drivers/dma-buf/dma-fence.c
++++ b/drivers/dma-buf/dma-fence.c
+@@ -545,7 +545,7 @@ void dma_fence_release(struct kref *kref)
+ 	trace_dma_fence_destroy(fence);
  
--	shm->pages = kcalloc(num_pages, sizeof(*shm->pages), GFP_KERNEL);
-+	shm->pages = kzalloc_objs(*shm->pages, num_pages,
-+				  GFP_KERNEL | __GFP_NOWARN);
- 	if (!shm->pages) {
- 		ret = ERR_PTR(-ENOMEM);
- 		goto err_free_shm;
+ 	if (WARN(!list_empty(&fence->cb_list) &&
+-		 !test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags),
++		 !test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags),
+ 		 "Fence %s:%s:%llx:%llx released with pending signals!\n",
+ 		 fence->ops->get_driver_name(fence),
+ 		 fence->ops->get_timeline_name(fence),
+@@ -594,7 +594,7 @@ static bool __dma_fence_enable_signaling(struct dma_fence *fence)
+ 	was_set = test_and_set_bit(DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT,
+ 				   &fence->flags);
+ 
+-	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
++	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+ 		return false;
+ 
+ 	if (!was_set && fence->ops->enable_signaling) {
+@@ -658,7 +658,7 @@ int dma_fence_add_callback(struct dma_fence *fence, struct dma_fence_cb *cb,
+ 	if (WARN_ON(!fence || !func))
+ 		return -EINVAL;
+ 
+-	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
++	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
+ 		INIT_LIST_HEAD(&cb->node);
+ 		return -ENOENT;
+ 	}
+@@ -775,7 +775,7 @@ dma_fence_default_wait(struct dma_fence *fence, bool intr, signed long timeout)
+ 
+ 	spin_lock_irqsave(fence->lock, flags);
+ 
+-	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
++	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+ 		goto out;
+ 
+ 	if (intr && signal_pending(current)) {
+@@ -792,7 +792,7 @@ dma_fence_default_wait(struct dma_fence *fence, bool intr, signed long timeout)
+ 	cb.task = current;
+ 	list_add(&cb.base.node, &fence->cb_list);
+ 
+-	while (!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
++	while (!test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
+ 		if (intr)
+ 			__set_current_state(TASK_INTERRUPTIBLE);
+ 		else
+@@ -824,7 +824,7 @@ dma_fence_test_signaled_any(struct dma_fence **fences, uint32_t count,
+ 
+ 	for (i = 0; i < count; ++i) {
+ 		struct dma_fence *fence = fences[i];
+-		if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
++		if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
+ 			if (idx)
+ 				*idx = i;
+ 			return true;
+diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+index 40f2c2e0c7168..54bf2ac5c79f6 100644
+--- a/include/linux/dma-fence.h
++++ b/include/linux/dma-fence.h
+@@ -47,6 +47,10 @@ struct dma_fence_cb;
+  * atomic ops (bit_*), so taking the spinlock will not be needed most
+  * of the time.
+  *
++ * Testing DMA_FENCE_FLAG_SIGNALED_BIT with test_bit_acquire() pairs with
++ * test_and_set_bit() in dma_fence_signal_timestamp_locked() so readers
++ * see stores made before signaling, including the write to @error.
++ *
+  * DMA_FENCE_FLAG_SIGNALED_BIT - fence is already signaled
+  * DMA_FENCE_FLAG_TIMESTAMP_BIT - timestamp recorded for fence signaling
+  * DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT - enable_signaling might have been called
+@@ -419,7 +423,7 @@ void dma_fence_enable_sw_signaling(struct dma_fence *fence);
+ static inline bool
+ dma_fence_is_signaled_locked(struct dma_fence *fence)
+ {
+-	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
++	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+ 		return true;
+ 
+ 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
+@@ -449,7 +453,7 @@ dma_fence_is_signaled_locked(struct dma_fence *fence)
+ static inline bool
+ dma_fence_is_signaled(struct dma_fence *fence)
+ {
+-	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
++	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
+ 		return true;
+ 
+ 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
 -- 
 2.53.0
 
