@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341816;
-	b=DBwd3tPfn+avunY2ObhoYWPaoauy24h7VOe/moKFK8kKtDCiycsqWgqyLCjKinV+Z6Y7
-	 RvIiuxkpSZFpbsxCEUV2XLtczp1khVz3DgOoaojca5ypWW6PX6AwDeUFH4H5xDALXSHzz
-	 0wPDeQHg9pzZgFC4aeRsKPvqj1oD/foIG8wSxf40/3ZaT/d7snz9juEjuYMHn7YBzrSED
-	 iCSe+sjB7IO2jCP9znh72N+v4uS/ga17LD4nykkXWGU3dxAOxIblzMoeb/X4Foez4kBhF
-	 ajJkWiyq9ZjmW4Tclwd8VPwFEr9nz0KchzpmZWmNZbHhVUtq0tRdrbtqcp9Z8hzk8hA==
+	t=1797341818;
+	b=H9YTeJ5CBtJ1G5XpITQg2eWDXf7+sg/fSeBZ3hShXaR2dv6E5KwtQ0MKig5hRk/0B2gL
+	 KaehGztDjP4WnncnD71WWpy7OQFqvHrkiQOez1mxF0fs+Y85jF40A5G7yw0t3z++E+IrR
+	 0oS+Ie2LBH7Qk0GXiEKR/nuAxQzU0t0lc/ZYq0eGq/j7DHzFhLwAF16/SbAhrp1kVrFMU
+	 YI615htKGwoklSXhog/KAtOM74I5NMxC3ml0rwAXA+d/7aF03bQgma9bCm2kWgCXox6LL
+	 3aWsS8+rQjGDFUX51kic/LOZOPlhqMfNg3PtxNRUcma9J41uV0v2XmDRWkcsmU0MMyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341818;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ltaTdZUGx+VNGkdHbSR3F/69AMCiHp24IzJZ0j6h5Co=;
-	b=y5SN30fq7xlvMv7e1ZGOMKGPMyqGGk7wnQIrMazC/SDYv4jzZyF9CuXWec5nd4Q6b4ah
-	 qyWMNIHiLT60XrJ8g6WXfmJtQO1IRNGAbHcarFBayMR7x4UW1ei2MC6gwT1jm0FIOPu/+
-	 FOnIImDq0fFg3ypJAqvkCI05ZHfTr6ADZipCCjg10+Zsx+LZXdfgfjxSjERqHMRCgD8Ej
-	 BikampKIgCofSZz4/f/y5snOc/3mYTfcz+Wg9vkqm8D2sqenrVPvEmTpy6pQc48MtJYWy
-	 HtisY4DA+FbSOALH+lMRh113TOOkkyWrfSAvFe6ynrcAtHv8Z8OufRqLMSkpewCDQjw==
+	bh=HfC3bS9yg6LxrlVz3Nwu0rkh+yp00UKM/21TRwTYRcY=;
+	b=LOIKij3jLeJTAZSAjtyNORTFenVv6lHATfXas5AOo5g2e+7IfuA2GlDQcSaafyfA4Ceh
+	 jy2+gutTSthmMQ+xfPEGpXbGUGdlsnddImix0oHyZFu2NkXtjlYWDQ5psGnS+a/5fKIFZ
+	 YZcgRmBWNdaTLOxV64LG2ibJDQrH//1FGq9tZTGObpeZ65c5iT3UJO8spupPnEJnHp8Nh
+	 lqdUVtYEkeZa+tsfzinxsL2mxISQldi6t/vuPSM61qHldWPKOocQ1z1SZRyrYuzJ9Uwm7
+	 4BtTTf5xHaIFtwLSLTw7h4Ysvv51HzudFzppqC8bTOFxEcjdH6Xpe7puilDOnE+g//g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Rf/qTTQ8";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ro10vQC5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002D9606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED21606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rf/qTTQ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552961F00936;
-	Tue, 15 Dec 2026 13:36:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ro10vQC5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F25A1F00936;
+	Tue, 15 Dec 2026 13:36:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797341815;
-	bh=ltaTdZUGx+VNGkdHbSR3F/69AMCiHp24IzJZ0j6h5Co=;
+	s=korg; t=1797341818;
+	bh=HfC3bS9yg6LxrlVz3Nwu0rkh+yp00UKM/21TRwTYRcY=;
 	h=Subject:To:Cc:From:Date;
-	b=Rf/qTTQ8AKg3wyaDN36ug8zjRhp8jlgC74MgQ8eFdFbJ7F/CV/OqIVV9Vkxy1nz39
-	 e3Gfx+Qr+56wmxZsB2Xk4OjK8WvXAaorTp07R5oz4gogJct0QiamOKUea3dmYIxmK/
-	 L6J5TtD8t4zEBvnoAAG+CyMC6SkNj8ZmcOly5Tbw=
-Subject: FAILED: patch "[PATCH] ipv4: icmp: don't quote decrypted payload in icmp errors" failed to apply to 6.1-stable tree
+	b=ro10vQC5rgOsxQXAjNZ0h2emlyOEpvXTsWZ2K+pV0feDiEf1WzQjVcBvZLADVann5
+	 nRb9Q0Lx24zh8EB4Bk4szFyjx0t+3+12PBkETQsQHnytIbNZrMYj4BJFOF0r2dqIsx
+	 MgCAGVQ5/CLOUhRAOE1QayGkjT9jJ19Sz6o7rzDQ=
+Subject: FAILED: patch "[PATCH] ipv4: icmp: don't quote decrypted payload in icmp errors" failed to apply to 6.6-stable tree
 To: toddfreed@meta.com,bjorn@kernel.org,kuba@kernel.org,sashiko-bot@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:31:28 +0100
-Message-ID: <2026121528-agnostic-washhouse-6db3@gregkh>
+Message-ID: <2026121528-ditto-strongbox-05a2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 098c4ae912cd1e6fcb10d3df4cfd685272ffad6a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-agnostic-washhouse-6db3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-ditto-strongbox-05a2@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
