@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347094;
-	b=UKhSHPUNIJf5M5OGjt0GChPFhLyF6trmFJF8CIxgDJUQ3Q11zkt6n59frs6vi6lTJjp+
-	 zPYMezwXjroJQ02eSM67/EIl+RkC3tKVRrJNB0SHQ0V80nm4GTVyFhqU0TKXxT1HXTZG+
-	 1d1yKE3oOGhDAPacCvJ/vVylMyTjgcPspD4e3lDnBGt65JSUIX82KmHA2l7K/2NoIdyXy
-	 8zco1HZSoUyySCY+l2WMke+cA8ZVaAzEp5SkI70YZ6zQsePcJfje8teoirWWONxHanyiu
-	 ox8egWs9hKF4Kg7YVeeYYtkiONzlN+Wpjs/d2RuBCJ+BXuW4l7iwCd7RrQOXOB3da5w==
+	t=1797347097;
+	b=NJfeXXrv05s/9kFJ+tS4ploB3ySA0rOwL9sntpREavr/tH11jbw16hROrE9RoQgIBppM
+	 XvhLBcqYRWIJh5MPpwpJIXAWvwadmuHiksWBwkl4NXaY9JFsCUlY6syYSMJnc7YavqkEZ
+	 I9YfJU+D7BuNSGK3bFDSUrk3brZIrubJiqPktyhgScpR5aI3sLBmmCw6y6FUedtn5nBYa
+	 Jun/cZ728YotHegT+H3fIjbiZe/4j7xBWl8gCofAvvPedsZUO/5+43+IEZQrT3CkkXT63
+	 pFJ/T7qnwzEU2Zw17ttzNWtu+FZLbFVOHveABicoQcKP+zxdtK9VAsKZmOO2vFUjyOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347097;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Xm1Hghx50eDROMylZuVCEGuY5pdhmO6AOnMIGnEY2Vk=;
-	b=4d11+VVxAON2cgm8PbLlvPKUQNmh6WQ0xb9snPK5SW63E25kAeXJ/sCDnNfch2HWLoBj
-	 xeCzq9FF3ED5WRIyrrnGBvH4Dhi7sTT7bmTxSnTdFgE/+rSixfh9//Ct0QmDUiwtAfEzC
-	 M7coiiwT4rbi/S7X6geELYwqmd6Y9CEEc9HfFPz8Lletr2dsMp/e/7PZ8OYDlM0LtQIJL
-	 kfvPfdaHsR9wOYLtepWfXmH4mvLI6i6ws4jSn3Add8MrsNfmRURj0y9JJYI/NIrjDEkHZ
-	 ZTDmqSgyZmYW6PYjvH9MnV3KGf99pqdC9m0kTMXyc368Bp4ryGoqP8NgAa7sEB5dGTw==
+	bh=6ZNefE7ibL/A81OvPh4dmCncZKpWWkg61xYk/ANOahM=;
+	b=kPjoSBKarleO3ZzQmsm1mma9htuliQK/nVMmMvIWUNK9657K509vB79Q5W+1ag3R2g8g
+	 e8PNi18DxMb/Jfcfk+ET+ZfVDOLQfYECspgjRY6r4+VRKpZza6055mig8hC1HHi8IuzO0
+	 f2qq94+fpW5lk6283nrv3pGrISfwaE2SogCNRfSo4zKTBxBHKKpyH61FDV3evKXGfj7gh
+	 cqZEIIAuSNKUT7JEVSbvuYgAxhAdjXUYnlF+ipmXcQv/+C/OliapmW7L9QINjklJdArSg
+	 CZ0/pibrmQ4hbThREcJtM0NhLgN42mn9khx0vnnl7JnIIwU57u/n5Us+f9C1WCEcZFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1EgtN3B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNUFPEin;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EEF606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E630606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1EgtN3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07CBD1F00936;
-	Tue, 15 Dec 2026 15:04:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNUFPEin
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA551F00936;
+	Tue, 15 Dec 2026 15:04:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347094;
-	bh=Xm1Hghx50eDROMylZuVCEGuY5pdhmO6AOnMIGnEY2Vk=;
+	s=korg; t=1797347097;
+	bh=6ZNefE7ibL/A81OvPh4dmCncZKpWWkg61xYk/ANOahM=;
 	h=Subject:To:Cc:From:Date;
-	b=n1EgtN3BGlf4tn9qRuHikS5heQc2lE7kjfXnzWRslKv4iyKYyUWA+IWHBEfr0WeWC
-	 iFuAXuJTZu3V7BgbgU44jMD7Enjybtffk9HowyOBHzy0H7yPISu6Fe63hXdxL2jIOp
-	 ERKlXI+14ucolArG/KS/PKPfuz+umsLyoZM8OLX0=
-Subject: FAILED: patch "[PATCH] drm/xe/sa: allow callers to specify interruptible" failed to apply to 6.12-stable tree
+	b=iNUFPEinS+wyqo1bT+ZxVlN4AwLWE8xq6EzbgBdpgcc6hGAl1kxK158rJSsQBnq5+
+	 ZqV+xyVNKvKWwNIXc9QHKlOExV9EiIlrlNd88oI8x9PkjPwdqavBCbaYHuss5/D2eS
+	 LLNmX0lnZItKomWoiEf6uJEgyytIPigeuvm4flmQ=
+Subject: FAILED: patch "[PATCH] drm/xe/sa: allow callers to specify interruptible" failed to apply to 6.18-stable tree
 To: matthew.auld@intel.com,matthew.brost@intel.com,thomas.hellstrom@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 15:58:57 +0100
-Message-ID: <2026121557-lasso-skittle-c8c4@gregkh>
+Message-ID: <2026121557-outsell-grunge-96fd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x e825028ae19d6cf6af47ee2105c6a7611fc68bf9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-lasso-skittle-c8c4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-outsell-grunge-96fd@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
