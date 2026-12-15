@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345712;
-	b=fZlaH2/DpDKFWR+bAbA/aqim2oN4CcmGRdUmia9LKKJVdW3x4l2bKoJ6vd2Wm/n8iN6/
-	 yPEXc8sLxLIh2dMl4SF2OzR4Lq55TWOjTYueEQp1csXuDLujaaMf+aeG6SPzyUMY5aLWi
-	 xf/XIxCmLMz/D0FbLRRhczfCebVnJVZ4xlvJHoJt/NjuB8xhmmxrfMnz9SCW5EAu0EMH+
-	 TLfeWItwJPnq/GyJ81a8gtLTpVgEUzqlGH0teuAV6T3qLuH3ujIJ/SHtzAL8YED/tYtVI
-	 TvXExz68Fty8irT2vZlCAWYVe//2LcEdcEB5X0Cx//klK2rYhVSjD5csELWRlUyTpUA==
+	t=1797345715;
+	b=VfdsY1DkaM4O8aFVQfscAZg26XbAlcLBtADOiAjeC7AnGNdYmKtv157969iJ6geLFA2M
+	 n4DFAi+a8ySep4Ob8dyUFK0sbRp5yCglmlmm21SQ9o7quzelE6QMenwl/zysitaUby7Ns
+	 14CXiRijZvxqUlmojpLu4DCgf0GJGi5YfeI7fRhzEwWG1wQGY6IKIo9xak/zlFo3O7ljC
+	 NCVkZAZedNBILTbA5sewSrb99kcr7dOoaXC20sG6jqD3V5upRQ06VfU2Uc2BeD99qGvl/
+	 mmwxjJt03BROET2/901HBa6W9NJ8C6C7ETfUD8z5G1S7zZ+SUJyLENXcufittqcxsyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345715;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Xz0UIAFTEVh1GvbEBaqGP52i0AMcvM16Fy5kJXFa+IQ=;
-	b=EDphRkv4UzUzh0/Z/5JGoT2Cnh6oP/KvasDOvM9pEvbQoKRjW607bfnAvWrKFB6jrYIw
-	 NeKZUKYn8MmXfpkvYyyMXjdlav1SI5HrnCUD7wt8YGyADOfbWFOczr4mLySNJOXVUgubf
-	 rvbe8UPti5nPOr04PFyKJfmB9RP0Ga9TTlrk0kHEzhnLIdhfHVQMlaSqzwbPQ6pmZFccD
-	 PVJYQ+qqC2Wg46R+i9yFClL2LgG9Xu+4SAVEJrU39WV6mjxm/Y8Fn6ua6zwdmo04erWLz
-	 oiNydsfYeKSwP0YcB4Z0nrzv2/pAI2rM/4U5DPdYtWkk9MHoibUJxrlPrpcxGcPz4dA==
+	bh=Djrxwx3lIzJVqCE6ca3vw6rl5qnrSl09xV4Jk0dEV8Y=;
+	b=yKSn1oZHbW6/fLlsV/y1mbKWrfk0LiJBfaMWxJ6aAQTkzZV8vRxtMio3OiktfgNOPjMX
+	 QgZHVCUcm9H/QcYWDlj4HdTPn+bOjc+dkMmzVXJrWzw8YUlsHjWaizgtMfH05mXQJ9SsI
+	 zyKZjQIu/boBKvKee9kTwsyMUpMpJgbfbc2DoO4cir6gXwD7QvHO0kivMtSxVoRYuky6G
+	 yqlBYi7oCe2aH4ifsj5J4iaHpYhwJ5oNFtWKDnxKHExETt4U2qsYEIaWbd3a/5xScsFMo
+	 agsQk5RKese74lJFLFrpl5FkRGrePiqhhauWV6Q2hlcvfk+dXNU5MJpufpvcRjKpwjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G9siBTQU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8j2C2xk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3135C606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E06606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G9siBTQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E9FA1F00936;
-	Tue, 15 Dec 2026 14:41:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8j2C2xk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8CA1F01565;
+	Tue, 15 Dec 2026 14:41:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797345711;
-	bh=Xz0UIAFTEVh1GvbEBaqGP52i0AMcvM16Fy5kJXFa+IQ=;
+	s=korg; t=1797345714;
+	bh=Djrxwx3lIzJVqCE6ca3vw6rl5qnrSl09xV4Jk0dEV8Y=;
 	h=Subject:To:Cc:From:Date;
-	b=G9siBTQUoPA3YvZGoLzkceE1yLhFReIKFpJYEYbLhsySHboTHzYOvlmDSqHk07Ibd
-	 tsBCMVWnhlR0GSWpzgJ2bt3XDULEq+pMwR944a81mrgC3Ws8lmztAYlwO17wPCMLbQ
-	 KcVIPjYm71JaQcBm+S0PMR7uIjOyZEHuvDjRKs9g=
-Subject: FAILED: patch "[PATCH] drm/amdgpu: add helper for determining removable devices" failed to apply to 6.6-stable tree
+	b=X8j2C2xk4sqKThRle4o71a0tuVOD22SlR0jGWAi+REXOrqMa06HXGHWyz8V8Kzmql
+	 1o+XEJW/rh1CUBzH38BTr5iunx8Ae9D8m/2yGPQ7zavu5PWMFF4sdtUCRjudNoMEt/
+	 uRLdqkOTrKN4jlV3uvAfA2kZdZ6cnGQZ7h8yT1ys=
+Subject: FAILED: patch "[PATCH] drm/amdgpu: add helper for determining removable devices" failed to apply to 6.18-stable tree
 To: alexander.deucher@amd.com,superm1@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 15:33:42 +0100
-Message-ID: <2026121542-jackal-celery-86a0@gregkh>
+Message-ID: <2026121542-skilled-roaming-8771@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5ea445d4ac85931fc73a6f65a307a1de3cfd328b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-jackal-celery-86a0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-skilled-roaming-8771@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
