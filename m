@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350467;
-	b=rwOtguxHxcsch+xbr6Dw8H/3lB9O8cp5ALQd5FArqHBXEx6TeXRXUgQDOv8IdPqgD8js
-	 LZ5vl6jpf1AKT6PNZcVPN8JW+SqIWTRT1lDhizWMIVqW7mhrPY32QHqhadVfFnfH0VAVX
-	 Qcxjopb4BC5J9fGOZIbpW1+PwjOPlW3TGlZXcl8Ihif1ACacaAFGf/sF/1Jc1yhPF4KDy
-	 FCLU4FAXFR7DY+ExOS1ovktGhIljRxB7BAyUWhqMudTv3VipTrKZ67bVKCyd3d4MsTFqU
-	 FfzhhCvFsQOuggB7LoQMKgGjEs5JW/h21ujnNMxWqKMRYGDZEcoxY5TwRzZjt49mDxg==
+	t=1797350470;
+	b=ZU5S2Wv+LKu0pQjcQROSvAVjTtv+E/Tcg8KNokNx4QfdyL6vFNj4pEyM35FDppIDjhKg
+	 Zg5DgosNJJekDHDJd+g2fO3zI3lzDiD/cYQbobnWL7BWSwJLcMdGszX6i24gL7+fOMl0B
+	 FNgfjVkMRzBMW36fgp+BhMzZ0rC2SHsbfoUiL5cRL13MWGMpzZQ4Yr0ICCu3HtQkzIAGK
+	 biKcod3cO3FRTFJ/YLbVzK+TptfBhET0KDMoxVe8XwzEhSWO5C3dLZmlbkl3QXbfeg7jw
+	 C8+SzbvIPyLt6Y4GkZi5Ho4M1JnOMoX41CzyjR7nj4AmEnPHg6kdeKnyKmcFvBtr6Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350470;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=22vMRK+h6tgs/B89DPi0FAMwVKVet7NV94Tail7wAw0=;
-	b=dxUYrCaxTg+zYfSDJ310YgS6Foysi84T8YERNUPDtlrZ1vsEpy+AzGoqeQiiI/Fq9P2V
-	 D4GJOUa/VhbvZiC7L0hZC8EbEDbD4whymOxYoHZ1yufmuhA6pVWyuko4mN/p8i7x5cI1M
-	 GDGRnv6rsQ65NAjOYVnRTa3bsU/471u9n2CzilAUu6rykHPy9GafM8D+fDWuQlcrkHBha
-	 OKTk/EdrxAdrrLVhn26VfjEYBf8W5KSrm3QsmWAIKda0prVbtp/wszsrOLGJGV20jhqrT
-	 zzaVkNpxcyhcJiB0yFrc2JX11IIxnoDsJBeclyxov+hMXy5rw4lC0VHdBy7410etwkg==
+	bh=1D/pYt76MOuKpzZABtrHtbQK93qtPDjjSnHY7HnSJQo=;
+	b=J/rJcREAhvujtuidz6/aYoxHOQvhoXl7tNy2Aaj/1/5nv5FqnAJ9CV2Xj4D68nimFdvH
+	 chniEOK8QsywQgDr2pQRM46K4g+2LO5EGoTLOexwpkQxlzslOhuTnLeWmi1q/ZEb0tIdh
+	 /ZLi/e5A9tl40uXHg4fFEJ9wosxLRrdCdOmEPSoUwv6xqEb9il2K3CpU7q4EE39XtZoPH
+	 tFb81m96tsSlkqK/JdiCckCrvFLp6BEIgrQ6gG9fLXo++x7BDBF8SAZ3JW5cdKFyBA9SX
+	 CoIBzl7w1yioGPMowSuD7yqXqWKdOfroShg7VTgPgzTCL+pcUC82etMRNyXu7oIFK0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ypvpKCio;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wxfz/97u";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CCD606A324
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE9D606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ypvpKCio
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A354F1F01568;
-	Tue, 15 Dec 2026 16:01:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wxfz/97u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887CB1F01568;
+	Tue, 15 Dec 2026 16:01:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350467;
-	bh=22vMRK+h6tgs/B89DPi0FAMwVKVet7NV94Tail7wAw0=;
+	s=korg; t=1797350470;
+	bh=1D/pYt76MOuKpzZABtrHtbQK93qtPDjjSnHY7HnSJQo=;
 	h=Subject:To:Cc:From:Date;
-	b=ypvpKCioxcLAEA30jQKCCUXAZjlt/JcFw6u0mAnCfJHdHGnOgAJbz3tvaRBhyJJ5Y
-	 MJpCpAHPdIn6yaVJYXLXKuLvF2eI4hAkL06TwhSxmIQnExbsBNyTUwcYycJ9MUuYKy
-	 cwGQajElJcslNd37kfsDSHnIQqCnkzS3+VmYySw8=
-Subject: FAILED: patch "[PATCH] thermal: intel: hfi: Guard against uninitialised hfi_instance" failed to apply to 6.6-stable tree
-To: lee@kernel.org,rafael.j.wysocki@intel.com
+	b=wxfz/97um8EVWv9rG6oUzC7edGwyNg95tKEG+BDePRuFg1s8BVbB5/Goerh/3oF9L
+	 6CsmW5itzqJADpnb/k0gxE1PJr96NxknEPfRD+uzLsZKPojxSJztekcFKqWHNSxKbj
+	 DIE7XRzQRSl3+6Lz5ln4LJ+9DihwPYTjV9e0qwoE=
+Subject: FAILED: patch "[PATCH] phy: rockchip: inno-hdmi: Fix potential stale clock provider" failed to apply to 6.6-stable tree
+To: liguangshuo@mail.sdu.edu.cn,heiko@sntech.de,vkoul@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:44:02 +0100
-Message-ID: <2026121502-think-marshland-9666@gregkh>
+Date: Tue, 15 Dec 2026 16:44:21 +0100
+Message-ID: <2026121521-colonist-skiing-da9d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 8a578fc474fc74d3934a67ecbaaf81e22b2554f4
+git cherry-pick -x e7d2f93a4426ea6b33dbca1ce585a9876e3a7344
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-think-marshland-9666@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121521-colonist-skiing-da9d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,99 +79,58 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 8a578fc474fc74d3934a67ecbaaf81e22b2554f4 Mon Sep 17 00:00:00 2001
-From: Lee Jones <lee@kernel.org>
-Date: Tue, 8 Dec 2026 13:39:02 +0000
-Subject: [PATCH] thermal: intel: hfi: Guard against uninitialised hfi_instance
- on allocation failure
+From e7d2f93a4426ea6b33dbca1ce585a9876e3a7344 Mon Sep 17 00:00:00 2001
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Date: Tue, 10 Nov 2026 22:32:25 +0800
+Subject: [PATCH] phy: rockchip: inno-hdmi: Fix potential stale clock provider
 
-intel_hfi_online() links per-CPU hfi_cpu_info to the package's
-hfi_instance before allocating hw_table and local_table, and fails to
-clear hfi_instance->hw_table after free_pages_exact() when local_table
-allocation fails.  Because the thermal LVT is still unmasked,
-intel_hfi_process_event() and hfi_syscore_resume() can then dereference
-NULL or freed pointers or operate on uninitialised locks.
+The clock provider remains registered if PHY provider registration fails.
+Device-managed cleanup then frees the clock hardware and PHY private
+data still referenced by the provider.
 
-Keep info->hfi_instance linked so a DPTI handler CPU can still service
-events if a sibling CPU later succeeds in initialising the package
-instance, initialise the work item and spinlocks before publishing
-hfi_instance->hdr with smp_store_release(), clear hfi_instance->hw_table
-after freeing it on error, and check hfi_instance->hdr in
-intel_hfi_process_event() and hfi_syscore_resume().
+Use a device-managed clock provider so both probe failure and removal
+unregister it before the clock hardware is released.
 
-Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
-Closes: https://sashiko.dev/#/bug/linux-02550489-11c2-419c-9a5f-9dfad590b556
+This issue was found by our static analysis tool under development.
+
+Fixes: 53706a116863 ("phy: add Rockchip Innosilicon hdmi phy")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261208134006.225299-2-lee@kernel.org
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://patch.msgid.link/20261110-9f141e6bc8-phy-rockchip@mail.sdu.edu.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 
-diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/intel_hfi.c
-index c15484c88a79..c0c63ff839f5 100644
---- a/drivers/thermal/intel/intel_hfi.c
-+++ b/drivers/thermal/intel/intel_hfi.c
-@@ -271,8 +271,9 @@ void intel_hfi_process_event(__u64 pkg_therm_status_msr_val)
- 	 * when receiving an HFI event.
- 	 */
- 	hfi_instance = info->hfi_instance;
--	if (unlikely(!hfi_instance)) {
--		pr_debug("Received event on CPU %d but instance was null", cpu);
-+	/* Pairs with smp_store_release() in init_hfi_instance(). */
-+	if (unlikely(!hfi_instance || !smp_load_acquire(&hfi_instance->hdr))) {
-+		pr_debug("Received event on CPU %d but instance was not ready", cpu);
- 		return;
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+index d2c2b17df5f3..09608f204798 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+@@ -1068,7 +1068,7 @@ static int inno_hdmi_phy_clk_register(struct inno_hdmi_phy *inno)
+ 		return ret;
  	}
  
-@@ -344,12 +345,16 @@ static void init_hfi_cpu_index(struct hfi_cpu_info *info)
-  */
- static void init_hfi_instance(struct hfi_instance *hfi_instance)
- {
-+	void *hdr;
-+
- 	/* The HFI header is below the time-stamp. */
--	hfi_instance->hdr = hfi_instance->local_table +
--			    sizeof(*hfi_instance->timestamp);
-+	hdr = hfi_instance->local_table + sizeof(*hfi_instance->timestamp);
- 
- 	/* The HFI data starts below the header. */
--	hfi_instance->data = hfi_instance->hdr + hfi_features.hdr_size;
-+	hfi_instance->data = hdr + hfi_features.hdr_size;
-+
-+	/* Publish hdr last; pairs with smp_load_acquire() in intel_hfi_process_event(). */
-+	smp_store_release(&hfi_instance->hdr, hdr);
+-	ret = of_clk_add_provider(np, of_clk_src_simple_get, inno->phyclk);
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &inno->hw);
+ 	if (ret) {
+ 		dev_err(dev, "failed to register clock provider: %d\n", ret);
+ 		return ret;
+@@ -1454,11 +1454,6 @@ static int inno_hdmi_phy_probe(struct platform_device *pdev)
+ 	return PTR_ERR_OR_ZERO(phy_provider);
  }
  
- /* Caller must hold hfi_instance_lock. */
-@@ -470,12 +475,12 @@ void intel_hfi_online(unsigned int cpu)
- 	if (!hfi_instance->local_table)
- 		goto free_hw_table;
- 
--	init_hfi_instance(hfi_instance);
+-static void inno_hdmi_phy_remove(struct platform_device *pdev)
+-{
+-	of_clk_del_provider(pdev->dev.of_node);
+-}
 -
- 	INIT_DELAYED_WORK(&hfi_instance->update_work, hfi_update_work_fn);
- 	raw_spin_lock_init(&hfi_instance->table_lock);
- 	raw_spin_lock_init(&hfi_instance->event_lock);
+ static const struct of_device_id inno_hdmi_phy_of_match[] = {
+ 	{
+ 		.compatible = "rockchip,rk3228-hdmi-phy",
+@@ -1472,7 +1467,6 @@ MODULE_DEVICE_TABLE(of, inno_hdmi_phy_of_match);
  
-+	init_hfi_instance(hfi_instance);
-+
- enable:
- 	cpumask_set_cpu(cpu, hfi_instance->cpus);
- 
-@@ -495,6 +500,7 @@ void intel_hfi_online(unsigned int cpu)
- free_hw_table:
- 	free_pages_exact(hfi_instance->hw_table,
- 			 hfi_features.nr_table_pages << PAGE_SHIFT);
-+	hfi_instance->hw_table = NULL;
- 	goto unlock;
- }
- 
-@@ -601,7 +607,7 @@ static void hfi_syscore_resume(void *data)
- 	struct hfi_instance *hfi_instance = info->hfi_instance;
- 
- 	/* No locking needed. There is no concurrency with CPU online. */
--	if (hfi_clients_nr > 0)
-+	if (hfi_clients_nr > 0 && hfi_instance && hfi_instance->hdr)
- 		hfi_enable_instance(hfi_instance);
- }
- 
+ static struct platform_driver inno_hdmi_phy_driver = {
+ 	.probe = inno_hdmi_phy_probe,
+-	.remove = inno_hdmi_phy_remove,
+ 	.driver = {
+ 		.name = "inno-hdmi-phy",
+ 		.of_match_table = inno_hdmi_phy_of_match,
 
