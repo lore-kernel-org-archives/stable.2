@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797353060;
-	b=WHVCzSckaS/cEURtx5u7F7U59eE2lKdRDmt47WzRcl0z1mzRQkIoomSmyvFp5Wc/i+9M
-	 Bf3fUx02mLjBk7OEQ13F7uHXlghTOQD0tE3UBTGrzadArCtlKdnCVr5uRW411yNcLQHkK
-	 utmSV9tFDtqSDPx4lU3KEYc0+JahiI5IphgtcNH9LIMwD3/pKGO7/TeEJKywnJeggsdC4
-	 I32OluaMMag3PKA6m/NyOT++2AWzk833G9DnC6gAAlgXShNx6QCNimDyUlp5LLbXJRT0M
-	 z8SD7M524aanAN/P2hQ2um81FFUDEYSBMbVoh/rs4PhTDybmN0H48JhQbv8K92aH/uw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gXQE+d30KUODBXpOe/ca0fyeXUbiDL4J3rUY2/Q5ISc=;
-	b=ZeFkq8LEiRXrGXpmd9/8dB5qHo4pZFYic9UiNevMvhavqLNUUdscFx0M6+4Bgze+zloh
-	 YFNNKKrBezWcQz11ACwzVZTR7j6NVrWvX7XmyBQHx3o+m7A/F5MGeO6827/BJWEv1sBSj
-	 AIVXmsvfHkzoPZHYfU/IK/teWqs1UKE8prFrUFQQtLSwL/xGq7b4jkl2tM8Dc6OZcHg2i
-	 ga1wobXtZivSzkDh/j2VRzPcknrQe5kEIVbB9w1C50qQ9YYqdn8uc6lbPiQu7BkfgTkxr
-	 mJoxO2h/VMLd+4/biunVRGz7LECC0xCCBJJtG5vNDqCOyc8dtjsTW1iZT8eHMO36HBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LAPUdUZR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797353174;
+	b=l8hJZh2Se2zK9Vcwrgt0D63FXX+2SRl82tDYAcdGSucqdR2kmB4vkaIvoTiQ9e+btzVb
+	 Hf6SzDIa28l9RbHZvkn8d4cYYJltE2syqekF73kRvz/ZuXL3S/6HUSsywfr/Fh91Czevd
+	 r0P1/t8TbJ6rzX9NcQlSSciGcNRoIhfJOvU3jmTnxGgZDuVz/EAp0PCJ6GBpHsWVHfrN6
+	 E+xbbPnQPg087FAV3nSrY1jD9KK1zy3oF3Qg7S+PcuJwZfJuOZULFWGnG5W6fR1GUEani
+	 YEIHnnIysyewhgLqw4onRu11l8oQXm+BK6Qu0An3bKE9FH8oeeBAUoG+l71JuGH6gJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353174;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
+	b=3DB/n4TzdMg9DhtsW4FbVoUPcA8GLu43GUNBWL2ObnoNin2PW99AOWPu6s98E/D7KlZw
+	 XLnsprSKCswxlYB/NXMTYv/rp9VfW0iLK6T0OwNFR7XFuyMPQaZi1Q6zCM8WI/xSu2zp+
+	 sV86UkcA0vYTmHmSWbHLaFxDMg57dluicIAZKJJ4/MN7Aa42vpfEM5woN5G6oidbi+qsY
+	 +iIFbuK9bwMpfklUTL41R5OmZJjtB+XsWBFReYN4zuk0zu5d2+fuPfQ3BCDhRnK0Zbjnw
+	 IHirH3iQJmoJu9S74bZM1CGRlyKm4GRFi0fOBdBqLmifLXCr2lEjfnrBGuGf9PaQq8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++qjriz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274D9606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274D9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17977606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LAPUdUZR
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd84544573so7212035e9.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:44:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797353057; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mfwo/t8K4BrvqHkz+Uty42BA3SMR8cClHlPphGqahV2RNiGtpYesFy1oSrQF5vx4v8
-         4SY8m9F5Sa3aJQWqkeu+Q3RJMwm7p4oTuskFgGoJYGy9BKQgbKHwrYdvHN69PWySvjbM
-         J+9OPRGU+0uttxuwjytQ9byZiixEgRG/IO5cgKQK16SehYcUaBqY6D4ZVJzPpX0VCGqb
-         lehROBRW2iOSdN/fm/UbZfZoxj7aAYQ2c1WQ4Aqr8RyWNY7k66jC8qQ/YwTd1qfNOfuZ
-         YTL31aMfJioFn8g9oRiq6J1mD7jfXy0/z//X+uh2jGP0vKgHuSoI9RrX9fZTJOku6mjc
-         HtrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gXQE+d30KUODBXpOe/ca0fyeXUbiDL4J3rUY2/Q5ISc=;
-        fh=75m94tejjGNy6yCVchkbyANV0jC4o1UedCX3O2uxAFU=;
-        b=JdnZhWwV7Ex7AvT8p/sxGuFt2bg+bnomS6HhzMBMCfZDGR7wNN9ca1S8kJiU9rj4Tf
-         mq0yXlZCXHsbAK9bV1d80PneVPbu4aAzo1MOA0e+KApET0+4nW4rsxjoc4DZ4b2OLdn3
-         sRQYNUrVEIjWUcUvje3my1jw+vnDJTSaEAJC82/ZqwdPlOuZVcIP1ZvCUISz12h1fHIf
-         vXq/rKx2uJ59Gc+CbZq2oBh2AUkGo2nB75an/9oSywIR0IjvwpfpFBvHrMyQG1Zis6oY
-         KTAs0ZxG6Iki1ECbFeROJZwo6W6MB+j+kbYVw2SMl1dDtv/WAUZEXKdI2BDsproBXv3B
-         hEaA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797353057; x=1797957857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gXQE+d30KUODBXpOe/ca0fyeXUbiDL4J3rUY2/Q5ISc=;
-        b=LAPUdUZRndFSiiYsINCwFXSN++y2Grnm2N358ijoJn2oZd+3TtLCMphLhPa83ohVw3
-         qD9FEeqotHhu2fNZhBpd4JFVfPWcnNKZ39pDrgbd2vPNgemGPFefnSVjcnpubQzxeS/4
-         VSf2WpRrkI/oCr/k0bPKCgSl1WBVTRgpAQGqyhRSK75VQyEfE1A8MFuya3I97owtoQsE
-         WquebeBipRXLY9xzj8fHffnuW8T8ESEBdCj0SLMfLtR2lwsmcKe6KytFD+/Mp9DE2bwI
-         9lyrqZ+OMan6GUhU7h89nqpj+XdSM7zj8Zp1EGcfqxHnxR5EXKDzkuBUIIn7cs1aszRa
-         O8WA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353057; x=1797957857;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gXQE+d30KUODBXpOe/ca0fyeXUbiDL4J3rUY2/Q5ISc=;
-        b=wu3iHowc1m7DqD6DqiqrYXHH/9l38JOHfHdMSaXewh9lNwwv7hi4JD9vKhNEY/QhuY
-         FfbGvpmkYx2AxJwpH8PSqA9jrUtVi28cKYNIjI+ysBZ2AYssgyML/HTn+gq7/KBknYl1
-         gfOnDMUWMq0iNyqjcMLUVSRKiyJLgJitoZ+2J5kzB3vCSzbXT2+08C3Gp3s/nlpaYteo
-         qTLMDpPUIYTL8SgK0xXV+QvUxChMxWJGXaeJn7ru4HnMIwvFmcniph1MTi8nHtdtNX1o
-         PArgtRVaFUDg/PwA3GIOaWHezYmR8pq4d17CyZBteXVMryocM+fcCSwzzvaco6gaAxvC
-         l63g==
-X-Forwarded-Encrypted: i=1; AL+hErFRfiJ7CaC91qzUqRI/gS0SuWjqaKY/DbukMybrFsO/n6INwFsg0+qRGX7sKk5f+mucctyZHcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSK7bxJvNtV+/aM8/5BdZK3DVTQ7NYNfC5i8qN/HzHRiw8HfgC
-	g0iUTBTO/1CC448P8JObLYTADKmxRd94cPj4jYdMS8ttsROPJYpWvxSRVjDioiWzwA/5Dk7ENRq
-	kJ86NXjtmFfr0Wrp3/BoqjQXxl13ILkdBMbIoZVifxQ==
-X-Gm-Gg: AZFdTZdMOMt5nR7l2pEj4s/A7M2YswK0T8y5QbuW6fcGyLn40INJhxUHynoln9rrsJH
-	v9FnKjZ42vgbsnkWiQYA/Oj9HKO/+MziraeFkiPTf02xAEvLp8kQsgXGYoDuHwBBr3tbW0ItB3T
-	gUfpmQLygsHXudOGZ59B9aYpWtSQTo2lBQWrMyl6xWhOcTyYfB5wd9hKDALaTHabXUzPNzH+3R/
-	HXHr8npxrcWAwcgtDKUdie7DIUzEvKTGb+f/5qBwkz7El+8oNAn1pepO8kXhYmRwEZ62hmYtOQ5
-	Lg9E+DLQngUqfPCSktC7vGUf+OK0rU1+v5nB494j70k2cj1aKqzP9BtfnAwr+eg4dwDgjeE9fac
-	Lv80tdc1XRNHkL6Xo0OfvVgjkL3uBvtWw7hy6c6lvyos8FhBbCZiZ0YHQv95DasbvuuNWM/tlzb
-	Rdullr2fsCazD2i+OM1+XCLkbRMpI6EXXNwfgEweOW5Q0ABBs3/gcGq0A=
-X-Received: by 2002:a05:600c:3e83:b0:4a1:fa27:df7c with SMTP id
- 5b1f17b1804b1-4bd8c50fc26mr47305695e9.34.1797353057399; Tue, 15 Dec 2026
- 08:44:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++qjriz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F031F00936;
+	Tue, 15 Dec 2026 16:46:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797353173;
+	bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
+	h=From:Date:Subject:To:Cc;
+	b=J++qjrizNxOxJNtSkF0LfHymq49y55iym9gerQeyMxgKgBe3SzCSko8hDxpjSBXiv
+	 8DcWK18J7J70p9LTYrZe4PZy6tTaTyYmIX4VkNP89yOEzZgFmWUCMuCj7lpoQs44SB
+	 ZMpJKovOog69+T3t1PoVHnEMbw6Hj/9IWcPvHvQzbsDXalw1IkhxOzCJkIZXcvP5W7
+	 +KO1+GrWynW1hWD/38BDicRxpRFoaDATrpZpZFQ/C+YbQmJUO3o5LAZoV8VxDewT3c
+	 Dyhkr6UW142giSPLlR/6K4/PNQyPUOnIIWE7scyxueryv6VseaUKcat0cgFKZsoqKO
+	 JXSz1VeRhLXtg==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Tue, 15 Dec 2026 16:46:04 +0000
+Subject: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,185 +53,202 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <2026121513-creative-circus-9015@gregkh> <20261215145612.1295861-1-neelx@suse.com>
- <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
-In-Reply-To: <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
-From: Daniel Vacek <neelx@suse.com>
-Date: Tue, 15 Dec 2026 17:44:06 +0100
-X-Gm-Features: Aa3M54q42GMEFCdJ2Nr18_1NsLLLUvNqlNNPFs0NYxoKCvrjc0VdsLBraLGjM3g
-Message-ID: <CAPjX3FeXjQN0Yo4yK2gpS7qAofuVZj88BvVKj0y-kKB28b0ezw@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
-To: Filipe Manana <fdmanana@kernel.org>
-Cc: gregkh@linuxfoundation.org, Chris Mason <clm@fb.com>, 
-	Josef Bacik <josef@toxicpanda.com>, David Sterba <dsterba@suse.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Filipe Manana <fdmanana@suse.com>, Omar Sandoval <osandov@fb.com>, 
-	PeterNaulls@eaton.com, stable@vger.kernel.org, wqu@suse.com, 
-	linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQ6CMBBA0as0s2ZMWxSQlfcwLEoZYKK0ZGoQQ
+ 7i7kRO4/Yv3N0gkTAlqtYHQwoljgFrZTIEfXRgIuYNagdW2MFaX2POKEwcfhfDpZCBM40QTpre
+ bMfdVm1+r1hntIVMwC/W8Hvy9yRSMnF5RPsdtMb/6J7wYNOiKtnSaLoXrzrcHSaDnKcoAzb7vX
+ 0039gPJAAAA
+X-Change-ID: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, ljs@kernel.org, 
+ Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, 
+ Rik van Riel <riel@surriel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5879; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=aKGhp2/XUrqkkKFMrfwjMT5bTBwRMocdNYfaI5lTqOk=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIV8y5+vnF+QhPzBTvJ9Qv5tRZHvc9sNLBYxRTXYyDdP
+ FvwVodoRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACbCv4Hhn875TX/cxY7yMR3/
+ NLujy+7/GwZD5u6Y5h0bN0pNW7dDYgPDXxEZ2/aT207eTTj38Bfbg3liF8KEsr36kiv+fNh2fc+
+ aSl4A
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-On Tue, 15 Dec 2026 at 17:37, Filipe Manana <fdmanana@kernel.org> wrote:
-> On Tue, Dec 15, 2026 at 2:56=E2=80=AFPM Daniel Vacek <neelx@suse.com> wro=
-te:
-> > Peter reported [1] that running multiple RR tasks doing sync() on fully
-> > preemptible kernel may starve other/normal sync() tasks due to
-> > fs_info::trans_lock turned into rt_mutex.
-> >
-> > This is caused by RR tasks contending over the mutex with priority over
-> > other tasks, which in turn lack progress and they are no longer able to
-> > remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
-> >
-> > The offenders start looping in wait_for_commit() expecting the complete=
-d
-> > transactions to get off the trans_list but since they're bouncing the
-> > trans_lock the tasks with other/normal priority which are about to deli=
-st
-> > such transactions never get a chance to do so due to lower priority.
-> >
-> > A simple reproducer can be found in the mentioned email thread [1].
-> >
-> > The situation can be resolved by boosting the priority of the starved
-> > tasks or dropping priority of the offenders. Thought this fix prevents
-> > the situation from happening in the first place. We simply delist the
-> > transactions before changing them to completed state. That breaks the
-> > loop condition.
-> >
-> > [1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D=
-0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
-> >
-> > Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
-> > Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature ret=
-urn from btrfs_commit_transaction()")
-> > CC: stable@vger.kernel.org # 5.15+
-> > Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
-> > Reviewed-by: Qu Wenruo <wqu@suse.com>
-> > Signed-off-by: Daniel Vacek <neelx@suse.com>
-> > Signed-off-by: David Sterba <dsterba@suse.com>
-> > (cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
-> > Signed-off-by: Daniel Vacek <neelx@suse.com>
->
-> Why are you sending this again?
->
-> It's in v7.4-rc5+, with the stable tag and so on.
-> There's also a repeated Signed-off-by tag in this submission.
->
-> Or is this meant to be sent to a specific stable branch where the
-> original patch does not apply?
+A swapped out large shmem folio is stored in the page cache as a single
+multi-index entry, which however contains the swap entry of its first page
+only.
 
-Yep, exactly. My mistake. I used my alias for sending patches but this
-was meant for 6.12.y, which I realised just afterwards. Sorry about
-the noise.
+mincore_page() as a result incorrectly looks up this entry for every page
+in the folio's range and checks the swap cache for the first entry only,
+thus misreporting residency.
 
---nX
+This is an issue as the swap cache may contain only some of the folio's
+pages if it is partially swapped in.
 
-> > ---
-> > cherry-pick: A simple prototype change:
-> >
-> > --      btrfs_cleanup_one_transaction(trans->transaction);
-> > +-      btrfs_cleanup_one_transaction(trans->transaction, fs_info);
-> > -+      btrfs_cleanup_one_transaction(cur_trans);
-> > ++      btrfs_cleanup_one_transaction(cur_trans, fs_info);
-> >
-> > ---
-> >  fs/btrfs/disk-io.c     | 18 +++++++-----------
-> >  fs/btrfs/transaction.c | 15 +++++----------
-> >  2 files changed, 12 insertions(+), 21 deletions(-)
-> >
-> > diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-> > index c6b43e61460f..b5781ff4c813 100644
-> > --- a/fs/btrfs/disk-io.c
-> > +++ b/fs/btrfs/disk-io.c
-> > @@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct =
-btrfs_fs_info *fs_info)
-> >                            trans->transid, dirty_bytes);
-> >                 btrfs_cleanup_one_transaction(trans, fs_info);
-> >
-> > -               if (trans =3D=3D fs_info->running_transaction)
-> > -                       fs_info->running_transaction =3D NULL;
-> > -               list_del_init(&trans->list);
-> > -
-> >                 btrfs_put_transaction(trans);
-> >                 trace_btrfs_transaction_commit(fs_info);
-> >         }
-> > @@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_=
-transaction *cur_trans,
-> >                                      EXTENT_DIRTY);
-> >         btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents=
-);
-> >
-> > -       cur_trans->state =3DTRANS_STATE_COMPLETED;
-> > +       spin_lock(&fs_info->trans_lock);
-> > +       if (cur_trans =3D=3D fs_info->running_transaction)
-> > +               fs_info->running_transaction =3D NULL;
-> > +       list_del_init(&cur_trans->list);
-> > +       spin_unlock(&fs_info->trans_lock);
-> > +
-> > +       cur_trans->state =3D TRANS_STATE_COMPLETED;
-> >         wake_up(&cur_trans->commit_wait);
-> >  }
-> >
-> > @@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrf=
-s_fs_info *fs_info)
-> >                 }
-> >                 btrfs_cleanup_one_transaction(t, fs_info);
-> >
-> > -               spin_lock(&fs_info->trans_lock);
-> > -               if (t =3D=3D fs_info->running_transaction)
-> > -                       fs_info->running_transaction =3D NULL;
-> > -               list_del_init(&t->list);
-> > -               spin_unlock(&fs_info->trans_lock);
-> > -
-> >                 btrfs_put_transaction(t);
-> >                 trace_btrfs_transaction_commit(fs_info);
-> >                 spin_lock(&fs_info->trans_lock);
-> > diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-> > index ea0382b1a8b3..c430f70799f6 100644
-> > --- a/fs/btrfs/transaction.c
-> > +++ b/fs/btrfs/transaction.c
-> > @@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_tra=
-ns_handle *trans, int err)
-> >
-> >         spin_unlock(&fs_info->trans_lock);
-> >
-> > -       btrfs_cleanup_one_transaction(trans->transaction, fs_info);
-> > -
-> > -       spin_lock(&fs_info->trans_lock);
-> > -       if (cur_trans =3D=3D fs_info->running_transaction)
-> > -               fs_info->running_transaction =3D NULL;
-> > -       spin_unlock(&fs_info->trans_lock);
-> > +       btrfs_cleanup_one_transaction(cur_trans, fs_info);
-> >
-> >         if (trans->type & __TRANS_FREEZABLE)
-> >                 sb_end_intwrite(fs_info->sb);
-> > @@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_=
-handle *trans)
-> >                 btrfs_clear_space_info_full(fs_info);
-> >
-> >         btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
-> > +
-> > +       spin_lock(&fs_info->trans_lock);
-> > +       list_del_init(&cur_trans->list);
-> > +       spin_unlock(&fs_info->trans_lock);
-> >         /*
-> >          * We needn't acquire the lock here because there is no other t=
-ask
-> >          * which can change it.
-> > @@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_=
-handle *trans)
-> >         wake_up(&cur_trans->commit_wait);
-> >         btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_=
-COMPLETED);
-> >
-> > -       spin_lock(&fs_info->trans_lock);
-> > -       list_del_init(&cur_trans->list);
-> > -       spin_unlock(&fs_info->trans_lock);
-> > -
-> >         btrfs_put_transaction(cur_trans);
-> >         btrfs_put_transaction(cur_trans);
-> >
-> > --
-> > 2.53.0
-> >
-> >
+For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+of a folio, after which mincore() reports the entire range as resident.
+
+Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+
+This function looks up the entry and its order under the i_pages lock and
+offsets the swap entry to that of the page at the specified index.
+
+While here, de-duplicate shmem swap sub-entry lookup with
+shmem_swapin_folio() in shmem_swap_sub_entry().
+
+Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+Cc: stable@vger.kernel.org
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+v2:
+* Factored out a helper for offsetting into a large swap entry and used it in
+  shmem_swapin_folio(), as per Baolin.
+* Collected Rik's Reviewed-by, thanks.
+
+v1:
+https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+---
+ include/linux/shmem_fs.h |  1 +
+ mm/mincore.c             |  5 +++-
+ mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 66 insertions(+), 6 deletions(-)
+
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..fecdc466a614 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+ #endif
+ extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 						pgoff_t start, pgoff_t end);
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+ 
+ /* Flag allocation requirements to shmem_get_folio */
+ enum sgp_type {
+diff --git a/mm/mincore.c b/mm/mincore.c
+index 0fe50f8a7e62..1e4e8ab3bc57 100644
+--- a/mm/mincore.c
++++ b/mm/mincore.c
+@@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+ 		return 0;
+ 
+ 	if (xa_is_value(folio)) {
++		softleaf_t entry;
++
+ 		if (!shmem_mapping(mapping))
+ 			return 0;
+-		return mincore_swap(radix_to_swp_entry(folio), true);
++		entry = shmem_swap_entry(mapping, index);
++		return mincore_swap(entry, true);
+ 	}
+ 	present = folio_test_uptodate(folio);
+ 	folio_put(folio);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..783e4ac07471 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
+ 	return nr_pages;
+ }
+ 
++/*
++ * A large swap entry is that of the first page in its range, so if index points
++ * to the middle of it, offset it to get the sub entry.
++ */
++static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
++		int order)
++{
++	pgoff_t offset;
++
++	if (!order)
++		return swap;
++
++	offset = index - round_down(index, 1 << order);
++	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
++}
++
++/* Get raw softleaf entry at specified index, and the order of the entry. */
++static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
++		pgoff_t index, int *order)
++{
++	softleaf_t softleaf = softleaf_mk_none();
++	XA_STATE(xas, &mapping->i_pages, index);
++	void *entry;
++
++	*order = 0;
++
++	xas_lock_irq(&xas);
++	entry = xas_load(&xas);
++	if (xa_is_value(entry)) {
++		softleaf = radix_to_swp_entry(entry);
++		*order = xas_get_order(&xas);
++	}
++	xas_unlock_irq(&xas);
++
++	return softleaf;
++}
++
++/**
++ * shmem_swap_entry() - Look up the softleaf entry backing a page of a
++ * swapped out shmem mapping.
++ * @mapping: The shmem mapping.
++ * @index: The page offset within @mapping.
++ *
++ * Large swapped-out folios comprise single entries in the mapping spanning the
++ * folio's range, so account for this by offsetting into the entry as necessary.
++ *
++ * Return: The swap entry of the page at @index, a swapin-error marker if one is
++ * present there, or an empty entry if it is not swapped out.
++ */
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
++{
++	int order;
++	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
++
++	if (!softleaf_is_swap(entry))
++		return entry;
++
++	return shmem_swap_sub_entry(entry, index, order);
++}
++
+ /*
+  * Determine (in bytes) how many of the shmem object's pages mapped by the
+  * given offsets are swapped out.
+@@ -2538,7 +2598,6 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	struct swap_info_struct *si;
+ 	struct folio *folio = NULL;
+ 	int error, nr_pages, order;
+-	pgoff_t offset;
+ 
+ 	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
+ 	index_entry = radix_to_swp_entry(*foliop);
+@@ -2562,10 +2621,7 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	}
+ 
+ 	/* index may point to the middle of a large entry, get the sub entry */
+-	if (order) {
+-		offset = index - round_down(index, 1 << order);
+-		swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
+-	}
++	swap = shmem_swap_sub_entry(swap, index, order);
+ 
+ 	/* Look it up and read it in.. */
+ 	folio = swap_cache_get_folio(swap);
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
+
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
