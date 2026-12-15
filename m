@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346103;
-	b=ikBbnmj2NCre8RyAAEIt1sDzpHSCwrTF4kmbgdl8qOQezuuoSq6TeRGGV9jEtcne0/v0
-	 WgtMN1mobCvDlx/y/2x2jv5m8W8KCXqZGzUY1b0zvJ0ZpIvHawr3cozY805BcMUVzHwg5
-	 lL5nrawIXZe8JZTHZChqnqDuEjouWPVV8UrBbTYIp1RmhUVrb8fDO49N+qTmS/zu0bu7A
-	 0vrVFuzK8b4wVnMxPYMn1Q1wO+LpQ2C3v5Oqo+EaSjDkq77DMibglkjWNMupBRdDxkbG2
-	 d/SvFBcLvmE5PGP4uRbLnPYmeTqVIzZBfNEG5W/9uw5CzY+pV1FaoJps0wfJ6uGyMEA==
+	t=1797346106;
+	b=bNaLPaoB8QzRe1CQbqg5IkTbbqnPqKf50kYevfYqWNNsDXs0aX4+FBKV9DXVBITHWb7n
+	 RKGLZWECdD/DhSUMMJUjZfJdmLt0F0gB0HWorzg2rAW9z7saMn6zqhxPyNxaQQueRJbhM
+	 Dm69JfTRZdomxSKJ2/tB9K0w8p1d0+DnAZAE0TdX74RCOcmDHSPsAz8fo7nud1K9ouS/P
+	 G/1fHvGQ/3NEPY5U/V6dqmaJ4zVBHMlt6OwvvZk0IVDttEO9Tpgam+06CJTptvk/CDogt
+	 YSNNGJhCk6g/CH6H4hYkA39Eioj64Tzs0ZTF4L8gpAf45E4XkY4CrQV6+fpeymsUwCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346106;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lxx4npTGoZkYrvaeGNAtTkF0ODyi0l+u3N6A/OSDknM=;
-	b=ZJ2z8TZ5IZt2egGstpP9hd9f0Hr9Iec/x2OTQL3PwpRd2Fdu+skea54CV5pQSRllidqP
-	 H6QJJBeF3DWFFr6NHatzXzt0sWR3jO3JSMAr87gO32fYbeksGD5Vrjqbh2aRODG+Fb2Io
-	 PNfL4TgI/6q1Fjp9DAHgYdKdtyrHss/TG1saFPjbTCN3r966ydb5ump1WG83tiSkVgsZS
-	 yoW09tC6k7saMX7fLJ88lfmhOxsbkgiu0A4O1jdLrQ3WkfixbpaIGwHZi/Cd4s69fORPl
-	 YZh7lPPgM1jgUJY6BVL0akj9YlAbe+y4nvU0lR/KPlX3oDhRGQ5RDT+xghXO0/4t9ig==
+	bh=Yq3hbrSAd9/LpmyOYGKVLeM+y6GAArZSRfUeQgNeuYg=;
+	b=qUQArLI49PQShylhOaqt7yztVZEE+t59KafQb2OfXO+IOcsR51RHguszSXS83Y3DM0+R
+	 CNJiA6LyUqECKS8barRm69wR8po6lk9SuuHSLfFEeNC3JK28EIQYAVimrdgbHdoSbxYez
+	 VNMvYIgcj/Uk7IpycxTFanW2+/g7eKVxX28mTW+74esQTCxGtpP/2Y/F+dmtcE5MehUCz
+	 04ztABzTvUs4i0usRGButsZhLR8XoS/quJqZH6+D721FS2xbUz/BkuvesF2u9E4MrVrgC
+	 iksO/fPK+r1Z9dnZwkfPKSOE31g7sZwIuauNHEbuIt4uPABG8oAkZp5K00urCKF1vPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yv60uCpJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HXclRTBe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EEC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05C9606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yv60uCpJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C97D1F01564;
-	Tue, 15 Dec 2026 14:48:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HXclRTBe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FB8C1F01564;
+	Tue, 15 Dec 2026 14:48:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346102;
-	bh=lxx4npTGoZkYrvaeGNAtTkF0ODyi0l+u3N6A/OSDknM=;
+	s=korg; t=1797346105;
+	bh=Yq3hbrSAd9/LpmyOYGKVLeM+y6GAArZSRfUeQgNeuYg=;
 	h=Subject:To:Cc:From:Date;
-	b=Yv60uCpJVoD+o561SL8GnlKhUR7ZmhMvMf6ONW6NVgZcALekZMnRbmrknHxhz5/fD
-	 MK9DIAOjgqPkBdwCnEhzHeCuUkDpyCibqRMPNUFlH7MQmAp2v6z7DLXnJWJAvoh3o1
-	 OXyZNnqB87uE1Cl5qXiBNsNqi0PRkWVPTdgRPbF4=
-Subject: FAILED: patch "[PATCH] drm/amdgpu: Disable XNACK retry on GFX12.1" failed to apply to 7.3-stable tree
-To: kent.russell@amd.com,alexander.deucher@amd.com,mukul.joshi@amd.com
+	b=HXclRTBeAVpDXgaBXeFICWRIlOePbadihkz+Ck9ENPr5cDbTSbHAYYqCfYXL+igTR
+	 cAFeQWs14k5TG6k5tcDkI+9UVDU8j0zOB5oPvXLJ/S4lVkc3VaansVMTiSVvIh43ex
+	 g19pSMH8WIyUfsfFqOkwvbuRhK/OeRspd5hGR9as=
+Subject: FAILED: patch "[PATCH] drm/amdgpu: pass job id as part of amdgpu_vm_update_params" failed to apply to 7.3-stable tree
+To: cascardo@igalia.com,alexander.deucher@amd.com,christian.koenig@amd.com,zmu@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:46:44 +0100
-Message-ID: <2026121544-cape-much-7364@gregkh>
+Date: Tue, 15 Dec 2026 15:46:50 +0100
+Message-ID: <2026121550-frequency-chug-7199@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,7 +51,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x f16f5f0ca1d50895de21ac35bf2244e5ae615642
+git cherry-pick -x 1dbcc74d522dbd1aaf1b57dbf3b8d95cd4f96e77
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-cape-much-7364@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121550-frequency-chug-7199@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,112 +79,179 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From f16f5f0ca1d50895de21ac35bf2244e5ae615642 Mon Sep 17 00:00:00 2001
-From: Kent Russell <kent.russell@amd.com>
-Date: Mon, 9 Nov 2026 11:19:15 -0500
-Subject: [PATCH] drm/amdgpu: Disable XNACK retry on GFX12.1
+From 1dbcc74d522dbd1aaf1b57dbf3b8d95cd4f96e77 Mon Sep 17 00:00:00 2001
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Date: Thu, 3 Dec 2026 18:41:52 -0300
+Subject: [PATCH] drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-This feature cannot be properly supported, so disable it both on the
-amdgpu side and the amdkfd side.
+Keep the original identifier in the update context so replacement jobs
+and phases restarted around allocation use the same tracing identity.
 
-v2: Remove dead code (thanks Sashiko-bot)
-v3: Remove unneeded extra check (thanks Mukul/Philip)
-v4: Remove dead code (thanks Mukul)
+Initialize the ID for range, PDE and table-clear contexts. Use it in
+SDMA's initial and rollover allocations, and remove prepare's separate
+job-ID argument from both backends and the callback type.
 
-Signed-off-by: Kent Russell <kent.russell@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
+v2:
+Setting params.k_job_id is group with setting other params fields.
+
+[zmu: Complete the SDMA prepare/alloc_job/rollover changes omitted from
+the inline proposal, and adapt to the current context layout.]
+Link: https://lore.kernel.org/amd-gfx/avRl4ajLaCSa8AeG@quatroqueijos.cascardo.eti.br/
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Signed-off-by: Zihao Mu <zmu@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit dd28915031f35d264a79fea9abc7b50f98b84d25)
+(cherry picked from commit a345ca0a8ab5f962e5758d82e0ea28616d1da724)
 Cc: stable@vger.kernel.org
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-index efa0bc1e432a..2172fe0ea8cf 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-@@ -1127,6 +1127,13 @@ void amdgpu_gmc_noretry_set(struct amdgpu_device *adev)
- 		gmc->noretry = 1;
- 	else
- 		gmc->noretry = (amdgpu_noretry == -1) ? noretry_default : amdgpu_noretry;
-+
-+	/* XNACK cannot be enabled on GFX12.1, so keep noretry=1 */
-+	if (gc_ver == IP_VERSION(12, 1, 0)) {
-+		if (amdgpu_noretry == 0)
-+			dev_warn(adev->dev, "Unable to set noretry = 0 on GFX12.1. Keeping noretry = 1");
-+		gmc->noretry = 1;
-+	}
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 3a3c101d32f3..74bd54d94390 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -1028,9 +1028,9 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+ 	params.adev = adev;
+ 	params.vm = vm;
+ 	params.immediate = immediate;
++	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES;
  
- void amdgpu_gmc_set_vm_fault_masks(struct amdgpu_device *adev, int hub_type,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index 58f5ff506dc4..16518b0abfe9 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -1514,9 +1514,8 @@ static u32 gfx_v12_1_get_sh_mem_config(struct amdgpu_device *adev)
- {
- 	u32 sh_mem_config = DEFAULT_SH_MEM_CONFIG;
+-	r = vm->update_funcs->prepare(&params, NULL,
+-				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
++	r = vm->update_funcs->prepare(&params, NULL);
+ 	if (r)
+ 		goto error;
  
--	/* GC 12.1.0 A0 requires RETRY_DISABLE in SH_MEM_CONFIG. */
--	if (SOC_V1_0_DIE_REV_XCD(adev->rev_id) == 0)
--		sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
-+	/* XNACK cannot be enabled for GFX12.1 */
-+	sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
+@@ -1180,6 +1180,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 	params.unlocked = unlocked;
+ 	params.needs_flush = flush_tlb;
+ 	params.override_pte = allow_override && adev->gmc.override_pte;
++	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE;
+ 	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
  
- 	return sh_mem_config;
- }
-@@ -1563,14 +1562,12 @@ static void gfx_v12_1_xcc_init_compute_vmid(struct amdgpu_device *adev,
- 
- static void gfx_v12_1_xcc_xnack_set_chicken_bits(struct amdgpu_device *adev, int xcc_id)
- {
--	/* NOTE: COMPRESSION_ENABLE is used a chicken bit to enable/disable xcc xnack */
-+	/* NOTE: COMPRESSION_ENABLE is used as a chicken bit to enable/disable xcc xnack
-+	 * Since xnack retry is disabled for GFX12.1, set it to 0 unconditionally
-+	 */
- 	mutex_lock(&adev->srbm_mutex);
--	if (!adev->gmc.noretry) {
--		WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
--				      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x1);
--	} else
--		WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
--				      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x0);
-+	WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
-+			      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x0);
- 	mutex_unlock(&adev->srbm_mutex);
- }
- 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c
-index 525989371378..63ba13a60b98 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c
-@@ -54,7 +54,6 @@ static int update_qpd_v12_1(struct device_queue_manager *dqm,
- 	struct kfd_process_device *pdd;
- 	struct amdgpu_device *adev = dqm->dev->adev;
- 	struct amdgpu_vmhub *hub = &adev->vmhub[AMDGPU_GFXHUB(0)];
--	bool xnack_enabled;
- 
- 	pdd = qpd_to_pdd(qpd);
- 	qpd->vm_cntx_cntl = hub->vm_cntx_cntl;
-@@ -72,19 +71,10 @@ static int update_qpd_v12_1(struct device_queue_manager *dqm,
- 		qpd->sh_mem_ape1_base = 0;
+ 	r = amdgpu_vm_begin_critical(&params);
+@@ -1194,8 +1195,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 		dma_fence_put(tmp);
  	}
  
--	xnack_enabled = KFD_SUPPORT_XNACK_PER_PROCESS(dqm->dev) ?
--			pdd->process->xnack_enabled :
--			!pdd->dev->kfd->noretry;
--
--	if (!xnack_enabled) {
--		qpd->sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
--		qpd->vm_cntx_cntl &=
--			~(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
--	} else {
--		qpd->sh_mem_config &= ~(1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT);
--		qpd->vm_cntx_cntl |=
--			(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
--	}
-+	/* XNACK cannot be enabled for gfx12.1 */
-+	qpd->sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
-+	qpd->vm_cntx_cntl &=
-+		~(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
+-	r = vm->update_funcs->prepare(&params, sync,
+-				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
++	r = vm->update_funcs->prepare(&params, sync);
+ 	if (r)
+ 		goto error_free;
  
- 	qpd->sh_mem_bases = compute_sh_mem_bases_64bit(pdd);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+index d03b9bbe20c7..dd62fef0ca16 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+@@ -43,14 +43,12 @@ static int amdgpu_vm_cpu_map_table(struct amdgpu_bo_vm *table)
+  *
+  * @p: see amdgpu_vm_update_params definition
+  * @sync: sync obj with fences to wait on
+- * @k_job_id: the id for tracing/debug purposes
+  *
+  * Returns:
+  * Negativ errno, 0 for success.
+  */
+ static int amdgpu_vm_cpu_prepare(struct amdgpu_vm_update_params *p,
+-				 struct amdgpu_sync *sync,
+-				 u64 k_job_id)
++				 struct amdgpu_sync *sync)
+ {
+ 	if (!sync)
+ 		return 0;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+index 8ebb0b033291..36d2e3186b17 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+@@ -77,6 +77,11 @@ struct amdgpu_vm_update_params {
+ 	 */
+ 	struct amdgpu_job *job;
+ 
++	/**
++	 * @k_job_id: original job identifier for every submission in this context
++	 */
++	u64 k_job_id;
++
+ 	/**
+ 	 * @num_dw_left: number of dw left for the IB
+ 	 */
+@@ -107,7 +112,7 @@ struct amdgpu_vm_update_params {
+ struct amdgpu_vm_update_funcs {
+ 	int (*map_table)(struct amdgpu_bo_vm *bo);
+ 	int (*prepare)(struct amdgpu_vm_update_params *p,
+-		       struct amdgpu_sync *sync, u64 k_job_id);
++		       struct amdgpu_sync *sync);
+ 	int (*update)(struct amdgpu_vm_update_params *p,
+ 		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
+ 		      unsigned count, uint32_t incr, uint64_t flags);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+index 8f1e0bc7d65a..e94aab5ba456 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+@@ -419,9 +419,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 	params.adev = adev;
+ 	params.vm = vm;
+ 	params.immediate = immediate;
++	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR;
+ 
+-	r = vm->update_funcs->prepare(&params, NULL,
+-				      AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR);
++	r = vm->update_funcs->prepare(&params, NULL);
+ 	if (r)
+ 		goto exit;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+index d3a5e8487419..398e7a1157ad 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+@@ -41,7 +41,7 @@ static int amdgpu_vm_sdma_map_table(struct amdgpu_bo_vm *table)
+ 
+ /* Allocate a new job for @count PTE updates */
+ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+-				    unsigned int count, u64 k_job_id)
++				    unsigned int count)
+ {
+ 	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
+ 		: AMDGPU_IB_POOL_DELAYED;
+@@ -57,7 +57,7 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+ 	ndw = min(ndw, AMDGPU_VM_SDMA_MAX_NUM_DW);
+ 
+ 	r = amdgpu_job_alloc_with_ib(p->adev, entity, AMDGPU_FENCE_OWNER_VM,
+-				     ndw * 4, pool, k_job_id, &p->job);
++				     ndw * 4, pool, p->k_job_id, &p->job);
+ 	if (r)
+ 		return r;
+ 
+@@ -70,17 +70,16 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+  *
+  * @p: see amdgpu_vm_update_params definition
+  * @sync: amdgpu_sync object with fences to wait for
+- * @k_job_id: identifier of the job, for tracing purpose
+  *
+  * Returns:
+  * Negativ errno, 0 for success.
+  */
+ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
+-				  struct amdgpu_sync *sync, u64 k_job_id)
++				  struct amdgpu_sync *sync)
+ {
+ 	int r;
+ 
+-	r = amdgpu_vm_sdma_alloc_job(p, 0, k_job_id);
++	r = amdgpu_vm_sdma_alloc_job(p, 0);
+ 	if (r)
+ 		return r;
+ 
+@@ -250,8 +249,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
+ 			if (r)
+ 				return r;
+ 
+-			r = amdgpu_vm_sdma_alloc_job(p, count,
+-						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
++			r = amdgpu_vm_sdma_alloc_job(p, count);
+ 			if (r)
+ 				return r;
  
 
