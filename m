@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362479;
-	b=Y2/atYcTVcOD1qdBaiAqsGx2dET7gsGNvJIROodjVBtfjb9n1PWihC6a7x/B3cNMBmG0
-	 p83yEdMHcqb7xStwe1XdB95brWqu0j/HYWEhptjQnSJ7y5N0oZqLJtc2DBbtdBm52ZzFr
-	 Hp0ubpXnFwziZ1KlnXim8QpzHTBTcUuxcz0rFuOJnn+YuMYMtbjb+aGDIwzAPV1V9Rw9n
-	 Z0Y3h+Q/hBpf4wbsVO1gzgAWx34OYkiApKwr+EWz8w3hlHhpUB0x4lKDPEhCpSI2aZrSM
-	 IAqJtNUGf9aQZyjxwNlzqKZuRwxbWbx2tE1N3Dqnh8vHXZp/8ifMWx6CTdxppZUu9PA==
+	t=1797362502;
+	b=XmmsPOEKaR/E9D5VGnsEqJ4Q8uqsS6KIE1Dd0m9f1/L4EMvNTSCFPjJOuPHj+llMBJqP
+	 2VkDXcwtlRN1u/QGp7V4MDtErFF97UeOUHlToJCSuw9fdWF07w2x5XSGpdr7f4rg2t7iS
+	 CcYisyIyEhH73f/9DNfBcSVScOb4R9k8FB06AAHfoSHWSPVdjlHafemGQvecO+EpMhF7N
+	 //gdWZpopiCqLDDbIS1H2sK5qbMyLXJbxksxNoO9WphrD2oNydTj5AS3MPTiuBBUvsBjc
+	 lNwqSfyadwLSnZAScOTfqzrwNb5UebRxfF08kqXFyZsITw3Z6ziGPGepkXuZWUwoLbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362479;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
-	b=sk/YKa3hN0r5xWZ97rQSpHt1sUH3lYbM01kxxCOloC7VTIMgohFZHB5q0ES0oSP4od05
-	 FQ+7R9P/ms64clxk8rUbwqMtsZkD8b0BQitMsGXV5r7ZGV4AEq4WsVhESCjyzbsauca/P
-	 2rJKz0PBrl+XO24aAAnNKxO0Onz2qCuRWt5+2qTeOymwQlNQmtikxvGNk513XAjUjQxYa
-	 iWkD3fxGnlMNd+iAOyLVO4/CNiCAVzwM2vosiK7u4jVIx4PHLOgNHG1NWVfFOTh3a8tVZ
-	 UTb5Litbzm9B0n2V/bgo9j2edrnU0/4JFWNLDjroQzVX8UJFTGHCwqQ0ARUBVMjJ4tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362502;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ssyM4rMSQ724/vv7g6VPE3FTvdp6MR93LQaFAuQkuB4=;
+	b=Q2tPx7kvuR5k0xieDaGbLIRZMHDQIhFLKYeKbbkoNHEqFThc/MS1DFwdCyWciNJ0z5U2
+	 uxBygOwaGpBRrJ0YUvteuE2PtPRcJxxVKlVF5Tv2zcP1t6STkAEPhPahyTNzQBPAlkwgJ
+	 FIb6176cUbS8L4saWA2YVL/Jkg8vROpmcO3/uA0OL2ak0vzIRhU1ybj9yDuyeaCNXVv6f
+	 v4eFL4nvPzZ+mb85+wrKzhWBefteugSARjM+tvgKcFoL0nhMKAhi+oL1H+9MRl1qYAHgg
+	 W1YVKqrHt5omnDMn1WSkFpb/FD851vWgiML8S3PYo/SQD77SO70Ls1II4hBnWYgR5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDWcVglh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F63606A31D;
-	Tue, 15 Dec 2026 19:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EABE606A336
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516411F00936;
-	Tue, 15 Dec 2026 19:21:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDWcVglh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870F91F00936;
+	Tue, 15 Dec 2026 19:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362479;
-	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BK64Hz7wawjT4xeccN64vKESPitajbEDDpgUEAgoz6Mo0LILItH6kzkPYVb3YgJI9
-	 uKo7NiG29uJkw2nXdXSkUvQglDmhedcW+yI1BalUJbqnN9m3n6D9+JBc9V5tGiq0i0
-	 IynYKHWTW8Ie4wIW3oEEtttUjEmmHSNDzupZs7E5BoqONwkPeDkxa1fOD9YXvOHrvO
-	 2m2B8DozXubi1lPg3pSOH1eZX0kQFWzfFBX5BLph70ePL2gQXPQDU1NeUExfdzxGjP
-	 XYdjoGOlI7gYnr1S3vf6UyVGLTJNUOIerdbswQYFO9rDcTgPfI/CaDQ97pqwizbHPu
-	 nYH215VhPoKcw==
-Subject:
- Re: [PATCH net] net: ravb: request the IRQ after driver state is ready
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 19:21:17 +0000
-Message-ID: <179736247783.3136.15013342413023056414@kernel.org>
-In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797362502;
+	bh=ssyM4rMSQ724/vv7g6VPE3FTvdp6MR93LQaFAuQkuB4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EDWcVglhUpw8GRhcEp/OIiaifgljREYSFYxL5wFdSis0xH/Kcs+fl0MbLIEMMbtO2
+	 Z5ZhTWqztVH/lVum2OLpCT6KiR7G2ah4e2ldM8mo7M4zUgJxgOXUixDnhrnMzZITT6
+	 k4CQAXytoKz7+tmowmC0qRnjo6ALjsHajem5bAj9h3MOwPQ5VeF5czDUV7yPL7/pUw
+	 nStE2b9zO4fV5KBOSvzTTgZiDN/aUVL1Mc2WsArY9APutv7K1qa0ME2qCWb42SbbRZ
+	 ZD8dYhW84g1lT+/PLtVom5Hc5p8fDB1Sm2G52Yj/Q828WK2SE3mBmfu3iug8GOkmwm
+	 4VZijYaG+Ivhg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "William A. Kennington III" <william@wkennington.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as MAX34451ETNA6+
+Date: Tue, 15 Dec 2026 14:21:40 -0500
+Message-ID: <20261215192046.1660246-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121544-uneatable-activity-59cd@gregkh>
+References: <2026121544-uneatable-activity-59cd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,222 +59,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: "William A. Kennington III" <william@wkennington.com>
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
+[ Upstream commit 11815f8f5b3200e209d495e796b0d600110bab53 ]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Per the MAX34451 datasheet, legacy MAX34451 parts return two ISO/IEC
+8859-1 characters in MFR_REVISION (0x9b). On an NPCM730 BMC, both
+MAX34451 devices (MFR_ID 0x4d, MFR_MODEL 0x59) return 0x3236.
 
-- [Medium] The patch moves ravb_setup_irqs(), including the
-  platform_get_irq()/platform_get_irq_byname() lookups, to after…
-- [Low] The notes below the '---' line say checkpatch.pl --strict is
-  clean 'apart from the expected Missing Signed-off-by on this unsigned…
-- [Low] On R-Car Gen4 (ravb_gen4_hw_info: .ptp = &ravb_gen4_ptp_info,
-  multi_irqs = 1), info->ptp->probe() runs ravb_gen4_ptp_probe().
+Comparing rv >= MAX34451ETNA6_MFR_REV (0x0012) and rv >=
+MAX34451ETNA8_MFR_REV (0x0014) without checking the upper byte
+misidentifies these legacy chips as MAX34451ETNA8+. That switches
+PSC_VOLTAGE_OUT from 1 mV/LSB to 8 mV/LSB, reporting every voltage
+rail 8x too high, and exposes unsupported VIN channels reading -8 mV.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch only
-  closes the probe-time window of the race.
+Require rv < 0x0100 before applying the ETNA6+/ETNA8+ quirks. Tested
+on that hardware: the voltage rails read 1x again and the bogus VIN
+channels disappear.
 
---
+Fixes: 19932f844f3f ("hwmon: (pmbus/max34440) Fix support for max34451")
+Fixes: 596f410c05b1 ("hwmon: (pmbus/max34440): add support for newer version of max34451")
+Cc: stable@vger.kernel.org
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Link: https://patch.msgid.link/20261128025223.2680033-1-william@wkennington.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Adapted the revision check to the existing condition without the data->id == max34451 guard. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/hwmon/pmbus/max34440.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-net: ravb: request the IRQ after driver state is ready
-
-This commit moves ravb_setup_irqs() in ravb_probe() to a later point.  It
-used to run before the clock lookup.  It now runs after netif_napi_add()
-and just before register_netdev(), so priv->addr, priv->lock,
-priv->ts_skb_list and the NAPI instances are set up before the shared IRQ
-handler can run.
-
-INIT_LIST_HEAD(&priv->ts_skb_list) moves next to spin_lock_init(), and an
-IRQ setup failure now unwinds through out_napi_del.
-
-> - Module build with W=1 and with default options: no new warnings.
->   checkpatch.pl --strict is clean apart from the expected Missing
->   Signed-off-by on this unsigned draft.  The patch applies to master
->   b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
-
-[Severity: Low]
-These notes call the patch an unsigned draft, but the commit carries:
-
-    Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-
-Do the notes, and the testing they describe ("Patched: no report in 1 of
-1 boot" on a simulated device), refer to an earlier revision?
-
-This is tagged Cc: stable.  Could you confirm that the tested and submitted
-versions are the same, and that the sign-off was added on purpose?
-
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..ddbf6004bdc75 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->  	}
->  
-> -	error = ravb_setup_irqs(priv);
-> -	if (error)
-> -		goto out_reset_assert;
-> -
->  	priv->clk = devm_clk_get(&pdev->dev, NULL);
->  	if (IS_ERR(priv->clk)) {
->  		error = PTR_ERR(priv->clk);
-
-[ ... ]
-
-> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
->  			netif_threaded_enable(ndev);
->  	}
->  
-> +	error = ravb_setup_irqs(priv);
-> +	if (error)
-> +		goto out_napi_del;
-> +
-
-[Severity: Medium]
-Can this make ravb_probe() return -EPROBE_DEFER after it has already
-created child devices?
-
-ravb_setup_irqs() now runs after ravb_mdio_init(), which registers the
-mii_bus and its PHY devices through of_mdiobus_register().
-
-platform_get_irq() and platform_get_irq_byname() can return -EPROBE_DEFER
-when of_irq_get() cannot find the IRQ domain yet.  ravb_setup_irq() passes
-that value straight back:
-
-ravb_setup_irq() {
-    ...
-	if (irq_num < 0)
-		return irq_num;
-    ...
-}
-
-Documentation/driver-api/driver-model/driver.rst says:
-
-    -EPROBE_DEFER must not be returned if probe() has already created
-    child devices, even if those child devices are removed again
-    in a cleanup path.
-
-Here is how that could loop:
-
-1. A PHY driver binds to one of the new PHY devices.
-2. driver_bound() calls driver_deferred_probe_trigger().
-3. driver_probe_device() sees that the trigger count changed during the
-   probe and triggers deferred probing again.
-4. ravb_probe() registers the PHYs again and defers again.
-
-Before this patch the IRQ lookup ran before ravb_mdio_init(), and none of
-the later failure points returned -EPROBE_DEFER.
-
-Would it work to keep the platform_get_irq*() lookups where the old call
-was, and only do the devm_request_irq() calls here?
-
-[Severity: Low]
-Does this leak the priv->of_gptp device_node reference on R-Car Gen4?
-
-On Gen4, info->ptp->probe() runs ravb_gen4_ptp_probe() earlier in
-ravb_probe():
-
-ravb_gen4_ptp_probe() {
-    ...
-	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
-    ...
-}
-
-Only of_node_put(priv->of_gptp) in ravb_remove() drops that reference.
-No probe error label drops it, and out_free_netdev frees priv along with
-the only pointer to the node.
-
-Before this patch, ravb_setup_irqs() ran before ptp->probe(), so IRQ
-failures returned before the reference was taken.  Now any of these
-failures in the Gen4 multi-IRQ setup goes to out_napi_del and leaks one
-reference:
-
-  - a missing named IRQ
-  - devm_kasprintf() returning -ENOMEM
-  - a devm_request_irq() failure
-  - -EPROBE_DEFER
-
-Each deferral retry leaks one more.
-
-The other probe failures after ptp->probe() already leak it.  So when the
-commit message says out_napi_del works "exactly like the existing
-register_netdev() failure path", that also means the new failure point
-leaks the same way.
-
->  	/* Network device register */
->  	error = register_netdev(ndev);
->  	if (error)
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the teardown side of the
-same race still looks open.
-
-On the single-IRQ variants (ravb_gen2_hw_info and gbeth_hw_info), the IRQ
-is requested through devres as IRQF_SHARED, with ndev as dev_id:
-
-ravb_setup_irq() {
-    ...
-	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
-    ...
-}
-
-The handler stays installed until devres_release_all(), which runs after
-ravb_remove() or a failed ravb_probe() has returned.
-
-ravb_remove() tears down NAPI, the MDIO bus and desc_bat.  It then calls
-pm_runtime_disable() and reset_control_assert(), and finally
-free_netdev(ndev).
-
-The probe unwind from out_napi_del does the same.  After this patch it is
-reached from a register_netdev() failure with the IRQ already registered.
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() calls action->handler(irq, dev_id)
-for every IRQF_SHARED action.  So ravb_interrupt() runs with a freed ndev
-on every unbind or module removal.  A real interrupt from another device
-on a shared line would do the same.
-
-In that case ravb_interrupt() reads priv->info and priv->pdev from freed
-memory.  The guard then passes because pm_runtime_disable() has made
-disable_depth non-zero again.  The commit message gives the same reason
-for the probe-side bug:
-
-ravb_interrupt() {
-    ...
-	pm_runtime_get_noresume(dev);
-
-	if (unlikely(!pm_runtime_active(dev)))
-		goto out_rpm_put;
-
-	spin_lock(&priv->lock);
-	/* Get interrupt status */
-	iss = ravb_read(ndev, ISS);
-    ...
-}
-
-spin_lock(&priv->lock) then writes to freed memory, and ISS is read from a
-module that is clock-gated and held in reset.
-
-The same guard also lets the handler through in ravb_suspend(), after
-pm_runtime_force_suspend() and reset_control_assert() and before the noirq
-phase.
-
-Would two changes close these windows?
-
-  - use pm_runtime_get_if_active() in ravb_interrupt()
-  - free the IRQ with devm_free_irq() (or disable it and call
-    synchronize_irq()) before the NAPI, DMA and netdev teardown
-
-The submission notes describe only the probe error path replay, as a
-separate pre-existing devres ordering problem.  ravb_remove() hits the
-same problem on every unbind.
-
+diff --git a/drivers/hwmon/pmbus/max34440.c b/drivers/hwmon/pmbus/max34440.c
+index e14be8ebaad30..1a26cb8b4061a 100644
+--- a/drivers/hwmon/pmbus/max34440.c
++++ b/drivers/hwmon/pmbus/max34440.c
+@@ -246,7 +246,14 @@ static int max34451_set_supported_funcs(struct i2c_client *client,
+ 	if (rv < 0)
+ 		return rv;
+ 
+-	if (rv >= MAX34451ETNA6_MFR_REV) {
++	/*
++	 * Legacy MAX34451 parts report MFR_REVISION (0x9b) as two ISO/IEC
++	 * 8859-1 characters (e.g. 0x3236), whereas MAX34451ETNA6+ / ETNA8+
++	 * use single-byte binary revisions 0x0012 / 0x0014. Require a zero
++	 * upper byte so legacy parts keep 1 mV/LSB scaling and do not
++	 * expose unsupported VIN/IIN channels.
++	 */
++	if (rv >= MAX34451ETNA6_MFR_REV && rv < 0x0100) {
+ 		max34451_na6 = true;
+ 		data->info.format[PSC_VOLTAGE_IN] = direct;
+ 		data->info.format[PSC_CURRENT_IN] = direct;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211192045.2237063-1-yuanfuxie%40stu.pku.edu.cn
+2.53.0
+
