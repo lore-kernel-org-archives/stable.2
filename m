@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346465;
-	b=WdDy7itj7yIcZy4ea5xbPkcQMChZ9vmDUDEnm3As1hzA4pM7ElIzp83W8ulq6Ke8qyLQ
-	 YmSdhT8ttO9CLK7x/zx3sG4EmRQ1ydH8ggA4McI1se0j8ulD91UvVJHd0rZXU7w7iKTyr
-	 jk/Aee5aivCqUuPynpxg11n/VYI9zHe98kF49i9iEQulL7kBB4X8rytSp7zujDpg00oVZ
-	 j06YJVhorTbIJg+4Xfs5cEggycM+5x0He5YNrGNvawH8T7swIEzib4Z35EzlZdMIh/bAM
-	 AgC7fjBJo47g34xb/pqGxFGOjhWZbWMezrzFSmfsvTiTI3upfD8X09e9j2lAKR8PVdg==
+	t=1797346466;
+	b=AYQYqSMkwrshfChwK0+/eIccHF9tRwSXbaRX/KoNvqkuGDtN9+8Bmb9vtxmNV+xB84l8
+	 C7SLqOhjbuJvwqkwCpxYD1z6xNmKDcxr4qHz+ns4P+pHgL43R/6mn5Yhh3Pq5iw6N6dE5
+	 U01Yxrue21hE9fbQIW4vd43tcefL4i5pE9ePAXSbGqPJXmx4MEqvkh1+dyCPeDCr1w+Sh
+	 V382TzaikVaidyqiRoIbuAPQTl9iJd+ECX9rM1c0OvrMVJbvcsed8YWjLlyA513KpYFX5
+	 Z91G2Ix3G8nBONg/8ZfZHYfyrJ9YZ5/Vnotg+J5VJNPdosbt4n8KKNJd2krkv8HPJbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2sQL/MR2DThOwFBNY+NFmill/f6HJ86wWclSa+8jXc8=;
-	b=1tyygHZlTxnAFEIuWD77VELJGRYPVSEdbVXQEFST7Po08lePm/Ya0I6e1hrYDfpZ7bs0
-	 yNDkv05qgWUvwu2FMI4Gx1QLOF/Fdb/9ouqIPMV+ewgWh8+tnLpToosLQdeo03KHtlIhD
-	 cf2bSNJ/ghBm4OYPjFk/HvD/2wkU6MZz5/t7tzSqxYRB8nkSmfk0pOYAAa8cBqP7wABvY
-	 MQDvy8sK6d5lSq3kg0Ee97tMqy6iLygIURKb34dDkjYIr/F7rS27bavWrPRfJgiH21W3V
-	 QrfOY4sNiA4Pcjz95xn5sTFpcZmjthq0oQpVN8fikgxCo7rcNnBxZ2Prpw0rCDwq/ig==
+	bh=YKbBCE7FdjiSXlSPqYI8weKRF3eynJmnqygBXPuzhAA=;
+	b=U/8N2osskORnHfQRhy+6n+hs46cEm7BFi/1ZUz8jMujfsmd2hRJ6EFk8XUsL1nzRFpN8
+	 g2Gdq3u4bvOjgV/j90ulR6m3qaO7dC1rk/MTo9bsPVTI3v/Rsv4YyFYlAH5yrviEb11sp
+	 H/lTlnlQSK8fMkqU55ZQmBAA7s7orn03Hza2OwpjHqeWvBX82fo4vvs20yPj/0aNNYeq0
+	 t5tI0ifCyCEVoiC9rq4PkrWFln3J/xWjSC06SPtWzZHryoS0RnDYlpZVvxk+BhT5/S9bu
+	 B/vjJachLL0Z4w/swLO493J9RSa0wmhqA8h6qHACsJQkQJQ8WOPTwGgcbz1LRVEc2rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsihTlMl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWf2PWVd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB99606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EB7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsihTlMl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4871F01564;
-	Tue, 15 Dec 2026 14:54:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWf2PWVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65B031F01565;
+	Tue, 15 Dec 2026 14:54:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346465;
-	bh=2sQL/MR2DThOwFBNY+NFmill/f6HJ86wWclSa+8jXc8=;
+	s=k20260515; t=1797346466;
+	bh=YKbBCE7FdjiSXlSPqYI8weKRF3eynJmnqygBXPuzhAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XsihTlMltYRXmVMZRQsyMrOpmJNqXwxojh6cpcEbJfempI0RqQaeWjg7ShdQfGo4a
-	 b8V4yooZJp30O52jXt/DwA62r0jnslyYYE6sn2mtvXVQgH/TrFbEYQISE7h/cU60tu
-	 kZiD1clN0DKUXx33ThnKkNZP9+FxyeR38Q8N+ULkQqTUbnGa988PCe7aoJAoryVpwL
-	 JvWhGnwfQCCO8HF+LBxcKnnhOa+01oPLorW/r7Up/yvCmmBFCWIT9cvUaprI5s6pyl
-	 ps3odO39tLAGWXy6uQby31YaSgvEaCYPbiFnbYFDETeQmfUFSdQJY3VbHfskr/xxHO
-	 xMsicvdv2hAug==
+	b=nWf2PWVdFIObCrfNveLUIwx6r2AIWtn50W0gvNJH9GXn2A/rDNTSwvVkERe3kI6i5
+	 Fc/1/+5DOJPL9EqDbZAnRExaihItI6snzMF4arfNfPGm4TmneDq9hlDDqGsp1AUMBv
+	 K45M0aLaQHlNRiPDcz+3ua85zjzPa1z6bnvM8ilbIV5MAm9KnHbmyHGIpWQCKq2/g2
+	 NmE9BCu6aUaXjO7CQ7/9Q2m0k8ni1c2FhYmKt0ZLnw9jb0265ugA2x5QovOgu2ZPvW
+	 q1mxCsiuK+iM90xzZZmbKmEdxB+Z8a8+GcKsyyxgiLP8IL/iaC2OIQg5SE8gyQ/KAY
+	 2vKM1LDfKEgAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Zhang Yi <yi.zhang@huawei.com>,
 	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
 	Theodore Ts'o <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 3/6] ext4: passing block allocation information to ext4_es_insert_extent()
-Date: Tue, 15 Dec 2026 09:54:18 -0500
-Message-ID: <20261215145324.3238736-3-sashal@kernel.org>
+Subject: [PATCH 6.6.y 4/6] ext4: don't explicit update times in ext4_fallocate()
+Date: Tue, 15 Dec 2026 09:54:19 -0500
+Message-ID: <20261215145324.3238736-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215145324.3238736-1-sashal@kernel.org>
 References: <2026121535-unstirred-putdown-7da8@gregkh>
@@ -65,125 +66,75 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhang Yi <yi.zhang@huawei.com>
 
-[ Upstream commit f3baf33b9cae0e00fe1870abca952d5dfea53dc6 ]
+[ Upstream commit 73ae756ecdfa9684446134590eef32b0f067249c ]
 
-Just pass the block allocation flag to ext4_es_insert_extent() when we
-replacing a current extent after an actually block allocation or extent
-status conversion, this flag will be used by later changes.
+After commit 'ad5cd4f4ee4d ("ext4: fix fallocate to use file_modified to
+update permissions consistently"), we can update mtime and ctime
+appropriately through file_modified() when doing zero range, collapse
+rage, insert range and punch hole, hence there is no need to explicit
+update times in those paths, just drop them.
 
-Suggested-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20240813123452.2824659-6-yi.zhang@huaweicloud.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Link: https://patch.msgid.link/20241220011637.1157197-3-yi.zhang@huaweicloud.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Stable-dep-of: d5fd7d0564d8 ("ext4: fix extent status cache clearing when truncating inline data")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/extents.c        | 5 +++--
- fs/ext4/extents_status.c | 6 +++---
- fs/ext4/extents_status.h | 2 +-
- fs/ext4/inode.c          | 8 ++++----
- 4 files changed, 11 insertions(+), 10 deletions(-)
+ fs/ext4/extents.c | 5 -----
+ fs/ext4/inode.c   | 1 -
+ 2 files changed, 6 deletions(-)
 
 diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b1efe5fc5dcba..aab264550aa3d 100644
+index aab264550aa3d..7958f2054ec7a 100644
 --- a/fs/ext4/extents.c
 +++ b/fs/ext4/extents.c
-@@ -3155,7 +3155,7 @@ static void ext4_zeroout_es(struct inode *inode, struct ext4_extent *ex)
- 		return;
+@@ -4766,8 +4766,6 @@ static long ext4_zero_range(struct file *file, loff_t offset,
+ 			goto out_mutex;
+ 		}
  
- 	ext4_es_insert_extent(inode, ee_block, ee_len, ee_pblock,
--			      EXTENT_STATUS_WRITTEN);
-+			      EXTENT_STATUS_WRITTEN, 0);
- }
+-		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+-
+ 		ret = ext4_alloc_file_blocks(file, lblk, max_blocks, new_size,
+ 					     flags);
+ 		filemap_invalidate_unlock(mapping);
+@@ -4791,7 +4789,6 @@ static long ext4_zero_range(struct file *file, loff_t offset,
+ 		goto out_mutex;
+ 	}
  
- /* FIXME!! we need to try to merge to left or right after zero-out  */
-@@ -4208,7 +4208,8 @@ ext4_lblk_t ext4_determine_insert_hole(struct inode *inode, ext4_lblk_t lblk,
- insert_hole:
- 	/* Put just found gap into cache to speed up subsequent requests */
- 	ext_debug(inode, " -> %u:%u\n", hole_start, len);
--	ext4_es_insert_extent(inode, hole_start, len, ~0, EXTENT_STATUS_HOLE);
-+	ext4_es_insert_extent(inode, hole_start, len, ~0,
-+			      EXTENT_STATUS_HOLE, 0);
+-	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	if (new_size)
+ 		ext4_update_inode_size(inode, new_size);
+ 	ret = ext4_mark_inode_dirty(handle, inode);
+@@ -5523,7 +5520,6 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len)
+ 	up_write(&EXT4_I(inode)->i_data_sem);
+ 	if (IS_SYNC(inode))
+ 		ext4_handle_sync(handle);
+-	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	ret = ext4_mark_inode_dirty(handle, inode);
+ 	ext4_update_inode_fsync_trans(handle, inode, 1);
  
- 	/* Update hole_len to reflect hole size after lblk */
- 	if (hole_start != lblk)
-diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-index da7e63a73c785..936c7a9ed0944 100644
---- a/fs/ext4/extents_status.c
-+++ b/fs/ext4/extents_status.c
-@@ -848,7 +848,7 @@ static int __es_insert_extent(struct inode *inode, struct extent_status *newes,
-  */
- void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
- 			   ext4_lblk_t len, ext4_fsblk_t pblk,
--			   unsigned int status)
-+			   unsigned int status, int flags)
- {
- 	struct extent_status newes;
- 	ext4_lblk_t end = lblk + len - 1;
-@@ -862,8 +862,8 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
- 	if (EXT4_SB(inode->i_sb)->s_mount_state & EXT4_FC_REPLAY)
- 		return;
- 
--	es_debug("add [%u/%u) %llu %x to extent status tree of inode %lu\n",
--		 lblk, len, pblk, status, inode->i_ino);
-+	es_debug("add [%u/%u) %llu %x %x to extent status tree of inode %lu\n",
-+		 lblk, len, pblk, status, flags, inode->i_ino);
- 
- 	if (!len)
- 		return;
-diff --git a/fs/ext4/extents_status.h b/fs/ext4/extents_status.h
-index b2c6579b2c9dd..b5e64bf0e9ab5 100644
---- a/fs/ext4/extents_status.h
-+++ b/fs/ext4/extents_status.h
-@@ -129,7 +129,7 @@ extern void ext4_es_init_tree(struct ext4_es_tree *tree);
- 
- extern void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
- 				  ext4_lblk_t len, ext4_fsblk_t pblk,
--				  unsigned int status);
-+				  unsigned int status, int flags);
- extern void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
- 				 ext4_lblk_t len, ext4_fsblk_t pblk,
- 				 unsigned int status);
+@@ -5633,7 +5629,6 @@ static int ext4_insert_range(struct file *file, loff_t offset, loff_t len)
+ 	/* Expand file to avoid data loss if there is error while shifting */
+ 	inode->i_size += len;
+ 	EXT4_I(inode)->i_disksize += len;
+-	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	ret = ext4_mark_inode_dirty(handle, inode);
+ 	if (ret)
+ 		goto out_stop;
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index bb6aac7231a73..39f122c929f37 100644
+index 39f122c929f37..bf8c79d32c0ff 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -483,7 +483,7 @@ static int ext4_map_query_blocks(handle_t *handle, struct inode *inode,
- 	status = map->m_flags & EXT4_MAP_UNWRITTEN ?
- 			EXTENT_STATUS_UNWRITTEN : EXTENT_STATUS_WRITTEN;
- 	ext4_es_insert_extent(inode, map->m_lblk, map->m_len,
--			      map->m_pblk, status);
-+			      map->m_pblk, status, 0);
- 	return retval;
- }
+@@ -4162,7 +4162,6 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
+ 	if (IS_SYNC(inode))
+ 		ext4_handle_sync(handle);
  
-@@ -562,7 +562,7 @@ static int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
- 		status |= EXTENT_STATUS_DELAYED;
- 
- 	ext4_es_insert_extent(inode, map->m_lblk, map->m_len,
--			      map->m_pblk, status);
-+			      map->m_pblk, status, flags);
- 
- 	return retval;
- }
-@@ -682,7 +682,7 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
- 				       map->m_lblk + map->m_len - 1))
- 			status |= EXTENT_STATUS_DELAYED;
- 		ext4_es_insert_extent(inode, map->m_lblk, map->m_len,
--				      map->m_pblk, status);
-+				      map->m_pblk, status, 0);
- 	}
- 	up_read((&EXT4_I(inode)->i_data_sem));
- 
-@@ -4155,7 +4155,7 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 						    stop_block);
- 
- 		ext4_es_insert_extent(inode, first_block, hole_len, ~0,
--				      EXTENT_STATUS_HOLE);
-+				      EXTENT_STATUS_HOLE, 0);
- 		up_write(&EXT4_I(inode)->i_data_sem);
- 	}
- 	ext4_fc_track_range(handle, inode, first_block, stop_block);
+-	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	ret2 = ext4_mark_inode_dirty(handle, inode);
+ 	if (unlikely(ret2))
+ 		ret = ret2;
 -- 
 2.53.0
 
