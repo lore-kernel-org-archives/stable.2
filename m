@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340884;
-	b=4GVfH1aq6KTQ8UG0KSXAQHHqRzt5SvRbkBSyjWsgWzwusNkEBjTJyUj/kfW4EbhF1oLb
-	 P+zG1UqbWhZlfOItjJUN4PaHtb1DGOurd5v4hy4J5axjgS/gAIWiBXwa3yhrseXM7XoHR
-	 y2asokr3fSA2L5EefGptDspuOQFrmt6WTrGk963mQWg2PpDRjICzc8XBwkGh3v86IaL2W
-	 68NZfIi9xvrMc9b/x6Fe2IuTaGOjKH8uLEwaKWT4sLis1ItQPMulyIa8yXYmwmUUNA/Y4
-	 2jXuwIPhvCOtcWcLE4+MlHRHsOnDllAX4VN8rTkekvT/jrzod3dvg4fLtxVFxhRdpkQ==
+	t=1797340887;
+	b=IZfNQ2M7yKZUsg+iiHWT6j3fTseyYevOPVGWZGocxofbMuC3LuZ+JZxVNjJ+N12QkMPw
+	 r8Hc3X7AFinWPbTJJKaSTlmNDKXqyc861dLFMlSyCfSB0FSV1xlkao7GOlciycGgHz3mK
+	 Gc/qHRXU95l5L4nVgzVBM0bUYM4/uHnbHDRljApR4BAey9LKVoQdHFzoeEfcGpL+BDJnZ
+	 Iyx1UcLP95UjmNdbuvCKO7OlD6KqDr9fBi5W5TFLa3mPjw5uaz6KFguOyTNF3+GHRXSOh
+	 aTSBee/JH26t8hH+vketRCdq0DJeXHHxPWkk8BzCXQeF94X3IablqOXaPcr8eZoIL8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340887;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Fz/CV8Hg01DYcAnhWBhPJxUHd/D4rL1JGEO244mVq/0=;
-	b=0+7ixbYn6aCZjdwmWlTQfdaNo67m4A5mMKHgfx77jzZ2gc2n9Fo9AgNTZbZbSTYLNmxL
-	 fkCGGKCFsRmPJb3mYj88KzSCP/9s8hEW85jrgIOa6l9ABDMgvOX6JQJvlLYn9L6Q3APw2
-	 t+544pV3jXz1EkKFsyWkPTI5S9OZrpMKpkyA5HV/gOdmIJFgDPn7VFH9/vFM2/wQxnAZy
-	 JuzbccRKjWLi0v7cuI1WIfk7p1AFt+OXimOk15yVwr2NQkwe3I0geCZxoXF8zSifDhL7W
-	 AMgNqX9gV5sKFpubvnmJON/1rvAdWzqR2ZNopveQNFi/+Il9Yf+GxGjapEvwduldn2w==
+	bh=41p70WoUezWE6y80JGtZKcuK+qZhxQu/kIGGy6snaVA=;
+	b=MvP79JdTKPCDPdo8ZppVdLaSak5ANU6Fw2vzehFUDmdbyQMOsobaQnqy2/7wuLUXo+Ac
+	 P/ewTwj3ocdRweWuyA51TYkluveIPzCRghtfrnKcRsdlJuSxjtccQ7gb+lhZPha+aubFQ
+	 AGrivVmjWPt6W8Qtgw9LwPILeIdg06ivc193EjxLHRMG3uvKdmbBYjZawaJoabalRq1BG
+	 T2upF+8Zy64hIDoz5J3WJEUVw5winjmEmeFVt8dlcLnjqIy9f/y/y25NfEftelvAVc42o
+	 etxvVjjrD1FBGGRdavJDd5dlF1sKlKRGn4qAhJwy0Fv5f7hXjpkJHWQvv7XrUKzRKHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mISmG8ln;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0hXJdMt5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E2A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEB3606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mISmG8ln
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF8C1F01565;
-	Tue, 15 Dec 2026 13:21:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0hXJdMt5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ECCE1F01564;
+	Tue, 15 Dec 2026 13:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340884;
-	bh=Fz/CV8Hg01DYcAnhWBhPJxUHd/D4rL1JGEO244mVq/0=;
+	s=korg; t=1797340886;
+	bh=41p70WoUezWE6y80JGtZKcuK+qZhxQu/kIGGy6snaVA=;
 	h=Subject:To:Cc:From:Date;
-	b=mISmG8lnxmokUdSZfZ3CFUzZYMgLH+seg6m/22MhpUzMbzaUYQ06anB69kHvOcQe1
-	 np0WZSvVRMFme3TDLOmhVJVLP4yUyUfwVeyIhSwRMad1NXNTNcRIDWdDZSo0biPXKE
-	 8DBuPig0e4y3as5XF3hPFnk06KeeiMfV+l/BIFYQ=
-Subject: FAILED: patch "[PATCH] Bluetooth: hci_serdev: stop write_work before closing the" failed to apply to 6.1-stable tree
+	b=0hXJdMt56yVsmlEtGT1tkr/vehNxBw+Lr+HrUFEtyEqLz74o0uz1iI1MoKXtfv6wJ
+	 LCmoOusNGnTN0srvGoTfhEMc8nWlWX9xyJT4mzU4IhQLlhPXEhE/g0jpalXXbKWeHs
+	 OqbJckRwcc1aORgTrSqpJo2LbB5yAqaJhFUozi7o=
+Subject: FAILED: patch "[PATCH] Bluetooth: hci_serdev: stop write_work before closing the" failed to apply to 6.6-stable tree
 To: enderaoelyther@gmail.com,loic.poulain@oss.qualcomm.com,luiz.von.dentz@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:10:36 +0100
-Message-ID: <2026121536-lustily-salvation-a9a0@gregkh>
+Message-ID: <2026121536-probing-saturate-e047@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 62fd917f6d2df1a399a453138c2b7cbd563f8f95
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121536-lustily-salvation-a9a0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121536-probing-saturate-e047@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
