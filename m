@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350382;
-	b=lCzJE5TueCdtKH/6l7pTwcrpz08bcwZ+rpvGhlmv9u8arjqX8PX5wl/UpklnksB2ZFDE
-	 VVvsEeb3vi0QTihgKDKX1Pr/hfnEvZqQMz8IzhyT3KgUHMFyYndKXfh0Ywf9ps7AE9/pd
-	 9WgznUxUjBWzoFdb3G/5FpNz3N6JDGqrKl0GUtbhyWSm/NxeUPygZ43WU6uhvG5TGj6YC
-	 4EzfHqp5KMEl8fqK/+84GCc9hRovUj8wZ1weDem7x5u+FRiu0Y9ZFkMq3rfgp4wA5e3D+
-	 E2sWOYkGekBLX320jl9CKY193b25tw6sojLPjUni6h3m2vvEPRSv4lauuCNn8j4tDPw==
+	t=1797350450;
+	b=Ts8Nyie9NXVKMisUt3vD9xMKyyHyqs1sPlPYgesIWY2G2AD2cEKUOlzXC2J+hJbMI1S3
+	 YtoxvhYuN2zAJ2K227kaLFagsgrWZVmcBMUs45rddoKGse71qt85xlrvCcLPGyiTopumU
+	 4Wq8qYVFp8qj2JupAvDHkuCJeZdgSxujc1a3gNBakmE6D87qXEnWSLmMY3NCBArOKxtOB
+	 ltsfQKgQ/UMWt2lK0BPu6G5kaQPHRcmUBNmPp6fMa+bmm3KwLhV9TIufNON9oh2GxXBTi
+	 PavYJh4D2PPa0Lfop22R2RF7pCsMDTaJWpIbl2GM/Ap3gnTN0PyJ7D7JVqgdsvZYung==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350382;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0KI1b6kLGqUu/ydaI//3GtHvaxJxlS7OhTl6wmf7K5A=;
-	b=w30k1TI8XdIiPLtvabslkhnSX4LvDKAhgsKNtbWEYsbs5fiRr2VEEpWtgQ7vjXFgG1Cy
-	 AEr7q9sfzGabeSi4RJC+eQs/fP8DsA2dxW54hfZ5G7fp1Ly4igNtNmDJFoIrkPkvtHoJe
-	 EjHWcZhX4NowAJJPiFZGGo42kohzRGZwMjem+9uMOJ1bfPwOgTLsufP6SPAQZO//Ucvue
-	 vp7OU7Co306UN/1x0qxHQT5wZ7eT77RSLbM26YGGfvX5Ka0UPu8DHQvQ4rxeNX1OaXsIq
-	 CgOJ9pw/Oq2AE01BfxBEVDVw33UVU2z2+mjU1MImBEhYUf5ZeXiKMCZcncunmtTH9EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350450;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qf07/EifSqNC7Go/kjn5fwkMyxZzMbL/lao8ZpjuOsk=;
+	b=iyrAmMMPvZX8w1S4ajMYYoSm/eTTd8Fxwo0faqgAV2B19MNiOMCNqk0kIABWHoO33egl
+	 Q6LW1vsJtFFXyotyWT/GZxDXdqTetmxDyhQk5w6MZc+Hs/OAHb5Zr2eX8uLMFNgofn9lM
+	 bhU6CWcOKCRJFyIIJidK39vY2ZsuiRl9w2CLDY9gPlz0unxB55YS7JTkJJict2Hf/pS0M
+	 Xz12f8GdC3A7F78upicJPbIm7rSRvDfK6VSFvXVj8AGW6UEB7ViU22ayqZyC/qx9a93re
+	 MVuKw81lI7PLY0wgS3QGcokGHrMtXhb64CokXlogTYuZAq2nwmakqO4prr6H11Pl0XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROqqKnNo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PHLjPa+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2100606A33F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE7D606A327
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROqqKnNo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A7E1F01570;
-	Tue, 15 Dec 2026 15:59:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350382;
-	bh=0KI1b6kLGqUu/ydaI//3GtHvaxJxlS7OhTl6wmf7K5A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ROqqKnNoGoTbK/OeyB5OxJkcOQdIcu10tcm3dOMCL1+hn0pzRvSsWOLDB3rO+6E3G
-	 WYt3dp2kYhhI6TfOROVy3mK84EnMsu/mzcjMZe09aqNwHVtRLdzUW5M6MNH0Gg2vX4
-	 R4RcNcZc4KjD5yULfES6ZiTqzma/7G1LyDnZ3o4az45y1VCK2fHKHheqleKjZLre2s
-	 +Sdc0zZNYssEfdTrPnpyhBPbSRtdL2i9ZDhnZ0X/Fjb5C9y0HjQ2Bvla6s9xWCRhFo
-	 GSZvjDcYxYskcuNfYFeq4gYEd4b3/5YTTN9Buz9a9oPOubZ0DmAwgwvuXIqZta5AF6
-	 Hd5QvW4/9C5aQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs
-Date: Tue, 15 Dec 2026 10:59:40 -0500
-Message-ID: <20261215155933.2466-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215155933.2466-1-sashal@kernel.org>
-References: <2026121502-thumb-congested-c9d6@gregkh>
- <20261215155933.2466-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PHLjPa+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E75F1F01565;
+	Tue, 15 Dec 2026 16:00:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797350450;
+	bh=Qf07/EifSqNC7Go/kjn5fwkMyxZzMbL/lao8ZpjuOsk=;
+	h=Subject:To:Cc:From:Date;
+	b=PHLjPa+DI7cxwbqIfzzpEkldeveiztrOjxcLlO62KpcnwfOh1nqoQ7HPOsnbm5I5x
+	 4p++Wr9/YHQva/fdAdMHxDc2h/+aMu7oEM9C/ihIKE3eg15WC0nNpAnNVl3/Q3EqXs
+	 q+NRc3viSEolHBjxZdhaMqkvv/hIeiWrDRmjH9OE=
+Subject: FAILED: patch "[PATCH] thermal: sysfs: take the zone lock in the tzp attribute" failed to apply to 7.3-stable tree
+To: yuz08559@gmail.com,rafael.j.wysocki@intel.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 16:43:26 +0100
+Message-ID: <2026121526-thinning-grab-3fd4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,82 +51,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 78d082e4eb600de4a28e36db89cc528712b2e928 ]
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-BT_REG_ON (BT_EN) line of the BCM4330 WLAN/BT combo chip is connected to
-the XMMC1CMD pad (GPK1[1]), while the XMDMADDR_4 pad (GPE1[4]) is
-connected to BT_RST (BT_nRST). The Bluetooth node however used GPE1[4]
-as shutdown-gpios and left the real BT_REG_ON line undriven, so it was
-kept low by the default SoC pull-down.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-This worked only by accident: the internal regulators of the BCM4330 are
-enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
-was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
-toggling GPE1[4] only released it from reset. Once 'cap-power-off-card'
-was added to the SDIO node, the MMC core started to power off the WLAN
-part (asserting WL_REG_ON low) whenever it was idle, what cut off the
-Bluetooth power as well and resulted in HCI command timeouts.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x 52424a7805a05286743a5e9cb2dfe6548480b4af
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121526-thinning-grab-3fd4@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
-Fix this by using GPK1[1] as shutdown-gpios and describing GPE1[4] as
-active-low reset-gpios. While touching this, move the GPE1[4] pin
-configuration to the pinctrl_0 node, as GPE1 bank belongs to that pin
-controller, what fixes the following error:
+Possible dependencies:
 
-  samsung-pinctrl 11000000.pinctrl: does not have pin group gpe1-4
 
-Fixes: 4e7787929854 ("ARM: dts: exynos: Enable Bluetooth support for Universal C210 board")
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 52424a7805a05286743a5e9cb2dfe6548480b4af Mon Sep 17 00:00:00 2001
+From: Yu Zhang <yuz08559@gmail.com>
+Date: Fri, 13 Nov 2026 14:55:02 +1000
+Subject: [PATCH] thermal: sysfs: take the zone lock in the tzp attribute
+ handlers
+
+The thermal zone parameter (tz->tzp) sysfs attributes - sustainable_power,
+k_po, k_pu, k_i, k_d, integral_cutoff, slope and offset - dereference
+tz->tzp without holding the zone lock:
+
+	if (!tz->tzp)
+		return -EIO;
+	...
+	tz->tzp->name = value;
+
+For a zone registered without thermal zone parameters (tzp == NULL at
+registration - the thermal testing zones, ACPI thermal and every driver
+using thermal_zone_device_register_with_trips(..., NULL, ...)),
+power_allocator_bind() allocates tz->tzp and power_allocator_unbind()
+frees it and sets it back to NULL, both under the zone lock:
+
+	tz->tzp = kzalloc(sizeof(*tz->tzp), GFP_KERNEL);
+	...
+	params->allocated_tzp = true;
+	/* unbind */
+	if (params->allocated_tzp) {
+		kfree(tz->tzp);
+		tz->tzp = NULL;
+	}
+
+bind/unbind run from policy_store() -> thermal_zone_device_set_policy()
+under the zone lock when the governor is switched to or away from
+power_allocator.  The tzp attribute handlers take no lock, so a read or
+write of one of these files racing a governor switch dereferences a
+freed tz->tzp or a NULL pointer.  The read side (0644) is reachable by
+an unprivileged user.
+
+KASAN, one test thermal zone, one loop switching the policy between
+power_allocator and step_wise and one loop writing k_pu, panics in
+seconds:
+
+  BUG: KASAN: slab-use-after-free in k_pu_store+0xd7/0x130
+  Write of size 4 at addr ffff8880064e5c94 by task init
+   k_pu_store+0xd7/0x130
+   dev_attr_store+0x46/0x70
+   sysfs_kf_write+0xed/0x110
+   kernfs_fop_write_iter+0x29f/0x380
+   vfs_write+0x5df/0x950
+   ksys_write+0xfd/0x1e0
+  Allocated by task:
+   power_allocator_bind+0x51a/0x600
+   thermal_set_governor+0x86/0x170
+   thermal_zone_device_set_policy+0x58/0xb0
+  Freed by task:
+   power_allocator_unbind+0xad/0xd0
+   thermal_set_governor+0x57/0x170
+   thermal_zone_device_set_policy+0x58/0xb0
+
+Take the zone lock in the tzp attribute handlers, as mode_show() and
+weight_store() already do ("Don't race with governors using the
+'weight' value").  The governor already reads these fields under the
+zone lock, so this also serialises the PID constant updates against a
+running power_allocator.
+
+Fixes: f5cbb182586e ("thermal: power_allocator: don't require tzp to be present for the thermal zone")
 Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261102125826.3111447-1-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- .../boot/dts/samsung/exynos4210-universal_c210.dts  | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Signed-off-by: Yu Zhang <yuz08559@gmail.com>
+Link: https://patch.msgid.link/20261113045502.68053-1-yuz08559@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-diff --git a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-index 744039068e8f3..79c0c27d9377b 100644
---- a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-@@ -537,7 +537,7 @@ &ohci {
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index 47daba943a76..0c2313c79427 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -258,6 +258,8 @@ sustainable_power_show(struct device *dev, struct device_attribute *devattr,
+ {
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
  
- &pinctrl_1 {
- 	bt_shutdown: bt-shutdown-pins {
--		samsung,pins = "gpe1-4";
-+		samsung,pins = "gpk1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 	};
-@@ -572,6 +572,12 @@ i2c_ddc_bus: i2c-ddc-bus-pins {
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
++	guard(thermal_zone)(tz);
 +
-+	bt_reset: bt-reset-pins {
-+		samsung,pins = "gpe1-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+	};
- };
+ 	if (tz->tzp)
+ 		return sysfs_emit(buf, "%u\n", tz->tzp->sustainable_power);
+ 	else
+@@ -271,6 +273,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 	u32 sustainable_power;
  
- &pwm {
-@@ -641,9 +647,10 @@ bluetooth {
++	guard(thermal_zone)(tz);
++
+ 	if (!tz->tzp)
+ 		return -EIO;
  
- 		max-speed = <3000000>;
- 
--		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
-+		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
--		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
-+		shutdown-gpios = <&gpk1 1 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&gpe1 4 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
- 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
- 	};
--- 
-2.53.0
+@@ -289,6 +293,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	{								\
+ 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
+ 									\
++		guard(thermal_zone)(tz);				\
++									\
+ 		if (!tz->tzp)						\
+ 			return -EIO;					\
+ 									\
+@@ -302,6 +308,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
+ 		s32 value;						\
+ 									\
++		guard(thermal_zone)(tz);				\
++									\
+ 		if (!tz->tzp)						\
+ 			return -EIO;					\
+ 									\
 
