@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350582;
-	b=pebBHVvqxqoNEvtlco3GO5QOE7eSXljksx+2kDR446zX89nhvY1CzzfAl7Xd7U1I5r6P
-	 o/FcByoJHcutt1i6e/ZkztOECUvf22Cu7kQ5WLoipccRuIoBB1FxRjJ9mZh4wk5k1yVEa
-	 CuFAjSJ1q9Hc+u4zk3NC5NctPUAATIxR/aLbyLTTYfuNtyp7kb0jVR/f2BFtALYXEfXrj
-	 IjTmM6p535GC/LaIKAoqQDQ4d5H1qS8uzSujoJLuXhGTIR1mBUI//lr6XEVv6UPao0PYH
-	 UYxy5iSXWIgoDDX1QTFrLw/ySMTx4X5Jg5bjrZFlGUn4tTfhQJEbPDxMAlrMJ5Sc9Pg==
+	t=1797350585;
+	b=A/EB1vNeLNMoQ4SnO4VP+h8LM0RX+y6sXQrtK7M77zrVHJ4OQT0EXrnZ5Zy6WmqgSigd
+	 x+3FJMo87DUAYLOSy4KfdjJWPRuIO+zHutJ+YM7Cyavm9BOh6rQUJx0ccUy2eMrYd9OzJ
+	 ok/xOoacjsRuXP29/ciAt4pA7AeoKyQNKtDqB4LrEv2Q3L/45GnJVmN6O5pkLHTf7FVRi
+	 CNH4sO9zaOrTcFXUOypfB7f2qxHf9txrVz3EPOU1fc7EuAeQNmaqRfyoFgKd8F1ivcY7E
+	 C3PAdA0zAmXlpJ5n9zmnK1DbFXo1TaaKHWPLY+ddezedfez13UcVWtGUIT2sGSNeuCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350585;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4aqTcILmdPT3/FubBLST//2QIeNSqcasjUM98xLxU/Y=;
-	b=WXK/aIedQjASQQoEsbkcgt6eMA9y7Xwi1avpDufpBmqej+4FkJY0rtq1SAb/TiJ075Uz
-	 rg2ZxS/d4J87GFtCMI0lCjLA7QwHTFFNDenE4OmXr2T9sD3Ivqks/VxCjTiaCMEDkTtgX
-	 IqzveFvMVkmzrcUsLFnxHLfh200fP98E8kGEsMYNYPWeBJjV2Hhldwn2ZpoX0BXn27As8
-	 bksyG3GVM1r6jyfk7cP6YIzzx7JVyIcXid+ZpPU772wjutHJt0F/ZcUHBozHgKKcyMXg/
-	 /47iSFN115owNIH6htpjFuAbqFMKMijb6p7Ke7iHD2fzFV6m7qOEgds2K5uYojOavfg==
+	bh=w/0Dpc0+6Ba/7OM+FC0/PR4SGlEuoHlKgNF0KO3QQfo=;
+	b=Tusvp209t0gUXPUS2YKP/WFCGK8RAL5FdH7AnsvgFeHVoYierCqdnIUkWSREqbJmEQxm
+	 ap52fkOX5+zI26ioo6pIKwF0N5fuTsC93OuykTtybL6M35wjkUQcHEc/7n+1pqHGGIpXi
+	 DeuZCfRu44C6SeFCbK/BLUuTvIvfxDKwOfedGOU+PQbi1mL2CblSciv26cH1IgUHpDylm
+	 GQ962+c2S6wQGA5IY/Xc0d11ulqHUAHgB/6AVzhlIovIN4e/1PVPYY1O5olM5HxirIpgf
+	 M8OFjrbD6lzdFsFhTBGMmGrD5DPknLsUPZud0wr8viS+aSkNd7VnBdUymf5KQ0AVwcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egAh+dla;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aba5GlD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AAE606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6C0606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egAh+dla
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855121F00936;
-	Tue, 15 Dec 2026 16:03:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aba5GlD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8131F00936;
+	Tue, 15 Dec 2026 16:03:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350582;
-	bh=4aqTcILmdPT3/FubBLST//2QIeNSqcasjUM98xLxU/Y=;
+	s=korg; t=1797350585;
+	bh=w/0Dpc0+6Ba/7OM+FC0/PR4SGlEuoHlKgNF0KO3QQfo=;
 	h=Subject:To:Cc:From:Date;
-	b=egAh+dla9F94qFMlNTcO9tXTT9ZOaEZ5PyEh2hsg6PEfWC8sHDC8G7KPyQrSOjK76
-	 WhuGAPLm22krcvn85Vu18WV4hfILt+RuEz6e81cOuZAUAOmV/+vOyvP3J16HGPOtnm
-	 3n1xnu7DON0ERXSFy6nA43DY22Q9yo0+D5w5Z/sM=
-Subject: FAILED: patch "[PATCH] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when" failed to apply to 6.18-stable tree
+	b=aba5GlD8C3diF0r+TDAqIMSy+fe6F6bwLKunrpHyVOdbRZJTVGLomVuRNPN6rR+Vc
+	 K66KDqie84GMpa32VOht7CMf5hSkyrQfkGCgRu5kLW0yZ+3mjbDidEAuNgUSO4S7Rm
+	 gmImQ8NN8Fqbv7pblklwcZBycSeucO1L9ycXchkI=
+Subject: FAILED: patch "[PATCH] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when" failed to apply to 7.3-stable tree
 To: mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:51:09 +0100
-Message-ID: <2026121509-unstaffed-reputable-4a62@gregkh>
+Message-ID: <2026121509-shopper-crazed-3ea8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
 git cherry-pick -x 4fa83c0b9e5f92462c01baa12a382bb9da289bbd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-unstaffed-reputable-4a62@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-shopper-crazed-3ea8@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
