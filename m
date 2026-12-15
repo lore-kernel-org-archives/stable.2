@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340358;
-	b=KXmEJvSxDcFYfATVjoFukrn9b1JCADwIOQRgtECbIS5OfL18krMbQGAFGNEmtaFUp7X4
-	 t8fzhMPeUhHU+KzwDAD8gDpZ3r9/02q7tk+HzudJmCxw5MYvddfb5fMXHAJ9l2QCdXetA
-	 Qn/W2zAIJ7+Z/I/rg2iIm9SvgRZBfyXTxK7VkIrPELKr36MeIjzY3wsvvvSZYFLpxSXZJ
-	 AKf+ABF23wlVtfrobj4tMGqUkoRQgSza8XHbIBjbfue+A6t4xWPP/cfQ/dQ3CeRt7IIKu
-	 4xG6aqLPNUAystfgC94103SbCgMAwfCF3Sdao9Pdbzd8vRx0y8AxnXtCGoeJN1meNkw==
+	t=1797340361;
+	b=1QFtkERnmrRFTgphyiDTIrp5Dz8YSinW6DKDLmmVcfSBBm72Zow6gHm9i8TU8scw0xpT
+	 khZHw9gEfHJItTTZXKbm56PKI3wQp1WE/UJTlJSfwW56iytfxJhEySDxqPTQ1s0T02akz
+	 MB7FiYuJVNXeTogyupylH9Z0H2QGtb54mQASm9uwZKoASeF9oVUmnq3pl8eunqQRC6FjW
+	 +wCpW3RICqXTX4CjiEctqV560QucNHbBxPVFeu8VluDg3YJBAPbwK++6cu+75DBSaUKRf
+	 XRZ1Cixqe8byOXGDTVV0jWaUM4uhjQ3c/v7HDlOOyMUo/L4sfdv7EO4uZNADtqPRssg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340361;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mBZyvDkQLBuoquofG1eq/sST5v0VN2EVwI3YG2q2QQU=;
-	b=4t7F+zYnnQBrRnRBo9drxyAxBYHQRBricGU1FPaley7T1GWJYoQg72BtL1hdZW+l8rUg
-	 8pgPNAePHDAw8k9rywy/8dvIK369RMXmjWcUrV5chZ3D4gveUxuu8NteuHDlxJRLy+IiK
-	 YJF1bVDlrfl+KCEsIgLl6RFqMBQt2Prp0apeZL2hUG6UfJQ7U62IB7qeypKZYjCHfweng
-	 sIynEuO6SaqFZnnAoEb905JYuhxMxiT1DhUVcerJZj5hbSyZUeS5i8XxAQGrVckMqmOnV
-	 2FEvEvSuceZJI5PY3M+WRtldiwXIs2lULe0U4KOMcIV644x0Mx5H3CCI7d1R12VTlUA==
+	bh=vlqRKsorkWSH2Eroc8RjVUCssnh2f/hWLuuTIWjImS4=;
+	b=NjyGdKx0FoI/ncrHZd9U0L9qdDtiH+wOUENb3mHY9AYw5qV6rOVxgWZNqx17vXY4q1Fa
+	 KkGiwwNbjKzVA4aBbPMe2qEYmgwv5lkICCdjviBSIaEkCp2+ImTc9x6etkrY1ArnGNOml
+	 c8xoUv2vQZMZuu7hZkmMJcGMoNYf2Um1WhNmmVcWa2UHFKaiPxIrFT+ZrLEj9JdE0+Z49
+	 MZAZ5wNyUzPhJ4iFxUr/yZAPf15hSDnc2GIQgRKFx4ScxmAk6FGI7DALDq+50Te8+ej/R
+	 qKNwdx2O++/KaqyrsyHtSXfT8jH+yHqPSaw8fbx5/8Q1pISfFNxTCu7sm+shfhtv0Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhYQOTyP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWwSPlnX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A63A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E53606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhYQOTyP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D0A1F01564;
-	Tue, 15 Dec 2026 13:12:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWwSPlnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CDC11F01564;
+	Tue, 15 Dec 2026 13:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340358;
-	bh=mBZyvDkQLBuoquofG1eq/sST5v0VN2EVwI3YG2q2QQU=;
+	s=korg; t=1797340361;
+	bh=vlqRKsorkWSH2Eroc8RjVUCssnh2f/hWLuuTIWjImS4=;
 	h=Subject:To:Cc:From:Date;
-	b=XhYQOTyP6NVxc3BM1Y+SY/wkqnWWzSA43sjyU6co7aMDeUtxVEDF4n9B3CEsysJDB
-	 eWQtHitQ3qSzp9/yl2rWmz+Cc3Pmv9Wc4IzvIQYkRgqhPtkOLeHOdcb8DHmEx23bQf
-	 2t+pr9eglhjwN7bc9ET0p5tPYOBjWZLurWDShdaw=
-Subject: FAILED: patch "[PATCH] sched/deadline: Clear stale rq->dl_server when core-sched" failed to apply to 6.12-stable tree
-To: sieberf@amazon.com,mingo@kernel.org,peterz@infradead.org,stable@vger.kernel.org
+	b=fWwSPlnX/Oo9CX8XEDzoiRNpsTcpQFCxTtJQ9ir4G8AYWYY+wDR148zClEzyxnClP
+	 IeL6zUYJ/EieYRSebMYh+NLir9YX2P4ISMxKv/IZs3jLPbrqsg1PgwJXteo47tqbJR
+	 qr40qr1pwfsvg3jYVHcv6Otwasl/A596uT8SIV00=
+Subject: FAILED: patch "[PATCH] sched_ext: Fix unbounded format string reads in the bstr" failed to apply to 6.18-stable tree
+To: arighi@nvidia.com,maghasi@disroot.org,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:03:16 +0100
-Message-ID: <2026121516-taco-handled-57fa@gregkh>
+Date: Tue, 15 Dec 2026 14:03:34 +0100
+Message-ID: <2026121534-clubbing-fritter-62c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x d2583cb031135d3e2f6eeec9049fc2066fd3655c
+git cherry-pick -x b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-taco-handled-57fa@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121534-clubbing-fritter-62c4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,96 +79,223 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From d2583cb031135d3e2f6eeec9049fc2066fd3655c Mon Sep 17 00:00:00 2001
-From: Fernand Sieber <sieberf@amazon.com>
-Date: Thu, 12 Nov 2026 18:15:44 +0200
-Subject: [PATCH] sched/deadline: Clear stale rq->dl_server when core-sched
- replaces a pick
+From b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70 Mon Sep 17 00:00:00 2001
+From: Andrea Righi <arighi@nvidia.com>
+Date: Mon, 30 Nov 2026 18:19:47 +0100
+Subject: [PATCH] sched_ext: Fix unbounded format string reads in the bstr
+ kfuncs
 
-With core scheduling and the fair server, the forced-idle accounting
-warns from an idle core:
+The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
+UINT_MAX length, but the verifier only checks that a single byte is
+readable. An unterminated format makes strnchr() scan past the end of
+the BPF object (overflowing the int parsing index past INT_MAX bytes),
+and a format in writable .data can change between bpf_bprintf_prepare()
+and bstr_printf(), which then interprets unvalidated arguments.
 
-  WARNING: kernel/sched/core_sched.c:263 at __sched_core_account_forceidle+0x1d6/0x1f0, CPU#0: swapper/0/0
+Fix this by snapshotting the format into a private kernel buffer with a
+bounded, fault-safe read and using only the snapshot for both steps.
+Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
+rejected with -E2BIG. The buffer lives next to the existing output
+buffers in scx_exit_info and scx_bstr_buf, which already have a single
+user at any time, and nested scx_bpf_dump_bstr() calls from tracing
+programs on the dumping CPU are ignored so they can't replace the
+snapshot of the outer call.
 
-The core is in forced idle with no sibling running a task. The reason
-is a stale rq->dl_server causing the idle task to incorrectly be
-considered as carried by the deadline server. The idle task then wins
-over a runnable sibling task and the whole core is idle despite having
-runnable tasks.
+The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
+object, which is fine since loading struct_ops requires CAP_PERFMON.
+The kfunc prototypes are unchanged, so existing and newly built BPF
+schedulers keep working on both old and fixed kernels.
 
-The timeline below describes the issue:
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Reported-by: Masoud Aghasi <maghasi@disroot.org>
+Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 
-  Setup. CPU0 and CPU1 are SMT siblings.
-  - CPU1 runs R, a SCHED_FIFO task with cookie X.
-  - CPU0 has C, a CFS task with no cookie, which has been starved.
-    So CPU0's fair server is due to step in.
-
-  t0, CPU0 picks for the core.
-  - pick_task(rq0) goes through the deadline class, which picks the
-    fair server, which picks C. As a side effect it sets
-    rq0->dl_server = &rq0->fair_server.
-  - pick_task(rq1) picks R.
-
-  t1, ranking. C->dl_server is only set once C is switched in, so C
-  ranks as CFS. R (RT) beats C (CFS), so the core cookie becomes X.
-
-  t2, matching. CPU0's pick C has cookie 0, not X, so it is replaced.
-  There is no cookie-X task on CPU0, so the replacement is idle, and
-  CPU0 is forced idle.
-  - The code sets rq0->core_pick = idle and rq0->core_dl_server = NULL.
-  - The bug: it leaves rq0->dl_server pointing at CPU0's fair server,
-    even though idle didn't come through any server.
-
-  t3, CPU0 switches. CPU0 is the selecting CPU, so next = idle, and
-  put_prev_set_next_task() hands the stale rq0->dl_server to it. Now
-  idle->dl_server is CPU0's fair server.
-
-  t4, C leaves. Load balancing moves C to another core, so CPU0 has
-  nothing runnable. The stale link stays on idle.
-
-  t5, the next core-wide selection (when CPU1 reschedules, say on a
-  wakeup).
-  - CPU0's pick is idle, and the ranking sees idle->dl_server set, so
-    it ranks idle as a deadline task.
-  - idle now beats R, and the core cookie becomes idle's cookie, 0.
-  - CPU1's R has cookie X, not 0, so CPU1 is forced idle.
-
-  t6, result. The whole core is idle. R is runnable but can't run, and
-  nothing runs on either CPU. That's the WARN in
-  __sched_core_account_forceidle(): forced idle with no sibling running
-  a task. It lasts until CPU0 goes through a full schedule that resets
-  its server link.
-
-With this patch, step t2 also does rq0->dl_server = NULL. At t3 idle
-gets no server, and at t5 it ranks as plain idle, so R wins and keeps
-running on CPU1.
-
-Fixes: bd9bbc96e835 ("sched: Rework dl_server")
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261112161548.78189-2-sieberf@amazon.com
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 515b9d0353ce..42b99be94870 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -6453,10 +6453,15 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
- 				p = sched_core_find(rq_i, cookie);
- 			if (!p)
- 				p = idle_sched_class.pick_task(rq_i, rf);
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index b8e5251edd2b..4139b90d37fb 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -272,6 +272,7 @@ static DEFINE_RAW_SPINLOCK(scx_dump_lock);
+ struct scx_dump_data {
+ 	s32			cpu;
+ 	bool			first;
++	bool			busy;
+ 	s32			cursor;
+ 	struct seq_buf		*s;
+ 	const char		*prefix;
+@@ -7389,6 +7390,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
+ static void free_exit_info(struct scx_exit_info *ei)
+ {
+ 	kvfree(ei->dump);
++	kfree(ei->fmt);
+ 	kfree(ei->msg);
+ 	kfree(ei->bt);
+ 	kfree(ei);
+@@ -7405,9 +7407,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
+ 	ei->exit_cpu = -1;
+ 	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
+ 	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
++	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
+ 	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
+ 
+-	if (!ei->bt || !ei->msg || !ei->dump) {
++	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
+ 		free_exit_info(ei);
+ 		return NULL;
+ 	}
+@@ -11355,14 +11358,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
+ 
+ __bpf_kfunc_end_defs();
+ 
+-__printf(5, 0)
+-static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+-			 size_t line_size, char *fmt, unsigned long long *data,
+-			 u32 data__sz)
++/*
++ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
++ * @dst to prepare and format the string.
++ */
++static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
++{
++	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
 +
-+			/*
-+			 * Neither a core tree pick nor idle comes through a
-+			 * DL server; drop the one the replaced pick left.
-+			 */
-+			rq_i->core_dl_server = rq_i->dl_server = NULL;
- 		}
++	if (ret < 0)
++		return ret;
++	/* @size means truncated or NUL in the last byte, reject both */
++	if (ret == size)
++		return -E2BIG;
++	return 0;
++}
++
++static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
++			 char *line_buf, size_t line_size, const char *fmt,
++			 unsigned long long *data, u32 data__sz)
+ {
+ 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
+ 	s32 ret;
  
- 		rq_i->core_pick = p;
--		rq_i->core_dl_server = NULL;
++	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
++	if (ret < 0) {
++		scx_error(sch, "failed to read format string (%d)", ret);
++		return ret;
++	}
++
+ 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
+ 	    (data__sz && !data)) {
+ 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
+@@ -11375,18 +11399,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+ 		return ret;
+ 	}
  
- 		if (p == rq_i->idle) {
- 			if (rq_i->nr_running) {
+-	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
+-				  &bprintf_data);
++	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
++				  data__sz / 8, &bprintf_data);
+ 	if (ret < 0) {
+ 		scx_error(sch, "format preparation failed (%d)", ret);
+ 		return ret;
+ 	}
+ 
+-	ret = bstr_printf(line_buf, line_size, fmt,
+-			  bprintf_data.bin_args);
++	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
+ 	bpf_bprintf_cleanup(&bprintf_data);
+ 	if (ret < 0) {
+-		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
++		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
+ 		return ret;
+ 	}
+ 
+@@ -11417,8 +11440,8 @@ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
+ 	if (!scx_claim_exit(sch, kind))
+ 		return false;
+ 
+-	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
+-			    fmt, data, data__sz);
++	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
++			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
+ 	if (ret < 0)
+ 		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
+ 			  "exit message formatting failed (%d)", ret);
+@@ -11512,20 +11535,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 		return;
+ 	}
+ 
++	/*
++	 * A tracing program can call this on the dumping CPU in the middle of
++	 * another invocation. Ignore nested calls, they would clobber the shared
++	 * buffers of the outer one.
++	 */
++	if (READ_ONCE(dd->busy))
++		return;
++	WRITE_ONCE(dd->busy, true);
++	barrier();
++
+ 	/* append the formatted string to the line buf */
+-	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
++	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
+ 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
+ 	if (ret < 0) {
+ 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
+-			      dd->prefix, fmt, data, data__sz, ret);
+-		return;
++			      dd->prefix, buf->fmt, data, data__sz, ret);
++		goto out;
+ 	}
+ 
+ 	dd->cursor += ret;
+ 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
+ 
+ 	if (!dd->cursor)
+-		return;
++		goto out;
+ 
+ 	/*
+ 	 * If the line buf overflowed or ends in a newline, flush it into the
+@@ -11537,6 +11570,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 	 */
+ 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
+ 		ops_dump_flush();
++out:
++	barrier();
++	WRITE_ONCE(dd->busy, false);
+ }
+ 
+ /**
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index c77f62cd7bc9..9fa3bc0913be 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -124,6 +124,9 @@ struct scx_exit_info {
+ 	/* informational message */
+ 	char			*msg;
+ 
++	/* snapshot of the BPF-supplied format string for @msg */
++	char			*fmt;
++
+ 	/* debug dump */
+ 	char			*dump;
+ };
+@@ -2251,6 +2254,7 @@ struct scx_enable_cmd {
+ /* string formatting from BPF */
+ struct scx_bstr_buf {
+ 	u64			data[MAX_BPRINTF_VARARGS];
++	char			fmt[SCX_BSTR_FMT_LEN];
+ 	char			line[SCX_EXIT_MSG_LEN];
+ };
+ 
+diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
+index 38514d6bf149..6450e94cc840 100644
+--- a/kernel/sched/ext/types.h
++++ b/kernel/sched/ext/types.h
+@@ -36,6 +36,7 @@ enum scx_consts {
+ 
+ 	SCX_EXIT_BT_LEN			= 64,
+ 	SCX_EXIT_MSG_LEN		= 1024,
++	SCX_BSTR_FMT_LEN		= 1024,
+ 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
+ 
+ 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
 
