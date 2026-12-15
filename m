@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417307;
-	b=Qiz1iyyWldGHHG6LJco8LzAqD9vHR/BKwbLI3pzJPpLMGJnKmpN4hbb5apGL5szqJa4p
-	 UWyaNux3v5iJXF7UPMg7i4iWtZwikim+VVQga7WE75ueBl2FFqc6XGDTAGjvSIAlwI+Ck
-	 6sPuh4nPwgYAbjB1rF+m3PTNoPoWFjgOpn/58de3EyBlcvyZeqYoav/bboTzLXG7jNlTK
-	 g2KYp2NAWc7H9igH+SeF42qw3lzGihoUin8hCFtSr8iGndMm/aWpUB6ut1alPBhkj/F0g
-	 R9zEUCgbYCz/Zvb4FJvsrNVG2uKaVv31naySqjWWkc2cQVpj5EgUCfXGDa4DA93Masw==
+	t=1797417315;
+	b=r3i+teWbcbFiAxy6K4sJx7pb2R/hFGetxuviTpRR/jhO+Rjjig6TEb3Om7IBMkI7HCBU
+	 UZxRHauHpvXLcukn5mwzIkf74TP3TDZw7dEVJUuUpW2RDJKKUBfeJsh6FXnuLw6ohA0Kd
+	 uuZ+sEimzqzddqvrNNl0wnM8JMDmtMnaJB9Twcd61tQL4E2kU7YhulxMndDj8YpN9KNpL
+	 p/Dqo5wRMuO2Xg6LJZ7z+pLbU2LZQC6D7pH3N1yZZ9SEhEjAg6fXSyZj5mWdeuoMemqDF
+	 ESVMzZR3COgOPDZk0G9mfQAw8swFBK+7g5D5h8EW4U3I1Zf/ruapYoM+WxgtonpU+JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417315;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=;
-	b=iApPfXyWslBx0ZZaroMkfsxGFjVuBZUewUuHg+SNQejJzSObTrTG+3McPYqRc+9e/CPy
-	 8BKjVmm6/PM/fdP9BkQqO1bmbHGS3jw6seNfV545vkwvhKobpVrVsqIPg6rcWUn+iE7OT
-	 jFhhfVfVgoZQKR8YsSl+dp9txftafug5T6/vSvc/pT4A3jW3fSqsu4w2ogR0vhVUTT75n
-	 BWRwGEvxAkZ9JnBEVd26VsXI3bmsoXHVoLHIMJxr3hLXsVoCaHD5+NwOSWcdFlRCrqE22
-	 nqZYOka3St1g7Xi9fBZ5DvoX9CfpqEoDtge//pR5e8InJbx66MnLdGOI01xQogcoYlA==
+	bh=Xv/9dUJBkUvs79mBMyezyzwfUYJWfn299OkV8co3mjU=;
+	b=HKAfM9EFGoVZuBrEn3BtBXZGKmf7UjTs3UQgdyymI74PKTBOgZ01p3W70TvvxTnrlNZF
+	 XfVWWoaFd8/xt9aE9X9g6OjdRmIM82eYsphk6rHvZax+p6dNMar7zpACy5Digbt7t0BqR
+	 cD6ccVdZ2om611r9CSlXL3wvBrApHyexm8IiZBLdBi10bg2s/qMfIYIEoKXwBHSMFA23s
+	 MiytF4cAXmdritY0bIOhu2STaU9lScXy+t1haCuZI6qr+7fx36bP8cVT+KgvT81Xe3IQU
+	 puOXdFAQ8bV7p9SRWU2huYkMhT1SAHt389w/VEjropiOQkRwDGzppJpR0JOEAY9kpDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjozAQCt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm2GdcGG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1449B606A31F;
-	Wed, 16 Dec 2026 10:35:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD66606A321;
+	Wed, 16 Dec 2026 10:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjozAQCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CC01F00936;
-	Wed, 16 Dec 2026 10:35:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fm2GdcGG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CFED1F01566;
+	Wed, 16 Dec 2026 10:35:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417306;
-	bh=ynxB6U2WvQzdva8/0OZ0Hf8BUt2MRmG7RrohaebVj5U=;
+	s=k20260515; t=1797417315;
+	bh=Xv/9dUJBkUvs79mBMyezyzwfUYJWfn299OkV8co3mjU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hjozAQCtrSiI/aL0FiEXq42VPLRfyrA0tXPP2+JYkWLlsaq44X9Ai4NqCqBIpb72Y
-	 Xxxvr1SFHHBrjeEAlrWTca7ihGdBZ481/lNj4T3GbR5IY5RGLEQ+NGbna82P22c6HA
-	 1r35MPackvmVyjJQWqVn4eMNT9qrwa2J7Vid1VPmCwf6AbIs3DN3lCztjnvxYbuWJd
-	 rruyW3lgTkthPUkn/DxkSaegzAaDJ8zdQ6gwwE1U3UiympSMXG+duadwzpPa3+UtDQ
-	 y/kNpI12Hep1vNoRhwpAmHQ5oyWCC4owFiWHo7qvAz3NMhzdFQ1EfdQlI+kifcjXSy
-	 eEsSZ+GY12ezQ==
+	b=fm2GdcGGdvHqnlrB1QuXtmE+WFIJbLSPis2jXmUMwU6n64excAaawRJOZetRjI1CQ
+	 L6pVBbzyqx+ZYDDvyv8URaKbB9NavTRag+tmCnZtkUjNP/zNie7jUTM8Jv1Vs2eW5H
+	 ZcG6WDfYBuY+FOKdZZNkxiK+dcVaFM98PIF55bNrY/YSMBWMY7roXBDk11KjK3l6nN
+	 jsEu2rZ50K7Ep3hXJwtmcBeexmokVN9OvxNDZVtJhKOi1oh4VGmUZikSgrljrTHHj2
+	 aEi2hITNbEutohbc5P1rXo7YhkH+1+nvUazOuvK6e+PwZsG7SCWg5uwJg7y4ayWgb3
+	 KaTYXNmGKj86A==
 From: Mark Brown <broonie@kernel.org>
-To: Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
- linux-sound@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212034247.2877183-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] ASoC: xilinx: xlnx_spdif: init wait queue before the
- IRQ
-Message-Id: <179735088005.5619.11266010481790353009.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:08:00 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Jin Park <jinyoungp@nvidia.com>, Samuel Ortiz <sameo@linux.intel.com>, 
+ linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
+Cc: stable@vger.kernel.org
+In-Reply-To: <20261213175227.3606620-1-lee@kernel.org>
+References: <20261213175227.3606620-1-lee@kernel.org>
+Subject: Re: [PATCH v3] regulator: aat2870: Duplicate regulator data per
+ device
+Message-Id: <179735028596.5619.10823183775407139879.b4-ty@b4>
+Date: Tue, 15 Dec 2026 15:58:05 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,26 +64,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
- h=from:subject:message-id; bh=KVZutgb2qxgxCUx+WDuYjwfsU83NZ5ZueBW9X/A6pOc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMsOfHPaWczL0VCtqWC63rubOf7ui1jMctpvuPT6Uz
- qetOmNPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACayKJCRYRqXn5X3D+XTCaJL
- /8icvRdbo8+62Oxf3q/WTY4+b2aYTWD4p6L53yBHXPyr0Q45U1bu27U3i3z/c7t/u88UdlD2C4s
- ODwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=RjqQU4OS1hmAM77k3+jxElO6lvqxP2CmrBc09BT+/NQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMhPUWfbwr7dx6jQVMO3SmKCbvLviv1H/vpXmhmdkP
+ i3mzXDqKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUGxkZJikvKIw2mLvuvn2R
+ 0OO/88/PvGGfN5Xpo8/OOcmWfRaGmxgZ3nyOPhncVjyH66OezumH5ttX3D959kJe7tQVZ35lGVc
+ z8gMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 12 Dec 2026 11:42:45 +0800, Yuanfu Xie wrote:
-> ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
+On Sun, 13 Dec 2026 17:52:16 +0000, Lee Jones wrote:
+> regulator: aat2870: Duplicate regulator data per device
 
 Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
 Thanks!
 
-[1/1] ASoC: xilinx: xlnx_spdif: init wait queue before the IRQ
-      https://git.kernel.org/broonie/sound/c/c0381d599a84
+[1/1] regulator: aat2870: Duplicate regulator data per device
+      https://git.kernel.org/broonie/regulator/c/e6581ea5f055
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
