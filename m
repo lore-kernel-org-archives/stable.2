@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331734;
-	b=gWQVCIVb9RK1NVYO0r27YBoRT8yDClaKBtT/MP28BCPex/2Wx7sxt4+5pHGhU8+73HfK
-	 jlSXBOt0aeDlw/dOvPlcfJ0M+UslNQbbPWJCi0OdgqJqJ8p14ZGzTnGSxvv2J5thjH22H
-	 T1UYZUs0Euk5ssMgTSsOtmJoyEteFc3iZx4jTRNwrKN+tyfMDstPJbeoLGUWV9glnIaqE
-	 id7hgWI4mxsIW7vPPxyG/G97qvUID41+PBRfSydD79LvIeGrklEAhZWzOlxElMNotepaZ
-	 sPc6niq9E6Iqt4r6hM4Uucd84D01E6Rrt4ZeAW3/k0C4g4jA3zTxS3p3Zb+9hmDkwXw==
+	t=1797331741;
+	b=SUAcNpVxbB0h+xIPpzzw90GZ05dEjT/x2nbKahPBaxxy83CulAaR1o2A0O/FK7RtZJm1
+	 sh3cDFHSGg4NreyJz7AAI5tjxyybgq1f79BDESstZWb8pZDQgnUv5elZxKWPt1XwqZyZw
+	 E05W1pRbfcTK5zLQpk/h8XFs2VLKujc06xUQ53gB5MKK35ffISV0AIDaKhcywBSGdEut0
+	 8EATlgFwsdU3nJtNmE+Y8WzZj3JvZvqBgn3089H/03ZImawhAnftHJ5cvH8f2kN9NUO3T
+	 hXi5fR2W7nLQyrytwNNHkDQNiSBkqhDT07WvMQs4eN2DKYqZZtYrdwUmvwsUqUD0uLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331734;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=oEbZD+O8Pjs6qn9mkzREI3aI0kZ47RgUEL646cbMSeg=;
-	b=LppMQx+vEovBg2k4ZeQQmrQnPfgKUbclvqn/wJgae5Uy/O3zg5ZhLk2+KOC3324mNeq0
-	 2vM5sxXvq9eUX5TOqPaWxKkzmlNjZfw2DQ+kiwLRePyP6IJUpymUdoUDntemfhqD6ATzg
-	 mdQuMN/nnIeqt6VSHqDxfWfDJ2Vjy5e+/gZrZpdoSN+7WfXCskw/0LcUf0nO/8BL+Gq1j
-	 yqFjUgqMd0GvKAEw6Nu1e756QBCQtu0KPypfVDmmkUYoPx3KzCsgiPMUSpyALvmS6gDpP
-	 uNRzqcdyF1cpRj3IoiWkoQHzOm7cwez6tskOdFCbLaWseYmzHGpg7evrxkVQN6X/VNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331741;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Zbxl6vD0Y2pfU5mikPhsFR/p0nFYTIcXEWlerElNFTA=;
+	b=YVXa5Kwiz00kYkfwsVeQQAakwAtfR+WPrzMqqEwfcXSVlxT47eW/tEVslYNCxxTP6Is5
+	 MENbS27dXzKoHnU+ls2nys3PysSqMp2A3st0Vgh/vocsk981ZjDS+BB6BTgA9x62IaD39
+	 C49A91hVabHPVVicLQDkCkg/zbS47nDSkO8F3GQ9+6UdhIyOxo8u3KVCoU/za07EfuemS
+	 IB37HA++hoNPv11Y7YFSoM3r7dtpTqdlCTdLvz9+RyIp6aZbg8gBbxiTj3pewBm5c107Z
+	 3qMBID9YobJWkgTa249w+EZHlFg6woJqEeJ4rct2fDmc+/wlQ/s1UacdQVC2hu1Jcdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=srPWqYWa;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YZUD65d9;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E5E606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E5E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5223F606A31D;
+	Tue, 15 Dec 2026 10:48:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5223F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=srPWqYWa
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 99489C08CA6;
-	Tue, 15 Dec 2026 10:49:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id ECE4660080;
-	Tue, 15 Dec 2026 10:48:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 56277103C1CC5;
-	Tue, 15 Dec 2026 11:48:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797331730; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=oEbZD+O8Pjs6qn9mkzREI3aI0kZ47RgUEL646cbMSeg=;
-	b=srPWqYWaCpRua9oDUV4LVneN6TaNRib/+KDtW/aqTn07VlFaXgBDtCHZKtT3HwSsbp5Mzt
-	eTNnMygozqV2W8b6JptRJxYvqoz7ovxFaCqtxZ5j5EzXiglswnr2lUGTCNfQ18sVIzShy9
-	WJ2T4fxMSuBF6f/Jb9LGp9pkZvYo6Ugv8weuEVpbb5LzdPR+RfuChZN8SRZjJYm33HB8Th
-	jSbOtlxeoSEtt/58Y1U3DySyDkEHWCmPXjbcwBA30VPhKTLsQkV5GXVw7dS+F98OTC9efI
-	sqKpQ00ZuKxOU6OJOaIDIbe0BsqQj9o/reJLyI8CR5kaRRQfAIkTg6hcKtJZMA==
-From: Romain Gantois <romain.gantois@bootlin.com>
-Date: Tue, 15 Dec 2026 11:48:45 +0100
-Subject: [PATCH v2] mfd: stpmic1: Do not ignore main IRQ mapping failure
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=YZUD65d9
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797331737; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=Zbxl6vD0Y2pfU5mikPhsFR/p0nFYTIcXEWlerElNFTA=;
+	b=YZUD65d9l4FmeBhQNUYfKoKvxzSQt0zYlwWZ2opoOYxT7oaWu1LHRZ4PskWaZ3CZO1fvFbDsOuhH/X60TObAd+y517JsiAP+Wi5mcvs470Q28PW7RuW6EF5gOPh7/HJIdqMVkOpUfdxcCueRs9wIXOPJCuGl8IFDBYd/S44mgeI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=4;SR=0;TI=SMTPD_---0XHQ2zMg_1797331736;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHQ2zMg_1797331736 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 18:48:56 +0800
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+To: stable@vger.kernel.org
+Cc: linux-raid@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH 6.6.y 01/17] md: cleanup pers->prepare_suspend()
+Date: Tue, 15 Dec 2026 18:48:56 +0800
+Message-Id: <20261215104856.33557-1-yunye.zhao@linux.alibaba.com>
+X-Mailer: git-send-email 2.19.1.6.gb485710b
+In-Reply-To: <sashiko-outbox-270346@kernel.org>
+References: <sashiko-outbox-270346@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,67 +62,16 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-stpmic1-main-irq-v2-1-e3bce7f3322b@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7ZhOiURdeQ/Doh2KjJEW20o0h
- LsLuHf5kvffnyC5KC7BuZggulGSBL+A3hXAnfE3h9IsDFrpiqhUmPLQCxP2RjxKfGLLpqmO1DY
- lK1hmQ3StvLfktf5xetm747x2VqOTlEP8bJ8jrd6f/EhIaEqrDlYfT8byxYaQH+L3HHqo53n+A
- iUtGY3EAAAA
-X-Change-ID: 20261130-stpmic1-main-irq-fcad681fd3c0
-To: Lee Jones <lee@kernel.org>, Pascal PAILLET-LME <p.paillet@st.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, mfd@lists.linux.dev, 
- stable@vger.kernel.org, Romain Gantois <romain.gantois@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-The PMIC's main IRQ is found and mapped with of_irq_get(). The driver only
-errors out if this function returns a negative error code. However, a
-return code of 0 indicates an IRQ mapping failure, as indicated by this
-function's documentation.
+On Tue, 15 Dec 2026 10:02:05 +0000, sashiko-bot@kernel.org wrote:
+> Does removing pers->prepare_suspend() here reintroduce the suspend
+> deadlock from 868bba54a3bc?
 
-Treat a return value of 0 as an error case, when calling of_irq_get().
+Yes, intentionally. 6.6 lacks the suspend-API rewrite (4717c0287522)
+that upstream had before removing this; patch 14 restores the protection
+in both mddev_suspend() and __mddev_suspend(). Documented in the cover
+letter and the backport note.
 
-Fixes: 51908d2e9b7c7 ("mfd: stpmic1: Add STPMIC1 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Romain Gantois <romain.gantois@bootlin.com>
----
-Changes in v2:
-- Replaced dev_err() with dev_err_probe()
-- Link to v1: https://patch.msgid.link/20261130-stpmic1-main-irq-v1-1-a3b05b289abc@bootlin.com
-
-To: Lee Jones <lee@kernel.org>
-To: Pascal PAILLET-LME <p.paillet@st.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Cc: mfd@lists.linux.dev
----
- drivers/mfd/stpmic1.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mfd/stpmic1.c b/drivers/mfd/stpmic1.c
-index 7904f4d5b2b49..b808344ece69b 100644
---- a/drivers/mfd/stpmic1.c
-+++ b/drivers/mfd/stpmic1.c
-@@ -164,9 +164,10 @@ static int stpmic1_probe(struct i2c_client *i2c)
- 		return PTR_ERR(ddata->regmap);
- 
- 	ddata->irq = of_irq_get(np, STPMIC1_MAIN_IRQ);
--	if (ddata->irq < 0) {
--		dev_err(dev, "Failed to get main IRQ: %d\n", ddata->irq);
--		return ddata->irq;
-+	if (ddata->irq <= 0) {
-+		ret = ddata->irq ? ddata->irq : -EINVAL;
-+		dev_err_probe(dev, ret, "Failed to get main IRQ\n");
-+		return ret;
- 	}
- 
- 	ret = regmap_read(ddata->regmap, VERSION_SR, &reg);
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261130-stpmic1-main-irq-fcad681fd3c0
-
-Best regards,
---  
-Romain Gantois <romain.gantois@bootlin.com>
-
+Thanks,
+Yunye
