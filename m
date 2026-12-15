@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348226;
-	b=Um7af4pVHTUtOebCocs6IQsyWDWEzYtQZUvkjV7secG6OF4lOtZ71of0esdi3M5MCeNQ
-	 G/D7nA14a5Yv8qOHMgXI8IAl2y5Rt2y/ZaZt78gQK4BSmiiV1Ql3b8NPvwlQ8GNtqFTva
-	 mGoOIccBjGaFnVIzG7+ZUqWGDAXPqREXwD6T2Q7nKZhXND0c3lGhyU6Jw7hjJzJwIvBO0
-	 sDp4fxrQuGHvZZChT9Qd4tGlc+eQ972VjPPXgLIgNs0xoEV65yv1JCEYdT6TF8aa59E6x
-	 rFo0PXa3Isv45nq0BdY4QRNlAg/CX1j07xRuarz/nyASMAwbKfKEGMIlTP2mtrI/H4w==
+	t=1797348228;
+	b=eVnmmMAk4LbKp+rS3CMw5UcIYYajOR6ndY8+tZ1Xq/QnHa3k8bC18vJAiAQsJrORxaO8
+	 V9qa15gv/WaeSfIIbTu1IRqcFCk0kyr6YXVjjPblT609eM8Vqqrn9uR50AOjkoZcKccNQ
+	 ZHanq8+otPu0wl8Y4dTS90IlQFHC2DH99q0wPRC+HeCqoUc8uPOBFumnMQEmDbE69CDUm
+	 BpFl3IgfnPti/0+CHFI4kzJlssZkpUX13RyFoz4hq12x+IZkroAua5trQVfPrEGLvCKXp
+	 xY1QtKQYZ1kF+a3JiYkdEqL+SEr6f+F/jGpTUD0C5XfjpE9PaBYO6px5lDQ5ILeSzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348228;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a+lJrVyMYQh2AF7Dw0H3KTjoGn1Y6b8Y5DzlWExc8nk=;
-	b=Xz3Z3Bfiz114B6iQymuWXGbDKAbC3/uYyR7vqGll6MiRGRx/HjinSQPFXSVFs/zkvAcG
-	 GFZv/YNDVSQg69MNzSisWyYK7OWI3gbLDFiv2mlVpnjVMr9LpcWYBv9D8Jgh6lWx5BJ3d
-	 oGKs+cHn85ZZjicElQxsFjIdsl/Fh0Di3CJS7ddq/QelhTvnfyAcNakwOMylV5hM9fV2H
-	 sDKgULGZ1OkwpKrik6pNgn7k5B+8cnicxKNP969o0Mx8l4mn+wQ2wVdpIpSwVjJO8YMaJ
-	 5Iw7h2gnZMO2OmzwdbS6+vYJfp47xY2QK5EalW6ont49SSi4i5clIQqZDJaCxpISNbw==
+	bh=/qoeiCs7yt3ohFhzQvVKAD26gRWloxxPHgDds4G03uM=;
+	b=u70bpMXkx9RtS7Al/4yQ2zmRWj6tnP++UbHV3gSBQIUICzfXIXbCgbwVEIcHC31Y5FqO
+	 xqRGgsuCsUEMlh1ilPN+kf3TWrecyYK0LwD6JPL0AVlkDJPS2xvB2h5P3WFFRym2ycGNp
+	 LktO3xJ2H/C1IEdOsYPIsK9YynQzpNhsOBzYGwdpYuzQMXpM8OJfyodE9qw25Y7T+Y9aY
+	 TPtRY7WHSzqxL1ceUuQFUxTKHrU4LL+4avIHo1arQMVFHFXi8UclTBwLmiVFlDNJYtQHj
+	 pZT4Yx1RuFc4zlBznbQcelwy65iegBIdVMkitS29PJxv5K+MPR8LeTOanFYZmjEyyXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgfcj3kJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLYX19Po;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F32606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE992606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgfcj3kJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465B11F00936;
-	Tue, 15 Dec 2026 15:23:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLYX19Po
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264081F00936;
+	Tue, 15 Dec 2026 15:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348225;
-	bh=a+lJrVyMYQh2AF7Dw0H3KTjoGn1Y6b8Y5DzlWExc8nk=;
+	s=korg; t=1797348228;
+	bh=/qoeiCs7yt3ohFhzQvVKAD26gRWloxxPHgDds4G03uM=;
 	h=Subject:To:Cc:From:Date;
-	b=fgfcj3kJ8I0NMu/5hLSJpqKmkrkdPx/Wka0GE8Sou0IMOP+LQNr+hSloRokHj/zCU
-	 /krq8YwcLnvOT2JEaZYZ8kRA+phWrleUqyX+23u8Ndq2eIC3WojT8ISEoh1yFtrddJ
-	 B/AiN1yLgQvEBjVdNCWM+5cUBuGKlwbQMXRogaeg=
-Subject: FAILED: patch "[PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame" failed to apply to 6.6-stable tree
-To: priyankamani2100@gmail.com,gregkh@linuxfoundation.org,stable@kernel.org
+	b=KLYX19PoyGkWjYWZyXpK3MSulda777jDKtv+4infYyq4FMetxIKgutfnYmJEgdoCZ
+	 JrxwE/AC3OnSeu5djNIusFQWQ0jBxwJZ06NxhRBy//2M90U690vSg3xMvOgi3B72x7
+	 ua5QVJEZDVEwPRit8JnSvrhOnCEwZzJtFRAdAcD0=
+Subject: FAILED: patch "[PATCH] usb: gadget: m66592-udc: Free the IRQ before unmapping" failed to apply to 6.1-stable tree
+To: mhun512@gmail.com,ae878000@gmail.com,gregkh@linuxfoundation.org,qwe.aldo@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:13:32 +0100
-Message-ID: <2026121532-troubling-tipping-cb7c@gregkh>
+Date: Tue, 15 Dec 2026 16:16:17 +0100
+Message-ID: <2026121517-reliance-synapse-401c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 8709574b038995b47a473dd4073ee62baf02f87c
+git cherry-pick -x 81fbc49e54cd8a8d10677878cc98a76d44797ea8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-troubling-tipping-cb7c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-reliance-synapse-401c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,77 +79,60 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 8709574b038995b47a473dd4073ee62baf02f87c Mon Sep 17 00:00:00 2001
-From: Priyanka Mani <priyankamani2100@gmail.com>
-Date: Tue, 3 Nov 2026 06:29:25 +0000
-Subject: [PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame
- removal
+From 81fbc49e54cd8a8d10677878cc98a76d44797ea8 Mon Sep 17 00:00:00 2001
+From: Myeonghun Pak <mhun512@gmail.com>
+Date: Fri, 2 Oct 2026 23:49:08 -0400
+Subject: [PATCH] usb: gadget: m66592-udc: Free the IRQ before unmapping
+ registers
 
-uvcg_frame_dw_frame_interval_store() allocates the frame interval array
-and stores it in uvcg_frame::dw_frame_interval. The array is only freed
-when it is replaced by a later write to the dwFrameInterval attribute.
+m66592_remove() unmaps the controller registers before removing its shared
+IRQ handler. Another device on the same IRQ can invoke m66592_irq() in
+that interval, and the handler reads and writes registers even when the
+controller has no enabled interrupt pending. CONFIG_DEBUG_SHIRQ can also
+invoke the handler from free_irq() after the mapping has gone away.
 
-Frame items use the generic uvcg_config_item_release(), which frees the
-frame itself but not the interval array, so the array is leaked every
-time a frame directory is removed after dwFrameInterval was written.
-This happens on every normal teardown of a configfs UVC gadget, and
-kmemleak reports it as:
+Shut down the sampling timer and mask the controller interrupt sources
+before unregistering the gadget. The timer can enable interrupts and
+invoke the gadget driver's disconnect callback, while gadget teardown
+clears the driver pointer and disables the controller's internal clocks.
+Then free the IRQ before unmapping the registers so the handler finishes
+while its MMIO mapping and private data are still valid.
 
-  unreferenced object 0xffff8881027f5040 (size 8):
-    comm "uvc-frame-inter", pid 281, jiffies 4294827366
-    hex dump (first 8 bytes):
-      15 16 05 00 00 00 00 00                          ........
-    backtrace (crc 60980708):
-      __kmalloc_noprof+0x4ca/0x7a0
-      uvcg_frame_dw_frame_interval_store+0x299/0x440 [usb_f_uvc]
-      configfs_write_iter+0x2ac/0x490
-      vfs_write+0x60f/0x1100
-      ksys_write+0xf9/0x1d0
-      do_syscall_64+0xfa/0x5e0
+This issue was identified during our ongoing static-analysis research
+while reviewing kernel code.
 
-Give frames their own release callback that frees the interval array
-together with the frame.
-
-The leak was found with kmemleak while exercising configfs gadget
-functions in a VM.
-
-Fixes: 46919a23ee87 ("usb: gadget: uvc: configfs support in uvc function")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
-Link: https://patch.msgid.link/7f7db2bcb2c5d248cf72a270bd18afc71cf01559.1793687064.git.priyankamani2100@gmail.com
+Fixes: 4cf2503c6801 ("USB: m66592-udc: peripheral controller driver for M66592")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20261003034908.619696-1-mhun512@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
-index 88d78edec4b2..a8717c95e5ed 100644
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -2143,14 +2143,26 @@ static struct configfs_attribute *uvcg_frame_attrs2[] = {
- 	NULL,
- };
+diff --git a/drivers/usb/gadget/udc/m66592-udc.c b/drivers/usb/gadget/udc/m66592-udc.c
+index d77c11c4eb38..773cd00fbf1d 100644
+--- a/drivers/usb/gadget/udc/m66592-udc.c
++++ b/drivers/usb/gadget/udc/m66592-udc.c
+@@ -1515,12 +1515,16 @@ static const struct usb_gadget_ops m66592_gadget_ops = {
+ static void m66592_remove(struct platform_device *pdev)
+ {
+ 	struct m66592		*m66592 = platform_get_drvdata(pdev);
+-
+-	usb_del_gadget_udc(&m66592->gadget);
++	unsigned long flags;
  
-+static void uvcg_frame_release(struct config_item *item)
-+{
-+	struct uvcg_frame *frm = to_uvcg_frame(item);
+ 	timer_shutdown_sync(&m66592->timer);
+-	iounmap(m66592->reg);
++	spin_lock_irqsave(&m66592->lock, flags);
++	m66592_write(m66592, 0, M66592_INTENB0);
++	spin_unlock_irqrestore(&m66592->lock, flags);
 +
-+	kfree(frm->dw_frame_interval);
-+	kfree(frm);
-+}
-+
-+static const struct configfs_item_operations uvcg_frame_item_ops = {
-+	.release	= uvcg_frame_release,
-+};
-+
- static const struct config_item_type uvcg_frame_type1 = {
--	.ct_item_ops	= &uvcg_config_item_ops,
-+	.ct_item_ops	= &uvcg_frame_item_ops,
- 	.ct_attrs	= uvcg_frame_attrs1,
- 	.ct_owner	= THIS_MODULE,
- };
- 
- static const struct config_item_type uvcg_frame_type2 = {
--	.ct_item_ops    = &uvcg_config_item_ops,
-+	.ct_item_ops    = &uvcg_frame_item_ops,
- 	.ct_attrs       = uvcg_frame_attrs2,
- 	.ct_owner       = THIS_MODULE,
- };
++	usb_del_gadget_udc(&m66592->gadget);
+ 	free_irq(platform_get_irq(pdev, 0), m66592);
++	iounmap(m66592->reg);
+ 	m66592_free_request(&m66592->ep[0].ep, m66592->ep0_req);
+ 	if (m66592->pdata->on_chip) {
+ 		clk_disable(m66592->clk);
 
