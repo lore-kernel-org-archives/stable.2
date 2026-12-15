@@ -1,48 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349676;
-	b=DdvwoRFz1UoDD7E6EiZDgI2nne+9UlSrsDu/DTLPLmSygu+Eh7yhSewBGhE+AcdOYgY1
-	 I22rQ3NOmCKpp4bXFB0VhBBFNX0Iw1rzyhEO3sumlML4NLsXXWuSf6whJAzc9debfVUOo
-	 RtO9/Cd7BkMdcAYnBns1xHyR2pzbPbgFKFjKrBlEjbq2GrIa7ecbMzgWcIko6X+kRWPXW
-	 VT/AyORluQI3ocOfNR0+kkE7l8DDlgsLGMUjw8mtUrtIEx44g9/bv/BtbTSK/uCQn0xxq
-	 jryfY9i2oloXbeBKlH39ZtNTbks6/bBwI+LR56ZYkqNbZNTRvEYXqpWDlRjFtqdAzwg==
+	t=1797349787;
+	b=Zxwe+Qb3TK8UtIKUBRuNgbaBQRGvrk4yawhnvTTUtrDvf47vVeyuCY3qEFxRE31XZEtg
+	 ZwabOnTUHi1BXSt5Oj4FPVfbG7G4JdX5c/PLdtGDbA9MiUCKTFUcBRr6UnymZSFPi8QF5
+	 PaPt6VfgsFU6egCXk91jStWj1JvKmVwlj1zw5iFJuSrmsCMrNKiXnkcAiuC0cZgfcgVOS
+	 hQQY7AIR13nqBFLD7QIrUT6+RtaN5qpm41r8SKFjdvaiQwIPi6PRWeHZYiTNfRhbPfWaR
+	 0flEcyT5oJdbugnDX/ETWYyxFT/t/Sq+UoYPBoWzL8sxzJvvogyNR56GrAmpBtO3lPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349676;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k/yNeX8uOLdDJ0AAQ4U5SAhw3heK2gxLVohWrYgVCPw=;
-	b=5WJqpf0qcVbxJB4i+8SQDBN/PAK3VSxgekwCjaK8n/m1MiXs8d8vpKjuyQwqia4VC8Uy
-	 9cmqt+t2OUPkRxk5Dg0QzGEXToXPLMtlJJV9U9tcMxy5bYBNBmO7aDz2t10WO/GY2PFNq
-	 lWSlIY69VIsG+vxR5gkwY7wBqx2BOn2t9Xuf7O9h/2FRFbpsja8oPNfTb14MJYN8TmXAP
-	 SfRvfzqxMdqg0jZu/v/K8YHpt5rljKDrriiwSeEsd0eXmNvvI4dV8eAxJPJwWVaDEClFS
-	 PnQBCf8/thLrudhZuDYYrGLYXR8BwWbOXlDFKLOPT4iqutSwQLlSVQdbAECSqVDPOTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349787;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=uPijDS6nRwnnnAwRrsvfoofZF/BCckZziBn5MU1GOq8=;
+	b=ZPxWhX4XL5xMHUPlTJgTiVjRVGvLBOHNgHJJUhdhhJVi5mfZOchmZw+bnJ4JaRZHw4G0
+	 MbC9T5wMU7Zxj5PTt9+tFYzQa+36vqxcl5CYbLchTUxNOiEgVaNIXIcbMl8irqejcHEx5
+	 MCWmkJjba0YdWYO/0yCPU/++vMPyPa3fiJtvwykaCcDHYUmt8/4rDMcIpW178eCJ00ZKI
+	 7scO5c8JezSfa+JY/fJ4RZbKv1YZOdEeqmh06qhcNmYa8XFzUQ+z2Gc8BKz1I0LkK02X1
+	 AE9/n7aunl60nH7aTH3h8AP2gjBuvFtBzb0idiN3jRZU0x/lT4Kkje3U5Knfluxp60Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfIYbePj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Mv5zk52w;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A892606A31D;
-	Tue, 15 Dec 2026 15:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59191606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59191606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfIYbePj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4DA1F01564;
-	Tue, 15 Dec 2026 15:47:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349675;
-	bh=k/yNeX8uOLdDJ0AAQ4U5SAhw3heK2gxLVohWrYgVCPw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PfIYbePjHKoObTIwhgqI9Pf4hZLeIvdUBcAIml/jywAF3CKBhKOx/lbfGedJGql9n
-	 e19bkhLe1PKiVT14I2XUam04wv62+d8dYSEsVxRwWGFOM9h0+V8j4dHEEcL9tPQrek
-	 RYIgD1YLW4bMBTRsBKY06VC2QRQDQQOm6v0bZ8br0xPCXYJWyTN6XyvUwbC8yUA09K
-	 0VwXUMCb3/l/HFaf5cmx09QgPIljokxt31p0hHIuIgh0OVuxbqzuZi3ukYcpBB2aS0
-	 /QFu4xLFH9oV4RXrqmDiVWWy34PsgKROFRm5m+DSOTWlXEERrDZA2dgqn6+2v0HWUo
-	 3MhHEGXuyeaZg==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 15:47:35 +0000
-Subject: [PATCH 1/4] mm/mlock: cap mlock_count at 1 for batched mlocks
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Mv5zk52w
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id dT5vxzowByb4YdUmhxpuaE; Tue, 15 Dec 2026 15:49:47 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dUmfxHf4OuGcDdUmgx4knD; Tue, 15 Dec 2026 15:49:46 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b21619a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=IAbwdOy6q2nBloo-ougA:9 a=CjuIK1q_8ugA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=uPijDS6nRwnnnAwRrsvfoofZF/BCckZziBn5MU1GOq8=; b=Mv5zk52wjdkwmbaHWfGTPfARXW
+	Bpr3fzYZT7xrx/wfloqgSh/3YjwGAobu0p0mdYu3vOL2MIxMA1iHO2OWqrGy8dybrvpXFUKGEvypE
+	4+EYyiZtfhNrN9SSm9/2kcNQQxklI3LdrUEB1DQbLTUdyc0qsgf3aYTktgauhJCnI3kRPAi/X83+V
+	YapUKuVXJmYqsZB2rD94E6RR4rFRl8eGYhUXbPX7KBqwx1qjrrBe32G+8pe642qZOiXzZzY4OQ7w5
+	yrnpgKgl167Ltcr6FG5ugKyEg4vdNOJA0ATvm0kaljdUTPOeM6jDw16JXt9dbaKYYpXtEfLlBjRws
+	iZA0c6Xw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59980 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdUme-00000000Qnn-3dSI;
+	Tue, 15 Dec 2026 21:19:44 +0530
+Date: Tue, 15 Dec 2026 07:49:43 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Minase Ray <nemu1.2500.o.o@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (max6639) Fix NULL pointer dereference in
+ suspend/resume
+Message-ID: <c42f1b42-efec-44cb-bd39-fb2b7f4264b2@roeck-us.net>
+References: <20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,189 +82,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-some-more-ai-fixes-v1-1-e6449ef993cc@kernel.org>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
-In-Reply-To: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, 
- =?utf-8?q?J=C3=A9r=C3=B4me_Glisse?= <jglisse@redhat.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5951; i=ljs@kernel.org;
- h=from:subject:message-id; bh=+jMjDCNMgZuIFwDRzbQuxKPGg8i2pu9X2kg8o4GMPyc=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVE2W2T7q8KftTlKVE0QztoE+eE/5c0+7O22AYrLFve
- rZ7VcTKjhIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEzkeiYjw4tEhw89S6bFGi7z
- ZizyU/47dWqG/IqQBw+8q4NsD7Auz2f4XlvgUnNu4rbHvddrp/BFBec7aImrdnMtusHc+FOoI44
- XAA==
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdUme-00000000Qnn-3dSI
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:59980
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 14
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNGM8jRMamxLpTGNVLsD9vM7tXQuICIAiIrO6g+3O+caSPAskfA2pFCWbCbBnFI1OxtMDlyad4+6j/GriXmYw9SSC2aF7e9os7rkKnyJa8c11/SDdQ4q
+ dcWqayVBpu3xDmkoK5Nq+xt7K56W9CQ6CkYkwDu7CXdk7pmxJw4KM8lrqG4rVwc0UeN/Tq9zc824ZVr6nU7/FtS/etpNU2RYlmUO8hg9TlQ7D/UukKPUWr1z
 
-mlock_folio() and munlock_folio() batch per-CPU, and nothing orders the
-batches of two CPUs, so a batched mlock can run after the munlock which
-pairs with it:
+On Tue, Dec 15, 2026 at 09:48:06PM +0900, Minase Ray wrote:
+> From: Minase Ray <nemu1.2500.o.o@gmail.com>
+> 
+> The suspend and resume callbacks get their data from the driver data of
+> the I2C client, but the driver never sets it. Registering the hwmon
+> device only sets the driver data of the hwmon class device. Both
+> callbacks therefore dereference a NULL pointer.
+> 
+> Set the client data in probe.
+> 
+> Found by code inspection with the help of Claude Code, which also
+> drafted the fix and this message.
+> The Sashiko AI review had reported the same problem before.
+> 
+> Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
+> Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-    CPU 0                          CPU 1
-    =====                          =====
-    fault in a locked VMA
-      mlock_folio()                /* queued */
-                                   zap the pte
-                                     munlock_folio()
-                                   mlock_folio_batch()
-                                     __munlock_folio()
-                                       clear PG_mlocked
-                                   fault again
-                                     mlock_folio()
-                                   mlock_folio_batch()
-                                     __mlock_folio()
-                                       mlock_count = 1
-    mlock_folio_batch()
-      __mlock_folio()
-        mlock_count++              /* 2, for one mapping */
+Applied.
 
-The last munlock then leaves the folio mlocked and unevictable until it
-is freed.
-
-Don't let a batched mlock add to a non-zero mlock_count. So that further
-mappings are still counted, mlock an already unevictable folio directly
-rather than batching it, as well as any folio whose batch would be
-drained immediately anyway.
-
-Fixes: 2fbb0c10d1e8 ("mm/munlock: mlock_page() munlock_page() batch by pagevec")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- Documentation/mm/unevictable-lru.rst |  5 ++--
- mm/mlock.c                           | 53 ++++++++++++++++++++++++++----------
- 2 files changed, 41 insertions(+), 17 deletions(-)
-
-diff --git a/Documentation/mm/unevictable-lru.rst b/Documentation/mm/unevictable-lru.rst
-index 8d11fe6a0854..816bffd0bb17 100644
---- a/Documentation/mm/unevictable-lru.rst
-+++ b/Documentation/mm/unevictable-lru.rst
-@@ -321,8 +321,9 @@ mlock_folio() sets PG_mlocked immediately, then places the page on the CPU's
- mlock folio batch, to batch up the rest of the work to be done under lru_lock by
- __mlock_folio().  __mlock_folio() sets PG_unevictable, initializes mlock_count
- and moves the page to unevictable state ("the unevictable LRU", but with
--mlock_count in place of LRU threading).  Or if the page was already PG_lru
--and PG_unevictable and PG_mlocked, it simply increments the mlock_count.
-+mlock_count in place of LRU threading).  If the page was already PG_unevictable,
-+mlock_folio() skips the batch and increments mlock_count directly; a batched
-+mlock which finds it so only raises an mlock_count of 0 to 1.
- 
- But in practice that may not work ideally: the page may not yet be on an LRU, or
- it may have been temporarily isolated from LRU.  In such cases the mlock_count
-diff --git a/mm/mlock.c b/mm/mlock.c
-index 1c70a7829394..819ba0466b57 100644
---- a/mm/mlock.c
-+++ b/mm/mlock.c
-@@ -58,7 +58,8 @@ EXPORT_SYMBOL(can_do_mlock);
-  * indicate the unevictable state.
-  */
- 
--static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec)
-+static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec,
-+				    bool batched)
- {
- 	/* There is nothing more we can do while it's off LRU */
- 	if (!folio_test_clear_lru(folio))
-@@ -83,18 +84,26 @@ static struct lruvec *__mlock_folio(struct folio *folio, struct lruvec *lruvec)
- 		goto out;
- 	}
- 
--	if (folio_test_unevictable(folio)) {
--		if (folio_test_mlocked(folio))
-+	if (!folio_test_unevictable(folio)) {
-+		lruvec_del_folio(lruvec, folio);
-+		folio_clear_active(folio);
-+		folio_set_unevictable(folio);
-+		folio->mlock_count = !!folio_test_mlocked(folio);
-+		lruvec_add_folio(lruvec, folio);
-+		__count_vm_events(UNEVICTABLE_PGCULLED, folio_nr_pages(folio));
-+	} else if (folio_test_mlocked(folio)) {
-+		/*
-+		 * It is always safe to raise an mlock_count of 0 to 1.
-+		 *
-+		 * Otherwise a batched mlock may run after its own munlock, so
-+		 * undercount rather than double-count.
-+		 */
-+		if (!folio->mlock_count)
-+			folio->mlock_count = 1;
-+		else if (!batched)
- 			folio->mlock_count++;
--		goto out;
- 	}
- 
--	lruvec_del_folio(lruvec, folio);
--	folio_clear_active(folio);
--	folio_set_unevictable(folio);
--	folio->mlock_count = !!folio_test_mlocked(folio);
--	lruvec_add_folio(lruvec, folio);
--	__count_vm_events(UNEVICTABLE_PGCULLED, folio_nr_pages(folio));
- out:
- 	folio_set_lru(folio);
- 	return lruvec;
-@@ -197,7 +206,7 @@ static void mlock_folio_batch(struct folio_batch *fbatch)
- 		fbatch->folios[i] = folio;
- 
- 		if (mlock & LRU_FOLIO)
--			lruvec = __mlock_folio(folio, lruvec);
-+			lruvec = __mlock_folio(folio, lruvec, true);
- 		else if (mlock & NEW_FOLIO)
- 			lruvec = __mlock_new_folio(folio, lruvec);
- 		else
-@@ -235,6 +244,14 @@ bool need_mlock_drain(int cpu)
- 	return folio_batch_count(&per_cpu(mlock_fbatch.fbatch, cpu));
- }
- 
-+/* Can this mlock wait in the per-CPU batch? */
-+static bool mlock_may_batch(struct folio *folio)
-+{
-+	/* If unevictable, mlock_count is maintained so update it directly. */
-+	return !folio_test_unevictable(folio) &&
-+	       folio_may_be_lru_cached(folio) && !lru_cache_disabled();
-+}
-+
- /**
-  * mlock_folio - mlock a folio already on (or temporarily off) LRU
-  * @folio: folio to be mlocked.
-@@ -253,10 +270,16 @@ void mlock_folio(struct folio *folio)
- 		__count_vm_events(UNEVICTABLE_PGMLOCKED, nr_pages);
- 	}
- 
--	folio_get(folio);
--	if (!folio_batch_add(fbatch, mlock_lru(folio)) ||
--	    !folio_may_be_lru_cached(folio) || lru_cache_disabled())
--		mlock_folio_batch(fbatch);
-+	if (mlock_may_batch(folio)) {
-+		folio_get(folio);
-+		if (!folio_batch_add(fbatch, mlock_lru(folio)))
-+			mlock_folio_batch(fbatch);
-+	} else {
-+		struct lruvec *lruvec = __mlock_folio(folio, NULL, false);
-+
-+		if (lruvec)
-+			lruvec_unlock_irq(lruvec);
-+	}
- 	local_unlock(&mlock_fbatch.lock);
- }
- 
-
--- 
-2.56.1
-
+Thanks,
+Guenter
