@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340890;
-	b=XTAOmCQ+cIJpdlX5tpt+G/qgnjAL9UohEEITZs+1UF4VdZO+ec3ZUey/IwfxtNiZnYL7
-	 5FgYXyhAA9G/RNWKaxDn8TDXBzZYNVS+l2h2QQaBjunMMnQ4GZ9rRxamx4C+SNtUD+2MP
-	 6NArjXEN5/amB/+eY0SeZ7L1x9w/jSwmec5RYH5N9hux3mIPcCWaO8om3NVamHwICMJhg
-	 /nfmfecYj3Eo4OvnOAqmLcgU15GJu/ifYrvpCxd71w9Rw0gXo5bkPUcSisCi4M5YTtIPL
-	 VO2O52c0i2jZ0LxgQTksJo5SzvXnIh3/19M+ZUs3kBUjCXHVH3mWZBt+bBEO5l/+taQ==
+	t=1797340893;
+	b=l37yDK85nK2sPb8Czzb/RvingdAky9FIwVNCMvE9VQwXsEa3zmyacwOvKG2sWHF1S3uc
+	 Dntvg1FXriRK1miigFFdlhW6Y0/IiKHvfU0JsWB4oqETacYHLIBenrTEow0XPkkOeWjI8
+	 Fq0a85xFBCvonH7rHogin/xOPIksvGozdbLOAg80y+pQhVsuQ0kxR2LwLVVfAItyGnOO6
+	 uHYc1xR8WWcSxv9M+qzP+2NrEbC0wDY9i3hgOM37XGWbUKw3dWrxB3M5Mx8tlUEls9xow
+	 xvaVOofc0h+NrkxhddzEzHx8jLD7DVidef5xY9piGAXpkrEH4i4kCVZU10l3XaOuzsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340893;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gqtk12dch1JqhP/MmS3mRtlvonwA8yK0XC9A0YCc1dI=;
-	b=W8BWxMy7gVOJ3U8iu747ivOp5O+9d4RlKJThbulE6oWxXNVPmekzJps+ewmt5XpIUS3c
-	 czsIUEFvD/MlAloLqGhavGh/3t9f9es/UbPaHnma1CRcqKjVc36t+BhLvOKGoTHYRwPFP
-	 7SilNpixTytx8BS/ktIEKiDZ3Z9yUgcsvJVp8Q4U2cp8LRjbDpdspVKQ3e/RF0ccPJQgA
-	 eM6lc89TR313JgmZFx/MqqDW2a4UEKrnf0IUcDM6ZNEoxI2Lr8EmoDiKAiLOKBPqLMqfd
-	 /bk9txaMnGZBp2l2szigdmoyRp+8Ucn2RWiU1JtfgAZ4WSi49lPS49H/hdCNUeTfaAA==
+	bh=+DrVsd9FX1Hs07dAmXdqdVDkGPWkLSgANklzZGvdmyk=;
+	b=ANyPdbValTS7qPpuIGZ0RLJQP+u9sfRKHG2wu3eVTTT+sZ0W1MXAUFQcfqrCmTOuAX/V
+	 cRWrmcqqloMVy1RrhwgDWN+VprByIUvTqFafrzfnjni8IcFJ1Z7TmV5MxGTccaHIDv4l1
+	 UyDU9PNkxw0kLjWbhFbSsjN5wq1xOw6/D6qM2ofdGwizvEJ+5Yl1ZLGyKPBhYeca0z9Ws
+	 nDmpmVG50Cnq4yDGn0wqVgU50lRzH+N722ogkIiClvAwfP9qQOVAm0VPObayIQt0lYhbp
+	 m6dzFvKFxIqS3XoQN+xqpauHRFQqzbqSdXIQJKN65P4ioaT0pBsCPcFAyIe7EWPrXHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEMEWkba;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fl8n07Gg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E486606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2B8606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEMEWkba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B1D1F00936;
-	Tue, 15 Dec 2026 13:21:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fl8n07Gg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D00D1F00936;
+	Tue, 15 Dec 2026 13:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340889;
-	bh=gqtk12dch1JqhP/MmS3mRtlvonwA8yK0XC9A0YCc1dI=;
+	s=korg; t=1797340892;
+	bh=+DrVsd9FX1Hs07dAmXdqdVDkGPWkLSgANklzZGvdmyk=;
 	h=Subject:To:Cc:From:Date;
-	b=OEMEWkbaTb7hgjDjIYcJp1mB/w8MODtdmzGaIVLCBgFwORG+QY0BHoEk2P1kfyZGc
-	 AGXEPT2Dyx5UlEvJrzWkRevSf0oyUirl1NbcH4TSqguS6yWhqzC+4Udu1zuhvLbc8q
-	 dHEm4MaMyKrkV3kzlUlzpQPCK8dHg6vAsKpELkH8=
-Subject: FAILED: patch "[PATCH] ALSA: ua101: clamp playback packet sizes instead of rejecting" failed to apply to 6.12-stable tree
+	b=Fl8n07GgM+Jo+hmMRJJGtmZ9TJzw8GCKCEEzQyaIlMK/Hp/H5FSprlg2Q+V7pKv4D
+	 826cnfE7fHfAFf2/FUfv5bk0aTwdUm81Da6q8K7FFasUIDqG6aeOcycAhMZM8hVEsY
+	 XfmV/jhmenmyDw7uox1FEaVDotB6jmIhyEHotcxs=
+Subject: FAILED: patch "[PATCH] ALSA: ua101: clamp playback packet sizes instead of rejecting" failed to apply to 6.1-stable tree
 To: suto@geek-masa.com,londongrad@gmail.com,tiwai@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:13:42 +0100
-Message-ID: <2026121542-erased-chevy-9ff1@gregkh>
+Date: Tue, 15 Dec 2026 14:13:43 +0100
+Message-ID: <2026121543-arming-fascism-d425@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 322021fca80d71464fc49df9d46227383fd55845
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-erased-chevy-9ff1@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121543-arming-fascism-d425@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
