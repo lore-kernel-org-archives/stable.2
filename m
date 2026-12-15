@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.158.144.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362627;
-	b=crWxjZ9Abyenm24M9KpV4FstDSRpIsAX0CwdldPBsmy4eAlb3gDLfZCjLxO9UHa1+CEy
-	 qUFfIy1T3RCS4KSwNyXoVNXy7NRHvL+fHi223p/9dn7Y1yi3cGCmY7b/y2oOc/AuIHVCu
-	 zh5VgOBvpeqjxYoxO5X8tMr0oCice8a33hRUb5JCDrTx5tawRy242+LBfuHAGpmHvLnl/
-	 xyAangED7zKFank6UsoZqYwvqr3zE2b70XgKKWfzOb0R0NofI+Rptbh0eAvrTWBi0YlFp
-	 bYFXqpLeu7MrfQEdxwDc2108hME5vNiipEBIq/RplHTLT3h4g7oPPNxBUAR49WEQtaQ==
+	t=1797362728;
+	b=vXZuWej8wkmPvtvEFCQ5Ge0vPPNkEnxhhsxzzSiHcEczjY4du58fKU9dEAdUyA5lWL1J
+	 57uhxWva3XOWEBL9Sf/JKI9+7Z7jwLlE7ots0YSMTpIhVZ1xvqi+XJ/3GW8QeBAiyLgE+
+	 akuRB4u46VPHaMjqjRtgf+/oOiT9EFh/ZPMEiFfdkwVxXJ/2JlxTLfs/z5VXk7qwgJjCe
+	 PGCH8vGhtGOueU6N/Ez75LTZWYEEs8I4GG6L6DZU3KXRnctH/ljfVuAteP+qHffR5VGdI
+	 eLnBwhVc3p0D2XU2ng4zLaCMc0jKM+bwmUMuez6YVIsjk5SfY97mfzeDGFDYgwQZH2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362627;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Virus-Scanned:X-Virus-Status;
-	bh=JzTlzXXZ5sEvCpBaL7GeH6qToE5dI8HKaUtsGHClVO0=;
-	b=lMvtlR7EoTQJ2tT05Ad0ya0Ny7ASsEq78AlJHrLeHUwFrg8U5iv9q+oViiinEoA5DCI6
-	 hScw1Ubn7MjSldhVeMJyhLdbZ0o+G1cH2jTb82EUDhr3jCMbWGwMI9XYHSgURHVA/nV/h
-	 4zIY/SHyHSAWkK/S2WJT4bgcLTt50pgM3UwjutypuDUJQTx5jh02dWGtPQX3tJOpO8Ipo
-	 L9GoQ9UKb8qVFqtwYkQWbRCvXD7rVNM5rQO2TvhjXTIWKCYRD/3+6FgPwTWl7F384y9QP
-	 Da5zC0P3qpAjyGrxdbX0zFX1KTY6qf9WpvGdMhxzW/X4hnKRPhfN8KKFA7jDy2PcHvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362728;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
+	b=d1JeEVc/+6TsjotkmZgR1w4Cfasd+M6ZJoUrIiWw2WB7stR0V4Yr4+Bz9HVAmdaRgl7z
+	 2EiVW0ootyNN1YIX1J7A3sd2QBuCwX1fBdbwlnA1SVIrX50W5tWpPLvsZ8VQjxmOEL1i0
+	 qb3OE9k6JRhsNtZNbYVKvsTQ5kfR0EC8zLH+i5kywYsMQsjdYl32FlRqmiZ1MwwABr/X0
+	 c05RVKsUGST8IDONdQFvEogXHbrTH34TZGXo5fDlCXaPnuDYCHqzKwWtAF84B58Cixo+T
+	 MfcKs3lAAjz7CnemmOVMSOuH4lqPkbEW/kGw9AEvl86Q6xVR0CyyLvdjtTS1ZOipZMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=begault.net;
-	spf=pass smtp.mailfrom=begault.net;
-	dkim=pass header.d=begault.net header.i=@begault.net header.a=rsa-sha256 header.s=amsx header.b=JSfPe9Jk;
-	arc=none smtp.remote-ip=51.158.144.192
-Received: from amsx.begault.net (amsx.begault.net [51.158.144.192])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38EEA606A322;
-	Tue, 15 Dec 2026 19:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38EEA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=begault.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=begault.net
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFCD606A32D;
+	Tue, 15 Dec 2026 19:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=begault.net header.i=@begault.net header.a=rsa-sha256 header.s=amsx header.b=JSfPe9Jk
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=begault.net; s=amsx;
-	t=1797362619; bh=g8UzGnAqd9irlANNr4HbNfcuxVY1EBjEJLIL2CaFrmM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=JSfPe9JkVuUtcWv7tCN8UDcC3I4U5ARR25GEJ91sfskKgTD4r8Y+NdLr3lnWQyYw7
-	 pf/iwc9ZMIEV4K0TfwUFjpX1IjqcsPEPmj0Tr3fdFjhAAm5R6D3CAF819ni8lNEYZL
-	 T90SFciLqqcLXzWChz/ka8u/KZzgowNvKIL+WKzMT0p8CoczWsrAgF1bIWE/pLWA5w
-	 EXLEEiKAeloOtaZ49xMNNEgUxc53v/R/dLm/lSQkrJ7P+IXxQUt2a2DSG0kLAxNoxL
-	 kslRhh6IiN32Izt8MfpJVr31MMx4tB4JFLJsBcRSPix/eyJkZgN6lynxMPHWSmaTfh
-	 lARGCgb5sa4IQ==
-Received: from masterng.begault.net (unknown [IPv6:2a01:e0a:1011:7970::2])
-	by amsx.begault.net (Postfix) with ESMTPS id 1B11676CDE;
-	Tue, 15 Dec 2026 20:23:39 +0100 (CET)
-Received: from [IPV6:2a01:e0a:1011:7971:726d:4cae:67b2:2898] (unknown [IPv6:2a01:e0a:1011:7971:726d:4cae:67b2:2898])
-	by masterng.begault.net (Postfix) with ESMTPSA id DBC13116AB9D;
-	Tue, 15 Dec 2026 20:23:37 +0100 (CET)
-Message-ID: <cca2b4cf-0ceb-41e1-8f5f-844707584ddf@begault.net>
-Date: Tue, 15 Dec 2026 20:23:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A251F00936;
+	Tue, 15 Dec 2026 19:25:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797362728;
+	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HYGNO1EzUxWQ6Mni/JRfA25eCWbQaPzxc45opAEP3IoFdOYgOoieC8mLQDZMkGiGf
+	 XKvp1DqVF0htlDClbrgcD6UDhY2KmKpuf1uNkI4pqITVNmVt5/1OS7unJYL6HuNLHp
+	 Bl9rI1RT64FIgCWipxWRxnwd4O15j2KnyKJ0yeDj46S3TRNGVQ7KGUiGNQYph3c3N1
+	 ESxBVawB3vY8ZICGVuBJT+Y6SOmLikaR9OJrUhL7vbaLIt09xeCMJCfmws4LXLvVb2
+	 bSFZz/G6yyiBsRHMOcjFoyn6B3AzK1V0Fi9BzOHp2TWFFfk8LsxQgjd5opsM+aDrU+
+	 q53Xj6nwMteCA==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ziheng Wei <zihengw03@163.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261214132900.228033-1-zihengw03@163.com>
+References: <20261214132900.228033-1-zihengw03@163.com>
+Subject: Re: [PATCH] ASoC: codecs: pm4125: use request_threaded_irq() for
+ watchdog IRQs
+Message-Id: <179733549735.5619.2665132865889196692.b4-ty@b4>
+Date: Tue, 15 Dec 2026 11:51:37 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,66 +61,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] Bluetooth: btusb: Fix broken HFP over HCI data
- path for Intel controllers
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>,
- Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, regressions@lists.linux.dev,
- Kiran K <kiran.k@intel.com>,
- Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
- Marton Toth <marton@martontoth.dev>, Jens <kessmeier@t-online.de>,
- 1157570@bugs.debian.org, Salvatore Bonaccorso <carnil@debian.org>
-References: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
-Content-Language: en-US
-From: Luc Begault <luc@begault.net>
-In-Reply-To: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: clamav-milter 1.4.6 at masterng
-X-Virus-Status: Clean
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1148; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=PeTcXD9XoNEDQM7XZ44xGYkbZyFDa/iZRhKaG/zHlMo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVp6i4KZcY5W1NYv9vKsJydaFg18RlluWCbr+rpq4pF
+ eJq8DLuKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwET65BkZptQYXFAOsmX98tq8
+ 5NCO7lWzuVr7V/TEha9/bXHY+iJ/HiPDuthDcnXbvyq2Vd7waitlPpM5a1nx8kveor8nSV/OufG
+ CAQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Tested-by: Luc Bégault <luc@begault.net>
+On Mon, 14 Dec 2026 21:29:00 +0800, Ziheng Wei wrote:
+> ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
 
-Tested on 7.3.7 with Intel 8087:0a2b : HFP works
+Applied to
 
-Le 14/12/2026 à  04:59 , Zijun Hu a écrit :
-> This patch series fixes the regression that HFP over HCI data path is
-> broken for the Intel btusb controllers with the VID:PID below:
-> 
->    8087:0aa7
->    8087:0a2b
-> 
-> Fix by introducing HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE and applying
-> it to these Intel controllers.
-> 
-> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Only set the quirk for the reported Intel controllers (Luiz)
-> - Link to v1: https://patch.msgid.link/20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com
-> 
-> ---
-> Zijun Hu (2):
->        Bluetooth: hci_conn: Introduce HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE
->        Bluetooth: btusb: Fix broken HFP over HCI data path for Intel controllers
-> 
->   drivers/bluetooth/btusb_main.c |  8 +++++++-
->   include/net/bluetooth/hci.h    | 12 ++++++++++++
->   net/bluetooth/hci_conn.c       | 10 +++++++---
->   3 files changed, 26 insertions(+), 4 deletions(-)
-> ---
-> base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
-> change-id: 20261209-fix_hfp-d94dbcd06d81
-> 
-> Best regards,
-> --
-> Zijun Hu <zijun.hu@oss.qualcomm.com>
-> 
-> 
-Thanks a lot everyone.
-Luc.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+
+Thanks!
+
+[1/1] ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
+      https://git.kernel.org/broonie/sound/c/243a6b62524d
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
