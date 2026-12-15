@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356690;
-	b=qwH1WnfVg1Lm2uNBbjZTz8A32Mmyip4BdGkYqw9664RoMtQ1/c6bmeaLehFjPcO8BuMU
-	 01kNVch7TE5JH+/FcvqbsKNNUzv94q0ZodusxuI2hnStcRdFfUzZBRS9XSCMsv4A72M/p
-	 8NwTYYtmFflz6T6KRY1i1Isbcmb5nNCgrqeKsFjZti2eMTT7JbcroZxU+/jtdAzPabmc8
-	 88q90/ZtTmsFhO+Gxt4Tor0Op7db00tuPN/Rn8CWR7w40LZAkKw++0zgzl/7YPorPYYpF
-	 Ek70oDqdxdOdfCUgRsI+PZmE6K/dReVv9dgTYmX9H3vt80TjCn+PjzidCTy4ITHXcNw==
+	t=1797356914;
+	b=4sTCcwbw0TP2FO62Me8GtSjjwuMhSoOYjW17b/Nwo0DakNBICPI8KJDrdFxBY8FE0/Y/
+	 XtZ9pnjOEEnJ3eFXlz12VrZg9szVPCW9xYFTGZfP2UXCebVhWYbNL6K54LXtAfMsOyqiv
+	 lR6p2MUN7m3zocmqrV5DUG3V/TDacUUoxWZ7Xeo4JquqqZyzus/5IpOUylw9kCKfJvloI
+	 rdwZt1DX4MI1euP9JH46X5Pd3VLgU2qFX7eH5i9XESbJZsM28LYk5L3LWACJ+3UjLbqBH
+	 kR0CH7LamLJeVL5wJHmH9eXeiIjg7tAyZlEvAMdm5D/E8W3cHGHPhJxwZYzZscs34Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356914;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=fwg1xkl2rsKHwq0FGXp5xEc24jI4hMAbIS12Tsn9WWU=;
-	b=qpVctuUPx3UA98bZrDcYSzjgknSywI/pO9fka/7r+7qJHKfVHgycPYKbCDChRTTh53A9
-	 C/sUwQiFLsno53OuXR40BCMAa39RGyzix/alKk5n5nm9rZtqgIVqXENd1V3N05gLP60Kl
-	 I4Pa8g+MApE3AR+9YtignCsGIvtZtCD0Lok/M4J3hoKMXNxTlpx3f/oAy0WWcPC4IoGkV
-	 Dlwf0bBBAxmZglHkdnEna6eaaJHeidp1kq6f3Eu+g6BsM3KLQt2MYPi+FPtGScR3pieT6
-	 lgj3B96eXp8pGEzMXV+uU6BcygkZV9xSY6wC01Qzie606zIGESOKvLwEdvkE6qamurA==
+	bh=ck1223tSU5nnQS7PVP69H3Ah9dI2WXdM1SguZ78XgIw=;
+	b=XpDkKNM27GtA/XP9y2KfHa6RFXy7QTJIcH3xbpiHJmrZCyUWHMeDyBVL12Szm4VgPF+Q
+	 7JIOaBmv3YUX0a92bm9pXWQdy4HpB58qhbEhhEwOhF2HJIp1b0nTbB2PQsBlhY4aERqA9
+	 N4OeKXCOi5kzsLVwX9wWkBz8QXAvLU060e1yvKNyyswdI0R7/UNOKz9c0FoP0vqYL9QUz
+	 I6wnAoKU0hK5Lxbm8SWRLGRWbVD5mCEQ/b1vebEJCImwYsuWSuUHsT0FYkkcpcjpFpQs6
+	 fS2FqzAQKHBY1+JgKhHEg2rNAmGURIj9kQBCrC2hw15FviizMEicdT8N/Jzaci3BHFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvmR3V0p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpJaG0Vg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E818D606A31D;
-	Tue, 15 Dec 2026 17:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB2D606A321;
+	Tue, 15 Dec 2026 17:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvmR3V0p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568251F00936;
-	Tue, 15 Dec 2026 17:44:48 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpJaG0Vg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F8C1F00936;
+	Tue, 15 Dec 2026 17:48:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356689;
-	bh=fwg1xkl2rsKHwq0FGXp5xEc24jI4hMAbIS12Tsn9WWU=;
+	s=k20260515; t=1797356914;
+	bh=ck1223tSU5nnQS7PVP69H3Ah9dI2WXdM1SguZ78XgIw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dvmR3V0pX7H/WZuOU7hI3Z6yu9ZkPDXtzj2lUQQmcrDuue8O/XyfRmyxtvQQWugvh
-	 tFUp+RJGYuL4nSRYMb58EtJqgzucZXfDWYGVjjKDVLokY/Cuifr4ek7irSPIpjKvT9
-	 uwyI3wxe5ee2b6xESulOfPrLkm2w3+S8Ii67jHhUIksOyFIU1yQt4FmlkxgCB2eigV
-	 IuEV75fyjVYtCOB75xU/0vReKnA8mNtpcm9G24d3XnqrSCFQxfTaq3sMl7nVZI8NNQ
-	 JGVKE58wNa1qNuB50K9gn8nNXLsmbEl96mZIi/taMbvp/H7D6pOROJU2BEUl4QkrjT
-	 Mr1GHU079Mb+w==
+	b=mpJaG0VgomafJh8n4C/4whKzs/2Wld2lxXYmVDxWucRVj7fWj7Ys/C5nuX4qMBVf4
+	 7EGs6v2xNtcR2rgUmvnAP8NvPiQvtSspRcpESwe/TIQHs20wIxCwB4mRj1/0cEwBmg
+	 ID9tGQGhhF6toOuUnD2NBjHwp7Px98wMT9iSCkoNYc/E0eJ449XchRopUekVirx+R1
+	 nFVFPGdL2soYl5KNHmj3R1sK+WCOxxmQIqi2PEz3JmIOYt4i3of6LF30LMWloFdOYf
+	 ZqMGBpLIhs5QfXCwKM90rN9sVA3ELkAYai+So8WR7MMFdz4WT1FLokw1t2Ao5RRBUk
+	 Vl+3f3p6N3YBg==
 From: Lee Jones <lee@kernel.org>
-To: Thomas Richard <thomas.richard@bootlin.com>, Lee Jones <lee@kernel.org>, 
- Markus Haberlander <markus.haberlander@rosenberger.com>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ linux-leds@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-Subject: Re: (subset) [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
-Message-Id: <179735668657.9275.11528627491235270513.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:44:46 +0000
+In-Reply-To: <166FC529-0056-4D52-9A1E-F3ABA9E70561@stu.pku.edu.cn>
+References: <166FC529-0056-4D52-9A1E-F3ABA9E70561@stu.pku.edu.cn>
+Subject: Re: (subset) [PATCH] leds: lp55xx: set each->chip before
+ registering the LED
+Message-Id: <179735691113.10014.13146946751980261776.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:48:31 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,20 +64,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Wed, 02 Dec 2026 17:06:25 +0100, Markus Haberlander wrote:
-> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
-> the conga-SA7 SMARC module. Its board controller is of the same
-> generation and is accessed through the same I/O ports, so the existing
-> driver works with it once the board is matched.
-> 
-> Match the board vendor and name.
+On Tue, 08 Dec 2026 20:21:38 +0800, Yuanfu Xie wrote:
+> lp55xx_register_leds() registers each LED before it stores the chip
+> pointer in it: the loop calls lp55xx_init_led(each, chip, i) at
+> drivers/leds/leds-lp55xx-common.c:1070, and lp55xx_init_led() registers
+> the LED class device (devm_led_classdev_multicolor_register() at :521 or
+> devm_led_classdev_register() at :523), which publishes
+> /sys/class/leds/<name>/ with the led_current attribute before it returns
+> (drivers/leds/led-class.c:537).  The assignment each->chip = chip only
+> runs at drivers/leds/leds-lp55xx-common.c:1075 (master 292ac9b693fa).
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] mfd: cgbc-core: Add support for conga-PA7
-      https://git.kernel.org/lee/mfd/c/ffd0449ce1a1
+[1/1] leds: lp55xx: set each->chip before registering the LED
+      https://git.kernel.org/lee/leds/c/cdcb15625853
 
 --
 Lee Jones [李琼斯]
