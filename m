@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297912;
-	b=lKtZVOF+w3I+M4aUxIH3e2FXYUi1/1kkeBGHc5OTMp+n6TbbZR2NnT0TjCnmmt5w/ELC
-	 VNIeanBGIG/OsU+a2QgnIpKfwDRmw7kIalfSnwcHrcJQxqnWlAZhagrSaFIpoGXxP1WNC
-	 Ej5VU3h0IHIjM82nahPK3v8nEmgyWPCtV7K6SgzXuCEI08KB/6OVviuapVBJDWC7AVOth
-	 8Tx7ruksk8o/L4BWvrYfraV/oK3jOWw6yRUzWE1FxxKsLY67LULe8CcuGX6fcxTK0958o
-	 UMNkO4v1bxTuivO3/fe08TGILurqDTNpq+xNd2DJRPFMpNaqO7swlGHYtfmxG6noNTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297912;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5YJQZCLx3vVkRSPCDalFaTDVVS1NejbHNWpyQo90T7E=;
-	b=d219xGDRJQiRf9zsF8E38GvMW4QS7I99/Khi52cjK1w5AW4Sf2a3QUa5TkcnB/2GNqFf
-	 RplbnjZSgvgEuiu6egsZYyIFyOzTiBc2sxwSBdHiYkXW9FHi4nyBgK1jPVftUMMIqBVJf
-	 a+LWFzg6TP2dWcv2hGbrWBCv6LiqZi20j7TX19vaYH+hmyyEHOXpAvlUdlOIzmjna+a3E
-	 I5Ks0QDJHJCtee/EJPInaPIRuDPfF8Q73Yl5Mv4G9SounUl4Zzn78oOF32HzzNGEmnU7i
-	 jCl4zJkxFMgmSCfcEk+cEylbC+g7HSh3oNc/E2iheTcfiam8Zm3YNSiPJtbLZhc1T+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jV2yF1kW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797298478;
+	b=ytJ/KpgjZ5l+b6SFDpimmK04cEFaM6dTsNNd/TXryM5KmSWK3GIc3UDRYg6RlPk3agNs
+	 QZEp7lyeuUr+XB/IiVUcJmrkSPLLnTaiyjxuNqjn8b8l7nqmxaJ48cx+mSY1NELDzJ2xg
+	 xMHwNubCwI3P2ltrpIY9X049ziMNSTefxizrf/Fu2eg86n+Qpo23bduJuerrEH1HIJ08k
+	 gCojMPfrEohn9+EYCoDJaWGKZ06ty1WVOWZAJzaFdVkxDMAZDL3gLxggG7PpjVYxMFCJx
+	 xowVlLgJQPTf5zYt2/0TsAbuhBEza4JuYUI7DvG2TZKip4kRM7aR21GdyplmZ+B+bYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298478;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ApGTgUxJECBKy/98mtxrxEWKBK0QqXwejriZti1a5lA=;
+	b=ck8pqukR/gazpQ4F9QUn/CXF6NQ3zdpebr+iGK15m1ZdnNZZTXKEPTwY0WHJ4cvREtdo
+	 N+z30uQdAsEDmstyM9yG4fsccjJWfait6Cxmv6fWBQglpNr+93oHU//2vEJjJzHoqJVJ+
+	 F8rdKGRKXvccLgSMH+gi9HayvK8Q4Q2ETw1lgc5hvw12OSX7V65u22tvJd0gRhoLKmPAp
+	 IWr84ybM+AcDvlmWYVJhINcnqXCmYmTJ7+bbTGp0fI6i3Lg8MIqasqznrs6sbYrQWzDpW
+	 P7gRULmG4fqVvoQmqY9dsiPpk9qWKvhCQzThECKXC2oql2SDaCoL449c3GgIrHG2Bpg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UJbUXSYw;
+	arc=none smtp.remote-ip=91.218.175.212
+Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8F8606A332
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8F8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B30606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B30606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jV2yF1kW
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1266165e9.3
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:25:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797297910; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hTxP3aunW/Ge6QVQ9MrCjGFwG3H2TJ//L+1LDxOSUy+zgjuY/fJvN/naGuOHRoA+2a
-         E5ptrL+/QYUgnJxtuL3Y/fFEGkBIIdWStfKYOsmxLCm0gxSivpMWphLR09VY9ipt0fVJ
-         a082xLicenlydi4b0y9DpljTyOmt4Gykv7GM6jfboWWdiwt/4fa5kT+otndanpR5ypoC
-         2lfNyorVHTSMkElYH3GgD1f5iJ9NxTK6Dx3r3QSCMEiFrrO///TB1fUJc+DHwqu5MHJS
-         iSkD85qehU7d/gtwFR0FSYiGENgzYOo/Ph2cEx6oXAQDIMyLioaTr3Vp+QxrkVPlfzkw
-         TaWw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5YJQZCLx3vVkRSPCDalFaTDVVS1NejbHNWpyQo90T7E=;
-        fh=h8QKeSnd73Qu5NvpslHY24RifOOAjiw29dxM+1JhnbY=;
-        b=aQD8iYi3uanYtDnrXeTPVgrtlBGMJHZAh89nzb1ySOdId9r9cOZEbkCnKDCZBXDvOF
-         oUsq7ipbXAbJC++769AdHBvlai6gTVaucFZYC+YR7+Qb+7G2sDEy0Wdz5LUE+cbMoIpi
-         GzCym7U5rlzGj1ZixyZygoM8kRgSfegdoLzJXkZBl+8x3FUd+djiEMxd9hlByByBNWAH
-         ubLhZ3wodQJkt03nPnxnhTOe3oLV7M0CaePBDBa+rAFMR3Wug8vEgMKTbM/lHfq5hC8V
-         roK6y/0Ixj8xTtnJ187ay8VShCBfMdgb5LOWvAT0e59saYCIz3ZNEh4KVpB8cO7OqVj2
-         eLzw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797297910; x=1797902710; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5YJQZCLx3vVkRSPCDalFaTDVVS1NejbHNWpyQo90T7E=;
-        b=jV2yF1kWcALE1C+726Xj030S4VAhmfwUsU0DwQONdAdk9K7WNkyD7blvxpeQXOC/bT
-         dFElQL3RdVol3XPOamrqkrW6pQv73ytlOW59ryteP5uI1aip6GnQ15fmX5Ls92P+iK6L
-         23JXFyct4JVimPqWZnq6yyPiLl4NFeWtRAI21CzaKAweOhvtaif3kAhJFfdQHGczI33o
-         IhOuJfXKkqhR/tREYQNxrZV1kWId5t40qeXZL2LSrjpH5if4y8x27plYZuvDY5Z56qaX
-         su+s6IhbweKVHwKqCPGdQ9m2GWLylj3ZP/COQOAJFHt1D5DUlmb7zi8jzSlXQxD3rvNR
-         HG2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797297910; x=1797902710;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5YJQZCLx3vVkRSPCDalFaTDVVS1NejbHNWpyQo90T7E=;
-        b=hoqBrfQlG4N2P53PyyTHuoldqX6m3t+NR8xQpZ1IvS82nlPcBwonSlfNNIiBKJrVy8
-         4VioO5QO/mhcABe6AdmCguE7FDkT6dwyyuXpK+C5qMcFKonEd81mUqDpvuVjNATweXlX
-         K2vk6X10f55LHwfaq1Lr+RZwknFYUTzjPVn+jAIb8TnPipNmkHPNuO1qUNZjRIFQh0KO
-         +W7pvVEYXOB/h+J9wpd+JK4jlfF7CcrH45bTEAd3aXGymzeCzh5vgM/+P3VZFIzSr5Y7
-         8oWgAGPCVzEdyKNAaxdIlcibZkoijj3rXK9eLLaBKOC8lWsYLwX1LkJ/N7M2DxES35ZE
-         xJDg==
-X-Forwarded-Encrypted: i=1; AL+hErES/eOb0sArFTjk22/tUiBw/neUG+eSfKheepVGRgFqLFuRtzBwgWanzNIdpETMoMomjMlmsUU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/0bcwqYpX1T3IqWpes05LrKERSFzAz0bw76Iswh0CVaLZ0CF0v
-	8qWWyuGC1UOa8sTGV91TXc5kwyLPVsNMVqjO7+ef1LJXayRx4FJiJuqy5Xz9ctEYXcMCRskEzj6
-	ExT2TBYwbN6i3za1R4FaROlLAPQHeFr4=
-X-Gm-Gg: AZFdTZffSMPeSFL5sr+j/Nzz0gmL4daUZ8Bo8z9X8nRlVfj0fI+fflAPdWihhoCZkOB
-	wa4xOJ5CUNsuT1XYUKwJihchB23ej7Q5APUe/eBHbt2ZLUogAQFE59AcE8c7hVGWfem/ed00q2C
-	6TimbXMC2dSeJjfOxSkaiAZ2hhtNQ0pSb6lbO+QWaq3kRz/RxOt+uY3g+V8xYzwpkdYINoy4I8N
-	OUY7cuL364HQUPHHdMicemHnULmQFSTBoQdVeB+FmegqjzddGqPG7KErvKiglQooY5D+UvuoLlj
-	+a/xD57KnPrDNADwt9ymZT/CpoUysqkNAwo8+zBgnkfwApDzsfKlNj51V5fCvRPcKCqj9mrj2NK
-	xOOuIn/6dl0PBl14Cl6oF/AAWjrbGkxdHZmDkY6utAhUEeet2mr9k11t2orMouVVmArDzfXI=
-X-Received: by 2002:a05:600c:3e14:b0:4bc:67b9:d1f3 with SMTP id
- 5b1f17b1804b1-4bd8c196b72mr6447675e9.6.1797297910085; Mon, 14 Dec 2026
- 17:25:10 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UJbUXSYw
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7C6Hd0MRdV5tr2A/N/VlTnKAnU+qsQQZUODOk1ZsItY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797298474; v=1; x=1797903274;
+ b=UJbUXSYwCoW+4FtY2mgMKJkd8vVr4LT/wLMv06LQy7NVcxoRfZmiVW/a2uESho+Ota7Jn+9h
+ PEKiH/BnEHZ76F4ALwM1efKI00/Tei2OfBXbyWRPj2fLhZ34lN+QePNTc8HBNnYnaLRqCUx/1bJ
+ lg2VqXAj7LRWvDS3IAn+z68k=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 6fbc708bea84ee6a;
+	Tue, 15 Dec 2026 01:34:34 +0000
+X-Mizu-Trace-ID: 6fbc708bea84ee6a
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 09:34:20 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, Usama Arif <usama.arif@linux.dev>,
+	Alexandre Ghiti <alex@ghiti.fr>, kernel-dev@igalia.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
+ non-THP_SWAP configs
+Message-ID: <ayCZHK6C5jnW9yf9@fedora>
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,33 +73,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-binder-batch3-2-functional-v1-20261212-v1-0-e9727a54c222@gmail.com>
- <20261212-binder-batch3-2-functional-v1-20261212-v1-2-e9727a54c222@gmail.com> <2026121400-askew-dreamt-3e19@gregkh>
-In-Reply-To: <2026121400-askew-dreamt-3e19@gregkh>
-From: Poil Zero <poilandgginchi@gmail.com>
-Date: Tue, 15 Dec 2026 09:24:57 +0800
-X-Gm-Features: Aa3M54oat5mVrbWGU9fjdTDGSUuIg5wleG-Uk3_fWYLE6_vScqm_ut07-F26PYw
-Message-ID: <CAGdLfDeiZL51wxVLg2j_pAH0mA6JokooVrOdSfOKt4j4N0u6Zg@mail.gmail.com>
-Subject: Re: [PATCH 2/4] rust_binder: return EINVAL for failed ioctl argument copies
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Carlos Llamas <cmllamas@google.com>, Alice Ryhl <aliceryhl@google.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Paul Moore <paul@paul-moore.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
-	Matt Gilbride <mattgilbride@google.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
 
-> No blank line after Fixes: please.
+On 12/14/26 at 05:15pm, Thadeu Lima de Souza Cascardo wrote:
+> On a 32-bit non-PAE x86 system, CONFIG_THP_SWAP is disabled and
+> SWAPFILE_CLUSTER is less than HPAGE_PMD_NR. That means that attempting
+> to swapin a huge page would try to allocate a swap cache folio larger
+> than a cluster, which is not allowed.
+> 
+> That would trigger a WARNING like the one below and an unresolved fault
+> that will loop until the process is killed.
+> 
+> [   51.828467] ------------[ cut here ]------------
+> [   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
+> [   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0x88/0x5c0, CPU#0: swap/49
+> [   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #239 PREEMPTLAZY
+> [   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> [   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
+> [   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00  0
+> [   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
+> [   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
+> [   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+> [   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
+> [   51.832762] Call Trace:
+> [   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
+> [   51.832762]  swapin_sync+0x5b/0xc0
+> [   51.832762]  do_swap_page+0x223/0x12f0
+> [   51.832762]  ? madvise_do_behavior+0x190/0x4f0
+> [   51.832762]  ? folio_add_lru_vma+0x2d/0x70
+> [   51.832762]  handle_mm_fault+0x790/0x16c0
+> [   51.832762]  exc_page_fault+0x35d/0x7b0
+> [   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
+> [   51.832762]  ? __common_interrupt+0x44/0xd0
+> [   51.832762]  ? doublefault_shim+0x160/0x160
+> [   51.832762]  handle_exception+0x12f/0x12f
+> [   51.832762] EIP: 0x4f2278
+> [   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe ff ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45  7
+> [   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
+> [   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
+> [   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010286
+> [   51.836781]  ? doublefault_shim+0x160/0x160
+> [   51.836781] ---[ end trace 0000000000000000 ]---
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+> [   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+> 
+> As large folio swapout on such systems will be split into 0-order
+> folios, and those will rarely lead to aligned contiguous slots being
+> used, such mTHP swapins will rarely happen. That means that checks for
+> such alignments will also waste CPU time, so just not try to attempt
+> such large swapins in those systems.
+> 
+> Running thp_swap_allocater_test shows no such large swapins happen. That
+           ~~~~~~~~~~~~~~~~~~~~~ typo? 
 
-I managed to make the same typo three times. I'll remove the extra
-blank line in patches 2 through 4.
+[~]git grep thp_swap_allocator_test
+tools/mm/.gitignore:thp_swap_allocator_test
+tools/mm/Makefile:BUILD_TARGETS += thp_swap_allocator_test gup_bench
+tools/mm/Makefile:      $(RM) page-types slabinfo page_owner_sort page_owner_filter thp_swap_allocator_test gup_bench
+tools/mm/thp_swap_allocator_test.c: * thp_swap_allocator_test
 
-Thanks,
-Shengqiang Zeng
+> is due to the splitting of folios leading to a reverse order swapout of
+> the 0-order folios. But even with that fixed, large order swapins rarely
+> happen.
+> 
+> Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> ---
+> Changes in v2:
+> - Do not defensively fall back in __swap_cache_alloc_folio.
+> - Instead of masking orders to up to SWAPFILE_CLUSTER size, do not
+>   support any large folio swapin on non-THP_SWAP platforms, as suggested
+>   by Barry Song.
+> - Link to v1: https://patch.msgid.link/20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com
+> ---
+>  mm/memory.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 124b816b066c..312d488d8214 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -4903,6 +4903,9 @@ static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
+>  	pte_t *pte;
+>  	int order;
+>  
+> +	if (!IS_ENABLED(CONFIG_THP_SWAP))
+> +		return 0;
+> +
+
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+
+>  	/*
+>  	 * If uffd is active for the vma we need per-page fault fidelity to
+>  	 * maintain the uffd semantics.
+> 
+> ---
+> base-commit: c27a2b8918178edbb28c3ae5ed0317f10ce80295
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-new
+> change-id: 20261209-mthp_orders_below_swapfile_cluster-ed4650d73644
+> 
+> Best regards,
+> --  
+> Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> 
