@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341799;
-	b=LzXGwA7v9BmnlUWM6DuaKIABFLysPlqGPTzCdScJ8KDDdqHKmKIpBKOmJiZIe1eHiEnW
-	 LA3Bl34R9VCf5p5/6LBArUB4PhSWqBVrN9BQPCmnHHmZYFfmJTuYSbMng6bRxDBPpHRsy
-	 0sBWnxg+5YZjNwPHuR/aybqwumC/rezj9/wMxMsO4EXGSEWOOIdoJskcmML5Oy+dALhuT
-	 o6p2a1ZiHENxyOIMXH6Shhja9zeeDyA0La9dbXSYNOK6fJc9uq5JlmuiU0hR5U7eR6Ah4
-	 +aya8KyYcgYM0+rQERcG/iVe13mGEC3VKSUbS9BfDGqn1Rtq3CF0CBMZNySMD9xSc+Q==
+	t=1797341802;
+	b=47AnVcgHVxeejuiiRwxakwLUE4I/F6bPKn3FUpmPUfHlZO7DXxm13SpanpkWc4rpSExK
+	 yuECsPKVktkby3VrxbB/YbyfCD9vyk1nSDhzUFIkEi+pjPNnv4HwG0AukaVG5Zlm6hSXh
+	 ysrbBRFhBNzGGrRT3Nj9pK8BLnDKetyZDG5+IBo3PoOK6VmdzANb3YWJFFdH0hXSV5a9n
+	 MnmR8IyC/g+iyaAyj9IDwy8sQ5QwmUUK8GM0Q5UeVPg0lARBUZezT4uRIbP+5TSl/s76F
+	 ImXgP93zfSIrKq2ugE4Ga6t5fZgAkYWuQ3wyh/zPc+Ef326+678iFPfYXi6KbT6uzXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341802;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YQ1PPaxtUdcGzo7w3yIHXY2c8NHFFTs5+EwedTZ64iA=;
-	b=aKlaBNkbd98/haMAM9sjwt/dIcG13MmIb2DImOLCmTbw+NUtyle4SXpXDz0eHVCuuYp2
-	 b9cl/k/QBut1iQBUAJi3YCv5ozfQB+5zyWAmxedvra+m5JWxAD1XRllb2cRymC+PnmXPo
-	 MJUnwynNrZegByfNYhUa6QcpXxHMWWxNX+lydQRWBWpN8CO9o3W3btmFvJjrbKA/oaGm0
-	 ew5Ak6Zlf7dCiS8G5T4kNqz6hNMBFHoQTbJ1UJEN+9WN6E07B0iSsZrvEolA8DjotXV9v
-	 THkRX5SoK46IgG/iczd1oBiH9M6irRhuTPV8Hd4Rc92t7oLzUsotez78m6X/NPuoA2w==
+	bh=a5pj9bpQg4gXXXbrj8vGoQu93qLeO1Cfe/d9Yy158N4=;
+	b=TuskRhzTSAL4UuViaw7Jk/BF9Fe9PNy0YLhTYh/du4uyz4CtGVhJ18nPJ7rLkeApY6Lm
+	 +KvrjZhSZ3OzmVzK/wtLayfN8ERDT1glZ9z5yhLEx9/j6eKB2maukV5yuIhovdUSoaX2C
+	 EQTfNKU8R50sOWRkQpFzFZnXE4mUTxEKYd5LVMkvtv4DMADl6yyvx1oj4om0AvagnnDD5
+	 Zx1CCkgBPFbjC7cDpgcnxGCIqlRy0UGi4J74D7L0s7OrrN9a0B9uDvghKNidG1NtV4xeb
+	 8F5Lwrjo6XAJR1fELXGeUiXFwYXALlVGPOnCt1y0i0O+v8SH7yu8pvXR9Q7oK+LxGww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEuJcyU8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E5l9wPy/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E64A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A33606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEuJcyU8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E0901F00936;
-	Tue, 15 Dec 2026 13:36:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E5l9wPy/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6831B1F00936;
+	Tue, 15 Dec 2026 13:36:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797341799;
-	bh=YQ1PPaxtUdcGzo7w3yIHXY2c8NHFFTs5+EwedTZ64iA=;
+	s=korg; t=1797341801;
+	bh=a5pj9bpQg4gXXXbrj8vGoQu93qLeO1Cfe/d9Yy158N4=;
 	h=Subject:To:Cc:From:Date;
-	b=YEuJcyU8N9/78FiHqdRQJ1g/KvpfT9rRuxDjmGwXkifCeOXgle0ZEuDjMbgCvVOSp
-	 BQn2JfNmvhf8VZSyMr68KsN7+bcF9xV3pbef36m9bw59cgNDMNxp+nVcx3MRM+8BQn
-	 Di7Y6elXjiVwSGHj/jj9m4ftok7igN8TnG/7n2NU=
-Subject: FAILED: patch "[PATCH] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices" failed to apply to 6.12-stable tree
+	b=E5l9wPy/7K1mzOnzTxb2LRMle+zdpw76wO/8cmeLJxyIl2KqxcJ9056Nyks8U/I4y
+	 DAbzvPJCxk9bef6obLNY9b3bE4ZVFUmi4MojVB53aaZiBPnQgFjV9Cx21qHBJ0m6ly
+	 6nwPjLTrGHudgj/O5PqXAZK4uk4OGiGS9GzOTGP8=
+Subject: FAILED: patch "[PATCH] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices" failed to apply to 6.6-stable tree
 To: emmanuel.grumbach@intel.com,johannes.berg@intel.com,miriam.rachel.korenblit@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:27:40 +0100
-Message-ID: <2026121540-unsecured-plod-2c90@gregkh>
+Date: Tue, 15 Dec 2026 14:27:41 +0100
+Message-ID: <2026121541-onset-coziness-6127@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f77034f1f5b11fa4b2312d21668655fc8bb54145
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-unsecured-plod-2c90@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121541-onset-coziness-6127@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
