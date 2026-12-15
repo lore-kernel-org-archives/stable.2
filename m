@@ -1,132 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373732;
-	b=cKfJGIX+Qa5XR+hHNJ2RmmSchEaR17bbPA0Wg1hgrqWS/jZBwa443B1YEXna3EQltjrq
-	 BXiVxynCP3iyPMj836g+JKcHxeuutNol5dW23RyGTLdBHgQ9pXaC2adnz2zoG5Umefjjl
-	 KXm1MUlkxkz5vKwsE4QUK75X68yVymxqIbzlGwoARI46u3g8Xr2TSqhvkKioiu6Hevm+Z
-	 Ud9yG/EIvGC9yjvkkpyFsV5tswZjwjNh4I9FdP2AcZUTKG1Q6GUa2/X32oHCbxGGx7wF3
-	 Q/YaIFup1AzTCmAMQDxDg0G3QLnef2gn3qh/dVrexHf0T0rKni42RQwJmL6jiIYR8+A==
+	t=1797373821;
+	b=QnxmV6RD0MwYAfP9PvmSH++p6CENk6fB/Gty2PVwoBr1W22FktFGAp2015wvz/TA3gBR
+	 AwXrKzGqewF2htPHB7Ex4xNSUxhbRpsFdxGSfwdm6kh3caD01aL6jshjplky0QPYEbLoa
+	 Or+/CyUbOFm/mIXcIuTe+HdAm2XqFl+kJUxiz2gjlMI1VvK4uEFN97PHhXVEwY+lvN8UL
+	 yNEiULxG0ybwsWGcnBVeYjvO5wD3PfWvIVTj8p1LRPYAmvZOntM10cb1VmEut8dQQWjHF
+	 3i76fDT1UwyxXhFbt5xvZ3QsNTnbQfXSGKArEnUyaqgwlaketOOQODkAw1fFa+Iw5rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
-	b=f+dMD1iD1DkMlpw6t1JzMLO5rSPsaxhZl/BhSQfZLjtV4A37gaoHCAaEB4dFaBq05JiM
-	 /nhDhhRZuNnzGCZztKhl3jDW6u4mpITolOl7OrBK3UFrUh25JVjryBO40KYJRjOiodw0i
-	 EsSaCLZyKPpcigkK3A2mQB5qA8QgVlxtnqbYWSMW1HW4HRax6ooJqs8X8o1QR/XDyKeIw
-	 9iXUkjlXgkza17FvnAoS2EvvvLm0xFMLc2V7wnNIO3ajYM78XhhHauEePzeUiG2uyh4SE
-	 m7kNmwVjL9SSE/DRMsHlQu5b92nknLG0uTdFUmfFlauuLUxHQb06cAVFNph50mUX+EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373821;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=HQDM6I9ys7DxvmoTaAmJ8Z63lETMGR54jidK+O00U1M=;
+	b=zgqmOqbA3N3DkJy6UuWoUQf9YwdD+rmfuvhqJU/xfV1ZCJbn9bJrra2n62+fpYXrreVr
+	 TokfsuRXy4LplCtBJu3WuAtqJv/V0q0Z66BVEshuKjGhQKL6U11LBw4SgHYmUKv1NGpKQ
+	 5uUIfl618Yse9PYq3+HqIkLg1CZrwqPNt7nvccyiQUhJI76WjywukCHxTmEo7ASIB7UZ7
+	 6UTv9mq9tr4yjbNjZNA6ydPQ5KM6ACvANaKWzapKBuU/8PA12Q+wDyECz9ST4uwfspnfU
+	 xRafGfdqB2WLuL7RfUCcjEIVbjuGs5qY4eEkaGnPflCBl9BWz3lrxE9hkENBv1jmAzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JvF93Y7k;
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu4KX229;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC9F606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABC9F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B85D606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JvF93Y7k
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4c2da74c0so13438207b3.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:28:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797373730; x=1797978530; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
-        b=JvF93Y7kn1rqMjZWzCmEHaaR2qbgGs9HPgNl83zXAPvYdcA0PyzcIZBrIBS9z3Yrrt
-         jnXx1dbTXX9oWPPQWIDvw3y4sx1+4JaFdzEqXNsxo8xMz2J496II30VSh0rOOqP94BvH
-         tHd907lZdYrK5v+EcsfpwaYGS2FDuphNIZIw034hnlGSj8wjPskKYn9OcabJfiGlMVBx
-         5zmSR65lqt1W0m/pzWlEXRljnbRDtGs/M39gqIq9WhNSMuzPInARKPn6fXh1f3Px7Ig7
-         l7Teix5lY/IucEz+L9OhnsJvrma4Sv/tdinthu+2bN81RUK2hK/k9GxLE+3T58ajBw7g
-         JsGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797373730; x=1797978530;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
-        b=esc9AcXPymsnhZ3dnxAqt58yGPgLXt6ED51MM1Cs6EsaJGveSMKka23e6J0cE7S5LI
-         cCtZw6iJZZim2XcGwjWyBMcVe96VomQWXqC5nqRWrEGHrRsKXddZ1pZ5CRd1prbZY70a
-         4WdzxS+KIykHjbsJeH0YbreZJnxylAmRnELWeANSZ2EKHUKZp7+NCmtv9OoZkqm6CTcM
-         Z7rC+dE5iAaJQO33BKohjeEvk93mPCkwbCbcyJqzLQRrk33IhgWZboW8ypSAhbIMkuBR
-         qAwf+OEfyZvoF34triQHTTK2QLYLxN9uKbyS8+E+tFkadqWVtGlHwpOCISXRC22As8Ba
-         Jqvg==
-X-Forwarded-Encrypted: i=1; AL+hErHQjEXGVp0PcDVTMHvXjngE2qXWekVSpytIN9IDTTHczqoXvagPT4iJHtnDfMADCcw2Off1ojE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMjvlCFFegR6KcDr+yAQNf9iofJmtzm4xu2d/KLvJjFjqRdvuk
-	ss6nJ1jUSF4mcoYDQS6QRIJDw93emjWWd71hq5Nrz1nRPZPCa9TtannOZ7Pzqi4KiaI=
-X-Gm-Gg: AZFdTZcHYYVdiiBoqtOpwci/1aAtnAHZ3e7EaeQQE/n+SYVzDroFPFGRnWPRGFXldkR
-	zl7mkjzVYZXvCaesUluWeMkf6QyYdKrL2WE+xC1z+cgA9u7ir2vOxMBweVR/4nZ3eV3qbYMhQO0
-	4ra6s/wnXvlExWWAJKvsADVUbLXIDqfmhHrfO2Q8SM57/h/qey6BTEzvS0T/AysIaeUp+0gWb4C
-	jzN4Pbx3grlv75DB1VKCcxmhsU2L/3SPqentTWRPIri/XTzHIM5pNpTIPWAFZI9ZJ2QrKhG4dbH
-	wosJKVZkxvftin8EA5cHamN050twOqXyRyZuDygO/GiRTqhBdIRM9qDXh7+UNrMh+a1RYnmuDkE
-	9CMeJZjEdQHuif6c8Ezh7YtmjM5FGEPvJ0xIE+/GobD+nPOgYss6KHWw3KbWLangZ/FxR4UDqWz
-	8W6ncdF+Tqq8pazgEcdmqumGggyhkeYQmJGENheTSkt9zze0iHwb4viVHxGLA1B2BOoBobjcuJ3
-	VCFrLfX3C2/SeFJDABOyu3gUTphHLhJsW6iaAOEVAMe+kVgOGYMhVvj50q0ayysTbU4Rma14mlI
-	wIXEuW4bAT/KoJj++DaVWH4Yl9QxRIT/BeFNoXF6d+RdkO/OIBRhmHxqg35hDsMGY4UdnWSWryT
-	H5EqmpTjpaynxNBEAW5omvNeaBzxT624M80QvfWim9i1SunhC/a8Ib2UpkNdtYden03VD88Yf+M
-	PTtCuKrDOJfSIG2d/Q0n4Xpx+qlCImiYLMpMKrww==
-X-Received: by 2002:a05:690c:e185:20b0:8b7:a3d6:3413 with SMTP id 00721157ae682-8b7bf25819emr68207b3.12.1797373730382;
-        Tue, 15 Dec 2026 14:28:50 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:98a2:b0d2:672c:983? ([2600:1700:6476:1430:98a2:b0d2:672c:983])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84634e9sm15727187b3.32.2026.12.15.14.28.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:28:49 -0800 (PST)
-Message-ID: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
-Subject: Re: [PATCH v3] hfs: avoid reusing occupied CNIDs after deletion
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Hengyu Liang <hengyul@cs.unc.edu>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
-	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 14:28:47 -0800
-In-Reply-To: <20261211174312.2170864-1-hengyul@cs.unc.edu>
-References: <20261211174312.2170864-1-hengyul@cs.unc.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu4KX229
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EFE1F00936;
+	Tue, 15 Dec 2026 22:30:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797373820;
+	bh=HQDM6I9ys7DxvmoTaAmJ8Z63lETMGR54jidK+O00U1M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Xu4KX2296ppdYBBJFXbRdSbd/DDNAysnhqfThqnLaEZIf2CM2Dgu6PPbmEcjSlL+Y
+	 QM1AY3ePMaUdRKG0bApDCHS47uDDENL7CmERXCbPwGM23GzfVDC0WMH2SLgkGiOlP3
+	 uGjR3NjxdvJFLCM/+WVzF8Wljr3WWa0BubZLwJa3/5BCutWwcf65MV8hgBcBGP9QC5
+	 IP2RdjN01fcOGRnq2qgEYn5fCnWMSYhmP6TX1+9ZLKRHTdNnKMT+JTjZfh7GCEXuKp
+	 iCZBR4VZnD7+4hxhUKXwTsO114gLdIfHzP6gHHDr5s2sp6K15WSv09PIXOVux80Gw2
+	 kbW36LNKhEeQw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] gpiolib: let the character device free its IRQs first on chip removal
+Date: Tue, 15 Dec 2026 17:30:18 -0500
+Message-ID: <20261215222919.3330768-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121516-unhitched-evacuee-de3a@gregkh>
+References: <2026121516-unhitched-evacuee-de3a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -136,613 +60,225 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-12-11 at 12:43 -0500, Hengyu Liang wrote:
-> Commit a06ec283e125 ("hfs: add logic of correcting a next unused
-> CNID")
-> made hfs_correct_next_unused_CNID() lower the next CNID after the
-> newest file or directory is deleted. It takes the CNID of the last
-> file or directory record in the catalog as the largest CNID in use.
->=20
-> However, catalog records are sorted by parent ID and name, not by
-> CNID, so the next CNID can be one that is still in use. As of now,
-> creating a file after deleting the newest one can fail with EEXIST.
-> Commit 6592287869bf ("hfs: fix incorrect inode ID assignment in
-> hfs_new_inode()") exposed this issue.
->=20
-> The issue can be reproduced on a freshly formatted HFS volume with:
->=20
-> =C2=A0=C2=A0=C2=A0 mkdir z
-> =C2=A0=C2=A0=C2=A0 touch a b
-> =C2=A0=C2=A0=C2=A0 rm b
-> =C2=A0=C2=A0=C2=A0 touch c
->=20
-> Without this change, the result is:
->=20
-> =C2=A0=C2=A0=C2=A0 touch: cannot touch 'c': File exists
->=20
-> With it, c is created.
->=20
-> Keep the largest CNID of the records in and below each catalog node
-> in memory, in leaf nodes and in index nodes, so that the root node
-> gives the largest CNID in use. Adding a record raises it in the nodes
-> above, and removing the record with the largest CNID makes them
-> compute it again.
->=20
-> Fixes: a06ec283e125 ("hfs: add logic of correcting a next unused
-> CNID")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-> ---
-> Changes in v3, from Viacheslav's review of v2:
-> - max_cnid =3D=3D HFS_INVALID_CNID (new constant) means "not computed
-> yet",
-> =C2=A0 instead of the HFS_BNODE_MAX_CNID flag; computed values start from
-> =C2=A0 HFS_FIRSTUSER_CNID - 1.
-> - Read the record as hfs_cat_rec; inline helper for the catalog leaf
-> =C2=A0 node check.
-> - No insert argument: the leaf's value is computed again after the
-> =C2=A0 change and compared with the old one; the walk up is bounded by th=
-e
-> =C2=A0 tree height.
-> - -EFSCORRUPTED, struct comment in one place, @child renamed to
-> =C2=A0 @uncomputed, empty lines; the `<` check is unchanged.
-> - v2:
-> https://lore.kernel.org/r/20261112110128.4082071-1-hengyul@cs.unc.edu
->=20
-> Tested in KVM with KASAN on hfs for-next: deleting 8000 files newest
-> first takes 11.9 s without the patch and 0.43 s with it, and a debug
-> build that compares every cached value with the records after each
-> change found no mismatch.
->=20
-> =C2=A0fs/hfs/brec.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 | 198
-> +++++++++++++++++++++++++++++++++++++
-> =C2=A0fs/hfs/btree.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 +-
-> =C2=A0fs/hfs/catalog.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 |=C2=A0 94 ++----------------
-> =C2=A0include/linux/hfs_common.h |=C2=A0=C2=A0 1 +
-> =C2=A04 files changed, 215 insertions(+), 87 deletions(-)
->=20
-> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-> index 1ca1ee9f73ef..72e2ad43142f 100644
-> --- a/fs/hfs/brec.c
-> +++ b/fs/hfs/brec.c
-> @@ -62,6 +62,199 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
-> rec)
-> =C2=A0	return retval;
-> =C2=A0}
-> =C2=A0
-> +static inline bool hfs_bnode_is_catalog_leaf(struct hfs_bnode *node)
-> +{
-> +	return node->tree->cnid =3D=3D HFS_CAT_CNID && node->type =3D=3D
-> HFS_NODE_LEAF;
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 
-I would like to check that node and node->tree is valid pointers for
-any case.
+[ Upstream commit 93552fdc4a400ed2742f57502c42439a4b7da293 ]
 
-> +}
-> +
-> +/*
-> + * Compute max_cnid of a catalog node: the largest CNID of the file
-> and
-> + * directory records of a leaf node, or the largest max_cnid of the
-> children
-> + * of an index node, starting from HFS_FIRSTUSER_CNID - 1. An index
-> record
-> + * holds the node number of a child, not a CNID. If a child has no
-> max_cnid
-> + * yet, return its node number in @uncomputed instead, so that the
-> caller
-> + * computes that child first.
-> + */
-> +static int hfs_brec_calc_max_cnid(struct hfs_bnode *node, u32
-> *uncomputed)
+gpiochip_remove() force-frees the remaining IRQs, removes the irqchip,
+and only then calls the notifier on which the character device frees
+its IRQs. It may then free an IRQ it no longer owns, after its mapping
+was disposed of and the number reused, or from a release racing
+gpiod_free_irqs() and gpiochip_irqchip_remove(). free_irq() then warns
+"Trying to free already-free IRQ" or uses a disposed descriptor.
 
-I do not very like this uncomputed argument. Could we rework it? Maybe,
-we need to keep it into some structure that is not currently argument
-here?=20
+Herve Codina first proposed calling the notifier earlier [1]. Call it
+after the chip pointer is cleared and SRCU synchronized, when no ioctl
+can request IRQs, then free the rest. The release paths now free their
+IRQs before unregistering, under the lock the callback takes
+(config_mutex, or a new mutex for v1 line events). Initialise
+config_mutex on allocation: linereq_free() takes it, also on
+linereq_create()'s error returns.
 
-> +{
-> +	struct hfs_bnode *cnode;
+IRQs left requested by in-kernel users are now freed after the chip
+pointer is cleared, when gpiod_*() calls fail.
 
-I don't if it's better. But, maybe, found_node?
+Reproduced with a test chip on the hierarchical irqchip: both races
+warned in 30 of 30 cycles; with this change, none.
 
-> +	u32 max_cnid =3D HFS_FIRSTUSER_CNID - 1;
-> +	hfs_cat_rec rec;
-> +	u16 off, len, keylen;
-> +	__be32 data;
+Link: https://lore.kernel.org/all/20240227113426.253232-1-herve.codina@bootlin.com/ [1]
+Fixes: ec8b6f55b981 ("gpio: free irqs that are still requested when the chip is being removed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-7-aambrozewicz@nvidia.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Adapted IRQ cleanup to use the existing FLAG_USED_AS_IRQ and gpio_chip_hwgpio() names. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpio/gpiolib-cdev.c | 30 ++++++++++++++++++++++++------
+ drivers/gpio/gpiolib.c      | 28 +++++++++++++++++++++++-----
+ 2 files changed, 47 insertions(+), 11 deletions(-)
 
-You are extracting node ID. So, node ID will be better than data name.
-Because, who knows what is data?
+diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
+index f8233bf0d8dac..f4fdb5dd70c98 100644
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -1729,6 +1729,15 @@ static void linereq_free(struct linereq *lr)
+ 	struct line *line;
+ 	unsigned int i;
+ 
++	/*
++	 * Stop edge detection while still registered for the notification, so
++	 * that gpiochip_remove() does not get past it until the IRQs are freed.
++	 */
++	scoped_guard(mutex, &lr->config_mutex) {
++		for (i = 0; i < lr->num_lines; i++)
++			edge_detector_stop(&lr->lines[i]);
++	}
++
+ 	if (lr->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&lr->gdev->device_notifier,
+ 						   &lr->device_unregistered_nb);
+@@ -1738,7 +1747,6 @@ static void linereq_free(struct linereq *lr)
+ 		if (!line->desc)
+ 			continue;
+ 
+-		edge_detector_stop(line);
+ 		if (line_has_supinfo(line))
+ 			supinfo_erase(line);
+ 		gpiod_free(line->desc);
+@@ -1746,6 +1754,7 @@ static void linereq_free(struct linereq *lr)
+ 	kfifo_free(&lr->events);
+ 	kfree(lr->label);
+ 	gpio_device_put(lr->gdev);
++	mutex_destroy(&lr->config_mutex);
+ 	kvfree(lr);
+ }
+ 
+@@ -1815,6 +1824,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 	if (!lr)
+ 		return -ENOMEM;
+ 	lr->num_lines = ulr.num_lines;
++	mutex_init(&lr->config_mutex);
+ 
+ 	lr->gdev = gpio_device_get(gdev);
+ 
+@@ -1834,7 +1844,6 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 		}
+ 	}
+ 
+-	mutex_init(&lr->config_mutex);
+ 	init_waitqueue_head(&lr->wait);
+ 	INIT_KFIFO(lr->events);
+ 	lr->event_buffer_size = ulr.event_buffer_size;
+@@ -1955,6 +1964,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+  * @eflags: the event flags this line was requested with
+  * @irq: the interrupt that trigger in response to events on this GPIO
+  * @irq_label: the name @irq was requested with
++ * @irq_lock: serializes freeing @irq on release and on chip removal
+  * @wait: wait queue that handles blocking reads of events
+  * @device_unregistered_nb: notifier block for receiving gdev unregister events
+  * @events: KFIFO for the GPIO events
+@@ -1969,6 +1979,8 @@ struct lineevent_state {
+ 	u32 eflags;
+ 	int irq;
+ 	char *irq_label;
++	/* release vs. chip removal notifier */
++	struct mutex irq_lock;
+ 	wait_queue_head_t wait;
+ 	struct notifier_block device_unregistered_nb;
+ 	DECLARE_KFIFO(events, struct gpioevent_data, 16);
+@@ -2004,8 +2016,10 @@ static int lineevent_unregistered_notify(struct notifier_block *nb,
+ 	struct lineevent_state *le = container_of(nb, struct lineevent_state,
+ 						  device_unregistered_nb);
+ 
+-	free_line_irq(le->irq, le, &le->irq_label);
+-	le->irq = 0;
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 
+ 	wake_up_poll(&le->wait, EPOLLIN | EPOLLERR);
+ 
+@@ -2085,14 +2099,18 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
+ 
+ static void lineevent_free(struct lineevent_state *le)
+ {
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 	if (le->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&le->gdev->device_notifier,
+ 						   &le->device_unregistered_nb);
+-	free_line_irq(le->irq, le, &le->irq_label);
+ 	if (le->desc)
+ 		gpiod_free(le->desc);
+ 	kfree(le->label);
+ 	gpio_device_put(le->gdev);
++	mutex_destroy(&le->irq_lock);
+ 	kfree(le);
+ }
+ 
+@@ -2266,6 +2284,7 @@ static int lineevent_create(struct gpio_device *gdev, void __user *ip)
+ 	le = kzalloc(sizeof(*le), GFP_KERNEL);
+ 	if (!le)
+ 		return -ENOMEM;
++	mutex_init(&le->irq_lock);
+ 	le->gdev = gpio_device_get(gdev);
+ 
+ 	if (eventreq.consumer_label[0] != '\0') {
+@@ -2958,5 +2977,4 @@ int gpiolib_cdev_register(struct gpio_device *gdev, dev_t devt)
+ void gpiolib_cdev_unregister(struct gpio_device *gdev)
+ {
+ 	cdev_device_del(&gdev->chrdev, &gdev->dev);
+-	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
+ }
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index db00720032e3d..f88b6fd5cf1f4 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -716,11 +716,22 @@ bool gpiochip_line_is_valid(const struct gpio_chip *gc,
+ }
+ EXPORT_SYMBOL_GPL(gpiochip_line_is_valid);
+ 
+-static void gpiod_free_irqs(struct gpio_desc *desc)
++static void gpiod_free_irqs(struct gpio_chip *gc, struct gpio_desc *desc)
+ {
+-	int irq = gpiod_to_irq(desc);
+-	struct irq_desc *irqd = irq_to_desc(irq);
++	struct irq_desc *irqd;
+ 	void *cookie;
++	int irq;
++
++	/* Called with gdev->chip already NULL, so gpiod_to_irq() can't be used. */
++	if (!gc->to_irq)
++		return;
++	irq = gc->to_irq(gc, gpio_chip_hwgpio(desc));
++	if (irq <= 0)
++		return;
++
++	irqd = irq_to_desc(irq);
++	if (!irqd)
++		return;
+ 
+ 	for (;;) {
+ 		/*
+@@ -752,7 +763,7 @@ static void gpiochip_free_remaining_irqs(struct gpio_chip *gc)
+ 	struct gpio_desc *desc;
+ 
+ 	for_each_gpio_desc_with_flag(gc, desc, FLAG_USED_AS_IRQ)
+-		gpiod_free_irqs(desc);
++		gpiod_free_irqs(gc, desc);
+ }
+ 
+ static void gpiodev_release(struct device *dev)
+@@ -1180,7 +1191,6 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* FIXME: should the legacy sysfs handling be moved to gpio_device? */
+ 	gpiochip_sysfs_unregister(gdev);
+ 	gpiochip_free_hogs(gc);
+-	gpiochip_free_remaining_irqs(gc);
+ 
+ 	scoped_guard(mutex, &gpio_devices_lock)
+ 		list_del_rcu(&gdev->list);
+@@ -1189,6 +1199,14 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* Numb the device, cancelling all outstanding operations */
+ 	rcu_assign_pointer(gdev->chip, NULL);
+ 	synchronize_srcu(&gdev->srcu);
++
++	/*
++	 * No new interrupts can be requested through the character device now.
++	 * Have it free the ones it holds before forcibly freeing the rest, and
++	 * both before the irqchip and its mappings go away.
++	 */
++	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
++	gpiochip_free_remaining_irqs(gc);
+ 	gpiochip_irqchip_remove(gc);
+ 	acpi_gpiochip_remove(gc);
+ 	of_gpiochip_remove(gc);
+-- 
+2.53.0
 
-> +	int i;
-> +
-> +	for (i =3D 0; i < node->num_recs; i++) {
-> +		len =3D hfs_brec_lenoff(node, i, &off);
-> +		keylen =3D hfs_brec_keylen(node, i);
-> +		if (!keylen || keylen + sizeof(data) > len)
-
-keylen =3D=3D 0?
-
-> +			return -EFSCORRUPTED;
-> +
-> +		off +=3D keylen;
-> +		len -=3D keylen;
-> +
-> +		if (node->type =3D=3D HFS_NODE_LEAF) {
-> +			hfs_bnode_read(node, &rec, off,
-> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 min_t(u16, len,
-> sizeof(rec)));
-
-Is it some error processing?
-
-> +
-> +			switch (rec.type) {
-> +			case HFS_CDR_DIR:
-> +				if (len < sizeof(rec.dir))
-
-Do we have some check already for this?
-
-> +					return -EFSCORRUPTED;
-> +				max_cnid =3D max(max_cnid,
-> be32_to_cpu(rec.dir.DirID));
-> +				break;
-> +			case HFS_CDR_FIL:
-> +				if (len < sizeof(rec.file))
-
-Ditto.
-
-> +					return -EFSCORRUPTED;
-> +				max_cnid =3D max(max_cnid,
-> be32_to_cpu(rec.file.FlNum));
-> +				break;
-
-Do we need default case here?
-
-> +			}
-
-Should we consider this logic as a function?=20
-
-> +
-> +			continue;
-
-This flow looks bad for my taste. Let's have something like this:
-
-switch (node->type) {
-case HFS_NODE_LEAF:
-   <logic>
-   break;
-
-case HFS_NODE_INDEX:
-   <logic>
-   break;
-
-default:
-   return error;
-}
-
-> +		}
-> +
-> +		hfs_bnode_read(node, &data, off, sizeof(data));
-> +		cnode =3D hfs_bnode_find(node->tree,
-> be32_to_cpu(data));
-> +		if (IS_ERR(cnode))
-> +			return PTR_ERR(cnode);
-> +
-> +		if (cnode->height !=3D node->height - 1) {
-> +			hfs_bnode_put(cnode);
-> +			return -EFSCORRUPTED;
-> +		}
-> +
-> +		if (cnode->max_cnid =3D=3D HFS_INVALID_CNID) {
-> +			cnode->parent =3D node->this;
-> +			*uncomputed =3D cnode->this;
-
-I still don't quite follow what this uncomputed means.
-
-> +			hfs_bnode_put(cnode);
-> +			return 0;
-> +		}
-
-Should we consider this logic as a function?=20
-
-> +
-> +		max_cnid =3D max(max_cnid, cnode->max_cnid);
-> +		hfs_bnode_put(cnode);
-> +	}
-> +
-> +	node->max_cnid =3D max_cnid;
-> +	return 0;
-> +}
-> +
-> +/* Forget max_cnid of all nodes of the tree */
-> +static void hfs_btree_drop_max_cnid(struct hfs_btree *tree)
-
-When do we need this logic? Which case require this?
-
-> +{
-> +	struct hfs_bnode *node;
-> +	int i;
-> +
-> +	spin_lock(&tree->hash_lock);
-> +	for (i =3D 0; i < NODE_HASH_SIZE; i++) {
-> +		for (node =3D tree->node_hash[i]; node; node =3D node-
-> >next_hash)
-> +			node->max_cnid =3D HFS_INVALID_CNID;
-> +	}
-> +	spin_unlock(&tree->hash_lock);
-> +}
-> +
-> +/*
-> + * Records have been added to or removed from @node. If it is a
-> catalog leaf
-> + * node, compute its max_cnid again and update max_cnid of its
-> parents: a
-> + * larger value raises it, and a parent that may have lost its
-> largest CNID
-> + * has to compute it again.
-> + */
-> +static void hfs_brec_update_max_cnid(struct hfs_bnode *node)
-
-Can we survive without returning error?
-
-> +{
-> +	struct hfs_btree *tree =3D node->tree;
-> +	u32 old_max =3D node->max_cnid;
-> +	u32 new_max, uncomputed, this, parent;
-
-Ditto. This uncomputed...
-
-> +	unsigned int height;
-> +	bool more;
-> +
-> +	if (!hfs_bnode_is_catalog_leaf(node))
-> +		return;
-> +
-> +	if (hfs_brec_calc_max_cnid(node, &uncomputed)) {
-
-Ditto. This uncomputed...
-
-> +		hfs_btree_drop_max_cnid(tree);
-
-Why should we drop everything? If we cannot calculate, then it sounds
-like serious issue. No?
-
-> +		return;
-> +	}
-> +
-> +	new_max =3D node->max_cnid;
-> +	if (new_max =3D=3D old_max)
-
-If there is no change, then why have we done the searching of new max
-CNID?
-
-> +		return;
-> +
-> +	this =3D node->this;
-> +	parent =3D node->parent;
-> +
-> +	for (height =3D node->height + 1; height <=3D tree->depth &&
-> parent; height++) {
-> +		node =3D hfs_bnode_find(tree, parent);
-> +		if (IS_ERR(node))
-> +			break;
-> +
-> +		more =3D true;
-> +		if (node->max_cnid =3D=3D HFS_INVALID_CNID) {
-> +			/* computed when it is needed */
-> +		} else if (new_max > node->max_cnid) {
-> +			node->max_cnid =3D new_max;
-> +		} else if (old_max =3D=3D HFS_INVALID_CNID ||
-> +			=C2=A0=C2=A0 (new_max < old_max && node->max_cnid <=3D
-> old_max)) {
-> +			/* the leaf node may have held the largest
-> CNID */
-> +			node->max_cnid =3D HFS_INVALID_CNID;
-
-If we have valid max CNID, then why have we changed it to
-HFS_INVALID_CNID?
-
-> +		} else {
-> +			/* the parents do not change */
-> +			more =3D false;
-> +		}
-> +
-> +		this =3D node->this;
-> +		parent =3D node->parent;
-> +		hfs_bnode_put(node);
-> +
-> +		if (!more || this =3D=3D tree->root)
-> +			return;
-> +	}
-> +
-> +	/* a parent could not be reached */
-> +	if (this !=3D tree->root)
-> +		hfs_btree_drop_max_cnid(tree);
-
-Ditto. Why?
-
-> +}
-> +
-> +/*
-> + * hfs_btree_max_cnid()
-
-This is useless. Let's remove it.
-
-> + *
-> + * Find the largest CNID of the file and directory records of the
-> catalog
-> + * tree. It is max_cnid of the root node. max_cnid is not stored on
-> disk,
-> + * so walk down to the nodes that do not have it and compute it from
-> the
-> + * bottom up.
-> + */
-> +int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid)
-
-Why not return max_cnid? If we have error, then we can return
-HFS_INVALID_CNID.
-
-> +{
-> +	struct hfs_bnode *node;
-> +	u32 nidx =3D tree->root;
-> +	u32 uncomputed;
-
-Ditto. This uncomputed...
-
-Thanks,
-Slava.
-
-> +	int res =3D 0;
-> +
-> +	*max_cnid =3D HFS_FIRSTUSER_CNID - 1;
-> +
-> +	while (nidx && !res) {
-> +		node =3D hfs_bnode_find(tree, nidx);
-> +		if (IS_ERR(node))
-> +			return PTR_ERR(node);
-> +
-> +		uncomputed =3D 0;
-> +		if (node->max_cnid =3D=3D HFS_INVALID_CNID)
-> +			res =3D hfs_brec_calc_max_cnid(node,
-> &uncomputed);
-> +
-> +		if (res || uncomputed) {
-> +			nidx =3D uncomputed;
-> +		} else if (nidx =3D=3D tree->root) {
-> +			*max_cnid =3D node->max_cnid;
-> +			nidx =3D 0;
-> +		} else {
-> +			/* a node that was read again has lost its
-> parent */
-> +			nidx =3D node->parent ? node->parent : tree-
-> >root;
-> +		}
-> +
-> +		hfs_bnode_put(node);
-> +	}
-> +
-> +	return res;
-> +}
-> +
-> =C2=A0int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32
-> entry_len)
-> =C2=A0{
-> =C2=A0	struct hfs_btree *tree;
-> @@ -131,6 +324,7 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0skip:
-> =C2=A0	hfs_bnode_write(node, fd->search_key, data_off, key_len);
-> =C2=A0	hfs_bnode_write(node, entry, data_off + key_len, entry_len);
-> +	hfs_brec_update_max_cnid(node);
-> =C2=A0	hfs_bnode_dump(node);
-> =C2=A0
-> =C2=A0	/*
-> @@ -195,6 +389,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
-> =C2=A0	hfs_dbg("rec %d, len %d\n",
-> =C2=A0		fd->record, fd->keylength + fd->entrylength);
-> =C2=A0	if (!--node->num_recs) {
-> +		hfs_brec_update_max_cnid(node);
-> =C2=A0		hfs_bnode_unlink(node);
-> =C2=A0		if (!node->parent)
-> =C2=A0			return 0;
-> @@ -240,6 +435,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
-> =C2=A0	 * Remove the obsolete offset to free space.
-> =C2=A0	 */
-> =C2=A0	hfs_bnode_write_u16(node, end_off, 0);
-> +	hfs_brec_update_max_cnid(node);
-> =C2=A0
-> =C2=A0	hfs_bnode_dump(node);
-> =C2=A0	if (!fd->record)
-> @@ -322,6 +518,8 @@ static struct hfs_bnode *hfs_bnode_split(struct
-> hfs_find_data *fd)
-> =C2=A0	}
-> =C2=A0	new_node->num_recs =3D node->num_recs - num_recs;
-> =C2=A0	node->num_recs =3D num_recs;
-> +	/* the records that move to the new node may hold the
-> largest CNID */
-> +	node->max_cnid =3D HFS_INVALID_CNID;
-> =C2=A0
-> =C2=A0	new_rec_off =3D tree->node_size - rec_size;
-> =C2=A0	new_off =3D node_desc_size;
-> diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
-> index 1f703f2c53d8..926b51606dde 100644
-> --- a/fs/hfs/btree.h
-> +++ b/fs/hfs/btree.h
-> @@ -49,7 +49,12 @@ struct hfs_btree {
-> =C2=A0	int node_hash_cnt;
-> =C2=A0};
-> =C2=A0
-> -/* A HFS BTree node in memory */
-> +/*
-> + * A HFS BTree node in memory
-> + *
-> + * @max_cnid: catalog tree: largest CNID in the records in and below
-> the node,
-> + *	HFS_INVALID_CNID if it has not been computed yet
-> + */
-> =C2=A0struct hfs_bnode {
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0
-> @@ -61,6 +66,7 @@ struct hfs_bnode {
-> =C2=A0	u16 num_recs;
-> =C2=A0	u8 type;
-> =C2=A0	u8 height;
-> +	u32 max_cnid;
-> =C2=A0
-> =C2=A0	struct hfs_bnode *next_hash;
-> =C2=A0	unsigned long flags;
-> @@ -140,6 +146,7 @@ extern u16 hfs_brec_lenoff(struct hfs_bnode
-> *node, u16 rec, u16 *off);
-> =C2=A0extern u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec);
-> =C2=A0extern int hfs_brec_insert(struct hfs_find_data *fd, void *entry,
-> u32 entry_len);
-> =C2=A0extern int hfs_brec_remove(struct hfs_find_data *fd);
-> +extern int hfs_btree_max_cnid(struct hfs_btree *tree, u32
-> *max_cnid);
-> =C2=A0
-> =C2=A0/* bfind.c */
-> =C2=A0extern int hfs_find_init(struct hfs_btree *tree, struct
-> hfs_find_data *fd);
-> diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
-> index 490c5e130da3..d650ae8e72c3 100644
-> --- a/fs/hfs/catalog.c
-> +++ b/fs/hfs/catalog.c
-> @@ -271,11 +271,8 @@ void hfs_set_next_unused_CNID(struct super_block
-> *sb,
-> =C2=A0static
-> =C2=A0int hfs_correct_next_unused_CNID(struct super_block *sb, u32 cnid)
-> =C2=A0{
-> -	struct hfs_btree *cat_tree;
-> -	struct hfs_bnode *node;
-> -	s64 leaf_head;
-> -	s64 leaf_tail;
-> -	s64 node_id;
-> +	u32 max_cnid;
-> +	int res;
-> =C2=A0
-> =C2=A0	hfs_dbg("cnid %u, next_id %lld\n",
-> =C2=A0		cnid, atomic64_read(&HFS_SB(sb)->next_id));
-> @@ -285,88 +282,13 @@ int hfs_correct_next_unused_CNID(struct
-> super_block *sb, u32 cnid)
-> =C2=A0		return 0;
-> =C2=A0	}
-> =C2=A0
-> -	cat_tree =3D HFS_SB(sb)->cat_tree;
-> -	leaf_head =3D cat_tree->leaf_head;
-> -	leaf_tail =3D cat_tree->leaf_tail;
-> -
-> -	if (leaf_head > leaf_tail) {
-> -		pr_err("node is corrupted: leaf_head %lld, leaf_tail
-> %lld\n",
-> -			leaf_head, leaf_tail);
-> -		return -ERANGE;
-> -	}
-> -
-> -	node =3D hfs_bnode_find(cat_tree, leaf_tail);
-> -	if (IS_ERR(node)) {
-> -		pr_err("fail to find leaf node: node ID %lld\n",
-> -			leaf_tail);
-> -		return -ENOENT;
-> -	}
-> -
-> -	node_id =3D leaf_tail;
-> -
-> -	do {
-> -		int i;
-> -
-> -		if (node_id !=3D leaf_tail) {
-> -			node =3D hfs_bnode_find(cat_tree, node_id);
-> -			if (IS_ERR(node))
-> -				return -ENOENT;
-> -		}
-> -
-> -		hfs_dbg("node %lld, leaf_tail %lld, leaf_head
-> %lld\n",
-> -			node_id, leaf_tail, leaf_head);
-> -
-> -		hfs_bnode_dump(node);
-> -
-> -		for (i =3D node->num_recs - 1; i >=3D 0; i--) {
-> -			hfs_cat_rec rec;
-> -			u16 off, len, keylen;
-> -			int entryoffset;
-> -			int entrylength;
-> -			u32 found_cnid;
-> -
-> -			len =3D hfs_brec_lenoff(node, i, &off);
-> -			keylen =3D hfs_brec_keylen(node, i);
-> -			if (keylen =3D=3D 0) {
-> -				pr_err("fail to get the keylen: "
-> -					"node_id %lld, record index
-> %d\n",
-> -					node_id, i);
-> -				return -EINVAL;
-> -			}
-> -
-> -			entryoffset =3D off + keylen;
-> -			entrylength =3D len - keylen;
-> -
-> -			if (entrylength > sizeof(rec)) {
-> -				pr_err("unexpected record length: "
-> -					"entrylength %d\n",
-> -					entrylength);
-> -				return -EINVAL;
-> -			}
-> -
-> -			hfs_bnode_read(node, &rec, entryoffset,
-> entrylength);
-> -
-> -			if (rec.type =3D=3D HFS_CDR_DIR) {
-> -				found_cnid =3D
-> be32_to_cpu(rec.dir.DirID);
-> -				hfs_dbg("found_cnid %u\n",
-> found_cnid);
-> -				hfs_set_next_unused_CNID(sb, cnid,
-> found_cnid);
-> -				hfs_bnode_put(node);
-> -				return 0;
-> -			} else if (rec.type =3D=3D HFS_CDR_FIL) {
-> -				found_cnid =3D
-> be32_to_cpu(rec.file.FlNum);
-> -				hfs_dbg("found_cnid %u\n",
-> found_cnid);
-> -				hfs_set_next_unused_CNID(sb, cnid,
-> found_cnid);
-> -				hfs_bnode_put(node);
-> -				return 0;
-> -			}
-> -		}
-> -
-> -		node_id =3D node->prev;
-> -		hfs_bnode_put(node);
-> -
-> -	} while (node_id >=3D leaf_head);
-> +	res =3D hfs_btree_max_cnid(HFS_SB(sb)->cat_tree, &max_cnid);
-> +	if (res)
-> +		return res;
-> =C2=A0
-> -	return -ENOENT;
-> +	hfs_dbg("max_cnid %u\n", max_cnid);
-> +	hfs_set_next_unused_CNID(sb, cnid, max_cnid);
-> +	return 0;
-> =C2=A0}
-> =C2=A0
-> =C2=A0/*
-> diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
-> index eb119a1c565f..8604869cd4e2 100644
-> --- a/include/linux/hfs_common.h
-> +++ b/include/linux/hfs_common.h
-> @@ -135,6 +135,7 @@
-> =C2=A0#define HFS_FLG_INVISIBLE	0x4000
-> =C2=A0
-> =C2=A0/* Some special File ID numbers */
-> +#define HFS_INVALID_CNID	0	/* no valid CNID */
-> =C2=A0#define HFS_POR_CNID		1	/* Parent Of the Root */
-> =C2=A0#define HFSPLUS_POR_CNID	HFS_POR_CNID
-> =C2=A0#define HFS_ROOT_CNID		2	/* ROOT directory */
->=20
-> base-commit: d536283b12c4597f8fc8cc65a034edb8753a9880
