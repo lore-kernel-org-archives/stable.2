@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350517;
-	b=TfixHgsAqaC87bO3/k30duzEZ0tR6UMMWYsWWOVmmlg5R1seuksDPCEZwB28xXwEp8Q5
-	 rK8FhNNIR3rghSyc+6ceVTceLey57cQs98fER4XK2oLYW9RH6medAGfUgr+c4HvbBr+s/
-	 4oe+b38kj+s51jWvCjZb4r5gq/mGzB9ApDDnKdIHxvMsIWm4OOP4oqUwLah9zHvVZ69nX
-	 Zn91sveFd0L0uyczmCmhW1Qn5SoKdVPjKa6ZTXcGgJZtGkOYpEXDH2AZvkNYGMcXNXINQ
-	 GK4Q/PAWCXP0wxSLRz0wmyhGlyl3ua6+pBvyug9jssNKb+p1GGzW22zWgJz0PVOobvQ==
+	t=1797350521;
+	b=5eUgVrW35g6/z5nZQslvhv2CM3jGh6gy/UwVTHKZTe1ENNWoskL9EK3hRa6bhctAfHDK
+	 i9iQDxMnu839dvlZpFBbtsZu8xoFDJmQ2GVXklI7GQ5ifTHikdIP5walzdnSbf+6qDNvs
+	 nR9b8IaWcOUmuHjjtv5uWAEyja0EuqVnTTWdTseXDepmZFCTMrV8BcaO09lrlndV6BBu5
+	 e9m3se75vDGZ343N+jOgNv2zA6CxNgoaHxfof9pB90gWRaXXheo2VridGB+MvBcCQ1ixC
+	 cnltpF9HJg0CDH6rUv2t7AUBBvE0hDuJzZeEtXwN2YfcPoz5P9YfAHyFdaf95J1AtQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350521;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PtlK9ToJZyfUAvFIEA2BAeMJioSFxVGnxeYyCWOoG9o=;
-	b=XflrlGT8Zpz0NqnHU7raxwiVqTOlJ+SSA19Ja7r+/uZpqaX6eynHo+8DpV7aNX9T4SgO
-	 0N+/w87ap0NI5GZ9J1IiIBJBe0GsXiJDqQ1/XVtB9httkf+qGPoXjC8JOnhirRfYrCY2d
-	 CLS3c6n7BE/78FCu/LaAlIgOQPCHaNrglaQ8Ry6olsR7N0KeknDQL/waW8PUSZD1o/YUh
-	 RigXriR+9xvCH8cvp1si61DJqgtwobLw83Y+HUMV6kEDJA30fmyTRFmDWyQ0u7wVbKk0y
-	 zMZ9UdFG3F3kLmFq09yPCd6i02aS4KAfLuOuNYrW3VGBn4Y0FmZNrbT+16QpsnALk8A==
+	bh=2CqLkPYOq/06WqBsULN7jcEpEV6rt4WL9Np39CYP5Eg=;
+	b=3cOqR3WminfE3u7ngEs9TvIV/KTJ4bic1K1EJDOsYYKgePu0fTtY1Gsf19WtzWSJjR3p
+	 YRVVcRQk/3Mi5SlaCqo5prjYAboBgqZptbkyoGdCbqJ1fU+lBKbo6AgXrY7CIuafhc7EX
+	 Z1CJVF4QrGs5ioqlj3hI45KJLN2/lOhBpArmWqwZZVafv928tGCcdYn8YceEv6tMZWCQJ
+	 5ZIC0xB9eYgiFoIMV1pOOqe8sulFUyOmcKNFl83cqH3cIKu2UWK0KAV2M7vXFiNkFISn5
+	 mx2H6QsVXtp0p5zvq40vk0+Kj3Gt/U9T9BG1QlkkZbG4+siLmpqmY3cJOxrFyf1iixw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sz7DZLJN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bw+Pe1CX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D95606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0673606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sz7DZLJN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20EB41F01566;
-	Tue, 15 Dec 2026 16:01:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bw+Pe1CX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009A21F00936;
+	Tue, 15 Dec 2026 16:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350517;
-	bh=PtlK9ToJZyfUAvFIEA2BAeMJioSFxVGnxeYyCWOoG9o=;
+	s=korg; t=1797350520;
+	bh=2CqLkPYOq/06WqBsULN7jcEpEV6rt4WL9Np39CYP5Eg=;
 	h=Subject:To:Cc:From:Date;
-	b=Sz7DZLJNABIY3H5wX+8W2A1CrfMH21IG02xI3oY0WXvWaEGhoEZCHfgYMJfd8tKdn
-	 2Dtqp7igHULIW8AXOVDVxm7VbBqGN2PgYANuvZfPpW/L/sK97OENP/81kFQgbuD8vx
-	 /BZiQJpo2o9hUEXVxzlIpKhirkDGwqzqKLHAw+hg=
-Subject: FAILED: patch "[PATCH] cgroup/freezer: check own tasks and descendants for the" failed to apply to 6.6-stable tree
+	b=Bw+Pe1CXGKgYwI0Cf1Nj8BRf1XkQn/cyi/+IhJTL3t64tD86GeYzFuDPOSMK5nbU7
+	 nE+2+b/GOxHPMGFEnqzgw8NZyEPKlNvAR4TJyKamsC2B3Xz6GFjFWh1h/A22PJz6b/
+	 33fCl1wH4n29QBIRUEVrzGWZDFvr//cE0/vIvzzY=
+Subject: FAILED: patch "[PATCH] cgroup/freezer: check own tasks and descendants for the" failed to apply to 6.12-stable tree
 To: shakeel.butt@linux.dev,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:48:02 +0100
-Message-ID: <2026121502-dipping-stylist-47d0@gregkh>
+Message-ID: <2026121502-giddily-fondly-d1ff@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 4e381a1ef59ed36fbfcbb2061bad057a3b496d92
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-dipping-stylist-47d0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-giddily-fondly-d1ff@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
