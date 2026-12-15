@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350628;
-	b=09EB6fJNPY4SvS25l83SWy8LT3iCmKXAOxtlBeKjzi1OFm16Jjc851kJLmdf8b++2eoX
-	 l/5zE055twt3168/YY0Ja8/xdeAr3N0eaYh4QrG4GrqZsXmDCkzarMDb/Qs++C1WA6oig
-	 X4I9gjhm9gOUPf+eQJ/Oj6Rl3i/uIBWX1vDb5S0sbYxYsmCarT00EcdHFxnx3u6Nj0DDl
-	 noj82D9mcVi5ld78xRMCVEbhlCa5bTEiMLyVVU2yAW0OTkjNWm8qnTO43UPypyilecLdS
-	 2FzOmeL4SKVqMRv+famx8oOWpwnbjztsJOAgkUqS6bq7H7tAWM0SgTRXDW/rUD+U0oQ==
+	t=1797350631;
+	b=lqWzPxFE7a+zbSYeHg2X40ruHBA9TGuufpaMsPp/uRMH5A0UMwinL2nosvyeyzpJJNkT
+	 GLIS3R0FMWHJnr/rTRrGbPSRf79W5tREtzLqmgYJxTVu35hSIpSQhk1ZPLYkX4r7NC6WY
+	 /8RkLYRHRQEoKie3Nkxo9roEFqFrf8Ml7VwFErkmX8g72uTTH0yuJQCri9U+Fj1YawKhx
+	 HQUcbnc52/w/fciFs0vEbWlvgPJDr7+ToXNkhw2EM9sLMr66HZll1NivzbJXmPwiv9rek
+	 7l/pVxdER+3VERCU0Z3rGJWbtqT6govHGPRNpYl/VzKjber7zv4m09uOPbkI1w8d9Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350631;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7rM3CnkeTIl2/LtqFxuCGAzEIQqKnviZqWDEOxsz57Y=;
-	b=gWAhOa4oxDZj5hM6jtQ8sPOdfxvRDx/Ukb7ahGC4X2B/qBp9pNe8FjUXOdOKKlPC/YIZ
-	 Yt8/YdJnaHiMtjPW7GvARtZF0PK7NoS5xFnCjCk1HUiOSP53KG0IatpFy5Pv+bfLaJaIE
-	 kAvCa3trzC2RP9lSzZR5WB8yb7Uf4fOwpkSM4jTh4VoGVfAQHk9ZCp8vRk981XKFh7mRp
-	 cnOrZLyiM3RkbB90DITo4QkijxcPaSPTRJv7Xyvq5OuRlKTvfXWmOaTInXs9OUPcmKn2w
-	 bS0dyR06bV23/M6P/Lpxyif1KZIPN89gaMGKA/LI64ZXx9SMEnzByEPBK91rrzT03iA==
+	bh=RDtXSm2l21laoPjXDHVNI+dXKT78fNfyS9fAJcrndKw=;
+	b=OgpzQJwRPrwSMqN2S0Z01lyMAuVUh+TqRzlhb5AvCd6ekZrYGEdc9ACXooqkQWWDbk+j
+	 v+VVTcNpVUwuBAni+TpgakYirCnRSB/RL+WY/7l7uSJurjc4SkG98rKSc0GPWvWhOXElF
+	 Y+FyTdxCZTEyzz9ApSVRHIuDe5rEw9YvOc95feX20Hss1tUQzGSHLkhtwKHUR8LGZgOJp
+	 vfv04XPsztGlPXF2G1X1n63BrQHEh2nwQCLsU9cQEjP/ZkAZdAYv8FGwOo9tBPbXVn410
+	 7F7s9YeXLyu58H4eHPWtxjRqkF4KD0+/6NNgzbNBrcsV01vbfhMENjjVdNm/NdhkqBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CJK2oVOT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DgCe873i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C221A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD28606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CJK2oVOT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9291F00936;
-	Tue, 15 Dec 2026 16:03:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DgCe873i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06E621F00936;
+	Tue, 15 Dec 2026 16:03:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350628;
-	bh=7rM3CnkeTIl2/LtqFxuCGAzEIQqKnviZqWDEOxsz57Y=;
+	s=korg; t=1797350631;
+	bh=RDtXSm2l21laoPjXDHVNI+dXKT78fNfyS9fAJcrndKw=;
 	h=Subject:To:Cc:From:Date;
-	b=CJK2oVOT1B38kBdQ9hkdTeUNqjcHOLS1CoYjFsypjgviIibE4Ie8a9ZcOp7FLKej2
-	 CkyAmRqI6V6aEyDmpPLot3Ox5OW4J9qFx87Z1jpdaVjd8vmPJDOeEum0CJYEJiPEFJ
-	 P5QROtfMPLkPkBERB1RK82dS2Zl+Tc27RzJIdk+8=
-Subject: FAILED: patch "[PATCH] lsm: don't call d_path() when current->fs is NULL" failed to apply to 6.12-stable tree
+	b=DgCe873imbPueVLnzGDOFHEXx2O85/vyknwImbEB9L8vXv3XXpXrll6+2eHRlEpLT
+	 asKh7ByVdJn4B9mzw8fBpmPknORAuu7WXFsg7QuGXNee5loI6N/07VA1DW1Swsreoo
+	 actrstKw5MAOEkoXPyjHYn4bQtCSh1yeeujmf4Bc=
+Subject: FAILED: patch "[PATCH] lsm: don't call d_path() when current->fs is NULL" failed to apply to 6.18-stable tree
 To: drifabdelmalekmohamedsaid@gmail.com,paul@paul-moore.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:51:40 +0100
-Message-ID: <2026121540-protegee-avert-e2e8@gregkh>
+Message-ID: <2026121540-landfill-bleep-d40b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x cd045136b894113ca6e2a828738ba7c9a018723e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-protegee-avert-e2e8@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-landfill-bleep-d40b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
