@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343986;
-	b=QdgZ/RCRbwDFD3TS8B9vVcx27wcfk2Z+w8TJtL/KnL1BeJ9JyGkwKL/4O2uJWGHzoBpU
-	 zcjRVUFiu5K14/wfXO9m8VH/BPGRiDVpCy4X3EBQYUgApkQiJnAeeA67NceYrv4vLMB8e
-	 WSGrstehd0wWWZVdXHeEECVqMIujAYQ3R+cGVka2DmafVi6P+IU6XZpQJ0OzkbWQR5/68
-	 oG9J3NPdlC73Vv7DeGpUuKD3f+KTQ//7dEJeMJ7onHtd9YLz49msv0TqhPMHB2z1is0SE
-	 RoDvSUuj+nlq+9HIOMVBY223JHe9uP+m1ym5S+/XZq4dKKiBTsl8JV92Oz6k9jOSjWw==
+	t=1797343992;
+	b=BD420Uy30HVeTUgEGTI1pJc3iMuAz6gQSvutDziubGmxkHxwIZRfIqT4Az91uexmBHHo
+	 RLCyNn4FFFZhY8e4umDi+O+w3pu4OeH8VmDB4oUTHscwkR0/wPMCJ9bsbKqHQhQlcqvXb
+	 TFOIoRR6r7WpWBvY8Fu/dV4kkiBg1GxZwyNSZ18kP6X6ncpOO/JyyMaARgV5oofaweD8m
+	 Gxjs1IYcy0bBfAIHAr8XRUYoMhkSDyz3brmhIDbyYl9j66UwxmtyxuvpENzSsi6KTBd5n
+	 MyrjD4vcHaKgON6Os9NjinHRfbZRgFlI+NTJDnesz0sEhX7+oVgYLuSIV3vnO6TwbQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ycdgk9turqo2dk2xhUpCAiLsZsFcrWWYBt2FE/noNZ4=;
-	b=2DBXnknO5l5k6oq5rwYR1LLtijVkF0zqh/IrT4qx4HaICHOKxD4zQw7YmO0DF+QEiQAb
-	 fUz5yeFohKMwz9CijgsfMHTzzNsA9fo94SUTuG5dhJD8CUHpDxuDL6wxIU9CRiKxNhloY
-	 0Xdn5o04QnISrnHd/c5xv6utfRT2k5qTmVHtlirTMM/fVpyjKTzFfUQvKC89Xlsi/C1Ba
-	 DcFgSx2TtWusMDftjm9FNz45297LGOK0uvJ4xcRhbjZ9GBv6dWUn4Klt77/PPjEMeEcGx
-	 K9k4kGgPUOZE2D9Khfp5cYjuyJsxVCINL822zITrf+Dd/rbl2JuyXJ1OmucKvv0L7qA==
+	bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+	b=xdGu/LPJ4lMYcbMeKJS2HxgMY+y85bdjewBM/5YXrBJEIjLFtWDqcUchc4i9Y/oXLlqB
+	 R7SbiEw0KixWv0+0FAFI+iaWyqGNn+Xohj8hytQYQIBvG74BFypQJKp+tkqhfAcgwwC1A
+	 cZ8XBw20T83ccnjEa6KmD5L/v/8ZhzNbpmPYIoZaDyQmShKpSRpDuFCWmpDlkZdnSbyg6
+	 MIvrVfbqIEGiThZ06nd3rGYTOc2Ky1DqvYIDitVRbyX8JCVkcujZhM4sDdY0yort47npx
+	 K44En09quQw53TDrcieAKvlajgpqoTvbirAVp8f4Y/uqLTN4ZP2XJWDG7v+rce0Y4lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a3XvW+1+;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27F1606A33E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27F1606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9834A606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9834A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a3XvW+1+
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso697306b3a.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:13:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso464170a91.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:13:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343985; x=1797948785; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797343991; x=1797948791; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ycdgk9turqo2dk2xhUpCAiLsZsFcrWWYBt2FE/noNZ4=;
-        b=a3XvW+1+Vzv1QVRPrTZD9mM1xdsU5b9YOAqT4BO4smsellAFYWqOogcctgZbGQKDP3
-         pIYDv69YGn3WlndWEfcTpiobg4mp0cA0pFw6hqGkU5A6748iXPXiZUGDQy0ByO03MRDS
-         N15jpH4BDu+23SJsTZU8UR/ElAo5vDoilLGniBWSsrAgo0oBiUQxk21++ZspzPk9Xz/B
-         AANQ5guC+TFbBOIx3ZMKrmFFx98++0Ipg706NLQDvT76eQAyaWagXyoqy2aQF1/NLPJg
-         ZzDV4E7N4ZUkkfeu8IWlcbOOHg/hrpXvNt8mrMxE+OytIQZ11YVmOPY836S2fqDeM2ZC
-         4rJA==
+        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+        b=oettCebm7l6rgWJeMdTulWuk0FEFrmz3WdNxodE9y2at2S2z8+FAYX0ybRQaByvJRH
+         See+brFsfkHcrUrYiaJZn9il6kNawiPdVKXFBKb1XJx6xM6xxkDhzmT9yRifBHemq6q9
+         JEjB9LfGKF9OKkt1IELMPExZaLGGiKfYu+Mm2EtKi94hL7I9XFn5TTAfl84eOI/pG24o
+         4ap1VgsPu7g6uf5KcBFkNWVwhNQeu+Y7GTMh2IoCw6uGQOZyE3fZGYwsqCK9CGvGX9fm
+         pyxGKKTROuukEzD9l0Rc0DCZjNPEy53ZOCsqK8MhpHPzuyRvyErqIQM7ztlBNBEoHhYy
+         tmuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343985; x=1797948785;
+        d=1e100.net; s=20260707; t=1797343991; x=1797948791;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ycdgk9turqo2dk2xhUpCAiLsZsFcrWWYBt2FE/noNZ4=;
-        b=tiY9u5mRhFiJODft6UqXGvY3ubil6BWNzIYxQgJWmxupTtTWQVZFdr1osW1cEADma8
-         znSOrtPBD0c0DJ7s+3n1/vghMMJkmTW5WLtax7DYMXXqmMWUHnNWV2gQriPQ5QM08Ij7
-         Y6jk7qkW1O4kiO3FmKBeQT6kBQ3wNE913o6m5OGPT7FrMcx0ZbPUAaAmtDiB9/c/LejP
-         +i5uL5Dc2y0z0ANx8EChb+mFPMEIIbgCYfQxUDYD/JfXDpH0uh9/ruUonFYa8I6W+sHf
-         mGgNXIwyxRKucEyksLcrSOn4Z9C3d+t4SKF4d29QFemDOY3JRq+UiWXsLQ5kEtvL2DRA
-         SLvg==
-X-Forwarded-Encrypted: i=1; AL+hErEsM/PbxTOCtc0oModD0wi6MrPaPpgCB9Qdup8kx9Bs2Pd386VFUsxLU5SJT4jn6pr5hswXQvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ+Mekeoam3vzhiQgLyJxbVgexKi6Zqh5taaeQgPpMUxG3giAe
-	BqrIhAzc96YZIFmqjsN1fwvhkDIrYmBc3d3zC701Am0/NpopZBY/Gh6Y
-X-Gm-Gg: AZFdTZcvB2p+yYhac1MmzQ+JVAvBVMMNyVIohAJHtYrlek44dDzFD0h53P6z2pa8POC
-	p5hWRrlVyHlet9Hyvfkovzp7LKh6EgYsg0f5tON5xqR2mO4A3PzMkFG6NfzTBt4xDyOJG02Aykc
-	xNo6zepFaXOGrgY9k7WoQ1kHHGgjiJBSJR9hYmTlfX7sVrpr/FNGXvzdbDSo1/mwOkCOR6kA+Lm
-	tXrNf+FyfF6UI+DelWs3dQZyAs7367FYS8wtJK20HLeXghtbRv8DEN7RCNy3yC3Jo4T1v93mHdE
-	CMRn0mWEkkTMpWNim5fOZLiNW3jWIOsID3WZS2RQhhWtyo65ZdPpd6pzNrFOOfVAf/wse3o+Qoc
-	Z3xmqscNnY3Ud+6OMnp5BgF+ozNu5xuGKXaMZwv5B7nPcvFFHoKZLYyLZua8uieHcGkcnQClQL4
-	jFmyZtgx85DMDrYqPChC2Y8GIdKbne1aOPWQosHwx9wMnrp0Wa+FdWWgoBTL/heeg4mSpOcxy9x
-	dxCv9F2ECDUZsKkCJthzRJQF4R4Bu6bSUQ40KdtGl5EIzsxd4W930gb0HrOoM+yhxw4
-X-Received: by 2002:a17:90b:570b:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b931cfdff5mr1367490a91.26.1797343985226;
-        Tue, 15 Dec 2026 06:13:05 -0800 (PST)
+        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+        b=EqVTDwLSOCP/YUA15gNwnRtqfvFaMPhKkxXJJRoqNA47S8zoIIW3uECaj/9mZR7k8p
+         gTAEyPli56nVCdUzcaYWRk3w8HLy8RGMY1FHfyLiW9mX0maUg5diMZioh5iSAJbr8kmk
+         uvEo9g/qL1wx0lqVNyVkQLzQcB7QddCff8quv+xETuG+dzwn34CWaZliNXNemmdm7F+V
+         uVzHvTtACrLLxrX5H54dd68VyTzy1+/POsCc8pU71o7AaJrNar248cG5WfxPZuZhAuYn
+         e3Qt/Ee/YFgwiWX81ifr09JiJb765c+BeQO7JDwYDUbEw9lgBAo1xPd63XRT0Cpt0hQy
+         eHvw==
+X-Forwarded-Encrypted: i=1; AL+hErHc47+WuJ3qzsTPKypmKF3zQS6C/Cv4/wjzbKvzMeID7crDnnuZu6TiQsvUbTzK/im1ME+RgoQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWDUiZpx9ZRe3L8Boy9m3bZSbCmERSFmRF0ff2pajmmJkm5n73
+	Q9U86KNmugkAR35SxMHezLENFtgexjj3R6O/OzfMYK4kwPBxxw/pi2tA
+X-Gm-Gg: AZFdTZfM6U4c4PHTY3SQK5qfC/fzWkHCktmb4ioZrVC82U8b7bHvi3gmf7fCqwiPn/p
+	5woExwoorhSrOo56p7gge1dtpE9m2sejLL0eUElV5LknJiXaz43+Yz0Mr7s0OXyoDSl8daiB6W/
+	T1Vt2gsEtiI/If3PJBNk6Q7mnRQOucghauOzztZhkHLx1Ft+6FEx8WRDkQiDTP1uZYCm/lsos3s
+	LO7tDNh1NRKvm5Rox+rwBnResbeJtO3x+zSGZsGZyB7TeLHo9YXy82mG4O8LnpnahcfcdcaaX0w
+	CuI/XhNL9N7UsZqMvbeXpQNumheNEWskHXTo91U74mDFE0Rs1+Hj8MOEsoBt9zDRmHm/LlxaKYs
+	cYmnGN74+3gNUoQWqZ6upky4BnKPevGO5YuQu9usOHGbN46G9nHf6Hl3PltIXazPLhS0jkqHDaF
+	LrXlQE3dQWUSQeNVxQUSTrTOpNT80Da/BnlpwJQReF0vQJn6Vdsw+b4/ZsU+lMKI/uSsjovm4Dt
+	rhqZu9HsMUrKOTs4zE7/Df9NvWpPI8/CFtzYSeQv+oXm9dkGntzLc1l+O5ahVK9l3WSCHgmoefm
+	D0SAGbuf8mlmbtGwGBhhP8vmm6fXJ6kii4PqncnlfK6qvsVJBeJuX6QEbhBVgL6dqLTSCRo2xtR
+	DCA==
+X-Received: by 2002:a17:90b:1c12:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b8ea01a38fmr8525893a91.50.1797343991039;
+        Tue, 15 Dec 2026 06:13:11 -0800 (PST)
 Received: from arch.localdomain ([107.175.82.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.59
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.13.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:13:04 -0800 (PST)
+        Tue, 15 Dec 2026 06:13:10 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Sebastian Reichel <sre@kernel.org>,
@@ -92,9 +94,9 @@ Cc: Weihong Guan <weihong.guan@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 7/8] power: supply: bq257xx: Add platform device ID table
-Date: Tue, 15 Dec 2026 22:12:08 +0800
-Message-ID: <20261215141210.617139-8-jerrysteve1101@gmail.com>
+Subject: [PATCH v3 8/8] regulator: bq257xx: Add platform device ID table
+Date: Tue, 15 Dec 2026 22:12:09 +0800
+Message-ID: <20261215141210.617139-9-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
 References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
@@ -109,40 +111,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The bq257xx MFD core registers the charger sub-device as a platform
+The bq257xx MFD core registers the regulator sub-device as a platform
 device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
 modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
 the driver is auto-loaded when the parent MFD device probes.
 
-Fixes: 1cc017b7f9c7 ("power: supply: bq257xx: Add support for BQ257XX charger")
+Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
 Cc: stable@vger.kernel.org
-Tested-by: Weihong Guan <weihong.guan@gmail.com>
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- drivers/power/supply/bq257xx_charger.c | 7 +++++++
+ drivers/regulator/bq257xx-regulator.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
-index 0876886a0b10..1fc44802b488 100644
---- a/drivers/power/supply/bq257xx_charger.c
-+++ b/drivers/power/supply/bq257xx_charger.c
-@@ -1352,12 +1352,19 @@ static void bq257xx_charger_shutdown(struct platform_device *pdev)
- 	pdata->chip->bq257xx_hw_shutdown(pdata);
+diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
+index f45c14970332..8a0477244789 100644
+--- a/drivers/regulator/bq257xx-regulator.c
++++ b/drivers/regulator/bq257xx-regulator.c
+@@ -372,11 +372,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
+ 	return 0;
  }
  
-+static const struct platform_device_id bq257xx_chg_id[] = {
-+	{ .name = "bq257xx-charger" },
++static const struct platform_device_id bq257xx_reg_id[] = {
++	{ .name = "bq257xx-regulator" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(platform, bq257xx_chg_id);
++MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
 +
- static struct platform_driver bq257xx_chg_driver = {
+ static struct platform_driver bq257xx_reg_driver = {
  	.driver = {
- 		.name = "bq257xx-charger",
+ 		.name = "bq257xx-regulator",
  	},
- 	.probe = bq257xx_charger_probe,
- 	.shutdown = bq257xx_charger_shutdown,
-+	.id_table = bq257xx_chg_id,
+ 	.probe = bq257xx_regulator_probe,
++	.id_table = bq257xx_reg_id,
  };
- module_platform_driver(bq257xx_chg_driver);
  
+ module_platform_driver(bq257xx_reg_driver);
