@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350597;
-	b=dtlhFAl3/+wN//uX2Zt7SlQlgDpK5ec5+Vauds3lxpVZ6Tq4ueNBuzpKb4lxYdK57eTL
-	 F2aljy3i67sqbpuxll4G9zTX6QNWqqbhuMyH/v1MiYvgtFhlj4rdoQNyRN3CPRIL6aWxz
-	 MfknxDZskThnisO+P3kC2HuoLfI0ILPslECViJttPz2IgIrF9MJ6UBT/z+IkO2EY2ci1s
-	 1P0zpq6I9O5M+mjoId/xOkHsF3Jan+2UleQSndVDfBangG1qxHZU4DVwRu7CgewXbPZIw
-	 yl2/y4L0tD4inQ/VnGUSgc4JH0l97JCIO5NzL4t0FneHnhQDQGhtSte/Z2wT1kPQxmw==
+	t=1797350600;
+	b=pT+2RTB/yxgXhQzAUrNmWRWblqimbQF5u8rKYvCqenwOrI1A+DyzrtccuioHNxjOw2BT
+	 Ve7nBHyz/3p1klNivW1CNWihGO+eV83yJU1wkFyqBNFMSfs+KLhkOFZhNec7EsPZl8ffp
+	 dyk+6EFPa/kpIXPkCkAt1QGVbzLAUtlAjOqu6YSiKCwdJGFe3vf2dscL5I/bxDBjGrfT4
+	 f8ojQXXp/0RYGPOqxY1GXQH5AjiT+nhfP3ziiN7a2nWoo8WPauol68Y5SFL3OSfJUKzGk
+	 sVGDdIzj8cfg4o0SMHKJpfvU6WZbLGCx7SJzMF/ehTL8C5aoy2SGVS5GpnBYR2ppP3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350600;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DshKXEYvLbCNgJynCS8udpLuvSYDU8x0qlylQtphbWU=;
-	b=h5krddpG6m74+VrpTn+rAkQyz5vpOSTXh4ryFpb0NsfncF9pRq0lynqxAwFZmLr71g/c
-	 bDei/3TN8pHrMI/yP2ttLdj9TqhjVLEeBRs7C6ZI77G6gfQMZ5P+2egRXzcN37rWDw50k
-	 m7SjNZGzuXUCWsgpk+ONTBF5TgMixHOZd6J9F4laiqriZ+MNVJbaTTPn+1YTss43SiUb6
-	 uPsugpbkv75GYgl7dWmDU3EAg0yB8P3wbeurn5tnQ+skxFLN7EGUfxCy8+tO3mnJco+r4
-	 ZMS9OTIbglSl9Sf1byoJsr7AgFi4txJhoVaYkMdHtgvrf4+jgqIgCVvWQQ5abz9Qf5Q==
+	bh=6nSxsh5EHZPZAVbBhhG+V1n0HM7z+7EKXYJ7agPbmgs=;
+	b=UnqpGUqjWH/5XD0Q5Xl6sgejYne7aGCfZXVgCPVChhaW5Qx2MiZnaUAJF4cM35iTQ2Xx
+	 sVbHy/tAcH7Xl/dcCekH8A+rakMMsUY2pUifJcuPWKdQ5e3Eav/iTdD0ZRsTAcdToWD2e
+	 GJ/Q9y5jAw+9RHuZ7B0lu+CIOFQFJfHkIsTFf+db79hZj+kwBCzOKMkmnulaL0B2B1top
+	 BLAU+SqsX2ueFdxWaSaPILWMzqx6T2+4jvSM6/QPLAt5niJE8f/tZGS86PUCeRSBLUE12
+	 fQEi+ZlUHR6uperb2cESFcdbGAkH/Z+t7QMHaF0VnTIA75PdS/FL/kxyJbK1fkng78g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OYJ949/f";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujC97J5L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A69606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F466606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OYJ949/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1300B1F00936;
-	Tue, 15 Dec 2026 16:03:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujC97J5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA01B1F00936;
+	Tue, 15 Dec 2026 16:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350597;
-	bh=DshKXEYvLbCNgJynCS8udpLuvSYDU8x0qlylQtphbWU=;
+	s=korg; t=1797350600;
+	bh=6nSxsh5EHZPZAVbBhhG+V1n0HM7z+7EKXYJ7agPbmgs=;
 	h=Subject:To:Cc:From:Date;
-	b=OYJ949/fXn1nAQUWkjmqmIcn6QD3dyStBoUiTnDlnKiFvd8siBiF3ais3IH2BTycq
-	 dObaWxOJXQcQZ/uh80ZyQR6OGaQxoH7o28s+WbXAKF/1CxF2OBRos9sEfCSrQ0u3Xn
-	 AQLVg78U/5n/2RlXDSRE9UfKo2yEb+00pxTVHwUU=
-Subject: FAILED: patch "[PATCH] kprobes: Cool optprobe when dequeuing from optimizing_list" failed to apply to 7.3-stable tree
+	b=ujC97J5L/UuNtz29Dn89MoUfPeHbXb6V2CGuAkVdyTpd83Ky0xyZsoKiQt+bkTE6L
+	 RqZDd65ONZmo5oPM76Mu3sCBlNUt7AOViTForG4rEkyunkTkJdYiteLWndWMnt3X3L
+	 iO1NE/XGsbtVePlCjk+PZ8DvpmCtlA4a1d/oY6yw=
+Subject: FAILED: patch "[PATCH] kprobes: Cool optprobe when dequeuing from optimizing_list" failed to apply to 6.12-stable tree
 To: mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:51:14 +0100
-Message-ID: <2026121514-barrack-quench-77af@gregkh>
+Date: Tue, 15 Dec 2026 16:51:15 +0100
+Message-ID: <2026121515-politely-harmless-434b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 49bb2f84fec026377a55b3df19b992082ab541a8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-barrack-quench-77af@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121515-politely-harmless-434b@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
