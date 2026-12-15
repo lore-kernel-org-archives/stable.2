@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.119.12.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353390;
-	b=WxMn1uLHNtj67yNhPMZGBlMbNkAoRGkVK2M9wpwMb49Zc8rV1HSQVuXx8DDKYJpXiCAz
-	 mXrKlpbvuXStJpwlKafmCXv8L+u1Mng4oYbqoSZyHZxnYhLT9OF41iNtYN0DOHCgXcb+F
-	 Avt21LbSyi8206PJ2rGLynddMq2p9VscmJG5ra7mO7og7dFjnt8MkhTfhuDsEtpT1v51J
-	 6D+eAKdZccGiaAU3J3pefjGgndGXMVUYOCgU6HUKOkoguYjz4ASRuXDs9fLEZ8nSmS1gX
-	 jKzv261dR+rPwGaTpf9tS/yPxhFJpq1Vrp3MLBEJBpvZd10srOkKh4JVGMSJHrEjgXg==
+	t=1797353418;
+	b=T856UR6F4fHXxaNbFxslb80f4lSlpfOkLvHK5YZp5aaPDMPR6OVNQPc5gEcYptEwKWwv
+	 WZLM7xSkFivjGCMBj6QWnJlfxU2sZBYlfbHmSgDvwwlplqsT0BOE03OrX6DyilXZ9TWXp
+	 H/vQnG9yY70+MqFI3Nrq0Ua4sC8LQ0PrfaoDQxkFn+LX4YPr4eHmcZRD78sKCROxZ6D34
+	 PcW+iC/PpD+SOGkgX3cHhRkZ3Ghyo3iIiGKkJhxYp+KWRwOOaOfqtpp7rXKmLv2vIUXuE
+	 M8sq1gn4AnDRYJSVZFIYysUD2+EZrYeobS7CKQSNChbaO4p630ljU85/+43s8nnYL7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353390;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=zQUbfVpE7ZO0CL4TX2L1WuYnsEBV87x6lcyJdWwdUSs=;
-	b=jCcPbxhF8c9SrtyvBZqPJdY/Ip+XrPhlBADOAiP+fehFziw/mBUBwKqUbXqKoiJ2LXJe
-	 20HQDAwVAumsIguwlEXmaN3pPvWBxk4VLCXRU4tsSB3qAwcsQr7WnOw8Oqfbg9pIIEMqZ
-	 AT+9EjOJkCeKPkiSv9msE5bhrmB1d6JT+ZE2XjYxhntdXeifn9Kg5rjNmBfgOIvPIys7H
-	 uhRVZ367eS/evD1V7xIsvarwP9paWgAYbFdaA6TxnplPREqhouAqZpeN74V3V0nRNOAhU
-	 LeEYSZnJeSwzNCdIb5b9xYA+SNrCuUmd8HHFtM1qHCP10q6tA0MDg8bKp2rKF3E2IWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353418;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvEsOZ2u+cwc=;
+	b=KD9lO0bahbjX7DN1KN9WHjnGbC2EEEQ45VJR1q7P6+Wasfb+C0yXv7vaGRbz9C9NHVuC
+	 Nw89f1Ac18WP9uz857cA91EzF2YFqLzJCWKnBNpSnhqFcxp05ZXc/E3OWCVfH0QgzvsJV
+	 87zsG0dqsEdP+1nFuERvRmtZmxiQNSEKkow4nTuuPIe8dpezmIrqtVXc2i32AP0puOVwV
+	 9BhDnkuUwjEulFoYY+nIblRLThGLLgntg55XlsVH6KFSAAzC3j5qMnIVGk8fEC4CtJ/kt
+	 dSYvLJYAKSn8yl9XmFqXEkTgtsjnlXVmc5Qg9bSPo7tJ0hEquo1tvQcZgO7F0jtdaIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maze.io;
-	spf=pass smtp.mailfrom=maze.io;
-	dkim=pass header.d=maze.io header.i=@maze.io header.a=rsa-sha256 header.s=dkim header.b=svQGYeTE;
-	arc=none smtp.remote-ip=93.119.12.212
-Received: from ender.maze.io (ender.maze.io [93.119.12.212])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD8A606A326;
-	Tue, 15 Dec 2026 16:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD8A606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maze.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maze.io
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maze.io header.i=@maze.io header.a=rsa-sha256 header.s=dkim header.b=svQGYeTE
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 214842B8E2C;
-	Tue, 15 Dec 2026 17:49:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maze.io; s=dkim;
-	t=1797353380; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language;
-	bh=zQUbfVpE7ZO0CL4TX2L1WuYnsEBV87x6lcyJdWwdUSs=;
-	b=svQGYeTE4Jx5+ppuUv0uw1jRIPNnElEeBCtxyDTmfFB1Adh5MBmwVBZrvKIWND7wbTyKdB
-	lWMseCsRcupHuspL9LuNQFjc/f/JGRfIHp+Q0ttSo+1/pbw1KpXRh499bqzlknnxOIFsUr
-	NyyDbqYO3ecgR/Uwda3DpvmEb5xKR4AJHh+pGmif8QI+3o0t1QU8E4loh7VtEos2m6QFXT
-	fVnDo11xE2Sy/lWXPYsSV/WLLaW5JOyWg3TwfkxTdRgIviSKIB+yftAtMNWjol3CpwweB0
-	ZjZhC7Q82MzQzFs1kl8iE2mSeqyPn0LeI1RIpIpAAn8YfLxGSUc0OFBBlIbXGg==
-Message-ID: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
-Date: Tue, 15 Dec 2026 17:49:39 +0100
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AB28606A31D;
+	Tue, 15 Dec 2026 16:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
+	Content-Transfer-Encoding; bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvE
+	sOZ2u+cwc=; b=yiJNX4YFsWPWqfeChexBZ93rpkEm2A1RFl3WO13reT5AOF0PG9
+	W8ltIkW0j3euqFvFGDAnXw0Zt9IUYej8IUF5801e64bjCnsSrrjXTtdOqKubl07y
+	/gtUj2OvnRL1FzCGrZ5/Re+ygFy+XT366bGgeFOZOLceGA8vJINpvmBLc=
+Received: from localhost.localdomain (unknown [113.200.174.29])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDGjZSybyFrnBNRAA--.62740S2;
+	Wed, 16 Dec 2026 00:49:55 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Peter Hurley <peter@hurleysoftware.com>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] tty: do not drop hangups during reopen
+Date: Wed, 16 Dec 2026 00:49:40 +0800
+Message-ID: <179735336885.18928.4397808741752923451@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+References: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn> <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,66 +64,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Silicon)
-Content-Language: en-US
-To: stable@vger.kernel.org
-Cc: bpf@vger.kernel.org, Eduard Zingerman <eddyz87@gmail.com>,
- Daniel Borkmann <daniel@iogearbox.net>
-From: Wijnand Modderman-Lenstra <maze@maze.io>
-Subject: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085) missing
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-CM-TRANSID:BLQMCkDGjZSybyFrnBNRAA--.62740S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKrW8Kr43tw45WFy7JF17trb_yoW7Aw1kpa
+	y8KFyakr4kJF1xArn7Za1I9a4Fq395ta9xGwn8G3y5uan8Ar10qr4F9F4UZa4UArySkw1Y
+	yr4Yqw1vk3Z0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07b2kskUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUID2shUwEYewABs5
 
-Hi,
+Hi Johan and Greg,
 
-6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
-path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
-not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
-ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
-6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
-not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
-per-frame backtracking masks.
+Thanks to both of you for reviewing my patches. Johan, thank you for
+reproducing the issue and testing v2. I've noted your suggestion to
+add a Fixes tag for cb50e5235b8a.
 
-6.1 cannot hit the oops the selftest was written for, since it has no
-frame index to underflow. It does still have the other half of the
-problem: after the implicit exit that check_ld_abs() models, precision
-backtracking walks back through callee instructions with the caller's
-register mask. Below is the verifier_subprog_precision selftest
-ld_abs_backtrack_both_paths (from v7.3), loaded with BTF and log_level 2
-on 6.1.194, x86-64 in qemu:
+Greg, I should have replied when you asked me to slow down in the lp
+thread. I'm sorry I didn't. I sent more patches than I could properly
+test and follow up on. I appreciate the time you and other reviewers
+put into my submissions, and I regret the extra work I caused by
+sending several revisions in quick succession.
 
-   2: (bf) r1 = r10                      ; R1_w=fp0 R10=fp0
-   3: (0f) r1 += r7
-   last_idx 3 first_idx 0
-   regs=80 stack=0 before 2: (bf) r1 = r10
-   regs=80 stack=0 before 9: (20) r0 = *(u32 *)skb[0]
-   regs=80 stack=0 before 8: (bf) r7 = r1
-   regs=2 stack=0 before 7: (bf) r6 = r1
-   regs=2 stack=0 before 1: (85) call pc+5
+For this TTY issue, my reply to your questions is in the v1 thread
+[1]. I sent it shortly after posting v2 and should have made it easier
+to find. The report came from syzkaller with an emulated PL2303 device.
+At that point, I had only compile-tested the fix on x86_64.
 
-Insn 8 is the callee's r7 = r1. It is applied to the caller's r7, which
-moves the mark to r1. Here, the walk then reaches the pseudo call, gets
--ENOTSUPP and falls back to mark_all_scalars_precise(), so this program
-is harmless. But if the callee sets r7 to a constant instead, the mask
-empties at that instruction and backtracking stops early. The caller's
-r7 is then never marked precise, which is the unsound pruning the CVE
-describes. 6.6.164 handles the same program correctly (mark_precise:
-frame1: regs= ... before 8, then frame0: regs=r7 before 0).
+I manage this mailbox myself and decide what to send and how to
+respond. While writing our paper, I missed some messages and was slow
+to answer others. I relied heavily on AI to help draft patches in
+subsystems I knew less well, and I rushed some revisions after reading
+Sashiko's feedback [2]. I take responsibility for every patch I send.
 
-Since precision tracking only runs for bpf_capable() loaders on 6.1,
-this needs CAP_BPF.
+I'd also like to explain where so many of these reports came from.
+Our research group has been developing a new USB fuzzing tool for
+the Linux kernel, built on top of syzkaller. Since our paper has not
+yet been published, I hope you'll forgive me for not being able to
+share more technical details on a public mailing list.
 
-For 6.1, the simplest fix may be to make backtrack_insn() return
--ENOTSUPP for BPF_LD | BPF_{ABS,IND} unconditionally, so that crossing
-it always falls back to marking all scalars precise. The alternative is
-to revert de1055e7f9e6 in 6.1.y. I haven't tested either.
+We use syzkaller to exercise the kernel and QEMU to emulate the USB
+hardware. For each USB driver we tested, we used an LLM to generate
+a virtual device model in QEMU tailored to that driver. We tried to
+reproduce the functionality and behavior of the corresponding
+physical device as faithfully as possible.
 
-5.10.y and 5.15.y also carry ee861486e377 (since 5.10.265 and 5.15.216)
-without the follow-up, but both are now EOL.
+In our experiments, having a dedicated device model for each driver
+let us reach the target driver much more quickly than we could with
+syzkaller's standard Raw Gadget setup.
 
-Thanks,
-~maze
+We only counted crashes that we actually observed at runtime on
+unmodified kernels. One limitation is that a generated model may
+behave in ways that a physical device never would. This leaves some
+uncertainty about which failures can also occur on real hardware.
 
+During one three-day testing campaign covering all USB drivers, we
+observed 88 crashes. Including earlier runs during development, we
+recorded 189 crashes across 11 kernel subsystems, 95 of which we
+believe were previously unreported.
 
+I investigated the root causes and set aside cases I could trace to
+problems outside the kernel. My aim was to share our findings with
+the maintainers and offer a possible fix for each issue. With a paper
+deadline approaching, I tried to share too many of them at once.
+
+I'll slow down and acknowledge feedback in each thread even when
+testing will take time. With each revision, I'll explain what I
+changed, what I tested and what remains unverified.
+
+I'm working on retesting fixes with the same QEMU models that
+produced the original reports. Johan, I'll work through your recent
+review comments and follow up in each thread with the results. We
+lack the physical devices, so I'd also welcome any insight into
+whether the behavior we observed is possible on real hardware.
+
+I'd like to suggest trying our tool as part of USB driver review
+and regression testing. In our experiments, running the fuzzer for
+about an hour per driver was generally enough to exercise a
+substantial portion of the driver and uncover most of the crashes
+we eventually observed for that driver.
+
+While testing Viperboard [3], we found that a change to gpiolib could
+cause a kernel warning on a routine read of a GPIO line's direction.
+The change hadn't touched the driver itself. Bartosz Golaszewski
+fixed the regression by reverting the change in the GPIO core [4].
+
+The mm81x Wi-Fi HaLow driver first shipped in Linux 7.3 [5]. About
+five weeks later, I submitted three patches for its USB support.
+Two are now in wireless-next [6, 7]. Both address issues present
+from the start.
+
+For changes to shared code like gpiolib, I'd suggest running a short
+regression test against a few of the drivers that depend on it.
+For a new USB driver like mm81x, I'd suggest testing it with its
+virtual device during review, while there's still time to address
+any issues before the driver is merged.
+
+Would this fit into your current testing process, or is there
+another approach you'd recommend? If you're interested in trying
+the tool or discussing it further, please feel free to contact me
+by email.
+
+I know trust takes time to earn. I hope to earn yours through more
+careful submissions and consistent follow-up.
+
+Thank you again for your time and patience.
+
+Best regards,
+YuanZhe Liu
+
+[1] https://lore.kernel.org/r/20261130162740.5539-1-25031212351@stu.xidian.edu.cn
+[2] https://sashiko.dev/#/
+[3] https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
+[4] https://git.kernel.org/brgl/c/e57842b1326c864a0d91c6bc8531496e8b70d948
+[5] https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/b1906cea00b021acea22460225401d5b27bc7c36
+[6] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/680136148021ca3ed8987d93b616a67c7f2a3f81
+[7] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/a0aa7094746b5d30d84e75e8a664353205ebf5b5
 
