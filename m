@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339547;
-	b=JDO4eIdUu+Wj/Tl8vPxrnN9BkbfWij/M37OChUatsF9GZZdykumoFxsvwD3XrRTLBr+x
-	 fHbGTARIEdIeqOP33tdmcUvOpSDIu3er3GCNV8LI2WQ+h/Nv6h2QtxzpAl8Z8Fyd3OmJJ
-	 bxHIAH3ubQYNW9mXwLuFb33sLfYF8cLkMEMbnJetYJ9LU0kfJmleLrFHev31CdS5QNWs2
-	 +oLGcmXEHKpiU99b37CcdYjDiQ1j/io6OM5p3s1c45RHYg/Dmd6gmqCrR+YqG90i+yKSt
-	 ajTcIuq3bcyBOqxndyLox+fe6BMfDtYHpgha9OogprOh0/aBZ2X6HusyIx2Lf30xIcA==
+	t=1797339551;
+	b=0P8ydPPx+qUWYG/XaCPTyaeCwHfpDhw8l2RTzIn7VLOwDnMFDzwi3Lb9es5NlxmrWG+P
+	 Is71e3PrkRzgius4JSdnIqSJUX5bQe0mPVWKp7c0SDltnha7wuN5+J2kYfPDYJeIfU5rw
+	 TRAgrUTvNVzmfEpeSzE38ptti1y5LQF1SQmGmjxAWrl8DofMRPFeSEJek8RdOutqoJpYa
+	 7EQ3+s4yrJ688UoJU1b1KvuLooEskXoFeEKRD6c2Q747Iypcs80zcKZZt2ZJrShHgJ2QE
+	 8dmQZrJlG4u56tjm5m/ShT2GeFcM+rA9jrjdSGD2K+1RInRP/M9a0IkQcHDOG9VKs5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339551;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SRXCELERWrvl33HsO8ikKl1PEPD5h5mvLOtr5wzcVkU=;
-	b=QX/TV+OaP5pea18xLR4bzTFNw33c7OSSZO/MWrMCTxi38vEdWrv4QFZHtSMdFxaJQKI4
-	 0xvw6LsNZWh1hmtaBrCmZ8xGx4BlAMuXHhfBI3FqE4NZd55EyNz1myd1P0GwSozap0A4x
-	 dNC72sPlQ7Xtj15xAyaSlkQCLIPxe3fPdKGo7gTdm3KNjkeQcYgg3xLt3vsjTPA2CEfin
-	 jr6h6PNk4GuweJroqRVHDdygroSxi3Xun9nXv8oyJcvzaGTkHvhZzSxd3baZjeGIZwqzX
-	 CxyUE9ctY0+rycvyaqO3X8kEAwFU28EdaIZ8ojr7zSa/faJTCPmE3Qf3RWe522u8rKg==
+	bh=UDrWvpNdNS6O8uvLyDCP1vU5NtuMKmcVwTirrlkzZtI=;
+	b=qgxHu8t5n7oiSi4xt7JUctXOc26H5c6xGW6ymqyg0BWlB9MQXJUbdnuyM4mzG9kMNAbR
+	 GFV24o8/Nds/IpGyIp7YWpdZ/W4PEryTxRrVAtctPC0NPsCjsX+xDhyvZahyS4hEaM2Yz
+	 3xSFpkPwVocObfqVuFsPUHorD6lPAXxSl8SHN3XoXkv5EqEYezYi8JiJ+/cGBbjBYEBqK
+	 uKCembB/twODH3P9+PhVhJHOmPNl79pypNt62uQ+hlckqbB0OMO5/PRgYy2a87hqF1t+d
+	 hI+z77VRLrA3DUbNtpLYfjEfi6p6xGhlX7DuYY+S8xnkPayJgoC8GYowEeHLk4K2gYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n7Zdl55V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nu2K5lHc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288B8606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A28606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n7Zdl55V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DBF91F01566;
-	Tue, 15 Dec 2026 12:59:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nu2K5lHc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6481F01566;
+	Tue, 15 Dec 2026 12:59:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339547;
-	bh=SRXCELERWrvl33HsO8ikKl1PEPD5h5mvLOtr5wzcVkU=;
+	s=korg; t=1797339551;
+	bh=UDrWvpNdNS6O8uvLyDCP1vU5NtuMKmcVwTirrlkzZtI=;
 	h=Subject:To:Cc:From:Date;
-	b=n7Zdl55VKCllR/naE7Mx9Qn3u8DSVgIguaGoXHiOCUPax+nehvAqht/kwSFdE7Swa
-	 5RDex77j2Yk15/cN3+YLpBuvWmE2lRaH3sgRjtYgZFdzHTBanUDnjn2jN1P6v4UNWg
-	 IIehClTG8lWi9/AcTuYws0pl9ErEf4eIqbj42iaY=
-Subject: FAILED: patch "[PATCH] ext4: free fast commit replay state on failed mounts" failed to apply to 6.1-stable tree
+	b=nu2K5lHcLzmgbPwGhPD4dYXk3mPav8fQ9l7v/GCd0xpE5FHnsx4bdulpnjEx09GeQ
+	 L/ckWnbQYVpsdQB4ADF1wb60VNndYnU8Ma243u0owMvg0jYdyeK6i5PJAJcIEtkocs
+	 LmD2+4tulYDlwtR6ZqGWK1ioum++UV2NV+qgkKug=
+Subject: FAILED: patch "[PATCH] ext4: free fast commit replay state on failed mounts" failed to apply to 6.6-stable tree
 To: lukas@czerner.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 13:43:42 +0100
-Message-ID: <2026121542-grinning-roman-e31b@gregkh>
+Message-ID: <2026121541-drippy-sliced-5263@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f62b22b69aefa031ab65b46794a64e448edaa9ae
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-grinning-roman-e31b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121541-drippy-sliced-5263@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
