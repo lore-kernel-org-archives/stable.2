@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340952;
-	b=pqQcAUhT+GXGRP/Kbb6KgRfYIs1q2layB3iKP8BO+wbEEtDWOpR+soO1bvcS2TKRwiXl
-	 O4K0jkbIhM9KKkdJ2GACn7ODSvyh2aSFDg7e1B0z4mD2vFkeSLLztV9yQf5zi/yUSegql
-	 p8i7KroCjmwzvShPbSxxTy6JaG8SUIhJWgy03no2vX5ClrbPvypJjeUcUS4ITcHtZ3Ee5
-	 LMAW0vnxV7w5kg5mG6rbnJm1yOUmCeq4niIqVPjEqBNF/T+T4NbsvgQpHDthfgFZCBBGK
-	 V/LzfwhhArYE3dLB1rzVmKcFjyeh3OV6OC8f5i8sjrWU8b89ByNXdEaENDa+lhVlEfw==
+	t=1797340954;
+	b=JPM2XObx2+xwSLmuBDpOsLQw3L5mXQ8mITDTT3XfgJVdzGGJE0dKT6eBFksuNywgNZLJ
+	 FBfsA52VXpiVL8Jkq4SxNMIq5qg2VqQanaux+7WY4z8VINVlwwyZqxwx71EtztRoHB3a1
+	 x1IETD1E0oJoDjudXfb7hDf1EVnx3jQMRwxGx397WotdTrOamdArNiesd4FBW1+eWR/hO
+	 FC99Ps1XGC4ivLUYqAnq0Ui3UJSQeGwT+7qkAOj4f4lak8HZt2tCD+ZpZW2P9mi1B+5Xd
+	 nyBHFoiKTbAORtbd5YRY0ERoLCxVSEgLZJyTpebEootaE1JIFcVi8KWXig1rqTpjMaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340954;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vyrw8nsLJLz+zlxwMf6EUspxSt+FCXF35++Z/CTVWmU=;
-	b=Ejq9f/hSo7A28CbSIw4yq0C/bm8xNFXWXDLdz+lLOQqc4r4Oh28V7nT05mnivRDoEysJ
-	 dU2sNEZazrjhoM+RuowKPT0gQoyjYJjHgjgRIPtWaKxCBd3ILPn07NIwlmNbUInp4cnzz
-	 v7sntfvste8CZwSA/t7YUuMGeEYxmsHMbQUPjh0teq3gBALmVKBQ508i0G5eHI7fuVkWD
-	 p8eH/X0lMGEfqlQA7lDjUAS27yhlYQRmYJ8jVC+BIdtLkN/R/HlAuu4o2DcC44S3kvtHv
-	 ThdLe3kvVLLqtlySll4zy67/McjgJ51lzhpb222sRz8ISDyy+OP3Q2vftvHhXlBxKbA==
+	bh=nA/3artiVfMIklmfqFGh9lFnwrFbHkZ4T5ZUduVIJ8w=;
+	b=ntb8PqkufgNkJ1m3oIxPGoixr//hyIGBfYyIwNgSbzMMQ24WqhHzHp2Cn5hFlAFu6rEx
+	 IYk82ESdv4648lzQX6cUgRNsRyppqU0LD9qDlB55d7HE262bITMhRsQJ9BBDnmQAaBjBu
+	 xdwZu4BEK+uJbOzWi+ySOAcHi084Tq7npgrxgI57ETfyXdbvNX+6qLMLrk6SUqC6mATlg
+	 7YDLHlXPuKkmtdy7ccQsB8hMRjJwSEY4DtSkcgilz1z+GoH63BSw8KUObatg1jMLoWuMs
+	 tCpjsSXLV5G7ia4ObaWHlnzwnldi67uSf5psXVQUg088ZC4zNEJBVHubPMnESRC14rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="tDMao/Xf";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H4uduXQ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DC8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8ABE606A332
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tDMao/Xf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B2D1F00936;
-	Tue, 15 Dec 2026 13:22:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H4uduXQ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2984D1F00936;
+	Tue, 15 Dec 2026 13:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340951;
-	bh=vyrw8nsLJLz+zlxwMf6EUspxSt+FCXF35++Z/CTVWmU=;
+	s=korg; t=1797340954;
+	bh=nA/3artiVfMIklmfqFGh9lFnwrFbHkZ4T5ZUduVIJ8w=;
 	h=Subject:To:Cc:From:Date;
-	b=tDMao/Xf/vhu8epwzpRw/QGS5+X3o/hocF2CYbV8j8nWlhsuVregdsRuxo5gfgQ2A
-	 X+A+vcgR8rxfw1AjW1Jj5ERcBB2sNHEdS8gpsCUxUPUOcmfLO5kea1NwJa5AUoSdpq
-	 fTRNVJc6t2Zcci4jhF5NxwGBbl2QiaCAGWF487oI=
-Subject: FAILED: patch "[PATCH] can: bcm: do not remove the procfs entry in bcm_notify()" failed to apply to 6.1-stable tree
-To: socketcan@hartkopp.net,mkl@pengutronix.de
+	b=H4uduXQ5v9ok8lr5ox3XnLRNNbQNHJjh29WZ2RfczbgSafcyYMU381uygur/XiuUY
+	 uVOsowZdzT8PQRlpushn/jt/TR5Pri+v8+sZ+cNMcxd9ANihgkW7P8HcEiJCzbMTfO
+	 KEB/tgt7BvOOi2qcvl5TItswxi+ddb13m+i/2szY=
+Subject: FAILED: patch "[PATCH] can: isotp: reject socket options while a transfer is active" failed to apply to 6.1-stable tree
+To: socketcan@hartkopp.net,mkl@pengutronix.de,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:15:42 +0100
-Message-ID: <2026121542-conclude-routing-943e@gregkh>
+Date: Tue, 15 Dec 2026 14:15:52 +0100
+Message-ID: <2026121552-unpledged-fang-a975@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 2caf66eca1bcbe77e47cd52e183bc65c25fa93b7
+git cherry-pick -x da0eaf6fd9bba61000508a4f84127e7c63b92861
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-conclude-routing-943e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121552-unpledged-fang-a975@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,130 +79,83 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 2caf66eca1bcbe77e47cd52e183bc65c25fa93b7 Mon Sep 17 00:00:00 2001
+From da0eaf6fd9bba61000508a4f84127e7c63b92861 Mon Sep 17 00:00:00 2001
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Fri, 20 Nov 2026 12:28:56 +0100
-Subject: [PATCH] can: bcm: do not remove the procfs entry in bcm_notify()
+Date: Fri, 20 Nov 2026 12:29:01 +0100
+Subject: [PATCH] can: isotp: reject socket options while a transfer is active
 
-bcm_notify() removes the procfs entry of a CAN_BCM socket that is bound
-to a vanishing CAN device with remove_proc_entry() while holding RTNL.
-remove_proc_entry() waits for all running readers of this entry. A
-reader of /proc/net/can-bcm/<inode> that stalls in its copy to user
-space, e.g. on a FUSE backed mapping, therefore blocks RTNL on the
-unregistration or namespace change of the bound CAN device.
+isotp_setsockopt_locked() only checks so->bound before it changes the
+CAN_ISOTP socket options. When the bound CAN device is unregistered,
+isotp_notify() clears so->bound, but a transmission or reception that
+is already in progress is not stopped and may still be draining.
 
-The entry has been removed in bcm_notify() so that a later
-bcm_connect() of the unbound socket can register it again without a
-"proc_dir_entry already registered" warning.
+isotp_sendmsg() claims so->tx.state and rechecks so->bound. After that
+it can block in sock_alloc_send_skb(), while the device is unregistered
+and so->bound is cleared. A concurrent setsockopt() can then change
+so->opt, so->ll and so->tx.ll_dl, before isotp_sendmsg() reads so->ll.mtu
+and so->tx.ll_dl again to build the CAN frame for the skb that has been
+allocated with the former so->ll.mtu.
 
-The CAN_BCM socket itself stays usable after a NETDEV_UNREGISTER:
-bcm_notify() only unbinds it and reports ENODEV, so the application can
-connect() the socket again, e.g. to a re-created CAN device. The name
-of the procfs entry is the inode number of the socket, which does not
-change until the socket is closed.
+isotp_bind() already rejects a new binding while so->tx.state or
+so->rx.state are not ISOTP_IDLE for the same reason. Add this check to
+isotp_setsockopt_locked() and return -EAGAIN, so the socket options can
+only be changed when no transfer is active. As the transmission and
+the reception always end by their timeouts at the latest, this state
+is only temporary.
 
-Keep the procfs entry until bcm_release() instead, which removes it
-after the socket has left the notifier list and without holding RTNL.
-bcm_connect() only creates the entry, if it does not exist yet.
-bcm_proc_show() reports an unbound socket as "unbound" instead of
-showing the cleared ifindex as "any".
+isotp_sendmsg() reads the CAN_ISOTP_EXTEND_ADDR and
+CAN_ISOTP_WAIT_TX_DONE flags at its beginning, before the transfer is
+claimed. Read them after the claim and the so->bound recheck instead,
+so that all socket options used by isotp_sendmsg() are covered by this
+check.
 
-As bcm_proc_show() can now run while the socket is bound or unbound, it
-reads bo->ifindex locklessly with READ_ONCE() and the writers use
-WRITE_ONCE(). The NETDEV_DOWN handling in bcm_notify(), which runs
-without lock_sock(), reads bo->bound and bo->ifindex with READ_ONCE()
-as well. bo->ifindex is still only modified under lock_sock(). A
-concurrent bind or unbind may show an intermediate state in the procfs
-output, which is acceptable for this debug information.
-
-Fixes: 76fe372ccb81 ("can: bcm: Remove proc entry when dev is unregistered.")
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-d1d3ef49-c24e-4f3a-91ce-20f8fb222684
 Cc: stable@vger.kernel.org
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-2-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-7-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
-diff --git a/net/can/bcm.c b/net/can/bcm.c
-index 3f4c8d828337..1595b7720c98 100644
---- a/net/can/bcm.c
-+++ b/net/can/bcm.c
-@@ -219,11 +219,16 @@ static int bcm_proc_show(struct seq_file *m, void *v)
- 	struct net *net = m->private;
- 	struct sock *sk = (struct sock *)pde_data(m->file->f_inode);
- 	struct bcm_sock *bo = bcm_sk(sk);
-+	int ifindex = READ_ONCE(bo->ifindex);
- 	struct bcm_op *op;
- 
- 	seq_printf(m, ">>> sock inode %s", bo->procname);
- 	seq_printf(m, " / dropped %lu", bo->dropped_usr_msgs);
--	seq_printf(m, " / bound %s", bcm_proc_getifname(net, ifname, bo->ifindex));
-+	if (READ_ONCE(bo->bound))
-+		seq_printf(m, " / bound %s",
-+			   bcm_proc_getifname(net, ifname, ifindex));
-+	else
-+		seq_puts(m, " / unbound");
- 	seq_printf(m, " <<<\n");
- 
- 	rcu_read_lock();
-@@ -1866,19 +1871,9 @@ static void bcm_notify(struct bcm_sock *bo, unsigned long msg,
- 
- 		/* remove device reference, if this is our bound device */
- 		if (bo->bound && bo->ifindex == dev->ifindex) {
--#if IS_ENABLED(CONFIG_PROC_FS)
--			if (sock_net(sk)->can.bcmproc_dir && bo->bcm_proc_read) {
--				remove_proc_entry(bo->procname, sock_net(sk)->can.bcmproc_dir);
--				bo->bcm_proc_read = NULL;
--			}
--#endif
--			/* Paired with the lockless fast-path check in
--			 * bcm_sendmsg(); bo->ifindex itself is only ever
--			 * accessed under lock_sock() so it needs no
--			 * annotation.
--			 */
-+			/* pairs with the lockless check in bcm_sendmsg() */
- 			WRITE_ONCE(bo->bound, 0);
--			bo->ifindex = 0;
-+			WRITE_ONCE(bo->ifindex, 0);
- 			notify_enodev = 1;
- 		}
- 
-@@ -1892,7 +1887,8 @@ static void bcm_notify(struct bcm_sock *bo, unsigned long msg,
- 		break;
- 
- 	case NETDEV_DOWN:
--		if (bo->bound && bo->ifindex == dev->ifindex) {
-+		if (READ_ONCE(bo->bound) &&
-+		    READ_ONCE(bo->ifindex) == dev->ifindex) {
- 			sk->sk_err = ENETDOWN;
- 			if (!sock_flag(sk, SOCK_DEAD))
- 				sk_error_report(sk);
-@@ -2013,7 +2009,7 @@ static int bcm_release(struct socket *sock)
- 	/* remove device reference */
- 	if (bo->bound) {
- 		WRITE_ONCE(bo->bound, 0);
--		bo->ifindex = 0;
-+		WRITE_ONCE(bo->ifindex, 0);
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 0b7db1ead7a9..642fec500af9 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1128,8 +1128,8 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	struct can_skb_ext *csx;
+ 	struct net_device *dev;
+ 	struct canfd_frame *cf;
+-	int ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
+-	int wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
++	int ae;
++	int wait_tx_done;
+ 	s64 hrtimer_sec = ISOTP_ECHO_TIMEOUT;
+ 	struct hrtimer *tx_hrt = &so->echotimer;
+ 	u32 new_state = ISOTP_SENDING;
+@@ -1188,6 +1188,10 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 		goto err_out_drop;
  	}
  
- 	sock_orphan(sk);
-@@ -2060,16 +2056,17 @@ static int bcm_connect(struct socket *sock, struct sockaddr_unsized *uaddr, int
- 			goto fail;
- 		}
++	/* read the options after the claim of the transfer */
++	ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
++	wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
++
+ 	/* PDU size > default => try max_pdu_size */
+ 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
+ 		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
+@@ -1726,6 +1730,14 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+ 	if (so->bound)
+ 		return -EISCONN;
  
--		bo->ifindex = dev->ifindex;
-+		WRITE_ONCE(bo->ifindex, dev->ifindex);
- 		dev_put(dev);
- 
- 	} else {
- 		/* no interface reference for ifindex = 0 ('any' CAN device) */
--		bo->ifindex = 0;
-+		WRITE_ONCE(bo->ifindex, 0);
- 	}
- 
- #if IS_ENABLED(CONFIG_PROC_FS)
--	if (net->can.bcmproc_dir) {
-+	/* create the procfs entry once, it is removed in bcm_release() */
-+	if (net->can.bcmproc_dir && !bo->bcm_proc_read) {
- 		/* use unique socket inode number as filename */
- 		snprintf(bo->procname, sizeof(bo->procname),
- 			 "%llu", sock_i_ino(sk));
++	/* A transmission or reception that outlived a previous binding
++	 * (unbound by NETDEV_UNREGISTER) may still be draining and uses the
++	 * socket options, see isotp_bind().
++	 */
++	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
++	    READ_ONCE(so->rx.state) != ISOTP_IDLE)
++		return -EAGAIN;
++
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		memcpy(&so->opt, val, sizeof(so->opt));
 
