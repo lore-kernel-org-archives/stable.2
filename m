@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328976;
-	b=RVjXRQSBzST6ESCzLTOUaIXniogWx+fV24Qvbg/F6a2rtrhKHXxm/1G4FpJn5opzZPsL
-	 F96AkLDFe8fXHCYBkP8HF3brNqOpbb42bR28tKparyhSu5UnM6b86k5Ba7lx70jPkc8/8
-	 eMZX17i6bzEWAUcGakm6hNBAxC1w1Hidxt0w6vc4LjBYd8cs0vdH7SZypi3twJMlGDQzJ
-	 l5LRC7E8FX55GVirrw+vJ1M+Umh+tTOgQ9zjEiT+5Zndr3dRE3QpoLoM/hSZndyWXeIQS
-	 Jwn0kPTGuFkNFpXojeWGHhMgmP5sd5XeEvjaQcKyY9uAWeyKBrxCIfIEGbuMKVvXBhA==
+	t=1797329073;
+	b=bDGbExhSmEFNEeotIACEnIMdkvEgGof+w2fOS1SW3HwzcZFsrGVBMt94jrgHovbLZqKf
+	 xOPzQZU+fHKjx4xF1BSYTgspxN2V5oLzUwu1zKj7+9DmI4hqamUjdB2rbjpReVSsYwVdg
+	 FHugilozJ05rOdx0PYBY8kSGGsBYLUtfeko9oUniyXD9EuLVpAYhqgFRT1OzsF2bVKX1k
+	 LLnd5fJqzbXlf31hemd8HUeMu8ZY5nzbvYgkAHKB9bR49b5lDygMhJ0o1i4UtxDyDCYIX
+	 FYBDNRDP5xoLTtWCUSX6HSOKEUHPjxKQFIFwZfK0KJO7wQ1bis17deU4QzXMQVfTMFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328976;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sWfBa+sL87oOcJgozKE9R/HZw2TKqWoTaRkwb6p6tOU=;
-	b=zz6KyfTBjSrjOCRIuIpUSUSI0SNad0xa9M6wvnWvvyMm7xLTWJS1Hz7OXJcrpBsJiT7r
-	 HWnrsCXbXL5E0w19b/T9NFdWS2GlD5n8wDP+afzlCE0ofCuo2uQkZwzubRJ5yPaIaK3vl
-	 Jwiskt/CIhOxKAIiOUjugzntVM+joMFc3h/XADK7dfvym0EnE5wnj+1gZ8CqgpzRTum+j
-	 SvDNU6iyKNiQfKmuX7fvBLjjV7oMHI+AQVFEtKbzMWuuyvz0ot7xISMmgkZUvg/0/51TW
-	 ODPrkXU3ZKrnesUyGjVi0VGvQK4Do7J0jnLcVXPOP6JNJjwSngjLZawSktOP0VhXI+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329073;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cLj8fbnquegxVC/WI2OEjkE8VSjBoLZiuDky9fADwqc=;
+	b=TP7pocNQroC2FE62WsZnStAjqdHz5ZgvYQp7sGELlnvTg/uyAEcK6jMgsW3rP7SQhHRL
+	 ffw4LkTbUNe2iVa+Co96sqnVkDNRfXBc/LF4wFgbYKudVnwVwFJdhcxnHBLJ+Zj3Vz7Uy
+	 UaI66Daj5R6kC4gXdslOIg2lGlwtUQeLmpYo3k+VG9IfAYOfB+5MbXdWuLJvu+eoAc/LP
+	 7y3x2MHKaZ2PDYAp0bGstTLbSQYviCHOiqgAJawfA9OttyLlN+EQURy+YSSf+vAuPMo9r
+	 I18JeuGZGLJ+N7No+7DKAOC7YTyZRt+QemQ41NJBY4vdLJ/qWwwpStOBFQwS/i14g3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ye00yAu+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 028F2606A31D;
-	Tue, 15 Dec 2026 10:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIuJuUWY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZQVUVUj;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE068606A339
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE068606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ye00yAu+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 68B9B143D;
-	Tue, 15 Dec 2026 02:02:50 -0800 (PST)
-Received: from [10.0.138.98] (unknown [10.0.138.98])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EBCC43F632;
-	Tue, 15 Dec 2026 02:02:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797328973; bh=QrEX9rvhLAoSFNBfWbghyy0lCkSgg02p/no4Te2bIXk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Ye00yAu+Q6pJ7wzD5ztjK7+TyKzAwtOUKTZAoMChahBX4BzInyGR9e3Vw6PAFen8d
-	 daeJ4soZQi9JXFdStl3UVLthMS/BtYD6e0jnsNUUH88RI5qTVq83YzFfTc1XjNS9IN
-	 ontFlkG2XYR4GO0yduyVk1c04CgntInY0kub1nuE=
-Message-ID: <f399836d-d4cd-43a9-8330-d34c9806af00@arm.com>
-Date: Tue, 15 Dec 2026 10:02:48 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIuJuUWY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZQVUVUj
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF4tpS01465285
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:04:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=cLj8fbnquegxVC/WI2OEjk
+	E8VSjBoLZiuDky9fADwqc=; b=TIuJuUWYdObiHPPtKTbCQPjmJAGjykHjNBCJ9Z
+	UfCo/KyqBiAcjIlGDrX5DbS0NGyhIc04JSyVAa25lBoVDzjKw008AtuYAU1NUJKZ
+	1hzlUEdjM9VIQD/bg0mhzoSXS7p/ntsi8uhjAFYxC9pmfnP63WmWsyZsbF9g6RJ4
+	n14EjA7GSAVY9gOE8yjpU/+4d8J/Apug/StchyaCjaPvR+gAu65IMo6gycT/SvJl
+	YoEHES8zk4yA2tm9Q9AlWRl/tHtEpLLQuxdNEB73/Fyk3hiI4+IBxU748sw0uuWa
+	LE7GS7UarOVAxM7G4SgNtNk2aBFtBSFYJ/1Sir6dBTk2/G/g==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy418ax-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:04:30 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso480270b3a.2
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 02:04:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797329070; x=1797933870; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cLj8fbnquegxVC/WI2OEjkE8VSjBoLZiuDky9fADwqc=;
+        b=jZQVUVUjCBqoBjDYtYFzjkQP2Et3XyiQ3Nq52Bh/qBPZFKIZZXPKrg4BEyB1EBS2Zl
+         huUcmQ/g/TQCst+Fagn++iMOt6KT1AJV0/PPmJ+ukmPoOeM/ZtcZXLpGmgMkD9JGrhoN
+         pG55+4iwCJfaFSeSkzndtFjIUW6isW9t40vWC9k1YhqMa7mV1D8YErbR9Ixb+vZCFUhT
+         u1idk42I1Kx9Xv50eMMqzUEyPWtvV9UE/02QB0H2QTyfE94DNkQpytUaglVEAtzGJoIQ
+         aA7EwJPeuio6rNTqekZoECsjpIPMPD5p2mU4BI2jeSSGfCOO2TEwxCLWMlObA3/Q9pX7
+         idAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797329070; x=1797933870;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=cLj8fbnquegxVC/WI2OEjkE8VSjBoLZiuDky9fADwqc=;
+        b=pXQnLOmbvfW+XnoAUEtoaEeZWRRdezyE+U2qczRdM5jK3psQKWhKaSP3E46uVXHY7m
+         /2Ul0qICvvkFqH8DZ26MFs5kf6TmdrOdJp3oFLDZCBxo/fTjz38FeFNsmzApGwmxzL1j
+         0jPvfRzobu9waDvGi3nvijR3Jo+9BnMMW/c5ElMADb3O4EQBubwNyHNjzyzskxjQHDRO
+         51DPyOc1Lzgj93UeuDSnDLuWfklTDxWf+DlIv8FIKJUbr8GDu7kZwFTtDQH0aQiC9z7K
+         xLRYcPegVoIJ1IAstAl5Jb+njqv5aCBQTlMLPIj66+ryRBabZ3Y7ImabUvokR/bXqyCx
+         dIcA==
+X-Forwarded-Encrypted: i=1; AL+hErGkYccD5+t1W7YEVmy7lqgrxdKHOFzO5xdBOdPX5HAXsE4Tvy6zZPPWurdE6wHUZPSnc3ArRQ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz58WLTFqiwNviYaE5SjpBfnqP7kYU6FII0rlKmNYc6pWNTGWi
+	loREG6OmStzImL0a+GXuI0VVQ0oXqcHUAKs3nrlEgMF/h9z6IzN9qb9ozouR0IMgXoCgIKTceO/
+	ieD/3j3EYsJcpqswMW8GEGfrpudJdjM/i/0wOE5UF2fFJ31pXAyXLoxzNQKk=
+X-Gm-Gg: AZFdTZfHisR+7KnKdwHEvL7gdAUZoyR8CHxiXrAguEb844Fzk44Ox8LuVD02P01Kheh
+	c2GZJ6eC2Y8ce78rp3+ShH9l7dCdGV4/VmGyf+eYjPJOJN4sqgBN8x4EBE9cVZm9kf08yZAEaKh
+	O9oJw4rXQyg38cN4s98CJxpqsOCDDiO9EgZ69UOgpdGqJcn97xr6OM5z/SKGuaD6LX7YfZLRZoi
+	qWxn8K4Kf2/1PQ0HOIN74xCdGRgV6SPhOPaiapMKFABN1ZzEO/ZYUs0EJ4JZrG/yXq9UJm85bli
+	P5WwT2xYQG1C2EtnOqe3TKd19hW5sk8XMS0DGeWasCIfne1/5Syay5FMe8XZd34nHy7c0GziXUO
+	kmrCgIOP+3EhrOm4ypxrqsgJkeQB5dvtiP+GE3NRZydYaG3yGxdvk4tigCbVT4Gw5CC9sd9slTP
+	WCIFV/rygedw==
+X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3b93147a250mr1419181a91.20.1797329070035;
+        Tue, 15 Dec 2026 02:04:30 -0800 (PST)
+X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3b93147a250mr1419155a91.20.1797329069495;
+        Tue, 15 Dec 2026 02:04:29 -0800 (PST)
+Received: from hu-hdev-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b930521528sm1780125a91.4.2026.12.15.02.04.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:04:29 -0800 (PST)
+From: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 15:34:05 +0530
+Subject: [PATCH] efi: efivars: Use uninterruptible down() in
+ efivars_unregister()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,147 +115,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-To: Linu Cherian <linu.cherian@arm.com>
-Cc: David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
- <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
- <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAJQQIWsC/x2MWwqAIBAArxL73UIKPegq0Ue5ay2JhlIE0t2TP
+ gdmJkPiKJxgrDJEviVJ8AVUXYHZF78xChUG3ehOadUiW0F/OYeLJ3TBHGjlQVoN9Zb1QF0PpT1
+ j8Z7/O83v+wHwhuLTZwAAAA==
+X-Change-ID: 20261215-efi-null-and-lock-fix-dbcd7fe28d67
+To: Ard Biesheuvel <ardb@kernel.org>,
+        Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+        Matt Fleming <matt@codeblueprint.co.uk>,
+        Sylvain Chouleur <sylvain.chouleur@intel.com>
+Cc: linux-efi@vger.kernel.org, stable@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+        Harshal Dev <harshal.dev@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797329065; l=1320;
+ i=harshal.dev@oss.qualcomm.com; s=20251124; h=from:subject:message-id;
+ bh=XtRhBzBlZGV0nXTaLL5oycdmeyIeWSqDXrsVjDPB+qs=;
+ b=7Zg3/Uch5Z9j/K9SDlVE/T8YjLqQgN2CXc4Px/pFIQguat7r3mkpgCPuUEpCH8bxCVtOtQFAK
+ 7yRA+3TZSVXC+FaRG+Dw/J4mD9MftLOCbU/RsQRR6qoKXDJUQ8/bnMI
+X-Developer-Key: i=harshal.dev@oss.qualcomm.com; a=ed25519;
+ pk=SHJ8K4SglF5t7KmfMKXl6Mby40WczSeLs4Qus7yFO7c=
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b2110ae cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=EMC_cGH7r8lbL5LBQxwA:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-ORIG-GUID: tBzKvUk8y3-Q7EkohM9iBtMYjG3xAaqc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzOSBTYWx0ZWRfX1gSLkBmSw3vL
+ BJZdrsTgqvRAW3JbrArh0qXc1rqohLfkd5H/9KRCjD/Sb7hlw1J4ysyHuyQg/ZeDNKbEzVXIpoR
+ evlYDpe0rwjz9XOLdp1iMjKD8OtyYLmyu+ggveAPKaBpIt8YXWFKgS58iYQM5ixX7E3tvJUbmCr
+ /O1348xnkMB20PJwpunNSjb0uKWJ/tfx7oxMCZqQnyjcJ7g9BBUe2nZhnZyqCqh43ko0dk/fh+F
+ I/aCh8GERUQgc3PCFv9+9BDgIBzRkuGdxCvgcNdY/ceOwV3GwKEGQse04dgAahxrIX4nC/l/6ui
+ wuLctxKeoh9JPQF29kBR55140qDQHsLKXxP6IFpJWrJAgZP03VaszHMNSvZM+Wodg3E6gXbilu0
+ NY/zEjLuW8peCzI9PN3/mtzrR0YZNfkjZmEpjxhCub0UGMfKuw3nqcnqBTpgq8Oll/9oweQkkCy
+ cAvUYy/VYWwQvHfUIUw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzOSBTYWx0ZWRfX/mnvUTETzYGu
+ 3bUAap370XINjtC4jaXbkHRnfK5QlNQhVEXQMv4XGljXHbgGJ+ztczld5f+B3bruDXQse/Lkz8q
+ caV5gxrsVM0gVe6NSuMlTslIe71yO78=
+X-Proofpoint-GUID: tBzKvUk8y3-Q7EkohM9iBtMYjG3xAaqc
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150039
 
-On 15/12/2026 08:57, Linu Cherian wrote:
-> On Tue, Dec 15, 2026 at 02:23:07PM +0530, Linu Cherian wrote:
->> Hi,
->>
->> On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
->>> On 15/12/2026 06:56, Linu Cherian wrote:
->>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
->>>> flushes pending TLB invalidations before installing a CoW folio, but
->>>> uses flush_tlb_page. On arm64, that issues an invalidation with
->>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
->>>> level (block mapped).
->>>>
->>>> Use flush_tlb_page_any_level for this fault path, which defaults to
->>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
->>>
->>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
->>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
->>> use flush_tlb_range() for all arches.
->>>
->>> I was the one who added the optimisation to the arm64 implementation. From the
->>> generic docs at Documentation/core-api/cachetlb.rst:
->>>
->>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
->>>
->>>         This time we need to remove the PAGE_SIZE sized translation from the
->>>         TLB...
->>>
->>> So my interpretation is that we can only use flush_tlb_page() when we know the
->>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
->>> there previously because we dropped the PTL before flushing, so we have to use
->>> flush_tlb_range().
->>>
->>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
->>> I've misinterpreted the spec, then we should improve the spec and fix
->>> flush_tlb_page() to conform.
->>>
->>> Thanks,
->>> Ryan
->>
->>
->> Would like to add some additional context why its done this way.
->> A possible regression on x86 was flagged during LLM review,
->> ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
->> single page invalidation and also that flush_tlb_page
->> would correctly invalidate the page address even if its part of large page.
->> Please correct me if iam wrong here.
+All efi drivers call efivars_unregister() in their removal path and enter
+and interruptible sleep via down_interruptible() when an efi callback is
+already in flight.
 
-I think x86 has freed_tables=false, which is equivalent to arm64's
-TLBF_NOWALKCACHE? So we also have that optimization for flush_tlb_page(), which
-we lose for flush_tlb_range().
+If the sleeping thread is interrupted, efivars_unregister() returns -EINTR
+and the driver is removed resulting in dangling __efivar->ops pointers.
+A subsequent call to __efivar->ops would thus cause a kernel panic or
+crash.
 
-> 
-> But then if this race is considered to be race, probably that doesnt
-> matter as well.
+Use down() instead of down_interruptible() to ensure that the driver is
+not removed until the efi callback releases the efivars_lock.
 
-Yes this is a race that should be extremely rare in practice I think. Personally
-I'd go with flush_tlb_range(). But if others disagree, then suggest clarifying
-the flush_tlb_page() spec and removing the level 3 hint from the arm64 impl.
+Fixes: 21b3ddd39fee ("efi: Don't use spinlocks for efi vars")
+Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+---
+ drivers/firmware/efi/vars.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Ryan
+diff --git a/drivers/firmware/efi/vars.c b/drivers/firmware/efi/vars.c
+index f9c28fbdb26d..5771a09b060e 100644
+--- a/drivers/firmware/efi/vars.c
++++ b/drivers/firmware/efi/vars.c
+@@ -105,7 +105,7 @@ int efivars_unregister(struct efivars *efivars)
+ {
+ 	int rv;
+ 
+-	if (down_interruptible(&efivars_lock))
++	if (down(&efivars_lock))
+ 		return -EINTR;
+ 
+ 	if (!__efivars) {
 
-> 
->>
->  > 
->>>>
->>>> Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
->>>> Cc: stable@vger.kernel.org
->>>> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
->>>> ---
->>>>  arch/arm64/include/asm/tlbflush.h | 3 +++
->>>>  include/linux/pgtable.h           | 4 ++++
->>>>  mm/memory.c                       | 2 +-
->>>>  3 files changed, 8 insertions(+), 1 deletion(-)
->>>>
->>>> diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
->>>> index a05520d3a013..d318a1d4cf7b 100644
->>>> --- a/arch/arm64/include/asm/tlbflush.h
->>>> +++ b/arch/arm64/include/asm/tlbflush.h
->>>> @@ -66,6 +66,9 @@
->>>>  #define TLBI_TTL_TG_16K		2
->>>>  #define TLBI_TTL_TG_64K		3
->>>>  
->>>> +#define flush_tlb_page_any_level(vma, addr)			\
->>>> +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
->>>> +
->>>>  static inline unsigned long get_trans_granule(void)
->>>>  {
->>>>  	switch (PAGE_SIZE) {
->>>> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
->>>> index b920984c4c4b..727967ce2613 100644
->>>> --- a/include/linux/pgtable.h
->>>> +++ b/include/linux/pgtable.h
->>>> @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
->>>>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
->>>>  #endif
->>>>  
->>>> +#ifndef flush_tlb_page_any_level
->>>> +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
->>>> +#endif
->>>> +
->>>>  /*
->>>>   * When walking page tables, get the address of the next boundary,
->>>>   * or the end address of the range if that comes earlier.  Although no
->>>> diff --git a/mm/memory.c b/mm/memory.c
->>>> index 7a0ed3a9ed2d..b0d84acd5e22 100644
->>>> --- a/mm/memory.c
->>>> +++ b/mm/memory.c
->>>> @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
->>>>  		 * the TLB yet. Flush before installing a new folio.
->>>>  		 */
->>>>  		if (mm_tlb_flush_pending(vma->vm_mm))
->>>> -			flush_tlb_page(vma, addr);
->>>> +			flush_tlb_page_any_level(vma, addr);
->>>>  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->>>>  		folio_add_lru_vma(folio, vma);
->>>>  	} else {
->>>
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261215-efi-null-and-lock-fix-dbcd7fe28d67
+
+Best regards,
+-- 
+Harshal Dev <harshal.dev@oss.qualcomm.com>
 
