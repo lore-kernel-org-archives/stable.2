@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797338891;
-	b=W9tMfuBRvyibPMxEZTkqRzH6a5azAs7diku1sXtWsimNNd5aBTYqAwSFGbHTmIC+WYyJ
-	 /xywTl7FHk4w61vpzGpiuCUc6yKz5d63VDEwN9Z4JdC6dcG4c7qe4b/TzVS4esRyLHhEF
-	 cZJSB/h/gLvLhGcAoQgmjJcmS98DsnGWAHDfDUA9QfkiP5d7WsOPi1ZKg8ylX8l1wehCJ
-	 sFVxFiM7W0mdD77f1gt5BzbnQMeTdFZs9hbSZYC3iayqg9ZggRR+xsi1EbpGG1jWGpiY6
-	 v3Y4B/sLz9GYGWioWCY8nAxgfyz/VfLUpyJ01MdwyDmKaHwRxksQjgqBQUgJNfoksAQ==
+	t=1797338893;
+	b=vKtvynpt4TeF3PgaTr8eRxbO8kRKrK2JCwLcw3hqTJP6YfBBzZXqZuxLxPqV49dcr+9c
+	 IyevMlnoRrAvX6VDB0qEKteSyovHBR/MovoH0mY1qKUWk1MKdZh3BWySn5rM5hVvuEm+f
+	 w8XUmv5W0uHtqqXCfgnEUPMqzS7GCdNnRnHxDbqD04QI1g6Yfa2/Rac6A5ndrTOIHjLhM
+	 crVzf/ESuIHSVWw8j1V0iyZUf4Rxwdv+SXZC+sQHqluTlN98xCdqky7ZzgzGqmIKHVHTa
+	 FAsTpKjboUiBkJA5YMO89fKu3yvIlezN6jW4ei4HIjyH4+WbiJd9QolOMJYM1FgpFRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338893;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
-	b=f4J4TmchEjakza95+EqCwABUjhK+5TE5MfZ10O8/hUI5gbix9zEPIcZHOzXEPX7I8ILF
-	 votLoXBKecIs8/vqwd29LiP2JUzyW63hjdSz2Ej/WSOmAcTyKhGxOjkDeoo5eWIdwuknX
-	 Xjt8ZTviSvl+jTN+XesKD1Afuzr3ycQhCtMHtes8j2qb/uZ7yWtYp4516IpateHB8NgFb
-	 zz9VTUxdCfMvnH4MggcgjTQE/mnt15zc4ZrKnceVeY7Ww7fNuiCAig0cFqzrFjH5xPYIa
-	 I5s+iMa0twiMzVFShtuPdueDDM4Jov21qexKaXcH2gCiphfQDcq2TlOP4LqaquGnuXw==
+	bh=lZHQbt5o7Ywyu58CY6P3mFbCfe4+GFRns76Ll3QEWzQ=;
+	b=Itib6Ax+8y2+5JHF9TRaYyufXf9fCgyNPM8JcCri9SxRvpWKiL2YA+NmUWMaleJ3jo+K
+	 iOIj2m40RM601ZtzrM2wu0chgMFAVfjofaLygJq/w1aQct6z+mLSqTwlc2c1tjL+d4edX
+	 XcEokpFIkF+8fufYlNnMz8bSqDe/PvQMGcztS2qkncFP2G7X7nfgCdY3WuN05q8STM5in
+	 VewFSPkW/AKGvvXAK+5MY0d/EKZaTrqmP3aqofAhCi3uJbusvk3By2tJGsnKlfMZEPXfk
+	 y+1oMRFoBoCdNMZm7mmwAMWAqgHvJjk7IOvQr60MYArCCB4YmrPGqScxp0VE7OGmgBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8IBvXEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAkzdAcv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569F6606A682;
-	Tue, 15 Dec 2026 12:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A54606A31D;
+	Tue, 15 Dec 2026 12:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8IBvXEg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAkzdAcv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797338890;
-	b=G9fOe8Qmq2bT+mhPfKdLgMT//VrUyIgwRS47CsuZLZuhSAvGsj2QzU6gi2Cj5VtP0S+K
-	 2x3gkK4DllA+E1II/fz7WuXGYNYORdGVUyLA4bTgiWBlctR8BXHCCLO/X01iXLE9plrtk
-	 Rfsx5vI7Rh17AS6ZQ6hBnHSCWu8RUMWIqa8sKBmFTQDB0ozdAz3YAUmuR1L8qcAX/PcLI
-	 FJuLAamR3Q1zs+ECYXwad/rXdQxRlCS1wyl2aS7j+Na7o/xNuRrt/rquUeg7G8nKlQsP3
-	 HfusA11v4ImLj7PlLkej7xH3AN5BjnhK6HBdZsIAEzXh8CsgBDpVZU2ZXiYPtWGeeEA==
+	t=1797338892;
+	b=T5GnN7dE5ETTuZ/nH+yOS9kfcL+x0GWRCTcMzZtWC0fBbklie36XAr4DP/Sc6GDnkTd1
+	 s5yE21mBY+d4WC5fKePDoNVSWNQCUzShQwghXmPHs0pS8hDsK69BRMpP4H6cOjNIVNOwi
+	 6Pr7pQhN9XfhCv5TV/ilxSyZQJnhme2mWnTPjrPslxr4ZdPTwP4DwqseHYyHaizhhNv8S
+	 Zz3aWBjDxbFAAzusKx1+vytVUHnirJBG+aQqypXTZDP4dgAiHK36CEMBJheXLgSf878Sv
+	 4N8lx7akXql0IDz2fxSramfKdnTO/e0hhi+Iz0qsC+5p6WFyklX7ExwGrLNBYEnnC1A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797338890;
+	c=relaxed/relaxed; t=1797338892;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
-	b=uO49L4T+mY0H3XkpOa3SAqYpMz8k+LAqSInp0xcYJjRY0cCf4EiOYs50QuxQW7IFmwol
-	 0C+4k3qbneaXB9Q9DidGxO7bjs454nFWVc2iOpPLvYSVe2FPdsmvOyN9dnLT2EoJBq+jP
-	 C6pzGz3nRdzwQvM14n6ph/tF8HTHhTH5cfn+cbUq6WJalSdhgXf6bkZG9FqO5SJNQsrlv
-	 vBq77HgvpjhV1ZdEd9RwYnDsPdXqNjkM+nYgJ3DBYzrbCRyP3x2IpxdvnHcUBKF0srjxX
-	 9WvHzAryRfo/rCnaroHGOF7ows0NLsJkxzMlhkIjgA4+EChwQH9phLdEy95pj3zgoCQ==
+	bh=lZHQbt5o7Ywyu58CY6P3mFbCfe4+GFRns76Ll3QEWzQ=;
+	b=ri9jkUbn/rbkZQhOLEqNuqLssaSGKxou0YYmAFVmw+TyoVGAs44v/8ZKcqfs+7cvi+Uz
+	 E4xXJRdStum5ilwEDUZfvk0KtRJemXZUEADJjswiQyACuGpluqczrfckgDS6/poMJHSC6
+	 ouLeQLzIl0UzA1kea8H3+EoFShxbkz2NtSxw3KHWpJV1YPTovruM/8JoK26qUM4JrrL5G
+	 eUgWznmhUIaECEOn5agdMZLe5hbDVHl9ysg0Tp0IqRVhdltcEcRVnAG6fhflsug35FIY1
+	 QSDUBfEz7sou4979r1TyhK4mQycQvuyOryAVPlWoa9FeDKXwxMs1uitylvKNCdELpQw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 774FF1F00936;
-	Tue, 15 Dec 2026 12:48:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 809CC1F01564;
+	Tue, 15 Dec 2026 12:48:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338890;
-	bh=fi8dio12ht75UoX45VndZW2DgGbXAzJ6drfmRSQbVag=;
+	s=k20260515; t=1797338892;
+	bh=lZHQbt5o7Ywyu58CY6P3mFbCfe4+GFRns76Ll3QEWzQ=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=G8IBvXEgGUftjHZ427RzkAicvw4bG/sM+KhnLWi2R9ZzLfkFQ3fkqrz2qCBRJtmgU
-	 fLjGzWadR0OJO/RNtUJGPRWF+kXLZAHXDh09UbNgGAWFjvRE7XlmKLLCbmgNupSSIR
-	 11sWx8g/c8t5fETXuKbuVJfgWDrT83+rdp417UCts1D11ffIDZWbi03tV6GHOK5wOW
-	 rahhLAl74+5eMSNw2loeaqnyU1s9BAPcwFFt6DJMIttQxMj9mzT3tEhJqvBgGW8A0d
-	 6oauN+ZpDrckEE1amozhV9mpnXziJXNYLMj81CUy5eVBZvkWCZHEaYRIAyn7mzIlK0
-	 ah9ViTQNiCYyQ==
+	b=SAkzdAcvpTrPdn3R4IwKdL83j5h1R+jD33IPg5gOeQTx3GUdlFVMTqZi3OfuYOaIP
+	 0yMPA1upcf5+63S4WcNmsYi53tqkvERwlAdcMBSTvaFXTrjfvQ9CK4yqtMaX+KNeZO
+	 B6Lmt48+1fF9hkBRbzM78NDHcmF3OP1QoBwsVLLw04+HAL1WOPtVFN/H/gR/axxcB9
+	 04OaDESybgV4+rSC2AQi7AgOYlpyD3+RQ10x+oNCeBWvnatGYNrJXSRwcDqqSscACL
+	 8TROG8Klz/+ZP1AMfg3Atoohf+KqxjQ8BesstDpVpxFjEu2Anrw999b4NuWborCq6b
+	 VySu1DVDzycSw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 077B054127;
-	Tue, 15 Dec 2026 12:48:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 175F6540EA;
+	Tue, 15 Dec 2026 12:48:12 +0000 (UTC)
 From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 21:48:10 +0900
-Subject: [PATCH] media: i2c: s5k3m5: Fix crop height returned by
+Date: Tue, 15 Dec 2026 21:48:12 +0900
+Subject: [PATCH] media: i2c: s5kjn1: Fix crop height returned by
  get_selection
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -84,22 +84,22 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-s5k3m5-crop-height-v1-1-14caaeec6914@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTuQjEbEq4iLJh2bsTQtmShCy
- d0bdfnxeP8GyllY4dptkPktKktqsIcOQuzTyChDM5ChsyXrUN10nB2GvKwYWcZY8OJObTTkjbH
- Qjmvmh3x+0dv9b335J4fyLUGtO1Ilz4Z2AAAA
-X-Change-ID: 20261215-s5k3m5-crop-height-85426102b001
+Message-Id: <20261215-s5kjn1-crop-height-v1-1-74fe4a391b8e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCQAxG4auUrA2YkSnWq4iLGn87qTAtkypC6
+ d0ddfkt3lvJUQxOp2algpe5TblCdg1p6vMAtls1hX1oJUhkj48xC2uZZk6wIS3cxaNop+0BPai
+ Gc8Hd3r/p+fK3P68jdPmeaNs+PWJ64nYAAAA=
+X-Change-ID: 20261215-s5kjn1-crop-height-9581c9c63eae
 To: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
  Sakari Ailus <sakari.ailus@linux.intel.com>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org, stable@vger.kernel.org, 
  Minase Ray <nemu1.2500.o.o@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338889; l=1198;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338891; l=1199;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=gxC5h2SX3KJP2otdzQdxKSgywQuBsECEKknP8DwFV30=;
- b=GQwSUOYAwJbDJCNnALs4TQTHQKqUs5anEgWV7UezcVSBbVvgKlOv2Rfm7RlLr4TZyjy3fBPZJ
- CWp5JtK9l38CXGIDny+7Lo0RM6r/5cO4Nsg8Z3uOkT3PbHeLsT/GTwG
+ bh=c3swBCrGSD7xSi6nbot88NyRJbpZaGuTdbD50Vueh1A=;
+ b=zat5w1MYAKBfhLBizm3XiTwe0HT/41Gw16KSJpYzOmV1LaSMVpHc0/LFyiuOtqsTEmZMyloIK
+ 3hyG3wh88XVC145GDGWxMJc3KVNayWvPfQvUCfZnGXnIZMv2yDSijE0
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
@@ -110,7 +110,7 @@ Content-Transfer-Encoding: 7bit
 
 From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-s5k3m5_get_selection() assigns the mode width to the height of the
+s5kjn1_get_selection() assigns the mode width to the height of the
 rectangle, so userspace gets a wrong height for both the crop rectangle
 and the crop bounds.
 
@@ -119,30 +119,30 @@ Return the mode height instead.
 Found by code inspection with the help of Claude Code, which also
 drafted the fix and this message.
 
-Fixes: 7d402666094c ("media: i2c: Add Samsung S5K3M5 13MP camera sensor driver")
+Fixes: e38fd0933c75 ("media: i2c: add Samsung S5KJN1 image sensor device driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
- drivers/media/i2c/s5k3m5.c | 2 +-
+ drivers/media/i2c/s5kjn1.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/media/i2c/s5k3m5.c b/drivers/media/i2c/s5k3m5.c
-index eb08a386c..9f4348a66 100644
---- a/drivers/media/i2c/s5k3m5.c
-+++ b/drivers/media/i2c/s5k3m5.c
-@@ -1054,7 +1054,7 @@ static int s5k3m5_get_selection(struct v4l2_subdev *sd,
+diff --git a/drivers/media/i2c/s5kjn1.c b/drivers/media/i2c/s5kjn1.c
+index 3b4d05257..de2b3a039 100644
+--- a/drivers/media/i2c/s5kjn1.c
++++ b/drivers/media/i2c/s5kjn1.c
+@@ -1081,7 +1081,7 @@ static int s5kjn1_get_selection(struct v4l2_subdev *sd,
  		sel->r.left = 0;
  		sel->r.top = 0;
- 		sel->r.width = s5k3m5->mode->width;
--		sel->r.height = s5k3m5->mode->width;
-+		sel->r.height = s5k3m5->mode->height;
+ 		sel->r.width = s5kjn1->mode->width;
+-		sel->r.height = s5kjn1->mode->width;
++		sel->r.height = s5kjn1->mode->height;
  		return 0;
  	default:
  		return -EINVAL;
 
 ---
 base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-s5k3m5-crop-height-85426102b001
+change-id: 20261215-s5kjn1-crop-height-9581c9c63eae
 
 Best regards,
 --  
