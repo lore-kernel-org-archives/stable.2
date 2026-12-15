@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340448;
-	b=Ws8zEmP2XEWiIJ3PLIZJV+M3A22cJOXT0lKFQ02v7SgKIkYPBinH+NBeBGb3f9WOBlnP
-	 egOxvv3AHWTjBTRhNEhyIu5OkYfXCJSDwmQr9c11gETbJKE55p2VNcZGZ7Hmuu10doC6r
-	 4hyovax255YzaN28IxFjBEGwOqKTLyQSh2v99Az+ZzAA6yvN/Kv+8p7qtj/v3eL8bTiwP
-	 +qyxgfIniQT0bwEid2apo4O3LmoglJC0ilyd8FqVhyb+m2moHeDBYksunK7gEH2OhlsAb
-	 VaEgK27kJATOYqQrXjJXcwD4a+Jsys0+f5DBQxPWfrzmXJfKlmR+QRBhyryljUIMNkg==
+	t=1797340452;
+	b=tSksRrrQZIvklZ7MdK+riYKVexeu0JqKgiGb4e13dJwqEl/r0hyraIp6Bhd0HFzDvjvo
+	 Nxlqe6mteI0l2ouZOB8sgSDmdwp6dGmzW7P8jtq2HpH/QoZ3PJJApfyyq9kdm2gIYPHR4
+	 9clCw4ivXfNoVQNhVOQcPlIWzAkr4HzCVnEbbzlXFlm59Ic1mKpWLOIuiPvTuqcsETcCK
+	 1AVvgXhVI2t+9VyonWnG/FOSbpunp9qiSg6hIM2s/owtYhqIFwCK0zhTogPa9ZGUYmtSD
+	 EKVtmC8tAbx3/qw+CQEgoSmFN3r/avNlNGPelfnuKC31kxa7onyB39ZyY4GRW40hH+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340452;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QvaDmhGzhoJyOYQ8wdkEgz+KAIKmPHQs253Mi/g6RuI=;
-	b=fH6ZvlULc60VmEN2ukqeUrFAA19/R43ZMqRWqr9ByvH1SYj5YVk2ufqObetneWJRkHrj
-	 Qcyg1uor9E0P9sCy0F0RWM61zXAZLqpSA9o0qJOilo+siD5Mv6hYxySGqamkd7HRFxkHE
-	 MrVlqxxvmxRmi/CFi0epy6Fe3EzmKC68tITCOIyUsGS43Z+DlOBQmEagJHcd0BKjVuuhj
-	 eTXuzoh9hWM/3qE2aZG8DXHsOA4lvQug6eLfhfeLd77VFQtyYGuEp9fzBF+/WelYjxejG
-	 oM92jEEZkv2wEervknKPVEIYlXRt7SoO01Tsaacr4ep9PMk0jZNHQ0IUfzhI7B+yxjg==
+	bh=/JPea5JbUyCkIlOWBNcjVokMqA/3ITJ58wa6HK/c/8c=;
+	b=j/RRmOS8qoFnGVkqrS4KZpxrwTAsMY6hbw/7bwbWo8ymxIvyedpjsJmzUg3oECsjEp28
+	 INT36MClhmQxzIzQvoNq4RoTM/ysRG8qsLz6n6Yx9LebPoj9SWDqatlwYwbB34BKYm70m
+	 TQOAAFfU6/w48v80EUtPdabZ69v7jy5KxQOFAHRbnlIzOf7yrFkI9r7/xVwBQKzs7e2AX
+	 7s5wYbo/hXC+D7IYz6Ko3r5qDxhsv6CCyNzXoN6YRsWSYYLrBvNN46cFamBVdJDKjw6dT
+	 lZ3SDZtas3IIBnsFPk/WqtE+70xybXn/pALV9rIp3i+go3M7tJ8k0CdAllnaBMzu5ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OqNkNx/k";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjDbR7Vu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B583A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB62606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqNkNx/k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00121F01565;
-	Tue, 15 Dec 2026 13:14:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjDbR7Vu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E081F00936;
+	Tue, 15 Dec 2026 13:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340448;
-	bh=QvaDmhGzhoJyOYQ8wdkEgz+KAIKmPHQs253Mi/g6RuI=;
+	s=korg; t=1797340451;
+	bh=/JPea5JbUyCkIlOWBNcjVokMqA/3ITJ58wa6HK/c/8c=;
 	h=Subject:To:Cc:From:Date;
-	b=OqNkNx/kdIdBEgMUs0PFLogKngIq0WWcI5lLy37H0R2CnadVsydlO3V1oUq0oUC3r
-	 a8msDb1h2ksFAVwU/r51zH5rvxz18RAz/l2jcqKFfPWXapV70oAjhp+sl62T33OcWI
-	 A2yIiaPFLWLf+E0ar/QUZE1bdxXrOChY2vcDcyEA=
-Subject: FAILED: patch "[PATCH] ipv6: don't send redirects for decrypted skbs" failed to apply to 6.6-stable tree
+	b=SjDbR7VuYyzmnfJMkziBUQGBBpqTl4bsLSAQI0wyRR7PLGPhfUPPgts8UL8VVFfCL
+	 11kz1Sxs227f3pd3HF2iHYar4mfMnlEUlQWUOxUNQ0CWQJl9yqy6t8z/Zvt5IuB1E1
+	 y/gnpcwa728U1Fii4nmjC/caegDIFZCKvCj/sPD0=
+Subject: FAILED: patch "[PATCH] ipv6: don't send redirects for decrypted skbs" failed to apply to 6.1-stable tree
 To: toddfreed@meta.com,sashiko-bot@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:08:54 +0100
-Message-ID: <2026121554-motor-dreamboat-5a77@gregkh>
+Date: Tue, 15 Dec 2026 14:08:55 +0100
+Message-ID: <2026121555-backer-vest-ebf5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2cca0ee2bc1fab31f3bdc4f949660440ac044efc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121554-motor-dreamboat-5a77@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-backer-vest-ebf5@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
