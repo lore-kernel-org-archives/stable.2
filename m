@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347061;
-	b=yen+eDccLFQsI0Kc3g/o34P8kHmJRmwpoVxpYWbUldjjLwNNYpoOjAUM232aEppqsHWp
-	 Lj0rCarSSIv23y3E7JcO7gNFfA0e+9T0TyB8xtdJAgMnPyc3CtpZRiGzqfCEJ0ooP6PEg
-	 gdgLG3KD8Xc9cCbX0jkjuADs+TjvcgzUR++anqrmdWwU59VWDIyZ/fvE5RZNBtjnX8b6W
-	 2+QvhknVLUUhtWe4mz2sDswyszI4sGVbnTR9RhwSafUL2N6WO1yetpKeVyyl1JCuN0Zuk
-	 xyUrH1eG3IXkKL7dRG6NFV1/QzDuq2T+NjkFKzw+SdQ3q0nbOA6GUe7QoKileWej5Tg==
+	t=1797347063;
+	b=CLX+kAiZI/pd+uqMOH99ieGOU4HPd5lJBuNyHYv7L/Y3rJalNiOEGxqXo5j+NhRqsHCI
+	 uWjrv5/nFNeEJs0tUIB5tLtbCIIQgP86xigJ0eLFSD/OuVe9EGWzifSqj1JZ26y7LUAa9
+	 7J/gIpPSYdCfDDiqxCiPDgeCd5iXNJ0tEidbC+0J6Fka+fnNlAaRg4CZ3gM+0izgYRFqr
+	 vFhT3f8v2qJBv/32yNSFeHmE8CAhYD5N43wnVQrUQTeaaETmkq8oUG8fQe4wkF9cv7KbN
+	 xiXEKXb9cNKoIqp3EAHYxwFxcYiTe7FiHZ+X3HsENE9kOUzz0LIdXHj1zqD8vU4wUOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347063;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lJQO9+gadRK0xqPKzK+OUzdtLQalsiuXsNVBmp6Frt0=;
-	b=QMBOUkmXEDNhU49NDB1MovsYKQZdsTLelnjlEVRp+yhor69ttqwViMeiF9UGnDHLXMzq
-	 3k8+0VKhZ9ciZpOFQwdLvcpSPGcKcy6HCJEfzsj/7FnCCBEj3ipsMexybpz2aF+7w9aQc
-	 CpepV5x3d5KfBX4F44T5BHnU9LUjcCFk+E7QTULS1uGoMzbHMF+ncWxvJUo8dFyOeudJm
-	 58qLW2K86Sp39uZ3iccHz4W/ZoKGE1tnQiHS0XFlCZ9pylTAAJihZ8SWzs3Y0SshehtGK
-	 zKzFrE01uTg/WH0XtCKv8XcS87rTqndIiPjzKuf//kr2ipMzD0X3hy4/kRjNcaUafgw==
+	bh=EG6QHY4Vb+m40lLqEoEEKlU+SQh+6h74U2KFWqzKqhI=;
+	b=bEyzQUXOkUUE9H0SqcPoBaOA3Ln2WXkqBpZ+qUnz9Pf2zBpJDYqu5i1SgYqtIxfZSRms
+	 JjQOnfsw6ZZmHhP0EVNoBj0P/IgV3quunkYg0A3il/n4E05lXhVpZo2DIo2LMwVtbc8DZ
+	 4yS3OhsfepVMsdsGzGGd05W+EIeKA65pefFM2iWE8U6Dn39sMgtaYRPCWkC/yrH3yKOkq
+	 oqdecn1He3lNqV40pSSzrBUgypLra2OCbWWoQK9nvbk9bpWw9IkSsxzuBKVNqkOZG530i
+	 yh4e/gKCH/XhbHTedLKzMIWxZnqFBVOvt0cWnMiKrQMUFv0JQCONJ7AlK9DBBj1Z86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK1io4WJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LV/pTe7e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBB5606A33B
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5509606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK1io4WJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4107F1F00936;
-	Tue, 15 Dec 2026 15:04:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LV/pTe7e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063371F00936;
+	Tue, 15 Dec 2026 15:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347060;
-	bh=lJQO9+gadRK0xqPKzK+OUzdtLQalsiuXsNVBmp6Frt0=;
+	s=korg; t=1797347063;
+	bh=EG6QHY4Vb+m40lLqEoEEKlU+SQh+6h74U2KFWqzKqhI=;
 	h=Subject:To:Cc:From:Date;
-	b=bK1io4WJZPgGYNx8f6B218+9cysX2peGLs6mVMCcIPgVOqZo6x0Dv2hHvIW8azycp
-	 tEQhQcyeH3VwLsvwNRaLDB/ZE7wqeZolxT0MPUO5zVsDMUuPnblW9MMHSNWqFr2BSL
-	 JSS65Drv94cp5FSdDGosByQlz1vxyZDjK8MzU190=
-Subject: FAILED: patch "[PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with" failed to apply to 6.1-stable tree
-To: freswa@archlinux.org,imre.deak@intel.com,joonas.lahtinen@linux.intel.com,ron@fnal.gov
+	b=LV/pTe7eKWXW6BO9TlFKoUoyDVrveR5vaJFfVZrocN/jv3kvM1E9l5uCfoKDYSjbL
+	 C5nTOi9BSJjykcSCjClJOWFQTL84J1EQi0cbUG/knnOLcmEEeHA7PjmjuWEFq2lU7g
+	 GwhIRrtzoeljYlH3LJjF0ylil5968pcwI+60ggvI=
+Subject: FAILED: patch "[PATCH] drm/i915/gem: Count mapped pages in a folio" failed to apply to 6.18-stable tree
+To: krzysztof.karas@intel.com,andi.shyti@linux.intel.com,janusz.krzysztofik@linux.intel.com,joonas.lahtinen@linux.intel.com,sebastian.brzezinka@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:55:29 +0100
-Message-ID: <2026121529-mushiness-antarctic-fb51@gregkh>
+Date: Tue, 15 Dec 2026 15:56:16 +0100
+Message-ID: <2026121516-haphazard-playmate-4849@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x c68fd850e226fc93a41d92cdf8dcc397766cc079
+git cherry-pick -x 30a4416d49b0e0f37e92e05dad150d3b5d079f32
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121529-mushiness-antarctic-fb51@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-haphazard-playmate-4849@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,99 +79,188 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c68fd850e226fc93a41d92cdf8dcc397766cc079 Mon Sep 17 00:00:00 2001
-From: Frederik Schwan <freswa@archlinux.org>
-Date: Mon, 23 Nov 2026 14:09:54 +0200
-Subject: [PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with
- LTTPRs
+From 30a4416d49b0e0f37e92e05dad150d3b5d079f32 Mon Sep 17 00:00:00 2001
+From: Krzysztof Karas <krzysztof.karas@intel.com>
+Date: Mon, 9 Nov 2026 11:37:54 +0000
+Subject: [PATCH] drm/i915/gem: Count mapped pages in a folio
 
-128b/132b links use LTTPR-transparent training even when LTTPRs are
-present. The DPRX is trained directly in a single phase, without first
-training each LTTPR PHY separately. The source must therefore program
-its FFE parameters during this DPRX training phase.
+Before addition of commit 029ae067431a
+("drm/i915: Fix potential overflow of shmem scatterlist length")
+and after folios were introduced complete folios were always
+allocated, possibly overloading the scatterlist capacity which
+was never truly limited to PAGE_SIZE when requested via
+max_segment. The above commit addressed scatterlist overloading,
+but unintentionally disabled PAGE_SIZE as a valid max_segment
+value and failed to take care of remaining pages from folios
+above max_segment boundary.
+This created a state, where multitude of scatterlists were used
+for the same folio, but never counting enough of its pages to
+jump to the next folio.
 
-The source signal-level update is currently guarded by
-intel_dp_phy_is_downstream_of_source(). With LTTPRs present, this only
-accepts the source-adjacent LTTPR PHY and rejects DP_PHY_DPRX. That is
-appropriate for non-transparent 8b/10b training, but skips the source
-FFE update during 128b/132b training. This affects legacy and DP-alt
-port modes; in TBT-alt mode the Thunderbolt subsystem owns and programs
-the source PHY.
+Furthermore, current do-while loop goes over the same folio
+multiple times, increasing the refcount each time, and breaks
+get/put symmetry: many shmem_read_folio_gfp() gets and only one
+put in i915_gem_object_put_pages_shmem() per folio.
 
-Program the source signal levels for UHBR regardless of the detected
-LTTPRs. Also make the per-lane capability check used by
-intel_dp_get_lane_adjust_tx_ffe_preset() use the source PHY's capability
-for UHBR, rather than treating the DPRX as a separately trained
-receiver behind an LTTPR. Preserve the existing 8b/10b behavior.
+Track how many pages have already been counted in a folio and
+use that number as an offset on consecutive allocations from the
+same folio to ensure it is fully covered before reading next
+folio.
 
-Enabling UHBR tunneling exposed this older bug on a ThinkPad P1 Gen 8
-with a ThinkPad Thunderbolt 5 Smart Dock 7500. Updating the source FFE
-presets restores four-lane UHBR20 training and both DP displays.
-
-Fixes: a421d8a99216 ("drm/i915/dp: rewrite DP 2.0 128b/132b link training based on errata")
-Cc: stable@vger.kernel.org # v5.18+
-Link: https://lore.kernel.org/regressions/40e2af4139b94eaeecd41fcdccb4ec1ef3dc098a@intel.com/
-Assisted-by: Codex:gpt-6
-Signed-off-by: Frederik Schwan <freswa@archlinux.org>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17848
-Reported-and-tested-by: Ronald Rechenmacher <ron@fnal.gov>
-Link: https://lore.kernel.org/all/DS5PR09MB1353241C0DFC9781B60E696C2DC442@DS5PR09MB13532.namprd09.prod.outlook.com
-Acked-by: Imre Deak <imre.deak@intel.com>
-Signed-off-by: Imre Deak <imre.deak@intel.com>
-Link: https://patch.msgid.link/20261123120954.1115838-1-imre.deak@intel.com
-(cherry picked from commit 2ce1acf5ecdb445fa3bc9b4ccb96f349d08216e6)
+Fixes: 029ae067431a ("drm/i915: Fix potential overflow of shmem scatterlist length")
+Cc: stable@vger.kernel.org
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15816
+Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
+Reviewed-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
+Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
+Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
+Link: https://patch.msgid.link/20261109113758.1491891-3-krzysztof.karas@intel.com
+(cherry picked from commit 6cf5245f39e72ec5ef7c494c448b66fb7fcf9ec1)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-index ac1aff6edf05..1efc78b329a6 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-@@ -773,11 +773,14 @@ static u8 intel_dp_phy_preemph_max(struct intel_dp *intel_dp,
- }
+diff --git a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
+index bf9e7480f0f5..89e54b7b829c 100644
+--- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
+@@ -71,6 +71,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
+ 	unsigned long i;
+ 	struct scatterlist *sg;
+ 	unsigned long next_pfn = 0;	/* suppress gcc warning */
++	struct folio *folio = NULL;
+ 	gfp_t noreclaim;
+ 	int ret;
  
- static bool has_per_lane_signal_levels(struct intel_dp *intel_dp,
-+				       const struct intel_crtc_state *crtc_state,
- 				       enum drm_dp_phy dp_phy)
- {
- 	struct intel_display *display = to_intel_display(intel_dp);
+@@ -101,7 +102,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
+ 	sg = st->sgl;
+ 	st->nents = 0;
+ 	for (i = 0; i < page_count; i++) {
+-		struct folio *folio;
++		unsigned long folio_page_index;
+ 		unsigned long nr_pages;
+ 		const unsigned int shrink[] = {
+ 			I915_SHRINK_BOUND | I915_SHRINK_UNBOUND,
+@@ -109,51 +110,61 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
+ 		}, *s = shrink;
+ 		gfp_t gfp = noreclaim;
  
--	return !intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy) ||
-+	/* UHBR training always adjusts the source PHY, even with LTTPRs. */
-+	return (!intel_dp_is_uhbr(crtc_state) &&
-+		!intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy)) ||
- 		DISPLAY_VER(display) >= 10 || display->platform.broxton;
- }
+-		do {
+-			cond_resched();
+-			folio = shmem_read_folio_gfp(mapping, i, gfp);
+-			if (!IS_ERR(folio))
+-				break;
++		if (!i || (next_pfn >= folio_pfn(folio) + folio_nr_pages(folio))) {
++			/* Grab the next folio if we exhausted the current one. */
++			do {
++				cond_resched();
++				folio = shmem_read_folio_gfp(mapping, i, gfp);
++				folio_page_index = 0;
++				if (!IS_ERR(folio))
++					break;
  
-@@ -790,7 +793,7 @@ static u8 intel_dp_get_lane_adjust_tx_ffe_preset(struct intel_dp *intel_dp,
- {
- 	u8 tx_ffe = 0;
+-			if (!*s) {
+-				ret = PTR_ERR(folio);
+-				goto err_sg;
+-			}
++				if (!*s) {
++					ret = PTR_ERR(folio);
++					goto err_sg;
++				}
  
--	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
-+	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
- 		lane = min(lane, crtc_state->lane_count - 1);
- 		tx_ffe = drm_dp_get_adjust_tx_ffe_preset(link_status, lane);
- 	} else {
-@@ -813,7 +816,7 @@ static u8 intel_dp_get_lane_adjust_vswing_preemph(struct intel_dp *intel_dp,
- 	u8 voltage_max;
- 	u8 preemph_max;
+-			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
+-
+-			/*
+-			 * We've tried hard to allocate the memory by reaping
+-			 * our own buffer, now let the real VM do its job and
+-			 * go down in flames if truly OOM.
+-			 *
+-			 * However, since graphics tend to be disposable,
+-			 * defer the oom here by reporting the ENOMEM back
+-			 * to userspace.
+-			 */
+-			if (!*s) {
+-				/* reclaim and warn, but no oom */
+-				gfp = mapping_gfp_mask(mapping);
++				i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
  
--	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
-+	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
- 		lane = min(lane, crtc_state->lane_count - 1);
+ 				/*
+-				 * Our bo are always dirty and so we require
+-				 * kswapd to reclaim our pages (direct reclaim
+-				 * does not effectively begin pageout of our
+-				 * buffers on its own). However, direct reclaim
+-				 * only waits for kswapd when under allocation
+-				 * congestion. So as a result __GFP_RECLAIM is
+-				 * unreliable and fails to actually reclaim our
+-				 * dirty pages -- unless you try over and over
+-				 * again with !__GFP_NORETRY. However, we still
+-				 * want to fail this allocation rather than
+-				 * trigger the out-of-memory killer and for
+-				 * this we want __GFP_RETRY_MAYFAIL.
++				 * We've tried hard to allocate the memory by reaping
++				 * our own buffer, now let the real VM do its job and
++				 * go down in flames if truly OOM.
++				 *
++				 * However, since graphics tend to be disposable,
++				 * defer the oom here by reporting the ENOMEM back
++				 * to userspace.
+ 				 */
+-				gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
+-			}
+-		} while (1);
++				if (!*s) {
++					/* reclaim and warn, but no oom */
++					gfp = mapping_gfp_mask(mapping);
  
- 		v = drm_dp_get_adjust_request_voltage(link_status, lane);
-@@ -1021,7 +1024,12 @@ void intel_dp_set_signal_levels(struct intel_dp *intel_dp,
- 		       TRAIN_SET_PREEMPH_ARGS(intel_dp->train_set));
- 	}
+-		nr_pages = min3(folio_nr_pages(folio),
++					/*
++					 * Our bo are always dirty and so we require
++					 * kswapd to reclaim our pages (direct reclaim
++					 * does not effectively begin pageout of our
++					 * buffers on its own). However, direct reclaim
++					 * only waits for kswapd when under allocation
++					 * congestion. So as a result __GFP_RECLAIM is
++					 * unreliable and fails to actually reclaim our
++					 * dirty pages -- unless you try over and over
++					 * again with !__GFP_NORETRY. However, we still
++					 * want to fail this allocation rather than
++					 * trigger the out-of-memory killer and for
++					 * this we want __GFP_RETRY_MAYFAIL.
++					 */
++					gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
++				}
++			} while (1);
++		} else {
++			/*
++			 * Otherwise, we are still inside the same folio,
++			 * so just update its page index.
++			 */
++			folio_page_index = next_pfn - folio_pfn(folio);
++		}
++
++		nr_pages = min3(folio_nr_pages(folio) - folio_page_index,
+ 				page_count - i, max_segment / PAGE_SIZE);
  
--	if (intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
-+	/*
-+	 * UHBR links use transparent training, so the source PHY must be
-+	 * programmed during the DPRX training phase even with LTTPRs present.
-+	 */
-+	if (intel_dp_is_uhbr(crtc_state) ||
-+	    intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
- 		encoder->set_signal_levels(encoder, crtc_state);
- }
+ 		if (!i ||
+@@ -163,13 +174,19 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
+ 				sg = sg_next(sg);
  
+ 			st->nents++;
+-			sg_set_folio(sg, folio, nr_pages * PAGE_SIZE, 0);
++			sg_set_page(sg, folio_page(folio, folio_page_index),
++				    nr_pages * PAGE_SIZE, 0);
+ 		} else {
+ 			nr_pages = min(nr_pages, (max_segment - sg->length) / PAGE_SIZE);
+ 
+ 			sg->length += nr_pages * PAGE_SIZE;
+ 		}
+-		next_pfn = folio_pfn(folio) + nr_pages;
++
++		/*
++		 * Store the next PFN, so contiguous physical pages
++		 * can be merged into the same SG entry.
++		 */
++		next_pfn = folio_pfn(folio) + folio_page_index + nr_pages;
+ 		i += nr_pages - 1;
+ 
+ 		/* Check that the i965g/gm workaround works. */
 
