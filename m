@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297161;
-	b=0WP4uyjzMF9YN8vX1U+bex0Mc5SUL7p2TdcLUD79uB9psQdxqYMUhrmh1W3G+b4EOcI/
-	 eUcqwH7QH+ZOsGRNNWNldEuZ4F9EvOCAhnl2ZI2POjQR7w0uwoFJYpGi1D3FVDdffq9FM
-	 AbUUHlB0OahkmZV/gaeSPcEP5aX/Tvb+ZL4RYTrZoNXeFTjJrbYWgAUv0Wj/1ToexJQ3u
-	 7MdEMkB9kfDCBSNH7MZVgDcRgje9t5QFMpGRN9cysrrGDvUUusY8G6JY4zBtx+TArBl8C
-	 xl9c/pfVgP5r5obXTs35cv4/9q95vs+it756d9PbP0ljlpmx2YbDVYuBTKsxMQW15BA==
+	t=1797297193;
+	b=du+AU6dgHcBF8ICVkVovGUrfd15WQzQD6SCuCvwN9x0ebOJMORnggW6aiHkyLz621ZgX
+	 1juRpfk2ZcPJZAx+Ds6wKFmoQep59ZK8UXYBLbgPmxlyOtEvfzkFkbINVVJY4+wQ3/SGB
+	 Iy0ZcKGaJTtF48PT2cXp2tk6vL6CdwndjxNLG2miLuUuzxauI9vVVGFjWxRdn2JkFtF3d
+	 Z1qQArg0IlQEfVVPcEs0mjkVmR6O0EnMmIXlRlVEt/IP+Nf5qjSOwC4cJsqdoT0lagb0m
+	 maNc3fVXGCrLTMbxuX/pr/QGrwJ9FFq8PkqyLCIJpWeFZyD+WamX1b/IUUJbR3ASIMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297193;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XUt+AGzTiuy8qZ4ucxrcYd35m1mRRN3o4PAlQAas+vI=;
-	b=HwSJTUT7LzZjFsYQ5xUuglNChQos2R6CmoUNsD32bYzXNMT9DDoAuQ5oB7oYuYIGfRZQ
-	 M0jXeF43efX5NFhFdZeUnpJ9zNi0LeB4WJ7hW0JPEyT2pBaCZqXsrAFW8+AXQTgfHumfL
-	 PFaBzvnPLLh3STlsCYJlMU1xgMIQfddBstUkVhRUyBhqv4ySTyodXoOo8tjpvVaaZfoPj
-	 zbslAh59z2n2iXaq+wQgxZOdhiKlxVhSLFE0i78pzSqHMhNL5viHe+sIrMSJgxRqn/iLk
-	 HuOC01TI7ytnHB0CBYztCtCZ/DpmCf87AvS2NEN++ZdBmnuoyLfPulewgbVOhc3opEA==
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
+	b=nAitZ5IJIKl6XIKn+MlEWtKmihSFXjxHefsMHtTFmcf/yw8GagKrJH1VSdCzuyi0RTWH
+	 taCZhg+fNreWocN2AEjVF5Aavt0BzIFNAa1zvvhGyU16pYa2aFudnaR/9fLoDl7GvNwWM
+	 XhhnTBOBacM/MqWGmmhey1g4kiF5Lj/6YBzC5mw0TzHmlOemEYdhrAUGOrRmFNEhxpE9C
+	 wjbT7JNHfrTbPwylc59CdNKkg74N24V5UPvHoNC//ewIIhEWHtMrL0KTphubH2i8iXS0b
+	 aHD9zvq6KmGyd/aOAQxX9J2nHDxPf4891QCUfy7wbRYXAJykGTwTLJG31yJ7CfPCjQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FSNjDtW/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOFkXTl7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982F8606A334;
-	Tue, 15 Dec 2026 01:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9E0606A329;
+	Tue, 15 Dec 2026 01:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSNjDtW/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOFkXTl7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797297161;
-	b=bsC7tuHinh8XMP3HlCMOEoDIJXS9nOeWj4HMcZ+VYG9u8ICfutJzm7XOFXHVvdGg05F9
-	 uiYjXhyaxSLHjPdwUjcb3nTNZG6yX3FGk+USH2jm9P3YuGIVxlpMGkv+TaGeEXVtMjvhk
-	 teFA/Ea/5+I99AZW0E4LzhxugMy7rYshrVADnSt5pZmjt0jGBj0tJO+Igu4/cIkcGM/GP
-	 848sgDstrJcmgPPwPOOUL2W3idHFS9celbP4miWXVrNj2CgtaDNad21F/WFd+wr5Qi8u6
-	 YoJNiuta23EfsEN9xxBrspuVavdo3N9+kbuSl83sdn5Cc5JLXD41chKVES2lJjoJAbQ==
+	t=1797297193;
+	b=MFi6w8vZhRor4m+BxBSgtJJjCiAxohaizDXuSzPAIaVEVyUBUlEQyomLh68XcliAkSqB
+	 KaenG+QqMdSDpEKPexh/gUnoHEwQnYN7lK7K+3cQcTQth007x3+b32K6kLorNxvpEZTmG
+	 Hfs4CnyGOvFYc7OFbLqLR8B/2pI9sc/d/xijknSVf3yWyCpUA7cCEG4ulLelLFDGxtxLt
+	 PlUP9RJ7w3RmSCUwSQlKQOTsgpZYZithIrWEau3OXtrDkpQN69rmV+v84HFHrQx1n7rrp
+	 XJM4SmWMu4q7j5ycR3xDmKfIyU2gVtFieCO9n5iopTceFbzy9xSn1EpWxTHZO1KRa7g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797297161;
+	c=relaxed/relaxed; t=1797297193;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XUt+AGzTiuy8qZ4ucxrcYd35m1mRRN3o4PAlQAas+vI=;
-	b=CWn/HjmRJbYKpyJ+UQpquaBSdo81OoDsVPSHGFHOVG+1zKwpR7UbSn1ABYZfgXtbhvnK
-	 6QwT2tgIptlKe7FDDT6mlozqyxetcY6gXRyCBYBmNqsijqSXUOdOluU3/QxaNFwvsGPUG
-	 7p26RsEZZwCF8Ihk1mAWnEfdCrwrL0tm3TwXD7pZv/cFq4ziwMIOsZ+LEn5Yqt9oRWgMU
-	 5yB1eeVmRy4q2oIlHaLDSzjhwrMtWDD4QP9cCRud8Ns9R0DRegaRmrMX8Nl+EJ+f2mq2D
-	 mzWHUzV0p4yjh+HVdAmucGTM6/H/k5/QF0Bqi/Xccf8sEuOiix5LsFiGlz6FwKRWa5w==
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
+	b=ZxFEq/ZA7cYQ70ebv+nTXpndlGBqrD6qbadDtW4W+B0AGcPnVo4qj6L21oZk9jwpSs1p
+	 9SbWZwlSWpDcfhrcBJcDwXMDctFtrZyrkyK6Yiet8oURW1PKJE+IJp3AlvnqwXpEn6vlC
+	 f6cyCj+usUo15ww90/QBTExRHHP9eyH3zBd3sfnzjALi3B//g4BsAmVvXU8m/Z5LvVwck
+	 EsbhfxEkkBzL6rOJ/0kVZtJtSI2DGf8zDrEKHUIgyBhWCUZuiLAaf9/gJkDme1tQa3uW9
+	 9805cWUMbuG5A5Yc0/fnKNI08+iIBCsWE9wAcsOe9/jLZhefjEEGO0lwAIzWSv/INyg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 11B681F01564;
-	Tue, 15 Dec 2026 01:12:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9AEDE1F01564;
+	Tue, 15 Dec 2026 01:13:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297161;
-	bh=XUt+AGzTiuy8qZ4ucxrcYd35m1mRRN3o4PAlQAas+vI=;
+	s=k20260515; t=1797297193;
+	bh=BLNi+CANavOVVaWFFkM1N+GU6Y9dSCzDb99bhXqxUDE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FSNjDtW/ozuzPW1G41fFvfWRuK+dVAqkLFaRZAXak02OJ5yFqrMB8p5bw0M+QESz6
-	 PFqm1kD8RiXJmQGpjUKLFlbSCPU8UmKVt1HQ+XyXEQ6CqeI43Bu67D9kUIafYz9Pug
-	 I1OGuD65aHh+y/z/9ouU+K7uneHgkGKopQzx4e/X6naYfKu5nJG4pBp3k3sMD+km1u
-	 xWm0R5qjfSWYUd0VQ005kYWKMo8mJmusSOe5kHQzS3t+qG3m7TEDXZENk9mGHgD7KJ
-	 5ZRJejUdaQpKZpTaKgv+rRNgSBuBqc1xFjw7sB9pp15UEEd9k1wWcsPyKBRKCOkXJx
-	 ds75W7r/4cWOA==
+	b=BOFkXTl7Mmh6H6hipo6F5GkBRs47fyGQNRRKE3HlenITDoIQHMKGEP9jypK9NolbJ
+	 1s0vWtZ5ZTSfvImGYLWktizfEQvlws8nVtpnwfs0NCFO4Tb/JqVm77AY/CTdl3E2fH
+	 xhHpKxr9GETsjfHazLC/qm8SvaOd5YiHQ2Demk+ZwDyXFzhkJSy2Al3aDmLeLTDMAp
+	 H7Z84VnzZVvI6JZx05Bm7h8q4DuS4Xj5Cv6+Cx+xbaXFNehoavShYVDaO1cSn4a/nx
+	 slQzqg72orKrpwf+5k5ggPXMbfSRiyg6cIUgAAXJUnNWLPFq2tJByaNDVustfsLLZZ
+	 rxFq95EyUpQ+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9294B53E8E;
-	Tue, 15 Dec 2026 01:12:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2A60253E8A;
+	Tue, 15 Dec 2026 01:13:12 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 15 Dec 2026 02:12:42 +0100
-Subject: [PATCH v4 8/8] ntfs: restore the runlist when a hole punch cannot
- be written
+Date: Tue, 15 Dec 2026 02:13:07 +0100
+Subject: [PATCH v10 01/18] iomap: punch out a run of clean blocks in one
+ call
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,21 +84,24 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-ntfs-compress-fix-v4-8-e1a889d07151@proton.me>
-References: <20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me>
-In-Reply-To: <20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me>
+Message-Id: <20261215-b4-ntfs-delalloc-fixes-v10-1-0ddc527ea7b8@proton.me>
+References: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
+In-Reply-To: <20261215-b4-ntfs-delalloc-fixes-v10-0-0ddc527ea7b8@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
  Baolin Liu <liubaolin12138@163.com>
-Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
- Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6643;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5071;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=92VPlKm7FKIDPGzRx8pIFbLpcVPveiznbvn3avkZ/DY=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKSyztB5c4f332GPN0m1h3ctk1jNsVdDjOm+8tH9q0
- d7ECqfdHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZhI3l5Gho92B4I/z1vNIf7i
- +c1zZgtPe0QdXik777/VHMa1iQZunjIM/3S2T+Pamq53eQ1zvdxWjadHH72eVb60uEFxe88yztI
- pOxgA
+ bh=a+RVdRo1hOOK3aIHgDhrDcxtvPrSnUlh2dncQOEyVRY=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKco75x4SLCydvj0iaG3DqbD0KvF+O6HbyieWKfomd
+ bFm1sp0lLIwiHExyIopsnT8vxHiE/Lt07I4rT6YOaxMIEMYuDgFYCILdjH801kuGh+x9sClU6/b
+ 7n04xxkhUtf6yedS3IamvyHz4u/PNGBkOPAwvUV4i/Blhvy9n85ubVCN3mvGNWdtM/evfVtvSng
+ o8gIA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -109,167 +112,123 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-ntfs_non_resident_attr_punch_hole() punches the range in the in-memory
-runlist, frees the old runlist and only then writes the mapping pairs.
-When writing the mapping pairs fails, the runlist keeps the hole while
-the MFT record still describes the old runs. The caller gets the error,
-but until the inode is read from disk again the range reads as zeroes.
-After that, it returns the old data. The same happens when
-ntfs_write_cb() writes a compression block of zeroes, which it does
-by punching the block.
+iomap_write_delalloc_ifs_punch() calls ->punch() once for every clean
+block of a dirty folio. A file system that reserves delayed allocation
+space in units larger than a block can release a unit only when one call
+covers it whole. ntfs reserves whole clusters and uses 512 byte blocks,
+so with 1 KiB clusters a buffered write into a hole that fails after
+zeroing the first cluster of a 4 KiB folio leaves the other three
+clusters of that folio reserved, and writeback later allocates them.
 
-Reproducer (fault injection): punch 256 KiB out of a 1 MiB file with
-fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE), or overwrite
-64 KiB of a compressed file with zeroes, with /proc/thread-self/fail-nth
-set to 1, 2, 3, ... and the file kept open. Then read it with the page
-cache dropped and again after a remount. On ntfs-next, the punch has one
-fault site at each cluster size tested (512 bytes, 4 KiB, 16 KiB and
-64 KiB) where the first read gives zeroes and the second the old data.
-The compressed write has one such site with 4 KiB clusters. With
-512-byte clusters, where it covers eight compression blocks,
-8 of its 41 fault sites leave the file different in memory and on disk.
+Pass each range of contiguous clean blocks to ->punch() in one call.
+The clean blocks at the start of a dirty folio join the range that ends
+there, and the clean blocks at the end of the part of the folio being
+scanned are left to the next punch, which also covers what follows
+them: the next folio, the gap to the next cached data, or the range past
+the end of the scan. Otherwise a clean 1 KiB cluster that straddles
+the end of the scan, which stops at the block that holds EOF, still goes
+to ->punch() in two parts and stays reserved. The blocks left over
+are punched after their folio is unlocked, as the range past the end
+of the scan always was. XFS and ext4 punch any range they are given,
+so for them this only means fewer calls.
 
-Use ntfs_attr_replace_clusters() from the previous patch. It keeps
-the old runlist while writing the new mapping pairs, and frees
-the clusters of the range only after that succeeds. If writing the new
-mapping pairs fails, it puts the old runlist back and rewrites
-its mapping pairs. If freeing the clusters fails after that point,
-the error is logged and the volume is marked with errors, but the error
-is no longer returned, since the hole is already in place.
-ntfs_rl_punch_hole() has no users left, so remove it.
-
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c  | 41 +++--------------------------------------
- fs/ntfs/runlist.c | 26 ++++----------------------
- fs/ntfs/runlist.h |  3 ---
- 3 files changed, 7 insertions(+), 63 deletions(-)
+ fs/iomap/buffered-io.c | 65 ++++++++++++++++++++++++++++----------------------
+ 1 file changed, 36 insertions(+), 29 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 0e2290efd69..b9e972966d6 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -6166,11 +6166,8 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1..d847b807a4e 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1350,33 +1350,38 @@ int iomap_fsverity_write(struct file *file, loff_t pos, size_t length,
+ }
+ EXPORT_SYMBOL_GPL(iomap_fsverity_write);
+ 
++/*
++ * When we have per-block dirty tracking, there can be blocks within a folio
++ * which are marked uptodate but not dirty.  In that case it is necessary to
++ * punch out such blocks to avoid leaking any delalloc blocks.
++ *
++ * A file system that reserves space in units larger than a block can only
++ * release a unit that one ->punch() call covers whole, so pass every clean
++ * range in one call: the clean blocks before the first dirty block join the
++ * range that ends at start_byte, and clean blocks at the end of the range are
++ * not punched here but left to the next punch, which also covers what follows
++ * them.
++ */
+ static void iomap_write_delalloc_ifs_punch(struct inode *inode,
+-		struct folio *folio, loff_t start_byte, loff_t end_byte,
+-		struct iomap *iomap, iomap_punch_t punch)
++		struct folio *folio, loff_t *punch_start_byte, loff_t start_byte,
++		loff_t end_byte, struct iomap *iomap, iomap_punch_t punch)
  {
- 	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
- 	struct ntfs_volume *vol = ni->vol;
--	struct runlist_element *punch_rl, *rl;
- 	s64 end_vcn;
--	int dst_cnt;
- 	int ret;
--	size_t new_rl_count;
- 
- 	if (ni->type != AT_DATA)
- 		return -EOPNOTSUPP;
-@@ -6179,45 +6176,13 @@ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64
- 	if (start_vcn >= end_vcn)
- 		return -EINVAL;
- 
--	down_write(&ni->runlist.lock);
--	ret = ntfs_attr_map_whole_runlist(ni);
--	if (ret) {
--		up_write(&ni->runlist.lock);
--		return ret;
--	}
+-	unsigned int first_blk, last_blk;
+-	loff_t last_byte;
+ 	u8 blkbits = inode->i_blkbits;
+-	struct iomap_folio_state *ifs;
 -
- 	len = min(len, end_vcn - start_vcn + 1);
--	for (rl = ni->runlist.rl, dst_cnt = 0; rl && rl->length; rl++)
--		dst_cnt++;
--	rl = ntfs_rl_find_vcn_nolock(ni->runlist.rl, start_vcn);
--	if (!rl) {
--		up_write(&ni->runlist.lock);
--		return -EIO;
--	}
+-	/*
+-	 * When we have per-block dirty tracking, there can be
+-	 * blocks within a folio which are marked uptodate
+-	 * but not dirty. In that case it is necessary to punch
+-	 * out such blocks to avoid leaking any delalloc blocks.
+-	 */
+-	ifs = folio->private;
+-	if (!ifs)
+-		return;
 -
--	rl = ntfs_rl_punch_hole(ni->runlist.rl, dst_cnt + 1,
--				start_vcn, len, &punch_rl, &new_rl_count);
--	if (IS_ERR(rl)) {
--		up_write(&ni->runlist.lock);
--		return PTR_ERR(rl);
--	}
--	ni->runlist.rl = rl;
--	ni->runlist.count = new_rl_count;
--
--	ret = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
--	up_write(&ni->runlist.lock);
--	if (ret) {
--		kvfree(punch_rl);
--		return ret;
--	}
--
--	ret = ntfs_cluster_free_from_rl(vol, punch_rl);
-+	ret = ntfs_attr_replace_clusters(ni, start_vcn, len, NULL, NULL);
- 	if (ret)
--		ntfs_error(vol->sb, "Freeing of clusters failed");
-+		return ret;
- 
--	kvfree(punch_rl);
- 	mark_mft_record_dirty(base_ni);
--	return ret;
-+	return 0;
+-	last_byte = min_t(loff_t, end_byte - 1, folio_next_pos(folio) - 1);
+-	first_blk = offset_in_folio(folio, start_byte) >> blkbits;
+-	last_blk = offset_in_folio(folio, last_byte) >> blkbits;
+-	while ((first_blk = ifs_next_clean_block(folio, first_blk, last_blk))
+-		       <= last_blk) {
+-		punch(inode, folio_pos(folio) + (first_blk << blkbits),
+-				1 << blkbits, iomap);
+-		first_blk++;
++	loff_t range_end = min_t(loff_t, end_byte, folio_next_pos(folio));
++	unsigned int start_blk = offset_in_folio(folio, start_byte) >> blkbits;
++	unsigned int last_blk = offset_in_folio(folio, range_end - 1) >> blkbits;
++	unsigned int blk;
++
++	while ((blk = ifs_next_dirty_block(folio, start_blk, last_blk)) <=
++			last_blk) {
++		loff_t pos = folio_pos(folio) + ((loff_t)blk << blkbits);
++
++		if (pos > *punch_start_byte)
++			punch(inode, *punch_start_byte,
++			      pos - *punch_start_byte, iomap);
++		start_blk = ifs_next_clean_block(folio, blk + 1, last_blk);
++		*punch_start_byte = min(range_end, folio_pos(folio) +
++					  ((loff_t)start_blk << blkbits));
+ 	}
  }
  
- int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bool keep_size)
-diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index 0f107d75c19..c9d8a801001 100644
---- a/fs/ntfs/runlist.c
-+++ b/fs/ntfs/runlist.c
-@@ -1917,9 +1917,10 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
-  * @punch_rl: on success, set to a new runlist of the runs the hole replaced
-  * @new_rl_cnt: on success, set to the number of elements of the new runlist
-  *
-- * Like ntfs_rl_punch_hole(), but @dst_rl is neither modified nor deallocated,
-- * on success or on error, and remains the caller's to kvfree(), e.g. to
-- * restore it if a later step fails.
-+ * Return a new runlist in which the hole replaces the runs of @start_vcn to
-+ * @start_vcn + @len - 1, or an ERR_PTR.  @dst_rl is neither modified nor
-+ * deallocated, on success or on error, and remains the caller's to kvfree(),
-+ * e.g. to restore it if a later step fails.
-  */
- struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
- 		int dst_cnt, s64 start_vcn, s64 len,
-@@ -2070,25 +2071,6 @@ struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_
- 	return new_rl;
- }
+@@ -1387,16 +1392,18 @@ static void iomap_write_delalloc_punch(struct inode *inode, struct folio *folio,
+ 	if (!folio_test_dirty(folio))
+ 		return;
  
--/*
-- * ntfs_rl_punch_hole - punch a hole into a runlist
-- *
-- * See ntfs_rl_punch_hole_keep_dst().  On success, @dst_rl is deallocated.
-- */
--struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
--				    s64 start_vcn, s64 len,
--				    struct runlist_element **punch_rl,
--				    size_t *new_rl_cnt)
--{
--	struct runlist_element *new_rl;
+-	/* if dirty, punch up to offset */
++	if (folio->private) {
++		iomap_write_delalloc_ifs_punch(inode, folio, punch_start_byte,
++				start_byte, end_byte, iomap, punch);
++		return;
++	}
++
++	/* Without per-block state the whole folio is dirty. */
+ 	if (start_byte > *punch_start_byte) {
+ 		punch(inode, *punch_start_byte, start_byte - *punch_start_byte,
+ 				iomap);
+ 	}
+ 
+-	/* Punch non-dirty blocks within folio */
+-	iomap_write_delalloc_ifs_punch(inode, folio, start_byte, end_byte,
+-			iomap, punch);
 -
--	new_rl = ntfs_rl_punch_hole_keep_dst(dst_rl, dst_cnt, start_vcn, len,
--					     punch_rl, new_rl_cnt);
--	if (!IS_ERR(new_rl))
--		kvfree(dst_rl);
--	return new_rl;
--}
--
- struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
- 					s64 start_vcn, s64 len,
- 					struct runlist_element **punch_rl,
-diff --git a/fs/ntfs/runlist.h b/fs/ntfs/runlist.h
-index c9ff6a7a1fc..6dabbd99f4a 100644
---- a/fs/ntfs/runlist.h
-+++ b/fs/ntfs/runlist.h
-@@ -92,9 +92,6 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
- struct runlist_element *ntfs_rl_punch_hole_keep_dst(struct runlist_element *dst_rl,
- 		int dst_cnt, s64 start_vcn, s64 len,
- 		struct runlist_element **punch_rl, size_t *new_rl_cnt);
--struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int dst_cnt,
--		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
--		size_t *new_rl_cnt);
- struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, int dst_cnt,
- 		s64 start_vcn, s64 len, struct runlist_element **punch_rl,
- 		size_t *new_rl_cnt);
+ 	/*
+ 	 * Make sure the next punch start is correctly bound to
+ 	 * the end of this data range, not the end of the folio.
 
 -- 
 2.56.1
