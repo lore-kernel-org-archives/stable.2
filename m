@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358413;
-	b=nU6BMMAqrO/AC5a3XJ0yHs9C9tCTevpcaPxCJfWQq4g9obDQcQQ96+BK9IcrZcAPo9d1
-	 KCKcQ/KTtWURQp+dP9ZcKrVZ16DDcwkBfLg2i/chex036ToW2MPAF8BYhd2eIlsRMbyKg
-	 61MUDi3XArvM4+ajgAUIJrtH2qu9EMSsMlpvXQ+loAClk+W2JTbRiiK+nMS4t8+H9bRmz
-	 xfZwdLIw9y5h3tslt7x+XHLnFVyz6co/uLjq7d6iyMXklZLUihYYVEcQsHyVe/U6xJ3im
-	 uDPkAl8pcTzKcSO0xinxoSrthu3ITQ7OmojNN3a9Q+0ZS+L+FxuE94AdXPJo1eclHeQ==
+	t=1797358479;
+	b=F0wAqKfpuLq1Z4Wb0Ky686sy0WidDVHCOOYF79t6pziKoBWWOePD6rT1HTTpCe8RfGG7
+	 See26C7mKorN96WTODtoPKBivvKzfYhDWfXTfQqFM8/DJbX9ZE4vR2taesvwvw/YxeP/7
+	 WiuCubY3izjMQJI7MU1fJWUJM6ABzp+JTEi7vhjmm/oItQg87lKnuCxWhDcX7W7oiZP4y
+	 2l69AxVgrE0d8VfdKE1Y+8B+BA0hDwUPYNNJuLJBThgvb5vvM/dCfsEdh89TVFzaMV8j7
+	 kWgNvWo+ELLmYRXDkjrjlpoQxfUoENS3E9MoapSTxpUARM0bDbBkpeWz7GtBzDpOG0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xh9PVUncB1vUoBXd8LuS1u1KP950btJo3WmhR2bciRU=;
-	b=znGz0K8/kStNj8bDn7Jb9YcEmoFshU9QLpAwisam3qsoH081ekCRD5j3iiNNuBe3nc+y
-	 qt6ZZsBjfi8UdqoOuOdnWUq8XX5LluGOeHKMDFOw/bUKWn3yQjuh0Qa7V8PcsSdliMiA2
-	 abLFYXUb19mQ4W1Cuc+EVflAZWwcJNA0xGm2vyVpMmI/8LkWHHFZ8CpNdged0grtVgzDG
-	 AgBt22iFkRIxhzp2wH/B6IKK/WTen97pa9WZDrPFs7EwZS17m7vWzCxG2It2UBROJX0+1
-	 oTYgCchP1ovpzv11EiisuA+Jrk8Lr67edj4ZNVZgAWIVUuF1h8BwgoHP0cOKbHONQRw==
+	bh=WjlZyn/0COJQaUPpNGKvnAOTU399lisxSDMCeV0lOSs=;
+	b=fnogX29psW/6tQhjuqAupRKwmelGSKiBbFQW5tqHi7e5NUin5F+xEj4XaBsw/KM+2dTG
+	 orpBPwkAzuQnHuFD0ZGTqecDeid5s1APYslsGybZf0qCqPHVPCHCIVzTicpe//MQCwlRt
+	 2jaZlKEtOhjyc/GqWiyj/JIjju8oxtF4Ltw5/ZDIIAIsuZIjrZ6Q0be7M8nlx2ow6Ip+0
+	 AQviRREaNiV3vGecoYr4erOsU4xfQNz2XqRBjhWlBNF2MgyPSuvYCn15Jx4V3DeDMUvYc
+	 SCa6AaSGf+ewMGnzBbvmHVReA3QFHWrAvRKXdnLzmnQI+vVyODzYE8uyz5p5qMWyJgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/79KkqV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uTjB1d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC6E606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8655C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/79KkqV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33AFC1F00936;
-	Tue, 15 Dec 2026 18:13:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uTjB1d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26F11F00936;
+	Tue, 15 Dec 2026 18:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358413;
-	bh=xh9PVUncB1vUoBXd8LuS1u1KP950btJo3WmhR2bciRU=;
+	s=k20260515; t=1797358479;
+	bh=WjlZyn/0COJQaUPpNGKvnAOTU399lisxSDMCeV0lOSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z/79KkqVGOvz6bnSVd2kozIDICMW3Gh05uU29bxrNMJZOMqyel2awGXUwKXxJHU2q
-	 LlyWWwR9YAyuT3bGJ1WFLtaMXYa1kB1NBtyW5ARk6/XKCkeXvuIZi8hLW4PZ603fQt
-	 luPdMqBG8GfVeG8M3QdlYzMdWKyD9UxA0Kp8dTbXFh6T2bQiJUiPvZyyHsoD4aeY4I
-	 aQhl3zkDwCIOb1RxNfU9PPMzXIjtFgVjfcO7xuw7XXa/uEFc+rWO4t1HpJnKqci+Ae
-	 BHceZPpMIeI5/sR9Mfh3Q67g/LiaeKjPeU/OgRAAGOzk946St10mfG326DpvH36MK2
-	 7d9wQTeEPYhng==
+	b=h3uTjB1dsvbHtzjuBNLR9eF0ObuoKSOeT7SlYP2ZJn18dtKimvyJt3hBEQRzPATX5
+	 EedRWCd/uV2bvpR/nKlbBSxABNfW0SqYDOZmtWGF5n10CokyG7rXEigCaAvD2O68gK
+	 +sL3eM/zDXzSrLwA5PPd6lWCBaGNukGQYxzaKkM5nIrDbRdKxLjaRKhLkflvpU9m7Y
+	 O3fLl4d5J6mpEzMFcZmNJKZB30gcPK80kJiti8/nSx7/l1qSBFunQIvG1Vmcw8pe1Z
+	 kVMj9LFi/VgtzIrn9o6s7ipgeXdbV80CRi3tewCkiAt6yHNpYWHrAj+Sg7xoOnP9IR
+	 f1VDxLs6fjkXA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Ankit Garg <nktgrg@google.com>,
-	Jordan Rhee <jordanrhee@google.com>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Joshua Washington <joshwash@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Amaan Cheval <amaan.cheval@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/3] gve: fix checksum state and gso_segs of HW-GRO packets
-Date: Tue, 15 Dec 2026 13:13:28 -0500
-Message-ID: <20261215181151.1305008-3-sashal@kernel.org>
+Subject: [PATCH 6.12.y] gve: do not verify the XDP configuration on program or pool removal
+Date: Tue, 15 Dec 2026 13:14:37 -0500
+Message-ID: <20261215181422.1311266-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215181151.1305008-1-sashal@kernel.org>
-References: <2026121527-lego-unsubtly-f63f@gregkh>
- <20261215181151.1305008-1-sashal@kernel.org>
+In-Reply-To: <2026121538-fantastic-secluding-0082@gregkh>
+References: <2026121538-fantastic-secluding-0082@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,197 +61,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ankit Garg <nktgrg@google.com>
+From: Amaan Cheval <amaan.cheval@gmail.com>
 
-[ Upstream commit bda3c8381653343f1b94d26853f531f30b3ddfc9 ]
+[ Upstream commit e6df06398b2c6f5ceff6c825bcf3b79794575af7 ]
 
-With HW-GRO enabled, gve_rx_complete_rsc() turns a coalesced packet into
-a GSO skb by setting gso_size, gso_segs and gso_type, but leaves it
-CHECKSUM_UNNECESSARY with th->check as the device wrote it. Unlike
-tcp4_gro_complete() and tcp6_gro_complete() for a SW-GRO packet, it does
-not seed th->check with the TCP pseudo-header checksum or set
-CHECKSUM_PARTIAL.
+gve_xdp() runs gve_verify_xdp_configuration() before it looks at the
+command, so the check also applies when a program is removed or an
+AF_XDP zero-copy pool is disabled. gve has no ndo_change_mtu, so the
+MTU can be raised past the XDP limit while a program is attached. From
+then on every removal fails with -EOPNOTSUPP.
 
-The GRO stack completes a HW-GRO skb itself only if it holds the skb for
-merging (since commit 5eddb24901ee ("gro: add support of (hw)gro packets
-to gro stack")). Otherwise the skb is delivered as is, e.g. with rx-gro
-off or for a packet that is flushed immediately (e.g. with PSH set). If
-such an skb is forwarded out of a TSO-capable device, netif_needs_gso()
-accepts it as CHECKSUM_UNNECESSARY and the device segments it with a
-bogus checksum seed, so every segment is dropped by the receiver. This
-blackholes forwarded TCP traffic on VMs acting as routers or NAT
-gateways and was observed on VMs in real use.
+The core does not expect a removal to fail. With a netlink attach the
+program cannot be removed until the MTU is lowered again:
 
-Fix it in a manner consistent with other drivers with HW-GRO: set the
-network and transport headers and, for packets whose checksum the device
-verified, seed th->check with the pseudo-header checksum and call
-tcp_gro_complete(), passing gso_segs through NAPI_GRO_CB(skb)->count.
-skb->data points at the Ethernet header on the napi_gro_frags() path and
-at the IP header on the header-split and copybreak paths, so account for
-that when setting the network header. Since the header layout now
-matters, tell IPv4 from IPv6 by the EtherType, as qede and bnx2x do,
-rather than by the packet type.
+  # ethtool -L eth0 rx 1 tx 1
+  # ip link set dev eth0 mtu 1460
+  # ip link set dev eth0 xdp obj xdp_pass.o sec xdp
+  # ip link set dev eth0 mtu 4000
+  # ip link set dev eth0 xdp off
+  Error: gve: XDP is not supported for mtu 4000.
 
-The device only coalesces TCP directly over IPv4 or IPv6, without VLAN
-tags, IPv6 extension headers or encapsulation, so the IP header always
-follows the Ethernet header and the TCP header always follows the IP
-header. The IP and TCP header lengths are read from the packet, so check
-that the headers are in the linear part before using them, and drop the
-packet otherwise.
+With a bpf_link the release path ignores the error. The core warns and
+drops its reference while the driver keeps running the program:
 
-Also compute gso_segs from the TCP payload length. It was computed from
-skb->data_len, which is 0 for a packet that rx_copybreak copied whole
-into the linear part, leaving such packets with gso_segs 0 and a
-non-zero gso_size. Such small packets usually carry a single segment, so
-deliver a packet with at most one segment of payload as a non-GSO skb.
+  WARNING: net/core/dev.c:10824 at bpf_xdp_link_release+0x194/0x1a0, CPU#0: xdp-hold/1293
 
-Fixes: e637c244b954 ("gve: Advertise NETIF_F_GRO_HW instead of NETIF_F_LRO")
+After that no program is listed on the device, but the driver still
+runs it on received packets and it stays loaded.
+
+Only run the check when a program is installed or a pool is enabled.
+Installing at an unsupported MTU is still refused.
+
+Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net at
+commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
+segments on IPv6 listeners") with reproduce.sh at the Link below, on an
+unmodified kernel and without error injection; the output above is from
+that kernel. The script runs the equivalent of the commands above with
+its own XDP program, and the bpf_link case with a small loader. On the
+patched kernel both removals succeed, there is no warning, the program
+stops processing packets, and a new attach at MTU 4000 is still refused.
+gve_xdp() and the check are shared by the two queue formats that support
+XDP. On DQO-RDA (c3-standard-4, HW-GRO off, 2K RX buffers) the
+unmodified kernel fails in the same way and the patched kernel does not.
+Unloading gve there with the program attached at MTU 4000 hits the
+WARN_ON() in dev_xdp_uninstall() on the unmodified kernel and gives no
+warning on the patched kernel.
+
+drivers/net/queues.py passes on the patched kernel; drivers/net/xdp.py
+was not run, it needs a second host.
+
+The AF_XDP pool disable path was tested on a second n2-standard-4 VM
+(GQI-QPL, network MTU 3000), because gve only enables a zero-copy
+pool when one UMEM frame holds the device's maximum MTU. A zero-copy
+socket was bound at MTU 1460 with no program attached, the MTU raised
+to 3000 and the socket closed. The unmodified kernel logs:
+
+  Failed to disable zero-copy!
+  WARNING: net/xdp/xsk_buff_pool.c:160 at xp_disable_drv_zc+0xa7/0xd0, CPU#3: kworker/3:1/64
+
+After the warning the core frees the pool anyway, while gve still has
+it DMA-mapped and, if a program is attached, its queues still point at
+it. That last case was found by reading the code and not reproduced.
+
+On the patched kernel the pool is disabled and there is no warning.
+The same warning appears at an unchanged MTU when the queue counts are
+raised while the pool is bound, which gve allows when no program is
+attached; on the patched kernel it does not.
+
+This bug was found and fixed with the help of an AI coding assistant
+over an interactive session; it read the driver and the XDP core, and
+ran the tests above.
+
+Link: https://github.com/AmaanC/sticky-xdp
+Fixes: 75eaae158b1b ("gve: Add XDP DROP and TX support for GQI-QPL format")
+Fixes: fd8e40321a12 ("gve: Add AF_XDP zero-copy support for GQI-QPL format")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jordan Rhee <jordanrhee@google.com>
-Reviewed-by: Praveen Kaligineedi <pkaligineedi@google.com>
-Signed-off-by: Ankit Garg <nktgrg@google.com>
-Signed-off-by: Joshua Washington <joshwash@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118212045.3575303-1-joshwash@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
+Link: https://patch.msgid.link/20261204062857.730993-2-amaan.cheval@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Adapted both validation calls to use verify_xdp_configuration(dev) without the extack argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve_rx_dqo.c | 84 ++++++++++++++++----
- 1 file changed, 68 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/google/gve/gve_main.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index dd4dae075e64a..6bb50a674f40c 100644
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -13,6 +13,7 @@
- #include <linux/ipv6.h>
- #include <linux/skbuff.h>
- #include <linux/slab.h>
-+#include <net/gro.h>
- #include <net/ip6_checksum.h>
- #include <net/ipv6.h>
- #include <net/tcp.h>
-@@ -965,13 +966,34 @@ static int gve_rx_dqo(struct napi_struct *napi, struct gve_rx_ring *rx,
- 	return -ENOMEM;
- }
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 892bed5000a29..defa5942200f0 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -1833,17 +1833,27 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+ 	struct gve_priv *priv = netdev_priv(dev);
+ 	int err;
  
-+/* Prepare a HW-GRO packet the way tcp4/6_gro_complete() prepare a SW-GRO
-+ * packet, so that it can be resegmented by GSO or TSO if it is forwarded:
-+ * seed th->check with the TCP pseudo-header checksum and set CHECKSUM_PARTIAL.
-+ */
-+static void gve_rx_fixup_gro_checksum(struct sk_buff *skb)
-+{
-+	int len = skb->len - skb_transport_offset(skb);
-+	struct tcphdr *th = tcp_hdr(skb);
-+
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCPV4)
-+		th->check = ~tcp_v4_check(len, ip_hdr(skb)->saddr,
-+					  ip_hdr(skb)->daddr, 0);
-+	else
-+		th->check = ~tcp_v6_check(len, &ipv6_hdr(skb)->saddr,
-+					  &ipv6_hdr(skb)->daddr, 0);
-+
-+	NAPI_GRO_CB(skb)->count = skb_shinfo(skb)->gso_segs;
-+	tcp_gro_complete(skb);
-+}
-+
- static int gve_rx_complete_rsc(struct sk_buff *skb,
- 			       const struct gve_rx_compl_desc_dqo *desc,
- 			       struct gve_ptype ptype)
- {
- 	struct skb_shared_info *shinfo = skb_shinfo(skb);
--	int rsc_segments, rsc_seg_len, hdr_len;
-+	int rsc_seg_len, hdr_len, nhoff, thoff, gso_type, payload;
- 	skb_frag_t *frag;
-+	__be16 proto;
- 	void *va;
- 
- 	/* HW-GRO only coalesces TCP. */
-@@ -982,20 +1004,11 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
- 	if (!rsc_seg_len)
- 		return 0;
- 
--	switch (ptype.l3_type) {
--	case GVE_L3_TYPE_IPV4:
--		shinfo->gso_type = SKB_GSO_TCPV4;
--		break;
--	case GVE_L3_TYPE_IPV6:
--		shinfo->gso_type = SKB_GSO_TCPV6;
--		break;
--	default:
--		return -EINVAL;
--	}
--
- 	if (skb_headlen(skb)) {
--		/* With header-split, payload is in the non-linear part */
--		rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
-+		/* With header-split or copybreak, eth_type_trans() has already
-+		 * pulled the Ethernet header.
+-	err = verify_xdp_configuration(dev);
+-	if (err)
+-		return err;
+ 	switch (xdp->command) {
+ 	case XDP_SETUP_PROG:
++		/* Removing a program must not depend on the configuration
++		 * still being valid for XDP: the core does not expect an
++		 * uninstall to fail.
 +		 */
-+		nhoff = 0;
- 	} else {
- 		/* HW-GRO packets are guaranteed to have complete TCP/IP
- 		 * headers in frag[0] when header-split is not enabled.
-@@ -1004,7 +1017,6 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
- 		va = skb_frag_address(frag);
- 		hdr_len =
- 			eth_get_headlen(skb->dev, va, skb_frag_size(frag));
--		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
- 		skb_copy_to_linear_data(skb, va, hdr_len);
- 		skb_frag_size_sub(frag, hdr_len);
- 		/* Verify we didn't empty the fragment completely as that could
-@@ -1014,10 +1026,50 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
- 		skb_frag_off_add(frag, hdr_len);
- 		skb->data_len -= hdr_len;
- 		skb->tail += hdr_len;
-+		/* napi_gro_frags() pulls the Ethernet header later. */
-+		nhoff = ETH_HLEN;
-+	}
++		if (xdp->prog) {
++			err = verify_xdp_configuration(dev);
++			if (err)
++				return err;
++		}
+ 		return gve_set_xdp(priv, xdp->prog, xdp->extack);
+ 	case XDP_SETUP_XSK_POOL:
+-		if (xdp->xsk.pool)
+-			return gve_xsk_pool_enable(dev, xdp->xsk.pool, xdp->xsk.queue_id);
+-		else
++		if (!xdp->xsk.pool)
+ 			return gve_xsk_pool_disable(dev, xdp->xsk.queue_id);
 +
-+	/* The header lengths come from the packet, so make sure the headers are
-+	 * in the linear part before reading them and writing th->check.
-+	 */
-+	if (unlikely(skb_headlen(skb) < nhoff + sizeof(struct iphdr)))
-+		return -EINVAL;
-+
-+	skb_set_network_header(skb, nhoff);
-+	proto = nhoff ? ((struct ethhdr *)skb->data)->h_proto : skb->protocol;
-+	switch (proto) {
-+	case htons(ETH_P_IP):
-+		gso_type = SKB_GSO_TCPV4;
-+		thoff = nhoff + ip_hdrlen(skb);
-+		break;
-+	case htons(ETH_P_IPV6):
-+		gso_type = SKB_GSO_TCPV6;
-+		thoff = nhoff + sizeof(struct ipv6hdr);
-+		break;
-+	default:
-+		return -EINVAL;
++		err = verify_xdp_configuration(dev);
++		if (err)
++			return err;
++		return gve_xsk_pool_enable(dev, xdp->xsk.pool,
++					   xdp->xsk.queue_id);
+ 	default:
+ 		return -EINVAL;
  	}
-+	if (unlikely(skb_headlen(skb) < thoff + sizeof(struct tcphdr)))
-+		return -EINVAL;
-+	skb_set_transport_header(skb, thoff);
-+	if (unlikely(skb->len < thoff + tcp_hdrlen(skb)))
-+		return -EINVAL;
-+
-+	/* With at most one segment of payload, this is not a GSO packet. */
-+	payload = skb->len - thoff - tcp_hdrlen(skb);
-+	if (payload <= rsc_seg_len)
-+		return 0;
-+
-+	shinfo->gso_type = gso_type;
- 	shinfo->gso_size = rsc_seg_len;
--	shinfo->gso_segs = rsc_segments;
-+	shinfo->gso_segs = DIV_ROUND_UP(payload, rsc_seg_len);
-+
-+	if (!IS_ENABLED(CONFIG_INET) ||
-+	    unlikely(skb->ip_summed != CHECKSUM_UNNECESSARY))
-+		return 0;
- 
-+	gve_rx_fixup_gro_checksum(skb);
- 	return 0;
- }
- 
 -- 
 2.53.0
 
