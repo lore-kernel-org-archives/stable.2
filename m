@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347041;
-	b=V5bXD6CIzYeFxEAU8B1l6niEcOp56HnIA96b9TfDnLoh/EELQo9LsNf8Uvf3Kowmw1mw
-	 FLmCpUrBKciryjm9zZqr4HPx++i789YtLgRmYW2SW3UAxdAj7yOb8Wilg0Nxa/PNGUAC5
-	 BHzKzkfEOcW3TqpMVGnhHhtroUb8s+OpgGZfutAGnOgNIGCiW0qJttcTLuVEgstwYIZsZ
-	 bbXdFwAkqgbQIyhcyF0gAickfpTPYt5agJ0xYL2rmmrFELHV0iGdXcx3pgOHYQrSdbl0W
-	 HOYw0TiTN8iORTlZz3nsoQ9wEeuZkE2HqUGAy0JbhJtnplvovoGYM2U7gT6sMD3tiag==
+	t=1797347044;
+	b=xab++rL70NiPBWITsleN5Efh/OKA6TVMHkZ3/UFp9i5b+haNHUt6ZHCPtq/Kd11D84u8
+	 GX/ouvKKOY4ZsZW/V0KOk7kCQTNbSgFfduvoD2WdqV8vdxjTUtJiO2M7jcAlFHbfsnto1
+	 cH6JJS4XPdfj1cLR50o4gAo4JRngAFAn5uUGlag6ZX9KvQm3vlcFMFm9Hxq/CI5VICXLB
+	 9qum6Ljha8REeW1BKTVTFvpCyu7q8ReoCObag+ART7sW6H/9u1F2EXmGXZx53TkPvGVdu
+	 NjAwMwWzCeHT20tF1ykk3uU1dWGdBgSqOs/c7zX9cI6xkopgr9K2+ymWKPGNsJQJSuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347044;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QlThHJ7JPfHYhmfaQt6/aLmJiiaFK0f7bGmc6IZZgiw=;
-	b=n3cxu0gJXPNiGn679gBMaB6NEBgXQyTm81PazJkbpIHe6gr59fArmQ+F7kP2/8RpH/Gq
-	 Zepxy3kx1YJskEqUqmKZy1xdLy0K/pniqhhiR5D6GLyqZXkA2wyLELikduul8RVW3W+rQ
-	 /b0rjv5A2YlOeUYv6giTo5J2JbKxogQ/yXzOfxZJDUEl/brY2yEU+0rjKz6AQHO+h9q+9
-	 Iyr0hjcSdykOC1nel+sMfrtCmyKKEwA4qH0nd9GlLnQjoWwMG7ash4zRP7a98A25h/etN
-	 uqHJEJ6vo103eeE5b+Z+3h3jYu+JoHOmeyRUjkxC09PRaruKVxISEkAggm0MbkIt/Dw==
+	bh=bG842dd26/BtjZrq2EU4y+SQ17YgnsoGHT7mqlEsMac=;
+	b=4GixVKtBR7dt/S3Z668OxMOUqZ5Wc0TqzDF+TvuD/CF+/CE2PyKiqH2aaQ/9A5PlboHG
+	 sPehH1b+9+hlXNRNlHzDMdGI4d5yNrJ61VeAPRlP7Mh0hEH9uDY9YACo/JlJUU1nBQeWB
+	 MPMyyzCoVo852QmYz4WVsYrPqgbxAG5cnAVDEWZ3Sm748WWn7/swIe466gYr41gzj7bxQ
+	 do845sQfJyjiL/KwefwFxgZK9+ZobDRiGM6EvpFMwFuayEprAag9DlRqQaGN7yKTuXWG7
+	 jNsaWRd8i6tIScGTu4BucCTOcGu8os3aFOii8GuAaURHyQyFegjdfwLlpkhImOzXfcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uwXnv/o4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=023OWpRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCAB606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF06606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uwXnv/o4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A74291F00936;
-	Tue, 15 Dec 2026 15:04:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=023OWpRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480E11F00936;
+	Tue, 15 Dec 2026 15:04:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347041;
-	bh=QlThHJ7JPfHYhmfaQt6/aLmJiiaFK0f7bGmc6IZZgiw=;
+	s=korg; t=1797347043;
+	bh=bG842dd26/BtjZrq2EU4y+SQ17YgnsoGHT7mqlEsMac=;
 	h=Subject:To:Cc:From:Date;
-	b=uwXnv/o4rWdrMBcU3tgcBeKAsWsUaQ/caaBC3PszMZea7QiHnH6OOZJnMu7V5sBF/
-	 3L6Oe4H9WLNn5kO7WvGx28/Qep+3yT3mTH4T3oc7S30b3FX4R+YP3iadNvywLkHlKq
-	 AYdBaDG3Mt5WSnevYTw44bW4hZyJnW91wWgHIR7A=
-Subject: FAILED: patch "[PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings" failed to apply to 6.6-stable tree
+	b=023OWpRV0h1AX3ckzKV0Yk7LfMGYuff8QswsOffhSqDfQOWC8ibC4pmFMUMUdEuIF
+	 0N9ckGMqJo9oTFEz3DAYMARL60503Aa3bajbmK4/OcNav93rII07jU5+hu3vzu+s/t
+	 TPR2MAwa4A5D9HFCOfFtHmKysERuQjN4HWb22DzI=
+Subject: FAILED: patch "[PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings" failed to apply to 6.1-stable tree
 To: aiyengar1990@gmail.com,jani.nikula@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:54:06 +0100
-Message-ID: <2026121506-purify-enticing-10d7@gregkh>
+Date: Tue, 15 Dec 2026 15:54:07 +0100
+Message-ID: <2026121507-unexposed-embellish-11fb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8de994c733c0674466056c8aa8530143ea0e5a96
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121506-purify-enticing-10d7@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-unexposed-embellish-11fb@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
