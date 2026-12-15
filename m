@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348243;
-	b=XBdmBvKr9tOCouhE/HOYDZquIowpDHBtJyBODx7rjcIZY+/cn+q4MyL1vkMCt46cl37C
-	 cSRikXD01hkUyK9Rjd0YDw+5p/ZOuexCeEUPmxwWm3YhZhi741tOSDvNdWd4du3W9VmTF
-	 +sAfvJbLZ5RDqpAtAssvJT+aK1XsjWWZxY4ILbuaWx5luBPCnVMR8x/ngr447mF4ywmQp
-	 hrhAWXN5CNoZADxlX0W/8mPVK/KNSEVy5n13yYM3h+Bb+PAZOK5KfSDGhNYC+FeebmuLj
-	 /wrim+krCKIB8yMLjs0g35o+th6wjwr5aO2xO92PU+eY2aZzO3ONfh+NiTQPdVPnDAg==
+	t=1797348246;
+	b=zH0VD8MapDuY3e52lYak5z2bQX01YFlV9KuUbvS4Be/aJfSRtjb2Y6o4C9pP4ZcY7Jfj
+	 IMqu992i3bqMXJ3v20UQFtWBZyHJ117No/6OihQDxSVN6MsCIqiqCa61HEIu5JAlXOkiK
+	 cYof1bHHI3QtEdtjcFLNbYsVV0YYmq2ha2jIrPXDzlhuTjcSC3StnAZGDu8j7ymuLRb9v
+	 hJSHsMgESi/jBaksTEKSTdrOoC1qGqSrWPEFSipL8eG3iFANxQ+XBN749GPAryWxMnn4B
+	 rHVUxE1KNW6x+QfT5shA9K9efxIUL0jlGqY1rfVfVaf+9E0NgxPUuCsL76+6mVJmxrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348246;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jQr+McG7COoPCjGy6CwYKZbx6hkU3zeo+gMaY7VP9uw=;
-	b=HrLXUoguaN696Xuf6wTn7P6JVnBo0Ob64/c3e8WsN9qKNc+H6JVcRTxCyWXYgB8H3XOy
-	 3TjsU9LEr+3WhV8h1Ej7QwukF4VihbMnN1siY2N8zguaxHOjEXKgTWzzsn1AZHLsE998f
-	 mSqNQgSFheGGwAyAEBaHEvqLRZM8WJbzbbyAKaITG/gcP1otcEIL86ZRngPCuhQoRlWBr
-	 oJ+9GKyohIUpzKnVacLBrEpIAIO0/YlzCxu/iTBnpWiiaGBBgw5p1XEm19ut52bkX2MW+
-	 SMfe4E0UC1MYhLcHBITWUgwNhpOUEBUnoi+UHzCzl2a+qCryC1Kv0I2E4ojeidA26lQ==
+	bh=bNPjzluf3QqkOC/zjDZ7vLnVbqImHFDTN8O/xNTYKZQ=;
+	b=J3d07Wz9kkhiHKtwDeiQKJkG/zN+IgqwD1Ay336XahQqIIkWxM9BGe8mEFaucROzhQC/
+	 Int0xN1KK3tqOjtibdnFy8nFXdkYWO6rXlKiFsBeaGqnHovx0BGV/9vR47taZbyy5wBl0
+	 B0nt8vEfj+zno1Mj0TGAsxPExQ8qIMiycfBlA0xWuP26E3bXwAXZQ7kRS4v0239u1eZhP
+	 Rpvt58wCmzak883LMZLacNUGjQFBjiOiNAkhuBrXKpr54mL0+nK+dH4mAcgT3le+919hD
+	 GCwbQa9mdo0lFsfvvple69zsGEg4r6/Nxw9MalGYOPDZp8WaaOrlAAhAwZ6iw5jn/1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="oLRRt/zk";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdDHG1sw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A13606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA631606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLRRt/zk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878F81F00936;
-	Tue, 15 Dec 2026 15:24:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdDHG1sw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA201F00936;
+	Tue, 15 Dec 2026 15:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348243;
-	bh=jQr+McG7COoPCjGy6CwYKZbx6hkU3zeo+gMaY7VP9uw=;
+	s=korg; t=1797348245;
+	bh=bNPjzluf3QqkOC/zjDZ7vLnVbqImHFDTN8O/xNTYKZQ=;
 	h=Subject:To:Cc:From:Date;
-	b=oLRRt/zkQn0IapXRiLyKHC2I4Ftfy0Ssh/U6CEP/dx7O87vkm3/EXuv6ZX89gmdDC
-	 MQV7Gz12EiluTVdLOUhXrE/DrAcHtr0w5L7kJME/DFu2bsNtFE044aU/uCmW9wEEJY
-	 oNMGxM+pDzzk3hzexg/fegpKRFHiDgrNaQiacFeI=
-Subject: FAILED: patch "[PATCH] usb: gadget: r8a66597: free the IRQ before deleting the timer" failed to apply to 6.12-stable tree
-To: lui2012qwq@gmail.com,gregkh@linuxfoundation.org,nkapron@google.com
+	b=AdDHG1sw/ghcYlL5A+HpBQ+nHDDGUNlm23IC7HeqjkcoatXhdadH0eKcV1pnMJxoo
+	 GbLhsszwd+XCYQ0LHr75leerVWIpCAUVJJI1wRcr8ZB2TcKP3qYCH3OCSpzhMR4Am9
+	 DHUS4P43VGhX7sdpqR2SNjyFgDrqLw+lWsRuIV54=
+Subject: FAILED: patch "[PATCH] usb: xhci: Fix ep0 maxpacket update on enabled slots" failed to apply to 6.1-stable tree
+To: michal.pecio@gmail.com,gregkh@linuxfoundation.org,mathias.nyman@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:16:56 +0100
-Message-ID: <2026121555-uncanny-hurray-ca1d@gregkh>
+Date: Tue, 15 Dec 2026 16:19:07 +0100
+Message-ID: <2026121507-brush-styling-394e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c
+git cherry-pick -x e214556a001aa4c5b4e6597acb20a3007e6a763d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-uncanny-hurray-ca1d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-brush-styling-394e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,66 +79,71 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c Mon Sep 17 00:00:00 2001
-From: Chengyu Liu <lui2012qwq@gmail.com>
-Date: Fri, 13 Nov 2026 14:34:08 +0800
-Subject: [PATCH] usb: gadget: r8a66597: free the IRQ before deleting the timer
+From e214556a001aa4c5b4e6597acb20a3007e6a763d Mon Sep 17 00:00:00 2001
+From: Michal Pecio <michal.pecio@gmail.com>
+Date: Fri, 27 Nov 2026 14:17:46 +0200
+Subject: [PATCH] usb: xhci: Fix ep0 maxpacket update on enabled slots
 
-r8a66597_remove() deletes r8a66597->timer while the interrupt is
-still live: the IRQ is devm-managed and only freed at detach, and
-r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
-interrupt landing after timer_delete_sync() re-arms the timer, and
-r8a66597_timer() then runs on freed memory.
+A slot in Enabled state has uninitialized output contexts;
+it doesn't need and cannot accept Evaluate Context command.
+Attempting the command only results in a (harmless) warning,
+observed when core uses "old scheme" on a full-speed device:
 
-Store the requested IRQ number at probe time and free it before
-deleting the timer; freeing also waits for any running handler, so
-nothing can re-arm the timer past the delete.
+  WARN: invalid context state for evaluate context command.
 
-Found by static analysis.
+This problem doesn't seem to have existed before ep0 update
+was moved from urb_enqueue() to endpoint_reset(). USB core
+doesn't use URBs before enable_device() or address_device(),
+but it may call endpoint_reset() on ep0.
 
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
+A more serious bug has been identified by Sashiko review bot.
+Transaction Error of Address Device may cause the slot to be
+reallocated and left in Enabled state, but the input context
+is (needlessly) regenerated before actually being needed by
+the next Address Device. xhci_check_ep0_maxpacket() corrupts
+this context by copying uninitialized ep0 output context.
+
+This matters when core resets a device and doesn't reallocate
+udev after address_device() errors. Some HCs reject the next
+Address Device with Parameter Error, some break. ASMedia HCs
+write a Setup Stage TRB to the event ring and stop working:
+
+  ERROR unknown event type 2
+  INFO: task usbreset:4071 blocked for more than 122 seconds.
+
+This exact case is a relatively recent regression, but even
+if xhci_setup_device() didn't regenerate the input context
+on Transaction Error, next iteration could regenerate it and
+keep it there when command timeout leaves the slot Enabled.
+
+We can kill both bugs with one stone by checking slot state.
+If it's Enabled, do nothing and let next xhci_setup_device()
+configure ep0 later. It will actually ignore the packet size
+requested by core, but its defaults match core expectations
+at the time of address_device() and enable_device() calls.
+
+Fixes: e34900f46cd6 ("xhci: Reconfigure endpoint 0 max packet size only during endpoint reset")
+Fixes: af8e119f52e9 ("xhci: Fix Panther point NULL pointer deref at full-speed re-enumeration")
 Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-2-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
-index 469075b064ba..bfccc6565e0a 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1810,6 +1810,13 @@ static void r8a66597_remove(struct platform_device *pdev)
- 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index fc1b0a6b0429..6e0729a07e5f 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1554,6 +1554,11 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
+ 	int hw_max_packet_size;
+ 	int ret = 0;
  
- 	usb_del_gadget_udc(&r8a66597->gadget);
++	/* Only slots initialized by successful Address Device command need updating */
++	if (GET_SLOT_STATE(le32_to_cpu(xhci_get_slot_ctx(xhci, vdev->out_ctx)->dev_state))
++	    == SLOT_STATE_ENABLED)
++		return 0;
 +
-+	/*
-+	 * The interrupt handler re-arms the timer on VBUS changes; the
-+	 * IRQ is devm-managed and freed only at detach, so free it
-+	 * before deleting the timer.
-+	 */
-+	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
- 	timer_delete_sync(&r8a66597->timer);
- 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
- 
-@@ -1896,6 +1903,7 @@ static int r8a66597_probe(struct platform_device *pdev)
- 			       udc_name, r8a66597);
- 	if (ret < 0)
- 		goto clean_up2;
-+	r8a66597->irq = irq;
- 
- 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
- 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
-index 9a115caba661..08acabe02421 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.h
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.h
-@@ -110,6 +110,7 @@ struct r8a66597 {
- 	unsigned char interrupt;
- 	unsigned char isochronous;
- 	unsigned char num_dma;
-+	int irq;
- 
- 	unsigned irq_sense_low:1;
- };
+ 	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+ 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
+ 	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
 
