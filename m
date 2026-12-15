@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355685;
-	b=nCnD7O8N4CgtFEKG+oEM9BIS7dbz39/sDyGLSkX247jgPvl3BW0S16Y+dS6/J2cNFnJG
-	 cWLwcmco9zPBpDFKd2d6OxMwLLTZfJ+T0wcv5Kdu0kqlrzKc9HLNX3pyMR+lp2WIAdr9L
-	 N0/JNqxqYxbTaLUcEQnCRVU0zl3BPADuqyguen2Pwtc/dVcP06ptyx0Y5gBuijMi349dY
-	 zpNx+WkpVQClTdDbupdNHv3jwjKYJVATP7dEeSnpiaTZjopH41a8blAH8hnYCkq4sXXvm
-	 k/4jM+d96jTQxDl5R7VcMpTvO2dr1aT3OCz8fnnzlOzw2XX+IQL6vtbdYybMzygZytw==
+	t=1797355688;
+	b=byvMy1mQ5DfseCHwsR0gJX3BMts3+oLSPiqaGZ3iilj0qpvPyfA6q7MGNBX9RsCz0RSy
+	 SMRxFHCtFDBDo8yzOxoFtvBg1ZW9ZLKI5qEUHIp7ddyFomt6O9BhCvYzdBt2GdQAstMv6
+	 TSxjExp2S1Ez6/fBHFct1GJzrIqqDnkJu5gKunz8gqzKHsP5RbtO9QepF4E4qMSTcQNSx
+	 RQnjs3zP5mxoZb7h0T4Tdp+gCp1vrmviSrxGckDNagE9sOzg65yqZi5J2+EZWHQCGP1To
+	 UC9rcX42JfeA3pbdwjjtr6emk9y0WCrXYUZ+Gy0vr+aHOb/Qnt59fjUZUquQrRXmCfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355688;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Iz2FDshEmTfwobUlD5y0cI2RSOEOu0Ey8EbWjAdNP8k=;
-	b=J5VlxC+kn/xbJp+cvIy9LafJFoc+xOTKE6nz1IFvFz20eE9W7GIeGybwFwcX3C5FmQ+U
-	 cDOP9FUNvtBc8EeoL6cARIXzs5kvY+QIXpM2MhfXYLQMSS7xbT2Xf0RhocE/oPcXtCMTf
-	 2k3BMhxDYp9qFFxICb7NJy5V61tm0RnPq0Uh4f2hz1LBMoCy8Ie/Xtxi/hJV6wxDI82by
-	 qCKpBpAw5bsM+UduP6J98UVPj06CDIYrcns/BEcEv5D5W0ex6ObjZtes7leWeK+RvAEhe
-	 TA30wnYl1Sz5dtZuPrLnGkSR+OcPG9RDTeQKbHzIurl0js97VL0K7D5j/PQgC2Y3PZg==
+	bh=Ncz/dmWzBgh8Ts63i0YJksVjfh4/fo3IkBB/YmY7Qis=;
+	b=Qtof2La245dcLTLdCTi+C3aPV0gQVMda4zTEbX0k8354YW5zOaGXJXfNexXFuK1VllO3
+	 iYN0hstixHWaoi6VoFrT2KvCB3cd4V2m8RgUzdnVKK/DZhvTSV0UODVjD2J8nFh38LVKf
+	 n6o1FYCzo/d9sBNcEUIVxVZFVSCDr/SXldOTXNDhHNoHbZNRWpBO7JbuhjJQyNuZbVxxH
+	 GNK2pxa7K6KlhPVlLy2yfH92of0jFfCt2BvyLkLnLXlqMPJ/HADibeDggDiACSoKluoA8
+	 yn1mXOL/GYiLOLAQlsXU+VQKtzzHj0Sy0bCaR74BZX+Tw4g742kARvO67fLNYFIxJpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQIIU+oB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hA6/CGc/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DDCB606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26CB606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQIIU+oB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7290A1F00936;
-	Tue, 15 Dec 2026 17:28:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hA6/CGc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416D21F00936;
+	Tue, 15 Dec 2026 17:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355685;
-	bh=Iz2FDshEmTfwobUlD5y0cI2RSOEOu0Ey8EbWjAdNP8k=;
+	s=korg; t=1797355687;
+	bh=Ncz/dmWzBgh8Ts63i0YJksVjfh4/fo3IkBB/YmY7Qis=;
 	h=Subject:To:Cc:From:Date;
-	b=iQIIU+oBLg+2IFB/4dG5LGDWPhmh4AnMZIz1rE0pYkXBmDvY325j1baYlyo5lLdC0
-	 DtBXVANTVMT+HwxOc81c+qKBf9g17Q1AOIluQWmy47nDOEo3VUrqlNzbcuh/Vcy7LT
-	 VeaFi8NT7vABYKeFD/L6fplnYegrJO3sbphydo8k=
-Subject: FAILED: patch "[PATCH] clk: samsung: exynos5-subcmu: Defer probe until power domains" failed to apply to 6.1-stable tree
-To: m.szyprowski@samsung.com,krzk@kernel.org
+	b=hA6/CGc/dPeAYTP4B0GrmVDwFsGFeME7JyltgJOa8IMp+aXyVE4huH1Qk18NCvdY/
+	 h+atLfi6z1rqzkw0aeCVssoZ+ldZRl0x1SysfdhDAYkRTxDP0td/qxyj85Yev7L+CB
+	 8+0ozH4/yd3jtkCubHBPQCtFLfTrWxClMRY/Ata0=
+Subject: FAILED: patch "[PATCH] EDAC/versalnet: Fix device_register() error handling in" failed to apply to 6.18-stable tree
+To: ptsm@linux.microsoft.com,bp@alien8.de,radhey.shyam.pandey@amd.com,shubhrajyoti.datta@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:22:46 +0100
-Message-ID: <2026121546-turbofan-baffle-3615@gregkh>
+Date: Tue, 15 Dec 2026 18:23:02 +0100
+Message-ID: <2026121502-dodgy-ducky-ab0f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 5fbe2d229bd3738ed63c7c9177466ad6bc130f18
+git cherry-pick -x d34d54bb9bbe57c648f68819dd520995618eb196
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121546-turbofan-baffle-3615@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-dodgy-ducky-ab0f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,91 +79,109 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 5fbe2d229bd3738ed63c7c9177466ad6bc130f18 Mon Sep 17 00:00:00 2001
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-Date: Fri, 30 Oct 2026 08:53:16 +0100
-Subject: [PATCH] clk: samsung: exynos5-subcmu: Defer probe until power domains
- are available
+From d34d54bb9bbe57c648f68819dd520995618eb196 Mon Sep 17 00:00:00 2001
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Date: Wed, 18 Nov 2026 19:50:25 +0530
+Subject: [PATCH] EDAC/versalnet: Fix device_register() error handling in
+ init_one_mc()
 
-Sub-CMU devices are added to their power domains with
-of_genpd_add_device() during exynos5_clk_probe(). Its return value is
-ignored, so if the power domain provider is not registered yet, the
-sub-CMU device is silently left outside of its power domain.
+When device_register() fails, it must be followed by put_device() rather than
+kfree(), because device_register() calls device_initialize() which sets up the
+device refcount. The matching release function versal_edac_release() handles
+the actual kfree().
 
-Since commit c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular
-platform driver"), power domain providers are registered only when their
-platform devices are probed, which happens after exynos5_clk_probe() has
-already been called.
+To simplify error handling and avoid complex unwinding, split device_register()
+into device_initialize() and device_add().  Initialize the device early so
+put_device() can be used in all error paths.
 
-When a sub-CMU device is outside of its power domain, its runtime PM
-callbacks race with the power domain state changes, which might result in
-losing the proper hardware state. In practice, some clock muxes are left
-switched to the oscillator instead of the respective PLLs.
-
-Fix this by deferring exynos5_clk_probe() until the platform devices for
-all available power domains are instantiated. Since the probe function
-calls __init code, return -ENODEV if a deferred probe runs after the init
-sections have been freed.
-
-Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
+Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Co-developed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261030075325.517182-4-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Link: https://patch.msgid.link/20261118142213.100581-2-shubhrajyoti.datta@amd.com
 
-diff --git a/drivers/clk/samsung/clk-exynos5-subcmu.c b/drivers/clk/samsung/clk-exynos5-subcmu.c
-index 1d7eb98b72cf..faa59c65a033 100644
---- a/drivers/clk/samsung/clk-exynos5-subcmu.c
-+++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
-@@ -6,6 +6,7 @@
+diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+index d59ba3904cda..a3440dedc044 100644
+--- a/drivers/edac/versalnet_edac.c
++++ b/drivers/edac/versalnet_edac.c
+@@ -70,8 +70,6 @@
+ #define XDDR5_BUS_WIDTH_32		1
+ #define XDDR5_BUS_WIDTH_16		2
  
- #include <linux/io.h>
- #include <linux/of.h>
-+#include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-@@ -153,13 +154,31 @@ static int __init exynos5_clk_register_subcmu(struct device *parent,
- 	return ret;
+-#define MC_NAME_LEN			32
+-
+ /**
+  * struct ecc_error_info - ECC error log information.
+  * @burstpos:		Burst position.
+@@ -777,7 +775,6 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
+ 	u32 num_chans, rank, dwidth, config;
+ 	struct edac_mc_layer layers[2];
+ 	struct mem_ctl_info *mci;
+-	char name[MC_NAME_LEN];
+ 	struct device *dev;
+ 	enum dev_type dt;
+ 	int rc;
+@@ -817,28 +814,31 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
+ 	if (!dev)
+ 		return rc;
+ 
++	dev->release = versal_edac_release;
++	device_initialize(dev);
++
++	rc = dev_set_name(dev, "versal-net-ddrmc5-edac-%d", i);
++	if (rc)
++		goto err_put_dev;
++
++	rc = device_add(dev);
++	if (rc)
++		goto err_put_dev;
++
+ 	mci = edac_mc_alloc(i, ARRAY_SIZE(layers), layers, sizeof(struct mc_priv));
+ 	if (!mci) {
+ 		edac_printk(KERN_ERR, EDAC_MC, "Failed memory allocation for MC%d\n", i);
+-		goto err_dev_free;
++		rc = -ENOMEM;
++		goto err_dev_del;
+ 	}
+ 
+-	sprintf(name, "versal-net-ddrmc5-edac-%d", i);
+-
+-	dev->init_name = name;
+-	dev->release = versal_edac_release;
+-
+-	rc = device_register(dev);
+-	if (rc)
+-		goto err_mc_free;
+-
+ 	mci->pdev = dev;
+ 	mc_init(mci, dev);
+ 
+ 	rc = edac_mc_add_mc(mci);
+ 	if (rc) {
+ 		edac_printk(KERN_ERR, EDAC_MC, "Failed to register MC%d with EDAC core\n", i);
+-		goto err_unreg;
++		goto err_mc_free;
+ 	}
+ 
+ 	priv->mci[i] = mci;
+@@ -848,12 +848,12 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
+ 
+ 	return 0;
+ 
+-err_unreg:
+-	device_unregister(mci->pdev);
+ err_mc_free:
+ 	edac_mc_free(mci);
+-err_dev_free:
+-	kfree(dev);
++err_dev_del:
++	device_del(dev);
++err_put_dev:
++	put_device(dev);
+ 
+ 	return rc;
  }
- 
--static int __init exynos5_clk_probe(struct platform_device *pdev)
-+static int __ref exynos5_clk_probe(struct platform_device *pdev)
- {
-+	static const char pd_node_name[] = "samsung,exynos4210-pd";
- 	struct device_node *np;
- 	const char *name;
- 	int i;
- 
--	for_each_compatible_node(np, NULL, "samsung,exynos4210-pd") {
-+	/* Deferred probe might run after the init sections have been freed */
-+	if (system_state >= SYSTEM_RUNNING)
-+		return -ENODEV;
-+
-+	/* Defer until all needed power domains are registered */
-+	for_each_compatible_node(np, NULL, pd_node_name) {
-+		if (of_device_is_available(np)) {
-+			struct platform_device *pd = of_find_device_by_node(np);
-+
-+			if (!pd) {
-+				of_node_put(np);
-+				return -EPROBE_DEFER;
-+			}
-+			put_device(&pd->dev);
-+		}
-+	}
-+
-+	for_each_compatible_node(np, NULL, pd_node_name) {
- 		if (of_property_read_string(np, "label", &name) < 0)
- 			continue;
- 		for (i = 0; i < nr_cmus; i++)
-@@ -177,7 +196,7 @@ static const struct of_device_id exynos5_clk_of_match[] = {
- 	{ },
- };
- 
--static struct platform_driver exynos5_clk_driver __refdata = {
-+static struct platform_driver exynos5_clk_driver = {
- 	.driver	= {
- 		.name = "exynos5-clock",
- 		.of_match_table = exynos5_clk_of_match,
 
