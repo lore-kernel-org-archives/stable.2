@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357896;
-	b=BXwcBaBRiXZstHCd7ocNROoIyq49Wp03ebe/y/k08lxE4MMSBQ+c65RP91CFePMtuIlA
-	 xHB509dSBM7EQC439BQv2VuYzfK9waELdm/00pcl+1rUYNWpMciN/VHbCUtuGdSOTFSd+
-	 2EfN/FpuKD252Br1duTKkZtTBhXom56gYfns87QboeqUmSmpDix5zetDWf5/IuXf8k8Dn
-	 WKlybx0lqaYm5PnemcM9fywsvB8Gd4+V3e5TlOJA64GeAF1MHPPgubRtJwm8MUR1vZv6m
-	 /wEvq6Pb/iE6M0RbvsfRwHHhjKlnh4gKTMBrxdTBq6Vezm2+B6lPYeBb5dkqViGi5NQ==
+	t=1797357932;
+	b=M2hCSouhXcb+qI0fkoNoXqZ7VIP9i6RCA8HW1KWAVNFRhtbN+wfgUZRv2dwzfhz9FfgN
+	 vSDWs2YcA2q+57Yak2zFK9GOd+qpl0owCJp31l9hpnTl0QoAaunWKqK/nUG+kYsAb4GjC
+	 JW0Vra9a0OCBa5/HAnw3SG8xzv2HBuQQClovQm5NOxIpdZuCwGaYJl10hKvQ3/SCuE6q5
+	 FRJshOBTe2cXViquOnIwRMCDPr895m83thw86R17ZauWpBjGenBplDrkfI0IBr/IKFH36
+	 99W6a9oBH/W2UIO0J22AGLFHjuGCNkrMq6SGX+FmurHx69Kvm1PWWSL7kY4SA5EFO2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/DDe7CkKf9x14r46+3vW+JjDOfCx1bRQNQebr6AFAhs=;
-	b=KzVN4aMECu1Y5Gl1/n+w3ayeDxUawb7nOdhsPrMsfoOwioIpPZecqeZ7HRqJm30nr8GV
-	 wQRjv75AZ6YC4v/V2csfWGUg3TkZi1GIyjUHj6S1wWTYIQoEmoAzKEXyyAhloWUu/FBBb
-	 KsoyWplqd7e1UufVEOtR51i2xnkGLTbyUITLwhWlKP+FNziTlPT3NghPYwd7ZgurTtUKw
-	 PW9vGBOc1ADSb3BtX8etLVlkV7xnwc10X33YJq6p//smmC2yNhDaX7sPZ96lRB/JDuCJy
-	 +eUCIjcYuVGcYPFisJ37bIlqBu4SyKaY7uJcjrNo1lyIYf65sCVLfwiRhdF9A5jr2hA==
+	bh=DA3WfZMbKQm/Psp6xfJtiQ2nHA/TWDPbVMHATgiVZu4=;
+	b=Trfbp7KmI6KbH0S+oLJ/0tXgnj8a4I3uv3Iv0oD01DYTBI50z6QmrgKoZgW/7PPVujEy
+	 tYATToudbTcsgDaUWaAg2uKnPuD/9gS/1/h66MpWQOLZhAhY2PYjwBH0QL8A38HqIlEz9
+	 gjbnxLk3YGOpaKMVv3oNfDNtf8WJRHa5reDzGsYA7UjFY7D9Ic27Vsa5Qr9Ay1gvCiZbL
+	 pms0MqvtX9SnhvU41nZvorrF0Fua8o0H3kEzbRcWlS94blwa7LlMC2swz+sSBnIAGTa6b
+	 /YUHe7lF7XHUQGbHUc0hHOBjxa9Qqr3ssxTlc7LPTNxty3iEFjElc+N+aR7PSXHbHDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/B8FZi7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjYmOz3m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC71606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EC7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:05:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/B8FZi7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717601F00936;
-	Tue, 15 Dec 2026 18:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjYmOz3m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159C61F00936;
+	Tue, 15 Dec 2026 18:05:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357896;
-	bh=/DDe7CkKf9x14r46+3vW+JjDOfCx1bRQNQebr6AFAhs=;
+	s=k20260515; t=1797357931;
+	bh=DA3WfZMbKQm/Psp6xfJtiQ2nHA/TWDPbVMHATgiVZu4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T/B8FZi7+sbj95iy8sPFGl48uKm+Rm2Elei92aWjgcIli59zgqn7rw28EAuAFWsEl
-	 xn4/yjDaghpeGcS+SqoG3Gr1ZKvYxDERw3Z2AP/Y29n/KVOu/xwkvIMCQcEuz6GZ4L
-	 auEuw7HtfhpjDKgBT4Dq1seqIuLH5PQFEYZgnWh32wpmIXxInUNRAT0P4q7lzfBWJ3
-	 rJ5uZHf3+1R7wgPDKYaPFpSqIoTDdSGl6Gwf93TLIFT/XjfCz0jhRLWudwS5WD3lCm
-	 v/maw1UsMOPz6ozOENEKSYihpEGyCcTFv3sjXmmqpQZTTaeLVbpwbhBao4I56RoKbZ
-	 GW8ytqGKpQ5TA==
+	b=MjYmOz3mTO904FW8kFyijnGLps5/zwlOixVi2klBaaWGZ3lhQK5p+z8FY2enWYik/
+	 i+aa75OymY80GHi7nKjlASUqtM6Hw2uXScEw3O9MDI7piTJ9kbw6h+PxiyuCGf1ywe
+	 KXbjIqqzMxuyvhStptymPrk0dS9bYxxykpig8/6Pgh7wgERecTNkP8CbQOJ4UAtJa4
+	 GPO0eE8VVIdYRBx/gxXNsmwtiA9m4Sqru6a+ztnc419qpHhdiHs1LNWvXkTLcjsTDk
+	 KfjnHmNYr23U22ekCTaYnBlFEHq01SiFcHFKIP/micXytwgJIR9vSpeX1BVyDGutYP
+	 I9XPB6j3RNfBQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dominik Maier <dmnk@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] udp: only quit inuse scan early on identical SO_REUSEPORT sockets
-Date: Tue, 15 Dec 2026 13:04:54 -0500
-Message-ID: <20261215180410.1287211-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] psp: validate protocol before mutating skb in psp_dev_encapsulate()
+Date: Tue, 15 Dec 2026 13:05:29 -0500
+Message-ID: <20261215180451.1284357-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121505-wrecking-thigh-72f4@gregkh>
-References: <2026121505-wrecking-thigh-72f4@gregkh>
+In-Reply-To: <2026121510-unsent-humility-01c3@gregkh>
+References: <2026121510-unsent-humility-01c3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,91 +62,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dominik Maier <dmnk@google.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit d77700039d09479f81f0bc8b73002af8ec95d3f7 ]
+[ Upstream commit 28e71cb51cdfcbc0f37ef8011a5a1c7a49423faf ]
 
-Commit df560056d960 ("udp: inuse checks can quit early for reuseport")
-optimized udp_lib_lport_inuse() and udp_lib_lport_inuse2() to return 0
-immediately upon encountering the first same-UID SO_REUSEPORT socket
-that matches under wildcard conflict rules.
+Code checkers / AI scans will complain that we have already modified
+the packet by the time we realize that protocol is not IP.
 
-However, a socket that matches under wildcard rules (or shares only a
-relaxed subset of bind attributes) does not guarantee that the remaining
-sockets in hslot->head or hslot2->head are conflict-free for the new
-socket. Because IPv4 UDP sockets prepend to the head of the hash chain,
-an unprivileged local user can bind a non-conflicting SO_REUSEPORT
-socket (e.g., 127.0.0.2:PORT) ahead of another user's exclusive
-127.0.0.1:PORT UDP listener, then bind 0.0.0.0:PORT (returning early on
-127.0.0.2:PORT without reaching the exclusive listener), and finally
-bind 127.0.0.1:PORT at the head of hslot2->head to intercept cross-UID
-UDP datagrams.
+Move the skb->protocol check to before skb_push()/memmove() so that
+the skb is not left in a corrupted state when the function returns
+false for an unsupported protocol. psp_dev_rcv() follows similar
+pattern.
 
-Only take the O(1) early exit when sk and sk2 share the exact same
-conflict domain (sk_family, ipv6_only_sock(), sk_bound_dev_if,
-sk_reuse, and exact receive address via inet_rcv_saddr_equal() with
-match_wildcard=false), and continue scanning the hash chain otherwise.
-This preserves O(1) bind scaling for identical SO_REUSEPORT groups while
-preventing cross-UID conflict checks from being skipped.
+Today this path is unreachable because both in-tree callers (mlx5 and
+netdevsim) only reach psp_dev_encapsulate() from TCP socket TX paths
+where skb->protocol is always ETH_P_IP or ETH_P_IPV6, and both drop
+the skb on a false return, anyway.
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection; a standalone reproducer is
-available on request. This revised exact-match fastpath patch was
-compile-tested with -Werror and checked with checkpatch.pl --strict; it
-has not yet been runtime-tested against the reproducer or kernel
-selftests.
-
-Fixes: df560056d960 ("udp: inuse checks can quit early for reuseport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Link: https://patch.msgid.link/20261119192142.2637952-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Inlined the five checks from udp_sk_reuseport_match() in both port scans. ]
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20260428205352.1247325-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: ad1ce01d218a ("psp: don't encapsulate ipv6 packets with extension headers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/udp.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ net/psp/psp_main.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index 3dc52429d852f..e34d7abc14efb 100644
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -159,7 +159,12 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
- 			if (sk2->sk_reuseport && sk->sk_reuseport &&
- 			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
- 			    uid_eq(uid, sock_i_uid(sk2))) {
--				if (!bitmap)
-+				if (!bitmap &&
-+				    sk2->sk_family == sk->sk_family &&
-+				    ipv6_only_sock(sk2) == ipv6_only_sock(sk) &&
-+				    sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
-+				    sk2->sk_reuse == sk->sk_reuse &&
-+				    inet_rcv_saddr_equal(sk, sk2, false))
- 					return 0;
- 			} else {
- 				if (!bitmap)
-@@ -196,10 +201,17 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
- 			if (sk2->sk_reuseport && sk->sk_reuseport &&
- 			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
- 			    uid_eq(uid, sock_i_uid(sk2))) {
--				res = 0;
--			} else {
--				res = 1;
-+				if (sk2->sk_family == sk->sk_family &&
-+				    ipv6_only_sock(sk2) == ipv6_only_sock(sk) &&
-+				    sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
-+				    sk2->sk_reuse == sk->sk_reuse &&
-+				    inet_rcv_saddr_equal(sk, sk2, false)) {
-+					res = 0;
-+					break;
-+				}
-+				continue;
- 			}
-+			res = 1;
- 			break;
- 		}
+diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+index afda9cb660275..0fc4b10f220d6 100644
+--- a/net/psp/psp_main.c
++++ b/net/psp/psp_main.c
+@@ -227,6 +227,10 @@ bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
+ 	u32 ethr_len = skb_mac_header_len(skb);
+ 	u32 bufflen = ethr_len + network_len;
+ 
++	if (skb->protocol != htons(ETH_P_IP) &&
++	    skb->protocol != htons(ETH_P_IPV6))
++		return false;
++
+ 	if (skb_cow_head(skb, PSP_ENCAP_HLEN))
+ 		return false;
+ 
+@@ -242,11 +246,9 @@ bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
+ 		ip_hdr(skb)->check = 0;
+ 		ip_hdr(skb)->check =
+ 			ip_fast_csum((u8 *)ip_hdr(skb), ip_hdr(skb)->ihl);
+-	} else if (skb->protocol == htons(ETH_P_IPV6)) {
++	} else {
+ 		ipv6_hdr(skb)->nexthdr = IPPROTO_UDP;
+ 		be16_add_cpu(&ipv6_hdr(skb)->payload_len, PSP_ENCAP_HLEN);
+-	} else {
+-		return false;
  	}
+ 
+ 	skb_set_inner_ipproto(skb, IPPROTO_TCP);
 -- 
 2.53.0
 
