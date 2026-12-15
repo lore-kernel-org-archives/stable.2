@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343492;
-	b=fsm84b/avxawCXMmhkZRtzy78gvXRPMjrThUKKeFJ/lq2DMCKmaTHg3QwsHVOk2EdpZe
-	 CCEz8vhVBCzB5rcl2sxT1+Icb8bBntYa3c5PHopKxZ3BYWI8GuImpGaFph29ZHnQcIpjX
-	 2+9ravsgq/0r5kdzwzM10gXWdHBUPxgcUbYO9PEqgZrN6BGn0vH3PUVUNNnHVjt5l13RX
-	 eidhjPpMU5WUMkbut+OQezE+/BnJinDNJ0GfOJjHjqU9KxARZBS14PcNUpIMVl5tfFy6G
-	 c8u0EjhCH2Z7sftwyQIvX1kfxasTrkhW9jj6lk6K5x+IhFT4gs0OP5gkhu7I5Zn2YfA==
+	t=1797343493;
+	b=xiI1QNpRJ2DueK0QCoLGNp8IdEBvOVqVF9StWOS/f7KFwjcSsq9fTQQWsLfjir3pQjAC
+	 6nmHlYvTq+U3MVb6b/O8Y5EizYat3iZX/scVO1oUWLxW69w9FVkXClC6M8CkRZdWIerhe
+	 59EqCwo6nHPdY4YPeUX8ERbyhqyUf41w4zVP3RDbgMEm3Ym8wlaHQ8T9LPPpLMYOE08Sd
+	 jFJtPxUQSZbEWNylQONbLV+5MObnzRMumOMyXk0eora7aa45dCu8sE/UdOB0GdtT9KMCi
+	 gyoVgfZmFsF1m4hPg1hG22RCybSthM6N0bRy3ZGNsB66Gc+CdYgjOGSKZDwKK6g3kOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343493;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pnKUQ6AkVcvWek3RIctNY1fdRwnjY5fPGpOV61lIXYY=;
-	b=o1NIvY9xtTg33/ASdfKwvU5tf9a+WosFUXkUuAaGCuT0Z050teHH1m+y32SkcPkaQuy7
-	 qsj/AlOJ0DoVL7pzf8x/uJ968P+TdMY34q/V3P23O6WAf3+V58bYSxu7qs6mndXiTozpo
-	 pljhgKNSTDw4Xp/GrCKtFAi+eT9vgEBX5Z58XJPthNVIl5B4c446+iatCRGfCBgG8ZJd/
-	 s0XD9n6QPhg28gPt75XldCQxR3MHUtAXS9x7ClVTrz8e2AMbT9g3QO+Uom91+BTBoaWOg
-	 kfwcTeTkKUAY5gJ1d558v5GA48JQBoB3UpZnv5Y3QP8cdJ+RHm3f6teQIiF6CC7c3QA==
+	bh=gOsKNzXPB2A3sQj8tUPgLZQKj14foFgNtlL1mqMyHxM=;
+	b=hb57VIICyM/Cuo3v0LLjUkpzPV+73DCRed+QforjeSLvahZKT0Kwuo51qHwVCapmhYSW
+	 NzlDUDM/j6qeRTTgfLmPdrYckfFh0gTmvOkh8CWAE1ndqVsMYorHM+iVd3rzpuVvJk+Tf
+	 PCoIMFgq75pP7akB7oSy3SiL4ugw8WGzeTZWljY/2wd1tcGtvCdLJ6RFx6XXzrm2hbHJZ
+	 JKk/1k4D0Vv+LHRbQPgw9396hKyN3tFdFfuAqGvnm6YwyTlUM4r0zUFRzQHeiRZWSmxZI
+	 hYjqmVOfv6nA5DWam576SFj66KCdqgJyeqsyuobHxR2PoyGlD38MIuh1TAm//xPpE4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXdhHoea;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq8SW0e1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46970606A31F;
-	Tue, 15 Dec 2026 14:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F54606A33E;
+	Tue, 15 Dec 2026 14:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXdhHoea
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9076D1F00936;
-	Tue, 15 Dec 2026 14:04:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq8SW0e1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D691F01564;
+	Tue, 15 Dec 2026 14:04:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343492;
-	bh=pnKUQ6AkVcvWek3RIctNY1fdRwnjY5fPGpOV61lIXYY=;
+	s=k20260515; t=1797343493;
+	bh=gOsKNzXPB2A3sQj8tUPgLZQKj14foFgNtlL1mqMyHxM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VXdhHoeasXRWN8V6gDdXuDKAfGbt++6/HjxLuVGnUjtjAtyRUTh3nY1BWuh6rBrka
-	 vsUOATsJA/F9+OwaZXxjVhO4tw09FEDSkG/rSZHfDx6M8gY0AJhTTywDISm8rONBP6
-	 PbQBNyXHlGzu2NTDMXb6tCkNfdNdry0UFPV1IvErYlV+ubsYDXrhZuWHsAjY9pHsjx
-	 KHNY4YDkHAK3PS2BoqCij+mniADgsgVRu6SGIoxtj4rAV81/eDkrARmjxnMYKgcfAa
-	 /VxmsLP8bLKrrxtm5xSWj9r1E48ttUhl7ACCAIwW/Jntfk+2iaX1NAhunTU3kQd3lI
-	 ix8iKN0vB5xsQ==
-Subject: Re: [PATCH net 1/4] ovpn: avoid nesting TCP transport socket locks
+	b=lq8SW0e1kKZZilufFxGSiTck7jv/z1qv6dv7DFNDHwz68v0VWpmoftbMcnhDmZx1P
+	 mVu5ZP0+wC8MMdzC9VK3hzqvwHJupx2ClqafJs7NRh9kOGYSdnEBx6kM83/UYNQqoV
+	 SUj3ohXLaJKUFt/7nLkUXYunDSJvqZ5MN8KkLypTT9Yu+dpk4WETcwpleODUqRpXng
+	 hd8+t7FC7xnliRPg0PqpcLfC3GmyHzu4rU5+PRM7XCSk1+Am3pld87S10NNkeR1O0H
+	 vzpGUfUgq/c4Q1gn775UGegQnD0px/kMwADQVcQooar/EL44lH8Fz2XQTek+ErdrKj
+	 dZfL4iLPfULww==
+Subject:
+ Re: [PATCH net 2/4] ovpn: validate sockets before attaching peer transports
 From: netdev-bot+sashiko@kernel.org
 To: antonio@openvpn.net
 Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
  pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
  andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 14:04:51 +0000
-Message-ID: <179734349113.3136.5964409863897138949@kernel.org>
-In-Reply-To: <20261214135827.1480856-2-antonio@openvpn.net>
-References: <20261214135827.1480856-2-antonio@openvpn.net>
+Date: Tue, 15 Dec 2026 14:04:52 +0000
+Message-ID: <179734349230.3136.12237469523361677423@kernel.org>
+In-Reply-To: <20261214135827.1480856-3-antonio@openvpn.net>
+References: <20261214135827.1480856-3-antonio@openvpn.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,125 +70,90 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch makes ovpn_tcp_send_skb()
-  (drivers/net/ovpn/tcp.c:416-421) queue new packets behind anything…
+- [Low] ovpn_socket_new() (drivers/net/ovpn/socket.c) now decides between
+  its TCP and UDP branches with `sk_is_tcp()`/`sk_is_udp()`, held in the…
 
 --
 
-ovpn: avoid nesting TCP transport socket locks
+ovpn: validate sockets before attaching peer transports
 
-This patch replaces the nested spin_lock in ovpn_tcp_send_skb() with
-spin_trylock(). When the socket spinlock is busy, transmission is handed
-to the TX worker. out_queue becomes a generic deferred TX queue with its
-own lock, and new packets are queued behind deferred ones to keep
-ordering.
+ovpn_nl_peer_new_doit() now rejects a socket unless sk_is_udp() or
+sk_is_tcp() is true, because sk_protocol alone does not identify the
+socket layout. ovpn_socket_new() also switches to sk_is_tcp() and
+sk_is_udp() to choose its TCP and UDP branches.
 
-Closes: https://lore.kernel.org/openvpn-devel/auJj5Ld6uMjPb2eS@fliwatuet.svr02.mucip.net/
-
-> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-> index 8fe8a8e750a40..36f3ff237990d 100644
-> --- a/drivers/net/ovpn/tcp.c
-> +++ b/drivers/net/ovpn/tcp.c
-
-[ ... ]
-
-> -void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct sock *sk,
-> +void ovpn_tcp_send_skb(struct ovpn_peer *peer, struct ovpn_socket *sock,
->  		       struct sk_buff *skb)
+> diff --git a/drivers/net/ovpn/socket.c b/drivers/net/ovpn/socket.c
+> index 6cbeb2caaeeca..4765f4063b712 100644
+> --- a/drivers/net/ovpn/socket.c
+> +++ b/drivers/net/ovpn/socket.c
+> @@ -126,13 +126,15 @@ static int ovpn_socket_attach(struct ovpn_socket *ovpn_sock,
+>  
+>  /**
+>   * ovpn_socket_new - create a new socket and initialize it
+> - * @sock: the kernel socket to embed
+> + * @sock: the kernel socket to embed; must be a real UDP or TCP socket
+>   * @peer: the peer reachable via this socket
+>   *
+>   * Return: an openvpn socket on success or a negative error code otherwise
+>   */
+>  struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
 >  {
-> +	struct sock *sk = sock->sk;
->  	u16 len = skb->len;
->
->  	*(__be16 *)__skb_push(skb, sizeof(u16)) = htons(len);
->
-> -	spin_lock_nested(&sk->sk_lock.slock, OVPN_TCP_DEPTH_NESTING);
-> +	/* we may be called while a transport socket spinlock is held (even
-> +	 * this same one): never spin, defer to the worker instead
-> +	 */
-> +	if (!spin_trylock(&sk->sk_lock.slock)) {
-> +		if (ovpn_tcp_enqueue(peer, skb))
-> +			queue_work(ovpn_wq, &sock->tcp_tx_work);
-> +		return;
-> +	}
-
-[ ... ]
-
->  	if (sock_owned_by_user(sk)) {
-> -		if (skb_queue_len(&peer->tcp.out_queue) >=
-> -		    READ_ONCE(net_hotdata.max_backlog)) {
-> -			ovpn_dev_dstats_tx_dropped(peer->ovpn->dev);
-> -			kfree_skb(skb);
-> -			goto unlock;
-> +		/* flushed by ovpn_tcp_release() */
-> +		ovpn_tcp_enqueue(peer, skb);
-> +	} else if (!skb_queue_empty_lockless(&peer->tcp.out_queue)) {
-> +		/* preserve ordering with deferred packets and drain them here */
-> +		if (ovpn_tcp_enqueue(peer, skb)) {
-> +			ovpn_tcp_send_sock(peer, sk);
-> +			ovpn_tcp_flush_queue(peer, sk);
->  		}
+> +	const bool tcp = sk_is_tcp(sock->sk);
+> +	const bool udp = sk_is_udp(sock->sk);
+>  	struct ovpn_socket *ovpn_sock;
+>  	struct sock *sk = sock->sk;
+>  	int ret;
 
 [Severity: Low]
-Does ovpn_tcp_sendmsg() also need to respect this ordering rule?
+This can't be triggered today, but should ovpn_socket_new() also reject
+the case where both tcp and udp are false? The new kernel-doc says the
+socket must be UDP or TCP, but nothing in the function checks that.
 
-The commit message says "New packets are queued behind deferred ones to
-keep ordering". However, the other direct caller of
-ovpn_tcp_send_sock_skb() only checks out_msg.skb and never looks at
-out_queue:
+The only caller, ovpn_nl_peer_new_doit(), drops these sockets before it
+calls ovpn_socket_new(), so nothing reaches this path right now.
 
-drivers/net/ovpn/tcp.c:ovpn_tcp_sendmsg() {
-    lock_sock(sk);
-    ...
-	if (peer->tcp.out_msg.skb) {
-		ret = -EAGAIN;
-		goto peer_free;
-	}
-    ...
-	ovpn_skb_cb(skb)->nosignal = msg->msg_flags & MSG_NOSIGNAL;
-	ovpn_tcp_send_sock_skb(peer, sk, skb);
-    ...
+Inside the helper, though, the new booleans no longer match the callees.
+Those still pick a path from sk_protocol alone:
+
+drivers/net/ovpn/socket.c:ovpn_socket_attach() {
+	if (sock->sk->sk_protocol == IPPROTO_UDP)
+		return ovpn_udp_socket_attach(ovpn_sock, sock, peer->ovpn);
+	else if (sock->sk->sk_protocol == IPPROTO_TCP)
+		return ovpn_tcp_socket_attach(ovpn_sock, peer);
+	...
 }
 
-Before this patch, out_queue could only fill while the socket was owned
-by user. The owner's release_sock()->ovpn_tcp_release() emptied it before
-dropping ownership, so sendmsg always found an empty queue.
+drivers/net/ovpn/socket.c:ovpn_socket_release() {
+	...
+		if (sock->sk->sk_protocol == IPPROTO_UDP) {
+			netdev_put(sock->ovpn->dev, &sock->dev_tracker);
+	...
+}
 
-With the new trylock failure path above, out_queue can be non-empty while
-nobody owns the socket. For example:
+ovpn_socket_release_kref() also uses sk_protocol to choose the detach
+call.
 
-CPU A
-  tcp_v4_rcv() holds sk->sk_lock.slock
+Suppose a SOCK_RAW socket with sk_protocol == IPPROTO_UDP got here:
 
-CPU B
-  ovpn_encrypt_post()->ovpn_tcp_send_skb()
-    spin_trylock() fails
-    ovpn_tcp_enqueue(), queue_work()
+- Both tcp and udp would be false.
+- The encap_type and sk_user_data ownership check would be skipped.
+- ovpn_sock->ovpn would never be set, and netdev_hold() would never be
+  called.
+- ovpn_socket_attach() would still call ovpn_udp_socket_attach() on the
+  socket, which is the wrong-type access this commit is meant to block.
+- Later, ovpn_socket_release() would dereference a NULL sock->ovpn.
 
-CPU A drops the slock, and before the worker runs:
+Could ovpn_socket_new() return -EOPNOTSUPP early when neither tcp nor udp
+is set? Another option is to pass the computed booleans down to the attach
+and release paths, so every site uses the same check.
 
-userspace
-  sendmsg()->ovpn_tcp_sendmsg()
-    lock_sock()
-    out_msg.skb == NULL, so ovpn_tcp_send_sock_skb() sends directly
-  release_sock()->ovpn_tcp_release()->ovpn_tcp_flush_queue()
-    the older deferred data packets go out afterwards
+The same mix shows up in netlink.c. ovpn_nl_peer_modify() still tests
+sk_protocol == IPPROTO_TCP, while ovpn_nl_peer_new_doit() now uses
+sk_is_tcp(). For a socket that is already attached both checks give the
+same answer, but the file now uses both styles.
 
-In that case, wouldn't the userspace control packet go on the wire ahead
-of data packets that were deferred earlier?
-
-I couldn't find any harm beyond the reordering itself. Each packet keeps
-its own length prefix, and control and data use separate packet-ID
-spaces. Still, the code doesn't match the ordering claim in the comment
-and the commit message.
-
-Would it make sense for ovpn_tcp_sendmsg() to drain out_queue, or to
-append to it, before sending?
-
->  	} else {
->  		ovpn_tcp_send_sock_skb(peer, sk, skb);
->  	}
-
-[ ... ]
+Nothing later in the series touches socket.c, so this mismatch is still
+there at the end of the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214135827.1480856-2-antonio%40openvpn.net
