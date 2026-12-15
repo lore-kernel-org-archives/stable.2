@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344732;
-	b=TuKAG61v8xtttOJc1uBnxJFBacLdcWPsgBmDvpBjWYO74Cn1TdcZHSVSV/sajjzysYrC
-	 zejPOWqkzfi+uCfYXu24iUk13X3eaw4qlWtlD8YVnSxDlQyP3b4yv3tfYqZR5+QcrYUaa
-	 W2iCrNTAyUKejnd67aQgu5hb4Khwwl5GajLOAvvxHGZ0HcjVTSf3c8c0bOleoF2/lq2TZ
-	 xm122R2B7scRI0kXNWpWJnBTC6eh3pyDqZzStPFmxuawselOD5HlhyU5nAdIZvOcczyi5
-	 EC7H4x3Vx1Zn7qnOiYNhDpYMRmhWMiG7qYj2oY6yxdfcsGYTwsOfDjS87sGBMPzMI4A==
+	t=1797344960;
+	b=yYGspsg/TvNuBbxMnqhVWqM2Jks2emDQf5KV/AUI+fS+dHbuXvq3DYyNNmfioA+npEYZ
+	 A8tSPxf7RHdpaR9k/MCdpQeZwLxeKdMCn+osNvtTpv3lokOIK4VF4+M3mA5qtc/YIKU/h
+	 nY8bEZTVS3DjPYHjU41s9OXud09lgwZThL7H53HvPO0IXg1AMhCiEbrngDJAW4mH/fURb
+	 U70AWPPBQzGA+EPtJpQA9HIqpvsDM6znLrbzSUt8+P8iVXkSn8VcQ74aRnqM3vovE4Pve
+	 2BEV7hOl3Njmq6ksIzrmM4gykPBrqbxNrITBhWIUfZsVzuHG0oAlv6T2FausRnST7tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
-	b=42eZ0MYAuVteufWAtaI9B/VtT9kUx5tpn53jnNgNMFo16vC16LkQdGX7MDac12mVYA1s
-	 lOZs6AksCKPs0f86827X+qCeeWfmy9T5XZHvPLD11tEAN93foYx+3NnTISMhi2hfXJcpA
-	 KuiOGm/UeDnnh+U2VCbhqufQ8q+6S5igPRuAmv96OaZq4kiI2tWW8lJ3bCFRhBB2pcrbD
-	 sFV1j04oIkyNuniKKgPSLwvLNEE54xmjzBhI46wEwxnjJJec6qZNtt2YEteBqIvTJkGDg
-	 npyDUDAJJdB0sjthNyuOig1aKz6xZdBo6LYff4MEzOIQLEPsGqyWpw1d5OBBdtjLpXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344960;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=oN64vXqq1LR2BZSaFBlpidbXqveEoiVc5KMfcI5WuuA=;
+	b=tyVf57pW2TdK6CZPaZbOLa+Y/23nvFjnT703oWdqPXMM/1j4Bl8RxqU831iggXRElL9S
+	 6Iot0e1XyU3Il2GSj2pmk6dVhYFQJOwItb4TryY5LbOEpDq5NAyMd3tG2tejfI8UwwpoN
+	 U9Lteq94dQ10DlyyGdih7k/LCqN5TIGic61DVrfdS3z2xZIXoWIRF6JWASVwTUsWymv0j
+	 3Nn+OHjr/xFX2L9CSKL5kHaafcMQOgvXT5zqOI/ccQP+V2RYFc1KbPCcrCswDqyn0gv0k
+	 R4hDUkUO/0qBPdvng6uaJTz7XZGNStdLrhlryohkKt9hCiH4U6qFs0oNkFrRorM/kuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNLeF1PW;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g2H6C2FP;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF39606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF39606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFD3606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EFD3606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNLeF1PW
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4903fc8537aso640293f8f.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:25:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797344730; x=1797949530; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
-        b=aNLeF1PWkVRtQIfo5nwn6EgYw3sbJx6r4IknwN6qGQ4WJRexQI/EVRmtnAuIRMA33y
-         3LlrMAO9yaVdZyQRRhIDZqMExI9vzDpTol5bXNcPKO6B0DHJw9SukvYsvY7atJ3CbxdM
-         O4si8hqkxF5KOXHNK4Z8HLHPgpxsfqDoxu3r/3Yf3TNZ43aXCUxS1tlHoKh6maB5Kmag
-         D15wkHh8PrI9cE3Y2qnd9B7ayjyGWMEjmCnvceffTgxNCAIkIMeYzGz32l5oRFntI2MX
-         U8d1vF8ohaiT/7rQLmHDzntcPT4YT1y6LsAyjcdqfBcQgVXOmaKz64UIAbe7JqFJKqo0
-         3I0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344730; x=1797949530;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WHSTwKpmB5Zv1UUHAcmXmWvPD4PLzHKVo9ER9yL2ImY=;
-        b=Is/LLV2IQPxkbKhG32/qgn8OdJospxlnp1PFDmXGIClkaW7VzS29PfmPwcPKTK2a21
-         A/AHxWjX09bi4t3fzJcKfkJw2iLogff2kFG23whdry5Em+70Cey+DzlbhPzL/T/E/ZEp
-         5/mOzsMKca7OvvF/DFoPFZ8Hm8mGGsRt2PpZGLoDf8OVnSHAd8KYohGW7DnqBtvy0p4z
-         PZ3w+xM7lyjVhNJ1z+pvSyEZ9+q/229wHjNOdkkU96tqx8KdIE+5H5B8buf5lb3kPeXS
-         apltjxHMQctXTjvBE8M4sYXCyfWT89NdYSkadNkNQ7zVn2/T+K+R5AsJvp3FCMY/gHK/
-         dOgA==
-X-Gm-Message-State: AB4q+uFRtjWHeXAXcKvubxwUGaHI9hAYRBOYex21lxbz7ReX+WK9ou3m
-	7ZrJbvZyV/vmI1YzN0bWwzO/e9L4HTweBsdBDEwpKEPWWiLNjC7JnAwJkoFd1lveVA7YiZFjFM5
-	NViqMFxIvbZKh9kZ8EjpzTyhCNnmcvDrR/X/3lwoOWp7PXYR0cemTNT7MXxtgavThSsZz6soknJ
-	i1H0sdaGmr2zAZR4N00/n9qGutiHkbLCwq+jNHQYJDvLnjXXzotKRq
-X-Received: from wrjn17.prod.google.com ([2002:adf:e351:0:b0:48d:f857:4141])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1d2a:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bd8c4ec38cmr39981085e9.23.1797344730072;
- Tue, 15 Dec 2026 06:25:30 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:25:28 +0000
-In-Reply-To: <2026121541-possibly-kiwi-299e@gregkh>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g2H6C2FP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797344959;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oN64vXqq1LR2BZSaFBlpidbXqveEoiVc5KMfcI5WuuA=;
+	b=g2H6C2FPycLU9TFCXy/0XYWPSdnn6YiHHMsmj20bfISKnt8jaqx3HGbRnt1m4NLOJjzHO3
+	bcb3X4vHDRhKtHQ1kKdTqpQlVhMs8d00dVKXA2ZcUI6+H3kjElr5xfz2AqX/Ts3upK+GJh
+	Y0dBUig/xVcJdzWbN+7rUus0/FWcEYs=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-609-gUDslC5sPZexig7u21CZYQ-1; Tue,
+ 15 Dec 2026 14:29:14 +0000
+X-MC-Unique: gUDslC5sPZexig7u21CZYQ-1
+X-Mimecast-MFC-AGG-ID: gUDslC5sPZexig7u21CZYQ_1797344952
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 01A1E1945CB6;
+	Tue, 15 Dec 2026 14:29:12 +0000 (UTC)
+Received: from loberman-thinkpadp16gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2EE64436;
+	Tue, 15 Dec 2026 14:29:11 +0000 (UTC)
+From: Laurence Oberman <loberman@redhat.com>
+To: stable@vger.kernel.org
+Cc: njavali@marvell.com,
+	mkp@kernel.org,
+	Sashiko <sashiko-dev@google.com>
+Subject: [PATCH 6.18.y] scsi: qla2xxx: Take the port from ISP control/status
+Date: Tue, 15 Dec 2026 09:29:07 -0500
+Message-ID: <20261215142907.2570489-1-loberman@redhat.com>
+In-Reply-To: <2026121546-emotion-facsimile-00b5@gregkh>
+References: <2026121546-emotion-facsimile-00b5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,146 +78,195 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <2026121541-possibly-kiwi-299e@gregkh>
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4928; i=aliceryhl@google.com;
- h=from:subject; bh=SsD+5Ux7WObVWqy6a4MUqRAOt/jn11fSMCwtQY9X2N0=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU2HpoRM12ltkZpcAfMkWQbTsp+tAnlfMQO1x
- FrABZBy7ZKJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFNhwAKCRAEWL7uWMY5
- RlCmD/9KHxTIIG6Hhv9YMmWsNosOuVjHaeXt/7BoUeVMBCo/l3PGKJ0JDXsP41USu2pojrz4nsk
- 2GQtaH+eFwvoQQNpVN/1fCVKa6AgezGwO7dQ6DG2XSp0zOmtYbxemwwF5OC70fnbjtPa6cLcduy
- dXi8fkfx0ArckyZX57dPOvZ93/4Jvefc7AOA5hh1fjkfVqP3WeS/bhbxghSm+085bDqQTYC+IQ1
- xwzMNW+LMlvzLPRu1fthcxw1QJOjJUgNpgdbNGGrtA1gtfdfEDGLZCXi5iDlZNJB/5N32EBNait
- 3asA0FKi4HymmVAnt1KMyW/SiXKRksXaP63zo4C+ijr/En2i63+SulgB5gIstYv2tiSeDHC1CL5
- PrE7tJ4x6E90rGJRPVXemOYuIZAeTiP9OTd2DDp+lVJo6iVpZ6SC7+OO+fcTXB7U4ncin+k3Yug
- RuaWWCWSa2OMv29eVUuYQrnDlibgKbJ/RYmYVzE58/gymOAUPTCbkCkw+4LKIQ81ckD5VWge2ro
- H742TcipylCtuCNwfRIc4jKyy1I6d0QWdRcY8GmpJfdADj+dOgx16JnBDU2x+DYpOqNKaGluEP8
- f0poaXoUgYv0WKRJXv3L5XwDtWhV0Ua//LGxRWZ+Vt5GAfFhONJRA6IwdDF/crHMzmaWVzsxgR8 qhQH2tu0+wPGq1g==
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215142529.3132797-1-aliceryhl@google.com>
-Subject: [PATCH 6.18.y] rust_binder: use u64 for node and handle reference counts
-From: Alice Ryhl <aliceryhl@google.com>
-To: stable@vger.kernel.org
-Cc: Alice Ryhl <aliceryhl@google.com>, gregkh@linuxfoundation.org, sashal@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-commit 89f33682b2c34b12b3a7a549ba94a808f0c7c98d upstream.
+From: Nilesh Javali <njavali@marvell.com>
 
-On 32-bit platforms, node and handle reference counts currently use
-usize, so an unprivileged process can overflow them using repeated
-BC_ACQUIRE or BC_INCREFS commands. This triggers an overflow panic when
-overflow checks are enabled, or wraps around and corrupts reference
-counts when they are disabled. Thus, use u64 for node and handle
-reference counts to prevent overflow, and saturate the UAPI counts
-reported via BinderNodeInfoForRef at u32::MAX.
+[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
+
+Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
+port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
+
+Read physical port from passed-through ctrl_status after iospace_config:
+27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
+ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
+when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
+while bare metal keeps the valid pin path from
+set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
+PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
+0x019a/0x019b.
 
 Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-5-22fc21baf6f8@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve minor conflict in node.rs due to `as _` vs `as u32`]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
+Reported-by: Laurence Oberman <loberman@redhat.com>
+Reported-by: Sashiko <sashiko-dev@google.com>
+Signed-off-by: Nilesh Javali <njavali@marvell.com>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ loberman: 6.18.y has no ISP29xx support; dropped the IS_QLA29XX() check
+  and the 29xx portnum hunk. ]
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
 ---
- drivers/android/binder/node.rs    | 22 +++++++++++-----------
- drivers/android/binder/process.rs |  4 ++--
- 2 files changed, 13 insertions(+), 13 deletions(-)
+Backport notes: stable trees before 7.3 have no ISP29xx support, so the
+IS_QLA29XX() check and the 29xx portnum hunk are dropped; the rest is
+unchanged.
 
-diff --git a/drivers/android/binder/node.rs b/drivers/android/binder/node.rs
-index ee798e9d6c69..2220688660c3 100644
---- a/drivers/android/binder/node.rs
-+++ b/drivers/android/binder/node.rs
-@@ -126,7 +126,7 @@ fn did_push_strong_zero2one_wrapper(&mut self) {
+Testing: compile-tested on 6.18.y. The same change, backported to a
+5.14-based RHEL kernel, was tested on an ISP2281 (28xx) on bare metal
+and with Hyper-V DDA simulated (PCI_INTERRUPT_PIN and PCI_FUNC() forced
+to 0): ctrl_status restores ports 0/1 and the correct WWPNs.
+
+ drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
+ drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
+ drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 76 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
+index 37a308c..a7f415d 100644
+--- a/drivers/scsi/qla2xxx/qla_dbg.c
++++ b/drivers/scsi/qla2xxx/qla_dbg.c
+@@ -10,7 +10,7 @@
+  * ----------------------------------------------------------------------
+  * |             Level            |   Last Value Used  |     Holes	|
+  * ----------------------------------------------------------------------
+- * | Module Init and Probe        |       0x0199       |                |
++ * | Module Init and Probe        |       0x019b       |                |
+  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
+  * | Device Discovery             |       0x2134       | 0x2112-0x2115  |
+  * |                              |                    | 0x2127-0x2128  |
+diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
+index e7ded95..cb342da 100644
+--- a/drivers/scsi/qla2xxx/qla_fw.h
++++ b/drivers/scsi/qla2xxx/qla_fw.h
+@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
+ #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
+ #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
+ #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
+-#define CSRX_FUNCTION		BIT_15	/* Function number. */
++#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
++/* Physical port 0-3 on 27xx/28xx/29xx. */
++#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
++#define CSRX_PORT_SHIFT		12
+ 					/* PCI-X Bus Mode. */
+ #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
+ #define PBM_PCI_33MHZ		(0 << 8)
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index d343bda..25d32fc 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -2648,6 +2648,68 @@ static struct isp_operations qla27xx_isp_ops = {
+ 	.initialize_adapter	= qla2x00_initialize_adapter,
+ };
  
- struct CountState {
-     /// The reference count.
--    count: usize,
-+    count: u64,
-     /// Whether the process that owns this node thinks that we hold a refcount on it. (Note that
-     /// even if count is greater than one, we only increment it once in the owning process.)
-     has_count: bool,
-@@ -371,7 +371,7 @@ pub(crate) fn update_refcount_locked(
-         self: &DArc<Node>,
-         inc: bool,
-         strong: bool,
--        count: usize,
-+        count: u64,
-         owner_inner: &mut ProcessInner,
-     ) -> Option<DLArc<Node>> {
-         let is_dead = owner_inner.is_dead;
-@@ -468,7 +468,7 @@ pub(crate) fn incr_refcount_allow_zero2one_with_wrapper(
-         }
-     }
++/*
++ * Physical port from the ISP control/status register.
++ *
++ * The register is in the MMIO block mapped by iospace_config (BAR0 on
++ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
++ * still names the port when DDA presents every function as function 0
++ * and forces PCI_INTERRUPT_PIN to 0.
++ *
++ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
++ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
++ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
++ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
++ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
++ * Read this after
++ * iospace_config() and before qla24xx_reset_risc() writes
++ * ctrl_status. Do not decrement.
++ */
++static void
++qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
++{
++	struct device_reg_24xx __iomem *reg;
++	u32 csr, port;
++	u8 pin = 0;
++
++	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
++		return;
++
++	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
++	if (pin)
++		return;
++
++	reg = &ha->iobase->isp24;
++	csr = rd_reg_dword(&reg->ctrl_status);
++	if (csr == ISP_REG_DISCONNECT)
++		return;
++
++	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
++		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
++		if (port > 3) {
++			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
++			    "port %u from ctrl_status=0x%x is out of range.\n",
++			    port, csr);
++			return;
++		}
++		ha->port_no = port;
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    port, csr);
++		return;
++	}
++
++	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
++	if (IS_QLA25XX(ha))
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    ha->port_no, csr);
++	else
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
++		    csr, ha->port_no);
++}
++
+ static inline void
+ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ {
+@@ -2819,7 +2881,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ 		/* Get adapter physical port no from interrupt pin register. */
+ 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
+ 		if (ha->port_no == 0) {
+-			/* None of INT[A|B|C|D] may be virtualized by vfio */
++			/*
++			 * vfio and Hyper-V DDA clear or force the pin to 0;
++			 * PCI_FUNC() is not the physical port on quad adapters.
++			 * 25xx/27xx/28xx/29xx replace port_no from
++			 * ctrl_status in qla2x00_port_no_from_csrx() when
++			 * the INTx pin reads 0.
++			 */
+ 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
+ 		} else {
+ 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
+@@ -3182,7 +3250,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->mr.host_info_resend = false;
+ 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
+ 	} else if (IS_QLA27XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3199,7 +3266,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->nvram_conf_off = ~0;
+ 		ha->nvram_data_off = ~0;
+ 	} else if (IS_QLA28XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3236,6 +3302,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret)
+ 		goto iospace_config_failed;
  
--    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: usize, strong: bool) {
-+    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: u64, strong: bool) {
-         self.owner
-             .inner
-             .lock()
-@@ -481,8 +481,8 @@ pub(crate) fn populate_counts(
-         guard: &Guard<'_, ProcessInner, SpinLockBackend>,
-     ) {
-         let inner = self.inner.access(guard);
--        out.strong_count = inner.strong.count as _;
--        out.weak_count = inner.weak.count as _;
-+        out.strong_count = u32::try_from(inner.strong.count).unwrap_or(u32::MAX);
-+        out.weak_count = u32::try_from(inner.weak.count).unwrap_or(u32::MAX);
-     }
- 
-     pub(crate) fn populate_debug_info(
-@@ -771,15 +771,15 @@ fn debug_print(&self, m: &SeqFile, prefix: &str, _tprefix: &str) -> Result<()> {
- pub(crate) struct NodeRef {
-     pub(crate) node: DArc<Node>,
-     /// How many times does this NodeRef hold a refcount on the Node?
--    strong_node_count: usize,
--    weak_node_count: usize,
-+    strong_node_count: u64,
-+    weak_node_count: u64,
-     /// How many times does userspace hold a refcount on this NodeRef?
--    strong_count: usize,
--    weak_count: usize,
-+    strong_count: u64,
-+    weak_count: u64,
- }
- 
- impl NodeRef {
--    pub(crate) fn new(node: DArc<Node>, strong_count: usize, weak_count: usize) -> Self {
-+    pub(crate) fn new(node: DArc<Node>, strong_count: u64, weak_count: u64) -> Self {
-         Self {
-             node,
-             strong_node_count: strong_count,
-@@ -820,7 +820,7 @@ pub(crate) fn absorb(&mut self, mut other: Self) {
-         }
-     }
- 
--    pub(crate) fn get_count(&self) -> (usize, usize) {
-+    pub(crate) fn get_count(&self) -> (u64, u64) {
-         (self.strong_count, self.weak_count)
-     }
- 
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 7e2e8427c5fa..7f534599ba6f 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -219,7 +219,7 @@ pub(crate) fn update_node_refcount(
-         node: &DArc<Node>,
-         inc: bool,
-         strong: bool,
--        count: usize,
-+        count: u64,
-         othread: Option<&Thread>,
-     ) {
-         let push = node.update_refcount_locked(inc, strong, count, self);
-@@ -551,7 +551,7 @@ pub(crate) fn debug_print_stats(&self, m: &SeqFile, ctx: &Context) -> Result<()>
- 
-         {
-             let mut refs = self.node_refs.lock();
--            let (mut count, mut weak, mut strong) = (0, 0, 0);
-+            let (mut count, mut weak, mut strong) = (0usize, 0u64, 0u64);
-             for r in refs.by_handle.values_mut() {
-                 let node_ref = r.node_ref();
-                 let (nstrong, nweak) = node_ref.get_count();
++	qla2x00_port_no_from_csrx(ha);
++
+ 	ql_log_pci(ql_log_info, pdev, 0x001d,
+ 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
+ 	    pdev->device, pdev->irq, ha->iobase);
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
