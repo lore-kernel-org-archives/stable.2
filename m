@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346530;
-	b=juUCcPl+69wqSS7gQZY1vc4rdY/1J3Iq3xOXEoJfMWjVg5nJCxLUxHaSS9IipGKa3WEX
-	 mMjWLob28PdQLAJOJN5BYLoz3+auB/7sOliAMIrz0QASfkE1YU59nS8moDkjlzz6SNHxU
-	 ZI0bgn71J0dHqedcavOT53PfiUOP0wB6x3JLmFVSIR4zE1Q4S+76EaWzzfRg3mC0tV3Ma
-	 iWxSLhYNYTHPSaMNx1SwFNnxDmt03uzvlo+l8dVBWBPKjXZfF5IgMHmMVpLttH4BHkCUW
-	 YlqztUeKqMDgwFRFDrO6C6yrRuq5zEy5rJtEfqCHIG9bx2D8uqWPItFkHeYYw0Bjjdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346530;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
-	b=wNG9SmU8SZfH8a8Zqi9QBk9pe4mFuOw1spUGg4+7EwTMP8gkmfiL+1TkooYbqIK0sVO6
-	 NRODxyxmlp7XtJ3NkReey9arn5p0LH/43F3RXj81yl0cAbuc5Mh9+w2fKfvp3GBPnnqws
-	 fMeA/MYt/Iv9CwaSKd7E0MXyC9rQ3W3K+nH0ivLYYQhVI0IZdNGz2PYfY3bvJ5zyUidkQ
-	 NIDqpVgD6W4f4pA2xhdv/+f8KsnN5tOGDS3r0pVgOdG1u6uhwQy1baIPxmAvd6Rq+7cu1
-	 tN0bEFdZvz43AS9RzSs4HZuNz9pIg4GYl3NwB+cJxhNSyQxCsRivAhgDH+IAqpF3teQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2bMa8BfC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.47
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012047.outbound.protection.outlook.com [40.107.200.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797346587;
+	b=cy73XRjigFb5GB4pBjVPfM1ShqEoM1Cos9ClF6tDECNw8wL96jQjj40/0vv2p/s4Nlgf
+	 YNvfQzQaprAaBIXmmNjFA701/4q26OuZjmjvj9dHrPd5xcJqCSnqqoXtEPSqfYI5RQEvb
+	 Z8R3eommAcmSRz2TZrtAQGQfcMvjzjkEwUWcfqSCRZs2CyGH7LM6Uy4ZqEa4xATiLhBMV
+	 Ixj5/oAt1317uY/3hj+CQlRP2razBP+VLWDY2Oveqs9ZvWu79n0y7pJ0IhB9opDVqdGMp
+	 Y3MgQfiioKdBm8BiOEFkJJrrB1EzYzGNYCJDRp2Yj9NE0hzwztD0iUeCof8grPiuvlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346587;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
+	 X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=3v9aLa/oBsh5jKr8v1P2HY8uRRpxnsDLKZj5jCZOmdhyQhZ7KSIN/Sxmnrw9AgzO8H+u
+	 OLLiCcgDOrM2Ger6EFKmz0V5tznS1CWOhdmEL0XQGKKKwacbvEGBFeDj8K+Pbln9jCwB4
+	 KNTK5fVKqaWb6oiINXTtINzmWFn3wShrq0+WQfWzz4ojqPDG0BJB4IaR3c0Q7JZWHkgPQ
+	 Qj6tZf2EP2iYLQ3hkYP4/+zaGzkUMXTSmrSNkTfwylPz+XZg60f054tO096lZtr2BQ/E0
+	 qvBgvAQZJov8uMoqbFaapUniRfcJoSTH25unuGAVJ/cYnAj3RiZz0k8U4o+fnqdxKEw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FBF606A33C;
-	Tue, 15 Dec 2026 14:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FBF606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31D;
+	Tue, 15 Dec 2026 14:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA77606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2bMa8BfC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H0ZijAfLr7nRyu90s5s7ZpOEqA6kZ6Lnu2Nb/++/d6Y34oKABA5a5RS2h1mYh6t+7QBw0Q67gJrLMlOrP6q5ZY75s3bNbu5rOBdxH0RouHrENxf0dMERDuLpuGOlDuani0Fs1i3I4OlHLvKX6vBj4KCMTimnWzlGa2I+vDH3zH9V0hF5umFJqi7cJs/3/OWnO89i2Vbsxc5zEpNXpeDKtDC3Gg7Z9Tv9tKmLykPyPsSHD14bB96csnPGXneNRjqTofmNw2mMezDq/TGz4s0j9PIN2diVYKUVA3w6x6INJgoSAYXIHd7kvJe/sF+U/9Ad9EBxy3Slcsrucs7FnR9zUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
- b=CfEIfEUxRilOxEavVIrA0gRPvwDEHU7KTmM+nt0wxyCbUCwuKL6/Hy3DTUFGDTmh/ICam1Kx878v6gYU+508xZ8wL5JLuU5iCgmKhKOVC/oi2UPALMZgvhGGP7FdfJt7fpTiYPopGF1Waqq9w9Aggct4DmWmWoqMR0CFsmfgUfeYIhl3px/+vchS6N8DlSXFb/kdJdgzMDzJc0xBCaLk2qv9wruZNn7MPBn8f1cvZOQ3bTpMvV+1byvTA0yeZwSEhPFO0mdgr8qCUJl6a+1CG21Ppiuju7hOe9gqBinzddJ8+JXYOQk+DEoLH/xejgL3WJTDQmkiQPJzaI5cB/VOFQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aB/WZXG2S5yIva9u46+i9XwekMN5axFDGPI5t+Enyvw=;
- b=2bMa8BfC3R7Qxu1rEqTamaDzqBWnkYAyHJxw0aTHAVy9eRApPhDkUmVQF76xHfkdobf4fH/zHtPr0fwTKYjQFRANGV7BQjY81RfSvDWZstQPd7c4drGeATqpr/OsNJC/sWUh/Lp+uM/mSc+/tvqCNwKS+kTMXydmAxsuM1RRw8o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH0PR12MB999087.namprd12.prod.outlook.com (2603:10b6:510:38f::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 14:55:24 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 14:55:24 +0000
-Message-ID: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
-Date: Tue, 15 Dec 2026 15:55:16 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215142008.23424-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215142008.23424-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0263.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::10) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=e2PV7S2T;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=K1fcwgSf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 5FFFE1F7F7;
+	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797346579; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=e2PV7S2Tlbf/8g7J75JunIjaio5QBsjcmV+1KUgRkQwYcQETR62HnQ6G0+/QqWAKccIHuc
+	Ni5M4dJz2nG7Hi52tYTKEM/zYivi+aTnuljMGft5Fu19IUeDuZBSFBNADFrm1dm4oZgO++
+	lFkT67R078C+0DeEzPRN3w4ekxBg4E0=
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797346578; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2ybR/tYPBApeAVhnrByP/uLyvMT09WYtn1J0E6eR8Qg=;
+	b=K1fcwgSfhGbvBzTwQ4I14hXutWYgrH2b4c+pEg56WuBJNgnUB4yOd3NfneX5wiOBOPOlwE
+	gHo1lVYbpGkjOqm4NH6pFi/S44PPLiZnm/sAa/nToDQITyC29OVctmShreCebN2qmjSaNO
+	Ld54Wz31SjKyFVbOVUkMlkD2BpFYXeA=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20AD213408;
+	Tue, 15 Dec 2026 14:56:18 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id mJ24AhJVIWsqegAAD6G6ig
+	(envelope-from <neelx@suse.com>); Tue, 15 Dec 2026 14:56:18 +0000
+From: Daniel Vacek <neelx@suse.com>
+To: gregkh@linuxfoundation.org,
+	Chris Mason <clm@fb.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Sterba <dsterba@suse.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Omar Sandoval <osandov@fb.com>
+Cc: PeterNaulls@eaton.com,
+	neelx@suse.com,
+	stable@vger.kernel.org,
+	wqu@suse.com,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+Date: Tue, 15 Dec 2026 15:56:11 +0100
+Message-ID: <20261215145612.1295861-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121513-creative-circus-9015@gregkh>
+References: <2026121513-creative-circus-9015@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,327 +104,160 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB999087:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|11063799006|5023799004|6133799003|261009223027099003|13003099007|18002099003|22082099003|261102130727099003|56012099006|261022075727099003|261026140227099003|261028144727099003|261102123227099003|261026121527099003|261022115727099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|261022113327099003|261026130827099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	3FSAQiKugBgbF4gup/tfRw14oGXLRPeQIm4LyS1vmGHKZTf+AtS3iPY010NmO+TnQlZe7xEFEypZ3q3aQj7V9wSIRQmjcBJoGlIXhXo0MBdeKoF68kxBNeNpx2uwf/tYPQcIwGtt/JDPdBMJ8O/1p3PRdngBq3OLfE0MV6twubYD/7VluNPKfqrXs+EinKAvhi4YW/j1wwl34Bl0JZCENF/mCZ6Tje/947bhtb8dBaIpOdkfXUz3whkzujFw92AmDLcNn11gcUDcIyaquAuA7ZdCsPpSd5Xyo3q7uwcFjOVQN8sGGjlSc04/4d/7ICN5eenfclv4UJjAT/TgdM0V7OSbBU2tRw3Lj/o2dv4pZ4dDukoVtRUk+CgHhuv6oUvLjosH2AlLbmRwYeaomU5OrBHWFqjqkNTx+F2eBTj4/bIiFHtWO6U5N5bLQigMVhrArqwSkmz1sKYhEefoKdkV9SWbigXGiNpQjH4vd8XcqQFZQYc1F7nbL9vQXFtW4ChWDeGFzStrdKW6ia4kUYxJ05OfqjfzMqyFmDCHGQvnBGzqsSk2/HbLFRgB9BIOY0Dnakl767k33JUNp6mY25b3sggvksrC8ARFeKwSf5flGSM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(13003099007)(18002099003)(22082099003)(261102130727099003)(56012099006)(261022075727099003)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(261022113327099003)(261026130827099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TCtnUEdpZldFM0ZHS2g1bFpzcHgrUDFEakRJaWkrQ0hYZEhuVFBOUXdNVnBI?=
- =?utf-8?B?c0tGRU8xTFM1MzkwN2d3V0NFanZqNVNYK0s2ay83S1JveGtSTkgvc0o3QTdJ?=
- =?utf-8?B?RFpCc2piUG9hWFNtUFQxQnBzaWNuLzhtdVFLM3dlaTlTUlQyc1RVUE5pTlNk?=
- =?utf-8?B?d1JVZEpodlBOa29oWEtXL1FCUHZlU2QzWkh5L0hGSWJ6Z3R6NG0xTHFwQ1hV?=
- =?utf-8?B?RG8wMThtYitxM1JLQXZ2UG1wOHg4bGVGOEZvd0FFM2Z1VkZuTi8xTk9BdzRn?=
- =?utf-8?B?eENVeUs0MzlMeXc4ZVQ2MzRUWEJ0TjlVSlZ1TUNEZEV0WTJJdjAyQkRxL0NT?=
- =?utf-8?B?ZEFKUENMc0hrTzJmd2xTOW5hMGg1M1J5Y1p4dUxmVkVpNFBVTXpRYk5ITkVq?=
- =?utf-8?B?dWFrSUFQZzNBbW1Ma2IzRHVHSjZVZFJqblFQZXNwb0syZzdibnlzcUc3Y1cy?=
- =?utf-8?B?Tms5ZituUlNUTWpZeGNVSld1eTlHZXFoczhueS9md2FMUG1BclNjU0JWN0Jm?=
- =?utf-8?B?M0c0czlqeTFGY0dNUUpVclRacDFKczhjSjhweHJCZERpeEVtcjV0TmIwZTRo?=
- =?utf-8?B?ZjYraVNWcDhZRXgzbTQxNGJIb1FtVmNnamtURnNOZm5mTERHbzZxUTB2TWRn?=
- =?utf-8?B?b0w4SHdnbHlucS9QT3lSZFBnRE5wVzNEV1paOURqc0pHbFZvRHRCUzJyRHpP?=
- =?utf-8?B?YUJSTFhwRFhIendpc08rTXNxdnpXSk1vTmdMWllpN2xPVjlFdFJjbkw5YnE4?=
- =?utf-8?B?U2hDcEo1eGUzVVowRWpSc2FPSXJLOTlKM2ZYSUs3enpWeVBBVmlJN2NOZ3By?=
- =?utf-8?B?ajNmN3pWUlZNVmd5SjdTM0VMTi9jb3ZUY3Z2UmczK25Vb1Z6MVJ4bW9UelFh?=
- =?utf-8?B?Mk9UUm1PbjM1WDB1TzM0cndScDNZcndDb3dwQ2hpRXhDcmt0UWEzdjhOeGRw?=
- =?utf-8?B?ZElaUEtLYVBETEZHOFZOY1lWd2JmbkV3ektkRVc5cm80WlArMWdsSS9BNDRW?=
- =?utf-8?B?bnh4amRkSUJWb09FVC82dVVEb29aVjJXSkNCb0RQelUwS2NXcG5ZS1JrWnc4?=
- =?utf-8?B?Mi9EbUp2eGpUdE9uNHJyUlRNeU9lalVHeURCdDN2bGZhWVczQjhEUW5qZGF6?=
- =?utf-8?B?UUc4R2ViSmZrOFdmMWJjMlErRTVyMXZpRC9Od2w1Z0h6OHNaUEExOXZQR2Ny?=
- =?utf-8?B?TDlDSE5vMzB3SEFSUXF2STlaOG9LNXhxYWFGNHFtUE9zR2ljL1J4eWNzaVR3?=
- =?utf-8?B?SUxPQS9ibjFFQXllRDZQdG0wRU9YOVdZZ1BteEozcTFpMlVYSVVwQzMvU2VG?=
- =?utf-8?B?TUVUSmhFZWJlTUNpSnFEU0IyK1BjYklrQkhrR0dWenRWQWtQSURzb0tNNk5v?=
- =?utf-8?B?ejFmWURKZ2lwbkNrL203OVprcnVYcndvODRDTVRRMnlzNUp5YytQNkZ0Uis4?=
- =?utf-8?B?ZTVQOE83clRRSU1QMXBHVEVZMUgvQWpvb1JSbkxMWUN1eS83aGUzd0RjUHRr?=
- =?utf-8?B?NEU5WUlCZDBlQnJrTFcxdXNtVFB5NjlCc1NIN2dpWGZzeU01dmlleEo5NGI4?=
- =?utf-8?B?b2t5QnU1OTZIUXF2eXBZWitCcnlPOFdwa0lHUEt5SFc4UnRraUt6SWF6WUly?=
- =?utf-8?B?S0FUSnIwdEdzL082YkdxVkxZNFVKZWp6V3FDMFJZcHlYd0Vhbko5cFJqMjVv?=
- =?utf-8?B?azJFQ0RCcnJUbjBMVmhsVW5MMlpYd3JaRXUzbTFjZjlTc1ZSQ0ttUFpFdnlM?=
- =?utf-8?B?RDBWK3B2cDYwYlNZN1QrQjJXSGVLUjJac1FBVGJyazAyT29KUzF2VWw2UTZv?=
- =?utf-8?B?TzU3Vkdhb2pMU0tGb0x4UmdENWhrQUxuV05qU2RXWk04YlV6ZCtxNnh4U2Nw?=
- =?utf-8?B?U3lVSzhVU3NKTGczV1IwWHU0OGJ3UEN6THhrNHUvU1c3RVhBV1hoSU1hNm1u?=
- =?utf-8?B?SVRVS3p5N0NmeWg2U3BseEJEUWQ5RW02b2J3NXZYQWRMUTQyTmdWUkp3VlNq?=
- =?utf-8?B?S0RmZThPeWl6NHN5RDVkL0ZPUXBvM1FMdWUxeGJHZktFQlViZFdpSFF1VkV2?=
- =?utf-8?B?Z2RZcVBybWJFUHAyWkdLMExTYzEwNm5UaFpPQThjTTBUUjJ1Vml1K3oxb09O?=
- =?utf-8?B?ek5OVDhtN0RXSkU3V3FLRmRCOHdjM1BnQVQ4blVWd1NpMTVrM2htRHpBODha?=
- =?utf-8?B?NXVlcXhpSWJvOUE2bWloU0RGeXE3Z1djVzFIZmZ5OTFpQVBoUzQ4UHpwYnlH?=
- =?utf-8?B?MzBvK3NTcjBQbk5rRUd4M1ZEUG9ZMzErcHA0OEFwejM2Q3NGVlROaGhMMUhr?=
- =?utf-8?Q?3dI9GIADJcVjhxF1aE?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01a1c9be-3876-4bda-8538-08df5abb7282
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:55:24.1724
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3LoGw7yiCLSwdZXXXxKPgRoNM+JHyyS/FpFh4rvAiayCZkZguFdfUwnd2P3JCUpZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999087
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	URIBL_BLOCKED(0.00)[suse.com:email,eaton.com:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email,eaton.com:email];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Level: 
 
-On 12/15/26 15:20, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
-> know whether its caller is going to write to them. udmabuf does, and so does
-> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
-> file is open for writing, and iommufd does not check the write seals.
-> 
-> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
-> new shared writable mapping apply: the call fails with EACCES if the file is
-> not open for writing, and with EPERM if it is sealed against writing.
+Peter reported [1] that running multiple RR tasks doing sync() on fully
+preemptible kernel may starve other/normal sync() tasks due to
+fs_info::trans_lock turned into rt_mutex.
 
-I think we should just always assume that the pinned memory will be written.
+This is caused by RR tasks contending over the mutex with priority over
+other tasks, which in turn lack progress and they are no longer able to
+remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
 
-At least currently I can't see any use case for read-only pinning.
+The offenders start looping in wait_for_commit() expecting the completed
+transactions to get off the trans_list but since they're bouncing the
+trans_lock the tasks with other/normal priority which are about to delist
+such transactions never get a chance to do so due to lower priority.
 
-Regards,
-Christian.
+A simple reproducer can be found in the mentioned email thread [1].
 
-> Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
-> before the folios are pinned. After that, memfd_add_seals() sees the pins.
-> 
-> Both users now refuse a file that is open read-only. iommufd still accepts
-> one for a mapping that is only readable.
-> 
-> memfd_luo_preserve_folios() does not call memfd_pin_folios(). It takes its
-> own references to hand the contents to the next kernel, and nothing writes
-> to the file through them.
-> 
-> Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
-> In that thread Jason Gunthorpe asked for the check to be in
-> memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
-> 
-> The udmabuf part was found with the AI coding assistant Claude. Claude was
-> also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> v2:
-> - memfd_pin_flags_t, a __bitwise type for the flag (David)
-> - the comment on MEMFD_PIN_WRITE says "may be written to" (David)
-> - the checks are in memfd_pin_writable(); the pinning code is unchanged,
->   renamed to __memfd_pin_folios(), and memfd_pin_folios() wraps it. The
->   kernel-doc moves down to the wrapper (David)
-> - the commit message says why memfd_luo needs no change (David)
-> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
-> 
-> Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
-> selftests. With the selftests as they are, the results are the same with and
-> without the patch: udmabuf passes tests 1 to 5 and then stops in the hugetlb
-> test, and iommufd passes 236 tests, including all that map a file, and fails
-> 5 (area_auto_iova in four variants and reserved_overflow).
-> 
-> I also have tests, which I can send to the maintainers privately. A read-only
-> file is refused with EACCES by udmabuf and, for a writable mapping, by
-> iommufd; iommufd still maps it readable. iommufd refuses a file with
-> F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM for a writable mapping and maps
-> it readable, and F_SEAL_WRITE fails with EBUSY while a writable mapping pins
-> the file. All pass with the patch; without it, the read-only cases fail.
-> 
-> The check runs when the folios are pinned. From reading the code, an
-> IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
-> read-only file, and the error comes when a domain is attached. If you prefer
-> the error in the ioctl, iommufd needs a check of its own as well.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different patch there.
-> 
->  drivers/dma-buf/udmabuf.c     |  3 +-
->  drivers/iommu/iommufd/pages.c |  6 ++-
->  include/linux/mm.h            |  8 ++-
->  mm/gup.c                      | 98 ++++++++++++++++++++++++-----------
->  4 files changed, 83 insertions(+), 32 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-> index 0189374..b77ad3c 100644
-> --- a/drivers/dma-buf/udmabuf.c
-> +++ b/drivers/dma-buf/udmabuf.c
-> @@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
-> 
->         pgcnt = size >> PAGE_SHIFT;
->         end = start + (pgcnt << PAGE_SHIFT) - 1;
-> -       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
-> +       nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
-> +                                    MEMFD_PIN_WRITE);
->         if (nr_folios <= 0)
->                 return nr_folios ? nr_folios : -EINVAL;
-> 
-> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-> index 7187a3f..dff0f04 100644
-> --- a/drivers/iommu/iommufd/pages.c
-> +++ b/drivers/iommu/iommufd/pages.c
-> @@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->         struct page **upages = user->upages;
->         unsigned long end = start + (npages << PAGE_SHIFT) - 1;
->         long nfolios = user->ufolios_len / sizeof(*user->ufolios);
-> +       memfd_pin_flags_t flags = 0;
-> +
-> +       if (user->gup_flags & FOLL_WRITE)
-> +               flags |= MEMFD_PIN_WRITE;
-> 
->         /*
->          * todo: memfd_pin_folios should return the last pinned offset so
-> @@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->          * if upages == NULL.
->          */
->         nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
-> -                                  nfolios, &offset);
-> +                                  nfolios, &offset, flags);
->         if (nfolios <= 0)
->                 return nfolios;
-> 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index f5c9519..c719aa3 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
-> @@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->                     struct page **pages, unsigned int gup_flags);
->  long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
->                     struct page **pages, unsigned int gup_flags);
-> +
-> +typedef unsigned int __bitwise memfd_pin_flags_t;
-> +
-> +/* The pinned folios may be written to. */
-> +#define MEMFD_PIN_WRITE                ((__force memfd_pin_flags_t)(1 << 0))
-> +
->  long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->                       struct folio **folios, unsigned int max_folios,
-> -                     pgoff_t *offset);
-> +                     pgoff_t *offset, memfd_pin_flags_t flags);
->  bool file_is_memfd_compatible(struct file *file);
->  int folio_add_pins(struct folio *folio, unsigned int pins);
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..1b98aa9 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,35 +3598,9 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
-> 
-> -/**
-> - * memfd_pin_folios() - pin folios associated with a memfd
-> - * @memfd:      the memfd whose folios are to be pinned
-> - * @start:      the first memfd offset
-> - * @end:        the last memfd offset (inclusive)
-> - * @folios:     array that receives pointers to the folios pinned
-> - * @max_folios: maximum number of entries in @folios
-> - * @offset:     the offset into the first folio
-> - *
-> - * Attempt to pin folios associated with a memfd in the contiguous range
-> - * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-> - * the folios can either be found in the page cache or need to be allocated
-> - * if necessary. Once the folios are located, they are all pinned via
-> - * FOLL_PIN and @offset is populatedwith the offset into the first folio.
-> - * And, eventually, these pinned folios must be released either using
-> - * unpin_folios() or unpin_folio().
-> - *
-> - * It must be noted that the folios may be pinned for an indefinite amount
-> - * of time. And, in most cases, the duration of time they may stay pinned
-> - * would be controlled by the userspace. This behavior is effectively the
-> - * same as using FOLL_LONGTERM with other GUP APIs.
-> - *
-> - * Returns number of folios pinned, which could be less than @max_folios
-> - * as it depends on the folio sizes that cover the range [start, end].
-> - * If no folios were pinned, it returns -errno.
-> - */
-> -long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> -                     struct folio **folios, unsigned int max_folios,
-> -                     pgoff_t *offset)
-> +static long __memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> +                              struct folio **folios, unsigned int max_folios,
-> +                              pgoff_t *offset)
->  {
->         unsigned int flags, nr_folios, nr_found;
->         unsigned int i, pgshift = PAGE_SHIFT;
-> @@ -3753,6 +3727,72 @@ err:
-> 
->         return ret;
->  }
-> +
-> +/*
-> + * Checks what a new shared writable mapping of @memfd would check. On success,
-> + * i_mmap_writable is raised, so F_SEAL_WRITE cannot be added until the caller
-> + * lowers it with mapping_unmap_writable(). Once the folios are pinned,
-> + * memfd_add_seals() waits for the pins instead.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +       int seals = memfd_get_seals(memfd);
-> +
-> +       if (!(memfd->f_mode & FMODE_WRITE))
-> +               return -EACCES;
-> +       if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +               return -EPERM;
-> +       return mapping_map_writable(memfd->f_mapping);
-> +}
-> +
-> +/**
-> + * memfd_pin_folios() - pin folios associated with a memfd
-> + * @memfd:      the memfd whose folios are to be pinned
-> + * @start:      the first memfd offset
-> + * @end:        the last memfd offset (inclusive)
-> + * @folios:     array that receives pointers to the folios pinned
-> + * @max_folios: maximum number of entries in @folios
-> + * @offset:     the offset into the first folio
-> + * @flags:      MEMFD_PIN_WRITE if the folios may be written to, or 0
-> + *
-> + * Attempt to pin folios associated with a memfd in the contiguous range
-> + * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
-> + * the folios can either be found in the page cache or need to be allocated
-> + * if necessary. Once the folios are located, they are all pinned via
-> + * FOLL_PIN and @offset is populatedwith the offset into the first folio.
-> + * And, eventually, these pinned folios must be released either using
-> + * unpin_folios() or unpin_folio().
-> + *
-> + * It must be noted that the folios may be pinned for an indefinite amount
-> + * of time. And, in most cases, the duration of time they may stay pinned
-> + * would be controlled by the userspace. This behavior is effectively the
-> + * same as using FOLL_LONGTERM with other GUP APIs.
-> + *
-> + * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
-> + * @memfd must be open for writing (-EACCES) and must not be sealed against
-> + * writing (-EPERM).
-> + *
-> + * Returns number of folios pinned, which could be less than @max_folios
-> + * as it depends on the folio sizes that cover the range [start, end].
-> + * If no folios were pinned, it returns -errno.
-> + */
-> +long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
-> +                     struct folio **folios, unsigned int max_folios,
-> +                     pgoff_t *offset, memfd_pin_flags_t flags)
-> +{
-> +       long ret;
-> +
-> +       if (!(flags & MEMFD_PIN_WRITE))
-> +               return __memfd_pin_folios(memfd, start, end, folios, max_folios,
-> +                                         offset);
-> +
-> +       ret = memfd_pin_writable(memfd);
-> +       if (ret)
-> +               return ret;
-> +       ret = __memfd_pin_folios(memfd, start, end, folios, max_folios, offset);
-> +       mapping_unmap_writable(memfd->f_mapping);
-> +       return ret;
-> +}
->  EXPORT_SYMBOL_GPL(memfd_pin_folios);
-> 
->  /**
-> --
-> 2.56.1
-> 
+The situation can be resolved by boosting the priority of the starved
+tasks or dropping priority of the offenders. Thought this fix prevents
+the situation from happening in the first place. We simply delist the
+transactions before changing them to completed state. That breaks the
+loop condition.
+
+[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
+
+Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
+Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
+CC: stable@vger.kernel.org # 5.15+
+Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Daniel Vacek <neelx@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+(cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
+Signed-off-by: Daniel Vacek <neelx@suse.com>
+---
+cherry-pick: A simple prototype change:
+
+--	btrfs_cleanup_one_transaction(trans->transaction);
++-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+-+	btrfs_cleanup_one_transaction(cur_trans);
+++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
+
+---
+ fs/btrfs/disk-io.c     | 18 +++++++-----------
+ fs/btrfs/transaction.c | 15 +++++----------
+ 2 files changed, 12 insertions(+), 21 deletions(-)
+
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index c6b43e61460f..b5781ff4c813 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
+ 			   trans->transid, dirty_bytes);
+ 		btrfs_cleanup_one_transaction(trans, fs_info);
+ 
+-		if (trans == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&trans->list);
+-
+ 		btrfs_put_transaction(trans);
+ 		trace_btrfs_transaction_commit(fs_info);
+ 	}
+@@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans,
+ 				     EXTENT_DIRTY);
+ 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+ 
+-	cur_trans->state =TRANS_STATE_COMPLETED;
++	spin_lock(&fs_info->trans_lock);
++	if (cur_trans == fs_info->running_transaction)
++		fs_info->running_transaction = NULL;
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
++
++	cur_trans->state = TRANS_STATE_COMPLETED;
+ 	wake_up(&cur_trans->commit_wait);
+ }
+ 
+@@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
+ 		}
+ 		btrfs_cleanup_one_transaction(t, fs_info);
+ 
+-		spin_lock(&fs_info->trans_lock);
+-		if (t == fs_info->running_transaction)
+-			fs_info->running_transaction = NULL;
+-		list_del_init(&t->list);
+-		spin_unlock(&fs_info->trans_lock);
+-
+ 		btrfs_put_transaction(t);
+ 		trace_btrfs_transaction_commit(fs_info);
+ 		spin_lock(&fs_info->trans_lock);
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index ea0382b1a8b3..c430f70799f6 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
+ 
+ 	spin_unlock(&fs_info->trans_lock);
+ 
+-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+-
+-	spin_lock(&fs_info->trans_lock);
+-	if (cur_trans == fs_info->running_transaction)
+-		fs_info->running_transaction = NULL;
+-	spin_unlock(&fs_info->trans_lock);
++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
+ 
+ 	if (trans->type & __TRANS_FREEZABLE)
+ 		sb_end_intwrite(fs_info->sb);
+@@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 		btrfs_clear_space_info_full(fs_info);
+ 
+ 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
++
++	spin_lock(&fs_info->trans_lock);
++	list_del_init(&cur_trans->list);
++	spin_unlock(&fs_info->trans_lock);
+ 	/*
+ 	 * We needn't acquire the lock here because there is no other task
+ 	 * which can change it.
+@@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
+ 	wake_up(&cur_trans->commit_wait);
+ 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
+ 
+-	spin_lock(&fs_info->trans_lock);
+-	list_del_init(&cur_trans->list);
+-	spin_unlock(&fs_info->trans_lock);
+-
+ 	btrfs_put_transaction(cur_trans);
+ 	btrfs_put_transaction(cur_trans);
+ 
+-- 
+2.53.0
 
