@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354346;
-	b=toBjUETKBuqS7tMc07hsAHBP1ZcNREtkrn4MeL26SxGJy+V6jRIEVS2yIMw8zWSL1pHB
-	 Ie8+9/LCXqfFtbDE9PVFgGfno4vgQx65tUec2ErXN/r9lG/ME24ayYS0/VpBNlwXI456S
-	 PdYXK1XXczKx+iRNhysajdbAc+UPwTgD08EGZ0/TUo+6yBq314B4KS4sQvo54Tzi8dvS/
-	 Go9q1hkT9dcckRYDKtvRYPogpKFPvfDZaC6ed1RcNzmfPqhVRSjjooFdDNkuPOqu4nUaW
-	 rqpv5K+0FI5x1mys6VhEVdPrLbV7PWas5tteqq4cEBMb3sn9iDer5HyTSIQZIzYB2xA==
+	t=1797354369;
+	b=HdiwBnW1MrbjJ4mjk+XF5nYu5ytFcFnWZUiBqZPrGccDHe+8uKOGvSCdXpw/0EGFj1t/
+	 Oc0x4PFA0yVIjuQh5ZNapBv5zuqn2yiplLFv6NSXZK9g/ZCsNSqkIOKDHj0MJExJpvPfx
+	 0kOqWNUbg7xteI/FO0zqkQxhAM1/lP28q0TRyjHXwAQ39udF8+64EvLiCSAMeawK5Rbvp
+	 +HBBj+7ghpJMbyHPAu6XrJ7hKw8Q2l6n3kD4xRXS12XYj0lqhARgjDIStQauWVEDA8au0
+	 Nqr6jH7tQN7uPvoJzgWb6KRhuusbmjkZFO5OppdHrc8IT8cNceloCSAFWDIrxbbsfiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354346;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
-	b=PTVbQydY0fIW/vksW1oGXSvahDOxgZfrTUD9PzMLBjQmXcXDnQqPcdaWR59B01D4T5dC
-	 tJzcYSwDtD3m3usKfmnMNN9Jk4YN+W+RH26LjobkfNBeWAF1q5n7Hx7gqGBiPmDgwnXKM
-	 jF2zXO5KLVaWim++Vj8d/PAsxk7wD1JD35gMP2WjMC+0E4xdHDoBZ+MGVY2/DEssoVgyU
-	 kalpNsFUZgS9RBGIejdJChC6SpX3RaBIGrGWgW3np9LnMTM47uk0kUBbeHSjSBWBmKVW7
-	 TFNn4w24iwnuF3ll4Wr5LyEOz0sOJ14dO/NWDaICXYh5uyToC22InyFInA2usZ3WaQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354369;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Tsd8zGUPY6S9v8dUx8KAXTQoBEsmi/8JmUDDMZ9OEQg=;
+	b=1luEq59083QZWokhvEoCRQAVYrjRXbOxC+v83rIydmcCGu8Y/R/oWU9V4HF0OQaKT3o3
+	 zpJWBArO6PQ1HEapBnAO3SgNAMC/Z0LmAuEBLoxt8B7btpforIDv1tAQ0JJYKvZUCxYch
+	 XoDJy+4HjQfC4h5C5FlRVvAoBldE3WT3rxDfm4e10w75govNWXgXaZEFpfKOXKR117tYm
+	 bZTuaTwrDyNocB2/jUjZ0C6OZM3iTZ8Ug7zA+XGALQUaQihmHGOoYixGxtzdrV+KqnqVm
+	 0RZc+R/dCmEG/JSEGfppXtArjK0FN9yjt9VCXDk/GUvJ8KH6HLA24lVX7QNcoeXji9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jIws0n8d;
+	arc=none smtp.remote-ip=91.218.175.168
+Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2BA606A31D;
-	Tue, 15 Dec 2026 17:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C701606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C701606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0F31F00936;
-	Tue, 15 Dec 2026 17:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354346;
-	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kCbBceTGWFBwijMfcFVNPskvQWYaeksMJ8EsYuw50dZh5w1yfvXn2XWUpuk8FmfT2
-	 jMyywbZzMzRyCd/IX/2vnpM2pg+rlu7yLCjwCcTGFxnP6TWP0xeZO+RA4+5/hIgRI2
-	 M4+v5gl/9qhqfHmRohtno/7AlPmnRrTPc9bK4GrnPKOAAvCqQ3dSmuqQXNsjukZHuv
-	 xuNypaOPhrV7w0ewkjHrLuNvx+wkAneF3H9yq3W0uM362oo5QuO8pOVcRF5qewKDXs
-	 oUAc9whrV2Idy8DtJm+t+RkaJB45jEysofq1vbzhgBEzKXa2+vKbFT2YgOVHC4TfyS
-	 dexQmhgjVOmqg==
-Message-ID: <047bbdc2-aee9-47cf-baf2-ef96df9fb949@kernel.org>
-Date: Tue, 15 Dec 2026 17:05:41 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jIws0n8d
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Fw4othCy+2ZdLqce5COb1INME5tSNcUutiCwdvuwmdg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797354365; v=1; x=1797959165;
+ b=jIws0n8dLuUspkzq14IlSOAC8q6J4FCnwwofZ3+Qx0R4TAep3n0dCofmciqwe7hp8TjbiA0u
+ zDSxjDpbX7iBRKRh/V+C9Ob6z14Qn3JYWz8iGsS4+xJg/mrYBrUIjBm3S0QZGOag20E86/fU6gD
+ Wsysm9vIKhvUJngciYIjnvyQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d4e1c6e74d7e7db7;
+	Tue, 15 Dec 2026 17:05:55 +0000
+X-Mizu-Trace-ID: d4e1c6e74d7e7db7
+X-Migadu-Flow: FLOW_OUT
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: gregkh@linuxfoundation.org
+Cc: arighi@nvidia.com,
+	maghasi@disroot.org,
+	stable@vger.kernel.org,
+	tj@kernel.org,
+	jserv@ccns.ncku.edu.tw,
+	chia7712@gmail.com,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH 6.18.y] sched_ext: Fix unbounded format string reads in the bstr kfuncs
+Date: Wed, 16 Dec 2026 01:05:46 +0800
+Message-ID: <20261215170547.27327-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026121534-clubbing-fritter-62c4@gregkh>
+References: <2026121534-clubbing-fritter-62c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,120 +71,197 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 2/6] bpf: Allow dereference of BTF_KIND_LOC_PARAM
- address
-To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
- bpf@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>,
- Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
-References: <20261214213350.856157-1-jolsa@kernel.org>
- <20261214213350.856157-3-jolsa@kernel.org>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261214213350.856157-3-jolsa@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 9:33 PM, Jiri Olsa wrote:
-> The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
-> a parameter whose value is an address. Many inlined calls instead
-> take the value of a global or static variable, so the parameter
-> has to be read from the memory at the variable's address.
-> 
-> Allow the BTF_LOC_PARAM_DEREF flag for the address location to
-> describe that, so pahole can emit such parameters instead of leaving
-> them without a location.
-> 
-> As with the register dereference, the size is the size of the value
-> stored at the address, so it does not determine the number of value
-> words. The address is stored in one or two words regardless of size.
-> 
-> The section name is allowed for the dereferenced address as well.
-> 
-> The 7.4 kernel rejects the dereferenced address as invalid, so BTF
-> generated by newer pahole that emits it fails to load there. Allow it
-> in 7.4 as well, so it stays compatible with such BTF.
-> 
-> Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+From: Andrea Righi <arighi@nvidia.com>
 
-Acked-by: Alan Maguire <almagui@kernel.org>
+commit b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70 upstream.
 
-thanks for fixing this!> ---
->  Documentation/bpf/btf.rst      | 5 +++++
->  include/uapi/linux/btf.h       | 4 ++++
->  kernel/bpf/btf.c               | 8 ++++++++
->  tools/include/uapi/linux/btf.h | 4 ++++
->  4 files changed, 21 insertions(+)
-> 
-> diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
-> index c3b8edfc9a8d..43857f525e00 100644
-> --- a/Documentation/bpf/btf.rst
-> +++ b/Documentation/bpf/btf.rst
-> @@ -598,6 +598,11 @@ The ``flags`` field describes how to interpret ``values``:
->      address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
->      ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
->      of the loaded ``.data`` section.
-> +  * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_DEREF``
-> +    dereferences the address described above; the parameter is the value
-> +    stored at that address, for example the value of a global variable. In
-> +    this case ``size`` is the size of that value and the address is stored in
-> +    one or two value words.
->    * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
->      words it describes a multi-register parameter.
->    * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
-> diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
-> index 54399b43466e..2fba9a3b35a3 100644
-> --- a/include/uapi/linux/btf.h
-> +++ b/include/uapi/linux/btf.h
-> @@ -237,6 +237,10 @@ struct btf_loc_param {
->   *   respect to the runtime base address of that section instead. That's the
->   *   case for relocatable objects like kernel modules, where sections are
->   *   loaded separately and there's no base address for the whole object.
-> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-> + *   the address above, the parameter is the value stored at that address.
-> + *   The size describes the represented parameter, while the address has
-> + *   the width of the value words.
->   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
->   *   with vlen 2 it is a multi-register parameter.  Register numbers are
->   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
-> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-> index 4a4ee0296084..5cf222a7d485 100644
-> --- a/kernel/bpf/btf.c
-> +++ b/kernel/bpf/btf.c
-> @@ -4874,6 +4874,14 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
->  		if (vlen != (size > sizeof(__u32) ? 2 : 1))
->  			goto invalid_vlen;
->  		break;
-> +	case BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_DEREF:
-> +		/*
-> +		 * The size is the size of the value stored at the address,
-> +		 * so it does not determine the vlen of the address.
-> +		 */
-> +		if (vlen > 2)
-> +			goto invalid_vlen;
-> +		break;
->  	case BTF_LOC_PARAM_REG:
->  		/* Reg or reg/reg pair */
->  		if (vlen > 2)
-> diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
-> index 54399b43466e..2fba9a3b35a3 100644
-> --- a/tools/include/uapi/linux/btf.h
-> +++ b/tools/include/uapi/linux/btf.h
-> @@ -237,6 +237,10 @@ struct btf_loc_param {
->   *   respect to the runtime base address of that section instead. That's the
->   *   case for relocatable objects like kernel modules, where sections are
->   *   loaded separately and there's no base address for the whole object.
-> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
-> + *   the address above, the parameter is the value stored at that address.
-> + *   The size describes the represented parameter, while the address has
-> + *   the width of the value words.
->   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
->   *   with vlen 2 it is a multi-register parameter.  Register numbers are
->   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
+UINT_MAX length, but the verifier only checks that a single byte is
+readable. An unterminated format makes strnchr() scan past the end of
+the BPF object (overflowing the int parsing index past INT_MAX bytes),
+and a format in writable .data can change between bpf_bprintf_prepare()
+and bstr_printf(), which then interprets unvalidated arguments.
+
+Fix this by snapshotting the format into a private kernel buffer with a
+bounded, fault-safe read and using only the snapshot for both steps.
+Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
+rejected with -E2BIG. The buffer lives next to the existing output
+buffers in scx_exit_info and scx_bstr_buf, which already have a single
+user at any time, and nested scx_bpf_dump_bstr() calls from tracing
+programs on the dumping CPU are ignored so they can't replace the
+snapshot of the outer call.
+
+The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
+object, which is fine since loading struct_ops requires CAP_PERFMON.
+The kfunc prototypes are unchanged, so existing and newly built BPF
+schedulers keep working on both old and fixed kernels.
+
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Reported-by: Masoud Aghasi <maghasi@disroot.org>
+Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ chengyang: 6.18 formats exit messages in scx_exit_bstr_buf, so snapshot
+  the format only in struct scx_bstr_buf ]
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+---
+ kernel/sched/ext.c          | 64 +++++++++++++++++++++++++++++--------
+ kernel/sched/ext_internal.h |  1 +
+ 2 files changed, 51 insertions(+), 14 deletions(-)
+
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 793a4e0e509a..f430f77454d4 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -126,6 +126,7 @@ static struct scx_dsp_ctx __percpu *scx_dsp_ctx;
+ /* string formatting from BPF */
+ struct scx_bstr_buf {
+ 	u64			data[MAX_BPRINTF_VARARGS];
++	char			fmt[SCX_BSTR_FMT_LEN];
+ 	char			line[SCX_EXIT_MSG_LEN];
+ };
+ 
+@@ -136,6 +137,7 @@ static struct scx_bstr_buf scx_exit_bstr_buf;
+ struct scx_dump_data {
+ 	s32			cpu;
+ 	bool			first;
++	bool			busy;
+ 	s32			cursor;
+ 	struct seq_buf		*s;
+ 	const char		*prefix;
+@@ -6517,13 +6519,35 @@ __bpf_kfunc void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it)
+ 
+ __bpf_kfunc_end_defs();
+ 
+-static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+-			 size_t line_size, char *fmt, unsigned long long *data,
+-			 u32 data__sz)
++/*
++ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
++ * @dst to prepare and format the string.
++ */
++static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
++{
++	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
++
++	if (ret < 0)
++		return ret;
++	/* @size means truncated or NUL in the last byte, reject both */
++	if (ret == size)
++		return -E2BIG;
++	return 0;
++}
++
++static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
++			 char *line_buf, size_t line_size, const char *fmt,
++			 unsigned long long *data, u32 data__sz)
+ {
+ 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
+ 	s32 ret;
+ 
++	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
++	if (ret < 0) {
++		scx_error(sch, "failed to read format string (%d)", ret);
++		return ret;
++	}
++
+ 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
+ 	    (data__sz && !data)) {
+ 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
+@@ -6536,18 +6560,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+ 		return ret;
+ 	}
+ 
+-	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
+-				  &bprintf_data);
++	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
++				  data__sz / 8, &bprintf_data);
+ 	if (ret < 0) {
+ 		scx_error(sch, "format preparation failed (%d)", ret);
+ 		return ret;
+ 	}
+ 
+-	ret = bstr_printf(line_buf, line_size, fmt,
+-			  bprintf_data.bin_args);
++	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
+ 	bpf_bprintf_cleanup(&bprintf_data);
+ 	if (ret < 0) {
+-		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
++		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
+ 		return ret;
+ 	}
+ 
+@@ -6557,8 +6580,8 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
+ static s32 bstr_format(struct scx_sched *sch, struct scx_bstr_buf *buf,
+ 		       char *fmt, unsigned long long *data, u32 data__sz)
+ {
+-	return __bstr_format(sch, buf->data, buf->line, sizeof(buf->line),
+-			     fmt, data, data__sz);
++	return __bstr_format(sch, buf->data, buf->fmt, buf->line,
++			     sizeof(buf->line), fmt, data, data__sz);
+ }
+ 
+ __bpf_kfunc_start_defs();
+@@ -6641,20 +6664,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 		return;
+ 	}
+ 
++	/*
++	 * A tracing program can call this on the dumping CPU in the middle of
++	 * another invocation. Ignore nested calls, they would clobber the shared
++	 * buffers of the outer one.
++	 */
++	if (READ_ONCE(dd->busy))
++		return;
++	WRITE_ONCE(dd->busy, true);
++	barrier();
++
+ 	/* append the formatted string to the line buf */
+-	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
++	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
+ 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
+ 	if (ret < 0) {
+ 		dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
+-			  dd->prefix, fmt, data, data__sz, ret);
+-		return;
++			  dd->prefix, buf->fmt, data, data__sz, ret);
++		goto out;
+ 	}
+ 
+ 	dd->cursor += ret;
+ 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
+ 
+ 	if (!dd->cursor)
+-		return;
++		goto out;
+ 
+ 	/*
+ 	 * If the line buf overflowed or ends in a newline, flush it into the
+@@ -6666,6 +6699,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 	 */
+ 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
+ 		ops_dump_flush();
++out:
++	barrier();
++	WRITE_ONCE(dd->busy, false);
+ }
+ 
+ /**
+diff --git a/kernel/sched/ext_internal.h b/kernel/sched/ext_internal.h
+index ed25c130b999..5cbf1edcd682 100644
+--- a/kernel/sched/ext_internal.h
++++ b/kernel/sched/ext_internal.h
+@@ -14,6 +14,7 @@ enum scx_consts {
+ 
+ 	SCX_EXIT_BT_LEN			= 64,
+ 	SCX_EXIT_MSG_LEN		= 1024,
++	SCX_BSTR_FMT_LEN		= 1024,
+ 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
+ 
+ 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
+-- 
+2.56.0
 
