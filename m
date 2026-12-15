@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.128
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.85
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797360663;
-	b=1fjxN1DWgyjemKn5LgD5rk7eXM37SBWVgEZJT1I66y0dx8+5t6EPT01zkM4xiWHHpn0Q
-	 /IbCcns3Dx+jghOGplIsNZya++lorcXfa/SEwv4W9M1mMXEQvDlCEcwaQ8nVZSa22crKP
-	 E4lDrlC1RqwqOExd+Ijsc5GTVCeX1WAmxVKV9h9W7YGf3ut3W/rrfIzsqPDybsnwqO5+K
-	 gVewlY8r9dMVnx0+R88P5lwXsEiGjZRAw0zceMgt9Udu9UvjzJ6FK7DlUu+SZWy5S7lTg
-	 3kn84Jj6nKytw7jT28fIIH0mULYzAJUWc5iL8Tx2v3KjUXJW8dTcH0xW/Mdfa3Pf2vQ==
+	t=1797360661;
+	b=Ri+8CByE6e21p2Bq27RCChYdxnMuWsFYcO2gk12FS0JvIXVY5qIUuP/zgWGPPX98h281
+	 uY8dr2y9HmkoViZpbMFDdHSj2rD6k7a+K2e/x/0EoznHcIUDtvzMNzGz4KcPB6oKLOvcV
+	 fkXUrFF0sWCCF4b0An8teTY1E8F3V0QmjSwCglkfFuInfa38nOZyMezIlqAIDFfuF9TOe
+	 N/sYiAzLKTVb7JTVt/4uDU8CXOFaO0wbB1SE+MYJcIf6zAwl1Tf14B3ifE0TgutgHycgm
+	 bclzMeoAM3zzgtv7/Hg0I9h4R/7yY4h9BAE//JWIGQW/4M6916ziyHZU+36fLZONrIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360661;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Wrpp7zjOdx4dR7Rz+/FZ10dwP3KuJaXEXWSOiOEqRFc=;
-	b=o0luiVNVHZl6yhWiLxyRNOgbz3qdD90IERU8qPSBOcceRn8q3Nq5thR1T+HrsyY3ccgQ
-	 wJ8BPb7mTxbQtBUaLhr0yEcQ9o2BZEt7J8F4ZUspvpnD7hltruM3Uf/LfGHEksUkgOiKq
-	 BTGP9he3yyAVJ2Qjz2SXef0KvLpPFPyCyOxuZEvoWIvifSI5AxVJSBAmfR7NmdP0pUJ6y
-	 bnLCMy1CtimJ/Ir3f9HfILBPBMCWBDOWZedHp8nl0dKXC9IzmfCSbld+WfZdZ4ue3EI+j
-	 1VFacklmwFHwu6Ti3XqBMu5+L4ROOH95F5BoFH/E1/Vsy/BtjWW0/SSScihWa5i+n8Q==
+	bh=+M+X2ag4R3VX0/cnqH4LHfatOduBtMFIKfMxAZznXas=;
+	b=RI4OEo4QFCWhpEGZvVx5Q//IOB2+kUIpvPu2vA5KNRqWwS1Zh9ZPFW145QxF8mdUC43L
+	 X+nN6Y/YQfiZuhKMnNzi7wLIv4mJF8UIthLrXw/To0LNEOAIiWi41oyJ2vwFVid9QuhzL
+	 FQCLpgGEFI6KdqFGZ35V0VY2iFxorKJUecbuqV5ALScADdWCRLSz1DVsD2dxygCfRd3mB
+	 qagpHThjdwbYzF13G+dk297q9poaExQ6LP6QeHxVixfp4yx3gC7W4JpYzJeqiIuDBiOts
+	 Q6m2whIY5ltk76sotTjs1czr1Dru2QAgzyftWKM6Up1xaVsGzi7YWlMfLDCr+zFbhEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=21sw.us;
 	spf=pass smtp.mailfrom=21sw.us;
-	dkim=pass header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=CUo+Gmbu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.128
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020128.outbound.protection.outlook.com [52.101.46.128])
+	dkim=pass header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=ZMqP5TK5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.85
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020085.outbound.protection.outlook.com [52.101.46.85])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3568A606A338;
-	Tue, 15 Dec 2026 18:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3568A606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BF7606A31D;
+	Tue, 15 Dec 2026 18:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39BF7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=21sw.us
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=21sw.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=CUo+Gmbu
+	dkim=pass (2048-bit key, unprotected) header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=ZMqP5TK5
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a9v36OtFH+YOamPvN/bn/vum+XJ3wuN8KB+3lYkCEJnsF/pARYetaEkG36QpcPaVO6cvtYUx+bit6a/zQKDY+8nCIunstQ7HLgBPXI3tHMtwn+0CjVnHss3d2AGQddJB39vskZNIirCOnR0+B9EoZCY0EUa18H2DSDJw/fFmo1Q0o1q8J2+a9NWapjZMGlbvDLTZNwBoh6cBcbDlcy02Zmzp1CuKQB3L+EOSuhd3/z/IowkUpCdmIiqwtflRux3rVG+n52vmuxYVzv3mb4Fw9ktBH/HUY4P+5xJB6mO/2ut3i6LVWHx6Wn7eJ3boJ1J98XPX2kz72ghxX4veR8J6Nw==
+ b=YrTlNGiGECM5USyGq/WIle6YKv7PLlfvvjyx6Ag1uFhxPNYp5KcC39+JMmOaJSX8+Xax8TlQqvO4vm0jBEc1BGyJ5xkShetQMVVUIyI274lDCL1+x9w03ZPrEkx5qe3wM1Dfkw7c1SNMuNofV9fO/sCyQGaIk4y7uVAunb30o3q8yYZCtnPxRHaYMvqB/pIHcCyCFVL0wXCbkEBJJxT8WEAhSUatkOSVDo6i5hXQ6SNZzHsT8y39sqQ/LoeyR75BbXMmHDYW4moLx/00++ooTfUGhs28TjQm2R2xqQmT0JbXajDzTj24nVmIJ5q1fk5ggN+mbHdzSO3hZkMrRjV9Yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Wrpp7zjOdx4dR7Rz+/FZ10dwP3KuJaXEXWSOiOEqRFc=;
- b=H/87VsBBMQgImYBFEW6eLAwXTiIiIY3lEOpjF6R5tJce7VEW2yo6qdRY16mkpZbGquGyiX1vZx8IEoe3iw6vcUgjAwaG+8rxDdMJOmAJZpwyibbD/mNBBEVkp2camsNvZzrxK3ZLOlGppi33lA9Sfpv939jy+TC1F6T+HHO3u9SxHSPCMq9p/Biw4hiXpdHvYon3bAgCHenHwOTKNZmbma2kQxx6h+Bsmn3/wLyAY2M/hc2nrw2sYm/Zqbe/c3gKZ+PW0DYV8Dc5QwPl3x09y44n7geSa0uy0r311TJXtzp1WOPNce/jGrjJxLQEGaEePI1Rx8xegy9iQzYxa1qpTQ==
+ bh=+M+X2ag4R3VX0/cnqH4LHfatOduBtMFIKfMxAZznXas=;
+ b=nWJGxPFDNtCqxBtkLV00C+0BnKIrw3dtLVHy9kmZXhl3tls1Q5WRdFTjIuZ20mfdTaX71u626B1JjtutkYkVdJQYMty5B+KJXUulY/x4DM9rAX5X008bRGek7C9OUXp/T+WWgAxdAJPkKqteQ3iCl8vpRYQO3rF0r9NxOBWeEKhwBCmcpEwUld9ekSyofuPkS0ggsR39wgtgkGDbd15J0uBUJGFdat6O+bR2uDeRNhKZKH797XcCGf0MMrS+0oz9O2C41cuD7R7NiW+RrmMfhofixQ72p6Kz2xxJNay/x7GlKOQKRjqNplV0uJcyqd7GOvqYgA6MPYX7PFFdGto3SQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=21sw.us; dmarc=pass action=none header.from=21sw.us; dkim=pass
  header.d=21sw.us; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=21sw.us; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Wrpp7zjOdx4dR7Rz+/FZ10dwP3KuJaXEXWSOiOEqRFc=;
- b=CUo+Gmbu/32nDGvn04mtnsZPB7RbN77BDhh7Z1+bgr4xpsCPeQCxLSBev1vxLyxwmatLE8hGrYDDL0izdBhbdJFwVpgSq0urnv/hoynAIcSFGPWzU97YIPxq+Dl+vYnmjRcrh+37VRNhDK/QpA0bhYasLtoTIODijWGxXA3/WKQpOe0XsvGNETjodG8FPZ0KXlX2rNC3kRoordxfS6tOZ6sjNifJZp62QIBmtG0ER5Ap1/5/uzxnXcrIYj3/ddVW/kGHl0Z0I4o0TpGNBThA2pqtJ28P1TQmgjWR0IxsM70jrWTU5L/F+0HSLwsmtE19FBUFVR/R2VbLLjGeCn+1AA==
+ bh=+M+X2ag4R3VX0/cnqH4LHfatOduBtMFIKfMxAZznXas=;
+ b=ZMqP5TK5hfoPw2apLNPN0z4IsZYsPpD+a2cDTpD8k8Ovp4JAg3CoIvLqhUb7yoyryrHlpdS3pxs6seI4sVkxTTRS7UfSCWtQanO/F8VKBkl6LoSLXn9+47sBfhf333uGPQzaw3eyBab6ykwVcdf5XkrIL/L7L6Jlw6TXUmrXb+MG+BzebMFvCUMRiwpKWx1DGhBs0YtZJnycWpUv3JHEDcsqCmjPUR7Dzi3czoESziT74Zw3TuM1BRlrqEpP+FdTeJMMFlg+U5m2E1+Mg6APELJGdSGhKYCgvB8rYKZBPawmfHt7Mt+T91SA9KNWf0fYESQ74mu53qGtsznWk4mVEA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=21sw.us;
 Received: from SA1PR22MB4335.namprd22.prod.outlook.com (2603:10b6:806:386::16)
  by IA2PR22MB5612.namprd22.prod.outlook.com (2603:10b6:208:4b8::5) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 18:51:01 +0000
+ 2026 18:50:54 +0000
 Received: from SA1PR22MB4335.namprd22.prod.outlook.com
  ([fe80::6342:9aa2:333e:ce13]) by SA1PR22MB4335.namprd22.prod.outlook.com
  ([fe80::6342:9aa2:333e:ce13%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 18:51:00 +0000
+ 18:50:54 +0000
 From: John Day <jday@21sw.us>
 To: stable@vger.kernel.org
 Cc: majortomtosourcecontrol@gmail.com,
@@ -82,12 +82,10 @@ Cc: majortomtosourcecontrol@gmail.com,
 	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
 	Sasha Levin <sashal@kernel.org>,
 	Julian Sun <sunjunchao@bytedance.com>
-Subject: [PATCH 6.12.y v2 2/2] fs: avoid repeated scans in evict_inodes()
-Date: Tue, 15 Dec 2026 10:50:49 -0800
-Message-ID: <20261215185050.4064372-3-jday@21sw.us>
+Subject: [PATCH 6.12.y v2 0/2] fs: avoid repeated scans in evict_inodes()
+Date: Tue, 15 Dec 2026 10:50:47 -0800
+Message-ID: <20261215185050.4064372-1-jday@21sw.us>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215185050.4064372-1-jday@21sw.us>
-References: <20261215185050.4064372-1-jday@21sw.us>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: DSZP220CA0019.NAMP220.PROD.OUTLOOK.COM
@@ -104,166 +102,86 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA1PR22MB4335:EE_|IA2PR22MB5612:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63ebf2da-714a-4dee-b817-08df5adc5b25
+X-MS-Office365-Filtering-Correlation-Id: 734bda0f-32c4-4c9e-853d-08df5adc5918
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|19092799006|1800799024|56012099006|6133799003|3023799007|261009223027099003|22082099003|80162021|18002099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261022075727099003|10067099003|261021121427099003;
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|19092799006|1800799024|56012099006|261009223027099003|80162021|18002099003|261102123227099003|261026121527099003|261021123027099003|10067099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	GfnQKfX3wNo6dRyBqHetkHpr+nS5yxbJrEy52Ym3omlskMIsN4XyDhzD8l1kZ+XRQQSZ5SgC0lYEH9AEasGRGf+YaRP/0hm0xM+PRNaUffxR5OYy4OlAwYeENMvJnitP6leLS5Fr9tElXr9lAS9ompnAeJWZ3mMHU7/2gFffCRDEbY29keKtIIf6fHA9/9CY2advclbLecueLwoJ8XeokMd1dLegdiHekfBmoeOo6kbUwKkufoNTzi0fT48QtFe3LXsbCscuYwxEs64IiwyWiGTleGSiBWJO4mrI5PUaAfvoDwS6UX22OB4odtggGKu2CbUPt/h3FqN8kbQo2ZBqy9WB+HdOwKhMcuJur8RfH1purroigX4OI6Y684obPO18ze2OvKR/vAjEk9sW7u56EehLDUZNx5bpzwy8GVI/qRbMlD4m9dib9UmdH0NY3T84NjUb+OyC2+WiDUjpM8cCCiIX+bNtosujB+Uza3lcN9BXsP0YHGrq2TZ4lxVGLCKRgj9VHJITROleH3p15Q+JF2QYcchxbcfmABgi4PZQZHuH9JJ1Ew75oVMG5Te7ph/wu9vtgyP6+zs3+QOZhPRmktB5bRVB3fz0+keJhV0zvVZxqAEfE4IB1jcz3oCwFgrfAGx5FjrviDNGqdfyMQHgWKiXT6h0pzoO7PgTEvwOVnc=
+	xRLoGkZhkQR0U17hfIOH8hFOR20Bjr44mjyPBc/zm1ySOrISISC3ZN+J4fI9PSPXxaq87g1qq2C79nKG7isCuea5ZhcqFjTUweNKoWuEaBLXXctbT3+PFnLrQONqhepWhhU4AhMEtPg7pU+21E7Ys6YEdLfj9qY0Vjmz9iNs0tLM79EoiDvz5HkrAMc4/zCRGeWPa8480OmCDkiLrWCgxyEJ14eFcGnRWCtmZFLDs1X4wVBdlT8iWeOJcgGsu1M0UfX3JYsOaYMfepvNoPoKOim3GlXkmPdSlL/z3EUmbwvZEaiWSuhb6EhUaBA363asAqSQWEdgTOXJ8qxQZ74NtZycCfi2F9zfevgUq1tAI6CqWa5XQ5H9iXG894vc6PobUxWMhy+dPYDm2v1g5iwOgXD/7E0xWBpAhBQX/XenZL89Ec3PP/CQXDe8ni2/uMC/eR9RSanblTOGjX1Qkbl8QVVXVv0sbTOoGnSXfz8epJ6W2nM/CMDsjQw9Yd0AZiwdulV4EqupBV19zg9AotTpujiHjqbCObZiDIDUmYCI4NBNeTGvKEN3yHsaZlG3NBOhHehfAh575n5lrHfqGYcQKed7sHLm1rkaZK9uiKnMoS5tAY5Cx1DZLMg51ExZ3dA5gka8QgWgOFCVc+BRn8fr2lR7rZhyHiJ1du8rz6w4NTk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR22MB4335.namprd22.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(19092799006)(1800799024)(56012099006)(6133799003)(3023799007)(261009223027099003)(22082099003)(80162021)(18002099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022075727099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR22MB4335.namprd22.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(19092799006)(1800799024)(56012099006)(261009223027099003)(80162021)(18002099003)(261102123227099003)(261026121527099003)(261021123027099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?qHVnB1EqiZ9M5EINBjqXDYgQiZ03G57SLmOOSbg0DoujuY1+c6romNfCs08l?=
- =?us-ascii?Q?VO22/r81+KH3uOd7NWZH6mlcln6EJWmusLtp6YzfNgYxI0dMJfFQyX3IFhNO?=
- =?us-ascii?Q?zGpkrJHCd+ds4ygXz73+qjP2N8tbwNJ/pcO9SZ8CfSbbEyyzyFwKUVOkm+oB?=
- =?us-ascii?Q?C0vloFxdMZQCbITxaKHNTBPwmilJFXSGqzl4vy8TQ3Rr/LeMD0oNNtVmsH0r?=
- =?us-ascii?Q?1hxaM3BU19l+UO37zlbx1m2IgKpI7KCKGW2FnW6670vgnBD6wJ3aLRhpNbCY?=
- =?us-ascii?Q?wryJkCmQXLNsAzQIvRaANVFi82AMUssbfD5UyKyhJPV2XguAFXCgvOSITKvC?=
- =?us-ascii?Q?gjx5vOksis6/RuhHwGWtaUkj7nzV5C0z5kwdyqEEjfOPMGtiCyh6Ta+GBMaI?=
- =?us-ascii?Q?VPGp8FxiFe1hZZNEqh6lf944bf0BNI9O1CMH+rnDlpFsiNKbQWo6GgmqeMsr?=
- =?us-ascii?Q?IDVsxtY01FyuylzCfvCKCYIOeV/Ed/wEjUsCfmY1ycF3GBJ6HVSfK4KZYp3p?=
- =?us-ascii?Q?f6ndd3IEHJX1OkzAvuomlti2POA3n68IvYYSUKf2ZMz+8uIJuB3XnISEAU+v?=
- =?us-ascii?Q?Yv+q9UgZ9Bkc4CVZSxExXd82n/4Ujja62Lx6nexYN5dMDv4AvMG3GsdDCTYb?=
- =?us-ascii?Q?Pafn1/+vJMGyTuAMcym8KvhePTs1Bk2ihYmAjyA/5SRuO7icUkvGQP2bYu9l?=
- =?us-ascii?Q?xwBf9W64PKV9nAajiyEMGh0e5oDWvFYOVU9dTTkcYcpUtIdA70B+YRRrNdmZ?=
- =?us-ascii?Q?qJeumQY4DTKzYFDGnmxcyEy2BMlZ0V7MRmSOK2QB8t6akkIMk2Gu33dhzMbn?=
- =?us-ascii?Q?bMdA6TgIaEoaFa2AHv1TGYwLcpMPpOUTRzVmOCXF9+QlfTgB+Uf/3eFIztFR?=
- =?us-ascii?Q?57r757WHcZ/MrdWU1apcD8DJAGmsUQtM80CaEKCo6aCuf15tI/QEx45/o/5E?=
- =?us-ascii?Q?IAJmOcsAejfTZNOqc2sWfkcxltuu8AIRlcQCHQecy7F4gkV3cIguZc+7AaAZ?=
- =?us-ascii?Q?aXLES2+JRdF9q/LS73pklJY/1zNUuSRewmK24RuiVy8/FT/zs7V09IYWPiE6?=
- =?us-ascii?Q?BTZkxxIITYvhuRCsuVNNPMM+tc8mW3mrfacO8Rd9SXxFYfSNE2OmtPkSQ6L7?=
- =?us-ascii?Q?neGM9sKsrP7JTqtWbWJSdBU8ETyotbWq0ybMrK0BsFfYF0iE9lk2zX4WORIX?=
- =?us-ascii?Q?2g8H5VLGDlxfNsUajfdIpZI5TPHaoC4Y+ixdIzMreDYgrhzIzTgnasY291pA?=
- =?us-ascii?Q?Ag1yK644mDxBVHsrnfE6YIREAjIQ9ccC8DPC0nItvr/ua8T8YVIPxF5xdvLg?=
- =?us-ascii?Q?apHsACsRBAhZuMS3uDdNqtwJGwMov0N6dQqjNd1tMaO+YbN7gatOE3qe6jfW?=
- =?us-ascii?Q?mzzXae0hmra2jfzJPzM9j090MEV/hzJi9CW54ILpKbmYCQVfmqM1jpcMyIdS?=
- =?us-ascii?Q?OpeyNi1KuIHmmZ2WdRqNB5jdNfjP59kmL9FCNg8izG2SHk3hV7Yg8eFS3B4N?=
- =?us-ascii?Q?1EbVJy9cWWZ2TGoYNTa8F2HuGnPVYv5xkO8GAW2Shj1UwOX2JN0bEWRJgQlX?=
- =?us-ascii?Q?Bck0uwocG7HzUluP275A/tRYvPY/mMD5JVJxY5nYb8hlHMBBjqeyoPMpMd9Q?=
- =?us-ascii?Q?zYVUwiOvg6jCaf3DdXmUYmAdx49vREAgiZuU2D0BD1iwvPnlFAqyTsVm/5U0?=
- =?us-ascii?Q?gHToPe8KlEVpnD/Mug24q2Zu4TDl4M6GB+HLwf7IOZ2QSrV5?=
+	=?us-ascii?Q?vk5OZfzqcXGD4JfoAHl60P/+o3jGh8enQ07eNzZ2+H8dTHxDk7k8nlUL0c4m?=
+ =?us-ascii?Q?FU4MwTZp/BsCe3GgxmDaQVQsHUQio3MCxr3SVyRsWhMZyuH1VCaYx07v4HoM?=
+ =?us-ascii?Q?3TiG6m7KA1ZQV05VtvBIlavv22Q7cldd5lW49Igy2JsfTLqEQrplp8X/2bBB?=
+ =?us-ascii?Q?uwWrEg64I08LmFQwr4Kn8lInlUHlaDmbFfiR5JxR4vTyRYuWIbt0B8TOP92i?=
+ =?us-ascii?Q?yMmuEfA58PTepbgg+Xs4CGFvAZCsnoNv0vdV5x5OkK6KpRg34iQJjyTkHpK7?=
+ =?us-ascii?Q?vhnPIgdI2HmXj2sv7CwSFLNZEWf+HOH5xZGTf/KdRsSHwD17QPJjydoGbKKZ?=
+ =?us-ascii?Q?NPJ8xa27quxmqaXUXurgxSSa7KwbqUHACY9q9UN/moIKx2pBl+yX+kgLK3MM?=
+ =?us-ascii?Q?UB08hb5/jehe7dvy4H95OKte9rl8y62Zs3tBHk5z1xLLEeWd5jxVCbdYwdPI?=
+ =?us-ascii?Q?SVcWIeGYL8j3IP5zsbIvSeKPUh+qbn8Bm1P/CMtwKoY56/PhGeaYVxAOgDH3?=
+ =?us-ascii?Q?40wFkTYeL03wYpBkN7Jn9vd5zNNM+1NnW8EOdKx4Ik0eR6vvpaYDq0fncVNj?=
+ =?us-ascii?Q?SK0jof5IE+F8FmAUlk5vztNIFZ0ZxYb9aDrM/Ryd8xLUjAx2HHPbIBRLreiC?=
+ =?us-ascii?Q?J7vabXSYLjxFQVLItAak5htLdsXYX1hIaL9jubR76d5F4VdDE/gwbRCVvmTr?=
+ =?us-ascii?Q?an0V0r1rrosH9fqNZy8F/m7rw6NzgrJdfLA/U04yCSxZ2tQtG0AjtUo5s4DO?=
+ =?us-ascii?Q?VBLIUziHE6bP+JJii2EuPbIkEzDZd67J3YXugrN4DG6MnkQVk3U1na3ONqEj?=
+ =?us-ascii?Q?DSmiHNzmHikulB2kOZabs81Wklastjj0cJKspULgDw3DZfBkZg8jzO72erpa?=
+ =?us-ascii?Q?fxeMaG/iIxTlXouYayYBAuAzEnzgImadA5uTDNLJI34yxYMQJvvARiV4rsy/?=
+ =?us-ascii?Q?MlBP+hnz9WkdX8PB8W3bM3rVP4A9duLLbvlQi01r9CUIBSVoZHB8vvb6H6YF?=
+ =?us-ascii?Q?ZC3Kz9EPJt6yGiMI0MGdyrljYsRT1OCJDJA1OslFNgIq3CCUzYo8o6+U6Fve?=
+ =?us-ascii?Q?Jp+xKsFNKvSdK94Jpej85rEYdUElBb67p/Ehdbe2LXxFeg37WpXwOtGYOTrv?=
+ =?us-ascii?Q?ybGm2j3swrf/G1JubnA8K+xkwI28y5p5MKLKUyf1H6edKD9ehVbNmXXWnXa3?=
+ =?us-ascii?Q?FUq4tdoXRYeS+EVkajfB5RkIv/BXddCkio143ZMiWmjjeBRuMEOxGDaEgiaJ?=
+ =?us-ascii?Q?ShZ2t+5fx/TFTYb8cfLHYn3/t3BXb3TokMgS5CRdgUtp9V6nB8x8vygDqn6Y?=
+ =?us-ascii?Q?++6Vw9BlAigDl5iAScPGAg9ZzxbMcHQjfWPAcPGadLoGbGpTl+sqv/1d1VNO?=
+ =?us-ascii?Q?1DONmFBy9qP7wUjNH9JUgmbs4+w7shzqwXpPNvfB5MVzW4IA84P8xj3eIJXD?=
+ =?us-ascii?Q?l2DGlVv9gn5RR3oMHWijaG10Z+JlWVDxCBS/b4GIAUrqKP462PQ1/HkpRUTa?=
+ =?us-ascii?Q?IWDu/ZsjkUz0GMrImrmwjHAkfSvx0srdEETcx4AwhWWuDUs7xizfSF5LwDPd?=
+ =?us-ascii?Q?eqfGMa2xbkz14GBztnRYWniIlPyxtub70KynPWg89LXsFyQjTyQCb69lEKE5?=
+ =?us-ascii?Q?GUKyh3ZHmBOX2iJq/Ko0mC+NRH9XPXaxsQYnjHZOBwEln7Kv+95S+jLWJqox?=
+ =?us-ascii?Q?DpldBXwcc+cGpAGjiD82gvezsMLUvHI+Uv8GZfqAXFFrVVa/?=
 X-OriginatorOrg: 21sw.us
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63ebf2da-714a-4dee-b817-08df5adc5b25
+X-MS-Exchange-CrossTenant-Network-Message-Id: 734bda0f-32c4-4c9e-853d-08df5adc5918
 X-MS-Exchange-CrossTenant-AuthSource: SA1PR22MB4335.namprd22.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 18:50:58.0542
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 18:50:54.7051
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 5f4ac144-0fc5-4d2d-b796-d7cf051f555a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hHZ1ccEpJ+vbmI+Gs2UBfxxUZ0iGN8IK4iOx/6KfR3lPu8W0j4HBcyLJ0dnvfHlu
+X-MS-Exchange-CrossTenant-UserPrincipalName: Cte24Nz7b7lrMLWco3WkvzzM9FPRd8lnmMRJOqpVEm2xaownAwpiu9rgyMbY7j7P
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA2PR22MB5612
 
-From: Julian Sun <sunjunchao@bytedance.com>
-
-[ Upstream commit 7459c021874246c196f397686e100702f059b9e7 ]
-
-We observed hung tasks when users attempted to unmount a filesystem
-after its disk had been removed while still in use. During device
-removal, fs_bdev_mark_dead() calls evict_inodes() while holding s_umount.
-
-Each time evict_inodes() drops s_inode_list_lock to reschedule, it
-restarts the walk from the head of s_inodes. With many referenced inodes
-at the head of the list, these restarts repeatedly scan the same inodes
-without reclaiming them. This can keep s_umount held for a long time,
-blocking concurrent umount attempts and triggering hung-task reports.
-
-Keep the current inode, already marked I_FREEING, out of the disposal
-batch until s_inode_list_lock is reacquired. Resume the walk from this
-inode and dispose of it in a later batch or at the end of the walk.
-
-The zero-refcount and state checks under i_lock allow this walker to
-claim the inode by setting I_FREEING and removing it from the LRU.
-Other reclaimers skip the inode, leaving this walker responsible for
-eviction. Only evict() removes it from s_inodes, so keeping it out of
-the disposal batch ensures that it remains on the list while the lock
-is dropped. After reacquiring the lock, reading its current next pointer
-accounts for concurrent removal of following inodes.
-
-The existing inode lifetime rules prohibit acquiring a reference to an
-inode marked I_FREEING or I_WILL_FREE. __iget() requires its caller to
-hold i_lock and establish that taking a reference is valid. Inode lookup
-and igrab() check these flags under i_lock when acquiring a reference
-from zero. ihold() requires an existing reference, which would keep
-i_count nonzero and prevent this walker from claiming the inode. These
-rules already allow iput_final() and the inode shrinker to release
-i_lock after setting I_FREEING and before eviction completes.
-
-A temporary __iget() reference would also keep the inode on the list,
-but its release must preserve last-reference handling. Another user can
-acquire a reference, update lazy timestamps and drop its reference while
-the pin is held. If the pin becomes the last reference, dropping it with
-atomic_dec_and_test() and evicting directly bypasses iput()'s lazytime
-handling and can lose those timestamp updates.
-
-Releasing the pin with iput() preserves that handling, but does not
-guarantee eviction. fs_bdev_mark_dead() runs with SB_ACTIVE set, so iput()
-may retain the inode in cache, whereas evict_inodes() must evict eligible
-zero-reference inodes. The inode may also have been freed when iput()
-returns, so the walker cannot then use it to force eviction. Using
-I_FREEING preserves the existing eviction behavior without introducing
-an additional last-reference transition.
-
-The xfstests auto group passed on ext4 and XFS with known unrelated
-failures excluded. No new issues were observed, and the previously
-reproducible hung task no longer occurs with this patch.
-
-Fixes: ac05fbb40062 ("inode: don't softlockup when evicting inodes")
-Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
-Link: https://patch.msgid.link/20260915044912.3183440-1-sunjunchao@bytedance.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: John Day <jday@21sw.us>
----
 v2: Added "Signed-off-by"
-v1: https://lore.kernel.org/stable/20261215183406.4039478-3-jday@21sw.us/
+v1: https://lore.kernel.org/stable/20261215183406.4039478-1-jday@21sw.us/
 
-Notes:
-    Backport to 6.12.y of upstream commit 7459c0218742 (mainline since v7.3-rc5).
-    It fixes CVE-2026-98924.
-    The upstream commit applies without changes.
-    6.18.y: has it since v6.18.55.
-    Compile-tested on arm64. Not runtime-tested.
+This was previously attempted without the prerequisite backport,
+https://lore.kernel.org/stable/20260930152422.027976780@linuxfoundation.org/
 
- fs/inode.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Backport of upstream commit 7459c0218742 ("fs: avoid repeated scans in
+evict_inodes()") to 6.12.y (CVE-2026-98924). 6.18.y has it since v6.18.55.
 
-diff --git a/fs/inode.c b/fs/inode.c
-index 79f5f39a6ec2..2310ba055b52 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -786,7 +786,6 @@ void evict_inodes(struct super_block *sb)
- 	struct inode *inode;
- 	LIST_HEAD(dispose);
- 
--again:
- 	spin_lock(&sb->s_inode_list_lock);
- 	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
- 		if (atomic_read(&inode->i_count))
-@@ -805,19 +804,19 @@ void evict_inodes(struct super_block *sb)
- 		inode->i_state |= I_FREEING;
- 		inode_lru_list_del(inode);
- 		spin_unlock(&inode->i_lock);
--		list_add(&inode->i_lru, &dispose);
- 
- 		/*
--		 * We can have a ton of inodes to evict at unmount time given
--		 * enough memory, check to see if we need to go to sleep for a
--		 * bit so we don't livelock.
-+		 * Keep this inode out of dispose so it stays on s_inodes while
-+		 * the list lock is dropped. I_FREEING prevents new references
-+		 * and leaves eviction to us, so we can resume the walk from it.
- 		 */
- 		if (need_resched()) {
- 			spin_unlock(&sb->s_inode_list_lock);
- 			cond_resched();
- 			dispose_list(&dispose);
--			goto again;
-+			spin_lock(&sb->s_inode_list_lock);
- 		}
-+		list_add(&inode->i_lru, &dispose);
- 	}
- 	spin_unlock(&sb->s_inode_list_lock);
- 
+Patch 1 is a prerequisite that is upstream since v6.17-rc1. 6.12.y still
+walks sb->s_inodes with list_for_each_entry_safe(). With patch 2 the walk
+goes on after s_inode_list_lock has been dropped and retaken, and the next
+pointer that the _safe variant cached before the unlock can be stale by
+then. Upstream reads the next pointer after the lock is retaken; patch 1
+makes 6.12.y do the same.
+
+Both are the upstream commits without changes.
+
+Compile-tested on arm64. Not runtime-tested.
+
+Jan Kara (1):
+  vfs: Remove unnecessary list_for_each_entry_safe() from evict_inodes()
+
+Julian Sun (1):
+  fs: avoid repeated scans in evict_inodes()
+
+ fs/inode.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+
+base-commit: fa3ff5a9ce6f5ada4510bda0d8b891018a0be4b7
