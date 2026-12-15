@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797359505;
-	b=LM1bKgUU7Z/kcmYkMUl7xGXkG901VwLTE1ub4yiWY5htK1TkEXEB+KevOFrwBNzF1JLn
-	 pxvF0uzGSGl5Aubiw9xjhZkP4omU7AZJa6CPyAuzjl9uDIIMN/pG0hjwLLv16AhP+9XWk
-	 mrPuhm632heA96aZ+LJnyG+jOSHYF8M0l1xYcukbQUwx0TbXvs0/yhBFP4n4ONpXDqyf6
-	 1luDY0QB7TObjw+0CmmtsmYlxrFSCUe26PI3sMzUaxr9nrNG+KRbvliRIz2PyPqJOyaVf
-	 lzxcY2utSxju2mTKanGDpcxv0xJrPWzMzMK3hs0Lf0snSilN2lxzwpVHAH5cniyvM+w==
+	b=yOlHGfsdMSKn/MgRodQ3vutkuzhXClCPdhXBTMKhrz3Ync07g7MMnD9ahWYVWc3Dli7N
+	 gEl9LFVPsCqnN0Dsn4cbjIyYqcF5/nsz18RcTQ2JzVQsfVD+KbWQoTJoGZmCDjgnkACyv
+	 cDoEGsag/iflj4cyQlYrPTgcmew9b/y+EfBrq0mSlddLQDIYkWtB2AIZI80UJtsMjMUmh
+	 QIC5q99dOPqhWL7axE0rGUZR3I0UnyYqp82YBsoCXN9nX+EBMR9Y/dfwLGMcFyYVSwcO3
+	 v8o+43l/raKV3IuOkasXd7Y2/QJ8ZL1AaC0HlK8bOA36UBP04c7gSL4z8buT0GU/Oyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797359505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VSLw1LHrt8p/mtOjHKSAKwJToPo5oH693VnYMK0H6bI=;
-	b=NPssSs4RRuV1XJbI4zcxb57wE06rANTjCbHiQxlQ9sMeWZ02IAbnWxhRlZdkkdpr81za
-	 Fp5jZLBop4FK2liTKevjcdVfl3TQrnQRLG4XCmYN9kdxzpO0OfnT+4+AIAdSYUhbWt4uX
-	 4rDTHXmqVqG9+w5olzQ1yC5P6jCzhUnV73RcUCOYeUE7FhoCwa/K7wnnG8RZ4m0EUiAph
-	 YBtPeGtwT0RGuZq7ES50bAF0ukltW7Rvz+hiSGxqVWe6svMSExahG4eVIrStBaNlx6350
-	 GhH8xwSyajTtjcYUh0CiduUrWorrItQtN1DVzMzaO0tB6s+w/K7YNUygeN/+vI3K7ug==
+	bh=AMZxAFztCGSPuuCIpj62OXyU6Lrvs3iOKSX155AVZxk=;
+	b=YWH1Vk25yr75Xrq1mkiWZ0fR5OkY7pj96OFMLGJM1pTxwk/+Qpb/j+4StQS83pWsPnkW
+	 IQtG4015N01NOCyBvBOeM7ZmLJzw7rfCcbdibXW8Ehxliyb+vrw9JWE87wOEViVp/PvU3
+	 w940E/xOXB5fd/+FyJx69Gko4bCcJpdrV3JRNhn/GMsLtfep3qJPpOfuveU9hwQuLK1E9
+	 GAOm+NT0NVqDb2mxIxVX72VUxXjAb/raVqVQPsAPZfL9VBEUChzMeMdILqHAAYvyYZ6tX
+	 V4298UYykkxWMCU9VK5tvLMHY1F6wnaMeqeKeFswK9a01dlwpg64Lo9NR/NZOztxDxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekphXHXm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aic2N860;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40948606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD6C606A327
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:31:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekphXHXm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733E61F01564;
-	Tue, 15 Dec 2026 18:31:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aic2N860
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267081F00936;
+	Tue, 15 Dec 2026 18:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359504;
-	bh=VSLw1LHrt8p/mtOjHKSAKwJToPo5oH693VnYMK0H6bI=;
+	s=k20260515; t=1797359505;
+	bh=AMZxAFztCGSPuuCIpj62OXyU6Lrvs3iOKSX155AVZxk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ekphXHXmhMW3uqJGP4E0kRFHx6m94cqzQG48PReesXhqGinXg3nB+UJxvGH6QL65H
-	 VpMI8O4rSMxwEDqkpEtNgbxoP/myg2KbWc9XOjWXtxga29JL831d9xNrMFiCM7LFuM
-	 AaCT9k4fbe9lPQjIqaYamniGnGwouFQ2ciMgXMcB0553ugR0cqFJkoRUOu1mhpdcpM
-	 NahuldJ0Frz7HPfRq9H/hGMueCaK+QTKhJ+DAWwDxmOvsopjEVxWSkV19xr50KLy0L
-	 cST8ExIFiqcJ5UVrzPOx86JrpdPCjpctoTn5Zcm4mxh8titeDqYEBPdB14ZCeVqCD6
-	 bmTHwhBzwutTQ==
+	b=Aic2N860X/dZQrVy8e2VJoMwjuepyrVyCiGRBF1nTnUTjlMBxQl5ro948nWiaPACD
+	 iibc4pmDRSypBsDJpYsWc3Zxo3oxZaQOqP/vzmL7abrzutwWAJPJWp0y1vnuvpUb4Y
+	 h4KON9XUHRfkuZ+QWLaK7hhT7GnJDE0IgHe0GiS90aceV75aURiaKaWam2o12/P5F2
+	 dys8sxY4ex584EwlW27HvITLjWVoONUzSocz/liLSAvfBIUWpHVSAy5OIyY27nprD1
+	 Yu4BE4HPdP7pDXuOZdbVqoo/+Rt9CFY+3qftVQb2OK9oW8OabN0J7Dgu/q0FtZNjmo
+	 C4HPiEN+cWzZQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] can: gs_usb: gs_can_start_xmit(), gs_can_open(): clean up printouts in error path
-Date: Tue, 15 Dec 2026 13:31:42 -0500
-Message-ID: <20261215183134.1353224-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] can: gs_usb: gs_can_start_xmit(): don't leak uninitialized memory over USB
+Date: Tue, 15 Dec 2026 13:31:43 -0500
+Message-ID: <20261215183134.1353224-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121510-wound-bauble-bf85@gregkh>
+In-Reply-To: <20261215183134.1353224-1-sashal@kernel.org>
 References: <2026121510-wound-bauble-bf85@gregkh>
+ <20261215183134.1353224-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,57 +63,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 
-[ Upstream commit 1494ffe4cbe0f97af9c57a4cc37131c8efbe79fc ]
+[ Upstream commit 4dfaa1160683505334c7c1ea5959099679d7dc42 ]
 
-Remove unnecessary "out of memory" message from the error path of
-gs_can_start_xmit() and gs_can_open().
+The driver allocates the transmission buffer using kmalloc(), which means
+the memory remains uninitialized. Then various headers are filled and, but
+only the actual CAN frame data payload (of length cfd->len or cf->len) is
+copied into the buffer, leaving the remaining buffer uninitialized.
 
-Convert the printout in case of a failing usb_submit_urb() in
-gs_can_open() from numbers to human readable error codes.
+Fix this information leak, allocate the buffer with kzalloc().
 
-Link: https://lore.kernel.org/all/20230718-gs_usb-cleanups-v1-8-c3b9154ec605@pengutronix.de
+Closes: https://sashiko.dev/#/bug/linux-0a8c0e8a-c623-426a-8db3-f55111f6cd84
+Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+Cc: stable@vger.kernel.org
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Stable-dep-of: 4dfaa1160683 ("can: gs_usb: gs_can_start_xmit(): don't leak uninitialized memory over USB")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/can/usb/gs_usb.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 1f021366afab5..936eb00dc3a88 100644
+index 936eb00dc3a88..b28f772293955 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -823,10 +823,8 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff *skb,
+@@ -822,7 +822,7 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff *skb,
+ 	if (!urb)
  		goto nomem_urb;
  
- 	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
--	if (!hf) {
--		netdev_err(netdev, "No memory left for USB buffer\n");
-+	if (!hf)
+-	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
++	hf = kzalloc(dev->hf_size_tx, GFP_ATOMIC);
+ 	if (!hf)
  		goto nomem_hf;
--	}
  
- 	idx = txc->echo_id;
- 
-@@ -961,8 +959,6 @@ static int gs_can_open(struct net_device *netdev)
- 			buf = kmalloc(dev->parent->hf_size_rx,
- 				      GFP_KERNEL);
- 			if (!buf) {
--				netdev_err(netdev,
--					   "No memory left for USB buffer\n");
- 				rc = -ENOMEM;
- 				goto out_usb_free_urb;
- 			}
-@@ -984,7 +980,8 @@ static int gs_can_open(struct net_device *netdev)
- 					netif_device_detach(dev->netdev);
- 
- 				netdev_err(netdev,
--					   "usb_submit failed (err=%d)\n", rc);
-+					   "usb_submit_urb() failed, error %pe\n",
-+					   ERR_PTR(rc));
- 
- 				goto out_usb_unanchor_urb;
- 			}
 -- 
 2.53.0
 
