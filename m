@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358479;
-	b=F0wAqKfpuLq1Z4Wb0Ky686sy0WidDVHCOOYF79t6pziKoBWWOePD6rT1HTTpCe8RfGG7
-	 See26C7mKorN96WTODtoPKBivvKzfYhDWfXTfQqFM8/DJbX9ZE4vR2taesvwvw/YxeP/7
-	 WiuCubY3izjMQJI7MU1fJWUJM6ABzp+JTEi7vhjmm/oItQg87lKnuCxWhDcX7W7oiZP4y
-	 2l69AxVgrE0d8VfdKE1Y+8B+BA0hDwUPYNNJuLJBThgvb5vvM/dCfsEdh89TVFzaMV8j7
-	 kWgNvWo+ELLmYRXDkjrjlpoQxfUoENS3E9MoapSTxpUARM0bDbBkpeWz7GtBzDpOG0g==
+	t=1797358637;
+	b=p/aQDZyFmOs/ttnkEBBuPdMDCmlX0YiTSFu56qtMJ2Yf76EqNWSUZ++geHQXCg5yT35v
+	 Q/Y5VLRcz2HRNHzO5eJQH71phX9eix+TjD6kLLgHuRVnN4nmiuPFWcCWFfeG0K+WVByn6
+	 Pspo1doBH+EaH9XbW8P9lY3S031/VEijLxJrDifGND2ob8aGXCd0nM+9NwjqaB429vMzB
+	 xEIssy1Ctp2q5DEAt6I8eA9nuf1s+HBa939u5nWBDv77cIMQty9cgo49A7EwL/s7wQZTe
+	 Nf120Ny1xgkuw7jRtzIV8xNBDN7pWU4YfUToWR2UUJjF0wV85r0MGZD7Gki8FHllBdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358637;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WjlZyn/0COJQaUPpNGKvnAOTU399lisxSDMCeV0lOSs=;
-	b=fnogX29psW/6tQhjuqAupRKwmelGSKiBbFQW5tqHi7e5NUin5F+xEj4XaBsw/KM+2dTG
-	 orpBPwkAzuQnHuFD0ZGTqecDeid5s1APYslsGybZf0qCqPHVPCHCIVzTicpe//MQCwlRt
-	 2jaZlKEtOhjyc/GqWiyj/JIjju8oxtF4Ltw5/ZDIIAIsuZIjrZ6Q0be7M8nlx2ow6Ip+0
-	 AQviRREaNiV3vGecoYr4erOsU4xfQNz2XqRBjhWlBNF2MgyPSuvYCn15Jx4V3DeDMUvYc
-	 SCa6AaSGf+ewMGnzBbvmHVReA3QFHWrAvRKXdnLzmnQI+vVyODzYE8uyz5p5qMWyJgg==
+	bh=jkax1O7gbiMBz9neffJkjM/dw5XsaFTgvtmjNsjwFJ0=;
+	b=qJ2SlWkydG+4feSOHN+FhlAQ1dqgp9hTLaPC4fRfYoZV6pH5pq+QuNRxYQnCTkth4yBZ
+	 0xYji9UvUTDWsqXm87RDML2L7vdz1H95jGCeq+57MqGEUPaIg8IrjObWCH2QFospG9xLP
+	 hc92C849mqIpsYUzjWGuWNhfuee/A7LLkNCzbqW5KzP6ND1BE34qEDuTTRG9W2Q+tP1N3
+	 QbyosSwTRNnuJ74Tbi77w74weyxxHbXbiq2i0mxVtYhX3+XE1hUxLGtstrJAYtmfNuXcI
+	 CtVjzxFtel29I+5VQXn/jhe3ZLeFyIM8ARBN1ddxTPZL/e8HKT66iM8uCY58sda5VSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uTjB1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exYtci6R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8655C606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E87606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h3uTjB1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E26F11F00936;
-	Tue, 15 Dec 2026 18:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exYtci6R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17291F01566;
+	Tue, 15 Dec 2026 18:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358479;
-	bh=WjlZyn/0COJQaUPpNGKvnAOTU399lisxSDMCeV0lOSs=;
+	s=k20260515; t=1797358637;
+	bh=jkax1O7gbiMBz9neffJkjM/dw5XsaFTgvtmjNsjwFJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h3uTjB1dsvbHtzjuBNLR9eF0ObuoKSOeT7SlYP2ZJn18dtKimvyJt3hBEQRzPATX5
-	 EedRWCd/uV2bvpR/nKlbBSxABNfW0SqYDOZmtWGF5n10CokyG7rXEigCaAvD2O68gK
-	 +sL3eM/zDXzSrLwA5PPd6lWCBaGNukGQYxzaKkM5nIrDbRdKxLjaRKhLkflvpU9m7Y
-	 O3fLl4d5J6mpEzMFcZmNJKZB30gcPK80kJiti8/nSx7/l1qSBFunQIvG1Vmcw8pe1Z
-	 kVMj9LFi/VgtzIrn9o6s7ipgeXdbV80CRi3tewCkiAt6yHNpYWHrAj+Sg7xoOnP9IR
-	 f1VDxLs6fjkXA==
+	b=exYtci6R2tptpij73cvVP0eI+dmUSS9e+7PMyjL3xQboHiw6T41fVp5eIUIOkF9kq
+	 K4RxVyOn0sLSUenBNmMPagJ/u3FM0MrpydArq73pdJqAdDLtU+KS5Fc+5t7S4UQUhT
+	 NaSqlBdDWsfTZ1r3AoPRVy0lCz4sZar3ujHTcJZVql8jGxS/9Q7JpmRqpaJAq+WqYH
+	 dgAM8hoyvc4E2Hrpiw4U8TpJTqCHXu+Fy7+4pxNmrFrJ7oTjuZHl4kmfxfRRnqyGwZ
+	 wL9ojmy92dsMubsBWdP3/d+cnbAvfMltaAH+vaPJ9mJ6wjC0rRpRmhnTYUDlvy0VWA
+	 0VoWcvYXfsQDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Amaan Cheval <amaan.cheval@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] gve: do not verify the XDP configuration on program or pool removal
-Date: Tue, 15 Dec 2026 13:14:37 -0500
-Message-ID: <20261215181422.1311266-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] gve: do not verify the XDP configuration on program or pool removal
+Date: Tue, 15 Dec 2026 13:17:15 -0500
+Message-ID: <20261215181659.1329131-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121538-fantastic-secluding-0082@gregkh>
-References: <2026121538-fantastic-secluding-0082@gregkh>
+In-Reply-To: <2026121539-tutu-showman-4d4e@gregkh>
+References: <2026121539-tutu-showman-4d4e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -139,17 +139,17 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
 Link: https://patch.msgid.link/20261204062857.730993-2-amaan.cheval@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Adapted both validation calls to use verify_xdp_configuration(dev) without the extack argument. ]
+[ sashal: Changed gve_verify_xdp_configuration(dev, xdp->extack) calls to verify_xdp_configuration(dev). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/net/ethernet/google/gve/gve_main.c | 22 ++++++++++++++++------
  1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 892bed5000a29..defa5942200f0 100644
+index 97677e1a02ae2..06d138b78dfa2 100644
 --- a/drivers/net/ethernet/google/gve/gve_main.c
 +++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1833,17 +1833,27 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+@@ -1748,17 +1748,27 @@ static int gve_xdp(struct net_device *dev, struct netdev_bpf *xdp)
  	struct gve_priv *priv = netdev_priv(dev);
  	int err;
  
