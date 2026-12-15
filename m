@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343744;
-	b=2MAo79bBa47O7OuHG9Qtm3EO2jEza96B/kyQEPK3X4aYEdF8FRvcw8GSot/NezvXhPjE
-	 ePQnzGzSRsU1jAdjDiRyoNe7SER/Lhxe9CnJGITvgfOlhPGW6wSBSiyuVYHqVMYd9RO4k
-	 IdsBMYngKMMSPgVF/qwcsHfyt80+hepFYUz7nqfpNgvbJdH5g+mp5nGoVYcV+H9Bm5rSj
-	 LbOr5uZzQgvcpUvSBwh63n9QubF/a8KShP946hEBU7//jqH672NBBfpJ1GwfSO4Em2sEM
-	 UTE8YfGShB3EJo4zbu5wZ4C/h1HN7a+GctwjuRm25g73qLtuSvod+ri0sO7OJTxshNw==
+	t=1797343747;
+	b=UsTvrInT7owMSyP4KiJTIh+2vKkP5keli2xsFgKBw6X4VaDd5fXMj5Z8lRrjCn67FoJp
+	 rp5bZ1FhQU/h9faBmtcIPvv3FfaOqm9YVSuD3GgFAF9YIaL/9BYVZQdxdfE/phQ/rvaKz
+	 SM6nCxLA26VhlBRPPv3rNI6n65P+U97kXC7aOBKZuyfW2NPXRGp/nj2ONeCnoroX0jpES
+	 6onV37sSYpLgvTXuJxgGIDWERK1aM60yqeMqAWXgWQRLKAQHAHAePecB0O1nAx/lMKaVF
+	 aIzTcrLkcbsQN2Iz6EgP3w9pdY2d9eFRaly9/hnKeq92FG8zanq7bGIKdc8CHr/pdGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343747;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=csjcTFXH+kaTdjhaJYdojW6Hgsnw9N3+LKE15d9/220=;
-	b=Djp9641VVmR9GOCHOK3S7CMqJ3BmO+BDC1hxXTaK30BmdZHni7CpLW3PX/Pyjo8Gg0aq
-	 aucUzxNOmWF8MZpoZKw0x3nWUnWtknsB4uuukE6i7cqz6VMY9fCOjLSf1ioVAnMsJcNBs
-	 CfNUwjlDjJisbeZ4EhbYqXq2inaFiv+aY5y3t9vCHe7VJMYZuuZt44e8331+no7hlUVzj
-	 9FOynPd8W/PutypGW49ckGqxSxFNJdElye0TgwmXVBF0TiHCpAhkaivf1J2VyimYhGJfM
-	 zDzha3cNoDMGOCoZsLvA4CURixu0kYVZBCYaixKgAJd4JSUsATm0lXksdC5GPfkOSig==
+	bh=nnn3iQZP3hAyXzJiZ3yG/WxsSFMihFKvirrRRRcFfdk=;
+	b=3fqbwZll8YernBxsRZEc8EYv9nl6rgR5Y/R9188RQNIMvSrjlJbDtNE9Dgdp1Zi9Z/kT
+	 wl3AReuEmDhX2Xf8JmW01l9aPfnfSH7nf7OAW7Dig8L6mOecz4O0/BIFrJqovlNQE2bof
+	 ZJlPFmbS0uL4KB1gZ6nx8Far6YDfl9rS7smD/2AMMotauwin7PjIU1Dy2fSlmMkgqbkcv
+	 W9l22KZmAKXjN48wnGHOnmYPT+N3QeHs41K+UUmjLr3+EJwIynSMMJOo10BE8f4zBY3SC
+	 6HuRZPZWp5+hwxebQz5z6EeZb+kyYTReqG/VSlmamWkSAiNlDJgmsxhTlMtz4Pv+zCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NjnBRUc1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U9eZiA7b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56E5606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A678C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NjnBRUc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2581F01569;
-	Tue, 15 Dec 2026 14:09:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U9eZiA7b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF8F11F00936;
+	Tue, 15 Dec 2026 14:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343744;
-	bh=csjcTFXH+kaTdjhaJYdojW6Hgsnw9N3+LKE15d9/220=;
+	s=korg; t=1797343747;
+	bh=nnn3iQZP3hAyXzJiZ3yG/WxsSFMihFKvirrRRRcFfdk=;
 	h=Subject:To:Cc:From:Date;
-	b=NjnBRUc10OKPFpVNYOrrJz0gPnntwGe+YjAri2Roz8GM3MioihQDkcd85lAXPMffY
-	 qebn8VvQ9hypR89blSbYgy9ajNjGPAfZUndp7eN9U/j/FnwSG/RC4m0BQ8+MdEXCvk
-	 f/tBMPmwMa87WW42n8kJ+x8p3haA8L6RNwGoAEAU=
-Subject: FAILED: patch "[PATCH] gpio: aspeed: Fix potential coprocessor bank map leak" failed to apply to 6.12-stable tree
+	b=U9eZiA7ba40+j5RWgBK2xfx1MbftFQVEvCcT8buThx1Rn0deIgph2/JuVEuJTzkCK
+	 CppsDuCHAkCYn5O/CIGSSz437NvPttMKeLqFfHaFPDVRL9xXPc6vkdEc3WqRpzTGmn
+	 bLps5GfM4Hoz6zZsvPMqo5CR/Fp//S/FeyjmNcwo=
+Subject: FAILED: patch "[PATCH] gpio: aspeed: Fix potential coprocessor bank map leak" failed to apply to 6.6-stable tree
 To: liguangshuo@mail.sdu.edu.cn,bartosz.golaszewski@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:00:26 +0100
-Message-ID: <2026121526-singular-overvalue-c2cb@gregkh>
+Date: Tue, 15 Dec 2026 15:00:27 +0100
+Message-ID: <2026121527-purchase-yiddish-9ec1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f18a4698b0124f77549c23600fa5105bac2951f2
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121526-singular-overvalue-c2cb@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-purchase-yiddish-9ec1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
