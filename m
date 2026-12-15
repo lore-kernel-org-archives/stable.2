@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378832;
-	b=FLu4Y+qy6PvIegEa+fJVCclPjXNZ8PDCqtEK0svGfg7VREeu96RqlbpSvYIePlG27RI8
-	 Gt8syV5h0DhPZK/31+qnUz/EhHuyK/nq7z0GyuangIKxrIglnJLuA14AHwqhXVtplRzJ0
-	 5vD8BnXK5XmH33TKQtAbychC1qEy5Gmlgr7968my6cW9YRiwLGqKl1DGHJtN7obnNwyKp
-	 Jm9tjKKmkJ8uzGgImCJT3sgHWKLCSqF50SatIkXnZHI2zt5Hp3c7iFznrkGijNQK3LjxR
-	 1srXdFniu+2WMNsx9iUGE9TXMeKKO7NcZbKbxZSsDcAIq9S1yZueZkTyfSaaP3Snz1w==
+	t=1797379012;
+	b=uMySgH87YNI6BA3hOOHEtnq32Io996xyLWnpRe4tfc1rnCQ6i90IsGVzHEnon+OgJUcl
+	 jDjojEfkGSHhe5O1Z95ao33bnHOo+VFimt9c5WLPlHzTDWFWOtAfB5EbIHJQvaIyz5o8U
+	 q1G8URP5oKD+fncIFho0MsTAvoMLPHUze7sj4su8jdu6BKTiSsaSoN8sTcxo0uvck/sDc
+	 8PRYTJmEGjj/8eCEPXjysieA0OKz66jXYB13VTr2pg6jZB/XxyTP79I8ue/UWSKzgZQlG
+	 DnvoJdEbsO0MZMBbTcfbAtslb5FbZa11a2uEUMvk2NtwD9smfK+BvHt/WT7BVhGgDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378832;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AMSyA63H4e0SFYk8cPcX4zge3KV/oUttTR2Yt7H+v7I=;
-	b=t2WWZUHKX7mB4IRquV6b0noJnSwfctWt8+T43qheK88BADX7UfOol2L7lk7jPYq65x52
-	 z/G/j01iq8WxQiEf/y99xGUElHghtylb0bMwq7y+bg8NRK8up537+eGWtugQ+u+xf77iZ
-	 DdEOMvCnPiIaJRLGf3tvTHVv6cPwN+PvM8y+8mZzI2gxLR8Mt0OIsfFTGtwCNOsmUufb/
-	 LcABQ6IM7GFXMoqTYeFwLDdN9DS854XotpNh4glsG31mujF6DFHyZVg1ed1vlMR6U1DVj
-	 6znCo6tSKnZ2kdBqKElxElUc6/hXmk6BAjhxDabZeNgSIMkUpQf7TtyHcSzjDrYdQ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 In-Reply-To:References:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+Ifv9u9UNE89/fJGE8TS1V9f4vCfbHiw/s9LyX8usLg=;
+	b=LMWb4YUETEWY74HlTUJaQ9/CqcwNUcAklvzdoJrJzF3/0cIfoHSIIJ6wxvOkXWzByZmN
+	 JywQyL74ELJBfDHDqm2v06QtuOZMs4IhGNNamXbloEGLASMwwZ34PaOcUitdimqqgdQwx
+	 oRDLbH9ZE4jpHddC9sCuYXHY+wO6qzvjI+ZFq1XlWdjdkIPxMp+Nh9fG22RyjeBFJDyP2
+	 08sSzb74qGQnIlYKWGynQMrrEO3lKw7fhy/nJYrQpj/pe7Z1WiGOrig+L6QAyD7N0ikb9
+	 zAavKA+jQ0U8FX5Mc6eeudhG2L/g1l3dVrn4Io+wsfFF3CUoBDI94pjWR5r7fouTQww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHH9MEFc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rllPWuo4;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD640606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3CD606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UHH9MEFc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA2A1F01564;
-	Tue, 15 Dec 2026 23:53:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378832;
-	bh=AMSyA63H4e0SFYk8cPcX4zge3KV/oUttTR2Yt7H+v7I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UHH9MEFctH82Hw9Q/FMe0jy1kY4ohbuxTLg89DjY/uvsYyU8BZ7aqHL6MHtIyyx5c
-	 Nx2nzgigkqIydfcSG0nN6xTHSpgwShsmjI+iWRrDlHGoAXNbdjR9FtmU+dWXqWRMRe
-	 PKhoKK8dO7Fqcra+VIIOHWNUHuG1E5fBcQjuyf5nzqKO3AYFt0Cyizp3rIRNAUEAgR
-	 eU/5eOsJrRFgvgasnHEo+mzngQr71a02F0iJDhcmqKoD+h5jlRs5eYZwWHEpVY2diU
-	 u2posGjBT884l8DZhSTk/L98uqgc+AySUfw2LdiFHk/65SbIa8VL4I4uymQBWeRMYD
-	 yKJaT9SzKTdtg==
-From: Sasha Levin <sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rllPWuo4
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387609bc451so1633844eec.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:56:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797379011; x=1797983811; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:references:in-reply-to:cc:to:from:sender:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+Ifv9u9UNE89/fJGE8TS1V9f4vCfbHiw/s9LyX8usLg=;
+        b=rllPWuo4M02R7fsX6AGBtp4wOKKCb57A0kNr3jjUTRTM3xpnz0ykE3Mywfo0XTY7AV
+         MV5gchcUgTUzNRS/DlaNzUvPJ9rn5Fu/ygqjVavHcNzBBhOBaf/7SmUvY4B1PXwAyTAE
+         WiD1bJoJlUNVi8TiN1u2OltyE4dSvLBnVX0UhPB84KeOXH7vnLW3Ov+J0wWlMU1Nsnk4
+         J7W8ywXK+i8u52rdkgaDixWKNT6fCaiUWrZgCmP1Kl+CqwU/HhYMRbgE/mlUwWv5ZQn+
+         qqYQ24L7BlqGe6kNdtQLonWYdxL7K0/RURGuWsb5Wpy6Xc5neWUKNTwTtclkC3pRsRDS
+         95NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797379011; x=1797983811;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:references:in-reply-to:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Ifv9u9UNE89/fJGE8TS1V9f4vCfbHiw/s9LyX8usLg=;
+        b=uZkpPWMOPVnnZWxKPTfY8rZjD1N5fXpDxsYkq8j3/OLpLKN5AnX7X4Ek4tkNBXfWpw
+         8MzUpQGCnZbxZ2LW3FEAFIqqqDUWFTT8dR5B9zHtZYi7Za0o0RYD0WoQvXNvqyhJsNen
+         m6QSvMeZQRhQFqEGebSawLEeRwV7qbBTx8+7pkuoNb3gA3agk+H2pshXfiiMylIqYDoI
+         lc+dMvImt8XKZQ0vaZVTzs2vfqv0XRA5RzdLrxeP6mGV1Xixy7xaTa6ukmkHxB5rcp6b
+         qGfcw1Ye8/a+f6G5LBXj1hiCHQHuesRRRLtYsqwSpCJgP9vqZBXssckzjKKlSyDUhh0U
+         gnLQ==
+X-Gm-Message-State: AB4q+uHrdfBF5tZXgB9msDXUj9u0J/0iHG/QSOH033uXZmeLLy+EtLu0
+	VyzykzCqt//krzx1csTyWws2s+UW/ulnn0upQwOrw7xGaX8AvEgBWZ+c
+X-Gm-Gg: AZFdTZc+W3p0kRHkC3mquI30carfcQFDVfmE5Q4+b6durqkGhFERq/A+wzI/J/u5vQL
+	QhHQxZDH7MKhJYAm0vtb62S102OgIhnKBuM2a01ZG28xTxYpThtTaeHaIvD+DW4Wtgq8jWSRM6m
+	9tIhM8pkd/IymiFfSqNgxMzaXfSYj/UBrG+qy24/zqjYNg6KoAgkMpvS8LoQ5DR7nVs3EIP4du2
+	xsajGfvWzaQ9jgbyFaqhvbDoH+FgfbPYepU/0gRHcw1a/DGv7om3hmDejoCDPpzMt/j3bxXkydh
+	Ppi/1mRUScFpdGsgK3WdevnYAvzlxIK5zBgLReNvLKJ/rukMpDQTjKmMvyn1azsUx7MLhi3XUsg
+	aQODMWt/E8R/cPBWDhWty4AuTNke6q7wyh1rlM6GI+vyHqathYq7icAnjQBHSk1lHCSBFPbRrGe
+	zFYrj8n7QyCESkLRgEcpfPKfG3MJgKAOIE3AqjIWgLr5ui8wZhe0wnvm6Gv9oLxWok4/dLy2ENX
+	9GLSmABJf/E0hJbo7lOqptnXgWR0PNn/IAPhObKweCJwEf8KtII+813XhOwPRTMb9aDcYjB9GDF
+	XDuVtLZO437WfBYc5nTH/d0gFg0zkizfuqebA14LBxUVu++xfl8wCNkPERL+jL4LIu1lUxksF29
+	CbRuEN1MX6R0kJvrU4Q==
+X-Received: by 2002:a05:7301:4298:b0:38a:33af:4895 with SMTP id 5a478bee46e88-38a5790cb9bmr252706eec.13.1797379010729;
+        Tue, 15 Dec 2026 15:56:50 -0800 (PST)
+Received: from nb-x1-03 ([181.120.128.18])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7783505eec.6.2026.12.15.15.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:56:50 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: stable@vger.kernel.org
-Cc: Arun Iyengar <aiyengar1990@gmail.com>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred
-Date: Tue, 15 Dec 2026 18:53:49 -0500
-Message-ID: <20261215235331.370501-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215235331.370501-1-sashal@kernel.org>
-References: <2026121506-purify-enticing-10d7@gregkh>
- <20261215235331.370501-1-sashal@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>
+In-Reply-To: <b7707f3c-ce32-49bb-a62f-979de2f8c450@gmail.com>
+References: <2026121556-skipping-clavicle-5d51@gregkh> <b7707f3c-ce32-49bb-a62f-979de2f8c450@gmail.com>
+Subject: Re: [PATCH 6.18.y] scsi: target: core: Compare all six ISID bytes when identifying a nexus
+Date: Tue, 15 Dec 2026 20:56:40 -0300
+Message-ID: <72e53ee4-e195-4091-ab9e-b2919ffcd097@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,60 +97,13 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Please drop this one in favour of Sasha's backport, sent earlier:
+https://lore.kernel.org/stable/20261215202855.2074988-1-sashal@kernel.org/
 
-[ Upstream commit 8de994c733c0674466056c8aa8530143ea0e5a96 ]
+The code is identical to mine.
 
-In a DisplayID Type VII timing data block of revision 2 or later, bit 7
-of the timing options means YCbCr 4:2:0 support, not preferred timing.
-Only treat it as preferred in Type I and older Type VII blocks.
-
-Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
-Cc: stable@vger.kernel.org # v5.18+
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Link: https://patch.msgid.link/20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/drm_edid.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 0d5d69c0a15e2..473a746aac079 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -6630,7 +6630,7 @@ static void update_display_info(struct drm_connector *connector,
- 
- static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
- 							    const struct displayid_detailed_timings_1 *timings,
--							    bool type_7)
-+							    bool type_7, int block_rev)
- {
- 	struct drm_display_mode *mode;
- 	unsigned int pixel_clock = (timings->pixel_clock[0] |
-@@ -6668,7 +6668,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
- 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
- 	mode->type = DRM_MODE_TYPE_DRIVER;
- 
--	if (timings->flags & 0x80)
-+	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
-+	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
- 		mode->type |= DRM_MODE_TYPE_PREFERRED;
- 	drm_mode_set_name(mode);
- 
-@@ -6692,7 +6693,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 	for (i = 0; i < num_timings; i++) {
- 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
- 
--		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
-+		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
-+						      block->rev & 0x7);
- 		if (!newmode)
- 			continue;
- 
--- 
-2.53.0
-
+Thanks,
+Ciro
