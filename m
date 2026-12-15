@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348483;
-	b=SVBiQcj1P2nNCEhtFSekhFlWLj8uxWfg2lF+RHbON6f+QBaJ7NWwyQ2oDGAEzIOax8nA
-	 Mo8dxSK701/JnY5Gdz9434t1bwqAubLKK0JuN0vVC7AEHtunrpaY/z0gs28TvumsQd7wK
-	 znkYOCN5xoWmD+1UbbTK5vn5Ym1pDHRgCSs1YO5lVAHX1e//Qutd+axle+YU/nKQ47fdd
-	 qnK9RvvR1SnY7PHHPOjaLjrYsFBs/Cp6pmzQOgBoBIvV0jfJVgCzcjXaoh8YzzpgSagQV
-	 IqEUh7S+cDn/mSOpctOJGCtMOSV7Pmtz2bKdgIKn2AHxKQj0yb/6MLmyPpBkig+HG4A==
+	t=1797348512;
+	b=rPPqw1e2taFyEP8qS1ugfaTZjj/E1su3GknKBRFLRdCaP5jks3b7gnMzdEganY9ASEJq
+	 RVM1M1fEC6OiGI2Si63iecYoaR7QXhnA8O0jaccyZ2NtHO6GwHvuU17bfaVlW2VwkHaOk
+	 aokwh0IEeNR58bObeEmh3iG6hCvJw79nBpkw2Xxi3fRmNWy9LEQ64kvPz7ZK1yaOb97FO
+	 Wt79U9Mz2C1BHXFv0cbJ8exJjlRt49hff1QPodO06BTlmrJH9RwWDQiN9A8kGAsnIbMyL
+	 C706kMcPUZEMcynYV7HDOofdyzDTX5o5X9LLQg7N/ayNf4OiZbtJY01zEpigtGHOSoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=04qVh+kxHY/C9QuTtf/PeKDhig/rzQ1WbKzYLdDRttE=;
-	b=OFM9+JVvT4p7x9AF16Rz7tO9W26sBi0nFNx4B362tMQmt23cBpkRM/ACebXy4N/1F3GO
-	 t7AQG51IYdySyNRKuTtaDuDePfOiI7vb+vd677CO4nSxOUeOxb6cBaMad63LnxfAW3A1q
-	 6qRdxAyaDwuvjlYgTvXTicpDtWNm2d0CqhWklBxccDFNtqucSHahKx1uE5I6HTySPoomo
-	 R3RiGGTGyuS+F1KCZGb2cmexnTiJfNcRwhBlyuVit6FNK0eL/EnzYhrHJLcwj7mp0MW9j
-	 d45CmOwRgjMCqbtFQ+FRbbsBZZMwexPWnThLx2IPxu1qqUVOC6YgOP5U7jG8iiQLx1Q==
+	bh=sB4/UEkfuK734sGajX4EsG9SNruODP4soVHpHF+wzlo=;
+	b=5CDaVMUW24evpt67u0dvvKwpIUxmXeDfWaJ5CClcqFPFrxUCKThW4387m36YiBDHYqo4
+	 WxKxWN8IaP2Y4mULHOWRMGTFdlP8rRqqJW3s8iSbhtmWol0sphWpP0gsu544W/vnPesNI
+	 d3JkgSUPjugKRU20yEaAE3AxjFN1uLV7oOgRWPkPCof1x5O/fgQOjt8eAeyexeH4FWbry
+	 dvY6Qj7s/+NtLVFoWFEdzcMU7KRbv9JMJnItBBW3wAW4/wtJJejhru1fw6f2E0W2pkZd2
+	 2m8pHAl59Mb3uUBtdKNXH/Z5tGFa8HGYGe/jg8HjNb+Lb0GCzS7qoQSjoBGdMhdKp3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5XwPMC+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKD0+jTk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513DA606A329
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A938606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5XwPMC+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DE11F00936;
-	Tue, 15 Dec 2026 15:28:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKD0+jTk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FF01F00936;
+	Tue, 15 Dec 2026 15:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348483;
-	bh=04qVh+kxHY/C9QuTtf/PeKDhig/rzQ1WbKzYLdDRttE=;
+	s=k20260515; t=1797348512;
+	bh=sB4/UEkfuK734sGajX4EsG9SNruODP4soVHpHF+wzlo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H5XwPMC+Q4nOGNzv20YqE7PqSc062hkK3pXk6CEWFG2X8EGPDXV6f9M9jkiGE2bGi
-	 MyjV14omn9eMBPG5ZxGjNgnnUrTriV1Unn/nyjPOZnrtNNdugTqwxSte6DiX/xZcVg
-	 6X7Wk0KNjIeCD1fbnTOAzG2k837hu8jSTYbt5qZp9Y9qz5gZW8ZB2jOKgMk0mYMeju
-	 pGM90b2yXDI3HszMEKvUFURYSCa9EhQJihY2Wqe2+Dj2F7apHy13UEnfwi5I+dxGf/
-	 Tg/gpny6APueQ+iqfmKtoPDKGlOUDk+CD6H8jqLmGcdbDWcd3MGqNAKPfNkyvT7SQ4
-	 Mg+fwr6a+zisQ==
+	b=QKD0+jTkQfn8SznZPepSAqwT7kI64n6gqRzWV0v1hwmE9eiByYjIpig3GfFnXBl/B
+	 ems6AEgP/Tt+eIiWEMHEYxV3+KZKFMt4b5kp8zU8PccNpkLwAdzbswBeg3Wmg+pTW/
+	 r7bv4tf6uzTavFFwjEKXXnF+Jz2zXYYFzMNo39ZlYvCl8TFN/tuwvNRmd6ym03ly3T
+	 zL4SdubUl1v2MEVpuIl4TLerDb6F08pC/dHWFeHqm+WZUrYBcXLULNEV0hlU95134s
+	 CQxZRIpwulbBcZkLDfbLQCoCZW3P7cM5NPWOJ2S1nFE9pHM/9kSVOv96tM/omHlTch
+	 JeCZ0yUjZdvNw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Daejun Park <daejun7.park@samsung.com>,
+Cc: shuo chen <1289151713@qq.com>,
 	Jan Kara <jack@suse.cz>,
+	Farhad Alemi <farhad.alemi@berkeley.edu>,
 	Theodore Ts'o <tytso@mit.edu>,
+	stable@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ext4: track zeroed out blocks of unwritten extents for fast commit
-Date: Tue, 15 Dec 2026 10:28:01 -0500
-Message-ID: <20261215152427.3579782-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] ext4: fix WARNING in ext4_journalled_invalidate_folio
+Date: Tue, 15 Dec 2026 10:28:30 -0500
+Message-ID: <20261215152809.3711125-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121517-storeroom-identify-312a@gregkh>
-References: <2026121517-storeroom-identify-312a@gregkh>
+In-Reply-To: <2026121545-heading-overtly-f194@gregkh>
+References: <2026121545-heading-overtly-f194@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,199 +64,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: shuo chen <1289151713@qq.com>
 
-[ Upstream commit cd169c27f0ab7fb274c2ebedf23b0e56d66e4fa0 ]
+[ Upstream commit 263f338d312a7a57ce50591142e743e5782c628f ]
 
-When ext4_ext_convert_to_initialized() converts part of an unwritten
-extent, it may zero out the blocks before and after that range (a side
-only if it fits together with the range in s_extent_max_zeroout_kb,
-32 KiB by default, and the extent ends within i_disksize or the write)
-and convert them to written together with it, instead of splitting them
-off. ext4_split_extent() zeroes out the rest of the extent and converts
-all of it when a split fails with -ENOSPC, -EDQUOT or -ENOMEM. In both
-cases ext4_map_blocks() reports only the mapped range to fast commit, so
-the other converted blocks are not tracked.
+Call the ext4_wait_for_tail_page_commit() helper before
+ext4_truncate_failed_write() from ext4_journalled_write_end(),
+which avoids invalidating the folio while it is being committed.
 
-A later write to one of those blocks overwrites a written block in
-place. That changes no mapping and is not tracked either, so the next
-fsync is a fast commit that logs the inode but no range for the block.
-After a crash, replay starts from the last full commit, where the block
-is still part of an unwritten extent, and the fsynced data reads back
-as zeroes. Fast commit tracks one [min, max] range per inode, so this
-shows only when no other block beyond the zeroed ones was tracked in
-the same commit, which makes it easy to miss.
-
-The first conversion runs when writes allocate through ext4_map_blocks()
-with EXT4_GET_BLOCKS_CREATE, for example with -o nodelalloc,
--o dioread_lock or DAX. On a 4 KiB block file system made with
--O fast_commit and mounted with -o nodelalloc,commit=60:
-
-  fallocate -l 32k f; sync      # blocks 0-7 unwritten
-  write block 0; fsync f        # zeroes out 1-7, tracks only 0
-  write block 2; fsync f        # in place, nothing tracked
-  crash (kill the VM), mount    # fast commit replay
-  block 2 reads back as zeroes
-
-Track the range in ext4_issue_zeroout(), where the zeroes are written,
-once the zeroout has succeeded. It takes the handle for that, and so
-does ext4_ext_zeroout(). The EXT4_GET_BLOCKS_CONVERT_UNWRITTEN zeroout
-in ext4_split_extent_zeroout() and the EXT4_GET_BLOCKS_ZERO one in
-ext4_map_create_blocks() zero out the mapped range, which
-ext4_map_blocks() tracks anyway.
-ext4_alloc_file_blocks() zeroes out without a handle and passes NULL:
-ext4_convert_unwritten_extents() right after it tracks the blocks it
-converts through ext4_map_blocks(), and blocks that were already
-written keep their mapping. The callers with a handle hold i_data_sem,
-as fast commit tracking already does when ext4_ext_dirty() changes an
-extent kept in the inode (through ext4_mark_inode_dirty()).
-
-Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
-Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/linux-ext4/CA+0ovCgxFN3TLpdS_O_Z48sARuQ-WR-JLDCqQWEmd9ELtkzddA@mail.gmail.com/T/
 Suggested-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Signed-off-by: shuo chen <1289151713@qq.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261008-ext4-fc-zeroout-v2-2-55cab1e24fa3@samsung.com
+Link: https://patch.msgid.link/tencent_87F5A404ED65B0B1349C60E830C485716705@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-[ sashal: Kept ext4_ext_zeroout() static because all five callers are in the same file. ]
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+[ sashal: Placed the ext4_wait_for_tail_page_commit() declaration after the includes because the adjacent folio-based ext4_journalled_zero_new_buffers() declaration was missing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/ext4.h    |  5 +++--
- fs/ext4/extents.c | 17 +++++++++--------
- fs/ext4/inode.c   | 22 +++++++++++++++-------
- 3 files changed, 27 insertions(+), 17 deletions(-)
+ fs/ext4/inode.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 9463fbbfd61a9..3581192e49d35 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -3034,8 +3034,9 @@ extern int ext4_get_projid(struct inode *inode, kprojid_t *projid);
- extern void ext4_da_release_space(struct inode *inode, int to_free);
- extern void ext4_da_update_reserve_space(struct inode *inode,
- 					int used, int quota_claim);
--extern int ext4_issue_zeroout(struct inode *inode, ext4_lblk_t lblk,
--			      ext4_fsblk_t pblk, ext4_lblk_t len);
-+extern int ext4_issue_zeroout(handle_t *handle, struct inode *inode,
-+			      ext4_lblk_t lblk, ext4_fsblk_t pblk,
-+			      ext4_lblk_t len);
- 
- /* indirect.c */
- extern int ext4_ind_map_blocks(handle_t *handle, struct inode *inode,
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index f0ccb38170889..3e0eedf5abb43 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -3172,15 +3172,16 @@ static void ext4_zeroout_es(struct inode *inode, struct ext4_extent *ex)
- }
- 
- /* FIXME!! we need to try to merge to left or right after zero-out  */
--static int ext4_ext_zeroout(struct inode *inode, struct ext4_extent *ex)
-+static int ext4_ext_zeroout(handle_t *handle, struct inode *inode,
-+			    struct ext4_extent *ex)
- {
- 	ext4_fsblk_t ee_pblock;
- 	unsigned int ee_len;
- 
- 	ee_len    = ext4_ext_get_actual_len(ex);
- 	ee_pblock = ext4_ext_pblock(ex);
--	return ext4_issue_zeroout(inode, le32_to_cpu(ex->ee_block), ee_pblock,
--				  ee_len);
-+	return ext4_issue_zeroout(handle, inode, le32_to_cpu(ex->ee_block),
-+				  ee_pblock, ee_len);
- }
- 
- /*
-@@ -3311,14 +3312,14 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
- 	if (EXT4_EXT_MAY_ZEROOUT & split_flag) {
- 		if (split_flag & (EXT4_EXT_DATA_VALID1|EXT4_EXT_DATA_VALID2)) {
- 			if (split_flag & EXT4_EXT_DATA_VALID1) {
--				err = ext4_ext_zeroout(inode, ex2);
-+				err = ext4_ext_zeroout(handle, inode, ex2);
- 				zero_ex.ee_block = ex2->ee_block;
- 				zero_ex.ee_len = cpu_to_le16(
- 						ext4_ext_get_actual_len(ex2));
- 				ext4_ext_store_pblock(&zero_ex,
- 						      ext4_ext_pblock(ex2));
- 			} else {
--				err = ext4_ext_zeroout(inode, ex);
-+				err = ext4_ext_zeroout(handle, inode, ex);
- 				zero_ex.ee_block = ex->ee_block;
- 				zero_ex.ee_len = cpu_to_le16(
- 						ext4_ext_get_actual_len(ex));
-@@ -3326,7 +3327,7 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,
- 						      ext4_ext_pblock(ex));
- 			}
- 		} else {
--			err = ext4_ext_zeroout(inode, &orig_ex);
-+			err = ext4_ext_zeroout(handle, inode, &orig_ex);
- 			zero_ex.ee_block = orig_ex.ee_block;
- 			zero_ex.ee_len = cpu_to_le16(
- 						ext4_ext_get_actual_len(&orig_ex));
-@@ -3692,7 +3693,7 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
- 			ext4_ext_store_pblock(&zero_ex1,
- 				ext4_ext_pblock(ex) + split_map.m_lblk +
- 				split_map.m_len - ee_block);
--			err = ext4_ext_zeroout(inode, &zero_ex1);
-+			err = ext4_ext_zeroout(handle, inode, &zero_ex1);
- 			if (err) {
- 				zero_ex1.ee_len = 0;
- 				goto fallback;
-@@ -3708,7 +3709,7 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
- 							ee_block);
- 				ext4_ext_store_pblock(&zero_ex2,
- 						      ext4_ext_pblock(ex));
--				err = ext4_ext_zeroout(inode, &zero_ex2);
-+				err = ext4_ext_zeroout(handle, inode, &zero_ex2);
- 				if (err) {
- 					zero_ex2.ee_len = 0;
- 					goto fallback;
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index b276191e58afe..60fb5d565498a 100644
+index af2f635285780..ef29627d4dd67 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -403,18 +403,26 @@ static int __check_block_validity(struct inode *inode, const char *func,
- 	return 0;
- }
+@@ -49,6 +49,8 @@
  
--int ext4_issue_zeroout(struct inode *inode, ext4_lblk_t lblk, ext4_fsblk_t pblk,
--		       ext4_lblk_t len)
-+/*
-+ * The zeroes written here are file data. With a @handle the range is tracked
-+ * for fast commit, because some callers zero out blocks outside the range that
-+ * ext4_map_blocks() tracks and convert them to written. A caller without a
-+ * handle must make sure that the conversion tracks the range.
-+ */
-+int ext4_issue_zeroout(handle_t *handle, struct inode *inode, ext4_lblk_t lblk,
-+		       ext4_fsblk_t pblk, ext4_lblk_t len)
+ #include <trace/events/ext4.h>
+ 
++static void ext4_wait_for_tail_page_commit(struct inode *inode);
++
+ static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
+ 			      struct ext4_inode_info *ei)
  {
- 	int ret;
- 
- 	if (IS_ENCRYPTED(inode) && S_ISREG(inode->i_mode))
--		return fscrypt_zeroout_range(inode, lblk, pblk, len);
--
--	ret = sb_issue_zeroout(inode->i_sb, pblk, len, GFP_NOFS);
-+		ret = fscrypt_zeroout_range(inode, lblk, pblk, len);
-+	else
-+		ret = sb_issue_zeroout(inode->i_sb, pblk, len, GFP_NOFS);
- 	if (ret > 0)
- 		ret = 0;
- 
-+	if (!ret && handle)
-+		ext4_fc_track_range(handle, inode, lblk, lblk + len - 1);
- 	return ret;
- }
- 
-@@ -551,8 +559,8 @@ static int ext4_map_create_blocks(handle_t *handle, struct inode *inode,
- 	 */
- 	if (flags & EXT4_GET_BLOCKS_ZERO &&
- 	    map->m_flags & EXT4_MAP_MAPPED && map->m_flags & EXT4_MAP_NEW) {
--		err = ext4_issue_zeroout(inode, map->m_lblk, map->m_pblk,
--					 map->m_len);
-+		err = ext4_issue_zeroout(handle, inode, map->m_lblk,
-+					 map->m_pblk, map->m_len);
- 		if (err)
- 			return err;
- 	}
+@@ -1496,6 +1498,7 @@ static int ext4_journalled_write_end(struct file *file,
+ 	if (!ret)
+ 		ret = ret2;
+ 	if (pos + len > inode->i_size && !verity) {
++		ext4_wait_for_tail_page_commit(inode);
+ 		ext4_truncate_failed_write(inode);
+ 		/*
+ 		 * If truncate failed early the inode might still be
 -- 
 2.53.0
 
