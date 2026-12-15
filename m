@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366939;
-	b=1z+1X58uv2a0oGSjQ7ZphL2OvqZ+b53KsARwPGabHfeSDYVZ4QE87c74URXbKY6H9Y20
-	 L1jFBlsQn7wjizo8ge00TB1+1WHoXG/moMS0eJLUKiH8WdEBERVOEYuqCGLWJipQrhEQJ
-	 YxPUEPWWj6e48ez0UJOXRo5LWNKqp1ujQJaG938f7AbgX1keSMDikqU0Vm4g9Ldv09jVc
-	 fLUCKCzEotOw2bSbj8q2bdIPBX6QG+k7BJ203jUPcSxCJvwFXzxH4dXfUO/jOzixUWOqZ
-	 ALXCvetMnlpXDLM16+kQsKe7oha6UxeV8qD8XRrM82A+L0XdGZTXs022fYgDHIopq9A==
+	t=1797366941;
+	b=uHDtxpbkm8Km0OtAg2S1kU9ML5QB/9NXD2v0hSOp+hBMjvIad29b59qw8Vao/Gp9QFod
+	 SUSOJU4mcBTyQrNfVhZ56w8Y9CyR1/DYiGge7WhTjQgsm6WCJMGAsa6FjiFQreaH6xFVZ
+	 Kw9iPvuEd2Qd9vth61IFh7f4KrEu/juZZ+DG/o/LTyaUevjdtRI0y6dyuARKX2YjkkjwR
+	 qRJpOMnG2uFEKrqE2InHJd6JxdJR3ouy9NHHvuUnYPDgZ+2vDh8o09XXrPL+f+/DQstSu
+	 qZwBpQBTEEFu3Xrep2GndiaNsta+nJG6nwHdK78qv0i5p/7sGSD3+8KFc2gP9DEa08w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WyZOmdPpU6e8vBk2AdyHE5WiKg27wwJMYYI9ihHPOI4=;
-	b=aSPVu403f/lo4xQEDPHUjw6e3d0YvraxKPP+a6FOw6CbpLmj64rM4mnS/TrzpIZFodxt
-	 NowNnoLnZ8SgrucLOupXVOb12vSVS/37zUCvrPfjJ9LL8sGgzoGU4PwHyTXcX33+Suo3R
-	 9Jj3o/DDh3GxGuhKgPOdZaYUwFkdHtEaJd9l0JbiB7WaMErV+6rTRdHUOcgV3RDdM599G
-	 b6lIDgV1UGXsl+kHhlGwskdn45lnCSViMz/PoxMfuHur82fj3i6ssGcn6UXsCmf+ThwR9
-	 EJ4hu/QwS+w6iGavcLKvB+5Acj4vJLH/vhsVpR+yoZNo/A7faZbvZTUBW/zvsYZS7dw==
+	bh=lv9L/r4gHDvhm7Dn8VEn17uVaJB//bDqeZk4lSHmQXk=;
+	b=kWjqNSTRAB/0zu150fe4zRiZauX3dv+LDJvDRzEg86m9/BrIcGfMTJ6a9hmqmG+0f9oV
+	 +vUNNOkdyoxQG56QmaBHW50VhJxYynsXpJs8Ev4It9voh4xEVLhWQNSwrBqLtuneEKyj4
+	 3WErw1Lc2vTDkg69wFkOu+11e4in8behXOnvl/Pv+piBskYY1v71Bc93m4jIUV1/oh3X+
+	 KWON0s+gfntWl3aN4bAMKPe38+Gfn9sPJjAJ+pEaasxa1I5gRFLNPDw03nzE/HmkbG+gI
+	 Za8lmMod0/1belUmTjUdWSyBaVbCSjyhbRSzgC+xC6W2+dHahd/FkvokqtdGXgg6Ilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJjqBVXL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHinI6D3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD43606A32D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEAC606A31D;
+	Tue, 15 Dec 2026 20:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJjqBVXL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5631F0156C;
-	Tue, 15 Dec 2026 20:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHinI6D3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEFD1F0156B;
+	Tue, 15 Dec 2026 20:35:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366939;
-	bh=WyZOmdPpU6e8vBk2AdyHE5WiKg27wwJMYYI9ihHPOI4=;
+	s=k20260515; t=1797366941;
+	bh=lv9L/r4gHDvhm7Dn8VEn17uVaJB//bDqeZk4lSHmQXk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GJjqBVXLTTKl6+sqbKjFlSeqNDdEa/4+yA1XHLuWdmb02Eee8njpFEojqE+Rc6i/c
-	 O4eU1pQRrK+8DnJVxb11nac5oQw0qCk4mmkpLJCVAoaKg9GaK2V5hMGr16qBlapGWF
-	 p9mLu2INFmYg+vgjK/aeetXn8nxUOvSjCNuUMKscjPCtsRS+QyBIjnCCrgi20FVS/m
-	 BNc1CY7/nf04lY2w+1jH+Qca0hB+ziQp4KClpnJQLxbgMN1oNwXcqElAVsGfws/rdz
-	 M4WaVp6B+AWTatSzjsyb1dsZF/vK15DMPoABBjysO1PPbrdfKVbBkcfS5l1sAR/QjF
-	 JAO09KTJ4an0g==
+	b=lHinI6D3QmLBdSLwnNvpKrDvIMEqu5zYruiHSckji0KN7gf96n/StuukgywSyQFlp
+	 m5y2o8pDSzmecIMowNCfRNstL1j+UF+cJ3xUjVdf60KRZajR3lhiQ4qQFm0uQ3YGxm
+	 5m6Y7vbsOBnwkxED9Da9WAKSLORYmeMlm/SVbkLOtabbV0OBeZZBI0hK9jUqxRJbU7
+	 82QglCgMz0zdOT3ViPMDz8NrSaaCdCueTkmV64sNMtHDgFGVX9J6zNogGfHdKoHYgQ
+	 nN3kFBcxzxlrJkSy75Ed4Or534vK8z86S+t5YmRNc3Z4ey4NwfNTJ+XbfTpWXkwRSW
+	 MCQjYnJfbMb7w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Mark Bundschuh <mkbund@amazon.com>
-Subject: Re: [PATCH 6.1.y] sctp: validate cookie AUTH state before use
-Date: Tue, 15 Dec 2026 15:35:20 -0500
-Message-ID: <2026-12-15-1-daily-reply-0002@kernel.org>
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Xiubo Li <Xiubo.Lee@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Nicolin Chen <nicoleotsuka@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Ye Weihua <yeweihua4@huawei.com>
+Subject: Re: [PATCH 6.6.y 1/2] ASoC: fsl_asrc: fix lock leak in request_pair() on repeated hw_params
+Date: Tue, 15 Dec 2026 15:35:21 -0500
+Message-ID: <2026-12-15-1-daily-reply-0003@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215005936.476323-1-mkbund@amazon.com>
-References: <20261215005936.476323-1-mkbund@amazon.com>
+In-Reply-To: <20261215024037.2817460-1-yeweihua4@huawei.com>
+References: <20261215024037.2817460-1-yeweihua4@huawei.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,9 +70,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] sctp: validate cookie AUTH state before use
+> Use guard(spinlock_irqsave), as upstream does, so every return path
+> releases the lock.  This is a 6.6.y-only fix; mainline uses guard() and
+> is not affected.
 
-Queued for 6.1, thanks.
+Queued both patches for 6.18, 6.12, 6.6 and 6.1, thanks. 6.18, 6.12 and
+6.1 have the same leak from their own backports of the ownership fixes,
+so the copies there point Fixes: at that tree's commits.
 
 -- 
 Thanks,
