@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340381;
-	b=HXkdAbfKLWbpWj7w59u1nw0twiPx/sUC9VBN3RnowVbh9iSghjVOunoyfyhHuJ041pBn
-	 CTF1Q5LMJiZQUzlwb0VEbdYlZlMTB8hNpapKgR9WhOPewq7zLk77HP5ejxNKNn6IxMNYu
-	 arUmWIH+NnD5NaVS7pvlPGy7CjM7K6g5/QoPwc1IicSssgJ/ehSiQ7zutGnE/Lj3Pa6wa
-	 Se3+8pPD/SRCwi9wcaMNT+ju99fPCMDlErNmfvoY5qCRIlKLR2FYYLWJWvqG54XJzyhOA
-	 mjewDYWLOX8xTHUhrKMhet8hYzi6L1QqkyIX1zn/5aBo/b7ZxV4kEH4aR5KV1m5dL1A==
+	t=1797340384;
+	b=49c1xYaUPJFBF3Tod8G8ItSTxpKAeSoFl23kvaRTWj4BHQBzxTw+r+ddtYMmnBz+vXGH
+	 hPc0tcmhFJ4sDnqOqNNEjNiqwjP/+PbjMzcOt+1K9y6AZUNUBC7luOyecyeDhnaiE1YNN
+	 GB/Xq+tgWiJS46SB6K7f4H3w6DP0lrYTnQOO4rBp8q55W0UXgrg75Ru/NtENF5p/2GTrL
+	 cj8SopB6PZ+r7dlh2wrsR3rANbOLKhAs60kk50al5wJB8sqOl8sB4KiACF7RxodI2Gvp/
+	 wEm0tNvxB4sb4U/m5hsS1Cn3VM7Tye7ejaRY47P+hraWcIi1c0yJlvbSdpkc0dogW2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340384;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tEgYjajSKVR8ErqwKtPbkpybMya4s4EOmlta249Hshk=;
-	b=4gd0oi+LCZFP7bpM1xl08eHzcLRcGgaGk9dQHyOe+TPm6y+IG6hMQD3oPIIk9MSoR+Wn
-	 XWR7Fk72qdBsdPNrfh29FE0mX8KeVTNDEz+MMJMrrtHBPlZ08FoNGA+Z6T9WHsbAlltos
-	 +lMJ/RrDFk+TelsO0n/BaD6wPw61jIidspquLRvyCSfo2hX8rBG9B4bJEiBZZuPxwSKyC
-	 xq6Nl9ULVHtOP4A/UDGFchJEO5yvyCPdvVVxSBrg90kjEtD+FIRDcX+mRcaWZEXjfDeTS
-	 S+a2XAWujNJOQfj4Hm007qE9lzhvhGsZhfiQso3F5+Wkr6dt6jnEimDLCzH9BFqxONQ==
+	bh=C0B2BNL29I8OkyZFYbaMAaziFjC3bLG0KYZP58ETRTE=;
+	b=Eu6Pcj6RnXkyefo/W8qyZaHPzixMHjoOfLsSOVhRCoEanSIjAnYhP7wSJjcCDe3VSwlu
+	 /mTDc71oV0NOvNkrVkx6CNoOExJUO0FnXqnMZbp4xg10SUgKn5gWjbfdknpECaRq6xRb9
+	 5/EHNrzNG3szpaxlb7PWy3cG9krvnqHAcQzKHPFrovJQE1TipPIjmP3jC3gpd/qyTBbp1
+	 0SGSJ5gW8x3J0kNWy+PeZbyyAmdkrERG8rSSv2Pm8A1QI/fSRufMH5RR1cHJL3iZSsH/L
+	 aEyGPoAKYPa6W2M5z1oTchQtQioV4oy4WwaozwXkWGh7p9rzhy4ntNXtyGKFjHiI97Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SrLUf//j";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=buyvDQeF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 310E1606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFB7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SrLUf//j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16FB1F00936;
-	Tue, 15 Dec 2026 13:13:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=buyvDQeF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C671F00936;
+	Tue, 15 Dec 2026 13:13:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340381;
-	bh=tEgYjajSKVR8ErqwKtPbkpybMya4s4EOmlta249Hshk=;
+	s=korg; t=1797340384;
+	bh=C0B2BNL29I8OkyZFYbaMAaziFjC3bLG0KYZP58ETRTE=;
 	h=Subject:To:Cc:From:Date;
-	b=SrLUf//jXAvgSvWc6hbycA0kJFpx63E9NtgdtCbcuEAgO7ET+9qCZbfdihd+jq40m
-	 FMoOoeZjjEHTq1l1R+dpSWIfLlkwEhiWsT3SjSowCFhj/yO6/1HMUQ5l889O9sDcSL
-	 buOlws49cKWtYAi2hjbHM7zeJq95G0GG6mD7uXS4=
-Subject: FAILED: patch "[PATCH] sched_ext: Don't enable or disable a task being forked on" failed to apply to 6.12-stable tree
+	b=buyvDQeFDidSvAr+kStKLn/H+gb5qhvqmDuYL4VOe9TTSCR2L+xbyglxvmEnVQ0j8
+	 l+dJ0fPS6DwGrWWqryVF7lAcU5y1fB7RUbRC3RFb6jFTsuLQaGeoK+dyAh+Omh0v3V
+	 ppi3JfwNO0Lb6x8g/WDoItaf22uEYaedIPiiukJg=
+Subject: FAILED: patch "[PATCH] sched_ext: Don't enable or disable a task being forked on" failed to apply to 6.18-stable tree
 To: hang.zhengyang1010@gmail.com,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:04:24 +0100
-Message-ID: <2026121524-synthesis-pacifier-d073@gregkh>
+Message-ID: <2026121524-spoiler-amplifier-c2a3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8c8dc4ec717f2ec7cb883b691f67c715e7d2b02a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121524-synthesis-pacifier-d073@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121524-spoiler-amplifier-c2a3@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
