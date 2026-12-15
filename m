@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313619;
-	b=vherYMq7MvAEWOZowDI8ynrM5RfcwL+Q2bV/A08maNarasiAzuNamfdilgWLjX/SQAsp
-	 8so64EJZGH1u/lAHR/b/MaXel077pdMnPSKWOh1PVzyWm/a95VqeT9DY9XOBTTwm5BDBe
-	 v6E06ZbNLuVAiSAlsjxXGhePBsLRoFik9Pjj8v+KMVcIKYZTQlO1W0hJoLm/C9IgwniVs
-	 ko1fLuDI+dP4jbgQ3VDHHrP1V0Vx3v/hIpp/Q9DuN/3Hs0yxXuLGEhwQRGt4cAwUYFuwU
-	 24gjH0KCTReYhSh2AOlYxI1zw+VM25R4UhE7ZJ/PUN0LlQgDhacT+4TQDyfxl0zAVzA==
+	t=1797313628;
+	b=Di1ppdo/WUYL/YVJR7tAOyk3m81LrHtVEE1KZPFaoK44mPSEmb/CUulXArfwDfcpaJ1u
+	 gM4L9RXut/4IuyV7KmpCpDF//nndixF6ZRbdVT+dvWFHj1oDwDhhUg48/lQZm5h257MKy
+	 QZMR+QGUpuMcR2lztdxFZoX17ykMDWcMd8g010wf8A9CTvX7eWegUfZ572ReJyg/zRt93
+	 4vFWCbMglF/YLPt/MjU4z97gDF1TS6GNGHO7EhSU1uBid2SEmJswvB/DQSJ4X7eWcjIoo
+	 4c41nG1fKRBSklz4dZGwfZpcIJeSloyrymhmD4LG8TYV5LvXOdEb/fe52iDGbPiqy1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313628;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7CzdW88f1NWXZrYuxzhGBuKBJVYPLbh3md4BeFtjvQM=;
-	b=hMNlFSAt5To610Y7Owjf5QbQaXukakhekhhxaWo+KFrTieJT2b3HaHu2trd8utxtrnFF
-	 /xTQByhb3/o1uT6SnP0svkV4sHjaOzkc6I6GtAu7ZDKWAfJpqshEKw98M+dMc+LyB53oz
-	 nYJssainfXS4jD2Rp/u18IE50QMyDnMnOHeU7tCShGQ3anyFMNTVQ0T8SzRzhV9a/bW+J
-	 c3Jnlxm2035Sm9Ma8eoR85rRI2gHzAcyhoG4jfVep1o5qBQaS/zh4jtQW+KwTXVnYIvuM
-	 vgu8lD2ocXePZMY4IXAWr4M3FhhWxVV7vnR/lcW7AV3JDEysTPSZ9wVUq3JPc9u6zSg==
+	bh=/V9vycdc2ni8cJ7T5S+SAIuazZB5+2EpweFYKhp5zG8=;
+	b=qwyKUZsu3UdxxtqtMNHU0VkK+ZYJGKbzDDNc2ETCtZNTb76TeeZK+J/+hfbNDLyWZ1BE
+	 T1DS0WtTNz+oyd/P/hOdGxB4/hKkrpPebVo2zH40ZcemtbJnW8NyojQOc4htZXGB9bLR6
+	 Js64jHqYZ0mvR0AXO61lGkVjk3ISDURkq8wvH3mV6o60mz3jj1BRKyZIQUZI5akDPWMhi
+	 fUAkcyo03lX8V0GzJxU0NUH9qZ8vZJ4JbAZMrG/lxJvMonVUo+4aznOVznyZHpOYTURrb
+	 yawWilgAG2puKGDMCfmlzHwLmuo1021fGeZpM55oHicj52uQik8ZXvC+LnySx8l3a0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WamRPi6n;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yNyDDByI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1610606A31D;
-	Tue, 15 Dec 2026 05:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED236606A31D;
+	Tue, 15 Dec 2026 05:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WamRPi6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AB091F00936;
-	Tue, 15 Dec 2026 05:46:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yNyDDByI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D5D1F01564;
+	Tue, 15 Dec 2026 05:47:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313619;
-	bh=7CzdW88f1NWXZrYuxzhGBuKBJVYPLbh3md4BeFtjvQM=;
+	d=linux-foundation.org; s=korg; t=1797313627;
+	bh=/V9vycdc2ni8cJ7T5S+SAIuazZB5+2EpweFYKhp5zG8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WamRPi6nJW9dVyp8TMqiOo+rEDaWaa7IncOTSbidm4v4QBAKggmi+U715KtE60idw
-	 T4OC07K+YVtMBkZ2F1NKJklXMtMpl/TtXd/ElXbfLf3lnRjf3f5+H4PwQHOdSEMxHA
-	 sv6pib/BCmkugGsvj4BdJUYDiQbfYd9ZV3EVGXow=
-Date: Mon, 14 Dec 2026 21:46:58 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	senozhatsky@chromium.org,pmladek@suse.com,muchun.song@linux.dev,
-	mhiramat@kernel.org,leon.hwang@linux.dev,lance.yang@linux.dev,
-	atomlin@atomlin.com,zhujia.zj@bytedance.com,akpm@linux-foundation.org
+	b=yNyDDByIwqSssNujjYkWyFoyYbeFkS+J3jiigdmLG2Ni3jLLJrFuq7JBsELDToURW
+	 TN10eBmoea+zGl1RrpXYSJblFXdASQn7x1vi/kL2FeRgyc+ba5U/lca91bacZRoQ9/
+	 tCRZ/cVU5EEOJmarCiTtJKikM6erR4FqUgAfk8s8=
+Date: Mon, 14 Dec 2026 21:47:07 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jiashengjiangcool@gmail.com,heming.zhao@suse.com,
+	mar@talkjune.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-Subject: [merged mm-nonmm-stable] partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch removed from -mm tree
-Message-Id: <20261215054659.8AB091F00936@smtp.kernel.org>
+In-Reply-To: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
+References: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
+Subject: [merged mm-nonmm-stable] ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch removed from -mm tree
+Message-Id: <20261215054707.B5D5D1F01564@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,111 +56,182 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Partially revert "hung_task: dump blocker task if it is not hung"
+     Subject: ocfs2: validate the extent list of a refcount tree root
 has been removed from the -mm tree.  Its filename was
-     partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch
+     ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jia Zhu <zhujia.zj@bytedance.com>
-Subject: Partially revert "hung_task: dump blocker task if it is not hung"
-Date: Wed, 09 Dec 2026 19:50:56 +0800
+From: Mar Dominguez <mar@talkjune.com>
+Subject: ocfs2: validate the extent list of a refcount tree root
+Date: Thu, 10 Dec 2026 07:01:11 +0000
 
-This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-task if it is not hung").
+ocfs2_validate_refcount_block() checks rf_records of a refcount leaf but
+skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
+rf_list is checked by ocfs2_validate_extent_block().  It is not: that
+validator only runs on the extent blocks below the root, so l_count and
+l_next_free_rec of the root list are used as read from disk.
 
-Skipping the blocker dump in debug_show_blocker() when the blocker is
-also hung assumes the outer scan will report it later. However, if
-earlier tasks exhaust hung_task_warnings_budget first, the hung
-blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-our production logs).
+ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from l_next_free_rec
+- 1 and __ocfs2_find_path() walks it up to l_next_free_rec, so a
+copy-on-write write or a reflink on a refcount tree whose root says
+l_next_free_rec = 0xffff indexes up to 1 MiB past the 4 KiB block, and an
+oversized l_count lets the extent tree code insert records past it.  With
+l_next_free_rec = 0, rec stays NULL in ocfs2_get_refcount_rec() and is
+dereferenced.
 
-Since non-panic per-task reports are already budgeted, always dump the
-blocker in debug_show_blocker() again, while keeping the task_is_hung()
-helper now used by check_hung_uninterruptible_tasks().
+ocfs2_get_refcount_rec() also passes the leaf a root record points to
+straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
+OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by commit
+4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount block
+validator") are skipped for it, and rl_used is used unchecked.
 
-[akpm@linux-foundation.org: changelog tweak, per Lance]
-Link: https://patch.msgid.link/20261209115056.58598-1-zhujia.zj@bytedance.com
-Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+Check l_count, l_next_free_rec and l_tree_depth of a tree root when the
+block is read.  l_count is set from ocfs2_extent_recs_per_rb() when the
+root is created and never changes.  A root never has zero records on disk:
+ocfs2_remove_refcount_extent() turns it back into a leaf in the same
+transaction that removes its last record.  l_tree_depth must be below
+OCFS2_MAX_PATH_DEPTH, the size of an ocfs2_path: ocfs2_new_path() enforces
+that with a BUG_ON(), ahead of the ocfs2_error() check in
+__ocfs2_find_path().  In ocfs2_get_refcount_rec(), also fail if rec is
+NULL (which an empty leaf extent block of a deeper tree can still cause,
+without rejecting valid lookups below the leftmost leaf's e_cpos), and if
+the leaf is itself a tree block.
+
+Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
+January [1] without a reproducer; the images below are one.  Andrew
+pointed at the root list gap in Sashiko's review of the rl_used patch [2].
+
+Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
+UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
+- root l_next_free_rec = 0xffff, copy-on-write of a reflinked cluster:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
+    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
+- root l_next_free_rec = 0, same write:
+    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
+- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
+    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
+    kernel BUG at fs/ocfs2/refcounttree.c:3278!
+
+With this patch, the same images are rejected when the refcount block is
+read, the write fails with -EROFS, and nothing is reported.  So is a root
+with l_tree_depth = OCFS2_MAX_PATH_DEPTH.  An unmodified tree root with
+two leaf blocks still works, including emptying the leftmost leaf and then
+reflinking a cluster below the remaining leaf's e_cpos.
+
+Found and written with an LLM coding assistant.
+
+Link: https://patch.msgid.link/R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com
+Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengjiangcool@gmail.com/ [1]
+Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262138902@linux-foundation.org/ [2]
+Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the tree.")
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Petr Mladek <pmladek@suse.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Jiasheng Jiang <jiashengjiangcool@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- kernel/hung_task.c |   15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ fs/ocfs2/refcounttree.c |   59 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 56 insertions(+), 3 deletions(-)
 
---- a/kernel/hung_task.c~partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung
-+++ a/kernel/hung_task.c
-@@ -146,7 +146,7 @@ static bool task_is_hung(struct task_str
- }
+--- a/fs/ocfs2/refcounttree.c~ocfs2-validate-the-extent-list-of-a-refcount-tree-root
++++ a/fs/ocfs2/refcounttree.c
+@@ -147,10 +147,40 @@ static int ocfs2_validate_refcount_block
+ 	/*
+ 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
+ 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
+-	 * in that case the same union bytes hold an extent list (rf_list)
+-	 * instead, which is validated by ocfs2_validate_extent_block().
++	 * in that case the same union bytes hold the root extent list
++	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
++	 * the extent blocks below the root, so check rf_list here.
+ 	 */
+-	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
++	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		if (le16_to_cpu(rb->rf_list.l_count) !=
++		    ocfs2_extent_recs_per_rb(sb)) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_count of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (!rb->rf_list.l_next_free_rec ||
++		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
++		    le16_to_cpu(rb->rf_list.l_count)) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count %u)\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_next_free_rec),
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (le16_to_cpu(rb->rf_list.l_tree_depth) >=
++		    OCFS2_MAX_PATH_DEPTH) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_tree_depth of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_tree_depth));
++			goto out;
++		}
++	} else {
+ 		if (le16_to_cpu(rb->rf_records.rl_count) !=
+ 		    ocfs2_refcount_recs_per_rb(sb)) {
+ 			rc = ocfs2_error(sb,
+@@ -1126,6 +1156,7 @@ static int ocfs2_get_refcount_rec(struct
+ 	struct super_block *sb = ocfs2_metadata_cache_get_super(ci);
+ 	struct ocfs2_refcount_block *rb =
+ 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
++	struct ocfs2_refcount_block *leaf_rb;
  
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
--static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static void debug_show_blocker(struct task_struct *task)
- {
- 	struct task_struct *g, *t;
- 	unsigned long owner, blocker, blocker_type;
-@@ -223,14 +223,12 @@ static void debug_show_blocker(struct ta
- 			       t->pid, rwsem_blocked_by);
- 			break;
- 		}
--		/* Avoid duplicated task dump, skip if the task is also hung. */
--		if (!task_is_hung(t, timeout))
--			sched_show_task(t);
-+		sched_show_task(t);
- 		return;
- 	}
- }
- #else
--static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static inline void debug_show_blocker(struct task_struct *task)
- {
- }
- #endif
-@@ -238,13 +236,12 @@ static inline void debug_show_blocker(st
- /**
-  * hung_task_info - Print diagnostic details for a hung task
-  * @t: Pointer to the detected hung task.
-- * @timeout: Timeout threshold for detecting hung tasks
-  * @this_round_count: Count of hung tasks detected in the current iteration
-  *
-  * Print structured information about the specified hung task, if warnings
-  * are enabled or if the panic batch threshold is exceeded.
-  */
--static void hung_task_info(struct task_struct *t, unsigned long timeout,
-+static void hung_task_info(struct task_struct *t,
- 			   unsigned long this_round_count)
- {
- 	trace_sched_process_hang(t);
-@@ -274,7 +271,7 @@ static void hung_task_info(struct task_s
- 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
- 			" disables this message.\n");
- 		sched_show_task(t);
--		debug_show_blocker(t, timeout);
-+		debug_show_blocker(t);
- 
- 		if (!hung_task_warnings_budget && !hung_task_call_panic)
- 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-@@ -351,7 +348,7 @@ static void check_hung_uninterruptible_t
- 			 */
- 			atomic_long_inc(&sysctl_hung_task_detect_count);
- 			this_round_count++;
--			hung_task_info(t, timeout, this_round_count);
-+			hung_task_info(t, this_round_count);
+ 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+ 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
+@@ -1167,6 +1198,13 @@ static int ocfs2_get_refcount_rec(struct
  		}
  	}
-  unlock:
+ 
++	if (!rec) {
++		ret = ocfs2_error(sb,
++				  "refcount tree %llu has an empty extent list\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
++		goto out;
++	}
++
+ 	if (found) {
+ 		ret = ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
+ 						  eb, el, i, &cpos_end);
+@@ -1186,6 +1224,21 @@ static int ocfs2_get_refcount_rec(struct
+ 		goto out;
+ 	}
+ 
++	/*
++	 * ocfs2_validate_refcount_block() only checks rf_records of
++	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
++	 * carry it.
++	 */
++	leaf_rb = (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
++	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		ret = ocfs2_error(sb,
++				  "refcount tree %llu has a tree block %llu as a leaf\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
++				  (unsigned long long)ref_leaf_bh->b_blocknr);
++		brelse(ref_leaf_bh);
++		goto out;
++	}
++
+ 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
+ 				      ret_rec, index);
+ 	*ret_bh = ref_leaf_bh;
 _
 
-Patches currently in -mm which might be from zhujia.zj@bytedance.com are
+Patches currently in -mm which might be from mar@talkjune.com are
 
 
