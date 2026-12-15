@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347052;
-	b=5LomQQO8qpPq5VEeRWqpksEGtyzIPROwuOaeHyInukLyrdoIJNTVP7toaf+WJTpvUqns
-	 fzuoJFg59TrBTdVCOcEFX+UFBRSPKpkGW9ZXF/1APxdAvvnIXgszgt9Ed1PG8/UlcDiM0
-	 DID2dwVmGGhkxXvuHoEzFPvc3TmqV4UHOKCbA+zwdIAaMEzWVaC0VAChAyLXC2wUtUGN+
-	 FgKrCPhYRlA6sVNNBi4bd900qBskD9xYKpbReF523sziAwvs9RGRU+FhEl4BNtsNk0ajN
-	 36P1um/KABxnEbnamYts0N4gxymrERZeXds5c8sSUdBmFo/TfBfsBJrtw8qrI+AJ0bw==
+	t=1797347055;
+	b=ByFHiwkfqsGb1S7fAcnPYX8NHbeODezpzHqF3vlnDKI9LZGyWjWZSiRjeHsuWqjftLNO
+	 iDhsa8FvaEK6ddxw7vkcnsHbteJOMRK2+khkFsEfTbNsWftiQhYsTuWWS60bV/9RPV19l
+	 B6qD2hO3bi3ItQpSM1aw9dDs+bBnm4LJz8EhNo3InSEhdTOEa5f26heE/qge48ROpbo9Z
+	 rlSpLcyCt9tP2zGh1l+BGZbSxf5cXIiEzVqtsudB9vW/omqtrN89O/s72gG/Fg+geXU09
+	 KXj1Mt5izYl5OJ7rr/i3tm51B1ZlC0r9Y3cYT3/fT2V7JE4jP4nVvgsy4lkxDp+2OdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347055;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qwkDfUXM9UiBOCAvZAzPWUE85Z9ve7VvlWTHsdUAfZ4=;
-	b=XlkW/mPruy6kHdLoMZFXXODLRr7v6giDd71otwn3jx3JfVsBfipAvwHrP02vvfBMWUxZ
-	 HHvOol4uq6cAPjPtpwRa7wkfKgXEonXFkdHvDgaRk7qyeHp3UDOwt41eQNZQGfw4gcbbJ
-	 0n5X4LBlXEG95ih1i38tKM7v0sSIiyrbRogbDAFmBkmy6WMLBNhJZDFNROpUYzL7tvi6f
-	 rGcyu0bZ9tOlZD18/LfCZiwUPWY0XDV7+ML6aMtyo/TLE0OjPvwDcfzBoi3dqF7T2vLSb
-	 YkVokdnNGtt4Foz7dI8F5umqam4CGwpb2R+akiPLpfMsUVLYJayHZxOCbQrq8ZFncUg==
+	bh=a/SIkkmTxegt2EIhQWJAjctPaGQ+e7xlWXqRDiaOsbw=;
+	b=miSOTEg/3s9FnOiVcbSy1f/8pEi57CWjSFqALuuAEGU5iWKDf33rJKSBckjcWVEqH/E4
+	 bBfwZ7zu8rnOFvDMbMGte9zGxBy6b6s9oGn6iO4tvpznmtsh136IQXwVhQ8fGjZ/+aZvO
+	 UCJMuC0wZhDBnMkU9V+By8eh/GnIvTOCsskYOVtZNUloGG3js/lIfvYLr5segD7vQgRx8
+	 vVGv07EFGKbm+Ubb9QklZAuCJdMvBnfNYGc1TPv765p3aDyUAq67il3c2vvsjMBVnu+59
+	 ZGx+y0VZyGLLsNUmxw4FDjzaU7zkSLjyc4+8wjhUYIRsVjZryLf+ie1Yfd6g/WC0J5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNWvNJbh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uHtF26xX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C5E606A331
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C1606A33B
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNWvNJbh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16AC1F00936;
-	Tue, 15 Dec 2026 15:04:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uHtF26xX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 917E01F00936;
+	Tue, 15 Dec 2026 15:04:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347052;
-	bh=qwkDfUXM9UiBOCAvZAzPWUE85Z9ve7VvlWTHsdUAfZ4=;
+	s=korg; t=1797347055;
+	bh=a/SIkkmTxegt2EIhQWJAjctPaGQ+e7xlWXqRDiaOsbw=;
 	h=Subject:To:Cc:From:Date;
-	b=ZNWvNJbhvulDcOXDUyWozsAajIMiOODbqZj/Mj6WyS6/h+63juvCMKsMxSEWa1KV2
-	 Xg9y2t+Lsf2SWbB1CSYs593UH3bb75/OSs5WJFSeoIkvzBPiqQbIZspMyhJ8uUOkJn
-	 +bhkrlC/YekKmZNPm63mBymmCdlCh/ZcWlp3CF2E=
-Subject: FAILED: patch "[PATCH] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG" failed to apply to 7.3-stable tree
-To: ankit.k.nautiyal@intel.com,jani.nikula@linux.intel.com,joonas.lahtinen@linux.intel.com,stable@vger.kernel.org,suraj.kandpal@intel.com
+	b=uHtF26xX9Zgjgi1ohfHkacelkDNmVbIOJDi2qgV6plP7NRtnDUI9JSQ+aNfXv+0ZG
+	 wlkkqSoo+YYeDqkHwWmPYd0L8c++UxJ/lxG1aLgmwSNyY+mVwl/ejd7rz4MgLeY88k
+	 lUPTncE9rYZMgg03Jysen67T5w1c7om7g3BW/qU4=
+Subject: FAILED: patch "[PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with" failed to apply to 6.6-stable tree
+To: freswa@archlinux.org,imre.deak@intel.com,joonas.lahtinen@linux.intel.com,ron@fnal.gov
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:55:14 +0100
-Message-ID: <2026121514-protegee-luckiness-76b8@gregkh>
+Date: Tue, 15 Dec 2026 15:55:28 +0100
+Message-ID: <2026121528-strongly-lapped-28e1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 202103f76df364623ef3f64303f4ed070d41476b
+git cherry-pick -x c68fd850e226fc93a41d92cdf8dcc397766cc079
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-protegee-luckiness-76b8@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-strongly-lapped-28e1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,105 +79,99 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 202103f76df364623ef3f64303f4ed070d41476b Mon Sep 17 00:00:00 2001
-From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Date: Fri, 13 Nov 2026 17:41:06 +0530
-Subject: [PATCH] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG
- Strix SCAR 18
+From c68fd850e226fc93a41d92cdf8dcc397766cc079 Mon Sep 17 00:00:00 2001
+From: Frederik Schwan <freswa@archlinux.org>
+Date: Mon, 23 Nov 2026 14:09:54 +0200
+Subject: [PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with
+ LTTPRs
 
-On Arrow Lake, VBT defaults the eDP pipe joiner enable bit to
-disabled, and commit 650471948e49 ("drm/i915/dp: Avoid joiner for
-eDP if not enabled in VBT") made the driver honor that default.
+128b/132b links use LTTPR-transparent training even when LTTPRs are
+present. The DPRX is trained directly in a single phase, without first
+training each LTTPR PHY separately. The source must therefore program
+its FFE parameters during this DPRX training phase.
 
-On the ASUS ROG Strix SCAR 18 (G835LXG), the bit in VBT is left to
-the platform default instead of enabling it, even though the
-3840x2400@240Hz panel requires the joiner to reach its native
-mode. As a result the mode is pruned and the panel is limited to
-120Hz.
+The source signal-level update is currently guarded by
+intel_dp_phy_is_downstream_of_source(). With LTTPRs present, this only
+accepts the source-adjacent LTTPR PHY and rejects DP_PHY_DPRX. That is
+appropriate for non-transparent 8b/10b training, but skips the source
+FFE update during 128b/132b training. This affects legacy and DP-alt
+port modes; in TBT-alt mode the Thunderbolt subsystem owns and programs
+the source PHY.
 
-Since the VBT bit cannot be relied upon globally for ARL (it is
-needed to block the joiner on at least one other machine), add a
-machine-specific quirk, to bypass the VBT restriction and allow the
-joiner on this machine.
+Program the source signal levels for UHBR regardless of the detected
+LTTPRs. Also make the per-lane capability check used by
+intel_dp_get_lane_adjust_tx_ffe_preset() use the source PHY's capability
+for UHBR, rather than treating the DPRX as a separately trained
+receiver behind an LTTPR. Preserve the existing 8b/10b behavior.
 
-v2: set panel->vbt.edp.pipe_joiner_enable directly in intel_bios.c
-(Jani)
+Enabling UHBR tunneling exposed this older bug on a ThinkPad P1 Gen 8
+with a ThinkPad Thunderbolt 5 Smart Dock 7500. Updating the source FFE
+presets restores four-lane UHBR20 training and both DP displays.
 
-Fixes: 650471948e49 ("drm/i915/dp: Avoid joiner for eDP if not enabled in VBT")
-Cc: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: <stable@vger.kernel.org> # v7.1+
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16854
-Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Link: https://patch.msgid.link/20261113121106.3241899-1-ankit.k.nautiyal@intel.com
-(cherry picked from commit 6d00cec4c9becea6540f75820bc0837d14ea7611)
+Fixes: a421d8a99216 ("drm/i915/dp: rewrite DP 2.0 128b/132b link training based on errata")
+Cc: stable@vger.kernel.org # v5.18+
+Link: https://lore.kernel.org/regressions/40e2af4139b94eaeecd41fcdccb4ec1ef3dc098a@intel.com/
+Assisted-by: Codex:gpt-6
+Signed-off-by: Frederik Schwan <freswa@archlinux.org>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17848
+Reported-and-tested-by: Ronald Rechenmacher <ron@fnal.gov>
+Link: https://lore.kernel.org/all/DS5PR09MB1353241C0DFC9781B60E696C2DC442@DS5PR09MB13532.namprd09.prod.outlook.com
+Acked-by: Imre Deak <imre.deak@intel.com>
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+Link: https://patch.msgid.link/20261123120954.1115838-1-imre.deak@intel.com
+(cherry picked from commit 2ce1acf5ecdb445fa3bc9b4ccb96f349d08216e6)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_bios.c b/drivers/gpu/drm/i915/display/intel_bios.c
-index 7b6a6f8c3cf1..b77d1599482a 100644
---- a/drivers/gpu/drm/i915/display/intel_bios.c
-+++ b/drivers/gpu/drm/i915/display/intel_bios.c
-@@ -41,6 +41,7 @@
- #include "intel_display_types.h"
- #include "intel_display_utils.h"
- #include "intel_gmbus.h"
-+#include "intel_quirks.h"
- #include "intel_rom.h"
- #include "intel_vdsc.h"
- 
-@@ -1575,6 +1576,10 @@ parse_edp(struct intel_display *display,
- 	if (display->vbt.version >= 261)
- 		panel->vbt.edp.pipe_joiner_enable =
- 			panel_bool(edp->pipe_joiner_enable, panel_type);
-+
-+	/* Some machines need the joiner regardless of what VBT says */
-+	if (intel_has_quirk(display, QUIRK_ALLOW_EDP_JOINER))
-+		panel->vbt.edp.pipe_joiner_enable = true;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+index ac1aff6edf05..1efc78b329a6 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -773,11 +773,14 @@ static u8 intel_dp_phy_preemph_max(struct intel_dp *intel_dp,
  }
  
- static void
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index e3303d5146e8..ec3a79c87e73 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -108,6 +108,16 @@ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp)
- 	drm_info(display->drm, "Applying Enable DPCD Backlight quirk\n");
+ static bool has_per_lane_signal_levels(struct intel_dp *intel_dp,
++				       const struct intel_crtc_state *crtc_state,
+ 				       enum drm_dp_phy dp_phy)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
+ 
+-	return !intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy) ||
++	/* UHBR training always adjusts the source PHY, even with LTTPRs. */
++	return (!intel_dp_is_uhbr(crtc_state) &&
++		!intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy)) ||
+ 		DISPLAY_VER(display) >= 10 || display->platform.broxton;
  }
  
-+/*
-+ * VBT on some machines defaults the eDP pipe joiner to disabled even though
-+ * the panel requires it to achieve its native mode, so allow it regardless.
-+ */
-+static void quirk_allow_edp_joiner(struct intel_display *display)
-+{
-+	intel_set_quirk(display, QUIRK_ALLOW_EDP_JOINER);
-+	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
-+}
-+
- struct intel_quirk {
- 	int device;
- 	int subsystem_vendor;
-@@ -271,6 +281,9 @@ static struct intel_quirk intel_quirks[] = {
- 	/* Xiaomi Book Pro 14 2026 */
- 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
- 	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
-+
-+	/* ASUS ROG Strix SCAR 18 G835LXG */
-+	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
- };
+@@ -790,7 +793,7 @@ static u8 intel_dp_get_lane_adjust_tx_ffe_preset(struct intel_dp *intel_dp,
+ {
+ 	u8 tx_ffe = 0;
  
- static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index 4996419ae76b..c64d0fc39905 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -24,6 +24,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
-+	QUIRK_ALLOW_EDP_JOINER,
- };
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 		tx_ffe = drm_dp_get_adjust_tx_ffe_preset(link_status, lane);
+ 	} else {
+@@ -813,7 +816,7 @@ static u8 intel_dp_get_lane_adjust_vswing_preemph(struct intel_dp *intel_dp,
+ 	u8 voltage_max;
+ 	u8 preemph_max;
  
- void intel_init_quirks(struct intel_display *display);
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 
+ 		v = drm_dp_get_adjust_request_voltage(link_status, lane);
+@@ -1021,7 +1024,12 @@ void intel_dp_set_signal_levels(struct intel_dp *intel_dp,
+ 		       TRAIN_SET_PREEMPH_ARGS(intel_dp->train_set));
+ 	}
+ 
+-	if (intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
++	/*
++	 * UHBR links use transparent training, so the source PHY must be
++	 * programmed during the DPRX training phase even with LTTPRs present.
++	 */
++	if (intel_dp_is_uhbr(crtc_state) ||
++	    intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
+ 		encoder->set_signal_levels(encoder, crtc_state);
+ }
+ 
 
