@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797377804;
-	b=bz13FOH5hpqZEVeLAQ5WQZsGG8KIdK8TaASxgFJG8hdXmj/rmBIFhw4agkSgAbsAYTXR
-	 xUJZA292DA9Cll82DKu36Cg36k7fNpUnMSjlD+5oxNWCGmk56j35bHogYlPZCUsnqAjMb
-	 O6UjTlPmlrIR5dI3pv0fNiNd5r21IJfq8GsoQVImRv7L34lDJYgrtGUTB5HUSZpL7jFE3
-	 5ztirdJIeDZmODcSzVL6Yst9/Q1fNq+tU2EN9ZYxOmNvRiuMgwZftP+pQIi+TyHs8OH5l
-	 Wik8qSDjJv3PWzySfl6t0LZjfZD8xCJ+Timzr7RTKgKKlYSeIknvzwCocuhdv2xcurQ==
+	b=5DjCpZZ4azu/h5FCfSnf+sVVUP/aPcq8s+/310eCJARqIG5YOIaVDXG7SVK5gcoiPjmW
+	 Meb3HrTPChw72AIYn74g3QQdwB/BUmHQ1RlqTK64E7ZA4gD6ZCo6vI4VYVCTKrBCFsS25
+	 Ju4RWE0C3vGABZgekgMWzKrUDO6ALx5jaj8vrULROX7t9dsLuX2C70RTq6ICnF155WxE2
+	 LrqHI8sLpM6YZ05DqbcZALlDNsH/y3LymDD4veBK3VVo0Yd7cBxbq1HUOU+iYq+4zaFV7
+	 wofsHEE+SKpe3bDIIxwN0JYNCWvX6KEFt83CaxnkqKyaM6vbNpaHSKYtb+ieCnN43BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797377804;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
-	b=IDXNSR0YRseTtK7Uq04BgXMi8yIFHq3uC2xRVqgvP/En/t9fd1XYbzsQQ4EUe6yyWi6v
-	 Fl625RGNsGPdxDaePFy5B9SimkIg+AGVqVPBZo/q5dphVTjAwS48Ce+gv60mp3Kyvi3ll
-	 tYgy8YQZUD9d/qhTXi2AriYSDtcL0iZiN6IEH3vUr7rWJYpdxtX+h2euY5r2vvDlGCOIU
-	 T451tCyRacXoV3kloBu6Q9EyfGyzWUT72RRwVzmxrvU7hFNvx4rtHfZwIENUNHjlMQ+bt
-	 PfdF58o7IPuhMf3eZjIBUMURa9A4zmj41yICA71SHPYd3ghAA8980u1IOoP3vcRFjlg==
+	bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
+	b=GdBTV16DeKDMIu/g+SCEW6prtOh0xhXxnyWW4EGmLboLaZminLos69RZ4KVB2xgFWBaD
+	 EqwgaiFBNSki5JrQ8mb3zTS6e8EwlWtxqwlNX8eff9mq/gBcinyOSb1p0yLAONfB+mk2v
+	 ZZAiXYwZJ4RwUqS4swHvDwgXTUtNawHdzmZZiR4EWyhSbdqvvH1Pa3gGLvJe/1FWHBItq
+	 jW9rmpeQYmWPelRO82ApcPznDWwp+b/AaV4VbR9d8M0A+cVwuGevGddPEfmYKQsQewvyi
+	 6YdwmTp3K7lnn9V+CiBlhHdCkzeHybiOnN5kkYPRe+7YvP8eYKoh8pHLfQTcrsM/2iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCtqhwb9;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2EF0Lnd;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3BC606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3BC606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93653606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93653606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wCtqhwb9
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so1886207c88.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:36:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2EF0Lnd
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so1737395c88.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377803; x=1797982603; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797377802; x=1797982602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
-        b=wCtqhwb9WRiDpgu9OYiD2SA33NsbHs7/zfwWzYe50AxHzwnUhUgdtWNGvkT87qlPqK
-         hhpJUTGUcHb66wjRb6BWDGGzHftmhMd/dWWtW1ZFdjXnpakQjuZNsb9j0b5Wriv8xJNE
-         kJXcztSpcC0yqVfiKr6W3FPyipkISGW2YwSz8lxzOiqEh8G1bUrTTxQ9M9GWiKVa0KTP
-         dSF7+oflNEAt3zwXViqsOtvS9pYo1IQ1Z+YNZ8DBm/EjPjSi2Icecgq8VHg/sUh4Xwro
-         Gsms454koP08Uhj379KxA+/NRNTx1Pdbj8qq5PFVfzGZJSe8HiZSBQyAk+9GRg5igh/d
-         /wkQ==
+        bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
+        b=n2EF0LndL+3XZsY8kPPrIRjxsCyI+J3HwySP/SiZgeJdv7tPAnveNvRnSxnjQVk4Ii
+         367WKLqGxgyoulurRCUQI55EfqL1LCJQJ2J7Ll42BYmJ++fOtpyogSp57b9sOhGOpbcN
+         LycYqvykwEc154STljRKtVUX0diH4+vJxzECdq0jul1rMR6ZGyiE0oqwtbYYuZdHoI9p
+         mTNA4lSvfjuyJCn0jgKq+ubdq2SUMs96k2IxILeZdENBB496n9B5vYTDgLc1mJJ98wAL
+         n8c2CHTQu3qDx8/x+Z09I7OMJKCnVB/HAEP553MUSMEPAem/pFRntItsalvhM2a1+bX9
+         PFNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377803; x=1797982603;
+        d=1e100.net; s=20260707; t=1797377802; x=1797982602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PjpGehFGopFltB4HRC06jVxiaHGT6SQ5WFvaNHEwiHU=;
-        b=AucVqNkHPfX4+uhokoB5kDfoXoJVnB48wVq5kF8Pv3cPV7vCK5D2sDESQhAXKiJICH
-         x1ETTvo7Jqh1BP7xLGLvPdB0qFEM9OG8y4jJDTj8SiwV7LT5y0A/TkSs4h9Z+/gi3HyQ
-         h8xnGErz2ou9uOanMU3mJ5Mq1uc2kf6P5kj44XPndCIYUmvMcvwinRtS5LmZmwHWZvqJ
-         DwkuX6iLHwZSvtP4M2NqlUXUQX/Vq/q6vLjUvbouPM9E5uszsKzVozdONqUxB4XmbaI8
-         ne6c33BkPFM+QcuxEKGfLeL9T4hXmWFjfMNhxw6FgS1R6hpuyVvszGRwi4YO07w2yKz9
-         XnNg==
-X-Forwarded-Encrypted: i=1; AL+hErFFEq3gT7+sEj+es5L3nai0GSjoMR6IFf8ngAPO0S2+kbL9mk0bddlHqsf64JtJB3IGNxTN/NU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj/HfTsAa8DYUKjk+EhO1c20qvMwgvo8/O/ysLt54L/bZ3IO8a
-	4gWNXdkfQqs3Hskp19Z1WgMbS6FgVMVPm67dv5ifsgw3zANgoHAy8rD1
-X-Gm-Gg: AZFdTZeKLQxqCGcGOg+7KVl0ats0XU02cYqsHb5HEyU21I7wOlM40AvTKiFQ7X4z7fe
-	IdI3sZj5yH4tcq53LmHl6NISE+BKKxEWbzbGLQ5wIUKhkXr7qtv1vyaaOgyPHRUJra/hVCraHhK
-	WO0It790CrCsRkRKIfBlGvHFHjN6JEtUmdnNBPfPk9XXal5IU6rw7zyYHDdICLnWwkaT4oN59Ct
-	SR1Xe8s++dcKTGWYw28u3hcmPsh+xnN1sqNitBFZAiE/7kh2HedAwvSNCYeDWsmnVY3W+PME6rA
-	1FE0LDk6yG7QIwWk6mfCDo443Uyu7BY+rVwHHUMW1uWHq/DgXcMwyyWSfw5kn7T6kLzxC8Er6mi
-	lp/ZrJ3FQgj6B4mOmFbpDVgySAC6uRUFIXKtb6mDTrZaHK1a8U35rO1BtD6kgyKSdMEDizPw59r
-	kDflll1JTBwFu3z7iHbiWMt6L0gK2bXlY8if3m1Yqx/8CFMF8lNrkuc5W6iM5sMSoTiIWhwpitf
-	SotbFwte2SmB2pv6Tna0xY/9Gh3iHjWaHG/sonNgg5RsXmNffLSwRqeY4WCKLTz1upS+CuEJpwI
-	O6bS3KgO9dvkN0PpBAtuuivwT0mEAvEoCtVvrYVx10FhiNGguEJXT/MMrZXGeWiYOYoBlGJkukT
-	wO0rnSqIxms4prhc6snthyEwuc20+XtiLpZPfoVi0VbdpC4OAMHY=
-X-Received: by 2002:a05:701a:cbc7:20b0:1b5:d170:5d37 with SMTP id a92af1059eb24-1b8ec89a7damr372646c88.14.1797377803261;
-        Tue, 15 Dec 2026 15:36:43 -0800 (PST)
+        bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
+        b=oh8jtclJzXNunMjzfPkoKwsGTBaUmjwP6UzO4ZnxUXWAnaXYD/MBAzzKmy3GxaYPAF
+         +AXe0bTxsUebm5NwiicQxz/X9z+IUdRuMpAz89G3V+ig/adDCQ5WtOloE1005U/H2rAX
+         b6E33JO2y+WdQN0CsyOXCsfDzvzJNKE2SbiYj0VARCvZ+72jzMXiGdCM3d+bnYrtBmub
+         Mx2etkKQAb+GMg0pE02lXRvFocCIOTo5anA/DQyujdD/bmzUBXQbfV8/V3fYsbjwnzWm
+         KAD9/G022NJsM8bO2hkNgg9bdpZcqpAgOz9+JayUt0EDo42ahyfFEyxQ48ZAS3z4tPkr
+         sGMw==
+X-Forwarded-Encrypted: i=1; AL+hErFyBDoF/2ZjH2yJZYhQSk/sV9Yl7vQGCFDrRh0nWewf37H0KbDqgDxm615JWqr2+Y9Uhh/Fh0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE646OFAXY8gd4qn8+VcRBFLS/TzFFZf2rcU8An+qwfGEznafgU
+	hpODRCOOlxRQlrsLIoBKtuNA7fjvyfYJ4L6O8KMSc9iIOIv7Jo7BGWZq
+X-Gm-Gg: AZFdTZc0jFXbrrLQPY9gnoQ3MrtiTg1YBvK1jrTeipo59a3djvTv5e5Gc44HosGO2a/
+	aN7Pxw4jqx+cO1RmRW+wlfjMocHQkQ1YRrznf1yhitIOtWMHNTt8iqJJwhkICUzIOokMylULxoe
+	nK0W5rlRRbHKOStLMq6nT7x58JPv3v/0zwGSmVOIUmICGJF9NmpgaYwh0Vn2nEKla/SiZB6ad+J
+	FGxL7CZ0OsSe0Bctn/Y+PiwFVG3bTWLxPcr0GdV3lDivIebzDjlDHx16SRx9ElcQyRZHiJC9+BZ
+	1I2fBimFwzq7WQQbGOyDJfkO7oFIaPg2tHfVklNxPstDNB5cRcjh6eRRyaBoL9tQb2hYhf6KUk+
+	3IkQBXpHyg9Bv4Cq8ubTfsCJCLApzcNp5+CtZ5XfYxW3Ryle21Ag0zd3YsBIwZDjrjPwSchLJ2f
+	J5lvPI9QYr60YhBII3K//zCFKUB3AFrCnOfkELAyPHyP8I0cop9b/+fSMjm9jqSQB2/Qgvz287N
+	XdwzWK8tb54Gxt/rI3KZPD/k7w0hMpZtiOvXqk1o7dXjGa97txBroJCY6sKTeS1uUFy+5DQBwwg
+	/Lf1BDUAZ8BV8g2pQMuKQDXbLzSHD/8qkRuue9KI6pb+iCk3Eu1qqbUDGwfhC0oE9FVyrziV8Kl
+	G//jW0DN6gt+HL2WUwPS4qqEKBqO5iog+mYBlqUzexeQrFFgTRdw=
+X-Received: by 2002:a05:701a:6951:10b0:1b7:8093:dd17 with SMTP id a92af1059eb24-1b8e7632a94mr343046c88.1.1797377801983;
+        Tue, 15 Dec 2026 15:36:41 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm7088865c88.11.2026.12.15.15.36.42
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm7088865c88.11.2026.12.15.15.36.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:36:43 -0800 (PST)
+        Tue, 15 Dec 2026 15:36:41 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -88,9 +88,9 @@ Cc: linux-input@vger.kernel.org,
 	pgriffais@valvesoftware.com,
 	derekjohn.clark@gmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2 6/6] HID: hid-lenovo-go-s: Retry the device query when setup fails
-Date: Tue, 15 Dec 2026 15:36:34 -0800
-Message-ID: <20261215233634.1433248-7-derekjohn.clark@gmail.com>
+Subject: [PATCH v2 4/6] HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
+Date: Tue, 15 Dec 2026 15:36:32 -0800
+Message-ID: <20261215233634.1433248-5-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
 References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
@@ -105,154 +105,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cfg_setup() runs six MCU queries, and any single failure skips
-registration. The gamepad configuration attributes and the RGB LED then
-stay missing for as long as the device is bound.
+The driver cancels gos_cfg_setup in .suspend but has no .resume
+callback. gos_cfg_setup is only re-queued from
+hid_gos_cfg_reset_resume(), and USB calls .reset_resume only when the
+interface was reset while resuming. On a suspend that keeps the bus
+powered, which includes s2idle and runtime autosuspend, the work item
+stays cancelled.
 
-The MCU is not ready the moment probe ends. hid_gos_cfg_probe() defers
-the first query for that reason, and a query can still fail on the
-first attempt.
+A device that suspends before cfg_setup() finished then never completes
+registration. The gamepad configuration attributes and the RGB LED stay
+absent until the next reset or reconnect.
 
-Move the queries to cfg_query_device() so they return an error code
-and let cfg_setup() re-queue the work item up to
-GO_S_MAX_SETUP_RETRIES times with a growing delay. A successful
-sequence clears the count, and a resume clears it too, so a device
-that suspended before setup finished gets a fresh set of five
-attempts.
+Add a resume callback that re-queues gos_cfg_setup when either
+registration flag is still clear. When registration completed, the
+callback sends nothing to the MCU. A resume without a reset leaves the
+MCU configured, so restoring the OS mode remains a job for
+.reset_resume.
 
-Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device query")
+hid_gos_cfg_reset_resume() opens with the same decision as
+hid_gos_cfg_resume(). A second check after queueing could see a setup
+that finished in between and restore the OS mode from a stale value,
+so the flag is checked once. The registration check moves to
+cfg_registered() because both paths need it.
+
+Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: Add suspend function and gate access under bool.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- drivers/hid/hid-lenovo-go-s.c | 53 ++++++++++++++++++++++++++---------
- 1 file changed, 40 insertions(+), 13 deletions(-)
+ drivers/hid/hid-lenovo-go-s.c | 56 ++++++++++++++++++++++++++---------
+ 1 file changed, 42 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index 70b94649f7db..6e0bb9b7f4d6 100644
+index 53974522783c..3692d6d5d23b 100644
 --- a/drivers/hid/hid-lenovo-go-s.c
 +++ b/drivers/hid/hid-lenovo-go-s.c
-@@ -32,6 +32,7 @@
+@@ -1678,30 +1678,43 @@ static void hid_gos_cfg_remove(struct hid_device *hdev)
+ 	hid_set_drvdata(hdev, NULL);
+ }
  
- #define GO_S_CFG_INTF_IN	0x84
- #define GO_S_PACKET_SIZE	64
-+#define GO_S_MAX_SETUP_RETRIES	5
- 
- struct gos_cfg_drvdata {
- 	/* MCU General Variables */
-@@ -42,6 +43,7 @@ struct gos_cfg_drvdata {
- 	bool suspended;
- 	struct mutex cfg_mutex; /*ensure single synchronous output report*/
- 	int cmd_status;
-+	int setup_attempts;
- 
- 	/* Gamepad Variables */
- 	u8 gp_auto_sleep_time;
-@@ -1533,50 +1535,43 @@ static struct mc_subled gos_rgb_subled_info[] = {
- 	},
- };
- 
--static void cfg_setup(struct work_struct *work)
-+static int cfg_query_device(struct gos_cfg_drvdata *drvdata)
++static bool cfg_registered(struct gos_cfg_drvdata *drvdata)
++{
++	/* Pairs with smp_store_release from gos_cfg_setup */
++	if (!smp_load_acquire(&drvdata->gp_registered))
++		return false;
++	/* Pairs with smp_store_release from gos_cfg_setup */
++	return smp_load_acquire(&drvdata->rgb_registered);
++}
++
++static int hid_gos_cfg_resume(struct hid_device *hdev)
++{
++	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
++
++	if (!drvdata)
++		return -ENODEV;
++
++	if (cfg_registered(drvdata))
++		return 0;
++
++	schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2));
++	return 0;
++}
++
+ static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
  {
--	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
--	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
--						       gos_cfg_setup);
+ 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
 -	bool gp_registered, rgb_registered;
+ 	u8 os_mode;
  	int ret;
  
--	if (!drvdata)
--		return;
--
- 	/* MCU */
- 	ret = mcu_property_out(drvdata->hdev, GET_MCU_ID, FEATURE_NONE, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU ID: %i\n",
- 			ret);
--		return;
-+		return ret;
- 	}
+ 	if (!drvdata)
+ 		return -ENODEV;
  
- 	ret = mcu_property_out(drvdata->hdev, GET_VERSION, FEATURE_NONE, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to retrieve MCU Version: %i\n", ret);
--		return;
-+		return ret;
- 	}
+-	os_mode = drvdata->os_mode;
+-/* Pairs with smp_store_release from gos_cfg_setup */
+-	gp_registered = smp_load_acquire(&drvdata->gp_registered);
+-/* Pairs with smp_store_release from gos_cfg_setup */
+-	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+-	if (!gp_registered || !rgb_registered) {
+-		ret = schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2));
+-		if (!ret) {
+-			dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
+-			return -ENODEV;
+-		}
++	/* An unconfigured device gets a setup re-queue and nothing else. */
++	if (!cfg_registered(drvdata))
++		return hid_gos_cfg_resume(hdev);
  
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_MFR, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve Touchpad Manufacturer: %i\n", ret);
--		return;
-+		return ret;
- 	}
+-		return 0;
+-	}
++	os_mode = drvdata->os_mode;
  
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_TP_VER, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve Touchpad Firmware Version: %i\n", ret);
--		return;
-+		return ret;
- 	}
+ 	ret = mcu_property_out(drvdata->hdev, SET_GAMEPAD_CFG,
+ 			       FEATURE_OS_MODE, &os_mode, 1);
+@@ -1796,6 +1809,20 @@ static int hid_gos_reset_resume(struct hid_device *hdev)
+ 	return 0;
+ }
  
- 	ret = mcu_property_out(drvdata->hdev, GET_PL_TEST, TEST_IMU_MFR, NULL, 0);
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve IMU Manufacturer: %i\n", ret);
--		return;
-+		return ret;
- 	}
- 
- 	ret = mcu_property_out(drvdata->hdev, GET_GAMEPAD_CFG, FEATURE_OS_MODE,
-@@ -1584,9 +1579,40 @@ static void cfg_setup(struct work_struct *work)
- 	if (ret) {
- 		dev_err(&drvdata->hdev->dev,
- 			"Failed to retrieve OS Mode: %i\n", ret);
-+		return ret;
++static int hid_gos_resume(struct hid_device *hdev)
++{
++	int ep = get_endpoint_address(hdev);
++
++	switch (ep) {
++	case GO_S_CFG_INTF_IN:
++		return hid_gos_cfg_resume(hdev);
++	default:
++		break;
 +	}
 +
 +	return 0;
 +}
 +
-+static void cfg_setup(struct work_struct *work)
-+{
-+	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
-+	struct gos_cfg_drvdata *drvdata = container_of(dwork, struct gos_cfg_drvdata,
-+						       gos_cfg_setup);
-+	bool gp_registered, rgb_registered;
-+	int ret;
-+
-+	if (!drvdata)
-+		return;
-+
-+	ret = cfg_query_device(drvdata);
-+	if (ret) {
-+		/* The MCU may answer late right after enumeration. */
-+		drvdata->setup_attempts++;
-+		if (drvdata->setup_attempts < GO_S_MAX_SETUP_RETRIES) {
-+			schedule_delayed_work(&drvdata->gos_cfg_setup,
-+					      msecs_to_jiffies(75 * drvdata->setup_attempts));
-+			return;
-+		}
-+
-+		dev_err(&drvdata->hdev->dev, "Giving up on device setup after %d attempts\n",
-+			drvdata->setup_attempts);
- 		return;
- 	}
- 
-+	drvdata->setup_attempts = 0;
-+
- /* Pairs with smp_store_release from below */
- 	gp_registered = smp_load_acquire(&drvdata->gp_registered);
- 	if (gp_registered)
-@@ -1716,6 +1742,7 @@ static int hid_gos_cfg_resume(struct hid_device *hdev)
- 
- 	/* Pairs with smp_load_acquire from mcu_property_out */
- 	smp_store_release(&drvdata->suspended, false);
-+	drvdata->setup_attempts = 0;
- 
- 	if (cfg_registered(drvdata))
- 		return 0;
+ static int hid_gos_cfg_suspend(struct hid_device *hdev)
+ {
+ 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
+@@ -1840,6 +1867,7 @@ static struct hid_driver hid_lenovo_go_s = {
+ 	.probe = hid_gos_probe,
+ 	.remove = hid_gos_remove,
+ 	.raw_event = hid_gos_raw_event,
++	.resume = pm_ptr(hid_gos_resume),
+ 	.reset_resume = pm_ptr(hid_gos_reset_resume),
+ 	.suspend = pm_ptr(hid_gos_suspend),
+ };
 -- 
 2.56.1
 
