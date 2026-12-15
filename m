@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339758;
-	b=ZLRu0eZxgFqmWg15ZQJ0aZkkaeP4Yvtjddzzx/OeXGhgv4JDgvMuF7IYFjg3QTVPVo1d
-	 Fn0hb+CXoccCqkBvSMSLTYFBwSbr4NmGhoCvaLfRIxFCG3sv6G8Gbny8lvjgKvvkKUnL8
-	 gPv8tNSqTsBOAGtsT9/N4BmhYrNl4OL8ilnTgFiV9iFzcMgCVVDk5q+7Se0TyX6ICOEub
-	 KFeMWOBu+yc2IvJY/M/vB6+nelxjpVRPl1G0SEFl2I2lTscwjgfHdMmWdKJpHkWI2D/1g
-	 ZcCKSyXEps/i7ilw84HOhO2RBpxuF/Z6JllqnZgEqmWt4EDKfr/TppTy6eTNYkIicSA==
+	t=1797339762;
+	b=ekFxosU8Hlz+hkU35XcnXcgdzD51x3W6al/sn3nbF7zAhMhzqgXhJW3M48GuP4qZmrB0
+	 MOOWrTuwrIB+8/Z6VKsNvr6y+wWbPnxbbhAhZVBMkWljNtrVe0kVP2lOUjf4CCcidHetF
+	 7fojCjO2D9cmlk8gn0R7eTYJFkmt8vGqVFNjzjcnZaNe5GcumOG5xTZpPzoD7JeGONNS5
+	 1EG+MRL0wJAKWBLKExjWtEAWgG8E3MxkB69rytksN+elpMZxmEXL3Z7F3cDE+X0e3x3Hn
+	 pg7M6UERE3qsH0Qc+tXbeHyBaiOFG2/RbmVeDVkMym68kEz6lqDjm0EcHmuI5/X8UGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339762;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HhAgTjRzaNeSi24f5ARGmkcoM4utlWZS76Ip5gAE42I=;
-	b=d1J/LCzZWElfj4irZVkM6DHz1EtiwmG03XFdDnGeifQk8551bcP6pdb4H/LyXfu0/nTs
-	 Ig2QH2On6hV1KVaoI4Oxv1zXeBy2NJIJfLttoUfKI8mcSmcSOokONupThwlTFQmutwM5l
-	 Lw4poUNiwjCcJXDero3DCSjHVCf4OhZ6AKEQ/nfTUw8V1q6yXX1KyqRlfyNIc0QOw7NUM
-	 XXlhDEEw73R9TgSj9nehblUR56QptSLGzRQMNwfLSTKar9II6TpdxdUSQ+Mtl/RKKnMIb
-	 q1G70YjRCKDkxagm61hnGNe4i60n0SiBG0vOkwJh/paLpJGlUFMhtkfgZquw6mKVpvw==
+	bh=zAsoRrcAOU4E0YT6FcsFzRK08a2la8l5o5l5Zz07CcM=;
+	b=n9y+9x/fjwU2fuvEHdJjtzfCVRVOtD7JUzgLp0Z9oyLWSvNlD6TuxdV6piOCg6R/XyHK
+	 TNwucoPeDwg9jluZ+HS9GFXjKVnKaYy4S2ifY1TW5hofQN70U8H3lDf0dWSJvLoegDvMl
+	 aDu1D/8FkEzYdrvMTtBCjrKf97+2e+oDBDwzU4unxinyFLk8bQ1YsmiZfmGINhpdmqZru
+	 k9EKyWpsA9dvsTJid/aZ4CK35kk7G4VerJsFx8y3VyfCmwOPP6LyOWOOOUDLZqTiW0ozY
+	 gQubB66L2aoiuUPpV19Prw5TWd5XVQODCp6ulzKZfC/uRzdam+yY6IPxoplBhF+eMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LD6gYbR3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K299GrLL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB27F606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3110A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:02:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LD6gYbR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC361F01565;
-	Tue, 15 Dec 2026 13:02:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K299GrLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B2A1F01565;
+	Tue, 15 Dec 2026 13:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339758;
-	bh=HhAgTjRzaNeSi24f5ARGmkcoM4utlWZS76Ip5gAE42I=;
+	s=korg; t=1797339762;
+	bh=zAsoRrcAOU4E0YT6FcsFzRK08a2la8l5o5l5Zz07CcM=;
 	h=Subject:To:Cc:From:Date;
-	b=LD6gYbR3iqaMlTvMdEDH0wVXZbZcmHLffImeIpTX3Zme91S3PO77XIZcCyMJxRC2h
-	 9n5oEu2VC5YwtDTvma/nyYWo4wx9yqcgNjO3QYyAjF84kgmQT8OPCik7+yp9L4Twmy
-	 cmHGMe4SW87mjKU56Y5QWHHHh0ZLjcJAYR3rt9M0=
-Subject: FAILED: patch "[PATCH] ext4: drop extra ea_inode ref in cached-block reuse path" failed to apply to 6.12-stable tree
+	b=K299GrLLUXnNpQCSDdUEIpBeJvy70vOaAakSKyfIZrDpbbR55+BvP+vFvK/ntUoam
+	 wGtAIY0R+BnfdTvgDt6HdKVNqaX0XM5tgMWIA3dqZgfU75I03RjhvwDr2gVCuAHR38
+	 HjI+CjJgn3K4vpicP2YoihOCiAaR1cCmdiA8uHvQ=
+Subject: FAILED: patch "[PATCH] ext4: drop extra ea_inode ref in cached-block reuse path" failed to apply to 6.1-stable tree
 To: matthias.goergens@gmail.com,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:50:39 +0100
-Message-ID: <2026121538-stick-fraction-60e4@gregkh>
+Date: Tue, 15 Dec 2026 13:50:40 +0100
+Message-ID: <2026121540-pug-decipher-7947@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121538-stick-fraction-60e4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-pug-decipher-7947@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
