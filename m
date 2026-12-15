@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340355;
-	b=nUvchiNkNzFsMVjgvpjn4rPQ/949E21FprqkQzdeiIUhnopFC8jXgCa8cinN/S7P4/D/
-	 2uMksIYVtqzJ/jOZtSqnbrXQ5fZtfB3PjNR1WyBAFHFBlOrPCambo7/cUTL06Y2HFnEGn
-	 /8fmq633+nLhHDHAI22ZK0LnWo1sTuSh+yeTt7BKTzuqUVSJm3zkMiT+sqYEOCYwSOack
-	 /V5NU/zxQHCPuZTXgkwNgnnHUO8nBhnXYbMIMI/Y5KVmcY7e6TH8MgWacGDVMCUWVSnlC
-	 TL7UbqMD1x8qzy1s2IgBGi7V4oI8RM+31sxgW8PU0NI4Sk9AolAPM2aVJLoxMyPAafg==
+	t=1797340358;
+	b=KXmEJvSxDcFYfATVjoFukrn9b1JCADwIOQRgtECbIS5OfL18krMbQGAFGNEmtaFUp7X4
+	 t8fzhMPeUhHU+KzwDAD8gDpZ3r9/02q7tk+HzudJmCxw5MYvddfb5fMXHAJ9l2QCdXetA
+	 Qn/W2zAIJ7+Z/I/rg2iIm9SvgRZBfyXTxK7VkIrPELKr36MeIjzY3wsvvvSZYFLpxSXZJ
+	 AKf+ABF23wlVtfrobj4tMGqUkoRQgSza8XHbIBjbfue+A6t4xWPP/cfQ/dQ3CeRt7IIKu
+	 4xG6aqLPNUAystfgC94103SbCgMAwfCF3Sdao9Pdbzd8vRx0y8AxnXtCGoeJN1meNkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340358;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g9ELePCz4A9EW8E9j5Rjdoi5d7jZ6duUTvSqji52z6k=;
-	b=tGMYABT6gwnwVIq1Duxj+sBZ8i7nXl2tXcIUaHC6jcAVLb7GpvMs/+ETgB9TqXsWwLG4
-	 s5n/BofAk1xx1dKBGMYjkzQAcAQuQ51p8vpC06vIm4eH3/A735K/rWRTzFpFDbQEzX7uj
-	 0RujjRg4DsLc4X628oiTMA+BxraK7Uy9E/3yFtnRDpnQ7cn9GuE5FnvHc25aBh6Hoa0VS
-	 ZmnC6ZsdgW2n5eWMUxWB4KFVTsCQgoXyvydxlXyBQcO5gDJPHtNYqQbLAxHrirSEWYj+l
-	 T3uupuiUyeJc/roTkx/6OPq2V9SF9OkCRJNedLXz9U7g7fF/F5cmORuRD1GQrLXk+nA==
+	bh=mBZyvDkQLBuoquofG1eq/sST5v0VN2EVwI3YG2q2QQU=;
+	b=4t7F+zYnnQBrRnRBo9drxyAxBYHQRBricGU1FPaley7T1GWJYoQg72BtL1hdZW+l8rUg
+	 8pgPNAePHDAw8k9rywy/8dvIK369RMXmjWcUrV5chZ3D4gveUxuu8NteuHDlxJRLy+IiK
+	 YJF1bVDlrfl+KCEsIgLl6RFqMBQt2Prp0apeZL2hUG6UfJQ7U62IB7qeypKZYjCHfweng
+	 sIynEuO6SaqFZnnAoEb905JYuhxMxiT1DhUVcerJZj5hbSyZUeS5i8XxAQGrVckMqmOnV
+	 2FEvEvSuceZJI5PY3M+WRtldiwXIs2lULe0U4KOMcIV644x0Mx5H3CCI7d1R12VTlUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VWYwF4fG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhYQOTyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E125F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A63A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VWYwF4fG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9BEA1F0156E;
-	Tue, 15 Dec 2026 13:12:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhYQOTyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D0A1F01564;
+	Tue, 15 Dec 2026 13:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340354;
-	bh=g9ELePCz4A9EW8E9j5Rjdoi5d7jZ6duUTvSqji52z6k=;
+	s=korg; t=1797340358;
+	bh=mBZyvDkQLBuoquofG1eq/sST5v0VN2EVwI3YG2q2QQU=;
 	h=Subject:To:Cc:From:Date;
-	b=VWYwF4fGveyBfmQXaE2eWb1D0smiqydetgi3Dpd4r3rEWZ9QUeMjriDZMyciMA7yT
-	 L0fmdClnthpJhMdkKA1p7JAu0wVTXg1SQbz2KMMnUN9pIMuSWjAiIOv5BQslukkSVv
-	 //N5ipS+FAH61oEL2CDHjNFtk9FhI4EksPcUT8Zo=
-Subject: FAILED: patch "[PATCH] sched/deadline: Clear stale rq->dl_server when core-sched" failed to apply to 6.18-stable tree
+	b=XhYQOTyP6NVxc3BM1Y+SY/wkqnWWzSA43sjyU6co7aMDeUtxVEDF4n9B3CEsysJDB
+	 eWQtHitQ3qSzp9/yl2rWmz+Cc3Pmv9Wc4IzvIQYkRgqhPtkOLeHOdcb8DHmEx23bQf
+	 2t+pr9eglhjwN7bc9ET0p5tPYOBjWZLurWDShdaw=
+Subject: FAILED: patch "[PATCH] sched/deadline: Clear stale rq->dl_server when core-sched" failed to apply to 6.12-stable tree
 To: sieberf@amazon.com,mingo@kernel.org,peterz@infradead.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:03:15 +0100
-Message-ID: <2026121515-supreme-said-3464@gregkh>
+Date: Tue, 15 Dec 2026 14:03:16 +0100
+Message-ID: <2026121516-taco-handled-57fa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x d2583cb031135d3e2f6eeec9049fc2066fd3655c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121515-supreme-said-3464@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-taco-handled-57fa@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
