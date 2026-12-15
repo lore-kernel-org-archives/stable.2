@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350579;
-	b=Qt6jwu1Wf8B0gClhJOV0H0KViGqFR/8BXMaPd48HEPC8SXTvJnYMnNbGTfeoUudcLW+c
-	 JA//f3RwbumkrkKP10AmgqxrcDdAiob9CdHi1LI8PSAg/7a3Yl6zwuA7oPk0OW9nFGT47
-	 vHGk45Ohr+TMvcPAnGBWpOKOnJt6LL6sB37HDRN0Mwq9HqVW52stsymuSIq1F1LL2dQLD
-	 6JC6r6C0bRLBabd0SM6Mj0n6PlGC6XYV9PDg2kkUtAdxhp7kKa+rNTSrnzqgUv4VxOhov
-	 ZL/2US66PQqq+Th9l3z1kJSCEd5mH1G9LdqYcs8otsQqAtEFmmEeWIzdQ52eCVXgNkw==
+	t=1797350582;
+	b=pebBHVvqxqoNEvtlco3GO5QOE7eSXljksx+2kDR446zX89nhvY1CzzfAl7Xd7U1I5r6P
+	 o/FcByoJHcutt1i6e/ZkztOECUvf22Cu7kQ5WLoipccRuIoBB1FxRjJ9mZh4wk5k1yVEa
+	 CuFAjSJ1q9Hc+u4zk3NC5NctPUAATIxR/aLbyLTTYfuNtyp7kb0jVR/f2BFtALYXEfXrj
+	 IjTmM6p535GC/LaIKAoqQDQ4d5H1qS8uzSujoJLuXhGTIR1mBUI//lr6XEVv6UPao0PYH
+	 UYxy5iSXWIgoDDX1QTFrLw/ySMTx4X5Jg5bjrZFlGUn4tTfhQJEbPDxMAlrMJ5Sc9Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350582;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=n7/54hD1qdTt9wvBUkLzxUlPKVyrjmXyWicYh//ialI=;
-	b=ZLXAqtJvQuCF9wfSaobDtjl32azJp2uFzyQHJ5+cuVM2FWH3a+/PVjdIQ2lE/+54RG8G
-	 mbuPt+iO76nN1Mf26yFLArvMr4NhaeWHZ6h69buKiItAdv9GphXBkM2hVXlRMHLNtocAc
-	 iV5YAXvLro8m2UJjs5K92cMG8Tj0mDab2BVVTxlSSxBq1mbDvNXxkhqI+ETIu/eZB6tAD
-	 G4x1z25Y4XXmR+pgzSOT7+deV3iQZujjXsijir1yNJ8vkO441PqIFwPceynx/ubmhkfWJ
-	 1318hUxKcXQvphAIOXm9WUhburgPARC9p6i5qO871FG4WmJX6SgsthUaHwAAVut7Piw==
+	bh=4aqTcILmdPT3/FubBLST//2QIeNSqcasjUM98xLxU/Y=;
+	b=WXK/aIedQjASQQoEsbkcgt6eMA9y7Xwi1avpDufpBmqej+4FkJY0rtq1SAb/TiJ075Uz
+	 rg2ZxS/d4J87GFtCMI0lCjLA7QwHTFFNDenE4OmXr2T9sD3Ivqks/VxCjTiaCMEDkTtgX
+	 IqzveFvMVkmzrcUsLFnxHLfh200fP98E8kGEsMYNYPWeBJjV2Hhldwn2ZpoX0BXn27As8
+	 bksyG3GVM1r6jyfk7cP6YIzzx7JVyIcXid+ZpPU772wjutHJt0F/ZcUHBozHgKKcyMXg/
+	 /47iSFN115owNIH6htpjFuAbqFMKMijb6p7Ke7iHD2fzFV6m7qOEgds2K5uYojOavfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrr9E29k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egAh+dla;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7346D606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AAE606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrr9E29k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43331F01564;
-	Tue, 15 Dec 2026 16:02:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egAh+dla
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855121F00936;
+	Tue, 15 Dec 2026 16:03:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350579;
-	bh=n7/54hD1qdTt9wvBUkLzxUlPKVyrjmXyWicYh//ialI=;
+	s=korg; t=1797350582;
+	bh=4aqTcILmdPT3/FubBLST//2QIeNSqcasjUM98xLxU/Y=;
 	h=Subject:To:Cc:From:Date;
-	b=rrr9E29k4dxI74x9Sh9rd5MI99Rx+Zd3NaHLz0LlJ7Y4Bm4bbxYDlGYWWihGuiKwz
-	 H6UfPhmc3vIcjkpotiGLxB69jFOd4i27A+axnwr/YKxC3ksIuo9A2WeOdNUyyfeNl8
-	 3i1FOuBiVERjL+gjoR7ki6L1SSAQuU/hB1n9InDw=
-Subject: FAILED: patch "[PATCH] fuse: refuse kernel-internal files as passthrough backing" failed to apply to 6.18-stable tree
-To: amir73il@gmail.com,dmnk@google.com,ljs@kernel.org,mszeredi@redhat.com
+	b=egAh+dla9F94qFMlNTcO9tXTT9ZOaEZ5PyEh2hsg6PEfWC8sHDC8G7KPyQrSOjK76
+	 WhuGAPLm22krcvn85Vu18WV4hfILt+RuEz6e81cOuZAUAOmV/+vOyvP3J16HGPOtnm
+	 3n1xnu7DON0ERXSFy6nA43DY22Q9yo0+D5w5Z/sM=
+Subject: FAILED: patch "[PATCH] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when" failed to apply to 6.18-stable tree
+To: mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:49:52 +0100
-Message-ID: <2026121551-pushy-breeching-a085@gregkh>
+Date: Tue, 15 Dec 2026 16:51:09 +0100
+Message-ID: <2026121509-unstaffed-reputable-4a62@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 22767ac8b0a55a17e2fa50ea463c2b14e78872d1
+git cherry-pick -x 4fa83c0b9e5f92462c01baa12a382bb9da289bbd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121551-pushy-breeching-a085@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-unstaffed-reputable-4a62@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,45 +79,160 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 22767ac8b0a55a17e2fa50ea463c2b14e78872d1 Mon Sep 17 00:00:00 2001
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 18:55:00 +0100
-Subject: [PATCH] fuse: refuse kernel-internal files as passthrough backing
- files
+From 4fa83c0b9e5f92462c01baa12a382bb9da289bbd Mon Sep 17 00:00:00 2001
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Date: Sun, 13 Dec 2026 19:59:45 +0900
+Subject: [PATCH] kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when
+ disarmed
 
-The fuse server can register a regular file on a filesystem that only the
-kernel mounts, such as a memfd, as a backing file. Such files were never
-meant to be passthrough backing files, and some come with semantics of
-their own, such as memfd seals, which passthrough does not respect.
+When kprobes_all_disarmed is true, enable_kprobe() skips clearing
+KPROBE_FLAG_DISABLED on the target probe (or its aggregator) while
+returning 0. As a result, arm_all_kprobes() later skips it and leaves
+the enabled kprobe permanently unarmed.
 
-Refuse files on filesystems mounted with SB_KERNMOUNT, as is done for
-files on pseudo filesystems.
+Always clear KPROBE_FLAG_DISABLED on the target probe in enable_kprobe()
+and gate only arm_kprobe() on !kprobes_all_disarmed, matching
+register_aggr_kprobe() and __disable_kprobe().
 
-A fuse server that wants to keep the data of its backing files in memory
-can create them with O_TMPFILE on a tmpfs that it mounts. Such files
-cannot be sealed.
+To ensure no callback can fire after KPROBE_FLAG_DISABLED is cleared
+while kprobes_all_disarmed is true without holding kprobe_mutex across a
+Tasks RCU grace period:
+- Synchronously flush cur->unoptimizing_list and call synchronize_rcu()
+  in disarm_all_kprobes() before wait_for_kprobe_optimizer_locked()
+  asynchronously drains pending optprobe Tasks RCU grace periods.
+- Wait for pending optimizer work in enable_kprobe() and
+  __register_kprobe() when kprobes_all_disarmed is set, before looking
+  up probes or clearing KPROBE_FLAG_DISABLED.
+- Serialize arm_all_kprobes() and disarm_all_kprobes() via
+  kprobes_enabled_mutex so concurrent debugfs writes cannot interleave
+  while wait_for_kprobe_optimizer_locked() drops kprobe_mutex.
 
-Reported-by: Dominik Maier <dmnk@google.com>
-Closes: https://lore.kernel.org/linux-fsdevel/20261203020416.3569911-1-dmnk@google.com/
-Fixes: 44350256ab94 ("fuse: implement ioctls to manage backing files")
+Link: https://lore.kernel.org/all/20261212110432.59937-4-mhiramat@kernel.org/
+
+Fixes: afd66255b9a4 ("kprobes: Introduce kprobes jump optimization")
 Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Tested-by: Dominik Maier <dmnk@google.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-index db2a093752ee..4b6159d6448d 100644
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -137,6 +137,9 @@ static int fuse_backing_open_file(struct fuse_conn *fc, struct fuse_backing *fb,
- 	struct dax_device *daxdev;
- 	int err;
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 6a413a8a322c..e5867faeac6f 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -873,6 +873,24 @@ static void kick_kprobe_optimizer(void)
+ 		wake_up(&kprobe_optimizer_wait);
+ }
  
-+	if (inode->i_sb->s_flags & SB_KERNMOUNT)
-+		return -EINVAL;
++static inline void flush_unoptimizing_kprobes(void)
++{
++	struct optprobe_generation *cur = &optprobe_gens[optprobe_cur_gen];
 +
- 	switch (inode->i_mode & S_IFMT) {
- 	case S_IFREG:
- 		/* TODO: relax CAP_SYS_ADMIN once backing files are visible to lsof */
++	lockdep_assert_held(&kprobe_mutex);
++
++	if (list_empty(&cur->unoptimizing_list))
++		return;
++
++	scoped_guard(cpus_read_lock) {
++		guard(mutex)(&text_mutex);
++		do_unoptimize_kprobes(&cur->unoptimizing_list,
++				      &cur->freeing_list,
++				      &cur->cooling_list);
++	}
++	kick_kprobe_optimizer();
++}
++
+ static void wait_for_kprobe_optimizer_locked(void)
+ {
+ 	lockdep_assert_held(&kprobe_mutex);
+@@ -1439,6 +1457,11 @@ static void __init init_optprobe(void)
+ #define wait_for_kprobe_optimizer_locked()			\
+ 	lockdep_assert_held(&kprobe_mutex)
+ 
++static inline void flush_unoptimizing_kprobes(void)
++{
++	lockdep_assert_held(&kprobe_mutex);
++}
++
+ static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
+ {
+ 	return false;
+@@ -2073,6 +2096,13 @@ static int __register_kprobe(struct kprobe *p)
+ 
+ 	guard(mutex)(&kprobe_mutex);
+ 
++	/*
++	 * When globally disarmed, wait for pending optprobe cooling/freeing
++	 * Tasks RCU grace periods before looking up or enabling any probe.
++	 */
++	if (unlikely(kprobes_all_disarmed))
++		wait_for_kprobe_optimizer_locked();
++
+ 	old_p = get_kprobe(p->addr);
+ 	if (old_p)
+ 		/* Since this may unoptimize 'old_p', locking 'text_mutex'. */
+@@ -2864,6 +2894,13 @@ int enable_kprobe(struct kprobe *kp)
+ 
+ 	guard(mutex)(&kprobe_mutex);
+ 
++	/*
++	 * When globally disarmed, wait for pending optprobe cooling/freeing
++	 * Tasks RCU grace periods before clearing KPROBE_FLAG_DISABLED.
++	 */
++	if (unlikely(kprobes_all_disarmed))
++		wait_for_kprobe_optimizer_locked();
++
+ 	/* Check whether specified probe is valid. */
+ 	p = __get_valid_kprobe(kp);
+ 	if (unlikely(p == NULL))
+@@ -2876,13 +2913,15 @@ int enable_kprobe(struct kprobe *kp)
+ 	if (p != kp)
+ 		kp->flags &= ~KPROBE_FLAG_DISABLED;
+ 
+-	if (!kprobes_all_disarmed && kprobe_disabled(p)) {
++	if (kprobe_disabled(p)) {
+ 		p->flags &= ~KPROBE_FLAG_DISABLED;
+-		ret = arm_kprobe(p);
+-		if (ret) {
+-			p->flags |= KPROBE_FLAG_DISABLED;
+-			if (p != kp)
+-				kp->flags |= KPROBE_FLAG_DISABLED;
++		if (!kprobes_all_disarmed) {
++			ret = arm_kprobe(p);
++			if (ret) {
++				p->flags |= KPROBE_FLAG_DISABLED;
++				if (p != kp)
++					kp->flags |= KPROBE_FLAG_DISABLED;
++			}
+ 		}
+ 	}
+ 	return ret;
+@@ -3405,6 +3444,17 @@ static int disarm_all_kprobes(void)
+ 		}
+ 	}
+ 
++	/*
++	 * Synchronously unoptimize and disarm any disabled or unused probes
++	 * still queued on unoptimizing_list, then drain in-flight non-optprobe
++	 * handlers with synchronize_rcu(). Optprobe Tasks RCU grace periods
++	 * are drained asynchronously via wait_for_kprobe_optimizer_locked()
++	 * without holding kprobe_mutex, while enable_kprobe() and
++	 * __register_kprobe() wait for it before clearing KPROBE_FLAG_DISABLED.
++	 */
++	flush_unoptimizing_kprobes();
++	synchronize_rcu();
++
+ 	if (errors)
+ 		pr_warn("Kprobes globally disabled, but failed to disable %d out of %d probes. Please check which kprobes are kept enabled via debugfs.\n",
+ 			errors, total);
+@@ -3416,8 +3466,12 @@ static int disarm_all_kprobes(void)
+ 	return ret;
+ }
+ 
++static DEFINE_MUTEX(kprobes_enabled_mutex);
++
+ static int kprobes_enabled_set(void *data, u64 val)
+ {
++	guard(mutex)(&kprobes_enabled_mutex);
++
+ 	if (val)
+ 		return arm_all_kprobes();
+ 
 
