@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339555;
-	b=u+YqqwGZn53AO4brKl9w5c4FjgQhsi2DdIov3bJ+7kENm2DxhrEgpwA+pI+Fm885SX6E
-	 F1hMVD83CryOupIhO56KAJI71vXnbVpw4q6qssMjBUE/ypRnPs08wuAC8K8SMc5X7Yvk7
-	 1V6fmScvS7gudEXyspHi+5HQccFCrOkprZlCIO+yk9BECsVG53eZ37UxDO+K4MimC6mw2
-	 xpHaUXEjFTKngA+O42t2xdPfARTjdKjLBOxVOJ7sOs/tBOvs3MiIi/N3GYk1vZmMBRzyJ
-	 r+yxObJ02eRK5Wx93TmVx7z6Pz5ewl0fe/gKX+UzCbEMcTmoqDnh0L2UhqXv45lgEeA==
+	t=1797339558;
+	b=Ay9n+IdixhbwPYvVa+F3fBlUpGKRODbIETd2u6DQHbizMLvjBJOehzsFIzAMahs5+SnG
+	 1/mNariHA7eFHZfmF4to35UFt+nMjhaJlDRKJlygxVdNeKg8rm2MLGepWx2b2mb1VujuU
+	 4TA5w6kmSVBc8VUXf1S/6uP9s6eIV7cQpupMMKXeX46v9i8HBxfuL9NyCSi8PuFBHaTkp
+	 XbEX+b0yv5KJlttrCCPJk3jc63ksUxhkzcrFtB7WO54vHkUn/kA/1w3Cziic1Tdezz4Du
+	 Whbj2bm1X6qh5N6qimv3dPSEti27EHEPb+tSctO0EMYAc3fpstpSMi2QYIPhdabw2sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339558;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wgcaZbykm9gpbecaZqNL3aynUXperrqDsrm3Cyl5iVE=;
-	b=JXUxC5k/J98cYwOoKbOhqPaoA/WuXue4OhWH6jKtJJwyXtMbf65tsdiuyohuuluQ3m7F
-	 0vXVaPiH7ybbkGqinb5C6rgeE6/molDbYoeMdeD7Vw8xEq4L6kthwVayWSVUVMdiQxAhh
-	 qGMTvJevKfmri7SeYyKkO3CtS9f8luH4gL49chobS/nXRSljtk6ozdNa/IexBB6Tgol+J
-	 lLCD2ggJxgP4LfPdTyHl1DEBwxLqk0YaSa950wzj1POoNJk3sVR4y058TUfI9lVCDVfEb
-	 v1Be0lhzi96Do01urqFxyx77PDXFN6ISNf6x+wmsVzT3ByKztP0HwvxG+og7WV+DYlw==
+	bh=B69gNvaCk30lfhBQ10PF/g3jUzYjTrrzUW2mWcIrhOo=;
+	b=u1Zt9C8zt+Kf3oaE5yzNwt21QCsCKJB8PjnGPBCY4SGoCMDk7B+jbLAnX41rCNzENb0Y
+	 qPLyuqG5zJWPm7dV4dclLY4sjrqSohXHCm9InNBlvayck6a0myuQ4Wa3n/GMZS3nl/Iu8
+	 jy2cb7EdBIYJtW31xeTo41jqGsn3VfpAcw767ABhSPKaH21RQ1FSOCGnZVcHXDc2ih6uS
+	 LwQRlbiaoAk5zGeF9StshfgT16RbSwmyrnoKEcJzJ0ALL6jbjD1aTPlKqSMrHsfw0cPaT
+	 gEps8q00RYufTHalbCguf/3KR4LAHvG13+3Bdz0KCumhkg+b57UAYrVhPncAe5HpSjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hWDA/4OQ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="n/SEZac4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FF0606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F9606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hWDA/4OQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500D21F01568;
-	Tue, 15 Dec 2026 12:59:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n/SEZac4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2431F0156B;
+	Tue, 15 Dec 2026 12:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339554;
-	bh=wgcaZbykm9gpbecaZqNL3aynUXperrqDsrm3Cyl5iVE=;
+	s=korg; t=1797339558;
+	bh=B69gNvaCk30lfhBQ10PF/g3jUzYjTrrzUW2mWcIrhOo=;
 	h=Subject:To:Cc:From:Date;
-	b=hWDA/4OQBEJceOvLMApt48JAhXkzV+P3isVuQJEZArSfdz4pOb5zf7jzA7iR+fzug
-	 BF0aEM3dytzCymfqkYd3F2cZn73bqRB8jrvZXrEBKnf/xTEvj6B4l04GR0BXusLNbO
-	 UgIlQ5mamzUEuXCXLTD9ikAQloZ5Z5RyhTHAn7RI=
-Subject: FAILED: patch "[PATCH] ext4: propagate errors from fast commit bitmap rebuild" failed to apply to 6.1-stable tree
-To: 781735889@qq.com,tytso@mit.edu
+	b=n/SEZac4W8C5QWeSDRQG/kyOPmWyijuQ/MbMNihjYq8QC+3DFVGtVTCQRrvcVO60J
+	 zrxeOusLwqALV4Rc1Vmemy/5apAdWNT1WKbNKPDCuFisoiZdV19SHJghDaJ19nPJev
+	 9QXqF16X++8mTPO/spXwnrBw4MxumetBgbHiSo04=
+Subject: FAILED: patch "[PATCH] ext4: propagate errors from fast commit i_blocks replay" failed to apply to 6.1-stable tree
+To: 781735889@qq.com,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:44:11 +0100
-Message-ID: <2026121511-emboss-spyglass-cb90@gregkh>
+Date: Tue, 15 Dec 2026 13:44:33 +0100
+Message-ID: <2026121533-coffee-amaze-42e1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 2c1c8c412bb801c12cd6931ff626e64c45ec9c15
+git cherry-pick -x b28443aa879b2b5aefe8fb5b3f9b65c31233f5d7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121511-emboss-spyglass-cb90@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121533-coffee-amaze-42e1@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,106 +79,106 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 2c1c8c412bb801c12cd6931ff626e64c45ec9c15 Mon Sep 17 00:00:00 2001
+From b28443aa879b2b5aefe8fb5b3f9b65c31233f5d7 Mon Sep 17 00:00:00 2001
 From: lty <781735889@qq.com>
-Date: Tue, 15 Sep 2026 18:29:22 +0800
-Subject: [PATCH] ext4: propagate errors from fast commit bitmap rebuild
+Date: Tue, 15 Sep 2026 09:57:46 +0800
+Subject: [PATCH] ext4: propagate errors from fast commit i_blocks replay
 
-ext4_fc_set_bitmaps_and_counters() rebuilds block bitmaps for modified
-inodes during fast-commit replay. When ext4_map_blocks() fails, the helper
-stops scanning but previously returned success. Errors from
-ext4_find_extent() were also discarded, so replay continued after an
-incomplete bitmap rebuild.
+ext4_ext_replay_set_iblocks() breaks out of its mapping loop when
+ext4_map_blocks() fails, but then continues with a partial block count
+and unconditionally returns success. The fast commit replay caller also
+ignores the helper return value.
 
-Return errors from the helper and propagate them through both replay call
-sites so journal recovery aborts when bitmap reconstruction fails.
-
-Testing: With CONFIG_EXT4_DEBUG, QEMU fast-commit replay was run using a
-temporary fault injection that forced -EIO in the bitmap rebuild mapping
-call. The unmodified kernel reported recovery complete and mounted the
-filesystem; the patched kernel reported journal recovery failure and mount
-returned EIO. Built fs/ext4/fast_commit.o and a complete x86 bzImage.
+Stop the count immediately on mapping errors, leave i_blocks unchanged,
+and propagate the failure to abort inode replay.
 
 Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
 Signed-off-by: lty <781735889@qq.com>
-Link: https://patch.msgid.link/tencent_B320F7091730E06C02BAB57D87B0CE363107@qq.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/tencent_ECF4DA918377A7A0D8863B860B0F3025C106@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 8c24e882aee8..1fbc86519d19 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2320,13 +2320,13 @@ ext4_fc_replay_del_range(struct super_block *sb, u8 *val)
- 	return ret;
- }
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index 3fa93db7e7ee..0bb135f8b661 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -6322,7 +6322,7 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
+ 		map.m_len = end - cur;
+ 		ret = ext4_map_blocks(NULL, inode, &map, 0);
+ 		if (ret < 0)
+-			break;
++			goto cleanup;
+ 		if (ret > 0)
+ 			numblks += ret;
+ 		cur = cur + map.m_len;
+@@ -6338,15 +6338,19 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
+ 	cur = 0;
+ 	ret = skip_hole(inode, &cur);
+ 	if (ret < 0)
+-		goto out;
++		goto cleanup;
+ 	path = ext4_find_extent(inode, cur, path, 0);
+-	if (IS_ERR(path))
+-		goto out;
++	if (IS_ERR(path)) {
++		ret = PTR_ERR(path);
++		goto cleanup;
++	}
+ 	numblks += path->p_depth;
+ 	while (cur < end) {
+ 		path = ext4_find_extent(inode, cur, path, 0);
+-		if (IS_ERR(path))
+-			break;
++		if (IS_ERR(path)) {
++			ret = PTR_ERR(path);
++			goto cleanup;
++		}
+ 		ex = path[path->p_depth].p_ext;
+ 		if (!ex)
+ 			goto cleanup;
+@@ -6355,11 +6359,13 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
+ 					ext4_ext_get_actual_len(ex));
+ 		ret = skip_hole(inode, &cur);
+ 		if (ret < 0)
+-			break;
++			goto cleanup;
  
--static void ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
-+static int ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
- {
- 	struct ext4_fc_replay_state *state;
- 	struct inode *inode;
- 	struct ext4_ext_path *path = NULL;
- 	struct ext4_map_blocks map;
--	int i, ret, j;
-+	int i, ret = 0, j;
- 	ext4_lblk_t cur, end;
+ 		path2 = ext4_find_extent(inode, cur, path2, 0);
+-		if (IS_ERR(path2))
+-			break;
++		if (IS_ERR(path2)) {
++			ret = PTR_ERR(path2);
++			goto cleanup;
++		}
  
- 	state = &EXT4_SB(sb)->s_fc_replay_state;
-@@ -2354,13 +2354,14 @@ static void ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
- 
- 			if (ret > 0) {
- 				path = ext4_find_extent(inode, map.m_lblk, path, 0);
--				if (!IS_ERR(path)) {
--					for (j = 0; j < path->p_depth; j++)
--						ext4_mb_mark_bb(inode->i_sb,
--							path[j].p_block, 1, true);
--				} else {
-+				if (IS_ERR(path)) {
-+					ret = PTR_ERR(path);
- 					path = NULL;
-+					break;
- 				}
-+				for (j = 0; j < path->p_depth; j++)
-+					ext4_mb_mark_bb(inode->i_sb,
-+							path[j].p_block, 1, true);
- 				cur += ret;
- 				ext4_mb_mark_bb(inode->i_sb, map.m_pblk,
- 							map.m_len, true);
-@@ -2369,9 +2370,14 @@ static void ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
- 			}
- 		}
- 		iput(inode);
-+		if (ret < 0)
-+			goto out;
- 	}
- 
-+	ret = 0;
-+out:
+ 		for (i = 0; i <= max(path->p_depth, path2->p_depth); i++) {
+ 			cmp1 = cmp2 = 0;
+@@ -6380,7 +6386,7 @@ int ext4_ext_replay_set_iblocks(struct inode *inode)
+ cleanup:
  	ext4_free_ext_path(path);
+ 	ext4_free_ext_path(path2);
+-	return 0;
 +	return ret;
  }
  
- /*
-@@ -2595,8 +2601,7 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
- 	}
- 	if (!sbi->s_fc_replay_state.fc_replay_num_tags) {
- 		ext4_debug("Replay stops\n");
--		ext4_fc_set_bitmaps_and_counters(sb);
--		return 0;
-+		return ext4_fc_set_bitmaps_and_counters(sb);
- 	}
+ int ext4_ext_clear_bb(struct inode *inode)
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 0cac890cf370..8110b01e36c1 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2002,8 +2002,11 @@ static int ext4_fc_replay_inode(struct super_block *sb,
+ 	 * crashing. This should be fixed but until then, we calculate
+ 	 * the number of blocks the inode.
+ 	 */
+-	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA))
+-		ext4_ext_replay_set_iblocks(inode);
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA)) {
++		ret = ext4_ext_replay_set_iblocks(inode);
++		if (ret)
++			goto out_brelse;
++	}
  
- #ifdef CONFIG_EXT4_DEBUG
-@@ -2615,8 +2620,7 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
- 		val = cur + EXT4_FC_TAG_BASE_LEN;
- 
- 		if (state->fc_replay_num_tags == 0) {
--			ret = JBD2_FC_REPLAY_STOP;
--			ext4_fc_set_bitmaps_and_counters(sb);
-+			ret = ext4_fc_set_bitmaps_and_counters(sb);
- 			break;
- 		}
- 
+ 	inode->i_generation = le32_to_cpu(ext4_raw_inode(&iloc)->i_generation);
+ 	ext4_reset_inode_seed(inode);
 
