@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346999;
-	b=Uq5l1TORZaPShXRvgQndrEGdtmysQ4Prz76af9FLF27mL6S9TdoEAbph4U7c4yXG2irE
-	 J6P0YxyOmONfu09RAfwUWH0U5MHaw+kAU+tgYeDj4DA2LI3q2AbbjSxBQLAnljZn1OBkl
-	 TQRpDjoGVh9uphkXBg7mgXlbID4lfkUCcz+HNcaHMFt2XlSPtkDzB5ztW7cqrCDnznYcK
-	 nSqIlOp/1rYWTy8wQBHPKP7APFLCiA0WD6anWvJSJ01E0HygqnbgJn55HuXmfgZmD6jZv
-	 imk5PgSDrInFoW+rPTxeHq06AJgkBhgaXOLJjCDOJPMgK4vQDpRVBirka0JsBioltug==
+	t=1797347038;
+	b=ChiTBmjvl3/qJowHkPHBW1x4LyGZCd48wdI/WSgmWfAV5zTPvbdXqdPRmA5AbuQ7IaIL
+	 aGv2g9KyZ1MlMH97DugsGSYujz0CBoqgTV9cihQqk5xThl3xnEykDe1nUA+wdxG9CRMcM
+	 7MM28FnxN6IjB0GuWzfoOKUIo10mIiJi2VDjj9K3VuCic+pG1MDNkrNaZtiR6id3MOdgt
+	 Xbp+TSSrgjBB66+j8pg/RqXIVDQ5nLy3CZlzX/oAcxgGqzzCn2V04R2l2yj4GMO+NraQA
+	 LtP2g7+AHs7jVB4gMy2Y1Oe1NEvZSM4mW7AxPmlK5uCHYgO+sTjPRwPWiRo11Ql4CHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346999;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HNFk3JcW6LYCLP27S9ff32nxEO6d9WxbGi7DcsMCULw=;
-	b=mm4E8154606K2eUlWSrUcFsGLQyyZIA76nVr06eZyjeBFbP1ykLQ3K/etOODtJIKZC3l
-	 PZislx/gXepitM/DFDTKg7knOh+NwLhBOkYj61UjJ/qiRLGAHChxrTtDDrrRoSZY0MyPx
-	 B7z7RXBdFwUb11vjEVjYuY0XYgIs2BInKaRngUHtSFUdAZLfUjrvFSZ9fMB39Z7AVXxp2
-	 ZMRkk1wlG2W0qntkQL7nNbhSANQEyzhNqXYEacYPWmlkbH4sdk3XyAC7uUP+mE6DTHran
-	 KBlOJ1Rs0bYiJ97HEyZUJQ0vnapZi7bktp5enjw2k0i1GqX8c+aAw/TTrU/dgkmHpVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347038;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4vMkxfuFFa3vD4sj6ttZ0nD4CtTdL3aIFMIwIysnKDU=;
+	b=e0PTTYnssFJszCEJNA2BhAL69A5Xl47dVakCHqsMNWGVAzkwqlbc0uoKXSuZ4V5N3Iyz
+	 PC8+bMFd4wXiXybZofFMfKOJoW0D/j7C8xOAODtWli0gbnsNVZhL3CwQfNztd+PDTzHz1
+	 CTR1XvR4NzU5vBXsMwqasbgA/A6vbRxVMRuf3vtQE4mQdMY1vvRU51eWwF4M/W6nN2QG/
+	 71K8YM6ib1fvbgKIZdPoTcITrN7F4a3t94il7c0JIWnoRzGEOOupdvnnUcVlkA1P5cdrC
+	 3HuVSG8m6isziu9VTZkXA7deNTnuaIcxRd0GZ8dWjS41jTkv3iskznvRN07R4GnRfzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDnLi9vp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NTM5FDvy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B493606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F190606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDnLi9vp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4670E1F01566;
-	Tue, 15 Dec 2026 15:03:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346999;
-	bh=HNFk3JcW6LYCLP27S9ff32nxEO6d9WxbGi7DcsMCULw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hDnLi9vpBcW0BpSjaq1FZKa8LNNkETO4pAfJYMoJp/c+/g02zG1mbElzVdyyyrAG3
-	 zC8INzplm1RgMFaIMDdzkaqT3NUYxCkyyrgvDuljLn5weGDpPatRLRleK8lA9VWxdE
-	 nOmWRFVIxrjZO28XxMx5cRoliGzm8fh8I6mFCtiiJo4BwqAI/Qw6vx/2odn+9PyZzQ
-	 lSYzFOarEdA5YzMSLmX6ImbEze7PC3kI0muV9ThJHO6Bb7Tmz7oIoj0S2HkSh9oyts
-	 9xVoXXe+DtEANYDG4vznumqBOpdacH2VrkkPaS1rUqBPXE91r5Ns/C9FjhEvuDJZ8x
-	 0zFc65IbfC+qQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zhang Yi <yi.zhang@huawei.com>,
-	syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>,
-	Jan Kara <jack@suse.cz>,
-	syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com,
-	Theodore Ts'o <tytso@mit.edu>,
-	stable@kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] ext4: fix extent status cache clearing when truncating inline data
-Date: Tue, 15 Dec 2026 10:03:17 -0500
-Message-ID: <20261215150236.3426510-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121529-uncouple-wife-1cd7@gregkh>
-References: <2026121529-uncouple-wife-1cd7@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NTM5FDvy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9993F1F00936;
+	Tue, 15 Dec 2026 15:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797347038;
+	bh=4vMkxfuFFa3vD4sj6ttZ0nD4CtTdL3aIFMIwIysnKDU=;
+	h=Subject:To:Cc:From:Date;
+	b=NTM5FDvyfKM23mc2M4UF1BcLbfuh4GEnQ61GlU9NPhNW55DEpNROSYV4v1GgpZn0X
+	 yyipwSBqIiysmF0TGhH/GEVoTfN0j9nZkPoCwkEfpqqf2CsAB2lzUhWmKYpm8QMYA9
+	 /CrkkxzOF5Inabmb0ONtWeF+E5yvOkoTbIFn3qEQ=
+Subject: FAILED: patch "[PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings" failed to apply to 6.12-stable tree
+To: aiyengar1990@gmail.com,jani.nikula@intel.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 15:54:05 +0100
+Message-ID: <2026121505-dreamland-passcode-83cc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,80 +51,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Yi <yi.zhang@huawei.com>
 
-[ Upstream commit d5fd7d0564d800d42302c6750b74b78f655fe81d ]
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-ext4_inline_data_truncate() clears the whole extent status tree of the
-inode when it truncates the inline data, with
+To reproduce the conflict and resubmit, you may use the following commands:
 
-	ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 8de994c733c0674466056c8aa8530143ea0e5a96
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121505-dreamland-passcode-83cc@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-It does that when the inode still carries inline data while the
-EXT4_STATE_MAY_INLINE_DATA state bit is already cleared.  This is the
-case once an inline-to-extent conversion has been initiated, which is
-triggered by a delalloc buffered write larger than the inline space in
-ext4_da_convert_inline_data_to_extent().
+Possible dependencies:
 
-The clear is meant to drop stale extent status entries of such an inode
-to prevent stale extents and stale reserved space after the conversion,
-but the range is too wide.  It also drops the entries of the blocks
-below the new end of file, that is the blocks that stay in the file.
 
-When writeback of these blocks starts later, the lookup of such a block
-misses the extent status tree, falls back to the extent tree and caches
-a hole entry for it.  Those blocks then have dirty, mapped and delayed
-buffers together with a hole extent status entry.  This is an
-unexpected inconsistency.
 
-This problem has been hidden so far because we allocate blocks and new
-extents for them during writeback.  But once '244392197bb9 ("ext4: skip
-block allocation for holes in the data submission path")' is merged
-during the iomap conversion, the writeback behavior will be normalized,
-and it will no longer allocate blocks for holes, thus exposing this
-problem.
+thanks,
 
-Therefore, restrict the range to the blocks that are actually truncated
-away, and pass EXT_MAX_BLOCKS minus lblk as the length.
+greg k-h
 
-Reported-by: syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>
-Closes: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
-Fixes: 0add491df4e5 ("ext4: remove extent cache entries when truncating inline data")
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reported-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
-Tested-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/linux-ext4/20261009103033.2920530-9-yi.zhang@huaweicloud.com/
-Link: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
-Link: https://patch.msgid.link/20261030021338.1768292-3-yi.zhang@huaweicloud.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-[ sashal: Inlined the missing EXT4_B_TO_LBLK() calculation within the existing ext4_es_remove_extent() retry and error-handling logic. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/ext4/inline.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+------------------ original commit in Linus's tree ------------------
 
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index 26b22235c44c9..8ce9387802527 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -2038,8 +2038,12 @@ int ext4_inline_data_truncate(struct inode *inode, int *has_inline)
- 		 * behind stale delayed allocated extent entries
- 		 */
- 		if (!ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
-+			ext4_lblk_t lblk = round_up(i_size, i_blocksize(inode))
-+					   >> inode->i_blkbits;
-+
- retry:
--			err = ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
-+			err = ext4_es_remove_extent(inode, lblk,
-+						    EXT_MAX_BLOCKS - lblk);
- 			if (err == -ENOMEM) {
- 				memalloc_retry_wait(GFP_ATOMIC);
- 				goto retry;
--- 
-2.53.0
+From 8de994c733c0674466056c8aa8530143ea0e5a96 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Wed, 2 Dec 2026 10:15:05 +0000
+Subject: [PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings
+ preferred
+
+In a DisplayID Type VII timing data block of revision 2 or later, bit 7
+of the timing options means YCbCr 4:2:0 support, not preferred timing.
+Only treat it as preferred in Type I and older Type VII blocks.
+
+Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
+Cc: stable@vger.kernel.org # v5.18+
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..93e7b1fb8e46 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
+ 
+ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
+ 							    const struct displayid_detailed_timings_1 *timings,
+-							    bool type_7)
++							    bool type_7, int block_rev)
+ {
+ 	struct drm_display_mode *mode;
+ 	unsigned int pixel_clock = (timings->pixel_clock[0] |
+@@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
+ 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
+ 	mode->type = DRM_MODE_TYPE_DRIVER;
+ 
+-	if (timings->flags & 0x80)
++	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
++	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
+ 		mode->type |= DRM_MODE_TYPE_PREFERRED;
+ 	drm_mode_set_name(mode);
+ 
+@@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+ 	for (i = 0; i < num_timings; i++) {
+ 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
+ 
+-		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
++		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
++						      block->rev & 0x7);
+ 		if (!newmode)
+ 			continue;
+ 
 
