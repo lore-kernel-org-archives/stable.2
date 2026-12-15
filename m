@@ -1,92 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797368996;
-	b=grO5oxA0pPPLtB+xhckdV3w8jdDZ4jzAj6qnT2/F9/yhXoC4wMUUU6t+58bEn/IkzhPe
-	 FLYBlJ+bSUNld35MdtdUQj8LFzvLTwc+IAUaCUepR3PvcF3ZoQxAcfMzOllmV7fHV8uHf
-	 mYQ3tHaLPqwnjRa6d6hTYFALXHpt55/Swo/QLY8y8Nibvay3dqvdS4l2aLJqgiO/TKz1g
-	 htljfVG5tZasDVDCN1A2UpNkubEsRdzir/PJD1NHxbRwjZSriZxqOlOqYaXOFdmi791+N
-	 PL1N6sF6sY54xK4UJByJgx9FzitjOKg02evbzbGLmvvvqvlAeKxG6SGBqyCBIbDE2og==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368996;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
-	b=quniRnnyWhBxfWC9Q2/qWsIRcqYCdJLlpk8KI+fu36r8Fm52iTxwhgOvN1gYymKIWZrX
-	 eSvGGfHRtEI+V5hZv81uCEV/W00QWcWO/p+SFXGzKVcjGLY2ohhqRAL0a+CDyv9lxXmNT
-	 e+kkc07FElIYadk5rM1gPp0BVVlG6Tv+oyo2LQbm0T5uHTiCkQMKRI+oKd2xJbuA4vRHM
-	 5B/N2AecqJ0C2IkAOu6/ZAx0K43zy8vLvMaMKLZoNgaulvM4s6ZTeXD9R1j8FtxhywGkI
-	 UmSsJDzDST1mbw3IhgViOYGiai+ZTP/vGy+yWTglfSaE/RSEir2ZHiibXBxgLLwKoAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NaZZlOiH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.18
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011018.outbound.protection.outlook.com [52.101.70.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797369411;
+	b=bw96DDz406kgXGZZ6lI7WtZnX6frbSEQyXSKf1PyjqK194IOFW13eu7ok8Dv6aUwLDcm
+	 /7ZjpvnC+XRHn7encqn+CeN+72eCHzh0BhFmS9Fn9uNOF5oGROCcHRH6fUlgi4kt5dDda
+	 FrBmsxwAmUBmbAasCe7ZbKswr64hjcxdODxvhLcuEUW+61GXt4eOJG+c/Q87xKqpSik/M
+	 c/kVUSkFMeLgO0oWko+1si64mnk4HppjLV/IdnhyspIBsijwNpvdE7QaZMV8kS3PfiNdq
+	 aVt97Bit3xWPLJ9BYR3uvwH3eXQdjZk4CvBB/Sp/5NvHWR77djeF5/oYWw41Xm1iVpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369411;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=d4URckstSRxVSBgwDmGm97LaHb19z3BabtthwbjiVz8=;
+	b=DXXG9HAFXJuQgJEfo65lXr1AxWmxYnClp/xIQNPoLx0hWxY6/k26GuhauKvEYk1QN/8P
+	 I5hr/Ub3X1LQZAhnNa8+1SNk/12BOg8kgtacdAYprZ9XWK/6zJvi3bhUwXXEM7HSGVjPY
+	 3GQGPRN3vTpgwxjXUcSzjvYJDZaEHnWArHwLZWuYbPfIYtxKRYmHV53e9wPKrn4bLzHgG
+	 s1GTitt+ysBjn8NTegvkpHGrHn+jqtjxE5MqyqRgD8L6ILFke2ciOh6yRlCKaQyuqROcf
+	 yWyC54LQKbxJzqbcwQ/joW6akQN157cuAm2zeNNm2q0Vi+LUWzZVokgFkly6FdR0QLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQLXg3Vb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998AB606A31D;
-	Tue, 15 Dec 2026 21:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89995606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NaZZlOiH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lzUmN7bYbM4scvsRKyznl/AE59/O5lOkeD+c/Aoupap4ATA3EFOqsoD0Ufx4cEcB20JQN5Qp9FkVar8fLmkQy2Me9Gg9moftoUmEkDlqQq5KI8Qv2zxqcWk0iei9CrXCJM6n6ZllJVOBW2cdBMUoG4CW58TdYkkHAzQ4X1UyqKXArXodjgTeebNd/zf7sg81P6hPpG5p1aLNNWy36M138nTwU0EA9u3Rhug9411gtObLFhUNvIC8DGqtC+CX+Y0aNz5uG0lzWGX5DShhC9uoAOgKNCN5RO/ZRQwiwpGumSVuXnMumYLR5Pal71cVJXcdv3HUN8jAQZG76I03E/8Ztw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
- b=qasu58xPvYxCJQJMyP6fJzuD6wTx5Ft7UaSGbZ+/CvAQ/DXDyIdROymAlemxtpnkd4jEsuTbqPut7Kb55E8D3ywCk2Qa/Onht5lFSGiR+zRZNcWEfbFUoKHYhRQvPdML8pgpSK4Kk+Z8pnMWkVRJeKYwqWNSy9DnhATtjTNub2cS2nr25RSWntV6+vvJEt3zf7lOjRXOVxjWjrQTSfbpH0HCbX3tP4Z78e83rtsHRtYgesG9iWnhr8xVjYZI+Z4d7agH18qMquuNCl+ZNBFBNkK/u7KCMVSgrgYIs9MAMOp7vDeBKmpZmF11gqCW93zM5JAntP6AzHZofhCdmasdZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
- b=NaZZlOiHqYojyrkBFxTP+6qtJkJVxO5pAL3puKQkfcWlot2RssNmCUACOkLLtx7Bs6BcI9ZTzrjDNwmCeE3ONHZ8eX+e5QB2oriB/mcZwB7PXunjeAbdKrwqEKxNy+D8XgNkG3FL+73rQeckTjuu5AJrDUhRYfTrpgTWcQYgrd8hk516m1P1GmhjoGOp9dItO1Ha+ETTK0PQwN/pek5VDKUT9s4UPKXarPYXiBQ+2EJsoH2sXTcq3roHqTReeBk290PcWeKAfn2BDeRWwmg+lhunYJyX1XmzmbgseQq+L/HG4qyGadeuTsMDsd+NpQFvDotbnlRYs3BZAg/tFfawOA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA1PR04MB10501.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 21:09:52 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 21:09:52 +0000
-Date: Tue, 15 Dec 2026 16:09:45 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Wang YuWei <1973615295@qq.com>
-Cc: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: dw-axi-dmac: Fix use-after-free on cyclic
- terminate
-Message-ID: <ayGsmX56nNvsWpx3@lizhi-Precision-Tower-5810>
-References: <tencent_C00D995A9F70206DFD1330DCB1222EEBCB07@qq.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_C00D995A9F70206DFD1330DCB1222EEBCB07@qq.com>
-X-ClientProxiedBy: PH8PR21CA0016.namprd21.prod.outlook.com
- (2603:10b6:510:2ce::24) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQLXg3Vb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58301F00936;
+	Tue, 15 Dec 2026 21:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797369411;
+	bh=d4URckstSRxVSBgwDmGm97LaHb19z3BabtthwbjiVz8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hQLXg3Vbex7W8wh7czdYix7GvwdN4dOIWl1z5GZn8nk5rSFcGGMP8rjEFCoFOqj/X
+	 vWwHGWEqrJXD8vSgRQ9vZjHibYTr2NGTIEcOhEG9TioQs+7uGnNvAxqKMA5Pl8MZhr
+	 wpPzCR9WGR8FvJ/jbqdN1hf2D7/pDT8+WnkN9BX/UJItkxmPWZNTdJgyeYjV/dId+b
+	 x2cZK5BxMa7LFOXKhZ4zB0/cRwN/Y/lUMj9ebNzkpH2Ow+kwUbecGXArpdg5YjXI1T
+	 3f5jhSjF2QPHOe2jOilVVjetHveiyTobUFutup0LMbZRdDCBsU2V6gFuD0K9ZBNnQD
+	 1UNpoq6VGbQEQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Yadong Qi <yadong.qi@linux.alibaba.com>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] arm64: fixmap: fix missing break-before-make in __set_fixmap()
+Date: Tue, 15 Dec 2026 16:16:49 -0500
+Message-ID: <20261215211606.2294814-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121557-unburned-finishing-ad20@gregkh>
+References: <2026121557-unburned-finishing-ad20@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,150 +60,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10501:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: beff51e6-0e1b-493f-a373-7e4d9ed9bf7f
-request-id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
-X-MS-Office365-Filtering-Correlation-Id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|376014|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	eeXsysIrrICr7NnEIoy3snqYu2RwUQNJ47KelwrA5aG9wXpbKvlXDpZixzB68+XrYQdGM5UsYus0Vzc+v6JbJ66k4OlTj1AOWia/gn0Yz5A+DzjW+6CpGnWub6co73MiVh58KmaSpKlrnWfynV/8+KehkszdsatIdLhY4foLvqVzpoPyvfxIry4CuSDzjKC+n78IjqiIRn/sTUkQZ5VtDie5R/VjsyYBWfO3GAdaftAngpfUMBjYUKYhTpDBliZjG7YBCi1JR2R4aEAs2o3ydVn8Zf3FGfSqMbQSfHZaiX/JxQAHLMl1QlTrdspiOJ2ysXvWGVdPy4g8fCqhNdcDsSE2nIslo18P3Q1fWQ47MKM+2PzPN8qcoZHb/l92fSjm6VinWnyHJuY6At1wz5E+tInGT2ST6RNTJ6ZCvVKDcM0Ovesk9Kyi+J3TDjbA8gqX2smYuCl/gs5gIdCVM+kYBrqPpXOUpgbrLVBvddAYgUV53hlM/q6jAmFDbn1lPJQdo8AkJPg6V1rW+XdMB/AZhMT+aJ5dd3kEAYmQCMyy+WYg3nMbPDakomeZwa2ITa2rhdFEowijDc9QGX3gBr5Xq7vWin/5tJd6XqSNSF4VwzeZLIXrDb+Pk7UOyLq+muJP
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(376014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?fwt7E4xOFEzYYopSlHrAnr8FppvfL2Es54kKJ0/EgSss+B6V6awFBdGHWp9z?=
- =?us-ascii?Q?8n1e2NfITJyHIoqCmCbjzNpkkzMfeeUwiZDWkgTvZaGYNsZWFmbY9SdsFPkW?=
- =?us-ascii?Q?SU3TnofitQ4v+o4lcLRFJCXETYhKmjhwh60bubmDoxJqixaz9tog7KbwhRQY?=
- =?us-ascii?Q?sx2U/LWtpZuRcDQ0d7/1VTHlm77Gq1i4HBm2VCqU1INB4/B2WqfIFolysvnO?=
- =?us-ascii?Q?RnxGeHX8/469zJ4Z6YUNexfK0rsjKgdDBclbh99YESJ87a+pvwZz2g8PkEBJ?=
- =?us-ascii?Q?60aKvIv+l8Wd+/zTVXo+EcX90tK7h/YRuOUwgvcFaJ9OcW97Jj6GY9cwnq0m?=
- =?us-ascii?Q?fg8wkDgFAvOhQ6U1ryj6fUXkSK+hC66JxET9QUw29ekLcyrTPsQ5ZFecDiZF?=
- =?us-ascii?Q?5SplvLQP79x+uK4KVnTTjPCCEPNUeEoYFNAKXWp2rNTssSv4ayzpszqstZgr?=
- =?us-ascii?Q?NcmAiQbjQe8x6g94zY06tvVWjEtTHHBefw0PbHEfGqJHB8Y8OQPLTT40z8y7?=
- =?us-ascii?Q?1idTbyG0BZR8oDCnAMPJAAWxkCI+X1cGQDEk5JCyXpFf/Kix1OdU5OVzCQ2C?=
- =?us-ascii?Q?F5cPTYdqqDEpubfoLZGhY/W/XbT5hyysCAanCZO0l7scGpABsJ0aPR2/oNf/?=
- =?us-ascii?Q?X+Et480/EKa24tKol1X0L1mdYe9nQP23L6r2Nx6RnyTP7ZFOPcCNkaMhNVES?=
- =?us-ascii?Q?cIjsHkvL/AoDic0ZnNw/N6t4k0IE6YiDYrTtrj3raOdw+bhOfc5wxwjTj1Yx?=
- =?us-ascii?Q?cTwsKAiez9ieflL7FTIli0qMJ0qQmoorvi5nGWLC2kLuiXRpMLWZCVwWZbOG?=
- =?us-ascii?Q?1VLJqRwmJM3ZHtDQe3vER8ssSIgo9gXWc6R1Czdd7z1CqzR+k6Sn5nWMBR6K?=
- =?us-ascii?Q?b3xjajeWaykp9T93Uz+J+xllkT93iAP76OEtpEapcc2FbzyNdLppGW2Jxb1Q?=
- =?us-ascii?Q?cTMg4wxkwyHp3Sh1qvSHPgUGT3znZrwnH4kBgadb3lU1EfhtbGwQwCtHXVq9?=
- =?us-ascii?Q?QeLqTYtnKbOtWHqop6Izm+SHxKNg32ZCZhm9NKrt0iZ7R7wEWw6ztUyiprGu?=
- =?us-ascii?Q?reZfShcUXLmpwAEt28b5ONfPxVTKLnAV4TmOCWgUzZC9LswCqe43t9Cu/IYC?=
- =?us-ascii?Q?GJTq//273LUWuAzklvuyMxBTbm+1Ql6rp3tspQDUroMhqJ2i8C2LFtvMYgWa?=
- =?us-ascii?Q?hJR0LqRnjajrACX+l0r+drKMi/S0mdNw0G7bB1N+eNV01bBXoRHTGKaD8hUc?=
- =?us-ascii?Q?v6qpjUhrv/8xiUNbYchLYGG94BBT/EwUBcuuu7lWMqps4T+lv1oC3K8LfIl8?=
- =?us-ascii?Q?fnAkgeyJU63nQwohV1kipuQg+JEzVbEhqrkatjXHRfmy6uRVX9ShPCcuhVGj?=
- =?us-ascii?Q?UMXtUavlNwd+MsliM2QLuqPrtKKoyXsYxVPvQtIP05QiEWfmxHAfgYSoQIHn?=
- =?us-ascii?Q?lhl5rwDYQ6p6M9VdQWon5pNJ1skWSyFKfuGtiP3ZEjEXZBQGb/KQJdNMAJyX?=
- =?us-ascii?Q?usVAM5tewlno69Q71JA9vZimjW+cuX47EB33C5tbQhsdpx6u05pnSY50F4C2?=
- =?us-ascii?Q?mB5rtSs5Ka82EMS9njdmcRJm+zqsa4rare/+zPYMgFXIylfPRXjcpCG3xP7W?=
- =?us-ascii?Q?co6epPgnTcUatXaHD24dU730f1aL+2GZgkkrvC+B9Ldfv17fyChSJRXBuJRE?=
- =?us-ascii?Q?64eCWwgWicSzn74s0B1XhuKPfew2SuQFvYu/mOjWqGLDQzKRydWdt/wgx+wH?=
- =?us-ascii?Q?4bhXGG+PO5XMSiKGfnThlUFQsMb/pH2HNB+UUCNWzYjIwuuxbv6a?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:09:52.6611
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PIzKA6roVb4P6ainId41FgdCAYbMkQ3BD2pCHlWLOAisvjF5jBFZWTjGMGhVdrcrT+0byryI/4YN9m6tlsdJLGEdEnHLz/Hz+6OmjUuZ/vEAnUkmOzKdEtQ3/QWi8rCX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10501
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 10, 2026 at 09:16:49PM +0800, Wang YuWei wrote:
-> dma_chan_terminate_all() frees all descriptors but leaves vc->cyclic
-> pointing at the active cyclic descriptor. If a period interrupt has
-> already run vchan_cyclic_callback() and the vchan tasklet has not run
-> yet, the tasklet later reads the callback from the freed descriptor:
->
->   CPU0                                  CPU1
->   axi_chan_block_xfer_complete()
->     vchan_cyclic_callback(vd)
->       vc->cyclic = vd
->       tasklet_schedule()
->                                         dmaengine_terminate_sync()
->                                           dma_chan_terminate_all()
->                                             vchan_get_all_descriptors()
->                                             vchan_dma_desc_free_list()
->                                               -> vd freed
->                                           dw_axi_dma_synchronize()
->                                             tasklet_kill()
->   vchan_complete()
->     vd = vc->cyclic          <- freed
->     cb = vd->tx.callback     <- garbage
->
-> tasklet_kill() waits for the scheduled tasklet rather than cancelling
-> it, so dmaengine_terminate_sync() does not close the window. Any cyclic
-> user can hit this, e.g. ALSA via pcm_dmaengine. It was found with an
-> out-of-tree 8250 driver that runs UART RX as a cyclic transfer, where
-> closing the port crashed in the tasklet:
->
->   Unable to handle kernel execute from non-executable memory
->   lr : vchan_complete+0xbc/0x23c
->
-> The window is normally only as long as it takes the tasklet to run, but
-> it grows when the tasklet is delayed under heavy interrupt load, which
-> is how it was hit here.
->
-> The active descriptor stays on desc_issued in this driver. Take it off
-> and pass it to vchan_terminate_vdesc(), which clears vc->cyclic under
-> vc.lock, as other virt-dma drivers do in terminate_all().
->
-> Fixes: 1deb96c0fa58 ("dmaegine: dw-axi-dmac: Support device_prep_dma_cyclic()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wang YuWei <1973615295@qq.com>
-> ---
+From: Yadong Qi <yadong.qi@linux.alibaba.com>
 
-It is not urgent, wait for
-https://lore.kernel.org/dmaengine/20261119-submit-sun4i-dma-callback-lifetime-v1-v3-1-3935aef58db9@gmail.com/
+[ Upstream commit 18817028301de963a3a25f6d7d652d1d3b79f570 ]
 
-use new vchan API to fix this problem
+__set_fixmap() installs a new PTE with __set_pte() but never invalidates
+the TLB; only the clear path calls flush_tlb_kernel_range(). The
+dsb(ishst)/isb that __set_pte() emits makes the new PTE visible to the
+table walker but does not invalidate stale TLB entries. Overwriting a
+still-valid slot therefore leaves the old translation cached and
+violates break-before-make: accesses may keep hitting the old output
+address, and changing the attributes of a cached entry can trigger TLB
+conflict aborts or CONSTRAINED UNPREDICTABLE behaviour.
 
-Frank
+Two in-tree callers overwrite a valid FIX_EARLYCON_MEM_BASE slot:
 
-> Tested on the v6.1 based vendor kernel on the hardware where the crash
-> was seen; build-tested only on mainline (arm64, W=1).
->
->  drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> index 7520c78f5..4d41c7538 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> @@ -1182,6 +1182,7 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
->  {
->  	struct axi_dma_chan *chan = dchan_to_axi_dma_chan(dchan);
->  	u32 chan_active = BIT(chan->id) << DMAC_CHAN_EN_SHIFT;
-> +	struct virt_dma_desc *vd;
->  	unsigned long flags;
->  	u32 val;
->  	int ret;
-> @@ -1202,6 +1203,17 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
->
->  	spin_lock_irqsave(&chan->vc.lock, flags);
->
-> +	/*
-> +	 * The active descriptor stays on desc_issued. Hand it to
-> +	 * vchan_terminate_vdesc() so that a cyclic callback still pending in
-> +	 * the vchan tasklet is dropped before the descriptor is freed below.
-> +	 */
-> +	vd = vchan_next_desc(&chan->vc);
-> +	if (vd) {
-> +		list_del(&vd->node);
-> +		vchan_terminate_vdesc(vd);
-> +	}
-> +
->  	vchan_get_all_descriptors(&chan->vc, &head);
->
->  	chan->cyclic = false;
-> --
-> 2.34.1
->
+ - earlycon: earlycon_map() maps the UART before match->setup() runs.
+   If setup fails, con->write is unset, or the DT reg-io-width is
+   unsupported, the slot stays valid but no console is registered. The
+   console_is_registered() guard only blocks successful registrations,
+   so a later attempt (e.g. a failed DT earlycon followed by earlycon=
+   on the command line) remaps the slot to a different UART.
+
+ - samsung_tty: apple_s5l_early_console_setup() overrides the
+   just-installed entry from PROT_DEVICE_nGnRE (FIXMAP_PAGE_IO) to
+   PROT_DEVICE_nGnRnE on the normal successful boot path.
+
+Both are valid-to-valid changes (different output address or memory
+type), which arm64 requires to be break-before-make.
+
+Fix this in __set_fixmap() by invalidating any existing valid mapping
+up front: clear the old PTE and flush the TLB, then install the new PTE
+only when setting. The old translation is gone before the new one is
+created, so the two can never coexist in the TLB. A first-time mapping
+(old entry invalid) skips the invalidation and pays no extra cost, and
+clearing a slot is handled by the same step.
+
+A clear (!flags) always clears and flushes, even when the PTE is already
+invalid. An invalid PTE does not imply an invalid TLB: another CPU may
+have cleared the PTE but not yet completed its TLB flush, leaving a stale
+entry cached locally. Take KVM arm64 VNCR unmap path as example: in
+this_cpu_reset_vncr_fixmap(), a CPU that loses the atomic_xchg_relaxed()
+ownership race in unmap_l1_vncr() still calls clear_fixmap() on its own
+slot. Gating that flush on pte_valid() would let vcpu_put() return while
+the winner's TLB flush is still in flight, so a vCPU from another VM
+could remap the slot with the old translation still cached. The
+unconditional flush preserves clear_fixmap()'s TLB shootdown guarantee.
+
+This belongs in the callee, as on x86: __set_fixmap() there calls
+set_pte_vaddr(), which flushes the TLB unconditionally after writing the
+PTE. x86 can flush after the write because it has no break-before-make
+requirement; arm64 must invalidate and flush before installing the new
+valid entry to avoid TLB conflict aborts.
+
+Fixes: bf4b558eba92 ("arm64: add early_ioremap support")
+Cc: stable@vger.kernel.org
+Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
+Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+[ sashal: Retained __set_pte() instead of __set_pte_nosync() followed by emit_pte_barriers(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/arm64/mm/fixmap.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
+index de1e09d986ad2..ab82d32bbb622 100644
+--- a/arch/arm64/mm/fixmap.c
++++ b/arch/arm64/mm/fixmap.c
+@@ -123,11 +123,18 @@ void __set_fixmap(enum fixed_addresses idx,
+ 
+ 	ptep = fixmap_pte(addr);
+ 
++	/*
++	 * Break-before-make if the slot holds a valid mapping. Always
++	 * flush on clear since another CPU may have cleared the pte
++	 * without completing its TLBI yet.
++	 */
++	if (pte_valid(__ptep_get(ptep)) || !pgprot_val(flags)) {
++		__pte_clear(&init_mm, addr, ptep);
++		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++	}
++
+ 	if (pgprot_val(flags)) {
+ 		__set_pte(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
+-	} else {
+-		__pte_clear(&init_mm, addr, ptep);
+-		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
+ 	}
+ }
+ 
+-- 
+2.53.0
+
