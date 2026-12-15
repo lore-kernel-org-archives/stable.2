@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338799;
-	b=KHHTDN++ZQ7S/zgJ0mlkcie/XuQpm7ivnOoGdBdFJso7cUOt181M9iHSBcR5WQ6IUXfx
-	 x1ajLxKxrTHYzaFYdbNLqba1ZAWElEjye8kwda+PhDxQjE75a13GmR25pQ/OJZX1E18xr
-	 L6/nOdqg47aIVyLNahvYmX/mD+XDfZgNLHRvovyo/IUzRG4MZFD+XhdmsT/yV35FHV96A
-	 mnAa0Di0ZTOWeZwFyofVA36+bRr9ankWHUrjLSxy6SWD7k8yjJvoG58X+Y4FDfyESPBSI
-	 G7egw5n+QtPStglNAEmjOo5xkXUOBN0kve9KcxQ1pJ3UrYcVv1Er+O4XJHxmVXuq0/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338799;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=NUCC0vbODVajEwsBe85ITsUfV7Gtzq2kJOCHF3xVjRA=;
-	b=tvlBeKU2xVhKV5gTI9X6ex+dItNMIyCFuqFLy5ilpErXSfQXa7qsWkRpMLDvizJp6x8d
-	 II1/IptiMN47iHu9pxU5oFBEkz4yUI3W89vzpFKB8zibEuexaBZtueI1NRE5r3Go3fSb8
-	 Im3ceZjaZZLmhSKk17qmN4gzxe5RRb6erNepgUaIDPHn4fYXm5e+Eah+MeBpdZHIcvKiZ
-	 duZQGcY6YCNuVzd0QgHSkSZ9PslkwGDzvnYcquQw35Jk+X50m4/vt2Ya8wqMC/ILgdUWM
-	 9MmsJriBYXyAvs12Cn1Q5AV5MPfMUvLGav7uAQkRQNMRFMJrfI5R80X3JUv9PFYiMAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db4mkiOz;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797338884;
+	b=0LC4rBE5J2vxZoYOM9pdKJPRJOgSj9CVWEi57InLzEPoXoenelHlxegVJ3u+/CXwMsGQ
+	 D+R5O5vAJ1OOjjf2N9lveqkaV0JR6BeYZFo60WehehZ7hl/55jGe78rr0iLA6Kyb14vw9
+	 sXs+ssEuBGZVlKGApEj9M7JApNXvkypfrZ9lvblpRMWIi6liUwpKjXFl1S9wTub4WQ0rc
+	 spfTt3/A7lGI9Ab8okkdbm97H1JLwDrTQQstO9JhHbNRdgQFqhY49bHQtTsLN0Xj8EiCJ
+	 x2Bp4eiLpzgJf+mN8wOYx5E/qbvwwd2wjZQC0QIKBj2SCrVm/mDBbR1rZlZfFLZv8DQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338884;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=;
+	b=jA15vgP9pc8Nh8kxaJutpVK3rN0xKsoJ78u4/GnIRHrls02YnWsi3vbEY6Ls1bOBqTCf
+	 wPiUsD26+VQm6w4ni9mHAZi3ZVi5SyKmdpk7mfeJ6N/MbUQX4y6P/jzMS/iktWsAkqt2j
+	 WYUhwOrYWGR1GseydbzoDTFTVgivPOqrC+4ZbWydqN+Ugzp8T9lfXmKeJp4ZBPzKJW/Fp
+	 D49+U8+YblfL/UlRJCbuy5PsyJOh3zT1WbNNFtWHQxSoTPYT3VY/MBdYcPkQYgj6wIooC
+	 13AD/R2w5zVmQhJlpPRD55S1KIzjth7QvDi+VgvvbnRyLx+8X4CwJt6RnwuDlnIoC8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9BYojIg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572FA606A31D;
-	Tue, 15 Dec 2026 12:46:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65128606A31D;
+	Tue, 15 Dec 2026 12:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db4mkiOz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797338800; x=1828874800;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=NUCC0vbODVajEwsBe85ITsUfV7Gtzq2kJOCHF3xVjRA=;
-  b=Db4mkiOzQOGT+NlX+Sijs+M3WzTj1BiC1H4sWz1EKfvGB7jFVqVqaEHL
-   QuvyCh8ZvjHJlozPViYmvfY4IcovQ0DIleCAMHgzIz8WyEOLfy92ArV2y
-   5q9tI984Qo+cEgyzXQm7dj9XN0b7cW3+5UIq2aZaNMR2lzRFSDZSYEz8R
-   hUWXijou1/CmyJDQOwJPA9oK51205RTPsf7rb2933117dd1t2MOC+XjZG
-   oYfCCpcW47X7MZS1+oKCjjoghuelhs6d64DEUjMEmrlYOcdkLd3F+gyB7
-   uPMnFDwwY49T8Mx5VP3wp6qOXi7iJfIky0ofYtZXSbSEcigrXWT79I06J
-   Q==;
-X-CSE-ConnectionGUID: mNn7eZ8ORxWDsYszq5/x1g==
-X-CSE-MsgGUID: UCo70/yFSbeCq+OXxV7zsQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6377971"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6377971"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:46:39 -0800
-X-CSE-ConnectionGUID: DKtjPb8vTQeCYipUUQPgAg==
-X-CSE-MsgGUID: Y62Ai+1kSg+ucSXxjhp92w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16905977"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 04:46:36 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 31AE59B; Tue, 15 Dec 2026 13:46:35 +0100 (CET)
-Date: Tue, 15 Dec 2026 13:46:35 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Dan Carpenter <error27@gmail.com>, a-govindraju@ti.com,
-	rogerq@kernel.org, radhey.shyam.pandey@amd.com, sven@kernel.org,
-	ethantidmore06@gmail.com, marian.c.rotariu@gmail.com,
-	sashiko-bot@kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] usb: typec: tipd: fix stale connect error in polling
- mode
-Message-ID: <ayE2q2O7fPWqixgc@black.igk.intel.com>
-References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
- <ax0fmBcws5hfstzR@stanley.mountain>
- <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9BYojIg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797338884;
+	b=E3rBTwiGiD+XBFHETWU4qPqxJWDHbz/4fhKIEW7GVVwnMhkY2WBiUcvTbIlUoz3kyoGY
+	 fU1hfZ6rBmTSpoFNAh8HO6qV8xB3hgqyiqaMLOl87rzEm2J9WJPxocQs6O3Qd8X+j5EQg
+	 u44t0tWtZHkMOaRuisnpmSUbz2qmzOkX3plY4ZcbipqM+p2hVv6lJ0Nd5a3l7RA7Lsc6r
+	 SS7STLiKcLtWd0qo3Q/BmhGDcGvEByIiF5tUzPtAx8mpGhtb+QJXJDn1S+zaSgPtDUxhK
+	 nWX1N3ePjW0aYmG6GydviYMzvRmKd+EmjTXQE2o55BAdqfVji5cQ/pTXLb2ngh58eJg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797338884;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=;
+	b=vJqGwTm2yaSBzv0NYbpowTEpZ7arWOOflZgCfLj+86T5D8jm0jFystTpKZIpZ2s5F7L8
+	 v7+7RNQTRbF/dCS6TKJFnHoTFBW5syErpjNizYURlw17WrkiNM+LustETxNUqBZcPvUTT
+	 5xXuM9YvoyFZVr4S3i2JdfaXEhZeuriCyKCOlMCMAVuztR0s9QLvwplGcHTfCeA1b0xTW
+	 Zg/Fj8T8s/dk/wW8Qjgi0QkPic6RpLjkMkMf0snxfx+QzEFMVCIMW4e0OnvTdlMioZWh6
+	 R3/6hHZk9pSyKfGMl44a5cIorXP7pbukOOFjig7B/GBUeD22FJYKBe/qd4GTenPaHGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 89E4F1F00936;
+	Tue, 15 Dec 2026 12:48:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797338883;
+	bh=anUrXfUUuN5+c/N5ZkjsGzFs17ki/3rhd4+dugTGkfA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=i9BYojIgjSRgxNKsiBEr5AO52Xn850YVzGFOomPYmvdCP9c5ZQznfEqRaglOD/ukk
+	 rw0cCiOqBl656J0nT2NwjpGqMN/hBdGqshnxsku513Mbgk3i07s0ZoIII4sPGIX8Dw
+	 TbES7GzV5l6NxvPILEneMm++ertwvEAn9niW8tFaFafyAPH3EAs2/ThcDbjABOMWOy
+	 sLInL/k+DJvJaPPjskOOK+e2zUDF3zBnJCQ4o82wbpyB4qqjHzDw5qAinfJlodG1RF
+	 uskA9tY3EkOKHC4Bw9tRcBwhrKbfuX5DW1nddFw2emHPblGetJttRR1pbQSabSJaFf
+	 N80heHU2yOvbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1FC2354133;
+	Tue, 15 Dec 2026 12:48:03 +0000 (UTC)
+From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 21:48:03 +0900
+Subject: [PATCH] rtc: mt2712: Fix year read back from 2028 onwards
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,38 +82,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-rtc-mt2712-year-v1-1-358af570a67d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1iK4OBqxgXMHS0JvykMxoI4
+ e4OuvwW720QxVQiNMUGJh+NOo0ZdCrAP9vxIah9NvCZK2JyaMnjkPhKjKu0hqGsXH0JNTkWyNV
+ sEnT5HW/3v+O7e4lPxwb2/Qu4ulk2cwAAAA==
+X-Change-ID: 20261215-rtc-mt2712-year-f46593f9152e
+To: Eddie Huang <eddie.huang@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797338883; l=2098;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=T8YIw63+X8kE3bIiN0sy6tlaU7k4p/a2Qg9O4+h/z6o=;
+ b=Ag2/b805JB+97pWhv5HAyFpGPSh7u8RKfCGVNjf2PB+TYdZiqAGAbKRCTziQpEPfwaVy+pKwx
+ Ax7be1SIftzAoaJvVebVm/uTBsZyyGx3/bpV9m5oFg0/l0EayrBQJOE
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
+ auth_id=1884
+X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Reply-To: nemu1.2500.o.o@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 10:48:23AM +0000, Lingfei Cheng wrote:
-> If the connect callback fails, tps6598x_probe() logs the error but
-> continues with interrupt setup. In polling mode, it queues tps->wq_poll
-> and then jumps to err_disconnect because ret still holds the connect
-> error. This leaves the work queued, so tps6598x_poll_work() can run
-> after devres has freed the driver data.
-> 
->   BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
->   Read of size 8 at addr ffff888010dce8e8 by task kworker/u8:0/13
->   Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
->   Call Trace:
->    __asan_load8+0x94/0x100
->    regmap_raw_read+0xa4/0x8c0
->    tps6598x_block_read+0x12b/0x200 [tps6598x]
->    tps6598x_interrupt+0xf1/0x540 [tps6598x]
->    tps6598x_poll_work+0x4a/0xc0 [tps6598x]
-> 
-> Move the ret check into the client->irq branch immediately after
-> devm_request_threaded_irq(), so only IRQ registration failure takes the
-> error path. Polling mode no longer inherits the connect error and probe
-> can complete successfully.
-> 
-> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
-> Cc: stable@vger.kernel.org
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+The year registers hold the number of years since 2000 in 7 bits. Both
+readers add 100 before applying the mask instead of after it, so the sum
+wraps once the register value reaches 28.
 
--- 
-heikki
+For 2028 to 2097, tm_year ends up between 0 and 69. rtc_valid_tm()
+rejects that, so the time cannot be read. For 2098 to 2127, tm_year ends
+up between 70 and 99, and a wrong date from 1970 to 1999 is returned as
+valid.
+
+Mask the register value first and add the offset afterwards.
+
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message.
+
+Fixes: 64823360a829 ("rtc: add support for the MediaTek MT2712 RTC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+ drivers/rtc/rtc-mt2712.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/rtc/rtc-mt2712.c b/drivers/rtc/rtc-mt2712.c
+index 2dbd51a00..85021a843 100644
+--- a/drivers/rtc/rtc-mt2712.c
++++ b/drivers/rtc/rtc-mt2712.c
+@@ -148,8 +148,8 @@ static void __mt2712_rtc_read_time(struct mt2712_rtc *mt2712_rtc,
+ 			& MT2712_DOM_MASK;
+ 	tm->tm_mon  = (mt2712_readl(mt2712_rtc, MT2712_TC_MTH) - 1)
+ 			& MT2712_MTH_MASK;
+-	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_TC_YEA) + 100)
+-			& MT2712_YEA_MASK;
++	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_TC_YEA)
++			& MT2712_YEA_MASK) + 100;
+ 
+ 	*sec = mt2712_readl(mt2712_rtc, MT2712_TC_SEC) & MT2712_SEC_MASK;
+ }
+@@ -205,8 +205,8 @@ static int mt2712_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	tm->tm_mday = mt2712_readl(mt2712_rtc, MT2712_AL_DOM) & MT2712_DOM_MASK;
+ 	tm->tm_mon  = (mt2712_readl(mt2712_rtc, MT2712_AL_MTH) - 1)
+ 		      & MT2712_MTH_MASK;
+-	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_AL_YEA) + 100)
+-		      & MT2712_YEA_MASK;
++	tm->tm_year = (mt2712_readl(mt2712_rtc, MT2712_AL_YEA)
++		      & MT2712_YEA_MASK) + 100;
+ 
+ 	return 0;
+ }
+
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261215-rtc-mt2712-year-f46593f9152e
+
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
+
+
