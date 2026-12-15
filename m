@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359710;
-	b=dh+0t6N/Qg5kAN6VIqWgK1RniWC+qpRU7CqYn7L6en5pSTvSWDLy9WxPaYMuU0B55To9
-	 2sd7i9mkFoa+fgslxJY096A0MgJMTUhPWDwSPpu7M09koUEiJW+xBft0NOrDnTV0X1Dti
-	 JCVCJG3q0ErWa9f6NCCcyDIOLWYE7xSLApuj702Opyf+5Vu8lJWGltHpjTilimFmV0r9W
-	 A9WI7cv3ItDPxwuvVSTZUl5p+JAsVSqq6mMwYxAuCxQNkCqZcrCoiZdo+1HnxZ7qBIH7g
-	 YLyBhf26VYe4RpRIegKnqIHs7YyNbhOYqFBVRd2KMGO2bxPesRh7LgAKbKxehWSWKmA==
+	t=1797359744;
+	b=DVlKneWcRBJCkfoJc7La0YSqb4CALRwB5X8N59pgriLpATyEXSUoZxCTrziZQrGysODS
+	 xl4TvAP4zqad3juLNnQcV+h2nUv0QM0uuFF1ud+BHniFJWWetYWqX7nRprEf+vjvYDvv2
+	 cgpMC7yYdtmAVQ/ArJObWy0lrkVMNiFVj5bxS07JJT8wG5ElFG6UbDric4En3ni8gzvVY
+	 rHd0QWqBkq2dY5yQ3fIqBIVZOZpUarCwU0DTPqRphC8SXDxduyuzaKtjrTvZH6QNfc4hm
+	 3Wnvc2gsfkc780XDQl0TebhAq6Zq3auz6PadZH97UmHJ3DWC9NbQ0oZI+Nt7m4xH5wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/2xkJgju5zPwVBPi6ZTuFFZsrlOQ9TXSRj+/7GlcWq8=;
-	b=ZpcnRW/GAE4YgxRRnZGPrUrxtTaoAXF4SgJTI+9W93arnGXLsTfufuK3CWpdRx2JjnN4
-	 nfYuqfQ+sKBHcJtIRJfByBcycSDTYFFytH9fhskM3CwzuYP92uFWc/2k9f7Cmc6GhPKt4
-	 8FTgznT9hVA5SwTY9lfiRYTk0W5GqumADukUlsQT3aGVut9fLqW8+orvPY2mr1H2t7Kk8
-	 EXz9EfvRhld40JXahXfJRmo5c8CBwz1ySaSBPGlGpNijycUBoYKrhM21BSkIXLVVJS7E7
-	 D9TeceO0L8LVz1tsJv2r8eJwkQm7OL/u5AbFeO1R89aI8pwr9awG+Ij496ogVLQMyWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359744;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=s8w+2+yy6LTRzx3DPjG2/qr69Ax0hrdQLuBIfUvJLfo=;
+	b=4hf7KBntv8FgUAoGe3obRNuRY2aYkHTE4Ln1ShVyf3+RCLi0L2XKJbZDbxlBJqjW97oj
+	 fI/b5/ApNYeXp4Sam6xFGJFSAaoIWxtK8Lzu7yLanKqcWweFKW3zDVmk6szrNCdInHQ5/
+	 WF08CXagexOsyMmS/Y8Is/8+xIDcDwQPmBCQ8Gcrmv2zzKQ6THdB5X0ku4i9ISklxCEJ4
+	 BvOWDPQYdjAUxR9ylQpqXdVY8zP2HyeLRA6Y0n7OLgq+FlhzeoDbDT49zHmBmWpGKaXio
+	 vJbkYg95MdKO/G3HR9jftB+NhRkRM1Bq7o0CPMW7/k5h9zFs3AZsspdTT3TsS1Gl9Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BG7mbvUn;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMp4wsWC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D5A606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:35:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1D5A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF15D606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BG7mbvUn
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso10090545e9.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:35:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797359708; x=1797964508; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/2xkJgju5zPwVBPi6ZTuFFZsrlOQ9TXSRj+/7GlcWq8=;
-        b=BG7mbvUni1CnKqI5KXf+wcCWB6UjhR7hhj7wjxjQAHaopFt+ft79meKx3SkFOnReBM
-         jQBMtnfpUnxm2Ho8StzeevKXaPFr4AAlG0AJPC+HsitC0hY62UYMUsaGuF0UPrO25LW8
-         MP1cXmfacQu9ZrQvnQAo9qsDyJFyWgagerd//Dshul50GredfGE166RMEC6UX1wcit9u
-         u5/1D6u2wj7eDR4NThoMJ/h6niqDKvq8l/UcxK93L7feDwfp8P5bxqWH2PRBniJSBaAb
-         Zeld2oQXR5zlXN5H5NOaOWFl6ilP4BpbF9K/TthE8alxmdaW/8ZO2Pky9UURQ87YyHu3
-         R/dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797359708; x=1797964508;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/2xkJgju5zPwVBPi6ZTuFFZsrlOQ9TXSRj+/7GlcWq8=;
-        b=D9gkUwiDRr14r9b9XnqMM6KDgX/s25KKf0cRLe6Wj3P2J/NmI1Li/TtrNn7SlShKqS
-         5N8ictxdncGqwGDs7RKyTmkCEwzjiq0b5Geo82iaRl5d5TvvPyCpqupPxm6/461m1HAZ
-         mWTUfO8Dlws5LgxT41IGUjri4TVA8eCukT6hToBtLlXuKi1+DJ7bQBsGnVD5OxbT/zzA
-         VFU+BC1rE6gchrcY7bkIsEPA+DhEw54C83eIC49vMAewpP/4s7eq7lzP6zubzv0F8Q4f
-         7prtDlpjEAZ/+WWMAUqaMGO7GqRKz1P/6c3a3BydndBHC5mUdI16c6z2gqYAJSzvCJ7Q
-         znzQ==
-X-Gm-Message-State: AB4q+uHLTymutUfHxvLWlANIDWgyQjD6HvjBYR+Qu89l6am9++RF6MVa
-	rLpyZtvW71DzCZUAH9FePL6hvpHreh4eMVNtlzNsd4RdgmQKanpcwLlGUMVbQPSc/mER3g==
-X-Gm-Gg: AZFdTZePBgUaYNbHA9unYC80lqtpyepDtUkQtFVMsvajHuyTh7aXlkrJ+NH6pAE7bHB
-	7fs2lVB/lgs4JN4+jQ9yKJI8t4KijClAhMhZGmIlEfQwgsR9trhDxClAa3qsQVrRpS7dnKAhhir
-	1TttwrxCu5qNAvIVvd1u60fPEhTueMQVVeRlwMcKHDFH+FK/7xcijEyUOT8tDVVUBvHBiKKJD2Q
-	Hqka4oUscrYm9FEOhvTPXaNImavrkw/hro+h42+T5iPn/Nb0iCoHXct0cGv8oW4yG2mhnWe6+iN
-	mM9ICLaVFqyUXtLwRQGgU7apFs0sY8dH28gjt2TgF6HGLX9WzjAups1vam70QusbvWtTWQhGeIW
-	f2CjifUawOA2L11v8HZN6aL77Q95CaJ3gq4OE33SMyEmje2RGY2wB8aCxh2kXHxK3ZUxkksitA6
-	x3Nl7bvCJwtslICK8rNhYNsVjMViim5eBldrP7RrnA8uYy/Zl2rnr8A46f6Jrg30o2S26cuUl8+
-	ADYOKSIyQ5i5H9nddECflwh00ZAp4B0bf0KRdJoT4ykit9twr31/qb59Su0/siBErzHKf6o2arh
-	Kq0+S96ftjGTvx8tRkuc9pFXAHS7Ce72DD7vnwVtidPyGZfY
-X-Received: by 2002:a05:600c:64c7:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bd92e4f383mr1821075e9.34.1797359707885;
-        Tue, 15 Dec 2026 10:35:07 -0800 (PST)
-Received: from federation.lan ([194.105.5.28])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm60251535e9.5.2026.12.15.10.35.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:35:07 -0800 (PST)
-From: Mahdi Yari <m.yary16@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMp4wsWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EA01F00936;
+	Tue, 15 Dec 2026 18:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797359744;
+	bh=s8w+2+yy6LTRzx3DPjG2/qr69Ax0hrdQLuBIfUvJLfo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dMp4wsWCdY2cYN8CVrDugJc8yJXpd06LAkk7k2iHLotk+pqt+XCYD8OV3L1LR30ec
+	 yfwdAWv2LS88+iH9oWrRDfs2vB9v079+z7WlSFELl+3Bwve2QD5SQyTb+9rkyDJ5Bh
+	 vkYImC4wGh0+kTlz587sVfiO4eGshw5nvdLFnYBJ641FftxZHVPnLkH9lIaOzmfpK1
+	 87+AMg/8H1m2ZOsMFjyVc86talnbetERc8W2PsGvBzx5YCILADCJVi6WRlINjD5Mkn
+	 9YzOecfPz1Bvyhc340qcNGKxOqvw6Xtj7NbXyJh+a5aSpPqsEmUgmR7d3GzbidLen5
+	 gejlhP/1i6EeQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12.y] usbnet: don't lose rx mode updates that arrive during set_rx_mode()
-Date: Tue, 15 Dec 2026 22:05:03 +0330
-Message-ID: <20261215183503.1388823-1-m.yary16@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026121556-punk-impound-8918@gregkh>
-References: <2026121556-punk-impound-8918@gregkh>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] can: isotp: use a private mutex instead of lock_sock()
+Date: Tue, 15 Dec 2026 13:35:42 -0500
+Message-ID: <20261215183518.1358330-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121540-envy-preorder-fbb5@gregkh>
+References: <2026121540-envy-preorder-fbb5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,106 +61,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-commit 90184cf628a974db485023fa033338c56cfb51c7 upstream.
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
-minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
-may sleep in a control transfer. If the rx mode changes meanwhile,
-usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
-trailing clear_bit() wipes that request, so the rerun finds the bit
-clear and the new filter is never sent.
+[ Upstream commit c781fc329528ca26db2c4005d1e6efb92aa256e6 ]
 
-This was observed on a machine in real use: an OpenWrt router whose LAN
-port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
-AP. After boot or a USB replug, WiFi clients could not reach hosts
-behind the USB port. The bridge enables allmulti and promisc while the
-first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
-request as the only one, without promisc:
+isotp_notify() takes lock_sock() of a socket that is bound to a
+vanishing CAN device while holding RTNL. Any path that holds the socket
+lock while accessing user space can therefore block RTNL. Since
+commit 43c973a0887d ("can: raw, isotp: copy socket options outside of
+lock_sock()") the CAN_ISOTP specific socket options copy their values
+outside of the socket lock, but the generic SOL_SOCKET options in
+sk_setsockopt() and sk_getsockopt() still access user space under
+sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER, SO_LINGER or SO_TXTIME.
 
-  S Co:1:009:0 s 21 43 000e 0000 0000 0
+CAN_ISOTP only uses lock_sock() to serialize the binding and the
+CAN_ISOTP socket options. It does not use the socket backlog, as the
+received PDUs are queued directly to the socket.
 
-so the adapter keeps dropping unicast for other MACs. Setting promisc
-by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
-it. The cause was found by reading usbmon traces and the code, with
-the help of an AI coding assistant (Claude), which also helped write
-and test this patch.
+Replace lock_sock() with the mutex conf_lock in struct isotp_sock. The
+generic socket options do not take this mutex, so they can not block
+isotp_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the CAN receivers in isotp_bind() are
+still done under the mutex, as they have been under lock_sock() before.
+isotp_release() drops the mutex before synchronize_rcu() and the
+hrtimer cancellation, as the socket has already left the notifier list
+at this point.
 
-Reproducing it needs no kernel changes: add the cdc_ncm port to a
-bridge, replug the adapter (or reload the usbnet modules) and watch
-usbmon for "s 21 43" requests. The race does not hit every time.
+Following a Sashiko feedback for raw.c it would make sense to copy the
+content in isotp_getsockopt() under the new conf_lock mutex too.
+This change will be addressed in a follow-up patch as it goes beyond a
+simple lock replacement intended for stable.
 
-Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
-so a request made while it runs is handled by the requeued kevent.
-No retry is lost: the bit was already cleared whether or not
-set_rx_mode() succeeded.
-
-test_and_clear_bit() is fully ordered, but the set_bit() in
-usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
-already running could see the bit before the rx mode change behind it,
-such as a new multicast address, clear the bit and send the old
-filter, and the requeued kevent would then skip the update. Add
-smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
-test_and_clear_bit(). It goes there rather than in
-usbnet_defer_kevent() so the other events are unchanged.
-usbnet_defer_kevent() starts with the set_bit(), so no access sits
-between the barrier and the atomic.
-
-Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
-AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
-this change backported. In runs where the race hit, the unpatched
-kernel never sent promisc (4 of 4 module reloads) and bridged traffic
-failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
-2 replugs) and bridged traffic worked. Those runs were without the
-barrier, which compiles to nothing on x86. Not tested on a
-weakly ordered CPU, not run-tested on net and not tested with kernel
-selftests. On net, usbnet.o builds with W=1 for allmodconfig and
-allyesconfig without new warnings.
-
-Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
-Link: https://patch.msgid.link/20261203111359.36444-1-m.yary16@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ This tree writes "test_bit (" with a space, so the old lines of the
-  last hunk differ from upstream. The added lines are identical. ]
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Cc: stable@vger.kernel.org # depends on "can: raw, isotp: copy socket options outside of lock_sock()"
+Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-4-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Adjusted context in isotp_release() for the missing sock_prot_inuse_add() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/usb/usbnet.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ net/can/isotp.c | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index e50b5cd42..d12c4ee69 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -1155,6 +1155,10 @@ void usbnet_set_rx_mode(struct net_device *net)
- {
- 	struct usbnet		*dev = netdev_priv(net);
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index a5ec3bed1c510..9ca657e147a2c 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -180,6 +180,7 @@ struct isotp_sock {
+ 	struct list_head notifier;
+ 	wait_queue_head_t wait;
+ 	spinlock_t rx_lock; /* protect single thread state machine */
++	struct mutex conf_lock; /* protects bind and setsockopt */
+ };
  
-+	/* order the rx mode change before the bit, pairs with
-+	 * test_and_clear_bit() in usbnet_deferred_kevent()
-+	 */
-+	smp_mb__before_atomic();
- 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
+ static LIST_HEAD(isotp_notifier_list);
+@@ -1481,7 +1482,7 @@ static int isotp_release(struct socket *sock)
+ 	list_del(&so->notifier);
+ 	spin_unlock(&isotp_notifier_lock);
+ 
+-	lock_sock(sk);
++	mutex_lock(&so->conf_lock);
+ 
+ 	/* remove current filters & unregister
+ 	 * the tracked reference so->dev keeps the device's receive lists
+@@ -1503,6 +1504,8 @@ static int isotp_release(struct socket *sock)
+ 	WRITE_ONCE(so->bound, 0);
+ 	so->dev = NULL;
+ 
++	mutex_unlock(&so->conf_lock);
++
+ 	/* Always wait for a grace period before touching the timers below.
+ 	 * A concurrent NETDEV_UNREGISTER may have already unregistered our
+ 	 * filters and cleared so->bound in isotp_notify() without waiting
+@@ -1519,7 +1522,6 @@ static int isotp_release(struct socket *sock)
+ 	sock_orphan(sk);
+ 	sock->sk = NULL;
+ 
+-	release_sock(sk);
+ 	sock_put(sk);
+ 
+ 	return 0;
+@@ -1568,8 +1570,8 @@ static int isotp_bind(struct socket *sock, struct sockaddr *uaddr, int len)
+ 	if (!addr->can_ifindex)
+ 		return -ENODEV;
+ 
+-	/* lock_sock() serializes the binding with isotp_notify() */
+-	lock_sock(sk);
++	/* so->conf_lock serializes the binding with isotp_notify() */
++	mutex_lock(&so->conf_lock);
+ 
+ 	if (so->bound) {
+ 		err = -EINVAL;
+@@ -1579,7 +1581,7 @@ static int isotp_bind(struct socket *sock, struct sockaddr *uaddr, int len)
+ 	/* A transmission or reception that outlived a previous binding
+ 	 * (unbound by NETDEV_UNREGISTER) may still be draining; the FC/echo
+ 	 * and RX watchdog timers bound how long this takes. Checked together
+-	 * with so->bound in the same lock_sock() section above, so there is
++	 * with so->bound in the same so->conf_lock section above, so there is
+ 	 * no window in which a concurrent isotp_notify() could be missed.
+ 	 */
+ 	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
+@@ -1669,7 +1671,7 @@ static int isotp_bind(struct socket *sock, struct sockaddr *uaddr, int len)
+ 			sk_error_report(sk);
+ 	}
+ 
+-	release_sock(sk);
++	mutex_unlock(&so->conf_lock);
+ 
+ 	return err;
  }
- EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
-@@ -1163,8 +1167,6 @@ static void __handle_set_rx_mode(struct usbnet *dev)
+@@ -1781,6 +1783,7 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 
  {
- 	if (dev->driver_info->set_rx_mode)
- 		(dev->driver_info->set_rx_mode)(dev);
--
--	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
+ 	struct sock *sk = sock->sk;
++	struct isotp_sock *so = isotp_sk(sk);
+ 	union {
+ 		struct can_isotp_options opt;
+ 		struct can_isotp_fc_options rxfc;
+@@ -1793,7 +1796,7 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 	if (level != SOL_CAN_ISOTP)
+ 		return -EINVAL;
+ 
+-	/* copy the option values from user space before lock_sock() */
++	/* copy the option values from user space before taking so->conf_lock */
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		size = sizeof(val.opt);
+@@ -1822,9 +1825,9 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 	if (copy_from_sockptr(&val, optval, size))
+ 		return -EFAULT;
+ 
+-	lock_sock(sk);
++	mutex_lock(&so->conf_lock);
+ 	ret = isotp_setsockopt_locked(sock, optname, &val);
+-	release_sock(sk);
++	mutex_unlock(&so->conf_lock);
+ 	return ret;
  }
  
- /* work that cannot be done in interrupt context uses keventd.
-@@ -1274,7 +1276,7 @@ usbnet_deferred_kevent (struct work_struct *work)
- 	if (test_bit (EVENT_LINK_CHANGE, &dev->flags))
- 		__handle_link_change(dev);
+@@ -1897,9 +1900,9 @@ static void isotp_notify(struct isotp_sock *so, unsigned long msg,
  
--	if (test_bit (EVENT_SET_RX_MODE, &dev->flags))
-+	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
- 		__handle_set_rx_mode(dev);
+ 	switch (msg) {
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&so->conf_lock);
+ 		if (so->dev != dev) {
+-			release_sock(sk);
++			mutex_unlock(&so->conf_lock);
+ 			break;
+ 		}
  
+@@ -1923,7 +1926,7 @@ static void isotp_notify(struct isotp_sock *so, unsigned long msg,
+ 		sk->sk_err = ENODEV;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+ 			sk_error_report(sk);
+-		release_sock(sk);
++		mutex_unlock(&so->conf_lock);
+ 		break;
  
+ 	case NETDEV_DOWN:
+@@ -1982,6 +1985,7 @@ static int isotp_init(struct sock *sk)
+ 	so->ifindex = 0;
+ 	so->bound = 0;
+ 	so->dev = NULL;
++	mutex_init(&so->conf_lock);
+ 
+ 	so->opt.flags = CAN_ISOTP_DEFAULT_FLAGS;
+ 	so->opt.ext_address = CAN_ISOTP_DEFAULT_EXT_ADDRESS;
 -- 
-2.56.1
+2.53.0
 
