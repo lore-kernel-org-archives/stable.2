@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348135;
-	b=RIV+BCTX+14IdIq8C3zQjwm54D1AMAioFcmmCw5QLRSqpz+XcyRqKo3UgwxtAJYdObG3
-	 u/YdSB1uQLSpx+TOwj1NZ2/D8l0lkDhuZiQchziik+gE9P1hOrkqKgyI5sBQjI5cCro7Z
-	 5PdwJvC3X6nKFgLjOFdfUZK3dI9kAvhlo5MCeqcwUjzlqZdwzm3aWgGWL5pU83vbaxw5F
-	 eoQrNJBDtKs4FHTcPeykPwkIxLj5tighZ+LjdjURIs3TxLyU+60l+Byqk7VH+wOLEJkH6
-	 OP8x6koYUL5wt3mrzYLSw+xVqMfqd5fEj01xNWoOXjVMF72H+8e8bUjZkM6hulE5RAA==
+	t=1797348137;
+	b=3Lzex2TC3HAMomT87zC3Svw1DlsiHTXE5JZ9QCQYS47D4fRPzacKhMepLQsIFzEvZ4rQ
+	 mM7kV80XGDBMCasMxRZO6Hyag/x4g260t6z7UF/PufafCov2ieE5irM59QIjgozd+2RJE
+	 lyQ7IDJ66gjlXGMHs31ZhvexJMWnW7eDFQM3kH8KR7BCg0EDkBpQqO8tXwBQZ+5jtWq7z
+	 Qi8H+7ihkZJLHCWLC/ozqh/z/ovafbXy1q3NVl1ZXQ8E8ooIkqI4hsKCHAtfw3s1wdK6v
+	 IaxdlKoNgo0uDTnFfuqN5CSsj4KhRPMNDWu2GJqn3nYdAU/ha/y3dgThQFcxZ7BM7Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k7q3Yb523P3aoNJW/heXhk31pr/F33d78QyCu/3sP9Q=;
-	b=c6pAKkdvL2Y3ctgJfY4jyPZs/jlNwW38Qp43RnPSe+d6UhemS2gEsPhDop7sIOD0VdQU
-	 Qt7JI06D614RSEBwmfTs3mn5feebqhyYGH9Ej6CvDm8a+w59cWtSaGl3rpf/x1uCgnC08
-	 86AxRz8edJGTpp26swKmtpO8I9WGscaVZzsaPh+llyJPwx5+yiPyU1Jp82gtvV2e8KCwC
-	 zxV4CktJiFx/Tr59kGrVdafhk2lXOTVPgPqVNyhfLY851zrQxisiGmxT4apEpWeJdTgDZ
-	 UL24CqqLbaZcbih68s/Fb8q3oNa5ABVs7lOoFDQnT0b81u6sm0Pur2zyEFFrh7OPzmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348137;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CbONrOGNqKvPysE5j+mzxiE+aGoio/O/5dHPjHVB2nE=;
+	b=lpPx+KbQTT1N6+1gtL0aaUPDpczJ69Xz5XXw2GbYcXrb4y0Q7sHVCn+lYlYldJNaicDS
+	 g5tdAsnZccXlMV6a3isAwYeD1csvnr4KlaKUvrQVP4wr4ODBXN3byJ7Z1KF9SlnIsfeti
+	 39zVHqfoA3LESRfeVgsUb/rLpIH6frdji2dFULQmiPzyMVjKg+QJ1p9o6X4XXXZj1qZvG
+	 ay45QHJa6Xdcm5ymPHfcxKkHtS0hcZYS6Q8PnT+FBXkgfaJNe2rVXeAVCf/w2qQEogrM6
+	 OfDbSkUe8aWMe0yCCFDI1kBB57pjK6aGln4a2IXBK438qeFNpuN+wlpyYjTok4OEFIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZrBK1oM;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaCY2EtD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFB8606A33B
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBFB8606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DF4606A332;
+	Tue, 15 Dec 2026 15:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cZrBK1oM
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86443cedf93so386443a34.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 07:22:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797348133; x=1797952933; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k7q3Yb523P3aoNJW/heXhk31pr/F33d78QyCu/3sP9Q=;
-        b=cZrBK1oMoNZL79U8jrAqz3FQFdVIinTZghGazNp+/MYifv+XyU/bumst/rxuWobOey
-         q8jesu9IBMoLP4LwPX37aLIZPCbe6zB65cGfgiPng12il2A5NEapF0Nq83da7GwqrYde
-         G/9QGwM7Fm956ZHvwqWPGayUZjPaU4fNUTG5A8fnjXHObIw76laQ7Iw6FpIZbOJT+xuH
-         Jgf8zUngYkOBQbVMuAz0GRKtzeJjPYobD4UxMY0syhNi1SlM3xKDQvJTiIa2CmSbbHSv
-         D558lHDncA+uR0JGpu1v6tvdv19mfx/mOYSUHdho2mH+fvo2HuxSxP3JnCqoDqWgcjFS
-         bm6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348133; x=1797952933;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k7q3Yb523P3aoNJW/heXhk31pr/F33d78QyCu/3sP9Q=;
-        b=xf8RbIqKVEW2zjXPYRQ/48o6BGB4x0SuABDJBvgbxlGqFBeq7yBV16wSV+44C4S4K8
-         7j4aHGDW1P2yzUNqR+1rmLyFZAUYOhHkCe07ovXm/q43UPzPjqfnWCM+5e8ubPMoH00D
-         c0al9cOihHdWyLf5asalYk29+7CbUY8ParxACjDfwELPLCqbumak4/qV9MGEFRFk1crr
-         +Xz0BU5E8ZYJtA3JcDzC1UVxPqqTfZBOW3RwqDQa2coKk7bed3d2DWvih8WOblAEyLfN
-         qUaEUK+5hNzJs7Du37/xBCMD16J0rbxqlFUrQ+13j0MSv0zLGc2dA1/7ePk7nNYSoGuN
-         GtgQ==
-X-Forwarded-Encrypted: i=1; AL+hErF90LDleXC6UEUVfPvr7PJOq4KjSvGcD3AEWc2YNCUyu+qGOiAHUUzRd9yQHqsQ3j+0UVTUIPA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgQdELVYuERpfaKskASeNzYEHrznTUYTK8aa/ss7t0DqjXtQrp
-	Ya2kj9e+TIfQ5D3nMWWHyHUw5O2w63+oC8T24oUIvQybuvv2wHUE23Bc
-X-Gm-Gg: AZFdTZcsHIMFDkYJhxSM4NnPEs00rA2rH0/bmYzR2C7In2+7PM1FvF8CWP8pFEvZZp7
-	ibcEpwRXUPVfMcLJOT7JqOoZDw/mPdAVLKit248vlTO1raGM9EzklfK+dlX/KaksDPNGOlUVOza
-	TTjinsyZgv3ZkP5Tlput32zQBn67ZEP2KpMp3ZvaswGFErYhHMpq7MLKJamurpg6qYOij3IdiC/
-	FhcR6ljvBjNHif/aH+YG/oBkg8jX596wWVSEDYmEzUIRugN/kfo8h+rEfLg8W/YUyGhyBZlM8vx
-	6GYxYV36cjlwRKju/wKPyS2q6Eqws78+YQFqUL7DqQxt910x7X/euxueqlcGI8A0eLAFrPXHObZ
-	g5ttN0Og4+A2Dq+pk4SGYGpSEbUakTkdUX+wzkaTmAhoidlHhh5THlNyDTrW7ftfkt9XP7cVIXx
-	QqjaHonLfJDtcz+q6jZSHYKueUja6T+R99h6VmQjitPKjzlzTR40yqID9iMiZ6hoiQGsYC3ByxY
-	vl4HbMO/nwq+Z0rfQTid1/fO+Gk27gzDahch2EVGa6ATO43H++RXpl5JiSm4bs7hx5gfAA10qIB
-	Iha5zP3AU3ouSVzsKa4HrVI9bHx5t4yk+bvdGxLzZ6/9wYtbo5srZF6KR1CE7ole9Og5BFJ6gOu
-	7ZH6pfkcqiu3s9iejUVNAfZo7QxOdr1vi2I5m9I9FHlmsw5JcRXFVnoxpuHh3RWeNx6BolwiuOL
-	gYxRQaxnnz+MXyAfsQIWllMMlftQ==
-X-Received: by 2002:a05:6830:2b23:b0:864:52bf:5810 with SMTP id 46e09a7af769-8657994da1amr2025002a34.21.1797348132611;
-        Tue, 15 Dec 2026 07:22:12 -0800 (PST)
-Received: from localhost.localdomain ([68.38.193.185])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961473cfsm2133205a34.8.2026.12.15.07.22.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 07:22:12 -0800 (PST)
-From: Chinmay Singhania <chinmay.singhania@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Chinmay Singhania <chinmay.singhania@gmail.com>
-Subject: [PATCH v4] USB: cdc-acm: do not delay TTY write wakeups behind RX error cooldown
-Date: Tue, 15 Dec 2026 10:22:10 -0500
-Message-Id: <20261215152210.31489-1-chinmay.singhania@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VaCY2EtD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5231F01D5E;
+	Tue, 15 Dec 2026 15:22:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797348137;
+	bh=CbONrOGNqKvPysE5j+mzxiE+aGoio/O/5dHPjHVB2nE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VaCY2EtDuBwxxxLommo4XFR0YgX/9cg8p8ACfDRjqXUwiwIL7FWP9xeugEn4n13qm
+	 TYBDka4oYOQYGVKr/NxRgM1xrWSNfzJg2g5bvlM34LRjmHqcPEyNeTlBVuKNxT761o
+	 e6V+1FT7VrJB44L9Bh/olqF5H6I3N1sl+yUFUO0mrTXdo9zVJl7XMJplxsBOTI5iRh
+	 yUUrROWORi9EFu8vsD0eBbFJ4pxYEmWBaP4SZLy2vPLSM8iXTsH66bmONi2e8UFcqI
+	 /279BWkwyJsIN9c1dbgZ8wk61sg1pRDiCk7+tyDUExHzESbLUKX06MAku0Vjtrvwd1
+	 AtPrJJE2Yo1Zg==
+Subject:
+ Re: [PATCH net] rionet: initialize per-net state before register_netdev
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ alexandre.bounine@idt.com, akpm@linux-foundation.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:22:16 +0000
+Message-ID: <179734813627.3136.2044909817035695854@kernel.org>
+In-Reply-To: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211145715.1650779-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,187 +64,209 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism") merged
-acm->work into the single delayed work acm->dwork so that RX stall
-recovery, RX error cooldown (HZ / 2), and TX TTY wakeups all share
-acm->dwork.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-When a bulk-IN URB completes with -EPROTO or -EOVERFLOW,
-acm_read_bulk_callback() schedules acm->dwork with a delay of HZ / 2
-(500 ms).  If a bulk-OUT URB completes while that cooldown timer is
-pending, acm_write_bulk() sets EVENT_TTY_WAKEUP and calls
-schedule_delayed_work(&acm->dwork, 0).  Because WORK_STRUCT_PENDING_BIT
-is already set on acm->dwork, queue_delayed_work_on() is a no-op and
-leaves the 500 ms timer unchanged, stalling tty_port_tty_wakeup() for up
-to 500 ms.
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
-Because acm_tty_chars_in_buffer() returns
-(ACM_NW - acm_wb_is_avail(acm)) * acm->writesize (typically >=
-WAKEUP_CHARS while even a single write URB is in flight, e.g. 1280 bytes
-on 64-byte full-speed bulk endpoints), a userspace writer already asleep
-on tty->write_wait (such as pyserial with a write timeout shorter than
-500 ms) can miss its deadline even after the URB has completed.  Sharing
-acm->dwork also stalls TX wakeups behind synchronous usb_clear_halt()
-calls during EVENT_RX_STALL recovery.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Move tty_port_tty_wakeup() onto a dedicated struct work_struct
-(acm->wakeup_work), matching usb_serial_port_work() in usb-serial, and
-keep EVENT_RX_STALL and ACM_ERROR_DELAY serialized on acm->dwork.
+- [Medium] The patch moves `nets[netid].ndev = ndev;` before
+  rionet_setup_netdev().
 
-Keep EVENT_TTY_WAKEUP in acm->flags and transfer one write URB's
-autopm reference to it on the 0 -> 1 transition so that suspend and
-disconnect never lose a wakeup event or wedge runtime PM:
-- In acm_write_bulk(), mark wb unused and decrement acm->transmitting
-  under acm->write_lock, keeping the URB's autopm reference when
-  test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags) transitions 0 -> 1
-  (and dropping it immediately if EVENT_TTY_WAKEUP was already set).
-- In acm_wakeup_work(), clear EVENT_TTY_WAKEUP via test_and_clear_bit(),
-  call tty_port_tty_wakeup(), and drop the transferred autopm reference
-  via usb_autopm_put_interface_async(), cleanly re-arming autosuspend
-  even when autosuspend_delay_ms is 0.
-- In acm_suspend(), cancel acm->wakeup_work while leaving
-  EVENT_TTY_WAKEUP and its autopm reference intact across suspend; the
-  held autopm reference prevents autosuspend (and guarantees a resume if
-  autosuspend_check() raced an async write).
-- In acm_resume(), reschedule acm->wakeup_work if tty_port_initialized()
-  and EVENT_TTY_WAKEUP is still set; otherwise clear EVENT_TTY_WAKEUP
-  and drop its autopm reference.
-- In acm_disconnect(), after cancelling acm->wakeup_work, clear any
-  pending EVENT_TTY_WAKEUP and drop its autopm reference via
-  usb_autopm_put_interface_no_suspend().
+Pre-existing issues:
+- [High] rionet_remove_dev() (drivers/net/rionet.c) never checks that
+  nets[netid] was set up before it runs…
+- [High] rionet_start_xmit() takes a 16-bit destid from bytes 4-5 of the
+  packet's destination MAC (RIONET_GET_DESTID).
 
-Fixes: 38203b8385bf ("usb: cdc-acm: fix cooldown mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chinmay Singhania <chinmay.singhania@gmail.com>
----
-Changes in v4:
-- Drop the EVENT_TTY_WAKEUP check from acm_suspend()'s PMSG_IS_AUTO()
-  path so runtime PM protection relies solely on the transferred autopm
-  reference (requested by Oliver Neukum).
-- Clarify the commit description for waiters already asleep on
-  tty->write_wait and align the acm_write_bulk() comment.
-- Link to v3: https://lore.kernel.org/r/20261210164524.16269-1-chinmay.singhania@gmail.com
+--
 
-Changes in v3:
-- Transfer one write URB's autopm reference to EVENT_TTY_WAKEUP on the
-  0 -> 1 transition in acm_write_bulk() and release it in
-  acm_wakeup_work() (after tty_port_tty_wakeup()), acm_resume() (when
-  the port is not initialized), and acm_disconnect() (after
-  cancel_work_sync()). This avoids wedging zero-delay runtime PM
-  (autosuspend_delay_ms == 0) if acm_suspend(PMSG_IS_AUTO) returns
-  -EBUSY while EVENT_TTY_WAKEUP is pending (reported by Sashiko review).
-- Link to v2: https://lore.kernel.org/r/20261210154209.78149-1-chinmay.singhania@gmail.com
+rionet: initialize per-net state before register_netdev
 
-Changes in v2:
-- Keep EVENT_TTY_WAKEUP in acm->flags and reschedule acm->wakeup_work in
-  acm_resume() across suspend/resume (reported by Oliver Neukum).
-- Link to v1: https://lore.kernel.org/r/20261209220405.68881-1-chinmay.singhania@gmail.com
+This patch moves the initialization of nets[netid].peers, .lock, .nact
+and .ndev in rionet_add_dev() so it runs before rionet_setup_netdev().
+That way rionet_open() can't run against zeroed per-net state after
+register_netdev(). The patch also clears nets[netid].ndev on the setup
+failure path.
 
- drivers/usb/class/cdc-acm.c | 38 +++++++++++++++++++++++++++++++------
- drivers/usb/class/cdc-acm.h |  3 ++-
- 2 files changed, 34 insertions(+), 7 deletions(-)
+> diff --git a/drivers/net/rionet.c b/drivers/net/rionet.c
+> index 64b5d0a8ae4a4..4da4bb69c83de 100644
+> --- a/drivers/net/rionet.c
+> +++ b/drivers/net/rionet.c
+> @@ -579,18 +579,19 @@ static int rionet_add_dev(struct device *dev, struct subsys_interface *sif)
+>  			goto out;
+>  		}
 
-diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index 6281b18..51f642a 100644
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -606,10 +606,27 @@ static void acm_write_bulk(struct urb *urb)
- 			status);
- 
- 	spin_lock_irqsave(&acm->write_lock, flags);
--	acm_write_done(acm, wb);
-+	wb->use = false;
-+	acm->transmitting--;
-+	/*
-+	 * Transfer the write URB's autopm reference to EVENT_TTY_WAKEUP so
-+	 * runtime PM keeps the device active (or resumes it) until
-+	 * acm_wakeup_work() runs.
-+	 */
-+	if (test_and_set_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+		usb_autopm_put_interface_async(acm->control);
- 	spin_unlock_irqrestore(&acm->write_lock, flags);
--	set_bit(EVENT_TTY_WAKEUP, &acm->flags);
--	schedule_delayed_work(&acm->dwork, 0);
-+	schedule_work(&acm->wakeup_work);
-+}
-+
-+static void acm_wakeup_work(struct work_struct *work)
-+{
-+	struct acm *acm = container_of(work, struct acm, wakeup_work);
-+
-+	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-+		tty_port_tty_wakeup(&acm->port);
-+		usb_autopm_put_interface_async(acm->control);
-+	}
- }
- 
- static void acm_softint(struct work_struct *work)
-@@ -633,9 +650,6 @@ static void acm_softint(struct work_struct *work)
- 			if (test_and_clear_bit(i, &acm->urbs_in_error_delay))
- 				acm_submit_read_urb(acm, i, GFP_KERNEL);
- 	}
--
--	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
--		tty_port_tty_wakeup(&acm->port);
- }
- 
- /*
-@@ -1418,6 +1432,7 @@ made_compressed_probe:
- 	acm->ctrlsize = ctrlsize;
- 	acm->readsize = readsize;
- 	acm->rx_buflimit = num_rx_buf;
-+	INIT_WORK(&acm->wakeup_work, acm_wakeup_work);
- 	INIT_DELAYED_WORK(&acm->dwork, acm_softint);
- 	init_waitqueue_head(&acm->wioctl);
- 	spin_lock_init(&acm->write_lock);
-@@ -1650,6 +1665,9 @@ static void acm_disconnect(struct usb_interface *intf)
- 	tty_port_tty_vhangup(&acm->port);
- 
- 	cancel_delayed_work_sync(&acm->dwork);
-+	cancel_work_sync(&acm->wakeup_work);
-+	if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+		usb_autopm_put_interface_no_suspend(acm->control);
- 
- 	tty_unregister_device(acm_tty_driver, acm->minor);
- 
-@@ -1692,6 +1710,7 @@ static int acm_suspend(struct usb_interface *intf, pm_message_t message)
- 
- 	acm_poison_urbs(acm);
- 	cancel_delayed_work_sync(&acm->dwork);
-+	cancel_work_sync(&acm->wakeup_work);
- 	acm->urbs_in_error_delay = 0;
- 
- 	return 0;
-@@ -1710,6 +1729,13 @@ static int acm_resume(struct usb_interface *intf)
- 
- 	acm_unpoison_urbs(acm);
- 
-+	if (tty_port_initialized(&acm->port)) {
-+		if (test_bit(EVENT_TTY_WAKEUP, &acm->flags))
-+			schedule_work(&acm->wakeup_work);
-+	} else if (test_and_clear_bit(EVENT_TTY_WAKEUP, &acm->flags)) {
-+		usb_autopm_put_interface_async(acm->control);
-+	}
-+
- 	if (tty_port_initialized(&acm->port) || (acm->quirks & ALWAYS_POLL_CTRL)) {
- 		rv = usb_submit_urb(acm->ctrlurb, GFP_ATOMIC);
- 
-diff --git a/drivers/usb/class/cdc-acm.h b/drivers/usb/class/cdc-acm.h
-index d245e60..6291c61 100644
---- a/drivers/usb/class/cdc-acm.h
-+++ b/drivers/usb/class/cdc-acm.h
-@@ -86,7 +86,8 @@ struct acm {
- #		define ACM_ERROR_DELAY	3
- 	unsigned long urbs_in_error_delay;		/* these need to be restarted after a delay */
- 	struct usb_cdc_line_coding line;		/* bits, stop, parity */
--	struct delayed_work dwork;		        /* work queue entry for various purposes */
-+	struct work_struct wakeup_work;			/* work queue entry for tty wakeups */
-+	struct delayed_work dwork;			/* work queue entry for error recovery */
- 	unsigned int ctrlin;				/* input control lines (DCD, DSR, RI, break, overruns) */
- 	unsigned int ctrlout;				/* output control lines (DTR, RTS) */
- 	struct async_icount iocount;			/* counters for control line changes */
+[Severity: High]
+This isn't a bug introduced by this patch, but rionet_remove_dev() has
+the same problem of using per-net state before it is initialized.
+
+rionet_add_dev() has two earlier exits: the !is_rionet_capable() check
+and the alloc_etherdev() failure just above. Both return before
+INIT_LIST_HEAD() and spin_lock_init(), so nets[netid].peers and
+nets[netid].lock stay all-zero.
+
+The driver core ignores the return value of add_dev.
+bus_remove_device() and subsys_interface_unregister() (from
+rionet_exit() on rmmod) still call remove_dev for every rio_dev:
+
+drivers/base/bus.c:
+	list_for_each_entry(sif, &sp->interfaces, node)
+		if (sif->remove_dev)
+			sif->remove_dev(dev, sif);
+
+Before it uses the per-net state, rionet_remove_dev() only checks
+dev_rionet_capable(rdev):
+
+drivers/net/rionet.c:rionet_remove_dev() {
+	if (!dev_rionet_capable(rdev))
+		return;
+
+	spin_lock_irqsave(&nets[netid].lock, flags);
+	list_for_each_entry(peer, &nets[netid].peers, node) {
+		if (peer->rdev == rdev) {
+	...
+}
+
+With peers.next == NULL, the first entry is peer == NULL. That isn't
+equal to &nets[netid].peers, so peer->rdev is read at address 0x10.
+
+Can this oops on hot-removal or rmmod for a rionet-capable remote
+device on such a net? With CONFIG_DEBUG_SPINLOCK, the zeroed lock would
+also report spinlock bad magic first.
+
+Would it close both this case and the rionet_open() case to initialize
+every nets[i].peers and nets[i].lock once in rionet_init()? Checking
+nets[netid].ndev in rionet_remove_dev() might also work.
+
+>  
+> +		INIT_LIST_HEAD(&nets[netid].peers);
+> +		spin_lock_init(&nets[netid].lock);
+> +		nets[netid].nact = 0;
+> +		nets[netid].ndev = ndev;
+> +
+>  		rc = rionet_setup_netdev(rdev->net->hport, ndev);
+>  		if (rc) {
+>  			printk(KERN_ERR "%s: failed to setup netdev (rc=%d)\n",
+>  			       DRV_NAME, rc);
+>  			free_netdev(ndev);
+> +			nets[netid].ndev = NULL;
+
+[Severity: Medium]
+The nets[netid].ndev = ndev store now happens before
+rionet_setup_netdev(). The pointer is published before
+nets[netid].active is allocated and before register_netdev() runs.
+Could this widen a race with rionet_remove_mport()?
+
+rionet_remove_mport() treats any non-NULL nets[id].ndev as a live,
+registered device:
+
+drivers/net/rionet.c:rionet_remove_mport() {
+	if (nets[id].ndev) {
+		ndev = nets[id].ndev;
+		netif_stop_queue(ndev);
+		unregister_netdev(ndev);
+
+		free_pages((unsigned long)nets[id].active, ...);
+		nets[id].active = NULL;
+		free_netdev(ndev);
+		nets[id].ndev = NULL;
+	}
+}
+
+It runs from rio_unregister_mport()->device_unregister(&port->dev)
+under the rio_mport class mutex. rionet_add_dev() runs under the
+rio_bus subsys mutex, so the two are not serialized.
+
+rio_net_remove_children() walks device_for_each_child(&net->dev). A
+device being added is only linked into the parent's klist_children
+after bus_probe_device() returns.
+
+So the first rio_dev on a net could still be inside rionet_add_dev()
+when rionet_remove_mport() runs. One example is a device added through
+the rio_mport_cdev RIO_DEV_ADD ioctl, which mport_cdev_remove() does
+not drain.
+
+In that window, could rionet_remove_mport() free a net_device that
+rionet_setup_netdev() is still setting up or registering?
+
+On this failure path, free_netdev(ndev) runs before nets[netid].ndev is
+cleared. Could rionet_remove_mport() then unregister and free an ndev
+that was already freed? The commit message says "so no dangling
+net_device pointer is left behind", but that only holds once the NULL
+store has run.
+
+The code before this patch had a narrower version of this race. This
+patch makes the window wider and adds the free-then-clear ordering.
+
+rionet_open() only depends on nets[netid].lock and nets[netid].peers.
+The if (!nets[netid].ndev) check in rionet_add_dev() is serialized by
+the bus mutex. Would it work to keep the ndev store after a successful
+rionet_setup_netdev()? If not, could nets[netid].ndev at least be
+cleared before free_netdev() is called?
+
+>  			goto out;
+>  		}
+> -
+> -		INIT_LIST_HEAD(&nets[netid].peers);
+> -		spin_lock_init(&nets[netid].lock);
+> -		nets[netid].nact = 0;
+> -		nets[netid].ndev = ndev;
+>  	}
+
+[ ... ]
+
+[Severity: High]
+This isn't a bug introduced by this patch, but rionet_start_xmit()
+seems to index nets[].active without a bounds check:
+
+drivers/net/rionet.c:rionet_start_xmit() {
+	...
+	} else if (RIONET_MAC_MATCH(eth->h_dest)) {
+		destid = RIONET_GET_DESTID(eth->h_dest);
+		if (nets[rnet->mport->id].active[destid])
+			rionet_queue_tx_msg(skb, ndev,
+					nets[rnet->mport->id].active[destid]);
+	...
+}
+
+destid is the 16-bit value from bytes 4-5 of the destination MAC.
+rionet_setup_netdev() sizes active[] as sizeof(void *) *
+RIO_MAX_ROUTE_ENTRIES(mport->sys_size). That is 256 entries when
+sys_size == 0, which is what tsi721 sets.
+
+Can a destination MAC of 00:01:00:01:xx:yy with destid >= 512 read past
+the page that holds active[]?
+
+If the value read is non-NULL, it is used as a struct rio_dev pointer
+in rionet_queue_tx_msg()->rio_add_outb_message()->
+tsi721_add_outb_message(), which dereferences rdev->destid.
+
+The destination MAC can come from the neighbour table. A RapidIO peer
+answering ARP over rionet could set it, and a local CAP_NET_RAW user
+could send such a frame directly.
+
+The multicast branch in the same function already limits its loop to
+RIO_MAX_ROUTE_ENTRIES(rnet->mport->sys_size).
+
+rionet_dbell_event() uses the u16 doorbell sid in the same unchecked
+way:
+
+	} else if (info == RIONET_DOORBELL_LEAVE) {
+		spin_lock(&nets[netid].lock);
+		if (nets[netid].active[sid]) {
+			nets[netid].active[sid] = NULL;
+			nets[netid].nact--;
+		}
+
+Could this turn into an out-of-bounds write if the mport driver reports
+a sid >= 256 on a small system?
+
 -- 
-2.39.5 (Apple Git-154)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211145715.1650779-1-yuanfuxie%40stu.pku.edu.cn
