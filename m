@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357108;
-	b=r7H9rbIVMUoQ1eJwDMcipwss/uJiTpytKZlRRtUPX19TkNMo9IyxqiNshhq/QJZmO+98
-	 aITQLBjelWlEY2pubZQxmgJFm94jM3qyzRgDX4ux5bysAd6jKbitMkaBefCD4T/khjQm3
-	 +gpxrDQAeYhRVAk8rFVbMtRJNa/ejpVbRP6JXFlj73e8ZmcKocjjw0w2O4CzpUGSX1cVq
-	 TfDwBiPI5nK9UCY3UN7A7agca0d+F0zaLe9oGVW4afexeZmJYN+AjB5AaUS97HepRoo4/
-	 WheBnOBw4vIYOh/i4xG9soFk/9v5osYq62c5VhPU59EoTxEoLWQeo1VBTm4BIg+PmCA==
+	t=1797357109;
+	b=2mVQOxVh82BGM4bqDjdQyue5TmS91h7SryekqqiylcPQc3AlcegrGhV45BpjxP76X6Ru
+	 aLvEKgC9jYtlQmWE05gSlLj9TO9uhSLZp7qESdNskfWeVWnEHifnlrOLa+WEwriLfqCet
+	 iherR1sWr+S3+qVmLNkwXh5tjtMj8/Tk5vhh53JIrC1P8IK5VAJetfK5AM5yZxy2eIClx
+	 uJkZh1Auuhp/1cl27/R61thpOWadZIFH821iL1STvBAy9nLPeR+t/pJLEq2pkqGq7g2gD
+	 wwPrXOqdryLEG0KH7JYvgmmZCdM9sjAf3Sv2a9QPyFYodDWvm7OQj6APIyhcjCgc6kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=F9H/YKMX3jx1dlBk+tXSIE9KTu3rc1lPK7rH8r9RRyk=;
-	b=yL6kEsZ2mCyJs4qQrIR+ZKVNwO9gJyH16GpUbMOWUKRZaa0X3r0OHU7IXT+hbiBGnkFz
-	 sD/PXmxb9dGIavC9hKczezwNBpMqKMaQsLoyRiQjchuEDc835PFCPq1nmKQswL5xHgXVz
-	 A7ipCERWMMSAKetECpNIj/gbF7CPGRGe2OOjxm3PIV2JYQzQ4V9Zgxpja2BT2+UWwxB2q
-	 FKwkJR1ReMXkqPZ46M6AzbSWHOkO+VcANgm73TEemmWaq21pgp3E763cWf8N+k8UaoN7C
-	 7wd8wMaa3b36wWvI//QMhdmEm7a9n1E237H7fAkqmoofVp3FOwCUap0FkLGuNLD9u6w==
+	bh=k1WCrZzuSGZuE4SXTXy5Eojll0Wi7rO8jY0CBKIQhrQ=;
+	b=KS8DIkjMVizV1nRUSmyIQKvZPV50jZn3wpPKBowm1EJoCHPT4A3Fn9EKwPftqQkCHcpi
+	 I/HQrMWvsklPce+D9AvPQIoeLiKTlMH6xo/jp4Q70CsW92siDKfUOr72RbFoGcbgD+gWw
+	 DdBgog6HBFaVzi7j2DkdfuiUFJMVXzcs1wh4VssmDpWMm7FvvbQIkFOilJ4qGPWf4rWSh
+	 i9IqQphm29zrQVGx6RVFHFDFPCXNMH2u5wcvqd9KGUlXhkC06ijrvBnSfC7da1yfYL1fl
+	 A6fdthVmeyQMlxe6GJ0Rf7HiRxpGS+RLVK8IOeKa2+3rB4FDxJIAdWvHM606njM2wog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWKdFthF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bojfR/IS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172FC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D12B606A31D
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWKdFthF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58DE91F00936;
-	Tue, 15 Dec 2026 17:51:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bojfR/IS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3367F1F01565;
+	Tue, 15 Dec 2026 17:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357107;
-	bh=F9H/YKMX3jx1dlBk+tXSIE9KTu3rc1lPK7rH8r9RRyk=;
+	s=k20260515; t=1797357108;
+	bh=k1WCrZzuSGZuE4SXTXy5Eojll0Wi7rO8jY0CBKIQhrQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CWKdFthFKyMHdcy1EFGg8sBsRlM9TDm3JCDqCkGyXsqa/rTIkHuXmK+1Df0FNU1+P
-	 2tqRdq+AkfdCe6iHOUm08LjVslMsx98CEn6GPbWher+qBAiSiRx83BwbyJeIUczRKY
-	 qrfcZ6AVyDblpChvK4Be+Jr/C9weQw+Zn0DdloE9gpOcujasJfD9vteeyBdQpJplbX
-	 eWz95+XctfldXnbdQST3Tvp3a8JbPum30cnBY93RRyYcjNzFYo1kb9gW4EgDrf2aWS
-	 IbL2L5xvorz3FK7Vr5N7LaIi8AwqTWaaszptMFLgSe5C+7cHD555+akpXZYCbK70b7
-	 0rQxEbz7IEvmw==
+	b=bojfR/ISlJvfV0hgTv5wv9riga+H/omTKbVR0x+wD7GKwurGFdj8E/qa82uYEhIeu
+	 vTVNTmTpH3QR46CAwAeRHSXOVpKHVJr+mAkpsaBRy0S3DwkQ5AJMSo7hj/V50avtDL
+	 wDkuUd8dtYOdJcBUOf66/oMgSMoZMTC+snMwAn/blayeOm2IMd9FKErcAwUmsnkxjf
+	 oyOZiWz3ZgBM+I41FkKTiomuTpm4gNObAzGzLCi4u3PobVPs89+wI+L6+hKZtaitjq
+	 MMlnuDiN3RG6ALin+HgJOH2R/kXZ8gsrE+jmqZFaANklE8pb51HgtVpxOYA7Hw+RDg
+	 mFAe0Q4Gml//g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	stable+noautosel@kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Dominik Maier <dmnk@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] udp: fix auto-selected port colliding with an existing SO_REUSEPORT socket
-Date: Tue, 15 Dec 2026 12:51:45 -0500
-Message-ID: <20261215175119.1240731-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] udp: only quit inuse scan early on identical SO_REUSEPORT sockets
+Date: Tue, 15 Dec 2026 12:51:46 -0500
+Message-ID: <20261215175119.1240731-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121504-tableware-shadow-1881@gregkh>
+In-Reply-To: <20261215175119.1240731-1-sashal@kernel.org>
 References: <2026121504-tableware-shadow-1881@gregkh>
+ <20261215175119.1240731-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,99 +62,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Dominik Maier <dmnk@google.com>
 
-[ Upstream commit 20d020a075366d201fc95001dc5b6cb92cb04195 ]
+[ Upstream commit d77700039d09479f81f0bc8b73002af8ec95d3f7 ]
 
-Observed with two independent servers in the same process:
+Commit df560056d960 ("udp: inuse checks can quit early for reuseport")
+optimized udp_lib_lport_inuse() and udp_lib_lport_inuse2() to return 0
+immediately upon encountering the first same-UID SO_REUSEPORT socket
+that matches under wildcard conflict rules.
 
-  fd1 = socket(AF_INET, SOCK_DGRAM, 0);
-  setsockopt(fd1, SOL_SOCKET, SO_REUSEPORT, ...);
-  bind(fd1, port 0);          /* got 40000 */
+However, a socket that matches under wildcard rules (or shares only a
+relaxed subset of bind attributes) does not guarantee that the remaining
+sockets in hslot->head or hslot2->head are conflict-free for the new
+socket. Because IPv4 UDP sockets prepend to the head of the hash chain,
+an unprivileged local user can bind a non-conflicting SO_REUSEPORT
+socket (e.g., 127.0.0.2:PORT) ahead of another user's exclusive
+127.0.0.1:PORT UDP listener, then bind 0.0.0.0:PORT (returning early on
+127.0.0.2:PORT without reaching the exclusive listener), and finally
+bind 127.0.0.1:PORT at the head of hslot2->head to intercept cross-UID
+UDP datagrams.
 
-  fd2 = socket(AF_INET, SOCK_DGRAM, 0);
-  setsockopt(fd2, SOL_SOCKET, SO_REUSEPORT, ...);
-  bind(fd2, port 0);          /* got 40000 as well */
+Only take the O(1) early exit when sk and sk2 share the exact same
+conflict domain (sk_family, ipv6_only_sock(), sk_bound_dev_if,
+sk_reuse, and exact receive address via inet_rcv_saddr_equal() with
+match_wildcard=false), and continue scanning the hash chain otherwise.
+This preserves O(1) bind scaling for identical SO_REUSEPORT groups while
+preventing cross-UID conflict checks from being skipped.
 
-Both sockets end up on the same port and join the same reuseport
-group, so each of them takes part of the other's datagrams. The same
-port sharing happens with SO_REUSEADDR, without the reuseport group.
+This issue was discovered with an AI-assisted code review tool (ARTIST)
+and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
+kernel modifications or error injection; a standalone reproducer is
+available on request. This revised exact-match fastpath patch was
+compile-tested with -Werror and checked with checkpatch.pl --strict; it
+has not yet been runtime-tested against the reproducer or kernel
+selftests.
 
-udp_lib_lport_inuse() keeps the reuse rules when it scans for a free
-port: a socket with SO_REUSEADDR set, or one with SO_REUSEPORT and
-the same uid, is not a conflict, so its port is never marked in the
-bitmap and the scan can hand it out again. Those rules only make
-sense when the user asks for a specific port. bind(0) wants a free
-port and has no way to know whose port it lands on.
-
-TCP already does this: inet_csk_find_open_port() passes relax=false
-and reuseport_ok=false, so the scan treats every port in use as a
-conflict whatever options the sockets have. Commit aacd9289af8b
-("tcp: bind() use stronger condition for bind_conflict") did it for
-SO_REUSEADDR and commit 0643ee4fd1b7 ("inet: Fix get port to handle
-zero port number with soreuseport set") for SO_REUSEPORT.
-
-Do the same for UDP: ignore both options during a scan, keep them
-for an explicit port.
-
-This changes bind(0) for SO_REUSEADDR sockets once the port range is
-full: it used to share a port and now fails with EADDRINUSE, like
-TCP. Sharing a port on purpose when the range is full is a feature,
-TCP has net.ipv4.ip_autobind_reuse for it, off by default. UDP can
-get the same knob later, this patch only fixes the scan.
-
-Fixes: ba418fa357a7 ("soreuseport: UDP/IPv4 implementation")
-Cc: stable+noautosel@kernel.org # bind() behaviour change
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20260928023145.301855-1-jiayuan.chen@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: d77700039d09 ("udp: only quit inuse scan early on identical SO_REUSEPORT sockets")
+Fixes: df560056d960 ("udp: inuse checks can quit early for reuseport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Link: https://patch.msgid.link/20261119192142.2637952-1-dmnk@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/udp.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ net/ipv4/udp.c | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index de87f6f021a2d..25592d23cb3ed 100644
+index 25592d23cb3ed..5ddab3cf763ef 100644
 --- a/net/ipv4/udp.c
 +++ b/net/ipv4/udp.c
-@@ -139,25 +139,26 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
- 	kuid_t uid = sk_uid(sk);
- 	struct sock *sk2;
+@@ -131,6 +131,15 @@ EXPORT_PER_CPU_SYMBOL_GPL(udp_memory_per_cpu_fw_alloc);
+ #define MAX_UDP_PORTS 65536
+ #define PORTS_PER_CHAIN (MAX_UDP_PORTS / UDP_HTABLE_SIZE_MIN_PERNET)
  
-+	/* With @bitmap we are scanning for a free port: every port in use
-+	 * is marked, whatever reuse options the sockets have. Without it
-+	 * we are checking a specific port and honour the reuse options.
-+	 */
- 	sk_for_each(sk2, &hslot->head) {
- 		if (net_eq(sock_net(sk2), net) &&
- 		    sk2 != sk &&
- 		    (bitmap || udp_sk(sk2)->udp_port_hash == num) &&
--		    (!sk2->sk_reuse || !sk->sk_reuse) &&
-+		    (bitmap || !sk2->sk_reuse || !sk->sk_reuse) &&
- 		    (!sk2->sk_bound_dev_if || !sk->sk_bound_dev_if ||
- 		     sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
- 		    inet_rcv_saddr_equal(sk, sk2, true)) {
--			if (sk2->sk_reuseport && sk->sk_reuseport &&
--			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
--			    uid_eq(uid, sk_uid(sk2))) {
--				if (!bitmap)
-+			if (!bitmap) {
-+				if (sk2->sk_reuseport && sk->sk_reuseport &&
-+				    !rcu_access_pointer(sk->sk_reuseport_cb) &&
-+				    uid_eq(uid, sk_uid(sk2)))
- 					return 0;
--			} else {
--				if (!bitmap)
--					return 1;
--				__set_bit(udp_sk(sk2)->udp_port_hash >> log,
--					  bitmap);
-+				return 1;
++static bool udp_sk_reuseport_match(struct sock *sk, struct sock *sk2)
++{
++	return sk2->sk_family == sk->sk_family &&
++	       ipv6_only_sock(sk2) == ipv6_only_sock(sk) &&
++	       sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
++	       sk2->sk_reuse == sk->sk_reuse &&
++	       inet_rcv_saddr_equal(sk, sk2, false);
++}
++
+ static int udp_lib_lport_inuse(struct net *net, __u16 num,
+ 			       const struct udp_hslot *hslot,
+ 			       unsigned long *bitmap,
+@@ -154,8 +163,11 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
+ 			if (!bitmap) {
+ 				if (sk2->sk_reuseport && sk->sk_reuseport &&
+ 				    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+-				    uid_eq(uid, sk_uid(sk2)))
+-					return 0;
++				    uid_eq(uid, sk_uid(sk2))) {
++					if (udp_sk_reuseport_match(sk, sk2))
++						return 0;
++					continue;
++				}
+ 				return 1;
  			}
-+			__set_bit(udp_sk(sk2)->udp_port_hash >> log, bitmap);
+ 			__set_bit(udp_sk(sk2)->udp_port_hash >> log, bitmap);
+@@ -188,10 +200,13 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
+ 			if (sk2->sk_reuseport && sk->sk_reuseport &&
+ 			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+ 			    uid_eq(uid, sk_uid(sk2))) {
+-				res = 0;
+-			} else {
+-				res = 1;
++				if (udp_sk_reuseport_match(sk, sk2)) {
++					res = 0;
++					break;
++				}
++				continue;
+ 			}
++			res = 1;
+ 			break;
  		}
  	}
- 	return 0;
 -- 
 2.53.0
 
