@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376333;
-	b=LW4iOdqxEREPBD1e1OThp/YsK0WBPMss6St9gCanpEhxupsmZqeXxsors8MzuhCpZOGT
-	 PGWe1BwMuJzVowJ/5915Sn4ja0k5fiK6K+72bfi8LKTgPFmmK/dw6gN+TyeByXrkHDJvs
-	 Q4M96/XIUl7trVNaRGzcxpUzFjamOF2+8WDBSS3douVraUUdaXfFXoVUdescMuogLiUmp
-	 uY8Gomz/m/V7hYlnwU5Ju3/GFSTWNz/4cL0EGJJeL9x53KvVA9/8cCKo0GhVcBf3a2wQx
-	 gTJ/7JReBQk54mPyl1ecDphmmsyamjqIDm+Cvx8Z7Vd4Jhh0/x7YARgb8+Om6tgXYTw==
+	t=1797376465;
+	b=0ftf99376qIZ/hqvEDohAkWn7IAfQnAMomJ46OQaNCTmAkPMaQSMAutwRDOExwEetmeK
+	 aEjS6aAXFo734RRn5hx4ApuOvolx7LD4wFshToOFbwt5iGWxRfv8F1LTDkeGPrTcZ1Ovh
+	 7FO8nm+Gj6QnypYFHlaozA4eznz3lqbibXlxeo47jdfRBloxDpBaABAAXQZg21pPWi3/x
+	 9E1dibgiSzfBeWRKoFpMaY3aBaRq2lleXqs5uJ3rZuTL2XAZyfVR6CfB8AG0EJi7tSAUT
+	 hoJ10i0UN1bnr58fGWte05SMOIV+3pb8oXEA12UEjyLigIYq1hlgTM0jNvzM1d9IsWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=q7LLkV3dHuxIsYbCKHWFcGDEpCKHgO3BrV+TeNcOwOc=;
-	b=G7N+5aAkznRpsfIsLNbqEzf6BXh0LE+cSRuObRzAmO7y0EI5JKyjhhSj9otUXK8ncnVU
-	 kcbaSEkMi1o596fo/VsieZdv/OkGo2lEFZrJ9BKGJjQdYIMtJBKoTzlwmMhAk/Th87R8O
-	 PWFG/o0qBU/uaU5e9U9lqQvE3F5KHty3I04IXDJhLKnse6MjFtS4NtVZ7NLtjm+FTeUcA
-	 ojgirPDKd8hYoSCtsaW1sGRbWrg1QFoT2PnV8urGT6VkZQdbZkNGmef6KMD5tJYdnWIri
-	 U38mIjV3hgAVnjJlqFOP/5NVzRbjWTFO3OYJcKgy/ql+MKU5iEtLdxG8kQFokv/KtLg==
+	bh=F/q0FqOJqGAwWJrol4xUwv6wQ8WRzmZ4e7Wiy8ZPrVs=;
+	b=dXwtd+9VtQ93EJbaYLXJlqSEc98RFez51/0655Ncq2niEhc50ZpFc0MNPUsfdZF/P23B
+	 BvHS7jXPllgX9/FizwNoVQOsSP47v3wQUpEiKsT6nbWg63lnrJuujfD6G3BD4KVPeb3xq
+	 hLgCWAbjOkIos61G4TLigTOq+y5M1SrN+Hyt6zyCYcGHiDKNGB7uMFwGe1Vyp5ERa8sP2
+	 5fagGo9eG/K7cWqnG7Ti1YL0TxE9VwgiRXPP/9JSGosmjLpzc8uCbxK/aAjasRfMpLpyG
+	 PrbadUwAOlRSDG2xl7mXc5g1U/w8/4f94wOyU2aklwqjEUosXwolEtGp5RINZiiGnMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rel8tRav;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oGn/eqZo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1198E606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3693E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rel8tRav
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FD941F00936;
-	Tue, 15 Dec 2026 23:12:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGn/eqZo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DB31F00936;
+	Tue, 15 Dec 2026 23:14:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376332;
-	bh=q7LLkV3dHuxIsYbCKHWFcGDEpCKHgO3BrV+TeNcOwOc=;
+	s=k20260515; t=1797376465;
+	bh=F/q0FqOJqGAwWJrol4xUwv6wQ8WRzmZ4e7Wiy8ZPrVs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rel8tRavcxq1H8PftCstAxwQ4Gm72PGWV2Z2hSg4nL82rjes2Dztl1eIXktHI2J6X
-	 64p1fOLvxOdVF81t7QNYddzBxFcxh8d1STlOK4k7D8Dme5Oo760tHQqMNBUTmX5lIj
-	 nTTTwu7nEAgdSiW2+dZ9Dhoc5qNem1J2uRvSuxzk/t2bqoNmzMXz6BGVwAafRy91ie
-	 HYSEmBOiswPyyrKfUeQEOvwwWx8MnjPe+7+y7K9yW4aZ/MtlPDy7q8x+733UWrxGlX
-	 UQvd2fhSWSvhYHWPTYxgDDpHFSqZ6rgWwiQ83yG7FtLCWffmPoWpesbQbAei076YW9
-	 7idgm2bWThT2g==
+	b=oGn/eqZoiyDQrEth0FLA/eYl5tHGNzBifPIwLSJD8j4wr8enR24uAbymUKLNO4sqr
+	 a3hb7vIla4LotUOgAtdFoBfTXmdD79VJsuRCQVuChXgy32TE0YXG984IfjE7V5iFND
+	 RP3PhwqS58jUoX6nDc/6gosGVg8hUQF9dlw/iI9JZS1+rpPFDzzSxNzseZCKT/nEwS
+	 Zr+hJQ1b0ZSZqSpzLI+tXW1e1KThnY+XX11oLOYA0nX0MHMHw4X0fOcS7KtjyHtdgH
+	 6nZdYL9I3IUQ7b4TzeQ7xksFTOkgU7WVvstn1INEpBAjdgT8N7s94iBbhiJW1sL2Re
+	 IEcSKc0A8uBmg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yaohan Li <shunsheng1218@gmail.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
+Cc: Felix Kuehling <felix.kuehling@amd.com>,
+	matthewkrebs8@gmail.com,
+	jm5905938@gmail.com,
+	William Palacek <william.palacek@amd.com>,
+	Philip Yang <philip.yang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/amdkfd: invalidate destroyed events and track all active waiters
-Date: Tue, 15 Dec 2026 18:12:10 -0500
-Message-ID: <20261215231122.4154774-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] drm/amdkfd: Check ownership of device pages for DMA mapping
+Date: Tue, 15 Dec 2026 18:14:23 -0500
+Message-ID: <20261215231317.4119497-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121504-operable-barrette-c420@gregkh>
-References: <2026121504-operable-barrette-c420@gregkh>
+In-Reply-To: <2026121547-splicing-educated-1fa8@gregkh>
+References: <2026121547-splicing-educated-1fa8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,330 +65,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yaohan Li <shunsheng1218@gmail.com>
+From: Felix Kuehling <felix.kuehling@amd.com>
 
-[ Upstream commit 5935007cb10431d878b45a9406c2aae23ae1f199 ]
+[ Upstream commit 4f29c96e9f07f62aaf2656c62629b39ed569b2cc ]
 
-Fix two event-destruction lifetime issues:
+This issue was raised independently in two contexts: pages from DAX
+devices and pages from other GPU hives or inherited from other
+processed. This patch addresses both concerns together along with
+Sashiko comments raised for one of the previous reviews:
+https://sashiko.dev/#/patchset/20261103-kfd-svm-foreign-vram-20261103-v1-1-d6282053cad3@gmail.com?part=1
 
-1. RCU readers can access kfd_events after they have been destroyed.
-   Remove the event from p->event_idr first, mark ev->type with an
-   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
-   event type under ev->lock across the RCU signaling paths via a
-   spin_lock_event_type() helper (and in set_event_from_interrupt(),
-   returning false so partial-ID interrupts fall back to the full scan).
+Before treating a page as a zone device page belonging to the SVM range,
+check that it actually belongs to that range based on the
+zone_device_data. Non-private pages belonging to other devices or ranges
+can be treated like system memory for the purpose of DMA mapping.
 
-2. ev->wq.head does not track all waiters referencing an event, because
-   waiters with satisfied conditions are never queued on ev->wq and
-   others are auto-removed when woken.  Track all active waiters on a
-   separate ev->waiters list so destroy_event() clears every stale
-   waiter->event pointer and wakes any wait_for_all task still sleeping
-   on another event.
-
-Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
-Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
-Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Cc: matthewkrebs8@gmail.com
+Cc: jm5905938@gmail.com
+Fixes: 1d5dbfe6c06a ("drm/amdkfd: classify and map mixed svm range pages in GPU")
 Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Tested-by: William Palacek <william.palacek@amd.com>
+Reviewed-by: Philip Yang <philip.yang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
+(cherry picked from commit 643d58cf4b021a3db2edeb402190be2cb432a778)
 Cc: stable@vger.kernel.org
-[ sashal: Omitted the change to kfd_signal_process_terminate_event() because that function is absent. ]
+[ sashal: Retained the existing amdgpu_ttm_adev() lookup instead of prange->svm_bo->node->adev. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_events.c | 119 ++++++++++++++++--------
- drivers/gpu/drm/amd/amdkfd/kfd_events.h |   6 +-
- 2 files changed, 83 insertions(+), 42 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-index aac5bc4d13fdb..06b60b1ed2ed2 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-@@ -39,6 +39,7 @@
-  */
- struct kfd_event_waiter {
- 	wait_queue_entry_t wait;
-+	struct list_head event_list; /* Link on ev->waiters */
- 	struct kfd_event *event; /* Event to wait for */
- 	bool activated;		 /* Becomes true when event is signaled */
- 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
-@@ -264,20 +265,31 @@ int kfd_event_init_process(struct kfd_process *p)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 3b0b92954a6fe..338437c7f58b7 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -152,6 +152,7 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+ 	enum dma_data_direction dir = DMA_BIDIRECTIONAL;
+ 	dma_addr_t *addr = prange->dma_addr[gpuidx];
+ 	struct device *dev = adev->dev;
++	void *zone_device_data;
+ 	struct page *page;
+ 	int i, r;
  
- static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
- {
--	struct kfd_event_waiter *waiter;
-+	struct kfd_event_waiter *waiter, *tmp;
-+	int type = ev->type;
-+
-+	/* Remove from IDR first so new RCU lookups skip the dying event. */
-+	idr_remove(&p->event_idr, ev->event_id);
- 
- 	/* Wake up pending waiters. They will return failure */
- 	spin_lock(&ev->lock);
--	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
-+	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
-+	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
-+		list_del_init(&waiter->event_list);
- 		WRITE_ONCE(waiter->event, NULL);
-+		/* A wait_for_all task may still be sleeping on another event. */
-+		if (list_empty(&waiter->wait.entry))
-+			wake_up_process(waiter->wait.private);
-+	}
- 	wake_up_all(&ev->wq);
-+	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-+		remove_wait_queue(&ev->wq, &waiter->wait);
- 	spin_unlock(&ev->lock);
- 
--	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
--	    ev->type == KFD_EVENT_TYPE_DEBUG)
-+	if (type == KFD_EVENT_TYPE_SIGNAL ||
-+	    type == KFD_EVENT_TYPE_DEBUG)
- 		p->signal_event_count--;
- 
--	idr_remove(&p->event_idr, ev->event_id);
- 	kfree_rcu(ev, rcu);
- }
- 
-@@ -326,6 +338,18 @@ static bool event_can_be_cpu_signaled(const struct kfd_event *ev)
- 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
- }
- 
-+static int spin_lock_event_type(struct kfd_event *ev, int type)
-+{
-+	if (READ_ONCE(ev->type) != type)
-+		return -EINVAL;
-+	spin_lock(&ev->lock);
-+	if (ev->type != type) {
-+		spin_unlock(&ev->lock);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
-+
- static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
- 		       uint64_t size, uint64_t user_handle)
- {
-@@ -408,8 +432,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
- {
- 	int ret = 0;
--	struct kfd_event *ev = kzalloc(sizeof(*ev), GFP_KERNEL);
-+	struct kfd_event *ev;
-+
-+	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-+		return -EINVAL;
- 
-+	ev = kzalloc_obj(*ev);
- 	if (!ev)
- 		return -ENOMEM;
- 
-@@ -419,6 +447,7 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	*event_page_offset = 0;
- 
-@@ -483,7 +512,8 @@ int kfd_criu_restore_event(struct file *devkfd,
+@@ -162,13 +163,23 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+ 		prange->dma_addr[gpuidx] = addr;
  	}
- 	*priv_data_offset += sizeof(*ev_priv);
  
--	if (ev_priv->event_id > INT_MAX) {
-+	if (ev_priv->event_id > INT_MAX ||
-+	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
- 		ret = -EINVAL;
- 		goto exit;
- 	}
-@@ -500,6 +530,7 @@ int kfd_criu_restore_event(struct file *devkfd,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	mutex_lock(&p->event_mutex);
- 	switch (ev->type) {
-@@ -737,15 +768,23 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
- 	WRITE_ONCE(page_slots(p->signal_page)[ev->event_id], UNSIGNALED_EVENT_SLOT);
- }
- 
--static void set_event_from_interrupt(struct kfd_process *p,
--					struct kfd_event *ev)
-+static bool set_event_from_interrupt(struct kfd_process *p,
-+				     struct kfd_event *ev)
- {
--	if (ev && event_can_be_gpu_signaled(ev)) {
-+	bool signaled = false;
++	mutex_lock(&prange->lock);
++	zone_device_data = prange->ttm_res ? prange->svm_bo : NULL;
++	mutex_unlock(&prange->lock);
++	/* prange->svm_bo may change after this. If that happens, it implies
++	 * some kind of migration and invalidation that would be detected by
++	 * an HMM range sequence number change before the page tables are
++	 * updated
++	 */
 +
-+	if (!ev)
-+		return false;
-+
-+	spin_lock(&ev->lock);
-+	if (event_can_be_gpu_signaled(ev)) {
- 		acknowledge_signal(p, ev);
--		spin_lock(&ev->lock);
- 		set_event(ev);
--		spin_unlock(&ev->lock);
-+		signaled = true;
- 	}
-+	spin_unlock(&ev->lock);
-+
-+	return signaled;
- }
+ 	addr += offset;
+ 	for (i = 0; i < npages; i++) {
+ 		if (svm_is_valid_dma_mapping_addr(dev, addr[i]))
+ 			dma_unmap_page(dev, addr[i], PAGE_SIZE, dir);
  
- void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-@@ -768,9 +807,7 @@ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 	if (valid_id_bits)
- 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
- 							 valid_id_bits);
--	if (ev) {
--		set_event_from_interrupt(p, ev);
--	} else if (p->signal_page) {
-+	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
- 		/*
- 		 * Partial ID lookup failed. Assume that the event ID
- 		 * in the interrupt payload was invalid and do an
-@@ -832,8 +869,10 @@ static struct kfd_event_waiter *alloc_event_waiters(uint32_t num_events)
- 	if (!event_waiters)
- 		return NULL;
+ 		page = hmm_pfn_to_page(hmm_pfns[i]);
+-		if (is_zone_device_page(page)) {
++		if (zone_device_data && is_zone_device_page(page) &&
++		    page->zone_device_data == zone_device_data) {
+ 			struct amdgpu_device *bo_adev =
+ 					amdgpu_ttm_adev(prange->svm_bo->bo->tbo.bdev);
  
--	for (i = 0; i < num_events; i++)
-+	for (i = 0; i < num_events; i++) {
- 		init_wait(&event_waiters[i].wait);
-+		INIT_LIST_HEAD(&event_waiters[i].event_list);
-+	}
- 
- 	return event_waiters;
- }
-@@ -849,6 +888,7 @@ static int init_event_waiter(struct kfd_process *p,
- 
- 	spin_lock(&ev->lock);
- 	waiter->event = ev;
-+	list_add_tail(&waiter->event_list, &ev->waiters);
- 	waiter->activated = ev->signaled;
- 	ev->signaled = ev->signaled && !ev->auto_reset;
- 
-@@ -964,16 +1004,20 @@ static void free_waiters(uint32_t num_events, struct kfd_event_waiter *waiters,
- {
- 	uint32_t i;
- 
--	for (i = 0; i < num_events; i++)
--		if (waiters[i].event) {
--			spin_lock(&waiters[i].event->lock);
--			remove_wait_queue(&waiters[i].event->wq,
--					  &waiters[i].wait);
-+	for (i = 0; i < num_events; i++) {
-+		struct kfd_event *ev = waiters[i].event;
-+
-+		if (ev) {
-+			spin_lock(&ev->lock);
-+			list_del_init(&waiters[i].event_list);
-+			remove_wait_queue(&ev->wq, &waiters[i].wait);
- 			if (undo_auto_reset && waiters[i].activated &&
--			    waiters[i].event && waiters[i].event->auto_reset)
--				set_event(waiters[i].event);
--			spin_unlock(&waiters[i].event->lock);
-+			    ev->type != KFD_EVENT_TYPE_INVALID &&
-+			    ev->auto_reset)
-+				set_event(ev);
-+			spin_unlock(&ev->lock);
+@@ -178,6 +189,16 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+ 			addr[i] |= SVM_RANGE_VRAM_DOMAIN;
+ 			pr_debug_ratelimited("vram address: 0x%llx\n", addr[i]);
+ 			continue;
++		} else if (is_device_private_page(page)) {
++			/* Device private memory from another driver or range.
++			 * This should never happen in practice but it's
++			 * theoretically possible after a process forks,
++			 * creates a new KFD context and, maps the same page
++			 * after the parent got a new COW page.
++			 */
++			pr_debug("Trying to map device private page from another device or range\n");
++			addr[i] = 0;
++			return -EINVAL;
  		}
-+	}
- 
- 	kfree(waiters);
- }
-@@ -1156,12 +1200,10 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == type) {
-+		if (!spin_lock_event_type(ev, type)) {
- 			send_signal = false;
--			dev_dbg(kfd_device,
--					"Event found: id %X type %d",
--					ev->event_id, ev->type);
--			spin_lock(&ev->lock);
-+			dev_dbg(kfd_device, "Event found: id %X type %d",
-+				ev->event_id, ev->type);
- 			set_event(ev);
- 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
- 				ev->memory_exception_data = *ev_data;
-@@ -1268,10 +1310,9 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = data ? *data :
--							memory_exception_data;
-+						memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-@@ -1341,16 +1382,14 @@ void kfd_signal_reset_event(struct kfd_node *dev)
- 
- 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
--			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--				spin_lock(&ev->lock);
-+			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 				ev->hw_exception_data = hw_exception_data;
- 				ev->hw_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
- 				spin_unlock(&ev->lock);
- 			}
--			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
--			    reset_cause == KFD_HW_EXCEPTION_ECC) {
--				spin_lock(&ev->lock);
-+			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
-+			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 				ev->memory_exception_data = memory_exception_data;
- 				ev->memory_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
-@@ -1397,15 +1436,13 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
- 	rcu_read_lock();
- 
- 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
--		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 			ev->hw_exception_data = hw_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
- 
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-index 52ccfd397c2b3..6f0f7f28a68ca 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-@@ -61,7 +61,8 @@ struct kfd_event {
- 	int type;
- 
- 	spinlock_t lock;
--	wait_queue_head_t wq; /* List of event waiters. */
-+	wait_queue_head_t wq; /* List of sleeping event waiters. */
-+	struct list_head waiters; /* All active waiters referencing ev. */
- 
- 	/* Only for signal events. */
- 	uint64_t __user *user_signal_address;
-@@ -84,6 +85,9 @@ struct kfd_event {
- #define KFD_EVENT_TYPE_DEBUG 5
- #define KFD_EVENT_TYPE_MEMORY 8
- 
-+/* Internal state for events being torn down */
-+#define KFD_EVENT_TYPE_INVALID (-1)
-+
- extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 				       uint32_t valid_id_bits);
- 
+ 		addr[i] = dma_map_page(dev, page, 0, PAGE_SIZE, dir);
+ 		r = dma_mapping_error(dev, addr[i]);
 -- 
 2.53.0
 
