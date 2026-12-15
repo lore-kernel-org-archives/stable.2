@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347077;
-	b=D2Zf/7cNMMdihXJOBaU76JVyk0zxfsiQEbL5le0Mu2q0CrPiTd3pdSW0Zh1x9MoPXccP
-	 x9k3i/2kUW2Nsgybfza1gJAhwTv2UIQ5s6s+8fdV78k24/AGv9tLZnsA7SRGhH3PVjxnZ
-	 ZuPN4fK65AQX9Z3cYJML7J5E8m+twcubX/dLHaDvPEK9Hr3hWwDqIiM6h+BmNEOno+L+E
-	 sp4P2iswCm1fgAWFC3D5b4U6ZCcghQdiJ0T9DA2sB+v6leHgFnX4IqImuYdfp/2p5rne1
-	 KoYc3ng7qHtIwMK7EflaWeYkUhSQCFNgyicx6gqfruw09qGqTK16Azsm770BaNv1UMw==
+	t=1797347080;
+	b=PSL9xcrbQYJNYek4SQy7wCwRwlRIBHyTx/NQDDb1nBLSF72ntOamFAvY9XDID7pbs0MJ
+	 C805upiixCYqWysXVL9DMO7dPRzFMveGj7ntg//oBrGvrdNYxIBg3G1/Qjo5eveTTC1CV
+	 hK80GAYSzCPXugPc2PLyaep6WcEasipwdV2zPXJzYsXve16wLt2Lwv2Ou6Ycxv94ZF6Re
+	 2UAq/XSvEHOf4yZEf5k3i4udCnU5CNoTcpufnjcYEj/zAHqQjCLlgvOrO9nRRy8UrgTR3
+	 9uOxMR9A3TI3tVebeC5V3cu74QfAQx+yK86MNrFdMjaQyJPMByuwDxf93tvDCY9pK0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347080;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4cPcu7Yez6dwMU4zs4j9N+uajdMjZ8U0XozeUu0H0y4=;
-	b=lxgPDHXIe9alLyt5AsEruNQdFOtXqt8FL93i9QXjaH3G9ayazdWWSoLsAhhVMwmu7KN+
-	 Y1tFZI7LDm/yyfCaiAAMsWkskAQClmuueXTns8XdipOOddWlkF5a6n9is7RNz5Tipk0yo
-	 eKpPMXybcpwDkHC/++DhTaxgLsdXZn3faRkgi11vN/y8NVpFHV2b6hFpbnffU5r03RhWo
-	 vrtJw755fBwx4MEhKaIpSqYeT4WnsChSxCccdWtSMIGVMPO56HAgzVbKeRz9xDumb3K81
-	 1xWPh79mX0En2zFqxN4OTJ2inY9V4rU1jdeFn6XG4TY4UC/yRjZs3gMvZfFrXrlTSMw==
+	bh=BRD5mc9ep4Vro8uUp1fij/9tvL7qmRaZYG2OQLi/hYo=;
+	b=yhyWQzsUoiSQThHXrMkor7S9cZhg5Ste5lfjyTHpACCrju/K2G+HzL1b8kFkOKZoCna1
+	 vYtg8BjjS75BqUbLBJQxeT5mg0DC5mx1Ccg5d57pt3/NOB5Kw6TyVTLx3GcWF5aJEw5ih
+	 mQGgtc9o5VbqwOYHBMoO/BgtijUKxvUMrH3JzPcNteEkVKTUihdzWRcAFi/l5SO6aQojb
+	 SLXr+/gfKuOscdwAyJQVEAPhbRBcqw1h0WaZVl/0Z4cIw6syfyLopE0TZW6DhliVk/TUK
+	 b/VxwS2OSxxq9+4jeIB2vn98B0aWzm1eMnOtWgO3iexNeifrvXV5mIWyj3hfWvl+ZNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmCQJCdM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFOg4qJV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB19606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A9F606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmCQJCdM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CFE1F00936;
-	Tue, 15 Dec 2026 15:04:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFOg4qJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCACF1F00936;
+	Tue, 15 Dec 2026 15:04:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347077;
-	bh=4cPcu7Yez6dwMU4zs4j9N+uajdMjZ8U0XozeUu0H0y4=;
+	s=korg; t=1797347080;
+	bh=BRD5mc9ep4Vro8uUp1fij/9tvL7qmRaZYG2OQLi/hYo=;
 	h=Subject:To:Cc:From:Date;
-	b=XmCQJCdMXfDzpw+Xs4wHSZyMCttjw1NdhZpeKJ2d2s57i62UzIfp6o9cvU8EoCA75
-	 jZp+1OcaM0onU4pQz9L8PW/SMRrzbrrs2BPu1Jtkt4BIz6GRKBblDjT4gD7qWwh6NS
-	 h4xMEdXkjsKdGJKQksJgi3gLYLaWB8r6zgORmvHk=
-Subject: FAILED: patch "[PATCH] drm/i915/pps: Reject eDP ports whose PPS is already in use" failed to apply to 6.18-stable tree
+	b=eFOg4qJVu0oQsZUIYJnm13OP5WcjuxfbUJdnx98ZPX52qTW1XczDm+lZ0VqdLsBSw
+	 p96U5KpuR/OWi1Di5gES9VuEoee+2V8qi6bKVqHJxNkj6j/pS6m0KHiAD/6vSlrw8h
+	 /ijlN37l63H1V8KOHxp6PDRyKnWf8PF/mD652cMs=
+Subject: FAILED: patch "[PATCH] drm/i915/pps: Reject eDP ports whose PPS is already in use" failed to apply to 6.6-stable tree
 To: suraj.kandpal@intel.com,joonas.lahtinen@linux.intel.com,mika.kahola@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:56:28 +0100
-Message-ID: <2026121528-carbon-attempt-0b04@gregkh>
+Date: Tue, 15 Dec 2026 15:56:29 +0100
+Message-ID: <2026121529-wavy-unstuck-8a6a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x d42a18aece311f80ce8395e6fcff33c3a7c03216
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-carbon-attempt-0b04@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121529-wavy-unstuck-8a6a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
