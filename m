@@ -1,81 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362843;
-	b=2pSU3x5yEOP6vsz/4JA4yGN0HytWBahCrrSNBaXpksqq1w21ooQdKHbYzpAgI4G0YvRS
-	 Ck1m9pYDmXY9DGWSwL2w01zg3SxJrmYhM8SgkdTme3QFd32n1NrT+OC3JpXxoD7aZqTgy
-	 b9ZAAvqydCR5IWYASfgcJolqabUlUGXiweQXtFQU24YqAslkWju6GnyLp674GixTa/pr5
-	 02e+an2K/lu+PgXSbmCTzlYNfTA44vSyuQPIfJa+OLGPE6aM6PqrdQoDMvzLJvK/3yhA6
-	 hbdw6UpeKxzk0Y8b5Geke+TvkoiqPUG2DmGQV3TSKiRk7wXkalByQdTN/PJh/UmiEww==
+	t=1797363188;
+	b=X2OX27rGn4NKenaiWURm9wPRpMzHrZ2E4UicXZFo7dugcBhi8SAK+7VbPPVR1PnHNbCW
+	 zTyJt2ZtJNgH6Ux+fuv0+JuF4N+oMeDW2JAIyrC0tsVj87faV8/YjCfTlZjyrwXUQCVws
+	 DKwura+gizf2wRDF5Fd/w5cYXLq4NuwM/D2UNBOqCb6oSCnOk761yUSfh9j5IhDFmDOi2
+	 jbfbA3L97/Fl2r8FjirLs4+5FtbDlDU2P/pRwpMLxC218PWQEwQ7UdfHlPXzWAvH/2ZS7
+	 QdjNoX85C980EXPMO/SauL9XWEDjogGsR/R1HG1PwDoUYi7Mx+c2A4KI8c7ImXLoiyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362843;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
-	b=4tIzZcSpquOx1XyYPJ+fhaje6HYoyXj8j6T+GqTWzA3ox0jwb/eOe47qY5YQJae/WDkt
-	 4PNPcpFnfRdLpVbzf3ej/hqIMRPVfwoYQcLN3Lcgmc0epZ/WVT9Xx1/1TZmnVXuwan09b
-	 3I03hNui8rKrOqhNw+2J/EwBZ2JwPKhGcsAPHo/a9s0yr8LTH/qH2MyrdUFjXRbvHmKKf
-	 uT7cSOTLylF3hd6zNHKPnl2zTKEAXdzWDvlz/B7ZYbBhuuAcCDopJzhGodngrODVx1BGv
-	 +xW9WSq3mGRG9COz4AXwWx25cXntNCj5o6OrAcCqN9EaIdSa61mjJCv9oYUoZ03V0LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DgXmSGb87yNAAPaW4sKwKwht6slHif57U36tSoHcDs4=;
+	b=R3C77s7TwoQUrdq5UsuHC0I+xb4GcdIZqm0iK1lZn2besF3DMDILz7Y2CQ7bY3JeJ/RO
+	 AnKHPRwExZLBl7E51lYh9lKqhZayyue9jwWJoYDudYnQeFqufJHA9mNwpsgJw/rBuxLZL
+	 nrYJT4CjMBS56sH4lzSaaMnvBW1HWcihKLQDtdfOIYwq0sscY6IR0dOYE2IFBCemR0631
+	 uHk0abbHOLUU2Tb8z5RC4Q9RhKXoCmnAl7yrGjC3u5SuTsqy0zqhq5ENwEHwRhvLPZ/NY
+	 GH7/OQCR6jyRYgHDPMh/KwAC1mbDoM79wjtff4LrdC6hZMLSoWysqGdvEn92dAFqUlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dE0oRMPN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69uKuQM7;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYqIE22v;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C93B606A31D;
-	Tue, 15 Dec 2026 19:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C93B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A95606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A95606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dE0oRMPN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69uKuQM7
-Date: Tue, 15 Dec 2026 20:27:19 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797362841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
-	b=dE0oRMPNP5b+I7kaqfslRohlk1VwyWPXjGpQayor6z2pxSf+qRDs4Zc6afCUxwg1uAzDbw
-	JUrpE35JdcNl5Kcwt+gdsBtmGjKtdNC0bRgY03roYoZStuTcLJmFWx1NVg2hIoaOxduNJP
-	XH1ynYTqEKHYS95KiFnStql6BRR+SWBFazsESFaJikcZlN9VYGZtBboV/edXXm78bbf5+A
-	HEX/dN+ftJQFH5ANGy4Ihc1TpxRo9N0MY6mZNqrcDTD7goBYfqf87RqGyC9UX7GFIK/YkF
-	bgVfZAvzeBLgouJ10mSfNTpB9mBGsqmtZfVD7vdjddTQ7C9o2Z00eVfHSWTRDg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797362841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
-	b=69uKuQM7p6CZCrKuYUbzp04S8shlJEFLNTpcl64Be0udAAD1I8/pdw+ckb+uyeYaLKShol
-	7re0qwvGtqDw9fDg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
-	Victor Nogueira <victor@mojatatu.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the per-CPU lock
-Message-ID: <20261215192719.FnJszyqC@linutronix.de>
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
- <20261215180733.ntXzcWsr@linutronix.de>
- <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYqIE22v
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492690dd5daso943403f8f.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 11:33:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797363187; x=1797967987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DgXmSGb87yNAAPaW4sKwKwht6slHif57U36tSoHcDs4=;
+        b=XYqIE22vfNT+tTOc1sV5lACCDUFH4YHZtEnfVcLuXLR0LnjrLqR+ttTBRfKPyJFEbm
+         rKx+nryO0R5XJ1g5yb0IoMCSG3x/l7rKVDwzupji1e3Kw3OBee3kYW2vvFA2kZJU8WIF
+         N4B5qLvURqyO+uAITDxKVvwRO105kHlImV9Y87v0+IuIihwGKrYE6umMoHy/P3HhL9TN
+         f6t7gE10RThovJaPaAlLMHY4zvpOaG3F0FpIZ1ruIxbHly/23Ul7kDd+kZLBPjLRbQ6u
+         /xXF9qQ3TbdtWXVYgm/OZBD372Fh0+7Fb7/Ns1twEcJJuqvcXnzbw9t3BKpaFY5kcLmv
+         yEJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363187; x=1797967987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DgXmSGb87yNAAPaW4sKwKwht6slHif57U36tSoHcDs4=;
+        b=SSz4Q6PWuB/gw7F+FVArXYs6YLD4tbhWxgS8QQ8AAArFXCrMs5mJs+0CfGVZ+S2vxA
+         gNVBS629AhvjZRl7R+5Pwv3zz+OdZFsgx5nobnU9M77mHUWDq+OjC54ESjaSkR+uvqd7
+         KiYRFFpIXROWn1IMUWsBNfWIcbjhgE7TUtxEnBGzxbQxqaddC02cACwAADCZ5dl9KAzd
+         COZwVKrnGnCwAg/GIuZ/tqhHJfy6JhAOk9Kdy92h0y1oDIlBwQnn269hB5GDYLNLu5h1
+         1271CDJtNze9Ftovt60WYM08Tx/dvO9MWIZVr07wpXKgWiicuFJN5riwlDiUtGr3O7eY
+         y7Kw==
+X-Forwarded-Encrypted: i=1; AL+hErGq2H6ARpxPZDq+7VyixXv3QepPuWvexKSG7Dwp8xvLuJ/a9mHkvy5hHpx2EpuNiJHYLjFAMyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtbLlQpHd8gSN1QVnwTJFcYY+Jcoz4d4cLCMwGfZhhldZHvhc6
+	jGp8FNGxBQSKzlkztw5BOtwDo3EfP98BH23TwkMJIeTZJOmBOKlVR+s7
+X-Gm-Gg: AZFdTZcN1YWQMLi4O71zL8XCb9+fyy1NrQHpXL9P2x8jTGBHZIKoGYGdOLiJI/7A08n
+	aUnBRwmVgYsmF3Hd1lSE1MHM2ZijOX900+CZoVTsdNC+oBYch9I8MMeNq5Dy/nCd+mml976mlw6
+	MmxspHsIWY9ITXf1NWEcpHA8HHBla8GrIYdIdV0dYv1Vf67L3bi5m7j4SvYJG2aFGObyRDq7LIX
+	5yae7jmJ6XQzT/7Ow3Q2IQl5acLkDM5Tv2dr4DP2NHFrHICXUHeiJrMJuJdby9K2I7qr7KeqzjX
+	P8hbKhCRR23JO3qtyE0qiquAzbTXpG8HiQECjGyYdoi53iNABHImRaCIMXno8ywnnv/dSTNy8KN
+	67yvEmGfqPovv3iUjZ48eH4RS+0womYWuyCogJT0BlfnYjFLPcOvJ6qCLUSxdlBq9PxF05hHBj6
+	4+mFcRKs9VEwCUL/Zv3LYxBh/aBz299MKchyPbBG+Qfei3Q08kWtQ8NLABq6HUYEmpbXm+DQt4P
+	hfUeLfs+GEhLhTis3bmM6qwe0A2pQw4QugJriWrGGE/fWYqnWFHHW7ar9blc1VDREpOZ1iItfHY
+	fIOGNbUJHIJ/eUT/o1hhmKCecrOrQJ0+W+NoXuckuK5sEsS7peHsAafaoGSMRL66ig==
+X-Received: by 2002:a05:6000:2086:b0:4bc:5a78:9d9 with SMTP id ffacd0b85a97d-4ea5ec77dd2mr440494f8f.55.1797363186732;
+        Tue, 15 Dec 2026 11:33:06 -0800 (PST)
+Received: from alienfox ([87.201.31.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm424652f8f.31.2026.12.15.11.33.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:33:06 -0800 (PST)
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mary Guillemard <mary@mary.zone>,
+	nouveau@lists.freedesktop.org,
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	Ramon Meireles da Silva <ramon.meireles32@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] drm/nouveau/mmu: sparsify bootstrapped BAR2 VMM
+Date: Tue, 15 Dec 2026 23:32:25 +0400
+Message-ID: <20261215193227.60877-2-mohamedahmedegypt2001@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215193227.60877-1-mohamedahmedegypt2001@gmail.com>
+References: <20261215193227.60877-1-mohamedahmedegypt2001@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,56 +108,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 14:07:55 [-0500], Jamal Hadi Salim wrote:
-> On Tue, Dec 15, 2026 at 1:07=E2=80=AFPM Sebastian Andrzej Siewior
-> <bigeasy@linutronix.de> wrote:
-> >
-> > On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
-> > =E2=80=A6
-> > > across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
-> > > calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirr=
-ed
-> > > redirect and can re-enter TC egress on the same CPU:
-> > =E2=80=A6
-> > > - on non-RT the nested call overwrites the shared state, so the outer
-> > >   fragment loop resumes with the inner call's dst, cb and L2 header.
-> >
-> > Is this also an issue for non-RT? It overwrites the shared state, so
-> > matters or no?
->=20
-> It is real on non-RT too, but the ordering decides whether it bites =E2=
-=80=A6
-> v3 removes the shared slot, so both cases are gone; i.e it was never
-> an RT-only concern.
+Commit 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer
+from the BAR2 io_mapping") removed the overlapping UC- ioremap() on
+BAR2 page 0 so the BAR2 io_mapping is now write-combining.
 
-Okay. I was double checking because Fixes said=20
-| Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_=
-storage")
+WC memory allows speculative CPU reads such as hardware prefetching
+across page boundaries, which can now happen during runtime suspend.
+Because nvkm_vmm_boot() leaves unmapped BAR2 PTEs invalid and unmapping
+restores them to invalid, reads into adjacent unmapped BAR2 pages trigger
+fatal BAR2 PRI MMU faults on GSP-RM.
 
-Which is the commit where I introduced the RT-locking. If it is not
-RT-only then it existed before that commit so Fixes should point
-somewhere earlier.
+Match OpenRM's virtual BAR2 setup by initializing bootstrapped BAR2 PTEs
+as sparse on MMUs supporting NVKM_VMM_PAGE_SPARSE (GM200+) and restoring
+unmapped BAR2 PTEs to sparse instead of invalid.
 
-> Thanks for reproducing it and for the review.
->=20
-> Moving st to the top is a good cleanup; I'll integrate it if a v4
-> happens for other review reasons (sashiko always has something to say)
-> - 32 bytes is not worth churning the posting on its  own given i only
-> get feedback ~6-7 days after posting (and some are still on queue 10
-> days later).
-> But i will respin if something more shows up..
-> On the field order I kept the reverse-christmas-tree order; the 8
-> bytes are not worth breaking it here unless you prefer packing.
+Fixes: 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer from the BAR2 io_mapping")
+Reported-by: Ramon Meireles da Silva <ramon.meireles32@gmail.com>
+Closes: https://lore.kernel.org/nouveau/CAN-h+BK7BQqChriPBuq4dwcYq3wiSLLRTTcyuvnLZZT4LjT=Sw@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+---
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-No, all good. I said micro optimisation. If you think something of it is
-worth, do it otherwise keep it as-is.
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c
+index 190c082b12c8..ac1e612d1ae1 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c
+@@ -704,6 +704,9 @@ nvkm_vmm_ptes_unmap(struct nvkm_vmm *vmm, const struct nvkm_vmm_page *page,
+ {
+ 	const struct nvkm_vmm_desc_func *func = page->desc->func;
+ 
++	if (vmm->bootstrapped && (page->type & NVKM_VMM_PAGE_SPARSE))
++		sparse = true;
++
+ 	mutex_lock(&vmm->mutex.map);
+ 	nvkm_vmm_iter(vmm, page, addr, size, "unmap", false, pfn,
+ 		      NULL, NULL, NULL,
+@@ -765,6 +768,9 @@ __nvkm_vmm_ptes_unmap_put(struct nvkm_vmm *vmm, const struct nvkm_vmm_page *page
+ {
+ 	const struct nvkm_vmm_desc_func *func = page->desc->func;
+ 
++	if (vmm->bootstrapped && (page->type & NVKM_VMM_PAGE_SPARSE))
++		sparse = true;
++
+ 	nvkm_vmm_iter(vmm, page, addr, size, "unmap + unref",
+ 		      false, pfn, nvkm_vmm_unref_ptes, NULL, NULL,
+ 		      sparse ? func->sparse : func->invalid ? func->invalid :
+@@ -1948,13 +1954,19 @@ nvkm_vmm_boot(struct nvkm_vmm *vmm)
+ 	while (page[1].shift)
+ 		page++;
+ 
+-	ret = nvkm_vmm_ptes_get(vmm, page, vmm->start, limit);
++	if (page->type & NVKM_VMM_PAGE_SPARSE) {
++		mutex_lock(&vmm->mutex.ref);
++		ret = nvkm_vmm_ptes_sparse_get(vmm, page, vmm->start, limit);
++		mutex_unlock(&vmm->mutex.ref);
++	} else {
++		ret = nvkm_vmm_ptes_get(vmm, page, vmm->start, limit);
++	}
+ 	if (ret)
+ 		return ret;
+ 
++	vmm->bootstrapped = true;
+ 	nvkm_vmm_iter(vmm, page, vmm->start, limit, "bootstrap", false, false,
+ 		      nvkm_vmm_boot_ptes, NULL, NULL, NULL);
+-	vmm->bootstrapped = true;
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
 
-> cheers,
-> jamal
-
-Sebastian
