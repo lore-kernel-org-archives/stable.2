@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333574;
-	b=P+iV0eZlL8tlwoM8Neb594bRyTYu//JKFGBQSrJX4b5bXPcsPP/q7s59YcNXwmMvqIH6
-	 HrDbbZpjEGdBZVfiOg25w1kT1ulK/Taeo7Qd8PTqG/U4tuYI1obJ4aNRaKLaOOzzgKy8D
-	 0B05Q4SJYnEpFXwIqV5HDFPkPt7LuYaLZlUMKdIMmapMyIyVBhJVg4DDvmrTwVnMIFYJi
-	 JgSXy6CWzL/w+I37gvfcLPWO6bxRgVG0kD4q+kEIxnrF/G0/kZGrMlFsLpONqtMRKCO2m
-	 rfE+STCx3SqjkFC5KcFtJ5LumJjZ5JKeEhhRFELtOEn61gIFISzLn263hgMw0E1RMNQ==
+	t=1797333703;
+	b=vbshNt0fyG14yQX4NP2PUng5Yh3sBFpu0SYbNWLI/vThnx03DbZrMOhfLV0xXQH/AMTP
+	 u8rKT9/bX7MzIKOPrngYCSEiwXbnBvUJWkGyQIrZo926DRyQ8ymDl/vP2KlqbTMOZUAi0
+	 Q7EXPFGQHU3b9C4DmoL8s8bqhQG/jW3U3DP30ZSEKOM0DeB7rrjZMAkCnf2HmCRu1NNG1
+	 F8IXkSTBcYegt4MumodOHS5cQveRq/Qgqm5b2qyZtWiQ/5blFBE7jRRdWKtc3+idKuI+W
+	 94/LZfS+nNAjHCT/wio0y6eXWkxzya18Dt2l+7YNZyKTIhvvBU92VQOQgteRD9Lww6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333574;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=k+F1XpN2NrMMkEBiXQaREK4fQyaJ1J2XJAbD59gV6cs=;
-	b=Yyb51i3NYNqRRtCkwJJgAg9a1H3DQXaHw984Wx+/+0Qagqa/uvuVM42wCIgNJGB/lLiS
-	 RIJ2KLOJKrF4320B0aY1xCU6qrGA47vw6ZjU6AgjXBVjkRJkwfXkzSk1oUWhj9ZKlE2jI
-	 ZKgPFSBB28p1K/10S43oVauXR4s/bZ5sctYfeM/5wAEVN2tRMEZcxXO4/On2BvRpd5ZQN
-	 pAVtm8ZO6o/00T+ji5jtGv4WUV1A+jPuJpSCvpjfmOID5WgkrdsnSbO1FD1HgiZxfGnWV
-	 g+IfB50S3aONCFno6vPpB36y/gjHU+wIewhRY+R24iI7J4cJp3uMyMLqdMgSBGYP2zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SqFCheSKDf9Zif8/UbFGWuBOLOUzhOt8kL+ogYG4Phk=;
+	b=SyXJ8bKosH2hQFD4+MdJk5vut6cH6CwBVNovI/2Ol7QmzHWj3qHyryGjpwnsmXyFDdsY
+	 pBJkY7qNqtrKv+z2XPT0N+dMFpieeYX5CK8nGEuBaD2E5Cl5KpGlDNokjSfY8J3glgpmN
+	 Wmdn4AyNsLb36R0QJs9/+BZ2vYjsgL0rvvNL91KyEt+JGP7cCzKPUpTy/yybdQl3JzI9W
+	 UwYuHcgSA7gTyg7r5LZds+Vbzyvqu9ghUE4Y6QSyPGWDrXNj+OFViyx7eei0ahWaiHzQ/
+	 I8YGy41htj8jCy6T+WCNwH13luQlmWGJvOIt/DUa/OlaPOp2JTik3AxpaJYoBkAfkBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwTL79Ls;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOqoIfB3;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE66606A31D;
-	Tue, 15 Dec 2026 11:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE66606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B84606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 11:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwTL79Ls
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UTdJ3483509;
-	Tue, 15 Dec 2026 11:19:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=k+F1Xp
-	N2NrMMkEBiXQaREK4fQyaJ1J2XJAbD59gV6cs=; b=WwTL79LsXd0zR7/kmC0ftp
-	2+LtJIhBGp0IYC0SY40NbW1/GWbtoSpawZ2PQsMt6voGU2TLTr5zfuwB/jvOnHKA
-	AYH+7CzKCo7v6WW5evKlmYM8VVUPDwP+vbldRU/rA+U9sGVGWUU1iTcMolxGNrbK
-	4TKJkKMwW2nVipm8wQHxUM1ZEyVpAKuRjUa8NYKWNsVk5KWMmGgAB+dhHuQd6e6q
-	qAlSskqifMriT0E3N/a6iv7fjCORYht7qV3B/sODZLAyxhd1F8uYZvUitfxTXHJw
-	os10wJoQucXTeKKf0rDfK070ZgVmZUaXwPDLBwFkChincJo7mX5t/YcOlSZy4CMw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw6uy1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 11:19:32 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8Pl2t1752686;
-	Tue, 15 Dec 2026 11:19:32 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkps6sr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 11:19:32 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFBJUCV43516250
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 11:19:30 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 65AF95805A;
-	Tue, 15 Dec 2026 11:19:30 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9538D5805F;
-	Tue, 15 Dec 2026 11:19:27 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 11:19:27 +0000 (GMT)
-Message-ID: <31b93390-2bed-4979-988e-9974ecee44e3@linux.ibm.com>
-Date: Tue, 15 Dec 2026 12:19:26 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOqoIfB3
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso710595eec.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 03:21:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797333702; x=1797938502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SqFCheSKDf9Zif8/UbFGWuBOLOUzhOt8kL+ogYG4Phk=;
+        b=zOqoIfB3Z4qpLRyKZLsi14P5CstpRawYz8dYVA0mtDukQ6AxyJxtNTPpBxf6OFueW/
+         bXeOm5pbgj4MwE/dybZ6c1u9PeLJs5/q46wxfq03Gfo8Kol5mM1Qx1DwRYPhhLV3hm7k
+         N+tkSDFhkwlmNMawajZBY+g2Eq1QlhSSMzHSc5+WCEZQEnOpoH54ACl7PwW2nRJegsfj
+         YdYvGnGitlMfj9VTslLkHEPKS8ThqxBFADhyp1s4cvfZ3NZAgjnfYa3l7FHMO5IJ1asz
+         SYixLeBlP6zvQoItvlxWDsu714QpjN+UIGeWsVCc3k1521orC9HVbSomfdIFa3U3VHvP
+         B3hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333702; x=1797938502;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SqFCheSKDf9Zif8/UbFGWuBOLOUzhOt8kL+ogYG4Phk=;
+        b=wZQpJXaEawIAzlMxxh+sUYiZhap/2RD2y2Hjp6pwL/LJR2UlD16nGQPAF4g8v63/sX
+         bj2VATGCDBaxeIsvjEoUkp9C1Nm03d3Ff0LXjtsv20z5dfcm5FByYD2UaOI8sl5+4sZQ
+         iQuYNPO0QP07v2ZIOyk4Ouq+MeS+ughtFJutzYhZf+4xPVULRCpqJdg8I9AKLcd3Zp0+
+         YapjmYcPSuILjnSk20OqcRq7cmKqOnMp1QLlXCfhfQKyRTb5rMevfSB6AaoTtFW84J+C
+         DN+nyDIbhVC4eI0McXM0pQ0vh7XZe9i/P1ElT3kmxQRTBgqVBzJPOXC/uREpGLKVlKkQ
+         Ihlg==
+X-Forwarded-Encrypted: i=1; AL+hErEn7pa8X1qg3XkH0AcDLInCBLtBiKlqELDVyt9yv4MwzqxtCxgKcQPXe20Ez1XF+fIM7GbOJ1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDzLPzJFY6BG/Oantu0O/ELJ4gZqtaC21+CNmePUGD/lr+0BNq
+	kuf3Qgsge2xHiDU02s2DBa1Q5n2YaEE+TdwO6aZcc0K9AXpHIX0SPQBw
+X-Gm-Gg: AZFdTZdZYtYUxgbGvP2iETNBab3UASewoawC/6N+rIeQpL47XVXKJeN0efrXT27UxAZ
+	hkxMBSy+j0LAoR30kC0IVxk4i7Pps3hdM7Q7E0LMGAJOKdzNrqdNgy5eUILTrm91ZmI5dGSONTS
+	7yWV+M70Y+XAam+rRp1Ehc1//LIK+edpbGn7SREuYO91FOQajeH3MoEl7DB48mdmXd3Np0XSnMr
+	tloyoWvSGMsTLphP3XdExGgGI70OyHvwq9eaWOGRuPGeUnhv/e9A8qap+C/WRGN/e11ZNDoZtSa
+	8tzSXg3WMIAl0kkG4KmiCBKwdRZISVZ7m6tZCcFQOItpgmovUbQl+5lLIDx9aQUfZnyhPc/dO0S
+	zfqekAG5VWCoUVTuPSISW6KIuADHnMk6eMgwE7/1kqC8T1fFZWfO0Gc0mU8w15l3ahKAeLDiYdQ
+	qUuowLnCImts+bwCLtzFihVcqAC43GwSApJgkZwvYb/It3ro6Uc2baJsJMtXKOP4s/nrFKZXXWP
+	dYQb63MbL1rttk21oRhxlg4aw4CMNXuJP/LEpvA6fG4tleR83uhCbXnaQO+piiN9jIEgszloyRq
+	p12LRY3/2/+pDjo9aR23Uctx8ZxmMqrr8rQV6T2CJDnDFj3QjhcW356jqKEaQWcuBE97sWEDsQM
+	VXq+dneOM1fcIDr29fs0tvj0at5hPrtRBjSFOWHFnr0u8Og==
+X-Received: by 2002:a05:7301:9f18:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38a448d4200mr1776525eec.4.1797333701409;
+        Tue, 15 Dec 2026 03:21:41 -0800 (PST)
+Received: from 135vml.. ([121.152.194.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm4307716eec.10.2026.12.15.03.21.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:21:41 -0800 (PST)
+From: James Kim <james010kim@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matt Porter <mporter@kernel.crashing.org>,
+	Alexandre Bounine <alex.bou9@gmail.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	James Kim <james010kim@gmail.com>
+Subject: [PATCH v2] rapidio: mport_cdev: fix use-after-free on failed RIO_MAP_INBOUND
+Date: Tue, 15 Dec 2026 20:21:31 +0900
+Message-Id: <20261215112131.1610598-1-james010kim@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,100 +100,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/7] s390/vfio-ap: Re-filter the shadow APCB when a
- guest is attached
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261211183954.526982-1-jjherne@linux.ibm.com>
- <20261211183954.526982-3-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261211183954.526982-3-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b212244 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=_zktLtGPTbP3E2KA:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=Q3zMm00m_7GDCfoS9HEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: s_Jo6-SwY2O-HrSzF1EYHHqPOkah9Qty
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX6AfNuF/qyXhv
- ZVEksUa3za46aceLXja4gjft+hR1WGBVrITVlPbvHEJeEibRJ8DPrD2gejkt1h//sf/rlZDgeyf
- +aYAwD1dKkogTXq4oP+Hv8Gk3yUl6MA=
-X-Proofpoint-GUID: s_Jo6-SwY2O-HrSzF1EYHHqPOkah9Qty
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX/sunixmDLZxQ
- gtUFUtf9j/jGiOzC6tQtiLdmb4gzWDv2T8ZNKseGHhfU9kERUMblD74/7IO4+ZZyx4cfmqzXm2j
- oj1977jrpcMAC98T87BxSqdHGamZ3h/GvWogGUhacIp9Tnb+6sJd3ej37ZroF7XoPlHIbbto7LJ
- qL6G0c/IhA1pLnHD3WurYCMnTfSvVzxwKpiU+OWSd5fCqaVclYlYvK+Tr+3vAzE7KAYFFAgHaYB
- fshroa07OWV/HmIDi3xXwOlpjtYASOXcEmg6hNA18FIlC2WRVimC8gmWK8w+6JE/LOzLMUjwPgy
- rNwOY9sY8YqPo3E2Rdcq9xSeLqna2gDV1pcpcWN9C+2Tie57tzpRGXUPZ5n0owA/duUBz7j6gxw
- N5Kmbifhl2VAujl2PrxrKG4d9sPuP3N+TThDRq78y1eM7JiTk5UVMjsvgp1hZv5h4IgSVmfflz4
- LF97bBez5oQyOG3lg8Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150043
+Content-Transfer-Encoding: 8bit
 
+rio_mport_get_inbound_mapping() returns 0 both when it creates a new
+mapping and when it finds an existing one with the same RapidIO address
+and size.  In the second case the existing mapping is returned without
+taking a reference.
 
+When copy_to_user() fails in rio_mport_map_inbound(), the error path
+wants to delete the mapping "if it was created by this request", but
+ret == 0 is always true there, so the only effective test is
+mapping->filp == filp.  That is also true for an existing mapping which
+the same file created earlier, so the error path drops the owner's
+reference of a mapping that userspace still holds a handle for, and
+leaves map->filp set.  A later RIO_UNMAP_INBOUND on that handle still
+matches and drops a reference the caller no longer owns:
 
-Am 11.12.26 um 19:39 schrieb Jason J. Herne:
-> vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
-> without recomputing it. The shadow APCB is only updated by
-> vfio_ap_mdev_filter_matrix(), which runs when the configuration
-> changes, not when a guest is attached. A queue whose reset was not
-> confirmed during the previous guest's teardown (reset_status is not
-> AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
-> unreset, to the next guest that opens the mdev, breaking guest-to-guest
-> isolation.
-> 
-> Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
-> a queue that is not passable is never made available to the new guest.
-> 
-> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
-> Fixes: 51dc562af09d ("s390/vfio-ap: allow hot plug/unplug of AP devices when assigned/unassigned")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+  RIO_MAP_INBOUND    kref_init()                      ref = 1
+  mmap()             mport_mm_open() -> kref_get()    ref = 2
+  RIO_MAP_INBOUND    same rio_addr/length,
+                     copy_to_user() fails
+                       kref_put()                     ref = 1
+  RIO_UNMAP_INBOUND  kref_put()                       ref = 0
+                       mport_release_mapping()
+                         dma_free_coherent()
+                         kfree(map)
+  munmap()           mport_mm_close()
+                       map->md                        <-- use-after-free
 
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Userspace can make the second request fail on purpose by passing the
+argument in a read-only page: copy_from_user() succeeds and
+copy_to_user() does not.
 
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c | 8 ++++++++
->   1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index 10430b9446db..dfb3928d4dc2 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -1832,6 +1832,7 @@ static const struct attribute_group *vfio_ap_mdev_attr_groups[] = {
->   static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
->   				struct file *kvm_file)
->   {
-> +	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
->   	struct kvm *kvm;
->   
->   	if (!kvm_file)
-> @@ -1850,6 +1851,13 @@ static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
->   		kvm->arch.crypto.pqap_hook = &matrix_mdev->pqap_hook;
->   
->   		matrix_mdev->kvm = kvm;
-> +		/*
-> +		 * The queue state may have changed since shadow_apcb was last
-> +		 * computed (e.g., a reset that was not confirmed when the
-> +		 * previous guest was torn down). Re-filter so a queue that is
-> +		 * not passable is never handed to this guest.
-> +		 */
-> +		vfio_ap_mdev_filter_matrix(matrix_mdev, apm_filtered);
->   		vfio_ap_mdev_update_guest_apcb(matrix_mdev);
->   		release_update_locks_for_kvm(kvm);
->   	}
+Make rio_mport_get_inbound_mapping() return 1 when an existing mapping
+is reused, and only undo the mapping in the error path when this request
+created it.  Clear map->filp before dropping the owner's reference
+there, as every other owner put in this driver does.
+
+The mapping->filp == filp test is kept: the new mapping is already on
+the list, so a concurrent RIO_UNMAP_INBOUND on the same file may have
+dropped the owner's reference in the meantime.
+
+This is the same ownership pattern as the RIO_FREE_DMA fix [1].  It was
+found by auditing the remaining kref_put() callers of the driver; the
+analysis, the change and this description were drafted with the help of
+the Claude coding assistant (Anthropic).
+
+Compile-tested only (x86_64 defconfig with CONFIG_RAPIDIO_MPORT_CDEV=y,
+W=1).  No RapidIO hardware was available, so the sequence above has not
+been run against a live mport device.
+
+Link: https://lore.kernel.org/20261207090027.619224-1-james010kim@gmail.com [1]
+Fixes: e8de370188d0 ("rapidio: add mport char device driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Kim <james010kim@gmail.com>
+---
+v2:
+ - Add a local "new_mapping" variable instead of testing ret == 0 in the
+   error path (Dan Carpenter).
+ - Keep the mapping->filp == filp test that v1 removed, so that the
+   error path does not drop the owner's reference a second time after a
+   concurrent RIO_UNMAP_INBOUND.
+ - Shorten the comment above rio_mport_get_inbound_mapping().
+
+v1: https://lore.kernel.org/20261214021935.1451944-1-james010kim@gmail.com
+
+ drivers/rapidio/devices/rio_mport_cdev.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/rapidio/devices/rio_mport_cdev.c b/drivers/rapidio/devices/rio_mport_cdev.c
+index 40d2953a9a7f..61c05f0f3e17 100644
+--- a/drivers/rapidio/devices/rio_mport_cdev.c
++++ b/drivers/rapidio/devices/rio_mport_cdev.c
+@@ -1230,6 +1230,7 @@ rio_mport_create_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 	return ret;
+ }
+ 
++/* Returns 1 if an existing mapping is reused, 0 if a new one was created. */
+ static int
+ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 			      u64 raddr, u64 size,
+@@ -1248,7 +1249,7 @@ rio_mport_get_inbound_mapping(struct mport_dev *md, struct file *filp,
+ 		if (raddr == map->rio_addr && size == map->size) {
+ 			/* allow exact match only */
+ 			*mapping = map;
+-			err = 0;
++			err = 1;
+ 			break;
+ 		} else if (raddr < (map->rio_addr + map->size - 1) &&
+ 			   (raddr + size) > map->rio_addr) {
+@@ -1271,6 +1272,7 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
+ 	struct mport_dev *md = priv->md;
+ 	struct rio_mmap map;
+ 	struct rio_mport_mapping *mapping = NULL;
++	bool new_mapping;
+ 	int ret;
+ 
+ 	if (!md->mport->ops->map_inb)
+@@ -1282,16 +1284,19 @@ static int rio_mport_map_inbound(struct file *filp, void __user *arg)
+ 
+ 	ret = rio_mport_get_inbound_mapping(md, filp, map.rio_addr,
+ 					    map.length, &mapping);
+-	if (ret)
++	if (ret < 0)
+ 		return ret;
+ 
++	new_mapping = !ret;
++
+ 	map.handle = mapping->phys_addr;
+ 	map.rio_addr = mapping->rio_addr;
+ 
+ 	if (unlikely(copy_to_user(arg, &map, sizeof(map)))) {
+ 		/* Delete mapping if it was created by this request */
+-		if (ret == 0 && mapping->filp == filp) {
++		if (new_mapping && mapping->filp == filp) {
+ 			mutex_lock(&md->buf_mutex);
++			mapping->filp = NULL;
+ 			kref_put(&mapping->ref, mport_release_mapping);
+ 			mutex_unlock(&md->buf_mutex);
+ 		}
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.34.1
 
