@@ -1,135 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797376585;
-	b=hBA6WIOAworTPF6kb0JYjpDFPCKgziDd70y+aMrAHhajVuzspi5MAcQroYMVI7/Gxcb9
-	 x2k3VuGjbBgSIaLerbsyD4XLkxNvaD7oefJ8W1HSc1J/z2L+qol6ShJ4Ro4UYYDYzFVHc
-	 Dm2ysp2Q+AOzdXID01mBqXUeSn+SX6QeMnepREoXVZLyPcK6qt7Lo6z57Wpz5eereHxBH
-	 kBXR2lA7w1ThoYRh2L4+Hj4RdjG7Tzo+GjuF/fMLTQxHyXEf9aKrIi3PIW0Ks808t3L//
-	 SP0BZjNSjauPmewqOFS3haJ7FEIj+tY/1C9MGIbgjHmHFVgnwdL144B4O6LJz9PTkSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376585;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=PV60MgMVCPz2hVLnsG/wkaAwLCBfoZkUY/DIXNS5vDI=;
-	b=E1FuZYtC4ZwjdfbWF5V6JGakNqsS+oaI20YpR+ImSQ08Gmh/jHekw6JP/JEXPT9E5ppw
-	 jHRDpyy5lx2ez2mCx4sO5HzZvYxRaeYqZoQ5Hoca2fZc964q55jfbvGu1a/OrkrHUd211
-	 DFvsikOAHnIeD7vXycdSplEaz0ZTkqxV/zux0fPLl3u4Jp0F62Vh4xQXizIK7mR86Finh
-	 Va3xrn5UhmHUPDYWGHgxBD/YOgGVfYCRHbfmTHtycvEi9JrDVjkzMZh5URAA5UxLjtwDg
-	 1dzDAwzGcWYog01qbpJ9flJV3DA+KaMFqBGgRHpvLvtosIHDVTLJyDxBQY5oNsNlgiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LikIuXT6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797376593;
+	b=UT/Hx4xxTjYuYOCBoOWmkBYJ2ymOnHrkLoeBsiFnVSMi2ljoyDexDXO5W68oS8KbJAIj
+	 EPcuNF8qiYw3zPXhnaqcOhJR0lrjD6MRaoIW0CzsCiG6UAt2JU8XnnG7NwFL8eczv8iva
+	 an9gFjTQB25FW6Ujcfc6eDP5TiVDjGzc3wEnMXEpsEFKGRFznqULeDyrBBZypkaH651Fr
+	 apQDqZPBT3pQgdpg5hXuu2q6nZlxL7jPYOOVer2pi6ra93LFlVKJlXxx+Uj6Bn3TSpWlX
+	 G/bwY7bx/r507AFj1VKvw3DDTfbTliZVAv3A1JahiGUQJmwlMWJRBGDPbrxCR8rbjfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376593;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EfyHJPbvpt/Cllpgl64AIhKZ6jqL5X/y2IF7+YnsIZM=;
+	b=k/MHQpg6c+T6kr+yzTiwoiSoOnqOeDIw+xDblIsihKSMWbvQpezPmHGE+2uladGoAJVH
+	 MUay+cB3se/t2UIyEgH4WOlp7YjO1Hk3uYo5I6RUuS5OQdZq78vhazopzvxnC37i0i5Rj
+	 bADk93arnKDkpSiLCJz3OF1Sn78y92RkONdHac0rGHoNNRGV1NG+QcUWZR3fIvX97NgRn
+	 /LcRcC95/aUMK3uUtM8Lvh66myE6g3KQ+Hv9nX1Qsa15/BkJaetOei3jagY4Nwyp6Gscq
+	 cKDdGrrHiUcaOuxaHKwomuIaHCe0Zd8viPoSjBBcU/8YYn0N8mr8zVawUx9On0m/JbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWe8xPIY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07D8606A33B;
-	Tue, 15 Dec 2026 23:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07D8606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8FE606A688
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LikIuXT6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797376585; x=1828912585;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=PV60MgMVCPz2hVLnsG/wkaAwLCBfoZkUY/DIXNS5vDI=;
-  b=LikIuXT6wVphk+Nu2ImcITSLAavuYZq8+g32z2X/r3hnpawJ5tCR0hA7
-   xox31IsJBKTvfWTsgC//+OxZYYU/QtrSKe9hy/FAb3CjTHbDgMepPbcRu
-   pKBA0n9gELrBG6yYiHZ92lG3zNH5XKtHfm0fEsisBybj4v/zy4BlVN9ti
-   uePezcSY3zpJJyWFo21SPHb3t9TWuRN25S8Eu96DgALC/H4Ax2HOQA6lj
-   O03ggKauFJI22SLURMlTSPlCEbFYIwgf3Cw2NcBJeL5qgZ5/Q5CPbyfE0
-   RxBYpuilwRISYZSBRM72feFzdJfvDr8++sADcqK3RaD2vdKfY150tVckc
-   Q==;
-X-CSE-ConnectionGUID: vQFls2DqTFGlxLACTd6TgA==
-X-CSE-MsgGUID: MmCU3nSsTeWGFgVI2J3O2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6345197"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6345197"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:16:24 -0800
-X-CSE-ConnectionGUID: 40UD5C4IS6C0QocuEN4bXQ==
-X-CSE-MsgGUID: rLkpI6OhQo+8nIamcU8T7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17104475"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:16:24 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 15:16:23 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 15:16:23 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.23) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 15:16:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OH8nn39hm3wYeuMPqLSr3UckM3QYf+Etw5hIuXVmS12H567Uh5x1OotbWhPM41AsaJ82Zgwnb6cxgU+DGhmFtE3WUaXsA4AXnHTPgrWyFVu8mKpocIp5yJ3Qk0AnL3f3OQFbRJvTTol6Wm375F7P6GhddGVbCiVhSbvNvbZ+JYNholrRscOs/iDvpxJEP6gHy0v6kSyUPndhzwu/o2l0zL4r1+moChd63Mr3ZKo94klIeThfsNsISluwIucxsZSabVH0ezhWyTGblBjbpM+vyp5lgUSNZa2YqFtvuN+JsIuw23PiZueykclIK86PbXgJzwqifO1Mxa76CddT7ssNNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PV60MgMVCPz2hVLnsG/wkaAwLCBfoZkUY/DIXNS5vDI=;
- b=NTzPX5Le9MDCcr1VAf353XBKY+RMiFk5EWZGVGl8nRkiAjyQbfavLNM/QN7BggV3AIR4Xrt+UUoJypPCjuGIj4ikVRM0z12q+zwXLBHMFEthf4dEBh4mcwLdzVinm1TiT0Xq5J4kl76l5cHZ426+05HHs+PekuNCW5bWPSPfNGDjHcmqvvCf+uerb9Eh+vBgTAujxvYqJe0GoBLoVaSpHtFIc9p/MGCGs+1rBkCOqsrUIqF1ymqsAU4HAJw6xqkhXfuqa3Yhh2yLQhY9Jw+Yng92FnfNsirDy1szt1LpxpdFIC8ywOR5W5JSnQqLBPULwb9Vo22vtN0FPYdKFzy0/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA1PR11MB8832.namprd11.prod.outlook.com (2603:10b6:208:59a::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 23:16:13 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 23:16:13 +0000
-Date: Tue, 15 Dec 2026 15:16:11 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Bagus Hanindhito <hanindhito@bagus.my.id>
-CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH 1/2] drm/xe: Limit the sg segment size of dma-buf
- mappings of TT BOs
-Message-ID: <ayHKO6q8RPFWu81M@gsse-cloud1.jf.intel.com>
-References: <20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id>
- <20261208-xe-dmabuf-segsize-v1-1-e2c3d54001b5@bagus.my.id>
- <axonTU2xuyd+3fW/@gsse-cloud1.jf.intel.com>
- <CAPAXV5mC-mhYs2W-b_UZJgs5cEsXmoE3uEhxmQLfG_rhVdHgxQ@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPAXV5mC-mhYs2W-b_UZJgs5cEsXmoE3uEhxmQLfG_rhVdHgxQ@mail.gmail.com>
-X-ClientProxiedBy: MW4PR04CA0329.namprd04.prod.outlook.com
- (2603:10b6:303:82::34) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWe8xPIY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F591F0156A;
+	Tue, 15 Dec 2026 23:16:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797376593;
+	bh=EfyHJPbvpt/Cllpgl64AIhKZ6jqL5X/y2IF7+YnsIZM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gWe8xPIYRoo4wwu6nPSEnrgHWdVHSj7M1aCqm/UeFUGhKEsre5kXrbYgaLfAacA9G
+	 X+skJzfMB7aAW4n/bkQYzqCKWlLplg7gv1uFfUhJgUWGTo8H2sQT2l/XXCQ9UG4uYh
+	 StN6SRqAPlaXDwLII56zm0/yyW3Du729kZGPHG22LJ/9x914nu+SwepLyZ9Mt8hLw+
+	 uhI4zeNhTfVPspVcI5Enha9uh/K+BVHpJR2EhnkxC6PJgEDpTmouSS0ZqdNGMaIWeF
+	 Bt+KtbDUj12HP//LanOeCdczw7pGzgIDf8zwHOR0u6C3TUcK3cmFDGTCftjtDuRA//
+	 M7KuYHHJbk/GA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Yaohan Li <shunsheng1218@gmail.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/amdkfd: invalidate destroyed events and track all active waiters
+Date: Tue, 15 Dec 2026 18:16:31 -0500
+Message-ID: <20261215231543.58177-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121505-gauze-jaws-ab14@gregkh>
+References: <2026121505-gauze-jaws-ab14@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -139,372 +60,332 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB8832:EE_
-X-MS-Office365-Filtering-Correlation-Id: 79c1beee-bb99-4ea0-636a-08df5b01693c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|6133799003|261022113327099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261021121427099003|22082099003|18002099003|56012099006|261009223027099003|261028144727099003|261102130727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: sJBtB20RCTiKLdcF7KysjBi4DvrYMEoh1ljrvwL9pRm8OFpI+Igga+Tdt/gLTfp3c2SWAkaACJKYkVS/O920QnFWXmmXpa53EYD0Q8TY/wdpHhhX9/mEvdO8V0xgizqRfE/eStv1rR1/ctdWvATLubyCHfAIXdS4Y4SV8+DqdvEXKHKM8wy2YzfC1UXsMr4YbbbtQ+xH5d3WD+ivudhvyJ7MSN9J3ZIEbyglUrpetEIz19LHH7pMGOh3UVfTbbtwZDzvWCnmXqBFhRdfu1jIrLZvIKa+UF23G6OtKPDIW8X+NgMGuTB/60NJucZLzOOhS5jK6PrihqlnyyRr8T3T/Lx8o0P4NH8ppDl5rIaG9kNyTmfLTVAtcTgYJtJSA4pHV3pWq1icCYW6iU9oqfOhTG7yYr/zgHSIbOaRkDnHhqkUP6iruDY66ZI4PFRhj/b96Er6bnrZR6+UabDWfznGD9TBb72xe9CMQCdRi3L28sZ5+8pJGyAUHXrzRzH7q2S0lmLDNo28lJmmpZ0FQkiDVO+qbVow03D3Vd6vj+TRCiT+zaUy31KchsruIxjdCxqbUJNmmPfC3hc8jvn7/jueraLTHvsHeES/SDAIBdrIR6yybTHXtA6KknPUmymxvR+C
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(6133799003)(261022113327099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261009223027099003)(261028144727099003)(261102130727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WUFmeU10c3FUc0NzZnA1TnJ5RXMwc25ON0ZHUWt0cDJRalpQZUR5N0k4MWpD?=
- =?utf-8?B?cTZySzFqdXNjemxOTUZPMk90QTZtUGtWcEdmNU9rb0ZCM3VOSXNNQkMwREt0?=
- =?utf-8?B?aFQ3TGI4TXM5WWFBSjcwb05ERm1SN05CNWRPd2Yxb2RwTUN0aVNtWS9hcm1o?=
- =?utf-8?B?aUpYSWw0L0NidWRuSUVzS1Vzckg1WXBpZURqQTQ2cGhiaUtLckxGbVNhY3Uv?=
- =?utf-8?B?RDFQWEE1bzRieitqRnlsNVZYK2VDRjhURHRaVVl6a20xMEtBTWR3QUo2RjRq?=
- =?utf-8?B?MTJkS0N1S2REbjJ2M1BGelRFbWtnQ3NYU0VGRVdsMzFqVGRWbVJpaGY4ejlx?=
- =?utf-8?B?eWNoVVJqUUM5a0h0RHVQTEZlRU1uMmNLMmpOYVlEYlhzMFAveW95Uzh2VXgr?=
- =?utf-8?B?YkVJeG53ZHkzWE1FbmRGVWw3akRrYkdWZjd1YklsbDF5d25pS2xrV2VSSncr?=
- =?utf-8?B?b3ZIZ3FRMkxuNFhnaHBqZVd1YWRZQjI5dGJuU3RibFV3bDVTU0FCc2E4N28x?=
- =?utf-8?B?MTFlTVpjTXBLamxoRFBUV0FCMWtraWNpYUkyaktKK3FJditVWk1za2xib0N4?=
- =?utf-8?B?WGVzSW4rTDhJSmRmZHV1c25wOE9iVG9wUStNeDVsTGFaMlVOZG5zMGdCQXk3?=
- =?utf-8?B?SmlNejRRcFdaSzhtSmJBelVDQU5SRHJjQUtVenpsT3d3U3JjNTNTb2o0cDFt?=
- =?utf-8?B?NDRWbnBEbmlRWEFMSFllMTY2SThZNU91bm05NWtHWGtZcTNjelY0K2V5N0VB?=
- =?utf-8?B?UGNEb1BCMm5xdEpWUmhxeTNRS3lRQTZTRlByT0xVQWpuZ3U3RSszcDJGOENa?=
- =?utf-8?B?ZTVSQTNDRVZScitDSkFidGRvUFlZbXc5M2xwcnlxOEpacTNGZ1c3Q1dTa2tn?=
- =?utf-8?B?N25YZU1yNE1wRDFJd3hhaDRLYWwxUU5QTE5lcnRVVlgzWkc3U3VRcTFlNWxn?=
- =?utf-8?B?YXl6L2doemphU2wxcDF0UU5peEdCcFFnV1lLVnQ4SW5LTXh4T3lDNlJSMVor?=
- =?utf-8?B?K1M3ZGZYRkRUanNSZjdZUjdWcmZpdS9CVmdHbHpKQnhLM1d6anNFOHVsLzBl?=
- =?utf-8?B?L2xGbHNCWVhVQW8ra3Z5alRoYnBpUXd5YzFFUVdLNk1JNTBlSlMwTTNCcVdU?=
- =?utf-8?B?RGIxR2xBaDgvZ2ZvK21XdjArYnQ4aC9PNkdjWENQMUVxOWJhMjFmWnZQbHg3?=
- =?utf-8?B?TG9PdWd4TGx4aFozSjNoc1JHK0NYcHlyZGJKT3hLM1QwR1RTNThKRGwxd1dj?=
- =?utf-8?B?bTZLTGRsUDA2Y1p3Wk04bDFIVzlOOGJjRGlvUnNnTkNaWHFhK2tNV2tUenFl?=
- =?utf-8?B?YVlaNGZnVy94a1RHTVl5UzQ3NGhLd0FVTHpmSVZoUmpjSVRzcDR4MVNEOVNB?=
- =?utf-8?B?OTExOFhDMzh3UUdkbFpoUGRUL0kveDlIL1piYTBVVHlCenY3NXNtaGoyVW4r?=
- =?utf-8?B?WUpVR3Ayano3alVFQ3BNTDZWWTErUmtwdkVMUlRMdndpTWNWUVFlTVM5RGdV?=
- =?utf-8?B?bnJqeExnMzRQTmN1cjJUekVDZ0xnZnVmTEZsZDhCMi9DbUU5cUphbVZISXNN?=
- =?utf-8?B?OVlCWG5TSEI2SVREeVRLQnNLV2xXc0JVMlJnZEd0L1hEbDNIMW0vQ1B2RmU1?=
- =?utf-8?B?RmhGVGlzL0c1aWF6VEVUdjQzc1h6ZEpMYVJKTDBid2JBaWI1cUdENkh3NFNN?=
- =?utf-8?B?Q21wVmVvT2lKalZmV0lWd00xVVpPelkyaXhCcURoK2JpdUxNZTJCSWp6R3dz?=
- =?utf-8?B?T2xDM0wweWVST0c2QkpteEZGem91a1dad3JiVmh2ak13WjgvWXhMS3d5Z3FQ?=
- =?utf-8?B?Z3Q3d0JHc3ZsZE9OUitiZWdGNVFTVVVZbm96Q3FtNU1oSEdtaW1kc2NuOXZZ?=
- =?utf-8?B?cVFFako2UElvRmlBY2tsc1hqTlJpcDdRS1dSNStlTDlKZElMbjlNUUtYbmFV?=
- =?utf-8?B?V2xSTm00dXozNHp5RG9ucVFQTUlYcXhMRjRaWFEwaXlUeXhLRUQyZzdXSU9L?=
- =?utf-8?B?NW56ZkZ0UGxKWUN3UkE5dDBQWlh2ZktOMkR1VTZqVzF3MHRoQjRidlQxV0JC?=
- =?utf-8?B?aDQ5em5TQnNPeFdkWERwMU5hNlZibW1UanJDNEF2SzlnNzF0bkRUQWtmOUNC?=
- =?utf-8?B?ZEZiS0Y3Y1ZlLzZSdGJxZVBGT3kwaFJiYm1aVnJyN3lWcmFDVWdWZzdXWFR3?=
- =?utf-8?B?cjVIZVpRenhEM0cyQkxONHlsa2hMQ21OWWgrd29laDBWZUFDS3lOK3NyRkdY?=
- =?utf-8?B?U1VPTXBVVDU2dmovdklLUEFXaCtneXoxbW04Ukt6V29mMnd5TEZNWTRhTmRV?=
- =?utf-8?B?dW4vTDdsdnZIMW1qOE50bTM3bFNnNlRCZWIxbzUydVVaU0lON2Uya3Q1TUU5?=
- =?utf-8?Q?8td5c1p4Jv10E9nw=3D?=
-X-Exchange-RoutingPolicyChecked: cOiz1EMAJxHc5G/9sWyGpcmT8zASahVtKgeila5PzA772uNWjnDmH/LbdWdHw21rIcWlaljB5bSxrB9uttlc6OWcFnJl29MUfCVTdO6irzFnCHOTSq/7CarKoGkGiRigUZNOzuZHnJb3XN/mjCNclqVL94fSFjmii3YokJa+yvpEco/duhbim+vaQ88RGYhMB0qzItE48FrpYYcSsjfuX9bo9y0PMSKQUvJkoFeJVdXpZYFGBGxkp4gavg74BP1C+5m3S78nXn82oncJ7ghPb08wbdjD1BIoZEyYdrI+VKEWwIrrfB401NOpwVVmNp374eM+6ayT0WGIki/GOwLaNQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 79c1beee-bb99-4ea0-636a-08df5b01693c
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 23:16:13.0525
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZPN81+2Kyizq5g314x+u4KxwLS27AW9rQnWmV5rFCaBxxdQ7da5Vg9B7ecwYgLD3DnPlfaVCxXR1h8zZ2bZO3Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8832
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 01:10:59PM -0800, Bagus Hanindhito wrote:
-> Hi Matt,
-> 
-> Thank you for the review, and for the Reviewed-by on patch 2.
-> 
-> On Wed, Dec 09, 2026 at 08:15:09PM -0800, Matthew Brost wrote:
-> > On Tue, Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay wrote:
-> 
-> [commit message and diff trimmed]
-> 
-> > I'm little confused by the problem here.
-> >
-> > Xe set dma-segment size here:
-> >
-> >  677 static int xe_set_dma_info(struct xe_device *xe)
-> >  678 {
-> >  679         unsigned int mask_size = xe->info.dma_mask_size;
-> >  680         int err;
-> >  681
-> >  682         dma_set_max_seg_size(xe->drm.dev, xe_sg_segment_size(xe->drm.dev));
-> 
-> Yes, and that part works: dma_set_max_seg_size() stores the value in
-> dev->dma_parms->max_segment_size, and dma_get_max_seg_size() reads it
-> back (include/linux/dma-mapping.h). On this machine it is 0x7ffff000
-> for both GPUs.
-> 
-> > And drm_prime_pages_to_sg should fish out this value, right?
-> >
-> [...]
-> >  861         if (dev)
-> >  862                 max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
+From: Yaohan Li <shunsheng1218@gmail.com>
 
-Actually upon 2nd thought isn't this just in drm_prime_pages_to_sg?
+[ Upstream commit 5935007cb10431d878b45a9406c2aae23ae1f199 ]
 
-e.g., Shouldn't this be s/dma_max_mapping_size/dma_get_max_seg_size?
+Fix two event-destruction lifetime issues:
 
-Maybe send this one as follow up.
+1. RCU readers can access kfd_events after they have been destroyed.
+   Remove the event from p->event_idr first, mark ev->type with an
+   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
+   event type under ev->lock across the RCU signaling paths via a
+   spin_lock_event_type() helper (and in set_event_from_interrupt(),
+   returning false so partial-ID interrupts fall back to the full scan).
 
-Matt
+2. ev->wq.head does not track all waiters referencing an event, because
+   waiters with satisfied conditions are never queued on ev->wq and
+   others are auto-removed when woken.  Track all active waiters on a
+   separate ev->waiters list so destroy_event() clears every stale
+   waiter->event pointer and wakes any wait_for_all task still sleeping
+   on another event.
 
-> >  863         if (max_segment == 0)
-> >  864                 max_segment = UINT_MAX;
-> >  865         err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
-> >  866                                                 (unsigned long)nr_pages << PAGE_SHIFT,
-> >  867                                                 max_segment, GFP_KERNEL);
-> [...]
-> >
-> > i.e., after Xe calls dma_set_max_seg_size, shouldn't
-> > dma_max_mapping_size return the same value as xe_sg_segment_size?
-> 
-> Good question. The short answer is no: they are two separate limits,
-> and drm_prime_pages_to_sg() only looks at the one that xe does not
-> set.
-> 
-> dma_max_mapping_size() never looks at dma_parms. It asks the DMA
-> backend instead (kernel/dma/mapping.c):
-> 
->         if (dma_map_direct(dev, ops))
->                 size = dma_direct_max_mapping_size(dev);
->         else if (use_dma_iommu(dev))
->                 size = iommu_dma_max_mapping_size(dev);
-> 
-> This is the largest single mapping the backend can handle. In the
-> direct and IOMMU backends it is only limited when swiotlb bounce
-> buffering is involved: iommu_dma_max_mapping_size() returns SIZE_MAX
-> unless the device is untrusted, and dma_direct_max_mapping_size()
-> returns SIZE_MAX unless swiotlb bounces for the device.
-> 
-> On this machine, the IOMMU is in DMA translation mode and both GPUs
-> are trusted, so dma_max_mapping_size() returns SIZE_MAX. At line 865,
-> that is passed to sg_alloc_table_from_pages_segment(), whose
-> max_segment argument is an unsigned int. That truncates it to
-> UINT_MAX, and sg_alloc_append_table_from_pages() aligns it down to
-> 0xfffff000. So a single segment can be up to 4 GiB - 4 KiB long.
-> 
-> I also checked this on the running kernel. A bpftrace probe on
-> dma_max_mapping_size() shows both values for the same device: it
-> returns SIZE_MAX, while dma_parms->max_segment_size is 0x7ffff000. The
-> result is the same for both GPUs.
-> 
-> xe_sg_segment_size() itself shows that the two limits differ. It
-> starts from min(UINT_MAX, dma_max_mapping_size(dev)) and then halves
-> the result, to 0x7ffff000 here. The comment in xe_bo.h gives the
-> reason: the padding in iommu_dma_map_sg() can overflow sg->length. xe
-> passes that halved value to dma_set_max_seg_size() at line 682 above,
-> but drm_prime_pages_to_sg() never reads it. So the TT dma-buf export
-> path does not get the cap that xe applies to its own TT sg tables.
-> 
-> Why the size matters: iommu_dma_map_sg() makes sure that no segment
-> crosses the importer's segment boundary, which is 4 GiB here (the PCI
-> default). When a segment would cross it, the IOVA of that segment is
-> moved up to the boundary, and the gap is added to the previous
-> segment's 32-bit sg->length. With segments of up to 2 GiB - 4 KiB, a
-> segment plus its padding stays below 4 GiB. With segments close to
-> 4 GiB, the sum can overflow.
-> 
-> Two more details:
-> 
-> - The limit has to come from the importer. drm_prime_pages_to_sg()
->   takes it from the exporter's device, drm_dev_dma_dev(obj->dev), but
->   the table is mapped with dma_map_sgtable(attach->dev, ...), and the
->   padding follows the importer's dma_get_seg_boundary(). That is why
->   the patch uses xe_sg_segment_size(attach->dev). With the two B70s
->   here, both devices give the same value, so either would work on this
->   machine, but they need not be the same in general.
-> 
-> - The IOMMU code does not fix this later. iommu_dma_map_sg() does
->   consult max_segment_size, in __finalise_sg(): it checks the limit
->   before merging segments. But it has no step that splits a segment
->   that is already too long. And the overflow happens before that, in
->   the padding loop, where the overflows_type() and check_add_overflow()
->   checks added by 1c8f6308e557 catch it.
-> 
-> These are the symptoms we saw in issue 9944 without the patch:
-> 
-> - On 6.17 (without 1c8f6308e557), the hung process was in
->   xe_vm_bind_ioctl -> ... -> xe_dma_buf_map -> iommu_dma_map_sg ->
->   intel_iommu_map_pages, and the log was flooded with "DMA PTE ...
->   already set" warnings.
-> 
-> - On drm-tip, the process was killed after 56 minutes. A stack sample
->   showed VM_BIND in xe_dma_buf_map(), building the sg table in
->   drm_prime_pages_to_sg().
-> 
-> With the patches applied, the same tests pass (patch 1 on 6.17,
-> patches 1 and 2 on drm-tip).
-> 
-> One change for v2: I will round the limit down to a multiple of 2 MiB.
-> Sashiko pointed out a side effect of the v1 cap of 0x7ffff000, and I
-> was able to confirm it:
-> 
-> - The v1 cap can cause padding at a 4 GiB boundary that is not a
->   multiple of 2 MiB. That padding shifts the DMA address relative to
->   the offset in the BO, modulo 2 MiB.
-> 
-> - For a BO bound at a 2 MiB-aligned GPU VA, the shifted ranges cannot
->   use 2 MiB GPU pages, because xe_pt_hugepte_possible() needs the DMA
->   address to be aligned where the VA is.
-> 
-> To check this, I traced the sg tables returned by xe_dma_buf_map() in
-> two tests on the second GPU: a probe that maps a 12 GiB host USM buffer
-> (run three times), and a copy test that copies 4 GiB + 4 MiB, 8 GiB and
-> 12 GiB between host USM buffers and a device buffer:
-> 
-> - With v1, in one of the three 12 GiB probe runs, there was 8 KiB of
->   padding after two consecutive 0x7ffff000 segments, and the last
->   5.04 GiB of that buffer was shifted.
-> 
-> - With v2, TT input segments are capped at 0x7fe00000 on these GPUs. I
->   checked all 12 traced tables of 4 GiB or more from the two tests. In
->   every one of them, the DMA address minus the BO offset stayed
->   constant modulo 2 MiB.
-> 
-> - The copy test passes at all three sizes with both versions.
-> 
-> In v2 I will also add the dma_max_mapping_size() versus
-> max_segment_size explanation to the commit message of patch 1, and
-> carry your Reviewed-by on patch 2.
-> 
-> Thanks again,
-> Bagus
-> 
-> On Wed, Dec 9, 2026 at 8:15 PM Matthew Brost <matthew.brost@intel.com> wrote:
-> >
-> > On Tue, Dec 08, 2026 at 07:55:24PM +0000, Bagus Hanindhito via B4 Relay wrote:
-> > > From: Bagus Hanindhito <hanindhito@bagus.my.id>
-> > >
-> > > xe_dma_buf_map() builds the sg table of a BO in XE_PL_TT with
-> > > drm_prime_pages_to_sg(), which merges physically contiguous pages into
-> > > segments of up to UINT_MAX & PAGE_MASK bytes. When the importer is
-> > > behind an IOMMU, iommu_dma_map_sg() pads segments so that none of them
-> > > crosses the importer's DMA segment boundary (4 GiB for PCI devices) and
-> > > adds the padding to the length of the previous segment. With segments
-> > > larger than 2 GiB this overflows the 32-bit sg->length.
-> > >
-> > > Without commit 1c8f6308e557 ("iommu/dma: Catch scatterlist length
-> > > overflows") the length wraps, iommu_map_sg() maps less than the
-> > > allocated IOVA range and the error path frees the IOVA range without
-> > > unmapping it. Every retry of the mapping then logs
-> > > "DMAR: ERROR: DMA PTE for vPFN 0x... already set" once per page. With
-> > > that commit the mapping fails with -EINVAL. Either way a second GPU
-> > > cannot import the BO.
-> > >
-> > > This is the overflow that xe_sg_segment_size() already avoids for the
-> > > sg tables of xe's own TT mappings. Build the dma-buf sg table with
-> > > sg_alloc_table_from_pages_segment() and the segment size limit of the
-> > > importing device.
-> > >
-> > > Seen with two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation
-> > > mode: an 8 GiB host USM allocation in a Level Zero context spanning both
-> > > GPUs, used from the second GPU, made VM_BIND on that GPU fail. With this
-> > > patch, host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy correctly to
-> > > and from the second GPU, with no DMAR errors.
-> > >
-> > > Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-> > > Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Bagus Hanindhito <hanindhito@bagus.my.id>
-> >
-> > I'm little confused by the problem here.
-> >
-> > Xe set dma-segment size here:
-> >
-> >  677 static int xe_set_dma_info(struct xe_device *xe)
-> >  678 {
-> >  679         unsigned int mask_size = xe->info.dma_mask_size;
-> >  680         int err;
-> >  681
-> >  682         dma_set_max_seg_size(xe->drm.dev, xe_sg_segment_size(xe->drm.dev));
-> >  683
-> >  684         err = dma_set_mask(xe->drm.dev, DMA_BIT_MASK(mask_size));
-> >  685         if (err)
-> >  686                 goto mask_err;
-> >  687
-> >  688         err = dma_set_coherent_mask(xe->drm.dev, DMA_BIT_MASK(mask_size));
-> >  689         if (err)
-> >  690                 goto mask_err;
-> >  691
-> >  692         return 0;
-> >  693
-> >  694 mask_err:
-> >  695         drm_err(&xe->drm, "Can't set DMA mask/consistent mask (%d)\n", err);
-> >  696         return err;
-> >  697 }
-> >
-> > And drm_prime_pages_to_sg should fish out this value, right?
-> >
-> >  850 struct sg_table *drm_prime_pages_to_sg(struct drm_device *dev,
-> >  851                                        struct page **pages, unsigned int nr_pages)
-> >  852 {
-> >  853         struct sg_table *sg;
-> >  854         size_t max_segment = 0;
-> >  855         int err;
-> >  856
-> >  857         sg = kmalloc_obj(struct sg_table);
-> >  858         if (!sg)
-> >  859                 return ERR_PTR(-ENOMEM);
-> >  860
-> >  861         if (dev)
-> >  862                 max_segment = dma_max_mapping_size(drm_dev_dma_dev(dev));
-> >  863         if (max_segment == 0)
-> >  864                 max_segment = UINT_MAX;
-> >  865         err = sg_alloc_table_from_pages_segment(sg, pages, nr_pages, 0,
-> >  866                                                 (unsigned long)nr_pages << PAGE_SHIFT,
-> >  867                                                 max_segment, GFP_KERNEL);
-> >  868         if (err) {
-> >  869                 kfree(sg);
-> >  870                 sg = ERR_PTR(err);
-> >  871         }
-> >  872         return sg;
-> >  873 }
-> >  874 EXPORT_SYMBOL(drm_prime_pages_to_sg);
-> >
-> > i.e., after Xe calls dma_set_max_seg_size, shouldn't
-> > dma_max_mapping_size return the same value as xe_sg_segment_size?
-> >
-> > Matt
-> >
-> > > ---
-> > >  drivers/gpu/drm/xe/xe_dma_buf.c | 24 +++++++++++++++++++-----
-> > >  1 file changed, 19 insertions(+), 5 deletions(-)
-> > >
-> > > diff --git a/drivers/gpu/drm/xe/xe_dma_buf.c b/drivers/gpu/drm/xe/xe_dma_buf.c
-> > > index 90c9b90de..1339b0b48 100644
-> > > --- a/drivers/gpu/drm/xe/xe_dma_buf.c
-> > > +++ b/drivers/gpu/drm/xe/xe_dma_buf.c
-> > > @@ -138,11 +138,25 @@ static struct sg_table *xe_dma_buf_map(struct dma_buf_attachment *attach,
-> > >
-> > >       switch (bo->ttm.resource->mem_type) {
-> > >       case XE_PL_TT:
-> > > -             sgt = drm_prime_pages_to_sg(obj->dev,
-> > > -                                         bo->ttm.ttm->pages,
-> > > -                                         obj->size >> PAGE_SHIFT);
-> > > -             if (IS_ERR(sgt))
-> > > -                     return sgt;
-> > > +             sgt = kmalloc_obj(*sgt);
-> > > +             if (!sgt)
-> > > +                     return ERR_PTR(-ENOMEM);
-> > > +
-> > > +             /*
-> > > +              * Limit the segment size for the importer: iommu_dma_map_sg()
-> > > +              * pads segments so that none of them crosses the importer's DMA
-> > > +              * segment boundary, and the padding of a segment close to 4 GiB
-> > > +              * overflows sg->length. See xe_sg_segment_size().
-> > > +              */
-> > > +             r = sg_alloc_table_from_pages_segment(sgt, bo->ttm.ttm->pages,
-> > > +                                                   obj->size >> PAGE_SHIFT, 0,
-> > > +                                                   obj->size,
-> > > +                                                   xe_sg_segment_size(attach->dev),
-> > > +                                                   GFP_KERNEL);
-> > > +             if (r) {
-> > > +                     kfree(sgt);
-> > > +                     return ERR_PTR(r);
-> > > +             }
-> > >
-> > >               if (dma_map_sgtable(attach->dev, sgt, dir,
-> > >                                   DMA_ATTR_SKIP_CPU_SYNC))
-> > >
-> > > --
-> > > 2.51.0
-> > >
-> > >
-> 
-> 
-> 
-> --
-> Bagus sent from mobile; apologize for brevity.
+Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
+Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
+Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
+Cc: stable@vger.kernel.org
+[ sashal: Omitted the locking change for the missing kfd_signal_process_terminate_event() function. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_events.c | 119 ++++++++++++++++--------
+ drivers/gpu/drm/amd/amdkfd/kfd_events.h |   6 +-
+ 2 files changed, 83 insertions(+), 42 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+index a8c91c0e2f8e9..43c9be364b5d8 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+@@ -39,6 +39,7 @@
+  */
+ struct kfd_event_waiter {
+ 	wait_queue_entry_t wait;
++	struct list_head event_list; /* Link on ev->waiters */
+ 	struct kfd_event *event; /* Event to wait for */
+ 	bool activated;		 /* Becomes true when event is signaled */
+ 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
+@@ -264,20 +265,31 @@ int kfd_event_init_process(struct kfd_process *p)
+ 
+ static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
+ {
+-	struct kfd_event_waiter *waiter;
++	struct kfd_event_waiter *waiter, *tmp;
++	int type = ev->type;
++
++	/* Remove from IDR first so new RCU lookups skip the dying event. */
++	idr_remove(&p->event_idr, ev->event_id);
+ 
+ 	/* Wake up pending waiters. They will return failure */
+ 	spin_lock(&ev->lock);
+-	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
++	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
++	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
++		list_del_init(&waiter->event_list);
+ 		WRITE_ONCE(waiter->event, NULL);
++		/* A wait_for_all task may still be sleeping on another event. */
++		if (list_empty(&waiter->wait.entry))
++			wake_up_process(waiter->wait.private);
++	}
+ 	wake_up_all(&ev->wq);
++	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
++		remove_wait_queue(&ev->wq, &waiter->wait);
+ 	spin_unlock(&ev->lock);
+ 
+-	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
+-	    ev->type == KFD_EVENT_TYPE_DEBUG)
++	if (type == KFD_EVENT_TYPE_SIGNAL ||
++	    type == KFD_EVENT_TYPE_DEBUG)
+ 		p->signal_event_count--;
+ 
+-	idr_remove(&p->event_idr, ev->event_id);
+ 	kfree_rcu(ev, rcu);
+ }
+ 
+@@ -326,6 +338,18 @@ static bool event_can_be_cpu_signaled(const struct kfd_event *ev)
+ 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
+ }
+ 
++static int spin_lock_event_type(struct kfd_event *ev, int type)
++{
++	if (READ_ONCE(ev->type) != type)
++		return -EINVAL;
++	spin_lock(&ev->lock);
++	if (ev->type != type) {
++		spin_unlock(&ev->lock);
++		return -EINVAL;
++	}
++	return 0;
++}
++
+ static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
+ 		       uint64_t size, uint64_t user_handle)
+ {
+@@ -408,8 +432,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
+ 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
+ {
+ 	int ret = 0;
+-	struct kfd_event *ev = kzalloc(sizeof(*ev), GFP_KERNEL);
++	struct kfd_event *ev;
++
++	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
++		return -EINVAL;
+ 
++	ev = kzalloc_obj(*ev);
+ 	if (!ev)
+ 		return -ENOMEM;
+ 
+@@ -419,6 +447,7 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	*event_page_offset = 0;
+ 
+@@ -483,7 +512,8 @@ int kfd_criu_restore_event(struct file *devkfd,
+ 	}
+ 	*priv_data_offset += sizeof(*ev_priv);
+ 
+-	if (ev_priv->event_id > INT_MAX) {
++	if (ev_priv->event_id > INT_MAX ||
++	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
+ 		ret = -EINVAL;
+ 		goto exit;
+ 	}
+@@ -500,6 +530,7 @@ int kfd_criu_restore_event(struct file *devkfd,
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	mutex_lock(&p->event_mutex);
+ 	switch (ev->type) {
+@@ -737,15 +768,23 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
+ 	WRITE_ONCE(page_slots(p->signal_page)[ev->event_id], UNSIGNALED_EVENT_SLOT);
+ }
+ 
+-static void set_event_from_interrupt(struct kfd_process *p,
+-					struct kfd_event *ev)
++static bool set_event_from_interrupt(struct kfd_process *p,
++				     struct kfd_event *ev)
+ {
+-	if (ev && event_can_be_gpu_signaled(ev)) {
++	bool signaled = false;
++
++	if (!ev)
++		return false;
++
++	spin_lock(&ev->lock);
++	if (event_can_be_gpu_signaled(ev)) {
+ 		acknowledge_signal(p, ev);
+-		spin_lock(&ev->lock);
+ 		set_event(ev);
+-		spin_unlock(&ev->lock);
++		signaled = true;
+ 	}
++	spin_unlock(&ev->lock);
++
++	return signaled;
+ }
+ 
+ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+@@ -768,9 +807,7 @@ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+ 	if (valid_id_bits)
+ 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
+ 							 valid_id_bits);
+-	if (ev) {
+-		set_event_from_interrupt(p, ev);
+-	} else if (p->signal_page) {
++	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
+ 		/*
+ 		 * Partial ID lookup failed. Assume that the event ID
+ 		 * in the interrupt payload was invalid and do an
+@@ -821,8 +858,10 @@ static struct kfd_event_waiter *alloc_event_waiters(uint32_t num_events)
+ 	if (!event_waiters)
+ 		return NULL;
+ 
+-	for (i = 0; i < num_events; i++)
++	for (i = 0; i < num_events; i++) {
+ 		init_wait(&event_waiters[i].wait);
++		INIT_LIST_HEAD(&event_waiters[i].event_list);
++	}
+ 
+ 	return event_waiters;
+ }
+@@ -838,6 +877,7 @@ static int init_event_waiter(struct kfd_process *p,
+ 
+ 	spin_lock(&ev->lock);
+ 	waiter->event = ev;
++	list_add_tail(&waiter->event_list, &ev->waiters);
+ 	waiter->activated = ev->signaled;
+ 	ev->signaled = ev->signaled && !ev->auto_reset;
+ 
+@@ -953,16 +993,20 @@ static void free_waiters(uint32_t num_events, struct kfd_event_waiter *waiters,
+ {
+ 	uint32_t i;
+ 
+-	for (i = 0; i < num_events; i++)
+-		if (waiters[i].event) {
+-			spin_lock(&waiters[i].event->lock);
+-			remove_wait_queue(&waiters[i].event->wq,
+-					  &waiters[i].wait);
++	for (i = 0; i < num_events; i++) {
++		struct kfd_event *ev = waiters[i].event;
++
++		if (ev) {
++			spin_lock(&ev->lock);
++			list_del_init(&waiters[i].event_list);
++			remove_wait_queue(&ev->wq, &waiters[i].wait);
+ 			if (undo_auto_reset && waiters[i].activated &&
+-			    waiters[i].event && waiters[i].event->auto_reset)
+-				set_event(waiters[i].event);
+-			spin_unlock(&waiters[i].event->lock);
++			    ev->type != KFD_EVENT_TYPE_INVALID &&
++			    ev->auto_reset)
++				set_event(ev);
++			spin_unlock(&ev->lock);
+ 		}
++	}
+ 
+ 	kfree(waiters);
+ }
+@@ -1145,12 +1189,10 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == type) {
++		if (!spin_lock_event_type(ev, type)) {
+ 			send_signal = false;
+-			dev_dbg(kfd_device,
+-					"Event found: id %X type %d",
+-					ev->event_id, ev->type);
+-			spin_lock(&ev->lock);
++			dev_dbg(kfd_device, "Event found: id %X type %d",
++				ev->event_id, ev->type);
+ 			set_event(ev);
+ 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
+ 				ev->memory_exception_data = *ev_data;
+@@ -1240,10 +1282,9 @@ void kfd_signal_vm_fault_event(struct kfd_node *dev, u32 pasid,
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = data ? *data :
+-							memory_exception_data;
++						memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+@@ -1307,16 +1348,14 @@ void kfd_signal_reset_event(struct kfd_node *dev)
+ 
+ 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-				spin_lock(&ev->lock);
++			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 				ev->hw_exception_data = hw_exception_data;
+ 				ev->hw_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+ 				spin_unlock(&ev->lock);
+ 			}
+-			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
+-			    reset_cause == KFD_HW_EXCEPTION_ECC) {
+-				spin_lock(&ev->lock);
++			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
++			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 				ev->memory_exception_data = memory_exception_data;
+ 				ev->memory_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+@@ -1363,15 +1402,13 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
+ 	rcu_read_lock();
+ 
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 			ev->hw_exception_data = hw_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+ 
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
+index 52ccfd397c2b3..6f0f7f28a68ca 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
+@@ -61,7 +61,8 @@ struct kfd_event {
+ 	int type;
+ 
+ 	spinlock_t lock;
+-	wait_queue_head_t wq; /* List of event waiters. */
++	wait_queue_head_t wq; /* List of sleeping event waiters. */
++	struct list_head waiters; /* All active waiters referencing ev. */
+ 
+ 	/* Only for signal events. */
+ 	uint64_t __user *user_signal_address;
+@@ -84,6 +85,9 @@ struct kfd_event {
+ #define KFD_EVENT_TYPE_DEBUG 5
+ #define KFD_EVENT_TYPE_MEMORY 8
+ 
++/* Internal state for events being torn down */
++#define KFD_EVENT_TYPE_INVALID (-1)
++
+ extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+ 				       uint32_t valid_id_bits);
+ 
+-- 
+2.53.0
+
