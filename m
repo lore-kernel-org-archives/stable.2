@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340913;
-	b=RORwtCFhh/EpzNsRZr0R670GlIW+Am1D+Ht1T9enfsd4OCBtmq0OI34JE8BX34NDn/ij
-	 l7pXVXiHzfwXOpa8jcz2imNM2VHAWdjBm85ORh/3o2hZ71o2aDtNQbGnwbS5JJ21XVhWn
-	 LLNEfFeYbaHVjNnBf+Wtxt9d7elkEcSlMI1Fd9VDYEiAg3fMTxwkFRsUP2kSo7hgt6dsP
-	 CYFi/YtiZdraxpERVTKJQ8HuEpZ3/4HYQPiXSX9HaxuRJZUNmtly1gIb+OwWwJt3aLII/
-	 2urIvhuphQcdxmAjVUnrH4p0Mn9ORxb3tqCRo15v7PpsKSBaGd1NnvYZCshc8EUvA1w==
+	t=1797340915;
+	b=ZaDHmJpNkz6Yn/gTB6zI9/zlRUpbDzDhwOIfmEenUot/RGlMSyCAFT4/8OX6O7xQ+4a0
+	 ekVKSFBDeUHQ6eHmaQT6PWd4ga4upS6DddAL6vXcbD3bRDtwc+Du2owhDNSdPeVBK6bY7
+	 sjvwkPT/V4MIgKDCYVMTxt7cdoSxGxxAYfIuiTl7Yk8n9/ZiWdZgn8TjHVpmiIkRn46Hs
+	 jZO+wpoyiFGiPyY4kA7HcQ0GtY2NM/YFQans9rw4iYzyhOvbLrsRnY0WvY9lJv3AXo4nD
+	 b9LfAP32B/DC1OXnmwsV3B3slCst5JxOcWk/GK+2JEh7BEqBGbhC+5sh4eSsUTJsoVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340915;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a7j0Ox6QfTL6MLN+tSIFkNxWiwW6wrv+6WFrHPfLYV4=;
-	b=vjjFHs+f3OwEw5MuJ1jnVxYuqAu2bfghyzJZCamEpVg0qwy7DWAqVvr3H4OBlWZXXfFy
-	 zodIBlJJSeV3K+ABHbL/6m3kS3DRPDYpyirZUbLAPBbjTZUOAFhhx9+xix1DXXR8lwHXs
-	 CdMw/I9cOHgh5v0qafduuFwzrJbCA+wUlqp4vQ67j4MmJAv6vW0+EFIOHtGqQkoB9hKW3
-	 +iD1VJKb5qCu9UAj4uxZZyvnkXzgbRsh7NL34M2d9xTzT1x77pN6psg1clYap3LA6w4dW
-	 NSHjZVph47CtczPK4stcQs5J6RK36xW95zFNJqSSsEPsObWrBOfx2dIHH1ckXMqMRZQ==
+	bh=PhBqVU4nUls0yXMKe6Kz//7BGiVzO794IO32maHoZqY=;
+	b=P1+VR73ruFPSDtizc25bZVyiKfEMIpSL/tfH9BhsCyZzVCCg0ivLr0RIUdqFWQC3mH7l
+	 eMMFp13nIJQR2aAGDdnMv7GmCuYAlsLvJa23NdtfRP9MQo/TVgt3+0QXFTQp9IEypKPah
+	 6PnnIio1qJZ0GyzUATtfEyBkDkgZZuwXGeE79jmJch+4/O5aIAKlK5OuG9u+0Bc3wUEyn
+	 PacPj1kfBzGa0yyjEgRIQNRjJR0av2K1TdGLT05DYycS2tYOrNR0axfmotqM4q2LTtW4h
+	 hWDAbL+3Wr/g4On88eyrUqgPZ52luYZHs+ryzJphJDSSuICON4Tshkai4aTPbAZwFfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1AwAWAe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7oVut3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259BC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE17606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1AwAWAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33A211F00936;
-	Tue, 15 Dec 2026 13:21:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7oVut3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51731F00936;
+	Tue, 15 Dec 2026 13:21:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340912;
-	bh=a7j0Ox6QfTL6MLN+tSIFkNxWiwW6wrv+6WFrHPfLYV4=;
+	s=korg; t=1797340915;
+	bh=PhBqVU4nUls0yXMKe6Kz//7BGiVzO794IO32maHoZqY=;
 	h=Subject:To:Cc:From:Date;
-	b=k1AwAWAeNxPfUmnbhitkczdIA/TNZRS1OC1BQnEsrsXJn4TVrzL7ab6Fv/yM01fzh
-	 +fKSqrXSP4Bo1CMa3lcKxrmzP8cDwIF25DAoJ7EFAcyKqhtyWn4u+YBsky3d3zB0zd
-	 p9S3W+er9+7fUVqRRj5+qDzY9npi2x3Da8FbCenw=
-Subject: FAILED: patch "[PATCH] can: netlink: fix IFLA_CAN_BITRATE_MAX attribute sizing" failed to apply to 6.1-stable tree
-To: zhuling0805@qq.com,mkl@pengutronix.de,sashiko-bot@kernel.org
+	b=d7oVut3GaQjGALItu7IUm0mu/v+UN83rXHhkwgmBk7RXUrgldKPoNJBfH86FHc/V7
+	 6VKBdBcYf7iRjt75EJ+e9H1MeRADaiwqKZUfAtoe+qqUlYmAPLpdz8kWARyi3oFo+6
+	 h+/+eNXds8pvZ+vZoNOBzseIFeYRsTwrrG0/ay9c=
+Subject: FAILED: patch "[PATCH] can: isotp: use a private mutex instead of lock_sock()" failed to apply to 6.12-stable tree
+To: socketcan@hartkopp.net,mkl@pengutronix.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:14:29 +0100
-Message-ID: <2026121529-reflex-parking-fe09@gregkh>
+Date: Tue, 15 Dec 2026 14:14:40 +0100
+Message-ID: <2026121540-envy-preorder-fbb5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0bfb76b7c9274566cbcfe264e376dc18ad405059
+git cherry-pick -x c781fc329528ca26db2c4005d1e6efb92aa256e6
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121529-reflex-parking-fe09@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121540-envy-preorder-fbb5@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,39 +79,168 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0bfb76b7c9274566cbcfe264e376dc18ad405059 Mon Sep 17 00:00:00 2001
-From: Zhu Ling <zhuling0805@qq.com>
-Date: Sat, 5 Sep 2026 00:20:58 +0800
-Subject: [PATCH] can: netlink: fix IFLA_CAN_BITRATE_MAX attribute sizing
+From c781fc329528ca26db2c4005d1e6efb92aa256e6 Mon Sep 17 00:00:00 2001
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+Date: Fri, 20 Nov 2026 12:28:58 +0100
+Subject: [PATCH] can: isotp: use a private mutex instead of lock_sock()
 
-can_fill_info() emits IFLA_CAN_BITRATE_MAX with nla_put(), which consumes
-space for both the attribute header and its aligned payload. However,
-can_get_size() accounts for the payload only. The resulting underestimate
-can make filling the netlink response fail with -EMSGSIZE when the skb has
-no remaining slack.
+isotp_notify() takes lock_sock() of a socket that is bound to a
+vanishing CAN device while holding RTNL. Any path that holds the socket
+lock while accessing user space can therefore block RTNL. Since
+commit 43c973a0887d ("can: raw, isotp: copy socket options outside of
+lock_sock()") the CAN_ISOTP specific socket options copy their values
+outside of the socket lock, but the generic SOL_SOCKET options in
+sk_setsockopt() and sk_getsockopt() still access user space under
+sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER, SO_LINGER or SO_TXTIME.
 
-Use nla_total_size() to account for the complete attribute.
+CAN_ISOTP only uses lock_sock() to serialize the binding and the
+CAN_ISOTP socket options. It does not use the socket backlog, as the
+received PDUs are queued directly to the socket.
 
-Fixes: 2290aefa2e90 ("can: dev: Add support for limiting configured bitrate")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Ling <zhuling0805@qq.com>
-Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Link: https://patch.msgid.link/tencent_D1C873B86B0E92011A264B0E196B911D5308@qq.com
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-3924d490-baed-49dc-880a-6fd1163cf08d
+Replace lock_sock() with the mutex conf_lock in struct isotp_sock. The
+generic socket options do not take this mutex, so they can not block
+isotp_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the CAN receivers in isotp_bind() are
+still done under the mutex, as they have been under lock_sock() before.
+isotp_release() drops the mutex before synchronize_rcu() and the
+hrtimer cancellation, as the socket has already left the notifier list
+at this point.
+
+Following a Sashiko feedback for raw.c it would make sense to copy the
+content in isotp_getsockopt() under the new conf_lock mutex too.
+This change will be addressed in a follow-up patch as it goes beyond a
+simple lock replacement intended for stable.
+
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Cc: stable@vger.kernel.org # depends on "can: raw, isotp: copy socket options outside of lock_sock()"
+Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-4-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
-diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
-index 521e2496e2cc..10e7ccaf40fb 100644
---- a/drivers/net/can/dev/netlink.c
-+++ b/drivers/net/can/dev/netlink.c
-@@ -833,7 +833,7 @@ static size_t can_get_size(const struct net_device *dev)
- 	if (priv->bitrate_const)				/* IFLA_CAN_BITRATE_CONST */
- 		size += nla_total_size(sizeof(*priv->bitrate_const) *
- 				       priv->bitrate_const_cnt);
--	size += sizeof(priv->bitrate_max);			/* IFLA_CAN_BITRATE_MAX */
-+	size += nla_total_size(sizeof(priv->bitrate_max));	/* IFLA_CAN_BITRATE_MAX */
- 	size += can_ctrlmode_ext_get_size();			/* IFLA_CAN_CTRLMODE_EXT */
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 7a90ba3f1cf1..8229b6a69ecd 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -182,6 +182,7 @@ struct isotp_sock {
+ 	struct list_head notifier;
+ 	wait_queue_head_t wait;
+ 	spinlock_t rx_lock; /* protect single thread state machine */
++	struct mutex conf_lock; /* protects bind and setsockopt */
+ };
  
- 	size += can_data_bittiming_get_size(dev, &priv->fd,
+ static LIST_HEAD(isotp_notifier_list);
+@@ -1497,7 +1498,7 @@ static int isotp_release(struct socket *sock)
+ 	list_del(&so->notifier);
+ 	spin_unlock(&isotp_notifier_lock);
+ 
+-	lock_sock(sk);
++	mutex_lock(&so->conf_lock);
+ 
+ 	/* remove current filters & unregister
+ 	 * the tracked reference so->dev keeps the device's receive lists
+@@ -1519,6 +1520,8 @@ static int isotp_release(struct socket *sock)
+ 	WRITE_ONCE(so->bound, 0);
+ 	so->dev = NULL;
+ 
++	mutex_unlock(&so->conf_lock);
++
+ 	/* Always wait for a grace period before touching the timers below.
+ 	 * A concurrent NETDEV_UNREGISTER may have already unregistered our
+ 	 * filters and cleared so->bound in isotp_notify() without waiting
+@@ -1535,7 +1538,6 @@ static int isotp_release(struct socket *sock)
+ 	sock_orphan(sk);
+ 	sock->sk = NULL;
+ 
+-	release_sock(sk);
+ 	sock_prot_inuse_add(net, sk->sk_prot, -1);
+ 	sock_put(sk);
+ 
+@@ -1585,8 +1587,8 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 	if (!addr->can_ifindex)
+ 		return -ENODEV;
+ 
+-	/* lock_sock() serializes the binding with isotp_notify() */
+-	lock_sock(sk);
++	/* so->conf_lock serializes the binding with isotp_notify() */
++	mutex_lock(&so->conf_lock);
+ 
+ 	if (so->bound) {
+ 		err = -EINVAL;
+@@ -1596,7 +1598,7 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 	/* A transmission or reception that outlived a previous binding
+ 	 * (unbound by NETDEV_UNREGISTER) may still be draining; the FC/echo
+ 	 * and RX watchdog timers bound how long this takes. Checked together
+-	 * with so->bound in the same lock_sock() section above, so there is
++	 * with so->bound in the same so->conf_lock section above, so there is
+ 	 * no window in which a concurrent isotp_notify() could be missed.
+ 	 */
+ 	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
+@@ -1686,7 +1688,7 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 			sk_error_report(sk);
+ 	}
+ 
+-	release_sock(sk);
++	mutex_unlock(&so->conf_lock);
+ 
+ 	return err;
+ }
+@@ -1790,6 +1792,7 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 
+ {
+ 	struct sock *sk = sock->sk;
++	struct isotp_sock *so = isotp_sk(sk);
+ 	union {
+ 		struct can_isotp_options opt;
+ 		struct can_isotp_fc_options rxfc;
+@@ -1802,7 +1805,7 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 	if (level != SOL_CAN_ISOTP)
+ 		return -EINVAL;
+ 
+-	/* copy the option values from user space before lock_sock() */
++	/* copy the option values from user space before taking so->conf_lock */
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		size = sizeof(val.opt);
+@@ -1831,9 +1834,9 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
+ 	if (copy_from_sockptr(&val, optval, size))
+ 		return -EFAULT;
+ 
+-	lock_sock(sk);
++	mutex_lock(&so->conf_lock);
+ 	ret = isotp_setsockopt_locked(sock, optname, &val);
+-	release_sock(sk);
++	mutex_unlock(&so->conf_lock);
+ 	return ret;
+ }
+ 
+@@ -1906,9 +1909,9 @@ static void isotp_notify(struct isotp_sock *so, unsigned long msg,
+ 
+ 	switch (msg) {
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&so->conf_lock);
+ 		if (so->dev != dev) {
+-			release_sock(sk);
++			mutex_unlock(&so->conf_lock);
+ 			break;
+ 		}
+ 
+@@ -1932,7 +1935,7 @@ static void isotp_notify(struct isotp_sock *so, unsigned long msg,
+ 		sk->sk_err = ENODEV;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+ 			sk_error_report(sk);
+-		release_sock(sk);
++		mutex_unlock(&so->conf_lock);
+ 		break;
+ 
+ 	case NETDEV_DOWN:
+@@ -1991,6 +1994,7 @@ static int isotp_init(struct sock *sk)
+ 	so->ifindex = 0;
+ 	so->bound = 0;
+ 	so->dev = NULL;
++	mutex_init(&so->conf_lock);
+ 
+ 	so->opt.flags = CAN_ISOTP_DEFAULT_FLAGS;
+ 	so->opt.ext_address = CAN_ISOTP_DEFAULT_EXT_ADDRESS;
 
