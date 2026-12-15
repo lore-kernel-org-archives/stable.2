@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362728;
-	b=vXZuWej8wkmPvtvEFCQ5Ge0vPPNkEnxhhsxzzSiHcEczjY4du58fKU9dEAdUyA5lWL1J
-	 57uhxWva3XOWEBL9Sf/JKI9+7Z7jwLlE7ots0YSMTpIhVZ1xvqi+XJ/3GW8QeBAiyLgE+
-	 akuRB4u46VPHaMjqjRtgf+/oOiT9EFh/ZPMEiFfdkwVxXJ/2JlxTLfs/z5VXk7qwgJjCe
-	 PGCH8vGhtGOueU6N/Ez75LTZWYEEs8I4GG6L6DZU3KXRnctH/ljfVuAteP+qHffR5VGdI
-	 eLnBwhVc3p0D2XU2ng4zLaCMc0jKM+bwmUMuez6YVIsjk5SfY97mfzeDGFDYgwQZH2A==
+	t=1797362843;
+	b=2pSU3x5yEOP6vsz/4JA4yGN0HytWBahCrrSNBaXpksqq1w21ooQdKHbYzpAgI4G0YvRS
+	 Ck1m9pYDmXY9DGWSwL2w01zg3SxJrmYhM8SgkdTme3QFd32n1NrT+OC3JpXxoD7aZqTgy
+	 b9ZAAvqydCR5IWYASfgcJolqabUlUGXiweQXtFQU24YqAslkWju6GnyLp674GixTa/pr5
+	 02e+an2K/lu+PgXSbmCTzlYNfTA44vSyuQPIfJa+OLGPE6aM6PqrdQoDMvzLJvK/3yhA6
+	 hbdw6UpeKxzk0Y8b5Geke+TvkoiqPUG2DmGQV3TSKiRk7wXkalByQdTN/PJh/UmiEww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362728;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
-	b=d1JeEVc/+6TsjotkmZgR1w4Cfasd+M6ZJoUrIiWw2WB7stR0V4Yr4+Bz9HVAmdaRgl7z
-	 2EiVW0ootyNN1YIX1J7A3sd2QBuCwX1fBdbwlnA1SVIrX50W5tWpPLvsZ8VQjxmOEL1i0
-	 qb3OE9k6JRhsNtZNbYVKvsTQ5kfR0EC8zLH+i5kywYsMQsjdYl32FlRqmiZ1MwwABr/X0
-	 c05RVKsUGST8IDONdQFvEogXHbrTH34TZGXo5fDlCXaPnuDYCHqzKwWtAF84B58Cixo+T
-	 MfcKs3lAAjz7CnemmOVMSOuH4lqPkbEW/kGw9AEvl86Q6xVR0CyyLvdjtTS1ZOipZMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362843;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
+	b=4tIzZcSpquOx1XyYPJ+fhaje6HYoyXj8j6T+GqTWzA3ox0jwb/eOe47qY5YQJae/WDkt
+	 4PNPcpFnfRdLpVbzf3ej/hqIMRPVfwoYQcLN3Lcgmc0epZ/WVT9Xx1/1TZmnVXuwan09b
+	 3I03hNui8rKrOqhNw+2J/EwBZ2JwPKhGcsAPHo/a9s0yr8LTH/qH2MyrdUFjXRbvHmKKf
+	 uT7cSOTLylF3hd6zNHKPnl2zTKEAXdzWDvlz/B7ZYbBhuuAcCDopJzhGodngrODVx1BGv
+	 +xW9WSq3mGRG9COz4AXwWx25cXntNCj5o6OrAcCqN9EaIdSa61mjJCv9oYUoZ03V0LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dE0oRMPN;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69uKuQM7;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFCD606A32D;
-	Tue, 15 Dec 2026 19:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C93B606A31D;
+	Tue, 15 Dec 2026 19:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C93B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A251F00936;
-	Tue, 15 Dec 2026 19:25:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362728;
-	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HYGNO1EzUxWQ6Mni/JRfA25eCWbQaPzxc45opAEP3IoFdOYgOoieC8mLQDZMkGiGf
-	 XKvp1DqVF0htlDClbrgcD6UDhY2KmKpuf1uNkI4pqITVNmVt5/1OS7unJYL6HuNLHp
-	 Bl9rI1RT64FIgCWipxWRxnwd4O15j2KnyKJ0yeDj46S3TRNGVQ7KGUiGNQYph3c3N1
-	 ESxBVawB3vY8ZICGVuBJT+Y6SOmLikaR9OJrUhL7vbaLIt09xeCMJCfmws4LXLvVb2
-	 bSFZz/G6yyiBsRHMOcjFoyn6B3AzK1V0Fi9BzOHp2TWFFfk8LsxQgjd5opsM+aDrU+
-	 q53Xj6nwMteCA==
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ziheng Wei <zihengw03@163.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261214132900.228033-1-zihengw03@163.com>
-References: <20261214132900.228033-1-zihengw03@163.com>
-Subject: Re: [PATCH] ASoC: codecs: pm4125: use request_threaded_irq() for
- watchdog IRQs
-Message-Id: <179733549735.5619.2665132865889196692.b4-ty@b4>
-Date: Tue, 15 Dec 2026 11:51:37 +0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dE0oRMPN;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=69uKuQM7
+Date: Tue, 15 Dec 2026 20:27:19 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797362841;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
+	b=dE0oRMPNP5b+I7kaqfslRohlk1VwyWPXjGpQayor6z2pxSf+qRDs4Zc6afCUxwg1uAzDbw
+	JUrpE35JdcNl5Kcwt+gdsBtmGjKtdNC0bRgY03roYoZStuTcLJmFWx1NVg2hIoaOxduNJP
+	XH1ynYTqEKHYS95KiFnStql6BRR+SWBFazsESFaJikcZlN9VYGZtBboV/edXXm78bbf5+A
+	HEX/dN+ftJQFH5ANGy4Ihc1TpxRo9N0MY6mZNqrcDTD7goBYfqf87RqGyC9UX7GFIK/YkF
+	bgVfZAvzeBLgouJ10mSfNTpB9mBGsqmtZfVD7vdjddTQ7C9o2Z00eVfHSWTRDg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797362841;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w6o/mkppUYDMvkQ/aKRCh9GAih37XF7jByoGyiTWH2U=;
+	b=69uKuQM7p6CZCrKuYUbzp04S8shlJEFLNTpcl64Be0udAAD1I8/pdw+ckb+uyeYaLKShol
+	7re0qwvGtqDw9fDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Jamal Hadi Salim <jhs@mojatatu.com>
+Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+	Victor Nogueira <victor@mojatatu.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
+Message-ID: <20261215192719.FnJszyqC@linutronix.de>
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+ <20261215180733.ntXzcWsr@linutronix.de>
+ <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,46 +85,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1148; i=broonie@kernel.org;
- h=from:subject:message-id; bh=PeTcXD9XoNEDQM7XZ44xGYkbZyFDa/iZRhKaG/zHlMo=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVp6i4KZcY5W1NYv9vKsJydaFg18RlluWCbr+rpq4pF
- eJq8DLuKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwET65BkZptQYXFAOsmX98tq8
- 5NCO7lWzuVr7V/TEha9/bXHY+iJ/HiPDuthDcnXbvyq2Vd7waitlPpM5a1nx8kveor8nSV/OufG
- CAQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <CAM0EoM=ftT_3kgc3ju7G3kDweckbncciG00UbXnVted31qaLow@mail.gmail.com>
 
-On Mon, 14 Dec 2026 21:29:00 +0800, Ziheng Wei wrote:
-> ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
+On 2026-12-15 14:07:55 [-0500], Jamal Hadi Salim wrote:
+> On Tue, Dec 15, 2026 at 1:07=E2=80=AFPM Sebastian Andrzej Siewior
+> <bigeasy@linutronix.de> wrote:
+> >
+> > On 2026-12-14 12:33:14 [-0500], Jamal Hadi Salim wrote:
+> > =E2=80=A6
+> > > across ip_do_fragment()/ip6_fragment(). Their sch_frag_xmit() callback
+> > > calls data->xmit(), which is dev_queue_xmit() for a cascaded act_mirr=
+ed
+> > > redirect and can re-enter TC egress on the same CPU:
+> > =E2=80=A6
+> > > - on non-RT the nested call overwrites the shared state, so the outer
+> > >   fragment loop resumes with the inner call's dst, cb and L2 header.
+> >
+> > Is this also an issue for non-RT? It overwrites the shared state, so
+> > matters or no?
+>=20
+> It is real on non-RT too, but the ordering decides whether it bites =E2=
+=80=A6
+> v3 removes the shared slot, so both cases are gone; i.e it was never
+> an RT-only concern.
 
-Applied to
+Okay. I was double checking because Fixes said=20
+| Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_=
+storage")
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Which is the commit where I introduced the RT-locking. If it is not
+RT-only then it existed before that commit so Fixes should point
+somewhere earlier.
 
-Thanks!
+> Thanks for reproducing it and for the review.
+>=20
+> Moving st to the top is a good cleanup; I'll integrate it if a v4
+> happens for other review reasons (sashiko always has something to say)
+> - 32 bytes is not worth churning the posting on its  own given i only
+> get feedback ~6-7 days after posting (and some are still on queue 10
+> days later).
+> But i will respin if something more shows up..
+> On the field order I kept the reverse-christmas-tree order; the 8
+> bytes are not worth breaking it here unless you prefer packing.
 
-[1/1] ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
-      https://git.kernel.org/broonie/sound/c/243a6b62524d
+No, all good. I said micro optimisation. If you think something of it is
+worth, do it otherwise keep it as-is.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+> cheers,
+> jamal
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Sebastian
