@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364927;
-	b=zynbb4rqsa9c0kh49tsUmBmW0a4H/tQDeEeKo77by+DDgPJijfPvhz9Z4rR8f7V0lNx0
-	 3vUIe1cyL2XLCGJrxDlIvvlsOc42oygx0/PJ6Os+Wvbp7EoKAwmWXtTVQ3CT67eYJvsEJ
-	 YYRR2p0fAq3NICELbm4BBPqEPK7ogOyJ+fQLY/y9JVnjXSx4OERfb0KvFVOwyuzTYsZR4
-	 J8AYny62TOnJxgTQMVbXNSP+n8nWl0ThEOhgfQNOzxcVIqqWjEMBPdvrgzXCmostoaw5P
-	 jXw8inXH16Uh5sdB1FnjzO2WBhW9zfWVNmsXXsHYUizGBO8EEhaoc5miHmjdXdCQdJA==
+	t=1797364945;
+	b=JzlTo1zOQgmYlMlDim62q1UzVwgHnJm+u/4Yl555Jis5vb55tsn9C8X/cv+Jmr9xtBB/
+	 257voWec5mg2xnBMEajmqjv3nrLc0xoPo8Gqje6VFTeAWssN4h1PKnh4G9qxaYh75xlo+
+	 1SaIsFVoBdqu0/kAvQCJL9SSOjd6NwtT2HFuVT/loXW95qTxti2QXEm44kCYSj2pUGSJh
+	 KDLp0aNByIUKkfDxY9u/6q8U1w3eUg23skZ+K5+D83hRQeChdSEiZsldehM21I+AGin5B
+	 gffp86b6TedaRKWGvc73rCa+TNgMyGRJZrXxViYNPX/lWreVkvcYwDH6YiDaZFh7mJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gLRW5bWXKvMhLFl9ezn7gcdNp3j6XsCY9Hspy3rDlmc=;
-	b=QTmkE30UxpwR2VrznvKSh5P7M13wCM2iu2kHpA3Srpaso24J4zzQzB+l7K6RKiZ4aP8o
-	 rwOIxne1sRqNSTpEQMx/XCZ9/zHOibLxxtJMIqmRVOW5t/s3oR9iTpHQOANFUyPbAaol/
-	 KDqEqnI9ekHVThmdZNrQ1RhgaoOnt+mFVp8+MDS3rQeW9GDrK/ywUP+NL1PNehDZr6IuG
-	 kBhci9f2ODtGtCHAvcg7DyCrzCGvLg8jDQ7l1THbuOJcbKS7EWeAFk7b+zVk+mPRSxkjv
-	 Lb9qgFCFPwpwTaUpJRIbUukKTj0Nj17xW0SCdxwaRBgiLgPxI7jx4SyiJD5HUO3OMMw==
+	bh=eaUHdUh9koz8U6MCwKixaIvV7vk5iREh1XoiA2zv2+c=;
+	b=m9NaAqG1MSIqZCL31qaMhAYUBZZDxBDVhwjSkWSUSq+DygSkIoGgc5ONhRfFqE5YKu62
+	 aLaCnNbF4YAMuSW667TyOfNRMcnaiVyAHlkMtBUftC/G6xZEi/D1wFe90Y5F1C6HqPUMh
+	 iA/28sut8e0/2rvxue1aa9rJj5d/uKSYICiG6Ib5+95SRDQg+oRkZ9P3FYA6Y46WQCkBG
+	 bhX8HLQRBWvxkuUIxbfn65YLuyCrFFiIKuJwDyphQLBPU/tV3YfIToc5cGWCnl0PbSWBi
+	 ipzpdqMVQrVODbQ9YlJTQGzgNLzG/I2skkuo/tLSMlNO6wx5q68Bb+1CRVXaKrj8D2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At8u3cVt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFcCBr91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32077606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FBB606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=At8u3cVt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 396821F00936;
-	Tue, 15 Dec 2026 20:02:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFcCBr91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893081F00936;
+	Tue, 15 Dec 2026 20:02:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364926;
-	bh=gLRW5bWXKvMhLFl9ezn7gcdNp3j6XsCY9Hspy3rDlmc=;
+	s=k20260515; t=1797364945;
+	bh=eaUHdUh9koz8U6MCwKixaIvV7vk5iREh1XoiA2zv2+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=At8u3cVtCm4ysLv9X4hBov+Bj0K11dx4feG6gw7XJ8SbeByr4cPWbLYDEm9P1lsCq
-	 mQXsHAIfyb47TXNMjCpCX95MAWFTLH9Zoy6b9ASiVOlHE/X2c5hGcpfQhbljlXBJEe
-	 1oxH+w5SWxi3jdMvfsqWyK4FAg5V9kyDIR8AEien9MlfHiymS8lk7J/AmGYPagXIgR
-	 Wg/w4Pn9aFE0u7cZOoAy5ZuNJLZG5GsiEQ8bBe7JyWZ6ux2TDBxaOcsx9X4tFF3eT0
-	 9v/KCDr3xUlHRkkjoinf20+fXjp+l/8UUcY6xPkWjnM7ILIXKFm2ZyUbLIQqrYuxLg
-	 HCr9E/gQbetBg==
+	b=YFcCBr91QsZOcT9MSMaC+hWEg8U/UBVfaDvcKIqVSy50jxR1fSVeosRmwswqUKa53
+	 Kubojd8D/dcHGST3Nfa83G3F0C08I+CiqukN6CmtLspFIVXjAnJaHcyxfdysdmjhan
+	 53mYTaPcGNhbX4rv9hph43Q6Ibb4q1NHwDYf4a7bq/2coRKB0zpw78wxevZI7zsnSP
+	 ObGyan7AC9glbxx8eSy7sTmm8ayqK7NsLs1okmvnzffqvEdvM+dWgIqRI8Mb1IetQi
+	 7adXIwYJJAC9McdqYf5uX58kEOGF8xZ0lprq5LbpLkMRYIW7yv1A8EyeoIvtAGFgd7
+	 CK+txuWwuat1A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zhu Ling <zhuling0805@qq.com>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
+Cc: Cryolitia PukNgae <cryolitia@uniontech.com>,
+	Dom Rodriguez <shymega@shymega.org.uk>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] can: netlink: fix static FD-NON-ISO mode validation
-Date: Tue, 15 Dec 2026 15:02:05 -0500
-Message-ID: <20261215200137.1680453-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] hwmon: (gpd-fan) Allow forcing the Duo board quirk
+Date: Tue, 15 Dec 2026 15:02:23 -0500
+Message-ID: <20261215200208.1663041-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121522-chunk-flavored-2037@gregkh>
-References: <2026121522-chunk-flavored-2037@gregkh>
+In-Reply-To: <2026121539-raffle-maternity-b761@gregkh>
+References: <2026121539-raffle-maternity-b761@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,102 +62,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhu Ling <zhuling0805@qq.com>
+From: Cryolitia PukNgae <cryolitia@uniontech.com>
 
-[ Upstream commit 36da93199869c9a04091f2000efa24d5fa18aff8 ]
+[ Upstream commit 9f86f7570d6ea8c493b01521cb75e509972eb3a3 ]
 
-Controllers with a static CAN_CTRLMODE_FD_NON_ISO mode (M_CAN v3.0.x and
-v3.1.x, PEAK pcan_usb_fd with firmware < 2.x) do not require the
-'fd-non-iso' option to be provided when CAN FD is not switched on by the
-IFLA_CAN_CTRLMODE request.
+The GPD Duo board data is not listed in gpd_module_drvdata, so the
+gpd_fan_board parameter cannot select its quirk explicitly.
 
-Since commit 6742ca18cb41 ("can: netlink: add userland error messages")
-ctrlstatic_missing is calculated before this exception is applied to
-ctrlstatic, which is not evaluated afterwards. As a result every
-IFLA_CAN_CTRLMODE request on such controllers that does not contain
-'fd-non-iso on' is rejected with -EOPNOTSUPP and "missing required
-FD-NON-ISO static control mode", e.g. 'fd off', 'loopback on' or
-'one-shot on', regardless of the current CAN FD state.
+Add the missing entry.
 
-Apply the exception to ctrlstatic_missing instead.
-
-The exception must only relax the requirement to *provide* the static
-FD-NON-ISO mode. It must not allow to *switch off* a static mode: before
-the above mentioned commit a request like 'fd-non-iso off' passed the
-check and removed the static CAN_CTRLMODE_FD_NON_ISO bit from
-priv->ctrlmode. As can_get_static_ctrlmode() derives the static modes
-from priv->ctrlmode, this information was lost permanently. Therefore
-reject any request that explicitly switches off a static control mode
-with a dedicated error message. With this check in place a static mode
-can never be cleared by the 'priv->ctrlmode &= ~cm->mask' operation as
-every static bit in cm->mask is also set in maskedflags.
-
-The request is rejected independent of the resulting CAN FD state, as
-accepting it while CAN FD is switched off would remove the static mode
-from priv->ctrlmode as well.
-
-Older kernels without the above mentioned commit do not need this fix.
-They can lose the static FD-NON-ISO mode by an explicit 'fd-non-iso off'
-too, but this only changes the reported control mode while the hardware
-keeps using non-ISO CAN FD.
-
-[Hartkopp: reject switching off static control modes instead of restoring
- them, extend the commit message (Sashiko review)]
-
-Fixes: 6742ca18cb41 ("can: netlink: add userland error messages")
+Reported-by: Dom Rodriguez <shymega@shymega.org.uk>
+Fixes: 0ab88e239439 ("hwmon: add GPD devices sensor driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Ling <zhuling0805@qq.com>
-Link: https://lore.kernel.org/all/tencent_3A964832542399A780E646D6A6246335C409@qq.com/
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261115095746.709371-1-mkl%40pengutronix.de
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-8-f6b84f5257b1@hartkopp.net
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-[ sashal: Declared and initialized deactivated because the CAN XL changes that introduced it are absent. ]
+Link: https://github.com/Cryolitia/gpd-fan-driver/issues/27
+Signed-off-by: Cryolitia PukNgae <cryolitia@uniontech.com>
+Link: https://patch.msgid.link/20261210-gpd-v1-1-299f1027eeec@uniontech.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Adjusted the patch context for the missing Micro PC 2 entry in gpd_module_drvdata. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/can/dev/netlink.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/hwmon/gpd-fan.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
-index e3ae700496d22..27158947a8e63 100644
---- a/drivers/net/can/dev/netlink.c
-+++ b/drivers/net/can/dev/netlink.c
-@@ -208,7 +208,7 @@ static int can_ctrlmode_changelink(struct net_device *dev,
- {
- 	struct can_priv *priv = netdev_priv(dev);
- 	struct can_ctrlmode *cm;
--	u32 ctrlstatic, maskedflags, notsupp, ctrlstatic_missing;
-+	u32 ctrlstatic, maskedflags, deactivated, notsupp, ctrlstatic_missing;
+diff --git a/drivers/hwmon/gpd-fan.c b/drivers/hwmon/gpd-fan.c
+index 310f461e1d633..c4bf7872183d0 100644
+--- a/drivers/hwmon/gpd-fan.c
++++ b/drivers/hwmon/gpd-fan.c
+@@ -219,7 +219,8 @@ static const struct dmi_system_id dmi_table[] = {
+ };
  
- 	if (!data[IFLA_CAN_CTRLMODE])
- 		return 0;
-@@ -220,6 +220,7 @@ static int can_ctrlmode_changelink(struct net_device *dev,
- 	cm = nla_data(data[IFLA_CAN_CTRLMODE]);
- 	ctrlstatic = can_get_static_ctrlmode(priv);
- 	maskedflags = cm->flags & cm->mask;
-+	deactivated = ~cm->flags & cm->mask;
- 	notsupp = maskedflags & ~(priv->ctrlmode_supported | ctrlstatic);
- 	ctrlstatic_missing = (maskedflags & ctrlstatic) ^ ctrlstatic;
+ static const struct gpd_fan_drvdata *gpd_module_drvdata[] = {
+-	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata, NULL
++	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata,
++	&gpd_duo_drvdata, NULL
+ };
  
-@@ -230,9 +231,17 @@ static int can_ctrlmode_changelink(struct net_device *dev,
- 		return -EOPNOTSUPP;
- 	}
- 
-+	/* static control modes can not be switched off */
-+	if (deactivated & ctrlstatic) {
-+		NL_SET_ERR_MSG_FMT(extack,
-+				   "static control mode %s can not be switched off",
-+				   can_get_ctrlmode_str(deactivated & ctrlstatic));
-+		return -EOPNOTSUPP;
-+	}
-+
- 	/* do not check for static fd-non-iso if 'fd' is disabled */
- 	if (!(maskedflags & CAN_CTRLMODE_FD))
--		ctrlstatic &= ~CAN_CTRLMODE_FD_NON_ISO;
-+		ctrlstatic_missing &= ~CAN_CTRLMODE_FD_NON_ISO;
- 
- 	if (ctrlstatic_missing) {
- 		NL_SET_ERR_MSG_FMT(extack,
+ // Helper functions to handle EC read/write
 -- 
 2.53.0
 
