@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342186;
-	b=Ej/N3Waux6fYXKn+FUdYTv80UqEuE+5t9AYc3mMnkfhyxruoeke3k8qx0Y5xkdk0q3iX
-	 ixR2TG8hmZZnuz1z0akGzHxMhaDnMhCt9dsHhDrkU3NqRuImY7/rX8mdy+JB1s457n+7s
-	 avNRuXB2U2pXpnUC4+wtfrS27IGkv2B4IR0KyhgleGoVWrAPj4sK90a5yyZ3QicDJjYvV
-	 lsjOumhKidAq4u/lNaZuFfx7CA/B0rR46otHRHhKEfyhL9njwUtkOv2cdYirRZ5ynlhyx
-	 FYUGFJPRcASryeYkXWcMV6GJGOkGTc9Bcqny5Pxyi2KB+9qnFJEsaCphgygcnicN3Rg==
+	t=1797342188;
+	b=ah3toEZfcDpfDeGOXhe/05qTsPRg2fZEvyL6ziWrjVqAhR5rhd1fqjWV4wgn6RvtAXDK
+	 EhwoZCwDOmos8b+C7PpoHT1TkoVGCJrVqkxNshFjyQKrSZOS5Her5xq3COKdn/7yXwCMz
+	 gShoTulkRu3gAjTAWuYaEB9UBJ4CD/ZLJ2NG6kRMiYdI7ZuxPErDfUrgN1RN5+/REM8HB
+	 8lHkG/WsVJJ3yE0ntx1Y/i6d6AQW7VP+jPDRFLIy45Gqy6y6K6albiBjhN+wOj8ZUwYW4
+	 m9o+JtHH7sTHvtUG3/E766mjA/xTdZLbA6XGirHZB6WCg5CzSPx+QlO6+l96lQvPjTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342188;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/zvKMe6FOZDyWDNwWCJu7A0zaoUaL/ybcaDJbUIuavc=;
-	b=nEAjfEXEfPmub2tGztX740/vhvY3Cx1cGgaxs24RvG4IWDeooXGSNj7LZW4kkhPnbVxy
-	 j7mbrJVTrWdF9cGhG4xfvIMJNws/1Wk/3wVydwt4u0Q+vDhAyxVcIBeK9VZTCXCIeKL25
-	 EqjPNlnrghphduS1XpDf39AZkBNk24Gt1q7TGvswyu/IZIDBRnoWFOOmyX9R/nOMpwT0e
-	 B5vy0bpxiY5Jx6YOnm/k5g2ek9qsxXam/hyER/z97Ixw6dYRm2K43wsBBT/aiL+DaAoJO
-	 aUaj8/Y98kH2UZ1Gq67/nsiYAWay8pmHpzABh1CWdKwDwfAPAtrIpgghN/vihc5SRlg==
+	bh=Ch0Iw3Ex4o38X369FIDUXoodQDjXauUrEmSUlzgH/Sg=;
+	b=tDebX5MqdJiZ4xmvss1emAZg3IDGWaL3OWy1DUZnp+O9wAah8XI7rUp8Wwdxg18jfQNT
+	 f3bkFHnXZ3SSce5++6af+jlWNT8rvjcpeVTI3+YKOpmVnjcVybXZyFPe2gohqU5VknDyZ
+	 V31x6kj2m+/53KZD+qWmpmilyovrcqCHVlqjBq8N7GGpwS6PL/UJ/g1sB0t1z4ZoAFqXf
+	 GiObd2NQ1SIyAONUmv9xKkM3ew1AORiTbutdK8eoLXJfmGdvQMf/spZyeXVZgNiXc6Udc
+	 Bm43lpw89JSyqcLI4wuTRrmX/evANtWyQheW1b+cu7i/U7mg/y+fHvICdq5qabKpt8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PC33malO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y45TbAZg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96D5606A32C
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C425D606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PC33malO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465F51F0156D;
-	Tue, 15 Dec 2026 13:43:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y45TbAZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249A81F0156A;
+	Tue, 15 Dec 2026 13:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342185;
-	bh=/zvKMe6FOZDyWDNwWCJu7A0zaoUaL/ybcaDJbUIuavc=;
+	s=korg; t=1797342188;
+	bh=Ch0Iw3Ex4o38X369FIDUXoodQDjXauUrEmSUlzgH/Sg=;
 	h=Subject:To:Cc:From:Date;
-	b=PC33malOme7bf7E9myILGzMX3NFLUw7HlOC111NIxhBiVrZX1Xe15qZWdy0vAvr7/
-	 hIuRgGj+4HA9iW32X45cnCIlGGAvV2Q0sv0osulcngG7oV9RjD47Tqfa2MNf1TCQib
-	 KB3BJNtJJlOpWVAAqmeRksTsedbOsBP7skO8GrCo=
-Subject: FAILED: patch "[PATCH] scsi: target: core: Compare all six ISID bytes when" failed to apply to 6.12-stable tree
+	b=Y45TbAZg7gn6u9Im6ff/zsBEFadoxeeH1RgvnpYpDZdQs8eMXfg7WV0pQdBkHdTBX
+	 pj9KCsy4O9M/aNgADISc0zL2BVFWrE0ZaWzBK+r0syy46DbvYuj0BzVWaUGza8RAc+
+	 PTCLnmwvXh5l4RcEKdYP70wAxc4m9bA0YLHLKKgg=
+Subject: FAILED: patch "[PATCH] scsi: target: core: Compare all six ISID bytes when" failed to apply to 6.6-stable tree
 To: ciro.iriarte+software@gmail.com,mkp@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:35:57 +0100
-Message-ID: <2026121557-treading-starting-3642@gregkh>
+Date: Tue, 15 Dec 2026 14:35:58 +0100
+Message-ID: <2026121558-twilight-outspoken-3f6c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x fb8fd1da808feef6af8686986fedcfe45c693dc8
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-treading-starting-3642@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121558-twilight-outspoken-3f6c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
