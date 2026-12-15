@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340901;
-	b=FClwfW5tJaYRlMcM1CbJRXK6e9mXnuHBGKyO9CljlQPox8gY60zfkunG95vUCT2pH5FX
-	 Fz1bn1hbon+QeZaFydE/fYDUeTXEohJGsUnxTr9Gp2R9u5ac17lnDOSMr+KT0TIm3k1g5
-	 g2usvTCGqVSSuWdQOU4R2a9HA0rcQa9+CysAkRrMoC2JScXyWTWIjDcfMVY//DC47pvOV
-	 XqIVALWiYQ5hYoh/T1lKL26KuN4AVYJuiIxesI46hqFbMLheg13fkU9qbJ4d1n+MrUGYT
-	 b6/zimKBbR8YxEtYjozqYyeqVS1OqFK6q1EVhyLEAlBRuK1ULhY24dPQApj3Pv5nMmg==
+	t=1797340904;
+	b=oLEdtJOXyVECMwLeHkuw1okje5rCGyA1L2R+MXHU81bz4ead3K1YhGXT+Sz3kJu7gSa/
+	 /oE+WBOmgYVpVVqizIClII/cF7ZIaIkCIuxIAT/0advFV6QKUSYgDEzTil8l4m6y4+E4O
+	 r0X6F3Jirq3jaWVdNvWI2CcY+TacpJVadG3oDElO9WaRchqu3rNIBdHwLNTXBcBkgQ9sI
+	 YCOZzpARHaBWZQEds4f/lrCHZVRO3geYbmnveLqqGQc6/WOdq+9I9MqvVZxh1e+4zEhGa
+	 BD5p6AsPMlZK9VkR0IbHDum9y6BoqFCp2pIzjwi1JusIwpnlYI35UXWM47vvRC1E5hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340904;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Gb/1+9fuEEFFlBEVZEMqo/JiRITKufINAJOiG386NF8=;
-	b=YW/dTJPnunvUAEBMVG3mm2QtCT5F/um/xRlx68r6mcR6owRhMfTLwfNN6oV9VwBN5XXW
-	 6cztEAK3LkdKTKffNltefz0MVE2RDHwZoD3o0L5A8ZNvuJveuTUx/7GPC1pmDIQXU3BxU
-	 YpxFWN25YzZrR+Xg0dNybK92AxzlnF3hB6D16Q8ZH/wMQHnXTb+fG/+HtVjpWN2Z8Pyi7
-	 zLOKFl1b8c5AtGW4jwApMo2+tIWDUGgHpOnrzPJeWfh8s+7VleESpRTzCInZm4RW0caTG
-	 O0c9Px9skPeK4nec6BZ4yRlhMtlTAVxQKj33OTNCGMGxhPLobKkcrrgYhtMFGvmgdWw==
+	bh=ofJSfJou4cVCBk1QSEWOTfnPcU5TBvxfrzJQ7frJlOg=;
+	b=XcWx8cScKj7M9P1oGsL5eeUgAJUM2PU8dkVAh4I0sJqg+Tp6hnrjoUERNgJz0ex+iqZ0
+	 GbvvfbC0Ud2ZzqHumUV9Lu+PBAWz6BMrtFhvfyCOdROD+uh5lvpuHEW1es8ZHGZeq6dKZ
+	 Cr76ZiXK8e/W40XE97PqNDlaKiSxBitBVlHn9n1qJz9mcBbpiLGrK1pFrnP01laVltmj7
+	 SSJ/CoNk7LQTTwQMCAKCgXRnjDMup366VnH2To89xqCuNzZ16CXoxAMXAJ+VlJVbmQYc0
+	 pKUp5D7x7gMmHgJYuo9+1peFN3LbzXxn3ghgIR/hwAw8+pZMBQWKmZjxPpSlq0FOd5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fe9sfK+Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wckISele;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8FB606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E01E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fe9sfK+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238FF1F01564;
-	Tue, 15 Dec 2026 13:21:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wckISele
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001241F00936;
+	Tue, 15 Dec 2026 13:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340901;
-	bh=Gb/1+9fuEEFFlBEVZEMqo/JiRITKufINAJOiG386NF8=;
+	s=korg; t=1797340904;
+	bh=ofJSfJou4cVCBk1QSEWOTfnPcU5TBvxfrzJQ7frJlOg=;
 	h=Subject:To:Cc:From:Date;
-	b=Fe9sfK+Q9WL2bnM6ff8bSz9m1oRrK2nIde3X5nzskR74pBQJ36Qa87ZYOz13q/Z2q
-	 JZQFFzc3f3tBqNuFPCgJN61LTTdkQ7Lt8CVvwoXda2RlS/abHs1hw/GUnaZPMusWvc
-	 n5Whb5TYRM7g2bmwgAphjVTfCDJSADBYzezI6xOU=
-Subject: FAILED: patch "[PATCH] ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite" failed to apply to 7.3-stable tree
-To: vincent@vincentlarkin.com,tiwai@suse.de
+	b=wckISeletRAuXeyn3iXGK6fXuNtxveLhcgJbmmAXfNqOwuLtWMLmB90uoriGTmkpx
+	 JCXXpdR96qUIe2yN+5nv25c7iLxQ+phHq4pXx0t3Hph+YirWRXkGrYD0QdxFJhEq27
+	 q96MKLJ+AydLa7RHVLEiBAg0UX7g0aKP5jaN7tWc=
+Subject: FAILED: patch "[PATCH] can: gs_usb: gs_can_start_xmit(): don't leak uninitialized" failed to apply to 6.1-stable tree
+To: mkl@pengutronix.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:13:50 +0100
-Message-ID: <2026121550-eggshell-ditto-8757@gregkh>
+Date: Tue, 15 Dec 2026 14:14:10 +0100
+Message-ID: <2026121510-wound-bauble-bf85@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 052a737e3ac2ec487f8e85b08f973779354b34fe
+git cherry-pick -x 4dfaa1160683505334c7c1ea5959099679d7dc42
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121550-eggshell-ditto-8757@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-wound-bauble-bf85@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,49 +79,35 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 052a737e3ac2ec487f8e85b08f973779354b34fe Mon Sep 17 00:00:00 2001
-From: Vincent Larkin <vincent@vincentlarkin.com>
-Date: Sat, 28 Nov 2026 20:55:38 -0600
-Subject: [PATCH] ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite
- webcam
+From 4dfaa1160683505334c7c1ea5959099679d7dc42 Mon Sep 17 00:00:00 2001
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Sun, 25 Oct 2026 14:20:22 +0100
+Subject: [PATCH] can: gs_usb: gs_can_start_xmit(): don't leak uninitialized
+ memory over USB
 
-The NexiGo HelloCam Lite (USB ID 3443:e972) exposes its microphone as
-a UAC1 capture device, but every captured sample is zero. The stream
-runs at the expected rate and the mixer controls respond, yet the data
-is pure digital silence at every supported sample rate and volume
-setting, with or without video streaming.
+The driver allocates the transmission buffer using kmalloc(), which means
+the memory remains uninitialized. Then various headers are filled and, but
+only the actual CAN frame data payload (of length cfd->len or cf->len) is
+copied into the buffer, leaving the remaining buffer uninitialized.
 
-Applying the same flags as the sibling NexiGo N930AF (1bcf:2283) and
-N930W (3443:930d) entries fixes it. Tested on 7.3.4 via the
-quirk_flags module parameter, each case after a physical replug:
+Fix this information leak, allocate the buffer with kzalloc().
 
-  no flags                                         -> all-zero samples
-  QUIRK_FLAG_GET_SAMPLE_RATE                       -> all-zero samples
-  QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16 -> real audio
-
-The resolution flag is the one that matters here: GET_SAMPLE_RATE
-alone does not help, and unlike the N930W this device never logs
-"cannot get freq". MIC_RES_16 alone was not tested; both flags are
-kept to match the sibling entries. Re-enumerating the device in
-software after changing the flags was not enough; a physical replug
-was needed.
-
+Closes: https://sashiko.dev/#/bug/linux-0a8c0e8a-c623-426a-8db3-f55111f6cd84
+Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
-Link: https://patch.msgid.link/20261129025538.1177602-1-vincent@vincentlarkin.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index bd00db820719..c17ce0ed842c 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2856,6 +2856,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
-+	DEVICE_FLG(0x3443, 0xe972, /* NexiGo HelloCam Lite */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
- 	DEVICE_FLG(0x35d8, 0x011d, /* MOONDROP DAWN PRO2 */
- 		   QUIRK_FLAG_DSD_RAW),
- 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 3b9b2f104d86..15f28833f2de 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -861,7 +861,7 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff *skb,
+ 	if (!urb)
+ 		goto nomem_urb;
+ 
+-	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
++	hf = kzalloc(dev->hf_size_tx, GFP_ATOMIC);
+ 	if (!hf)
+ 		goto nomem_hf;
+ 
 
