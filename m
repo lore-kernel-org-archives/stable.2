@@ -1,78 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797325852;
-	b=Rf45w6stjqKVREv3w8adXDRoiaIJhnk0RqLceeDpwaQ4DEnyKPASEYwTvpFzN/3cKqAX
-	 isqyyQFJbxppQ4AzaaFgLUzi1lXva7CkM+BVfnA6Ly9MtU3dXOPyXbfXluEOo8gzYSD3H
-	 hdqjpM9aWQ37jK09uJY3r+esxZC2/oQ5CAtgGucTRv8G8t1VImP22gfLroW4K+eOoFNy5
-	 cPDDH+n43u2FydtRLiqGEsJYwswrFq3ZUTpl7mjShERDBq3dz/vDFYfNM8bmRiuChRVTa
-	 dztp+TBzB21M42d4RnSHjmyKayPpDCbp9B1S6wILhfX/mFnDl/aQNJj7GPoypVdOETQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325852;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
-	b=kaD+Ee8UEHVubAYvVfD0DiqWmhJ/bcbXeWmiJBoj0/c0NHoyNZLW+EpOpZwl6ZNjLtWb
-	 6DaxdwSKsV9J41CaHqaBj6TzObmzXCTOfqIcHNYSr/9PMXQgAAXyA/EJ/kcNEZ94QPhhU
-	 jjJ2QLA4giK2LILK4/Z36ATcaJyuE4l4i/VcDUC0L98a2O6SlhKJkAANhNvFROTxIP/dM
-	 S1DdRV/akW7F0ti8bcHK3HLJAtLd8eUloJgc5Fq8tsrDbQF7lKmXayPFmAyagtE218ros
-	 nQJ/oR1W3prpmOKq9vgYogdWpTaZmHbNfTgN85JHJ+mo1wqWB9z/MzZsxkHjyK8WKKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEsHcPA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE41606A326;
-	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVEsHcPA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797325852;
-	b=YQ8j6AFLJN8Q7Ndyoy3aiBdK2c1H7Gusrmc42jZ+VhMD1qjFoLWwcnXuoLQn6tUC/vWn
-	 wNcS8VACezSlgvwL/sN2bA4eUBEAEjHrk+Uq3QS9UsseK7l/FhuLEijw6vBuU5n2Iqi3r
-	 SJVzODd+kWS5Mt+XbIkaL+E24bysDTSHP2wDleGUq+4XMCSHlwnCQVlZ9AB8BGAtR62n8
-	 1GoI5iQdW3H/qSiskr8scCT+2Km5TDNbPiaXMEAt4AxmPmThNJ3ZETTtM/vqt0D1d9iHW
-	 nSmxGIt9aAWDVu4fjxUE7aYSE2hTmBhhbmx9a4LmphbBHTkSf5yslsF5itysOtVLObA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797325852;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
-	b=wn+pxBGOCj+qryUCSAmFgzhrE+J0mS85tJFtKEUimcwLwBHMKeQIxkjgSt6XHBjCAZA9
-	 8JVgZiujry9bQInYsL8pP2jPW7m5txlCteHH6nTavWgh7cStDmRt+Hj9CMWAiQrBfPgOy
-	 HzndkNGuDbRYtg2JPnbpBIBCloMRpzVEb1qsw3X+63jlmax+TWbbtuEh6zOjYoFu9/CGc
-	 L24uywpbRrHowbhTPL9Ue6DulvbwyPIpMBPcIBYR7UYyBk39uq7+RcoSxsRujTv0NQrxB
-	 eXaIL76BHB/WaRkHh/bLwm/WYfTfsE2NIc3mvP3+asvA1/0LYLp4TSHaqmuaWNWXi1g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797326003;
+	b=Us0f5FtZSfs5nA6O4I5VCfRuZMWkYwKkPgI2lhl6olXdHpVNVnlO1kbCdE9bvJqwOZUn
+	 J3P3cXDrs1L+nKKKkuFzKUjp1g9ySRIKyg70mewHUUtd9jrqHuaY8WkyClg1GH5Ai6L/w
+	 Dd26VT4KEvlPUhpSErvwKXBG+gswy8yM+8c3Vn+FvunjHw3ejs807DSOlxE3DCwsTIkGj
+	 u5J3daCWGmk/IF1cl/F00vCGBNWcTq7wjz79LK8HL29OyDyzh445Wgxkn/ZdJ3tpZxsBl
+	 iSwsCmMAv/jj6AF2T1bR3JIEOpci5TbH4f6JhSFb8MRu6ZZmbGkuCGQzeN2vwKMRXrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326003;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:X-Original-From:X-Mailer:
+	 Subject:Mime-Version:Cc:Date:X-Lms-Return-Path:To:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
+	b=o3BchlTVnmpmBkXOBoorqRSPtk00TSTS9sh6T58ZOsot+hfDgSWyjOOfZ+b+9BtmVPPG
+	 DhkZXSWZaBgxO+v7b9xNEJCrpxR4hs/YaJ9DwDbpGRENqSFBnJlr0ZXSXi+LNdQD0LSm7
+	 MhlUI5vr+V9IbR0HmutrY+PXsxPwEUmNW2uOF0BVFWcswyGopfCe5Jb22lX4BtU2zEAoJ
+	 Fs5kSg3cA2rN2EuKiSjrd+rDIR84MksaGLgvW2875xd3tFN5vQZW+yVkZGc0MlAbsX4og
+	 UfF19QiNt2GdwleB1j7BaWVxrYoUmLmqsMihm4tPVumb/z50PoApjxrF1sC5s1mi05w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0366F1F01566;
-	Tue, 15 Dec 2026 09:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797325852;
-	bh=iG+DOdFTPBaaS5hp7QOYAcdNp9ngu6IuJ5z+vMLO5xk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GVEsHcPAQvN7Vxu9ONgfa/ay2GBikq3FJqQ/nCFH6FPmq3aO9FykgIWw1LWm+Gk9S
-	 HV644hDLbbysUs3mUSDHs4e7/IQ7rTC6OKUHrIXGwx1EIYzGCrThC59+cQVphfflZX
-	 CyjtlLtvUnyewZxv0wRDfaylseDGGuX+NWHraFjVu7iUGe8oD2nbwKcb9hW5q6fxI+
-	 ligYXjGSvV8SzxzvjMfxOUlFSP4BMmF0ReztC0luu2zikiSLHR4V6HSCXXZGH8KhEJ
-	 NhpbTLNg6IHwC54rImsmuUD3mZsRMDRnqKdNLxARzoQkmSo28ssO5GRo2WBDyY2qPv
-	 XeySsRQVYhTFQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 817785405A;
-	Tue, 15 Dec 2026 09:10:51 +0000 (UTC)
-From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 12:10:48 +0300
-Subject: [PATCH 1/2] drm/mediatek: ovl: Disable the interrupt at probe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED5D606A332
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED5D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jTbA8juG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797325997; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=7tAhFrdOkI+6pQBRM5R+e/ZrKK726/7qGr6OhHoFZ5Q=;
+ b=jTbA8juGvFudPSxLmQizmSAWJZIjPmu9fqbXi+OSbPskwkDEt/XLqWI0zlkRpmTLZTmeBV
+ cb1GRaWrc2ay8yo2fgkTlxxOYv+EoPP/wOxELIkd5n0nejFyU5D502LDcraKIryoHedAdd
+ +B4J0z40aVYrJ4Yv349nktwtqUjrdxCE3kALUkvl5ybehIWKAWo/jg/ycWtgU+vKF32DKU
+ 89K2xfAzlbQk3yYMlntqJgOE87sLxJol6Kx1aYy2yJDhtgDP4lH3VrUpIwIbsSnJjxlRyc
+ JBY5C0slvFXEepqDIyksGryU0UHTd+we26JLPZw0lRJLOXY/K8/2Jfsfgv9cSQ==
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+Message-Id: <20261215091259.17445-1-jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Subject: [PATCH] md/raid5: reject zero chunk size when resuming reshape
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,79 +56,54 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
- Karp Arabachyan <karpacho8@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797325850; l=1936;
- i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
- bh=3LS+vOkmZg0bRQ6qKfdLa5CRjSrcCITN4J2SQ8vyTKg=;
- b=D6oVpjBmhgK+jVvYvaDOIw4nHfI0hz/t1sTQpB3EPuvLRiVCTIqRoRmnbGburTm89eNZqqf2v
- Po5Nra/+BG+AB4IEq8WU5DUmDlsri1gqd//uJhY4hAUwxB2fGJbDyey
-X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
- pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
-X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
- auth_id=1881
-X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
-Reply-To: karpacho8@gmail.com
+Mime-Version: 1.0
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, 
+	"Xiao Ni" <xiao@kernel.org>, <stable@vger.kernel.org>
+Date: Tue, 15 Dec 2026 17:12:59 +0800
+X-Lms-Return-Path: <lba+26b2104ab+015714+vger.kernel.org+jiacheng.98@bytedance.com>
+To: <linux-raid@vger.kernel.org>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
 
-From: Karp Arabachyan <karpacho8@gmail.com>
+raid5_run() resumes an interrupted reshape before setup_conf() is
+called, so the chunk size has not been validated yet. The resume path
+calculates here_new and divides it by
+max(chunk_sectors, new_chunk_sectors) * new_data_disks. Both chunk
+fields can be zero when SET_ARRAY_INFO supplies a chunk size below 512
+bytes, or when chunk_size and reshape_position are written through
+sysfs while the personality is not attached. max() then returns zero
+and sector_div() is passed a zero divisor.
 
-mtk_crtc_create() registers mtk_crtc_ddp_irq() as the vblank callback
-of its components before it initializes the crtc, and the crtc gets
-its state only later, at the mode config reset. From then on the OVL
-interrupt handler calls the callback whenever the frame done interrupt
-fires, but the OVL driver leaves the interrupt as it found it until
-vblank is first enabled.
+Reject a zero chunk size in the resume path before the division. The
+check in setup_conf() runs too late, and commit a41bb2ee1aca4
+("md/raid5: reject zero-sector reshape chunks") only covers
+check_reshape() and raid5_start_reshape(), not this array-start resume
+path.
 
-A bootloader that keeps a splash screen up may leave the interrupt
-enabled, as the one of the Samsung Galaxy A13 (MT6768) does. A frame
-done interrupt during the bind then reaches mtk_crtc_ddp_irq() before
-the crtc is initialized, which dereferences crtc->dev while it is
-still NULL.
-
-Disable and clear the interrupt at probe, as the RDMA driver does.
-mtk_ovl_enable_vblank() enables it when DRM turns vblank on.
-
-Fixes: b74d921b900b ("drm/mediatek: Add vblank register/unregister callback functions")
+Fixes: f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape")
 Cc: stable@vger.kernel.org
-Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
 ---
- drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/md/raid5.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-index efa19d02c..eab5013b2 100644
---- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-+++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-@@ -637,6 +637,14 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
- 	priv->data = of_device_get_match_data(dev);
- 	platform_set_drvdata(pdev, priv);
- 
-+	/*
-+	 * Disable and clear pending interrupts: the vblank callback is
-+	 * registered when the crtc is created, before it has a state, and a
-+	 * bootloader showing a splash screen may have left the interrupt on.
-+	 */
-+	writel(0x0, priv->regs + DISP_REG_OVL_INTEN);
-+	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
-+
- 	ret = devm_request_irq(dev, irq, mtk_disp_ovl_irq_handler,
- 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
- 	if (ret < 0)
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index b91545ce090de..64ed926540d86 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -8070,6 +8070,11 @@ static int raid5_run(struct mddev *mddev)
+ 		 */
+ 		here_new = mddev->reshape_position;
+ 		chunk_sectors = max(mddev->chunk_sectors, mddev->new_chunk_sectors);
++		if (!chunk_sectors) {
++			pr_warn("md/raid:%s: invalid chunk size 0, cannot resume reshape\n",
++				mdname(mddev));
++			return -EINVAL;
++		}
+ 		new_data_disks = mddev->raid_disks - max_degraded;
+ 		if (sector_div(here_new, chunk_sectors * new_data_disks)) {
+ 			pr_warn("md/raid:%s: reshape_position not on a stripe boundary\n",
 
 -- 
-2.53.0
-
-
+2.39.5
