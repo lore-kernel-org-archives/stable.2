@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797365288;
-	b=WKXxq6woqDP+fsrX5xP4dA0h8ZxPcWJ1g7FESUH+GJWESN9AV6+Yhth5IU3vkkHc3Jv1
-	 qzvku3V/C2zh0yxwBqgx84Kr+N333u1ZA9TYx8J9/GJObovpoNTEGTV1EuI+1Pgm/2cj+
-	 r0YFbSsYAutEjZolG1u80kZAVAd4Dc+TfZrf941NKQY3fttsleugEYgFooDPA1lc7Y4pN
-	 DHyqjOCQKzdzPU1mSE1Oia7xF9SvF5OXx63eocGb77V/1sTyspO94G3HmAnSJfEdU7VPy
-	 q3+24FfDE3As07zg+OHSIfNS7P5n/O0toyZBAaG0LLqdBcJsqcIv29NY6M60/ZQosng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365288;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797365357;
+	b=Z/nU4yzqGCc1HCmfK3VRWAm4O7QC6uTYqRubnNUr8kaE/uSVUBS8EySDDL07Epctoo9A
+	 9vmTryvzqo4NSLsqWvh21jedTXgW7mV0x+KODHLMJeQcXZFHUF3kNuF7zHMF6o7yEf+GD
+	 ziAL4Gad6M0eF7gsO26DzBsy5xwR4MexdFrKFNBHGQqTsyb15cD6F5rl6YydPnqb2fuJu
+	 t8awj4mDM1f45rOdpVRTBg520qTEFvgoVo/XXcZdhMJCrOLRTw9FWnREJPvv6yvzURcGv
+	 BrlTGvHEONWYepg7+6Uh366DPbfa8ph07SCm2cab/aDCu+uqYE8Q+LOSz782HIf//eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365357;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LwS3/uKsX2mXieNCsttIcUfIpUSykgxiaAY7wAxqVkc=;
-	b=3pVmkGQlTY6N5XA2IYsrmIzLq4I0ebzAeSZXYN+ph3xAAVOL0/E4jEPleDWc5OkWW/0S
-	 60mEydJ5aegQZDD88EgpUMJs5U/AsDCitUh7RrFCrZoFQ7Y9sQQCmFug9u6pgZ+iH9hq5
-	 MHSdznOFEBWtgkBwDKLxZYwbXMe62xiGYE5BUBvIlTMAz9o6ZeV15iz2+eOpmhBZUvDV9
-	 YItFK851uzAieH2K1Ry4BGz7STGs6kWdL+RpmZ6Bx5V8cO3gZ9Vfv7kHkGyVwXs8Uwu/l
-	 GscrgbVzlaSjKhDuQd7o3s47RL024gYJq/v2HuIUPW2Rr0FH2Rbw/xyulS+CBmjVTUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RVHrVMeN8WwzIgnac7RSLhDdy9+sJa/8/BngiEhftas=;
+	b=ISHR4/4xm6sbwCkLHWcqDf6uPHjlFrw7/C4RuGdgvMgq3uXdGaH2n0lk2dnwNUugdtm2
+	 7WHu9grVk825Ssqx9NEgNEUgFHC+g14dxplRBq6sDKlbwkUNpp3501X6y55uhHWbTxqF1
+	 BfufrFKdjlXCO+6Q3nvISXdO5CFR9lUKQ1QlYentufUAcBRyRriCIXhILheGm0dlUWcZq
+	 sCNKPG9ZkzhpF7GMGu+r0tQs29aqEdmfCpNjBaHPhNbpBtJLVpuuCEo8bqkh3UShsJ74Q
+	 DOxRy+xfPZSv2jH4hqk4pwYsPIMtpigRTf+4JYGl7GmwBnV5hqDbCuWfg3bgoxN0Y8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FiYz+w6w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u86Usx/a";
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3BD606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3BD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F8E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F8E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FiYz+w6w
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c53fc8944cso91259e87.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:08:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797365286; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JlNqdFSGvfUTyN4GQY9zkX/5+hkpWfCICT7ZfkMiwe1zLI196qrRCWRRvQfbwh3al/
-         GAUeqJnSUu0UjhdJ4VMClhuw9xmkm9oDqKx0iJL0W7GL2eWbKbDmEEM5ZWYM3my0qxKx
-         DUEgL5AmEAw4PvjkX76+bQPuJ6j0fIeEqLqvx8U7detzlqHH8YWldpU7tyj1HCkCQULj
-         lF28zsdoXX2vOwa7+7Aq5lT0YCJCK6A/7/KYwvgjHwqS+/0qrwsiUGQBH4K0f0Jg5GN8
-         BbzZVLp+LTlyICzTNWg+6SPuW6iZI3YrGhgMj8Xze80DmSFXD8LLAKJ5TUsnP87WvfGX
-         d7fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LwS3/uKsX2mXieNCsttIcUfIpUSykgxiaAY7wAxqVkc=;
-        fh=7SL3bgbJ4va34KPSZu7k+RWSux++89Ii8L8jy86skAE=;
-        b=Yg8ewVFW+cEnBewdHeRgiWetlEoevm6xrV5JewhnDEyKImYnbpql9qgBeGtYVL5+Zu
-         XgvABCJw79tcj6LDZ8TWxFQdzNIQzvD2ntqGOHutE1oEfMy9nszvbcxjlX7ysoWuOdrp
-         F07D8FUemOwyXde2BqgXnWiPqGrTIfUGkb2T9nSrhTVuKKkxZlfq3ynCJdgw/2UOhdED
-         K8qlM7iBwhhiY85Vc7+lPQoalMUK8sUG/ZYte4BfrIOs6C/6eDRBDpsw0SVmArfmMYyc
-         bp9ENaQvfjgMrqgOTEIOzjovTtG+qJr51qonJfccSkWeTE2rIep9r/eVsedLCD7YGGe8
-         PFXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u86Usx/a
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c560b2eaa55so189298566b.2
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:09:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365286; x=1797970086; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LwS3/uKsX2mXieNCsttIcUfIpUSykgxiaAY7wAxqVkc=;
-        b=FiYz+w6wBH9BAvUlcg4CRTYHs2Xve1KmKfvGF1/GzxlqTQ4xonzPhwZbjbYCu7BRka
-         LtxFRCd8K71tTM43Bb2jwzx/Z0uFxitP9VXBa2KKJz5PmzWD2fqITJ01voFdKkQw1tHS
-         IiNhE4nnS/FbX0frjayDWjk0XNTNo7nmd6Y3ApNlHBmQvvcPya9GQj/rHpjd8iCTYAxB
-         BEbJq6/kf6Jlct1GrpAJgG9PLZnYnVYpDVADXJp6Y0Vdx7Z6XgoEW6gE1byM+OC0bN9b
-         FmTCkZNHq05jaEoHA9TYKPko0FlVPMYnO2A345Ss78p2q+KcF/jt1+V4hzJRFiKktlIg
-         Fagw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365286; x=1797970086;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797365355; x=1797970155; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LwS3/uKsX2mXieNCsttIcUfIpUSykgxiaAY7wAxqVkc=;
-        b=PBd80T8hH8jBik2jZDpU2/oezKgHuM68a275OcsGx/axilHwmZicbtpn9F2ZW1K96b
-         I97rhP0AYOjmWHijRFEcR41yZ2dft3Y9Y4iXSJTwoIrapqc8Ysfwtw5fWrWWNnvoxpb/
-         ZbNjstnf8z4GJ7ZhIJ8EhrBKgYaNxuvs7gvfGrzxe0n8WV94mC2+SHuSW0P9rKm6soz+
-         8jBwW7zu6hJZVPWgFZCQqgLuto3QlH46T3FZvjGTpQN5E8UmsrwWwKvuLAi8m4oDJhjK
-         0JYFUlOwiqMbf5AdrKQ9wpfv5NHgOO88JxKCHbW9MP7M26XmTW7MBdmgx+1ebQzRkl56
-         enLQ==
-X-Gm-Message-State: AB4q+uEGCXy0nkxadZwUf5+QG/x0v57lNHKBx68FgCDEwts9R3P0Fpbm
-	61vpD0SsDVKqGUg0jz5GJ9Q5srRkS6hviJUKstrojysOP8z6FPpSdlKF24r6Ot4ua7PN3wSeXao
-	BUp6d+SGyvTBWcpCpLL3YPLtN5OaSH1RGUTpP
-X-Gm-Gg: AZFdTZf6feOSQeXOLQFjNOOPn31uIvzka6gdc1Tcf1RYw4O4sXy/Sn1i9BOFaKZry9P
-	oYRjFrNrkmeJs2/xY3978AQpcbSDHQol5gWdQk4v/50inrhddyh3YAHUiWDDTkgWGKb4t8nUzBQ
-	wo5zQwLXQ2gjdbI+eN8Wmf/SUHpOjQF42Bx9qN3v4rsWmj2uDB1eO8mgLmGbQKVIkeo8+vXtuDZ
-	NoUSV2yWjEeo0JH/VIZ9dUqDgOG5Mkuz5FyilQvn3NfnT1csDdQly7P4DIGTKyYLwhTKddlk8Nl
-	2sso7IJ9iikWtjsbhrstpnjzjl5U8CM+7g+29stTIjmlpNSVaUSnsvNTN1xumxmqOmCQusRIbHA
-	ZcvKbgFMSf9+grgnY3ogNfjAqvuGNtqCGAEdD42JZfXGF1CHT2SctpfTtoCnC0CG/n0Yfp/xBLd
-	tQZEi+mJYsSTxj8s4hhFsnLsoItaERds7jv9Nads3CPyMUgBtz60tPBxVFS5lKc6PGbpf1ft+5Z
-	SHThEBvVo16AnMjEyjw17FtDmYK88KLykxpEcVcfLSUJXzJTa/2TxXwAM9B6heenIPMt14/
-X-Received: by 2002:a05:6512:3416:b0:5c1:4e17:1ed6 with SMTP id
- 2adb3069b0e04-5c54c03edbcmr69148e87.6.1797365286177; Tue, 15 Dec 2026
- 12:08:06 -0800 (PST)
+        bh=RVHrVMeN8WwzIgnac7RSLhDdy9+sJa/8/BngiEhftas=;
+        b=u86Usx/aBetIn9Ke/tu3hfzW535NTFZiYi7jFYk73/o/Hz+HhYpj3hBvJHuUjcsOUV
+         ZUpKLqDwI5Ig7OYSueTeMQpA+IBDZsNyuUBEgsVPje8lM+luW1Ft0dLL92gSrBJweWj2
+         jciXsQeFKJWwQox7EsWI58w2ryswiDhRScheuh62X7x2LfOErCjtVW43lf+RtbJILBP9
+         0JNQfKqPHzlUu4I850Bdc0YjYgiroRPrxa8zRXKbT8VFhWZhZgqtfkG6iQo1ApC61JxX
+         KbYhtSwM8z7Iqym30DiO8NOSUTqJ0PB1YaIM9VkbHoaWA77HNlFzHxxzZidCPB8cRAtj
+         P3ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797365355; x=1797970155;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RVHrVMeN8WwzIgnac7RSLhDdy9+sJa/8/BngiEhftas=;
+        b=d8w1rwLdDqCVxPPDPmB0iM3ktfX+zb+k9//MXkevpI/wY7+/52UcOR+HhoW0rfaz+d
+         yfuF5wNpW0fA9Xil2/Y8rAyocCb34A1U85xPEC19fQBqK5qlrtP9hhM/O39b4l4I2RNe
+         IqyqWtW+fW0dBduhhbsgcM9WDlt9NWNdQbhevIG9ikOCFBPSGCOH677srrcS3jQUtabz
+         FOQZ66lBFrwP1NDAaFhlDSM6VLr1uBXPWjxkBICLpPlxyovu7y0K5cXpqr7hhjF5lHLw
+         klH1dZ3vXpt7CSz63HR8cjx80lRHxLZ8WbYbfqxUNCggoewR1VOfhVhj7cnDiqvAjKmm
+         Ck3g==
+X-Forwarded-Encrypted: i=1; AL+hErH0dPzRexu1g63O1Fp7c0t/Zt/FKjH7fiTit1OM4RFe8xX2KiLBwSddZ47n0q3kOi3g3ZB1ktY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGo6Y+3ji8BPBzGSFagJ2vHDxRh9TO8/LZ+0dEXQ4N4DK75pP7J
+	tsOVUV6eQ7WZ+YSsTra2I5aMLLS61mS/eGDLnZ6t8kTtmQOJ5X01FMAd
+X-Gm-Gg: AZFdTZfoqHkm6PzzpUfuVdC3b16JQcXs7+lOVjjIcZ8AJqeLlPnLJ3icV9nlUQKe90N
+	l5vohWROHC5W/U5c7pCOgLT7S/sHIKttnc/h9o/svgR5EEpfaa4a7ADJ1z1q8HBBRIhbqshh8wB
+	l5swEfeOtfgfsZ79S5R0P3NYzi4eu/kffwkLREKSUhHhxNmTK7+F2wTVIdw56emaj6cM0o/FM3l
+	AQz+riGQ+G/CnucSupUYlhvXqt5D9kEZWoNHLohDknN/N4zQUI7DI9Mm5deGtm1alvjqUKgzlfj
+	qAFUld6t5Nx7IF6jFcNszRz1bgvwThDVbk2QuA8LfBad0V1c1pWfHG1iJBsYx8IzSuB/wlppIOu
+	GmHkIM5OMtTvjB79oJEfDUZ5luPjN2ZE6IHPyUkGYv1RZn7w98/Kc4ZbPEavNK2lMIR+dMfvtMQ
+	GQw6AtmLQo+VESJ8yRl18+L87nbAwSosCF7F7VTeE8CrhjAMVoDWvR6K/Dq5hBbria2zy0vOa2Z
+	Ok6MhNqkTDkhVBrPJ6lKb27VMbtn+V/Z0BqJfJAXyNctI6WlyZbA3P+FFyrKJlkYfZobaW/9+tj
+	SsZpbR4a3LwnSZYk/H+8jTwu/LkiePWi5C5mhZy+DjuAIGgncs7oB/0vqOS5qiz2rkMhWlSKo32
+	DKWJBUiv+z0TZzxugNkbu9He6kzgH
+X-Received: by 2002:a17:907:3da1:b0:c4d:18e2:e66c with SMTP id a640c23a62f3a-c566e45b20amr58379766b.18.1797365355274;
+        Tue, 15 Dec 2026 12:09:15 -0800 (PST)
+Received: from [192.168.82.112] (85.191.71.118.dynamic.dhcp.aura-net.dk. [85.191.71.118])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cade60sm10655366b.8.2026.12.15.12.09.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 12:09:13 -0800 (PST)
+Message-ID: <8fc0fd0b-7c4a-4751-8b4c-6c29f9ead372@gmail.com>
+Date: Tue, 15 Dec 2026 21:09:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,74 +93,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <2026121509-tank-unhitched-4615@gregkh> <20261215171148.812025-1-sashal@kernel.org>
-In-Reply-To: <20261215171148.812025-1-sashal@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 15 Dec 2026 21:07:54 +0100
-X-Gm-Features: Aa3M54rHCIDZFgfzPrrh22OY1ULL4kQcNpRHrK8PJ_Jf_osGO1qoJntzc4OR5l8
-Message-ID: <CANiq72=_8PwHJLvRwzsD7A83YCdUa3hUu56Dy9XY5k2cRacV4w@mail.gmail.com>
-Subject: Re: [PATCH 7.3.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS
- in recursive kbuild
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
-	Miguel Ojeda <ojeda@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] cachefiles: Use the cache's credentials for reads and
+ writes
+To: Kim Sondrup <kim@sondrup.io>, David Howells <dhowells@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>, Paulo Alcantara
+ <pc@manguebit.org>, Jeff Layton <jlayton@kernel.org>,
+ Paul Moore <paul@paul-moore.com>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
+ netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ selinux@vger.kernel.org, stable@vger.kernel.org,
+ Bruno Thomsen <bruno.thomsen@gmail.com>
+References: <20261203120210.2-1-kim@sondrup.io>
+Content-Language: en-US
+From: Bruno Thomsen <bruno.thomsen@gmail.com>
+In-Reply-To: <20261203120210.2-1-kim@sondrup.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 6:12=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
-te:
+
+On 03/12/2026 13:02, Kim Sondrup wrote:
+> When a confined task (such as a container or VM running under
+> container_t) reads from a network filesystem with fscache under SELinux
+> enforcing, every cache read fails and data is refetched from the server.
+> Furthermore, since commit e2d46f2ec332 ("netfs: Change the read result
+> collector to only use one work item"), in-task copy-to-cache writes
+> (such as through memory mappings) are denied as well. Each failure logs
+> an SELinux denial:
 >
-> From: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+>    avc:  denied  { read } for  pid=... comm=...
+>      scontext=system_u:system_r:container_t:s0:c355,c657
+>      tcontext=system_u:object_r:cachefiles_var_t:s0 tclass=file
 >
-> [ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
+> Cachefiles opens backing cache files with the cache's credentials, and
+> Documentation/filesystems/caching/cachefiles.rst ("Security Model and
+> SELinux") specifies that it should switch to those credentials when
+> accessing the cache. However, cachefiles_read() and __cachefiles_write()
+> do not switch, so vfs_iocb_iter_read() and vfs_iocb_iter_write()
+> revalidate access against the calling task's SID via
+> security_file_permission(), which gets denied.
 >
-> Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
-> There is no initial (re)set of the value.
+> Switch to the cache's credentials around the read and write operations,
+> matching cachefiles_prepare_write() and cachefiles_issue_write(). Primary
+> access checks remain enforced on the network filesystem inode, so the
+> task gains no unauthorized access. With this change, cache reads and
+> writes succeed under SELinux enforcing with zero denials.
 >
-> When kbuild is invoked recursively, for example through a top-level
-> `make pacman-pkg` invocation, then the inner instance of kbuild will
-> inherit the value from the outer one and append the same values again.
->
-> Switching between recursive and non-recursive invocations of kbuild in
-> the same build tree changes the Rust compilation command line and Rust
-> code is rebuilt. While this is harmless, it is slow and unnecessary.
->
-> [ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
->   for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0=
-,
->   the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
->   builds with `CONFIG_RUST_INLINE_HELPERS=3Dy`.
->
->   For reference, the error looks like:
->
->     module flag identifiers must be unique (or of 'require' type)
->     !"indirect_branch_cs_prefix"
->     llvm-link: error: linked module is broken!
->     make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
->
->       - Miguel ]
->
-> Replace the initial append operation with a regular assignment. This
-> avoids the duplicated values in a recursive kbuild invocation and
-> therefore also the spurious rebuilds.
->
-> RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
-> further up in the Makefile.
->
-> Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
-> Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RET=
-POLINE builds")
-> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+> Fixes: 047487c947e8 ("cachefiles: Implement the I/O routines")
 > Cc: stable@vger.kernel.org
-> Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea=
-701ba5400f@weissschuh.net
-> [ Reworded for typos. - Miguel ]
-> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
-> [ sashal: Adjusted context to preserve the existing cc-option probe for -=
-mindirect-branch-cs-prefix. ]
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Signed-off-by: Kim Sondrup <kim@sondrup.io>
 
-Acked-by: Miguel Ojeda <ojeda@kernel.org>
+Thanks for fixing this production issue.
 
-Cheers,
-Miguel
+Reviewed-by: Bruno Thomsen <bruno.thomsen@gmail.com>
+
+> ---
+> Notes:
+>
+> - Testing: Tested on an NFS server VM and client VM running SELinux
+>    enforcing with cachefilesd, mounting with -o vers=4.2,fsc. A podman
+>    container (container_t) reads a file twice, dropping the page cache
+>    in between.
+>
+>    On 7.4.0-rc5 (Fedora Rawhide):
+>    1) Reading 512 MiB with dd (readahead):
+>                           cache reads  failed  NFS READs  AVC denials
+>       without the patch        1022      1022      1024        1022
+>       with the patch           1023         0         1           0
+>
+>    2) Reading 64 MiB through a MADV_RANDOM mapping (netfs_read_folio):
+>                            first read            second read
+>                            cache writes  failed  cache reads  NFS READs
+>       without the patch        16384      16384          0       16384
+>       with the patch           16384          0      16384           0
+>
+>    On CentOS Stream 9 (5.14.0-769.el9): 1024 of 1024 cache reads failed
+>    without the patch, 0 with it.
+>
+>    On the Fedora debug kernel (PROVE_LOCKING, KASAN, DEBUG_ATOMIC_SLEEP),
+>    both tests pass with no KASAN or sleeping-in-atomic reports.
+>
+> - Note on netfs ordering & dependencies: Moving the cache write into the
+>    reading task also allows a confined reader to reach a pre-existing netfs
+>    bug where a truncated cache write (e.g. from an unaligned RLIMIT_FSIZE)
+>    causes a NULL pointer dereference in netfs_retry_write_stream().
+>    That fix stands independently and has been posted to:
+>    https://lore.kernel.org/netfs/20261203104718.2-1-kim@sondrup.io/
+>
+> - AI disclosure: Tracked down, investigated, and drafted with AI
+>    assistance (Claude, Gemini). I have reviewed the code change myself; it
+>    cleanly follows the existing cachefiles_begin_secure() /
+>    cachefiles_end_secure() pattern already used elsewhere in cachefiles.
+>
+>   fs/cachefiles/io.c | 12 ++++++++++--
+>   1 file changed, 10 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/cachefiles/io.c b/fs/cachefiles/io.c
+> index d05059822..3f68faf19 100644
+> --- a/fs/cachefiles/io.c
+> +++ b/fs/cachefiles/io.c
+> @@ -83,6 +83,7 @@ static int cachefiles_read(struct netfs_cache_resources *cres,
+>   {
+>   	struct cachefiles_object *object;
+>   	struct cachefiles_kiocb *ki;
+> +	const struct cred *saved_cred;
+>   	struct file *file;
+>   	unsigned int old_nofs;
+>   	ssize_t ret = -ENOBUFS;
+> @@ -159,8 +160,11 @@ static int cachefiles_read(struct netfs_cache_resources *cres,
+>   	trace_cachefiles_read(object, file_inode(file), ki->iocb.ki_pos, len - skipped);
+>   	old_nofs = memalloc_nofs_save();
+>   	ret = cachefiles_inject_read_error();
+> -	if (ret == 0)
+> +	if (ret == 0) {
+> +		cachefiles_begin_secure(object->volume->cache, &saved_cred);
+>   		ret = vfs_iocb_iter_read(file, &ki->iocb, iter);
+> +		cachefiles_end_secure(object->volume->cache, saved_cred);
+> +	}
+>   	memalloc_nofs_restore(old_nofs);
+>   	switch (ret) {
+>   	case -EIOCBQUEUED:
+> @@ -310,6 +314,7 @@ int __cachefiles_write(struct cachefiles_object *object,
+>   {
+>   	struct cachefiles_cache *cache;
+>   	struct cachefiles_kiocb *ki;
+> +	const struct cred *saved_cred;
+>   	unsigned int old_nofs;
+>   	ssize_t ret;
+>   	size_t len = iov_iter_count(iter);
+> @@ -351,8 +356,11 @@ int __cachefiles_write(struct cachefiles_object *object,
+>   	trace_cachefiles_write(object, file_inode(file), ki->iocb.ki_pos, len);
+>   	old_nofs = memalloc_nofs_save();
+>   	ret = cachefiles_inject_write_error();
+> -	if (ret == 0)
+> +	if (ret == 0) {
+> +		cachefiles_begin_secure(cache, &saved_cred);
+>   		ret = vfs_iocb_iter_write(file, &ki->iocb, iter);
+> +		cachefiles_end_secure(cache, saved_cred);
+> +	}
+>   	memalloc_nofs_restore(old_nofs);
+>   	switch (ret) {
+>   	case -EIOCBQUEUED:
+>
+> base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+> prerequisite-patch-id: f31e2ece0968c9e7f898df7223a32b9a39fa7f79
