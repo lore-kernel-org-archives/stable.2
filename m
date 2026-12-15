@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340344;
-	b=BG5kER2HPqlJs9KJthvI+vgK8hBhWRYBJYd2AllVtqlw4894M/h3Lmr8fza5gL6VZq94
-	 jizE1U2PJ621DaOoVZlKiQVqYid2v0Wv5ctOD6SfBESX3LcBW0VrOvCgSXHIr5utI0mM7
-	 u5t4USwfh53joDXXqh3rDV6y8T3iM3yMTlxx9RELqCkDe8lKvxO5Ef6yihaOXx20jtz/E
-	 ODNoFFWbSXjoQeZWEOY7Vd8lRI4ub1pF4eA4uGSegz8NepbIlA6LJrQZlZosMJKpEzN9y
-	 GnsvaETjsw4V9qK9Y/7k0OeKsK37P4m23jBSxmrKhxH9v4VSiqbNXl5tjNeOdcpu+Nw==
+	t=1797340348;
+	b=hZ2S8PIwOd57PB4gnSlfcfpYTi0i74bfh0SbDpyYMRAefXHImQXnKMEnnLy78NgJT/SY
+	 Ja/ISVGZSAz/+FJay7auwD4czirLHfJFtNJhD1qBJXIdVotxwFHGhTjUaoZinevKHTDnb
+	 k+uenVcV7u0yoCXe8dGHkAxMdgZnRDd+hQVzeBNvRxil2Ba4KxYRO66XsjpHYoyFKo08O
+	 MIkbBcwsiZwAp97QILHObYmMf22iEuV26RTGlUBvucnGwfcmU9SE7WvxY6+k2Sbil7ecf
+	 5+2DhGj0KhR+fu5tq262IMLn4Q9QUV2nW+aD5/9t5bX7WBsi+uhOfQsyKwujTT/61nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340348;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jIYn+sW0lvTVuqPlRFIv6sBBG2UexYtWK79tH3oGidQ=;
-	b=D61C5t8Ha7L5uKyFBswRfooENqDGt+XI0N9OesKCroZhi3Is6uObvhMxBcXiDfWA32G5
-	 qSod0A/F2YQlFJ4RT1/GXVqP3lITNoo90wVQfm1Qwvhp/X0us4fOrr3C230YeQQw/Zrra
-	 IoAffyHQa/Z0ckdjkMy0uRN3eniMQF1M8xTX0RsvoW3FBWkR76DPUBD3V6Dt7On4WmsGs
-	 5TACBo4GRbIoF7467PjIM8+qXu39eubC8kyjR4IdJKYqKr92SBuI66KyJJB5hfShuAoCm
-	 62M81l8sFAecZiXz2dmmkW59EevEwkfrbS4wPom9vrHyT4uhSMs7N0Gaa+N8gnzx+/A==
+	bh=bIuAI1nMMJ9kt2zLK2WEDGECAieojFMLmzj4ysZVU2o=;
+	b=RjGbT1X1oh6E37GoR8qXFflMMl3DgrVrkYgsoUC6LhcUc8RRGKNQwKS+S/TA9ptI4N70
+	 5ZauTlbmUfmjDYvqUKttXvIql+jm63tIQmvCfI1nTwuWdLkKJV5DPtyKFwN+O+ZymCy6h
+	 t75RO5zC+ZNZDpgVDXReCMW/XRepVb5HvArJq8KP1EoXdaNnOBwEGr5SS6UjfIp8XOUV/
+	 8mVGoIWK1lNn4gkQpe4jnjDkSnbLeP/KOSQcTSnBCAAaS0xXyY8ytzS7yLDeBsEZIo9wT
+	 2rVAJRRTWZXEHzfarWqSrfH/lIBoxfeZtRTBI2NYCDFCZ9+3wlDgyiXPsEUGfNZEmyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=apy37Nhy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdXUXDBT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7147606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A013606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=apy37Nhy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF7411F0156A;
-	Tue, 15 Dec 2026 13:12:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdXUXDBT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391BA1F00936;
+	Tue, 15 Dec 2026 13:12:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340344;
-	bh=jIYn+sW0lvTVuqPlRFIv6sBBG2UexYtWK79tH3oGidQ=;
+	s=korg; t=1797340347;
+	bh=bIuAI1nMMJ9kt2zLK2WEDGECAieojFMLmzj4ysZVU2o=;
 	h=Subject:To:Cc:From:Date;
-	b=apy37NhyhbTvV6NNs+JwQqvYwDq1agUyewTVQlmCCRLyOfE4uhQvVXod5jVTHUTGm
-	 nmJuhdRUT/a2/666j6jJxFt1MvygF1SgfUypNYEW5XbM3g3goWhtQZ8Zgg5zFvCzYu
-	 hzTw11b6aqc+xZu1qbl4LWJLue4zGhVtD1ChDJcw=
-Subject: FAILED: patch "[PATCH] sched_ext: Don't route tasks to SCX before __scx_enabled is" failed to apply to 6.18-stable tree
+	b=gdXUXDBTKe/kVvUqtSL7VWC02saIvtC9V5OENC5q0wyNU9hr+/gtGPdBcdiPy9MWo
+	 +7KE1kAda0qqTCgHeQ4QWjzHjVPw5JwivwDoNOjptqPmQ+zUTjKIiN2TAjCuIEpQIE
+	 jf8APjhY2m9CSS2t+W0b8LicvbFefcQX+ez/4euI=
+Subject: FAILED: patch "[PATCH] sched_ext: Don't route tasks to SCX before __scx_enabled is" failed to apply to 6.12-stable tree
 To: jpiecuch@google.com,arighi@nvidia.com,cuitao@kylinos.cn,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:02:30 +0100
-Message-ID: <2026121530-promptly-valley-53e1@gregkh>
+Date: Tue, 15 Dec 2026 14:02:31 +0100
+Message-ID: <2026121531-rare-obsessive-7cd6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8e156b9218f9f1f8b866d8e253145afdb01cf289
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121530-promptly-valley-53e1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121531-rare-obsessive-7cd6@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
