@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342191;
-	b=wPgCgV7o7UNPMyIZ7On1X7/pEZj55g1UgdkgqJ9epE+UXpj7AMRuCNVMklql0DVjGDHi
-	 en+BKGtWUnCewNpQLTZWLYdjk06jOn5EKW6rDsPLuGtQfxFwaRagRUONoZLd3+BMo1UII
-	 FajVj/gWUiAfzk+tPmULiQzZs5WsDb0rSDp1z/53zUsDfx+Ylc9ZYtHY9/i7pc9u+RQPP
-	 egtS3slq5/NPiK0a+rSgWxBvisAoqso6ET5iTxRgg8xUhZy0eat9lswrEcH5HnSojeQUd
-	 nl9ibV08X32ygNeNyqR5mCYlp+aOz/HEth883nhf0zNO7U6pOuWpGdLeJ+GzEvyJbtA==
+	t=1797342194;
+	b=PjMxyUf8tPoEmbTdOnvjydDwzazk/Y9Uinys7Xi8qhjAjFVMEycC6X0Si9QAleLEKF01
+	 aloznOf47GE/rmrGxvTtV6f3f2mxEW9rqdhGnSQMF2KxpB+JmoLZO2xT6PxTtE02ihovh
+	 pUp4unpNrLNlLewvN8eKzOvvPbjX23sgs4+7eOnWl4+51XCoqjA3PBBHhje/WMwwzfR1I
+	 P4PDx4xM0KbGs3K5I2CboajcfKKhGg6Mk9IV5dI3f3Ntiahf8Ar1uc0LfLBhVPpQVTSiA
+	 X2WLiuzyJUYm/2vSBNCydzJ4Ek8pIC5lZScOAdeCxYPKogU6d+WkKn81fJnnc21Ju/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342194;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/z88rJgk8ObIR/3SpT1zsSL0vSEA3MZYieNCKPHOR30=;
-	b=oCdlJhEiJG8WtfeKQCWCDmK8yNRgFkhaRFbQKdlBM2XLo18AiTRgvGxIhJ8TyI93EXAO
-	 mV4BFkpXHjy9AR1s2odECh4PZ8mqw/iisScBQYVllikgrXwaxclNhqaJ0CFM+v/KuAqDp
-	 d6LNYBfnU5TM/EnALdbbeUyj5aXlCFNliISGt3r49ofvW+x5no+4dJ9VgdwC+4clGvT92
-	 Wuv6wut/WJtG1DWtW6SlsdRg4i78nCc/Xy00eDB4nxKYZJP8E1++YT913ukUGEoe11Ot6
-	 kez0yTMCAjdp+n3B7/JIWCfJoQY5GY5VyPQb0pcmITieUyA/UZQ0Y2o16v9ymTIHlkA==
+	bh=FixFIVXoOQhQ3HpKSUJPkPKbelb9Q/Lz5TFB3FyoPD4=;
+	b=0QgM+9FB49tXdy01pwJXTTVmaHVR+fcUOap1ZPanUDxoRpksKTx0j9k1HEreAQKEvfBr
+	 lpp17/nibl+Rtdxvs7hnMT7bm65edT52+5rLqZU34MLdzu9spmMBrI+LT102XDMi0CLbb
+	 FQysFs0cchH9YpxeeHqMQAG+s6/gJe2CGk13AgYoxACRiDSnUWYKSEq6hSXIb+wnw6mR9
+	 h2rR9XXKVAO039J5MNEHcCjT50EuHStF5MKvYCXgizWTzVhwLJx0nPfyac8D3lf1RH9sg
+	 C2KDsqPeLKWo3eWnVnstHafUaQprkrF+T2LE6YPdTDUXbFeIMDh7c2tAvdQdttW351w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCH3pT6d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TmZlCLcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950B1606A338
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC62606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCH3pT6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E97221F00936;
-	Tue, 15 Dec 2026 13:43:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TmZlCLcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2EE31F00936;
+	Tue, 15 Dec 2026 13:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342191;
-	bh=/z88rJgk8ObIR/3SpT1zsSL0vSEA3MZYieNCKPHOR30=;
+	s=korg; t=1797342194;
+	bh=FixFIVXoOQhQ3HpKSUJPkPKbelb9Q/Lz5TFB3FyoPD4=;
 	h=Subject:To:Cc:From:Date;
-	b=YCH3pT6dwl5XiOcmp8XctxwWngl+rXM03xJtEEoh15BQcdfH0FCzv6o0gJAmWIKb0
-	 HLwSVSCya2SKiqn3rPmOoIZXKrIgVd0b7rL9U8V87Tnc9Zqe0pkDrOKXxqLbOJgwYS
-	 UC0WL6qDwBBmhnoROM9cEtqzVaAQGVL/FaykJ0to=
-Subject: FAILED: patch "[PATCH] scsi: target: core: Compare all six ISID bytes when" failed to apply to 6.1-stable tree
-To: ciro.iriarte+software@gmail.com,mkp@kernel.org
+	b=TmZlCLcLJHWNt9vbNLBuW1LWBxBG/7sOyCClRoz92z1bAuduls8EdeOWqSdUMWp7C
+	 tBSSpdWerHCgzKDXXlPp6iHtAqptEj8F9PJjvCgIZvejF1Zlnif7W6rPAgC7gMD6Gi
+	 BoLzheWYypR5oXHZgVntKI9RqYaDkGUrq5WErsgE=
+Subject: FAILED: patch "[PATCH] scsi: rpmb: core: Guard frame requests and teardown with" failed to apply to 6.12-stable tree
+To: stanleyjhu@google.com,alchark@flipper.net,mkp@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:36:01 +0100
-Message-ID: <2026121501-tannery-paragraph-d7e3@gregkh>
+Date: Tue, 15 Dec 2026 14:36:12 +0100
+Message-ID: <2026121512-earflap-presume-6bd7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x fb8fd1da808feef6af8686986fedcfe45c693dc8
+git cherry-pick -x e0696bf65006d888c713ff54269c7fd32bbe62a7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121501-tannery-paragraph-d7e3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121512-earflap-presume-6bd7@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,211 +79,134 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From fb8fd1da808feef6af8686986fedcfe45c693dc8 Mon Sep 17 00:00:00 2001
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Date: Mon, 9 Nov 2026 11:31:01 -0300
-Subject: [PATCH] scsi: target: core: Compare all six ISID bytes when
- identifying a nexus
+From e0696bf65006d888c713ff54269c7fd32bbe62a7 Mon Sep 17 00:00:00 2001
+From: Stanley Jhu <stanleyjhu@google.com>
+Date: Thu, 12 Nov 2026 08:41:10 +0800
+Subject: [PATCH] scsi: rpmb: core: Guard frame requests and teardown with
+ mutex
 
-lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
-iSCSI TransportIDs carry the same digits. __transport_register_session(),
-__core_scsi3_do_alloc_registration() and
-core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
-pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
-characters, i.e. the first four ISID bytes.
+rpmb_route_frames() invokes the provider callback without serialization,
+which causes two races:
 
-open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
-the last two bytes, so every session of one initiator gets the same binary
-ISID. target_scsi2_reservation_check() and
-target_scsi3_pr_reservation_check() then treat any session of the
-reservation holder's initiator as the holder:
+ 1. Concurrent callers on the same rpmb_dev interleave multi-frame
+    authenticated sequences on the region's single result register and
+    receive each other's responses without error.
 
- - after RESERVE(6) on one session, another session of the same
-   initiator can still write;
+ 2. rpmb_dev_unregister() calls device_del() and allows the parent provider
+    device to be freed while an in-flight rpmb_route_frames() call still
+    dereferences rdev->dev.parent, causing a use-after-free.
 
- - with a Write Exclusive persistent reservation, another session that
-   is not registered, or registered but not the holder, can still write.
+Serialize rpmb_route_frames() and rpmb_dev_unregister() with a mutex in
+struct rpmb_dev and clear descr.route_frames on unregistration so new
+requests fail with -ENODEV. Also update the stale kerneldoc note advising
+providers to unregister from their parent release callback, which cannot
+run while the child rpmb_dev still holds a parent reference.
 
-Reproduced with two open-iscsi sessions (ifaces default and if2) to a
-ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
-test sent from the second session completed with GOOD, under RESERVE(6) and
-under each persistent reservation type, whether or not that session was
-registered.
-
-Convert all six bytes. Text that is not exactly twelve hex digits keeps the
-old conversion of its first eight characters, now copied into a zeroed
-buffer so that a shorter string, such as an initiator_sid written to
-res_aptpl_metadata, is not read past its end.
-
-An all-zero ISID now converts to 0, which
-target_scsi2_reservation_reserve() took to mean "no ISID". Set
-DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
-Also update the TransportID parser comment that referred to the
-get_unaligned_be64() read.
-
-With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
-isid_mismatch for the holder initiator's other sessions, and
-core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
-DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
-initiator share, so it cannot tell them apart. A session that registered
-its own key would then get RESERVATION CONFLICT for writes under a
-Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
-RELEASE. Look up that session's own registration with
-core_scsi3_locate_pr_reg() instead.
-
-With this patch, TEST UNIT READY and WRITE(10) from the second session
-under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
-WRITE(10) from the second session conflicts whether or not it is
-registered, and READ(10) is allowed. Under the Registrants Only and All
-Registrants types, WRITE(10) from the second session conflicts until it
-registers, as does READ(10) under the Exclusive Access types; once
-registered it has access and can PREEMPT the holder.
-
-Initiators that relied on the old behaviour, reserving through one session
-and writing through another without registering it, will now see
-RESERVATION CONFLICT, as SPC requires.
-
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Fixes: 1e9046e3a154 ("rpmb: add Replay Protected Memory Block (RPMB) subsystem")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Tested-by: Alexey Charkov <alchark@flipper.net>
+Link: https://patch.msgid.link/20261112004112.3059801-2-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 
-diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
-index ad024009df56..ccfeba64518c 100644
---- a/drivers/target/target_core_fabric_lib.c
-+++ b/drivers/target/target_core_fabric_lib.c
-@@ -372,10 +372,11 @@ static bool iscsi_parse_pr_out_transport_id(
- 			return false;
- 		}
- 		/*
--		 * The registration code reads the ISID as a C string,
--		 * and its first 8 bytes with get_unaligned_be64(), so
--		 * require 8 bytes after the separator and a NUL inside
--		 * the rest of the descriptor.
-+		 * The registration code reads the ISID as a C string, so
-+		 * require a NUL inside the rest of the descriptor.  Keep the
-+		 * existing minimum of 8 bytes after the separator: a valid
-+		 * ISID is twelve hex digits, and target_isid_to_bin() falls
-+		 * back to the first eight characters of anything else.
- 		 */
- 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
- 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index ca1a2802aa22..0f2ff9d42150 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -19,6 +19,7 @@
- #include <linux/fcntl.h>
- #include <linux/fs.h>
- #include <linux/fs_struct.h>
-+#include <linux/hex.h>
- #include <scsi/scsi_proto.h>
- #include <linux/unaligned.h>
- 
-@@ -30,6 +31,28 @@
- #include "target_core_pr.h"
- #include "target_core_ua.h"
- 
-+/*
-+ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
-+ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
-+ * bytes: reading the first eight digits as a big-endian u64 keeps only the
-+ * first four ISID bytes, so two sessions of one initiator that differ only
-+ * in the qualifier, the usual case, would compare equal.  Text in any other
-+ * format keeps the old conversion of its first eight characters, without
-+ * reading past the end of a shorter string.
-+ */
-+u64 target_isid_to_bin(const char *isid)
-+{
-+	u8 bin[6];
-+	char raw[8] = {};
-+
-+	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
-+	    !hex2bin(bin, isid, sizeof(bin)))
-+		return get_unaligned_be48(bin);
-+
-+	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
-+	return get_unaligned_be64(raw);
-+}
-+
- /*
-  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
+diff --git a/drivers/misc/rpmb-core.c b/drivers/misc/rpmb-core.c
+index ecf14acf230a..0fda893dd74d 100644
+--- a/drivers/misc/rpmb-core.c
++++ b/drivers/misc/rpmb-core.c
+@@ -45,6 +45,8 @@ EXPORT_SYMBOL_GPL(rpmb_dev_put);
+  * @rsp:	rpmb response frames
+  * @rsp_len:	length of rpmb response frames in bytes
+  *
++ * Context: Might sleep.
++ *
+  * Returns: < 0 on failure
   */
-@@ -285,7 +308,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
+ int rpmb_route_frames(struct rpmb_dev *rdev, u8 *req,
+@@ -53,6 +55,10 @@ int rpmb_route_frames(struct rpmb_dev *rdev, u8 *req,
+ 	if (!req || !req_len || !rsp || !rsp_len)
+ 		return -EINVAL;
  
- 	dev->reservation_holder = sess;
- 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
--	if (sess->sess_bin_isid != 0) {
-+	/*
-+	 * An all-zero ISID converts to 0, so test whether the fabric has
-+	 * ISIDs rather than the value.
-+	 */
-+	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
- 		dev->dev_res_bin_isid = sess->sess_bin_isid;
- 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
- 	}
-@@ -323,7 +350,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
- 			 * RESERVATION CONFLICT on some CDBs */
- 
- 	if (isid_mismatch) {
--		registered_nexus = 0;
-+		struct t10_pr_registration *pr_reg;
++	guard(mutex)(&rdev->lock);
++	if (!rdev->descr.route_frames)
++		return -ENODEV;
 +
-+		/*
-+		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
-+		 * is shared by all of its sessions, so look for a registration
-+		 * made through this one.
-+		 */
-+		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-+		if (pr_reg) {
-+			registered_nexus = 1;
-+			core_scsi3_put_pr_reg(pr_reg);
-+		}
- 	} else {
- 		struct se_dev_entry *se_deve;
+ 	return rdev->descr.route_frames(rdev->dev.parent, req, req_len,
+ 					rsp, rsp_len);
+ }
+@@ -62,6 +68,7 @@ static void rpmb_dev_release(struct device *dev)
+ {
+ 	struct rpmb_dev *rdev = to_rpmb_dev(dev);
  
-@@ -674,7 +712,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	 * save it to the registration now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-@@ -866,7 +904,7 @@ int core_scsi3_alloc_aptpl_registration(
- 	 * SCSI Initiator Port, restore it now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
-index b793c99637ab..4debfe4be4d6 100644
---- a/drivers/target/target_core_pr.h
-+++ b/drivers/target/target_core_pr.h
-@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
- 					     struct se_node_acl *);
- extern void core_scsi3_free_all_registrations(struct se_device *);
- extern unsigned char *core_scsi3_pr_dump_type(int);
-+u64 target_isid_to_bin(const char *isid);
++	mutex_destroy(&rdev->lock);
+ 	ida_free(&rpmb_ida, rdev->id);
+ 	kfree(rdev->descr.dev_id);
+ 	kfree(rdev);
+@@ -123,8 +130,9 @@ EXPORT_SYMBOL_GPL(rpmb_interface_unregister);
+  * rpmb_dev_unregister() - unregister RPMB partition from the RPMB subsystem
+  * @rdev: the rpmb device to unregister
+  *
+- * This function should be called from the release function of the
+- * underlying device used when the RPMB device was registered.
++ * This function should be called from the remove or unbind callback of the
++ * underlying device used when the RPMB device was registered, never from
++ * a device release callback.
+  *
+  * Returns: < 0 on failure
+  */
+@@ -133,6 +141,12 @@ int rpmb_dev_unregister(struct rpmb_dev *rdev)
+ 	if (!rdev)
+ 		return -EINVAL;
  
- extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
- extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 927861c30afc..4629c9343bb6 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -419,7 +419,7 @@ void __transport_register_session(
- 			memset(&buf[0], 0, PR_REG_ISID_LEN);
- 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
- 					&buf[0], PR_REG_ISID_LEN);
--			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
-+			se_sess->sess_bin_isid = target_isid_to_bin(buf);
- 		}
++	scoped_guard(mutex, &rdev->lock) {
++		if (!rdev->descr.route_frames)
++			return 0;
++		rdev->descr.route_frames = NULL;
++	}
++
+ 	device_del(&rdev->dev);
  
- 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
+ 	rpmb_dev_put(rdev);
+@@ -164,6 +178,7 @@ struct rpmb_dev *rpmb_dev_register(struct device *dev,
+ 	rdev = kzalloc_obj(*rdev);
+ 	if (!rdev)
+ 		return ERR_PTR(-ENOMEM);
++	mutex_init(&rdev->lock);
+ 	rdev->descr = *descr;
+ 	rdev->descr.dev_id = kmemdup(descr->dev_id, descr->dev_id_len,
+ 				     GFP_KERNEL);
+@@ -194,6 +209,7 @@ struct rpmb_dev *rpmb_dev_register(struct device *dev,
+ err_free_dev_id:
+ 	kfree(rdev->descr.dev_id);
+ err_free_rdev:
++	mutex_destroy(&rdev->lock);
+ 	kfree(rdev);
+ 	return ERR_PTR(ret);
+ }
+diff --git a/include/linux/rpmb.h b/include/linux/rpmb.h
+index ed3f8e431eff..11a5d2646e38 100644
+--- a/include/linux/rpmb.h
++++ b/include/linux/rpmb.h
+@@ -7,6 +7,7 @@
+ #define __RPMB_H__
+ 
+ #include <linux/device.h>
++#include <linux/mutex.h>
+ #include <linux/types.h>
+ 
+ /**
+@@ -48,12 +49,14 @@ struct rpmb_descr {
+  * struct rpmb_dev - device which can support RPMB partition
+  *
+  * @dev              : device
++ * @lock             : serialises requests and protects them against teardown
+  * @id               : device_id
+  * @list_node        : linked list node
+  * @descr            : RPMB description
+  */
+ struct rpmb_dev {
+ 	struct device dev;
++	struct mutex lock;
+ 	int id;
+ 	struct list_head list_node;
+ 	struct rpmb_descr descr;
 
