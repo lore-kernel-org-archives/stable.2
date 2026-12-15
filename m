@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358960;
-	b=lWCU6oHfq4fpH1TWJNLUVNGLzIzkWW5Ol2PjpGe8+IKdSxwnmJp/CUvsNxZvyP/R5ez+
-	 C3J/Fy1P0EtiBuAQm0O/8kUx2dX345D43f8JlJ8S9M1qx75boUZ7eW7xkjxrwyNc0CnHK
-	 c0R51TvHykr/TbzzCrxH7t0E05skGbEHR91yNkyWRNLeJ2B2pstP2hkvHRLwwjCLYMAYT
-	 YZZRgKPb5W2YvcOtTSQPPiw3jS00WSWGyb8XxyniNpiQieweNl7bC4X9Uqm3M652rECSe
-	 4oh5eFkfBeBOV8t9Cr9/rEWYNvZyTdypSIg8qcu/LpShPVs4FUhAlEiMUTMA0DxAICg==
+	t=1797358974;
+	b=EhPrb3KXj+v6qdJv/jrd+5Mx2X+0qwg0NvleiyS9OeMiwAQkjYXHlYOcJvSYEhYOEPsv
+	 qKKE6Ld3B2kHJC5ifKlCAiMjgKRSSqNxufK/q/ghUVN2HuHoHzwGL9mLKxJYaArWfrOKL
+	 +XI8/N1oe02E9DJHW2lfqCE/MzZEw3d5Wa0ZHZQFt79g6wzf8+zD/68n8ajASKPRDH1DF
+	 X/u31QbjlzHIhORzNB7y+urEbkiTX+pE2CNsJMTBpOdHoTZNgHBFRaEkx2PIUxS2NWaV1
+	 B0KZ9XMuodizrNdkNAV3GomRvrSElfd/kuRywma0Y0CW5puHPyO/Atvrh7g9tnMsdzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=++pOdyNK6o6PkUXlKvUY+VLhTE+ReDdcyeHR5b213WM=;
-	b=lVlbMC53Y60jF1aTDPr5wVx2rAqqa2DOp+80ZQ6iAkyiN9VKjGFwpuwnoIK0qAmt2TtU
-	 i4OAbO6zMOW+kYUay23vHyodV/fHmNGR+lJwSNM5txJOfTpXEtwfYbXMDSuxdvRJ98Jos
-	 MaaaA4LUYzo/EF9YHcL4y5hQmtgj3bYxFIXcEQMmN131h31Mf65/b+JoT0xnbTA3L6YcX
-	 eu676+mD8MBFn7ODSGeDKUgzBR2ZhDxz6b2FNzt+mg5B0QQ758hfPPcTxu9YkomhCTUxh
-	 yF41Lik7qDFROlfQpanNBoBtaLlnHutaFftdb8HwXZgHauXgkYOexBfY9Y90PtTIRrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358974;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mtAYNXr9V5wnhUBr7NpIrTOsEu1HPPlnz68Buca8Bv4=;
+	b=BkhxUTfw4a0iEkHdsOvPq769rEL7rCWDQBOlV5PVzwuNXn0K+eUwagTQpwELF6IgmXP6
+	 KQ+MI8OKHUdei4S0rZL8dNfZI234BDF2Ew52kAX95AWw86rmpk1NmwL0yrE1PfiF6pK6o
+	 KiC6qKvz1vyh618aIutRiWhHQheO+pyOgedguYG05UNpD2pLZdB92PKEeVA0ydfWqdzPF
+	 17a5BnNuF6VZd5vuERMS+31T370pKTuOPBMMd7zYHw/CB06YYyTeD4ynGZ+Laj7XYBTRI
+	 lgMDDp8vfCCH3RRKaOF2/J3x7awaD+XS1vwEh9J0GsmeI8EjnEvEM4SKuEQqiJ+EdaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YmBZQ7xk;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POK5ir3+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEFF606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3DC606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=YmBZQ7xk
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-843b6f8e2c7so733146a34.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:22:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797358958; x=1797963758; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=++pOdyNK6o6PkUXlKvUY+VLhTE+ReDdcyeHR5b213WM=;
-        b=YmBZQ7xkPCSh6lxelWloQ1iwUGz+CVMrdNZ8XuZ7DYyfIabHU+s5YRNEjJoLvY+Qcp
-         jt/AAu1cvibODg6KRALX/DUFqt7HEqJEmueV2/xCnoHo9vxE0mbfNoZwObNhnkTgjIX0
-         ENxRQ8AruwogdozEmY/7WvaPGL1Xwdr42oXXpeCspfkSQ+fDlruAeJl2rgjzgB9GXkW6
-         PB0k9B8yXQhyOA5oBHFfKLdKHfjTjVW3D9+nGBBNoWyaIAmtsU9wwC527x/g54NHUpDo
-         NN0yNH9E49xLl2Zjd8ngTLmlruMpFLQJKUlV8i6G10nDamND61cCDIWI9+GsJLiGDNRV
-         UAYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358958; x=1797963758;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=++pOdyNK6o6PkUXlKvUY+VLhTE+ReDdcyeHR5b213WM=;
-        b=JIy3UnBsmwekYIBmm7HNgiLqXGfGtkzeDFkjPDsxKziH6nzWE9wf9BoqMZ89lerPFH
-         ZluY4XiO9ajICC+oBT1Ay8rRLaZg4dRMlam01PHyI4HpLZjJIsUB10+M3vwMsKH9nFT0
-         qdyjfZC1JEoJ49J0C7Ob7YrDz6qZuyJycIuUD2/0io2mBhlxE5/x2XLPwGczAynCm1l6
-         y/IMSzN296rTCr1d6rmFbK9IG+DvecGw7WoIfry9qjNqQSD7Q20iu4Z4jI4IvcSMe9y9
-         lIYmgLLMoezGnX7c+FTm3RUxukQfn8Rp/VhPLn43S+jj7GN/Vs4NheWK9krkdv4iwGcV
-         hsQw==
-X-Forwarded-Encrypted: i=1; AL+hErFkecnDLf+qDDvNGNieeNghr+DIBEOOeZEw9Cz2n4yU2y97O1AfOa3kT7h3vEhvEh2GlxGiBXQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNqZ4OF4J3ez3lrF4opqyD76ftIeit7WJLlgbFjGecbMPfIgRy
-	XayBrqDSzsnfrujN9C/Hcpfue2CDgM+YGIyc9fKnVU5IunLk6DpyMy29OREp6x8rpblETasjv4O
-	iccwx+sk=
-X-Gm-Gg: AZFdTZf02HjH1yZxMkZkxCWZ+IfbfTfnzwtWmQvgZ6VtVrZ9/yF/W4EbByw0pl/4so8
-	u5Nll9kRSqst75THQrr79hYDhkrFEHWhMAdJRvckPgMqMjsTWtJ96hzJZtGSXa8P0ZNmpWMFEro
-	Y5xxnlyfmvi14IvGQVu4Hxg4E6w+cCArBnBtv1qav6ERHgU4QfGxAOX3hFZcb73nUz0rbLpO1KA
-	aNXXbsNMh8Fl3/Xnwpkh7lG7of/6275aNVE89g64h4hfhZnmOlPg7cqy+ndZFAm262kpH2dwXRv
-	dM3+TMfzziK7rZMjzzoT9tmEhxsv+2XlWRCj0zGPXJw5PtUIzHBSNvCiY31oOkOkQwOgzlgnKYm
-	98+WKlUOG1A6Pkr738ZD+0lOdbQyuYs978i8fGZgUWBfTQc+IC45zjsWsaMzDIvFZFoTvD6q0EN
-	SU546pI6AZRj6zh8vRaYUQSQx9uxYhBnY/dpGvtvQ8UEMc7KbUj/YVBxylIF4eQz2EFr8hZRh7q
-	TojJITifyQ8er5o1ktaGpT33KbsJMCx5MzqhWV//4ZeZgA0jBth5mO8ViJzoj2aLjaVFvfWTVis
-	xECzoj4VnIbSYs+jtDXVeLY1WpM1DW2ZARkuCM0R113A6Qe/jPxtr5+WpN1lCQZN6Pwp0bgdQXD
-	CE+dajoAPuRc/UtVCykbmaahhPVsoKLodZVYPHOTs6ADpyBs=
-X-Received: by 2002:a05:6820:994:b0:71b:d03a:10c5 with SMTP id 006d021491bc7-71c623f5850mr10537289eaf.56.1797358958510;
-        Tue, 15 Dec 2026 10:22:38 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596200ed8sm2694094a34.24.2026.12.15.10.22.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:22:37 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261207063659.2460527-1-hang.zhengyang1010@gmail.com>
-References: <20261207063659.2460527-1-hang.zhengyang1010@gmail.com>
-Subject: Re: [PATCH] io_uring/net: cap a non-bundle multishot recv per
- invocation
-Message-Id: <179735895736.100950.10263337455274209007.b4-ty@b4>
-Date: Tue, 15 Dec 2026 11:22:37 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POK5ir3+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806511F00936;
+	Tue, 15 Dec 2026 18:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797358974;
+	bh=mtAYNXr9V5wnhUBr7NpIrTOsEu1HPPlnz68Buca8Bv4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=POK5ir3+/cEBA//Vu3BvOSpNE+7VHjRgWw3IQfGPaTWwFH5nRRCcufTtPvIZQ+zus
+	 PzJS+KWgL9UzjUlQV2HRpceq0MiSexRDKGem+7NB8qO8aabCeMU/hk3aiZMzgxkrRQ
+	 LSs8R7bbjHsUI+vOIBxc2RWaAGkQVj+ReLSHYo3Ns9pCkBLSsCnLOvW48kXTc2HgRc
+	 MN45j4Eki+ucP6bJZP9qGBdfd7PYwHjO5e5lfz5BS8Flu81cxp+6JX3f5xpL5+t8Jv
+	 +nKG/+HPbqUuprdgnMQ2JvFIqm4j4AnXrTwJJlPLJZGcxI9cq2nV4vr3NgdG8EDisp
+	 Wc5qz+6bVVicg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Masanori Suto <suto@geek-masa.com>,
+	London grad <londongrad@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
+Date: Tue, 15 Dec 2026 13:22:52 -0500
+Message-ID: <20261215182126.1332448-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121542-erased-chevy-9ff1@gregkh>
+References: <2026121542-erased-chevy-9ff1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,30 +60,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
+From: Masanori Suto <suto@geek-masa.com>
 
-On Mon, 07 Dec 2026 06:36:59 +0000, Hang Zhengyang wrote:
-> A non-zero sqe->len caps how much a multishot IORING_OP_RECV receives
-> per invocation, but only the bundle path sets IORING_RECV_MSHOT_CAP to
-> requeue the request once the cap is reached. Without bundles, the
-> request keeps retrying while the socket has data, up to
-> MULTISHOT_MAX_RETRY times. With sqe->len 1024, 4096-byte buffers and
-> four TCP sockets with data queued, each socket gets 33792 bytes in a
-> row before the next one gets any.
-> 
-> [...]
+[ Upstream commit 322021fca80d71464fc49df9d46227383fd55845 ]
 
-Applied, thanks!
+Commit 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback
+packet sizes") rejects a device at probe time when a capture packet of
+wMaxPacketSize bytes would carry more frames than fit into a playback
+packet.  It assumed that genuine hardware declares proportional packet
+sizes, but the UA-1000 does not:
 
-[1/1] io_uring/net: cap a non-bundle multishot recv per invocation
-      commit: 0e4a3a67f86447fe52836c36ed3f5917f81a1780
+  capture  EP 0x81: 12 ch x 4 bytes, wMaxPacketSize 720 -> 15 frames
+  playback EP 0x02: 10 ch x 4 bytes, wMaxPacketSize 560 -> 14 frames
 
-Best regards,
+so the UA-1000 now fails to probe with
+
+  playback packet size 560 too small for 15 capture frames
+
+In practice the device sends about rate/8000 frames per packet at high
+speed (6 at 48 kHz, 12 at 96 kHz), which always fits the playback
+packet.
+
+The out-of-bounds write has a single source: capture_urb_complete()
+stores the received frame count in rate_feedback[], and both
+start_usb_playback() and playback_work() take their packet sizes only
+from that FIFO.  Clamp the value there to what fits into one playback
+packet, so the playback URB buffer cannot be overrun whatever the
+descriptors say, and relax the probe check to require only that one
+packet at the nominal rate fits.
+
+Tested on a UA-1000 (0582:0044): the device probes again, and playback
+and capture both work.
+
+Fixes: 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback packet sizes")
+Cc: stable@vger.kernel.org
+Reported-by: London grad <londongrad@gmail.com>
+Closes: https://lore.kernel.org/all/CANd6Td+b6ituLFzkhvX09vricCY541fQapNOk3rTa=74zWA5LA@mail.gmail.com/
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222261
+Signed-off-by: Suto, Masanori <suto@geek-masa.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/010101a21bc150d7-627da1ea-4ebf-499d-9ae0-edf88db3e063-000000@us-west-2.amazonses.com
+[ sashal: Adjusted indentation in capture_urb_complete() to match the existing locking structure. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ sound/usb/misc/ua101.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
+index db9dd58b20322..2afef8d3eb33f 100644
+--- a/sound/usb/misc/ua101.c
++++ b/sound/usb/misc/ua101.c
+@@ -371,7 +371,7 @@ static void capture_urb_complete(struct urb *urb)
+ 	struct ua101 *ua = urb->context;
+ 	struct ua101_stream *stream = &ua->capture;
+ 	unsigned long flags;
+-	unsigned int frames, write_ptr;
++	unsigned int frames, max_frames, write_ptr;
+ 	bool do_period_elapsed;
+ 	int err;
+ 
+@@ -403,6 +403,21 @@ static void capture_urb_complete(struct urb *urb)
+ 			goto stream_stopped;
+ 		}
+ 
++		/*
++		 * The playback stream reuses this packet size, but its
++		 * URB buffers hold only playback.max_packet_bytes.  The
++		 * capture packet size comes from the device, so clamp it
++		 * to what fits into one playback packet.
++		 */
++		max_frames = ua->playback.max_packet_bytes /
++			     ua->playback.frame_bytes;
++		if (unlikely(frames > max_frames)) {
++			dev_warn_ratelimited(&ua->dev->dev,
++					     "capture packet of %u frames clamped\n",
++					     frames);
++			frames = max_frames;
++		}
++
+ 		/* append packet size to FIFO */
+ 		write_ptr = ua->rate_feedback_start;
+ 		add_with_wraparound(ua, &write_ptr, ua->rate_feedback_count);
+@@ -1046,12 +1061,17 @@ static int detect_usb_format(struct ua101 *ua)
+ 	ua->playback.usb_pipe = usb_sndisocpipe(ua->dev, usb_endpoint_num(epd));
+ 	ua->playback.max_packet_bytes = usb_endpoint_maxp(epd);
+ 
+-	if (ua->capture.max_packet_bytes / ua->capture.frame_bytes *
++	/*
++	 * capture_urb_complete() clamps the packet sizes passed to the playback
++	 * stream to playback.max_packet_bytes, so only the nominal rate must
++	 * fit here.  wMaxPacketSize of the capture endpoint may legitimately
++	 * be larger (e.g. UA-1000).
++	 */
++	if (DIV_ROUND_UP(ua->rate, ua->packets_per_second) *
+ 	    ua->playback.frame_bytes > ua->playback.max_packet_bytes) {
+ 		dev_err(&ua->dev->dev,
+-			"playback packet size %u too small for %u capture frames\n",
+-			ua->playback.max_packet_bytes,
+-			ua->capture.max_packet_bytes / ua->capture.frame_bytes);
++			"playback packet size %u too small for %u Hz\n",
++			ua->playback.max_packet_bytes, ua->rate);
+ 		return -ENXIO;
+ 	}
+ 	return 0;
 -- 
-Jens Axboe
-
-
+2.53.0
 
