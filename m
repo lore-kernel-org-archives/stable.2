@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377896;
-	b=rIrGuzUqgkV/eKyRs9oMiOcs4NObEqTyvi7xnigbG7QFiWyNceimfoAIcJo4Ui3dHy21
-	 BYrZ9jQWNMNXISHqArWS8AWd75l7lhLLtqxaOSqnVk/HCzV9JFlq5UO7FNbAA5OdDobk/
-	 CvBiEbVR0bqxGUqarA8KiSn5ELBptcyLiiZtwBpN4CPywkGVMmDbfdp2FgRPQFy7AcHew
-	 VHtnlryIcOJECNje1ssfvW5I5fv/LdEPcAY3uYwyF4c6GorVM9hMk7biJmBWctQLkT5mo
-	 6DiRbAd+/4/7DBU4G8TyP7V//R4EqjmleMMC6eAz8M2uUeLApJP9ecxhHeaG+tC+p2Q==
+	t=1797378017;
+	b=KUp58uiIV2exv8oBWdiSj6EwTPkod3A5sd3PZ9U5HQWoax9d0PJWmqVRcDLdnaERs3RK
+	 J0/ihhSa1e6HeVWEKiyrDBh/Zrr/mmJ3gWcyEQOyeNBnFlfTfFyea36nqKlZvh/MFSsrN
+	 l1WtcX4QGoWLkbDkKCqEl2/TpnAz5GOF+DR4btcT5cuuZRrvDcLzo99Y917wDTmv7x3NE
+	 bnI8sGN1QODAToE1ylwZvHVSZNAgGW9lWiIAUsgonIIBDQmI0r86HxbTZOKb4VMmesE6z
+	 nGjmCI+WQVs8MIKjN5G7M05VWSzYSxNFTx44ODFKbH8Aaoav1CdZ4UTU4USq+m8SKLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FMFJckev8vM/GTqPntoCR/9VluPcV6JHAzvas/UM7VI=;
-	b=R+SYAKiMAxELHqb/ETvNcxgyLfa/fPjAEkwlqJOc8nPhvYiTlctXclgzNnYNuowczIzU
-	 B/dRTfSunD89ADapsmvUVfnXTFsrupl/hBSa8bMj4OWQYyYRb26V1zgzojXkKvOU9Lu1M
-	 UdhdJ/ekgjHAOOGQzpI98+sYpwUlhLj+23lNNb6X0B5RNHrGltFPYJHR5bhc7mh0PIzpw
-	 HA1BtJVo5uqHMdVoRrjNQOlnUSy5mNn14V5C2oNVpSh6NjwEk75p3lVbE2d87iRDQ7FzL
-	 6W4MskGWLNRMuAC9QirMCy78pzV+PPYmXhGGArN6rlFuKmrhDJf4JpcxINF4qZgUCoA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iGJgg3liXZOwHW/dQ3MKl0MvU7m8m+g4x1tQZprN6qs=;
+	b=gggZLx4Opr2+ORS9fantcj6FEVOuG8xYLqK7w0ZspplmZzt71JCefeRZr8yVZ8tshHJM
+	 RYvvVXXxAzbS0Sx/sjoON7WXT72YF9TY7flRzgg/ouj6QaOZgX5dNBkbBfrF+/g/yPKXL
+	 Wfl+SBhuwNAZnAQ2aI/g/+O+jrcfGK+UZ090Ad710dz1xjEDtQVehyKrW4AakYa+D2Hp9
+	 /S/qto3o5b2BBE1HztWVeZ2hBFWAgUlnfpCsMGHSqBgJKwr/4S+MEONB2C6cnGXm7PM0L
+	 DoEWzT6LRt6DJytGJSmChFZi6iM7Qgh4HtrjSkqiF1LcqB6/oWcp5gcxt3NwbZpsbqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgbNXwOz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+KEqpyR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E52D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618CE606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgbNXwOz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230CC1F00936;
-	Tue, 15 Dec 2026 23:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+KEqpyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33B01F01565;
+	Tue, 15 Dec 2026 23:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377895;
-	bh=FMFJckev8vM/GTqPntoCR/9VluPcV6JHAzvas/UM7VI=;
+	s=k20260515; t=1797378017;
+	bh=iGJgg3liXZOwHW/dQ3MKl0MvU7m8m+g4x1tQZprN6qs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JgbNXwOza9EqhG32Hw8dyNe/fB8YL4RY7eaj04zzh9lmwwqp7/kjTC3oAG/RLkUFK
-	 hWzjSeq08+EdEUrEsSzFqu7VUh9HJzQxF06hxJ9RZ0HdzAODLEw+l80BJP71Z9OmPG
-	 W5wDZXOFogvrUE99B/lmUXLBtdJeIXWPIfZ7DV3VmvdpCBGINAHh+6SOz0B4pUnpgD
-	 qJyvnuJhRLhc/6M30ZBgbBjDmfeAX/wggDyXZn3nrDq7uj+1m1U+MB6Arr7O8zGfgy
-	 rSQi7i0C4o24icoQgiVKJcbg1C5NG2cxZM4nKH6dd5OJUkLGlohb4FxjefeedlHFzm
-	 XIAB+qz7J4/eQ==
+	b=K+KEqpyRuOtm4NF5Eo5x7PXtl7A7krq8nYU8BqU2JV8e194VuYMOR6DToYgy/SpQv
+	 dBsxsRuJz2Pf21CWo2VpwBVi0lH+ukFebJgxXTYgNRNcLq8viMgemBC4Gvl6mzkDaG
+	 3miDpcCBsjJ8xq7NiUDJdWqGv8iVEy+HXsrmv1Cu0dwKOL68/+v2ZwVXFf7TUJZv3S
+	 I9YbVGh5EZpdcyEHCw53oK5x/ygupkBUMxFHBvELNl9sCN8MkEgImoRwQY06M+urfB
+	 CA5anQOybRnQAD5k+MoTllu7mypZURZeTvn0EWWKcfwyMpV9UBBZ/XkjaRt5NOIGBD
+	 lJdQt7qNHhV/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	"Li, Chong(Alan)" <Chong.Li@amd.com>,
-	chong li <chongli2@amd.com>,
+Cc: Hongyan Xu <getshell@seu.edu.cn>,
+	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
-Date: Tue, 15 Dec 2026 18:38:13 -0500
-Message-ID: <20261215233534.260894-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] drm/amdkfd: fix use-after-free in create_process() error path
+Date: Tue, 15 Dec 2026 18:40:14 -0500
+Message-ID: <20261215233853.301789-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121556-mashed-recant-565d@gregkh>
-References: <2026121556-mashed-recant-565d@gregkh>
+In-Reply-To: <2026121545-nugget-distance-bc72@gregkh>
+References: <2026121545-nugget-distance-bc72@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,437 +60,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian König <christian.koenig@amd.com>
+From: Hongyan Xu <getshell@seu.edu.cn>
 
-[ Upstream commit 512bf5c2e57d4b4a139fdc3ab055e069630ac897 ]
+[ Upstream commit 389ce3e5088d5156921fba809f759dc778d834b4 ]
 
-The vm->tlb_seq handling for per VMID based TLB invalidation was always
-rather fragile and relied on grabbing the dma_fence spinlock to make sure
-that callbacks executed in the right order. Otherwise it could happen that
-different callbacks raced with each other (e.g. callback 1 starting
-worker while callback 2 incremented the sequence which is read by
-worker).
+create_process() publishes the process in kfd_processes_table before its
+last failing call (alloc_notifier() must find it there), and its error path
+frees it with a bare kfree(), ignoring the refcount.  find_process() takes
+its reference inside the sRCU critical section but callers use the process
+after leaving it, so synchronize_srcu() misses them, and the error path
+cannot unref once either: it holds two (kref_init() and the one keeping
+free_notifier() from starting kfd_process_wq_release()).
 
-Alan now pointed out that even this doesn't work correctly because
-different PTDE/PTE updates might use different locks and their signaling
-is not necessarily in the same order and on the same GPU.
+Release the process as soon as it is visible: take the lead thread
+reference right after lead_thread is assigned, run ida_init() before
+mmu_notifier_get(), so the release work is safe on a half-built object.
+The published error paths unlink with hash_del_rcu(), synchronize_srcu()
+and drop both references, so the last one runs kfd_process_wq_release().
+Both labels hold exactly two references, so nothing is freed early and no
+path falls into the unwind the unpublished labels keep, now with
+put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
+pqm_init()'s 128 byte queue slot bitmap leaked per failure.
 
-Ditch the whole approach and drop the callback, instead use a
-dma_fence_chain to track all PDE/PTE updates and just iterate over them
-to get the last completed one when asked. Also make sure that PDE updates
-use the same path as PTE updates for consistency.
-
-This not only fixes rare GPU page faults in the kernel queues but also
-potentially issues with the user queues should a PDE update make a TLB
-invalidation necessary.
-
-v2: also handle the case where the chain head is already signaled as
-    pointed out by Alan.
-v3: keep stub fence and add NULL pointer check for CPU update
-v4: fix memory leak in amdgpu_vm_update_pdes and improve GC.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6077
-Signed-off-by: Christian König <christian.koenig@amd.com>
-Reported-by: Li, Chong(Alan) <Chong.Li@amd.com>
-Reviewed-by: chong li <chongli2@amd.com>
+Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)
+(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
 Cc: stable@vger.kernel.org
-[ sashal: Used existing eviction lock helpers with an explicit vm->evicting check in place of the missing critical section helpers. ]
+[ sashal: adapted create_process() cleanup to the single notifier error path without an explicit pqm_uninit() call ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        | 180 ++++++++++--------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  32 +---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c    |   6 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c   |   3 -
- .../gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c  |   2 +-
- 5 files changed, 104 insertions(+), 119 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 29 ++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 91943dcc811ad..ce3fe16d4224d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -27,6 +27,7 @@
-  */
- 
- #include <linux/dma-fence-array.h>
-+#include <linux/dma-fence-chain.h>
- #include <linux/interval_tree_generic.h>
- #include <linux/idr.h>
- #include <linux/dma-buf.h>
-@@ -112,21 +113,6 @@ struct amdgpu_prt_cb {
- 	struct dma_fence_cb cb;
- };
- 
--/**
-- * struct amdgpu_vm_tlb_seq_struct - Helper to increment the TLB flush sequence
-- */
--struct amdgpu_vm_tlb_seq_struct {
--	/**
--	 * @vm: pointer to the amdgpu_vm structure to set the fence sequence on
--	 */
--	struct amdgpu_vm *vm;
--
--	/**
--	 * @cb: callback
--	 */
--	struct dma_fence_cb cb;
--};
--
- /**
-  * amdgpu_vm_assert_locked - check if VM is correctly locked
-  * @vm: the VM which schould be tested
-@@ -996,6 +982,74 @@ uint64_t amdgpu_vm_map_gart(const dma_addr_t *pages_addr, uint64_t addr)
- 	return result;
- }
- 
-+/**
-+ * amdgpu_vm_tlb_seq - return tlb flush sequence number
-+ * @vm: the amdgpu_vm structure to query
-+ *
-+ * Returns the tlb flush sequence number which indicates that the VM TLBs needs
-+ * to be invalidated whenever the sequence number change.
-+ */
-+uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
-+{
-+	struct dma_fence *fence;
-+	u64 tlb_seq = 0;
-+
-+	rcu_read_lock();
-+	fence = dma_fence_get_rcu_safe(&vm->last_seq_flush);
-+	rcu_read_unlock();
-+
-+	if (dma_fence_is_signaled(dma_fence_chain_contained(fence))) {
-+		tlb_seq = fence->seqno;
-+		dma_fence_put(fence);
-+	} else {
-+		do {
-+			tlb_seq = to_dma_fence_chain(fence)->prev_seqno;
-+			fence = dma_fence_chain_walk(fence);
-+		} while (fence);
-+	}
-+	return tlb_seq;
-+}
-+
-+/**
-+ * amdgpu_vm_tlb_flush - prepare TLB flush
-+ *
-+ * @params: parameters for update
-+ * @chain: dma_fence_chain for the signaling callback
-+ * @fence: input fence to sync TLB flush with
-+ *
-+ * Increments the tlb sequence to make sure that future CS execute a VM flush.
-+ */
-+static void
-+amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
-+		    struct dma_fence_chain *chain,
-+		    struct dma_fence *fence)
-+{
-+	struct amdgpu_vm *vm = params->vm;
-+	struct dma_fence *prev;
-+
-+	++vm->tlb_seq;
-+	prev = rcu_dereference_protected(vm->last_seq_flush,
-+					 lockdep_is_held(&vm->eviction_lock));
-+	dma_fence_chain_init(chain, prev, dma_fence_get(fence), vm->tlb_seq);
-+	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
-+
-+	/* Unlink chain nodes which have already signaled and drop initial ref */
-+	dma_fence_put(dma_fence_chain_walk(&chain->base));
-+
-+	/* Prepare a TLB flush fence to be attached to PTs */
-+	/* The check for need_tlb_fence should be dropped once we
-+	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index db0689c23e6ad..8659534a092b2 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -1447,6 +1447,11 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	mutex_init(&process->mutex);
+ 	process->mm = thread->mm;
+ 	process->lead_thread = thread->group_leader;
++	/*
++	 * Take the reference on the lead thread before the process can be
++	 * released through kfd_process_wq_release(), which drops it again.
 +	 */
-+	if (!params->unlocked && vm->need_tlb_fence) {
-+		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
-+					   &vm->last_tlb_inv);
++	get_task_struct(process->lead_thread);
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 	INIT_DELAYED_WORK(&process->eviction_work, evict_process_worker);
+@@ -1501,13 +1506,32 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	BUG_ON(mn != &process->mmu_notifier);
+ 
+ 	kfd_unref_process(process);
+-	get_task_struct(process->lead_thread);
+ 
+ 	return process;
+ 
+ err_register_notifier:
++	/*
++	 * The process is already in kfd_processes_table, so find_process()
++	 * may have handed it out with a reference taken on it.  Unlink it
++	 * and wait for the readers that are still walking the table before
++	 * dropping the references held here: afterwards no new reference
++	 * can be taken and the ones already taken keep the process alive.
++	 * The memory is then freed by kfd_process_wq_release() when the
++	 * last reference is dropped.
++	 */
+ 	hash_del_rcu(&process->kfd_processes);
+-	svm_range_list_fini(process);
++	synchronize_srcu(&kfd_processes_srcu);
 +
-+		/* Makes sure no PD/PT is freed before the flush */
-+		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
-+				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
-+	}
-+}
++	/*
++	 * Drop the reference that keeps a failing free_notifier() from
++	 * starting kfd_process_wq_release() and the one taken by
++	 * kref_init().
++	 */
++	kfd_unref_process(process);
++	kfd_unref_process(process);
 +
- /**
-  * amdgpu_vm_update_pdes - make sure that all directories are valid
-  *
-@@ -1013,6 +1067,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
- {
- 	struct amdgpu_vm_update_params params;
- 	struct amdgpu_vm_bo_base *entry, *tmp;
-+	struct dma_fence_chain *chain;
- 	bool flush_tlb_needed = false;
- 	int r, idx;
- 
-@@ -1024,11 +1079,23 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
- 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
- 		return -ENODEV;
- 
-+	chain = dma_fence_chain_alloc();
-+	if (!chain) {
-+		r = -ENOMEM;
-+		goto error_dev_exit;
-+	}
++	return ERR_PTR(err);
 +
- 	memset(&params, 0, sizeof(params));
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
- 
-+	amdgpu_vm_eviction_lock(vm);
-+	if (vm->evicting) {
-+		r = -EBUSY;
-+		goto error;
-+	}
-+
- 	r = vm->update_funcs->prepare(&params, NULL,
- 				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
- 	if (r)
-@@ -1047,74 +1114,24 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
- 	if (r)
- 		goto error;
- 
--	if (flush_tlb_needed)
--		atomic64_inc(&vm->tlb_seq);
-+	if (flush_tlb_needed) {
-+		amdgpu_vm_tlb_flush(&params, chain, vm->last_update);
-+		chain = NULL;
-+	}
- 
- 	list_for_each_entry_safe(entry, tmp, &vm->kernel.needs_update,
- 				 vm_status)
- 		amdgpu_vm_bo_idle(entry);
- 
- error:
-+	dma_fence_chain_free(chain);
-+	amdgpu_vm_eviction_unlock(vm);
-+
-+error_dev_exit:
- 	drm_dev_exit(idx);
- 	return r;
- }
- 
--/**
-- * amdgpu_vm_tlb_seq_cb - make sure to increment tlb sequence
-- * @fence: unused
-- * @cb: the callback structure
-- *
-- * Increments the tlb sequence to make sure that future CS execute a VM flush.
-- */
--static void amdgpu_vm_tlb_seq_cb(struct dma_fence *fence,
--				 struct dma_fence_cb *cb)
--{
--	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
--
--	tlb_cb = container_of(cb, typeof(*tlb_cb), cb);
--	atomic64_inc(&tlb_cb->vm->tlb_seq);
--	kfree(tlb_cb);
--}
--
--/**
-- * amdgpu_vm_tlb_flush - prepare TLB flush
-- *
-- * @params: parameters for update
-- * @fence: input fence to sync TLB flush with
-- * @tlb_cb: the callback structure
-- *
-- * Increments the tlb sequence to make sure that future CS execute a VM flush.
-- */
--static void
--amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
--		    struct dma_fence *fence,
--		    struct amdgpu_vm_tlb_seq_struct *tlb_cb)
--{
--	struct amdgpu_vm *vm = params->vm;
--
--	tlb_cb->vm = vm;
--	if (fence && !dma_fence_add_callback(fence, &tlb_cb->cb,
--					     amdgpu_vm_tlb_seq_cb)) {
--		dma_fence_put(vm->last_seq_flush);
--		vm->last_seq_flush = dma_fence_get(fence);
--	} else {
--		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
--	}
--
--	/* Prepare a TLB flush fence to be attached to PTs */
--	/* The check for need_tlb_fence should be dropped once we
--	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
--	 */
--	if (!params->unlocked && vm->need_tlb_fence) {
--		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
--					   &vm->last_tlb_inv);
--
--		/* Makes sure no PD/PT is freed before the flush */
--		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
--				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
--	}
--}
--
- /**
-  * amdgpu_vm_update_range - update a range in the vm page table
-  *
-@@ -1147,16 +1164,16 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 			   struct ttm_resource *res, dma_addr_t *pages_addr,
- 			   struct dma_fence **fence)
- {
--	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
- 	struct amdgpu_vm_update_params params;
- 	struct amdgpu_res_cursor cursor;
-+	struct dma_fence_chain *chain;
- 	int r, idx;
- 
- 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
- 		return -ENODEV;
- 
--	tlb_cb = kmalloc_obj(*tlb_cb);
--	if (!tlb_cb) {
-+	chain = dma_fence_chain_alloc();
-+	if (!chain) {
- 		drm_dev_exit(idx);
- 		return -ENOMEM;
- 	}
-@@ -1260,14 +1277,14 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 		goto error_free;
- 
- 	if (params.needs_flush) {
--		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
--		tlb_cb = NULL;
-+		amdgpu_vm_tlb_flush(&params, chain, *fence);
-+		chain = NULL;
- 	}
- 
- 	amdgpu_vm_pt_free_list(adev, &params);
- 
- error_free:
--	kfree(tlb_cb);
-+	dma_fence_chain_free(chain);
- 	amdgpu_vm_eviction_unlock(vm);
- 	drm_dev_exit(idx);
- 	return r;
-@@ -2789,7 +2806,6 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
- 	struct amdgpu_bo_va_mapping *mapping, *tmp;
- 	bool prt_fini_needed = !!adev->gmc.gmc_funcs->set_prt;
- 	struct amdgpu_bo *root;
--	unsigned long flags;
- 	int i;
- 
- 	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
-@@ -2798,10 +2814,6 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
- 	amdgpu_bo_reserve(root, true);
- 	dma_fence_wait(vm->last_unlocked, false);
- 	dma_fence_put(vm->last_unlocked);
--	dma_fence_wait(vm->last_seq_flush, false);
--	/* Make sure that all fence callbacks have completed */
--	dma_fence_lock_irqsave(vm->last_seq_flush, flags);
--	dma_fence_unlock_irqrestore(vm->last_seq_flush, flags);
- 	dma_fence_put(vm->last_seq_flush);
- 	dma_fence_put(vm->last_tlb_inv);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-index 7e60c77792a50..7fbd4b2aee841 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-@@ -402,8 +402,8 @@ struct amdgpu_vm {
- 	struct drm_sched_entity	delayed;
- 
- 	/* Last TLB seq/fence */
--	atomic64_t		tlb_seq;
--	struct dma_fence	*last_seq_flush;
-+	u64			tlb_seq;
-+	struct dma_fence __rcu	*last_seq_flush;
- 	atomic64_t		kfd_last_flushed_seq;
- 	uint64_t		tlb_fence_context;
- 	struct dma_fence	*last_tlb_inv;
-@@ -625,33 +625,6 @@ int amdgpu_vm_pt_map_tables(struct amdgpu_device *adev, struct amdgpu_vm *vm);
- 
- bool amdgpu_vm_is_bo_always_valid(struct amdgpu_vm *vm, struct amdgpu_bo *bo);
- 
--/**
-- * amdgpu_vm_tlb_seq - return tlb flush sequence number
-- * @vm: the amdgpu_vm structure to query
-- *
-- * Returns the tlb flush sequence number which indicates that the VM TLBs needs
-- * to be invalidated whenever the sequence number change.
-- */
--static inline uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
--{
--	unsigned long flags;
--	spinlock_t *lock;
--
--	/*
--	 * Workaround to stop racing between the fence signaling and handling
--	 * the cb. The lock is static after initially setting it up, just make
--	 * sure that the dma_fence structure isn't freed up.
--	 */
--	rcu_read_lock();
--	lock = dma_fence_spinlock(vm->last_seq_flush);
--	rcu_read_unlock();
--
--	spin_lock_irqsave(lock, flags);
--	spin_unlock_irqrestore(lock, flags);
--
--	return atomic64_read(&vm->tlb_seq);
--}
--
- /*
-  * vm eviction_lock can be taken in MMU notifiers. Make sure no reclaim-FS
-  * happens while holding this lock anywhere to prevent deadlocks when
-@@ -683,6 +656,7 @@ void amdgpu_vm_update_fault_cache(struct amdgpu_device *adev,
- 				  uint64_t addr,
- 				  uint32_t status,
- 				  unsigned int vmhub);
-+uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm);
- void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
- 				struct amdgpu_vm *vm,
- 				struct dma_fence *dep,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-index b31ff6f56f0d6..aa954a9df092e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-@@ -121,8 +121,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
- {
- 	struct amdgpu_device *adev = p->adev;
- 
--	if (p->needs_flush)
--		atomic64_inc(&p->vm->tlb_seq);
-+	if (fence) {
-+		dma_fence_put(*fence);
-+		*fence = dma_fence_get_stub();
-+	}
- 
- 	mb();
- 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-index 652266e937664..77fb12477a87b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-@@ -116,9 +116,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
- 	WARN_ON(ib->length_dw == 0);
- 	amdgpu_ring_pad_ib(ring, ib);
- 
--	if (p->needs_flush)
--		atomic64_inc(&p->vm->tlb_seq);
--
- 	WARN_ON(ib->length_dw > p->num_dw_left);
- 	f = amdgpu_job_submit(p->job);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
-index f2f143a6bd921..98824e10fd496 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
-@@ -112,7 +112,7 @@ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
- 	spin_lock_init(&f->lock);
- 
- 	dma_fence_init64(&f->base, &amdgpu_tlb_fence_ops, &f->lock,
--			 vm->tlb_fence_context, atomic64_read(&vm->tlb_seq));
-+			 vm->tlb_fence_context, vm->tlb_seq);
- 
- 	/* TODO: We probably need a separate wq here */
- 	dma_fence_get(&f->base);
+ err_init_svm_range_list:
+ 	kfd_process_free_outstanding_kfd_bos(process);
+ 	kfd_process_destroy_pdds(process);
+@@ -1519,6 +1543,7 @@ static struct kfd_process *create_process(const struct task_struct *thread)
+ 	kfd_event_free_process(process);
+ err_event_init:
+ 	mutex_destroy(&process->mutex);
++	put_task_struct(process->lead_thread);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 -- 
 2.53.0
 
