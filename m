@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339511;
-	b=OAaCFfhoKFM1PSvlLxX72dWaZuJwiX3BNR6cZc05Yv5AoMr0cKEzx6z/3Qd1fDtrd6uW
-	 HjUEeQQ+W48PqRp8pw2PlGy3gTdfqpzGD/yZFmqMmja92QdTXEYx5NkKqrlTIFrzaPPZg
-	 8zLgTbwoKo+eXg2PvFY0sNxykF2d2SpfoFWZdMo7I0BWqxj/dhGFvAQKCdwxAQh9F/JKI
-	 ioQgMAp0VobO8yreJ5G06LwrDlxFp0ALqzdASayCXTz2YrAR4Plo2FNBOCE+rI1ihDXGC
-	 XHheGYnb1Wn33XttSTkOtNJXtEajRKndq+MQ6MdJ/nnPsHN22+SIHh2GfpYFEMECjgg==
+	t=1797339514;
+	b=WrS9z8r898jml+vTZcJLDCJMj2d3CB2FAxcf2/RMofIDrPCN0Kn7PdK3/zA/pJ6tdX1/
+	 q+jQTZgAsYmEDOrUFNxriOCjn0lZl+VkRBv9lNYxSU8wY/mMxxClbKxFnYhdN6i54gyKh
+	 4BdTMexTuzhhRPTv3/yVI1hKSDhK/IenNmWgzg5AfTq0BtPtV0M/l0NDVz3IeaZOFQB1S
+	 JS+V4G20+3uK3LEw80xwciqrl/BNZst+AVc8rLO4ZpljCZNtJ2OUx2sAWjnt7582i4BI5
+	 BiS0vQtneEpf9caK3SJ6PJr945sigzrhlp/xLqzhk+2XiOts/DGD6LfBjyKY/eTvwSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339514;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B2Ul4Tq3W7d6utccyzDFFPJKmcaa1D17CWY93dMEGnc=;
-	b=WSu98dldKzmSpswyaSx7ILhRMp1Z691Tab0PRsWnNY5C/xfiU3llnhpmh05RcSK6Si6M
-	 75YUj40ltvy66j92mxPV/NHpcYv9oAIoFWVx+OQwfO/UWaHmsB4M2Knlyjt4YurZis/B6
-	 fGBA3ju9Htq+FvixrjE4my7exgT5UvMHD3+WCz5k07ZmPtTRhaKtCas4lbe6VANhXSQ1Y
-	 GXBTsjIVbX/vVM+HgKtykbyYeRuot+rbLGIJwISTX89j3aigIlULoJbf3XcYa6QcyP/+E
-	 3iioNhjs7rcGYW3wgBNXMyi+I7ScJuTW7JonINx26xSbpUSMIshW2gxK/QqWv6WJhCQ==
+	bh=cg/WvFrcMliwG9nrxDrJIVBNhk0nLhrKFjcX2ZbMrjs=;
+	b=BKT10zJoF7GxIYr/t+/F+Vq50cMZ3DXzZrYLBLdMPBOkqaz7ZnmbxfwknMORQ/3c94h0
+	 nAU+Blo5GDxgEb0OHYzKMNOfPRwPXQd2pBlt7p8q2y0V+6ihas15hCEV4GAlx1UK7LON9
+	 Ec/UqE1s7SCNwD8tguWcWy9YDK+m2W293tusWfPtIvSNAWqH7Oj/AEBicwGPzvWWwu62w
+	 kVvT5JgqSurOAxt8tw6ojhy6byKDQQ+CmLzHac9ZUgtTWRnb9B5JTFXOqhCU5Y831VmJ4
+	 3i3xEUov704BwSxEkObGMHIc/oQMbCeLb/815Ks3KGdQ9mdjjKdWFLVOqGCSUb11IdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=syaY5zki;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ggNWvh0a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E284B606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE55606A324
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=syaY5zki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEBD1F00936;
-	Tue, 15 Dec 2026 12:58:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ggNWvh0a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB21F00936;
+	Tue, 15 Dec 2026 12:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339510;
-	bh=B2Ul4Tq3W7d6utccyzDFFPJKmcaa1D17CWY93dMEGnc=;
+	s=korg; t=1797339513;
+	bh=cg/WvFrcMliwG9nrxDrJIVBNhk0nLhrKFjcX2ZbMrjs=;
 	h=Subject:To:Cc:From:Date;
-	b=syaY5zkiKNAyWSauOCz4St+3d+hAd6zq6p7U9bjqunaBUsNFyL7FZAE4JcuPK3QXs
-	 UUJAuRyi72wQVJLnxXDgg8MKXWmDV6GErIupsNJhMUYfQ2sWt38LKLxPHWXNSmSbOl
-	 tB0IPrgCdm5V7AD3BrOqEAWHV78DHBpF8aVfV3/Y=
-Subject: FAILED: patch "[PATCH] ext4: track zeroed out blocks of unwritten extents for fast" failed to apply to 6.12-stable tree
+	b=ggNWvh0aeSwZRodQHCKVkvhc6z/cjvULePvkUqOO7BQlLjbTBpjrxO/TYb1G+D7F8
+	 4clEw/uTDqF4rr4cH0q1uhfI4ZpcJapW0GRFxhXp2qESrncWJLgIuXBzRX1FoMc0Yb
+	 f401lu0COsThxZqBfNa/cTmAmjjNt95wjEeDgBpM=
+Subject: FAILED: patch "[PATCH] ext4: track zeroed out blocks of unwritten extents for fast" failed to apply to 6.1-stable tree
 To: daejun7.park@samsung.com,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:40:17 +0100
-Message-ID: <2026121517-storeroom-identify-312a@gregkh>
+Date: Tue, 15 Dec 2026 13:40:18 +0100
+Message-ID: <2026121518-overshot-control-f570@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x cd169c27f0ab7fb274c2ebedf23b0e56d66e4fa0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-storeroom-identify-312a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121518-overshot-control-f570@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
