@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317322;
-	b=YTuTN2dv/0bW0Y0bf4vu/cByLCEri8HOC9NhmJFd9oT+CEMmQ9v2JObPKdLPbu30nHtv
-	 l5UqKFfxiXXLYSWSZK4UAE+Y9NTDLHv5yoJ1zOVUXR0BST/aJaeuYhAyZR7ce9VmBEO85
-	 +KXUM+THz333wWJ2r/u+XTjMmonuyYQkNAMMlWWGd2Y7jmd6Hf6BRj209ytraD0RnKjiI
-	 4rMBY7ufKrW6LBEHoqOvTnwBI4QFc0QhW6ZF+oS1CQavBZMv/805ggzonawrpu5bvzw9B
-	 UOSyPm+qELuJsDH9bY/N3ciLOkZkCRkntfOzS9vswiZywveBJTOQmm+/Y4YlPpddGSQ==
+	t=1797317824;
+	b=2Evnc+as2o3Q0GU3rdZQEw/oguaCR/9bSmHtZu7D1s46B1uMb/ljF4hAZQ4ZbwLActKM
+	 CpM+91a8rokv6grWURiholL5OYV16JwSAhkFm6HuakoNG/ktZ6tKFSF0asZaGXHcMH99J
+	 izpdaNd5WaanbNJKe5o4BGO+08HEdpgCm3kLg0YbcU0C3tQVR530ER6DMofJrHd6YDpAU
+	 C32l3lirWQ98HEsVvChTiMPPFS5k2x0IPqvQjaWesSMyVxgQzz357YtM8288J99ylWz+y
+	 7H1qVCrip2ePUVwhJZPwG/+PHxAEKHz7at6B1bxDUP3MKEYzHsWihcG48/HDcAlydtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317322;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:
-	 X-Original-From:To:Cc:Message-Id:X-Mailer:Content-Type:
-	 X-Lms-Return-Path:From:Subject:Mime-Version:Date;
-	bh=69zOrA+OlFr4nLbxAxlFuOYpjWLtcrDsdfgxji0jM3I=;
-	b=0MDX7RBB07OS9H6xH8paU2Zn0yn0cvyxJY97JNOe9Ky4vsWoQCEOnQia/HSC5/zDlB0k
-	 3n+cCCUY2eID5iW3HTKiiZp87Xp9E7eVeRmBkHfdulkjnFer8uqxDAYccacWVEK7vZFdO
-	 cKex9SEsZe59AwmHs2DBycjxZXw4iVxynfr7+tvXYwh8tem0nMiG7aXuwGbQFnR8prENq
-	 2PazQAWdxs7MzMbSYkOz2No9xdKbJkXbWW2m041Sbhx/4Ax1gQNkqNnpcnSVdzKQ5Qc15
-	 Hha8m67YBgwtMZOs9G5hHz3P4nI5TQKkED8QquwQy/OHwlemjHJw4zv8egSLW2aIHdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317824;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dhv4mj5yjWWbwHcAehDUD5dmhgne9aT3CDPJX1fwOX0=;
+	b=avoHZq6B1rVROPK17Nj2G2MIFitTCqMSTqJKeqbXGM4zhDiyX/blEPN/4LqT9/mDJLnw
+	 6BSm/LMfRCzU9eVkBmWNrwMSdoyNDfhJZJvIoUB4TjifkzG1UV/Vk5KJ4U9L0oeS16N2Y
+	 gaF6Y4WfOLZ+tuBJeikBweijwP9PVfDw4KaU11d8nGfoAn2tyHRLfUJIRzAWzPP/xrpzA
+	 HE20NIyFbgfsygP8ifmIutMhjfBZ167ZqV60yvPLfhDX6Iz1DYKyRkNz6FcbXpyEmfrNz
+	 h7/he6FMLELKHMKua6rNTCbCr+3dgyW4FwGaXWD1WJ3+CsD/eSjhJ1WfzzbZECVoEvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=E9uY4gZU;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68822606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68822606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MEpnqWwp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CBD4606A31D;
+	Tue, 15 Dec 2026 06:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBD4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=E9uY4gZU
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797317315; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=69zOrA+OlFr4nLbxAxlFuOYpjWLtcrDsdfgxji0jM3I=;
- b=E9uY4gZUF5B0O+kyF0dDFCC6gD3lb2DiwT5+0l81pjk2Rb2PoT2I5fiJux/7pFpjc/w2kp
- l0PYFVeFMfu46sXQEzqYyeqPFBF8JOYks70/mwizmMGsvFBbl/DXhOHfPr/JfALE4P8ATF
- Y5Tr04SUpc2lem78E5nrckxMlqON+zgTGmgjpw2k1Gn3MNWy3NY6bbFROhZDCZRdBuc2Iv
- vt3iFmENodjaE9cVOpL6Bvhy5rVixLpq6dCRg0hvgQveq375m2MNFdsg5ITBrtFvxm9Zx6
- Ytn+yQCzr9v2A0X6WaP0PYXc1xSiNuemNqCjR1aARDP2FhZI+d329sEdosCRNw==
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-To: <linux-scsi@vger.kernel.org>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, 
-	"Bart Van Assche" <bvanassche@acm.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
-Message-Id: <20261215064818.62214-1-jiacheng.98@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b20e2c1+5d9ab5+vger.kernel.org+jiacheng.98@bytedance.com>
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-Subject: [PATCH v3] scsi: sd: Fix out-of-bounds accesses in cache_type_store()
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MEpnqWwp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 48CC81692;
+	Mon, 14 Dec 2026 22:57:00 -0800 (PST)
+Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id EAAF43F86F;
+	Mon, 14 Dec 2026 22:56:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797317822; bh=l5qpUA1+p5sa4cDwygo+rmByBLqcB2x5yE6BMP6N2fo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=MEpnqWwprga3t2kekbtR4Gt31A9YspIt5U2txPxrEf3iq5yllpM0YCiJmWiXmkLiU
+	 Gop+8kBX1tzc1AHCayvKhURM/G4sRTDYXJcuOHKtiq/kC8rVf6rO6JR4fnwJ8lDu68
+	 OBQGah0sk46ZWGQbPVO9O7meYeJgs/FwkmwHBtPk=
+From: Linu Cherian <linu.cherian@arm.com>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Zi Yan <ziy@nvidia.com>,
+	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+	linux-mm@kvack.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Linu Cherian <linu.cherian@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults
+Date: Tue, 15 Dec 2026 12:26:35 +0530
+Message-ID: <20261215065636.3559103-2-linu.cherian@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215065636.3559103-1-linu.cherian@arm.com>
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,86 +76,69 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Date: Tue, 15 Dec 2026 14:48:18 +0800
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-cache_type_store() caps the MODE SELECT payload length at 64 bytes but
-does not account for its offset into the stack buffer. A MODE SENSE(6)
-response reporting 68 bytes, a four-byte header and no block descriptors
-therefore passes 64 bytes from buffer + 4 to scsi_mode_select(), reading
-four bytes beyond the buffer.
+Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+flushes pending TLB invalidations before installing a CoW folio, but
+uses flush_tlb_page. On arm64, that issues an invalidation with
+a level 3 TTL hint. This can go wrong if the old entry was at the L2
+level (block mapped).
 
-If data.length is smaller than the combined header and block descriptor
-lengths, the unsigned subtraction wraps and len becomes sizeof(buffer).
-The payload pointer can also lie beyond the buffer, causing
-out-of-bounds writes to buffer_data[0] and buffer_data[2] and an
-out-of-bounds read in scsi_mode_select().
+Use flush_tlb_page_any_level for this fault path, which defaults to
+flush_tlb_page for other architectures and flush_tlb_range for arm64.
 
-Validate the combined offset and require at least three payload bytes.
-Reject lengths exceeding the buffer instead of sending a truncated mode
-parameter list.
-
-Clear block_descriptor_length and longlba before MODE SELECT: the
-payload excludes block descriptors, so the outgoing header must reflect
-this even if the device ignores DBD.
-
-Fixes: 6bdaa1f17dd3 ("[SCSI] allow displaying and setting of cache type via sysfs")
+Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+Signed-off-by: Linu Cherian <linu.cherian@arm.com>
 ---
-Thanks to Bart Van Assche for the review.
+ arch/arm64/include/asm/tlbflush.h | 3 +++
+ include/linux/pgtable.h           | 4 ++++
+ mm/memory.c                       | 2 +-
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-Changes in v3:
-- Reject mode data larger than the buffer instead of truncating it.
-- Simplify the offset and payload length checks.
-- Describe unsigned underflow and the resulting out-of-bounds accesses.
-- Clear block_descriptor_length and longlba to match the payload.
-- Add Cc: stable@vger.kernel.org.
-
- drivers/scsi/sd.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index a1b21ea14e54919ba9f8718d67c48e71618b1af9..9000d445b840fa95bdb473f76df16077eae06a71 100644
---- a/drivers/scsi/sd.c
-+++ b/drivers/scsi/sd.c
-@@ -227,6 +227,7 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	char *buffer_data;
- 	struct scsi_mode_data data;
- 	struct scsi_sense_hdr sshdr;
-+	size_t offset;
- 	static const char temp[] = "temporary ";
- 	int len, ret;
+diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+index a05520d3a013..d318a1d4cf7b 100644
+--- a/arch/arm64/include/asm/tlbflush.h
++++ b/arch/arm64/include/asm/tlbflush.h
+@@ -66,6 +66,9 @@
+ #define TLBI_TTL_TG_16K		2
+ #define TLBI_TTL_TG_64K		3
  
-@@ -268,10 +269,13 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	if (scsi_mode_sense(sdp, 0x08, 8, 0, buffer, sizeof(buffer), SD_TIMEOUT,
- 			    sdkp->max_retries, &data, NULL))
- 		return -EINVAL;
--	len = min_t(size_t, sizeof(buffer), data.length - data.header_length -
--		  data.block_descriptor_length);
--	buffer_data = buffer + data.header_length +
--		data.block_descriptor_length;
-+	offset = data.header_length + data.block_descriptor_length;
-+	if (data.length > sizeof(buffer) || offset > data.length ||
-+	    data.length - offset < 3)
-+		return -EINVAL;
++#define flush_tlb_page_any_level(vma, addr)			\
++	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
 +
-+	buffer_data = buffer + offset;
-+	len = data.length - offset;
- 	buffer_data[2] &= ~0x05;
- 	buffer_data[2] |= wce << 2 | rcd;
- 	sp = buffer_data[0] & 0x80 ? 1 : 0;
-@@ -282,6 +286,9 @@ cache_type_store(struct device *dev, struct device_attribute *attr,
- 	 * received mode parameter buffer before doing MODE SELECT.
- 	 */
- 	data.device_specific = 0;
-+	/* The payload contains only mode pages, not block descriptors. */
-+	data.block_descriptor_length = 0;
-+	data.longlba = 0;
+ static inline unsigned long get_trans_granule(void)
+ {
+ 	switch (PAGE_SIZE) {
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index b920984c4c4b..727967ce2613 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+ #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+ #endif
  
- 	ret = scsi_mode_select(sdp, 1, sp, buffer_data, len, SD_TIMEOUT,
- 			       sdkp->max_retries, &data, &sshdr);
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
++#ifndef flush_tlb_page_any_level
++#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
++#endif
++
+ /*
+  * When walking page tables, get the address of the next boundary,
+  * or the end address of the range if that comes earlier.  Although no
+diff --git a/mm/memory.c b/mm/memory.c
+index 7a0ed3a9ed2d..b0d84acd5e22 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+ 		 * the TLB yet. Flush before installing a new folio.
+ 		 */
+ 		if (mm_tlb_flush_pending(vma->vm_mm))
+-			flush_tlb_page(vma, addr);
++			flush_tlb_page_any_level(vma, addr);
+ 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+ 		folio_add_lru_vma(folio, vma);
+ 	} else {
 -- 
-2.39.5
+2.43.0
+
