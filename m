@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.117
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335483;
-	b=1AVMwKAHGgRhA8OHaXhqzVxq1IcOWyaKteq/0HWogDjJQbWcx8/R3D45PVkOhNrvApA7
-	 KWdlRM2mxynkEPBKf0IvlaCPfTrcTu7dotYEYSb7oJuvHOsAYl2zQ9F35+2QPOJ0UpHCQ
-	 7PlrXim6qJdl5gtQpdk07fNNs+KvLaRoKnzhBYv/y898cTmjzB4OUWuvdsdK9zyVcyKYU
-	 JQjvwlxFWInEqnRlYd2gfZwhhOP/UxfarlppgHJCeuVkH4VGwjkOOhd6tDENnc4oKVOqr
-	 Ks8vgTieNU18KWc1jF9NkDP/HTkaxsesicKwGEoAYcLFVjVc7w99U2DQ+PylYyIOE4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335483;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u4xfAtuf6Dfqp1+6PvBXM7iqmPCitjfPdRnBblPczh4=;
-	b=hIB3IlPK9hPu72PPZNu0dW/v6PkqAkcpZtBK7bZKP2a1f83KkRwzgm2MkkSlNZtf0Qiw
-	 HJEwlAdkdjpKJYe6QMwJQq0LdixLZKWGCjrWrVTWTLq+NDa5QYnSUoxxoV88DkQmebjJl
-	 m6RGeIqas8PsIL2Gq6/gmJprfwOPzaTlgS2HAqJru3BIIy7kmNL5ymROoCRBFaPh6VsqO
-	 8zMWRX4oBFrjTcHewf38Yp0fu7F3J66my0nqryqsMPQc4BPsr+JPQpSAQtXDK6dHutZBn
-	 KD9uRO6tWp59EU5lEmvH2mttWeQJ5lloQptDt4JNkO4P+17u8yJBzA4wd0SpNVMjYTA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JdfGMQbz;
-	arc=none smtp.remote-ip=79.135.106.117
-Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch [79.135.106.117])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797335608;
+	b=y2lGyKsW4itxvDn0zc9irpXTfB5KBYtDS460meC+LJru2dpzTbuew0bZCfBkxqpM1IGL
+	 NPLYHZADQ8Zlyzx/bDLsIqX7UaSIdQmyPShCfrd4IweKtkTlHKkAHvoFszwdu7CC+UQ2F
+	 +YHaA/LG0f89BvM+SP7x2WVGlu523BThr5MInaVQtys8AivUVfaOlUmVVKFVdVySf4crQ
+	 wF2GS52B+GaFwfPus/zkbUVbAGG0xnGcN2AX5ws1JINjvzOWriqgb4fC7PlFQMB3o9oKI
+	 Fj9cgp13W8GTQ/Mm6YPI2c1tcEEwQSDeWfunMZ/peHUDcMQYuADmLMZJwDPMtSze7kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335608;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4LRTYvqdjYyMatI9t0ONY9hXqt+x8pzZhwdAxKRgVgg=;
+	b=HlaxoxpurieqFkwLJSPiv/LNNBiTvwREBpXrdF29cC2nNC3/TIo8nBmIJLxqxpFIpFsr
+	 bZN4OlzwCvc0+2f2Rj9EKakyWjp6m4iHQ1bQLAOJACDSnwzO7alxKnG+RXry4JJFOkZaZ
+	 S/nc2Llb4AowlynSyMFMs9oXAUz17EQzQPnCaaLAfoNtH/0h/x6C8EDIh9LGe8cryJCyT
+	 FkmP7P9g+ppomDf844P9eV4br6zj0B/7kCGjhXtwT+f0SpTZwfYjGgvou3lKJch9fkdhI
+	 RhaxfPu+uOOs8iM6dj7UinxT8u+/pomUW4MjLjgjqA1ppmfL6FVnHq8aWJ9l33/A5xA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RUntHqxu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59D2606A324;
-	Tue, 15 Dec 2026 11:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59D2606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE35606A680;
+	Tue, 15 Dec 2026 11:53:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE35606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=JdfGMQbz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797335480; x=1797594680;
-	bh=u4xfAtuf6Dfqp1+6PvBXM7iqmPCitjfPdRnBblPczh4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JdfGMQbzGrMx+zKcJZqRwsSkQMNl+bouH8Ls8lkCmmDjxDxArakjGqK4jTjd6vdFi
-	 53dlIGwnSUzTZ6OIijW3Rtwj0TDC3I4o4h2Q/IwtB0WXF9jq0eZQ9ms0M0ndr1ep/l
-	 zrXsJjLuGe9/3V6F9ZpL4ZfkLlXA/DsDHdBB8Lb0V3S1SF0LSe/O40ESBEbI16OUgM
-	 lbyIL8f7ginMk3QHdyZ891UDnVdG1rjwHxqPbDYS1B04bJpoi9zBlGGybMM4/yO/6W
-	 w5IfzMhIkpEwY4G9PAkC8xuNwZlsfunkmdb+lRkJArzciOl65+wTEkzaDlwIfKMm5m
-	 sjU5fwdWSZXsw==
-Date: Tue, 15 Dec 2026 11:51:14 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Message-ID: <20261215115054.4052254-1-arsenova@a7snv.com>
-In-Reply-To: <2026-12-13-1-daily-reply-0001@kernel.org>
-References: <G3Xw3NyPAgmXZsDjQH4tU2uS8QdQspfzFZ7_gCKdCbvxt2UOiN87itpBBIrEBVvbcCqNSAy5pguTtfkeVdjuQUXKO8t46Xq3bloTNrM2fqI=@a7snv.com> <2026-12-13-1-daily-reply-0001@kernel.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b5d9a99bbb5653a56a84bd4aba653de6f516cb67
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RUntHqxu
+Received: from pengutronix.de (p20030102af17cb000aa232f5763dc5d2.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:aa2:32f5:763d:c5d2])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9C11A205A7E;
+	Tue, 15 Dec 2026 12:53:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797335604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4LRTYvqdjYyMatI9t0ONY9hXqt+x8pzZhwdAxKRgVgg=;
+	b=RUntHqxuOraoFmK/EVz90419enejDFKwyHSvctES86bnXUH1v/zlqHDkFpJiiMRkWLp6R5
+	YUrMmVA5m6uoUfqor1uudC3mXOpA7SpyR1wRdN/DtnaIRD/KdIiiZ/Yu31pqBuWWsThmuk
+	udehJ8lgB9i8UPvnrRIl1hKl9quTLMmg+QxPz0uV2YevFHXvWQYJzD3lD8+BxuDEyJGUon
+	Nx8lR94G8SEvdZVMq+NkTznhp0kyGnKjcIypXlmH+wsgl+SbusJcqC99RsNylXvRrRqunz
+	FJ3FSY38GWPZv3h2+5nN1Eb5CJ5YhRB0BGknWFv4vIfrNA5JHUITI4YamLlIjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797335604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4LRTYvqdjYyMatI9t0ONY9hXqt+x8pzZhwdAxKRgVgg=;
+	b=QbuB53ZxeDaNrTKOd7JhufwexkvxSYU+z4mAMvqCjjpPhlUrvbwzTWu2R+4wK6oWj6Id+W
+	xDQlFXRYJkEL/Snpt5lXGV/SH44hQ2x/5cjhVsGVLlpbx6evgLxa8MIz3qweQilkH8qaNT
+	g+rILLqNZ4fNm6xDGlV90ZdevZUa1mfZ6u5zpPBVboIrEkD7ZZSl/GTRvtjtnU/8KGsA0l
+	kKQb84Jl42Y6XOryU0ry0G7Iq00pbtrgIVkmOC4aL8JYwvoWWg/66HyO6WdULVWKh4IRM3
+	Vk4Sz6TJLvgwjxe3PIPZgTZBHJZc7+Mxjy5vE3nlGQyu+tfO7pH7AYkVNpwxWg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797335604; a=rsa-sha256;
+	cv=none;
+	b=D1h+u9+aJKAQUfGuDXsMu3+ktc28ccVHfCCtXaNSmwfegFvuVGKT3vtfVlTPP1oraMiKYJ
+	uljExuYuEL34vuPxvyGc+0nwEI4ZXiUADcQJ9hi6DGTySeJyDO++ILkqr3HHLsX435JEJ9
+	S2HbBbM3AGzUZ+E2tUYXN0vmgJ5lAMyjeSNOs5SKKdDA+u1+LkyFGpPnr/9sVgWfPiCXP8
+	n8HNsRUlEfou/H2DzYt7YPfdoKnIn2m/0KtkvD12qy4bE3GkIKRcqf31DdUQPiQ9Z3bqiw
+	CtOpQY0aQpn659Ws4188j4Gjm8yXujS5SKcHYGjSGfaZ1De7TnXIA6omGVrw1A==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	mailhol@kernel.org,
+	socketcan@hartkopp.net,
+	kernel@pengutronix.de,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH net-next 04/15] can: gs_usb: gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+Date: Tue, 15 Dec 2026 12:49:35 +0100
+Message-ID: <20261215115321.429216-5-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215115321.429216-1-mkl@pengutronix.de>
+References: <20261215115321.429216-1-mkl@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,77 +97,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026 at 12:25:43PM -0500, Sasha Levin wrote:
-> Queued for 7.3, 6.18, 6.12, 6.6 and 6.1, thanks.
-[...]
-> Please do, a test on 7.3.y would still be welcome.
+According to the respective CAN standards, the maximum DLC length for
+CAN-CC and CAN-FD frames is 0xf. The later used can_frame_set_cc_len()
+assumes that this limit has been verified.
 
-Tested. 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
-hci_uart_unregister_device()") fixes the oops I reported, but it also
-adds a hang in a narrower case, so it needs a follow-up fix.
+Add a new function gs_usb_host_frame_header_valid() to validate the header
+of the struct gs_host_frame of the received URB.
 
-What it fixes: without it, the first unbind after setup has completed
-oopses in qca_close(). With it, unbind works with the adapter up, down,
-and with an HCI socket and the "ibs" debugfs file held open, and so do
-10 bind/unbind cycles. Tested on a OnePlus 6 (7.3.7-based kernel) and in
-arm64 QEMU with an emulated WCN3990 (7.3.8, 6.18.67, 6.12.121, 6.6.164
-and 6.1.194).
+Drop CAN frames with DLC > 0xf, print an error message and re-submit the
+URB.
 
-What it breaks: unbinding while the controller setup is still running can
-hang forever. The patch clears HCI_UART_PROTO_READY before
-hci_unregister_dev() waits for setup. From then on nothing is sent, and
-setup never leaves this loop in qca_set_baudrate():
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261004-gs_usb-cleanups-and-fixes-v1-0-7b4b06244a77@pengutronix.de
+Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261215-b4-gs_usb-fixes-part2-v5-4-17f566434baa@pengutronix.de
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/usb/gs_usb.c | 37 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
 
-=09while (!skb_queue_empty(&qca->txq))
-=09=09usleep_range(100, 200);
-
-Boots that hung in QEMU, with up to 10 unbinds during setup per boot. The
-first two columns have the debugfs_remove_recursive() call in qca_close()
-removed, so that the original oops does not get in the way. The last one
-is 21139b3ac62a plus the backports described below:
-
-              with 21139b3ac62a   without   with backports
-  v7.4-rc3         2 of 8          0 of 8         -
-  7.3.8            2 of 8          0 of 8       0 of 8
-  6.18.67          1 of 8          0 of 8       0 of 8
-  6.12.121         2 of 8          0 of 8       0 of 8
-  6.6.164          1 of 8          0 of 8       0 of 8
-  6.1.194          5 of 8          0 of 8       0 of 8
-
-The follow-up is 0b70f26a31f3 ("Bluetooth: hci_serdev: Unregister HCI
-before freeing the TX buffer"), tagged Fixes: 21139b3ac62a and
-Cc: stable. It is in the bluetooth pull request of December 7, but I do
-not see it in Linus's tree yet. It does not apply to the stable trees as
-is. The backports I tested are:
-
-- 7.3, 6.18, 6.12: these three, in this order:
-    ee43bade37c4 ("Bluetooth: hci_serdev: serialize flush with transmit
-    work")
-    62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing
-    the port")
-    0b70f26a31f3 (the follow-up)
-- 6.6, 6.1: only 0b70f26a31f3, adapted. The other two need
-  disable_work(), which these trees do not have.
-- 6.12, 6.6, 6.1: also 4e93c65f8782 ("Bluetooth: hci_qca: Do not write to
-  the serial port after it is closed"), which 7.3 and 6.18 already have.
-
-They also pass the normal unbind cases above on all five trees.
-
-They do not fix everything. qca_serdev_remove() still powers the chip off
-while setup may be reopening the port, and KASAN reported a
-use-after-free there in 5 of the 40 boots with the backports. This is an
-older bug: I also see it without 21139b3ac62a, in 3 of 40 boots on the
-same five trees.
-
-I would keep 21139b3ac62a queued, since the oops it fixes is much easier
-to hit, and send the backports once 0b70f26a31f3 is in mainline. If you
-would rather hold 21139b3ac62a until they can go in together, that is
-fine with me too.
-
---=20
-Thanks,
-Yun Wang
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 7a2aaf0d0662..d25b4d1990ca 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -267,7 +267,7 @@ struct canfd_quirk {
+ #define GS_HOST_FRAME_ECHO_ID_RX 0xffffffff
+ 
+ struct gs_host_frame {
+-	struct_group(header,
++	struct_group_tagged(gs_host_frame_header, header,
+ 		u32 echo_id;
+ 		__le32 can_id;
+ 
+@@ -637,6 +637,38 @@ gs_usb_get_minimum_rx_length(const struct gs_can *dev, const struct gs_host_fram
+ 	return minimum_length;
+ }
+ 
++static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
++					   const struct gs_host_frame_header *header)
++{
++	struct net_device *netdev = dev->netdev;
++	struct net_device_stats *stats = &netdev->stats;
++	bool valid = true;
++
++	if (!(header->echo_id == GS_HOST_FRAME_ECHO_ID_RX))
++		return true;
++
++	/* check for RX'ed (non-echo) CAN frames */
++
++	if (header->can_dlc > CAN_MAX_RAW_DLC) {
++		/* check for max CAN-CC and CAN-FD DLC at the same time, they are both 0xf */
++		BUILD_BUG_ON(CAN_MAX_RAW_DLC != CANFD_MAX_DLC);
++
++		stats->rx_length_errors++;
++
++		if (net_ratelimit())
++			netdev_err(netdev,
++				   "out of range DLC (can_dlc=%u, max_can_dlc=%u)\n",
++				   header->can_dlc, CAN_MAX_RAW_DLC);
++
++		valid = false;
++	}
++
++	if (!valid)
++		stats->rx_errors++;
++
++	return valid;
++}
++
+ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ {
+ 	struct gs_usb *parent = urb->context;
+@@ -693,6 +725,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 	if (!netif_running(netdev))
+ 		goto resubmit_urb;
+ 
++	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
++		goto resubmit_urb;
++
+ 	minimum_length = gs_usb_get_minimum_rx_length(dev, hf, &data_length);
+ 	if (urb->actual_length < minimum_length) {
+ 		stats->rx_errors++;
+-- 
+2.53.0
 
